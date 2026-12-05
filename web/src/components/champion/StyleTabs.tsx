@@ -69,7 +69,7 @@ export default function StyleTabs({ tabs, param }: { tabs: BuildTab[]; param?: s
               <span className="cp-tab-name">
                 <T ns="champions">{t.label}</T>
               </span>
-              {t.score !== undefined && <DeepScore value={t.score} static />}
+              {t.score !== undefined && <DeepScore value={t.score} static floor />}
               {t.share !== undefined && <small className="cp-tab-share">{fmtShare(t.share)}</small>}
             </button>
             {(t.marks ?? []).map((m) => (

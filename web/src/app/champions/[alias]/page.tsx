@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- small local icons */
 import EstMark from "@/components/EstMark";
-import { cardBuyOrder, firstBuyOrder } from "@/lib/engine/first-buys";
+import { cardBuyOrder } from "@/lib/engine/first-buys";
+import { leadOf, pathOf, slotPicks, swapPath } from "@/lib/style-path";
 import { AUGMENT_SKILLS, CHAMPION_SKILLS } from "@/lib/augment-skills";
 import { championSplit } from "@/lib/quick-build";
 import { rankUpLabels } from "@/lib/rank-ups";
@@ -365,19 +366,6 @@ export default async function ChampionPage({
   // The card's build plan for one core: the core in buying order, the rest of the usual build, the parts to rush,
   // augment swaps, then situational items (Nico, 2026-11-20). One per style tab when the champion has two real styles.
   // The full-build item that goes before the core: a first-buy item when the core has none (first-buys.ts).
-  const leadOf = (core: ItemRow) => {
-    const all = firstBuyOrder([...buildOrder(core), ...(core.full ?? []).map((r) => r.items[0])]);
-    return (core.full ?? []).some((r) => r.items[0] === all[0]) ? all[0] : undefined;
-  };
-  // The path as the card draws it: the first-buy lead, the core in buying order, then the full build's later picks.
-  const pathOf = (core: ItemRow) => {
-    const lead = leadOf(core);
-    return [
-      ...(lead !== undefined ? [{ id: lead, full: true }] : []),
-      ...cardBuyOrder(buildOrder(core), (i) => i === core.boots).map((id) => ({ id, full: false })),
-      ...(core.full ?? []).filter((r) => r.items[0] !== lead).map((r) => ({ id: r.items[0], full: true })),
-    ];
-  };
   const buildPlan = (
     core: ItemRow,
     situ: typeof p.situational,
@@ -547,6 +535,7 @@ export default async function ChampionPage({
           rows={core.later!}
           slots={core.slots}
           inBuild={core.full}
+          picks={slotPicks(core)}
           info={info}
           title={(core.full ?? []).length ? "Items 4 to 6" : undefined}
         />
@@ -922,23 +911,7 @@ export default async function ChampionPage({
   const mainScore = champScore(rec?.style ?? p.builds.find((b) => b.main)?.style ?? p.popularStyle);
   const popularOf = (x: ItemRow) => (rec && p.popular && x === p.core[0] ? p.popular : x);
   const multi = p.builds.length > 1;
-  // A path of item ids (styleTabSim: the core, then the full build's picks not in it) laid onto its core row.
-  // A swapped-in pick carries its own numbers from the tab's slot rows, never those of the item it replaces, and an item
-  // the path now holds in its core no longer shows as a slot option.
-  const withPath = (row: ItemRow, ids: number[]): ItemRow => {
-    let k = row.items.length;
-    const core = ids.slice(0, row.items.length);
-    const notCore = (r: { items: number[] }) => !core.includes(r.items[0]);
-    const rows = [...(row.later ?? []), ...(row.slots ?? []).flatMap((x) => x.items)];
-    const rowOf = (id: number, was: ItemRow): ItemRow => (id === was.items[0] ? was : (rows.find((r) => r.items[0] === id) ?? { items: [id], winRate: NaN, pickRate: NaN, lift: NaN }));
-    return {
-      ...row,
-      items: core,
-      later: row.later?.filter(notCore),
-      slots: row.slots?.map((x) => ({ ...x, items: x.items.filter(notCore) })),
-      full: (row.full ?? []).map((r) => (row.items.includes(r.items[0]) ? r : rowOf(ids[k++] ?? r.items[0], r))),
-    };
-  };
+  // A path of item ids laid onto its core row: lib/style-path.ts swapPath.
   type PathPlan = { core: ItemRow; situ: typeof p.situational; rush: number[]; swaps: typeof p.augmentSwaps; start: ItemRow | null; tab: number | null; sim?: number; projected?: boolean };
   type TabSpec = { key: string; label: string; style: string | null; score?: number; share?: number; marks: NonNullable<BuildTab["marks"]>; skill: typeof bestSkill; ownSkill: boolean; main: boolean; deep: PathPlan; popular: PathPlan | null; projected?: boolean; build: (typeof p.builds)[number] | null; unlocks?: { augment: number; sim: number }[] };
   const tabStyles = buildTabStyles(p);
@@ -955,7 +928,7 @@ export default async function ChampionPage({
         const deep: PathPlan = isMain
           ? { core: rec!.core, situ: rec!.situational, rush: rec!.rush, swaps: rec!.augmentSwaps, start: rec!.start ?? bestStart, tab: 0 }
           : ship
-            ? { ...plain, core: withPath(b.core, ship.recommended), sim: ship.gain }
+            ? { ...plain, core: swapPath(b.core, ship.recommended), sim: ship.gain }
             : plain;
         // Niche builds are estimated; one reading above the champion's own build stands on few games (Braum's
         // enchanter build, 2.9% of his games: 63 vs Tank 38).
@@ -980,7 +953,7 @@ export default async function ChampionPage({
           ownSkill: k === 0 || b.skills !== p.skills,
           main: k === 0,
           deep,
-          popular: isMain || ship ? plain : proj ? { ...plain, core: withPath(b.core, proj.projected!), sim: proj.gain, projected: true } : null,
+          popular: isMain || ship ? plain : proj ? { ...plain, core: swapPath(b.core, proj.projected!), sim: proj.gain, projected: true } : null,
           projected: !!proj,
           build: b,
           unlocks: b.niche ? unlocksFor(c.alias, b.style, b.triggers ?? []) : undefined,

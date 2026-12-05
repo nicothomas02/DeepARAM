@@ -301,3 +301,26 @@ test("champion build tabs: DeepBuild | Popular toggle and From other styles", as
   await page.goto("/champions/Gnar?build=popular");
   await expect(page.locator("[role=tabpanel]:visible .cp-path-toggle").getByRole("button", { name: "Popular" })).toHaveAttribute("aria-pressed", "true");
 });
+
+// Nico 2026-12-05: AP Zeri's DeepBuild drew Void Staff 5th in the Full build but led the 6th item row with it, and broke
+// "Shadowfla|me" in the middle of the word. Each Items 4 to 6 pick sits in the path, in the path's order; names wrap
+// only between words.
+test("champion build tabs: Items 4 to 6 follow the Full build, names wrap between words", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto("/champions/Zeri");
+  const tabs = page.locator(".cp-style-tablist [role=tab]");
+  for (let i = 0; i < (await tabs.count()); i++) {
+    await tabs.nth(i).click();
+    const shown = page.locator("[role=tabpanel]:visible .cp-path:not([hidden]), [role=tabpanel]:visible:not(:has(.cp-path))");
+    for (const side of await shown.all()) {
+      const path = await side.locator(".cp-buy-order > li img.cp-icon").evaluateAll((els) => els.map((e) => e.getAttribute("alt")));
+      const picks = await side.locator(".cp-slot-pick img.cp-icon").evaluateAll((els) => els.map((e) => e.getAttribute("alt")));
+      const at = picks.map((p) => path.indexOf(p));
+      expect(at.every((k) => k >= 3)).toBe(true);
+      expect([...at].sort((a, b) => a - b)).toEqual(at);
+      // a word is one box that never splits: one line tall
+      const tall = await side.locator(".cp-buy-order .name-words .w").evaluateAll((els) => els.filter((e) => e.getClientRects().length > 1 || e.getBoundingClientRect().height > parseFloat(getComputedStyle(e).lineHeight) * 1.5 + 1).length);
+      expect(tall).toBe(0);
+    }
+  }
+});

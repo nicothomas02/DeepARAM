@@ -7560,3 +7560,13 @@ html[data-view="detailed"] .wr-ci {
   transform: scale(1.35);
   clip-path: circle(37%);
 }
+/* A name under an icon (I18n.tsx NameWords): it wraps between words only; a word too long for its cell ends with an
+   ellipsis. */
+.name-words .w {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: top;
+}

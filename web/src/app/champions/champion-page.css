@@ -161,9 +161,10 @@
   font-size: 0.875rem;
   line-height: 1.2;
   text-align: center;
-  /* Only a word too long for the slot (Bloodthirster) breaks, instead of being cut off. */
-  overflow-wrap: break-word;
-  hyphens: auto;
+  /* Names wrap only between words (Nico 2026-12-05: "Shadowfla|me"); a word too long for the slot ends with an
+     ellipsis, the whole name on hover (I18n.tsx NameWords). */
+  overflow-wrap: normal;
+  hyphens: manual;
 }
 /* Best augments on the game card: one row whatever the rarity; the icon's ring shows it (Nico, 2026-11-20). */
 .cp-best-augs .cp-named.rarity-prismatic .cp-icon {
@@ -2809,4 +2810,68 @@ button.cp-avoid-tag {
   flex-basis: 100%;
   padding-left: 0;
   border-left: 0;
+}
+/* The Full build's path: a tidy grid, three items a row, each after an arrow in a column of its own (a row's first
+   arrow is kept invisible so the columns line up). Phones put the starter box on a line of its own above it. */
+.cp-game .cp-build-row ol.cp-buy-order {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem 0;
+}
+.cp-game .cp-build-row ol.cp-buy-order > li {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  align-items: start;
+}
+.cp-game .cp-build-row ol.cp-buy-order > li::before {
+  content: "›";
+  margin: 0;
+  padding-top: 0.6rem;
+  color: var(--muted);
+  font-size: 18px;
+  text-align: center;
+}
+.cp-game .cp-build-row ol.cp-buy-order > li:nth-child(3n + 1)::before {
+  visibility: hidden;
+}
+.cp-game .cp-build-row ol.cp-buy-order .cp-named {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 700px) {
+  .cp-build-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cp-build-row > .cp-start-box {
+    align-self: flex-start;
+  }
+  .cp-build-row > :not(.cp-start-box) {
+    flex: none;
+  }
+}
+@media (max-width: 400px) {
+  .cp-game .cp-build-row ol.cp-buy-order .cp-named > small {
+    font-size: 0.8125rem;
+  }
+}
+@media (max-width: 400px) {
+  .cp-game .cp-build-row ol.cp-buy-order > li {
+    grid-template-columns: 0.75rem minmax(0, 1fr);
+  }
+}
+/* The narrowest phones: a smaller name, so a long single word (Shadowflame, Bloodthirster) fits its cell whole. */
+@media (max-width: 360px) {
+  .cp-game .cp-build-row ol.cp-buy-order .cp-named > small {
+    font-size: 0.75rem;
+  }
+}
+/* A narrow cell anywhere (a phone, or a card beside the starter box): the smaller name. */
+.cp-game .cp-build-row ol.cp-buy-order > li {
+  container-type: inline-size;
+}
+@container (max-width: 6.5rem) {
+  .cp-game .cp-build-row ol.cp-buy-order .cp-named > small {
+    font-size: 0.75rem;
+  }
 }
