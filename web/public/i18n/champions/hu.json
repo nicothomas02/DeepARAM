@@ -391,5 +391,10 @@
  "Recommended": "Ajánlott",
  "Most popular": "Legnépszerűbb",
  "Over 100% crit": "100% kritikus felett",
- "Sell in this order, left first, for a non-crit item": "Add el ebben a sorrendben, balról kezdve, egy kritikus nélküli tárgyért"
+ "Sell in this order, left first, for a non-crit item": "Add el ebben a sorrendben, balról kezdve, egy kritikus nélküli tárgyért",
+ "estimated": "becsült",
+ "estimated, few games": "becsült, kevés meccs",
+ "Search champions": "Hősök keresése",
+ "Class": "Osztály",
+ "No champion matches.": "Nincs egyező hős."
 }

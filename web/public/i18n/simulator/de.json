@@ -312,5 +312,16 @@
  "INVULNERABLE": "UNVERWUNDBAR",
  "UNTARGETABLE": "UNANVISIERBAR",
  "INVISIBLE": "UNSICHTBAR",
- "CAMOUFLAGED": "GETARNT"
+ "CAMOUFLAGED": "GETARNT",
+ "1: item actives and item and augment cooldowns are up at a fight's start as often as in real games (by cooldown length); 0: always": "1: Gegenstandsaktive sowie Abklingzeiten von Gegenständen und Augmenten sind zu Kampfbeginn so oft bereit wie in echten Spielen (nach Abklingzeitlänge); 0: immer",
+ "1: your ultimate is up at a fight's start as often as in real games (by its cooldown, at most r_ready_chance); 0: r_ready_chance of the time": "1: Deine ultimative Fähigkeit ist zu Kampfbeginn so oft bereit wie in echten Spielen (nach ihrer Abklingzeit, höchstens r_ready_chance); 0: in r_ready_chance der Fälle",
+ "Allies' damage on the enemies in your fight (share of the reference allies', ally_reference); an enemy they finish within 3 s of your hit is your takedown (assist)": "Schaden der Verbündeten an den Gegnern in deinem Kampf (Anteil der Referenzverbündeten, ally_reference); ein Gegner, den sie innerhalb von 3 s nach deinem Treffer erledigen, ist dein Takedown (Assist)",
+ "Mark (summoner spell): taken by this share of the champion's players who take it in real games, thrown on its cooldown for true damage": "Mark (Beschwörerzauber): von diesem Anteil der Spieler des Champions genommen, die ihn in echten Spielen nehmen, und nach Abklingzeit für absoluten Schaden geworfen",
+ "Team size": "Teamgröße",
+ "Fill both teams with random champions": "Beide Teams mit zufälligen Champions füllen",
+ "Leaderboards": "Bestenlisten",
+ "Simulated builds": "Simulierte Builds",
+ "Tuning": "Abstimmung",
+ "Accuracy": "Genauigkeit",
+ "How it works": "So funktioniert's"
 }

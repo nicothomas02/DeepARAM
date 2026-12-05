@@ -77,7 +77,7 @@ export function augmentPicks(): AugmentPicks {
       "data/estimates/build_archetypes.json",
     )?.champions ?? {};
   const niche =
-    readRepoJson<{ champions: Record<string, (Archetype & { triggers?: number[] })[]> }>("data/estimates/niche_builds.json")?.champions ?? {};
+    readRepoJson<{ champions: Record<string, (Archetype & { triggers?: number[]; played?: boolean })[]> }>("data/estimates/niche_builds.json")?.champions ?? {};
   const nicheSim = readRepoJson<{ champions: Record<string, Record<string, { sim: number }>> }>("data/estimates/niche_sim.json")?.champions ?? {};
   for (const { id: alias } of champList()) {
     const p = championPage(alias);
@@ -138,7 +138,9 @@ export function augmentPicks(): AugmentPicks {
     const se = (b: Archetype) => ((b.win_rate ?? 0.5) * (1 - (b.win_rate ?? 0.5))) / Math.max(1, b.games ?? 0);
     const clearlyBetter = (n: Archetype) => !!main && (n.win_rate ?? 0) - (main.win_rate ?? 0) > 1.96 * Math.sqrt(se(n) + se(main));
     const leans = (n: Archetype) => !main || ((n.win_rate ?? 0) >= (main.win_rate ?? 0) - NICHE_WR_GAP && (clearlyBetter(n) || (sims[n.style]?.sim ?? 0) >= -NICHE_SIM_LOSS));
-    const rare = usual.length ? (niche[String(ids0[alias])] ?? []).filter((n) => !usual.some((a) => a.style === n.style)).map((n) => (leans(n) ? n : { ...n, triggers: [] })) : [];
+    // Played styles (niche_builds.json `played`, Nico 2026-12-05: a tab for every real playstyle) are page tabs only: the
+    // apps don't switch to them (their items needn't win more, and their win rates lean on late buys).
+    const rare = usual.length ? (niche[String(ids0[alias])] ?? []).filter((n) => !n.played && !usual.some((a) => a.style === n.style)).map((n) => (leans(n) ? n : { ...n, triggers: [] })) : [];
     if (usual.length + rare.length > 1)
       out.builds[alias] = [
         ...usual.map((b): [string, number, number[], number[], number[]] => [b.style, r4(b.share), b.boots ?? [], b.core ?? [], b.later ?? []]),

@@ -90,16 +90,18 @@ test("tier list table fits a phone", async ({ page }, info) => {
   expect(cut).toBe(0);
   const nameCol = await scroll.locator("thead th.pin").evaluate((th) => th.getBoundingClientRect().width);
   expect(nameCol).toBeGreaterThan(130);
-  // Every stat is one table now; the extra columns drop out on phones, the measured win rate stays.
-  await expect(scroll.locator("thead th", { hasText: "Raw win rate" })).toBeInViewport();
+  // Every stat is one table now; the extra columns drop out on phones, DeepScore and the pick rate stay.
+  await expect(scroll.locator("thead th", { hasText: "Pick rate" })).toBeInViewport();
 
   // No separate sort menu: the column headers sort, both ways.
   await expect(page.locator("#panel-champions .table-sort")).toHaveCount(0);
-  await scroll.locator("thead th", { hasText: "Raw win rate" }).click();
-  await expect(page).toHaveURL(/sort=win_rate\.(desc|asc)/);
-  const desc = /sort=win_rate\.desc/.test(page.url());
-  const rates = await scroll.locator("tbody tr").evaluateAll((rows) =>
-    rows.slice(0, 5).map((r) => parseFloat([...r.querySelectorAll("td")].find((td) => /wr-/.test(td.className))?.textContent ?? "0")),
+  await scroll.locator("thead th", { hasText: "Pick rate" }).click();
+  await expect(page).toHaveURL(/sort=pick_rate\.(desc|asc)/);
+  const desc = /sort=pick_rate\.desc/.test(page.url());
+  const at = await scroll.locator("thead th").evaluateAll((ths) => ths.findIndex((th) => /Pick rate/.test(th.textContent ?? "")));
+  const rates = await scroll.locator("tbody tr").evaluateAll(
+    (rows, i) => rows.slice(0, 5).map((r) => parseFloat(r.querySelectorAll("td")[i]?.textContent ?? "0")),
+    at,
   );
   expect(rates).toEqual([...rates].sort((a, b) => (desc ? b - a : a - b)));
 
@@ -145,4 +147,127 @@ test("Home keeps a current Chef Special as it is", async ({ page }) => {
   await checked;
   await page.waitForTimeout(1000);
   expect(refreshes).toEqual([]);
+});
+
+// 2026-12-05: a plain /tier-list link reopened the last tab used (Fun builds), and clicking it on Fun builds changed
+// the address but kept Fun builds selected. A plain link always opens Champions; the open tab follows the address.
+test("a plain Tier List link opens Champions, and the open tab follows the address", async ({ page }) => {
+  await page.goto("/tier-list");
+  const funTab = page.locator("#tab-fun-builds");
+  test.skip((await funTab.count()) === 0, "no Fun builds tab");
+  await funTab.click();
+  await expect(page).toHaveURL(/tab=fun-builds/);
+  await expect(funTab).toHaveAttribute("aria-selected", "true");
+  // Already on Fun builds: the plain link changes the address and the tab with it.
+  await page.locator('a[href="/tier-list"]:visible').first().click();
+  await expect(page).toHaveURL(/\/tier-list$/);
+  await expect(page.locator("#tab-champions")).toHaveAttribute("aria-selected", "true");
+  // From another page: the plain link lands on Champions, not the tab used last.
+  await page.locator("#tab-fun-builds").click();
+  await expect(page).toHaveURL(/tab=fun-builds/);
+  await page.goto("/champions/Ahri");
+  await page.locator('a[href="/tier-list"]:visible').first().click();
+  await expect(page).toHaveURL(/\/tier-list(\?(?!.*tab=)[^#]*)?$/);
+  await expect(page.locator("#tab-champions")).toHaveAttribute("aria-selected", "true");
+});
+
+// 2026-12-05: the Simulator's 2v2 and Teamfight tabs folded into one Fight tab with 1v1, 2v2, 3v3 and 5v5 presets.
+// Old links still land on the right fight, and Random fills both teams.
+test("old 2v2 and Teamfight links open the Fight tab at that size", async ({ page }) => {
+  test.skip(test.info().project.name !== "desktop");
+  for (const [tab, size] of [["2v2", "2"], ["teamfight", "5"]]) {
+    await page.goto(`/simulator?tab=${tab}`);
+    await expect(page.locator("#tab-replays")).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator(".sim-sizes [aria-checked=true]")).toHaveText(`${size}v${size}`);
+    await expect(page).toHaveURL(new RegExp(`size=${size}`));
+    await expect(page.locator(`iframe[src*="team.html?size=${size}"]`)).toHaveCount(1);
+  }
+  const frame = page.frameLocator('iframe[src*="team.html"]');
+  await expect(frame.locator("#randomBoth")).toBeEnabled({ timeout: 60_000 });
+  await frame.locator("#randomBoth").click();
+  await expect(frame.locator("#allies .slot")).toHaveCount(5);
+  await expect(frame.locator("#foes .slot")).toHaveCount(5);
+});
+
+// 2026-12-05 (Nico: "compact icon grid + search"): /champions has a search box and a class filter, and on phones the
+// tiles are icons with the tier on the corner instead of 173 full-width rows. Every champion link stays in the page.
+test("champions A to Z: search and class filter, icon grid on phones", async ({ page }) => {
+  await page.goto("/champions");
+  const tiles = page.locator(".champ-index li");
+  const all = await tiles.count();
+  expect(all).toBeGreaterThan(150);
+  await page.getByRole("searchbox").fill("ahr");
+  await expect(page.locator(".champ-index li:visible")).toHaveCount(1);
+  await expect(page.locator('.champ-index li:visible a[href="/champions/Ahri"]')).toBeVisible();
+  await page.getByRole("searchbox").fill("");
+  await page.locator(".champ-index-roles button", { hasText: "Marksman" }).click();
+  await expect(page).toHaveURL(/role=Marksman/);
+  const shown = await page.locator(".champ-index li:visible").count();
+  expect(shown).toBeGreaterThan(10);
+  expect(shown).toBeLessThan(all / 2);
+  await expect(tiles).toHaveCount(all);
+  if (test.info().project.name === "phone") {
+    const box = await page.locator(".champ-index li:visible a").first().boundingBox();
+    expect(box?.width ?? 999).toBeLessThan(80);
+  }
+});
+
+// A real tap on an element that has finished moving: centred clear of the phone's bottom tab bar, fonts and on-screen
+// images loaded, and its box unchanged for a few frames. On the CI runner a tap landed while the page was still
+// shifting and Chromium turned it into a scroll, with no click. Returns the touch events the element saw, for the
+// failure message.
+async function settledTap(el: import("@playwright/test").Locator) {
+  await el.evaluate(async (node) => {
+    node.scrollIntoView({ block: "center", behavior: "instant" });
+    await document.fonts.ready;
+    const shown = [...document.images].filter((i) => !i.complete && i.getBoundingClientRect().top < innerHeight);
+    await Promise.race([Promise.all(shown.map((i) => new Promise((r) => { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); }))), new Promise((r) => setTimeout(r, 5000))]);
+    const frame = () => new Promise((r) => requestAnimationFrame(r));
+    let last = "", same = 0;
+    for (let i = 0; i < 120 && same < 5; i++) {
+      await frame();
+      const r = node.getBoundingClientRect();
+      const now = `${r.top},${r.left},${r.width},${scrollY}`;
+      same = now === last ? same + 1 : 0;
+      last = now;
+    }
+    const w = window as unknown as { __taps: string[] };
+    w.__taps = [];
+    for (const t of ["pointerdown", "pointerup", "pointercancel", "click"]) node.addEventListener(t, () => w.__taps.push(t), true);
+  });
+  await el.tap();
+  return el.page().evaluate(() => (window as unknown as { __taps: string[] }).__taps.join(" "));
+}
+
+// 2026-12-05 (Nico: "icon links, text on tap"): Home's three text cards are a row of icon links. On a touch screen the
+// first tap shows the text and the second opens the page.
+test("Home's icon links show their text first on a tap", async ({ page }) => {
+  test.skip(test.info().project.name !== "phone");
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  const sim = page.locator('.home-pillars a[href="/simulator"]');
+  await expect(sim).toHaveAttribute("aria-label", /fight simulator/i);
+  const events = await settledTap(sim);
+  await expect(page.locator(".home-pillar-tip"), `touch events: ${events}`).toContainText("3D replay");
+  await expect(page).toHaveURL(/\/$/);
+  // A second tap within the double-tap window is a double tap, not a second click; a person's second tap comes later.
+  await page.waitForTimeout(500);
+  await settledTap(sim);
+  await expect(page).toHaveURL(/\/simulator/);
+});
+
+// 2026-12-05: on a touch screen the first tap on a tier card champion opened its page (the page-transition click
+// handler ran before the card's own). The first tap selects it; the second opens it.
+test("Home tier card: the first tap selects a champion, the second opens it", async ({ page }) => {
+  test.skip(test.info().project.name !== "phone");
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  const icon = page.locator(".snap-grid a").nth(2);
+  const href = await icon.getAttribute("href");
+  const events = await settledTap(icon);
+  await expect(icon, `touch events: ${events}`).toHaveClass(/\bon\b/);
+  await expect(page).toHaveURL(/\/$/);
+  await page.waitForTimeout(500);
+  await settledTap(icon);
+  await expect(page).toHaveURL(new RegExp(`${href}$`));
 });

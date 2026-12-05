@@ -93,7 +93,9 @@ SIM_BIN = os.path.join(SIM, "mayhem_sim")
 # Added to an item's real gap before fitting when the file is there; keyed by item id (Mayhem copies are 120000 +).
 OFFSETS = os.path.join(R, "research", "selection-bias", "item-situation-offsets-shrunk.json")
 # The clearest of them measured, not shrunk (Nico 2026-12-01: BotRK, Randuin's, Rabadon's and the three anti-heal
-# items); they replace the shrunk value for those items.
+# items); they replace the shrunk value for those items. Rescanned 2026-12-05 with enemy-comp covariates (shield and
+# healing kits and items, assassins, marksmen, tanks, lockdown ults); each clear item also carries "by_champion",
+# its offset measured without that champion's archive games, so a graded champion's own games never set its target.
 CLEAR_OFFSETS = os.path.join(R, "research", "selection-bias", "item-situation-offsets-clear.json")
 
 
@@ -235,12 +237,16 @@ def pairs(trials, extra):
     core_data = [(p, json.load(open(os.path.join(R, "data", "aramhex", "patches", p, "cores.json"))),
                   json.load(open(os.path.join(R, "data", "aramhex", "patches", p, "items.json")))) for p in patches]
     offsets = json.load(open(OFFSETS)) if os.path.exists(OFFSETS) else {}
+    by_champion = {}  # clear offsets measured without the graded champion's own archive games (2026-12-05)
     if os.path.exists(CLEAR_OFFSETS):
-        offsets.update({k: v["offset"] for k, v in json.load(open(CLEAR_OFFSETS))["offsets"].items()})
+        clear = json.load(open(CLEAR_OFFSETS))["offsets"]
+        offsets.update({k: v["offset"] for k, v in clear.items()})
+        by_champion = {k: v["by_champion"] for k, v in clear.items() if v.get("by_champion")}
 
-    def offset(k):
+    def offset(k, champion_id):
         i = items[k]["id"]
-        return offsets.get(str(i), offsets.get(str(i - 120000), 0.0)) / 100.0
+        key = str(i) if str(i) in offsets else str(i - 120000)
+        return by_champion.get(key, {}).get(str(champion_id), offsets.get(key, 0.0)) / 100.0
     jobs = []
     for c in champs:
         rb = real_build(c, by_id, aug_by_id)
@@ -259,7 +265,7 @@ def pairs(trials, extra):
                 if not k or (kind == "item" and items[k].get("slot") != "legendary") or (kind == "augment" and k not in augments):
                     continue
                 p = w / g
-                lift = (p - wr) * g / (g + PRIOR) + (offset(k) if kind == "item" else 0.0)
+                lift = (p - wr) * g / (g + PRIOR) + (offset(k, c["champion_id"]) if kind == "item" else 0.0)
                 cands.append((g, k, lift, math.sqrt(max(p * (1 - p), 1e-6) / g)))
             for g, k, lift, se in sorted(cands, reverse=True)[:PER_CHAMP]:
                 if kind == "item":

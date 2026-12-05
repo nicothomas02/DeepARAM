@@ -391,5 +391,10 @@
  "Recommended": "推薦",
  "Most popular": "最熱門",
  "Over 100% crit": "暴擊超過 100%",
- "Sell in this order, left first, for a non-crit item": "依此順序賣出，從左開始，換成無暴擊裝備"
+ "Sell in this order, left first, for a non-crit item": "依此順序賣出，從左開始，換成無暴擊裝備",
+ "estimated": "估算",
+ "estimated, few games": "估算，場次少",
+ "Search champions": "搜尋英雄",
+ "Class": "職業",
+ "No champion matches.": "沒有符合的英雄。"
 }

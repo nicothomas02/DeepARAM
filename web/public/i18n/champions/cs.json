@@ -391,5 +391,10 @@
  "Recommended": "Doporučené",
  "Most popular": "Nejoblíbenější",
  "Over 100% crit": "Přes 100 % kritu",
- "Sell in this order, left first, for a non-crit item": "Prodávej v tomto pořadí, zleva, za předmět bez kritu"
+ "Sell in this order, left first, for a non-crit item": "Prodávej v tomto pořadí, zleva, za předmět bez kritu",
+ "estimated": "odhad",
+ "estimated, few games": "odhad, málo her",
+ "Search champions": "Hledat šampiony",
+ "Class": "Třída",
+ "No champion matches.": "Žádný šampion neodpovídá."
 }

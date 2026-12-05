@@ -312,5 +312,16 @@
  "INVULNERABLE": "INVULNERABILE",
  "UNTARGETABLE": "NON BERSAGLIABILE",
  "INVISIBLE": "INVISIBILE",
- "CAMOUFLAGED": "MIMETIZZATO"
+ "CAMOUFLAGED": "MIMETIZZATO",
+ "1: item actives and item and augment cooldowns are up at a fight's start as often as in real games (by cooldown length); 0: always": "1: gli attivi degli oggetti e le ricariche di oggetti e potenziamenti sono pronti a inizio scontro tanto spesso quanto nelle partite reali (in base alla durata della ricarica); 0: sempre",
+ "1: your ultimate is up at a fight's start as often as in real games (by its cooldown, at most r_ready_chance); 0: r_ready_chance of the time": "1: la tua suprema è pronta a inizio scontro tanto spesso quanto nelle partite reali (in base alla sua ricarica, al massimo r_ready_chance); 0: per r_ready_chance delle volte",
+ "Allies' damage on the enemies in your fight (share of the reference allies', ally_reference); an enemy they finish within 3 s of your hit is your takedown (assist)": "Danni degli alleati ai nemici del tuo scontro (quota di quelli degli alleati di riferimento, ally_reference); un nemico che finiscono entro 3 s dal tuo colpo conta come tua eliminazione (assist)",
+ "Mark (summoner spell): taken by this share of the champion's players who take it in real games, thrown on its cooldown for true damage": "Mark (incantesimo dell'evocatore): preso da questa quota dei giocatori del campione che lo prendono nelle partite reali, lanciato a ogni ricarica per danni puri",
+ "Team size": "Dimensione squadra",
+ "Fill both teams with random champions": "Riempi entrambe le squadre con campioni casuali",
+ "Leaderboards": "Classifiche",
+ "Simulated builds": "Build simulate",
+ "Tuning": "Taratura",
+ "Accuracy": "Precisione",
+ "How it works": "Come funziona"
 }

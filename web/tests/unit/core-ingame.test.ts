@@ -25,7 +25,6 @@ describe.skipIf(!process.env.CORE_SIM)("core in-game behavior", () => {
     const byId = new Map(champs.map((c) => [c.id, c]));
     const ids = (l?: { icon: string | null }[]) => (l ?? []).map((x) => today.itemId(x.icon)).filter((i) => i > 0);
     const teams = [["Malphite", "Leona", "Jinx", "Lux", "Darius"], ["Soraka", "Ahri", "Ezreal", "Garen", "Brand"]];
-    const boots = new Set(k.boots);
     const out: Record<string, Record<string, number>> = {};
     const per: Record<string, Record<string, string>> = {};
     for (const [vn, plan] of Object.entries(variants)) {

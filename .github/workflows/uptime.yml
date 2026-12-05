@@ -3,9 +3,14 @@ name: Uptime
 # Every 30 minutes, checks the live site answers and shows real content (not just the page shell or
 # the champion list). On a failure it opens one "Site down" issue (GitHub emails Nico), adds a comment
 # while it stays down, and closes the issue once the site is back. Public repo, so these runs are free.
+# Started by the site's own Worker cron at :07 and :37 (web/cloudflare-worker.js, a repository_dispatch "uptime"
+# event): GitHub ran this workflow's schedule 5 times from Dec 3 to Dec 5 instead of about 110 (2026-12-05). The
+# schedule stays as a slower backup for when the Worker itself is down or its token is missing.
 on:
+  repository_dispatch:
+    types: [uptime]
   schedule:
-    - cron: "7,37 * * * *"
+    - cron: "17 */2 * * *"
   workflow_dispatch:
 
 concurrency:

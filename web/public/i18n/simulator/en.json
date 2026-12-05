@@ -144,7 +144,7 @@
  "Longest usual fight (s)": "Longest usual fight (s)",
  "MISS": "MISS",
  "MR": "MR",
- "Mark (summoner spell): taken by this share of the champion's players who take it in real games (AramHex), thrown on its cooldown for true damage": "Mark (summoner spell): taken by this share of the champion's players who take it in real games (AramHex), thrown on its cooldown for true damage",
+ "Mark (summoner spell): taken by this share of the champion's players who take it in real games, thrown on its cooldown for true damage": "Mark (summoner spell): taken by this share of the champion's players who take it in real games, thrown on its cooldown for true damage",
  "Mayhem Fight Replay": "Mayhem Fight Replay",
  "Mayhem Teamfight": "Mayhem Teamfight",
  "Mayhem extras": "Mayhem extras",
@@ -311,5 +311,12 @@
  "{n} s": "{n} s",
  "{pct}% {what} vs default": "{pct}% {what} vs default",
  "{pct}% {what} vs the Realistic default": "{pct}% {what} vs the Realistic default",
- "{slot}: {name}. Click to see it.": "{slot}: {name}. Click to see it."
+ "{slot}: {name}. Click to see it.": "{slot}: {name}. Click to see it.",
+ "Team size": "Team size",
+ "Fill both teams with random champions": "Fill both teams with random champions",
+ "Leaderboards": "Leaderboards",
+ "Simulated builds": "Simulated builds",
+ "Tuning": "Tuning",
+ "Accuracy": "Accuracy",
+ "How it works": "How it works"
 }
