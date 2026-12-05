@@ -603,6 +603,33 @@ std::optional<double> masterwork_pick(const std::string& champ, const Ids& eligi
   return b.get(0).num() - at.get(0).num() > sim_gain_bar(Val(std::sqrt(sb * sb + sa * sa))) ? best : by_path;
 }
 
+Val masterwork_order(const Val& game, const Val& k) {
+  if (!rule("masterworkOrder") || !k.truthy() || js::lower(js::to_string(game.get("champ"))) != "ornn") return Val(nullptr);
+  const double level = js::coalesce(game.get("level"), Val(0)).num();
+  if (level < 13 || level >= 18) return Val(nullptr);
+  NumSet boots;
+  for (const auto& b : arr_or_empty(k.get("boots")).items()) boots.add(b.num());
+  struct Row { std::string champ; double item; std::optional<double> gain; };
+  std::vector<Row> rows;
+  for (const auto& a : arr_or_empty(game.get("allies")).items()) {
+    std::optional<double> item;
+    for (const auto& x : arr_or_empty(a.get("items")).items()) {
+      const double i = owned_id(x.num());
+      if (js::coalesce(k.get("recipes").get(i).get(1), Val(0)).num() >= 2000 && !boots.has(i)) { item = i; break; }
+    }
+    if (!item) continue;
+    const std::string champ = js::to_string(a.get("champ"));
+    const Val v = MASTERWORK_VALUE().get(champ_key(champ)).get(*item);
+    rows.push_back({champ, *item, v.truthy() ? std::optional<double>(v.get(0).num()) : std::nullopt});
+  }
+  if (rows.size() < 2) return Val(nullptr);
+  auto g = [](const Row& r) { return r.gain ? *r.gain : -std::numeric_limits<double>::infinity(); };
+  std::stable_sort(rows.begin(), rows.end(), [&](const Row& x, const Row& y) { return g(x) > g(y); });
+  std::vector<Val> out;
+  for (const auto& r : rows) out.push_back(Val::obj({{"champ", r.champ}, {"item", r.item}, {"gain", r.gain ? Val(*r.gain) : Val(nullptr)}}));
+  return Val(std::move(out));
+}
+
 Val slot_cue(const Val& game, const Ids& taken, const Val& path, const Val& destiny, const Val& k, const AugName& aug_name0) {
   if (!rule("slotFirst") || !k.truthy()) return Val(nullptr);
   const AugName aug_name = or_default_name(aug_name0);

@@ -1301,6 +1301,8 @@
       opts ? `<div class="cue gold">${opts}</div>` : "",
       bps,
       // slotFirst: Weapon of Destiny, King Me and Ornn upgrade the first Legendary in slots 1-6.
+      // masterworkOrder (Ornn, levels 13-17): teammates in the order to forge their Masterwork for (projected)
+      p.masterworkOrder?.length ? `<div class="cue blue" title="${esc(`Masterwork order: ${p.masterworkOrder.map((r) => `${r.champ} (${r.item.name})`).join(" > ")}. Biggest simulated gain from +1,000 gold of the slot-1 item's stats first (projected).`)}">${ico("up")} ${p.masterworkOrder.map((r) => `<img class="ii" src="${SITE}/icons/champions/${esc(r.champ)}.webp" alt="" data-drop><img class="ii" src="${src(r.item.icon ?? "")}" alt="" data-drop>`).join(" › ")}</div>` : "",
       p.slotCue ? `<div class="cue blue" title="${esc(`${p.slotCue.why}${p.slotCue.estimated ? " (estimated pick)" : ""}`)}">${p.slotCue.item.icon ? `<img class="ii" src="${src(p.slotCue.item.icon)}" alt="" data-drop>` : ""} → slot 1</div>` : "",
     ].join("");
     box.innerHTML = `<div class="box${shop ? " now" : ""}">

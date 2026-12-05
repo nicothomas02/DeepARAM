@@ -44,7 +44,7 @@ const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.77";
+export const ENGINE_VERSION = "1.4.78";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -119,6 +119,7 @@ export const RULES: Record<string, Rule> = {
   augmentConflicts: { source: "game data", on: true, why: "An augment that can't work with one you took goes last, with the reason (wiki augment text): Back to Basics seals your ultimate, so augments that need your ultimate cast are dead with it (Terror and Pentakill's DOOM added 2026-11-28, Nico: yes); ADAPt and EscAPADe convert opposite ways; you have two summoner spell slots, so Mark augments, Flash augments and augments that replace a spell can't all fit. Nico asked 2026-11-24; the longer list of possible anti-synergies is in research/augment-conflicts for his review." },
   slotFirst: { source: "game data", on: true, why: "Weapon of Destiny (when you take it), King Me (when you first enter the enemy gate) and Ornn's Masterwork (his own item at level 13; an ally's when he forges for them at levels 14-17) each upgrade the first eligible Legendary in slots 1-6 (wiki). The cue says which item to move to slot 1: for Weapon of Destiny the champion's best Weapon item (AramHex); for King Me and Ornn, estimated, the owned item the simulator gains most from +1,000 gold of its own stats (masterworkValue), else the earliest item of your build path you own. Weapon of Destiny is only offered on the first two regular screens (archive: 136 of 136 picks outside random draws; never seen on K/DA's or Superfans' extra picks, estimated), so its cue only shows while it is on offer. Nico chose 2026-11-24." },
   statSkills: { source: "assumption", on: true, why: "Aphelios's level-ups buy stats, not ability ranks (4 AD, 9% attack speed or 4.5 lethality a point; ranks 6/6/6/3). The simulator's best order is Lethality > AS > AD: at level 13 it deals 7% more than AD first, at 18 4%, and it stays first with Blunt Force, Draw Your Sword, Dual Wield, Deft and It's Critical, and with his weapon abilities' AD ratios doubled. Real games can't check it (no archived player levels AD last), so it is projected. The tip names the stat. Nico approved 2026-12-05: he chose 'Lethality > AS > AD' on the decision card. Data: web/src/data/stat-skills.json." },
+  masterworkOrder: { source: "assumption", on: true, why: "Playing Ornn, from level 13 until 18 the app lists your teammates in the order to forge their Masterwork for (he upgrades each teammate's first eligible Legendary by slot once, at his levels 14-17, within 600 units; wiki): the teammate whose slot-1 item gains most in the simulator from +1,000 gold of its own stats first (masterworkValue's table, role-weighted, each teammate's own build), then teammates without a simulator row. Each gain is relative to that teammate's own output, so a support and a carry compare by how much better each gets, not by team damage. No real-game data on upgrades exists: projected. Nico approved 2026-12-05 (his own ask: 'which teammates to upgrade masterwork items in order (first slot)')." },
   slotAlways: { source: "assumption", on: true, why: "With 2+ Legendaries and no upgrade on its way, the cue still names the owned item to keep in slot 1, so it is already there when Weapon of Destiny (while it can still be offered: no Weapon taken and under two augments), King Me or an ally Ornn's Masterwork comes. Hidden when that item is already first. Follows the items you actually own. Nico approved 2026-12-05 (his own ask): 'always choose a first slot item (not build order but inventory position) in case of wod 2nd round and/or king me'; 'if only 1 item is built it shouldn't recommend anything'. Estimated." },
   masterworkValue: { source: "assumption", on: true, why: "Nico approved 2026-12-05: he chose 'Simulator's biggest gain' on the decision card (off: King Me and Ornn use the earliest owned item of your build path). Ornn's Masterwork and King Me add 1,000 gold of an item's own upgradeable stats, split evenly (Ornn's bin 16.23: AD 35 gold, AP 20, health 2.66, armor 20, MR 18, ability haste 31.25, 1% attack speed 30; King Me's text says the same). For each champion's most common build the simulator adds that upgrade to each Legendary at level 13 (four items) and level 18 (six items), two seeds, scored by the role's fitted weights (damage, healing, crowd control and time alive). The slot-1 cue picks the owned item with the biggest gain only when it beats the path's earliest owned item past the simulator noise bar (simNoise); otherwise the path's item. No real-game data on upgrades exists, so this is projected (estimated). research/slot-first/masterwork_value.py." },
   hasteMath: { source: "game data", on: true, why: "Cooldowns shorten by haste / (100 + haste): a note, not advice." },
@@ -1439,6 +1440,30 @@ export function masterworkPick(champ: string, eligible: number[], byPath: number
 }
 
 /**
+ * masterworkOrder: on Ornn's own app, from his level 13 until 18 (he forges for each teammate once, at levels 14-17,
+ * on their first eligible Legendary by slot), the teammates in the order to forge for: the biggest simulated gain from
+ * +1,000 gold of their slot-1 item's own stats first (masterworkValue's table), teammates without a simulator row after
+ * them in team order. Null with fewer than two teammates holding a Legendary. Projected.
+ */
+export function masterworkOrder(game: GameState, k: Kinds | null): { champ: string; item: number; gain: number | null }[] | null {
+  if (!RULES.masterworkOrder.on || !k || game.champ.toLowerCase() !== ORNN) return null;
+  const level = game.level ?? 0;
+  if (level < 13 || level >= 18) return null;
+  const boots = new Set(k.boots ?? []);
+  const rows: { champ: string; item: number; gain: number | null }[] = [];
+  for (const a of game.allies ?? []) {
+    const item = (a.items ?? []).map(ownedId).find((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !boots.has(i));
+    if (item === undefined) continue;
+    const v = MASTERWORK_VALUE[champKey(a.champ)]?.[String(item)];
+    rows.push({ champ: a.champ, item, gain: v ? v[0] : null });
+  }
+  if (rows.length < 2) return null;
+  const g = (r: { gain: number | null }) => r.gain ?? -Infinity;
+  rows.sort((x, y) => (g(y) > g(x) ? 1 : g(y) < g(x) ? -1 : 0));
+  return rows;
+}
+
+/**
  * slotFirst: Weapon of Destiny, King Me and Ornn's Masterwork upgrade the first eligible Legendary in slots 1-6. When the
  * item you'd want upgraded isn't the first one, say which to move to slot 1. `owned` is in slot order; `path` is the
  * build path, most important first; `destiny` the champion's best Weapon of Destiny item. slotAlways: with no upgrade on
@@ -2033,6 +2058,8 @@ export type Plan = {
   skillSplit?: OverlayChamp["skillSplit"];
   /** slotFirst: move this owned item to slot 1 before an effect upgrades your first Legendary. */
   slotCue: { item: Named; why: string; estimated: boolean } | null;
+  /** masterworkOrder (Ornn only): teammates in the order to forge their Masterwork for, with their slot-1 item. */
+  masterworkOrder: { champ: string; item: Named; gain: number | null }[] | null;
   /** Items and augments whose value grows with enemy armor, magic resist or health, checked against this game. */
   breakpoints: Breakpoint[];
   /** Path items an augment you took put there (converter, lean-in or augmentOpens), with that augment; projected:
@@ -3533,6 +3560,12 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       applied("slotFirst");
       const it = path.find((x) => itemId(x.icon) === c.item) ?? { name: k?.recipes[c.item]?.[0] ?? `#${c.item}`, icon: `${c.item}.png` };
       return { item: it, why: c.why, estimated: c.estimated };
+    })(),
+    masterworkOrder: (() => {
+      const o = masterworkOrder(game, k);
+      if (!o) return null;
+      applied("masterworkOrder");
+      return o.map((r) => ({ champ: r.champ, item: { name: k?.recipes[r.item]?.[0] ?? `#${r.item}`, icon: `${r.item}.png` }, gain: r.gain }));
     })(),
   };
 }

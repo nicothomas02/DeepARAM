@@ -39,6 +39,7 @@ import {
   skillUp,
   slotCue,
   masterworkPick,
+  masterworkOrder,
   MASTERWORK_VALUE,
   destinyFor,
   destinyContext,
@@ -1638,6 +1639,28 @@ describe("slotFirst", () => {
       expect(slotCue(g({}), [], path, 3031, kinds, name)).toBeNull();
     } finally {
       RULES.slotAlways.on = true;
+    }
+  });
+
+  it("masterworkOrder: playing Ornn at 13-17, teammates by their slot-1 item's simulated Masterwork gain", () => {
+    MASTERWORK_VALUE.alpha = { "3031": [3, 0.2] };
+    MASTERWORK_VALUE.bravo = { "3094": [8, 0.2] };
+    try {
+      const allies = [
+        { champ: "Alpha", level: 12, items: [3006, 3031, 3094] },
+        { champ: "Charlie", level: 12, items: [3036] },
+        { champ: "Bravo", level: 12, items: [3094, 3031] },
+        { champ: "Delta", level: 12, items: [3006] },
+      ];
+      const ornn = (level: number) => masterworkOrder({ champ: "Ornn", items: [], level, allies }, kinds);
+      expect(ornn(14)?.map((r) => [r.champ, r.item, r.gain])).toEqual([["Bravo", 3094, 8], ["Alpha", 3031, 3], ["Charlie", 3036, null]]);
+      expect(ornn(12)).toBeNull();
+      expect(ornn(18)).toBeNull();
+      expect(masterworkOrder({ champ: "Ashe", items: [], level: 14, allies }, kinds)).toBeNull();
+      expect(masterworkOrder({ champ: "Ornn", items: [], level: 14, allies: allies.slice(1, 2) }, kinds)).toBeNull();
+    } finally {
+      delete MASTERWORK_VALUE.alpha;
+      delete MASTERWORK_VALUE.bravo;
     }
   });
 

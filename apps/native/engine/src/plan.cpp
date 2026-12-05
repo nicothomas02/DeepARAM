@@ -3117,6 +3117,22 @@ Val PlanRun::result() {
     }
   }
   out.set("slotCue", cue);
+  Val order = Val(nullptr);
+  {
+    const Val o = masterwork_order(game, k);
+    if (o.truthy()) {
+      applied("masterworkOrder");
+      std::vector<Val> rows;
+      for (const Val& r : o.items()) {
+        const Val item = r.get("item");
+        rows.push_back(Val::obj({{"champ", r.get("champ")},
+                                 {"item", Val::obj({{"name", js::coalesce(k.get("recipes").get(item.num()).get(0), Val("#" + sv(item)))}, {"icon", Val(sv(item) + ".png")}})},
+                                 {"gain", r.get("gain")}}));
+      }
+      order = Val(std::move(rows));
+    }
+  }
+  out.set("masterworkOrder", order);
   return out;
 }
 
