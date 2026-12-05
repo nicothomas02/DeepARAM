@@ -165,7 +165,8 @@ describe("every build style's path", () => {
     const ez = championPage("Ezreal")!.builds;
     const ap = ez.find((b) => b.style === "ap");
     if (ap) expect(ap.share).toBeLessThan(0.7);
-  });
+    // builds every champion's page: past the 5 s default on a busy CI runner (12-05), like the other all-champion tests
+  }, 120000);
 });
 
 describe("champion card builds by style", () => {
