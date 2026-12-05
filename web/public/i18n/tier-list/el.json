@@ -122,5 +122,15 @@
  "Draw Your Sword makes a ranged champion count as melee.": "Το «Τράβα Το Σπαθί Σου» κάνει έναν πρωταθλητή εξ αποστάσεως να μετράει ως πρωταθλητής εξ επαφής.",
  "Fun builds": "Builds για πλάκα",
  "Amber": "Κεχριμπαρί",
- "pick rate: fewer than 10,000 games behind the row, so its win rate could be off by about 1 point.": "ποσοστό επιλογής: λιγότεροι από 10.000 αγώνες πίσω από τη σειρά, άρα το ποσοστό νίκης μπορεί να αποκλίνει περίπου 1 μονάδα."
+ "pick rate: fewer than 10,000 games behind the row, so its win rate could be off by about 1 point.": "ποσοστό επιλογής: λιγότεροι από 10.000 αγώνες πίσω από τη σειρά, άρα το ποσοστό νίκης μπορεί να αποκλίνει περίπου 1 μονάδα.",
+ "{n} games": "{n} παιχνίδια",
+ "Team shapes": "Σχήματα ομάδων",
+ "None: {tag}": "Κανένας: {tag}",
+ "Frontline": "Πρώτη γραμμή",
+ "Frontline ×1": "Πρώτη γραμμή ×1",
+ "Frontline ×2+": "Πρώτη γραμμή ×2+",
+ "Teams like this won {p}%": "Τέτοιες ομάδες κέρδισαν {p}%",
+ "Teams like this won {p}% (± {r} points, 95% range) of {n} games": "Τέτοιες ομάδες κέρδισαν {p}% (± {r} μονάδες, εύρος 95%) από {n} παιχνίδια",
+ "From {n} whole teams in real games. Teams built like this won this often; that doesn't mean the shape is why. Shapes with fewer than {min} games are left out.": "Από {n} ολόκληρες ομάδες σε πραγματικά παιχνίδια. Οι ομάδες με αυτό το σχήμα κέρδισαν τόσο συχνά· αυτό δεν σημαίνει ότι το σχήμα είναι ο λόγος. Σχήματα με λιγότερα από {min} παιχνίδια παραλείπονται.",
+ "Each augment's DeepScore compares it with the others of its rarity.": "Το DeepScore κάθε augment το συγκρίνει με τα άλλα της ίδιας σπανιότητας."
 }

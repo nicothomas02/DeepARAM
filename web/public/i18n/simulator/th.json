@@ -312,5 +312,12 @@
  "INVULNERABLE": "อมตะ",
  "UNTARGETABLE": "ไม่สามารถเลือกเป็นเป้าหมาย",
  "INVISIBLE": "ล่องหน",
- "CAMOUFLAGED": "พรางตัว"
+ "CAMOUFLAGED": "พรางตัว",
+ "Team size": "ขนาดทีม",
+ "Fill both teams with random champions": "เติมทั้งสองทีมด้วยแชมเปี้ยนแบบสุ่ม",
+ "Leaderboards": "กระดานผู้นำ",
+ "Simulated builds": "บิลด์จำลอง",
+ "Tuning": "การปรับจูน",
+ "Accuracy": "ความแม่นยำ",
+ "How it works": "วิธีการทำงาน"
 }

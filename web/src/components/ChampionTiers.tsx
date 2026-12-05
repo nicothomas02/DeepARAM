@@ -17,13 +17,6 @@ import { awaitingData, type PatchSchedule } from "@/lib/patch-schedule";
 // Champion tier list over a chosen patch range: the live patch (default), any set of patches, or all time.
 // The page carries only the live and previous patch; older patches load from /data/tier-history.json when picked.
 
-const TIER: Column = {
-  key: "tier",
-  label: "Tier",
-  format: "tier",
-  sortKey: "deepScore",
-  hint: TIER_HELP,
-};
 const DEEP: Column = {
   key: "deepScore",
   label: "DeepScore",
@@ -39,49 +32,22 @@ const CHANGE: Column = {
   hint: "Win rate change since the previous patch, in percentage points.",
 };
 
-// Expected win rate next patch (lib/tiers.ts next), shown for the live patch alone: the settings were fitted
-// to predict the next patch from the latest one.
-const NEXT: Column = {
-  key: "next",
-  label: "Next patch",
-  format: "pct",
-  rangeKeys: ["next_lo", "next_hi"],
-  hint: "Expected win rate next patch if the champion isn't changed, fitted on how win rates moved between past patches. Detailed view adds the range it lands in 4 times out of 5.",
-};
-
-// Phones keep tier, name, DeepScore and win rate in view; pick rate shows from 360px wide (DataTable Column.phone).
+// One layout for the Champions, Augments and Items lists (2026-12-05): name, DeepScore (its ring carries the tier
+// letter, so there is no separate Tier column), how often it's played, then the list's own columns, tags last.
+// Win rate, Confident win rate and Next patch left the list: each ranked the champions the same way DeepScore does
+// (Spearman 0.998 on the live patch), so they added nothing. Game share was pick rate again (Spearman 1 with it).
 const STANDARD: Column[] = [
-  TIER,
   NAME,
   DEEP,
-  { key: "win_rate", label: "Win rate", format: "pct", gamesKey: "sample" },
-  // No "?" on the standard pick rate header: it cost the name column its room on phones. The amber cell has its own hover.
-  { key: "pick_rate", label: "Pick rate", format: "pct", phone: "wide", fewKey: "few" },
+  { key: "pick_rate", label: "Pick rate", format: "pct", fewKey: "few", hint: "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point." },
 ];
 
-// Every stat in one table, the most useful on the left: rank, win and pick rates first, the finer numbers to the right.
+// The detailed view adds the finer numbers, each ranking the champions differently from DeepScore.
 const ADVANCED: Column[] = [
-  TIER,
-  NAME,
-  DEEP,
-  { key: "win_rate", label: "Raw win rate", format: "pct", gamesKey: "sample" },
-  { key: "pick_rate", label: "Pick rate", format: "pct", fewKey: "few", hint: "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point." },
-  {
-    key: "score",
-    label: "Confident win rate",
-    format: "pct",
-    hint: "The low end of the expected win rate next patch, one typical miss below it. DeepScore ranks on this.",
-  },
   { key: "damage", label: "Damage share", format: "pct" },
   { key: "tank", label: "Damage taken", format: "pct" },
   { key: "kp", label: "Kill part.", format: "pct" },
   { key: "dead", label: "Time dead", format: "sec" },
-  {
-    key: "share",
-    label: "Game share",
-    format: "pct",
-    hint: "Estimated share of all games in the chosen patches, from pick rate and days.",
-  },
 ];
 
 // Estimated power curve (lib/estimates.ts powerCurve), sorted by the scaling score behind the label.
@@ -409,7 +375,6 @@ export default function ChampionTiers({
   };
   const showMulti = picked.size > 1;
   const showChange = !showMulti && Boolean(before);
-  const showNext = one === live && stats.some((c) => c.next !== undefined);
   const moversOn = sort === MOVERS && same([live]);
   // The dropdown's own label names the range in use, so phones need only this one control.
   const rangeLabel = moversOn
@@ -613,18 +578,16 @@ export default function ChampionTiers({
             ...STANDARD,
             // Game counts sit beside the pick rate (Nico 2026-12-05: "show the game count now that the data has it").
             ...(games && one === live ? [{ ...GAMES, phone: "hide" as const }] : []),
-            ...(showNext ? [{ ...NEXT, phone: "hide" as const }] : []),
             ...(showChange ? [{ ...CHANGE, phone: "hide" as const }] : []),
             { ...tagCol, phone: "hide" },
           ]}
           advancedColumns={[
-            ...ADVANCED.slice(0, 5),
-            ...(showNext ? [NEXT] : []),
-            ...(showChange ? [CHANGE] : []),
+            ...STANDARD,
             ...(games && one === live ? [GAMES] : []),
+            ...(showChange ? [CHANGE] : []),
             ...(Object.keys(scaling).length ? [CURVE] : []),
             ...(Object.keys(reliance).length ? [RELIANCE] : []),
-            ...ADVANCED.slice(5),
+            ...ADVANCED,
             tagCol,
           ]}
           rows={shownRows}

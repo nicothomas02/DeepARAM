@@ -579,6 +579,30 @@ const NumMap<Ids>& UPGRADES() {
   return m;
 }
 
+const Val& MASTERWORK_VALUE() {
+  static const Val v = data("masterwork-value").get("champions");
+  return v;
+}
+
+std::optional<double> masterwork_pick(const std::string& champ, const Ids& eligible, std::optional<double> by_path) {
+  const Val row = rule("masterworkValue") ? MASTERWORK_VALUE().get(champ_key(champ)) : Val();
+  if (!row.truthy()) return by_path;
+  const Val at = by_path ? row.get(*by_path) : Val();
+  if (by_path && !at.truthy()) return by_path;
+  std::optional<double> best;
+  double top = -std::numeric_limits<double>::infinity();
+  for (const double i : eligible) {
+    const Val v = row.get(i);
+    if (v.truthy() && v.get(0).num() > top) { top = v.get(0).num(); best = i; }
+  }
+  if (!best || !at.truthy()) return best ? best : by_path;
+  if (*best == *by_path) return by_path;
+  const Val b = row.get(*best);
+  const double sb = js::coalesce(b.get(1), Val(0)).num();
+  const double sa = js::coalesce(at.get(1), Val(0)).num();
+  return b.get(0).num() - at.get(0).num() > sim_gain_bar(Val(std::sqrt(sb * sb + sa * sa))) ? best : by_path;
+}
+
 Val slot_cue(const Val& game, const Ids& taken, const Val& path, const Val& destiny, const Val& k, const AugName& aug_name0) {
   if (!rule("slotFirst") || !k.truthy()) return Val(nullptr);
   const AugName aug_name = or_default_name(aug_name0);
@@ -596,20 +620,26 @@ Val slot_cue(const Val& game, const Ids& taken, const Val& path, const Val& dest
     const double i = owned_id(item_id(it.get("icon")));
     if (includes(eligible, i)) { by_path = i; break; }
   }
+  const std::optional<double> upgrade = masterwork_pick(js::to_string(game.get("champ")), eligible, by_path);
   auto cue = [&](std::optional<double> target, const std::string& why, bool estimated) {
     return target && *target != first ? Val::obj({{"item", *target}, {"why", why}, {"estimated", estimated}}) : Val(nullptr);
   };
-  if (has_num(arr_or_empty(game.get("offer")), WEAPON_OF_DESTINY) && !destiny.is_null() && destiny.is_num() && includes(eligible, destiny.n))
+  const bool destiny_owned = !destiny.is_null() && destiny.is_num() && includes(eligible, destiny.n);
+  if (has_num(arr_or_empty(game.get("offer")), WEAPON_OF_DESTINY) && destiny_owned)
     return cue(destiny.n, "Before taking " + aug_name(WEAPON_OF_DESTINY) + ": it goes on your first Legendary (slots 1-6)", false);
   const bool me = js::lower(js::to_string(game.get("champ"))) == "ornn";
-  bool ornn_ally = false;
+  Val ornn;
   for (const auto& a : arr_or_empty(game.get("allies")).items())
-    if (js::lower(js::to_string(a.get("champ"))) == "ornn" && a.get("level").num() >= 13 && a.get("level").num() <= 17) { ornn_ally = true; break; }
+    if (js::lower(js::to_string(a.get("champ"))) == "ornn") { ornn = a; break; }
   const double level = js::coalesce(game.get("level"), Val(0)).num();
-  if ((me && level >= 11 && level < 13) || (!me && ornn_ally))
-    return cue(by_path, me ? "Masterwork at level 13 upgrades your first Legendary (slots 1-6)" : "Ornn's Masterwork upgrades your first Legendary (slots 1-6)", true);
-  if (includes(taken, KING_ME)) return cue(by_path, aug_name(KING_ME) + " upgrades your first Legendary when you enter the enemy gate", true);
-  return Val(nullptr);
+  if ((me && level >= 11 && level < 13) || (!me && ornn.truthy() && ornn.get("level").num() >= 13 && ornn.get("level").num() <= 17))
+    return cue(upgrade, me ? "Masterwork at level 13 upgrades your first Legendary (slots 1-6)" : "Ornn's Masterwork upgrades your first Legendary (slots 1-6)", true);
+  if (includes(taken, KING_ME)) return cue(upgrade, aug_name(KING_ME) + " upgrades your first Legendary when you enter the enemy gate", true);
+  if (!rule("slotAlways")) return Val(nullptr);
+  if (!includes(taken, WEAPON_OF_DESTINY) && taken.size() < 2 && destiny_owned)
+    return cue(destiny.n, "In case " + aug_name(WEAPON_OF_DESTINY) + " is offered: it upgrades your first Legendary (slots 1-6)", true);
+  if (!me && ornn.truthy() && ornn.get("level").num() < 13) return cue(upgrade, "Ornn's Masterwork (his levels 14-17) upgrades your first Legendary (slots 1-6)", true);
+  return cue(upgrade, "In case of " + aug_name(KING_ME) + " or an ally Ornn: they upgrade your first Legendary (slots 1-6)", true);
 }
 
 const Val& LEAN_IN() {

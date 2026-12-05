@@ -75,6 +75,23 @@ int main() {
       auto me = host.eval_json("!!liveGame(live, 0, [], null)", &e2);
       CHECK(me && *me == "true");
     }
+    // Viego: Live Client Data names a possessing Viego after his victim; the champion stays the most seen one and
+    // skill levels never drop or follow the borrowed abilities (unusual kits audit 2026-12-05)
+    {
+      std::string e3;
+      auto vg = host.eval_json(
+          "(() => { const mk = (t, me, sk) => ({gameData:{gameTime:t},activePlayer:{riotId:'V#1',abilities:"
+          "{Q:{abilityLevel:sk[0]},W:{abilityLevel:sk[1]},E:{abilityLevel:sk[2]},R:{abilityLevel:sk[3]}}},"
+          "allPlayers:[{riotId:'V#1',team:'ORDER',level:9,rawChampionName:'game_character_displayname_'+me,items:[]}]});"
+          " for (let t = 1; t <= 60; t++) liveGame(mk(t, 'Viego', [3,1,1,1]), t, [], null);"
+          " const a = liveGame(mk(61, 'Malphite', [0,0,0,0]), 61, [], null);"
+          " const b = liveGame(mk(62, 'Viego', [3,2,1,0]), 62, [], null);"
+          " const c = liveGame(mk(1, 'Ornn', [1,0,0,0]), 1, [], null);"
+          " return [a.champ, a.skills, b.champ, b.skills, c.champ, c.skills]; })()",
+          &e3);
+      CHECK(vg && *vg == R"(["Viego",[3,1,1,1],"Viego",[3,2,1,1],"Ornn",[1,0,0,0]])");
+      if (vg) std::fprintf(stderr, "%s\n", vg->c_str());
+    }
     // the re-plan key ignores the clock, gold and score
     auto k1 = host.eval_json("liveKey(live)", &err);
     CHECK(host.eval_json("(live.activePlayer.currentGold = 2000, live.allPlayers[0].scores.kills = 9, 0)", &err));

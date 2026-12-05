@@ -159,7 +159,7 @@ function HowItWorks() {
         <p>
           <T ns={NS} v={{ s: pct(ahead.samplingCoverage) }}>
             {
-              "A range built from game counts alone would have held next patch's win rate only {s}% of the time at 95%: from patch to patch the game drifts far more than luck can explain. That is why the Tier List shows a Next patch range rather than a sampling range."
+              "A range built from game counts alone would have held next patch's win rate only {s}% of the time at 95%: from patch to patch the game drifts far more than luck can explain. That is why DeepScore ranks on the expected win rate next patch rather than a sampling range."
             }
           </T>
         </p>
@@ -365,9 +365,9 @@ function HowItWorks() {
           is inside it 95% of the time. When that range is wider than 5 points
           either way, the page tags the win rate Few games, and under 10 games
           Too few games. In the Detailed view the ± range is shown next to the
-          number. That range covers this patch&apos;s games only; the Tier
-          List&apos;s Next patch column adds the expected win rate next patch
-          and, in the Detailed view, the range it lands in 4 times out of 5.
+          number. That range covers this patch&apos;s games only; DeepScore
+          ranks on the expected win rate next patch, one typical miss below
+          it.
         </T>
       </p>
       <h2>

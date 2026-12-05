@@ -57,3 +57,17 @@ function toRows(teams: Team[] | undefined): TeamRow[] {
     ];
   });
 }
+
+/** One team shape from real games (data/estimates/team_shapes.py): frontliners (0, 1 or 2+), a Marksman or not, a
+ *  Controller or not, and how teams built that way did. Only shapes with the script's MIN_GAMES team-games are listed. */
+export type TeamShape = { frontline: number; marksman: boolean; controller: boolean; games: number; winRate: number; range: number };
+
+export function teamShapes(): { shapes: TeamShape[]; teams: number; minGames: number } {
+  type File = { teams: number; min_games: number; shapes: { frontline: number; marksman: boolean; controller: boolean; games: number; win_rate: number; range95: number }[] };
+  const file = readRepoJson<File>("data/estimates/team_shapes.json");
+  return {
+    shapes: (file?.shapes ?? []).map((s) => ({ frontline: s.frontline, marksman: s.marksman, controller: s.controller, games: s.games, winRate: s.win_rate, range: s.range95 })),
+    teams: file?.teams ?? 0,
+    minGames: file?.min_games ?? 0,
+  };
+}

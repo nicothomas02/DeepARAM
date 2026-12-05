@@ -312,5 +312,12 @@
  "INVULNERABLE": "KEBAL",
  "UNTARGETABLE": "TAK BISA DITARGET",
  "INVISIBLE": "TAK TERLIHAT",
- "CAMOUFLAGED": "KAMUFLASE"
+ "CAMOUFLAGED": "KAMUFLASE",
+ "Team size": "Ukuran tim",
+ "Fill both teams with random champions": "Isi kedua tim dengan champion acak",
+ "Leaderboards": "Papan peringkat",
+ "Simulated builds": "Build simulasi",
+ "Tuning": "Penyetelan",
+ "Accuracy": "Akurasi",
+ "How it works": "Cara kerjanya"
 }

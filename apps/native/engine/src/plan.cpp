@@ -2687,9 +2687,16 @@ void PlanRun::tips_part() {
   sp = split_for(styleOrder.get("length").truthy() ? styleOrder : champ.get("skills"),
                  !augSkill.truthy() && !route.truthy() && !styleOrder.get("length").truthy() ? champ0.get("skillSplit") : Val(), taken);
   if (sp.get("tipped").truthy()) applied("splitAugments");
-  const std::string point = skill_up(sp.get("order"), js::coalesce(game.get("skills"), Val::arr()), game.get("level").num_or(0), taken, gchamp,
-                                     route.get("eRank").num_or(5), sp.get("split"), champ0.get("ranks"));
-  if (!point.empty()) tips.push_back(Val::obj({{"rank", Val(1)}, {"kind", Val("skill")}, {"text", Val(point)}}));
+  // statSkills: a kit whose level-ups buy stats (Aphelios) buys them in the simulator's order, and the tip names the stat.
+  static const Val STAT_SKILLS = data("stat-skills").get("champions");
+  const Val stat = rule("statSkills") ? STAT_SKILLS.get(gkey) : Val();
+  const std::string point = skill_up(stat.truthy() ? stat.get("order") : sp.get("order"), js::coalesce(game.get("skills"), Val::arr()), game.get("level").num_or(0), taken, gchamp,
+                                     route.get("eRank").num_or(5), stat.truthy() ? Val() : sp.get("split"), champ0.get("ranks"));
+  if (stat.truthy() && !point.empty()) applied("statSkills");
+  const Val label = stat.truthy() && !point.empty() ? stat.get("labels").get(point) : Val();
+  if (!point.empty())
+    tips.push_back(label.truthy() ? Val::obj({{"rank", Val(1)}, {"kind", Val("skill")}, {"text", Val(point)}, {"label", label}})
+                                  : Val::obj({{"rank", Val(1)}, {"kind", Val("skill")}, {"text", Val(point)}}));
   const std::string shop = game.get("dead").truthy() ? "You're dead: a good time to shop." : game.get("t").num_or(999) < 60 ? "In base: a good time to shop." : "";
   if (!shop.empty()) tips.push_back(Val::obj({{"rank", Val(0)}, {"kind", Val("shop")}, {"text", Val(shop)}}));
   if (rule("shopTips") && !shop.empty() && k.truthy() && !next.empty()) {

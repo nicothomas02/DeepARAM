@@ -55,6 +55,8 @@ set(ENGINE_DATA
   ${ENGINE_WEB_DATA}/grit-stacks.json
   ${ENGINE_WEB_DATA}/crit-overcap.json
   ${ENGINE_WEB_DATA}/kit-lists.json
+  ${ENGINE_WEB_DATA}/masterwork-value.json
+  ${ENGINE_WEB_DATA}/stat-skills.json
   ${ENGINE_WEB_DATA}/breakpoints.json
   ${ENGINE_WEB_DATA}/pen-breakpoints.json
   ${ENGINE_WEB_DATA}/boots-tradeoff.json

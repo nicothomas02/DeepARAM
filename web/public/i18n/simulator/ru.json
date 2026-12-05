@@ -312,5 +312,12 @@
  "INVULNERABLE": "НЕУЯЗВИМ",
  "UNTARGETABLE": "НЕВОЗМОЖНО ВЫБРАТЬ ЦЕЛЬЮ",
  "INVISIBLE": "НЕВИДИМ",
- "CAMOUFLAGED": "ЗАМАСКИРОВАН"
+ "CAMOUFLAGED": "ЗАМАСКИРОВАН",
+ "Team size": "Размер команды",
+ "Fill both teams with random champions": "Заполнить обе команды случайными чемпионами",
+ "Leaderboards": "Таблицы лидеров",
+ "Simulated builds": "Смоделированные сборки",
+ "Tuning": "Настройка",
+ "Accuracy": "Точность",
+ "How it works": "Как это работает"
 }
