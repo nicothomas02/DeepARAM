@@ -22,6 +22,7 @@ pub(crate) use owner_off::{archive, phone, replay};
 mod replay;
 mod review;
 mod sharing;
+mod tooltip;
 mod updater;
 
 use std::{fs, path::PathBuf, sync::Mutex, thread, time::Duration};

@@ -56,7 +56,7 @@ fn distance(a: &str, b: &str) -> usize {
 }
 
 /// The augment a piece of text names, allowing a few misread letters on longer names (none on short ones).
-fn best_name(text: &str, names: &[(i64, String)]) -> Option<i64> {
+pub(crate) fn best_name(text: &str, names: &[(i64, String)]) -> Option<i64> {
     if text.len() < 3 {
         return None;
     }
@@ -211,6 +211,22 @@ pub fn anvil_bar() -> Option<crate::anvilbar::Bar> {
     None
 }
 
+/// Text lines where an augment's tooltip can open (tooltip.rs). None while League isn't in front.
+pub fn read_tooltip() -> Option<Vec<Line>> {
+    #[cfg(windows)]
+    return win::read_tooltip();
+    #[cfg(not(windows))]
+    None
+}
+
+/// The Tab key is down (the scoreboard is up). Only that key's state is asked for.
+pub fn tab_held() -> bool {
+    #[cfg(windows)]
+    return win::tab_held();
+    #[cfg(not(windows))]
+    false
+}
+
 /// Halves a BGRA picture (each pixel the average of four), for screens wider than the recognizer reads well.
 #[cfg_attr(not(windows), allow(dead_code))]
 pub fn halve(px: &[u8], w: usize, h: usize) -> (Vec<u8>, usize, usize) {
@@ -358,7 +374,7 @@ mod win {
             },
             System::WinRT::{RoInitialize, RO_INIT_MULTITHREADED},
             UI::{
-                Input::KeyboardAndMouse::{GetAsyncKeyState, VK_LBUTTON},
+                Input::KeyboardAndMouse::{GetAsyncKeyState, VK_LBUTTON, VK_TAB},
                 WindowsAndMessaging::{
                     FindWindowW, GetAncestor, GetClientRect, GetCursorPos, GetForegroundWindow, IsIconic,
                     WindowFromPoint, GA_ROOT,
@@ -404,6 +420,10 @@ mod win {
             let st = GetAsyncKeyState(i32::from(VK_LBUTTON.0)) as u16;
             Some((st & 0x8000 != 0, st & 1 != 0, at.x, at.y))
         }
+    }
+
+    pub fn tab_held() -> bool {
+        unsafe { GetAsyncKeyState(i32::from(VK_TAB.0)) as u16 & 0x8000 != 0 }
     }
 
     pub fn pointer_at() -> Option<(i32, i32)> {
@@ -505,6 +525,12 @@ mod win {
     pub fn read_hud() -> Option<Vec<Line>> {
         let (gx, gy, gw, gh) = game_window()?;
         read_area(hud_area(gx, gy, gw, gh))
+    }
+
+    pub fn read_tooltip() -> Option<Vec<Line>> {
+        let (gx, gy, gw, gh) = game_window()?;
+        let (l, t, w, h) = crate::tooltip::area(gw, gh);
+        read_area((gx + l, gy + t, w, h))
     }
 
     pub fn hud_slots() -> Option<Vec<Vec<f32>>> {

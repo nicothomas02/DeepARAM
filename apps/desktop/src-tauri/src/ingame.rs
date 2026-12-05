@@ -75,6 +75,8 @@ pub struct State {
     anvil_queued: u32,
     /// The last HUD check's answer (hud.rs): a pick is marked from the HUD only when two checks in a row agree.
     hud_seen: Option<(usize, i64)>,
+    /// The last augment tooltip read (tooltip.rs) and the scoreboard cell under the pointer, so each is logged once.
+    tip_seen: Option<(crate::tooltip::Tip, Option<(u8, u8, u8)>)>,
     names: Option<Vec<(i64, String)>>,
     /// This game's card reads, for opt-in sharing (sharing::keep_offers): [game seconds, level, cards], and when the
     /// game started (Unix seconds).
@@ -229,6 +231,23 @@ fn record_anvil(
     }
 }
 
+/// An augment tooltip read, for the owner's offers log: game seconds, the augment, its running totals and, when the
+/// pointer was on a Tab scoreboard cell, which one ([side 0 left / 1 right, row, slot]; labels that cell's icon).
+fn record_tip(app: &AppHandle, gt: u64, tip: &crate::tooltip::Tip, cell: Option<(u8, u8, u8)>) {
+    let Ok(base) = app.path().app_data_dir() else { return };
+    if !crate::owner_dir(&base) {
+        return;
+    }
+    let dir = base.join("offers");
+    let _ = std::fs::create_dir_all(&dir);
+    let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
+    let stats: serde_json::Map<String, Value> = tip.stats.iter().map(|(k, v)| (k.clone(), (*v).into())).collect();
+    let line = serde_json::json!({"t": ms, "tooltip": tip.id, "stats": stats, "cell": cell, "at": gt});
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join("offers.jsonl")) {
+        let _ = crate::append_line(&mut f, &line.to_string());
+    }
+}
+
 fn record(app: &AppHandle, e: &augtrack::Event) {
     let Ok(base) = app.path().app_data_dir() else { return };
     if !crate::owner_dir(&base) {
@@ -314,6 +333,7 @@ fn start(app: &AppHandle, agent: &ureq::Agent, game_time: f64) -> bool {
         s.anvil_bar = None;
         s.anvil_queued = 0;
         s.hud_seen = None;
+        s.tip_seen = None;
         s.samples.clear();
         s.next_sample = 0.0;
         s.result = None;
@@ -591,6 +611,16 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
         (s.ticks % 3 == 2 && s.track.offer.is_empty() && !cards.is_empty() && s.headliner.name != Some("Pentakill"))
             .then_some(cards)
     };
+    // An augment's tooltip while dead or with Tab held, unless an offer screen is up (Nico 2026-12-05: "tooltips on
+    // augments when possible (often check on death timer)"). Owner only: it is only logged, for now.
+    let want = (dead || augscan::tab_held())
+        && {
+            let state = app.state::<Shared>();
+            let s = state.lock().unwrap();
+            s.track.offer.is_empty()
+        }
+        && app.path().app_data_dir().is_ok_and(|b| crate::owner_dir(&b));
+    let tip = if want { read_tip(app) } else { None };
     let shown = check.and_then(|cards| Some((augscan::hud_slots()?, cards))).map(|(slots, cards)| {
         let filled = slots.iter().take_while(|v| crate::hud::filled(v)).count();
         (filled, crate::hud::last_pick(&slots, &cards), cards)
@@ -663,6 +693,15 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
                 }
             }
         }
+        if let Some(seen) = tip {
+            if s.tip_seen.as_ref() != Some(&seen) {
+                let (t, cell) = &seen;
+                let stats: Vec<_> = t.stats.iter().map(|(k, v)| serde_json::json!([k, v])).collect();
+                input_log(app, serde_json::json!({"now": now, "tooltip": t.id, "stats": stats, "cell": cell}));
+                record_tip(app, game_time.max(0.0).round() as u64, t, *cell);
+            }
+            s.tip_seen = Some(seen);
+        }
         if let Some((filled, pick, cards)) = shown {
             if s.hud_seen != pick || pick.is_some() {
                 input_log(
@@ -682,6 +721,15 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
         input_log(app, serde_json::json!({"now": now, "game": [game_time, level, dead, width]}));
     }
     sample(app, agent, game_time, &players);
+}
+
+/// The augment tooltip on screen, if any, and the Tab scoreboard cell under the pointer.
+fn read_tip(app: &AppHandle) -> Option<(crate::tooltip::Tip, Option<(u8, u8, u8)>)> {
+    let lines = augscan::read_tooltip()?;
+    let (gx, gy, gw, gh) = augscan::game_window()?;
+    let tip = crate::tooltip::parse(&lines, &names(app)?, gh)?;
+    let cell = augscan::pointer_at().and_then(|(x, y)| crate::tooltip::tab_cell(gw, gh, x - gx, y - gy));
+    Some((tip, cell))
 }
 
 fn names(app: &AppHandle) -> Option<Vec<(i64, String)>> {
