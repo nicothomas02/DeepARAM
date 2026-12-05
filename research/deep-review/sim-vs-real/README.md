@@ -197,3 +197,26 @@ The simulator moved to League's 30 Hz server tick (#930), so both fits were reru
   error 11.1 unchanged. 101 check (not used in the fit): rank 0.660 → 0.663, role-adjusted 0.676 → 0.679.
 - Still not applied: Garen (0.31) and the casters' kit cases, for the same reasons as above.
 - After Riven's Broken Wings became three casts with attacks between (#942), her gap at 0.53 is +0.9 points (58 players, inside the noise), so 0.53 stays.
+
+## Attack rates for the true 5v5 (2026-12-05)
+
+`fit_rates.py --sim-args=--team5 --split-half --trials 20` refits every champion's attack rate inside the true 5v5 (`mayhem_sim --team5`). The per-champion rates were fitted for the older team mode. In the 5v5, several of them were far off: Kha'Zix, Jayce and Yunara matched almost exactly in the older mode and missed by 6 to 7 points in the 5v5.
+
+`--split-half` is the calibration thread's rule. A champion keeps its own rate only if the rate fitted on one half of its games (crc32(game) % 2) brings the other half's gap closer to 0 than its class rate does, in both directions. Every other champion gets its class rate.
+
+Result:
+- 17 champions keep a fitted rate.
+- 28 champions that had a kit rate fall back to their class rate.
+- Output: `fit-rates-team5.json`, aggregates only.
+
+The rates live in `simulator/data/mayhem_rules.json` under `team5_attack_rates`. Only the 5v5 reads them.
+
+Archive scores, 5v5, 20 trials (skill, all games):
+
+| Score | Before | After |
+|---|---|---|
+| Share | -3.18 | -1.14 |
+| Champion | 4.14 | 16.63 |
+| Damage type | 70.75 | 70.48 |
+
+Both halves improve on share and champion. Adding the physical-share guard (champions whose fitted rate moves physical share away from real fall back to their class rate) scored worse: share -2.57, champion 9.49. So it was not used. Using the class rate for everyone scored -3.81 and 4.75.

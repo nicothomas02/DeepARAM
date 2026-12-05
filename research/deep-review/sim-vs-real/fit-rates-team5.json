@@ -1,0 +1,4320 @@
+{
+ "grid": [
+  0.25,
+  0.4,
+  0.55,
+  0.7,
+  0.85,
+  1.0
+ ],
+ "groups": 3,
+ "min_players": 30,
+ "split_min": 25,
+ "state_cuts": {
+  "mobility": 3,
+  "frontline": 2,
+  "stage": 4
+ },
+ "note": "gap = simulated minus real share of team damage, points; aggregates only",
+ "champions": {
+  "Aatrox": {
+   "players": 86,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": 7.0,
+    "0.4": 7.2,
+    "0.55": 7.3,
+    "0.7": 7.4,
+    "0.85": 7.4,
+    "1.0": 7.3
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Ahri": {
+   "players": 119,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": 5.6,
+    "0.4": 5.3,
+    "0.55": 5.2,
+    "0.7": 5.1,
+    "0.85": 4.9,
+    "1.0": 4.7
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Akali": {
+   "players": 68,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": 1.2,
+    "0.4": 1.5,
+    "0.55": 1.7,
+    "0.7": 1.7,
+    "0.85": 1.7,
+    "1.0": 1.7
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Akshan": {
+   "players": 76,
+   "current_rate": 0.6,
+   "gap_points_by_rate": {
+    "0.25": -8.9,
+    "0.4": -6.9,
+    "0.55": -5.0,
+    "0.7": -3.5,
+    "0.85": -2.0,
+    "1.0": -1.0
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1
+  },
+  "Alistar": {
+   "players": 61,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": 2.1,
+    "0.4": 2.3,
+    "0.55": 2.3,
+    "0.7": 2.3,
+    "0.85": 2.4,
+    "1.0": 2.5
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Ambessa": {
+   "players": 24,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -0.4,
+    "0.4": 0.6,
+    "0.55": 1.0,
+    "0.7": 0.9,
+    "0.85": 1.3,
+    "1.0": 1.5
+   },
+   "verdict": "thin",
+   "split_half": {
+    "class_rate": 1.0,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Amumu": {
+   "players": 61,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": 0.3,
+    "0.4": 0.4,
+    "0.55": 0.4,
+    "0.7": 0.5,
+    "0.85": 0.4,
+    "1.0": 0.4
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": 0.93,
+    "test_half1_gap_fit": 0.62,
+    "test_half1_gap_class": 0.65,
+    "fit_half1": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Anivia": {
+   "players": 37,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": 7.6,
+    "0.4": 7.5,
+    "0.55": 7.2,
+    "0.7": 7.2,
+    "0.85": 6.8,
+    "1.0": 6.7
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Annie": {
+   "players": 53,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": 2.3,
+    "0.4": 2.4,
+    "0.55": 2.1,
+    "0.7": 2.1,
+    "0.85": 2.2,
+    "1.0": 2.0
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Aphelios": {
+   "players": 54,
+   "current_rate": 0.45,
+   "gap_points_by_rate": {
+    "0.25": -6.7,
+    "0.4": -3.6,
+    "0.55": -1.1,
+    "0.7": 1.3,
+    "0.85": 3.2,
+    "1.0": 4.8
+   },
+   "fitted_rate": 0.62,
+   "physical_real": 0.913,
+   "physical_sim_now": 0.978,
+   "physical_sim_fitted": 0.977,
+   "verdict": "fit",
+   "match_state": {},
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": 0.6,
+    "test_half1_gap_fit": -0.43,
+    "test_half1_gap_class": 4.64,
+    "fit_half1": 0.63,
+    "test_half0_gap_fit": 0.38,
+    "test_half0_gap_class": 5.02,
+    "kept": true
+   },
+   "rate": 0.62
+  },
+  "Ashe": {
+   "players": 153,
+   "current_rate": 0.35,
+   "gap_points_by_rate": {
+    "0.25": -3.2,
+    "0.4": 0.1,
+    "0.55": 2.7,
+    "0.7": 4.8,
+    "0.85": 6.7,
+    "1.0": 8.4
+   },
+   "fitted_rate": 0.4,
+   "physical_real": 0.756,
+   "physical_sim_now": 0.731,
+   "physical_sim_fitted": 0.74,
+   "verdict": "keep: the gap at the current rate is within noise",
+   "match_state": {
+    "mobility": {
+     "cut": 3,
+     "low_players": 89,
+     "high_players": 64,
+     "low_rate": 0.42,
+     "high_rate": 0.37,
+     "diff_90": [
+      -0.16,
+      0.05
+     ],
+     "supported": false
+    },
+    "frontline": {
+     "cut": 2,
+     "low_players": 122,
+     "high_players": 31,
+     "low_rate": 0.4,
+     "high_rate": 0.39,
+     "diff_90": [
+      -0.1,
+      0.12
+     ],
+     "supported": false
+    },
+    "stage": {
+     "cut": 4,
+     "low_players": 93,
+     "high_players": 60,
+     "low_rate": 0.42,
+     "high_rate": 0.37,
+     "diff_90": [
+      -0.17,
+      0.03
+     ],
+     "supported": false
+    }
+   },
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": 0.39,
+    "test_half1_gap_fit": -0.34,
+    "test_half1_gap_class": 8.11,
+    "fit_half1": 0.4,
+    "test_half0_gap_fit": 0.37,
+    "test_half0_gap_class": 8.66,
+    "kept": true
+   },
+   "rate": 0.4
+  },
+  "AurelionSol": {
+   "players": 121,
+   "current_rate": 0.14,
+   "gap_points_by_rate": {
+    "0.25": 0.5,
+    "0.4": 0.2,
+    "0.55": 0.0,
+    "0.7": -0.2,
+    "0.85": -0.5,
+    "1.0": -0.6
+   },
+   "fitted_rate": 0.56,
+   "physical_real": 0.01,
+   "physical_sim_now": 0.019,
+   "physical_sim_fitted": 0.028,
+   "verdict": "kit: physical share moves away from real at the fitted rate",
+   "match_state": {
+    "mobility": {
+     "cut": 3,
+     "low_players": 67,
+     "high_players": 54,
+     "low_rate": 0.74,
+     "high_rate": 0.45,
+     "diff_90": [
+      -0.49,
+      0.39
+     ],
+     "supported": false
+    },
+    "frontline": {
+     "cut": 2,
+     "low_players": 89,
+     "high_players": 32,
+     "low_rate": 0.84,
+     "high_rate": 0.26,
+     "diff_90": [
+      -0.64,
+      0.45
+     ],
+     "supported": false
+    },
+    "stage": {
+     "cut": 4,
+     "low_players": 52,
+     "high_players": 69,
+     "low_rate": 0.8,
+     "high_rate": 0.34,
+     "diff_90": [
+      -0.47,
+      0.36
+     ],
+     "supported": false
+    }
+   },
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": 0.34,
+    "test_half1_gap_fit": 0.82,
+    "test_half1_gap_class": 0.71,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Aurora": {
+   "players": 123,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": 0.1,
+    "0.4": 0.4,
+    "0.55": 0.7,
+    "0.7": 0.9,
+    "0.85": 1.0,
+    "1.0": 1.4
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Azir": {
+   "players": 45,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": -2.1,
+    "0.4": 0.0,
+    "0.55": 1.6,
+    "0.7": 3.1,
+    "0.85": 4.3,
+    "1.0": 5.5
+   },
+   "fitted_rate": 0.4,
+   "physical_real": 0.079,
+   "physical_sim_now": 0.04,
+   "physical_sim_fitted": 0.04,
+   "verdict": "keep: the gap at the current rate is within noise",
+   "match_state": {},
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": 0.4,
+    "test_half1_gap_fit": 0.2,
+    "test_half1_gap_class": 0.15,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Bard": {
+   "players": 44,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": -3.6,
+    "0.4": -2.5,
+    "0.55": -1.4,
+    "0.7": -0.7,
+    "0.85": 0.2,
+    "1.0": 0.9
+   },
+   "fitted_rate": 0.81,
+   "physical_real": 0.272,
+   "physical_sim_now": 0.263,
+   "physical_sim_fitted": 0.329,
+   "verdict": "kit: physical share moves away from real at the fitted rate",
+   "match_state": {},
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": 0.53,
+    "test_half1_gap_fit": -3.0,
+    "test_half1_gap_class": -3.76,
+    "fit_half1": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Belveth": {
+   "players": 48,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -3.6,
+    "0.4": -3.2,
+    "0.55": -2.7,
+    "0.7": -2.1,
+    "0.85": -1.7,
+    "1.0": -1.4
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Blitzcrank": {
+   "players": 107,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": 0.4,
+    "0.4": 0.3,
+    "0.55": 0.2,
+    "0.7": 0.1,
+    "0.85": 0.1,
+    "1.0": 0.1
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Brand": {
+   "players": 111,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": 7.0,
+    "0.4": 6.7,
+    "0.55": 6.7,
+    "0.7": 6.6,
+    "0.85": 6.4,
+    "1.0": 6.3
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Braum": {
+   "players": 41,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -2.2,
+    "0.4": -1.8,
+    "0.55": -1.5,
+    "0.7": -1.1,
+    "0.85": -0.9,
+    "1.0": -0.7
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Briar": {
+   "players": 70,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -2.5,
+    "0.4": -2.0,
+    "0.55": -1.5,
+    "0.7": -1.1,
+    "0.85": -0.8,
+    "1.0": -0.1
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": 0.67,
+    "test_half1_gap_fit": -3.08,
+    "test_half1_gap_class": -1.73,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Caitlyn": {
+   "players": 131,
+   "current_rate": 0.82,
+   "gap_points_by_rate": {
+    "0.25": -7.4,
+    "0.4": -5.0,
+    "0.55": -3.2,
+    "0.7": -1.5,
+    "0.85": 0.0,
+    "1.0": 1.3
+   },
+   "fitted_rate": 0.85,
+   "physical_real": 0.919,
+   "physical_sim_now": 0.923,
+   "physical_sim_fitted": 0.924,
+   "verdict": "keep: the gap at the current rate is within noise",
+   "match_state": {
+    "mobility": {
+     "cut": 3,
+     "low_players": 70,
+     "high_players": 61,
+     "low_rate": 0.84,
+     "high_rate": 0.86,
+     "diff_90": [
+      -0.18,
+      0.23
+     ],
+     "supported": false
+    },
+    "stage": {
+     "cut": 4,
+     "low_players": 76,
+     "high_players": 55,
+     "low_rate": 0.86,
+     "high_rate": 0.83,
+     "diff_90": [
+      -0.23,
+      0.17
+     ],
+     "supported": false
+    }
+   },
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": 0.65,
+    "test_half1_gap_fit": -3.88,
+    "test_half1_gap_class": -0.74,
+    "kept": false
+   },
+   "rate": 1
+  },
+  "Camille": {
+   "players": 34,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -0.0,
+    "0.4": 0.4,
+    "0.55": 0.5,
+    "0.7": 0.7,
+    "0.85": 0.8,
+    "1.0": 1.0
+   },
+   "fitted_rate": 0.26,
+   "physical_real": 0.669,
+   "physical_sim_now": 0.751,
+   "physical_sim_fitted": 0.708,
+   "verdict": "kit: the fitted rate is under 0.35",
+   "match_state": {},
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": 0.38,
+    "test_half1_gap_fit": 0.92,
+    "test_half1_gap_class": 1.34,
+    "fit_half1": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Cassiopeia": {
+   "players": 44,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": 10.0,
+    "0.4": 9.8,
+    "0.55": 9.8,
+    "0.7": 9.5,
+    "0.85": 9.4,
+    "1.0": 9.2
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Chogath": {
+   "players": 89,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": 5.0,
+    "0.4": 4.8,
+    "0.55": 4.7,
+    "0.7": 4.5,
+    "0.85": 4.3,
+    "1.0": 4.1
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Corki": {
+   "players": 59,
+   "current_rate": 1,
+   "gap_points_by_rate": {
+    "0.25": -5.3,
+    "0.4": -3.6,
+    "0.55": -2.1,
+    "0.7": -1.0,
+    "0.85": 0.2,
+    "1.0": 1.2
+   },
+   "fitted_rate": 0.82,
+   "physical_real": 0.65,
+   "physical_sim_now": 0.623,
+   "physical_sim_fitted": 0.608,
+   "verdict": "kit: physical share moves away from real at the fitted rate",
+   "match_state": {
+    "stage": {
+     "cut": 4,
+     "low_players": 29,
+     "high_players": 30,
+     "low_rate": 0.96,
+     "high_rate": 0.73,
+     "diff_90": [
+      -0.39,
+      0.2
+     ],
+     "supported": false
+    }
+   },
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1
+  },
+  "Darius": {
+   "players": 67,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": 1.3,
+    "0.4": 1.3,
+    "0.55": 1.4,
+    "0.7": 1.6,
+    "0.85": 1.7,
+    "1.0": 1.8
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Diana": {
+   "players": 45,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -5.4,
+    "0.4": -5.0,
+    "0.55": -4.7,
+    "0.7": -4.3,
+    "0.85": -4.0,
+    "1.0": -3.8
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "DrMundo": {
+   "players": 88,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -1.2,
+    "0.4": -0.7,
+    "0.55": -0.3,
+    "0.7": -0.0,
+    "0.85": 0.3,
+    "1.0": 0.4
+   },
+   "fitted_rate": 0.71,
+   "physical_real": 0.493,
+   "physical_sim_now": 0.428,
+   "physical_sim_fitted": 0.402,
+   "verdict": "kit: physical share moves away from real at the fitted rate",
+   "match_state": {
+    "mobility": {
+     "cut": 3,
+     "low_players": 45,
+     "high_players": 43,
+     "low_rate": 0.65,
+     "high_rate": 0.75,
+     "diff_90": [
+      -0.39,
+      0.55
+     ],
+     "supported": false
+    },
+    "stage": {
+     "low_players": 56,
+     "high_players": 32,
+     "low_rate": 0.6058641555528689,
+     "high_rate": null,
+     "supported": false
+    }
+   },
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Draven": {
+   "players": 72,
+   "current_rate": 0.8,
+   "gap_points_by_rate": {
+    "0.25": -7.6,
+    "0.4": -4.5,
+    "0.55": -1.6,
+    "0.7": 0.7,
+    "0.85": 2.4,
+    "1.0": 3.8
+   },
+   "fitted_rate": 0.65,
+   "physical_real": 0.947,
+   "physical_sim_now": 0.981,
+   "physical_sim_fitted": 0.981,
+   "verdict": "keep: the gap at the current rate is within noise",
+   "match_state": {
+    "mobility": {
+     "cut": 3,
+     "low_players": 40,
+     "high_players": 32,
+     "low_rate": 0.66,
+     "high_rate": 0.65,
+     "diff_90": [
+      -0.18,
+      0.14
+     ],
+     "supported": false
+    },
+    "stage": {
+     "cut": 4,
+     "low_players": 37,
+     "high_players": 35,
+     "low_rate": 0.69,
+     "high_rate": 0.62,
+     "diff_90": [
+      -0.22,
+      0.12
+     ],
+     "supported": false
+    }
+   },
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": 0.61,
+    "test_half1_gap_fit": -1.81,
+    "test_half1_gap_class": 2.78,
+    "fit_half1": 0.74,
+    "test_half0_gap_fit": 1.85,
+    "test_half0_gap_class": 4.44,
+    "kept": true
+   },
+   "rate": 0.65
+  },
+  "Ekko": {
+   "players": 78,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -0.0,
+    "0.4": -0.2,
+    "0.55": -0.3,
+    "0.7": -0.4,
+    "0.85": -0.5,
+    "1.0": -0.5
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Elise": {
+   "players": 56,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": -3.7,
+    "0.4": -3.7,
+    "0.55": -3.5,
+    "0.7": -3.6,
+    "0.85": -3.5,
+    "1.0": -3.6
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Evelynn": {
+   "players": 42,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -2.6,
+    "0.4": -2.5,
+    "0.55": -2.6,
+    "0.7": -2.7,
+    "0.85": -2.7,
+    "1.0": -2.7
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Ezreal": {
+   "players": 128,
+   "current_rate": 1,
+   "gap_points_by_rate": {
+    "0.25": -2.4,
+    "0.4": -1.7,
+    "0.55": -1.3,
+    "0.7": -0.9,
+    "0.85": -0.5,
+    "1.0": -0.3
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1
+  },
+  "Fiddlesticks": {
+   "players": 51,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": 4.9,
+    "0.4": 4.5,
+    "0.55": 4.2,
+    "0.7": 3.9,
+    "0.85": 3.8,
+    "1.0": 3.7
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Fiora": {
+   "players": 39,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -3.5,
+    "0.4": -2.4,
+    "0.55": -1.8,
+    "0.7": -1.4,
+    "0.85": -1.0,
+    "1.0": -0.5
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Fizz": {
+   "players": 70,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": 4.4,
+    "0.4": 4.3,
+    "0.55": 4.3,
+    "0.7": 4.3,
+    "0.85": 4.3,
+    "1.0": 4.2
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Galio": {
+   "players": 89,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": 2.6,
+    "0.4": 2.5,
+    "0.55": 2.4,
+    "0.7": 2.3,
+    "0.85": 2.2,
+    "1.0": 2.2
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Gangplank": {
+   "players": 90,
+   "current_rate": 0.62,
+   "gap_points_by_rate": {
+    "0.25": -5.5,
+    "0.4": -5.0,
+    "0.55": -4.6,
+    "0.7": -4.2,
+    "0.85": -4.2,
+    "1.0": -3.9
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Garen": {
+   "players": 66,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": 1.8,
+    "0.4": 2.3,
+    "0.55": 2.8,
+    "0.7": 3.3,
+    "0.85": 3.4,
+    "1.0": 3.9
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Gnar": {
+   "players": 52,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -7.7,
+    "0.4": -6.1,
+    "0.55": -4.7,
+    "0.7": -3.5,
+    "0.85": -2.5,
+    "1.0": -1.4
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Gragas": {
+   "players": 60,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": 1.1,
+    "0.4": 0.9,
+    "0.55": 0.7,
+    "0.7": 0.6,
+    "0.85": 0.5,
+    "1.0": 0.4
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Graves": {
+   "players": 78,
+   "current_rate": 1,
+   "gap_points_by_rate": {
+    "0.25": -9.7,
+    "0.4": -9.1,
+    "0.55": -8.5,
+    "0.7": -7.9,
+    "0.85": -7.3,
+    "1.0": -6.9
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1
+  },
+  "Gwen": {
+   "players": 87,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -2.4,
+    "0.4": -1.4,
+    "0.55": -0.4,
+    "0.7": 0.3,
+    "0.85": 1.0,
+    "1.0": 1.6
+   },
+   "fitted_rate": 0.63,
+   "physical_real": 0.148,
+   "physical_sim_now": 0.171,
+   "physical_sim_fitted": 0.152,
+   "verdict": "keep: the gap at the current rate is within noise",
+   "match_state": {
+    "mobility": {
+     "cut": 3,
+     "low_players": 48,
+     "high_players": 39,
+     "low_rate": 0.85,
+     "high_rate": 0.47,
+     "diff_90": [
+      -0.53,
+      0.2
+     ],
+     "supported": false
+    },
+    "stage": {
+     "cut": 4,
+     "low_players": 54,
+     "high_players": 33,
+     "low_rate": 0.51,
+     "high_rate": 0.82,
+     "diff_90": [
+      -0.23,
+      0.55
+     ],
+     "supported": false
+    }
+   },
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": 0.96,
+    "test_half1_gap_fit": 3.72,
+    "test_half1_gap_class": 3.9,
+    "fit_half1": 0.26,
+    "test_half0_gap_fit": -3.89,
+    "test_half0_gap_class": 0.19,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Hecarim": {
+   "players": 68,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -2.3,
+    "0.4": -2.1,
+    "0.55": -1.9,
+    "0.7": -2.1,
+    "0.85": -2.0,
+    "1.0": -1.9
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Heimerdinger": {
+   "players": 59,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": 0.5,
+    "0.4": 0.5,
+    "0.55": 0.6,
+    "0.7": 0.7,
+    "0.85": 1.0,
+    "1.0": 0.9
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Hwei": {
+   "players": 55,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": 3.9,
+    "0.4": 3.8,
+    "0.55": 3.7,
+    "0.7": 3.5,
+    "0.85": 3.5,
+    "1.0": 3.5
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Illaoi": {
+   "players": 37,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": 2.9,
+    "0.4": 2.7,
+    "0.55": 2.8,
+    "0.7": 2.9,
+    "0.85": 2.7,
+    "1.0": 2.8
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Irelia": {
+   "players": 73,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -4.9,
+    "0.4": -3.6,
+    "0.55": -2.6,
+    "0.7": -1.7,
+    "0.85": -1.1,
+    "1.0": -0.3
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": 0.95,
+    "test_half1_gap_fit": -1.05,
+    "test_half1_gap_class": -0.76,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Ivern": {
+   "players": 27,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": 3.8,
+    "0.4": 3.9,
+    "0.55": 4.0,
+    "0.7": 4.3,
+    "0.85": 4.4,
+    "1.0": 4.5
+   },
+   "verdict": "thin",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Janna": {
+   "players": 72,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": -0.3,
+    "0.4": -0.1,
+    "0.55": 0.0,
+    "0.7": 0.2,
+    "0.85": 0.3,
+    "1.0": 0.5
+   },
+   "fitted_rate": 0.5,
+   "physical_real": 0.115,
+   "physical_sim_now": 0.129,
+   "physical_sim_fitted": 0.148,
+   "verdict": "kit: physical share moves away from real at the fitted rate",
+   "match_state": {
+    "mobility": {
+     "low_players": 37,
+     "high_players": 35,
+     "low_rate": null,
+     "high_rate": 0.8637520537527881,
+     "supported": false
+    }
+   },
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "JarvanIV": {
+   "players": 78,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -3.3,
+    "0.4": -2.6,
+    "0.55": -2.1,
+    "0.7": -1.8,
+    "0.85": -1.5,
+    "1.0": -1.1
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Jax": {
+   "players": 48,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -2.5,
+    "0.4": -1.8,
+    "0.55": -1.3,
+    "0.7": -1.0,
+    "0.85": -0.4,
+    "1.0": 0.3
+   },
+   "fitted_rate": 0.94,
+   "physical_real": 0.538,
+   "physical_sim_now": 0.524,
+   "physical_sim_fitted": 0.519,
+   "verdict": "kit: physical share moves away from real at the fitted rate",
+   "match_state": {},
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Jayce": {
+   "players": 111,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -9.0,
+    "0.4": -8.7,
+    "0.55": -8.5,
+    "0.7": -8.3,
+    "0.85": -8.1,
+    "1.0": -7.8
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Jhin": {
+   "players": 139,
+   "current_rate": 1,
+   "gap_points_by_rate": {
+    "0.25": 0.4,
+    "0.4": 0.8,
+    "0.55": 1.3,
+    "0.7": 1.8,
+    "0.85": 2.2,
+    "1.0": 2.6
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1
+  },
+  "Jinx": {
+   "players": 120,
+   "current_rate": 0.6,
+   "gap_points_by_rate": {
+    "0.25": -9.0,
+    "0.4": -5.6,
+    "0.55": -3.0,
+    "0.7": -0.8,
+    "0.85": 1.0,
+    "1.0": 2.5
+   },
+   "fitted_rate": 0.77,
+   "physical_real": 0.88,
+   "physical_sim_now": 0.896,
+   "physical_sim_fitted": 0.904,
+   "verdict": "kit: physical share moves away from real at the fitted rate",
+   "match_state": {
+    "mobility": {
+     "cut": 3,
+     "low_players": 62,
+     "high_players": 58,
+     "low_rate": 0.87,
+     "high_rate": 0.67,
+     "diff_90": [
+      -0.33,
+      -0.04
+     ],
+     "supported": true
+    },
+    "frontline": {
+     "cut": 2,
+     "low_players": 92,
+     "high_players": 28,
+     "low_rate": 0.77,
+     "high_rate": 0.74,
+     "diff_90": [
+      -0.18,
+      0.1
+     ],
+     "supported": false
+    },
+    "stage": {
+     "cut": 4,
+     "low_players": 64,
+     "high_players": 56,
+     "low_rate": 0.72,
+     "high_rate": 0.81,
+     "diff_90": [
+      -0.11,
+      0.24
+     ],
+     "supported": false
+    }
+   },
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": 0.76,
+    "test_half1_gap_fit": -0.1,
+    "test_half1_gap_class": 2.57,
+    "fit_half1": 0.77,
+    "test_half0_gap_fit": 0.11,
+    "test_half0_gap_class": 2.49,
+    "kept": true
+   },
+   "rate": 0.77
+  },
+  "KSante": {
+   "players": 27,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -8.3,
+    "0.4": -8.1,
+    "0.55": -8.2,
+    "0.7": -8.1,
+    "0.85": -8.1,
+    "1.0": -8.3
+   },
+   "verdict": "thin",
+   "split_half": {
+    "class_rate": 1.0,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Kaisa": {
+   "players": 137,
+   "current_rate": 1,
+   "gap_points_by_rate": {
+    "0.25": -9.3,
+    "0.4": -6.7,
+    "0.55": -4.5,
+    "0.7": -2.8,
+    "0.85": -1.1,
+    "1.0": 0.4
+   },
+   "fitted_rate": 0.96,
+   "physical_real": 0.387,
+   "physical_sim_now": 0.441,
+   "physical_sim_fitted": 0.441,
+   "verdict": "keep: the gap at the current rate is within noise",
+   "match_state": {
+    "mobility": {
+     "low_players": 71,
+     "high_players": 66,
+     "low_rate": null,
+     "high_rate": 0.8130741988982834,
+     "supported": false
+    },
+    "stage": {
+     "low_players": 74,
+     "high_players": 63,
+     "low_rate": 0.8990369232848365,
+     "high_rate": null,
+     "supported": false
+    }
+   },
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": 0.83,
+    "test_half1_gap_fit": -2.93,
+    "test_half1_gap_class": -1.23,
+    "kept": false
+   },
+   "rate": 1
+  },
+  "Kalista": {
+   "players": 52,
+   "current_rate": 0.45,
+   "gap_points_by_rate": {
+    "0.25": -9.4,
+    "0.4": -4.8,
+    "0.55": -1.3,
+    "0.7": 1.7,
+    "0.85": 3.9,
+    "1.0": 5.7
+   },
+   "fitted_rate": 0.61,
+   "physical_real": 0.816,
+   "physical_sim_now": 0.82,
+   "physical_sim_fitted": 0.812,
+   "verdict": "fit",
+   "match_state": {
+    "stage": {
+     "cut": 4,
+     "low_players": 25,
+     "high_players": 27,
+     "low_rate": 0.65,
+     "high_rate": 0.58,
+     "diff_90": [
+      -0.22,
+      0.11
+     ],
+     "supported": false
+    }
+   },
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": 0.6,
+    "test_half1_gap_fit": -0.71,
+    "test_half1_gap_class": 5.36,
+    "fit_half1": 0.63,
+    "test_half0_gap_fit": 0.68,
+    "test_half0_gap_class": 5.96,
+    "kept": true
+   },
+   "rate": 0.61
+  },
+  "Karma": {
+   "players": 78,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": 1.3,
+    "0.4": 1.4,
+    "0.55": 1.4,
+    "0.7": 1.5,
+    "0.85": 1.4,
+    "1.0": 1.5
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Karthus": {
+   "players": 94,
+   "current_rate": 0.15,
+   "gap_points_by_rate": {
+    "0.25": 12.3,
+    "0.4": 11.9,
+    "0.55": 11.5,
+    "0.7": 11.1,
+    "0.85": 10.9,
+    "1.0": 10.7
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Kassadin": {
+   "players": 44,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -2.9,
+    "0.4": -3.2,
+    "0.55": -3.3,
+    "0.7": -3.4,
+    "0.85": -3.5,
+    "1.0": -3.7
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Katarina": {
+   "players": 120,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -2.1,
+    "0.4": -0.6,
+    "0.55": 0.0,
+    "0.7": 0.2,
+    "0.85": 0.4,
+    "1.0": 0.7
+   },
+   "fitted_rate": 0.55,
+   "physical_real": 0.414,
+   "physical_sim_now": 0.378,
+   "physical_sim_fitted": 0.361,
+   "verdict": "kit: physical share moves away from real at the fitted rate",
+   "match_state": {
+    "mobility": {
+     "low_players": 59,
+     "high_players": 61,
+     "low_rate": null,
+     "high_rate": 0.3579894857386262,
+     "supported": false
+    },
+    "frontline": {
+     "cut": 2,
+     "low_players": 92,
+     "high_players": 28,
+     "low_rate": 0.99,
+     "high_rate": 0.29,
+     "diff_90": [
+      -0.66,
+      0.01
+     ],
+     "supported": false
+    },
+    "stage": {
+     "low_players": 62,
+     "high_players": 58,
+     "low_rate": 0.3813345475798482,
+     "high_rate": null,
+     "supported": false
+    }
+   },
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": 0.77,
+    "test_half1_gap_fit": 0.68,
+    "test_half1_gap_class": 1.26,
+    "fit_half1": 0.44,
+    "test_half0_gap_fit": -0.8,
+    "test_half0_gap_class": 0.24,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Kayle": {
+   "players": 79,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -5.3,
+    "0.4": -2.4,
+    "0.55": 0.1,
+    "0.7": 2.2,
+    "0.85": 3.8,
+    "1.0": 5.6
+   },
+   "fitted_rate": 0.54,
+   "physical_real": 0.338,
+   "physical_sim_now": 0.329,
+   "physical_sim_fitted": 0.304,
+   "verdict": "kit: physical share moves away from real at the fitted rate",
+   "match_state": {
+    "mobility": {
+     "cut": 3,
+     "low_players": 38,
+     "high_players": 41,
+     "low_rate": 0.46,
+     "high_rate": 0.63,
+     "diff_90": [
+      0.0,
+      0.35
+     ],
+     "supported": true
+    },
+    "stage": {
+     "cut": 4,
+     "low_players": 45,
+     "high_players": 34,
+     "low_rate": 0.45,
+     "high_rate": 0.67,
+     "diff_90": [
+      0.06,
+      0.44
+     ],
+     "supported": true
+    }
+   },
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": 0.55,
+    "test_half1_gap_fit": 0.11,
+    "test_half1_gap_class": 5.66,
+    "fit_half1": 0.54,
+    "test_half0_gap_fit": -0.12,
+    "test_half0_gap_class": 5.59,
+    "kept": true
+   },
+   "rate": 0.54
+  },
+  "Kayn": {
+   "players": 54,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -2.1,
+    "0.4": -1.9,
+    "0.55": -1.9,
+    "0.7": -1.9,
+    "0.85": -1.7,
+    "1.0": -1.6
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Kennen": {
+   "players": 36,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": 7.6,
+    "0.4": 7.7,
+    "0.55": 8.0,
+    "0.7": 8.0,
+    "0.85": 8.2,
+    "1.0": 8.3
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Khazix": {
+   "players": 63,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -9.2,
+    "0.4": -8.8,
+    "0.55": -8.5,
+    "0.7": -8.4,
+    "0.85": -8.1,
+    "1.0": -7.8
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Kindred": {
+   "players": 55,
+   "current_rate": 0.63,
+   "gap_points_by_rate": {
+    "0.25": -9.6,
+    "0.4": -7.6,
+    "0.55": -5.9,
+    "0.7": -4.3,
+    "0.85": -2.7,
+    "1.0": -1.5
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1
+  },
+  "Kled": {
+   "players": 21,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -1.8,
+    "0.4": -1.1,
+    "0.55": -0.6,
+    "0.7": -0.2,
+    "0.85": 0.3,
+    "1.0": 0.6
+   },
+   "verdict": "thin",
+   "split_half": {
+    "class_rate": 1.0,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "KogMaw": {
+   "players": 66,
+   "current_rate": 0.6,
+   "gap_points_by_rate": {
+    "0.25": -2.8,
+    "0.4": -0.9,
+    "0.55": 0.7,
+    "0.7": 2.0,
+    "0.85": 3.3,
+    "1.0": 4.0
+   },
+   "fitted_rate": 0.49,
+   "physical_real": 0.323,
+   "physical_sim_now": 0.275,
+   "physical_sim_fitted": 0.261,
+   "verdict": "kit: physical share moves away from real at the fitted rate",
+   "match_state": {
+    "mobility": {
+     "cut": 3,
+     "low_players": 37,
+     "high_players": 29,
+     "low_rate": 0.43,
+     "high_rate": 0.58,
+     "diff_90": [
+      -0.15,
+      0.44
+     ],
+     "supported": false
+    },
+    "stage": {
+     "cut": 4,
+     "low_players": 34,
+     "high_players": 32,
+     "low_rate": 0.43,
+     "high_rate": 0.53,
+     "diff_90": [
+      -0.19,
+      0.37
+     ],
+     "supported": false
+    }
+   },
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": 0.53,
+    "test_half1_gap_fit": 0.88,
+    "test_half1_gap_class": -0.44,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Leblanc": {
+   "players": 54,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": 8.3,
+    "0.4": 8.1,
+    "0.55": 7.9,
+    "0.7": 7.8,
+    "0.85": 7.7,
+    "1.0": 7.5
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "LeeSin": {
+   "players": 78,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -3.1,
+    "0.4": -2.6,
+    "0.55": -2.1,
+    "0.7": -1.8,
+    "0.85": -1.4,
+    "1.0": -1.2
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Leona": {
+   "players": 69,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -4.4,
+    "0.4": -4.4,
+    "0.55": -4.3,
+    "0.7": -4.2,
+    "0.85": -4.2,
+    "1.0": -4.1
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Lillia": {
+   "players": 105,
+   "current_rate": 0.24,
+   "gap_points_by_rate": {
+    "0.25": -6.9,
+    "0.4": -7.1,
+    "0.55": -7.3,
+    "0.7": -7.4,
+    "0.85": -7.6,
+    "1.0": -7.7
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Lissandra": {
+   "players": 51,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": 0.6,
+    "0.4": 0.4,
+    "0.55": 0.2,
+    "0.7": -0.0,
+    "0.85": -0.1,
+    "1.0": -0.4
+   },
+   "fitted_rate": 0.69,
+   "physical_real": 0.03,
+   "physical_sim_now": 0.035,
+   "physical_sim_fitted": 0.047,
+   "verdict": "kit: physical share moves away from real at the fitted rate",
+   "match_state": {},
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Locke": {
+   "players": 64,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -4.3,
+    "0.4": -4.0,
+    "0.55": -3.9,
+    "0.7": -3.8,
+    "0.85": -3.7,
+    "1.0": -3.6
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Lucian": {
+   "players": 115,
+   "current_rate": 1,
+   "gap_points_by_rate": {
+    "0.25": -6.4,
+    "0.4": -5.7,
+    "0.55": -5.2,
+    "0.7": -4.7,
+    "0.85": -4.4,
+    "1.0": -4.0
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1
+  },
+  "Lulu": {
+   "players": 57,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": 1.8,
+    "0.4": 2.5,
+    "0.55": 3.0,
+    "0.7": 3.5,
+    "0.85": 4.1,
+    "1.0": 4.5
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Lux": {
+   "players": 109,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": 2.2,
+    "0.4": 2.3,
+    "0.55": 2.4,
+    "0.7": 2.4,
+    "0.85": 2.4,
+    "1.0": 2.4
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Malphite": {
+   "players": 123,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -1.0,
+    "0.4": -1.0,
+    "0.55": -1.1,
+    "0.7": -1.1,
+    "0.85": -1.1,
+    "1.0": -1.1
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Malzahar": {
+   "players": 79,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": -0.9,
+    "0.4": -1.2,
+    "0.55": -1.4,
+    "0.7": -1.6,
+    "0.85": -1.6,
+    "1.0": -1.9
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Maokai": {
+   "players": 74,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -3.0,
+    "0.4": -2.9,
+    "0.55": -3.0,
+    "0.7": -3.1,
+    "0.85": -3.1,
+    "1.0": -3.1
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "MasterYi": {
+   "players": 47,
+   "current_rate": 0.79,
+   "gap_points_by_rate": {
+    "0.25": -5.9,
+    "0.4": -2.8,
+    "0.55": 0.0,
+    "0.7": 2.2,
+    "0.85": 4.3,
+    "1.0": 6.2
+   },
+   "fitted_rate": 0.55,
+   "physical_real": 0.713,
+   "physical_sim_now": 0.837,
+   "physical_sim_fitted": 0.84,
+   "verdict": "kit: physical share moves away from real at the fitted rate",
+   "match_state": {},
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": 0.49,
+    "test_half1_gap_fit": -2.28,
+    "test_half1_gap_class": 4.69,
+    "fit_half1": 0.63,
+    "test_half0_gap_fit": 2.47,
+    "test_half0_gap_class": 7.88,
+    "kept": true
+   },
+   "rate": 0.55
+  },
+  "Mel": {
+   "players": 106,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": -6.1,
+    "0.4": -6.1,
+    "0.55": -6.1,
+    "0.7": -6.2,
+    "0.85": -6.1,
+    "1.0": -6.1
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Milio": {
+   "players": 62,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": -0.7,
+    "0.4": -0.5,
+    "0.55": -0.3,
+    "0.7": -0.3,
+    "0.85": -0.2,
+    "1.0": -0.1
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "MissFortune": {
+   "players": 128,
+   "current_rate": 1,
+   "gap_points_by_rate": {
+    "0.25": -1.3,
+    "0.4": -0.8,
+    "0.55": -0.3,
+    "0.7": 0.0,
+    "0.85": 0.4,
+    "1.0": 0.7
+   },
+   "fitted_rate": 0.68,
+   "physical_real": 0.586,
+   "physical_sim_now": 0.717,
+   "physical_sim_fitted": 0.708,
+   "verdict": "keep: the gap at the current rate is within noise",
+   "match_state": {
+    "mobility": {
+     "cut": 3,
+     "low_players": 73,
+     "high_players": 55,
+     "low_rate": 0.89,
+     "high_rate": 0.47,
+     "diff_90": [
+      -0.53,
+      0.3
+     ],
+     "supported": false
+    },
+    "stage": {
+     "cut": 4,
+     "low_players": 66,
+     "high_players": 62,
+     "low_rate": 0.93,
+     "high_rate": 0.55,
+     "diff_90": [
+      -0.56,
+      0.4
+     ],
+     "supported": false
+    }
+   },
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": 0.74,
+    "test_half1_gap_fit": 0.25,
+    "test_half1_gap_class": 0.71,
+    "fit_half1": 0.57,
+    "test_half0_gap_fit": -0.44,
+    "test_half0_gap_class": 0.61,
+    "kept": true
+   },
+   "rate": 0.68
+  },
+  "MonkeyKing": {
+   "players": 53,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -3.4,
+    "0.4": -2.5,
+    "0.55": -1.7,
+    "0.7": -1.2,
+    "0.85": -0.6,
+    "1.0": -0.0
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": 0.94,
+    "test_half1_gap_fit": -0.63,
+    "test_half1_gap_class": -0.39,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Mordekaiser": {
+   "players": 62,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -1.8,
+    "0.4": -1.8,
+    "0.55": -1.8,
+    "0.7": -1.7,
+    "0.85": -1.6,
+    "1.0": -1.5
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Morgana": {
+   "players": 121,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": 4.7,
+    "0.4": 4.5,
+    "0.55": 4.3,
+    "0.7": 4.2,
+    "0.85": 4.1,
+    "1.0": 3.9
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Naafiri": {
+   "players": 38,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -3.1,
+    "0.4": -2.8,
+    "0.55": -2.3,
+    "0.7": -1.8,
+    "0.85": -1.5,
+    "1.0": -1.2
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Nami": {
+   "players": 112,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": 5.4,
+    "0.4": 5.4,
+    "0.55": 5.4,
+    "0.7": 5.4,
+    "0.85": 5.4,
+    "1.0": 5.4
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Nasus": {
+   "players": 57,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": 3.0,
+    "0.4": 2.9,
+    "0.55": 2.8,
+    "0.7": 2.6,
+    "0.85": 2.6,
+    "1.0": 2.5
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Nautilus": {
+   "players": 95,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": 1.7,
+    "0.4": 1.6,
+    "0.55": 1.7,
+    "0.7": 1.5,
+    "0.85": 1.5,
+    "1.0": 1.5
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Neeko": {
+   "players": 53,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": 2.7,
+    "0.4": 3.2,
+    "0.55": 3.7,
+    "0.7": 4.0,
+    "0.85": 4.1,
+    "1.0": 4.4
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Nidalee": {
+   "players": 85,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": -0.7,
+    "0.4": -0.7,
+    "0.55": -0.7,
+    "0.7": -0.7,
+    "0.85": -0.8,
+    "1.0": -0.7
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Nilah": {
+   "players": 33,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -8.7,
+    "0.4": -6.7,
+    "0.55": -5.2,
+    "0.7": -4.0,
+    "0.85": -2.8,
+    "1.0": -1.8
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Nocturne": {
+   "players": 36,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": 2.2,
+    "0.4": 3.2,
+    "0.55": 4.0,
+    "0.7": 4.7,
+    "0.85": 5.4,
+    "1.0": 6.0
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Nunu": {
+   "players": 51,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": 2.8,
+    "0.4": 2.8,
+    "0.55": 2.4,
+    "0.7": 2.1,
+    "0.85": 1.9,
+    "1.0": 1.8
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Olaf": {
+   "players": 25,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -3.3,
+    "0.4": -2.0,
+    "0.55": -0.7,
+    "0.7": 0.1,
+    "0.85": 1.0,
+    "1.0": 1.8
+   },
+   "verdict": "thin",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": 0.96,
+    "test_half1_gap_fit": 3.11,
+    "test_half1_gap_class": 3.34,
+    "fit_half1": 0.41,
+    "test_half0_gap_fit": -3.97,
+    "test_half0_gap_class": 0.2,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Orianna": {
+   "players": 88,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": 2.8,
+    "0.4": 2.8,
+    "0.55": 3.0,
+    "0.7": 2.9,
+    "0.85": 3.0,
+    "1.0": 3.1
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Ornn": {
+   "players": 35,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": 0.0,
+    "0.4": 0.3,
+    "0.55": 0.2,
+    "0.7": 0.3,
+    "0.85": 0.2,
+    "1.0": 0.1
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Pantheon": {
+   "players": 64,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -1.1,
+    "0.4": -0.9,
+    "0.55": -0.5,
+    "0.7": -0.3,
+    "0.85": -0.1,
+    "1.0": 0.1
+   },
+   "fitted_rate": 0.92,
+   "physical_real": 0.891,
+   "physical_sim_now": 0.811,
+   "physical_sim_fitted": 0.81,
+   "verdict": "keep: the gap at the current rate is within noise",
+   "match_state": {},
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": 0.91,
+    "test_half1_gap_fit": -0.01,
+    "test_half1_gap_class": 0.04,
+    "fit_half1": 0.94,
+    "test_half0_gap_fit": 0.04,
+    "test_half0_gap_class": 0.15,
+    "kept": true
+   },
+   "rate": 0.92
+  },
+  "Poppy": {
+   "players": 54,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": 1.6,
+    "0.4": 1.8,
+    "0.55": 1.9,
+    "0.7": 1.8,
+    "0.85": 2.0,
+    "1.0": 1.9
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Pyke": {
+   "players": 92,
+   "current_rate": 0.46,
+   "gap_points_by_rate": {
+    "0.25": -3.8,
+    "0.4": -3.5,
+    "0.55": -3.4,
+    "0.7": -3.2,
+    "0.85": -3.0,
+    "1.0": -2.9
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Qiyana": {
+   "players": 96,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -6.9,
+    "0.4": -6.5,
+    "0.55": -6.1,
+    "0.7": -5.9,
+    "0.85": -5.6,
+    "1.0": -5.3
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Quinn": {
+   "players": 35,
+   "current_rate": 0.78,
+   "gap_points_by_rate": {
+    "0.25": -9.3,
+    "0.4": -6.9,
+    "0.55": -4.9,
+    "0.7": -3.0,
+    "0.85": -1.4,
+    "1.0": 0.1
+   },
+   "fitted_rate": 0.99,
+   "physical_real": 0.904,
+   "physical_sim_now": 0.962,
+   "physical_sim_fitted": 0.963,
+   "verdict": "keep: the gap at the current rate is within noise",
+   "match_state": {},
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": 0.85,
+    "test_half1_gap_fit": -2.41,
+    "test_half1_gap_class": -1.05,
+    "kept": false
+   },
+   "rate": 1
+  },
+  "Rakan": {
+   "players": 35,
+   "current_rate": 0.66,
+   "gap_points_by_rate": {
+    "0.25": 0.8,
+    "0.4": 0.8,
+    "0.55": 0.8,
+    "0.7": 0.8,
+    "0.85": 0.7,
+    "1.0": 0.7
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Rammus": {
+   "players": 31,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -4.7,
+    "0.4": -4.5,
+    "0.55": -4.5,
+    "0.7": -4.4,
+    "0.85": -4.3,
+    "1.0": -4.4
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "RekSai": {
+   "players": 22,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -3.5,
+    "0.4": -3.6,
+    "0.55": -3.5,
+    "0.7": -3.5,
+    "0.85": -3.2,
+    "1.0": -3.2
+   },
+   "verdict": "thin",
+   "split_half": {
+    "class_rate": 1.0,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Rell": {
+   "players": 57,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -6.0,
+    "0.4": -5.6,
+    "0.55": -5.2,
+    "0.7": -5.1,
+    "0.85": -4.9,
+    "1.0": -4.7
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Renata": {
+   "players": 56,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": -0.9,
+    "0.4": -0.1,
+    "0.55": 0.6,
+    "0.7": 1.2,
+    "0.85": 1.9,
+    "1.0": 2.3
+   },
+   "fitted_rate": 0.41,
+   "physical_real": 0.113,
+   "physical_sim_now": 0.107,
+   "physical_sim_fitted": 0.108,
+   "verdict": "keep: the gap at the current rate is within noise",
+   "match_state": {},
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": 0.46,
+    "test_half1_gap_fit": 0.46,
+    "test_half1_gap_class": 0.25,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Renekton": {
+   "players": 43,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -3.4,
+    "0.4": -3.3,
+    "0.55": -2.8,
+    "0.7": -2.5,
+    "0.85": -2.3,
+    "1.0": -2.2
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Rengar": {
+   "players": 82,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -3.6,
+    "0.4": -3.2,
+    "0.55": -2.8,
+    "0.7": -2.8,
+    "0.85": -2.5,
+    "1.0": -2.2
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Riven": {
+   "players": 58,
+   "current_rate": 0.53,
+   "gap_points_by_rate": {
+    "0.25": -2.3,
+    "0.4": -1.9,
+    "0.55": -1.4,
+    "0.7": -1.0,
+    "0.85": -0.7,
+    "1.0": -0.5
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Rumble": {
+   "players": 51,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -3.7,
+    "0.4": -3.9,
+    "0.55": -4.1,
+    "0.7": -4.3,
+    "0.85": -4.4,
+    "1.0": -4.5
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Ryze": {
+   "players": 72,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": 2.6,
+    "0.4": 2.3,
+    "0.55": 2.0,
+    "0.7": 1.8,
+    "0.85": 1.6,
+    "1.0": 1.6
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Samira": {
+   "players": 69,
+   "current_rate": 0.49,
+   "gap_points_by_rate": {
+    "0.25": -6.5,
+    "0.4": -5.6,
+    "0.55": -4.7,
+    "0.7": -3.9,
+    "0.85": -3.2,
+    "1.0": -2.6
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1
+  },
+  "Sejuani": {
+   "players": 27,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -0.2,
+    "0.4": 0.1,
+    "0.55": 0.0,
+    "0.7": 0.1,
+    "0.85": 0.0,
+    "1.0": -0.0
+   },
+   "verdict": "thin",
+   "split_half": {
+    "class_rate": 1.0,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Senna": {
+   "players": 139,
+   "current_rate": 1,
+   "gap_points_by_rate": {
+    "0.25": -3.5,
+    "0.4": -1.9,
+    "0.55": -0.4,
+    "0.7": 0.8,
+    "0.85": 1.9,
+    "1.0": 2.8
+   },
+   "fitted_rate": 0.6,
+   "physical_real": 0.887,
+   "physical_sim_now": 0.953,
+   "physical_sim_fitted": 0.957,
+   "verdict": "kit: physical share moves away from real at the fitted rate",
+   "match_state": {
+    "mobility": {
+     "cut": 3,
+     "low_players": 68,
+     "high_players": 71,
+     "low_rate": 0.54,
+     "high_rate": 0.67,
+     "diff_90": [
+      -0.07,
+      0.34
+     ],
+     "supported": false
+    },
+    "frontline": {
+     "cut": 2,
+     "low_players": 102,
+     "high_players": 37,
+     "low_rate": 0.54,
+     "high_rate": 0.78,
+     "diff_90": [
+      -0.01,
+      0.45
+     ],
+     "supported": false
+    },
+    "stage": {
+     "cut": 4,
+     "low_players": 81,
+     "high_players": 58,
+     "low_rate": 0.54,
+     "high_rate": 0.69,
+     "diff_90": [
+      -0.06,
+      0.36
+     ],
+     "supported": false
+    }
+   },
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": 0.59,
+    "test_half1_gap_fit": -0.21,
+    "test_half1_gap_class": 2.32,
+    "fit_half1": 0.62,
+    "test_half0_gap_fit": 0.31,
+    "test_half0_gap_class": 3.2,
+    "kept": true
+   },
+   "rate": 0.6
+  },
+  "Seraphine": {
+   "players": 92,
+   "current_rate": 0.64,
+   "gap_points_by_rate": {
+    "0.25": 1.4,
+    "0.4": 1.0,
+    "0.55": 0.8,
+    "0.7": 0.7,
+    "0.85": 0.5,
+    "1.0": 0.4
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Sett": {
+   "players": 105,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -1.1,
+    "0.4": -0.9,
+    "0.55": -0.5,
+    "0.7": -0.4,
+    "0.85": -0.1,
+    "1.0": 0.1
+   },
+   "fitted_rate": 0.94,
+   "physical_real": 0.677,
+   "physical_sim_now": 0.699,
+   "physical_sim_fitted": 0.698,
+   "verdict": "keep: the gap at the current rate is within noise",
+   "match_state": {
+    "mobility": {
+     "low_players": 58,
+     "high_players": 47,
+     "low_rate": null,
+     "high_rate": 0.7937499993295581,
+     "supported": false
+    },
+    "frontline": {
+     "low_players": 78,
+     "high_players": 27,
+     "low_rate": null,
+     "high_rate": 0.38929727190941144,
+     "supported": false
+    },
+    "stage": {
+     "low_players": 69,
+     "high_players": 36,
+     "low_rate": 0.5458724148132373,
+     "high_rate": null,
+     "supported": false
+    }
+   },
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": 0.94,
+    "test_half1_gap_fit": -0.01,
+    "test_half1_gap_class": 0.06,
+    "fit_half1": 0.95,
+    "test_half0_gap_fit": 0.01,
+    "test_half0_gap_class": 0.08,
+    "kept": true
+   },
+   "rate": 0.94
+  },
+  "Shaco": {
+   "players": 135,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -7.2,
+    "0.4": -6.9,
+    "0.55": -6.6,
+    "0.7": -6.3,
+    "0.85": -6.1,
+    "1.0": -5.9
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Shen": {
+   "players": 86,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -2.8,
+    "0.4": -2.5,
+    "0.55": -2.3,
+    "0.7": -2.2,
+    "0.85": -2.0,
+    "1.0": -1.9
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Shyvana": {
+   "players": 65,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": 6.9,
+    "0.4": 7.1,
+    "0.55": 7.0,
+    "0.7": 7.2,
+    "0.85": 7.3,
+    "1.0": 7.3
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Singed": {
+   "players": 106,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -4.2,
+    "0.4": -3.7,
+    "0.55": -3.7,
+    "0.7": -3.5,
+    "0.85": -3.5,
+    "1.0": -3.4
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Sion": {
+   "players": 81,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -5.3,
+    "0.4": -5.2,
+    "0.55": -5.2,
+    "0.7": -5.2,
+    "0.85": -5.2,
+    "1.0": -5.2
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Sivir": {
+   "players": 103,
+   "current_rate": 1,
+   "gap_points_by_rate": {
+    "0.25": -12.7,
+    "0.4": -10.2,
+    "0.55": -8.1,
+    "0.7": -6.3,
+    "0.85": -4.5,
+    "1.0": -3.2
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1
+  },
+  "Skarner": {
+   "players": 25,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": 4.1,
+    "0.4": 3.9,
+    "0.55": 3.5,
+    "0.7": 3.5,
+    "0.85": 3.4,
+    "1.0": 3.4
+   },
+   "verdict": "thin",
+   "split_half": {
+    "class_rate": 1.0,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Smolder": {
+   "players": 114,
+   "current_rate": 0.53,
+   "gap_points_by_rate": {
+    "0.25": -0.1,
+    "0.4": 0.8,
+    "0.55": 1.5,
+    "0.7": 2.3,
+    "0.85": 2.9,
+    "1.0": 3.3
+   },
+   "fitted_rate": 0.27,
+   "physical_real": 0.798,
+   "physical_sim_now": 0.764,
+   "physical_sim_fitted": 0.736,
+   "verdict": "kit: physical share moves away from real at the fitted rate",
+   "match_state": {
+    "mobility": {
+     "low_players": 50,
+     "high_players": 64,
+     "low_rate": null,
+     "high_rate": 0.602768713295652,
+     "supported": false
+    },
+    "frontline": {
+     "low_players": 89,
+     "high_players": 25,
+     "low_rate": null,
+     "high_rate": 0.3946925690012353,
+     "supported": false
+    },
+    "stage": {
+     "low_players": 56,
+     "high_players": 58,
+     "low_rate": 0.6738467836097969,
+     "high_rate": null,
+     "supported": false
+    }
+   },
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": 0.41,
+    "test_half1_gap_fit": 1.83,
+    "test_half1_gap_class": 4.54,
+    "fit_half1": null,
+    "kept": false
+   },
+   "rate": 1
+  },
+  "Sona": {
+   "players": 84,
+   "current_rate": 0.73,
+   "gap_points_by_rate": {
+    "0.25": -1.8,
+    "0.4": -1.7,
+    "0.55": -1.5,
+    "0.7": -1.4,
+    "0.85": -1.3,
+    "1.0": -1.1
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Soraka": {
+   "players": 90,
+   "current_rate": 0.23,
+   "gap_points_by_rate": {
+    "0.25": 0.7,
+    "0.4": 0.8,
+    "0.55": 0.8,
+    "0.7": 0.8,
+    "0.85": 0.9,
+    "1.0": 1.0
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Swain": {
+   "players": 90,
+   "current_rate": 0.79,
+   "gap_points_by_rate": {
+    "0.25": -0.3,
+    "0.4": -0.4,
+    "0.55": -0.6,
+    "0.7": -0.6,
+    "0.85": -0.5,
+    "1.0": -0.7
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Sylas": {
+   "players": 81,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -0.8,
+    "0.4": -0.4,
+    "0.55": -0.4,
+    "0.7": -0.2,
+    "0.85": -0.2,
+    "1.0": -0.2
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Syndra": {
+   "players": 104,
+   "current_rate": 0.27,
+   "gap_points_by_rate": {
+    "0.25": 2.0,
+    "0.4": 1.8,
+    "0.55": 1.5,
+    "0.7": 1.6,
+    "0.85": 1.4,
+    "1.0": 1.4
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "TahmKench": {
+   "players": 100,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -2.0,
+    "0.4": -1.5,
+    "0.55": -1.3,
+    "0.7": -0.9,
+    "0.85": -0.7,
+    "1.0": -0.5
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Taliyah": {
+   "players": 50,
+   "current_rate": 0.24,
+   "gap_points_by_rate": {
+    "0.25": 0.1,
+    "0.4": -0.1,
+    "0.55": -0.2,
+    "0.7": -0.5,
+    "0.85": -0.5,
+    "1.0": -0.9
+   },
+   "fitted_rate": 0.34,
+   "physical_real": 0.018,
+   "physical_sim_now": 0.026,
+   "physical_sim_fitted": 0.031,
+   "verdict": "kit: physical share moves away from real at the fitted rate",
+   "match_state": {},
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": 0.98,
+    "test_half1_gap_fit": -1.78,
+    "test_half1_gap_class": -0.72,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Talon": {
+   "players": 42,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -7.6,
+    "0.4": -7.4,
+    "0.55": -7.4,
+    "0.7": -7.3,
+    "0.85": -7.2,
+    "1.0": -7.1
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Taric": {
+   "players": 28,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -5.3,
+    "0.4": -4.8,
+    "0.55": -4.4,
+    "0.7": -4.1,
+    "0.85": -3.8,
+    "1.0": -3.7
+   },
+   "verdict": "thin",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Teemo": {
+   "players": 81,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": -5.3,
+    "0.4": -4.1,
+    "0.55": -3.1,
+    "0.7": -2.2,
+    "0.85": -1.3,
+    "1.0": -0.6
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Thresh": {
+   "players": 115,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": -3.8,
+    "0.4": -3.1,
+    "0.55": -2.6,
+    "0.7": -2.1,
+    "0.85": -1.7,
+    "1.0": -1.4
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Tristana": {
+   "players": 89,
+   "current_rate": 1,
+   "gap_points_by_rate": {
+    "0.25": -7.6,
+    "0.4": -3.8,
+    "0.55": -1.1,
+    "0.7": 1.4,
+    "0.85": 3.5,
+    "1.0": 5.1
+   },
+   "fitted_rate": 0.62,
+   "physical_real": 0.866,
+   "physical_sim_now": 0.809,
+   "physical_sim_fitted": 0.765,
+   "verdict": "kit: physical share moves away from real at the fitted rate",
+   "match_state": {
+    "mobility": {
+     "cut": 3,
+     "low_players": 45,
+     "high_players": 44,
+     "low_rate": 0.59,
+     "high_rate": 0.64,
+     "diff_90": [
+      -0.1,
+      0.22
+     ],
+     "supported": false
+    },
+    "stage": {
+     "cut": 4,
+     "low_players": 38,
+     "high_players": 51,
+     "low_rate": 0.52,
+     "high_rate": 0.68,
+     "diff_90": [
+      0.01,
+      0.31
+     ],
+     "supported": true
+    }
+   },
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": 0.64,
+    "test_half1_gap_fit": 0.84,
+    "test_half1_gap_class": 5.47,
+    "fit_half1": 0.59,
+    "test_half0_gap_fit": -0.9,
+    "test_half0_gap_class": 4.71,
+    "kept": true
+   },
+   "rate": 0.62
+  },
+  "Trundle": {
+   "players": 69,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -0.1,
+    "0.4": 0.3,
+    "0.55": 0.9,
+    "0.7": 1.2,
+    "0.85": 1.5,
+    "1.0": 2.0
+   },
+   "fitted_rate": 0.27,
+   "physical_real": 0.567,
+   "physical_sim_now": 0.598,
+   "physical_sim_fitted": 0.552,
+   "verdict": "kit: the fitted rate is under 0.35",
+   "match_state": {
+    "mobility": {
+     "low_players": 33,
+     "high_players": 36,
+     "low_rate": null,
+     "high_rate": 0.33915865142470686,
+     "supported": false
+    },
+    "stage": {
+     "low_players": 43,
+     "high_players": 26,
+     "low_rate": 0.3168075661927886,
+     "high_rate": null,
+     "supported": false
+    }
+   },
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Tryndamere": {
+   "players": 35,
+   "current_rate": 0.46,
+   "gap_points_by_rate": {
+    "0.25": -8.0,
+    "0.4": -5.6,
+    "0.55": -3.7,
+    "0.7": -2.0,
+    "0.85": -0.5,
+    "1.0": 0.8
+   },
+   "fitted_rate": 0.91,
+   "physical_real": 0.923,
+   "physical_sim_now": 0.955,
+   "physical_sim_fitted": 0.962,
+   "verdict": "kit: physical share moves away from real at the fitted rate",
+   "match_state": {},
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": 0.88,
+    "test_half1_gap_fit": -0.38,
+    "test_half1_gap_class": 0.76,
+    "fit_half1": 0.92,
+    "test_half0_gap_fit": 0.32,
+    "test_half0_gap_class": 0.96,
+    "kept": true
+   },
+   "rate": 0.91
+  },
+  "TwistedFate": {
+   "players": 95,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": -4.7,
+    "0.4": -4.1,
+    "0.55": -3.5,
+    "0.7": -2.9,
+    "0.85": -2.5,
+    "1.0": -2.0
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Twitch": {
+   "players": 96,
+   "current_rate": 0.49,
+   "gap_points_by_rate": {
+    "0.25": -8.5,
+    "0.4": -3.9,
+    "0.55": -0.7,
+    "0.7": 2.0,
+    "0.85": 4.4,
+    "1.0": 6.4
+   },
+   "fitted_rate": 0.59,
+   "physical_real": 0.743,
+   "physical_sim_now": 0.82,
+   "physical_sim_fitted": 0.828,
+   "verdict": "kit: physical share moves away from real at the fitted rate",
+   "match_state": {
+    "mobility": {
+     "cut": 3,
+     "low_players": 46,
+     "high_players": 50,
+     "low_rate": 0.69,
+     "high_rate": 0.52,
+     "diff_90": [
+      -0.35,
+      -0.02
+     ],
+     "supported": true
+    },
+    "stage": {
+     "cut": 4,
+     "low_players": 45,
+     "high_players": 51,
+     "low_rate": 0.59,
+     "high_rate": 0.59,
+     "diff_90": [
+      -0.16,
+      0.16
+     ],
+     "supported": false
+    }
+   },
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": 0.58,
+    "test_half1_gap_fit": -0.48,
+    "test_half1_gap_class": 5.83,
+    "fit_half1": 0.6,
+    "test_half0_gap_fit": 0.5,
+    "test_half0_gap_class": 6.89,
+    "kept": true
+   },
+   "rate": 0.59
+  },
+  "Udyr": {
+   "players": 50,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -4.4,
+    "0.4": -4.5,
+    "0.55": -4.5,
+    "0.7": -4.7,
+    "0.85": -4.9,
+    "1.0": -4.8
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Urgot": {
+   "players": 33,
+   "current_rate": 1,
+   "gap_points_by_rate": {
+    "0.25": -3.3,
+    "0.4": -3.1,
+    "0.55": -1.7,
+    "0.7": -0.9,
+    "0.85": -0.6,
+    "1.0": -0.1
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": 0.57,
+    "test_half1_gap_fit": -3.08,
+    "test_half1_gap_class": -1.63,
+    "kept": false
+   },
+   "rate": 1
+  },
+  "Varus": {
+   "players": 104,
+   "current_rate": 0.77,
+   "gap_points_by_rate": {
+    "0.25": -7.3,
+    "0.4": -5.6,
+    "0.55": -4.0,
+    "0.7": -2.8,
+    "0.85": -1.7,
+    "1.0": -0.7
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1
+  },
+  "Vayne": {
+   "players": 108,
+   "current_rate": 0.65,
+   "gap_points_by_rate": {
+    "0.25": -8.3,
+    "0.4": -5.1,
+    "0.55": -2.5,
+    "0.7": -0.5,
+    "0.85": 1.6,
+    "1.0": 3.5
+   },
+   "fitted_rate": 0.74,
+   "physical_real": 0.617,
+   "physical_sim_now": 0.611,
+   "physical_sim_fitted": 0.605,
+   "verdict": "kit: physical share moves away from real at the fitted rate",
+   "match_state": {
+    "mobility": {
+     "cut": 3,
+     "low_players": 55,
+     "high_players": 53,
+     "low_rate": 0.65,
+     "high_rate": 0.82,
+     "diff_90": [
+      -0.03,
+      0.33
+     ],
+     "supported": false
+    },
+    "stage": {
+     "cut": 4,
+     "low_players": 61,
+     "high_players": 47,
+     "low_rate": 0.67,
+     "high_rate": 0.81,
+     "diff_90": [
+      -0.08,
+      0.32
+     ],
+     "supported": false
+    }
+   },
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": 0.69,
+    "test_half1_gap_fit": -1.52,
+    "test_half1_gap_class": 2.51,
+    "fit_half1": 0.81,
+    "test_half0_gap_fit": 1.77,
+    "test_half0_gap_class": 4.25,
+    "kept": true
+   },
+   "rate": 0.74
+  },
+  "Veigar": {
+   "players": 75,
+   "current_rate": 0.22,
+   "gap_points_by_rate": {
+    "0.25": 10.9,
+    "0.4": 10.7,
+    "0.55": 10.4,
+    "0.7": 10.2,
+    "0.85": 10.1,
+    "1.0": 10.0
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Velkoz": {
+   "players": 67,
+   "current_rate": 0.25,
+   "gap_points_by_rate": {
+    "0.25": 0.4,
+    "0.4": 0.2,
+    "0.55": -0.0,
+    "0.7": -0.3,
+    "0.85": -0.4,
+    "1.0": -0.5
+   },
+   "fitted_rate": 0.53,
+   "physical_real": 0.014,
+   "physical_sim_now": 0.015,
+   "physical_sim_fitted": 0.025,
+   "verdict": "kit: physical share moves away from real at the fitted rate",
+   "match_state": {
+    "mobility": {
+     "low_players": 40,
+     "high_players": 27,
+     "low_rate": null,
+     "high_rate": null,
+     "supported": false
+    },
+    "stage": {
+     "cut": 4,
+     "low_players": 34,
+     "high_players": 33,
+     "low_rate": 0.41,
+     "high_rate": 0.7,
+     "diff_90": [
+      -0.43,
+      0.4
+     ],
+     "supported": false
+    }
+   },
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": 0.54,
+    "test_half1_gap_fit": -0.02,
+    "test_half1_gap_class": 0.04,
+    "fit_half1": 0.49,
+    "test_half0_gap_fit": 0.11,
+    "test_half0_gap_class": 0.3,
+    "kept": true
+   },
+   "rate": 0.53
+  },
+  "Vex": {
+   "players": 41,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": 1.3,
+    "0.4": 1.1,
+    "0.55": 1.0,
+    "0.7": 1.0,
+    "0.85": 0.8,
+    "1.0": 0.6
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Vi": {
+   "players": 36,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -7.3,
+    "0.4": -6.8,
+    "0.55": -6.2,
+    "0.7": -5.9,
+    "0.85": -5.4,
+    "1.0": -5.1
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Viego": {
+   "players": 56,
+   "current_rate": 0.58,
+   "gap_points_by_rate": {
+    "0.25": -5.9,
+    "0.4": -4.5,
+    "0.55": -3.3,
+    "0.7": -2.3,
+    "0.85": -1.4,
+    "1.0": -0.5
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Viktor": {
+   "players": 58,
+   "current_rate": 0.27,
+   "gap_points_by_rate": {
+    "0.25": 3.3,
+    "0.4": 3.2,
+    "0.55": 3.2,
+    "0.7": 3.0,
+    "0.85": 3.1,
+    "1.0": 3.0
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Vladimir": {
+   "players": 64,
+   "current_rate": 0.56,
+   "gap_points_by_rate": {
+    "0.25": 6.4,
+    "0.4": 6.3,
+    "0.55": 6.0,
+    "0.7": 5.9,
+    "0.85": 5.5,
+    "1.0": 5.2
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Volibear": {
+   "players": 62,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -1.7,
+    "0.4": -1.2,
+    "0.55": -0.8,
+    "0.7": -0.6,
+    "0.85": -0.2,
+    "1.0": 0.1
+   },
+   "fitted_rate": 0.96,
+   "physical_real": 0.449,
+   "physical_sim_now": 0.464,
+   "physical_sim_fitted": 0.464,
+   "verdict": "keep: the gap at the current rate is within noise",
+   "match_state": {
+    "mobility": {
+     "low_players": 35,
+     "high_players": 27,
+     "low_rate": 0.8166432129951665,
+     "high_rate": null,
+     "supported": false
+    },
+    "stage": {
+     "low_players": 28,
+     "high_players": 34,
+     "low_rate": 0.7592308130505195,
+     "high_rate": null,
+     "supported": false
+    }
+   },
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": 0.77,
+    "test_half1_gap_fit": -0.87,
+    "test_half1_gap_class": -0.41,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Warwick": {
+   "players": 33,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": 2.5,
+    "0.4": 3.5,
+    "0.55": 4.2,
+    "0.7": 4.8,
+    "0.85": 5.3,
+    "1.0": 5.5
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Xayah": {
+   "players": 99,
+   "current_rate": 0.89,
+   "gap_points_by_rate": {
+    "0.25": -8.7,
+    "0.4": -5.5,
+    "0.55": -3.0,
+    "0.7": -1.0,
+    "0.85": 0.7,
+    "1.0": 2.1
+   },
+   "fitted_rate": 0.79,
+   "physical_real": 0.929,
+   "physical_sim_now": 0.975,
+   "physical_sim_fitted": 0.975,
+   "verdict": "keep: the gap at the current rate is within noise",
+   "match_state": {
+    "mobility": {
+     "cut": 3,
+     "low_players": 55,
+     "high_players": 44,
+     "low_rate": 0.7,
+     "high_rate": 0.89,
+     "diff_90": [
+      -0.04,
+      0.34
+     ],
+     "supported": false
+    },
+    "frontline": {
+     "cut": 2,
+     "low_players": 74,
+     "high_players": 25,
+     "low_rate": 0.78,
+     "high_rate": 0.81,
+     "diff_90": [
+      -0.22,
+      0.27
+     ],
+     "supported": false
+    },
+    "stage": {
+     "cut": 4,
+     "low_players": 51,
+     "high_players": 48,
+     "low_rate": 0.83,
+     "high_rate": 0.75,
+     "diff_90": [
+      -0.3,
+      0.14
+     ],
+     "supported": false
+    }
+   },
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": 0.86,
+    "test_half1_gap_fit": 2.05,
+    "test_half1_gap_class": 3.64,
+    "fit_half1": 0.66,
+    "test_half0_gap_fit": -2.54,
+    "test_half0_gap_class": 1.16,
+    "kept": false
+   },
+   "rate": 1
+  },
+  "Xerath": {
+   "players": 81,
+   "current_rate": 0.69,
+   "gap_points_by_rate": {
+    "0.25": 3.7,
+    "0.4": 3.2,
+    "0.55": 2.9,
+    "0.7": 2.8,
+    "0.85": 2.6,
+    "1.0": 2.3
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "XinZhao": {
+   "players": 59,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -6.6,
+    "0.4": -6.1,
+    "0.55": -5.6,
+    "0.7": -5.2,
+    "0.85": -4.9,
+    "1.0": -4.6
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Yasuo": {
+   "players": 84,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -0.8,
+    "0.4": 0.1,
+    "0.55": 0.8,
+    "0.7": 1.6,
+    "0.85": 2.2,
+    "1.0": 2.8
+   },
+   "fitted_rate": 0.39,
+   "physical_real": 0.836,
+   "physical_sim_now": 0.92,
+   "physical_sim_fitted": 0.911,
+   "verdict": "fit",
+   "match_state": {
+    "mobility": {
+     "cut": 3,
+     "low_players": 37,
+     "high_players": 47,
+     "low_rate": 0.38,
+     "high_rate": 0.4,
+     "diff_90": [
+      -0.28,
+      0.39
+     ],
+     "supported": false
+    },
+    "stage": {
+     "low_players": 53,
+     "high_players": 31,
+     "low_rate": null,
+     "high_rate": 0.7235947689436646,
+     "supported": false
+    }
+   },
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": 0.46,
+    "test_half1_gap_fit": 0.74,
+    "test_half1_gap_class": 3.35,
+    "fit_half1": 0.32,
+    "test_half0_gap_fit": -0.8,
+    "test_half0_gap_class": 2.34,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Yone": {
+   "players": 66,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -2.3,
+    "0.4": -1.5,
+    "0.55": -0.8,
+    "0.7": -0.4,
+    "0.85": -0.0,
+    "1.0": 0.5
+   },
+   "fitted_rate": 0.86,
+   "physical_real": 0.709,
+   "physical_sim_now": 0.74,
+   "physical_sim_fitted": 0.737,
+   "verdict": "keep: the gap at the current rate is within noise",
+   "match_state": {
+    "mobility": {
+     "cut": 3,
+     "low_players": 39,
+     "high_players": 27,
+     "low_rate": 0.77,
+     "high_rate": 0.95,
+     "diff_90": [
+      -0.5,
+      0.59
+     ],
+     "supported": false
+    }
+   },
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": 0.51,
+    "test_half1_gap_fit": -2.37,
+    "test_half1_gap_class": -0.8,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Yorick": {
+   "players": 21,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -4.9,
+    "0.4": -4.7,
+    "0.55": -4.6,
+    "0.7": -4.6,
+    "0.85": -4.5,
+    "1.0": -4.2
+   },
+   "verdict": "thin",
+   "split_half": {
+    "class_rate": 1.0,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Yunara": {
+   "players": 146,
+   "current_rate": 0.44,
+   "gap_points_by_rate": {
+    "0.25": -9.4,
+    "0.4": -5.7,
+    "0.55": -2.6,
+    "0.7": -0.1,
+    "0.85": 2.0,
+    "1.0": 4.1
+   },
+   "fitted_rate": 0.71,
+   "physical_real": 0.599,
+   "physical_sim_now": 0.612,
+   "physical_sim_fitted": 0.652,
+   "verdict": "kit: physical share moves away from real at the fitted rate",
+   "match_state": {
+    "mobility": {
+     "cut": 3,
+     "low_players": 74,
+     "high_players": 72,
+     "low_rate": 0.7,
+     "high_rate": 0.72,
+     "diff_90": [
+      -0.11,
+      0.16
+     ],
+     "supported": false
+    },
+    "frontline": {
+     "cut": 2,
+     "low_players": 111,
+     "high_players": 35,
+     "low_rate": 0.73,
+     "high_rate": 0.65,
+     "diff_90": [
+      -0.21,
+      0.04
+     ],
+     "supported": false
+    },
+    "stage": {
+     "cut": 4,
+     "low_players": 86,
+     "high_players": 60,
+     "low_rate": 0.73,
+     "high_rate": 0.68,
+     "diff_90": [
+      -0.2,
+      0.06
+     ],
+     "supported": false
+    }
+   },
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": 0.79,
+    "test_half1_gap_fit": 2.67,
+    "test_half1_gap_class": 5.54,
+    "fit_half1": 0.62,
+    "test_half0_gap_fit": -2.49,
+    "test_half0_gap_class": 3.03,
+    "kept": true
+   },
+   "rate": 0.71
+  },
+  "Yuumi": {
+   "players": 74,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": -0.4,
+    "0.4": -0.5,
+    "0.55": -0.6,
+    "0.7": -0.7,
+    "0.85": -0.7,
+    "1.0": -0.8
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Zaahen": {
+   "players": 57,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": 2.8,
+    "0.4": 3.4,
+    "0.55": 3.9,
+    "0.7": 4.4,
+    "0.85": 4.8,
+    "1.0": 5.2
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Zac": {
+   "players": 51,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": 2.9,
+    "0.4": 2.7,
+    "0.55": 2.6,
+    "0.7": 2.4,
+    "0.85": 2.2,
+    "1.0": 2.1
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Zed": {
+   "players": 74,
+   "current_rate": 1.0,
+   "gap_points_by_rate": {
+    "0.25": -3.5,
+    "0.4": -3.2,
+    "0.55": -2.6,
+    "0.7": -2.3,
+    "0.85": -2.0,
+    "1.0": -1.9
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1.0,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1.0
+  },
+  "Zeri": {
+   "players": 98,
+   "current_rate": 0.75,
+   "gap_points_by_rate": {
+    "0.25": -11.0,
+    "0.4": -8.6,
+    "0.55": -6.4,
+    "0.7": -4.4,
+    "0.85": -2.8,
+    "1.0": -1.3
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 1,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 1
+  },
+  "Ziggs": {
+   "players": 73,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": 0.6,
+    "0.4": 0.8,
+    "0.55": 1.0,
+    "0.7": 1.0,
+    "0.85": 1.1,
+    "1.0": 1.1
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Zilean": {
+   "players": 56,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": -2.7,
+    "0.4": -2.7,
+    "0.55": -2.8,
+    "0.7": -2.8,
+    "0.85": -2.8,
+    "1.0": -2.8
+   },
+   "verdict": "kit: rate can't close the gap (too low at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Zoe": {
+   "players": 73,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": 1.8,
+    "0.4": 1.9,
+    "0.55": 1.8,
+    "0.7": 2.0,
+    "0.85": 2.1,
+    "1.0": 2.1
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  },
+  "Zyra": {
+   "players": 75,
+   "current_rate": 0.4,
+   "gap_points_by_rate": {
+    "0.25": 4.9,
+    "0.4": 4.7,
+    "0.55": 4.5,
+    "0.7": 4.4,
+    "0.85": 4.2,
+    "1.0": 4.1
+   },
+   "verdict": "kit: rate can't close the gap (too high at every rate)",
+   "split_half": {
+    "class_rate": 0.4,
+    "fit_half0": null,
+    "kept": false
+   },
+   "rate": 0.4
+  }
+ }
+}

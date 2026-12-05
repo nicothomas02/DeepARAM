@@ -437,6 +437,10 @@ struct Rules {
     // down or running has lost the fight.
     // team5Gap: champions keep this far from their teammates as they move (0: no spacing).
     // Defaults: the best of 14 settings on a quarter of the archive (crc32(game) % 4 == 0, 310 games; README "True 5v5").
+    // team5AttackRates (model key team5_attack_rates, {champion id: rate}): in the true 5v5, these champions use this
+    // share of their attack windows instead of their kit attack_rate or class rate (fitted in the 5v5 frame,
+    // research/deep-review/sim-vs-real/fit_rates.py --sim-args=--team5 --split-half). The older mode never reads it.
+    std::map<std::string, double, std::less<>> team5AttackRates;
     double teamEngine = 0, team5Cap = 15, team5Spread = 800, team5FleeHp = 0.25, team5Gap = 500;
     // The game minute a typical Mayhem player reaches each level (index 0 = level 1; real games, archive median),
     // for items whose stacks come with time (Rod of Ages). Empty: those stacks are full.

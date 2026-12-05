@@ -636,6 +636,9 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.team5Spread = std::clamp(m["team5_spread"].asNumber(lib.rules.team5Spread), 0.0, 2000.0);
     lib.rules.team5FleeHp = std::clamp(m["team5_flee_hp"].asNumber(lib.rules.team5FleeHp), 0.0, 0.9);
     lib.rules.team5Gap = std::clamp(m["team5_gap"].asNumber(lib.rules.team5Gap), 0.0, 2000.0);
+    if (const auto& r5 = m["team5_attack_rates"]; r5.isObject())
+        for (const auto& [id, v] : r5.obj)
+            if (v.isNumber()) lib.rules.team5AttackRates[id] = std::clamp(v.asNumber(1), 0.05, 1.0);
     for (const auto& v : m["level_minutes"].arr) lib.rules.levelMinutes.push_back(v.asNumber(0));
     lib.rules.teamPeel = std::clamp(m["team_peel"].asNumber(0.0), 0.0, 1.0);
     lib.rules.ultUse = std::clamp(m["ult_use"].asNumber(1.0), 0.05, 1.0);
@@ -6500,6 +6503,8 @@ public:
         f.engageAt_ = 0;
         f.teamAntiHeal_ = false;
         f.ccLeft_ = 1;
+        if (f.rules_.realistic >= 0.5)
+            if (const auto it = f.rules_.team5AttackRates.find(f.base_.id); it != f.rules_.team5AttackRates.end()) f.attackRate_ = it->second;
         // Its spot in its team's line: short-ranged champions in front, long-ranged ones behind.
         const double reach = std::min(std::max(f.attackRange_, 125.0), 650.0), spread = f.rules_.team5Spread;
         f.me_ = {-0.5 * (reach - 400.0) + f.moveRng_.normal(0, 0.6 * spread),
