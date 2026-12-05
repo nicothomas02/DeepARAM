@@ -11,6 +11,7 @@ import { readRepoJson } from "@/lib/repo-data";
 import type { PatchSchedule } from "@/lib/patch-schedule";
 import PatchCountdown from "@/components/PatchCountdown";
 import { championSplashLite, championTile } from "@/lib/champions";
+import EstMark from "@/components/EstMark";
 import { FunLists, KitchenPick, TierSnapshot } from "@/components/HomeWidgets";
 import { funLists, profileValue } from "@/lib/estimates";
 import { liveWithChange } from "@/lib/champions";
@@ -446,9 +447,7 @@ export default function Home() {
               <h2>
                 <T>Top 10 at</T>
               </h2>
-              <span className="card-note">
-                <T>Estimated</T>
-              </span>
+              <EstMark />
             </div>
             <FunLists lists={fun} />
           </section>

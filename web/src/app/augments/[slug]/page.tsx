@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import EstMark from "@/components/EstMark";
 import { Breadcrumbs } from "@/components/JsonLd";
 import Link from "next/link";
 import RowLink from "@/components/RowLink";
@@ -85,11 +86,7 @@ export default async function AugmentPage({ params }: { params: Promise<{ slug: 
         <p className="eyebrow">
           <Link href="/tier-list?tab=augments">
             <T ns="augments">Augments</T>
-          </Link>{" "}
-          ·{" "}
-          <T ns="augments" v={{ patch: patch ?? "" }}>
-            {"Patch {patch}"}
-          </T>
+          </Link>
         </p>
         <div className="aug-hero-title">
           <span className="tilt-icon" data-tilt data-rarity={a.tier}>
@@ -275,14 +272,14 @@ export default async function AugmentPage({ params }: { params: Promise<{ slug: 
               <h2>
                 <T ns="augments">Synergies</T>
               </h2>
-              <span className="card-note">
-                <T ns="augments">Estimated</T>
-              </span>
+              <EstMark />
             </div>
             <Synergies tabs={synergies} few={fewGames()} subject={{ kind: "augments", id: a.id, name: a.name }} />
           </section>
         )}
-        {a.pickers.length > 0 && (
+        {/* The Synergies table's Champions list already has these champions and numbers (2026-12-05 site sweep), so
+            "Picked most by" shows only when there are no synergies. */}
+        {a.pickers.length > 0 && synergies.length === 0 && (
           <section className="card span-6" data-accent="gold">
             <div className="card-head">
               <h2>
@@ -311,9 +308,7 @@ export default async function AugmentPage({ params }: { params: Promise<{ slug: 
               <h2>
                 <T ns="augments">When it&apos;s picked</T>
               </h2>
-              <span className="card-note">
-                <T ns="augments">Estimated</T>
-              </span>
+              <EstMark />
             </div>
             <div className="rank plain aug-stages">
               {stages.stages.map((share, k) => (
@@ -341,7 +336,11 @@ export default async function AugmentPage({ params }: { params: Promise<{ slug: 
         )}
       </div>
       <p className="patch-note">
-        <T ns="augments">{"\u201cPicked most by\u201d shows the share of each champion's games where they took this augment."}</T>{" "}
+        {synergies.length === 0 && a.pickers.length > 0 && (
+          <>
+            <T ns="augments">{"\u201cPicked most by\u201d shows the share of each champion's games where they took this augment."}</T>{" "}
+          </>
+        )}
         <Link className="inline-link" href="/tier-list?tab=augments">
           <T ns="augments">Every augment ranked S to D is on the Tier List →</T>
         </Link>
