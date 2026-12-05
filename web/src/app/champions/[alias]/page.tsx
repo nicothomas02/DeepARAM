@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- small local icons */
+import EstMark from "@/components/EstMark";
 import { cardBuyOrder, firstBuyOrder } from "@/lib/engine/first-buys";
 import { AUGMENT_SKILLS, CHAMPION_SKILLS } from "@/lib/augment-skills";
 import { championSplit } from "@/lib/quick-build";
@@ -85,7 +86,7 @@ import {
   fillSpells,
   type SpellRow,
 } from "@/lib/fill";
-import { itemTier, rewardItems } from "@/lib/items";
+import { itemRecipe, itemTier, rewardItems } from "@/lib/items";
 import { championAugmentStages, championEstimates } from "@/lib/estimates";
 import { augmentTiers } from "@/lib/augment-tiers";
 import { augmentScores, byScore, offeredAlone, rankedAugments } from "@/lib/champion-augments";
@@ -204,20 +205,11 @@ function ScoredCells({ r }: { r: ItemRow }) {
   );
 }
 
-// When the boots are bought in a core build: after how many core items (from game timelines, lib/champion-page.ts withBoots).
-const BOOTS_WHEN: Record<number, string> = {
-  0: "Boots before the 1st item",
-  1: "Boots after the 1st item",
-  2: "Boots after the 2nd item",
-  3: "Boots after the 3rd item",
-};
 // Build styles from data/estimates/build_archetypes.json (the card's build tabs).
 // The crit sell row (buildPlan): what it says, and its hover (Nico 2026-12-04: "make more clear").
 const CRIT_SELL_WHY = "Sell in this order, left first, for a non-crit item";
 const CRIT_SELL_HELP =
   "Crit chance stops at 100%, so extra crit is wasted. If augments or Stat Anvils push you past 100%, sell crit items in this order, left first, and buy a non-crit item instead. From the simulator.";
-const BOOTS_HELP =
-  "Boots are placed where players usually buy them, unless another point clearly wins more games.";
 // The slots after the core are narrow: win rate sits under the item's name, DeepScore on the right.
 function LateScore({ r }: { r: ItemRow }) {
   return (
@@ -390,6 +382,9 @@ export default async function ChampionPage({
     ];
     // Past 100% crit, which crit item to sell first (lib/crit-sell.ts, Nico 2026-12-04). A row at the end of
     // Situational items, not numbers on the path (Nico: the numbers confused readers who don't know the tool).
+    // The rush parts build the core's first item; when that item also opens the path, "Rush" only repeated it.
+    const firstParts = new Set((itemRecipe(path.find((x) => itemTier(x.id) !== "boots")?.id ?? -1)?.from ?? []).map((i) => i % 10000));
+    const rushParts = rush.filter((id) => !firstParts.has(id % 10000));
     const sellN = critSellRanks(c.alias, path.map((x) => x.id));
     const sellOrder = [...sellN].sort((a, b) => a[1] - b[1]).map(([id]) => id);
     const pathList = (
@@ -428,9 +423,7 @@ export default async function ChampionPage({
           {p.coreFromEarlier && (
             <>
               {" "}
-              <small className="cp-stale-tag" title="The first items are in the order players bought them on earlier patches: this patch's numbers only list finished builds. Shown while today's builds still use these items.">
-                <T ns={NS}>Estimated</T>
-              </small>
+              <EstMark tip="The first items are in the order players bought them on earlier patches: this patch's numbers only list finished builds. Shown while today's builds still use these items." />
             </>
           )}
         </h4>
@@ -459,22 +452,16 @@ export default async function ChampionPage({
             ))}
           </p>
         )}
-        {rush.length > 0 && (
+        {/* "Rush X" only for a part rushed toward an item finished later (early Sheen on Fiora); rushing the path's own
+            item said nothing the path doesn't (Nico 2026-12-05). */}
+        {rushParts.length > 0 && (
           <p className="cp-rush">
             <small>
               <T ns={NS}>Rush</T>
             </small>
-            {rush.map((id) => (
+            {rushParts.map((id) => (
               <ItemIcon key={id} id={id} info={info} named />
             ))}
-          </p>
-        )}
-        {core.boots !== undefined && core.bootsAt !== undefined && (
-          <p className="cp-boots-when">
-            <T ns={NS}>{BOOTS_WHEN[core.bootsAt]}</T>{" "}
-            <small className="cp-stale-tag" title={BOOTS_HELP}>
-              <T ns={NS}>Estimated</T>
-            </small>
           </p>
         )}
         <div className="cp-mini">
@@ -717,9 +704,7 @@ export default async function ChampionPage({
         ))}
         {augTag(r)}
         {r.estimated && (
-          <small className="cp-stale-tag" title="From fewer games than the rest of the list">
-            <T ns={NS}>Estimated</T>
-          </small>
+          <EstMark tip="From fewer games than the rest of the list" />
         )}
       </Row>
     ));
@@ -745,9 +730,7 @@ export default async function ChampionPage({
                 <Spells r={bestSpells} />
                 {fewPlayersSpell(bestSpells, spells, 0.25, true) && <FewPlayers spellPickRate={bestSpells.pickRate} spellFlash={bestSpells.spells.some((s) => s.id === FLASH)} {...spellWhyOf(bestSpells)} />}
                 {!spellsEstimated && closeCall(spells) && <CloseCall />}
-                <small className="cp-stale-tag">
-                  <T ns={NS}>Estimated</T>
-                </small>
+                <EstMark />
                 <div className="cp-mini">
                   {bestSpells.estimated ? (
                     <Cell value={pct(bestSpells.pickRate)} label="Pick rate" />
@@ -777,9 +760,7 @@ export default async function ChampionPage({
     <div className="cp-best cp-best-wide cp-archmage">
       <h4>
         <T ns={NS} v={{ augment: (AUG_NAMES[ARCHMAGE_ID] ?? "Archmage") }}>{"With {augment}"}</T>{" "}
-        <small className="cp-stale-tag">
-          <T ns={NS}>Estimated</T>
-        </small>
+        <EstMark />
       </h4>
       <p className="cp-same-note">
         <T ns={NS}>{"Archmage makes Hawkshot and R refresh each other. Get this much Ability Haste first (R rank 3), then finish the build."}</T>
@@ -838,9 +819,7 @@ export default async function ChampionPage({
             <Keys keys={a.skills} labels={rankUpLabels(c.alias)} />
           </div>
         ))}
-        <small className="cp-stale-tag">
-          <T ns={NS}>Estimated</T>
-        </small>
+        <EstMark />
       </div>
     );
   const cardTiles = (
@@ -864,7 +843,7 @@ export default async function ChampionPage({
               </div>
               <div className="cp-mini">
                 {Number.isFinite(start.winRate) && <RatedCells r={start} />}
-                {(!Number.isFinite(start.winRate) || start.estimated) && <small className="cp-stale-tag"><T ns={NS}>Estimated</T></small>}
+                {(!Number.isFinite(start.winRate) || start.estimated) && <EstMark />}
               </div>
             </div>
           )}
@@ -875,9 +854,7 @@ export default async function ChampionPage({
                 {perBuild && (
                   <>
                     {" "}
-                    <small className="cp-stale-tag" title="Augments whose build tags fit this build: estimated.">
-                      <T ns={NS}>Estimated</T>
-                    </small>
+                    <EstMark tip="Augments whose build tags fit this build: estimated." />
                   </>
                 )}
               </h4>
@@ -929,11 +906,7 @@ export default async function ChampionPage({
           <span className="eyebrow">
             <Link href="/tier-list">
               <T>Tier List</T>
-            </Link>{" "}
-            ·{" "}
-            <T ns={NS} v={{ v: patchName(c.patch) }}>
-              {"Patch {v}"}
-            </T>
+            </Link>
             {detail && (
               <>
                 {" · "}
@@ -959,13 +932,6 @@ export default async function ChampionPage({
                 <T ns={NS}>ARAM Mayhem build</T>
               </span>
             </h1>
-            {c.title && (
-              <p className="cp-sub">
-                <Name kind="titles" id={c.alias}>
-                  {c.title.charAt(0).toUpperCase() + c.title.slice(1)}
-                </Name>
-              </p>
-            )}
           </div>
           {c.tier && (
             <TfTier
@@ -1241,14 +1207,6 @@ export default async function ChampionPage({
               <ShowMore total={p.core.length} limit={5}>
                 {itemRows(p.core, true)}
               </ShowMore>
-              {p.core.some((r) => r.bootsAt !== undefined) && (
-                <p className="cp-boots-when cp-boots-note">
-                  <T ns={NS}>Boots are shown where to buy them.</T>{" "}
-                  <small className="cp-stale-tag" title={BOOTS_HELP}>
-                    <T ns={NS}>Estimated</T>
-                  </small>
-                </p>
-              )}
               {SHOW_ITEM_TIMING && est && est.timing.length > 0 && (
                 <div className="cp-timing">
                   <small>
@@ -1267,9 +1225,7 @@ export default async function ChampionPage({
                       </T>
                     </span>
                   ))}
-                  <em>
-                    <T ns={NS}>Estimated</T>
-                  </em>
+                  <EstMark />
                 </div>
               )}
             </Panel>
@@ -1404,7 +1360,7 @@ export default async function ChampionPage({
           <Panel
             title="Summoner spells"
             count={spells.length || undefined}
-            note={rawSpells.length ? <T ns={NS}>Estimated</T> : undefined}
+            note={rawSpells.length ? <EstMark /> : undefined}
           >
             {spells.length ? (
               <>
@@ -1442,7 +1398,7 @@ export default async function ChampionPage({
                     Max order, then the most common level-by-level order.
                   </T>
                   {" "}
-                  <T ns={NS}>Estimated</T>
+                  <EstMark />
                 </>
               }
             >
@@ -1733,6 +1689,14 @@ export default async function ChampionPage({
           <h2 className="cp-group" id="details">
             <T ns={NS}>More details</T>
           </h2>
+          {/* The champion's title (the spark of Zaun) moved down here from the top card (Nico 2026-12-05). */}
+          {c.title && (
+            <p className="cp-sub cp-title-line">
+              <Name kind="titles" id={c.alias}>
+                {c.title.charAt(0).toUpperCase() + c.title.slice(1)}
+              </Name>
+            </p>
+          )}
           {p.styles.length > 0 && (
             <Panel title="Builds by style" count={p.styles.length} detailed>
               <Head

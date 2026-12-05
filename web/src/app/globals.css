@@ -7378,3 +7378,42 @@ html[data-view="detailed"] .wr-ci {
   display: inline-flex;
   margin-bottom: 0.75rem;
 }
+/* "Estimated" as an icon (components/EstMark.tsx): the reason on hover, focus or tap. */
+.est-mark {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  cursor: help;
+  vertical-align: middle;
+}
+.est-mark:hover,
+.est-mark:focus-visible {
+  color: var(--fg);
+  border-color: var(--muted);
+}
+.est-mark:hover::after,
+.est-mark:focus::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 6;
+  width: max-content;
+  max-width: min(18rem, 80vw);
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--fg);
+  box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6);
+  font: 400 0.8125rem/1.45 var(--font-sans), system-ui, sans-serif;
+  text-align: left;
+  white-space: normal;
+}
