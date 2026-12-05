@@ -1763,6 +1763,8 @@ private:
             stats["ad"] += get(fx_, "awe_ad_max_mana") * (ch_.mana + ch_.manaG * g + itemMana);
             stats["ap"] += get(fx_, "awe_ap_bonus_mana") * itemMana;
             stats["hp"] += get(fx_, "awe_hp_bonus_mana") * itemMana;
+            // Dawncore's First Light: AP per 100% bonus base mana regen from any source (item bin APPerManaRegen).
+            stats["ap"] += get(fx_, "ap_per_mana_regen") * get(stats, "mana_regen");
         }
         stats["ad"] += sc_.bonusAd; stats["ap"] += sc_.bonusAp; stats["as"] += sc_.bonusAs; stats["ah"] += sc_.bonusAh;
         bonusAd_ = get(stats, "ad");
@@ -1955,7 +1957,8 @@ private:
         // multiply on top of it, as the League wiki's Heal and shield power page says ("stacks additively with
         // itself, but multiplicatively with other heal modifiers"). hspStat_ is the stat alone, for what scales with it.
         hspStat_ = get(fx_, "heal_shield_power") + get(fx_, "hsp_per_resist") * (bonusArmor_ + bonusMr_) +
-                   (ch_.resource == 1 ? get(fx_, "hsp_pct_per_bonus_mana") * 0.01 * bonusMana_ : 0.0);
+                   (ch_.resource == 1 ? get(fx_, "hsp_pct_per_bonus_mana") * 0.01 * bonusMana_ +
+                                            get(fx_, "hsp_per_mana_regen") * get(stats, "mana_regen") : 0.0);  // Dawncore
         healAmp_ = (1.0 + get(fx_, "heal_shield_amp")) * (1.0 + get(fx_, "heal_shield_crit") * crit_) * (1.0 + overflow);
         hsp_ = (1.0 + hspStat_) * healAmp_;
         // Sword of Blossoming Dawn's Effervescence: bonus attack speed per heal and shield power (1.2% per 1%).
