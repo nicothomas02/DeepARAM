@@ -5,7 +5,6 @@ import { championSplit } from "@/lib/quick-build";
 import { rankUpLabels } from "@/lib/rank-ups";
 import type { Metadata } from "next";
 import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
-import { styleBadges } from "@/lib/build-badges";
 import { Breadcrumbs } from "@/components/JsonLd";
 import Link from "next/link";
 import RowLink from "@/components/RowLink";
@@ -906,8 +905,6 @@ export default async function ChampionPage({
     </>
   );
   // The glance row follows the card's default build (the first tab: best DeepScore).
-  // Less played and few-games badges on the style tabs (lib/build-badges.ts).
-  const badges = styleBadges(p.builds);
   const glanceCore = p.builds[0]?.core ?? bestCore;
   const glanceSkill = p.builds[0]?.skills[0] ?? bestSkill;
   const glanceAugs = p.builds.length > 1 ? styleAugs(p.builds[0].augments) : pickRows;
@@ -1072,14 +1069,23 @@ export default async function ChampionPage({
               key: "recommended",
               label: "Recommended",
               style: rec.style,
-              share: `${multi ? `${buildLabel(p.builds[0].style, p.builds[0].niche)} · ` : ""}DeepScore ${rec.core.deepScore ?? "–"}`,
+              // The style named is the Recommended build's own (its items), not the first style tab's: Briar's
+              // Recommended has no crit items, yet her first style is crit (Nico 2026-12-05).
+              share: `${rec.style ? `${buildLabel(rec.style)} · ` : ""}DeepScore ${rec.core.deepScore ?? "–"}`,
               panel: cardTiles(rec.start ?? bestStart, augs0, skill0, buildPlan(rec.core, rec.situational, rec.rush, rec.augmentSwaps, multi ? 0 : null), multi),
             };
+            // Without a separate Recommended tab, the first style (highest DeepScore) is the recommended one and the most
+            // played style is Most popular, so the tabs never lean on a "Less played" tag (Nico 2026-12-05: "When
+            // recommended build is less played it doesn't say recommended. Maybe get rid of less played tag").
+            const mostPlayed = p.builds.reduce((m, b, i) => (!b.niche && b.share > p.builds[m].share ? i : m), 0);
+            const tabLabel = (b: (typeof p.builds)[number], i: number) =>
+              rec ? (i === 0 ? "Most popular" : buildLabel(b.style, b.niche)) : i === 0 ? "Recommended" : i === mostPlayed ? "Most popular" : buildLabel(b.style, b.niche);
             const styleTabs = p.builds.map((b, i) => ({
               key: i === 0 && rec ? "popular" : b.style,
-              label: i === 0 && rec ? "Most popular" : buildLabel(b.style, b.niche),
-              style: b.style,
-              badges: i === 0 && rec ? undefined : badges[b.style]?.join(","),
+              label: tabLabel(b, i),
+              style: i === 0 && rec ? p.popularStyle : b.style,
+              named: i === 0 || (!rec && i === mostPlayed),
+              // No "Less played" or "Few games" tags on the tabs (Nico 2026-12-05): each tab shows its share of games.
               share:
                 i === 0 && rec
                   ? `DeepScore ${popularOf(b.core).deepScore ?? b.deepScore}`
@@ -1104,7 +1110,7 @@ export default async function ChampionPage({
               <StyleTabs
                 whole
                 param="build"
-                tabs={[recTab, { key: "popular", label: "Most popular", style: p.coreStyle, share: `DeepScore ${plainCore?.deepScore ?? "–"}`, panel: plain }]}
+                tabs={[recTab, { key: "popular", label: "Most popular", style: p.popularStyle, named: true, share: `DeepScore ${plainCore?.deepScore ?? "–"}`, panel: plain }]}
               />
             ) : (
               plain

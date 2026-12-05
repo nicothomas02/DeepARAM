@@ -20,3 +20,18 @@ export function rowDamage(style: string | null, magicShare: number | undefined):
   return style === "enchanter" && type === "AP" ? null : type;
 }
 
+
+// A small stat icon per build style on build tabs, Tier List rows and fun builds
+// (Nico 2026-12-04: "see if build path tabs can use icons like that"; 12-05: "icon next to champ tag in tier list too"):
+// the game's own crit icon and rune stat-shard icons, self-hosted.
+const SHARD = "/assets/cd/latest/game/assets/perks/statmods/statmods";
+export const STYLE_ICON: Record<string, string> = {
+  crit: "/assets/ux/floatingtext/criticon.png",
+  onhit: `${SHARD}attackspeedicon.png`,
+  lethality: `${SHARD}attackdamageicon.png`,
+  fighter: `${SHARD}healthscalingicon.png`,
+  ap: `${SHARD}abilitypowericon.png`,
+  tank: `${SHARD}armoricon.png`,
+  enchanter: `${SHARD}cdrscalingicon.png`,
+};
+
