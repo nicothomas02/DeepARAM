@@ -70,6 +70,8 @@ Usage: mayhem_sim [options]
                       with its most popular build, or Name:items=a+b:augs=c+d); --items/--augs
                       set yours (default: your most popular build); --team names 1 to 5
                       enemies the same way (default: the five most likely enemies)
+  --team5             with --allies: play the teamfight with the true 5v5 engine (every
+                      champion's whole kit acting on the real other team; model key team_engine)
   --combo EQRW        with --champ: cast order when several abilities are ready
                       (default: the champion's recommended combo, data/combos.json)
   --metric M          what the build search ranks by: damage (per second, the default), or per
@@ -243,6 +245,118 @@ bool writeTrace(const Library& lib, const ChampionKit& c, const Build& b, const 
     return true;
 }
 
+// Writes the true 5v5's fight (runTeam5 with a trace) as one shared trace (README.md "True 5v5"): every champion is a
+// unit (uid = side x 5 + place: 0-4 your team, 5-9 the enemies), every event names who acts ("o") and, when it has
+// one, the unit it lands on ("u"), and positions are in one frame (your team starts near x 0, the enemies near the
+// start distance up the lane). Summons get uids from 1000 + 100 x their owner's uid.
+bool writeTeamTrace(const Library& lib, const TeamResult& tr, const std::array<std::vector<FightTrace>, 2>& traces, const Scenario& sc,
+                    const std::string& path) {
+    const double d = sc.startDistance;
+    auto gx = [&](int side, double x) { return side ? d - x : x; };
+    auto gy = [&](int side, double y) { return side ? -y : y; };
+    std::ostringstream o;
+    o << "{\"mode\": \"team5\", \"fight\": {\"trial\": " << tr.traceTrial << ", \"seed\": " << sc.seed << ", \"duration\": " << num(tr.traceLength)
+      << ", \"winner\": \"" << (tr.traceWinner == 0 ? "ally" : tr.traceWinner == 1 ? "enemy" : "none") << "\", \"start_distance\": " << num(d)
+      << ", \"deaths\": [";
+    for (size_t i = 0; i < tr.traceTimeline.size(); ++i)
+        o << (i ? ", " : "") << "{\"t\": " << num(tr.traceTimeline[i].t) << ", \"u\": " << tr.traceTimeline[i].side * 5 + static_cast<int>(tr.traceTimeline[i].index) << "}";
+    o << "]},\n \"sources\": [";
+    for (int i = 0; i < SrcCount; ++i) o << (i ? ", " : "") << jsonStr(kSourceNames[i]);
+    o << "],\n \"units\": [";
+    bool firstUnit = true;
+    for (int s = 0; s < 2; ++s) {
+        const auto& list = s ? tr.foes : tr.members;
+        for (size_t i = 0; i < list.size(); ++i) {
+            const TeamMember& m = list[i];
+            const ChampionKit& c = *m.kit;
+            const FightTrace& f = traces[s][i];
+            o << (firstUnit ? "\n  " : ",\n  ") << "{\"uid\": " << s * 5 + static_cast<int>(i) << ", \"side\": \"" << (s ? "enemy" : "ally")
+              << "\", \"champion\": " << jsonStr(c.id) << ", \"name\": " << jsonStr(c.name) << ", \"key\": " << c.championId
+              << ", \"role\": " << jsonStr(c.role) << ", \"ranged\": " << (c.ranged ? "true" : "false") << ", \"range\": " << num(c.attackRange)
+              << ", \"max_hp\": " << num(f.maxHp) << ", \"died\": " << (f.result.died ? "true" : "false")
+              << ", \"time_alive\": " << num(f.result.died ? f.result.timeAlive : tr.traceLength) << ", \"total_damage\": " << num(f.result.totalDamage)
+              << ", \"damage_taken\": " << num(f.result.damageTaken) << ", \"kills\": " << f.result.kills << ", \"build\": {\"items\": [";
+            firstUnit = false;
+            for (size_t k = 0; k < m.build.items.size(); ++k)
+                o << (k ? ", " : "") << "{\"key\": " << jsonStr(m.build.items[k]) << ", \"id\": " << lib.items.at(m.build.items[k]).id
+                  << ", \"name\": " << jsonStr(lib.items.at(m.build.items[k]).name) << "}";
+            o << "], \"augments\": [";
+            for (size_t k = 0; k < m.build.augments.size(); ++k)
+                o << (k ? ", " : "") << "{\"key\": " << jsonStr(m.build.augments[k]) << ", \"id\": " << lib.augments.at(m.build.augments[k]).id
+                  << ", \"name\": " << jsonStr(lib.augments.at(m.build.augments[k]).name) << ", \"rarity\": "
+                  << jsonStr(lib.augments.at(m.build.augments[k]).rarity) << "}";
+            o << "]}, \"abilities\": [";
+            for (size_t k = 0; k < c.abilities.size(); ++k) {
+                const Ability& a = c.abilities[k];
+                o << (k ? ", " : "") << "{\"slot\": \"" << a.slot << "\", \"name\": " << jsonStr(a.name) << ", \"cooldown\": " << num(a.cooldown);
+                if (k < f.cooldowns.size()) o << ", \"build_cooldown\": " << num(f.cooldowns[k]);
+                o << ", \"passive\": " << (a.aura || a.onhitEvery > 0 ? "true" : "false") << ", \"range\": " << num(a.geo.range)
+                  << ", \"radius\": " << num(a.geo.radius) << ", \"width\": " << num(a.geo.width) << ", \"angle\": " << num(a.geo.angle)
+                  << ", \"speed\": " << num(a.geo.speed) << "}";
+            }
+            o << "]}";
+        }
+    }
+    o << "\n ],\n \"events\": [";
+    // Every champion's own events, named by unit, merged in time order (a stable merge keeps each one's order).
+    struct Row { double t; int s; size_t i, k; };
+    std::vector<Row> rows;
+    for (int s = 0; s < 2; ++s)
+        for (size_t i = 0; i < traces[s].size(); ++i)
+            for (size_t k = 0; k < traces[s][i].events.size(); ++k) {
+                const auto& kind = traces[s][i].events[k].kind;
+                if (kind == "spawn" || kind == "end") continue;  // the units list says who fights; one end below
+                rows.push_back({traces[s][i].events[k].t, s, i, k});
+            }
+    std::stable_sort(rows.begin(), rows.end(), [](const Row& a, const Row& b) { return a.t < b.t; });
+    bool first = true;
+    for (const Row& r : rows) {
+        const TraceEvent& e = traces[r.s][r.i].events[r.k];
+        if (e.t > tr.traceLength + 1e-9) continue;
+        const int me = r.s * 5 + static_cast<int>(r.i);
+        auto uidOf = [&](int local) {
+            if (local < 0) return me;
+            if (local >= 1000) return 1000 + 100 * me + (local - 1000);
+            return (1 - r.s) * 5 + local;
+        };
+        o << (first ? "\n  " : ",\n  ") << "{\"t\": " << num(e.t) << ", \"k\": \"" << e.kind << "\", \"o\": " << me;
+        first = false;
+        if (e.target >= 0 || e.kind == "veil" || e.kind == "unveil") o << ", \"u\": " << uidOf(e.target);
+        if (e.slot) o << ", \"s\": \"" << e.slot << "\"";
+        if (!e.text.empty()) o << ", \"x\": " << jsonStr(e.text);
+        if (e.source >= 0) o << ", \"src\": " << e.source;
+        if (e.amount != 0) o << ", \"a\": " << num(e.amount);
+        if (e.lock > 0) o << ", \"l\": " << num(e.lock);
+        if (!e.who.empty()) o << ", \"c\": " << jsonStr(e.who);
+        if (e.kind == "damage" || e.kind == "kill" || e.kind == "self" || e.kind == "death") o << ", \"hp\": " << num(e.hp) << ", \"max\": " << num(e.maxHp);
+        if (e.shield > 0) o << ", \"sh\": " << num(e.shield);
+        if (e.kind == "self" || e.kind == "death") o << ", \"tk\": " << std::lround(e.taken) << ", \"mt\": " << std::lround(e.mitigated);
+        if (e.total > 0) o << ", \"tot\": " << num(e.total);
+        if (e.flag) o << ", \"f\": 1";
+        if (e.by >= 0) o << ", \"by\": " << uidOf(e.by);
+        if (e.kind == "summon" || e.kind == "cast" || e.kind == "poro")
+            o << ", \"ax\": " << std::lround(gx(r.s, e.x)) << ", \"ay\": " << std::lround(gy(r.s, e.y));
+        if (e.kind == "cast" || e.kind == "poro") o << ", \"fl\": " << num(e.flight);
+        if (e.kind == "pos" && e.pos.size() >= 3) {
+            // Each champion's own spot (and its summons'); the others' come from their own events.
+            o << ", \"p\": [";
+            bool firstPos = true;
+            for (size_t j = 0; j + 2 < e.pos.size(); j += 3) {
+                const int u = static_cast<int>(e.pos[j]);
+                if (u >= 0 && u < 1000) continue;
+                o << (firstPos ? "" : ",") << uidOf(u) << "," << std::lround(gx(r.s, e.pos[j + 1])) << "," << std::lround(gy(r.s, e.pos[j + 2]));
+                firstPos = false;
+            }
+            o << "]";
+        }
+        o << "}";
+    }
+    o << (first ? "\n  " : ",\n  ") << "{\"t\": " << num(tr.traceLength) << ", \"k\": \"end\"}";
+    o << "\n]}\n";
+    if (!simio::writeFile(path, o.str())) { simio::err() << "cannot write " << path << "\n"; return false; }
+    return true;
+}
+
 std::string summaryJson(const Summary& s) {
     char buf[1024];
     std::snprintf(buf, sizeof buf,
@@ -334,7 +448,7 @@ int mayhem::cliMain(int argc, char** argv) {
     std::string rulesPath = MAYHEM_DEFAULT_RULES, gameDir, champName, kitName, sheetsPath;
     bool sheet = false;
     std::vector<std::string> items, augs;
-    bool all = false, asJson = false, list = false, customBuild = false, anyItems = false, smartSearch = false, teamMode = false;
+    bool all = false, asJson = false, list = false, customBuild = false, anyItems = false, smartSearch = false, teamMode = false, team5 = false;
     bool anyAugments = false;
     std::vector<std::string> extraAugs;
     int augmentSlots = 0;
@@ -384,6 +498,7 @@ int mayhem::cliMain(int argc, char** argv) {
         else if (a == "--trace-dir") traceDir = next();
         else if (a == "--team") team = splitList(next());
         else if (a == "--allies") { allies = splitList(next()); teamMode = true; }
+        else if (a == "--team5") team5 = true;
         else if (a == "--combo") combo = next();
         else if (a == "--metric") {
             const std::string m = next();
@@ -611,8 +726,12 @@ int mayhem::cliMain(int argc, char** argv) {
                 lib.enemyTeam.clear();
                 if (theirs.empty()) theirs = defaultEnemyTeam(lib, mine);
                 const int n = trials > 0 ? trials : 300;
-                const TeamResult tr = runTeam(lib, mine, theirs, n);
-                if (!tracePath.empty() &&
+                if (team5) lib.rules.teamEngine = 1;
+                std::array<std::vector<FightTrace>, 2> traces;
+                const bool trace5 = lib.rules.teamEngine > 0 && !tracePath.empty();
+                const TeamResult tr = lib.rules.teamEngine > 0 ? runTeam5(lib, mine, theirs, n, trace5 ? &traces : nullptr) : runTeam(lib, mine, theirs, n);
+                if (trace5 && !writeTeamTrace(lib, tr, traces, tr.members.front().scenario, tracePath)) return 1;
+                if (!trace5 && !tracePath.empty() &&
                     !writeTrace(lib, *c, tr.members.front().build, tr.members.front().scenario, tr.members.front().summary, tracePath))
                     return 1;
                 if (asJson) {
