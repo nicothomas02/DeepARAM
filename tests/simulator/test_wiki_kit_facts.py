@@ -306,7 +306,7 @@ def test_next_attacks_buff_ends_after_its_attacks(run_sim, tmp_path):
     to normal (each attack's timer is set with the attack speed it starts with, as in League)."""
     import json
     trace = tmp_path / "fiora.json"
-    run_sim("mayhem_sim", ["--champ", "Fiora", "--items", "botrk,atmas", "--set", "team_size=1", "--trials", "1",
+    run_sim("mayhem_sim", ["--champ", "Fiora", "--items", "botrk,atmas", "--set", "team_size=1,ally_damage=0", "--trials", "1",
                            "--seed", "2", "--trace", trace], check=True)
     ev = json.loads(trace.read_text())["events"]
     attacks = [e["t"] for e in ev if e["k"] == "attack"]

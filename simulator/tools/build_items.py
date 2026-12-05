@@ -68,6 +68,7 @@ BIN_STATS = {
     "omnivamp": "PercentOmnivampMod",
     "mana": "flatMPPoolMod",
     "mana_regen": "percentBaseMPRegenMod",
+    "hp_regen": "mPercentBaseHPRegenMod",
 }
 
 
@@ -202,7 +203,12 @@ BIN_EFFECTS = {
     "shadowflame": {"low_hp_amp": dv("SpellItemDamageAmp"), "low_hp_amp_threshold": dv("HealthThreshold")},
     "malignance": {"ah_r": dv("UltimateHaste")},
     "bloodletters": {"vile_shred": dv("ShredPerStack"), "vile_max": dv("MaxStacks"), "vile_duration": dv("DebuffDuration")},
-    "warmogs": {"item_hp_amp": dv("HPAmp")},
+    # Warmog's Heart: MaxHealthRatio of max Health every SecondsPerHeal seconds (as a share per second), with
+    # HealthThreshold bonus Health, OOCTimerChampion seconds after champion damage (Kiwi layer).
+    "warmogs": {"item_hp_amp": dv("HPAmp"),
+                "warmog_regen": lambda vals, calcs: None if "MaxHealthRatio" not in vals or not vals.get("SecondsPerHeal")
+                else vals["MaxHealthRatio"] / vals["SecondsPerHeal"],
+                "warmog_min_bonus_hp": dv("HealthThreshold"), "warmog_delay": dv("OOCTimerChampion")},
     "jaksho": {"resist_boost": dv("BonusResistPercentage"), "resist_boost_after": dv("MaxStacks")},
     "kaenic": {"magic_shield_own_hp": dv("ShieldAmount")},
     "abyssal_mask": {"magic_amp": dv("DamageAmp")},
@@ -226,7 +232,10 @@ BIN_EFFECTS = {
                      "trig_shield_flat_l1": calc_part("ShieldCalc", "start"), "trig_shield_flat_l18": calc_part("ShieldCalc", "end"),
                      "trig_shield_ap": calc_part("ShieldCalc", "coef"), "trig_shield_bonus_ad": calc_part("ShieldCalc", "coef", 2, 2),
                      "trig_shield_duration": dv("ShieldDuration")},
-    "blossoming_dawn": {"as_per_hsp": dv("ASPerHS")},
+    # Peppermint: on-hit ally heal (TotalHealing: 15-45 by level + HealbADRatio x bonus AD + HealAPRatio x AP).
+    "blossoming_dawn": {"as_per_hsp": dv("ASPerHS"), "pepper_heal_flat_l1": calc_part("TotalHealing", "start"),
+                        "pepper_heal_flat_l18": calc_part("TotalHealing", "end"), "pepper_heal_bonus_ad": dv("HealbADRatio"),
+                        "pepper_heal_ap": dv("HealAPRatio")},
     "hubris": {"stack_first_ad": dv("BaseADBonusMelee"), "stack_first_ad~ranged": dv_product("BaseADBonusMelee", "BaseADRangedMult"),
                "stack_ad": dv("ADPerStatueMelee"), "stack_ad~ranged": dv_product("ADPerStatueMelee", "ADPerStatueRangedMult"),
                "stack_duration": dv("BuffDurationMelee"), "stack_duration~ranged": dv("BuffDurationRange")},
