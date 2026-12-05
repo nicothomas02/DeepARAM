@@ -62,6 +62,7 @@ const W = {
   pairOfKind: (p, ts) => E.pairOfKind(p, listOrUndef(ts)),
   augmentItemWhy: (p) => E.augmentItemWhy(p),
   slotCue: (game, taken, path, destiny, k) => E.slotCue(game, taken, path, destiny, k, augName),
+  masterworkOrder: (game, k) => E.masterworkOrder(game, k),
   shiftOf: (front, taken, id) => { E.shiftTableFor(front); return E.shiftOf(taken, id); },
   shiftSure: (v, at) => E.__shiftSure(listOrUndef(v), at),
   classBuild: (p, k, style, magic, taken) => E.classBuild(p, k, style, magic, rulesOf(taken)),
@@ -229,6 +230,10 @@ for (const champ of champs) {
     const slotTaken = rnd() < 0.3 ? [...taken, 1337] : taken;
     call("slotCue", [game, slotTaken, champ.items, champ.destiny ? itemId(champ.destiny.icon) : null, rnd() < 0.95 ? K : null]);
     if (s === 0) call("slotCue", [{ ...game, items: [...core.slice(1), ...core.slice(0, 1)], offer: [3081] }, slotTaken, champ.items, core[1] ?? null, K]);
+    // masterworkOrder: Ornn's teammates, each holding items of their own builds (so the simulator table has rows) and parts
+    const mwAllies = sample(champs, 4).map((c) => ({ champ: c.id, level: 1 + Math.floor(rnd() * 18),
+      items: sample([...(c.items ?? []).map((x) => itemId(x.icon)), ...parts], Math.floor(rnd() * 5)) }));
+    call("masterworkOrder", [{ champ: rnd() < 0.9 ? "Ornn" : champ.id, items: gameItems, ...(rnd() < 0.9 ? { level: 11 + Math.floor(rnd() * 9) } : {}), allies: mwAllies }, rnd() < 0.95 ? K : null]);
     const gold = rnd() < 0.3 ? null : 1000 + Math.floor(rnd() * 1500);
     call("startFor", [C, rnd() < 0.5 ? taken : (champ.augmentStarts?.length ? [pick(champ.augmentStarts).augment] : []), gold, rnd() < 0.9 ? K : null]);
     const pts = [0, 1, 2, 3].map((i) => Math.floor(rnd() * (i === 3 ? 4 : 6)));

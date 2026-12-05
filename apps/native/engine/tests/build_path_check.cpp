@@ -102,6 +102,7 @@ const std::map<std::string, Fn>& table() {
       {"pairOfKind", [](const Val& a) { return eng::pair_of_kind(a[0], undef_if_null(a[1])); }},
       {"augmentItemWhy", [](const Val& a) { return Val(eng::augment_item_why(a[0])); }},
       {"slotCue", [](const Val& a) { return eng::slot_cue(a[0], eng::ids(a[1]), a[2], a[3], a[4], aug_name); }},
+      {"masterworkOrder", [](const Val& a) { return eng::masterwork_order(a[0], a[1]); }},
       {"shiftOf", [](const Val& a) {
          eng::shift_table_for(a[0].num());
          return shift(eng::shift_of(eng::ids(a[1]), a[2].num()));
