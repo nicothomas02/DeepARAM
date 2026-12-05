@@ -24,7 +24,7 @@ UNDERVALUED = {"hubris", "heartsteel", "rod_of_ages", "archangels", "manamune", 
                "muramana", "fimbulwinter", "redemption", "ardent_censer", "shurelyas", "knights_vow", "zekes", "locket",
                "moonstone", "echoes_of_helia", "dawncore", "flowing_water", "mikaels", "bandlepipes", "imperial_mandate"}
 # simulator over-credits on-hit holders (default-build-audit: BotRK +2.55, Kraken +1.54, Terminus +2.47, Rageblade +2.85)
-OVERVALUED = {"botrk", "kraken", "terminus", "guinsoos"}
+OVERVALUED = {"botrk", "kraken", "terminus", "rageblade"}
 
 
 def main():
