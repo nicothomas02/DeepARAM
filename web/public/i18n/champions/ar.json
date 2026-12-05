@@ -174,7 +174,7 @@
  "All picks": "كل الاختيارات",
  "Estimated: augments often taken at this pick on this champion.": "تقديري: تعزيزات تُؤخذ كثيرًا في هذا الاختيار مع هذا البطل.",
  "Best upgrades": "أفضل الترقيات",
- "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone. Weapon of Destiny shows the item that gains the most from its upgrades.": "محاكاة وتقدير. أفضل 4 معززات تحسب مدى تناغمها معًا، لا كل واحد وحده فقط. يعرض سلاح القدر العنصر الذي يكسب أكثر من ترقياته.",
+ "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone.": "محاكاة وتقدير. أفضل 4 معززات تحسب مدى تناغمها معًا، لا كل واحد وحده فقط.",
  "Best 4 augments together": "أفضل 4 معززات معًا",
  "Est. boost": "زيادة تقديرية",
  "Simulated gain": "مكسب المحاكاة",
@@ -385,5 +385,11 @@
  "{n}% crit": "{n}% ضربة حرجة",
  "Replaces {item}: past 100% crit": "يحل محل {item}: فوق 100% ضربة حرجة",
  "Replaces {item}": "يحل محل {item}",
- "Kept past 100% crit: still worth it": "يبقى فوق 100% ضربة حرجة: ما زال يستحق"
+ "Kept past 100% crit: still worth it": "يبقى فوق 100% ضربة حرجة: ما زال يستحق",
+ "Headliners": "الفرق الرئيسية",
+ "What to pick when the game's Headliner is Weapon of Destiny or Pentakill, from real games.": "ما تختاره عندما تكون الفرقة الرئيسية في المباراة سلاح المصير أو Pentakill، من مباريات حقيقية.",
+ "Recommended": "موصى به",
+ "Most popular": "الأكثر شيوعًا",
+ "Over 100% crit": "أكثر من 100% ضربة حرجة",
+ "Sell in this order, left first, for a non-crit item": "بِع بهذا الترتيب، الأيسر أولًا، واشترِ عنصرًا بلا ضربة حرجة"
 }

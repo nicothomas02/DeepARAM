@@ -1,10 +1,10 @@
 {
  "patch": "16.23",
- "built": "2026-12-03",
+ "built": "2026-12-04",
  "checks": {
   "loops": 3,
   "gap": 44,
-  "sim": 17,
+  "sim": 19,
   "wasted": 0,
   "kitchen": 41
  },
@@ -36,9 +36,9 @@
     3006
    ],
    "theory": "The Simulator puts Berserker's Greaves in Draven's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Draven's builds with Berserker's Greaves win 4.9 points less often than their builds without it.",
-   "gap": -0.0488,
-   "share": 0.0441,
+   "practice": "In real games, Draven's builds with Berserker's Greaves win 4.5 points less often than their builds without it.",
+   "gap": -0.0454,
+   "share": 0.0437,
    "status": "trap"
   },
   {
@@ -53,9 +53,9 @@
     3006
    ],
    "theory": "The Simulator puts Berserker's Greaves in Kayle's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Kayle's builds with Berserker's Greaves win 3.8 points less often than their builds without it.",
-   "gap": -0.0379,
-   "share": 0.0816,
+   "practice": "In real games, Kayle's builds with Berserker's Greaves win 3.5 points less often than their builds without it.",
+   "gap": -0.0352,
+   "share": 0.0813,
    "status": "trap"
   },
   {
@@ -70,9 +70,9 @@
     3006
    ],
    "theory": "The Simulator puts Berserker's Greaves in Master Yi's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Master Yi's builds with Berserker's Greaves win 3.5 points less often than their builds without it.",
-   "gap": -0.0347,
-   "share": 0.0364,
+   "practice": "In real games, Master Yi's builds with Berserker's Greaves win 4.6 points less often than their builds without it.",
+   "gap": -0.0456,
+   "share": 0.0322,
    "status": "trap"
   },
   {
@@ -88,8 +88,8 @@
    ],
    "theory": "The Simulator puts Berserker's Greaves in Yunara's best build: in a fight it adds more than the items it beats.",
    "practice": "In real games, Yunara's builds with Berserker's Greaves win 5.9 points less often than their builds without it.",
-   "gap": -0.0592,
-   "share": 0.1172,
+   "gap": -0.0591,
+   "share": 0.1169,
    "status": "trap"
   },
   {
@@ -104,9 +104,9 @@
     3071
    ],
    "theory": "The Simulator puts Black Cleaver in Riven's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Riven's builds with Black Cleaver win 5.5 points less often than their builds without it.",
-   "gap": -0.0555,
-   "share": 0.0326,
+   "practice": "In real games, Riven's builds with Black Cleaver win 5.6 points less often than their builds without it.",
+   "gap": -0.056,
+   "share": 0.0327,
    "status": "trap"
   },
   {
@@ -121,9 +121,9 @@
     3153
    ],
    "theory": "The Simulator puts Blade of The Ruined King in Caitlyn's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Caitlyn's builds with Blade of The Ruined King win 3.5 points less often than their builds without it.",
-   "gap": -0.0348,
-   "share": 0.0598,
+   "practice": "In real games, Caitlyn's builds with Blade of The Ruined King win 3.6 points less often than their builds without it.",
+   "gap": -0.0364,
+   "share": 0.0597,
    "status": "trap"
   },
   {
@@ -138,9 +138,9 @@
     3153
    ],
    "theory": "The Simulator puts Blade of The Ruined King in Sivir's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Sivir's builds with Blade of The Ruined King win 3.4 points less often than their builds without it.",
-   "gap": -0.0343,
-   "share": 0.1127,
+   "practice": "In real games, Sivir's builds with Blade of The Ruined King win 3.3 points less often than their builds without it.",
+   "gap": -0.0327,
+   "share": 0.113,
    "status": "trap"
   },
   {
@@ -155,9 +155,26 @@
     3153
    ],
    "theory": "The Simulator puts Blade of The Ruined King in Xin Zhao's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Xin Zhao's builds with Blade of The Ruined King win 3.2 points less often than their builds without it.",
-   "gap": -0.0315,
+   "practice": "In real games, Xin Zhao's builds with Blade of The Ruined King win 3.0 points less often than their builds without it.",
+   "gap": -0.0302,
    "share": 0.0326,
+   "status": "trap"
+  },
+  {
+   "id": "sim-Karma-ludens",
+   "kind": "sim",
+   "title": "Luden's Echo on Karma",
+   "champions": [
+    "Karma"
+   ],
+   "augments": [],
+   "items": [
+    6655
+   ],
+   "theory": "The Simulator puts Luden's Echo in Karma's best build: in a fight it adds more than the items it beats.",
+   "practice": "In real games, Karma's builds with Luden's Echo win 6.7 points less often than their builds without it.",
+   "gap": -0.0668,
+   "share": 0.0675,
    "status": "trap"
   },
   {
@@ -172,9 +189,43 @@
     3089
    ],
    "theory": "The Simulator puts Rabadon's Deathcap in Karma's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Karma's builds with Rabadon's Deathcap win 10.6 points less often than their builds without it.",
-   "gap": -0.1064,
+   "practice": "In real games, Karma's builds with Rabadon's Deathcap win 10.5 points less often than their builds without it.",
+   "gap": -0.1052,
    "share": 0.0975,
+   "status": "trap"
+  },
+  {
+   "id": "sim-Jayce-seryldas",
+   "kind": "sim",
+   "title": "Serylda's Grudge on Jayce",
+   "champions": [
+    "Jayce"
+   ],
+   "augments": [],
+   "items": [
+    6694
+   ],
+   "theory": "The Simulator puts Serylda's Grudge in Jayce's best build: in a fight it adds more than the items it beats.",
+   "practice": "In real games, Jayce's builds with Serylda's Grudge win 6.5 points less often than their builds without it.",
+   "gap": -0.065,
+   "share": 0.0306,
+   "status": "trap"
+  },
+  {
+   "id": "sim-Qiyana-seryldas",
+   "kind": "sim",
+   "title": "Serylda's Grudge on Qiyana",
+   "champions": [
+    "Qiyana"
+   ],
+   "augments": [],
+   "items": [
+    6694
+   ],
+   "theory": "The Simulator puts Serylda's Grudge in Qiyana's best build: in a fight it adds more than the items it beats.",
+   "practice": "In real games, Qiyana's builds with Serylda's Grudge win 7.6 points less often than their builds without it.",
+   "gap": -0.0758,
+   "share": 0.0686,
    "status": "trap"
   },
   {
@@ -190,8 +241,8 @@
    ],
    "theory": "The Simulator puts Serylda's Grudge in Talon's best build: in a fight it adds more than the items it beats.",
    "practice": "In real games, Talon's builds with Serylda's Grudge win 4.6 points less often than their builds without it.",
-   "gap": -0.0456,
-   "share": 0.0427,
+   "gap": -0.0459,
+   "share": 0.0428,
    "status": "trap"
   },
   {
@@ -207,25 +258,8 @@
    ],
    "theory": "The Simulator puts Serylda's Grudge in Zed's best build: in a fight it adds more than the items it beats.",
    "practice": "In real games, Zed's builds with Serylda's Grudge win 6.0 points less often than their builds without it.",
-   "gap": -0.0602,
-   "share": 0.0717,
-   "status": "trap"
-  },
-  {
-   "id": "sim-Karma-shadowflame",
-   "kind": "sim",
-   "title": "Shadowflame on Karma",
-   "champions": [
-    "Karma"
-   ],
-   "augments": [],
-   "items": [
-    4645
-   ],
-   "theory": "The Simulator puts Shadowflame in Karma's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Karma's builds with Shadowflame win 10.6 points less often than their builds without it.",
-   "gap": -0.1064,
-   "share": 0.0975,
+   "gap": -0.0597,
+   "share": 0.0719,
    "status": "trap"
   },
   {
@@ -240,9 +274,9 @@
     3020
    ],
    "theory": "The Simulator puts Sorcerer's Shoes in Aurelion Sol's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Aurelion Sol's builds with Sorcerer's Shoes win 3.6 points less often than their builds without it.",
-   "gap": -0.0359,
-   "share": 0.0635,
+   "practice": "In real games, Aurelion Sol's builds with Sorcerer's Shoes win 3.4 points less often than their builds without it.",
+   "gap": -0.0344,
+   "share": 0.0634,
    "status": "trap"
   },
   {
@@ -258,8 +292,8 @@
    ],
    "theory": "The Simulator puts Sorcerer's Shoes in Ekko's best build: in a fight it adds more than the items it beats.",
    "practice": "In real games, Ekko's builds with Sorcerer's Shoes win 3.9 points less often than their builds without it.",
-   "gap": -0.039,
-   "share": 0.2032,
+   "gap": -0.0392,
+   "share": 0.2028,
    "status": "trap"
   },
   {
@@ -274,8 +308,8 @@
     3020
    ],
    "theory": "The Simulator puts Sorcerer's Shoes in Karma's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Karma's builds with Sorcerer's Shoes win 7.4 points less often than their builds without it.",
-   "gap": -0.0741,
+   "practice": "In real games, Karma's builds with Sorcerer's Shoes win 7.3 points less often than their builds without it.",
+   "gap": -0.0732,
    "share": 0.0753,
    "status": "trap"
   },
@@ -291,9 +325,9 @@
     3020
    ],
    "theory": "The Simulator puts Sorcerer's Shoes in Lillia's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Lillia's builds with Sorcerer's Shoes win 9.9 points less often than their builds without it.",
-   "gap": -0.0991,
-   "share": 0.0494,
+   "practice": "In real games, Lillia's builds with Sorcerer's Shoes win 10.1 points less often than their builds without it.",
+   "gap": -0.1009,
+   "share": 0.049,
    "status": "trap"
   },
   {
@@ -308,9 +342,9 @@
     3135
    ],
    "theory": "The Simulator puts Void Staff in Kassadin's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Kassadin's builds with Void Staff win 8.7 points less often than their builds without it.",
-   "gap": -0.0867,
-   "share": 0.0807,
+   "practice": "In real games, Kassadin's builds with Void Staff win 7.3 points less often than their builds without it.",
+   "gap": -0.0732,
+   "share": 0.0901,
    "status": "trap"
   }
  ],

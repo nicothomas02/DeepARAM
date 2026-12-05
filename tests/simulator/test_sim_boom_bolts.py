@@ -1,7 +1,7 @@
 """The Boom and the Bass on Runaan's Hurricane's bolts (asked from Nico's 2026-12-04 Zeri game).
 
-The augment spell (kiwi.bin Augment_TheBoomAndTheBass, id 3078) has no cooldown: after an ability cast, the next attack
-within Charge_Duration (6 s) is empowered with on-hit magic damage. Nico saw that damage on Zeri's Runaan's bolts too,
+The augment spell (kiwi.bin Augment_TheBoomAndTheBass, id 3078) has no cooldown: each ability cast stores an empowered
+attack (Max_Counters 2, each lasting Charge_Duration 6 s) with on-hit magic damage. Nico saw that damage on Zeri's Runaan's bolts too,
 so an on-hit empowered attack's effect lands on each bolt of that attack."""
 from __future__ import annotations
 
@@ -15,7 +15,8 @@ AUGS = load_json(DATA_DIR / "augments.json")["augments"]
 
 def test_boom_is_armed_by_casts_from_the_game_files():
     fx = AUGS["the_boom_and_the_bass"]["effects"]
-    assert fx["trig_cast_window"] == 6 and "trig_cd" not in fx and fx["trig_onhit_empower"] == 1
+    assert fx["trig_charges_max"] == 2 and fx["trig_charge_duration"] == 6 and "trig_cd" not in fx
+    assert fx["trig_onhit_empower"] == 1
     assert AUGS["bouncing_bees"]["effects"]["trig_cast_window"] == 10
 
 

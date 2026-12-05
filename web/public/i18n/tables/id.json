@@ -190,7 +190,7 @@
  "What it's for, in the Mayhem shop's own words.": "Kegunaannya, menurut toko Mayhem sendiri.",
  "Best with": "Terbaik dengan",
  "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "Tiga rekan tim terbaik tiap champion menurut peningkatan win rate: seberapa sering keduanya menang bersama dibanding perkiraan dari win rate masing-masing. Hanya rekan tim yang muncul di setidaknya 0,8% pertandingannya (seperti di halaman champion).",
- "Tech": "Tech",
+ "Less played": "Jarang dimainkan",
  "Fewer players build this, but it scores higher on DeepScore than the most played build.": "Lebih sedikit pemain memakai build ini, tetapi DeepScore-nya lebih tinggi daripada build yang paling sering dimainkan.",
  "Fewer than 10,000 games behind this build, so its win rate could be off by about 1 point either way and its rank among this champion's builds is less certain.": "Kurang dari 10.000 game di balik build ini, jadi win rate-nya bisa meleset sekitar 1 poin ke arah mana pun dan peringkatnya di antara build champion ini kurang pasti.",
  "Simulator leaderboards": "Papan peringkat simulator",
@@ -198,5 +198,7 @@
  "Damage": "Damage",
  "Healing": "Penyembuhan",
  "Shields": "Perisai",
- "Heals and shields for allies": "Penyembuhan dan perisai untuk sekutu"
+ "Heals and shields for allies": "Penyembuhan dan perisai untuk sekutu",
+ "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "Gaya build yang direkomendasikan untuk champion ini, dengan AP atau AD jika gayanya tidak menunjukkan damage utamanya.",
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Build champion ini menang dengan sangat berbeda sehingga masing-masing punya baris sendiri. Diperkirakan dari item yang diselesaikan pemain tiap build."
 }

@@ -190,7 +190,7 @@
  "What it's for, in the Mayhem shop's own words.": "A cosa serve, con le parole del negozio di Mayhem.",
  "Best with": "Ideale con",
  "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "I tre migliori compagni di ogni campione per aumento del tasso di vittoria: quanto vincono di più insieme rispetto a quanto prevedono i loro tassi. Solo compagni presenti in almeno lo 0,8% delle sue partite (come nelle pagine dei campioni).",
- "Tech": "Tech",
+ "Less played": "Meno giocato",
  "Fewer players build this, but it scores higher on DeepScore than the most played build.": "Meno giocatori usano questa build, ma ottiene un DeepScore più alto della build più giocata.",
  "Fewer than 10,000 games behind this build, so its win rate could be off by about 1 point either way and its rank among this champion's builds is less certain.": "Meno di 10.000 partite dietro questa build, quindi la sua percentuale di vittorie potrebbe variare di circa 1 punto in entrambe le direzioni e la sua posizione tra le build di questo campione è meno certa.",
  "Simulator leaderboards": "Classifiche del simulatore",
@@ -198,5 +198,7 @@
  "Damage": "Danni",
  "Healing": "Cure",
  "Shields": "Scudi",
- "Heals and shields for allies": "Cure e scudi per gli alleati"
+ "Heals and shields for allies": "Cure e scudi per gli alleati",
+ "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "Lo stile della build consigliata di questo campione, con AP o AD quando lo stile non dice che danni infligge soprattutto.",
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Le build di questo campione vincono in modo così diverso che ognuna ha la sua riga. Stimato dagli oggetti che completano i giocatori di ogni build."
 }

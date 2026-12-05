@@ -362,6 +362,42 @@ export function laterItems<T extends ItemRow>(pool: T[], core: ItemRow, classesO
   return leading(sameStyle(pool.filter((r) => !skip.has(r.items[0])), core.items, classesOf), ITEM_FOLLOWING).slice(0, n);
 }
 
+/**
+ * Items past the later list's cap that clearly beat the champion's average (Nico 2026-12-04: "yes", list them even past
+ * the 5 options): the champion's own players build it (MIN_GAMES games and 0.5% of games, as everywhere) and its lead
+ * over the champion's win rate is at least CLEAR_LEAD (1 pt) and CLEAR_Z standard errors; the CLEAR_MAX best leads. Echoes of Helia on Nami (53.1%, 22k games) was cut
+ * by the cap because fewer than 5% of Nami players buy it.
+ */
+export const CLEAR_Z = 3, CLEAR_LEAD = 0.01, CLEAR_MAX = 3;
+/** The clearlyBetter bar on one row: own players build it (MIN_GAMES, 0.5%) and it leads by CLEAR_LEAD and CLEAR_Z SEs. */
+export function clearRow(r: ItemRow): boolean {
+  const n = r.games ?? 0;
+  if (n < MIN_GAMES || r.pickRate < 0.005 || !(r.lift >= CLEAR_LEAD) || !(r.winRate > 0 && r.winRate < 1)) return false;
+  return r.lift / Math.sqrt((r.winRate * (1 - r.winRate)) / n) >= CLEAR_Z;
+}
+/**
+ * Items of another class than the core's join only through the clear bar (Nico 2026-12-04: "don't limit champs to their
+ * own class's items; many times it's just baseline"; Hexplate and Endless Hunger on Zeri). An item that answers a
+ * situation (Kaenic Rookern: vs magic damage) goes in that situation's list instead (offClassSituational), so a
+ * defensive item bought late in long games doesn't read as a general later pick.
+ */
+export function clearlyBetter<T extends ItemRow>(pool: T[], shown: T[], core: ItemRow, classesOf: (id: number) => string[], alsoShown: number[] = [], situationOf: (id: number) => unknown = () => null): T[] {
+  // alsoShown: items the card already lists under a situation, so they don't take one of the CLEAR_MAX places
+  const skip = new Set([...core.items, ...(core.boots !== undefined ? [core.boots] : []), ...shown.map((r) => r.items[0]), ...alsoShown]);
+  const rest = pool.filter((r) => !skip.has(r.items[0]));
+  const inStyle = new Set(sameStyle(rest, core.items, classesOf));
+  // an off-class tank item is defense: only through a situation (Warmog's on mages read as a late buy in long games)
+  const offOk = (id: number) => !situationOf(id) && !(classesOf(id).length === 1 && classesOf(id)[0] === "tank");
+  return rest.filter((r) => (inStyle.has(r) || offOk(r.items[0])) && clearRow(r))
+    .sort((a, b) => b.lift - a.lift).slice(0, CLEAR_MAX);
+}
+
+/** Situational rows of another class than the core's that pass the clear bar (see clearlyBetter). */
+export function offClassSituational<T extends ItemRow>(pool: T[], core: ItemRow, classesOf: (id: number) => string[], situationOf: (id: number) => unknown): T[] {
+  const inStyle = new Set(sameStyle(pool, core.items, classesOf));
+  return pool.filter((r) => !inStyle.has(r) && !!situationOf(r.items[0]) && clearRow(r));
+}
+
 /** Per item id: how many players first bought it as their 1st to 6th legendary (data/estimates/item_slots.json). */
 export type SlotCounts = Record<string, number[]>;
 /** An item is listed in a slot once at least this share of its buys after the core land there. */

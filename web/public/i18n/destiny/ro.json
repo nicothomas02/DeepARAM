@@ -51,5 +51,15 @@
  "The second-best item to make the Weapon for this champion.": "Al doilea cel mai bun obiect de făcut Armă pentru acest campion.",
  "Each champion's best item to make its Weapon of Destiny, from real games with the augment: among the items it often makes its Weapon, the one that wins most above its usual.": "Cel mai bun obiect al fiecărui campion pentru Arma destinului, din meciuri reale cu augmentul: dintre obiectele pe care le face des Armă, cel care câștigă cel mai mult peste obișnuit.",
  "Simulated pick": "Alegere simulată",
- "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "Estimare: obiectul ale cărui statistici de Armă a destinului ajută cel mai mult rolul acestui campion în simulator (daune, vindecare și scuturi sau daune absorbite), dintre obiectele pe care le construiește. Evaluează doar statisticile destinului, nu obiectul în sine."
+ "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "Estimare: obiectul ale cărui statistici de Armă a destinului ajută cel mai mult rolul acestui campion în simulator (daune, vindecare și scuturi sau daune absorbite), dintre obiectele pe care le construiește. Evaluează doar statisticile destinului, nu obiectul în sine.",
+ "Vs enemy team": "Împotriva echipei inamice",
+ "high armor": "armură mare",
+ "high magic resist": "rezistență magică mare",
+ "high Health": "viață mare",
+ "low armor": "armură mică",
+ "low magic resist": "rezistență magică mică",
+ "mostly physical damage": "mai ales daune fizice",
+ "mostly magic damage": "mai ales daune magice",
+ "anti-heal": "anti-vindecare",
+ "estimated": "estimat"
 }

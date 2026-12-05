@@ -188,7 +188,7 @@
  "What it's for, in the Mayhem shop's own words.": "What it's for, in the Mayhem shop's own words.",
  "Best with": "Best with",
  "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).",
- "Tech": "Tech",
+ "Less played": "Less played",
  "Fewer players build this, but it scores higher on DeepScore than the most played build.": "Fewer players build this, but it scores higher on DeepScore than the most played build.",
  "Fewer than 10,000 games behind this build, so its win rate could be off by about 1 point either way and its rank among this champion's builds is less certain.": "Fewer than 10,000 games behind this build, so its win rate could be off by about 1 point either way and its rank among this champion's builds is less certain.",
  "Simulator leaderboards": "Simulator leaderboards",
@@ -196,5 +196,7 @@
  "Damage": "Damage",
  "Healing": "Healing",
  "Shields": "Shields",
- "Heals and shields for allies": "Heals and shields for allies"
+ "Heals and shields for allies": "Heals and shields for allies",
+ "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.",
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish."
 }

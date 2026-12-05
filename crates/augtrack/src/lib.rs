@@ -160,8 +160,12 @@ pub struct Tracker {
     dead: bool,
     was_dead: bool,
     alive_at: f64,
+    /// When the player was first reported dead in their latest death
+    died_at: f64,
     game_time: f64,
     misses: u32,
+    /// When the screen up now first read gone (an empty read that counted as a miss); None while it reads whole
+    gone_at: Option<f64>,
     seen_at: f64,
     prev_raw: Option<Vec<i64>>,
     closed: Option<Closed>,
@@ -177,6 +181,8 @@ pub struct Tracker {
     col_seen: Vec<(i64, f64, f64)>,
     layout: Vec<f64>,
     last_xs: Vec<f64>,
+    /// Distance between two neighbouring cards, from the last whole row read (0: none yet)
+    spacing: f64,
     burst_until: f64,
     started: bool,
     now: f64,
@@ -192,6 +198,7 @@ impl Tracker {
             low_at: never,
             replaced_at: never,
             alive_at: never,
+            died_at: never,
             seen_at: never,
             ..Self::default()
         }
@@ -279,6 +286,9 @@ impl Tracker {
         if self.was_dead && !dead {
             self.alive_at = now;
         }
+        if !self.was_dead && dead {
+            self.died_at = now;
+        }
         self.was_dead = dead;
         self.dead = dead;
         // the first 90 s only until the start screen is done: once it closed with nothing owed, reading on while
@@ -315,6 +325,16 @@ impl Tracker {
         } else {
             self.width / 3.0
         };
+        // A screen read without its middle card has its outer two twice a card apart: a click on that middle card
+        // went to the nearer outer one (Zeri 2026-12-04, round 3: Take'em Down Down Down's title was read only now and
+        // then, the screen became its two neighbours, and the pick marked It's Killing Time). At most a card apart:
+        // the last whole row's spacing, else 409 px at 1920 wide (NicoPC's rows: 550 / 959 / 1368).
+        let card = if self.spacing > 0.0 {
+            self.spacing
+        } else {
+            self.width * 409.0 / 1920.0
+        };
+        let gap = if card > 0.0 { gap.min(card) } else { gap };
         let i = (0..xs.len()).min_by(|&a, &b| (x - xs[a]).abs().total_cmp(&(x - xs[b]).abs()))?;
         ((x - xs[i]).abs() <= gap / 2.0).then_some(i)
     }
@@ -388,6 +408,9 @@ impl Tracker {
                 };
             } else {
                 if cs.len() == raw.len() {
+                    if whole && raw.len() >= 3 {
+                        self.spacing = gaps.iter().cloned().fold(f64::INFINITY, f64::min);
+                    }
                     self.last_xs = cs;
                 }
                 ids = Some(raw);
@@ -419,14 +442,16 @@ impl Tracker {
 
     fn accept(&mut self, now: f64, ids: Vec<i64>) {
         self.misses = 0;
+        self.gone_at = None;
         self.seen_at = now;
         if self.last_xs.len() == ids.len() {
             self.layout = self.last_xs.clone();
         }
-        let (closed_cards, closed_at, closed_level, closed_low) = match &self.closed {
-            Some(c) => (c.cards.clone(), c.at, c.level, c.low),
-            None => (Vec::new(), 0.0, 0, false),
-        };
+        let (closed_cards, closed_at, closed_level, closed_low, closed_unmarked) =
+            match &self.closed {
+                Some(c) => (c.cards.clone(), c.at, c.level, c.low, c.unmarked),
+                None => (Vec::new(), 0.0, 0, false, false),
+            };
         // a reroll's card flip can read as a close: the cards back at the same level with one changed, within 20 s,
         // are that screen rerolled (Fiora 2026-11-27); after a low click any shared card counts (Yunara 2026-11-27)
         let keep = if closed_low {
@@ -441,7 +466,12 @@ impl Tracker {
             && shared >= keep
             && closed_level == self.level
             && now - closed_at < 20.0;
-        if self.offer.is_empty() && ((ids == closed_cards && now - closed_at < 6.0) || rerolled) {
+        // a screen closed with no pick seen, back with the same cards at the same level, is that round reopened
+        // however late (Zeri 2026-12-04, round 3: back 6.4 s after a death's first close)
+        let reopened = ids == closed_cards && closed_unmarked && closed_level == self.level;
+        if self.offer.is_empty()
+            && ((ids == closed_cards && now - closed_at < 6.0) || reopened || rerolled)
+        {
             // the same cards again just after a close (alt-tab, card flip): that close was early. Same screen, same
             // round, and the last click on it still counts
             self.offer = ids.clone();
@@ -518,7 +548,10 @@ impl Tracker {
                 // clicks made before the cards were first read (Alistar 2026-11-27: picked 2 s after the screen opened)
                 let early = std::mem::take(&mut self.early_clicks);
                 for (x, y, at) in early {
-                    if now - at < 6.0 {
+                    // a click made while still reported alive, before the death that opened the shop, was play
+                    // (Zeri 2026-12-04, round 3: clicks in a fight 1 s before dying marked Salvation on the screen
+                    // read 2 s later)
+                    if now - at < 6.0 && at >= self.died_at {
                         if let Some(i) = self.card_at(x, y) {
                             if i < ids.len() {
                                 let low = zone(y) == Some(Zone::Reroll);
@@ -554,6 +587,7 @@ impl Tracker {
         };
         if !hover || self.hover_since.is_some_and(|h| now - h > 20.0) {
             self.misses += 1;
+            self.gone_at.get_or_insert(now);
         }
         // gone for 2 reads and 1.5 s; after a low click only a screen still gone LOW_WAIT s later is a pick
         if self.misses >= 2 && now - self.seen_at >= 1.5 && now - self.low_at >= LOW_WAIT {
@@ -578,6 +612,7 @@ impl Tracker {
             });
             self.offer.clear();
             self.misses = 0;
+            self.gone_at = None;
             for r in self.reached.iter_mut() {
                 r.1 = f64::NEG_INFINITY;
             }
@@ -764,6 +799,25 @@ impl Tracker {
                 self.early_clicks.push((x, y_rel, now));
                 self.burst_until = now + 2.5;
             }
+            return;
+        }
+        // A card body of this screen was clicked, then the screen read gone: clicks now are play, not picks. The close
+        // waits LOW_WAIT s after a reroll click, and a click in that wait replaced the pick (Karma 2026-12-04, round 4:
+        // Critical Healing clicked, the screen gone 0.25 s later, then a click 3 s later near the top of the window,
+        // above the middle card, "picked" Searing Dawn). Not after a reroll click: the flip reads empty too, and the
+        // pick comes during it (Yuumi 2026-12-03, round 4: Circle of Death clicked while a reroll flipped).
+        let picked_then_gone = self.gone_at.is_some_and(|g| {
+            now - g > REACT
+                && self
+                    .last_click
+                    .as_ref()
+                    .is_some_and(|c| c.cards == cards && c.at < g)
+                && self
+                    .card_clicks
+                    .last()
+                    .is_some_and(|c| c.0 == cards && !c.2)
+        });
+        if !late && picked_then_gone {
             return;
         }
         self.burst_until = now + 2.5;

@@ -21,7 +21,11 @@
    "effects": {
     "ms": 45
    },
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "Boots",
+    "BootsWithoutActives"
+   ]
   },
   "sorcerers": {
    "id": 3020,
@@ -37,7 +41,11 @@
    "effects": {
     "ms": 45
    },
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "Boots",
+    "BootsWithoutActives"
+   ]
   },
   "ionian": {
    "id": 3158,
@@ -55,7 +63,11 @@
    "effects": {
     "ms": 45
    },
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "Boots",
+    "BootsWithoutActives"
+   ]
   },
   "plated": {
    "id": 3047,
@@ -72,7 +84,11 @@
    "effects": {
     "ms": 45
    },
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "Boots",
+    "BootsWithoutActives"
+   ]
   },
   "mercurys": {
    "id": 3111,
@@ -91,7 +107,11 @@
     "ms": 45,
     "tenacity": 0.3
    },
-   "confidence": "likely"
+   "confidence": "likely",
+   "groups": [
+    "Boots",
+    "BootsWithoutActives"
+   ]
   },
   "gluttonous": {
    "id": 3008,
@@ -111,6 +131,10 @@
     "ms": 45
    },
    "confidence": "verified",
+   "groups": [
+    "Boots",
+    "BootsWithoutActives"
+   ],
    "note": "Slay counted at its full 10 takedown stacks (+6% omnivamp)"
   },
   "swiftness": {
@@ -127,7 +151,11 @@
    "effects": {
     "ms": 55
    },
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "Boots",
+    "BootsWithoutActives"
+   ]
   },
   "infinity_edge": {
    "id": 3031,
@@ -168,12 +196,14 @@
     "giant_slayer_hp": 1500
    },
    "confidence": "likely",
-   "group": "last_whisper",
    "destiny": {
     "ad": 2.0,
     "crit": 0.01667,
     "armor_pen": 0.01
-   }
+   },
+   "groups": [
+    "LastWhisper"
+   ]
   },
   "mortal_reminder": {
    "id": 3033,
@@ -192,12 +222,14 @@
     "grievous": 1
    },
    "confidence": "likely",
-   "group": "last_whisper",
    "destiny": {
     "ad": 2.0,
     "crit": 0.01667,
     "armor_pen": 0.01
-   }
+   },
+   "groups": [
+    "LastWhisper"
+   ]
   },
   "phantom_dancer": {
    "id": 3046,
@@ -344,6 +376,9 @@
     "crit": 0.01667,
     "ah": 1.33333
    },
+   "groups": [
+    "{8b55a7b3}"
+   ],
    "note": "the spellblade's mana refund isn't counted"
   },
   "stormrazor": {
@@ -629,6 +664,10 @@
     "ad": 3.0,
     "as": 0.04
    },
+   "groups": [
+    "LastWhisper",
+    "VoidPen"
+   ],
    "note": "Juxtaposition: each Light/Dark pair of hits on a target adds 10% armor and magic penetration, up to 30%; the 6-8 resists it gives you aren't counted"
   },
   "statikk": {
@@ -673,12 +712,16 @@
     "ad": 80,
     "lifesteal": 0.15
    },
-   "effects": {},
-   "confidence": "verified",
+   "effects": {
+    "overheal_shield_b1": 165,
+    "overheal_shield_b18": 315
+   },
+   "confidence": "likely",
    "destiny": {
     "ad": 3.0,
     "lifesteal": 0.025
-   }
+   },
+   "note": "Ichorshield: life steal's healing past full Health becomes a lasting shield (165, +15 a level from 9). Only overheal in the fight counts: a shield carried in from before the fight isn't assumed"
   },
   "manamune": {
    "id": 3004,
@@ -702,6 +745,10 @@
     "ah": 1.33333,
     "mana": 66.66667
    },
+   "groups": [
+    "TearItems",
+    "{29affd88}"
+   ],
    "note": "Mana Charge stacks aren't counted (only the item's own mana); its Muramana counts the full mana"
   },
   "black_cleaver": {
@@ -726,7 +773,10 @@
     "ad": 2.0,
     "ah": 1.33333,
     "hp": 25.0
-   }
+   },
+   "groups": [
+    "LastWhisper"
+   ]
   },
   "sundered_sky": {
    "id": 6610,
@@ -781,7 +831,10 @@
     "as": 0.02,
     "ah": 1.0,
     "hp": 18.75
-   }
+   },
+   "groups": [
+    "{8b55a7b3}"
+   ]
   },
   "ravenous": {
    "id": 3074,
@@ -807,12 +860,14 @@
     "trig_around_me": 450
    },
    "confidence": "approx",
-   "group": "hydra",
    "destiny": {
     "ad": 2.0,
     "ah": 1.33333,
     "lifesteal": 0.01667
    },
+   "groups": [
+    "CleaveItems"
+   ],
    "note": "Ravenous Crescent (Mayhem 100% AD) is used on cooldown with an attack"
   },
   "titanic": {
@@ -842,11 +897,13 @@
     "trig_ranged": 0.5
    },
    "confidence": "verified",
-   "group": "hydra",
    "destiny": {
     "ad": 3.0,
     "hp": 37.5
    },
+   "groups": [
+    "CleaveItems"
+   ],
    "note": "Titanic Crescent is used on cooldown; Cleave's cone is a circle around the target"
   },
   "profane_hydra": {
@@ -872,12 +929,14 @@
     "trig_around_me": 450
    },
    "confidence": "approx",
-   "group": "hydra",
    "destiny": {
     "ad": 2.0,
     "ah": 1.33333,
     "lethality": 1.33333
    },
+   "groups": [
+    "CleaveItems"
+   ],
    "note": "Heretical Cleave is used on cooldown with an attack"
   },
   "stridebreaker": {
@@ -903,12 +962,14 @@
     "trig_around_me": 450
    },
    "confidence": "approx",
-   "group": "hydra",
    "destiny": {
     "ad": 2.0,
     "as": 0.02667,
     "hp": 25.0
    },
+   "groups": [
+    "CleaveItems"
+   ],
    "note": "Breaking Shockwave (Mayhem 100% AD) is used on cooldown; its slow and movement speed aren't counted"
   },
   "deaths_dance": {
@@ -961,10 +1022,12 @@
     "shield_ranged": 0.6
    },
    "confidence": "approx",
-   "group": "lifeline",
    "destiny": {
     "hp": 75.0
-   }
+   },
+   "groups": [
+    "LifelineItems"
+   ]
   },
   "shojin": {
    "id": 3161,
@@ -1149,12 +1212,14 @@
     "shield_ranged": 0.75
    },
    "confidence": "approx",
-   "group": "lifeline",
    "destiny": {
     "ad": 2.0,
     "ah": 1.33333,
     "mr": 3.33333
-   }
+   },
+   "groups": [
+    "LifelineItems"
+   ]
   },
   "youmuus": {
    "id": 3142,
@@ -1195,7 +1260,8 @@
    "destiny": {
     "ad": 3.0,
     "lethality": 2.0
-   }
+   },
+   "note": "Shield Reaver cuts enemies' shields, and the fight model gives enemies no shields, so it adds nothing here"
   },
   "seryldas": {
    "id": 6694,
@@ -1211,13 +1277,20 @@
     "ah": 15,
     "armor_pen": 0.35
    },
-   "effects": {},
-   "confidence": "verified",
+   "effects": {
+    "low_hp_slow": 0.3,
+    "low_hp_slow_duration": 1,
+    "low_hp_slow_below": 0.5
+   },
+   "confidence": "likely",
    "destiny": {
     "ad": 2.0,
     "ah": 1.33333,
     "armor_pen": 0.01
-   }
+   },
+   "groups": [
+    "LastWhisper"
+   ]
   },
   "axiom_arc": {
    "id": 6696,
@@ -1286,7 +1359,10 @@
     "ad": 2.0,
     "hp": 25.0,
     "lethality": 1.33333
-   }
+   },
+   "groups": [
+    "{3fcdbdac}"
+   ]
   },
   "spectral_cutlass": {
    "id": 4004,
@@ -1308,7 +1384,10 @@
     "ad": 2.0,
     "lethality": 1.33333,
     "ms_pct": 0.01
-   }
+   },
+   "groups": [
+    "{602a9b91}"
+   ]
   },
   "voltaic": {
    "id": 6699,
@@ -1354,10 +1433,12 @@
     "ap_amp": 0.3
    },
    "confidence": "likely",
-   "group": "magical_opus",
    "destiny": {
     "ap": 10.0
-   }
+   },
+   "groups": [
+    "{ac92b6ad}"
+   ]
   },
   "void_staff": {
    "id": 3135,
@@ -1373,11 +1454,13 @@
    },
    "effects": {},
    "confidence": "likely",
-   "group": "blight",
    "destiny": {
     "ap": 5.0,
     "magic_pen_pct": 0.009
-   }
+   },
+   "groups": [
+    "VoidPen"
+   ]
   },
   "cryptbloom": {
    "id": 3137,
@@ -1399,12 +1482,14 @@
     "trig_cd": 60
    },
    "confidence": "approx",
-   "group": "blight",
    "destiny": {
     "ap": 3.33333,
     "ah": 1.33333,
     "magic_pen_pct": 0.006
    },
+   "groups": [
+    "VoidPen"
+   ],
    "note": "Life from Death heals you only (the ally part isn't counted); the heal is on a kill, assists aren't seen"
   },
   "shadowflame": {
@@ -1557,7 +1642,10 @@
     "ap": 3.33333,
     "ah": 1.33333,
     "ms_pct": 0.01
-   }
+   },
+   "groups": [
+    "{8b55a7b3}"
+   ]
   },
   "riftmaker": {
    "id": 4633,
@@ -1665,6 +1753,11 @@
     "ah": 1.33333,
     "mana": 66.66667
    },
+   "groups": [
+    "LifelineItems",
+    "TearItems",
+    "{2bb000ae}"
+   ],
    "note": "Mana Charge stacks aren't counted (only the item's own mana); its Seraph's counts the full mana"
   },
   "cosmic_drive": {
@@ -1711,7 +1804,10 @@
    "destiny": {
     "ap": 5.0,
     "armor": 5.0
-   }
+   },
+   "groups": [
+    "{9b3188ed}"
+   ]
   },
   "banshees": {
    "id": 3102,
@@ -1733,7 +1829,10 @@
    "destiny": {
     "ap": 5.0,
     "mr": 5.0
-   }
+   },
+   "groups": [
+    "{3fcdbdac}"
+   ]
   },
   "morellonomicon": {
    "id": 3165,
@@ -1880,6 +1979,9 @@
     "ah": 1.33333,
     "hp": 25.0
    },
+   "groups": [
+    "VoidPen"
+   ],
    "note": "Vile Decay: magic damage from abilities and passives adds a stack (7.5% MR reduction each, 4 max)"
   },
   "rod_of_ages": {
@@ -1895,13 +1997,24 @@
     "hp": 350,
     "mana": 500
    },
-   "effects": {},
-   "confidence": "verified",
+   "effects": {
+    "timed_every": 40,
+    "timed_max": 10,
+    "timed_hp": 10,
+    "timed_mana": 30,
+    "timed_ap": 3,
+    "timed_from_minute": 4.0,
+    "eternity_mana_taken": 0.1,
+    "eternity_heal_spent": 0.25,
+    "eternity_heal_cap": 20
+   },
+   "confidence": "likely",
    "destiny": {
     "ap": 3.33333,
     "hp": 25.0,
     "mana": 66.66667
-   }
+   },
+   "note": "Timeless stacks from minute 4 (real games: it is the first finished Legendary in 505 of 604 archived builds, and the first comes at minute 4.0), one every 40 s (ARAM value), full by about level 13. The extra level at full stacks isn't modeled (nothing at level 18, the cap). Eternity: mana from champion damage taken, a heal per cast from mana spent (toggles' per-second drain not counted)"
   },
   "sunfire": {
    "id": 3068,
@@ -1925,7 +2038,10 @@
     "ah": 1.33333,
     "hp": 25.0,
     "armor": 3.33333
-   }
+   },
+   "groups": [
+    "ImmolateItems"
+   ]
   },
   "hollow_radiance": {
    "id": 6664,
@@ -1950,7 +2066,10 @@
     "ah": 1.33333,
     "hp": 25.0,
     "mr": 3.33333
-   }
+   },
+   "groups": [
+    "ImmolateItems"
+   ]
   },
   "heartsteel": {
    "id": 3084,
@@ -2020,7 +2139,10 @@
    "destiny": {
     "hp": 37.5,
     "armor": 5.0
-   }
+   },
+   "groups": [
+    "{87f1e822}"
+   ]
   },
   "randuins": {
    "id": 3143,
@@ -2034,12 +2156,19 @@
     "hp": 350,
     "armor": 75
    },
-   "effects": {},
-   "confidence": "verified",
+   "effects": {
+    "crit_taken_cut": 0.3,
+    "active_slow": 0.7,
+    "active_slow_duration": 2,
+    "active_radius": 500,
+    "active_cd": 60
+   },
+   "confidence": "likely",
    "destiny": {
     "hp": 37.5,
     "armor": 5.0
-   }
+   },
+   "note": "Resilience: enemies' critical strikes deal 30% less (each enemy's crit share from its build's crit chance, on its attacks' share of its damage). Humility is used once an enemy is within 500"
   },
   "dead_mans": {
    "id": 3742,
@@ -2204,7 +2333,10 @@
     "ah": 1.33333,
     "hp": 25.0,
     "armor": 3.33333
-   }
+   },
+   "groups": [
+    "{8b55a7b3}"
+   ]
   },
   "frozen_heart": {
    "id": 3110,
@@ -2219,13 +2351,17 @@
     "ah": 20,
     "mana": 400
    },
-   "effects": {},
-   "confidence": "verified",
+   "effects": {
+    "aura_as_slow": 0.2,
+    "aura_as_slow_radius": 700
+   },
+   "confidence": "likely",
    "destiny": {
     "ah": 1.33333,
     "mana": 66.66667,
     "armor": 3.33333
-   }
+   },
+   "note": "Winter's Caress: enemies within 700 attack 20% slower, which cuts the attack part of their damage (their attacks' share: the part their abilities don't deal, at most their physical share)"
   },
   "abyssal_mask": {
    "id": 8020,
@@ -2271,7 +2407,10 @@
     "ad": 2.0,
     "mr": 3.33333,
     "lifesteal": 0.01667
-   }
+   },
+   "groups": [
+    "Quicksilver"
+   ]
   },
   "hubris": {
    "id": 126697,
@@ -2434,7 +2573,10 @@
     "ah": 1.0,
     "hp": 18.75
    },
-   "note": "the spellblade's magic damage, its heal (10% AP + 3% bonus Health) and its second on-hit are counted"
+   "groups": [
+    "{8b55a7b3}"
+   ],
+   "note": "the spellblade's heal and second on-hit aren't counted"
   },
   "shieldbow": {
    "id": 6673,
@@ -2456,11 +2598,13 @@
     "shield_ranged": 0.8
    },
    "confidence": "approx",
-   "group": "lifeline",
    "destiny": {
     "ad": 3.0,
     "crit": 0.025
    },
+   "groups": [
+    "LifelineItems"
+   ],
    "note": "Lifeline 400, +30 per level from 9 (700 at 18); its attack-speed buff isn't counted"
   },
   "protoplasm": {
@@ -2482,11 +2626,13 @@
     "lifeline_threshold": 0.3
    },
    "confidence": "approx",
-   "group": "lifeline",
    "destiny": {
     "ah": 2.0,
     "hp": 37.5
    },
+   "groups": [
+    "LifelineItems"
+   ],
    "note": "its 300 max Health at level 18 stands in as a shield; the heal over time isn't counted"
   },
   "winters_approach": {
@@ -2511,6 +2657,10 @@
     "hp": 25.0,
     "mana": 66.66667
    },
+   "groups": [
+    "TearItems",
+    "{9d42d534}"
+   ],
    "note": "Mana Charge stacks aren't counted (only the item's own mana); its Fimbulwinter counts the full mana"
   },
   "dawncore": {
@@ -2878,6 +3028,10 @@
     "mana": 66.66667,
     "heal_shield_power": 0.01333
    },
+   "groups": [
+    "TearItems",
+    "{f842a497}"
+   ],
    "note": "Mana Charge stacks aren't counted (only the item's own mana); Harmony counted from that mana"
   },
   "boots_t1": {
@@ -2890,7 +3044,11 @@
    "effects": {
     "ms": 25
    },
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "Boots",
+    "BootsWithoutActives"
+   ]
   },
   "verdant_barrier": {
    "id": 4632,
@@ -2905,7 +3063,10 @@
    "effects": {
     "spell_shield_cd": 60
    },
-   "confidence": "approx"
+   "confidence": "approx",
+   "groups": [
+    "{3fcdbdac}"
+   ]
   },
   "lifeline_item": {
    "id": 4003,
@@ -2920,7 +3081,10 @@
    "effects": {
     "ms_pct": 0.04
    },
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "{602a9b91}"
+   ]
   },
   "seekers_armguard": {
    "id": 2420,
@@ -2933,7 +3097,10 @@
     "armor": 25
    },
    "effects": {},
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "StopwatchGroup"
+   ]
   },
   "shattered_armguard": {
    "id": 2421,
@@ -2946,7 +3113,10 @@
     "armor": 25
    },
    "effects": {},
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "StopwatchGroup"
+   ]
   },
   "last_whisper": {
    "id": 3035,
@@ -2959,7 +3129,10 @@
     "armor_pen": 0.18
    },
    "effects": {},
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "LastWhisper"
+   ]
   },
   "brutalizer": {
    "id": 2020,
@@ -3007,7 +3180,9 @@
     "shield_ranged": 0.75
    },
    "confidence": "approx",
-   "group": "lifeline",
+   "groups": [
+    "LifelineItems"
+   ],
    "note": "Lifeline grows 110 to 280 with level"
   },
   "haunting_guise": {
@@ -3037,7 +3212,10 @@
     "mr": 30
    },
    "effects": {},
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "Quicksilver"
+   ]
   },
   "bf_sword": {
    "id": 1038,
@@ -3108,7 +3286,9 @@
     "cleave_ad~ranged": 0.2
    },
    "confidence": "approx",
-   "group": "hydra"
+   "groups": [
+    "CleaveItems"
+   ]
   },
   "hearthbound_axe": {
    "id": 3051,
@@ -3159,7 +3339,10 @@
     "magic_pen_pct": 0.13
    },
    "effects": {},
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "VoidPen"
+   ]
   },
   "hextech_alternator": {
    "id": 3145,
@@ -3254,7 +3437,10 @@
    "effects": {
     "aura_flat": 15
    },
-   "confidence": "approx"
+   "confidence": "approx",
+   "groups": [
+    "ImmolateItems"
+   ]
   },
   "bandleglass": {
    "id": 4642,
@@ -3297,7 +3483,10 @@
     "spellblade_base_ad": 1.0,
     "spellblade_cd": 1.5
    },
-   "confidence": "approx"
+   "confidence": "approx",
+   "groups": [
+    "{8b55a7b3}"
+   ]
   },
   "glacial_buckler": {
    "id": 3024,
@@ -3456,7 +3645,10 @@
     "grievous": 1,
     "thorns_flat": 10
    },
-   "confidence": "approx"
+   "confidence": "approx",
+   "groups": [
+    "{87f1e822}"
+   ]
   },
   "kindlegem": {
    "id": 3067,
@@ -3573,7 +3765,10 @@
     "mana": 240
    },
    "effects": {},
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "TearItems"
+   ]
   },
   "amp_tome": {
    "id": 1052,
@@ -3707,7 +3902,10 @@
     "lifesteal": 0.05
    },
    "effects": {},
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "GuardianItems"
+   ]
   },
   "guardians_blade": {
    "id": 3177,
@@ -3721,7 +3919,10 @@
     "ah": 15
    },
    "effects": {},
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "GuardianItems"
+   ]
   },
   "guardians_orb": {
    "id": 3112,
@@ -3734,7 +3935,10 @@
     "hp": 150
    },
    "effects": {},
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "GuardianItems"
+   ]
   },
   "guardians_horn": {
    "id": 2051,
@@ -3746,7 +3950,10 @@
     "hp": 150
    },
    "effects": {},
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "GuardianItems"
+   ]
   },
   "golden_spatula": {
    "id": 994403,
@@ -3791,7 +3998,11 @@
     "ms": 100,
     "tenacity": 0.3
    },
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "Boots",
+    "BootsWithoutActives"
+   ]
   },
   "ultra_hydra": {
    "id": 226668,
@@ -3820,7 +4031,9 @@
     "trig_ranged": 0.5
    },
    "confidence": "approx",
-   "group": "hydra",
+   "groups": [
+    "CleaveItems"
+   ],
    "note": "Ultra Cleave hits other enemies only; the empowered attack is used on cooldown"
   },
   "void_immolation": {
@@ -3841,6 +4054,9 @@
     "aura_bonus_hp": 0.035
    },
    "confidence": "approx",
+   "groups": [
+    "ImmolateItems"
+   ],
    "note": "Desolate's explosion on kills isn't counted"
   },
   "wooglets": {
@@ -3858,7 +4074,10 @@
     "ap_amp": 0.5
    },
    "confidence": "approx",
-   "group": "magical_opus",
+   "groups": [
+    "{9b3188ed}",
+    "{ac92b6ad}"
+   ],
    "note": "Time Stop isn't counted"
   },
   "muramana": {
@@ -3889,6 +4108,9 @@
     "ah": 1.33333,
     "mana": 66.66667
    },
+   "groups": [
+    "{29affd88}"
+   ],
    "note": "Manamune after its Mana Charge stacks (the bin's full 1000 mana); Shock's ability hit counted once per cast per target"
   },
   "seraphs": {
@@ -3911,12 +4133,15 @@
     "lifeline_threshold": 0.3
    },
    "confidence": "approx",
-   "group": "lifeline",
    "destiny": {
     "ap": 3.33333,
     "ah": 1.33333,
     "mana": 66.66667
    },
+   "groups": [
+    "LifelineItems",
+    "{2bb000ae}"
+   ],
    "note": "Archangel's Staff after its Mana Charge stacks (the bin's full 1000 mana)"
   },
   "fimbulwinter": {
@@ -3946,6 +4171,9 @@
     "hp": 25.0,
     "mana": 66.66667
    },
+   "groups": [
+    "{9d42d534}"
+   ],
    "note": "Winter's Approach after its Mana Charge stacks (the bin's full 1000 mana). Everlasting counted at its 80% stronger shield (more than one enemy champion near, as in teamfights), from max mana (its text says current mana) and on immobilizes only (melee slows aren't seen)"
   },
   "diadem_of_songs": {
@@ -3971,6 +4199,9 @@
     "mana": 66.66667,
     "heal_shield_power": 0.01333
    },
+   "groups": [
+    "{f842a497}"
+   ],
    "note": "Whispering Circlet after its Mana Charge stacks (the bin's full 1000 mana); Harmony counted, Consonance's ally heal isn't"
   }
  }

@@ -57,6 +57,8 @@ export function MayhemChanges({
   modifiers: Record<string, number>;
 }) {
   const mods = Object.entries(modifiers);
+  // Nothing changed: no panel, rather than one that only says so (Nico, 2026-12-04: cut clutter).
+  if (!mods.length && !changes.length) return null;
   return (
     <Panel
       id="changes"

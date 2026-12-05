@@ -91,3 +91,46 @@ def test_validation_file():
     text = (ANALYSIS / "validation.json").read_text().lower()
     for word in ("cn", "tencent", "riot api", "qq"):
         assert f'"{word}' not in text and f" {word} " not in text
+
+
+def _gate_rows(sim_of, games=30):
+    """Synthetic archive rows (no real games): 10 players a game, 2 champions, real shares around 0.2."""
+    rows = []
+    for g in range(games):
+        for p in range(10):
+            real = 0.12 + 0.016 * p + 0.002 * (g % 5)
+            rows.append({"key": (g, p), "c": "A" if p % 2 else "B", "real": real, "sim": sim_of(real, p),
+                         "rt": [0.5 + 0.02 * p, 0.4 - 0.02 * p, 0.1], "st": [0.5, 0.4, 0.1]})
+    return rows
+
+
+def test_gate_skills_and_no_change_band():
+    """tools/gate.py: a perfect simulator scores 100 on the share check, 'everyone 20%' scores 0; a simulator
+    compared with itself changes by exactly 0 in every resample."""
+    import numpy as np
+    gate = _module("gate")
+    real = _gate_rows(lambda r, p: r)
+    flat = _gate_rows(lambda r, p: 0.2)
+    a = gate.archive_arrays(flat, real)
+    W = np.vstack([np.ones(a["games"]), np.random.default_rng(0).multinomial(a["games"], [1 / a["games"]] * a["games"], 50)])
+    sk = gate.archive_skills(a, W)
+    assert sk["share"][0][0] == pytest.approx(0)
+    assert sk["share"][1][0] == pytest.approx(1)
+    assert sk["champion"][1][0] == pytest.approx(1)
+    same = gate.archive_skills(gate.archive_arrays(real, real), W)
+    for k in ("share", "champion", "type"):
+        assert np.allclose(same[k][0], same[k][1])
+    # damage type: every player 0.1 off on physical and magic; the real splits differ by player, so the
+    # no-model error (the average split) is above 0 and the skill is finite and the same on both sides
+    assert np.isfinite(sk["type"][0][0]) and sk["type"][0][0] == pytest.approx(sk["type"][1][0])
+
+
+def test_gate_calibration_skill_from_champion_sums():
+    import numpy as np
+    gate = _module("gate")
+    base = {"held_out_by_champion": {"A": [1.0, 2.0, 5], "B": [3.0, 4.0, 5]}}
+    cand = {"held_out_by_champion": {"A": [0.5, 2.0, 5], "B": [3.0, 4.0, 5]}}
+    (b, c), n = gate.calibration_skills(base, cand, np.random.default_rng(0))
+    assert n == 2
+    assert b[0] == pytest.approx(1 - 4 / 6)
+    assert c[0] == pytest.approx(1 - 3.5 / 6)

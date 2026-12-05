@@ -249,10 +249,10 @@ std::string summaryJson(const Summary& s) {
                   "{\"mean_dps\": %.1f, \"ci95\": %.1f, \"p5\": %.1f, \"median\": %.1f, \"p95\": %.1f, "
                   "\"single_target_dps\": %.1f, \"kills_per_minute\": %.3f, \"survival_rate\": %.4f, "
                   "\"time_alive\": %.2f, \"damage_per_fight\": %.0f, \"damage_taken_per_s\": %.1f, \"dps_short_fight\": %.1f, \"dps_long_fight\": %.1f, "
-                  "\"damage_taken\": %.0f, \"damage_mitigated\": %.0f, \"healing\": %.0f, \"shielding\": %.0f, \"heal_shield_out\": %.0f, \"cc_seconds\": %.2f, \"cc_hard_seconds\": %.2f, \"ally_amp\": %.4f, \"ally_gain\": %.0f, \"share_by_source\": {",
+                  "\"damage_taken\": %.0f, \"damage_mitigated\": %.0f, \"healing\": %.0f, \"shielding\": %.0f, \"heal_shield_out\": %.0f, \"cc_seconds\": %.2f, \"cc_hard_seconds\": %.2f, \"ally_amp\": %.4f, \"ally_gain\": %.0f, \"bonus_move_speed\": %.1f, \"share_by_source\": {",
                   s.meanDps, s.ci95, s.p5, s.median, s.p95, s.singleTargetDps, s.killsPerMinute, s.survivalRate,
                   s.meanTimeAlive, s.damagePerFight, s.damageTakenPerSec, s.shortDps, s.longDps, s.damageTaken, s.damageMitigated, s.healing,
-                  s.shielding, s.healShieldOut, s.ccSeconds, s.ccHardSeconds, s.allyAmp, s.allyGain);
+                  s.shielding, s.healShieldOut, s.ccSeconds, s.ccHardSeconds, s.allyAmp, s.allyGain, s.bonusMs);
     std::string out = buf;
     for (int i = 0; i < SrcCount; ++i) {
         std::snprintf(buf, sizeof buf, "%s\"%s\": %.4f", i ? ", " : "", kSourceNames[i], s.shareBySource[i]);
@@ -451,7 +451,9 @@ int mayhem::cliMain(int argc, char** argv) {
             for (const auto& [k, e] : m) {
                 std::string roles;
                 for (size_t i = 0; i < e.roles.size(); ++i) roles += (i ? ", " : "") + jsonStr(e.roles[i]);
-                const std::string extra = (e.group.empty() ? "" : ", \"group\": " + jsonStr(e.group)) +
+                std::string groups;
+                for (size_t i = 0; i < e.groups.size(); ++i) groups += (i ? ", " : "") + jsonStr(e.groups[i]);
+                const std::string extra = (e.groups.empty() ? "" : ", \"groups\": [" + groups + "]") +
                                           (e.headliner.empty() ? "" : ", \"headliner\": " + jsonStr(e.headliner));
                 simio::printf("%s{\"key\": %s, \"id\": %d, \"name\": %s, \"slot\": %s, \"rarity\": %s, \"roles\": [%s], \"modeled\": %s%s}",
                             first ? "" : ", ", jsonStr(k).c_str(), e.id, jsonStr(e.name).c_str(), jsonStr(e.slot).c_str(),

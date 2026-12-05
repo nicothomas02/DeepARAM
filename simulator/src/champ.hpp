@@ -32,6 +32,7 @@ struct Hit {
     DamageType type = DamageType::Magic;
     HitTarget target = HitTarget::Flat;
     bool perSecond = false;
+    double over = 0;      // seconds a lumped damage-over-time hit spreads its ticks over ("over 4 seconds"), 0 if not
     double weight = 1.0;  // how much of this tooltip number counts per cast
     // Share of the hit dealt as true damage instead of its type (Gwen Q's centre, Camille's
     // Q recast), plus this much per champion level, capped at all of it.
@@ -171,6 +172,7 @@ struct Ability {
     // (Brand E and R, Vayne E, Tristana R, Lee Sin R, Vi R...); others in the area still can.
     bool unitTargeted = false;
     bool canCrit = false;  // the ability crits like an attack (Gangplank Q): expected crit factor on its hits
+    double critPartial = 0;  // its hits deal this much more when the attack crits (Garen Q: ~6.5%, a known League bug)
     double invuln = 0;
     double refund = 0;
     std::string resets;         // slots whose cooldown a cast refreshes (Qiyana W: Q; its ability text)
@@ -200,6 +202,8 @@ struct Ability {
     // even step a second over debuffRamp seconds (Trundle R: 20% on cast, +5% a second to 40% at 4 s).
     // debuffArmorFlat/debuffMrFlat: a flat reduction (Rengar R, Corki E), taken off before the shares.
     double debuffDuration = 0, debuffMr = 0, debuffArmor = 0, debuffAmp = 0, debuffUpfront = 1, debuffRamp = 0, debuffArmorFlat = 0, debuffMrFlat = 0;
+    // debuffAsCut: the targets attack this share slower (Malphite E); debuffWeak: they deal this share less damage.
+    double debuffAsCut = 0, debuffWeak = 0;
     bool debuffOwnHits = false, debuffAmpTrue = true;
     // Sett's Grit: the ability spends the damage taken lately (each part fading by gritDecay a
     // second after gritHold seconds, at most gritCap of max Health) for a shield of that much and
@@ -274,6 +278,14 @@ struct Passive {
     double chargedAs = 0;   // AfterAbility: bonus attack speed while at least one charge is held (Sylas)
     double chargeDuration = 0;  // AfterAbility: > 0: unused charges expire this long after the last cast
     double aoeRadius = 350;     // aoeHits: how far from the target the other enemies are hit
+    // Known League bugs (wiki, live 26.23; data/known_bugs.json): the passive's hit crits on its target at this
+    // multiplier instead of the usual one (Sylas' Petricite Burst: 175% rather than 200%, items' crit damage on
+    // top), and its empowered attack applies on-hit effects to the target this many extra times (Galio's
+    // Colossal Smash: twice in all).
+    double critMult = 0;
+    int onHitExtra = 0;
+    bool ownInstance = false;  // on an attack, a damage instance of its own: Black Cleaver's Carve stacks again in the
+                               // same frame (Qiyana's Royal Privilege: a bug; Senna's Relic Cannon; League wiki)
     std::vector<Hit> hits;
     std::vector<Hit> aoeHits;   // > 0 hits: what the other enemies near the target take instead (Sylas' Petricite Burst)
 };
@@ -322,7 +334,9 @@ struct ChampionKit {
 
 struct Effect {
     std::string key, name, slot, rarity, confidence;
-    std::string group;      // items of one group (Last Whisper, Blight, Hydra, Lifeline) can't be bought together
+    // The item bin's one-per-inventory groups it belongs to (LastWhisper, VoidPen, CleaveItems, LifelineItems,
+    // Spellblade...): two items sharing one can't be held together.
+    std::vector<std::string> groups;
     std::string needsItem;  // augments that only work with an item (Upgrade Infinity Edge): its key
     std::string bind;      // augments on one of your abilities: which kind it picks (any, aoe, missile, cc, buff)
     // Not a regular augment (data/headliners.json): a headliner's piece (pentakill, heartsteel) or a stat
@@ -367,7 +381,7 @@ struct Rules {
         return longRangeNear + (longRangeFar - longRangeNear) * std::min(1.0, (dist - longRangeStart) / longRangeStart);
     }
     double extraHitWeight = 0.5;
-    double castMin = 0.0, castMax = 1.5, minCooldown = 0.75, dotDuration = 3.0, spellbladeWindow = 10.0;
+    double castMin = 0.0, castMax = 1.5, minCooldown = 0.75, dotDuration = 3.0, dotTick = 1.0, spellbladeWindow = 10.0;
     // ASSUMPTION (Nico 2026-12-04): an ability's on-hit through Ethereal Weapon sets off an armed Spellblade (model
     // ethereal_spellblade, 1 on); Spellblade then arms as such a cast starts. 0: only attacks do.
     double etherealSpellblade = 0;
@@ -446,9 +460,25 @@ struct Rules {
     // second over its Health left) instead of spreading by who soaks damage in real games; access stays from the soak
     // shares (weight = soak^(1-focus) x value^focus).
     double teamFocus = 0;  // teamCareCc: the crowd-control part alone (-1: same as teamCare)
+    // The game minute a typical Mayhem player reaches each level (index 0 = level 1; real games, archive median),
+    // for items whose stacks come with time (Rod of Ages). Empty: those stacks are full.
+    std::vector<double> levelMinutes;
+    double minuteAt(int level) const {
+        if (levelMinutes.empty()) return 1e9;
+        return levelMinutes[static_cast<size_t>(std::clamp(level, 1, static_cast<int>(levelMinutes.size())) - 1)];
+    }
     // teamPeel (0-1): the share of the damage aimed at a team's carries (marksmen and mages) that its peel champions
     // (teamPeelIds: model key team_peel_champions, Nico's list 2026-12-01) take instead while one of them is up.
     double teamPeel = 0;
+    // ultUse (0.05-1): how often the ultimate is cast, as a share of what its cooldown allows; each cast's cooldown is
+    // stretched to cooldown / ultUse (players hold it for the right moment). Model key ult_use, 1 = on cooldown.
+    double ultUse = 1;
+    // takedownPerKill (model key takedown_per_kill, {champion id: ratio}): how many times each of your kills sets off
+    // your takedown effects, so they come at the real rate: real takedowns per death (kills + assists, data/estimates
+    // profiles) over the simulator's kills per life for that champion. Above 1 adds assists, below 1 thins out the
+    // simulator's extra kills (the fraction by chance). Kill-only effects (RISE, kit passives) keep every kill.
+    // Missing champion = 1.
+    std::map<int, double> takedownPerKill;
     std::vector<std::string> teamPeelIds;
 };
 
@@ -541,6 +571,7 @@ struct Result {
     double ccHard = 0;     // the same, weighted by strength: a stun 1, a root 0.75, a silence 0.5, a slow its amount
     double exposure = 0;  // share of the enemies' damage that could reach you, averaged over the fight
     double allyAmp = 0;   // how much more damage your allies deal because of your Armor/Magic Resist cuts, averaged over the fight
+    double bonusMs = 0;   // bonus move speed (after the soft caps) over the time alive, averaged
     double allyGain = 0;  // damage your allies gain from you: your resist cuts and Vulnerable marks and your buffs (Rules::ally)
     double firstHit = -1; // when you first deal damage
     double inShort = 0, inLong = 0;  // damage dealt in the kShortFight and kLongFight seconds from then
@@ -616,6 +647,7 @@ struct Summary {
     double ccHardSeconds = 0;  // crowd control seconds weighted by strength (Result::ccHard)
     double allyAmp = 0;        // Result::allyAmp, averaged over fights
     double allyGain = 0;       // Result::allyGain, per fight
+    double bonusMs = 0;        // Result::bonusMs, averaged over fights
     // Short against long fights: damage per second over the first kShortFight and the first
     // kLongFight seconds from your first hit (going down early counts against both).
     double shortDps = 0, longDps = 0;

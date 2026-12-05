@@ -60,6 +60,9 @@ struct EnemyProfile {
     // mid-game state real games' damage numbers average over (1 = the same), and its penetration
     double power = 1.0, lethality = 0, armorPen = 0, magicPen = 0, magicPenPct = 0;
     double attackSpeed = 0, attackRange = 0;  // all-champion sim: its attacks, for thorns (Thornmail)
+    // all-champion sim: the share of its damage its basic attacks deal (physical, outside its abilities' share) and
+    // the share that lands as critical strikes (its build's crit chance and damage), for Frozen Heart and Randuin's Omen
+    double attackShare = 0, critShare = 0;
 };
 
 struct Scenario {

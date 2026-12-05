@@ -17,7 +17,7 @@ import pytest
 
 from sim_paths import DATA_DIR, PBE_DIR, SIM_DIR, VIEWER_DIR, load_json
 
-JINX_BUILD = ["--items", "berserkers,infinity_edge,botrk,lord_dominiks,runaans,seryldas",
+JINX_BUILD = ["--items", "berserkers,infinity_edge,botrk,lord_dominiks,runaans,phantom_dancer",
               "--augs", "deft,its_critical,mystic_punch,dual_wield"]
 AP_ITEMS = "sorcerers,ludens,rabadons,shadowflame,void_staff,zhonyas"
 DUMMIES = "fixed_target=1,until_death=0,enemy_damage_scale=0,cc_scale=0,dodge_chance=0"
@@ -658,4 +658,4 @@ def test_team_resist_cuts_are_reported_for_allies(run_json):
     assert amp("Gwen", "sorcerers,nashors,riftmaker") == 0
     assert amp("Gwen", "sorcerers,nashors,abyssal_mask") > 0.01
     assert amp("Gwen", "sorcerers,nashors,malignance") > 0
-    assert amp("Darius", "plated,stridebreaker,black_cleaver") > 0.02
+    assert amp("Darius", "plated,stridebreaker,black_cleaver") > 0.015  # 0.0199 after main's one-Carve-stack-per-frame (#1007)
