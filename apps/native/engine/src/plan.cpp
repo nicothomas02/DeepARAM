@@ -2268,6 +2268,8 @@ void PlanRun::situ() {
         if (it.get("when").is_str() && it.get("when").str() == when && !it.get("why").truthy()) {
           it.set("why", Val(text));
           applied("headlinerItems");
+          // shieldReaver: La Ilusion's candles make the anti-shield item a real swap
+          if (std::string_view(when) == "Vs shields" && rule("shieldReaver")) it.set("kit", true);
         }
   }
   // Knight's Vow (vowPartner): a frontliner or enchanter heals off an ally who shreds the enemy's frontline
@@ -2463,7 +2465,8 @@ void PlanRun::swap_list() {
                                 {"kind", Val(isAug ? "augment" : proven ? "proven" : "kit")},
                                 {"label", Val(situation_label(it.get("when")))}}));
       if (proven) applied("provenCounters");
-      if (kit && !proven) applied(id == KNIGHTS_VOW ? "vowPartner" : "ccCounters");
+      if (kit && !proven)
+        applied(id == KNIGHTS_VOW ? "vowPartner" : (it.get("when").is_str() && it.get("when").str() == "Vs shields") ? "shieldReaver" : "ccCounters");
     } else if (pointers.size() < 1) {
       const std::string label = situation_label(it.get("when"));
       bool dup = false;

@@ -73,8 +73,14 @@ pub struct State {
     /// True Damage: anvils the buff bar shows queued for the next death (anvilbar.rs), and those owed since a death
     anvil_bar: Option<u32>,
     anvil_queued: u32,
+    /// Elixirs running: which, and when each runs out (app clock; they last 3 minutes and stack across types).
+    elixirs: Vec<(&'static str, f64)>,
     /// The last HUD check's answer (hud.rs): a pick is marked from the HUD only when two checks in a row agree.
     hud_seen: Option<(usize, i64)>,
+    /// The last augment tooltip read (tooltip.rs) and the scoreboard cell under the pointer, so each is logged once.
+    tip_seen: Option<crate::tooltip::Read>,
+    /// Owner recording of the Tab scoreboard's augment cells: when the last was saved (app clock) and how many.
+    tab_saved: (f64, u32),
     names: Option<Vec<(i64, String)>>,
     /// This game's card reads, for opt-in sharing (sharing::keep_offers): [game seconds, level, cards], and when the
     /// game started (Unix seconds).
@@ -229,6 +235,64 @@ fn record_anvil(
     }
 }
 
+/// An augment tooltip read, for the owner's offers log: game seconds, the augment, its running totals and, when the
+/// pointer was on a Tab scoreboard cell, which one ([side 0 left / 1 right, row, slot]; labels that cell's icon).
+fn record_tip(app: &AppHandle, gt: u64, tip: &crate::tooltip::Tip, cell: Option<crate::tooltip::Cell>) {
+    let Ok(base) = app.path().app_data_dir() else { return };
+    if !crate::owner_dir(&base) {
+        return;
+    }
+    let dir = base.join("offers");
+    let _ = std::fs::create_dir_all(&dir);
+    let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
+    let stats: serde_json::Map<String, Value> = tip.stats.iter().map(|(k, v)| (k.clone(), (*v).into())).collect();
+    let line = serde_json::json!({"t": ms, "tooltip": tip.id, "stats": stats, "cell": cell, "at": gt});
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join("offers.jsonl")) {
+        let _ = crate::append_line(&mut f, &line.to_string());
+    }
+}
+
+/// Owner recording: each side's augment cells on the Tab scoreboard as two small PNGs and a line in offers.jsonl with
+/// where they were cut from (window pixels), so the Tab augment reader can learn the icons after the game.
+fn save_tab(app: &AppHandle, gt: u64) {
+    let Ok(base) = app.path().app_data_dir() else { return };
+    let Some((_, _, gw, gh)) = augscan::game_window() else { return };
+    let dir = base.join("offers");
+    let _ = std::fs::create_dir_all(&dir);
+    let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
+    let rects = crate::tooltip::tab_strips(gw, gh);
+    let names: Vec<Option<String>> = rects
+        .iter()
+        .zip(["left", "right"])
+        .map(|(r, side)| {
+            let name = format!("{ms}-tab-{side}.png");
+            augscan::save_window_part(&dir.join(&name), *r).then_some(name)
+        })
+        .collect();
+    if names.iter().all(Option::is_none) {
+        return;
+    }
+    let line = serde_json::json!({"t": ms, "tab": names, "rects": rects, "window": [gw, gh], "at": gt});
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join("offers.jsonl")) {
+        let _ = crate::append_line(&mut f, &line.to_string());
+    }
+}
+
+/// An elixir bought, for the owner's offers log: game seconds, level and which (its buff lasts 3 minutes).
+fn record_elixir(app: &AppHandle, gt: u64, level: u64, kind: &str) {
+    let Ok(base) = app.path().app_data_dir() else { return };
+    if !crate::owner_dir(&base) {
+        return;
+    }
+    let dir = base.join("offers");
+    let _ = std::fs::create_dir_all(&dir);
+    let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
+    let line = serde_json::json!({"t": ms, "elixir": kind, "at": gt, "level": level, "until": gt + 180});
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join("offers.jsonl")) {
+        let _ = crate::append_line(&mut f, &line.to_string());
+    }
+}
+
 fn record(app: &AppHandle, e: &augtrack::Event) {
     let Ok(base) = app.path().app_data_dir() else { return };
     if !crate::owner_dir(&base) {
@@ -313,7 +377,10 @@ fn start(app: &AppHandle, agent: &ureq::Agent, game_time: f64) -> bool {
         s.anvil = crate::anvil::Watch::default();
         s.anvil_bar = None;
         s.anvil_queued = 0;
+        s.elixirs.clear();
         s.hud_seen = None;
+        s.tip_seen = None;
+        s.tab_saved = (f64::NEG_INFINITY, 0);
         s.samples.clear();
         s.next_sample = 0.0;
         s.result = None;
@@ -591,6 +658,17 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
         (s.ticks % 3 == 2 && s.track.offer.is_empty() && !cards.is_empty() && s.headliner.name != Some("Pentakill"))
             .then_some(cards)
     };
+    // An augment's tooltip while dead or with Tab held, unless an offer screen is up (Nico 2026-12-05: "tooltips on
+    // augments when possible (often check on death timer)"). Owner only: it is only logged, for now.
+    let want = (dead || augscan::tab_held())
+        && {
+            let state = app.state::<Shared>();
+            let s = state.lock().unwrap();
+            s.track.offer.is_empty()
+        }
+        && app.path().app_data_dir().is_ok_and(|b| crate::owner_dir(&b));
+    let tip = if want { read_tip(app) } else { None };
+    let tab = augscan::tab_held() && app.path().app_data_dir().is_ok_and(|b| crate::owner_dir(&b));
     let shown = check.and_then(|cards| Some((augscan::hud_slots()?, cards))).map(|(slots, cards)| {
         let filled = slots.iter().take_while(|v| crate::hud::filled(v)).count();
         (filled, crate::hud::last_pick(&slots, &cards), cards)
@@ -644,6 +722,13 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
                         s.anvil_until = now + 20.0;
                         input_log(app, serde_json::json!({"now": now, "anvil": s.anvils}));
                     }
+                    crate::anvil::Seen::Elixir(kind) => {
+                        s.elixirs.retain(|(k, until)| *k != kind && *until > now);
+                        s.elixirs.push((kind, now + 180.0));
+                        let gt = game_time.max(0.0).round() as u64;
+                        input_log(app, serde_json::json!({"now": now, "elixir": kind}));
+                        record_elixir(app, gt, lvl, kind);
+                    }
                     crate::anvil::Seen::Took(key, jump) => {
                         let from = if s.anvil_owed > 0 {
                             s.anvil_owed -= 1;
@@ -662,6 +747,20 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
                     }
                 }
             }
+        }
+        // the scoreboard's augment cells, at most every 15 s and 20 times a game, to learn their icons from
+        if tab && now - s.tab_saved.0 >= 15.0 && s.tab_saved.1 < 20 {
+            s.tab_saved = (now, s.tab_saved.1 + 1);
+            save_tab(app, game_time.max(0.0).round() as u64);
+        }
+        if let Some(seen) = tip {
+            if s.tip_seen.as_ref() != Some(&seen) {
+                let (t, cell) = &seen;
+                let stats: Vec<_> = t.stats.iter().map(|(k, v)| serde_json::json!([k, v])).collect();
+                input_log(app, serde_json::json!({"now": now, "tooltip": t.id, "stats": stats, "cell": cell}));
+                record_tip(app, game_time.max(0.0).round() as u64, t, *cell);
+            }
+            s.tip_seen = Some(seen);
         }
         if let Some((filled, pick, cards)) = shown {
             if s.hud_seen != pick || pick.is_some() {
@@ -682,6 +781,15 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
         input_log(app, serde_json::json!({"now": now, "game": [game_time, level, dead, width]}));
     }
     sample(app, agent, game_time, &players);
+}
+
+/// The augment tooltip on screen, if any, and the Tab scoreboard cell under the pointer.
+fn read_tip(app: &AppHandle) -> Option<crate::tooltip::Read> {
+    let lines = augscan::read_tooltip()?;
+    let (gx, gy, gw, gh) = augscan::game_window()?;
+    let tip = crate::tooltip::parse(&lines, &names(app)?, gh)?;
+    let cell = augscan::pointer_at().and_then(|(x, y)| crate::tooltip::tab_cell(gw, gh, x - gx, y - gy));
+    Some((tip, cell))
 }
 
 fn names(app: &AppHandle) -> Option<Vec<(i64, String)>> {
