@@ -200,5 +200,7 @@
  "Shields": "Boucliers",
  "Heals and shields for allies": "Soins et boucliers pour les alliés",
  "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "Le style du build recommandé de ce champion, avec AP ou AD quand le style ne dit pas quels dégâts il inflige surtout.",
- "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Les builds de ce champion gagnent si différemment que chacun a sa propre ligne. Estimé d'après les objets que terminent les joueurs de chaque build."
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Les builds de ce champion gagnent si différemment que chacun a sa propre ligne. Estimé d'après les objets que terminent les joueurs de chaque build.",
+ "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point.": "Part des parties avec ce champion (ou build). Ambre : moins de 10 000 parties, son taux de victoire peut donc varier d'environ 1 point.",
+ "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "Moins de 10 000 parties derrière cette ligne, son taux de victoire peut donc varier d'environ 1 point."
 }

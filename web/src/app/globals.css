@@ -1672,6 +1672,9 @@ html[data-device="mobile"] .data-table th {
   .data-table.fit > .table-scroll .rank-col {
     display: table-cell;
     padding-right: 0;
+    /* Smaller numbers: with every champion shown, three-digit ranks (242) took the name column's room. */
+    font-size: 0.72rem;
+    letter-spacing: -0.02em;
   }
 
   .data-table.fit > .table-scroll th,
@@ -7237,6 +7240,9 @@ html[data-view="detailed"] .wr-ci {
 /* What follows a champion's name in a table (DataTable NameMarks): style, badges and patch mark on one wrapping line. */
 .name-marks { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; margin-left: 0.4rem; vertical-align: middle; }
 .name-marks > small { margin-left: 0; line-height: 1.35; }
+/* Tier List pick rate with few games behind it (DataTable Column.fewKey). */
+.few-games { color: var(--gold); text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
+.build-mark .mark-style { width: 0.8rem; height: 0.8rem; margin-right: 0.2rem; vertical-align: -0.1rem; object-fit: contain; }
 /* Phones: smaller chips, so a style and Less played share one line under the name. */
 @media (max-width: 640px) {
   .name-marks { gap: 0.2rem; }

@@ -2557,3 +2557,17 @@ button.cp-avoid-tag {
   cursor: pointer;
   font: inherit;
 }
+
+/* Phones: the build path first, then what to pick in game, then the rest (Nico 2026-12-05: "Reorder champ page if
+   needed so important and quick things are higher"). The card's tiles keep champion-select order on wider screens,
+   where they all fit one screen; on a phone the full build sat about 1,500px down. */
+@media (max-width: 560px) {
+  :is(.cp-game, .cp-style-whole) > .cp-best:has(.cp-buy-order) { order: 1; }
+  :is(.cp-game, .cp-style-whole) > .cp-best-augs { order: 2; }
+  :is(.cp-game, .cp-style-whole) > .cp-best-skill { order: 3; grid-column: 1 / -1; }
+  :is(.cp-game, .cp-style-whole) > .cp-best:not(.cp-best-wide):not(.cp-best-skill) { order: 4; }
+  :is(.cp-game, .cp-style-whole) > .cp-best-later { order: 5; }
+  :is(.cp-game, .cp-style-whole) > .cp-archmage { order: 6; }
+  :is(.cp-game, .cp-style-whole) > .cp-best-sit { order: 7; }
+  :is(.cp-game, .cp-style-whole) > .cp-same-note { order: 8; }
+}

@@ -120,5 +120,7 @@
  "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "Seřazeno podle toho, jak často poškození šampiona zasáhne nepřátele, než zemřou, ve skutečných hrách. Hadí tesák počítá jen šampiony s fyzickým poškozením a šampioni na blízko oslabují štíty víc (50 % proti 35 %).",
  "Add your teammates above to see who should build them.": "Přidej výše spoluhráče a uvidíš, kdo je má koupit.",
  "Draw Your Sword makes a ranged champion count as melee.": "Tas meč udělá z šampiona na dálku šampiona na blízko.",
- "Fun builds": "Zábavné buildy"
+ "Fun builds": "Zábavné buildy",
+ "Amber": "Jantarová",
+ "pick rate: fewer than 10,000 games behind the row, so its win rate could be off by about 1 point.": "míra výběru: za řádkem je méně než 10 000 her, takže míra výher se může lišit asi o 1 bod."
 }

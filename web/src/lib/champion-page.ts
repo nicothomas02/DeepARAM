@@ -139,6 +139,9 @@ export type BuildOption = {
    *  Never the default. `triggers`: augments that unlock it (the apps switch to it when you take one). */
   niche?: boolean;
   triggers?: number[];
+  /** A style real players build however it does (niche_builds.json `played`, Nico 2026-12-05: "AP Zeri ... should still
+   *  have tab to show it's a thing"): a page tab only, after every other tab; the apps don't get it. */
+  played?: boolean;
   core: ItemRow;
   start: ItemRow | null;
   situational: SituationRow[];
@@ -166,6 +169,8 @@ type Archetype = {
   niche?: boolean;
   /** Niche builds: augments after which players build this style clearly more (the apps switch on them). */
   triggers?: number[];
+  /** A style real players build whatever its win rate (page tab only). */
+  played?: boolean;
 };
 
 type BootsTiming = { champions: Record<string, Record<string, Record<string, number>>> };
@@ -268,6 +273,8 @@ export type ChampionPage = {
   recommended: { core: ItemRow; start: ItemRow | null; situational: SituationRow[]; rush: number[]; augmentSwaps: AugmentSwap[]; style: string | null } | null;
   /** The main card path's (core[0]) build style by its items (pathStyle), for the build tab's icon. */
   coreStyle: string | null;
+  /** The Most popular tab's style, from the items of the core as players build it (popular, else core[0]). */
+  popularStyle: string | null;
   /** Augments the champion takes that upgrade one of its items: with it, buy that item first. */
   swaps: { augment: number; item: number }[];
   /** Items to swap in once you take certain augments (Upgrade augments, build-changing ones), for the main core. */
@@ -351,7 +358,9 @@ const PATH_STYLE_ORDER = ["crit", "onhit", "lethality", "ap", "fighter", "tank",
  *  two of them; null when none does. Shown as a small stat icon on the card's build tabs (Nico 2026-12-04). */
 export function pathStyle(items: number[], rolesOf: (id: number) => string[]): string | null {
   const n = new Map<string, number>();
-  for (const i of items) for (const st of new Set(buildStyles(rolesOf(i)))) n.set(st, (n.get(st) ?? 0) + 1);
+  // An upgraded item (126697, Mayhem's own ids) counts as its base item when it has no roles of its own.
+  const roles = (i: number) => (rolesOf(i).length ? rolesOf(i) : rolesOf(i % 10000));
+  for (const i of items) for (const st of new Set(buildStyles(roles(i)))) n.set(st, (n.get(st) ?? 0) + 1);
   const best = [...n].filter(([, k]) => k >= 2).sort((x, y) => y[1] - x[1] || PATH_STYLE_ORDER.indexOf(x[0]) - PATH_STYLE_ORDER.indexOf(y[0]))[0];
   return best ? best[0] : null;
 }
@@ -822,7 +831,8 @@ export function championPage(alias: string): ChampionPage | null {
   // best core stands for the style it belongs to; the other styles take their summary from build_archetypes.json.
   const base10k = (i: number) => i % 10000;
   const archetypes0 = readRepoJson<{ champions: Record<string, Archetype[]> }>("data/estimates/build_archetypes.json")?.champions[String(id)] ?? [];
-  // Niche builds go after the usual ones, never the default (Nico 2026-11-24: enchanter Orianna).
+  // Niche builds go after the usual ones, never the default (Nico 2026-11-24: enchanter Orianna), and so do the styles
+  // real players build however they do (`played`, Nico 2026-12-05: "AP Zeri ... should still have tab to show it's a thing").
   const niches = readRepoJson<{ champions: Record<string, Archetype[]> }>("data/estimates/niche_builds.json")?.champions[String(id)] ?? [];
   const archetypes = archetypes0.length ? [...archetypes0, ...niches.filter((n) => !archetypes0.some((a) => a.style === n.style))] : [];
   const known = (i: number) => (all.has(i) ? i : ([...all.keys()].find((k) => base10k(k) === base10k(i)) ?? i));
@@ -855,7 +865,9 @@ export function championPage(alias: string): ChampionPage | null {
   const fitOf = (a: Archetype) => overlap(a.core ?? [], core[0]?.items ?? []) * 10 + overlap(a.later ?? [], core[0]?.items ?? []);
   // A core no style shares an item with gets no style toggle rather than a wrong label (Malphite's tank core
   // against his AP and enchanter styles).
-  const bestArch = core[0] && archetypes.length > 1 ? archetypes.reduce((best, a) => (fitOf(a) > fitOf(best) ? a : best)) : null;
+  // A played style never holds the card: Xin Zhao's AP style (niche_builds.json `played`) shares Dusk and Dawn with it.
+  const holders = archetypes.filter((a) => !a.played);
+  const bestArch = core[0] && archetypes.length > 1 && holders.length ? holders.reduce((best, a) => (fitOf(a) > fitOf(best) ? a : best)) : null;
   const mainArch = bestArch && fitOf(bestArch) > 0 ? bestArch : null;
   // Each style's DeepScore comes from all of its style's games, the card's style too, scored together with the
   // champion's cores (Nico chose "Same scoring for all tabs" 2026-11-28): the card's style used its single best core
@@ -867,7 +879,11 @@ export function championPage(alias: string): ChampionPage | null {
     const scored = scoreRows([...core.map((c) => ({ ...c, style: "" })), ...others], FIT.items, { bound: true });
     return archetypes
       .map((a) => ({ style: a.style, deepScore: scored.find((r) => r.style === a.style)?.deepScore }))
-      .sort((x, y) => Number(!!archetypes.find((a) => a.style === x.style)?.niche) - Number(!!archetypes.find((a) => a.style === y.style)?.niche) || (y.deepScore ?? 0) - (x.deepScore ?? 0));
+      .sort((x, y) => {
+        // usual styles, then niche builds, then played styles (page tabs only, last so the apps' tab numbers hold)
+        const rank = (st: string) => { const a = archetypes.find((b) => b.style === st); return a?.played ? 2 : a?.niche ? 1 : 0; };
+        return rank(x.style) - rank(y.style) || (y.deepScore ?? 0) - (x.deepScore ?? 0);
+      });
   })();
   // A style's share of the champion's games, from its players' legendary buys (each buy split across the item's
   // styles). The feed lists only a champion's top few 3-item cores, so the archetype's share (among those) put AP
@@ -901,7 +917,7 @@ export function championPage(alias: string): ChampionPage | null {
         .map((sc) => {
           const a = archetypes.find((x) => x.style === sc.style)!;
           const augs = a.niche ? [...(a.triggers ?? [])] : Object.values(a.augments ?? {}).flat();
-          const nicheOf = a.niche ? { niche: true, triggers: a.triggers ?? [] } : {};
+          const nicheOf = a.niche ? { niche: true, triggers: a.triggers ?? [], ...(a.played ? { played: true } : {}) } : {};
           if (a === mainArch)
             return { style: a.style, share: buyShare(a), games: a.games, winRate: a.win_rate, deepScore: sc.deepScore ?? 50, main: true,
               core: core[0], start: cardStart, situational: situationalItems(core[0], single, full, traits), augmentSwaps: swapsFor(core[0]), rush: rushParts(core[0].items[0], itemRecipe), augments: augs, skills: skillsFor(a.style) };
@@ -1012,6 +1028,7 @@ export function championPage(alias: string): ChampionPage | null {
       return value;
     },
     coreStyle: core[0] ? pathStyle(core[0].items, itemRoles) : null,
+    popularStyle: (popular ?? core[0]) ? pathStyle((popular ?? core[0]).items, itemRoles) : null,
     swaps: upgradeSwaps(
       [...augments].sort((x, y) => y.pickRate - x.pickRate),
       [...(core[0]?.items ?? []), ...(core[0] ? sameStyle(single.filter((r) => r.tier === "legendary"), core[0].items, itemClasses) : []).map((r) => r.items[0])]
