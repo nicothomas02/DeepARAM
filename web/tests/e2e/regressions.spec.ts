@@ -146,3 +146,25 @@ test("Home keeps a current Chef Special as it is", async ({ page }) => {
   await page.waitForTimeout(1000);
   expect(refreshes).toEqual([]);
 });
+
+// 2026-12-05: a plain /tier-list link reopened the last tab used (Fun builds), and clicking it on Fun builds changed
+// the address but kept Fun builds selected. A plain link always opens Champions; the open tab follows the address.
+test("a plain Tier List link opens Champions, and the open tab follows the address", async ({ page }) => {
+  await page.goto("/tier-list");
+  const funTab = page.locator("#tab-fun-builds");
+  test.skip((await funTab.count()) === 0, "no Fun builds tab");
+  await funTab.click();
+  await expect(page).toHaveURL(/tab=fun-builds/);
+  await expect(funTab).toHaveAttribute("aria-selected", "true");
+  // Already on Fun builds: the plain link changes the address and the tab with it.
+  await page.locator('a[href="/tier-list"]:visible').first().click();
+  await expect(page).toHaveURL(/\/tier-list$/);
+  await expect(page.locator("#tab-champions")).toHaveAttribute("aria-selected", "true");
+  // From another page: the plain link lands on Champions, not the tab used last.
+  await page.locator("#tab-fun-builds").click();
+  await expect(page).toHaveURL(/tab=fun-builds/);
+  await page.goto("/champions/Ahri");
+  await page.locator('a[href="/tier-list"]:visible').first().click();
+  await expect(page).toHaveURL(/\/tier-list(\?(?!.*tab=)[^#]*)?$/);
+  await expect(page.locator("#tab-champions")).toHaveAttribute("aria-selected", "true");
+});

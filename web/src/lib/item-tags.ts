@@ -1,3 +1,5 @@
+import labelData from "@/data/item-labels.json";
+
 // Item tags (/items and each item page): the in-game shop's class filters, then plain-language groups of
 // the shop's own categories, in five colour families. An item has a tag when the shop lists any of its
 // categories for it; class tags come in as "class:<name>" (lib/items.ts itemClasses).
@@ -50,3 +52,29 @@ export const itemTag = (key: string) => BY_KEY.get(key);
 
 /** Tag keys for an item's shop categories, in ITEM_TAGS order. */
 export const tagsFor = (cats: string[] = []) => ITEM_TAGS.filter((t) => t.cats.some((c) => cats.includes(c))).map((t) => t.key);
+
+// The shop's own short label for an item ("Anti-Healing") shows on each Items row, so it is a filter option too: the
+// tags a row shows and the "Filter by tags" options come from rowTags alone (Nico 2026-12-05: rows showed tags the
+// fold didn't offer).
+const LABELS = (labelData as unknown as { labels: Record<string, string> }).labels;
+export const LABEL_TAG = "label:";
+const baseId = (id: number) => (id >= 220000 && id < 230000 ? id - 220000 : id);
+/** The shop's English label for an item, markup removed ("<gold>Quest: Urf's Champion</gold>"), or "". */
+export const shopLabel = (id: number) => (LABELS[String(baseId(id))] ?? "").replace(/<[^>]*>/g, "").trim();
+/** Every tag an item row shows or filters by: its shop categories (ITEM_TAGS keys), then its shop label. */
+export const rowTags = (item: { id: number; tags: string[] }) => {
+  const l = shopLabel(item.id);
+  return l ? [...item.tags, LABEL_TAG + l] : item.tags;
+};
+/** A ?itag= value the Items tab understands. */
+export const isFilterTag = (key: string) => !!itemTag(key) || (key.startsWith(LABEL_TAG) && key.length > LABEL_TAG.length);
+/** The "Filter by tags" options for a list: each group's tags some item has, shop labels most common first. */
+export function filterOptions(items: { id: number; tags: string[] }[]) {
+  const all = items.map(rowTags);
+  const has = (k: string) => all.some((t) => t.includes(k));
+  const groups = TAG_GROUPS.map(([group]) => ({ group: group as string, keys: ITEM_TAGS.filter((t) => t.group === group && has(t.key)).map((t) => t.key) }));
+  const n = new Map<string, number>();
+  for (const t of all) for (const k of t) if (k.startsWith(LABEL_TAG)) n.set(k, (n.get(k) ?? 0) + 1);
+  groups.push({ group: "label", keys: [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([k]) => k) });
+  return groups;
+}

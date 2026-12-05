@@ -5548,6 +5548,12 @@ html[data-patch-new] .chip[data-dir="up"]::after {
   --tag: #4aa8ff;
   --tag-rgb: 74 168 255;
 }
+/* The shop's own label ("Anti-Healing"): neutral, like the label under each row's name. */
+.items-group[data-group="label"],
+.item-tag[data-group="label"] {
+  --tag: var(--muted);
+  --tag-rgb: 150 160 175;
+}
 .items-filters {
   display: grid;
   gap: 0.5rem;

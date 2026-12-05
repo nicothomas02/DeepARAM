@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { textMatches } from "@/lib/fold";
 import DataTable, { type Column, type Row } from "@/components/DataTable";
 import { EmptyState } from "@/components/EmptyState";
-import { ITEM_TAGS, TAG_GROUPS, itemTag } from "@/lib/item-tags";
+import { LABEL_TAG, TAG_GROUPS, filterOptions, isFilterTag, itemTag, rowTags } from "@/lib/item-tags";
 import { ITEM_TIER_DEEPSCORE_HELP } from "@/lib/deepscore";
 import { getParam, setParams } from "@/lib/url-state";
 import { useItemWords, useNames, useT } from "./I18n";
@@ -78,7 +78,10 @@ const COLUMNS: Column[] = [
   { key: "cost", label: "Cost", format: "int", phone: "hide" },
 ];
 
-export default function ItemIndex({ items }: { items: Item[] }) {
+export default function ItemIndex({ items: given }: { items: Item[] }) {
+  // Each row's tags include its shop label, the one tag the row shows (lib/item-tags.ts rowTags).
+  const items = useMemo(() => given.map((i) => ({ ...i, tags: rowTags(i) })), [given]);
+  const options = useMemo(() => filterOptions(given), [given]);
   const t = useT("items");
   const tr = t; // for maps whose item is named t
   const names = useNames();
@@ -93,7 +96,7 @@ export default function ItemIndex({ items }: { items: Item[] }) {
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   useEffect(() => {
-    const tags = (getParam("itag") ?? "").split(",").filter((t) => itemTag(t));
+    const tags = (getParam("itag") ?? "").split(",").filter(isFilterTag);
     setPicked(tags);
     if (tags.length) setFiltersOpen(true);
     setQuery(getParam("iq") ?? "");
@@ -132,7 +135,7 @@ export default function ItemIndex({ items }: { items: Item[] }) {
       return {
         id: i.id,
         name: name(i),
-        label: itemLabel(i.id),
+        label: itemLabel(i.id).replace(/<[^>]*>/g, ""),
         icon: i.icon ?? "",
         href: `/items/${i.slug}`,
         type: tr(TIERS[at]?.[1] ?? ""),
@@ -199,25 +202,34 @@ export default function ItemIndex({ items }: { items: Item[] }) {
           {picked.length > 0 && <span className="items-filter-n">{picked.length}</span>}
         </summary>
         <div className="items-filters">
-          {TAG_GROUPS.map(([group, label]) => (
-            <div key={group} className="items-group" data-group={group} role="group" aria-label={t(label)}>
-              <span className="items-group-label">{t(label)}</span>
-              {ITEM_TAGS.filter((t) => t.group === group && items.some((i) => i.tags.includes(t.key))).map((t) => (
-                <button
-                  key={t.key}
-                  type="button"
-                  className="item-tag"
-                  data-group={group}
-                  aria-pressed={picked.includes(t.key)}
-                  disabled={!picked.includes(t.key) && count(t.key) === 0}
-                  onClick={() => toggle(t.key)}
-                >
-                  {tr(t.label)}
-                  <small>{picked.includes(t.key) ? "" : count(t.key)}</small>
-                </button>
-              ))}
-            </div>
-          ))}
+          {options.map(({ group, keys }) => {
+            const label = TAG_GROUPS.find(([g]) => g === group)?.[1] ?? "Used for";
+            // A shop label reads in the page's language, from any item that carries it.
+            const text = (key: string) => {
+              if (!key.startsWith(LABEL_TAG)) return tr(itemTag(key)!.label);
+              const holder = items.find((i) => i.tags.includes(key));
+              return (holder && itemLabel(holder.id).replace(/<[^>]*>/g, "")) || key.slice(LABEL_TAG.length);
+            };
+            return keys.length ? (
+              <div key={group} className="items-group" data-group={group} role="group" aria-label={t(label)}>
+                <span className="items-group-label">{t(label)}</span>
+                {keys.map((key) => (
+                  <button
+                    key={key}
+                    type="button"
+                    className="item-tag"
+                    data-group={group}
+                    aria-pressed={picked.includes(key)}
+                    disabled={!picked.includes(key) && count(key) === 0}
+                    onClick={() => toggle(key)}
+                  >
+                    {text(key)}
+                    <small>{picked.includes(key) ? "" : count(key)}</small>
+                  </button>
+                ))}
+              </div>
+            ) : null;
+          })}
         </div>
       </details>
       <div className="items-bar">

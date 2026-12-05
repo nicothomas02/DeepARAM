@@ -7,7 +7,7 @@ import { getParam, setParams } from "@/lib/url-state";
 import DataTable, { type Column } from "./DataTable";
 import { champStats, TIER_HELP, type PatchRow, type TierSplits } from "@/lib/tiers";
 import Skeleton from "@/components/Skeleton";
-import { tagsByKind, tagStyle, type TagInfo } from "@/lib/tag-info";
+import { FILTER_TAG_KINDS, ROW_TAG_KINDS, tagsByKind, tagStyle, type TagInfo } from "@/lib/tag-info";
 import { useT } from "./I18n";
 import { rowDamage } from "@/lib/build-labels";
 import { bySet } from "@/lib/sets";
@@ -268,7 +268,7 @@ export default function ChampionTiers({
         few: picked.has(live) && (badges?.[c.build ? `${c.name}:${c.build}` : c.name] ?? "").split(",").includes("low") ? 1 : null,
         games: one === live && activeBracket === "all" && g != null ? Math.round(g * (c.build_share ?? 1)) : null,
         archetype: (tags[c.name] ?? [])
-          .filter((t) => tagInfo[t]?.kind !== "play")
+          .filter((t) => tagInfo[t] && ROW_TAG_KINDS.includes(tagInfo[t].kind))
           .join(","),
         scaling: scaling[c.name] ?? null,
         curve: curveLabel(scaling[c.name]),
@@ -545,7 +545,7 @@ export default function ChampionTiers({
             role="group"
             aria-label={t("Filter by archetype")}
           >
-            {[...kinds.class, ...kinds.play].map((t) => {
+            {FILTER_TAG_KINDS.flatMap((k) => kinds[k]).map((t) => {
               const n = count(t);
               return (
                 <button
@@ -611,6 +611,8 @@ export default function ChampionTiers({
           pageSize={1000}
           columns={[
             ...STANDARD,
+            // Game counts sit beside the pick rate (Nico 2026-12-05: "show the game count now that the data has it").
+            ...(games && one === live ? [{ ...GAMES, phone: "hide" as const }] : []),
             ...(showNext ? [{ ...NEXT, phone: "hide" as const }] : []),
             ...(showChange ? [{ ...CHANGE, phone: "hide" as const }] : []),
             { ...tagCol, phone: "hide" },
