@@ -2803,7 +2803,7 @@ private:
             // no damage, so her Warmog's Heart stays on and her regen only counts for Circle of Death.
             while (now + 1e-9 >= regenNext_) {
                 regenNext_ += 0.5;
-                double r = hpRegen_ * 0.5;
+                double r = hpRegen_ * 0.5 + get(fx_, "regen_max_hp") * 0.5 * maxHp_;  // max-Health regen passives (Dr. Mundo)
                 if (get(fx_, "warmog_regen") > 0 && bonusHp_ + 1e-9 >= get(fx_, "warmog_min_bonus_hp") &&
                     now - lastHurt_ >= get(fx_, "warmog_delay"))
                     r += get(fx_, "warmog_regen") * 0.5 * maxHp_;

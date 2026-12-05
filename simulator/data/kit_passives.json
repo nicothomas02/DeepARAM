@@ -296,9 +296,11 @@
    "ad_l18": 76.5
   },
   "effects": {
-   "ad_per_bonus_hp": 0.032
+   "ad_per_bonus_hp": 0.032,
+   "regen_max_hp_l1": 0.0008,
+   "regen_max_hp_l18": 0.0046
   },
-  "why": "Blunt Force Trauma passive: attack damage equal to 3.2% of max Health (rank 5): 3.2% of base Health by level plus 3.2% of bonus Health"
+  "why": "Blunt Force Trauma passive: attack damage equal to 3.2% of max Health (rank 5): 3.2% of base Health by level plus 3.2% of bonus Health. Goes Where He Pleases: regenerates MaxHealthRegen max Health every 5 seconds (bin: 0.4% at level 1 to 2.3% at 18), as a share per second; straight line between levels 1 and 18, while the game's curve is lower in mid levels (level 11: 1.15% real vs 1.5% here)"
  },
  "Viego": {
   "effects": {

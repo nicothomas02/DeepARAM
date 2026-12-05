@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-04T21:51:03+00:00",
+  "built_at": "2026-12-04T23:48:53+00:00",
   "game_version": "16.24",
   "cdragon": "pbe",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -7232,7 +7232,9 @@
      "ad_l18": 76.5
     },
     "effects": {
-     "ad_per_bonus_hp": 0.032
+     "ad_per_bonus_hp": 0.032,
+     "regen_max_hp_l1": 0.0008,
+     "regen_max_hp_l18": 0.0046
     }
    }
   },
