@@ -1,8 +1,8 @@
 // DeepARAM for desktop: the live site in a native window, with a tray menu and patch notifications.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-#[cfg(feature = "owner")]
 mod anvil;
+#[cfg(feature = "owner")]
 mod archive;
 mod augscan;
 mod companion;
