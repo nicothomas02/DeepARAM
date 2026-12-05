@@ -63,10 +63,16 @@ pub struct State {
     /// This game's headliner, once the app has seen it (headliner.rs).
     pub headliner: crate::headliner::Detector,
     ticks: u64,
-    /// Stat Bonus anvils bought this game (Mayhem item 6032), and until when (tracker clock) a new one's stat
-    /// choice is recorded: its text and pictures, to learn what the choice looks like (Nico 2026-11-28).
-    anvils: usize,
+    /// Stat Bonus anvils (anvil.rs): shop anvils bought this game, and until when (tracker clock) an anvil screen
+    /// may be up, so its text and pictures are recorded to learn what the choice looks like (Nico 2026-11-28).
+    anvils: u32,
     anvil_until: f64,
+    /// shop anvils bought whose shard is not seen yet, and the watcher
+    anvil_owed: u32,
+    anvil: crate::anvil::Watch,
+    /// True Damage: anvils the buff bar shows queued for the next death (anvilbar.rs), and those owed since a death
+    anvil_bar: Option<u32>,
+    anvil_queued: u32,
     /// The last HUD check's answer (hud.rs): a pick is marked from the HUD only when two checks in a row agree.
     hud_seen: Option<(usize, i64)>,
     names: Option<Vec<(i64, String)>>,
@@ -198,6 +204,31 @@ pub(crate) fn record_final(app: &AppHandle, picks: &[i64]) {
     }
 }
 
+/// A Stat Bonus shard taken, for the owner's offers log: game seconds, level, the shard, where the anvil came from
+/// (shop, augment or death) and the stat jump that named it.
+fn record_anvil(
+    app: &AppHandle,
+    gt: u64,
+    level: u64,
+    key: &str,
+    from: &str,
+    jump: &std::collections::BTreeMap<String, f64>,
+) {
+    let Ok(base) = app.path().app_data_dir() else { return };
+    if !crate::owner_dir(&base) {
+        return;
+    }
+    let dir = base.join("offers");
+    let _ = std::fs::create_dir_all(&dir);
+    let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
+    let name = crate::anvil::shards().iter().find(|s| s.key == key).map(|s| s.name.as_str());
+    let line =
+        serde_json::json!({"t": ms, "anvil": key, "name": name, "from": from, "at": gt, "level": level, "jump": jump});
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join("offers.jsonl")) {
+        let _ = crate::append_line(&mut f, &line.to_string());
+    }
+}
+
 fn record(app: &AppHandle, e: &augtrack::Event) {
     let Ok(base) = app.path().app_data_dir() else { return };
     if !crate::owner_dir(&base) {
@@ -278,6 +309,10 @@ fn start(app: &AppHandle, agent: &ureq::Agent, game_time: f64) -> bool {
         s.ticks = 0;
         s.anvils = 0;
         s.anvil_until = f64::NEG_INFINITY;
+        s.anvil_owed = 0;
+        s.anvil = crate::anvil::Watch::default();
+        s.anvil_bar = None;
+        s.anvil_queued = 0;
         s.hud_seen = None;
         s.samples.clear();
         s.next_sample = 0.0;
@@ -525,9 +560,13 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
     let level = row.and_then(|r| r.get("level")?.as_u64()).unwrap_or(0);
     let dead = row.and_then(|r| r.get("isDead")?.as_bool()).unwrap_or(false);
     let top = players.iter().filter_map(|p| p.get("level")?.as_u64()).max().unwrap_or(0);
-    let anvils = row
+    // gold, level and stats for the anvil watcher: a shop anvil is used up at once, so it never shows in items
+    let active = live(agent, "/activeplayer");
+    let mut items: Vec<i64> = row
         .and_then(|r| r.get("items")?.as_array().cloned())
-        .map_or(0, |items| items.iter().filter(|i| i.get("itemID").and_then(Value::as_i64) == Some(6032)).count());
+        .map(|items| items.iter().filter_map(|i| i.get("itemID")?.as_i64()).collect())
+        .unwrap_or_default();
+    items.sort_unstable();
     // The HUD strip every third tick (about 6 s) until the headliner is known: its announcement, or its own panel.
     let look = {
         let state = app.state::<Shared>();
@@ -536,6 +575,12 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
         s.headliner.name.is_none() && s.ticks % 3 == 1
     };
     let hud = if look { augscan::read_hud() } else { None };
+    // True Damage's queued anvils on the buff bar, on the free third tick: before and right after a death
+    let bar = {
+        let state = app.state::<Shared>();
+        let s = state.lock().unwrap();
+        (s.ticks % 3 == 0 && s.headliner.name == Some("True Damage")).then(augscan::anvil_bar).flatten()
+    };
     // The HUD's augment icons every third tick (the other two) while a round was offered in the last 90 s and no
     // screen is up: confirms the round's pick, or catches one the card screen missed (hud.rs). Not with Pentakill,
     // whose own cards may take slots too (not seen yet).
@@ -554,6 +599,7 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
         let state = app.state::<Shared>();
         let mut s = state.lock().unwrap();
         s.level = level;
+        let died = dead && !s.dead;
         s.dead = dead;
         let was = s.headliner.name;
         s.headliner.top_level(top);
@@ -564,11 +610,59 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
         if s.headliner.name != was {
             input_log(app, serde_json::json!({"now": now, "headliner": [s.headliner.name, s.headliner.how]}));
         }
-        if anvils > s.anvils {
+        // True Damage's orbs give an anvil on the death timer (Nico 2026-12-05): read the screen as a death starts
+        if died && s.headliner.name == Some("True Damage") {
             s.anvil_until = now + 20.0;
-            input_log(app, serde_json::json!({"now": now, "anvil": anvils}));
+            // what the bar showed last is what this death offers
+            s.anvil_queued = s.anvil_bar.unwrap_or(0);
+            if s.anvil_queued > 0 {
+                input_log(app, serde_json::json!({"now": now, "anvil_queued": s.anvil_queued}));
+            }
         }
-        s.anvils = s.anvils.max(anvils);
+        if let Some(bar) = bar {
+            let count = bar.seen.then_some(bar.count.unwrap_or(0));
+            // a count read as nothing keeps the last one, and the log keeps the text to learn from
+            let count = match (count, bar.count) {
+                (Some(0), None) => s.anvil_bar.or(Some(1)),
+                (c, _) => c,
+            };
+            if count != s.anvil_bar || (bar.seen && bar.count.is_none()) {
+                input_log(app, serde_json::json!({"now": now, "anvil_bar": count, "read": bar.text}));
+            }
+            s.anvil_bar = count;
+        }
+        if let Some(a) = &active {
+            let gold = a.get("currentGold").and_then(Value::as_f64).unwrap_or(0.0);
+            let lvl = a.get("level").and_then(Value::as_u64).unwrap_or(level);
+            let round = !s.track.round_cards().is_empty();
+            let open = dead || now < s.anvil_until || round || s.anvil_owed > 0 || s.anvil_queued > 0;
+            for seen in s.anvil.tick(gold, items, lvl, crate::anvil::stats_of(a), open) {
+                match seen {
+                    crate::anvil::Seen::Bought(n) => {
+                        s.anvils += n;
+                        s.anvil_owed += n;
+                        s.anvil_until = now + 20.0;
+                        input_log(app, serde_json::json!({"now": now, "anvil": s.anvils}));
+                    }
+                    crate::anvil::Seen::Took(key, jump) => {
+                        let from = if s.anvil_owed > 0 {
+                            s.anvil_owed -= 1;
+                            "shop"
+                        } else if s.anvil_queued > 0 {
+                            s.anvil_queued -= 1;
+                            "orbs"
+                        } else if round {
+                            "augment"
+                        } else {
+                            "death"
+                        };
+                        let gt = game_time.max(0.0).round() as u64;
+                        input_log(app, serde_json::json!({"now": now, "anvil_pick": key, "from": from, "jump": jump}));
+                        record_anvil(app, gt, lvl, &key, from, &jump);
+                    }
+                }
+            }
+        }
         if let Some((filled, pick, cards)) = shown {
             if s.hud_seen != pick || pick.is_some() {
                 input_log(

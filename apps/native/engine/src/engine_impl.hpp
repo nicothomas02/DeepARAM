@@ -254,7 +254,7 @@ Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::stri
                const ItemRules& rules, const Val& forced = nullptr, const Val& base_style = nullptr, const Val& bought = Val());
 /** laterPicks(): [{slot, it, alts}] or null. */
 Val later_picks(const Val& champ, const ItemSet& owned, const ItemRules& rules);
-Val buy_now(const Val& k, double next_id, const ItemSet& owned, double gold);
+Val buy_now(const Val& k, double next_id, const ItemSet& owned, double gold, const std::string& champ = "", bool anti_heal = false);
 std::string skill_up(const Val& order, const Val& pts, double level, const Ids& taken, const std::string& champ, double e_cap = 5,
                      const Val& split = Val(), const Val& ranks = Val());
 Val why_best(double id, const std::string& champ, const std::string& name, const Ids& taken, const Val& why, const Val& profiles = Val(),

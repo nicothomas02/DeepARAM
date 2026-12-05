@@ -60,6 +60,7 @@ set(ENGINE_DATA
   ${ENGINE_WEB_DATA}/breakpoints.json
   ${ENGINE_WEB_DATA}/pen-breakpoints.json
   ${ENGINE_WEB_DATA}/boots-tradeoff.json
+  ${ENGINE_WEB_DATA}/part-ranks.json
   ${ENGINE_WEB_DATA}/item-buy-slot.json
   ${ENGINE_WEB_DATA}/core-strictness.json
   ${CMAKE_CURRENT_SOURCE_DIR}/data/rules.json
