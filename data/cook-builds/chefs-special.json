@@ -1,627 +1,627 @@
 {
-  "id": "tristana-triple-buster-shot-espresso",
-  "title": "Triple Buster Shot Espresso",
-  "champion": "Tristana",
-  "champion_name": "Tristana",
-  "chef": "2026-11-27",
-  "why": "Tristana stops attacking and lives for one button: Buster Shot now hits three people at once, and the wall they land on hurts far more than the cannonball did.",
-  "play": "Rocket Jump to their side, aim so the knockback ends in a wall, and press R on the one in the middle. Recast after every kill, then jump out and wait for the next round.",
+  "id": "yuumi-you-and-me-now-explodes",
+  "title": "You and Me! Now Explodes",
+  "champion": "Yuumi",
+  "champion_name": "Yuumi",
+  "chef": "2026-12-04",
+  "why": "Yuumi stops healing and plays hopscotch across her own team, because every hop is a dash and every dash now explodes.",
+  "play": "Sit on a frontliner until level 11, then hop back and forth between the two allies deepest in the enemy team so every trail runs through whoever stands between them. No boots, she never walks.",
   "items": [
-    "Void Staff",
-    "Shadowflame",
-    "Stormsurge",
-    "Malignance",
-    "Rabadon's Deathcap",
-    "Sorcerer's Shoes"
+    "Youmuu's Ghostblade",
+    "Umbral Glaive",
+    "Serylda's Grudge",
+    "Axiom Arc",
+    "Bloodthirster",
+    "Infinity Edge"
   ],
   "core": 4,
-  "tagline": "Three shots to go, everyone exits through the wall, and the cannonball was just the foam on top",
+  "tagline": "She sold the healing items for six swords and no shoes, and now the floor between your teammates blows up",
   "how": [
     [
-      "Buster Shot",
-      "A cannonball that knocks its target and everyone beside them away. Normally it's her panic button, here it's the whole plan."
+      "You and Me!",
+      "The hop to an ally is a dash, and from level 11 it has no cooldown, just a short wait after landing. That's a fresh dash about once a second."
     ],
     [
       "Augments",
-      "Tripleshot, rolled on Buster Shot, fires it at two more enemies, and Chain Reaction slams anyone who hits a wall for up to 2000 magic damage, because it deals 250% on an ultimate. It's Killing Time repeats 40% of all of it as true damage 5 seconds later, and RISE gives a fresh Buster Shot after a kill, up to twice."
+      "Earthwake makes every hop leave a trail that blows up for physical damage that scales with bonus Attack Damage, once a second per enemy, which is exactly her hop speed. Glass Cannon, Giant Slayer and Hand of Baron make every explosion bigger."
     ],
     [
       "Items",
-      "The slam is flat damage, so only magic penetration makes it bigger: Void Staff, Sorcerer's Shoes, Shadowflame and Stormsurge erase up to 70 magic resist. Malignance brings the next round sooner and Rabadon's Deathcap fattens the cannonball."
+      "The trail is physical and scales with bonus AD, so she buys six swords. Serylda's Grudge cuts their armor by a third, then the Lethality on Youmuu's Ghostblade, Umbral Glaive and Axiom Arc wipes out the rest."
     ]
   ],
-  "champion_icon": "/embed/fun/cook-builds/icons/champions/18.png",
+  "champion_icon": "/embed/fun/cook-builds/icons/champions/350.png",
   "augments": [
     {
-      "name": "Tripleshot",
+      "name": "Earthwake",
       "rarity": "Prismatic",
       "core": true,
-      "text": "Your chosen ability targets 2 additional enemies in front of you. Additional Targets Hit: Units take less damage from the same spell.",
-      "icon": "/embed/fun/cook-builds/icons/augments/tripleshot.png",
-      "id": 2054
+      "text": "Your dash, blink, or teleport Abilities leave behind a trail that detonates after 0.75 second.",
+      "icon": "/embed/fun/cook-builds/icons/augments/earthwake.png",
+      "id": 1027
     },
     {
-      "name": "Chain Reaction",
-      "rarity": "Gold",
-      "core": true,
-      "text": "If a target Knocked Back by the chosen ability hits another champion, they are Knocked Up and dealt damage. When colliding with terrain, the Knock Up duration is extended and they are dealt bonus damage.",
-      "icon": "/embed/fun/cook-builds/icons/augments/chain-reaction.png",
-      "id": 2078
-    },
-    {
-      "name": "It's Killing Time",
-      "rarity": "Gold",
-      "core": true,
-      "text": "After casting your Ultimate, mark all enemies and store 40% of damage you deal to them. After 5 seconds, detonate the stored damage (8 second Cooldown).",
-      "icon": "/embed/fun/cook-builds/icons/augments/it-s-killing-time.png",
-      "id": 1211
-    },
-    {
-      "name": "RISE",
+      "name": "Glass Cannon",
       "rarity": "Prismatic",
       "core": true,
-      "text": "If you use the chosen ability to kill an enemy champion, you may Recast it. Each subsequentRecastdeals additional damage.",
-      "icon": "/embed/fun/cook-builds/icons/augments/rise.png",
-      "id": 3159
+      "text": "Reduce max Health by 30%. Deal extra damage as true damage.",
+      "icon": "/embed/fun/cook-builds/icons/augments/glass-cannon.png",
+      "id": 1325
+    },
+    {
+      "name": "Giant Slayer",
+      "rarity": "Prismatic",
+      "core": true,
+      "text": "Become tiny, gain 20% Movement Speed, and deal between 10% and 30% bonus damage to champions based on how much larger they are than you.",
+      "icon": "/embed/fun/cook-builds/icons/augments/giant-slayer.png",
+      "id": 1195
+    },
+    {
+      "name": "Hand of Baron",
+      "rarity": "Prismatic",
+      "core": true,
+      "text": "Gain 25% Adaptive Force. Nearby allied minions are greatly empowered.",
+      "icon": "/embed/fun/cook-builds/icons/augments/hand-of-baron.png",
+      "id": 1389
     }
   ],
   "href": "/kitchen#chefs-special",
   "archive_href": "/kitchen#chef-archive",
-  "share_href": "/kitchen/2026-11-27",
-  "share_image": "/embed/fun/cook-builds/share/tristana-triple-buster-shot-espresso.png",
+  "share_href": "/kitchen/2026-12-04",
+  "share_image": "/embed/fun/cook-builds/share/yuumi-you-and-me-now-explodes.png",
   "item_ids": [
-    3135,
-    4645,
-    4646,
-    3118,
-    3089,
-    3020
+    3142,
+    3179,
+    6694,
+    6696,
+    3072,
+    3031
   ],
   "i18n": {
     "ar": {
-      "title": "إسبريسو الطلقة الساحقة الثلاثي",
-      "why": "تريستانا توقفت عن الهجوم وصارت تعيش لزر واحد: الطلقة الساحقة الآن تضرب ثلاثة دفعة وحدة، والجدار اللي يرتطمون فيه يوجع أكثر بكثير من قذيفة المدفع.",
-      "play": "اقفز بالقفزة الصاروخية إلى جانبهم، صوّب بحيث ينتهي الدفع عند جدار، واضغط R على اللي في النص. أعد الإطلاق بعد كل قتلة، ثم اقفز بعيداً وانتظر الجولة التالية.",
-      "tagline": "باقي ثلاث طلقات، الكل يطلع من الجدار، وقذيفة المدفع كانت مجرد الرغوة فوق القهوة",
+      "title": "أنت وأنا! الآن تنفجر",
+      "why": "يومي توقفت عن الشفاء وصارت تلعب الحجلة فوق فريقها، لأن كل قفزة اندفاعة، وكل اندفاعة الآن تنفجر.",
+      "play": "اجلس على حليف في الخط الأمامي حتى المستوى 11، ثم اقفز ذهابًا وإيابًا بين الحليفين الأعمق داخل الفريق المعادي لتمر كل آثار الانفجار عبر كل من يقف بينهما. بلا أحذية، فهي لا تمشي أبدًا.",
+      "tagline": "باعت أغراض الشفاء مقابل ستة سيوف وبدون حذاء، والآن الأرض بين زملائك تنفجر",
       "how": [
         [
-          "الطلقة الساحقة",
-          "قذيفة مدفع تدفع هدفها وكل من بجانبه بعيداً. عادةً هي زر الذعر عندها، وهنا هي الخطة كلها."
+          "أنت وأنا!",
+          "القفزة نحو حليف هي اندفاعة، ومن المستوى 11 لا يوجد لها وقت تبريد، فقط انتظار قصير بعد الهبوط. أي اندفاعة جديدة تقريبًا كل ثانية."
         ],
         [
           "التعزيزات",
-          "الضربة الثلاثية، لو جاءتك على الطلقة الساحقة، تطلقها على عدوين إضافيين، وسلسلة التفاعلات تضرب أي شخص يرتطم بجدار بما يصل إلى 2000 ضرر سحري، لأنها تسبب 250% على القدرة القصوى. حان وقت القتل يكرر 40% من كل شيء كضرر حقيقي بعد 5 ثوانٍ، والصعود يمنحك طلقة ساحقة جديدة بعد القتل، حتى مرتين."
+          "صحوة الأرض تجعل كل قفزة تترك أثرًا ينفجر بضرر مادي يزداد مع ضرر الهجوم الإضافي، مرة كل ثانية لكل عدو، وهذا بالضبط معدل قفزها. مدفع من زجاج وقاتل العمالقة ويد البارون تجعل كل انفجار أكبر."
         ],
         [
           "العتاد",
-          "الارتطام ضرر ثابت، فالاختراق السحري وحده يزيده: صولجان الفويد، حذاء المشعوذ، لهيب الأشباح، والمد العاصف تمحو حتى 70 مقاومة سحرية. الخبث يقرّب الجولة التالية وقبعة موت رابادون تسمّن القذيفة."
+          "الأثر مادي ويزداد مع ضرر الهجوم الإضافي، لذلك تشتري ستة سيوف. ضغينة سيريلدا تخفض درع أعدائهم بالثلث، ثم الفتك من نصل يومو الشبحي وسيف الظل والقوس المبدئي يمسح الباقي."
         ]
       ],
       "augments": [
-        "قدرتك المختارة تستهدف عدوين إضافيين أمامك. الأهداف الإضافية المصابة: تتلقى الوحدات ضرراً أقل من نفس التعويذة.",
-        "إذا اصطدم هدف دفعته القدرة المختارة ببطل آخر، يُقذف في الهواء ويتلقى ضررًا. عند الاصطدام بالتضاريس تطول مدة القذف ويتلقى ضررًا إضافيًا.",
-        "بعد استخدام قدرتك القصوى، علّم كل الأعداء وخزّن 40% من الضرر الذي تلحقه بهم. بعد 5 ثوانٍ، فجّر الضرر المخزّن (فترة تهدئة 8 ثوانٍ).",
-        "إذا استخدمت القدرة المختارة لقتل بطل عدو، يمكنك إعادة إطلاقها. كل إعادة إطلاق لاحقة تسبب ضرراً إضافياً."
+        "تترك قدرات الاندفاع أو الانتقال الخاطف أو الانتقال الآني أثرًا ينفجر بعد 0.75 ثانية.",
+        "يقلل أقصى صحة بنسبة 30%. يُحوَّل الضرر الإضافي إلى ضرر حقيقي.",
+        "تصبح صغيرًا جدًا، وتكتسب 20% سرعة حركة، وتوجّه ما بين 10% و30% ضررًا إضافيًا للأبطال بحسب مدى كبرهم مقارنة بك.",
+        "تكسب 25% قوة تكيفية. يتم تعزيز الجنود الحلفاء القريبين بشكل كبير."
       ]
     },
     "cs": {
-      "title": "Trojité Rozbíječ espresso",
-      "why": "Tristana přestane útočit a žije jen pro jedno tlačítko: Rozbíječ teď zasáhne tři lidi najednou a zeď, o kterou se rozplácnou, bolí mnohem víc než dělová koule.",
-      "play": "Raketovým skokem se dostaň na jejich stranu, zamiř tak, aby odhození skončilo u zdi, a zmáčkni R na toho uprostřed. Po každém zabití seslej znovu, pak vyskoč ven a čekej na další kolo.",
-      "tagline": "Zbývají tři rány, všichni vylétnou zdí ven a dělová koule byla jen pěna navrch",
+      "title": "Ty a já! Teď s výbuchem",
+      "why": "Yuumi přestane léčit a hraje škatulata přes vlastní tým, protože každý skok je dash a každý dash teď exploduje.",
+      "play": "Seď na frontlinerovi do 11. úrovně, pak skákej sem a tam mezi dvěma spojenci nejhlouběji v nepřátelském týmu, aby každá stopa vedla skrz každého, kdo stojí mezi nimi. Žádné boty, ona nikdy nechodí pěšky.",
+      "tagline": "Prodala léčivé předměty za šest mečů a žádné boty a teď podlaha mezi tvými spoluhráči vybuchuje",
       "how": [
         [
-          "Rozbíječ",
-          "Dělová koule, která odhodí cíl i všechny kolem něj. Normálně je to její panické tlačítko, tady je to celý plán."
+          "Ty a já!",
+          "Skok ke spojenci je dash a od 11. úrovně nemá cooldown, jen krátké čekání po dopadu. To je nový dash zhruba jednou za sekundu."
         ],
         [
           "Augmenty",
-          "Trojitý výstřel, hozený na Rozbíječ, ho vystřelí na další dva nepřátele a Řetězová reakce rozplácne každého, kdo narazí do zdi, až za 2000 magického poškození, protože u ultimátu dává 250 %. Čas zabíjet o 5 sekund později zopakuje 40 % všeho jako pravé poškození a POVSTAŇ dá po zabití nový Rozbíječ, až dvakrát."
+          "Výbušná brázda způsobí, že každý skok zanechá stopu, která vybuchne a udělí fyzické poškození škálující s bonusovým ÚP, jednou za sekundu na nepřítele, což je přesně její rychlost skákání. Skleněné dělo, Zabiják obrů a Baronova ruka dělají každý výbuch větší."
         ],
         [
           "Předměty",
-          "Náraz je pevné poškození, takže ho zvětší jen magická penetrace: Hůl Prázdnoty, Kouzelníkovy boty, Stínový plamen a Nával bouře smažou až 70 magické odolnosti. Zhoubnost přinese další kolo dřív a Rabadonův smrtící klobouk vykrmí dělovou kouli."
+          "Stopa je fyzická a škáluje s bonusovým ÚP, takže kupuje šest mečů. Seryldina zášť jim sníží zbroj o třetinu a Smrtnost z Youmuuiny přízračné čepele, Polostínové gléva a Axiomatického oblouku smete zbytek."
         ]
       ],
       "augments": [
-        "Tvoje zvolená schopnost zasáhne 2 další nepřátele před tebou. Zasažené další cíle: jednotky utrží od stejného kouzla menší poškození.",
-        "Pokud cíl odhozený zvolenou schopností narazí do jiného šampiona, je vyhozen do vzduchu a utrpí poškození. Při nárazu do terénu se doba vyhození prodlouží a cíl utrpí bonusové poškození.",
-        "Po seslání tvého ultimátu označ všechny nepřátele a ukládej 40 % poškození, které jim způsobíš. Po 5 sekundách uložené poškození vybuchne (8 sekund prodleva).",
-        "Pokud zvolenou schopností zabiješ nepřátelského šampiona, můžeš ji seslat znovu. Každé další opakované seslání způsobí dodatečné poškození."
+        "Tvé schopnosti s výpadem, přesunem nebo teleportem za sebou nechají stopu, která po 0,75 sekundy vybuchne.",
+        "Sníží maximální zdraví o 30 %. Způsobuje bonusové poškození jako skutečné poškození.",
+        "Zmenšíš se, získáš 20 % rychlosti pohybu a způsobíš šampionům 10 až 30 % bonusového poškození podle toho, o kolik jsou větší než ty.",
+        "Získáš 25 % adaptivní síly. Spojenečtí miniony poblíž jsou výrazně posíleni."
       ]
     },
     "de": {
-      "title": "Dreifacher Donnerschuss-Espresso",
-      "why": "Tristana hört auf anzugreifen und lebt nur noch für einen Knopf: Donnerschuss trifft jetzt drei Leute auf einmal, und die Wand, gegen die sie knallen, tut viel mehr weh als die Kanonenkugel.",
-      "play": "Spring per Raketensprung an ihre Seite, ziele so, dass der Rückstoß an einer Wand endet, und drück R auf den in der Mitte. Nach jedem Kill nochmal casten, dann raus springen und auf die nächste Runde warten.",
-      "tagline": "Noch drei Schuss, alle fliegen durch die Wand, und die Kanonenkugel war nur der Milchschaum obendrauf",
+      "title": "Hand in Pfote explodiert jetzt",
+      "why": "Yuumi hört auf zu heilen und spielt Himmel und Hölle quer über ihr eigenes Team, denn jeder Hüpfer ist ein Dash und jeder Dash explodiert jetzt.",
+      "play": "Häng dich bis Stufe 11 an einen Frontliner, dann hüpf zwischen den beiden Verbündeten hin und her, die am tiefsten im gegnerischen Team stehen, sodass jede Spur durch alle führt, die dazwischen stehen. Keine Schuhe, sie läuft nie.",
+      "tagline": "Sie hat die Heil-Items gegen sechs Schwerter und keine Schuhe getauscht, und jetzt fliegt der Boden zwischen deinen Teammates in die Luft",
       "how": [
         [
-          "Donnerschuss",
-          "Eine Kanonenkugel, die ihr Ziel und alle daneben wegschleudert. Normalerweise ist sie ihr Notfallknopf, hier ist sie der ganze Plan."
+          "Hand in Pfote",
+          "Der Hüpfer zu einem Verbündeten ist ein Dash, und ab Stufe 11 hat er keine Abklingzeit, nur eine kurze Wartezeit nach der Landung. Das ergibt etwa einmal pro Sekunde einen frischen Dash."
         ],
         [
           "Augments",
-          "Dreifachschuss, auf Donnerschuss gewürfelt, feuert ihn auf zwei weitere Gegner, und Kettenreaktion knallt jeden, der gegen eine Wand fliegt, mit bis zu 2000 magischem Schaden, weil sie bei einer Ultimate 250 % austeilt. Zeit fürs Töten wiederholt 40 % von allem 5 Sekunden später als wahren Schaden, und RISE gibt nach einem Kill einen frischen Donnerschuss, bis zu zweimal."
+          "Erdschneise sorgt dafür, dass jeder Hüpfer eine Spur hinterlässt, die für physischen Schaden explodiert, der mit zusätzlichem Angriffsschaden skaliert, einmal pro Sekunde pro Gegner, also genau ihr Hüpftempo. Glaskanone, Riesenschlächter und Hand des Barons machen jede Explosion größer."
         ],
         [
           "Gegenstände",
-          "Der Aufprall ist fester Schaden, also macht nur magische Durchdringung ihn größer: Leerenstab, Zaubererschuhe, Schattenflamme und Sturmblitz löschen bis zu 70 Magieresistenz aus. Bösartigkeit bringt die nächste Runde schneller und Rabadons Todeshaube macht die Kanonenkugel fetter."
+          "Die Spur ist physisch und skaliert mit zusätzlichem AD, also kauft sie sechs Schwerter. Seryldas Bitterkeit kürzt ihre Rüstung um ein Drittel, den Rest erledigt die Tödlichkeit von Youmus Geistklinge, Schattengleve und Axiombogen."
         ]
       ],
       "augments": [
-        "Deine gewählte Fähigkeit trifft 2 zusätzliche Gegner vor dir. Zusätzliche Ziele getroffen: Einheiten erleiden weniger Schaden durch denselben Zauber.",
-        "Wenn ein Ziel, das von der gewählten Fähigkeit zurückgestoßen wurde, mit einem anderen Champion kollidiert, wird es hochgeschleudert und erleidet Schaden. Bei einer Kollision mit Terrain wird die Dauer verlängert und es erleidet Bonusschaden.",
-        "Markiere nach dem Wirken deiner Ultimate alle Gegner und speichere 40 % des Schadens, den du ihnen zufügst. Nach 5 Sekunden wird der gespeicherte Schaden freigesetzt (8 Sekunden Abklingzeit).",
-        "Wenn du mit der gewählten Fähigkeit einen gegnerischen Champion tötest, kannst du sie erneut wirken. Jedes weitere erneute Wirken verursacht zusätzlichen Schaden."
+        "Deine Sprint-, Blink- oder Teleport-Fähigkeiten hinterlassen eine Spur, die nach 0,75 Sekunden explodiert.",
+        "Verringere die maximalen Lebenspunkte um 30%. Verursache zusätzlichen Schaden als absoluten Schaden.",
+        "Werde winzig, erhalte 20% Lauftempo und verursache 10% bis 30% Bonusschaden an Champions, je nachdem, wie viel größer sie sind als du.",
+        "Du erhältst 25% Adaptive Kraft. Verbündete Vasallen in der Nähe werden stark gestärkt."
       ]
     },
     "el": {
-      "title": "Τριπλό Εσπρέσο Υπερ-Βολή",
-      "why": "Η Τριστάνα σταματά να επιτίθεται και ζει για ένα κουμπί: η Υπερ-Βολή χτυπά πλέον τρεις μαζί, και ο τοίχος όπου προσγειώνονται πονάει πολύ περισσότερο από το βλήμα.",
-      "play": "Κάνε Άλμα Ρουκέτας στο πλάι τους, σημάδεψε ώστε η ώθηση να καταλήγει σε τοίχο και πάτα R σε αυτόν στη μέση. Ξαναρίξε μετά από κάθε σκοτωμό, μετά πήδα έξω και περίμενε τον επόμενο γύρο.",
-      "tagline": "Τρεις βολές ακόμα, όλοι βγαίνουν μέσα από τον τοίχο, και το βλήμα ήταν απλώς ο αφρός από πάνω",
+      "title": "Εσύ κι Εγώ! Τώρα Εκρήγνυται",
+      "why": "Η Γιούμι σταματά να θεραπεύει και παίζει κουτσό πάνω από τη δική της ομάδα, γιατί κάθε πήδημα είναι dash και κάθε dash πλέον εκρήγνυται.",
+      "play": "Κάτσε πάνω σε έναν μπροστινό σύμμαχο μέχρι το επίπεδο 11 και μετά πήδα πέρα δώθε ανάμεσα στους δύο συμμάχους που βρίσκονται πιο βαθιά στην εχθρική ομάδα, ώστε κάθε ίχνος να περνά από όποιον στέκεται ανάμεσά τους. Χωρίς μπότες, αυτή δεν περπατά ποτέ.",
+      "tagline": "Πούλησε τα αντικείμενα θεραπείας για έξι σπαθιά και κανένα παπούτσι, και τώρα το πάτωμα ανάμεσα στους συμπαίκτες σου ανατινάζεται",
       "how": [
         [
-          "Υπερ-Βολή",
-          "Ένα βλήμα που εκτοξεύει τον στόχο και όσους βρίσκονται δίπλα του. Συνήθως είναι το κουμπί πανικού της, εδώ είναι ολόκληρο το σχέδιο."
+          "Εσύ κι Εγώ!",
+          "Το πήδημα προς έναν σύμμαχο είναι dash και από το επίπεδο 11 δεν έχει χρόνο επαναφοράς, μόνο μια σύντομη αναμονή μετά την προσγείωση. Αυτό κάνει ένα καινούργιο dash περίπου κάθε δευτερόλεπτο."
         ],
         [
           "Ενισχύσεις",
-          "Η Τριπλή Βολή, που ήρθε πάνω στην Υπερ-Βολή, την εκτοξεύει σε δύο ακόμα εχθρούς, και η Αλυσιδωτή Αντίδραση τσακίζει όποιον χτυπήσει σε τοίχο με έως και 2000 μαγική ζημιά, γιατί προκαλεί 250% σε απόλυτη ικανότητα. Το Ήρθε Το Τέλος επαναλαμβάνει το 40% όλων ως πραγματική ζημιά 5 δευτερόλεπτα αργότερα, και το ΕΞΥΨΩΣΟΥ δίνει καινούργια Υπερ-Βολή μετά από σκοτωμό, έως δύο φορές."
+          "Ο Σεισμός κάνει κάθε πήδημα να αφήνει ένα ίχνος που εκρήγνυται με φυσική ζημιά που κλιμακώνεται με την επιπλέον ΖΕ, μία φορά το δευτερόλεπτο ανά εχθρό, ακριβώς όσο γρήγορα πηδά. Το Κανόνι από Γυαλί, ο Φονέας Γιγάντων και το Χέρι του Βαρόνου κάνουν κάθε έκρηξη μεγαλύτερη."
         ],
         [
           "Αντικείμενα",
-          "Το τσάκισμα είναι σταθερή ζημιά, οπότε μόνο η μαγική διείσδυση το μεγαλώνει: Ράβδος του Κενού, Παπούτσια Μάγου, Φλόγα της Σκιάς και Ξέσπασμα Καταιγίδας σβήνουν έως και 70 μαγική αντίσταση. Η Κακοήθεια φέρνει τον επόμενο γύρο πιο νωρίς και το Καπέλο του Ράμπαντον παχαίνει το βλήμα."
+          "Το ίχνος είναι φυσικό και κλιμακώνεται με την επιπλέον ΖΕ, γι' αυτό αγοράζει έξι σπαθιά. Το Μίσος της Σερίλντα κόβει την πανοπλία τους κατά το ένα τρίτο και μετά η Θανατηφόρα Διείσδυση από την Αιθεριολεπίδα της Γιόμου, το Σπαθί των Σκιών και την Αξιωματική Καμπή εξαφανίζει ό,τι απέμεινε."
         ]
       ],
       "augments": [
-        "Η επιλεγμένη ικανότητά σου στοχεύει 2 επιπλέον εχθρούς μπροστά σου. Επιπλέον στόχοι που χτυπήθηκαν: οι μονάδες δέχονται λιγότερη ζημιά από το ίδιο ξόρκι.",
-        "Αν ένας στόχος που απωθείται από την επιλεγμένη ικανότητα χτυπήσει άλλον ήρωα, εκτινάσσεται στον αέρα και δέχεται ζημιά. Όταν συγκρούεται με το έδαφος, η διάρκεια της εκτίναξης αυξάνεται και δέχεται επιπλέον ζημιά.",
-        "Αφού ρίξεις την απόλυτη ικανότητά σου, σημάδεψε όλους τους εχθρούς και αποθήκευσε το 40% της ζημιάς που τους προκαλείς. Μετά από 5 δευτερόλεπτα, πυροδότησε την αποθηκευμένη ζημιά (χρόνος επαναφοράς 8 δευτερόλεπτα).",
-        "Αν χρησιμοποιήσεις την επιλεγμένη ικανότητα για να σκοτώσεις εχθρικό ήρωα, μπορείς να την ξαναρίξεις. Κάθε επόμενη επανάληψη προκαλεί επιπλέον ζημιά."
+        "Οι ικανότητες εφόρμησης, αστραπιαίας μετακίνησης ή τηλεμεταφοράς σου αφήνουν ίχνος που εκρήγνυται μετά από 0,75 δευτερόλεπτα.",
+        "Μειώνει τη μέγιστη Ζωή κατά 30%. Προκαλείς επιπλέον ζημιά ως πραγματική ζημιά.",
+        "Γίνεσαι μικροσκοπικός, κερδίζεις 20% Ταχύτητα Κίνησης και προκαλείς από 10% έως 30% επιπλέον ζημιά σε πρωταθλητές ανάλογα με το πόσο μεγαλύτεροι είναι από εσένα.",
+        "Αποκτάς 25% Προσαρμοστική Δύναμη. Τα κοντινά συμμαχικά minions ενισχύονται πολύ."
       ]
     },
     "es-MX": {
-      "title": "Espresso Triple Tiro Destructor",
-      "why": "Tristana deja de atacar y vive para un solo botón: Tiro Destructor ahora golpea a tres a la vez, y la pared donde caen duele mucho más que la bala de cañón.",
-      "play": "Haz un Salto Cohete a su lado, apunta para que el empujón termine en una pared y presiona R sobre el de en medio. Relánzala después de cada baja, sal de un salto y espera la siguiente ronda.",
-      "tagline": "Faltan tres disparos, todos salen volando por la pared, y la bala de cañón solo era la espuma de encima",
+      "title": "¡Tú y Yo! ahora explota",
+      "why": "Yuumi deja de curar y juega a la rayuela por todo su propio equipo, porque cada salto es un dash y cada dash ahora explota.",
+      "play": "Quédate pegada a un tanque hasta el nivel 11, luego salta de un lado a otro entre los dos aliados más metidos en el equipo enemigo para que cada estela pase por quien se interponga entre ellos. Sin botas, ella nunca camina.",
+      "tagline": "Vendió los objetos de curación por seis espadas y ni un par de botas, y ahora el piso entre tus compañeros va a explotar",
       "how": [
         [
-          "Tiro Destructor",
-          "Una bala de cañón que empuja a su objetivo y a todos los de al lado. Normalmente es su botón de pánico, aquí es todo el plan."
+          "¡Tú y Yo!",
+          "El salto hacia un aliado es un dash y, desde el nivel 11, no tiene enfriamiento, solo una breve espera después de aterrizar. Eso es un dash nuevo más o menos cada segundo."
         ],
         [
           "Aumentos",
-          "Disparo Triple, tirado en Tiro Destructor, lo lanza contra dos enemigos más, y Reacción en Cadena estampa a quien choque con una pared con hasta 2000 de daño mágico, porque hace 250 % en una definitiva. Es Hora de Matar repite el 40 % de todo como daño verdadero 5 segundos después, y ASCIENDE da un Tiro Destructor nuevo tras una baja, hasta dos veces."
+          "Estela Terrestre hace que cada salto deje una estela que explota e inflige daño físico que escala con el daño de ataque adicional, una vez por segundo por enemigo, que es justo su ritmo de salto. Cañón de Cristal, Verdugo de Gigantes y Mano del Barón hacen que cada explosión sea más grande."
         ],
         [
           "Objetos",
-          "El estampido es daño fijo, así que solo la penetración mágica lo aumenta: Báculo del Vacío, Botas del Hechicero, Lumbría y Descarga Tormentosa borran hasta 70 de resistencia mágica. Maldad adelanta la siguiente ronda y Sombrero Mortífero de Rabadon engorda la bala de cañón."
+          "La estela es física y escala con el DA adicional, así que compra seis espadas. Rencor de Serylda reduce su armadura a un tercio y la letalidad de Espada Fantasma de Youmuu, Espada de la Penumbra y Arco Axiomático termina con el resto."
         ]
       ],
       "augments": [
-        "Tu habilidad elegida afecta a 2 enemigos adicionales frente a ti. Objetivos adicionales impactados: las unidades reciben menos daño del mismo hechizo.",
-        "Si un objetivo empujado por la habilidad elegida choca con otro campeón, queda derribado y recibe daño. Al chocar con el terreno, el derribo dura más y recibe daño adicional.",
-        "Después de lanzar tu definitiva, marca a todos los enemigos y almacena el 40 % del daño que les infliges. Después de 5 segundos, detona el daño almacenado (8 segundos de reutilización).",
-        "Si usas la habilidad elegida para eliminar a un campeón enemigo, puedes volver a lanzarla. Cada relanzamiento posterior inflige daño adicional."
+        "Tus habilidades de impulso, traslación o teletransportación dejan un rastro que explota después de 0.75 segundos.",
+        "Reduce la salud máxima 30%. Inflige daño adicional como daño verdadero.",
+        "Te vuelves diminuto, ganas 20% de velocidad de movimiento e infliges entre 10% y 30% de daño adicional a campeones según qué tan más grandes sean que tú.",
+        "Obtienes 25 % de fuerza adaptativa. Los minions aliados cercanos reciben un gran potenciamiento."
       ]
     },
     "es": {
-      "title": "Espresso triple Tiro destructor",
-      "why": "Tristana deja de atacar y vive para un solo botón: Tiro destructor ahora golpea a tres a la vez, y la pared donde aterrizan duele mucho más que la bala de cañón.",
-      "play": "Haz un Salto misil a su lado, apunta para que el empuje acabe en una pared y pulsa R sobre el del medio. Relánzala tras cada muerte, sal de un salto y espera a la siguiente ronda.",
-      "tagline": "Quedan tres disparos, todos salen volando por la pared, y la bala de cañón solo era la espuma de encima",
+      "title": "¡Yupi! ahora explota",
+      "why": "Yuumi deja de curar y juega a la rayuela por todo su propio equipo, porque cada salto es un dash y cada dash ahora explota.",
+      "play": "Quédate pegada a un tanque hasta el nivel 11, luego salta de ida y vuelta entre los dos aliados más metidos en el equipo enemigo para que cada estela pase por quien se interponga entre ellos. Sin botas, ella nunca camina.",
+      "tagline": "Vendió los objetos de curación por seis espadas y ni un par de botas, y ahora el suelo entre tus compañeros revienta",
       "how": [
         [
-          "Tiro destructor",
-          "Una bala de cañón que empuja a su objetivo y a todos los de al lado. Normalmente es su botón de pánico, aquí es todo el plan."
+          "¡Yupi!",
+          "El salto hacia un aliado es un dash y, desde el nivel 11, no tiene enfriamiento, solo una breve espera tras aterrizar. Eso es un dash nuevo más o menos cada segundo."
         ],
         [
           "Aumentos",
-          "Disparo triple, tirado en Tiro destructor, lo lanza contra dos enemigos más, y Reacción en cadena estampa a quien choque con una pared con hasta 2000 de daño mágico, porque inflige un 250 % en una definitiva. Hora de la matanza repite el 40 % de todo como daño verdadero 5 segundos después, y RISE da un Tiro destructor nuevo tras una muerte, hasta dos veces."
+          "Terremoto hace que cada salto deje una estela que explota e inflige daño físico que escala con el daño de ataque adicional, una vez por segundo por enemigo, que es justo su ritmo de salto. Fuerte pero frágil, Verdugo de gigantes y Mano del Barón hacen que cada explosión sea más grande."
         ],
         [
           "Objetos",
-          "El estampido es daño fijo, así que solo la penetración mágica lo mejora: Bastón del Vacío, Botas de hechicero, Llamasombría y Sobrecarga tormentosa borran hasta 70 de resistencia mágica. Malignidad adelanta la siguiente ronda y Sombrero mortal de Rabadon engorda la bala de cañón."
+          "La estela es física y escala con el DA adicional, así que compra seis espadas. Rencor de Serylda reduce su armadura a un tercio y la letalidad de Filo fantasmal de Youmuu, Guja sombría y Arco axiomático acaba con el resto."
         ]
       ],
       "augments": [
-        "Tu habilidad elegida afecta a 2 enemigos adicionales frente a ti. Objetivos adicionales alcanzados: las unidades reciben menos daño del mismo hechizo.",
-        "Si un objetivo empujado por la habilidad elegida choca con otro campeón, queda derribado y recibe daño. Al chocar con el terreno, el derribo dura más y recibe daño adicional.",
-        "Tras lanzar tu definitiva, marca a todos los enemigos y almacena el 40 % del daño que les infliges. Pasados 5 segundos, detona el daño almacenado (8 segundos de reutilización).",
-        "Si usas la habilidad elegida para matar a un campeón enemigo, puedes volver a lanzarla. Cada relanzamiento posterior inflige daño adicional."
+        "Tus habilidades de desplazamiento, traslación o teletransporte dejan un rastro que explota tras 0,75 segundos.",
+        "Reduce la salud máxima un 30%. Inflige daño adicional como daño verdadero.",
+        "Te vuelves diminuto, ganas un 20% de velocidad de movimiento e infliges entre un 10% y un 30% de daño adicional a campeones según lo más grandes que sean que tú.",
+        "Obtienes un 25 % de fuerza adaptable. Los súbditos aliados cercanos reciben un gran potenciamiento."
       ]
     },
     "fr": {
-      "title": "Triple espresso Tir à impact",
-      "why": "Tristana arrête d'attaquer et ne vit plus que pour un seul bouton : Tir à impact touche maintenant trois personnes d'un coup, et le mur sur lequel elles atterrissent fait bien plus mal que le boulet.",
-      "play": "Fais un Saut roquette à leurs côtés, vise pour que le recul se termine contre un mur, et appuie sur R sur celui du milieu. Relance après chaque kill, puis saute pour sortir et attends la prochaine manche.",
-      "tagline": "Plus que trois tirs, tout le monde sort par le mur, et le boulet n'était que la mousse sur le dessus",
+      "title": "Félin pour l'autre ! explose maintenant",
+      "why": "Yuumi arrête de soigner et joue à la marelle sur sa propre équipe, car chaque saut est un dash et chaque dash explose maintenant.",
+      "play": "Reste collée à un tank jusqu'au niveau 11, puis saute d'avant en arrière entre les deux alliés les plus enfoncés dans l'équipe ennemie pour que chaque traînée passe par tous ceux qui se trouvent entre eux. Pas de bottes, elle ne marche jamais.",
+      "tagline": "Elle a vendu les objets de soin contre six épées et zéro chaussure, et maintenant le sol entre tes coéquipiers explose",
       "how": [
         [
-          "Tir à impact",
-          "Un boulet de canon qui repousse sa cible et tous ceux à côté. Normalement c'est son bouton de panique, ici c'est tout le plan."
+          "Félin pour l'autre !",
+          "Le saut vers un allié est un dash, et à partir du niveau 11 il n'a plus de délai de récupération, juste une courte attente après l'atterrissage. Ça fait un nouveau dash environ toutes les secondes."
         ],
         [
           "Augments",
-          "Triple coup, roulé sur Tir à impact, le tire sur deux ennemis de plus, et Réaction en chaîne écrase quiconque touche un mur avec jusqu'à 2000 dégâts magiques, car elle inflige 250 % sur une ultime. Coups de grâce répète 40 % de tout en dégâts bruts 5 secondes plus tard, et ASCENSION donne un nouveau Tir à impact après un kill, jusqu'à deux fois."
+          "Traînée tellurique fait que chaque saut laisse une traînée qui explose en infligeant des dégâts physiques qui évoluent avec les dégâts d'attaque bonus, une fois par seconde par ennemi, ce qui correspond pile à sa vitesse de saut. Canon de verre, Tueur de géants et Main du baron rendent chaque explosion plus grosse."
         ],
         [
           "Objets",
-          "L'écrasement inflige des dégâts fixes, donc seule la pénétration magique l'augmente : Bâton du vide, Chaussures de sorcier, Flamme-ombre et Onde orageuse effacent jusqu'à 70 de résistance magique. Malfaisance rapproche la manche suivante et Coiffe de Rabadon engraisse le boulet."
+          "La traînée est physique et évolue avec les DA bonus, donc elle achète six épées. Rancune de Serylda réduit leur armure d'un tiers, puis la létalité de Lame spectre de Youmuu, Glaive d'ombre et Arc axiomatique achève le travail."
         ]
       ],
       "augments": [
-        "Ta capacité choisie cible 2 ennemis supplémentaires devant toi. Cibles supplémentaires touchées : les unités subissent moins de dégâts du même sort.",
-        "Si une cible repoussée par la compétence choisie percute un autre champion, elle est projetée dans les airs et subit des dégâts. En cas de collision avec le terrain, la durée de projection est prolongée et elle subit des dégâts bonus.",
-        "Après avoir lancé ton ultime, marque tous les ennemis et stocke 40 % des dégâts que tu leur infliges. Après 5 secondes, fais détoner les dégâts stockés (8 secondes de délai de récupération).",
-        "Si tu utilises la capacité choisie pour tuer un champion ennemi, tu peux la relancer. Chaque relance suivante inflige des dégâts supplémentaires."
+        "Vos compétences de ruée, de blink ou de téléportation laissent une traînée qui explose après 0,75 seconde.",
+        "Réduit les PV max de 30%. Inflige des dégâts supplémentaires sous forme de dégâts bruts.",
+        "Devenez minuscule, gagnez 20% de vitesse de déplacement et infligez entre 10% et 30% de dégâts bonus aux champions selon leur taille par rapport à la vôtre.",
+        "Gagnez 25 % de force adaptative. Les sbires alliés proches sont grandement renforcés."
       ]
     },
     "hu": {
-      "title": "Hármas Óriási lövés eszpresszó",
-      "why": "Tristana abbahagyja a sima támadást, és egyetlen gombért él: az Óriási lövés most három embert talál el egyszerre, a fal pedig, amibe csapódnak, sokkal jobban fáj, mint maga az ágyúgolyó.",
-      "play": "Rakétaugrással ugorj melléjük, célozz úgy, hogy az ellökés falban végződjön, és nyomj R-t a középsőre. Minden kill után használd újra, aztán ugorj ki, és várd a következő kört.",
-      "tagline": "Még három lövés, mindenki a falon át távozik, az ágyúgolyó meg csak a hab volt a tetején",
+      "title": "Örök barátok! Most robban",
+      "why": "Yuumi abbahagyja a gyógyítást, és ugróiskolázik a saját csapatán, mert minden ugrás egy dash, és minden dash most felrobban.",
+      "play": "Ülj egy első vonalbeli szövetségesen 11. szintig, aztán ugrálj ide-oda az ellenséges csapat legmélyén lévő két szövetséges között, hogy minden nyom átmenjen azon, aki köztük áll. Csizma nélkül, ő sosem gyalogol.",
+      "tagline": "Eladta a gyógyító tárgyakat hat kardért és cipő nélkül, és most felrobban a talaj a csapattársaid között",
       "how": [
         [
-          "Óriási lövés",
-          "Egy ágyúgolyó, ami hátralöki a célpontot és mindenkit mellette. Általában vészgomb, most ez a teljes terv."
+          "Örök barátok!",
+          "A szövetségeshez ugrás egy dash, és a 11. szinttől nincs várakozási ideje, csak egy rövid szünet a landolás után. Ez nagyjából másodpercenként egy új dash."
         ],
         [
           "Bővítések",
-          "A Hármas lövés az Óriási lövésre téve két további ellenfelet is eltalál vele, a Láncreakció pedig akár 2000 varázssebzéssel csapja falhoz azt, aki nekiütközik, mert ultin 250%-ot okoz. Az Eljött a gyilok ideje 5 másodperccel később megismétli az egész 40%-át valós sebzésként, a Felemelkedés pedig kill után új Óriási lövést ad, legfeljebb kétszer."
+          "A Földmunka miatt minden ugrás nyomot hagy, ami fizikai sebzéssel robban fel, a bónusz AD-vel skálázódva, ellenségenként másodpercenként egyszer, ami pont az ugrásainak üteme. A Törékeny tüzér, az Óriásölő és a Baron jobbkeze minden robbanást nagyobbá tesz."
         ],
         [
           "Tárgyak",
-          "A falnak csapódás fix sebzés, így csak a varázsáthatolás növeli: Az Üresség botja, Varázslók cipője, Árnyékláng és Viharhullám akár 70 varázsellenállást töröl. A Rosszindulat gyorsabban hozza a következő kört, Rabadon halálsüvege pedig meghízlalja az ágyúgolyót."
+          "A nyom fizikai, és a bónusz AD-vel skálázódik, ezért hat kardot vesz. Serylda neheztelése egyharmaddal csökkenti az ellenfelek páncélját, a többit pedig a Youmuu szellemkardja, az Árnypallos és az Axiómaív Halálosság értéke tünteti el."
         ]
       ],
       "augments": [
-        "A kiválasztott képességed 2 további ellenfelet céloz meg előtted. Eltalált további célpontok: az egységek kevesebb sebzést kapnak ugyanattól a varázslattól.",
-        "Ha a választott képességgel hátralökött célpont egy másik hősnek ütközik, felröppen és sebzést szenved. Terepnek ütközve a felröpítés tovább tart, és bónuszsebzést szenved.",
-        "Az ultid elsütése után megjelölsz minden ellenfelet, és eltárolod a nekik okozott sebzés 40%-át. 5 másodperc múlva az eltárolt sebzés felrobban (8 másodperc várakozási idő).",
-        "Ha a kiválasztott képességgel megölsz egy ellenséges bajnokot, újra elsütheted. Minden további újrahasználat extra sebzést okoz."
+        "A roham-, villanás- és teleport-képességeid nyomot hagynak maguk után, ami 0,75 másodperc után felrobban.",
+        "Csökkenti a maximális életerőt 30%-kal. Plusz sebzést okozol valódi sebzésként.",
+        "Apróvá válsz, 20% Mozgási sebességet kapsz, és 10% és 30% közötti bónusz sebzést okozol a bajnokoknak aszerint, mennyivel nagyobbak nálad.",
+        "Kapsz 25% Adaptív erőt. A közeli szövetséges minyonok nagyon megerősödnek."
       ]
     },
     "id": {
-      "title": "Triple Buster Shot Espresso",
-      "why": "Tristana berhenti menyerang biasa dan hidup demi satu tombol: Buster Shot sekarang kena tiga orang sekaligus, dan tembok tempat mereka mendarat jauh lebih sakit daripada bola meriamnya.",
-      "play": "Rocket Jump ke sisi mereka, bidik supaya knockback-nya berakhir di tembok, lalu tekan R ke yang di tengah. Cast ulang setiap habis kill, lalu lompat keluar dan tunggu ronde berikutnya.",
-      "tagline": "Tiga tembakan lagi, semua keluar lewat tembok, dan bola meriamnya cuma busa di atas",
+      "title": "You and Me! Now Explodes",
+      "why": "Yuumi berhenti nge-heal dan main engklek di atas timnya sendiri, soalnya setiap lompatan itu dash dan sekarang setiap dash meledak.",
+      "play": "Nempel di frontliner sampai level 11, lalu lompat bolak-balik di antara dua ally yang paling dalam di tim musuh supaya jejaknya menyapu siapa pun yang berdiri di antara mereka. Tanpa boots, dia kan nggak pernah jalan kaki.",
+      "tagline": "Dia jual semua item heal demi enam pedang tanpa sepatu, dan sekarang lantai di antara teman timmu meledak",
       "how": [
         [
-          "Buster Shot",
-          "Bola meriam yang melempar targetnya dan semua orang di sampingnya. Biasanya ini tombol panik, sekarang ini seluruh rencananya."
+          "You and Me!",
+          "Lompatan ke ally itu dash, dan dari level 11 tidak ada cooldown, cuma jeda singkat setelah mendarat. Artinya dash baru sekitar sekali per detik."
         ],
         [
           "Augment",
-          "Tripleshot, yang di-roll di Buster Shot, menembakkannya ke dua musuh lagi, dan Chain Reaction membanting siapa pun yang kena tembok dengan hingga 2000 magic damage, karena ia memberi 250% pada ultimate. It's Killing Time mengulang 40% dari semuanya sebagai true damage 5 detik kemudian, dan RISE memberi Buster Shot baru setelah kill, maksimal dua kali."
+          "Earthwake bikin setiap lompatan meninggalkan jejak yang meledak dengan physical damage yang scaling dari bonus Attack Damage, sekali per detik per musuh, pas banget dengan kecepatan lompatnya. Glass Cannon, Giant Slayer, dan Hand of Baron bikin setiap ledakan makin besar."
         ],
         [
           "Item",
-          "Bantingannya flat damage, jadi cuma magic penetration yang bikin lebih besar: Void Staff, Sorcerer's Shoes, Shadowflame, dan Stormsurge menghapus hingga 70 magic resist. Malignance mempercepat ronde berikutnya dan Rabadon's Deathcap bikin bola meriamnya makin gemuk."
+          "Jejaknya physical dan scaling dari bonus AD, makanya dia beli enam pedang. Serylda's Grudge memotong armor musuh sepertiga, lalu Lethality dari Youmuu's Ghostblade, Umbral Glaive, dan Axiom Arc menghabisi sisanya."
         ]
       ],
       "augments": [
-        "Kemampuan pilihanmu menargetkan 2 musuh tambahan di depanmu. Target Tambahan yang Terkena: Unit menerima damage lebih kecil dari spell yang sama.",
-        "Jika target yang terkena Knock Back oleh ability pilihan menabrak champion lain, mereka terkena Knock Up dan menerima damage. Saat menabrak terrain, durasi Knock Up diperpanjang dan mereka menerima damage bonus.",
-        "Setelah memakai Ultimate, tandai semua musuh dan simpan 40% damage yang kamu berikan kepada mereka. Setelah 5 detik, ledakkan damage yang tersimpan (Cooldown 8 detik).",
-        "Jika kamu memakai kemampuan pilihan untuk membunuh champion musuh, kamu bisa Recast-nya. Setiap Recast berikutnya memberi damage tambahan."
+        "Ability dash, blink, atau teleport-mu meninggalkan jejak yang meledak setelah 0,75 detik.",
+        "Kurangi Health maksimal sebesar 30%. Berikan damage ekstra sebagai true damage.",
+        "Jadi mungil, dapat 20% Movement Speed, dan beri bonus damage 10% sampai 30% ke champion tergantung seberapa besar mereka dibanding kamu.",
+        "Dapatkan 25% Adaptive Force. Minion sekutu di sekitar jadi jauh lebih kuat."
       ]
     },
     "it": {
-      "title": "Triplo Espresso di Palla di cannone",
-      "why": "Tristana smette di attaccare e vive per un solo tasto: la Palla di cannone ora colpisce tre nemici insieme, e il muro su cui atterrano fa molto più male della palla stessa.",
-      "play": "Salto del razzo al loro fianco, mira in modo che il knockback finisca contro un muro e premi R su quello in mezzo. Rilancia dopo ogni kill, poi salta via e aspetta il prossimo giro.",
-      "tagline": "Ancora tre colpi, tutti escono attraverso il muro, e la palla di cannone era solo la schiuma sopra",
+      "title": "Vicini vicini! ora esplode",
+      "why": "Yuumi smette di curare e gioca a campana sul proprio team, perché ogni salto è uno scatto e ogni scatto ora esplode.",
+      "play": "Resta attaccata a un frontliner fino al livello 11, poi rimbalza avanti e indietro tra i due alleati più dentro il team nemico, così ogni scia passa attraverso chiunque si trovi in mezzo. Niente stivali, lei non cammina mai.",
+      "tagline": "Ha venduto gli oggetti di cura per sei spade e zero scarpe, e ora il terreno tra i tuoi compagni salta in aria",
       "how": [
         [
-          "Palla di cannone",
-          "Una palla di cannone che scaraventa via il bersaglio e chiunque gli stia accanto. Di solito è il suo tasto del panico, qui è tutto il piano."
+          "Vicini vicini!",
+          "Il salto verso un alleato è uno scatto e dal livello 11 non ha ricarica, solo una breve attesa dopo l'atterraggio. Cioè uno scatto nuovo circa ogni secondo."
         ],
         [
           "Potenziamenti",
-          "Triplo colpo, scelto sulla Palla di cannone, la spara contro altri due nemici, e Reazione a catena sbatte chiunque colpisca un muro con fino a 2000 danni magici, perché infligge il 250% su un'ultimate. L'ora fatale ripete il 40% di tutto come danni puri 5 secondi dopo, e RISE dà una nuova Palla di cannone dopo una kill, fino a due volte."
+          "Scia distruttiva fa sì che ogni salto lasci una scia che esplode infliggendo danni fisici che scalano con l'attacco fisico bonus, una volta al secondo per nemico, che è esattamente la sua velocità di salto. Cannone di cristallo, Uccisore di giganti e Mano del Barone rendono ogni esplosione più grossa."
         ],
         [
           "Oggetti",
-          "Lo schianto è un danno fisso, quindi solo la penetrazione magica lo aumenta: Bastone del Vuoto, Calzari del mago, Ombrofiamma e Apice della tempesta cancellano fino a 70 resistenza magica. Malignità accelera il giro successivo e Copricapo di Rabadon ingrassa la palla di cannone."
+          "La scia è fisica e scala con l'attacco fisico bonus, quindi compra sei spade. Rancore di Serylda taglia di un terzo la loro armatura, poi la letalità di Lama di Youmuu, Ombra tagliente e Arco di Assioma spazza via il resto."
         ]
       ],
       "augments": [
-        "L'abilità scelta colpisce 2 nemici aggiuntivi davanti a te. Bersagli aggiuntivi colpiti: le unità subiscono meno danni dallo stesso incantesimo.",
-        "Se un bersaglio respinto dall'abilità scelta urta un altro campione, viene lanciato in aria e subisce danni. Quando urta il terreno, la durata del lancio aumenta e subisce danni bonus.",
-        "Dopo aver lanciato la tua Ultimate, marchi tutti i nemici e accumuli il 40% dei danni che infliggi loro. Dopo 5 secondi, i danni accumulati detonano (8 secondi di ricarica).",
-        "Se usi l'abilità scelta per uccidere un campione nemico, puoi rilanciarla. Ogni rilancio successivo infligge danni aggiuntivi."
+        "Le tue abilità di scatto, traslazione o teletrasporto lasciano una scia che esplode dopo 0,75 secondi.",
+        "Riduci la salute massima del 30%. Infliggi danni extra come danni puri.",
+        "Diventi minuscolo, ottieni il 20% di velocità di movimento e infliggi dal 10% al 30% di danni bonus ai campioni in base a quanto sono più grandi di te.",
+        "Ottieni il 25% di Forza adattiva. I minion alleati vicini ricevono un grande potenziamento."
       ]
     },
     "ja": {
-      "title": "トリプル・バスターショット・エスプレッソ",
-      "why": "トリスターナは普通の攻撃をやめて、ボタンひとつに命をかける。バスターショットが一度に3人に当たり、叩きつけられる壁のダメージは砲弾本体よりずっと痛い。",
-      "play": "ロケットジャンプで敵の横に飛んで、ノックバックが壁に当たるように狙い、真ん中の敵にRを押そう。キルするたびに撃ち直して、ジャンプで離脱して次のラウンドを待とう。",
-      "tagline": "あと3発、全員壁を突き抜けて退場、砲弾はただの上に乗ったフォームだった",
+      "title": "ユー＆ミー！が爆発する",
+      "why": "ユーミは回復をやめて味方の上でケンケンパ。ホップはすべてダッシュで、ダッシュはすべて爆発する。",
+      "play": "レベル11まで前衛にくっついて、そこから敵陣の奥にいる味方2人の間を行ったり来たり。軌跡は2人の間に立つ敵を全部巻き込む。ブーツなし、歩かないので。",
+      "tagline": "回復アイテムを売り払って剣6本、靴はなし。おかげで味方の間の地面が爆発する",
       "how": [
         [
-          "バスターショット",
-          "対象とその周りの敵をまとめて吹き飛ばす砲弾。普段は緊急回避ボタンだけど、今回は作戦のすべて。"
+          "ユー＆ミー！",
+          "味方へのホップはダッシュ扱い。レベル11以降はクールダウンがなくなり、着地後の短い待機だけになる。つまり約1秒に1回ダッシュできる。"
         ],
         [
           "オーグメント",
-          "バスターショットに乗せたトリプルショットで、さらに2体の敵にも発射。連鎖反応は、壁に当たった敵に最大2000の魔法ダメージを叩きつけ、ウルトに対しては250%の威力になる。殺戮の時は5秒後にその40%を確定ダメージとして繰り返し、昇れはキル後に新しいバスターショットをくれる(最大2回)。"
+          "アースウェイクで、ホップのたびに軌跡が爆発し、増加攻撃力に応じた物理ダメージを敵ごとに1秒に1回与える。ちょうど彼女のホップの間隔と同じ。グラスキャノン、ジャイアント スレイヤー、バロンの牙で爆発がさらに大きくなる。"
         ],
         [
           "アイテム",
-          "叩きつけは固定ダメージなので、伸ばせるのは魔法防御貫通だけ。ヴォイド スタッフ、ソーサラー シューズ、シャドウフレイム、ストームサージで最大70の魔法防御を消せる。マリグナンスで次のラウンドが早まり、ラバドン デスキャップで砲弾がさらに太る。"
+          "軌跡は物理ダメージで増加攻撃力に比例するので、剣を6本買う。セリルダの怨恨で相手のアーマーを3分の1削り、妖夢の霊剣、アンブラル グレイブ、アクシオム アークの固定物理防御貫通で残りを吹き飛ばす。"
         ]
       ],
       "augments": [
-        "選んだスキルが、前方の敵2体を追加で対象にする。追加ターゲット命中時:ユニットが同じスペルから受けるダメージが減少する。",
-        "選択したスキルでノックバックされた対象が別のチャンピオンに衝突すると、ノックアップされてダメージを受ける。地形に衝突した場合、ノックアップ効果時間が延長され、追加ダメージを受ける。",
-        "ウルトを使用した後、すべての敵にマークをつけ、彼らに与えたダメージの40%を蓄積する。5秒後、蓄積したダメージが爆発する(クールダウン8秒)。",
-        "選んだスキルでチャンピオンをキルした場合、再発動できる。以降の再発動ごとに追加ダメージを与える。"
+        "ダッシュ、ブリンク、テレポートのスキルが軌跡を残し、0.75秒後に爆発する。",
+        "最大体力が30%減少する。追加ダメージが確定ダメージになる。",
+        "小さくなり、移動速度が20%増加する。自分より大きいチャンピオンに対して、そのサイズ差に応じて10%～30%の追加ダメージを与える。",
+        "適応力が25%増加する。付近の味方ミニオンが大幅に強化される。"
       ]
     },
     "ko": {
-      "title": "트리플 대구경 탄환 에스프레소",
-      "why": "트리스타나는 공격을 멈추고 버튼 하나에 목숨을 건다. 대구경 탄환이 이제 세 명을 동시에 맞히고, 부딪히는 벽은 포탄보다 훨씬 아프다.",
-      "play": "로켓 점프로 적 옆으로 이동하고, 넉백이 벽에 닿게 조준한 뒤 가운데 적에게 R을 누르자. 처치할 때마다 다시 쓰고, 점프로 빠져나와 다음 라운드를 기다리자.",
-      "tagline": "세 발 남았고, 다들 벽을 뚫고 퇴장하고, 포탄은 그냥 위에 얹은 거품이었다",
+      "title": "너랑 유미랑! 이제 폭발한다",
+      "why": "유미가 힐을 그만두고 아군 위에서 사방치기를 합니다. 모든 점프가 돌진이고, 이제 모든 돌진이 폭발하니까요.",
+      "play": "11레벨까지는 전방 아군에게 붙어 있다가, 그 뒤로는 적 진영 깊숙이 들어간 아군 두 명 사이를 오가세요. 그 사이에 선 적은 전부 궤적에 휘말립니다. 신발은 없습니다. 어차피 걸어 다니지 않거든요.",
+      "tagline": "힐 아이템은 팔고 검 여섯 자루를 샀습니다. 신발은 없어요. 덕분에 아군 사이 바닥이 폭발합니다",
       "how": [
         [
-          "대구경 탄환",
-          "대상과 그 옆의 모두를 날려 버리는 포탄. 보통은 비상 탈출 버튼이지만, 여기선 이게 작전의 전부."
+          "너랑 유미랑!",
+          "아군에게 뛰는 건 돌진이고, 11레벨부터는 재사용 대기시간 없이 착지 후 짧은 대기만 있습니다. 대략 1초에 한 번씩 새 돌진이 나가는 셈이죠."
         ],
         [
           "증강",
-          "대구경 탄환에 건 3연발은 적 두 명을 더 맞히고, 연쇄 반응은 벽에 부딪힌 적에게 최대 2000의 마법 피해를 꽂는다. 궁극기에는 250%가 적용되기 때문이다. 처형 시간은 그 전부의 40%를 5초 뒤에 고정 피해로 반복하고, RISE는 처치 후 새 대구경 탄환을 주며 최대 두 번이다."
+          "대지의 각성 덕분에 점프할 때마다 궤적이 폭발해서, 추가 공격력에 비례한 물리 피해를 적마다 1초에 한 번 입힙니다. 딱 유미의 점프 속도죠. 유리 대포, 거인 학살자, 남작의 도움이 폭발을 더 키워 줍니다."
         ],
         [
           "아이템",
-          "충돌 피해는 고정 피해라서 마법 관통력만 키워 준다. 공허의 지팡이, 마법사의 신발, 그림자불꽃, 폭풍 쇄도로 마법 저항력을 최대 70까지 지울 수 있다. 악의는 다음 라운드를 앞당기고, 라바돈의 죽음모자는 포탄을 더 크게 키운다."
+          "궤적은 물리 피해에 추가 공격력 비례라서 검 여섯 자루를 삽니다. 세릴다의 원한으로 적 방어력을 3분의 1 깎고, 요우무의 유령검, 그림자 검, 원칙의 원형낫의 물리 관통력으로 나머지를 날려 버립니다."
         ]
       ],
       "augments": [
-        "선택한 스킬이 앞에 있는 적 2명을 추가로 대상으로 삼습니다. 추가 대상 적중: 같은 주문에서 유닛이 받는 피해가 줄어듭니다.",
-        "선택한 스킬로 밀려난 대상이 다른 챔피언과 충돌하면 공중으로 띄워지고 피해를 입습니다. 지형과 충돌하면 공중에 뜨는 시간이 늘어나고 추가 피해를 입습니다.",
-        "궁극기를 사용한 후 모든 적에게 표식을 남기고 그들에게 입힌 피해의 40%를 저장합니다. 5초 후 저장된 피해가 폭발합니다(재사용 대기시간 8초).",
-        "선택한 스킬로 적 챔피언을 처치하면 다시 사용할 수 있습니다. 이후 다시 사용할 때마다 추가 피해를 입힙니다."
+        "돌진, 점멸, 순간이동 스킬이 자국을 남기고, 이 자국은 0.75초 후 폭발합니다.",
+        "최대 체력이 30% 감소합니다. 추가 피해를 고정 피해로 입힙니다.",
+        "작아지고, 이동 속도가 20% 증가합니다. 자신보다 큰 챔피언에게 크기 차이에 따라 10%~30%의 추가 피해를 입힙니다.",
+        "적응형 능력치가 25% 증가합니다. 근처 아군 미니언이 크게 강화됩니다."
       ]
     },
     "pl": {
-      "title": "Potrójne Espresso Niszczącego Strzału",
-      "why": "Tristana przestaje atakować i żyje dla jednego przycisku: Niszczący Strzał trafia teraz trzy osoby naraz, a ściana, o którą się rozbijają, boli znacznie bardziej niż sama kula armatnia.",
-      "play": "Rakietowy Skok na ich stronę, wyceluj tak, żeby odepchnięcie skończyło się na ścianie, i wciśnij R na tego w środku. Powtarzaj po każdym zabójstwie, potem wyskocz i czekaj na następną rundę.",
-      "tagline": "Zostały trzy strzały, wszyscy wychodzą przez ścianę, a kula armatnia była tylko pianką na wierzchu",
+      "title": "Ty i Ja! teraz wybucha",
+      "why": "Yuumi przestaje leczyć i gra w klasy po własnej drużynie, bo każdy skok to dash, a każdy dash teraz wybucha.",
+      "play": "Siedź na frontliniowcu do 11. poziomu, potem skacz tam i z powrotem między dwoma sojusznikami najgłębiej w drużynie wroga, żeby każdy ślad przechodził przez każdego, kto stoi pomiędzy. Żadnych butów, ona nigdy nie chodzi.",
+      "tagline": "Sprzedała przedmioty leczące za sześć mieczy i zero butów, a teraz ziemia między twoimi sojusznikami wylatuje w powietrze",
       "how": [
         [
-          "Niszczący Strzał",
-          "Kula armatnia, która odrzuca cel i wszystkich obok niego. Zwykle to jej przycisk paniki, tu to cały plan."
+          "Ty i Ja!",
+          "Skok do sojusznika to dash, a od 11. poziomu nie ma czasu odnowienia, tylko krótkie czekanie po lądowaniu. Wychodzi świeży dash mniej więcej co sekundę."
         ],
         [
           "Wzmocnienia",
-          "Trójstrzał, nałożony na Niszczący Strzał, wystrzeliwuje go w dwóch kolejnych wrogów, a Reakcja Łańcuchowa wbija każdego, kto uderzy w ścianę, za maksymalnie 2000 obrażeń magicznych, bo zadaje 250% na ultimie. Czas na Mord powtarza 40% tego wszystkiego jako obrażenia nieuchronne 5 sekund później, a POWSTAŃ daje nowy Niszczący Strzał po zabójstwie, maksymalnie dwa razy."
+          "Znaczenie Ziemi sprawia, że każdy skok zostawia ślad, który wybucha i zadaje obrażenia fizyczne skalujące się z dodatkowymi obrażeniami od ataku, raz na sekundę na wroga, czyli dokładnie tak szybko, jak ona skacze. Porcelanowe Działo, Pogromca Olbrzymów i Namiestnik Barona sprawiają, że każda eksplozja jest większa."
         ],
         [
           "Przedmioty",
-          "Uderzenie to stałe obrażenia, więc zwiększa je tylko przebicie magii: Kostur Pustki, Obuwie Maga, Płomień Cienia i Przepływ Burzy kasują do 70 odporności na magię. Złowrogość przyspiesza następną rundę, a Zabójczy Kapelusz Rabadona tuczy kulę armatnią."
+          "Ślad jest fizyczny i skaluje się z dodatkowym AD, więc kupuje sześć mieczy. Uraza Seryldy zbija im pancerz o jedną trzecią, a Zabójczość z Widmowego Ostrza Youmuu, Glewii Umbry i Aksjomatycznego Łuku wykańcza resztę."
         ]
       ],
       "augments": [
-        "Wybrana umiejętność celuje w 2 dodatkowych wrogów przed tobą. Trafione dodatkowe cele: jednostki otrzymują mniej obrażeń od tego samego czaru.",
-        "Jeśli cel odepchnięty przez wybraną umiejętność uderzy w innego bohatera, zostaje podrzucony i otrzymuje obrażenia. Przy zderzeniu z terenem podrzucenie trwa dłużej i cel otrzymuje dodatkowe obrażenia.",
-        "Po użyciu Ultimate oznacz wszystkich wrogów i zachowaj 40% zadanych im obrażeń. Po 5 sekundach zgromadzone obrażenia eksplodują (8 sekund odnowienia).",
-        "Jeśli użyjesz wybranej umiejętności, by zabić wrogiego bohatera, możesz użyć jej ponownie. Każde kolejne ponowne użycie zadaje dodatkowe obrażenia."
+        "Twoje umiejętności doskoku, mignięcia lub teleportacji zostawiają ślad, który wybucha po 0,75 sekundy.",
+        "Zmniejsz maksymalne zdrowie o 30%. Zadawaj dodatkowe obrażenia jako obrażenia nieuchronne.",
+        "Staniesz się maleńki, zyskasz 20% prędkości ruchu i zadasz od 10% do 30% dodatkowych obrażeń czempionom, zależnie od tego, o ile więksi są od ciebie.",
+        "Zyskujesz 25% Siły adaptacyjnej. Pobliscy sojuszniczy stronnicy są znacznie wzmocnieni."
       ]
     },
     "pt-BR": {
-      "title": "Triplo Tiro Destruidor Espresso",
-      "why": "Tristana para de atacar e vive por um botão só: o Tiro Destruidor agora acerta três ao mesmo tempo, e a parede onde eles caem dói muito mais que a bala de canhão.",
-      "play": "Salto-foguete pro lado deles, mire pro repulsão terminar na parede e aperte R no do meio. Reconjure a cada abate, depois salte pra fora e espere a próxima rodada.",
-      "tagline": "Faltam três tiros, todo mundo sai pela parede, e a bala de canhão era só a espuma por cima",
+      "title": "Você e Eu! agora explode",
+      "why": "A Yuumi para de curar e brinca de amarelinha pelo próprio time, porque cada pulo é um dash e cada dash agora explode.",
+      "play": "Fique grudada em um tanque até o nível 11, depois pule de um lado para o outro entre os dois aliados mais no fundo do time inimigo, para que cada rastro passe por quem estiver no meio. Sem botas, ela nunca anda.",
+      "tagline": "Ela trocou os itens de cura por seis espadas e zero botas, e agora o chão entre seus aliados explode",
       "how": [
         [
-          "Tiro Destruidor",
-          "Uma bala de canhão que arremessa o alvo e todo mundo do lado. Normalmente é o botão de pânico dela, aqui é o plano inteiro."
+          "Você e Eu!",
+          "O pulo até um aliado é um dash e, a partir do nível 11, não tem recarga, só uma pequena espera depois de pousar. Dá um dash novo mais ou menos a cada segundo."
         ],
         [
           "Aumentos",
-          "Tiro Triplo, aplicado no Tiro Destruidor, dispara ele em mais dois inimigos, e Reação em Cadeia esmaga quem bater na parede com até 2000 de dano mágico, porque causa 250% numa ultimate. Hora do Massacre repete 40% de tudo como dano verdadeiro 5 segundos depois, e ASCENDA dá um novo Tiro Destruidor após um abate, até duas vezes."
+          "Abalos Sísmicos faz cada pulo deixar um rastro que explode causando dano físico que escala com o Dano de Ataque bônus, uma vez por segundo por inimigo, que é exatamente a velocidade dos pulos dela. Canhão de Vidro, Mata-Gigantes e Mão do Barão deixam cada explosão maior."
         ],
         [
           "Itens",
-          "O esmagamento é dano fixo, então só a penetração mágica o aumenta: Cajado do Vazio, Sapatos do Feiticeiro, Chama Sombria e Ápice da Tempestade eliminam até 70 de resistência mágica. Malevolência acelera a próxima rodada e Capuz da Morte de Rabadon engorda a bala de canhão."
+          "O rastro é físico e escala com o AD bônus, então ela compra seis espadas. Rancor de Serylda corta a armadura deles em um terço, e a Letalidade de Lâmina Fantasma de Youmuu, Glaive Sombria e Arco do Axioma acaba com o resto."
         ]
       ],
       "augments": [
-        "Sua habilidade escolhida atinge 2 inimigos adicionais à sua frente. Alvos Adicionais Atingidos: as unidades recebem menos dano do mesmo feitiço.",
-        "Se um alvo empurrado pela habilidade escolhida colidir com outro campeão, ele é arremessado ao ar e sofre dano. Ao colidir com o terreno, a duração do arremesso aumenta e ele sofre dano bônus.",
-        "Depois de lançar sua Ultimate, marque todos os inimigos e armazene 40% do dano que causar a eles. Após 5 segundos, detone o dano armazenado (8 segundos de recarga).",
-        "Se você usar a habilidade escolhida para matar um campeão inimigo, poderá reconjurá-la. Cada reconjuração seguinte causa dano adicional."
+        "Suas habilidades de avanço, salto ou teleporte deixam um rastro que explode após 0,75 segundo.",
+        "Reduz a Vida máxima em 30%. Causa dano extra como dano verdadeiro.",
+        "Fique minúsculo, ganhe 20% de Velocidade de Movimento e cause de 10% a 30% de dano bônus a campeões, dependendo de quanto eles são maiores que você.",
+        "Ganhe 25% de Força Adaptativa. Tropas aliadas próximas ficam muito mais fortes."
       ]
     },
     "ro": {
-      "title": "Espresso Ghiuleaua Triplă",
-      "why": "Tristana nu mai dă atacuri de bază și trăiește pentru un singur buton: Ghiuleaua lovește acum trei oameni deodată, iar zidul în care aterizează doare mult mai tare decât ghiuleaua.",
-      "play": "Fă Săritura rachetei lângă ei, țintește așa încât împingerea să se termine într-un zid și apasă R pe cel din mijloc. Refolosește după fiecare kill, apoi sari afară și așteaptă runda următoare.",
-      "tagline": "Încă trei lovituri, toți ies prin zid, iar ghiuleaua a fost doar spuma de deasupra",
+      "title": "Împreună! Acum explodează",
+      "why": "Yuumi nu mai vindecă și joacă șotron peste propria echipă, pentru că fiecare săritură e un dash, iar fiecare dash acum explodează.",
+      "play": "Stai pe un aliat din prima linie până la nivelul 11, apoi sari încolo și încoace între cei doi aliați cei mai înaintați în echipa inamică, ca fiecare dâră să treacă prin cine se află între ei. Fără cizme, ea nu merge niciodată pe jos.",
+      "tagline": "A vândut itemele de vindecare pentru șase săbii și zero pantofi, iar acum podeaua dintre colegii tăi explodează",
       "how": [
         [
-          "Ghiuleaua",
-          "O ghiulea care aruncă în spate ținta și pe toți cei de lângă ea. De obicei e butonul ei de panică, aici e tot planul."
+          "Împreună!",
+          "Săritura spre un aliat e un dash, iar de la nivelul 11 nu mai are cooldown, doar o scurtă pauză după aterizare. Adică un dash nou cam o dată pe secundă."
         ],
         [
           "Augmentări",
-          "Lovitură triplă, aplicată pe Ghiuleaua, o trage în încă doi inamici, iar Reacție în lanț lovește de zid pe oricine se ciocnește de el cu până la 2000 de daune magice, fiindcă dă 250% pe o ultimă abilitate. Anotimpul morții repetă 40% din toate acestea ca daune adevărate după 5 secunde, iar TRIUMFĂ îți dă o Ghiulea nouă după un kill, de până la două ori."
+          "Cutremur face ca fiecare săritură să lase o dâră care explodează cu daune fizice ce cresc odată cu DA bonus, o dată pe secundă per inamic, exact viteza ei de săritură. Puternic, dar fragil, Vânătorul de uriași și Mâna Baronului fac fiecare explozie mai mare."
         ],
         [
           "Obiecte",
-          "Izbitura are daune fixe, deci o mărește doar penetrarea magică: Sceptrul Vidului, Cizmele vrăjitorului, Flacăra întunericului și Furtună dezlănțuită șterg până la 70 de rezistență magică. Nocivitate aduce runda următoare mai repede, iar Pălăria malefică a lui Rabadon îngrașă ghiuleaua."
+          "Dâra e fizică și scalează cu DA bonus, așa că ea cumpără șase săbii. Dușmănia Seryldei le taie armura cu o treime, apoi Letalitatea de la Sabia-fantomă a lui Youmuu, Halebarda de coșmar și Arcul axiomei îi șterge pe restul."
         ]
       ],
       "augments": [
-        "Abilitatea aleasă lovește 2 inamici suplimentari din fața ta. Ținte suplimentare lovite: unitățile primesc mai puține daune de la aceeași vrajă.",
-        "Dacă o țintă împinsă de abilitatea aleasă lovește alt campion, este aruncată în aer și suferă daune. La coliziunea cu terenul, aruncarea durează mai mult și suferă daune bonus.",
-        "După ce folosești Ultimate, marchezi toți inamicii și stochezi 40% din daunele pe care le provoci. După 5 secunde, detonezi daunele stocate (timp de reactivare de 8 secunde).",
-        "Dacă folosești abilitatea aleasă ca să elimini un campion inamic, o poți refolosi. Fiecare refolosire ulterioară provoacă daune suplimentare."
+        "Abilitățile tale de salt, teleportare scurtă sau teleportare lasă în urmă o dâră care explodează după 0,75 secunde.",
+        "Reduci viața maximă cu 30%. Provoci daune suplimentare ca daune adevărate.",
+        "Devii micuț, primești 20% viteză de mișcare și provoci între 10% și 30% daune bonus campionilor, în funcție de cât de mari sunt față de tine.",
+        "Primești 25% Forță adaptivă. Minionii aliați din apropiere devin mult mai puternici."
       ]
     },
     "ru": {
-      "title": "Тройной эспрессо «Вышибной заряд»",
-      "why": "Тристана больше не бьёт обычными атаками и живёт ради одной кнопки: Вышибной заряд теперь попадает сразу по троим, а стена, в которую они влетают, бьёт куда больнее самого ядра.",
-      "play": "Ракетным прыжком оказывайся рядом с ними, целься так, чтобы отбрасывание закончилось у стены, и жми R на того, кто в середине. Применяй снова после каждого убийства, потом выпрыгивай и жди следующий раунд.",
-      "tagline": "Осталось три выстрела, все вылетают через стену, а ядро было просто пенкой сверху",
+      "title": "Ты и я! Теперь со взрывом",
+      "why": "Юми перестаёт лечить и играет в классики по собственной команде, ведь каждый прыжок это рывок, а каждый рывок теперь взрывается.",
+      "play": "Сиди на танке до 11 уровня, затем прыгай туда-сюда между двумя союзниками, которые глубже всех в команде врага, чтобы каждый след проходил через всех, кто стоит между ними. Никаких сапог, она никогда не ходит пешком.",
+      "tagline": "Она продала предметы лечения ради шести мечей без единой пары обуви, и теперь пол между вашими союзниками взрывается",
       "how": [
         [
-          "Вышибной заряд",
-          "Пушечное ядро, которое отбрасывает цель и всех рядом с ней. Обычно это её кнопка паники, а тут это весь план."
+          "Ты и я!",
+          "Прыжок к союзнику это рывок, а с 11 уровня у него нет перезарядки, только короткая пауза после приземления. Получается новый рывок примерно раз в секунду."
         ],
         [
           "Аугменты",
-          "Тройной выстрел, применённый на Вышибной заряд, отправляет его ещё в двух врагов, а Цепная реакция впечатывает в стену любого, кто в неё врезался, нанося до 2000 магического урона, ведь на ультимейте она даёт 250%. Время убивать повторяет 40% всего этого как чистый урон через 5 секунд, а ВОСХОЖДЕНИЕ даёт свежий Вышибной заряд после убийства, до двух раз."
+          "Борозда заставляет каждый прыжок оставлять след, который взрывается и наносит физический урон, растущий от дополнительной СА, раз в секунду по каждому врагу, что как раз соответствует скорости её прыжков. Стеклянная пушка, Убийца великанов и Длань Барона делают каждый взрыв сильнее."
         ],
         [
           "Предметы",
-          "Удар о стену наносит фиксированный урон, так что усилить его может только магическое проникновение: Посох Бездны, Сапоги чародея, Сумрачное пламя и Штормовой прилив убирают до 70 магического сопротивления. Пагубность приближает следующий раунд, а Смертельная шляпа Рабадона откармливает ядро."
+          "След наносит физический урон и растёт от дополнительной СА, поэтому она покупает шесть мечей. Злоба Серильды срезает их броню на треть, а смертоносность от Призрачного клинка Йомуу, Теневой глефы и Шакрама Аксиом уничтожает остальное."
         ]
       ],
       "augments": [
-        "Выбранная способность поражает 2 дополнительных врагов перед вами. Дополнительные цели: юниты получают меньше урона от того же заклинания.",
-        "Если цель, отброшенная выбранным умением, сталкивается с другим чемпионом, она подбрасывается и получает урон. При столкновении с рельефом подбрасывание длится дольше и цель получает дополнительный урон.",
-        "После применения ультимейта помечает всех врагов и накапливает 40% урона, который вы им наносите. Через 5 секунд накопленный урон взрывается (перезарядка 8 секунд).",
-        "Если вы убиваете вражеского чемпиона выбранной способностью, её можно применить повторно. Каждое последующее повторное применение наносит дополнительный урон."
+        "Ваши умения с рывком, скачком или телепортацией оставляют след, который взрывается через 0,75 секунды.",
+        "Уменьшает максимальное здоровье на 30%. Часть урона наносится как чистый урон.",
+        "Вы становитесь крошечным, получаете 20% скорости передвижения и наносите чемпионам от 10% до 30% дополнительного урона в зависимости от того, насколько они больше вас.",
+        "Вы получаете 25% адаптивной силы. Находящиеся рядом союзные миньоны значительно усиливаются."
       ]
     },
     "th": {
-      "title": "Triple Buster Shot Espresso",
-      "why": "Tristana เลิกตีธรรมดาแล้วอยู่เพื่อปุ่มเดียว: Buster Shot โดนสามคนพร้อมกัน และกำแพงที่พวกเขาไปกระแทกเจ็บกว่ากระสุนปืนใหญ่เยอะ",
-      "play": "Rocket Jump ไปข้างๆ พวกมัน เล็งให้แรงผลักไปจบที่กำแพง แล้วกด R ใส่คนที่อยู่ตรงกลาง กดซ้ำหลังฆ่าทุกครั้ง จากนั้นกระโดดออกแล้วรอรอบต่อไป",
-      "tagline": "เหลืออีกสามนัด ทุกคนออกทางกำแพง และกระสุนปืนใหญ่ก็เป็นแค่ฟองนมด้านบน",
+      "title": "You and Me! Now Explodes",
+      "why": "Yuumi เลิกฮีล แล้วไปเล่นตั้งเตกระโดดข้ามหัวเพื่อนร่วมทีมแทน เพราะทุกการกระโดดคือแดช และตอนนี้ทุกแดชระเบิดได้",
+      "play": "เกาะแนวหน้าไปจนถึงเลเวล 11 แล้วกระโดดไปมาระหว่างเพื่อนร่วมทีมสองคนที่ลึกที่สุดในทีมศัตรู ให้เส้นทางกวาดทุกคนที่ยืนคั่นกลาง ไม่ใส่รองเท้า เพราะเธอไม่เคยเดินอยู่แล้ว",
+      "tagline": "เธอขายไอเทมฮีลทิ้งแล้วซื้อดาบหกเล่มโดยไม่มีรองเท้า ตอนนี้พื้นระหว่างเพื่อนร่วมทีมของคุณระเบิดได้แล้ว",
       "how": [
         [
-          "Buster Shot",
-          "กระสุนปืนใหญ่ที่ผลักเป้าหมายและทุกคนข้างๆ ให้กระเด็นออกไป ปกติเป็นปุ่มเอาตัวรอดของเธอ แต่ตรงนี้คือแผนทั้งหมด"
+          "You and Me!",
+          "การกระโดดไปหาพันธมิตรคือแดช และตั้งแต่เลเวล 11 ไม่มีคูลดาวน์ มีแค่หน่วงสั้น ๆ หลังลงพื้น เท่ากับได้แดชใหม่ประมาณวินาทีละครั้ง"
         ],
         [
           "Augment",
-          "Tripleshot ที่ติดบน Buster Shot ยิงมันใส่ศัตรูอีกสองคน และ Chain Reaction กระแทกใครก็ตามที่ชนกำแพงด้วยความเสียหายเวทสูงสุด 2000 เพราะมันให้ 250% กับอัลติเมต It's Killing Time ทำซ้ำ 40% ของทั้งหมดเป็นความเสียหายจริงอีก 5 วินาทีต่อมา และ RISE ให้ Buster Shot ใหม่หลังฆ่า ได้สูงสุดสองครั้ง"
+          "Earthwake ทำให้ทุกการกระโดดทิ้งเส้นทางที่ระเบิดสร้างความเสียหายกายภาพตามพลังโจมตีโบนัส วินาทีละครั้งต่อศัตรูหนึ่งตัว ซึ่งเท่ากับความเร็วการกระโดดของเธอพอดี Glass Cannon, Giant Slayer และ Hand of Baron ทำให้ทุกการระเบิดใหญ่ขึ้น"
         ],
         [
           "ไอเทม",
-          "การกระแทกเป็นความเสียหายคงที่ ดังนั้นมีแค่การทะลุเวทที่ทำให้แรงขึ้น: Void Staff, Sorcerer's Shoes, Shadowflame และ Stormsurge ลบเกราะเวทได้สูงสุด 70 Malignance ทำให้รอบถัดไปมาเร็วขึ้น และ Rabadon's Deathcap ทำให้กระสุนปืนใหญ่อ้วนขึ้น"
+          "เส้นทางสร้างความเสียหายกายภาพและสเกลตามพลังโจมตีโบนัส เธอเลยซื้อดาบหกเล่ม Serylda's Grudge ลดเกราะศัตรูไปหนึ่งในสาม แล้ว Lethality จาก Youmuu's Ghostblade, Umbral Glaive และ Axiom Arc จัดการส่วนที่เหลือ"
         ]
       ],
       "augments": [
-        "สกิลที่เลือกจะโจมตีศัตรูเพิ่มอีก 2 คนที่อยู่ข้างหน้าคุณ จำนวนเป้าหมายเพิ่มเติมที่โดน: ยูนิตจะรับความเสียหายจากสเปลเดียวกันน้อยลง",
-        "หากเป้าหมายที่ถูก Knock Back จากสกิลที่เลือกชนแชมเปี้ยนอีกตัว จะถูก Knock Up และได้รับดาเมจ เมื่อชนกับภูมิประเทศ ระยะเวลา Knock Up จะนานขึ้นและได้รับดาเมจโบนัส",
-        "หลังจากใช้อัลติเมต ทำเครื่องหมายศัตรูทั้งหมดและเก็บ 40% ของความเสียหายที่คุณสร้างให้พวกมัน หลังจาก 5 วินาที ระเบิดความเสียหายที่เก็บไว้ (คูลดาวน์ 8 วินาที)",
-        "ถ้าคุณใช้สกิลที่เลือกฆ่าแชมเปี้ยนศัตรู คุณสามารถใช้ซ้ำได้ การใช้ซ้ำแต่ละครั้งถัดไปสร้างความเสียหายเพิ่ม"
+        "สกิล Dash, Blink หรือ Teleport ของคุณจะทิ้งรอยที่ระเบิดหลังผ่านไป 0.75 วินาที",
+        "ลดพลังชีวิตสูงสุด 30% สร้างความเสียหายเพิ่มเติมเป็นความเสียหายจริง",
+        "ตัวเล็กลง ได้รับความเร็วเคลื่อนที่ 20% และสร้างความเสียหายโบนัส 10% ถึง 30% ใส่แชมเปี้ยนตามขนาดที่ใหญ่กว่าคุณ",
+        "ได้รับ 25% Adaptive Force มินเนียนพันธมิตรที่อยู่ใกล้ๆ แข็งแกร่งขึ้นอย่างมาก"
       ]
     },
     "tr": {
-      "title": "Üçlü Gülle Atışı Espresso",
-      "why": "Tristana artık saldırmayı bırakıp tek bir tuş için yaşıyor: Gülle Atışı artık üç kişiye birden vuruyor ve çarptıkları duvar gülleden çok daha fazla acıtıyor.",
-      "play": "Roket Atlayışı ile yanlarına zıpla, geri itmenin bir duvarda bitmesi için nişan al ve ortadaki kişiye R'ye bas. Her öldürmeden sonra tekrar kullan, sonra dışarı zıpla ve sıradaki raundu bekle.",
-      "tagline": "Üç atış kaldı, herkes duvardan çıkıyor ve gülle sadece üstündeki köpüktü",
+      "title": "Sen ve Ben! Artık Patlıyor",
+      "why": "Yuumi iyileştirmeyi bırakıp kendi takımının üstünde seksek oynuyor, çünkü her sıçrayış bir dash ve her dash artık patlıyor.",
+      "play": "11. seviyeye kadar bir ön saf müttefikin üstünde otur, sonra düşman takımının en derinindeki iki müttefik arasında ileri geri zıpla ki her iz aralarında duran herkesin içinden geçsin. Bot yok, o asla yürümez.",
+      "tagline": "İyileştirme eşyalarını satıp altı kılıç aldı, ayakkabı almadı ve şimdi takım arkadaşlarının arasındaki zemin patlıyor",
       "how": [
         [
-          "Gülle Atışı",
-          "Hedefini ve yanındaki herkesi uzağa fırlatan bir gülle. Normalde panik tuşu, burada ise bütün plan."
+          "Sen ve Ben!",
+          "Bir müttefike sıçrayış bir dash'tir ve 11. seviyeden itibaren bekleme süresi yoktur, sadece iner inmez kısa bir bekleme vardır. Bu da yaklaşık saniyede bir yeni dash demek."
         ],
         [
           "Güçlendirmeler",
-          "Gülle Atışı'na gelen Üçlü Atış onu iki düşmana daha atar, Zincirleme Reaksiyon da duvara çarpan herkese 2000'e kadar büyü hasarı çakar, çünkü ultide %250 verir. Katliam Vakti bunun hepsinin %40'ını 5 saniye sonra gerçek hasar olarak tekrarlar, YÜKSEL ise öldürmeden sonra yepyeni bir Gülle Atışı verir, en fazla iki kez."
+          "Toprağın Uyanışı her sıçrayışın arkasında bir iz bırakmasını sağlar. Bu iz, ek SG ile ölçeklenen fiziksel hasarla patlar, düşman başına saniyede bir kez, yani tam da onun sıçrama hızında. Camdan Top, Dev Katili ve Baron'un Yaveri her patlamayı daha büyük yapar."
         ],
         [
           "Eşyalar",
-          "Çarpma sabit hasardır, yani onu sadece büyü delme büyütür: Hiçlik Değneği, Sihirbaz Pabuçları, Gölgealev ve Yıldırım Asası 70'e kadar büyü direncini siler. Habaset sıradaki raundu yaklaştırır, Rabadon'un Şapkası da gülleyi şişmanlatır."
+          "İz fiziksel ve ek SG ile ölçeklenir, o yüzden altı kılıç alır. Serylda'nın Garezi zırhlarını üçte bir oranında keser, sonra Youmuu'nun Hayaletkılıcı, Umbra Mızrağı ve Aksiyom Akımı'ndaki Öldürücülük kalanını siler."
         ]
       ],
       "augments": [
-        "Seçtiğin yetenek önündeki 2 düşmana daha vurur. Vurulan Ek Hedefler: Birimler aynı büyüden daha az hasar alır.",
-        "Seçilen yetenekle geri itilen bir hedef başka bir şampiyona çarparsa havaya savrulur ve hasar alır. Araziye çarptığında savrulma süresi uzar ve ek hasar alır.",
-        "Ultini kullandıktan sonra tüm düşmanları işaretle ve onlara verdiğin hasarın %40'ını depola. 5 saniye sonra depolanan hasarı patlat (8 saniye bekleme süresi).",
-        "Seçtiğin yetenekle bir düşman şampiyonu öldürürsen onu tekrar kullanabilirsin. Sonraki her tekrar kullanım ek hasar verir."
+        "Atılma, ışınlanma veya teleport yeteneklerin arkanda 0,75 saniye sonra patlayan bir iz bırakır.",
+        "Maksimum Canı %30 azaltır. Fazladan hasarı gerçek hasar olarak verirsin.",
+        "Minicik olursun, %20 Hareket Hızı kazanırsın ve şampiyonlara senden ne kadar büyük olduklarına göre %10 ile %30 arasında bonus hasar verirsin.",
+        "%25 Uyarlanabilir Güç kazanırsın. Yakındaki müttefik minyonlar büyük ölçüde güçlenir."
       ]
     },
     "vi": {
-      "title": "Espresso Ba Đại Bác Đẩy Lùi",
-      "why": "Tristana thôi đánh thường và sống vì đúng một nút: Đại Bác Đẩy Lùi giờ trúng ba người cùng lúc, và bức tường họ đập vào đau hơn quả đạn nhiều.",
-      "play": "Phóng Nhảy Tên Lửa sang bên họ, canh sao cho cú đẩy lùi kết thúc ở một bức tường, rồi bấm R vào người ở giữa. Dùng lại sau mỗi lần hạ gục, rồi nhảy ra ngoài chờ vòng tiếp theo.",
-      "tagline": "Còn ba phát, ai cũng đi ra bằng đường tường, còn quả đạn chỉ là lớp bọt bên trên",
+      "title": "Như Hình Với Bóng! Giờ Phát Nổ",
+      "why": "Yuumi bỏ hồi máu, chuyển sang nhảy lò cò trên đầu đồng đội, vì mỗi cú nhảy là một cú lướt và giờ mỗi cú lướt đều phát nổ.",
+      "play": "Bám vào một tướng hàng đầu đến cấp 11, rồi nhảy qua nhảy lại giữa hai đồng đội ở sâu nhất trong đội địch để vệt nổ quét qua mọi kẻ đứng giữa. Không giày, vì cô ấy có đi bộ bao giờ đâu.",
+      "tagline": "Cô ấy bán hết đồ hồi máu để mua sáu thanh kiếm và không có giày, giờ mặt đất giữa các đồng đội cứ nổ tung",
       "how": [
         [
-          "Đại Bác Đẩy Lùi",
-          "Một quả đạn đại bác hất văng mục tiêu và mọi người bên cạnh. Bình thường là nút báo động của cô ấy, ở đây nó là cả kế hoạch."
+          "Như Hình Với Bóng!",
+          "Cú nhảy tới đồng đội là một cú lướt, và từ cấp 11 không còn thời gian hồi chiêu, chỉ chờ một chút sau khi tiếp đất. Tức là cứ khoảng một giây lại có một cú lướt mới."
         ],
         [
           "Lõi nâng cấp",
-          "Tam Kích, áp lên Đại Bác Đẩy Lùi, bắn nó vào thêm hai kẻ địch, và Phản Ứng Dây Chuyền đập bất kỳ ai va tường với tối đa 2000 sát thương phép, vì nó gây 250% với chiêu cuối. Đến Giờ Đồ Sát lặp lại 40% tất cả số đó dưới dạng sát thương chuẩn 5 giây sau, còn RISE tặng một Đại Bác Đẩy Lùi mới sau khi hạ gục, tối đa hai lần."
+          "Chấn Động khiến mỗi cú nhảy để lại vệt nổ gây sát thương vật lý tăng theo Sức Mạnh Công Kích cộng thêm, mỗi giây một lần lên mỗi kẻ địch, đúng bằng tốc độ nhảy của cô ấy. Lấy Công Bù Thủ, Diệt Khổng Lồ và Baron Chi Viện làm mỗi vụ nổ to hơn."
         ],
         [
           "Trang bị",
-          "Cú đập là sát thương cố định, nên chỉ xuyên kháng phép mới làm nó to hơn: Trượng Hư Vô, Giày Pháp Sư, Ngọn Lửa Hắc Hóa và Quyền Trượng Bão Tố xóa tới 70 kháng phép. Hỏa Khuẩn đưa vòng tiếp theo đến sớm hơn, còn Mũ Phù Thủy Rabadon làm quả đạn to ra."
+          "Vệt nổ gây sát thương vật lý và tăng theo Sức Mạnh Công Kích cộng thêm, nên cô ấy mua sáu thanh kiếm. Thương Phục Hận Serylda cắt một phần ba giáp của địch, rồi Xuyên Giáp Vật Lý của Kiếm Ma Youmuu, Kiếm Âm U và Nguyên Tố Luân dọn nốt phần còn lại."
         ]
       ],
       "augments": [
-        "Kỹ năng bạn chọn nhắm thêm 2 kẻ địch phía trước bạn. Số Mục Tiêu Bổ Sung Trúng Chiêu: Các đơn vị nhận ít sát thương hơn từ cùng một phép.",
-        "Nếu mục tiêu bị đẩy lùi bởi kỹ năng đã chọn va vào tướng khác, chúng bị hất tung và chịu sát thương. Khi va vào địa hình, thời gian hất tung được kéo dài và chúng chịu thêm sát thương.",
-        "Sau khi dùng Chiêu Cuối, đánh dấu tất cả kẻ địch và tích trữ 40% sát thương bạn gây ra cho chúng. Sau 5 giây, kích nổ lượng sát thương đã tích trữ (thời gian hồi 8 giây).",
-        "Nếu bạn dùng kỹ năng đã chọn để hạ gục một tướng địch, bạn có thể dùng lại nó. Mỗi lần dùng lại tiếp theo gây thêm sát thương."
+        "Các kỹ năng lướt, dịch chuyển tức thời hoặc dịch chuyển của bạn để lại một vệt phát nổ sau 0,75 giây.",
+        "Giảm 30% Máu tối đa. Sát thương cộng thêm trở thành sát thương chuẩn.",
+        "Trở nên nhỏ bé, nhận 20% Tốc Độ Di Chuyển và gây thêm 10% đến 30% sát thương lên tướng tùy theo họ to hơn bạn bao nhiêu.",
+        "Nhận 25% Sức Mạnh Thích Ứng. Lính đồng minh gần đó được tăng cường mạnh mẽ."
       ]
     },
     "zh-CN": {
-      "title": "三重毁灭射击特浓咖啡",
-      "why": "麦林炮手不再平A，只为一个键而活：毁灭射击现在一次命中三个人，而他们撞上的那面墙比炮弹疼多了。",
-      "play": "火箭跳跃到他们身边，瞄准让击退正好把人撞向墙，然后对中间那个按R。每次击杀后再次释放，然后跳出来等下一轮。",
-      "tagline": "还剩三发，大家都从墙里出去了，而炮弹只是上面的奶泡",
+      "title": "悠米出动！开始爆炸",
+      "why": "悠米不奶了，改成在自家队友身上跳房子：每一跳都是位移，现在每一次位移都会爆炸。",
+      "play": "11级前先趴在前排身上，之后在最深入敌阵的两名队友之间来回跳，夹在中间的敌人全都会被轨迹炸到。不出鞋，反正她从不走路。",
+      "tagline": "她把治疗装备卖了，换成六把剑，一双鞋都没有，现在队友之间的地面会爆炸",
       "how": [
         [
-          "毁灭射击",
-          "一发炮弹，把目标和身边所有人都击飞。平时是她的保命键，这里却是整个计划。"
+          "悠米出动！",
+          "跳向队友算作位移，11级起没有冷却时间，只有落地后的短暂等待，也就是大约每秒一次全新的位移。"
         ],
         [
           "海克斯强化",
-          "附在毁灭射击上的三重射击会把它再打向两名敌人，连锁反应则让撞墙的人吃下最高2000点魔法伤害，因为它对终极技能造成250%。杀戮时间到了会在5秒后把这一切的40%作为真实伤害再来一遍，登峰造极境则在击杀后给你一发新的毁灭射击，最多两次。"
+          "大地苏醒让每次跳跃都留下一条会爆炸的轨迹，造成随额外攻击力成长的物理伤害，每个敌人每秒一次，刚好和她的跳跃速度一致。玻璃大炮、巨人杀手和男爵之手让每次爆炸更大。"
         ],
         [
           "装备",
-          "撞墙伤害是固定值，所以只有法术穿透能让它更高：虚空之杖、法师之靴、影焰和风暴狂涌最多可无视70点魔法抗性。残疫让下一轮来得更快，灭世者的死亡之帽则让炮弹更肥。"
+          "轨迹造成的是物理伤害，吃额外攻击力加成，所以她出六把剑。赛瑞尔达的怨恨削掉敌人三分之一护甲，再用幽梦之灵、黯影阔剑和公理圆弧的穿甲把剩下的清空。"
         ]
       ],
       "augments": [
-        "你选择的技能会额外攻击你前方的2名敌人。额外命中目标：单位受到同一法术的伤害降低。",
-        "如果被所选技能击退的目标撞到另一名英雄，他们会被击飞并受到伤害。撞到地形时，击飞持续时间会延长，并受到额外伤害。",
-        "施放终极技能后，标记所有敌人，并储存你对他们造成伤害的40%。5秒后，引爆储存的伤害（8秒冷却时间）。",
-        "如果你用所选技能击杀了敌方英雄，可以再次施放它。之后每次再次施放都会造成额外伤害。"
+        "你的冲刺、闪烁或传送类技能会留下一条轨迹，在0.75秒后引爆。",
+        "最大生命值降低30%。额外伤害转为真实伤害。",
+        "变小，获得20%移动速度，并根据对方比你大多少，对英雄造成10%到30%的额外伤害。",
+        "获得25%适应之力。附近的友军小兵得到大幅强化。"
       ]
     },
     "zh-TW": {
-      "title": "三重毀滅射擊特濃咖啡",
-      "why": "崔絲塔娜不再普攻，只為一個按鍵而活：毀滅射擊現在一次命中三個人，而他們撞上的那面牆比砲彈痛多了。",
-      "play": "火箭跳躍到他們身邊，瞄準讓擊退剛好把人撞向牆，然後對中間那個按R。每次擊殺後再次施放，然後跳出來等下一輪。",
-      "tagline": "還剩三發，大家都從牆裡出去了，而砲彈只是上面的奶泡",
+      "title": "飛撲抱抱！會爆炸了",
+      "why": "悠咪不補血了，改在自己隊友身上玩跳房子：每一跳都是位移，現在每一次位移都會爆炸。",
+      "play": "11級前先黏在前排身上，之後在最深入敵陣的兩名隊友之間來回跳，夾在中間的敵人全都會被軌跡炸到。不出鞋，反正她從不走路。",
+      "tagline": "她把治療裝備賣了，換成六把劍，一雙鞋都沒有，現在隊友之間的地面會爆炸",
       "how": [
         [
-          "毀滅射擊",
-          "一發砲彈，把目標和身邊所有人都擊飛。平常是她的保命鍵，這裡卻是整個計畫。"
+          "飛撲抱抱！",
+          "跳向隊友算作位移，11級起沒有冷卻時間，只有落地後的短暫等待，也就是大約每秒一次全新的位移。"
         ],
         [
           "強化",
-          "附在毀滅射擊上的三連射會把它再打向兩名敵人，連鎖反應則讓撞牆的人吃下最高2000點魔法傷害，因為它對終極技能造成250%。殺戮時間會在5秒後把這一切的40%當作真實傷害再來一遍，崛起則在擊殺後給你一發新的毀滅射擊，最多兩次。"
+          "大地覺醒讓每次跳躍都留下一條會爆炸的軌跡，造成隨額外物理攻擊成長的物理傷害，每個敵人每秒一次，剛好和她的跳躍速度一致。玻璃大砲、巨人殺手和巴龍之爪讓每次爆炸更大。"
         ],
         [
           "裝備",
-          "撞牆傷害是固定值，所以只有法術穿透能讓它更高：虛空之杖、法師之靴、黯影之炎和雷霆風暴最多可無視70點魔法防禦。惡意讓下一輪來得更快，死亡之帽則讓砲彈更肥。"
+          "軌跡造成的是物理傷害，吃額外物理攻擊加成，所以她出六把劍。席利妲咒怨削掉敵人三分之一護甲，再用妖夢鬼刀、闇影戰戟和公理弧刃的穿甲把剩下的清空。"
         ]
       ],
       "augments": [
-        "你選擇的技能會額外攻擊你前方的2名敵人。額外命中目標：單位受到同一法術的傷害降低。",
-        "如果被所選技能擊退的目標撞上另一名英雄，他們會被擊飛並受到傷害。撞上地形時，擊飛持續時間會延長，並受到額外傷害。",
-        "施放終極技能後，標記所有敵人，並儲存你對他們造成傷害的40%。5秒後，引爆儲存的傷害（8秒冷卻時間）。",
-        "如果你用所選技能擊殺了敵方英雄，可以再次施放它。之後每次再次施放都會造成額外傷害。"
+        "你的衝刺、閃現或傳送類技能會留下一道軌跡，在0.75秒後引爆。",
+        "最大生命值降低30%。額外傷害轉為真實傷害。",
+        "變小，獲得20%移動速度，並依對方比你大多少，對英雄造成10%到30%的額外傷害。",
+        "獲得25%適應之力。附近的友軍小兵得到大幅強化。"
       ]
     }
   }

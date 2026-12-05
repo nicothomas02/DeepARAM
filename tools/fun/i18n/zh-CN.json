@@ -652,5 +652,15 @@
  "The slam is flat damage, so only magic penetration makes it bigger: Void Staff, Sorcerer's Shoes, Shadowflame and Stormsurge erase up to 70 magic resist. Malignance brings the next round sooner and Rabadon's Deathcap fattens the cannonball.": "撞墙伤害是固定值，所以只有法术穿透能让它更高：虚空之杖、法师之靴、影焰和风暴狂涌最多可无视70点魔法抗性。残疫让下一轮来得更快，灭世者的死亡之帽则让炮弹更肥。",
  "Your chosen ability targets 2 additional enemies in front of you. Additional Targets Hit: Units take less damage from the same spell.": "你选择的技能会额外攻击你前方的2名敌人。额外命中目标：单位受到同一法术的伤害降低。",
  "After casting your Ultimate, mark all enemies and store 40% of damage you deal to them. After 5 seconds, detonate the stored damage (8 second Cooldown).": "施放终极技能后，标记所有敌人，并储存你对他们造成伤害的40%。5秒后，引爆储存的伤害（8秒冷却时间）。",
- "If you use the chosen ability to kill an enemy champion, you may Recast it. Each subsequentRecastdeals additional damage.": "如果你用所选技能击杀了敌方英雄，可以再次施放它。之后每次再次施放都会造成额外伤害。"
+ "If you use the chosen ability to kill an enemy champion, you may Recast it. Each subsequentRecastdeals additional damage.": "如果你用所选技能击杀了敌方英雄，可以再次施放它。之后每次再次施放都会造成额外伤害。",
+ "You and Me! Now Explodes": "悠米出动！开始爆炸",
+ "Yuumi stops healing and plays hopscotch across her own team, because every hop is a dash and every dash now explodes.": "悠米不奶了，改成在自家队友身上跳房子：每一跳都是位移，现在每一次位移都会爆炸。",
+ "Sit on a frontliner until level 11, then hop back and forth between the two allies deepest in the enemy team so every trail runs through whoever stands between them. No boots, she never walks.": "11级前先趴在前排身上，之后在最深入敌阵的两名队友之间来回跳，夹在中间的敌人全都会被轨迹炸到。不出鞋，反正她从不走路。",
+ "She sold the healing items for six swords and no shoes, and now the floor between your teammates blows up": "她把治疗装备卖了，换成六把剑，一双鞋都没有，现在队友之间的地面会爆炸",
+ "You and Me!": "悠米出动！",
+ "The hop to an ally is a dash, and from level 11 it has no cooldown, just a short wait after landing. That's a fresh dash about once a second.": "跳向队友算作位移，11级起没有冷却时间，只有落地后的短暂等待，也就是大约每秒一次全新的位移。",
+ "Earthwake makes every hop leave a trail that blows up for physical damage that scales with bonus Attack Damage, once a second per enemy, which is exactly her hop speed. Glass Cannon, Giant Slayer and Hand of Baron make every explosion bigger.": "大地苏醒让每次跳跃都留下一条会爆炸的轨迹，造成随额外攻击力成长的物理伤害，每个敌人每秒一次，刚好和她的跳跃速度一致。玻璃大炮、巨人杀手和男爵之手让每次爆炸更大。",
+ "The trail is physical and scales with bonus AD, so she buys six swords. Serylda's Grudge cuts their armor by a third, then the Lethality on Youmuu's Ghostblade, Umbral Glaive and Axiom Arc wipes out the rest.": "轨迹造成的是物理伤害，吃额外攻击力加成，所以她出六把剑。赛瑞尔达的怨恨削掉敌人三分之一护甲，再用幽梦之灵、黯影阔剑和公理圆弧的穿甲把剩下的清空。",
+ "Reduce max Health by 30%. Deal extra damage as true damage.": "最大生命值降低30%。额外伤害转为真实伤害。",
+ "Become tiny, gain 20% Movement Speed, and deal between 10% and 30% bonus damage to champions based on how much larger they are than you.": "变小，获得20%移动速度，并根据对方比你大多少，对英雄造成10%到30%的额外伤害。"
 }
