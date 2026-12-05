@@ -181,6 +181,23 @@ fn partial_read(app: &AppHandle, now: f64, lines: &[augscan::Line]) {
     input_log(app, serde_json::json!({"now": now, "lines": seen, "png": png}));
 }
 
+/// Owner recording: the game's own list of your augments, in pick order, from the client's end-of-game stats, as a
+/// last `{"final": [ids]}` line. A close's `pick` is the tracker's guess when the screen shut (it was wrong in 5 of 20
+/// games in the 2026-12-05 weekly maintenance: Katarina, Karma, Zeri, Xayah, Janna, where a reroll or an unread last
+/// card fooled it), so readers take `final` when a game has one.
+pub(crate) fn record_final(app: &AppHandle, picks: &[i64]) {
+    let Ok(base) = app.path().app_data_dir() else { return };
+    if picks.is_empty() || !crate::owner_dir(&base) {
+        return;
+    }
+    let dir = base.join("offers");
+    let _ = std::fs::create_dir_all(&dir);
+    let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join("offers.jsonl")) {
+        let _ = crate::append_line(&mut f, &serde_json::json!({"t": ms, "final": picks}).to_string());
+    }
+}
+
 fn record(app: &AppHandle, e: &augtrack::Event) {
     let Ok(base) = app.path().app_data_dir() else { return };
     if !crate::owner_dir(&base) {
