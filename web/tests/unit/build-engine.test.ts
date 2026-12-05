@@ -811,10 +811,11 @@ describe("build engine", () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
     const briar0 = champs.find((x) => x.id === "Briar")!;
-    // her crit build, The Collector first (the card this replay started from; since 2026-11-28 her default can be
-    // another of her builds)
-    const crit = briar0.builds!.find((b) => b.style === "crit")!;
-    const briar = { ...briar0, ...crit, id: "Briar" } as OverlayChamp;
+    // her build that buys Hubris (crit until the 2026-12-05 stats update, lethality since; since 2026-11-28 her
+    // default can be another of her builds)
+    const withHubris = briar0.builds!.find((b) => b.items?.some((i) => itemId(i.icon) === 6697))!;
+    expect(withHubris).toBeDefined();
+    const briar = { ...briar0, ...withHubris, id: "Briar" } as OverlayChamp;
     const at = (items: number[]) => plan({ champ: briar, kinds: k, picks: p0, fit: null, game: { champ: "Briar", items, gold: 3000 }, taken: [] });
     expect(itemId(at([]).next[0].icon)).toBe(6697);
     const bought = at([6697]);
