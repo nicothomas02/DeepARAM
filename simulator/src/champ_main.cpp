@@ -255,9 +255,9 @@ bool writeTeamTrace(const Library& lib, const TeamResult& tr, const std::array<s
     auto gx = [&](int side, double x) { return side ? d - x : x; };
     auto gy = [&](int side, double y) { return side ? -y : y; };
     std::ostringstream o;
-    o << "{\"mode\": \"team5\", \"fight\": {\"trial\": " << tr.traceTrial << ", \"seed\": " << sc.seed << ", \"duration\": " << num(tr.traceLength)
+    o << "{\"v\": 1, \"mode\": \"team5\", \"pos_hz\": 10, \"fight\": {\"trial\": " << tr.traceTrial << ", \"seed\": " << sc.seed << ", \"duration\": " << num(tr.traceLength)
       << ", \"winner\": \"" << (tr.traceWinner == 0 ? "ally" : tr.traceWinner == 1 ? "enemy" : "none") << "\", \"start_distance\": " << num(d)
-      << ", \"deaths\": [";
+      << ", \"hp_left\": {\"ally\": " << num(tr.traceHpLeft[0]) << ", \"enemy\": " << num(tr.traceHpLeft[1]) << "}, \"deaths\": [";
     for (size_t i = 0; i < tr.traceTimeline.size(); ++i)
         o << (i ? ", " : "") << "{\"t\": " << num(tr.traceTimeline[i].t) << ", \"u\": " << tr.traceTimeline[i].side * 5 + static_cast<int>(tr.traceTimeline[i].index) << "}";
     o << "]},\n \"sources\": [";
@@ -275,7 +275,22 @@ bool writeTeamTrace(const Library& lib, const TeamResult& tr, const std::array<s
               << ", \"role\": " << jsonStr(c.role) << ", \"ranged\": " << (c.ranged ? "true" : "false") << ", \"range\": " << num(c.attackRange)
               << ", \"max_hp\": " << num(f.maxHp) << ", \"died\": " << (f.result.died ? "true" : "false")
               << ", \"time_alive\": " << num(f.result.died ? f.result.timeAlive : tr.traceLength) << ", \"total_damage\": " << num(f.result.totalDamage)
-              << ", \"damage_taken\": " << num(f.result.damageTaken) << ", \"kills\": " << f.result.kills << ", \"build\": {\"items\": [";
+              << ", \"damage_taken\": " << num(f.result.damageTaken) << ", \"kills\": " << f.result.kills;
+            // Per-unit totals (the result table reads these instead of the events).
+            double deathT = -1;
+            for (const auto& ev : tr.traceTimeline)
+                if (ev.side == s && ev.index == i) deathT = ev.t;
+            const Result& rr = f.result;
+            o << ", \"totals\": {\"dmg\": " << num(rr.totalDamage) << ", \"taken\": " << num(rr.damageTaken) << ", \"mitigated\": " << num(rr.mitigated)
+              << ", \"healed\": " << num(rr.healed) << ", \"shielded\": " << num(rr.shielded) << ", \"healed_allies\": " << num(rr.healAllies)
+              << ", \"shielded_allies\": " << num(rr.shieldAllies) << ", \"cc\": " << num(rr.ccDealt) << ", \"deaths\": " << (deathT >= 0 ? 1 : 0)
+              << ", \"death_t\": ";
+            if (deathT >= 0) o << num(deathT); else o << "null";
+            o << ", \"kills\": " << rr.kills << ", \"assists\": " << rr.assists << ", \"hp_left\": " << num(rr.hpLeft) << "}";
+            // Summoner spells aren't simulated: always empty, kept so the viewer's shape is stable.
+            o << ", \"spells\": [], \"augments\": [";
+            for (size_t k = 0; k < m.build.augments.size(); ++k) o << (k ? ", " : "") << lib.augments.at(m.build.augments[k]).id;
+            o << "], \"build\": {\"items\": [";
             firstUnit = false;
             for (size_t k = 0; k < m.build.items.size(); ++k)
                 o << (k ? ", " : "") << "{\"key\": " << jsonStr(m.build.items[k]) << ", \"id\": " << lib.items.at(m.build.items[k]).id

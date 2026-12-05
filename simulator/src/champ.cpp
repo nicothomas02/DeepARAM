@@ -1524,6 +1524,7 @@ private:
     // How long something of length d started at from really takes: to the next tick (d itself without ticks).
     double ticked(double from, double d) const { return tickHz_ > 0 ? onTick(from + d) - from : d; }
     static constexpr double kPosEvery = 0.2;  // replay position snapshots, seconds
+    static constexpr double kPosEveryTeam5 = 0.1;  // the same in the true 5v5 (10 Hz; README.md "True 5v5")
     static constexpr double kSummonMs = 600;  // how fast a following summon moves in the replay
     // A ready ultimate kept waiting this long behind basic abilities that keep coming back (very high ability
     // haste: Vladimir and Xerath with Eureka never cast it) goes next: players don't hold it through a fight.
@@ -3235,7 +3236,7 @@ private:
 
     void recordPositions(double t, bool force) {
         if (!trace_ || (!force && t + 1e-9 < nextPosAt_)) return;
-        nextPosAt_ = t + kPosEvery;
+        nextPosAt_ = t + (tf_ ? kPosEveryTeam5 : kPosEvery);
         TraceEvent ev;
         ev.t = t; ev.kind = "pos";
         ev.pos = {-1, me_.x, me_.y};
@@ -4480,6 +4481,7 @@ private:
     // last 10 s): your takedown effects go off, as for a kill of your own, without the kill-only ones.
     void assist(Enemy& fallen, double at) {
         if (dead_) return;
+        ++res_.assists;
         const double keep = t_;
         t_ = std::max(t_, at);
         fallen.alive = false;
@@ -6457,6 +6459,7 @@ public:
                 }
                 results_[s].push_back(u->finish());
                 results_[s].back().duration = end_;
+                results_[s].back().hpLeft = u->dead_ ? 0.0 : std::max(0.0, u->myHp_);
             }
     }
 
@@ -6519,6 +6522,7 @@ public:
     }
 
     Fight& unit(int s, size_t i) { return *units_[s][i]; }
+    double maxHp(int s, size_t i) const { return units_[s][i]->maxHp_; }
 
     // Fight `who` went down at `at`: its killer (the champion whose hit it was, else the one that hurt it last) gets
     // the kill, and the killer's teammates who hurt it, or helped someone who did, in the last 10 s get assists.
@@ -6653,7 +6657,9 @@ void Fight::teamGive(int slot, double amount, bool shield, double duration) {
     }
     Fight& r = tf_->unit(side_, static_cast<size_t>(slot));
     tf_->lastHelp_[side_][static_cast<size_t>(slot_)][static_cast<size_t>(slot)] = t_;
-    r.takeCare(amount * (shield ? ch_.mayhemShielding : ch_.mayhemHealing * rules_.allyHealMult), shield, duration, t_);
+    const double given = amount * (shield ? ch_.mayhemShielding : ch_.mayhemHealing * rules_.allyHealMult);
+    (shield ? res_.shieldAllies : res_.healAllies) += given;
+    r.takeCare(given, shield, duration, t_);
 }
 
 void Fight::teamBuffTo(int slot, const char* key, double dur, double ad, double ap, double as, double ah, double onhit, double amp,
@@ -7511,6 +7517,11 @@ TeamResult runTeam5(const Library& lib, const std::vector<TeamPick>& allies, con
         out.traceWinner = f.winner_;
         out.traceLength = f.end_;
         out.traceTimeline = f.deaths_;
+        for (int s = 0; s < 2; ++s) {
+            double left = 0, most = 0;
+            for (size_t i = 0; i < f.units_[s].size(); ++i) left += f.results_[s][i].hpLeft, most += f.maxHp(s, i);
+            out.traceHpLeft[static_cast<size_t>(s)] = most > 0 ? left / most : 0.0;
+        }
         for (int s = 0; s < 2; ++s)
             for (size_t i = 0; i < f.results_[s].size(); ++i) (*trace)[s][i].result = f.results_[s][i];
         out.traceTrial = traceTrial == static_cast<uint64_t>(-1) ? static_cast<uint64_t>(pick) : traceTrial;

@@ -554,6 +554,10 @@ struct Result {
     double firstHit = -1; // when you first deal damage
     double inShort = 0, inLong = 0;  // damage dealt in the kShortFight and kLongFight seconds from then
     int kills = 0;
+    // The true 5v5 only (README.md "True 5v5"): assists, heals and shields you gave teammates (after Mayhem's and the
+    // Howling Abyss's modifiers), and the Health you had left when the fight ended.
+    int assists = 0;
+    double healAllies = 0, shieldAllies = 0, hpLeft = 0;
     bool died = false;
     std::array<double, SrcCount> bySource{};
     std::array<double, 3> byType{};  // physical, magic, true (DamageType order)
@@ -688,6 +692,7 @@ struct TeamResult {
     int traceWinner = -1;
     double traceLength = 0;
     std::vector<TeamEvent> traceTimeline;
+    std::array<double, 2> traceHpLeft{};  // each side's Health left at the end, as a share of its maximum
 };
 // The enemy team when none is given: the five most likely enemies that aren't on your team,
 // each with its most popular build.
