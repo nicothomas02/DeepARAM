@@ -31,6 +31,8 @@ import augmentOpensData from "../../data/augment-opens.json";
 import gritStacksData from "../../data/grit-stacks.json";
 import critOvercapData from "../../data/crit-overcap.json";
 import kitListsData from "../../data/kit-lists.json";
+import masterworkValueData from "../../data/masterwork-value.json";
+import statSkillsData from "../../data/stat-skills.json";
 import { FIRST_BUYS, LATE_BUYS, lateBuyOrder } from "./first-buys";
 import { COMBO_CAP, COMBO_ODDS } from "./combo";
 import breakpointData from "../../data/breakpoints.json";
@@ -114,7 +116,10 @@ export const RULES: Record<string, Rule> = {
   tierOdds: { source: "data", on: true, why: "Combo potential uses the chance each later screen comes at the partner's tier (archive since 16.21, all players, 225 games: e.g. after a Prismatic screen the next is Prismatic only 18% of the time, Gold 43%) and the chance the partner is among the 6 cards a screen can show from the champion's augments left at that tier, instead of a flat 4% per pick. Split-half backtest: predicts the next screen's tier better than tier-blind odds (log loss 1.05-1.07 vs 1.10). Nico approved 2026-11-24." },
   nearTies: { source: "data", on: true, why: "Cards on offer within the 95% noise band of the best (1.96 x their combined standard error) are shown as 'either is fine'. Engine scorecard on 9,399 archive picks since 16.21 (other players, game state at pick time controlled): a gap outside the band predicts wins (+0.043 log-odds per point, z 5.0); inside it, which side you're on doesn't (above -2.7 vs below -1.3 pts, se 1.7). Nico approved trying it 2026-11-24." },
   augmentConflicts: { source: "game data", on: true, why: "An augment that can't work with one you took goes last, with the reason (wiki augment text): Back to Basics seals your ultimate, so augments that need your ultimate cast are dead with it (Terror and Pentakill's DOOM added 2026-11-28, Nico: yes); ADAPt and EscAPADe convert opposite ways; you have two summoner spell slots, so Mark augments, Flash augments and augments that replace a spell can't all fit. Nico asked 2026-11-24; the longer list of possible anti-synergies is in research/augment-conflicts for his review." },
-  slotFirst: { source: "game data", on: true, why: "Weapon of Destiny (when you take it), King Me (when you first enter the enemy gate) and Ornn's Masterwork (his own item at level 13; an ally's when he forges for them at levels 14-17) each upgrade the first eligible Legendary in slots 1-6 (wiki). The cue says which item to move to slot 1: for Weapon of Destiny the champion's best Weapon item (AramHex); for King Me and Ornn, estimated, the earliest item of your build path you own (+1,000 gold of stats goes on your most important item). Weapon of Destiny is only offered on the first two regular screens (archive: 136 of 136 picks outside random draws; never seen on K/DA's or Superfans' extra picks, estimated), so its cue only shows while it is on offer. Nico chose 2026-11-24." },
+  slotFirst: { source: "game data", on: true, why: "Weapon of Destiny (when you take it), King Me (when you first enter the enemy gate) and Ornn's Masterwork (his own item at level 13; an ally's when he forges for them at levels 14-17) each upgrade the first eligible Legendary in slots 1-6 (wiki). The cue says which item to move to slot 1: for Weapon of Destiny the champion's best Weapon item (AramHex); for King Me and Ornn, estimated, the owned item the simulator gains most from +1,000 gold of its own stats (masterworkValue), else the earliest item of your build path you own. Weapon of Destiny is only offered on the first two regular screens (archive: 136 of 136 picks outside random draws; never seen on K/DA's or Superfans' extra picks, estimated), so its cue only shows while it is on offer. Nico chose 2026-11-24." },
+  statSkills: { source: "assumption", on: true, why: "Aphelios's level-ups buy stats, not ability ranks (4 AD, 9% attack speed or 4.5 lethality a point; ranks 6/6/6/3). The simulator's best order is Lethality > AS > AD: at level 13 it deals 7% more than AD first, at 18 4%, and it stays first with Blunt Force, Draw Your Sword, Dual Wield, Deft and It's Critical, and with his weapon abilities' AD ratios doubled. Real games can't check it (no archived player levels AD last), so it is projected. The tip names the stat. Nico approved 2026-12-05: he chose 'Lethality > AS > AD' on the decision card. Data: web/src/data/stat-skills.json." },
+  slotAlways: { source: "assumption", on: true, why: "With 2+ Legendaries and no upgrade on its way, the cue still names the owned item to keep in slot 1, so it is already there when Weapon of Destiny (while it can still be offered: no Weapon taken and under two augments), King Me or an ally Ornn's Masterwork comes. Hidden when that item is already first. Follows the items you actually own. Nico approved 2026-12-05 (his own ask): 'always choose a first slot item (not build order but inventory position) in case of wod 2nd round and/or king me'; 'if only 1 item is built it shouldn't recommend anything'. Estimated." },
+  masterworkValue: { source: "assumption", on: false, why: "OFF until Nico decides (asked 2026-12-05 on a card; he asked which item to have Ornn Masterwork, not yet how to pick it): while off, King Me and Ornn use the earliest owned item of your build path, as before. Ornn's Masterwork and King Me add 1,000 gold of an item's own upgradeable stats, split evenly (Ornn's bin 16.23: AD 35 gold, AP 20, health 2.66, armor 20, MR 18, ability haste 31.25, 1% attack speed 30; King Me's text says the same). For each champion's most common build the simulator adds that upgrade to each Legendary at level 13 (four items) and level 18 (six items), two seeds, scored by the role's fitted weights (damage, healing, crowd control and time alive). The slot-1 cue picks the owned item with the biggest gain only when it beats the path's earliest owned item past the simulator noise bar (simNoise); otherwise the path's item. No real-game data on upgrades exists, so this is projected (estimated). research/slot-first/masterwork_value.py." },
   hasteMath: { source: "game data", on: true, why: "Cooldowns shorten by haste / (100 + haste): a note, not advice." },
   ownedOffPath: { source: "game data", on: true, why: "A finished item you bought that isn't in the path takes the first open later slot (else the place of an unbought item it can't be owned with, else the last unbought one), so the path shows what you own and never more than six items (2026-11-27 replay: 12% of moments listed too many)." },
   stickToType: { source: "data", on: true, why: "Once two or more finished items you own are of one damage type and none of the other, the path's unbought items of the other type give way to the champion's own items of that type (its players' buys, at least TYPE_MIN of them; never a pooled build). Nico 2026-11-30 (flag review 24-31): \"should stick to one path\", with exceptions for ADAPt and escAPADe (they convert one type into the other) and for random items (Pandora's Box, Transmutes). Replay 2026-11-30, every 4th minute of 1,268 archived games: 319 moments in 189 games mixed types this way (AP Miss Fortune told to finish Infinity Edge, AP Graves The Collector, AP Kog'Maw Blade of the Ruined King)." },
@@ -1406,10 +1411,36 @@ export function destinyFor(champ: OverlayChamp | undefined, game: GameState, tak
   return { ...champ, destiny: best.item };
 }
 
+/** masterworkValue: simulated gain from +1,000 gold of an item's own stats (Ornn's Masterwork, King Me), per champion
+ *  (champKey) and base item id: [gain, se] in role-weighted points (research/slot-first/masterwork_value.py). */
+export const MASTERWORK_VALUE = (masterworkValueData as unknown as { champions: Record<string, Record<string, [number, number | null]>> }).champions;
+
+/** The owned legendary that gains most from a Masterwork-style upgrade: the path's pick unless another owned item's simulated
+ *  gain beats it past simGainBar of the pair's combined noise. Without a simulator row for the path's pick, the path's pick. */
+export function masterworkPick(champ: string, eligible: number[], byPath: number | null): number | null {
+  const row = RULES.masterworkValue.on ? MASTERWORK_VALUE[champKey(champ)] : undefined;
+  if (!row) return byPath;
+  const at = byPath === null ? undefined : row[String(byPath)];
+  if (byPath !== null && !at) return byPath;
+  let best: number | null = null;
+  let top = -Infinity;
+  for (const i of eligible) {
+    const v = row[String(i)];
+    if (v && v[0] > top) { top = v[0]; best = i; }
+  }
+  if (best === null || !at) return best ?? byPath;
+  if (best === byPath) return byPath;
+  const b = row[String(best)];
+  const sb = b[1] ?? 0;
+  const sa = at[1] ?? 0;
+  return b[0] - at[0] > simGainBar(Math.sqrt(sb * sb + sa * sa)) ? best : byPath;
+}
+
 /**
  * slotFirst: Weapon of Destiny, King Me and Ornn's Masterwork upgrade the first eligible Legendary in slots 1-6. When the
  * item you'd want upgraded isn't the first one, say which to move to slot 1. `owned` is in slot order; `path` is the
- * build path, most important first; `destiny` the champion's best Weapon of Destiny item.
+ * build path, most important first; `destiny` the champion's best Weapon of Destiny item. slotAlways: with no upgrade on
+ * its way, still name the item to keep in slot 1, so it is there when one comes.
  */
 export function slotCue(
   game: GameState,
@@ -1425,17 +1456,22 @@ export function slotCue(
   if (eligible.length < 2) return null;
   const first = eligible[0];
   const byPath = path.map((it) => ownedId(itemId(it.icon))).find((i) => eligible.includes(i)) ?? null;
+  const upgrade = masterworkPick(game.champ, eligible, byPath);
   const cue = (target: number | null, why: string, estimated: boolean) =>
     target !== null && target !== first ? { item: target, why, estimated } : null;
   if ((game.offer ?? []).includes(WEAPON_OF_DESTINY) && destiny !== null && eligible.includes(destiny))
     return cue(destiny, `Before taking ${augName(WEAPON_OF_DESTINY)}: it goes on your first Legendary (slots 1-6)`, false);
   const me = game.champ.toLowerCase() === ORNN;
-  const ornnAlly = (game.allies ?? []).some((a) => a.champ.toLowerCase() === ORNN && a.level >= 13 && a.level <= 17);
-  if ((me && (game.level ?? 0) >= 11 && (game.level ?? 0) < 13) || (!me && ornnAlly))
-    return cue(byPath, me ? "Masterwork at level 13 upgrades your first Legendary (slots 1-6)" : "Ornn's Masterwork upgrades your first Legendary (slots 1-6)", true);
+  const ornn = (game.allies ?? []).find((a) => a.champ.toLowerCase() === ORNN);
+  if ((me && (game.level ?? 0) >= 11 && (game.level ?? 0) < 13) || (!me && ornn && ornn.level >= 13 && ornn.level <= 17))
+    return cue(upgrade, me ? "Masterwork at level 13 upgrades your first Legendary (slots 1-6)" : "Ornn's Masterwork upgrades your first Legendary (slots 1-6)", true);
   if (taken.includes(KING_ME))
-    return cue(byPath, `${augName(KING_ME)} upgrades your first Legendary when you enter the enemy gate`, true);
-  return null;
+    return cue(upgrade, `${augName(KING_ME)} upgrades your first Legendary when you enter the enemy gate`, true);
+  if (!RULES.slotAlways.on) return null;
+  if (!taken.includes(WEAPON_OF_DESTINY) && taken.length < 2 && destiny !== null && eligible.includes(destiny))
+    return cue(destiny, `In case ${augName(WEAPON_OF_DESTINY)} is offered: it upgrades your first Legendary (slots 1-6)`, true);
+  if (!me && ornn && ornn.level < 13) return cue(upgrade, "Ornn's Masterwork (his levels 14-17) upgrades your first Legendary (slots 1-6)", true);
+  return cue(upgrade, `In case of ${augName(KING_ME)} or an ally Ornn: they upgrade your first Legendary (slots 1-6)`, true);
 }
 /** augment -> item -> [build, early, holders, builders, z build, z early]: build = extra share of holders who finish
  *  the item, early = extra share with it as 1st/2nd legendary, both EB-shrunk (tools/augment_item_shift.py, DeepARAM-PC). */
@@ -1932,7 +1968,9 @@ export function situationLabel(when?: string): string {
   const short: Record<string, string> = { "Vs magic damage": "Vs AP", "Vs auto attacks": "Vs autos", "Vs heavy crowd control": "Vs CC", "Vs healing": "Vs heals", "Vs physical damage": "Vs AD", "Vs crit carries": "Vs crit", "Vs high health": "Vs tanks" };
   return short[when] ?? when;
 }
-export type Tip = { rank: number; kind: string; text: string; item?: number };
+export type Tip = { rank: number; kind: string; text: string; item?: number; label?: string };
+/** statSkills: kits whose Q/W/E level-ups buy stats (Aphelios), by champKey: the simulator's order and what each key buys. */
+export const STAT_SKILLS = (statSkillsData as { champions: Record<string, { order: string[]; labels: Record<string, string>; projected?: boolean }> }).champions;
 export type Plan = {
   /** pentakillBuild: the ability whose Pentakill Empower to take when the build switched style, else null. */
   empower: string | null;
@@ -3241,8 +3279,11 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   if (styleOrder?.length && styleOrder.join() !== (champ?.skills ?? []).join()) applied("styleSkills");
   const sp = splitFor(styleOrder?.length ? styleOrder : champ?.skills, !augSkill && !route && !styleOrder?.length ? champ0?.skillSplit : undefined, taken);
   if (sp.tipped) applied("splitAugments");
-  const point = skillUp(sp.order, game.skills ?? [], game.level ?? 0, taken, game.champ, route?.eRank ?? 5, sp.split, champ0?.ranks);
-  if (point) tips.push({ rank: 1, kind: "skill", text: point });
+  // statSkills: a kit whose level-ups buy stats (Aphelios) buys them in the simulator's order, and the tip names the stat.
+  const stat = RULES.statSkills.on ? STAT_SKILLS[champKey(game.champ)] : undefined;
+  const point = skillUp(stat ? stat.order : sp.order, game.skills ?? [], game.level ?? 0, taken, game.champ, route?.eRank ?? 5, stat ? undefined : sp.split, champ0?.ranks);
+  if (stat && point) applied("statSkills");
+  if (point) tips.push(stat?.labels[point] ? { rank: 1, kind: "skill", text: point, label: stat.labels[point] } : { rank: 1, kind: "skill", text: point });
   const shop = game.dead ? "You're dead: a good time to shop." : (game.t ?? 999) < 60 ? "In base: a good time to shop." : "";
   if (shop) tips.push({ rank: 0, kind: "shop", text: shop });
   if (RULES.shopTips.on && shop && k && next.length) {

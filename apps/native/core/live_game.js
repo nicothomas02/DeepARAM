@@ -141,12 +141,13 @@ function skillCue(plan, g, taken) {
   const pts = g.skills ?? [];
   if (pts.reduce((a, b) => a + b, 0) >= (g.level ?? 0)) return null;
   const rules = plan.rules ?? [];
-  const changed = rules.some((r) => r === "styleSkills" || r === "augmentSkills" || r === "archmageRoute");
+  const changed = rules.some((r) => r === "styleSkills" || r === "augmentSkills" || r === "archmageRoute" || r === "statSkills");
   const split = plan.skillSplit;
   const si = split ? ({ Q: 0, W: 1, E: 2 }[split.first] ?? -1) : -1;
   const owed = si >= 0 && (pts[si] ?? 0) < split.points;
   const noR = (taken ?? []).some((id) => id === 1004 || id === 4);
-  return changed || owed || noR ? String(tip.text) : null;
+  // statSkills (Aphelios): the stat the key buys ("Lethality"), not the key
+  return changed || owed || noR ? String(tip.label ?? tip.text) : null;
 }
 
 // One line on why the overlay's build switched (Nico 2026-11-30, the pivot explainer): the engine's own switch and
