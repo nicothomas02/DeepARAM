@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import championIds from "@/data/champion-ids.json";
 import augmentNames from "@/data/augment-names.json";
 import cardSlotSwaps from "@/data/card-slot-swaps.json";
+import styleTabSimData from "@/data/style-tab-sim.json";
 import bootsVeto from "@/data/boots-veto.json";
 import { liveWithChange } from "./champions";
 import { FIT } from "./deepscore";
@@ -434,6 +435,52 @@ export function coreSwaps(items: number[], champId: number, idOf: (base: number)
     if (clashWith(idOf(want), out.filter((_, j) => j !== k)) === undefined) out[k] = idOf(want);
   });
   return out;
+}
+
+type TabSimRow = { verdict: "ship" | "projected"; gain: number; lo: number; swaps: [number, number][]; extra?: number[] };
+const TAB_SIM = (styleTabSimData as unknown as { champions: Record<string, Record<string, TabSimRow>> }).champions;
+export type StyleTabSim = {
+  /** The tab's path as players build it: core, then the 4th-6th picks. */
+  popular: number[];
+  /** The DeepBuild: the simulator's path where real games agree ("ship"), else the same as popular. */
+  recommended: number[];
+  /** The simulator path's damage gain over popular, % (same augments and fights). */
+  gain: number;
+  verdict: "ship" | "projected";
+  /** A simulator path real games are too thin to test: only behind the Popular toggle, labeled projected. */
+  projected?: number[];
+};
+
+/**
+ * A build tab's DeepBuild (Nico 2026-12-05: "each build tab default to DeepScore recommended (win rate and simulator
+ * tested) but also have option to show most popular ... ap Zeri would show nashor for default recommended but toggling
+ * popular would show malignance"). data/style-tab-sim.json (research/page-review/tab_optimize.py, tab_report.py) holds
+ * per champion and style the simulator's item swaps; they apply to the tab's live path all together, or not at all when
+ * an item has left the path or a swap would break an item limit. Null when the tab has no tested improvement (DeepBuild =
+ * Popular).
+ */
+export function styleTabSim(alias: string, build: Pick<BuildOption, "style" | "core" | "main">): StyleTabSim | null {
+  if (build.main) return null;
+  const row = TAB_SIM[String(IDS[alias])]?.[build.style];
+  if (!row) return null;
+  const core = build.core.items;
+  const popular = [...core, ...(build.core.full ?? []).map((r) => r.items[0]).filter((i) => !core.includes(i))];
+  const base = (i: number) => i % 10000;
+  const path = [...popular];
+  let changed = 0;
+  for (const [from, to] of row.swaps) {
+    const k = path.findIndex((i) => base(i) === from);
+    if (k < 0 || path.some((i) => base(i) === base(to))) continue;
+    if (clashWith(to, path.filter((_, j) => j !== k)) !== undefined) continue;
+    path[k] = to;
+    changed++;
+  }
+  // all or nothing: the simulator tested the whole swapped path, not part of it
+  if (!changed || changed < row.swaps.length) return null;
+  const sim = path;
+  return row.verdict === "ship"
+    ? { popular, recommended: sim, gain: row.gain, verdict: "ship" }
+    : { popular, recommended: popular, gain: row.gain, verdict: "projected", projected: sim };
 }
 
 /** Share of the champion's players an item needs to fill a later slot of the Recommended card path (Nico 2026-12-04:

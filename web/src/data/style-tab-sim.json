@@ -1,0 +1,77 @@
+{
+ "about": "Style tab DeepBuilds (Nico 2026-12-05, AP Zeri: Nashor's over Malignance). research/page-review/tab_optimize.py searches each non-main build tab's best items within its style in the simulator (same augments, 30 enemy teams x skirmish + 5v5); tab_report.py judges them: ship = gain's 95% lower bound 5%+, the added items have 1,000+ games and 0.5%+ of the champion's games and win at least as often as the dropped same-style items, no dropped item the simulator undervalues (stacking, mana, ally buffs) and no on-hit item it over-credits; projected = as ship but real games too thin or an over-credited item. Tank and enchanter tabs not judged. swaps: [popular base id, simulator item id] applied in the tab's order.",
+ "champions": {
+  "145": {
+   "onhit": {
+    "verdict": "ship",
+    "gain": 18.7,
+    "lo": 17.3,
+    "swaps": [
+     [
+      6672,
+      3072
+     ],
+     [
+      3161,
+      3115
+     ]
+    ],
+    "real_z": 32.2
+   }
+  },
+  "55": {
+   "lethality": {
+    "verdict": "projected",
+    "gain": 12.6,
+    "lo": 11.3,
+    "swaps": [
+     [
+      6699,
+      3153
+     ],
+     [
+      3156,
+      3814
+     ]
+    ],
+    "real_z": 0.9
+   }
+  },
+  "246": {
+   "crit": {
+    "verdict": "projected",
+    "gain": 32.3,
+    "lo": 31.3,
+    "swaps": [
+     [
+      3142,
+      3032
+     ],
+     [
+      3146,
+      6698
+     ]
+    ],
+    "real_z": null
+   }
+  },
+  "221": {
+   "ap": {
+    "verdict": "ship",
+    "gain": 29.7,
+    "lo": 29.0,
+    "swaps": [
+     [
+      3118,
+      3115
+     ],
+     [
+      3146,
+      3135
+     ]
+    ],
+    "real_z": 4.1
+   }
+  }
+ }
+}
