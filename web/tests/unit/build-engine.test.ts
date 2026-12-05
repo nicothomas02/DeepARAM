@@ -813,9 +813,9 @@ describe("build engine", () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
     const briar0 = champs.find((x) => x.id === "Briar")!;
-    // her crit build, The Collector first (the card this replay started from; since 2026-11-28 her default can be
-    // another of her builds)
-    const crit = briar0.builds!.find((b) => b.style === "crit")!;
+    // her build that leads with Hubris (the card this replay started from was crit; since the 2026-12-05 stats update
+    // her crit build leads with The Collector and Hubris leads her lethality build)
+    const crit = briar0.builds!.find((b) => b.items?.[0] && itemId(b.items[0].icon) === 6697)!;
     const briar = { ...briar0, ...crit, id: "Briar" } as OverlayChamp;
     const at = (items: number[]) => plan({ champ: briar, kinds: k, picks: p0, fit: null, game: { champ: "Briar", items, gold: 3000 }, taken: [] });
     expect(itemId(at([]).next[0].icon)).toBe(6697);
