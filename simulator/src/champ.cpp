@@ -4707,8 +4707,8 @@ private:
     }
     void onHitAgain(Enemy* e, double eff, const Trig* from = nullptr) {
         if (!e || !e->alive || eff <= 0) return;
-        // ASSUMPTION (Nico 2026-12-04, model ethereal_spellblade): an ability's on-hit through Ethereal Weapon is "the
-        // next on-hit trigger after casting an ability" (wiki Spellblade), so it sets off an armed Spellblade.
+        // Verified by Nico from his games (2026-12-05; model ethereal_spellblade): an ability's on-hit through Ethereal
+        // Weapon is "the next on-hit trigger after casting an ability" (wiki Spellblade), so it sets off an armed Spellblade.
         if (from && rules_.etherealSpellblade > 0 && spellbladeArmed_ && static_cast<int>(get(*from->fx, "trig_on")) == OnAbility &&
             t_ - spellbladeArmedAt_ <= rules_.spellbladeWindow)
             procSpellblade(e);
