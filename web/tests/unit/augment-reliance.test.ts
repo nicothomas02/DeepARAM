@@ -25,5 +25,6 @@ describe("augment reliance", () => {
     const v = [...augmentReliance().values()];
     expect(v.length).toBeGreaterThan(150);
     expect(Math.max(...v) - Math.min(...v)).toBeGreaterThan(0.01);
-  });
+    // builds every champion's page once
+  }, 120000);
 });

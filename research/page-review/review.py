@@ -8,7 +8,7 @@ Checks (each generic, no champion-specific rules):
   off-style      an item in a styled path that counts toward none of the path's styles but toward another damage
                  style or only enchanter (Moonstone on AP Seraphine)
   grows-late     an item that grows while held (engine STACKING) placed 4th or later (Hubris last on Caitlyn)
-  thin-item      a card item in under 2% of the champion's games, or under 1,000 games (Akali Cryptbloom at 1%)
+  thin-item      a card item below the own-item bar: under 0.5% of the champion's games or 1,000 games
   skill-thin     the shown skill order beats the most played one on a lead within noise
 Severity: 3 = visibly wrong on the page, 2 = likely wrong, 1 = worth a look.
 
@@ -21,7 +21,7 @@ from pathlib import Path
 
 STACKING = {6697, 3084, 3070, 3004, 3003, 3119}  # web/src/lib/engine/build-engine.ts STACKING
 DAMAGE = {"crit", "onhit", "lethality", "ap", "fighter"}
-MIN_PICK, MIN_GAMES = 0.02, 1000  # RECOMMENDED_MIN_PICK, card-score MIN_GAMES
+MIN_PICK, MIN_GAMES = 0.005, 1000  # site-wide own-item bar (OWN_ITEM_SHARE, OWN_ITEM_MIN); 1%+ card swaps are gated by real z>=1.96 + sim (card thread, PR 1061)
 LABEL = {"crit": "Crit", "onhit": "On-hit", "ap": "AP", "lethality": "Lethality", "fighter": "Fighter", "tank": "Tank", "enchanter": "Enchanter"}
 
 
@@ -99,7 +99,7 @@ def review(champs, items):
                 pr, g = r["pickRate"], r["games"] or 0
                 if pr < MIN_PICK or g < MIN_GAMES:
                     seen_thin.add((i, where))
-                    add(c, "thin-item", 3 if pr < 0.01 or g < 300 else 2, where, f"{name(i)} (slot {k + 1}) is in {pr:.1%} of games ({g:,} games), win {r['winRate']:.1%} ± {se(r['winRate'], g):.1%}", item=i, slot=k + 1, pick=pr, games=g)
+                    add(c, "thin-item", 3 if pr < 0.002 or g < 300 else 2, where, f"{name(i)} (slot {k + 1}) is in {pr:.1%} of games ({g:,} games), win {r['winRate']:.1%} ± {se(r['winRate'], g):.1%}", item=i, slot=k + 1, pick=pr, games=g)
         # tier list row vs the card's first tab
         if c["tierStyle"] and c["builds"]:
             first = c["recommended"]["style"] if c.get("recommended") else None
