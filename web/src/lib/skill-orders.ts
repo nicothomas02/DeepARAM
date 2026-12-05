@@ -32,7 +32,22 @@ function score(raw: Raw[]): SkillOrderRow[] {
     lift: r.wins / r.games - mean,
     games: r.games,
   }));
-  return followed(scoreRows(rows) as SkillOrderRow[]);
+  return overMostPlayed(followed(scoreRows(rows) as SkillOrderRow[]));
+}
+
+/**
+ * A less played order goes above the most played one only when it also wins more (page review 2026-12-05: Garen's
+ * Q max, 13 games at 46%, led his E max, 49 games at 47%). DeepScore pulls a small row toward the list's average, so
+ * when one lucky 3-game row lifts that average, a small row that loses MORE often can still outscore the big one.
+ */
+export function overMostPlayed<T extends { games: number; winRate: number }>(rows: T[]): T[] {
+  if (rows.length < 2) return rows;
+  const most = rows.reduce((a, b) => (b.games > a.games ? b : a));
+  const at = rows.indexOf(most);
+  const worse = rows.slice(0, at).filter((r) => r.winRate <= most.winRate);
+  if (!worse.length) return rows;
+  const keep = rows.slice(0, at).filter((r) => r.winRate > most.winRate);
+  return [...keep, most, ...worse, ...rows.slice(at + 1)];
 }
 
 /** The champion's skill orders, best DeepScore first, and each build style's where it has enough players. */

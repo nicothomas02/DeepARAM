@@ -33,7 +33,9 @@ import HowRankings from "@/components/HowRankings";
 import ItemIndex from "@/components/ItemIndex";
 import { itemWords } from "@/lib/item-keywords";
 import { PICK_TAG_SHARE } from "@/lib/augment-policy";
-import { augmentStages, championAugmentReliance, itemEstimate, powerCurveLists } from "@/lib/estimates";
+import { augmentStages, itemEstimate, powerCurveLists } from "@/lib/estimates";
+import { augmentReliance } from "@/lib/augment-reliance";
+import { SIMULATOR_IN_STATS } from "@/lib/sim-policy";
 import { itemPages } from "@/lib/item-pages";
 import { text } from "@/lib/content";
 import Pending from "@/components/Pending";
@@ -125,8 +127,10 @@ export default function TierListPage() {
               tagInfo={championTagData().info}
               games={fillGames()}
               matches={matchesByPatch()}
-              scaling={Object.fromEntries([...powerCurveLists().scaling].flatMap(([id, v]) => (ALIAS[id] ? [[ALIAS[id], v]] : [])))}
-              reliance={Object.fromEntries([...championAugmentReliance()].flatMap(([id, v]) => (ALIAS[id] ? [[ALIAS[id], v]] : [])))}
+              // Early/late strength is simulated only and didn't predict who wins long games in real lobbies
+              // (research/page-review/indicators.py, 2026-12-05), so it follows the champion page's simulator switch.
+              scaling={SIMULATOR_IN_STATS ? Object.fromEntries([...powerCurveLists().scaling].flatMap(([id, v]) => (ALIAS[id] ? [[ALIAS[id], v]] : []))) : {}}
+              reliance={Object.fromEntries(augmentReliance())}
               brackets={bracketData()}
               patchDay={patchDay}
               splits={tierSplits(latest.patch)}
