@@ -1672,6 +1672,9 @@ html[data-device="mobile"] .data-table th {
   .data-table.fit > .table-scroll .rank-col {
     display: table-cell;
     padding-right: 0;
+    /* Smaller numbers: with every champion shown, three-digit ranks (242) took the name column's room. */
+    font-size: 0.72rem;
+    letter-spacing: -0.02em;
   }
 
   .data-table.fit > .table-scroll th,
