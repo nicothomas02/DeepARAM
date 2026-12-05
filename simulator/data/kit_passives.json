@@ -280,9 +280,9 @@
  "Azir": {
   "effects": {
    "attack_ad_mult": 0,
-   "attack_onhit_mult": 0.5
+   "attack_onhit_mult": 0.67
   },
-  "why": "Azir's attacks are soldier stabs (W, onhit_every 1): no physical attack damage of their own, on-hit effects at 50% (AzirW OnHitMultiplier)"
+  "why": "Azir's attacks are soldier stabs (W, onhit_every 1): no physical attack damage of their own, on-hit effects at 67% (AzirW OnHitMultiplier 0.67 in the 16.23 game data; it was 50%, as the League wiki still says)"
  },
  "Nocturne": {
   "stats": {
