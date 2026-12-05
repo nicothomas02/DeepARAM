@@ -152,6 +152,54 @@ Val by_key(const Val& obj, const Val& champ) {
   const std::string key = champ.truthy() ? key_in_or(obj, sv(champ)) : std::string();
   return obj.get(key);
 }
+/** fullBuildShop: mean minutes left at a level, halfway between reaching it and reaching the next (half of what's left
+ *  at 18), from web/src/data/elixir-values.json (as minutesLeft in build-engine.ts). */
+double minutes_left(double level) {
+  static const Val ml = data("elixir-values").get("minutesLeft");
+  auto at = [&](double l) { return ml.get(js::num_str(std::min(18.0, std::max(6.0, l)))).num_or(0); };
+  const double lv = std::min(18.0, std::max(6.0, std::floor(level)));
+  return std::max(1.0, lv >= 18 ? at(18) / 2 : (at(lv) + at(lv + 1)) / 2);
+}
+/** fullBuildShop: [Iron, Sorcery, Wrath, Stat Anvil] value per fight at a level (linear between the simulated levels),
+ *  or empty (as elixirValues). */
+std::vector<double> elixir_values(const Val& champ, double level) {
+  static const Val cs = data("elixir-values").get("champions");
+  const Val c = by_key(cs, champ);
+  if (!c.truthy()) return {};
+  std::vector<double> ls;
+  for (const auto& kv : c.entries()) ls.push_back(std::stod(kv.first));
+  std::sort(ls.begin(), ls.end());
+  if (ls.empty()) return {};
+  const double lv = std::min(ls.back(), std::max(ls.front(), level));
+  double hi = ls.back(), lo = ls.front();
+  for (double l : ls) if (l >= lv) { hi = l; break; }
+  for (auto it = ls.rbegin(); it != ls.rend(); ++it) if (*it <= lv) { lo = *it; break; }
+  std::vector<double> a, b;
+  for (const Val& x : c.get(js::num_str(lo)).items()) a.push_back(x.num());
+  for (const Val& x : c.get(js::num_str(hi)).items()) b.push_back(x.num());
+  const double f = hi == lo ? 0 : (lv - lo) / (hi - lo);
+  std::vector<double> out;
+  for (std::size_t i = 0; i < a.size(); i++) out.push_back(a[i] + (b[i] - a[i]) * f);
+  return out;
+}
+/** fullBuildShop: the best set of at most two (as consumablePick). */
+std::vector<double> consumable_pick(const std::vector<double>& vals, double left, double gold, const Ids& running) {
+  struct C { double id, cost, v; };
+  std::vector<C> cands{{STAT_BONUS, 750, vals[3] * left}};
+  const double ELIXIRS[3] = {2138, 2139, 2140};
+  for (int i = 0; i < 3; i++)
+    if (std::find(running.begin(), running.end(), ELIXIRS[i]) == running.end()) cands.push_back({ELIXIRS[i], 500, vals[i] * std::min(3.0, left)});
+  std::vector<C> good;
+  for (const C& c : cands) if (c.v > 0) good.push_back(c);
+  std::vector<double> best;
+  double bestV = 0;
+  for (std::size_t i = 0; i < good.size(); i++) {
+    if (good[i].cost <= gold && good[i].v > bestV) { best = {good[i].id}; bestV = good[i].v; }
+    for (std::size_t j = i + 1; j < good.size(); j++)
+      if (good[i].cost + good[j].cost <= gold && good[i].v + good[j].v > bestV) { best = {good[i].id, good[j].id}; bestV = good[i].v + good[j].v; }
+  }
+  return best;
+}
 /** A new Named: { name, icon } */
 Val named(const Val& name, const std::string& icon) { return Val::obj({{"name", name}, {"icon", Val(icon)}}); }
 /** s.replace(/\.$/, "") */
@@ -2754,8 +2802,43 @@ void PlanRun::tips_part() {
                                {"text", Val(sv(t.get("item").get("name")) + " next: " + sv(t.get("because")) + ".")}}));
   }
   shop_tips();
-  // Full build (fullBuildShop): spend idle gold on a permanent Stat Bonus, else your damage type's elixir.
-  if (rule("fullBuildShop") && k.truthy() && !shop.empty() && next.empty()) {
+  // Stat Bonus and elixirs on death (fullBuildShop): the simulator's values per champion, weighed over the time left
+  const std::vector<double> vals = rule("fullBuildShop") && k.truthy() && !shop.empty() ? elixir_values(game.get("champ"), game.get("level").num_or(0)) : std::vector<double>{};
+  if (!vals.empty() && game.get("level").num_or(0) < 9) {
+    // both need level 9 (item data)
+  } else if (!vals.empty()) {
+    const double level = game.get("level").num_or(0);
+    Val buyTip;
+    for (const Val& t : tips)
+      if (t.get("kind").is_str() && t.get("kind").str() == "buy") { buyTip = t; break; }
+    const double n0 = next.empty() ? 0 : iid(next[0]);
+    const Val r0 = n0 ? recipe(n0) : Val();
+    double have0 = 0;
+    if (r0.truthy())
+      for (const Val& c : each(r0.get(2))) if (owned.has(c.num())) have0 += recipe(c.num()).get(1).num_or(0);
+    const bool whole = buyTip.truthy() && buyTip.get("item").num_or(-1) == n0;
+    auto part_cost = [&](const Val& id) { return id.nullish() ? 0.0 : recipe(id.num()).get(1).num_or(0); };
+    // gold the item tips spend now, and what is still to pay for the next item after them
+    const double spent = !buyTip.truthy() ? 0 : whole ? r0.get(1).num_or(0) - have0 : part_cost(buyTip.get("item")) + part_cost(buyTip.get("item2"));
+    const double still = !n0 ? 0 : whole ? (next.size() > 1 && next[1].truthy() ? part_cost(Val(iid(next[1]))) : 0) : r0.get(1).num_or(0) - have0 - spent;
+    const double left = minutes_left(level);
+    const double gpm = data("elixir-values").get("gpm").get(js::num_str(std::min(18.0, std::max(6.0, level)))).num_or(800);
+    const bool done = still <= 0;
+    if (done || still / gpm > left) {
+      Ids running;
+      for (const Val& e : each(game.get("elixirs"))) running.push_back(e.num());
+      const std::vector<double> pick = consumable_pick(vals, left, game.get("gold").num_or(0) - spent, running);
+      const std::string why = done ? (n0 ? "That finishes your build" : "Build done") : "Your next item can't come before the game likely ends";
+      for (double id : pick)
+        tips.push_back(id == STAT_BONUS ? Val::obj({{"rank", Val(2)}, {"kind", Val("anvil")}, {"item", Val(STAT_BONUS)}, {"text", Val(why + ": buy a Stat Bonus (permanent stat).")}})
+                                        : Val::obj({{"rank", Val(2)},
+                                                    {"kind", Val("elixir")},
+                                                    {"item", Val(id)},
+                                                    {"text", Val(why + ": buy " + sv(js::coalesce(recipe(id).get(0), Val("an elixir"))) + " (3 minutes).")}}));
+      if (!pick.empty()) applied("fullBuildShop");
+    }
+  } else if (rule("fullBuildShop") && k.truthy() && !shop.empty() && next.empty()) {
+    // no simulator values for this champion: the old rule (Stat Bonus, else the elixir of its damage type)
     double nfull = 0;
     for (double i : owned.list()) if (cost(i) >= 2000 && !bootIds.has(i)) nfull++;
     const bool fullSlots = nfull >= 5;

@@ -107,6 +107,22 @@ impl State {
             && recent.iter().all(|s| under(s));
         Some((win, held))
     }
+
+    /// Elixirs running now, as item ids (Iron 2138, Sorcery 2139, Wrath 2140), for the shop advice: one already
+    /// running isn't offered again.
+    pub fn elixirs_on(&self) -> Vec<i64> {
+        let now = clock(self);
+        self.elixirs
+            .iter()
+            .filter(|(_, until)| *until > now)
+            .filter_map(|(k, _)| match *k {
+                "iron" => Some(2138),
+                "sorcery" => Some(2139),
+                "wrath" => Some(2140),
+                _ => None,
+            })
+            .collect()
+    }
 }
 
 pub type Shared = Mutex<State>;

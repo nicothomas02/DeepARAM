@@ -697,6 +697,8 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
         "enemies": enemies,
         "allies": allies,
         "gold": data.get("activePlayer").and_then(|p| p.get("currentGold")?.as_f64()).unwrap_or(0.0),
+        // Elixirs running now (item ids, from the gold and stat jumps: ingame.rs), so the shop advice skips them.
+        "elixirs": app.state::<ingame::Shared>().lock().unwrap().elixirs_on(),
         // For the stat-cap guard: crit chance, attack speed and ability haste as the game reports them.
         "stats": stats,
         // Points in Q, W, E and R, for the skill-up note.
