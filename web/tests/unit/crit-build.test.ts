@@ -93,8 +93,14 @@ describe("per-champion engine inputs", () => {
         const run = (taken: number[]) => plan({ champ, kinds: d.kinds, picks: d.picks, fit: null, game: { champ: alias, items: [] }, taken, why: d.why, profiles: d.profiles });
         const r = run([]);
         // A magic kit's crit tab waits for a crit augment (jgCrit: Sylas's Infinity Edge tab): the picker's diff is
-        // against the card, and with Jeweled Gauntlet the engine plans the card's crit build
-        if (r.rules.includes("jgCrit")) expect(ids(run([1048]).path), `${alias} tab ${tab} with Jeweled Gauntlet`).toEqual(cardPath(core));
+        // against the card, and with Jeweled Gauntlet the engine plans the card's crit build, but for the swaps it makes
+        // for Jeweled Gauntlet itself, each in the place of the item it replaces (Katarina's crit tab: 74% of Jeweled
+        // Gauntlet holders build Infinity Edge, 48% without it, so it takes Maw of Malmortius's place; 2026-12-05)
+        if (r.rules.includes("jgCrit")) {
+          const jg = run([1048]);
+          const undo = new Map(jg.swaps.filter((s) => s.kind === "augment" && s.replaces).map((s) => [itemId(s.item.icon), itemId(s.replaces!.icon)]));
+          expect(ids(jg.path).map((i) => undo.get(i) ?? i), `${alias} tab ${tab} with Jeweled Gauntlet`).toEqual(cardPath(core));
+        }
         else expect(ids(r.path), `${alias} tab ${tab}`).toEqual(cardPath(core));
         tabs++;
       }

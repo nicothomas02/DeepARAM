@@ -912,6 +912,20 @@ Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::stri
     for (const auto& i : s0.get(3).items()) mainItems.add(owned_id(i.num()));
     for (const auto& i : s0.get(4).items()) mainItems.add(owned_id(i.num()));
   }
+  // an item one of your augments calls for itself (quest, upgrade, rush) is no second signal (TS pickBuild `pulled`)
+  auto pulled = [&](double i) {
+    for (double a : taken) {
+      const Ids* q = quest_items(a);
+      if (q && includes(*q, i)) return true;
+      const auto qr = quest_reward(a);
+      if (qr && *qr == i) return true;
+      const Ids* u = UPGRADES().find(a);
+      if (u && includes(*u, i)) return true;
+      const Val v = AUGMENT_SHIFT().get(key(a)).get(key(i));
+      if (v.truthy() && rush_pass(a, i, v) && v.get(0).num_coerce() >= RUSH_LIFT) return true;
+    }
+    return false;
+  };
   auto intent = [&](const std::string& st, const Val& trig) {
     if (!rule("nicheIntent")) return true;
     for (double a : taken)
@@ -922,7 +936,7 @@ Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::stri
     Val found;
     for (const auto& row : styles.items()) if (js::to_string(row.get(0)) == st) { found = row; break; }
     for (const auto& i : found.get(3).items())
-      if (!mainItems.has(owned_id(i.num())) && owned.has(owned_id(i.num()))) return true;
+      if (!mainItems.has(owned_id(i.num())) && owned.has(owned_id(i.num())) && !pulled(owned_id(i.num()))) return true;
     return false;
   };
   for (double id : taken) {

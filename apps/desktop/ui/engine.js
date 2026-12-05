@@ -26681,7 +26681,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.74";
+  var ENGINE_VERSION = "1.4.75";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -27695,7 +27695,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const styles = ck ? picks.builds[ck] : [];
     const votes = {}, because = {};
     const mainItems = new Set(styles[0] ? [...styles[0][3], ...styles[0][4]].map(ownedId) : []);
-    const intent = (st2, trig) => !RULES.nicheIntent.on || taken.some((a) => trig.includes(a) && (TO_AP.has(a) || TO_AD.has(a) || typeSwitchAlone(a))) || taken.filter((a) => trig.includes(a)).length >= 2 || (styles.find(([y]) => y === st2)?.[3] ?? []).some((i) => !mainItems.has(ownedId(i)) && owned.has(ownedId(i)));
+    const pulled = (i) => taken.some((a) => !!QUEST_ITEMS[a]?.includes(i) || QUEST_REWARDS[a] === i || !!UPGRADES[a]?.includes(i) || (() => {
+      const v = AUGMENT_SHIFT[String(a)]?.[String(i)];
+      return !!v && rushPass(a, i, v) && v[0] >= RUSH_LIFT;
+    })());
+    const intent = (st2, trig) => !RULES.nicheIntent.on || taken.some((a) => trig.includes(a) && (TO_AP.has(a) || TO_AD.has(a) || typeSwitchAlone(a))) || taken.filter((a) => trig.includes(a)).length >= 2 || (styles.find(([y]) => y === st2)?.[3] ?? []).some((i) => !mainItems.has(ownedId(i)) && owned.has(ownedId(i)) && !pulled(ownedId(i)));
     for (const id of taken) {
       if (RULES.nicheBuilds.on) {
         for (const [st2, , , , , triggers2] of styles)

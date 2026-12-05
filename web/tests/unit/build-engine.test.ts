@@ -722,8 +722,14 @@ describe("build engine", () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
     const go = (id: string, items: number[], taken: number[]) => plan({ champ: champs.find((x) => x.id === id)!, kinds: k, picks: p0, fit: null, game: { champ: id, items }, taken });
-    // replay: Ethereal Weapon's on-hit vote (Akshan has no on-hit build) used to block escAPADe's AP niche build
-    const ak = go("Akshan", [3153, 3006, 2510], [1029, 1206, 1027]);
+    // replay: Ethereal Weapon's on-hit vote (Akshan has no on-hit build) used to block escAPADe's AP niche build. The
+    // niche entry is the replay's (niche_builds.json 2026-11-24): the 2026-12-05 refresh drops it, Shadowflame's edge on
+    // him falling to z 1.44 with more games, so the test carries it rather than lean on the live data.
+    // (a champion with one style has no builds entry, so the fixture brings his crit main build of that day too)
+    const akMain = (p0.builds?.Akshan ?? []).filter(([s]) => s !== "ap");
+    const akNiche: Picks["builds"] = { ...p0.builds, Akshan: [...(akMain.length ? akMain : [["crit", 1, [3006], [6676, 3031, 3036], [3032, 3094, 3033, 3085, 2512]] as [string, number, number[], number[], number[]]]),
+      ["ap", 0.0017, [3006], [2510, 4645, 6676], [3031, 3036, 3032, 3094, 3033], [1206, 1211, 1048, 1133, 2009, 1113]]] };
+    const ak = plan({ champ: champs.find((x) => x.id === "Akshan")!, kinds: k, picks: { ...p0, builds: akNiche }, fit: null, game: { champ: "Akshan", items: [3153, 3006, 2510] }, taken: [1029, 1206, 1027] });
     expect(ak.switched?.style).toBe("AP");
     expect(ak.rules).toContain("nicheBuilds");
     // replay: Senna with Windspeaker's Blessing holding Ionian Boots, Ardent Censer and Staff of Flowing Water. Since the
