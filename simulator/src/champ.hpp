@@ -398,6 +398,13 @@ struct Rules {
     // maximum, stasisReact seconds later on average (0.5-1.5x); a hit that kills before then kills. Simple mode
     // keeps the perfect Stasis on the exact killing hit.
     double stasisHp = 0.3, stasisReact = 0.35;
+    // Realistic only. Enemy skillshots miss a fast target more often (Nico 2026-12-05: faster champions are harder to
+    // track and hit): each lands enemyHitChance x (1 - enemyHitMsSlope x (your move speed - enemyHitMsRef) / enemyHitMsRef),
+    // kept within 5-100%. 0 = every target as easy to hit, whatever its speed.
+    double enemyHitMsRef = 400, enemyHitMsSlope = 0;
+    // Realistic only. An enemy seen under fleeHp of its maximum Health breaks off and walks away from you, reactionTime
+    // after it drops that low (Nico 2026-12-05: a kill inside RISE's 3 s isn't a given; low enemies run). 0 = never.
+    double fleeHp = 0;
     // Enemies cast their own abilities: their damage partly arrives as those abilities' hits (on
     // their cooldowns, in their range), and their crowd control is their own (rate kept to real games).
     double enemyAbilities = 1;

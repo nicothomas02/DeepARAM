@@ -658,6 +658,9 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.spellbladeWindow = m["spellblade_window"].asNumber(lib.rules.spellbladeWindow);
     lib.rules.enemyAbilities = m["enemy_abilities"].asNumber(lib.rules.enemyAbilities);
     lib.rules.enemyHitChance = m["enemy_hit_chance"].asNumber(lib.rules.enemyHitChance);
+    lib.rules.enemyHitMsRef = m["enemy_hit_ms_ref"].asNumber(lib.rules.enemyHitMsRef);
+    lib.rules.enemyHitMsSlope = m["enemy_hit_ms_slope"].asNumber(lib.rules.enemyHitMsSlope);
+    lib.rules.fleeHp = m["flee_hp"].asNumber(lib.rules.fleeHp);
     lib.rules.enemyAbilityHaste = m["enemy_ability_haste"].asNumber(lib.rules.enemyAbilityHaste);
     lib.rules.enemyAbilityShare = m["enemy_ability_share"].asNumber(lib.rules.enemyAbilityShare);
     lib.rules.enemyAbilityShareMarksman = m["enemy_ability_share_marksman"].asNumber(lib.rules.enemyAbilityShareMarksman);
@@ -678,6 +681,8 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     if (lib.rules.realistic < 0.5) {  // simple calculation: nothing dodged, nothing missed, every attack window used
         lib.rules.dodgeChance = 0;
         lib.rules.enemyHitChance = 1;
+        lib.rules.enemyHitMsSlope = 0;
+        lib.rules.fleeHp = 0;
         lib.rules.casterAttackRate = lib.rules.rangedAttackRate = 1;
     }
     const json::Value& o = root["optimizer"];
@@ -1224,6 +1229,8 @@ struct Enemy {
     int cleaver = 0;            // Black Cleaver stacks on it (up to 5)
     double carveAt = -1;        // when the last Carve stack went on (one per damage frame, wiki)
     double ultHitAt = -1;  // when your ultimate last damaged it (RISE)
+    double fleeAt = -1;    // when it starts running from you, low on Health (Rules::fleeHp)
+    double tagAt = -1;     // when tag_true (Elixir of Sorcery) can next proc on it
     double bonusHp = 0;          // its bonus Health (Lord Dominik's Giant Slayer)
     double vulnUntil = -1, vulnAmp = 0;  // Imperial Mandate's mark: it takes vulnAmp more damage from you
     int vile = 0, juxta = 0;     // Bloodletter's Curse stacks; Terminus hits (alternating Light, Dark)
@@ -2456,7 +2463,11 @@ private:
                 if (gone && !(untargetKeeps_ && c.targeted)) continue;  // spent on you as you went: misses
                 // Your crowd control on it stops only its share of a team's casts.
                 const double acting = now < e.ccUntil ? ccLeft_ : 1.0;
-                if (!abilityRng_.chance(c.land)) continue;
+                double land = c.land;
+                if (land < 1.0 && rules_.enemyHitMsSlope > 0)  // a fast target is harder to hit (Rules::enemyHitMsSlope)
+                    land = std::clamp(land * (1.0 - rules_.enemyHitMsSlope * (effMs() - rules_.enemyHitMsRef) / rules_.enemyHitMsRef),
+                                      0.05, 1.0);
+                if (!abilityRng_.chance(land)) continue;
                 // Thrown blind at where it last saw you: it lands only if you're still inside it.
                 if (unseen && !unseenFresh && !c.aroundSelf && !c.targeted && len(me_ - lastSeen_) > c.area + rules_.hitbox) continue;
                 // Veil of Warding: a spell shield blocks one enemy ability every so often.
@@ -2937,6 +2948,14 @@ private:
             const Vec toMe = me_ - e.pos;
             const Vec dir = unit(toMe, {-1, 0});
             const Vec side{-dir.y, dir.x};
+            // Low on Health: it breaks off and runs from you once it notices (Rules::fleeHp), until healed back up.
+            if (rules_.fleeHp > 0 && e.maxHp > 0 && !sc_.fixedTarget) {
+                if (e.hp < rules_.fleeHp * e.maxHp) {
+                    if (e.fleeAt < 0) e.fleeAt = now + rules_.reactionTime;
+                } else {
+                    e.fleeAt = -1;
+                }
+            }
             if (now >= e.strafeUntil) {  // a new sidestep every so often
                 e.strafe = moveRng_.uniform(-0.6, 0.6);
                 e.strafeUntil = now + moveRng_.uniform(0.4, 1.2);
@@ -2948,6 +2967,7 @@ private:
                 const double d = len(toMe);
                 const double want = std::max(e.reach * 0.85, 2 * rules_.hitbox);
                 if (now < engageAt_) v = (e.home - e.pos) * 2.0;  // hold position until the fight starts
+                else if (e.fleeAt >= 0 && now >= e.fleeAt) v = dir * (-e.moveSpeed);
                 else if (d > want + 25) v = dir * e.moveSpeed;
                 else if (e.reach >= 300 && d < want - 200) v = dir * (-0.45 * e.moveSpeed);  // ranged: back off between attacks
                 v = v + side * (e.strafe * e.moveSpeed);
@@ -3467,6 +3487,7 @@ private:
                                   ? raw * target->markShare * (target->markPost ? mult : 1.0) : 0.0;
         double vamp = omnivamp_ + buffVamp_ + (physicalAttack ? lifesteal_ + get(fx_, "lifesteal_missing") * missingFrac() : 0.0) + (t_ < rVampUntil_ ? get(fx_, "r_omnivamp") : 0.0) +
                       (t_ < killVampUntil_ ? get(fx_, "kill_omnivamp") : 0.0);
+        if (type == DamageType::Physical) vamp += get(fx_, "physical_vamp");  // Elixir of Wrath: physical vamp
         if (!stacks_.empty()) vamp += fullStackVamp();
         for (const Bag* b : rampBags_)  // Riftmaker: omnivamp once Void Corruption is fully stacked
             if (firstHitAt_ >= 0 && get(*b, "ramp_amp_per_s") * std::floor(t_ - firstHitAt_) >= get(*b, "ramp_amp_max") - 1e-9)
@@ -3483,6 +3504,12 @@ private:
             heal(dmg * vamp * vampStat(), true);
         }
         target->hp -= dmg;
+        // Elixir of Sorcery: damaging a champion also deals tag_true true damage, once per tag_true_cd seconds per
+        // champion (item text). The cooldown is set first, so the proc's own damage doesn't proc it again.
+        if (get(fx_, "tag_true") > 0 && target->hp > 0 && t_ >= target->tagAt) {
+            target->tagAt = t_ + get(fx_, "tag_true_cd", 5);
+            deal(target, get(fx_, "tag_true"), DamageType::True, SrcItems);
+        }
         if (carve && physicalAttack) {
             ++target->cleaver;
             target->physMult = physMultOf(*target);
