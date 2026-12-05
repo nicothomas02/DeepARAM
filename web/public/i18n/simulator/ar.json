@@ -312,5 +312,12 @@
  "INVULNERABLE": "منيع",
  "UNTARGETABLE": "لا يمكن استهدافه",
  "INVISIBLE": "غير مرئي",
- "CAMOUFLAGED": "متخفٍّ"
+ "CAMOUFLAGED": "متخفٍّ",
+ "Team size": "حجم الفريق",
+ "Fill both teams with random champions": "املأ الفريقين بأبطال عشوائيين",
+ "Leaderboards": "لوحات الصدارة",
+ "Simulated builds": "بنايات محاكاة",
+ "Tuning": "الضبط",
+ "Accuracy": "الدقة",
+ "How it works": "كيف يعمل"
 }

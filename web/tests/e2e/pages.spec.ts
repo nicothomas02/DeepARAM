@@ -201,9 +201,9 @@ test("the Augments and Items tabs follow the Champions layout: filters folded ab
   const table = page.locator(".items-index .data-table").first();
   await expect(table.locator('a[href^="/items/"]').first()).toBeVisible();
   await expect(page.locator(".item-card")).toHaveCount(0);
-  // No sort menu on any screen: the column headers sort (phones hide Cost, so they sort by win rate).
+  // No sort menu on any screen: the column headers sort (phones hide Cost, so they sort by how often it's built).
   await expect(page.locator(".table-sort")).toHaveCount(0);
-  const col = test.info().project.name === "phone" ? "Est. win rate" : "Cost";
+  const col = test.info().project.name === "phone" ? "In builds" : "Cost";
   await table.locator("thead button", { hasText: col }).click();
   await expect(table.locator("th[aria-sort]")).toContainText(col);
 });

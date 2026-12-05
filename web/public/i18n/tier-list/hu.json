@@ -122,5 +122,15 @@
  "Draw Your Sword makes a ranged champion count as melee.": "A Ránts kardot a távolsági hőst közelharcivá teszi.",
  "Fun builds": "Szórakoztató buildek",
  "Amber": "Borostyán",
- "pick rate: fewer than 10,000 games behind the row, so its win rate could be off by about 1 point.": "választási arány: kevesebb mint 10 000 meccs a sor mögött, így a győzelmi arány kb. 1 ponttal eltérhet."
+ "pick rate: fewer than 10,000 games behind the row, so its win rate could be off by about 1 point.": "választási arány: kevesebb mint 10 000 meccs a sor mögött, így a győzelmi arány kb. 1 ponttal eltérhet.",
+ "{n} games": "{n} meccs",
+ "Team shapes": "Csapatfelállások",
+ "None: {tag}": "Nincs: {tag}",
+ "Frontline": "Frontvonal",
+ "Frontline ×1": "Frontvonal ×1",
+ "Frontline ×2+": "Frontvonal ×2+",
+ "Teams like this won {p}%": "Az ilyen csapatok {p}%-ot nyertek",
+ "Teams like this won {p}% (± {r} points, 95% range) of {n} games": "Az ilyen csapatok {n} meccsből {p}%-ot nyertek (± {r} pont, 95%-os tartomány)",
+ "From {n} whole teams in real games. Teams built like this won this often; that doesn't mean the shape is why. Shapes with fewer than {min} games are left out.": "{n} teljes csapat valódi meccseiből. Az így felállt csapatok ilyen gyakran nyertek; ez nem jelenti, hogy a felállás az oka. A {min} meccsnél kevesebb felállások kimaradnak.",
+ "Each augment's DeepScore compares it with the others of its rarity.": "Minden augment DeepScore-ja az azonos ritkaságúakhoz méri."
 }

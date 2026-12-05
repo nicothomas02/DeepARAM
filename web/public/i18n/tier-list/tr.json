@@ -122,5 +122,15 @@
  "Draw Your Sword makes a ranged champion count as melee.": "Çek Kılıcını!, menzilli bir şampiyonu yakın dövüşçü sayar.",
  "Fun builds": "Eğlenceli dizilimler",
  "Amber": "Kehribar",
- "pick rate: fewer than 10,000 games behind the row, so its win rate could be off by about 1 point.": "seçilme oranı: satırın arkasında 10.000'den az oyun var, bu yüzden kazanma oranı yaklaşık 1 puan sapabilir."
+ "pick rate: fewer than 10,000 games behind the row, so its win rate could be off by about 1 point.": "seçilme oranı: satırın arkasında 10.000'den az oyun var, bu yüzden kazanma oranı yaklaşık 1 puan sapabilir.",
+ "{n} games": "{n} maç",
+ "Team shapes": "Takım yapıları",
+ "None: {tag}": "Yok: {tag}",
+ "Frontline": "Ön saf",
+ "Frontline ×1": "Ön saf ×1",
+ "Frontline ×2+": "Ön saf ×2+",
+ "Teams like this won {p}%": "Böyle takımlar %{p} kazandı",
+ "Teams like this won {p}% (± {r} points, 95% range) of {n} games": "Böyle takımlar {n} oyunun %{p} kadarını kazandı (± {r} puan, %95 aralık)",
+ "From {n} whole teams in real games. Teams built like this won this often; that doesn't mean the shape is why. Shapes with fewer than {min} games are left out.": "Gerçek oyunlardaki {n} tam takımdan. Böyle kurulan takımlar bu sıklıkla kazandı; bu, sebebin yapı olduğu anlamına gelmez. {min} oyundan az olan yapılar gösterilmez.",
+ "Each augment's DeepScore compares it with the others of its rarity.": "Her güçlendirmenin DeepScore'u onu aynı nadirlikteki diğerleriyle karşılaştırır."
 }

@@ -312,5 +312,12 @@
  "INVULNERABLE": "无敌",
  "UNTARGETABLE": "不可被选取",
  "INVISIBLE": "隐形",
- "CAMOUFLAGED": "伪装"
+ "CAMOUFLAGED": "伪装",
+ "Team size": "队伍人数",
+ "Fill both teams with random champions": "用随机英雄填满两队",
+ "Leaderboards": "排行榜",
+ "Simulated builds": "模拟出装",
+ "Tuning": "调校",
+ "Accuracy": "准确度",
+ "How it works": "工作原理"
 }

@@ -17,6 +17,8 @@ import { liveWithChange } from "@/lib/champions";
 import championIds from "@/data/champion-ids.json";
 import { KITCHEN } from "@/lib/tabs";
 import championNames from "@/data/champion-names.json";
+import buildWhoData from "@/data/build-who.json";
+import { item as itemById } from "@/lib/items";
 
 const NAMES = championNames as Record<string, string>;
 const ALIAS = Object.fromEntries(Object.entries(championIds as Record<string, number>).map(([alias, id]) => [id, alias]));
@@ -74,6 +76,14 @@ export default function Home() {
   const tiers = liveTiers();
   const augs = topAugments();
   const gear = topItems();
+  const bw = buildWhoData as { antiheal: Record<string, number>; fang: Record<string, number>; item: Record<string, number> };
+  const bwTop = (["antiheal", "fang"] as const).map((k) => {
+    const scores = bw[k];
+    const top = Object.keys(scores).sort((a, b) => scores[b] - scores[a] || a.localeCompare(b)).slice(0, 3);
+    // Anti-heal shows the Grievous Wounds item the best of them buys; Serpent's Fang its own icon.
+    const it = itemById(k === "fang" ? 6695 : (bw.item[top[0]] ?? 3033));
+    return { icon: it?.icon, name: it?.name ?? k, top };
+  });
   const patch = livePatch() && patchName(livePatch());
   const special = chefsSpecial();
   const builds = special ? [] : kitchenBuilds();
@@ -281,6 +291,21 @@ export default function Home() {
                 </RowLink>
               ))}
             </div>
+            {/* Who should build anti-heal and Serpent's Fang (Tier List > Champions > Best pick): each item's icon and
+                the three champions whose damage reaches the most dying enemies in real games (build-who.json). */}
+            <Link className="home-bw" href="/tier-list?cview=team#build-who">
+              {bwTop.map(({ icon, name, top }) => (
+                <span key={name} className="home-bw-set">
+                  {icon ? <Icon src={icon} /> : null}
+                  {top.map((c) => (
+                    <Icon key={c} src={`/icons/champions/${c}.webp`} />
+                  ))}
+                </span>
+              ))}
+              <span className="home-bw-text">
+                <T ns="tier-list">{"Who should build anti-heal and Serpent's Fang"}</T> →
+              </span>
+            </Link>
           </section>
         )}
         {duos.length > 0 && (
