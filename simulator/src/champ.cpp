@@ -1507,7 +1507,7 @@ private:
     struct ShieldUp { double amount, until; const void* src = nullptr; };
     std::vector<ShieldUp> shields_;
     std::vector<const Bag*> lifelines_;
-    bool lifelineUsed_ = false;
+    bool lifelineUsed_ = false, flowUsed_ = false;
     double magicShare_ = 0.5;
     // Item passives (README.md, item effect keys; values from the item bin and the League wiki).
     std::vector<const Bag*> rampBags_;     // damage that ramps up over the first seconds in combat (Riftmaker, Liandry's)
@@ -3017,6 +3017,15 @@ private:
             if (incoming <= 0 && now >= stasisUntil_) res_.mitigated += rawTick;  // invulnerable (not untargetable)
             if (incoming > 0) {
                 if (!attached_) lastHurt_ = now;  // attached Yuumi is untargetable: her damage here is her ally's
+                // A passive shield the first champion damage sets off, full when the fight starts (Yasuo's Flow
+                // fills as he moves, so it is full when he walks in; it rarely refills mid-fight). It takes this hit.
+                if (!flowUsed_ && get(fx_, "flow_shield") > 0) {
+                    flowUsed_ = true;
+                    const double keep = t_;
+                    t_ = now;
+                    addShield(get(fx_, "flow_shield"), get(fx_, "flow_shield_duration", 1), 'I');
+                    t_ = keep;
+                }
                 const double lost = absorb(incoming, now);
                 if (lost >= myHp_ && press != -1 && !byLine) {
                     // Simple: used on the exact hit that would kill (perfect foresight).

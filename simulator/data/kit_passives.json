@@ -165,9 +165,12 @@
    "crit_damage": -0.2
   },
   "effects": {
-   "crit_chance_mult": 1
+   "crit_chance_mult": 1,
+   "flow_shield_l1": 125,
+   "flow_shield_l18": 600,
+   "flow_shield_duration": 1
   },
-  "why": "Way of the Wanderer: double crit chance, crits deal 10% less"
+  "why": "Way of the Wanderer: double crit chance, crits deal 10% less. Flow: a 125-600 shield by level (YasuoPassive ShieldValue; the game's level curve read as a straight line) for 1 s (League wiki) on the first champion damage, Flow being full when he walks into a fight"
  },
  "Yone": {
   "stats": {

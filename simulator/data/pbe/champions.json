@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-05T20:08:20+00:00",
+  "built_at": "2026-12-05T23:17:46+00:00",
   "game_version": "16.24",
   "cdragon": "pbe",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -41138,7 +41138,10 @@
      "crit_damage": -0.2
     },
     "effects": {
-     "crit_chance_mult": 1
+     "crit_chance_mult": 1,
+     "flow_shield_l1": 125,
+     "flow_shield_l18": 600,
+     "flow_shield_duration": 1
     }
    }
   },
