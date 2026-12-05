@@ -1,6 +1,9 @@
 import "server-only";
 import championIds from "@/data/champion-ids.json";
 import { ddVersion } from "./dd-swap";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { item } from "./items";
 import { readRepoJson } from "./repo-data";
 import limits from "@/data/item-limits.json";
 import substitutes from "@/data/item-substitutes.json";
@@ -36,6 +39,10 @@ export type DamageTypes = {
   /** alias -> the champion's average share of its team's damage to champions, 0 to 1 (101.qq.com Mayhem stats,
    *  data/cn/champions.json avg_damage_ratio): the engine pledges Knight's Vow to the ally who deals the most. */
   dealt: Record<string, number>;
+  /** Item id (last four digits) -> the site's own icon for it (2026-12-05 screen pass: the app guessed art paths from
+   *  ids, so an empty dead-shop box, "Buy" with no item and a missing Dawncore in a game review; Atma's Reckoning,
+   *  Radiant Virtue, Overlord's Bloodmail and others have no art at any id path the app tried). */
+  icons?: Record<string, string>;
 };
 
 type DdChampion = { partype?: string; info: { attack: number; magic: number }; stats?: { attackrange?: number } };
@@ -195,5 +202,14 @@ export function damageTypes(): DamageTypes {
     if (/on-hit/i.test(it.description ?? "")) kinds.push("onhit");
     if (kinds.length && !out.items[String(short(id))]) out.items[String(short(id))] = kinds;
   }
+  // Every shop item's exact icon, so the apps load it in one request instead of trying ids in turn (a tile stayed
+  // blank while the tries ran, or for good when none of the ids had art).
+  const icons: Record<string, string> = {};
+  for (const short of Object.keys(out.recipes)) {
+    const b = Number(short);
+    const icon = [220000 + b, b, 320000 + b, 770000 + b].map((i) => item(i)?.icon).find((u) => u && existsSync(join(process.cwd(), "public", u.replace(/^\//, ""))));
+    if (icon) icons[short] = icon;
+  }
+  out.icons = icons;
   return out;
 }
