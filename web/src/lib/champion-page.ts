@@ -273,6 +273,8 @@ export type ChampionPage = {
   recommended: { core: ItemRow; start: ItemRow | null; situational: SituationRow[]; rush: number[]; augmentSwaps: AugmentSwap[]; style: string | null } | null;
   /** The main card path's (core[0]) build style by its items (pathStyle), for the build tab's icon. */
   coreStyle: string | null;
+  /** The Most popular tab's style, from the items of the core as players build it (popular, else core[0]). */
+  popularStyle: string | null;
   /** Augments the champion takes that upgrade one of its items: with it, buy that item first. */
   swaps: { augment: number; item: number }[];
   /** Items to swap in once you take certain augments (Upgrade augments, build-changing ones), for the main core. */
@@ -356,7 +358,9 @@ const PATH_STYLE_ORDER = ["crit", "onhit", "lethality", "ap", "fighter", "tank",
  *  two of them; null when none does. Shown as a small stat icon on the card's build tabs (Nico 2026-12-04). */
 export function pathStyle(items: number[], rolesOf: (id: number) => string[]): string | null {
   const n = new Map<string, number>();
-  for (const i of items) for (const st of new Set(buildStyles(rolesOf(i)))) n.set(st, (n.get(st) ?? 0) + 1);
+  // An upgraded item (126697, Mayhem's own ids) counts as its base item when it has no roles of its own.
+  const roles = (i: number) => (rolesOf(i).length ? rolesOf(i) : rolesOf(i % 10000));
+  for (const i of items) for (const st of new Set(buildStyles(roles(i)))) n.set(st, (n.get(st) ?? 0) + 1);
   const best = [...n].filter(([, k]) => k >= 2).sort((x, y) => y[1] - x[1] || PATH_STYLE_ORDER.indexOf(x[0]) - PATH_STYLE_ORDER.indexOf(y[0]))[0];
   return best ? best[0] : null;
 }
@@ -1024,6 +1028,7 @@ export function championPage(alias: string): ChampionPage | null {
       return value;
     },
     coreStyle: core[0] ? pathStyle(core[0].items, itemRoles) : null,
+    popularStyle: (popular ?? core[0]) ? pathStyle((popular ?? core[0]).items, itemRoles) : null,
     swaps: upgradeSwaps(
       [...augments].sort((x, y) => y.pickRate - x.pickRate),
       [...(core[0]?.items ?? []), ...(core[0] ? sameStyle(single.filter((r) => r.tier === "legendary"), core[0].items, itemClasses) : []).map((r) => r.items[0])]

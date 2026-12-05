@@ -26,3 +26,4 @@
 }
 .fb-panel > .fb-intro { padding: 0.7rem 1rem 0.2rem; margin: 0; }
 .fb-panel > .fb-row { padding-inline: 1rem; }
+.fb-style-icon { width: 16px; height: 16px; margin-right: 5px; vertical-align: -2px; object-fit: contain; }

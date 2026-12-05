@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- small local icons */
 import { T } from "@/components/I18n";
+import { STYLE_ICON } from "@/lib/build-labels";
 import { CUE_LABEL, signedPct, type FunStyle, type Icon } from "@/lib/fun-builds";
 import "./fun-builds.css";
 
@@ -32,6 +33,7 @@ export default function FunStyleRow({ s }: { s: FunStyle }) {
     <div className="fb-row" data-verdict={s.verdict}>
       <div className="fb-name">
         <b>
+          {STYLE_ICON[s.style] && <img className="fb-style-icon" src={STYLE_ICON[s.style]} alt="" width={16} height={16} />}
           <T ns={NS}>{s.label}</T>
         </b>
         <span className={`fb-verdict fb-v-${s.verdict}`}>

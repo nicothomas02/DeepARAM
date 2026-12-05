@@ -208,7 +208,7 @@ test("the Augments and Items tabs follow the Champions layout: filters folded ab
   await expect(table.locator("th[aria-sort]")).toContainText(col);
 });
 
-test("Champions: tags behind a Filter button, Duos as a view, and Show more opens every row", async ({ page }) => {
+test("Champions: tags behind a Filter button, Duos as a view, and every row shown from the start", async ({ page }) => {
   await page.goto("/tier-list");
   const champs = page.locator("#panel-champions");
   await expect(champs.locator(".arch-tag").first()).toBeHidden();
@@ -218,11 +218,9 @@ test("Champions: tags behind a Filter button, Duos as a view, and Show more open
     await expect(champs.locator(".arch-tag").first()).toBeVisible({ timeout: 1000 });
   }).toPass();
 
-  const more = champs.locator(".show-more").first();
-  if (await more.count()) {
-    await more.click();
-    await expect(champs.locator(".show-more")).toHaveCount(0);
-  }
+  // Every champion loads at once, with no Show more (Nico 2026-12-05).
+  await expect(champs.locator(".show-more")).toHaveCount(0);
+  expect(await champs.locator("table tbody tr").count()).toBeGreaterThan(150);
 
   // Duos are a view of the Champions tab, not a tab of their own.
   await expect(page.locator("#tab-duos")).toHaveCount(0);
