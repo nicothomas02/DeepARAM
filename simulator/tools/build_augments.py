@@ -80,6 +80,10 @@ class Spell:
             if len(set(v)) != 1:  # only an error if a value source reads it
                 self.varying.add(d["name"])
             self.values[d["name"]] = v[0]
+        # The game hashes names in lower case, so a calculation may spell a DataValue's name in another case
+        # (Biggest Snowball Ever: BADRatio reads bADRatio).
+        for n in list(self.values):
+            self.values.setdefault(n.lower(), self.values[n])
 
     def calc(self, name):
         c = self.sp.get("mSpellCalculations") or {}
@@ -290,7 +294,9 @@ def calc_amounts(spell, name):
                 key = STAT_PARTS.get((p.get("mStat", 0), p.get("mStatFormula", 0)))
                 if key is None:
                     raise ValueError(f"{name}: stat {p.get('mStat', 0)}/{p.get('mStatFormula', 0)} has no amount key")
-                coef = p["mCoefficient"] if "mCoefficient" in p else spell.values[p["mDataValue"]]
+                coef = p["mCoefficient"] if "mCoefficient" in p else spell.values.get(p["mDataValue"], spell.values.get(p["mDataValue"].lower()))
+                if coef is None:
+                    raise KeyError(p["mDataValue"])
                 out[key] = out.get(key, 0) + coef
             else:
                 raise ValueError(f"{name}: part {t} not supported")

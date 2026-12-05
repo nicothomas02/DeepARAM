@@ -25,3 +25,17 @@ def test_its_killing_time_detonates_stored_damage_as_true():
     as a plain damage amp, +2.5 with the detonation (dealing it as it built gave +7.1)."""
     e = _aug("its_killing_time")
     assert e["r_window_true"] == 1 and e["r_window_amp"] == 0.4 and e["r_window"] == 5
+
+
+def test_snowball_augments_feed_mark():
+    """Game text (16.23 kiwi bin): Snowday +100 Snowball haste and 100% more damage; Pinball +50 haste and 100-500
+    true damage by level; Biggest Snowball Ever +100 haste and 200-350 (+60% AP, +100% bonus AD) damage, tagged
+    magic. Holders all have Mark (the first two need it, Biggest Snowball Ever gives one). Pinball's bounces stay at
+    0: the simulator's shortfall on holders (about 4 of the real 11 points of true share) is shared by Snowday, which
+    has none, so it is Mark landing less often, not bounces."""
+    s, p, b = _aug("snowday"), _aug("pinball"), _aug("biggest_snowball_ever")
+    assert s["mark_given"] == p["mark_given"] == b["mark_given"] == 1
+    assert s["mark_ah"] == 100 and s["mark_amp"] == 1
+    assert p["mark_ah"] == 50 and p["mark_true_flat_l1"] == 100 and p["mark_true_flat_l18"] == 500
+    assert p["mark_bounces"] == 0 and p["mark_bounce_amp"] == 0.2 and p["mark_bounce_cdr"] == 0.3
+    assert b["mark_ah"] == 100 and b["mark_extra_type"] == 1 and b["mark_extra_ap"] == 0.6

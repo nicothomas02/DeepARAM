@@ -2286,8 +2286,10 @@ private:
         readyRng_ = Rng(targetSeed_, 9);
         // Mark: taken by its share of the champion's players (scenario mark scales it); off for fight dummies and in
         // the Simple mode.
+        // A Snowball augment (Snowday, Pinball, Biggest Snowball Ever) means the champion has Mark: the first two
+        // are only offered with it, and Biggest Snowball Ever gives one.
         hasMark_ = sc_.mark > 0 && rules_.mark.cd > 0 && !sc_.fixedTarget && rules_.realistic >= 0.5 &&
-                   Rng(targetSeed_, 10).uniform() < sc_.mark * ch_.markShare;
+                   (get(fx_, "mark_given") > 0 || Rng(targetSeed_, 10).uniform() < sc_.mark * ch_.markShare);
         markReady_ = 0;
         // The enemies this fight leaves out of a team of five: does any of them carry Grievous Wounds?
         teamAntiHeal_ = false;
@@ -4363,7 +4365,22 @@ private:
         Enemy* first = nullptr;
         for (Enemy* e : shot.hits)
             if (e->alive && (!first || distTo(*e) < distTo(*first))) first = e;
-        if (first) deal(first, rules_.mark.flat + rules_.mark.perLevel * sc_.level, DamageType::True, SrcItems);
+        if (!first) return;
+        // Snowball augments: Snowday's increased damage (mark_amp), Pinball's extra true damage (mark_true_) and
+        // Biggest Snowball Ever's extra damage (mark_extra_, of type mark_extra_type). The amp is applied to the
+        // whole hit (assumed). Item and augment damage carries Forged By The Master's amp already in deal.
+        // Pinball: each wall bounce before the hit adds damage (mark_bounces is the average count, measured).
+        const double amp = (1.0 + get(fx_, "mark_amp")) * (1.0 + get(fx_, "mark_bounce_amp") * get(fx_, "mark_bounces"));
+        deal(first, (rules_.mark.flat + rules_.mark.perLevel * sc_.level + amountOf(fx_, "mark_true_", first)) * amp,
+             DamageType::True, SrcItems);
+        const double extra = amountOf(fx_, "mark_extra_", first) * amp;
+        if (extra > 0 && first->alive) deal(first, extra, typeOf(get(fx_, "mark_extra_type")), SrcItems);
+    }
+    // Mark's cooldown, shortened by Snowball augments' ability haste (summoner spell haste doesn't touch it).
+    // Pinball: each wall bounce refunds a share of the cooldown.
+    double markCd() const {
+        return rules_.mark.cd * 100.0 / (100.0 + get(fx_, "mark_ah")) *
+               std::max(0.0, 1.0 - get(fx_, "mark_bounce_cdr") * get(fx_, "mark_bounces"));
     }
     void poroCharge() {
         const Bag& f = *poro_;
@@ -6296,7 +6313,7 @@ private:
         stasisReadyAt_ = std::max(stasisReadyAt_, startWait(get(fx_, "stasis_cd") * itemHaste));
         if (hasMark_) {  // its own draws, so the rest of the fight's stay as they were
             Rng r(targetSeed_, 11);
-            markReady_ = r.uniform() < readyShare(rules_.mark.cd) ? 0.0 : r.uniform() * rules_.mark.cd;
+            markReady_ = r.uniform() < readyShare(markCd()) ? 0.0 : r.uniform() * markCd();
         }
         flurryReady_ = std::max(flurryReady_, startWait(get(fx_, "flurry_cd")));
         overdriveReady_ = std::max(overdriveReady_, startWait(get(fx_, "overdrive_cd")));
@@ -6558,7 +6575,7 @@ Result Fight::run() {
         }
         if (!hasPrimary()) continue;
         if (hasMark_ && t_ >= markReady_ && hasPrimary() && distTo(P()) <= rules_.mark.range) {
-            markReady_ = t_ + rules_.mark.cd;
+            markReady_ = t_ + markCd();
             throwMark();
         }
         if (!hasPrimary()) continue;

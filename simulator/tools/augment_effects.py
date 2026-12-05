@@ -181,6 +181,19 @@ SPEC = {
            "note": "you are tiny, so 20% (of 10-30%) bonus damage by size assumed"},
     1205: {"effects": {"ad_to_ap": dv("ConversionRate"), "ap_amp": dv("APAmp")}},
     1206: {"effects": {"ap_to_ad": dv("ConversionRate"), "ad_pct": dv("ADAmp")}},
+    1329: {"effects": {"mark_given": 1, "mark_ah": dv("Haste"), "mark_extra_": calc("SnowballDamage"),
+                       "mark_extra_type": MAGIC},
+           "note": "Mark's cooldown and extra magic damage (the tooltip tags it magic); its slow, knock-up and passing "
+                   "through minions aren't modeled"},
+    1358: {"effects": {"mark_given": 1, "mark_ah": dv("AbilityHaste"), "mark_true_": calc("TrueDamage"),
+                       "mark_bounce_amp": dv("DamageAmp"), "mark_bounce_cdr": dv("CDRefundOnBounce"), "mark_bounces": 0},
+           "note": "Mark's cooldown and extra true damage; each wall bounce adds 20% damage and refunds 30% of the "
+                   "cooldown, at mark_bounces bounces a throw on average: 0, since the archive gap Pinball holders show "
+                   "(sim lift about 4 of the real 11 points) is shared by Snowday, which has no bounces, so it is Mark "
+                   "landing less often in the simulator, not bounces (fitting bounces would need 2 a throw)"},
+    2088: {"effects": {"mark_given": 1, "mark_ah": dv("AH"), "mark_amp": dv("DamageAmp")},
+           "note": "Mark's cooldown and 100% more damage (on the whole hit, with other Snowball augments' extra "
+                   "damage, assumed)"},
     1211: {"effects": {"r_window": dv("MarkDuration"), "r_window_amp": dv("DamageStorePercentage"),
                        "r_window_cd": dv("Cooldown"), "r_window_true": 1},
            "note": "the stored share of post-mitigation damage detonates as true damage (League wiki); "
@@ -585,8 +598,8 @@ SPEC = {
 # Listed with the reason they have no effect in a simulated fight.
 NOT_MODELED = {
     "allies": [3025, 3149, 1005, 1072, 1076, 1095, 1104, 1141, 1420, 2004, 2082, 2104, 2108, 2137, 1372, 2082, 2108, 2137],
-    "summoner spells, Snowball or Flash": [3004, 3071, 1006, 1116, 1187, 1329, 1347, 1348, 1358, 1386, 1392, 2034, 2063,
-                                           2080, 2088, 1334, 1342, 2034, 2063],
+    "summoner spells, Snowball or Flash": [3004, 3071, 1006, 1116, 1187, 1347, 1348, 1386, 1392, 2034, 2063,
+                                           2080, 1334, 1342, 2034, 2063],
     "gold, items or random augments": [1237, 1238, 1243, 1318, 1319, 1337, 1384, 2089,
                                        2095, 2128, 12317, 1343, 1313, 1391, 2089, 2095, 2128, 1338, 1340, 1411, 1317, 1341, 2001],
     "dying, reviving or takedowns": [3121, 1326, 2026, 2031, 2032, 1400],
