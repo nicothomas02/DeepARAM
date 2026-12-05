@@ -8,7 +8,7 @@ import bootsVeto from "@/data/boots-veto.json";
 import { liveWithChange } from "./champions";
 import { FIT } from "./deepscore";
 import { clashWith, withoutClashes } from "./item-limits";
-import { alongCore, bestRow, buildOrder, canLead, gamesOf, ITEM_FOLLOWING, laterItems, clearlyBetter, offClassSituational, leading, MIN_FOLLOWING, MIN_GAMES, scoreRows, sameStyle, situational, skipsBoots, slotItems, fullPicks, realFullPicks, boughtForm, type ItemRow, type Rated, type SlotCounts } from "./card-score";
+import { alongCore, bestRow, buildOrder, canLead, gamesOf, ITEM_FOLLOWING, laterItems, clearlyBetter, offClassSituational, leading, MIN_FOLLOWING, MIN_GAMES, scoreRows, sameStyle, situational, skipsBoots, slotItems, fullPicks, realFullPicks, boughtForm, hasFollowing, type ItemRow, type Rated, type SlotCounts } from "./card-score";
 
 export { bestRow, buildOrder, scoreRows, type ItemRow, type Rated };
 import { SIMULATOR_IN_STATS } from "./sim-policy";
@@ -650,7 +650,7 @@ export function championPage(alias: string): ChampionPage | null {
   const must = [...mustHave(alias)].map(boughtForm);
   const fullTop = Math.max(0, ...full.map((r) => r.pickRate));
   const legendary = (i: number) => itemTier(i) === "legendary";
-  const followedFull = full.filter((r) => r.pickRate >= MIN_FOLLOWING * fullTop && r.items.filter(legendary).length >= 3 && withoutClashes(r.items).length === r.items.length);
+  const followedFull = full.filter((r) => hasFollowing(r, fullTop) && r.items.filter(legendary).length >= 3 && withoutClashes(r.items).length === r.items.length);
   const holdsAll = (r: ItemRow, ids: number[]) => ids.every((i) => r.items.some((j) => boughtForm(j) === boughtForm(i)));
   // Equal DeepScores can't be told apart: the build more players finish, then the one holding the most played core.
   const topCore = [...scoredCore].sort((a, b) => b.pickRate - a.pickRate)[0];

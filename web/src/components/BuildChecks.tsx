@@ -93,7 +93,7 @@ function Card({ f }: { f: Finding }) {
       {f.champions.length > 0 && (
         <div className="checks-champs">
           {champs.map((c) => (
-            <ChampIcon key={c.id} c={c} name={names("champions", c.id, c.name)} />
+            <ChampIcon key={c.id} c={c} name={names("champions", c.id, c.name)} note={f.perChampion?.[c.id]} />
           ))}
           {f.champions.length > SHOWN && (
             <button type="button" className="chip-toggle" onClick={() => setAll(!all)}>
@@ -138,8 +138,10 @@ function Thing({ n, name }: { n: Named; name: string }) {
   );
 }
 
-function ChampIcon({ c, name }: { c: Named; name: string }) {
+function ChampIcon({ c, name, note }: { c: Named; name: string; note?: string }) {
+  // A merged card's champion carries its own real-game line on hover, focus or tap (lib/checks.ts mergeSimTraps).
+  const tip = note ? `${name}: ${note}` : name;
   // eslint-disable-next-line @next/next/no-img-element
-  const img = <img className="champ-icon" src={c.icon} alt={name} title={name} width={32} height={32} loading="lazy" />;
+  const img = <img className="champ-icon" src={c.icon} alt={tip} title={tip} width={32} height={32} loading="lazy" />;
   return c.href ? <a href={c.href}>{img}</a> : img;
 }

@@ -2268,6 +2268,8 @@ void PlanRun::situ() {
         if (it.get("when").is_str() && it.get("when").str() == when && !it.get("why").truthy()) {
           it.set("why", Val(text));
           applied("headlinerItems");
+          // shieldReaver: La Ilusion's candles make the anti-shield item a real swap
+          if (std::string_view(when) == "Vs shields" && rule("shieldReaver")) it.set("kit", true);
         }
   }
   // Knight's Vow (vowPartner): a frontliner or enchanter heals off an ally who shreds the enemy's frontline
@@ -2463,7 +2465,8 @@ void PlanRun::swap_list() {
                                 {"kind", Val(isAug ? "augment" : proven ? "proven" : "kit")},
                                 {"label", Val(situation_label(it.get("when")))}}));
       if (proven) applied("provenCounters");
-      if (kit && !proven) applied(id == KNIGHTS_VOW ? "vowPartner" : "ccCounters");
+      if (kit && !proven)
+        applied(id == KNIGHTS_VOW ? "vowPartner" : (it.get("when").is_str() && it.get("when").str() == "Vs shields") ? "shieldReaver" : "ccCounters");
     } else if (pointers.size() < 1) {
       const std::string label = situation_label(it.get("when"));
       bool dup = false;
@@ -2700,13 +2703,31 @@ void PlanRun::tips_part() {
   const std::string shop = game.get("dead").truthy() ? "You're dead: a good time to shop." : game.get("t").num_or(999) < 60 ? "In base: a good time to shop." : "";
   if (!shop.empty()) tips.push_back(Val::obj({{"rank", Val(0)}, {"kind", Val("shop")}, {"text", Val(shop)}}));
   if (rule("shopTips") && !shop.empty() && k.truthy() && !next.empty()) {
-    const Val buy = buy_now(k, iid(next[0]), owned, game.get("gold").num_or(0));
-    if (buy.truthy())
-      tips.push_back(Val::obj({{"rank", Val(2)},
-                               {"kind", Val("buy")},
-                               {"item", buy.get("id")},
-                               {"text", Val(buy.get("whole").truthy() ? "Your gold buys " + sv(buy.get("name")) + " now."
-                                                                      : "Buy " + sv(buy.get("name")) + " now (" + sv(buy.get("cost")) + " gold) toward it.")}}));
+    // partPick: anti-heal parts first on the counterInCore test (2+ enemies heal a lot, no ally applies it steadily)
+    double healers = 0;
+    for (const Val& e : each(game.get("enemies"))) {
+      if (!e.get("champ").truthy()) continue;
+      for (const Val& i : each(e.get("items")))
+        if (is_sustain_item(base(i.num()))) { healers += 1; break; }
+    }
+    bool allyCut = false;
+    for (const Val& a : each(game.get("allies"))) {
+      for (const Val& i : each(a.get("items")))
+        if (ANTI_HEAL.has(base(i.num())) && !REACTIVE_ANTI_HEAL.has(base(i.num()))) { allyCut = true; break; }
+      if (allyCut) break;
+    }
+    const Val buy = buy_now(k, iid(next[0]), owned, game.get("gold").num_or(0), gchamp, healers >= 2 && !allyCut);
+    if (buy.truthy()) {
+      if (!buy.get("whole").truthy() && rule("partPick")) applied("partPick");
+      Val tip = Val::obj({{"rank", Val(2)}, {"kind", Val("buy")}, {"item", buy.get("id")}});
+      const Val also = buy.get("also");
+      if (also.truthy()) tip.set("item2", also.get("id"));
+      tip.set("text", Val(buy.get("whole").truthy() ? "Your gold buys " + sv(buy.get("name")) + " now."
+                          : also.truthy() ? "Buy " + sv(buy.get("name")) + " and " + sv(also.get("name")) + " now (" +
+                                                js::num_str(js::coalesce(buy.get("cost"), Val(0)).num() + also.get("cost").num()) + " gold) toward it."
+                          : "Buy " + sv(buy.get("name")) + " now (" + sv(buy.get("cost")) + " gold) toward it."));
+      tips.push_back(tip);
+    }
   }
   auto has = [&](const Val& it, std::string_view kind) { return has_str(tags(iid(it)), kind); };
   if (nearCap) tips.push_back(Val::obj({{"rank", Val(3)}, {"kind", Val("cap")}, {"text", Val("Attack speed is near Mayhem's 5.0 cap: attack-speed items moved back.")}}));
@@ -3099,6 +3120,22 @@ Val PlanRun::result() {
     }
   }
   out.set("slotCue", cue);
+  Val order = Val(nullptr);
+  {
+    const Val o = masterwork_order(game, k);
+    if (o.truthy()) {
+      applied("masterworkOrder");
+      std::vector<Val> rows;
+      for (const Val& r : o.items()) {
+        const Val item = r.get("item");
+        rows.push_back(Val::obj({{"champ", r.get("champ")},
+                                 {"item", Val::obj({{"name", js::coalesce(k.get("recipes").get(item.num()).get(0), Val("#" + sv(item)))}, {"icon", Val(sv(item) + ".png")}})},
+                                 {"gain", r.get("gain")}}));
+      }
+      order = Val(std::move(rows));
+    }
+  }
+  out.set("masterworkOrder", order);
   return out;
 }
 

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import EstMark from "@/components/EstMark";
 import { Breadcrumbs } from "@/components/JsonLd";
 import Link from "next/link";
 import RowLink from "@/components/RowLink";
 import { notFound } from "next/navigation";
-import { livePatch } from "@/lib/highlights";
 import { liveWithChange } from "@/lib/champions";
 import { Sampled } from "@/components/WinRate";
 import { itemBuilderRanges, itemBySlug, itemPages, type ItemPage } from "@/lib/item-pages";
@@ -123,11 +123,7 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
         <p className="eyebrow">
           <Link href="/tier-list?tab=items">
             <T ns="items">Items</T>
-          </Link>{" "}
-          ·{" "}
-          <T ns="items" v={{ patch: patchName(livePatch()) }}>
-            {"Patch {patch}"}
-          </T>
+          </Link>
         </p>
         <div className="aug-hero-title">
           {i.icon && (
@@ -244,9 +240,7 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
             <h2>
               <T ns="items">How it does</T>
             </h2>
-            <span className="card-note">
-              <T ns="items">Estimated</T>
-            </span>
+            <EstMark />
           </div>
           <div className="stat-row">
             <div>

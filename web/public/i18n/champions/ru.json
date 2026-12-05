@@ -393,5 +393,8 @@
  "Over 100% crit": "Больше 100% крита",
  "Sell in this order, left first, for a non-crit item": "Продавайте в этом порядке, слева направо, ради предмета без крита",
  "estimated": "оценка",
- "estimated, few games": "оценка, мало игр"
+ "estimated, few games": "оценка, мало игр",
+ "Search champions": "Поиск чемпионов",
+ "Class": "Класс",
+ "No champion matches.": "Нет подходящих чемпионов."
 }

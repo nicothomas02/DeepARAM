@@ -37,8 +37,13 @@ export default function HowRankings() {
     {/* Always-visible DeepScore legend (Nico 2026-11-24: easy for newcomers): the five tier colours with their cuts,
         and what 50 means. The same colours as every badge, chip and app number (lib/deepscore-scale.ts). */}
     <p className="ds-legend">
-      <a href={`#${RANKINGS_ID}`} onClick={openRankings}>
+      <a href={`#${RANKINGS_ID}`} onClick={openRankings} aria-label={`DeepScore: ${t("How rankings work")}`}>
         <b>DeepScore</b>
+        {/* On phones this link is the way into "How rankings work" (its own row is hidden there to save room). */}
+        <svg className="ds-legend-i" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+          <path d="M8 7.2v4M8 4.8v.1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
       </a>{" "}
       <span>{t("0-100 · 50 is the average of its own list")}</span>
       {TIER_CUTS.map(([tier, min]) => (

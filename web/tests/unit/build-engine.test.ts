@@ -39,6 +39,7 @@ import {
   skillUp,
   slotCue,
   masterworkPick,
+  masterworkOrder,
   MASTERWORK_VALUE,
   destinyFor,
   destinyContext,
@@ -994,6 +995,22 @@ describe("build engine", () => {
     expect([...p.pointers.map((x) => ({ id: itemId(x.item.icon), why: x.why })), ...p.swaps.map((x) => ({ id: itemId(x.item.icon), why: x.why }))].some((x) => x.id === 6695 && /Shield Reaver/.test(x.why)), JSON.stringify(p.pointers)).toBe(true);
   });
 
+  it("against shields, the champion's own anti-shield item is a real swap, even when winning (shieldReaver, Nico 2026-12-05)", () => {
+    const c = { ...champ, situational: [...champ.situational!, item(6695, { when: "Vs shields" })] };
+    const swaps = (g: Parameters<typeof plan>[0]["game"]) => plan({ champ: c, kinds, picks, fit, game: g, taken: [] }).swaps.map((x) => [itemId(x.item.icon), x.kind]);
+    // an enemy Big Brain
+    expect(swaps({ ...game(["Lux"]), enemies: [{ champ: "Lux", items: [], augments: [1180] }] })).toContainEqual([6695, "kit"]);
+    // two enemies with shield items
+    const shielding = [{ champ: "Garen", items: [6617] }, { champ: "Darius", items: [3190] }];
+    expect(swaps({ ...game(["Garen", "Darius"]), enemies: shielding })).toContainEqual([6695, "kit"]);
+    expect(triggers(kinds, fit, shielding)["Vs shields"]).toMatch(/2 enemies shield/);
+    // La Ilusion's candles
+    expect(swaps(game([], { headliner: "La Ilusion" }))).toContainEqual([6695, "kit"]);
+    expect(plan({ champ: c, kinds, picks, fit, game: game([], { headliner: "La Ilusion" }), taken: [] }).rules).toContain("shieldReaver");
+    // one shielder alone doesn't
+    expect(swaps({ ...game(["Garen"]), enemies: [shielding[0]] })).toEqual([]);
+  });
+
   it("reads the enemy damage lean from the champions, not their items; haste is math only", () => {
     const apItems = { champ: "Garen", items: [3003, 3003, 3003, 3003] };
     expect(triggers(kinds, fit, [apItems, apItems, apItems])["Vs magic damage"]).toBe("");
@@ -1638,6 +1655,28 @@ describe("slotFirst", () => {
       expect(slotCue(g({}), [], path, 3031, kinds, name)).toBeNull();
     } finally {
       RULES.slotAlways.on = true;
+    }
+  });
+
+  it("masterworkOrder: playing Ornn at 13-17, teammates by their slot-1 item's simulated Masterwork gain", () => {
+    MASTERWORK_VALUE.alpha = { "3031": [3, 0.2] };
+    MASTERWORK_VALUE.bravo = { "3094": [8, 0.2] };
+    try {
+      const allies = [
+        { champ: "Alpha", level: 12, items: [3006, 3031, 3094] },
+        { champ: "Charlie", level: 12, items: [3036] },
+        { champ: "Bravo", level: 12, items: [3094, 3031] },
+        { champ: "Delta", level: 12, items: [3006] },
+      ];
+      const ornn = (level: number) => masterworkOrder({ champ: "Ornn", items: [], level, allies }, kinds);
+      expect(ornn(14)?.map((r) => [r.champ, r.item, r.gain])).toEqual([["Bravo", 3094, 8], ["Alpha", 3031, 3], ["Charlie", 3036, null]]);
+      expect(ornn(12)).toBeNull();
+      expect(ornn(18)).toBeNull();
+      expect(masterworkOrder({ champ: "Ashe", items: [], level: 14, allies }, kinds)).toBeNull();
+      expect(masterworkOrder({ champ: "Ornn", items: [], level: 14, allies: allies.slice(1, 2) }, kinds)).toBeNull();
+    } finally {
+      delete MASTERWORK_VALUE.alpha;
+      delete MASTERWORK_VALUE.bravo;
     }
   });
 

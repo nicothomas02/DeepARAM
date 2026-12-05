@@ -422,5 +422,8 @@
  "Over 100% crit": "クリティカル100%超え",
  "Sell in this order, left first, for a non-crit item": "左から順に売り、クリティカルのないアイテムに替える",
  "estimated": "推定",
- "estimated, few games": "推定、試合数が少ない"
+ "estimated, few games": "推定、試合数が少ない",
+ "Search champions": "チャンピオンを検索",
+ "Class": "クラス",
+ "No champion matches.": "一致するチャンピオンはいません。"
 }
