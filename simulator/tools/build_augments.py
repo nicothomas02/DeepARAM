@@ -110,6 +110,13 @@ def dv_times(name, factor, why):
     return f
 
 
+def assumed(value, why):
+    """A value the game files don't give, with the reason it was chosen."""
+    def f(s):
+        return value, f"{value:g} ({why})"
+    return f
+
+
 def calc_coef_times_dv(calc, stat, stat_formula, name):
     """A stat coefficient inside a per-second calculation, times a duration DataValue."""
     def f(s):
@@ -177,8 +184,14 @@ MAPPING = {
     "tank_engine": {"effects.hp_pct": dv_times("MaxHPIncrement", TANK_ENGINE_STACKS, "takedowns assumed")},
     "magic_missile": {
         "effects.missile_count": dv("NumberOfMissiles"),
-        "effects.missile_max_hp": dv("MaxHealthDamagePerMissile"),
+        # Game text: "fires 3 missiles at each enemy hit, each dealing up to 1% max Health true damage" (the
+        # tooltip's MaxHealthDamageTooltip, in percent); full distance assumed, as before.
+        "effects.missile_max_hp": dv("MaxHealthDamageTooltip", 0.01),
         "effects.missile_cd": dv("Cooldown"),
+        # The cooldown is each enemy's own (the text fires "at each enemy hit" and names no shared cooldown). Read
+        # from the archive, not the game files: holders' true-damage share is +9.9 points over the same champions
+        # without it; a shared cooldown gives +5.4 in the simulator, one per enemy +9.4.
+        "effects.missile_per_target": assumed(1, "cooldown per enemy, measured on the archive"),
     },
     "mystic_punch": {"effects.attack_cdr_flat": dv("CooldownRefund"), "effects.attack_cdr_min": dv("MinCDR")},  # seconds per attack; no lower than MinCDR of the full cooldown
     "goliath": {"effects.hp_pct": dv("HealthAmp"), "effects.adaptive_amp_total": dv("AFAmp")},
@@ -223,8 +236,9 @@ NOTES = {
                "stacks; " + f"{EROSION_STACKS} stacks assumed as the mid-fight average",
     "tank_engine": "{MaxHPIncrement_pct:g}% max Health per takedown, {PercentOfStacksLost_pct:g}% of stacks lost on "
                    "death; " + f"{TANK_ENGINE_STACKS} late-game takedowns assumed",
-    "magic_missile": "Up to {MaxHealthDamageTooltip:g}% max Health true damage in all; the sim assumes full "
-                     "distance traveled",
+    "magic_missile": "{NumberOfMissiles:g} missiles at each enemy hit, each up to {MaxHealthDamageTooltip:g}% max "
+                     "Health true damage by distance (the sim assumes full distance), each enemy at most every "
+                     "{Cooldown:g} s",
     "infernal_conduit": "Burn per second is 2-20 by level + 1.2% AP + 2.8% bonus AD for {BleedDuration:g} s, "
                         "dealt at once per application (the League wiki says 14% bonus AD and 6% AP over the "
                         "duration; the client's numbers are used)",
@@ -484,7 +498,7 @@ def main():
             g, e = k.split(".")
             if e not in (aug.get(g) or {}):
                 raise SystemExit(f"{key}: MAPPING has {k}, which the augment doesn't use")
-        assumed = key in ("erosion", "tank_engine", "poro_stampede")
+        assumed = key in ("erosion", "tank_engine", "poro_stampede", "magic_missile")
         if hand:
             unmapped.append(f"{key}: {', '.join(hand)}")
 

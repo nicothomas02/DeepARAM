@@ -1254,6 +1254,7 @@ struct Enemy {
     double physMult = 1, magicMult = 1, trueMult = 1;
     bool alive = true;
     double respawnAt = 0, burnUntil = -1, conduitAt = -1, heartsteelAt = 0;
+    double missileAt = 0;  // Magic Missile with a cooldown per enemy (missile_per_target): next volley it can take
     int uid = -1;
     // where it stands and how it moves
     const EnemyProfile* profile = nullptr;
@@ -3965,13 +3966,26 @@ private:
         }
         // Magic Missile: "fires its missiles at each enemy hit" (client text), so a cast that finds it ready fires
         // at every enemy that cast hits; later damage over time from the cast doesn't.
-        if (hasMissile_ && e->alive && (first ? t_ >= missile_.readyAt : missileVolley_)) {
-            if (first) {
-                missile_.readyAt = t_ + get(*missile_.fx, "missile_cd");
-                missileVolley_ = true;
+        // missile_per_target: the cooldown is each enemy's own, so any ability damage on an enemy that's ready fires.
+        // missile_range: each missile deals its share of missile_max_hp by the distance it flew, in full from that far.
+        if (hasMissile_ && e->alive) {
+            const Bag& mf = *missile_.fx;
+            bool fire;
+            if (get(mf, "missile_per_target") > 0) {
+                fire = t_ >= e->missileAt;
+                if (fire) e->missileAt = t_ + get(mf, "missile_cd");
+            } else {
+                fire = first ? t_ >= missile_.readyAt : missileVolley_;
+                if (fire && first) {
+                    missile_.readyAt = t_ + get(mf, "missile_cd");
+                    missileVolley_ = true;
+                }
             }
-            deal(e, get(*missile_.fx, "missile_count") * get(*missile_.fx, "missile_max_hp") * e->maxHp,
-                 DamageType::True, SrcItems);
+            if (fire) {
+                const double range = get(mf, "missile_range");
+                const double flown = range > 0 ? std::clamp(len(e->pos - me_) / range, 0.0, 1.0) : 1.0;
+                deal(e, get(mf, "missile_count") * get(mf, "missile_max_hp") * flown * e->maxHp, DamageType::True, SrcItems);
+            }
         }
         if (!first) return;
         for (auto& p : abilityProcs_) {
