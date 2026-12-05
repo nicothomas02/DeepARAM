@@ -420,5 +420,7 @@
  "Recommended": "おすすめ",
  "Most popular": "最も人気",
  "Over 100% crit": "クリティカル100%超え",
- "Sell in this order, left first, for a non-crit item": "左から順に売り、クリティカルのないアイテムに替える"
+ "Sell in this order, left first, for a non-crit item": "左から順に売り、クリティカルのないアイテムに替える",
+ "estimated": "推定",
+ "estimated, few games": "推定、試合数が少ない"
 }
