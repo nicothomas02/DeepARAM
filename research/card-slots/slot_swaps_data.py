@@ -27,22 +27,38 @@ IDS = json.load(open("web/src/data/champion-ids.json"))
 # replacement needs 2%+ of the champion's games, so a 1% pick with a large but noisy lead (Akali's Cryptbloom, +2.0 pts
 # in 1%) doesn't take a card slot from a common item (Void Staff, +1.0 pts in 31%).
 MIN_PICK = 0.02
+# Nico 2026-12-05 ("Maybe move floor lower", Leona's Abyssal Mask at 1.0%, +2.6 +/- 1.1 over Sunfire): 1% to 2% picks
+# qualify too when their real lead is beyond noise (lower bound above zero, z >= 1.96); the simulator gates still apply.
+LOW_PICK = 0.01
 def pick(champ, i):
     try:
         rows = json.load(open(f"data/cn/builds/{IDS[champ]}.json"))["items"].get("other") or []
     except Exception:
         return 0
     return next((r.get("pick_rate", 0) for r in rows if r["items"][0] % 10000 == i % 10000), 0)
-for r in R:  # support role: the heal and shield given stands in for damage
-    if "heal" in r and ROLE.get(str(IDS[r["champ"]])) == "support":
+# The card's own style decides the metric and what may come in (Nico 2026-12-05: "Ap Seraphine build has her going
+# moonstone last"): a support-role champion is judged on heal and shield given only when its card is a support build
+# (most of its legendaries are support items); an AP or AD card is judged on damage, and a support-only item never
+# takes one of its slots (Seraphine's AP card had swapped Shadowflame for Moonstone on heal and shield given).
+SIM_ITEMS = {v["id"]: v for v in json.load(open("simulator/data/items.json"))["items"].values()}
+roles = lambda i: set((SIM_ITEMS.get(i % 10000) or SIM_ITEMS.get(i) or {}).get("roles") or [])
+boots = lambda i: (SIM_ITEMS.get(i % 10000) or SIM_ITEMS.get(i) or {}).get("slot") == "boots"
+def support_card(r):
+    leg = [i for i in r["core"] + r["full"] if not boots(i)]
+    return sum(roles(i) == {"support"} for i in leg) * 2 > len(leg)
+for r in R:  # support card: the heal and shield given stands in for damage
+    sup = ROLE.get(str(IDS[r["champ"]])) == "support" and support_card(r)
+    if "heal" in r and sup:
         r["dmg"] = r["heal"]
-    elif "dmg" in r and ROLE.get(str(IDS[r["champ"]])) == "support":
+    elif "dmg" in r and sup:
         r.pop("dmg")  # not rerun with the heal metric: no verdict
+    elif not support_card(r) and roles(r["l"]) == {"support"}:
+        r.pop("dmg", None)  # a support-only item doesn't take a damage card's slot
 GAIN = {"clear": 1, "even": 3}  # mix damage % the simulator must add, by real-data tier
 # the "even" tier rests on the simulator alone, so it must not lose time alive in any 5v5 team either (Shen's Jak'Sho
 # for Titanic Hydra: +2% alive in the mix, -6% to -7% against every full team)
 ok = [r for r in R if "dmg" in r and r["dmg"][0] >= GAIN[r.get("tier", "clear")] and r["alive"][0] >= -2 and min(r["dmg"][1:]) > -2
-      and (r.get("tier", "clear") == "clear" or min(r["alive"][1:]) >= -2) and r["f"] % 10000 not in ALLY | UNSTACKED and pick(r["champ"], r["l"]) >= MIN_PICK]
+      and (r.get("tier", "clear") == "clear" or min(r["alive"][1:]) >= -2) and r["f"] % 10000 not in ALLY | UNSTACKED and (pick(r["champ"], r["l"]) >= MIN_PICK or (pick(r["champ"], r["l"]) >= LOW_PICK and r.get("z", 0) >= 1.96))]
 best = {}
 for r in ok:
     k = (r["champ"], r["f"])

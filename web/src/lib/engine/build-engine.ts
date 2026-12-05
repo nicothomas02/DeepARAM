@@ -41,7 +41,7 @@ const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.74";
+export const ENGINE_VERSION = "1.4.75";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -1615,10 +1615,15 @@ export function pickBuild(base0: Named[], picks: Picks | null, k: Kinds | null, 
   // (ADAPt, escAPADe) or most of its holders switch type (typeSwitchAlone); any other trigger waits for a second signal:
   // another of that style's triggers, or an item of that style's core you own that the main build doesn't have.
   const mainItems = new Set(styles[0] ? [...styles[0][3], ...styles[0][4]].map(ownedId) : []);
+  // An item one of your augments calls for itself (its quest, its upgrade, its rush) is no second signal: you bought it
+  // because the plan said so (interaction sweep 2026-12-05: Ultra Hydra rushes Profane Hydra on Irelia, and buying it
+  // flipped her to the lethality niche build whose core holds it).
+  const pulled = (i: number) => taken.some((a) => !!QUEST_ITEMS[a]?.includes(i) || QUEST_REWARDS[a] === i || !!UPGRADES[a]?.includes(i)
+    || (() => { const v = AUGMENT_SHIFT[String(a)]?.[String(i)]; return !!v && rushPass(a, i, v) && v[0] >= RUSH_LIFT; })());
   const intent = (st: string, trig: number[]) =>
     !RULES.nicheIntent.on || taken.some((a) => trig.includes(a) && (TO_AP.has(a) || TO_AD.has(a) || typeSwitchAlone(a)))
     || taken.filter((a) => trig.includes(a)).length >= 2
-    || (styles.find(([y]) => y === st)?.[3] ?? []).some((i) => !mainItems.has(ownedId(i)) && owned.has(ownedId(i)));
+    || (styles.find(([y]) => y === st)?.[3] ?? []).some((i) => !mainItems.has(ownedId(i)) && owned.has(ownedId(i)) && !pulled(ownedId(i)));
   for (const id of taken) {
     // Niche builds (nicheBuilds): the champion's own niche style that this augment unlocks.
     if (RULES.nicheBuilds.on)

@@ -1672,6 +1672,9 @@ html[data-device="mobile"] .data-table th {
   .data-table.fit > .table-scroll .rank-col {
     display: table-cell;
     padding-right: 0;
+    /* Smaller numbers: with every champion shown, three-digit ranks (242) took the name column's room. */
+    font-size: 0.72rem;
+    letter-spacing: -0.02em;
   }
 
   .data-table.fit > .table-scroll th,
@@ -5255,15 +5258,6 @@ th > button[data-tip] {
 .app-stats-recent span.win { border-bottom-color: var(--good); }
 .app-stats-recent img { display: block; width: 100%; height: 100%; }
 .app-stats-recent span.loss img { filter: grayscale(0.6); }
-.app-stats-top { max-width: 26rem; display: grid; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
-.app-stats-top li { display: grid; grid-template-columns: 24px 1fr auto auto; align-items: center; gap: 0.6rem; font-size: 0.9rem; }
-.app-stats-top img { border-radius: 4px; }
-.app-stats-top a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg); text-decoration: none; font-weight: 600; }
-.app-stats-top a:hover { text-decoration: underline; }
-.app-stats-top small { color: var(--muted); }
-.app-stats-top b { min-width: 3.5em; text-align: right; font-variant-numeric: tabular-nums; }
-.app-stats-top b.wr-high { color: var(--good); }
-.app-stats-top b.wr-low { color: var(--bad); }
 
 /* Item page: simulated damage */
 .item-sim { margin-top: 1.5rem; }
@@ -7237,6 +7231,9 @@ html[data-view="detailed"] .wr-ci {
 /* What follows a champion's name in a table (DataTable NameMarks): style, badges and patch mark on one wrapping line. */
 .name-marks { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; margin-left: 0.4rem; vertical-align: middle; }
 .name-marks > small { margin-left: 0; line-height: 1.35; }
+/* Tier List pick rate with few games behind it (DataTable Column.fewKey). */
+.few-games { color: var(--gold); text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
+.build-mark .mark-style { width: 0.8rem; height: 0.8rem; margin-right: 0.2rem; vertical-align: -0.1rem; object-fit: contain; }
 /* Phones: smaller chips, so a style and Less played share one line under the name. */
 @media (max-width: 640px) {
   .name-marks { gap: 0.2rem; }

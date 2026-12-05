@@ -153,7 +153,8 @@ describe("every build style's path", () => {
     const { champList } = await import("@/lib/champions");
     const size = (c: { items: number[]; boots?: number; rest?: number[] }) => c.items.length + (c.boots !== undefined ? 1 : 0) + (c.rest?.length ?? 0);
     for (const { id } of champList()) for (const b of championPage(id)!.builds) expect(size(b.core), `${id} ${b.style}`).toBeLessThanOrEqual(6);
-  });
+    // every champion's page builds in turn: 5.4 s on CI (PR #1074), past vitest's 5 s default
+  }, 60_000);
   // Champion study 2026-11-28: the feed lists a champion's top two or three 3-item cores, so a style's share among
   // them showed AP Ezreal at 93% (41% of his typed buys are AP) and crit Ashe at 8%. Shares come from buys now.
   it("shares a champion's games between its builds as its players buy them", async () => {
@@ -165,7 +166,8 @@ describe("every build style's path", () => {
     const ez = championPage("Ezreal")!.builds;
     const ap = ez.find((b) => b.style === "ap");
     if (ap) expect(ap.share).toBeLessThan(0.7);
-  });
+    // builds every champion's page: past the 5 s default on a busy CI runner (12-05), like the other all-champion tests
+  }, 120000);
 });
 
 describe("champion card builds by style", () => {

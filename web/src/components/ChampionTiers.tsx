@@ -30,7 +30,7 @@ const DEEP: Column = {
   format: "deepscore",
   hint: TIER_HELP,
 };
-const NAME: Column = { key: "name", label: "Champion", format: "champion", markKey: "patch_mark", buildKey: "build", styleKey: "style", damageKey: "dmg", badgeKey: "badges" };
+const NAME: Column = { key: "name", label: "Champion", format: "champion", markKey: "patch_mark", buildKey: "build", styleKey: "style", damageKey: "dmg" };
 
 const CHANGE: Column = {
   key: "change",
@@ -55,7 +55,8 @@ const STANDARD: Column[] = [
   NAME,
   DEEP,
   { key: "win_rate", label: "Win rate", format: "pct", gamesKey: "sample" },
-  { key: "pick_rate", label: "Pick rate", format: "pct", phone: "wide" },
+  // No "?" on the standard pick rate header: it cost the name column its room on phones. The amber cell has its own hover.
+  { key: "pick_rate", label: "Pick rate", format: "pct", phone: "wide", fewKey: "few" },
 ];
 
 // Every stat in one table, the most useful on the left: rank, win and pick rates first, the finer numbers to the right.
@@ -64,7 +65,7 @@ const ADVANCED: Column[] = [
   NAME,
   DEEP,
   { key: "win_rate", label: "Raw win rate", format: "pct", gamesKey: "sample" },
-  { key: "pick_rate", label: "Pick rate", format: "pct" },
+  { key: "pick_rate", label: "Pick rate", format: "pct", fewKey: "few", hint: "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point." },
   {
     key: "score",
     label: "Confident win rate",
@@ -263,7 +264,8 @@ export default function ChampionTiers({
         tier_was: c.build ? null : (was?.tier ?? null),
         patch_mark: marks?.[c.name] ?? null,
         // Build badges follow the live patch's builds, so only with it in view.
-        badges: picked.has(live) ? (badges?.[c.build ? `${c.name}:${c.build}` : c.name] ?? null) : null,
+        // "Less played" and "Few games" tags gave way to a coloured pick rate (Nico 2026-12-05): amber when few games.
+        few: picked.has(live) && (badges?.[c.build ? `${c.name}:${c.build}` : c.name] ?? "").split(",").includes("low") ? 1 : null,
         games: one === live && activeBracket === "all" && g != null ? Math.round(g * (c.build_share ?? 1)) : null,
         archetype: (tags[c.name] ?? [])
           .filter((t) => tagInfo[t]?.kind !== "play")
@@ -606,6 +608,7 @@ export default function ChampionTiers({
         // Numbers sit next to the name, as on other stat tables; the class tags come last.
         <DataTable
           key={sort.key}
+          pageSize={1000}
           columns={[
             ...STANDARD,
             ...(showNext ? [{ ...NEXT, phone: "hide" as const }] : []),
@@ -628,6 +631,12 @@ export default function ChampionTiers({
           searchLabel="Find a champion"
           urlTab=""
         />
+      )}
+      {!missing && shownRows.some((r) => r.few) && (
+        <p className="patch-note">
+          <span className="few-games">{t("Amber")}</span>{" "}
+          {t("pick rate: fewer than 10,000 games behind the row, so its win rate could be off by about 1 point.")}
+        </p>
       )}
     </div>
   );

@@ -38,6 +38,8 @@ OUT = os.path.join(cm.HERE, "build_archetypes.json")
 MIN_SHARE = 0.03
 MAX_HALF_WIDTH = 0.03
 LATER = 5
+OWN_ITEM_MIN = 1000
+OWN_ITEM_SHARE = 0.005
 
 ROLE_STYLES = {"crit": ["crit"], "onhit": ["onhit"], "ap": ["ap"], "ap_onhit": ["ap", "onhit"], "ap_tank": ["ap", "tank"],
                "lethality": ["lethality"], "bruiser": ["fighter"], "ability_ad": ["fighter"], "ad": ["fighter"],
@@ -204,8 +206,11 @@ def champion(b, stats, matches, styles, aug_tags, min_share=MIN_SHARE, max_half=
             # Greaves at 0.5% of his boots).
             return next((r["items"] for r in rows if fits(r["items"], style, styles, kin=True) and r["pick_rate"] >= floor * top),
                         rows[0]["items"] if rows else [])
+        # later items are the champion's own: OWN_ITEM_MIN games and OWN_ITEM_SHARE of its games, the site-wide bar
+        # (lib/champion-page.ts; page review 2026-12-05: Kai'Sa's on-hit tab listed Spear of Shojin at 0.1%)
         later = [r["items"][0] for r in sorted(items.get("other") or [], key=lambda r: -r["pick_rate"])
-                 if len(r["items"]) == 1 and r["items"][0] not in core and fits(r["items"], style, styles)][:LATER]
+                 if len(r["items"]) == 1 and r["items"][0] not in core and fits(r["items"], style, styles)
+                 and r["pick_rate"] >= OWN_ITEM_SHARE and r.get("games", 0) >= OWN_ITEM_MIN][:LATER]
         out.append({"style": style, "share": round(share, 4), "games": n, "win_rate": round(wr, 4),
                      "lift": round(wr - champ_wr, 4), "starters": pick("starting"), "core": core,
                      "boots": pick("boots", BOOTS_FLOOR), "later": later, "augments_estimated": True})

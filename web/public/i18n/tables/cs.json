@@ -200,5 +200,7 @@
  "Shields": "Štíty",
  "Heals and shields for allies": "Léčení a štíty pro spojence",
  "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "Styl doporučeného buildu tohoto šampiona, s AP nebo AD, když styl neříká, jaké poškození většinou dává.",
- "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Buildy tohoto šampiona vyhrávají tak rozdílně, že každý má vlastní řádek. Odhadnuto z předmětů, které hráči daného buildu dokončí."
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Buildy tohoto šampiona vyhrávají tak rozdílně, že každý má vlastní řádek. Odhadnuto z předmětů, které hráči daného buildu dokončí.",
+ "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point.": "Podíl her s tímto šampionem (nebo buildem). Jantarová: méně než 10 000 her, takže míra výher se může lišit asi o 1 bod.",
+ "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "Za tímto řádkem je méně než 10 000 her, takže míra výher se může lišit asi o 1 bod."
 }

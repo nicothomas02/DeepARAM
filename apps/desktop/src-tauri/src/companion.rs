@@ -760,6 +760,7 @@ pub fn watch(app: AppHandle) {
                             what_mattered(&app, c.clone(), id);
                         }
                         let picks = block.as_ref().map(eog_augments).unwrap_or_default();
+                        crate::ingame::record_final(&app, &picks);
                         if !picks.is_empty() {
                             let js = format!("window.eogPicks && window.eogPicks({})", json!(picks));
                             crate::phone::push(&js);
