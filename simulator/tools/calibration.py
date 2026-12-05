@@ -53,25 +53,28 @@ R = os.path.dirname(SIM)
 sys.path.insert(0, HERE)
 from real_builds import load, real_build, spearman  # noqa: E402
 
-RESULTS = ["damage", "alive", "taken", "mitigated", "healing", "shielding", "heal_shield_out", "cc", "ally_gain", "move_speed",
-           "style"]
+RESULTS = ["damage", "alive", "taken", "mitigated", "healing", "shielding", "heal_shield_out", "cc", "ally_gain", "move_speed"]
 SUMMARY = {"damage": "damage_per_fight", "alive": "time_alive", "taken": "damage_taken", "mitigated": "damage_mitigated",
            "healing": "healing", "shielding": "shielding", "heal_shield_out": "heal_shield_out", "cc": "cc_seconds",
-           "ally_gain": "ally_gain", "move_speed": "bonus_move_speed", "style": "_build_style"}
+           "ally_gain": "ally_gain", "move_speed": "bonus_move_speed"}
 # Results with ONE coefficient for every role (Nico 2026-12-01, "Yes all" to disagreement question 1: one move-speed
 # value learned from every option that grants it, same for all champions). Fitted on all roles' pairs together, each
 # role keeping its own coefficients for the rest (a weighted ridge of strength SHARED_RIDGE); written into every role's
 # beta, so predict() reads it like any other. Held out 2026-12-03 (3,432 pairs): error 1.566 -> 1.554, direction on
 # clear pairs 63.5% -> 63.9%, rank 0.311 -> 0.320 (research/calibration-tests).
-# "style" is not a simulator result: it is the part of a pair's real gap that comes from WHO takes the option (Nico
+# REMOVED 2026-12-04 (Nico: "any gaps closed with misleading assumptions?"): a "style" input, which was not a
+# simulator result: the part of a pair's real gap that comes from WHO takes the option (Nico
 # 2026-12-03 deviation review: "augment value depends on the build path you're on"; Spell Split's public lift mixes AP
 # and crit Ashe). Per pair, sum over build styles of (share of holders in the style - champion's share) x (style's win
 # rate - champion's), in points: style shares and win rates from AramHex item holders (an item's own holders left out
 # of the win rates it uses), holders' lean from STYLE_AFFINITY (tools/build_style_affinity.py, archive, pooled over
 # champions). One shared coefficient; simulator summaries never carry it, so predict() gives an option's value within
 # the build style it is played in. Held out 2026-12-03 (3,432 pairs): error 1.554 -> 1.490, direction on clear pairs
-# 63.8% -> 65.1%, rank 0.315 -> 0.346 (research/calibration-tests).
-SHARED = ("move_speed", "style")
+# 63.8% -> 65.1%, rank 0.315 -> 0.346. That gain was leakage: the held-out champion's own real build-style win rates
+# went into its graded predictions (45% of the held-out skill, 13.0 vs 7.3; coefficient 2.2 where a pure selection
+# correction would be 1), and as a fit-only control it changed the simulator-only error by 0.005 (1.401 -> 1.396).
+# The style helpers below stay for tools/build_style_affinity.py (research/calibration-tests).
+SHARED = ("move_speed",)
 SHARED_RIDGE = 30.0
 STYLE_AFFINITY = os.path.join(R, "research", "selection-bias", "style-affinity.json")
 STYLES = ("crit", "onhit", "lethality", "ap", "fighter", "tank")
@@ -295,12 +298,8 @@ def pairs(trials, extra):
 
 
 def design(rows, clip=None, patch=None):
-    """Per champion: its result scales, and each pair's centred change and centred real lift (points). With `patch`,
-    the "style" input is each pair's build-style part of the real gap (style_offsets); else 0."""
+    """Per champion: its result scales, and each pair's centred change and centred real lift (points)."""
     scales, out = {}, []
-    si = RESULTS.index("style")
-    offs = style_offsets(patch) if patch else {}
-    cid = {c["id"]: c["champion_id"] for c in json.load(open(os.path.join(SIM, "data", "champions.json")))["champions"]}
     by = defaultdict(list)
     for r in rows:
         by[r["champ"]].append(r)
@@ -317,8 +316,6 @@ def design(rows, clip=None, patch=None):
             if len(ks) < (MIN_CORES if kind == "core" else MIN_PAIRS):
                 continue
             xs = [change(r["with"], r["without"], scales[c], clip) for r in ks]
-            for r, x in zip(ks, xs):
-                x[si] = offs.get(cid.get(c), {}).get((kind, r["key"]), 0.0)
             mx = [st.mean(x[i] for x in xs) for i in range(len(RESULTS))]
             my = st.mean(r["lift"] for r in ks)
             for r, x in zip(ks, xs):
