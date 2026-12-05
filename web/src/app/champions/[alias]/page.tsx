@@ -24,7 +24,7 @@ import { championBrackets } from "@/lib/brackets";
 import { buildWhy } from "@/lib/why-best";
 import ChampionShowcase from "@/components/ChampionShowcase";
 import { notFound } from "next/navigation";
-import { championAliases, championSummary, champList, type RadarAxis } from "@/lib/champions";
+import { championAliases, championSummary, champList, styleDeepScores, tierListBuildScores, type RadarAxis } from "@/lib/champions";
 import { TfCard, TfPerf, TfStrip, TfTier, TimeframePicker } from "@/components/champion/Timeframe";
 import { historyPatches } from "@/lib/champion-history";
 import { matchesByPatch } from "@/lib/sample";
@@ -1062,6 +1062,17 @@ export default async function ChampionPage({
             // p.recommended is the balanced card core (core[0], as the apps show it) or a core that beats it on DeepScore;
             // Most popular is the core as players build it (p.popular, before the balance swaps), else core[0].
             const rec = p.recommended;
+            // Tabs show the Tier List's DeepScore (Nico 2026-12-05: Braum's Recommended Tank read 35 beside his Tier List
+            // row's 38, Ahri's 34 beside 63). The champion's own build reads its Tier List score (its build row's, where
+            // the Tier List splits the champion); another style is scored like a Tier List build row (lib/champions.ts).
+            const listed = tierListBuildScores(c.alias);
+            const scored = styleDeepScores(c.alias, p.builds.map((b) => ({ style: b.style, share: b.share, winRate: b.winRate })));
+            const champScore = (style?: string | null) => (style ? listed[style] : undefined) ?? c.deepScore;
+            const tabScore = (b: (typeof p.builds)[number]) => (b.main ? champScore(b.style) : listed[b.style] ?? scored[b.style]) ?? b.deepScore;
+            const mainScore = champScore(rec?.style ?? p.builds.find((b) => b.main)?.style ?? p.popularStyle);
+            // A niche build is estimated; when it still reads above the champion's own build, the tab says why: its
+            // number stands on a small share of games (Braum's enchanter build, 2.9% of his games: 63 vs Tank 38).
+            const nicheNote = (b: (typeof p.builds)[number]) => ((tabScore(b) ?? 0) > (mainScore ?? 0) ? "estimated, few games" : "estimated");
             const popularOf = (c: typeof bestCore) => (rec && p.popular && c === p.core[0] ? p.popular : c);
             const multi = p.builds.length > 1;
             const augs0 = multi ? styleAugs(p.builds[0].augments) : pickRows;
@@ -1072,7 +1083,7 @@ export default async function ChampionPage({
               style: rec.style,
               // The style named is the Recommended build's own (its items), not the first style tab's: Briar's
               // Recommended has no crit items, yet her first style is crit (Nico 2026-12-05).
-              share: `${rec.style ? `${buildLabel(rec.style)} · ` : ""}DeepScore ${rec.core.deepScore ?? "–"}`,
+              share: `${rec.style ? `${buildLabel(rec.style)} · ` : ""}DeepScore ${champScore(rec.style) ?? rec.core.deepScore ?? "–"}`,
               panel: cardTiles(rec.start ?? bestStart, augs0, skill0, buildPlan(rec.core, rec.situational, rec.rush, rec.augmentSwaps, multi ? 0 : null), multi),
             };
             // Without a separate Recommended tab, the first style (highest DeepScore) is the recommended one and the most
@@ -1089,10 +1100,11 @@ export default async function ChampionPage({
               // No "Less played" or "Few games" tags on the tabs (Nico 2026-12-05): each tab shows its share of games.
               share:
                 k === 0 && rec
-                  ? `DeepScore ${popularOf(b.core).deepScore ?? b.deepScore}`
+                  ? `DeepScore ${champScore(shown[i]) ?? popularOf(b.core).deepScore ?? b.deepScore}`
                   : b.niche
-                    ? `${pct(b.share)} of games · DeepScore ${b.deepScore} · estimated`
-                    : `${pct(b.share)} · DeepScore ${b.deepScore}`,
+                    ? `${pct(b.share)} of games · DeepScore ${tabScore(b)} ·`
+                    : `${pct(b.share)} · DeepScore ${tabScore(b)}`,
+              note: b.niche && !(k === 0 && rec) ? nicheNote(b) : undefined,
               panel: cardTiles(
                 b.start,
                 styleAugs(b.augments),
@@ -1111,7 +1123,7 @@ export default async function ChampionPage({
               <StyleTabs
                 whole
                 param="build"
-                tabs={[recTab, { key: "popular", label: "Most popular", style: p.popularStyle, named: true, share: `DeepScore ${plainCore?.deepScore ?? "–"}`, panel: plain }]}
+                tabs={[recTab, { key: "popular", label: "Most popular", style: p.popularStyle, named: true, share: `DeepScore ${champScore(p.popularStyle) ?? plainCore?.deepScore ?? "–"}`, panel: plain }]}
               />
             ) : (
               plain

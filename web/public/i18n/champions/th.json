@@ -391,5 +391,7 @@
  "Recommended": "แนะนำ",
  "Most popular": "ยอดนิยมที่สุด",
  "Over 100% crit": "คริเกิน 100%",
- "Sell in this order, left first, for a non-crit item": "ขายตามลำดับนี้ เริ่มจากซ้าย แล้วซื้อไอเทมที่ไม่มีคริแทน"
+ "Sell in this order, left first, for a non-crit item": "ขายตามลำดับนี้ เริ่มจากซ้าย แล้วซื้อไอเทมที่ไม่มีคริแทน",
+ "estimated": "ประมาณการ",
+ "estimated, few games": "ประมาณการ, เกมน้อย"
 }

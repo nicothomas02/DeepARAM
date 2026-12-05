@@ -6,7 +6,7 @@ import { champName, livePatch } from "./highlights";
 import { localAsset } from "./assets";
 import { official } from "./dd-swap";
 import { readRepoCsv, readRepoJson } from "./repo-data";
-import { champStats, type ChampStats, type PatchRow } from "./tiers";
+import { champStats, type ChampStats, type PatchRow, type TierSplits } from "./tiers";
 import { statRanges, type RangeKey, type StatRange } from "./stat-ranges";
 import { matchesByPatch } from "./sample";
 import { radarFor, type RadarAxis } from "./radar";
@@ -118,6 +118,8 @@ export type ChampionSummary = {
   patch: string | null;
   prev: string | null;
   tier?: string;
+  /** The champion's Tier List DeepScore on the live patch. */
+  deepScore?: number;
   rank?: number;
   of: number;
   winRate?: number;
@@ -158,6 +160,7 @@ export function championSummary(alias: string): ChampionSummary | null {
     patch,
     prev,
     tier: me?.tier,
+    deepScore: me?.deepScore,
     rank: me?.rank,
     of: live.length,
     winRate: me?.win_rate,
@@ -201,4 +204,33 @@ export function championRanges(alias: string): ChampionRangeStats[] {
     const me = stats[at];
     return [{ ...r, tier: me.tier, rank: at + 1, of: stats.length, winRate: me.win_rate, pickRate: me.pick_rate, games: me.sample, radar: radarFor(alias, stats) }];
   });
+}
+
+/**
+ * DeepScores on the Tier List's scale for a champion's build styles (Nico 2026-12-05: Braum's tabs read Tank 35 while
+ * his Tier List row read 38; Ahri's 34 vs 63). Each style is scored like a Tier List build row (lib/tiers.ts): the
+ * champion's live-patch win rate plus the style's lead over the champion's average build, on the style's share of its
+ * games, graded against every champion so no champion's own score moves. A style the Tier List already splits off
+ * (data/estimates/tier_splits.json) takes that row's lead and share, so the two pages agree.
+ */
+export function styleDeepScores(alias: string, styles: { style: string; share: number; winRate: number }[]): Record<string, number> {
+  const patch = livePatch();
+  if (!patch || !styles.length) return {};
+  const shared = styles.reduce((t, b) => t + b.share, 0);
+  const avg = shared > 0 ? styles.reduce((t, b) => t + b.share * b.winRate, 0) / shared : 0;
+  const split = readRepoJson<{ patch: string; champions: TierSplits }>("data/estimates/tier_splits.json");
+  const listed = split?.patch === patch ? (split.champions[String(IDS[alias])] ?? []) : [];
+  const builds = styles.map((b) => listed.find((x) => x.style === b.style) ?? { style: b.style, share: Math.min(1, Math.max(b.share, 1e-4)), lead: b.winRate - avg });
+  const rows = champStats(patchRows(), new Set([patch]), matchesByPatch(), false, undefined, { [alias]: builds }, 0);
+  return Object.fromEntries(rows.filter((r) => r.name === alias && r.build).map((r) => [r.build!, r.deepScore]));
+}
+
+/** The Tier List's own rows for a champion's builds when it splits them (data/estimates/tier_splits.json), by style. */
+export function tierListBuildScores(alias: string): Record<string, number> {
+  const patch = livePatch();
+  const split = readRepoJson<{ patch: string; champions: TierSplits }>("data/estimates/tier_splits.json");
+  const mine = split?.patch === patch ? split.champions[String(IDS[alias])] : undefined;
+  if (!patch || !mine) return {};
+  const rows = champStats(patchRows(), new Set([patch]), matchesByPatch(), false, undefined, { [alias]: mine });
+  return Object.fromEntries(rows.filter((r) => r.name === alias && r.build).map((r) => [r.build!, r.deepScore]));
 }

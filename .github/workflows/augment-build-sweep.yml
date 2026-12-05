@@ -63,12 +63,21 @@ jobs:
           wc -l "$out"
           python3 research/breakpoints/conv_analyse.py "$out" > "research/breakpoints/${{ inputs.augs }}_flips.txt"
           head -3 "research/breakpoints/${{ inputs.augs }}_flips.txt"
+          # The merged rows, compressed, as one artifact (wide: 351 MB of rows, 13 MB gzipped); readers take .jsonl.gz too.
+          gzip -9 -c "$out" > "${{ inputs.augs }}_sweep.jsonl.gz"
+          ls -l "$out" "${{ inputs.augs }}_sweep.jsonl.gz"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ inputs.augs }}_sweep
+          path: ${{ inputs.augs }}_sweep.jsonl.gz
+          retention-days: 90
       - name: Commit results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # rows over GitHub's 100 MB file limit (wide: 335 MB) stay in this run's shard artifacts only
-          for f in research/breakpoints/*_sweep.jsonl; do if [ "$(stat -c%s "$f")" -lt 95000000 ]; then git add "$f"; fi; done
+          # Rows over GitHub's 100 MB file limit (wide: 335 MB) never go in the commit: they stay in this run's
+          # artifacts (the shards and the gzipped merge above). Dec 4's wide run failed here pushing them (#1038 fix).
+          for f in research/breakpoints/*_sweep.jsonl; do if [ "$(stat -c%s "$f")" -lt 95000000 ]; then git add "$f"; else echo "kept out of the commit (over 95 MB): $f"; fi; done
           git add research/breakpoints/*_flips.txt
           if ! git diff --cached --quiet; then
             git commit -m "Augment build sweep (${{ inputs.augs }}, simulator)"

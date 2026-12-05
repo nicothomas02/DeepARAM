@@ -391,5 +391,7 @@
  "Recommended": "Önerilen",
  "Most popular": "En popüler",
  "Over 100% crit": "%100 kritik üstü",
- "Sell in this order, left first, for a non-crit item": "Bu sırayla sat, önce soldaki, kritik olmayan bir eşya için"
+ "Sell in this order, left first, for a non-crit item": "Bu sırayla sat, önce soldaki, kritik olmayan bir eşya için",
+ "estimated": "tahmini",
+ "estimated, few games": "tahmini, az oyun"
 }
