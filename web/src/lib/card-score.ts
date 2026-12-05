@@ -183,6 +183,15 @@ export function priorLeads(list: LeadRow[], mu: (id: number) => number, fit: Fit
 /** Share of the most common row's pick rate a row needs to lead a list (FOLLOWED). */
 export const MIN_FOLLOWING = 0.25;
 /**
+ * Real games at which a six-item build may lead on DeepScore whatever share of players follow it: the site's Few-games
+ * threshold, where a win rate is good to about 1 point (Nico's standing rules 2026-12-05: "default = highest DeepScore
+ * regardless of popularity", "ahead of the meta"; Yunara's 27k-game Bloodthirster build). MIN_FOLLOWING applies below it.
+ */
+export const LEAD_GAMES = 10_000;
+/** Whether a build row may lead: MIN_FOLLOWING of the most common row's pick rate, or LEAD_GAMES real games. */
+export const hasFollowing = (r: { pickRate: number; games?: number; pooled?: Pooled }, top: number): boolean =>
+  r.pickRate >= MIN_FOLLOWING * top || (gamesOf(r) ?? 0) >= LEAD_GAMES;
+/**
  * Real games a row needs to lead an item, boots, spell-pair or core list (Nico chose 2026-11-24, "maybe consider flat
  * sample size minimum instead of percentage requirement"), counted as the games its DeepScore stands on (pooled where
  * earlier patches are pooled in). Next-patch backtest (analysis/scoring/following_sweep.py, bound rule) of the card's
@@ -516,7 +525,7 @@ export function realFullPicks<T extends ItemRow>(
   const holds = (r: ItemRow, ids: number[]) => ids.every((i) => r.items.some((j) => n(j) === n(i)));
   const top = Math.max(0, ...builds.map((r) => r.pickRate));
   // the build's items past the core must fit the core (fits: champion-page critFits), else the next followed build
-  const fol = builds.filter((r) => r.items.length >= size && r.pickRate >= MIN_FOLLOWING * top
+  const fol = builds.filter((r) => r.items.length >= size && hasFollowing(r, top)
     && r.items.every((i) => core.items.some((c) => n(c) === n(i)) || isBoots(i) || fits(i)));
   const byScore = (a: ItemRow, b: ItemRow) => (b.deepScore ?? 0) - (a.deepScore ?? 0);
   const withCore = fol.filter((r) => holds(r, core.items)).sort(byScore);
