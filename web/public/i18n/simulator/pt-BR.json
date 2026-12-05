@@ -312,5 +312,12 @@
  "INVULNERABLE": "INVULNERÁVEL",
  "UNTARGETABLE": "IMPOSSÍVEL DE ALVEJAR",
  "INVISIBLE": "INVISÍVEL",
- "CAMOUFLAGED": "CAMUFLADO"
+ "CAMOUFLAGED": "CAMUFLADO",
+ "Team size": "Tamanho do time",
+ "Fill both teams with random champions": "Preencher os dois times com campeões aleatórios",
+ "Leaderboards": "Rankings",
+ "Simulated builds": "Builds simuladas",
+ "Tuning": "Ajuste",
+ "Accuracy": "Precisão",
+ "How it works": "Como funciona"
 }

@@ -122,5 +122,15 @@
  "Draw Your Sword makes a ranged champion count as melee.": "Zieh dein Schwert macht einen Fernkampf-Champion zum Nahkämpfer.",
  "Fun builds": "Spaß-Builds",
  "Amber": "Bernsteinfarbene",
- "pick rate: fewer than 10,000 games behind the row, so its win rate could be off by about 1 point.": "Pickrate: weniger als 10.000 Spiele hinter der Zeile, die Siegrate kann um etwa 1 Punkt abweichen."
+ "pick rate: fewer than 10,000 games behind the row, so its win rate could be off by about 1 point.": "Pickrate: weniger als 10.000 Spiele hinter der Zeile, die Siegrate kann um etwa 1 Punkt abweichen.",
+ "{n} games": "{n} Spiele",
+ "Team shapes": "Team-Aufbauten",
+ "None: {tag}": "Keiner: {tag}",
+ "Frontline": "Frontlinie",
+ "Frontline ×1": "Frontlinie ×1",
+ "Frontline ×2+": "Frontlinie ×2+",
+ "Teams like this won {p}%": "Solche Teams gewannen {p} %",
+ "Teams like this won {p}% (± {r} points, 95% range) of {n} games": "Solche Teams gewannen {p} % (± {r} Punkte, 95-%-Bereich) von {n} Spielen",
+ "From {n} whole teams in real games. Teams built like this won this often; that doesn't mean the shape is why. Shapes with fewer than {min} games are left out.": "Aus {n} ganzen Teams in echten Spielen. So aufgebaute Teams gewannen so oft; das heißt nicht, dass es am Aufbau liegt. Aufbauten mit weniger als {min} Spielen fehlen.",
+ "Each augment's DeepScore compares it with the others of its rarity.": "Der DeepScore jedes Augments vergleicht es mit den anderen seiner Seltenheit."
 }

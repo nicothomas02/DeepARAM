@@ -312,5 +312,12 @@
  "INVULNERABLE": "무적",
  "UNTARGETABLE": "대상 지정 불가",
  "INVISIBLE": "투명",
- "CAMOUFLAGED": "위장"
+ "CAMOUFLAGED": "위장",
+ "Team size": "팀 인원",
+ "Fill both teams with random champions": "양 팀을 무작위 챔피언으로 채우기",
+ "Leaderboards": "순위표",
+ "Simulated builds": "시뮬레이션 빌드",
+ "Tuning": "조정",
+ "Accuracy": "정확도",
+ "How it works": "작동 방식"
 }

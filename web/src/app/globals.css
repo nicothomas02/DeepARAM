@@ -1716,11 +1716,12 @@ html[data-device="mobile"] .data-table th {
     gap: 0.45rem;
   }
 
-  /* A name too long for the room left wraps onto a second line, breaking inside a word only when it must. */
+  /* A name too long for the room left wraps onto a second line between words, never inside one ("Bloodthirst|er" at
+     373px, 2026-12-05): the longest word sets the name column's least width and the number columns shrink instead. */
   .data-table.fit > .table-scroll .champ .nm {
     min-width: 0;
     white-space: normal;
-    overflow-wrap: break-word;
+    overflow-wrap: normal;
     line-height: 1.25;
   }
 }
@@ -6319,16 +6320,11 @@ html[data-view="simple"] [data-detailed] {
   }
 }
 
-/* Augment tables on phones: the row number gives way (the tier letter keeps the order) and the icon shrinks a little,
-   so augment names get the room. */
+/* Augment tables on phones: the row number gives way so augment names get the room. The icon keeps the items' 24px
+   (2026-12-05: at 20px the augment art read as a 14px glyph, hard to tell apart). */
 @media (max-width: 640px) {
   .data-table.fit > .table-scroll table:has(td.aug-col) .rank-col {
     display: none;
-  }
-
-  .data-table.fit > .table-scroll td.aug-col img {
-    width: 20px;
-    height: 20px;
   }
 
   .data-table.fit > .table-scroll td.aug-col .champ {
@@ -7017,6 +7013,38 @@ html[data-view="detailed"] .wr-ci {
   font-size: 13px;
   color: var(--muted);
 }
+/* Full teams > Team shapes (FullTeams.tsx TeamShapes): the shape's tag chips, then how teams like it did. */
+.ft-row.ts-row {
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 14rem);
+}
+.ts-tags {
+  flex-wrap: wrap;
+}
+.arch-tag.ts-off {
+  opacity: 0.35;
+  text-decoration: line-through;
+}
+.ts-won {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 0.5rem;
+  align-items: center;
+}
+.ts-won .ft-bar {
+  grid-column: 1 / -1;
+  background: var(--raised);
+}
+.ts-won small {
+  font-size: 13px;
+}
+.ts-won .ts-n {
+  color: var(--muted);
+}
+@media (max-width: 700px) {
+  .ft-row.ts-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 
 /* Tier List > HEARTSTEEL (components/Heartsteel.tsx): the six stickers ranked on their own, as cards above the table. */
 .hs-stickers {
@@ -7316,3 +7344,37 @@ html[data-view="detailed"] .wr-ci {
 .sim-acc-delta.down { color: var(--bad); }
 
 .sim-acc-off { color: var(--bad); font-weight: 600; }
+
+/* Home > Best items: the anti-heal and Serpent's Fang link (page.tsx), each item's icon and its top 3 champions. */
+.home-bw {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+  font-size: 14px;
+}
+.home-bw-set {
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+.home-bw-set .icon + .icon {
+  border-radius: 50%;
+}
+.home-bw-text {
+  color: var(--muted);
+}
+.home-bw:hover .home-bw-text {
+  color: var(--accent);
+}
+
+/* Simulator > Fight (components/SimFight.tsx): the size presets above the fight. */
+.sim-sizes {
+  display: inline-flex;
+  margin-bottom: 0.75rem;
+}

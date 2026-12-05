@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/meta";
-import Embed from "@/components/Embed";
 import Intro from "@/components/Intro";
 import { T } from "@/components/I18n";
 import { text } from "@/lib/content";
 import Pending from "@/components/Pending";
 import SimBuildsTable, { type SimBuild } from "@/components/SimBuildsTable";
-import SimReplayEmbed from "@/components/SimReplayEmbed";
+import SimFight from "@/components/SimFight";
 import SubTabs from "@/components/SubTabs";
 import Link from "next/link";
 import { AccuracyTab, TuningTab } from "@/components/SimAnalysisTabs";
@@ -46,26 +45,14 @@ export default function SimulatorPage() {
   const hasReplays = repoHas(`${VIEWER}/replay-data/index.json`);
 
   const tabs = [];
-  if (hasReplays) {
+  // One Fight tab (2026-12-05): size presets 1v1, 2v2, 3v3 and 5v5 (components/SimFight.tsx). The old 2v2 and
+  // Teamfight tabs' links open it at 2v2 and 5v5.
+  if (hasReplays || repoHas(`${VIEWER}/team.html`)) {
     tabs.push({
       id: "replays",
-      label: "1v1",
-      content: <SimReplayEmbed />,
-    });
-  }
-  if (repoHas(`${VIEWER}/team.html`)) {
-    // The same teamfight page with both teams fixed at two.
-    tabs.push({
-      id: "2v2",
-      label: "2v2",
-      lazy: true,
-      content: <Embed src="/embed/simulator/team.html?size=2" title="Mayhem 2v2" minHeight={900} />,
-    });
-    tabs.push({
-      id: "teamfight",
-      label: "Teamfight",
-      lazy: true,
-      content: <Embed src="/embed/simulator/team.html" title="Mayhem teamfight" minHeight={1100} />,
+      label: "Fight",
+      aliases: ["2v2", "teamfight"],
+      content: <SimFight />,
     });
   }
   // The leaderboards have their own page now (/simulator/leaderboards, a tab per stat); this tab keeps old links working.
@@ -116,7 +103,7 @@ export default function SimulatorPage() {
         </T>
       </Intro>
       {tabs.length ? (
-        <SubTabs tabs={tabs} />
+        <SubTabs tabs={tabs} ns="simulator" />
       ) : (
         <Pending pr={4}>
           The simulator is in the repo, but its results haven&apos;t been generated for the site yet. See
