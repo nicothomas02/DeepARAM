@@ -3,6 +3,11 @@
 export type TagKind = "class" | "sub" | "play";
 export type TagInfo = Record<string, { color: string; meaning: string; kind: TagKind }>;
 
+/** Kinds of tag a champion row shows (class and subclass), and kinds the "Filter by tags" fold offers: every kind a
+ *  row shows, plus playstyles (Nico 2026-12-05: rows showed subclasses the fold didn't offer). */
+export const ROW_TAG_KINDS: TagKind[] = ["class", "sub"];
+export const FILTER_TAG_KINDS: TagKind[] = [...ROW_TAG_KINDS, "play"];
+
 /** The tags in a set, grouped by kind in display order. */
 export function tagsByKind(info: TagInfo): Record<TagKind, string[]> {
   const out: Record<TagKind, string[]> = { class: [], sub: [], play: [] };

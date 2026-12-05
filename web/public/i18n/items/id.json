@@ -117,5 +117,6 @@
  "{v} heals and shields": "{v} heal dan shield",
  "{v} crowd control": "{v} crowd control",
  "Where this item ranks among each champion's ten most held items, judged on what that champion's role builds items for: the simulator runs its real build with and without each item, and each role's mix of damage, damage taken, crowd control, healing and shields is fitted on real item win rates (patch {patch}). A role whose mix doesn't beat damage alone on two patches is judged on damage.": "Peringkat item ini di antara sepuluh item yang paling sering dipegang tiap champion, dinilai dari tujuan role-nya membangun item: simulator menjalankan build aslinya dengan dan tanpa tiap item, dan campuran damage, damage diterima, crowd control, heal, dan shield untuk tiap role disesuaikan dengan win rate item yang nyata (patch {patch}). Role yang campurannya tidak mengalahkan damage saja di dua patch dinilai dari damage.",
- "Best case: the simulator uses this item's active perfectly in every fight, so its rank here is an upper bound.": "Kasus terbaik: simulator memakai aktif item ini dengan sempurna di setiap pertarungan, jadi peringkatnya di sini adalah batas atas."
+ "Best case: the simulator uses this item's active perfectly in every fight, so its rank here is an upper bound.": "Kasus terbaik: simulator memakai aktif item ini dengan sempurna di setiap pertarungan, jadi peringkatnya di sini adalah batas atas.",
+ "Used for": "Untuk"
 }
