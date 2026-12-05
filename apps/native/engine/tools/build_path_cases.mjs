@@ -69,7 +69,7 @@ const W = {
   ownBuild: (bought, p, k, taken, want) => E.ownBuild(listOrUndef(bought), p, k, rulesOf(taken), want),
   pickBuild: (base0, p, k, champ, taken, own, rtaken, forced, baseStyle, bought) => E.pickBuild(base0, p, k, champ, taken, owned(own), rulesOf(rtaken), forced, baseStyle, listOrUndef(bought)),
   laterPicks: (champ, own, taken) => E.laterPicks(champ, owned(own), rulesOf(taken)),
-  buyNow: (k, next, own, gold) => E.buyNow(k, next, owned(own), gold),
+  buyNow: (k, next, own, gold, champ, heal) => E.buyNow(k, next, owned(own), gold, champ ?? undefined, heal ?? undefined),
   skillUp: (order, pts, level, taken, champ, eCap, split, ranks) => E.skillUp(listOrUndef(order), pts, level, taken, champ, eCap ?? undefined, listOrUndef(split), listOrUndef(ranks)),
   whyBest: (id, champ, name, taken, why, profiles, ts) => E.whyBest(id, champ, name, taken, why, profiles, listOrUndef(ts)),
   luckyBuild: (champ) => E.luckyBuild(champ),
@@ -222,7 +222,7 @@ for (const champ of champs) {
     const baseStyle = maybe(0.3, pick([champ.builds?.[0]?.style ?? null, pick(STYLES)]));
     call("pickBuild", [base0, P, K, champ.id, taken, ownSet, taken, forced, baseStyle, rnd() < 0.9 ? champ.bought : null]);
     const next = pick([...core, ...all]);
-    call("buyNow", [K, next ?? 3031, sample([...parts, ...(kinds.recipes[next]?.[2] ?? [])], 2), Math.floor(rnd() * 3500)]);
+    call("buyNow", [K, next ?? 3031, sample([...parts, ...(kinds.recipes[next]?.[2] ?? [])], 2), Math.floor(rnd() * 3500), rnd() < 0.8 ? champ.id : null, rnd() < 0.3]);
     const gameItems = sample([...core, ...sample(finished, 3), ...sample(parts, 2)], Math.floor(rnd() * 6));
     const allies = sample(fitIds, 4).map((a) => ({ champ: a, level: 1 + Math.floor(rnd() * 18) }));
     if (rnd() < 0.2) allies[0].champ = "Ornn";

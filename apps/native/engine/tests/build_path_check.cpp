@@ -124,7 +124,7 @@ const std::map<std::string, Fn>& table() {
          return eng::pick_build(a[0], a[1], a[2], js::to_string(a[3]), eng::ids(a[4]), owned(a[5]), rules_of(a[6]), a[7], a[8], undef_if_null(a[9]));
        }},
       {"laterPicks", [](const Val& a) { return eng::later_picks(a[0], owned(a[1]), rules_of(a[2])); }},
-      {"buyNow", [](const Val& a) { return eng::buy_now(a[0], a[1].num(), owned(a[2]), a[3].num()); }},
+      {"buyNow", [](const Val& a) { return eng::buy_now(a[0], a[1].num(), owned(a[2]), a[3].num(), a[4].is_str() ? a[4].str() : std::string(), a[5].truthy()); }},
       {"skillUp", [](const Val& a) {
          return Val(eng::skill_up(undef_if_null(a[0]), a[1], a[2].num(), eng::ids(a[3]), js::to_string(a[4]), a[5].is_null() ? 5 : a[5].num(), undef_if_null(a[6]),
                                   undef_if_null(a[7])));

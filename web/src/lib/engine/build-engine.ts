@@ -38,12 +38,13 @@ import { COMBO_CAP, COMBO_ODDS } from "./combo";
 import breakpointData from "../../data/breakpoints.json";
 import penBreakpointData from "../../data/pen-breakpoints.json";
 import bootsTradeoffData from "../../data/boots-tradeoff.json";
+import partRanksData from "../../data/part-ranks.json";
 import BUY_SLOT_DATA from "../../data/item-buy-slot.json";
 const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.76";
+export const ENGINE_VERSION = "1.4.78";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -165,6 +166,7 @@ export const RULES: Record<string, Rule> = {
   swapKeepsPulled: { source: "data", on: true, why: "An augment's swap that clashes or substitutes with nothing takes the last open slot whose item no other augment you took calls for (augment pairs, quests, converters, archive pulls); with none, it stays an option. Real replay 2026-11-28: Shen with Armored Impact lost Thornmail to an estimated Jak'Sho swap." },
   swapLastSlot: { source: "assumption", on: true, why: "A swap that clashes or substitutes with nothing replaces the last open slot. Display rule, Nico approved 2026-11-23." },
   shopTips: { source: "assumption", on: true, why: "Sell tip at 6 full slots (Stat Bonus takes none; not when you hold a part of the next item): a starter or stray part first, then a finished item off the path; buy-now names the priciest affordable part. Nico approved 2026-11-23." },
+  partPick: { source: "data", on: true, why: "Short of the next item on death, which of its parts to buy (Nico 2026-12-05: 'Not sure if app tells what components to buy if full item can't be purchased on death ... data if possible, simulator, and utility (unique items often should be priority but not always)'; he chose the full rule). Before, the priciest affordable part: real players buy that one 80% of the time, the rest mostly a part with a passive or anti-heal first (archive timelines, 45,252 part buys: Sheen first toward Trinity Force 59%, Oblivion Orb toward Morellonomicon 85%, Executioner's Calling toward Mortal Reminder 74%), and the app said nothing in 27% of part buys, when no direct part was affordable. Now any part of the recipe you don't own (a part's own parts too, priced less what you hold of it): an anti-heal part first when 2+ enemies heal a lot and no ally applies anti-heal steadily (the counterInCore test); then the simulator's order for the champion (data/part-ranks.json, research/death-shopping/part_ranks.py: each part added to the card items before it, at the level players finish that many items, role-weighted five-enemy fights), parts within its noise keeping the order real players buy them in; else the price. Gold left after the first buys a second part. Estimated." },
   // No evidence either way: off until a test passes (Nico 2026-11-23, apply defaults).
   upgradeNext: { source: "assumption", on: false, why: "'Upgrade X' means buy X next. Off: augmentShift moves items by how much earlier holders really buy them." },
   augmentItemsOwn: { source: "data", on: true, why: "An item an augment brings in (augmentItems, augmentShift) must be one this champion's own players build (bought: 1,000+ games and 0.5%+ of its games, the ownStyleBuild bar). The augment -> item patterns are measured over all champions, so First-Aid Kit put Ardent Censer and Moonstone into Annie (130 and 210 games, 0.1%), Diana and Shyvana (none) and Windspeaker's Blessing put Moonstone and Dawncore into Mordekaiser (31 and 63). Nico 2026-11-30: 'The tag-only flips don't look right either.' Upgrade augments and the owner's picks are unaffected." },
@@ -1782,14 +1784,41 @@ export function laterPicks(champ: OverlayChamp | undefined, owned: Set<number>, 
   return out.length ? out : null;
 }
 
-/** What your gold buys now toward the next item: the item itself, else its priciest missing part you can afford. */
-export function buyNow(k: Kinds, nextId: number, owned: Set<number>, gold: number): { id: number; name: string; whole: boolean; cost?: number } | null {
+/** partPick: the simulator's order of each card item's parts, by champion (research/death-shopping/part_ranks.py). */
+const PART_RANKS = (partRanksData as unknown as { champions: Record<string, Record<string, number[]>> }).champions;
+
+/** What your gold buys now toward the next item: the item itself, else the best part you can afford and, with the gold
+ *  left, a second (partPick); before partPick, the priciest affordable part. antiHeal: anti-heal parts go first. */
+export function buyNow(k: Kinds, nextId: number, owned: Set<number>, gold: number, champ?: string, antiHeal?: boolean): { id: number; name: string; whole: boolean; cost?: number; also?: { id: number; name: string; cost: number } } | null {
   const r = k.recipes[nextId];
   if (!r) return null;
   const have = r[2].filter((c) => owned.has(c)).reduce((sum, c) => sum + (k.recipes[c]?.[1] ?? 0), 0);
   if (gold >= r[1] - have) return { id: nextId, name: r[0], whole: true };
-  const parts = r[2].filter((c) => !owned.has(c) && (k.recipes[c]?.[1] ?? 1e9) <= gold).sort((x, y) => k.recipes[y][1] - k.recipes[x][1]);
-  return parts.length ? { id: parts[0], name: k.recipes[parts[0]][0], whole: false, cost: k.recipes[parts[0]][1] } : null;
+  if (!RULES.partPick.on) {
+    const parts = r[2].filter((c) => !owned.has(c) && (k.recipes[c]?.[1] ?? 1e9) <= gold).sort((x, y) => k.recipes[y][1] - k.recipes[x][1]);
+    return parts.length ? { id: parts[0], name: k.recipes[parts[0]][0], whole: false, cost: k.recipes[parts[0]][1] } : null;
+  }
+  const tree = (id: number, acc: number[] = []): number[] => {
+    for (const c of k.recipes[id]?.[2] ?? []) if (!acc.includes(c)) { acc.push(c); tree(c, acc); }
+    return acc;
+  };
+  const all = tree(nextId);
+  const inside = new Set(all.filter((c) => owned.has(c)).flatMap((c) => tree(c)));
+  // its price less the parts of it you already hold
+  const price = (c: number) => (k.recipes[c]?.[1] ?? 1e9) - tree(c).filter((x) => owned.has(x) && !inside.has(x)).reduce((sum, x) => sum + (k.recipes[x]?.[1] ?? 0), 0);
+  const rank = PART_RANKS[keyIn(PART_RANKS, champ ?? "") ?? ""]?.[String(nextId)] ?? [];
+  const at = (c: number) => (rank.includes(c) ? rank.indexOf(c) : rank.length);
+  const heal = (c: number) => (antiHeal && ANTI_HEAL.has(c) ? 0 : 1);
+  const open = all
+    .filter((c) => !owned.has(c) && !inside.has(c) && (k.recipes[c]?.[1] ?? 0) > 0 && price(c) <= gold)
+    .sort((x, y) => heal(x) - heal(y) || at(x) - at(y) || k.recipes[y][1] - k.recipes[x][1]);
+  if (!open.length) return null;
+  const first = open[0];
+  const left = gold - price(first);
+  const second = open.find((c) => c !== first && !tree(first).includes(c) && !tree(c).includes(first) && price(c) <= left);
+  const out: { id: number; name: string; whole: boolean; cost?: number; also?: { id: number; name: string; cost: number } } = { id: first, name: k.recipes[first][0], whole: false, cost: price(first) };
+  if (second !== undefined) out.also = { id: second, name: k.recipes[second][0], cost: price(second) };
+  return out;
 }
 
 /** On level-up: where the point goes. R at 6, 11 and 16; with Back to Basics only when R has a passive. */
@@ -1993,7 +2022,7 @@ export function situationLabel(when?: string): string {
   const short: Record<string, string> = { "Vs magic damage": "Vs AP", "Vs auto attacks": "Vs autos", "Vs heavy crowd control": "Vs CC", "Vs healing": "Vs heals", "Vs physical damage": "Vs AD", "Vs crit carries": "Vs crit", "Vs high health": "Vs tanks" };
   return short[when] ?? when;
 }
-export type Tip = { rank: number; kind: string; text: string; item?: number; label?: string };
+export type Tip = { rank: number; kind: string; text: string; item?: number; item2?: number; label?: string };
 /** statSkills: kits whose Q/W/E level-ups buy stats (Aphelios), by champKey: the simulator's order and what each key buys. */
 export const STAT_SKILLS = (statSkillsData as { champions: Record<string, { order: string[]; labels: Record<string, string>; projected?: boolean }> }).champions;
 export type Plan = {
@@ -3314,8 +3343,20 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   const shop = game.dead ? "You're dead: a good time to shop." : (game.t ?? 999) < 60 ? "In base: a good time to shop." : "";
   if (shop) tips.push({ rank: 0, kind: "shop", text: shop });
   if (RULES.shopTips.on && shop && k && next.length) {
-    const buy = buyNow(k, itemId(next[0].icon), owned, game.gold ?? 0);
-    if (buy) tips.push({ rank: 2, kind: "buy", item: buy.id, text: buy.whole ? `Your gold buys ${buy.name} now.` : `Buy ${buy.name} now (${buy.cost} gold) toward it.` });
+    // partPick: anti-heal parts first on the counterInCore test (2+ enemies heal a lot, no ally applies it steadily)
+    const healers = (game.enemies ?? []).filter((e) => e.champ && e.items.some((i) => SUSTAIN_ITEMS.has(base(i)))).length;
+    const allyCut = (game.allies ?? []).some((a) => (a.items ?? []).some((i) => ANTI_HEAL.has(base(i)) && !REACTIVE_ANTI_HEAL.has(base(i))));
+    const buy = buyNow(k, itemId(next[0].icon), owned, game.gold ?? 0, game.champ, healers >= 2 && !allyCut);
+    if (buy) {
+      if (!buy.whole && RULES.partPick.on) applied("partPick");
+      tips.push({
+        rank: 2, kind: "buy", item: buy.id,
+        ...(buy.also ? { item2: buy.also.id } : {}),
+        text: buy.whole ? `Your gold buys ${buy.name} now.`
+          : buy.also ? `Buy ${buy.name} and ${buy.also.name} now (${(buy.cost ?? 0) + buy.also.cost} gold) toward it.`
+          : `Buy ${buy.name} now (${buy.cost} gold) toward it.`,
+      });
+    }
   }
   if (nearCap) tips.push({ rank: 3, kind: "cap", text: "Attack speed is near Mayhem's 5.0 cap: attack-speed items moved back." });
   else if (RULES.hasteMath.on && haste >= 100 && next[0] && has(next[0], "haste"))
