@@ -312,5 +312,9 @@
  "INVULNERABLE": "NEZRANITELNÝ",
  "UNTARGETABLE": "NELZE ZACÍLIT",
  "INVISIBLE": "NEVIDITELNÝ",
- "CAMOUFLAGED": "MASKOVANÝ"
+ "CAMOUFLAGED": "MASKOVANÝ",
+ "1: item actives and item and augment cooldowns are up at a fight's start as often as in real games (by cooldown length); 0: always": "1: aktivní efekty předmětů a přebíjení předmětů a vylepšení jsou na začátku boje připravené tak často jako ve skutečných hrách (podle délky přebíjení); 0: vždy",
+ "1: your ultimate is up at a fight's start as often as in real games (by its cooldown, at most r_ready_chance); 0: r_ready_chance of the time": "1: tvá ultimátní schopnost je na začátku boje připravená tak často jako ve skutečných hrách (podle jejího přebíjení, nejvýše r_ready_chance); 0: v r_ready_chance případů",
+ "Allies' damage on the enemies in your fight (share of the reference allies', ally_reference); an enemy they finish within 3 s of your hit is your takedown (assist)": "Poškození spojenců na nepřátele v tvém boji (podíl referenčních spojenců, ally_reference); nepřítel, kterého dorazí do 3 s od tvého zásahu, se počítá jako tvůj takedown (asistence)",
+ "Mark (summoner spell): taken by this share of the champion's players who take it in real games, thrown on its cooldown for true damage": "Mark (vyvolávačské kouzlo): bere ho tento podíl hráčů šampiona, kteří ho berou ve skutečných hrách, a hází se po přebití za pravé poškození"
 }

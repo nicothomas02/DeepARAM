@@ -312,5 +312,9 @@
  "INVULNERABLE": "INVULNERÁVEL",
  "UNTARGETABLE": "IMPOSSÍVEL DE ALVEJAR",
  "INVISIBLE": "INVISÍVEL",
- "CAMOUFLAGED": "CAMUFLADO"
+ "CAMOUFLAGED": "CAMUFLADO",
+ "1: item actives and item and augment cooldowns are up at a fight's start as often as in real games (by cooldown length); 0: always": "1: ativos de itens e recargas de itens e aprimoramentos estão prontos no início da luta com a mesma frequência que em partidas reais (pela duração da recarga); 0: sempre",
+ "1: your ultimate is up at a fight's start as often as in real games (by its cooldown, at most r_ready_chance); 0: r_ready_chance of the time": "1: sua ultimate está pronta no início da luta com a mesma frequência que em partidas reais (pela recarga dela, no máximo r_ready_chance); 0: em r_ready_chance das vezes",
+ "Allies' damage on the enemies in your fight (share of the reference allies', ally_reference); an enemy they finish within 3 s of your hit is your takedown (assist)": "Dano dos aliados aos inimigos da sua luta (parcela do dano dos aliados de referência, ally_reference); um inimigo que eles finalizam em até 3 s após o seu golpe conta como abate seu (assistência)",
+ "Mark (summoner spell): taken by this share of the champion's players who take it in real games, thrown on its cooldown for true damage": "Mark (feitiço de invocador): levado por esta parcela dos jogadores do campeão que o levam em partidas reais, lançado a cada recarga para dano verdadeiro"
 }

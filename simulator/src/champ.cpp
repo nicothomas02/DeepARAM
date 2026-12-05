@@ -557,7 +557,7 @@ const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
         {"r_ready_chance", "chance your ultimate is up when the fight starts"},
         {"ready_from_cooldown", "1: item actives and item and augment cooldowns are up at a fight's start as often as in real games (by cooldown length); 0: always"},
         {"r_ready_from_cooldown", "1: your ultimate is up at a fight's start as often as in real games (by its cooldown, at most r_ready_chance); 0: r_ready_chance of the time"},
-        {"mark", "Mark (summoner spell): taken by this share of the champion's players who take it in real games (AramHex), thrown on its cooldown for true damage"},
+        {"mark", "Mark (summoner spell): taken by this share of the champion's players who take it in real games, thrown on its cooldown for true damage"},
         {"ally_damage", "allies' damage on the enemies in your fight (share of the reference allies', ally_reference); an enemy they finish within 3 s of your hit is your takedown (assist)"},
         {"retarget_delay", "seconds to reach the next target after a kill"},
         {"bonus_ad", "extra bonus Attack Damage on your champion (to measure what a stat is worth)"},

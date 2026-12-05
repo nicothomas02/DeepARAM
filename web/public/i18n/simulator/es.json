@@ -312,5 +312,9 @@
  "INVULNERABLE": "INVULNERABLE",
  "UNTARGETABLE": "INSELECCIONABLE",
  "INVISIBLE": "INVISIBLE",
- "CAMOUFLAGED": "CAMUFLADO"
+ "CAMOUFLAGED": "CAMUFLADO",
+ "1: item actives and item and augment cooldowns are up at a fight's start as often as in real games (by cooldown length); 0: always": "1: los activos de objetos y los enfriamientos de objetos y aumentos están listos al inicio del combate tan a menudo como en partidas reales (según la duración del enfriamiento); 0: siempre",
+ "1: your ultimate is up at a fight's start as often as in real games (by its cooldown, at most r_ready_chance); 0: r_ready_chance of the time": "1: tu definitiva está lista al inicio del combate tan a menudo como en partidas reales (según su enfriamiento, como máximo r_ready_chance); 0: r_ready_chance de las veces",
+ "Allies' damage on the enemies in your fight (share of the reference allies', ally_reference); an enemy they finish within 3 s of your hit is your takedown (assist)": "Daño de los aliados a los enemigos de tu combate (proporción del de los aliados de referencia, ally_reference); un enemigo que rematan en los 3 s siguientes a tu golpe cuenta como derribo tuyo (asistencia)",
+ "Mark (summoner spell): taken by this share of the champion's players who take it in real games, thrown on its cooldown for true damage": "Mark (hechizo de invocador): lo lleva esta proporción de los jugadores del campeón que lo llevan en partidas reales, lanzado con cada enfriamiento para daño verdadero"
 }

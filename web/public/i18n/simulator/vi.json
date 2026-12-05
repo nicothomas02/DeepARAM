@@ -312,5 +312,9 @@
  "INVULNERABLE": "BẤT TỬ",
  "UNTARGETABLE": "KHÔNG THỂ CHỌN LÀM MỤC TIÊU",
  "INVISIBLE": "TÀNG HÌNH",
- "CAMOUFLAGED": "NGỤY TRANG"
+ "CAMOUFLAGED": "NGỤY TRANG",
+ "1: item actives and item and augment cooldowns are up at a fight's start as often as in real games (by cooldown length); 0: always": "1: kích hoạt của trang bị và thời gian hồi của trang bị và lõi nâng cấp sẵn sàng khi bắt đầu giao tranh thường xuyên như trong trận thật (theo độ dài thời gian hồi); 0: luôn luôn",
+ "1: your ultimate is up at a fight's start as often as in real games (by its cooldown, at most r_ready_chance); 0: r_ready_chance of the time": "1: chiêu cuối của bạn sẵn sàng khi bắt đầu giao tranh thường xuyên như trong trận thật (theo thời gian hồi của nó, tối đa r_ready_chance); 0: r_ready_chance số lần",
+ "Allies' damage on the enemies in your fight (share of the reference allies', ally_reference); an enemy they finish within 3 s of your hit is your takedown (assist)": "Sát thương của đồng minh lên kẻ địch trong giao tranh của bạn (tỉ lệ so với đồng minh tham chiếu, ally_reference); kẻ địch họ kết liễu trong vòng 3 giây sau đòn đánh của bạn được tính là hạ gục của bạn (hỗ trợ)",
+ "Mark (summoner spell): taken by this share of the champion's players who take it in real games, thrown on its cooldown for true damage": "Mark (phép bổ trợ): được chọn bởi tỉ lệ người chơi của tướng này chọn nó trong trận thật, ném mỗi khi hồi xong để gây sát thương chuẩn"
 }

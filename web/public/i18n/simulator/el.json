@@ -312,5 +312,9 @@
  "INVULNERABLE": "ΑΤΡΩΤΟΣ",
  "UNTARGETABLE": "ΜΗ ΣΤΟΧΕΥΣΙΜΟΣ",
  "INVISIBLE": "ΑΟΡΑΤΟΣ",
- "CAMOUFLAGED": "ΚΑΜΟΥΦΛΑΖ"
+ "CAMOUFLAGED": "ΚΑΜΟΥΦΛΑΖ",
+ "1: item actives and item and augment cooldowns are up at a fight's start as often as in real games (by cooldown length); 0: always": "1: οι ενεργές ικανότητες αντικειμένων και οι χρόνοι επαναφόρτισης αντικειμένων και augments είναι έτοιμοι στην αρχή της μάχης τόσο συχνά όσο σε πραγματικά παιχνίδια (ανάλογα με τη διάρκεια επαναφόρτισης)· 0: πάντα",
+ "1: your ultimate is up at a fight's start as often as in real games (by its cooldown, at most r_ready_chance); 0: r_ready_chance of the time": "1: η τελική σου ικανότητα είναι έτοιμη στην αρχή της μάχης τόσο συχνά όσο σε πραγματικά παιχνίδια (ανάλογα με την επαναφόρτισή της, το πολύ r_ready_chance)· 0: στο r_ready_chance των περιπτώσεων",
+ "Allies' damage on the enemies in your fight (share of the reference allies', ally_reference); an enemy they finish within 3 s of your hit is your takedown (assist)": "Η ζημιά των συμμάχων στους εχθρούς της μάχης σου (μερίδιο των συμμάχων αναφοράς, ally_reference)· ένας εχθρός που αποτελειώνουν μέσα σε 3 δ από το χτύπημά σου μετρά ως δικό σου takedown (assist)",
+ "Mark (summoner spell): taken by this share of the champion's players who take it in real games, thrown on its cooldown for true damage": "Mark (ξόρκι καλεστή): το παίρνει αυτό το ποσοστό των παικτών του champion που το παίρνουν σε πραγματικά παιχνίδια, ρίχνεται με την επαναφόρτισή του για πραγματική ζημιά"
 }

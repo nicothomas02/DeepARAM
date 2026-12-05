@@ -312,5 +312,9 @@
  "INVULNERABLE": "無敵",
  "UNTARGETABLE": "対象指定不可",
  "INVISIBLE": "インビジブル",
- "CAMOUFLAGED": "カモフラージュ"
+ "CAMOUFLAGED": "カモフラージュ",
+ "1: item actives and item and augment cooldowns are up at a fight's start as often as in real games (by cooldown length); 0: always": "1: アイテムのアクティブ効果とアイテム・オーグメントのクールダウンが、実戦と同じ頻度で戦闘開始時に使用可能（クールダウンの長さに応じて）、0: 常に使用可能",
+ "1: your ultimate is up at a fight's start as often as in real games (by its cooldown, at most r_ready_chance); 0: r_ready_chance of the time": "1: アルティメットが実戦と同じ頻度で戦闘開始時に使用可能（そのクールダウンに応じて、最大 r_ready_chance）、0: r_ready_chance の割合で使用可能",
+ "Allies' damage on the enemies in your fight (share of the reference allies', ally_reference); an enemy they finish within 3 s of your hit is your takedown (assist)": "戦闘中の敵に対する味方のダメージ（基準となる味方のダメージに対する割合、ally_reference）。自分の攻撃から3秒以内に味方が倒した敵は自分のテイクダウン（アシスト）になります",
+ "Mark (summoner spell): taken by this share of the champion's players who take it in real games, thrown on its cooldown for true damage": "Mark（サモナースペル）: 実戦でこのスペルを選ぶチャンピオンのプレイヤーの割合で選択され、クールダウンごとに投げて確定ダメージを与えます"
 }

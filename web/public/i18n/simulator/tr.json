@@ -312,5 +312,9 @@
  "INVULNERABLE": "HASAR ALMAZ",
  "UNTARGETABLE": "HEDEF ALINAMAZ",
  "INVISIBLE": "GÖRÜNMEZ",
- "CAMOUFLAGED": "KAMUFLE"
+ "CAMOUFLAGED": "KAMUFLE",
+ "1: item actives and item and augment cooldowns are up at a fight's start as often as in real games (by cooldown length); 0: always": "1: eşya aktifleri ile eşya ve geliştirme bekleme süreleri dövüş başında gerçek oyunlardaki kadar sık hazırdır (bekleme süresinin uzunluğuna göre); 0: her zaman",
+ "1: your ultimate is up at a fight's start as often as in real games (by its cooldown, at most r_ready_chance); 0: r_ready_chance of the time": "1: ultin dövüş başında gerçek oyunlardaki kadar sık hazırdır (bekleme süresine göre, en fazla r_ready_chance); 0: zamanın r_ready_chance kadarında",
+ "Allies' damage on the enemies in your fight (share of the reference allies', ally_reference); an enemy they finish within 3 s of your hit is your takedown (assist)": "Dövüşündeki düşmanlara müttefiklerin verdiği hasar (referans müttefiklerin hasarından pay, ally_reference); vuruşundan sonraki 3 sn içinde bitirdikleri düşman senin alaşağı edişin sayılır (asist)",
+ "Mark (summoner spell): taken by this share of the champion's players who take it in real games, thrown on its cooldown for true damage": "Mark (sihirdar büyüsü): şampiyonun gerçek oyunlarda bu büyüyü alan oyuncularının bu payı tarafından alınır, bekleme süresi doldukça gerçek hasar için atılır"
 }

@@ -312,5 +312,9 @@
  "INVULNERABLE": "NIEWRAŻLIWY",
  "UNTARGETABLE": "NIEMOŻLIWY DO OBRANIA NA CEL",
  "INVISIBLE": "NIEWIDZIALNY",
- "CAMOUFLAGED": "ZAMASKOWANY"
+ "CAMOUFLAGED": "ZAMASKOWANY",
+ "1: item actives and item and augment cooldowns are up at a fight's start as often as in real games (by cooldown length); 0: always": "1: aktywne efekty przedmiotów oraz czasy odnowienia przedmiotów i ulepszeń są gotowe na początku walki tak często jak w prawdziwych grach (według długości odnowienia); 0: zawsze",
+ "1: your ultimate is up at a fight's start as often as in real games (by its cooldown, at most r_ready_chance); 0: r_ready_chance of the time": "1: twoja superumiejętność jest gotowa na początku walki tak często jak w prawdziwych grach (według jej odnowienia, najwyżej r_ready_chance); 0: przez r_ready_chance czasu",
+ "Allies' damage on the enemies in your fight (share of the reference allies', ally_reference); an enemy they finish within 3 s of your hit is your takedown (assist)": "Obrażenia sojuszników zadawane wrogom w twojej walce (część obrażeń sojuszników odniesienia, ally_reference); wróg, którego dobiją w ciągu 3 s od twojego trafienia, liczy się jako twoje zabójstwo (asysta)",
+ "Mark (summoner spell): taken by this share of the champion's players who take it in real games, thrown on its cooldown for true damage": "Mark (czar przywoływacza): bierze go taka część graczy bohatera, która bierze go w prawdziwych grach, rzucany co odnowienie za nieuchronne obrażenia"
 }
