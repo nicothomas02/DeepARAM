@@ -15,7 +15,7 @@ import { woundsFit, type Situation } from "./situations";
 import { championTraits } from "./why-best";
 import { buyingOrder, restOfBuild, rushParts, startFirst, starterFits, styleCores, upgradeSwaps } from "./build-plan";
 import { augmentSwaps, type AugmentSwap } from "./augment-swaps";
-import { mustHave, TO_AD, TO_AP, TYPE_MIN } from "./engine/build-engine";
+import { mustHave, STACKING, TO_AD, TO_AP, TYPE_MIN } from "./engine/build-engine";
 import { damageTypes } from "./damage-types";
 
 import { orderedCores } from "./champion-history";
@@ -687,7 +687,13 @@ export function championPage(alias: string): ChampionPage | null {
     const pool = afterCore(row, single, full).filter((r) => !away.has(r.items[0] % 10000) && fits(r.items[0]));
     const bySlot = slotItems(pool, row, itemClasses, itemSlots?.champions[String(id)], itemSlots?.all);
     const later = laterItems(pool, row, itemClasses);
-    const picks = slotSwaps(realFullPicks(row, full, single, bySlot ?? undefined, isBoots, 6, fits, need) ?? fullPicks(row, bySlot ?? undefined, later), pool, id, buildOrder(row));
+    // An item that grows while held (STACKING: Hubris, Heartsteel, Tear items, Winter's Approach) is never a 5th/6th pick
+    // or a swap into one (Nico 2026-12-05, Caitlyn: "Taking hubris this late is definitely not worth it"): it stays an
+    // option below, and the core can still hold it, where it is bought early.
+    const grows = (r: ItemRow) => STACKING.has(r.items[0] % 10000) && !need.includes(r.items[0]);
+    const slotsLate = bySlot?.map((x) => ({ ...x, items: x.items.filter((r) => !grows(r)) }));
+    const lateFits = (i: number) => fits(i) && !grows({ items: [i], winRate: 0, pickRate: 0, lift: 0 });
+    const picks = slotSwaps(realFullPicks(row, full, single, slotsLate ?? undefined, isBoots, 6, lateFits, need) ?? fullPicks(row, slotsLate ?? undefined, later.filter((r) => !grows(r))), pool.filter((r) => !grows(r)), id, buildOrder(row));
     // Never two items of one game limit group (lib/item-limits.ts), against the core or an earlier pick.
     const kept = withoutClashes(picks.map((r) => r.items[0]), buildOrder(row));
     // past the cap: items that clearly beat the champion's average are still options (not part of the six above)
@@ -792,6 +798,13 @@ export function championPage(alias: string): ChampionPage | null {
     const balanced = popular ? { ...core[0], ...(own ? { deepScore: own.deepScore, winRate: own.winRate, pickRate: own.pickRate, games: own.games } : {}) } : null;
     const c = bootsFor(scoredCore)[0];
     if (!c || (c.deepScore ?? 0) <= cardScore) return balanced;
+    // ... and only when its lead is beyond noise (Nico 2026-12-05, Nilah: "why is mortal reminder recommended and not
+    // ldr?": a 1,027-game Collector + Infinity Edge + Mortal Reminder core, 58.3%, had beaten the card's 2,478-game core,
+    // 57.0%, by one DeepScore point, though Lord Dominik's wins more as an item, 53.3% in 155,655 games vs 51.7%, and
+    // in the simulator, +11%): its win rate must lead the card core's by 2+ standard errors.
+    const ref = own ?? core[0];
+    const se = (r: ItemRow) => (r.games ? (r.winRate * (1 - r.winRate)) / r.games : Infinity);
+    if (!(c.winRate - ref.winRate >= 2 * Math.sqrt(se(c) + se(ref)))) return balanced;
     const row = finish(c, [], RECOMMENDED_MIN_PICK);
     const six = (r: ItemRow) => [...buildOrder(r), ...(r.full ?? []).map((x) => x.items[0])].map(boughtForm).sort().join();
     return six(row) === six(core[0]) ? balanced : row;
