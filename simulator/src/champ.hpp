@@ -32,6 +32,7 @@ struct Hit {
     DamageType type = DamageType::Magic;
     HitTarget target = HitTarget::Flat;
     bool perSecond = false;
+    double over = 0;      // seconds a lumped damage-over-time hit spreads its ticks over ("over 4 seconds"), 0 if not
     double weight = 1.0;  // how much of this tooltip number counts per cast
     // Share of the hit dealt as true damage instead of its type (Gwen Q's centre, Camille's
     // Q recast), plus this much per champion level, capped at all of it.
@@ -361,7 +362,7 @@ struct Rules {
         return longRangeNear + (longRangeFar - longRangeNear) * std::min(1.0, (dist - longRangeStart) / longRangeStart);
     }
     double extraHitWeight = 0.5;
-    double castMin = 0.0, castMax = 1.5, minCooldown = 0.75, dotDuration = 3.0, spellbladeWindow = 10.0;
+    double castMin = 0.0, castMax = 1.5, minCooldown = 0.75, dotDuration = 3.0, dotTick = 1.0, spellbladeWindow = 10.0;
     // Positions: whether a skillshot lands comes from where everyone stands and moves.
     double dodgeChance = 0.5;   // chance an enemy sees a skillshot coming and sidesteps
     double reactionTime = 0.25; // seconds before a dodging enemy starts moving
@@ -438,6 +439,15 @@ struct Rules {
     // teamPeel (0-1): the share of the damage aimed at a team's carries (marksmen and mages) that its peel champions
     // (teamPeelIds: model key team_peel_champions, Nico's list 2026-12-01) take instead while one of them is up.
     double teamPeel = 0;
+    // ultUse (0.05-1): how often the ultimate is cast, as a share of what its cooldown allows; each cast's cooldown is
+    // stretched to cooldown / ultUse (players hold it for the right moment). Model key ult_use, 1 = on cooldown.
+    double ultUse = 1;
+    // takedownPerKill (model key takedown_per_kill, {champion id: ratio}): how many times each of your kills sets off
+    // your takedown effects, so they come at the real rate: real takedowns per death (kills + assists, data/estimates
+    // profiles) over the simulator's kills per life for that champion. Above 1 adds assists, below 1 thins out the
+    // simulator's extra kills (the fraction by chance). Kill-only effects (RISE, kit passives) keep every kill.
+    // Missing champion = 1.
+    std::map<int, double> takedownPerKill;
     std::vector<std::string> teamPeelIds;
 };
 
@@ -530,6 +540,7 @@ struct Result {
     double ccHard = 0;     // the same, weighted by strength: a stun 1, a root 0.75, a silence 0.5, a slow its amount
     double exposure = 0;  // share of the enemies' damage that could reach you, averaged over the fight
     double allyAmp = 0;   // how much more damage your allies deal because of your Armor/Magic Resist cuts, averaged over the fight
+    double bonusMs = 0;   // bonus move speed (after the soft caps) over the time alive, averaged
     double allyGain = 0;  // damage your allies gain from you: your resist cuts and Vulnerable marks and your buffs (Rules::ally)
     double firstHit = -1; // when you first deal damage
     double inShort = 0, inLong = 0;  // damage dealt in the kShortFight and kLongFight seconds from then
@@ -604,6 +615,7 @@ struct Summary {
     double ccHardSeconds = 0;  // crowd control seconds weighted by strength (Result::ccHard)
     double allyAmp = 0;        // Result::allyAmp, averaged over fights
     double allyGain = 0;       // Result::allyGain, per fight
+    double bonusMs = 0;        // Result::bonusMs, averaged over fights
     // Short against long fights: damage per second over the first kShortFight and the first
     // kLongFight seconds from your first hit (going down early counts against both).
     double shortDps = 0, longDps = 0;

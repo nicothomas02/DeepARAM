@@ -125,7 +125,7 @@ jobs:
         working-directory: simulator
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg   # build_sounds.py reads the clips' audio
-          pip install xxhash pytest pillow
+          pip install xxhash pytest pillow numpy
           make mayhem_sim
           python3 tools/build_replay_assets.py --traces viewer/replay-data/traces --out viewer/replay-data
           make wasm-mayhem && cp dist/mayhem_sim.js dist/mayhem_sim.wasm viewer/replay-data/

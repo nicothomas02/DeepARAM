@@ -73,7 +73,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: pip install pytest
+      - run: pip install pytest numpy
       - name: Engine sanity checks
         run: make -C simulator test
       - name: Pinned results and data checks

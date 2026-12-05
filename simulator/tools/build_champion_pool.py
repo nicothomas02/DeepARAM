@@ -341,6 +341,8 @@ class Evaluator:
 DAMAGE_TAG = re.compile(r"<(magicDamage|physicalDamage|trueDamage)>(.*?)</\1>", re.S | re.I)
 REF = re.compile(r"@(?:spell\.[A-Za-z0-9_]+:)?([A-Za-z0-9_.{}]+?)(?:\*(-?[0-9.]+))?@")
 TYPE = {"magicdamage": "magic", "physicaldamage": "physical", "truedamage": "true"}
+# "over N seconds" / "over the (next) @Duration@ seconds" / "over the duration" right after a damage tag.
+OVER_TIME = re.compile(r"\s*(?:@[^@]+@\s*times\s+)?over\s+(?:the\s+next\s+)?(?:(?:@(?:spell\.[A-Za-z0-9_]+:)?([A-Za-z0-9_.]+)(?:\*[0-9.]+)?@|([0-9.]+))\s*seconds?\b|(?:the|its)\s+duration\b)", re.I)
 
 
 def clean(text):
@@ -462,13 +464,26 @@ def parse_spell(slot, spell_obj, strings, base_stats, attack_range=125):
             continue
         inner_l = inner.lower()
         per_second = "per second" in inner_l or "per second" in after or "every second" in after
+        # Damage dealt over time ("... magic damage over @Duration@ seconds", "over the duration"): the
+        # seconds its ticks spread over, for effects that count each tick (Bloodletter's Curse's Vile Decay).
+        over = 0.0
+        om = OVER_TIME.match(body[m.end():m.end() + 80])
+        if om and not per_second:
+            if om.group(2):
+                over = float(om.group(2))
+            elif om.group(1):
+                o_lin, _ = ev.calc(om.group(1))
+                over = o_lin.const() if o_lin is not None and o_lin.is_const() else 0.0
+            else:
+                over = -1.0  # the ability's own duration, read below
         alt = any(w in before for w in ALT_WORDS) or re.match(r"\s*(?:\S+\s+){0,1}instead\b", after) is not None
+        extra = {"over": round(over, 3)} if over else {}
         if flat:
             hits.append({"type": kind, "calc": flat_names[0], "scaling": round_lin(flat[0]), "target": "flat",
-                         "per_second": per_second, "alt": alt})
+                         "per_second": per_second, "alt": alt, **extra})
         for target, lin, name in health:
             hits.append({"type": kind, "calc": name, "scaling": round_lin(lin), "target": target,
-                         "per_second": per_second, "alt": alt})
+                         "per_second": per_second, "alt": alt, **extra})
 
     cooldown = spell.get("cooldownTime") or [0.0] * 7
     for mode in MODE_LAYERS:
@@ -487,6 +502,12 @@ def parse_spell(slot, spell_obj, strings, base_stats, attack_range=125):
     duration = float(durations[0][min(rank, len(durations[0]) - 1)]) if durations else 0.0
     buffs = parse_buffs(body, ev)
     more_heal = parse_heal_more(body, ev)
+    for h in hits:  # "over the duration": the ability's own duration, if it has one
+        if h.get("over", 0) < 0:
+            if duration > 0:
+                h["over"] = round(duration, 3)
+            else:
+                del h["over"]
     targeting = (spell.get("mTargetingTypeData") or {}).get("__type", "")
     area = "aoe" if targeting in AOE_TARGETING else "line" if targeting in LINE_TARGETING else "single"
     return {

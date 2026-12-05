@@ -188,6 +188,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
                      : target == "target_missing_hp" ? HitTarget::MissingHp
                                                      : HitTarget::Flat;
         hit.perSecond = h["per_second"].asBool(false);
+        hit.over = h["over"].asNumber(0);
         hit.calc = h["calc"].asString();
         hit.scaling = bagOf(h["scaling"]);
         if (h["stack_adds"].isObject()) hit.stackAdds = bagOf(h["stack_adds"]);
@@ -632,6 +633,10 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.teamFocus = std::clamp(m["team_focus"].asNumber(0.0), 0.0, 1.0);
     for (const auto& v : m["level_minutes"].arr) lib.rules.levelMinutes.push_back(v.asNumber(0));
     lib.rules.teamPeel = std::clamp(m["team_peel"].asNumber(0.0), 0.0, 1.0);
+    lib.rules.ultUse = std::clamp(m["ult_use"].asNumber(1.0), 0.05, 1.0);
+    if (const auto& tk = m["takedown_per_kill"]; tk.isObject())
+        for (const auto& [id, v] : tk.obj)
+            if (v.isNumber()) lib.rules.takedownPerKill[std::atoi(id.c_str())] = std::clamp(v.asNumber(1), 0.0, 20.0);
     if (const auto& pc = m["team_peel_champions"]; pc.isArray())
         for (const auto& v : pc.arr) lib.rules.teamPeelIds.push_back(v.asString());
     if (const auto& tp = m["target_preference"]; tp.isObject())
@@ -649,6 +654,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.castMax = m["cast_time_max"].asNumber(lib.rules.castMax);
     lib.rules.minCooldown = m["min_cooldown"].asNumber(lib.rules.minCooldown);
     lib.rules.dotDuration = m["default_dot_duration"].asNumber(lib.rules.dotDuration);
+    lib.rules.dotTick = m["dot_tick"].asNumber(lib.rules.dotTick);
     lib.rules.spellbladeWindow = m["spellblade_window"].asNumber(lib.rules.spellbladeWindow);
     lib.rules.enemyAbilities = m["enemy_abilities"].asNumber(lib.rules.enemyAbilities);
     lib.rules.enemyHitChance = m["enemy_hit_chance"].asNumber(lib.rules.enemyHitChance);
@@ -1221,6 +1227,8 @@ struct Enemy {
     double bonusHp = 0;          // its bonus Health (Lord Dominik's Giant Slayer)
     double vulnUntil = -1, vulnAmp = 0;  // Imperial Mandate's mark: it takes vulnAmp more damage from you
     int vile = 0, juxta = 0;     // Bloodletter's Curse stacks; Terminus hits (alternating Light, Dark)
+    double vileAt[8] = {-1e9, -1e9, -1e9, -1e9, -1e9, -1e9, -1e9, -1e9};  // last Vile Decay stack per damage source
+    double vileDotFrom = -1, vileDotUntil = -1;  // damage over time still adding Vile Decay stacks, one per tick
     double vileUntil = -1, juxtaUntil = -1, hypershotUntil = -1, skyAt = 0, eclipseHitAt = -1;
     double fogUntil = -1, fogMr = 0;  // Malignance's Hatefog: its Magic Resist cut by fogMr until then
     int eclipseCast = -1;        // the cast instance of its last Ever Rising Moon stack (one stack per cast)
@@ -1349,8 +1357,10 @@ private:
     // level ("x_l1"/"x_l18" pairs become "x"); a deque so pointers into it stay valid.
     std::deque<Bag> bags_;
     // Damage, heals, shields and crowd control set off by an event (trig_on, see TrigOn).
-    struct Trig { const Bag* fx = nullptr; double readyAt = 0, taken = 0; int counter = 0; std::map<int, double> perTarget; };
+    // charges: when each stored charge runs out (trig_charges_max: casts store charges, each firing spends one).
+    struct Trig { const Bag* fx = nullptr; double readyAt = 0, taken = 0; int counter = 0; std::map<int, double> perTarget; std::vector<double> charges; };
     std::vector<Trig> trigs_;
+    std::map<const Bag*, std::array<double, 2>> msBursts_;  // per effect {ends at, move speed}: short move speed from spent charges
     // Stacking buffs ("stack_" and "stack2_" keys): stats per stack, all lost when the stacks expire.
     struct Stack { const Bag* fx = nullptr; std::string p; int n = 0; double expire = -1, readyAt = 0, ap = 0, ad = 0, as = 0, ms = 0, crit = 0, armor = 0, mr = 0; };
     std::vector<Stack> stacks_;
@@ -1361,6 +1371,7 @@ private:
     bool ranged_ = false, noUlt_ = false, ultOnlyHaste_ = false, hasDash_ = false, hasImmobilize_ = false;
     bool inMark_ = false;
     double buffVamp_ = 0, buffHealAmp_ = 0, attackMult_ = 1;
+    double killVampUntil_ = -1;  // Endless Hunger's Feast: omnivamp for a while after a takedown
     double hotPerSec_ = 0, hotUntil_ = -1;  // a heal over time running (Dr. Mundo R)
     // Infernal Conduit's cooldown cuts still to come: {time of the next Burn tick, ticks left}. Each tick of a Burn cuts
     // the basic ability cooldowns running at that moment, so a long Burn keeps shortening the ones cast after it.
@@ -1480,6 +1491,7 @@ private:
         else if (ms > 415) ms = 415 + 0.8 * (ms - 415);
         return ms;
     }
+    double msSum_ = 0;  // bonus move speed x seconds, for Result::bonusMs
     double msFlat_ = 335;  // base and flat bonus move speed, which share bonuses multiply
     double moveSpeed_ = 335, posClock_ = 0, nextPosAt_ = 0, busyUntil_ = 0, wantRange_ = 0;
     Rng moveRng_{1, 2};
@@ -1509,6 +1521,7 @@ private:
     std::map<const Ability*, Placed> placed_;  // placed toggles (Anivia R): where each stands and since when
     std::vector<const Ability*> onhitAbilities_;
     const Enemy* abilityOnHitOn_ = nullptr;  // the target the ability being cast applied on-hit effects to itself
+    double vileDot_ = 0;  // seconds of damage over time the hit being dealt keeps ticking (Vile Decay stacks per tick)
     bool dead_ = false;
     // Cheating death (ChampionKit::deathAct / reviveFrac): used once a fight.
     bool deathUsed_ = false;
@@ -2495,7 +2508,7 @@ private:
     // Magic damage taken per point: its Magic Resist after reduction (Bloodletter's Curse, ability shreds) and your
     // penetration; Abyssal Mask's Unmake curses it to take more magic damage.
     double magicMultOf(const Enemy& e, double shred = 0.0, double flat = 0.0) const {
-        const double vile = t_ <= e.vileUntil ? get(fx_, "vile_shred") * e.vile : 0.0;
+        const double vile = get(fx_, "vile_shred") * vileStacks(e);
         const double cut = (1.0 - get(fx_, "mr_shred")) * (1.0 - shred) * (1.0 - vile) * (1.0 - magicPenPct_) * (1.0 - juxtaPen(e));
         const double fog = t_ < e.fogUntil ? e.fogMr : 0.0;
         return resistMult(e.mr - flat - fog, cut, magicPen_) * e.amp * (1.0 + get(fx_, "magic_amp"));
@@ -2523,7 +2536,7 @@ private:
     // enemy_phys_share of their damage is physical and the rest magic, with no penetration of their own.
     double allyAmpOf(const Enemy& e) const {
         double cutA = (1.0 - get(fx_, "armor_shred")) * (1.0 - get(fx_, "cleaver_shred") * std::min(e.cleaver, 5) / 5.0);
-        double cutM = (1.0 - get(fx_, "mr_shred")) * (t_ <= e.vileUntil ? 1.0 - get(fx_, "vile_shred") * e.vile : 1.0);
+        double cutM = (1.0 - get(fx_, "mr_shred")) * (1.0 - get(fx_, "vile_shred") * vileStacks(e));
         double flatA = 0, flatM = t_ < e.fogUntil ? e.fogMr : 0.0, amp = 1.0;
         if (t_ < e.debuffUntil) {
             const double k = debuffShare(e);
@@ -2736,6 +2749,7 @@ private:
                 }
                 regainAt_ = -1;
             }
+            msSum_ += (effMs() - ch_.moveSpeed) * dt;
             moveEnemies(now, dt);
             if (!inCc(posClock_) && posClock_ >= busyUntil_) moveMe(dt);
             tickAuras(now);
@@ -3275,33 +3289,57 @@ private:
     bool castingR_ = false, riseCast_ = false;  // the ultimate is being cast; that cast is a RISE recast
     double ccLeft_ = 0;  // share of a stopped enemy's damage that still lands (the champions it stands in for)
 
-    void onKill(Enemy* target) {
-        ++res_.kills;
-        target->alive = false;
-        target->respawnAt = t_ + sc_.retargetDelay;
+    // What a takedown (your kill or an assist) sets off, in three parts so a kill keeps its order: takedown stacks
+    // and triggers and Death's Dance's cleanse; Endless Hunger's Feast, Voracity and Axiom Arc's refund; Spiritual
+    // Purification's blast around the fallen enemy.
+    void takedownTriggers() {
         stackEvent(OnKill);
         trigger(OnKill, nullptr);
         delayed_.clear();  // Death's Dance: a takedown cleanses the damage still stored
-        for (auto& b : buffs_)  // a buff that lasts until its hunt ends (Briar R): the takedown ends it
-            if (get(b.second->buffStats, "until_kill") > 0) b.first = std::min(b.first, t_);
-        kitOnKill(*target);
+    }
+    void takedownCooldowns() {
+        // Feast (Endless Hunger): omnivamp for kill_omnivamp_duration seconds.
+        if (get(fx_, "kill_omnivamp") > 0) killVampUntil_ = t_ + get(fx_, "kill_omnivamp_duration", 8);
         // Voracity: a takedown cuts the current cooldown of every ability by takedown_cdr seconds (League wiki:
-        // "Katarina's abilities"). Only your kills are seen, and you damaged each of them just before.
+        // "Katarina's abilities").
         if (get(ch_.kitEffects, "takedown_cdr") > 0)
             for (size_t i = 0; i < readyAt_.size(); ++i)
                 if (readyAt_[i] > t_ && readyAt_[i] < 1e17) readyAt_[i] = std::max(t_, readyAt_[i] - get(ch_.kitEffects, "takedown_cdr"));
-        // Rite of Ascension: attacking the fallen enemy's Essence resets your basic abilities.
-        if (get(fx_, "kill_reset_basics") > 0)
-            for (size_t i = 0; i < readyAt_.size(); ++i)
-                if (ch_.abilities[i].slot != 'R' && readyAt_[i] < 1e17)
-                    readyAt_[i] = std::min(readyAt_[i], t_ + get(fx_, "kill_reset_basics"));
         // Axiom Arc (Flux): a takedown refunds part of the ultimate's total cooldown (10% + 0.25% per Lethality, 26.9).
-        // Kills only: assists on enemies an ally finishes are not seen here, so this undercounts takedowns.
         if (get(fx_, "kill_refund_r") > 0)
             for (size_t i = 0; i < readyAt_.size(); ++i)
                 if (ch_.abilities[i].slot == 'R' && readyAt_[i] > t_ && readyAt_[i] < 1e17)
                     readyAt_[i] = std::max(t_, readyAt_[i] - (get(fx_, "kill_refund_r") + get(fx_, "kill_refund_r_lethality") * lethality_) *
                                                              cooldownOf(ch_.abilities[i]));
+    }
+    void takedownBlast(Vec at) {
+        // Spiritual Purification: a takedown blasts nearby enemies for a share of their current Health.
+        if (get(fx_, "kill_blast_cur_hp") > 0)
+            for (Enemy* o : near(at, get(fx_, "kill_blast_radius", 500)))
+                deal(o, get(fx_, "kill_blast_cur_hp") * o->hp, DamageType::Magic, SrcItems);
+    }
+
+    void onKill(Enemy* target) {
+        ++res_.kills;
+        target->alive = false;
+        target->respawnAt = t_ + sc_.retargetDelay;
+        // How many takedowns this kill counts as (Rules::takedownPerKill; 1 without it).
+        int takedowns = 1;
+        if (const auto it = rules_.takedownPerKill.find(ch_.championId); it != rules_.takedownPerKill.end()) {
+            const double r = it->second;
+            takedowns = static_cast<int>(r);
+            if (rng_.uniform() < r - takedowns) ++takedowns;
+        }
+        if (takedowns > 0) takedownTriggers();
+        for (auto& b : buffs_)  // a buff that lasts until its hunt ends (Briar R): the takedown ends it
+            if (get(b.second->buffStats, "until_kill") > 0) b.first = std::min(b.first, t_);
+        kitOnKill(*target);
+        if (takedowns > 0) takedownCooldowns();
+        // Rite of Ascension: attacking the fallen enemy's Essence resets your basic abilities.
+        if (get(fx_, "kill_reset_basics") > 0)
+            for (size_t i = 0; i < readyAt_.size(); ++i)
+                if (ch_.abilities[i].slot != 'R' && readyAt_[i] < 1e17)
+                    readyAt_[i] = std::min(readyAt_[i], t_ + get(fx_, "kill_reset_basics"));
         // RISE: a kill within 3 s of your ultimate hitting the target gives the ultimate a recast for 5 s (up to 2 from
         // one cast), each recast 25% stronger than the cast before. The recast leaves the ultimate's cooldown as it was.
         if (get(fx_, "rise_recasts") > 0 && riseUntil_ < 0 && riseCount_ < get(fx_, "rise_recasts") &&
@@ -3313,10 +3351,14 @@ private:
                     ++riseCount_;
                     break;
                 }
-        // Spiritual Purification: a takedown blasts nearby enemies for a share of their current Health.
-        if (get(fx_, "kill_blast_cur_hp") > 0)
-            for (Enemy* o : near(target->pos, get(fx_, "kill_blast_radius", 500)))
-                deal(o, get(fx_, "kill_blast_cur_hp") * o->hp, DamageType::Magic, SrcItems);
+        const Vec at = target->pos;
+        if (takedowns > 0) takedownBlast(at);
+        // The takedowns beyond the kill: enemies your allies finish after you hit them.
+        for (int k = 1; k < takedowns && !dead_; ++k) {
+            takedownTriggers();
+            takedownCooldowns();
+            takedownBlast(at);
+        }
         if (hasPrimary()) return;
         primary_ = nearestAlive(me_);
         recordFocus();
@@ -3423,7 +3465,8 @@ private:
         // Yone E stores damage after resists and pops it as true damage: raw * mult, undone by deal's true mult below.
         const double marked = t_ < target->markUntil && type != DamageType::True && !inMark_
                                   ? raw * target->markShare * (target->markPost ? mult : 1.0) : 0.0;
-        double vamp = omnivamp_ + buffVamp_ + (physicalAttack ? lifesteal_ + get(fx_, "lifesteal_missing") * missingFrac() : 0.0) + (t_ < rVampUntil_ ? get(fx_, "r_omnivamp") : 0.0);
+        double vamp = omnivamp_ + buffVamp_ + (physicalAttack ? lifesteal_ + get(fx_, "lifesteal_missing") * missingFrac() : 0.0) + (t_ < rVampUntil_ ? get(fx_, "r_omnivamp") : 0.0) +
+                      (t_ < killVampUntil_ ? get(fx_, "kill_omnivamp") : 0.0);
         if (!stacks_.empty()) vamp += fullStackVamp();
         for (const Bag* b : rampBags_)  // Riftmaker: omnivamp once Void Corruption is fully stacked
             if (firstHitAt_ >= 0 && get(*b, "ramp_amp_per_s") * std::floor(t_ - firstHitAt_) >= get(*b, "ramp_amp_max") - 1e-9)
@@ -3452,10 +3495,25 @@ private:
         if (src >= SrcQ && src <= SrcR && get(fx_, "low_hp_slow") > 0 && target->hp > 0 &&
             target->hp <= get(fx_, "low_hp_slow_below", 0.5) * target->maxHp)
             slowEnemy(*target, get(fx_, "low_hp_slow"), get(fx_, "low_hp_slow_duration", 1));
-        if (type == DamageType::Magic && get(fx_, "vile_shred") > 0 && (src == SrcQ || src == SrcW || src == SrcE || src == SrcR || src == SrcPassive)) {
-            if (t_ > target->vileUntil) target->vile = 0;
-            target->vile = std::min(target->vile + 1, static_cast<int>(get(fx_, "vile_max", 4)));
-            target->vileUntil = t_ + get(fx_, "vile_duration", 6);
+        // Up to once per ability cast every 0.3 s (League wiki), so one cast's hits landing together add one stack;
+        // damage over time keeps adding one a tick while it lasts.
+        if (type == DamageType::Magic && get(fx_, "vile_shred") > 0 && (src == SrcQ || src == SrcW || src == SrcE || src == SrcR || src == SrcPassive) &&
+            t_ - target->vileAt[src] >= get(fx_, "vile_rate", 0.3) - 1e-9) {
+            const double dur = get(fx_, "vile_duration", 6);
+            const int now = vileStacks(*target);
+            if (target->vileDotUntil > t_) {  // a damage over time still ticking: keep its tick phase
+                target->vileDotFrom += rules_.dotTick * std::floor((t_ - target->vileDotFrom) / rules_.dotTick + 1e-9);
+            } else {
+                target->vileDotFrom = target->vileDotUntil = -1;
+            }
+            target->vile = std::min(now + 1, static_cast<int>(get(fx_, "vile_max", 4)));
+            target->vileAt[src] = t_;
+            target->vileUntil = std::max(target->vileUntil, t_ + dur);
+            if (vileDot_ > 0) {
+                if (target->vileDotUntil <= t_) target->vileDotFrom = t_;
+                target->vileDotUntil = std::max(target->vileDotUntil, t_ + vileDot_);
+                target->vileUntil = std::max(target->vileUntil, target->vileDotUntil + dur);
+            }
         }
         res_.bySource[src] += dmg;
         res_.byType[static_cast<size_t>(type)] += dmg;
@@ -3629,11 +3687,26 @@ private:
 
     // One hit of an ability or passive: its own type, less the share it deals as true damage.
     double dealHit(Enemy* target, double raw, const Hit& h, Source src) {
+        const double keep = vileDot_;
+        if (h.over > 0) vileDot_ = std::max(vileDot_, h.over);
         const double ts = std::clamp(h.trueShare + h.trueSharePerLevel * sc_.level, 0.0, 1.0);
-        if (ts <= 0 || h.type == DamageType::True) return deal(target, raw, h.type, src);
-        double d = ts < 1 ? deal(target, raw * (1 - ts), h.type, src) : 0.0;
-        if (target->alive) d += deal(target, raw * ts, DamageType::True, src);
+        double d = 0;
+        if (ts <= 0 || h.type == DamageType::True) {
+            d = deal(target, raw, h.type, src);
+        } else {
+            d = ts < 1 ? deal(target, raw * (1 - ts), h.type, src) : 0.0;
+            if (target->alive) d += deal(target, raw * ts, DamageType::True, src);
+        }
+        vileDot_ = keep;
         return d;
+    }
+    // Bloodletter's Curse stacks on an enemy now: those set by hits, plus one per tick of damage over time since.
+    int vileStacks(const Enemy& e) const {
+        if (t_ > e.vileUntil) return 0;
+        int n = e.vile;
+        if (e.vileDotUntil > e.vileDotFrom && t_ > e.vileDotFrom)
+            n += static_cast<int>(std::floor((std::min(t_, e.vileDotUntil) - e.vileDotFrom) / rules_.dotTick + 1e-9));
+        return std::min(n, static_cast<int>(get(fx_, "vile_max", 4)));
     }
 
     double hitRaw(const Hit& h, const Enemy& e) const {
@@ -3852,7 +3925,9 @@ private:
                     }
                 }
                 executeHit_ = h.target == HitTarget::MissingHp;
+                if (h.perSecond) vileDot_ = dotTicks;
                 dealt += dealHit(e, raw, h, src);
+                vileDot_ = 0;
                 listed += raw;
                 executeHit_ = false;
             }
@@ -4769,6 +4844,13 @@ private:
     }
 
     void trigger(int kind, Enemy* e) {
+        if (kind == OnCast)  // each ability cast stores a charge (The Boom and the Bass: 2 at most, 6 s each)
+            for (auto& tr : trigs_) {
+                const int cap = static_cast<int>(get(*tr.fx, "trig_charges_max"));
+                if (cap <= 0) continue;
+                tr.charges.push_back(t_ + get(*tr.fx, "trig_charge_duration", 6));
+                if (static_cast<int>(tr.charges.size()) > cap) tr.charges.erase(tr.charges.begin());
+            }
         for (auto& tr : trigs_) {
             const int on = static_cast<int>(get(*tr.fx, "trig_on"));
             if (on == kind || (on == OnHit && (kind == OnAttack || kind == OnAbility))) fireTrig(tr, e, 1.0);
@@ -4782,12 +4864,28 @@ private:
         const bool perTarget = e && get(f, "trig_per_target") > 0;
         double& ready = perTarget ? tr.perTarget[e->uid] : tr.readyAt;
         if (t_ < ready) return false;
+        if (get(f, "trig_charges_max") > 0) {  // needs a stored charge, the oldest one still running
+            while (!tr.charges.empty() && tr.charges.front() < t_) tr.charges.erase(tr.charges.begin());
+            if (tr.charges.empty()) return false;
+        }
         if (get(f, "trig_below") > 0 && (!e || e->hp > get(f, "trig_below") * e->maxHp)) return false;
         if (get(f, "trig_self_below") > 0 && myHp_ > get(f, "trig_self_below") * maxHp_) return false;
         if (get(f, "trig_min_range") > 0 && (!e || distTo(*e) < get(f, "trig_min_range"))) return false;
         if (get(f, "trig_ult") > 0 && curSlot_ != 'R') return false;  // Malignance's Hatefog: ultimate damage only
         if (++tr.counter < static_cast<int>(get(f, "trig_every", 1))) return false;
         tr.counter = 0;
+        if (!tr.charges.empty()) {
+            tr.charges.erase(tr.charges.begin());
+            // The spent charge's move speed (Boom and the Bass: 75-150% decaying over 2 s), counted as half of it for
+            // the whole time, the same total.
+            // A new one replaces the one still running.
+            if (const double ms = get(f, "trig_charge_ms") * msFlat_ * 0.5; ms > 0) {
+                auto& b = msBursts_[&f];
+                moveSpeed_ += ms - b[1];
+                b = {t_ + get(f, "trig_charge_ms_duration", 2), ms};
+                if (msToAs_ > 0) updateAs();
+            }
+        }
         ready = t_ + get(f, "trig_cd");
         scale *= get(f, "trig_scale", 1.0) * get(f, "trig_chance", 1.0) * (ranged_ ? get(f, "trig_ranged", 1.0) : 1.0);
         if (get(f, "trig_chance_crit") > 0) scale *= std::min(1.0, crit_);  // Salvage the Wreckage: crit chance odds
@@ -4796,8 +4894,10 @@ private:
             hit = near(me_, get(f, "trig_around_me"));
         } else if (e) {
             hit.push_back(e);
-            if (get(f, "trig_radius") > 0)
-                for (Enemy* o : near(e->pos, get(f, "trig_radius"), e)) hit.push_back(o);
+            // trig_radius_per_armor: the area grows with your armor (Armored Impact: +0.5% size per armor, game files)
+            const double radius = get(f, "trig_radius") * (1.0 + get(f, "trig_radius_per_armor") * armor_);
+            if (radius > 0)
+                for (Enemy* o : near(e->pos, radius, e)) hit.push_back(o);
         }
         const double count = get(f, "trig_count", 1) + get(f, "trig_count_per_crit") * crit_;
         const double critF = get(f, "trig_can_crit") > 0 ? 1.0 + crit_ * (rules_.critMult + critDamage_ - 1.0) : 1.0;
@@ -4896,6 +4996,12 @@ private:
     }
     void tickStacks() {
         expireItemBuffs();
+        for (auto it = msBursts_.begin(); it != msBursts_.end();) {
+            if (t_ < it->second[0]) { ++it; continue; }
+            moveSpeed_ -= it->second[1];
+            it = msBursts_.erase(it);
+            if (msToAs_ > 0) updateAs();
+        }
         expireCenser();
         for (auto& s : stacks_) expireStack(s);
         bool changed = false;
@@ -5794,7 +5900,7 @@ Result Fight::run() {
             if (primary_ >= 0) castAbility(i, ct);
             castingR_ = false;
             castStack_[i] = {stackUid_, stackCount_};  // the stacks it used up
-            readyAt_[i] = t_ + cooldownOf(a);
+            readyAt_[i] = t_ + cooldownOf(a) / (a.slot == 'R' ? rules_.ultUse : 1.0);
             if (isChain(a) && ++chainCast_[i] < a.casts) {  // the next cast of the chain is up after the gap
                 readyAt_[i] = t_ + a.recastGap;
                 chainUntil_[i] = t_ + a.recastWindow;
@@ -5888,12 +5994,18 @@ Result Fight::run() {
         // An attack winds up before it lands and can't be mixed with a cast; once it fires,
         // the rest of the attack timer is free for casting (or walking).
         if (get(fx_, "as_missing") > 0) updateAs();  // attack speed that grows as Health drops
+        // An attack that spends a stored charge is faster (Boom and the Bass: +200% attack speed on it).
+        double chargeAs = 0;
+        for (const auto& tr : trigs_)
+            if (!tr.charges.empty() && tr.charges.back() >= t_) chargeAs += get(*tr.fx, "trig_charge_as");
+        if (chargeAs > 0) { tempAs_ += chargeAs; updateAs(); }
         const double start = t_, wu = ticked(t_, windupTime());
         if (stealthVeil_ && stealthVeil_->breaksAtStart) breakStealth(t_);  // attacking breaks stealth (wiki: at the
         busyUntil_ = t_ + wu;                                                // wind-up's start or end, per ability)
         t_ += wu;
         if (t_ >= duration_ || advance(t_)) break;
         nextAttack_ = start + 1.0 / attackSpeed_;
+        if (chargeAs > 0) { tempAs_ -= chargeAs; updateAs(); }
         // The attack windows a ranged champion spends repositioning, and a caster at spell range, instead.
         if (attackRate_ < 1.0) nextAttack_ += (1.0 / attackRate_ - 1.0) / attackSpeed_;
         if (!hasPrimary() || !canTarget(P(), t_)) continue;  // the target fell, or went untargetable, during the wind-up
@@ -5911,6 +6023,7 @@ Result Fight::run() {
     if (sc_.untilDeath && dead_) res_.duration = std::max(res_.timeAlive, 0.5);
     res_.exposure = exposureTime_ > 0 ? exposureSum_ / exposureTime_ : 0.0;
     res_.allyAmp = exposureTime_ > 0 ? allyAmpSum_ / exposureTime_ : 0.0;
+    { const double alive = dead_ ? res_.timeAlive : duration_; res_.bonusMs = alive > 0 ? msSum_ / alive : 0.0; }
     res_.allyGain += allyAmpSum_ * rules_.ally.nearby * rules_.ally.dps;  // your resist cuts, for the allies next to you
     if (trace_) {
         lastSelfAt_ = -1;
@@ -5988,6 +6101,7 @@ Summary summarize(const std::vector<Result>& results) {
         s.healShieldOut += r.healShieldOut;
         s.allyAmp += r.allyAmp;
         s.allyGain += r.allyGain;
+        s.bonusMs += r.bonusMs;
         total += r.totalDamage;
         for (int i = 0; i < SrcCount; ++i) s.shareBySource[i] += r.bySource[i];
         for (size_t i = 0; i < 3; ++i) s.shareByType[i] += r.byType[i];
@@ -6022,6 +6136,7 @@ Summary summarize(const std::vector<Result>& results) {
     s.healShieldOut /= n;
     s.allyAmp /= n;
     s.allyGain /= n;
+    s.bonusMs /= n;
     s.ccSeconds /= n;
     s.ccHardSeconds /= n;
     s.shortDps /= n;

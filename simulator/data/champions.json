@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-04T02:57:37+00:00",
+  "built_at": "2026-12-04T20:07:02+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -1180,7 +1180,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 5.0
       },
       {
        "type": "magic",
@@ -4513,7 +4514,8 @@
        },
        "target": "target_max_hp",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 4.0
       }
      ]
     },
@@ -5682,7 +5684,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 3.0
       }
      ],
      "mode_overrides": [],
@@ -6188,7 +6191,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": true
+       "alt": true,
+       "over": 2.5
       }
      ],
      "mode_overrides": [],
@@ -6223,7 +6227,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 4.0
       }
      ],
      "mode_overrides": [],
@@ -6565,7 +6570,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 5.0
       }
      ]
     }
@@ -8450,7 +8456,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 5.0
       }
      ],
      "mode_overrides": [],
@@ -9056,7 +9063,8 @@
        },
        "target": "target_max_hp",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 2.0
       }
      ],
      "mode_overrides": [],
@@ -9504,7 +9512,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 2.5
       }
      ]
     }
@@ -9678,7 +9687,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 6.0
       }
      ],
      "mode_overrides": [],
@@ -10847,7 +10857,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 4.0
       }
      ],
      "mode_overrides": [],
@@ -13514,7 +13525,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 4.0
       }
      ],
      "mode_overrides": [],
@@ -18477,7 +18489,8 @@
        },
        "target": "target_max_hp",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 3.0
       }
      ]
     }
@@ -20061,7 +20074,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 4.0
       }
      ],
      "mode_overrides": [],
@@ -20100,7 +20114,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 2.5
       },
       {
        "type": "magic",
@@ -20111,7 +20126,8 @@
        },
        "target": "target_max_hp",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 5.0
       }
      ],
      "mode_overrides": [],
@@ -20315,7 +20331,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": true
+       "alt": true,
+       "over": 2.0
       }
      ],
      "mode_overrides": [
@@ -20625,7 +20642,12 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.79
+    }
+   }
   },
   {
    "id": "Mel",
@@ -21966,7 +21988,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 5.0
       },
       {
        "type": "physical",
@@ -22571,7 +22594,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 5.0
       }
      ],
      "mode_overrides": [],
@@ -22758,7 +22782,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 2.0
       }
      ],
      "mode_overrides": [],
@@ -23557,7 +23582,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 1.0
       },
       {
        "type": "physical",
@@ -23747,7 +23773,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 2.0
       }
      ],
      "mode_overrides": [],
@@ -24692,7 +24719,8 @@
        },
        "target": "target_max_hp",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 0.75
       },
       {
        "type": "magic",
@@ -26875,7 +26903,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 2.0
       }
      ],
      "mode_overrides": [],
@@ -28036,7 +28065,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 3.0
       },
       {
        "type": "magic",
@@ -28046,7 +28076,8 @@
        },
        "target": "target_max_hp",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 3.0
       },
       {
        "type": "magic",
@@ -31461,7 +31492,8 @@
        },
        "target": "target_max_hp",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 4.0
       }
      ]
     }
@@ -31562,7 +31594,8 @@
        },
        "target": "target_max_hp",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 3.0
       },
       {
        "type": "true",
@@ -33758,7 +33791,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 2.0
       }
      ]
     }
@@ -34146,7 +34180,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 4.0
       }
      ],
      "mode_overrides": [],
@@ -34190,7 +34225,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 4.0
       }
      ],
      "mode_overrides": [
@@ -35597,7 +35633,7 @@
    "notes": [],
    "kit": {
     "effects": {
-     "attack_rate": 0.6
+     "attack_rate": 0.49
     }
    }
   },
@@ -35855,7 +35891,8 @@
        },
        "target": "target_max_hp",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 4.0
       }
      ],
      "mode_overrides": [],
@@ -36626,7 +36663,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.65
+    }
+   }
   },
   {
    "id": "Veigar",
@@ -37050,7 +37092,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 2.5
       }
      ],
      "mode_overrides": [],
@@ -39041,7 +39084,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 2.0
       },
       {
        "type": "physical",
@@ -39051,7 +39095,8 @@
        },
        "target": "target_max_hp",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 2.0
       }
      ],
      "mode_overrides": [],
@@ -39293,7 +39338,7 @@
      "feather_falloff": 0.05,
      "feather_floor": 0.1,
      "feather_crit_amp": 0.5,
-     "attack_rate": 0.65
+     "attack_rate": 0.89
     }
    }
   },
@@ -40828,7 +40873,7 @@
      "crit_bonus_magic_per_ap": 0.001,
      "r_form": 15.0,
      "r_form_cdr": 0.8,
-     "attack_rate": 0.5
+     "attack_rate": 0.44
     }
    }
   },
