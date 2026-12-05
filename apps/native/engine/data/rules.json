@@ -259,6 +259,11 @@
   "on": true,
   "why": "Aphelios's level-ups buy stats, not ability ranks (4 AD, 9% attack speed or 4.5 lethality a point; ranks 6/6/6/3). The simulator's best order is Lethality > AS > AD: at level 13 it deals 7% more than AD first, at 18 4%, and it stays first with Blunt Force, Draw Your Sword, Dual Wield, Deft and It's Critical, and with his weapon abilities' AD ratios doubled. Real games can't check it (no archived player levels AD last), so it is projected. The tip names the stat. Nico approved 2026-12-05: he chose 'Lethality > AS > AD' on the decision card. Data: web/src/data/stat-skills.json."
  },
+ "masterworkOrder": {
+  "source": "assumption",
+  "on": true,
+  "why": "Playing Ornn, from level 13 until 18 the app lists your teammates in the order to forge their Masterwork for (he upgrades each teammate's first eligible Legendary by slot once, at his levels 14-17, within 600 units; wiki): the teammate whose slot-1 item gains most in the simulator from +1,000 gold of its own stats first (masterworkValue's table, role-weighted, each teammate's own build), then teammates without a simulator row. Each gain is relative to that teammate's own output, so a support and a carry compare by how much better each gets, not by team damage. No real-game data on upgrades exists: projected. Nico approved 2026-12-05 (his own ask: 'which teammates to upgrade masterwork items in order (first slot)')."
+ },
  "slotAlways": {
   "source": "assumption",
   "on": true,
