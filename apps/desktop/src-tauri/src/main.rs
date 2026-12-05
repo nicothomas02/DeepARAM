@@ -2,6 +2,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod anvil;
+mod anvilbar;
 #[cfg(feature = "owner")]
 mod archive;
 mod augscan;

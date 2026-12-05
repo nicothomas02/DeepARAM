@@ -203,6 +203,14 @@ pub fn hud_slots() -> Option<Vec<Vec<f32>>> {
     None
 }
 
+/// The buff bar's Stat Anvil icon and its count (anvilbar.rs). None while League isn't in front.
+pub fn anvil_bar() -> Option<crate::anvilbar::Bar> {
+    #[cfg(windows)]
+    return win::anvil_bar();
+    #[cfg(not(windows))]
+    None
+}
+
 /// Halves a BGRA picture (each pixel the average of four), for screens wider than the recognizer reads well.
 #[cfg_attr(not(windows), allow(dead_code))]
 pub fn halve(px: &[u8], w: usize, h: usize) -> (Vec<u8>, usize, usize) {
@@ -511,6 +519,44 @@ mod win {
                 capture(gx + l, gy + t, s, s, s, s).map(|px| crate::hud::thumb(&px, s as usize))
             })
             .collect()
+    }
+
+    pub fn anvil_bar() -> Option<crate::anvilbar::Bar> {
+        use crate::anvilbar;
+        let (gx, gy, gw, gh) = game_window()?;
+        if !league_in_front() || gw < 640 {
+            return None;
+        }
+        let (l, t, w, h) = anvilbar::strip_area(gw, gh);
+        let b = anvilbar::cell(gw);
+        let (pw, ph) = ((f64::from(w) / b).round() as i32, (f64::from(h) / b).round() as i32);
+        let px = capture(gx + l, gy + t, w, h, pw, ph)?;
+        let Some((_, i, j)) = anvilbar::find(&px, pw as usize, ph as usize) else {
+            return Some(anvilbar::Bar::default());
+        };
+        let (left, top) = (l + (i as f64 * b).round() as i32, t + (j as f64 * b).round() as i32);
+        let (dx, dy, dw, dh) = anvilbar::digit_box(gw, left, top);
+        // four times enlarged: the recognizer skips characters under about 40 pixels tall
+        let (sw, sh) = (dw * 4, dh * 4);
+        let text = capture(gx + dx, gy + dy, dw, dh, sw, sh)
+            .and_then(|px| {
+                let (ink, iw, ih) = anvilbar::ink(&px, sw as usize, sh as usize);
+                ocr_text(&ink, iw, ih)
+            })
+            .unwrap_or_default();
+        Some(anvilbar::Bar { seen: true, count: anvilbar::count_from(&text), text })
+    }
+
+    /// All the text the recognizer finds in a BGRA picture.
+    fn ocr_text(px: &[u8], w: usize, h: usize) -> Option<String> {
+        let engine = engine()?;
+        let writer = DataWriter::new().ok()?;
+        writer.WriteBytes(px).ok()?;
+        let buffer = writer.DetachBuffer().ok()?;
+        let bitmap =
+            SoftwareBitmap::CreateCopyFromBuffer(&buffer, BitmapPixelFormat::Bgra8, w as i32, h as i32).ok()?;
+        let result = engine.RecognizeAsync(&bitmap).ok()?.join().ok()?;
+        Some(result.Text().ok()?.to_string())
     }
 
     fn read_area((x, y, w, h): (i32, i32, i32, i32)) -> Option<Vec<Line>> {
