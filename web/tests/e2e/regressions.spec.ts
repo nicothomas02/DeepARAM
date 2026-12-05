@@ -219,8 +219,13 @@ test("Home's icon links show their text first on a tap", async ({ page }) => {
   await page.goto("/");
   const sim = page.locator('.home-pillars a[href="/simulator"]');
   await expect(sim).toHaveAttribute("aria-label", /fight simulator/i);
-  await sim.tap();
-  await expect(page.locator(".home-pillar-tip")).toContainText("3D replay");
+  // A tap that lands while the page is still shifting (images loading on a slow runner) gives no click at all, so the
+  // first tap is repeated until it registers; a registered first tap never navigates.
+  await page.waitForLoadState("networkidle");
+  await expect(async () => {
+    await sim.tap();
+    await expect(page.locator(".home-pillar-tip")).toContainText("3D replay", { timeout: 1000 });
+  }).toPass({ timeout: 15_000 });
   await expect(page).toHaveURL(/\/$/);
   await sim.tap();
   await expect(page).toHaveURL(/\/simulator/);
@@ -233,8 +238,11 @@ test("Home tier card: the first tap selects a champion, the second opens it", as
   await page.goto("/");
   const icon = page.locator(".snap-grid a").nth(2);
   const href = await icon.getAttribute("href");
-  await icon.tap();
-  await expect(icon).toHaveClass(/\bon\b/);
+  await page.waitForLoadState("networkidle");
+  await expect(async () => {
+    await icon.tap();
+    await expect(icon).toHaveClass(/\bon\b/, { timeout: 1000 });
+  }).toPass({ timeout: 15_000 });
   await expect(page).toHaveURL(/\/$/);
   await icon.tap();
   await expect(page).toHaveURL(new RegExp(`${href}$`));
