@@ -9,7 +9,7 @@
  ],
  "trials": 200,
  "screen": [],
- "reference": "style:tank",
+ "reference": "usual_best",
  "own_style": "style:tank",
  "builds": {
   "usual": {
@@ -23,9 +23,9 @@
    ],
    "augments": [
     "goliath",
-    "ethereal_weapon",
     "heavy_hitter",
-    "celestial_body"
+    "celestial_body",
+    "back_to_basics"
    ],
    "anvils": [],
    "names": {
@@ -39,42 +39,42 @@
     ],
     "augments": [
      "Goliath",
-     "Ethereal Weapon",
      "Heavy Hitter",
-     "Celestial Body"
+     "Celestial Body",
+     "Back To Basics"
     ],
     "anvils": []
    },
    "off_meta_items": [],
    "item_share": {
     "mercurys": 0,
-    "heartsteel": 0.9668,
-    "warmogs": 0.7626,
-    "dusk_and_dawn": 0.3115,
-    "unending_despair": 0.3999,
-    "riftmaker": 0.3868
+    "heartsteel": 0.9688,
+    "warmogs": 0.7631,
+    "dusk_and_dawn": 0.3174,
+    "unending_despair": 0.396,
+    "riftmaker": 0.3959
    },
    "aug_pick": {
-    "goliath": 0.204,
-    "ethereal_weapon": 0.1605,
-    "heavy_hitter": 0.1266,
-    "celestial_body": 0.0993
+    "goliath": 0.2043,
+    "heavy_hitter": 0.1268,
+    "celestial_body": 0.0985,
+    "back_to_basics": 0.0856
    },
    "vs_usual_best": {
-    "mean": -38.51976486369637,
-    "p95": -34.73058182860418,
-    "p95_lo": -35.28655678209587,
-    "p95_hi": -32.51241721854304,
-    "p50": -38.533902597872505,
-    "p5": -43.19087386059712,
+    "mean": -34.2509647191774,
+    "p95": -28.130773556108924,
+    "p95_lo": -28.531180994441474,
+    "p95_hi": -25.569932224276037,
+    "p50": -34.29189362383852,
+    "p5": -41.42980810849806,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 3268.2,
-     "armor": 105.6,
-     "mr": 63.68,
-     "phys": 0.53,
-     "cc": 1.47,
+     "hp": 2900.27,
+     "armor": 103.73,
+     "mr": 56.04,
+     "phys": 0.5,
+     "cc": 1.73,
      "size": 3.0
     },
     "all_situations": {
@@ -87,17 +87,17 @@
     }
    },
    "raw": {
-    "dps": 888.0633333333334,
-    "damage": 10593.033333333333,
-    "alive": 11.940833333333334,
-    "healing": 996.7,
-    "shielding": 689.9,
-    "heal_shield_out": 1028.0833333333333,
-    "mitigated": 17291.7
+    "dps": 857.2216666666667,
+    "damage": 10440.333333333334,
+    "alive": 12.190833333333334,
+    "healing": 2439.8,
+    "shielding": 0.0,
+    "heal_shield_out": 1256.4,
+    "mitigated": 12122.766666666666
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": 9.8
+   "job_loss": 2.8
   },
   "usual_best": {
    "items": [
@@ -115,7 +115,7 @@
     "master_of_duality"
    ],
    "anvils": [
-    "shard_g_ap",
+    "shard_g_swift",
     "shard_g_swift"
    ],
    "names": {
@@ -134,136 +134,111 @@
      "Master of Duality"
     ],
     "anvils": [
-     "Ability Power shard (Gold)",
+     "Swiftness shard (Gold)",
      "Swiftness shard (Gold)"
     ]
    },
    "off_meta_items": [],
    "item_share": {
     "mercurys": 0,
-    "heartsteel": 0.9668,
-    "warmogs": 0.7626,
-    "dusk_and_dawn": 0.3115,
-    "unending_despair": 0.3999,
-    "riftmaker": 0.3868
+    "heartsteel": 0.9688,
+    "warmogs": 0.7631,
+    "dusk_and_dawn": 0.3174,
+    "unending_despair": 0.396,
+    "riftmaker": 0.3959
    },
    "aug_pick": {
-    "goliath": 0.204,
-    "lich_brain": 0.0797,
-    "marksmage": 0.0174,
-    "master_of_duality": 0.0107
+    "goliath": 0.2043,
+    "lich_brain": 0.0817,
+    "marksmage": 0.0178,
+    "master_of_duality": 0.0106
    },
-   "vs_usual_best": {
-    "mean": -16.5251571477214,
-    "p95": -13.292418232168245,
-    "p95_lo": -14.020329477742733,
-    "p95_hi": -12.743538767395624,
-    "p50": -16.69324827219565,
-    "p5": -20.575856770659364,
-    "win_share": 0.0,
-    "n": 120,
-    "top_situations": {
-     "hp": 4305.06,
-     "armor": 128.1,
-     "mr": 73.99,
-     "phys": 0.37,
-     "cc": 2.07,
-     "size": 3.0
-    },
-    "all_situations": {
-     "hp": 4251.05,
-     "armor": 140.43,
-     "mr": 83.54,
-     "phys": 0.52,
-     "cc": 1.91,
-     "size": 3.0
-    }
-   },
+   "vs_usual_best": null,
    "raw": {
-    "dps": 1206.2949999999998,
-    "damage": 13793.8,
-    "alive": 11.426333333333334,
-    "healing": 1053.9666666666667,
-    "shielding": 780.0666666666667,
-    "heal_shield_out": 1275.2166666666667,
-    "mitigated": 15582.366666666667
+    "dps": 1305.04,
+    "damage": 15477.383333333333,
+    "alive": 11.843,
+    "healing": 1758.5666666666666,
+    "shielding": 745.1666666666666,
+    "heal_shield_out": 1864.85,
+    "mitigated": 11099.683333333332
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": 5.0
+   "job_loss": null
   },
   "style:ap": {
    "items": [
     "mercurys",
-    "heartsteel",
-    "bloodletters",
-    "void_staff",
+    "deaths_dance",
+    "dusk_and_dawn",
+    "riftmaker",
     "rabadons",
-    "riftmaker"
+    "nashors"
    ],
    "augments": [
     "goliath",
-    "ultimate_awakening",
-    "ultimate_revolution",
-    "lich_brain"
+    "eureka",
+    "marksmage",
+    "master_of_duality"
    ],
    "anvils": [
-    "shard_g_mr",
-    "shard_g_mpen"
+    "shard_g_mpen",
+    "shard_g_as"
    ],
    "names": {
     "items": [
      "Mercury's Treads",
-     "Heartsteel",
-     "Bloodletter's Curse",
-     "Void Staff",
+     "Death's Dance",
+     "Dusk and Dawn",
+     "Riftmaker",
      "Rabadon's Deathcap",
-     "Riftmaker"
+     "Nashor's Tooth"
     ],
     "augments": [
      "Goliath",
-     "Ultimate Awakening",
-     "Ultimate Revolution",
-     "Lich Brain"
+     "Eureka",
+     "Marksmage",
+     "Master of Duality"
     ],
     "anvils": [
-     "Magic Resist shard (Gold)",
-     "Magic Penetration shard (Gold)"
+     "Magic Penetration shard (Gold)",
+     "Attack Speed shard (Gold)"
     ]
    },
    "off_meta_items": [
-    "bloodletters",
-    "void_staff"
+    "deaths_dance",
+    "nashors"
    ],
    "item_share": {
     "mercurys": 0,
-    "heartsteel": 0.9668,
-    "bloodletters": 0.0006,
-    "void_staff": 0.0188,
-    "rabadons": 0.146,
-    "riftmaker": 0.3868
+    "deaths_dance": 0.0004,
+    "dusk_and_dawn": 0.3174,
+    "riftmaker": 0.3959,
+    "rabadons": 0.1482,
+    "nashors": 0.0066
    },
    "aug_pick": {
-    "goliath": 0.204,
-    "ultimate_awakening": 0.006,
-    "ultimate_revolution": 0.0041,
-    "lich_brain": 0.0797
+    "goliath": 0.2043,
+    "eureka": 0.0268,
+    "marksmage": 0.0178,
+    "master_of_duality": 0.0106
    },
    "vs_usual_best": {
-    "mean": 15.267826289164434,
-    "p95": 33.77746279234586,
-    "p95_lo": 31.133618520382498,
-    "p95_hi": 36.679646017699106,
-    "p50": 13.208509398222358,
-    "p5": -1.5992576824409133,
-    "win_share": 0.9,
+    "mean": 7.666892055684056,
+    "p95": 11.96432455949532,
+    "p95_lo": 11.238066601518447,
+    "p95_hi": 13.45404703505988,
+    "p50": 7.849020846493993,
+    "p5": 1.8979641495660449,
+    "win_share": 1.0,
     "n": 120,
     "top_situations": {
-     "hp": 5888.84,
-     "armor": 158.84,
-     "mr": 92.74,
-     "phys": 0.27,
-     "cc": 2.13,
+     "hp": 5516.19,
+     "armor": 160.45,
+     "mr": 92.0,
+     "phys": 0.67,
+     "cc": 1.87,
      "size": 3.0
     },
     "all_situations": {
@@ -276,85 +251,86 @@
     }
    },
    "raw": {
-    "dps": 1662.7533333333333,
-    "damage": 17916.0,
-    "alive": 10.770333333333333,
-    "healing": 468.56666666666666,
-    "shielding": 1461.8166666666666,
-    "heal_shield_out": 2613.7833333333333,
-    "mitigated": 13903.533333333333
+    "dps": 1405.3083333333334,
+    "damage": 15654.166666666666,
+    "alive": 11.116999999999999,
+    "healing": 1569.45,
+    "shielding": 694.95,
+    "heal_shield_out": 2174.1666666666665,
+    "mitigated": 11135.216666666667
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": -4.1,
+   "job_loss": -6.3,
    "verdict": "tech"
   },
   "style:onhit": {
    "items": [
     "gluttonous",
-    "riftmaker",
-    "nashors",
+    "deaths_dance",
     "dusk_and_dawn",
     "botrk",
-    "rageblade"
+    "rageblade",
+    "nashors"
    ],
    "augments": [
-    "escape_plan",
-    "marksmage",
+    "goliath",
     "master_of_duality",
-    "goliath"
+    "marksmage",
+    "forged_by_the_master"
    ],
    "anvils": [
-    "shard_g_as",
-    "shard_g_ap"
+    "shard_g_ap",
+    "shard_g_crit"
    ],
    "names": {
     "items": [
      "Gluttonous Greaves",
-     "Riftmaker",
-     "Nashor's Tooth",
+     "Death's Dance",
      "Dusk and Dawn",
      "Blade of The Ruined King",
-     "Guinsoo's Rageblade"
+     "Guinsoo's Rageblade",
+     "Nashor's Tooth"
     ],
     "augments": [
-     "Escape Plan",
-     "Marksmage",
+     "Goliath",
      "Master of Duality",
-     "Goliath"
+     "Marksmage",
+     "Forged By The Master"
     ],
     "anvils": [
-     "Attack Speed shard (Gold)",
-     "Ability Power shard (Gold)"
+     "Ability Power shard (Gold)",
+     "Critical shard (Gold)"
     ]
    },
    "off_meta_items": [
-    "nashors",
+    "deaths_dance",
     "botrk",
-    "rageblade"
+    "rageblade",
+    "nashors"
    ],
    "item_share": {
     "gluttonous": 0,
-    "riftmaker": 0.3868,
-    "nashors": 0.0066,
-    "dusk_and_dawn": 0.3115,
+    "deaths_dance": 0.0004,
+    "dusk_and_dawn": 0.3174,
     "botrk": 0.001,
-    "rageblade": 0.0004
+    "rageblade": 0.0003,
+    "nashors": 0.0066
    },
    "aug_pick": {
-    "escape_plan": 0.0461,
-    "marksmage": 0.0174,
-    "master_of_duality": 0.0107,
-    "goliath": 0.204
+    "goliath": 0.2043,
+    "master_of_duality": 0.0106,
+    "marksmage": 0.0178,
+    "forged_by_the_master": 0.0269
    },
    "vs_usual_best": {
-    "mean": -3.8477609817106186,
-    "p95": 8.039655546711044,
-    "p95_lo": 6.030633972113475,
-    "p95_hi": 9.360845495722202,
-    "p50": -4.273632213157697,
-    "p5": -16.054054054054046,
-    "win_share": 0.3333333333333333,
+    "mean": 10.382466589913792,
+    "p95": 25.284648606203387,
+    "p95_lo": 23.624619496621868,
+    "p95_hi": 28.740441494733805,
+    "p50": 9.242560865644723,
+    "p5": -6.357527874178537,
+    "win_share": 0.8166666666666667,
     "n": 120,
     "top_situations": {
      "hp": 5619.16,
@@ -374,94 +350,94 @@
     }
    },
    "raw": {
-    "dps": 1389.115,
-    "damage": 15460.05,
-    "alive": 11.092,
-    "healing": 1973.4333333333334,
-    "shielding": 2907.5,
-    "heal_shield_out": 1057.4,
-    "mitigated": 14616.1
+    "dps": 1441.3383333333334,
+    "damage": 15830.4,
+    "alive": 10.936166666666667,
+    "healing": 1849.25,
+    "shielding": 592.25,
+    "heal_shield_out": 1921.7833333333333,
+    "mitigated": 9701.7
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": 0.9,
-   "verdict": "high-ceiling"
+   "job_loss": -12.6,
+   "verdict": "tech"
   },
   "style:crit": {
    "items": [
-    "gluttonous",
+    "mercurys",
     "deaths_dance",
+    "yuntal",
     "rite_of_ruin",
-    "infinity_edge",
-    "phantom_dancer",
-    "yuntal"
+    "lord_dominiks",
+    "infinity_edge"
    ],
    "augments": [
     "goliath",
     "celestial_body",
     "master_of_duality",
-    "zealot"
+    "back_to_basics"
    ],
    "anvils": [
-    "shard_g_as",
-    "shard_g_swift"
+    "shard_g_swift",
+    "shard_g_as"
    ],
    "names": {
     "items": [
-     "Gluttonous Greaves",
+     "Mercury's Treads",
      "Death's Dance",
+     "Yun Tal Wildarrows",
      "Rite of Ruin",
-     "Infinity Edge",
-     "Phantom Dancer",
-     "Yun Tal Wildarrows"
+     "Lord Dominik's Regards",
+     "Infinity Edge"
     ],
     "augments": [
      "Goliath",
      "Celestial Body",
      "Master of Duality",
-     "Zealot"
+     "Back To Basics"
     ],
     "anvils": [
-     "Attack Speed shard (Gold)",
-     "Swiftness shard (Gold)"
+     "Swiftness shard (Gold)",
+     "Attack Speed shard (Gold)"
     ]
    },
    "off_meta_items": [
     "deaths_dance",
+    "yuntal",
     "rite_of_ruin",
-    "infinity_edge",
-    "phantom_dancer",
-    "yuntal"
+    "lord_dominiks",
+    "infinity_edge"
    ],
    "item_share": {
-    "gluttonous": 0,
-    "deaths_dance": 0.0006,
+    "mercurys": 0,
+    "deaths_dance": 0.0004,
+    "yuntal": 0,
     "rite_of_ruin": 0.0014,
-    "infinity_edge": 0.0009,
-    "phantom_dancer": 0.0002,
-    "yuntal": 0
+    "lord_dominiks": 0.0001,
+    "infinity_edge": 0.001
    },
    "aug_pick": {
-    "goliath": 0.204,
-    "celestial_body": 0.0993,
-    "master_of_duality": 0.0107,
-    "zealot": 0.0225
+    "goliath": 0.2043,
+    "celestial_body": 0.0985,
+    "master_of_duality": 0.0106,
+    "back_to_basics": 0.0856
    },
    "vs_usual_best": {
-    "mean": -38.357660924075034,
-    "p95": -34.042397660818715,
-    "p95_lo": -34.912846998063266,
-    "p95_hi": -32.821714804173595,
-    "p50": -38.248579338481704,
-    "p5": -42.7773178807947,
+    "mean": -32.25233126209537,
+    "p95": -29.60571040108769,
+    "p95_lo": -29.764038231780166,
+    "p95_hi": -28.349776541023697,
+    "p50": -31.884415905161777,
+    "p5": -37.0841035120148,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 3796.87,
-     "armor": 122.92,
-     "mr": 78.45,
-     "phys": 0.63,
-     "cc": 2.0,
+     "hp": 4102.63,
+     "armor": 137.42,
+     "mr": 87.01,
+     "phys": 0.43,
+     "cc": 1.93,
      "size": 3.0
     },
     "all_situations": {
@@ -474,93 +450,93 @@
     }
    },
    "raw": {
-    "dps": 890.725,
-    "damage": 9945.183333333332,
-    "alive": 11.1395,
-    "healing": 731.4666666666667,
-    "shielding": 1598.1166666666666,
-    "heal_shield_out": 3220.45,
-    "mitigated": 17255.816666666666
+    "dps": 883.74,
+    "damage": 10034.966666666667,
+    "alive": 11.327833333333333,
+    "healing": 963.95,
+    "shielding": 1763.6833333333334,
+    "heal_shield_out": 4302.55,
+    "mitigated": 14318.866666666667
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": 2.4,
+   "job_loss": -4.3,
    "verdict": "behind"
   },
   "style:lethality": {
    "items": [
-    "gluttonous",
-    "botrk",
-    "profane_hydra",
-    "eclipse",
+    "mercurys",
+    "yuntal",
     "collector",
-    "seryldas"
+    "seryldas",
+    "profane_hydra",
+    "endless_hunger"
    ],
    "augments": [
-    "escape_plan",
     "goliath",
-    "zealot",
-    "jeweled_gauntlet"
+    "escape_plan",
+    "celestial_body",
+    "master_of_duality"
    ],
    "anvils": [
     "shard_g_resist",
-    "shard_g_lethality"
+    "shard_g_might"
    ],
    "names": {
     "items": [
-     "Gluttonous Greaves",
-     "Blade of The Ruined King",
-     "Profane Hydra",
-     "Eclipse",
+     "Mercury's Treads",
+     "Yun Tal Wildarrows",
      "The Collector",
-     "Serylda's Grudge"
+     "Serylda's Grudge",
+     "Profane Hydra",
+     "Endless Hunger"
     ],
     "augments": [
-     "Escape Plan",
      "Goliath",
-     "Zealot",
-     "Jeweled Gauntlet"
+     "Escape Plan",
+     "Celestial Body",
+     "Master of Duality"
     ],
     "anvils": [
      "Unbreakable shard (Gold)",
-     "Lethality shard (Gold)"
+     "Might shard (Gold)"
     ]
    },
    "off_meta_items": [
-    "botrk",
-    "profane_hydra",
-    "eclipse",
+    "yuntal",
     "collector",
-    "seryldas"
+    "seryldas",
+    "profane_hydra",
+    "endless_hunger"
    ],
    "item_share": {
-    "gluttonous": 0,
-    "botrk": 0.001,
+    "mercurys": 0,
+    "yuntal": 0,
+    "collector": 0.0001,
+    "seryldas": 0,
     "profane_hydra": 0,
-    "eclipse": 0,
-    "collector": 0,
-    "seryldas": 0
+    "endless_hunger": 0.0006
    },
    "aug_pick": {
-    "escape_plan": 0.0461,
-    "goliath": 0.204,
-    "zealot": 0.0225,
-    "jeweled_gauntlet": 0.0313
+    "goliath": 0.2043,
+    "escape_plan": 0.0454,
+    "celestial_body": 0.0985,
+    "master_of_duality": 0.0106
    },
    "vs_usual_best": {
-    "mean": -30.147900010329845,
-    "p95": -22.47342310418142,
-    "p95_lo": -24.579029291071187,
-    "p95_hi": -22.040554048265015,
-    "p50": -30.719043088215315,
-    "p5": -36.35034556087188,
+    "mean": -33.15058943677097,
+    "p95": -29.549348230912475,
+    "p95_lo": -30.0705819683047,
+    "p95_hi": -28.415300546448087,
+    "p50": -32.97644539614561,
+    "p5": -37.206322084579234,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 5717.82,
-     "armor": 149.64,
-     "mr": 97.0,
-     "phys": 0.43,
+     "hp": 3262.8,
+     "armor": 146.25,
+     "mr": 100.86,
+     "phys": 0.83,
      "cc": 1.87,
      "size": 3.0
     },
@@ -574,33 +550,33 @@
     }
    },
    "raw": {
-    "dps": 1008.9183333333333,
-    "damage": 10572.716666666667,
-    "alive": 10.468666666666667,
-    "healing": 848.4333333333333,
-    "shielding": 2759.8,
-    "heal_shield_out": 738.2333333333333,
-    "mitigated": 14334.316666666668
+    "dps": 872.9666666666667,
+    "damage": 10284.15,
+    "alive": 11.760666666666667,
+    "healing": 1378.95,
+    "shielding": 3330.4666666666667,
+    "heal_shield_out": 1331.05,
+    "mitigated": 13171.716666666667
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": -4.7,
+   "job_loss": -0.6,
    "verdict": "behind"
   },
   "style:fighter": {
    "items": [
     "berserkers",
-    "riftmaker",
-    "titanic",
     "deaths_dance",
-    "overlords_bloodmail",
+    "heartsteel",
+    "titanic",
+    "trinity",
     "steraks"
    ],
    "augments": [
     "goliath",
     "heavy_hitter",
     "zealot",
-    "adapt"
+    "forged_by_the_master"
    ],
    "anvils": [
     "shard_g_as",
@@ -609,17 +585,17 @@
    "names": {
     "items": [
      "Berserker's Greaves",
-     "Riftmaker",
-     "Titanic Hydra",
      "Death's Dance",
-     "Overlord's Bloodmail",
+     "Heartsteel",
+     "Titanic Hydra",
+     "Trinity Force",
      "Sterak's Gage"
     ],
     "augments": [
      "Goliath",
      "Heavy Hitter",
      "Zealot",
-     "ADAPt"
+     "Forged By The Master"
     ],
     "anvils": [
      "Attack Speed shard (Gold)",
@@ -627,39 +603,40 @@
     ]
    },
    "off_meta_items": [
-    "titanic",
     "deaths_dance",
+    "titanic",
+    "trinity",
     "steraks"
    ],
    "item_share": {
     "berserkers": 0,
-    "riftmaker": 0.3868,
-    "titanic": 0.0048,
-    "deaths_dance": 0.0006,
-    "overlords_bloodmail": 0.055,
-    "steraks": 0.0002
+    "deaths_dance": 0.0004,
+    "heartsteel": 0.9688,
+    "titanic": 0.0045,
+    "trinity": 0.0,
+    "steraks": 0.0003
    },
    "aug_pick": {
-    "goliath": 0.204,
-    "heavy_hitter": 0.1266,
-    "zealot": 0.0225,
-    "adapt": 0.0563
+    "goliath": 0.2043,
+    "heavy_hitter": 0.1268,
+    "zealot": 0.0232,
+    "forged_by_the_master": 0.0269
    },
    "vs_usual_best": {
-    "mean": -25.85116756604993,
-    "p95": -23.084187803561797,
-    "p95_lo": -24.02634593356242,
-    "p95_hi": -22.08978112365816,
-    "p50": -25.666643213959052,
-    "p5": -29.589830952692974,
+    "mean": -11.597513074171879,
+    "p95": -4.73848555815769,
+    "p95_lo": -6.096625766871167,
+    "p95_hi": -1.2544660579595024,
+    "p50": -11.784685815550466,
+    "p5": -20.734728748398123,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 5541.07,
-     "armor": 165.39,
-     "mr": 95.44,
-     "phys": 0.4,
-     "cc": 2.07,
+     "hp": 3138.53,
+     "armor": 136.6,
+     "mr": 89.25,
+     "phys": 0.9,
+     "cc": 1.73,
      "size": 3.0
     },
     "all_situations": {
@@ -672,89 +649,115 @@
     }
    },
    "raw": {
-    "dps": 1071.9233333333334,
-    "damage": 12279.6,
-    "alive": 11.446,
-    "healing": 736.7,
-    "shielding": 2578.5333333333333,
-    "heal_shield_out": 1496.0833333333333,
-    "mitigated": 21130.633333333335
+    "dps": 1154.6116666666667,
+    "damage": 14102.983333333334,
+    "alive": 12.185166666666667,
+    "healing": 933.0,
+    "shielding": 2902.9166666666665,
+    "heal_shield_out": 1940.4166666666667,
+    "mitigated": 17467.25
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": 5.2,
+   "job_loss": 2.9,
    "verdict": "behind"
   },
   "style:tank": {
    "items": [
-    "sorcerers",
-    "dusk_and_dawn",
+    "berserkers",
+    "jaksho",
     "heartsteel",
+    "dusk_and_dawn",
     "riftmaker",
-    "unending_despair",
     "titanic"
    ],
    "augments": [
     "goliath",
-    "lich_brain",
-    "marksmage",
-    "forged_by_the_master"
+    "heavy_hitter",
+    "forged_by_the_master",
+    "cruelty"
    ],
    "anvils": [
     "shard_g_swift",
-    "shard_g_mpen"
+    "shard_g_swift"
    ],
    "names": {
     "items": [
-     "Sorcerer's Shoes",
-     "Dusk and Dawn",
+     "Berserker's Greaves",
+     "Jak'Sho, The Protean",
      "Heartsteel",
+     "Dusk and Dawn",
      "Riftmaker",
-     "Unending Despair",
      "Titanic Hydra"
     ],
     "augments": [
      "Goliath",
-     "Lich Brain",
-     "Marksmage",
-     "Forged By The Master"
+     "Heavy Hitter",
+     "Forged By The Master",
+     "Cruelty"
     ],
     "anvils": [
      "Swiftness shard (Gold)",
-     "Magic Penetration shard (Gold)"
+     "Swiftness shard (Gold)"
     ]
    },
    "off_meta_items": [
     "titanic"
    ],
    "item_share": {
-    "sorcerers": 0,
-    "dusk_and_dawn": 0.3115,
-    "heartsteel": 0.9668,
-    "riftmaker": 0.3868,
-    "unending_despair": 0.3999,
-    "titanic": 0.0048
+    "berserkers": 0,
+    "jaksho": 0.1412,
+    "heartsteel": 0.9688,
+    "dusk_and_dawn": 0.3174,
+    "riftmaker": 0.3959,
+    "titanic": 0.0045
    },
    "aug_pick": {
-    "goliath": 0.204,
-    "lich_brain": 0.0797,
-    "marksmage": 0.0174,
-    "forged_by_the_master": 0.0269
+    "goliath": 0.2043,
+    "heavy_hitter": 0.1268,
+    "forged_by_the_master": 0.0269,
+    "cruelty": 0.0089
    },
-   "vs_usual_best": null,
+   "vs_usual_best": {
+    "mean": 5.637748175340978,
+    "p95": 12.859142175022642,
+    "p95_lo": 11.813108185460797,
+    "p95_hi": 16.538308852719318,
+    "p50": 5.773133879576031,
+    "p5": -1.4212799371809859,
+    "win_share": 0.9166666666666666,
+    "n": 120,
+    "top_situations": {
+     "hp": 3138.53,
+     "armor": 136.6,
+     "mr": 89.25,
+     "phys": 0.9,
+     "cc": 1.73,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4251.05,
+     "armor": 140.43,
+     "mr": 83.54,
+     "phys": 0.52,
+     "cc": 1.91,
+     "size": 3.0
+    }
+   },
    "raw": {
-    "dps": 1445.72,
-    "damage": 15734.516666666666,
-    "alive": 10.880500000000001,
-    "healing": 965.7,
-    "shielding": 760.8166666666667,
-    "heal_shield_out": 1138.2166666666667,
-    "mitigated": 13336.566666666668
+    "dps": 1379.34,
+    "damage": 16094.45,
+    "alive": 11.654,
+    "healing": 1486.5666666666666,
+    "shielding": 642.55,
+    "heal_shield_out": 1486.2166666666667,
+    "mitigated": 11399.2
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": null
+   "job_loss": -2.4,
+   "verdict": "tech"
   }
  },
- "noise_floor_p95": 2.0820189274447953
+ "noise_floor_p95": 1.8416898443960106
 }
