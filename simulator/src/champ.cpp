@@ -634,6 +634,8 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.teamEngine = std::clamp(m["team_engine"].asNumber(0.0), 0.0, 1.0);
     lib.rules.team5Cap = std::clamp(m["team5_cap"].asNumber(lib.rules.team5Cap), 5.0, 300.0);
     lib.rules.team5Spread = std::clamp(m["team5_spread"].asNumber(lib.rules.team5Spread), 0.0, 2000.0);
+    lib.rules.team5FleeHp = std::clamp(m["team5_flee_hp"].asNumber(lib.rules.team5FleeHp), 0.0, 0.9);
+    lib.rules.team5Gap = std::clamp(m["team5_gap"].asNumber(lib.rules.team5Gap), 0.0, 2000.0);
     for (const auto& v : m["level_minutes"].arr) lib.rules.levelMinutes.push_back(v.asNumber(0));
     lib.rules.teamPeel = std::clamp(m["team_peel"].asNumber(0.0), 0.0, 1.0);
     lib.rules.ultUse = std::clamp(m["ult_use"].asNumber(1.0), 0.05, 1.0);
@@ -1566,6 +1568,13 @@ private:
     void teamBuff(const char* key, double allies, double dur, double ad, double ap, double as, double ah, double onhit, double amp, int charges);
     void teamDied(double at);
     int careTo_ = -1;  // the teammate (slot) your last heal or shield landed on (5v5)
+    bool dying_ = false;  // die() is under way
+    bool fleeing_ = false;  // 5v5: running from the fight (Rules::team5FleeHp)
+    // 5v5: Serpent's Fang's Shield Reaver. Yours (reave_ share of a champion's shields up now, once, when it isn't already
+    // affected; reaveWounds_ cut on shields it gains for reaveDuration_ s) and on you (reaveUntil_, reaveCut_).
+    double reave_ = 0, reaveWounds_ = 0, reaveDuration_ = 0, reaveUntil_ = -1, reaveCut_ = 0;
+    double consonance_ = 0, consonanceRange_ = 900, consonanceAt_ = 0;  // 5v5: Diadem of Songs' Consonance
+    double fleeAt_ = -1;    // when the player turns to run
     // Cheating death (ChampionKit::deathAct / reviveFrac): used once a fight.
     bool deathUsed_ = false;
     double invulnUntil_ = -1, dieAt_ = -1, reviveAt_ = -1, deathOnhit_ = 0;
@@ -1955,6 +1964,11 @@ private:
         vulnCd_ = get(fx_, "item_crit_cd");
         trueExtra_ = ranged_ && get(fx_, "true_extra_ranged") > 0 ? get(fx_, "true_extra_ranged") : get(fx_, "true_extra");
         msDiffAmp_ = get(fx_, "ms_diff_amp");
+        consonance_ = get(fx_, "consonance_heal_mana");
+        consonanceRange_ = get(fx_, "consonance_range", 900);
+        reave_ = get(fx_, "shield_reave");
+        reaveWounds_ = get(fx_, "shield_wounds");
+        reaveDuration_ = get(fx_, "shield_wounds_duration");
         // Heal and shield power (the stat: items, First-Aid Kit, Protein Shake, Diadem of Songs' Harmony) adds up; other
         // "increased healing and shielding" modifiers (Back To Basics, Bolstered, Critical Healing's crit, Overflow)
         // multiply on top of it, as the League wiki's Heal and shield power page says ("stacks additively with
@@ -2796,6 +2810,13 @@ private:
             if (tf_) {
                 teamSync(now);
                 expireExtBuffs(now);
+                // Diadem of Songs' Consonance: each second in combat with champions, heal the most hurt teammate
+                // nearby (you too) for a share of your maximum mana; in a 5v5 everyone is in combat from the start.
+                if (consonance_ > 0 && now >= consonanceAt_ && !dead_) {
+                    consonanceAt_ = now + 1.0;
+                    const int to = teamPick(consonanceRange_, false, -1, true);
+                    if (to >= 0) produced(consonance_ * maxMana_ * hsp_, false), teamGive(to, consonance_ * maxMana_ * hsp_, false, 0);
+                }
             } else {
                 moveEnemies(now, dt);
             }
@@ -2947,7 +2968,7 @@ private:
     // killed you.
     bool takeHit(size_t from, double raw, double dmg, DamageType type, bool attack, bool execute, double at) {
         (void)type;  // its type is in dmg already (your resists on its side)
-        if (dead_ || at < 0) return false;
+        if (dead_ || dying_ || at < 0) return false;
         const double keep = t_;
         t_ = std::max(at, 0.0);
         const double now = t_;
@@ -3170,6 +3191,17 @@ private:
     }
 
     void moveMe(double dt) {
+        if (fleeing_) {  // 5v5: running home, away from the nearest enemy (not past your tower)
+            Vec away{-1, 0};
+            const int n = nearestAlive(me_);
+            if (n >= 0) away = unit(unit(me_ - enemies_[static_cast<size_t>(n)].pos) + away);
+            const double step = effMs() * dt;
+            me_ = me_ + away * step;
+            energizeMoved(step);
+            clampLane(me_);
+            me_.x = std::max(me_.x, -1200.0);
+            return;
+        }
         if (!hasPrimary()) return;
         const Enemy& tgt = P();
         const Vec toT = tgt.pos - me_;
@@ -3189,12 +3221,17 @@ private:
                 }
             }
         }
+        if (tf_ && rules_.team5Gap > 0) {  // 5v5: keep some room from your teammates (one area spell doesn't catch all)
+            v = v + teamSpacing() * effMs();
+            if (len(v) > effMs()) v = unit(v) * effMs();
+        }
         const double step = std::min(len(v) * dt, std::max(0.0, d - 2 * rules_.hitbox));
         me_ = me_ + unit(v, {0, 0}) * step;
         energizeMoved(step);
         clampLane(me_);
         me_.x = std::max(me_.x, -1200.0);  // your own tower: no retreating past it
     }
+    Vec teamSpacing() const;
 
     void recordPositions(double t, bool force) {
         if (!trace_ || (!force && t + 1e-9 < nextPosAt_)) return;
@@ -3274,6 +3311,7 @@ private:
     void addShield(double amount, double duration, char slot, const void* src = nullptr) {
         if (dead_ || amount <= 0 || duration <= 0) return;
         amount *= ch_.mayhemShielding;  // Mayhem balance
+        if (t_ < reaveUntil_) amount *= 1.0 - reaveCut_;  // 5v5: an enemy's Serpent's Fang
         if (src) shields_.erase(std::remove_if(shields_.begin(), shields_.end(), [src](const ShieldUp& sh) { return sh.src == src; }),
                                 shields_.end());
         shields_.push_back({amount, t_ + duration, src});
@@ -4413,6 +4451,8 @@ private:
     }
 
     void die(double at) {
+        if (dying_) return;
+        dying_ = true;  // 5v5: its death blast's hits can come back (Thornmail) while it goes down
         // Dive Bomber: you explode for a share of each nearby enemy's max Health as true damage.
         // One explosion per life: a build that dies sooner doesn't get more of them per second.
         if (get(fx_, "death_blast_max_hp") > 0) {
@@ -6055,6 +6095,24 @@ bool Fight::step() {
         if (advance(free)) return false;
         t_ = onTick(std::max(t_, free));  // with server ticks, you act only on a tick
         if (advance(t_) || t_ >= duration_) return false;
+        // 5v5: low on Health, the player turns to run (Rules::team5FleeHp, seen after a reaction) and comes back once
+        // healed well above it; running, they neither attack nor cast.
+        if (tf_ && rules_.team5FleeHp > 0 && maxHp_ > 0) {
+            const double share = myHp_ / maxHp_;
+            if (!fleeing_ && share < rules_.team5FleeHp) {
+                if (fleeAt_ < 0) fleeAt_ = t_ + rules_.reactionTime * (0.5 + playerRng_.uniform());
+                else if (t_ >= fleeAt_) fleeing_ = true;
+            } else if (!fleeing_) {
+                fleeAt_ = -1;
+            } else if (share > rules_.team5FleeHp + 0.2) {
+                fleeing_ = false;
+                fleeAt_ = -1;
+            }
+            if (fleeing_) {
+                t_ += step_;
+                return true;
+            }
+        }
         kitTick();
 
         // Your target went untargetable or unseen (its Fizz E, Vladimir W, stealth): pick another you can target, or
@@ -6369,7 +6427,7 @@ public:
                 u->recordFocus();
             }
         std::array<std::vector<bool>, 2> done{std::vector<bool>(units_[0].size(), false), std::vector<bool>(units_[1].size(), false)};
-        for (long guard = 0; guard < 4000000 && !wiped(0) && !wiped(1); ++guard) {
+        for (long guard = 0; guard < 4000000 && !out(0) && !out(1); ++guard) {
             Fight* next = nullptr;
             int ns = 0;
             size_t ni = 0;
@@ -6383,11 +6441,11 @@ public:
             if (!next->step()) done[ns][ni] = true;
         }
         std::stable_sort(deaths_.begin(), deaths_.end(), [](const TeamEvent& a, const TeamEvent& b) { return a.t < b.t; });
-        winner_ = wiped(1) && !wiped(0) ? 0 : wiped(0) && !wiped(1) ? 1 : -1;
+        winner_ = out(1) && !out(0) ? 0 : out(0) && !out(1) ? 1 : -1;
         end_ = cap_;
-        if (winner_ >= 0) {
+        if (winner_ >= 0) {  // when the last of the losing team fell or turned to run
             end_ = 0;
-            for (const auto& d : deaths_) if (d.side == 1 - winner_) end_ = std::max(end_, d.t);
+            for (const auto& u : units_[1 - winner_]) end_ = std::max(end_, u->dead_ ? u->res_.timeAlive : std::min(u->t_, cap_));
         }
         for (int s = 0; s < 2; ++s)
             for (auto& u : units_[s]) {
@@ -6417,6 +6475,11 @@ public:
     static Vec flip(Vec v, double d) { return {d - v.x, -v.y}; }
     bool wiped(int s) const {
         for (const auto& u : units_[s]) if (!u->dead_) return false;
+        return !units_[s].empty();
+    }
+    // Out of the fight: everyone down or running.
+    bool out(int s) const {
+        for (const auto& u : units_[s]) if (!u->dead_ && !u->fleeing_) return false;
         return !units_[s].empty();
     }
 
@@ -6541,6 +6604,13 @@ bool Fight::teamHit(Enemy& target, double raw, double dmg, DamageType type, bool
     const size_t j = static_cast<size_t>(&target - enemies_.data());
     Fight& b = tf_->unit(1 - side_, j);
     tf_->lastHurt_[1 - side_][j][static_cast<size_t>(slot_)] = t_;
+    if ((reave_ > 0 || reaveWounds_ > 0) && dmg > 0 && !b.dead_) {  // Serpent's Fang (README.md "True 5v5")
+        const bool affected = t_ < b.reaveUntil_;
+        if (!affected)
+            for (auto& sh : b.shields_) sh.amount *= 1.0 - reave_;
+        b.reaveCut_ = std::max(affected ? b.reaveCut_ : 0.0, reaveWounds_);
+        b.reaveUntil_ = std::max(b.reaveUntil_, t_ + reaveDuration_);
+    }
     const Fight* prev = tf_->hitter_;
     tf_->hitter_ = this;
     const bool killed = b.takeHit(static_cast<size_t>(slot_), raw, dmg, type, attack, execute, t_);
@@ -6632,6 +6702,19 @@ void Fight::teamBuff(const char* key, double allies, double dur, double ad, doub
 }
 
 void Fight::teamDied(double at) { tf_->died(*this, at); }
+
+// A push away from teammates closer than Rules::team5Gap, stronger the closer they are (at most 1).
+Vec Fight::teamSpacing() const {
+    Vec push{0, 0};
+    const double gap = rules_.team5Gap;
+    for (const auto& u : tf_->units_[side_]) {
+        if (u.get() == this || u->dead_) continue;
+        const Vec away = me_ - u->me_;
+        const double d = len(away);
+        if (d < gap) push = push + unit(away, {0, slot_ % 2 ? 1.0 : -1.0}) * ((gap - d) / gap);
+    }
+    return len(push) > 1 ? unit(push) : push;
+}
 }  // namespace
 
 // How much of the enemies' damage can reach this champion, on average over a fight

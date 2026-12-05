@@ -433,7 +433,11 @@ struct Rules {
     // (runTeam5: every champion's kit acting on the real other team); 0 the older runTeam. team5Cap: seconds a 5v5
     // fight can last before it ends with both teams standing.
     // team5Spread: how spread out each team starts (game units: along the lane 0.6x, across it 1x).
-    double teamEngine = 0, team5Cap = 60, team5Spread = 250;
+    // team5FleeHp: below this share of its Health a champion runs from the fight (0: nobody runs); a team that is all
+    // down or running has lost the fight.
+    // team5Gap: champions keep this far from their teammates as they move (0: no spacing).
+    // Defaults: the best of 14 settings on a quarter of the archive (crc32(game) % 4 == 0, 310 games; README "True 5v5").
+    double teamEngine = 0, team5Cap = 15, team5Spread = 800, team5FleeHp = 0.25, team5Gap = 500;
     // The game minute a typical Mayhem player reaches each level (index 0 = level 1; real games, archive median),
     // for items whose stacks come with time (Rod of Ages). Empty: those stacks are full.
     std::vector<double> levelMinutes;
