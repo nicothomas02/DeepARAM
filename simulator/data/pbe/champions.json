@@ -3088,12 +3088,7 @@
    "parse_quality": "partial",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ],
-   "kit": {
-    "effects": {
-     "attack_rate": 0.14
-    }
-   }
+   ]
   },
   {
    "id": "Aurora",
@@ -5350,12 +5345,7 @@
    "parse_quality": "partial",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ],
-   "kit": {
-    "effects": {
-     "attack_rate": 0.82
-    }
-   }
+   ]
   },
   {
    "id": "Camille",
@@ -15228,11 +15218,6 @@
    ],
    "parse_quality": "good",
    "notes": [],
-   "kit": {
-    "effects": {
-     "attack_rate": 0.15
-    }
-   },
    "death": {
     "act": 7
    }
@@ -18483,12 +18468,7 @@
     }
    ],
    "parse_quality": "good",
-   "notes": [],
-   "kit": {
-    "effects": {
-     "attack_rate": 0.24
-    }
-   }
+   "notes": []
   },
   {
    "id": "Lissandra",
@@ -26084,12 +26064,7 @@
     }
    ],
    "parse_quality": "good",
-   "notes": [],
-   "kit": {
-    "effects": {
-     "attack_rate": 0.78
-    }
-   }
+   "notes": []
   },
   {
    "id": "Rakan",
@@ -32236,12 +32211,7 @@
     }
    ],
    "parse_quality": "good",
-   "notes": [],
-   "kit": {
-    "effects": {
-     "attack_rate": 0.23
-    }
-   }
+   "notes": []
   },
   {
    "id": "Swain",
@@ -33013,7 +32983,6 @@
    "notes": [],
    "kit": {
     "effects": {
-     "attack_rate": 0.27,
      "ah_q": 30
     }
    }
@@ -33485,12 +33454,7 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ],
-   "kit": {
-    "effects": {
-     "attack_rate": 0.24
-    }
-   }
+   ]
   },
   {
    "id": "Talon",
@@ -36829,9 +36793,6 @@
     "stats": {
      "ap_l1": 0,
      "ap_l18": 300
-    },
-    "effects": {
-     "attack_rate": 0.22
     }
    }
   },
@@ -37087,12 +37048,7 @@
     }
    ],
    "parse_quality": "good",
-   "notes": [],
-   "kit": {
-    "effects": {
-     "attack_rate": 0.25
-    }
-   }
+   "notes": []
   },
   {
    "id": "Vex",
@@ -38045,12 +38001,7 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ],
-   "kit": {
-    "effects": {
-     "attack_rate": 0.27
-    }
-   }
+   ]
   },
   {
    "id": "Vladimir",
