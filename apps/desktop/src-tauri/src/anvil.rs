@@ -101,7 +101,8 @@ fn fit(s: &Shard, d: &BTreeMap<String, f64>, before: &BTreeMap<String, f64>) -> 
         match n {
             // AP and health amplifiers (Deathcap, Overgrowth) scale a shard up, never down
             Some(n) if x >= 0.95 * n && x <= 1.45 * n + 1.0 => score += 3,
-            None if x.abs() > 1e-6 => score += 1,
+            // a rise only: a buff running out (an elixir after 3 minutes) lowers stats and is never a pick
+            None if x > 1e-6 => score += 1,
             _ => return 0,
         }
     }
@@ -153,6 +154,23 @@ pub enum Seen {
     Bought(u32),
     /// a shard taken: its key, and the jump that named it
     Took(String, BTreeMap<String, f64>),
+    /// an elixir's buff started (500 gold, then its stats): "wrath" (AD), "sorcery" (AP), "iron" (health), or
+    /// "elixir" when the jump doesn't tell
+    Elixir(&'static str),
+}
+
+/// Which elixir a stat jump is: Wrath gives 30 AD, Sorcery 50 AP, Iron 300 health and 25% tenacity.
+pub fn elixir_kind(d: &BTreeMap<String, f64>) -> &'static str {
+    let up = |k: &str| d.get(k).is_some_and(|x| *x > 1e-6);
+    if up("attackDamage") {
+        "wrath"
+    } else if up("abilityPower") {
+        "sorcery"
+    } else if up("maxHealth") || up("tenacity") {
+        "iron"
+    } else {
+        "elixir"
+    }
 }
 
 #[derive(Default)]
@@ -213,6 +231,7 @@ impl Watch {
             // held two ticks: a lasting change
             if std::mem::take(&mut self.elixir) {
                 // the elixir's buff, not a pick
+                out.push(Seen::Elixir(elixir_kind(&d)));
             } else if open {
                 if let Some(s) = name_jump(&d, &base) {
                     out.push(Seen::Took(s.key.clone(), d));
@@ -302,7 +321,29 @@ mod tests {
         w.tick(1000.0, items.clone(), 12, st(&[]), true);
         assert!(w.tick(503.0, items.clone(), 12, st(&[]), true).is_empty());
         assert!(w.tick(506.0, items.clone(), 12, st(&[("abilityPower", 150.0)]), true).is_empty());
-        assert!(w.tick(509.0, items.clone(), 12, st(&[("abilityPower", 150.0)]), true).is_empty());
+        assert_eq!(
+            w.tick(509.0, items.clone(), 12, st(&[("abilityPower", 150.0)]), true),
+            vec![Seen::Elixir("sorcery")]
+        );
+        // three minutes later it runs out while dead: a drop is never a shard
+        assert!(w.tick(900.0, items.clone(), 12, st(&[]), true).is_empty());
+        assert!(w.tick(903.0, items.clone(), 12, st(&[]), true).is_empty());
+        // Iron running out: health and tenacity fall, and a presence-only shard (tenacity) is not named
+        let mut w = Watch::default();
+        w.tick(900.0, items.clone(), 12, st(&[("tenacity", 25.0), ("maxHealth", 2300.0)]), true);
+        assert!(w.tick(903.0, items.clone(), 12, st(&[("tenacity", 0.0)]), true).is_empty());
+        assert!(w.tick(906.0, items.clone(), 12, st(&[("tenacity", 0.0)]), true).is_empty());
+        // Wrath and Iron
+        let mut w = Watch::default();
+        w.tick(1000.0, items.clone(), 12, st(&[]), true);
+        w.tick(502.0, items.clone(), 12, st(&[]), false);
+        w.tick(504.0, items.clone(), 12, st(&[("attackDamage", 110.0), ("omnivamp", 0.12)]), false);
+        assert_eq!(
+            w.tick(506.0, items.clone(), 12, st(&[("attackDamage", 110.0), ("omnivamp", 0.12)]), false),
+            vec![Seen::Elixir("wrath")]
+        );
+        let jump: BTreeMap<String, f64> = [("maxHealth".to_string(), 300.0)].into();
+        assert_eq!(elixir_kind(&jump), "iron");
         // two anvils at once
         let mut w = Watch::default();
         w.tick(3000.0, items.clone(), 18, st(&[]), true);

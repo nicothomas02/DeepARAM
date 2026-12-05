@@ -73,6 +73,8 @@ pub struct State {
     /// True Damage: anvils the buff bar shows queued for the next death (anvilbar.rs), and those owed since a death
     anvil_bar: Option<u32>,
     anvil_queued: u32,
+    /// Elixirs running: which, and when each runs out (app clock; they last 3 minutes and stack across types).
+    elixirs: Vec<(&'static str, f64)>,
     /// The last HUD check's answer (hud.rs): a pick is marked from the HUD only when two checks in a row agree.
     hud_seen: Option<(usize, i64)>,
     /// The last augment tooltip read (tooltip.rs) and the scoreboard cell under the pointer, so each is logged once.
@@ -276,6 +278,21 @@ fn save_tab(app: &AppHandle, gt: u64) {
     }
 }
 
+/// An elixir bought, for the owner's offers log: game seconds, level and which (its buff lasts 3 minutes).
+fn record_elixir(app: &AppHandle, gt: u64, level: u64, kind: &str) {
+    let Ok(base) = app.path().app_data_dir() else { return };
+    if !crate::owner_dir(&base) {
+        return;
+    }
+    let dir = base.join("offers");
+    let _ = std::fs::create_dir_all(&dir);
+    let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
+    let line = serde_json::json!({"t": ms, "elixir": kind, "at": gt, "level": level, "until": gt + 180});
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join("offers.jsonl")) {
+        let _ = crate::append_line(&mut f, &line.to_string());
+    }
+}
+
 fn record(app: &AppHandle, e: &augtrack::Event) {
     let Ok(base) = app.path().app_data_dir() else { return };
     if !crate::owner_dir(&base) {
@@ -360,6 +377,7 @@ fn start(app: &AppHandle, agent: &ureq::Agent, game_time: f64) -> bool {
         s.anvil = crate::anvil::Watch::default();
         s.anvil_bar = None;
         s.anvil_queued = 0;
+        s.elixirs.clear();
         s.hud_seen = None;
         s.tip_seen = None;
         s.tab_saved = (f64::NEG_INFINITY, 0);
@@ -703,6 +721,13 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
                         s.anvil_owed += n;
                         s.anvil_until = now + 20.0;
                         input_log(app, serde_json::json!({"now": now, "anvil": s.anvils}));
+                    }
+                    crate::anvil::Seen::Elixir(kind) => {
+                        s.elixirs.retain(|(k, until)| *k != kind && *until > now);
+                        s.elixirs.push((kind, now + 180.0));
+                        let gt = game_time.max(0.0).round() as u64;
+                        input_log(app, serde_json::json!({"now": now, "elixir": kind}));
+                        record_elixir(app, gt, lvl, kind);
                     }
                     crate::anvil::Seen::Took(key, jump) => {
                         let from = if s.anvil_owed > 0 {
