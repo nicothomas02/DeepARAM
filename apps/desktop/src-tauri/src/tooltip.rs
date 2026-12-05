@@ -85,6 +85,18 @@ pub fn tab_cell(gw: i32, gh: i32, x: i32, y: i32) -> Option<(u8, u8, u8)> {
     None
 }
 
+/// (left, top, width, height) in window pixels of each side's augment cells on the Tab scoreboard, with a margin:
+/// what the owner recording keeps of a Tab press, to learn the icons from (each cell's label comes from the game's
+/// end-of-game list, or from a tooltip read with the pointer on it).
+pub fn tab_strips(gw: i32, gh: i32) -> [(i32, i32, i32, i32); 2] {
+    let s = f64::from(gh) / 1200.0;
+    let at = |x0: f64| {
+        let l = f64::from(gw) / 2.0 + (x0 - 10.0 - 960.0) * s;
+        (l.round() as i32, (340.0 * s).round() as i32, (120.0 * s).round() as i32, (430.0 * s).round() as i32)
+    };
+    [at(211.0), at(1612.0)]
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -156,5 +168,24 @@ mod tests {
         assert_eq!(tab_cell(1920, 1200, 960, 600), None);
         // a 2560x1440 window: 1.2 times larger, centred
         assert_eq!(tab_cell(2560, 1440, 1280 + ((215.0 - 960.0) * 1.2) as i32, 432), Some((0, 0, 0)));
+    }
+
+    #[test]
+    fn strips_hold_every_cell() {
+        for (gw, gh) in [(1920, 1200), (2560, 1440), (1920, 1080)] {
+            for (side, (l, t, w, h)) in tab_strips(gw, gh).into_iter().enumerate() {
+                for row in 0..5 {
+                    for slot in [0, 2, 3, 5] {
+                        let s = f64::from(gh) / 1200.0;
+                        let x0 = [211.0, 1612.0][side] + f64::from(slot % 3) * 33.3;
+                        let y0 = 353.0 + f64::from(row) * 83.1 + if slot >= 3 { 36.0 } else { 0.0 };
+                        let (cx, cy) = (f64::from(gw) / 2.0 + (x0 + 15.0 - 960.0) * s, (y0 + 15.0) * s);
+                        let (cx, cy) = (cx as i32, cy as i32);
+                        assert!(cx > l && cx < l + w && cy > t && cy < t + h, "{gw}x{gh} {side} {row} {slot}");
+                        assert_eq!(tab_cell(gw, gh, cx, cy), Some((side as u8, row, slot)));
+                    }
+                }
+            }
+        }
     }
 }

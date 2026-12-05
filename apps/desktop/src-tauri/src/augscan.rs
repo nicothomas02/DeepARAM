@@ -346,6 +346,18 @@ pub fn save_game_frame(_path: &std::path::Path) -> bool {
     false
 }
 
+/// Saves a part of League's window, (left, top, width, height) in window pixels, as a PNG (owner recordings). False
+/// while League isn't in front.
+pub fn save_window_part(path: &std::path::Path, area: (i32, i32, i32, i32)) -> bool {
+    #[cfg(windows)]
+    return win::save_window_part(path, area);
+    #[cfg(not(windows))]
+    {
+        let _ = (path, area);
+        false
+    }
+}
+
 /// Screen reading works on Windows only (its built-in text recognition), or with a test game's fake screen.
 pub fn available() -> bool {
     #[cfg(debug_assertions)]
@@ -490,6 +502,15 @@ mod win {
 
     pub fn save_game_frame(path: &std::path::Path) -> bool {
         let Some((x, y, w, h)) = game_window() else { return false };
+        save_area(path, (x, y, w, h))
+    }
+
+    pub fn save_window_part(path: &std::path::Path, (l, t, w, h): (i32, i32, i32, i32)) -> bool {
+        let Some((x, y, _, _)) = game_window() else { return false };
+        league_in_front() && save_area(path, (x + l, y + t, w, h))
+    }
+
+    fn save_area(path: &std::path::Path, (x, y, w, h): (i32, i32, i32, i32)) -> bool {
         let Some(px) = capture(x, y, w, h, w, h) else { return false };
         let rgb: Vec<u8> = px.chunks_exact(4).flat_map(|p| [p[2], p[1], p[0]]).collect();
         let Ok(file) = std::fs::File::create(path) else { return false };

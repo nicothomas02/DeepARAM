@@ -77,6 +77,8 @@ pub struct State {
     hud_seen: Option<(usize, i64)>,
     /// The last augment tooltip read (tooltip.rs) and the scoreboard cell under the pointer, so each is logged once.
     tip_seen: Option<(crate::tooltip::Tip, Option<(u8, u8, u8)>)>,
+    /// Owner recording of the Tab scoreboard's augment cells: when the last was saved (app clock) and how many.
+    tab_saved: (f64, u32),
     names: Option<Vec<(i64, String)>>,
     /// This game's card reads, for opt-in sharing (sharing::keep_offers): [game seconds, level, cards], and when the
     /// game started (Unix seconds).
@@ -248,6 +250,32 @@ fn record_tip(app: &AppHandle, gt: u64, tip: &crate::tooltip::Tip, cell: Option<
     }
 }
 
+/// Owner recording: each side's augment cells on the Tab scoreboard as two small PNGs and a line in offers.jsonl with
+/// where they were cut from (window pixels), so the Tab augment reader can learn the icons after the game.
+fn save_tab(app: &AppHandle, gt: u64) {
+    let Ok(base) = app.path().app_data_dir() else { return };
+    let Some((_, _, gw, gh)) = augscan::game_window() else { return };
+    let dir = base.join("offers");
+    let _ = std::fs::create_dir_all(&dir);
+    let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
+    let rects = crate::tooltip::tab_strips(gw, gh);
+    let names: Vec<Option<String>> = rects
+        .iter()
+        .zip(["left", "right"])
+        .map(|(r, side)| {
+            let name = format!("{ms}-tab-{side}.png");
+            augscan::save_window_part(&dir.join(&name), *r).then_some(name)
+        })
+        .collect();
+    if names.iter().all(Option::is_none) {
+        return;
+    }
+    let line = serde_json::json!({"t": ms, "tab": names, "rects": rects, "window": [gw, gh], "at": gt});
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join("offers.jsonl")) {
+        let _ = crate::append_line(&mut f, &line.to_string());
+    }
+}
+
 fn record(app: &AppHandle, e: &augtrack::Event) {
     let Ok(base) = app.path().app_data_dir() else { return };
     if !crate::owner_dir(&base) {
@@ -334,6 +362,7 @@ fn start(app: &AppHandle, agent: &ureq::Agent, game_time: f64) -> bool {
         s.anvil_queued = 0;
         s.hud_seen = None;
         s.tip_seen = None;
+        s.tab_saved = (f64::NEG_INFINITY, 0);
         s.samples.clear();
         s.next_sample = 0.0;
         s.result = None;
@@ -621,6 +650,7 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
         }
         && app.path().app_data_dir().is_ok_and(|b| crate::owner_dir(&b));
     let tip = if want { read_tip(app) } else { None };
+    let tab = augscan::tab_held() && app.path().app_data_dir().is_ok_and(|b| crate::owner_dir(&b));
     let shown = check.and_then(|cards| Some((augscan::hud_slots()?, cards))).map(|(slots, cards)| {
         let filled = slots.iter().take_while(|v| crate::hud::filled(v)).count();
         (filled, crate::hud::last_pick(&slots, &cards), cards)
@@ -692,6 +722,11 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
                     }
                 }
             }
+        }
+        // the scoreboard's augment cells, at most every 15 s and 20 times a game, to learn their icons from
+        if tab && now - s.tab_saved.0 >= 15.0 && s.tab_saved.1 < 20 {
+            s.tab_saved = (now, s.tab_saved.1 + 1);
+            save_tab(app, game_time.max(0.0).round() as u64);
         }
         if let Some(seen) = tip {
             if s.tip_seen.as_ref() != Some(&seen) {
