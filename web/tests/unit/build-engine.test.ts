@@ -75,6 +75,8 @@ import {
   laterPicks,
   AUGMENT_ITEMS,
   TYPE_MIN,
+  minutesLeft,
+  consumablePick,
 } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 
@@ -156,15 +158,26 @@ describe("build engine", () => {
     expect(swaps([3265])).toEqual([3302, 3140]); // Fortified: armor first
   });
 
-  it("at full build, spends idle gold on a Stat Bonus, else the elixir of your damage type (fullBuildShop)", () => {
+  it("on death, buys the Stat Bonus and elixirs the simulator values most over the time left, per champion (fullBuildShop)", () => {
     const k2 = { ...kinds, recipes: { ...kinds.recipes, "2138": ["Elixir of Iron", 500, []], "2139": ["Elixir of Sorcery", 500, []], "2140": ["Elixir of Wrath", 500, []] } } as Kinds;
     const full = [3006, 3031, 3046, 3036, 3094, 6333];
-    const shop = (gold: number, level: number, items = full) => plan({ champ, kinds: k2, picks, fit, game: { champ: "Ashe", items, gold, level, dead: true }, taken: [] }).tips.filter((t) => t.kind === "anvil" || t.kind === "elixir").map((t) => t.item);
-    expect(shop(800, 12)).toEqual([220000]);
-    expect(shop(800, 8)).toEqual([2140]); // Stat Bonus needs level 9; Ashe is AD
-    expect(shop(600, 12)).toEqual([2140]);
+    const shop = (gold: number, level: number, items = full, elixirs: number[] = [], who = "Ashe") => plan({ champ, kinds: k2, picks, fit, game: { champ: who, items, gold, level, dead: true, elixirs }, taken: [] }).tips.filter((t) => t.kind === "anvil" || t.kind === "elixir").map((t) => t.item);
+    // Ashe at 12 (about 8 minutes left): Iron's 3 minutes edge out a permanent shard; with 1,250 gold, both
+    expect(shop(800, 12)).toEqual([2138]);
+    expect(shop(1250, 12)).toEqual([220000, 2138]);
+    expect(shop(1000, 12)).toEqual([2138, 2140]); // two elixirs: the types stack
+    // at 18 (under 2 minutes left) Wrath beats the anvil; one already running isn't offered again
+    expect(shop(800, 18)).toEqual([2140]);
+    expect(shop(800, 18, full, [2140])).toEqual([2138]);
+    expect(shop(800, 8)).toEqual([]); // both need level 9
     expect(shop(400, 12)).toEqual([]);
-    expect(shop(800, 12, full.slice(0, 4))).toEqual([]); // build not done
+    // build not done: saving for the next item stays the call while it can still come in time
+    expect(shop(800, 12, full.slice(0, 4))).toEqual([]);
+    // a champion the simulator reads negative on all of them (Soraka at 18: ally buffs unmodeled) buys none
+    expect(shop(1500, 18, full, [], "Soraka")).toEqual([]);
+    expect(minutesLeft(9)).toBeGreaterThan(minutesLeft(15));
+    expect(consumablePick([1, 1, 1, 1], 10, 1250)).toEqual([220000, 2138]);
+    expect(consumablePick([1, 1, 1, 0.5], 2, 1250)).toEqual([2138, 2139]);
   });
 
   it("lists situational items best DeepScore first (Nico 2026-11-24)", () => {
