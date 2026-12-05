@@ -49,3 +49,14 @@ archived Mayhem lobbies (1,291 games, 12,910 rows), extracted on the XPS from De
   less no longer leads: Garen, Teemo, Varus on-hit), augment reliance, Tier List early/late column. Handed on:
   card slot floors and growing items (thread "Fix app augment rounds and build updates"), tab labels vs their items
   (Website & Tier List thread).
+
+## Build tab simulator search (2026-12-05)
+
+Nico: "test simulator to see if any niche builds like ap zeri can be optimized? Start with my most played champs".
+`tab_optimize.py` (style-locked item search per non-main tab, same augments from the champion's pool, 30 teams x
+skirmish + 5v5; resumes after a restart) -> `tab_report.py` (ship / projected / hold-real / hold-sim / small /
+not-judged) -> `tab_sim_data.py` -> `web/src/data/style-tab-sim.json` -> `styleTabSim(alias, build)` in
+lib/champion-page.ts: `{ popular, recommended, gain, verdict, projected? }`. Nico chose each tab defaulting to the
+DeepBuild (ship rows only) with a Popular toggle; the Website thread draws it. First run: 206 tabs, 3 ship (AP Zeri,
+AP Warwick, on-hit Kai'Sa), 31 projected, 65 held because real games lean against, 24 because they drop an item the
+simulator undervalues. Findings: /mnt/project-files/reviews/page-review/style-tabs-2026-12-05.md.

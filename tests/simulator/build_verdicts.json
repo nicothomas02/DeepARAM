@@ -16564,64 +16564,6 @@
   ]
  },
  {
-  "id": "Sett:tank-vs-lethality best:tickle_monster",
-  "objects": {
-   "champions": [
-    "Sett"
-   ],
-   "items": [
-    "axiom_arc",
-    "endless_hunger",
-    "heartsteel",
-    "mercurys",
-    "overlords_bloodmail",
-    "shojin",
-    "steraks",
-    "sundered_sky",
-    "titanic",
-    "warmogs"
-   ],
-   "augments": [
-    "tickle_monster"
-   ]
-  },
-  "builds": {
-   "main": [
-    "tank",
-    [
-     3111,
-     3084,
-     2501,
-     3083,
-     3053,
-     3748
-    ]
-   ],
-   "alt": [
-    "lethality best",
-    [
-     3111,
-     3053,
-     6696,
-     3161,
-     6610,
-     2517
-    ]
-   ]
-  },
-  "role": "tank",
-  "augment": "tickle_monster",
-  "winner": "main",
-  "margin": -1.2,
-  "se": 0.28,
-  "seeds": [
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
   "id": "Nilah:crit-vs-lethality:none",
   "objects": {
    "champions": [
