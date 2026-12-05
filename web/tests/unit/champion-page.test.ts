@@ -182,7 +182,8 @@ describe("champion card builds by style", () => {
       // the main build's items are the card's core (the style row only lends its label)
       expect(m.core.items, id).toEqual(p.core[0].items);
     }
-  });
+    // builds every champion's page: 3.8 s alone here, past the 5 s default on a busy CI runner (#1076, 12-05)
+  }, 120000);
 
   it("gives Ashe a crit and an AP build, best DeepScore first, each with its own core", () => {
     const p = championPage("Ashe")!;
