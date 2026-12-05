@@ -182,8 +182,9 @@ SPEC = {
     1205: {"effects": {"ad_to_ap": dv("ConversionRate"), "ap_amp": dv("APAmp")}},
     1206: {"effects": {"ap_to_ad": dv("ConversionRate"), "ad_pct": dv("ADAmp")}},
     1211: {"effects": {"r_window": dv("MarkDuration"), "r_window_amp": dv("DamageStorePercentage"),
-                       "r_window_cd": dv("Cooldown")},
-           "note": "the stored damage is dealt as it builds rather than all at the end"},
+                       "r_window_cd": dv("Cooldown"), "r_window_true": 1},
+           "note": "the stored share of post-mitigation damage detonates as true damage (League wiki); "
+                   "dealt as it builds rather than all at the end"},
     1214: {"effects": {"spin_amp": lvl("SpinDamageAmp"), "spin_amp_r": lvl("{90a024ae}"), "spin_ah": dv("SpinHaste")},
            "note": "spinning abilities from the League wiki's list (flagged spinning in champion_overrides.json); "
                    "spinning passives (Katarina, Nocturne, Sylas) are left out"},

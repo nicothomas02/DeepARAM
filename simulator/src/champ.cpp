@@ -1254,6 +1254,7 @@ struct Enemy {
     double physMult = 1, magicMult = 1, trueMult = 1;
     bool alive = true;
     double respawnAt = 0, burnUntil = -1, conduitAt = -1, heartsteelAt = 0;
+    double killStore = 0;  // It's Killing Time: damage stored on this enemy, detonated as true when the mark ends
     double missileAt = 0;  // Magic Missile with a cooldown per enemy (missile_per_target): next volley it can take
     int uid = -1;
     // where it stands and how it moves
@@ -1430,7 +1431,7 @@ private:
     std::vector<Bound> bound_;
     double attackRange_ = 125;
     bool ranged_ = false, noUlt_ = false, ultOnlyHaste_ = false, hasDash_ = false, hasImmobilize_ = false;
-    bool inMark_ = false;
+    bool inMark_ = false, rWindowTrue_ = false, windowPending_ = false;
     double buffVamp_ = 0, buffHealAmp_ = 0, attackMult_ = 1;
     double hotPerSec_ = 0, hotUntil_ = -1;  // a heal over time running (Dr. Mundo R)
     // Pin Cushion: the ability whose window lets attacks plant Nails, until when the window is open, and the
@@ -2059,6 +2060,7 @@ private:
         hasGrit_ = std::any_of(ch_.abilities.begin(), ch_.abilities.end(), [](const Ability& ab) { return ab.gritCap > 0; });
         shrink_ = get(fx_, "shrink");
         rWindowAmp_ = get(fx_, "r_window_amp");
+        rWindowTrue_ = get(fx_, "r_window_true") > 0;
         openAmp_ = get(fx_, "open_amp");
         openFor_ = get(fx_, "open_duration");
         noUlt_ = get(fx_, "no_ult") > 0;
@@ -3648,7 +3650,7 @@ private:
             raw *= 1.0 + get(fx_, "low_target_amp");  // Executioner: more damage to enemies below a Health share
         if (msDiffAmp_ > 0)  // Don't Blink: more damage the faster you are than the target
             raw *= 1.0 + std::min(0.5, msDiffAmp_ * std::max(0.0, effMs() - (target->moveSpeed > 0 ? target->moveSpeed : 345.0)));
-        if (t_ < rWindowUntil_) raw *= 1.0 + rWindowAmp_;
+        if (t_ < rWindowUntil_ && !rWindowTrue_) raw *= 1.0 + rWindowAmp_;  // Surge Field
         if (openAmp_ > 0 && t_ < firstHitAt_ + openFor_) raw *= 1.0 + openAmp_;  // First Strike
         raw *= itemDamageMult(*target, type, src, physicalAttack);
         if (t_ < target->vulnUntil) raw *= 1.0 + target->vulnAmp;  // Imperial Mandate's Vulnerable mark
@@ -3781,6 +3783,9 @@ private:
             deal(target, marked, target->markType, target->markSrc);
             inMark_ = false;
         }
+        // It's Killing Time (League wiki): the mark stores a share of the damage dealt to each enemy after mitigation;
+        // when it ends (tickAuras) the store detonates as true damage. An enemy that dies first loses its store.
+        if (rWindowTrue_ && t_ < rWindowUntil_) target->killStore = target->alive ? target->killStore + dmg * rWindowAmp_ : 0.0;
         // Glass Cannon: extra true damage on top.
         // Item and augment damage already carries Forged By The Master's amp, and the call adds it again: take it off once.
         if (trueExtra_ > 0 && type != DamageType::True && target->alive)
@@ -5090,6 +5095,16 @@ private:
 
     void tickAuras(double until) {
         burnAp(until);
+        if (windowPending_ && until >= rWindowUntil_) {  // It's Killing Time: the marks detonate
+            windowPending_ = false;
+            for (Enemy& e : enemies_) {
+                const double stored = std::exchange(e.killStore, 0.0);
+                if (!e.alive || stored <= 0) continue;
+                const double tm = t_ < e.debuffUntil ? debuffedMult(e, DamageType::True) : e.trueMult;
+                // Item and augment damage carries Forged By The Master's amp, and the call adds it again: take it off once.
+                deal(&e, stored / std::max(1e-9, tm) / itemAmp_, DamageType::True, SrcItems);
+            }
+        }
         if (until <= auraClock_) return;
         const double dt = until - auraClock_;
         auraClock_ = until;
@@ -5635,6 +5650,10 @@ private:
         if (get(f, "r_window") > 0 && t_ >= rWindowReady_) {  // It's Killing Time, Surge Field
             rWindowReady_ = t_ + get(f, "r_window_cd");
             rWindowUntil_ = t_ + get(f, "r_window");
+            if (rWindowTrue_) {
+                windowPending_ = true;
+                for (Enemy& e : enemies_) e.killStore = 0;
+            }
         }
         if (get(f, "r_cc") > 0 && t_ >= rCcReady_ && !hits.empty()) {  // Fey Magic
             rCcReady_ = t_ + get(f, "r_cc_cd");
