@@ -28,3 +28,12 @@ describe("list rows and their tag filters", () => {
     expect(shown.filter((t) => !offered.has(t))).toEqual([]);
   });
 });
+
+describe("shop labels as plain text", () => {
+  it("drops markup and leaves no angle brackets", async () => {
+    const { plainLabel } = await import("@/lib/item-tags");
+    expect(plainLabel("<gold>Quest: Urf's Champion</gold>")).toBe("Quest: Urf's Champion");
+    expect(plainLabel("<<b>script>x")).not.toMatch(/[<>]/);
+    expect(plainLabel("Anti-Healing")).toBe("Anti-Healing");
+  });
+});

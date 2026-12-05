@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { textMatches } from "@/lib/fold";
 import DataTable, { type Column, type Row } from "@/components/DataTable";
 import { EmptyState } from "@/components/EmptyState";
-import { LABEL_TAG, TAG_GROUPS, filterOptions, isFilterTag, itemTag, rowTags } from "@/lib/item-tags";
+import { LABEL_TAG, TAG_GROUPS, filterOptions, isFilterTag, itemTag, plainLabel, rowTags } from "@/lib/item-tags";
 import { ITEM_TIER_DEEPSCORE_HELP } from "@/lib/deepscore";
 import { getParam, setParams } from "@/lib/url-state";
 import { useItemWords, useNames, useT } from "./I18n";
@@ -135,7 +135,7 @@ export default function ItemIndex({ items: given }: { items: Item[] }) {
       return {
         id: i.id,
         name: name(i),
-        label: itemLabel(i.id).replace(/<[^>]*>/g, ""),
+        label: plainLabel(itemLabel(i.id)),
         icon: i.icon ?? "",
         href: `/items/${i.slug}`,
         type: tr(TIERS[at]?.[1] ?? ""),
@@ -208,7 +208,7 @@ export default function ItemIndex({ items: given }: { items: Item[] }) {
             const text = (key: string) => {
               if (!key.startsWith(LABEL_TAG)) return tr(itemTag(key)!.label);
               const holder = items.find((i) => i.tags.includes(key));
-              return (holder && itemLabel(holder.id).replace(/<[^>]*>/g, "")) || key.slice(LABEL_TAG.length);
+              return (holder && plainLabel(itemLabel(holder.id))) || key.slice(LABEL_TAG.length);
             };
             return keys.length ? (
               <div key={group} className="items-group" data-group={group} role="group" aria-label={t(label)}>

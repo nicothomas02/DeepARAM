@@ -60,7 +60,11 @@ const LABELS = (labelData as unknown as { labels: Record<string, string> }).labe
 export const LABEL_TAG = "label:";
 const baseId = (id: number) => (id >= 220000 && id < 230000 ? id - 220000 : id);
 /** The shop's English label for an item, markup removed ("<gold>Quest: Urf's Champion</gold>"), or "". */
-export const shopLabel = (id: number) => (LABELS[String(baseId(id))] ?? "").replace(/<[^>]*>/g, "").trim();
+export const shopLabel = (id: number) => plainLabel(LABELS[String(baseId(id))] ?? "");
+/** A shop label as plain text: the shop's markup ("<gold>…</gold>") becomes spaces, and no "<" or ">" is left. */
+export function plainLabel(text: string) {
+  return text.replace(/[<>]/g, (c) => (c === "<" ? "\u0000" : "\u0001")).replace(/\u0000[^\u0001]*\u0001/g, " ").replace(/[\u0000\u0001]/g, "").replace(/\s+/g, " ").trim();
+}
 /** Every tag an item row shows or filters by: its shop categories (ITEM_TAGS keys), then its shop label. */
 export const rowTags = (item: { id: number; tags: string[] }) => {
   const l = shopLabel(item.id);
