@@ -416,7 +416,8 @@ def test_shielding_is_reported_and_ranked(run_json, run_sim, tmp_path):
     absorbed = [e["ab"] for e in tr["events"] if e["k"] in ("self", "death") and "ab" in e]
     assert absorbed and absorbed == sorted(absorbed)
     assert abs(absorbed[-1] - tr["fight"]["shielding"]) <= 1
-    proc = run_sim("mayhem_sim", ["--champ", "Riven", "--metric", "shielding", "--trials", "20", "--seed", "1", "--json"])
+    # The full build search (about 30 s on 4 cores since allies' damage and takedowns are simulated; CI runners are slower).
+    proc = run_sim("mayhem_sim", ["--champ", "Riven", "--metric", "shielding", "--trials", "20", "--seed", "1", "--json"], timeout=180)
     assert proc.returncode == 0, proc.stderr
 
 
