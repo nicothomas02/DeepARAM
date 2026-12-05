@@ -200,6 +200,8 @@ Val triggers(const Val& k, const Val& fit, const Val& enemies) {
       {"Vs heavy crowd control", rule("ccCounters") && count(CATCH) >= 3 ? n(count(CATCH), "lock you down") : ""},
   });
   if (!shield_aug.empty()) proven.set("Vs shields", shield_aug);
+  // shieldReaver: 2+ enemies who shield light it too (the count alone stays dormant under countTriggers)
+  else if (rule("shieldReaver") && shielders >= 2) proven.set("Vs shields", n(shielders, "shield themselves or allies"));
   // hpCounters: the enemy team's health over the breakpoints cut (as breakpoints())
   {
     std::string hp_why;
@@ -404,9 +406,12 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
     Val why = js::or_(t.get(js::to_string(js::coalesce(it.get("when"), Val("")))), Val(""));
     bool proven = false;
     // tenacity and cleanse items answer heavy CC (ccCounters), whatever situation the item is filed under
-    const bool kit = rule("ccCounters") && t.get("Vs heavy crowd control").truthy() &&
-                     (CC_ITEMS.has(id) || js::strict_eq(it.get("when"), Val("Vs heavy crowd control")));
-    if (kit) why = t.get("Vs heavy crowd control");
+    const bool cc = rule("ccCounters") && t.get("Vs heavy crowd control").truthy() &&
+                    (CC_ITEMS.has(id) || js::strict_eq(it.get("when"), Val("Vs heavy crowd control")));
+    if (cc) why = t.get("Vs heavy crowd control");
+    // shieldReaver: the champion's own anti-shield item against shields is a real swap
+    const bool reaver = !cc && rule("shieldReaver") && js::strict_eq(it.get("when"), Val("Vs shields")) && t.get("Vs shields").truthy();
+    const bool kit = cc || reaver;
     if (rule("provenCounters")) {
       for (const auto& p : PROVEN()) {
         const bool fits_item = p.armor ? armor(id) : includes(p.items, id);

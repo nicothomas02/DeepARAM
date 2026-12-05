@@ -994,6 +994,22 @@ describe("build engine", () => {
     expect([...p.pointers.map((x) => ({ id: itemId(x.item.icon), why: x.why })), ...p.swaps.map((x) => ({ id: itemId(x.item.icon), why: x.why }))].some((x) => x.id === 6695 && /Shield Reaver/.test(x.why)), JSON.stringify(p.pointers)).toBe(true);
   });
 
+  it("against shields, the champion's own anti-shield item is a real swap, even when winning (shieldReaver, Nico 2026-12-05)", () => {
+    const c = { ...champ, situational: [...champ.situational!, item(6695, { when: "Vs shields" })] };
+    const swaps = (g: Parameters<typeof plan>[0]["game"]) => plan({ champ: c, kinds, picks, fit, game: g, taken: [] }).swaps.map((x) => [itemId(x.item.icon), x.kind]);
+    // an enemy Big Brain
+    expect(swaps({ ...game(["Lux"]), enemies: [{ champ: "Lux", items: [], augments: [1180] }] })).toContainEqual([6695, "kit"]);
+    // two enemies with shield items
+    const shielding = [{ champ: "Garen", items: [6617] }, { champ: "Darius", items: [3190] }];
+    expect(swaps({ ...game(["Garen", "Darius"]), enemies: shielding })).toContainEqual([6695, "kit"]);
+    expect(triggers(kinds, fit, shielding)["Vs shields"]).toMatch(/2 enemies shield/);
+    // La Ilusion's candles
+    expect(swaps(game([], { headliner: "La Ilusion" }))).toContainEqual([6695, "kit"]);
+    expect(plan({ champ: c, kinds, picks, fit, game: game([], { headliner: "La Ilusion" }), taken: [] }).rules).toContain("shieldReaver");
+    // one shielder alone doesn't
+    expect(swaps({ ...game(["Garen"]), enemies: [shielding[0]] })).toEqual([]);
+  });
+
   it("reads the enemy damage lean from the champions, not their items; haste is math only", () => {
     const apItems = { champ: "Garen", items: [3003, 3003, 3003, 3003] };
     expect(triggers(kinds, fit, [apItems, apItems, apItems])["Vs magic damage"]).toBe("");
