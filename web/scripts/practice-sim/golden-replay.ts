@@ -28,11 +28,11 @@ if (!dir) throw new Error("usage: golden-replay.ts <folder> [--cmd \"<exe> [args
 const cmdAt = process.argv.indexOf("--cmd");
 const cmd = cmdAt > 0 ? process.argv[cmdAt + 1] : null;
 const data = JSON.parse(readFileSync(join(dir, "data.json"), "utf8"));
-const calls: { fn: string; args: Record<string, any>; out: unknown }[] = readFileSync(join(dir, "calls.jsonl"), "utf8")
+const calls: { fn: string; args: Record<string, never>; out: unknown }[] = readFileSync(join(dir, "calls.jsonl"), "utf8")
   .split("\n").filter(Boolean).map((l) => JSON.parse(l));
 const champ = new Map((data.champs as { id: string }[]).map((c) => [c.id, c]));
 
-function runTs(c: { fn: string; args: Record<string, any> }): unknown {
+function runTs(c: { fn: string; args: Record<string, never> }): unknown {
   const a = c.args;
   switch (c.fn) {
     case "rankPicks": return rankPicks(data.fit, a.allies, a.options);
@@ -62,7 +62,7 @@ function diff(a: unknown, b: unknown, path = "$"): string | null {
   if (Array.isArray(a) !== Array.isArray(b)) return `${path}: array vs object`;
   if (Array.isArray(a) && Array.isArray(b) && a.length !== b.length) return `${path}: length ${a.length} vs ${b.length}`;
   const keys = new Set([...Object.keys(a as object), ...Object.keys(b as object)]);
-  for (const k of keys) { const d = diff((a as any)[k], (b as any)[k], `${path}.${k}`); if (d) return d; }
+  for (const k of keys) { const d = diff((a as Record<string, unknown>)[k], (b as Record<string, unknown>)[k], `${path}.${k}`); if (d) return d; }
   return null;
 }
 
