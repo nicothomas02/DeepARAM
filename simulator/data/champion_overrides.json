@@ -1166,7 +1166,29 @@
  "Yorick": {
   "Q": {
    "attack_reset": true,
-   "why": "resets the basic attack timer; Last Rites heals 8% of missing Health at rank 5 in Mayhem (spell value MissingHealthRatio, Kiwi override) plus 8 to 68 by level (League wiki; the flat part is left out)"
+   "why": "resets the basic attack timer; Last Rites heals 8% of missing Health at rank 5 in Mayhem (spell value MissingHealthRatio, Kiwi override) plus 8 to 68 by level (League wiki; the flat part is left out); Shepherd of Souls: each Last Rites on a champion raises a grave, and the cast after three wakes them as Mist Walkers (up to 4, until Yorick dies): 100 + 20% bonus AD physical at level 18 (League wiki 15-100 by level; game data GhoulADRatio 0.2), 0.9 attacks a second (0.5 base + 80% bonus attack speed at 18), 300 + 15% bonus Health (GhoulHealthRatio). Graves from nearby deaths (every 5 in ARAM) are left out",
+   "pet": {
+    "duration": 600,
+    "attack_speed": 0.9,
+    "count": 3,
+    "count_max": 4,
+    "after_casts": 3,
+    "stack": true,
+    "hits": [
+     {
+      "type": "physical",
+      "calc": "GhoulAttack",
+      "scaling": {
+       "const": 100.0,
+       "bonus_ad": 0.2
+      }
+     }
+    ],
+    "hp": {
+     "const": 300.0,
+     "bonus_hp": 0.15
+    }
+   }
   },
   "W": {
    "heal": null,
@@ -1174,7 +1196,38 @@
   },
   "R": {
    "heal": null,
-   "why": "no self-heal: those numbers are the Maiden's, not a heal"
+   "why": "no self-heal: those numbers are the Maiden's, not a heal; Eulogy of the Isles: the Maiden fights until she or Yorick falls: 100 + 30% bonus AD magic per attack at rank 3 (RBigGhoulBonusAD, MaidenADRatio), one attack a second (her attack time 1.0 s in her character data), each marking the target for 3% max Health magic damage on Yorick's next hit (RMarkDamagePercent); 3150 + 60% bonus Health (MaidenHealthRatio). She comes with 4 Mist Walkers at rank 3 (RGhoulNumbers), joining Shepherd of Souls' (still at most 4)",
+   "hits": [],
+   "pet": {
+    "duration": 600,
+    "attack_speed": 1.0,
+    "feeds": {
+     "slot": "Q",
+     "count": 4
+    },
+    "hits": [
+     {
+      "type": "magic",
+      "calc": "YorickBigGhoulDamage",
+      "scaling": {
+       "const": 100.0,
+       "bonus_ad": 0.3
+      }
+     },
+     {
+      "type": "magic",
+      "calc": "RMarkDamagePercent",
+      "scaling": {
+       "const": 0.03
+      },
+      "target": "target_max_hp"
+     }
+    ],
+    "hp": {
+     "const": 3150.0,
+     "bonus_hp": 0.6
+    }
+   }
   },
   "E": {
    "debuff": {
@@ -1285,6 +1338,31 @@
   "R": {
    "lock": 2.5,
    "why": "Nether Grasp channels for 2.5 seconds"
+  },
+  "W": {
+   "hits": [],
+   "pet": {
+    "duration": 10,
+    "attack_speed": 0.891,
+    "count": 1,
+    "per_other_cast": 1,
+    "count_max": 3,
+    "hits": [
+     {
+      "type": "magic",
+      "calc": "VoidlingBonusDamageTooltip",
+      "scaling": {
+       "const": 84.5,
+       "bonus_ad": 0.4,
+       "ap": 0.2
+      }
+     }
+    ],
+    "hp": {
+     "const": 201.0
+    }
+   },
+   "why": "Void Swarm: one Voidling, plus one for each other ability cast since the last Void Swarm (Zz'Rot stacks, at most 2), each attacking 0.891 times a second for 10 s at rank 5 (VoidlingDuration) for 84.5 + 40% bonus AD + 20% AP magic per attack at level 18 (VoidlingBonusDamageTooltip is one attack, not the cast; League wiki); 201 Health at 18"
   }
  },
  "Fiddlesticks": {

@@ -252,6 +252,17 @@ struct Ability {
     // hit that lands keeps it going for at least petSustain more seconds.
     double petAround = 0, petSustain = 0;
     Bag petHeal;
+    // Summons that come in numbers: each summon attack is petCount attacks, at most petCountMax of them (0: no cap).
+    // petPerOtherCast adds that many for each other ability cast since this one's last cast (Malzahar's Zz'Rot
+    // stacks); petAfterCasts N brings them only on every (N+1)th cast (Last Rites raises a grave a cast, three
+    // wake the Mist Walkers); petStack makes a new cast join the summons still up (to the cap) instead of
+    // replacing them; petFeedSlot/petFeedCount: this cast also brings petFeedCount of that slot's summons (the
+    // Maiden comes with Mist Walkers). petHp: with health, the summons fall once the enemies' damage on them
+    // (rules pet_hit_share of the damage you take each second) uses it up; without, they last their duration.
+    int petCount = 1, petCountMax = 0, petPerOtherCast = 0, petAfterCasts = 0, petFeedCount = 0;
+    bool petStack = false;
+    char petFeedSlot = 0;
+    Bag petHp;
     std::vector<Hit> hits;
     Veil veil;  // its untargetability, stasis, invulnerability or stealth (data/targetability.json)
     // Versions of this ability the kit swaps in mid-fight: Hwei's three spells per slot, Aphelios' weapons.
@@ -359,6 +370,7 @@ struct Rules {
     // 1 in mayhem_rules.json from real games' stats; 0 converts first).
     double ampBeforeConvert = 0;
     double grievous = 0.4;  // healing cut by Grievous Wounds
+    double petHitShare = 0;  // share of the damage you take that lands on each of your summons with health (pet_hit_share)
     double abyssManaRegen = 0.001;  // Howling Abyss aura: share of maximum mana restored per second
     // Mayhem stats every champion gets: base health growing from 20 at level 1 to these at 18, and bonus
     // armor and magic resist (melee only for now).

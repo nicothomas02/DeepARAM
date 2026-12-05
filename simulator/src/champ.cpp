@@ -363,6 +363,16 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
             if (pet["heal"].isObject()) ab.petHeal = bagOf(pet["heal"]);
             for (const auto& h : pet["hits"].arr) ab.petHits.push_back(hitOf(h));
             for (const auto& h : pet["slam"].arr) ab.petSlam.push_back(hitOf(h));
+            ab.petCount = std::max(1, static_cast<int>(pet["count"].asNumber(1)));
+            ab.petCountMax = std::max(0, static_cast<int>(pet["count_max"].asNumber(0)));
+            ab.petPerOtherCast = std::max(0, static_cast<int>(pet["per_other_cast"].asNumber(0)));
+            ab.petAfterCasts = std::max(0, static_cast<int>(pet["after_casts"].asNumber(0)));
+            ab.petStack = pet["stack"].asBool(false);
+            if (pet["hp"].isObject()) ab.petHp = bagOf(pet["hp"]);
+            if (const json::Value& f = pet["feeds"]; f.isObject() && !f["slot"].asString("").empty()) {
+                ab.petFeedSlot = f["slot"].asString("")[0];
+                ab.petFeedCount = std::max(0, static_cast<int>(f["count"].asNumber(0)));
+            }
         }
         ab.critRefund = std::max(0.0, a["crit_refund"].asNumber(0));
         ab.attackCdr = std::max(0.0, a["attack_cdr"].asNumber(0));
@@ -615,6 +625,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     const json::Value& r = root["rules"];
     lib.rules.critMult = ruleValue(r, "base_crit_multiplier", 2.0);
     lib.rules.grievous = ruleValue(r, "grievous_wounds", 0.4);
+    lib.rules.petHitShare = ruleValue(r, "pet_hit_share", 0.0);
     lib.rules.abyssManaRegen = ruleValue(r, "howling_abyss_mana_regen", 0.001);
     lib.rules.critOverflowAf = ruleValue(r, "crit_overflow_adaptive_per_percent", 0.75);
     lib.rules.asCap = ruleValue(r, "attack_speed_cap", 5.0);
@@ -5981,7 +5992,9 @@ private:
     }
 
     void kitAfterCast(size_t i) {
-        if (ch_.abilities[i].petDuration > 0) startPet(ch_.abilities[i]);
+        if (ch_.abilities[i].petDuration > 0) castPet(i);
+        petLastCast_.resize(ch_.abilities.size(), 0);
+        petLastCast_[i] = ++castCount_;
         afterCastDaggers(ch_.abilities[i], i);
         if (!own_) return;
         const Ability& a = ch_.abilities[i];
@@ -6075,69 +6088,128 @@ private:
         }
     }
 
-    // A summon fighting beside you (Ivern's Daisy): it attacks your target on its own clock.
-    const Ability* pet_ = nullptr;
-    double petUntil_ = -1, petNext_ = 0, petSlamAt_ = 0;
-    int petStreak_ = 0, petTarget_ = -1;
-    int petUid_ = -1;
-    void startPet(const Ability& a) {
-        pet_ = &a;
-        petUntil_ = t_ + a.petDuration;
-        petNext_ = t_ + 0.5;  // it leaps in
-        petStreak_ = 0;
-        if (petUid_ >= 0) unsummon(petUid_, t_);
+    // Summons fighting beside you (Ivern's Daisy, Yorick's Maiden and Mist Walkers, Malzahar's Voidlings): each
+    // ability's summons attack your target on their own clock.
+    struct PetRun {
+        const Ability* a = nullptr;
+        size_t idx = 0;
+        double until = -1, next = 0, slamAt = 0, hp = -1, hpClock = 0;
+        int streak = 0, target = -1, uid = -1, count = 1;
+        bool fell = false;  // its health ran out
+    };
+    std::vector<PetRun> pets_;
+    std::vector<int> petCasts_;           // casts toward a summon's after_casts, per ability
+    std::vector<long> petLastCast_;       // castCount_ at each ability's last cast
+    long castCount_ = 0;                  // abilities cast so far this fight
+    void castPet(size_t i) {
+        const Ability& a = ch_.abilities[i];
+        if (a.petAfterCasts > 0) {
+            petCasts_.resize(ch_.abilities.size(), 0);
+            if (++petCasts_[i] <= a.petAfterCasts) return;
+            petCasts_[i] = 0;
+        }
+        int count = a.petCount;
+        if (a.petPerOtherCast > 0) {
+            petLastCast_.resize(ch_.abilities.size(), 0);
+            count += a.petPerOtherCast * static_cast<int>(castCount_ - petLastCast_[i]);
+        }
+        startPet(i, count);
+        if (a.petFeedSlot && a.petFeedCount > 0)
+            for (size_t j = 0; j < ch_.abilities.size(); ++j)
+                if (j != i && ch_.abilities[j].slot == a.petFeedSlot && ch_.abilities[j].petDuration > 0) startPet(j, a.petFeedCount);
+    }
+    void startPet(size_t i, int count) {
+        const Ability& a = ch_.abilities[i];
+        const int cap = a.petCountMax > 0 ? a.petCountMax : 1 << 30;
+        const double hp = a.petHp.empty() ? -1.0 : std::max(1.0, scaled(a.petHp));
+        for (size_t k = 0; k < pets_.size(); ++k) {
+            if (pets_[k].idx != i) continue;
+            if (a.petStack) {
+                PetRun& r = pets_[k];
+                r.count = std::min(cap, r.count + count);
+                r.until = std::max(r.until, t_ + a.petDuration);
+                r.hp = hp;
+                r.hpClock = t_;
+                r.fell = false;
+                return;
+            }
+            if (pets_[k].uid >= 0) unsummon(pets_[k].uid, t_);
+            pets_.erase(pets_.begin() + static_cast<long>(k));
+            break;
+        }
+        PetRun r;
+        r.a = &a;
+        r.idx = i;
+        r.until = t_ + a.petDuration;
+        r.next = t_ + 0.5;  // it leaps in
+        r.hp = hp;
+        r.hpClock = t_;
+        r.count = std::min(cap, count);
         const Vec at = hasPrimary() ? P().pos + unit(me_ - P().pos) * 150.0 : me_;
-        petUid_ = summonAt(a.petModel, at, a.petDuration, a.slot, true);
+        r.uid = summonAt(a.petModel, at, a.petDuration, a.slot, true);
+        pets_.push_back(r);
     }
     void tickPet(double until) {
-        if (!pet_ || petUntil_ < 0) return;
-        const Ability& a = *pet_;
+        for (size_t k = 0; k < pets_.size();) {
+            tickPetRun(pets_[k], until);
+            PetRun& r = pets_[k];
+            if (r.next >= r.until) {
+                if (r.uid >= 0) unsummon(r.uid, std::min(until, r.fell ? r.until : r.next));
+                pets_.erase(pets_.begin() + static_cast<long>(k));
+            } else {
+                ++k;
+            }
+        }
+    }
+    void tickPetRun(PetRun& r, double until) {
+        const Ability& a = *r.a;
         const Source src = a.slot == 'Q' ? SrcQ : a.slot == 'W' ? SrcW : a.slot == 'E' ? SrcE : SrcR;
-        while (petNext_ <= until && petNext_ < petUntil_) {
-            const double at = petNext_;
-            petNext_ += 1.0 / a.petAs;
+        while (r.next <= until && r.next < r.until) {
+            const double at = r.next;
+            r.next += 1.0 / a.petAs;
+            if (r.hp >= 0) {
+                // Summons with health wear down under the enemies' damage (their share of what you take).
+                r.hp -= incomingDps_ * rules_.petHitShare * std::max(0.0, at - r.hpClock);
+                r.hpClock = at;
+                if (r.hp <= 0) { r.until = at; r.fell = true; break; }
+            }
             if (a.petAround > 0) {
                 // A drain around you: every enemy in its radius is hit and heals you; while it keeps
                 // landing it keeps going, and the slam (a nova around you) comes on its own cooldown.
                 const std::vector<Enemy*> in = near(me_, a.petAround);
                 if (in.empty()) continue;
-                if (a.petSustain > 0) petUntil_ = std::max(petUntil_, at + a.petSustain);
+                if (a.petSustain > 0) r.until = std::max(r.until, at + a.petSustain);
                 for (Enemy* o : in) {
-                    for (const auto& h : a.petHits) deal(o, hitRaw(h, *o) * abilityAmp_, h.type, src);
+                    for (const auto& h : a.petHits) deal(o, hitRaw(h, *o) * abilityAmp_ * r.count, h.type, src);
                     if (!a.petHeal.empty()) produced(scaled(a.petHeal) * hsp_, false), heal(scaled(a.petHeal) * hsp_);
                 }
-                if (a.petSlamEvery > 0 && ++petStreak_ >= a.petSlamEvery && at >= petSlamAt_) {
-                    petStreak_ = 0;
-                    petSlamAt_ = at + a.petSlamCd;
+                if (a.petSlamEvery > 0 && ++r.streak >= a.petSlamEvery && at >= r.slamAt) {
+                    r.streak = 0;
+                    r.slamAt = at + a.petSlamCd;
                     for (Enemy* o : near(me_, a.petAround))
                         for (const auto& h : a.petSlam) deal(o, hitRaw(h, *o) * abilityAmp_, h.type, src);
                 }
                 continue;
             }
-            if (!hasPrimary()) { petStreak_ = 0; continue; }
+            if (!hasPrimary()) { r.streak = 0; continue; }
             Enemy& e = P();
             if (!e.alive) continue;
-            if (e.uid != petTarget_) { petTarget_ = e.uid; petStreak_ = 0; }
-            if (trace_ && petUid_ >= 0) {
+            if (e.uid != r.target) { r.target = e.uid; r.streak = 0; }
+            if (trace_ && r.uid >= 0) {
                 TraceEvent ev;
-                ev.t = at; ev.kind = "sattack"; ev.target = e.uid; ev.by = petUid_;
+                ev.t = at; ev.kind = "sattack"; ev.target = e.uid; ev.by = r.uid;
                 record(ev);
             }
-            for (const auto& h : a.petHits) deal(&e, hitRaw(h, e) * abilityAmp_, h.type, src);
-            if (a.petSlamEvery > 0 && ++petStreak_ >= a.petSlamEvery && at >= petSlamAt_) {
-                petStreak_ = 0;
-                petSlamAt_ = at + a.petSlamCd;
+            for (const auto& h : a.petHits) deal(&e, hitRaw(h, e) * abilityAmp_ * r.count, h.type, src);
+            if (a.petSlamEvery > 0 && ++r.streak >= a.petSlamEvery && at >= r.slamAt) {
+                r.streak = 0;
+                r.slamAt = at + a.petSlamCd;
                 std::vector<Enemy*> hit = near(e.pos, 300);
                 for (Enemy* o : hit) {
                     for (const auto& h : a.petSlam) deal(o, hitRaw(h, *o) * abilityAmp_, h.type, src);
                     if (a.petSlamCc > 0) ccEnemy(*o, a.petSlamCc, "knockup");
                 }
             }
-        }
-        if (petNext_ >= petUntil_) {
-            petUntil_ = -1;
-            if (petUid_ >= 0) unsummon(petUid_, std::min(until, petNext_));
-            petUid_ = -1;
         }
     }
 
