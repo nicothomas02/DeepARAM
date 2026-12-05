@@ -2650,13 +2650,16 @@
  },
  "Shaco": {
   "W": {
-   "alt_calcs": [
-    "AoEDamage"
+   "hits": [
+    {
+     "calc": "STDamage",
+     "type": "magic",
+     "mult": 0.6,
+     "per_second": true
+    }
    ],
-   "hit_mults": {
-    "STDamage": 3
-   },
-   "why": "Box fires repeatedly at a lone target with the single-target number; AoE number is the multi-target variant"
+   "duration": 5,
+   "why": "Once set off the box fires at its target for 5 seconds (game text), so its damage (3 single-target volleys of STDamage, as before) lands over 5 s: each shot is ability damage, so item burns (Liandry's, Blackfire) keep burning while it fires (Nico in game 2026-12-04: boxes apply burns); the AoE number is the multi-target variant"
   },
   "Q": {
    "crits": true,

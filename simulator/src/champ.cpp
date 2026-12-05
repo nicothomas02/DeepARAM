@@ -4160,7 +4160,10 @@ private:
             // Infernal Conduit: every Burn tick on a target cuts basic ability cooldowns; champion damage over time
             // counts (items' burns don't: wiki notes, a bug), at one tick a second like Firebrand.
             queueConduitCut(dotTicks);
-            if (dotTicks > 0 && hasDotOnHit()) dotProcs_.push_back({t_ + 1.0, dotTicks, static_cast<double>(e->uid)});
+            // Each later tick is ability damage too: on-hit procs through Ethereal-style effects, and item burns that run
+            // out get set again (Liandry's, Blackfire: "dealing ability damage burns"; Shaco's box, Nico in game 2026-12-04).
+            if (dotTicks > 0 && (hasDotOnHit() || get(fx_, "burn_duration") > 0))
+                dotProcs_.push_back({t_ + 1.0, dotTicks, static_cast<double>(e->uid)});
             if (gritBonus > 0 && e->alive) dealt += deal(e, gritBonus * amp * w, DamageType::True, src);
             if (!a.hits.empty()) {
                 // Upgrade Ravenous Hydra: ability hits Cleave too, once a second.
@@ -4392,6 +4395,7 @@ private:
                 const double saved = t_;
                 t_ = std::max(saved, d[0]);
                 dotOnHit(e);
+                if (e->alive && get(fx_, "burn_duration") > 0 && t_ >= e->burnUntil) onAbilityDamage(e, false);
                 t_ = saved;
                 d[1] -= 1.0;
                 d[0] += 1.0;

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-05T00:46:22+00:00",
+  "built_at": "2026-12-05T01:43:50+00:00",
   "game_version": "16.24",
   "cdragon": "pbe",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -30631,7 +30631,7 @@
      "cost": 50.0,
      "targeting": "Location",
      "area": "aoe",
-     "duration": 1.5,
+     "duration": 5,
      "geometry": {
       "shape": "circle",
       "range": 500.0,
@@ -30643,25 +30643,14 @@
      },
      "hits": [
       {
-       "type": "magic",
-       "calc": "AoEDamage",
-       "scaling": {
-        "const": 30.0,
-        "ap": 0.1
-       },
-       "target": "flat",
-       "per_second": false,
-       "alt": true
-      },
-      {
-       "type": "magic",
        "calc": "STDamage",
+       "type": "magic",
        "scaling": {
-        "const": 255.0,
-        "ap": 0.45
+        "const": 51.0,
+        "ap": 0.09
        },
        "target": "flat",
-       "per_second": false,
+       "per_second": true,
        "alt": false
       }
      ],
@@ -30669,7 +30658,7 @@
       "Kiwi:MaxTraps"
      ],
      "notes": [
-      "hand override: Box fires repeatedly at a lone target with the single-target number; AoE number is the multi-target variant"
+      "hand override: Once set off the box fires at its target for 5 seconds (game text), so its damage (3 single-target volleys of STDamage, as before) lands over 5 s: each shot is ability damage, so item burns (Liandry's, Blackfire) keep burning while it fires (Nico in game 2026-12-04: boxes apply burns); the AoE number is the multi-target variant"
      ]
     },
     {
