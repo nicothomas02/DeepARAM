@@ -312,5 +312,12 @@
  "INVULNERABLE": "HASAR ALMAZ",
  "UNTARGETABLE": "HEDEF ALINAMAZ",
  "INVISIBLE": "GÖRÜNMEZ",
- "CAMOUFLAGED": "KAMUFLE"
+ "CAMOUFLAGED": "KAMUFLE",
+ "Team size": "Takım boyutu",
+ "Fill both teams with random champions": "İki takımı da rastgele şampiyonlarla doldur",
+ "Leaderboards": "Lider tabloları",
+ "Simulated builds": "Simüle edilmiş dizilimler",
+ "Tuning": "Ayar",
+ "Accuracy": "Doğruluk",
+ "How it works": "Nasıl çalışır"
 }

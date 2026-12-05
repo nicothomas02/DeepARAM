@@ -312,5 +312,12 @@
  "INVULNERABLE": "INVULNERABIL",
  "UNTARGETABLE": "NU POATE FI ȚINTIT",
  "INVISIBLE": "INVIZIBIL",
- "CAMOUFLAGED": "CAMUFLAT"
+ "CAMOUFLAGED": "CAMUFLAT",
+ "Team size": "Mărimea echipei",
+ "Fill both teams with random champions": "Umple ambele echipe cu campioni aleatori",
+ "Leaderboards": "Clasamente",
+ "Simulated builds": "Build-uri simulate",
+ "Tuning": "Reglaj",
+ "Accuracy": "Precizie",
+ "How it works": "Cum funcționează"
 }

@@ -312,5 +312,12 @@
  "INVULNERABLE": "無敵",
  "UNTARGETABLE": "対象指定不可",
  "INVISIBLE": "インビジブル",
- "CAMOUFLAGED": "カモフラージュ"
+ "CAMOUFLAGED": "カモフラージュ",
+ "Team size": "チーム人数",
+ "Fill both teams with random champions": "両チームをランダムなチャンピオンで埋める",
+ "Leaderboards": "ランキング",
+ "Simulated builds": "シミュレーションのビルド",
+ "Tuning": "調整",
+ "Accuracy": "精度",
+ "How it works": "仕組み"
 }

@@ -67,15 +67,17 @@ const TIERS: [Tier, string][] = [
 ];
 
 // Table columns. The list opens on DeepScore, best first, across every type; sort by Type to group them.
+// Same layout as the Champions and Augments lists (2026-12-05): name, DeepScore, how often it's built, the item's own
+// columns, then what it is (Used for, Type) last. The estimated win rate left: it is the champions' win rate, and the
+// win rate boost beside DeepScore already says what the item adds.
 const COLUMNS: Column[] = [
   { key: "name", label: "Item", format: "item", iconKey: "icon", hrefKey: "href" },
+  { key: "deepScore", label: "DeepScore", format: "deepscore", hint: ITEM_TIER_DEEPSCORE_HELP },
+  { key: "buildShare", label: "In builds", format: "pct", hint: "Estimated share of builds that include it." },
+  { key: "lift", label: "Win rate boost", format: "pts", hint: "Estimated. How much it raises the win rate of the champions who build it: what its DeepScore starts from.", phone: "hide" },
+  { key: "cost", label: "Cost", format: "int", phone: "hide" },
   { key: "label", label: "Used for", format: "text", hint: "What it's for, in the Mayhem shop's own words.", phone: "hide" },
   { key: "type", label: "Type", format: "text", sortKey: "typeOrder", phone: "hide" },
-  { key: "deepScore", label: "DeepScore", format: "deepscore", hint: ITEM_TIER_DEEPSCORE_HELP },
-  { key: "lift", label: "Win rate boost", format: "pts", hint: "Estimated. How much it raises the win rate of the champions who build it: what its DeepScore starts from." },
-  { key: "winRate", label: "Est. win rate", format: "pct", hint: "Estimated win rate of the champions who build it." },
-  { key: "buildShare", label: "In builds", format: "pct", hint: "Estimated share of builds that include it.", phone: "wide" },
-  { key: "cost", label: "Cost", format: "int", phone: "hide" },
 ];
 
 export default function ItemIndex({ items: given }: { items: Item[] }) {

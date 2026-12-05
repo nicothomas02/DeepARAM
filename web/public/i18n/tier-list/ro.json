@@ -122,5 +122,15 @@
  "Draw Your Sword makes a ranged champion count as melee.": "Scoate-ți sabia face ca un campion la distanță să conteze ca unul corp la corp.",
  "Fun builds": "Build-uri distractive",
  "Amber": "Chihlimbariu",
- "pick rate: fewer than 10,000 games behind the row, so its win rate could be off by about 1 point.": "rata de alegere: sub 10.000 de meciuri în spatele rândului, deci rata de victorie poate varia cu aproximativ 1 punct."
+ "pick rate: fewer than 10,000 games behind the row, so its win rate could be off by about 1 point.": "rata de alegere: sub 10.000 de meciuri în spatele rândului, deci rata de victorie poate varia cu aproximativ 1 punct.",
+ "{n} games": "{n} meciuri",
+ "Team shapes": "Structuri de echipă",
+ "None: {tag}": "Niciunul: {tag}",
+ "Frontline": "Prima linie",
+ "Frontline ×1": "Prima linie ×1",
+ "Frontline ×2+": "Prima linie ×2+",
+ "Teams like this won {p}%": "Echipele ca aceasta au câștigat {p}%",
+ "Teams like this won {p}% (± {r} points, 95% range) of {n} games": "Echipele ca aceasta au câștigat {p}% (± {r} puncte, interval 95%) din {n} meciuri",
+ "From {n} whole teams in real games. Teams built like this won this often; that doesn't mean the shape is why. Shapes with fewer than {min} games are left out.": "Din {n} echipe complete în meciuri reale. Echipele construite așa au câștigat atât de des; asta nu înseamnă că structura e cauza. Structurile cu mai puțin de {min} meciuri sunt omise.",
+ "Each augment's DeepScore compares it with the others of its rarity.": "DeepScore-ul fiecărei augmentări o compară cu celelalte de aceeași raritate."
 }
