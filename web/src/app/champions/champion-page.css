@@ -2866,12 +2866,10 @@ button.cp-avoid-tag {
     font-size: 0.75rem;
   }
 }
-/* A narrow cell anywhere (a phone, or a card beside the starter box): the smaller name. */
-.cp-game .cp-build-row ol.cp-buy-order > li {
-  container-type: inline-size;
-}
-@container (max-width: 6.5rem) {
+/* Wider screens: the path shares its card with the starter box, so its names are a little smaller too. (Not a
+   container query: one per path item made every page change re-lay out the whole page, over a second on a phone.) */
+@media (min-width: 701px) {
   .cp-game .cp-build-row ol.cp-buy-order .cp-named > small {
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
   }
 }
