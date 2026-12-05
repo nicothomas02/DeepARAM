@@ -80,6 +80,10 @@ class Spell:
             if len(set(v)) != 1:  # only an error if a value source reads it
                 self.varying.add(d["name"])
             self.values[d["name"]] = v[0]
+        # The game hashes names in lower case, so a calculation may spell a DataValue's name in another case
+        # (Biggest Snowball Ever: BADRatio reads bADRatio).
+        for n in list(self.values):
+            self.values.setdefault(n.lower(), self.values[n])
 
     def calc(self, name):
         c = self.sp.get("mSpellCalculations") or {}
@@ -107,6 +111,13 @@ def dv_times(name, factor, why):
         if name not in s.values:
             return None, f"DataValue {name} missing"
         return s.values[name] * factor, f"{name} x {factor:g} ({why})"
+    return f
+
+
+def assumed(value, why):
+    """A value the game files don't give, with the reason it was chosen."""
+    def f(s):
+        return value, f"{value:g} ({why})"
     return f
 
 
@@ -177,8 +188,14 @@ MAPPING = {
     "tank_engine": {"effects.hp_pct": dv_times("MaxHPIncrement", TANK_ENGINE_STACKS, "takedowns assumed")},
     "magic_missile": {
         "effects.missile_count": dv("NumberOfMissiles"),
-        "effects.missile_max_hp": dv("MaxHealthDamagePerMissile"),
+        # Game text: "fires 3 missiles at each enemy hit, each dealing up to 1% max Health true damage" (the
+        # tooltip's MaxHealthDamageTooltip, in percent); full distance assumed, as before.
+        "effects.missile_max_hp": dv("MaxHealthDamageTooltip", 0.01),
         "effects.missile_cd": dv("Cooldown"),
+        # The cooldown is each enemy's own (the text fires "at each enemy hit" and names no shared cooldown). Read
+        # from the archive, not the game files: holders' true-damage share is +9.9 points over the same champions
+        # without it; a shared cooldown gives +5.4 in the simulator, one per enemy +9.4.
+        "effects.missile_per_target": assumed(1, "cooldown per enemy, measured on the archive"),
     },
     "mystic_punch": {"effects.attack_cdr_flat": dv("CooldownRefund"), "effects.attack_cdr_min": dv("MinCDR")},  # seconds per attack; no lower than MinCDR of the full cooldown
     "goliath": {"effects.hp_pct": dv("HealthAmp"), "effects.adaptive_amp_total": dv("AFAmp")},
@@ -223,8 +240,9 @@ NOTES = {
                "stacks; " + f"{EROSION_STACKS} stacks assumed as the mid-fight average",
     "tank_engine": "{MaxHPIncrement_pct:g}% max Health per takedown, {PercentOfStacksLost_pct:g}% of stacks lost on "
                    "death; " + f"{TANK_ENGINE_STACKS} late-game takedowns assumed",
-    "magic_missile": "Up to {MaxHealthDamageTooltip:g}% max Health true damage in all; the sim assumes full "
-                     "distance traveled",
+    "magic_missile": "{NumberOfMissiles:g} missiles at each enemy hit, each up to {MaxHealthDamageTooltip:g}% max "
+                     "Health true damage by distance (the sim assumes full distance), each enemy at most every "
+                     "{Cooldown:g} s",
     "infernal_conduit": "Burn per second is 2-20 by level + 1.2% AP + 2.8% bonus AD for {BleedDuration:g} s, "
                         "dealt at once per application (the League wiki says 14% bonus AD and 6% AP over the "
                         "duration; the client's numbers are used)",
@@ -276,7 +294,9 @@ def calc_amounts(spell, name):
                 key = STAT_PARTS.get((p.get("mStat", 0), p.get("mStatFormula", 0)))
                 if key is None:
                     raise ValueError(f"{name}: stat {p.get('mStat', 0)}/{p.get('mStatFormula', 0)} has no amount key")
-                coef = p["mCoefficient"] if "mCoefficient" in p else spell.values[p["mDataValue"]]
+                coef = p["mCoefficient"] if "mCoefficient" in p else spell.values.get(p["mDataValue"], spell.values.get(p["mDataValue"].lower()))
+                if coef is None:
+                    raise KeyError(p["mDataValue"])
                 out[key] = out.get(key, 0) + coef
             else:
                 raise ValueError(f"{name}: part {t} not supported")
@@ -320,6 +340,11 @@ def resolve(spell, group):
             if v.times and v.times not in spell.values:
                 raise ValueError(f"DataValue {v.times} missing")
             out[k] = tidy(m.get("mNumber", 1.0) * (spell.values[v.times] if v.times else 1.0))
+        elif isinstance(v, AE.field):
+            x = spell.sp.get(v.name)
+            if not x:
+                raise ValueError(f"spell field {v.name} missing")
+            out[k] = tidy(x[0])
         elif isinstance(v, AE.lvl):
             amounts = calc_amounts(spell, v.name)
             if v.per:
@@ -479,7 +504,7 @@ def main():
             g, e = k.split(".")
             if e not in (aug.get(g) or {}):
                 raise SystemExit(f"{key}: MAPPING has {k}, which the augment doesn't use")
-        assumed = key in ("erosion", "tank_engine", "poro_stampede")
+        assumed = key in ("erosion", "tank_engine", "poro_stampede", "magic_missile")
         if hand:
             unmapped.append(f"{key}: {', '.join(hand)}")
 

@@ -165,9 +165,12 @@
    "crit_damage": -0.2
   },
   "effects": {
-   "crit_chance_mult": 1
+   "crit_chance_mult": 1,
+   "flow_shield_l1": 125,
+   "flow_shield_l18": 600,
+   "flow_shield_duration": 1
   },
-  "why": "Way of the Wanderer: double crit chance, crits deal 10% less"
+  "why": "Way of the Wanderer: double crit chance, crits deal 10% less. Flow: a 125-600 shield by level (YasuoPassive ShieldValue; the game's level curve read as a straight line) for 1 s (League wiki) on the first champion damage, Flow being full when he walks into a fight"
  },
  "Yone": {
   "stats": {
@@ -280,9 +283,9 @@
  "Azir": {
   "effects": {
    "attack_ad_mult": 0,
-   "attack_onhit_mult": 0.5
+   "attack_onhit_mult": 0.67
   },
-  "why": "Azir's attacks are soldier stabs (W, onhit_every 1): no physical attack damage of their own, on-hit effects at 50% (AzirW OnHitMultiplier)"
+  "why": "Azir's attacks are soldier stabs (W, onhit_every 1): no physical attack damage of their own, on-hit effects at 67% (AzirW OnHitMultiplier 0.67 in the 16.23 game data; it was 50%, as the League wiki still says)"
  },
  "Nocturne": {
   "stats": {
@@ -296,9 +299,11 @@
    "ad_l18": 76.5
   },
   "effects": {
-   "ad_per_bonus_hp": 0.032
+   "ad_per_bonus_hp": 0.032,
+   "regen_max_hp_l1": 0.0008,
+   "regen_max_hp_l18": 0.0046
   },
-  "why": "Blunt Force Trauma passive: attack damage equal to 3.2% of max Health (rank 5): 3.2% of base Health by level plus 3.2% of bonus Health"
+  "why": "Blunt Force Trauma passive: attack damage equal to 3.2% of max Health (rank 5): 3.2% of base Health by level plus 3.2% of bonus Health. Goes Where He Pleases: regenerates MaxHealthRegen max Health every 5 seconds (bin: 0.4% at level 1 to 2.3% at 18), as a share per second; straight line between levels 1 and 18, while the game's curve is lower in mid levels (level 11: 1.15% real vs 1.5% here)"
  },
  "Viego": {
   "effects": {

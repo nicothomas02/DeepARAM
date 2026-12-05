@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-05T00:24:49+00:00",
+  "built_at": "2026-12-05T23:17:45+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -61,6 +61,7 @@
    "summoners": {
     "mark": 0.9431
    },
+   "takedowns_pm": 1.766,
    "resource": {
     "kind": "none"
    },
@@ -299,6 +300,7 @@
    "summoners": {
     "mark": 0.4844
    },
+   "takedowns_pm": 1.912,
    "resource": {
     "kind": "mana",
     "pool": 418.0,
@@ -538,6 +540,7 @@
    "summoners": {
     "mark": 0.9433
    },
+   "takedowns_pm": 1.748,
    "resource": {
     "kind": "energy",
     "pool": 200.0,
@@ -806,6 +809,7 @@
    "summoners": {
     "mark": 0.3597
    },
+   "takedowns_pm": 1.805,
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -1079,6 +1083,7 @@
    "summoners": {
     "mark": 0.9549
    },
+   "takedowns_pm": 2.131,
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -1305,6 +1310,7 @@
    "summoners": {
     "mark": 0.9688
    },
+   "takedowns_pm": 1.932,
    "resource": {
     "kind": "energy",
     "pool": 200.0,
@@ -1611,6 +1617,7 @@
    "summoners": {
     "mark": 0.9335
    },
+   "takedowns_pm": 1.928,
    "resource": {
     "kind": "mana",
     "pool": 285.0,
@@ -1846,6 +1853,7 @@
    "summoners": {
     "mark": 0.319
    },
+   "takedowns_pm": 1.849,
    "resource": {
     "kind": "mana",
     "pool": 495.0,
@@ -2097,6 +2105,7 @@
    "summoners": {
     "mark": 0.7876
    },
+   "takedowns_pm": 2.095,
    "resource": {
     "kind": "mana",
     "pool": 418.0,
@@ -2328,6 +2337,7 @@
    "summoners": {
     "mark": 0.2386
    },
+   "takedowns_pm": 1.846,
    "resource": {
     "kind": "mana",
     "pool": 348.0,
@@ -2733,6 +2743,7 @@
    "summoners": {
     "mark": 0.2611
    },
+   "takedowns_pm": 1.85,
    "resource": {
     "kind": "mana",
     "pool": 280.0,
@@ -2953,6 +2964,7 @@
    "summoners": {
     "mark": 0.2955
    },
+   "takedowns_pm": 2.032,
    "resource": {
     "kind": "mana",
     "pool": 530.0,
@@ -3203,6 +3215,7 @@
    "summoners": {
     "mark": 0.6399
    },
+   "takedowns_pm": 1.942,
    "resource": {
     "kind": "mana",
     "pool": 475.0,
@@ -3454,6 +3467,7 @@
    "summoners": {
     "mark": 0.6029
    },
+   "takedowns_pm": 1.921,
    "resource": {
     "kind": "mana",
     "pool": 320.0,
@@ -3656,7 +3670,7 @@
    "kit": {
     "effects": {
      "attack_ad_mult": 0,
-     "attack_onhit_mult": 0.5
+     "attack_onhit_mult": 0.67
     }
    }
   },
@@ -3702,6 +3716,7 @@
    "summoners": {
     "mark": 0.3515
    },
+   "takedowns_pm": 1.952,
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -3926,6 +3941,7 @@
    "summoners": {
     "mark": 0.948
    },
+   "takedowns_pm": 1.808,
    "resource": {
     "kind": "none"
    },
@@ -4180,6 +4196,7 @@
    "summoners": {
     "mark": 0.8906
    },
+   "takedowns_pm": 1.794,
    "resource": {
     "kind": "mana",
     "pool": 267.0,
@@ -4412,6 +4429,7 @@
    "summoners": {
     "mark": 0.4127
    },
+   "takedowns_pm": 1.957,
    "resource": {
     "kind": "mana",
     "pool": 469.0,
@@ -4689,6 +4707,7 @@
    "summoners": {
     "mark": 0.8983
    },
+   "takedowns_pm": 2.265,
    "resource": {
     "kind": "mana",
     "pool": 311.0,
@@ -4919,6 +4938,7 @@
    "summoners": {
     "mark": 0.9537
    },
+   "takedowns_pm": 1.922,
    "resource": {
     "kind": "none"
    },
@@ -5251,6 +5271,7 @@
    "summoners": {
     "mark": 0.2783
    },
+   "takedowns_pm": 1.859,
    "resource": {
     "kind": "mana",
     "pool": 315.0,
@@ -5517,6 +5538,7 @@
    "summoners": {
     "mark": 0.951
    },
+   "takedowns_pm": 1.881,
    "resource": {
     "kind": "mana",
     "pool": 375.0,
@@ -5766,6 +5788,7 @@
    "summoners": {
     "mark": 0.3135
    },
+   "takedowns_pm": 1.879,
    "resource": {
     "kind": "mana",
     "pool": 450.0,
@@ -6001,6 +6024,7 @@
    "summoners": {
     "mark": 0.9308
    },
+   "takedowns_pm": 1.78,
    "resource": {
     "kind": "mana",
     "pool": 270.0,
@@ -6245,6 +6269,7 @@
    "summoners": {
     "mark": 0.4876
    },
+   "takedowns_pm": 2.026,
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -6502,6 +6527,7 @@
    "summoners": {
     "mark": 0.8562
    },
+   "takedowns_pm": 1.808,
    "resource": {
     "kind": "mana",
     "pool": 263.0,
@@ -6769,6 +6795,7 @@
    "summoners": {
     "mark": 0.9439
    },
+   "takedowns_pm": 1.924,
    "resource": {
     "kind": "mana",
     "pool": 375.0,
@@ -7053,6 +7080,7 @@
    "summoners": {
     "mark": 0.9315
    },
+   "takedowns_pm": 1.805,
    "resource": {
     "kind": "none"
    },
@@ -7240,7 +7268,9 @@
      "ad_l18": 76.5
     },
     "effects": {
-     "ad_per_bonus_hp": 0.032
+     "ad_per_bonus_hp": 0.032,
+     "regen_max_hp_l1": 0.0008,
+     "regen_max_hp_l18": 0.0046
     }
    }
   },
@@ -7285,6 +7315,7 @@
    "summoners": {
     "mark": 0.3414
    },
+   "takedowns_pm": 1.802,
    "resource": {
     "kind": "mana",
     "pool": 361.0,
@@ -7501,6 +7532,7 @@
    "summoners": {
     "mark": 0.947
    },
+   "takedowns_pm": 2.017,
    "resource": {
     "kind": "mana",
     "pool": 280.0,
@@ -7769,6 +7801,7 @@
    "summoners": {
     "mark": 0.8534
    },
+   "takedowns_pm": 1.781,
    "resource": {
     "kind": "mana",
     "pool": 324.0,
@@ -7963,6 +7996,7 @@
    "summoners": {
     "mark": 0.8898
    },
+   "takedowns_pm": 1.771,
    "resource": {
     "kind": "mana",
     "pool": 315.0,
@@ -8237,6 +8271,7 @@
    "summoners": {
     "mark": 0.333
    },
+   "takedowns_pm": 1.863,
    "resource": {
     "kind": "mana",
     "pool": 375.0,
@@ -8455,6 +8490,7 @@
    "summoners": {
     "mark": 0.897
    },
+   "takedowns_pm": 1.784,
    "resource": {
     "kind": "mana",
     "pool": 500.0,
@@ -8699,6 +8735,7 @@
    "summoners": {
     "mark": 0.9387
    },
+   "takedowns_pm": 1.746,
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -8932,6 +8969,7 @@
    "summoners": {
     "mark": 0.9511
    },
+   "takedowns_pm": 1.845,
    "resource": {
     "kind": "mana",
     "pool": 317.0,
@@ -9210,6 +9248,7 @@
    "summoners": {
     "mark": 0.9446
    },
+   "takedowns_pm": 2.083,
    "resource": {
     "kind": "mana",
     "pool": 410.0,
@@ -9512,6 +9551,7 @@
    "summoners": {
     "mark": 0.8538
    },
+   "takedowns_pm": 1.91,
    "resource": {
     "kind": "mana",
     "pool": 280.0,
@@ -9776,6 +9816,7 @@
    "summoners": {
     "mark": 0.9291
    },
+   "takedowns_pm": 1.695,
    "resource": {
     "kind": "none"
    },
@@ -10013,6 +10054,7 @@
    "summoners": {
     "mark": 0.9099
    },
+   "takedowns_pm": 1.823,
    "resource": {
     "kind": "none"
    },
@@ -10270,6 +10312,7 @@
    "summoners": {
     "mark": 0.9344
    },
+   "takedowns_pm": 1.808,
    "resource": {
     "kind": "mana",
     "pool": 400.0,
@@ -10517,6 +10560,7 @@
    "summoners": {
     "mark": 0.9115
    },
+   "takedowns_pm": 1.952,
    "resource": {
     "kind": "mana",
     "pool": 325.0,
@@ -10744,6 +10788,7 @@
    "summoners": {
     "mark": 0.8777
    },
+   "takedowns_pm": 1.868,
    "resource": {
     "kind": "mana",
     "pool": 330.0,
@@ -11013,6 +11058,7 @@
    "summoners": {
     "mark": 0.806
    },
+   "takedowns_pm": 2.1,
    "resource": {
     "kind": "mana",
     "pool": 280.0,
@@ -11260,6 +11306,7 @@
    "summoners": {
     "mark": 0.3445
    },
+   "takedowns_pm": 1.884,
    "resource": {
     "kind": "mana",
     "pool": 385.0,
@@ -11547,6 +11594,7 @@
    "summoners": {
     "mark": 0.259
    },
+   "takedowns_pm": 2.433,
    "resource": {
     "kind": "mana",
     "pool": 480.0,
@@ -12223,6 +12271,7 @@
    "summoners": {
     "mark": 0.93
    },
+   "takedowns_pm": 1.761,
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -12450,6 +12499,7 @@
    "summoners": {
     "mark": 0.9536
    },
+   "takedowns_pm": 1.793,
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -12736,6 +12786,7 @@
    "summoners": {
     "mark": 0.4161
    },
+   "takedowns_pm": 2.08,
    "resource": {
     "kind": "mana",
     "pool": 450.0,
@@ -12971,6 +13022,7 @@
    "summoners": {
     "mark": 0.3061
    },
+   "takedowns_pm": 2.306,
    "resource": {
     "kind": "mana",
     "pool": 360.0,
@@ -13199,6 +13251,7 @@
    "summoners": {
     "mark": 0.9572
    },
+   "takedowns_pm": 2.402,
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -13448,6 +13501,7 @@
    "summoners": {
     "mark": 0.9492
    },
+   "takedowns_pm": 1.79,
    "resource": {
     "kind": "mana",
     "pool": 339.0,
@@ -13727,6 +13781,7 @@
    "summoners": {
     "mark": 0.8584
    },
+   "takedowns_pm": 2.073,
    "resource": {
     "kind": "mana",
     "pool": 375.0,
@@ -13942,6 +13997,7 @@
    "summoners": {
     "mark": 0.2326
    },
+   "takedowns_pm": 2.02,
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -14216,6 +14272,7 @@
    "summoners": {
     "mark": 0.24
    },
+   "takedowns_pm": 1.972,
    "resource": {
     "kind": "mana",
     "pool": 260.0,
@@ -14412,6 +14469,7 @@
    "summoners": {
     "mark": 0.9433
    },
+   "takedowns_pm": 1.909,
    "resource": {
     "kind": "mana",
     "pool": 320.0,
@@ -14695,6 +14753,7 @@
    "summoners": {
     "mark": 0.3042
    },
+   "takedowns_pm": 1.806,
    "resource": {
     "kind": "mana",
     "pool": 345.0,
@@ -14947,6 +15006,7 @@
    "summoners": {
     "mark": 0.2587
    },
+   "takedowns_pm": 1.886,
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -15134,6 +15194,7 @@
    "summoners": {
     "mark": 0.3098
    },
+   "takedowns_pm": 2.066,
    "resource": {
     "kind": "mana",
     "pool": 374.0,
@@ -15383,6 +15444,7 @@
    "summoners": {
     "mark": 0.9293
    },
+   "takedowns_pm": 2.193,
    "resource": {
     "kind": "mana",
     "pool": 467.0,
@@ -15615,6 +15677,7 @@
    "summoners": {
     "mark": 0.8994
    },
+   "takedowns_pm": 1.887,
    "resource": {
     "kind": "mana",
     "pool": 400.0,
@@ -15861,6 +15924,7 @@
    "summoners": {
     "mark": 0.9546
    },
+   "takedowns_pm": 1.899,
    "resource": {
     "kind": "none"
    },
@@ -16133,6 +16197,7 @@
    "summoners": {
     "mark": 0.2921
    },
+   "takedowns_pm": 2.11,
    "resource": {
     "kind": "mana",
     "pool": 330.0,
@@ -16427,6 +16492,7 @@
    "summoners": {
     "mark": 0.9615
    },
+   "takedowns_pm": 1.749,
    "resource": {
     "kind": "mana",
     "pool": 410.0,
@@ -16677,6 +16743,7 @@
    "summoners": {
     "mark": 0.9399
    },
+   "takedowns_pm": 1.674,
    "resource": {
     "kind": "energy",
     "pool": 200.0,
@@ -16920,6 +16987,7 @@
    "summoners": {
     "mark": 0.9232
    },
+   "takedowns_pm": 1.834,
    "resource": {
     "kind": "mana",
     "pool": 327.0,
@@ -17161,6 +17229,7 @@
    "summoners": {
     "mark": 0.3328
    },
+   "takedowns_pm": 1.738,
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -17407,6 +17476,7 @@
    "summoners": {
     "mark": 0.9396
    },
+   "takedowns_pm": 1.873,
    "resource": {
     "kind": "none"
    },
@@ -17647,6 +17717,7 @@
    "summoners": {
     "mark": 0.273
    },
+   "takedowns_pm": 2.072,
    "resource": {
     "kind": "mana",
     "pool": 325.0,
@@ -17905,6 +17976,7 @@
    "summoners": {
     "mark": 0.6585
    },
+   "takedowns_pm": 1.889,
    "resource": {
     "kind": "mana",
     "pool": 400.0,
@@ -18183,6 +18255,7 @@
    "summoners": {
     "mark": 0.9528
    },
+   "takedowns_pm": 2.068,
    "resource": {
     "kind": "energy",
     "pool": 200.0,
@@ -18437,6 +18510,7 @@
    "summoners": {
     "mark": 0.9428
    },
+   "takedowns_pm": 1.958,
    "resource": {
     "kind": "mana",
     "pool": 302.0,
@@ -18665,6 +18739,7 @@
    "summoners": {
     "mark": 0.7406
    },
+   "takedowns_pm": 1.818,
    "resource": {
     "kind": "mana",
     "pool": 410.0,
@@ -18939,6 +19014,7 @@
    "summoners": {
     "mark": 0.9224
    },
+   "takedowns_pm": 2.127,
    "resource": {
     "kind": "mana",
     "pool": 475.0,
@@ -19158,6 +19234,7 @@
    "summoners": {
     "mark": 0.8925
    },
+   "takedowns_pm": 1.857,
    "resource": {
     "kind": "mana",
     "pool": 280.0,
@@ -19427,6 +19504,7 @@
    "summoners": {
     "mark": 0.3226
    },
+   "takedowns_pm": 1.988,
    "resource": {
     "kind": "mana",
     "pool": 320.0,
@@ -19664,6 +19742,7 @@
    "summoners": {
     "mark": 0.2747
    },
+   "takedowns_pm": 2.244,
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -19907,6 +19986,7 @@
    "summoners": {
     "mark": 0.3303
    },
+   "takedowns_pm": 2.161,
    "resource": {
     "kind": "mana",
     "pool": 440.0,
@@ -20145,6 +20225,7 @@
    "summoners": {
     "mark": 0.9256
    },
+   "takedowns_pm": 1.876,
    "resource": {
     "kind": "mana",
     "pool": 280.0,
@@ -20388,6 +20469,7 @@
    "summoners": {
     "mark": 0.2995
    },
+   "takedowns_pm": 1.831,
    "resource": {
     "kind": "mana",
     "pool": 375.0,
@@ -20462,22 +20544,35 @@
       "speed": 0,
       "on_self": false
      },
-     "hits": [
-      {
-       "type": "magic",
-       "calc": "VoidlingBonusDamageTooltip",
-       "scaling": {
-        "const": 84.5,
-        "bonus_ad": 0.4,
-        "ap": 0.2
-       },
-       "target": "flat",
-       "per_second": false,
-       "alt": false
-      }
-     ],
+     "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Void Swarm: one Voidling, plus one for each other ability cast since the last Void Swarm (Zz'Rot stacks, at most 2), each attacking 0.891 times a second for 10 s at rank 5 (VoidlingDuration) for 84.5 + 40% bonus AD + 20% AP magic per attack at level 18 (VoidlingBonusDamageTooltip is one attack, not the cast; League wiki); 201 Health at 18"
+     ],
+     "pet": {
+      "duration": 10,
+      "attack_speed": 0.891,
+      "count": 1,
+      "per_other_cast": 1,
+      "count_max": 3,
+      "hits": [
+       {
+        "alt": false,
+        "per_second": false,
+        "target": "flat",
+        "type": "magic",
+        "calc": "VoidlingBonusDamageTooltip",
+        "scaling": {
+         "const": 84.5,
+         "bonus_ad": 0.4,
+         "ap": 0.2
+        }
+       }
+      ],
+      "hp": {
+       "const": 201.0
+      }
+     }
     },
     {
      "slot": "E",
@@ -20616,6 +20711,7 @@
    "summoners": {
     "mark": 0.888
    },
+   "takedowns_pm": 2.105,
    "resource": {
     "kind": "mana",
     "pool": 375.0,
@@ -20869,6 +20965,7 @@
    "summoners": {
     "mark": 0.9294
    },
+   "takedowns_pm": 1.8,
    "resource": {
     "kind": "mana",
     "pool": 251.0,
@@ -21139,6 +21236,7 @@
    "summoners": {
     "mark": 0.327
    },
+   "takedowns_pm": 1.995,
    "resource": {
     "kind": "mana",
     "pool": 455.0,
@@ -21390,6 +21488,7 @@
    "summoners": {
     "mark": 0.311
    },
+   "takedowns_pm": 2.376,
    "resource": {
     "kind": "mana",
     "pool": 365.0,
@@ -21614,6 +21713,7 @@
    "summoners": {
     "mark": 0.2586
    },
+   "takedowns_pm": 1.971,
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -21902,6 +22002,7 @@
    "summoners": {
     "mark": 0.927
    },
+   "takedowns_pm": 1.896,
    "resource": {
     "kind": "none"
    },
@@ -22163,6 +22264,7 @@
    "summoners": {
     "mark": 0.4695
    },
+   "takedowns_pm": 2.198,
    "resource": {
     "kind": "mana",
     "pool": 340.0,
@@ -22405,6 +22507,7 @@
    "summoners": {
     "mark": 0.9432
    },
+   "takedowns_pm": 1.8,
    "resource": {
     "kind": "mana",
     "pool": 400.0,
@@ -22727,6 +22830,7 @@
    "summoners": {
     "mark": 0.2873
    },
+   "takedowns_pm": 2.42,
    "resource": {
     "kind": "mana",
     "pool": 365.0,
@@ -22954,6 +23058,7 @@
    "summoners": {
     "mark": 0.8206
    },
+   "takedowns_pm": 1.92,
    "resource": {
     "kind": "mana",
     "pool": 326.0,
@@ -23187,6 +23292,7 @@
    "summoners": {
     "mark": 0.9384
    },
+   "takedowns_pm": 2.0,
    "resource": {
     "kind": "mana",
     "pool": 400.0,
@@ -23455,6 +23561,7 @@
    "summoners": {
     "mark": 0.8786
    },
+   "takedowns_pm": 1.769,
    "resource": {
     "kind": "mana",
     "pool": 450.0,
@@ -23684,6 +23791,7 @@
    "summoners": {
     "mark": 0.6633
    },
+   "takedowns_pm": 1.955,
    "resource": {
     "kind": "mana",
     "pool": 295.0,
@@ -23930,6 +24038,7 @@
    "summoners": {
     "mark": 0.7998
    },
+   "takedowns_pm": 2.022,
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -24170,6 +24279,7 @@
    "summoners": {
     "mark": 0.9307
    },
+   "takedowns_pm": 1.67,
    "resource": {
     "kind": "mana",
     "pool": 275.0,
@@ -24415,6 +24525,7 @@
    "summoners": {
     "mark": 0.8166
    },
+   "takedowns_pm": 2.218,
    "resource": {
     "kind": "mana",
     "pool": 280.0,
@@ -24679,6 +24790,7 @@
    "summoners": {
     "mark": 0.8494
    },
+   "takedowns_pm": 1.856,
    "resource": {
     "kind": "mana",
     "pool": 316.0,
@@ -24905,6 +25017,7 @@
    "summoners": {
     "mark": 0.3003
    },
+   "takedowns_pm": 2.266,
    "resource": {
     "kind": "mana",
     "pool": 418.0,
@@ -25175,6 +25288,7 @@
    "summoners": {
     "mark": 0.9405
    },
+   "takedowns_pm": 1.78,
    "resource": {
     "kind": "mana",
     "pool": 341.0,
@@ -25418,6 +25532,7 @@
    "summoners": {
     "mark": 0.9577
    },
+   "takedowns_pm": 1.864,
    "resource": {
     "kind": "mana",
     "pool": 317.0,
@@ -25706,6 +25821,7 @@
    "summoners": {
     "mark": 0.9473
    },
+   "takedowns_pm": 1.853,
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -26033,6 +26149,7 @@
    "summoners": {
     "mark": 0.9091
    },
+   "takedowns_pm": 1.744,
    "resource": {
     "kind": "mana",
     "pool": 415.0,
@@ -26259,6 +26376,7 @@
    "summoners": {
     "mark": 0.9557
    },
+   "takedowns_pm": 1.851,
    "resource": {
     "kind": "mana",
     "pool": 375.0,
@@ -26538,6 +26656,7 @@
    "summoners": {
     "mark": 0.417
    },
+   "takedowns_pm": 1.872,
    "resource": {
     "kind": "mana",
     "pool": 269.0,
@@ -26731,6 +26850,7 @@
    "summoners": {
     "mark": 0.9167
    },
+   "takedowns_pm": 2.127,
    "resource": {
     "kind": "mana",
     "pool": 315.0,
@@ -26924,6 +27044,7 @@
    "summoners": {
     "mark": 0.9126
    },
+   "takedowns_pm": 1.874,
    "resource": {
     "kind": "mana",
     "pool": 310.0,
@@ -27141,6 +27262,7 @@
    "summoners": {
     "mark": 0.9244
    },
+   "takedowns_pm": 1.875,
    "resource": {
     "kind": "none"
    },
@@ -27355,6 +27477,7 @@
    "summoners": {
     "mark": 0.9573
    },
+   "takedowns_pm": 2.235,
    "resource": {
     "kind": "mana",
     "pool": 320.0,
@@ -27582,6 +27705,7 @@
    "summoners": {
     "mark": 0.408
    },
+   "takedowns_pm": 2.105,
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -27846,6 +27970,7 @@
    "summoners": {
     "mark": 0.9444
    },
+   "takedowns_pm": 1.869,
    "resource": {
     "kind": "none"
    },
@@ -28102,6 +28227,7 @@
    "summoners": {
     "mark": 0.9203
    },
+   "takedowns_pm": 1.697,
    "resource": {
     "kind": "none"
    },
@@ -28364,6 +28490,7 @@
    "summoners": {
     "mark": 0.9541
    },
+   "takedowns_pm": 1.846,
    "resource": {
     "kind": "none"
    },
@@ -28644,6 +28771,7 @@
    "summoners": {
     "mark": 0.8951
    },
+   "takedowns_pm": 1.979,
    "resource": {
     "kind": "none"
    },
@@ -28898,6 +29026,7 @@
    "summoners": {
     "mark": 0.3917
    },
+   "takedowns_pm": 1.91,
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -29098,6 +29227,7 @@
    "summoners": {
     "mark": 0.8924
    },
+   "takedowns_pm": 1.922,
    "resource": {
     "kind": "mana",
     "pool": 349.0,
@@ -29361,6 +29491,7 @@
    "summoners": {
     "mark": 0.9347
    },
+   "takedowns_pm": 1.895,
    "resource": {
     "kind": "mana",
     "pool": 400.0,
@@ -29637,6 +29768,7 @@
    "summoners": {
     "mark": 0.2469
    },
+   "takedowns_pm": 2.318,
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -29927,6 +30059,7 @@
    "summoners": {
     "mark": 0.2918
    },
+   "takedowns_pm": 2.535,
    "resource": {
     "kind": "mana",
     "pool": 360.0,
@@ -30160,6 +30293,7 @@
    "summoners": {
     "mark": 0.9654
    },
+   "takedowns_pm": 1.831,
    "resource": {
     "kind": "none"
    },
@@ -30437,6 +30571,7 @@
    "summoners": {
     "mark": 0.8274
    },
+   "takedowns_pm": 1.864,
    "resource": {
     "kind": "mana",
     "pool": 297.0,
@@ -30508,7 +30643,7 @@
      "cost": 50.0,
      "targeting": "Location",
      "area": "aoe",
-     "duration": 2.0,
+     "duration": 5,
      "geometry": {
       "shape": "circle",
       "range": 500.0,
@@ -30520,25 +30655,14 @@
      },
      "hits": [
       {
-       "type": "magic",
-       "calc": "AoEDamage",
-       "scaling": {
-        "const": 30.0,
-        "ap": 0.12
-       },
-       "target": "flat",
-       "per_second": false,
-       "alt": true
-      },
-      {
-       "type": "magic",
        "calc": "STDamage",
+       "type": "magic",
        "scaling": {
-        "const": 255.0,
-        "ap": 0.54
+        "const": 51.0,
+        "ap": 0.108
        },
        "target": "flat",
-       "per_second": false,
+       "per_second": true,
        "alt": false
       }
      ],
@@ -30546,7 +30670,7 @@
       "Kiwi:MaxTraps"
      ],
      "notes": [
-      "hand override: Box fires repeatedly at a lone target with the single-target number; AoE number is the multi-target variant"
+      "hand override: Once set off the box fires at its target for 5 seconds (game text), so its damage (3 single-target volleys of STDamage, as before) lands over 5 s: each shot is ability damage, so item burns (Liandry's, Blackfire) keep burning while it fires (Nico in game 2026-12-04: boxes apply burns); the AoE number is the multi-target variant"
      ]
     },
     {
@@ -30736,6 +30860,7 @@
    "summoners": {
     "mark": 0.949
    },
+   "takedowns_pm": 2.246,
    "resource": {
     "kind": "energy",
     "pool": 400.0,
@@ -30939,6 +31064,7 @@
    "summoners": {
     "mark": 0.9044
    },
+   "takedowns_pm": 1.85,
    "resource": {
     "kind": "none"
    },
@@ -31257,6 +31383,7 @@
    "summoners": {
     "mark": 0.8497
    },
+   "takedowns_pm": 2.055,
    "resource": {
     "kind": "mana",
     "pool": 330.0,
@@ -31474,6 +31601,7 @@
    "summoners": {
     "mark": 0.9445
    },
+   "takedowns_pm": 1.959,
    "resource": {
     "kind": "mana",
     "pool": 400.0,
@@ -31735,6 +31863,7 @@
    "summoners": {
     "mark": 0.259
    },
+   "takedowns_pm": 2.169,
    "resource": {
     "kind": "mana",
     "pool": 340.0,
@@ -31932,6 +32061,7 @@
    "summoners": {
     "mark": 0.9308
    },
+   "takedowns_pm": 2.007,
    "resource": {
     "kind": "mana",
     "pool": 320.0,
@@ -32230,6 +32360,7 @@
    "summoners": {
     "mark": 0.2642
    },
+   "takedowns_pm": 2.024,
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -32513,6 +32644,7 @@
    "summoners": {
     "mark": 0.2843
    },
+   "takedowns_pm": 2.544,
    "resource": {
     "kind": "mana",
     "pool": 340.0,
@@ -32786,6 +32918,7 @@
    "summoners": {
     "mark": 0.2487
    },
+   "takedowns_pm": 2.388,
    "resource": {
     "kind": "mana",
     "pool": 425.0,
@@ -33019,6 +33152,7 @@
    "summoners": {
     "mark": 0.8674
    },
+   "takedowns_pm": 1.979,
    "resource": {
     "kind": "mana",
     "pool": 400.0,
@@ -33300,6 +33434,7 @@
    "summoners": {
     "mark": 0.95
    },
+   "takedowns_pm": 1.925,
    "resource": {
     "kind": "mana",
     "pool": 400.0,
@@ -33496,6 +33631,23 @@
      "below_hp": 0.0,
      "ability_cdr": 0.0,
      "crit_mult": 1.75,
+     "aoe_hits": [
+      {
+       "type": "magic",
+       "calc": "PassiveAoEDamage",
+       "scaling": {
+        "const": 44.8,
+        "bonus_ad": 0.4,
+        "ap": 0.2
+       },
+       "target": "flat",
+       "per_second": false,
+       "alt": false
+      }
+     ],
+     "aoe_radius": 300.0,
+     "charged_as": 1.25,
+     "charge_duration": 4.0,
      "hits": [
       {
        "type": "magic",
@@ -33562,6 +33714,7 @@
    "summoners": {
     "mark": 0.2486
    },
+   "takedowns_pm": 1.859,
    "resource": {
     "kind": "mana",
     "pool": 480.0,
@@ -33809,6 +33962,7 @@
    "summoners": {
     "mark": 0.9501
    },
+   "takedowns_pm": 1.887,
    "resource": {
     "kind": "mana",
     "pool": 325.0,
@@ -34074,6 +34228,7 @@
    "summoners": {
     "mark": 0.3033
    },
+   "takedowns_pm": 1.988,
    "resource": {
     "kind": "mana",
     "pool": 470.0,
@@ -34292,6 +34447,7 @@
    "summoners": {
     "mark": 0.9648
    },
+   "takedowns_pm": 1.922,
    "resource": {
     "kind": "mana",
     "pool": 400.0,
@@ -34574,6 +34730,7 @@
    "summoners": {
     "mark": 0.8971
    },
+   "takedowns_pm": 2.431,
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -34799,6 +34956,7 @@
    "summoners": {
     "mark": 0.3514
    },
+   "takedowns_pm": 1.853,
    "resource": {
     "kind": "mana",
     "pool": 334.0,
@@ -35028,6 +35186,7 @@
    "summoners": {
     "mark": 0.9213
    },
+   "takedowns_pm": 2.168,
    "resource": {
     "kind": "mana",
     "pool": 274.0,
@@ -35297,6 +35456,7 @@
    "summoners": {
     "mark": 0.3169
    },
+   "takedowns_pm": 1.754,
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -35535,6 +35695,7 @@
    "summoners": {
     "mark": 0.789
    },
+   "takedowns_pm": 2.083,
    "resource": {
     "kind": "mana",
     "pool": 340.0,
@@ -35766,6 +35927,7 @@
    "summoners": {
     "mark": 0.8879
    },
+   "takedowns_pm": 1.803,
    "resource": {
     "kind": "none"
    },
@@ -35957,6 +36119,7 @@
    "summoners": {
     "mark": 0.2677
    },
+   "takedowns_pm": 1.877,
    "resource": {
     "kind": "mana",
     "pool": 333.0,
@@ -36197,6 +36360,7 @@
    "summoners": {
     "mark": 0.2447
    },
+   "takedowns_pm": 2.002,
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -36457,6 +36621,7 @@
    "summoners": {
     "mark": 0.9727
    },
+   "takedowns_pm": 1.894,
    "resource": {
     "kind": "mana",
     "pool": 271.0,
@@ -36731,6 +36896,7 @@
    "summoners": {
     "mark": 0.8975
    },
+   "takedowns_pm": 1.715,
    "resource": {
     "kind": "mana",
     "pool": 340.0,
@@ -36998,6 +37164,7 @@
    "summoners": {
     "mark": 0.2678
    },
+   "takedowns_pm": 1.905,
    "resource": {
     "kind": "mana",
     "pool": 320.0,
@@ -37265,6 +37432,7 @@
    "summoners": {
     "mark": 0.2272
    },
+   "takedowns_pm": 1.722,
    "resource": {
     "kind": "mana",
     "pool": 232.0,
@@ -37510,6 +37678,7 @@
    "summoners": {
     "mark": 0.3503
    },
+   "takedowns_pm": 1.826,
    "resource": {
     "kind": "mana",
     "pool": 490.0,
@@ -37722,6 +37891,7 @@
    "summoners": {
     "mark": 0.314
    },
+   "takedowns_pm": 1.929,
    "resource": {
     "kind": "mana",
     "pool": 469.0,
@@ -37986,6 +38156,7 @@
    "summoners": {
     "mark": 0.7097
    },
+   "takedowns_pm": 2.04,
    "resource": {
     "kind": "mana",
     "pool": 490.0,
@@ -38214,6 +38385,7 @@
    "summoners": {
     "mark": 0.9388
    },
+   "takedowns_pm": 1.771,
    "resource": {
     "kind": "mana",
     "pool": 295.0,
@@ -38437,6 +38609,7 @@
    "summoners": {
     "mark": 0.9581
    },
+   "takedowns_pm": 1.693,
    "resource": {
     "kind": "mana",
     "pool": 10000.0,
@@ -38721,6 +38894,7 @@
    "summoners": {
     "mark": 0.2248
    },
+   "takedowns_pm": 2.116,
    "resource": {
     "kind": "mana",
     "pool": 405.0,
@@ -38965,6 +39139,7 @@
    "summoners": {
     "mark": 0.7425
    },
+   "takedowns_pm": 1.829,
    "resource": {
     "kind": "none"
    },
@@ -39231,6 +39406,7 @@
    "summoners": {
     "mark": 0.9468
    },
+   "takedowns_pm": 1.825,
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -39524,6 +39700,7 @@
    "summoners": {
     "mark": 0.93
    },
+   "takedowns_pm": 1.788,
    "resource": {
     "kind": "mana",
     "pool": 280.0,
@@ -39771,6 +39948,7 @@
    "summoners": {
     "mark": 0.9502
    },
+   "takedowns_pm": 1.911,
    "resource": {
     "kind": "mana",
     "pool": 330.0,
@@ -40004,6 +40182,7 @@
    "summoners": {
     "mark": 0.2414
    },
+   "takedowns_pm": 1.94,
    "resource": {
     "kind": "mana",
     "pool": 340.0,
@@ -40241,6 +40420,7 @@
    "summoners": {
     "mark": 0.2769
    },
+   "takedowns_pm": 1.99,
    "resource": {
     "kind": "mana",
     "pool": 400.0,
@@ -40488,6 +40668,7 @@
    "summoners": {
     "mark": 0.9477
    },
+   "takedowns_pm": 1.846,
    "resource": {
     "kind": "mana",
     "pool": 274.0,
@@ -40775,6 +40956,7 @@
    "summoners": {
     "mark": 0.9312
    },
+   "takedowns_pm": 1.74,
    "resource": {
     "kind": "none"
    },
@@ -40955,7 +41137,10 @@
      "crit_damage": -0.2
     },
     "effects": {
-     "crit_chance_mult": 1
+     "crit_chance_mult": 1,
+     "flow_shield_l1": 125,
+     "flow_shield_l18": 600,
+     "flow_shield_duration": 1
     }
    }
   },
@@ -41001,6 +41186,7 @@
    "summoners": {
     "mark": 0.954
    },
+   "takedowns_pm": 1.763,
    "resource": {
     "kind": "none"
    },
@@ -41280,6 +41466,7 @@
    "summoners": {
     "mark": 0.8773
    },
+   "takedowns_pm": 1.788,
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -41342,9 +41529,34 @@
       "Kiwi:MissingHealthRatio"
      ],
      "notes": [
-      "hand override: resets the basic attack timer; Last Rites heals 8% of missing Health at rank 5 in Mayhem (spell value MissingHealthRatio, Kiwi override) plus 8 to 68 by level (League wiki; the flat part is left out)"
+      "hand override: resets the basic attack timer; Last Rites heals 8% of missing Health at rank 5 in Mayhem (spell value MissingHealthRatio, Kiwi override) plus 8 to 68 by level (League wiki; the flat part is left out); Shepherd of Souls: each Last Rites on a champion raises a grave, and the cast after three wakes them as Mist Walkers (up to 4, until Yorick dies): 100 + 20% bonus AD physical at level 18 (League wiki 15-100 by level; game data GhoulADRatio 0.2), 0.9 attacks a second (0.5 base + 80% bonus attack speed at 18), 300 + 15% bonus Health (GhoulHealthRatio). Graves from nearby deaths (every 5 in ARAM) are left out"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "pet": {
+      "duration": 600,
+      "attack_speed": 0.9,
+      "count": 3,
+      "count_max": 4,
+      "after_casts": 3,
+      "stack": true,
+      "hits": [
+       {
+        "alt": false,
+        "per_second": false,
+        "target": "flat",
+        "type": "physical",
+        "calc": "GhoulAttack",
+        "scaling": {
+         "const": 100.0,
+         "bonus_ad": 0.2
+        }
+       }
+      ],
+      "hp": {
+       "const": 300.0,
+       "bonus_hp": 0.15
+      }
+     }
     },
     {
      "slot": "W",
@@ -41443,34 +41655,47 @@
       "speed": 0,
       "on_self": false
      },
-     "hits": [
-      {
-       "type": "magic",
-       "calc": "YorickBigGhoulDamage",
-       "scaling": {
-        "const": 100.0,
-        "bonus_ad": 0.3
-       },
-       "target": "flat",
-       "per_second": false,
-       "alt": false
-      },
-      {
-       "type": "magic",
-       "calc": "RMarkDamagePercent",
-       "scaling": {
-        "const": 0.03
-       },
-       "target": "target_max_hp",
-       "per_second": false,
-       "alt": false
-      }
-     ],
+     "hits": [],
      "mode_overrides": [],
      "notes": [
       "cast time from the League wiki (the game record has none)",
-      "hand override: no self-heal: those numbers are the Maiden's, not a heal"
-     ]
+      "hand override: no self-heal: those numbers are the Maiden's, not a heal; Eulogy of the Isles: the Maiden fights until she or Yorick falls: 100 + 30% bonus AD magic per attack at rank 3 (RBigGhoulBonusAD, MaidenADRatio), one attack a second (her attack time 1.0 s in her character data), each marking the target for 3% max Health magic damage on Yorick's next hit (RMarkDamagePercent); 3150 + 60% bonus Health (MaidenHealthRatio). She comes with 4 Mist Walkers at rank 3 (RGhoulNumbers), joining Shepherd of Souls' (still at most 4)"
+     ],
+     "pet": {
+      "duration": 600,
+      "attack_speed": 1.0,
+      "feeds": {
+       "slot": "Q",
+       "count": 4
+      },
+      "hits": [
+       {
+        "alt": false,
+        "per_second": false,
+        "target": "flat",
+        "type": "magic",
+        "calc": "YorickBigGhoulDamage",
+        "scaling": {
+         "const": 100.0,
+         "bonus_ad": 0.3
+        }
+       },
+       {
+        "alt": false,
+        "per_second": false,
+        "target": "target_max_hp",
+        "type": "magic",
+        "calc": "RMarkDamagePercent",
+        "scaling": {
+         "const": 0.03
+        }
+       }
+      ],
+      "hp": {
+       "const": 3150.0,
+       "bonus_hp": 0.6
+      }
+     }
     }
    ],
    "parse_quality": "good",
@@ -41519,6 +41744,7 @@
    "summoners": {
     "mark": 0.2253
    },
+   "takedowns_pm": 2.008,
    "resource": {
     "kind": "mana",
     "pool": 275.0,
@@ -41809,6 +42035,7 @@
    "summoners": {
     "mark": 0.2153
    },
+   "takedowns_pm": 2.398,
    "resource": {
     "kind": "mana",
     "pool": 440.0,
@@ -42033,6 +42260,7 @@
    "summoners": {
     "mark": 0.9528
    },
+   "takedowns_pm": 1.812,
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -42330,6 +42558,7 @@
    "summoners": {
     "mark": 0.9349
    },
+   "takedowns_pm": 1.833,
    "resource": {
     "kind": "none"
    },
@@ -42589,6 +42818,7 @@
    "summoners": {
     "mark": 0.9483
    },
+   "takedowns_pm": 1.816,
    "resource": {
     "kind": "energy",
     "pool": 200.0,
@@ -42835,6 +43065,7 @@
    "summoners": {
     "mark": 0.2787
    },
+   "takedowns_pm": 1.98,
    "resource": {
     "kind": "mana",
     "pool": 250.0,
@@ -43100,6 +43331,7 @@
    "summoners": {
     "mark": 0.2913
    },
+   "takedowns_pm": 1.96,
    "resource": {
     "kind": "mana",
     "pool": 480.0,
@@ -43358,6 +43590,7 @@
    "summoners": {
     "mark": 0.2887
    },
+   "takedowns_pm": 1.997,
    "resource": {
     "kind": "mana",
     "pool": 452.0,
@@ -43547,6 +43780,7 @@
    "summoners": {
     "mark": 0.603
    },
+   "takedowns_pm": 1.898,
    "resource": {
     "kind": "mana",
     "pool": 425.0,
@@ -43789,6 +44023,7 @@
    "summoners": {
     "mark": 0.3245
    },
+   "takedowns_pm": 1.864,
    "resource": {
     "kind": "mana",
     "pool": 418.0,
