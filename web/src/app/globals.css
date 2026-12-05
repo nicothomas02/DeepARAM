@@ -1533,6 +1533,11 @@ html[data-device="mobile"] {
 html[data-device="mobile"] body {
   padding-bottom: calc(var(--tabbar-h) + var(--tabbar-gap) + 12px);
 }
+/* Whatever the browser scrolls to (a focused link, a #section, find-in-page) stops clear of the floating tab bar
+   instead of under it (2026-12-05: a Home link scrolled into view sat under the bar). */
+html[data-device="mobile"] {
+  scroll-padding-bottom: calc(var(--tabbar-h) + var(--tabbar-gap) + 12px);
+}
 
 html[data-device="mobile"] main,
 html[data-device="mobile"] .site-footer,

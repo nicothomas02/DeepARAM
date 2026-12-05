@@ -52,7 +52,7 @@ export function HomePillars() {
   }, [open]);
   const shown = open === null ? null : PILLARS[open];
   return (
-    <nav className="home-pillars" aria-label="Why DeepARAM" ref={row} onMouseLeave={() => setOpen(null)}>
+    <nav className="home-pillars" aria-label="Why DeepARAM" ref={row} onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(null)}>
       {PILLARS.map((p, i) => (
         <Link
           key={p.href}
@@ -106,7 +106,7 @@ export function TierSnapshot({ champs }: { champs: Champ[] }) {
           </button>
         ))}
       </div>
-      <div className="snap-grid" onMouseLeave={() => setHover(null)}>
+      <div className="snap-grid" onPointerLeave={(e) => e.pointerType === "mouse" && setHover(null)}>
         {list.map((c) => (
           <RowLink
             key={c.id}
