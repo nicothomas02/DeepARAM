@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alongCore, augmentPrior, followed, priorLeads, fullPicks, realFullPicks, laterItems, scoreRows, skipsBoots, slotItems, type ItemRow } from "@/lib/card-score";
+import { alongCore, augmentPrior, clearlyBetter, offClassSituational, followed, priorLeads, fullPicks, realFullPicks, laterItems, scoreRows, skipsBoots, slotItems, type ItemRow } from "@/lib/card-score";
 
 describe("followed", () => {
   it("keeps a rare build from leading the list", () => {
@@ -144,5 +144,24 @@ describe("scoreRows on a few-game list", () => {
     const row = (name: string, wins: number, games: number) => ({ name, winRate: wins / games, pickRate: games / 47, games });
     const out = scoreRows([row("QEW", 14, 21), row("EQW", 7, 16), row("WEQ", 5, 7), row("WQE", 0, 2), row("EWQ", 1, 1)]);
     expect(out[0].name).toBe("QEW");
+  });
+});
+
+describe("clearlyBetter (Nico 2026-12-04: don't limit champions to their own class's items)", () => {
+  // 47% champion; 2.5 pts lead on 6,000 games is about 3.9 standard errors
+  const row = (id: number, lift: number, games = 6000, pickRate = 0.015): ItemRow => ({ items: [id], winRate: 0.47 + lift, pickRate, lift, games });
+  const cls: Record<number, string[]> = { 1: ["marksman"], 2: ["marksman"], 3: ["fighter"], 4: ["tank"], 5: ["tank"], 6: ["marksman"] };
+  const classesOf = (id: number) => cls[id] ?? [];
+  const situationOf = (id: number) => (id === 5 ? "Vs magic damage" : null);
+  const core: ItemRow = { items: [1, 2], winRate: 0.47, pickRate: 0.5, lift: 0 };
+  const pool = [row(3, 0.039), row(4, 0.03), row(5, 0.029), row(6, 0.026), row(7, 0.004)];
+  it("lets an off-class item in on the clear bar, but not an off-class tank item or a situational one", () => {
+    expect(clearlyBetter(pool, [], core, classesOf, [], situationOf).map((r) => r.items[0])).toEqual([3, 6]);
+  });
+  it("files an off-class situational item under its situation instead", () => {
+    expect(offClassSituational(pool, core, classesOf, situationOf).map((r) => r.items[0])).toEqual([5]);
+  });
+  it("still needs the champion's own players to build it", () => {
+    expect(clearlyBetter([row(3, 0.039, 900)], [], core, classesOf, [], situationOf)).toEqual([]);
   });
 });

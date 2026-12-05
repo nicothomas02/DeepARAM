@@ -9,7 +9,11 @@ import { GET as picksGET } from "@/app/data/augment-picks.json/route";
 
 // The real data feeds are built once per file: rebuilding them in every test made the file run 70 s on CI, long enough
 // for the vitest worker to time out reporting results.
-const once = (get: () => Response) => { let p: Promise<unknown> | null = null; return () => (p ??= get().json()); };
+// Each feed builds synchronously for seconds (overlay and augment picks about 10 s each locally, 1.7x that on CI). Loaded
+// back to back they ran as one block past vitest's 60 s RPC limit ("Timeout calling onTaskUpdate") with every test
+// green, so hand the worker its event loop back before and after each one.
+const tick = () => new Promise((r) => setImmediate(r));
+const once = (get: () => Response) => { let p: Promise<unknown> | null = null; return () => (p ??= (async () => { await tick(); const j = await get().json(); await tick(); return j; })()); };
 const overlayJSON = once(overlayGET), kindsJSON = once(kindsGET), picksJSON = once(picksGET);
 import {
   itemId,
@@ -129,7 +133,7 @@ describe("build engine", () => {
       expect(RULES[r].on, r).toBe(false);
     for (const [name, r] of Object.entries(RULES)) if (r.on && r.source === "assumption") expect(r.why, name).toMatch(/Nico (decides|approved)/);
     // only the triggers that passed a test
-    expect(Object.keys(triggers(kinds, fit, game(["Lux", "Brand", "Annie"]).enemies))).toEqual(["Vs magic damage", "Vs auto attacks", "Vs heavy crowd control"]);
+    expect(Object.keys(triggers(kinds, fit, game(["Lux", "Brand", "Annie"]).enemies))).toEqual(["Vs magic damage", "Vs auto attacks", "Vs heavy crowd control", "Vs high health"]);
   });
 
   it("3+ enemies built to lock you down make a tenacity or cleanse item a swap (ccCounters)", () => {
@@ -500,9 +504,11 @@ describe("build engine", () => {
     // Bane, 7% without: an augment swap, not the converter)
     const o = run([1029]);
     // (since pairFdr the early-buy check may stop it before converterTiming does)
-    expect(o.rules.some((r) => r === "converterTiming" || r === "augmentItemsEarly")).toBe(true);
+    // (since the card slot swaps, 2026-12-04, Lich Bane is on Orianna's own card: then no augment rule needs to bring it)
+    const onCard = (ori.full ?? []).some((x) => itemId(x.icon) === 3100);
+    if (!onCard) expect(o.rules.some((r) => r === "converterTiming" || r === "augmentItemsEarly")).toBe(true);
     const lb = o.path.findIndex((x) => itemId(x.icon) === 3100);
-    if (lb >= 0) expect(o.why[lb]).toMatch(/With Ethereal Weapon, \d+% of players build Lich Bane/);
+    if (lb >= 0) expect(o.why[lb]).toMatch(onCard ? /With Ethereal Weapon/ : /With Ethereal Weapon, \d+% of players build Lich Bane/);
     // ADAPt: its holders finish Manamune and Hextech Gunblade more, but not earlier, so neither is pushed into the core
     // (augmentItemsEarly, Nico 2026-11-28: no Manamune unless it improves the build at that point)
     expect(core([1205]).some((i) => CONVERTERS["1205"].items.includes(i))).toBe(false);
@@ -673,7 +679,8 @@ describe("build engine", () => {
     // in the simulator (crit-overcap.json), so she keeps them all
     expect(capped.rules).toContain("critOvercapWorth");
     expect(crit(ids)).toBe(crit(base));
-    expect(ids).toContain(3036);
+    // (every crit item of her path stays; her card core is Yun Tal + Runaan's + Infinity Edge since the play-rate balance swap)
+    expect(ids).toEqual(expect.arrayContaining(base.filter((i) => (k.items[String(i)] ?? []).includes("crit"))));
     // Sivir: Navori past 100% gives way to Kraken Slayer only where the swap keeps burst and time alive (Nico 2026-11-29:
     // items count for more than damage per second). On the 30 Hz tick with the casters' own attack rates (2026-11-30
     // rerun) Kraken Slayer gains 13.1% and now keeps both within 1%, so the swap is made; before, it lost burst and
@@ -681,8 +688,11 @@ describe("build engine", () => {
     const sivir = champs.find((x) => x.id === "Sivir")!;
     const sp = (taken: number[], stats?: number[]) => plan({ champ: sivir, kinds: k, picks: p0, fit: null, game: { champ: "Sivir", items: [], ...(stats ? { stats } : {}) }, taken });
     const sBase = sp([]).path.map((x) => itemId(x.icon)), sCap = sp([1047], [0.5]);
-    expect(sBase).toContain(6675);
-    expect(sCap.path.map((x) => itemId(x.icon))).not.toContain(6675);
+    // (since the 2026-12-04 play-rate balance swap her card has Yun Tal for Navori, so the crit item that gives way is
+    // Infinity Edge: Kraken Slayer +2.0% for it in crit-overcap.json, keeping burst and time alive)
+    const gives = sBase.includes(6675) ? 6675 : 3031;
+    expect(sBase).toContain(gives);
+    expect(sCap.path.map((x) => itemId(x.icon))).not.toContain(gives);
     expect(sCap.path.map((x) => itemId(x.icon))).toContain(6672);
     expect(sCap.rules).toContain("critOvercapWorth");
     // Every crit item competes, not only the last (Nico 2026-11-28): Yunara's Runaan's (3rd) gives way to Kraken Slayer
@@ -805,8 +815,11 @@ describe("build engine", () => {
     expect(itemId(at([]).next[0].icon)).toBe(6697);
     const bought = at([6697]);
     expect(itemId(bought.path[0].icon)).toBe(6697);
-    // buying Hubris first doesn't pass over The Collector (boots may come first, in the slot players buy them)
-    expect(bought.next.map((x) => itemId(x.icon)).find((i) => !k.boots.includes(i))).toBe(6676);
+    // buying Hubris first doesn't pass over the card's next item (boots may come first, in the slot players buy them;
+    // The Collector until the 2026-12-04 play-rate balance swap put Navori in its place)
+    const after = at([]).path.map((x) => itemId(x.icon)).find((i) => i !== 6697 && !k.boots.includes(i));
+    expect(after).toBeDefined();
+    expect(bought.next.map((x) => itemId(x.icon)).find((i) => !k.boots.includes(i))).toBe(after);
     // the sets come from what items do (Data Dragon text), and the archive's buy order backs them up
     const slots = JSON.parse(readFileSync(new URL("../../../data/estimates/item_slots.json", import.meta.url), "utf8")) as { all: Record<string, number[]> };
     const dd = JSON.parse(readFileSync(new URL("../../public/assets/dd/16.23.1/data/en_US/item.json", import.meta.url), "utf8")) as { data: Record<string, { name: string; description: string; gold: { total: number; purchasable: boolean }; maps?: Record<string, boolean> }> };
@@ -823,6 +836,24 @@ describe("build engine", () => {
     expect(text(6657)).toMatch(/every 60 seconds/);
     expect(text(6697)).toMatch(/per champion killed/);
     for (const i of FIRST_BUYS) expect(share(i, 1)).toBeGreaterThanOrEqual(0.8);
+  }, 30_000);
+
+  it("an off-type projected opening needs a converter, or a %-health item vs a high-health team (opensType, hpCounters)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    type Foes = Parameters<typeof triggers>[2];
+    const tanky: Foes = ["Ornn", "Malphite", "Rammus", "Sion", "Leona"].map((c) => ({ champ: c, items: [3083, 3084, 6665], level: 14 }));
+    const squishy: Foes = ["Lux", "Brand", "Annie", "Jinx", "Ashe"].map((c) => ({ champ: c, items: [], level: 14 }));
+    const run = (enemies: Foes) => plan({ champ: champs.find((x) => x.id === "Ekko")!, kinds: k, picks: p0, fit: null, game: { champ: "Ekko", items: [3020], level: 9, enemies }, taken: [1029] });
+    // Ethereal Weapon's projected Blade of the Ruined King on AP Ekko: off his build's damage type, so left out...
+    const off = run(squishy);
+    expect(off.rules).toContain("opensType");
+    expect(ids(off.path)).not.toContain(3153);
+    // ...unless the enemy team passes the health breakpoint (Nico 2026-12-04: not restrictive)
+    const on = run(tanky);
+    expect(on.rules).not.toContain("opensType");
+    expect(triggers(k, null, tanky)["Vs high health"]).toMatch(/^Enemy health about \d+ \(tanky from \d+\)\.$/);
+    expect(triggers(k, null, squishy)["Vs high health"]).toBe("");
   }, 30_000);
 
   it("pen or shred takes the slot the simulator favours: earlier vs a tanky team, later vs a squishy one (penSecond)", async () => {

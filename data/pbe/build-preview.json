@@ -1,6 +1,6 @@
 {
  "_about": "PBE build preview (simulator/tools/pbe_preview.py): the PBE patch's numbers run through the simulator and checked against the build engine's data before patch day. Estimated; the PBE can still change. Not read by live tabs or apps.",
- "built": "2026-12-03T21:57:36Z",
+ "built": "2026-12-04T15:38:43Z",
  "versions": {
   "live": "16.23",
   "pbe": "16.24"
@@ -179,6 +179,18 @@
     "kind": "new",
     "modeled": false,
     "note": "No effect in the simulator: its values couldn't be read"
+   },
+   {
+    "key": "titans_resolve",
+    "id": 1001,
+    "name": "Titan's Resolve",
+    "kind": "changed",
+    "modeled": true,
+    "lines": [
+     "effects.stack_af_l1: 3.57143 -> 3.125",
+     "effects.stack_af_l18: 10.7143 -> 9.375",
+     "effects.stack_max: 14 -> 16"
+    ]
    }
   ],
   "pools": [
@@ -195,41 +207,41 @@
    "live": {
     "items": [
      "berserkers",
+     "botrk",
      "collector",
      "infinity_edge",
      "lord_dominiks",
-     "seryldas",
      "yuntal"
     ],
     "augments": [
      "heavy_is_the_crown",
      "dual_wield",
-     "symphony_of_war",
+     "glass_cannon",
      "giant_slayer"
     ],
-    "dps": 1080.9,
-    "ci95": 7.0
+    "dps": 1118.2,
+    "ci95": 8.7
    },
    "pbe": {
     "items": [
      "berserkers",
+     "botrk",
      "collector",
      "infinity_edge",
      "lord_dominiks",
-     "seryldas",
      "yuntal"
     ],
     "augments": [
      "heavy_is_the_crown",
      "dual_wield",
-     "back_to_basics",
-     "glass_cannon"
+     "glass_cannon",
+     "giant_slayer"
     ],
-    "dps": 1102.0,
-    "ci95": 7.8
+    "dps": 1125.8,
+    "ci95": 8.6
    },
-   "same_build_pbe_dps": 1088.4,
-   "change_alone_pct": 0.69,
+   "same_build_pbe_dps": 1125.8,
+   "change_alone_pct": 0.68,
    "best_build_changes": false
   },
   {
@@ -238,7 +250,7 @@
     "items": [
      "berserkers",
      "botrk",
-     "kraken",
+     "hubris",
      "navori",
      "rageblade",
      "seryldas"
@@ -249,15 +261,15 @@
      "tap_dancer",
      "double_tap"
     ],
-    "dps": 1233.8,
-    "ci95": 14.9
+    "dps": 1249.4,
+    "ci95": 13.7
    },
    "pbe": {
     "items": [
      "berserkers",
      "botrk",
      "collector",
-     "kraken",
+     "navori",
      "rageblade",
      "seryldas"
     ],
@@ -265,36 +277,18 @@
      "third_times_the_harm",
      "dual_wield",
      "tap_dancer",
-     "scopiest_weapons"
+     "double_tap"
     ],
-    "dps": 1258.4,
-    "ci95": 12.9
+    "dps": 1291.9,
+    "ci95": 14.5
    },
-   "same_build_pbe_dps": 1227.3,
-   "change_alone_pct": -0.53,
+   "same_build_pbe_dps": 1241.8,
+   "change_alone_pct": -0.61,
    "best_build_changes": true
   },
   {
    "champion": "Darius",
    "live": {
-    "items": [
-     "berserkers",
-     "axiom_arc",
-     "botrk",
-     "collector",
-     "hubris",
-     "seryldas"
-    ],
-    "augments": [
-     "giant_slayer",
-     "triggered_inferno",
-     "scopiest_weapons",
-     "dual_wield"
-    ],
-    "dps": 1027.0,
-    "ci95": 9.1
-   },
-   "pbe": {
     "items": [
      "berserkers",
      "botrk",
@@ -309,12 +303,30 @@
      "bouncing_bees",
      "scopiest_weapons"
     ],
-    "dps": 1020.3,
+    "dps": 1023.0,
     "ci95": 8.7
    },
-   "same_build_pbe_dps": 1021.9,
-   "change_alone_pct": -0.5,
-   "best_build_changes": false
+   "pbe": {
+    "items": [
+     "berserkers",
+     "botrk",
+     "collector",
+     "hubris",
+     "kraken",
+     "seryldas"
+    ],
+    "augments": [
+     "giant_slayer",
+     "dual_wield",
+     "scopiest_weapons",
+     "symphony_of_war"
+    ],
+    "dps": 1046.4,
+    "ci95": 10.6
+   },
+   "same_build_pbe_dps": 1019.4,
+   "change_alone_pct": -0.35,
+   "best_build_changes": true
   },
   {
    "champion": "Ekko",
@@ -351,7 +363,7 @@
      "heavy_is_the_crown",
      "giant_slayer"
     ],
-    "dps": 853.2,
+    "dps": 853.0,
     "ci95": 5.9
    },
    "same_build_pbe_dps": 850.8,
@@ -408,7 +420,7 @@
      "collector",
      "infinity_edge",
      "lord_dominiks",
-     "seryldas",
+     "umbral_glaive",
      "yuntal"
     ],
     "augments": [
@@ -417,17 +429,17 @@
      "big_shot",
      "giant_slayer"
     ],
-    "dps": 1158.8,
-    "ci95": 8.6
+    "dps": 1135.9,
+    "ci95": 8.1
    },
    "pbe": {
     "items": [
      "berserkers",
      "collector",
-     "essence_reaver",
+     "hubris",
      "infinity_edge",
      "lord_dominiks",
-     "seryldas"
+     "umbral_glaive"
     ],
     "augments": [
      "back_to_basics",
@@ -435,11 +447,11 @@
      "giant_slayer",
      "jeweled_gauntlet"
     ],
-    "dps": 1095.7,
-    "ci95": 8.6
+    "dps": 1084.3,
+    "ci95": 8.0
    },
-   "same_build_pbe_dps": 1111.2,
-   "change_alone_pct": -4.11,
+   "same_build_pbe_dps": 1079.3,
+   "change_alone_pct": -4.98,
    "best_build_changes": false
   },
   {
@@ -448,40 +460,40 @@
     "items": [
      "berserkers",
      "botrk",
-     "infinity_edge",
      "lord_dominiks",
+     "phantom_dancer",
      "rageblade",
      "yuntal"
     ],
     "augments": [
-     "dual_wield",
      "master_of_duality",
+     "tickle_monster",
      "double_tap",
-     "tap_dancer"
+     "dual_wield"
     ],
-    "dps": 1806.4,
-    "ci95": 15.6
+    "dps": 1803.9,
+    "ci95": 16.2
    },
    "pbe": {
     "items": [
      "berserkers",
      "botrk",
-     "infinity_edge",
      "lord_dominiks",
+     "phantom_dancer",
      "rageblade",
      "yuntal"
     ],
     "augments": [
+     "heavy_is_the_crown",
      "dual_wield",
      "master_of_duality",
-     "tickle_monster",
      "double_tap"
     ],
-    "dps": 1769.2,
-    "ci95": 16.0
+    "dps": 1703.5,
+    "ci95": 15.3
    },
-   "same_build_pbe_dps": 1799.0,
-   "change_alone_pct": -0.41,
+   "same_build_pbe_dps": 1803.9,
+   "change_alone_pct": 0.0,
    "best_build_changes": false
   },
   {
@@ -496,13 +508,13 @@
      "void_staff"
     ],
     "augments": [
-     "ultimate_awakening",
      "slime_time",
+     "back_to_basics",
      "heavy_is_the_crown",
      "takeem_down_down_down"
     ],
-    "dps": 826.8,
-    "ci95": 12.7
+    "dps": 828.5,
+    "ci95": 9.8
    },
    "pbe": {
     "items": [
@@ -514,16 +526,16 @@
      "void_staff"
     ],
     "augments": [
-     "ultimate_awakening",
      "slime_time",
+     "back_to_basics",
      "heavy_is_the_crown",
      "takeem_down_down_down"
     ],
-    "dps": 827.8,
-    "ci95": 12.7
+    "dps": 828.8,
+    "ci95": 9.8
    },
-   "same_build_pbe_dps": 827.8,
-   "change_alone_pct": 0.12,
+   "same_build_pbe_dps": 828.8,
+   "change_alone_pct": 0.04,
    "best_build_changes": false
   },
   {
@@ -561,11 +573,11 @@
      "bees",
      "glass_cannon"
     ],
-    "dps": 780.9,
+    "dps": 780.8,
     "ci95": 6.4
    },
-   "same_build_pbe_dps": 756.4,
-   "change_alone_pct": 0.38,
+   "same_build_pbe_dps": 756.3,
+   "change_alone_pct": 0.37,
    "best_build_changes": true
   },
   {
@@ -603,10 +615,10 @@
      "dual_wield",
      "tap_dancer"
     ],
-    "dps": 1270.8,
+    "dps": 1270.7,
     "ci95": 13.9
    },
-   "same_build_pbe_dps": 1270.8,
+   "same_build_pbe_dps": 1270.7,
    "change_alone_pct": 0.4,
    "best_build_changes": false
   },
@@ -623,12 +635,12 @@
     ],
     "augments": [
      "ultimate_awakening",
-     "archmage",
      "giant_slayer",
+     "archmage",
      "eureka"
     ],
-    "dps": 1005.6,
-    "ci95": 11.0
+    "dps": 1007.7,
+    "ci95": 11.1
    },
    "pbe": {
     "items": [
@@ -640,16 +652,16 @@
      "void_staff"
     ],
     "augments": [
-     "eureka",
+     "ultimate_awakening",
+     "giant_slayer",
      "archmage",
-     "back_to_basics",
-     "giant_slayer"
+     "eureka"
     ],
-    "dps": 1261.8,
-    "ci95": 12.7
+    "dps": 1051.3,
+    "ci95": 11.3
    },
-   "same_build_pbe_dps": 1008.8,
-   "change_alone_pct": 0.32,
+   "same_build_pbe_dps": 1010.0,
+   "change_alone_pct": 0.23,
    "best_build_changes": true
   },
   {
@@ -665,11 +677,11 @@
     ],
     "augments": [
      "back_to_basics",
-     "glass_cannon",
      "skilled_sniper",
+     "glass_cannon",
      "giant_slayer"
     ],
-    "dps": 1581.3,
+    "dps": 1581.1,
     "ci95": 16.2
    },
    "pbe": {
@@ -688,10 +700,10 @@
      "giant_slayer"
     ],
     "dps": 1634.2,
-    "ci95": 16.1
+    "ci95": 16.0
    },
    "same_build_pbe_dps": 1634.2,
-   "change_alone_pct": 3.35,
+   "change_alone_pct": 3.36,
    "best_build_changes": false
   },
   {
@@ -699,10 +711,10 @@
    "live": {
     "items": [
      "berserkers",
+     "collector",
      "infinity_edge",
      "lord_dominiks",
-     "seryldas",
-     "stormrazor",
+     "rageblade",
      "yuntal"
     ],
     "augments": [
@@ -711,16 +723,16 @@
      "scopiest_weapons",
      "scopier_weapons"
     ],
-    "dps": 1004.4,
-    "ci95": 7.8
+    "dps": 987.0,
+    "ci95": 7.4
    },
    "pbe": {
     "items": [
      "berserkers",
+     "collector",
      "infinity_edge",
      "lord_dominiks",
-     "seryldas",
-     "stormrazor",
+     "rageblade",
      "yuntal"
     ],
     "augments": [
@@ -729,11 +741,11 @@
      "scopiest_weapons",
      "scopier_weapons"
     ],
-    "dps": 1004.4,
-    "ci95": 7.8
+    "dps": 986.9,
+    "ci95": 7.5
    },
-   "same_build_pbe_dps": 1004.4,
-   "change_alone_pct": 0.0,
+   "same_build_pbe_dps": 986.9,
+   "change_alone_pct": -0.01,
    "best_build_changes": false
   },
   {
@@ -753,7 +765,7 @@
      "tickle_monster",
      "scopiest_weapons"
     ],
-    "dps": 1708.5,
+    "dps": 1708.7,
     "ci95": 15.1
    },
    "pbe": {
@@ -774,7 +786,7 @@
     "dps": 1722.3,
     "ci95": 15.1
    },
-   "same_build_pbe_dps": 1707.7,
+   "same_build_pbe_dps": 1707.9,
    "change_alone_pct": -0.05,
    "best_build_changes": false
   },
@@ -783,41 +795,41 @@
    "live": {
     "items": [
      "berserkers",
-     "collector",
+     "botrk",
+     "essence_reaver",
      "infinity_edge",
      "lord_dominiks",
-     "seryldas",
      "yuntal"
     ],
     "augments": [
      "heavy_is_the_crown",
-     "back_to_basics",
-     "giant_slayer",
+     "dual_wield",
+     "tap_dancer",
      "glass_cannon"
     ],
-    "dps": 1242.2,
-    "ci95": 10.6
+    "dps": 1211.7,
+    "ci95": 12.8
    },
    "pbe": {
     "items": [
      "berserkers",
+     "botrk",
      "collector",
      "infinity_edge",
      "lord_dominiks",
-     "seryldas",
      "yuntal"
     ],
     "augments": [
      "heavy_is_the_crown",
-     "back_to_basics",
-     "glass_cannon",
-     "giant_slayer"
+     "dual_wield",
+     "tap_dancer",
+     "dont_blink"
     ],
-    "dps": 1235.9,
-    "ci95": 10.6
+    "dps": 1228.0,
+    "ci95": 12.8
    },
-   "same_build_pbe_dps": 1235.9,
-   "change_alone_pct": -0.51,
+   "same_build_pbe_dps": 1203.3,
+   "change_alone_pct": -0.69,
    "best_build_changes": false
   },
   {
@@ -837,7 +849,7 @@
      "heavy_is_the_crown",
      "giant_slayer"
     ],
-    "dps": 873.1,
+    "dps": 873.0,
     "ci95": 12.5
    },
    "pbe": {
@@ -855,11 +867,11 @@
      "giant_slayer",
      "heavy_is_the_crown"
     ],
-    "dps": 901.9,
+    "dps": 901.6,
     "ci95": 11.4
    },
-   "same_build_pbe_dps": 901.9,
-   "change_alone_pct": 3.3,
+   "same_build_pbe_dps": 901.6,
+   "change_alone_pct": 3.28,
    "best_build_changes": false
   }
  ],
@@ -910,17 +922,17 @@
     "1": 40,
     "2": 120,
     "3": null,
-    "4": 50,
-    "5": 70,
-    "6": 20
+    "4": null,
+    "5": null,
+    "6": null
    },
    "pbe_wins_from": {
     "1": 40,
     "2": 130,
     "3": null,
-    "4": 50,
-    "5": 80,
-    "6": 20
+    "4": null,
+    "5": null,
+    "6": null
    },
    "engine_changes": true
   },
@@ -940,17 +952,17 @@
     "1": 80,
     "2": 130,
     "3": null,
-    "4": 70,
-    "5": 90,
-    "6": 100
+    "4": null,
+    "5": null,
+    "6": null
    },
    "pbe_wins_from": {
     "1": 80,
     "2": 130,
     "3": null,
-    "4": 70,
-    "5": 80,
-    "6": 100
+    "4": null,
+    "5": null,
+    "6": null
    },
    "engine_changes": false
   },
@@ -1021,30 +1033,30 @@
    "pen": 3071,
    "item": "Black Cleaver",
    "live_clear": {
-    "1": 50,
+    "1": 60,
     "4": 110,
-    "5": 170
+    "5": 210
    },
    "pbe_clear": {
     "1": 50,
     "4": 100,
-    "5": 200
+    "5": 220
    },
    "live_wins_from": {
-    "1": 50,
+    "1": 60,
     "2": 30,
     "3": 70,
     "4": 110,
-    "5": 170,
-    "6": 90
+    "5": 210,
+    "6": 100
    },
    "pbe_wins_from": {
     "1": 50,
     "2": 30,
     "3": 70,
     "4": 100,
-    "5": 200,
-    "6": 90
+    "5": 220,
+    "6": 100
    },
    "engine_changes": true
   },
@@ -1547,30 +1559,30 @@
    "item": "Black Cleaver",
    "live_clear": {
     "1": 150,
-    "2": 100,
+    "2": 110,
     "3": 120,
-    "5": 150
+    "5": 180
    },
    "pbe_clear": {
     "1": 150,
-    "2": 100,
+    "2": 110,
     "3": 120,
-    "5": 150
+    "5": 180
    },
    "live_wins_from": {
     "1": 150,
-    "2": 100,
+    "2": 110,
     "3": 120,
     "4": 90,
-    "5": 150,
+    "5": 180,
     "6": 70
    },
    "pbe_wins_from": {
     "1": 150,
-    "2": 100,
+    "2": 110,
     "3": 120,
     "4": 90,
-    "5": 150,
+    "5": 180,
     "6": 70
    },
    "engine_changes": false
@@ -1785,26 +1797,26 @@
    "item": "Bloodletter's Curse",
    "live_clear": {
     "2": 160,
-    "3": 110,
+    "3": 100,
     "6": 100
    },
    "pbe_clear": {
     "2": 170,
-    "3": 130,
+    "3": 120,
     "6": 100
    },
    "live_wins_from": {
     "1": null,
     "2": 160,
-    "3": 110,
+    "3": 100,
     "4": 20,
-    "5": 50,
+    "5": 60,
     "6": 100
    },
    "pbe_wins_from": {
     "1": null,
     "2": 170,
-    "3": 130,
+    "3": 120,
     "4": 20,
     "5": 60,
     "6": 100
@@ -1974,28 +1986,26 @@
    "pen": 3033,
    "item": "Mortal Reminder",
    "live_clear": {
-    "1": 50,
-    "4": 130
+    "1": 50
    },
    "pbe_clear": {
-    "1": 50,
-    "4": 130
+    "1": 50
    },
    "live_wins_from": {
     "1": 50,
     "2": null,
     "3": null,
-    "4": 130,
+    "4": null,
     "5": null,
-    "6": 30
+    "6": null
    },
    "pbe_wins_from": {
     "1": 50,
     "2": null,
     "3": null,
-    "4": 130,
+    "4": null,
     "5": null,
-    "6": 30
+    "6": null
    },
    "engine_changes": false
   },
@@ -2013,17 +2023,17 @@
     "1": 40,
     "2": 40,
     "3": null,
-    "4": 40,
-    "5": 50,
-    "6": 20
+    "4": null,
+    "5": null,
+    "6": null
    },
    "pbe_wins_from": {
     "1": 40,
     "2": 40,
     "3": null,
-    "4": 40,
-    "5": 50,
-    "6": 20
+    "4": null,
+    "5": null,
+    "6": null
    },
    "engine_changes": false
   },
@@ -2074,16 +2084,16 @@
     "2": 230,
     "3": null,
     "4": null,
-    "5": 40,
-    "6": 40
+    "5": null,
+    "6": null
    },
    "pbe_wins_from": {
     "1": 140,
     "2": 230,
     "3": null,
     "4": null,
-    "5": 40,
-    "6": 40
+    "5": null,
+    "6": null
    },
    "engine_changes": false
   },
@@ -2104,16 +2114,16 @@
     "2": 110,
     "3": null,
     "4": null,
-    "5": 70,
-    "6": 70
+    "5": null,
+    "6": null
    },
    "pbe_wins_from": {
     "1": 80,
     "2": 110,
     "3": null,
     "4": null,
-    "5": 70,
-    "6": 70
+    "5": null,
+    "6": null
    },
    "engine_changes": false
   },
@@ -2127,17 +2137,17 @@
     "1": 20,
     "2": 20,
     "3": 20,
-    "4": 40,
-    "5": 30,
-    "6": 20
+    "4": null,
+    "5": null,
+    "6": null
    },
    "pbe_wins_from": {
     "1": 20,
     "2": 20,
     "3": 20,
-    "4": 40,
-    "5": 30,
-    "6": 20
+    "4": null,
+    "5": null,
+    "6": null
    },
    "engine_changes": false
   },
@@ -2151,17 +2161,17 @@
     "1": 20,
     "2": 20,
     "3": 20,
-    "4": 20,
-    "5": 20,
-    "6": 20
+    "4": null,
+    "5": null,
+    "6": null
    },
    "pbe_wins_from": {
     "1": 20,
     "2": 20,
     "3": 20,
-    "4": 20,
-    "5": 20,
-    "6": 20
+    "4": null,
+    "5": null,
+    "6": null
    },
    "engine_changes": false
   },
@@ -2170,26 +2180,24 @@
    "pen": 3071,
    "item": "Black Cleaver",
    "live_clear": {},
-   "pbe_clear": {
-    "4": 170
-   },
+   "pbe_clear": {},
    "live_wins_from": {
     "1": 20,
     "2": 20,
     "3": 20,
-    "4": 50,
-    "5": 20,
-    "6": 30
+    "4": null,
+    "5": null,
+    "6": null
    },
    "pbe_wins_from": {
     "1": 20,
     "2": 20,
     "3": 20,
-    "4": 170,
-    "5": 30,
-    "6": 30
+    "4": null,
+    "5": null,
+    "6": null
    },
-   "engine_changes": true
+   "engine_changes": false
   },
   {
    "champion": "Yorick",
@@ -2201,17 +2209,17 @@
     "1": 20,
     "2": 20,
     "3": 20,
-    "4": 40,
-    "5": 30,
-    "6": 30
+    "4": null,
+    "5": null,
+    "6": null
    },
    "pbe_wins_from": {
     "1": 20,
     "2": 20,
     "3": 20,
-    "4": 60,
-    "5": 30,
-    "6": 30
+    "4": null,
+    "5": null,
+    "6": null
    },
    "engine_changes": false
   },
@@ -2306,7 +2314,6 @@
   "PBE tracker change to champion Wukong is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
   "PBE tracker change to augment Brass Blast is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
   "PBE tracker change to augment Upgrade Sundered Sky is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
-  "PBE tracker change to augment Titan's Resolve is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
   "PBE tracker change to augment Take'em Down Down Down is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it."
  ],
  "checked_ok": [
@@ -2316,6 +2323,7 @@
  "summary": {
   "best_builds_change": [
    "Briar",
+   "Darius",
    "Neeko",
    "Rumble"
   ],
@@ -2329,9 +2337,8 @@
    "Ryze:3137",
    "Ryze:8010",
    "Shaco:3135",
-   "Yorick:3071",
    "Ziggs:3135"
   ],
-  "flags": 9
+  "flags": 8
  }
 }

@@ -4,14 +4,15 @@ import { GET as kindsGET } from "@/app/data/damage-types.json/route";
 import { GET as picksGET } from "@/app/data/augment-picks.json/route";
 import { GET as fitGET } from "@/app/data/team-fit.json/route";
 import { plan, itemId, type Kinds, type OverlayChamp, type Picks, type Fit } from "@/lib/engine/build-engine";
+import { feed } from "./feed";
 
 // Nico 2026-11-30: lean into an augment's build unless it is clearly worse (4+ win-rate points below the champion's
 // best-winning usual build, or a simulator loss over 30% where the real games can't tell), and an augment's item must
 // be one the champion's own players build or one of its own builds holds.
 describe("lean-in builds and augment items", () => {
   it("switches where the lean-in holds, not where it is clearly worse", async () => {
-    const champs = ((await overlayGET().json()) as { champions: OverlayChamp[] }).champions;
-    const k = (await kindsGET().json()) as Kinds, picks = (await picksGET().json()) as Picks, fit = (await fitGET().json()) as Fit;
+    const champs = ((await feed(overlayGET)) as { champions: OverlayChamp[] }).champions;
+    const k = (await feed(kindsGET)) as Kinds, picks = (await feed(picksGET)) as Picks, fit = (await feed(fitGET)) as Fit;
     const run = (id: string, taken: number[]) => plan({ champ: champs.find((c) => c.id === id)!, kinds: k, picks, fit,
       game: { champ: id, items: [], gold: 1500, t: 540, level: 9, dead: true, allies: [], enemies: [] } as never, taken });
     const path = (id: string, taken: number[]) => run(id, taken).path.map((x) => itemId(x.icon) % 10000);

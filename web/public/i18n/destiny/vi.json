@@ -51,5 +51,15 @@
  "The second-best item to make the Weapon for this champion.": "Trang bị tốt thứ hai để làm Vũ Khí cho tướng này.",
  "Each champion's best item to make its Weapon of Destiny, from real games with the augment: among the items it often makes its Weapon, the one that wins most above its usual.": "Trang bị tốt nhất của mỗi tướng để làm Vũ Khí Định Mệnh, từ các trận thật có lõi này: trong các trang bị nó hay làm Vũ Khí, cái thắng cao hơn mức thường nhiều nhất.",
  "Simulated pick": "Lựa chọn mô phỏng",
- "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "Ước tính: trang bị có chỉ số Vũ Khí Định Mệnh giúp vai trò của tướng này nhiều nhất trong trình mô phỏng (sát thương, hồi máu và lá chắn, hoặc sát thương gánh chịu), trong số trang bị tướng này lên. Chỉ chấm điểm chỉ số Định Mệnh, không phải bản thân trang bị."
+ "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "Ước tính: trang bị có chỉ số Vũ Khí Định Mệnh giúp vai trò của tướng này nhiều nhất trong trình mô phỏng (sát thương, hồi máu và lá chắn, hoặc sát thương gánh chịu), trong số trang bị tướng này lên. Chỉ chấm điểm chỉ số Định Mệnh, không phải bản thân trang bị.",
+ "Vs enemy team": "Theo đội địch",
+ "high armor": "giáp cao",
+ "high magic resist": "kháng phép cao",
+ "high Health": "máu cao",
+ "low armor": "giáp thấp",
+ "low magic resist": "kháng phép thấp",
+ "mostly physical damage": "chủ yếu sát thương vật lý",
+ "mostly magic damage": "chủ yếu sát thương phép",
+ "anti-heal": "giảm hồi máu",
+ "estimated": "ước tính"
 }

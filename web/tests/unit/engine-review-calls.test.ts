@@ -5,15 +5,16 @@ import { GET as kindsGET } from "@/app/data/damage-types.json/route";
 import { GET as fitGET } from "@/app/data/team-fit.json/route";
 import * as E from "@/lib/engine/build-engine";
 import type { Fit, Kinds, OverlayChamp, Picks } from "@/lib/engine/build-engine";
+import { feed } from "./feed";
 
 // Calls Nico marked bad in the self-play review (2026-11-29, thread "Run practice games automatically"), on the real
 // site data. Each one is a rule from the reason behind it, checked here on the case he named.
 
 const load = async () => ({
-  champs: ((await overlayGET().json()) as { champions: OverlayChamp[] }).champions,
-  picks: (await picksGET().json()) as Picks,
-  k: (await kindsGET().json()) as Kinds,
-  fit: (await fitGET().json()) as Fit,
+  champs: ((await feed(overlayGET)) as { champions: OverlayChamp[] }).champions,
+  picks: (await feed(picksGET)) as Picks,
+  k: (await feed(kindsGET)) as Kinds,
+  fit: (await feed(fitGET)) as Fit,
 });
 let data: Awaited<ReturnType<typeof load>> | null = null;
 const get = async () => (data ??= await load());
@@ -58,6 +59,7 @@ describe("a switched build uses the champion's own games only (ownStyleBuild)", 
     const switchers = Object.keys(E.TYPE_SWITCH).map(Number).filter((a) => picks.augments[a]);
     const bad: string[] = [];
     for (const c of champs) {
+      await new Promise((r) => setImmediate(r));
       // its own games: items with 1,000+ games, its card lists, and its own style builds (picks.builds of this champion)
       const styles = picks.builds?.[E.keyIn(picks.builds, c.id) ?? ""] ?? [];
       const own = new Set([...(c.bought ?? []).map(([i]) => E.ownedId(i)), ...styles.flatMap(([, , b0, c3, rest]) => [...b0, ...c3, ...rest].map(E.ownedId)), ...[...(c.items ?? []), ...(c.rest ?? []), ...(c.later ?? []), ...(c.situational ?? [])].map((x) => E.ownedId(E.itemId(x.icon)))]);
@@ -320,11 +322,17 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
     expect(o?.slot).toBe(2);
     const { out, names } = await path("Annie", ["Jeweled Gauntlet"], [], 7);
     const at = names.indexOf("Rite of Ruin");
-    // with the augment a Liandry's never stays on the path; when Rite of Ruin is on it, it is her card's own item
-    expect(names).not.toContain("Liandry's Torment");
+    // card slot swaps (2026-12-04): her card may plan a Liandry's as a 5th/6th item (Stormsurge's place), past the 2nd
+    // item decision the open was tested at
+    const annie = ((await feed(overlayGET)) as { champions: OverlayChamp[] }).champions.find((c) => c.id === "Annie")!;
+    const cardLiandrys = (annie.full ?? []).some((x) => E.itemId(x.icon) % 100000 === 6653);
+    // with the augment a Liandry's never stays on the path as her 2nd item; when Rite of Ruin is on it, it is her card's own item
+    if (cardLiandrys) expect(names.indexOf("Liandry's Torment")).toBeGreaterThan(1);
+    else expect(names).not.toContain("Liandry's Torment");
     if (at < 0) return;
-    // when Rite of Ruin is on her path it is her card's own item, not the open's
-    expect(out.why[at] ?? "").not.toContain("Jeweled Gauntlet:");
+    // when Rite of Ruin is on her path it is her card's own item, not the open's, unless her card plans a Liandry's for
+    // it to replace
+    if (!cardLiandrys) expect(out.why[at] ?? "").not.toContain("Jeweled Gauntlet:");
   }, 120_000);
 
   it("no Essence Reaver on mages with ADAPt alone (Nico 2026-11-29: 'Drop essence reaver')", async () => {
@@ -375,6 +383,27 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
     expect(at("ADAPt", "kassadin")?.item).not.toBe(6692);
     expect(at("Jeweled Gauntlet", "cassiopeia")?.item).not.toBe(3039);
   });
+
+  it("Karma with Critical Healing: Rite of Ruin in place of Ardent Censer (Nico 2026-12-04: 'Rite of ruin on karma was for critical healing')", async () => {
+    const o = E.AUGMENT_OPENS["1118"]?.karma;
+    expect(o?.item % 100000).toBe(3430);
+    expect(o?.vs).toBe(3504);
+    const without = (await path("Karma", [], [], 7)).names, withIt = (await path("Karma", ["Critical Healing"], [], 7)).names;
+    expect(without).toContain("Ardent Censer");
+    expect(withIt.indexOf("Rite of Ruin")).toBe(without.indexOf("Ardent Censer"));
+  }, 120_000);
+
+  it("Critical Healing's entries: the augment's own gain beats the item's whole simulated lead without it", () => {
+    for (const o of Object.values(E.AUGMENT_OPENS["1118"] ?? {}) as unknown as { none: number; shift: number }[]) expect(o.shift).toBeGreaterThanOrEqual(o.none);
+  });
+
+  it("an opened item already planned later trades places with the item it beats, so none drops out (Nami, Critical Healing)", async () => {
+    const without = (await path("Nami", [], [], 7)).names, withIt = (await path("Nami", ["Critical Healing"], [], 7)).names;
+    const vs = E.AUGMENT_OPENS["1118"]?.nami?.vs;
+    const vsName = (await get()).k.recipes[vs!][0];
+    expect(withIt.indexOf("Rite of Ruin")).toBe(without.indexOf(vsName));
+    expect(withIt).toContain(vsName);
+  }, 120_000);
 
   it("is a switch", async () => {
     E.RULES.augmentOpens.on = false;
@@ -588,8 +617,29 @@ describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items fal
     }
     // an ally's Morellonomicon already cuts the healing
     expect(run(heals, [{ champ: "Brand", level: 11, items: [3165] }]).at).toBeGreaterThanOrEqual(3);
+    // ...but an ally's Thornmail wounds only enemies who attack its holder, so it doesn't cover the team (Nico 2026-12-04)
+    expect(run(heals, [{ champ: "Rammus", level: 11, items: [3075] }]).at).toBeLessThan(after.at);
     E.RULES.counterInCore.on = false;
     try { expect(run(marks).at).toBeGreaterThanOrEqual(3); } finally { E.RULES.counterInCore.on = true; }
+  });
+  it("Mercury's Treads stays an option, not a swap, where it costs the champion damage even vs five mages (bootsTradeoff)", { timeout: 120000 }, async () => {
+    const { champs, picks, k, fit } = await get();
+    const foe = (champ: string) => ({ champ, items: [], level: 11 });
+    const mages = ["Lux", "Brand", "Syndra", "Annie", "Veigar"].map(foe);
+    const run = (champ: string) => {
+      const c = champs.find((x) => x.id === champ)!;
+      const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ, items: [], level: 11, t: 600, enemies: mages }, taken: [] });
+      return { swap: out.swaps.some((x) => E.itemId(x.item.icon) === 3111), pointer: out.pointers.some((x) => E.itemId(x.item.icon) === 3111), rules: out.rules };
+    };
+    // Xerath (Sorcerer's Shoes) loses 7% damage per fight with Mercury's; Aatrox (Gluttonous Greaves) gains 6%
+    expect(E.bootsCost("Xerath", 3111)!).toBeLessThan(-1);
+    expect(E.bootsCost("Aatrox", 3111)!).toBeGreaterThan(1);
+    const x = run("Xerath");
+    expect(x.swap).toBe(false);
+    expect(x.rules).toContain("bootsTradeoff");
+    expect(run("Aatrox").swap).toBe(true);
+    E.RULES.bootsTradeoff.on = false;
+    try { expect(run("Xerath").swap).toBe(true); } finally { E.RULES.bootsTradeoff.on = true; }
   });
   it("a mixed-kind verdict of false needs a contradiction, not a missing proof", () => {
     const p = E.AUGMENT_ITEMS.find((x) => x.augment === ARMORED && x.item === THORNMAIL)!;
@@ -597,4 +647,23 @@ describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items fal
     const purist = E.AUGMENT_ITEMS.find((x) => x.augmentName === "Purist - Caster" && x.itemName === "Nashor's Tooth")!;
     expect(E.pairFits(purist, { ap: 0.05, ad: 0.95 })).toBe(false);
   });
+});
+
+describe("a pen item's own timing beats an augment's soft pull (Nico 2026-12-04: 'void staff and ldr were recommended early or against teams with little resistances')", () => {
+  // Aurora 2026-12-04: Wooglet's holders buy Void Staff earlier (augmentShift), which used to switch penSecond and
+  // lateBuys off, so Void Staff came 2nd against Syndra, Graves, Lucian, Vel'Koz and Orianna (magic resist about 40)
+  const game = (items: number[], level: number) => ({
+    champ: "Aurora", items, level, t: 600,
+    enemies: ["Syndra", "Graves", "Lucian", "Velkoz", "Orianna"].map((champ) => ({ champ, items: [] as number[], level })),
+  });
+  it("Aurora with Wooglet's vs a squishy team: Void Staff is not next, and waits for a later slot", async () => {
+    const { champs, picks, k, fit } = await get();
+    const c = champs.find((x) => x.id === "Aurora")!;
+    const out = E.plan({ champ: c, kinds: k, picks, fit, game: game([228002, 3008], 10), taken: [1156, 1195, 3059] });
+    const ids = out.path.map((x) => E.itemId(x.icon) % 100000 % 10000);
+    expect(E.itemId(out.next[0]?.icon ?? "") % 100000 % 10000).not.toBe(3135);
+    const legs = ids.filter((i) => ![3008, 3020, 3158, 3111, 3047, 3006, 3009].includes(i));
+    if (legs.includes(3135)) expect(legs.indexOf(3135)).toBeGreaterThanOrEqual(2);
+    expect(JSON.stringify(out.tips ?? [])).not.toMatch(/Void Staff next: .*players who take it buy this earlier/);
+  }, 120_000);
 });

@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { GET } from "@/app/data/overlay.json/route";
 import limits from "@/data/item-limits.json";
 import { clashes, clashWith, withoutClashes } from "@/lib/item-limits";
+import { feed } from "./feed";
 
 type Named = { name: string; icon: string | null };
 type Card = { items: Named[]; rest: Named[]; full?: Named[]; later: Named[]; laterSlots: { slot: number; items: Named[] }[]; situational: (Named & { when: string; replaces?: Named })[] };
@@ -27,7 +28,7 @@ describe("item limits", () => {
   });
 
   it("keeps every build card free of clashes, and names what a clashing situational item replaces", async () => {
-    const body = (await GET().json()) as { champions: (Card & { id: string; builds: (Card & { style: string })[] })[] };
+    const body = (await feed(GET)) as { champions: (Card & { id: string; builds: (Card & { style: string })[] })[] };
     const bad: string[] = [];
     for (const c of body.champions)
       for (const card of [c, ...(c.builds ?? [])]) {

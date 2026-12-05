@@ -51,5 +51,15 @@
  "The second-best item to make the Weapon for this champion.": "이 챔피언에서 무기로 만들 두 번째로 좋은 아이템.",
  "Each champion's best item to make its Weapon of Destiny, from real games with the augment: among the items it often makes its Weapon, the one that wins most above its usual.": "각 챔피언의 운명의 무기에 가장 좋은 아이템. 이 증강을 쓴 실제 게임 기준으로, 자주 무기로 만드는 아이템 중 평소보다 가장 많이 이기는 것.",
  "Simulated pick": "시뮬레이터 선택",
- "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "추정: 이 챔피언이 만드는 아이템 중, 시뮬레이터에서 운명의 무기 능력치가 이 챔피언의 역할(피해, 회복과 보호막, 또는 받아낸 피해)에 가장 도움이 되는 아이템. 운명 능력치만 평가하며 아이템 자체는 평가하지 않습니다."
+ "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "추정: 이 챔피언이 만드는 아이템 중, 시뮬레이터에서 운명의 무기 능력치가 이 챔피언의 역할(피해, 회복과 보호막, 또는 받아낸 피해)에 가장 도움이 되는 아이템. 운명 능력치만 평가하며 아이템 자체는 평가하지 않습니다.",
+ "Vs enemy team": "적 팀별",
+ "high armor": "높은 방어력",
+ "high magic resist": "높은 마법 저항력",
+ "high Health": "높은 체력",
+ "low armor": "낮은 방어력",
+ "low magic resist": "낮은 마법 저항력",
+ "mostly physical damage": "물리 피해 위주",
+ "mostly magic damage": "마법 피해 위주",
+ "anti-heal": "치유 감소",
+ "estimated": "추정"
 }

@@ -190,7 +190,7 @@
  "What it's for, in the Mayhem shop's own words.": "Para que serve, nas palavras da própria loja do Mayhem.",
  "Best with": "Melhor com",
  "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "Os três melhores aliados de cada campeão pelo aumento na taxa de vitória: quanto mais os dois vencem juntos do que suas próprias taxas preveem. Só aliados presentes em pelo menos 0,8% das partidas dele (como nas páginas de campeões).",
- "Tech": "Tech",
+ "Less played": "Menos jogado",
  "Fewer players build this, but it scores higher on DeepScore than the most played build.": "Menos jogadores montam esta build, mas ela tem DeepScore maior que a build mais jogada.",
  "Fewer than 10,000 games behind this build, so its win rate could be off by about 1 point either way and its rank among this champion's builds is less certain.": "Menos de 10.000 partidas por trás desta build, então sua taxa de vitória pode variar cerca de 1 ponto para qualquer lado e sua posição entre as builds deste campeão é menos certa.",
  "Simulator leaderboards": "Rankings do simulador",
@@ -198,5 +198,7 @@
  "Damage": "Dano",
  "Healing": "Cura",
  "Shields": "Escudos",
- "Heals and shields for allies": "Cura e escudos para aliados"
+ "Heals and shields for allies": "Cura e escudos para aliados",
+ "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "O estilo da build recomendada deste campeão, com AP ou AD quando o estilo não diz qual dano ele causa principalmente.",
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "As builds deste campeão vencem de forma tão diferente que cada uma tem sua própria linha. Estimado pelos itens que os jogadores de cada build completam."
 }

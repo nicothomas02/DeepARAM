@@ -39,3 +39,29 @@ Nico asked whether items count for more than damage (range, burst, move speed). 
 gain 2%+ mean DPS and keep the simulator's short-fight DPS (burst) and time alive within 1%; range and move speed still
 aren't valued (no kiting in the simulator). 93 of 121 crit items keep. Caitlyn's Hexoptics C44 -> Axiom Arc fails
 (and the simulator assumes her R lands, where tanks can block it), so her card and in-game path keep Hexoptics.
+
+## Sell order past 100% crit (2026-12-04)
+
+Nico: "for crit champs could we add a small indicator that shows priority of their crit items (to know which to sell
+if overcapped)". `crit_sell_order.py` -> web/src/data/crit-sell-order.json (lib/crit-sell.ts): for the 44 champions
+whose card or another build style holds 2+ crit items (site crit tags; Yasuo and Yone left out), each crit item they
+may hold is swapped, with It's Critical, for each of the champion's usual non-crit later picks; a swap's value is its
+change in mean DPS and burst plus time alive, 600 fights x 2 seeds. It's measured in the default fight mix and in full
+5v5 fights (mixed team, five tanks, five mages); an item's sell value is the LOWER of the two averages, so it sells early
+only if the swap pays in both. Highest first.
+- Why the lower of the two: Nico 12-04, on Runaan's Hurricane: "it gives an effect that stats alone can't replace". Its
+  bolts are worth little in a skirmish and a lot in a teamfight; the mix alone sold it first, 5v5 alone kept it last.
+- Keep last: Lord Dominik's on 29 of 44, Runaan's on 8 (of the 9 champions who hold it; Aphelios second to last),
+  Infinity Edge on 6. Sell first: Hexoptics C44 13, The Collector 13.
+- Against a tanky team (the engine's "Vs high health" trigger), its proven items (Lord Dominik's) move to the back in
+  the desktop app and overlay: Nico's "LDR first if Giant Slayer is needed". Simulator 5-tank column and the archive
+  (hp_counter_test.py) agree.
+- Checked against Nico's order (LDR if Giant Slayer is needed > Runaan's > IE > LDR if Terminus can replace > Yun Tal):
+  - Runaan's high and Yun Tal sold before IE/LDR/Runaan's: the simulator agrees on Zeri, Jinx, Twitch, Sivir, Tristana;
+    not on Yunara, who keeps Yun Tal 2nd (selling it costs about 12 in both settings).
+  - "IE over LDR when Terminus can replace LDR": the simulator disagrees on all 14 champions tested (selling LDR for
+    Terminus loses more than selling IE, even vs five mages; e.g. Zeri -22 vs -9 in the mix). Not encoded.
+- Not counted: the simulator lands every basic attack, so a skillshot attack (Zeri's Burst Fire) never misses and
+  Runaan's homing bolts get no credit for consistency. Range isn't valued (no kiting). Estimated.
+- Shown as a small number on crit items: site build card (and the crit picker's path), desktop app (owned items once
+  live crit is 100%+), in-game overlay ("Sell X" when past 100% with every item slot full).

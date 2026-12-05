@@ -43,6 +43,15 @@ jobs:
         run: npx playwright install --with-deps chromium || npx playwright install chromium
       - name: Page checks at desktop and phone sizes
         run: npm run test:e2e
+      # Possible UI issues the companion screen test noticed (readability, long lines in a game...): never a failure,
+      # kept for the weekly review (web/tests/e2e/companion-ui.spec.ts, Nico 2026-12-03).
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ui-flags
+          path: web/test-results/ui-flags-*.json
+          if-no-files-found: ignore
+          retention-days: 30
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
@@ -64,7 +73,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: pip install pytest
+      - run: pip install pytest numpy
       - name: Engine sanity checks
         run: make -C simulator test
       - name: Pinned results and data checks

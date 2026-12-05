@@ -190,7 +190,7 @@
  "What it's for, in the Mayhem shop's own words.": "這件裝備的用途，取自 Mayhem 商店自己的說法。",
  "Best with": "最佳搭檔",
  "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "依勝率提升排列的每位英雄的三個最佳隊友：兩者同隊時比各自勝率預測的多贏多少。僅包括在其至少 0.8% 對局中同隊的隊友（與英雄頁面相同）。",
- "Tech": "冷門強勢",
+ "Less played": "冷門",
  "Fewer players build this, but it scores higher on DeepScore than the most played build.": "選這套出裝的玩家較少，但它的 DeepScore 高於最多人用的出裝。",
  "Fewer than 10,000 games behind this build, so its win rate could be off by about 1 point either way and its rank among this champion's builds is less certain.": "這套出裝的對局少於 10,000 場，勝率上下可能偏差約 1 個百分點，它在該英雄出裝中的排名也較不確定。",
  "Simulator leaderboards": "模擬器排行榜",
@@ -198,5 +198,7 @@
  "Damage": "傷害",
  "Healing": "治療",
  "Shields": "護盾",
- "Heals and shields for allies": "為隊友治療和護盾"
+ "Heals and shields for allies": "為隊友治療和護盾",
+ "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "該英雄推薦出裝的風格；風格看不出主要傷害類型時，會加上 AP 或 AD。",
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "該英雄各出裝的勝率差異很大，因此每種出裝單獨一列。根據各出裝玩家完成的裝備估算。"
 }

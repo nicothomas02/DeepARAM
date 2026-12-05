@@ -15,7 +15,7 @@ const mayhem::Library& lib() {
 }
 
 mayhem::Build jinxBuild() {
-    return {{"berserkers", "infinity_edge", "botrk", "lord_dominiks", "runaans", "seryldas"},
+    return {{"berserkers", "infinity_edge", "botrk", "lord_dominiks", "runaans", "phantom_dancer"},
             {"deft", "its_critical", "mystic_punch", "dual_wield"}};
 }
 

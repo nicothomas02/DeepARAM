@@ -190,7 +190,7 @@
  "What it's for, in the Mayhem shop's own words.": "Mire való, a Mayhem bolt saját szavaival.",
  "Best with": "Legjobb ezekkel",
  "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "Minden hős három legjobb csapattársa győzelmi arány bónusz szerint: mennyivel többet nyernek együtt, mint amit a saját győzelmi arányuk előre jelez. Csak olyan csapattársak, akikkel a meccsei legalább 0,8%-ában együtt játszik (mint a hősoldalakon).",
- "Tech": "Tech",
+ "Less played": "Kevésbé játszott",
  "Fewer players build this, but it scores higher on DeepScore than the most played build.": "Kevesebb játékos építi ezt, de magasabb DeepScore-t ér el, mint a legtöbbet játszott build.",
  "Fewer than 10,000 games behind this build, so its win rate could be off by about 1 point either way and its rank among this champion's builds is less certain.": "Kevesebb mint 10 000 meccs áll e build mögött, így a győzelmi aránya nagyjából 1 ponttal eltérhet bármelyik irányba, és a helye a hős buildjei között kevésbé biztos.",
  "Simulator leaderboards": "Szimulátor ranglisták",
@@ -198,5 +198,7 @@
  "Damage": "Sebzés",
  "Healing": "Gyógyítás",
  "Shields": "Pajzsok",
- "Heals and shields for allies": "Gyógyítás és pajzs a szövetségeseknek"
+ "Heals and shields for allies": "Gyógyítás és pajzs a szövetségeseknek",
+ "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "A bajnok ajánlott buildjének stílusa, AP vagy AD jelöléssel, ha a stílusból nem derül ki, milyen sebzést okoz főleg.",
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "A bajnok buildjei annyira eltérően nyernek, hogy mindegyik külön sort kap. Az egyes buildek játékosai által befejezett tárgyakból becsülve."
 }

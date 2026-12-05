@@ -190,7 +190,7 @@
  "What it's for, in the Mayhem shop's own words.": "Ne işe yaradığı, Mayhem mağazasının kendi sözleriyle.",
  "Best with": "En iyi uyum",
  "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "Her şampiyonun kazanma oranı artışına göre en iyi üç takım arkadaşı: ikisi birlikte, kendi kazanma oranlarının öngördüğünden ne kadar fazla kazanıyor. Yalnızca maçlarının en az %0,8'inde birlikte olduğu takım arkadaşları (şampiyon sayfalarındaki gibi).",
- "Tech": "Tech",
+ "Less played": "Daha az oynanan",
  "Fewer players build this, but it scores higher on DeepScore than the most played build.": "Bu buildi daha az oyuncu yapıyor, ama en çok oynanan builddan daha yüksek DeepScore alıyor.",
  "Fewer than 10,000 games behind this build, so its win rate could be off by about 1 point either way and its rank among this champion's builds is less certain.": "Bu buildin arkasında 10.000'den az oyun var, bu yüzden kazanma oranı her iki yönde yaklaşık 1 puan sapabilir ve bu şampiyonun buildleri arasındaki sırası daha az kesin.",
  "Simulator leaderboards": "Simülatör sıralamaları",
@@ -198,5 +198,7 @@
  "Damage": "Hasar",
  "Healing": "İyileştirme",
  "Shields": "Kalkanlar",
- "Heals and shields for allies": "Takım arkadaşlarına iyileştirme ve kalkan"
+ "Heals and shields for allies": "Takım arkadaşlarına iyileştirme ve kalkan",
+ "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "Bu şampiyonun önerilen buildinin stili; stil hangi hasarı çoğunlukla verdiğini söylemiyorsa AP veya AD ile.",
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Bu şampiyonun buildleri o kadar farklı kazanıyor ki her birinin kendi satırı var. Her buildin oyuncularının tamamladığı eşyalardan tahmin edildi."
 }

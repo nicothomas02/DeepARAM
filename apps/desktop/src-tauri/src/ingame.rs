@@ -239,7 +239,7 @@ fn scan_on(app: &AppHandle) -> bool {
 }
 
 /// The game started: notes who the player is and resets the game's state.
-fn start(app: &AppHandle, agent: &ureq::Agent) -> bool {
+fn start(app: &AppHandle, agent: &ureq::Agent, game_time: f64) -> bool {
     let Some(me) = live(agent, "/activeplayername").and_then(|v| v.as_str().map(str::to_owned)) else {
         return false;
     };
@@ -269,6 +269,9 @@ fn start(app: &AppHandle, agent: &ureq::Agent) -> bool {
         s.started =
             std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
     }
+    if game_time >= RESUME_AFTER {
+        resume(app, game_time);
+    }
     if scan_on(app) {
         let first = app.state::<Store>().update(|s| !std::mem::replace(&mut s.scan_hint_shown, true));
         if first {
@@ -282,6 +285,134 @@ fn start(app: &AppHandle, agent: &ureq::Agent) -> bool {
     true
 }
 
+/// The app found a game already this far in (seconds): it was restarted mid-game (closed and opened, or updated).
+const RESUME_AFTER: f64 = 30.0;
+/// This game's input log must have been written this recently (seconds) to be the game now running: a log left from
+/// an earlier game (the app wasn't running in champion select to file it away) is older than that.
+const RESUME_LOG_AGE: u64 = 240;
+
+/// What a game's input log (offers/inputs.jsonl) rebuilds: the tracker as it was, the headliner lines it saw, and the
+/// last tracker clock and game time it recorded.
+struct Resumed {
+    track: augtrack::Tracker,
+    headliners: Vec<String>,
+    last_now: f64,
+    last_game_time: f64,
+}
+
+/// Replays an input log through a fresh tracker, the same way crates/augtrack/examples/trace.rs does. Only the part
+/// since the log's newest game start counts. An earlier restart's clock jump (the clock starting again at 0) is
+/// joined up so the replayed clock never runs backwards.
+fn replay_inputs(text: &str) -> Option<Resumed> {
+    let lines: Vec<Value> = text.lines().filter_map(|l| serde_json::from_str::<Value>(l).ok()).collect();
+    let gt_of = |e: &Value| e.get("game").and_then(Value::as_array).and_then(|g| g.first()?.as_f64());
+    // the newest game start: the last place the game time drops back
+    let mut from = 0;
+    let mut prev_gt = f64::NEG_INFINITY;
+    for (i, e) in lines.iter().enumerate() {
+        if let Some(gt) = gt_of(e) {
+            if gt + 30.0 < prev_gt {
+                from = i;
+            }
+            prev_gt = gt;
+        }
+    }
+    let ids = |v: &Value| -> Vec<i64> {
+        v.as_array().map(|a| a.iter().filter_map(Value::as_i64).collect()).unwrap_or_default()
+    };
+    let nums = |v: &Value| -> Vec<f64> {
+        v.as_array().map(|a| a.iter().filter_map(Value::as_f64).collect()).unwrap_or_default()
+    };
+    let mut t = augtrack::Tracker::new();
+    let mut headliners = Vec::new();
+    let mut hl = augtrack::Headliner::None;
+    let (mut shift, mut last_raw, mut last_now, mut last_gt) = (0.0, f64::NEG_INFINITY, 0.0, None);
+    for e in &lines[from..] {
+        let Some(raw) = e.get("now").and_then(Value::as_f64) else { continue };
+        if raw + 1.0 < last_raw {
+            shift = last_now - raw;
+        }
+        last_raw = raw;
+        let now = raw + shift;
+        last_now = now;
+        if let Some(g) = e.get("game").and_then(Value::as_array) {
+            let gt = g.first().and_then(Value::as_f64).unwrap_or(0.0);
+            let lv = g.get(1).and_then(Value::as_u64).unwrap_or(0) as u32;
+            let dead = g.get(2).and_then(Value::as_bool).unwrap_or(false);
+            let width = g.get(3).and_then(Value::as_f64).unwrap_or(1920.0);
+            t.game(now, gt, lv, dead, hl, width);
+            last_gt = Some(gt);
+        } else if let Some(r) = e.get("read") {
+            let read = (!r.is_null()).then(|| augtrack::Read {
+                ids: ids(&r["ids"]),
+                xs: nums(&r["xs"]),
+                from_window: r["from_window"].as_bool().unwrap_or(false),
+                blank: r["blank"].as_bool().unwrap_or(false),
+            });
+            let c = nums(&e["cursor"]);
+            t.read(now, read, (c.len() == 2).then(|| (c[0], c[1])));
+        } else if let Some(c) = e.get("click") {
+            let c = nums(c);
+            if c.len() == 2 {
+                t.click(now, c[0], c[1]);
+            }
+        } else if let Some(f) = e.get("hud").and_then(Value::as_u64) {
+            if let Some(shows) = e.get("shows").and_then(Value::as_i64) {
+                t.hud(f as usize, shows);
+            }
+        } else if let Some(name) = e.get("headliner").and_then(|h| h.get(0)?.as_str()) {
+            let mut d = crate::headliner::Detector::default();
+            d.lines([name]);
+            hl = d.for_tracker();
+            headliners.push(name.to_owned());
+        }
+        t.events.clear();
+    }
+    Some(Resumed { track: t, headliners, last_now, last_game_time: last_gt? })
+}
+
+/// The app started while a game was already running: rebuilds what it knew from this game's input log (owner app
+/// only, where the log is kept), so a restart mid-game keeps the picks, the headliner and the rounds (Nico 2026-12-04:
+/// restarting the app in the Akali game at 8:41 lost every pick it had seen).
+fn resume(app: &AppHandle, game_time: f64) {
+    let Ok(base) = app.path().app_data_dir() else { return };
+    if !crate::owner_dir(&base) {
+        return;
+    }
+    let path = base.join("offers").join("inputs.jsonl");
+    let fresh = std::fs::metadata(&path)
+        .and_then(|m| m.modified())
+        .ok()
+        .and_then(|t| t.elapsed().ok())
+        .is_some_and(|age| age.as_secs() <= RESUME_LOG_AGE);
+    let Some(r) = fresh.then(|| std::fs::read_to_string(&path).ok()).flatten().and_then(|t| replay_inputs(&t)) else {
+        return;
+    };
+    if !resumable(r.last_game_time, game_time) {
+        return;
+    }
+    let picked = r.track.picked.clone();
+    {
+        let state = app.state::<Shared>();
+        let mut s = state.lock().unwrap();
+        // the clock goes on from the log's: the replayed tracker's times stay right
+        let since = r.last_now + (game_time - r.last_game_time).max(0.0);
+        s.clock = Instant::now().checked_sub(Duration::from_secs_f64(since)).or(s.clock);
+        s.track = r.track;
+        s.headliner.lines(r.headliners.iter().map(String::as_str));
+        let now = clock(&s);
+        input_log(app, serde_json::json!({"now": now, "resumed": [game_time, picked]}));
+    }
+    for id in picked {
+        companion::auto_taken(app, id);
+    }
+}
+
+/// The log is this game's: its last game time isn't after the game's time now, and not long before it.
+fn resumable(last_game_time: f64, game_time: f64) -> bool {
+    last_game_time <= game_time + 5.0 && game_time - last_game_time <= RESUME_LOG_AGE as f64
+}
+
 /// The game ended or the watcher was turned off.
 pub fn stop(app: &AppHandle) {
     let (was, samples, result, reads, started) = {
@@ -289,6 +420,9 @@ pub fn stop(app: &AppHandle) {
         let mut s = state.lock().unwrap();
         s.offer.clear();
         s.track = augtrack::Tracker::new();
+        // The next game's first seconds showed this game's headliner until its own start (Katarina showed La
+        // Ilusion, the Akali game's, 2026-12-03): the companion reads it before the next game's start resets it.
+        s.headliner = crate::headliner::Detector::default();
         (
             std::mem::take(&mut s.in_game),
             std::mem::take(&mut s.samples),
@@ -617,7 +751,7 @@ pub fn watch(app: AppHandle) {
                 let mayhem = stats.as_ref().and_then(|s| s.get("gameMode")?.as_str()) == Some(MAYHEM_MODE);
                 let game_time = stats.as_ref().and_then(|s| s.get("gameTime")?.as_f64()).unwrap_or(0.0);
                 if mayhem && !in_game {
-                    start(&app, &agent);
+                    start(&app, &agent, game_time);
                 } else if mayhem {
                     tick(&app, &agent, game_time);
                 } else if in_game {
@@ -656,6 +790,31 @@ pub fn watch(app: AppHandle) {
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn a_restart_mid_game_keeps_the_picks_from_the_input_log() {
+        // a round read, then the HUD showing the pick twice (two checks agree), then the clock starting again at 0
+        // after a restart (Akali 2026-12-03): the replay keeps the pick and never runs its clock backwards
+        let log = [
+            json!({"now": 1.0, "game": [1.0, 3, false, 1920.0]}),
+            json!({"now": 10.0, "read": {"ids": [1420, 3150, 3036], "xs": [550.0, 959.5, 1368.5]}, "cursor": []}),
+            json!({"now": 12.0, "read": null, "cursor": []}),
+            json!({"now": 14.0, "game": [14.0, 3, false, 1920.0]}),
+            json!({"now": 15.0, "hud": 1, "shows": 1420, "round": [1420, 3150, 3036]}),
+            json!({"now": 40.0, "game": [40.0, 4, false, 1920.0]}),
+            json!({"now": 2.0, "game": [45.0, 4, false, 1920.0]}),
+        ]
+        .iter()
+        .map(|l| l.to_string())
+        .collect::<Vec<_>>()
+        .join("\n");
+        let r = replay_inputs(&log).expect("replayed");
+        assert_eq!(r.last_game_time, 45.0);
+        assert!(r.last_now >= 40.0, "clock ran backwards: {}", r.last_now);
+        assert!(resumable(r.last_game_time, 60.0));
+        assert!(!resumable(r.last_game_time, 30.0), "a log ahead of the game is another game's");
+        assert!(!resumable(r.last_game_time, 45.0 + 600.0), "a log long before is another game's");
+    }
 
     #[test]
     fn alias_from_raw_champion_name() {

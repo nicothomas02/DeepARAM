@@ -409,6 +409,9 @@ function Manage({ account, refresh, children }: { account: Account; refresh: () 
         </button>
       </section>
 
+      {/* Stats first (Nico 2026-12-04: "one page that just shows my stats... make stats the focus"), then the rest. */}
+      {children}
+
       <SectionNav />
 
       <section id="riot" className="acct-group">
@@ -417,8 +420,6 @@ function Manage({ account, refresh, children }: { account: Account; refresh: () 
           <RiotCard account={account} refresh={refresh} />
         </div>
       </section>
-
-      {children}
 
       {/* Profile, sign-in and deleting the account are set once and rarely changed, so they sit folded under one
           heading (Nico 2026-11-30: less clutter). Opens on its own when a link points into it. */}

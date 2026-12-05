@@ -41,12 +41,14 @@ MIN_N = 12
 TYPES = ("physical", "magic", "true")
 
 
-def replay(players_path, damage_path, trials="60", extra=(), patches=(), sim=None, upto=None, augs_upto=None):
+def replay(players_path, damage_path, trials="60", extra=(), patches=(), sim=None, upto=None, augs_upto=None, seed=7):
     """Simulates every archived game and returns (rows, games replayed, errors): one row per player with
     the real and simulated team share, damage-type splits, damage by source, the enemy team's champions
     and resists, and the finished items held. Rows are private game data: aggregate them, never print them.
     upto: only each player's first `upto` finished items in the order bought (an earlier stage of the game);
-    augs_upto: only their first `augs_upto` augments."""
+    augs_upto: only their first `augs_upto` augments.
+    seed: the simulator seed for every game, or a function of the game id (tools/gate.py gives each game its own, so
+    the simulator's random draws are independent across games and resampling games covers their noise)."""
     sim = sim or os.path.join(SIM, "mayhem_sim")
     extra = list(extra)
     by_id, aug_by_id = load()
@@ -65,21 +67,22 @@ def replay(players_path, damage_path, trials="60", extra=(), patches=(), sim=Non
         # Newest first: an earlier item of the same limit group (two hydras, two last-whispers) or
         # beyond the sixth was sold, since the archive lists buys, not the final inventory.
         items, groups = [], set()
+
+        def limits(k):
+            return set(items_data[k].get("groups") or []) | {k}
         if upto is not None:
             for i in p["items_in_order"]:
                 k = by_id.get(i)
-                g = k and (items_data[k].get("group") or k)
-                if k and g not in groups and len(items) < upto:
+                if k and not (limits(k) & groups) and len(items) < upto:
                     items.append(k)
-                    groups.add(g)
+                    groups |= limits(k)
             augs = [aug_by_id[a] for a in p["augments"][:augs_upto] if a in aug_by_id]
             return champs.get(p["champion_id"]), items, augs
         for i in reversed(p["items_in_order"]):
             k = by_id.get(i)
-            g = k and (items_data[k].get("group") or k)
-            if k and g not in groups and len(items) < 6:
+            if k and not (limits(k) & groups) and len(items) < 6:
                 items.insert(0, k)
-                groups.add(g)
+                groups |= limits(k)
         augs = [aug_by_id[a] for a in p["augments"] if a in aug_by_id]
         return champs.get(p["champion_id"]), items, augs
 
@@ -108,7 +111,7 @@ def replay(players_path, damage_path, trials="60", extra=(), patches=(), sim=Non
         if any(c is None for c, _, _ in sa + sb):
             return None
         me = sa[0]
-        cmd = [sim, "--champ", me[0], "--json", "--trials", str(trials), "--threads", "1", "--seed", "7",
+        cmd = [sim, "--champ", me[0], "--json", "--trials", str(trials), "--threads", "1", "--seed", str(seed(a[0]["game"]) if callable(seed) else seed),
                "--allies", ",".join(fmt(*x) for x in sa[1:]), "--team", ",".join(fmt(*x) for x in sb)] + extra
         if me[1]:
             cmd += ["--items", ",".join(me[1])]

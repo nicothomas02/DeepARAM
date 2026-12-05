@@ -51,5 +51,15 @@
  "The second-best item to make the Weapon for this champion.": "このチャンピオンで武器にする2番目に良いアイテム。",
  "Each champion's best item to make its Weapon of Destiny, from real games with the augment: among the items it often makes its Weapon, the one that wins most above its usual.": "各チャンピオンの運命の武器に最適なアイテム。オーグメントの実際の試合から、よく武器にするアイテムのうち普段より最も勝っているもの。",
  "Simulated pick": "シミュレーターの選択",
- "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "推定：シミュレーターでこのチャンピオンの役割（ダメージ、回復とシールド、または受けたダメージ）に最も効く「運命の武器」のステータスを持つアイテム（このチャンピオンが作るアイテムの中から）。運命のステータスだけを評価し、アイテム自体は評価しません。"
+ "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "推定：シミュレーターでこのチャンピオンの役割（ダメージ、回復とシールド、または受けたダメージ）に最も効く「運命の武器」のステータスを持つアイテム（このチャンピオンが作るアイテムの中から）。運命のステータスだけを評価し、アイテム自体は評価しません。",
+ "Vs enemy team": "敵チーム別",
+ "high armor": "高物理防御",
+ "high magic resist": "高魔法防御",
+ "high Health": "高体力",
+ "low armor": "低物理防御",
+ "low magic resist": "低魔法防御",
+ "mostly physical damage": "物理ダメージ中心",
+ "mostly magic damage": "魔法ダメージ中心",
+ "anti-heal": "回復阻害",
+ "estimated": "推定"
 }

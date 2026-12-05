@@ -3,7 +3,7 @@
  "estimated": false,
  "source": "aramhex",
  "total_games": 35856464,
- "daily_games": 2758190,
+ "daily_games": 3971116,
  "champions": {
   "1": {
    "games": 850258,
@@ -37864,5 +37864,5 @@
    ]
   }
  },
- "built": "2026-12-03T08:05:54Z"
+ "built": "2026-12-04T15:17:49Z"
 }

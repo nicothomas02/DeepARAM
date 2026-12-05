@@ -161,9 +161,9 @@ def main():
             for x in legendaries:
                 if x in its5:
                     continue
-                g = items[x].get("group")
-                if g and any(items[i].get("group") == g for i in its5):
-                    continue  # one of a unique group already in the build
+                g = set(items[x].get("groups", []))
+                if g and any(g & set(items[i].get("groups", [])) for i in its5):
+                    continue  # one of a one-per-inventory group already in the build
                 add("item", c, its5 + [x], ags, x)
     if a.cases:
         for line in open(a.cases):

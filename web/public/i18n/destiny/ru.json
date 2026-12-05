@@ -51,5 +51,15 @@
  "The second-best item to make the Weapon for this champion.": "Второй лучший предмет, чтобы сделать его Оружием для этого чемпиона.",
  "Each champion's best item to make its Weapon of Destiny, from real games with the augment: among the items it often makes its Weapon, the one that wins most above its usual.": "Лучший предмет каждого чемпиона для Оружия судьбы по реальным играм с усилением: среди предметов, которые он часто делает Оружием, тот, что выигрывает больше всего сверх обычного.",
  "Simulated pick": "Выбор симулятора",
- "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "Оценка: предмет, характеристики «Оружия судьбы» которого больше всего помогают роли этого чемпиона в симуляторе (урон, лечение и щиты или поглощённый урон), среди предметов, которые он собирает. Оцениваются только характеристики судьбы, а не сам предмет."
+ "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "Оценка: предмет, характеристики «Оружия судьбы» которого больше всего помогают роли этого чемпиона в симуляторе (урон, лечение и щиты или поглощённый урон), среди предметов, которые он собирает. Оцениваются только характеристики судьбы, а не сам предмет.",
+ "Vs enemy team": "Против команды врага",
+ "high armor": "высокая броня",
+ "high magic resist": "высокое сопротивление магии",
+ "high Health": "много здоровья",
+ "low armor": "низкая броня",
+ "low magic resist": "низкое сопротивление магии",
+ "mostly physical damage": "в основном физический урон",
+ "mostly magic damage": "в основном магический урон",
+ "anti-heal": "анти-хил",
+ "estimated": "оценка"
 }

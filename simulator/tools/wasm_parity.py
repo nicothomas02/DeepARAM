@@ -25,7 +25,7 @@ sys.path.insert(0, str(REPO / "tests" / "simulator"))
 from test_sim_snapshots import CASES, SEED  # noqa: E402
 
 FIXTURES = "../tests/simulator/fixtures/ahri-optimizer"
-JINX = ["--champ", "Jinx", "--items", "berserkers,infinity_edge,botrk,lord_dominiks,runaans,seryldas",
+JINX = ["--champ", "Jinx", "--items", "berserkers,infinity_edge,botrk,lord_dominiks,runaans,phantom_dancer",
         "--augs", "deft,its_critical,mystic_punch,dual_wield"]
 
 EXTRA = {

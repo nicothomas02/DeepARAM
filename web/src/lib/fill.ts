@@ -89,11 +89,16 @@ export function fillGames(): Record<string, number> | null {
 }
 
 /** A champion's live-patch spell pairs, most common first; empty when the fill is off. */
+/** Flash's summoner spell id. A pair shows Flash first, the way players read it (Nico 2026-12-04: Zeri showed
+ *  Cleanse then Flash); other pairs keep the data's order. */
+const FLASH_ID = 4;
+export const flashFirst = (ids: number[]) => (ids.includes(FLASH_ID) ? [FLASH_ID, ...ids.filter((id) => id !== FLASH_ID)] : ids);
+
 export function fillSpells(alias: string, base: number): SpellRow[] {
   const c = data()?.champions[IDS[alias]];
   if (!c) return [];
   return c.spells.flatMap((s) => {
-    const spells = s.ids.map((id) => (spell(id) ? { id, ...spell(id)! } : null));
+    const spells = flashFirst(s.ids).map((id) => (spell(id) ? { id, ...spell(id)! } : null));
     if (spells.some((x) => !x)) return [];
     const est = s.win_rate === null;
     return [

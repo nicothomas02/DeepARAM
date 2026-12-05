@@ -10,6 +10,7 @@ import type { Fit, GameState, Kinds, OverlayChamp, Picks, Plan, RankedAugment } 
 import { teamEdge, rankPicks, type TeamFitData } from "@/lib/team-fit-score";
 import { aramhexLatest } from "@/lib/aramhex-real";
 import { AUGMENT_LEVELS, GAME_LENGTH, at, cardPool, drawCard, drawScreen, legendaryAt, levelAt, rng, screenTier, shuffle, wpick, type Rng } from "@/lib/practice-game";
+import { feed } from "./feed";
 
 // Self-play (Nico 2026-11-28: "run practice games automatically constantly to find new test cases and bugs"). Plays the
 // owner's practice game (scripts/practice-sim) headless with the same mechanics (lib/practice-game.ts): champion select,
@@ -81,8 +82,8 @@ type Case = Record<string, unknown> & { check: string; strict: boolean; champ: s
 const Ex = E as unknown as { offerWeightsFor?: (p: Picks, champ?: string) => (id: number) => number };
 
 async function load(): Promise<Data> {
-  const champs = ((await overlayGET().json()) as { champions: OverlayChamp[] }).champions;
-  const fit = (await fitGET().json()) as Fit & TeamFitData;
+  const champs = ((await feed(overlayGET)) as { champions: OverlayChamp[] }).champions;
+  const fit = (await feed(fitGET)) as Fit & TeamFitData;
   const items = aramhexLatest<Record<string, { all: [number, number]; items: Record<string, [number, number]> }>>("items") ?? {};
   const augs = aramhexLatest<Record<string, Record<string, [number, number]>>>("augments") ?? {};
   const num = (a: string) => String(fit.ids?.[a] ?? "");
@@ -91,7 +92,7 @@ async function load(): Promise<Data> {
     aug: (a, id) => augs[num(a)]?.[String(id)]?.[0] ?? 0,
     item: (a, id) => items[num(a)]?.items?.[String(id)]?.[0] ?? 0,
   };
-  return { champs, k: (await kindsGET().json()) as Kinds, picks: (await picksGET().json()) as Picks, fit, counts };
+  return { champs, k: (await feed(kindsGET)) as Kinds, picks: (await feed(picksGET)) as Picks, fit, counts };
 }
 
 async function play(d: Data) {

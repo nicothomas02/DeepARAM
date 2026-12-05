@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildOrder, championPage, scoreRows } from "@/lib/champion-page";
+import { buildOrder, championPage, RECOMMENDED_MIN_PICK, scoreRows } from "@/lib/champion-page";
 import { champList } from "@/lib/champions";
 import { itemSituation, itemTier } from "@/lib/items";
 import { championAugmentStages } from "@/lib/estimates";
@@ -110,7 +110,9 @@ describe("DeepScore ranking of build lists", () => {
     expect(must).toContain(3430);
     expect(path).toEqual(expect.arrayContaining(must));
     expect(new Set(path).size).toBe(path.length);
-    expect(p.cardStart?.items).toEqual(expect.arrayContaining([1018]));
+    // The start builds into the card: Cloak of Agility, or since the boots veto (2026-12-04: the simulator has Mercury's,
+    // Steelcaps, Swiftness and Ionian behind his Berserker's) Long Sword + Berserker's Greaves.
+    expect(p.cardStart?.items.some((i) => [1018, 3006].includes(i % 10000))).toBe(true);
   });
 
   it("matches tear cores to six-item builds by the form players end with (Ryze: Archangel's Staff = Seraph's Embrace)", () => {
@@ -280,4 +282,54 @@ describe("boot starts (Nico 2026-11-24: allow boots as starting items)", () => {
     expect(tip("Ahri")).toBe(false);
     expect(championPage("Lulu")!.typeShare.ad).toBeGreaterThan(0.03);
   }, 120000);
+});
+
+// Card slot swaps (Nico 2026-12-04): a later option takes a 5th/6th card slot only where real data and the simulator
+// agree (data/card-slot-swaps.json). Irelia's Ravenous Hydra (+4 pts over Wit's End, +15-27% damage in the simulator).
+describe("card slot swaps", () => {
+  it("puts Ravenous Hydra on Irelia's card in place of Wit's End", async () => {
+    // the listed swap itself (card-slot-swaps.json: Irelia 3091 -> 3074), independent of the daily data
+    const { slotSwaps } = await import("@/lib/champion-page");
+    const row = (i: number) => ({ items: [i], winRate: 0.5, pickRate: 0.1, lift: 0 });
+    expect(slotSwaps([row(3091), row(3053)], [row(3074)], 39).map((r) => r.items[0])).toEqual([3074, 3053]);
+    // on the live card: Wit's End never stays a pick while Ravenous Hydra is one of the card's options (the 12-04
+    // stats update moved Irelia's card to a Jak'Sho core whose options no longer list Ravenous Hydra)
+    const c = championPage("Irelia")!.core[0] as { full?: { items: number[] }[]; later?: { items: number[] }[] };
+    const full = c.full?.map((r) => r.items[0] % 10000) ?? [];
+    const options = [...(c.later ?? []), ...(c.full ?? [])].map((r) => r.items[0] % 10000);
+    if (options.includes(3074)) expect(full).not.toContain(3091);
+  });
+  it("leaves a card alone without a listed swap and never doubles an item", async () => {
+    const { slotSwaps } = await import("@/lib/champion-page");
+    const row = (i: number) => ({ items: [i], winRate: 0.5, pickRate: 0.1, lift: 0 });
+    expect(slotSwaps([row(3078), row(3091)], [row(3074)], 0)).toEqual([row(3078), row(3091)]);
+    const irelia = 39;
+    const out = slotSwaps([row(3091), row(3074)], [row(3074)], irelia).map((r) => r.items[0]);
+    expect(out).toEqual([3091, 3074]);
+  });
+});
+
+describe("recommended card path (Nico 2026-12-04: popular but not good gives way, e.g. Collector to Yun Tal)", () => {
+  it("leads with the best DeepScore core and keeps the usual path as Most popular", () => {
+    const p = championPage("Jinx")!;
+    const rec = p.recommended!;
+    expect(rec, "Jinx has a recommended path").toBeTruthy();
+    expect(rec.core.items.map((i) => i % 10000)).toContain(3032); // Yun Tal Wildarrows
+    expect((rec.core.deepScore ?? 0)).toBeGreaterThanOrEqual(p.core[0].deepScore ?? 0);
+  });
+  it("Most popular shows the core as players build it; Recommended the balanced one the apps use, or a better core", () => {
+    // Xayah (2026-12-04): players build The Collector, the card slot swaps put Yun Tal in its place (PR 1054)
+    const p = championPage("Xayah")!;
+    expect(p.popular?.items.map((i) => i % 10000)).toContain(6676); // The Collector
+    const rec = p.recommended!.core.items.map((i) => i % 10000);
+    expect(rec).not.toContain(6676);
+    expect(rec).toContain(3032); // Yun Tal Wildarrows
+    expect(p.recommended!.core.deepScore ?? 0).toBeGreaterThanOrEqual(p.popular?.deepScore ?? 0);
+  });
+  it("fills its later slots only with items at least 2% of players build (Nico: Mercurial Scimitar is situational)", () => {
+    for (const a of ["Jinx", "Caitlyn", "Ahri", "Tristana"]) {
+      const rec = championPage(a)?.recommended;
+      for (const r of rec?.core.full ?? []) expect(r.pickRate, `${a} ${r.items[0]}`).toBeGreaterThanOrEqual(RECOMMENDED_MIN_PICK);
+    }
+  });
 });

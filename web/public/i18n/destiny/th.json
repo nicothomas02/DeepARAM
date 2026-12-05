@@ -51,5 +51,15 @@
  "The second-best item to make the Weapon for this champion.": "ไอเทมที่ดีอันดับสองที่จะทำเป็น Weapon สำหรับแชมเปี้ยนนี้",
  "Each champion's best item to make its Weapon of Destiny, from real games with the augment: among the items it often makes its Weapon, the one that wins most above its usual.": "ไอเทมที่ดีที่สุดของแต่ละแชมเปี้ยนสำหรับ Weapon of Destiny จากเกมจริงที่มีออคเมนต์นี้: ในบรรดาไอเทมที่มักทำเป็น Weapon ชิ้นที่ชนะเหนือปกติมากที่สุด",
  "Simulated pick": "ตัวเลือกจากการจำลอง",
- "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "ประมาณการ: ไอเทมที่ค่าสถานะ Weapon of Destiny ช่วยบทบาทของแชมเปี้ยนนี้มากที่สุดในเครื่องจำลอง (ดาเมจ การฮีลและโล่ หรือดาเมจที่รับไว้) จากไอเทมที่แชมเปี้ยนนี้สร้าง ให้คะแนนเฉพาะค่าสถานะ Destiny ไม่ใช่ตัวไอเทม"
+ "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "ประมาณการ: ไอเทมที่ค่าสถานะ Weapon of Destiny ช่วยบทบาทของแชมเปี้ยนนี้มากที่สุดในเครื่องจำลอง (ดาเมจ การฮีลและโล่ หรือดาเมจที่รับไว้) จากไอเทมที่แชมเปี้ยนนี้สร้าง ให้คะแนนเฉพาะค่าสถานะ Destiny ไม่ใช่ตัวไอเทม",
+ "Vs enemy team": "เทียบทีมศัตรู",
+ "high armor": "เกราะสูง",
+ "high magic resist": "ต้านเวทสูง",
+ "high Health": "พลังชีวิตสูง",
+ "low armor": "เกราะต่ำ",
+ "low magic resist": "ต้านเวทต่ำ",
+ "mostly physical damage": "ดาเมจกายภาพเป็นหลัก",
+ "mostly magic damage": "ดาเมจเวทเป็นหลัก",
+ "anti-heal": "ลดการฮีล",
+ "estimated": "ประมาณการ"
 }
