@@ -78,7 +78,7 @@ pub struct State {
     /// The last HUD check's answer (hud.rs): a pick is marked from the HUD only when two checks in a row agree.
     hud_seen: Option<(usize, i64)>,
     /// The last augment tooltip read (tooltip.rs) and the scoreboard cell under the pointer, so each is logged once.
-    tip_seen: Option<(crate::tooltip::Tip, Option<(u8, u8, u8)>)>,
+    tip_seen: Option<crate::tooltip::Read>,
     /// Owner recording of the Tab scoreboard's augment cells: when the last was saved (app clock) and how many.
     tab_saved: (f64, u32),
     names: Option<Vec<(i64, String)>>,
@@ -237,7 +237,7 @@ fn record_anvil(
 
 /// An augment tooltip read, for the owner's offers log: game seconds, the augment, its running totals and, when the
 /// pointer was on a Tab scoreboard cell, which one ([side 0 left / 1 right, row, slot]; labels that cell's icon).
-fn record_tip(app: &AppHandle, gt: u64, tip: &crate::tooltip::Tip, cell: Option<(u8, u8, u8)>) {
+fn record_tip(app: &AppHandle, gt: u64, tip: &crate::tooltip::Tip, cell: Option<crate::tooltip::Cell>) {
     let Ok(base) = app.path().app_data_dir() else { return };
     if !crate::owner_dir(&base) {
         return;
@@ -784,7 +784,7 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
 }
 
 /// The augment tooltip on screen, if any, and the Tab scoreboard cell under the pointer.
-fn read_tip(app: &AppHandle) -> Option<(crate::tooltip::Tip, Option<(u8, u8, u8)>)> {
+fn read_tip(app: &AppHandle) -> Option<crate::tooltip::Read> {
     let lines = augscan::read_tooltip()?;
     let (gx, gy, gw, gh) = augscan::game_window()?;
     let tip = crate::tooltip::parse(&lines, &names(app)?, gh)?;

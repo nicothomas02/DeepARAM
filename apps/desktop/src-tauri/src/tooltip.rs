@@ -9,6 +9,12 @@
 
 use crate::augscan::{best_name, norm, Line};
 
+/// A Tab scoreboard cell: side (0 left, 1 right), row 0-4, slot 0-5.
+pub type Cell = (u8, u8, u8);
+
+/// A tooltip read and the scoreboard cell under the pointer, if any.
+pub type Read = (Tip, Option<Cell>);
+
 /// What one tooltip showed.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Tip {
@@ -19,6 +25,7 @@ pub struct Tip {
 
 /// (left, top, width, height) in window pixels of where a tooltip can be: most of the window but the minimap corner
 /// and the top bar.
+#[cfg_attr(not(windows), allow(dead_code))]
 pub fn area(gw: i32, gh: i32) -> (i32, i32, i32, i32) {
     (gw * 5 / 100, gh * 25 / 100, gw * 90 / 100, gh * 68 / 100)
 }
@@ -67,7 +74,7 @@ pub fn parse(lines: &[Line], names: &[(i64, String)], gh: i32) -> Option<Tip> {
 /// The Tab scoreboard cell at a window point, as (side 0 left / 1 right, row 0-4, slot 0-5: top line then bottom),
 /// measured at 1920x1200 (cells 30 px, rows 83.1 apart, the second line 36 below) and scaled by height about the
 /// centre.
-pub fn tab_cell(gw: i32, gh: i32, x: i32, y: i32) -> Option<(u8, u8, u8)> {
+pub fn tab_cell(gw: i32, gh: i32, x: i32, y: i32) -> Option<Cell> {
     const SIDES: [f64; 2] = [211.0, 1612.0];
     let s = f64::from(gh) / 1200.0;
     let (x, y) = ((f64::from(x) - f64::from(gw) / 2.0) / s + 960.0, f64::from(y) / s);
