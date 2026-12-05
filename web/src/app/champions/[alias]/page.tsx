@@ -33,6 +33,7 @@ import { rareSpellWhy } from "@/lib/rare-spells";
 import { buildLabel } from "@/lib/build-labels";
 import {
   buildOrder,
+  buildTabStyles,
   championPage,
   scoreRows,
   MIN_PAIR_PICK,
@@ -1077,17 +1078,17 @@ export default async function ChampionPage({
             // Without a separate Recommended tab, the first style (highest DeepScore) is the recommended one and the most
             // played style is Most popular, so the tabs never lean on a "Less played" tag (Nico 2026-12-05: "When
             // recommended build is less played it doesn't say recommended. Maybe get rid of less played tag").
-            const mostPlayed = p.builds.reduce((m, b, i) => (!b.niche && b.share > p.builds[m].share ? i : m), 0);
-            const tabLabel = (b: (typeof p.builds)[number], i: number) =>
-              rec ? (i === 0 ? "Most popular" : buildLabel(b.style, b.niche)) : i === 0 ? "Recommended" : i === mostPlayed ? "Most popular" : buildLabel(b.style, b.niche);
-            const styleTabs = p.builds.map((b, i) => ({
-              key: i === 0 && rec ? "popular" : b.style,
-              label: tabLabel(b, i),
-              style: i === 0 && rec ? p.popularStyle : b.style,
-              named: i === 0 || (!rec && i === mostPlayed),
+            const { order, mostPlayed, shown } = buildTabStyles(p);
+            const tabLabel = (b: (typeof p.builds)[number], i: number, k: number) =>
+              rec ? (k === 0 ? "Most popular" : buildLabel(shown[i]!, b.niche)) : k === 0 ? "Recommended" : i === mostPlayed ? "Most popular" : buildLabel(shown[i]!, b.niche);
+            const styleTabs = order.map((i, k) => ({ b: p.builds[i], i, k })).map(({ b, i, k }) => ({
+              key: k === 0 && rec ? "popular" : b.style,
+              label: tabLabel(b, i, k),
+              style: shown[i],
+              named: k === 0 || (!rec && i === mostPlayed),
               // No "Less played" or "Few games" tags on the tabs (Nico 2026-12-05): each tab shows its share of games.
               share:
-                i === 0 && rec
+                k === 0 && rec
                   ? `DeepScore ${popularOf(b.core).deepScore ?? b.deepScore}`
                   : b.niche
                     ? `${pct(b.share)} of games · DeepScore ${b.deepScore} · estimated`
@@ -1097,7 +1098,7 @@ export default async function ChampionPage({
                 styleAugs(b.augments),
                 b.skills[0] ?? bestSkill,
                 <>
-                  {buildPlan(i === 0 ? popularOf(b.core) : b.core, b.situational, b.rush, b.augmentSwaps, i)}
+                  {buildPlan(k === 0 ? popularOf(b.core) : b.core, b.situational, b.rush, b.augmentSwaps, i)}
                   {b.archmage && archmageTile(b.archmage)}
                 </>,
                 true,
