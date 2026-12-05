@@ -259,8 +259,11 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => /** @type {Record<string, string>} */ ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   /** @param {string} alias */
   const icon = (alias) => `<img src="${SITE}/icons/champions/${encodeURIComponent(alias)}.webp" alt="">`;
+  // The game's own spelling for the champions whose id isn't their name (web/src/data/champion-names.json): the
+  // screen said "Belveth" and "Monkey King" (fresh-eyes pass 2026-12-05, Aurora's champion select).
+  const NAMES = { Belveth: "Bel'Veth", Chogath: "Cho'Gath", DrMundo: "Dr. Mundo", FiddleSticks: "Fiddlesticks", KSante: "K'Sante", Kaisa: "Kai'Sa", Khazix: "Kha'Zix", KogMaw: "Kog'Maw", Leblanc: "LeBlanc", MonkeyKing: "Wukong", Nunu: "Nunu & Willump", RekSai: "Rek'Sai", Renata: "Renata Glasc", Velkoz: "Vel'Koz" };
   /** @param {string} alias */
-  const label = (alias) => alias.replace(/([a-z])([A-Z])/g, "$1 $2");
+  const label = (alias) => (alias && /** @type {Record<string, string>} */ (NAMES)[alias]) ?? alias.replace(/([a-z])([A-Z])/g, "$1 $2");
   // Each champion's colour [hue, saturation %], worked out ahead of time from the site's splash tiles with the site's
   // own method (SplashAccent dominantHue): the site's images can't be read from this page. The header glows in it,
   // as on the site's champion page, instead of showing the splash (Nico 2026-11-24).
