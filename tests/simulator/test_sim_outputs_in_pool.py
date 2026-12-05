@@ -31,8 +31,6 @@ OUTPUTS = [
     "simulator/viewer/replay-data/common-builds.json",
         "tests/simulator/build_verdicts.json",
 ]
-# Locked verdict cases waiting on Nico's OK to re-pin without the out-of-pool augment (snapshot rule).
-PENDING_REPIN = {"Sett:tank-vs-lethality best:tickle_monster"}
 
 
 def champ(s):
@@ -45,8 +43,6 @@ def champ(s):
 
 def pairs(node, who=None, path=()):
     if isinstance(node, dict):
-        if "id" in node and isinstance(node.get("id"), str) and node["id"] in PENDING_REPIN:
-            return
         for f in ("champion", "champ", "alias"):
             if f in node and champ(node[f]):
                 who = champ(node[f])
