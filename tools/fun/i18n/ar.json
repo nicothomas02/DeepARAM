@@ -662,5 +662,6 @@
  "Earthwake makes every hop leave a trail that blows up for physical damage that scales with bonus Attack Damage, once a second per enemy, which is exactly her hop speed. Glass Cannon, Giant Slayer and Hand of Baron make every explosion bigger.": "صحوة الأرض تجعل كل قفزة تترك أثرًا ينفجر بضرر مادي يزداد مع ضرر الهجوم الإضافي، مرة كل ثانية لكل عدو، وهذا بالضبط معدل قفزها. مدفع من زجاج وقاتل العمالقة ويد البارون تجعل كل انفجار أكبر.",
  "The trail is physical and scales with bonus AD, so she buys six swords. Serylda's Grudge cuts their armor by a third, then the Lethality on Youmuu's Ghostblade, Umbral Glaive and Axiom Arc wipes out the rest.": "الأثر مادي ويزداد مع ضرر الهجوم الإضافي، لذلك تشتري ستة سيوف. ضغينة سيريلدا تخفض درع أعدائهم بالثلث، ثم الفتك من نصل يومو الشبحي وسيف الظل والقوس المبدئي يمسح الباقي.",
  "Reduce max Health by 30%. Deal extra damage as true damage.": "يقلل أقصى صحة بنسبة 30%. يُحوَّل الضرر الإضافي إلى ضرر حقيقي.",
- "Become tiny, gain 20% Movement Speed, and deal between 10% and 30% bonus damage to champions based on how much larger they are than you.": "تصبح صغيرًا جدًا، وتكتسب 20% سرعة حركة، وتوجّه ما بين 10% و30% ضررًا إضافيًا للأبطال بحسب مدى كبرهم مقارنة بك."
+ "Become tiny, gain 20% Movement Speed, and deal between 10% and 30% bonus damage to champions based on how much larger they are than you.": "تصبح صغيرًا جدًا، وتكتسب 20% سرعة حركة، وتوجّه ما بين 10% و30% ضررًا إضافيًا للأبطال بحسب مدى كبرهم مقارنة بك.",
+ "Tap a slot to empty it": "انقر على خانة لإفراغها"
 }

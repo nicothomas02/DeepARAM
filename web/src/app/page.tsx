@@ -12,7 +12,7 @@ import type { PatchSchedule } from "@/lib/patch-schedule";
 import PatchCountdown from "@/components/PatchCountdown";
 import { championSplashLite, championTile } from "@/lib/champions";
 import EstMark from "@/components/EstMark";
-import { FunLists, KitchenPick, TierSnapshot } from "@/components/HomeWidgets";
+import { FunLists, HomePillars, KitchenPick, TierSnapshot } from "@/components/HomeWidgets";
 import { funLists, profileValue } from "@/lib/estimates";
 import { liveWithChange } from "@/lib/champions";
 import championIds from "@/data/champion-ids.json";
@@ -57,21 +57,6 @@ function funValues(): Record<string, (id: number, alias: string) => string | nul
     dead: (_, a) => fmt(live.get(a)?.dead, (v) => `${Math.floor(v / 60)}m ${String(Math.round(v % 60)).padStart(2, "0")}s`),
   };
 }
-
-const PILLARS: [string, string][] = [
-  [
-    "Every augment, ranked for you",
-    "All the augments, quests and Mayhem-only items, scored for each champion. Mark what you took and the rest re-rank around it.",
-  ],
-  [
-    "Data science, not raw counts",
-    "DeepScore weighs sample size, shows how sure it is, and estimates what each augment adds to your champion. It even forecasts patches before they land.",
-  ],
-  [
-    "A fight simulator to play with",
-    "Pit any build against real kits in a 3D replay. Rankings come from real games; the simulator only helps order a few build steps.",
-  ],
-];
 
 export default function Home() {
   const tiers = liveTiers();
@@ -165,19 +150,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* What sets the site apart (Nico, 2026-11-20). */}
-      <section className="home-pillars" aria-label="Why DeepARAM">
-        {PILLARS.map(([title, body]) => (
-          <div key={title} className="home-pillar">
-            <h2>
-              <T>{title}</T>
-            </h2>
-            <p>
-              <T>{body}</T>
-            </p>
-          </div>
-        ))}
-      </section>
+      {/* What sets the site apart: three icon links, their text on hover or tap (HomeWidgets.tsx). */}
+      <HomePillars />
 
       <div className="bento">
         {schedule && (

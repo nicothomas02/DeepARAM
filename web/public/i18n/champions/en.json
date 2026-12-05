@@ -393,5 +393,8 @@
  "Over 100% crit": "Over 100% crit",
  "Sell in this order, left first, for a non-crit item": "Sell in this order, left first, for a non-crit item",
  "estimated": "estimated",
- "estimated, few games": "estimated, few games"
+ "estimated, few games": "estimated, few games",
+ "Search champions": "Search champions",
+ "Class": "Class",
+ "No champion matches.": "No champion matches."
 }

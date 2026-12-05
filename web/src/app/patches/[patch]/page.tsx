@@ -285,9 +285,12 @@ export default async function PatchPage({ params }: { params: Promise<{ patch: s
               <h2>
                 <T ns="patches">Augments added</T>
               </h2>
-              <span className="card-note">
-                <T ns="patches">win rate so far</T>
-              </span>
+              {/* Public viewers get no augment win rates, so no header for them (2026-12-05 site sweep). */}
+              {SHOW_AUGMENT_WIN_RATES && (
+                <span className="card-note">
+                  <T ns="patches">win rate so far</T>
+                </span>
+              )}
             </div>
             <div className="rank plain recap-list recap-added">
               {r.added.map((a) => (

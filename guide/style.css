@@ -94,7 +94,10 @@ main { padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap:
 .hero { width: 100%; border-radius: var(--r); display: block; aspect-ratio: 900 / 323; object-fit: cover; background: #1b1630; }
 .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
 .grid.tight { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
-.facts { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+/* Two or three tiles a row even on a folded phone (2026-12-05: at 150px they stacked into one 650px column). */
+.facts { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+/* Timeline dates stay on one line ("2025-10", not "2025-|10"). */
+#story .chip { white-space: nowrap; flex: none; }
 .fact .value { font: 600 1.6rem/1.1 var(--display); letter-spacing: -0.02em; display: block; margin-top: 0.25rem; }
 .row { display: flex; gap: 0.8rem; align-items: center; }
 .icon { width: 44px; height: 44px; border-radius: 10px; background: #14161c; flex: none; object-fit: cover; }

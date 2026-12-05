@@ -393,5 +393,8 @@
  "Over 100% crit": "คริเกิน 100%",
  "Sell in this order, left first, for a non-crit item": "ขายตามลำดับนี้ เริ่มจากซ้าย แล้วซื้อไอเทมที่ไม่มีคริแทน",
  "estimated": "ประมาณการ",
- "estimated, few games": "ประมาณการ, เกมน้อย"
+ "estimated, few games": "ประมาณการ, เกมน้อย",
+ "Search champions": "ค้นหาแชมเปี้ยน",
+ "Class": "คลาส",
+ "No champion matches.": "ไม่มีแชมเปี้ยนที่ตรงกัน"
 }

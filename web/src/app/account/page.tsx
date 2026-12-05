@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import AccountPanel, { SignedInOnly } from "@/components/AccountPanel";
+import AccountPanel, { AccountTitle, SignedInOnly } from "@/components/AccountPanel";
 import KitchenSubmissions from "@/components/KitchenSubmissions";
 import { T } from "@/components/I18n";
 import Intro from "@/components/Intro";
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function AccountPage() {
   return (
     <>
-      <Intro eyebrow={<T ns="account">Account</T>} title={<T ns="account">My Stats</T>}>
+      <Intro eyebrow={<T ns="account">Account</T>} title={<AccountTitle />}>
         <T ns="account">Sign in to keep your settings on every device, and connect the Riot account you play on.</T>
       </Intro>
       {/* One page for your stats (Nico 2026-12-04): My Stats leads, right under the welcome line; the Kitchen builds you

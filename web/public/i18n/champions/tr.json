@@ -393,5 +393,8 @@
  "Over 100% crit": "%100 kritik üstü",
  "Sell in this order, left first, for a non-crit item": "Bu sırayla sat, önce soldaki, kritik olmayan bir eşya için",
  "estimated": "tahmini",
- "estimated, few games": "tahmini, az oyun"
+ "estimated, few games": "tahmini, az oyun",
+ "Search champions": "Şampiyon ara",
+ "Class": "Sınıf",
+ "No champion matches.": "Eşleşen şampiyon yok."
 }

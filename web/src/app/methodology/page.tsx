@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ProseFold from "@/components/ProseFold";
 import Intro from "@/components/Intro";
 import { T } from "@/components/I18n";
 import ResearchStudies from "@/components/ResearchStudies";
@@ -65,6 +66,7 @@ function HowItWorks() {
     x === null || x === undefined ? "" : Math.round(100 * x);
   return (
     <article className="card prose">
+      <ProseFold />
       <h2>
         <T ns={NS}>Win rate and sample size</T>
       </h2>

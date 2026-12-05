@@ -1533,6 +1533,11 @@ html[data-device="mobile"] {
 html[data-device="mobile"] body {
   padding-bottom: calc(var(--tabbar-h) + var(--tabbar-gap) + 12px);
 }
+/* Whatever the browser scrolls to (a focused link, a #section, find-in-page) stops clear of the floating tab bar
+   instead of under it (2026-12-05: a Home link scrolled into view sat under the bar). */
+html[data-device="mobile"] {
+  scroll-padding-bottom: calc(var(--tabbar-h) + var(--tabbar-gap) + 12px);
+}
 
 html[data-device="mobile"] main,
 html[data-device="mobile"] .site-footer,
@@ -5264,6 +5269,8 @@ th > button[data-tip] {
 .item-sim { margin-top: 1.5rem; }
 .item-sim .stat-row { margin-top: 0.25rem; margin-bottom: 0.75rem; }
 .item-sim .rank-v { white-space: nowrap; }
+/* The two numbers size to their text, so "+13.8% damage" never runs into "1,024 DPS" at 373px (2026-12-05). */
+.item-sim .rank.builders a { grid-template-columns: 24px minmax(0, 1fr) auto auto; column-gap: 0.75rem; }
 
 @media (max-width: 600px) {
   .showcase { height: 190px; }
@@ -5301,10 +5308,27 @@ th > button[data-tip] {
 /* Hero: what the site is, two ways in, and the tour offer for first-time visitors. Not .lede/.eyebrow, so
    Simple view keeps it. */
 /* Home: three cards on what sets the site apart, under the hero. */
-.home-pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.75rem; margin: 0 0 1rem; }
-.home-pillar { padding: 1rem 1.15rem; border-radius: var(--r); background: var(--card, var(--surface)); box-shadow: var(--depth, none); }
-.home-pillar h2 { margin: 0 0 0.35rem; font-size: 1.1rem; }
-.home-pillar p { margin: 0; color: var(--muted); }
+/* Home: what sets the site apart, as small icon links (HomeWidgets.tsx HomePillars); the text shows below the row on
+   hover, focus or the first tap. Phones show the icons alone. */
+.home-pillars { position: relative; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+.home-pillar { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 40px; padding: 0 0.85rem 0 0.7rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card, var(--surface)); color: var(--muted); font-size: 0.875rem; text-decoration: none; }
+.home-pillar svg { flex: none; color: var(--accent); }
+.home-pillar:hover, .home-pillar[aria-current="true"] { border-color: var(--accent); color: var(--fg); }
+.home-pillar-tip { position: absolute; top: calc(100% + 6px); left: 0; z-index: 6; width: min(34rem, 100%); margin: 0; padding: 0.6rem 0.75rem; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6); color: var(--muted); font-size: 0.875rem; line-height: 1.45; }
+.home-pillar-tip b { color: var(--fg); }
+@media (max-width: 700px) {
+  .home-pillar { justify-content: center; width: 44px; height: 44px; padding: 0; }
+  .home-pillar-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* "Get the app": the header button shows it on wide screens, so Home's hero repeats it only where the header can't
+   (701 to 1100px); the app is Windows-only, so phones and touch screens show neither (2026-12-05 sweep; the footer
+   keeps its link). */
+@media (min-width: 1101px), (max-width: 700px), (pointer: coarse) {
+  .hero-actions .btn.hero-app { display: none; }
+}
+@media (max-width: 700px), (pointer: coarse) {
+  p.get-app { display: none; }
+}
 .footer-pitch { color: var(--fg); font-weight: 500; }
 .hero-tagline { max-width: 60ch; margin-top: 0.5rem; color: var(--muted); }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.6rem; margin-top: 0.9rem; }
@@ -6206,7 +6230,8 @@ html[data-view="simple"] [data-detailed] {
   padding: 0.5rem;
   margin-inline: -0.5rem;
 }
-.rank.aug-stages > div { grid-template-columns: minmax(0, 1fr) 3.5rem auto; }
+/* "Augment 1" keeps its width and the rarity line wraps instead (2026-12-05: on phones the long line squeezed the label away). */
+.rank.aug-stages > div { grid-template-columns: max-content 3.5rem minmax(0, 1fr); }
 .rank.aug-stages > .is-top .rank-name { font-weight: 600; color: var(--fg); }
 .fun-kinds { flex-wrap: wrap; margin-bottom: 0.75rem; }
 .fun-kinds button { flex: 1 0 auto; }
@@ -6519,9 +6544,23 @@ html[data-view="simple"] [data-detailed] {
   .pbe-forecast .rank.plain.recap-movers a {
     grid-template-columns: 24px minmax(0, 1fr) 4rem 5.5rem;
   }
+  .pbe-forecast .rank-v {
+    white-space: nowrap;
+  }
   .pbe-scorecard .rank.plain.recap-movers a,
   .pbe-scorecard .rank-head {
     grid-template-columns: 24px minmax(0, 1fr) 3.5rem 3.5rem 4.5rem;
+  }
+}
+
+/* Narrow phones (373px, 2026-12-05): the range gives its room to the name, which no longer breaks mid-word; it stays
+   on the row's hover. */
+@media (max-width: 420px) {
+  .pbe-forecast .rank.plain.recap-movers a {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+  }
+  .pbe-forecast .pbe-range {
+    display: none;
   }
 }
 
@@ -7231,7 +7270,15 @@ html[data-view="detailed"] .wr-ci {
   color: var(--muted);
   font-size: 0.85rem;
 }
-.ds-legend a { color: var(--fg); text-decoration: none; }
+.ds-legend a { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--fg); text-decoration: none; }
+.ds-legend-i { color: var(--muted); }
+.ds-legend a:hover .ds-legend-i { color: var(--accent); }
+/* Phones (2026-12-05 sweep: the Tier List header took about 380px before the tabs): "How rankings work" has no row of
+   its own until it is opened from the legend's DeepScore link, and the legend's middle line goes (the panel says it). */
+@media (max-width: 700px) {
+  .how-rankings:not([open]) { display: none; }
+  .ds-legend > span:not(.ds-legend-tier) { display: none; }
+}
 .ds-legend-tier { display: inline-flex; align-items: center; gap: 0.25rem; font-variant-numeric: tabular-nums; }
 .ds-legend .chip { min-width: 1.5rem; padding: 0.05rem 0.35rem; font-size: 0.75rem; }
 
@@ -7378,6 +7425,7 @@ html[data-view="detailed"] .wr-ci {
   display: inline-flex;
   margin-bottom: 0.75rem;
 }
+
 /* "Estimated" as an icon (components/EstMark.tsx): the reason on hover, focus or tap. */
 .est-mark {
   position: relative;
@@ -7416,4 +7464,63 @@ html[data-view="detailed"] .wr-ci {
   font: 400 0.8125rem/1.45 var(--font-sans), system-ui, sans-serif;
   text-align: left;
   white-space: normal;
+}
+
+/* Tap-to-open headings on long reading pages (components/ProseFold.tsx, phones only). */
+.fold-h {
+  cursor: pointer;
+}
+.fold-h::before {
+  content: "▸ ";
+  color: var(--muted);
+}
+.fold-h[aria-expanded="true"]::before {
+  content: "▾ ";
+}
+
+/* Tab rows cut off on phones ("The Kitcher", "Augment s") fade at the edge that has more tabs, so it reads as
+   "scroll for more" (2026-12-05 site sweep). Scroll-driven: no fade when the row fits or the browser can't. */
+@property --fade-l {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes tab-row-fade {
+  from {
+    --fade-l: 0px;
+    --fade-r: 28px;
+  }
+  8% {
+    --fade-l: 28px;
+  }
+  92% {
+    --fade-r: 28px;
+  }
+  to {
+    --fade-l: 28px;
+    --fade-r: 0px;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  @media (max-width: 700px) {
+    .nav,
+    .subtab-list {
+      mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
+      animation: tab-row-fade linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+}
+/* Augment art draws its glyph inside a wide grey swirl, so at the items' 24px the glyph read as about 14px (2026-12-05
+   sweep). In lists the icon keeps its 24px box but shows the art's middle: scaled up, cut to a circle of the same
+   24px. */
+.rank > :is(a, div) > img.icon[src*="/icons/augments/"],
+.data-table td.aug-col .champ > img {
+  transform: scale(1.35);
+  clip-path: circle(37%);
 }

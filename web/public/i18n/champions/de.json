@@ -422,5 +422,8 @@
  "Over 100% crit": "Über 100 % Krit",
  "Sell in this order, left first, for a non-crit item": "In dieser Reihenfolge verkaufen, links zuerst, für ein Item ohne Krit",
  "estimated": "geschätzt",
- "estimated, few games": "geschätzt, wenige Spiele"
+ "estimated, few games": "geschätzt, wenige Spiele",
+ "Search champions": "Champions durchsuchen",
+ "Class": "Klasse",
+ "No champion matches.": "Kein Champion passt."
 }
