@@ -292,13 +292,12 @@ test("augment and item pages show the official description under the name, the l
   await expect(page.locator("#synergies")).not.toContainText("pts");
 });
 
-test("champion pages list Synergies, and build lists show real win rates with no Adjusted / Raw switch", async ({ page }) => {
-  // What fits this champion sits in a fold at the end of Items; its #synergies link opens it.
-  await page.goto("/champions/Jinx#synergies");
-  const syn = page.locator(".cp-panel .syn");
-  await expect(syn.locator(".syn-row").first()).toContainText("pts");
-  await syn.getByRole("button", { name: /Items/ }).click();
-  await expect(syn.locator(".syn-row").first()).toBeVisible();
+test("champion pages drop What fits this champion, and build lists show real win rates with no Adjusted / Raw switch", async ({ page }) => {
+  // 2026-12-05 (Nico: compact the champion page): What fits this champion repeated the Starter items, Boots and Full
+  // builds lists as points over the usual pick, so it left; augment pages keep their Synergies box.
+  await page.goto("/champions/Jinx");
+  await expect(page.locator("#build")).toBeVisible();
+  await expect(page.locator("#synergies")).toHaveCount(0);
   // The switch left 2026-11-24: no list held an augment-only item, so it only nudged win rates.
   await expect(page.getByRole("button", { name: "Adjusted", exact: true })).toHaveCount(0);
 });
@@ -390,19 +389,20 @@ test("champion header timeframe: live patch by default, then patches, sets or al
   await expect(page.locator(".cp-strip").first()).toContainText("Win rate");
 });
 
-test("each Synergies list opens on its best score, and no Simulator-made panel shows on champion pages", async ({ page }) => {
-  // "What fits this champion" has no rail link since Win rate boosts left the page (2026-11-24); its #anchor opens the fold.
-  await page.goto("/champions/Braum#synergies");
+test("each Synergies list opens on its own default sort, and no Simulator-made panel shows on champion pages", async ({ page }) => {
+  await page.goto("/champions/Braum");
   // The Simulator is a fun tool only for now (lib/sim-policy.ts): no build picker, Best upgrades or "Changes your build" tag.
   await expect(page.locator("#augment-builds, #upgrades, .cp-changes")).toHaveCount(0);
-  const syn = page.locator(".cp-panel .syn");
-  await syn.locator(".syn-sort").filter({ hasText: "Pick rate" }).click();
-  await expect(syn.locator(".syn-sort[aria-pressed=true]")).toContainText("Pick rate");
-  await syn.getByRole("button", { name: /Full builds/ }).click();
-  await expect(syn.locator(".syn-sort[aria-pressed=true]")).toContainText("Score");
   // Sums of two augments' own scores are gone (Nico, 2026-11-20); Augment synergies holds pairs that feed each other.
-  await expect(syn.getByRole("button", { name: /Augment combos/ })).toHaveCount(0);
   await expect(page.locator("#combos")).toContainText("Augment synergies");
+  // Synergies live on augment pages now: a list sorted another way opens the next list on its default again.
+  await page.goto("/augments/adapt");
+  const syn = page.locator(".syn").first();
+  await syn.locator(".syn-sort").filter({ hasText: "Games" }).click();
+  await expect(syn.locator(".syn-sort[aria-pressed=true]")).toContainText("Games");
+  await syn.getByRole("button", { name: /Items/ }).click();
+  await syn.getByRole("button", { name: /Champions/ }).click();
+  await expect(syn.locator(".syn-sort[aria-pressed=true]")).toContainText("Pick rate");
 });
 
 test("the Simulator opens in 3D even with the old owner switch's saved 2D pick", async ({ page }) => {

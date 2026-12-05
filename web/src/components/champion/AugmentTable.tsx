@@ -3,7 +3,9 @@
 
 import RowLink from "@/components/RowLink";
 import { PICK_EVENT } from "@/components/champion/AugmentBuildPicker";
-import { useRef, useState, type DragEvent } from "react";
+import { useEffect, useRef, useState, type DragEvent, type ReactNode } from "react";
+import EstMark from "@/components/EstMark";
+import { BUILD_TAB_EVENT } from "@/components/champion/StyleTabs";
 import { KEPT, useKept } from "@/lib/kept";
 import PooledTag from "@/components/champion/PooledTag";
 import { breakable, Name, useDescription, useNames, useT } from "@/components/I18n";
@@ -33,6 +35,8 @@ const LABEL = {
   silver: "Silver",
 };
 const PAGE = 10;
+/** Rows a page in the card's compact box. */
+const COMPACT_PAGE = 6;
 // Augment picks: "any", or the 1st to 4th pick of the game. An augment counts for a pick when at least a fair share
 // (a quarter) of its picks, across all champions, happen there (estimated).
 const PICKS = ["any", 0, 1, 2, 3] as const;
@@ -54,7 +58,18 @@ export default function AugmentTable({
   synergy: publicSynergy = [],
   everywhere,
   patch,
+  compact = false,
+  fit,
+  kit,
 }: {
+  /** The champion card's augment box (Nico 2026-12-05): filters folded, each row's reason on one line, fewer rows a page. */
+  compact?: boolean;
+  /** Per build tab (StyleTabs key), the augments whose build tags fit its style (estimated); the list keeps to them
+   *  while that tab is open. A tab without an entry shows every augment. */
+  fit?: Record<string, number[]>;
+  /** The champion's kit interactions by augment (lib/kit-interactions.ts): the abilities involved and why, shown on the
+   *  augment's row (the Kit interactions panel folded in, 2026-12-05). */
+  kit?: Record<number, { keys: string[]; text: string; confirmed: boolean }[]>;
   /** Each augment's Tier List DeepScore across all champions, for its Champion fit: this champion's DeepScore minus
    *  that one, so an augment that works on this champion in particular stands out (Nico, 2026-11-24). */
   everywhere?: Record<number, number>;
@@ -80,6 +95,7 @@ export default function AugmentTable({
   })[];
 }) {
   const t = useT("champions");
+  const tk = useT("kit-interactions");
   const tt = useT("tables");
   const ts = useT("tier-list");
   const names = useNames();
@@ -119,6 +135,20 @@ export default function AugmentTable({
     "sort",
   );
   const [query, setQuery] = useState("");
+  // The open build tab (StyleTabs), for `fit`.
+  const [tab, setTab] = useState<string | null>(null);
+  useEffect(() => {
+    if (!fit) return;
+    setTab(document.querySelector(".cp-style-tabs")?.getAttribute("data-on") ?? null);
+    const on = (e: Event) => {
+      setTab((e as CustomEvent<string>).detail ?? null);
+      setPage(0);
+    };
+    window.addEventListener(BUILD_TAB_EVENT, on);
+    return () => window.removeEventListener(BUILD_TAB_EVENT, on);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- setPage is the kept setter
+  }, [fit]);
+  const fits = tab && fit?.[tab] ? new Set(fit[tab]) : null;
   // DeepScore pools earlier patches where nothing changed (Nico 2026-11-23: small samples). The "{patch} only" and
   // skill bracket re-ranks were removed (Nico 2026-11-28, research/options-audit): the live patch alone predicted the
   // rest of the patch worse, and the bracket blend gained +0.02 pts per offer.
@@ -132,7 +162,7 @@ export default function AugmentTable({
   // so Ethereal Weapon climbs before Mystic Punch is taken. A second sort; the default stays each augment's own power.
   const combos = comboPotential(synergy, taken, new Set(allRows.map((r) => r.id)), MAX_TAKEN);
   const rows = allRows
-    .filter((r) => !taken.includes(r.id))
+    .filter((r) => !taken.includes(r.id) && (!fits || fits.has(r.id)))
     .map((r) => ({
       ...r,
       fit: full && taken.length ? (r.lift ?? 0) + (syn.get(r.id)?.total ?? 0) : undefined,
@@ -212,7 +242,8 @@ export default function AugmentTable({
   // Estimated win rates, when there are any: an extra column with each augment's win rate boost below it.
   const est = rows.some((r) => r.winRate !== undefined || r.lift !== undefined) || (full && taken.length > 0);
   const cols = est ? 3 : 2;
-  const pages = Math.ceil(shown.length / PAGE);
+  const per = compact ? COMPACT_PAGE : PAGE;
+  const pages = Math.ceil(shown.length / per);
   const at = Math.min(page, Math.max(0, pages - 1));
   const hasPicks = rows.some((r) => r.stages);
   // Why an augment ranks where it does (visitor feedback 2026-11-06): what it does, then how much it moves this
@@ -226,7 +257,8 @@ export default function AugmentTable({
   // Taken augments that move nothing: no known pair with any augment left in the list.
   const lonely = taken.filter((id) => ![...syn.values()].some((v) => v.parts.some((p) => p.with === id)));
   const why = (a: (typeof rows)[number]) => {
-    const parts = [a.desc ? describe("augments", a.id, a.desc) : ""];
+    // What it does with this champion's own abilities first (the old Kit interactions panel), then what it does.
+    const parts = [...(kit?.[a.id] ?? []).map((k) => tk(k.text)), a.desc ? describe("augments", a.id, a.desc) : ""];
     // Synergy with the taken augments first: it's why the row moved.
     for (const p of syn.get(a.id)?.parts ?? []) {
       const n = Math.abs(p.points).toFixed(1);
@@ -251,7 +283,12 @@ export default function AugmentTable({
   };
   return (
     <>
-      <div className="cp-filters" ref={box} {...KEPT}>
+      <div className={compact ? "cp-filters cp-filters-compact" : "cp-filters"} ref={box} {...KEPT}>
+        {fits && (
+          <p className="cp-filter-note cp-fit-note">
+            <EstMark tip={t("Augments whose build tags fit this build: estimated.")} />
+          </p>
+        )}
         <input
           className="table-search"
           type="search"
@@ -263,6 +300,7 @@ export default function AugmentTable({
             setPage(0);
           }}
         />
+        <FoldIf on={compact} label={t("Filters")}>
         <div className="cp-took" role="group" aria-label={t("Your augments")}>
           <span>{t("Your augments")}</span>
           {Array.from({ length: MAX_TAKEN }, (_, i) => {
@@ -395,6 +433,7 @@ export default function AugmentTable({
             )}
           </p>
         )}
+        </FoldIf>
       </div>
       <div className="cp-th cp-aug" data-cols={cols} ref={top}>
         <span>{t("Rank")}</span>
@@ -411,8 +450,8 @@ export default function AugmentTable({
         {head("pickRate", "Pick rate")}
       </div>
       <div className="cp-rows">
-        {shown.slice(at * PAGE, (at + 1) * PAGE).map((a, j) => {
-          const i = rankOf.get(a.id) ?? at * PAGE + j;
+        {shown.slice(at * per, (at + 1) * per).map((a, j) => {
+          const i = rankOf.get(a.id) ?? at * per + j;
           const body = (
             <>
               {taken.length < MAX_TAKEN && (
@@ -461,6 +500,17 @@ export default function AugmentTable({
                 <span className={`cp-pill ${a.rarity}`}>
                   {t(LABEL[a.rarity])}
                 </span>
+                {/* Abilities it works with (kit interactions); the reason leads the row's line below. */}
+                {(kit?.[a.id] ?? []).map((k) => (
+                  <span key={k.keys.join("")} className="cp-pill cp-kit-keys" title={tk(k.text)}>
+                    {k.keys.map((key) => (
+                      <b key={key} className="cp-key" data-k={key === "P" ? undefined : key}>
+                        {key}
+                      </b>
+                    ))}
+                    {!k.confirmed && <small className="cp-stale-tag">{t("Unverified")}</small>}
+                  </span>
+                ))}
                 {/* The game's own build tags for the augment (lib/build-tags.ts). */}
                 {/* The augment picks (1st to 4th) where it usually shows up on this champion (estimated). */}
                 {(() => {
@@ -596,7 +646,11 @@ export default function AugmentTable({
                 <b>{(a.pickRate * 100).toFixed(1)}%</b>
                 <small className="cp-wide">{t("Pick rate")}</small>
               </div>
-              {reason && <p className="cp-why">{reason}</p>}
+              {reason && (
+                <p className="cp-why" title={compact ? reason : undefined}>
+                  {reason}
+                </p>
+              )}
             </div>
           );
         })}
@@ -660,5 +714,16 @@ function pageList(at: number, pages: number): (number | null)[] {
     .sort((a, b) => a - b);
   return keep.flatMap((p, k) =>
     k > 0 && p - keep[k - 1] > 1 ? [null, p] : [p],
+  );
+}
+
+/** The filters in a closed fold on the card's compact box; as they were elsewhere. */
+function FoldIf({ on, label, children }: { on: boolean; label: string; children: ReactNode }) {
+  if (!on) return <>{children}</>;
+  return (
+    <details className="cp-filter-fold">
+      <summary>{label}</summary>
+      {children}
+    </details>
   );
 }

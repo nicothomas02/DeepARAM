@@ -271,3 +271,33 @@ test("Home tier card: the first tap selects a champion, the second opens it", as
   await settledTap(icon);
   await expect(page).toHaveURL(new RegExp(`${href}$`));
 });
+
+// 2026-12-05 (Nico: build tabs): each tab reads its style, DeepScore ring and share of games; a tab with two paths opens
+// on DeepBuild with a Popular toggle (an old ?build=popular link opens it on Popular); the other tabs' situational items
+// fold under "From other styles", and a tap on one opens its tab.
+test("champion build tabs: DeepBuild | Popular toggle and From other styles", async ({ page }) => {
+  await page.goto("/champions/Gnar");
+  const tabs = page.locator(".cp-style-tablist [role=tab]");
+  expect(await tabs.count()).toBeGreaterThan(1);
+  await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+  await expect(tabs.first().locator(".deepscore")).toBeVisible();
+  const panel = page.locator("[role=tabpanel]:visible");
+  const toggle = panel.locator(".cp-path-toggle");
+  const deep = toggle.getByRole("button", { name: "DeepBuild" });
+  const popular = toggle.getByRole("button", { name: "Popular" });
+  await expect(deep).toHaveAttribute("aria-pressed", "true");
+  const path = panel.locator(".cp-path:not([hidden]) .cp-buy-order").first();
+  const deepPath = await path.innerText();
+  await popular.click();
+  await expect(popular).toHaveAttribute("aria-pressed", "true");
+  await expect(panel.locator(".cp-path:not([hidden]) .cp-buy-order").first()).not.toHaveText(deepPath);
+  const other = panel.locator(".cp-path:not([hidden]) .cp-sit-other");
+  await other.locator("summary").click();
+  const tile = other.locator("[data-goto-build]").first();
+  const key = await tile.getAttribute("data-goto-build");
+  await tile.click();
+  await expect(page.locator(`#build-tab-${key}`)).toHaveAttribute("aria-selected", "true");
+
+  await page.goto("/champions/Gnar?build=popular");
+  await expect(page.locator("[role=tabpanel]:visible .cp-path-toggle").getByRole("button", { name: "Popular" })).toHaveAttribute("aria-pressed", "true");
+});
