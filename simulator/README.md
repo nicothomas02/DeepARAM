@@ -208,7 +208,9 @@ Defaults (`team5_gap` 500, `team5_spread` 800, `team5_flee_hp` 0.25, `team5_cap`
 | + cap 15 | -4.61 | 5.89 | |
 | + fleeing below 25% Health | -2.81 | 6.33 | 12.1 s |
 
-Spacing does most of the work: without it, area damage hits all five enemies far more often than in real games, so mages and other area casters took far too big a share. Still open (why the default stays the older mode): area mages still over (Karthus, Cassiopeia, Veigar), divers and some marksmen under (Kha'Zix, Akshan, Graves, Yunara); next are who each class really targets and how real fights break off (real fights last 6.5 s from first to last kill, and 27% have one kill). The gate (`tools/gate.py`) is run with `--args=--team5` for each change.
+Attack rates: the per-champion `attack_rate`s were fitted for the older team mode, so the 5v5 has its own set, `team5_attack_rates` in data/mayhem_rules.json, refit in the 5v5 with `research/deep-review/sim-vs-real/fit_rates.py --sim-args=--team5 --split-half`. A champion keeps its own rate only if the rate fitted on one half of its games beats its class rate on the other half, both ways round. 17 keep one. The rest use their class rate. Full gate (`--args=--team5`, 60 trials) against the older team mode: accuracy 24.62 vs 25.14, the same within noise (95% [-1.74, 0.47]). Share 0.46 vs -0.37 and damage type 70.61 vs 70.31 are even or better. Champion 16.45 vs 19.63 is a little worse. Before the refit the 5v5 scored 20.87, and its first version 5.30. Flee thresholds of 10% to 25% score the same on both halves, 30% and up are worse, and no fleeing is clearly worse.
+
+Spacing does most of the work: without it, area damage hits all five enemies far more often than in real games, so mages and other area casters took far too big a share. Still open (why the default stays the older mode): per-champion averages trail the older mode a little, and the calibration (item and augment win rates) still runs on the older mode. The gate (`tools/gate.py`) is run with `--args=--team5` for each change.
 
 ## Short against long fights
 
