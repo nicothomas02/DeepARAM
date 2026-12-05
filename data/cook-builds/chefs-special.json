@@ -1,6 +1,6 @@
 {
-  "id": "yuumi-you-and-me-now-explodes",
-  "title": "You and Me! Now Explodes",
+  "id": "yuumi-you-me-and-the-blast-radius",
+  "title": "You, Me and the Blast Radius",
   "champion": "Yuumi",
   "champion_name": "Yuumi",
   "chef": "2026-12-04",
@@ -68,7 +68,7 @@
   "href": "/kitchen#chefs-special",
   "archive_href": "/kitchen#chef-archive",
   "share_href": "/kitchen/2026-12-04",
-  "share_image": "/embed/fun/cook-builds/share/yuumi-you-and-me-now-explodes.png",
+  "share_image": "/embed/fun/cook-builds/share/yuumi-you-me-and-the-blast-radius.png",
   "item_ids": [
     3142,
     3179,
@@ -79,7 +79,7 @@
   ],
   "i18n": {
     "ar": {
-      "title": "أنت وأنا! الآن تنفجر",
+      "title": "أنت وأنا! ونصف قطر الانفجار",
       "why": "يومي توقفت عن الشفاء وصارت تلعب الحجلة فوق فريقها، لأن كل قفزة اندفاعة، وكل اندفاعة الآن تنفجر.",
       "play": "اجلس على حليف في الخط الأمامي حتى المستوى 11، ثم اقفز ذهابًا وإيابًا بين الحليفين الأعمق داخل الفريق المعادي لتمر كل آثار الانفجار عبر كل من يقف بينهما. بلا أحذية، فهي لا تمشي أبدًا.",
       "tagline": "باعت أغراض الشفاء مقابل ستة سيوف وبدون حذاء، والآن الأرض بين زملائك تنفجر",
@@ -105,7 +105,7 @@
       ]
     },
     "cs": {
-      "title": "Ty a já! Teď s výbuchem",
+      "title": "Ty a já! a poloměr výbuchu",
       "why": "Yuumi přestane léčit a hraje škatulata přes vlastní tým, protože každý skok je dash a každý dash teď exploduje.",
       "play": "Seď na frontlinerovi do 11. úrovně, pak skákej sem a tam mezi dvěma spojenci nejhlouběji v nepřátelském týmu, aby každá stopa vedla skrz každého, kdo stojí mezi nimi. Žádné boty, ona nikdy nechodí pěšky.",
       "tagline": "Prodala léčivé předměty za šest mečů a žádné boty a teď podlaha mezi tvými spoluhráči vybuchuje",
@@ -131,7 +131,7 @@
       ]
     },
     "de": {
-      "title": "Hand in Pfote explodiert jetzt",
+      "title": "Hand in Pfote und der Explosionsradius",
       "why": "Yuumi hört auf zu heilen und spielt Himmel und Hölle quer über ihr eigenes Team, denn jeder Hüpfer ist ein Dash und jeder Dash explodiert jetzt.",
       "play": "Häng dich bis Stufe 11 an einen Frontliner, dann hüpf zwischen den beiden Verbündeten hin und her, die am tiefsten im gegnerischen Team stehen, sodass jede Spur durch alle führt, die dazwischen stehen. Keine Schuhe, sie läuft nie.",
       "tagline": "Sie hat die Heil-Items gegen sechs Schwerter und keine Schuhe getauscht, und jetzt fliegt der Boden zwischen deinen Teammates in die Luft",
@@ -157,7 +157,7 @@
       ]
     },
     "el": {
-      "title": "Εσύ κι Εγώ! Τώρα Εκρήγνυται",
+      "title": "Εσύ κι Εγώ! και η Ακτίνα της Έκρηξης",
       "why": "Η Γιούμι σταματά να θεραπεύει και παίζει κουτσό πάνω από τη δική της ομάδα, γιατί κάθε πήδημα είναι dash και κάθε dash πλέον εκρήγνυται.",
       "play": "Κάτσε πάνω σε έναν μπροστινό σύμμαχο μέχρι το επίπεδο 11 και μετά πήδα πέρα δώθε ανάμεσα στους δύο συμμάχους που βρίσκονται πιο βαθιά στην εχθρική ομάδα, ώστε κάθε ίχνος να περνά από όποιον στέκεται ανάμεσά τους. Χωρίς μπότες, αυτή δεν περπατά ποτέ.",
       "tagline": "Πούλησε τα αντικείμενα θεραπείας για έξι σπαθιά και κανένα παπούτσι, και τώρα το πάτωμα ανάμεσα στους συμπαίκτες σου ανατινάζεται",
@@ -183,7 +183,7 @@
       ]
     },
     "es-MX": {
-      "title": "¡Tú y Yo! ahora explota",
+      "title": "¡Tú y Yo! y el radio de explosión",
       "why": "Yuumi deja de curar y juega a la rayuela por todo su propio equipo, porque cada salto es un dash y cada dash ahora explota.",
       "play": "Quédate pegada a un tanque hasta el nivel 11, luego salta de un lado a otro entre los dos aliados más metidos en el equipo enemigo para que cada estela pase por quien se interponga entre ellos. Sin botas, ella nunca camina.",
       "tagline": "Vendió los objetos de curación por seis espadas y ni un par de botas, y ahora el piso entre tus compañeros va a explotar",
@@ -209,7 +209,7 @@
       ]
     },
     "es": {
-      "title": "¡Yupi! ahora explota",
+      "title": "¡Yupi! y el radio de explosión",
       "why": "Yuumi deja de curar y juega a la rayuela por todo su propio equipo, porque cada salto es un dash y cada dash ahora explota.",
       "play": "Quédate pegada a un tanque hasta el nivel 11, luego salta de ida y vuelta entre los dos aliados más metidos en el equipo enemigo para que cada estela pase por quien se interponga entre ellos. Sin botas, ella nunca camina.",
       "tagline": "Vendió los objetos de curación por seis espadas y ni un par de botas, y ahora el suelo entre tus compañeros revienta",
@@ -235,7 +235,7 @@
       ]
     },
     "fr": {
-      "title": "Félin pour l'autre ! explose maintenant",
+      "title": "Félin pour l'autre et le rayon d'explosion",
       "why": "Yuumi arrête de soigner et joue à la marelle sur sa propre équipe, car chaque saut est un dash et chaque dash explose maintenant.",
       "play": "Reste collée à un tank jusqu'au niveau 11, puis saute d'avant en arrière entre les deux alliés les plus enfoncés dans l'équipe ennemie pour que chaque traînée passe par tous ceux qui se trouvent entre eux. Pas de bottes, elle ne marche jamais.",
       "tagline": "Elle a vendu les objets de soin contre six épées et zéro chaussure, et maintenant le sol entre tes coéquipiers explose",
@@ -261,7 +261,7 @@
       ]
     },
     "hu": {
-      "title": "Örök barátok! Most robban",
+      "title": "Örök barátok! és a robbanás sugara",
       "why": "Yuumi abbahagyja a gyógyítást, és ugróiskolázik a saját csapatán, mert minden ugrás egy dash, és minden dash most felrobban.",
       "play": "Ülj egy első vonalbeli szövetségesen 11. szintig, aztán ugrálj ide-oda az ellenséges csapat legmélyén lévő két szövetséges között, hogy minden nyom átmenjen azon, aki köztük áll. Csizma nélkül, ő sosem gyalogol.",
       "tagline": "Eladta a gyógyító tárgyakat hat kardért és cipő nélkül, és most felrobban a talaj a csapattársaid között",
@@ -287,7 +287,7 @@
       ]
     },
     "id": {
-      "title": "You and Me! Now Explodes",
+      "title": "You, Me and the Blast Radius",
       "why": "Yuumi berhenti nge-heal dan main engklek di atas timnya sendiri, soalnya setiap lompatan itu dash dan sekarang setiap dash meledak.",
       "play": "Nempel di frontliner sampai level 11, lalu lompat bolak-balik di antara dua ally yang paling dalam di tim musuh supaya jejaknya menyapu siapa pun yang berdiri di antara mereka. Tanpa boots, dia kan nggak pernah jalan kaki.",
       "tagline": "Dia jual semua item heal demi enam pedang tanpa sepatu, dan sekarang lantai di antara teman timmu meledak",
@@ -313,7 +313,7 @@
       ]
     },
     "it": {
-      "title": "Vicini vicini! ora esplode",
+      "title": "Vicini vicini! e il raggio dell'esplosione",
       "why": "Yuumi smette di curare e gioca a campana sul proprio team, perché ogni salto è uno scatto e ogni scatto ora esplode.",
       "play": "Resta attaccata a un frontliner fino al livello 11, poi rimbalza avanti e indietro tra i due alleati più dentro il team nemico, così ogni scia passa attraverso chiunque si trovi in mezzo. Niente stivali, lei non cammina mai.",
       "tagline": "Ha venduto gli oggetti di cura per sei spade e zero scarpe, e ora il terreno tra i tuoi compagni salta in aria",
@@ -339,7 +339,7 @@
       ]
     },
     "ja": {
-      "title": "ユー＆ミー！が爆発する",
+      "title": "ユー＆ミー！と爆発半径",
       "why": "ユーミは回復をやめて味方の上でケンケンパ。ホップはすべてダッシュで、ダッシュはすべて爆発する。",
       "play": "レベル11まで前衛にくっついて、そこから敵陣の奥にいる味方2人の間を行ったり来たり。軌跡は2人の間に立つ敵を全部巻き込む。ブーツなし、歩かないので。",
       "tagline": "回復アイテムを売り払って剣6本、靴はなし。おかげで味方の間の地面が爆発する",
@@ -365,7 +365,7 @@
       ]
     },
     "ko": {
-      "title": "너랑 유미랑! 이제 폭발한다",
+      "title": "너랑 유미랑! 그리고 폭발 반경",
       "why": "유미가 힐을 그만두고 아군 위에서 사방치기를 합니다. 모든 점프가 돌진이고, 이제 모든 돌진이 폭발하니까요.",
       "play": "11레벨까지는 전방 아군에게 붙어 있다가, 그 뒤로는 적 진영 깊숙이 들어간 아군 두 명 사이를 오가세요. 그 사이에 선 적은 전부 궤적에 휘말립니다. 신발은 없습니다. 어차피 걸어 다니지 않거든요.",
       "tagline": "힐 아이템은 팔고 검 여섯 자루를 샀습니다. 신발은 없어요. 덕분에 아군 사이 바닥이 폭발합니다",
@@ -391,7 +391,7 @@
       ]
     },
     "pl": {
-      "title": "Ty i Ja! teraz wybucha",
+      "title": "Ty i Ja! i promień wybuchu",
       "why": "Yuumi przestaje leczyć i gra w klasy po własnej drużynie, bo każdy skok to dash, a każdy dash teraz wybucha.",
       "play": "Siedź na frontliniowcu do 11. poziomu, potem skacz tam i z powrotem między dwoma sojusznikami najgłębiej w drużynie wroga, żeby każdy ślad przechodził przez każdego, kto stoi pomiędzy. Żadnych butów, ona nigdy nie chodzi.",
       "tagline": "Sprzedała przedmioty leczące za sześć mieczy i zero butów, a teraz ziemia między twoimi sojusznikami wylatuje w powietrze",
@@ -417,7 +417,7 @@
       ]
     },
     "pt-BR": {
-      "title": "Você e Eu! agora explode",
+      "title": "Você e Eu! e o raio da explosão",
       "why": "A Yuumi para de curar e brinca de amarelinha pelo próprio time, porque cada pulo é um dash e cada dash agora explode.",
       "play": "Fique grudada em um tanque até o nível 11, depois pule de um lado para o outro entre os dois aliados mais no fundo do time inimigo, para que cada rastro passe por quem estiver no meio. Sem botas, ela nunca anda.",
       "tagline": "Ela trocou os itens de cura por seis espadas e zero botas, e agora o chão entre seus aliados explode",
@@ -443,7 +443,7 @@
       ]
     },
     "ro": {
-      "title": "Împreună! Acum explodează",
+      "title": "Împreună! și raza exploziei",
       "why": "Yuumi nu mai vindecă și joacă șotron peste propria echipă, pentru că fiecare săritură e un dash, iar fiecare dash acum explodează.",
       "play": "Stai pe un aliat din prima linie până la nivelul 11, apoi sari încolo și încoace între cei doi aliați cei mai înaintați în echipa inamică, ca fiecare dâră să treacă prin cine se află între ei. Fără cizme, ea nu merge niciodată pe jos.",
       "tagline": "A vândut itemele de vindecare pentru șase săbii și zero pantofi, iar acum podeaua dintre colegii tăi explodează",
@@ -469,7 +469,7 @@
       ]
     },
     "ru": {
-      "title": "Ты и я! Теперь со взрывом",
+      "title": "Ты и я! и радиус взрыва",
       "why": "Юми перестаёт лечить и играет в классики по собственной команде, ведь каждый прыжок это рывок, а каждый рывок теперь взрывается.",
       "play": "Сиди на танке до 11 уровня, затем прыгай туда-сюда между двумя союзниками, которые глубже всех в команде врага, чтобы каждый след проходил через всех, кто стоит между ними. Никаких сапог, она никогда не ходит пешком.",
       "tagline": "Она продала предметы лечения ради шести мечей без единой пары обуви, и теперь пол между вашими союзниками взрывается",
@@ -495,7 +495,7 @@
       ]
     },
     "th": {
-      "title": "You and Me! Now Explodes",
+      "title": "You, Me and the Blast Radius",
       "why": "Yuumi เลิกฮีล แล้วไปเล่นตั้งเตกระโดดข้ามหัวเพื่อนร่วมทีมแทน เพราะทุกการกระโดดคือแดช และตอนนี้ทุกแดชระเบิดได้",
       "play": "เกาะแนวหน้าไปจนถึงเลเวล 11 แล้วกระโดดไปมาระหว่างเพื่อนร่วมทีมสองคนที่ลึกที่สุดในทีมศัตรู ให้เส้นทางกวาดทุกคนที่ยืนคั่นกลาง ไม่ใส่รองเท้า เพราะเธอไม่เคยเดินอยู่แล้ว",
       "tagline": "เธอขายไอเทมฮีลทิ้งแล้วซื้อดาบหกเล่มโดยไม่มีรองเท้า ตอนนี้พื้นระหว่างเพื่อนร่วมทีมของคุณระเบิดได้แล้ว",
@@ -521,7 +521,7 @@
       ]
     },
     "tr": {
-      "title": "Sen ve Ben! Artık Patlıyor",
+      "title": "Sen ve Ben! ve Patlama Yarıçapı",
       "why": "Yuumi iyileştirmeyi bırakıp kendi takımının üstünde seksek oynuyor, çünkü her sıçrayış bir dash ve her dash artık patlıyor.",
       "play": "11. seviyeye kadar bir ön saf müttefikin üstünde otur, sonra düşman takımının en derinindeki iki müttefik arasında ileri geri zıpla ki her iz aralarında duran herkesin içinden geçsin. Bot yok, o asla yürümez.",
       "tagline": "İyileştirme eşyalarını satıp altı kılıç aldı, ayakkabı almadı ve şimdi takım arkadaşlarının arasındaki zemin patlıyor",
@@ -547,7 +547,7 @@
       ]
     },
     "vi": {
-      "title": "Như Hình Với Bóng! Giờ Phát Nổ",
+      "title": "Như Hình Với Bóng! và Bán Kính Vụ Nổ",
       "why": "Yuumi bỏ hồi máu, chuyển sang nhảy lò cò trên đầu đồng đội, vì mỗi cú nhảy là một cú lướt và giờ mỗi cú lướt đều phát nổ.",
       "play": "Bám vào một tướng hàng đầu đến cấp 11, rồi nhảy qua nhảy lại giữa hai đồng đội ở sâu nhất trong đội địch để vệt nổ quét qua mọi kẻ đứng giữa. Không giày, vì cô ấy có đi bộ bao giờ đâu.",
       "tagline": "Cô ấy bán hết đồ hồi máu để mua sáu thanh kiếm và không có giày, giờ mặt đất giữa các đồng đội cứ nổ tung",
@@ -573,7 +573,7 @@
       ]
     },
     "zh-CN": {
-      "title": "悠米出动！开始爆炸",
+      "title": "悠米出动！与爆炸半径",
       "why": "悠米不奶了，改成在自家队友身上跳房子：每一跳都是位移，现在每一次位移都会爆炸。",
       "play": "11级前先趴在前排身上，之后在最深入敌阵的两名队友之间来回跳，夹在中间的敌人全都会被轨迹炸到。不出鞋，反正她从不走路。",
       "tagline": "她把治疗装备卖了，换成六把剑，一双鞋都没有，现在队友之间的地面会爆炸",
@@ -599,7 +599,7 @@
       ]
     },
     "zh-TW": {
-      "title": "飛撲抱抱！會爆炸了",
+      "title": "飛撲抱抱！與爆炸半徑",
       "why": "悠咪不補血了，改在自己隊友身上玩跳房子：每一跳都是位移，現在每一次位移都會爆炸。",
       "play": "11級前先黏在前排身上，之後在最深入敵陣的兩名隊友之間來回跳，夾在中間的敵人全都會被軌跡炸到。不出鞋，反正她從不走路。",
       "tagline": "她把治療裝備賣了，換成六把劍，一雙鞋都沒有，現在隊友之間的地面會爆炸",

@@ -5966,9 +5966,9 @@ window.COOK_DATA = {
    }
   },
   {
-   "id": "yuumi-you-and-me-now-explodes",
+   "id": "yuumi-you-me-and-the-blast-radius",
    "champion": "Yuumi",
-   "title": "You and Me! Now Explodes",
+   "title": "You, Me and the Blast Radius",
    "tagline": "She sold the healing items for six swords and no shoes, and now the floor between your teammates blows up",
    "augments": [
     {
