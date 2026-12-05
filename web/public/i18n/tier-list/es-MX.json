@@ -120,5 +120,7 @@
  "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "Ordenado según la frecuencia con la que el daño de cada campeón alcanza a los enemigos antes de morir, en partidas reales. Colmillo de Serpiente solo cuenta campeones de daño físico, y los campeones cuerpo a cuerpo reducen más los escudos (50% contra 35%).",
  "Add your teammates above to see who should build them.": "Agrega a tus compañeros arriba para ver quién debe comprarlos.",
  "Draw Your Sword makes a ranged champion count as melee.": "Desenvaina tu Espada hace que un campeón a distancia cuente como cuerpo a cuerpo.",
- "Fun builds": "Builds divertidas"
+ "Fun builds": "Builds divertidas",
+ "Amber": "Ámbar",
+ "pick rate: fewer than 10,000 games behind the row, so its win rate could be off by about 1 point.": "tasa de selección: menos de 10,000 partidas detrás de la fila, así que su tasa de victorias puede variar cerca de 1 punto."
 }

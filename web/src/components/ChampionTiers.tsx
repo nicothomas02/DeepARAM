@@ -55,7 +55,8 @@ const STANDARD: Column[] = [
   NAME,
   DEEP,
   { key: "win_rate", label: "Win rate", format: "pct", gamesKey: "sample" },
-  { key: "pick_rate", label: "Pick rate", format: "pct", phone: "wide", fewKey: "few", hint: "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point." },
+  // No "?" on the standard pick rate header: it cost the name column its room on phones. The amber cell has its own hover.
+  { key: "pick_rate", label: "Pick rate", format: "pct", phone: "wide", fewKey: "few" },
 ];
 
 // Every stat in one table, the most useful on the left: rank, win and pick rates first, the finer numbers to the right.
@@ -630,6 +631,12 @@ export default function ChampionTiers({
           searchLabel="Find a champion"
           urlTab=""
         />
+      )}
+      {!missing && shownRows.some((r) => r.few) && (
+        <p className="patch-note">
+          <span className="few-games">{t("Amber")}</span>{" "}
+          {t("pick rate: fewer than 10,000 games behind the row, so its win rate could be off by about 1 point.")}
+        </p>
       )}
     </div>
   );
