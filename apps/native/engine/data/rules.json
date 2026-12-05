@@ -252,7 +252,27 @@
  "slotFirst": {
   "source": "game data",
   "on": true,
-  "why": "Weapon of Destiny (when you take it), King Me (when you first enter the enemy gate) and Ornn's Masterwork (his own item at level 13; an ally's when he forges for them at levels 14-17) each upgrade the first eligible Legendary in slots 1-6 (wiki). The cue says which item to move to slot 1: for Weapon of Destiny the champion's best Weapon item (AramHex); for King Me and Ornn, estimated, the earliest item of your build path you own (+1,000 gold of stats goes on your most important item). Weapon of Destiny is only offered on the first two regular screens (archive: 136 of 136 picks outside random draws; never seen on K/DA's or Superfans' extra picks, estimated), so its cue only shows while it is on offer. Nico chose 2026-11-24."
+  "why": "Weapon of Destiny (when you take it), King Me (when you first enter the enemy gate) and Ornn's Masterwork (his own item at level 13; an ally's when he forges for them at levels 14-17) each upgrade the first eligible Legendary in slots 1-6 (wiki). The cue says which item to move to slot 1: for Weapon of Destiny the champion's best Weapon item (AramHex); for King Me and Ornn, estimated, the owned item the simulator gains most from +1,000 gold of its own stats (masterworkValue), else the earliest item of your build path you own. Weapon of Destiny is only offered on the first two regular screens (archive: 136 of 136 picks outside random draws; never seen on K/DA's or Superfans' extra picks, estimated), so its cue only shows while it is on offer. Nico chose 2026-11-24."
+ },
+ "statSkills": {
+  "source": "assumption",
+  "on": true,
+  "why": "Aphelios's level-ups buy stats, not ability ranks (4 AD, 9% attack speed or 4.5 lethality a point; ranks 6/6/6/3). The simulator's best order is Lethality > AS > AD: at level 13 it deals 7% more than AD first, at 18 4%, and it stays first with Blunt Force, Draw Your Sword, Dual Wield, Deft and It's Critical, and with his weapon abilities' AD ratios doubled. Real games can't check it (no archived player levels AD last), so it is projected. The tip names the stat. Nico approved 2026-12-05: he chose 'Lethality > AS > AD' on the decision card. Data: web/src/data/stat-skills.json."
+ },
+ "masterworkOrder": {
+  "source": "assumption",
+  "on": true,
+  "why": "Playing Ornn, from level 13 until 18 the app lists your teammates in the order to forge their Masterwork for (he upgrades each teammate's first eligible Legendary by slot once, at his levels 14-17, within 600 units; wiki): the teammate whose slot-1 item gains most in the simulator from +1,000 gold of its own stats first (masterworkValue's table, role-weighted, each teammate's own build), then teammates without a simulator row. Each gain is relative to that teammate's own output, so a support and a carry compare by how much better each gets, not by team damage. No real-game data on upgrades exists: projected. Nico approved 2026-12-05 (his own ask: 'which teammates to upgrade masterwork items in order (first slot)')."
+ },
+ "slotAlways": {
+  "source": "assumption",
+  "on": true,
+  "why": "With 2+ Legendaries and no upgrade on its way, the cue still names the owned item to keep in slot 1, so it is already there when Weapon of Destiny (while it can still be offered: no Weapon taken and under two augments), King Me or an ally Ornn's Masterwork comes. Hidden when that item is already first. Follows the items you actually own. Nico approved 2026-12-05 (his own ask): 'always choose a first slot item (not build order but inventory position) in case of wod 2nd round and/or king me'; 'if only 1 item is built it shouldn't recommend anything'. Estimated."
+ },
+ "masterworkValue": {
+  "source": "assumption",
+  "on": true,
+  "why": "Nico approved 2026-12-05: he chose 'Simulator's biggest gain' on the decision card (off: King Me and Ornn use the earliest owned item of your build path). Ornn's Masterwork and King Me add 1,000 gold of an item's own upgradeable stats, split evenly (Ornn's bin 16.23: AD 35 gold, AP 20, health 2.66, armor 20, MR 18, ability haste 31.25, 1% attack speed 30; King Me's text says the same). For each champion's most common build the simulator adds that upgrade to each Legendary at level 13 (four items) and level 18 (six items), two seeds, scored by the role's fitted weights (damage, healing, crowd control and time alive). The slot-1 cue picks the owned item with the biggest gain only when it beats the path's earliest owned item past the simulator noise bar (simNoise); otherwise the path's item. No real-game data on upgrades exists, so this is projected (estimated). research/slot-first/masterwork_value.py."
  },
  "hasteMath": {
   "source": "game data",
@@ -410,9 +430,9 @@
   "why": "Augments that act through teammates (wiki text: Empowered By The Faithful and Searing Dawn trigger on allies' hits; Sonic Boom, Windspeaker's Blessing, Empyrean Promise, Spirit Bomb and Wee Woo Wee Woo fire around allies in the fight) break a near-tie when 2+ allies fit (damage dealers, or melee fighters and tanks). Tiebreak only, never past a clearly better card. Archive, within champion: holders' win with vs without such a team -16 to +26 pts, all within noise (8 augments, 10-148 holders), so nothing contradicts it and nothing confirms it (estimated). Nico 2026-11-24 approved ally-aware augments."
  },
  "fullBuildShop": {
-  "source": "kit rule",
+  "source": "data",
   "on": true,
-  "why": "With six finished items and the build done: Stat Bonus (750 gold, permanent stat, level 9+) when you can afford it, else the elixir of your damage type (Sorcery for AP, Wrath for AD, Iron for tanks: 500 gold, 3 minutes) when 500-749 gold sits unspent. Permanent beats temporary for 250 more gold; the elixir only spends gold that would idle. Item text (Data Dragon 16.23); estimated, no archive data on consumables. Nico 2026-11-24 asked for elixir and anvil advice."
+  "why": "On death from level 9, the Stat Bonus (750 gold, a permanent stat shard) and the elixirs (500 gold, 3 minutes; the types stack, one Iron at a time) are weighed per champion, not by class (Nico 2026-12-05: 'elixirs shouldn't be strictly limited by class and should consider if tradeoff of losing stat anvil is worth it'; 'anvils can still be taken with elixirs, just would be effectively down 1 permanent stat gain for temporary power. Ok with purchasing anvils and elixirs even if items aren't finished as long as it's right call'). Each one's value per fight comes from the simulator (web/src/data/elixir-values.json from research/anvils/elixir_table.py: the shared calibration's units, the champion's real build at levels 9/12/15/18; the anvil is its expected pick over shop tier odds 55/34/11%); an elixir counts for min(3, minutes left), the anvil for all of them, minutes left being the mean once a level is reached in the owner archive (1,292 games: 11.7 at 9, 5.7 at 15, 3.7 at 18). The best set the gold left after the item tips buys is named, at most two (the anvil and an elixir, or two elixirs), skipping an elixir already running. Before the build is done only when the next item can't come before the game is expected to end (its price left over the level's median gold per minute, 775-1,050, is more than the minutes left): otherwise saving for it stays the call, since item values aren't in the same units yet. Champions the simulator has no values for keep the old full-build rule (Stat Bonus, else the elixir of their damage type). The simulator undervalues ally buffs, so enchanters read low (Soraka negative: no buy). Estimated."
  },
  "pathOrder": {
   "source": "game data",
@@ -469,6 +489,11 @@
   "on": true,
   "why": "Sell tip at 6 full slots (Stat Bonus takes none; not when you hold a part of the next item): a starter or stray part first, then a finished item off the path; buy-now names the priciest affordable part. Nico approved 2026-11-23."
  },
+ "partPick": {
+  "source": "data",
+  "on": true,
+  "why": "Short of the next item on death, which of its parts to buy (Nico 2026-12-05: 'Not sure if app tells what components to buy if full item can't be purchased on death ... data if possible, simulator, and utility (unique items often should be priority but not always)'; he chose the full rule). Before, the priciest affordable part: real players buy that one 80% of the time, the rest mostly a part with a passive or anti-heal first (archive timelines, 45,252 part buys: Sheen first toward Trinity Force 59%, Oblivion Orb toward Morellonomicon 85%, Executioner's Calling toward Mortal Reminder 74%), and the app said nothing in 27% of part buys, when no direct part was affordable. Now any part of the recipe you don't own (a part's own parts too, priced less what you hold of it): an anti-heal part first when 2+ enemies heal a lot and no ally applies anti-heal steadily (the counterInCore test); then the simulator's order for the champion (data/part-ranks.json, research/death-shopping/part_ranks.py: each part added to the card items before it, at the level players finish that many items, role-weighted five-enemy fights), parts within its noise keeping the order real players buy them in; else the price. Gold left after the first buys a second part. Estimated."
+ },
  "upgradeNext": {
   "source": "assumption",
   "on": false,
@@ -488,6 +513,11 @@
   "source": "assumption",
   "on": false,
   "why": "Other augments switch the build style (style tags, the other 3-vote build changers, the class-wide fallback build). Off until measured like Draw Your Sword -> Death's Dance."
+ },
+ "shieldReaver": {
+  "source": "assumption",
+  "on": true,
+  "why": "Against shields, the champion's own 'Vs shields' item (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 35% ranged) is a real swap, not a hover pointer, even when the game is going well: when an enemy has Big Brain or Don't Change the Channel, the headliner is La Ilusion (candles shield whoever picks them up), or 2+ enemies shield (enchanters or shield items). Nico 2026-12-05: 'even if winning it should be taken against shields. Particularly great against big brain by nearly negating augment entirely when applied, or la ilusion'. His call: the counter tests found no clear effect from anti-shield items in normal games (no measure of shield damage absorbed), so this is estimated. Only champions whose own players build a 'Vs shields' item get one. Nico decides (he asked for it)."
  },
  "shieldAugments": {
   "source": "assumption",

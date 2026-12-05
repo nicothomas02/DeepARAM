@@ -311,5 +311,12 @@
  "{n} s": "{n} s",
  "{pct}% {what} vs default": "{pct}% {what} vs default",
  "{pct}% {what} vs the Realistic default": "{pct}% {what} vs the Realistic default",
- "{slot}: {name}. Click to see it.": "{slot}: {name}. Click to see it."
+ "{slot}: {name}. Click to see it.": "{slot}: {name}. Click to see it.",
+ "Team size": "Team size",
+ "Fill both teams with random champions": "Fill both teams with random champions",
+ "Leaderboards": "Leaderboards",
+ "Simulated builds": "Simulated builds",
+ "Tuning": "Tuning",
+ "Accuracy": "Accuracy",
+ "How it works": "How it works"
 }

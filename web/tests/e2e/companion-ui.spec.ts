@@ -202,6 +202,21 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(problems, "screens a player can't follow").toEqual([]);
   });
 
+  // Fresh-eyes pass 2026-12-05: champion select said "Belveth" (Aurora's game, 2026-12-04). Champions whose id isn't
+  // their name show the game's spelling, in select and in game.
+  test("champion names read as the game writes them (Bel'Veth, not Belveth)", async ({ page, baseURL }) => {
+    const errors = await openCompanion(page, baseURL!, true);
+    for (const champ of ["Belveth", "KSante", "Kaisa", "MonkeyKing", "DrMundo"]) {
+      await page.goto(`${APP}/companion.html?replay`);
+      await page.addScriptTag({ path: join(UI, "ui-checks.js") });
+      await page.evaluate((c) => (window as unknown as { showGame: (g: unknown) => void }).showGame({ t: 3, champ: c, level: 1, items: [], dead: false, gold: 500, skills: [1, 0, 0], kda: [0, 0, 0], headliner: null, enemies: [], allies: [] }), champ);
+      await settle(page);
+      const found = await check(page);
+      expect(found.filter((f) => f.rule === "champion-id-shown"), `${champ}'s screen`).toEqual([]);
+    }
+    expect(errors, "script errors").toEqual([]);
+  });
+
   // Nico 2026-12-03: enchanter stats showed after a game on champions they don't fit (Shaco, Zeri, Blitzcrank).
   // The review's "What mattered" may list healing only for champions whose typical player heals allies.
   test("post-game review: healing stats only on champions that heal allies", async ({ page, baseURL, request }) => {
@@ -227,6 +242,52 @@ test.describe("companion screen, read by a pretend player", () => {
       }, [{ gameDuration: 1200, participants: parts }] as const);
       for (const l of healLabels) expect(shown, `champion ${cid} (${rs.champions?.[cid]}) is shown "${l}"`).not.toContain(l);
     }
+    expect(errors, "script errors").toEqual([]);
+  });
+
+  // Fresh-eyes pass 2026-12-05. "Pick now" only while cards are on screen (Aurora 0:23 right after a pick; Janna 18:50
+  // with all four taken). A card whose reroll is spent carries a small "rerolled" mark (Aurora 7:50). Items show their
+  // pictures: the dead-shop box and "Buy" are never empty (Janna 0:05 and 8:09).
+  test("augment heading follows the cards, spent rerolls are marked, item tiles are never blank", async ({ page, baseURL, request }) => {
+    const errors = await openCompanion(page, baseURL!, true);
+    const w = <T,>(fn: string, arg: T) => page.evaluate(([f, a]) => (window as unknown as Record<string, (x: unknown) => void>)[f as string](a), [fn, arg] as const);
+    const champ = "Janna";
+    const ck = Object.keys(picks.champions).find((k) => k.toLowerCase() === champ.toLowerCase())!;
+    const pool = picks.champions[ck].map((r) => r[0]).filter((id) => picks.augments[id]);
+    const head = () => page.locator("#augHead").innerText();
+    const game = (level: number, t: number, dead: boolean, items: number[] = []) => ({ t, champ, level, items, dead, gold: dead ? 1800 : 400, skills: [Math.ceil(level / 3), Math.floor(level / 3), Math.floor(level / 4)], kda: [2, 3, 5], headliner: null, enemies: [], allies: [] });
+    await w("showGame", game(1, 3, false));
+    await w("showOffer", pool.slice(0, 3));
+    await settle(page);
+    expect(await head()).toBe("Pick now");
+    // A reroll: one card swaps while two stay; the new card's reroll is spent.
+    await w("showOffer", []);
+    await w("showOffer", [pool[0], pool[1], pool[3]]);
+    await settle(page);
+    const marks = await page.locator("#augs .offer .card").evaluateAll((cs) => cs.map((c) => !!c.querySelector(".rr-used")));
+    expect(marks, "only the rerolled card is marked").toEqual(expect.arrayContaining([true]));
+    expect(marks.filter(Boolean).length).toBe(1);
+    // Taken: the cards close, the heading stops saying "Pick now".
+    await w("autoTaken", pool[0]);
+    await w("showOffer", []);
+    await settle(page);
+    expect(await head()).not.toBe("Pick now");
+    expect((await check(page)).filter((f) => f.rule === "pick-now-empty")).toEqual([]);
+    // Level 18 with all four taken, dead in the shop: nothing is owed.
+    for (const id of [pool[4], pool[5], pool[6]]) await w("autoTaken", id);
+    await w("showGame", game(18, 1130, true, [6617, 3158]));
+    await settle(page);
+    expect(await head()).toBe("Augments");
+    const found = await check(page);
+    expect(found.filter((f) => ["pick-now-empty", "empty-dead-shop", "action-without-item"].includes(f.rule))).toEqual([]);
+    // Every shop item's exact icon is on the site, so no tile has to guess a path.
+    const kinds = await (await request.get("/data/damage-types.json")).json();
+    const icons = Object.entries((kinds.icons ?? {}) as Record<string, string>);
+    expect(icons.length, "damage-types.json lists item icons").toBeGreaterThan(100);
+    expect(Object.keys(kinds.recipes).filter((id) => !kinds.icons[id]), "shop items without an icon").toEqual([]);
+    const missing: string[] = [];
+    for (const [id, u] of icons) if ((await request.get(u)).status() !== 200) missing.push(`${id} ${u}`);
+    expect(missing, "item icons that don't load").toEqual([]);
     expect(errors, "script errors").toEqual([]);
   });
 });

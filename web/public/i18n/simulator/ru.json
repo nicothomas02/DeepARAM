@@ -316,5 +316,12 @@
  "1: item actives and item and augment cooldowns are up at a fight's start as often as in real games (by cooldown length); 0: always": "1: активные эффекты предметов и перезарядки предметов и аугментов готовы в начале боя так же часто, как в настоящих играх (по длине перезарядки); 0: всегда",
  "1: your ultimate is up at a fight's start as often as in real games (by its cooldown, at most r_ready_chance); 0: r_ready_chance of the time": "1: ваше умение суперудара готово в начале боя так же часто, как в настоящих играх (по его перезарядке, не более r_ready_chance); 0: в r_ready_chance случаев",
  "Allies' damage on the enemies in your fight (share of the reference allies', ally_reference); an enemy they finish within 3 s of your hit is your takedown (assist)": "Урон союзников по врагам в вашем бою (доля урона эталонных союзников, ally_reference); враг, которого они добивают в течение 3 с после вашего удара, засчитывается вам (содействие)",
- "Mark (summoner spell): taken by this share of the champion's players who take it in real games, thrown on its cooldown for true damage": "Mark (заклинание призывателя): его берёт такая доля игроков чемпиона, какая берёт его в настоящих играх; бросается по перезарядке и наносит чистый урон"
+ "Mark (summoner spell): taken by this share of the champion's players who take it in real games, thrown on its cooldown for true damage": "Mark (заклинание призывателя): его берёт такая доля игроков чемпиона, какая берёт его в настоящих играх; бросается по перезарядке и наносит чистый урон",
+ "Team size": "Размер команды",
+ "Fill both teams with random champions": "Заполнить обе команды случайными чемпионами",
+ "Leaderboards": "Таблицы лидеров",
+ "Simulated builds": "Смоделированные сборки",
+ "Tuning": "Настройка",
+ "Accuracy": "Точность",
+ "How it works": "Как это работает"
 }

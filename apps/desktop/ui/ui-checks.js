@@ -167,6 +167,37 @@
         add("needless-scroll", "flag", "A box always shows a scroll bar (overflow: scroll) though its content fits", el);
     }
 
+    // 10. Fresh-eyes pass 2026-12-05 (Nico 2026-12-03: over-flag). Each is a "warn" or "flag": none can fail a test.
+    // A champion's internal id instead of its name ("Belveth", "Monkey King": Aurora's champion select 2026-12-04).
+    const RAW_CHAMP = /\b(Belveth|Chogath|Kaisa|Khazix|KSante|KogMaw|RekSai|Velkoz|Monkey ?King|Dr ?Mundo|FiddleSticks|Leblanc)\b/;
+    for (const el of leaves) {
+      const own = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(" ");
+      const m = RAW_CHAMP.exec(own);
+      if (m) add("champion-id-shown", "warn", `Shows the champion id "${m[1]}" instead of its name`, el);
+    }
+    // The dead-shop box with nothing in it: its item pictures all failed and were dropped (Janna 8:09 2026-12-04).
+    for (const el of doc.querySelectorAll(".deadshop")) if (visible(el) && !hasPicture(el) && !text(el)) add("empty-dead-shop", "warn", "The green buy-now box is empty: no item to buy shows", el);
+    // "Buy" or "Sell" with no item after it (Janna 0:05 2026-12-04: the item's picture didn't load).
+    for (const el of doc.querySelectorAll("#items .cue, #quick .cue")) if (visible(el) && /^(Buy|Sell)$/i.test(text(el)) && !hasPicture(el)) add("action-without-item", "warn", `"${text(el)}" with no item after it`, el);
+    // "Pick now" over no cards: right after a pick (Aurora 0:23), or with every augment taken (Janna 18:50, level 18).
+    const augHead = doc.getElementById("augHead");
+    if (augHead && visible(augHead) && /^(Pick now|Augment offer)$/i.test(text(augHead)) && ![...doc.querySelectorAll("#augs .offer .card")].some(visible))
+      add("pick-now-empty", "warn", `The heading says "${text(augHead)}" but no augment card is on screen`, augHead);
+    // A word split across two lines ("Stormsurg / e" in the champion page's Full build, 2026-12-05).
+    let wordsSeen = 0;
+    for (const el of leaves) {
+      if (wordsSeen > 3000) break;
+      for (const n of el.childNodes) {
+        if (n.nodeType !== 3) continue;
+        const s = n.textContent ?? "", re = /[^\s\-–—/]{5,}/g;
+        for (let m; (m = re.exec(s)) && wordsSeen++ <= 3000;) {
+          const r = doc.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+          const lines = new Set([...r.getClientRects()].filter((b) => b.width > 1).map((b) => Math.round(b.top)));
+          if (lines.size > 1) { add("word-broken", "flag", `"${m[0]}" is split across two lines`, el); break; }
+        }
+      }
+    }
+
     // 7. Augment offer: one clear call per card, and the line under the cards agrees with the cards.
     const read = readAsPlayer(doc);
     for (const p of read.confused) add("player-confused", "error", p);

@@ -391,5 +391,10 @@
  "Recommended": "추천",
  "Most popular": "가장 인기",
  "Over 100% crit": "치명타 100% 초과",
- "Sell in this order, left first, for a non-crit item": "왼쪽부터 이 순서로 팔고 치명타 없는 아이템으로 교체"
+ "Sell in this order, left first, for a non-crit item": "왼쪽부터 이 순서로 팔고 치명타 없는 아이템으로 교체",
+ "estimated": "추정",
+ "estimated, few games": "추정, 게임 수 적음",
+ "Search champions": "챔피언 검색",
+ "Class": "클래스",
+ "No champion matches.": "일치하는 챔피언이 없습니다."
 }

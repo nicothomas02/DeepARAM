@@ -69,6 +69,69 @@ pub struct State {
     /// Champions this player can play (owned or in the free rotation), read once per champion select: only those can
     /// be taken from the bench or come from a reroll.
     playable: Option<Vec<i64>>,
+    /// Each player's champion held steady for the game, and your skill points (Steady).
+    steady: Steady,
+}
+
+/// Each player's champion, steady for the whole game (unusual kits audit 2026-12-05): Live Client Data reports a
+/// possessing Viego as the champion he took, so a raw read would switch your build (and reset the augment tracker)
+/// or count an enemy Viego as a second copy of his victim. The name seen on the most game-clock ticks wins, so a short
+/// possession never outvotes the rest of the game. Skill points stay at their highest seen and don't move while you're
+/// possessing (Viego's borrowed abilities, Sylas's stolen R). A clock that runs back past 30 s is a new game.
+/// Same rule as the native overlay (apps/native/core/live_game.js).
+#[derive(Default)]
+pub struct Steady {
+    t: f64,
+    names: HashMap<String, HashMap<String, u32>>,
+    skills: Option<Vec<u64>>,
+}
+
+impl Steady {
+    /// Counts this tick's champion names once per game-clock value.
+    pub fn tick(&mut self, t: f64, players: &[Value]) {
+        if t == self.t {
+            return;
+        }
+        if t + 30.0 < self.t {
+            *self = Steady::default();
+        }
+        self.t = t;
+        for p in players {
+            let key = player_key(p);
+            let name = p.get("rawChampionName").and_then(Value::as_str).and_then(champion_alias);
+            if let Some(name) = name.filter(|_| !key.is_empty()) {
+                *self.names.entry(key).or_default().entry(name.to_owned()).or_default() += 1;
+            }
+        }
+    }
+    /// The player's champion: the name seen most this game (a tie goes to the alphabetically first), else the raw one.
+    pub fn champ(&self, p: &Value) -> String {
+        let raw =
+            p.get("rawChampionName").and_then(Value::as_str).and_then(champion_alias).unwrap_or_default().to_owned();
+        self.names
+            .get(&player_key(p))
+            .and_then(|m| m.iter().max_by(|a, b| a.1.cmp(b.1).then_with(|| b.0.cmp(a.0))).map(|(n, _)| n.clone()))
+            .unwrap_or(raw)
+    }
+    /// Skill points that never go down in a game, held while possessing.
+    pub fn skills(&mut self, now: Vec<u64>, possessed: bool) -> Vec<u64> {
+        let out = match &self.skills {
+            Some(last) if possessed => last.clone(),
+            Some(last) => now.iter().enumerate().map(|(i, v)| (*v).max(last.get(i).copied().unwrap_or(0))).collect(),
+            None => now,
+        };
+        self.skills = Some(out.clone());
+        out
+    }
+}
+
+fn player_key(p: &Value) -> String {
+    p.get("riotId")
+        .and_then(Value::as_str)
+        .filter(|s| !s.is_empty())
+        .or_else(|| p.get("summonerName").and_then(Value::as_str))
+        .unwrap_or_default()
+        .to_owned()
 }
 
 /// "Win" or "Lose" from the client's end-of-game stats (/lol-end-of-game/v1/eog-stats-block).
@@ -564,7 +627,15 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
         s.live_sig = row_sig(row);
     }
     let team = row.get("team").and_then(Value::as_str).unwrap_or_default().to_owned();
-    let champ = row.get("rawChampionName").and_then(Value::as_str).and_then(champion_alias).unwrap_or_default();
+    let steady = {
+        let s = app.state::<Shared>();
+        let mut s = s.lock().unwrap();
+        s.steady.tick(t, &players);
+        // a snapshot of the names (cheap: ten players), so the rest of the read needs no lock
+        Steady { t: s.steady.t, names: s.steady.names.clone(), skills: None }
+    };
+    let raw_champ = row.get("rawChampionName").and_then(Value::as_str).and_then(champion_alias).unwrap_or_default();
+    let champ = steady.champ(row);
     // In inventory slot order: Weapon of Destiny, King Me and Ornn's Masterwork upgrade the first Legendary in slots 1-6.
     let items_of = |p: &Value| -> Vec<i64> {
         let mut rows: Vec<(i64, i64)> = p
@@ -586,10 +657,7 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
     let enemies: Vec<Value> = players
         .iter()
         .filter(|p| p.get("team").and_then(Value::as_str).is_some_and(|x| x != team))
-        .map(|p| {
-            let champ = p.get("rawChampionName").and_then(Value::as_str).and_then(champion_alias).unwrap_or_default();
-            json!({ "champ": champ, "items": items_of(p), "level": p.get("level").and_then(Value::as_u64).unwrap_or(0) })
-        })
+        .map(|p| json!({ "champ": steady.champ(p), "items": items_of(p), "level": p.get("level").and_then(Value::as_u64).unwrap_or(0) }))
         .collect();
     // Teammates' champions, items and levels: Ornn's Masterwork upgrades (the slot-1 cue), and an ally's anti-heal
     // counting toward yours (the engine ignores items where it doesn't use them).
@@ -599,10 +667,7 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
             p.get("team").and_then(Value::as_str).is_some_and(|x| x == team)
                 && !std::ptr::eq(*p as *const Value, row as *const Value)
         })
-        .map(|p| {
-            let champ = p.get("rawChampionName").and_then(Value::as_str).and_then(champion_alias).unwrap_or_default();
-            json!({ "champ": champ, "items": items_of(p), "level": p.get("level").and_then(Value::as_u64).unwrap_or(0) })
-        })
+        .map(|p| json!({ "champ": steady.champ(p), "items": items_of(p), "level": p.get("level").and_then(Value::as_u64).unwrap_or(0) }))
         .collect();
     let skills: Vec<u64> = ["Q", "W", "E", "R"]
         .iter()
@@ -612,6 +677,7 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
                 .unwrap_or(0)
         })
         .collect();
+    let skills = app.state::<Shared>().lock().unwrap().steady.skills(skills, raw_champ != champ);
     let stats: Vec<f64> = ["critChance", "attackSpeed", "abilityHaste"]
         .iter()
         .map(|k| data.get("activePlayer").and_then(|p| p.get("championStats")?.get(*k)?.as_f64()).unwrap_or(0.0))
@@ -631,6 +697,8 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
         "enemies": enemies,
         "allies": allies,
         "gold": data.get("activePlayer").and_then(|p| p.get("currentGold")?.as_f64()).unwrap_or(0.0),
+        // Elixirs running now (item ids, from the gold and stat jumps: ingame.rs), so the shop advice skips them.
+        "elixirs": app.state::<ingame::Shared>().lock().unwrap().elixirs_on(),
         // For the stat-cap guard: crit chance, attack speed and ability haste as the game reports them.
         "stats": stats,
         // Points in Q, W, E and R, for the skill-up note.
@@ -795,6 +863,34 @@ pub fn watch(app: AppHandle) {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn viego_stays_viego_while_possessing() {
+        let tick = |me: &str, foe: &str| {
+            vec![
+                json!({"riotId": "Me#1", "rawChampionName": format!("game_character_displayname_{me}")}),
+                json!({"riotId": "Foe#1", "rawChampionName": format!("game_character_displayname_{foe}")}),
+            ]
+        };
+        let mut st = Steady::default();
+        for t in 1..=60 {
+            st.tick(t as f64, &tick("Viego", "Sylas"));
+        }
+        assert_eq!(st.skills(vec![3, 1, 1, 1], false), vec![3, 1, 1, 1]);
+        for t in 61..=70 {
+            st.tick(t as f64, &tick("Malphite", "Sylas"));
+        }
+        let now = tick("Malphite", "Sylas");
+        assert_eq!(st.champ(&now[0]), "Viego");
+        assert_eq!(st.champ(&now[1]), "Sylas");
+        // possessing: the borrowed abilities' levels don't count; back as Viego, levels never drop (Sylas's stolen R)
+        assert_eq!(st.skills(vec![0, 0, 0, 0], true), vec![3, 1, 1, 1]);
+        assert_eq!(st.skills(vec![3, 2, 1, 0], false), vec![3, 2, 1, 1]);
+        // a new game (clock back to the start) forgets it all
+        st.tick(2.0, &tick("Ornn", "Jinx"));
+        assert_eq!(st.champ(&tick("Ornn", "Jinx")[0]), "Ornn");
+        assert_eq!(st.skills(vec![1, 0, 0, 0], false), vec![1, 0, 0, 0]);
+    }
+
     #[test]
     fn scoreboard_change_is_seen_but_gold_and_time_are_not() {
         let row = |item: i64, level: u64, dead: bool, kills: u64| {

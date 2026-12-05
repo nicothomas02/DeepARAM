@@ -316,5 +316,12 @@
  "1: item actives and item and augment cooldowns are up at a fight's start as often as in real games (by cooldown length); 0: always": "1：装备主动效果以及装备和强化符文的冷却在战斗开始时就绪的频率与真实对局相同（按冷却长度）；0：始终就绪",
  "1: your ultimate is up at a fight's start as often as in real games (by its cooldown, at most r_ready_chance); 0: r_ready_chance of the time": "1：你的终极技能在战斗开始时就绪的频率与真实对局相同（按其冷却，最多 r_ready_chance）；0：r_ready_chance 的时间就绪",
  "Allies' damage on the enemies in your fight (share of the reference allies', ally_reference); an enemy they finish within 3 s of your hit is your takedown (assist)": "队友对你战斗中敌人造成的伤害（参考队友伤害的比例，ally_reference）；在你命中后 3 秒内被他们击杀的敌人算作你的参与击杀（助攻）",
- "Mark (summoner spell): taken by this share of the champion's players who take it in real games, thrown on its cooldown for true damage": "Mark（召唤师技能）：按真实对局中携带它的该英雄玩家比例携带，冷却好就投掷，造成真实伤害"
+ "Mark (summoner spell): taken by this share of the champion's players who take it in real games, thrown on its cooldown for true damage": "Mark（召唤师技能）：按真实对局中携带它的该英雄玩家比例携带，冷却好就投掷，造成真实伤害",
+ "Team size": "队伍人数",
+ "Fill both teams with random champions": "用随机英雄填满两队",
+ "Leaderboards": "排行榜",
+ "Simulated builds": "模拟出装",
+ "Tuning": "调校",
+ "Accuracy": "准确度",
+ "How it works": "工作原理"
 }

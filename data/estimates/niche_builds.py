@@ -211,11 +211,22 @@ def main():
                 # its share of the champion's legendary buys, as the page's usual builds: its most bought item's share
                 # can be the main build's (Dusk and Dawn, 83% of Xin Zhao's games, is in his on-hit core)
                 good, share = played, buys.get(x, 0)
-            core = [r["id"] for r in good[:3]]
+            # Its own items first: those that win more (or that its players build), then the champion's other items of
+            # this style, most played first (rated ones, then rare ones); only then the main build's items, this style's
+            # before its kin's. Before 2026-12-05 the rest came straight from the main build, so crit Katarina (Yun Tal,
+            # Kraken) ended in her fighter build's Maw of Malmortius and all of a champion's niche tabs shared one ending.
+            mains = mainb.get("core", []) + mainb.get("later", [])
+            own = [r["id"] for r in good] + [r["id"] for r in sorted(rows, key=lambda r: -r["games"]) if r not in good]
+            # then this style's items its players buy too rarely to rate (under MIN_GAMES), most played first
+            rare = [i for i, (g, _) in sorted(its.items(), key=lambda kv: -kv[1][0])
+                    if i in legend and g > 0 and main_style(i, styles) == x]
+            order = own + rare + [i for i in mains if fits([i], x, styles)] + [i for i in mains if fits([i], x, styles, kin=True)]
+            order = list(dict.fromkeys(order))
+            core = order[:3]
             for i in mainb.get("core", []):
                 if len(core) < 3 and i not in core:
-                    core.append(i)
-            later = [r["id"] for r in good[3:]] + [i for i in mainb.get("core", []) + mainb.get("later", []) if i not in core]
+                    core.append(i)  # a style with fewer than three items of its own leans on the main core
+            later = [i for i in order if i not in core]
             g_all = sum(r["games"] for r in good)
             wr = sum(r["win_rate"] * r["games"] for r in good) / g_all
             trig = sorted(((pulls[a][x][0], a) for a in pool.get(ch, set()) if x in pulls.get(a, {})), reverse=True)

@@ -3,7 +3,8 @@
   // Must match the Worker's name in the dashboard (renamed from aram-mayhem in place, so it kept
   // its domains, databases and secrets), or Workers Builds refuses to deploy.
   "name": "deeparam",
-  "main": ".open-next/worker.js",
+  // OpenNext's worker plus a scheduled handler (cloudflare-worker.js): the uptime cron below.
+  "main": "cloudflare-worker.js",
   "compatibility_date": "2026-09-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
@@ -11,6 +12,9 @@
     "binding": "ASSETS"
   },
   "observability": { "enabled": true },
+  // Uptime (2026-12-05): at :07 and :37 the Worker asks GitHub to run the Uptime workflow (.github/workflows/uptime.yml),
+  // which GitHub's own schedule mostly skipped. Needs the GITHUB_TOKEN Worker secret (already used by lib/admin.ts).
+  "triggers": { "crons": ["7,37 * * * *"] },
   // Per-visitor limits used by src/middleware.ts (per minute, per Cloudflare location). The ids only
   // need to be unique in the account.
   "ratelimits": [

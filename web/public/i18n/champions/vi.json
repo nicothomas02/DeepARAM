@@ -391,5 +391,10 @@
  "Recommended": "Đề xuất",
  "Most popular": "Phổ biến nhất",
  "Over 100% crit": "Trên 100% chí mạng",
- "Sell in this order, left first, for a non-crit item": "Bán theo thứ tự này, từ trái sang, để mua món không có chí mạng"
+ "Sell in this order, left first, for a non-crit item": "Bán theo thứ tự này, từ trái sang, để mua món không có chí mạng",
+ "estimated": "ước tính",
+ "estimated, few games": "ước tính, ít trận",
+ "Search champions": "Tìm tướng",
+ "Class": "Lớp",
+ "No champion matches.": "Không có tướng nào phù hợp."
 }

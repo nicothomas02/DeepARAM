@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { buzz } from "@/lib/haptics";
 import { setParams } from "@/lib/url-state";
 import { useT } from "./I18n";
@@ -39,7 +40,11 @@ export default function SubTabs({
     };
     sync();
     window.addEventListener("popstate", sync);
-    return () => window.removeEventListener("popstate", sync);
+    window.addEventListener("deeparam-tab-url", sync);
+    return () => {
+      window.removeEventListener("popstate", sync);
+      window.removeEventListener("deeparam-tab-url", sync);
+    };
   }, [tabs]);
   // On a phone the tab row scrolls sideways: keep the open tab in view (a deep link to the last tab used to land with
   // it off screen). Only the row scrolls, never the page.
@@ -54,6 +59,9 @@ export default function SubTabs({
   }, [active]);
   return (
     <div className="subtabs">
+      <Suspense fallback={null}>
+        <UrlTab />
+      </Suspense>
       <div className="subtab-list" role="tablist" ref={list}>
         {tabs.map((t) => (
           <button
@@ -85,4 +93,15 @@ export default function SubTabs({
       ))}
     </div>
   );
+}
+
+// The open tab follows the address on every in-site navigation too: a plain /tier-list link clicked while Fun builds
+// is open changed the address but left Fun builds selected (Nico 2026-12-05). useSearchParams sees router links and
+// history.pushState alike; it sits in its own Suspense boundary so the prerendered panels don't wait for it.
+function UrlTab() {
+  const tab = useSearchParams().get("tab");
+  useEffect(() => {
+    dispatchEvent(new Event("deeparam-tab-url"));
+  }, [tab]);
+  return null;
 }

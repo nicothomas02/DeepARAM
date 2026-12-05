@@ -57,7 +57,7 @@ for cid, rows in niche.items():
         tz = r.get("trigger_z") or {}
         aug = None
         for t in sorted(r["triggers"], key=lambda t: -tz.get(str(t), 0)):
-            aug = by_id.get(t) or by_id.get(t - 1000) or by_id.get(t + 1000)
+            aug = by_id.get(t)  # exact id only: t +- 1000 is another augment (Sonic Boom 1076 is not Stay Resolute 2076)
             if aug: break
         a6, n6 = items6(main), items6(r)
         main_style[(cid, r["style"])] = main["style"]
@@ -65,7 +65,7 @@ for cid, rows in niche.items():
             jobs.append((cid, champ, r["style"], a6, n6, aug))
             # per trigger (augmentShiftsBuild): the gap with each modeled trigger vs with none
             for t in r["triggers"]:
-                k = by_id.get(t) or by_id.get(t - 1000) or by_id.get(t + 1000)
+                k = by_id.get(t)
                 per.append((cid, champ, r["style"], a6, n6, k, t))
             per.append((cid, champ, r["style"], a6, n6, None, 0))
 

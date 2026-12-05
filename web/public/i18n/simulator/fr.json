@@ -316,5 +316,12 @@
  "1: item actives and item and augment cooldowns are up at a fight's start as often as in real games (by cooldown length); 0: always": "1 : les actifs d'objets et les délais de récupération des objets et augments sont prêts en début de combat aussi souvent que dans les vraies parties (selon la durée du délai) ; 0 : toujours",
  "1: your ultimate is up at a fight's start as often as in real games (by its cooldown, at most r_ready_chance); 0: r_ready_chance of the time": "1 : ton ultime est prêt en début de combat aussi souvent que dans les vraies parties (selon son délai de récupération, au plus r_ready_chance) ; 0 : r_ready_chance du temps",
  "Allies' damage on the enemies in your fight (share of the reference allies', ally_reference); an enemy they finish within 3 s of your hit is your takedown (assist)": "Dégâts des alliés sur les ennemis de ton combat (part de ceux des alliés de référence, ally_reference) ; un ennemi qu'ils achèvent dans les 3 s suivant ton coup compte comme ton élimination (assistance)",
- "Mark (summoner spell): taken by this share of the champion's players who take it in real games, thrown on its cooldown for true damage": "Mark (sort d'invocateur) : pris par cette part des joueurs du champion qui le prennent dans les vraies parties, lancé à chaque récupération pour des dégâts bruts"
+ "Mark (summoner spell): taken by this share of the champion's players who take it in real games, thrown on its cooldown for true damage": "Mark (sort d'invocateur) : pris par cette part des joueurs du champion qui le prennent dans les vraies parties, lancé à chaque récupération pour des dégâts bruts",
+ "Team size": "Taille d'équipe",
+ "Fill both teams with random champions": "Remplir les deux équipes de champions au hasard",
+ "Leaderboards": "Classements",
+ "Simulated builds": "Builds simulés",
+ "Tuning": "Réglage",
+ "Accuracy": "Précision",
+ "How it works": "Comment ça marche"
 }
