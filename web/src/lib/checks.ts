@@ -42,6 +42,8 @@ export type Finding = {
   practice: string | null;
   /** Bug finder: how to try it in game. */
   test: string | null;
+  /** A merged card's per-champion line (champion alias -> its own "In game" text), shown on the champion's icon. */
+  perChampion?: Record<string, string>;
 };
 export type Checks = { patch: string; traps: Finding[]; bugs: Finding[] };
 
@@ -84,6 +86,43 @@ let cache: Checks | null = null;
 export function checks(): Checks {
   if (cache) return cache;
   const data = readRepoJson<Data>("data/checks/findings.json");
-  cache = { patch: data?.patch ?? "", traps: (data?.traps ?? []).map(shape), bugs: (data?.bugs ?? []).map(shape) };
+  cache = { patch: data?.patch ?? "", traps: mergeSimTraps((data?.traps ?? []).map(shape)), bugs: (data?.bugs ?? []).map(shape) };
   return cache;
+}
+
+/** The same simulator trap on several champions (Berserker's Greaves on Draven, Kayle, Master Yi and Yunara) becomes
+ *  one card with every champion's icon; each champion's own real-game line shows on its icon (2026-12-05 site sweep:
+ *  four near-identical cards). Other kinds stay one card each. */
+export function mergeSimTraps(list: Finding[]): Finding[] {
+  const key = (f: Finding) => (f.kind === "sim" && f.champions.length === 1 ? `${f.status}|${f.items.map((i) => i.id).join()}|${f.augments.map((a) => a.id).join()}` : null);
+  const groups = new Map<string, Finding[]>();
+  for (const f of list) {
+    const k = key(f);
+    if (k) groups.set(k, [...(groups.get(k) ?? []), f]);
+  }
+  const out: Finding[] = [];
+  const done = new Set<string>();
+  for (const f of list) {
+    const k = key(f);
+    const g = k ? groups.get(k)! : [f];
+    if (g.length < 2) {
+      out.push(f);
+      continue;
+    }
+    if (done.has(k!)) continue;
+    done.add(k!);
+    const what = [...g[0].items, ...g[0].augments].map((x) => x.name).join(" + ");
+    const points = g.map((x) => /([\d.]+) points/.exec(x.practice ?? "")?.[1]).filter((x): x is string => !!x).map(Number);
+    const lo = Math.min(...points), hi = Math.max(...points);
+    out.push({
+      ...g[0],
+      id: `${g[0].id}-and-${g.length - 1}`,
+      title: `${what} on ${g.length} champions`,
+      champions: g.flatMap((x) => x.champions),
+      theory: `The Simulator puts ${what} in these champions' best builds: in a fight it adds more than the items it beats.`,
+      practice: points.length === g.length ? `In real games, their builds with ${what} win ${lo === hi ? lo.toFixed(1) : `${lo.toFixed(1)} to ${hi.toFixed(1)}`} points less often than their builds without it.` : g[0].practice,
+      perChampion: Object.fromEntries(g.map((x) => [x.champions[0].id, x.practice ?? ""])),
+    });
+  }
+  return out;
 }

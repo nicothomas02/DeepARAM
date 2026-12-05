@@ -393,5 +393,8 @@
  "Over 100% crit": "Acima de 100% de crítico",
  "Sell in this order, left first, for a non-crit item": "Venda nesta ordem, da esquerda, por um item sem crítico",
  "estimated": "estimado",
- "estimated, few games": "estimado, poucas partidas"
+ "estimated, few games": "estimado, poucas partidas",
+ "Search champions": "Buscar campeões",
+ "Class": "Classe",
+ "No champion matches.": "Nenhum campeão corresponde."
 }

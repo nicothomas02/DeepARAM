@@ -662,5 +662,6 @@
  "Earthwake makes every hop leave a trail that blows up for physical damage that scales with bonus Attack Damage, once a second per enemy, which is exactly her hop speed. Glass Cannon, Giant Slayer and Hand of Baron make every explosion bigger.": "大地苏醒让每次跳跃都留下一条会爆炸的轨迹，造成随额外攻击力成长的物理伤害，每个敌人每秒一次，刚好和她的跳跃速度一致。玻璃大炮、巨人杀手和男爵之手让每次爆炸更大。",
  "The trail is physical and scales with bonus AD, so she buys six swords. Serylda's Grudge cuts their armor by a third, then the Lethality on Youmuu's Ghostblade, Umbral Glaive and Axiom Arc wipes out the rest.": "轨迹造成的是物理伤害，吃额外攻击力加成，所以她出六把剑。赛瑞尔达的怨恨削掉敌人三分之一护甲，再用幽梦之灵、黯影阔剑和公理圆弧的穿甲把剩下的清空。",
  "Reduce max Health by 30%. Deal extra damage as true damage.": "最大生命值降低30%。额外伤害转为真实伤害。",
- "Become tiny, gain 20% Movement Speed, and deal between 10% and 30% bonus damage to champions based on how much larger they are than you.": "变小，获得20%移动速度，并根据对方比你大多少，对英雄造成10%到30%的额外伤害。"
+ "Become tiny, gain 20% Movement Speed, and deal between 10% and 30% bonus damage to champions based on how much larger they are than you.": "变小，获得20%移动速度，并根据对方比你大多少，对英雄造成10%到30%的额外伤害。",
+ "Tap a slot to empty it": "点按栏位即可清空"
 }

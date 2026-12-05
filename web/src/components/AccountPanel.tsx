@@ -131,6 +131,9 @@ export default function AccountPanel({ children }: { children?: React.ReactNode 
     const a = await fetch("/api/account", { cache: "no-store" }).then((r) => r.json()).catch(() => null);
     setProviders(Array.isArray(a?.providers) ? a.providers : []);
     setAccount(a?.signedIn ? a : null);
+    // The page title follows (AccountTitle): "My Stats" signed in, "Sign in" signed out (2026-12-05 site sweep).
+    (window as { deeparamSignedIn?: boolean }).deeparamSignedIn = Boolean(a?.signedIn);
+    window.dispatchEvent(new Event(SIGNED_IN_EVENT));
   }, []);
 
   useEffect(() => {
@@ -798,4 +801,19 @@ function DeleteCard({ account, refresh }: { account: Account; refresh: () => Pro
       </details>
     </section>
   );
+}
+
+const SIGNED_IN_EVENT = "deeparam-signed-in";
+
+/** The account page's title: "My Stats" once signed in, "Sign in" while signed out (it read My Stats for both). */
+export function AccountTitle() {
+  const t = useT("account");
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
+  useEffect(() => {
+    const read = () => setSignedIn((window as { deeparamSignedIn?: boolean }).deeparamSignedIn ?? null);
+    read();
+    window.addEventListener(SIGNED_IN_EVENT, read);
+    return () => window.removeEventListener(SIGNED_IN_EVENT, read);
+  }, []);
+  return <>{signedIn === false ? t("Sign in") : t("My Stats")}</>;
 }

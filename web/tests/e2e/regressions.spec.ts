@@ -188,3 +188,54 @@ test("old 2v2 and Teamfight links open the Fight tab at that size", async ({ pag
   await expect(frame.locator("#allies .slot")).toHaveCount(5);
   await expect(frame.locator("#foes .slot")).toHaveCount(5);
 });
+
+// 2026-12-05 (Nico: "compact icon grid + search"): /champions has a search box and a class filter, and on phones the
+// tiles are icons with the tier on the corner instead of 173 full-width rows. Every champion link stays in the page.
+test("champions A to Z: search and class filter, icon grid on phones", async ({ page }) => {
+  await page.goto("/champions");
+  const tiles = page.locator(".champ-index li");
+  const all = await tiles.count();
+  expect(all).toBeGreaterThan(150);
+  await page.getByRole("searchbox").fill("ahr");
+  await expect(page.locator(".champ-index li:visible")).toHaveCount(1);
+  await expect(page.locator('.champ-index li:visible a[href="/champions/Ahri"]')).toBeVisible();
+  await page.getByRole("searchbox").fill("");
+  await page.locator(".champ-index-roles button", { hasText: "Marksman" }).click();
+  await expect(page).toHaveURL(/role=Marksman/);
+  const shown = await page.locator(".champ-index li:visible").count();
+  expect(shown).toBeGreaterThan(10);
+  expect(shown).toBeLessThan(all / 2);
+  await expect(tiles).toHaveCount(all);
+  if (test.info().project.name === "phone") {
+    const box = await page.locator(".champ-index li:visible a").first().boundingBox();
+    expect(box?.width ?? 999).toBeLessThan(80);
+  }
+});
+
+// 2026-12-05 (Nico: "icon links, text on tap"): Home's three text cards are a row of icon links. On a touch screen the
+// first tap shows the text and the second opens the page.
+test("Home's icon links show their text first on a tap", async ({ page }) => {
+  test.skip(test.info().project.name !== "phone");
+  await page.goto("/");
+  const sim = page.locator('.home-pillars a[href="/simulator"]');
+  await expect(sim).toHaveAttribute("aria-label", /fight simulator/i);
+  await sim.tap();
+  await expect(page.locator(".home-pillar-tip")).toContainText("3D replay");
+  await expect(page).toHaveURL(/\/$/);
+  await sim.tap();
+  await expect(page).toHaveURL(/\/simulator/);
+});
+
+// 2026-12-05: on a touch screen the first tap on a tier card champion opened its page (the page-transition click
+// handler ran before the card's own). The first tap selects it; the second opens it.
+test("Home tier card: the first tap selects a champion, the second opens it", async ({ page }) => {
+  test.skip(test.info().project.name !== "phone");
+  await page.goto("/");
+  const icon = page.locator(".snap-grid a").nth(2);
+  const href = await icon.getAttribute("href");
+  await icon.tap();
+  await expect(icon).toHaveClass(/\bon\b/);
+  await expect(page).toHaveURL(/\/$/);
+  await icon.tap();
+  await expect(page).toHaveURL(new RegExp(`${href}$`));
+});

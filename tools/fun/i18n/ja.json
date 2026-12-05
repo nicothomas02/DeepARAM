@@ -662,5 +662,6 @@
  "Earthwake makes every hop leave a trail that blows up for physical damage that scales with bonus Attack Damage, once a second per enemy, which is exactly her hop speed. Glass Cannon, Giant Slayer and Hand of Baron make every explosion bigger.": "アースウェイクで、ホップのたびに軌跡が爆発し、増加攻撃力に応じた物理ダメージを敵ごとに1秒に1回与える。ちょうど彼女のホップの間隔と同じ。グラスキャノン、ジャイアント スレイヤー、バロンの牙で爆発がさらに大きくなる。",
  "The trail is physical and scales with bonus AD, so she buys six swords. Serylda's Grudge cuts their armor by a third, then the Lethality on Youmuu's Ghostblade, Umbral Glaive and Axiom Arc wipes out the rest.": "軌跡は物理ダメージで増加攻撃力に比例するので、剣を6本買う。セリルダの怨恨で相手のアーマーを3分の1削り、妖夢の霊剣、アンブラル グレイブ、アクシオム アークの固定物理防御貫通で残りを吹き飛ばす。",
  "Reduce max Health by 30%. Deal extra damage as true damage.": "最大体力が30%減少する。追加ダメージが確定ダメージになる。",
- "Become tiny, gain 20% Movement Speed, and deal between 10% and 30% bonus damage to champions based on how much larger they are than you.": "小さくなり、移動速度が20%増加する。自分より大きいチャンピオンに対して、そのサイズ差に応じて10%～30%の追加ダメージを与える。"
+ "Become tiny, gain 20% Movement Speed, and deal between 10% and 30% bonus damage to champions based on how much larger they are than you.": "小さくなり、移動速度が20%増加する。自分より大きいチャンピオンに対して、そのサイズ差に応じて10%～30%の追加ダメージを与える。",
+ "Tap a slot to empty it": "スロットをタップして空にする"
 }
