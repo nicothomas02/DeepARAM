@@ -115,6 +115,8 @@ td.who { font-family: var(--body); }
 .tick.enemy img { border-color: var(--hp-low); }
 .axis { display: flex; justify-content: space-between; font: 500 10.5px var(--mono); color: var(--muted); }
 .note { color: var(--muted); font-size: 12px; max-width: 80ch; }
+.how summary { cursor: pointer; }
+.how p { margin: 6px 0 0; }
 [hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .status.busy::before { animation: none; } }
 /* Phones: 16px text in boxes, so iPhone Safari doesn't zoom in when one is tapped. */
@@ -137,13 +139,15 @@ td.who { font-family: var(--body); }
         </span>
       </span>
       <button id="popularTeams" type="button" title="Both teams as the lineups seen most often in real games">Most popular teams</button>
+      <button id="randomBoth" type="button" title="Fill both teams with random champions">Random</button>
       <button id="runTeam" class="primary" type="button" disabled>Simulate the fight</button>
     </div>
   </header>
-  <p class="note">Pick both teams. They start as the lineups seen most often in real games, built from the champions most
+  <details class="note how"><summary>How it works</summary>
+    <p>Pick both teams. They start as the lineups seen most often in real games, built from the champions most
     often played together; Randomize fills a team with random champions. Each champion starts with its most popular build;
     open a champion's build to change it. Every champion fights the other team on its own, then the two teams trade that
-    damage at once, with front-liners soaking their usual share. Each matchup runs 300 times.</p>
+    damage at once, with front-liners soaking their usual share. Each matchup runs 300 times.</p></details>
   <div class="status" id="status" role="status">Loading the simulator…</div>
   <div class="teams">
     <section class="card" aria-labelledby="allyTitle">
@@ -180,6 +184,6 @@ td.who { font-family: var(--body); }
 </main>
 <script>window.REPLAY_VERSION = "108";</script>
 <script src="i18n.js?v=82"></script>
-<script src="team.js?v=83"></script>
+<script src="team.js?v=84"></script>
 </body>
 </html>

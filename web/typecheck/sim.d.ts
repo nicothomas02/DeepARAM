@@ -395,6 +395,7 @@ interface SimTeamElements {
   patchSel: HTMLSelectElement;
   runTeam: HTMLButtonElement;
   popularTeams: HTMLButtonElement;
+  randomBoth: HTMLButtonElement;
   randomAllies: HTMLButtonElement;
   randomFoes: HTMLButtonElement;
   result: HTMLElement;

@@ -90,16 +90,18 @@ test("tier list table fits a phone", async ({ page }, info) => {
   expect(cut).toBe(0);
   const nameCol = await scroll.locator("thead th.pin").evaluate((th) => th.getBoundingClientRect().width);
   expect(nameCol).toBeGreaterThan(130);
-  // Every stat is one table now; the extra columns drop out on phones, the measured win rate stays.
-  await expect(scroll.locator("thead th", { hasText: "Raw win rate" })).toBeInViewport();
+  // Every stat is one table now; the extra columns drop out on phones, DeepScore and the pick rate stay.
+  await expect(scroll.locator("thead th", { hasText: "Pick rate" })).toBeInViewport();
 
   // No separate sort menu: the column headers sort, both ways.
   await expect(page.locator("#panel-champions .table-sort")).toHaveCount(0);
-  await scroll.locator("thead th", { hasText: "Raw win rate" }).click();
-  await expect(page).toHaveURL(/sort=win_rate\.(desc|asc)/);
-  const desc = /sort=win_rate\.desc/.test(page.url());
-  const rates = await scroll.locator("tbody tr").evaluateAll((rows) =>
-    rows.slice(0, 5).map((r) => parseFloat([...r.querySelectorAll("td")].find((td) => /wr-/.test(td.className))?.textContent ?? "0")),
+  await scroll.locator("thead th", { hasText: "Pick rate" }).click();
+  await expect(page).toHaveURL(/sort=pick_rate\.(desc|asc)/);
+  const desc = /sort=pick_rate\.desc/.test(page.url());
+  const at = await scroll.locator("thead th").evaluateAll((ths) => ths.findIndex((th) => /Pick rate/.test(th.textContent ?? "")));
+  const rates = await scroll.locator("tbody tr").evaluateAll(
+    (rows, i) => rows.slice(0, 5).map((r) => parseFloat(r.querySelectorAll("td")[i]?.textContent ?? "0")),
+    at,
   );
   expect(rates).toEqual([...rates].sort((a, b) => (desc ? b - a : a - b)));
 
@@ -145,4 +147,44 @@ test("Home keeps a current Chef Special as it is", async ({ page }) => {
   await checked;
   await page.waitForTimeout(1000);
   expect(refreshes).toEqual([]);
+});
+
+// 2026-12-05: a plain /tier-list link reopened the last tab used (Fun builds), and clicking it on Fun builds changed
+// the address but kept Fun builds selected. A plain link always opens Champions; the open tab follows the address.
+test("a plain Tier List link opens Champions, and the open tab follows the address", async ({ page }) => {
+  await page.goto("/tier-list");
+  const funTab = page.locator("#tab-fun-builds");
+  test.skip((await funTab.count()) === 0, "no Fun builds tab");
+  await funTab.click();
+  await expect(page).toHaveURL(/tab=fun-builds/);
+  await expect(funTab).toHaveAttribute("aria-selected", "true");
+  // Already on Fun builds: the plain link changes the address and the tab with it.
+  await page.locator('a[href="/tier-list"]:visible').first().click();
+  await expect(page).toHaveURL(/\/tier-list$/);
+  await expect(page.locator("#tab-champions")).toHaveAttribute("aria-selected", "true");
+  // From another page: the plain link lands on Champions, not the tab used last.
+  await page.locator("#tab-fun-builds").click();
+  await expect(page).toHaveURL(/tab=fun-builds/);
+  await page.goto("/champions/Ahri");
+  await page.locator('a[href="/tier-list"]:visible').first().click();
+  await expect(page).toHaveURL(/\/tier-list(\?(?!.*tab=)[^#]*)?$/);
+  await expect(page.locator("#tab-champions")).toHaveAttribute("aria-selected", "true");
+});
+
+// 2026-12-05: the Simulator's 2v2 and Teamfight tabs folded into one Fight tab with 1v1, 2v2, 3v3 and 5v5 presets.
+// Old links still land on the right fight, and Random fills both teams.
+test("old 2v2 and Teamfight links open the Fight tab at that size", async ({ page }) => {
+  test.skip(test.info().project.name !== "desktop");
+  for (const [tab, size] of [["2v2", "2"], ["teamfight", "5"]]) {
+    await page.goto(`/simulator?tab=${tab}`);
+    await expect(page.locator("#tab-replays")).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator(".sim-sizes [aria-checked=true]")).toHaveText(`${size}v${size}`);
+    await expect(page).toHaveURL(new RegExp(`size=${size}`));
+    await expect(page.locator(`iframe[src*="team.html?size=${size}"]`)).toHaveCount(1);
+  }
+  const frame = page.frameLocator('iframe[src*="team.html"]');
+  await expect(frame.locator("#randomBoth")).toBeEnabled({ timeout: 60_000 });
+  await frame.locator("#randomBoth").click();
+  await expect(frame.locator("#allies .slot")).toHaveCount(5);
+  await expect(frame.locator("#foes .slot")).toHaveCount(5);
 });

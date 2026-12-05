@@ -1151,6 +1151,44 @@
       ],
       "play": "Rocket Jump to their side, aim so the knockback ends in a wall, and press R on the one in the middle. Recast after every kill, then jump out and wait for the next round.",
       "chef": "2026-11-27"
+    },
+    {
+      "id": "yuumi-you-me-and-the-blast-radius",
+      "champion": "Yuumi",
+      "title": "You, Me and the Blast Radius",
+      "tagline": "She sold the healing items for six swords and no shoes, and now the floor between your teammates blows up",
+      "augments": [
+        "Earthwake",
+        "Glass Cannon",
+        "Giant Slayer",
+        "Hand of Baron"
+      ],
+      "core": 4,
+      "items": [
+        "Youmuu's Ghostblade",
+        "Umbral Glaive",
+        "Serylda's Grudge",
+        "Axiom Arc",
+        "Bloodthirster",
+        "Infinity Edge"
+      ],
+      "why": "Yuumi stops healing and plays hopscotch across her own team, because every hop is a dash and every dash now explodes.",
+      "how": [
+        [
+          "You and Me!",
+          "The hop to an ally is a dash, and from level 11 it has no cooldown, just a short wait after landing. That's a fresh dash about once a second."
+        ],
+        [
+          "Augments",
+          "Earthwake makes every hop leave a trail that blows up for physical damage that scales with bonus Attack Damage, once a second per enemy, which is exactly her hop speed. Glass Cannon, Giant Slayer and Hand of Baron make every explosion bigger."
+        ],
+        [
+          "Items",
+          "The trail is physical and scales with bonus AD, so she buys six swords. Serylda's Grudge cuts their armor by a third, then the Lethality on Youmuu's Ghostblade, Umbral Glaive and Axiom Arc wipes out the rest."
+        ]
+      ],
+      "play": "Sit on a frontliner until level 11, then hop back and forth between the two allies deepest in the enemy team so every trail runs through whoever stands between them. No boots, she never walks.",
+      "chef": "2026-12-04"
     }
   ]
 }

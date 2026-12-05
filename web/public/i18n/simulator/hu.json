@@ -312,5 +312,12 @@
  "INVULNERABLE": "SEBEZHETETLEN",
  "UNTARGETABLE": "NEM CÉLOZHATÓ",
  "INVISIBLE": "LÁTHATATLAN",
- "CAMOUFLAGED": "ÁLCÁZVA"
+ "CAMOUFLAGED": "ÁLCÁZVA",
+ "Team size": "Csapatméret",
+ "Fill both teams with random champions": "Mindkét csapat feltöltése véletlen hősökkel",
+ "Leaderboards": "Ranglisták",
+ "Simulated builds": "Szimulált buildek",
+ "Tuning": "Hangolás",
+ "Accuracy": "Pontosság",
+ "How it works": "Hogyan működik"
 }

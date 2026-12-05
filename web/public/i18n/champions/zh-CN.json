@@ -420,5 +420,7 @@
  "Recommended": "推荐",
  "Most popular": "最热门",
  "Over 100% crit": "暴击超过 100%",
- "Sell in this order, left first, for a non-crit item": "按此顺序出售，从左开始，换成无暴击装备"
+ "Sell in this order, left first, for a non-crit item": "按此顺序出售，从左开始，换成无暴击装备",
+ "estimated": "估算",
+ "estimated, few games": "估算，场次少"
 }

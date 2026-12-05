@@ -28,7 +28,9 @@ export function setParams(values: Record<string, string | null>, { push = false 
   else history.replaceState(history.state, "", next);
   // The browser-tab title follows the open tab (components/DocTitle.tsx).
   dispatchEvent(new Event("deeparam-url"));
-  if (REMEMBERED.includes(url.pathname) && remembering()) {
+  // Only the first tab's view is remembered: a plain /tier-list link always opens Champions, never the tab last
+  // used (Nico 2026-12-05, Fun builds kept reopening). Another tab's sort belongs to that tab, so it isn't kept either.
+  if (REMEMBERED.includes(url.pathname) && remembering() && !url.searchParams.has("tab")) {
     url.searchParams.delete("q");
     try {
       localStorage.setItem(VIEW_KEY + url.pathname, url.search);
@@ -42,7 +44,9 @@ export const getParam = (key: string) => new URLSearchParams(location.search).ge
 export function savedView(path: string) {
   if (!REMEMBERED.includes(path) || !remembering()) return "";
   try {
-    return localStorage.getItem(VIEW_KEY + path) || "";
+    const v = localStorage.getItem(VIEW_KEY + path) || "";
+    // A view saved before only the first tab was remembered.
+    return /[?&]tab=/.test(v) ? "" : v;
   } catch {
     return "";
   }
@@ -56,4 +60,4 @@ export function forgetViews() {
 }
 
 /** Inline before-hydration script: a bare remembered address reopens its saved view. */
-export const VIEW_SCRIPT = `try{var p=location.pathname;if(!location.search&&${JSON.stringify(REMEMBERED)}.indexOf(p)>=0&&JSON.parse(localStorage.getItem("deeparam-settings")||"{}").remember!==false){var v=localStorage.getItem(${JSON.stringify(VIEW_KEY)}+p);if(v&&v.charAt(0)==="?")history.replaceState(history.state,"",p+v+location.hash)}}catch(e){}`;
+export const VIEW_SCRIPT = `try{var p=location.pathname;if(!location.search&&${JSON.stringify(REMEMBERED)}.indexOf(p)>=0&&JSON.parse(localStorage.getItem("deeparam-settings")||"{}").remember!==false){var v=localStorage.getItem(${JSON.stringify(VIEW_KEY)}+p);if(v&&v.charAt(0)==="?"&&!/[?&]tab=/.test(v))history.replaceState(history.state,"",p+v+location.hash)}}catch(e){}`;

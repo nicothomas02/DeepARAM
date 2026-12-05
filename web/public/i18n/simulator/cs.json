@@ -312,5 +312,12 @@
  "INVULNERABLE": "NEZRANITELNÝ",
  "UNTARGETABLE": "NELZE ZACÍLIT",
  "INVISIBLE": "NEVIDITELNÝ",
- "CAMOUFLAGED": "MASKOVANÝ"
+ "CAMOUFLAGED": "MASKOVANÝ",
+ "Team size": "Velikost týmu",
+ "Fill both teams with random champions": "Naplnit oba týmy náhodnými šampiony",
+ "Leaderboards": "Žebříčky",
+ "Simulated builds": "Simulované buildy",
+ "Tuning": "Ladění",
+ "Accuracy": "Přesnost",
+ "How it works": "Jak to funguje"
 }

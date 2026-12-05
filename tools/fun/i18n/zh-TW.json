@@ -652,5 +652,15 @@
  "The slam is flat damage, so only magic penetration makes it bigger: Void Staff, Sorcerer's Shoes, Shadowflame and Stormsurge erase up to 70 magic resist. Malignance brings the next round sooner and Rabadon's Deathcap fattens the cannonball.": "撞牆傷害是固定值，所以只有法術穿透能讓它更高：虛空之杖、法師之靴、黯影之炎和雷霆風暴最多可無視70點魔法防禦。惡意讓下一輪來得更快，死亡之帽則讓砲彈更肥。",
  "Your chosen ability targets 2 additional enemies in front of you. Additional Targets Hit: Units take less damage from the same spell.": "你選擇的技能會額外攻擊你前方的2名敵人。額外命中目標：單位受到同一法術的傷害降低。",
  "After casting your Ultimate, mark all enemies and store 40% of damage you deal to them. After 5 seconds, detonate the stored damage (8 second Cooldown).": "施放終極技能後，標記所有敵人，並儲存你對他們造成傷害的40%。5秒後，引爆儲存的傷害（8秒冷卻時間）。",
- "If you use the chosen ability to kill an enemy champion, you may Recast it. Each subsequentRecastdeals additional damage.": "如果你用所選技能擊殺了敵方英雄，可以再次施放它。之後每次再次施放都會造成額外傷害。"
+ "If you use the chosen ability to kill an enemy champion, you may Recast it. Each subsequentRecastdeals additional damage.": "如果你用所選技能擊殺了敵方英雄，可以再次施放它。之後每次再次施放都會造成額外傷害。",
+ "You, Me and the Blast Radius": "飛撲抱抱！與爆炸半徑",
+ "Yuumi stops healing and plays hopscotch across her own team, because every hop is a dash and every dash now explodes.": "悠咪不補血了，改在自己隊友身上玩跳房子：每一跳都是位移，現在每一次位移都會爆炸。",
+ "Sit on a frontliner until level 11, then hop back and forth between the two allies deepest in the enemy team so every trail runs through whoever stands between them. No boots, she never walks.": "11級前先黏在前排身上，之後在最深入敵陣的兩名隊友之間來回跳，夾在中間的敵人全都會被軌跡炸到。不出鞋，反正她從不走路。",
+ "She sold the healing items for six swords and no shoes, and now the floor between your teammates blows up": "她把治療裝備賣了，換成六把劍，一雙鞋都沒有，現在隊友之間的地面會爆炸",
+ "You and Me!": "飛撲抱抱！",
+ "The hop to an ally is a dash, and from level 11 it has no cooldown, just a short wait after landing. That's a fresh dash about once a second.": "跳向隊友算作位移，11級起沒有冷卻時間，只有落地後的短暫等待，也就是大約每秒一次全新的位移。",
+ "Earthwake makes every hop leave a trail that blows up for physical damage that scales with bonus Attack Damage, once a second per enemy, which is exactly her hop speed. Glass Cannon, Giant Slayer and Hand of Baron make every explosion bigger.": "大地覺醒讓每次跳躍都留下一條會爆炸的軌跡，造成隨額外物理攻擊成長的物理傷害，每個敵人每秒一次，剛好和她的跳躍速度一致。玻璃大砲、巨人殺手和巴龍之爪讓每次爆炸更大。",
+ "The trail is physical and scales with bonus AD, so she buys six swords. Serylda's Grudge cuts their armor by a third, then the Lethality on Youmuu's Ghostblade, Umbral Glaive and Axiom Arc wipes out the rest.": "軌跡造成的是物理傷害，吃額外物理攻擊加成，所以她出六把劍。席利妲咒怨削掉敵人三分之一護甲，再用妖夢鬼刀、闇影戰戟和公理弧刃的穿甲把剩下的清空。",
+ "Reduce max Health by 30%. Deal extra damage as true damage.": "最大生命值降低30%。額外傷害轉為真實傷害。",
+ "Become tiny, gain 20% Movement Speed, and deal between 10% and 30% bonus damage to champions based on how much larger they are than you.": "變小，獲得20%移動速度，並依對方比你大多少，對英雄造成10%到30%的額外傷害。"
 }

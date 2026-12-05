@@ -14,7 +14,7 @@ import DuosTable from "@/components/DuosTable";
 import FullTeams from "@/components/FullTeams";
 import Heartsteel from "@/components/Heartsteel";
 import { heartsteel } from "@/lib/heartsteel";
-import { fullTeams } from "@/lib/teams";
+import { fullTeams, teamShapes } from "@/lib/teams";
 import TeamFit from "@/components/TeamFit";
 import { teamFitVersion } from "@/lib/team-fit";
 import { questPairs } from "@/components/champion/Quests";
@@ -139,7 +139,7 @@ export default function TierListPage() {
             />
           }
           duos={duos ? <DuosTable archetypes={archetypeRows()} tagInfo={championTagData().info} version={duoVersion()} quests={teamQuests()} /> : undefined}
-          teams={teams.data.length ? <FullTeams data={teams.data} frontline={teams.frontline} /> : undefined}
+          teams={teams.data.length ? <FullTeams data={teams.data} frontline={teams.frontline} shapes={teamShapes()} tagInfo={championTagData().info} /> : undefined}
           team={duos ? <TeamFit version={teamFitVersion()} /> : undefined}
         />
       ),
@@ -162,13 +162,14 @@ export default function TierListPage() {
       phone: "hide" as const,
       hint: "Estimated: the augment picks (1st to 4th) where it usually shows up.",
     };
+    // Same layout as the Champions and Items lists: name, DeepScore (its ring carries the tier letter, so no separate
+    // Tier column since 2026-12-05), pick rate, the augment's own columns, Rarity last as the type column.
     const augCols = [
-      { key: "grade", label: "Tier", format: "tier" as const, sortKey: "deepScore", hint: AUGMENT_DEEPSCORE_HELP },
       { key: "name", label: "Augment", format: "augment" as const, iconKey: "id", hrefKey: "href" },
       { key: "deepScore", label: "DeepScore", format: "deepscore" as const, hint: AUGMENT_DEEPSCORE_HELP },
-      { key: "tier", label: "Rarity", format: "tier" as const, phone: "hide" as const },
       { key: "win_rate", label: "Win rate", format: "pct" as const },
-      { key: "pick_rate", label: "Pick rate", format: "pct" as const, phone: "hide" as const },
+      { key: "pick_rate", label: "Pick rate", format: "pct" as const },
+      { key: "tier", label: "Rarity", format: "tier" as const, phone: "hide" as const },
     ];
     // No augment win rate column while Riot's policy rules them out (lib/augment-policy.ts).
     // DeepScore starts from the win rate boost, so the boost is shown beside it.
@@ -195,25 +196,25 @@ export default function TierListPage() {
         <>
           <AugmentTiers
             styles={STYLES}
-            columns={[...shownAugCols, pickCol]}
-            // Most useful on the left: rank, DeepScore, pick rate, then the finer numbers.
-            advancedColumns={[...augCols.slice(0, 3), ...(SHOW_AUGMENT_WIN_RATES ? [augCols[4]] : []), augCols[5], pickCol, topPickerCol, augCols[3]]}
+            columns={[...shownAugCols.slice(0, -1), pickCol]}
+            // Most useful on the left: DeepScore, pick rate, then the augment's own columns and its rarity.
+            advancedColumns={[...shownAugCols.slice(0, -1), pickCol, topPickerCol, augCols[4]]}
             // The owner's columns add the win rate boost, how it varies by champion and the champion with the biggest boost.
-            ownerColumns={[...ownerAugCols, pickCol]}
+            ownerColumns={[...ownerAugCols.slice(0, -1), pickCol]}
             ownerAdvancedColumns={[
-              ...augCols.slice(0, 3),
-              augCols[4],
+              ...augCols.slice(0, 2),
               liftCol,
+              augCols[2],
               {
                 key: "spread",
                 label: "Varies by champion",
                 format: "spread" as const,
                 hint: "Estimated. How far its win rate boost swings from one champion to another. High means great on some champions and weak on others.",
               },
-              augCols[5],
+              augCols[3],
               pickCol,
               { key: "best", label: "Best champ", format: "champion-icon", sortable: false, hint: "The champion with the highest estimated win rate boost from this augment." },
-              augCols[3],
+              augCols[4],
             ]}
             rows={augments
               .filter((a) => names[String(a.augment_id)] || a.key)
@@ -252,11 +253,8 @@ export default function TierListPage() {
               )}
             note={
               <p className="patch-note">
-                <T ns="tier-list" v={{ patch: patchName(latest.patch) }}>
-                  {
-                    "Live patch {patch}. Each augment gets a DeepScore against the others of its rarity: 50 is average, S is 70 and up, A 59, B 44, C 32 and D below."
-                  }
-                </T>
+                {/* The patch is in the page's eyebrow and the 0-100 scale in the DeepScore legend above (2026-12-05). */}
+                <T ns="tier-list">{"Each augment's DeepScore compares it with the others of its rarity."}</T>
                 {augmentsWithoutData().length > 0 && (
                   <>
                     {" "}
@@ -362,11 +360,7 @@ export default function TierListPage() {
           </T>
         }
         title={<T ns="tier-list">{text("page./tier-list.title", "Every Mayhem champion and augment, ranked.")}</T>}
-      >
-        <T ns="tier-list" v={{ patch: patchName(latest.patch) }}>
-          {"Live patch {patch} by default. Pick any patches, or all time, above the champion table."}
-        </T>
-      </Intro>
+      />
       <HowRankings />
       <SubTabs tabs={tabs} ns="tier-list" />
     </AdvancedProvider>

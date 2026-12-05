@@ -312,5 +312,12 @@
  "INVULNERABLE": "BẤT TỬ",
  "UNTARGETABLE": "KHÔNG THỂ CHỌN LÀM MỤC TIÊU",
  "INVISIBLE": "TÀNG HÌNH",
- "CAMOUFLAGED": "NGỤY TRANG"
+ "CAMOUFLAGED": "NGỤY TRANG",
+ "Team size": "Số người mỗi đội",
+ "Fill both teams with random champions": "Điền ngẫu nhiên tướng cho cả hai đội",
+ "Leaderboards": "Bảng xếp hạng",
+ "Simulated builds": "Lối lên đồ mô phỏng",
+ "Tuning": "Tinh chỉnh",
+ "Accuracy": "Độ chính xác",
+ "How it works": "Cách hoạt động"
 }

@@ -652,5 +652,15 @@
  "The slam is flat damage, so only magic penetration makes it bigger: Void Staff, Sorcerer's Shoes, Shadowflame and Stormsurge erase up to 70 magic resist. Malignance brings the next round sooner and Rabadon's Deathcap fattens the cannonball.": "충돌 피해는 고정 피해라서 마법 관통력만 키워 준다. 공허의 지팡이, 마법사의 신발, 그림자불꽃, 폭풍 쇄도로 마법 저항력을 최대 70까지 지울 수 있다. 악의는 다음 라운드를 앞당기고, 라바돈의 죽음모자는 포탄을 더 크게 키운다.",
  "Your chosen ability targets 2 additional enemies in front of you. Additional Targets Hit: Units take less damage from the same spell.": "선택한 스킬이 앞에 있는 적 2명을 추가로 대상으로 삼습니다. 추가 대상 적중: 같은 주문에서 유닛이 받는 피해가 줄어듭니다.",
  "After casting your Ultimate, mark all enemies and store 40% of damage you deal to them. After 5 seconds, detonate the stored damage (8 second Cooldown).": "궁극기를 사용한 후 모든 적에게 표식을 남기고 그들에게 입힌 피해의 40%를 저장합니다. 5초 후 저장된 피해가 폭발합니다(재사용 대기시간 8초).",
- "If you use the chosen ability to kill an enemy champion, you may Recast it. Each subsequentRecastdeals additional damage.": "선택한 스킬로 적 챔피언을 처치하면 다시 사용할 수 있습니다. 이후 다시 사용할 때마다 추가 피해를 입힙니다."
+ "If you use the chosen ability to kill an enemy champion, you may Recast it. Each subsequentRecastdeals additional damage.": "선택한 스킬로 적 챔피언을 처치하면 다시 사용할 수 있습니다. 이후 다시 사용할 때마다 추가 피해를 입힙니다.",
+ "You, Me and the Blast Radius": "너랑 유미랑! 그리고 폭발 반경",
+ "Yuumi stops healing and plays hopscotch across her own team, because every hop is a dash and every dash now explodes.": "유미가 힐을 그만두고 아군 위에서 사방치기를 합니다. 모든 점프가 돌진이고, 이제 모든 돌진이 폭발하니까요.",
+ "Sit on a frontliner until level 11, then hop back and forth between the two allies deepest in the enemy team so every trail runs through whoever stands between them. No boots, she never walks.": "11레벨까지는 전방 아군에게 붙어 있다가, 그 뒤로는 적 진영 깊숙이 들어간 아군 두 명 사이를 오가세요. 그 사이에 선 적은 전부 궤적에 휘말립니다. 신발은 없습니다. 어차피 걸어 다니지 않거든요.",
+ "She sold the healing items for six swords and no shoes, and now the floor between your teammates blows up": "힐 아이템은 팔고 검 여섯 자루를 샀습니다. 신발은 없어요. 덕분에 아군 사이 바닥이 폭발합니다",
+ "You and Me!": "너랑 유미랑!",
+ "The hop to an ally is a dash, and from level 11 it has no cooldown, just a short wait after landing. That's a fresh dash about once a second.": "아군에게 뛰는 건 돌진이고, 11레벨부터는 재사용 대기시간 없이 착지 후 짧은 대기만 있습니다. 대략 1초에 한 번씩 새 돌진이 나가는 셈이죠.",
+ "Earthwake makes every hop leave a trail that blows up for physical damage that scales with bonus Attack Damage, once a second per enemy, which is exactly her hop speed. Glass Cannon, Giant Slayer and Hand of Baron make every explosion bigger.": "대지의 각성 덕분에 점프할 때마다 궤적이 폭발해서, 추가 공격력에 비례한 물리 피해를 적마다 1초에 한 번 입힙니다. 딱 유미의 점프 속도죠. 유리 대포, 거인 학살자, 남작의 도움이 폭발을 더 키워 줍니다.",
+ "The trail is physical and scales with bonus AD, so she buys six swords. Serylda's Grudge cuts their armor by a third, then the Lethality on Youmuu's Ghostblade, Umbral Glaive and Axiom Arc wipes out the rest.": "궤적은 물리 피해에 추가 공격력 비례라서 검 여섯 자루를 삽니다. 세릴다의 원한으로 적 방어력을 3분의 1 깎고, 요우무의 유령검, 그림자 검, 원칙의 원형낫의 물리 관통력으로 나머지를 날려 버립니다.",
+ "Reduce max Health by 30%. Deal extra damage as true damage.": "최대 체력이 30% 감소합니다. 추가 피해를 고정 피해로 입힙니다.",
+ "Become tiny, gain 20% Movement Speed, and deal between 10% and 30% bonus damage to champions based on how much larger they are than you.": "작아지고, 이동 속도가 20% 증가합니다. 자신보다 큰 챔피언에게 크기 차이에 따라 10%~30%의 추가 피해를 입힙니다."
 }
