@@ -38,6 +38,8 @@ import {
   situational,
   skillUp,
   slotCue,
+  masterworkPick,
+  MASTERWORK_VALUE,
   destinyFor,
   destinyContext,
   WEAPON_OF_DESTINY,
@@ -811,11 +813,10 @@ describe("build engine", () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
     const briar0 = champs.find((x) => x.id === "Briar")!;
-    // her build that buys Hubris (crit until the 2026-12-05 stats update, lethality since; since 2026-11-28 her
-    // default can be another of her builds)
-    const withHubris = briar0.builds!.find((b) => b.items?.some((i) => itemId(i.icon) === 6697))!;
-    expect(withHubris).toBeDefined();
-    const briar = { ...briar0, ...withHubris, id: "Briar" } as OverlayChamp;
+    // her build that leads with Hubris (the card this replay started from was crit; since the 2026-12-05 stats update
+    // her crit build leads with The Collector and Hubris leads her lethality build)
+    const crit = briar0.builds!.find((b) => b.items?.[0] && itemId(b.items[0].icon) === 6697)!;
+    const briar = { ...briar0, ...crit, id: "Briar" } as OverlayChamp;
     const at = (items: number[]) => plan({ champ: briar, kinds: k, picks: p0, fit: null, game: { champ: "Briar", items, gold: 3000 }, taken: [] });
     expect(itemId(at([]).next[0].icon)).toBe(6697);
     const bought = at([6697]);
@@ -1100,6 +1101,23 @@ describe("build engine", () => {
     const tip = plan({ champ: c, kinds, picks, fit, game: game([], { level: 4, skills: [1, 1, 1, 0] }), taken: [2087, 1349] }).tips.find((t) => t.kind === "skill");
     expect(tip?.text).toBe("W");
     expect(skillUp(["E", "Q", "W"], [2, 2, 1, 1], 7, [], "Ashe", 1)).toBe("Q");
+  });
+
+  it("statSkills: Aphelios buys lethality, then attack speed, then AD, and the tip names the stat", () => {
+    const c: OverlayChamp = { ...champ, name: "Aphelios", skills: ["Q", "W", "E"], ranks: [6, 6, 6, 3] };
+    const tip = (level: number, skills: number[]) =>
+      plan({ champ: c, kinds, picks, fit, game: game([], { champ: "Aphelios", level, skills }), taken: [] }).tips.find((t) => t.kind === "skill");
+    expect(tip(1, [0, 0, 0, 0])).toMatchObject({ text: "E", label: "Lethality" });
+    expect(tip(4, [1, 1, 1, 0])).toMatchObject({ text: "E", label: "Lethality" });
+    expect(tip(13, [0, 4, 6, 2])).toMatchObject({ text: "W", label: "AS" });
+    expect(tip(15, [0, 6, 6, 2])).toMatchObject({ text: "Q", label: "AD" });
+    expect(tip(6, [1, 2, 2, 0])).toEqual({ rank: 1, kind: "skill", text: "R" });
+    RULES.statSkills.on = false;
+    try {
+      expect(tip(4, [1, 1, 1, 0])).toEqual({ rank: 1, kind: "skill", text: "Q" });
+    } finally {
+      RULES.statSkills.on = true;
+    }
   });
 
   it("follows a split: Katarina Q to 3, then max E", () => {
@@ -1596,17 +1614,52 @@ describe("slotFirst", () => {
 
   it("Weapon of Destiny on offer: move the champion's best Weapon item to slot 1", () => {
     expect(slotCue(g({ offer: [WEAPON_OF_DESTINY] }), [], path, 3031, kinds, name)).toMatchObject({ item: 3031, estimated: false });
-    // Already first, not on offer, or only one Legendary: nothing to say.
+    // Already first, or only one Legendary: nothing to say.
     expect(slotCue(g({ items: [3031, 3094], offer: [WEAPON_OF_DESTINY] }), [], path, 3031, kinds, name)).toBeNull();
-    expect(slotCue(g({}), [], path, 3031, kinds, name)).toBeNull();
     expect(slotCue(g({ items: [3094, 3006], offer: [WEAPON_OF_DESTINY] }), [], path, 3094, kinds, name)).toBeNull();
+    // slotAlways: while Weapon of Destiny can still come (not taken, under two augments), its item stays the pick.
+    expect(slotCue(g({}), [], path, 3031, kinds, name)).toMatchObject({ item: 3031, estimated: true });
+    expect(slotCue(g({}), [1, 2], path, 3094, kinds, name)).toMatchObject({ item: 3031 });
   });
 
   it("King Me and an ally Ornn at 13-17: your earliest path item goes to slot 1 (estimated)", () => {
     expect(slotCue(g({}), [KING_ME], path, null, kinds, name)).toMatchObject({ item: 3031, estimated: true });
     expect(slotCue(g({ allies: [{ champ: "Ornn", level: 14 }] }), [], path, null, kinds, name)?.item).toBe(3031);
-    expect(slotCue(g({ allies: [{ champ: "Ornn", level: 12 }] }), [], path, null, kinds, name)).toBeNull();
     expect(slotCue(g({ champ: "Ornn", level: 12 }), [], path, null, kinds, name)?.item).toBe(3031);
+  });
+
+  it("slotAlways: with 2+ Legendaries the cue always names a slot-1 item from what you own; nothing with one", () => {
+    expect(slotCue(g({ allies: [{ champ: "Ornn", level: 12 }] }), [], path, null, kinds, name)).toMatchObject({ item: 3031, why: expect.stringContaining("Ornn") });
+    expect(slotCue(g({}), [], path, null, kinds, name)).toMatchObject({ item: 3031, why: expect.stringContaining(`#${KING_ME}`) });
+    expect(slotCue(g({ items: [3094, 3006] }), [], path, null, kinds, name)).toBeNull();
+    expect(slotCue(g({ items: [3031, 3094, 3006] }), [], path, null, kinds, name)).toBeNull();
+    RULES.slotAlways.on = false;
+    try {
+      expect(slotCue(g({}), [], path, 3031, kinds, name)).toBeNull();
+    } finally {
+      RULES.slotAlways.on = true;
+    }
+  });
+
+  it("masterworkValue: the owned item the simulator gains most on wins only past the noise bar", () => {
+    MASTERWORK_VALUE.testchamp = { "3031": [5, 0.5], "3094": [9, 0.5], "3036": [5.5, 1] };
+    const was = RULES.masterworkValue.on;
+    // Off until Nico decides: the path's earliest owned item
+    RULES.masterworkValue.on = false;
+    expect(masterworkPick("Test Champ", [3094, 3031], 3031)).toBe(3031);
+    RULES.masterworkValue.on = true;
+    try {
+      expect(masterworkPick("Test Champ", [3094, 3031], 3031)).toBe(3094);
+      expect(masterworkPick("Test Champ", [3036, 3031], 3031)).toBe(3031); // +0.5: inside the noise
+      expect(masterworkPick("Test Champ", [3094, 3006], 3006)).toBe(3006); // no row for the path's pick
+      expect(masterworkPick("Test Champ", [3094, 3031], null)).toBe(3094);
+      expect(masterworkPick("Ashe", [3094, 3031], 3031)).toBe(3031);
+      expect(slotCue(g({ champ: "Test Champ" }), [KING_ME], path, null, kinds, name)?.item).toBeUndefined(); // 3094 already first
+      expect(slotCue(g({ champ: "Test Champ", items: [3031, 3094] }), [KING_ME], path, null, kinds, name)?.item).toBe(3094);
+    } finally {
+      RULES.masterworkValue.on = was;
+      delete MASTERWORK_VALUE.testchamp;
+    }
   });
 });
 

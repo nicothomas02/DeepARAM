@@ -547,6 +547,10 @@
   const AUGMENT_LEVELS = [1, 7, 11, 15];
   let picks = /** @type {Promise<CompPicks | null> | null} */ (null), builds = /** @type {Promise<CompBuilds | null> | null} */ (null), kinds = /** @type {Promise<CompKinds | null> | null} */ (null);
   // What changed the game (post-game only): each finished buy and augment taken, with what the app called then.
+  // Ornn's Living Forge (wiki: forge one item anywhere, 4 s channel; 120 s cooldown in ARAM after a forge): the game
+  // time of the last item bought while alive after the opening shop, taken as a forge. A base buy after respawning also
+  // counts, so the cue can only show late, never early.
+  let forgedAt = -Infinity;
   let calls = /** @type {CompCall[]} */ ([]), appCall = /** @type {number | number[] | null} */ (null), lastNext = -1, reviewPoints = /** @type {[number, number][]} */ ([]);
   // The path's next two items by name (for the iPhone app's Live Activity, window.companionState).
   /** @type {string[]} */
@@ -1138,7 +1142,8 @@
     // nothing of you (haste maths, the attack-speed cap) stay out (Nico 2026-11-24: seconds per alt-tab).
     // As PC 1.26.18: a word and an icon; timing and stacking tips are gone (the item being built carries its reason on
     // hover). A skill point only when an augment changed the max order, a split is still owed, or Back to Basics skips R.
-    const augOrder = (p.rules ?? []).some((r) => r === "augmentSkills" || r === "archmageRoute");
+    // statSkills (Aphelios): his level-ups buy stats in the simulator's order, unlike most players', so the point always shows.
+    const augOrder = (p.rules ?? []).some((r) => r === "augmentSkills" || r === "archmageRoute" || r === "statSkills");
     const split = !augOrder ? (planSkills ? planSkills.skillSplit : champ?.skillSplit) : null;
     const si = split ? (/** @type {Record<string, number>} */ ({ Q: 0, W: 1, E: 2 })[split.first] ?? -1) : -1;
     const inSplit = si >= 0 && (game.skills ?? [])[si] < /** @type {NonNullable<typeof split>} */ (split).points; // si >= 0 needs a split
@@ -1148,7 +1153,7 @@
     /** @type {Record<string, string>} */
     const ACT = { skill: "Level", buy: "Buy", sell: "Sell", cap: "AS cap", anvil: "Buy", elixir: "Buy" };
     /** @param {CompTip} t */
-    const tipHtml = (t) => t.kind === "skill" ? `${ico("up")} <span class="key inl">${esc(t.text)}</span>`
+    const tipHtml = (t) => t.kind === "skill" ? `${ico("up")} <span class="key inl">${esc(t.label ?? t.text)}</span>`
       // icon only, no item name (Nico 2026-12-04: "Icon only"; names were tried after the Xayah game and reverted)
       : t.kind === "buy" && t.item === nextId0 ? "Buy now"
       : t.kind === "cap" ? `${ico("warn")} AS cap`
@@ -1180,8 +1185,10 @@
     nextNames = p.next.slice(0, 2).map((x) => x.name).filter(Boolean);
     // Dead, shop open: exactly what to buy with your gold toward the next item, icons only. The whole item if your
     // parts make up the rest, else its missing parts, most expensive first.
+    // Ornn alive with Living Forge ready: the same box, one item (one per forge)
+    const forge = !game.dead && game.champ.toLowerCase() === "ornn" && (game.t ?? 0) >= 60 && (game.t ?? 0) - forgedAt >= 120;
     const deadShop = (() => {
-      if (!game.dead || nextId < 0 || !k?.recipes || !p.next[0]?.icon) return "";
+      if (!(game.dead || forge) || nextId < 0 || !k?.recipes || !p.next[0]?.icon) return "";
       const base = src(p.next[0].icon).replace(/\d+\.png$/, "");
       /** @param {number} id */
       const cost = (id) => k.recipes[id]?.[1] ?? 0;
@@ -1199,6 +1206,7 @@
       if (!out.length) return "";
       /** @param {number} i */
       const pic = (i) => { const fin = cost(i) >= 2000; if (exactIcon(i)) return `<img src="${exactIcon(i)}" alt="" data-drop>`; return `<img src="${base}${fin ? 220000 + i : i}.png" data-alt="${base}${fin ? i : 220000 + i}.png" alt="" data-drop>`; };
+      if (!game.dead) return `<div class="deadshop" title="Living Forge ready: forge ${esc(String(k.recipes[out[0]]?.[0] ?? out[0]))} (4 s channel, one item per forge)">${pic(out[0])}</div>`;
       return `<div class="deadshop" title="Dead: buy now (${esc(out.map((i) => k.recipes[i]?.[0] ?? i).join(", "))}), ${Math.round(left)} gold left">${out.map(pic).join("")}</div>`;
     })();
     const shown = p.path.map((it, i) => {
@@ -1306,7 +1314,8 @@
     viewNow = "game";
     const prev = game;
     game = g;
-    if (!prev || prev.champ !== g.champ) { calls = []; appCall = null; }
+    if (!prev || prev.champ !== g.champ) { calls = []; appCall = null; forgedAt = -Infinity; }
+    else if (!g.dead && !prev.dead && (g.t ?? 0) >= 60 && Array.isArray(prev.items) && (g.items ?? []).some((i) => !prev.items.includes(i))) forgedAt = g.t ?? 0;
     else if (Array.isArray(prev.items) && Array.isArray(g.items)) {
       const left = [...prev.items];
       for (const i of g.items) { const j = left.indexOf(i); if (j >= 0) left.splice(j, 1); else if (calls.length < 60) {
@@ -1365,7 +1374,9 @@
     // Only what the item advice reads: attack speed near its cap and ability haste from 100 (in steps of 10), so a
     // buff that ticks attack speed up and down doesn't redraw the items every two seconds.
     /** @param {CompGame} x */
-    const key = (x) => JSON.stringify([x.champ, x.items, x.dead, x.t < 60, x.t >= 600, x.enemies, x.skills, x.level, x.stats && [x.stats[0] >= 0.995, x.stats[1] >= 4.5, x.stats[2] >= 100 ? Math.floor(x.stats[2] / 10) : 0], x.dead && Math.round((x.gold ?? 0) / 100)]);
+    const key = (x) => JSON.stringify([x.champ, x.items, x.dead, x.t < 60, x.t >= 600, x.enemies, x.skills, x.level, x.stats && [x.stats[0] >= 0.995, x.stats[1] >= 4.5, x.stats[2] >= 100 ? Math.floor(x.stats[2] / 10) : 0], x.dead && Math.round((x.gold ?? 0) / 100),
+      // Ornn's Living Forge: redraw when it comes ready, and as gold changes while it is
+      x.champ.toLowerCase() === "ornn" && !x.dead && (x.t ?? 0) >= 60 && (x.t ?? 0) - forgedAt >= 120 && Math.round((x.gold ?? 0) / 100)]);
     if (setOffer(g.offer)) renderAugments();
     if (!prev || key(prev) !== key(g)) renderItems();
     // Before the first buy, extra gold (the Debonair headliner pays gold per augment pick) can change the start.
