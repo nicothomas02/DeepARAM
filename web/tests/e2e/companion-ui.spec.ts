@@ -202,6 +202,21 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(problems, "screens a player can't follow").toEqual([]);
   });
 
+  // Fresh-eyes pass 2026-12-05: champion select said "Belveth" (Aurora's game, 2026-12-04). Champions whose id isn't
+  // their name show the game's spelling, in select and in game.
+  test("champion names read as the game writes them (Bel'Veth, not Belveth)", async ({ page, baseURL }) => {
+    const errors = await openCompanion(page, baseURL!, true);
+    for (const champ of ["Belveth", "KSante", "Kaisa", "MonkeyKing", "DrMundo"]) {
+      await page.goto(`${APP}/companion.html?replay`);
+      await page.addScriptTag({ path: join(UI, "ui-checks.js") });
+      await page.evaluate((c) => (window as unknown as { showGame: (g: unknown) => void }).showGame({ t: 3, champ: c, level: 1, items: [], dead: false, gold: 500, skills: [1, 0, 0], kda: [0, 0, 0], headliner: null, enemies: [], allies: [] }), champ);
+      await settle(page);
+      const found = await check(page);
+      expect(found.filter((f) => f.rule === "champion-id-shown"), `${champ}'s screen`).toEqual([]);
+    }
+    expect(errors, "script errors").toEqual([]);
+  });
+
   // Nico 2026-12-03: enchanter stats showed after a game on champions they don't fit (Shaco, Zeri, Blitzcrank).
   // The review's "What mattered" may list healing only for champions whose typical player heals allies.
   test("post-game review: healing stats only on champions that heal allies", async ({ page, baseURL, request }) => {
