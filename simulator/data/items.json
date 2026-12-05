@@ -2672,18 +2672,20 @@
     "support"
    ],
    "stats": {
-    "ap": 55,
+    "ap": 45,
     "mana_regen": 1
    },
    "effects": {
-    "heal_shield_power": 0.16
+    "heal_shield_power": 0.16,
+    "ap_per_mana_regen": 15,
+    "hsp_per_mana_regen": 0.02
    },
    "confidence": "verified",
    "destiny": {
     "ap": 5.0,
     "heal_shield_power": 0.02
    },
-   "note": "First Light's 10 AP from its own mana regen counted"
+   "note": "First Light (AP and heal and shield power per 100% bonus base mana regen, every source counted) comes from the item bin"
   },
   "imperial_mandate": {
    "id": 4005,
