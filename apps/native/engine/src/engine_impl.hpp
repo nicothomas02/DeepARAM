@@ -149,6 +149,8 @@ double PAIR_MIN_RATE();
 /** pairOfKind(): the pair with its kind's rate and base, or `p` itself. */
 Val pair_of_kind(const Val& p, const Val& type_share);
 std::string augment_item_why(const Val& p);
+/** masterworkPick(): the owned legendary a Masterwork-style upgrade should go on (masterworkValue), or the path's pick. */
+std::optional<double> masterwork_pick(const std::string& champ, const Ids& eligible, std::optional<double> by_path);
 /** slotCue(): {item, why, estimated} or null. `destiny` is a number or null. */
 Val slot_cue(const Val& game, const Ids& taken, const Val& path, const Val& destiny, const Val& k, const AugName& aug_name);
 
