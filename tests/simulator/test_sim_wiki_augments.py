@@ -292,3 +292,9 @@ def test_katarina_death_lotus_daggers_apply_on_hit(run_sim):
                                               "--set", "team_size=5,ally_damage=0", "--json"], check=True).stdout)["builds"][0]["summary"]
         return s["share_by_source"]["Items and augments"]
     assert items_share("berserkers,nashors,rageblade,wits_end,riftmaker,botrk") > 0.5
+
+
+def test_bees_launches_on_ability_hits_only():
+    """BEES!!! launches from an ability hit, never an attack (game text "your next Ability hit"; Nico in game 2026-12-05:
+    "Attacks don't proc bees")."""
+    assert SIM["bees"]["effects"]["trig_on"] == 2  # OnAbility
