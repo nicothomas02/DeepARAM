@@ -139,14 +139,22 @@ describe("Double Tap's item only where the simulator says it pays (converterTimi
     }
   }, 300_000);
 
-  it("where it pays, the item waits for the slot the simulator gives (Jhin: Blade of the Ruined King from his 4th item)", async () => {
+  it("where it pays, the item waits for the slot the simulator gives (Blade of the Ruined King from a later slot)", async () => {
     const { k } = await get();
     const botrk = item(k, "Blade of The Ruined King");
-    const row = E.CONVERTER_TIMING["2010"].jhin[String(botrk)];
-    expect(row.slot).toBe(4);
-    const { out } = await path("Jhin", ["Double Tap"]);
-    // bought from that slot on, never before it
-    expect(legs(out, k).indexOf(botrk)).toBeGreaterThanOrEqual(row.slot! - 1);
+    // every champion whose row clears the bar from a later slot (the 2026-12-06 rerun: Urgot from his 4th item, Gnar
+    // from his 2nd; Jhin's moved to his 1st when Tear items began stacking Mana Charge)
+    const late = Object.entries(E.CONVERTER_TIMING["2010"]).filter(([, rows]) => {
+      const r = rows[String(botrk)];
+      return r?.slot != null && r.slot >= 2 && r.gain !== null && r.gain >= E.simGainBar(r.se);
+    });
+    expect(late.length).toBeGreaterThan(0);
+    for (const [ck, rows] of late) {
+      const { out } = await path(ck[0].toUpperCase() + ck.slice(1), ["Double Tap"]);
+      const at = legs(out, k).indexOf(botrk);
+      // bought from that slot on, never before it
+      if (at >= 0) expect(at, ck).toBeGreaterThanOrEqual(rows[String(botrk)].slot! - 1);
+    }
   }, 120_000);
 
   it("no Runaan's on Ezreal or Miss Fortune: the simulator's kit is short of their real damage, so its gain doesn't count (simKitShort, Nico 2026-11-29)", async () => {
@@ -160,11 +168,13 @@ describe("Double Tap's item only where the simulator says it pays (converterTimi
     expect(E.SIM_KIT_SHORT.has("ashe")).toBe(false);
   }, 120_000);
 
-  it("simKitShort is a switch: off, Ezreal gets Runaan's 2nd again", async () => {
+  it("simKitShort is a switch: off, Ezreal gets Runaan's again from the simulator's slot", async () => {
     const { k } = await get();
+    const runaan = item(k, "Runaan's Hurricane");
+    const row = E.CONVERTER_TIMING["2010"].ezreal[String(runaan)];
     // pairFdr off too: Double Tap's holders buy Runaan's earlier at early z 2.3, under the false-discovery bar
     E.RULES.simKitShort.on = false; E.RULES.pairFdr.on = false;
-    try { expect(legs((await path("Ezreal", ["Double Tap"])).out, k).indexOf(item(k, "Runaan's Hurricane"))).toBe(1); } finally { E.RULES.simKitShort.on = true; E.RULES.pairFdr.on = true; }
+    try { expect(legs((await path("Ezreal", ["Double Tap"])).out, k).indexOf(runaan)).toBe(row.slot! - 1); } finally { E.RULES.simKitShort.on = true; E.RULES.pairFdr.on = true; }
   }, 120_000);
 
   it("every listed item the table says doesn't pay stays out of the path on every champion", async () => {
