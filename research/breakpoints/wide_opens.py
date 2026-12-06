@@ -38,6 +38,11 @@ noise bar (with >= need, shift >= need) plus the same "the augment's own gain is
 it" (shift >= none), so an item the simulator already prefers without the augment isn't credited to it. Rows carry
 "pull": true; entries go to pull_opens.json (and with --write into augment-opens.json, never over an existing entry).
     SIM=... python3 research/breakpoints/wide_opens.py --pull [--shard K/N] [--procs 4] [--out rows.jsonl] [--reuse] [--write]
+--existing (2026-12-06) replays the wide sweep's projected entries already in augment-opens.json (from wide_opens.jsonl's
+rows) with the current scorer: upgrade_timing.py's role score now takes each change against the calibration's floor and
+caps it, where a plain relative change had blown up near-zero healing (Ahri + Upgrade Sheen 776). With --write those
+entries are replaced by the survivors (moved decisions included); the others are left out.
+    SIM=... python3 research/breakpoints/wide_opens.py --existing [--shard K/N] [--procs 4] [--out rows.jsonl] [--reuse] [--write]
 Estimated (simulator).
 """
 import gzip
@@ -210,9 +215,30 @@ if __name__ == "__main__":
     procs = int(sys.argv[sys.argv.index("--procs") + 1]) if "--procs" in sys.argv else 4
     out = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else os.path.join(HERE, "wide_opens.jsonl")
     pull = "--pull" in sys.argv
+    existing = "--existing" in sys.argv
     if pull and "--out" not in sys.argv: out = os.path.join(HERE, "pull_opens.jsonl")
+    if existing and "--out" not in sys.argv: out = os.path.join(HERE, "wide_existing.jsonl")
+    # the wide sweep's projected entries now live (not the pull search's, which carry "pull")
+    live = {(int(a), c, o["item"]) for a, v in EXISTING["augments"].items() for c, o in v.items() if o.get("projected") and not o.get("pull")}
     if "--reuse" in sys.argv:
         rows = [json.loads(l) for l in open(out) if l.strip()]
+    elif existing:
+        src = [json.loads(l) for l in open(os.path.join(HERE, "wide_opens.jsonl")) if l.strip()]
+        todo = sorted(({"aug": r["aug"], "champ": r["champ"], "item": r["item"], "slot": r["slot"], "vs": r["vs"], "none": r["dps_none"],
+                        "with": r["dps_with"], "opened": r["rare"]} for r in src if (r["aug"], key(r["champ"]), r["item"]) in live),
+                      key=lambda r: (key(r["champ"]), r["aug"], r["item"]))
+        if "--shard" in sys.argv:
+            k, n = map(int, sys.argv[sys.argv.index("--shard") + 1].split("/"))
+            todo = todo[k::n]
+        rows = [json.loads(l) for l in open(out) if l.strip()] if os.path.exists(out) and "--fresh" not in sys.argv else []
+        done = {(r["aug"], key(r["champ"]), r["item"]) for r in rows}
+        todo = [r for r in todo if (r["aug"], key(r["champ"]), r["item"]) not in done]
+        print(f"{len(todo)} live entries to replay ({len(rows)} done before)", file=sys.stderr, flush=True)
+        with open(out, "a" if rows else "w") as fh, Pool(procs) as p:
+            for i, r in enumerate(p.imap_unordered(job, todo)):
+                rows.append(r); fh.write(json.dumps(r) + "\n"); fh.flush()
+                if i % 25 == 0: print(f"{i + 1}/{len(todo)}", file=sys.stderr, flush=True)
+        if "--shard" in sys.argv: sys.exit(0)
     elif pull:
         todo = sorted(pull_leads(), key=lambda r: (key(r["champ"]), r["aug"], r["item"]))
         if "--shard" in sys.argv:
@@ -260,7 +286,12 @@ if __name__ == "__main__":
     json.dump({"about": "Items any held augment opens, from the wide sweep (wide_opens.py; simulator, estimated, projected): the "
                "augment's own gain clears the noise bar and the item's whole lead without it, in five-enemy fights scored by the "
                "role's fitted weights, and no item the path buys later beats it there.", "entries": ent},
-              open(os.path.join(HERE, "pull_opens.json" if pull else "wide_opens.json"), "w"), indent=0, sort_keys=True)
+              open(os.path.join(HERE, "pull_opens.json" if pull else "wide_existing.json" if existing else "wide_opens.json"), "w"),
+              indent=0, sort_keys=True)
+    if "--write" in sys.argv and existing:  # the live wide entries give way to their replay's survivors
+        for a, v in list(EXISTING["augments"].items()):
+            for c in [c for c, o in v.items() if (int(a), c, o["item"]) in live]: del v[c]
+            if not v: del EXISTING["augments"][a]
     if "--write" in sys.argv:  # add them to augment-opens.json, never over an entry it already has
         for a, v in ent.items():
             for c, o in v.items(): EXISTING["augments"].setdefault(a, {}).setdefault(c, o)
