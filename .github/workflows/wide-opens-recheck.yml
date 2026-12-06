@@ -9,6 +9,8 @@ name: Wide opens recheck
 # The sweep's rows (335 MB for wide) are over GitHub's file limit, so they come from that sweep run's shard artifacts.
 # mode "pull" (Nico 2026-12-06: find augment-driven builds automatically) needs no sweep: its leads are the items real
 # holders of each augment build far more (wide_opens.py --pull), any item type; it commits pull_opens.jsonl/.json.
+# mode "existing" (2026-12-06, role scorer fix) replays the wide sweep's projected entries already in augment-opens.json
+# (wide_opens.py --existing, from wide_opens.jsonl's rows); it commits wide_existing.jsonl/.json.
 on:
   workflow_dispatch:
     inputs:
@@ -17,7 +19,7 @@ on:
         required: false
         default: ""
       mode:
-        description: "wide (sweep leads) or pull (real holders' item pulls)"
+        description: "wide (sweep leads), pull (real holders' item pulls) or existing (replay the live wide entries)"
         required: false
         default: "wide"
 
@@ -45,7 +47,7 @@ jobs:
       - name: Simulator
         run: make -C simulator mayhem_sim
       - uses: actions/download-artifact@v8
-        if: inputs.mode != 'pull'
+        if: inputs.mode == 'wide'
         with:
           run-id: ${{ inputs.sweep_run }}
           github-token: ${{ github.token }}
@@ -55,8 +57,13 @@ jobs:
         run: |
           UT_SCORE=role python3 research/breakpoints/wide_opens.py --pull --shard "${{ matrix.k }}/12" \
             --procs "$(nproc)" --fresh --out "shard-${{ matrix.k }}.jsonl"
+      - name: Existing entries shard
+        if: inputs.mode == 'existing'
+        run: |
+          python3 research/breakpoints/wide_opens.py --existing --shard "${{ matrix.k }}/12" \
+            --procs "$(nproc)" --fresh --out "shard-${{ matrix.k }}.jsonl"
       - name: Recheck shard
-        if: inputs.mode != 'pull'
+        if: inputs.mode == 'wide'
         run: |
           cat sweep/*/*.jsonl > /tmp/wide_sweep.jsonl
           python3 research/breakpoints/wide_opens.py /tmp/wide_sweep.jsonl --shard "${{ matrix.k }}/12" \
@@ -86,6 +93,10 @@ jobs:
             cat shards/*/*.jsonl > research/breakpoints/pull_opens.jsonl
             wc -l research/breakpoints/pull_opens.jsonl
             UT_SCORE=role python3 research/breakpoints/wide_opens.py --pull --reuse
+          elif [ "${{ inputs.mode }}" = "existing" ]; then
+            cat shards/*/*.jsonl > research/breakpoints/wide_existing.jsonl
+            wc -l research/breakpoints/wide_existing.jsonl
+            python3 research/breakpoints/wide_opens.py --existing --reuse
           else
             cat shards/*/*.jsonl > research/breakpoints/wide_opens.jsonl
             wc -l research/breakpoints/wide_opens.jsonl
@@ -95,7 +106,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in wide_opens.jsonl wide_opens.json pull_opens.jsonl pull_opens.json; do
+          for f in wide_opens.jsonl wide_opens.json pull_opens.jsonl pull_opens.json wide_existing.jsonl wide_existing.json; do
             [ -e "research/breakpoints/$f" ] && git add "research/breakpoints/$f"
           done
           if ! git diff --cached --quiet; then
