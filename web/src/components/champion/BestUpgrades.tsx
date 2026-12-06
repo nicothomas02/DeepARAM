@@ -173,7 +173,9 @@ function DestinyLine({ d, pop }: { d: DestinyChampionRow; pop: boolean }) {
   const popular = pop ? byGames(d.options)[0] : undefined;
   const item = popular?.item ?? d.item;
   const own = d.options.find((o) => o.item.id === item.id);
-  const others = (pop ? byGames(d.options) : d.options).filter((o) => o.item.id !== item.id);
+  // Items already shown as an enemy-team switch aren't repeated.
+  const shown = new Set([item.id, ...(popular ? [] : d.shifts.map((x) => x.item.id))]);
+  const others = (pop ? byGames(d.options) : d.options).filter((o) => !shown.has(o.item.id));
   return (
     <Line label="Weapon of Destiny" cells={null}>
       <div className="cp-choices">
