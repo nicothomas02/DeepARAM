@@ -17267,11 +17267,11 @@ var DeepEngine = (() => {
         },
         sylas: {
           alts: [],
-          gain: 9.45,
+          gain: 11.3,
           item: 2503,
-          none: -7.62,
+          none: -7.1,
           projected: true,
-          shift: 17.07,
+          shift: 18.4,
           slot: 3,
           vs: 123430
         },
@@ -17296,7 +17296,413 @@ var DeepEngine = (() => {
           vs: 4645
         }
       },
+      "1007": {
+        irelia: {
+          alts: [],
+          gain: 5.1,
+          item: 3031,
+          none: 1.2,
+          projected: true,
+          pull: true,
+          shift: 3.9,
+          slot: 4,
+          vs: 3091
+        },
+        leesin: {
+          alts: [],
+          gain: 9.22,
+          item: 3031,
+          none: 1.68,
+          projected: true,
+          pull: true,
+          shift: 7.54,
+          slot: 4,
+          vs: 6676
+        }
+      },
+      "1013": {
+        gnar: {
+          alts: [],
+          gain: 7.67,
+          item: 2502,
+          none: -0.12,
+          projected: true,
+          pull: true,
+          shift: 7.79,
+          slot: 4,
+          vs: 3083
+        },
+        illaoi: {
+          alts: [],
+          gain: 6.03,
+          item: 2502,
+          none: 2.77,
+          projected: true,
+          pull: true,
+          shift: 3.26,
+          slot: 5,
+          vs: 3083
+        },
+        karma: {
+          alts: [],
+          gain: 4.4,
+          item: 2502,
+          none: 0.88,
+          projected: true,
+          pull: true,
+          shift: 3.52,
+          slot: 3,
+          vs: 2526
+        },
+        leesin: {
+          alts: [],
+          gain: 5.67,
+          item: 2502,
+          none: -2.9,
+          projected: true,
+          pull: true,
+          shift: 8.57,
+          slot: 5,
+          vs: 6692
+        },
+        monkeyking: {
+          alts: [],
+          gain: 3.2,
+          item: 2502,
+          none: -0.85,
+          projected: true,
+          pull: true,
+          shift: 4.05,
+          slot: 5,
+          vs: 6610
+        },
+        naafiri: {
+          alts: [],
+          gain: 11.47,
+          item: 2502,
+          none: 3.23,
+          projected: true,
+          pull: true,
+          shift: 8.24,
+          slot: 5,
+          vs: 6699
+        },
+        rumble: {
+          alts: [],
+          gain: 4.6,
+          item: 2502,
+          none: 0.72,
+          projected: true,
+          pull: true,
+          shift: 3.88,
+          slot: 2,
+          vs: 4645
+        },
+        sett: {
+          alts: [],
+          gain: 9.7,
+          item: 2502,
+          none: 3.58,
+          projected: true,
+          pull: true,
+          shift: 6.12,
+          slot: 3,
+          vs: 3083
+        },
+        tryndamere: {
+          alts: [],
+          gain: 26.82,
+          item: 2502,
+          none: 11.38,
+          projected: true,
+          pull: true,
+          shift: 15.44,
+          slot: 2,
+          vs: 2512
+        },
+        warwick: {
+          alts: [],
+          gain: 7.15,
+          item: 2502,
+          none: 0.62,
+          projected: true,
+          pull: true,
+          shift: 6.53,
+          slot: 5,
+          vs: 3091
+        },
+        yorick: {
+          alts: [],
+          gain: 18.85,
+          item: 2502,
+          none: 4.42,
+          projected: true,
+          pull: true,
+          shift: 14.43,
+          slot: 2,
+          vs: 6610
+        }
+      },
+      "1018": {
+        ahri: {
+          alts: [],
+          gain: 4.92,
+          item: 3084,
+          none: 1.82,
+          projected: true,
+          pull: true,
+          shift: 3.1,
+          slot: 3,
+          vs: 3089
+        },
+        brand: {
+          alts: [],
+          gain: 2.4,
+          item: 3084,
+          none: 0.4,
+          projected: true,
+          pull: true,
+          shift: 2,
+          slot: 2,
+          vs: 6653
+        },
+        neeko: {
+          alts: [],
+          gain: 2.98,
+          item: 3065,
+          none: 1.12,
+          projected: true,
+          pull: true,
+          shift: 1.86,
+          slot: 3,
+          vs: 3089
+        },
+        swain: {
+          alts: [],
+          gain: 3.9,
+          item: 3084,
+          none: -1.02,
+          projected: true,
+          pull: true,
+          shift: 4.92,
+          slot: 2,
+          vs: 3116
+        },
+        sylas: {
+          alts: [],
+          gain: 2.38,
+          item: 3065,
+          none: -4.88,
+          projected: true,
+          pull: true,
+          shift: 7.26,
+          slot: 3,
+          vs: 123430
+        }
+      },
+      "1020": {
+        maokai: {
+          alts: [],
+          gain: 8.18,
+          item: 4401,
+          none: 3.92,
+          projected: true,
+          pull: true,
+          shift: 4.26,
+          slot: 3,
+          vs: 3089
+        },
+        orianna: {
+          alts: [],
+          gain: 4.4,
+          item: 2504,
+          none: 1.82,
+          projected: true,
+          pull: true,
+          shift: 2.58,
+          slot: 2,
+          vs: 4645
+        },
+        ryze: {
+          alts: [],
+          gain: 2.7,
+          item: 2504,
+          none: -1.83,
+          projected: true,
+          pull: true,
+          shift: 4.53,
+          slot: 4,
+          vs: 2522
+        },
+        sylas: {
+          alts: [],
+          gain: 2.6,
+          item: 2504,
+          none: -2.2,
+          projected: true,
+          pull: true,
+          shift: 4.8,
+          slot: 4,
+          vs: 6333
+        },
+        tahmkench: {
+          alts: [],
+          gain: 2.15,
+          item: 2504,
+          none: -0.85,
+          projected: true,
+          pull: true,
+          shift: 3,
+          slot: 5,
+          vs: 3089
+        }
+      },
+      "1022": {
+        aphelios: {
+          alts: [],
+          gain: 9.43,
+          item: 3153,
+          none: 4.67,
+          projected: true,
+          pull: true,
+          shift: 4.76,
+          slot: 2,
+          vs: 3031
+        },
+        caitlyn: {
+          alts: [],
+          gain: 4.1,
+          item: 3153,
+          none: -1.43,
+          projected: true,
+          pull: true,
+          shift: 5.53,
+          slot: 4,
+          vs: 3032
+        },
+        kled: {
+          alts: [],
+          gain: 2.55,
+          item: 3153,
+          none: -0.53,
+          projected: true,
+          pull: true,
+          shift: 3.08,
+          slot: 3,
+          vs: 2501
+        },
+        sett: {
+          alts: [],
+          gain: 5.22,
+          item: 3153,
+          none: 1.25,
+          projected: true,
+          pull: true,
+          shift: 3.97,
+          slot: 2,
+          vs: 2501
+        }
+      },
       "1029": {
+        aatrox: {
+          alts: [],
+          gain: 3.15,
+          item: 3153,
+          none: -2.4,
+          projected: true,
+          pull: true,
+          shift: 5.55,
+          slot: 3,
+          vs: 2517
+        },
+        ahri: {
+          alts: [],
+          gain: 4.08,
+          item: 3115,
+          none: 0.2,
+          projected: true,
+          pull: true,
+          shift: 3.88,
+          slot: 4,
+          vs: 4646
+        },
+        akali: {
+          alts: [],
+          gain: 7.75,
+          item: 3100,
+          none: 1.7,
+          projected: true,
+          pull: true,
+          shift: 6.05,
+          slot: 5,
+          vs: 4646
+        },
+        alistar: {
+          alts: [],
+          gain: 4.8,
+          item: 3153,
+          none: 2,
+          projected: true,
+          pull: true,
+          shift: 2.8,
+          slot: 2,
+          vs: 3083
+        },
+        annie: {
+          alts: [],
+          gain: 3.15,
+          item: 3115,
+          none: 1.35,
+          projected: true,
+          pull: true,
+          shift: 1.8,
+          slot: 5,
+          vs: 4646
+        },
+        aurelionsol: {
+          alts: [],
+          gain: 4.88,
+          item: 2510,
+          none: -4.38,
+          projected: true,
+          pull: true,
+          shift: 9.26,
+          slot: 3,
+          vs: 6653
+        },
+        aurora: {
+          alts: [],
+          gain: 1.68,
+          item: 3115,
+          none: 0,
+          projected: true,
+          pull: true,
+          shift: 1.68,
+          slot: 4,
+          vs: 4646
+        },
+        corki: {
+          alts: [],
+          gain: 8.7,
+          item: 3153,
+          none: 3.1,
+          projected: true,
+          pull: true,
+          shift: 5.6,
+          slot: 3,
+          vs: 3036
+        },
+        diana: {
+          alts: [],
+          gain: 8.18,
+          item: 3115,
+          none: 2.75,
+          projected: true,
+          pull: true,
+          shift: 5.43,
+          slot: 3,
+          vs: 4645
+        },
         ekko: {
           alts: [],
           gain: 19.43,
@@ -17306,6 +17712,17 @@ var DeepEngine = (() => {
           shift: 21,
           slot: 2,
           vs: 4645
+        },
+        gragas: {
+          alts: [],
+          gain: 10.62,
+          item: 3115,
+          none: 3.4,
+          projected: true,
+          pull: true,
+          shift: 7.22,
+          slot: 5,
+          vs: 4646
         },
         hecarim: {
           alts: [],
@@ -17317,6 +17734,17 @@ var DeepEngine = (() => {
           slot: 3,
           vs: 2517
         },
+        illaoi: {
+          alts: [],
+          gain: 24.82,
+          item: 3153,
+          none: 10.07,
+          projected: true,
+          pull: true,
+          shift: 14.75,
+          slot: 2,
+          vs: 3083
+        },
         jarvaniv: {
           alts: [],
           gain: 20.8,
@@ -17327,15 +17755,16 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 6696
         },
-        karma: {
+        karthus: {
           alts: [],
-          gain: 12.28,
-          item: 3153,
-          none: 5.83,
+          gain: 10.05,
+          item: 2510,
+          none: -1.2,
           projected: true,
-          shift: 6.45,
-          slot: 3,
-          vs: 6621
+          pull: true,
+          shift: 11.25,
+          slot: 2,
+          vs: 6653
         },
         kassadin: {
           alts: [],
@@ -17357,6 +17786,39 @@ var DeepEngine = (() => {
           slot: 3,
           vs: 2517
         },
+        khazix: {
+          alts: [],
+          gain: 33.1,
+          item: 3153,
+          none: 13.4,
+          projected: true,
+          pull: true,
+          shift: 19.7,
+          slot: 3,
+          vs: 6333
+        },
+        kindred: {
+          alts: [],
+          gain: 1.7,
+          item: 3748,
+          none: -1.93,
+          projected: true,
+          pull: true,
+          shift: 3.63,
+          slot: 5,
+          vs: 3031
+        },
+        leesin: {
+          alts: [],
+          gain: 15.4,
+          item: 3153,
+          none: 6.4,
+          projected: true,
+          pull: true,
+          shift: 9,
+          slot: 5,
+          vs: 6692
+        },
         locke: {
           alts: [],
           gain: 30.23,
@@ -17366,6 +17828,50 @@ var DeepEngine = (() => {
           shift: 24.63,
           slot: 2,
           vs: 4645
+        },
+        lucian: {
+          alts: [],
+          gain: 11.38,
+          item: 3153,
+          none: 4.17,
+          projected: true,
+          pull: true,
+          shift: 7.21,
+          slot: 2,
+          vs: 3031
+        },
+        mel: {
+          alts: [],
+          gain: 1.5,
+          item: 3100,
+          none: 0.5,
+          projected: true,
+          pull: true,
+          shift: 1,
+          slot: 3,
+          vs: 4645
+        },
+        missfortune: {
+          alts: [],
+          gain: 6.25,
+          item: 3115,
+          none: 0.4,
+          projected: true,
+          pull: true,
+          shift: 5.85,
+          slot: 5,
+          vs: 3089
+        },
+        monkeyking: {
+          alts: [],
+          gain: 2.42,
+          item: 3042,
+          none: 1.1,
+          projected: true,
+          pull: true,
+          shift: 1.32,
+          slot: 2,
+          vs: 6333
         },
         mordekaiser: {
           alts: [],
@@ -17377,6 +17883,127 @@ var DeepEngine = (() => {
           slot: 3,
           vs: 6653
         },
+        naafiri: {
+          alts: [],
+          gain: 30.62,
+          item: 3153,
+          none: 10.18,
+          projected: true,
+          pull: true,
+          shift: 20.44,
+          slot: 2,
+          vs: 6696
+        },
+        neeko: {
+          alts: [],
+          gain: 1.93,
+          item: 3115,
+          none: 0.68,
+          projected: true,
+          pull: true,
+          shift: 1.25,
+          slot: 3,
+          vs: 3089
+        },
+        nidalee: {
+          alts: [],
+          gain: 2.85,
+          item: 3100,
+          none: -0.57,
+          projected: true,
+          pull: true,
+          shift: 3.42,
+          slot: 2,
+          vs: 4645
+        },
+        nilah: {
+          alts: [],
+          gain: 10.15,
+          item: 3153,
+          none: 0.2,
+          projected: true,
+          pull: true,
+          shift: 9.95,
+          slot: 3,
+          vs: 3036
+        },
+        nocturne: {
+          alts: [],
+          gain: 20.45,
+          item: 3153,
+          none: 8.75,
+          projected: true,
+          pull: true,
+          shift: 11.7,
+          slot: 2,
+          vs: 6696
+        },
+        pantheon: {
+          alts: [],
+          gain: 27.43,
+          item: 3153,
+          none: 12.58,
+          projected: true,
+          pull: true,
+          shift: 14.85,
+          slot: 2,
+          vs: 6333
+        },
+        qiyana: {
+          alts: [],
+          gain: 13.22,
+          item: 3748,
+          none: 5.42,
+          projected: true,
+          pull: true,
+          shift: 7.8,
+          slot: 3,
+          vs: 6333
+        },
+        rammus: {
+          alts: [],
+          gain: 2.7,
+          item: 3153,
+          none: -0.55,
+          projected: true,
+          pull: true,
+          shift: 3.25,
+          slot: 3,
+          vs: 3083
+        },
+        reksai: {
+          alts: [],
+          gain: 12.82,
+          item: 3153,
+          none: 4.17,
+          projected: true,
+          pull: true,
+          shift: 8.65,
+          slot: 5,
+          vs: 6333
+        },
+        renekton: {
+          alts: [],
+          gain: 12.1,
+          item: 3748,
+          none: 5.92,
+          projected: true,
+          pull: true,
+          shift: 6.18,
+          slot: 2,
+          vs: 6333
+        },
+        riven: {
+          alts: [],
+          gain: 20.1,
+          item: 3153,
+          none: 5.95,
+          projected: true,
+          pull: true,
+          shift: 14.15,
+          slot: 2,
+          vs: 6333
+        },
         rumble: {
           alts: [],
           gain: 13.88,
@@ -17387,15 +18014,82 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 4645
         },
-        ryze: {
+        shaco: {
           alts: [],
-          gain: 7.2,
+          gain: 8.18,
           item: 3115,
-          none: 2.12,
+          none: 3.15,
           projected: true,
-          shift: 5.08,
+          pull: true,
+          shift: 5.03,
+          slot: 4,
+          vs: 3089
+        },
+        singed: {
+          alts: [],
+          gain: 3.48,
+          item: 3115,
+          none: 1.2,
+          projected: true,
+          pull: true,
+          shift: 2.28,
           slot: 5,
-          vs: 2522
+          vs: 3089
+        },
+        smolder: {
+          alts: [],
+          gain: 9.45,
+          item: 3153,
+          none: 3.92,
+          projected: true,
+          pull: true,
+          shift: 5.53,
+          slot: 2,
+          vs: 3031
+        },
+        syndra: {
+          alts: [],
+          gain: 3.38,
+          item: 3115,
+          none: 1.3,
+          projected: true,
+          pull: true,
+          shift: 2.08,
+          slot: 5,
+          vs: 4646
+        },
+        taliyah: {
+          alts: [],
+          gain: 2.52,
+          item: 3100,
+          none: 0.35,
+          projected: true,
+          pull: true,
+          shift: 2.17,
+          slot: 5,
+          vs: 3089
+        },
+        tryndamere: {
+          alts: [],
+          gain: 8,
+          item: 3748,
+          none: 2.88,
+          projected: true,
+          pull: true,
+          shift: 5.12,
+          slot: 4,
+          vs: 3031
+        },
+        vex: {
+          alts: [],
+          gain: 3.4,
+          item: 3115,
+          none: 1.7,
+          projected: true,
+          pull: true,
+          shift: 1.7,
+          slot: 4,
+          vs: 4646
         },
         vi: {
           alts: [],
@@ -17407,6 +18101,50 @@ var DeepEngine = (() => {
           slot: 3,
           vs: 3031
         },
+        vladimir: {
+          alts: [],
+          gain: 4.72,
+          item: 2510,
+          none: 2.15,
+          projected: true,
+          pull: true,
+          shift: 2.57,
+          slot: 5,
+          vs: 4629
+        },
+        xerath: {
+          alts: [],
+          gain: 10.25,
+          item: 2510,
+          none: 3.55,
+          projected: true,
+          pull: true,
+          shift: 6.7,
+          slot: 2,
+          vs: 4645
+        },
+        zaahen: {
+          alts: [],
+          gain: 24.2,
+          item: 3153,
+          none: 11.47,
+          projected: true,
+          pull: true,
+          shift: 12.73,
+          slot: 2,
+          vs: 6333
+        },
+        zac: {
+          alts: [],
+          gain: 5.45,
+          item: 3153,
+          none: 1.68,
+          projected: true,
+          pull: true,
+          shift: 3.77,
+          slot: 2,
+          vs: 3065
+        },
         zed: {
           alts: [],
           gain: 40.38,
@@ -17416,9 +18154,75 @@ var DeepEngine = (() => {
           shift: 25.85,
           slot: 3,
           vs: 6699
+        },
+        zoe: {
+          alts: [],
+          gain: 2.52,
+          item: 3115,
+          none: -0.9,
+          projected: true,
+          pull: true,
+          shift: 3.42,
+          slot: 2,
+          vs: 4645
         }
       },
       "1030": {
+        ashe: {
+          alts: [],
+          gain: 2.5,
+          item: 3135,
+          none: -2.12,
+          projected: true,
+          pull: true,
+          shift: 4.62,
+          slot: 3,
+          vs: 4628
+        },
+        diana: {
+          alts: [],
+          gain: 7.55,
+          item: 3040,
+          none: -2.15,
+          projected: true,
+          pull: true,
+          shift: 9.7,
+          slot: 5,
+          vs: 4633
+        },
+        gwen: {
+          alts: [],
+          gain: 4.72,
+          item: 3135,
+          none: -3.02,
+          projected: true,
+          pull: true,
+          shift: 7.74,
+          slot: 5,
+          vs: 3115
+        },
+        kennen: {
+          alts: [],
+          gain: 3.08,
+          item: 3135,
+          none: 0.5,
+          projected: true,
+          pull: true,
+          shift: 2.58,
+          slot: 3,
+          vs: 3089
+        },
+        lillia: {
+          alts: [],
+          gain: 7.67,
+          item: 3135,
+          none: 1.25,
+          projected: true,
+          pull: true,
+          shift: 6.42,
+          slot: 4,
+          vs: 4633
+        },
         mordekaiser: {
           alts: [],
           gain: 11.97,
@@ -17428,9 +18232,362 @@ var DeepEngine = (() => {
           shift: 12.52,
           slot: 5,
           vs: 2510
+        },
+        seraphine: {
+          alts: [],
+          gain: 1.95,
+          item: 3118,
+          none: -0.42,
+          projected: true,
+          pull: true,
+          shift: 2.37,
+          slot: 5,
+          vs: 3089
+        },
+        swain: {
+          alts: [],
+          gain: 3.55,
+          item: 3089,
+          none: -0.55,
+          projected: true,
+          pull: true,
+          shift: 4.1,
+          slot: 5,
+          vs: 3065
+        },
+        sylas: {
+          alts: [],
+          gain: 5.6,
+          item: 3089,
+          none: -3.38,
+          projected: true,
+          pull: true,
+          shift: 8.98,
+          slot: 4,
+          vs: 6333
+        },
+        volibear: {
+          alts: [],
+          gain: 5.5,
+          item: 3089,
+          none: -3.67,
+          projected: true,
+          pull: true,
+          shift: 9.17,
+          slot: 3,
+          vs: 6333
+        },
+        xerath: {
+          alts: [],
+          gain: 4.72,
+          item: 3118,
+          none: -0.38,
+          projected: true,
+          pull: true,
+          shift: 5.1,
+          slot: 5,
+          vs: 4628
+        },
+        xinzhao: {
+          alts: [],
+          gain: 4.72,
+          item: 3089,
+          none: -3.1,
+          projected: true,
+          pull: true,
+          shift: 7.82,
+          slot: 4,
+          vs: 4633
+        },
+        zilean: {
+          alts: [],
+          gain: 4.17,
+          item: 3135,
+          none: -1.85,
+          projected: true,
+          pull: true,
+          shift: 6.02,
+          slot: 4,
+          vs: 3089
+        }
+      },
+      "1036": {
+        ashe: {
+          alts: [],
+          gain: 3.92,
+          item: 3091,
+          none: 0.65,
+          projected: true,
+          pull: true,
+          shift: 3.27,
+          slot: 3,
+          vs: 4628
+        },
+        corki: {
+          alts: [],
+          gain: 3.25,
+          item: 3091,
+          none: -1.85,
+          projected: true,
+          pull: true,
+          shift: 5.1,
+          slot: 4,
+          vs: 3508
+        },
+        fiora: {
+          alts: [],
+          gain: 3.5,
+          item: 3124,
+          none: -1.97,
+          projected: true,
+          pull: true,
+          shift: 5.47,
+          slot: 4,
+          vs: 3078
+        },
+        graves: {
+          alts: [],
+          gain: 2.48,
+          item: 3124,
+          none: -1.45,
+          projected: true,
+          pull: true,
+          shift: 3.93,
+          slot: 4,
+          vs: 126697
+        },
+        kled: {
+          alts: [],
+          gain: 1.75,
+          item: 3153,
+          none: -0.53,
+          projected: true,
+          pull: true,
+          shift: 2.28,
+          slot: 3,
+          vs: 2501
+        },
+        missfortune: {
+          alts: [],
+          gain: 5.25,
+          item: 3124,
+          none: 2.02,
+          projected: true,
+          pull: true,
+          shift: 3.23,
+          slot: 3,
+          vs: 4628
+        },
+        monkeyking: {
+          alts: [],
+          gain: 4.97,
+          item: 3124,
+          none: 0.52,
+          projected: true,
+          pull: true,
+          shift: 4.45,
+          slot: 5,
+          vs: 6610
+        },
+        nasus: {
+          alts: [],
+          gain: 3.5,
+          item: 3124,
+          none: 0.57,
+          projected: true,
+          pull: true,
+          shift: 2.93,
+          slot: 3,
+          vs: 3116
+        },
+        varus: {
+          alts: [],
+          gain: 5.12,
+          item: 3124,
+          none: 0.08,
+          projected: true,
+          pull: true,
+          shift: 5.04,
+          slot: 3,
+          vs: 3004
+        }
+      },
+      "1037": {
+        seraphine: {
+          alts: [],
+          gain: 1.95,
+          item: 3107,
+          none: 0.5,
+          projected: true,
+          pull: true,
+          shift: 1.45,
+          slot: 3,
+          vs: 3116
+        }
+      },
+      "1038": {
+        mordekaiser: {
+          alts: [],
+          gain: 5.1,
+          item: 3089,
+          none: 1.42,
+          projected: true,
+          pull: true,
+          shift: 3.68,
+          slot: 5,
+          vs: 3115
+        }
+      },
+      "1041": {
+        ambessa: {
+          alts: [],
+          gain: 3.43,
+          item: 2501,
+          none: -5.62,
+          projected: true,
+          pull: true,
+          shift: 9.05,
+          slot: 5,
+          vs: 6692
+        },
+        camille: {
+          alts: [],
+          gain: 3.73,
+          item: 2501,
+          none: -2.05,
+          projected: true,
+          pull: true,
+          shift: 5.78,
+          slot: 5,
+          vs: 6610
+        },
+        ekko: {
+          alts: [],
+          gain: 7.03,
+          item: 4633,
+          none: 2.73,
+          projected: true,
+          pull: true,
+          shift: 4.3,
+          slot: 5,
+          vs: 4646
+        },
+        fiora: {
+          alts: [],
+          gain: 5.42,
+          item: 2501,
+          none: -3.55,
+          projected: true,
+          pull: true,
+          shift: 8.97,
+          slot: 4,
+          vs: 3078
+        },
+        jax: {
+          alts: [],
+          gain: 11.68,
+          item: 3084,
+          none: 2.15,
+          projected: true,
+          pull: true,
+          shift: 9.53,
+          slot: 4,
+          vs: 3146
+        },
+        olaf: {
+          alts: [],
+          gain: 4.5,
+          item: 2501,
+          none: -2.67,
+          projected: true,
+          pull: true,
+          shift: 7.17,
+          slot: 4,
+          vs: 3073
+        },
+        tryndamere: {
+          alts: [],
+          gain: 1.6,
+          item: 2501,
+          none: -2.85,
+          projected: true,
+          pull: true,
+          shift: 4.45,
+          slot: 5,
+          vs: 6675
+        },
+        yone: {
+          alts: [],
+          gain: 11.45,
+          item: 3084,
+          none: 2.15,
+          projected: true,
+          pull: true,
+          shift: 9.3,
+          slot: 2,
+          vs: 123430
+        },
+        yorick: {
+          alts: [],
+          gain: 3.35,
+          item: 2501,
+          none: -1.82,
+          projected: true,
+          pull: true,
+          shift: 5.17,
+          slot: 3,
+          vs: 6610
+        }
+      },
+      "1045": {
+        orianna: {
+          alts: [],
+          gain: 2.17,
+          item: 2503,
+          none: 0.95,
+          projected: true,
+          pull: true,
+          shift: 1.22,
+          slot: 2,
+          vs: 4645
+        }
+      },
+      "1046": {
+        mordekaiser: {
+          alts: [],
+          gain: 8.07,
+          item: 4645,
+          none: 3.27,
+          projected: true,
+          pull: true,
+          shift: 4.8,
+          slot: 5,
+          vs: 3115
+        },
+        trundle: {
+          alts: [],
+          gain: 3.83,
+          item: 4645,
+          none: 1.2,
+          projected: true,
+          pull: true,
+          shift: 2.63,
+          slot: 4,
+          vs: 3118
         }
       },
       "1047": {
+        garen: {
+          alts: [],
+          gain: 8.85,
+          item: 3072,
+          none: 4,
+          projected: true,
+          pull: true,
+          shift: 4.85,
+          slot: 5,
+          vs: 6676
+        },
         kalista: {
           alts: [],
           gain: 8.45,
@@ -17440,9 +18597,64 @@ var DeepEngine = (() => {
           shift: 6.8,
           slot: 2,
           vs: 3124
+        },
+        lucian: {
+          alts: [],
+          gain: 3.45,
+          item: 3072,
+          none: -3.35,
+          projected: true,
+          pull: true,
+          shift: 6.8,
+          slot: 5,
+          vs: 3508
+        },
+        sivir: {
+          alts: [],
+          gain: 3.85,
+          item: 3072,
+          none: -6.12,
+          projected: true,
+          pull: true,
+          shift: 9.97,
+          slot: 5,
+          vs: 6675
+        },
+        tryndamere: {
+          alts: [],
+          gain: 6.22,
+          item: 6694,
+          none: 0.55,
+          projected: true,
+          pull: true,
+          shift: 5.67,
+          slot: 3,
+          vs: 2512
+        },
+        varus: {
+          alts: [],
+          gain: 2.8,
+          item: 3031,
+          none: -1.05,
+          projected: true,
+          pull: true,
+          shift: 3.85,
+          slot: 5,
+          vs: 6676
         }
       },
       "1048": {
+        aatrox: {
+          alts: [],
+          gain: 8.38,
+          item: 3031,
+          none: 0.55,
+          projected: true,
+          pull: true,
+          shift: 7.83,
+          slot: 4,
+          vs: 6610
+        },
         ambessa: {
           alts: [],
           gain: 13.43,
@@ -17497,6 +18709,17 @@ var DeepEngine = (() => {
           slot: 4,
           vs: 2517
         },
+        jayce: {
+          alts: [],
+          gain: 6.75,
+          item: 3031,
+          none: 3.3,
+          projected: true,
+          pull: true,
+          shift: 3.45,
+          slot: 3,
+          vs: 6699
+        },
         kalista: {
           alts: [],
           gain: 7.53,
@@ -17506,6 +18729,17 @@ var DeepEngine = (() => {
           shift: 5.88,
           slot: 2,
           vs: 3124
+        },
+        karma: {
+          alts: [],
+          gain: 3.05,
+          item: 3031,
+          none: 1.4,
+          projected: true,
+          pull: true,
+          shift: 1.65,
+          slot: 4,
+          vs: 2526
         },
         kassadin: {
           alts: [],
@@ -17517,6 +18751,39 @@ var DeepEngine = (() => {
           slot: 5,
           vs: 3004
         },
+        kayn: {
+          alts: [],
+          gain: 1.88,
+          item: 3031,
+          none: -5.45,
+          projected: true,
+          pull: true,
+          shift: 7.33,
+          slot: 2,
+          vs: 6696
+        },
+        khazix: {
+          alts: [],
+          gain: 9.62,
+          item: 3031,
+          none: 4.12,
+          projected: true,
+          pull: true,
+          shift: 5.5,
+          slot: 2,
+          vs: 6699
+        },
+        leesin: {
+          alts: [],
+          gain: 7.45,
+          item: 3031,
+          none: 3,
+          projected: true,
+          pull: true,
+          shift: 4.45,
+          slot: 2,
+          vs: 6333
+        },
         lillia: {
           alts: [],
           gain: 14.57,
@@ -17526,16 +18793,6 @@ var DeepEngine = (() => {
           shift: 11.8,
           slot: 4,
           vs: 3116
-        },
-        malphite: {
-          alts: [],
-          gain: 5.4,
-          item: 3031,
-          none: 1.35,
-          projected: true,
-          shift: 4.05,
-          slot: 4,
-          vs: 4646
         },
         mordekaiser: {
           alts: [],
@@ -17547,6 +18804,50 @@ var DeepEngine = (() => {
           slot: 4,
           vs: 3116
         },
+        naafiri: {
+          alts: [],
+          gain: 2.9,
+          item: 3031,
+          none: -3.35,
+          projected: true,
+          pull: true,
+          shift: 6.25,
+          slot: 3,
+          vs: 6333
+        },
+        nocturne: {
+          alts: [],
+          gain: 6.38,
+          item: 3031,
+          none: 1.65,
+          projected: true,
+          pull: true,
+          shift: 4.73,
+          slot: 5,
+          vs: 3073
+        },
+        pantheon: {
+          alts: [],
+          gain: 2.42,
+          item: 3031,
+          none: -2.85,
+          projected: true,
+          pull: true,
+          shift: 5.27,
+          slot: 4,
+          vs: 2517
+        },
+        qiyana: {
+          alts: [],
+          gain: 8.7,
+          item: 3031,
+          none: 2.1,
+          projected: true,
+          pull: true,
+          shift: 6.6,
+          slot: 2,
+          vs: 6699
+        },
         renekton: {
           alts: [],
           gain: 6.47,
@@ -17557,15 +18858,37 @@ var DeepEngine = (() => {
           slot: 3,
           vs: 2517
         },
+        riven: {
+          alts: [],
+          gain: 4.75,
+          item: 3031,
+          none: 1.77,
+          projected: true,
+          pull: true,
+          shift: 2.98,
+          slot: 3,
+          vs: 2517
+        },
         seraphine: {
           alts: [],
-          gain: 71.45,
+          gain: 13.65,
           item: 123430,
-          none: 34.42,
+          none: 6.6,
           projected: true,
-          shift: 37.03,
+          shift: 7.05,
           slot: 3,
           vs: 3116
+        },
+        sett: {
+          alts: [],
+          gain: 6.6,
+          item: 3031,
+          none: -0.18,
+          projected: true,
+          pull: true,
+          shift: 6.78,
+          slot: 3,
+          vs: 3083
         },
         sivir: {
           alts: [],
@@ -17576,6 +18899,17 @@ var DeepEngine = (() => {
           shift: 9.34,
           slot: 5,
           vs: 6675
+        },
+        varus: {
+          alts: [],
+          gain: 13.62,
+          item: 3031,
+          none: 5.97,
+          projected: true,
+          pull: true,
+          shift: 7.65,
+          slot: 2,
+          vs: 3004
         },
         volibear: {
           alts: [],
@@ -17597,6 +18931,28 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 4645
         },
+        yorick: {
+          alts: [],
+          gain: 3.77,
+          item: 3031,
+          none: -2.38,
+          projected: true,
+          pull: true,
+          shift: 6.15,
+          slot: 3,
+          vs: 6610
+        },
+        zaahen: {
+          alts: [],
+          gain: 7.72,
+          item: 3031,
+          none: 1.18,
+          projected: true,
+          pull: true,
+          shift: 6.54,
+          slot: 4,
+          vs: 6610
+        },
         zed: {
           alts: [],
           gain: 6.28,
@@ -17608,7 +18964,174 @@ var DeepEngine = (() => {
           vs: 6699
         }
       },
+      "1051": {
+        caitlyn: {
+          alts: [],
+          gain: 1.93,
+          item: 3124,
+          none: -1.32,
+          projected: true,
+          pull: true,
+          shift: 3.25,
+          slot: 5,
+          vs: 6696
+        },
+        corki: {
+          alts: [],
+          gain: 1.43,
+          item: 6672,
+          none: -0.27,
+          projected: true,
+          pull: true,
+          shift: 1.7,
+          slot: 2,
+          vs: 3031
+        },
+        draven: {
+          alts: [],
+          gain: 3.35,
+          item: 3124,
+          none: 0.57,
+          projected: true,
+          pull: true,
+          shift: 2.78,
+          slot: 4,
+          vs: 126697
+        },
+        ezreal: {
+          alts: [],
+          gain: 2.4,
+          item: 3124,
+          none: -1.62,
+          projected: true,
+          pull: true,
+          shift: 4.02,
+          slot: 4,
+          vs: 6676
+        },
+        jayce: {
+          alts: [],
+          gain: 2.6,
+          item: 6672,
+          none: 0.82,
+          projected: true,
+          pull: true,
+          shift: 1.78,
+          slot: 5,
+          vs: 6676
+        },
+        missfortune: {
+          alts: [],
+          gain: 4.55,
+          item: 3124,
+          none: 2.02,
+          projected: true,
+          pull: true,
+          shift: 2.53,
+          slot: 3,
+          vs: 4628
+        },
+        urgot: {
+          alts: [],
+          gain: 2.62,
+          item: 3124,
+          none: -1.7,
+          projected: true,
+          pull: true,
+          shift: 4.32,
+          slot: 4,
+          vs: 3071
+        },
+        varus: {
+          alts: [],
+          gain: 3.45,
+          item: 3124,
+          none: 0.08,
+          projected: true,
+          pull: true,
+          shift: 3.37,
+          slot: 3,
+          vs: 3004
+        },
+        zeri: {
+          alts: [],
+          gain: 1.38,
+          item: 3124,
+          none: 0.05,
+          projected: true,
+          pull: true,
+          shift: 1.33,
+          slot: 5,
+          vs: 3087
+        }
+      },
       "1054": {
+        cassiopeia: {
+          alts: [],
+          gain: 3.83,
+          item: 2510,
+          none: 1.48,
+          projected: true,
+          pull: true,
+          shift: 2.35,
+          slot: 5,
+          vs: 3089
+        },
+        diana: {
+          alts: [],
+          gain: 7.2,
+          item: 3115,
+          none: 2.75,
+          projected: true,
+          pull: true,
+          shift: 4.45,
+          slot: 3,
+          vs: 4645
+        },
+        evelynn: {
+          alts: [],
+          gain: 2.62,
+          item: 3115,
+          none: 0.4,
+          projected: true,
+          pull: true,
+          shift: 2.22,
+          slot: 5,
+          vs: 3135
+        },
+        gragas: {
+          alts: [],
+          gain: 4.82,
+          item: 2510,
+          none: 1.32,
+          projected: true,
+          pull: true,
+          shift: 3.5,
+          slot: 5,
+          vs: 4646
+        },
+        heimerdinger: {
+          alts: [],
+          gain: 2.08,
+          item: 2510,
+          none: 0.33,
+          projected: true,
+          pull: true,
+          shift: 1.75,
+          slot: 3,
+          vs: 3116
+        },
+        jax: {
+          alts: [],
+          gain: 2.15,
+          item: 3115,
+          none: 0.1,
+          projected: true,
+          pull: true,
+          shift: 2.05,
+          slot: 3,
+          vs: 6333
+        },
         kaisa: {
           alts: [],
           gain: 5.45,
@@ -17639,6 +19162,39 @@ var DeepEngine = (() => {
           slot: 3,
           vs: 3089
         },
+        kogmaw: {
+          alts: [],
+          gain: 2.17,
+          item: 3115,
+          none: -3.15,
+          projected: true,
+          pull: true,
+          shift: 5.32,
+          slot: 4,
+          vs: 3089
+        },
+        locke: {
+          alts: [],
+          gain: 3.08,
+          item: 3115,
+          none: -1.18,
+          projected: true,
+          pull: true,
+          shift: 4.26,
+          slot: 3,
+          vs: 3089
+        },
+        missfortune: {
+          alts: [],
+          gain: 12.15,
+          item: 2510,
+          none: 4.28,
+          projected: true,
+          pull: true,
+          shift: 7.87,
+          slot: 4,
+          vs: 4645
+        },
         nidalee: {
           alts: [],
           gain: 7.65,
@@ -17648,9 +19204,673 @@ var DeepEngine = (() => {
           shift: 5.57,
           slot: 3,
           vs: 3089
+        },
+        shaco: {
+          alts: [],
+          gain: 6.65,
+          item: 3115,
+          none: 3.15,
+          projected: true,
+          pull: true,
+          shift: 3.5,
+          slot: 4,
+          vs: 3089
+        },
+        teemo: {
+          alts: [],
+          gain: 3.38,
+          item: 3115,
+          none: 1.18,
+          projected: true,
+          pull: true,
+          shift: 2.2,
+          slot: 4,
+          vs: 4645
+        }
+      },
+      "1056": {
+        ahri: {
+          alts: [],
+          gain: 2.33,
+          item: 3040,
+          none: -1.82,
+          projected: true,
+          pull: true,
+          shift: 4.15,
+          slot: 2,
+          vs: 4645
+        },
+        amumu: {
+          alts: [],
+          gain: 3.1,
+          item: 3040,
+          none: -0.45,
+          projected: true,
+          pull: true,
+          shift: 3.55,
+          slot: 4,
+          vs: 4645
+        },
+        blitzcrank: {
+          alts: [],
+          gain: 11.07,
+          item: 3040,
+          none: 5.53,
+          projected: true,
+          pull: true,
+          shift: 5.54,
+          slot: 2,
+          vs: 4645
+        },
+        brand: {
+          alts: [],
+          gain: 6.15,
+          item: 6657,
+          none: 2.33,
+          projected: true,
+          pull: true,
+          shift: 3.82,
+          slot: 2,
+          vs: 6653
+        },
+        braum: {
+          alts: [],
+          gain: 2.3,
+          item: 3121,
+          none: -1.6,
+          projected: true,
+          pull: true,
+          shift: 3.9,
+          slot: 2,
+          vs: 3083
+        },
+        chogath: {
+          alts: [],
+          gain: 1.47,
+          item: 3121,
+          none: -0.2,
+          projected: true,
+          pull: true,
+          shift: 1.67,
+          slot: 4,
+          vs: 2501
+        },
+        ekko: {
+          alts: [],
+          gain: 7.25,
+          item: 3040,
+          none: 0.1,
+          projected: true,
+          pull: true,
+          shift: 7.15,
+          slot: 2,
+          vs: 4645
+        },
+        elise: {
+          alts: [],
+          gain: 9.95,
+          item: 3040,
+          none: 3.2,
+          projected: true,
+          pull: true,
+          shift: 6.75,
+          slot: 2,
+          vs: 4645
+        },
+        evelynn: {
+          alts: [],
+          gain: 7.2,
+          item: 3040,
+          none: -0.15,
+          projected: true,
+          pull: true,
+          shift: 7.35,
+          slot: 2,
+          vs: 4645
+        },
+        ezreal: {
+          alts: [],
+          gain: 3.1,
+          item: 3121,
+          none: 0.75,
+          projected: true,
+          pull: true,
+          shift: 2.35,
+          slot: 3,
+          vs: 3161
+        },
+        fiddlesticks: {
+          alts: [],
+          gain: 3.42,
+          item: 3040,
+          none: -3.05,
+          projected: true,
+          pull: true,
+          shift: 6.47,
+          slot: 2,
+          vs: 6653
+        },
+        fizz: {
+          alts: [],
+          gain: 6.97,
+          item: 3040,
+          none: -0.68,
+          projected: true,
+          pull: true,
+          shift: 7.65,
+          slot: 2,
+          vs: 4645
+        },
+        gragas: {
+          alts: [],
+          gain: 6.9,
+          item: 3040,
+          none: 2.92,
+          projected: true,
+          pull: true,
+          shift: 3.98,
+          slot: 2,
+          vs: 4645
+        },
+        gwen: {
+          alts: [],
+          gain: 6.08,
+          item: 3040,
+          none: -1.6,
+          projected: true,
+          pull: true,
+          shift: 7.68,
+          slot: 2,
+          vs: 4645
+        },
+        illaoi: {
+          alts: [],
+          gain: 6.03,
+          item: 3121,
+          none: 1.67,
+          projected: true,
+          pull: true,
+          shift: 4.36,
+          slot: 5,
+          vs: 3083
+        },
+        jax: {
+          alts: [],
+          gain: 4.12,
+          item: 3121,
+          none: -0.23,
+          projected: true,
+          pull: true,
+          shift: 4.35,
+          slot: 4,
+          vs: 3146
+        },
+        karthus: {
+          alts: [],
+          gain: 2.52,
+          item: 3040,
+          none: 0.35,
+          projected: true,
+          pull: true,
+          shift: 2.17,
+          slot: 3,
+          vs: 4645
+        },
+        leblanc: {
+          alts: [],
+          gain: 7.33,
+          item: 3040,
+          none: 1.85,
+          projected: true,
+          pull: true,
+          shift: 5.48,
+          slot: 2,
+          vs: 4645
+        },
+        leona: {
+          alts: [],
+          gain: 3.83,
+          item: 3121,
+          none: 1.88,
+          projected: true,
+          pull: true,
+          shift: 1.95,
+          slot: 3,
+          vs: 2502
+        },
+        malphite: {
+          alts: [],
+          gain: 6.58,
+          item: 3040,
+          none: 2.95,
+          projected: true,
+          pull: true,
+          shift: 3.63,
+          slot: 3,
+          vs: 3089
+        },
+        maokai: {
+          alts: [],
+          gain: 5.03,
+          item: 3040,
+          none: 0.35,
+          projected: true,
+          pull: true,
+          shift: 4.68,
+          slot: 3,
+          vs: 6653
+        },
+        nasus: {
+          alts: [],
+          gain: 3.27,
+          item: 6657,
+          none: 0.98,
+          projected: true,
+          pull: true,
+          shift: 2.29,
+          slot: 3,
+          vs: 3116
+        },
+        nautilus: {
+          alts: [],
+          gain: 2.23,
+          item: 3121,
+          none: -0.68,
+          projected: true,
+          pull: true,
+          shift: 2.91,
+          slot: 2,
+          vs: 3083
+        },
+        neeko: {
+          alts: [],
+          gain: 2.65,
+          item: 3040,
+          none: -0.05,
+          projected: true,
+          pull: true,
+          shift: 2.7,
+          slot: 2,
+          vs: 4645
+        },
+        nunu: {
+          alts: [],
+          gain: 16.62,
+          item: 3040,
+          none: 7.42,
+          projected: true,
+          pull: true,
+          shift: 9.2,
+          slot: 3,
+          vs: 3089
+        },
+        sion: {
+          alts: [],
+          gain: 1.65,
+          item: 3110,
+          none: -0.53,
+          projected: true,
+          pull: true,
+          shift: 2.18,
+          slot: 4,
+          vs: 2501
+        },
+        skarner: {
+          alts: [],
+          gain: 2,
+          item: 3121,
+          none: -1.02,
+          projected: true,
+          pull: true,
+          shift: 3.02,
+          slot: 2,
+          vs: 3083
+        },
+        swain: {
+          alts: [],
+          gain: 3.38,
+          item: 3040,
+          none: -0.42,
+          projected: true,
+          pull: true,
+          shift: 3.8,
+          slot: 3,
+          vs: 3065
+        },
+        tahmkench: {
+          alts: [],
+          gain: 2.77,
+          item: 3121,
+          none: -3.15,
+          projected: true,
+          pull: true,
+          shift: 5.92,
+          slot: 2,
+          vs: 3083
+        },
+        twistedfate: {
+          alts: [],
+          gain: 1.65,
+          item: 3040,
+          none: -2.42,
+          projected: true,
+          pull: true,
+          shift: 4.07,
+          slot: 2,
+          vs: 4645
+        },
+        udyr: {
+          alts: [],
+          gain: 2.62,
+          item: 3121,
+          none: -0.22,
+          projected: true,
+          pull: true,
+          shift: 2.84,
+          slot: 4,
+          vs: 3089
+        },
+        volibear: {
+          alts: [],
+          gain: 4.17,
+          item: 3040,
+          none: -3.25,
+          projected: true,
+          pull: true,
+          shift: 7.42,
+          slot: 2,
+          vs: 2510
+        },
+        ziggs: {
+          alts: [],
+          gain: 2.08,
+          item: 3040,
+          none: -0.43,
+          projected: true,
+          pull: true,
+          shift: 2.51,
+          slot: 3,
+          vs: 4645
+        },
+        zyra: {
+          alts: [],
+          gain: 2.48,
+          item: 3040,
+          none: 0.35,
+          projected: true,
+          pull: true,
+          shift: 2.13,
+          slot: 5,
+          vs: 3089
+        }
+      },
+      "1057": {
+        ahri: {
+          alts: [],
+          gain: 3.75,
+          item: 3190,
+          none: -9.3,
+          projected: true,
+          pull: true,
+          shift: 13.05,
+          slot: 2,
+          vs: 4645
+        },
+        aurelionsol: {
+          alts: [],
+          gain: 1.57,
+          item: 3190,
+          none: -8.9,
+          projected: true,
+          pull: true,
+          shift: 10.47,
+          slot: 5,
+          vs: 4645
+        },
+        aurora: {
+          alts: [],
+          gain: 2.2,
+          item: 3190,
+          none: -10.38,
+          projected: true,
+          pull: true,
+          shift: 12.58,
+          slot: 2,
+          vs: 4645
+        },
+        brand: {
+          alts: [],
+          gain: 3.67,
+          item: 3190,
+          none: -8.43,
+          projected: true,
+          pull: true,
+          shift: 12.1,
+          slot: 4,
+          vs: 4645
+        },
+        fiddlesticks: {
+          alts: [],
+          gain: 6.83,
+          item: 3190,
+          none: -6.08,
+          projected: true,
+          pull: true,
+          shift: 12.91,
+          slot: 3,
+          vs: 4645
+        },
+        heimerdinger: {
+          alts: [],
+          gain: 2.8,
+          item: 3190,
+          none: -8.32,
+          projected: true,
+          pull: true,
+          shift: 11.12,
+          slot: 5,
+          vs: 4645
+        },
+        karthus: {
+          alts: [],
+          gain: 5.67,
+          item: 3190,
+          none: -2.75,
+          projected: true,
+          pull: true,
+          shift: 8.42,
+          slot: 3,
+          vs: 4645
+        },
+        kennen: {
+          alts: [],
+          gain: 6.28,
+          item: 3190,
+          none: -5.12,
+          projected: true,
+          pull: true,
+          shift: 11.4,
+          slot: 5,
+          vs: 3157
+        },
+        lissandra: {
+          alts: [],
+          gain: 2.6,
+          item: 3190,
+          none: -10.28,
+          projected: true,
+          pull: true,
+          shift: 12.88,
+          slot: 3,
+          vs: 4645
+        },
+        malphite: {
+          alts: [],
+          gain: 7.33,
+          item: 3190,
+          none: 3.38,
+          projected: true,
+          pull: true,
+          shift: 3.95,
+          slot: 3,
+          vs: 3089
+        },
+        malzahar: {
+          alts: [],
+          gain: 3.08,
+          item: 3190,
+          none: -9.57,
+          projected: true,
+          pull: true,
+          shift: 12.65,
+          slot: 4,
+          vs: 4645
+        },
+        maokai: {
+          alts: [],
+          gain: 4.35,
+          item: 3190,
+          none: 1.2,
+          projected: true,
+          pull: true,
+          shift: 3.15,
+          slot: 2,
+          vs: 6653
+        },
+        morgana: {
+          alts: [],
+          gain: 7.05,
+          item: 3190,
+          none: 3.42,
+          projected: true,
+          pull: true,
+          shift: 3.63,
+          slot: 2,
+          vs: 3116
+        },
+        neeko: {
+          alts: [],
+          gain: 5.53,
+          item: 3190,
+          none: -5.8,
+          projected: true,
+          pull: true,
+          shift: 11.33,
+          slot: 2,
+          vs: 4645
+        },
+        renata: {
+          alts: [],
+          gain: 3.52,
+          item: 3190,
+          none: 0.32,
+          projected: true,
+          pull: true,
+          shift: 3.2,
+          slot: 3,
+          vs: 2526
+        },
+        senna: {
+          alts: [],
+          gain: 2.35,
+          item: 3190,
+          none: -3.17,
+          projected: true,
+          pull: true,
+          shift: 5.52,
+          slot: 4,
+          vs: 3031
+        },
+        syndra: {
+          alts: [],
+          gain: 6.03,
+          item: 3190,
+          none: -5.6,
+          projected: true,
+          pull: true,
+          shift: 11.63,
+          slot: 2,
+          vs: 4645
+        },
+        taliyah: {
+          alts: [],
+          gain: 3.73,
+          item: 3190,
+          none: -9.78,
+          projected: true,
+          pull: true,
+          shift: 13.51,
+          slot: 3,
+          vs: 4645
+        },
+        thresh: {
+          alts: [],
+          gain: 20.65,
+          item: 3190,
+          none: 3.23,
+          projected: true,
+          pull: true,
+          shift: 17.42,
+          slot: 2,
+          vs: 3083
+        },
+        twistedfate: {
+          alts: [],
+          gain: 4.25,
+          item: 3190,
+          none: -9.53,
+          projected: true,
+          pull: true,
+          shift: 13.78,
+          slot: 2,
+          vs: 4645
+        },
+        velkoz: {
+          alts: [],
+          gain: 4.08,
+          item: 3190,
+          none: -6.88,
+          projected: true,
+          pull: true,
+          shift: 10.96,
+          slot: 3,
+          vs: 4645
+        },
+        zoe: {
+          alts: [],
+          gain: 3.25,
+          item: 3190,
+          none: -7.65,
+          projected: true,
+          pull: true,
+          shift: 10.9,
+          slot: 2,
+          vs: 4645
+        },
+        zyra: {
+          alts: [],
+          gain: 3.2,
+          item: 3190,
+          none: -7.22,
+          projected: true,
+          pull: true,
+          shift: 10.42,
+          slot: 4,
+          vs: 4645
         }
       },
       "1058": {
+        ambessa: {
+          alts: [],
+          gain: 2.7,
+          item: 3153,
+          none: -2.67,
+          projected: true,
+          pull: true,
+          shift: 5.37,
+          slot: 5,
+          vs: 6692
+        },
         briar: {
           alts: [],
           gain: 5.42,
@@ -17691,6 +19911,28 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 3153
         },
+        leesin: {
+          alts: [],
+          gain: 14.65,
+          item: 3153,
+          none: 6.4,
+          projected: true,
+          pull: true,
+          shift: 8.25,
+          slot: 5,
+          vs: 6692
+        },
+        smolder: {
+          alts: [],
+          gain: 7.53,
+          item: 3153,
+          none: 3.4,
+          projected: true,
+          pull: true,
+          shift: 4.13,
+          slot: 4,
+          vs: 3161
+        },
         xayah: {
           alts: [],
           gain: 10.93,
@@ -17702,16 +19944,41 @@ var DeepEngine = (() => {
           vs: 6675
         }
       },
-      "1079": {
-        chogath: {
+      "1067": {
+        zyra: {
           alts: [],
-          gain: 26.43,
-          item: 3139,
-          none: -9.72,
+          gain: 6.35,
+          item: 3065,
+          none: 0.5,
           projected: true,
-          shift: 36.15,
-          slot: 2,
-          vs: 3083
+          pull: true,
+          shift: 5.85,
+          slot: 4,
+          vs: 4645
+        }
+      },
+      "1077": {
+        tryndamere: {
+          alts: [],
+          gain: 1.57,
+          item: 3036,
+          none: 0.05,
+          projected: true,
+          pull: true,
+          shift: 1.52,
+          slot: 4,
+          vs: 3153
+        },
+        zaahen: {
+          alts: [],
+          gain: 6.2,
+          item: 3031,
+          none: 0.65,
+          projected: true,
+          pull: true,
+          shift: 5.55,
+          slot: 5,
+          vs: 6610
         }
       },
       "1081": {
@@ -17724,6 +19991,450 @@ var DeepEngine = (() => {
           shift: 7.73,
           slot: 4,
           vs: 2510
+        }
+      },
+      "1087": {
+        aphelios: {
+          alts: [],
+          gain: 19.27,
+          item: 3153,
+          none: 4.67,
+          projected: true,
+          pull: true,
+          shift: 14.6,
+          slot: 2,
+          vs: 3031
+        },
+        ashe: {
+          alts: [],
+          gain: 21.12,
+          item: 3091,
+          none: 8.82,
+          projected: true,
+          pull: true,
+          shift: 12.3,
+          slot: 2,
+          vs: 4005
+        },
+        caitlyn: {
+          alts: [],
+          gain: 26.25,
+          item: 3153,
+          none: 12.12,
+          projected: true,
+          pull: true,
+          shift: 14.13,
+          slot: 2,
+          vs: 3031
+        },
+        camille: {
+          alts: [],
+          gain: 13,
+          item: 3153,
+          none: 4.83,
+          projected: true,
+          pull: true,
+          shift: 8.17,
+          slot: 2,
+          vs: 3074
+        },
+        corki: {
+          alts: [],
+          gain: 20.98,
+          item: 3153,
+          none: 8.35,
+          projected: true,
+          pull: true,
+          shift: 12.63,
+          slot: 2,
+          vs: 3031
+        },
+        diana: {
+          alts: [],
+          gain: 2.2,
+          item: 3124,
+          none: -1.7,
+          projected: true,
+          pull: true,
+          shift: 3.9,
+          slot: 5,
+          vs: 4633
+        },
+        draven: {
+          alts: [],
+          gain: 7.5,
+          item: 3153,
+          none: -3.55,
+          projected: true,
+          pull: true,
+          shift: 11.05,
+          slot: 3,
+          vs: 3036
+        },
+        ezreal: {
+          alts: [],
+          gain: 22.62,
+          item: 3153,
+          none: 9.07,
+          projected: true,
+          pull: true,
+          shift: 13.55,
+          slot: 3,
+          vs: 3161
+        },
+        fiora: {
+          alts: [],
+          gain: 13,
+          item: 3153,
+          none: 4.3,
+          projected: true,
+          pull: true,
+          shift: 8.7,
+          slot: 2,
+          vs: 6333
+        },
+        garen: {
+          alts: [],
+          gain: 28.73,
+          item: 3153,
+          none: 14.28,
+          projected: true,
+          pull: true,
+          shift: 14.45,
+          slot: 4,
+          vs: 6676
+        },
+        gnar: {
+          alts: [],
+          gain: 10.22,
+          item: 3091,
+          none: 3.75,
+          projected: true,
+          pull: true,
+          shift: 6.47,
+          slot: 3,
+          vs: 3083
+        },
+        graves: {
+          alts: [],
+          gain: 18.95,
+          item: 3153,
+          none: 8.35,
+          projected: true,
+          pull: true,
+          shift: 10.6,
+          slot: 2,
+          vs: 3031
+        },
+        jarvaniv: {
+          alts: [],
+          gain: 33.17,
+          item: 3153,
+          none: 16.18,
+          projected: true,
+          pull: true,
+          shift: 16.99,
+          slot: 2,
+          vs: 6696
+        },
+        jhin: {
+          alts: [],
+          gain: 6.38,
+          item: 3153,
+          none: 1.65,
+          projected: true,
+          pull: true,
+          shift: 4.73,
+          slot: 5,
+          vs: 126697
+        },
+        jinx: {
+          alts: [],
+          gain: 37.55,
+          item: 3153,
+          none: 16.38,
+          projected: true,
+          pull: true,
+          shift: 21.17,
+          slot: 2,
+          vs: 3085
+        },
+        kled: {
+          alts: [],
+          gain: 2.58,
+          item: 3153,
+          none: -3.1,
+          projected: true,
+          pull: true,
+          shift: 5.68,
+          slot: 2,
+          vs: 3748
+        },
+        lucian: {
+          alts: [],
+          gain: 15.22,
+          item: 3153,
+          none: 4.17,
+          projected: true,
+          pull: true,
+          shift: 11.05,
+          slot: 2,
+          vs: 3031
+        },
+        missfortune: {
+          alts: [],
+          gain: 7.53,
+          item: 3091,
+          none: 1,
+          projected: true,
+          pull: true,
+          shift: 6.53,
+          slot: 3,
+          vs: 4628
+        },
+        monkeyking: {
+          alts: [],
+          gain: 3.83,
+          item: 3091,
+          none: -1.25,
+          projected: true,
+          pull: true,
+          shift: 5.08,
+          slot: 5,
+          vs: 6610
+        },
+        nilah: {
+          alts: [],
+          gain: 55.08,
+          item: 3153,
+          none: 26.5,
+          projected: true,
+          pull: true,
+          shift: 28.58,
+          slot: 2,
+          vs: 3031
+        },
+        nocturne: {
+          alts: [],
+          gain: 19.88,
+          item: 3153,
+          none: 8.75,
+          projected: true,
+          pull: true,
+          shift: 11.13,
+          slot: 2,
+          vs: 6696
+        },
+        reksai: {
+          alts: [],
+          gain: 54.2,
+          item: 3153,
+          none: 25.55,
+          projected: true,
+          pull: true,
+          shift: 28.65,
+          slot: 2,
+          vs: 2502
+        },
+        samira: {
+          alts: [],
+          gain: 8.35,
+          item: 3153,
+          none: 0.75,
+          projected: true,
+          pull: true,
+          shift: 7.6,
+          slot: 2,
+          vs: 3031
+        },
+        sett: {
+          alts: [],
+          gain: 13.22,
+          item: 3153,
+          none: 1.25,
+          projected: true,
+          pull: true,
+          shift: 11.97,
+          slot: 2,
+          vs: 2501
+        },
+        sivir: {
+          alts: [],
+          gain: 43.67,
+          item: 3153,
+          none: 20.5,
+          projected: true,
+          pull: true,
+          shift: 23.17,
+          slot: 2,
+          vs: 3031
+        },
+        smolder: {
+          alts: [],
+          gain: 12.28,
+          item: 3153,
+          none: 3.92,
+          projected: true,
+          pull: true,
+          shift: 8.36,
+          slot: 2,
+          vs: 3031
+        },
+        teemo: {
+          alts: [],
+          gain: 9.47,
+          item: 3124,
+          none: 4.05,
+          projected: true,
+          pull: true,
+          shift: 5.42,
+          slot: 5,
+          vs: 2503
+        },
+        tristana: {
+          alts: [],
+          gain: 29.38,
+          item: 3153,
+          none: 11.47,
+          projected: true,
+          pull: true,
+          shift: 17.91,
+          slot: 3,
+          vs: 3031
+        },
+        trundle: {
+          alts: [],
+          gain: 4.58,
+          item: 3091,
+          none: -5.85,
+          projected: true,
+          pull: true,
+          shift: 10.43,
+          slot: 3,
+          vs: 2503
+        },
+        tryndamere: {
+          alts: [],
+          gain: 7,
+          item: 3091,
+          none: 2.7,
+          projected: true,
+          pull: true,
+          shift: 4.3,
+          slot: 5,
+          vs: 6675
+        },
+        urgot: {
+          alts: [],
+          gain: 5.53,
+          item: 3153,
+          none: -2.52,
+          projected: true,
+          pull: true,
+          shift: 8.05,
+          slot: 3,
+          vs: 2501
+        },
+        varus: {
+          alts: [],
+          gain: 5.42,
+          item: 3124,
+          none: 0.08,
+          projected: true,
+          pull: true,
+          shift: 5.34,
+          slot: 3,
+          vs: 3004
+        },
+        vi: {
+          alts: [],
+          gain: 28.8,
+          item: 3153,
+          none: 14.4,
+          projected: true,
+          pull: true,
+          shift: 14.4,
+          slot: 3,
+          vs: 3031
+        },
+        volibear: {
+          alts: [],
+          gain: 3.5,
+          item: 3091,
+          none: -0.33,
+          projected: true,
+          pull: true,
+          shift: 3.83,
+          slot: 5,
+          vs: 4633
+        },
+        xayah: {
+          alts: [],
+          gain: 27.05,
+          item: 3153,
+          none: 8.82,
+          projected: true,
+          pull: true,
+          shift: 18.23,
+          slot: 2,
+          vs: 3031
+        },
+        xinzhao: {
+          alts: [],
+          gain: 5.3,
+          item: 3124,
+          none: 1.55,
+          projected: true,
+          pull: true,
+          shift: 3.75,
+          slot: 3,
+          vs: 2510
+        },
+        zaahen: {
+          alts: [],
+          gain: 30.3,
+          item: 3153,
+          none: 13.93,
+          projected: true,
+          pull: true,
+          shift: 16.37,
+          slot: 3,
+          vs: 2517
+        },
+        zeri: {
+          alts: [],
+          gain: 45.62,
+          item: 3153,
+          none: 17.77,
+          projected: true,
+          pull: true,
+          shift: 27.85,
+          slot: 2,
+          vs: 3085
+        }
+      },
+      "1088": {
+        evelynn: {
+          alts: [],
+          gain: 6.17,
+          item: 3118,
+          none: 1.6,
+          projected: true,
+          pull: true,
+          shift: 4.57,
+          slot: 2,
+          vs: 4645
+        },
+        warwick: {
+          alts: [],
+          gain: 16.85,
+          item: 3118,
+          none: 4.8,
+          projected: true,
+          pull: true,
+          shift: 12.05,
+          slot: 2,
+          vs: 4645
         }
       },
       "1092": {
@@ -17761,6 +20472,50 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 3031
         },
+        azir: {
+          alts: [],
+          gain: 4.88,
+          item: 6655,
+          none: 1.05,
+          projected: true,
+          pull: true,
+          shift: 3.83,
+          slot: 2,
+          vs: 4645
+        },
+        brand: {
+          alts: [],
+          gain: 2.42,
+          item: 6655,
+          none: -0.58,
+          projected: true,
+          pull: true,
+          shift: 3,
+          slot: 4,
+          vs: 4645
+        },
+        corki: {
+          alts: [],
+          gain: 9.25,
+          item: 3042,
+          none: 1.12,
+          projected: true,
+          pull: true,
+          shift: 8.13,
+          slot: 2,
+          vs: 3031
+        },
+        jhin: {
+          alts: [],
+          gain: 2.5,
+          item: 3042,
+          none: -0.55,
+          projected: true,
+          pull: true,
+          shift: 3.05,
+          slot: 3,
+          vs: 3031
+        },
         jinx: {
           alts: [],
           gain: 30.38,
@@ -17770,138 +20525,205 @@ var DeepEngine = (() => {
           shift: 22.91,
           slot: 2,
           vs: 3085
-        },
-        xerath: {
+        }
+      },
+      "1115": {
+        camille: {
           alts: [],
-          gain: 8.72,
-          item: 3118,
-          none: -0.47,
+          gain: 2.12,
+          item: 3124,
+          none: -2.77,
           projected: true,
-          shift: 9.19,
+          pull: true,
+          shift: 4.89,
+          slot: 5,
+          vs: 6610
+        },
+        diana: {
+          alts: [],
+          gain: 2.08,
+          item: 3124,
+          none: -1.7,
+          projected: true,
+          pull: true,
+          shift: 3.78,
+          slot: 5,
+          vs: 4633
+        },
+        gwen: {
+          alts: [],
+          gain: 4.78,
+          item: 3124,
+          none: -3.17,
+          projected: true,
+          pull: true,
+          shift: 7.95,
           slot: 2,
           vs: 4645
+        },
+        nocturne: {
+          alts: [],
+          gain: 2.85,
+          item: 3124,
+          none: 0.23,
+          projected: true,
+          pull: true,
+          shift: 2.62,
+          slot: 5,
+          vs: 3073
+        },
+        xinzhao: {
+          alts: [],
+          gain: 5.53,
+          item: 3124,
+          none: 1.55,
+          projected: true,
+          pull: true,
+          shift: 3.98,
+          slot: 3,
+          vs: 2510
         }
       },
       "1118": {
         bard: {
           alts: [],
-          gain: 33.58,
+          gain: 37.48,
           item: 123430,
-          none: 16.65,
-          shift: 16.93,
+          none: 17.95,
+          shift: 19.53,
           slot: 2,
           vs: 3100
         },
         ivern: {
           alts: [],
-          gain: 6.42,
+          gain: 4.28,
           item: 123430,
-          none: 1.62,
-          shift: 4.8,
+          none: 0.25,
+          shift: 4.03,
           slot: 2,
           vs: 2526
         },
         janna: {
           alts: [],
-          gain: 2.5,
+          gain: 5.05,
           item: 123430,
-          none: 0.07,
-          shift: 2.43,
+          none: 2.47,
+          shift: 2.58,
           slot: 2,
           vs: 2526
         },
         karma: {
           alts: [],
-          gain: 17.95,
+          gain: 17.07,
           item: 123430,
-          none: 5.75,
-          shift: 12.2,
+          none: 5.9,
+          shift: 11.17,
           slot: 2,
           vs: 3504
         },
         lulu: {
           alts: [],
-          gain: 21.98,
+          gain: 25.5,
           item: 123430,
-          none: 9.6,
-          shift: 12.38,
+          none: 10.97,
+          shift: 14.53,
           slot: 2,
           vs: 2526
         },
         lux: {
           alts: [],
-          gain: 3.9,
+          gain: 2.85,
           item: 123430,
-          none: 1.77,
-          shift: 2.13,
-          slot: 2,
-          vs: 4645
+          none: 1.32,
+          shift: 1.53,
+          slot: 3,
+          vs: 3089
         },
         nami: {
           alts: [],
-          gain: 53.2,
+          gain: 51.98,
           item: 123430,
-          none: 26.48,
-          shift: 26.72,
+          none: 25.12,
+          shift: 26.86,
           slot: 2,
           vs: 2526
         },
+        nidalee: {
+          alts: [],
+          gain: 5.9,
+          item: 123430,
+          none: 0.02,
+          shift: 5.88,
+          slot: 5,
+          vs: 4646
+        },
         renata: {
           alts: [],
-          gain: 23.95,
+          gain: 14.5,
           item: 123430,
-          none: 10.5,
-          shift: 13.45,
+          none: 5.72,
+          shift: 8.78,
           slot: 2,
           vs: 4005
         },
         senna: {
           alts: [],
-          gain: 13.33,
+          gain: 1.55,
           item: 123430,
-          none: 5.62,
-          shift: 7.71,
-          slot: 2,
-          vs: 124011
+          none: -2.05,
+          shift: 3.6,
+          slot: 3,
+          vs: 2526
         },
         seraphine: {
           alts: [],
-          gain: 68.3,
+          gain: 13.35,
           item: 123430,
-          none: 32.85,
-          shift: 35.45,
-          slot: 4,
-          vs: 3089
+          none: 5.7,
+          shift: 7.65,
+          slot: 2,
+          vs: 3116
         },
         sona: {
           alts: [],
-          gain: 12.62,
+          gain: 11.78,
           item: 123430,
-          none: 5.83,
-          shift: 6.79,
+          none: 5.38,
+          shift: 6.4,
           slot: 2,
           vs: 2526
         },
         soraka: {
           alts: [],
-          gain: 15.28,
-          item: 123430,
-          none: 6.75,
-          shift: 8.53,
+          gain: 1.7,
+          item: 3085,
+          none: 0.03,
+          shift: 1.67,
           slot: 2,
           vs: 2526
         },
         yuumi: {
           alts: [],
-          gain: 11.6,
+          gain: 12.25,
           item: 123430,
-          none: 3.52,
-          shift: 8.08,
+          none: 3.6,
+          shift: 8.65,
           slot: 2,
           vs: 6616
         }
       },
       "1129": {
+        akali: {
+          alts: [],
+          gain: 3.08,
+          item: 3115,
+          none: 1.43,
+          projected: true,
+          pull: true,
+          shift: 1.65,
+          slot: 5,
+          vs: 4646
+        },
         elise: {
           alts: [],
           gain: 10.35,
@@ -17912,6 +20734,17 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 4645
         },
+        evelynn: {
+          alts: [],
+          gain: 3.4,
+          item: 3115,
+          none: 0.4,
+          projected: true,
+          pull: true,
+          shift: 3,
+          slot: 5,
+          vs: 3135
+        },
         ezreal: {
           alts: [],
           gain: 16,
@@ -17921,6 +20754,28 @@ var DeepEngine = (() => {
           shift: 19.4,
           slot: 2,
           vs: 3004
+        },
+        gragas: {
+          alts: [],
+          gain: 6.12,
+          item: 2510,
+          none: 0.05,
+          projected: true,
+          pull: true,
+          shift: 6.07,
+          slot: 4,
+          vs: 4646
+        },
+        jax: {
+          alts: [],
+          gain: 9.8,
+          item: 3115,
+          none: 0.1,
+          projected: true,
+          pull: true,
+          shift: 9.7,
+          slot: 3,
+          vs: 6333
         },
         kalista: {
           alts: [],
@@ -17942,6 +20797,17 @@ var DeepEngine = (() => {
           slot: 4,
           vs: 4646
         },
+        mordekaiser: {
+          alts: [],
+          gain: 9.3,
+          item: 3089,
+          none: 1.42,
+          projected: true,
+          pull: true,
+          shift: 7.88,
+          slot: 5,
+          vs: 3115
+        },
         nidalee: {
           alts: [],
           gain: 11.82,
@@ -17961,6 +20827,28 @@ var DeepEngine = (() => {
           shift: 6.93,
           slot: 4,
           vs: 3118
+        },
+        shaco: {
+          alts: [],
+          gain: 5.42,
+          item: 3115,
+          none: 2.5,
+          projected: true,
+          pull: true,
+          shift: 2.92,
+          slot: 4,
+          vs: 4645
+        },
+        singed: {
+          alts: [],
+          gain: 12.62,
+          item: 3146,
+          none: 5.97,
+          projected: true,
+          pull: true,
+          shift: 6.65,
+          slot: 3,
+          vs: 3116
         },
         volibear: {
           alts: [],
@@ -17984,6 +20872,39 @@ var DeepEngine = (() => {
         }
       },
       "1134": {
+        aphelios: {
+          alts: [],
+          gain: 11.53,
+          item: 6333,
+          none: 2.35,
+          projected: true,
+          pull: true,
+          shift: 9.18,
+          slot: 2,
+          vs: 3031
+        },
+        draven: {
+          alts: [],
+          gain: 4.38,
+          item: 6673,
+          none: -0.25,
+          projected: true,
+          pull: true,
+          shift: 4.63,
+          slot: 5,
+          vs: 3072
+        },
+        jinx: {
+          alts: [],
+          gain: 21.58,
+          item: 6333,
+          none: -17.6,
+          projected: true,
+          pull: true,
+          shift: 39.18,
+          slot: 4,
+          vs: 3085
+        },
         kalista: {
           alts: [],
           gain: 9.22,
@@ -17994,13 +20915,68 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 3124
         },
+        lucian: {
+          alts: [],
+          gain: 7.73,
+          item: 6333,
+          none: 3.68,
+          projected: true,
+          pull: true,
+          shift: 4.05,
+          slot: 4,
+          vs: 6696
+        },
+        samira: {
+          alts: [],
+          gain: 8.15,
+          item: 6333,
+          none: 1.55,
+          projected: true,
+          pull: true,
+          shift: 6.6,
+          slot: 2,
+          vs: 3031
+        },
+        senna: {
+          alts: [],
+          gain: 10.8,
+          item: 6333,
+          none: -99.3,
+          projected: true,
+          pull: true,
+          shift: 110.1,
+          slot: 5,
+          vs: 6676
+        },
+        smolder: {
+          alts: [],
+          gain: 4.05,
+          item: 6333,
+          none: -0.25,
+          projected: true,
+          pull: true,
+          shift: 4.3,
+          slot: 2,
+          vs: 3031
+        },
+        thresh: {
+          alts: [],
+          gain: 13.03,
+          item: 6333,
+          none: -9.7,
+          projected: true,
+          pull: true,
+          shift: 22.73,
+          slot: 4,
+          vs: 2501
+        },
         twistedfate: {
           alts: [],
-          gain: 42.35,
+          gain: 9.22,
           item: 3031,
-          none: -0.33,
+          none: -0.07,
           projected: true,
-          shift: 42.68,
+          shift: 9.29,
           slot: 2,
           vs: 4645
         },
@@ -18023,9 +20999,710 @@ var DeepEngine = (() => {
           shift: 56.33,
           slot: 5,
           vs: 3085
+        },
+        zeri: {
+          alts: [],
+          gain: 17.2,
+          item: 6333,
+          none: -20.73,
+          projected: true,
+          pull: true,
+          shift: 37.93,
+          slot: 4,
+          vs: 3085
+        }
+      },
+      "1136": {
+        aurelionsol: {
+          alts: [],
+          gain: 4.35,
+          item: 4633,
+          none: 1.1,
+          projected: true,
+          pull: true,
+          shift: 3.25,
+          slot: 3,
+          vs: 6653
+        },
+        heimerdinger: {
+          alts: [],
+          gain: 2.52,
+          item: 4633,
+          none: -0.4,
+          projected: true,
+          pull: true,
+          shift: 2.92,
+          slot: 2,
+          vs: 6653
+        }
+      },
+      "1152": {
+        aatrox: {
+          alts: [],
+          gain: 7.3,
+          item: 3084,
+          none: -2.35,
+          projected: true,
+          pull: true,
+          shift: 9.65,
+          slot: 2,
+          vs: 6333
+        },
+        belveth: {
+          alts: [],
+          gain: 4.2,
+          item: 3084,
+          none: -4.38,
+          projected: true,
+          pull: true,
+          shift: 8.58,
+          slot: 3,
+          vs: 6333
+        },
+        diana: {
+          alts: [],
+          gain: 11.35,
+          item: 3084,
+          none: 1.9,
+          projected: true,
+          pull: true,
+          shift: 9.45,
+          slot: 2,
+          vs: 4645
+        },
+        fiddlesticks: {
+          alts: [],
+          gain: 17.95,
+          item: 3084,
+          none: 7.72,
+          projected: true,
+          pull: true,
+          shift: 10.23,
+          slot: 2,
+          vs: 6653
+        },
+        gnar: {
+          alts: [],
+          gain: 3.65,
+          item: 2502,
+          none: -0.12,
+          projected: true,
+          pull: true,
+          shift: 3.77,
+          slot: 4,
+          vs: 3083
+        },
+        gragas: {
+          alts: [],
+          gain: 7.38,
+          item: 3084,
+          none: -1.55,
+          projected: true,
+          pull: true,
+          shift: 8.93,
+          slot: 2,
+          vs: 4645
+        },
+        gwen: {
+          alts: [],
+          gain: 11.72,
+          item: 3084,
+          none: 2.4,
+          projected: true,
+          pull: true,
+          shift: 9.32,
+          slot: 2,
+          vs: 4645
+        },
+        hecarim: {
+          alts: [],
+          gain: 3.05,
+          item: 3084,
+          none: -4.88,
+          projected: true,
+          pull: true,
+          shift: 7.93,
+          slot: 3,
+          vs: 2517
+        },
+        irelia: {
+          alts: [],
+          gain: 15.35,
+          item: 3084,
+          none: 3.85,
+          projected: true,
+          pull: true,
+          shift: 11.5,
+          slot: 2,
+          vs: 6333
+        },
+        jarvaniv: {
+          alts: [],
+          gain: 12.35,
+          item: 3084,
+          none: 3.53,
+          projected: true,
+          pull: true,
+          shift: 8.82,
+          slot: 2,
+          vs: 6696
+        },
+        jax: {
+          alts: [],
+          gain: 8.4,
+          item: 3084,
+          none: 0.5,
+          projected: true,
+          pull: true,
+          shift: 7.9,
+          slot: 3,
+          vs: 6333
+        },
+        kayn: {
+          alts: [],
+          gain: 3.08,
+          item: 3084,
+          none: -5.85,
+          projected: true,
+          pull: true,
+          shift: 8.93,
+          slot: 2,
+          vs: 6696
+        },
+        leesin: {
+          alts: [],
+          gain: 4.92,
+          item: 3084,
+          none: -1.83,
+          projected: true,
+          pull: true,
+          shift: 6.75,
+          slot: 2,
+          vs: 6333
+        },
+        monkeyking: {
+          alts: [],
+          gain: 10.12,
+          item: 3084,
+          none: 0.47,
+          projected: true,
+          pull: true,
+          shift: 9.65,
+          slot: 2,
+          vs: 6333
+        },
+        mordekaiser: {
+          alts: [],
+          gain: 7.07,
+          item: 3084,
+          none: -2.33,
+          projected: true,
+          pull: true,
+          shift: 9.4,
+          slot: 4,
+          vs: 2510
+        },
+        olaf: {
+          alts: [],
+          gain: 3.42,
+          item: 3084,
+          none: -2.27,
+          projected: true,
+          pull: true,
+          shift: 5.69,
+          slot: 5,
+          vs: 3073
+        },
+        pantheon: {
+          alts: [],
+          gain: 12.62,
+          item: 3084,
+          none: 2.08,
+          projected: true,
+          pull: true,
+          shift: 10.54,
+          slot: 2,
+          vs: 6333
+        },
+        renekton: {
+          alts: [],
+          gain: 9.07,
+          item: 3084,
+          none: -1.5,
+          projected: true,
+          pull: true,
+          shift: 10.57,
+          slot: 2,
+          vs: 6333
+        },
+        rengar: {
+          alts: [],
+          gain: 23.85,
+          item: 3084,
+          none: 11.28,
+          projected: true,
+          pull: true,
+          shift: 12.57,
+          slot: 2,
+          vs: 6676
+        },
+        rumble: {
+          alts: [],
+          gain: 13.82,
+          item: 3084,
+          none: 4.88,
+          projected: true,
+          pull: true,
+          shift: 8.94,
+          slot: 2,
+          vs: 4645
+        },
+        ryze: {
+          alts: [],
+          gain: 7.28,
+          item: 3084,
+          none: 0.4,
+          projected: true,
+          pull: true,
+          shift: 6.88,
+          slot: 2,
+          vs: 3003
+        },
+        sett: {
+          alts: [],
+          gain: 8.17,
+          item: 2502,
+          none: 3.58,
+          projected: true,
+          pull: true,
+          shift: 4.59,
+          slot: 3,
+          vs: 3083
+        },
+        shyvana: {
+          alts: [],
+          gain: 17.62,
+          item: 3084,
+          none: 6.95,
+          projected: true,
+          pull: true,
+          shift: 10.67,
+          slot: 2,
+          vs: 4645
+        },
+        swain: {
+          alts: [],
+          gain: 6.12,
+          item: 3084,
+          none: -1.02,
+          projected: true,
+          pull: true,
+          shift: 7.14,
+          slot: 2,
+          vs: 3116
+        },
+        sylas: {
+          alts: [],
+          gain: 20.35,
+          item: 3084,
+          none: 9.18,
+          projected: true,
+          pull: true,
+          shift: 11.17,
+          slot: 2,
+          vs: 123430
+        },
+        tryndamere: {
+          alts: [],
+          gain: 18.77,
+          item: 3084,
+          none: 6.98,
+          projected: true,
+          pull: true,
+          shift: 11.79,
+          slot: 2,
+          vs: 2512
+        },
+        vi: {
+          alts: [],
+          gain: 24.27,
+          item: 3084,
+          none: 11.75,
+          projected: true,
+          pull: true,
+          shift: 12.52,
+          slot: 2,
+          vs: 6676
+        },
+        vladimir: {
+          alts: [],
+          gain: 12.75,
+          item: 3084,
+          none: 5.45,
+          projected: true,
+          pull: true,
+          shift: 7.3,
+          slot: 2,
+          vs: 3089
+        },
+        volibear: {
+          alts: [],
+          gain: 11.45,
+          item: 3084,
+          none: 2.88,
+          projected: true,
+          pull: true,
+          shift: 8.57,
+          slot: 2,
+          vs: 2510
+        },
+        warwick: {
+          alts: [],
+          gain: 10.2,
+          item: 3084,
+          none: 3.27,
+          projected: true,
+          pull: true,
+          shift: 6.93,
+          slot: 2,
+          vs: 4645
+        },
+        xinzhao: {
+          alts: [],
+          gain: 17.68,
+          item: 3084,
+          none: 7.58,
+          projected: true,
+          pull: true,
+          shift: 10.1,
+          slot: 2,
+          vs: 2510
+        },
+        yorick: {
+          alts: [],
+          gain: 12.12,
+          item: 2502,
+          none: 4.42,
+          projected: true,
+          pull: true,
+          shift: 7.7,
+          slot: 2,
+          vs: 6610
+        },
+        zaahen: {
+          alts: [],
+          gain: 4.3,
+          item: 3084,
+          none: -3.95,
+          projected: true,
+          pull: true,
+          shift: 8.25,
+          slot: 2,
+          vs: 6333
+        }
+      },
+      "1180": {
+        aurelionsol: {
+          alts: [],
+          gain: 8.55,
+          item: 3089,
+          none: -7.67,
+          projected: true,
+          pull: true,
+          shift: 16.22,
+          slot: 2,
+          vs: 3116
+        },
+        mordekaiser: {
+          alts: [],
+          gain: 15,
+          item: 3089,
+          none: 7.12,
+          projected: true,
+          pull: true,
+          shift: 7.88,
+          slot: 3,
+          vs: 3116
+        },
+        seraphine: {
+          alts: [],
+          gain: 3,
+          item: 6655,
+          none: -0.7,
+          projected: true,
+          pull: true,
+          shift: 3.7,
+          slot: 5,
+          vs: 3089
+        },
+        swain: {
+          alts: [],
+          gain: 8.03,
+          item: 3089,
+          none: -7.67,
+          projected: true,
+          pull: true,
+          shift: 15.7,
+          slot: 2,
+          vs: 3116
+        },
+        sylas: {
+          alts: [],
+          gain: 7.5,
+          item: 3089,
+          none: -4.53,
+          projected: true,
+          pull: true,
+          shift: 12.03,
+          slot: 2,
+          vs: 123430
+        },
+        volibear: {
+          alts: [],
+          gain: 2.17,
+          item: 3089,
+          none: -2.5,
+          projected: true,
+          pull: true,
+          shift: 4.67,
+          slot: 2,
+          vs: 2510
+        }
+      },
+      "1181": {
+        aatrox: {
+          alts: [],
+          gain: 1.55,
+          item: 3748,
+          none: -1.23,
+          projected: true,
+          pull: true,
+          shift: 2.78,
+          slot: 5,
+          vs: 3161
+        },
+        diana: {
+          alts: [],
+          gain: 2.75,
+          item: 3084,
+          none: -3.02,
+          projected: true,
+          pull: true,
+          shift: 5.77,
+          slot: 3,
+          vs: 4645
+        },
+        gragas: {
+          alts: [],
+          gain: 2.2,
+          item: 3084,
+          none: -1.55,
+          projected: true,
+          pull: true,
+          shift: 3.75,
+          slot: 2,
+          vs: 4645
+        },
+        gwen: {
+          alts: [],
+          gain: 11.4,
+          item: 3084,
+          none: 2.4,
+          projected: true,
+          pull: true,
+          shift: 9,
+          slot: 2,
+          vs: 4645
+        },
+        irelia: {
+          alts: [],
+          gain: 10.75,
+          item: 3084,
+          none: 3.85,
+          projected: true,
+          pull: true,
+          shift: 6.9,
+          slot: 2,
+          vs: 6333
+        },
+        jarvaniv: {
+          alts: [],
+          gain: 10.3,
+          item: 3084,
+          none: 3.53,
+          projected: true,
+          pull: true,
+          shift: 6.77,
+          slot: 2,
+          vs: 6696
+        },
+        jax: {
+          alts: [],
+          gain: 6.65,
+          item: 3084,
+          none: 0.5,
+          projected: true,
+          pull: true,
+          shift: 6.15,
+          slot: 3,
+          vs: 6333
+        },
+        karma: {
+          alts: [],
+          gain: 3.17,
+          item: 3083,
+          none: 0.88,
+          projected: true,
+          pull: true,
+          shift: 2.29,
+          slot: 4,
+          vs: 123430
+        },
+        monkeyking: {
+          alts: [],
+          gain: 8.1,
+          item: 3084,
+          none: 0.47,
+          projected: true,
+          pull: true,
+          shift: 7.63,
+          slot: 2,
+          vs: 6333
+        },
+        pantheon: {
+          alts: [],
+          gain: 6.38,
+          item: 3084,
+          none: 2.08,
+          projected: true,
+          pull: true,
+          shift: 4.3,
+          slot: 2,
+          vs: 6333
+        },
+        renekton: {
+          alts: [],
+          gain: 3.7,
+          item: 3084,
+          none: -1.5,
+          projected: true,
+          pull: true,
+          shift: 5.2,
+          slot: 2,
+          vs: 6333
+        },
+        rumble: {
+          alts: [],
+          gain: 9.8,
+          item: 3084,
+          none: 4.88,
+          projected: true,
+          pull: true,
+          shift: 4.92,
+          slot: 2,
+          vs: 4645
+        },
+        volibear: {
+          alts: [],
+          gain: 6.75,
+          item: 3084,
+          none: 2.88,
+          projected: true,
+          pull: true,
+          shift: 3.87,
+          slot: 2,
+          vs: 2510
+        },
+        warwick: {
+          alts: [],
+          gain: 12.05,
+          item: 3084,
+          none: 3.27,
+          projected: true,
+          pull: true,
+          shift: 8.78,
+          slot: 2,
+          vs: 4645
+        },
+        xinzhao: {
+          alts: [],
+          gain: 2.08,
+          item: 3084,
+          none: -4.85,
+          projected: true,
+          pull: true,
+          shift: 6.93,
+          slot: 3,
+          vs: 6333
         }
       },
       "1205": {
+        ekko: {
+          alts: [],
+          gain: 3.83,
+          item: 3146,
+          none: -4.5,
+          projected: true,
+          pull: true,
+          shift: 8.33,
+          slot: 2,
+          vs: 4645
+        },
+        evelynn: {
+          alts: [],
+          gain: 3.7,
+          item: 3146,
+          none: -2.38,
+          projected: true,
+          pull: true,
+          shift: 6.08,
+          slot: 5,
+          vs: 4646
+        },
+        ezreal: {
+          alts: [],
+          gain: 4.75,
+          item: 6696,
+          none: 1.47,
+          projected: true,
+          pull: true,
+          shift: 3.28,
+          slot: 4,
+          vs: 6676
+        },
+        fizz: {
+          alts: [],
+          gain: 4.4,
+          item: 3146,
+          none: -2.12,
+          projected: true,
+          pull: true,
+          shift: 6.52,
+          slot: 4,
+          vs: 6655
+        },
+        gwen: {
+          alts: [],
+          gain: 3.83,
+          item: 3146,
+          none: -1.88,
+          projected: true,
+          pull: true,
+          shift: 5.71,
+          slot: 2,
+          vs: 4645
+        },
+        heimerdinger: {
+          alts: [],
+          gain: 11.18,
+          item: 3146,
+          none: 5.28,
+          projected: true,
+          pull: true,
+          shift: 5.9,
+          slot: 2,
+          vs: 6653
+        },
         kalista: {
           alts: [],
           gain: 14.45,
@@ -18035,6 +21712,28 @@ var DeepEngine = (() => {
           shift: 16.4,
           slot: 2,
           vs: 3124
+        },
+        karma: {
+          alts: [],
+          gain: 6.7,
+          item: 3042,
+          none: 3.2,
+          projected: true,
+          pull: true,
+          shift: 3.5,
+          slot: 4,
+          vs: 123430
+        },
+        kayle: {
+          alts: [],
+          gain: 7.58,
+          item: 3146,
+          none: 3.02,
+          projected: true,
+          pull: true,
+          shift: 4.56,
+          slot: 2,
+          vs: 2510
         },
         kennen: {
           alts: [],
@@ -18049,6 +21748,50 @@ var DeepEngine = (() => {
           item: 3161,
           slot: 5,
           vs: 4646
+        },
+        locke: {
+          alts: [],
+          gain: 3.08,
+          item: 3146,
+          none: -1.25,
+          projected: true,
+          pull: true,
+          shift: 4.33,
+          slot: 2,
+          vs: 4645
+        },
+        rakan: {
+          alts: [],
+          gain: 1.25,
+          item: 3042,
+          none: -0.2,
+          projected: true,
+          pull: true,
+          shift: 1.45,
+          slot: 3,
+          vs: 3083
+        },
+        swain: {
+          alts: [],
+          gain: 2.92,
+          item: 3146,
+          none: -0.47,
+          projected: true,
+          pull: true,
+          shift: 3.39,
+          slot: 3,
+          vs: 3065
+        },
+        sylas: {
+          alts: [],
+          gain: 12.55,
+          item: 3146,
+          none: 2.1,
+          projected: true,
+          pull: true,
+          shift: 10.45,
+          slot: 3,
+          vs: 6333
         },
         tryndamere: {
           alts: [],
@@ -18073,6 +21816,17 @@ var DeepEngine = (() => {
           item: 3161,
           slot: 3,
           vs: 3003
+        },
+        vladimir: {
+          alts: [],
+          gain: 3.75,
+          item: 3146,
+          none: 0.45,
+          projected: true,
+          pull: true,
+          shift: 3.3,
+          slot: 2,
+          vs: 3089
         },
         zeri: {
           alts: [],
@@ -18167,9 +21921,42 @@ var DeepEngine = (() => {
           shift: 24.55,
           slot: 4,
           vs: 3118
+        },
+        yasuo: {
+          alts: [],
+          gain: 9.68,
+          item: 3146,
+          none: -2.2,
+          projected: true,
+          pull: true,
+          shift: 11.88,
+          slot: 4,
+          vs: 3091
         }
       },
       "1225": {
+        caitlyn: {
+          alts: [],
+          gain: 4.38,
+          item: 3153,
+          none: -1.43,
+          projected: true,
+          pull: true,
+          shift: 5.81,
+          slot: 4,
+          vs: 3032
+        },
+        camille: {
+          alts: [],
+          gain: 14.25,
+          item: 3153,
+          none: 4.83,
+          projected: true,
+          pull: true,
+          shift: 9.42,
+          slot: 2,
+          vs: 3074
+        },
         corki: {
           alts: [],
           gain: 8.95,
@@ -18180,6 +21967,171 @@ var DeepEngine = (() => {
           slot: 4,
           vs: 3508
         },
+        draven: {
+          alts: [],
+          gain: 6.55,
+          item: 3078,
+          none: 2.88,
+          projected: true,
+          pull: true,
+          shift: 3.67,
+          slot: 4,
+          vs: 126697
+        },
+        fiora: {
+          alts: [],
+          gain: 9.93,
+          item: 3153,
+          none: 4.3,
+          projected: true,
+          pull: true,
+          shift: 5.63,
+          slot: 2,
+          vs: 6333
+        },
+        jarvaniv: {
+          alts: [],
+          gain: 16.77,
+          item: 3153,
+          none: 7,
+          projected: true,
+          pull: true,
+          shift: 9.77,
+          slot: 3,
+          vs: 6333
+        },
+        jayce: {
+          alts: [],
+          gain: 14.17,
+          item: 3153,
+          none: 4.78,
+          projected: true,
+          pull: true,
+          shift: 9.39,
+          slot: 3,
+          vs: 3004
+        },
+        kled: {
+          alts: [],
+          gain: 2.25,
+          item: 3153,
+          none: -3.1,
+          projected: true,
+          pull: true,
+          shift: 5.35,
+          slot: 2,
+          vs: 3748
+        },
+        lucian: {
+          alts: [],
+          gain: 8.65,
+          item: 3153,
+          none: 4.17,
+          projected: true,
+          pull: true,
+          shift: 4.48,
+          slot: 2,
+          vs: 3031
+        },
+        missfortune: {
+          alts: [],
+          gain: 4.28,
+          item: 3124,
+          none: 2.02,
+          projected: true,
+          pull: true,
+          shift: 2.26,
+          slot: 3,
+          vs: 4628
+        },
+        nasus: {
+          alts: [],
+          gain: 4.8,
+          item: 3124,
+          none: 2.08,
+          projected: true,
+          pull: true,
+          shift: 2.72,
+          slot: 5,
+          vs: 3089
+        },
+        nilah: {
+          alts: [],
+          gain: 5.12,
+          item: 3153,
+          none: 0.2,
+          projected: true,
+          pull: true,
+          shift: 4.92,
+          slot: 3,
+          vs: 3036
+        },
+        rammus: {
+          alts: [],
+          gain: 3.3,
+          item: 3153,
+          none: -0.55,
+          projected: true,
+          pull: true,
+          shift: 3.85,
+          slot: 3,
+          vs: 3083
+        },
+        reksai: {
+          alts: [],
+          gain: 9.32,
+          item: 3153,
+          none: 4.17,
+          projected: true,
+          pull: true,
+          shift: 5.15,
+          slot: 5,
+          vs: 6333
+        },
+        sett: {
+          alts: [],
+          gain: 8.3,
+          item: 3153,
+          none: 1.25,
+          projected: true,
+          pull: true,
+          shift: 7.05,
+          slot: 2,
+          vs: 2501
+        },
+        shen: {
+          alts: [],
+          gain: 10.72,
+          item: 3153,
+          none: 4.97,
+          projected: true,
+          pull: true,
+          shift: 5.75,
+          slot: 3,
+          vs: 3083
+        },
+        sion: {
+          alts: [],
+          gain: 16.27,
+          item: 3153,
+          none: 7.67,
+          projected: true,
+          pull: true,
+          shift: 8.6,
+          slot: 3,
+          vs: 3083
+        },
+        tristana: {
+          alts: [],
+          gain: 11.2,
+          item: 3153,
+          none: 3.98,
+          projected: true,
+          pull: true,
+          shift: 7.22,
+          slot: 5,
+          vs: 3036
+        },
         udyr: {
           alts: [],
           gain: 32.27,
@@ -18189,9 +22141,154 @@ var DeepEngine = (() => {
           shift: 16.37,
           slot: 2,
           vs: 4645
+        },
+        urgot: {
+          alts: [],
+          gain: 7.8,
+          item: 3153,
+          none: -2.52,
+          projected: true,
+          pull: true,
+          shift: 10.32,
+          slot: 3,
+          vs: 2501
+        },
+        varus: {
+          alts: [],
+          gain: 3.48,
+          item: 3124,
+          none: 0.2,
+          projected: true,
+          pull: true,
+          shift: 3.28,
+          slot: 4,
+          vs: 3004
+        },
+        warwick: {
+          alts: [],
+          gain: 9.15,
+          item: 3124,
+          none: 3.73,
+          projected: true,
+          pull: true,
+          shift: 5.42,
+          slot: 2,
+          vs: 4645
+        },
+        xayah: {
+          alts: [],
+          gain: 17.65,
+          item: 3153,
+          none: 8.82,
+          projected: true,
+          pull: true,
+          shift: 8.83,
+          slot: 2,
+          vs: 3031
+        },
+        zaahen: {
+          alts: [],
+          gain: 3.17,
+          item: 6672,
+          none: -1.78,
+          projected: true,
+          pull: true,
+          shift: 4.95,
+          slot: 5,
+          vs: 3161
+        }
+      },
+      "1308": {
+        mordekaiser: {
+          alts: [],
+          gain: 7.2,
+          item: 4645,
+          none: 3.27,
+          projected: true,
+          pull: true,
+          shift: 3.93,
+          slot: 5,
+          vs: 3115
+        },
+        trundle: {
+          alts: [],
+          gain: 3.8,
+          item: 4645,
+          none: 1.2,
+          projected: true,
+          pull: true,
+          shift: 2.6,
+          slot: 4,
+          vs: 3118
         }
       },
       "1311": {
+        ahri: {
+          alts: [],
+          gain: 11.55,
+          item: 6657,
+          none: 5.65,
+          projected: true,
+          pull: true,
+          shift: 5.9,
+          slot: 3,
+          vs: 3089
+        },
+        alistar: {
+          alts: [],
+          gain: 14.3,
+          item: 3121,
+          none: 1.95,
+          projected: true,
+          pull: true,
+          shift: 12.35,
+          slot: 3,
+          vs: 2502
+        },
+        annie: {
+          alts: [],
+          gain: 3.9,
+          item: 3121,
+          none: -0.33,
+          projected: true,
+          pull: true,
+          shift: 4.23,
+          slot: 2,
+          vs: 4645
+        },
+        azir: {
+          alts: [],
+          gain: 37.27,
+          item: 3040,
+          none: 17.8,
+          projected: true,
+          pull: true,
+          shift: 19.47,
+          slot: 2,
+          vs: 4645
+        },
+        brand: {
+          alts: [],
+          gain: 6.62,
+          item: 6657,
+          none: 2.33,
+          projected: true,
+          pull: true,
+          shift: 4.29,
+          slot: 2,
+          vs: 6653
+        },
+        chogath: {
+          alts: [],
+          gain: 5.7,
+          item: 3121,
+          none: 1.8,
+          projected: true,
+          pull: true,
+          shift: 3.9,
+          slot: 3,
+          vs: 2502
+        },
         corki: {
           alts: [],
           gain: 31.33,
@@ -18212,6 +22309,17 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 4645
         },
+        ekko: {
+          alts: [],
+          gain: 3.88,
+          item: 3040,
+          none: -0.48,
+          projected: true,
+          pull: true,
+          shift: 4.36,
+          slot: 3,
+          vs: 4645
+        },
         elise: {
           alts: [],
           gain: 10.3,
@@ -18222,6 +22330,39 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 4645
         },
+        evelynn: {
+          alts: [],
+          gain: 6.97,
+          item: 3040,
+          none: -0.47,
+          projected: true,
+          pull: true,
+          shift: 7.44,
+          slot: 3,
+          vs: 4645
+        },
+        ezreal: {
+          alts: [],
+          gain: 4.47,
+          item: 3121,
+          none: 0.75,
+          projected: true,
+          pull: true,
+          shift: 3.72,
+          slot: 3,
+          vs: 3161
+        },
+        fiddlesticks: {
+          alts: [],
+          gain: 2.97,
+          item: 6657,
+          none: 0.12,
+          projected: true,
+          pull: true,
+          shift: 2.85,
+          slot: 2,
+          vs: 6653
+        },
         fizz: {
           alts: [],
           gain: 50.12,
@@ -18229,6 +22370,39 @@ var DeepEngine = (() => {
           none: 0.97,
           projected: true,
           shift: 49.15,
+          slot: 2,
+          vs: 4645
+        },
+        galio: {
+          alts: [],
+          gain: 8.62,
+          item: 3121,
+          none: 3.08,
+          projected: true,
+          pull: true,
+          shift: 5.54,
+          slot: 2,
+          vs: 2502
+        },
+        gangplank: {
+          alts: [],
+          gain: 16.1,
+          item: 3042,
+          none: 5.47,
+          projected: true,
+          pull: true,
+          shift: 10.63,
+          slot: 2,
+          vs: 6676
+        },
+        gragas: {
+          alts: [],
+          gain: 9,
+          item: 3040,
+          none: 2.92,
+          projected: true,
+          pull: true,
+          shift: 6.08,
           slot: 2,
           vs: 4645
         },
@@ -18242,6 +22416,17 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 4645
         },
+        hecarim: {
+          alts: [],
+          gain: 7.2,
+          item: 3121,
+          none: 2.43,
+          projected: true,
+          pull: true,
+          shift: 4.77,
+          slot: 3,
+          vs: 2517
+        },
         jarvaniv: {
           alts: [],
           gain: 14.15,
@@ -18252,15 +22437,16 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 6696
         },
-        karma: {
+        karthus: {
           alts: [],
-          gain: 16.38,
-          item: 3042,
-          none: 7.93,
+          gain: 39.52,
+          item: 6657,
+          none: 11.32,
           projected: true,
-          shift: 8.45,
+          pull: true,
+          shift: 28.2,
           slot: 2,
-          vs: 2526
+          vs: 6653
         },
         kayn: {
           alts: [],
@@ -18282,6 +22468,50 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 6699
         },
+        kogmaw: {
+          alts: [],
+          gain: 96.33,
+          item: 3040,
+          none: 13,
+          projected: true,
+          pull: true,
+          shift: 83.33,
+          slot: 2,
+          vs: 4645
+        },
+        ksante: {
+          alts: [],
+          gain: 4.72,
+          item: 3042,
+          none: 1.3,
+          projected: true,
+          pull: true,
+          shift: 3.42,
+          slot: 3,
+          vs: 6662
+        },
+        leblanc: {
+          alts: [],
+          gain: 7,
+          item: 3040,
+          none: 1.85,
+          projected: true,
+          pull: true,
+          shift: 5.15,
+          slot: 2,
+          vs: 4645
+        },
+        lillia: {
+          alts: [],
+          gain: 11.57,
+          item: 3040,
+          none: 3.8,
+          projected: true,
+          pull: true,
+          shift: 7.77,
+          slot: 3,
+          vs: 4633
+        },
         locke: {
           alts: [],
           gain: 59.92,
@@ -18302,6 +22532,50 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 3031
         },
+        lux: {
+          alts: [],
+          gain: 5.28,
+          item: 2503,
+          none: 1.95,
+          projected: true,
+          pull: true,
+          shift: 3.33,
+          slot: 2,
+          vs: 4645
+        },
+        malphite: {
+          alts: [],
+          gain: 4.05,
+          item: 2522,
+          none: 1.85,
+          projected: true,
+          pull: true,
+          shift: 2.2,
+          slot: 3,
+          vs: 3089
+        },
+        malzahar: {
+          alts: [],
+          gain: 7.55,
+          item: 6657,
+          none: 3.17,
+          projected: true,
+          pull: true,
+          shift: 4.38,
+          slot: 2,
+          vs: 6653
+        },
+        missfortune: {
+          alts: [],
+          gain: 8.12,
+          item: 3121,
+          none: 1.88,
+          projected: true,
+          pull: true,
+          shift: 6.24,
+          slot: 3,
+          vs: 4628
+        },
         naafiri: {
           alts: [],
           gain: 40,
@@ -18311,6 +22585,39 @@ var DeepEngine = (() => {
           shift: 32.08,
           slot: 2,
           vs: 6696
+        },
+        nasus: {
+          alts: [],
+          gain: 3.2,
+          item: 6657,
+          none: 0.98,
+          projected: true,
+          pull: true,
+          shift: 2.22,
+          slot: 3,
+          vs: 3116
+        },
+        nautilus: {
+          alts: [],
+          gain: 7.92,
+          item: 3121,
+          none: -0.68,
+          projected: true,
+          pull: true,
+          shift: 8.6,
+          slot: 2,
+          vs: 3083
+        },
+        nidalee: {
+          alts: [],
+          gain: 7.08,
+          item: 3118,
+          none: 2.73,
+          projected: true,
+          pull: true,
+          shift: 4.35,
+          slot: 2,
+          vs: 4645
         },
         nocturne: {
           alts: [],
@@ -18322,13 +22629,25 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 6696
         },
-        nunu: {
+        olaf: {
           alts: [],
-          gain: 21.3,
-          item: 3040,
-          none: 10.5,
+          gain: 7.4,
+          item: 3042,
+          none: 0.7,
           projected: true,
-          shift: 10.8,
+          pull: true,
+          shift: 6.7,
+          slot: 3,
+          vs: 3073
+        },
+        orianna: {
+          alts: [],
+          gain: 2.75,
+          item: 2503,
+          none: 0.95,
+          projected: true,
+          pull: true,
+          shift: 1.8,
           slot: 2,
           vs: 4645
         },
@@ -18342,25 +22661,38 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 6333
         },
-        poppy: {
+        qiyana: {
           alts: [],
-          gain: 9.45,
-          item: 3004,
-          none: 4.22,
+          gain: 28.57,
+          item: 3042,
+          none: 13.03,
           projected: true,
-          shift: 5.23,
+          pull: true,
+          shift: 15.54,
           slot: 2,
-          vs: 2502
+          vs: 6699
         },
-        skarner: {
+        ryze: {
           alts: [],
-          gain: 6.22,
+          gain: 8.4,
           item: 3118,
-          none: -3.35,
+          none: 3.9,
           projected: true,
-          shift: 9.57,
-          slot: 2,
-          vs: 3083
+          pull: true,
+          shift: 4.5,
+          slot: 3,
+          vs: 3089
+        },
+        sejuani: {
+          alts: [],
+          gain: 1.98,
+          item: 3042,
+          none: -0.3,
+          projected: true,
+          pull: true,
+          shift: 2.28,
+          slot: 3,
+          vs: 2502
         },
         smolder: {
           alts: [],
@@ -18372,15 +22704,48 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 3031
         },
+        sylas: {
+          alts: [],
+          gain: 24.52,
+          item: 3121,
+          none: 12.07,
+          projected: true,
+          pull: true,
+          shift: 12.45,
+          slot: 2,
+          vs: 123430
+        },
         tahmkench: {
           alts: [],
-          gain: 34.5,
+          gain: 12.4,
           item: 3040,
-          none: -3.62,
+          none: -6.83,
           projected: true,
-          shift: 38.12,
+          shift: 19.23,
           slot: 2,
           vs: 3083
+        },
+        teemo: {
+          alts: [],
+          gain: 3.62,
+          item: 3040,
+          none: -1.15,
+          projected: true,
+          pull: true,
+          shift: 4.77,
+          slot: 4,
+          vs: 4645
+        },
+        twistedfate: {
+          alts: [],
+          gain: 2,
+          item: 2503,
+          none: 0.7,
+          projected: true,
+          pull: true,
+          shift: 1.3,
+          slot: 3,
+          vs: 3089
         },
         udyr: {
           alts: [],
@@ -18392,6 +22757,83 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 4645
         },
+        varus: {
+          alts: [],
+          gain: 4.35,
+          item: 3121,
+          none: -0,
+          projected: true,
+          pull: true,
+          shift: 4.35,
+          slot: 3,
+          vs: 6694
+        },
+        vex: {
+          alts: [],
+          gain: 5,
+          item: 3121,
+          none: 2.08,
+          projected: true,
+          pull: true,
+          shift: 2.92,
+          slot: 2,
+          vs: 4645
+        },
+        vi: {
+          alts: [],
+          gain: 5.58,
+          item: 3042,
+          none: 2.1,
+          projected: true,
+          pull: true,
+          shift: 3.48,
+          slot: 4,
+          vs: 3031
+        },
+        viktor: {
+          alts: [],
+          gain: 2.8,
+          item: 3118,
+          none: 0.23,
+          projected: true,
+          pull: true,
+          shift: 2.57,
+          slot: 3,
+          vs: 4645
+        },
+        volibear: {
+          alts: [],
+          gain: 1.68,
+          item: 3121,
+          none: -4.03,
+          projected: true,
+          pull: true,
+          shift: 5.71,
+          slot: 2,
+          vs: 2510
+        },
+        xerath: {
+          alts: [],
+          gain: 5.38,
+          item: 2503,
+          none: 0.45,
+          projected: true,
+          pull: true,
+          shift: 4.93,
+          slot: 2,
+          vs: 4645
+        },
+        xinzhao: {
+          alts: [],
+          gain: 6.33,
+          item: 3121,
+          none: -1.95,
+          projected: true,
+          pull: true,
+          shift: 8.28,
+          slot: 2,
+          vs: 2510
+        },
         zaahen: {
           alts: [],
           gain: 15.53,
@@ -18401,9 +22843,167 @@ var DeepEngine = (() => {
           shift: 11.33,
           slot: 2,
           vs: 6333
+        },
+        ziggs: {
+          alts: [],
+          gain: 1.98,
+          item: 6657,
+          none: -0.82,
+          projected: true,
+          pull: true,
+          shift: 2.8,
+          slot: 2,
+          vs: 6653
+        },
+        zoe: {
+          alts: [],
+          gain: 13,
+          item: 6657,
+          none: 6.15,
+          projected: true,
+          pull: true,
+          shift: 6.85,
+          slot: 3,
+          vs: 3089
+        }
+      },
+      "1320": {
+        renekton: {
+          alts: [],
+          gain: 3.02,
+          item: 6676,
+          none: 1.1,
+          projected: true,
+          pull: true,
+          shift: 1.92,
+          slot: 5,
+          vs: 6610
+        }
+      },
+      "1324": {
+        bard: {
+          alts: [],
+          gain: 4.45,
+          item: 3190,
+          none: 0.45,
+          projected: true,
+          pull: true,
+          shift: 4,
+          slot: 4,
+          vs: 3089
+        },
+        ivern: {
+          alts: [],
+          gain: 3.02,
+          item: 3190,
+          none: -1.45,
+          projected: true,
+          pull: true,
+          shift: 4.47,
+          slot: 2,
+          vs: 2526
+        },
+        lulu: {
+          alts: [],
+          gain: 11.88,
+          item: 3190,
+          none: 3.97,
+          projected: true,
+          pull: true,
+          shift: 7.91,
+          slot: 2,
+          vs: 2526
+        },
+        rakan: {
+          alts: [],
+          gain: 1.03,
+          item: 6665,
+          none: -0.35,
+          projected: true,
+          pull: true,
+          shift: 1.38,
+          slot: 3,
+          vs: 3083
+        },
+        renata: {
+          alts: [],
+          gain: 8.7,
+          item: 3190,
+          none: 4.1,
+          projected: true,
+          pull: true,
+          shift: 4.6,
+          slot: 2,
+          vs: 3118
+        },
+        senna: {
+          alts: [],
+          gain: 2.88,
+          item: 2524,
+          none: 1.2,
+          projected: true,
+          pull: true,
+          shift: 1.68,
+          slot: 4,
+          vs: 3031
+        },
+        seraphine: {
+          alts: [],
+          gain: 2.73,
+          item: 3190,
+          none: -3.08,
+          projected: true,
+          pull: true,
+          shift: 5.81,
+          slot: 3,
+          vs: 3116
+        },
+        soraka: {
+          alts: [],
+          gain: 7.17,
+          item: 3190,
+          none: 1.55,
+          projected: true,
+          pull: true,
+          shift: 5.62,
+          slot: 2,
+          vs: 2526
+        },
+        taric: {
+          alts: [],
+          gain: 3.27,
+          item: 6665,
+          none: 0.1,
+          projected: true,
+          pull: true,
+          shift: 3.17,
+          slot: 4,
+          vs: 2501
+        },
+        yuumi: {
+          alts: [],
+          gain: 11.5,
+          item: 3190,
+          none: 5,
+          projected: true,
+          pull: true,
+          shift: 6.5,
+          slot: 2,
+          vs: 2526
         }
       },
       "1328": {
+        caitlyn: {
+          alts: [],
+          gain: 10.3,
+          item: 3153,
+          none: -1.43,
+          projected: true,
+          pull: true,
+          shift: 11.73,
+          slot: 4,
+          vs: 3032
+        },
         corki: {
           alts: [],
           gain: 5.5,
@@ -18414,6 +23014,50 @@ var DeepEngine = (() => {
           slot: 4,
           vs: 3508
         },
+        jinx: {
+          alts: [],
+          gain: 10.45,
+          item: 3153,
+          none: 1.77,
+          projected: true,
+          pull: true,
+          shift: 8.68,
+          slot: 4,
+          vs: 3036
+        },
+        lucian: {
+          alts: [],
+          gain: 6.7,
+          item: 3072,
+          none: -3.35,
+          projected: true,
+          pull: true,
+          shift: 10.05,
+          slot: 5,
+          vs: 3508
+        },
+        nilah: {
+          alts: [],
+          gain: 22.18,
+          item: 3153,
+          none: 8.7,
+          projected: true,
+          pull: true,
+          shift: 13.48,
+          slot: 5,
+          vs: 6675
+        },
+        samira: {
+          alts: [],
+          gain: 5.35,
+          item: 3153,
+          none: 1.7,
+          projected: true,
+          pull: true,
+          shift: 3.65,
+          slot: 5,
+          vs: 6673
+        },
         sivir: {
           alts: [],
           gain: 7.17,
@@ -18423,6 +23067,98 @@ var DeepEngine = (() => {
           shift: 10.87,
           slot: 5,
           vs: 6675
+        },
+        urgot: {
+          alts: [],
+          gain: 2.1,
+          item: 3153,
+          none: -2.52,
+          projected: true,
+          pull: true,
+          shift: 4.62,
+          slot: 3,
+          vs: 2501
+        },
+        xayah: {
+          alts: [],
+          gain: 14.18,
+          item: 3153,
+          none: 2.1,
+          projected: true,
+          pull: true,
+          shift: 12.08,
+          slot: 4,
+          vs: 6675
+        },
+        zeri: {
+          alts: [],
+          gain: 6.55,
+          item: 3153,
+          none: 1.8,
+          projected: true,
+          pull: true,
+          shift: 4.75,
+          slot: 4,
+          vs: 3036
+        }
+      },
+      "1333": {
+        rakan: {
+          alts: [],
+          gain: 3.12,
+          item: 2517,
+          none: -1.73,
+          projected: true,
+          pull: true,
+          shift: 4.85,
+          slot: 4,
+          vs: 3083
+        },
+        rell: {
+          alts: [],
+          gain: 2.4,
+          item: 2517,
+          none: -1,
+          projected: true,
+          pull: true,
+          shift: 3.4,
+          slot: 2,
+          vs: 3083
+        },
+        sett: {
+          alts: [],
+          gain: 18.4,
+          item: 2517,
+          none: 8.07,
+          projected: true,
+          pull: true,
+          shift: 10.33,
+          slot: 5,
+          vs: 3053
+        }
+      },
+      "1335": {
+        mordekaiser: {
+          alts: [],
+          gain: 7.7,
+          item: 4645,
+          none: 3.27,
+          projected: true,
+          pull: true,
+          shift: 4.43,
+          slot: 5,
+          vs: 3115
+        },
+        trundle: {
+          alts: [],
+          gain: 2.85,
+          item: 4645,
+          none: 1.2,
+          projected: true,
+          pull: true,
+          shift: 1.65,
+          slot: 4,
+          vs: 3118
         }
       },
       "1349": {
@@ -18438,21 +23174,21 @@ var DeepEngine = (() => {
         },
         alistar: {
           alts: [],
-          gain: 13.85,
+          gain: 9.5,
           item: 3042,
-          none: -1.32,
+          none: -5.85,
           projected: true,
-          shift: 15.17,
+          shift: 15.35,
           slot: 2,
           vs: 3083
         },
         braum: {
           alts: [],
-          gain: 16.35,
+          gain: 14.12,
           item: 3042,
-          none: -3.77,
+          none: -8.07,
           projected: true,
-          shift: 20.12,
+          shift: 22.19,
           slot: 2,
           vs: 3083
         },
@@ -18538,11 +23274,11 @@ var DeepEngine = (() => {
         },
         leona: {
           alts: [],
-          gain: 18.8,
+          gain: 8.55,
           item: 3042,
-          none: -4.17,
+          none: -8.4,
           projected: true,
-          shift: 22.97,
+          shift: 16.95,
           slot: 2,
           vs: 3083
         },
@@ -18576,16 +23312,6 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 6696
         },
-        nautilus: {
-          alts: [],
-          gain: 20.17,
-          item: 3042,
-          none: -3.27,
-          projected: true,
-          shift: 23.44,
-          slot: 2,
-          vs: 3083
-        },
         nocturne: {
           alts: [],
           gain: 13.95,
@@ -18606,16 +23332,6 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 6333
         },
-        skarner: {
-          alts: [],
-          gain: 10.4,
-          item: 3042,
-          none: -3.9,
-          projected: true,
-          shift: 14.3,
-          slot: 2,
-          vs: 3083
-        },
         smolder: {
           alts: [],
           gain: 13.47,
@@ -18635,6 +23351,223 @@ var DeepEngine = (() => {
           shift: 27.88,
           slot: 2,
           vs: 3748
+        }
+      },
+      "1353": {
+        gragas: {
+          alts: [],
+          gain: 2.23,
+          item: 3084,
+          none: -1.55,
+          projected: true,
+          pull: true,
+          shift: 3.78,
+          slot: 2,
+          vs: 4645
+        },
+        irelia: {
+          alts: [],
+          gain: 6.9,
+          item: 3084,
+          none: 2.3,
+          projected: true,
+          pull: true,
+          shift: 4.6,
+          slot: 3,
+          vs: 2517
+        },
+        jax: {
+          alts: [],
+          gain: 5.72,
+          item: 3084,
+          none: 0.5,
+          projected: true,
+          pull: true,
+          shift: 5.22,
+          slot: 3,
+          vs: 6333
+        },
+        kled: {
+          alts: [],
+          gain: 4.28,
+          item: 3083,
+          none: 1.5,
+          projected: true,
+          pull: true,
+          shift: 2.78,
+          slot: 4,
+          vs: 6333
+        },
+        leesin: {
+          alts: [],
+          gain: 3.1,
+          item: 3084,
+          none: -0.25,
+          projected: true,
+          pull: true,
+          shift: 3.35,
+          slot: 3,
+          vs: 6333
+        },
+        monkeyking: {
+          alts: [],
+          gain: 5,
+          item: 3084,
+          none: 0.47,
+          projected: true,
+          pull: true,
+          shift: 4.53,
+          slot: 2,
+          vs: 6333
+        },
+        pantheon: {
+          alts: [],
+          gain: 7.67,
+          item: 3084,
+          none: 2.08,
+          projected: true,
+          pull: true,
+          shift: 5.59,
+          slot: 2,
+          vs: 6333
+        },
+        reksai: {
+          alts: [],
+          gain: 9.32,
+          item: 3083,
+          none: 2.6,
+          projected: true,
+          pull: true,
+          shift: 6.72,
+          slot: 5,
+          vs: 6333
+        },
+        sylas: {
+          alts: [],
+          gain: 3.83,
+          item: 3084,
+          none: 0.65,
+          projected: true,
+          pull: true,
+          shift: 3.18,
+          slot: 4,
+          vs: 6333
+        },
+        vladimir: {
+          alts: [],
+          gain: 2.73,
+          item: 3084,
+          none: 1.27,
+          projected: true,
+          pull: true,
+          shift: 1.46,
+          slot: 4,
+          vs: 3135
+        },
+        warwick: {
+          alts: [],
+          gain: 6.82,
+          item: 3084,
+          none: 3.27,
+          projected: true,
+          pull: true,
+          shift: 3.55,
+          slot: 2,
+          vs: 4645
+        },
+        xinzhao: {
+          alts: [],
+          gain: 3.77,
+          item: 3084,
+          none: 1,
+          projected: true,
+          pull: true,
+          shift: 2.77,
+          slot: 4,
+          vs: 4633
+        }
+      },
+      "1375": {
+        aurelionsol: {
+          alts: [],
+          gain: 2.95,
+          item: 4633,
+          none: 1.1,
+          projected: true,
+          pull: true,
+          shift: 1.85,
+          slot: 3,
+          vs: 6653
+        }
+      },
+      "1388": {
+        diana: {
+          alts: [],
+          gain: 10.4,
+          item: 6653,
+          none: 2.92,
+          projected: true,
+          pull: true,
+          shift: 7.48,
+          slot: 5,
+          vs: 2510
+        },
+        elise: {
+          alts: [],
+          gain: 2.4,
+          item: 6653,
+          none: -2.9,
+          projected: true,
+          pull: true,
+          shift: 5.3,
+          slot: 5,
+          vs: 3100
+        },
+        jax: {
+          alts: [],
+          gain: 3.67,
+          item: 6653,
+          none: 0.83,
+          projected: true,
+          pull: true,
+          shift: 2.84,
+          slot: 3,
+          vs: 6333
+        },
+        kalista: {
+          alts: [],
+          gain: 13.12,
+          item: 6653,
+          none: 4.8,
+          projected: true,
+          pull: true,
+          shift: 8.32,
+          slot: 2,
+          vs: 3124
+        },
+        xerath: {
+          alts: [],
+          gain: 3.98,
+          item: 6653,
+          none: 1.7,
+          projected: true,
+          pull: true,
+          shift: 2.28,
+          slot: 4,
+          vs: 4628
+        }
+      },
+      "1390": {
+        mordekaiser: {
+          alts: [],
+          gain: 4.88,
+          item: 3089,
+          none: 1.42,
+          projected: true,
+          pull: true,
+          shift: 3.46,
+          slot: 5,
+          vs: 3115
         }
       },
       "1402": {
@@ -18684,6 +23617,39 @@ var DeepEngine = (() => {
         }
       },
       "1996": {
+        aatrox: {
+          alts: [],
+          gain: 4.08,
+          item: 3508,
+          none: -4.95,
+          projected: true,
+          pull: true,
+          shift: 9.03,
+          slot: 3,
+          vs: 2517
+        },
+        ahri: {
+          alts: [],
+          gain: 55.08,
+          item: 2510,
+          none: 7.72,
+          projected: true,
+          pull: true,
+          shift: 47.36,
+          slot: 2,
+          vs: 4645
+        },
+        akali: {
+          alts: [],
+          gain: 6.08,
+          item: 3100,
+          none: -5.53,
+          projected: true,
+          pull: true,
+          shift: 11.61,
+          slot: 2,
+          vs: 4645
+        },
         akshan: {
           alts: [],
           gain: 9.18,
@@ -18694,15 +23660,70 @@ var DeepEngine = (() => {
           slot: 4,
           vs: 3153
         },
+        alistar: {
+          alts: [],
+          gain: 21.27,
+          item: 3078,
+          none: -5.28,
+          projected: true,
+          pull: true,
+          shift: 26.55,
+          slot: 2,
+          vs: 3083
+        },
+        ambessa: {
+          alts: [],
+          gain: 5.25,
+          item: 3508,
+          none: -3.58,
+          projected: true,
+          pull: true,
+          shift: 8.83,
+          slot: 3,
+          vs: 2517
+        },
+        amumu: {
+          alts: [],
+          gain: 38.3,
+          item: 2510,
+          none: 10.2,
+          projected: true,
+          pull: true,
+          shift: 28.1,
+          slot: 2,
+          vs: 4645
+        },
         anivia: {
           alts: [],
-          gain: 183.47,
+          gain: 138.45,
           item: 2510,
-          none: 38.27,
+          none: 18.23,
           projected: true,
-          shift: 145.2,
+          shift: 120.22,
           slot: 3,
           vs: 6653
+        },
+        annie: {
+          alts: [],
+          gain: 58,
+          item: 2510,
+          none: 8.15,
+          projected: true,
+          pull: true,
+          shift: 49.85,
+          slot: 2,
+          vs: 4645
+        },
+        aphelios: {
+          alts: [],
+          gain: 11.5,
+          item: 3078,
+          none: 0.2,
+          projected: true,
+          pull: true,
+          shift: 11.3,
+          slot: 2,
+          vs: 3031
         },
         ashe: {
           alts: [],
@@ -18714,15 +23735,136 @@ var DeepEngine = (() => {
           slot: 3,
           vs: 4628
         },
+        aurelionsol: {
+          alts: [],
+          gain: 4.12,
+          item: 2510,
+          none: -10.03,
+          projected: true,
+          pull: true,
+          shift: 14.15,
+          slot: 2,
+          vs: 3116
+        },
+        aurora: {
+          alts: [],
+          gain: 53.23,
+          item: 2510,
+          none: 7.08,
+          projected: true,
+          pull: true,
+          shift: 46.15,
+          slot: 2,
+          vs: 4645
+        },
+        azir: {
+          alts: [],
+          gain: 42.02,
+          item: 2510,
+          none: 4.95,
+          projected: true,
+          pull: true,
+          shift: 37.07,
+          slot: 2,
+          vs: 4645
+        },
+        belveth: {
+          alts: [],
+          gain: 21.8,
+          item: 3078,
+          none: -5.47,
+          projected: true,
+          pull: true,
+          shift: 27.27,
+          slot: 2,
+          vs: 6333
+        },
+        blitzcrank: {
+          alts: [],
+          gain: 50.95,
+          item: 2510,
+          none: 12,
+          projected: true,
+          pull: true,
+          shift: 38.95,
+          slot: 2,
+          vs: 4645
+        },
+        brand: {
+          alts: [],
+          gain: 40.83,
+          item: 2510,
+          none: 1.03,
+          projected: true,
+          pull: true,
+          shift: 39.8,
+          slot: 2,
+          vs: 6653
+        },
+        braum: {
+          alts: [],
+          gain: 25.52,
+          item: 6662,
+          none: -8.57,
+          projected: true,
+          pull: true,
+          shift: 34.09,
+          slot: 2,
+          vs: 3083
+        },
+        briar: {
+          alts: [],
+          gain: 4,
+          item: 3078,
+          none: -4.83,
+          projected: true,
+          pull: true,
+          shift: 8.83,
+          slot: 2,
+          vs: 6333
+        },
+        caitlyn: {
+          alts: [],
+          gain: 20.15,
+          item: 3078,
+          none: 4.47,
+          projected: true,
+          pull: true,
+          shift: 15.68,
+          slot: 2,
+          vs: 3031
+        },
         cassiopeia: {
           alts: [],
-          gain: 19.12,
+          gain: 16.3,
           item: 2510,
-          none: 2.45,
+          none: 1,
           projected: true,
-          shift: 16.67,
+          shift: 15.3,
           slot: 3,
           vs: 6653
+        },
+        chogath: {
+          alts: [],
+          gain: 35.42,
+          item: 6662,
+          none: -8.38,
+          projected: true,
+          pull: true,
+          shift: 43.8,
+          slot: 2,
+          vs: 3083
+        },
+        corki: {
+          alts: [],
+          gain: 6.7,
+          item: 3078,
+          none: -0.75,
+          projected: true,
+          pull: true,
+          shift: 7.45,
+          slot: 2,
+          vs: 3031
         },
         darius: {
           alts: [],
@@ -18736,11 +23878,11 @@ var DeepEngine = (() => {
         },
         drmundo: {
           alts: [],
-          gain: 7.95,
+          gain: 10.15,
           item: 2510,
-          none: 2.77,
+          none: 1.25,
           projected: true,
-          shift: 5.18,
+          shift: 8.9,
           slot: 3,
           vs: 3065
         },
@@ -18754,6 +23896,50 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 4645
         },
+        fiddlesticks: {
+          alts: [],
+          gain: 23.95,
+          item: 2510,
+          none: 0.83,
+          projected: true,
+          pull: true,
+          shift: 23.12,
+          slot: 2,
+          vs: 6653
+        },
+        fiora: {
+          alts: [],
+          gain: 6.95,
+          item: 3508,
+          none: -4.97,
+          projected: true,
+          pull: true,
+          shift: 11.92,
+          slot: 3,
+          vs: 2517
+        },
+        galio: {
+          alts: [],
+          gain: 23.4,
+          item: 3078,
+          none: 0.98,
+          projected: true,
+          pull: true,
+          shift: 22.42,
+          slot: 2,
+          vs: 2502
+        },
+        garen: {
+          alts: [],
+          gain: 13.62,
+          item: 6662,
+          none: -0.13,
+          projected: true,
+          pull: true,
+          shift: 13.75,
+          slot: 3,
+          vs: 3046
+        },
         gragas: {
           alts: [],
           gain: 6.75,
@@ -18763,6 +23949,50 @@ var DeepEngine = (() => {
           shift: 8.85,
           slot: 4,
           vs: 4646
+        },
+        hecarim: {
+          alts: [],
+          gain: 15.12,
+          item: 3078,
+          none: 1.57,
+          projected: true,
+          pull: true,
+          shift: 13.55,
+          slot: 2,
+          vs: 3004
+        },
+        heimerdinger: {
+          alts: [],
+          gain: 28.48,
+          item: 2510,
+          none: -4.35,
+          projected: true,
+          pull: true,
+          shift: 32.83,
+          slot: 2,
+          vs: 6653
+        },
+        hwei: {
+          alts: [],
+          gain: 46.8,
+          item: 2510,
+          none: 5,
+          projected: true,
+          pull: true,
+          shift: 41.8,
+          slot: 2,
+          vs: 6653
+        },
+        illaoi: {
+          alts: [],
+          gain: 19.35,
+          item: 3078,
+          none: 9.18,
+          projected: true,
+          pull: true,
+          shift: 10.17,
+          slot: 2,
+          vs: 3083
         },
         irelia: {
           alts: [],
@@ -18784,6 +24014,72 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 6696
         },
+        jayce: {
+          alts: [],
+          gain: 29.35,
+          item: 3078,
+          none: 12.12,
+          projected: true,
+          pull: true,
+          shift: 17.23,
+          slot: 2,
+          vs: 6699
+        },
+        jhin: {
+          alts: [],
+          gain: 11.2,
+          item: 3078,
+          none: 1.45,
+          projected: true,
+          pull: true,
+          shift: 9.75,
+          slot: 2,
+          vs: 3031
+        },
+        jinx: {
+          alts: [],
+          gain: 32.67,
+          item: 3078,
+          none: 13.07,
+          projected: true,
+          pull: true,
+          shift: 19.6,
+          slot: 2,
+          vs: 3085
+        },
+        kalista: {
+          alts: [],
+          gain: 18.43,
+          item: 2510,
+          none: -4.78,
+          projected: true,
+          pull: true,
+          shift: 23.21,
+          slot: 2,
+          vs: 3124
+        },
+        karma: {
+          alts: [],
+          gain: 54.4,
+          item: 3078,
+          none: 8.72,
+          projected: true,
+          pull: true,
+          shift: 45.68,
+          slot: 2,
+          vs: 2526
+        },
+        karthus: {
+          alts: [],
+          gain: 61.58,
+          item: 2510,
+          none: -1.2,
+          projected: true,
+          pull: true,
+          shift: 62.78,
+          slot: 2,
+          vs: 6653
+        },
         kassadin: {
           alts: [],
           gain: 15.35,
@@ -18793,6 +24089,39 @@ var DeepEngine = (() => {
           shift: 13.2,
           slot: 3,
           vs: 3003
+        },
+        katarina: {
+          alts: [],
+          gain: 13.15,
+          item: 3078,
+          none: 1.93,
+          projected: true,
+          pull: true,
+          shift: 11.22,
+          slot: 4,
+          vs: 3302
+        },
+        kayn: {
+          alts: [],
+          gain: 8.25,
+          item: 3078,
+          none: -2.9,
+          projected: true,
+          pull: true,
+          shift: 11.15,
+          slot: 2,
+          vs: 6696
+        },
+        kennen: {
+          alts: [],
+          gain: 77.55,
+          item: 2510,
+          none: 8.38,
+          projected: true,
+          pull: true,
+          shift: 69.17,
+          slot: 2,
+          vs: 4645
         },
         khazix: {
           alts: [],
@@ -18824,6 +24153,127 @@ var DeepEngine = (() => {
           slot: 3,
           vs: 3089
         },
+        leesin: {
+          alts: [],
+          gain: 13.07,
+          item: 3078,
+          none: 2.25,
+          projected: true,
+          pull: true,
+          shift: 10.82,
+          slot: 2,
+          vs: 6333
+        },
+        lillia: {
+          alts: [],
+          gain: 5.78,
+          item: 2510,
+          none: -3.38,
+          projected: true,
+          pull: true,
+          shift: 9.16,
+          slot: 3,
+          vs: 4633
+        },
+        lissandra: {
+          alts: [],
+          gain: 57.45,
+          item: 2510,
+          none: 7.4,
+          projected: true,
+          pull: true,
+          shift: 50.05,
+          slot: 2,
+          vs: 4645
+        },
+        lucian: {
+          alts: [],
+          gain: 9.88,
+          item: 3078,
+          none: -1.93,
+          projected: true,
+          pull: true,
+          shift: 11.81,
+          slot: 2,
+          vs: 3031
+        },
+        lux: {
+          alts: [],
+          gain: 53.7,
+          item: 2510,
+          none: 9.75,
+          projected: true,
+          pull: true,
+          shift: 43.95,
+          slot: 2,
+          vs: 4645
+        },
+        malphite: {
+          alts: [],
+          gain: 36.48,
+          item: 2510,
+          none: 13.6,
+          projected: true,
+          pull: true,
+          shift: 22.88,
+          slot: 2,
+          vs: 4645
+        },
+        malzahar: {
+          alts: [],
+          gain: 30.38,
+          item: 2510,
+          none: -2.17,
+          projected: true,
+          pull: true,
+          shift: 32.55,
+          slot: 2,
+          vs: 6653
+        },
+        maokai: {
+          alts: [],
+          gain: 37.42,
+          item: 2510,
+          none: 5.72,
+          projected: true,
+          pull: true,
+          shift: 31.7,
+          slot: 2,
+          vs: 6653
+        },
+        mel: {
+          alts: [],
+          gain: 40.55,
+          item: 2510,
+          none: 6.53,
+          projected: true,
+          pull: true,
+          shift: 34.02,
+          slot: 2,
+          vs: 4645
+        },
+        missfortune: {
+          alts: [],
+          gain: 28.6,
+          item: 2510,
+          none: 7.77,
+          projected: true,
+          pull: true,
+          shift: 20.83,
+          slot: 3,
+          vs: 4628
+        },
+        monkeyking: {
+          alts: [],
+          gain: 14.23,
+          item: 3078,
+          none: -0.08,
+          projected: true,
+          pull: true,
+          shift: 14.31,
+          slot: 2,
+          vs: 6333
+        },
         naafiri: {
           alts: [],
           gain: 9.18,
@@ -18833,6 +24283,28 @@ var DeepEngine = (() => {
           shift: 8.28,
           slot: 4,
           vs: 6676
+        },
+        nasus: {
+          alts: [],
+          gain: 23.25,
+          item: 6662,
+          none: 9.4,
+          projected: true,
+          pull: true,
+          shift: 13.85,
+          slot: 3,
+          vs: 3116
+        },
+        neeko: {
+          alts: [],
+          gain: 50.02,
+          item: 2510,
+          none: 11.25,
+          projected: true,
+          pull: true,
+          shift: 38.77,
+          slot: 2,
+          vs: 4645
         },
         nidalee: {
           alts: [],
@@ -18844,13 +24316,57 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 4645
         },
+        nilah: {
+          alts: [],
+          gain: 14.1,
+          item: 3508,
+          none: -6.22,
+          projected: true,
+          pull: true,
+          shift: 20.32,
+          slot: 2,
+          vs: 3031
+        },
+        nocturne: {
+          alts: [],
+          gain: 4.75,
+          item: 3078,
+          none: -2.1,
+          projected: true,
+          pull: true,
+          shift: 6.85,
+          slot: 4,
+          vs: 6676
+        },
+        nunu: {
+          alts: [],
+          gain: 23.52,
+          item: 2510,
+          none: 11.2,
+          projected: true,
+          pull: true,
+          shift: 12.32,
+          slot: 2,
+          vs: 4645
+        },
+        olaf: {
+          alts: [],
+          gain: 9.4,
+          item: 3078,
+          none: 1.93,
+          projected: true,
+          pull: true,
+          shift: 7.47,
+          slot: 4,
+          vs: 3073
+        },
         orianna: {
           alts: [],
-          gain: 8,
+          gain: 80.8,
           item: 2510,
-          none: 3.35,
+          none: 14.8,
           projected: true,
-          shift: 4.65,
+          shift: 66,
           slot: 3,
           vs: 3089
         },
@@ -18864,6 +24380,17 @@ var DeepEngine = (() => {
           slot: 4,
           vs: 6676
         },
+        poppy: {
+          alts: [],
+          gain: 42.55,
+          item: 3078,
+          none: 0.25,
+          projected: true,
+          pull: true,
+          shift: 42.3,
+          slot: 2,
+          vs: 2502
+        },
         qiyana: {
           alts: [],
           gain: 9.5,
@@ -18873,6 +24400,39 @@ var DeepEngine = (() => {
           shift: 8.8,
           slot: 4,
           vs: 6696
+        },
+        quinn: {
+          alts: [],
+          gain: 8.62,
+          item: 3078,
+          none: 0.18,
+          projected: true,
+          pull: true,
+          shift: 8.44,
+          slot: 4,
+          vs: 3031
+        },
+        reksai: {
+          alts: [],
+          gain: 14.5,
+          item: 3078,
+          none: -0.33,
+          projected: true,
+          pull: true,
+          shift: 14.83,
+          slot: 3,
+          vs: 2502
+        },
+        renekton: {
+          alts: [],
+          gain: 11.22,
+          item: 3078,
+          none: -0.88,
+          projected: true,
+          pull: true,
+          shift: 12.1,
+          slot: 2,
+          vs: 6333
         },
         rengar: {
           alts: [],
@@ -18906,11 +24466,11 @@ var DeepEngine = (() => {
         },
         ryze: {
           alts: [],
-          gain: 35.52,
+          gain: 30.3,
           item: 2510,
-          none: 12.45,
+          none: 8.57,
           projected: true,
-          shift: 23.07,
+          shift: 21.73,
           slot: 4,
           vs: 2522
         },
@@ -18924,6 +24484,28 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 3031
         },
+        sejuani: {
+          alts: [],
+          gain: 29.55,
+          item: 6662,
+          none: -8.4,
+          projected: true,
+          pull: true,
+          shift: 37.95,
+          slot: 2,
+          vs: 3083
+        },
+        sett: {
+          alts: [],
+          gain: 6.47,
+          item: 3078,
+          none: -4.73,
+          projected: true,
+          pull: true,
+          shift: 11.2,
+          slot: 2,
+          vs: 2501
+        },
         shaco: {
           alts: [],
           gain: 7.9,
@@ -18934,15 +24516,70 @@ var DeepEngine = (() => {
           slot: 3,
           vs: 3089
         },
+        shen: {
+          alts: [],
+          gain: 28.8,
+          item: 6662,
+          none: -1.15,
+          projected: true,
+          pull: true,
+          shift: 29.95,
+          slot: 2,
+          vs: 2502
+        },
         singed: {
           alts: [],
-          gain: 56.02,
+          gain: 26.27,
           item: 3078,
-          none: 2.67,
+          none: 3.27,
           projected: true,
-          shift: 53.35,
+          shift: 23,
           slot: 2,
           vs: 6653
+        },
+        sion: {
+          alts: [],
+          gain: 37.75,
+          item: 6662,
+          none: -2.3,
+          projected: true,
+          pull: true,
+          shift: 40.05,
+          slot: 2,
+          vs: 2502
+        },
+        skarner: {
+          alts: [],
+          gain: 34.5,
+          item: 6662,
+          none: -7.67,
+          projected: true,
+          pull: true,
+          shift: 42.17,
+          slot: 2,
+          vs: 3083
+        },
+        syndra: {
+          alts: [],
+          gain: 59.67,
+          item: 2510,
+          none: 10.82,
+          projected: true,
+          pull: true,
+          shift: 48.85,
+          slot: 2,
+          vs: 4645
+        },
+        taliyah: {
+          alts: [],
+          gain: 51.5,
+          item: 2510,
+          none: 8,
+          projected: true,
+          pull: true,
+          shift: 43.5,
+          slot: 2,
+          vs: 4645
         },
         talon: {
           alts: [],
@@ -18986,11 +24623,11 @@ var DeepEngine = (() => {
         },
         twistedfate: {
           alts: [],
-          gain: 11.12,
+          gain: 69.47,
           item: 2510,
-          none: 5.3,
+          none: 12.03,
           projected: true,
-          shift: 5.82,
+          shift: 57.44,
           slot: 2,
           vs: 4645
         },
@@ -19004,6 +24641,17 @@ var DeepEngine = (() => {
           slot: 3,
           vs: 3089
         },
+        urgot: {
+          alts: [],
+          gain: 4.1,
+          item: 3078,
+          none: -1.62,
+          projected: true,
+          pull: true,
+          shift: 5.72,
+          slot: 4,
+          vs: 3071
+        },
         varus: {
           alts: [],
           gain: 13.02,
@@ -19012,6 +24660,50 @@ var DeepEngine = (() => {
           projected: true,
           shift: 10.54,
           slot: 4,
+          vs: 6676
+        },
+        veigar: {
+          alts: [],
+          gain: 52.08,
+          item: 2510,
+          none: 10.43,
+          projected: true,
+          pull: true,
+          shift: 41.65,
+          slot: 2,
+          vs: 3003
+        },
+        velkoz: {
+          alts: [],
+          gain: 55.02,
+          item: 2510,
+          none: 9.25,
+          projected: true,
+          pull: true,
+          shift: 45.77,
+          slot: 2,
+          vs: 4645
+        },
+        vex: {
+          alts: [],
+          gain: 56.02,
+          item: 2510,
+          none: 8.03,
+          projected: true,
+          pull: true,
+          shift: 47.99,
+          slot: 2,
+          vs: 4645
+        },
+        vi: {
+          alts: [],
+          gain: 27.4,
+          item: 3078,
+          none: 11.78,
+          projected: true,
+          pull: true,
+          shift: 15.62,
+          slot: 2,
           vs: 6676
         },
         viego: {
@@ -19024,15 +24716,81 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 3031
         },
+        viktor: {
+          alts: [],
+          gain: 42.33,
+          item: 2510,
+          none: 6.88,
+          projected: true,
+          pull: true,
+          shift: 35.45,
+          slot: 2,
+          vs: 4645
+        },
         vladimir: {
           alts: [],
-          gain: 10.03,
+          gain: 13.8,
           item: 2510,
-          none: 3.7,
+          none: 2.75,
           projected: true,
-          shift: 6.33,
+          shift: 11.05,
           slot: 2,
           vs: 3089
+        },
+        xayah: {
+          alts: [],
+          gain: 9.52,
+          item: 3508,
+          none: -4.52,
+          projected: true,
+          pull: true,
+          shift: 14.04,
+          slot: 2,
+          vs: 3031
+        },
+        xerath: {
+          alts: [],
+          gain: 33.38,
+          item: 2510,
+          none: 3.55,
+          projected: true,
+          pull: true,
+          shift: 29.83,
+          slot: 2,
+          vs: 4645
+        },
+        yone: {
+          alts: [],
+          gain: 24.62,
+          item: 2510,
+          none: -7.45,
+          projected: true,
+          pull: true,
+          shift: 32.07,
+          slot: 2,
+          vs: 123430
+        },
+        zaahen: {
+          alts: [],
+          gain: 8.97,
+          item: 3078,
+          none: -4.22,
+          projected: true,
+          pull: true,
+          shift: 13.19,
+          slot: 2,
+          vs: 6333
+        },
+        zac: {
+          alts: [],
+          gain: 66.53,
+          item: 6662,
+          none: -5.3,
+          projected: true,
+          pull: true,
+          shift: 71.83,
+          slot: 2,
+          vs: 3065
         },
         zed: {
           alts: [],
@@ -19044,13 +24802,35 @@ var DeepEngine = (() => {
           slot: 3,
           vs: 6699
         },
+        zeri: {
+          alts: [],
+          gain: 9.22,
+          item: 3078,
+          none: -2.02,
+          projected: true,
+          pull: true,
+          shift: 11.24,
+          slot: 2,
+          vs: 3085
+        },
+        ziggs: {
+          alts: [],
+          gain: 61.17,
+          item: 2510,
+          none: 1.25,
+          projected: true,
+          pull: true,
+          shift: 59.92,
+          slot: 2,
+          vs: 6653
+        },
         zoe: {
           alts: [],
-          gain: 6.42,
+          gain: 80.38,
           item: 2510,
-          none: 1.62,
+          none: 12.22,
           projected: true,
-          shift: 4.8,
+          shift: 68.16,
           slot: 3,
           vs: 3089
         }
@@ -19066,6 +24846,17 @@ var DeepEngine = (() => {
           slot: 4,
           vs: 2510
         },
+        shaco: {
+          alts: [],
+          gain: 6.2,
+          item: 3115,
+          none: 2.5,
+          projected: true,
+          pull: true,
+          shift: 3.7,
+          slot: 4,
+          vs: 4645
+        },
         sivir: {
           alts: [],
           gain: 8.25,
@@ -19078,6 +24869,105 @@ var DeepEngine = (() => {
         }
       },
       "2010": {
+        aphelios: {
+          alts: [],
+          gain: 11.2,
+          item: 3153,
+          none: 4.67,
+          projected: true,
+          pull: true,
+          shift: 6.53,
+          slot: 2,
+          vs: 3031
+        },
+        belveth: {
+          alts: [],
+          gain: 8.43,
+          item: 3031,
+          none: 3.62,
+          projected: true,
+          pull: true,
+          shift: 4.81,
+          slot: 5,
+          vs: 6672
+        },
+        caitlyn: {
+          alts: [],
+          gain: 4.33,
+          item: 3153,
+          none: -4.35,
+          projected: true,
+          pull: true,
+          shift: 8.68,
+          slot: 3,
+          vs: 3036
+        },
+        corki: {
+          alts: [],
+          gain: 11.75,
+          item: 3153,
+          none: 3.1,
+          projected: true,
+          pull: true,
+          shift: 8.65,
+          slot: 3,
+          vs: 3036
+        },
+        draven: {
+          alts: [],
+          gain: 4.25,
+          item: 3153,
+          none: -3.55,
+          projected: true,
+          pull: true,
+          shift: 7.8,
+          slot: 3,
+          vs: 3036
+        },
+        ezreal: {
+          alts: [],
+          gain: 2.72,
+          item: 3085,
+          none: -0.15,
+          projected: true,
+          pull: true,
+          shift: 2.87,
+          slot: 3,
+          vs: 3161
+        },
+        gangplank: {
+          alts: [],
+          gain: 5.22,
+          item: 3153,
+          none: -7.58,
+          projected: true,
+          pull: true,
+          shift: 12.8,
+          slot: 4,
+          vs: 3036
+        },
+        garen: {
+          alts: [],
+          gain: 9.47,
+          item: 3153,
+          none: -4.17,
+          projected: true,
+          pull: true,
+          shift: 13.64,
+          slot: 5,
+          vs: 3036
+        },
+        gnar: {
+          alts: [],
+          gain: 5.47,
+          item: 3031,
+          none: -4.03,
+          projected: true,
+          pull: true,
+          shift: 9.5,
+          slot: 3,
+          vs: 3083
+        },
         graves: {
           alts: [],
           gain: 20.15,
@@ -19098,6 +24988,17 @@ var DeepEngine = (() => {
           slot: 4,
           vs: 3094
         },
+        jinx: {
+          alts: [],
+          gain: 32.17,
+          item: 3153,
+          none: 1.77,
+          projected: true,
+          pull: true,
+          shift: 30.4,
+          slot: 4,
+          vs: 3036
+        },
         lucian: {
           alts: [],
           gain: 17.5,
@@ -19108,6 +25009,28 @@ var DeepEngine = (() => {
           slot: 4,
           vs: 6696
         },
+        nilah: {
+          alts: [],
+          gain: 15.43,
+          item: 3153,
+          none: 0.2,
+          projected: true,
+          pull: true,
+          shift: 15.23,
+          slot: 3,
+          vs: 3036
+        },
+        rengar: {
+          alts: [],
+          gain: 7.83,
+          item: 3153,
+          none: -5.48,
+          projected: true,
+          pull: true,
+          shift: 13.31,
+          slot: 4,
+          vs: 3036
+        },
         samira: {
           alts: [],
           gain: 8.12,
@@ -19117,6 +25040,17 @@ var DeepEngine = (() => {
           shift: 6.12,
           slot: 4,
           vs: 3072
+        },
+        senna: {
+          alts: [],
+          gain: 7.85,
+          item: 3085,
+          none: 2.6,
+          projected: true,
+          pull: true,
+          shift: 5.25,
+          slot: 3,
+          vs: 2526
         },
         sivir: {
           alts: [],
@@ -19138,6 +25072,28 @@ var DeepEngine = (() => {
           slot: 4,
           vs: 3161
         },
+        tristana: {
+          alts: [],
+          gain: 25.5,
+          item: 3153,
+          none: 11.47,
+          projected: true,
+          pull: true,
+          shift: 14.03,
+          slot: 3,
+          vs: 3031
+        },
+        xayah: {
+          alts: [],
+          gain: 18.93,
+          item: 3153,
+          none: 8.82,
+          projected: true,
+          pull: true,
+          shift: 10.11,
+          slot: 2,
+          vs: 3031
+        },
         yasuo: {
           alts: [],
           gain: 64.7,
@@ -19147,9 +25103,31 @@ var DeepEngine = (() => {
           shift: 34.3,
           slot: 2,
           vs: 123430
+        },
+        zeri: {
+          alts: [],
+          gain: 35.33,
+          item: 3153,
+          none: 16.35,
+          projected: true,
+          pull: true,
+          shift: 18.98,
+          slot: 3,
+          vs: 3031
         }
       },
       "2016": {
+        akshan: {
+          alts: [],
+          gain: 5.85,
+          item: 3042,
+          none: 0.42,
+          projected: true,
+          pull: true,
+          shift: 5.43,
+          slot: 4,
+          vs: 3031
+        },
         aphelios: {
           alts: [],
           gain: 9.05,
@@ -19169,6 +25147,28 @@ var DeepEngine = (() => {
           shift: 9.36,
           slot: 2,
           vs: 4005
+        },
+        camille: {
+          alts: [],
+          gain: 4.55,
+          item: 3042,
+          none: -3,
+          projected: true,
+          pull: true,
+          shift: 7.55,
+          slot: 2,
+          vs: 3074
+        },
+        corki: {
+          alts: [],
+          gain: 7.12,
+          item: 3042,
+          none: 1.12,
+          projected: true,
+          pull: true,
+          shift: 6,
+          slot: 2,
+          vs: 3031
         },
         diana: {
           alts: [],
@@ -19197,6 +25197,17 @@ var DeepEngine = (() => {
           slot: 3,
           vs: 3089
         },
+        evelynn: {
+          alts: [],
+          gain: 8.25,
+          item: 3040,
+          none: -0.15,
+          projected: true,
+          pull: true,
+          shift: 8.4,
+          slot: 2,
+          vs: 4645
+        },
         fiora: {
           alts: [],
           gain: 11.8,
@@ -19207,6 +25218,17 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 6333
         },
+        fizz: {
+          alts: [],
+          gain: 7.12,
+          item: 3040,
+          none: -0.68,
+          projected: true,
+          pull: true,
+          shift: 7.8,
+          slot: 2,
+          vs: 4645
+        },
         gangplank: {
           alts: [],
           gain: 12.7,
@@ -19216,6 +25238,28 @@ var DeepEngine = (() => {
           shift: 7.15,
           slot: 2,
           vs: 6676
+        },
+        gragas: {
+          alts: [],
+          gain: 6.95,
+          item: 3040,
+          none: 2.92,
+          projected: true,
+          pull: true,
+          shift: 4.03,
+          slot: 2,
+          vs: 4645
+        },
+        graves: {
+          alts: [],
+          gain: 6.85,
+          item: 3042,
+          none: 0,
+          projected: true,
+          pull: true,
+          shift: 6.85,
+          slot: 2,
+          vs: 3031
         },
         gwen: {
           alts: [],
@@ -19247,6 +25291,28 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 6696
         },
+        jax: {
+          alts: [],
+          gain: 5.25,
+          item: 3040,
+          none: -4.2,
+          projected: true,
+          pull: true,
+          shift: 9.45,
+          slot: 3,
+          vs: 6333
+        },
+        kaisa: {
+          alts: [],
+          gain: 4.75,
+          item: 3040,
+          none: -4.22,
+          projected: true,
+          pull: true,
+          shift: 8.97,
+          slot: 4,
+          vs: 4645
+        },
         kalista: {
           alts: [],
           gain: 10.32,
@@ -19266,6 +25332,149 @@ var DeepEngine = (() => {
           shift: 8.08,
           slot: 4,
           vs: 3003
+        },
+        kayle: {
+          alts: [],
+          gain: 4.9,
+          item: 3040,
+          none: -3.15,
+          projected: true,
+          pull: true,
+          shift: 8.05,
+          slot: 2,
+          vs: 2510
+        },
+        kayn: {
+          alts: [],
+          gain: 5.53,
+          item: 3042,
+          none: 2.1,
+          projected: true,
+          pull: true,
+          shift: 3.43,
+          slot: 2,
+          vs: 6696
+        },
+        khazix: {
+          alts: [],
+          gain: 7.67,
+          item: 3042,
+          none: 1.85,
+          projected: true,
+          pull: true,
+          shift: 5.82,
+          slot: 3,
+          vs: 6333
+        },
+        kindred: {
+          alts: [],
+          gain: 7.7,
+          item: 3042,
+          none: -0.55,
+          projected: true,
+          pull: true,
+          shift: 8.25,
+          slot: 2,
+          vs: 3031
+        },
+        ksante: {
+          alts: [],
+          gain: 1.43,
+          item: 3042,
+          none: -0.33,
+          projected: true,
+          pull: true,
+          shift: 1.76,
+          slot: 4,
+          vs: 2501
+        },
+        leblanc: {
+          alts: [],
+          gain: 4.22,
+          item: 3040,
+          none: 1.85,
+          projected: true,
+          pull: true,
+          shift: 2.37,
+          slot: 2,
+          vs: 4645
+        },
+        locke: {
+          alts: [],
+          gain: 6.9,
+          item: 3040,
+          none: -4.55,
+          projected: true,
+          pull: true,
+          shift: 11.45,
+          slot: 2,
+          vs: 4645
+        },
+        lucian: {
+          alts: [],
+          gain: 3.15,
+          item: 3042,
+          none: -0.88,
+          projected: true,
+          pull: true,
+          shift: 4.03,
+          slot: 3,
+          vs: 3031
+        },
+        monkeyking: {
+          alts: [],
+          gain: 7.22,
+          item: 3042,
+          none: 1.1,
+          projected: true,
+          pull: true,
+          shift: 6.12,
+          slot: 2,
+          vs: 6333
+        },
+        nilah: {
+          alts: [],
+          gain: 4.85,
+          item: 3042,
+          none: -6.35,
+          projected: true,
+          pull: true,
+          shift: 11.2,
+          slot: 2,
+          vs: 3031
+        },
+        nocturne: {
+          alts: [],
+          gain: 4.45,
+          item: 3042,
+          none: 1.35,
+          projected: true,
+          pull: true,
+          shift: 3.1,
+          slot: 5,
+          vs: 3073
+        },
+        olaf: {
+          alts: [],
+          gain: 8.3,
+          item: 3042,
+          none: 2.62,
+          projected: true,
+          pull: true,
+          shift: 5.68,
+          slot: 4,
+          vs: 3073
+        },
+        shaco: {
+          alts: [],
+          gain: 6.92,
+          item: 3040,
+          none: -0.05,
+          projected: true,
+          pull: true,
+          shift: 6.97,
+          slot: 3,
+          vs: 3089
         },
         smolder: {
           alts: [],
@@ -19297,6 +25506,28 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 2503
         },
+        vi: {
+          alts: [],
+          gain: 4.58,
+          item: 3042,
+          none: 2.1,
+          projected: true,
+          pull: true,
+          shift: 2.48,
+          slot: 4,
+          vs: 3031
+        },
+        volibear: {
+          alts: [],
+          gain: 3.3,
+          item: 3040,
+          none: -3.25,
+          projected: true,
+          pull: true,
+          shift: 6.55,
+          slot: 2,
+          vs: 2510
+        },
         warwick: {
           alts: [],
           gain: 20.7,
@@ -19306,6 +25537,50 @@ var DeepEngine = (() => {
           shift: 14.82,
           slot: 2,
           vs: 4645
+        },
+        xinzhao: {
+          alts: [],
+          gain: 5.38,
+          item: 3040,
+          none: -2.38,
+          projected: true,
+          pull: true,
+          shift: 7.76,
+          slot: 2,
+          vs: 2510
+        },
+        yorick: {
+          alts: [],
+          gain: 19.18,
+          item: 3042,
+          none: 7.27,
+          projected: true,
+          pull: true,
+          shift: 11.91,
+          slot: 2,
+          vs: 6610
+        },
+        zaahen: {
+          alts: [],
+          gain: 4.78,
+          item: 3042,
+          none: -0.5,
+          projected: true,
+          pull: true,
+          shift: 5.28,
+          slot: 2,
+          vs: 6333
+        },
+        zeri: {
+          alts: [],
+          gain: 5.08,
+          item: 3042,
+          none: -0.45,
+          projected: true,
+          pull: true,
+          shift: 5.53,
+          slot: 2,
+          vs: 3085
         }
       },
       "2018": {
@@ -19316,6 +25591,17 @@ var DeepEngine = (() => {
           slot: 3,
           vs: 2517
         },
+        ahri: {
+          alts: [],
+          gain: 2.58,
+          item: 3115,
+          none: -0.95,
+          projected: true,
+          pull: true,
+          shift: 3.53,
+          slot: 2,
+          vs: 4645
+        },
         belveth: {
           alts: [],
           gain: 4.12,
@@ -19323,12 +25609,232 @@ var DeepEngine = (() => {
           slot: 4,
           vs: 3091
         },
+        blitzcrank: {
+          alts: [],
+          gain: 4.35,
+          item: 3115,
+          none: 2.08,
+          projected: true,
+          pull: true,
+          shift: 2.27,
+          slot: 2,
+          vs: 4645
+        },
+        brand: {
+          alts: [],
+          gain: 3.38,
+          item: 3115,
+          none: -1.12,
+          projected: true,
+          pull: true,
+          shift: 4.5,
+          slot: 4,
+          vs: 4645
+        },
+        elise: {
+          alts: [],
+          gain: 6.62,
+          item: 3115,
+          none: 1.77,
+          projected: true,
+          pull: true,
+          shift: 4.85,
+          slot: 2,
+          vs: 4645
+        },
+        fiddlesticks: {
+          alts: [],
+          gain: 7.32,
+          item: 3115,
+          none: -0.35,
+          projected: true,
+          pull: true,
+          shift: 7.67,
+          slot: 3,
+          vs: 4645
+        },
+        gragas: {
+          alts: [],
+          gain: 9.07,
+          item: 3115,
+          none: 3.4,
+          projected: true,
+          pull: true,
+          shift: 5.67,
+          slot: 5,
+          vs: 4646
+        },
+        hwei: {
+          alts: [],
+          gain: 2.15,
+          item: 3115,
+          none: 0.5,
+          projected: true,
+          pull: true,
+          shift: 1.65,
+          slot: 4,
+          vs: 3089
+        },
+        kalista: {
+          alts: [],
+          gain: 7.1,
+          item: 3100,
+          none: -14.88,
+          projected: true,
+          pull: true,
+          shift: 21.98,
+          slot: 4,
+          vs: 3091
+        },
+        karthus: {
+          alts: [],
+          gain: 1.73,
+          item: 3115,
+          none: -2.05,
+          projected: true,
+          pull: true,
+          shift: 3.78,
+          slot: 3,
+          vs: 4645
+        },
+        leblanc: {
+          alts: [],
+          gain: 6.85,
+          item: 3115,
+          none: 0.08,
+          projected: true,
+          pull: true,
+          shift: 6.77,
+          slot: 5,
+          vs: 4646
+        },
+        lillia: {
+          alts: [],
+          gain: 9.75,
+          item: 3115,
+          none: 0.05,
+          projected: true,
+          pull: true,
+          shift: 9.7,
+          slot: 5,
+          vs: 3116
+        },
+        lux: {
+          alts: [],
+          gain: 4.47,
+          item: 3115,
+          none: 0.93,
+          projected: true,
+          pull: true,
+          shift: 3.54,
+          slot: 2,
+          vs: 4645
+        },
+        malphite: {
+          alts: [],
+          gain: 4.47,
+          item: 3115,
+          none: 2.08,
+          projected: true,
+          pull: true,
+          shift: 2.39,
+          slot: 4,
+          vs: 4646
+        },
+        maokai: {
+          alts: [],
+          gain: 1.48,
+          item: 3115,
+          none: -0.65,
+          projected: true,
+          pull: true,
+          shift: 2.13,
+          slot: 4,
+          vs: 3089
+        },
+        mel: {
+          alts: [],
+          gain: 1.88,
+          item: 3115,
+          none: 0.2,
+          projected: true,
+          pull: true,
+          shift: 1.68,
+          slot: 3,
+          vs: 4645
+        },
+        neeko: {
+          alts: [],
+          gain: 4.1,
+          item: 3115,
+          none: 1.38,
+          projected: true,
+          pull: true,
+          shift: 2.72,
+          slot: 4,
+          vs: 3118
+        },
+        nidalee: {
+          alts: [],
+          gain: 4.38,
+          item: 3115,
+          none: -1.7,
+          projected: true,
+          pull: true,
+          shift: 6.08,
+          slot: 2,
+          vs: 4645
+        },
+        nunu: {
+          alts: [],
+          gain: 2.57,
+          item: 3115,
+          none: -0.28,
+          projected: true,
+          pull: true,
+          shift: 2.85,
+          slot: 4,
+          vs: 6655
+        },
+        orianna: {
+          alts: [],
+          gain: 3.77,
+          item: 3115,
+          none: 0.35,
+          projected: true,
+          pull: true,
+          shift: 3.42,
+          slot: 2,
+          vs: 4645
+        },
         rumble: {
           alts: [],
           gain: 4.62,
           item: 3046,
           slot: 5,
           vs: 3118
+        },
+        ryze: {
+          alts: [],
+          gain: 3.7,
+          item: 3115,
+          none: -0.83,
+          projected: true,
+          pull: true,
+          shift: 4.53,
+          slot: 3,
+          vs: 3089
+        },
+        shyvana: {
+          alts: [],
+          gain: 14,
+          item: 3115,
+          none: 3.2,
+          projected: true,
+          pull: true,
+          shift: 10.8,
+          slot: 2,
+          vs: 4645
         },
         sivir: {
           alts: [],
@@ -19340,15 +25846,308 @@ var DeepEngine = (() => {
           slot: 5,
           vs: 6675
         },
-        zoe: {
+        syndra: {
           alts: [],
-          gain: 7.55,
-          item: 2510,
+          gain: 2.48,
+          item: 3115,
+          none: -0.38,
+          projected: true,
+          pull: true,
+          shift: 2.86,
+          slot: 2,
+          vs: 4645
+        },
+        taliyah: {
+          alts: [],
+          gain: 5.58,
+          item: 3115,
+          none: -0.3,
+          projected: true,
+          pull: true,
+          shift: 5.88,
+          slot: 4,
+          vs: 3089
+        },
+        twistedfate: {
+          alts: [],
+          gain: 1.75,
+          item: 3115,
+          none: 0.12,
+          projected: true,
+          pull: true,
+          shift: 1.63,
+          slot: 2,
+          vs: 4645
+        },
+        veigar: {
+          alts: [],
+          gain: 5.15,
+          item: 3115,
+          none: -2.35,
+          projected: true,
+          pull: true,
+          shift: 7.5,
+          slot: 2,
+          vs: 3003
+        },
+        velkoz: {
+          alts: [],
+          gain: 6.15,
+          item: 3115,
+          none: 1.07,
+          projected: true,
+          pull: true,
+          shift: 5.08,
+          slot: 4,
+          vs: 3089
+        },
+        vex: {
+          alts: [],
+          gain: 3.88,
+          item: 3115,
+          none: -0.75,
+          projected: true,
+          pull: true,
+          shift: 4.63,
+          slot: 2,
+          vs: 4645
+        },
+        viktor: {
+          alts: [],
+          gain: 3.7,
+          item: 3115,
+          none: -0.28,
+          projected: true,
+          pull: true,
+          shift: 3.98,
+          slot: 3,
+          vs: 4645
+        },
+        ziggs: {
+          alts: [],
+          gain: 4.33,
+          item: 3115,
+          none: 0.05,
+          projected: true,
+          pull: true,
+          shift: 4.28,
+          slot: 3,
+          vs: 4645
+        },
+        zyra: {
+          alts: [],
+          gain: 3.8,
+          item: 3115,
+          none: 0.58,
+          projected: true,
+          pull: true,
+          shift: 3.22,
+          slot: 4,
+          vs: 4645
+        }
+      },
+      "2062": {
+        mordekaiser: {
+          alts: [],
+          gain: 6.4,
+          item: 3089,
+          none: 1.42,
+          projected: true,
+          pull: true,
+          shift: 4.98,
+          slot: 5,
+          vs: 3115
+        }
+      },
+      "2077": {
+        ahri: {
+          alts: [],
+          gain: 1.8,
+          item: 3065,
+          none: -3.27,
+          projected: true,
+          pull: true,
+          shift: 5.07,
+          slot: 2,
+          vs: 4645
+        },
+        blitzcrank: {
+          alts: [],
+          gain: 35.08,
+          item: 3065,
+          none: 12.88,
+          projected: true,
+          pull: true,
+          shift: 22.2,
+          slot: 2,
+          vs: 4645
+        },
+        brand: {
+          alts: [],
+          gain: 5.28,
+          item: 3065,
+          none: 0.25,
+          projected: true,
+          pull: true,
+          shift: 5.03,
+          slot: 4,
+          vs: 4645
+        },
+        heimerdinger: {
+          alts: [],
+          gain: 7.67,
+          item: 3065,
+          none: -1.35,
+          projected: true,
+          pull: true,
+          shift: 9.02,
+          slot: 4,
+          vs: 3089
+        },
+        karma: {
+          alts: [],
+          gain: 5.92,
+          item: 3065,
           none: 2.83,
           projected: true,
-          shift: 4.72,
-          slot: 4,
-          vs: 4646
+          pull: true,
+          shift: 3.09,
+          slot: 2,
+          vs: 2526
+        },
+        lux: {
+          alts: [],
+          gain: 8.05,
+          item: 3065,
+          none: -0.28,
+          projected: true,
+          pull: true,
+          shift: 8.33,
+          slot: 2,
+          vs: 4645
+        },
+        maokai: {
+          alts: [],
+          gain: 12.78,
+          item: 3065,
+          none: 5.47,
+          projected: true,
+          pull: true,
+          shift: 7.31,
+          slot: 2,
+          vs: 6653
+        },
+        mel: {
+          alts: [],
+          gain: 11.47,
+          item: 3065,
+          none: 0.07,
+          projected: true,
+          pull: true,
+          shift: 11.4,
+          slot: 3,
+          vs: 4645
+        },
+        neeko: {
+          alts: [],
+          gain: 10.65,
+          item: 3065,
+          none: 2.12,
+          projected: true,
+          pull: true,
+          shift: 8.53,
+          slot: 2,
+          vs: 4645
+        },
+        pyke: {
+          alts: [],
+          gain: 6.72,
+          item: 3065,
+          none: -13.6,
+          projected: true,
+          pull: true,
+          shift: 20.32,
+          slot: 2,
+          vs: 6696
+        },
+        renata: {
+          alts: [],
+          gain: 1.9,
+          item: 3065,
+          none: -3.42,
+          projected: true,
+          pull: true,
+          shift: 5.32,
+          slot: 5,
+          vs: 6653
+        },
+        syndra: {
+          alts: [],
+          gain: 7.38,
+          item: 3065,
+          none: 2.15,
+          projected: true,
+          pull: true,
+          shift: 5.23,
+          slot: 2,
+          vs: 4645
+        },
+        taliyah: {
+          alts: [],
+          gain: 24.2,
+          item: 3065,
+          none: -0.62,
+          projected: true,
+          pull: true,
+          shift: 24.82,
+          slot: 2,
+          vs: 4645
+        },
+        velkoz: {
+          alts: [],
+          gain: 17.8,
+          item: 3065,
+          none: 2.67,
+          projected: true,
+          pull: true,
+          shift: 15.13,
+          slot: 2,
+          vs: 4645
+        },
+        xerath: {
+          alts: [],
+          gain: 6.12,
+          item: 3065,
+          none: -1.15,
+          projected: true,
+          pull: true,
+          shift: 7.27,
+          slot: 2,
+          vs: 4645
+        },
+        zoe: {
+          alts: [],
+          gain: 5.67,
+          item: 3065,
+          none: 0.35,
+          projected: true,
+          pull: true,
+          shift: 5.32,
+          slot: 2,
+          vs: 4645
+        }
+      },
+      "2083": {
+        mordekaiser: {
+          alts: [],
+          gain: 4.15,
+          item: 4646,
+          none: -2.85,
+          projected: true,
+          pull: true,
+          shift: 7,
+          slot: 5,
+          vs: 3115
         }
       },
       "2087": {
@@ -19361,19 +26160,136 @@ var DeepEngine = (() => {
           shift: 10.5,
           slot: 2,
           vs: 3085
-        },
-        zoe: {
+        }
+      },
+      "2091": {
+        rakan: {
           alts: [],
-          gain: 8.03,
-          item: 4628,
-          none: 0.95,
+          gain: 1.3,
+          item: 6610,
+          none: -0.4,
           projected: true,
-          shift: 7.08,
-          slot: 3,
-          vs: 3089
+          pull: true,
+          shift: 1.7,
+          slot: 4,
+          vs: 2502
+        }
+      },
+      "2102": {
+        tryndamere: {
+          alts: [],
+          gain: 4.12,
+          item: 3084,
+          none: 0.27,
+          projected: true,
+          pull: true,
+          shift: 3.85,
+          slot: 5,
+          vs: 6675
+        },
+        warwick: {
+          alts: [],
+          gain: 7.1,
+          item: 3084,
+          none: 3.27,
+          projected: true,
+          pull: true,
+          shift: 3.83,
+          slot: 2,
+          vs: 4645
+        },
+        xinzhao: {
+          alts: [],
+          gain: 2.6,
+          item: 3084,
+          none: 1,
+          projected: true,
+          pull: true,
+          shift: 1.6,
+          slot: 4,
+          vs: 4633
+        }
+      },
+      "2107": {
+        rell: {
+          alts: [],
+          gain: 27.9,
+          item: 6610,
+          none: 9.88,
+          projected: true,
+          pull: true,
+          shift: 18.02,
+          slot: 2,
+          vs: 3083
+        },
+        sett: {
+          alts: [],
+          gain: 5,
+          item: 6610,
+          none: 0.7,
+          projected: true,
+          pull: true,
+          shift: 4.3,
+          slot: 5,
+          vs: 3053
+        },
+        taric: {
+          alts: [],
+          gain: 2.38,
+          item: 6610,
+          none: -0.12,
+          projected: true,
+          pull: true,
+          shift: 2.5,
+          slot: 5,
+          vs: 3153
         }
       },
       "2123": {
+        brand: {
+          alts: [],
+          gain: 8.32,
+          item: 6657,
+          none: 2.33,
+          projected: true,
+          pull: true,
+          shift: 5.99,
+          slot: 2,
+          vs: 6653
+        },
+        braum: {
+          alts: [],
+          gain: 4.8,
+          item: 3042,
+          none: 1.62,
+          projected: true,
+          pull: true,
+          shift: 3.18,
+          slot: 3,
+          vs: 2502
+        },
+        corki: {
+          alts: [],
+          gain: 8.03,
+          item: 3042,
+          none: 1.12,
+          projected: true,
+          pull: true,
+          shift: 6.91,
+          slot: 2,
+          vs: 3031
+        },
+        fiora: {
+          alts: [],
+          gain: 2.85,
+          item: 3042,
+          none: -0.5,
+          projected: true,
+          pull: true,
+          shift: 3.35,
+          slot: 3,
+          vs: 2517
+        },
         fizz: {
           alts: [],
           gain: 14.15,
@@ -19383,6 +26299,94 @@ var DeepEngine = (() => {
           shift: 13.18,
           slot: 2,
           vs: 4645
+        },
+        kayn: {
+          alts: [],
+          gain: 5.23,
+          item: 3042,
+          none: 1.1,
+          projected: true,
+          pull: true,
+          shift: 4.13,
+          slot: 3,
+          vs: 2517
+        },
+        malzahar: {
+          alts: [],
+          gain: 6.4,
+          item: 6657,
+          none: 3.17,
+          projected: true,
+          pull: true,
+          shift: 3.23,
+          slot: 2,
+          vs: 6653
+        },
+        mel: {
+          alts: [],
+          gain: 9.95,
+          item: 6657,
+          none: 4.58,
+          projected: true,
+          pull: true,
+          shift: 5.37,
+          slot: 2,
+          vs: 4645
+        },
+        monkeyking: {
+          alts: [],
+          gain: 5.8,
+          item: 3042,
+          none: 1.1,
+          projected: true,
+          pull: true,
+          shift: 4.7,
+          slot: 2,
+          vs: 6333
+        },
+        naafiri: {
+          alts: [],
+          gain: 17.82,
+          item: 3042,
+          none: 6.7,
+          projected: true,
+          pull: true,
+          shift: 11.12,
+          slot: 2,
+          vs: 6696
+        },
+        skarner: {
+          alts: [],
+          gain: 2.75,
+          item: 3042,
+          none: 0.58,
+          projected: true,
+          pull: true,
+          shift: 2.17,
+          slot: 3,
+          vs: 2502
+        },
+        sylas: {
+          alts: [],
+          gain: 7.53,
+          item: 6657,
+          none: 1.6,
+          projected: true,
+          pull: true,
+          shift: 5.93,
+          slot: 2,
+          vs: 123430
+        },
+        twistedfate: {
+          alts: [],
+          gain: 12.3,
+          item: 6657,
+          none: 6,
+          projected: true,
+          pull: true,
+          shift: 6.3,
+          slot: 4,
+          vs: 3100
         }
       },
       "2127": {
@@ -19415,6 +26419,324 @@ var DeepEngine = (() => {
           shift: 5.87,
           slot: 2,
           vs: 2501
+        }
+      },
+      "2132": {
+        aurelionsol: {
+          alts: [],
+          gain: 8,
+          item: 3089,
+          none: -11.8,
+          projected: true,
+          pull: true,
+          shift: 19.8,
+          slot: 4,
+          vs: 6657
+        },
+        azir: {
+          alts: [],
+          gain: 3.83,
+          item: 3135,
+          none: -0.6,
+          projected: true,
+          pull: true,
+          shift: 4.43,
+          slot: 5,
+          vs: 3116
+        },
+        malphite: {
+          alts: [],
+          gain: 2.58,
+          item: 3135,
+          none: 0.97,
+          projected: true,
+          pull: true,
+          shift: 1.61,
+          slot: 4,
+          vs: 4646
+        },
+        malzahar: {
+          alts: [],
+          gain: 2.48,
+          item: 3135,
+          none: -0.88,
+          projected: true,
+          pull: true,
+          shift: 3.36,
+          slot: 3,
+          vs: 3116
+        },
+        mordekaiser: {
+          alts: [],
+          gain: 3.98,
+          item: 3089,
+          none: 1.42,
+          projected: true,
+          pull: true,
+          shift: 2.56,
+          slot: 5,
+          vs: 3115
+        },
+        zilean: {
+          alts: [],
+          gain: 2.82,
+          item: 3135,
+          none: -0.6,
+          projected: true,
+          pull: true,
+          shift: 3.42,
+          slot: 5,
+          vs: 3089
+        }
+      },
+      "2133": {
+        janna: {
+          alts: [],
+          gain: 3.3,
+          item: 3085,
+          none: -1.95,
+          projected: true,
+          pull: true,
+          shift: 5.25,
+          slot: 3,
+          vs: 2526
+        },
+        sona: {
+          alts: [],
+          gain: 2.8,
+          item: 3085,
+          none: -0.85,
+          projected: true,
+          pull: true,
+          shift: 3.65,
+          slot: 3,
+          vs: 2526
+        }
+      },
+      "2139": {
+        gragas: {
+          alts: [],
+          gain: 2.83,
+          item: 3084,
+          none: -1.55,
+          projected: true,
+          pull: true,
+          shift: 4.38,
+          slot: 2,
+          vs: 4645
+        },
+        irelia: {
+          alts: [],
+          gain: 4.92,
+          item: 3084,
+          none: 2.3,
+          projected: true,
+          pull: true,
+          shift: 2.62,
+          slot: 3,
+          vs: 2517
+        },
+        jax: {
+          alts: [],
+          gain: 4.8,
+          item: 3084,
+          none: 2.15,
+          projected: true,
+          pull: true,
+          shift: 2.65,
+          slot: 4,
+          vs: 3146
+        },
+        monkeyking: {
+          alts: [],
+          gain: 5.05,
+          item: 3084,
+          none: 0.47,
+          projected: true,
+          pull: true,
+          shift: 4.58,
+          slot: 2,
+          vs: 6333
+        },
+        pantheon: {
+          alts: [],
+          gain: 4.45,
+          item: 3084,
+          none: 2.08,
+          projected: true,
+          pull: true,
+          shift: 2.37,
+          slot: 2,
+          vs: 6333
+        },
+        tryndamere: {
+          alts: [],
+          gain: 3.33,
+          item: 3084,
+          none: -2,
+          projected: true,
+          pull: true,
+          shift: 5.33,
+          slot: 3,
+          vs: 2512
+        },
+        vi: {
+          alts: [],
+          gain: 6.33,
+          item: 3084,
+          none: 1.27,
+          projected: true,
+          pull: true,
+          shift: 5.06,
+          slot: 4,
+          vs: 3031
+        },
+        warwick: {
+          alts: [],
+          gain: 7.95,
+          item: 3084,
+          none: 3.27,
+          projected: true,
+          pull: true,
+          shift: 4.68,
+          slot: 2,
+          vs: 4645
+        },
+        xinzhao: {
+          alts: [],
+          gain: 2.58,
+          item: 3084,
+          none: 1,
+          projected: true,
+          pull: true,
+          shift: 1.58,
+          slot: 4,
+          vs: 4633
+        }
+      },
+      "2140": {
+        ambessa: {
+          alts: [],
+          gain: 9.95,
+          item: 3074,
+          none: 4.7,
+          projected: true,
+          pull: true,
+          shift: 5.25,
+          slot: 4,
+          vs: 3161
+        },
+        belveth: {
+          alts: [],
+          gain: 4.75,
+          item: 3074,
+          none: 1.38,
+          projected: true,
+          pull: true,
+          shift: 3.37,
+          slot: 3,
+          vs: 6333
+        },
+        darius: {
+          alts: [],
+          gain: 8,
+          item: 3074,
+          none: 1.08,
+          projected: true,
+          pull: true,
+          shift: 6.92,
+          slot: 5,
+          vs: 6631
+        },
+        hecarim: {
+          alts: [],
+          gain: 10.12,
+          item: 3074,
+          none: 4.95,
+          projected: true,
+          pull: true,
+          shift: 5.17,
+          slot: 3,
+          vs: 2517
+        },
+        illaoi: {
+          alts: [],
+          gain: 6.58,
+          item: 3074,
+          none: 2.38,
+          projected: true,
+          pull: true,
+          shift: 4.2,
+          slot: 5,
+          vs: 6333
+        },
+        kayn: {
+          alts: [],
+          gain: 8.22,
+          item: 3074,
+          none: 3.75,
+          projected: true,
+          pull: true,
+          shift: 4.47,
+          slot: 2,
+          vs: 6696
+        },
+        sett: {
+          alts: [],
+          gain: 3.55,
+          item: 3074,
+          none: -0.3,
+          projected: true,
+          pull: true,
+          shift: 3.85,
+          slot: 2,
+          vs: 2501
+        },
+        viego: {
+          alts: [],
+          gain: 8.43,
+          item: 3074,
+          none: 2.38,
+          projected: true,
+          pull: true,
+          shift: 6.05,
+          slot: 3,
+          vs: 3036
+        },
+        zed: {
+          alts: [],
+          gain: 9.43,
+          item: 3074,
+          none: 1.5,
+          projected: true,
+          pull: true,
+          shift: 7.93,
+          slot: 5,
+          vs: 6694
+        }
+      },
+      "2157": {
+        poppy: {
+          alts: [],
+          gain: 9.75,
+          item: 6333,
+          none: 4.53,
+          projected: true,
+          pull: true,
+          shift: 5.22,
+          slot: 5,
+          vs: 6610
+        },
+        yorick: {
+          alts: [],
+          gain: 3.27,
+          item: 6333,
+          none: 0.82,
+          projected: true,
+          pull: true,
+          shift: 2.45,
+          slot: 3,
+          vs: 6610
         }
       },
       "3016": {
@@ -19467,6 +26789,54 @@ var DeepEngine = (() => {
           shift: 23.6,
           slot: 2,
           vs: 6610
+        }
+      },
+      "3018": {
+        akshan: {
+          alts: [],
+          gain: 7.35,
+          item: 2512,
+          none: -0.1,
+          projected: true,
+          pull: true,
+          shift: 7.45,
+          slot: 5,
+          vs: 6672
+        },
+        tryndamere: {
+          alts: [],
+          gain: 9.45,
+          item: 3036,
+          none: 0.05,
+          projected: true,
+          pull: true,
+          shift: 9.4,
+          slot: 4,
+          vs: 3153
+        },
+        varus: {
+          alts: [],
+          gain: 6.7,
+          item: 3032,
+          none: -2.02,
+          projected: true,
+          pull: true,
+          shift: 8.72,
+          slot: 5,
+          vs: 3153
+        }
+      },
+      "3049": {
+        nasus: {
+          alts: [],
+          gain: 7.42,
+          item: 3110,
+          none: 2.75,
+          projected: true,
+          pull: true,
+          shift: 4.67,
+          slot: 4,
+          vs: 4645
         }
       },
       "3058": {
@@ -19605,13 +26975,6 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 3748
         },
-        skarner: {
-          alts: [],
-          gain: 2.73,
-          item: 124011,
-          slot: 2,
-          vs: 3083
-        },
         smolder: {
           alts: [],
           gain: 5.97,
@@ -19621,6 +26984,85 @@ var DeepEngine = (() => {
           shift: 5.85,
           slot: 2,
           vs: 3031
+        }
+      },
+      "3078": {
+        braum: {
+          alts: [],
+          gain: 8.7,
+          item: 2517,
+          none: 2.75,
+          projected: true,
+          pull: true,
+          shift: 5.95,
+          slot: 2,
+          vs: 3083
+        },
+        gangplank: {
+          alts: [],
+          gain: 13.85,
+          item: 2517,
+          none: 5.92,
+          projected: true,
+          pull: true,
+          shift: 7.93,
+          slot: 5,
+          vs: 6696
+        },
+        jayce: {
+          alts: [],
+          gain: 5.33,
+          item: 2517,
+          none: -0.88,
+          projected: true,
+          pull: true,
+          shift: 6.21,
+          slot: 3,
+          vs: 3004
+        },
+        nilah: {
+          alts: [],
+          gain: 3.2,
+          item: 2517,
+          none: -1.07,
+          projected: true,
+          pull: true,
+          shift: 4.27,
+          slot: 5,
+          vs: 3072
+        },
+        nocturne: {
+          alts: [],
+          gain: 5.15,
+          item: 2517,
+          none: 1.25,
+          projected: true,
+          pull: true,
+          shift: 3.9,
+          slot: 5,
+          vs: 3073
+        },
+        talon: {
+          alts: [],
+          gain: 5.75,
+          item: 2517,
+          none: -0.3,
+          projected: true,
+          pull: true,
+          shift: 6.05,
+          slot: 4,
+          vs: 6699
+        },
+        zed: {
+          alts: [],
+          gain: 3.83,
+          item: 2517,
+          none: -0.57,
+          projected: true,
+          pull: true,
+          shift: 4.4,
+          slot: 2,
+          vs: 6696
         }
       },
       "3085": {
@@ -19635,6 +27077,285 @@ var DeepEngine = (() => {
           vs: 4628
         }
       },
+      "3086": {
+        nocturne: {
+          alts: [],
+          gain: 3.75,
+          item: 2517,
+          none: 1.25,
+          projected: true,
+          pull: true,
+          shift: 2.5,
+          slot: 5,
+          vs: 3073
+        },
+        zilean: {
+          alts: [],
+          gain: 3.67,
+          item: 4646,
+          none: 0.2,
+          projected: true,
+          pull: true,
+          shift: 3.47,
+          slot: 4,
+          vs: 3089
+        }
+      },
+      "3094": {
+        ahri: {
+          alts: [],
+          gain: 4.5,
+          item: 3084,
+          none: 1.82,
+          projected: true,
+          pull: true,
+          shift: 2.68,
+          slot: 3,
+          vs: 3089
+        },
+        aurelionsol: {
+          alts: [],
+          gain: 2.85,
+          item: 4633,
+          none: 1.1,
+          projected: true,
+          pull: true,
+          shift: 1.75,
+          slot: 3,
+          vs: 6653
+        },
+        brand: {
+          alts: [],
+          gain: 2.35,
+          item: 3084,
+          none: 0.4,
+          projected: true,
+          pull: true,
+          shift: 1.95,
+          slot: 2,
+          vs: 6653
+        },
+        diana: {
+          alts: [],
+          gain: 3.35,
+          item: 3084,
+          none: -3.02,
+          projected: true,
+          pull: true,
+          shift: 6.37,
+          slot: 3,
+          vs: 4645
+        },
+        ezreal: {
+          alts: [],
+          gain: 12.95,
+          item: 3084,
+          none: 6.2,
+          projected: true,
+          pull: true,
+          shift: 6.75,
+          slot: 2,
+          vs: 3004
+        },
+        fizz: {
+          alts: [],
+          gain: 3.38,
+          item: 3084,
+          none: -5.62,
+          projected: true,
+          pull: true,
+          shift: 9,
+          slot: 2,
+          vs: 4645
+        },
+        gragas: {
+          alts: [],
+          gain: 5.45,
+          item: 3084,
+          none: -1.55,
+          projected: true,
+          pull: true,
+          shift: 7,
+          slot: 2,
+          vs: 4645
+        },
+        gwen: {
+          alts: [],
+          gain: 10.82,
+          item: 3084,
+          none: 2.4,
+          projected: true,
+          pull: true,
+          shift: 8.42,
+          slot: 2,
+          vs: 4645
+        },
+        jax: {
+          alts: [],
+          gain: 5.78,
+          item: 3084,
+          none: 0.5,
+          projected: true,
+          pull: true,
+          shift: 5.28,
+          slot: 3,
+          vs: 6333
+        },
+        kayle: {
+          alts: [],
+          gain: 7.4,
+          item: 3084,
+          none: 0.02,
+          projected: true,
+          pull: true,
+          shift: 7.38,
+          slot: 2,
+          vs: 2510
+        },
+        kennen: {
+          alts: [],
+          gain: 2.58,
+          item: 3084,
+          none: -0.7,
+          projected: true,
+          pull: true,
+          shift: 3.28,
+          slot: 2,
+          vs: 4645
+        },
+        leblanc: {
+          alts: [],
+          gain: 5.85,
+          item: 3084,
+          none: -2.48,
+          projected: true,
+          pull: true,
+          shift: 8.33,
+          slot: 2,
+          vs: 4645
+        },
+        locke: {
+          alts: [],
+          gain: 7.6,
+          item: 3084,
+          none: -0.33,
+          projected: true,
+          pull: true,
+          shift: 7.93,
+          slot: 2,
+          vs: 4645
+        },
+        missfortune: {
+          alts: [],
+          gain: 3.33,
+          item: 3084,
+          none: -0.27,
+          projected: true,
+          pull: true,
+          shift: 3.6,
+          slot: 5,
+          vs: 3089
+        },
+        mordekaiser: {
+          alts: [],
+          gain: 5.05,
+          item: 3084,
+          none: -1.5,
+          projected: true,
+          pull: true,
+          shift: 6.55,
+          slot: 5,
+          vs: 3115
+        },
+        nidalee: {
+          alts: [],
+          gain: 12.18,
+          item: 3084,
+          none: 4.28,
+          projected: true,
+          pull: true,
+          shift: 7.9,
+          slot: 3,
+          vs: 3089
+        },
+        rumble: {
+          alts: [],
+          gain: 11.6,
+          item: 3084,
+          none: 4.88,
+          projected: true,
+          pull: true,
+          shift: 6.72,
+          slot: 2,
+          vs: 4645
+        },
+        ryze: {
+          alts: [],
+          gain: 4.33,
+          item: 3084,
+          none: 0.4,
+          projected: true,
+          pull: true,
+          shift: 3.93,
+          slot: 2,
+          vs: 3003
+        },
+        shaco: {
+          alts: [],
+          gain: 7.62,
+          item: 3084,
+          none: 3.5,
+          projected: true,
+          pull: true,
+          shift: 4.12,
+          slot: 4,
+          vs: 4645
+        },
+        sylas: {
+          alts: [],
+          gain: 2.4,
+          item: 3084,
+          none: 0.65,
+          projected: true,
+          pull: true,
+          shift: 1.75,
+          slot: 4,
+          vs: 6333
+        },
+        udyr: {
+          alts: [],
+          gain: 8.2,
+          item: 3084,
+          none: 1.5,
+          projected: true,
+          pull: true,
+          shift: 6.7,
+          slot: 3,
+          vs: 3089
+        },
+        volibear: {
+          alts: [],
+          gain: 6.15,
+          item: 3084,
+          none: 2.88,
+          projected: true,
+          pull: true,
+          shift: 3.27,
+          slot: 2,
+          vs: 2510
+        },
+        zeri: {
+          alts: [],
+          gain: 7.5,
+          item: 3084,
+          none: 2.23,
+          projected: true,
+          pull: true,
+          shift: 5.27,
+          slot: 2,
+          vs: 3085
+        }
+      },
       "3123": {
         yasuo: {
           alts: [],
@@ -19645,6 +27366,241 @@ var DeepEngine = (() => {
           shift: 14.57,
           slot: 2,
           vs: 123430
+        }
+      },
+      "3129": {
+        jax: {
+          alts: [],
+          gain: 4.35,
+          item: 3084,
+          none: 2.15,
+          projected: true,
+          pull: true,
+          shift: 2.2,
+          slot: 4,
+          vs: 3146
+        },
+        sylas: {
+          alts: [],
+          gain: 2.55,
+          item: 3084,
+          none: 0.65,
+          projected: true,
+          pull: true,
+          shift: 1.9,
+          slot: 4,
+          vs: 6333
+        },
+        tryndamere: {
+          alts: [],
+          gain: 2.73,
+          item: 3084,
+          none: 0.27,
+          projected: true,
+          pull: true,
+          shift: 2.46,
+          slot: 5,
+          vs: 6675
+        }
+      },
+      "3131": {
+        aatrox: {
+          alts: [],
+          gain: 16.48,
+          item: 3036,
+          none: 7.15,
+          projected: true,
+          pull: true,
+          shift: 9.33,
+          slot: 3,
+          vs: 2517
+        },
+        braum: {
+          alts: [],
+          gain: 6.33,
+          item: 3036,
+          none: -2.12,
+          projected: true,
+          pull: true,
+          shift: 8.45,
+          slot: 4,
+          vs: 2502
+        },
+        chogath: {
+          alts: [],
+          gain: 8.47,
+          item: 3036,
+          none: -1.4,
+          projected: true,
+          pull: true,
+          shift: 9.87,
+          slot: 4,
+          vs: 2502
+        },
+        darius: {
+          alts: [],
+          gain: 5,
+          item: 3036,
+          none: -1.88,
+          projected: true,
+          pull: true,
+          shift: 6.88,
+          slot: 4,
+          vs: 6333
+        },
+        fiora: {
+          alts: [],
+          gain: 10.12,
+          item: 3036,
+          none: 2.7,
+          projected: true,
+          pull: true,
+          shift: 7.42,
+          slot: 3,
+          vs: 2517
+        },
+        irelia: {
+          alts: [],
+          gain: 9.1,
+          item: 3036,
+          none: 4.35,
+          projected: true,
+          pull: true,
+          shift: 4.75,
+          slot: 2,
+          vs: 6333
+        },
+        ksante: {
+          alts: [],
+          gain: 6.33,
+          item: 3032,
+          none: 3,
+          projected: true,
+          pull: true,
+          shift: 3.33,
+          slot: 5,
+          vs: 6662
+        },
+        leona: {
+          alts: [],
+          gain: 9.4,
+          item: 3036,
+          none: -0.5,
+          projected: true,
+          pull: true,
+          shift: 9.9,
+          slot: 4,
+          vs: 2502
+        },
+        olaf: {
+          alts: [],
+          gain: 10.48,
+          item: 3036,
+          none: 3.85,
+          projected: true,
+          pull: true,
+          shift: 6.63,
+          slot: 3,
+          vs: 6333
+        },
+        poppy: {
+          alts: [],
+          gain: 6.58,
+          item: 3036,
+          none: 1.27,
+          projected: true,
+          pull: true,
+          shift: 5.31,
+          slot: 4,
+          vs: 6665
+        },
+        rammus: {
+          alts: [],
+          gain: 10.28,
+          item: 3036,
+          none: 2.23,
+          projected: true,
+          pull: true,
+          shift: 8.05,
+          slot: 4,
+          vs: 3075
+        },
+        rell: {
+          alts: [],
+          gain: 6.47,
+          item: 3036,
+          none: -0.68,
+          projected: true,
+          pull: true,
+          shift: 7.15,
+          slot: 4,
+          vs: 2502
+        },
+        renekton: {
+          alts: [],
+          gain: 7.78,
+          item: 3036,
+          none: 3.12,
+          projected: true,
+          pull: true,
+          shift: 4.66,
+          slot: 2,
+          vs: 6333
+        },
+        sejuani: {
+          alts: [],
+          gain: 9.75,
+          item: 3036,
+          none: -1.05,
+          projected: true,
+          pull: true,
+          shift: 10.8,
+          slot: 4,
+          vs: 2502
+        },
+        shen: {
+          alts: [],
+          gain: 9.88,
+          item: 3036,
+          none: 2.77,
+          projected: true,
+          pull: true,
+          shift: 7.11,
+          slot: 3,
+          vs: 2502
+        },
+        skarner: {
+          alts: [],
+          gain: 7.5,
+          item: 3036,
+          none: -1.88,
+          projected: true,
+          pull: true,
+          shift: 9.38,
+          slot: 4,
+          vs: 2502
+        },
+        yorick: {
+          alts: [],
+          gain: 7.05,
+          item: 3036,
+          none: 2.83,
+          projected: true,
+          pull: true,
+          shift: 4.22,
+          slot: 2,
+          vs: 6610
+        },
+        zaahen: {
+          alts: [],
+          gain: 3.77,
+          item: 3032,
+          none: 0.53,
+          projected: true,
+          pull: true,
+          shift: 3.24,
+          slot: 3,
+          vs: 2517
         }
       },
       "3150": {
@@ -19658,6 +27614,39 @@ var DeepEngine = (() => {
           slot: 3,
           vs: 4628
         },
+        aurelionsol: {
+          alts: [],
+          gain: 3.45,
+          item: 4646,
+          none: -0.82,
+          projected: true,
+          pull: true,
+          shift: 4.27,
+          slot: 5,
+          vs: 4645
+        },
+        azir: {
+          alts: [],
+          gain: 3.35,
+          item: 4646,
+          none: -0.4,
+          projected: true,
+          pull: true,
+          shift: 3.75,
+          slot: 2,
+          vs: 4645
+        },
+        fiddlesticks: {
+          alts: [],
+          gain: 4.05,
+          item: 4646,
+          none: 0.25,
+          projected: true,
+          pull: true,
+          shift: 3.8,
+          slot: 3,
+          vs: 4645
+        },
         gwen: {
           alts: [],
           gain: 23.2,
@@ -19667,6 +27656,39 @@ var DeepEngine = (() => {
           shift: 23.37,
           slot: 4,
           vs: 4633
+        },
+        heimerdinger: {
+          alts: [],
+          gain: 2.77,
+          item: 4646,
+          none: -0.62,
+          projected: true,
+          pull: true,
+          shift: 3.39,
+          slot: 5,
+          vs: 4645
+        },
+        hwei: {
+          alts: [],
+          gain: 3.05,
+          item: 4646,
+          none: 0.6,
+          projected: true,
+          pull: true,
+          shift: 2.45,
+          slot: 4,
+          vs: 3089
+        },
+        jax: {
+          alts: [],
+          gain: 5,
+          item: 4646,
+          none: -3.9,
+          projected: true,
+          pull: true,
+          shift: 8.9,
+          slot: 4,
+          vs: 3146
         },
         kaisa: {
           alts: [],
@@ -19680,11 +27702,11 @@ var DeepEngine = (() => {
         },
         karma: {
           alts: [],
-          gain: 18.35,
+          gain: 14.62,
           item: 4646,
-          none: 0.83,
+          none: 0.82,
           projected: true,
-          shift: 17.52,
+          shift: 13.8,
           slot: 4,
           vs: 123430
         },
@@ -19698,13 +27720,57 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 3004
         },
+        kayle: {
+          alts: [],
+          gain: 11.1,
+          item: 4646,
+          none: -2.3,
+          projected: true,
+          pull: true,
+          shift: 13.4,
+          slot: 2,
+          vs: 2510
+        },
+        lillia: {
+          alts: [],
+          gain: 7.42,
+          item: 4646,
+          none: -7.88,
+          projected: true,
+          pull: true,
+          shift: 15.3,
+          slot: 3,
+          vs: 4633
+        },
+        lissandra: {
+          alts: [],
+          gain: 5.1,
+          item: 4646,
+          none: 0.07,
+          projected: true,
+          pull: true,
+          shift: 5.03,
+          slot: 2,
+          vs: 4645
+        },
+        malzahar: {
+          alts: [],
+          gain: 4.55,
+          item: 4646,
+          none: -0.35,
+          projected: true,
+          pull: true,
+          shift: 4.9,
+          slot: 4,
+          vs: 4645
+        },
         mel: {
           alts: [],
-          gain: 8.95,
+          gain: 5.15,
           item: 4646,
-          none: 1.5,
+          none: 0.1,
           projected: true,
-          shift: 7.45,
+          shift: 5.05,
           slot: 3,
           vs: 4645
         },
@@ -19758,14 +27824,47 @@ var DeepEngine = (() => {
           slot: 3,
           vs: 3089
         },
+        shyvana: {
+          alts: [],
+          gain: 7.22,
+          item: 4646,
+          none: -2.57,
+          projected: true,
+          pull: true,
+          shift: 9.79,
+          slot: 3,
+          vs: 4645
+        },
+        swain: {
+          alts: [],
+          gain: 2.2,
+          item: 4646,
+          none: -2.38,
+          projected: true,
+          pull: true,
+          shift: 4.58,
+          slot: 3,
+          vs: 3065
+        },
+        sylas: {
+          alts: [],
+          gain: 1.18,
+          item: 4646,
+          none: -1.38,
+          projected: true,
+          pull: true,
+          shift: 2.56,
+          slot: 5,
+          vs: 4645
+        },
         taliyah: {
           alts: [],
-          gain: 14.28,
+          gain: 5.75,
           item: 4646,
-          none: -2.02,
+          none: -1.28,
           projected: true,
-          shift: 16.3,
-          slot: 4,
+          shift: 7.03,
+          slot: 5,
           vs: 6655
         },
         teemo: {
@@ -19788,35 +27887,112 @@ var DeepEngine = (() => {
           slot: 4,
           vs: 3118
         },
+        twistedfate: {
+          alts: [],
+          gain: 11.62,
+          item: 4646,
+          none: 1.53,
+          projected: true,
+          pull: true,
+          shift: 10.09,
+          slot: 2,
+          vs: 4645
+        },
         veigar: {
           alts: [],
-          gain: 6.33,
+          gain: 5.25,
           item: 4646,
-          none: -2.67,
+          none: -2.5,
           projected: true,
-          shift: 9,
+          shift: 7.75,
           slot: 2,
           vs: 3003
         },
         velkoz: {
           alts: [],
-          gain: 6.7,
+          gain: 5.38,
           item: 4646,
-          none: -2.88,
+          none: -2.42,
           projected: true,
-          shift: 9.58,
+          shift: 7.8,
           slot: 4,
           vs: 6655
         },
-        ziggs: {
+        viktor: {
           alts: [],
-          gain: 6.15,
+          gain: 2.2,
           item: 4646,
-          none: -0.23,
+          none: -0.72,
           projected: true,
-          shift: 6.38,
+          pull: true,
+          shift: 2.92,
+          slot: 3,
+          vs: 4645
+        },
+        vladimir: {
+          alts: [],
+          gain: 1.98,
+          item: 4646,
+          none: -1.5,
+          projected: true,
+          pull: true,
+          shift: 3.48,
           slot: 4,
           vs: 3089
+        },
+        volibear: {
+          alts: [],
+          gain: 7.35,
+          item: 4646,
+          none: -4.33,
+          projected: true,
+          pull: true,
+          shift: 11.68,
+          slot: 2,
+          vs: 2510
+        },
+        xerath: {
+          alts: [],
+          gain: 4.1,
+          item: 4646,
+          none: -0.1,
+          projected: true,
+          pull: true,
+          shift: 4.2,
+          slot: 2,
+          vs: 4645
+        },
+        xinzhao: {
+          alts: [],
+          gain: 8.75,
+          item: 4646,
+          none: -6.08,
+          projected: true,
+          pull: true,
+          shift: 14.83,
+          slot: 2,
+          vs: 2510
+        },
+        ziggs: {
+          alts: [],
+          gain: 5.38,
+          item: 4646,
+          none: 0.82,
+          projected: true,
+          shift: 4.56,
+          slot: 4,
+          vs: 3089
+        },
+        zyra: {
+          alts: [],
+          gain: 3.67,
+          item: 4646,
+          none: -0.62,
+          projected: true,
+          pull: true,
+          shift: 4.29,
+          slot: 4,
+          vs: 4645
         }
       }
     },
@@ -26784,14 +34960,15 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.86";
+  var ENGINE_VERSION = "1.4.88";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
   var TEAR_ITEMS = /* @__PURE__ */ new Set([3003, 3004, 3119, 2526]);
   var CONSUMABLES = /* @__PURE__ */ new Set([2003, 2031, 2033, 2055, 2138, 2139, 2140, 2150, 2151, 2152, 3340, 3363, 3364, 2010, 2001]);
   var ADAPT = 1205;
-  var SIM_SLOT_AUGMENTS = /* @__PURE__ */ new Set([ADAPT]);
+  var NO_MANA_NO_PROBLEM = 3059;
+  var SIM_SLOT_AUGMENTS = /* @__PURE__ */ new Set([ADAPT, NO_MANA_NO_PROBLEM]);
   var RULES = {
     // Backed by data or the game's own rules: on.
     itemLimits: { source: "game data", on: true, why: "The game's own-only-one groups; never broken in 1,730 public full builds or 1,245 archived games. Immolate and Hydras only with the augment that lifts them (Icathia's Fall, Ultra Hydra: their own text; archive 84/88 and 77/86 holders own them all, 3 + 3 of 12,440 other players ever held two)." },
@@ -26870,7 +35047,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     sellMismatch: { source: "data", on: true, why: "One finished item of the other damage type (pure AD on an AP build or the reverse, no ADAPt/EscAPADe): sell it when its 70% sell value plus your gold buys the next path item now. Archive, within champion: one such item in the first three legendaries goes with -2.0 +- 0.3 pts of team damage share (two: -4.3, three: -5.4), win rate flat (+0.1 +- 3.1). Nico 2026-11-24 asked for sell pushback when it's worth it; the 'buys it now' line is estimated." },
     questItems: { source: "game data", on: true, why: "A quest augment whose requirement is a set of items (its own text: Ultra Hydra = Ravenous, Profane and Titanic Hydra; Icathia's Fall = Sunfire Aegis and Hollow Radiance; Wooglet's Witchcap = Rabadon's Deathcap and Zhonya's Hourglass) gets every one of them in the path once the path or your items hold one, or the augment's build pull adds one that fits the kit (kitFit), so it never lands on a kit that builds none. Archive, all players: 77 of 86 Ultra Hydra, 84 of 88 Icathia's Fall and 268 of 290 Wooglet's holders own them all. Where the missing ones go in the order is estimated." },
     augmentItemsEarly: { source: "data", on: true, why: "An item a converter or lean-in augment adds takes a core place only when the augment's holders build it earlier than other players (augment-item-shift early z >= 2, the same bar augmentRush uses), so no augment pushes a hand-listed item into the core without data. Nico 2026-11-28: don't force Manamune with ADAPt unless it improves the build at that point, like all other items, no item-specific bias (ADAPt holders finish Manamune more but never earlier: early z -1.4)." },
-    simConverterSlot: { source: "assumption", on: true, why: "Nico approved 2026-12-06 (card 'With ADAPt, should Manamune move up to slot 3 as the simulator says?'): 'Follow the simulator (slot 3)'. For ADAPt, a converter item the simulator says the augment re-prices on this champion past the noise bar (converterTiming row with a slot) counts as early even though holders don't finish it earlier (augmentItemsEarly), so it is bought from the simulator's slot (Manamune about slot 3). Real data leaned the other way (holders finish Manamune more but never earlier: early z -1.4); this is his call. Estimated." },
+    simConverterSlot: { source: "assumption", on: true, why: "Nico approved 2026-12-06 (card 'With ADAPt, should Manamune move up to slot 3 as the simulator says?'): 'Follow the simulator (slot 3)'. For ADAPt, a converter item the simulator says the augment re-prices on this champion past the noise bar (converterTiming row with a slot) counts as early even though holders don't finish it earlier (augmentItemsEarly), so it is bought from the simulator's slot (Manamune about slot 3). Real data leaned the other way (holders finish Manamune more but never earlier: early z -1.4); this is his call. No Mana, No Problem too (Nico 2026-12-06, card 'Time No Mana No Problem's Archangel's by the simulator, like ADAPt?': 'Follow the simulator'): Archangel's Staff moves up on 14 champions (Morgana, Nami, Seraphine, Soraka, Bard, Rakan: 1st; Neeko, Gragas: 2nd; Ahri, Syndra, Fizz, Kayle, LeBlanc: 3rd) and Rod of Ages goes first on 13 where the simulator times it 1st (Lux, Orianna, Brand); a Rod of Ages it times later keeps that slot over firstBuys. Estimated." },
     tankConverter: { source: "assumption", on: true, why: "A converter augment's damage item (converterItems: Ethereal Weapon's Lich Bane, Nashor's Tooth, Blade of the Ruined King) doesn't join a tank build (the champion's most-played style is tank, or its core has no AP or AD item) unless the champion's own builds list it. Nico 2026-11-29: 'Heartsteel would make most sense for tank builds. For AP, lich bane'. Replay of the archive on 1.4.51: Ethereal Weapon put Lich Bane in Nautilus's (5 moments) and Braum's (3) paths; their players never list it. Estimated; Nico approved 2026-11-29." },
     converterLater: { source: "data", on: true, why: "A converter's item that its holders build far more (build pull past the pairFdr build bar) but not earlier (early pull under the early bar) joins the path right after the core instead of in it: only on AP champions (Nico's question was for them; Blade of the Ruined King on AD champions keeps the early test and converterTiming) and only for on-hit converters (Ethereal Weapon, Double Tap; Juiced's Manamune, No Mana, No Problem's Archangel's and Big Shot's Infinity Edge keep the early test, since Nico's call was about Lich Bane), only an item of the champion's own damage type (not one a conversion makes fit, so ADAPt's Manamune stays off mages), with kitFit and tankConverter, and only where the simulator has no converterTiming row (its slot decides there). Lean-in augments (Lich Brain -> Riftmaker) keep the early test (Nico 2026-11-28: no item enters the path unless it improves the build at that point). Ethereal Weapon -> Lich Bane: build z 15.9, early z 2.6 (bar 2.9), so AP champions such as Lux, Hwei and Zilean take it after the core. Nico 2026-11-29: 'For AP, lich bane', then chose 'After the core'." },
     kitFit: { source: "data", on: true, why: "An item an augment adds (augmentRush, converterItems, leanIn, augment swaps) must fit the champion: one its own builds list (any style, later slots), or of a damage type its players build (typeShare at least TYPE_MIN; with ADAPt or EscAPADe, which convert one type into the other, either type). An item with no damage type (tank, support) only from its own builds or a confirmed pair most holders follow and the augment moves by 20+ pts (augment-items, rate 50%+: Steel Your Heart -> Heartsteel); a typed item from such a pair still needs its type (Dual Wield -> Blade of the Ruined King stays off Orianna, 0.6% AD), and never a Tear item (built from Tear of the Goddess, stacks with mana spent) on a champion without mana (even one its builds list), a crit item only for a champion whose players build crit (critShare at least TYPE_MIN) or with a crit augment (or, for a crit item that applies on-hit, Runaan's bolts, one whose players build on-hit: Nico 2026-11-29), and another mana item only when its own builds list it (Malignance: 40% of Kennen's and 34% of Rumble's builds). Nico 2026-11-28: items must fit the kit. Replay of every archived moment (2026-11-28): Rejuvenation put Unending Despair on Jinx (AD holders build it no more than other AD players: 1 of 35 vs 93 of 5,233), Ravenous Bind put Spirit Visage on Zilean and Brand (206), No Mana, No Problem and ADAPt put Tear items on Katarina, Zac and Rumble. Never a ranged-only item (shop text 'Ranged attacks...': Runaan's Hurricane) on a melee champion (Data Dragon base attack range 325 or less) unless its own builds list it (replay 2026-11-28: Double Tap -> Runaan's on Gangplank, Briar, Master Yi)." },
@@ -29066,7 +37243,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       }
     }
     if (RULES.firstBuys.on && !finished && !timing.length && next[0] && !FIRST_BUYS.has(ownedId(itemId(next[0].icon)))) {
-      const fb = path.find((it) => !isOwned(it) && FIRST_BUYS.has(ownedId(itemId(it.icon))));
+      const fb = path.find((it) => !isOwned(it) && FIRST_BUYS.has(ownedId(itemId(it.icon))) && !convSlot.has(it));
       if (fb) {
         next = [fb, ...next.filter((it) => it !== fb)].slice(0, 2);
         const core0 = new Set(coreItems);

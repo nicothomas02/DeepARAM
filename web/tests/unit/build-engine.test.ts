@@ -564,6 +564,13 @@ describe("build engine", () => {
       expect(core([1205]).some((i) => CONVERTERS["1205"].items.includes(i))).toBe(false);
       expect(run([1205]).rules).toContain("augmentItemsEarly");
     } finally { RULES.simConverterSlot.on = true; }
+    // No Mana, No Problem follows the simulator too (Nico 2026-12-06): Orianna's Rod of Ages pays from the 1st item, so
+    // it goes first; without the rule her holders' early check keeps it out
+    const legs = (taken: number[]) => run(taken).path.map((x) => itemId(x.icon)!).filter((i) => !(k.boots ?? []).includes(i));
+    expect(run([3059]).rules).toContain("simConverterSlot");
+    expect(legs([3059]).indexOf(6657) + 1).toBe(CONVERTER_TIMING["3059"].orianna["6657"].slot);
+    RULES.simConverterSlot.on = false;
+    try { expect(legs([3059])).not.toContain(6657); } finally { RULES.simConverterSlot.on = true; }
     // Jeweled Gauntlet: Infinity Edge isn't built earlier by its holders either, with or without ADAPt
     expect(core([1048])).not.toContain(3031);
     // with ADAPt it's an augment swap (Jeweled Gauntlet + ADAPt, Nico 2026-11-24), placed after the core
