@@ -1702,10 +1702,16 @@ void PlanRun::converters() {
       for (const Val& iv : cands) if (shortItem(iv.num())) { any = true; break; }
       if (any) applied("simKitShort");
     }
+    // tankConverter: a tank build stays tank here too, unless its own builds list the item
+    {
+      bool any = false;
+      for (const Val& iv : cands) if (recipe(iv.num()).truthy() && tankSkip(iv.num())) { any = true; break; }
+      if (any) applied("tankConverter");
+    }
     std::optional<double> id;
     for (const Val& iv : cands) {
       const double i = iv.num();
-      if (recipe(i).truthy() && !shortItem(i) && !(sealed && dead_kind(tags(i))) && !clash_any(with, i)) { id = i; break; }
+      if (recipe(i).truthy() && !shortItem(i) && !tankSkip(i) && !(sealed && dead_kind(tags(i))) && !clash_any(with, i)) { id = i; break; }
     }
     if (!id) continue;
     const Val it = named(recipe(*id).get(0), prefix + js::num_str(220000 + *id) + ".png");
