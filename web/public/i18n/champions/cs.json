@@ -453,5 +453,13 @@
  "Not compared": "Nesrovnáno",
  "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "Simulátor nedokáže obvyklý build vyladit stejným způsobem, takže není s čím srovnatelným porovnat",
  "Best matchups: the 5% of enemy teams that suit the build most.": "Nejlepší souboje: 5 % nepřátelských týmů, které buildu sedí nejvíc.",
- "{n} styles": "{n} stylů"
+ "{n} styles": "{n} stylů",
+ "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "Další zásahy {1} aplikují efekty při zásahu, takže se {2} spouští častěji.",
+ "{1}'s Move Speed feeds {2}'s bonus.": "Rychlost pohybu z {1} posiluje bonus {2}.",
+ "Combo": "Kombinace",
+ "Both offered": "Nabídnuty obě",
+ "Only": "Jen",
+ "Built around": "Postaveno na",
+ "Average with only this augment of the pair": "Průměr jen s tímto augmentem z dvojice",
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Co dva augmenty přidají spolu nad rámec každého zvlášť: simulováno, zmenšeno podle skutečných her."
 }

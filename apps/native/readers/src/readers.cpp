@@ -446,14 +446,15 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
     }
     double t0 = p->now();
     bool ok = false;
+    pic->waited = 0;
     try {
       ok = p->capture(r.x, r.y, r.w, r.h, out_w, out_h, pic);
     } catch (...) {
       ok = false;
     }
     double took = p->now() - t0;
-    // the work of a read, without the idle wait for a new capture session's first frame (logged on its own)
-    double work = took - (ok ? pic->waited : 0.0);
+    // the work of a read, without one-off setup and idle waits (logged on their own), also when the read failed
+    double work = took - pic->waited;
     if (work > 0.050) {
       std::lock_guard<std::mutex> g(m);
       go_quiet(clock(), "a frame read took " + num(work * 1000) + " ms (limit 50)");
@@ -469,11 +470,11 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
       }
       return false;
     }
-    if (pic->waited > 0) {
+    if (pic->waited > 0.005) {
       std::lock_guard<std::mutex> g(m);
       double t = clock();
       emit(ReaderEvent::Kind::Capture, t,
-           "{\"t\":" + num(t) + ",\"first_frame_ms\":" + num(pic->waited * 1000) + ",\"read_ms\":" + num(work * 1000) + "}");
+           "{\"t\":" + num(t) + ",\"setup_ms\":" + num(pic->waited * 1000) + ",\"read_ms\":" + num(work * 1000) + "}");
     }
     {
       std::lock_guard<std::mutex> g(m);

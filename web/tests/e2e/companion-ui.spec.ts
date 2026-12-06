@@ -190,6 +190,54 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(problems, "screens a player can't follow").toEqual([]);
   });
 
+  test("loading screen: the build is planned against the enemy team before the game's data answers", async ({ page, baseURL }) => {
+    // Nico 2026-12-06: "See if build can already adjust based on enemy loading screen" (companion.rs loading_game)
+    const errors = await openCompanion(page, baseURL!, true);
+    const fit = await (await page.request.get(`${baseURL}/data/team-fit.json`)).json();
+    const id = (c: string) => fit.ids[c] as number;
+    type W = { showLoading: (a: unknown) => Promise<void>; showGame: (g: unknown) => void };
+    await page.evaluate((a) => (window as unknown as W).showLoading(a), { mine: id("Jinx"), allies: [id("Lux")], enemies: ["Soraka", "Aatrox", "Vladimir", "Malphite", "Brand"].map(id) });
+    await settle(page);
+    // your champion, the enemy team and a build already showing
+    await expect(page.locator("#foes .mates img")).toHaveCount(5);
+    const loading = await read(page);
+    expect(loading.next, "a next item during the loading screen").toBeTruthy();
+    expect((await check(page)).filter((f) => f.level === "error"), "loading-screen view").toEqual([]);
+    // the first in-game read takes over without counting the loading view as a game read
+    await page.evaluate((g) => (window as unknown as W).showGame(g), { t: 2, champ: "Jinx", level: 1, items: [1055], dead: false, gold: 0, enemies: [], allies: [] });
+    await settle(page);
+    expect((await check(page)).filter((f) => f.level === "error"), "first in-game view").toEqual([]);
+    expect(errors, "script errors").toEqual([]);
+  });
+
+  test("start items in a big labelled box, and what to buy when dead in a labelled green box", async ({ page, baseURL }) => {
+    // Nico 2026-12-06: "Not sure if app was showing item components to go. Also starting items were still too small and
+    // could be confused for components showing before purchased"
+    const errors = await openCompanion(page, baseURL!, true);
+    type W = { showGame: (g: unknown) => void };
+    const g = { champ: "Jinx", level: 1, skills: [1, 0, 0], kda: [0, 0, 0], headliner: null, enemies: [], allies: [] };
+    await page.evaluate((x) => (window as unknown as W).showGame(x), { ...g, t: 2, items: [], dead: false, gold: 1400 });
+    await settle(page);
+    const start = page.locator("#items .startbox");
+    await expect(start).toBeVisible();
+    await expect(start.locator(".lbl")).toHaveText("Start");
+    expect(await start.locator("img").count(), "start items").toBeGreaterThan(0);
+    expect((await start.locator("img").first().boundingBox())!.width, "start icons as big as the path's").toBeGreaterThanOrEqual(40);
+    await expect(page.locator("#quick")).not.toContainText("Start");
+    // after the first buy the start is gone; dead with gold for a part, the green box says Buy now with the part
+    await page.evaluate((x) => (window as unknown as W).showGame(x), { ...g, t: 300, level: 6, items: [1055, 1036], dead: true, gold: 900 });
+    await settle(page);
+    await expect(page.locator("#items .startbox")).toHaveCount(0);
+    const shop = page.locator("#items .deadshop");
+    await expect(shop).toBeVisible();
+    await expect(shop.locator(".lbl")).toContainText("Buy now");
+    expect(await shop.locator("img").count()).toBeGreaterThan(0);
+    // the small buy cue doesn't repeat it
+    expect(await page.locator("#items .cue.gold", { hasText: /^Buy/ }).count(), "repeated buy cue").toBe(0);
+    expect((await check(page)).filter((f) => f.level === "error"), "screen checks").toEqual([]);
+    expect(errors, "script errors").toEqual([]);
+  });
+
   test("public app: the same, with no numbers on augment cards (Riot's rules)", async ({ page, baseURL }) => {
     const errors = await openCompanion(page, baseURL!, false);
     const problems: string[] = [];

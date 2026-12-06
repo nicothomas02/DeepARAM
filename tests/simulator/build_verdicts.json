@@ -13308,9 +13308,9 @@
   },
   "role": "marksman",
   "augment": "tickle_monster",
-  "winner": "alt",
-  "margin": 2.2,
-  "se": 0.31,
+  "winner": "main",
+  "margin": -2.2,
+  "se": 0.47,
   "seeds": [
    7,
    8,

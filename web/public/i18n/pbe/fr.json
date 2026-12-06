@@ -67,5 +67,17 @@
  "Patch {patch}": "Patch {patch}",
  "{n} champions, miss {mae} pts against {base}, {in95}% in range": "{n} champions, erreur {mae} pts contre {base}, {in95} % dans la fourchette",
  "All patches": "Tous les patchs",
- "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "Patch {patch} : la prévision pour 1 champion est enregistrée. Le bilan arrive après une semaine de parties (jour {day} sur {of})."
+ "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "Patch {patch} : la prévision pour 1 champion est enregistrée. Le bilan arrive après une semaine de parties (jour {day} sur {of}).",
+ "Niche:": "Niche :",
+ "Main": "Principal",
+ "Default build": "Build par défaut",
+ "projected to beat the default": "devrait dépasser celui par défaut",
+ "gains on the default": "gagne du terrain sur celui par défaut",
+ "loses ground to the default": "perd du terrain face à celui par défaut",
+ "Next patch's builds": "Builds du prochain patch",
+ "projected": "prévision",
+ "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.": "Les builds de chaque champion, tels que sa page les montre, relancés dans le simulateur avec les chiffres du serveur de test. Le chiffre est l'évolution du build par défaut en combat d'équipe ; les lignes disent quels builds bougent les uns par rapport aux autres.",
+ "No champion's builds move by more than 1% on the test server's numbers.": "Aucun build de champion ne bouge de plus de 1 % avec les chiffres du serveur de test.",
+ "1 more champion is reached by a change, but its builds move by less than 1%.": "1 autre champion est touché par un changement, mais ses builds bougent de moins de 1 %.",
+ "{n} more champions are reached by a change, but their builds move by less than 1%.": "{n} autres champions sont touchés par un changement, mais leurs builds bougent de moins de 1 %."
 }

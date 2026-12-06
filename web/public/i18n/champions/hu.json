@@ -453,5 +453,13 @@
  "Not compared": "Nincs összevetve",
  "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "A szimulátor nem tudja ugyanígy finomhangolni a megszokott buildet, így nincs mivel egyenértékűen összevetni",
  "Best matchups: the 5% of enemy teams that suit the build most.": "Legjobb párharcok: az ellenfél csapatainak az az 5%-a, amely a legjobban fekszik a buildnek.",
- "{n} styles": "{n} stílus"
+ "{n} styles": "{n} stílus",
+ "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "A(z) {1} plusz találatai alkalmazzák a találatkori hatásokat, így a(z) {2} gyakrabban aktiválódik.",
+ "{1}'s Move Speed feeds {2}'s bonus.": "A(z) {1} mozgási sebessége táplálja a(z) {2} bónuszát.",
+ "Combo": "Kombó",
+ "Both offered": "Mindkettő felajánlva",
+ "Only": "Csak",
+ "Built around": "Erre épül",
+ "Average with only this augment of the pair": "Átlag csak ezzel a kiegészítővel a párból",
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Amit a két kiegészítő együtt hozzáad azon túl, amit külön adnak: szimulált, a valódi meccsek szerint csökkentve."
 }

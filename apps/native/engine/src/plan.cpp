@@ -47,8 +47,6 @@ double or_num(double a, double b) { return (a != 0 && a == a) ? a : b; }
 /** Grievous Wounds items (TS ANTI_HEAL): Bramble Vest, Thornmail, Mortal Reminder, Executioner's Calling, Morellonomicon,
  * Oblivion Orb, Chempunk Chainsword. */
 const NumSet ANTI_HEAL{3076, 3075, 3033, 3123, 3165, 3916, 6609};
-/** TS REACTIVE_ANTI_HEAL: Bramble Vest and Thornmail wound only enemies who basic attack the holder. */
-const NumSet REACTIVE_ANTI_HEAL{3076, 3075};
 /** arr.includes(s) for a string */
 bool has_str(const Val& arr, std::string_view s) {
   for (const Val& x : each(arr)) if (x.is_str() && x.str() == s) return true;
@@ -1537,7 +1535,10 @@ void PlanRun::converters() {
       if (!rule("augmentItemsEarly")) return true;
       const Val tbl = js::coalesce(js::coalesce(AUGMENT_SHIFT().get(a), AUGMENT_SHIFT().get(a + 1000)), Val::obj());
       const Val v = tbl.get(i);
-      return v.truthy() && rush_pass(a, i, v);
+      if (v.truthy() && rush_pass(a, i, v)) return true;
+      // simConverterSlot: for the augments Nico chose to time by the simulator, its slot (past the noise bar) counts as early
+      if (rule("simConverterSlot") && a == ADAPT && conv_pays(a, i).is_num()) { applied("simConverterSlot"); return true; }
+      return false;
     };
     // converterTiming: only an item the simulator says the augment re-prices on this champion (no row: as before)
     auto pays = [&](double i) {
@@ -2313,7 +2314,7 @@ void PlanRun::situ() {
       for (const Val& x : each(js::coalesce(picks.get("builds").get(key_in_or(picks.get("builds"), gchamp)), Val::arr())))
         for (int j : {2, 3, 4})
           for (const Val& i : each(x.get(j))) styleItems.add(owned_id(i.num()));
-    const Val s = k.truthy() ? situational(champ, k, fit, js::coalesce(game.get("enemies"), Val::arr()), taken, owned, an, &styleItems) : Val::arr();
+    const Val s = k.truthy() ? situational(champ, k, fit, js::coalesce(game.get("enemies"), Val::arr()), taken, owned, an, &styleItems, game.get("allies")) : Val::arr();
     all.clear();
     for (const Val& x : each(s)) if (!ult_gated(x)) all.push_back(x);
   }
@@ -2527,7 +2528,7 @@ void PlanRun::swap_list() {
                                 {"label", Val(situation_label(it.get("when")))}}));
       if (proven) applied("provenCounters");
       if (kit && !proven)
-        applied(id == KNIGHTS_VOW ? "vowPartner" : (it.get("when").is_str() && it.get("when").str() == "Vs shields") ? "shieldReaver" : "ccCounters");
+        applied(id == KNIGHTS_VOW ? "vowPartner" : (it.get("when").is_str() && it.get("when").str() == "Vs shields") ? "shieldReaver" : (it.get("when").is_str() && it.get("when").str() == "Vs healing" && !is_cc_item(id)) ? "kitHealers" : "ccCounters");
     } else if (pointers.size() < 1) {
       const std::string label = situation_label(it.get("when"));
       bool dup = false;
@@ -2565,17 +2566,8 @@ void PlanRun::swaps_in_path() {
     double marksmen = 0;
     for (const Val& e : foes) if (has_str(arch(e), "Marksman")) marksmen += 1;
     if (tag(id, "armor") && marksmen >= 2) return js::num_str(marksmen) + " enemies are marksmen, so its armor counts now.";
-    double healers = 0;
-    for (const Val& e : foes) {
-      for (const Val& i : each(e.get("items")))
-        if (is_sustain_item(base(i.num()))) { healers += 1; break; }
-    }
-    bool allyCut = false;
-    for (const Val& a : each(game.get("allies"))) {
-      for (const Val& i : each(a.get("items")))
-        if (ANTI_HEAL.has(base(i.num())) && !REACTIVE_ANTI_HEAL.has(base(i.num()))) { allyCut = true; break; }
-      if (allyCut) break;
-    }
+    const double healers = healer_count(Val(js::Arr(foes.begin(), foes.end())));
+    const bool allyCut = ally_anti_heal(game.get("allies"));
     if (ANTI_HEAL.has(id) && healers >= 2 && !allyCut) return js::num_str(healers) + " enemies heal a lot and no ally applies anti-heal often yet.";
     return "";
   };
@@ -2765,19 +2757,7 @@ void PlanRun::tips_part() {
   if (!shop.empty()) tips.push_back(Val::obj({{"rank", Val(0)}, {"kind", Val("shop")}, {"text", Val(shop)}}));
   if (rule("shopTips") && !shop.empty() && k.truthy() && !next.empty()) {
     // partPick: anti-heal parts first on the counterInCore test (2+ enemies heal a lot, no ally applies it steadily)
-    double healers = 0;
-    for (const Val& e : each(game.get("enemies"))) {
-      if (!e.get("champ").truthy()) continue;
-      for (const Val& i : each(e.get("items")))
-        if (is_sustain_item(base(i.num()))) { healers += 1; break; }
-    }
-    bool allyCut = false;
-    for (const Val& a : each(game.get("allies"))) {
-      for (const Val& i : each(a.get("items")))
-        if (ANTI_HEAL.has(base(i.num())) && !REACTIVE_ANTI_HEAL.has(base(i.num()))) { allyCut = true; break; }
-      if (allyCut) break;
-    }
-    buy_anti = healers >= 2 && !allyCut;
+    buy_anti = healer_count(js::coalesce(game.get("enemies"), Val::arr())) >= 2 && !ally_anti_heal(game.get("allies"));
     const Val buy = buy_now(k, iid(next[0]), owned, game.get("gold").num_or(0), gchamp, buy_anti);
     if (buy.truthy()) {
       if (!buy.get("whole").truthy() && rule("partPick")) applied("partPick");

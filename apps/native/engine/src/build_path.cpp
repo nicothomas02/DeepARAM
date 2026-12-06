@@ -107,6 +107,35 @@ const char* measured_switch(double id) { return id == 1029 ? "onhit" : nullptr; 
 
 /** SUSTAIN_ITEMS.has(id) (counterInCore's healer count, plan.cpp). */
 bool is_sustain_item(double id) { return SUSTAIN_ITEMS.has(id); }
+/** CC_ITEMS.has(id) (which rule a kit swap credits, plan.cpp). */
+bool is_cc_item(double id) { return CC_ITEMS.has(id); }
+
+/** TS healerCount: enemies with a sustain item, or (kitHealers) a champion at or above heal-profile.json's cut. */
+double healer_count(const Val& enemies) {
+  const Val& hp = data("heal-profile");
+  const Val champs = hp.get("champions");
+  const double cut = hp.get("cut").num();
+  const bool on = rule("kitHealers");
+  double n = 0;
+  for (const auto& e : enemies.items()) {
+    if (!e.get("champ").truthy()) continue;
+    bool heals = false;
+    for (const auto& i : arr_or_empty(e.get("items")).items()) if (SUSTAIN_ITEMS.has(base(i.num()))) { heals = true; break; }
+    if (!heals && on) heals = champs.get(key_in_or(champs, js::to_string(e.get("champ")))).num_or(0) >= cut;
+    if (heals) n += 1;
+  }
+  return n;
+}
+
+/** TS allyAntiHeal: an ally holds anti-heal that isn't reactive (Thornmail and Bramble Vest wound only attackers). */
+bool ally_anti_heal(const Val& allies) {
+  static const NumSet reactive{3076, 3075};
+  static const NumSet anti{3076, 3075, 3033, 3123, 3165, 3916, 6609};
+  for (const auto& a : arr_or_empty(allies).items())
+    for (const auto& i : arr_or_empty(a.get("items")).items())
+      if (anti.has(base(i.num())) && !reactive.has(base(i.num()))) return true;
+  return false;
+}
 
 // ---------------------------------------------------------------------------------------------------------------
 // Enemy team
@@ -135,7 +164,7 @@ Val enemy_magic(const Val& k, const Val& enemies) {
   return Val(sum / static_cast<double>(mixes.size()));
 }
 
-Val triggers(const Val& k, const Val& fit, const Val& enemies) {
+Val triggers(const Val& k, const Val& fit, const Val& enemies, const Val& allies) {
   js::Arr list;
   for (const auto& e : enemies.items()) if (e.get("champ").truthy()) list.push_back(e);
   const Val fit_champs = fit.get("champions");
@@ -176,7 +205,8 @@ Val triggers(const Val& k, const Val& fit, const Val& enemies) {
     for (const auto& x : tags(e)) if (x.is_str() && x.str() == "crit") n += 1;
     if (n >= 2) crit += 1;
   }
-  // "Vs healing" (dormant) counts sustain items only (the hand list of healing champions is gone, Nico 2026-11-30)
+  // countTriggers' "Vs healing" counts sustain items only (the hand list went with the champion-specific lists, Nico
+  // 2026-11-30); kitHealers adds champions that heal a lot, measured from the archive (heal-profile.json)
   for (const auto& e : list) if (owns(e, SUSTAIN_ITEMS)) healers += 1;
   for (const auto& e : list) if (arch_has(e, "Enchanter") || owns(e, SHIELD_ITEMS)) shielders += 1;
   for (const auto& e : list) if (arch_has(e, "Marksman")) marksmen += 1;
@@ -214,11 +244,16 @@ Val triggers(const Val& k, const Val& fit, const Val& enemies) {
     }
     proven.set("Vs high health", hp_why);
   }
+  // kitHealers: 2+ enemies who heal a lot (kit or sustain item) and no ally applying anti-heal often
+  if (rule("kitHealers")) {
+    const double h = healer_count(Val(list));
+    if (h >= 2 && !ally_anti_heal(allies)) proven.set("Vs healing", n(h, "heal a lot"));
+  }
   if (!rule("countTriggers")) return proven;
   Val out = js::spread(proven);
   out.set("Vs tanks", tanky >= 2 ? n(tanky, tanky == 1 ? "is tanky" : "are tanky") : "");
   out.set("Vs burst", count(BURSTY) >= 2 ? n(count(BURSTY), "deal burst damage") : "");
-  out.set("Vs healing", healers >= 2 ? n(healers, "heal a lot") : "");
+  out.set("Vs healing", js::or_(proven.get("Vs healing"), Val(healers >= 2 ? n(healers, "heal a lot") : "")));
   out.set("Vs physical damage", has_magic && magic <= 0.35 ? "Enemy damage is about " + pct(1 - magic) + " physical." : "");
   out.set("Vs mixed damage", has_magic && magic > 0.4 && magic < 0.6 ? "Enemy damage is mixed." : "");
   out.set("Vs crit carries", crit >= 1 ? n(crit, "build crit") : "");
@@ -228,7 +263,7 @@ Val triggers(const Val& k, const Val& fit, const Val& enemies) {
 }
 
 Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemies, const Ids& taken, const ItemSet& skip,
-                const AugName& aug_name0, const NumSet* style_items) {
+                const AugName& aug_name0, const NumSet* style_items, const Val& allies) {
   const AugName aug_name = or_default_name(aug_name0);
   const Val own = arr_or_empty(champ.get("situational"));
   const Val c_items = arr_or_empty(champ.get("items")), c_rest = arr_or_empty(champ.get("rest")), c_full = arr_or_empty(champ.get("full"));
@@ -330,7 +365,7 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
                                 {"why", "With " + aug_name(c.by) + ", " + js::num_str(js::math_round(c.pull * 100)) + "% more players build it (estimated)"},
                                 {"augments", Val::arr({c.by})}}));
   }
-  const Val t = triggers(k, fit, enemies);
+  const Val t = triggers(k, fit, enemies, allies);
   auto own_extra = [&]() { js::Arr a = own.items(); a.insert(a.end(), extra.begin(), extra.end()); return a; };
   // Mercury's Treads vs magic-heavy teams: a champion whose build has boots gets it as that situation's option.
   bool builds = false;
@@ -411,7 +446,9 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
     if (cc) why = t.get("Vs heavy crowd control");
     // shieldReaver: the champion's own anti-shield item against shields is a real swap
     const bool reaver = !cc && rule("shieldReaver") && js::strict_eq(it.get("when"), Val("Vs shields")) && t.get("Vs shields").truthy();
-    const bool kit = cc || reaver;
+    // kitHealers: the champion's own anti-heal item against 2+ healers is a real swap
+    const bool wounds = !cc && !reaver && rule("kitHealers") && js::strict_eq(it.get("when"), Val("Vs healing")) && t.get("Vs healing").truthy();
+    const bool kit = cc || reaver || wounds;
     if (rule("provenCounters")) {
       for (const auto& p : PROVEN()) {
         const bool fits_item = p.armor ? armor(id) : includes(p.items, id);

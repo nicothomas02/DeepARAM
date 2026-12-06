@@ -40,12 +40,13 @@ import penBreakpointData from "../../data/pen-breakpoints.json";
 import bootsTradeoffData from "../../data/boots-tradeoff.json";
 import partRanksData from "../../data/part-ranks.json";
 import elixirValuesData from "../../data/elixir-values.json";
+import healProfileData from "../../data/heal-profile.json";
 import BUY_SLOT_DATA from "../../data/item-buy-slot.json";
 const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.82";
+export const ENGINE_VERSION = "1.4.86";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -60,6 +61,8 @@ export const TEAR_ITEMS = new Set([3003, 3004, 3119, 2526]);
 const CONSUMABLES = new Set([2003, 2031, 2033, 2055, 2138, 2139, 2140, 2150, 2151, 2152, 3340, 3363, 3364, 2010, 2001]);
 /** ADAPt: converts bonus AD into AP, so AD items can fit an AP build. */
 const ADAPT = 1205;
+// simConverterSlot: converter augments whose item is timed by the simulator's slot over the holders-build-it-earlier check
+const SIM_SLOT_AUGMENTS = new Set([ADAPT]);
 
 // ---------------------------------------------------------------------------------------------------------------
 // Rules and where they come from
@@ -144,6 +147,7 @@ export const RULES: Record<string, Rule> = {
   sellMismatch: { source: "data", on: true, why: "One finished item of the other damage type (pure AD on an AP build or the reverse, no ADAPt/EscAPADe): sell it when its 70% sell value plus your gold buys the next path item now. Archive, within champion: one such item in the first three legendaries goes with -2.0 +- 0.3 pts of team damage share (two: -4.3, three: -5.4), win rate flat (+0.1 +- 3.1). Nico 2026-11-24 asked for sell pushback when it's worth it; the 'buys it now' line is estimated." },
   questItems: { source: "game data", on: true, why: "A quest augment whose requirement is a set of items (its own text: Ultra Hydra = Ravenous, Profane and Titanic Hydra; Icathia's Fall = Sunfire Aegis and Hollow Radiance; Wooglet's Witchcap = Rabadon's Deathcap and Zhonya's Hourglass) gets every one of them in the path once the path or your items hold one, or the augment's build pull adds one that fits the kit (kitFit), so it never lands on a kit that builds none. Archive, all players: 77 of 86 Ultra Hydra, 84 of 88 Icathia's Fall and 268 of 290 Wooglet's holders own them all. Where the missing ones go in the order is estimated." },
   augmentItemsEarly: { source: "data", on: true, why: "An item a converter or lean-in augment adds takes a core place only when the augment's holders build it earlier than other players (augment-item-shift early z >= 2, the same bar augmentRush uses), so no augment pushes a hand-listed item into the core without data. Nico 2026-11-28: don't force Manamune with ADAPt unless it improves the build at that point, like all other items, no item-specific bias (ADAPt holders finish Manamune more but never earlier: early z -1.4)." },
+  simConverterSlot: { source: "assumption", on: true, why: "Nico approved 2026-12-06 (card 'With ADAPt, should Manamune move up to slot 3 as the simulator says?'): 'Follow the simulator (slot 3)'. For ADAPt, a converter item the simulator says the augment re-prices on this champion past the noise bar (converterTiming row with a slot) counts as early even though holders don't finish it earlier (augmentItemsEarly), so it is bought from the simulator's slot (Manamune about slot 3). Real data leaned the other way (holders finish Manamune more but never earlier: early z -1.4); this is his call. Estimated." },
   tankConverter: { source: "assumption", on: true, why: "A converter augment's damage item (converterItems: Ethereal Weapon's Lich Bane, Nashor's Tooth, Blade of the Ruined King) doesn't join a tank build (the champion's most-played style is tank, or its core has no AP or AD item) unless the champion's own builds list it. Nico 2026-11-29: 'Heartsteel would make most sense for tank builds. For AP, lich bane'. Replay of the archive on 1.4.51: Ethereal Weapon put Lich Bane in Nautilus's (5 moments) and Braum's (3) paths; their players never list it. Estimated; Nico approved 2026-11-29." },
   converterLater: { source: "data", on: true, why: "A converter's item that its holders build far more (build pull past the pairFdr build bar) but not earlier (early pull under the early bar) joins the path right after the core instead of in it: only on AP champions (Nico's question was for them; Blade of the Ruined King on AD champions keeps the early test and converterTiming) and only for on-hit converters (Ethereal Weapon, Double Tap; Juiced's Manamune, No Mana, No Problem's Archangel's and Big Shot's Infinity Edge keep the early test, since Nico's call was about Lich Bane), only an item of the champion's own damage type (not one a conversion makes fit, so ADAPt's Manamune stays off mages), with kitFit and tankConverter, and only where the simulator has no converterTiming row (its slot decides there). Lean-in augments (Lich Brain -> Riftmaker) keep the early test (Nico 2026-11-28: no item enters the path unless it improves the build at that point). Ethereal Weapon -> Lich Bane: build z 15.9, early z 2.6 (bar 2.9), so AP champions such as Lux, Hwei and Zilean take it after the core. Nico 2026-11-29: 'For AP, lich bane', then chose 'After the core'." },
   kitFit: { source: "data", on: true, why: "An item an augment adds (augmentRush, converterItems, leanIn, augment swaps) must fit the champion: one its own builds list (any style, later slots), or of a damage type its players build (typeShare at least TYPE_MIN; with ADAPt or EscAPADe, which convert one type into the other, either type). An item with no damage type (tank, support) only from its own builds or a confirmed pair most holders follow and the augment moves by 20+ pts (augment-items, rate 50%+: Steel Your Heart -> Heartsteel); a typed item from such a pair still needs its type (Dual Wield -> Blade of the Ruined King stays off Orianna, 0.6% AD), and never a Tear item (built from Tear of the Goddess, stacks with mana spent) on a champion without mana (even one its builds list), a crit item only for a champion whose players build crit (critShare at least TYPE_MIN) or with a crit augment (or, for a crit item that applies on-hit, Runaan's bolts, one whose players build on-hit: Nico 2026-11-29), and another mana item only when its own builds list it (Malignance: 40% of Kennen's and 34% of Rumble's builds). Nico 2026-11-28: items must fit the kit. Replay of every archived moment (2026-11-28): Rejuvenation put Unending Despair on Jinx (AD holders build it no more than other AD players: 1 of 35 vs 93 of 5,233), Ravenous Bind put Spirit Visage on Zilean and Brand (206), No Mana, No Problem and ADAPt put Tear items on Katarina, Zac and Rumble. Never a ranged-only item (shop text 'Ranged attacks...': Runaan's Hurricane) on a melee champion (Data Dragon base attack range 325 or less) unless its own builds list it (replay 2026-11-28: Double Tap -> Runaan's on Gangplank, Briar, Master Yi)." },
@@ -154,14 +158,15 @@ export const RULES: Record<string, Rule> = {
   mustCore: { source: "data", on: true, why: "A core item most of the champion's players still hold at game end (50%+, AramHex 16.22-16.23, the same bar as 'built by most players') is a must-have: augment rushes, converters and lean-in items take a flexible core place instead, or go right after the core when every core item is a must-have (Aphelios: Collector, Infinity Edge, LDR; Irelia: Blade of the Ruined King and Death's Dance). Nico 2026-11-25: some champions need one item, others a demanding core. Hold rates are behavior, not proof of value." },
   breakpoints: { source: "kit rule", on: true, why: "Penetration and %-health items (Lord Dominik's, Mortal Reminder, Serylda's, Black Cleaver, Void Staff, Cryptbloom; Blade of the Ruined King, Liandry's) light up when this game's enemies are unusually tanky: their armor, magic resist or health (champion base stats at their level plus their items, Data Dragon) is above a typical team's with the same item counts by more than the archive's mean + 1 SD at game end (about the top 16% of games: armor x1.17, MR x1.20, health x1.10). Only items the champion's data lists and the damage type fits. Augments (Thread the Needle, Firebrand) are NOT lit: Nico 2026-11-25, only once data and simulations show a clear edge over the other augments on offer (Firebrand's archive lift vs high-health teams was +1.4 +/- 0.8 pts, not significant). Plain resist/health math (simulator rule: simple calculations only), never changes rankings. Nico 2026-11-25 asked for it; estimated (enemy stat augments aren't seen)." },
   allyAugments: { source: "kit rule", on: true, why: "Augments that act through teammates (wiki text: Empowered By The Faithful and Searing Dawn trigger on allies' hits; Sonic Boom, Windspeaker's Blessing, Empyrean Promise, Spirit Bomb and Wee Woo Wee Woo fire around allies in the fight) break a near-tie when 2+ allies fit (damage dealers, or melee fighters and tanks). Tiebreak only, never past a clearly better card. Archive, within champion: holders' win with vs without such a team -16 to +26 pts, all within noise (8 augments, 10-148 holders), so nothing contradicts it and nothing confirms it (estimated). Nico 2026-11-24 approved ally-aware augments." },
-  fullBuildShop: { source: "data", on: true, why: "On death from level 9, the Stat Bonus (750 gold, a permanent stat shard) and the elixirs (500 gold, 3 minutes; the types stack, one Iron at a time) are weighed per champion, not by class (Nico 2026-12-05: 'elixirs shouldn't be strictly limited by class and should consider if tradeoff of losing stat anvil is worth it'; 'anvils can still be taken with elixirs, just would be effectively down 1 permanent stat gain for temporary power. Ok with purchasing anvils and elixirs even if items aren't finished as long as it's right call'). Each one's value per fight comes from the simulator (web/src/data/elixir-values.json from research/anvils/elixir_table.py: the shared calibration's units, the champion's real build at levels 9/12/15/18; the anvil is its expected pick over shop tier odds 55/34/11%); an elixir counts for min(3, minutes left), the anvil for all of them, minutes left being the mean once a level is reached in the owner archive (1,292 games: 11.7 at 9, 5.7 at 15, 3.7 at 18). The best set the gold left after the item tips buys is named, at most two (the anvil and an elixir, or two elixirs), skipping an elixir already running. Power now against the long run (Nico 2026-12-06: 'also have to decide whether early elixir is worth getting even if not finished with full build'; 'evaluate immediate powerspike in buying elixir(s) vs long-term downside of less gold to finish build quicker and less stat anvils'): gold spent here pushes every later buy back by gold over gold per minute (775-1,050 by level), so each buy is charged, per gold, the value of all the gold you'd spend before the game likely ends: the rest of the build at the next item's value per gold (simulator, same units: research/anvils/next_item_values.py, the item after the 2/3/4 held at levels 9/12/15), then Stat Bonuses at the anvil's. Once this shop finishes the build, Stat Bonuses are the plan, so only elixirs are charged; before that the anvil is charged too, and the parts tip buys with what is left. Minutes left come from Nico's own games (all 1,292 archive games are his; his group plays games out: wins and losses both last a median 17.7/17.6 minutes, 19% end in a surrender); the public app has no other game-length data yet, so it uses the same table. With 2/3/4 items held at levels 9/12/15 an early elixir is right for 58/74/122 of 171 champions (Ashe, Jinx, Yunara yes; Ahri, Lux no; Jax and Garen from level 12-15). Archive check (1,292 games, 199 mid-build elixir buys, within champion and gold-per-minute third): buyers where the rule says buy won 8.1 points less than non-buyers (+-8.3), where it says save 2.0 less (+-13.0): no support yet, and a borderline hint that mid-build buyers lose more (likely buyers who are behind; correlation, not cause). Values: PR #1060's simulator (flee_hp 0.4) for both files. Champions the simulator has no values for keep the old full-build rule (Stat Bonus, else the elixir of their damage type). The simulator undervalues ally buffs, so enchanters read low (Soraka: every elixir negative, no buy). Estimated." },
+  fullBuildShop: { source: "data", on: true, why: "On death from level 9, the Stat Bonus (750 gold, a permanent stat shard) and the elixirs (500 gold, 3 minutes; the types stack, one Iron at a time) are weighed per champion, not by class (Nico 2026-12-05: 'elixirs shouldn't be strictly limited by class and should consider if tradeoff of losing stat anvil is worth it'; 'anvils can still be taken with elixirs, just would be effectively down 1 permanent stat gain for temporary power. Ok with purchasing anvils and elixirs even if items aren't finished as long as it's right call'). Each one's value per fight comes from the simulator (web/src/data/elixir-values.json from research/anvils/elixir_table.py: the shared calibration's units, the champion's real build at levels 9/12/15/18; the anvil is its expected pick over shop tier odds 55/34/11%); an elixir counts for min(3, minutes left), the anvil for all of them, minutes left being the mean once a level is reached in the owner archive (1,292 games: 11.7 at 9, 5.7 at 15, 3.7 at 18). The best set the gold left after the item tips buys is named, at most two (the anvil and an elixir, or two elixirs), skipping an elixir already running. Power now against the long run (Nico 2026-12-06: 'also have to decide whether early elixir is worth getting even if not finished with full build'; 'evaluate immediate powerspike in buying elixir(s) vs long-term downside of less gold to finish build quicker and less stat anvils'): gold spent here pushes every later buy back by gold over gold per minute (775-1,050 by level), so each buy is charged, per gold, the value of all the gold you'd spend before the game likely ends: the rest of the build at the next item's value per gold (simulator, same units: research/anvils/next_item_values.py, the item after the 2/3/4 held at levels 9/12/15), then Stat Bonuses at the anvil's. Once this shop finishes the build, Stat Bonuses are the plan, so only elixirs are charged; before that the anvil is charged too, and the parts tip buys with what is left. Minutes left come from Nico's own games (all 1,292 archive games are his; his group plays games out: wins and losses both last a median 17.7/17.6 minutes, 19% end in a surrender); the public app has no other game-length data yet, so it uses the same table. With 2/3/4 items held at levels 9/12/15 an early elixir is right for 58/74/122 of 171 champions (Ashe, Jinx, Yunara yes; Ahri, Lux no; Jax and Garen from level 12-15). Archive check (1,292 games, 199 mid-build elixir buys, within champion and gold-per-minute third): buyers where the rule says buy won 8.1 points less than non-buyers (+-8.3), where it says save 2.0 less (+-13.0): no support yet, and a borderline hint that mid-build buyers lose more (likely buyers who are behind; correlation, not cause). Values: PR #1060's simulator (flee_hp 0.4) for both files. Champions the simulator has no values for keep the old full-build rule (Stat Bonus, else the elixir of their damage type). The simulator undervalues ally buffs, so enchanters read low (Soraka: every elixir negative, no buy). An elixir counts only where the simulator sees it move damage or survival by 3% or more (twice a 600-trial comparison's 90th-percentile swing): below that its value was noise or a role weight's sign, which named Wrath on AP Morgana (Nico 2026-12-06: 'Wrath was recommended for Morgana'); 32 champion-levels lose a pick that way. Estimated." },
   pathOrder: { source: "game data", on: true, why: "The shown path follows the same order as Next for the items you haven't bought (augment pulls, rushes, timing), so the core is a starting point that moves with your augments, not a fixed list. Nico 2026-11-24: the core is only a default baseline." },
   // Design choices Nico hasn't picked yet: kept as they were.
   rerollMinGain: { source: "assumption", on: true, why: "Reroll advice needs +0.25 DeepScore points of expected gain. Nico approved 2026-11-23. Since rerollAll (2026-11-27) it applies only to rerolling the best card on offer." },
   rerollOrder: { source: "game data", on: true, why: "The best card's own reroll waits until every other card on the screen has used its reroll: rerolling the others first loses nothing (you keep the best card either way) and shows what you'd keep, so the best card's call is made on the screen you'd really have (math: rerolling others first can copy any order and do no worse). Captures 2026-11-28: in 12 of the 13 moments the app said to reroll the best card, other cards still had their reroll. Augment reroll review 2026-11-28." },
   rerollConflicts: { source: "game data", on: true, why: "A card that can't work with an augment you took (augmentConflicts: Back To Basics and ultimate augments, a third summoner spell) is never the card to keep, and a reroll that draws one is worth nothing more than what you hold. Before, its full score could make it the best card ('Take') while a working card was marked Reroll. Augment reroll review 2026-11-28." },
   offerWeights: { source: "data", on: true, why: "Estimated. Captures 2026-11-28 (232 cards read on 60 screens, 20 games): offered cards sit above the champion's average augment (+0.76 +- 0.20 pts, pick-rate percentile 0.57 +- 0.02 where an even draw gives 0.50; augments under 0.2% of the champion's picks came up 7 times vs 13 expected, over 3% 99 vs 80), so the game draws from a smaller or weighted pool than the full champion list (no Riot source gives weights; a secondhand report says ability augments are filtered per champion). Each augment's chance in a reroll draw, and as a combo partner still to come (partnerOdds), is 1 + 0.84 x (its pick-rate percentile at that tier - 0.5), the line that matches the 0.57 mean. Needs the caller to pass champ. Nico chose 2026-11-28 (card: 'Turn it on, marked estimated')." },
-  rerollAll: { source: "game data", on: true, why: "Every card you won't take gets Reroll: each card can be rerolled once (wiki) and you keep the best card either way, so a reroll of any other card can only help (expected best of the screen never drops). The best card gets Reroll only when the average reroll at its rarity beats it by the minimum gain, else Take. Nico 2026-11-27: use all rerolls possible unless rerolling a good augment is estimated to be worse." },
+  rerollBurn: { source: "assumption", on: true, why: "Every card shown and not taken is gone for the rest of the game (seenAugments), so a reroll also burns the card it draws. A reroll is charged that loss: for each augment it can draw, the chance it would be offered again on a later screen (partnerOdds: tier odds, SCREEN_DRAWS cards a screen, offer weights) times how much it would beat the best of that screen's other draws (the expected (score - best of SCREEN_DRAWS - 1 draws)+ from this pool). A card says Reroll only when the expected gain now beats that charge; when no card does, the screen says Take now, no rerolls. The last screen burns nothing, so it stays free. Not on Command Line's hacked reroll (hackedWeakest). Nico decides (2026-12-06): 'indicate when augment should be taken immediately without rerolling others if it's a best in slot to minimize risk of eliminating another good augment from pool'. Estimated." },
+  rerollAll: { source: "game data", on: true, why: "Every card you won't take gets Reroll: each card can be rerolled once (wiki) and you keep the best card either way, so a reroll of any other card can only help this screen (expected best of the screen never drops; rerollBurn charges what the drawn card burns from later screens). The best card gets Reroll only when the average reroll at its rarity beats it by the minimum gain, else Take. Nico 2026-11-27: use all rerolls possible unless rerolling a good augment is estimated to be worse." },
   swapsInPath: { source: "data", on: true, why: "A swap goes into the path itself, so Next and the parts to buy follow it: the item it clashes or substitutes with (or the last open one) drops out, and the swap takes the legendary slot its buyers usually buy it in (median slot, all champions, 30+ buyers in the archive's purchase timelines, all ten players), the items between it and the dropped one shifting a place. Already past that slot, it is the next buy. Nico asked for it 2026-11-28 (replace in the path, or push the rest back, whichever the reason supports)." },
   swapOwnAugment: { source: "data", on: true, why: "swapKeepsPulled keeps an open item another augment you took calls for; the swap's own augment calling for it counts only when that item is a confirmed pair of the augment (data/augment-items.json) that more holders follow than the swap, or an augment's weaker item blocks its strongest one. Practice game self-play 2026-11-30: Leona, Shen and Rell with Armored Impact kept Jak'Sho (one of Armored Impact's lean-in items) and Thornmail (its confirmed pair, 64% of holders vs 30%) stayed an option in 129 of 319 moments; Nico 2026-11-29: \"Armored impact makes sense with thornmail\"." },
   swapKeepsPulled: { source: "data", on: true, why: "An augment's swap that clashes or substitutes with nothing takes the last open slot whose item no other augment you took calls for (augment pairs, quests, converters, archive pulls); with none, it stays an option. Real replay 2026-11-28: Shen with Armored Impact lost Thornmail to an estimated Jak'Sho swap." },
@@ -175,7 +180,8 @@ export const RULES: Record<string, Rule> = {
   augmentReplan: { source: "assumption", on: false, why: "Other augments switch the build style (style tags, the other 3-vote build changers, the class-wide fallback build). Off until measured like Draw Your Sword -> Death's Dance." },
   shieldReaver: { source: "assumption", on: true, why: "Against shields, the champion's own 'Vs shields' item (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 35% ranged) is a real swap, not a hover pointer, even when the game is going well: when an enemy has Big Brain or Don't Change the Channel, the headliner is La Ilusion (candles shield whoever picks them up), or 2+ enemies shield (enchanters or shield items). Nico 2026-12-05: 'even if winning it should be taken against shields. Particularly great against big brain by nearly negating augment entirely when applied, or la ilusion'. His call: the counter tests found no clear effect from anti-shield items in normal games (no measure of shield damage absorbed), so this is estimated. Only champions whose own players build a 'Vs shields' item get one. Nico decides (he asked for it)." },
   shieldAugments: { source: "assumption", on: true, why: "An enemy with Big Brain or Don't Change the Channel lights the champion's own 'Vs shields' items (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 35% ranged and the current shield on the first hit; wiki Module:ItemData 2026-11-28). Nico approved 2026-11-25 (he asked for it); estimated: the archive can't confirm it (Serpent's builders vs an enemy Big Brain: win -22 +/- 15 pts, n 26). Needs the app to pass enemy augments." },
-  counterInCore: { source: "assumption", on: true, why: "An item an augment you took calls for, that its holders don't build earlier (augmentItemsEarly would hold it until the core is done), keeps its core place when it also answers this game: an armor item vs 2+ marksmen (the proven armor counter, research/counter-items: -7 +- 3 pts physical share taken), or an anti-heal item vs 2+ enemies who own a sustain item (SUSTAIN_ITEMS, as Vs healing counts them) when no ally already applies anti-heal often (allies' items from the app; unknown counts as none; an ally's Thornmail or Bramble Vest doesn't count, since it wounds only enemies who attack its holder: Nico 2026-12-04, 'if ally has anti-heal, it may still be worth getting if they can't apply it frequently/consistently'). Nico approved 2026-11-30 (flag 34, Armored Impact's Thornmail): 'Wherever makes sense. Consider its armor gain compared to other items and projected healing reduced considering enemy team and whether allies have anti-heal items already.' The anti-heal half is his call: the '2+ healers' count showed no effect in the counter tests (countTriggers), which measured damage taken, not healing. Estimated." },
+  counterInCore: { source: "assumption", on: true, why: "An item an augment you took calls for, that its holders don't build earlier (augmentItemsEarly would hold it until the core is done), keeps its core place when it also answers this game: an armor item vs 2+ marksmen (the proven armor counter, research/counter-items: -7 +- 3 pts physical share taken), or an anti-heal item vs 2+ enemies who heal a lot (healerCount: a sustain item, or with kitHealers a champion whose kit heals a lot) when no ally already applies anti-heal often (allies' items from the app; unknown counts as none; an ally's Thornmail or Bramble Vest doesn't count, since it wounds only enemies who attack its holder: Nico 2026-12-04, 'if ally has anti-heal, it may still be worth getting if they can't apply it frequently/consistently'). Nico approved 2026-11-30 (flag 34, Armored Impact's Thornmail): 'Wherever makes sense. Consider its armor gain compared to other items and projected healing reduced considering enemy team and whether allies have anti-heal items already.' The anti-heal half is his call: the '2+ healers' count showed no effect in the counter tests (countTriggers), which measured damage taken, not healing. Estimated." },
+  kitHealers: { source: "assumption", on: true, why: "An enemy counts as a healer when they own a sustain item or their champion heals a lot by itself: median healing per minute in the owner archive (Match-v5 totalHeal, allies included) in the top fifth of champions (708+ per minute, 36 of 172: Sylas, Illaoi, Vladimir, Aatrox, Soraka...; research/antiheal/heal_profile.py -> web/src/data/heal-profile.json). With 2+ healers and no ally applying anti-heal often (an ally's Thornmail or Bramble Vest doesn't count, as counterInCore), the champion's own 'Vs healing' item becomes a real swap, and anti-heal parts go first on death (partPick). Nico decides (2026-12-06): 'Morgana build wasn't recommending anti-heal. Even though enemies technically didn't have specific healing augments, Sylas was frequently casting w with high ap to heal and illaoi was too'. The '2+ healers' count showed no effect in the counter tests (countTriggers), which measured damage taken, not healing. Estimated." },
   countTriggers: { source: "assumption", on: false, why: "'2+ enemies' counts (tanks, burst, crit, healers, enchanters), 3+ Catcher/Vanguard, physical or mixed damage lean. Tested: no effect in the counter tests; stays off." },
   firstBuys: { source: "game data", on: true, why: "Items that grow while you hold them (item text: Heartsteel, Yun Tal, Rod of Ages, Hubris) go first while you have no legendary: each minute held earlier is more value. The archive agrees (82-93% of their buyers make each one their first legendary, item_slots.json). Nico 2026-11-27: Briar's Hubris shown 4th; find the reason, not a per-item list." },
   lateBuys: { source: "game data", on: true, why: "Items with % armor or magic penetration (item text: Void Staff, Cryptbloom, Lord Dominik's, Mortal Reminder, Serylda's, Terminus), and resist shred where the archive agrees it comes late (Bloodletter's; Nico 2026-11-28), wait until two legendaries are finished, unless an augment rule timed them (only \"players who take the augment buy it earlier\" doesn't count: penSecond still times it by the enemy's resists now, Nico 2026-12-04: \"void staff and ldr were recommended early or against teams with little resistances\"): penetration multiplies damage you already deal against resist the enemy has already built. Archive: 1-10% of buyers take them 1st or 2nd, and within a slot players take them earlier when enemies have more resist (z +1.7 to +5.9) and when they have more damage (Void Staff z +3.0, Lord Dominik's +3.4). AramHex cores put them 3rd. Against an unusually tanky team, breakpoints lights them as an option. Nico 2026-11-27: Shaco's Void Staff 2nd; find the reason, not a per-item list." },
@@ -893,8 +899,11 @@ export type RerollAdvice = {
   /** Expected points gained by rerolling `card`. */
   gain: number;
   rarity: string;
-  /** rerollAll: per card on offer, "reroll", "take" (the best card, worth keeping), or "done" (already rerolled). */
-  cards?: Record<number, "reroll" | "take" | "done">; // a card left out has no call yet (hackedWeakest: waits for the upgraded reroll)
+  /** rerollAll: per card on offer, "reroll", "take" (the best card, worth keeping), "done" (already rerolled), or "keep"
+   *  (rerollBurn: its reroll would burn more from later screens than it is likely to add now). */
+  cards?: Record<number, "reroll" | "take" | "done" | "keep">;
+  /** rerollBurn: a reroll would have been free on its own, but every one burns more than it adds: take the best now. */
+  takeNow?: boolean; // a card left out has no call yet (hackedWeakest: waits for the upgraded reroll)
   /** Command Line: this screen's rerolls still draw one tier higher. */
   hacked?: boolean;
   /** tieBreakTake: the best card is the tie-break pick among near-tied cards (show a Tie-break label on Take). */
@@ -953,7 +962,7 @@ export function rerollAdvice(
   ranked: RankedAugment[],
   offered: { id: number; score?: number | null; gold?: number | null }[],
   taken: number[],
-  opts: { seen?: number[]; rerolled?: number[]; headliner?: string; champ?: string; items?: number[]; team?: { allies: string[]; fit: Fit | null } } = {},
+  opts: { seen?: number[]; rerolled?: number[]; headliner?: string; champ?: string; items?: number[]; team?: { allies: string[]; fit: Fit | null } } & ExtraPicks = {},
 ): RerollAdvice | null {
   if (!offered.length) return null;
   const tierOf = (id: number) => picks.augments[id]?.[1] ?? "";
@@ -985,6 +994,42 @@ export function rerollAdvice(
    *  draw only when every other card conflicts too). */
   const after = (draw: { x: number; raw: number; w: number }[], keep: number) =>
     draw.reduce((t, d) => t + d.w * (Number.isFinite(d.x) || Number.isFinite(keep) ? Math.max(keep, d.x) : d.raw), 0) / draw.reduce((t, d) => t + d.w, 0);
+  // rerollBurn: what a reroll of a card of this tier costs later screens (rule text above); 0 on the last screen
+  const burnMemo = new Map<string, number>();
+  const burn = (tier: string): number => {
+    if (!RULES.rerollBurn.on || hacked) return 0;
+    const memo = burnMemo.get(tier);
+    if (memo !== undefined) return memo;
+    const draw = poolAt(tier);
+    const odds = { tier: r, headliner: opts.headliner, extraTaken: opts.extraTaken, extraScreen: opts.extraScreen };
+    let c = 0;
+    if (draw.length >= 5 && picksLeft(taken.length, opts.headliner, opts) > 0) {
+      // the best of the other draws on a later screen: P(max of n draws <= y) = F(y)^n, F from this pool's weights
+      const total = draw.reduce((t, d) => t + d.w, 0);
+      const sorted = [...draw].sort((a, b) => (a.x === b.x ? 0 : a.x < b.x ? -1 : 1));
+      const n = SCREEN_DRAWS - 1;
+      const cum: number[] = [];
+      let acc = 0;
+      for (const d of sorted) { acc = acc + d.w; cum.push(acc / total); }
+      // E[(x - M)+] = the integral of F(y)^n from the lowest draw up to x
+      const edge = (x: number) => {
+        let e = 0;
+        for (let i = 0; i < sorted.length && sorted[i].x < x; i++) {
+          if (!Number.isFinite(sorted[i].x)) continue;
+          const hi = i + 1 < sorted.length ? Math.min(sorted[i + 1].x, x) : x;
+          let f = 1;
+          for (let k = 0; k < n; k++) f = f * cum[i];
+          e = e + f * (hi - sorted[i].x);
+        }
+        return e;
+      };
+      let t = 0;
+      for (const d of draw) t = t + d.w * (Number.isFinite(d.x) ? partnerOdds(taken.length, tier, draw.length / d.w, odds) * edge(d.x) : 0);
+      c = t / total;
+    }
+    burnMemo.set(tier, c);
+    return c;
+  };
   const bestJ0 = v.indexOf(best);
   // rerollOrder: the best card waits while another card still has its reroll (not on a hacked Command Line screen,
   // where the first reroll draws a tier higher and the order decides which card gets it)
@@ -996,7 +1041,7 @@ export function rerollAdvice(
     const draw = hacked ? hackedAt(tierOf(offered[j].id)) : poolAt(tierOf(offered[j].id));
     if (draw.length < 5) return;
     const keep = Math.max(...v.filter((__, k) => k !== j), -Infinity);
-    const g = after(draw, keep) - best;
+    const g = after(draw, keep) - best - burn(tierOf(offered[j].id));
     if (g > gain) { gain = g; pick = j; }
   });
   const beats = pool.filter((p) => p.x > best).length / pool.length;
@@ -1022,7 +1067,7 @@ export function rerollAdvice(
   const bestId = tie?.id ?? top.o.id;
   // rerollAll: a reroll of a card you won't take is free (you keep the best either way); the best card only when its
   // own reroll is worth the minimum gain
-  let cards: Record<number, "reroll" | "take" | "done"> | undefined;
+  let cards: Record<number, "reroll" | "take" | "done" | "keep"> | undefined;
   if (RULES.rerollAll.on && hacked && RULES.hackedWeakest.on) {
     // hackedWeakest (Nico 2026-11-29): only the first reroll on a Command Line screen draws a tier higher, so it goes on
     // the weakest card (the draw then only has to beat the better two: the most it can add) and the best card is kept.
@@ -1048,13 +1093,21 @@ export function rerollAdvice(
         // the best card's own reroll: the expected best of the screen afterwards, against keeping it
         const draw = hacked ? hackedAt(tierOf(o.id)) : poolAt(tierOf(o.id));
         const keep = Math.max(...v.filter((__, k) => k !== j), -Infinity);
-        const g = draw.length >= 5 && !othersOpen(j) ? after(draw, keep) - best : -Infinity;
+        const g = draw.length >= 5 && !othersOpen(j) ? after(draw, keep) - best - burn(tierOf(o.id)) : -Infinity;
         cards![o.id] = !done.has(o.id) && g > 0 && g >= min ? "reroll" : "take";
       }
-      else cards![o.id] = done.has(o.id) ? "done" : "reroll";
+      else if (done.has(o.id)) cards![o.id] = "done";
+      else {
+        // rerollBurn: free only while it can't cost a later screen more than it adds now
+        const c = burn(tierOf(o.id));
+        const draw = poolAt(tierOf(o.id));
+        const keep = Math.max(...v.filter((__, k) => k !== j), -Infinity);
+        cards![o.id] = c > 0 && draw.length >= 5 && after(draw, keep) - best - c <= 0 ? "keep" : "reroll";
+      }
     });
   }
-  const out = { best: bestId, beats, gain, rarity: r, ...(cards ? { cards } : {}), ...(hacked ? { hacked: true } : {}), ...(tie ? { tie } : {}) };
+  const takeNow = !!cards && Object.values(cards).includes("keep") && !Object.values(cards).includes("reroll");
+  const out = { best: bestId, beats, gain, rarity: r, ...(cards ? { cards } : {}), ...(hacked ? { hacked: true } : {}), ...(tie ? { tie } : {}), ...(takeNow ? { takeNow: true } : {}) };
   // a hacked Command Line reroll of the weakest card is free and draws a tier higher, so any gain is worth it
   const enough = hacked && RULES.rerollAll.on && RULES.hackedWeakest.on ? gain > 0 : gain >= min;
   return pick >= 0 && gain > 0 && enough ? { action: "reroll", card: offered[pick].id, ...out } : { action: "keep", card: null, ...out };
@@ -1088,6 +1141,18 @@ export const ANTI_HEAL = new Set([3076, 3075, 3033, 3123, 3165, 3916, 6609]);
 /** Anti-heal that wounds only enemies who basic attack the holder (Bramble Vest, Thornmail). */
 export const REACTIVE_ANTI_HEAL = new Set([3076, 3075]);
 export const SUSTAIN_ITEMS = new Set([3072, 3153, 3074, 4633, 3146, 6610, 6673, 3065, 3083]);
+/** kitHealers: champions whose kit heals a lot (median healing per minute at or above the profile's cut). */
+const HEAL_PROFILE = healProfileData as { cut: number; champions: Record<string, number> };
+/** Enemies who heal a lot: a sustain item, or (kitHealers) a champion that heals a lot by itself. */
+export function healerCount(enemies: { champ: string; items: number[] }[]): number {
+  const kit = (c: string) => RULES.kitHealers.on && (HEAL_PROFILE.champions[keyIn(HEAL_PROFILE.champions, c) ?? ""] ?? 0) >= HEAL_PROFILE.cut;
+  return enemies.filter((e) => e.champ && (e.items.some((i) => SUSTAIN_ITEMS.has(base(i))) || kit(e.champ))).length;
+}
+/** An ally already applies anti-heal often: an anti-heal item that isn't reactive (Thornmail and Bramble Vest wound only
+ *  enemies who attack their holder: Nico 2026-12-04). Unknown allies count as none. */
+export function allyAntiHeal(allies: { items?: number[] }[] = []): boolean {
+  return allies.some((a) => (a.items ?? []).some((i) => ANTI_HEAL.has(base(i)) && !REACTIVE_ANTI_HEAL.has(base(i))));
+}
 /** Enemy augments with a shield big enough to light Shield Reaver items (shieldAugments): Big Brain (300% AP, lasts
  *  until broken, back every 70 s) and Don't Change the Channel (a shield every second of channelling). */
 export const SHIELD_AUGMENTS: Record<number, string> = { 1180: "Big Brain", 180: "Big Brain", 2131: "Don't Change the Channel" };
@@ -1108,7 +1173,7 @@ export const PROVEN: { when: string; items: number[] | "armor"; trigger: string 
 const HP_ITEMS = new Set([3153, 3036, 6653]);
 
 /** Each situation's reason in this game, or "" when it doesn't hold. */
-export function triggers(k: Kinds, fit: Fit | null, enemies: Enemy[]): Record<string, string> {
+export function triggers(k: Kinds, fit: Fit | null, enemies: Enemy[], allies?: { items?: number[] }[]): Record<string, string> {
   const list = enemies.filter((e) => e.champ);
   const arch = (e: Enemy) => fit?.champions?.[keyIn(fit.champions, e.champ) ?? ""]?.[1] ?? [];
   const count = (set: Set<string>) => list.filter((e) => arch(e).some((a) => set.has(a))).length;
@@ -1116,8 +1181,8 @@ export function triggers(k: Kinds, fit: Fit | null, enemies: Enemy[]): Record<st
   const owns = (e: Enemy, set: Set<number>) => e.items.some((i) => set.has(base(i)));
   const tanky = list.filter((e) => arch(e).some((a) => TANKY.has(a)) || tags(e).filter((t) => t === "armor" || t === "mr").length >= 2).length;
   const crit = list.filter((e) => tags(e).filter((t) => t === "crit").length >= 2).length;
-  // "Vs healing" (dormant, countTriggers off) counts sustain items only: the hand list of healing champions went with
-  // the other champion-specific lists (Nico 2026-11-30)
+  // countTriggers' "Vs healing" counts sustain items only (the hand list went with the champion-specific lists, Nico
+  // 2026-11-30); kitHealers adds champions that heal a lot, measured from the archive (heal-profile.json)
   const healers = list.filter((e) => owns(e, SUSTAIN_ITEMS)).length;
   const shielders = list.filter((e) => arch(e).includes("Enchanter") || owns(e, SHIELD_ITEMS)).length;
   const marksmen = list.filter((e) => arch(e).includes("Marksman")).length;
@@ -1139,13 +1204,15 @@ export function triggers(k: Kinds, fit: Fit | null, enemies: Enemy[]): Record<st
     // shieldReaver: 2+ enemies who shield light it too (the count alone stays dormant under countTriggers)
     ...(!shieldAug && RULES.shieldReaver.on && shielders >= 2 ? { "Vs shields": n(shielders, "shield themselves or allies") } : {}),
     "Vs high health": hpWhy,
+    // kitHealers: 2+ enemies who heal a lot (kit or sustain item) and no ally applying anti-heal often
+    ...(RULES.kitHealers.on && healerCount(list) >= 2 && !allyAntiHeal(allies) ? { "Vs healing": n(healerCount(list), "heal a lot") } : {}),
   };
   if (!RULES.countTriggers.on) return proven;
   return {
     ...proven,
     "Vs tanks": tanky >= 2 ? n(tanky, tanky === 1 ? "is tanky" : "are tanky") : "",
     "Vs burst": count(BURSTY) >= 2 ? n(count(BURSTY), "deal burst damage") : "",
-    "Vs healing": healers >= 2 ? n(healers, "heal a lot") : "",
+    "Vs healing": proven["Vs healing"] || (healers >= 2 ? n(healers, "heal a lot") : ""),
     "Vs physical damage": magic !== null && magic <= 0.35 ? `Enemy damage is about ${pct(1 - magic)} physical.` : "",
     "Vs mixed damage": magic !== null && magic > 0.4 && magic < 0.6 ? "Enemy damage is mixed." : "",
     "Vs crit carries": crit >= 1 ? n(crit, "build crit") : "",
@@ -1177,7 +1244,7 @@ export const RESIST_AUGMENTS: Record<number, string[]> = { 3265: ["armor"], 3264
  * doesn't). Augment-driven entries light up once you take one of their augments and come first. Armor items also
  * answer "Vs auto attacks". `proven` marks the counters that passed the mechanism test.
  */
-export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit | null, enemies: Enemy[], taken: number[], skip: Set<number>, augName: (id: number) => string = (id) => `#${id}`, styleItems?: Set<number>): LitItem[] {
+export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit | null, enemies: Enemy[], taken: number[], skip: Set<number>, augName: (id: number) => string = (id) => `#${id}`, styleItems?: Set<number>, allies?: { items?: number[] }[]): LitItem[] {
   const own = champ?.situational ?? [];
   // Measured augment -> item patterns the champion's list doesn't already have.
   const prefix = ([...(champ?.items ?? []), ...own].find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
@@ -1219,7 +1286,7 @@ export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit 
       extra.push({ name: k.recipes[id][0], icon: `${prefix}${220000 + id}.png`, when: `With ${augName(c.by)}`,
         why: `With ${augName(c.by)}, ${Math.round(c.pull * 100)}% more players build it (estimated)`, augments: [c.by] });
   }
-  const t = triggers(k, fit, enemies);
+  const t = triggers(k, fit, enemies, allies);
   // Mercury's Treads passed the mechanism test vs magic-heavy teams (research/counter-items Step 3: -5 +- 2 pts magic
   // share taken), but no champion files it as situational, so the proven swap never fired (real replay 2026-11-28:
   // "Vs magic damage" lit in 6,415 moments, 2,250 with no answer). A champion whose build has boots gets it as that
@@ -1258,7 +1325,9 @@ export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit 
     if (cc) why = t["Vs heavy crowd control"];
     // shieldReaver: the champion's own anti-shield item against shields is a real swap
     const reaver = !cc && RULES.shieldReaver.on && it.when === "Vs shields" && !!t["Vs shields"];
-    const kit = cc || reaver;
+    // kitHealers: the champion's own anti-heal item against 2+ healers is a real swap
+    const wounds = !cc && !reaver && RULES.kitHealers.on && it.when === "Vs healing" && !!t["Vs healing"];
+    const kit = cc || reaver || wounds;
     if (RULES.provenCounters.on) {
       for (const p of PROVEN) {
         const fitsItem = p.items === "armor" ? armor(id) : p.items.includes(id);
@@ -2735,7 +2804,14 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       // already building one of its items: nothing to add
       if (cv.items.some((i) => ids.includes(i) || owned.has(i))) continue;
       // augmentItemsEarly: holders must build it earlier, the rush's early bar
-      const early = (i: number) => { if (!RULES.augmentItemsEarly.on) return true; const v = (AUGMENT_SHIFT[String(a)] ?? AUGMENT_SHIFT[String(a + 1000)] ?? {})[String(i)]; return !!v && rushPass(a, i, v); };
+      // simConverterSlot: for the augments Nico chose to time by the simulator, its slot (past the noise bar) counts as early
+      const early = (i: number) => {
+        if (!RULES.augmentItemsEarly.on) return true;
+        const v = (AUGMENT_SHIFT[String(a)] ?? AUGMENT_SHIFT[String(a + 1000)] ?? {})[String(i)];
+        if (!!v && rushPass(a, i, v)) return true;
+        if (RULES.simConverterSlot.on && SIM_SLOT_AUGMENTS.has(a) && typeof convPays(a, i) === "number") { applied("simConverterSlot"); return true; }
+        return false;
+      };
       // converterTiming: only an item the simulator says the augment re-prices on this champion (no row: as before)
       const pays = (i: number) => convPays(a, i) !== false;
       if (cv.items.some((i) => k.recipes[i] && fitsType(i) && kitFit(i) && tankSkip(i))) applied("tankConverter");
@@ -3160,7 +3236,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   // the champion's own builds, niche ones too (enchanter Annie): their items count as its own for augmentItemsOwn
   const ownStyles = picks?.builds ? picks.builds[keyIn(picks.builds, game.champ) ?? ""] ?? [] : [];
   const styleItems = new Set(ownStyles.flatMap(([, , b, c, l]) => [...b, ...c, ...l]).map(ownedId));
-  const all = (k ? situational(champ, k, fit, game.enemies ?? [], taken, owned, augName, styleItems) : []).filter((x) => !ultGated(x));
+  const all = (k ? situational(champ, k, fit, game.enemies ?? [], taken, owned, augName, styleItems, game.allies) : []).filter((x) => !ultGated(x));
   // Headliners that feed one situation (headlinerItems): candle shields (La Ilusion) and stronger health relics (Cafe
   // Cuties) light the champion's own anti-shield / anti-heal pick as a pointer, never a swap.
   const hlWhy: Record<string, [string, string]> = { lailusion: ["Vs shields", "La Ilusion: candles shield the enemy team."], cafecuties: ["Vs healing", "Cafe Cuties: health relics heal more."] };
@@ -3262,7 +3338,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       if (r) claimed.add(r);
       swaps.push({ item: it, replaces: r, at: r ? rest.indexOf(r) : -1, why: it.why, kind: it.aug ? "augment" : it.proven ? "proven" : "kit", label: situationLabel(it.when) });
       if (it.proven) applied("provenCounters");
-      if (it.kit && !it.proven) applied(id === KNIGHTS_VOW ? "vowPartner" : it.when === "Vs shields" ? "shieldReaver" : "ccCounters");
+      if (it.kit && !it.proven) applied(id === KNIGHTS_VOW ? "vowPartner" : it.when === "Vs shields" ? "shieldReaver" : it.when === "Vs healing" && !CC_ITEMS.has(id) ? "kitHealers" : "ccCounters");
     } else if (pointers.length < 1 && !swaps.some((x) => x.label === situationLabel(it.when))) {
       // an option: a lit item without a tested swap. Not when a swap already answers the same situation (Nico
       // 2026-11-27: items under the path must say why they're there, or go).
@@ -3285,10 +3361,10 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     const arch = (c: string) => fit?.champions?.[keyIn(fit.champions, c) ?? ""]?.[1] ?? [];
     const marksmen = foes.filter((e) => arch(e.champ).includes("Marksman")).length;
     if ((k.items[String(id)] ?? []).includes("armor") && marksmen >= 2) return `${marksmen} enemies are marksmen, so its armor counts now.`;
-    const healers = foes.filter((e) => e.items.some((i) => SUSTAIN_ITEMS.has(base(i)))).length;
+    const healers = healerCount(foes);
     // an ally's Thornmail or Bramble Vest wounds only enemies who attack its holder (item text), so it doesn't cover
     // the team (Nico 2026-12-04: anti-heal is still worth it when the ally can't apply theirs often)
-    const allyCut = (game.allies ?? []).some((a) => (a.items ?? []).some((i) => ANTI_HEAL.has(base(i)) && !REACTIVE_ANTI_HEAL.has(base(i))));
+    const allyCut = allyAntiHeal(game.allies);
     if (ANTI_HEAL.has(id) && healers >= 2 && !allyCut) return `${healers} enemies heal a lot and no ally applies anti-heal often yet.`;
     return "";
   };
@@ -3406,9 +3482,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   });
   if (RULES.shopTips.on && shop && k && next.length) {
     // partPick: anti-heal parts first on the counterInCore test (2+ enemies heal a lot, no ally applies it steadily)
-    const healers = (game.enemies ?? []).filter((e) => e.champ && e.items.some((i) => SUSTAIN_ITEMS.has(base(i)))).length;
-    const allyCut = (game.allies ?? []).some((a) => (a.items ?? []).some((i) => ANTI_HEAL.has(base(i)) && !REACTIVE_ANTI_HEAL.has(base(i))));
-    buyAnti = healers >= 2 && !allyCut;
+    buyAnti = healerCount((game.enemies ?? []).filter((e) => e.champ)) >= 2 && !allyAntiHeal(game.allies);
     const buy = buyNow(k, itemId(next[0].icon), owned, game.gold ?? 0, game.champ, buyAnti);
     if (buy) {
       if (!buy.whole && RULES.partPick.on) applied("partPick");

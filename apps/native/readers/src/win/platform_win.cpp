@@ -190,7 +190,12 @@ class WgcCapture {
   bool grab(HWND hwnd, int cx, int cy, int w, int h, std::vector<uint8_t>* out, double* age, double* waited) {
     *waited = 0;
     if (!session_ || hwnd_ != hwnd) {
-      if (!open(hwnd)) {
+      // setting up a capture (the first time also a Direct3D device) is one-off setup, not a frame read's work
+      // (2026-12-06: it took 140-1,008 ms on the first read of every game and tripped the 50 ms limit)
+      const double t0 = qpc_seconds();
+      const bool opened = open(hwnd);
+      *waited += qpc_seconds() - t0;
+      if (!opened) {
         why_ = "open failed";
         return false;
       }
@@ -215,7 +220,7 @@ class WgcCapture {
             last_new_ = qpc_seconds();
           }
         }
-        *waited = qpc_seconds() - now;
+        *waited += qpc_seconds() - now;
         now = qpc_seconds();
       }
       if (!frame_) {
@@ -254,6 +259,7 @@ class WgcCapture {
       }
       // GPU-side crop: copy only the asked part into a small CPU-readable texture
       if (!staging_ || staging_w_ != w || staging_h_ != h) {
+        const double ts = qpc_seconds();
         D3D11_TEXTURE2D_DESC sd{};
         sd.Width = w;
         sd.Height = h;
@@ -270,6 +276,7 @@ class WgcCapture {
         }
         staging_w_ = w;
         staging_h_ = h;
+        *waited += qpc_seconds() - ts;  // a new read size's texture: setup too
       }
       D3D11_BOX box{static_cast<UINT>(x0), static_cast<UINT>(y0), 0, static_cast<UINT>(x1), static_cast<UINT>(y1), 1};
       ctx_->CopySubresourceRegion(staging_.get(), 0, 0, 0, 0, tex.get(), 0, &box);
@@ -367,19 +374,23 @@ class WinPlatform : public Platform {
   }
 
   bool capture(int x, int y, int w, int h, int ow, int oh, Picture* out) override {
+    const double t_ask = now();
     std::unique_lock<std::timed_mutex> lock(mu_, std::defer_lock);
     if (!lock.try_lock_for(std::chrono::seconds(2))) return false;  // a stuck reader holds it: let the watchdog act
     HWND hwnd = league();
     if (!hwnd || w <= 0 || h <= 0) return false;
     double t = now();
     out->age = 0;
-    out->waited = 0;
+    out->waited = t - t_ask;  // waiting for the lock (another call holds it) is idle, not this read's work
     note_.clear();
     // 1) Windows Graphics Capture (covered or alt-tabbed too), unless it failed 5 times in a row (retried every 30 s).
     // A failed WGC read is skipped, not replaced: PrintWindow made League redraw its window (161 ms and 1,079 ms
     // frame reads in the first real game, 2026-11-30), so it is never used.
     if ((wgc_fails_ < 5 || t - wgc_failed_at_ > 30.0) && wgc_.usable()) {
-      if (wgc_.grab(hwnd, x, y, w, h, &out->bgra, &out->age, &out->waited)) {
+      double setup = 0;
+      const bool got = wgc_.grab(hwnd, x, y, w, h, &out->bgra, &out->age, &setup);
+      out->waited += setup;
+      if (got) {
         wgc_fails_ = 0;
         out->source = Source::Wgc;
         return finish(out, w, h, ow, oh);

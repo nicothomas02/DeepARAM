@@ -56,6 +56,7 @@ import {
   tieBreak,
   TIER_ODDS,
   triggers,
+  healerCount,
   type Fit,
   type Kinds,
   type OverlayChamp,
@@ -77,6 +78,7 @@ import {
   TYPE_MIN,
   minutesLeft,
   consumablePick,
+  CONVERTER_TIMING,
 } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 
@@ -147,6 +149,23 @@ describe("build engine", () => {
     expect(cc.rules).toContain("ccCounters");
     // two catchers aren't heavy crowd control
     expect(plan({ champ: c, kinds, picks, fit: f, game: game(["Leona", "Nautilus", "Jinx"]), taken: [] }).swaps).toEqual([]);
+  });
+
+  it("2+ enemies whose kit heals a lot make the anti-heal item a swap unless an ally applies it often (kitHealers)", () => {
+    const k2 = { ...kinds, recipes: { ...kinds.recipes, "3165": ["Morellonomicon", 2850, []] } } as Kinds;
+    const c = { ...champ, situational: [item(3165, { when: "Vs healing" })] };
+    const swaps = (allies: { champ: string; items: number[] }[] = []) =>
+      plan({ champ: c, kinds: k2, picks, fit, game: game(["Sylas", "Illaoi", "Ziggs"], { allies }), taken: [] });
+    // Nico 2026-12-06: Sylas W and Illaoi heal a lot with no healing augment or item
+    const p = swaps();
+    expect(p.swaps.map((s) => [itemId(s.item.icon), s.kind])).toEqual([[3165, "kit"]]);
+    expect(p.rules).toContain("kitHealers");
+    expect(healerCount(game(["Sylas", "Illaoi", "Ziggs"]).enemies)).toBe(2);
+    // an ally's Thornmail wounds only attackers, so it doesn't cover the team; Mortal Reminder does
+    expect(swaps([{ champ: "Rammus", items: [3075] }]).swaps.map((s) => itemId(s.item.icon))).toEqual([3165]);
+    expect(swaps([{ champ: "Jinx", items: [3033] }]).swaps).toEqual([]);
+    // one healer isn't enough
+    expect(plan({ champ: c, kinds: k2, picks, fit, game: game(["Sylas", "Ziggs", "Lux"]), taken: [] }).swaps).toEqual([]);
   });
 
   it("a resist-multiplying augment puts the swap of that resist first (resistAugmentSwaps)", () => {
@@ -533,10 +552,18 @@ describe("build engine", () => {
     if (!onCard) expect(o.rules.some((r) => r === "converterTiming" || r === "augmentItemsEarly")).toBe(true);
     const lb = o.path.findIndex((x) => itemId(x.icon) === 3100);
     if (lb >= 0) expect(o.why[lb]).toMatch(onCard ? /With Ethereal Weapon/ : /With Ethereal Weapon, \d+% of players build Lich Bane/);
-    // ADAPt: its holders finish Manamune and Hextech Gunblade more, but not earlier, so neither is pushed into the core
-    // (augmentItemsEarly, Nico 2026-11-28: no Manamune unless it improves the build at that point)
-    expect(core([1205]).some((i) => CONVERTERS["1205"].items.includes(i))).toBe(false);
-    expect(run([1205]).rules).toContain("augmentItemsEarly");
+    // ADAPt: its holders finish Manamune and Hextech Gunblade more, but not earlier; Nico chose 2026-12-06 to follow the
+    // simulator's slot anyway (simConverterSlot): on Orianna Manamune pays from the 3rd item, so it joins the core there
+    const ad = run([1205]);
+    expect(ad.rules).toContain("simConverterSlot");
+    expect(core([1205])).toContain(3004);
+    expect(ad.path.filter((x) => !(k.boots ?? []).includes(itemId(x.icon)!)).findIndex((x) => itemId(x.icon) === 3004) + 1).toBe(CONVERTER_TIMING["1205"].orianna["3004"].slot);
+    RULES.simConverterSlot.on = false;
+    try {
+      // without it, the holders-build-it-earlier check keeps both out (augmentItemsEarly, Nico 2026-11-28)
+      expect(core([1205]).some((i) => CONVERTERS["1205"].items.includes(i))).toBe(false);
+      expect(run([1205]).rules).toContain("augmentItemsEarly");
+    } finally { RULES.simConverterSlot.on = true; }
     // Jeweled Gauntlet: Infinity Edge isn't built earlier by its holders either, with or without ADAPt
     expect(core([1048])).not.toContain(3031);
     // with ADAPt it's an augment swap (Jeweled Gauntlet + ADAPt, Nico 2026-11-24), placed after the core
@@ -597,7 +624,7 @@ describe("build engine", () => {
     expect(hits).toEqual([]);
   }, 60_000);
 
-  it("ADAPt never pushes Manamune or Muramana into a mage's core (augmentItemsEarly, Nico 2026-11-28)", async () => {
+  it("ADAPt puts Manamune or Muramana into a mage's core only from the simulator's slot (augmentItemsEarly 2026-11-28, simConverterSlot 2026-12-06)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
     const magic = champs.filter((c) => (Object.entries(k.champions).find(([a]) => a.toLowerCase() === c.id.toLowerCase())?.[1] ?? 0) > 0.5);
@@ -606,8 +633,15 @@ describe("build engine", () => {
     for (const c of magic) for (const aug of [1205, 205]) {
       const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: c.id, items: [] }, taken: [aug] });
       const own = new Set([c, ...(c.builds ?? [])].flatMap((b) => [...(b?.items ?? []), ...(b?.rest ?? [])]).map((x) => itemId(x.icon)));
-      // only where the champion's own build doesn't already have it
-      if (p.path.slice(0, p.coreLen).some((x) => [3004, 3042].includes(itemId(x.icon)!) && !own.has(itemId(x.icon)!))) hits.push(`${c.id} ${aug}`);
+      // only where the champion's own build doesn't already have it, and with ADAPt not before the slot from which the
+      // simulator says it pays (Nico chose to follow the simulator for ADAPt, 2026-12-06)
+      const legs = p.path.filter((x) => !(k.boots ?? []).includes(itemId(x.icon)!));
+      for (const [j, x] of legs.entries()) {
+        const id = itemId(x.icon)!;
+        if (![3004, 3042].includes(id) || own.has(id) || !p.path.slice(0, p.coreLen).includes(x)) continue;
+        const slot = aug === 1205 ? CONVERTER_TIMING["1205"]?.[c.id.toLowerCase()]?.["3004"]?.slot : null;
+        if (!slot || j + 1 < slot) hits.push(`${c.id} ${aug}`);
+      }
     }
     expect(hits).toEqual([]);
   }, 60_000);
@@ -981,6 +1015,22 @@ describe("build engine", () => {
     expect(sells([2503, 6653, 3158, 3116, 3067, 6032], 11000)).toEqual([]);
   }, 30_000);
 
+  // Nico 2026-12-06 (Morgana): "only sell tear if it doesn't build into anything".
+  it("a full inventory sells Tear only when no item left to buy is made from it (shopTips)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const sells = (c: OverlayChamp, items: number[]) =>
+      plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: c.id, items, gold: 11000, t: 600 }, taken: [] }).tips.filter((t) => t.kind === "sell");
+    // Brand builds nothing from Tear: it goes first, before a stray Kindlegem
+    const brand = champs.find((x) => x.id === "Brand")!;
+    expect(sells(brand, [2503, 6653, 3158, 3116, 3070, 3067])).toEqual([expect.objectContaining({ item: 3070 })]);
+    // Ryze's path still holds Archangel's Staff: his Tear stays
+    const ryze = champs.find((x) => x.id === "Ryze")!;
+    const path = [...(ryze.items ?? []), ...(ryze.full ?? []), ...(ryze.rest ?? [])].map((it) => ownedId(itemId(it.icon)));
+    expect(path.some((i) => i === 3003 || i === 3040)).toBe(true);
+    expect(sells(ryze, [6657, 3158, 3070, 3067, 3916, 3116]).some((t) => t.item === 3070)).toBe(false);
+  }, 30_000);
+
   it("a rushed item that a later slot also lists shows once (Kai'Sa / Orianna with Upgrade Stormsurge)", () => {
     const [aug, id] = Object.entries(AUGMENT_SHIFT).flatMap(([a, m]) => Object.entries(m).filter(([, v]) => v[4] >= RUSH_Z_BUILD && v[5] >= RUSH_Z_EARLY && v[0] >= RUSH_LIFT).map(([i]) => [Number(a), Number(i)]))[0];
     const k2 = { ...kinds, recipes: { ...kinds.recipes, [String(id)]: [`#${id}`, 3000, []] } } as Kinds;
@@ -1110,6 +1160,23 @@ describe("build engine", () => {
     for (const o of offered) if (o.id !== r.best) expect(r.cards[o.id]).toBe("reroll");
     const after = rerollAdvice(picks, ranked, offered, [100], { rerolled: offered.filter((o) => o.id !== r.best).map((o) => o.id) });
     for (const o of offered) if (o.id !== r.best) expect(after?.cards?.[o.id]).toBe("done");
+  });
+
+  it("rerollBurn: a best card far ahead says take now, since each reroll burns a card later rounds could offer (Nico 2026-12-06)", () => {
+    const offered = [{ id: 100 }, { id: 110 }, { id: 111 }];
+    // first round: nothing in the pool beats the best card, and every draw would be gone for the three rounds left
+    const first = rerollAdvice(picks, rankAugments(picks, "Ashe", [], {}), offered, []);
+    expect(first?.takeNow).toBe(true);
+    expect(first?.cards).toEqual({ 100: "take", 110: "keep", 111: "keep" });
+    expect(first?.action).toBe("keep");
+    // last round: nothing left to burn, so the other cards' rerolls are free again
+    const taken = [200, 201, 202];
+    const last = rerollAdvice(picks, rankAugments(picks, "Ashe", taken, {}), offered, taken);
+    expect(last?.takeNow).toBeUndefined();
+    expect(last?.cards?.[110]).toBe("reroll");
+    // rule off: the old free rerolls
+    RULES.rerollBurn.on = false;
+    try { expect(rerollAdvice(picks, rankAugments(picks, "Ashe", [], {}), offered, [])?.cards?.[110]).toBe("reroll"); } finally { RULES.rerollBurn.on = true; }
   });
 
   it("AP Ashe with Archmage follows the haste route for the loop augments taken, Hawkshot capped at its rank", () => {

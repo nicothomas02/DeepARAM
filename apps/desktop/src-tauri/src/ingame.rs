@@ -42,6 +42,10 @@ const AWAY_WAIT: Duration = Duration::from_millis(1000);
 const CLICK_EVERY: Duration = Duration::from_millis(40);
 /// At most this many card reads are kept per game for sharing (a game has 4-6 screens of up to 4 reads each).
 const MAX_READS: usize = 60;
+/// Stats!, Stats on Stats! and Stats on Stats on Stats! (augment-names.json): their anvils open right after the pick.
+const STATS_AUGMENTS: [i64; 3] = [1404, 1403, 1402];
+/// How long after a Stats! pick its anvils may still be picked (tracker seconds; estimated).
+const STATS_WINDOW: f64 = 60.0;
 
 #[derive(Default)]
 pub struct State {
@@ -73,6 +77,9 @@ pub struct State {
     /// True Damage: anvils the buff bar shows queued for the next death (anvilbar.rs), and those owed since a death
     anvil_bar: Option<u32>,
     anvil_queued: u32,
+    /// Stats! augments taken so far, and until when (tracker clock) the anvils they give may be picked
+    stat_picks: usize,
+    stats_until: f64,
     /// Elixirs running: which, and when each runs out (app clock; they last 3 minutes and stack across types).
     elixirs: Vec<(&'static str, f64)>,
     /// The last HUD check's answer (hud.rs): a pick is marked from the HUD only when two checks in a row agree.
@@ -393,6 +400,8 @@ fn start(app: &AppHandle, agent: &ureq::Agent, game_time: f64) -> bool {
         s.anvil = crate::anvil::Watch::default();
         s.anvil_bar = None;
         s.anvil_queued = 0;
+        s.stat_picks = 0;
+        s.stats_until = f64::NEG_INFINITY;
         s.elixirs.clear();
         s.hud_seen = None;
         s.tip_seen = None;
@@ -728,8 +737,18 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
         if let Some(a) = &active {
             let gold = a.get("currentGold").and_then(Value::as_f64).unwrap_or(0.0);
             let lvl = a.get("level").and_then(Value::as_u64).unwrap_or(level);
-            let round = !s.track.round_cards().is_empty();
-            let open = dead || now < s.anvil_until || round || s.anvil_owed > 0 || s.anvil_queued > 0;
+            // Anvils come from the shop, from the Stats! augments, and from True Damage's orbs on a death. A stat
+            // jump is read as a shard only while one of those can be up: on any death, or for 90 s after any
+            // augment screen, kit buffs (Irelia's passive attack speed, Neeko's W move speed, Phenomenal Evil's AP)
+            // were logged as 12 of the 13 shards on 2026-12-06.
+            let stat_picks = s.track.picked.iter().filter(|a| STATS_AUGMENTS.contains(*a)).count();
+            if stat_picks > s.stat_picks {
+                s.stats_until = now + STATS_WINDOW;
+                s.anvil_until = s.anvil_until.max(s.stats_until);
+            }
+            s.stat_picks = stat_picks;
+            let round = now < s.stats_until;
+            let open = now < s.anvil_until || s.anvil_owed > 0 || s.anvil_queued > 0;
             for seen in s.anvil.tick(gold, items, lvl, crate::anvil::stats_of(a), open) {
                 match seen {
                     crate::anvil::Seen::Bought(n) => {

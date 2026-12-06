@@ -453,5 +453,13 @@
  "Not compared": "ไม่ได้เปรียบเทียบ",
  "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "ตัวจำลองปรับบิลด์ปกติแบบเดียวกันไม่ได้ จึงไม่มีสิ่งที่เทียบกันได้อย่างเท่าเทียม",
  "Best matchups: the 5% of enemy teams that suit the build most.": "แมตช์อัพที่ดีที่สุด: 5% ของทีมศัตรูที่เข้าทางบิลด์มากที่สุด",
- "{n} styles": "{n} สไตล์"
+ "{n} styles": "{n} สไตล์",
+ "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "การโจมตีเพิ่มเติมของ {1} ใช้เอฟเฟกต์ On-Hit {2} จึงทำงานบ่อยขึ้น",
+ "{1}'s Move Speed feeds {2}'s bonus.": "ความเร็วเคลื่อนที่จาก {1} เพิ่มโบนัสของ {2}",
+ "Combo": "คอมโบ",
+ "Both offered": "ได้รับเสนอทั้งคู่",
+ "Only": "เฉพาะ",
+ "Built around": "สร้างรอบ",
+ "Average with only this augment of the pair": "ค่าเฉลี่ยเมื่อมีเพียงออคเมนต์นี้จากคู่",
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "สิ่งที่ออคเมนต์ทั้งสองเพิ่มเมื่อมีด้วยกันเกินกว่าแต่ละอันเดี่ยว ๆ: จำลองแล้วปรับลดตามที่เกมจริงแสดง"
 }

@@ -582,19 +582,21 @@ def test_anivia_storm_stays_where_it_was_placed(run_json):
     """Glacial Storm is placed on the target's spot and stays there (wiki), dealing half its rate while it forms
     and 300% after; it ends when no enemy has been in it for a second, on hard crowd control, beyond its tether
     or without mana. It used to follow the target at x2.5 and was about a third of Anivia's damage, which put her
-    +12.5 points of team damage over real games. It still deals damage, but Frostbite now leads by far."""
+    +12.5 points of team damage over real games. It still deals damage, but Frostbite now leads by far. Since enemies
+    run once low (flee_hp 0.4, 2026-12-05) Frostbite's lead is smaller (E 0.30, R 0.17 at seed 4), and Anivia's
+    simulated team share moved from 23.8% to 19.4% against 18.2% in real games."""
     s = summary(run_json("mayhem_sim", ["--champ", "Anivia", "--set", "team_size=5", "--trials", "200", "--seed", "4", "--json"]))
     src = s["share_by_source"]
     assert 0.02 < src["R"] < 0.2
-    assert src["E"] > 3 * src["R"]
+    assert src["E"] > 1.5 * src["R"]
 
 
 def test_casters_attack_at_their_own_measured_rate(run_json):
     """Casters' basic attacks follow each champion's own real games (Nico 2026-11-29: some poke from range, others
     weave attacks between abilities). Range doesn't predict it, so champions whose archived attack damage was clearly
     off at the caster rate (0.4) carry their own kit attack_rate. Simple mode (realistic=0) uses every attack window,
-    so going from Realistic to Simple adds more basic-attack damage for Vel'Koz (0.25) and Ahri (0.4, matched by her
-    games) than for Swain (0.79). Measured as basic-attack damage per second, not its share: Simple mode's other
+    so going from Realistic to Simple adds more basic-attack damage for Vel'Koz and Ahri (the caster rate 0.4; Vel'Koz's
+    own 0.25 was reset 2026-12-04 after it failed a split-half re-test) than for Swain (0.79). Measured as basic-attack damage per second, not its share: Simple mode's other
     switches move the rest of the damage too (on the 30 Hz tick a share ordered Ahri over Vel'Koz). One fixed build for
     both modes: with the build search each mode could pick other augments (Heavy is the Crown over Forged by the
     Master moved Ahri's ratio from 2.1 to 1.6), which measured the search, not the attack rate."""
@@ -603,9 +605,9 @@ def test_casters_attack_at_their_own_measured_rate(run_json):
                                             "--set", f"realistic={realistic}", "--trials", "150", "--seed", "4", "--json"]))
         return s["share_by_source"]["Basic attacks"] * s["mean_dps"]
     kit = {c["id"]: (c.get("kit") or {}).get("effects", {}).get("attack_rate") for c in load_json(DATA_DIR / "champions.json")["champions"]}
-    assert kit["Swain"] > 0.6 and kit["Velkoz"] < 0.3 and not kit["Ahri"]
+    assert kit["Swain"] > 0.6 and not kit["Velkoz"] and not kit["Ahri"]
     more = {c: attacks(c, 0) / attacks(c, 1) for c in ("Velkoz", "Ahri", "Swain")}
-    # With the build fixed: Vel'Koz 3.3x, Ahri 2.0x, Swain 1.2x (2026-11-30, seeds 4 and 5).
+    # With the build fixed: Vel'Koz 2.2x, Ahri 2.0x, Swain 1.2x (2026-12-04, seed 4; Vel'Koz was 3.3x at 0.25).
     assert min(more["Velkoz"], more["Ahri"]) > 1.4 * more["Swain"]
 
 

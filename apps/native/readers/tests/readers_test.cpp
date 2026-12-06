@@ -16,6 +16,7 @@ struct Script {
   double clock = 0;
   std::vector<Line> lines;  // what the card area shows
   bool fail = false;
+  double cost = 0, setup = 0;  // what the next captures take on the clock, and how much of it is setup
 };
 
 class FakePlatform : public Platform {
@@ -28,6 +29,8 @@ class FakePlatform : public Platform {
     return true;
   }
   bool capture(int, int, int w, int h, int, int, Picture* out) override {
+    s_->clock += s_->cost;
+    out->waited = s_->setup;
     if (s_->fail) return false;
     out->w = w;
     out->h = h;
@@ -183,6 +186,38 @@ int main() {
     rc.stop();
     CHECK(chat);
     CHECK(ended);
+  }
+  {
+    // a game's first read sets up the capture (2026-12-06: 140-1,008 ms in every game): that setup isn't counted
+    // against the 50 ms limit, so the round is still read; a slow read with no setup still makes the readers quiet
+    Script q;
+    std::vector<ReaderEvent> got;
+    Readers rq(o, [&](const ReaderEvent& e) { got.push_back(e); }, std::make_unique<FakePlatform>(&q));
+    auto quiet = [&] {
+      for (auto& e : got)
+        if (e.kind == ReaderEvent::Kind::Health && e.line.find("\"quiet\"") != std::string::npos) return true;
+      return false;
+    };
+    q.clock = 50;
+    rq.on_live(live(5, 3, true));
+    q.lines = {{"Can't Touch This", 576, 400, 180, 24}, {"Ethereal Weapon", 960, 400, 180, 24},
+               {"Mystic Punch", 1344, 400, 180, 24}};
+    q.cost = 0.42, q.setup = 0.40;
+    rq.scan_now();
+    q.cost = 0.01, q.setup = 0;
+    for (int k = 0; k < 3; ++k) {
+      q.clock += 0.3;
+      rq.scan_now();
+    }
+    bool offered = false;
+    for (auto& e : got)
+      if (e.kind == ReaderEvent::Kind::Offer) offered = true;
+    CHECK(offered);
+    CHECK(!quiet());
+    q.cost = 0.08;
+    q.clock += 0.3;
+    rq.scan_now();
+    CHECK(quiet());
   }
   return done("readers");
 }

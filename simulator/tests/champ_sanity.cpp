@@ -227,7 +227,9 @@ int main(int argc, char** argv) {
 
         // Garen's Decisive Strike resets his attack timer: some attack starts sooner after the one
         // before than his attack speed allows on its own.
-        const Library calm = Library::load(rules, {{"enemy_damage_scale", 0.05}});
+        // Enemies stand and fight here (flee_hp 0), so the gaps measure the reset, not a chase.
+        Library calm = Library::load(rules, {{"enemy_damage_scale", 0.05}});
+        calm.rules.fleeHp = 0;
         const ChampionKit& gk = *calm.find("Garen");
         const FightTrace rt = traceFight(calm, gk, Build{{"trinity"}, {}}, calm.scenarioFor(gk), 2);
         std::vector<double> starts;
@@ -361,8 +363,12 @@ int main(int argc, char** argv) {
         }
         // Ability debuffs on enemies (League wiki): Wall of Pain cuts Magic Resist by 25% for 5 s;
         // Hemoplague makes enemies take 10% more damage for 4 s, its own burst included.
+        // Enemies stand and fight (flee_hp 0): a debuff that brings them low sooner also sends them running sooner,
+        // which isn't what these checks measure.
+        Library stay = Library::load(argc > 1 ? argv[1] : "data/mayhem_rules.json");
+        stay.rules.fleeHp = 0;
         auto dpsOf = [&](const ChampionKit& c) {
-            return summarize(runTrials(lib, c, cap, lib.scenarioFor(c), 0, 300)).meanDps;
+            return summarize(runTrials(stay, c, cap, stay.scenarioFor(c), 0, 300)).meanDps;
         };
         auto withoutDebuff = [](ChampionKit c, char slot) {
             for (auto& a : c.abilities)

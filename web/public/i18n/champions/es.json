@@ -453,5 +453,13 @@
  "Not compared": "Sin comparar",
  "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "El simulador no puede ajustar la build habitual de la misma forma, así que no hay nada equivalente con lo que comparar",
  "Best matchups: the 5% of enemy teams that suit the build most.": "Mejores enfrentamientos: el 5 % de equipos rivales que mejor le van a la build.",
- "{n} styles": "{n} estilos"
+ "{n} styles": "{n} estilos",
+ "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "Los golpes extra de {1} aplican efectos al impacto, así que {2} se activa más a menudo.",
+ "{1}'s Move Speed feeds {2}'s bonus.": "La velocidad de movimiento de {1} alimenta la bonificación de {2}.",
+ "Combo": "Combo",
+ "Both offered": "Ambos ofrecidos",
+ "Only": "Solo",
+ "Built around": "Construido en torno a",
+ "Average with only this augment of the pair": "Media solo con este aumento del par",
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Lo que los dos aumentos suman juntos más allá de cada uno solo: simulado y reducido a lo que muestran las partidas reales."
 }

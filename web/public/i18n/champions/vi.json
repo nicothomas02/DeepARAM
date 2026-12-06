@@ -63,7 +63,7 @@
  "Stat": "Chỉ số",
  "Style": "Lối",
  "Summoner spells": "Phép bổ trợ",
- "Synergy": "Hiệp lực",
+ "Synergy": "Cộng hưởng",
  "Synergy: how much more the pair wins together than the two do on their own.": "Hiệp lực: cặp đôi thắng nhiều hơn bao nhiêu khi đi cùng so với từng người riêng.",
  "Tank": "Đỡ Đòn",
  "Teammate": "Đồng đội",
@@ -453,5 +453,13 @@
  "Not compared": "Không so sánh",
  "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "Trình mô phỏng không thể tinh chỉnh lối lên đồ thường dùng theo cùng cách nên không có gì tương đương để so sánh",
  "Best matchups: the 5% of enemy teams that suit the build most.": "Kèo tốt nhất: 5% đội đối thủ hợp với lối lên đồ nhất.",
- "{n} styles": "{n} lối chơi"
+ "{n} styles": "{n} lối chơi",
+ "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "Các đòn thêm của {1} áp dụng hiệu ứng trên đòn đánh, nên {2} kích hoạt thường xuyên hơn.",
+ "{1}'s Move Speed feeds {2}'s bonus.": "Tốc độ di chuyển từ {1} tăng phần thưởng của {2}.",
+ "Combo": "Combo",
+ "Both offered": "Được đề xuất cả hai",
+ "Only": "Chỉ",
+ "Built around": "Xoay quanh",
+ "Average with only this augment of the pair": "Trung bình khi chỉ có lõi này của cặp",
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Phần hai lõi cộng thêm khi đi cùng nhau so với từng cái riêng: mô phỏng, thu nhỏ theo những gì trận thật cho thấy."
 }

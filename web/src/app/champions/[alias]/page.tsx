@@ -1064,6 +1064,41 @@ export default async function ChampionPage({
             )}
           </div>
         </div>
+        {f.combo && f.synergy != null && (
+          // Combo playstyle (research/augment-pairs): the pair it is built around, what the pair adds beyond the two
+          // alone (simulated, scaled to what real games show), how often a game offers both, and the build with only one.
+          <div className="cp-mini cp-fun-nums cp-fun-combo">
+            <small>
+              <T ns={NS}>Built around</T>
+            </small>
+            {f.combo.map((a) =>
+              a.icon ? (
+                <TipButton key={a.id} className="cp-unlock" parts={[{ augment: a.id, en: a.name }]}>
+                  <img className="cp-icon round" src={a.icon} alt="" width={28} height={28} loading="lazy" />
+                </TipButton>
+              ) : null,
+            )}
+            <TipButton className="cp-fun-num" parts={[{ t: "What the two augments add together beyond each alone: simulated, scaled down to what real games show." }]}>
+              <b className="up">+{f.synergyLow ?? f.synergy}%</b> <small><T ns={NS}>Synergy</T></small>
+            </TipButton>
+            {f.bothOffered != null && (
+              <span className="cp-fun-num">
+                <b>{Math.max(1, Math.round(100 * f.bothOffered))}%</b> <small><T ns={NS}>Both offered</T></small>
+              </span>
+            )}
+            {compared &&
+              f.verdict !== "tech" &&
+              f.ifOnly &&
+              f.combo.map((a) =>
+                f.ifOnly![String(a.id)] != null ? (
+                  <TipButton key={`only-${a.id}`} className="cp-fun-num" parts={[{ t: "Average with only this augment of the pair" }, { augment: a.id, en: a.name }]}>
+                    <b className={f.ifOnly![String(a.id)] < 0 ? "down" : "up"}>{signedPct(f.ifOnly![String(a.id)])}</b> <small><T ns={NS}>Only</T></small>{" "}
+                    {a.icon && <img className="cp-icon round" src={a.icon} alt={a.name} width={18} height={18} loading="lazy" />}
+                  </TipButton>
+                ) : null,
+              )}
+          </div>
+        )}
         {spellsTileOf(true)}
         {skillTile(bestSkill, true)}
       </>
@@ -1082,11 +1117,11 @@ export default async function ChampionPage({
   }));
   for (const f of funTabs)
     buildTabs.push({
-      key: f.style,
-      label: ARCH_LABEL[f.style] ?? f.style,
-      style: f.style,
+      key: f.key,
+      label: f.combo ? "Combo" : (ARCH_LABEL[f.style] ?? f.style),
+      style: f.combo ? undefined : f.style,
       projected: true,
-      marks: [{ kind: "estimated", parts: [{ t: "Projected" }, { t: VERDICT_LABEL[f.verdict] }, { t: "The simulator's path, not tested in real games yet." }] }],
+      marks: [{ kind: "estimated", parts: [{ t: "Projected" }, ...(f.combo ?? []).map((a) => ({ augment: a.id, en: a.name })), { t: VERDICT_LABEL[f.verdict] }, { t: "The simulator's path, not tested in real games yet." }] }],
       panel: funPanel(f),
     });
   // The glance row follows the card's default tab: its DeepBuild path, starter, skill order and augments.
