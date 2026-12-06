@@ -82,3 +82,18 @@ def test_damage_tabs_on_support_and_tank_champions_score_as_damage():
     assert pp.own_role("enchanter", "support") == "support"
     assert pp.own_role("", "support") == "support"
     assert pp.own_role("crit", "marksman") == "marksman"
+
+
+def test_no_shift_line_when_the_tab_and_default_score_differently():
+    pp = _preview()
+    runs = {}
+    for side, dmg in (("live", (1000, 1000)), ("pbe", (1000, 800))):
+        for s in pp.SITE_SEEDS:
+            runs[(0, None, side, s)] = {"damage_per_fight": dmg[0] + s}
+            runs[(1, None, side, s)] = {"damage_per_fight": dmg[1] + s}
+    score = lambda a, b, role: 100 * (b["damage_per_fight"] / a["damage_per_fight"] - 1)  # noqa: E731
+    builds = [{"i": 0, "role": "support", "own_role": "support", "out": {"style": "enchanter", "default": True}},
+              {"i": 1, "role": "support", "own_role": "marksman", "out": {"style": "crit", "default": False}}]
+    rows = pp.site_case("Senna", builds, None, runs, score, lambda se: max(1.0, 2 * se))
+    assert rows[1]["change_counts"] and rows[1]["change_pct"] < 0
+    assert not rows[1]["vs_default"]["shift_counts"]
