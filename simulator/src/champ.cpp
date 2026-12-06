@@ -5882,8 +5882,16 @@ private:
             if (get(f, "trig_root") > 0) rootEnemy(*h, get(f, "trig_root"));  // Frost Wraith: held in place, still acts
         }
         const double shield = amountOf(f, "trig_shield_", nullptr) * scale * hsp_;
-        if (shield > 0) produced(shield, true), addShield(shield, std::max(shieldFor, get(f, "trig_shield_duration")), 'I',
-                                  get(f, "trig_shield_refresh") > 0 ? static_cast<const void*>(&f) : nullptr);
+        if (shield > 0) {
+            // A refreshing shield (Rite of Ruin) replaces what's left of the old one, so only the top-up is new.
+            const void* refresh = get(f, "trig_shield_refresh") > 0 ? static_cast<const void*>(&f) : nullptr;
+            double left = 0;
+            if (refresh)
+                for (const auto& sh : shields_)
+                    if (sh.src == refresh && t_ < sh.until) left += sh.amount / std::max(1e-9, ch_.mayhemShielding);
+            produced(std::max(0.0, shield - left), true);
+            addShield(shield, std::max(shieldFor, get(f, "trig_shield_duration")), 'I', refresh);
+        }
         if (inner > 0 && get(f, "trig_cd_cut_per_outer") > 0 && !boltEmpower_)  // each enemy on the outer edge shortens the cooldown
             (e && get(f, "trig_per_target") > 0 ? tr.perTarget[e->uid] : tr.readyAt) = t_ + std::max(get(f, "trig_cd_min"), get(f, "trig_cd") * (1.0 - get(f, "trig_cd_cut_per_outer") * outer));
         const double missingHeal = get(f, "trig_heal_missing") * (maxHp_ - myHp_) * (inner > 0 ? outer : 1);
