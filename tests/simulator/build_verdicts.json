@@ -45,8 +45,8 @@
   "role": "support",
   "augment": null,
   "winner": "alt",
-  "margin": 22.8,
-  "se": 0.28,
+  "margin": 23.5,
+  "se": 0.19,
   "seeds": [
    7,
    8,
@@ -61,12 +61,12 @@
     "Annie"
    ],
    "items": [
-    "blackfire",
     "flowing_water",
     "liandrys",
     "malignance",
     "moonstone",
     "rabadons",
+    "rod_of_ages",
     "shadowflame",
     "sorcerers",
     "stormsurge",
@@ -94,15 +94,15 @@
      6616,
      2526,
      3118,
-     2503
+     6657
     ]
    ]
   },
   "role": "support",
   "augment": null,
   "winner": "alt",
-  "margin": 34.3,
-  "se": 0.58,
+  "margin": 32.3,
+  "se": 2.35,
   "seeds": [
    7,
    8,
@@ -615,8 +615,8 @@
   "role": "tank",
   "augment": null,
   "winner": "alt",
-  "margin": 4.2,
-  "se": 0.46,
+  "margin": 2.9,
+  "se": 0.38,
   "seeds": [
    7,
    8,
@@ -631,11 +631,11 @@
     "Galio"
    ],
    "items": [
-    "atmas",
+    "deaths_dance",
+    "endless_hunger",
     "heartsteel",
     "hollow_radiance",
     "mercurys",
-    "shojin",
     "steraks",
     "thornmail",
     "unending_despair",
@@ -659,9 +659,9 @@
     "fighter best",
     [
      3111,
-     3161,
-     3039,
+     2517,
      3053,
+     6333,
      3084,
      2502
     ]
@@ -670,8 +670,8 @@
   "role": "tank",
   "augment": null,
   "winner": "alt",
-  "margin": 12.9,
-  "se": 0.43,
+  "margin": 107.1,
+  "se": 2.86,
   "seeds": [
    7,
    8,
@@ -1006,8 +1006,8 @@
   "role": "support",
   "augment": null,
   "winner": "alt",
-  "margin": 47.9,
-  "se": 0.53,
+  "margin": 48.6,
+  "se": 0.17,
   "seeds": [
    7,
    8,
@@ -1063,8 +1063,8 @@
   "role": "support",
   "augment": null,
   "winner": "alt",
-  "margin": 52.6,
-  "se": 1.07,
+  "margin": 50.2,
+  "se": 1.39,
   "seeds": [
    7,
    8,
@@ -2953,8 +2953,8 @@
   "role": "support",
   "augment": null,
   "winner": "alt",
-  "margin": 11.0,
-  "se": 0.86,
+  "margin": 41.0,
+  "se": 0.35,
   "seeds": [
    7,
    8,
@@ -2971,7 +2971,6 @@
    "items": [
     "archangels",
     "cosmic_drive",
-    "imperial_mandate",
     "ionian",
     "ludens",
     "malignance",
@@ -2999,18 +2998,18 @@
     [
      3158,
      2526,
-     4005,
+     6657,
      3118,
      4645,
-     6657
+     3089
     ]
    ]
   },
   "role": "support",
   "augment": null,
   "winner": "alt",
-  "margin": 19.8,
-  "se": 0.81,
+  "margin": 47.2,
+  "se": 0.41,
   "seeds": [
    7,
    8,
@@ -3063,8 +3062,65 @@
   "role": "tank",
   "augment": null,
   "winner": "main",
-  "margin": -5.2,
-  "se": 0.25,
+  "margin": -4.5,
+  "se": 0.38,
+  "seeds": [
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "id": "Singed:tank-vs-ap best:no_mana_no_problem",
+  "objects": {
+   "champions": [
+    "Singed"
+   ],
+   "items": [
+    "archangels",
+    "blackfire",
+    "heartsteel",
+    "liandrys",
+    "mercurys",
+    "riftmaker",
+    "rod_of_ages",
+    "rylais",
+    "winters_approach"
+   ],
+   "augments": [
+    "no_mana_no_problem"
+   ]
+  },
+  "builds": {
+   "main": [
+    "tank",
+    [
+     3111,
+     3116,
+     6653,
+     3119,
+     4633,
+     3084
+    ]
+   ],
+   "alt": [
+    "ap best",
+    [
+     3111,
+     6657,
+     2503,
+     3116,
+     4633,
+     3003
+    ]
+   ]
+  },
+  "role": "tank",
+  "augment": "no_mana_no_problem",
+  "winner": "main",
+  "margin": -4.7,
+  "se": 0.11,
   "seeds": [
    7,
    8,
@@ -3079,11 +3135,11 @@
     "Singed"
    ],
    "items": [
-    "bloodletters",
+    "archangels",
+    "blackfire",
     "heartsteel",
     "liandrys",
     "mercurys",
-    "morellonomicon",
     "riftmaker",
     "rod_of_ages",
     "rylais",
@@ -3108,18 +3164,18 @@
     [
      3111,
      6657,
-     3165,
+     2503,
      3116,
      4633,
-     8010
+     3003
     ]
    ]
   },
   "role": "tank",
   "augment": null,
-  "winner": "main",
-  "margin": -1.7,
-  "se": 0.36,
+  "winner": "alt",
+  "margin": 4.8,
+  "se": 1.12,
   "seeds": [
    7,
    8,
@@ -3175,8 +3231,8 @@
   "role": "support",
   "augment": null,
   "winner": "alt",
-  "margin": 40.6,
-  "se": 0.3,
+  "margin": 47.3,
+  "se": 0.21,
   "seeds": [
    7,
    8,
@@ -4583,8 +4639,63 @@
   "role": "support",
   "augment": null,
   "winner": "main",
-  "margin": -39.6,
-  "se": 0.5,
+  "margin": -37.4,
+  "se": 1.84,
+  "seeds": [
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "id": "Janna:enchanter-vs-ap best:purist_caster",
+  "objects": {
+   "champions": [
+    "Janna"
+   ],
+   "items": [
+    "ardent_censer",
+    "dawncore",
+    "flowing_water",
+    "imperial_mandate",
+    "ionian",
+    "moonstone",
+    "whispering_circlet"
+   ],
+   "augments": [
+    "purist_caster"
+   ]
+  },
+  "builds": {
+   "main": [
+    "enchanter",
+    [
+     3158,
+     3504,
+     6617,
+     6621,
+     2526,
+     4005
+    ]
+   ],
+   "alt": [
+    "ap best",
+    [
+     3158,
+     4005,
+     3504,
+     6621,
+     6617,
+     6616
+    ]
+   ]
+  },
+  "role": "support",
+  "augment": "purist_caster",
+  "winner": "main",
+  "margin": -1.0,
+  "se": 0.24,
   "seeds": [
    7,
    8,
@@ -4605,7 +4716,6 @@
     "imperial_mandate",
     "ionian",
     "moonstone",
-    "rabadons",
     "whispering_circlet"
    ],
    "augments": [
@@ -4628,8 +4738,8 @@
     "ap best",
     [
      3158,
+     4005,
      3504,
-     3089,
      6621,
      6617,
      6616
@@ -4639,8 +4749,8 @@
   "role": "support",
   "augment": "juiced",
   "winner": "alt",
-  "margin": 2.6,
-  "se": 0.15,
+  "margin": 2.9,
+  "se": 0.05,
   "seeds": [
    7,
    8,
@@ -4661,7 +4771,6 @@
     "imperial_mandate",
     "ionian",
     "moonstone",
-    "rabadons",
     "whispering_circlet"
    ],
    "augments": [
@@ -4684,8 +4793,8 @@
     "ap best",
     [
      3158,
+     4005,
      3504,
-     3089,
      6621,
      6617,
      6616
@@ -4695,8 +4804,8 @@
   "role": "support",
   "augment": "no_mana_no_problem",
   "winner": "alt",
-  "margin": 1.2,
-  "se": 0.25,
+  "margin": 1.8,
+  "se": 0.33,
   "seeds": [
    7,
    8,
@@ -6012,8 +6121,8 @@
   "role": "tank",
   "augment": null,
   "winner": "main",
-  "margin": -21.2,
-  "se": 0.49,
+  "margin": -15.9,
+  "se": 0.44,
   "seeds": [
    7,
    8,
@@ -6022,7 +6131,7 @@
   ]
  },
  {
-  "id": "Blitzcrank:tank-vs-ap best:none",
+  "id": "Blitzcrank:tank-vs-ap best:adapt",
   "objects": {
    "champions": [
     "Blitzcrank"
@@ -6040,7 +6149,9 @@
     "warmogs",
     "winters_approach"
    ],
-   "augments": []
+   "augments": [
+    "adapt"
+   ]
   },
   "builds": {
    "main": [
@@ -6059,18 +6170,195 @@
     [
      3111,
      4629,
-     4005,
      3003,
+     4005,
      3118,
      6655
     ]
    ]
   },
   "role": "tank",
-  "augment": null,
+  "augment": "adapt",
   "winner": "main",
-  "margin": -9.8,
-  "se": 0.59,
+  "margin": -1.5,
+  "se": 0.5,
+  "seeds": [
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "id": "Blitzcrank:tank-vs-ap best:juiced",
+  "objects": {
+   "champions": [
+    "Blitzcrank"
+   ],
+   "items": [
+    "archangels",
+    "cosmic_drive",
+    "heartsteel",
+    "imperial_mandate",
+    "kaenic",
+    "ludens",
+    "malignance",
+    "mercurys",
+    "thornmail",
+    "warmogs",
+    "winters_approach"
+   ],
+   "augments": [
+    "juiced"
+   ]
+  },
+  "builds": {
+   "main": [
+    "tank",
+    [
+     3111,
+     2504,
+     3075,
+     3083,
+     3084,
+     3119
+    ]
+   ],
+   "alt": [
+    "ap best",
+    [
+     3111,
+     4629,
+     3003,
+     4005,
+     3118,
+     6655
+    ]
+   ]
+  },
+  "role": "tank",
+  "augment": "juiced",
+  "winner": "main",
+  "margin": -1.3,
+  "se": 0.61,
+  "seeds": [
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "id": "Blitzcrank:tank-vs-ap best:no_mana_no_problem",
+  "objects": {
+   "champions": [
+    "Blitzcrank"
+   ],
+   "items": [
+    "archangels",
+    "cosmic_drive",
+    "heartsteel",
+    "imperial_mandate",
+    "kaenic",
+    "ludens",
+    "malignance",
+    "mercurys",
+    "thornmail",
+    "warmogs",
+    "winters_approach"
+   ],
+   "augments": [
+    "no_mana_no_problem"
+   ]
+  },
+  "builds": {
+   "main": [
+    "tank",
+    [
+     3111,
+     2504,
+     3075,
+     3083,
+     3084,
+     3119
+    ]
+   ],
+   "alt": [
+    "ap best",
+    [
+     3111,
+     4629,
+     3003,
+     4005,
+     3118,
+     6655
+    ]
+   ]
+  },
+  "role": "tank",
+  "augment": "no_mana_no_problem",
+  "winner": "main",
+  "margin": -5.0,
+  "se": 0.47,
+  "seeds": [
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "id": "Blitzcrank:tank-vs-ap best:purist_caster",
+  "objects": {
+   "champions": [
+    "Blitzcrank"
+   ],
+   "items": [
+    "archangels",
+    "cosmic_drive",
+    "heartsteel",
+    "imperial_mandate",
+    "kaenic",
+    "ludens",
+    "malignance",
+    "mercurys",
+    "thornmail",
+    "warmogs",
+    "winters_approach"
+   ],
+   "augments": [
+    "purist_caster"
+   ]
+  },
+  "builds": {
+   "main": [
+    "tank",
+    [
+     3111,
+     2504,
+     3075,
+     3083,
+     3084,
+     3119
+    ]
+   ],
+   "alt": [
+    "ap best",
+    [
+     3111,
+     4629,
+     3003,
+     4005,
+     3118,
+     6655
+    ]
+   ]
+  },
+  "role": "tank",
+  "augment": "purist_caster",
+  "winner": "main",
+  "margin": -2.4,
+  "se": 0.6,
   "seeds": [
    7,
    8,
@@ -6126,8 +6414,8 @@
   "role": "support",
   "augment": null,
   "winner": "alt",
-  "margin": 26.1,
-  "se": 0.24,
+  "margin": 5.5,
+  "se": 0.12,
   "seeds": [
    7,
    8,
@@ -6183,8 +6471,8 @@
   "role": "support",
   "augment": "no_mana_no_problem",
   "winner": "alt",
-  "margin": 3.8,
-  "se": 0.49,
+  "margin": 4.2,
+  "se": 0.56,
   "seeds": [
    7,
    8,
@@ -6199,7 +6487,6 @@
     "Malphite"
    ],
    "items": [
-    "archangels",
     "bandlepipes",
     "imperial_mandate",
     "knights_vow",
@@ -6233,15 +6520,15 @@
      3050,
      2524,
      4005,
-     3003
+     4645
     ]
    ]
   },
   "role": "support",
   "augment": null,
   "winner": "alt",
-  "margin": 5.5,
-  "se": 0.98,
+  "margin": 4.1,
+  "se": 0.9,
   "seeds": [
    7,
    8,
@@ -6644,8 +6931,8 @@
   "role": "tank",
   "augment": null,
   "winner": "main",
-  "margin": -14.6,
-  "se": 0.68,
+  "margin": -13.4,
+  "se": 0.71,
   "seeds": [
    7,
    8,
@@ -6660,9 +6947,9 @@
     "Maokai"
    ],
    "items": [
-    "archangels",
     "blackfire",
     "heartsteel",
+    "imperial_mandate",
     "liandrys",
     "malignance",
     "mercurys",
@@ -6693,7 +6980,7 @@
      2502,
      3065,
      3084,
-     3003,
+     4005,
      3083
     ]
    ]
@@ -6701,8 +6988,8 @@
   "role": "tank",
   "augment": null,
   "winner": "main",
-  "margin": -9.8,
-  "se": 0.77,
+  "margin": -8.2,
+  "se": 0.52,
   "seeds": [
    7,
    8,
@@ -7254,8 +7541,8 @@
   "role": "support",
   "augment": null,
   "winner": "alt",
-  "margin": 30.4,
-  "se": 0.59,
+  "margin": 31.5,
+  "se": 0.26,
   "seeds": [
    7,
    8,
@@ -7270,8 +7557,8 @@
     "Orianna"
    ],
    "items": [
+    "ardent_censer",
     "dawncore",
-    "flowing_water",
     "ludens",
     "moonstone",
     "rabadons",
@@ -7300,8 +7587,8 @@
     [
      3020,
      6617,
-     6616,
      3089,
+     3504,
      6621,
      2526
     ]
@@ -7310,8 +7597,8 @@
   "role": "support",
   "augment": null,
   "winner": "alt",
-  "margin": 34.2,
-  "se": 2.27,
+  "margin": 31.5,
+  "se": 2.19,
   "seeds": [
    7,
    8,
@@ -9330,8 +9617,8 @@
   "role": "marksman",
   "augment": null,
   "winner": "alt",
-  "margin": 48.6,
-  "se": 1.59,
+  "margin": 44.8,
+  "se": 1.78,
   "seeds": [
    7,
    8,
@@ -9349,11 +9636,11 @@
     "archangels",
     "botrk",
     "endless_hunger",
-    "infinity_edge",
     "ionian",
     "lich_bane",
     "lord_dominiks",
     "malignance",
+    "manamune",
     "rabadons",
     "shadowflame",
     "trinity"
@@ -9378,8 +9665,8 @@
      3158,
      3078,
      3153,
-     3031,
      2517,
+     3004,
      3036
     ]
    ]
@@ -9387,8 +9674,8 @@
   "role": "marksman",
   "augment": null,
   "winner": "alt",
-  "margin": 90.5,
-  "se": 4.03,
+  "margin": 76.4,
+  "se": 3.75,
   "seeds": [
    7,
    8,
@@ -10050,8 +10337,185 @@
   "role": "marksman",
   "augment": null,
   "winner": "main",
-  "margin": -20.3,
-  "se": 0.42,
+  "margin": -25.8,
+  "se": 0.84,
+  "seeds": [
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "id": "KogMaw:ap-vs-onhit best:double_tap",
+  "objects": {
+   "champions": [
+    "KogMaw"
+   ],
+   "items": [
+    "archangels",
+    "berserkers",
+    "botrk",
+    "dusk_and_dawn",
+    "lord_dominiks",
+    "rabadons",
+    "rageblade",
+    "runaans",
+    "shadowflame",
+    "sorcerers",
+    "wits_end"
+   ],
+   "augments": [
+    "double_tap"
+   ]
+  },
+  "builds": {
+   "main": [
+    "ap",
+    [
+     3020,
+     2510,
+     4645,
+     3089,
+     3124,
+     3003
+    ]
+   ],
+   "alt": [
+    "onhit best",
+    [
+     3006,
+     3124,
+     3153,
+     3036,
+     3085,
+     3091
+    ]
+   ]
+  },
+  "role": "marksman",
+  "augment": "double_tap",
+  "winner": "alt",
+  "margin": 19.7,
+  "se": 1.3,
+  "seeds": [
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "id": "KogMaw:ap-vs-onhit best:escapade",
+  "objects": {
+   "champions": [
+    "KogMaw"
+   ],
+   "items": [
+    "archangels",
+    "berserkers",
+    "botrk",
+    "dusk_and_dawn",
+    "lord_dominiks",
+    "rabadons",
+    "rageblade",
+    "runaans",
+    "shadowflame",
+    "sorcerers",
+    "wits_end"
+   ],
+   "augments": [
+    "escapade"
+   ]
+  },
+  "builds": {
+   "main": [
+    "ap",
+    [
+     3020,
+     2510,
+     4645,
+     3089,
+     3124,
+     3003
+    ]
+   ],
+   "alt": [
+    "onhit best",
+    [
+     3006,
+     3124,
+     3153,
+     3036,
+     3085,
+     3091
+    ]
+   ]
+  },
+  "role": "marksman",
+  "augment": "escapade",
+  "winner": "alt",
+  "margin": 24.3,
+  "se": 1.63,
+  "seeds": [
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "id": "KogMaw:ap-vs-onhit best:gift_of_the_drowned",
+  "objects": {
+   "champions": [
+    "KogMaw"
+   ],
+   "items": [
+    "archangels",
+    "berserkers",
+    "botrk",
+    "dusk_and_dawn",
+    "lord_dominiks",
+    "rabadons",
+    "rageblade",
+    "runaans",
+    "shadowflame",
+    "sorcerers",
+    "wits_end"
+   ],
+   "augments": [
+    "gift_of_the_drowned"
+   ]
+  },
+  "builds": {
+   "main": [
+    "ap",
+    [
+     3020,
+     2510,
+     4645,
+     3089,
+     3124,
+     3003
+    ]
+   ],
+   "alt": [
+    "onhit best",
+    [
+     3006,
+     3124,
+     3153,
+     3036,
+     3085,
+     3091
+    ]
+   ]
+  },
+  "role": "marksman",
+  "augment": "gift_of_the_drowned",
+  "winner": "alt",
+  "margin": 5.1,
+  "se": 1.59,
   "seeds": [
    7,
    8,
@@ -10106,127 +10570,9 @@
   },
   "role": "marksman",
   "augment": null,
-  "winner": "alt",
-  "margin": 10.0,
-  "se": 0.61,
-  "seeds": [
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
-  "id": "KogMaw:ap-vs-onhit best:adapt",
-  "objects": {
-   "champions": [
-    "KogMaw"
-   ],
-   "items": [
-    "archangels",
-    "berserkers",
-    "botrk",
-    "dusk_and_dawn",
-    "lord_dominiks",
-    "rabadons",
-    "rageblade",
-    "runaans",
-    "shadowflame",
-    "sorcerers",
-    "wits_end"
-   ],
-   "augments": [
-    "adapt"
-   ]
-  },
-  "builds": {
-   "main": [
-    "ap",
-    [
-     3020,
-     2510,
-     4645,
-     3089,
-     3124,
-     3003
-    ]
-   ],
-   "alt": [
-    "onhit best",
-    [
-     3006,
-     3124,
-     3153,
-     3036,
-     3085,
-     3091
-    ]
-   ]
-  },
-  "role": "marksman",
-  "augment": "adapt",
   "winner": "main",
-  "margin": -2.5,
-  "se": 0.6,
-  "seeds": [
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
-  "id": "KogMaw:ap-vs-onhit best:purist_caster",
-  "objects": {
-   "champions": [
-    "KogMaw"
-   ],
-   "items": [
-    "archangels",
-    "berserkers",
-    "botrk",
-    "dusk_and_dawn",
-    "lord_dominiks",
-    "rabadons",
-    "rageblade",
-    "runaans",
-    "shadowflame",
-    "sorcerers",
-    "wits_end"
-   ],
-   "augments": [
-    "purist_caster"
-   ]
-  },
-  "builds": {
-   "main": [
-    "ap",
-    [
-     3020,
-     2510,
-     4645,
-     3089,
-     3124,
-     3003
-    ]
-   ],
-   "alt": [
-    "onhit best",
-    [
-     3006,
-     3124,
-     3153,
-     3036,
-     3085,
-     3091
-    ]
-   ]
-  },
-  "role": "marksman",
-  "augment": "purist_caster",
-  "winner": "main",
-  "margin": -37.1,
-  "se": 0.39,
+  "margin": -2.6,
+  "se": 1.23,
   "seeds": [
    7,
    8,
@@ -10783,9 +11129,9 @@
   },
   "role": "fighter",
   "augment": null,
-  "winner": "main",
-  "margin": -8.0,
-  "se": 0.56,
+  "winner": "alt",
+  "margin": 4.1,
+  "se": 1.05,
   "seeds": [
    7,
    8,
@@ -10958,6 +11304,65 @@
   ]
  },
  {
+  "id": "Varus:onhit-vs-lethality:purist_caster",
+  "objects": {
+   "champions": [
+    "Varus"
+   ],
+   "items": [
+    "berserkers",
+    "botrk",
+    "collector",
+    "edge_of_night",
+    "hubris",
+    "manamune",
+    "nashors",
+    "rageblade",
+    "runaans",
+    "seryldas",
+    "terminus"
+   ],
+   "augments": [
+    "purist_caster"
+   ]
+  },
+  "builds": {
+   "main": [
+    "onhit",
+    [
+     3006,
+     3085,
+     3153,
+     3302,
+     3115,
+     3124
+    ]
+   ],
+   "alt": [
+    "lethality",
+    [
+     3006,
+     126697,
+     3004,
+     6694,
+     6676,
+     3814
+    ]
+   ]
+  },
+  "role": "marksman",
+  "augment": "purist_caster",
+  "winner": "alt",
+  "margin": 7.5,
+  "se": 0.87,
+  "seeds": [
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
   "id": "Varus:onhit-vs-crit:adapt",
   "objects": {
    "champions": [
@@ -11118,8 +11523,8 @@
   "role": "marksman",
   "augment": null,
   "winner": "main",
-  "margin": -53.3,
-  "se": 0.4,
+  "margin": -44.2,
+  "se": 1.1,
   "seeds": [
    7,
    8,
@@ -11163,18 +11568,18 @@
     [
      3006,
      3031,
-     3085,
+     3153,
      3036,
      6676,
-     3153
+     3085
     ]
    ]
   },
   "role": "marksman",
   "augment": null,
   "winner": "alt",
-  "margin": 31.5,
-  "se": 2.64,
+  "margin": 33.9,
+  "se": 1.42,
   "seeds": [
    7,
    8,
@@ -11220,18 +11625,18 @@
     [
      3006,
      3031,
-     3085,
+     3153,
      3036,
      6676,
-     3153
+     3085
     ]
    ]
   },
   "role": "marksman",
   "augment": "adapt",
   "winner": "main",
-  "margin": -18.1,
-  "se": 0.63,
+  "margin": -14.6,
+  "se": 1.46,
   "seeds": [
    7,
    8,
@@ -11557,9 +11962,9 @@
   },
   "role": "fighter",
   "augment": null,
-  "winner": "main",
-  "margin": -3.4,
-  "se": 0.69,
+  "winner": "alt",
+  "margin": 14.4,
+  "se": 2.3,
   "seeds": [
    7,
    8,
@@ -11568,23 +11973,24 @@
   ]
  },
  {
-  "id": "Hecarim:lethality-vs-fighter:escapade",
+  "id": "Hecarim:lethality-vs-ap:overflow",
   "objects": {
    "champions": [
     "Hecarim"
    ],
    "items": [
+    "archangels",
     "axiom_arc",
     "deaths_dance",
     "eclipse",
     "endless_hunger",
     "gluttonous",
     "hubris",
-    "manamune",
+    "rod_of_ages",
     "shojin"
    ],
    "augments": [
-    "escapade"
+    "overflow"
    ]
   },
   "builds": {
@@ -11600,134 +12006,22 @@
     ]
    ],
    "alt": [
-    "fighter",
+    "ap",
     [
      3008,
-     2517,
+     6657,
+     3003,
      3161,
-     6333,
-     3004,
-     6692
+     2517,
+     6333
     ]
    ]
   },
   "role": "fighter",
-  "augment": "escapade",
+  "augment": "overflow",
   "winner": "alt",
-  "margin": 7.7,
-  "se": 1.41,
-  "seeds": [
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
-  "id": "Hecarim:lethality-vs-fighter:gift_of_the_drowned",
-  "objects": {
-   "champions": [
-    "Hecarim"
-   ],
-   "items": [
-    "axiom_arc",
-    "deaths_dance",
-    "eclipse",
-    "endless_hunger",
-    "gluttonous",
-    "hubris",
-    "manamune",
-    "shojin"
-   ],
-   "augments": [
-    "gift_of_the_drowned"
-   ]
-  },
-  "builds": {
-   "main": [
-    "lethality",
-    [
-     3008,
-     126697,
-     6333,
-     2517,
-     6692,
-     6696
-    ]
-   ],
-   "alt": [
-    "fighter",
-    [
-     3008,
-     2517,
-     3161,
-     6333,
-     3004,
-     6692
-    ]
-   ]
-  },
-  "role": "fighter",
-  "augment": "gift_of_the_drowned",
-  "winner": "alt",
-  "margin": 2.2,
-  "se": 0.45,
-  "seeds": [
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
-  "id": "Hecarim:lethality-vs-fighter:purist_caster",
-  "objects": {
-   "champions": [
-    "Hecarim"
-   ],
-   "items": [
-    "axiom_arc",
-    "deaths_dance",
-    "eclipse",
-    "endless_hunger",
-    "gluttonous",
-    "hubris",
-    "manamune",
-    "shojin"
-   ],
-   "augments": [
-    "purist_caster"
-   ]
-  },
-  "builds": {
-   "main": [
-    "lethality",
-    [
-     3008,
-     126697,
-     6333,
-     2517,
-     6692,
-     6696
-    ]
-   ],
-   "alt": [
-    "fighter",
-    [
-     3008,
-     2517,
-     3161,
-     6333,
-     3004,
-     6692
-    ]
-   ]
-  },
-  "role": "fighter",
-  "augment": "purist_caster",
-  "winner": "alt",
-  "margin": 3.3,
-  "se": 0.8,
+  "margin": 4.2,
+  "se": 1.8,
   "seeds": [
    7,
    8,
@@ -11743,14 +12037,14 @@
    ],
    "items": [
     "axiom_arc",
+    "black_cleaver",
     "deaths_dance",
     "eclipse",
     "endless_hunger",
     "gluttonous",
     "hubris",
-    "mortal_reminder",
-    "shojin",
-    "trinity"
+    "manamune",
+    "shojin"
    ],
    "augments": []
   },
@@ -11772,17 +12066,17 @@
      3008,
      2517,
      3161,
-     6696,
-     3078,
-     3033
+     6333,
+     3004,
+     3071
     ]
    ]
   },
   "role": "fighter",
   "augment": null,
   "winner": "alt",
-  "margin": 18.6,
-  "se": 0.59,
+  "margin": 32.4,
+  "se": 2.26,
   "seeds": [
    7,
    8,
@@ -11836,8 +12130,8 @@
   "role": "fighter",
   "augment": null,
   "winner": "main",
-  "margin": -19.6,
-  "se": 1.29,
+  "margin": -15.8,
+  "se": 1.4,
   "seeds": [
    7,
    8,
@@ -11859,6 +12153,7 @@
     "endless_hunger",
     "gluttonous",
     "hubris",
+    "manamune",
     "shojin"
    ],
    "augments": []
@@ -11880,7 +12175,7 @@
     [
      3008,
      3071,
-     6696,
+     3004,
      3161,
      2517,
      6333
@@ -11890,8 +12185,8 @@
   "role": "fighter",
   "augment": null,
   "winner": "alt",
-  "margin": 15.0,
-  "se": 0.76,
+  "margin": 32.4,
+  "se": 2.26,
   "seeds": [
    7,
    8,
@@ -14020,8 +14315,8 @@
   "role": "support",
   "augment": null,
   "winner": "main",
-  "margin": -49.2,
-  "se": 0.77,
+  "margin": -124.9,
+  "se": 39.81,
   "seeds": [
    7,
    8,
@@ -14069,17 +14364,17 @@
      3006,
      3031,
      6676,
-     2523,
+     3004,
      3094,
-     3004
+     2523
     ]
    ]
   },
   "role": "support",
   "augment": null,
   "winner": "main",
-  "margin": -24.9,
-  "se": 0.43,
+  "margin": -35.3,
+  "se": 0.5,
   "seeds": [
    7,
    8,
@@ -14136,8 +14431,8 @@
   "role": "support",
   "augment": null,
   "winner": "main",
-  "margin": -15.9,
-  "se": 0.11,
+  "margin": -46.5,
+  "se": 0.24,
   "seeds": [
    7,
    8,
@@ -14152,17 +14447,17 @@
     "Senna"
    ],
    "items": [
-    "archangels",
     "ardent_censer",
     "berserkers",
     "blossoming_dawn",
     "dawncore",
     "diadem_of_songs",
     "echoes_of_helia",
+    "flowing_water",
     "moonstone",
-    "redemption",
     "statikk",
-    "swiftness"
+    "swiftness",
+    "void_staff"
    ],
    "augments": []
   },
@@ -14182,19 +14477,19 @@
     "ap best",
     [
      3006,
-     3107,
      6621,
-     3003,
+     3135,
      6620,
-     6617
+     6617,
+     6616
     ]
    ]
   },
   "role": "support",
   "augment": null,
   "winner": "main",
-  "margin": -1.3,
-  "se": 0.12,
+  "margin": -1.9,
+  "se": 0.23,
   "seeds": [
    7,
    8,
@@ -14251,8 +14546,8 @@
   "role": "support",
   "augment": null,
   "winner": "main",
-  "margin": -34.8,
-  "se": 0.32,
+  "margin": -40.9,
+  "se": 0.11,
   "seeds": [
    7,
    8,
@@ -14270,9 +14565,9 @@
     "ardent_censer",
     "berserkers",
     "blossoming_dawn",
+    "collector",
     "diadem_of_songs",
     "hexoptics",
-    "manamune",
     "moonstone",
     "rapid_firecannon",
     "statikk",
@@ -14298,19 +14593,19 @@
     "lethality best",
     [
      3006,
-     3004,
+     3094,
      6699,
      3142,
-     3094,
-     2523
+     2523,
+     6676
     ]
    ]
   },
   "role": "support",
   "augment": null,
   "winner": "main",
-  "margin": -22.4,
-  "se": 0.26,
+  "margin": -32.0,
+  "se": 0.31,
   "seeds": [
    7,
    8,
@@ -14473,8 +14768,8 @@
   "role": "assassin",
   "augment": null,
   "winner": "main",
-  "margin": -43.7,
-  "se": 0.17,
+  "margin": -42.5,
+  "se": 0.28,
   "seeds": [
    7,
    8,
@@ -15652,8 +15947,8 @@
   "role": "support",
   "augment": null,
   "winner": "alt",
-  "margin": 19.6,
-  "se": 0.19,
+  "margin": 20.9,
+  "se": 0.08,
   "seeds": [
    7,
    8,
@@ -15707,8 +16002,8 @@
   "role": "support",
   "augment": null,
   "winner": "alt",
-  "margin": 28.9,
-  "se": 0.31,
+  "margin": 31.1,
+  "se": 0.16,
   "seeds": [
    7,
    8,
@@ -15764,8 +16059,8 @@
   "role": "tank",
   "augment": null,
   "winner": "alt",
-  "margin": 19.3,
-  "se": 0.52,
+  "margin": 27.7,
+  "se": 2.16,
   "seeds": [
    7,
    8,
@@ -15783,10 +16078,10 @@
     "archangels",
     "cosmic_drive",
     "heartsteel",
-    "imperial_mandate",
+    "malignance",
     "mercurys",
-    "rabadons",
     "riftmaker",
+    "rod_of_ages",
     "thornmail",
     "unending_despair",
     "warmogs",
@@ -15810,10 +16105,10 @@
     "ap best",
     [
      3111,
-     4633,
+     3118,
      3003,
-     3089,
-     4005,
+     4633,
+     6657,
      4629
     ]
    ]
@@ -15821,8 +16116,8 @@
   "role": "tank",
   "augment": null,
   "winner": "alt",
-  "margin": 29.7,
-  "se": 1.12,
+  "margin": 35.1,
+  "se": 2.11,
   "seeds": [
    7,
    8,
@@ -16097,8 +16392,67 @@
   "role": "mage",
   "augment": null,
   "winner": "main",
-  "margin": -14.1,
-  "se": 0.59,
+  "margin": -17.6,
+  "se": 0.55,
+  "seeds": [
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "id": "Sylas:fighter-vs-ap best:adapt",
+  "objects": {
+   "champions": [
+    "Sylas"
+   ],
+   "items": [
+    "archangels",
+    "deaths_dance",
+    "dusk_and_dawn",
+    "endless_hunger",
+    "essence_reaver",
+    "manamune",
+    "mercurys",
+    "rabadons",
+    "riftmaker",
+    "rite_of_ruin",
+    "rod_of_ages"
+   ],
+   "augments": [
+    "adapt"
+   ]
+  },
+  "builds": {
+   "main": [
+    "fighter",
+    [
+     3111,
+     3508,
+     123430,
+     6333,
+     3004,
+     2517
+    ]
+   ],
+   "alt": [
+    "ap best",
+    [
+     3111,
+     3003,
+     2510,
+     3089,
+     4633,
+     6657
+    ]
+   ]
+  },
+  "role": "mage",
+  "augment": "adapt",
+  "winner": "alt",
+  "margin": 3.8,
+  "se": 0.66,
   "seeds": [
    7,
    8,
@@ -16113,7 +16467,7 @@
     "Sylas"
    ],
    "items": [
-    "cosmic_drive",
+    "archangels",
     "deaths_dance",
     "dusk_and_dawn",
     "endless_hunger",
@@ -16143,7 +16497,7 @@
     "ap best",
     [
      3111,
-     4629,
+     3003,
      2510,
      3089,
      4633,
@@ -16154,8 +16508,8 @@
   "role": "mage",
   "augment": null,
   "winner": "main",
-  "margin": -7.3,
-  "se": 0.56,
+  "margin": -4.4,
+  "se": 0.96,
   "seeds": [
    7,
    8,
@@ -16170,7 +16524,7 @@
     "Sylas"
    ],
    "items": [
-    "cosmic_drive",
+    "archangels",
     "deaths_dance",
     "dusk_and_dawn",
     "endless_hunger",
@@ -16202,7 +16556,7 @@
     "ap best",
     [
      3111,
-     4629,
+     3003,
      2510,
      3089,
      4633,
@@ -16213,8 +16567,8 @@
   "role": "mage",
   "augment": "purist_caster",
   "winner": "alt",
-  "margin": 6.1,
-  "se": 0.82,
+  "margin": 4.9,
+  "se": 1.41,
   "seeds": [
    7,
    8,
@@ -16268,8 +16622,8 @@
   "role": "mage",
   "augment": null,
   "winner": "main",
-  "margin": -6.1,
-  "se": 0.46,
+  "margin": -8.7,
+  "se": 0.51,
   "seeds": [
    7,
    8,
@@ -16313,7 +16667,7 @@
      3111,
      2517,
      3031,
-     3508,
+     3004,
      123430,
      6675
     ]
@@ -16322,8 +16676,8 @@
   "role": "mage",
   "augment": null,
   "winner": "alt",
-  "margin": 10.0,
-  "se": 0.59,
+  "margin": 6.5,
+  "se": 1.03,
   "seeds": [
    7,
    8,

@@ -117,7 +117,25 @@ def mayhem_augments():
             "text": slot_text(best_text([s(e.get("AugmentTooltipTra")), s(e.get("DescriptionTra"))], dv, s), dv),
             "icon_url": CD + "/game/" + re.sub(r"\.(tex|dds)$", ".png", e["AugmentSmallIconPath"].lower()),
         }
+        if TEMPLATE_KEY.search(out[name]["text"]):
+            out[name]["text"] = wiki_summary(name) or TEMPLATE_KEY.sub("", out[name]["text"]).strip()
     return out
+
+
+# A few Mayhem tooltips are only an unfilled string key ({{Kiwi_PressureCooker_Tooltip}}); the card then shows the
+# first sentence of the augment's wiki text (data/wiki/mayhem_augments.json) instead.
+TEMPLATE_KEY = re.compile(r"\{\{\s*[A-Za-z0-9]+_\w+\s*\}\}")
+
+
+def wiki_summary(name):
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "wiki", "mayhem_augments.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            text = json.load(f).get(name) or ""
+    except OSError:
+        return ""
+    first = re.split(r"(?<=[.!?])\s+(?=[A-Z])", text.strip(), maxsplit=1)[0]
+    return first if len(first) <= 260 else ""
 
 
 def save_icon(url, name):

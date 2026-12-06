@@ -35,3 +35,5 @@ export const STYLE_ICON: Record<string, string> = {
   enchanter: `${SHARD}cdrscalingicon.png`,
 };
 
+/** The Stat Anvil's icon (the crit picker's shards, a projected playstyle's two anvils). */
+export const ANVIL_ICON = "/assets/cd/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/220000_statanvil.png";

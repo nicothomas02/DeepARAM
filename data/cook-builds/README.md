@@ -117,9 +117,10 @@ Tests pass.
 - **In-pool augments only** (Nico, 2026-11-19; replaces the 2026-11-12 allowance). Every augment must be in the
   champion's Mayhem pool: `python3 data/checks/champion_pool.py <Champion>` lists it with each augment's text and
   the champion's Q/W/E/R names. `check_build.py` (no `--fun`) must show no BLOCK.
-- **Two menus** (Nico, 2026-11-19). Main Chef Specials use in-pool augments only. A build that needs augments
-  outside the champion's pool goes on the **Off-menu** list: add `"menu": "off"` to its entry, and the Kitchen files
-  it under Off-menu with a short note. Fill both lists over time, one build per champion on each.
+- **In pool, always** (Nico, 2026-12-05; replaces the 2026-11-19 "two menus" rule). Every Chef Special, past and
+  future, uses only augments in that champion's Mayhem pool and items buyable in Mayhem on the live patch. There is no
+  Off-menu list for new builds: never add `"menu": "off"`, and never pass `--fun` to `check_build.py` for a Chef
+  Special. Older off-menu cards are being reworked in pool (each swap needs Nico's preview OK).
 - **Precise interactions** (Nico, 2026-11-19). Aim for a real number breakpoint from the kit, augment and item
   values, like "Ashe with Archmage casts R most often with 4 points in E instead of 5": rank thresholds, cooldown
   breakpoints, refund and stack math. Put the skill order in `play` when it matters.
