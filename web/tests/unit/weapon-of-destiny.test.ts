@@ -1,9 +1,11 @@
 // Weapon of Destiny tab: every ranked item is a Legendary item with a page, its per-takedown stats add up to the
 // augment's 200 gold, and the tiers follow the DeepScore from real games with the augment (AramHex, 2026-11-23).
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import championIds from "@/data/champion-ids.json";
 import { itemPages } from "@/lib/item-pages";
-import { destinyByChampion, weaponOfDestiny } from "@/lib/weapon-of-destiny";
+import { destinyByChampion, destinyForOverlay, weaponOfDestiny } from "@/lib/weapon-of-destiny";
 
 describe("Weapon of Destiny ranking", () => {
   const data = weaponOfDestiny()!;
@@ -51,7 +53,7 @@ describe("Weapon of Destiny ranking", () => {
     // AramHex 16.23 sends no holder wins in its destiny table; with a zero baseline the list ranked raw win rate
     // (Yun Tal first at 59%, a marksman item on champions that win more anyway). The baseline now comes from the
     // champion's own augment row, so the order must not simply follow raw win rate.
-    const real = JSON.parse(require("node:fs").readFileSync(require("node:path").join(process.cwd(), "..", "data/aramhex/patches/16.23/destiny.json"), "utf8")) as Record<string, { items: Record<string, [number, number]> }>;
+    const real = JSON.parse(readFileSync(join(process.cwd(), "..", "data/aramhex/patches/16.23/destiny.json"), "utf8")) as Record<string, { items: Record<string, [number, number]> }>;
     const raw = new Map<number, [number, number]>();
     for (const c of Object.values(real)) for (const [id, [n, k]] of Object.entries(c.items)) {
       const t = raw.get(Number(id)) ?? [0, 0];
@@ -77,24 +79,45 @@ describe("Weapon of Destiny by champion", () => {
   const rows = destinyByChampion();
   const pages = new Map(itemPages().map((i) => [i.id, i]));
 
-  it("gives most champions a Legendary item with a page, and a different next best", () => {
+  it("gives most champions a Legendary item with a page: players' best, the simulator's only where there is none", () => {
     expect(rows.length).toBeGreaterThan(150);
     for (const r of rows) {
       expect(championIds, r.champion).toHaveProperty(r.champion);
       expect(pages.get(r.item.id)?.tier, r.champion).toBe("legendary");
-      if (r.next) expect(r.next.id, r.champion).not.toBe(r.item.id);
-      expect(r.score, r.champion).toBeGreaterThanOrEqual(0);
-      expect(r.score, r.champion).toBeLessThanOrEqual(100);
-      expect(r.games, r.champion).toBeGreaterThan(0);
+      if (r.real) {
+        expect(r.real.score, r.champion).toBeGreaterThanOrEqual(0);
+        expect(r.real.score, r.champion).toBeLessThanOrEqual(100);
+        expect(r.real.games, r.champion).toBeGreaterThan(0);
+        // hybrid (Nico 2026-12-03): against usual enemies the item is always players' best
+        expect(r.item.id, r.champion).toBe(r.real.item.id);
+        expect(r.estimated, r.champion).toBe(false);
+      } else expect(r.estimated, r.champion).toBe(true);
     }
+    expect(rows.filter((r) => r.real).length).toBeGreaterThan(140);
   });
 
-  it("adds the simulator's pick as its own column without changing the real best item (Nico chose 2026-11-29)", () => {
-    const withSim = rows.filter((r) => r.sim);
-    expect(withSim.length).toBeGreaterThan(140);
-    for (const r of withSim) expect(pages.get(r.sim!.id)?.tier, r.champion).toBe("legendary");
-    // Jinx: players' best is from real games; the simulator's Destiny-stat pick is Endless Hunger (AD and Omnivamp).
-    const jinx = rows.find((r) => r.champion === "Jinx");
-    expect(jinx?.sim?.name).toBe("Endless Hunger");
+  it("switches against other enemy teams only to items players also make their Weapon, each a Legendary with a page", () => {
+    for (const r of rows)
+      for (const x of r.shifts) {
+        expect(x.item.id, `${r.champion} ${x.when}`).not.toBe(r.item.id);
+        expect(pages.get(x.item.id)?.tier, `${r.champion} ${x.when}`).toBe("legendary");
+      }
+    // the enemy team changes the pick for some champions, not for all (class shifts that are clear only)
+    const moved = rows.filter((r) => r.shifts.length).length;
+    expect(moved).toBeGreaterThan(0);
+    expect(moved).toBeLessThan(rows.length);
+  });
+
+  it("feeds the overlay the same pick, with the options the engine weighs only where the enemy team can change it", () => {
+    for (const r of rows) {
+      const o = destinyForOverlay(r.champion);
+      expect(o.destiny?.name, r.champion).toBe(r.item.name);
+      if (!o.destinySim) continue;
+      const [first, ...rest] = o.destinySim.options;
+      expect(first.item.name, r.champion).toBe(r.item.name);
+      // the default holds against usual enemies: no other option's simulated gain is above it
+      for (const x of rest) expect(x.gain, r.champion).toBeLessThanOrEqual(first.gain);
+    }
+    expect(rows.filter((r) => r.shifts.length).every((r) => destinyForOverlay(r.champion).destinySim)).toBe(true);
   });
 });

@@ -23,6 +23,7 @@ import json, math, os, random, statistics as st, subprocess, sys, tempfile, conc
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from real_builds import R, load as load_ids, real_build, spearman
+import reproducibility
 
 TARGET_CHAMPS = json.load(open(f"{R}/simulator/data/champions.json"))["champions"]
 REAL = {c["champion_id"]: c for c in json.load(open(f"{R}/data/cn/champions.json"))["champions"]}
@@ -220,7 +221,10 @@ def calibration_point(date):
             "clear_pairs": h["clear_pairs"], "rank_agreement": h["rank_agreement"],
             "calibration_slope": h["calibration_slope"], "error_points": h["error_points"],
             "site_score_direction_agreement": s["direction_agreement"],
-            "augment": {k: a.get(k) for k in ("direction_agreement", "direction_ci95", "clear_pairs", "calibration_slope")}}
+            "augment": {k: a.get(k) for k in ("direction_agreement", "direction_ci95", "clear_pairs", "calibration_slope")},
+            # the most any predictor could score: how often real win rates order the same kind of pairs the same way
+            # in an independent sample (tools/reproducibility.py, Nico 2026-12-05)
+            "reachable": reproducibility.ceiling()}
 
 
 # When the simulator is ready to lean on for build choices it makes alone (the overlay's augment advisor first;

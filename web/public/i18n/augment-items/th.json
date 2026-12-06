@@ -23,5 +23,8 @@
  "Simulated": "จำลอง",
  "By item": "ตามไอเทม",
  "By champion": "ตามแชมเปียน",
- "An item can also rank high by feeding the rest of the usual build.": "ไอเทมอาจอยู่อันดับสูงได้เพราะช่วยเสริมไอเทมอื่นในบิลด์ปกติด้วย"
+ "An item can also rank high by feeding the rest of the usual build.": "ไอเทมอาจอยู่อันดับสูงได้เพราะช่วยเสริมไอเทมอื่นในบิลด์ปกติด้วย",
+ "Popular": "ยอดนิยม",
+ "DeepScore": "DeepScore",
+ "Also shortens these cooldowns, but they only come back between fights, so they aren't ranked:": "ยังลดคูลดาวน์เหล่านี้ด้วย แต่จะกลับมาพร้อมใช้เฉพาะระหว่างการต่อสู้แต่ละครั้ง จึงไม่ได้จัดอันดับ:"
 }

@@ -1,0 +1,100 @@
+{
+ "source": "archive",
+ "games": 1292,
+ "teams": 2584,
+ "min_games": 100,
+ "shapes_seen": 12,
+ "listed_teams": 2459,
+ "shapes": [
+  {
+   "frontline": 2,
+   "marksman": true,
+   "controller": true,
+   "games": 138,
+   "win_rate": 0.5507,
+   "range95": 0.083,
+   "owner_share": 0.138
+  },
+  {
+   "frontline": 1,
+   "marksman": true,
+   "controller": true,
+   "games": 546,
+   "win_rate": 0.544,
+   "range95": 0.0418,
+   "owner_share": 0.125
+  },
+  {
+   "frontline": 0,
+   "marksman": true,
+   "controller": true,
+   "games": 459,
+   "win_rate": 0.5142,
+   "range95": 0.0457,
+   "owner_share": 0.137
+  },
+  {
+   "frontline": 2,
+   "marksman": true,
+   "controller": false,
+   "games": 181,
+   "win_rate": 0.5028,
+   "range95": 0.0728,
+   "owner_share": 0.099
+  },
+  {
+   "frontline": 1,
+   "marksman": true,
+   "controller": false,
+   "games": 409,
+   "win_rate": 0.4914,
+   "range95": 0.0485,
+   "owner_share": 0.103
+  },
+  {
+   "frontline": 1,
+   "marksman": false,
+   "controller": false,
+   "games": 133,
+   "win_rate": 0.4812,
+   "range95": 0.0849,
+   "owner_share": 0.083
+  },
+  {
+   "frontline": 0,
+   "marksman": false,
+   "controller": true,
+   "games": 119,
+   "win_rate": 0.4706,
+   "range95": 0.0897,
+   "owner_share": 0.151
+  },
+  {
+   "frontline": 0,
+   "marksman": true,
+   "controller": false,
+   "games": 221,
+   "win_rate": 0.4615,
+   "range95": 0.0657,
+   "owner_share": 0.127
+  },
+  {
+   "frontline": 2,
+   "marksman": false,
+   "controller": false,
+   "games": 115,
+   "win_rate": 0.4522,
+   "range95": 0.091,
+   "owner_share": 0.104
+  },
+  {
+   "frontline": 1,
+   "marksman": false,
+   "controller": true,
+   "games": 138,
+   "win_rate": 0.3913,
+   "range95": 0.0814,
+   "owner_share": 0.159
+  }
+ ]
+}

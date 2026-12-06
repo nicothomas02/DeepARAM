@@ -23,5 +23,8 @@
  "Simulated": "Симуляция",
  "By item": "По предметам",
  "By champion": "По чемпионам",
- "An item can also rank high by feeding the rest of the usual build.": "Предмет может оказаться высоко и потому, что усиливает остальную обычную сборку."
+ "An item can also rank high by feeding the rest of the usual build.": "Предмет может оказаться высоко и потому, что усиливает остальную обычную сборку.",
+ "Popular": "Популярное",
+ "DeepScore": "DeepScore",
+ "Also shortens these cooldowns, but they only come back between fights, so they aren't ranked:": "Также сокращает эти перезарядки, но они восстанавливаются только между боями, поэтому без ранга:"
 }

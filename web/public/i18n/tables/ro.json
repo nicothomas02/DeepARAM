@@ -190,7 +190,7 @@
  "What it's for, in the Mayhem shop's own words.": "La ce folosește, în cuvintele magazinului din Mayhem.",
  "Best with": "Cel mai bine cu",
  "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "Cei mai buni trei coechipieri ai fiecărui campion după creșterea ratei de victorie: cât de mult câștigă împreună peste ce prezic propriile rate. Doar coechipieri prezenți în cel puțin 0,8% din meciurile sale (ca pe paginile campionilor).",
- "Tech": "Tech",
+ "Less played": "Mai puțin jucat",
  "Fewer players build this, but it scores higher on DeepScore than the most played build.": "Mai puțini jucători fac acest build, dar are un DeepScore mai mare decât buildul cel mai jucat.",
  "Fewer than 10,000 games behind this build, so its win rate could be off by about 1 point either way and its rank among this champion's builds is less certain.": "Mai puțin de 10.000 de meciuri în spatele acestui build, deci rata lui de victorie poate varia cu aproximativ 1 punct în orice direcție, iar locul lui printre buildurile acestui campion este mai puțin sigur.",
  "Simulator leaderboards": "Clasamentele simulatorului",
@@ -198,5 +198,9 @@
  "Damage": "Daune",
  "Healing": "Vindecare",
  "Shields": "Scuturi",
- "Heals and shields for allies": "Vindecare și scuturi pentru aliați"
+ "Heals and shields for allies": "Vindecare și scuturi pentru aliați",
+ "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "Stilul buildului recomandat al acestui campion, cu AP sau AD când stilul nu spune ce daune face în principal.",
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Buildurile acestui campion câștigă atât de diferit încât fiecare are propriul rând. Estimat din obiectele pe care le termină jucătorii fiecărui build.",
+ "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point.": "Ponderea meciurilor cu acest campion (sau build). Chihlimbariu: sub 10.000 de meciuri, deci rata de victorie poate varia cu aproximativ 1 punct.",
+ "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "Sub 10.000 de meciuri în spatele acestui rând, deci rata de victorie poate varia cu aproximativ 1 punct."
 }

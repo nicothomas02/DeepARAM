@@ -121,6 +121,18 @@
  "Add your teammates above to see who should build them.": "Přidej výše spoluhráče a uvidíš, kdo je má koupit.",
  "Draw Your Sword makes a ranged champion count as melee.": "Tas meč udělá z šampiona na dálku šampiona na blízko.",
  "Fun builds": "Zábavné buildy",
+ "Amber": "Jantarová",
+ "pick rate: fewer than 10,000 games behind the row, so its win rate could be off by about 1 point.": "míra výběru: za řádkem je méně než 10 000 her, takže míra výher se může lišit asi o 1 bod.",
+ "{n} games": "Hry: {n}",
+ "Team shapes": "Složení týmů",
+ "None: {tag}": "Žádný: {tag}",
+ "Frontline": "Přední linie",
+ "Frontline ×1": "Přední linie ×1",
+ "Frontline ×2+": "Přední linie ×2+",
+ "Teams like this won {p}%": "Takové týmy vyhrály {p} %",
+ "Teams like this won {p}% (± {r} points, 95% range) of {n} games": "Takové týmy vyhrály {p} % (± {r} bodu, 95% rozsah) z {n} her",
+ "From {n} whole teams in real games. Teams built like this won this often; that doesn't mean the shape is why. Shapes with fewer than {min} games are left out.": "Z {n} celých týmů ve skutečných hrách. Takto složené týmy vyhrávaly takto často; neznamená to, že je to kvůli složení. Složení s méně než {min} hrami jsou vynechána.",
+ "Each augment's DeepScore compares it with the others of its rarity.": "DeepScore každého augmentu ho porovnává s ostatními stejné vzácnosti.",
  "Augment items": "Předměty augmentů",
  "More": "Další"
 }

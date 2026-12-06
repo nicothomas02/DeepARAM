@@ -23,5 +23,8 @@
  "Simulated": "模拟",
  "By item": "按装备",
  "By champion": "按英雄",
- "An item can also rank high by feeding the rest of the usual build.": "有些装备排名靠前，是因为它增强了常用出装中的其他装备。"
+ "An item can also rank high by feeding the rest of the usual build.": "有些装备排名靠前，是因为它增强了常用出装中的其他装备。",
+ "Popular": "热门",
+ "DeepScore": "DeepScore",
+ "Also shortens these cooldowns, but they only come back between fights, so they aren't ranked:": "也会缩短这些冷却，但它们只在两场团战之间才会转好，所以不参与排名："
 }

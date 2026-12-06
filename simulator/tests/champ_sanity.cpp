@@ -227,7 +227,9 @@ int main(int argc, char** argv) {
 
         // Garen's Decisive Strike resets his attack timer: some attack starts sooner after the one
         // before than his attack speed allows on its own.
-        const Library calm = Library::load(rules, {{"enemy_damage_scale", 0.05}});
+        // Enemies stand and fight here (flee_hp 0), so the gaps measure the reset, not a chase.
+        Library calm = Library::load(rules, {{"enemy_damage_scale", 0.05}});
+        calm.rules.fleeHp = 0;
         const ChampionKit& gk = *calm.find("Garen");
         const FightTrace rt = traceFight(calm, gk, Build{{"trinity"}, {}}, calm.scenarioFor(gk), 2);
         std::vector<double> starts;
@@ -361,8 +363,12 @@ int main(int argc, char** argv) {
         }
         // Ability debuffs on enemies (League wiki): Wall of Pain cuts Magic Resist by 25% for 5 s;
         // Hemoplague makes enemies take 10% more damage for 4 s, its own burst included.
+        // Enemies stand and fight (flee_hp 0): a debuff that brings them low sooner also sends them running sooner,
+        // which isn't what these checks measure.
+        Library stay = Library::load(argc > 1 ? argv[1] : "data/mayhem_rules.json");
+        stay.rules.fleeHp = 0;
         auto dpsOf = [&](const ChampionKit& c) {
-            return summarize(runTrials(lib, c, cap, lib.scenarioFor(c), 0, 300)).meanDps;
+            return summarize(runTrials(stay, c, cap, stay.scenarioFor(c), 0, 300)).meanDps;
         };
         auto withoutDebuff = [](ChampionKit c, char slot) {
             for (auto& a : c.abilities)
@@ -646,6 +652,39 @@ int main(int argc, char** argv) {
             const std::string msg = c.build[0] + "'s passive changes " + c.champ + "'s fights";
             CHECK(std::fabs(sig(lib) - sig(off)) > 1e-6 * std::max(1.0, sig(lib)), msg.c_str());
         }
+    }
+
+    // Known League bugs the simulator copies (data/known_bugs.json): each hook changes the fight it should, by the
+    // amount the bug note gives. Ablation: the same library with the bug's value taken out.
+    {
+        auto dps = [&](const Library& l, const char* champ, const Build& b, bool dummy = true) {
+            const ChampionKit* k = l.find(champ);
+            Scenario d = l.scenarioFor(*k);
+            d.fixedTarget = dummy;  // a dummy, except where the bug needs real fights (Carve stacks on champions)
+            return meanDps(l, *k, b, d, 600);
+        };
+        auto edit = [&](const char* champ, auto fn) {
+            Library l = lib;
+            for (auto& c : l.champions)
+                if (c.id == champ) fn(c);
+            return l;
+        };
+        const Build sylasCrit{{"infinity_edge", "yuntal", "navori"}, {}};
+        const Library sylasNoCrit = edit("Sylas", [](ChampionKit& c) { for (auto& p : c.passives) p.critMult = 0; });
+        const Library sylasFull = edit("Sylas", [](ChampionKit& c) { for (auto& p : c.passives) if (p.critMult > 0) p.critMult = 2.0; });
+        const double sy = dps(lib, "Sylas", sylasCrit);
+        CHECK(sy > dps(sylasNoCrit, "Sylas", sylasCrit) && sy < dps(sylasFull, "Sylas", sylasCrit),
+              "Petricite Burst crits, at 175% rather than 200% (known bug)");
+        const Build galioOnHit{{"nashors"}, {}};
+        CHECK(dps(lib, "Galio", galioOnHit) > dps(edit("Galio", [](ChampionKit& c) { for (auto& p : c.passives) p.onHitExtra = 0; }), "Galio", galioOnHit),
+              "Colossal Smash applies on-hit effects twice (known bug)");
+        const Build garenCrit{{"infinity_edge", "yuntal"}, {}};
+        const double ga = dps(lib, "Garen", garenCrit);
+        const double ga0 = dps(edit("Garen", [](ChampionKit& c) { for (auto& a : c.abilities) a.critPartial = 0; }), "Garen", garenCrit);
+        CHECK(ga > ga0 && ga < ga0 * 1.02, "Decisive Strike's bonus gains ~6.5% on a crit, a small lift (known bug)");
+        const Build cleaver{{"black_cleaver"}, {}};
+        CHECK(dps(lib, "Qiyana", cleaver, false) > dps(edit("Qiyana", [](ChampionKit& c) { for (auto& p : c.passives) p.ownInstance = false; }), "Qiyana", cleaver, false),
+              "Royal Privilege adds its own Carve stack on attacks (known bug)");
     }
 
     std::printf("\n%s (%d failure%s)\n", failures ? "FAILED" : "PASSED", failures, failures == 1 ? "" : "s");

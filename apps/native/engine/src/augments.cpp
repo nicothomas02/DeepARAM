@@ -891,6 +891,44 @@ Val reroll_advice(const Val& picks, const Val& ranked, const Val& offered_v, con
     xs.push_back(-INF);
     return js::max_of(xs);
   };
+  // rerollBurn: what a reroll of a card of this tier costs later screens (build-engine.ts rule text); 0 on the last screen
+  StrMap<double> burn_memo;
+  auto burn = [&](const std::string& tier) -> double {
+    if (!rule("rerollBurn") || hacked) return 0;
+    if (const double* m = burn_memo.find(tier)) return *m;
+    const std::vector<Draw> draw = pool_at(tier, 0);
+    const Val odds = Val::obj({{"tier", Val(r)}, {"headliner", opts.get("headliner")}, {"extraTaken", opts.get("extraTaken")}, {"extraScreen", opts.get("extraScreen")}});
+    double c = 0;
+    if (draw.size() >= 5 && picks_left(static_cast<double>(taken.size()), opts.get("headliner"), opts) > 0) {
+      // the best of the other draws on a later screen: P(max of n draws <= y) = F(y)^n, F from this pool's weights
+      double total = 0;
+      for (const auto& d : draw) total = total + d.w;
+      std::vector<Draw> sorted = draw;
+      std::stable_sort(sorted.begin(), sorted.end(), [](const Draw& a, const Draw& b) { return a.x < b.x; });
+      const int n = static_cast<int>(SCREEN_DRAWS) - 1;
+      std::vector<double> cum;
+      double acc = 0;
+      for (const auto& d : sorted) { acc = acc + d.w; cum.push_back(acc / total); }
+      // E[(x - M)+] = the integral of F(y)^n from the lowest draw up to x
+      auto edge = [&](double x) {
+        double e = 0;
+        for (size_t i = 0; i < sorted.size() && sorted[i].x < x; ++i) {
+          if (!std::isfinite(sorted[i].x)) continue;
+          const double hi = i + 1 < sorted.size() ? js::min_of({sorted[i + 1].x, x}) : x;
+          double f = 1;
+          for (int k = 0; k < n; ++k) f = f * cum[i];
+          e = e + f * (hi - sorted[i].x);
+        }
+        return e;
+      };
+      double t = 0;
+      for (const auto& d : draw)
+        t = t + d.w * (std::isfinite(d.x) ? partner_odds(static_cast<double>(taken.size()), tier, static_cast<double>(draw.size()) / d.w, odds) * edge(d.x) : 0);
+      c = t / total;
+    }
+    burn_memo.set(tier, c);
+    return c;
+  };
   const long best_j0 = index_of_best();
   // rerollOrder: the best card waits while another card still has its reroll (not on a hacked Command Line screen,
   // where the first reroll draws a tier higher and the order decides which card gets it)
@@ -907,7 +945,7 @@ Val reroll_advice(const Val& picks, const Val& ranked, const Val& offered_v, con
     const auto draw = hacked ? hacked_at(tier_of(picks, oid(j))) : pool_at(tier_of(picks, oid(j)), 0);
     if (draw.size() < 5) continue;
     const double keep = keep_without(j);
-    const double g = after(draw, keep) - best;
+    const double g = after(draw, keep) - best - burn(tier_of(picks, oid(j)));
     if (g > gain) { gain = g; pick = static_cast<long>(j); }
   }
   double beats_n = 0;
@@ -1011,17 +1049,33 @@ Val reroll_advice(const Val& picks, const Val& ranked, const Val& offered_v, con
         // the best card's own reroll: the expected best of the screen afterwards, against keeping it
         const auto draw = hacked ? hacked_at(tier_of(picks, id)) : pool_at(tier_of(picks, id), 0);
         const double keep = keep_without(j);
-        const double g = draw.size() >= 5 && !others_open(j) ? after(draw, keep) - best : -INF;
+        const double g = draw.size() >= 5 && !others_open(j) ? after(draw, keep) - best - burn(tier_of(picks, id)) : -INF;
         cards.set(js::to_string(o.get("id")), Val(!done.has(id) && g > 0 && g >= min ? "reroll" : "take"));
+      } else if (done.has(id)) {
+        cards.set(js::to_string(o.get("id")), Val("done"));
       } else {
-        cards.set(js::to_string(o.get("id")), Val(done.has(id) ? "done" : "reroll"));
+        // rerollBurn: free only while it can't cost a later screen more than it adds now
+        const double c = burn(tier_of(picks, id));
+        const auto draw = pool_at(tier_of(picks, id), 0);
+        const double keep = keep_without(j);
+        cards.set(js::to_string(o.get("id")), Val(c > 0 && draw.size() >= 5 && after(draw, keep) - best - c <= 0 ? "keep" : "reroll"));
       }
     }
+  }
+  bool take_now = false;
+  if (cards.truthy()) {
+    bool any_keep = false, any_reroll = false;
+    for (const auto& [k, x] : cards.entries()) {
+      if (x.is_str() && x.str() == "keep") any_keep = true;
+      if (x.is_str() && x.str() == "reroll") any_reroll = true;
+    }
+    take_now = any_keep && !any_reroll;
   }
   Val out = Val::obj({{"best", best_id}, {"beats", Val(beats)}, {"gain", Val(gain)}, {"rarity", Val(r)}});
   if (cards.truthy()) out.set("cards", cards);
   if (hacked) out.set("hacked", Val(true));
   if (tie.truthy()) out.set("tie", tie);
+  if (take_now) out.set("takeNow", Val(true));
   // a hacked Command Line reroll of the weakest card is free and draws a tier higher, so any gain is worth it
   const bool enough = hacked && rule("rerollAll") && rule("hackedWeakest") ? gain > 0 : gain >= min;
   // { action, card, ...out }

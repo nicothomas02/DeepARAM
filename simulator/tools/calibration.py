@@ -17,6 +17,10 @@ games, ridge strength picked by held-out error). Per champion: a multiplier on t
 how many pairs the champion has (n / (n + SHRINK)); it corrects a kit the simulator misjudges in every build (one
 whose damage it rates too high scales down).
 
+Whole builds (graded, not fitted): each champion's top 3-item cores from the last two patches with cores (AramHex
+cores.json, 300+ games), boots + the core against boots alone, centred within the champion; held_out.core grades the
+calibration and the role score on them (2026-12-04: 942 clear pairs, 55.1% vs 54.8%, both near a coin flip).
+
 Graded held out (the weekly accuracy check reads this):
   champion folds  beta fitted without the champion, then its pairs predicted: within-champion rank agreement,
                   direction agreement on pairs of its options whose real gap is clear (2+ standard errors),
@@ -49,12 +53,38 @@ R = os.path.dirname(SIM)
 sys.path.insert(0, HERE)
 from real_builds import load, real_build, spearman  # noqa: E402
 
-RESULTS = ["damage", "alive", "taken", "mitigated", "healing", "shielding", "heal_shield_out", "cc", "ally_gain"]
+RESULTS = ["damage", "alive", "taken", "mitigated", "healing", "shielding", "heal_shield_out", "cc", "ally_gain", "move_speed"]
 SUMMARY = {"damage": "damage_per_fight", "alive": "time_alive", "taken": "damage_taken", "mitigated": "damage_mitigated",
            "healing": "healing", "shielding": "shielding", "heal_shield_out": "heal_shield_out", "cc": "cc_seconds",
-           "ally_gain": "ally_gain"}
+           "ally_gain": "ally_gain", "move_speed": "bonus_move_speed"}
+# Results with ONE coefficient for every role (Nico 2026-12-01, "Yes all" to disagreement question 1: one move-speed
+# value learned from every option that grants it, same for all champions). Fitted on all roles' pairs together, each
+# role keeping its own coefficients for the rest (a weighted ridge of strength SHARED_RIDGE); written into every role's
+# beta, so predict() reads it like any other. Held out 2026-12-03 (3,432 pairs): error 1.566 -> 1.554, direction on
+# clear pairs 63.5% -> 63.9%, rank 0.311 -> 0.320 (research/calibration-tests).
+# REMOVED 2026-12-04 (Nico: "any gaps closed with misleading assumptions?"): a "style" input, which was not a
+# simulator result: the part of a pair's real gap that comes from WHO takes the option (Nico
+# 2026-12-03 deviation review: "augment value depends on the build path you're on"; Spell Split's public lift mixes AP
+# and crit Ashe). Per pair, sum over build styles of (share of holders in the style - champion's share) x (style's win
+# rate - champion's), in points: style shares and win rates from AramHex item holders (an item's own holders left out
+# of the win rates it uses), holders' lean from STYLE_AFFINITY (tools/build_style_affinity.py, archive, pooled over
+# champions). One shared coefficient; simulator summaries never carry it, so predict() gives an option's value within
+# the build style it is played in. Held out 2026-12-03 (3,432 pairs): error 1.554 -> 1.490, direction on clear pairs
+# 63.8% -> 65.1%, rank 0.315 -> 0.346. That gain was leakage: the held-out champion's own real build-style win rates
+# went into its graded predictions (45% of the held-out skill, 13.0 vs 7.3; coefficient 2.2 where a pure selection
+# correction would be 1), and as a fit-only control it changed the simulator-only error by 0.005 (1.401 -> 1.396).
+# The style helpers below stay for tools/build_style_affinity.py (research/calibration-tests).
+SHARED = ("move_speed",)
+SHARED_RIDGE = 30.0
+STYLE_AFFINITY = os.path.join(R, "research", "selection-bias", "style-affinity.json")
+STYLES = ("crit", "onhit", "lethality", "ap", "fighter", "tank")
 MIN_GAMES, PRIOR, PER_CHAMP, MIN_PAIRS = 300, 400, 10, 5
 FOLDS, RIDGE, SHRINK = 5, (0.0, 0.3, 1.0, 3.0, 10.0, 30.0), 12.0
+# Whole-build comparisons (Nico 2026-12-04, "Do 1-5" item 2): each champion's top 3-item cores (AramHex cores.json,
+# 300+ games), simulated as boots + the core, graded held out against the role score. They are graded only, not
+# fitted (FIT_KINDS), until they carry their own evidence; --fit-cores fits on them too.
+FIT_KINDS = ("item", "augment")
+MIN_CORES, CORE_PATCHES = 3, 2  # cores from the latest CORE_PATCHES patches that have them (different games each)
 # A result's change is capped at this share of the champion's typical value: healing and shielding changes run to
 # several times it for champions who barely heal, and those few pairs otherwise set the size of every prediction
 # (held-out calibration slope 0.22 uncapped). Picked by held-out error with the ridge strength.
@@ -66,7 +96,9 @@ SIM_BIN = os.path.join(SIM, "mayhem_sim")
 # Added to an item's real gap before fitting when the file is there; keyed by item id (Mayhem copies are 120000 +).
 OFFSETS = os.path.join(R, "research", "selection-bias", "item-situation-offsets-shrunk.json")
 # The clearest of them measured, not shrunk (Nico 2026-12-01: BotRK, Randuin's, Rabadon's and the three anti-heal
-# items); they replace the shrunk value for those items.
+# items); they replace the shrunk value for those items. Rescanned 2026-12-05 with enemy-comp covariates (shield and
+# healing kits and items, assassins, marksmen, tanks, lockdown ults); each clear item also carries "by_champion",
+# its offset measured without that champion's archive games, so a graded champion's own games never set its target.
 CLEAR_OFFSETS = os.path.join(R, "research", "selection-bias", "item-situation-offsets-clear.json")
 
 
@@ -75,10 +107,90 @@ def results_of(summary):
     return {m: float(summary.get(SUMMARY[m], 0.0)) for m in RESULTS}
 
 
+def legendary_ids():
+    """Legendary item ids (base ids) the simulator models, with their roles."""
+    items = json.load(open(os.path.join(SIM, "data", "items.json")))["items"]
+    return {v["id"] % 10000: set(v.get("roles", [])) for v in items.values() if v.get("id") and v.get("slot") == "legendary"}
+
+
+def style_tags(roles):
+    """Build styles of an item from its roles (as research/type-switch/style_cutoff.py, plus tank)."""
+    s = set()
+    if "crit" in roles: s.add("crit")
+    if roles & {"onhit", "ap_onhit"}: s.add("onhit")
+    if "lethality" in roles: s.add("lethality")
+    if roles & {"ap", "ap_onhit", "ap_tank"}: s.add("ap")
+    if roles & {"ad", "ability_ad"} and not roles & {"crit", "lethality", "onhit"}: s.add("fighter")
+    if roles & {"tank", "ap_tank"} and not s - {"ap"}: s.add("tank")
+    return s
+
+
+def style_of(item_ids, legendary):
+    """A build's style as shares: each finished legendary's styles split evenly (None when it has none)."""
+    n = defaultdict(float)
+    for i in item_ids:
+        t = style_tags(legendary.get(i % 10000, set()))
+        for x in t:
+            n[x] += 1 / len(t)
+    z = sum(n.values())
+    return {x: v / z for x, v in n.items()} if z else None
+
+
+def champion_styles(patch, legendary=None):
+    """Per champion id: (style shares, style win rates), from AramHex legendary holders (games split over an item's
+    styles; styles under 2% dropped), plus each item's own (games, wins, styles) for leaving it out."""
+    legendary = legendary or legendary_ids()
+    hx = json.load(open(os.path.join(R, "data", "aramhex", "patches", patch, "items.json")))
+    out = {}
+    for cid, row in hx.items():
+        g, w, own = defaultdict(float), defaultdict(float), {}
+        for i, (gi, wi) in row.get("items", {}).items():
+            t = style_tags(legendary.get(int(i) % 10000, set())) if int(i) % 10000 in legendary else set()
+            for x in t:
+                g[x] += gi / len(t)
+                w[x] += wi / len(t)
+            if t:
+                own[int(i)] = (gi, wi, t)
+        tot = sum(g.values())
+        if not tot:
+            continue
+        mix = {x: v / tot for x, v in g.items() if v / tot >= 0.02}
+        z = sum(mix.values())
+        out[int(cid)] = ({x: v / z for x, v in mix.items()}, ({x: (g[x], w[x]) for x in mix}, own))
+    return out
+
+
+def style_offsets(patch):
+    """{champion id: {(kind, key): build-style part of the real gap, in points}} (see SHARED); {} without the file."""
+    if not os.path.exists(STYLE_AFFINITY):
+        return {}
+    aff = json.load(open(STYLE_AFFINITY))["affinity"]
+    by_id, _ = load()
+    out = {}
+    for cid, (mix, (gw, own)) in champion_styles(patch).items():
+        rate = {x: w / g for x, (g, w) in gw.items()}
+        iid_of = {by_id[i]: i for i in own if i in by_id}
+        row = {}
+        for o, a in aff.items():
+            kind, key = o.split(":", 1)
+            q = {x: sh * a.get(x, 1.0) for x, sh in mix.items()}
+            z = sum(q.values())
+            r = rate
+            iid = iid_of.get(key) if kind == "item" else None
+            if iid is not None:  # the item's own holders left out of the style win rates it uses
+                gi, wi, t = own[iid]
+                r = {x: ((gw[x][1] - wi / len(t)) / (gw[x][0] - gi / len(t)) if x in t and gw[x][0] - gi / len(t) > 1
+                         else rate[x]) for x in mix}
+            base = sum(mix[x] * r[x] for x in mix)
+            row[(kind, key)] = 100 * sum((q[x] / z - mix[x]) * (r[x] - base) for x in mix)
+        out[cid] = row
+    return out
+
+
 def change(with_r, without_r, scale, clip=None):
     """Each result's change as a share of the champion's typical value of it (0 where the champion never has any),
     capped at +-clip."""
-    x = [(with_r[m] - without_r[m]) / scale[m] if scale.get(m, 0) > 0 else 0.0 for m in RESULTS]
+    x = [(with_r.get(m, 0.0) - without_r.get(m, 0.0)) / scale[m] if scale.get(m, 0) > 0 else 0.0 for m in RESULTS]
     return [max(-clip, min(clip, v)) for v in x] if clip else x
 
 
@@ -98,7 +210,7 @@ def predict(champion, role, with_results, without_results, cal=None):
     floor = cal.get("scale_floor", 0)
     scale = cal["scales"].get(champion) or {m: max(abs(o[m]), floor * typical.get(m, 0), 1e-9) for m in RESULTS}
     beta = cal["roles"][role]["beta"]
-    raw = sum(beta[m] * x for m, x in zip(RESULTS, change(w, o, scale, cal.get("clip"))))
+    raw = sum(beta.get(m, 0.0) * x for m, x in zip(RESULTS, change(w, o, scale, cal.get("clip"))))
     return raw * cal["champion_multiplier"].get(champion, 1.0)
 
 
@@ -122,13 +234,22 @@ def pairs(trials, extra):
     patch = json.load(open(os.path.join(R, "data", "aramhex", "patches", "index.json")))["latest"]
     real_items = json.load(open(os.path.join(R, "data", "aramhex", "patches", patch, "items.json")))
     real_augs = json.load(open(os.path.join(R, "data", "aramhex", "patches", patch, "augments.json")))
+    patches = sorted((p for p in os.listdir(os.path.join(R, "data", "aramhex", "patches"))
+                      if os.path.exists(os.path.join(R, "data", "aramhex", "patches", p, "cores.json")) and p <= patch),
+                     key=lambda p: [int(x) for x in p.split(".")])[-CORE_PATCHES:]
+    core_data = [(p, json.load(open(os.path.join(R, "data", "aramhex", "patches", p, "cores.json"))),
+                  json.load(open(os.path.join(R, "data", "aramhex", "patches", p, "items.json")))) for p in patches]
     offsets = json.load(open(OFFSETS)) if os.path.exists(OFFSETS) else {}
+    by_champion = {}  # clear offsets measured without the graded champion's own archive games (2026-12-05)
     if os.path.exists(CLEAR_OFFSETS):
-        offsets.update({k: v["offset"] for k, v in json.load(open(CLEAR_OFFSETS))["offsets"].items()})
+        clear = json.load(open(CLEAR_OFFSETS))["offsets"]
+        offsets.update({k: v["offset"] for k, v in clear.items()})
+        by_champion = {k: v["by_champion"] for k, v in clear.items() if v.get("by_champion")}
 
-    def offset(k):
+    def offset(k, champion_id):
         i = items[k]["id"]
-        return offsets.get(str(i), offsets.get(str(i - 120000), 0.0)) / 100.0
+        key = str(i) if str(i) in offsets else str(i - 120000)
+        return by_champion.get(key, {}).get(str(champion_id), offsets.get(key, 0.0)) / 100.0
     jobs = []
     for c in champs:
         rb = real_build(c, by_id, aug_by_id)
@@ -147,7 +268,7 @@ def pairs(trials, extra):
                 if not k or (kind == "item" and items[k].get("slot") != "legendary") or (kind == "augment" and k not in augments):
                     continue
                 p = w / g
-                lift = (p - wr) * g / (g + PRIOR) + (offset(k) if kind == "item" else 0.0)
+                lift = (p - wr) * g / (g + PRIOR) + (offset(k, c["champion_id"]) if kind == "item" else 0.0)
                 cands.append((g, k, lift, math.sqrt(max(p * (1 - p), 1e-6) / g)))
             for g, k, lift, se in sorted(cands, reverse=True)[:PER_CHAMP]:
                 if kind == "item":
@@ -158,6 +279,19 @@ def pairs(trials, extra):
                 else:
                     rest = [x for x in augs if x != k][:3]
                     jobs.append((c["id"], c["role"], kind, k, lift, se, g, (base_items, rest), (base_items, rest + [k]), games))
+        boots = [i for i in base_items if items[i].get("slot") == "boots"][:1]
+        for cp, real_cores, cp_items in core_data:
+            ca = (cp_items.get(str(c["champion_id"])) or {}).get("all")
+            if not ca:
+                continue
+            cwr = ca[1] / ca[0]
+            for ids, g, w in real_cores.get(str(c["champion_id"]), []):
+                ks = [by_id.get(int(i)) for i in ids]
+                if g < MIN_GAMES or not all(ks) or any(items[k].get("slot") != "legendary" for k in ks):
+                    continue
+                p = w / g
+                jobs.append((c["id"], c["role"], "core", f"{cp}:" + "+".join(ks), (p - cwr) * g / (g + PRIOR),
+                             math.sqrt(max(p * (1 - p), 1e-6) / g), g, (boots, augs), (boots + ks, augs), ca[0]))
 
     def run(j):
         b, f = sim(j[0], *j[7], trials, extra), sim(j[0], *j[8], trials, extra)
@@ -169,22 +303,23 @@ def pairs(trials, extra):
     return patch, rows
 
 
-def design(rows, clip=None):
+def design(rows, clip=None, patch=None):
     """Per champion: its result scales, and each pair's centred change and centred real lift (points)."""
     scales, out = {}, []
     by = defaultdict(list)
     for r in rows:
         by[r["champ"]].append(r)
     for c, rs in by.items():
-        scales[c] = {m: st.mean(abs(r["without"][m]) for r in rs) for m in RESULTS}
+        fr = [r for r in rs if r["kind"] in FIT_KINDS] or rs
+        scales[c] = {m: st.mean(abs(r["without"].get(m, 0.0)) for r in fr) for m in RESULTS}
     role_scales = role_typical(scales, {c: rs[0]["role"] for c, rs in by.items()})
     for c, rs in by.items():
         # a result the champion barely has (Swain's healing on an AD build, 130 vs 210) is measured against the
         # role's typical value, so a tiny base can't turn a small change into a large share
         scales[c] = {m: max(v, SCALE_FLOOR * role_scales[rs[0]["role"]][m]) for m, v in scales[c].items()}
-        for kind in ("item", "augment"):
+        for kind in ("item", "augment", "core"):
             ks = [r for r in rs if r["kind"] == kind]
-            if len(ks) < MIN_PAIRS:
+            if len(ks) < (MIN_CORES if kind == "core" else MIN_PAIRS):
                 continue
             xs = [change(r["with"], r["without"], scales[c], clip) for r in ks]
             mx = [st.mean(x[i] for x in xs) for i in range(len(RESULTS))]
@@ -203,16 +338,41 @@ def role_typical(scales, role_of):
     return out
 
 
-def fit(ds, alpha):
-    X = np.array([d["x"] for d in ds])
-    y = np.array([d["y"] for d in ds])
+def fit(ds, alpha, cols=None, y_off=None):
+    """Ridge beta on the result columns `cols` (default all), on y minus y_off (the shared results' part)."""
+    cols = list(range(len(RESULTS))) if cols is None else cols
+    X = np.array([[d["x"][i] for i in cols] for d in ds])
+    y = np.array([d["y"] for d in ds]) - (np.array(y_off) if y_off is not None else 0.0)
     w = np.array([1.0 / (d["se_pts"] ** 2 + 1.0) for d in ds])  # 1 point of real noise beyond sampling
     sd = X.std(axis=0)
     sd[sd == 0] = 1.0
     Z = X / sd
-    A = Z.T @ (Z * w[:, None]) + alpha * w.sum() / len(ds) * np.eye(len(RESULTS))
+    A = Z.T @ (Z * w[:, None]) + alpha * w.sum() / len(ds) * np.eye(len(cols))
     b = np.linalg.solve(A, Z.T @ (w * y))
     return b / sd
+
+
+def fit_shared(ds):
+    """The SHARED results' one coefficient each: a weighted ridge on all roles' pairs together, every role with its own
+    columns for the other results."""
+    if not SHARED:
+        return np.zeros(0)
+    own = [i for i, m in enumerate(RESULTS) if m not in SHARED]
+    sh = [RESULTS.index(m) for m in SHARED]
+    roles = sorted({d["role"] for d in ds})
+    ri = {r: i for i, r in enumerate(roles)}
+    k = len(own)
+    X = np.zeros((len(ds), len(roles) * k + len(sh)))
+    for j, d in enumerate(ds):
+        X[j, ri[d["role"]] * k:(ri[d["role"]] + 1) * k] = [d["x"][i] for i in own]
+        X[j, len(roles) * k:] = [d["x"][i] for i in sh]
+    y = np.array([d["y"] for d in ds])
+    w = np.array([1.0 / (d["se_pts"] ** 2 + 1.0) for d in ds])
+    sd = X.std(axis=0)
+    sd[sd == 0] = 1.0
+    Z = X / sd
+    A = Z.T @ (Z * w[:, None]) + SHARED_RIDGE * w.sum() / len(ds) * np.eye(X.shape[1])
+    return (np.linalg.solve(A, Z.T @ (w * y)) / sd)[len(roles) * k:]
 
 
 def wilson(k, n, z=1.96):
@@ -273,7 +433,7 @@ def disagreements(ds, pred):
     return out
 
 
-OPTION_MIN_CHAMPS, OPTION_LIST = 4, 10
+OPTION_MIN_CHAMPS, OPTION_LIST = 4, 40  # the ranked worst-gap list (Nico 2026-12-04: find bugs fastest); the weekly questions read the top 5
 
 
 def option_misses(ds, pred):
@@ -308,7 +468,10 @@ def main():
     ap.add_argument("--out", default=DEFAULT_OUT)
     ap.add_argument("--sim", help="simulator to run (default simulator/mayhem_sim), e.g. a wrapper that adds --rules")
     ap.add_argument("--rows", help="cache of the simulator runs: read if it exists, else written (for refitting only)")
+    ap.add_argument("--pairs-out", help="also write every held-out pair (champion, option, real and predicted gap, points) here")
+    ap.add_argument("--fit-cores", action="store_true", help="fit on the core comparisons too (an experiment; default grade only)")
     a = ap.parse_args()
+    fit_kinds = FIT_KINDS + (("core",) if a.fit_cores else ())
     global SIM_BIN
     SIM_BIN = os.path.abspath(a.sim) if a.sim else SIM_BIN
     extra = [x for s in a.set for x in ("--set", s)]
@@ -321,33 +484,51 @@ def main():
     site = {role: r["weights"] for role, r in json.load(open(os.path.join(R, "web", "src", "data", "item-purpose.json")))["roles"].items()}
 
     def fit_roles(ds):
-        """Per role: ridge strength by held-out error over champion folds, then beta on all its pairs."""
+        """Per role: ridge strength by held-out error over champion folds, then beta on all its pairs. The SHARED
+        results' coefficients come first, from all roles together (fitted without the held-out fold's champions)."""
         roles, held_pred, held_site, held_ds = {}, [], [], []
+        own = [i for i, m in enumerate(RESULTS) if m not in SHARED]
+        sh = [RESULTS.index(m) for m in SHARED]
+        fold = {}
+        for role in sorted({d["role"] for d in ds}):
+            fold.update({c: i % FOLDS for i, c in enumerate(sorted({d["champ"] for d in ds if d["role"] == role}))})
+        fitted = [d for d in ds if d["kind"] in fit_kinds]
+        shared_f = [fit_shared([d for d in fitted if fold[d["champ"]] != f]) for f in range(FOLDS)]
+        shared_all = fit_shared(fitted)
+
+        def shared_part(d, b):
+            return float(sum(v * d["x"][i] for v, i in zip(b, sh)))
         for role in sorted({d["role"] for d in ds}):
             rd = [d for d in ds if d["role"] == role]
             champs = sorted({d["champ"] for d in rd})
-            fold = {c: i % FOLDS for i, c in enumerate(champs)}
             best = None
             for alpha in RIDGE:
                 pred = [0.0] * len(rd)
                 for f in range(FOLDS):
-                    train = [d for d in rd if fold[d["champ"]] != f]
-                    if len(train) < 3 * len(RESULTS):
+                    train = [d for d in rd if fold[d["champ"]] != f and d["kind"] in fit_kinds]
+                    if len(train) < 3 * len(own):
                         continue
-                    b = fit(train, alpha)
+                    b = fit(train, alpha, own, [shared_part(d, shared_f[f]) for d in train])
                     for i, d in enumerate(rd):
                         if fold[d["champ"]] == f:
-                            pred[i] = float(np.dot(b, d["x"]))
-                err = float(np.mean([abs(p - d["y"]) for p, d in zip(pred, rd)]))
+                            pred[i] = float(np.dot(b, [d["x"][j] for j in own])) + shared_part(d, shared_f[f])
+                err = float(np.mean([abs(p - d["y"]) for p, d in zip(pred, rd) if d["kind"] in FIT_KINDS]))
                 if best is None or err < best[0]:
                     best = (err, alpha, pred)
             _, alpha, pred = best
-            b = fit(rd, alpha)
+            rf = [d for d in rd if d["kind"] in fit_kinds]
+            b_own = fit(rf, alpha, own, [shared_part(d, shared_all) for d in rf])
+            b = [0.0] * len(RESULTS)
+            for v, i in zip(b_own, own):
+                b[i] = v
+            for v, i in zip(shared_all, sh):
+                b[i] = v
             sw = site.get(role) or {}
             site_pred = [sum(sw.get(m, 0.0) * x for m, x in zip(RESULTS, d["x"])) for d in rd]
+            gi = [i for i, d in enumerate(rd) if d["kind"] in FIT_KINDS]
             roles[role] = {"beta": {m: round(float(v), 4) for m, v in zip(RESULTS, b)}, "ridge": alpha,
-                           "pairs": len(rd), "champions": len(champs), "held_out": grade(rd, pred),
-                           "site_score_held_out": grade(rd, site_pred)}
+                           "pairs": len(gi), "champions": len(champs), "held_out": grade([rd[i] for i in gi], [pred[i] for i in gi]),
+                           "site_score_held_out": grade([rd[i] for i in gi], [site_pred[i] for i in gi])}
             held_pred += pred
             held_site += site_pred
             held_ds += rd
@@ -355,23 +536,42 @@ def main():
 
     fits = []
     for clip in CLIPS:  # the cap on changes, by held-out error
-        scales, ds, role_scales = design(rows, clip)
+        scales, ds, role_scales = design(rows, clip, patch)
         roles, held_pred, held_site, held_ds = fit_roles(ds)
-        err = float(np.mean([abs(p - d["y"]) for p, d in zip(held_pred, held_ds)]))
+        err = float(np.mean([abs(p - d["y"]) for p, d in zip(held_pred, held_ds) if d["kind"] in FIT_KINDS]))
         fits.append((err, CLIPS.index(clip), clip, scales, ds, roles, held_pred, held_site, held_ds, role_scales))
     _, _, clip, scales, ds, roles, held_pred, held_site, held_ds, role_scales = min(fits, key=lambda f: (f[0], f[1]))
+    core_i = [i for i, d in enumerate(held_ds) if d["kind"] == "core"]
+    core_ds, core_pred, core_site = [held_ds[i] for i in core_i], [held_pred[i] for i in core_i], [held_site[i] for i in core_i]
+    keep = [i for i, d in enumerate(held_ds) if d["kind"] in FIT_KINDS]
+    held_ds, held_pred, held_site = [held_ds[i] for i in keep], [held_pred[i] for i in keep], [held_site[i] for i in keep]
+    ds = [d for d in ds if d["kind"] in FIT_KINDS]
     out = {"version": 2, "patch": patch, "date": datetime.date.today().isoformat(), "trials": a.trials, "set": a.set, "results": RESULTS,
-           "clip": clip, "pairs": len(ds), "champions": len({d["champ"] for d in ds}), "roles": roles, "held_out": {},
+           "clip": clip, "shared": list(SHARED), "shared_ridge": SHARED_RIDGE, "pairs": len(ds), "champions": len({d["champ"] for d in ds}), "roles": roles, "held_out": {},
            "champion_multiplier": {}, "scales": {c: {m: round(v, 4) for m, v in s.items()} for c, s in scales.items()},
            "role_scales": {r: {m: round(v, 4) for m, v in s.items()} for r, s in role_scales.items()}, "scale_floor": SCALE_FLOOR,
            "clip_errors": {str(f[2]): round(f[0], 4) for f in fits}}
     out["held_out"] = {"calibration": grade(held_ds, held_pred), "site_score": grade(held_ds, held_site)}
+    if core_ds:  # whole-build comparisons: cores of the same champion, held out (fitted on them only with --fit-cores)
+        out["held_out"]["core"] = {"calibration": grade(core_ds, core_pred), "site_score": grade(core_ds, core_site),
+                                   "pairs": len(core_ds), "fitted_on_cores": bool(a.fit_cores)}
     for kind in ("item", "augment"):
         idx = [i for i, d in enumerate(held_ds) if d["kind"] == kind]
         out["held_out"][kind] = {"calibration": grade([held_ds[i] for i in idx], [held_pred[i] for i in idx]),
                                  "site_score": grade([held_ds[i] for i in idx], [held_site[i] for i in idx])}
+    # Per champion: held-out error and the no-model error, summed (tools/gate.py resamples champions for its noise band)
+    hb = defaultdict(lambda: [0.0, 0.0, 0])
+    for d, p in zip(held_ds, held_pred):
+        hb[d["champ"]][0] += abs(p - d["y"])
+        hb[d["champ"]][1] += abs(d["y"])
+        hb[d["champ"]][2] += 1
+    out["held_out_by_champion"] = {c: [round(a, 4), round(b, 4), n] for c, (a, b, n) in sorted(hb.items())}
     out["disagreements"] = disagreements(held_ds, held_pred)
     out["option_misses"] = option_misses(held_ds, held_pred)
+    if a.pairs_out:  # public AramHex data and simulator output only
+        json.dump([{"champ": d["champ"], "role": d["role"], "kind": d["kind"], "key": d["key"], "real": round(d["y"], 3),
+                    "pred": round(p, 3), "se": round(d["se_pts"], 3), "games": d["games"], "x": dict(zip(RESULTS, (round(v, 4) for v in d["x"])))}
+                   for d, p in zip(held_ds + core_ds, held_pred + core_pred)], open(a.pairs_out, "w"))
 
     # Per-champion multipliers on the role prediction (in-sample beta: the multiplier corrects a kit, not the fit),
     # shrunk toward 1; checked across kinds (fitted on items, tested on augments, and the other way).

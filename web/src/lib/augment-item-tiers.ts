@@ -36,6 +36,8 @@ type Raw = {
       }[];
       by_champion: Record<string, { id: number; key: string; boost: number; with: number }[]>;
       /** The real-data check (augment_items.py check()): listed only when holders' real builds don't contradict it. */
+      /** Item Haste augments: cooldowns it shortens that only come back between fights (not ranked). */
+      between_fights?: { id: number; key: string; cooldown: number }[];
       check?: { agreement: number | null; items_checked: number; pair_places: number[]; listed: boolean };
     }
   >;
@@ -69,6 +71,8 @@ export type AugmentItemList = {
   /** How far apart its items' boosts are, in win-rate points: how much the augment reorders items. */
   spread: number;
   items: AugmentItemRow[];
+  /** Items whose cooldown it shortens but only between fights, which one simulated fight can't rank (Item Haste). */
+  betweenFights: { id: number; slug: string | null; name: string; icon: string }[];
   /** Each checked champion's best items with the augment. */
   champions: { champion: string; share: number; items: { id: number; slug: string | null; name: string; icon: string }[] }[];
 };
@@ -124,6 +128,10 @@ export function augmentItemLists(): AugmentItemList[] {
           base: r.pair ? r.pair.base : r.archive ? r.archive.base : null,
           confirmed: !!r.pair,
         };
+      }),
+      betweenFights: (a.between_fights ?? []).flatMap((x) => {
+        const it = item(x.id);
+        return it ? [it] : [];
       }),
       champions: a.champions
         .filter((c) => ALIASES.has(c.champion))

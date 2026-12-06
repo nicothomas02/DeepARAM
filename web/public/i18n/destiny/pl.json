@@ -51,5 +51,15 @@
  "The second-best item to make the Weapon for this champion.": "Drugi najlepszy przedmiot na Broń dla tego bohatera.",
  "Each champion's best item to make its Weapon of Destiny, from real games with the augment: among the items it often makes its Weapon, the one that wins most above its usual.": "Najlepszy przedmiot każdego bohatera na Broń przeznaczenia, z prawdziwych gier z tym wzmocnieniem: spośród przedmiotów, które często robi Bronią, ten, który wygrywa najwięcej ponad zwykle.",
  "Simulated pick": "Wybór symulacji",
- "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "Szacunek: przedmiot, którego statystyki Broni przeznaczenia najbardziej pomagają roli tego bohatera w symulatorze (obrażenia, leczenie i tarcze lub przyjęte obrażenia), spośród przedmiotów, które buduje. Ocenia tylko statystyki przeznaczenia, nie sam przedmiot."
+ "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "Szacunek: przedmiot, którego statystyki Broni przeznaczenia najbardziej pomagają roli tego bohatera w symulatorze (obrażenia, leczenie i tarcze lub przyjęte obrażenia), spośród przedmiotów, które buduje. Ocenia tylko statystyki przeznaczenia, nie sam przedmiot.",
+ "Vs enemy team": "Przeciw drużynie wroga",
+ "high armor": "wysoki pancerz",
+ "high magic resist": "wysoka odporność na magię",
+ "high Health": "dużo zdrowia",
+ "low armor": "niski pancerz",
+ "low magic resist": "niska odporność na magię",
+ "mostly physical damage": "głównie obrażenia fizyczne",
+ "mostly magic damage": "głównie obrażenia magiczne",
+ "anti-heal": "anty-leczenie",
+ "estimated": "szacunek"
 }

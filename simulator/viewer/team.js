@@ -1,6 +1,10 @@
-// Teamfight page: pick both teams (1 to 5 champions each, and their builds), run the simulator's team
-// mode in the Web Worker (sim-worker.js) and show who wins, how long it takes and who goes down when.
+// Teamfight page: pick both teams (1 to 5 champions each, and their builds), run the simulator's true 5v5
+// (--team5: every champion's whole kit acting in one shared fight) in the Web Worker (sim-worker.js) and show who
+// wins, how long it takes and who goes down when, with each champion's totals in the fight shown.
 // team.html?size=2 is the 2v2 page: both teams fixed at two.
+// On the site, the Fight tab shows the traced fight in the replay beside this page (full.html or index.html with
+// ?team=N): each fight is posted to the page's other frames ("deeparam-team-trace"), and a replay that loads later
+// asks for the last one ("deeparam-team-ready").
 (() => {
   "use strict";
   /** @template {keyof SimTeamElements} K @param {K} id @returns {SimTeamElements[K]} */
@@ -276,17 +280,36 @@
     if (slot.augs.length) s += ":augs=" + slot.augs.join("+");
     return s;
   }
+  // The last fight's trace (JSON text), for a replay frame that loads after it.
+  /** @type {string | null} */
+  let lastTrace = null;
+  // A message to the site page's other frames (the replay), when this page is embedded on the same origin.
+  /** @param {unknown} msg */
+  function toSiblings(msg) {
+    if (window.parent === window) return;
+    try {
+      const frames = window.parent.frames;
+      for (let i = 0; i < frames.length; i++) if (frames[i] !== window) frames[i].postMessage(msg, location.origin);
+    } catch (e) { /* not same-origin */ }
+  }
+  window.addEventListener("message", (e) => {
+    if (e.origin !== location.origin || !e.data || e.data.type !== "deeparam-team-ready" || !lastTrace || !e.source) return;
+    /** @type {Window} */ (e.source).postMessage({ type: "deeparam-team-trace", trace: lastTrace, user: false }, location.origin);
+  });
   /** @param {boolean} on */
   function setBusy(on) {
     busy = on;
-    for (const b of /** @type {const} */ (["runTeam", "popularTeams", "randomAllies", "randomFoes", "allySize", "foeSize", "patchSel"])) if ($(b)) $(b).disabled = on;
+    toSiblings({ type: "deeparam-team-busy", on });
+    for (const b of /** @type {const} */ (["runTeam", "popularTeams", "randomBoth", "randomAllies", "randomFoes", "allySize", "foeSize", "patchSel"])) if ($(b)) $(b).disabled = on;
     for (const b of fightButtons()) b.disabled = on;
   }
-  function run() {
+  // user: the visitor asked for this fight (the site scrolls the replay into view); the first one runs on its own.
+  function run(user = true) {
     if (busy || !meta) return;
     const [you, ...allies] = teams.allies;
+    // The true 5v5 (2026-12-06): every champion's kit acts in one fight; --trace keeps a typical one for the replay.
     const args = ["--champ", you.id, "--allies", allies.map(entry).join(","), "--team", teams.foes.map(entry).join(","),
-      "--trials", String(TRIALS), "--json", ...patchArgs()];
+      "--team5", "--trace", "/trace.json", "--trials", String(TRIALS), "--json", ...patchArgs()];
     const isSimple = simple();
     if (isSimple) args.push("--set", "realistic=0");
     if (you.custom) {
@@ -294,18 +317,27 @@
       if (you.augs.length) args.push("--augs", you.augs.join(","));
     }
     setBusy(true);
-    status(T("Simulating every champion's fight, then the teamfight…"), "busy");
+    status(T("Simulating the teamfight…"), "busy");
     call(args).then((r) => {
       setBusy(false);
       if (!r.ok) { status(T("The simulation failed:") + " " + (r.stderr || T("unknown error")).replace(/^error:\s*/, ""), "err"); return; }
-      show(/** @type {SimTeamResult} */ (JSON.parse(r.stdout)));
+      /** @type {SimTeamTrace | null} */
+      let trace = null;
+      try { trace = r.trace ? JSON.parse(r.trace) : null; } catch (e) { trace = null; }
+      show(/** @type {SimTeamResult} */ (JSON.parse(r.stdout)), trace);
+      if (trace && r.trace) {
+        lastTrace = r.trace;
+        const msg = { type: "deeparam-team-trace", trace: r.trace, user };
+        toSiblings(msg);
+        try { if (window.parent !== window) window.parent.postMessage({ type: "deeparam-team-shown", user }, location.origin); } catch (e) { /* not same-origin */ }
+      }
       status((patch === "pbe" ? T("Done, on the PBE patch's numbers.") : T("Done. Change anyone and simulate again.")) +
         (isSimple ? " " + T("Perfect-play fight: every hit lands and items are timed perfectly.") : ""));
     });
   }
   const pct = (/** @type {number} */ x) => Math.round(x * 100) + "%";
-  /** @param {SimTeamResult} res */
-  function show(res) {
+  /** @param {SimTeamResult} res @param {SimTeamTrace | null} trace */
+  function show(res, trace) {
     $("result").hidden = false;
     const w = $("winRate");
     w.textContent = pct(res.win_rate);
@@ -318,15 +350,37 @@
     $("fightLen").textContent = T("{n} s", { n: res.fight_length.toFixed(1) });
     $("teamDps").textContent = Math.round(res.team_dps).toLocaleString();
     $("enemyDps").textContent = Math.round(res.enemy_dps).toLocaleString();
-    table($("allyTable"), T("Your team"), res.members);
-    table($("foeTable"), T("Enemy team"), res.enemies);
-    // Who goes down when, in a median-length fight.
-    const track = $("track"), end = Math.max(res.fight_length, ...res.timeline.map((e) => e.t), 1);
+    // The fight shown (the replay's): who won, how long it took and each team's Health left.
+    $("shownStats").hidden = !trace;
+    if (trace) {
+      const f = trace.fight, win = $("shownWinner");
+      win.textContent = f.winner === "ally" ? T("Your team wins") : f.winner === "enemy" ? T("Enemy team wins") : T("Draw");
+      win.className = f.winner === "ally" ? "good" : f.winner === "enemy" ? "bad" : "";
+      $("shownLen").textContent = T("{n} s", { n: f.duration.toFixed(1) });
+      // Each team's Health left: the sum of its units' own (absolute) Health left, and that share of the team's Health.
+      const hpLeft = (/** @type {"ally" | "enemy"} */ side) => {
+        let left = 0, max = 0;
+        for (const x of trace.units) if (x.side === side) { left += Math.max(0, x.totals ? x.totals.hp_left : 0); max += x.max_hp || 0; }
+        return Math.round(left).toLocaleString() + " (" + pct(max > 0 ? left / max : 0) + ")";
+      };
+      $("allyHpLeft").textContent = hpLeft("ally");
+      $("foeHpLeft").textContent = hpLeft("enemy");
+    }
+    const sideOf = (/** @type {"ally" | "enemy"} */ side) => (trace ? trace.units.filter((x) => x.side === side) : []);
+    table($("allyTable"), T("Your team"), res.members, sideOf("ally"));
+    table($("foeTable"), T("Enemy team"), res.enemies, sideOf("enemy"));
+    // Who goes down when: in the fight shown, else in a median-length fight.
+    /** @type {{t: number, side: "ally" | "enemy", champion: string}[]} */
+    const timeline = trace
+      ? trace.fight.deaths.map((d) => { const x = trace.units.find((y) => y.uid === d.u); return { t: d.t, side: x ? x.side : d.u < 5 ? "ally" : "enemy", champion: x ? x.champion : "" }; })
+      : res.timeline;
+    const fightEnd = trace ? trace.fight.duration : res.fight_length;
+    const track = $("track"), end = Math.max(fightEnd, ...timeline.map((e) => e.t), 1);
     track.querySelectorAll(".tick").forEach((n) => n.remove());
     // Champions going down close together are spread apart so every portrait shows.
     const gap = (36 / Math.max(200, track.clientWidth)) * 100;
     for (const side of /** @type {const} */ (["ally", "enemy"])) {
-      const evs = res.timeline.filter((e) => e.side === side);
+      const evs = timeline.filter((e) => e.side === side);
       /** @type {number[]} */
       const xs = [];
       for (const e of evs) xs.push(Math.max(3, (e.t / end) * 100, xs.length ? xs[xs.length - 1] + gap : 0));
@@ -346,24 +400,42 @@
     }
     $("axisEnd").textContent = T("{n} s", { n: end.toFixed(1) });
   }
-  /** @param {HTMLTableElement} el @param {string} title @param {SimTeamMember[]} list */
-  function table(el, title, list) {
+  // One team's table: each champion's totals in the fight shown (damage, taken, mitigated, healing and shields on
+  // itself and teammates, crowd control dealt, kills / deaths / assists, Health left) and how often it survives
+  // over every fight simulated. Without a traced fight, the older columns (DPS, share, time standing).
+  /** @param {HTMLTableElement} el @param {string} title @param {SimTeamMember[]} list @param {SimTeamTraceUnit[]} units */
+  function table(el, title, list, units) {
     el.textContent = "";
     const head = el.insertRow();
-    for (const h of [title, "DPS", T("Share"), T("Standing"), T("Survives")]) {
+    const heads = units.length
+      ? [title, T("Damage"), T("Damage taken"), T("Damage mitigated"), T("Healing done"), T("Shielding"), T("Crowd control"), T("K / D / A"), T("Health left"), T("Survives")]
+      : [title, "DPS", T("Share"), T("Standing"), T("Survives")];
+    for (const h of heads) {
       const th = document.createElement("th");
       th.textContent = h;
       head.append(th);
     }
-    for (const m of list) {
+    const num = (/** @type {number} */ x) => Math.round(x).toLocaleString();
+    list.forEach((m, i) => {
       const tr = el.insertRow();
       const who = tr.insertCell();
       who.className = "who";
       const nm = document.createElement("span");
       nm.textContent = NAME("champions", m.champion, m.name);
-      who.title = m.build.items.map((i) => itemName(i)).concat(m.build.augments.map((a) => augName(a))).join(", ");
+      who.title = m.build.items.map((k) => itemName(k)).concat(m.build.augments.map((a) => augName(a))).join(", ");
       who.append(icon(m.champion), nm);
-      tr.insertCell().textContent = Math.round(m.summary.mean_dps).toLocaleString();
+      const cell = (/** @type {string} */ text) => { tr.insertCell().textContent = text; };
+      const x = units[i], tt = x && x.totals;
+      if (tt) {
+        cell(num(tt.dmg)); cell(num(tt.taken)); cell(num(tt.mitigated));
+        cell(num(tt.healed + tt.healed_allies)); cell(num(tt.shielded + tt.shielded_allies));
+        cell(T("{n} s", { n: tt.cc.toFixed(1) }));
+        cell(tt.kills + " / " + tt.deaths + " / " + tt.assists);
+        cell(pct(x.max_hp > 0 ? Math.max(0, tt.hp_left) / x.max_hp : 0));
+        cell(pct(m.survival));
+        return;
+      }
+      cell(Math.round(m.summary.mean_dps).toLocaleString());
       const share = tr.insertCell();
       share.textContent = pct(m.share);
       const bar = document.createElement("span");
@@ -371,16 +443,19 @@
       bar.innerHTML = "<i></i>";
       /** @type {HTMLElement} */ (bar.firstChild).style.width = Math.round(m.share * 100) + "%";
       share.append(bar);
-      tr.insertCell().textContent = T("{n} s", { n: m.time_alive.toFixed(1) });
-      tr.insertCell().textContent = pct(m.survival);
-    }
+      cell(T("{n} s", { n: m.time_alive.toFixed(1) }));
+      cell(pct(m.survival));
+    });
   }
 
   // ---------- wiring ----------
-  $("runTeam").addEventListener("click", run);
-  $("popularTeams").addEventListener("click", () => { if (meta) { popularTeams(); render(); } });
+  $("runTeam").addEventListener("click", () => run());
+  // Both lineup buttons fight at once: the replay shows the new fight.
+  $("popularTeams").addEventListener("click", () => { if (meta) { popularTeams(); render(); run(); } });
   $("randomAllies").addEventListener("click", () => { if (meta) { randomTeam("allies"); render(); } });
   $("randomFoes").addEventListener("click", () => { if (meta) { randomTeam("foes"); render(); } });
+  // Random (2026-12-05, the Simulator's Fight tab): both lineups at once, at the size the preset set.
+  $("randomBoth").addEventListener("click", () => { if (meta) { randomTeam("allies"); randomTeam("foes"); render(); run(); } });
   for (const [id, side] of /** @type {const} */ ([["allySize", "allies"], ["foeSize", "foes"]])) {
     const sel = $(id);
     if (!sel) continue;
@@ -394,7 +469,9 @@
   $("patchSel").addEventListener("change", (e) => {
     patch = $("patchSel").value;
     loadMeta().then((ok) => {
-      if (ok) status(patch === "pbe" ? T("PBE patch: the fight now uses the test server's numbers.") : T("Live patch again."));
+      if (!ok) return;
+      status(patch === "pbe" ? T("PBE patch: the fight now uses the test server's numbers.") : T("Live patch again."));
+      if (!$("result").hidden) run();  // a fight on screen is fought again on the other patch
     });
   });
   for (const b of fightButtons())
@@ -409,7 +486,8 @@
     worker = new Worker("sim-worker.js?v=" + (window.REPLAY_VERSION || "0"));
     worker.onmessage = (/** @type {MessageEvent<SimWorkerResult>} */ e) => { const r = pending.get(e.data.id); pending.delete(e.data.id); if (r) r(e.data); };
     worker.onerror = () => status(T("The simulator couldn't start in this browser."), "err");
-    Promise.all([window.I18N.ready, pairsReady]).then(loadMeta).then((ok) => { if (ok) status(T("Pick the teams, then simulate.")); });
+    // The most popular lineups fight once on their own, so the replay has a fight to show from the start.
+    Promise.all([window.I18N.ready, pairsReady]).then(loadMeta).then((ok) => { if (ok) run(false); });
   } catch (e) {
     status(T("The simulator needs Web Workers, which this browser blocks."), "err");
   }

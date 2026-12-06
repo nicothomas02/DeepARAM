@@ -121,6 +121,18 @@
  "Add your teammates above to see who should build them.": "Dodaj powyżej sojuszników, aby zobaczyć, kto powinien je kupić.",
  "Draw Your Sword makes a ranged champion count as melee.": "Dobądź Miecza sprawia, że bohater dystansowy liczy się jako walczący wręcz.",
  "Fun builds": "Buildy dla zabawy",
+ "Amber": "Bursztynowy",
+ "pick rate: fewer than 10,000 games behind the row, so its win rate could be off by about 1 point.": "współczynnik wyboru: za wierszem stoi mniej niż 10 000 gier, więc współczynnik wygranych może różnić się o około 1 punkt.",
+ "{n} games": "Gry: {n}",
+ "Team shapes": "Układy drużyn",
+ "None: {tag}": "Brak: {tag}",
+ "Frontline": "Pierwsza linia",
+ "Frontline ×1": "Pierwsza linia ×1",
+ "Frontline ×2+": "Pierwsza linia ×2+",
+ "Teams like this won {p}%": "Takie drużyny wygrały {p}%",
+ "Teams like this won {p}% (± {r} points, 95% range) of {n} games": "Takie drużyny wygrały {p}% (± {r} pkt, zakres 95%) z {n} gier",
+ "From {n} whole teams in real games. Teams built like this won this often; that doesn't mean the shape is why. Shapes with fewer than {min} games are left out.": "Z {n} pełnych drużyn w prawdziwych grach. Tak zbudowane drużyny wygrywały tak często; nie znaczy to, że to przez układ. Układy z mniej niż {min} grami są pominięte.",
+ "Each augment's DeepScore compares it with the others of its rarity.": "DeepScore każdego augmentu porównuje go z innymi o tej samej rzadkości.",
  "Augment items": "Przedmioty wzmocnień",
  "More": "Więcej"
 }

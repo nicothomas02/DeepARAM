@@ -1,6 +1,8 @@
 // DeepARAM for desktop: the live site in a native window, with a tray menu and patch notifications.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod anvil;
+mod anvilbar;
 #[cfg(feature = "owner")]
 mod archive;
 mod augscan;
@@ -20,6 +22,7 @@ pub(crate) use owner_off::{archive, phone, replay};
 mod replay;
 mod review;
 mod sharing;
+mod tooltip;
 mod updater;
 
 use std::{fs, path::PathBuf, sync::Mutex, thread, time::Duration};
@@ -47,6 +50,13 @@ pub(crate) const HIDDEN_ARG: &str = "--hidden";
 const PAGE_SCRIPT: &str = r#"
 (() => {
   if (!/(^|\.)deeparam\.com$/.test(location.hostname)) return;
+  // set before the page draws, so site-only parts (Get the app) never flash in the app; the script can run before
+  // <html> exists, so it waits for it (and sets it again once the page is ready, below)
+  try { localStorage.setItem("deeparam-app", "DESKTOP_PLATFORM"); } catch {}
+  // the download page is the website's: the app goes home instead
+  if (/^\/download(\/|$)/.test(location.pathname)) { location.replace("/"); return; }
+  const markApp = () => { if (document.documentElement) document.documentElement.dataset.app = "DESKTOP_PLATFORM"; return !!document.documentElement; };
+  if (!markApp()) new MutationObserver((_, o) => { if (markApp()) o.disconnect(); }).observe(document, { childList: true });
   const SECTIONS = ["/", "/tier-list", "/simulator", "/patches", "/pbe", "/champions", "/kitchen"];
   const ready = (fn) => document.readyState === "loading" ? addEventListener("DOMContentLoaded", fn) : fn();
   const pill = (text) => {
@@ -55,6 +65,22 @@ const PAGE_SCRIPT: &str = r#"
     el.style.cssText = "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483647;padding:8px 14px;border-radius:8px;background:#11151b;color:#e7ebef;border:1px solid #222a33;font:13px 'Segoe UI',Cantarell,'Noto Sans',system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.4)";
     return el;
   };
+  // A site update swaps the style files, and a page that asks for an old one comes up unstyled until a reload
+  // (NicoPC 2026-12-04). Reload once by itself when a style file fails; the guard stops a loop if it keeps failing,
+  // and clears after a page loads with its styles.
+  const GUARD = "app-style-reload";
+  let styleFailed = false;
+  addEventListener("error", (e) => {
+    const t = e.target;
+    if (!(t instanceof HTMLLinkElement) || !/stylesheet/i.test(t.rel)) return;
+    styleFailed = true;
+    try {
+      if (sessionStorage.getItem(GUARD) === location.pathname) return;
+      sessionStorage.setItem(GUARD, location.pathname);
+    } catch { return; }
+    location.reload();
+  }, true);
+  addEventListener("load", () => { if (!styleFailed) try { sessionStorage.removeItem(GUARD); } catch {} });
   // Full screen for the site window: F11 switches, Esc leaves. The page can't call the app (it's the live site), so it
   // asks with a link the app catches and never opens (ACTION_HOST); the app answers in window.__appFull.
   addEventListener("keydown", (e) => {
@@ -80,8 +106,13 @@ const PAGE_SCRIPT: &str = r#"
       });
     }
   });
+  // React can redraw <html> (a page that didn't match its server copy), which drops the mark: put it back
+  new MutationObserver(() => { if (document.documentElement && !document.documentElement.dataset.app) markApp(); })
+    .observe(document, { childList: true });
   ready(() => {
-    document.documentElement.dataset.app = "DESKTOP_PLATFORM";
+    markApp();
+    new MutationObserver(() => { if (!document.documentElement.dataset.app) markApp(); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-app"] });
     const bar = pill("You're offline. Pages you've already opened still work.");
     const sync = () => navigator.onLine ? bar.remove() : document.body.appendChild(bar);
     addEventListener("online", sync);
@@ -779,6 +810,13 @@ mod tests {
     #[test]
     fn page_script_has_the_platform_slot() {
         assert!(PAGE_SCRIPT.contains("DESKTOP_PLATFORM"));
+    }
+
+    #[test]
+    fn page_script_reloads_once_when_a_style_file_fails() {
+        // Capture phase (a link's error doesn't bubble) and a guard so it can't loop.
+        assert!(PAGE_SCRIPT.contains("HTMLLinkElement") && PAGE_SCRIPT.contains("}, true);"));
+        assert!(PAGE_SCRIPT.contains("sessionStorage.getItem(GUARD)"));
     }
 
     #[test]

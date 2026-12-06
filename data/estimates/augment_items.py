@@ -195,6 +195,10 @@ def main():
     real_augs = read(f"data/aramhex/patches/{patch}/augments.json")
     pairs = read("web/src/data/augment-items.json")["pairs"]
     lean = read("web/src/data/augment-lean-in.json")["pairs"]
+    # Item Haste augments (Apex Inventor) interact only with items that have a cooldown (Nico 2026-12-06: "make sure
+    # they actually interact"); every such item that fits the champion is tried, built or not.
+    cooldowns = read("data/estimates/item_cooldowns.json")["cooldowns"]
+    haste = {k for k, a in augments.items() if a.get("effects", {}).get("item_haste")}
 
     # The augment's own item ideas: confirmed follow patterns and lean-in items (simulator keys).
     extra = defaultdict(set)
@@ -245,6 +249,9 @@ def main():
             tsum = sum(typed.values()) or 1
             fits_type = {t for t, n in typed.items() if n / tsum >= TYPE_MIN}
             cand = set(own)
+            if a in haste:
+                cand = {k for k in cand if k in cooldowns}
+                cand |= {k for k in cooldowns if items.get(k, {}).get("slot") == "legendary" and damage_type(items[k]) in fits_type}
             for k in extra.get(a, ()):
                 if k in items and items[k].get("slot") == "legendary" and (damage_type(items[k]) in fits_type or damage_type(items[k]) is None and k in own):
                     cand.add(k)
@@ -283,6 +290,15 @@ def main():
     with ThreadPoolExecutor(os.cpu_count()) as ex:
         rows = [r for r in ex.map(run, jobs) if r]
 
+    # Whether the simulator's single fight sees the interaction: the item alone, with and without the augment, on the
+    # same seed. A cooldown longer than a fight (Zhonya's, Sterak's...) only comes back between fights, which one
+    # fight can't value, so those items are listed as "between fights" and not ranked.
+    in_fight = {}
+    for a in haste & set(plan):
+        for k in {r["item"] for r in rows if r["augment"] == a}:
+            in_fight[(a, k)] = any(run_sim(p["champion"], [k], [], seeds[0]) != run_sim(p["champion"], [k], [a], seeds[0])
+                                   for p in plan[a])
+
     archive = {}
     if args.archive and os.path.exists(args.archive):
         archive = archive_rates(args.archive, {augments[a]["id"] for a in plan}, by_id)
@@ -294,9 +310,13 @@ def main():
             continue
         total = sum(c["games"] for c in cs)
         per_item = defaultdict(list)
+        between = set()
         for r in rows:
             if r["augment"] == a:
-                per_item[r["item"]].append(r)
+                if in_fight.get((a, r["item"]), True):
+                    per_item[r["item"]].append(r)
+                else:
+                    between.add(r["item"])
         lst = []
         for k, rs in per_item.items():
             w = sum(r["games"] for r in rs)
@@ -308,6 +328,8 @@ def main():
                    "with": round(sum(r["with"] * r["games"] for r in rs) / w, 2),
                    "without": round(sum(r["without"] * r["games"] for r in rs) / w, 2),
                    "fits": round(w / total, 3), "champions": len(rs)}
+            if a in haste:
+                row["cooldown"] = cooldowns[k]
             p = pair_of.get((a, k))
             if p:
                 row["pair"] = {"rate": p["rate"], "base": p["base"], "holders": p["holders"], "payoff": p.get("payoff")}
@@ -318,7 +340,7 @@ def main():
         lst.sort(key=lambda x: -x["boost"])
         by_champ = defaultdict(list)
         for r in rows:
-            if r["augment"] == a:
+            if r["augment"] == a and r["item"] in per_item:
                 by_champ[r["champion"]].append({"id": items[r["item"]]["id"], "key": r["item"],
                                                 "boost": round(r["with"] - r["without"], 2), "with": round(r["with"], 2)})
         out[str(augments[a]["id"])] = {
@@ -329,6 +351,10 @@ def main():
             # how much the augment reorders items: the spread of its item boosts (points)
             "spread": round((sum((x["boost"] - sum(y["boost"] for y in lst) / len(lst)) ** 2 for x in lst) / len(lst)) ** 0.5, 3) if lst else 0,
         }
+        if a in haste:
+            # cooldowns it shortens that only come back between fights: real, but one fight can't rank them
+            out[str(augments[a]["id"])]["between_fights"] = [{"id": items[k]["id"], "key": k, "cooldown": cooldowns[k]}
+                                                             for k in sorted(between, key=lambda k: cooldowns[k])]
         out[str(augments[a]["id"])]["check"] = check(out[str(augments[a]["id"])])
     doc = {"patch": patch, "trials": args.trials, "seeds": seeds,
            "about": "Simulated: what each augment adds to each item, in expected win-rate points for the champions who take it "

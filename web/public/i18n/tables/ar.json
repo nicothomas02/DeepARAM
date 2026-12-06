@@ -190,7 +190,7 @@
  "What it's for, in the Mayhem shop's own words.": "الغرض منه، بكلمات متجر Mayhem نفسه.",
  "Best with": "الأفضل مع",
  "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "أفضل ثلاثة حلفاء لكل بطل حسب زيادة نسبة الفوز: كم يفوز الاثنان معًا أكثر مما تتوقعه نسبة فوز كل منهما. فقط الحلفاء الذين يظهرون معه في 0.8% على الأقل من مبارياته (كما في صفحات الأبطال).",
- "Tech": "تقني",
+ "Less played": "أقل لعبًا",
  "Fewer players build this, but it scores higher on DeepScore than the most played build.": "عدد أقل من اللاعبين يبني هذا، لكنه يحقق DeepScore أعلى من البناء الأكثر لعبًا.",
  "Fewer than 10,000 games behind this build, so its win rate could be off by about 1 point either way and its rank among this champion's builds is less certain.": "أقل من 10,000 مباراة خلف هذا البناء، لذا قد تنحرف نسبة فوزه بنحو نقطة واحدة في أي اتجاه، وترتيبه بين بناءات هذا البطل أقل يقينًا.",
  "Simulator leaderboards": "لوحات صدارة المحاكي",
@@ -198,5 +198,9 @@
  "Damage": "الضرر",
  "Healing": "العلاج",
  "Shields": "الدروع",
- "Heals and shields for allies": "العلاج والدروع للحلفاء"
+ "Heals and shields for allies": "العلاج والدروع للحلفاء",
+ "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "أسلوب البناء الموصى به لهذا البطل، مع AP أو AD عندما لا يوضح الأسلوب نوع الضرر الذي يسببه غالبًا.",
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "تختلف نتائج بناءات هذا البطل كثيرًا لدرجة أن لكل منها صفًا خاصًا. التقدير مبني على الأدوات التي يكملها لاعبو كل بناء.",
+ "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point.": "نسبة المباريات مع هذا البطل (أو البناء). الكهرماني: أقل من 10,000 مباراة، لذا قد تنحرف نسبة الفوز بنحو نقطة واحدة.",
+ "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "أقل من 10,000 مباراة خلف هذا الصف، لذا قد تنحرف نسبة الفوز بنحو نقطة واحدة."
 }

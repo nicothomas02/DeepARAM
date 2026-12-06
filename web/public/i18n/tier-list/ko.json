@@ -121,6 +121,18 @@
  "Add your teammates above to see who should build them.": "위에 팀원을 추가하면 누가 사야 하는지 볼 수 있습니다.",
  "Draw Your Sword makes a ranged champion count as melee.": "검을 뽑아라를 고른 원거리 챔피언은 근접으로 취급됩니다.",
  "Fun builds": "재미 빌드",
+ "Amber": "호박색",
+ "pick rate: fewer than 10,000 games behind the row, so its win rate could be off by about 1 point.": "픽률: 이 행의 게임이 10,000판 미만이라 승률이 약 1%p 달라질 수 있습니다.",
+ "{n} games": "{n}게임",
+ "Team shapes": "팀 구성",
+ "None: {tag}": "없음: {tag}",
+ "Frontline": "전방",
+ "Frontline ×1": "전방 ×1",
+ "Frontline ×2+": "전방 ×2+",
+ "Teams like this won {p}%": "이런 팀의 승률 {p}%",
+ "Teams like this won {p}% (± {r} points, 95% range) of {n} games": "이런 팀은 {n}게임에서 {p}% 승리 (± {r}포인트, 95% 범위)",
+ "From {n} whole teams in real games. Teams built like this won this often; that doesn't mean the shape is why. Shapes with fewer than {min} games are left out.": "실제 게임의 팀 {n}개 기준. 이렇게 구성된 팀이 이만큼 이겼지만, 구성 때문이라는 뜻은 아닙니다. {min}게임 미만인 구성은 제외했습니다.",
+ "Each augment's DeepScore compares it with the others of its rarity.": "각 증강의 DeepScore는 같은 등급의 다른 증강과 비교한 값입니다.",
  "Augment items": "증강 아이템",
  "More": "더 보기"
 }

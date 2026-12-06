@@ -23,5 +23,8 @@
  "Simulated": "Simulado",
  "By item": "Por objeto",
  "By champion": "Por campeón",
- "An item can also rank high by feeding the rest of the usual build.": "Un objeto también puede quedar alto porque potencia el resto del build habitual."
+ "An item can also rank high by feeding the rest of the usual build.": "Un objeto también puede quedar alto porque potencia el resto del build habitual.",
+ "Popular": "Popular",
+ "DeepScore": "DeepScore",
+ "Also shortens these cooldowns, but they only come back between fights, so they aren't ranked:": "También acorta estos enfriamientos, pero solo regresan entre peleas, así que no se clasifican:"
 }

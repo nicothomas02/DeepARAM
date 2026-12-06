@@ -23,5 +23,8 @@
  "Simulated": "Szimulált",
  "By item": "Tárgy szerint",
  "By champion": "Hős szerint",
- "An item can also rank high by feeding the rest of the usual build.": "Egy tárgy azért is kerülhet előre, mert a szokásos felszerelés többi részét erősíti."
+ "An item can also rank high by feeding the rest of the usual build.": "Egy tárgy azért is kerülhet előre, mert a szokásos felszerelés többi részét erősíti.",
+ "Popular": "Népszerű",
+ "DeepScore": "DeepScore",
+ "Also shortens these cooldowns, but they only come back between fights, so they aren't ranked:": "Ezeket a töltési időket is rövidíti, de csak a harcok között töltődnek vissza, ezért nincsenek rangsorolva:"
 }

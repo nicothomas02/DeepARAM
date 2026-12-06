@@ -121,6 +121,18 @@
  "Add your teammates above to see who should build them.": "上にチームメイトを追加すると、誰が買うべきかがわかります。",
  "Draw Your Sword makes a ranged champion count as melee.": "「剣を構えよ」を取った遠隔チャンピオンは近接として扱われます。",
  "Fun builds": "ネタビルド",
+ "Amber": "琥珀色の",
+ "pick rate: fewer than 10,000 games behind the row, so its win rate could be off by about 1 point.": "ピック率: この行の試合数は10,000未満のため、勝率が約1ポイントずれる可能性があります。",
+ "{n} games": "{n}試合",
+ "Team shapes": "チーム構成",
+ "None: {tag}": "なし：{tag}",
+ "Frontline": "前衛",
+ "Frontline ×1": "前衛 ×1",
+ "Frontline ×2+": "前衛 ×2+",
+ "Teams like this won {p}%": "このようなチームの勝率 {p}%",
+ "Teams like this won {p}% (± {r} points, 95% range) of {n} games": "このようなチームは {n} 試合で勝率 {p}%（± {r} ポイント、95% 範囲）",
+ "From {n} whole teams in real games. Teams built like this won this often; that doesn't mean the shape is why. Shapes with fewer than {min} games are left out.": "実際の試合の {n} チームから。このような構成のチームはこの頻度で勝利しましたが、構成が理由とは限りません。{min} 試合未満の構成は除外しています。",
+ "Each augment's DeepScore compares it with the others of its rarity.": "各オーグメントの DeepScore は同じレア度の他のオーグメントと比べた値です。",
  "Augment items": "オーグメント別アイテム",
  "More": "その他"
 }

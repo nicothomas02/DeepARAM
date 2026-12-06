@@ -121,6 +121,18 @@
  "Add your teammates above to see who should build them.": "Adicione seus colegas de time acima para ver quem deve comprá-los.",
  "Draw Your Sword makes a ranged champion count as melee.": "Saque sua Espada faz um campeão à distância contar como corpo a corpo.",
  "Fun builds": "Builds divertidas",
+ "Amber": "Âmbar",
+ "pick rate: fewer than 10,000 games behind the row, so its win rate could be off by about 1 point.": "taxa de escolha: menos de 10.000 partidas por trás da linha, então a taxa de vitória pode variar cerca de 1 ponto.",
+ "{n} games": "{n} partidas",
+ "Team shapes": "Formatos de time",
+ "None: {tag}": "Nenhum: {tag}",
+ "Frontline": "Linha de frente",
+ "Frontline ×1": "Linha de frente ×1",
+ "Frontline ×2+": "Linha de frente ×2+",
+ "Teams like this won {p}%": "Times assim venceram {p}%",
+ "Teams like this won {p}% (± {r} points, 95% range) of {n} games": "Times assim venceram {p}% (± {r} pontos, faixa de 95%) de {n} partidas",
+ "From {n} whole teams in real games. Teams built like this won this often; that doesn't mean the shape is why. Shapes with fewer than {min} games are left out.": "De {n} times completos em partidas reais. Times montados assim venceram com esta frequência; isso não significa que o formato seja o motivo. Formatos com menos de {min} partidas ficam de fora.",
+ "Each augment's DeepScore compares it with the others of its rarity.": "O DeepScore de cada aumento o compara com os outros da mesma raridade.",
  "Augment items": "Itens de aprimoramentos",
  "More": "Mais"
 }

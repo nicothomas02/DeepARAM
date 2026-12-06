@@ -23,5 +23,8 @@
  "Simulated": "시뮬레이션",
  "By item": "아이템별",
  "By champion": "챔피언별",
- "An item can also rank high by feeding the rest of the usual build.": "평소 빌드의 나머지를 강화해서 높은 순위에 오르는 아이템도 있습니다."
+ "An item can also rank high by feeding the rest of the usual build.": "평소 빌드의 나머지를 강화해서 높은 순위에 오르는 아이템도 있습니다.",
+ "Popular": "인기",
+ "DeepScore": "DeepScore",
+ "Also shortens these cooldowns, but they only come back between fights, so they aren't ranked:": "이 재사용 대기시간도 줄이지만 전투 사이에만 돌아오므로 순위에 넣지 않았습니다:"
 }

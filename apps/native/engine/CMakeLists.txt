@@ -55,8 +55,14 @@ set(ENGINE_DATA
   ${ENGINE_WEB_DATA}/grit-stacks.json
   ${ENGINE_WEB_DATA}/crit-overcap.json
   ${ENGINE_WEB_DATA}/kit-lists.json
+  ${ENGINE_WEB_DATA}/masterwork-value.json
+  ${ENGINE_WEB_DATA}/stat-skills.json
   ${ENGINE_WEB_DATA}/breakpoints.json
   ${ENGINE_WEB_DATA}/pen-breakpoints.json
+  ${ENGINE_WEB_DATA}/boots-tradeoff.json
+  ${ENGINE_WEB_DATA}/part-ranks.json
+  ${ENGINE_WEB_DATA}/elixir-values.json
+  ${ENGINE_WEB_DATA}/heal-profile.json
   ${ENGINE_WEB_DATA}/item-buy-slot.json
   ${ENGINE_WEB_DATA}/core-strictness.json
   ${CMAKE_CURRENT_SOURCE_DIR}/data/rules.json

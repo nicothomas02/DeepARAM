@@ -7,6 +7,7 @@ import { GET as picksGET } from "@/app/data/augment-picks.json/route";
 import { GET as fitGET } from "@/app/data/team-fit.json/route";
 import { plan, itemId, ownedId, typeSwitchAlone, BACK_TO_BASICS, type Fit, type Kinds, type OverlayChamp, type Picks, type GameState } from "@/lib/engine/build-engine";
 import augmentItems from "@/data/augment-items.json";
+import { feed } from "./feed";
 
 // Sanity flags on real archived games (Nico 2026-11-28: "test all past matches to find issues"). Each check is a
 // generic rule about the item, the kit and the augments, not a list of cases. ENGINE_SANITY_STEPS = the private steps file
@@ -27,8 +28,9 @@ const TEAR = new Set([3003, 3004, 3040, 3042, 3119, 3121]);
 const REVIEWED_FINE: { kind: string; champs: string[]; items: number[]; why: string }[] = [
   { kind: "augment rush: Wooglet's Witchcap", champs: [], items: [3157], why: "Nico 2026-11-29 (2, 16): fine when the augment is taken on purpose" },
   { kind: "augment rush: Upgrade Zhonya's", champs: [], items: [3157], why: "Nico 2026-11-29 (2): fine when the augment is taken on purpose" },
-  { kind: "off-type item (in a public build)", champs: ["Senna"], items: [4011, 6621, 3504], why: "Nico 2026-11-29 (13): her own utility build" },
+  { kind: "off-type item (in a public build)", champs: ["Senna"], items: [4011, 6621, 3504, 6617], why: "Nico 2026-11-29 (13): her own utility build (Moonstone Renewer added 2026-12-03: the build's 5th item since the Dec 2 data)" },
   { kind: "crit item, no crit source", champs: ["Bard"], items: [3094], why: "Nico 2026-11-29 (15): Rapid Firecannon's first auto, like Twisted Fate's" },
+  { kind: "crit item, no crit source", champs: [], items: [3430], why: "Nico 2026-12-03 (Rite of Ruin, keep it on real games): its own 25% crit drives its shield passive; Elise 51.8% over 3,532 games" },
   { kind: "(simulator): Gift of the Drowned", champs: ["Urgot"], items: [3073], why: "Nico 2026-11-29 (18): Hexplate gives health" },
   { kind: "(simulator): ADAPt", champs: ["Gragas", "Leblanc"], items: [3161], why: "Nico 2026-11-29 (11): Shojin is a universal item with ADAPt" },
   { kind: "(simulator): Tickle Monster", champs: ["Vi", "Gnar"], items: [3181], why: "Nico 2026-11-29 (21): Hullbreaker's 5th-attack passive" },
@@ -63,8 +65,8 @@ function synth(champs: OverlayChamp[], k: Kinds, picks: Picks): Raw[] {
 
 describe.skipIf(!FILE)("engine sanity on real archived games", () => {
   it("flags nonsensical recommendations", async () => {
-    const champs = ((await overlayGET().json()) as { champions: OverlayChamp[] }).champions;
-    const k = (await kindsGET().json()) as Kinds, picks = (await picksGET().json()) as Picks & { styles?: Record<string, string[]>; builds?: Record<string, [string, number, number[], number[], number[], number[]?][]> }, fit = (await fitGET().json()) as Fit;
+    const champs = ((await feed(overlayGET)) as { champions: OverlayChamp[] }).champions;
+    const k = (await feed(kindsGET)) as Kinds, picks = (await feed(picksGET)) as Picks & { styles?: Record<string, string[]>; builds?: Record<string, [string, number, number[], number[], number[], number[]?][]> }, fit = (await feed(fitGET)) as Fit;
     const byId = new Map(champs.map((c) => [c.id.toLowerCase(), c]));
     // each champion's resource (Data Dragon partype: Mana, Energy, Fury, None...)
     const ddDir = join(process.cwd(), "public/assets/dd");

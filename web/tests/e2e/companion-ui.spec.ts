@@ -1,0 +1,341 @@
+import { expect, test, type Page } from "@playwright/test";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+// The desktop app's companion screen, played like a game by a pretend player who reads only what's on screen
+// (Nico 2026-12-03: "Include tests where you pretend to be human player reading off of app"). Each augment round
+// the player looks at the cards, does what the screen says (reroll the cards marked Reroll, take the card marked
+// Take) and buys the item ringed as next. After every screen apps/desktop/ui/ui-checks.js looks for parts of the
+// screen that disagree or show junk: two cards both saying Take, a line that names a different card than the
+// badges, an empty card, "#3172" or "NaN" on screen, a number on the public app's augment cards. The site's data
+// comes from this build, so a data change that breaks the screen shows here before it ships.
+//
+// The same checks run on Nico's real games after they end (apps/desktop/tools/ui-review.mjs), never in a game.
+
+const UI = join(__dirname, "../../../apps/desktop/ui");
+const APP = "http://app.test";
+
+// A spread of classes: enchanters, tanks, marksmen, mages, fighters, assassins, and champions with odd kits.
+const OWNER_CHAMPS = ["Seraphine", "Malphite", "Jinx", "Lux", "Shaco", "Yunara", "Kayle", "Sylas", "Akshan", "Amumu", "Senna", "Zeri", "Katarina", "Blitzcrank", "Ornn", "Viego"];
+const PUBLIC_CHAMPS = ["Seraphine", "Jinx", "Malphite", "Ahri", "Yasuo", "Soraka"];
+// Augment rounds: the level each comes at and its rarity mix (silver/gold/prismatic).
+const ROUNDS: { level: number; t: number; tiers: string[] }[] = [
+  { level: 1, t: 5, tiers: ["silver", "gold"] },
+  { level: 7, t: 420, tiers: ["gold", "prismatic"] },
+  { level: 11, t: 780, tiers: ["silver", "gold", "prismatic"] },
+  { level: 15, t: 1140, tiers: ["gold", "prismatic"] },
+];
+
+type Picks = { augments: Record<string, [string, string, ...unknown[]]>; champions: Record<string, [number, ...unknown[]][]> };
+type Read = { cards: { name: string; labels: string[] }[]; decision: { take: string | null; reroll: string[] } | null; next: string | null; said: string[]; confused: string[] };
+type Finding = { rule: string; level: string; text: string; where?: string };
+
+const BOOTS = new Set<number>(); // finished boots (damage-types.json), filled before the games
+const flags = new Map<string, { rule: string; level: string; text: string; where?: string; seen: number; example: string }>();
+function note(f: Finding, at: string) {
+  const key = `${f.rule}|${f.text.replace(/"[^"]*"/g, '"…"').replace(/\d+(\.\d+)?/g, "#")}`;
+  const had = flags.get(key);
+  if (had) had.seen++;
+  else flags.set(key, { ...f, seen: 1, example: at });
+}
+
+// Seeded so a failure replays the same game.
+function rng(seed: number) {
+  let s = seed >>> 0;
+  return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32);
+}
+
+async function openCompanion(page: Page, baseURL: string, owner: boolean) {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(`script error: ${e.message}`));
+  // The page reads the site's data and icons from deeparam.com: served by this build instead.
+  await page.route("https://deeparam.com/**", async (r) => {
+    const u = new URL(r.request().url());
+    const res = await page.request.get(baseURL + u.pathname + u.search).catch(() => null);
+    if (!res) return r.fulfill({ status: 404, body: "" });
+    return r.fulfill({ status: res.status(), headers: res.headers(), body: await res.body() });
+  });
+  await page.route(`${APP}/**`, (r) => {
+    const p = decodeURIComponent(new URL(r.request().url()).pathname).replace(/^\/+/, "");
+    try {
+      const body = readFileSync(join(UI, p));
+      const type = p.endsWith(".html") ? "text/html" : p.endsWith(".js") ? "text/javascript" : p.endsWith(".woff2") ? "font/woff2" : p.endsWith(".png") ? "image/png" : "application/octet-stream";
+      return r.fulfill({ status: 200, body, contentType: type });
+    } catch {
+      return r.fulfill({ status: 404, body: "" });
+    }
+  });
+  if (owner) await page.addInitScript(() => { (window as unknown as { DEEPARAM_OWNER: boolean }).DEEPARAM_OWNER = true; });
+  // the companion window's own size (src-tauri/src/companion.rs inner_size 420 x 680)
+  await page.setViewportSize({ width: 420, height: 680 });
+  await page.goto(`${APP}/companion.html?replay`);
+  await page.addScriptTag({ path: join(UI, "ui-checks.js") });
+  return errors;
+}
+
+// Everything the page draws after a call settles (it ranks after its data loads).
+async function settle(page: Page) {
+  await page.waitForLoadState("networkidle").catch(() => {});
+  await page.waitForTimeout(150);
+}
+
+const read = (page: Page) => page.evaluate(() => (window as unknown as { DeepUiChecks: { readAsPlayer: () => unknown } }).DeepUiChecks.readAsPlayer()) as Promise<Read>;
+const check = (page: Page) => page.evaluate(() => (window as unknown as { DeepUiChecks: { check: () => unknown } }).DeepUiChecks.check()) as Promise<Finding[]>;
+
+async function playGame(page: Page, picks: Picks, champ: string, seed: number, owner: boolean) {
+  const r = rng(seed);
+  const ck = Object.keys(picks.champions).find((k) => k.toLowerCase() === champ.toLowerCase());
+  expect(ck, `${champ} has augment data`).toBeTruthy();
+  const pool = picks.champions[ck!].map((row) => row[0]).filter((id) => picks.augments[id]);
+  const name = (id: number) => picks.augments[id]?.[0] ?? `#${id}`;
+  const problems: string[] = [];
+  const log: string[] = [];
+  const seen = new Set<number>();
+  const taken: number[] = [];
+  const items: number[] = [];
+  const draw = (tier: string, not: number[]) => {
+    const left = pool.filter((id) => picks.augments[id][1] === tier && !seen.has(id) && !not.includes(id) && !taken.includes(id));
+    const id = left.length ? left[Math.floor(r() * left.length)] : null;
+    if (id != null) seen.add(id);
+    return id;
+  };
+  const state = (level: number, t: number, dead: boolean) => ({ t, champ, level, items: [...items], dead, gold: dead ? 1800 : 400, skills: [Math.ceil(level / 3), Math.floor(level / 3), Math.floor(level / 4)], kda: [2, 3, 5], headliner: null, enemies: [], allies: [] });
+  const look = async (when: string) => {
+    await settle(page);
+    const found = await check(page);
+    const me = await read(page);
+    for (const f of found.filter((x) => x.level === "error")) problems.push(`${champ} ${when}: ${f.text}${f.where ? ` (${f.where})` : ""}`);
+    // Possible issues (Nico 2026-12-03: "detecting possible flags even if it's false positive"): never fail the test,
+    // listed for review in test-results/ui-flags-*.json, most common first.
+    for (const f of found.filter((x) => x.level !== "error")) note(f, `${champ}${owner ? "" : " (public)"} ${when}`);
+    log.push(`${when}: ${me.said.join("; ") || "(nothing to do)"}`);
+    return me;
+  };
+
+  await page.evaluate((g) => (window as unknown as { showGame: (g: unknown) => void }).showGame(g), state(1, 3, false));
+  await look("game start");
+  for (const [k, round] of ROUNDS.entries()) {
+    const tier = round.tiers[Math.floor(r() * round.tiers.length)];
+    const dead = round.level > 1 && r() < 0.6; // Mayhem's later offers mostly come up while dead
+    await page.evaluate((g) => (window as unknown as { showGame: (g: unknown) => void }).showGame(g), state(round.level, round.t, dead));
+    let offer = [draw(tier, []), draw(tier, []), draw(tier, [])].filter((x): x is number => x != null);
+    if (offer.length < 3) continue;
+    const rolled = new Set<number>();
+    await page.evaluate((ids) => (window as unknown as { showOffer: (i: number[]) => void }).showOffer(ids), offer);
+    let me = await look(`round ${k + 1} (${tier}: ${offer.map(name).join(", ")})`);
+    // Follow the screen: reroll each card it marks Reroll (each slot once), then take the card it marks Take.
+    for (let guard = 0; guard < 3 && me.decision?.reroll.length; guard++) {
+      const slot = offer.findIndex((id, i) => !rolled.has(i) && me.decision!.reroll.includes(name(id)));
+      if (slot < 0) break;
+      const fresh = draw(tier, offer);
+      if (fresh == null) break;
+      rolled.add(slot);
+      offer = offer.map((id, i) => (i === slot ? fresh : id));
+      await page.evaluate(() => (window as unknown as { showOffer: (i: number[]) => void }).showOffer([])); // the card flips
+      await page.evaluate((ids) => (window as unknown as { showOffer: (i: number[]) => void }).showOffer(ids), offer);
+      me = await look(`round ${k + 1} after a reroll (${offer.map(name).join(", ")})`);
+    }
+    const pick = owner ? offer.find((id) => name(id) === me.decision?.take) : offer[0];
+    if (owner && pick == null) problems.push(`${champ} round ${k + 1}: the player couldn't tell which card to take (${offer.map(name).join(", ")}; screen: ${JSON.stringify(me.cards)})`);
+    const took = pick ?? offer[0];
+    taken.push(took);
+    await page.evaluate((id) => (window as unknown as { autoTaken: (i: number) => void }).autoTaken(id), took);
+    await page.evaluate(() => (window as unknown as { showOffer: (i: number[]) => void }).showOffer([]));
+    // Buy what the screen rings as next.
+    me = await look(`after taking ${name(took)}`);
+    if (me.next && items.length < 6) {
+      // a finished boot uses up the plain Boots bought before it
+      if (BOOTS.has(Number(me.next)) && items.includes(1001)) items.splice(items.indexOf(1001), 1);
+      items.push(Number(me.next));
+    }
+    // Plain Boots early, as players often buy them (Nico's Akali game 2026-12-03: owning them faded the path's boots
+    // as owned while the dead-shop box said to buy them, and nothing was ringed).
+    if (k === 0 && !items.some((i) => BOOTS.has(i))) items.push(1001);
+    await page.evaluate((g) => (window as unknown as { showGame: (g: unknown) => void }).showGame(g), state(round.level, round.t + 30, false));
+    await look(`after buying (items ${items.join(", ")})`);
+  }
+  test.info().annotations.push({ type: "player", description: `${champ}: ${log.join(" | ")}` });
+  return problems;
+}
+
+test.afterAll(async ({}, info) => {
+  if (!flags.size) return;
+  const order: Record<string, number> = { warn: 0, flag: 1 };
+  const list = [...flags.values()].sort((a, b) => (order[a.level] ?? 2) - (order[b.level] ?? 2) || b.seen - a.seen);
+  mkdirSync(join(__dirname, "../../test-results"), { recursive: true });
+  writeFileSync(join(__dirname, `../../test-results/ui-flags-${info.workerIndex}.json`), JSON.stringify(list, null, 1));
+});
+
+test.describe("companion screen, read by a pretend player", () => {
+  // one window size is enough: the companion is a desktop window
+  test.beforeEach(({}, info) => test.skip(info.project.name !== "desktop"));
+  test.setTimeout(240_000);
+
+  let picks: Picks;
+  test.beforeAll(async ({ request }) => {
+    picks = await (await request.get("/data/augment-picks.json")).json();
+    const kinds = await (await request.get("/data/damage-types.json")).json();
+    for (const b of (kinds.boots ?? []) as number[]) if (b !== 1001) BOOTS.add(b);
+  });
+
+  test("owner app: every screen gives one clear call, and the player can follow it", async ({ page, baseURL }) => {
+    const errors = await openCompanion(page, baseURL!, true);
+    const problems: string[] = [];
+    for (const [i, champ] of OWNER_CHAMPS.entries()) {
+      await page.goto(`${APP}/companion.html?replay`);
+      await page.addScriptTag({ path: join(UI, "ui-checks.js") });
+      problems.push(...(await playGame(page, picks, champ, 1000 + i, true)));
+    }
+    expect(errors, "script errors").toEqual([]);
+    expect(problems, "screens a player can't follow").toEqual([]);
+  });
+
+  test("loading screen: the build is planned against the enemy team before the game's data answers", async ({ page, baseURL }) => {
+    // Nico 2026-12-06: "See if build can already adjust based on enemy loading screen" (companion.rs loading_game)
+    const errors = await openCompanion(page, baseURL!, true);
+    const fit = await (await page.request.get(`${baseURL}/data/team-fit.json`)).json();
+    const id = (c: string) => fit.ids[c] as number;
+    type W = { showLoading: (a: unknown) => Promise<void>; showGame: (g: unknown) => void };
+    await page.evaluate((a) => (window as unknown as W).showLoading(a), { mine: id("Jinx"), allies: [id("Lux")], enemies: ["Soraka", "Aatrox", "Vladimir", "Malphite", "Brand"].map(id) });
+    await settle(page);
+    // your champion, the enemy team and a build already showing
+    await expect(page.locator("#foes .mates img")).toHaveCount(5);
+    const loading = await read(page);
+    expect(loading.next, "a next item during the loading screen").toBeTruthy();
+    expect((await check(page)).filter((f) => f.level === "error"), "loading-screen view").toEqual([]);
+    // the first in-game read takes over without counting the loading view as a game read
+    await page.evaluate((g) => (window as unknown as W).showGame(g), { t: 2, champ: "Jinx", level: 1, items: [1055], dead: false, gold: 0, enemies: [], allies: [] });
+    await settle(page);
+    expect((await check(page)).filter((f) => f.level === "error"), "first in-game view").toEqual([]);
+    expect(errors, "script errors").toEqual([]);
+  });
+
+  test("start items in a big labelled box, and what to buy when dead in a labelled green box", async ({ page, baseURL }) => {
+    // Nico 2026-12-06: "Not sure if app was showing item components to go. Also starting items were still too small and
+    // could be confused for components showing before purchased"
+    const errors = await openCompanion(page, baseURL!, true);
+    type W = { showGame: (g: unknown) => void };
+    const g = { champ: "Jinx", level: 1, skills: [1, 0, 0], kda: [0, 0, 0], headliner: null, enemies: [], allies: [] };
+    await page.evaluate((x) => (window as unknown as W).showGame(x), { ...g, t: 2, items: [], dead: false, gold: 1400 });
+    await settle(page);
+    const start = page.locator("#items .startbox");
+    await expect(start).toBeVisible();
+    await expect(start.locator(".lbl")).toHaveText("Start");
+    expect(await start.locator("img").count(), "start items").toBeGreaterThan(0);
+    expect((await start.locator("img").first().boundingBox())!.width, "start icons as big as the path's").toBeGreaterThanOrEqual(40);
+    await expect(page.locator("#quick")).not.toContainText("Start");
+    // after the first buy the start is gone; dead with gold for a part, the green box says Buy now with the part
+    await page.evaluate((x) => (window as unknown as W).showGame(x), { ...g, t: 300, level: 6, items: [1055, 1036], dead: true, gold: 900 });
+    await settle(page);
+    await expect(page.locator("#items .startbox")).toHaveCount(0);
+    const shop = page.locator("#items .deadshop");
+    await expect(shop).toBeVisible();
+    await expect(shop.locator(".lbl")).toContainText("Buy now");
+    expect(await shop.locator("img").count()).toBeGreaterThan(0);
+    // the small buy cue doesn't repeat it
+    expect(await page.locator("#items .cue.gold", { hasText: /^Buy/ }).count(), "repeated buy cue").toBe(0);
+    expect((await check(page)).filter((f) => f.level === "error"), "screen checks").toEqual([]);
+    expect(errors, "script errors").toEqual([]);
+  });
+
+  test("public app: the same, with no numbers on augment cards (Riot's rules)", async ({ page, baseURL }) => {
+    const errors = await openCompanion(page, baseURL!, false);
+    const problems: string[] = [];
+    for (const [i, champ] of PUBLIC_CHAMPS.entries()) {
+      await page.goto(`${APP}/companion.html?replay`);
+      await page.addScriptTag({ path: join(UI, "ui-checks.js") });
+      problems.push(...(await playGame(page, picks, champ, 2000 + i, false)));
+    }
+    expect(errors, "script errors").toEqual([]);
+    expect(problems, "screens a player can't follow").toEqual([]);
+  });
+
+  // Fresh-eyes pass 2026-12-05: champion select said "Belveth" (Aurora's game, 2026-12-04). Champions whose id isn't
+  // their name show the game's spelling, in select and in game.
+  test("champion names read as the game writes them (Bel'Veth, not Belveth)", async ({ page, baseURL }) => {
+    const errors = await openCompanion(page, baseURL!, true);
+    for (const champ of ["Belveth", "KSante", "Kaisa", "MonkeyKing", "DrMundo"]) {
+      await page.goto(`${APP}/companion.html?replay`);
+      await page.addScriptTag({ path: join(UI, "ui-checks.js") });
+      await page.evaluate((c) => (window as unknown as { showGame: (g: unknown) => void }).showGame({ t: 3, champ: c, level: 1, items: [], dead: false, gold: 500, skills: [1, 0, 0], kda: [0, 0, 0], headliner: null, enemies: [], allies: [] }), champ);
+      await settle(page);
+      const found = await check(page);
+      expect(found.filter((f) => f.rule === "champion-id-shown"), `${champ}'s screen`).toEqual([]);
+    }
+    expect(errors, "script errors").toEqual([]);
+  });
+
+  // Nico 2026-12-03: enchanter stats showed after a game on champions they don't fit (Shaco, Zeri, Blitzcrank).
+  // The review's "What mattered" may list healing only for champions whose typical player heals allies.
+  test("post-game review: healing stats only on champions that heal allies", async ({ page, baseURL, request }) => {
+    const rs = await (await request.get("/data/role-scores.json")).json();
+    const healLabels = [rs.labels?.heal_share, rs.labels?.units_healed].filter(Boolean) as string[];
+    expect(healLabels.length, "role-scores.json labels its healing stats").toBeGreaterThan(0);
+    const norms = Object.entries(rs.norms ?? {}) as [string, { stats?: Record<string, [number, number]> }][];
+    const healsOf = (s: { stats?: Record<string, [number, number]> }) => s.stats?.units_healed?.[0] ?? 0;
+    const nonHealers = norms.filter(([, s]) => healsOf(s) < 1).slice(0, 4).map(([id]) => Number(id));
+    expect(nonHealers.length).toBeGreaterThan(0);
+    const errors = await openCompanion(page, baseURL!, true);
+    for (const cid of nonHealers) {
+      await page.goto(`${APP}/companion.html?replay`);
+      const parts = Array.from({ length: 10 }, (_, i) => ({
+        participantId: i + 1, teamId: i < 5 ? 100 : 200, championId: i === 0 ? cid : 1 + i,
+        stats: { win: i < 5, kills: 5, deaths: 4, assists: 8, totalDamageDealtToChampions: 30000, totalHeal: i === 0 ? 9000 : 3000, timeCCingOthers: 20, totalDamageTaken: 25000, damageSelfMitigated: 15000, totalUnitsHealed: i === 0 ? 1 : 2 },
+      }));
+      const shown = await page.evaluate(async ([g]) => {
+        const w = window as unknown as { showReview: (r: unknown) => void; whatMattered: (g: unknown, pid: number) => Promise<void> };
+        w.showReview({ points: [[60, 0.5], [600, 0.55], [1200, 0.6]], turns: [], ffFrom: null, result: "win" });
+        await w.whatMattered(g, 1);
+        return document.getElementById("mattered")?.innerText ?? "";
+      }, [{ gameDuration: 1200, participants: parts }] as const);
+      for (const l of healLabels) expect(shown, `champion ${cid} (${rs.champions?.[cid]}) is shown "${l}"`).not.toContain(l);
+    }
+    expect(errors, "script errors").toEqual([]);
+  });
+
+  // Fresh-eyes pass 2026-12-05. "Pick now" only while cards are on screen (Aurora 0:23 right after a pick; Janna 18:50
+  // with all four taken). A card whose reroll is spent carries a small "rerolled" mark (Aurora 7:50). Items show their
+  // pictures: the dead-shop box and "Buy" are never empty (Janna 0:05 and 8:09).
+  test("augment heading follows the cards, spent rerolls are marked, item tiles are never blank", async ({ page, baseURL, request }) => {
+    const errors = await openCompanion(page, baseURL!, true);
+    const w = <T,>(fn: string, arg: T) => page.evaluate(([f, a]) => (window as unknown as Record<string, (x: unknown) => void>)[f as string](a), [fn, arg] as const);
+    const champ = "Janna";
+    const ck = Object.keys(picks.champions).find((k) => k.toLowerCase() === champ.toLowerCase())!;
+    const pool = picks.champions[ck].map((r) => r[0]).filter((id) => picks.augments[id]);
+    const head = () => page.locator("#augHead").innerText();
+    const game = (level: number, t: number, dead: boolean, items: number[] = []) => ({ t, champ, level, items, dead, gold: dead ? 1800 : 400, skills: [Math.ceil(level / 3), Math.floor(level / 3), Math.floor(level / 4)], kda: [2, 3, 5], headliner: null, enemies: [], allies: [] });
+    await w("showGame", game(1, 3, false));
+    await w("showOffer", pool.slice(0, 3));
+    await settle(page);
+    expect(await head()).toBe("Pick now");
+    // A reroll: one card swaps while two stay; the new card's reroll is spent.
+    await w("showOffer", []);
+    await w("showOffer", [pool[0], pool[1], pool[3]]);
+    await settle(page);
+    const marks = await page.locator("#augs .offer .card").evaluateAll((cs) => cs.map((c) => !!c.querySelector(".rr-used")));
+    expect(marks, "only the rerolled card is marked").toEqual(expect.arrayContaining([true]));
+    expect(marks.filter(Boolean).length).toBe(1);
+    // Taken: the cards close, the heading stops saying "Pick now".
+    await w("autoTaken", pool[0]);
+    await w("showOffer", []);
+    await settle(page);
+    expect(await head()).not.toBe("Pick now");
+    expect((await check(page)).filter((f) => f.rule === "pick-now-empty")).toEqual([]);
+    // Level 18 with all four taken, dead in the shop: nothing is owed.
+    for (const id of [pool[4], pool[5], pool[6]]) await w("autoTaken", id);
+    await w("showGame", game(18, 1130, true, [6617, 3158]));
+    await settle(page);
+    expect(await head()).toBe("Augments");
+    const found = await check(page);
+    expect(found.filter((f) => ["pick-now-empty", "empty-dead-shop", "action-without-item"].includes(f.rule))).toEqual([]);
+    // Every shop item's exact icon is on the site, so no tile has to guess a path.
+    const kinds = await (await request.get("/data/damage-types.json")).json();
+    const icons = Object.entries((kinds.icons ?? {}) as Record<string, string>);
+    expect(icons.length, "damage-types.json lists item icons").toBeGreaterThan(100);
+    expect(Object.keys(kinds.recipes).filter((id) => !kinds.icons[id]), "shop items without an icon").toEqual([]);
+    const missing: string[] = [];
+    for (const [id, u] of icons) if ((await request.get(u)).status() !== 200) missing.push(`${id} ${u}`);
+    expect(missing, "item icons that don't load").toEqual([]);
+    expect(errors, "script errors").toEqual([]);
+  });
+});

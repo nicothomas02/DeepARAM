@@ -190,7 +190,7 @@
  "What it's for, in the Mayhem shop's own words.": "Для чего предмет, по словам самого магазина Mayhem.",
  "Best with": "Лучше всего с",
  "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "Три лучших союзника каждого чемпиона по приросту винрейта: насколько чаще они побеждают вместе, чем предсказывают их собственные винрейты. Только союзники, которые встречаются хотя бы в 0,8% его игр (как на страницах чемпионов).",
- "Tech": "Тех",
+ "Less played": "Реже играют",
  "Fewer players build this, but it scores higher on DeepScore than the most played build.": "Эту сборку собирают реже, но её DeepScore выше, чем у самой популярной сборки.",
  "Fewer than 10,000 games behind this build, so its win rate could be off by about 1 point either way and its rank among this champion's builds is less certain.": "За этой сборкой меньше 10 000 игр, поэтому её процент побед может отличаться примерно на 1 пункт в любую сторону, а её место среди сборок этого чемпиона менее надёжно.",
  "Simulator leaderboards": "Рейтинги симулятора",
@@ -198,5 +198,9 @@
  "Damage": "Урон",
  "Healing": "Лечение",
  "Shields": "Щиты",
- "Heals and shields for allies": "Лечение и щиты для союзников"
+ "Heals and shields for allies": "Лечение и щиты для союзников",
+ "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "Стиль рекомендуемой сборки этого чемпиона, с AP или AD, когда по стилю не видно, какой урон он в основном наносит.",
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Сборки этого чемпиона побеждают настолько по-разному, что у каждой своя строка. Оценка по предметам, которые собирают игроки каждой сборки.",
+ "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point.": "Доля игр с этим чемпионом (или сборкой). Янтарный: меньше 10 000 игр, поэтому процент побед может отличаться примерно на 1 пункт.",
+ "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "За этой строкой меньше 10 000 игр, поэтому процент побед может отличаться примерно на 1 пункт."
 }

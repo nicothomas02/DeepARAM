@@ -131,6 +131,9 @@ export default function AccountPanel({ children }: { children?: React.ReactNode 
     const a = await fetch("/api/account", { cache: "no-store" }).then((r) => r.json()).catch(() => null);
     setProviders(Array.isArray(a?.providers) ? a.providers : []);
     setAccount(a?.signedIn ? a : null);
+    // The page title follows (AccountTitle): "My Stats" signed in, "Sign in" signed out (2026-12-05 site sweep).
+    (window as { deeparamSignedIn?: boolean }).deeparamSignedIn = Boolean(a?.signedIn);
+    window.dispatchEvent(new Event(SIGNED_IN_EVENT));
   }, []);
 
   useEffect(() => {
@@ -409,6 +412,9 @@ function Manage({ account, refresh, children }: { account: Account; refresh: () 
         </button>
       </section>
 
+      {/* Stats first (Nico 2026-12-04: "one page that just shows my stats... make stats the focus"), then the rest. */}
+      {children}
+
       <SectionNav />
 
       <section id="riot" className="acct-group">
@@ -417,8 +423,6 @@ function Manage({ account, refresh, children }: { account: Account; refresh: () 
           <RiotCard account={account} refresh={refresh} />
         </div>
       </section>
-
-      {children}
 
       {/* Profile, sign-in and deleting the account are set once and rarely changed, so they sit folded under one
           heading (Nico 2026-11-30: less clutter). Opens on its own when a link points into it. */}
@@ -797,4 +801,19 @@ function DeleteCard({ account, refresh }: { account: Account; refresh: () => Pro
       </details>
     </section>
   );
+}
+
+const SIGNED_IN_EVENT = "deeparam-signed-in";
+
+/** The account page's title: "My Stats" once signed in, "Sign in" while signed out (it read My Stats for both). */
+export function AccountTitle() {
+  const t = useT("account");
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
+  useEffect(() => {
+    const read = () => setSignedIn((window as { deeparamSignedIn?: boolean }).deeparamSignedIn ?? null);
+    read();
+    window.addEventListener(SIGNED_IN_EVENT, read);
+    return () => window.removeEventListener(SIGNED_IN_EVENT, read);
+  }, []);
+  return <>{signedIn === false ? t("Sign in") : t("My Stats")}</>;
 }

@@ -67,5 +67,17 @@
  "Patch {patch}": "{patch} 版本",
  "{n} champions, miss {mae} pts against {base}, {in95}% in range": "{n} 位英雄，誤差 {mae} 個百分點（對比 {base}），{in95}% 在範圍內",
  "All patches": "所有版本",
- "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "{patch} 版本：已儲存 1 位英雄的預測。一週對戰後公布結果（第 {day} 天，共 {of} 天）。"
+ "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "{patch} 版本：已儲存 1 位英雄的預測。一週對戰後公布結果（第 {day} 天，共 {of} 天）。",
+ "Niche:": "小眾：",
+ "Main": "主要",
+ "Default build": "預設出裝",
+ "projected to beat the default": "預計將超越預設出裝",
+ "gains on the default": "正在追上預設出裝",
+ "loses ground to the default": "落後於預設出裝",
+ "Next patch's builds": "下個版本的出裝",
+ "projected": "預測",
+ "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.": "每位英雄頁面上顯示的出裝，以測試伺服器的數值在模擬器中重新執行。數字是預設出裝在團戰中的變化；每一行說明哪些出裝彼此之間有所變動。",
+ "No champion's builds move by more than 1% on the test server's numbers.": "依測試伺服器的數值，沒有英雄的出裝變化超過 1%。",
+ "1 more champion is reached by a change, but its builds move by less than 1%.": "還有 1 位英雄受到改動影響，但其出裝變化不到 1%。",
+ "{n} more champions are reached by a change, but their builds move by less than 1%.": "還有 {n} 位英雄受到改動影響，但其出裝變化不到 1%。"
 }

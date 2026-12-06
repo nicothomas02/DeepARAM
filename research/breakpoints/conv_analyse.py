@@ -6,10 +6,13 @@ and whether real holders lean the same way (web/src/data/augment-item-shift.json
 Also Rabadon's Deathcap's earliest winning decision with and without each augment.
     python3 research/breakpoints/conv_analyse.py [conv_sweep.jsonl] > research/breakpoints/conv_flips.txt
 """
+import gzip
 import json, os, sys
 from collections import defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
-rows = [json.loads(l) for l in open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "conv_sweep.jsonl")) if l.strip()]
+SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "conv_sweep.jsonl")
+# a sweep too big for the repo comes as its run's gzipped artifact (<augs>_sweep.jsonl.gz)
+rows = [json.loads(l) for l in (gzip.open(SRC, "rt") if SRC.endswith(".gz") else open(SRC)) if l.strip()]
 names = json.load(open(os.path.join(ROOT, "web/src/data/augment-names.json")))
 items = {int(k): v["name"] for k, v in json.load(open(os.path.join(ROOT, "web/public/assets/dd/16.23.1/data/en_US/item.json")))["data"].items()}
 shift = json.load(open(os.path.join(ROOT, "web/src/data/augment-item-shift.json")))["pairs"]

@@ -67,5 +67,17 @@
  "Patch {patch}": "パッチ{patch}",
  "{n} champions, miss {mae} pts against {base}, {in95}% in range": "{n}体、誤差{mae}ポイント（比較{base}）、範囲内{in95}%",
  "All patches": "全パッチ",
- "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "パッチ{patch}：1体のチャンピオンの予測を保存済みです。結果は1週間分の試合の後に出ます（{of}日中{day}日目）。"
+ "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "パッチ{patch}：1体のチャンピオンの予測を保存済みです。結果は1週間分の試合の後に出ます（{of}日中{day}日目）。",
+ "Niche:": "ニッチ:",
+ "Main": "メイン",
+ "Default build": "デフォルトビルド",
+ "projected to beat the default": "デフォルトを上回る見込み",
+ "gains on the default": "デフォルトとの差を縮める",
+ "loses ground to the default": "デフォルトとの差が広がる",
+ "Next patch's builds": "次のパッチのビルド",
+ "projected": "予測",
+ "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.": "各チャンピオンのページに表示されるビルドを、テストサーバーの数値でシミュレーターにかけ直したものです。数値は集団戦でのデフォルトビルドの変化、各行はビルド同士の差がどう動くかを示します。",
+ "No champion's builds move by more than 1% on the test server's numbers.": "テストサーバーの数値では、1%を超えて動くチャンピオンのビルドはありません。",
+ "1 more champion is reached by a change, but its builds move by less than 1%.": "変更の影響を受けるチャンピオンがあと1体いますが、ビルドの変化は1%未満です。",
+ "{n} more champions are reached by a change, but their builds move by less than 1%.": "変更の影響を受けるチャンピオンがあと{n}体いますが、ビルドの変化は1%未満です。"
 }

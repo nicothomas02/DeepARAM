@@ -124,12 +124,13 @@ export function TimeframePicker({ patches, buildPatches }: { patches: string[]; 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Dropdowns close on a click outside them, and each other when one opens.
-  const patchRef = useRef<HTMLDetailsElement>(null);
-  const setRef = useRef<HTMLDetailsElement>(null);
+  // One dropdown (Nico 2026-12-04: the three controls got cut off on phones; "reduce to 1 dropdown that has all-time
+  // and set checkboxes in there"). It closes on a click outside it.
+  const pickRef = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     const close = (e: PointerEvent) => {
-      for (const d of [patchRef.current, setRef.current]) if (d?.open && !d.contains(e.target as Node)) d.open = false;
+      const d = pickRef.current;
+      if (d?.open && !d.contains(e.target as Node)) d.open = false;
     };
     document.addEventListener("pointerdown", close);
     return () => document.removeEventListener("pointerdown", close);
@@ -147,11 +148,18 @@ export function TimeframePicker({ patches, buildPatches }: { patches: string[]; 
     const next = has ? setList.filter((x) => x !== s) : [...setList, s];
     choose(next.length ? { kind: "set", list: next } : LIVE, live);
   };
-  const patchLabel =
-    patchList.length > 1
-      ? tl("{n} patches", { n: patchList.length })
-      : t("Patch {patch}", { patch: patchName(patchList[0] ?? live) });
-  const setLabel = setList.length > 1 ? t("{n} sets", { n: setList.length }) : tl(setList[0] ?? sets[0]?.set.name ?? "");
+  const label =
+    pick === LIVE
+      ? tc("{patch}+", { patch: patchName(live) })
+      : pick.kind === "all"
+        ? t("All time")
+        : pick.kind === "set"
+          ? setList.length > 1
+            ? t("{n} sets", { n: setList.length })
+            : tl(setList[0] ?? "")
+          : patchList.length > 1
+            ? tl("{n} patches", { n: patchList.length })
+            : t("Patch {patch}", { patch: patchName(patchList[0] ?? live) });
 
   const picked = patchesOf(pick, patches);
   const inBuilds = picked ? picked.filter((p) => buildPatches.includes(p)) : [live];
@@ -159,31 +167,36 @@ export function TimeframePicker({ patches, buildPatches }: { patches: string[]; 
   return (
     <div className="stat-range cp-tf-pick">
       <div className="cp-tf-controls" role="group" aria-label={t("Stats over")}>
-        {/* The default view first (Nico 2026-11-29): "{live}+", the live patch plus earlier patches where a pick's
-            results didn't change, marked Default; the patch picker after it only lights up for a picked range. */}
-        <button
-          type="button"
-          className="cp-tf-all cp-tf-default"
-          aria-pressed={pick === LIVE}
-          data-tip={tc(POOLED_TIP, { patch: patchName(live) })}
-          aria-description={tc(POOLED_TIP, { patch: patchName(live) })}
-          onClick={() => choose(LIVE, live)}
-        >
-          {pick === LIVE && <span className="cp-tf-live" aria-hidden="true" />}
-          {tc("{patch}+", { patch: patchName(live) })}
-          <span className="cp-tf-default-word">{t("Default")}</span>
-        </button>
-        <details className="patch-pick" ref={patchRef} data-on={(pick.kind === "patch" && pick !== LIVE) || undefined}>
-          <summary onClick={() => setRef.current?.removeAttribute("open")}>
-            {patchLabel}
+        <details className="patch-pick cp-tf-one" ref={pickRef} data-on={pick !== LIVE || undefined}>
+          <summary>
+            {pick === LIVE && <span className="cp-tf-live" aria-hidden="true" />}
+            {label}
+            {pick === LIVE && <span className="cp-tf-default-word">{t("Default")}</span>}
           </summary>
-          <div className="patch-pick-list">
+          <div className="patch-pick-list cp-tf-list">
+            <div className="patch-pick-presets">
+              {/* The default view first (Nico 2026-11-29): the live patch plus earlier patches where a pick's results
+                  didn't change; its tip says what it pools. */}
+              <button type="button" aria-pressed={pick === LIVE} title={tc(POOLED_TIP, { patch: patchName(live) })} onClick={() => choose(LIVE, live)}>
+                {tc("{patch}+", { patch: patchName(live) })} · {t("Default")}
+              </button>
+              <button type="button" aria-pressed={pick.kind === "all"} onClick={() => choose(pick.kind === "all" ? LIVE : { kind: "all", list: [] }, live)}>
+                {t("All time")}
+              </button>
+            </div>
             {sets.map(({ set, patches: list }) => (
               <div key={set.name} className="patch-pick-set" role="group" aria-label={tl(set.name)}>
-                <span className="patch-pick-set-head">{tl(set.name)}</span>
+                <label className="patch-pick-set-head">
+                  <input type="checkbox" checked={setList.includes(set.name)} onChange={() => toggleSet(set.name)} />
+                  {tl(set.name)}
+                  <small>
+                    {patchName(list[0])}
+                    {list.length > 1 && `–${patchName(list[list.length - 1])}`}
+                  </small>
+                </label>
                 {[...list].reverse().map((p) => (
                   <label key={p}>
-                    <input type="checkbox" checked={patchList.includes(p)} onChange={() => togglePatch(p)} />
+                    <input type="checkbox" checked={pick !== LIVE && patchList.includes(p)} onChange={() => togglePatch(p)} />
                     {patchName(p)}
                   </label>
                 ))}
@@ -191,29 +204,6 @@ export function TimeframePicker({ patches, buildPatches }: { patches: string[]; 
             ))}
           </div>
         </details>
-        <details className="patch-pick" ref={setRef} data-on={pick.kind === "set" || undefined}>
-          <summary onClick={() => patchRef.current?.removeAttribute("open")}>{setLabel}</summary>
-          <div className="patch-pick-list cp-tf-sets">
-            {sets.map(({ set, patches: list }) => (
-              <label key={set.name}>
-                <input type="checkbox" checked={setList.includes(set.name)} onChange={() => toggleSet(set.name)} />
-                {tl(set.name)}
-                <small>
-                  {patchName(list[0])}
-                  {list.length > 1 && `–${patchName(list[list.length - 1])}`}
-                </small>
-              </label>
-            ))}
-          </div>
-        </details>
-        <button
-          type="button"
-          className="cp-tf-all"
-          aria-pressed={pick.kind === "all"}
-          onClick={() => choose(pick.kind === "all" ? LIVE : { kind: "all", list: [] }, live)}
-        >
-          {t("All time")}
-        </button>
       </div>
       {picked && (
         <small className="stat-range-span">
@@ -327,56 +317,39 @@ export function TfCard({ alias, patches, matches, spells, skill, children }: Com
   const info = hist === "error" ? {} : hist.items;
   return (
     <section className="cp-game" aria-label="Build for your game">
-      {spells}
       {!card ? (
         <div className="cp-best cp-best-wide">
           <p className="cp-empty-line">
             <T>No saved builds for these patches.</T>
           </p>
         </div>
+      ) : null}
+      {!card ? (
+        spells
       ) : (
         <>
-          {card.starting && (
-            <div className="cp-best">
-              <h4>
-                <T ns="champions">Starter items</T>
-              </h4>
-              <div className="cp-icons">
-                {card.starting.items.map((id, i) => (
-                  <ItemIcon key={i} id={id} info={info} named />
-                ))}
-              </div>
-              <div className="cp-mini">
-                <RatedCells r={card.starting} />
-              </div>
-            </div>
-          )}
-          {card.augments.length > 0 && (
-            <div className="cp-best cp-best-wide cp-best-augs">
-              <h4>
-                <T>Best augments</T>
-              </h4>
-              <span className="cp-icons">
-                {card.augments.map((a) => (
-                  <a key={a.id} href="#augments" title={a.name} className={`cp-named rarity-${a.rarity}`}>
-                    <img className="cp-icon round" src={`/icons/augments/${a.id}.webp`} alt={a.name} width={40} height={40} />
-                    <small aria-hidden="true">{a.name}</small>
-                  </a>
-                ))}
-              </span>
-            </div>
-          )}
-          {skill}
           {card.core && (
             <div className="cp-best cp-best-wide">
               <h4>
                 <T ns="champions">{(card.core.full ?? []).length ? "Full build" : "Best core build"}</T>
               </h4>
+              <div className="cp-build-row">
+              {card.starting && (
+                <div className="cp-start-box">
+                  <span className="sr-only">
+                    <T ns="champions">Starter items</T>
+                  </span>
+                  {card.starting.items.map((id, i) => (
+                    <ItemIcon key={i} id={id} info={info} />
+                  ))}
+                </div>
+              )}
               <div className="cp-icons">
                 {/* a first-buy item (Hubris, Heartsteel...) leads and late buys (Void Staff...) wait, as in the apps' path (lib/engine/first-buys.ts) */}
                 {cardBuyOrder([...buildOrder(card.core), ...(card.core.full ?? []).map((r) => r.items[0])], (i) => i === card.core!.boots).map((id) => (
                   <ItemIcon key={id} id={id} info={info} named />
                 ))}
+              </div>
               </div>
               {!card.core.later?.length && (card.core.rest ?? []).length > 0 && (
                 <p className="cp-rest">
@@ -433,6 +406,23 @@ export function TfCard({ alias, patches, matches, spells, skill, children }: Com
                   );
                 })}
               </ul>
+            </div>
+          )}
+          {spells}
+          {skill}
+          {card.augments.length > 0 && (
+            <div className="cp-best cp-best-wide cp-best-augs">
+              <h4>
+                <T>Best augments</T>
+              </h4>
+              <span className="cp-icons">
+                {card.augments.map((a) => (
+                  <a key={a.id} href="#augments" title={a.name} className={`cp-named rarity-${a.rarity}`}>
+                    <img className="cp-icon round" src={`/icons/augments/${a.id}.webp`} alt={a.name} width={40} height={40} />
+                    <small aria-hidden="true">{a.name}</small>
+                  </a>
+                ))}
+              </span>
             </div>
           )}
         </>

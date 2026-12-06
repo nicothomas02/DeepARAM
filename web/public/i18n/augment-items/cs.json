@@ -23,5 +23,8 @@
  "Simulated": "Simulace",
  "By item": "Podle předmětu",
  "By champion": "Podle šampiona",
- "An item can also rank high by feeding the rest of the usual build.": "Předmět může být vysoko i proto, že posiluje zbytek obvyklé sestavy."
+ "An item can also rank high by feeding the rest of the usual build.": "Předmět může být vysoko i proto, že posiluje zbytek obvyklé sestavy.",
+ "Popular": "Oblíbené",
+ "DeepScore": "DeepScore",
+ "Also shortens these cooldowns, but they only come back between fights, so they aren't ranked:": "Zkracuje i tato přebíjení, ta se ale vrací až mezi souboji, takže nejsou seřazená:"
 }

@@ -23,5 +23,8 @@
  "Simulated": "Mô phỏng",
  "By item": "Theo trang bị",
  "By champion": "Theo tướng",
- "An item can also rank high by feeding the rest of the usual build.": "Một trang bị cũng có thể xếp cao vì nó tăng sức mạnh cho phần còn lại của lối lên đồ thường ngày."
+ "An item can also rank high by feeding the rest of the usual build.": "Một trang bị cũng có thể xếp cao vì nó tăng sức mạnh cho phần còn lại của lối lên đồ thường ngày.",
+ "Popular": "Phổ biến",
+ "DeepScore": "DeepScore",
+ "Also shortens these cooldowns, but they only come back between fights, so they aren't ranked:": "Cũng rút ngắn các thời gian hồi chiêu này, nhưng chúng chỉ hồi lại giữa các trận giao tranh nên không được xếp hạng:"
 }

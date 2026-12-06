@@ -2,7 +2,7 @@
  "meta": {
   "game_version": "16.23",
   "notes": [
-   "stats: the game's item bin on this patch (verified). effects: data/item_effects.json (passives; approx unless confidence says otherwise), with values the item bin holds (Mayhem over ARAM over base) read from it."
+   "stats: the game's item bin on this patch (verified). effects: data/item_effects.json (passives; approx unless confidence says otherwise), with values the item bin holds (Mayhem's own override over base; regular ARAM's overrides don't apply) read from it."
   ]
  },
  "items": {
@@ -21,7 +21,11 @@
    "effects": {
     "ms": 45
    },
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "Boots",
+    "BootsWithoutActives"
+   ]
   },
   "sorcerers": {
    "id": 3020,
@@ -37,7 +41,11 @@
    "effects": {
     "ms": 45
    },
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "Boots",
+    "BootsWithoutActives"
+   ]
   },
   "ionian": {
    "id": 3158,
@@ -55,7 +63,11 @@
    "effects": {
     "ms": 45
    },
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "Boots",
+    "BootsWithoutActives"
+   ]
   },
   "plated": {
    "id": 3047,
@@ -72,7 +84,11 @@
    "effects": {
     "ms": 45
    },
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "Boots",
+    "BootsWithoutActives"
+   ]
   },
   "mercurys": {
    "id": 3111,
@@ -91,7 +107,11 @@
     "ms": 45,
     "tenacity": 0.3
    },
-   "confidence": "likely"
+   "confidence": "likely",
+   "groups": [
+    "Boots",
+    "BootsWithoutActives"
+   ]
   },
   "gluttonous": {
    "id": 3008,
@@ -111,6 +131,10 @@
     "ms": 45
    },
    "confidence": "verified",
+   "groups": [
+    "Boots",
+    "BootsWithoutActives"
+   ],
    "note": "Slay counted at its full 10 takedown stacks (+6% omnivamp)"
   },
   "swiftness": {
@@ -127,7 +151,11 @@
    "effects": {
     "ms": 55
    },
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "Boots",
+    "BootsWithoutActives"
+   ]
   },
   "infinity_edge": {
    "id": 3031,
@@ -163,7 +191,9 @@
     "giant_slayer_hp": 1500
    },
    "confidence": "likely",
-   "group": "last_whisper"
+   "groups": [
+    "LastWhisper"
+   ]
   },
   "mortal_reminder": {
    "id": 3033,
@@ -182,7 +212,9 @@
     "grievous": 1
    },
    "confidence": "likely",
-   "group": "last_whisper"
+   "groups": [
+    "LastWhisper"
+   ]
   },
   "phantom_dancer": {
    "id": 3046,
@@ -299,6 +331,9 @@
     "spellblade_cd": 1.5
    },
    "confidence": "approx",
+   "groups": [
+    "{8b55a7b3}"
+   ],
    "note": "the spellblade's mana refund isn't counted"
   },
   "stormrazor": {
@@ -533,6 +568,10 @@
     "juxta_duration": 5
    },
    "confidence": "approx",
+   "groups": [
+    "LastWhisper",
+    "VoidPen"
+   ],
    "note": "Juxtaposition: each Light/Dark pair of hits on a target adds 10% armor and magic penetration, up to 30%; the 6-8 resists it gives you aren't counted"
   },
   "statikk": {
@@ -571,8 +610,12 @@
     "ad": 80,
     "lifesteal": 0.15
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "overheal_shield_b1": 165,
+    "overheal_shield_b18": 315
+   },
+   "confidence": "likely",
+   "note": "Ichorshield: life steal's healing past full Health becomes a lasting shield (165, +15 a level from 9). Only overheal in the fight counts: a shield carried in from before the fight isn't assumed"
   },
   "manamune": {
    "id": 3004,
@@ -588,10 +631,19 @@
     "mana": 500
    },
    "effects": {
-    "awe_ad_max_mana": 0.02
+    "awe_ad_max_mana": 0.02,
+    "timed_every": 8,
+    "timed_max": 40,
+    "timed_mana": 9,
+    "timed_from_minute": 0
    },
    "confidence": "approx",
-   "note": "Mana Charge stacks aren't counted (only the item's own mana); its Muramana counts the full mana"
+   "groups": [
+    "TearItems",
+    "{29affd88}"
+   ],
+   "transforms_into": "muramana",
+   "note": "Mana Charge (game files: ManaPerCharge, a charge every ManaChargeAmmoCD s, MaxMana; the wiki doubles it on champion targets) counted as one champion charge every 8 s from minute 0 (the Tear is in the starting items of 77% of archived Manamune buyers); a player who casts less often stacks slower. At MaxMana it is its Muramana (it transforms), so a fight at or past that minute uses the Muramana"
   },
   "black_cleaver": {
    "id": 3071,
@@ -610,7 +662,10 @@
    "effects": {
     "cleaver_shred": 0.3
    },
-   "confidence": "approx"
+   "confidence": "approx",
+   "groups": [
+    "LastWhisper"
+   ]
   },
   "sundered_sky": {
    "id": 6610,
@@ -654,7 +709,10 @@
     "spellblade_base_ad": 2,
     "spellblade_cd": 1.5
    },
-   "confidence": "approx"
+   "confidence": "approx",
+   "groups": [
+    "{8b55a7b3}"
+   ]
   },
   "ravenous": {
    "id": 3074,
@@ -680,7 +738,9 @@
     "trig_around_me": 450
    },
    "confidence": "approx",
-   "group": "hydra",
+   "groups": [
+    "CleaveItems"
+   ],
    "note": "Ravenous Crescent (Mayhem 100% AD) is used on cooldown with an attack"
   },
   "titanic": {
@@ -710,7 +770,9 @@
     "trig_ranged": 0.5
    },
    "confidence": "verified",
-   "group": "hydra",
+   "groups": [
+    "CleaveItems"
+   ],
    "note": "Titanic Crescent is used on cooldown; Cleave's cone is a circle around the target"
   },
   "profane_hydra": {
@@ -736,7 +798,9 @@
     "trig_around_me": 450
    },
    "confidence": "approx",
-   "group": "hydra",
+   "groups": [
+    "CleaveItems"
+   ],
    "note": "Heretical Cleave is used on cooldown with an attack"
   },
   "stridebreaker": {
@@ -762,7 +826,9 @@
     "trig_around_me": 450
    },
    "confidence": "approx",
-   "group": "hydra",
+   "groups": [
+    "CleaveItems"
+   ],
    "note": "Breaking Shockwave (Mayhem 100% AD) is used on cooldown; its slow and movement speed aren't counted"
   },
   "deaths_dance": {
@@ -810,7 +876,9 @@
     "shield_ranged": 0.6
    },
    "confidence": "approx",
-   "group": "lifeline"
+   "groups": [
+    "LifelineItems"
+   ]
   },
   "shojin": {
    "id": 3161,
@@ -968,7 +1036,9 @@
     "shield_ranged": 0.75
    },
    "confidence": "approx",
-   "group": "lifeline"
+   "groups": [
+    "LifelineItems"
+   ]
   },
   "youmuus": {
    "id": 3142,
@@ -999,8 +1069,15 @@
     "ad": 55,
     "lethality": 15
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "shield_reave": 0.5,
+    "shield_reave~ranged": 0.35,
+    "shield_wounds": 0.5,
+    "shield_wounds~ranged": 0.35,
+    "shield_wounds_duration": 3
+   },
+   "confidence": "verified",
+   "note": "Shield Reaver: damaging an enemy champion cuts the shields it gains for 3 s, and its shields up now once if it wasn't already affected. Only the true 5v5 (--team5) gives enemies shields; elsewhere it adds nothing."
   },
   "seryldas": {
    "id": 6694,
@@ -1016,8 +1093,15 @@
     "ah": 15,
     "armor_pen": 0.35
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "low_hp_slow": 0.3,
+    "low_hp_slow_duration": 1,
+    "low_hp_slow_below": 0.5
+   },
+   "confidence": "likely",
+   "groups": [
+    "LastWhisper"
+   ]
   },
   "axiom_arc": {
    "id": 6696,
@@ -1071,7 +1155,10 @@
     "spell_shield_cd": 30,
     "spell_shield_reset": 1
    },
-   "confidence": "approx"
+   "confidence": "approx",
+   "groups": [
+    "{3fcdbdac}"
+   ]
   },
   "spectral_cutlass": {
    "id": 4004,
@@ -1088,7 +1175,10 @@
    "effects": {
     "ms_pct": 0.04
    },
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "{602a9b91}"
+   ]
   },
   "voltaic": {
    "id": 6699,
@@ -1129,7 +1219,9 @@
     "ap_amp": 0.3
    },
    "confidence": "likely",
-   "group": "magical_opus"
+   "groups": [
+    "{ac92b6ad}"
+   ]
   },
   "void_staff": {
    "id": 3135,
@@ -1145,7 +1237,9 @@
    },
    "effects": {},
    "confidence": "likely",
-   "group": "blight"
+   "groups": [
+    "VoidPen"
+   ]
   },
   "cryptbloom": {
    "id": 3137,
@@ -1167,7 +1261,9 @@
     "trig_cd": 60
    },
    "confidence": "approx",
-   "group": "blight",
+   "groups": [
+    "VoidPen"
+   ],
    "note": "Life from Death heals you only (the ally part isn't counted); the heal is on a kill, assists aren't seen"
   },
   "shadowflame": {
@@ -1202,7 +1298,7 @@
     "hp": 300
    },
    "effects": {
-    "burn_max_hp": 0.018,
+    "burn_max_hp": 0.02,
     "burn_duration": 3,
     "ramp_amp_per_s": 0.02,
     "ramp_amp_max": 0.06
@@ -1291,7 +1387,10 @@
     "spellblade_magic": 1,
     "spellblade_cd": 1.5
    },
-   "confidence": "approx"
+   "confidence": "approx",
+   "groups": [
+    "{8b55a7b3}"
+   ]
   },
   "riftmaker": {
    "id": 4633,
@@ -1377,10 +1476,20 @@
     "mana": 600
    },
    "effects": {
-    "awe_ap_bonus_mana": 0.01
+    "awe_ap_bonus_mana": 0.01,
+    "timed_every": 8,
+    "timed_max": 24,
+    "timed_mana": 15,
+    "timed_from_minute": 0
    },
    "confidence": "approx",
-   "note": "Mana Charge stacks aren't counted (only the item's own mana); its Seraph's counts the full mana"
+   "groups": [
+    "LifelineItems",
+    "TearItems",
+    "{2bb000ae}"
+   ],
+   "transforms_into": "seraphs",
+   "note": "Mana Charge (game files: ManaPerCharge, a charge every ManaChargeAmmoCD s, MaxMana; the wiki doubles it on champion targets) counted as one champion charge every 8 s from minute 0 (the Tear is in the starting items of 61% of archived Archangel's buyers); a player who casts less often stacks slower. At MaxMana it is its Seraph's Embrace (it transforms), so a fight at or past that minute uses the Seraph's Embrace"
   },
   "cosmic_drive": {
    "id": 4629,
@@ -1415,7 +1524,10 @@
    "effects": {
     "stasis_duration": 2.5
    },
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "{9b3188ed}"
+   ]
   },
   "banshees": {
    "id": 3102,
@@ -1433,7 +1545,10 @@
     "spell_shield_cd": 40,
     "spell_shield_reset": 1
    },
-   "confidence": "approx"
+   "confidence": "approx",
+   "groups": [
+    "{3fcdbdac}"
+   ]
   },
   "morellonomicon": {
    "id": 3165,
@@ -1551,6 +1666,9 @@
     "vile_duration": 6
    },
    "confidence": "approx",
+   "groups": [
+    "VoidPen"
+   ],
    "note": "Vile Decay: magic damage from abilities and passives adds a stack (7.5% MR reduction each, 4 max)"
   },
   "rod_of_ages": {
@@ -1566,8 +1684,19 @@
     "hp": 350,
     "mana": 500
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "timed_every": 40,
+    "timed_max": 10,
+    "timed_hp": 10,
+    "timed_mana": 30,
+    "timed_ap": 3,
+    "timed_from_minute": 4.0,
+    "eternity_mana_taken": 0.1,
+    "eternity_heal_spent": 0.25,
+    "eternity_heal_cap": 20
+   },
+   "confidence": "likely",
+   "note": "Timeless stacks from minute 4 (real games: it is the first finished Legendary in 505 of 604 archived builds, and the first comes at minute 4.0), one every 40 s (ARAM value), full by about level 13. The extra level at full stacks isn't modeled (nothing at level 18, the cap). Eternity: mana from champion damage taken, a heal per cast from mana spent (toggles' per-second drain not counted)"
   },
   "sunfire": {
    "id": 3068,
@@ -1586,7 +1715,10 @@
     "aura_flat": 20,
     "aura_bonus_hp": 0.015
    },
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "ImmolateItems"
+   ]
   },
   "hollow_radiance": {
    "id": 6664,
@@ -1599,13 +1731,17 @@
    "stats": {
     "hp": 400,
     "mr": 40,
-    "ah": 10
+    "ah": 10,
+    "hp_regen": 1
    },
    "effects": {
     "aura_flat": 15,
     "aura_bonus_hp": 0.01
    },
-   "confidence": "approx"
+   "confidence": "approx",
+   "groups": [
+    "ImmolateItems"
+   ]
   },
   "heartsteel": {
    "id": 3084,
@@ -1616,7 +1752,8 @@
     "tank"
    ],
    "stats": {
-    "hp": 1300
+    "hp": 1300,
+    "hp_regen": 1
    },
    "effects": {
     "heartsteel_flat": 70,
@@ -1635,13 +1772,17 @@
     "tank"
    ],
    "stats": {
-    "hp": 1000
+    "hp": 1000,
+    "hp_regen": 1
    },
    "effects": {
-    "item_hp_amp": 0.12
+    "item_hp_amp": 0.12,
+    "warmog_regen": 0.03,
+    "warmog_min_bonus_hp": 2000,
+    "warmog_delay": 8
    },
    "confidence": "approx",
-   "note": "Warmog's Heart counted (+12% Health from items); the out-of-combat regeneration isn't"
+   "note": "Warmog's Vitality (+12% Health from items) and Warmog's Heart (1.5% max Health every 0.5 s with 2,000 bonus Health from any source, 8 s after champion damage; tools/build_items.py) are modeled, with the item's +100% base health regen"
   },
   "thornmail": {
    "id": 3075,
@@ -1660,7 +1801,10 @@
     "thorns_flat": 20,
     "thorns_bonus_armor": 0.1
    },
-   "confidence": "approx"
+   "confidence": "approx",
+   "groups": [
+    "{87f1e822}"
+   ]
   },
   "randuins": {
    "id": 3143,
@@ -1674,8 +1818,15 @@
     "hp": 350,
     "armor": 75
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "crit_taken_cut": 0.3,
+    "active_slow": 0.7,
+    "active_slow_duration": 2,
+    "active_radius": 500,
+    "active_cd": 60
+   },
+   "confidence": "likely",
+   "note": "Resilience: enemies' critical strikes deal 30% less (each enemy's crit share from its build's crit chance, on its attacks' share of its damage). Humility is used once an enemy is within 500"
   },
   "dead_mans": {
    "id": 3742,
@@ -1724,7 +1875,8 @@
    ],
    "stats": {
     "hp": 400,
-    "mr": 80
+    "mr": 80,
+    "hp_regen": 1
    },
    "effects": {
     "magic_shield_own_hp": 0.15
@@ -1743,7 +1895,8 @@
    "stats": {
     "hp": 400,
     "mr": 50,
-    "ah": 10
+    "ah": 10,
+    "hp_regen": 1
    },
    "effects": {
     "healing_received": 0.25
@@ -1805,7 +1958,10 @@
     "spellblade_base_ad": 1.5,
     "spellblade_cd": 1.5
    },
-   "confidence": "approx"
+   "confidence": "approx",
+   "groups": [
+    "{8b55a7b3}"
+   ]
   },
   "frozen_heart": {
    "id": 3110,
@@ -1820,8 +1976,12 @@
     "ah": 20,
     "mana": 400
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "aura_as_slow": 0.2,
+    "aura_as_slow_radius": 700
+   },
+   "confidence": "likely",
+   "note": "Winter's Caress: enemies within 700 attack 20% slower, which cuts the attack part of their damage (their attacks' share: the part their abilities don't deal, at most their physical share)"
   },
   "abyssal_mask": {
    "id": 8020,
@@ -1857,7 +2017,10 @@
     "lifesteal": 0.1
    },
    "effects": {},
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "Quicksilver"
+   ]
   },
   "hubris": {
    "id": 126697,
@@ -1878,7 +2041,7 @@
     "stack_ad": 2,
     "stack_max": 30,
     "stack_duration": 90,
-    "stack_first_ad~ranged": 10,
+    "stack_first_ad~ranged": 10.005,
     "stack_ad~ranged": 1,
     "stack_duration~ranged": 45
    },
@@ -1933,10 +2096,14 @@
    },
    "effects": {
     "heal_shield_power": 0.12,
-    "as_per_hsp": 1.2
+    "as_per_hsp": 1.2,
+    "pepper_heal_flat_l1": 15,
+    "pepper_heal_flat_l18": 45,
+    "pepper_heal_bonus_ad": 0.1,
+    "pepper_heal_ap": 0.07
    },
    "confidence": "approx",
-   "note": "Mayhem's copy; Effervescence counted, Peppermint's ally heal isn't"
+   "note": "Mayhem's copy; Effervescence counted; Peppermint's on-hit ally heal counts as heal_shield_out and as an ally heal (allies aren't simulated)"
   },
   "endless_hunger": {
    "id": 2517,
@@ -1957,10 +2124,12 @@
    "effects": {
     "tenacity": 0.2,
     "ah_per_bonus_ad": 0.13,
-    "ah_per_bonus_ad~ranged": 0.1
+    "ah_per_bonus_ad~ranged": 0.1,
+    "kill_omnivamp": 0.15,
+    "kill_omnivamp_duration": 8
    },
    "confidence": "approx",
-   "note": "Famine counted (5 + 13% bonus AD ability haste, ranged 10%); Feast's takedown omnivamp isn't"
+   "note": "Famine counted (5 + 13% bonus AD ability haste, ranged 10%); Feast: 15% omnivamp for 8 s after a takedown (item bin OmnivampOnTakedown, OmnivampDuration), counted on your own kills only"
   },
   "dusk_and_dawn": {
    "id": 2510,
@@ -1987,6 +2156,9 @@
     "spellblade_onhit": 1
    },
    "confidence": "approx",
+   "groups": [
+    "{8b55a7b3}"
+   ],
    "note": "the spellblade's heal and second on-hit aren't counted"
   },
   "shieldbow": {
@@ -2009,7 +2181,9 @@
     "shield_ranged": 0.8
    },
    "confidence": "approx",
-   "group": "lifeline",
+   "groups": [
+    "LifelineItems"
+   ],
    "note": "Lifeline 400, +30 per level from 9 (700 at 18); its attack-speed buff isn't counted"
   },
   "protoplasm": {
@@ -2031,7 +2205,9 @@
     "lifeline_threshold": 0.3
    },
    "confidence": "approx",
-   "group": "lifeline",
+   "groups": [
+    "LifelineItems"
+   ],
    "note": "its 300 max Health at level 18 stands in as a shield; the heal over time isn't counted"
   },
   "winters_approach": {
@@ -2048,10 +2224,19 @@
     "mana": 500
    },
    "effects": {
-    "awe_hp_bonus_mana": 0.15
+    "awe_hp_bonus_mana": 0.15,
+    "timed_every": 8,
+    "timed_max": 40,
+    "timed_mana": 9,
+    "timed_from_minute": 0
    },
    "confidence": "approx",
-   "note": "Mana Charge stacks aren't counted (only the item's own mana); its Fimbulwinter counts the full mana"
+   "groups": [
+    "TearItems",
+    "{9d42d534}"
+   ],
+   "transforms_into": "fimbulwinter",
+   "note": "Mana Charge (game files: ManaPerCharge, a charge every ManaChargeAmmoCD s, MaxMana; the wiki doubles it on champion targets) counted as one champion charge every 8 s from minute 0 (the Tear is in the starting items of 77% of archived Winter's Approach buyers); a player who casts less often stacks slower. At MaxMana it is its Fimbulwinter (it transforms), so a fight at or past that minute uses the Fimbulwinter"
   },
   "dawncore": {
    "id": 6621,
@@ -2125,7 +2310,8 @@
    "stats": {
     "hp": 200,
     "armor": 40,
-    "ah": 10
+    "ah": 10,
+    "hp_regen": 1
    },
    "effects": {},
    "confidence": "verified",
@@ -2343,10 +2529,19 @@
    },
    "effects": {
     "heal_shield_power": 0.08,
-    "hsp_pct_per_bonus_mana": 0.005
+    "hsp_pct_per_bonus_mana": 0.005,
+    "timed_every": 8,
+    "timed_max": 45,
+    "timed_mana": 8,
+    "timed_from_minute": 0
    },
    "confidence": "approx",
-   "note": "Mana Charge stacks aren't counted (only the item's own mana); Harmony counted from that mana"
+   "groups": [
+    "TearItems",
+    "{f842a497}"
+   ],
+   "transforms_into": "diadem_of_songs",
+   "note": "Mana Charge (game files: ManaPerCharge, a charge every ManaChargeAmmoCD s, MaxMana; the wiki doubles it on champion targets) counted as one champion charge every 8 s from minute 0 (it is built from the Tear, bought at the start by most Tear-item buyers; none in the archive bought it); a player who casts less often stacks slower. At MaxMana it is its Diadem of Songs (it transforms), so a fight at or past that minute uses the Diadem of Songs; Harmony counted from that mana"
   },
   "boots_t1": {
    "id": 1001,
@@ -2358,7 +2553,11 @@
    "effects": {
     "ms": 25
    },
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "Boots",
+    "BootsWithoutActives"
+   ]
   },
   "verdant_barrier": {
    "id": 4632,
@@ -2373,7 +2572,10 @@
    "effects": {
     "spell_shield_cd": 60
    },
-   "confidence": "approx"
+   "confidence": "approx",
+   "groups": [
+    "{3fcdbdac}"
+   ]
   },
   "lifeline_item": {
    "id": 4003,
@@ -2388,7 +2590,10 @@
    "effects": {
     "ms_pct": 0.04
    },
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "{602a9b91}"
+   ]
   },
   "seekers_armguard": {
    "id": 2420,
@@ -2401,7 +2606,10 @@
     "armor": 25
    },
    "effects": {},
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "StopwatchGroup"
+   ]
   },
   "shattered_armguard": {
    "id": 2421,
@@ -2414,7 +2622,10 @@
     "armor": 25
    },
    "effects": {},
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "StopwatchGroup"
+   ]
   },
   "last_whisper": {
    "id": 3035,
@@ -2427,7 +2638,10 @@
     "armor_pen": 0.18
    },
    "effects": {},
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "LastWhisper"
+   ]
   },
   "brutalizer": {
    "id": 2020,
@@ -2475,7 +2689,9 @@
     "shield_ranged": 0.75
    },
    "confidence": "approx",
-   "group": "lifeline",
+   "groups": [
+    "LifelineItems"
+   ],
    "note": "Lifeline grows 110 to 280 with level"
   },
   "haunting_guise": {
@@ -2505,7 +2721,10 @@
     "mr": 30
    },
    "effects": {},
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "Quicksilver"
+   ]
   },
   "bf_sword": {
    "id": 1038,
@@ -2527,7 +2746,8 @@
    "roles": [],
    "stats": {
     "hp": 200,
-    "mr": 35
+    "mr": 35,
+    "hp_regen": 1
    },
    "effects": {},
    "confidence": "verified"
@@ -2575,7 +2795,9 @@
     "cleave_ad~ranged": 0.2
    },
    "confidence": "approx",
-   "group": "hydra"
+   "groups": [
+    "CleaveItems"
+   ]
   },
   "hearthbound_axe": {
    "id": 3051,
@@ -2626,7 +2848,10 @@
     "magic_pen_pct": 0.13
    },
    "effects": {},
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "VoidPen"
+   ]
   },
   "hextech_alternator": {
    "id": 3145,
@@ -2721,7 +2946,10 @@
    "effects": {
     "aura_flat": 15
    },
-   "confidence": "approx"
+   "confidence": "approx",
+   "groups": [
+    "ImmolateItems"
+   ]
   },
   "bandleglass": {
    "id": 4642,
@@ -2764,7 +2992,10 @@
     "spellblade_base_ad": 1.0,
     "spellblade_cd": 1.5
    },
-   "confidence": "approx"
+   "confidence": "approx",
+   "groups": [
+    "{8b55a7b3}"
+   ]
   },
   "glacial_buckler": {
    "id": 3024,
@@ -2890,7 +3121,8 @@
    "cost": 800,
    "roles": [],
    "stats": {
-    "hp": 200
+    "hp": 200,
+    "hp_regen": 1
    },
    "effects": {},
    "confidence": "verified"
@@ -2922,7 +3154,10 @@
     "grievous": 1,
     "thorns_flat": 10
    },
-   "confidence": "approx"
+   "confidence": "approx",
+   "groups": [
+    "{87f1e822}"
+   ]
   },
   "kindlegem": {
    "id": 3067,
@@ -3039,7 +3274,10 @@
     "mana": 240
    },
    "effects": {},
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "TearItems"
+   ]
   },
   "amp_tome": {
    "id": 1052,
@@ -3119,7 +3357,9 @@
    "slot": "component",
    "cost": 300,
    "roles": [],
-   "stats": {},
+   "stats": {
+    "hp_regen": 1
+   },
    "effects": {},
    "confidence": "verified"
   },
@@ -3171,7 +3411,10 @@
     "lifesteal": 0.05
    },
    "effects": {},
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "GuardianItems"
+   ]
   },
   "guardians_blade": {
    "id": 3177,
@@ -3185,7 +3428,10 @@
     "ah": 15
    },
    "effects": {},
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "GuardianItems"
+   ]
   },
   "guardians_orb": {
    "id": 3112,
@@ -3198,7 +3444,10 @@
     "hp": 150
    },
    "effects": {},
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "GuardianItems"
+   ]
   },
   "guardians_horn": {
    "id": 2051,
@@ -3210,7 +3459,10 @@
     "hp": 150
    },
    "effects": {},
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "GuardianItems"
+   ]
   },
   "golden_spatula": {
    "id": 994403,
@@ -3229,7 +3481,8 @@
     "ah": 20,
     "lifesteal": 0.1,
     "mana": 200,
-    "mana_regen": 1
+    "mana_regen": 1,
+    "hp_regen": 0.5
    },
    "effects": {
     "ms_pct": 0.1
@@ -3254,7 +3507,11 @@
     "ms": 100,
     "tenacity": 0.3
    },
-   "confidence": "verified"
+   "confidence": "verified",
+   "groups": [
+    "Boots",
+    "BootsWithoutActives"
+   ]
   },
   "ultra_hydra": {
    "id": 226668,
@@ -3283,7 +3540,9 @@
     "trig_ranged": 0.5
    },
    "confidence": "approx",
-   "group": "hydra",
+   "groups": [
+    "CleaveItems"
+   ],
    "note": "Ultra Cleave hits other enemies only; the empowered attack is used on cooldown"
   },
   "void_immolation": {
@@ -3296,13 +3555,17 @@
     "hp": 1000,
     "armor": 100,
     "mr": 80,
-    "ah": 25
+    "ah": 25,
+    "hp_regen": 2
    },
    "effects": {
     "aura_flat": 20,
     "aura_bonus_hp": 0.035
    },
    "confidence": "approx",
+   "groups": [
+    "ImmolateItems"
+   ],
    "note": "Desolate's explosion on kills isn't counted"
   },
   "wooglets": {
@@ -3320,7 +3583,10 @@
     "ap_amp": 0.5
    },
    "confidence": "approx",
-   "group": "magical_opus",
+   "groups": [
+    "{9b3188ed}",
+    "{ac92b6ad}"
+   ],
    "note": "Time Stop isn't counted"
   },
   "muramana": {
@@ -3346,6 +3612,9 @@
     "trig_per_target": 1
    },
    "confidence": "approx",
+   "groups": [
+    "{29affd88}"
+   ],
    "note": "Manamune after its Mana Charge stacks (the bin's full 1000 mana); Shock's ability hit counted once per cast per target"
   },
   "seraphs": {
@@ -3368,7 +3637,10 @@
     "lifeline_threshold": 0.3
    },
    "confidence": "approx",
-   "group": "lifeline",
+   "groups": [
+    "LifelineItems",
+    "{2bb000ae}"
+   ],
    "note": "Archangel's Staff after its Mana Charge stacks (the bin's full 1000 mana)"
   },
   "fimbulwinter": {
@@ -3393,6 +3665,9 @@
     "trig_cd": 8
    },
    "confidence": "approx",
+   "groups": [
+    "{9d42d534}"
+   ],
    "note": "Winter's Approach after its Mana Charge stacks (the bin's full 1000 mana). Everlasting counted at its 80% stronger shield (more than one enemy champion near, as in teamfights), from max mana (its text says current mana) and on immobilizes only (melee slows aren't seen)"
   },
   "diadem_of_songs": {
@@ -3410,10 +3685,15 @@
    },
    "effects": {
     "heal_shield_power": 0.08,
-    "hsp_pct_per_bonus_mana": 0.005
+    "hsp_pct_per_bonus_mana": 0.005,
+    "consonance_heal_mana": 0.01,
+    "consonance_range": 900
    },
    "confidence": "approx",
-   "note": "Whispering Circlet after its Mana Charge stacks (the bin's full 1000 mana); Harmony counted, Consonance's ally heal isn't"
+   "groups": [
+    "{f842a497}"
+   ],
+   "note": "Whispering Circlet after its Mana Charge stacks (the bin's full 1000 mana); Harmony counted. Consonance (each second in combat, heal the most hurt ally nearby for 1% of maximum mana) only in the true 5v5 (--team5)"
   }
  }
 }

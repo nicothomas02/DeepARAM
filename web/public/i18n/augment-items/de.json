@@ -23,5 +23,8 @@
  "Simulated": "Simuliert",
  "By item": "Nach Gegenstand",
  "By champion": "Nach Champion",
- "An item can also rank high by feeding the rest of the usual build.": "Ein Gegenstand kann auch hoch stehen, weil er den Rest des üblichen Builds stärkt."
+ "An item can also rank high by feeding the rest of the usual build.": "Ein Gegenstand kann auch hoch stehen, weil er den Rest des üblichen Builds stärkt.",
+ "Popular": "Beliebt",
+ "DeepScore": "DeepScore",
+ "Also shortens these cooldowns, but they only come back between fights, so they aren't ranked:": "Verkürzt auch diese Abklingzeiten, die aber erst zwischen Kämpfen zurückkommen, daher ohne Rang:"
 }

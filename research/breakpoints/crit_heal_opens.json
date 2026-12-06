@@ -1,0 +1,137 @@
+{
+"about": "Critical Healing's opened item per champion (crit_heal_opens.py; simulator, estimated): the first decision where the augment's own gain clears the noise bar and the whole lead the item has without it.",
+"augment": 1118,
+"candidates": [
+3031,
+3085,
+123430
+],
+"entries": {
+"bard": {
+"alts": [],
+"gain": 37.48,
+"item": 123430,
+"none": 17.95,
+"shift": 19.53,
+"slot": 2,
+"vs": 3100
+},
+"ivern": {
+"alts": [],
+"gain": 4.28,
+"item": 123430,
+"none": 0.25,
+"shift": 4.03,
+"slot": 2,
+"vs": 2526
+},
+"janna": {
+"alts": [],
+"gain": 5.05,
+"item": 123430,
+"none": 2.47,
+"shift": 2.58,
+"slot": 2,
+"vs": 2526
+},
+"karma": {
+"alts": [],
+"gain": 17.07,
+"item": 123430,
+"none": 5.9,
+"shift": 11.17,
+"slot": 2,
+"vs": 3504
+},
+"lulu": {
+"alts": [],
+"gain": 25.5,
+"item": 123430,
+"none": 10.97,
+"shift": 14.53,
+"slot": 2,
+"vs": 2526
+},
+"lux": {
+"alts": [],
+"gain": 2.85,
+"item": 123430,
+"none": 1.32,
+"shift": 1.53,
+"slot": 3,
+"vs": 3089
+},
+"nami": {
+"alts": [],
+"gain": 51.98,
+"item": 123430,
+"none": 25.12,
+"shift": 26.86,
+"slot": 2,
+"vs": 2526
+},
+"nidalee": {
+"alts": [],
+"gain": 5.9,
+"item": 123430,
+"none": 0.02,
+"shift": 5.88,
+"slot": 5,
+"vs": 4646
+},
+"renata": {
+"alts": [],
+"gain": 14.5,
+"item": 123430,
+"none": 5.72,
+"shift": 8.78,
+"slot": 2,
+"vs": 4005
+},
+"senna": {
+"alts": [],
+"gain": 1.55,
+"item": 123430,
+"none": -2.05,
+"shift": 3.6,
+"slot": 3,
+"vs": 2526
+},
+"seraphine": {
+"alts": [],
+"gain": 13.35,
+"item": 123430,
+"none": 5.7,
+"shift": 7.65,
+"slot": 2,
+"vs": 3116
+},
+"sona": {
+"alts": [],
+"gain": 11.78,
+"item": 123430,
+"none": 5.38,
+"shift": 6.4,
+"slot": 2,
+"vs": 2526
+},
+"soraka": {
+"alts": [],
+"gain": 1.7,
+"item": 3085,
+"none": 0.03,
+"shift": 1.67,
+"slot": 2,
+"vs": 2526
+},
+"yuumi": {
+"alts": [],
+"gain": 12.25,
+"item": 123430,
+"none": 3.6,
+"shift": 8.65,
+"slot": 2,
+"vs": 6616
+}
+}
+}

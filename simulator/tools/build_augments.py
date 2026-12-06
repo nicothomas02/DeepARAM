@@ -37,8 +37,10 @@ PBE = "--pbe" in sys.argv
 if PBE:
     sys.argv.remove("--pbe")
 OUT = os.path.join(HERE, "..", "data", "pbe" if PBE else "", "augments.json")
-# The PBE file starts from the live one (same augments and hand-written values) the first time.
-SOURCE = OUT if os.path.exists(OUT) else os.path.join(HERE, "..", "data", "augments.json")
+# Both builds start from the live file, so the PBE file shares every hand-written value with live and the two differ
+# only where the game data does. (The PBE build used to start from the previous PBE file, so a value fixed by hand on
+# live, such as Ethereal Weapon's cooldown, stayed stale on PBE and showed up as a fake patch change.)
+SOURCE = os.path.join(HERE, "..", "data", "augments.json")
 DEFAULT_CACHE = os.path.join(os.path.expanduser("~"), ".cache", "deeparam-sim", "pbe" if PBE else "")
 
 CDRAGON = "https://raw.communitydragon.org/" + ("pbe" if PBE else "latest")
@@ -233,7 +235,12 @@ NOTES = {
 
 # GameCalculation stat parts: (mStat, mStatFormula) -> amount key (formula 0 total, 2 bonus).
 STAT_PARTS = {(0, 0): "ap", (0, 2): "ap", (2, 0): "ad", (2, 2): "bonus_ad", (12, 0): "own_hp", (12, 2): "bonus_hp",
-              (1, 2): "bonus_armor", (6, 2): "bonus_mr"}
+              (1, 2): "bonus_armor", (6, 2): "bonus_mr",
+              # 29 lethality (build_champion_pool.STAT, Pyke R); 22 flat magic penetration, inferred: it sits beside
+              # lethality with twice its coefficient in one augment and equal in Totentanz's heal
+              (29, 0): "lethality", (22, 0): "magic_pen",
+              # 34 Heal and Shield Power (Sword of Blossoming Dawn's TotalAS: ASPerHS per point of it)
+              (34, 0): "hsp"}
 
 
 def breakpoints_at(p, level):
@@ -297,7 +304,9 @@ def resolve(spell, group):
                 raise ValueError(f"DataValue {v.name} missing")
             if v.name in spell.varying:
                 raise ValueError(f"DataValue {v.name} varies by level")
-            out[k] = tidy(spell.values[v.name] * v.scale)
+            if v.times and v.times not in spell.values:
+                raise ValueError(f"DataValue {v.times} missing")
+            out[k] = tidy(spell.values[v.name] * v.scale * (spell.values[v.times] if v.times else 1.0))
         elif isinstance(v, AE.calc):
             if not k.endswith("_"):
                 raise ValueError(f"calc() on {k}: the key must end in _")
@@ -313,6 +322,10 @@ def resolve(spell, group):
             out[k] = tidy(m.get("mNumber", 1.0) * (spell.values[v.times] if v.times else 1.0))
         elif isinstance(v, AE.lvl):
             amounts = calc_amounts(spell, v.name)
+            if v.per:
+                if not spell.values.get(v.per):
+                    raise ValueError(f"DataValue {v.per} missing")
+                amounts = {a: x / spell.values[v.per] for a, x in amounts.items()}
             if set(amounts) - {"flat", "flat_l1", "flat_l18"}:
                 raise ValueError(f"lvl({v.name}) scales with stats: {amounts}")
             if "flat" in amounts:
@@ -412,8 +425,9 @@ def main():
     args = ap.parse_args()
 
     meta = fetch(CONTENT_METADATA, args.cache, "content-metadata.json", True)
-    kiwi = fetch(KIWI_BIN, args.cache, "kiwi.bin.json", args.refresh)
-    names = {a["id"]: a for a in fetch(AUGMENT_LIST, args.cache, "cherry-augments.json", args.refresh)}
+    cache = os.path.join(args.cache, "builds", meta["version"].split("+")[0])  # keyed by the full build: never an older build's files
+    kiwi = fetch(KIWI_BIN, cache, "kiwi.bin.json", args.refresh)
+    names = {a["id"]: a for a in fetch(AUGMENT_LIST, cache, "cherry-augments.json", args.refresh)}
     patch = meta.get("version", "?")
     print(f"{'PBE' if PBE else 'live'} patch {patch}")
 
@@ -422,6 +436,7 @@ def main():
 
     with open(SOURCE) as f:
         doc = json.load(f)
+
 
     changes, unmapped = [], []
     for key, aug in list(doc["augments"].items()):

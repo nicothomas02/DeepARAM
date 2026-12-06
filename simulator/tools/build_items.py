@@ -6,7 +6,9 @@ CommunityDragon's latest/ (never pbe/):
   - v1/items.json (the client's item list): names and total gold cost.
   - game/items.cdtb.bin.json (the item bin): each item's stats (mFlat*Mod,
     mPercent*Mod, ...) and its passive numbers (mDataValues), with Riot's own
-    per-mode DataValuesModeOverride applied, ARAM first and Mayhem (Kiwi) on top.
+    per-mode DataValuesModeOverride for Mayhem (Kiwi) applied. Regular ARAM's
+    overrides are NOT applied: Mayhem is its own game mode ("Kiwi") and doesn't
+    inherit them (see MODE_LAYERS).
 
 data/item_effects.json is hand-written: which items exist, their roles and their
 passives as effect keys. Where an effect key maps to a DataValue in the bin
@@ -40,8 +42,12 @@ CONTENT_METADATA = CDRAGON + "/content-metadata.json"
 ITEM_LIST = CDRAGON + "/plugins/rcp-be-lol-game-data/global/default/v1/items.json"
 ITEM_BIN = CDRAGON + "/game/items.cdtb.bin.json"
 
-# Mode layers in Riot's DataValuesModeOverride, applied in order (Kiwi = Mayhem).
-MODE_LAYERS = ("ARAM", "Kiwi")
+# Mode layers in Riot's DataValuesModeOverride, applied in order (Kiwi = Mayhem). Only Kiwi: the game looks
+# overrides up by the mode's own name, so regular ARAM's don't reach Mayhem. Riot copies the ARAM value into
+# Kiwi wherever Mayhem should have it too (36 of the 43 item values both modes override, 16.23), and where only
+# ARAM is overridden Mayhem plays the base value: Heartsteel's permanent health is 10% in Mayhem (the wiki's
+# ARAM: Mayhem page) though ARAM's override is 5%. Checked by tests/simulator/test_mode_values.py.
+MODE_LAYERS = ("Kiwi",)
 
 # items.json stat key <- item bin field. Percent fields are already fractions.
 BIN_STATS = {
@@ -62,6 +68,7 @@ BIN_STATS = {
     "omnivamp": "PercentOmnivampMod",
     "mana": "flatMPPoolMod",
     "mana_regen": "percentBaseMPRegenMod",
+    "hp_regen": "mPercentBaseHPRegenMod",
 }
 
 
@@ -143,6 +150,15 @@ def calc_part(name, what, stat=0, formula=0):
 # items.json key -> effect key -> where its value lives in the item bin. Only
 # mappings whose meaning and units clearly match the simulator's effect key;
 # every other effect value stays hand-written in data/item_effects.json.
+
+def mana_charge():
+    """Mana Charge as timed stacks (Tear items): one champion charge (the wiki: twice ManaPerCharge on champions) every
+    ManaChargeAmmoCD seconds, up to MaxMana bonus mana."""
+    def per(vals): return None if "ManaPerCharge" not in vals else vals["ManaPerCharge"] * 2
+    return {"timed_every": dv("ManaChargeAmmoCD"), "timed_mana": lambda v, c: per(v),
+            "timed_max": lambda v, c: None if per(v) is None or "MaxMana" not in v else -(-v["MaxMana"] // per(v))}
+
+
 BIN_EFFECTS = {
     "navori": {"attack_cdr_pct": dv("CDRAmount")},
     # Runaan's BoltMinPercent (40) is left over from before 14.10: the bolts' formula is BoltDamage (0.6 AD).
@@ -168,6 +184,10 @@ BIN_EFFECTS = {
     "atmas": {"crit_per_bonus_hp": dv("BonusCritPerHundred", 0.01), "crit_bonus_hp_cap": dv("BonusCritCap")},
     "lord_dominiks": {"giant_slayer_max": dv("MaxBonusDamagePercent"), "giant_slayer_hp": dv("MaxBonusHealth")},
     "rapid_firecannon": {"energize_magic": dv("BonusDamage")},
+    "diadem_of_songs": {"consonance_heal_mana": dv("PercentManaToHeal"), "consonance_range": dv("AllyRangeCheck")},
+    "serpents_fang": {"shield_reave": dv("ShieldShred", 0.01), "shield_reave~ranged": dv("ShieldShredRange", 0.01),
+                      "shield_wounds": dv("ShieldWounds", 0.01), "shield_wounds~ranged": dv("ShieldWoundsRange", 0.01),
+                      "shield_wounds_duration": dv("DebuffDuration")},
     "sundered_sky": {"sky_cd": dv("Cooldown"), "sky_crit": dv("CritModifier"), "sky_heal_base_ad": dv("HealBaseADRatio"),
                      "sky_heal_base_ad~ranged": dv_product("HealBaseADRatio", "RangedHealMod"), "sky_heal_missing": dv("MissingHealthHeal")},
     "ravenous": {"trig_ad": dv("ActiveADRatio"), "trig_cd": dv("Cooldown")},
@@ -196,7 +216,12 @@ BIN_EFFECTS = {
     "shadowflame": {"low_hp_amp": dv("SpellItemDamageAmp"), "low_hp_amp_threshold": dv("HealthThreshold")},
     "malignance": {"ah_r": dv("UltimateHaste")},
     "bloodletters": {"vile_shred": dv("ShredPerStack"), "vile_max": dv("MaxStacks"), "vile_duration": dv("DebuffDuration")},
-    "warmogs": {"item_hp_amp": dv("HPAmp")},
+    # Warmog's Heart: MaxHealthRatio of max Health every SecondsPerHeal seconds (as a share per second), with
+    # HealthThreshold bonus Health, OOCTimerChampion seconds after champion damage (Kiwi layer).
+    "warmogs": {"item_hp_amp": dv("HPAmp"),
+                "warmog_regen": lambda vals, calcs: None if "MaxHealthRatio" not in vals or not vals.get("SecondsPerHeal")
+                else vals["MaxHealthRatio"] / vals["SecondsPerHeal"],
+                "warmog_min_bonus_hp": dv("HealthThreshold"), "warmog_delay": dv("OOCTimerChampion")},
     "jaksho": {"resist_boost": dv("BonusResistPercentage"), "resist_boost_after": dv("MaxStacks")},
     "kaenic": {"magic_shield_own_hp": dv("ShieldAmount")},
     "abyssal_mask": {"magic_amp": dv("DamageAmp")},
@@ -220,20 +245,23 @@ BIN_EFFECTS = {
                      "trig_shield_flat_l1": calc_part("ShieldCalc", "start"), "trig_shield_flat_l18": calc_part("ShieldCalc", "end"),
                      "trig_shield_ap": calc_part("ShieldCalc", "coef"), "trig_shield_bonus_ad": calc_part("ShieldCalc", "coef", 2, 2),
                      "trig_shield_duration": dv("ShieldDuration")},
-    "blossoming_dawn": {"as_per_hsp": dv("ASPerHS")},
+    # Peppermint: on-hit ally heal (TotalHealing: 15-45 by level + HealbADRatio x bonus AD + HealAPRatio x AP).
+    "blossoming_dawn": {"as_per_hsp": dv("ASPerHS"), "pepper_heal_flat_l1": calc_part("TotalHealing", "start"),
+                        "pepper_heal_flat_l18": calc_part("TotalHealing", "end"), "pepper_heal_bonus_ad": dv("HealbADRatio"),
+                        "pepper_heal_ap": dv("HealAPRatio")},
     "hubris": {"stack_first_ad": dv("BaseADBonusMelee"), "stack_first_ad~ranged": dv_product("BaseADBonusMelee", "BaseADRangedMult"),
                "stack_ad": dv("ADPerStatueMelee"), "stack_ad~ranged": dv_product("ADPerStatueMelee", "ADPerStatueRangedMult"),
                "stack_duration": dv("BuffDurationMelee"), "stack_duration~ranged": dv("BuffDurationRange")},
-    "archangels": {"awe_ap_bonus_mana": dv("APFromMana")},
+    "archangels": {"awe_ap_bonus_mana": dv("APFromMana"), **mana_charge()},
     "seraphs": {"awe_ap_bonus_mana": dv("APFromMana"), "lifeline_max_mana": calc_stat_coef("ShieldValue"),
                 "lifeline_duration": dv("ShieldDuration"), "lifeline_threshold": dv("HealthThreshold")},
-    "manamune": {"awe_ad_max_mana": calc_stat_coef("BonusADFromMana")},
+    "manamune": {"awe_ad_max_mana": calc_stat_coef("BonusADFromMana"), **mana_charge()},
     "muramana": {"awe_ad_max_mana": calc_stat_coef("BonusADFromMana"), "onhit_phys_max_mana": calc_stat_coef("OnHitDamage"),
                  "trig_max_mana": calc_stat_coef("MeleeItemCalcValue"), "trig_max_mana~ranged": calc_stat_coef("RangedItemCalcValue")},
-    "winters_approach": {"awe_hp_bonus_mana": calc_stat_coef("BonusHPFromMana")},
+    "winters_approach": {"awe_hp_bonus_mana": calc_stat_coef("BonusHPFromMana"), **mana_charge()},
     "fimbulwinter": {"awe_hp_bonus_mana": calc_stat_coef("BonusHPFromMana"), "trig_cd": dv("Cooldown"),
                      "trig_shield_duration": dv("ShieldDuration")},
-    "whispering_circlet": {"hsp_pct_per_bonus_mana": calc_stat_coef("BonusHSPCalc")},
+    "whispering_circlet": {"hsp_pct_per_bonus_mana": calc_stat_coef("BonusHSPCalc"), **mana_charge()},
     "diadem_of_songs": {"hsp_pct_per_bonus_mana": calc_stat_coef("BonusHSPCalc")},
     "dusk_and_dawn": {"spellblade_cd": dv("SpellbladeCooldown")},
     "shieldbow": {"lifeline_flat_b1": calc_level_breakpoint("ShieldAmount", 1), "lifeline_flat_b18": calc_level_breakpoint("ShieldAmount", 18),
@@ -281,6 +309,15 @@ BIN_EFFECTS = {
     "gunblade": {"active_cd": dv("Cooldown")},
     "hexdrinker": {"lifeline_threshold": dv("LowHealthThreshold"), "lifeline_duration": dv("ShieldLifetime")},
     "iceborn": {"spellblade_base_ad": dv("SpellbladeMultiplier"), "spellblade_cd": dv("SpellbladeCooldown")},
+    "rod_of_ages": {"timed_every": dv("SecondsPerStack"), "timed_max": dv("MaxStacks"), "timed_hp": dv("HealthPerStack"),
+                    "timed_mana": dv("ManaPerStack"), "timed_ap": dv("APPerStack"), "eternity_mana_taken": dv("EternityManaRestore"),
+                    "eternity_heal_spent": dv("EternityHealthRestore"), "eternity_heal_cap": dv("EternityMaxHealPerCast")},
+    "randuins": {"crit_taken_cut": dv("PercentCritDamageReduction"), "active_slow": dv("SlowAmount"),
+                 "active_slow_duration": dv("SlowDuration"), "active_radius": dv("Radius"), "active_cd": dv("Cooldown")},
+    "bloodthirster": {"overheal_shield_b1": calc_level_breakpoint("OvershieldCalc", 1),
+                      "overheal_shield_b18": calc_level_breakpoint("OvershieldCalc", 18)},
+    "seryldas": {"low_hp_slow": dv("SlowAmount"), "low_hp_slow_duration": dv("SlowDuration"), "low_hp_slow_below": dv("SlowThreshold")},
+    "frozen_heart": {"aura_as_slow": dv("ASPDSlow", -1.0), "aura_as_slow_radius": dv("AuraRadius")},
 }
 
 
@@ -289,8 +326,9 @@ def log(*a):
 
 
 def fetch(url, cache_dir, name, tries=5):
-    path = os.path.join(cache_dir, name)
-    if os.path.exists(path) and os.path.getsize(path) > 0:
+    """url's JSON, cached in cache_dir/name (name None: always fetched fresh, never cached)."""
+    path = os.path.join(cache_dir, name) if name else None
+    if path and os.path.exists(path) and os.path.getsize(path) > 0:
         with open(path, encoding="utf-8") as f:
             return json.load(f)
     for i in range(tries):
@@ -303,9 +341,10 @@ def fetch(url, cache_dir, name, tries=5):
             if i == tries - 1:
                 raise RuntimeError(f"failed to fetch {url}: {e}") from e
             time.sleep(2 ** i)
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(body)
+    if path:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(body)
     return json.loads(body)
 
 
@@ -342,18 +381,38 @@ GROUPS = {"boots": "boots", "items": "legendary", "components": "component", "st
           "rewards": "reward", "transforms": "transformed"}
 
 
+def limit_groups(bin_doc, bins, ids):
+    """{item id: [group names]}: the item bin's ownership limits (an ItemGroup with mMaxGroupOwnable 1, keyed by its
+    path, named by its last part or its hash) that tie two or more of these items together. The shop enforces
+    them: you can own one Last Whisper item (Lord Dominik's, Mortal Reminder, Serylda's, Terminus, Black Cleaver),
+    one Lifeline item (Archangel's included), one Spellblade item, one Tear item..."""
+    members = {}
+    for iid in ids:
+        for g in (bins.get(iid) or {}).get("mItemGroups", []):
+            if (bin_doc.get(g) or {}).get("mMaxGroupOwnable") == 1:
+                members.setdefault(g.rsplit("/", 1)[-1], set()).add(iid)
+    out = {}
+    for name, m in sorted(members.items()):
+        if len(m) > 1:
+            for iid in m:
+                out.setdefault(iid, []).append(name)
+    return {iid: sorted(v) for iid, v in out.items()}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--cache", default=DEFAULT_CACHE)
     args = ap.parse_args()
-    meta = fetch(CONTENT_METADATA, args.cache, "content-metadata.json")
+    meta = fetch(CONTENT_METADATA, args.cache, None)  # fresh each run: the cache is keyed by the full build below
     version = ".".join(meta["version"].split(".")[:2])
-    sub = f"items/{version}"
+    sub = f"items/{meta['version'].split('+')[0]}"
     listing = {it["id"]: it for it in fetch(ITEM_LIST, args.cache, f"{sub}/items.json")}
-    bins = {v["itemID"]: v for v in fetch(ITEM_BIN, args.cache, f"{sub}/items.cdtb.bin.json").values()
+    bin_doc = fetch(ITEM_BIN, args.cache, f"{sub}/items.cdtb.bin.json")
+    bins = {v["itemID"]: v for v in bin_doc.values()
             if isinstance(v, dict) and v.get("__type") == "ItemData" and "itemID" in v}
     with open(os.path.join(DATA, "item_effects.json"), encoding="utf-8") as f:
         hand = json.load(f)
+    groups = limit_groups(bin_doc, bins, [int(i) for g in GROUPS for i in hand.get(g, {})])
     out, from_bin, changed = {}, 0, []
     for group, slot in GROUPS.items():
         for item_id, h in hand.get(group, {}).items():
@@ -387,14 +446,18 @@ def main():
                 "stats": stats,
                 "effects": effects,
                 "confidence": h.get("confidence", "approx" if h.get("effects") else "verified"),
-                # Items of one group (Last Whisper, Blight, Hydra, Lifeline) can't be bought together.
-                **({"group": h["group"]} if h.get("group") else {}),
+                # The bin's one-per-inventory groups (LastWhisper, VoidPen, CleaveItems, LifelineItems...): two
+                # items sharing one can't be held together.
+                **({"groups": groups[iid]} if groups.get(iid) else {}),
+                # Tear items become their transform at full Mana Charge (Manamune -> Muramana): the simulator swaps
+                # them in a fight at or past the minute the stacks fill.
+                **({"transforms_into": h["transforms_into"]} if h.get("transforms_into") else {}),
                 **({"note": h["note"]} if h.get("note") else {}),
             }
     doc = {"meta": {"game_version": version,
                     "notes": ["stats: the game's item bin on this patch (verified). effects: data/item_effects.json "
                               "(passives; approx unless confidence says otherwise), with values the item bin holds "
-                              "(Mayhem over ARAM over base) read from it."]},
+                              "(Mayhem's own override over base; regular ARAM's overrides don't apply) read from it."]},
            "items": out}
     path = os.path.join(OUT_DIR, "items.json")
     with open(path, "w", encoding="utf-8") as f:

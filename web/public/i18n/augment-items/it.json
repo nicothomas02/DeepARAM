@@ -23,5 +23,8 @@
  "Simulated": "Simulato",
  "By item": "Per oggetto",
  "By champion": "Per campione",
- "An item can also rank high by feeding the rest of the usual build.": "Un oggetto può anche salire in classifica perché potenzia il resto della build abituale."
+ "An item can also rank high by feeding the rest of the usual build.": "Un oggetto può anche salire in classifica perché potenzia il resto della build abituale.",
+ "Popular": "Popolare",
+ "DeepScore": "DeepScore",
+ "Also shortens these cooldowns, but they only come back between fights, so they aren't ranked:": "Accorcia anche questi tempi di ricarica, ma tornano solo tra uno scontro e l'altro, quindi non sono in classifica:"
 }

@@ -121,6 +121,18 @@
  "Add your teammates above to see who should build them.": "Ajoute tes coéquipiers ci-dessus pour voir qui doit les acheter.",
  "Draw Your Sword makes a ranged champion count as melee.": "Combat rapproché fait compter un champion à distance comme un champion de mêlée.",
  "Fun builds": "Builds fun",
+ "Amber": "Ambre",
+ "pick rate: fewer than 10,000 games behind the row, so its win rate could be off by about 1 point.": "taux de sélection : moins de 10 000 parties derrière la ligne, son taux de victoire peut varier d'environ 1 point.",
+ "{n} games": "{n} parties",
+ "Team shapes": "Profils d'équipe",
+ "None: {tag}": "Aucun : {tag}",
+ "Frontline": "Première ligne",
+ "Frontline ×1": "Première ligne ×1",
+ "Frontline ×2+": "Première ligne ×2+",
+ "Teams like this won {p}%": "Les équipes comme celle-ci ont gagné {p} %",
+ "Teams like this won {p}% (± {r} points, 95% range) of {n} games": "Les équipes comme celle-ci ont gagné {p} % (± {r} points, plage à 95 %) de {n} parties",
+ "From {n} whole teams in real games. Teams built like this won this often; that doesn't mean the shape is why. Shapes with fewer than {min} games are left out.": "D'après {n} équipes complètes en parties réelles. Les équipes construites ainsi ont gagné aussi souvent ; cela ne veut pas dire que le profil en est la cause. Les profils de moins de {min} parties sont écartés.",
+ "Each augment's DeepScore compares it with the others of its rarity.": "Le DeepScore de chaque augment le compare aux autres de sa rareté.",
  "Augment items": "Objets d'augments",
  "More": "Plus"
 }

@@ -33,7 +33,8 @@ import upgrade_timing as ut  # noqa: E402
 
 FULL = os.path.join(ROOT, "research", "build-verdicts", "build_verdicts_full.json")
 OUT = os.path.join(ROOT, "tests", "simulator", "build_verdicts.json")
-PATCHES = ["16.22", "16.23"]
+# the live patch only: an augment a champion lost (Sett's Tickle Monster after 16.22) is no longer its build (Nico 2026-12-05)
+PATCHES = ["16.23"]
 CONVERTERS = [1205, 1206, 3058, 2018, 3059, 3018, 1048, 1029, 2010, 2016, 3063]
 STYLE_ROLE = {"enchanter": "support", "tank": "tank"}
 FLOOR = 0.10
@@ -48,7 +49,9 @@ LIMITS = [{i % 10000 for i in g["items"]} for g in json.load(open(os.path.join(R
 arch = json.load(open(os.path.join(ROOT, "data/estimates/build_archetypes.json")))["champions"]
 niche = json.load(open(os.path.join(ROOT, "data/estimates/niche_builds.json")))["champions"]
 by_id = {a["id"]: k for k, a in ut.AUGS.items() if isinstance(a, dict) and a.get("id") and (a.get("effects") or a.get("stats"))}
-key_of = lambda t: by_id.get(t) or by_id.get(t - 1000) or by_id.get(t + 1000)
+# exact id only: t +- 1000 is another augment (Sonic Boom 1076 is not Stay Resolute 2076; Nico 2026-12-05: simulator
+# builds keep to the champion's pool)
+key_of = lambda t: by_id.get(t)
 
 
 def pools():
@@ -64,7 +67,9 @@ def pools():
 def items6(b):
     out = []
     for i in (b.get("boots") or [])[:1] + (b.get("core") or []) + (b.get("later") or []):
-        if ut.KEY.get(i) and i not in out: out.append(i)
+        # an item the game won't let you hold beside one already in the build (its own-only-one groups, e.g. Lord
+        # Dominik's after Serylda's, or Whispering Circlet beside its own Diadem of Songs) is skipped
+        if ut.KEY.get(i) and i not in out and not clash(out + [i], i): out.append(i)
     return out[:6]
 
 

@@ -23,5 +23,8 @@
  "Simulated": "Προσομοίωση",
  "By item": "Ανά αντικείμενο",
  "By champion": "Ανά πρωταθλητή",
- "An item can also rank high by feeding the rest of the usual build.": "Ένα αντικείμενο μπορεί επίσης να βρεθεί ψηλά επειδή ενισχύει την υπόλοιπη συνηθισμένη σύνθεση."
+ "An item can also rank high by feeding the rest of the usual build.": "Ένα αντικείμενο μπορεί επίσης να βρεθεί ψηλά επειδή ενισχύει την υπόλοιπη συνηθισμένη σύνθεση.",
+ "Popular": "Δημοφιλές",
+ "DeepScore": "DeepScore",
+ "Also shortens these cooldowns, but they only come back between fights, so they aren't ranked:": "Μειώνει και αυτούς τους χρόνους επαναφόρτισης, αλλά επανέρχονται μόνο ανάμεσα στις μάχες, οπότε δεν κατατάσσονται:"
 }

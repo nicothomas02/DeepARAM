@@ -18,15 +18,22 @@ export default function AugmentItems({ lists }: { lists: AugmentItemList[] }) {
   const names = useNames();
   const [slug, setSlug] = useState(lists[0]?.slug ?? "");
   const [view, setView] = useState<"items" | "champions">("items");
+  // DeepScore first, Popular (most built by the augment's holders) a toggle (Nico 2026-12-06).
+  const [order, setOrder] = useState<"deepscore" | "popular">("deepscore");
   useEffect(() => {
     const want = getParam("aug");
     if (want && lists.some((l) => l.slug === want)) setSlug(want);
     if (getParam("aiview") === "champions") setView("champions");
+    if (getParam("sort") === "builtShare.desc") setOrder("popular");
   }, [lists]);
   const list = lists.find((l) => l.slug === slug) ?? lists[0];
   const pickAugment = (s: string) => {
     setSlug(s);
     setParams({ aug: s === lists[0]?.slug ? null : s, sort: null, q: null });
+  };
+  const pickOrder = (o: "deepscore" | "popular") => {
+    setOrder(o);
+    setParams({ sort: o === "popular" ? "builtShare.desc" : null });
   };
   const pickView = (v: "items" | "champions") => {
     setView(v);
@@ -37,14 +44,13 @@ export default function AugmentItems({ lists }: { lists: AugmentItemList[] }) {
     "DeepScore rates each item from 0 to 100 against this augment's other items, where 50 is average: how much more the augment makes the item worth, simulated for the champions who take it. Tiers: S 70+, A 59+, B 44+, C 32+, D below.",
   );
   const columns: Column[] = [
-    { key: "tier", label: t("Tier"), format: "tier", sortKey: "rank", hint: scoreHelp },
     { key: "name", label: t("Item"), format: "item", iconKey: "icon", hrefKey: "href" },
     { key: "score", label: "DeepScore", format: "deepscore", sortKey: "rank", hint: scoreHelp },
     {
       key: "built",
       label: t("Holders build it"),
       format: "text",
-      sortKey: "builtN",
+      sortKey: "builtShare",
       phone: "hide",
       hint: t("Real games: the share of players with the augment who built the item, then the share of the same champions' players without it."),
     },
@@ -68,7 +74,7 @@ export default function AugmentItems({ lists }: { lists: AugmentItemList[] }) {
         rank: i.rank,
         fits: i.fits,
         built: i.built == null ? null : `${pct(i.built)} ${t("vs")} ${pct(i.base)}${i.confirmed ? " ✓" : ""}`,
-        builtN: i.built == null ? null : i.built - (i.base ?? 0),
+        builtShare: i.built,
       })),
     [list, names, t],
   );
@@ -103,6 +109,16 @@ export default function AugmentItems({ lists }: { lists: AugmentItemList[] }) {
             ))}
           </select>
         </label>{" "}
+        {view === "items" && (
+          <>
+            <button type="button" className="chip-toggle" aria-pressed={order === "deepscore"} onClick={() => pickOrder("deepscore")}>
+              {t("DeepScore")}
+            </button>
+            <button type="button" className="chip-toggle" aria-pressed={order === "popular"} onClick={() => pickOrder("popular")}>
+              {t("Popular")}
+            </button>{" "}
+          </>
+        )}
         {list.champions.length > 0 && (
           <>
             <button type="button" className="chip-toggle" aria-pressed={view === "items"} onClick={() => pickView("items")}>
@@ -138,14 +154,31 @@ export default function AugmentItems({ lists }: { lists: AugmentItemList[] }) {
         />
       ) : (
         <DataTable
-          key={`items-${list.id}`}
+          key={`items-${list.id}-${order}`}
           columns={columns}
           rows={rows}
-          initialSort={{ key: "rank", desc: true }}
+          initialSort={order === "popular" ? { key: "builtShare", desc: true } : { key: "rank", desc: true }}
           searchKey="name"
           searchLabel={t("Find an item")}
           urlTab="augment-items"
         />
+      )}
+      {view === "items" && list.betweenFights.length > 0 && (
+        <p className="subtab-note">
+          {t("Also shortens these cooldowns, but they only come back between fights, so they aren't ranked:")}{" "}
+          {list.betweenFights.map((i, k) => (
+            <span key={i.id}>
+              {k > 0 && ", "}
+              {i.slug ? (
+                <a className="inline-link" href={`/items/${i.slug}`}>
+                  {names("items", i.id, i.name)}
+                </a>
+              ) : (
+                names("items", i.id, i.name)
+              )}
+            </span>
+          ))}
+        </p>
       )}
       <p className="patch-note">
         {t(

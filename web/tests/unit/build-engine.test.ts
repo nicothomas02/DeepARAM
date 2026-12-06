@@ -9,7 +9,11 @@ import { GET as picksGET } from "@/app/data/augment-picks.json/route";
 
 // The real data feeds are built once per file: rebuilding them in every test made the file run 70 s on CI, long enough
 // for the vitest worker to time out reporting results.
-const once = (get: () => Response) => { let p: Promise<unknown> | null = null; return () => (p ??= get().json()); };
+// Each feed builds synchronously for seconds (overlay and augment picks about 10 s each locally, 1.7x that on CI). Loaded
+// back to back they ran as one block past vitest's 60 s RPC limit ("Timeout calling onTaskUpdate") with every test
+// green, so hand the worker its event loop back before and after each one.
+const tick = () => new Promise((r) => setImmediate(r));
+const once = (get: () => Response) => { let p: Promise<unknown> | null = null; return () => (p ??= (async () => { await tick(); const j = await get().json(); await tick(); return j; })()); };
 const overlayJSON = once(overlayGET), kindsJSON = once(kindsGET), picksJSON = once(picksGET);
 import {
   itemId,
@@ -19,11 +23,9 @@ import {
   TEAR_ITEMS,
   CRIT_AUGMENTS,
   FIRST_BUYS,
-  firstBuyOrder,
   cardBuyOrder,
   LATE_BUYS,
   lateBuyOrder,
-  penSecond,
   itemRules,
   LUCKY_TILT,
   luckyBuild,
@@ -36,6 +38,11 @@ import {
   situational,
   skillUp,
   slotCue,
+  masterworkPick,
+  masterworkOrder,
+  MASTERWORK_VALUE,
+  destinyFor,
+  destinyContext,
   WEAPON_OF_DESTINY,
   UPGRADES,
   KING_ME,
@@ -49,6 +56,7 @@ import {
   tieBreak,
   TIER_ODDS,
   triggers,
+  healerCount,
   type Fit,
   type Kinds,
   type OverlayChamp,
@@ -68,6 +76,9 @@ import {
   laterPicks,
   AUGMENT_ITEMS,
   TYPE_MIN,
+  minutesLeft,
+  consumablePick,
+  CONVERTER_TIMING,
 } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 
@@ -127,7 +138,7 @@ describe("build engine", () => {
       expect(RULES[r].on, r).toBe(false);
     for (const [name, r] of Object.entries(RULES)) if (r.on && r.source === "assumption") expect(r.why, name).toMatch(/Nico (decides|approved)/);
     // only the triggers that passed a test
-    expect(Object.keys(triggers(kinds, fit, game(["Lux", "Brand", "Annie"]).enemies))).toEqual(["Vs magic damage", "Vs auto attacks", "Vs heavy crowd control"]);
+    expect(Object.keys(triggers(kinds, fit, game(["Lux", "Brand", "Annie"]).enemies))).toEqual(["Vs magic damage", "Vs auto attacks", "Vs heavy crowd control", "Vs high health"]);
   });
 
   it("3+ enemies built to lock you down make a tenacity or cleanse item a swap (ccCounters)", () => {
@@ -140,6 +151,23 @@ describe("build engine", () => {
     expect(plan({ champ: c, kinds, picks, fit: f, game: game(["Leona", "Nautilus", "Jinx"]), taken: [] }).swaps).toEqual([]);
   });
 
+  it("2+ enemies whose kit heals a lot make the anti-heal item a swap unless an ally applies it often (kitHealers)", () => {
+    const k2 = { ...kinds, recipes: { ...kinds.recipes, "3165": ["Morellonomicon", 2850, []] } } as Kinds;
+    const c = { ...champ, situational: [item(3165, { when: "Vs healing" })] };
+    const swaps = (allies: { champ: string; items: number[] }[] = []) =>
+      plan({ champ: c, kinds: k2, picks, fit, game: game(["Sylas", "Illaoi", "Ziggs"], { allies }), taken: [] });
+    // Nico 2026-12-06: Sylas W and Illaoi heal a lot with no healing augment or item
+    const p = swaps();
+    expect(p.swaps.map((s) => [itemId(s.item.icon), s.kind])).toEqual([[3165, "kit"]]);
+    expect(p.rules).toContain("kitHealers");
+    expect(healerCount(game(["Sylas", "Illaoi", "Ziggs"]).enemies)).toBe(2);
+    // an ally's Thornmail wounds only attackers, so it doesn't cover the team; Mortal Reminder does
+    expect(swaps([{ champ: "Rammus", items: [3075] }]).swaps.map((s) => itemId(s.item.icon))).toEqual([3165]);
+    expect(swaps([{ champ: "Jinx", items: [3033] }]).swaps).toEqual([]);
+    // one healer isn't enough
+    expect(plan({ champ: c, kinds: k2, picks, fit, game: game(["Sylas", "Ziggs", "Lux"]), taken: [] }).swaps).toEqual([]);
+  });
+
   it("a resist-multiplying augment puts the swap of that resist first (resistAugmentSwaps)", () => {
     const f: Fit = { champions: { ...fit.champions, Leona: [0, ["Vanguard"]], Nautilus: [0, ["Vanguard"]], Blitzcrank: [0, ["Catcher"]] } };
     const k2 = { ...kinds, items: { ...kinds.items, "3140": ["mr"], "3302": ["armor"] } };
@@ -149,15 +177,36 @@ describe("build engine", () => {
     expect(swaps([3265])).toEqual([3302, 3140]); // Fortified: armor first
   });
 
-  it("at full build, spends idle gold on a Stat Bonus, else the elixir of your damage type (fullBuildShop)", () => {
+  it("on death, buys the Stat Bonus and elixirs the simulator values most over the time left, per champion (fullBuildShop)", () => {
     const k2 = { ...kinds, recipes: { ...kinds.recipes, "2138": ["Elixir of Iron", 500, []], "2139": ["Elixir of Sorcery", 500, []], "2140": ["Elixir of Wrath", 500, []] } } as Kinds;
     const full = [3006, 3031, 3046, 3036, 3094, 6333];
-    const shop = (gold: number, level: number, items = full) => plan({ champ, kinds: k2, picks, fit, game: { champ: "Ashe", items, gold, level, dead: true }, taken: [] }).tips.filter((t) => t.kind === "anvil" || t.kind === "elixir").map((t) => t.item);
+    const shop = (gold: number, level: number, items = full, elixirs: number[] = [], who = "Ashe") => plan({ champ, kinds: k2, picks, fit, game: { champ: who, items, gold, level, dead: true, elixirs }, taken: [] }).tips.filter((t) => t.kind === "anvil" || t.kind === "elixir").map((t) => t.item);
+    // Ashe at 12 with her build done (about 8 minutes left): the Stat Bonus is the plan; an elixir's 3 minutes are
+    // charged the Stat Bonuses its gold pushes back (Nico 2026-12-06), so Iron only comes with gold to spare
     expect(shop(800, 12)).toEqual([220000]);
-    expect(shop(800, 8)).toEqual([2140]); // Stat Bonus needs level 9; Ashe is AD
-    expect(shop(600, 12)).toEqual([2140]);
+    expect(shop(1250, 12)).toEqual([220000, 2138]);
+    expect(shop(1000, 12)).toEqual([220000]);
+    // at 18 (under 2 minutes left) Wrath beats the anvil, and two elixirs beat both; one already running isn't offered again
+    expect(shop(2000, 18)).toEqual([2138, 2140]);
+    expect(shop(800, 18)).toEqual([2140]);
+    expect(shop(800, 18, full, [2140])).toEqual([2138]);
+    expect(shop(800, 8)).toEqual([]); // both need level 9
     expect(shop(400, 12)).toEqual([]);
-    expect(shop(800, 12, full.slice(0, 4))).toEqual([]); // build not done
+    // build not done (Nico 2026-12-06): each buy is charged what its gold would add later (the rest of the build, then Stat Bonuses).
+    // Ashe at 12: Iron's 3 minutes still win; the parts tip then buys with the 300 gold left
+    expect(shop(800, 12, full.slice(0, 4))).toEqual([2138]);
+    expect(shop(800, 9, full.slice(0, 3))).toEqual([220000]); // at 9, with most of the game left, the permanent stat wins
+    const mid = plan({ champ, kinds: k2, picks, fit, game: { champ: "Ashe", items: full.slice(0, 4), gold: 800, level: 12, dead: true }, taken: [] }).tips;
+    expect(mid.find((t) => t.kind === "elixir")?.text).toMatch(/^Worth more now than its gold toward your build: buy Elixir of Iron/);
+    expect(mid.filter((t) => t.kind === "buy").every((t) => !/\((\d+) gold\)/.test(t.text) || Number(/\((\d+) gold\)/.exec(t.text)![1]) <= 300)).toBe(true);
+    // Ahri at 12: her next item is worth more than any of them, so she saves
+    expect(shop(1250, 12, full.slice(0, 4), [], "Ahri")).toEqual([]);
+    // Soraka (ally buffs unmodeled) reads negative on every elixir: none, only the Stat Bonus once her build is done
+    expect(shop(1500, 18, full, [], "Soraka")).toEqual([220000]);
+    expect(minutesLeft(9)).toBeGreaterThan(minutesLeft(15));
+    expect(consumablePick([1, 1, 1, 1], 10, 1250)).toEqual([220000, 2138]);
+    expect(consumablePick([1, 1, 1, 0.5], 2, 1250)).toEqual([2138, 2139]);
+    expect(consumablePick([1, 1, 1, 1], 10, 1250, [], 0.01)).toEqual([220000]); // elixirs 3 < 5 their gold is worth; the anvil 10 > 7.5
   });
 
   it("lists situational items best DeepScore first (Nico 2026-11-24)", () => {
@@ -289,6 +338,28 @@ describe("build engine", () => {
     expect(ids(on.path)).toContain(3065);
     expect(on.rules).toContain("nicheBuilds");
     expect(plan({ champ, kinds, picks: niche, fit, game: game([]), taken: [2018] }).switched).toBeNull();
+  });
+
+  it("Weapon of Destiny's item follows the enemy team (destinyEnemy, simulator shifts, never past the tested size)", () => {
+    const sim = { magic: 0.5, options: [{ item: item(3036), gain: 10, shift: { antiheal: -3 } }, { item: item(3031), gain: 9, shift: {} }] };
+    const withSim = { ...champ, destinySim: sim };
+    const anti = game([], { enemies: [{ champ: "Malphite", items: [3075] }] });
+    const used: string[] = [];
+    // Thornmail on an enemy: anti-heal costs the first option 3 points, so the second takes over
+    expect(itemId(destinyFor(withSim, anti, [3081], kinds, (r) => used.push(r))?.destiny?.icon)).toBe(3031);
+    expect(used).toEqual(["destinyEnemy"]);
+    expect(destinyContext(anti, 0.5, kinds).antiheal).toBe(1);
+    // no anti-heal: the usual pick; Weapon of Destiny neither offered nor taken: the champion unchanged
+    expect(itemId(destinyFor(withSim, game([]), [3081], kinds, () => {})?.destiny?.icon)).toBe(3036);
+    expect(destinyFor(withSim, anti, [], kinds, () => {})).toBe(withSim);
+    expect(itemId(destinyFor(withSim, { ...anti, offer: [3081] }, [], kinds, () => {})?.destiny?.icon)).toBe(3031);
+    // shifts are capped at the size the simulator tested
+    const ctx = destinyContext(game([], { enemies: [{ champ: "Malphite", items: [3075, 3110, 3143, 3068, 6665, 4401], level: 18 }] }), 0.5, kinds);
+    for (const v of Object.values(ctx)) expect(v).toBeLessThanOrEqual(1);
+    // through plan: the enemy-team pick goes first and the rule is listed
+    const p = plan({ champ: withSim, kinds, picks, fit, game: anti, taken: [3081] });
+    expect(itemId(p.next[0].icon)).toBe(3031);
+    expect(p.rules).toContain("destinyEnemy");
   });
 
   it("Weapon of Destiny moves the champion's best Weapon item first; measured augments move their item up", () => {
@@ -476,13 +547,30 @@ describe("build engine", () => {
     // Bane, 7% without: an augment swap, not the converter)
     const o = run([1029]);
     // (since pairFdr the early-buy check may stop it before converterTiming does)
-    expect(o.rules.some((r) => r === "converterTiming" || r === "augmentItemsEarly")).toBe(true);
+    // (since the card slot swaps, 2026-12-04, Lich Bane is on Orianna's own card: then no augment rule needs to bring it)
+    const onCard = (ori.full ?? []).some((x) => itemId(x.icon) === 3100);
+    if (!onCard) expect(o.rules.some((r) => r === "converterTiming" || r === "augmentItemsEarly")).toBe(true);
     const lb = o.path.findIndex((x) => itemId(x.icon) === 3100);
-    if (lb >= 0) expect(o.why[lb]).toMatch(/With Ethereal Weapon, \d+% of players build Lich Bane/);
-    // ADAPt: its holders finish Manamune and Hextech Gunblade more, but not earlier, so neither is pushed into the core
-    // (augmentItemsEarly, Nico 2026-11-28: no Manamune unless it improves the build at that point)
-    expect(core([1205]).some((i) => CONVERTERS["1205"].items.includes(i))).toBe(false);
-    expect(run([1205]).rules).toContain("augmentItemsEarly");
+    if (lb >= 0) expect(o.why[lb]).toMatch(onCard ? /With Ethereal Weapon/ : /With Ethereal Weapon, \d+% of players build Lich Bane/);
+    // ADAPt: its holders finish Manamune and Hextech Gunblade more, but not earlier; Nico chose 2026-12-06 to follow the
+    // simulator's slot anyway (simConverterSlot): on Orianna Manamune pays from the 3rd item, so it joins the core there
+    const ad = run([1205]);
+    expect(ad.rules).toContain("simConverterSlot");
+    expect(core([1205])).toContain(3004);
+    expect(ad.path.filter((x) => !(k.boots ?? []).includes(itemId(x.icon)!)).findIndex((x) => itemId(x.icon) === 3004) + 1).toBe(CONVERTER_TIMING["1205"].orianna["3004"].slot);
+    RULES.simConverterSlot.on = false;
+    try {
+      // without it, the holders-build-it-earlier check keeps both out (augmentItemsEarly, Nico 2026-11-28)
+      expect(core([1205]).some((i) => CONVERTERS["1205"].items.includes(i))).toBe(false);
+      expect(run([1205]).rules).toContain("augmentItemsEarly");
+    } finally { RULES.simConverterSlot.on = true; }
+    // No Mana, No Problem follows the simulator too (Nico 2026-12-06): Orianna's Rod of Ages pays from the 1st item, so
+    // it goes first; without the rule her holders' early check keeps it out
+    const legs = (taken: number[]) => run(taken).path.map((x) => itemId(x.icon)!).filter((i) => !(k.boots ?? []).includes(i));
+    expect(run([3059]).rules).toContain("simConverterSlot");
+    expect(legs([3059]).indexOf(6657) + 1).toBe(CONVERTER_TIMING["3059"].orianna["6657"].slot);
+    RULES.simConverterSlot.on = false;
+    try { expect(legs([3059])).not.toContain(6657); } finally { RULES.simConverterSlot.on = true; }
     // Jeweled Gauntlet: Infinity Edge isn't built earlier by its holders either, with or without ADAPt
     expect(core([1048])).not.toContain(3031);
     // with ADAPt it's an augment swap (Jeweled Gauntlet + ADAPt, Nico 2026-11-24), placed after the core
@@ -543,7 +631,7 @@ describe("build engine", () => {
     expect(hits).toEqual([]);
   }, 60_000);
 
-  it("ADAPt never pushes Manamune or Muramana into a mage's core (augmentItemsEarly, Nico 2026-11-28)", async () => {
+  it("ADAPt puts Manamune or Muramana into a mage's core only from the simulator's slot (augmentItemsEarly 2026-11-28, simConverterSlot 2026-12-06)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
     const magic = champs.filter((c) => (Object.entries(k.champions).find(([a]) => a.toLowerCase() === c.id.toLowerCase())?.[1] ?? 0) > 0.5);
@@ -552,8 +640,15 @@ describe("build engine", () => {
     for (const c of magic) for (const aug of [1205, 205]) {
       const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: c.id, items: [] }, taken: [aug] });
       const own = new Set([c, ...(c.builds ?? [])].flatMap((b) => [...(b?.items ?? []), ...(b?.rest ?? [])]).map((x) => itemId(x.icon)));
-      // only where the champion's own build doesn't already have it
-      if (p.path.slice(0, p.coreLen).some((x) => [3004, 3042].includes(itemId(x.icon)!) && !own.has(itemId(x.icon)!))) hits.push(`${c.id} ${aug}`);
+      // only where the champion's own build doesn't already have it, and with ADAPt not before the slot from which the
+      // simulator says it pays (Nico chose to follow the simulator for ADAPt, 2026-12-06)
+      const legs = p.path.filter((x) => !(k.boots ?? []).includes(itemId(x.icon)!));
+      for (const [j, x] of legs.entries()) {
+        const id = itemId(x.icon)!;
+        if (![3004, 3042].includes(id) || own.has(id) || !p.path.slice(0, p.coreLen).includes(x)) continue;
+        const slot = aug === 1205 ? CONVERTER_TIMING["1205"]?.[c.id.toLowerCase()]?.["3004"]?.slot : null;
+        if (!slot || j + 1 < slot) hits.push(`${c.id} ${aug}`);
+      }
     }
     expect(hits).toEqual([]);
   }, 60_000);
@@ -649,7 +744,8 @@ describe("build engine", () => {
     // in the simulator (crit-overcap.json), so she keeps them all
     expect(capped.rules).toContain("critOvercapWorth");
     expect(crit(ids)).toBe(crit(base));
-    expect(ids).toContain(3036);
+    // (every crit item of her path stays; her card core is Yun Tal + Runaan's + Infinity Edge since the play-rate balance swap)
+    expect(ids).toEqual(expect.arrayContaining(base.filter((i) => (k.items[String(i)] ?? []).includes("crit"))));
     // Sivir: Navori past 100% gives way to Kraken Slayer only where the swap keeps burst and time alive (Nico 2026-11-29:
     // items count for more than damage per second). On the 30 Hz tick with the casters' own attack rates (2026-11-30
     // rerun) Kraken Slayer gains 13.1% and now keeps both within 1%, so the swap is made; before, it lost burst and
@@ -657,8 +753,11 @@ describe("build engine", () => {
     const sivir = champs.find((x) => x.id === "Sivir")!;
     const sp = (taken: number[], stats?: number[]) => plan({ champ: sivir, kinds: k, picks: p0, fit: null, game: { champ: "Sivir", items: [], ...(stats ? { stats } : {}) }, taken });
     const sBase = sp([]).path.map((x) => itemId(x.icon)), sCap = sp([1047], [0.5]);
-    expect(sBase).toContain(6675);
-    expect(sCap.path.map((x) => itemId(x.icon))).not.toContain(6675);
+    // (since the 2026-12-04 play-rate balance swap her card has Yun Tal for Navori, so the crit item that gives way is
+    // Infinity Edge: Kraken Slayer +2.0% for it in crit-overcap.json, keeping burst and time alive)
+    const gives = sBase.includes(6675) ? 6675 : 3031;
+    expect(sBase).toContain(gives);
+    expect(sCap.path.map((x) => itemId(x.icon))).not.toContain(gives);
     expect(sCap.path.map((x) => itemId(x.icon))).toContain(6672);
     expect(sCap.rules).toContain("critOvercapWorth");
     // Every crit item competes, not only the last (Nico 2026-11-28): Yunara's Runaan's (3rd) gives way to Kraken Slayer
@@ -690,8 +789,14 @@ describe("build engine", () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
     const go = (id: string, items: number[], taken: number[]) => plan({ champ: champs.find((x) => x.id === id)!, kinds: k, picks: p0, fit: null, game: { champ: id, items }, taken });
-    // replay: Ethereal Weapon's on-hit vote (Akshan has no on-hit build) used to block escAPADe's AP niche build
-    const ak = go("Akshan", [3153, 3006, 2510], [1029, 1206, 1027]);
+    // replay: Ethereal Weapon's on-hit vote (Akshan has no on-hit build) used to block escAPADe's AP niche build. The
+    // niche entry is the replay's (niche_builds.json 2026-11-24): the 2026-12-05 refresh drops it, Shadowflame's edge on
+    // him falling to z 1.44 with more games, so the test carries it rather than lean on the live data.
+    // (a champion with one style has no builds entry, so the fixture brings his crit main build of that day too)
+    const akMain = (p0.builds?.Akshan ?? []).filter(([s]) => s !== "ap");
+    const akNiche: Picks["builds"] = { ...p0.builds, Akshan: [...(akMain.length ? akMain : [["crit", 1, [3006], [6676, 3031, 3036], [3032, 3094, 3033, 3085, 2512]] as [string, number, number[], number[], number[]]]),
+      ["ap", 0.0017, [3006], [2510, 4645, 6676], [3031, 3036, 3032, 3094, 3033], [1206, 1211, 1048, 1133, 2009, 1113]]] };
+    const ak = plan({ champ: champs.find((x) => x.id === "Akshan")!, kinds: k, picks: { ...p0, builds: akNiche }, fit: null, game: { champ: "Akshan", items: [3153, 3006, 2510] }, taken: [1029, 1206, 1027] });
     expect(ak.switched?.style).toBe("AP");
     expect(ak.rules).toContain("nicheBuilds");
     // replay: Senna with Windspeaker's Blessing holding Ionian Boots, Ardent Censer and Staff of Flowing Water. Since the
@@ -773,16 +878,19 @@ describe("build engine", () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
     const briar0 = champs.find((x) => x.id === "Briar")!;
-    // her crit build, The Collector first (the card this replay started from; since 2026-11-28 her default can be
-    // another of her builds)
-    const crit = briar0.builds!.find((b) => b.style === "crit")!;
+    // her build that leads with Hubris (the card this replay started from was crit; since the 2026-12-05 stats update
+    // her crit build leads with The Collector and Hubris leads her lethality build)
+    const crit = briar0.builds!.find((b) => b.items?.[0] && itemId(b.items[0].icon) === 6697)!;
     const briar = { ...briar0, ...crit, id: "Briar" } as OverlayChamp;
     const at = (items: number[]) => plan({ champ: briar, kinds: k, picks: p0, fit: null, game: { champ: "Briar", items, gold: 3000 }, taken: [] });
     expect(itemId(at([]).next[0].icon)).toBe(6697);
     const bought = at([6697]);
     expect(itemId(bought.path[0].icon)).toBe(6697);
-    // buying Hubris first doesn't pass over The Collector (boots may come first, in the slot players buy them)
-    expect(bought.next.map((x) => itemId(x.icon)).find((i) => !k.boots.includes(i))).toBe(6676);
+    // buying Hubris first doesn't pass over the card's next item (boots may come first, in the slot players buy them;
+    // The Collector until the 2026-12-04 play-rate balance swap put Navori in its place)
+    const after = at([]).path.map((x) => itemId(x.icon)).find((i) => i !== 6697 && !k.boots.includes(i));
+    expect(after).toBeDefined();
+    expect(bought.next.map((x) => itemId(x.icon)).find((i) => !k.boots.includes(i))).toBe(after);
     // the sets come from what items do (Data Dragon text), and the archive's buy order backs them up
     const slots = JSON.parse(readFileSync(new URL("../../../data/estimates/item_slots.json", import.meta.url), "utf8")) as { all: Record<string, number[]> };
     const dd = JSON.parse(readFileSync(new URL("../../public/assets/dd/16.23.1/data/en_US/item.json", import.meta.url), "utf8")) as { data: Record<string, { name: string; description: string; gold: { total: number; purchasable: boolean }; maps?: Record<string, boolean> }> };
@@ -799,6 +907,24 @@ describe("build engine", () => {
     expect(text(6657)).toMatch(/every 60 seconds/);
     expect(text(6697)).toMatch(/per champion killed/);
     for (const i of FIRST_BUYS) expect(share(i, 1)).toBeGreaterThanOrEqual(0.8);
+  }, 30_000);
+
+  it("an off-type projected opening needs a converter, or a %-health item vs a high-health team (opensType, hpCounters)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    type Foes = Parameters<typeof triggers>[2];
+    const tanky: Foes = ["Ornn", "Malphite", "Rammus", "Sion", "Leona"].map((c) => ({ champ: c, items: [3083, 3084, 6665], level: 14 }));
+    const squishy: Foes = ["Lux", "Brand", "Annie", "Jinx", "Ashe"].map((c) => ({ champ: c, items: [], level: 14 }));
+    const run = (enemies: Foes) => plan({ champ: champs.find((x) => x.id === "Ekko")!, kinds: k, picks: p0, fit: null, game: { champ: "Ekko", items: [3020], level: 9, enemies }, taken: [1029] });
+    // Ethereal Weapon's projected Blade of the Ruined King on AP Ekko: off his build's damage type, so left out...
+    const off = run(squishy);
+    expect(off.rules).toContain("opensType");
+    expect(ids(off.path)).not.toContain(3153);
+    // ...unless the enemy team passes the health breakpoint (Nico 2026-12-04: not restrictive)
+    const on = run(tanky);
+    expect(on.rules).not.toContain("opensType");
+    expect(triggers(k, null, tanky)["Vs high health"]).toMatch(/^Enemy health about \d+ \(tanky from \d+\)\.$/);
+    expect(triggers(k, null, squishy)["Vs high health"]).toBe("");
   }, 30_000);
 
   it("pen or shred takes the slot the simulator favours: earlier vs a tanky team, later vs a squishy one (penSecond)", async () => {
@@ -896,6 +1022,22 @@ describe("build engine", () => {
     expect(sells([2503, 6653, 3158, 3116, 3067, 6032], 11000)).toEqual([]);
   }, 30_000);
 
+  // Nico 2026-12-06 (Morgana): "only sell tear if it doesn't build into anything".
+  it("a full inventory sells Tear only when no item left to buy is made from it (shopTips)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const sells = (c: OverlayChamp, items: number[]) =>
+      plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: c.id, items, gold: 11000, t: 600 }, taken: [] }).tips.filter((t) => t.kind === "sell");
+    // Brand builds nothing from Tear: it goes first, before a stray Kindlegem
+    const brand = champs.find((x) => x.id === "Brand")!;
+    expect(sells(brand, [2503, 6653, 3158, 3116, 3070, 3067])).toEqual([expect.objectContaining({ item: 3070 })]);
+    // Ryze's path still holds Archangel's Staff: his Tear stays
+    const ryze = champs.find((x) => x.id === "Ryze")!;
+    const path = [...(ryze.items ?? []), ...(ryze.full ?? []), ...(ryze.rest ?? [])].map((it) => ownedId(itemId(it.icon)));
+    expect(path.some((i) => i === 3003 || i === 3040)).toBe(true);
+    expect(sells(ryze, [6657, 3158, 3070, 3067, 3916, 3116]).some((t) => t.item === 3070)).toBe(false);
+  }, 30_000);
+
   it("a rushed item that a later slot also lists shows once (Kai'Sa / Orianna with Upgrade Stormsurge)", () => {
     const [aug, id] = Object.entries(AUGMENT_SHIFT).flatMap(([a, m]) => Object.entries(m).filter(([, v]) => v[4] >= RUSH_Z_BUILD && v[5] >= RUSH_Z_EARLY && v[0] >= RUSH_LIFT).map(([i]) => [Number(a), Number(i)]))[0];
     const k2 = { ...kinds, recipes: { ...kinds.recipes, [String(id)]: [`#${id}`, 3000, []] } } as Kinds;
@@ -931,6 +1073,22 @@ describe("build engine", () => {
     const c = { ...champ, situational: [...champ.situational!, item(6695, { when: "Vs shields" })] };
     const p = plan({ champ: c, kinds, picks, fit, game: { ...game(["Lux"]), enemies: [{ champ: "Lux", items: [], augments: [1180] }] }, taken: [] });
     expect([...p.pointers.map((x) => ({ id: itemId(x.item.icon), why: x.why })), ...p.swaps.map((x) => ({ id: itemId(x.item.icon), why: x.why }))].some((x) => x.id === 6695 && /Shield Reaver/.test(x.why)), JSON.stringify(p.pointers)).toBe(true);
+  });
+
+  it("against shields, the champion's own anti-shield item is a real swap, even when winning (shieldReaver, Nico 2026-12-05)", () => {
+    const c = { ...champ, situational: [...champ.situational!, item(6695, { when: "Vs shields" })] };
+    const swaps = (g: Parameters<typeof plan>[0]["game"]) => plan({ champ: c, kinds, picks, fit, game: g, taken: [] }).swaps.map((x) => [itemId(x.item.icon), x.kind]);
+    // an enemy Big Brain
+    expect(swaps({ ...game(["Lux"]), enemies: [{ champ: "Lux", items: [], augments: [1180] }] })).toContainEqual([6695, "kit"]);
+    // two enemies with shield items
+    const shielding = [{ champ: "Garen", items: [6617] }, { champ: "Darius", items: [3190] }];
+    expect(swaps({ ...game(["Garen", "Darius"]), enemies: shielding })).toContainEqual([6695, "kit"]);
+    expect(triggers(kinds, fit, shielding)["Vs shields"]).toMatch(/2 enemies shield/);
+    // La Ilusion's candles
+    expect(swaps(game([], { headliner: "La Ilusion" }))).toContainEqual([6695, "kit"]);
+    expect(plan({ champ: c, kinds, picks, fit, game: game([], { headliner: "La Ilusion" }), taken: [] }).rules).toContain("shieldReaver");
+    // one shielder alone doesn't
+    expect(swaps({ ...game(["Garen"]), enemies: [shielding[0]] })).toEqual([]);
   });
 
   it("reads the enemy damage lean from the champions, not their items; haste is math only", () => {
@@ -1011,6 +1169,23 @@ describe("build engine", () => {
     for (const o of offered) if (o.id !== r.best) expect(after?.cards?.[o.id]).toBe("done");
   });
 
+  it("rerollBurn: a best card far ahead says take now, since each reroll burns a card later rounds could offer (Nico 2026-12-06)", () => {
+    const offered = [{ id: 100 }, { id: 110 }, { id: 111 }];
+    // first round: nothing in the pool beats the best card, and every draw would be gone for the three rounds left
+    const first = rerollAdvice(picks, rankAugments(picks, "Ashe", [], {}), offered, []);
+    expect(first?.takeNow).toBe(true);
+    expect(first?.cards).toEqual({ 100: "take", 110: "keep", 111: "keep" });
+    expect(first?.action).toBe("keep");
+    // last round: nothing left to burn, so the other cards' rerolls are free again
+    const taken = [200, 201, 202];
+    const last = rerollAdvice(picks, rankAugments(picks, "Ashe", taken, {}), offered, taken);
+    expect(last?.takeNow).toBeUndefined();
+    expect(last?.cards?.[110]).toBe("reroll");
+    // rule off: the old free rerolls
+    RULES.rerollBurn.on = false;
+    try { expect(rerollAdvice(picks, rankAugments(picks, "Ashe", [], {}), offered, [])?.cards?.[110]).toBe("reroll"); } finally { RULES.rerollBurn.on = true; }
+  });
+
   it("AP Ashe with Archmage follows the haste route for the loop augments taken, Hawkshot capped at its rank", () => {
     const c: OverlayChamp = {
       ...champ,
@@ -1026,6 +1201,10 @@ describe("build engine", () => {
       },
     };
     expect(ids(plan({ champ: c, kinds, picks, fit, game: game([]), taken: [] }).path).slice(0, 3)).toEqual([3006, 3031, 3046]);
+    // Archmage alone: its route can't reach the loop's haste, so Ashe keeps her own build (Nico 2026-12-03)
+    const alone = plan({ champ: c, kinds, picks, fit, game: game([]), taken: [2087] });
+    expect(alone.rules).not.toContain("archmageRoute");
+    expect(alone.switched?.style ?? "").not.toMatch(/^ap/);
     const p = plan({ champ: c, kinds, picks, fit, game: game([]), taken: [2087, 1349] });
     expect(ids(p.path)).toEqual([3006, 3003, 3036]);
     expect(p.coreLen).toBe(2);
@@ -1036,6 +1215,23 @@ describe("build engine", () => {
     const tip = plan({ champ: c, kinds, picks, fit, game: game([], { level: 4, skills: [1, 1, 1, 0] }), taken: [2087, 1349] }).tips.find((t) => t.kind === "skill");
     expect(tip?.text).toBe("W");
     expect(skillUp(["E", "Q", "W"], [2, 2, 1, 1], 7, [], "Ashe", 1)).toBe("Q");
+  });
+
+  it("statSkills: Aphelios buys lethality, then attack speed, then AD, and the tip names the stat", () => {
+    const c: OverlayChamp = { ...champ, name: "Aphelios", skills: ["Q", "W", "E"], ranks: [6, 6, 6, 3] };
+    const tip = (level: number, skills: number[]) =>
+      plan({ champ: c, kinds, picks, fit, game: game([], { champ: "Aphelios", level, skills }), taken: [] }).tips.find((t) => t.kind === "skill");
+    expect(tip(1, [0, 0, 0, 0])).toMatchObject({ text: "E", label: "Lethality" });
+    expect(tip(4, [1, 1, 1, 0])).toMatchObject({ text: "E", label: "Lethality" });
+    expect(tip(13, [0, 4, 6, 2])).toMatchObject({ text: "W", label: "AS" });
+    expect(tip(15, [0, 6, 6, 2])).toMatchObject({ text: "Q", label: "AD" });
+    expect(tip(6, [1, 2, 2, 0])).toEqual({ rank: 1, kind: "skill", text: "R" });
+    RULES.statSkills.on = false;
+    try {
+      expect(tip(4, [1, 1, 1, 0])).toEqual({ rank: 1, kind: "skill", text: "Q" });
+    } finally {
+      RULES.statSkills.on = true;
+    }
   });
 
   it("follows a split: Katarina Q to 3, then max E", () => {
@@ -1532,17 +1728,74 @@ describe("slotFirst", () => {
 
   it("Weapon of Destiny on offer: move the champion's best Weapon item to slot 1", () => {
     expect(slotCue(g({ offer: [WEAPON_OF_DESTINY] }), [], path, 3031, kinds, name)).toMatchObject({ item: 3031, estimated: false });
-    // Already first, not on offer, or only one Legendary: nothing to say.
+    // Already first, or only one Legendary: nothing to say.
     expect(slotCue(g({ items: [3031, 3094], offer: [WEAPON_OF_DESTINY] }), [], path, 3031, kinds, name)).toBeNull();
-    expect(slotCue(g({}), [], path, 3031, kinds, name)).toBeNull();
     expect(slotCue(g({ items: [3094, 3006], offer: [WEAPON_OF_DESTINY] }), [], path, 3094, kinds, name)).toBeNull();
+    // slotAlways: while Weapon of Destiny can still come (not taken, under two augments), its item stays the pick.
+    expect(slotCue(g({}), [], path, 3031, kinds, name)).toMatchObject({ item: 3031, estimated: true });
+    expect(slotCue(g({}), [1, 2], path, 3094, kinds, name)).toMatchObject({ item: 3031 });
   });
 
   it("King Me and an ally Ornn at 13-17: your earliest path item goes to slot 1 (estimated)", () => {
     expect(slotCue(g({}), [KING_ME], path, null, kinds, name)).toMatchObject({ item: 3031, estimated: true });
     expect(slotCue(g({ allies: [{ champ: "Ornn", level: 14 }] }), [], path, null, kinds, name)?.item).toBe(3031);
-    expect(slotCue(g({ allies: [{ champ: "Ornn", level: 12 }] }), [], path, null, kinds, name)).toBeNull();
     expect(slotCue(g({ champ: "Ornn", level: 12 }), [], path, null, kinds, name)?.item).toBe(3031);
+  });
+
+  it("slotAlways: with 2+ Legendaries the cue always names a slot-1 item from what you own; nothing with one", () => {
+    expect(slotCue(g({ allies: [{ champ: "Ornn", level: 12 }] }), [], path, null, kinds, name)).toMatchObject({ item: 3031, why: expect.stringContaining("Ornn") });
+    expect(slotCue(g({}), [], path, null, kinds, name)).toMatchObject({ item: 3031, why: expect.stringContaining(`#${KING_ME}`) });
+    expect(slotCue(g({ items: [3094, 3006] }), [], path, null, kinds, name)).toBeNull();
+    expect(slotCue(g({ items: [3031, 3094, 3006] }), [], path, null, kinds, name)).toBeNull();
+    RULES.slotAlways.on = false;
+    try {
+      expect(slotCue(g({}), [], path, 3031, kinds, name)).toBeNull();
+    } finally {
+      RULES.slotAlways.on = true;
+    }
+  });
+
+  it("masterworkOrder: playing Ornn at 13-17, teammates by their slot-1 item's simulated Masterwork gain", () => {
+    MASTERWORK_VALUE.alpha = { "3031": [3, 0.2] };
+    MASTERWORK_VALUE.bravo = { "3094": [8, 0.2] };
+    try {
+      const allies = [
+        { champ: "Alpha", level: 12, items: [3006, 3031, 3094] },
+        { champ: "Charlie", level: 12, items: [3036] },
+        { champ: "Bravo", level: 12, items: [3094, 3031] },
+        { champ: "Delta", level: 12, items: [3006] },
+      ];
+      const ornn = (level: number) => masterworkOrder({ champ: "Ornn", items: [], level, allies }, kinds);
+      expect(ornn(14)?.map((r) => [r.champ, r.item, r.gain])).toEqual([["Bravo", 3094, 8], ["Alpha", 3031, 3], ["Charlie", 3036, null]]);
+      expect(ornn(12)).toBeNull();
+      expect(ornn(18)).toBeNull();
+      expect(masterworkOrder({ champ: "Ashe", items: [], level: 14, allies }, kinds)).toBeNull();
+      expect(masterworkOrder({ champ: "Ornn", items: [], level: 14, allies: allies.slice(1, 2) }, kinds)).toBeNull();
+    } finally {
+      delete MASTERWORK_VALUE.alpha;
+      delete MASTERWORK_VALUE.bravo;
+    }
+  });
+
+  it("masterworkValue: the owned item the simulator gains most on wins only past the noise bar", () => {
+    MASTERWORK_VALUE.testchamp = { "3031": [5, 0.5], "3094": [9, 0.5], "3036": [5.5, 1] };
+    const was = RULES.masterworkValue.on;
+    // Off until Nico decides: the path's earliest owned item
+    RULES.masterworkValue.on = false;
+    expect(masterworkPick("Test Champ", [3094, 3031], 3031)).toBe(3031);
+    RULES.masterworkValue.on = true;
+    try {
+      expect(masterworkPick("Test Champ", [3094, 3031], 3031)).toBe(3094);
+      expect(masterworkPick("Test Champ", [3036, 3031], 3031)).toBe(3031); // +0.5: inside the noise
+      expect(masterworkPick("Test Champ", [3094, 3006], 3006)).toBe(3006); // no row for the path's pick
+      expect(masterworkPick("Test Champ", [3094, 3031], null)).toBe(3094);
+      expect(masterworkPick("Ashe", [3094, 3031], 3031)).toBe(3031);
+      expect(slotCue(g({ champ: "Test Champ" }), [KING_ME], path, null, kinds, name)?.item).toBeUndefined(); // 3094 already first
+      expect(slotCue(g({ champ: "Test Champ", items: [3031, 3094] }), [KING_ME], path, null, kinds, name)?.item).toBe(3094);
+    } finally {
+      RULES.masterworkValue.on = was;
+      delete MASTERWORK_VALUE.testchamp;
+    }
   });
 });
 

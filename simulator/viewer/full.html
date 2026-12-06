@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- replay-page-start -->
+<script>if (/[?&]team=\d/.test(location.search)) document.documentElement.classList.add("team-mode");</script>
 <title>Mayhem Fight Replay</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
@@ -233,6 +234,11 @@ fieldset.wide { grid-column: 1 / -1; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } .sim-status.busy::before { animation: none; } }
 /* Phones: 16px text in boxes, so iPhone Safari doesn't zoom in when one is tapped. */
 @media (pointer: coarse) { input, select, textarea { font-size: max(16px, 1em) !important; } }
+/* The true 5v5 (?team=N, the Fight tab's 2v2 to 5v5 presets): team.html on the same page picks the teams and sends
+   the fight, so this page shows only the arena, the track and every champion's damage so far. */
+html:not(.team-mode) .team-only { display: none !important; }
+html.team-mode .solo-only, html.team-mode .picker, html.team-mode #abilities, html.team-mode .clip, html.team-mode #sim { display: none !important; }
+html.team-mode .results-grid { grid-template-columns: minmax(0, 1fr); }
 </style>
 <!-- replay-page-head-end -->
 </head>
@@ -307,7 +313,11 @@ fieldset.wide { grid-column: 1 / -1; }
       <span class="time"><b id="now">0.0</b> / <span id="total">0.0</span> s</span>
     </div>
     <div class="track" id="track"><canvas id="trackCanvas" width="1200" height="56"></canvas></div>
-    <div class="legend">
+    <div class="legend team-only">
+      <span><i style="background:#5fd38a"></i>Your team</span><span><i style="background:var(--hp-low)"></i>Enemy team</span>
+      <span><i style="background:#ededed;box-shadow:inset 0 0 0 1px var(--muted)"></i>Kill</span>
+    </div>
+    <div class="legend solo-only">
       <span><i style="background:var(--q)"></i>Q</span><span><i style="background:var(--w)"></i>W</span>
       <span><i style="background:var(--e)"></i>E</span><span><i style="background:var(--r)"></i>R</span>
       <span><i style="background:var(--cc)"></i>Crowd control on you</span><span><i style="background:var(--hp-low)"></i>Your HP</span>
@@ -318,7 +328,7 @@ fieldset.wide { grid-column: 1 / -1; }
   <section class="card results" aria-labelledby="resultsTitle">
     <h2 id="resultsTitle">Results</h2>
     <div class="results-grid">
-      <div>
+      <div class="solo-only">
         <h3 id="buildTitle">Simulated best build</h3>
         <div class="build" id="build"></div>
         <div class="stats" id="stats"></div>
@@ -370,17 +380,19 @@ fieldset.wide { grid-column: 1 / -1; }
   </section>
 
 
-  <p class="note">The simulator is in beta: an experiment whose results can shift as the model changes. This is one typical fight (the median of 200) from the simulator, using the build it found best. Some champions' numbers are approximate, and passives that depend on allies, deaths or summons aren't counted.
+  <p class="note solo-only">The simulator is in beta: an experiment whose results can shift as the model changes. This is one typical fight (the median of 200) from the simulator, using the build it found best. Some champions' numbers are approximate, and passives that depend on allies, deaths or summons aren't counted.
+  The map, champion models, animations, sounds and icons belong to Riot Games. This project isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing League of Legends.</p>
+  <p class="note team-only">The simulator is in beta: an experiment whose results can shift as the model changes. This is one typical fight of the ones simulated, with every champion's whole kit acting at once; summoner spells aren't simulated.
   The map, champion models, animations, sounds and icons belong to Riot Games. This project isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing League of Legends.</p>
 </div>
-<script>window.REPLAY_VERSION = "102";</script>
+<script>window.REPLAY_VERSION = "113";</script>
 <script src="i18n.js?v=82"></script>
 <script src="game-camera.js?v=1"></script>
-<script src="replay.js?v=95"></script>
+<script src="replay.js?v=97"></script>
 <script type="importmap">{"imports": {"three": "/assets/lib/three-0.160.0/build/three.module.js",
   "three/addons/": "/assets/lib/three-0.160.0/examples/jsm/"}}</script>
-<script type="module" src="models3d.js?v=102"></script>
-<script src="sim-panel.js?v=85"></script>
+<script type="module" src="models3d.js?v=113"></script>
+<script src="sim-panel.js?v=86"></script>
 <!-- replay-page-end -->
 </body>
 </html>

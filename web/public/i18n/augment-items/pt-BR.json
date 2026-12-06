@@ -23,5 +23,8 @@
  "Simulated": "Simulado",
  "By item": "Por item",
  "By champion": "Por campeão",
- "An item can also rank high by feeding the rest of the usual build.": "Um item também pode ficar no topo por fortalecer o resto da build de sempre."
+ "An item can also rank high by feeding the rest of the usual build.": "Um item também pode ficar no topo por fortalecer o resto da build de sempre.",
+ "Popular": "Popular",
+ "DeepScore": "DeepScore",
+ "Also shortens these cooldowns, but they only come back between fights, so they aren't ranked:": "Também reduz estas recargas, mas elas só voltam entre lutas, então não são ranqueadas:"
 }

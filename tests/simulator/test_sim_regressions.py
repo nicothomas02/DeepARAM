@@ -17,7 +17,7 @@ import pytest
 
 from sim_paths import DATA_DIR, PBE_DIR, SIM_DIR, VIEWER_DIR, load_json
 
-JINX_BUILD = ["--items", "berserkers,infinity_edge,botrk,lord_dominiks,runaans,seryldas",
+JINX_BUILD = ["--items", "berserkers,infinity_edge,botrk,lord_dominiks,runaans,phantom_dancer",
               "--augs", "deft,its_critical,mystic_punch,dual_wield"]
 AP_ITEMS = "sorcerers,ludens,rabadons,shadowflame,void_staff,zhonyas"
 DUMMIES = "fixed_target=1,until_death=0,enemy_damage_scale=0,cc_scale=0,dodge_chance=0"
@@ -416,7 +416,8 @@ def test_shielding_is_reported_and_ranked(run_json, run_sim, tmp_path):
     absorbed = [e["ab"] for e in tr["events"] if e["k"] in ("self", "death") and "ab" in e]
     assert absorbed and absorbed == sorted(absorbed)
     assert abs(absorbed[-1] - tr["fight"]["shielding"]) <= 1
-    proc = run_sim("mayhem_sim", ["--champ", "Riven", "--metric", "shielding", "--trials", "20", "--seed", "1", "--json"])
+    # The full build search (about 30 s on 4 cores since allies' damage and takedowns are simulated; CI runners are slower).
+    proc = run_sim("mayhem_sim", ["--champ", "Riven", "--metric", "shielding", "--trials", "20", "--seed", "1", "--json"], timeout=180)
     assert proc.returncode == 0, proc.stderr
 
 
@@ -496,7 +497,7 @@ def test_swain_ultimate_drains_for_as_long_as_he_fights(run_json):
     long as an enemy is in its reach, with a Demonflare every 8 s, so it heals far more over a long fight."""
     def run(r_chance):
         return summary(run_json("mayhem_sim", ["--champ", "Swain", "--items", "spirit_visage,mercurys,rylais,riftmaker,liandrys,rod_of_ages",
-                                               "--set", f"r_ready_chance={r_chance},enemy_damage_scale=0.5",
+                                               "--set", f"r_ready_chance={r_chance},enemy_damage_scale=0.5,ally_damage=0",  # no ally kills cutting the drain short
                                                "--trials", "100", "--seed", "4", "--json"]))
     with_r, without = run(1), run(0)
     assert with_r["share_by_source"]["R"] > 0.1 and without["share_by_source"]["R"] == 0
@@ -581,19 +582,21 @@ def test_anivia_storm_stays_where_it_was_placed(run_json):
     """Glacial Storm is placed on the target's spot and stays there (wiki), dealing half its rate while it forms
     and 300% after; it ends when no enemy has been in it for a second, on hard crowd control, beyond its tether
     or without mana. It used to follow the target at x2.5 and was about a third of Anivia's damage, which put her
-    +12.5 points of team damage over real games. It still deals damage, but Frostbite now leads by far."""
+    +12.5 points of team damage over real games. It still deals damage, but Frostbite now leads by far. Since enemies
+    run once low (flee_hp 0.4, 2026-12-05) Frostbite's lead is smaller (E 0.30, R 0.17 at seed 4), and Anivia's
+    simulated team share moved from 23.8% to 19.4% against 18.2% in real games."""
     s = summary(run_json("mayhem_sim", ["--champ", "Anivia", "--set", "team_size=5", "--trials", "200", "--seed", "4", "--json"]))
     src = s["share_by_source"]
     assert 0.02 < src["R"] < 0.2
-    assert src["E"] > 3 * src["R"]
+    assert src["E"] > 1.5 * src["R"]
 
 
 def test_casters_attack_at_their_own_measured_rate(run_json):
     """Casters' basic attacks follow each champion's own real games (Nico 2026-11-29: some poke from range, others
     weave attacks between abilities). Range doesn't predict it, so champions whose archived attack damage was clearly
     off at the caster rate (0.4) carry their own kit attack_rate. Simple mode (realistic=0) uses every attack window,
-    so going from Realistic to Simple adds more basic-attack damage for Vel'Koz (0.25) and Ahri (0.4, matched by her
-    games) than for Swain (0.79). Measured as basic-attack damage per second, not its share: Simple mode's other
+    so going from Realistic to Simple adds more basic-attack damage for Vel'Koz and Ahri (the caster rate 0.4; Vel'Koz's
+    own 0.25 was reset 2026-12-04 after it failed a split-half re-test) than for Swain (0.79). Measured as basic-attack damage per second, not its share: Simple mode's other
     switches move the rest of the damage too (on the 30 Hz tick a share ordered Ahri over Vel'Koz). One fixed build for
     both modes: with the build search each mode could pick other augments (Heavy is the Crown over Forged by the
     Master moved Ahri's ratio from 2.1 to 1.6), which measured the search, not the attack rate."""
@@ -602,9 +605,9 @@ def test_casters_attack_at_their_own_measured_rate(run_json):
                                             "--set", f"realistic={realistic}", "--trials", "150", "--seed", "4", "--json"]))
         return s["share_by_source"]["Basic attacks"] * s["mean_dps"]
     kit = {c["id"]: (c.get("kit") or {}).get("effects", {}).get("attack_rate") for c in load_json(DATA_DIR / "champions.json")["champions"]}
-    assert kit["Swain"] > 0.6 and kit["Velkoz"] < 0.3 and not kit["Ahri"]
+    assert kit["Swain"] > 0.6 and not kit["Velkoz"] and not kit["Ahri"]
     more = {c: attacks(c, 0) / attacks(c, 1) for c in ("Velkoz", "Ahri", "Swain")}
-    # With the build fixed: Vel'Koz 3.3x, Ahri 2.0x, Swain 1.2x (2026-11-30, seeds 4 and 5).
+    # With the build fixed: Vel'Koz 2.2x, Ahri 2.0x, Swain 1.2x (2026-12-04, seed 4; Vel'Koz was 3.3x at 0.25).
     assert min(more["Velkoz"], more["Ahri"]) > 1.4 * more["Swain"]
 
 
@@ -658,7 +661,7 @@ def test_team_resist_cuts_are_reported_for_allies(run_json):
     assert amp("Gwen", "sorcerers,nashors,riftmaker") == 0
     assert amp("Gwen", "sorcerers,nashors,abyssal_mask") > 0.01
     assert amp("Gwen", "sorcerers,nashors,malignance") > 0
-    assert amp("Darius", "plated,stridebreaker,black_cleaver") > 0.02
+    assert amp("Darius", "plated,stridebreaker,black_cleaver") > 0.015  # 0.0199 after main's one-Carve-stack-per-frame (#1007)
 
 
 # Item Haste (Apex Inventor, 100) shortens every item cooldown, passives as well as actives (wiki Haste#Item haste and
@@ -671,7 +674,9 @@ def test_item_haste_shortens_unending_despairs_drain(run_json):
     base = summary(run_json("mayhem_sim", MUNDO + ["--items", "plated,warmogs,unending_despair"]))
     haste = summary(run_json("mayhem_sim", MUNDO + ["--items", "plated,warmogs,unending_despair", "--augs", "apex_inventor"]))
     assert haste["healing"] > base["healing"], (base["healing"], haste["healing"])
-    assert haste["damage_per_fight"] > base["damage_per_fight"]
+    # the drain's own damage (items' share of it); the fight's total can move either way as enemies die sooner
+    drain = lambda s: s["damage_per_fight"] * s["share_by_source"]["Items and augments"]  # noqa: E731
+    assert drain(haste) > 1.3 * drain(base), (drain(base), drain(haste))
 
 
 def test_unending_despair_heals_from_its_drain(run_json):

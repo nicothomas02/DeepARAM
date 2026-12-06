@@ -190,7 +190,7 @@
  "What it's for, in the Mayhem shop's own words.": "Para qué sirve, con las palabras de la propia tienda de Mayhem.",
  "Best with": "Mejor con",
  "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "Los tres mejores compañeros de cada campeón según el aumento de tasa de victoria: cuánto más ganan juntos de lo que predicen sus propias tasas. Solo compañeros con los que juega en al menos el 0,8 % de sus partidas (como en las páginas de campeones).",
- "Tech": "Tech",
+ "Less played": "Menos jugado",
  "Fewer players build this, but it scores higher on DeepScore than the most played build.": "Menos jugadores construyen esto, pero obtiene un DeepScore más alto que la build más jugada.",
  "Fewer than 10,000 games behind this build, so its win rate could be off by about 1 point either way and its rank among this champion's builds is less certain.": "Menos de 10.000 partidas detrás de esta build, así que su tasa de victorias podría variar alrededor de 1 punto en cualquier dirección y su puesto entre las builds de este campeón es menos seguro.",
  "Simulator leaderboards": "Clasificaciones del simulador",
@@ -198,5 +198,9 @@
  "Damage": "Daño",
  "Healing": "Curación",
  "Shields": "Escudos",
- "Heals and shields for allies": "Curación y escudos para aliados"
+ "Heals and shields for allies": "Curación y escudos para aliados",
+ "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "El estilo de la build recomendada de este campeón, con AP o AD cuando el estilo no indica qué daño hace principalmente.",
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Las builds de este campeón ganan de forma tan distinta que cada una tiene su propia fila. Estimado a partir de los objetos que completan los jugadores de cada build.",
+ "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point.": "Porcentaje de partidas con este campeón (o build). Ámbar: menos de 10.000 partidas, así que su tasa de victorias puede variar cerca de 1 punto.",
+ "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "Menos de 10.000 partidas detrás de esta fila, así que su tasa de victorias puede variar cerca de 1 punto."
 }

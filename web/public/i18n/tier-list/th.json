@@ -121,6 +121,18 @@
  "Add your teammates above to see who should build them.": "เพิ่มเพื่อนร่วมทีมด้านบนเพื่อดูว่าใครควรซื้อ",
  "Draw Your Sword makes a ranged champion count as melee.": "Draw Your Sword ทำให้แชมเปี้ยนระยะไกลนับเป็นแชมเปี้ยนระยะประชิด",
  "Fun builds": "บิลด์สายฮา",
+ "Amber": "สีเหลืองอำพัน",
+ "pick rate: fewer than 10,000 games behind the row, so its win rate could be off by about 1 point.": "อัตราการเลือก: แถวนี้มีน้อยกว่า 10,000 เกม อัตราชนะจึงอาจคลาดเคลื่อนราว 1 จุด",
+ "{n} games": "{n} เกม",
+ "Team shapes": "รูปแบบทีม",
+ "None: {tag}": "ไม่มี: {tag}",
+ "Frontline": "แนวหน้า",
+ "Frontline ×1": "แนวหน้า ×1",
+ "Frontline ×2+": "แนวหน้า ×2+",
+ "Teams like this won {p}%": "ทีมแบบนี้ชนะ {p}%",
+ "Teams like this won {p}% (± {r} points, 95% range) of {n} games": "ทีมแบบนี้ชนะ {p}% (± {r} แต้ม ช่วง 95%) จาก {n} เกม",
+ "From {n} whole teams in real games. Teams built like this won this often; that doesn't mean the shape is why. Shapes with fewer than {min} games are left out.": "จาก {n} ทีมเต็มในเกมจริง ทีมที่จัดแบบนี้ชนะบ่อยเท่านี้ ซึ่งไม่ได้หมายความว่ารูปแบบทีมเป็นสาเหตุ รูปแบบที่มีน้อยกว่า {min} เกมจะไม่แสดง",
+ "Each augment's DeepScore compares it with the others of its rarity.": "DeepScore ของออคเมนต์แต่ละอันเทียบกับอันอื่นที่ระดับความหายากเดียวกัน",
  "Augment items": "ไอเทมของออคเมนต์",
  "More": "เพิ่มเติม"
 }

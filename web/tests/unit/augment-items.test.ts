@@ -22,6 +22,19 @@ describe("Augment items", () => {
     expect(top).toContain("Unending Despair");
   });
 
+  it("lists only items Apex Inventor really interacts with: items with a cooldown Item Haste shortens", () => {
+    // Nico 2026-12-06: "make sure they actually interact". data/estimates/item_cooldowns.json is the wiki's item
+    // cooldown table; items without one (Warmog's, Spirit Visage...) used to rank only by feeding the rest of the build.
+    const root = join(process.cwd(), "..");
+    const cds = JSON.parse(readFileSync(join(root, "data", "estimates", "item_cooldowns.json"), "utf8")).cooldowns as Record<string, number>;
+    const sim = JSON.parse(readFileSync(join(root, "simulator", "data", "items.json"), "utf8")).items as Record<string, { id: number }>;
+    const withCd = new Set(Object.keys(cds).map((k) => sim[k].id % 10000));
+    const apex = augmentItemList(1002)!;
+    for (const i of [...apex.items, ...apex.betweenFights]) expect(withCd.has(i.id % 10000), i.name).toBe(true);
+    expect(apex.items.map((i) => i.name)).not.toContain("Warmog's Armor");
+    expect(apex.betweenFights.map((i) => i.name)).toContain("Zhonya's Hourglass");
+  });
+
   it("tiers a higher score at least as high, and every item has an icon", () => {
     const order = ["S", "A", "B", "C", "D"];
     for (const l of lists) {
