@@ -6,10 +6,19 @@
 #include <algorithm>
 #include <array>
 #include <cstdint>
+#include <functional>
 #include <map>
 #include <string>
 #include <string_view>
 #include <vector>
+
+// Native builds and the threaded browser build (mayhem_sim_mt.js, Emscripten -pthread) play fights on several threads;
+// the plain browser build plays them one after another. Results are the same either way.
+#if !defined(__EMSCRIPTEN__) || defined(__EMSCRIPTEN_PTHREADS__)
+#define MAYHEM_THREADS 1
+#else
+#define MAYHEM_THREADS 0
+#endif
 
 #include "json.hpp"
 #include "sim.hpp"
@@ -732,13 +741,23 @@ struct TeamResult {
 // The enemy team when none is given: the five most likely enemies that aren't on your team,
 // each with its most popular build.
 std::vector<TeamPick> defaultEnemyTeam(const Library& lib, const std::vector<TeamPick>& allies);
-TeamResult runTeam(const Library& lib, const std::vector<TeamPick>& allies, const std::vector<TeamPick>& enemies, int trials);
+// threads: fights played at once (native builds; the browser build plays them one by one). Any number gives the same
+// result, byte for byte.
+TeamResult runTeam(const Library& lib, const std::vector<TeamPick>& allies, const std::vector<TeamPick>& enemies, int trials,
+                   int threads = 1);
 // The true 5v5 (README.md "True 5v5"): all ten champions play one fight together, each with its whole kit, items
 // and augments; damage, crowd control, heals, shields, buffs, kills and assists go between them. Same result shape as
 // runTeam (share: of its team's damage over all trials). trace: also records one fight (traceTrial, or -1 for the
 // median-length one) per champion, each from its own view (TraceEvent::target = the other team's index).
 TeamResult runTeam5(const Library& lib, const std::vector<TeamPick>& allies, const std::vector<TeamPick>& enemies, int trials,
-                    std::array<std::vector<FightTrace>, 2>* trace = nullptr, uint64_t traceTrial = static_cast<uint64_t>(-1));
+                    std::array<std::vector<FightTrace>, 2>* trace = nullptr, uint64_t traceTrial = static_cast<uint64_t>(-1),
+                    int threads = 1);
+// Runs fn(0) .. fn(n - 1), split over up to `threads` threads (one by one in the browser build). fn must only write its
+// own slot of any shared output, so the order the calls run in can't change a result.
+void parallelFor(int n, int threads, const std::function<void(int)>& fn);
+// runTrials(lib, champ, build, sc, 0, n) split over threads: the same results in the same order.
+std::vector<Result> runTrialsOn(const Library& lib, const ChampionKit& champ, const Build& build, const Scenario& sc, int n,
+                                int threads);
 
 // The command line (champ_main.cpp): mayhem_sim's main, also run by the C interface (mayhem_capi.h).
 int cliMain(int argc, char** argv);
