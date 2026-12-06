@@ -1449,6 +1449,8 @@ private:
     int nailSlot_ = -1; double nailUntil_ = -1, nailNext_ = 0, nailMs_ = 0, nailMsUntil_ = -1;
     double hpRegen_ = 0, regenNext_ = 0.5;  // health regeneration per second, and the next 0.5 s regen tick
     double lastHurt_ = -1e9;  // when champion damage last reached you (Warmog's Heart waits for a quiet spell)
+    bool careing_ = false;  // heal() is your own ability or item heal (careHeal): 5v5 heal_shield_out counts what it fills
+    int shieldGiver_ = -2;  // addShield(): 5v5 slot credited with what the shield stops (careShield, teamGive)
     // Infernal Conduit's cooldown cuts still to come: {time of the next Burn tick, ticks left}. Each tick of a Burn cuts
     // the basic ability cooldowns running at that moment, so a long Burn keeps shortening the ones cast after it.
     std::vector<std::array<double, 2>> conduitCuts_;
@@ -1512,7 +1514,7 @@ private:
     bool hasMissile_ = false, hasKraken_ = false, hasStorm_ = false, hasEclipse_ = false;
     // Shields on you: what's left of each and when it ends. Lifeline items (Sterak's Gage, Maw)
     // shield you once a fight when you drop low; they share one trigger, the strongest wins.
-    struct ShieldUp { double amount, until; const void* src = nullptr; };
+    struct ShieldUp { double amount, until; const void* src = nullptr; int giver = -2; };  // giver: 5v5 slot whose heal_shield_out it counts for (-2: none)
     std::vector<ShieldUp> shields_;
     std::vector<const Bag*> lifelines_;
     bool lifelineUsed_ = false;
@@ -1628,6 +1630,7 @@ private:
     void teamCc(Enemy& target, const std::string& kind, double duration, double slow);
     int teamPick(double range, bool allyOnly, int skip, bool byNeed) const;
     void teamGive(int slot, double amount, bool shield, double duration);
+    void creditShield(int giver, double stopped);
     void teamBuffTo(int slot, const char* key, double dur, double ad, double ap, double as, double ah, double onhit, double amp, int charges);
     bool teamCare(double amount, bool shield, double duration, double range, bool allyOnly);
     void teamCareAll(double amount, bool shield, double duration, double radius);
@@ -2938,7 +2941,7 @@ private:
             }
             tickAuras(now);
             allyHits(now, dt);
-            if (now <= hotUntil_ + 1e-9) heal(hotPerSec_ * dt);
+            if (now <= hotUntil_ + 1e-9) careHeal(hotPerSec_ * dt);
             tickNails(now);
             // Health regeneration, every 0.5 s. Warmog's Heart adds 1.5% max Health a tick (3%/s) with 2,000 bonus Health
             // from any source, once no champion damage has reached you for 8 s (item bin, Kiwi layer). Regen at full Health
@@ -3182,18 +3185,23 @@ private:
         return end;
     }
     // A teammate's heal or shield on you: the giver's power and Mayhem balance are in amount already.
-    void takeCare(double amount, bool shield, double duration, double at) {
-        if (dead_ || amount <= 0) return;
+    // Returns the Health a heal filled (the giver's 5v5 heal_shield_out); a shield credits the giver as it stops damage.
+    double takeCare(double amount, bool shield, double duration, double at, int giver) {
+        if (dead_ || amount <= 0) return 0.0;
         const double keep = t_;
         t_ = std::max(at, 0.0);
         if (shield) {
             const double own = ch_.mayhemShielding;
+            shieldGiver_ = giver;
             addShield(amount / (own > 0 ? own : 1.0), duration, 'A');  // addShield applies yours: undo it
-        } else {
-            const double own = ch_.mayhemHealing;
-            heal(amount / (own > 0 ? own : 1.0));
+            shieldGiver_ = -2;
+            t_ = keep;
+            return 0.0;
         }
+        const double own = ch_.mayhemHealing, before = res_.healed;
+        heal(amount / (own > 0 ? own : 1.0));
         t_ = keep;
+        return res_.healed - before;
     }
     // A teammate's buff on you (Lulu W, Ardent Censer's Sanctify, Flowing Water's Rapids...): a refresh of the same
     // one extends it; charges are empowered attacks (Nami E).
@@ -3433,6 +3441,7 @@ private:
             const double take = std::min(sh.amount, dmg);
             sh.amount -= take;
             res_.shielded += take;
+            if (tf_ && sh.giver >= 0) creditShield(sh.giver, take);  // what it stopped
             dmg -= take;
             if (dmg <= 0) break;
         }
@@ -3448,7 +3457,7 @@ private:
         if (t_ < reaveUntil_) amount *= 1.0 - reaveCut_;  // 5v5: an enemy's Serpent's Fang
         if (src) shields_.erase(std::remove_if(shields_.begin(), shields_.end(), [src](const ShieldUp& sh) { return sh.src == src; }),
                                 shields_.end());
-        shields_.push_back({amount, t_ + duration, src});
+        shields_.push_back({amount, t_ + duration, src, shieldGiver_});
         stackEvent(OnShield);
         if (trace_) {
             TraceEvent ev;
@@ -3479,9 +3488,22 @@ private:
 
     // A heal or shield your ability or item makes, counted in full whoever it lands on: what a support's
     // Heal and Shield Power and haste buy for the team, which your own Health bar caps (Result::healShieldOut).
+    // 5v5 (team engine): only what lands counts instead, the Health a heal fills and the damage a shield stops, on you
+    // (careHeal / careShield) or a teammate (teamGive); a heal at full Health or a shield nobody hits is worth nothing.
     void produced(double amount, bool shield) {
-        if (dead_ || amount <= 0) return;
+        if (dead_ || amount <= 0 || tf_) return;
         res_.healShieldOut += amount * (shield ? ch_.mayhemShielding : ch_.mayhemHealing);
+    }
+    // Your own ability or item heal or shield on yourself (produced() counts it in full outside a 5v5).
+    void careHeal(double amount) {
+        careing_ = true;
+        heal(amount);
+        careing_ = false;
+    }
+    void careShield(double amount, double duration, char slot, const void* src = nullptr) {
+        shieldGiver_ = tf_ ? slot_ : -2;
+        addShield(amount, duration, slot, src);
+        shieldGiver_ = -2;
     }
     // A heal or shield you put on an ally (an ability whose text names allies, or a support item's active), and
     // what the support items do with it (item bin 16.23 + client tooltips):
@@ -3578,6 +3600,7 @@ private:
         const double got = toHealth ? std::min(maxHp_, myHp_ + amount) - myHp_ : 0.0;
         myHp_ += got;
         res_.healed += got;
+        if (careing_ && tf_) res_.healShieldOut += got;  // 5v5: only the missing Health it filled
         healToDamage(amount);
         if (trace_ && got > 0) {
             TraceEvent ev;
@@ -4317,10 +4340,10 @@ private:
         const double careRange = std::max({a.geo.range, a.geo.radius, 600.0});
         if (tf_ && a.ally && !a.shield.empty()) {
             produced(scaled(a.shield) * slotHsp, true);
-            if (!teamCare(scaled(a.shield) * slotHsp, true, a.shieldDuration, careRange, false)) addShield(scaled(a.shield) * slotHsp, a.shieldDuration, a.slot);
+            if (!teamCare(scaled(a.shield) * slotHsp, true, a.shieldDuration, careRange, false)) careShield(scaled(a.shield) * slotHsp, a.shieldDuration, a.slot);
             else allyCare(scaled(a.shield) * slotHsp, true);
         } else {
-            if (!a.shield.empty()) produced(scaled(a.shield) * slotHsp, true), addShield(scaled(a.shield) * slotHsp, a.shieldDuration, a.slot);
+            if (!a.shield.empty()) produced(scaled(a.shield) * slotHsp, true), careShield(scaled(a.shield) * slotHsp, a.shieldDuration, a.slot);
             if (a.ally && !a.shield.empty()) allyCare(scaled(a.shield) * slotHsp, true);
         }
         double gritBonus = 0;
@@ -4333,10 +4356,10 @@ private:
         bool healDone = false;
         if (tf_ && a.ally && !a.heal.empty() && !a.healOnHit) {
             produced(scaled(a.heal) * slotHsp, false);
-            if (!teamCare(scaled(a.heal) * slotHsp, false, 0, careRange, false)) heal(scaled(a.heal) * slotHsp);
+            if (!teamCare(scaled(a.heal) * slotHsp, false, 0, careRange, false)) careHeal(scaled(a.heal) * slotHsp);
             else allyCare(scaled(a.heal) * slotHsp, false);
             healDone = true;
-        } else if (!a.heal.empty() && !a.healOnHit) produced(scaled(a.heal) * slotHsp, false), heal(scaled(a.heal) * slotHsp);
+        } else if (!a.heal.empty() && !a.healOnHit) produced(scaled(a.heal) * slotHsp, false), careHeal(scaled(a.heal) * slotHsp);
         if (a.healOverDuration > 0) {  // Dr. Mundo R: restored a little each tick over its duration
             hotPerSec_ = scaled(a.healOver) * slotHsp / a.healOverDuration;
             hotUntil_ = t_ + a.healOverDuration;
@@ -4555,7 +4578,7 @@ private:
             const int hits = static_cast<int>(targets.size());
             const int n = a.healMissingMax > 0 ? std::min(hits, a.healMissingMax) : 1;
             const double amount = ((a.healOnHit && hits > 0 ? scaled(a.heal) : 0.0) + a.healMissing * n * (maxHp_ - myHp_)) * slotHsp;
-            if (n > 0 && amount > 0) produced(amount, false), heal(amount);
+            if (n > 0 && amount > 0) produced(amount, false), careHeal(amount);
         }
         if (fear > 0)  // Terror
             for (Enemy* e : near(me_, fearRadius)) ccEnemy(*e, fear, "fear");
@@ -5605,14 +5628,14 @@ private:
             if (get(f, "trig_root") > 0) rootEnemy(*h, get(f, "trig_root"));  // Frost Wraith: held in place, still acts
         }
         const double shield = amountOf(f, "trig_shield_", nullptr) * scale * hsp_;
-        if (shield > 0) produced(shield, true), addShield(shield, std::max(shieldFor, get(f, "trig_shield_duration")), 'I',
+        if (shield > 0) produced(shield, true), careShield(shield, std::max(shieldFor, get(f, "trig_shield_duration")), 'I',
                                   get(f, "trig_shield_refresh") > 0 ? static_cast<const void*>(&f) : nullptr);
         if (inner > 0 && get(f, "trig_cd_cut_per_outer") > 0 && !boltEmpower_)  // each enemy on the outer edge shortens the cooldown
             (e && get(f, "trig_per_target") > 0 ? tr.perTarget[e->uid] : tr.readyAt) = t_ + std::max(get(f, "trig_cd_min"), get(f, "trig_cd") * (1.0 - get(f, "trig_cd_cut_per_outer") * outer));
         const double missingHeal = get(f, "trig_heal_missing") * (maxHp_ - myHp_) * (inner > 0 ? outer : 1);
         const double heal_ = (amountOf(f, "trig_heal_", nullptr) + missingHeal) * scale * hsp_ +
                              get(f, "trig_heal_dealt") * dealt * hsp_;  // Quantum Computing: a share of the damage it dealt
-        if (heal_ > 0) produced(heal_, false), heal(heal_);
+        if (heal_ > 0) produced(heal_, false), careHeal(heal_);
         // Growth Spurt: max Health for a while (trig_grow_hp_ for trig_grow_duration).
         const double grow = amountOf(f, "trig_grow_hp_", nullptr);
         if (grow > 0) {
@@ -6356,7 +6379,7 @@ private:
                 if (a.petSustain > 0) petUntil_ = std::max(petUntil_, at + a.petSustain);
                 for (Enemy* o : in) {
                     for (const auto& h : a.petHits) deal(o, hitRaw(h, *o) * abilityAmp_, h.type, src);
-                    if (!a.petHeal.empty()) produced(scaled(a.petHeal) * hsp_, false), heal(scaled(a.petHeal) * hsp_);
+                    if (!a.petHeal.empty()) produced(scaled(a.petHeal) * hsp_, false), careHeal(scaled(a.petHeal) * hsp_);
                 }
                 if (a.petSlamEvery > 0 && ++petStreak_ >= a.petSlamEvery && at >= petSlamAt_) {
                     petStreak_ = 0;
@@ -6708,13 +6731,13 @@ bool Fight::step() {
                     produced(hl, false);
                     if (tf_) teamCareAll(hl, false, 0, careRadius);
                     allyCare(hl, false);
-                    if (get(f, "active_self") > 0) heal(hl);
+                    if (get(f, "active_self") > 0) careHeal(hl);
                 }
                 if (sh > 0) {
                     produced(sh, true);
                     if (tf_) teamCareAll(sh, true, get(f, "active_shield_duration"), careRadius);
                     allyCare(sh, true);
-                    if (get(f, "active_self") > 0) addShield(sh, get(f, "active_shield_duration"), 'I');
+                    if (get(f, "active_self") > 0) careShield(sh, get(f, "active_shield_duration"), 'I');
                 }
             }
         }
@@ -7080,19 +7103,23 @@ int Fight::teamPick(double range, bool allyOnly, int skip, bool byNeed) const {
     return best;
 }
 
+void Fight::creditShield(int giver, double stopped) {
+    tf_->unit(side_, static_cast<size_t>(giver)).res_.healShieldOut += stopped;
+}
+
 void Fight::teamGive(int slot, double amount, bool shield, double duration) {
     if (slot < 0 || amount <= 0 || dead_) return;
     if (duration <= 0) duration = 2.5;
     if (slot == slot_) {
-        if (shield) addShield(amount, duration, 'A');
-        else heal(amount);
+        if (shield) careShield(amount, duration, 'A');
+        else careHeal(amount);
         return;
     }
     Fight& r = tf_->unit(side_, static_cast<size_t>(slot));
     tf_->lastHelp_[side_][static_cast<size_t>(slot_)][static_cast<size_t>(slot)] = t_;
     const double given = amount * (shield ? ch_.mayhemShielding : ch_.mayhemHealing * rules_.allyHealMult);
     (shield ? res_.shieldAllies : res_.healAllies) += given;
-    r.takeCare(given, shield, duration, t_);
+    res_.healShieldOut += r.takeCare(given, shield, duration, t_, slot_);
 }
 
 void Fight::teamBuffTo(int slot, const char* key, double dur, double ad, double ap, double as, double ah, double onhit, double amp,
