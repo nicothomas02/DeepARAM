@@ -308,6 +308,9 @@ test("champion build tabs: DeepBuild | Popular toggle and From other styles", as
 test("champion build tabs: Items 4 to 6 follow the Full build, names wrap between words", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto("/champions/Zeri");
+  // Every tab, the projected ones folded behind "+N styles" too.
+  const fold = page.locator(".cp-style-tablist .cp-tab-more > button");
+  if (await fold.count()) await fold.click();
   const tabs = page.locator(".cp-style-tablist [role=tab]");
   for (let i = 0; i < (await tabs.count()); i++) {
     await tabs.nth(i).click();
@@ -351,7 +354,7 @@ test("champion build tabs: other playstyles are projected tabs behind +N styles,
   await expect(tab).toBeHidden();
   await expect(page.locator(".cp-style-tablist .cp-tab.on")).not.toHaveClass(/projected/);
   // A link to a projected tab opens the fold on it.
-  const key = (await tab.getByRole("tab").getAttribute("id"))!.replace("build-tab-", "");
+  const key = (await tab.locator("[role=tab]").getAttribute("id"))!.replace("build-tab-", "");
   await page.goto(`/champions/Zeri?build=${key}`);
   await expect(page.locator(".cp-style-tablist .cp-tab-more > button")).toHaveAttribute("aria-expanded", "true");
   await expect(page.locator(".cp-style-tablist .cp-tab.on.projected")).toBeVisible();
