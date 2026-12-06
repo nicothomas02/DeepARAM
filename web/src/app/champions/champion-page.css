@@ -371,7 +371,7 @@
 /* Performance tiles */
 .cp-perf {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--cp-gap);
 }
 .cp-perf > div {
@@ -876,7 +876,7 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
     white-space: nowrap;
   }
   .cp-perf {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 820px) {
@@ -2630,6 +2630,14 @@ button.cp-avoid-tag {
   height: 44px;
   border-radius: 8px;
 }
+/* The crit sell order's tile: the crit icon on an item-sized square. */
+.cp-sit-crit {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
 .cp-sit-badge {
   position: absolute;
   right: -4px;
@@ -2687,11 +2695,114 @@ button.cp-avoid-tag {
 .cp-filters-compact .table-search {
   max-width: 22rem;
 }
-/* Compact rows: the reason on one line; the whole of it on hover. */
-.cp-aug-box .cp-why {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+/* Compact augment rows (Nico 2026-12-06): icon, name and numbers only. The pills and the reason are the row's details:
+   a card over the rows below on hover or keyboard focus, and in the row itself once its (i) is tapped or pressed. */
+.cp-row.cp-aug-compact {
+  position: relative;
+  padding-block: 0.3rem;
+}
+.cp-aug-compact .cp-icon {
+  width: 30px;
+  height: 30px;
+}
+.cp-aug-compact .cp-text {
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+}
+.cp-aug-compact .cp-text .cp-name {
+  flex: 0 1 auto;
+}
+.cp-more-btn,
+.cp-pair-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  color: var(--muted);
+}
+.cp-more-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.cp-more-btn:hover,
+.cp-more-btn:focus-visible,
+.cp-aug-compact.open .cp-more-btn {
+  color: var(--accent);
+}
+.cp-pair-mark.up {
+  color: var(--good);
+}
+.cp-pair-mark.down {
+  color: var(--bad);
+}
+.cp-aug-more {
+  display: none;
+}
+.cp-aug-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+.cp-aug-more .cp-why {
+  margin: 0.35rem 0 0;
+  padding: 0;
+  color: var(--fg);
+}
+/* Opened by a tap or a key: in the row, so the "Changes your build" pill can be pressed. */
+.cp-aug-compact.open .cp-aug-more {
+  display: block;
+  grid-column: 1 / -1;
+  padding: 0.2rem 0 0.35rem calc(2.6rem + 0.5rem + 24px + 0.5rem + 30px + 0.5rem);
+}
+/* Pointed at or focused: a card over the rows below, so the list doesn't jump; the pointer passes through it to the next row. */
+@media (hover: hover) {
+  .cp-aug-compact:not(.open):hover .cp-aug-more {
+    display: block;
+    position: absolute;
+    top: calc(100% - 2px);
+    left: calc(1rem + 2.6rem + 0.5rem + 24px + 0.5rem);
+    right: 1rem;
+    z-index: 6;
+    max-width: 42rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--raised);
+    box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6);
+    font-size: 0.875rem;
+    pointer-events: none;
+  }
+}
+.cp-aug-compact:not(.open) > .cp-what:focus-visible ~ .cp-aug-more {
+  display: block;
+  position: absolute;
+  top: calc(100% - 2px);
+  left: calc(1rem + 2.6rem + 0.5rem + 24px + 0.5rem);
+  right: 1rem;
+  z-index: 6;
+  max-width: 42rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6);
+  font-size: 0.875rem;
+  pointer-events: none;
+}
+@media (max-width: 560px) {
+  .cp-aug-compact .cp-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .cp-aug-compact.open .cp-aug-more {
+    padding-left: calc(24px + 0.45rem);
+  }
+  .cp-aug-compact:not(.open) > .cp-what:focus-visible ~ .cp-aug-more {
+    left: 0.5rem;
+    right: 0.5rem;
+  }
 }
 .cp-kit-keys {
   display: inline-flex;
@@ -3128,10 +3239,28 @@ button.cp-avoid-tag {
   /* Augment synergies without numbers (public view): the pair takes the row's whole width, and each pair sits in
      even padding instead of touching the line above with a wide gap between its two names. */
   #combos .cp-row[data-cols="1"] {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
     padding-block: 0.55rem;
   }
   #combos .cp-pair {
     gap: 0.3rem;
   }
+}
+
+/* Augment synergies: the chance a game offers both (lib/pair-odds.ts), two cards and a percent at the row's end; the
+   Combo tab shows the same. */
+@media (min-width: 561px) {
+  #combos .cp-row[data-cols="1"] {
+    grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+  }
+}
+.tip-btn.cp-pair-odds {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.tip-btn.cp-pair-odds b {
+  color: var(--fg);
 }

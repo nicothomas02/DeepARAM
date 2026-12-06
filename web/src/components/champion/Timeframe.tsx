@@ -279,7 +279,8 @@ export function TfPerf({ alias, patches, matches, children }: Common) {
   const s = useRangeStats(alias, patches, matches);
   if (!s.picked) return <>{children}</>;
   if (!s.ready || !s.all) return <Loading />;
-  const tiles = radarFor(alias, s.all);
+  // Win rate and pick rate are the header's (TfStrip), over the same patches.
+  const tiles = radarFor(alias, s.all).filter((a) => a.key !== "win_rate" && a.key !== "pick_rate");
   if (!tiles.length) return null;
   return (
     <div className="cp-perf">

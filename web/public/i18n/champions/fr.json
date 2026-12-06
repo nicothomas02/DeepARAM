@@ -19,7 +19,6 @@
  "Best teammates": "Meilleurs coéquipiers",
  "Boots": "Bottes",
  "Builds": "Builds",
- "Builds by style": "Builds par style",
  "Core item builds": "Builds d'objets principaux",
  "Core items": "Objets clés",
  "Damage dealt": "Dégâts infligés",
@@ -76,7 +75,6 @@
  "Win rate": "Taux de victoire",
  "of {n}": "sur {n}",
  "since {patch}": "depuis {patch}",
- "Build share": "Part des builds",
  "Win rate delta: how much more the pair wins together than the two do on their own.": "Écart de victoire : combien la paire gagne de plus ensemble que les deux champions séparément.",
  "Games": "Parties",
  "Spells": "Sorts",
@@ -312,7 +310,6 @@
  "Archmage makes Hawkshot and R refresh each other. Get this much Ability Haste first (R rank 3), then finish the build.": "Archimage fait que Tir du faucon et R se rechargent l'un l'autre. Prends d'abord cette accélération de compétence (R au rang 3), puis termine le build.",
  "{haste} Ability Haste · Hawkshot rank {rank}": "{haste} d'accélération de compétence · Tir du faucon rang {rank}",
  "Items reach {haste} of the {need} Ability Haste needed.": "Les objets atteignent {haste} sur les {need} d'accélération de compétence nécessaires.",
- "After the core, swap in what the game calls for. Each situation comes from the item's own effect; best DeepScore at the top.": "Après le build principal, prenez ce que la partie demande. Chaque situation vient de l'effet de l'objet ; le meilleur DeepScore en haut.",
  "Ability hits apply on-hit, so they trigger {1}'s cooldown cut too.": "Les compétences appliquent les effets à l'impact, donc elles déclenchent aussi la réduction de délai de {1}.",
  "Ability hits apply {1}'s on-hit damage.": "Les compétences appliquent les dégâts à l'impact de {1}.",
  "Order matters: with {1} taken first, {2} doesn't convert its haste; taken after {2}, it does.": "L'ordre compte : avec {1} pris en premier, {2} ne convertit pas sa hâte ; pris après {2}, si.",
@@ -512,9 +509,11 @@
  "{1}'s stronger heals and shields feed {2}, which scales with them.": "Les soins et boucliers renforcés de {1} alimentent {2}, qui évolue avec eux.",
  "{1}'s summoner spell haste brings {2}'s summoner spell back sooner.": "L'accélération des sorts d'invocateur de {1} ramène plus vite le sort d'invocateur de {2}.",
  "Combo": "Combo",
- "Both offered": "Les deux proposés",
  "Only": "Seulement",
  "Built around": "Construit autour de",
  "Average with only this augment of the pair": "Moyenne avec seulement cet augment de la paire",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Ce que les deux augments apportent ensemble au-delà de chacun seul : simulé, réduit à ce que montrent les vraies parties."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Ce que les deux augments apportent ensemble au-delà de chacun seul : simulé, réduit à ce que montrent les vraies parties.",
+ "Details": "Détails",
+ "Both offered in one game: {n}": "Les deux proposés dans une partie : {n}",
+ "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Estimation : la probabilité que chacun apparaisse dans deux de vos quatre choix d'augment, en utilisant chaque relance, selon le pool d'augments de ce champion et la fréquence de chaque rareté à chaque choix."
 }

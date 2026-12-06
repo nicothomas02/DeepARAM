@@ -19,7 +19,6 @@
  "Best teammates": "Melhores aliados",
  "Boots": "Botas",
  "Builds": "Builds",
- "Builds by style": "Builds por estilo",
  "Core item builds": "Builds de itens principais",
  "Core items": "Itens principais",
  "Damage dealt": "Dano causado",
@@ -76,7 +75,6 @@
  "Win rate": "Taxa de vitórias",
  "of {n}": "de {n}",
  "since {patch}": "desde {patch}",
- "Build share": "Parcela de builds",
  "Win rate delta: how much more the pair wins together than the two do on their own.": "Diferença de vitória: quanto a dupla vence a mais junta do que os dois sozinhos.",
  "Games": "Partidas",
  "Spells": "Feitiços",
@@ -312,7 +310,6 @@
  "Archmage makes Hawkshot and R refresh each other. Get this much Ability Haste first (R rank 3), then finish the build.": "Arquimago faz o Disparo do Falcão e o R recarregarem um ao outro. Consiga primeiro essa Aceleração de Habilidade (R no nível 3) e depois termine a build.",
  "{haste} Ability Haste · Hawkshot rank {rank}": "{haste} de Aceleração de Habilidade · Disparo do Falcão nível {rank}",
  "Items reach {haste} of the {need} Ability Haste needed.": "Os itens chegam a {haste} dos {need} de Aceleração de Habilidade necessários.",
- "After the core, swap in what the game calls for. Each situation comes from the item's own effect; best DeepScore at the top.": "Depois da build principal, compre o que a partida pedir. Cada situação vem do efeito do item; o melhor DeepScore no topo.",
  "Ability hits apply on-hit, so they trigger {1}'s cooldown cut too.": "Acertos de habilidade aplicam efeitos ao acertar, então também ativam a redução de recarga de {1}.",
  "Ability hits apply {1}'s on-hit damage.": "Acertos de habilidade aplicam o dano ao acertar de {1}.",
  "Order matters: with {1} taken first, {2} doesn't convert its haste; taken after {2}, it does.": "A ordem importa: com {1} pego primeiro, {2} não converte sua aceleração; pego depois de {2}, converte.",
@@ -457,9 +454,11 @@
  "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "Os acertos extras de {1} aplicam efeitos ao atingir, então {2} ativa mais vezes.",
  "{1}'s Move Speed feeds {2}'s bonus.": "A velocidade de movimento de {1} alimenta o bônus de {2}.",
  "Combo": "Combo",
- "Both offered": "Ambos oferecidos",
  "Only": "Só",
  "Built around": "Montado em torno de",
  "Average with only this augment of the pair": "Média só com este aprimoramento do par",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "O que os dois aprimoramentos somam juntos além de cada um sozinho: simulado, reduzido ao que as partidas reais mostram."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "O que os dois aprimoramentos somam juntos além de cada um sozinho: simulado, reduzido ao que as partidas reais mostram.",
+ "Details": "Detalhes",
+ "Both offered in one game: {n}": "Ambos oferecidos em uma partida: {n}",
+ "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Estimado: a chance de cada um aparecer em duas das suas quatro escolhas de aumento, usando todas as rerrolagens, a partir do conjunto de aumentos deste campeão e da frequência de cada raridade em cada escolha."
 }

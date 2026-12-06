@@ -19,7 +19,6 @@
  "Best teammates": "Đồng đội hợp nhất",
  "Boots": "Giày",
  "Builds": "Lối lên đồ",
- "Builds by style": "Lối lên đồ theo lối chơi",
  "Core item builds": "Lối lên đồ chính",
  "Core items": "Trang bị chủ chốt",
  "Damage dealt": "Sát thương gây ra",
@@ -76,7 +75,6 @@
  "Win rate": "Tỉ lệ thắng",
  "of {n}": "trên {n}",
  "since {patch}": "từ {patch}",
- "Build share": "Tỉ lệ lối lên đồ",
  "Win rate delta: how much more the pair wins together than the two do on their own.": "Chênh lệch tỉ lệ thắng: cặp này thắng cùng nhau nhiều hơn bao nhiêu so với khi chơi riêng.",
  "Games": "Số trận",
  "Spells": "Phép bổ trợ",
@@ -312,7 +310,6 @@
  "Archmage makes Hawkshot and R refresh each other. Get this much Ability Haste first (R rank 3), then finish the build.": "Pháp Sư Tối Thượng khiến Ưng Tiễn và R hồi chiêu cho nhau. Hãy đạt chừng này Điểm hồi kỹ năng trước (R cấp 3), rồi hoàn thiện lối lên đồ.",
  "{haste} Ability Haste · Hawkshot rank {rank}": "{haste} Điểm hồi kỹ năng · Ưng Tiễn cấp {rank}",
  "Items reach {haste} of the {need} Ability Haste needed.": "Trang bị đạt {haste} trên {need} Điểm hồi kỹ năng cần thiết.",
- "After the core, swap in what the game calls for. Each situation comes from the item's own effect; best DeepScore at the top.": "Sau bộ lõi, mua thứ trận đấu cần. Mỗi tình huống dựa trên hiệu ứng của trang bị; DeepScore cao nhất ở trên cùng.",
  "Ability hits apply on-hit, so they trigger {1}'s cooldown cut too.": "Đòn đánh bằng kỹ năng áp dụng hiệu ứng trên đòn đánh, nên cũng kích hoạt giảm hồi chiêu của {1}.",
  "Ability hits apply {1}'s on-hit damage.": "Đòn đánh bằng kỹ năng gây sát thương trên đòn đánh của {1}.",
  "Order matters: with {1} taken first, {2} doesn't convert its haste; taken after {2}, it does.": "Thứ tự quan trọng: chọn {1} trước thì {2} không chuyển đổi điểm hồi kỹ năng; chọn sau {2} thì có.",
@@ -457,9 +454,11 @@
  "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "Các đòn thêm của {1} áp dụng hiệu ứng trên đòn đánh, nên {2} kích hoạt thường xuyên hơn.",
  "{1}'s Move Speed feeds {2}'s bonus.": "Tốc độ di chuyển từ {1} tăng phần thưởng của {2}.",
  "Combo": "Combo",
- "Both offered": "Được đề xuất cả hai",
  "Only": "Chỉ",
  "Built around": "Xoay quanh",
  "Average with only this augment of the pair": "Trung bình khi chỉ có lõi này của cặp",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Phần hai lõi cộng thêm khi đi cùng nhau so với từng cái riêng: mô phỏng, thu nhỏ theo những gì trận thật cho thấy."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Phần hai lõi cộng thêm khi đi cùng nhau so với từng cái riêng: mô phỏng, thu nhỏ theo những gì trận thật cho thấy.",
+ "Details": "Chi tiết",
+ "Both offered in one game: {n}": "Cả hai được đưa ra trong một trận: {n}",
+ "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Ước tính: khả năng mỗi lõi xuất hiện ở hai trong bốn lượt chọn lõi, dùng hết lượt đổi, theo kho lõi của tướng này và tần suất mỗi độ hiếm ở từng lượt."
 }

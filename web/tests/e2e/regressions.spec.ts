@@ -362,3 +362,43 @@ test("champion build tabs: other playstyles are projected tabs behind +N styles,
   await expect(page.locator("#tab-champions")).toBeVisible();
   await expect(page.locator("#tab-fun-builds")).toHaveCount(0);
 });
+
+// Nico 2026-12-06: "Situational items repeated twice" and "Builds by style (at bottom) is repetitive". Each build tab's
+// situational icons name each item once (an augment swap and a situation could pick the same one), the page has one
+// situational list per tab and no section twice, and the crit sell tile shows the crit icon, not an item.
+test("champion pages: no item list or section twice, each situational item once", async ({ page }) => {
+  for (const alias of ["Zeri", "Jinx", "Amumu", "Ahri", "Yunara"]) {
+    await page.goto(`/champions/${alias}`);
+    await expect(page.getByRole("heading", { name: "Builds by style" })).toHaveCount(0);
+    const titles = await page.locator("main h2, main h3").evaluateAll((els) => els.map((e) => e.textContent?.replace(/\s*\d+$/, "").trim()));
+    expect(titles.filter((t, i) => titles.indexOf(t) !== i), alias).toEqual([]);
+    await expect(page.locator("main h3", { hasText: /^Situational items/ })).toHaveCount(0);
+    const fold = page.locator(".cp-style-tablist .cp-tab-more > button");
+    if (await fold.count()) await fold.click();
+    const tabs = page.locator(".cp-style-tablist [role=tab]");
+    for (let i = 0; i < (await tabs.count()); i++) {
+      await tabs.nth(i).click();
+      const panel = page.locator("[role=tabpanel]:visible");
+      expect(await panel.locator(".cp-best-sit:visible").count(), alias).toBeLessThanOrEqual(1);
+      const ids = await panel
+        .locator(".cp-best-sit:visible > .cp-sit-grid .cp-sit-tile img:not(.cp-sit-badge)")
+        .evaluateAll((els) => els.map((e) => Number((e.getAttribute("src") ?? "").match(/(\d+)\.\w+$/)?.[1] ?? 0) % 10000).filter(Boolean));
+      expect(ids.filter((id, k) => ids.indexOf(id) !== k), `${alias} tab ${i}`).toEqual([]);
+    }
+  }
+});
+
+// Nico 2026-12-06: Augment synergies sit right under the augment list, and each pair shows how often a game offers both
+// (lib/pair-odds.ts), with the reason on hover or tap.
+test("champion page: augment synergies under the augment list, with the chance both are offered", async ({ page }) => {
+  await page.goto("/champions/Zeri");
+  const combos = page.locator("#combos");
+  await expect(combos).toBeVisible();
+  const odds = combos.locator(".cp-pair-odds");
+  expect(await odds.count()).toBeGreaterThan(0);
+  await expect(odds.first()).toHaveText(/^(<0\.1|\d{1,2}(\.\d)?)%$/);
+  await expect(odds.first()).toHaveAttribute("aria-label", /Both offered in one game/);
+  const y = async (sel: string) => (await page.locator(sel).first().boundingBox())?.y ?? Infinity;
+  expect(await y("#augments")).toBeLessThan(await y("#combos"));
+  if (await page.locator("#headliners").count()) expect(await y("#combos")).toBeLessThan(await y("#headliners"));
+});
