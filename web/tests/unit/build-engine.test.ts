@@ -981,6 +981,22 @@ describe("build engine", () => {
     expect(sells([2503, 6653, 3158, 3116, 3067, 6032], 11000)).toEqual([]);
   }, 30_000);
 
+  // Nico 2026-12-06 (Morgana): "only sell tear if it doesn't build into anything".
+  it("a full inventory sells Tear only when no item left to buy is made from it (shopTips)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const sells = (c: OverlayChamp, items: number[]) =>
+      plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: c.id, items, gold: 11000, t: 600 }, taken: [] }).tips.filter((t) => t.kind === "sell");
+    // Brand builds nothing from Tear: it goes first, before a stray Kindlegem
+    const brand = champs.find((x) => x.id === "Brand")!;
+    expect(sells(brand, [2503, 6653, 3158, 3116, 3070, 3067])).toEqual([expect.objectContaining({ item: 3070 })]);
+    // Ryze's path still holds Archangel's Staff: his Tear stays
+    const ryze = champs.find((x) => x.id === "Ryze")!;
+    const path = [...(ryze.items ?? []), ...(ryze.full ?? []), ...(ryze.rest ?? [])].map((it) => ownedId(itemId(it.icon)));
+    expect(path.some((i) => i === 3003 || i === 3040)).toBe(true);
+    expect(sells(ryze, [6657, 3158, 3070, 3067, 3916, 3116]).some((t) => t.item === 3070)).toBe(false);
+  }, 30_000);
+
   it("a rushed item that a later slot also lists shows once (Kai'Sa / Orianna with Upgrade Stormsurge)", () => {
     const [aug, id] = Object.entries(AUGMENT_SHIFT).flatMap(([a, m]) => Object.entries(m).filter(([, v]) => v[4] >= RUSH_Z_BUILD && v[5] >= RUSH_Z_EARLY && v[0] >= RUSH_LIFT).map(([i]) => [Number(a), Number(i)]))[0];
     const k2 = { ...kinds, recipes: { ...kinds.recipes, [String(id)]: [`#${id}`, 3000, []] } } as Kinds;
