@@ -1185,6 +1185,10 @@ def apply_fix(a, fix, spell_obj, base):
                     bval = round(x / 100.0 if bk != "duration" and abs(x) > 1 else x, 6)
                 out[bk] = bval
             a["buff"] = out
+        elif k == "no_crit":  # the spell value of the flat damage a crit doesn't multiply (Yasuo's Q: TotalDamageCrit
+            # is BaseDamage + AD x crit damage), read at the level-18 rank
+            ev = Evaluator((spell_obj or {}).get("mSpell") or {}, rank_for(a["slot"]), base, set())
+            a["no_crit_flat"] = round(ev.dv(v), 3)
         elif k == "pet" and isinstance(v, dict):
             a["pet"] = {pk: (eval_hits(pv, spell_obj, a["slot"], base) if pk in ("hits", "slam") else pv) for pk, pv in v.items()}
         elif k not in ("why", "variants", "ally_only"):

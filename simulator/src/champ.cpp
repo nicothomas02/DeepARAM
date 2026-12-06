@@ -255,6 +255,8 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ab.attackBuffDuration = a["attack_buff_duration"].asBool(false);
         ab.castEveryAttacks = static_cast<int>(a["cast_every_attacks"].asNumber(0));
         ab.ccEvery = std::max(1, static_cast<int>(a["cc_every"].asNumber(1)));
+        ab.needsAirborne = a["needs_airborne"].asBool(false);
+        ab.noCritFlat = std::max(0.0, a["no_crit_flat"].asNumber(0));
         const json::Value& cc = a["cc"];
         if (cc.isObject()) {
             ab.cc = cc["type"].asString();
@@ -1267,6 +1269,7 @@ struct Enemy {
     Vec dodgeVel;
     // Your crowd control on it: can't act (stun, knockup...), can't move (root), slowed.
     double ccUntil = -1, rootUntil = -1, slowUntil = -1, slow = 0, silenceUntil = -1;
+    double airborneUntil = -1;  // knocked up by you until (allies' knock-ups aren't tracked)
     int combo = 0; double comboUntil = -1;  // Combo Breaker stacks
     bool antiHeal = false;  // its build applies Grievous Wounds (Morellonomicon, Thornmail...)
     double armor = 0, amp = 1;  // its own Armor and damage-taken factor, for armor shred that builds up
@@ -3421,6 +3424,7 @@ private:
         // Only the strongest slow counts while several overlap.
         if (cc == "slow") e.slow = t_ < held ? std::max(e.slow, slow) : slow;
         held = std::max(held, until);
+        if (cc == "knockup") e.airborneUntil = std::max(e.airborneUntil, until);
         if (trace_) {
             TraceEvent ev;
             ev.t = t_; ev.kind = "ecc"; ev.target = e.uid; ev.text = cc; ev.amount = until; ev.total = res_.ccDealt;
@@ -4184,8 +4188,19 @@ private:
             if (a.debuffDuration > 0 && a.debuffOwnHits) applyDebuff(*e, a);
             abilityOnHitOn_ = first && a.appliesOnHit ? e : nullptr;
             double dotTicks = 0;  // seconds of damage over time this cast puts on e (one tick a second assumed)
+            // A crit multiplies only part of the flat damage (no_crit_flat): that share of each flat hit is taken back
+            // out of its crit.
+            double keepCrit = 1.0;
+            if (a.noCritFlat > 0 && a.canCrit && ownCrit > 1.0) {
+                double flat = 0;
+                for (const auto& h : a.hits)
+                    if (h.target == HitTarget::Flat && !h.perSecond) flat += h.weight * scaled(h.scaling);
+                const double f = flat > 0 ? std::min(1.0, a.noCritFlat / flat) : 0.0;
+                keepCrit = 1.0 - f + f / ownCrit;
+            }
             for (const auto& h : a.hits) {
                 double raw = hitRaw(h, *e) * amp * w * byRange * byMissing * solo;
+                if (h.target == HitTarget::Flat && !h.perSecond) raw *= keepCrit;
                 if (!h.perSecond && a.slot != 'R') raw *= rules_.longRange(from);  // ARAM long-range cut
                 if (h.perSecond) {
                     // Damage over time lasts its duration, but no longer than the ability's
@@ -6002,6 +6017,7 @@ private:
 
     bool kitCanCast(size_t i) const {
         if (holdForDagger(ch_.abilities[i])) return false;
+        if (ch_.abilities[i].needsAirborne && (!hasPrimary() || t_ >= P().airborneUntil)) return false;
         if (!own_) return true;
         const Ability& a = ch_.abilities[i];
         if (a.slot != 'R') return true;
