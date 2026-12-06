@@ -153,6 +153,8 @@ struct Ability {
     // after the last cast or when the window runs out.
     double recastGap = 0, recastWindow = 0;
     int afterAttacks = 0; // > 0: cast only once this many attacks have hit the target since its last cast (stacks to build: Twitch E)
+    std::string perStackCalc;
+    int perStackCashout = 0;  // per-stack ability: also cast at this many stacks without a kill (0: only when it kills)  // this hit counts once per stack beyond the first: the attacks on the target since the last cast (Kalista's Rend spears)
     double ramp = 0;    // on-hit passives: each proc on the same target adds a stack that multiplies the damage,
                         // lost after this many seconds without a hit (Bel'Veth R)
     bool noHaste = false;

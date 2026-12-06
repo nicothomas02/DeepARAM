@@ -313,6 +313,8 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ab.recastGap = std::max(0.0, a["recast_gap"].asNumber(0));
         ab.recastWindow = std::max(ab.recastGap, a["recast_window"].asNumber(4));
         ab.afterAttacks = static_cast<int>(a["after_attacks"].asNumber(0));
+        ab.perStackCalc = a["per_stack_calc"].asString("");
+        ab.perStackCashout = static_cast<int>(a["per_stack_cashout"].asNumber(0));
         ab.toggle = a["toggle"].asBool(false);
         if (a["placed"].isObject()) {
             const json::Value& pl = a["placed"];
@@ -4557,6 +4559,7 @@ private:
         const Source src = a.slot == 'Q' ? SrcQ : a.slot == 'W' ? SrcW : a.slot == 'E' ? SrcE : SrcR;
         tickStacks();
         const int instance = ++castId_;
+        const int spears = a.perStackCalc.empty() ? 0 : stacksFor(idx);  // stacks on the target this cast consumes
         curSlot_ = a.slot;
         // Spellblade arms as the cast starts when its own on-hit can set it off: an ability that applies on-hit
         // (Irelia's Q sets off Sheen, Nico in game 2026-12-04; Ezreal's Q), or Ethereal Weapon (ethereal_spellblade).
@@ -4757,6 +4760,7 @@ private:
             for (const auto& h : a.hits) {
                 if (!h.whileSlots.empty() && !slotLasting(h.whileSlots)) continue;
                 double raw = hitRaw(h, *e) * amp * w * byRange * byMissing * solo;
+                if (!a.perStackCalc.empty() && h.calc == a.perStackCalc) raw *= std::max(0, spears - 1);
                 if (h.target == HitTarget::Flat && !h.perSecond) raw *= keepCrit;
                 if (!h.perSecond && a.slot != 'R') raw *= rules_.longRange(from);  // ARAM long-range cut
                 if (h.perSecond) {
@@ -5885,6 +5889,17 @@ private:
         if (a.slot != 'R' && t_ < rBasicAhUntil_) h += FX("r_basic_ah");
         if (ultOnlyHaste_) h = a.slot == 'R' ? 1.5 * h : 0.0;
         return h;
+    }
+    // A per-stack ability's damage to e with this many stacks, after resists, before amps (the cast choice's estimate).
+    double stackCashOf(const Ability& a, const Enemy& e, int stacks) const {
+        double phys = 0, magic = 0, tru = 0;
+        for (const auto& h : a.hits) {
+            if (h.perSecond) continue;
+            double r = hitRaw(h, e);
+            if (h.calc == a.perStackCalc) r *= std::max(0, stacks - 1);
+            (h.type == DamageType::Physical ? phys : h.type == DamageType::Magic ? magic : tru) += r;
+        }
+        return phys * physMultOf(e) + magic * magicMultOf(e) + tru;
     }
     int stacksFor(size_t i) const {  // attacks on the target since ability i was last cast on it
         if (!hasPrimary() || P().uid != stackUid_) return 0;
@@ -7237,6 +7252,9 @@ bool Fight::step() {
             if (a.veil.use == Veil::Use::Low) continue;  // held for the low-Health press (Kayle R, Taric R)
             if (!affordable(a, t_)) continue;  // out of mana or energy: wait for it to come back
             if (a.afterAttacks > 0 && stacksFor(i) < a.afterAttacks) continue;  // its stacks aren't built yet
+            // A per-stack cash-out (Kalista's Rend) waits until it kills, or until its cash-out count of stacks.
+            if (!a.perStackCalc.empty() && stackCashOf(a, P(), stacksFor(i)) < P().hp
+                && (a.perStackCashout <= 0 || stacksFor(i) < a.perStackCashout)) continue;
             if (a.featherRecall && liveFeathers() == 0) continue;  // Bladecaller needs a planted Feather
             if (a.refundOnly && !refundWanted(i)) continue;  // nothing on cooldown for Archmage to bring back
             if (a.healWhenHurt && maxHp_ - myHp_ < healOf(a)) continue;  // not hurt enough to use all of it
