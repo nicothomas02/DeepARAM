@@ -380,6 +380,7 @@ struct Rules {
     double grievous = 0.4;  // healing cut by Grievous Wounds
     double petHitShare = 0;  // share of the damage you take that lands on each of your summons with health (pet_hit_share)
     double abyssManaRegen = 0.001;  // Howling Abyss aura: share of maximum mana restored per second
+    double summonerHaste = 70;  // Mayhem aura (Mayhemic Magic): summoner spell haste for every champion (Mark's cooldown)
     // Mayhem stats every champion gets: base health growing from 20 at level 1 to these at 18, and bonus
     // armor and magic resist (melee only for now).
     double mayhemHpMelee = 600, mayhemHpRanged = 400, mayhemResistMelee = 15, mayhemResistRanged = 0;

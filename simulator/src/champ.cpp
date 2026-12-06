@@ -633,6 +633,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.grievous = ruleValue(r, "grievous_wounds", 0.4);
     lib.rules.petHitShare = ruleValue(r, "pet_hit_share", 0.0);
     lib.rules.abyssManaRegen = ruleValue(r, "howling_abyss_mana_regen", 0.001);
+    lib.rules.summonerHaste = ruleValue(r, "summoner_spell_haste", 70);
     lib.rules.critOverflowAf = ruleValue(r, "crit_overflow_adaptive_per_percent", 0.75);
     lib.rules.asCap = ruleValue(r, "attack_speed_cap", 5.0);
     lib.rules.ampBeforeConvert = ruleValue(r, "ap_amp_before_conversion", 0.0);
@@ -4758,10 +4759,10 @@ private:
         const double extra = amountOf(fx_, "mark_extra_", first) * amp;
         if (extra > 0 && first->alive) deal(first, extra, typeOf(get(fx_, "mark_extra_type")), SrcItems);
     }
-    // Mark's cooldown, shortened by Snowball augments' ability haste (summoner spell haste doesn't touch it).
-    // Pinball: each wall bounce refunds a share of the cooldown.
+    // Mark's cooldown, shortened by the Mayhem aura's summoner spell haste (Rules::summonerHaste: 80 s -> 47 s) and
+    // Snowball augments' haste on it. Pinball: each wall bounce refunds a share of the cooldown.
     double markCd() const {
-        return rules_.mark.cd * 100.0 / (100.0 + get(fx_, "mark_ah")) *
+        return rules_.mark.cd * 100.0 / (100.0 + rules_.summonerHaste + get(fx_, "mark_ah")) *
                std::max(0.0, 1.0 - get(fx_, "mark_bounce_cdr") * get(fx_, "mark_bounces"));
     }
     void poroCharge() {
