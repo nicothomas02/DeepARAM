@@ -227,6 +227,8 @@ Spacing does most of the work: without it, area damage hits all five enemies far
 - **Irelia's Q.** An ability with `kill_reset` (Bladesurge: refunded when its target dies, minions included) dashes onto a minion it kills when that gets Irelia at least 100 units closer to her target, heals, and comes back off cooldown. `minion_hop_in_reach` 1 also lets it take a killable minion while the target is already in reach (the heal and the refund), as long as the target stays in reach.
 - **Output.** Each champion's `minions` (damage to minions, kills, Health healed from them, skillshots a minion took) appears only when there were minions.
 
+Gate (2026-12-06, `tools/gate.py --base-args=--team5 --args="--team5 --set team5_minions=1" --no-calibration`, 1,244 archive games, 60 trials): accuracy 29.79 -> 29.38, FAILS (share -0.42, champion -0.84, damage type the same). With `minion_attack_gap` 5000 (no last hits while closing in) 29.44, still FAILS, so last hits are not the cause. That is why it stays off by default. Real numbers to check against (archive aggregates): players last-hit a median 1.9 minions a minute (Irelia 3.7, the most; Nasus 3.0, Sion 1.8), and about half of all damage dealt over a game goes to non-champions (over the whole game, not per fight).
+
 Not modeled yet (each a flag, none measured): minions blocking movement, on-hit item effects on minions, other per-spell minion modifiers (execute thresholds, penalties), Nasus Q and Sion stacks earned during the fight (their stacks still use the level-based assumption), where on the lane a fight happens relative to the wave.
 
 ## Short against long fights
