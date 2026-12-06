@@ -1388,7 +1388,7 @@ def main():
         if res["kind"] == "mana":
             base["mana"] = level_stat(res["pool"], res["pool_per_level"])
         spell_paths = record.get("spells") or []
-        abilities, notes, spell_objs, destroy_on_hit = [], [], {}, {}
+        abilities, notes, spell_objs, destroy_on_hit, kill_stats = [], [], {}, {}, None
         CUR_RANKS.clear()
         CUR_RANKS.update(level18_ranks({slot: find_spell(bin_data, path) for slot, path in zip("QWER", spell_paths)}))
         if CUR_RANKS:
@@ -1418,6 +1418,23 @@ def main():
                 any(isinstance(b, dict) and b.get("__type") == "DestroyOnHit"
                     for b in (((v.get("mSpell") or {}).get("mMissileSpec") or {}).get("behaviors") or []))
                 for k, v in bin_data.items() if isinstance(v, dict) and (k == path or k.startswith(box)))
+            # Kill stacks the game data names (used by the stacks_from_cs model key, README.md "Minion waves"):
+            # stacks an ability gains per minion and per large minion it kills (Nasus Q BasicStacks/BigStacks), and
+            # Health gained per kill, large kill and champion takedown (Sion W HPPerKill/HPPerLargeKill/HPPerChampKill).
+            # Read through Evaluator, so Mayhem's own mode overrides (Kiwi) apply.
+            vals = {}
+            for k, v in bin_data.items():
+                if isinstance(v, dict) and (k == path or k.startswith(box)) and v.get("mSpell"):
+                    ev = Evaluator(v["mSpell"], rank_for(slot), base, set())
+                    for name in ("BasicStacks", "BigStacks", "HPPerKill", "HPPerLargeKill", "HPPerChampKill"):
+                        lin = ev.calc(name)[0] if name not in vals else None
+                        if lin is not None:
+                            vals[name] = round(lin.const(), 3)
+            if "BasicStacks" in vals and "BigStacks" in vals:
+                abilities[-1]["kill_stacks"] = {"unit": vals["BasicStacks"], "large": vals["BigStacks"]}
+            if "HPPerKill" in vals and "HPPerLargeKill" in vals:
+                kill_stats = {"stat": "hp", "unit": vals["HPPerKill"], "large": vals["HPPerLargeKill"],
+                              "champion": vals.get("HPPerChampKill", vals["HPPerLargeKill"])}
         if any(a["cooldown"] <= 0 for a in abilities):
             # A few abilities keep their cooldown outside the spell record; the client's champion data has it.
             for a, sp in zip(abilities, c["spells"]):
@@ -1540,6 +1557,8 @@ def main():
                 part = "effects" if stat in ("ms", "ms_pct") or stat.endswith("_total_pct") else "stats"
                 kit.setdefault(part, {})[stat] = v
                 a.setdefault("notes", []).append(f"passive {stat} {v} from the tooltip (kit {part})")
+        if kill_stats:  # its stat that grows by kills (Sion's Health), for stacks_from_cs
+            entry["kill_stats"] = kill_stats
         death = overrides.get(c["id"], {}).get("death")
         if death:  # cheating death once a fight (champion_overrides.json)
             entry["death"] = {k: v for k, v in death.items() if k != "why"}

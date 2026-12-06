@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-06T22:11:14+00:00",
+  "built_at": "2026-12-06T22:46:50+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -23044,7 +23044,11 @@
       "stack-based scaling ignored",
       "hand override: resets the basic attack timer; Siphoning Strike stacks assumed at 350 by level 18"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "kill_stacks": {
+      "unit": 6.0,
+      "large": 24.0
+     }
     },
     {
      "slot": "W",
@@ -31727,6 +31731,12 @@
      "hp_l1": 0,
      "hp_l18": 500
     }
+   },
+   "kill_stats": {
+    "stat": "hp",
+    "unit": 3.0,
+    "large": 8.0,
+    "champion": 8.0
    },
    "death": {
     "act": 9,

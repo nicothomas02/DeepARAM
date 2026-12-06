@@ -13,6 +13,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -59,10 +60,27 @@ struct MinionData {
     int msTimes = 12;
     double toChampions = 0.6, acquire = 500, callForHelp = 1000, siegeAuraAs = 0, siegeAuraMs = 0;
     std::vector<MinionKind> kinds;  // in spawn order
+    // data/minion_cs.json (tools/build_minion_cs.py): minions killed and takedowns a minute in real games, per
+    // champion id, and over all players (`csAll`, `takedownsAll`).
+    std::map<std::string, std::pair<double, double>, std::less<>> cs;
+    double csAll = 0, takedownsAll = 0;
 
     int upgradeAt(double gameSec) const {
         if (gameSec < firstWave || upgradeInterval <= 0) return 1;
         return 1 + static_cast<int>(std::floor((gameSec - firstWave) / upgradeInterval + 1e-9));
+    }
+    // Share of the minions spawned up to game second `gameSec` that are large (siege and super minions: the game's
+    // "large minion" kills that give bigger kill stacks).
+    double largeShare(double gameSec) const {
+        double all = 0, large = 0;
+        int wave = 0;
+        for (double at = firstWave; at <= gameSec && waveInterval > 0; at += waveInterval, ++wave)
+            for (const auto& k : kinds) {
+                const int n = k.count(wave, at);
+                all += n;
+                if (k.name == "siege" || k.name == "super") large += n;
+            }
+        return all > 0 ? large / all : 0.0;
     }
     double moveSpeedAt(double base, double gameSec) const {
         if (gameSec < msFrom || msEvery <= 0) return base;

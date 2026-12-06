@@ -111,6 +111,7 @@ struct Ability {
     double cost = 0;           // mana or energy per cast
     Bag heal;                  // Health restored to yourself when cast (its scaling)
     Bag minionHit;             // its damage to a minion when the game sets one apart (spell calc MinionDamage: Irelia Q)
+    double killStacksUnit = 0, killStacksLarge = 0;  // stacks per minion / large minion it kills (Nasus Q BasicStacks/BigStacks)
     // Heals read from the tooltip's <healing> text: a share of the damage this cast deals (Fiddlesticks W,
     // Warwick Q), a share of your missing Health (Darius Q, Gangplank W), once per cast or per champion hit up to
     // healMissingMax hits (healOnHit: the flat heal too needs a hit), and a heal over time (Dr. Mundo R).
@@ -306,6 +307,10 @@ struct ChampionKit {
     bool hasCn = false;
     double cnDamageShare = 0.2, cnTakenShare = 0.2, cnWeight = 0, cnWinRate = 0.5;
     double attackRange = 125, moveSpeed = 335;
+    // A stat that grows by kills (kill_stats: Sion's Health, HPPerKill / HPPerLargeKill / HPPerChampKill), per minion,
+    // large minion and champion takedown; used with Rules::stacksFromCs.
+    std::string killStat;
+    double killStatUnit = 0, killStatLarge = 0, killStatChampion = 0;
     // Share of an attack's time spent winding up before it fires, and how much of an
     // attack speed gain also speeds up the wind-up (1: all of it).
     double windup = 0.3, windupMod = 1.0;
@@ -508,7 +513,9 @@ struct Rules {
     // minionHopInReach (minion_hop_in_reach): 1 lets a kill-reset dash (Irelia Q) take a minion it kills while its
     // target is already in reach, for the heal and the refund, as long as the target stays in reach.
     MinionData minions;
-    double team5Minions = 0, minionFillLo = 0, minionAttackGap = 300, minionHopInReach = 0;
+    // stacksFromCs (stacks_from_cs): 1 sets kill stacks (Nasus Q, Sion's Health) from MinionData::cs at the fight's game
+    // minute instead of the level-based estimate (data/kit_passives.json, champion_overrides.json stack_adds).
+    double team5Minions = 0, minionFillLo = 0, minionAttackGap = 300, minionHopInReach = 0, stacksFromCs = 0;
 };
 
 struct OptimizerSettings {

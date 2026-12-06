@@ -167,6 +167,10 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
     k.manaRegenG = res["regen_per_level"].asNumber(0);
     k.kitStats = bagOf(c["kit"]["stats"]);
     k.kitEffects = bagOf(c["kit"]["effects"]);
+    k.killStat = c["kill_stats"]["stat"].asString("");
+    k.killStatUnit = c["kill_stats"]["unit"].asNumber(0);
+    k.killStatLarge = c["kill_stats"]["large"].asNumber(0);
+    k.killStatChampion = c["kill_stats"]["champion"].asNumber(0);
     const json::Value& d = c["death"];
     k.deathAct = d["act"].asNumber(0.0);
     k.reviveFrac = d["revive_frac"].asNumber(0.0);
@@ -259,6 +263,8 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         }
         if (a["heal"].isObject()) ab.heal = bagOf(a["heal"]["scaling"]);
         if (a["minion_hit"].isObject()) ab.minionHit = bagOf(a["minion_hit"]["scaling"]);
+        ab.killStacksUnit = a["kill_stacks"]["unit"].asNumber(0);
+        ab.killStacksLarge = a["kill_stacks"]["large"].asNumber(0);
         if (a["heal_dealt"].isObject()) ab.healDealt = bagOf(a["heal_dealt"]);
         ab.healOfListed = a["heal_of_listed"].asBool(false);
         if (a["heal_missing"].isObject()) {
@@ -541,6 +547,14 @@ void loadMinions(Rules& r, const std::string& dir, const json::Value& m) {
     r.minionFillLo = std::clamp(m["minion_fill_lo"].asNumber(r.minionFillLo), 0.0, 1.0);
     r.minionAttackGap = std::clamp(m["minion_attack_gap"].asNumber(r.minionAttackGap), 0.0, 5000.0);
     r.minionHopInReach = std::clamp(m["minion_hop_in_reach"].asNumber(r.minionHopInReach), 0.0, 1.0);
+    r.stacksFromCs = std::clamp(m["stacks_from_cs"].asNumber(r.stacksFromCs), 0.0, 1.0);
+    if (const std::string cs = dir + "/minion_cs.json"; simio::exists(cs)) {
+        const json::Value d = json::parse(readFile(cs));
+        r.minions.csAll = d["all"]["cs_pm"].asNumber(0);
+        r.minions.takedownsAll = d["all"]["takedowns_pm"].asNumber(0);
+        for (const auto& [id, c] : d["champions"].obj)
+            r.minions.cs[id] = {c["cs_pm"].asNumber(r.minions.csAll), c["takedowns_pm"].asNumber(r.minions.takedownsAll)};
+    }
     const std::string path = dir + "/minions.json";
     if (!simio::exists(path)) return;
     const json::Value d = json::parse(readFile(path));
@@ -654,6 +668,7 @@ const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
         {"team5_minions", "1: the true 5v5 fight has Mayhem's lane minion waves in it (they block skillshots, give life steal and kills); 0: no minions"},
         {"minion_fill_lo", "5v5 minion waves: the share of each wave still standing when the fight starts is drawn between this and 1"},
         {"minion_attack_gap", "5v5 minion waves: a champion hits a minion in reach only while its champion target is this far past its attack reach"},
+        {"stacks_from_cs", "1: kill stacks (Nasus Q, Sion's Health) at the fight's game minute from the minions each champion kills a minute in real games; 0: the level-based estimate"},
         {"minion_hop_in_reach", "5v5 minion waves: 1 lets a dash refunded on a kill (Irelia's Q) take a minion it kills while its target is already in reach"},
         {"realistic", "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands"},
     };
@@ -663,7 +678,7 @@ const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
 static bool isModelKey(const std::string& k) {
     return k == "dodge_chance" || k == "reaction_time" || k == "aim_lead" || k == "combo_order" || k == "realistic" ||
            k == "stasis_hp" || k == "stasis_react" || k == "team5_minions" || k == "minion_fill_lo" || k == "minion_attack_gap" ||
-           k == "minion_hop_in_reach";
+           k == "minion_hop_in_reach" || k == "stacks_from_cs";
 }
 
 Library Library::load(const std::string& rulesPath, const Settings& settings, const std::string& gameDir) {
@@ -798,6 +813,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     setRule("team5_minions", lib.rules.team5Minions);
     setRule("minion_fill_lo", lib.rules.minionFillLo);
     setRule("minion_hop_in_reach", lib.rules.minionHopInReach);
+    setRule("stacks_from_cs", lib.rules.stacksFromCs);
     if (auto it = settings.find("minion_attack_gap"); it != settings.end()) lib.rules.minionAttackGap = std::clamp(it->second, 0.0, 5000.0);
     if (lib.rules.realistic < 0.5) {  // simple calculation: nothing dodged, nothing missed, every attack window used
         lib.rules.dodgeChance = 0;
@@ -1571,6 +1587,7 @@ private:
     double rUnstopReady_ = 0, rReductionReady_ = 0, rVampUntil_ = -1, rBasicAhUntil_ = -1, rWindowUntil_ = -1;
     double reductionUntil_ = -1, firstHitAt_ = -1, lowHealReady_ = 0, nextInvuln_ = 1e18, reviveFrac_ = 0;
     Effect kitFx_;  // the champion's own stat and stacking passives
+    double stackEst_ = -1;  // stacks_from_cs: the ability's kill stacks by this fight's minute (Nasus Q); -1 off
     double stackAmp_ = 0;  // Stackosaurus Rex: extra stacks as a share of the level-18 count (those gained after the pick)
     std::map<const EnemyProfile*, EnemyKit> enemyKits_;
     double ccRate_ = 0;
@@ -1857,9 +1874,31 @@ private:
             if (get(e->effects, "permanent_stack_amp") > 0)
                 stackAmp_ += get(e->effects, "permanent_stack_amp") *
                              std::clamp((std::min(static_cast<double>(sc_.level), 18.0) - get(e->effects, "permanent_stack_from_level", 1)) / 17.0, 0.0, 1.0);
-        if (!ch_.kitStats.empty() || !ch_.kitEffects.empty()) {
+        // stacks_from_cs: kill stacks by this fight's game minute from the minions this champion kills a minute in real
+        // games (data/minion_cs.json), a large-minion share from the waves spawned so far, and its takedowns a minute.
+        stackEst_ = -1;
+        double killStatEst = -1;
+        if (rules_.stacksFromCs > 0 && !rules_.minions.cs.empty()) {
+            const MinionData& md = rules_.minions;
+            const auto it = md.cs.find(ch_.id);
+            const double csPm = it != md.cs.end() ? it->second.first : md.csAll;
+            const double tdPm = it != md.cs.end() ? it->second.second : md.takedownsAll;
+            const double minute = rules_.minuteAt(sc_.level);
+            const double large = md.loaded ? md.largeShare(minute * 60.0) : 0.0;
+            const double kills = csPm * minute;
+            for (const auto& a : ch_.abilities)
+                if (a.killStacksUnit > 0) stackEst_ = kills * (a.killStacksUnit * (1 - large) + a.killStacksLarge * large);
+            if (!ch_.killStat.empty())
+                killStatEst = kills * (ch_.killStatUnit * (1 - large) + ch_.killStatLarge * large) + tdPm * minute * ch_.killStatChampion;
+        }
+        if (!ch_.kitStats.empty() || !ch_.kitEffects.empty() || killStatEst >= 0) {
             kitFx_.stats = ch_.kitStats;
             kitFx_.effects = ch_.kitEffects;
+            if (killStatEst >= 0) {  // replaces the level-based estimate; Stackosaurus Rex's later stacks count again
+                kitFx_.stats.erase(ch_.killStat + "_l1");
+                kitFx_.stats.erase(ch_.killStat + "_l18");
+                kitFx_.stats[ch_.killStat] = killStatEst * (1 + stackAmp_);
+            }
             if (stackAmp_ > 0) {
                 std::vector<std::pair<std::string, double>> more;
                 for (const auto& [k, v] : kitFx_.stats) {
@@ -4265,7 +4304,9 @@ private:
 
     double hitRaw(const Hit& h, const Enemy& e) const {
         double v = scaled(h.scaling);
-        if (stackAmp_ > 0 && !h.stackAdds.empty()) v += stackAmp_ * scaled(h.stackAdds);  // Stackosaurus Rex (stacks after the pick)
+        if (stackEst_ >= 0 && !h.stackAdds.empty()) v += stackEst_ - scaled(h.stackAdds);  // stacks_from_cs
+        if (stackAmp_ > 0 && !h.stackAdds.empty())
+            v += stackAmp_ * (stackEst_ >= 0 ? stackEst_ : scaled(h.stackAdds));  // Stackosaurus Rex (stacks after the pick)
         switch (h.target) {
             case HitTarget::MaxHp: v *= e.maxHp; break;
             case HitTarget::CurrentHp: v *= e.hp; break;
