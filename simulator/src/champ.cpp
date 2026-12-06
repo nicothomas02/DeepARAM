@@ -638,6 +638,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.inRangeBoost = m["in_range_damage_boost"].asNumber(lib.rules.inRangeBoost);
     lib.rules.casterAttackRate = std::clamp(m["caster_attack_rate"].asNumber(lib.rules.casterAttackRate), 0.05, 1.0);
     lib.rules.rangedAttackRate = std::clamp(m["ranged_attack_rate"].asNumber(lib.rules.rangedAttackRate), 0.05, 1.0);
+    lib.rules.rangedAttackGap = std::clamp(m["ranged_attack_gap"].asNumber(0.0), 0.0, 2.0);
     lib.rules.focusRamp = m["focus_ramp"].asNumber(lib.rules.focusRamp);
     lib.rules.deathBlastLife = m["death_blast_life"].asNumber(lib.rules.deathBlastLife);
     lib.rules.focusFromContact = m["focus_from_contact"].asNumber(0) > 0;
@@ -2089,6 +2090,7 @@ private:
         attackRate_ = rules_.realistic < 0.5                 ? 1.0
                     : get(ch_.kitEffects, "attack_rate") > 0 ? std::clamp(get(ch_.kitEffects, "attack_rate"), 0.05, 1.0)
                     : casterKit_ ? rules_.casterAttackRate : ch_.ranged ? rules_.rangedAttackRate : 1.0;
+        rangedGap_ = rules_.realistic >= 0.5 && ch_.ranged && !casterKit_ ? rules_.rangedAttackGap : 0.0;
         hasGrit_ = std::any_of(ch_.abilities.begin(), ch_.abilities.end(), [](const Ability& ab) { return ab.gritCap > 0; });
         shrink_ = get(fx_, "shrink");
         rWindowAmp_ = get(fx_, "r_window_amp");
@@ -5801,6 +5803,7 @@ private:
     bool hasGrit_ = false;
     bool casterKit_ = false;  // ranged, and no ability deals physical damage (Rules::casterAttackRate)
     double attackRate_ = 1.0;  // share of attack windows used: kit attack_rate, else the caster or ranged rate
+    double rangedGap_ = 0;     // Rules::rangedAttackGap for a ranged attacker in Realistic mode
     double gritNow(const Ability& a, double now) const {
         double g = 0;
         for (const auto& [at, amt] : grit_)
@@ -6770,6 +6773,7 @@ bool Fight::step() {
         if (chargeAs > 0) { tempAs_ -= chargeAs; updateAs(); }
         // The attack windows a ranged champion spends repositioning, and a caster at spell range, instead.
         if (attackRate_ < 1.0) nextAttack_ += (1.0 / attackRate_ - 1.0) / attackSpeed_;
+        if (rangedGap_ > 0) nextAttack_ += rangedGap_;
         if (!hasPrimary() || !canTarget(P(), t_)) return true;  // the target fell, or went untargetable, during the wind-up
         if (stealthVeil_ && !stealthVeil_->breaksAtStart) breakStealth(t_);
         basicAttack(wu);
