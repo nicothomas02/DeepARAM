@@ -235,6 +235,8 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ps.every = std::max(1, static_cast<int>(p["every"].asNumber(1)));
         ps.cooldown = std::max(0.0, p["cooldown"].asNumber(0));
         ps.perTarget = p["per_target"].asBool(false);
+        ps.needsStunned = p["needs_stunned"].asBool(false);
+        ps.legs = std::max(0, static_cast<int>(p["legs"].asNumber(0)));
         ps.charges = std::max(1, static_cast<int>(p["charges"].asNumber(1)));
         ps.maxCharges = std::max(1, static_cast<int>(p["max_charges"].asNumber(1)));
         ps.aoe = p["aoe"].asBool(false);
@@ -1309,8 +1311,11 @@ struct Enemy {
     double hp = 0, maxHp = 0;
     double physMult = 1, magicMult = 1, trueMult = 1;
     bool alive = true;
-    double respawnAt = 0, burnUntil = -1, conduitAt = -1, heartsteelAt = 0;
+    double respawnAt = 0, burnUntil = -1, conduitAt = -1, conduitUntil = -1, heartsteelAt = 0;
+    int conduitN = 0, conduitCast = -1;  // Infernal Conduit: Burn stacks and the cast that last applied one
     double killStore = 0;  // It's Killing Time: damage stored on this enemy, detonated as true when the mark ends
+    double frozenUsed = -2;  // Sejuani's Icebreaker: the stun (by its end time) whose Frozen mark was consumed
+    int missileCast = -1;  // Magic Missile per cast (missile_per_cast): the last cast that fired at this enemy
     double missileAt = 0;  // Magic Missile with a cooldown per enemy (missile_per_target): next volley it can take
     int uid = -1;
     // where it stands and how it moves
@@ -1506,6 +1511,7 @@ private:
     const Bag* spellblade_ = nullptr;
     std::vector<Proc> abilityProcs_, attackProcs_, actives_;
     Proc missile_, kraken_, storm_, eclipse_;
+    bool inCastHits_ = false;  // an ability cast's own hits are landing (not its later damage over time)
     bool missileVolley_ = false;  // this cast set off Magic Missile, so each enemy it hits takes the missiles
     const Bag* poro_ = nullptr;  // Poro Stampede: the Poro Charge summoner spell
     // Augment mechanics (effect keys in README.md). Each item and augment's effects at the fight's
@@ -1515,7 +1521,7 @@ private:
     // armedAt: when an ability cast armed it (trig_cast_window); firedAt: when it last went off (an on-hit
     // empowered attack's bolts share it, trig_onhit_empower). charges: when each stored charge runs out
     // (trig_charges_max: casts store charges, each firing spends one).
-    struct Trig { const Bag* fx = nullptr; double readyAt = 0, taken = 0, armedAt = -1, firedAt = -1; int counter = 0; std::map<int, double> perTarget; std::vector<double> charges; };
+    struct Trig { const Bag* fx = nullptr; double readyAt = 0, taken = 0, armedAt = -1, firedAt = -1; int counter = 0; std::map<int, double> perTarget; std::map<std::pair<int, int>, double> perCast; std::map<int, std::pair<int, double>> burn; std::vector<double> charges; };
     bool boltEmpower_ = false;
     int attackCastN_ = 0;  // basic attacks so far, for an ability cast every few attacks (castEveryAttacks)  // applying an on-hit empowered attack's effect to that attack's bolts: no gates
     std::vector<Trig> trigs_;
@@ -4483,11 +4489,22 @@ private:
             burnAp(t_);
         }
         // Infernal Conduit: a stacking burn that also shortens basic ability cooldowns.
+        // Its 1 s lockout is per cast instance (wiki "1 second cooldown per cast instance"): another cast applies a
+        // stack at once. The Burn stacks infinitely and every application restarts all stacks' timers (wiki), so the
+        // damage dealt up front is what this application adds to the burn's remaining damage; its ticks (Infernal
+        // Conduit's cooldown cuts) count only for the time the burn is extended.
         const double conduitDur = FX("conduit_duration");
-        if (conduitDur > 0 && e->alive && t_ >= e->conduitAt) {
+        const bool conduitStack = FX("conduit_stack") > 0;
+        if (conduitDur > 0 && e->alive && (t_ >= e->conduitAt || (conduitStack && castId_ != e->conduitCast))) {
             e->conduitAt = t_ + 1.0;
-            deal(e, FX("conduit_flat") + FX("conduit_ap") * ap_ + FX("conduit_ad") * bonusAd_, DamageType::Magic, SrcItems);
-            queueConduitCut(conduitDur);
+            e->conduitCast = castId_;
+            const double left = conduitStack ? std::max(0.0, e->conduitUntil - t_) : 0.0;
+            const int n = left > 0 ? e->conduitN : 0;
+            const double total = FX("conduit_flat") + FX("conduit_ap") * ap_ + FX("conduit_ad") * bonusAd_;
+            deal(e, n > 0 ? (n + 1) * total - n * total * left / conduitDur : total, DamageType::Magic, SrcItems);
+            queueConduitCut(conduitDur - left);
+            e->conduitN = n + 1;
+            e->conduitUntil = t_ + conduitDur;
         }
         // Magic Missile: "fires its missiles at each enemy hit" (client text), so a cast that finds it ready fires
         // at every enemy that cast hits; later damage over time from the cast doesn't.
@@ -4496,7 +4513,12 @@ private:
         if (hasMissile_ && e->alive) {
             const Bag& mf = *missile_.fx;
             bool fire;
-            if (get(mf, "missile_per_target") > 0) {
+            if (get(mf, "missile_per_cast") > 0) {
+                // "can only trigger once every 6 seconds from the same cast" (wiki; bin SpellIDCD): every cast fires
+                // once at each enemy it hits, whatever earlier casts did; its later damage over time doesn't.
+                fire = inCastHits_ && e->missileCast != castId_;
+                if (fire) e->missileCast = castId_;
+            } else if (get(mf, "missile_per_target") > 0) {
                 fire = t_ >= e->missileAt;
                 if (fire) e->missileAt = t_ + get(mf, "missile_cd");
             } else {
@@ -4818,7 +4840,9 @@ private:
             // Death Lotus (live bug, League wiki): its on-attack modifier also cuts the item effects its damage sets
             // off (Luden's, Liandry's, Blackfire, Alternator), to the daggers' on-hit effectiveness.
             itemProcScale_ = a.procModifierBug && a.appliesOnHit ? a.onHitEff : 1.0;
+            inCastHits_ = true;
             onAbilityDamage(e, first);
+            inCastHits_ = false;
             itemProcScale_ = 1.0;
             if (!a.hits.empty() && e->alive) {
                 eclipseHit(e, instance);
@@ -5600,7 +5624,14 @@ private:
             if (attack ? p.trigger == T::Ability : (p.trigger == T::Attack || p.trigger == T::AfterAbility)) continue;
             if (static_cast<int>(i) == passiveStrike_) continue;  // its own on-hit application doesn't set it off again
             if (again && (!p.onHitEffect || p.trigger == T::AfterAbility || (!primary && p.every > 1) || skipped('I'))) continue;
-            double& ready = p.perTarget ? st.targetReady[e->uid] : st.readyAt;
+            if (p.needsStunned && (t_ >= e->ccUntil || e->frozenUsed == e->ccUntil)) continue;
+            int leg = -1;
+            if (p.legs > 0) {
+                const Vec d = e->pos - me_;
+                const double a = std::atan2(d.y, d.x) + 3.141592653589793;  // 0..2pi, the world's fixed directions
+                leg = std::min(p.legs - 1, static_cast<int>(a / (2 * 3.141592653589793) * p.legs));
+            }
+            double& ready = leg >= 0 ? st.legReady[leg] : p.perTarget ? st.targetReady[e->uid] : st.readyAt;
             if (t_ < ready) continue;
             if (p.belowHp > 0 && e->hp > p.belowHp * e->maxHp) continue;
             if (p.trigger == T::AfterAbility) {
@@ -5612,6 +5643,7 @@ private:
                 continue;
             }
             st.count = 0;
+            if (p.needsStunned) e->frozenUsed = e->ccUntil;
             if (p.cooldown > 0) ready = t_ + p.cooldown;
             restore(p.restore);
             if (p.basicCdr > 0)
@@ -5688,7 +5720,7 @@ private:
         }
         return as;
     }
-    struct PassiveState { int count = 0, charges = 0; double readyAt = 0, chargesUntil = 0; std::map<int, double> targetReady; };
+    struct PassiveState { int count = 0, charges = 0; double readyAt = 0, chargesUntil = 0; std::map<int, double> targetReady, legReady; };
     std::vector<PassiveState> passiveState_;
 
     // Blackfire Torch: burn_ap_stack more Ability Power for each enemy champion your burn is on (APPerStack).
@@ -5915,7 +5947,12 @@ private:
         const Bag& f = *tr.fx;
         if (e && !e->alive) return false;
         const bool perTarget = e && get(f, "trig_per_target") > 0;
-        double& ready = perTarget ? tr.perTarget[e->uid] : tr.readyAt;
+        // trig_per_cast: the lockout belongs to the cast instance (bin SpellIDCD / PerSpellLockout /
+        // PerTargetPerCastIDCooldown, wiki "cooldown per cast instance"): each cast (each attack is its own) can set it
+        // off once in that time, other casts aren't held back. With trig_per_target, once per enemy per cast.
+        const int castKey = get(f, "trig_per_cast") > 0 ? castId_ : -1;
+        double& ready = castKey >= 0 ? tr.perCast[{castKey, perTarget ? e->uid : -1}]
+                        : perTarget ? tr.perTarget[e->uid] : tr.readyAt;
         if (boltEmpower_) return fireTrigEffect(tr, e, scale, shieldFor);
         if (t_ < ready) return false;
         // Armed by an ability cast, for the next attack within the window (The Boom and the Bass, BEES)
@@ -5980,12 +6017,28 @@ private:
             if (!h->alive) continue;
             const bool inRing = inner > 0 && distTo(*h) < inner;
             if (!inRing) ++outer;
-            const double dmg = amountOf(f, splash && h != e ? "trig_splash_" : "trig_", h) * scale * count * critF *
-                               (inRing ? get(f, "trig_inner_scale", 1.0) : 1.0);
+            double dmg = amountOf(f, splash && h != e ? "trig_splash_" : "trig_", h) * scale * count * critF *
+                         (inRing ? get(f, "trig_inner_scale", 1.0) : 1.0);
+            double ticks = get(f, "trig_burn_ticks");
+            // trig_burn_stack: a Mayhem Burn that "stacks infinitely and refreshes with each application" (wiki;
+            // client "infinitely stacking Burn"; V26.15 fixed a shorter burn overwriting the shared duration): each
+            // application adds a stack and restarts every stack's timer, so an enemy that stays in range takes more
+            // each second. Dealt up front like the simulator's other burns: what this application adds to the burn's
+            // remaining damage. dmg is one stack's damage over trig_burn_duration; its ticks count only for the time
+            // the burn is extended (Infernal Conduit).
+            const double burnFor = get(f, "trig_burn_duration");
+            if (get(f, "trig_burn_stack") > 0 && burnFor > 0 && dmg > 0) {
+                auto& b = tr.burn[h->uid];
+                const double left = std::max(0.0, b.second - t_);
+                const int n = left > 0 ? b.first : 0;
+                if (n > 0) dmg = (n + 1) * dmg - n * dmg * left / burnFor;
+                if (left > 0) ticks *= (burnFor - left) / burnFor;
+                b = {n + 1, t_ + burnFor};
+            }
             if (dmg > 0) dealt += deal(h, dmg, type, SrcItems);
             // A Burn (Firebrand, Pressure Cooker): each of its ticks cuts basic ability cooldowns with Infernal
             // Conduit ("all of your Burn effects", wiki + client tooltip; item burns don't count).
-            if (dmg > 0) queueConduitCut(get(f, "trig_burn_ticks"));
+            if (dmg > 0) queueConduitCut(ticks);
             // A proc that applies on-hit effects (Ethereal Weapon: an ability's on-hit also triggers Mystic Punch
             // and on-hit augments, Nico 2026-11-20, data/cook-builds/MECHANICS.md), unless the ability applied them
             // to this target itself (abilities that apply on-hit effects don't apply them twice).

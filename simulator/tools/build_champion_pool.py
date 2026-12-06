@@ -1130,6 +1130,8 @@ def parse_passives(bin_data, record, rules, strings, base, attack_range, notes):
             **({"restore": float(rule["restore"])} if rule.get("restore") else {}),
             **({"basic_cdr": float(rule["basic_cdr"])} if rule.get("basic_cdr") else {}),
             **({"needs_hit": True} if rule.get("needs_hit") else {}),
+            **({"needs_stunned": True} if rule.get("needs_stunned") else {}),
+            **({"legs": int(rule["legs"])} if rule.get("legs") else {}),
             # Known League bugs (data/known_bugs.json): the passive's own crit multiplier, extra on-hit applications.
             **({"crit_mult": float(rule["crit_mult"])} if rule.get("crit_mult") else {}),
             **({"onhit_extra": int(rule["onhit_extra"])} if rule.get("onhit_extra") else {}),

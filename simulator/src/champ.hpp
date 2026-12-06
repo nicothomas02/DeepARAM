@@ -290,6 +290,9 @@ struct Passive {
     int every = 1;          // every Nth attack / ability hit / either
     double cooldown = 0;    // seconds between procs (per enemy when perTarget)
     bool perTarget = false;
+    bool needsStunned = false;  // only against a stunned enemy, once per stun, no cooldown (Sejuani's Icebreaker on Frozen)
+    int legs = 0;           // > 0: that many fixed arcs around you, each with its own cooldown; the arc the target stands in
+                            // fires (Urgot's six legs never turn, wiki)
     int charges = 1, maxCharges = 1;  // AfterAbility: empowered attacks per cast, and how many can be stored
     bool aoe = false;       // also hits enemies near the target
     double lineLength = 0, lineWidth = 0, lineAngle = 0;  // > 0: instead hits enemies in a wave from you through the target (Kayle's Aflame)
