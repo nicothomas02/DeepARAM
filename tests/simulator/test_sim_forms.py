@@ -104,3 +104,13 @@ def test_jayce_cannon_range_and_hammer_on_engage(run_sim, tmp_path):
     assert rule["share_by_source"]["Basic attacks"] > melee_cannon["share_by_source"]["Basic attacks"] + 0.05
     assert rule["damage_per_fight"] > melee_cannon["damage_per_fight"]
     assert rule["share_by_type"]["magic"] > 0.05
+
+
+def test_viego_escapade_finishes(run_sim):
+    """Viego with escAPADe at level 1 (seed 7) once ran forever: his possession took back more attack speed than a
+    buff gave, the wind-up went negative and the clock ran backwards (fixed by buffs taking back exactly what they
+    gave; attack speed is now floored and a fight stops if its clock goes back)."""
+    out = run_sim("mayhem_sim", ["--champ", "Viego", "--items", "mercurys,ardent_censer", "--augs", "escapade",
+                                 "--trials", "300", "--seed", "7", "--json", "--set", "level=1,enemy_level=1,team_size=5"],
+                  check=True, timeout=60)
+    assert '"champion": "Viego"' in out.stdout

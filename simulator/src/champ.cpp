@@ -1381,7 +1381,9 @@ public:
     Result finish();
     Result run() {
         begin();
-        while (step()) {}
+        // Every step moves the clock forward; a step that doesn't (a bug) must not spin forever.
+        for (double last = t_; step(); last = t_)
+            if (t_ < last - 1e-9) break;
         return finish();
     }
 
@@ -1754,7 +1756,9 @@ private:
         const double raw = (ch_.as + ch_.asRatio * (bonusAs_ + tempAs_ + chargedAs() + msToAs_ * effMs() +
                                                     get(fx_, "as_missing") * missingFrac())) *
                            (1.0 + get(fx_, "total_as_mult") + ch_.mayhemAs);
-        attackSpeed_ = std::min(asCap_, raw);
+        // Floored just above zero: a bookkeeping slip that took away more attack speed than was given (Viego's possession
+        // before buffs took back exactly what they gave) once made the wind-up negative and ran the clock backwards forever.
+        attackSpeed_ = std::max(1e-3, std::min(asCap_, raw));
         // A kit's own lower cap whose excess becomes bonus AD (Zeri's Burst Fire: AttackSpeedCap 1.5,
         // ExcessAttackSpeedToADMult 0.6 bonus AD per 1% attack speed over it; game files), redone as attack speed changes.
         if (get(fx_, "own_as_cap") > 0) {
