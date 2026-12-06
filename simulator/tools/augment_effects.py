@@ -306,8 +306,11 @@ SPEC = {
     2062: {"spell_bind": "aoe", "effects": {"spell_recast": 0.6},
            "note": "on your strongest area ability (the strongest damaging basic ability when none is an area); the copy lands where you aim, so 60% of its damage again assumed"},
     2065: {"spell_bind": "any", "effects": {"spell_fear": dv("MaximumFearDuration"), "spell_fear_radius": dv("FearRange")}},
-    2072: {"spell_bind": "missile", "effects": {"spell_extra_targets": 2, "spell_extra_amp": 0.7, "spell_ah": 30},
-           "note": "on your strongest missile ability; 2 extra targets at 70% and 30 ability haste assumed"},
+    2072: {"spell_bind": "missile", "effects": {"spell_extra_targets": 2, "spell_extra_amp": 1, "spell_split_far": 1, "spell_ah": 30},
+           "note": "on your strongest missile ability: it splits in two past its range, and the split missiles apply its "
+                   "full effects to other enemies they hit (wiki; the game's 30% DamageDeductionRatio is only for the "
+                   "same enemy hit again), so they deal its full-range damage (Javelin Toss); 2 other enemies hit by "
+                   "them and 30 of its 10-50 ability haste (AHMin, AHMax) assumed"},
     2073: {"spell_bind": "any", "effects": {"spell_vamp": dv("Lifesteal")}},
     2076: {"stats": {"armor": 40, "mr": 40}, "note": "20 + about 20 from stacks assumed"},
     2077: {"effects": {"trig_on": IMMOBILIZE, "trig_type": MAGIC, "trig_": calc("Damage"), "trig_heal_": calc("Heal")}},
@@ -574,10 +577,10 @@ SPEC = {
                    "simulator's incoming damage doesn't depend on where enemies stand, so it only counts as crowd control "
                    "(and holds enemies in your areas); its peel against melee divers is not modeled"},  # Frost Wraith
     1327: {"effects": {"stack_on": IMMOBILIZE, "stack_max": dv("MaxStacks"), "stack_duration": dv("AugDuration"),
+                       "stack_cd": dv("SpellIDCD"), "stack_per_spell": 1,
                        "stack_armor": lvl("ResistsPerLevel"), "stack_mr": lvl("ResistsPerLevel")},
            "note": "2-10 Armor and Magic Resist by level per immobilize for 10 s, up to 10 stacks; the client's 5 s lockout "
                    "is each ability's own " + PER_SPELL},  # Adamant
-                       "stack_cd": dv("SpellIDCD"), "stack_per_spell": 1,
     # Slime Time: an autocast burst around you; the slime blob's heal needs walking over it.
     3262: {"effects": {"trig_on": TIMER, "trig_cd": dv("Cooldown"), "trig_around_me": dv("Radius"), "trig_type": MAGIC,
                        "trig_": calc("BaseDamage"), "trig_max_hp_l1": 0.03, "trig_max_hp_l18": 0.08,
