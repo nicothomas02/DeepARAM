@@ -634,6 +634,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.petHitShare = ruleValue(r, "pet_hit_share", 0.0);
     lib.rules.abyssManaRegen = ruleValue(r, "howling_abyss_mana_regen", 0.001);
     lib.rules.summonerHaste = ruleValue(r, "summoner_spell_haste", 70);
+    lib.rules.resourceRegenBonus = ruleValue(r, "mayhem_resource_regen_bonus", 0.1);
     lib.rules.critOverflowAf = ruleValue(r, "crit_overflow_adaptive_per_percent", 0.75);
     lib.rules.asCap = ruleValue(r, "attack_speed_cap", 5.0);
     lib.rules.ampBeforeConvert = ruleValue(r, "ap_amp_before_conversion", 0.0);
@@ -2025,11 +2026,12 @@ private:
                 ap_ += get(fx_, "mana_to_ap") * get(stats, "mana") * (1.0 + get(fx_, "ap_amp"));
                 maxMana_ -= get(stats, "mana");
             }
-            manaRegen_ = (ch_.manaRegen + ch_.manaRegenG * g) * (1.0 + get(stats, "mana_regen")) + rules_.abyssManaRegen * maxMana_;
+            manaRegen_ = (ch_.manaRegen + ch_.manaRegenG * g) * (1.0 + get(stats, "mana_regen") + rules_.resourceRegenBonus) +
+                         rules_.abyssManaRegen * maxMana_;
             bonusMana_ = std::max(0.0, maxMana_ - (ch_.mana + ch_.manaG * g));
         } else if (ch_.resource == 2) {
             maxMana_ = ch_.mana;
-            manaRegen_ = ch_.manaRegen;
+            manaRegen_ = ch_.manaRegen * (1.0 + rules_.resourceRegenBonus);
         }
         mana_ = maxMana_ * std::clamp(sc_.startMana, 0.0, 1.0);
         // Health regeneration per second: the champion's base, raised by items' base health regen (Warmog's, Spirit

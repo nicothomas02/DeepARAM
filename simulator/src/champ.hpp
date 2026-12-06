@@ -381,6 +381,7 @@ struct Rules {
     double petHitShare = 0;  // share of the damage you take that lands on each of your summons with health (pet_hit_share)
     double abyssManaRegen = 0.001;  // Howling Abyss aura: share of maximum mana restored per second
     double summonerHaste = 70;  // Mayhem aura (Mayhemic Magic): summoner spell haste for every champion (Mark's cooldown)
+    double resourceRegenBonus = 0.1;  // Mayhem: bonus mana and energy regeneration (Kiwi_Balance ManaRegenBonus/EnergyRegenBonus)
     // Mayhem stats every champion gets: base health growing from 20 at level 1 to these at 18, and bonus
     // armor and magic resist (melee only for now).
     double mayhemHpMelee = 600, mayhemHpRanged = 400, mayhemResistMelee = 15, mayhemResistRanged = 0;
