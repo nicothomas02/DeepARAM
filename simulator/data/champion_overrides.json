@@ -897,7 +897,56 @@
   "W": {
    "attack_reset": false,
    "cast_time": 0,
-   "why": "Hammer W (Lightning Field) is an instant damage aura; the attack reset belongs to cannon W (Hyper Charge)"
+   "why": "Hammer W (Lightning Field) is an instant damage aura; the attack reset belongs to cannon W (Hyper Charge); Cannon Form swaps in Hyper Charge (the variant) while Jayce is in Cannon Form (kit_passives form_swap)",
+   "variants": [
+    {
+     "spell": "Characters/Jayce/Spells/JayceHyperChargeAbility/JayceHyperCharge",
+     "hits": [],
+     "attack_reset": true,
+     "cast_time": 0,
+     "buff": {
+      "duration": "Duration",
+      "as": 3.6,
+      "attacks": 3,
+      "attack_mult": 1.1
+     },
+     "why": "Cannon Form Hyper Charge (JayceHyperCharge): the next 3 attacks (NumAttacks) at +360% attack speed (PercentIncreasedAS, so the cap) for up to 3.6 s, each 110% of AD at rank 6 (DamagePerc); resets the attack"
+    }
+   ]
+  },
+  "Q": {
+   "variants": [
+    {
+     "spell": "Characters/Jayce/Spells/JayceShockBlastAbility/JayceShockBlast",
+     "hits": [
+      {
+       "type": "physical",
+       "calc": "Damage",
+       "scaling": {
+        "const": 342.0,
+        "bonus_ad": 1.56
+       },
+       "target": "flat"
+      }
+     ],
+     "why": "Cannon Form Shock Blast (JayceShockBlast): 285 + 130% bonus AD physical at rank 6 (his basic abilities have six) (BaseDamage, ADRatio); through Acceleration Gate it deals 40% more (EmpowerMultiplier 1.4), and the gate (16 s, JayceAccelerationGate cooldown) is up for every other Shock Blast (8 s), so x1.2 on each"
+    }
+   ],
+   "why": "Cannon Form swaps in Shock Blast (the variant) while Jayce is in Cannon Form (kit_passives form_swap)"
+  },
+  "E": {
+   "variants": [
+    {
+     "spell": "Characters/Jayce/Spells/JayceAccelerationGateAbility/JayceAccelerationGate",
+     "hits": [],
+     "buff": {
+      "duration": "HasteDuration",
+      "ms_pct": "MovementSpeed"
+     },
+     "why": "Cannon Form Acceleration Gate (JayceAccelerationGate): 60% move speed for 3 s at rank 6 (MovementSpeed, HasteDuration); its Shock Blast boost is on the Shock Blast variant"
+    }
+   ],
+   "why": "Cannon Form swaps in Acceleration Gate (the variant) while Jayce is in Cannon Form (kit_passives form_swap)"
   }
  },
  "Kassadin": {

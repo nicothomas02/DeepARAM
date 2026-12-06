@@ -1,5 +1,7 @@
 """Champions whose ultimate swaps forms (game data, checked 2026-12-06).
 
+Jayce's Transform (JayceStanceHtG) works the same way, Mercury Cannon's abilities being the variants.
+
 Elise's Spider Form (EliseR, kit form_swap): R swaps Human and Spider Form, and each form's Q, W and E keep their
 own cooldowns (the slot variants: Venomous Bite, Skittering Frenzy, Rappel). As a spider her attacks deal bonus magic
 damage and heal her, and her spiderlings (R's pet) fight beside her until she turns human again."""
@@ -52,3 +54,14 @@ def test_spider_form_fights(run_sim, tmp_path):
     assert human["share_by_source"]["R"] == 0
     assert spider["damage_per_fight"] > human["damage_per_fight"] * 1.2
 
+
+def test_jayce_cannon_form_in_data():
+    """Jayce's Transform: Mercury Hammer's Q, W and E are the slots' own abilities, Mercury Cannon's are the variants,
+    and fights open in Cannon Form."""
+    c = next(c for c in load_json(DATA_DIR / "champions.json")["champions"] if c["id"] == "Jayce")
+    assert c["kit"]["effects"]["form_swap"] == 1 and c["kit"]["effects"]["form_start"] == 1
+    ab = {a["slot"]: a for a in c["abilities"]}
+    assert [ab[s]["name"] for s in "QWE"] == ["JayceToTheSkies", "JayceStaticField", "JayceThunderingBlow"]
+    assert [v["name"] for s in "QWE" for v in ab[s]["variants"]] == ["JayceShockBlast", "JayceHyperCharge", "JayceAccelerationGate"]
+    assert ab["Q"]["variants"][0]["hits"][0]["type"] == "physical"
+    assert ab["W"]["variants"][0]["buff"]["attacks"] == 3 and ab["W"]["variants"][0]["attack_reset"]

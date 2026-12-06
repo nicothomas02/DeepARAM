@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-06T00:14:39+00:00",
+  "built_at": "2026-12-06T00:48:38+00:00",
   "game_version": "16.24",
   "cdragon": "pbe",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -8086,7 +8086,8 @@
      "form_onhit_magic": 44,
      "form_onhit_magic_ap": 0.15,
      "form_onhit_heal": 12,
-     "form_onhit_heal_ap": 0.08
+     "form_onhit_heal_ap": 0.08,
+     "form_rest": 1
     }
    }
   },
@@ -13973,7 +13974,45 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Cannon Form swaps in Shock Blast (the variant) while Jayce is in Cannon Form (kit_passives form_swap)"
+     ],
+     "variants": [
+      {
+       "slot": "Q",
+       "name": "JayceShockBlast",
+       "rank": 6,
+       "cooldown": 8.0,
+       "cast_time": 0.214,
+       "cost": 40.0,
+       "targeting": "Direction",
+       "area": "line",
+       "duration": 0.0,
+       "geometry": {
+        "shape": "line",
+        "range": 1050.0,
+        "radius": 0.0,
+        "width": 80.0,
+        "angle": 0.0,
+        "speed": 1200,
+        "on_self": false
+       },
+       "hits": [
+        {
+         "alt": false,
+         "per_second": false,
+         "target": "flat",
+         "type": "physical",
+         "calc": "Damage",
+         "scaling": {
+          "const": 342.0,
+          "bonus_ad": 1.56
+         }
+        }
+       ],
+       "notes": []
+      }
+     ]
     },
     {
      "slot": "W",
@@ -14011,9 +14050,41 @@
      "mode_overrides": [],
      "notes": [
       "cooldown from the champion's ability list",
-      "hand override: Hammer W (Lightning Field) is an instant damage aura; the attack reset belongs to cannon W (Hyper Charge)"
+      "hand override: Hammer W (Lightning Field) is an instant damage aura; the attack reset belongs to cannon W (Hyper Charge); Cannon Form swaps in Hyper Charge (the variant) while Jayce is in Cannon Form (kit_passives form_swap)"
      ],
-     "attack_reset": false
+     "attack_reset": false,
+     "variants": [
+      {
+       "slot": "W",
+       "name": "JayceHyperCharge",
+       "rank": 6,
+       "cooldown": 5.0,
+       "cast_time": 0,
+       "cost": 40.0,
+       "targeting": "SelfAoe",
+       "area": "aoe",
+       "duration": 3.6,
+       "geometry": {
+        "shape": "single",
+        "range": 125.0,
+        "radius": 0.0,
+        "width": 0.0,
+        "angle": 0.0,
+        "speed": 0,
+        "on_self": true,
+        "self_buff": true
+       },
+       "hits": [],
+       "notes": [],
+       "attack_reset": true,
+       "buff": {
+        "duration": 3.6,
+        "as": 3.6,
+        "attacks": 3,
+        "attack_mult": 1.1
+       }
+      }
+     ]
     },
     {
      "slot": "E",
@@ -14061,7 +14132,37 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Cannon Form swaps in Acceleration Gate (the variant) while Jayce is in Cannon Form (kit_passives form_swap)"
+     ],
+     "variants": [
+      {
+       "slot": "E",
+       "name": "JayceAccelerationGate",
+       "rank": 6,
+       "cooldown": 16.0,
+       "cast_time": 0.25,
+       "cost": 55.0,
+       "targeting": "Location",
+       "area": "aoe",
+       "duration": 4.0,
+       "geometry": {
+        "shape": "circle",
+        "range": 685.0,
+        "radius": 100.0,
+        "width": 0.0,
+        "angle": 0.0,
+        "speed": 1600,
+        "on_self": false
+       },
+       "hits": [],
+       "notes": [],
+       "buff": {
+        "duration": 3.0,
+        "ms_pct": 0.6
+       }
+      }
+     ]
     },
     {
      "slot": "R",
@@ -14089,7 +14190,13 @@
    "parse_quality": "good",
    "notes": [
     "ranks at level 18 from the game's level-up tooltips: Q 6, W 6, E 6"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "form_swap": 1,
+     "form_start": 1
+    }
+   }
   },
   {
    "id": "Jhin",

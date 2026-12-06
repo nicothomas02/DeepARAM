@@ -587,8 +587,16 @@
    "form_onhit_magic": 44,
    "form_onhit_magic_ap": 0.15,
    "form_onhit_heal": 12,
-   "form_onhit_heal_ap": 0.08
+   "form_onhit_heal_ap": 0.08,
+   "form_rest": 1
   },
   "why": "Spider Form (EliseR, R rank 4): R swaps Human and Spider Form, each form with its own Q, W and E on their own cooldowns (the variants in champion_overrides.json); she turns when her form's abilities are down and the other form has one up, and fights as a spider when neither has. As a spider her attacks deal 44 + 15% AP bonus magic damage and heal her 12 + 8% AP (PassiveBonusDamage, PassiveHealing, PassiveTotalDamage, PassiveTotalHealing), and her spiderlings fight (R's pet). Spider Form's melee range is left out"
+ },
+ "Jayce": {
+  "effects": {
+   "form_swap": 1,
+   "form_start": 1
+  },
+  "why": "Transform (JayceStanceHtG): R swaps Mercury Hammer and Mercury Cannon, each form with its own Q, W and E on their own cooldowns (the variants in champion_overrides.json); he turns when his form's abilities are down and the other form has one up. Fights open in Cannon Form, poking before the engage (an assumption: the game data doesn't say which form a fight starts in). Each form's attack range and Transform's next-attack bonuses are left out"
  }
 }

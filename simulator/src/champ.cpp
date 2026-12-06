@@ -5760,8 +5760,8 @@ private:
             variantOf_[i] = want;
         }
     }
-    // Elise turns when her form's abilities are all down and the other form has one up; with none up in either
-    // she fights in the form (its attacks are the stronger ones).
+    // Turn when this form's abilities are all down and the other form has one up; with none up in either, rest in
+    // the form when form_rest says so (Elise: a spider's attacks are the stronger ones), else stay.
     bool formSwapWanted() const {
         bool here = false, there = false;
         for (size_t j = 0; j < ch_.abilities.size(); ++j) {
@@ -5769,7 +5769,7 @@ private:
             if (readyAt_[j] <= t_) here = true;
             if (j >= formReady_.size() || formReady_[j][inForm_ ? 0 : 1] <= t_) there = true;
         }
-        return !here && (there || !inForm_);
+        return !here && (there || (!inForm_ && get(ch_.kitEffects, "form_rest") > 0));
     }
     void endPets(size_t i) {
         for (PetRun& r : pets_)
@@ -5797,6 +5797,7 @@ private:
     void setupKitSwaps() {
         if (!own_) return;
         variantOf_.assign(ch_.abilities.size(), -1);
+        inForm_ = swapForm() && get(ch_.kitEffects, "form_start") > 0;  // the form a fight opens in (Jayce: Cannon)
         const int weapons = static_cast<int>(get(ch_.kitEffects, "weapons"));
         if (weapons <= 0) return;
         for (size_t i = 0; i < ch_.abilities.size(); ++i) {
