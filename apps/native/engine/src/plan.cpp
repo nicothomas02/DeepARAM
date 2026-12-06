@@ -182,10 +182,10 @@ std::vector<double> elixir_values(const Val& champ, double level) {
   for (std::size_t i = 0; i < a.size(); i++) out.push_back(a[i] + (b[i] - a[i]) * f);
   return out;
 }
-/** fullBuildShop: the best set of at most two, each less per_gold times its price (as consumablePick). */
-std::vector<double> consumable_pick(const std::vector<double>& vals, double left, double gold, const Ids& running, double per_gold = 0) {
+/** fullBuildShop: the best set of at most two, each less per_gold (anvil_per_gold for the anvil) times its price (as consumablePick). */
+std::vector<double> consumable_pick(const std::vector<double>& vals, double left, double gold, const Ids& running, double per_gold, double anvil_per_gold) {
   struct C { double id, cost, v; };
-  std::vector<C> cands{{STAT_BONUS, 750, vals[3] * left - per_gold * 750}};
+  std::vector<C> cands{{STAT_BONUS, 750, vals[3] * left - anvil_per_gold * 750}};
   const double ELIXIRS[3] = {2138, 2139, 2140};
   for (int i = 0; i < 3; i++)
     if (std::find(running.begin(), running.end(), ELIXIRS[i]) == running.end()) cands.push_back({ELIXIRS[i], 500, vals[i] * std::min(3.0, left) - per_gold * 500});
@@ -2825,23 +2825,27 @@ void PlanRun::tips_part() {
       for (const Val& c : each(r0.get(2))) if (owned.has(c.num())) have0 += recipe(c.num()).get(1).num_or(0);
     const bool whole = buyTip.truthy() && buyTip.get("item").num_or(-1) == n0;
     auto part_cost = [&](const Val& id) { return id.nullish() ? 0.0 : recipe(id.num()).get(1).num_or(0); };
-    // gold the item tips spend now, and what is still to pay for the next item after them
+    // gold the item tips spend now
     const double spent = !buyTip.truthy() ? 0 : whole ? r0.get(1).num_or(0) - have0 : part_cost(buyTip.get("item")) + part_cost(buyTip.get("item2"));
-    const double still = !n0 ? 0 : whole ? (next.size() > 1 && next[1].truthy() ? part_cost(Val(iid(next[1]))) : 0) : r0.get(1).num_or(0) - have0 - spent;
     const double left = minutes_left(level);
     const double gpm = data("elixir-values").get("gpm").get(js::num_str(std::min(18.0, std::max(6.0, level)))).num_or(800);
-    const bool done = still <= 0;
     const double gold = game.get("gold").num_or(0);
     Ids running;
     for (const Val& e : each(game.get("elixirs"))) running.push_back(e.num());
-    // mid-build: each gold spent is charged the next item's value per gold over the minutes left (as build-engine.ts)
-    const bool mid = !done && still / gpm <= left;
-    const std::vector<double> pick = !mid ? consumable_pick(vals, left, gold - spent, running)
-                                     : vals.size() > 4 ? consumable_pick(vals, left, gold, running, (std::max(0.0, vals[4]) / 1000) * left)
+    // power now against the long run: gold spent here pushes every later buy back by gold / gpm minutes, the rest of
+    // the build (next item's value per gold) and then the Stat Bonuses after it (as build-engine.ts)
+    double toBuild = 0;
+    for (const Val& it : path) if (!is_owned(it)) toBuild += part_cost(Val(iid(it)));
+    toBuild = std::max(0.0, toBuild - have0);
+    const double spend = gold + gpm * left;
+    const double perGold = ((std::max(0.0, vals.size() > 4 ? vals[4] : 0.0) / 1000) * std::min(toBuild, spend) +
+                            (std::max(0.0, vals[3]) / 750) * std::max(0.0, spend - toBuild)) / gpm;
+    const bool done = toBuild <= gold;
+    const std::vector<double> pick = done ? consumable_pick(vals, left, gold - spent, running, perGold, 0)
+                                     : vals.size() > 4 ? consumable_pick(vals, left, gold, running, perGold, perGold)
                                                        : std::vector<double>{};
-    const std::string why = done ? (n0 ? "That finishes your build" : "Build done")
-                            : mid ? "Worth more now than your next item a bit sooner"
-                                  : "Your next item can't come before the game likely ends";
+    const std::string why = done ? (n0 ? "That finishes your build" : "Build done") : "Worth more now than its gold toward your build";
+    const bool mid = !done;
     double paid = 0;
     for (double id : pick) paid += id == STAT_BONUS ? 750 : 500;
     if (mid && buyTip.truthy() && paid > gold - spent) {
