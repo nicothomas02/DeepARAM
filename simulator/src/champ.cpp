@@ -268,6 +268,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
             ab.healOver = bagOf(a["heal_over"]["scaling"]);
             ab.healOverDuration = std::max(0.1, a["heal_over"]["duration"].asNumber(1));
         }
+        ab.healDuration = std::clamp(a["heal_duration"].asNumber(0.0), 0.0, 30.0);
         ab.cost = a["cost"].asNumber(0);
         if (a["shield"].isObject()) {
             ab.shield = bagOf(a["shield"]["scaling"]);
@@ -1456,6 +1457,10 @@ private:
     double buffVamp_ = 0, buffHealAmp_ = 0, attackMult_ = 1;
     double killVampUntil_ = -1;  // Endless Hunger's Feast: omnivamp for a while after a takedown
     double hotPerSec_ = 0, hotUntil_ = -1;  // a heal over time running (Dr. Mundo R)
+    // 5v5: heals over time on you (Soraka Q, Janna R, Milio W): Health a second, until when, and the teammate slot
+    // credited with the Health each tick fills (its heal_shield_out).
+    struct Hot { double perSec, until; int giver; };
+    std::vector<Hot> hots_;
     // Pin Cushion: the ability whose window lets attacks plant Nails, until when the window is open, and the
     // move speed its last detonation gave (until nailMsUntil_).
     int nailSlot_ = -1; double nailUntil_ = -1, nailNext_ = 0, nailMs_ = 0, nailMsUntil_ = -1;
@@ -1641,10 +1646,10 @@ private:
     bool teamHit(Enemy& target, double raw, double dmg, DamageType type, bool attack, bool execute);
     void teamCc(Enemy& target, const std::string& kind, double duration, double slow);
     int teamPick(double range, bool allyOnly, int skip, bool byNeed) const;
-    void teamGive(int slot, double amount, bool shield, double duration);
-    void creditShield(int giver, double stopped);
+    void teamGive(int slot, double amount, bool shield, double duration, double over = 0);
+    void creditCare(int giver, double amount);
     void teamBuffTo(int slot, const char* key, double dur, double ad, double ap, double as, double ah, double onhit, double amp, int charges);
-    bool teamCare(double amount, bool shield, double duration, double range, bool allyOnly);
+    bool teamCare(double amount, bool shield, double duration, double range, bool allyOnly, double over = 0);
     void teamCareAll(double amount, bool shield, double duration, double radius);
     void teamBuff(const char* key, double allies, double dur, double ad, double ap, double as, double ah, double onhit, double amp, int charges);
     void teamDied(double at);
@@ -2957,6 +2962,7 @@ private:
             tickAuras(now);
             allyHits(now, dt);
             if (now <= hotUntil_ + 1e-9) careHeal(hotPerSec_ * dt);
+            if (!hots_.empty()) tickHots(now, dt);
             tickNails(now);
             // Health regeneration, every 0.5 s. Warmog's Heart adds 1.5% max Health a tick (3%/s) with 2,000 bonus Health
             // from any source, once no champion damage has reached you for 8 s (item bin, Kiwi layer). Regen at full Health
@@ -3201,8 +3207,14 @@ private:
     }
     // A teammate's heal or shield on you: the giver's power and Mayhem balance are in amount already.
     // Returns the Health a heal filled (the giver's 5v5 heal_shield_out); a shield credits the giver as it stops damage.
-    double takeCare(double amount, bool shield, double duration, double at, int giver) {
+    // over > 0: a heal restored over that many seconds instead (credited tick by tick, tickHots).
+    double takeCare(double amount, bool shield, double duration, double at, int giver, double over = 0) {
         if (dead_ || amount <= 0) return 0.0;
+        if (!shield && over > 0) {
+            const double own = ch_.mayhemHealing;
+            hots_.push_back({amount / (own > 0 ? own : 1.0) / over, std::max(at, 0.0) + over, giver});
+            return 0.0;
+        }
         const double keep = t_;
         t_ = std::max(at, 0.0);
         if (shield) {
@@ -3217,6 +3229,16 @@ private:
         heal(amount / (own > 0 ? own : 1.0));
         t_ = keep;
         return res_.healed - before;
+    }
+    // The heals over time on you: each tick fills what Health it can, and that is what its giver is credited with.
+    void tickHots(double now, double dt) {
+        for (const Hot& h : hots_) {
+            if (now > h.until + 1e-9) continue;
+            const double before = res_.healed;
+            heal(h.perSec * dt);
+            creditCare(h.giver, res_.healed - before);
+        }
+        hots_.erase(std::remove_if(hots_.begin(), hots_.end(), [now](const Hot& h) { return now > h.until + 1e-9; }), hots_.end());
     }
     // A teammate's buff on you (Lulu W, Ardent Censer's Sanctify, Flowing Water's Rapids...): a refresh of the same
     // one extends it; charges are empowered attacks (Nami E).
@@ -3461,7 +3483,7 @@ private:
             const double take = std::min(sh.amount, dmg);
             sh.amount -= take;
             res_.shielded += take;
-            if (tf_ && sh.giver >= 0) creditShield(sh.giver, take);  // what it stopped
+            if (tf_ && sh.giver >= 0) creditCare(sh.giver, take);  // what it stopped
             dmg -= take;
             if (dmg <= 0) break;
         }
@@ -3520,6 +3542,11 @@ private:
         careing_ = true;
         heal(amount);
         careing_ = false;
+    }
+    // careHeal, or in a 5v5 restored over `over` seconds (an ability's heal_duration) a tick at a time.
+    void careHealOver(double amount, double over) {
+        if (tf_ && over > 0 && !dead_ && amount > 0) hots_.push_back({amount / over, t_ + over, slot_});
+        else careHeal(amount);
     }
     void careShield(double amount, double duration, char slot, const void* src = nullptr) {
         shieldGiver_ = tf_ ? slot_ : -2;
@@ -4378,10 +4405,10 @@ private:
         bool healDone = false;
         if (tf_ && a.ally && !a.heal.empty() && !a.healOnHit) {
             produced(scaled(a.heal) * slotHsp, false);
-            if (!teamCare(scaled(a.heal) * slotHsp, false, 0, careRange, false)) careHeal(scaled(a.heal) * slotHsp);
+            if (!teamCare(scaled(a.heal) * slotHsp, false, 0, careRange, false, a.healDuration)) careHealOver(scaled(a.heal) * slotHsp, a.healDuration);
             else allyCare(scaled(a.heal) * slotHsp, false);
             healDone = true;
-        } else if (!a.heal.empty() && !a.healOnHit) produced(scaled(a.heal) * slotHsp, false), careHeal(scaled(a.heal) * slotHsp);
+        } else if (!a.heal.empty() && !a.healOnHit) produced(scaled(a.heal) * slotHsp, false), careHealOver(scaled(a.heal) * slotHsp, a.healDuration);
         if (a.healOverDuration > 0) {  // Dr. Mundo R: restored a little each tick over its duration
             hotPerSec_ = scaled(a.healOver) * slotHsp / a.healOverDuration;
             hotUntil_ = t_ + a.healOverDuration;
@@ -7179,23 +7206,23 @@ int Fight::teamPick(double range, bool allyOnly, int skip, bool byNeed) const {
     return best;
 }
 
-void Fight::creditShield(int giver, double stopped) {
-    tf_->unit(side_, static_cast<size_t>(giver)).res_.healShieldOut += stopped;
+void Fight::creditCare(int giver, double amount) {
+    tf_->unit(side_, static_cast<size_t>(giver)).res_.healShieldOut += amount;  // what a shield stopped or a heal over time filled
 }
 
-void Fight::teamGive(int slot, double amount, bool shield, double duration) {
+void Fight::teamGive(int slot, double amount, bool shield, double duration, double over) {
     if (slot < 0 || amount <= 0 || dead_) return;
     if (duration <= 0) duration = 2.5;
     if (slot == slot_) {
         if (shield) careShield(amount, duration, 'A');
-        else careHeal(amount);
+        else careHealOver(amount, over);
         return;
     }
     Fight& r = tf_->unit(side_, static_cast<size_t>(slot));
     tf_->lastHelp_[side_][static_cast<size_t>(slot_)][static_cast<size_t>(slot)] = t_;
     const double given = amount * (shield ? ch_.mayhemShielding : ch_.mayhemHealing * rules_.allyHealMult);
     (shield ? res_.shieldAllies : res_.healAllies) += given;
-    res_.healShieldOut += r.takeCare(given, shield, duration, t_, slot_);
+    res_.healShieldOut += r.takeCare(given, shield, duration, t_, slot_, over);
 }
 
 void Fight::teamBuffTo(int slot, const char* key, double dur, double ad, double ap, double as, double ah, double onhit, double amp,
@@ -7206,10 +7233,10 @@ void Fight::teamBuffTo(int slot, const char* key, double dur, double ad, double 
     r.takeBuff(std::string(key) + "#" + std::to_string(side_) + "." + std::to_string(slot_), t_, dur, ad, ap, as, ah, onhit, amp, charges);
 }
 
-bool Fight::teamCare(double amount, bool shield, double duration, double range, bool allyOnly) {
+bool Fight::teamCare(double amount, bool shield, double duration, double range, bool allyOnly, double over) {
     const int to = teamPick(range, allyOnly, -1, true);
     if (to < 0 || to == slot_) return false;
-    teamGive(to, amount, shield, duration);
+    teamGive(to, amount, shield, duration, over);
     careTo_ = to;
     return true;
 }

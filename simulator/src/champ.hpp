@@ -118,6 +118,7 @@ struct Ability {
     bool healOnHit = false;
     Bag healOver;
     double healOverDuration = 0;
+    double healDuration = 0;  // heal_duration: the flat heal is restored over these seconds (Soraka Q, Janna R; 5v5 only)
     bool healWhenHurt = false;  // a heal-only cast held until you are missing at least what it restores
     Area area = Area::Single;
     Geometry geo;
