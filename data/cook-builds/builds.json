@@ -236,29 +236,42 @@
       "menu": "off"
     },
     {
-      "id": "zoe-flash-photography",
+      "id": "zoe-spell-thief-auto",
       "champion": "Zoe",
-      "title": "Spell Thief Flash Era",
-      "tagline": "Three Flashes, zero plans and every one of them explodes",
+      "title": "Spell Thief Auto",
+      "tagline": "Three Flashes, every blink explodes, and the punchline is a Lich Bane slap",
       "augments": [
         "Flashy",
-        "Flashbang",
-        "Flash 2",
-        "Poltergeist"
+        "Earthwake",
+        "Blade Waltz",
+        "Upgrade Sheen"
       ],
       "core": 4,
       "items": [
         "Ionian Boots of Lucidity",
         "Lich Bane",
-        "Rabadon's Deathcap",
-        "Shadowflame",
-        "Stormsurge",
-        "Void Staff"
+        "Nashor's Tooth",
+        "Cosmic Drive",
+        "Riftmaker",
+        "Hextech Gunblade"
       ],
-      "why": "Zoe's Spell Thief hides a second passive line under the one everyone reads: whenever she casts that Ability or any Summoner Spell, she tosses 3 missiles at the target she Attacked most recently. Flashy gives her Flash three charges and Flashbang makes every one of those Flashes explode for damage and a Slow, so a single blink is now an area nuke plus a volley, and Flash 2 hands her a second Flash plus 70 Summoner Haste so the whole bar reloads sooner. Poltergeist bolts on one more Summoner Spell that casts Barrier and Ghost together, so even her panic button is three more missiles. Ionian Boots of Lucidity feed the loop with Summoner Spell Haste, Lich Bane turns the Attack she throws after an Ability into a bonus magic hit while it also marks who the next volley chases, and Rabadon's Deathcap, Shadowflame, Stormsurge and Void Staff make each small magic hit land like a real one. The long-range Paddle Star sniper stops waiting on her star and becomes a machine gun whose trigger is the Summoner bar.",
-      "play": "Attack whoever you want dead first, because the missiles follow the last target you hit. Then empty the bar on top of them, and Flash sideways, not away.",
+      "why": "Zoe stops sniping with Paddle Star and becomes a point-blank blink brawler whose damage comes off her summoner spell keys.",
+      "play": "Portal Jump in, attack, then Flash around the target so each blink fires missiles and leaves a trail. Save Blade Waltz for when they group up.",
       "chef": "2026-10-23",
-      "menu": "off"
+      "how": [
+        [
+          "Spell Thief",
+          "Every summoner spell she casts fires 3 missiles, and she can pick up the spells enemies drop for even more casts."
+        ],
+        [
+          "Augments",
+          "Flashy gives Flash 3 charges and Blade Waltz adds a second summoner spell that blinks up to 8 times, so both keys feed Spell Thief. Earthwake makes every blink leave an exploding trail, Portal Jump included, and Upgrade Sheen adds max Health damage and a heal to Lich Bane's hit."
+        ],
+        [
+          "Items",
+          "Lich Bane loads her next attack after each ability, and Nashor's Tooth adds on-hit damage that Blade Waltz also applies. Ionian Boots of Lucidity bring summoner spell haste, with Cosmic Drive, Riftmaker and Hextech Gunblade for Ability Power."
+        ]
+      ]
     },
     {
       "id": "olaf-health-is-mana",
@@ -363,82 +376,79 @@
       "menu": "off"
     },
     {
-      "id": "skarner-crit-happens",
+      "id": "skarner-impale-in-comparison",
       "champion": "Skarner",
-      "title": "Impact Maxxing",
-      "tagline": "Every spell resets the charge and every wall hit drops a comet",
+      "title": "Impale In Comparison",
+      "tagline": "One ult becomes two, the victims leave with him, and the earthquakes never stop",
       "augments": [
-        "Overloaded",
-        "Ravenous Bind",
-        "Cruelty",
-        "Ultimate Awakening"
+        "Ultimate Revolution",
+        "Ultimate Awakening",
+        "It's Killing Time",
+        "Final Form"
       ],
       "core": 4,
       "items": [
-        "Rylai's Crystal Scepter",
-        "Liandry's Torment",
-        "Riftmaker",
-        "Cosmic Drive",
+        "Sorcerer's Shoes",
+        "Malignance",
         "Rabadon's Deathcap",
-        "Ionian Boots of Lucidity"
+        "Stormsurge",
+        "Cryptbloom",
+        "Cosmic Drive"
       ],
-      "why": "Skarner skips every tank item and turns Ixtal's Impact into a wall-stun loop.",
+      "why": "Skarner drops every tank item for Ability Power and plays an ult mage whose whole build fires off Impale.",
       "how": [
         [
-          "Ixtal's Impact",
-          "He grabs an enemy and carries them, and slamming into a wall stuns them."
+          "Impale",
+          "His ultimate suppresses the enemy champions it hits and drags them wherever he walks, and its damage scales with Ability Power."
         ],
         [
           "Augments",
-          "Overloaded on Ixtal's Impact resets it whenever he casts another ability, and Ultimate Awakening resets everything when he ults. Ravenous Bind on the charge damages and heals on every stun, and Cruelty drops a comet on top."
+          "Ultimate Revolution resets Impale as soon as it ends, so he drags twice in a row, and Final Form gives him a big shield and Move Speed for the walk. It's Killing Time stores 40% of his damage on every enemy for 5 seconds, and Ultimate Awakening refreshes his basic abilities with 300 haste for 15 seconds."
         ],
         [
           "Items",
-          "Rylai's, Liandry's, Riftmaker and Rabadon's make each stun hurt, and Cosmic Drive keeps him moving between walls."
+          "Malignance shortens Impale's cooldown and burns the ground under the victims. Rabadon's Deathcap, Stormsurge, Cryptbloom and Cosmic Drive stack Ability Power, penetration and speed."
         ]
       ],
-      "play": "Charge someone into a wall, cast Q or W, charge the next one.",
-      "chef": "2026-10-27",
-      "menu": "off"
+      "play": "Max Seismic Bastion first. Impale, walk them into your team, Impale again, then spam Seismic Bastion while the haste lasts.",
+      "chef": "2026-10-27"
     },
     {
-      "id": "irelia-forgot-how-to-auto",
+      "id": "irelia-defiant-dance-dance-revolution",
       "champion": "Irelia",
-      "title": "Bladesurge Locked In",
-      "tagline": "Never autos and never stops dashing",
+      "title": "Defiant Dance Dance Revolution",
+      "tagline": "No attack damage, two ults, and she will not stop dancing",
       "augments": [
         "Archmage",
-        "Ethereal Weapon",
-        "Mystic Punch",
-        "Overloaded"
+        "Ultimate Revolution",
+        "Don't Change the Channel"
       ],
-      "core": 4,
+      "core": 3,
       "items": [
-        "Nashor's Tooth",
-        "Wit's End",
+        "Ionian Boots of Lucidity",
         "Rabadon's Deathcap",
-        "Riftmaker",
+        "Cosmic Drive",
+        "Horizon Focus",
         "Zhonya's Hourglass",
-        "Ionian Boots of Lucidity"
+        "Riftmaker"
       ],
-      "why": "Irelia never right-clicks again and becomes an AP caster whose spells are the on-hits.",
+      "why": "Irelia builds pure Ability Power and turns Defiant Dance, the spell everyone taps once, into her main nuke.",
       "how": [
         [
-          "Ionian Fervor",
-          "Stacks Attack Speed every time a spell hits, plus bonus on-hit damage at full stacks."
+          "Defiant Dance",
+          "Her charged strike has her biggest Ability Power ratio, and Ability Power also raises its damage reduction while she charges."
         ],
         [
           "Augments",
-          "Ethereal Weapon makes her abilities apply on-hit, so every one triggers Mystic Punch and cuts her cooldowns. Overloaded on Bladesurge resets it whenever she casts another ability, and Archmage refunds part of a random cooldown with every cast."
+          "Archmage refunds 30% of each cast's base cooldown to another spell, so one Vanguard's Edge can fully reset Defiant Dance, and Ultimate Revolution gives her two in a row. Don't Change the Channel shields her for as long as she charges."
         ],
         [
           "Items",
-          "Nashor's and Wit's End add on-hit damage her spells now deliver. Rabadon's and Riftmaker bring the Ability Power."
+          "Rabadon's Deathcap, Zhonya's Hourglass and Riftmaker stack Ability Power. Cosmic Drive, Horizon Focus and Ionian Boots of Lucidity add haste so she dances more often."
         ]
       ],
-      "play": "Mark targets with Flawless Duet or Vanguard's Edge, then chain Bladesurge through them. Forget your attack button exists.",
-      "chef": "2026-10-28",
-      "menu": "off"
+      "play": "Max Defiant Dance first. Stun with Flawless Duet, charge a full Defiant Dance, then Bladesurge through the marks, since every cast can refund the next dance.",
+      "chef": "2026-10-28"
     },
     {
       "id": "kled-nail-gun-salesman",
@@ -567,43 +577,42 @@
       "menu": "off"
     },
     {
-      "id": "elise-revolving-door",
+      "id": "elise-cocoon-of-steel",
       "champion": "Elise",
-      "title": "Cocoon Maxxing",
-      "tagline": "Every spell resets the stun and the sky drops a comet",
+      "title": "Cocoon of Steel",
+      "tagline": "Every stun is a shield, a bigger health bar and a comet, then the spider walks in",
       "augments": [
-        "Overloaded",
-        "Ravenous Bind",
-        "Echo Cast",
+        "Courage of the Colossus",
+        "Soul Eater",
+        "Impassable",
         "Cruelty"
       ],
       "core": 4,
       "items": [
-        "Rylai's Crystal Scepter",
-        "Liandry's Torment",
-        "Malignance",
-        "Riftmaker",
-        "Cosmic Drive",
-        "Ionian Boots of Lucidity"
+        "Ionian Boots of Lucidity",
+        "Winter's Approach",
+        "Heartsteel",
+        "Spirit Visage",
+        "Jak'Sho, The Protean",
+        "Unending Despair"
       ],
-      "why": "Elise stops assassinating and becomes a Cocoon turret.",
+      "why": "Elise skips every Ability Power item and farms her tank stats off Cocoon before diving in as a spider.",
       "how": [
         [
           "Cocoon",
-          "A long-range stun in human form. Swapping forms counts as casting a spell, so she has more casts than anyone."
+          "Her long-range Human Form stun is the only immobilize in her kit, so it sets off every augment here."
         ],
         [
           "Augments",
-          "Overloaded on Cocoon resets it whenever she casts another ability, and Echo Cast sends a clone to throw a second Cocoon. Each stun triggers Ravenous Bind for damage and healing and Cruelty for a comet."
+          "Each Cocoon gives a Courage of the Colossus shield, permanent Health from Soul Eater and Impassable's Aftershock defenses. Cruelty drops a comet that scales with her max Health."
         ],
         [
           "Items",
-          "Rylai's, Liandry's and Malignance add slows and burns, and Riftmaker heals her through it."
+          "Winter's Approach becomes Fimbulwinter and shields her again on every immobilize, and Spirit Visage makes every shield bigger. Heartsteel, Jak'Sho and Unending Despair add the Health and resistances."
         ]
       ],
-      "play": "Cocoon, cast any spell or swap form, Cocoon again.",
-      "chef": "2026-11-02",
-      "menu": "off"
+      "play": "Max Cocoon first and never dive before it lands. Once it hits, swap to Spider Form, Rappel onto the target and brawl while the shields are up.",
+      "chef": "2026-11-02"
     },
     {
       "id": "cassiopeia-drive-by-serpent",
