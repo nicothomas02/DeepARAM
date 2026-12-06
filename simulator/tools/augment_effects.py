@@ -397,11 +397,12 @@ SPEC = {
     3086: {"effects": {"trig_on": ABILITY, "trig_cd": lvl("{4b11fb1c}"), "trig_type": MAGIC,
                        "trig_radius": dv("AoE_Radius"), "trig_": calc("Calc_Damage"), "trig_onhit": 0.4, "trig_onhit_times": 4},
            "note": "the hive's damage lands at once, with its 4 on-hit applications at 40% (wiki); its slow isn't modeled"},
-    3049: {"effects": {"trig_on": ATTACK, "trig_cd": dv("Cooldown"), "trig_type": PHYS,
+    3049: {"effects": {"trig_on": ATTACK, "trig_cast_window": dv("Cooldown"), "trig_type": PHYS,
                        "trig_radius": dv("AOEStartSize"), "trig_radius_per_armor": dv("AOEScalePercentPerArmor"),
                        "trig_": calc("ArmorDamage")},
-           "note": "the empowered attack comes on its 10 s cooldown (you cast an ability by then); the area grows "
-                   "0.5% per armor (game files AOEScalePercentPerArmor, read as its radius)"},
+           "note": "the next attack within 10 s of an ability cast is empowered, with no cooldown (the game file names "
+                   "that 10 s window Cooldown; wiki and client text: 'your next basic attack within 10 seconds'); the "
+                   "area grows 0.5% per armor (game files AOEScalePercentPerArmor, read as its radius)"},
     3088: {"spell_bind": "any", "effects": {"trig_on": ATTACK, "trig_cd": 5, "trig_type": MAGIC, "trig_": calc("Calc_Damage")},
            "note": "a marked enemy attacked about every 5 s; the cooldown refund isn't modeled"},
     3036: {"stats": {"mana": 250},
