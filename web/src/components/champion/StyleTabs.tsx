@@ -23,6 +23,8 @@ export type BuildTab = {
   score?: number;
   share?: number;
   marks?: { kind: string; parts: TipPart[] }[];
+  /** A projected playstyle: the simulator's best build for a style no player build covers (lib/fun-builds.ts). */
+  projected?: boolean;
   panel: ReactNode;
   /** The Popular side of the tab's DeepBuild | Popular toggle; no toggle without it. `projected`: the other side is the
    *  simulator's untested path, so the button reads Projected with the estimated icon. */
@@ -60,7 +62,7 @@ export default function StyleTabs({ tabs, param }: { tabs: BuildTab[]; param?: s
     <div className="cp-style-tabs" ref={root} data-on={tabs[on]?.key} onClick={goto}>
       <div className="cp-style-tablist" role="tablist">
         {tabs.map((t, i) => (
-          <div key={t.key} className={i === on ? "cp-tab on" : "cp-tab"}>
+          <div key={t.key} className={`cp-tab${i === on ? " on" : ""}${t.projected ? " projected" : ""}`} data-style={t.style ?? undefined}>
             <button type="button" role="tab" id={`build-tab-${t.key}`} aria-selected={i === on} aria-controls={`build-panel-${t.key}`} onClick={() => setOn(i)}>
               {t.style && STYLE_ICON[t.style] && (
                 // eslint-disable-next-line @next/next/no-img-element -- a 16px local icon

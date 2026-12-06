@@ -32,7 +32,7 @@ import { historyPatches } from "@/lib/champion-history";
 import { matchesByPatch } from "@/lib/sample";
 import { closeCall, fewPlayersSpell, FLASH, leading, SPELL_FOLLOWING, SPELL_MIN_GAMES, starterLast } from "@/lib/card-score";
 import { rareSpellWhy } from "@/lib/rare-spells";
-import { ARCH_LABEL, STYLE_ICON } from "@/lib/build-labels";
+import { ANVIL_ICON, ARCH_LABEL, STYLE_ICON } from "@/lib/build-labels";
 import {
   buildOrder,
   buildTabStyles,
@@ -72,8 +72,7 @@ import ShowMore from "@/components/champion/ShowMore";
 import { LazyItems, LazyMates } from "@/components/champion/LazyLists";
 import { MATES_FIRST } from "@/lib/champion-lists";
 import SimTag from "@/components/champion/SimTag";
-import MorePlaystyles from "@/components/champion/MorePlaystyles";
-import { championPlaystyles } from "@/lib/fun-builds";
+import { championPlaystyles, CUE_LABEL, signedPct, VERDICT_LABEL, type FunStyle } from "@/lib/fun-builds";
 import Quests from "@/components/champion/Quests";
 import AugmentTable from "@/components/champion/AugmentTable";
 import SectionRail from "@/components/champion/SectionRail";
@@ -992,6 +991,84 @@ export default async function ChampionPage({
       {s.build?.archmage && archmageTile(s.build.archmage)}
     </>
   );
+  // The champion's other playstyles (fun builds, Nico 2026-12-06: out of the Tier List's Fun builds and the page's More
+  // playstyles, into the build tabs): each style no tab already covers becomes a projected tab after the real ones, with
+  // the simulator's best items, augments and stat anvils and how it fares against the usual build (lib/fun-builds.ts).
+  // A single build (no style of its own on the tab) stands for the style players build.
+  const soleStyle = specs.length === 1 && !specs[0].style ? (p.popularStyle ?? rec?.style ?? null) : null;
+  const covered = new Set<string>([...specs.flatMap((s) => (s.style ? [s.style] : [])), ...(soleStyle ? [soleStyle] : [])]);
+  const funTabs = specs.length ? championPlaystyles(c.alias).filter((f) => !covered.has(f.style)) : [];
+  // The single build gets a name and its marks once projected tabs sit beside it.
+  if (funTabs.length && specs.length === 1 && !specs[0].style) {
+    const style = soleStyle;
+    specs[0] = { ...specs[0], label: style ? (ARCH_LABEL[style] ?? style) : "Recommended", style, score: champScore(style), marks: [{ kind: "recommended", parts: [{ t: "Recommended: the best build by DeepScore." }] }] };
+  }
+  const funPanel = (f: FunStyle) => {
+    const own = { ...info, ...Object.fromEntries(f.items.flatMap((x) => (x.icon && !info[x.id] ? [[x.id, { name: x.name, icon: x.icon }]] : []))) };
+    const compared = f.verdict !== "unrated";
+    return (
+      <>
+        <div className="cp-best cp-best-wide cp-fun">
+          <h4>
+            <T ns={NS}>Full build</T> <Mark kind="estimated" parts={[{ t: "Projected" }, { t: "The simulator's path, not tested in real games yet." }]} />
+          </h4>
+          <div className="cp-build-row">
+            <ol className="cp-icons cp-buy-order">
+              {f.items.map((x, i) => (
+                <li key={`${x.id}-${i}`}>
+                  <ItemIcon id={x.id} info={own} named />
+                </li>
+              ))}
+            </ol>
+          </div>
+          {/* The augments and two stat anvils the simulator gave it; names on hover, focus or tap. */}
+          <p className="cp-rest cp-unlocks cp-fun-augs">
+            <small>
+              <T ns={NS}>Augments</T>
+            </small>
+            {f.augments.map((a, i) =>
+              a.icon ? (
+                <TipButton key={`${a.id}-${i}`} className="cp-unlock" parts={[{ augment: a.id, en: a.name }]}>
+                  <img className="cp-icon round" src={a.icon} alt="" width={28} height={28} loading="lazy" />
+                </TipButton>
+              ) : null,
+            )}
+            {f.anvils.map((a, i) => (
+              <TipButton key={`anvil-${i}`} className="cp-unlock cp-fun-anvil" parts={[{ t: "Anvils" }, { t: a }]}>
+                <img className="cp-icon round" src={ANVIL_ICON} alt="" width={28} height={28} loading="lazy" />
+              </TipButton>
+            ))}
+          </p>
+          {/* Against the champion's usual build at its own best: the average and the best 5% of matchups. */}
+          <div className="cp-mini cp-fun-nums" data-verdict={f.verdict}>
+            <span className={`cp-fun-verdict fv-${f.verdict}`}>
+              <T ns={NS}>{VERDICT_LABEL[f.verdict]}</T>
+            </span>
+            {!compared ? (
+              <small>
+                <T ns={NS}>{"The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with"}</T>
+              </small>
+            ) : f.verdict === "tech" ? (
+              <small>
+                <T ns={NS}>Above the usual build in the simulator, not yet in real games</T>
+              </small>
+            ) : (
+              <>
+                <TipButton className="cp-fun-num" parts={[{ t: "Best matchups: the 5% of enemy teams that suit the build most." }, ...(f.cues.length ? [{ t: "Best against" }, ...f.cues.map((k) => ({ t: CUE_LABEL[k] ?? k }))] : [])]}>
+                  <b className={f.best > 0 ? "up" : undefined}>{signedPct(f.best)}</b> <small><T ns={NS}>best matchups</T></small>
+                </TipButton>
+                <span className="cp-fun-num">
+                  <b className={f.mean < 0 ? "down" : "up"}>{signedPct(f.mean)}</b> <small><T ns={NS}>average</T></small>
+                </span>
+              </>
+            )}
+          </div>
+        </div>
+        {spellsTileOf(true)}
+        {skillTile(bestSkill, true)}
+      </>
+    );
+  };
   const buildTabs: BuildTab[] = specs.map((s) => ({
     key: s.key,
     keys: s.main ? ["recommended"] : undefined,
@@ -1003,6 +1080,15 @@ export default async function ChampionPage({
     panel: cardTiles(s.skill, planOf(s, s.deep), { main: s.main, ownSkill: s.ownSkill }),
     popular: s.popular ? { key: s.main ? "popular" : undefined, projected: s.projected, panel: cardTiles(s.skill, planOf(s, s.popular), { main: s.main, ownSkill: s.ownSkill }) } : undefined,
   }));
+  for (const f of funTabs)
+    buildTabs.push({
+      key: f.style,
+      label: ARCH_LABEL[f.style] ?? f.style,
+      style: f.style,
+      projected: true,
+      marks: [{ kind: "estimated", parts: [{ t: "Projected" }, { t: VERDICT_LABEL[f.verdict] }, { t: "The simulator's path, not tested in real games yet." }] }],
+      panel: funPanel(f),
+    });
   // The glance row follows the card's default tab: its DeepBuild path, starter, skill order and augments.
   const first = specs[0];
   const glanceSkill = first?.skill ?? bestSkill;
@@ -1372,7 +1458,6 @@ export default async function ChampionPage({
               </ShowMore>
             </Panel>
           )}
-          <MorePlaystyles styles={championPlaystyles(alias)} />
           {p.items.length > 0 && (
             <Fold titles={["All items"]}>
               <Panel
