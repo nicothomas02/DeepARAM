@@ -2919,3 +2919,10 @@ button.cp-avoid-tag {
 .cp-fun-num small {
   color: var(--muted);
 }
+.cp-fun-combo {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.cp-fun-combo .cp-fun-num img {
+  vertical-align: middle;
+}

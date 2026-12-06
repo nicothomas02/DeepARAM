@@ -48,33 +48,33 @@
    "off_meta_items": [],
    "item_share": {
     "mercurys": 0,
-    "hubris": 0.6251,
-    "deaths_dance": 0.6335,
-    "endless_hunger": 0.5313,
-    "sundered_sky": 0.3178,
-    "spirit_visage": 0.2279
+    "hubris": 0.6252,
+    "deaths_dance": 0.633,
+    "endless_hunger": 0.5427,
+    "sundered_sky": 0.3131,
+    "spirit_visage": 0.2266
    },
    "aug_pick": {
-    "ravenous_bind": 0.1433,
-    "blunt_force": 0.112,
-    "goredrink": 0.0923,
-    "goliath": 0.0817
+    "ravenous_bind": 0.144,
+    "blunt_force": 0.1121,
+    "goredrink": 0.0917,
+    "goliath": 0.0816
    },
    "vs_usual_best": {
-    "mean": -71.7367629929938,
-    "p95": -67.59889658410611,
-    "p95_lo": -68.39997395154988,
-    "p95_hi": -66.08341119510746,
-    "p50": -71.91101152368758,
-    "p5": -76.00528389754612,
+    "mean": -67.81776442034766,
+    "p95": -63.28720980152571,
+    "p95_lo": -64.21133692704322,
+    "p95_hi": -61.3565568376256,
+    "p50": -68.04313698723637,
+    "p5": -71.97387473428016,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 3054.93,
-     "armor": 101.14,
-     "mr": 54.11,
-     "phys": 0.53,
-     "cc": 1.87,
+     "hp": 3689.25,
+     "armor": 122.5,
+     "mr": 59.4,
+     "phys": 0.33,
+     "cc": 1.93,
      "size": 3.0
     },
     "all_situations": {
@@ -87,17 +87,17 @@
     }
    },
    "raw": {
-    "dps": 1127.3266666666668,
-    "damage": 14364.35,
-    "alive": 12.762666666666666,
-    "healing": 3582.016666666667,
+    "dps": 986.215,
+    "damage": 12672.133333333333,
+    "alive": 12.869166666666667,
+    "healing": 3852.6833333333334,
     "shielding": 0.0,
-    "heal_shield_out": 5761.033333333334,
-    "mitigated": 19458.75
+    "heal_shield_out": 5497.283333333334,
+    "mitigated": 15304.466666666667
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": -4.9
+   "job_loss": 5.7
   },
   "usual_best": {
    "items": [
@@ -109,14 +109,14 @@
     "spirit_visage"
    ],
    "augments": [
-    "ultimate_awakening",
     "overloaded",
-    "archmage",
-    "gift_of_the_drowned"
+    "back_to_basics",
+    "gift_of_the_drowned",
+    "goliath"
    ],
    "anvils": [
-    "shard_g_hp",
-    "shard_g_lethality"
+    "shard_g_ad",
+    "shard_g_hp"
    ],
    "names": {
     "items": [
@@ -128,119 +128,117 @@
      "Spirit Visage"
     ],
     "augments": [
-     "Ultimate Awakening",
      "Overloaded",
-     "Archmage",
-     "Gift of the Drowned"
+     "Back To Basics",
+     "Gift of the Drowned",
+     "Goliath"
     ],
     "anvils": [
-     "Health shard (Gold)",
-     "Lethality shard (Gold)"
+     "Attack Damage shard (Gold)",
+     "Health shard (Gold)"
     ]
    },
    "off_meta_items": [],
    "item_share": {
     "mercurys": 0,
-    "hubris": 0.6251,
-    "deaths_dance": 0.6335,
-    "endless_hunger": 0.5313,
-    "sundered_sky": 0.3178,
-    "spirit_visage": 0.2279
+    "hubris": 0.6252,
+    "deaths_dance": 0.633,
+    "endless_hunger": 0.5427,
+    "sundered_sky": 0.3131,
+    "spirit_visage": 0.2266
    },
    "aug_pick": {
-    "ultimate_awakening": 0.029,
-    "overloaded": 0.0395,
-    "archmage": 0.0147,
-    "gift_of_the_drowned": 0.021
+    "overloaded": 0.0392,
+    "back_to_basics": 0.0154,
+    "gift_of_the_drowned": 0.0204,
+    "goliath": 0.0816
    },
    "vs_usual_best": null,
    "raw": {
-    "dps": 4008.6283333333336,
-    "damage": 53984.433333333334,
-    "alive": 13.452333333333334,
-    "healing": 2996.7166666666667,
+    "dps": 3079.4100000000003,
+    "damage": 37525.96666666667,
+    "alive": 12.173833333333333,
+    "healing": 2435.983333333333,
     "shielding": 0.0,
-    "heal_shield_out": 5070.266666666666,
-    "mitigated": 16255.066666666668
+    "heal_shield_out": 4335.933333333333,
+    "mitigated": 9957.716666666667
    },
    "theme": null,
    "approx_augments": [],
    "job_loss": null
   },
-  "style:ap": {
+  "fun:one_hit_wonder+ultimate_awakening": {
    "items": [
     "mercurys",
+    "seryldas",
+    "deaths_dance",
+    "axiom_arc",
     "lord_dominiks",
-    "nashors",
-    "rite_of_ruin",
-    "gunblade",
-    "riftmaker"
+    "umbral_glaive"
    ],
    "augments": [
-    "overloaded",
-    "mystic_punch",
+    "one_hit_wonder",
     "ultimate_awakening",
-    "jeweled_gauntlet"
+    "overloaded",
+    "recursion"
    ],
    "anvils": [
-    "shard_g_ad",
+    "shard_g_ah",
     "shard_g_ah"
    ],
    "names": {
     "items": [
      "Mercury's Treads",
+     "Serylda's Grudge",
+     "Death's Dance",
+     "Axiom Arc",
      "Lord Dominik's Regards",
-     "Nashor's Tooth",
-     "Rite of Ruin",
-     "Hextech Gunblade",
-     "Riftmaker"
+     "Umbral Glaive"
     ],
     "augments": [
-     "Overloaded",
-     "Mystic Punch",
+     "One Hit Wonder",
      "Ultimate Awakening",
-     "Jeweled Gauntlet"
+     "Overloaded",
+     "Recursion"
     ],
     "anvils": [
-     "Attack Damage shard (Gold)",
+     "Ability Haste shard (Gold)",
      "Ability Haste shard (Gold)"
     ]
    },
    "off_meta_items": [
-    "nashors",
-    "rite_of_ruin",
-    "gunblade",
-    "riftmaker"
+    "axiom_arc",
+    "umbral_glaive"
    ],
    "item_share": {
     "mercurys": 0,
-    "lord_dominiks": 0.0672,
-    "nashors": 0,
-    "rite_of_ruin": 0,
-    "gunblade": 0,
-    "riftmaker": 0
+    "seryldas": 0.0649,
+    "deaths_dance": 0.633,
+    "axiom_arc": 0.0257,
+    "lord_dominiks": 0.0685,
+    "umbral_glaive": 0.0004
    },
    "aug_pick": {
-    "overloaded": 0.0395,
-    "mystic_punch": 0.0141,
-    "ultimate_awakening": 0.029,
-    "jeweled_gauntlet": 0.0632
+    "one_hit_wonder": 0.0819,
+    "ultimate_awakening": 0.0292,
+    "overloaded": 0.0392,
+    "recursion": 0.0645
    },
    "vs_usual_best": {
-    "mean": -14.536185958278445,
-    "p95": -1.2211361382632124,
-    "p95_lo": -3.6418394532607423,
-    "p95_hi": 3.545845272206316,
-    "p50": -17.07686270112688,
-    "p5": -24.86840868502679,
-    "win_share": 0.03333333333333333,
+    "mean": 33.53165698046993,
+    "p95": 70.80682665730704,
+    "p95_lo": 64.95802334311654,
+    "p95_hi": 101.45328489050365,
+    "p50": 27.047292743203766,
+    "p5": 2.73438790000331,
+    "win_share": 0.9666666666666667,
     "n": 120,
     "top_situations": {
-     "hp": 5750.07,
-     "armor": 170.48,
-     "mr": 81.19,
-     "phys": 0.3,
-     "cc": 1.8,
+     "hp": 6604.64,
+     "armor": 178.94,
+     "mr": 96.33,
+     "phys": 0.43,
+     "cc": 1.93,
      "size": 3.0
     },
     "all_situations": {
@@ -253,92 +251,100 @@
     }
    },
    "raw": {
-    "dps": 3412.355,
-    "damage": 40794.183333333334,
-    "alive": 11.921666666666665,
-    "healing": 1591.85,
-    "shielding": 2230.6666666666665,
-    "heal_shield_out": 8335.433333333332,
-    "mitigated": 12402.35
+    "dps": 4080.1216666666664,
+    "damage": 50430.21666666667,
+    "alive": 12.284500000000001,
+    "healing": 2442.4666666666667,
+    "shielding": 0.0,
+    "heal_shield_out": 4536.316666666667,
+    "mitigated": 8488.483333333334
    },
-   "theme": null,
-   "approx_augments": [],
-   "job_loss": -11.1,
-   "verdict": "close"
+   "theme": {
+    "without": [
+     "overloaded",
+     "recursion",
+     "back_to_basics",
+     "jeweled_gauntlet"
+    ],
+    "adds": 17.0
+   },
+   "approx_augments": [
+    "one_hit_wonder"
+   ],
+   "job_loss": 1.0,
+   "verdict": "tech"
   },
-  "style:onhit": {
+  "only:one_hit_wonder|one_hit_wonder+ultimate_awakening": {
    "items": [
     "mercurys",
     "seryldas",
-    "kraken",
-    "gunblade",
-    "botrk",
-    "terminus"
+    "deaths_dance",
+    "axiom_arc",
+    "lord_dominiks",
+    "umbral_glaive"
    ],
    "augments": [
-    "ultimate_awakening",
+    "one_hit_wonder",
     "overloaded",
-    "mystic_punch",
-    "scopiest_weapons"
+    "recursion",
+    "back_to_basics"
    ],
    "anvils": [
-    "shard_g_lethality",
-    "shard_g_might"
+    "shard_g_ah",
+    "shard_g_ah"
    ],
    "names": {
     "items": [
      "Mercury's Treads",
      "Serylda's Grudge",
-     "Kraken Slayer",
-     "Hextech Gunblade",
-     "Blade of The Ruined King",
-     "Terminus"
+     "Death's Dance",
+     "Axiom Arc",
+     "Lord Dominik's Regards",
+     "Umbral Glaive"
     ],
     "augments": [
-     "Ultimate Awakening",
+     "One Hit Wonder",
      "Overloaded",
-     "Mystic Punch",
-     "Scopiest Weapons"
+     "Recursion",
+     "Back To Basics"
     ],
     "anvils": [
-     "Lethality shard (Gold)",
-     "Might shard (Gold)"
+     "Ability Haste shard (Gold)",
+     "Ability Haste shard (Gold)"
     ]
    },
    "off_meta_items": [
-    "kraken",
-    "gunblade",
-    "botrk",
-    "terminus"
+    "axiom_arc",
+    "umbral_glaive"
    ],
    "item_share": {
     "mercurys": 0,
     "seryldas": 0.0649,
-    "kraken": 0.0008,
-    "gunblade": 0,
-    "botrk": 0.0061,
-    "terminus": 0.0003
+    "deaths_dance": 0.633,
+    "axiom_arc": 0.0257,
+    "lord_dominiks": 0.0685,
+    "umbral_glaive": 0.0004
    },
    "aug_pick": {
-    "ultimate_awakening": 0.029,
-    "overloaded": 0.0395,
-    "mystic_punch": 0.0141,
-    "scopiest_weapons": 0.0066
+    "one_hit_wonder": 0.0819,
+    "overloaded": 0.0392,
+    "recursion": 0.0645,
+    "back_to_basics": 0.0154
    },
    "vs_usual_best": {
-    "mean": -8.477972291258292,
-    "p95": 7.163892445582598,
-    "p95_lo": 4.723855008572131,
-    "p95_hi": 9.324065196548403,
-    "p50": -10.835557928457018,
-    "p5": -17.35756879086141,
-    "win_share": 0.15,
+    "mean": 40.54113239551248,
+    "p95": 85.86615827059167,
+    "p95_lo": 81.72709923664121,
+    "p95_hi": 104.77317422752574,
+    "p50": 33.44165349259325,
+    "p5": 3.48034481525199,
+    "win_share": 1.0,
     "n": 120,
     "top_situations": {
-     "hp": 5750.07,
-     "armor": 170.48,
-     "mr": 81.19,
-     "phys": 0.3,
+     "hp": 6823.89,
+     "armor": 172.57,
+     "mr": 94.84,
+     "phys": 0.37,
      "cc": 1.8,
      "size": 3.0
     },
@@ -352,90 +358,186 @@
     }
    },
    "raw": {
-    "dps": 3646.8799999999997,
-    "damage": 42247.21666666667,
-    "alive": 11.561,
-    "healing": 3049.4666666666667,
+    "dps": 4291.321666666667,
+    "damage": 52084.61666666667,
+    "alive": 12.077333333333334,
+    "healing": 2333.65,
     "shielding": 0.0,
-    "heal_shield_out": 0.0,
-    "mitigated": 9642.9
+    "heal_shield_out": 4159.616666666667,
+    "mitigated": 8351.85
    },
    "theme": null,
-   "approx_augments": [],
-   "job_loss": -13.8,
-   "verdict": "high-ceiling"
+   "approx_augments": [
+    "one_hit_wonder"
+   ],
+   "job_loss": -0.7
   },
-  "style:crit": {
+  "only:ultimate_awakening|one_hit_wonder+ultimate_awakening": {
    "items": [
-    "berserkers",
-    "lord_dominiks",
+    "mercurys",
+    "seryldas",
+    "deaths_dance",
     "axiom_arc",
-    "collector",
-    "infinity_edge",
-    "essence_reaver"
+    "lord_dominiks",
+    "umbral_glaive"
    ],
    "augments": [
     "ultimate_awakening",
-    "archmage",
     "overloaded",
-    "jeweled_gauntlet"
+    "recursion",
+    "scopiest_weapons"
    ],
    "anvils": [
-    "shard_g_crit",
-    "shard_g_lethality"
+    "shard_g_ah",
+    "shard_g_ah"
    ],
    "names": {
     "items": [
-     "Berserker's Greaves",
-     "Lord Dominik's Regards",
+     "Mercury's Treads",
+     "Serylda's Grudge",
+     "Death's Dance",
      "Axiom Arc",
-     "The Collector",
-     "Infinity Edge",
-     "Essence Reaver"
+     "Lord Dominik's Regards",
+     "Umbral Glaive"
     ],
     "augments": [
      "Ultimate Awakening",
-     "Archmage",
      "Overloaded",
-     "Jeweled Gauntlet"
+     "Recursion",
+     "Scopiest Weapons"
     ],
     "anvils": [
-     "Critical shard (Gold)",
-     "Lethality shard (Gold)"
+     "Ability Haste shard (Gold)",
+     "Ability Haste shard (Gold)"
     ]
    },
    "off_meta_items": [
     "axiom_arc",
-    "essence_reaver"
+    "umbral_glaive"
    ],
    "item_share": {
-    "berserkers": 0,
-    "lord_dominiks": 0.0672,
-    "axiom_arc": 0.0253,
-    "collector": 0.0731,
-    "infinity_edge": 0.0681,
-    "essence_reaver": 0.0027
+    "mercurys": 0,
+    "seryldas": 0.0649,
+    "deaths_dance": 0.633,
+    "axiom_arc": 0.0257,
+    "lord_dominiks": 0.0685,
+    "umbral_glaive": 0.0004
    },
    "aug_pick": {
-    "ultimate_awakening": 0.029,
-    "archmage": 0.0147,
-    "overloaded": 0.0395,
-    "jeweled_gauntlet": 0.0632
+    "ultimate_awakening": 0.0292,
+    "overloaded": 0.0392,
+    "recursion": 0.0645,
+    "scopiest_weapons": 0.0065
    },
    "vs_usual_best": {
-    "mean": 22.763402518998173,
-    "p95": 49.07210653067007,
-    "p95_lo": 44.21073196144831,
-    "p95_hi": 51.34483956909535,
-    "p50": 19.66772468616853,
-    "p5": 6.5258519529659775,
-    "win_share": 0.9833333333333333,
+    "mean": 3.0090848776401087,
+    "p95": 21.274288688410834,
+    "p95_lo": 13.00757331614566,
+    "p95_hi": 27.670776115474037,
+    "p50": 3.8611940758074947,
+    "p5": -11.43845613276394,
+    "win_share": 0.6166666666666667,
     "n": 120,
     "top_situations": {
-     "hp": 6608.08,
-     "armor": 185.12,
-     "mr": 99.22,
-     "phys": 0.53,
+     "hp": 6537.81,
+     "armor": 175.38,
+     "mr": 87.16,
+     "phys": 0.4,
+     "cc": 1.93,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4444.06,
+     "armor": 140.39,
+     "mr": 84.75,
+     "phys": 0.51,
+     "cc": 1.83,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 3150.2433333333333,
+    "damage": 39037.78333333333,
+    "alive": 12.358666666666666,
+    "healing": 2643.4,
+    "shielding": 0.0,
+    "heal_shield_out": 3607.0,
+    "mitigated": 8720.4
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": 1.5
+  },
+  "fun:back_to_basics+jeweled_gauntlet": {
+   "items": [
+    "ionian",
+    "lord_dominiks",
+    "axiom_arc",
+    "endless_hunger",
+    "shojin",
+    "seryldas"
+   ],
+   "augments": [
+    "back_to_basics",
+    "jeweled_gauntlet",
+    "archmage",
+    "gift_of_the_drowned"
+   ],
+   "anvils": [
+    "shard_g_ah",
+    "shard_g_ah"
+   ],
+   "names": {
+    "items": [
+     "Ionian Boots of Lucidity",
+     "Lord Dominik's Regards",
+     "Axiom Arc",
+     "Endless Hunger",
+     "Spear of Shojin",
+     "Serylda's Grudge"
+    ],
+    "augments": [
+     "Back To Basics",
+     "Jeweled Gauntlet",
+     "Archmage",
+     "Gift of the Drowned"
+    ],
+    "anvils": [
+     "Ability Haste shard (Gold)",
+     "Ability Haste shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "axiom_arc"
+   ],
+   "item_share": {
+    "ionian": 0,
+    "lord_dominiks": 0.0685,
+    "axiom_arc": 0.0257,
+    "endless_hunger": 0.5427,
+    "shojin": 0.214,
+    "seryldas": 0.0649
+   },
+   "aug_pick": {
+    "back_to_basics": 0.0154,
+    "jeweled_gauntlet": 0.0643,
+    "archmage": 0.0145,
+    "gift_of_the_drowned": 0.0204
+   },
+   "vs_usual_best": {
+    "mean": 25.129811594030926,
+    "p95": 48.341721942601914,
+    "p95_lo": 43.06146623963498,
+    "p95_hi": 60.353053435114504,
+    "p50": 20.222983599191167,
+    "p5": 10.401688307042956,
+    "win_share": 1.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 6375.31,
+     "armor": 180.88,
+     "mr": 97.5,
+     "phys": 0.33,
      "cc": 1.87,
      "size": 3.0
     },
@@ -449,36 +551,44 @@
     }
    },
    "raw": {
-    "dps": 4903.028333333334,
-    "damage": 56081.666666666664,
-    "alive": 11.388333333333332,
-    "healing": 2818.2,
+    "dps": 3828.4183333333335,
+    "damage": 43028.333333333336,
+    "alive": 11.217833333333335,
+    "healing": 2628.8333333333335,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "mitigated": 8753.0
+    "mitigated": 3598.866666666667
    },
-   "theme": null,
+   "theme": {
+    "without": [
+     "archmage",
+     "gift_of_the_drowned",
+     "back_to_basics",
+     "goliath"
+    ],
+    "adds": -7.4
+   },
    "approx_augments": [],
-   "job_loss": -15.1,
-   "verdict": "tech, gives up its role job"
+   "job_loss": -7.7,
+   "verdict": "tech, theme unused"
   },
-  "style:lethality": {
+  "only:back_to_basics|back_to_basics+jeweled_gauntlet": {
    "items": [
     "ionian",
     "lord_dominiks",
     "axiom_arc",
     "endless_hunger",
-    "seryldas",
-    "hubris"
+    "shojin",
+    "seryldas"
    ],
    "augments": [
-    "archmage",
     "back_to_basics",
-    "overloaded",
-    "blunt_force"
+    "archmage",
+    "gift_of_the_drowned",
+    "goliath"
    ],
    "anvils": [
-    "shard_g_lethality",
+    "shard_g_ah",
     "shard_g_ah"
    ],
    "names": {
@@ -487,17 +597,17 @@
      "Lord Dominik's Regards",
      "Axiom Arc",
      "Endless Hunger",
-     "Serylda's Grudge",
-     "Hubris"
+     "Spear of Shojin",
+     "Serylda's Grudge"
     ],
     "augments": [
-     "Archmage",
      "Back To Basics",
-     "Overloaded",
-     "Blunt Force"
+     "Archmage",
+     "Gift of the Drowned",
+     "Goliath"
     ],
     "anvils": [
-     "Lethality shard (Gold)",
+     "Ability Haste shard (Gold)",
      "Ability Haste shard (Gold)"
     ]
    },
@@ -506,32 +616,127 @@
    ],
    "item_share": {
     "ionian": 0,
-    "lord_dominiks": 0.0672,
-    "axiom_arc": 0.0253,
-    "endless_hunger": 0.5313,
-    "seryldas": 0.0649,
-    "hubris": 0.6251
+    "lord_dominiks": 0.0685,
+    "axiom_arc": 0.0257,
+    "endless_hunger": 0.5427,
+    "shojin": 0.214,
+    "seryldas": 0.0649
    },
    "aug_pick": {
-    "archmage": 0.0147,
-    "back_to_basics": 0.0152,
-    "overloaded": 0.0395,
-    "blunt_force": 0.112
+    "back_to_basics": 0.0154,
+    "archmage": 0.0145,
+    "gift_of_the_drowned": 0.0204,
+    "goliath": 0.0816
    },
    "vs_usual_best": {
-    "mean": 54.1469841977051,
-    "p95": 94.13892445582586,
-    "p95_lo": 87.76419487730611,
-    "p95_hi": 101.67729140104828,
-    "p50": 46.69583369077237,
-    "p5": 29.743516057188014,
+    "mean": 30.222333034127374,
+    "p95": 65.98446718442719,
+    "p95_lo": 61.42039961327745,
+    "p95_hi": 75.47709923664124,
+    "p50": 20.56159970825988,
+    "p5": 9.04245806059305,
     "win_share": 1.0,
     "n": 120,
     "top_situations": {
-     "hp": 7014.22,
-     "armor": 185.07,
-     "mr": 98.87,
-     "phys": 0.47,
+     "hp": 5898.9,
+     "armor": 171.19,
+     "mr": 85.79,
+     "phys": 0.27,
+     "cc": 1.87,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4444.06,
+     "armor": 140.39,
+     "mr": 84.75,
+     "phys": 0.51,
+     "cc": 1.83,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 3967.8566666666666,
+    "damage": 44819.38333333333,
+    "alive": 11.266333333333334,
+    "healing": 2651.233333333333,
+    "shielding": 0.0,
+    "heal_shield_out": 0.0,
+    "mitigated": 3611.1666666666665
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": -7.3
+  },
+  "only:jeweled_gauntlet|back_to_basics+jeweled_gauntlet": {
+   "items": [
+    "ionian",
+    "lord_dominiks",
+    "axiom_arc",
+    "endless_hunger",
+    "shojin",
+    "seryldas"
+   ],
+   "augments": [
+    "jeweled_gauntlet",
+    "archmage",
+    "gift_of_the_drowned",
+    "ultimate_awakening"
+   ],
+   "anvils": [
+    "shard_g_ah",
+    "shard_g_ah"
+   ],
+   "names": {
+    "items": [
+     "Ionian Boots of Lucidity",
+     "Lord Dominik's Regards",
+     "Axiom Arc",
+     "Endless Hunger",
+     "Spear of Shojin",
+     "Serylda's Grudge"
+    ],
+    "augments": [
+     "Jeweled Gauntlet",
+     "Archmage",
+     "Gift of the Drowned",
+     "Ultimate Awakening"
+    ],
+    "anvils": [
+     "Ability Haste shard (Gold)",
+     "Ability Haste shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "axiom_arc"
+   ],
+   "item_share": {
+    "ionian": 0,
+    "lord_dominiks": 0.0685,
+    "axiom_arc": 0.0257,
+    "endless_hunger": 0.5427,
+    "shojin": 0.214,
+    "seryldas": 0.0649
+   },
+   "aug_pick": {
+    "jeweled_gauntlet": 0.0643,
+    "archmage": 0.0145,
+    "gift_of_the_drowned": 0.0204,
+    "ultimate_awakening": 0.0292
+   },
+   "vs_usual_best": {
+    "mean": 8.003770633075053,
+    "p95": 30.23735357346553,
+    "p95_lo": 25.762178384511202,
+    "p95_hi": 30.707841776544065,
+    "p50": 3.5359853223250637,
+    "p5": -8.724112029187669,
+    "win_share": 0.7,
+    "n": 120,
+    "top_situations": {
+     "hp": 6604.64,
+     "armor": 178.94,
+     "mr": 96.33,
+     "phys": 0.43,
      "cc": 1.93,
      "size": 3.0
     },
@@ -545,33 +750,32 @@
     }
    },
    "raw": {
-    "dps": 6141.320000000001,
-    "damage": 73868.28333333334,
-    "alive": 11.968333333333334,
-    "healing": 2851.1666666666665,
+    "dps": 3307.8316666666665,
+    "damage": 36600.61666666667,
+    "alive": 11.032666666666668,
+    "healing": 2727.883333333333,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "mitigated": 9264.75
+    "mitigated": 3665.6833333333334
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": -10.8,
-   "verdict": "tech"
+   "job_loss": -9.2
   },
-  "style:fighter": {
+  "style:ap": {
    "items": [
     "mercurys",
-    "hullbreaker",
-    "axiom_arc",
-    "black_cleaver",
-    "shojin",
-    "steraks"
+    "lord_dominiks",
+    "rite_of_ruin",
+    "liandrys",
+    "riftmaker",
+    "gunblade"
    ],
    "augments": [
-    "ultimate_awakening",
-    "gift_of_the_drowned",
+    "cant_touch_this",
     "overloaded",
-    "archmage"
+    "ultimate_awakening",
+    "goliath"
    ],
    "anvils": [
     "shard_g_ad",
@@ -580,17 +784,17 @@
    "names": {
     "items": [
      "Mercury's Treads",
-     "Hullbreaker",
-     "Axiom Arc",
-     "Black Cleaver",
-     "Spear of Shojin",
-     "Sterak's Gage"
+     "Lord Dominik's Regards",
+     "Rite of Ruin",
+     "Liandry's Torment",
+     "Riftmaker",
+     "Hextech Gunblade"
     ],
     "augments": [
-     "Ultimate Awakening",
-     "Gift of the Drowned",
+     "Can't Touch This",
      "Overloaded",
-     "Archmage"
+     "Ultimate Awakening",
+     "Goliath"
     ],
     "anvils": [
      "Attack Damage shard (Gold)",
@@ -598,38 +802,39 @@
     ]
    },
    "off_meta_items": [
-    "hullbreaker",
-    "axiom_arc",
-    "black_cleaver"
+    "rite_of_ruin",
+    "liandrys",
+    "riftmaker",
+    "gunblade"
    ],
    "item_share": {
     "mercurys": 0,
-    "hullbreaker": 0.0004,
-    "axiom_arc": 0.0253,
-    "black_cleaver": 0.0429,
-    "shojin": 0.2161,
-    "steraks": 0.0849
+    "lord_dominiks": 0.0685,
+    "rite_of_ruin": 0.0001,
+    "liandrys": 0,
+    "riftmaker": 0.0001,
+    "gunblade": 0
    },
    "aug_pick": {
-    "ultimate_awakening": 0.029,
-    "gift_of_the_drowned": 0.021,
-    "overloaded": 0.0395,
-    "archmage": 0.0147
+    "cant_touch_this": 0.0153,
+    "overloaded": 0.0392,
+    "ultimate_awakening": 0.0292,
+    "goliath": 0.0816
    },
    "vs_usual_best": {
-    "mean": 21.110331843910764,
-    "p95": 42.54032770227361,
-    "p95_lo": 37.60090248182502,
-    "p95_hi": 46.168012466355,
-    "p50": 17.833305221560902,
-    "p5": 5.982391235768159,
-    "win_share": 1.0,
+    "mean": -46.8497469202192,
+    "p95": -40.11103400416377,
+    "p95_lo": -40.90799226554947,
+    "p95_hi": -31.492124775150277,
+    "p50": -47.89254971801721,
+    "p5": -54.23630948763143,
+    "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 7014.22,
-     "armor": 185.07,
-     "mr": 98.87,
-     "phys": 0.47,
+     "hp": 6537.81,
+     "armor": 175.38,
+     "mr": 87.16,
+     "phys": 0.4,
      "cc": 1.93,
      "size": 3.0
     },
@@ -643,91 +848,93 @@
     }
    },
    "raw": {
-    "dps": 4842.005,
-    "damage": 56532.0,
-    "alive": 11.631666666666666,
-    "healing": 2810.4166666666665,
-    "shielding": 0.0,
-    "heal_shield_out": 0.0,
-    "mitigated": 9324.9
+    "dps": 1628.7050000000002,
+    "damage": 20740.8,
+    "alive": 12.727333333333332,
+    "healing": 2209.85,
+    "shielding": 1765.1333333333334,
+    "heal_shield_out": 3335.766666666667,
+    "mitigated": 13685.983333333334
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": -13.3,
-   "verdict": "tech"
+   "job_loss": 4.7,
+   "verdict": "behind"
   },
-  "style:tank": {
+  "style:onhit": {
    "items": [
-    "sorcerers",
+    "mercurys",
     "lord_dominiks",
-    "force_of_nature",
-    "steraks",
-    "riftmaker",
-    "heartsteel"
+    "botrk",
+    "terminus",
+    "rageblade",
+    "kraken"
    ],
    "augments": [
-    "ultimate_awakening",
-    "overloaded",
-    "gift_of_the_drowned",
-    "archmage"
+    "goliath",
+    "scopiest_weapons",
+    "blunt_force",
+    "circle_of_death"
    ],
    "anvils": [
-    "shard_g_ad",
-    "shard_g_might"
+    "shard_g_lethality",
+    "shard_g_lethality"
    ],
    "names": {
     "items": [
-     "Sorcerer's Shoes",
+     "Mercury's Treads",
      "Lord Dominik's Regards",
-     "Force of Nature",
-     "Sterak's Gage",
-     "Riftmaker",
-     "Heartsteel"
+     "Blade of The Ruined King",
+     "Terminus",
+     "Guinsoo's Rageblade",
+     "Kraken Slayer"
     ],
     "augments": [
-     "Ultimate Awakening",
-     "Overloaded",
-     "Gift of the Drowned",
-     "Archmage"
+     "Goliath",
+     "Scopiest Weapons",
+     "Blunt Force",
+     "Circle of Death"
     ],
     "anvils": [
-     "Attack Damage shard (Gold)",
-     "Might shard (Gold)"
+     "Lethality shard (Gold)",
+     "Lethality shard (Gold)"
     ]
    },
    "off_meta_items": [
-    "force_of_nature",
-    "riftmaker"
+    "botrk",
+    "terminus",
+    "rageblade",
+    "kraken"
    ],
    "item_share": {
-    "sorcerers": 0,
-    "lord_dominiks": 0.0672,
-    "force_of_nature": 0.0099,
-    "steraks": 0.0849,
-    "riftmaker": 0,
-    "heartsteel": 0.181
+    "mercurys": 0,
+    "lord_dominiks": 0.0685,
+    "botrk": 0.0058,
+    "terminus": 0.0004,
+    "rageblade": 0.0006,
+    "kraken": 0.0008
    },
    "aug_pick": {
-    "ultimate_awakening": 0.029,
-    "overloaded": 0.0395,
-    "gift_of_the_drowned": 0.021,
-    "archmage": 0.0147
+    "goliath": 0.0816,
+    "scopiest_weapons": 0.0065,
+    "blunt_force": 0.1121,
+    "circle_of_death": 0.0382
    },
    "vs_usual_best": {
-    "mean": -3.997028319222437,
-    "p95": 13.58140784524451,
-    "p95_lo": 11.86587069731997,
-    "p95_hi": 19.328516787080318,
-    "p50": -8.015212604729626,
-    "p5": -19.11869996311645,
-    "win_share": 0.36666666666666664,
+    "mean": -26.74392759271175,
+    "p95": -10.42537806143301,
+    "p95_lo": -16.04535242909296,
+    "p95_hi": -5.190985333280329,
+    "p50": -27.64433206911082,
+    "p5": -39.225467862395114,
+    "win_share": 0.016666666666666666,
     "n": 120,
     "top_situations": {
-     "hp": 6811.32,
-     "armor": 178.91,
-     "mr": 98.14,
-     "phys": 0.4,
-     "cc": 1.8,
+     "hp": 5898.9,
+     "armor": 171.19,
+     "mr": 85.79,
+     "phys": 0.27,
+     "cc": 1.87,
      "size": 3.0
     },
     "all_situations": {
@@ -740,19 +947,406 @@
     }
    },
    "raw": {
-    "dps": 3830.8033333333337,
-    "damage": 43891.25,
-    "alive": 11.43,
-    "healing": 2724.75,
+    "dps": 2234.7516666666666,
+    "damage": 25190.616666666665,
+    "alive": 11.258166666666666,
+    "healing": 3302.616666666667,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "mitigated": 9830.033333333333
+    "mitigated": 5360.033333333334
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": -14.7,
+   "job_loss": -7.4,
+   "verdict": "behind"
+  },
+  "style:crit": {
+   "items": [
+    "mercurys",
+    "profane_hydra",
+    "lord_dominiks",
+    "atmas",
+    "collector",
+    "infinity_edge"
+   ],
+   "augments": [
+    "goliath",
+    "scopier_weapons",
+    "circle_of_death",
+    "ultimate_awakening"
+   ],
+   "anvils": [
+    "shard_g_ad",
+    "shard_g_lethality"
+   ],
+   "names": {
+    "items": [
+     "Mercury's Treads",
+     "Profane Hydra",
+     "Lord Dominik's Regards",
+     "Atma's Reckoning",
+     "The Collector",
+     "Infinity Edge"
+    ],
+    "augments": [
+     "Goliath",
+     "Scopier Weapons",
+     "Circle of Death",
+     "Ultimate Awakening"
+    ],
+    "anvils": [
+     "Attack Damage shard (Gold)",
+     "Lethality shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "profane_hydra",
+    "atmas"
+   ],
+   "item_share": {
+    "mercurys": 0,
+    "profane_hydra": 0.0071,
+    "lord_dominiks": 0.0685,
+    "atmas": 0.0024,
+    "collector": 0.0735,
+    "infinity_edge": 0.0684
+   },
+   "aug_pick": {
+    "goliath": 0.0816,
+    "scopier_weapons": 0.0109,
+    "circle_of_death": 0.0382,
+    "ultimate_awakening": 0.0292
+   },
+   "vs_usual_best": {
+    "mean": -6.916318264734373,
+    "p95": 4.87508674531576,
+    "p95_lo": 3.077938818499071,
+    "p95_hi": 5.398040615065214,
+    "p50": -7.58724820699358,
+    "p5": -16.430617871236286,
+    "win_share": 0.2,
+    "n": 120,
+    "top_situations": {
+     "hp": 3892.72,
+     "armor": 118.75,
+     "mr": 59.79,
+     "phys": 0.47,
+     "cc": 1.87,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4444.06,
+     "armor": 140.39,
+     "mr": 84.75,
+     "phys": 0.51,
+     "cc": 1.83,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 2853.315,
+    "damage": 34498.26666666667,
+    "alive": 12.091166666666668,
+    "healing": 3784.516666666667,
+    "shielding": 0.0,
+    "heal_shield_out": 0.0,
+    "mitigated": 6384.95
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": -0.6,
    "verdict": "high-ceiling"
+  },
+  "style:lethality": {
+   "items": [
+    "mercurys",
+    "lord_dominiks",
+    "axiom_arc",
+    "youmuus",
+    "hubris",
+    "seryldas"
+   ],
+   "augments": [
+    "ultimate_awakening",
+    "goliath",
+    "jeweled_gauntlet",
+    "overloaded"
+   ],
+   "anvils": [
+    "shard_g_lethality",
+    "shard_g_lethality"
+   ],
+   "names": {
+    "items": [
+     "Mercury's Treads",
+     "Lord Dominik's Regards",
+     "Axiom Arc",
+     "Youmuu's Ghostblade",
+     "Hubris",
+     "Serylda's Grudge"
+    ],
+    "augments": [
+     "Ultimate Awakening",
+     "Goliath",
+     "Jeweled Gauntlet",
+     "Overloaded"
+    ],
+    "anvils": [
+     "Lethality shard (Gold)",
+     "Lethality shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "axiom_arc",
+    "youmuus"
+   ],
+   "item_share": {
+    "mercurys": 0,
+    "lord_dominiks": 0.0685,
+    "axiom_arc": 0.0257,
+    "youmuus": 0.0051,
+    "hubris": 0.6252,
+    "seryldas": 0.0649
+   },
+   "aug_pick": {
+    "ultimate_awakening": 0.0292,
+    "goliath": 0.0816,
+    "jeweled_gauntlet": 0.0643,
+    "overloaded": 0.0392
+   },
+   "vs_usual_best": {
+    "mean": 20.790425589154076,
+    "p95": 48.709083271399514,
+    "p95_lo": 45.80233431165111,
+    "p95_hi": 61.064631178960724,
+    "p50": 12.845681638606955,
+    "p5": -1.9352068954129664,
+    "win_share": 0.9166666666666666,
+    "n": 120,
+    "top_situations": {
+     "hp": 6537.81,
+     "armor": 175.38,
+     "mr": 87.16,
+     "phys": 0.4,
+     "cc": 1.93,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4444.06,
+     "armor": 140.39,
+     "mr": 84.75,
+     "phys": 0.51,
+     "cc": 1.83,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 3691.275,
+    "damage": 44231.5,
+    "alive": 11.935833333333333,
+    "healing": 3232.866666666667,
+    "shielding": 0.0,
+    "heal_shield_out": 0.0,
+    "mitigated": 5333.45
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": -1.8,
+   "verdict": "tech"
+  },
+  "style:fighter": {
+   "items": [
+    "gluttonous",
+    "shojin",
+    "overlords_bloodmail",
+    "lord_dominiks",
+    "steraks",
+    "black_cleaver"
+   ],
+   "augments": [
+    "overloaded",
+    "back_to_basics",
+    "archmage",
+    "circle_of_death"
+   ],
+   "anvils": [
+    "shard_g_lethality",
+    "shard_g_lethality"
+   ],
+   "names": {
+    "items": [
+     "Gluttonous Greaves",
+     "Spear of Shojin",
+     "Overlord's Bloodmail",
+     "Lord Dominik's Regards",
+     "Sterak's Gage",
+     "Black Cleaver"
+    ],
+    "augments": [
+     "Overloaded",
+     "Back To Basics",
+     "Archmage",
+     "Circle of Death"
+    ],
+    "anvils": [
+     "Lethality shard (Gold)",
+     "Lethality shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "black_cleaver"
+   ],
+   "item_share": {
+    "gluttonous": 0,
+    "shojin": 0.214,
+    "overlords_bloodmail": 0.1121,
+    "lord_dominiks": 0.0685,
+    "steraks": 0.0845,
+    "black_cleaver": 0.0423
+   },
+   "aug_pick": {
+    "overloaded": 0.0392,
+    "back_to_basics": 0.0154,
+    "archmage": 0.0145,
+    "circle_of_death": 0.0382
+   },
+   "vs_usual_best": {
+    "mean": 12.456755638781837,
+    "p95": 28.704024982650942,
+    "p95_lo": 24.52604772534348,
+    "p95_hi": 46.396915616677916,
+    "p50": 12.0490680973538,
+    "p5": -3.7431911784243432,
+    "win_share": 0.8333333333333334,
+    "n": 120,
+    "top_situations": {
+     "hp": 6537.81,
+     "armor": 175.38,
+     "mr": 87.16,
+     "phys": 0.4,
+     "cc": 1.93,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4444.06,
+     "armor": 140.39,
+     "mr": 84.75,
+     "phys": 0.51,
+     "cc": 1.83,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 3444.0533333333337,
+    "damage": 43752.48333333333,
+    "alive": 12.677999999999999,
+    "healing": 4008.9333333333334,
+    "shielding": 635.2333333333333,
+    "heal_shield_out": 0.0,
+    "mitigated": 6488.833333333333
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": 4.2,
+   "verdict": "tech"
+  },
+  "style:tank": {
+   "items": [
+    "sorcerers",
+    "titanic",
+    "heartsteel",
+    "overlords_bloodmail",
+    "liandrys",
+    "warmogs"
+   ],
+   "augments": [
+    "goliath",
+    "circle_of_death",
+    "ultimate_awakening",
+    "forged_by_the_master"
+   ],
+   "anvils": [
+    "shard_g_lethality",
+    "shard_g_lethality"
+   ],
+   "names": {
+    "items": [
+     "Sorcerer's Shoes",
+     "Titanic Hydra",
+     "Heartsteel",
+     "Overlord's Bloodmail",
+     "Liandry's Torment",
+     "Warmog's Armor"
+    ],
+    "augments": [
+     "Goliath",
+     "Circle of Death",
+     "Ultimate Awakening",
+     "Forged By The Master"
+    ],
+    "anvils": [
+     "Lethality shard (Gold)",
+     "Lethality shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "titanic",
+    "liandrys"
+   ],
+   "item_share": {
+    "sorcerers": 0,
+    "titanic": 0.0051,
+    "heartsteel": 0.1803,
+    "overlords_bloodmail": 0.1121,
+    "liandrys": 0,
+    "warmogs": 0.0664
+   },
+   "aug_pick": {
+    "goliath": 0.0816,
+    "circle_of_death": 0.0382,
+    "ultimate_awakening": 0.0292,
+    "forged_by_the_master": 0.0212
+   },
+   "vs_usual_best": {
+    "mean": -12.786474819138185,
+    "p95": 1.8031851884350525,
+    "p95_lo": -0.1354804938879739,
+    "p95_hi": 3.6658597164146434,
+    "p50": -14.349901713001966,
+    "p5": -25.609394069334023,
+    "win_share": 0.1,
+    "n": 120,
+    "top_situations": {
+     "hp": 3773.69,
+     "armor": 102.1,
+     "mr": 57.36,
+     "phys": 0.6,
+     "cc": 1.67,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4444.06,
+     "armor": 140.39,
+     "mr": 84.75,
+     "phys": 0.51,
+     "cc": 1.83,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 2682.1316666666667,
+    "damage": 40404.4,
+    "alive": 15.064833333333333,
+    "healing": 7719.533333333334,
+    "shielding": 0.0,
+    "heal_shield_out": 0.0,
+    "mitigated": 11020.683333333332
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": 23.8,
+   "verdict": "close"
   }
  },
- "noise_floor_p95": 3.2569389563426476
+ "noise_floor_p95": 2.458963212872267
 }

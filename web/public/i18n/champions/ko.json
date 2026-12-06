@@ -453,5 +453,13 @@
  "Not compared": "비교 안 함",
  "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "시뮬레이터가 일반 빌드를 같은 방식으로 최적화할 수 없어 같은 조건으로 비교할 대상이 없습니다",
  "Best matchups: the 5% of enemy teams that suit the build most.": "최고의 상대: 빌드에 가장 잘 맞는 상위 5% 적 팀.",
- "{n} styles": "{n}개 스타일"
+ "{n} styles": "{n}개 스타일",
+ "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "{1}의 추가 타격이 적중 시 효과를 적용해서 {2}이(가) 더 자주 발동합니다.",
+ "{1}'s Move Speed feeds {2}'s bonus.": "{1}의 이동 속도가 {2}의 보너스를 키웁니다.",
+ "Combo": "조합",
+ "Both offered": "둘 다 제시",
+ "Only": "하나만",
+ "Built around": "중심 증강",
+ "Average with only this augment of the pair": "쌍 중 이 증강만 있을 때 평균",
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "두 증강이 각각 단독일 때보다 함께 더하는 효과: 시뮬레이션 값을 실제 게임에 맞춰 줄였습니다."
 }

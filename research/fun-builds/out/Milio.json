@@ -48,33 +48,33 @@
    "off_meta_items": [],
    "item_share": {
     "ionian": 0,
-    "moonstone": 0.5316,
-    "whispering_circlet": 0.488,
-    "ardent_censer": 0.3712,
-    "ludens": 0.3884,
-    "dawncore": 0.3138
+    "moonstone": 0.5311,
+    "whispering_circlet": 0.4862,
+    "ardent_censer": 0.3695,
+    "ludens": 0.3858,
+    "dawncore": 0.3192
    },
    "aug_pick": {
-    "first_aid_kit": 0.1231,
-    "recursion": 0.1066,
-    "purist_caster": 0.0876,
-    "archmage": 0.0742
+    "first_aid_kit": 0.1244,
+    "recursion": 0.106,
+    "purist_caster": 0.089,
+    "archmage": 0.0738
    },
    "vs_usual_best": {
-    "mean": -63.7798707329518,
-    "p95": -61.18198385837022,
-    "p95_lo": -61.63154600459002,
-    "p95_hi": -59.65502734539334,
-    "p50": -63.845384871709435,
-    "p5": -66.99004975124379,
+    "mean": -64.77291974389217,
+    "p95": -62.437975521005626,
+    "p95_lo": -62.93827875977978,
+    "p95_hi": -61.76209498446516,
+    "p50": -64.68808529030399,
+    "p5": -67.40345858795995,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 5014.66,
-     "armor": 150.4,
-     "mr": 103.63,
-     "phys": 0.57,
-     "cc": 1.53,
+     "hp": 5165.45,
+     "armor": 157.22,
+     "mr": 97.58,
+     "phys": 0.8,
+     "cc": 2.2,
      "size": 3.0
     },
     "all_situations": {
@@ -87,17 +87,17 @@
     }
    },
    "raw": {
-    "dps": 135.27166666666668,
-    "damage": 1467.0833333333333,
-    "alive": 10.882166666666667,
-    "healing": 290.5,
-    "shielding": 1255.3666666666666,
-    "heal_shield_out": 3950.2833333333333,
-    "mitigated": 4889.366666666667
+    "dps": 201.71833333333333,
+    "damage": 2220.733333333333,
+    "alive": 11.031166666666667,
+    "healing": 310.3666666666667,
+    "shielding": 1250.0666666666666,
+    "heal_shield_out": 3800.0333333333333,
+    "mitigated": 3158.8333333333335
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": 15.5
+   "job_loss": 2.0
   },
   "usual_best": {
    "items": [
@@ -110,9 +110,9 @@
    ],
    "augments": [
     "ultimate_awakening",
-    "cruelty",
     "overloaded",
-    "witchful_thinking"
+    "cruelty",
+    "archmage"
    ],
    "anvils": [
     "shard_g_mpen",
@@ -129,9 +129,9 @@
     ],
     "augments": [
      "Ultimate Awakening",
-     "Cruelty",
      "Overloaded",
-     "Witchful Thinking"
+     "Cruelty",
+     "Archmage"
     ],
     "anvils": [
      "Magic Penetration shard (Gold)",
@@ -141,95 +141,96 @@
    "off_meta_items": [],
    "item_share": {
     "ionian": 0,
-    "moonstone": 0.5316,
-    "whispering_circlet": 0.488,
-    "ardent_censer": 0.3712,
-    "ludens": 0.3884,
-    "dawncore": 0.3138
+    "moonstone": 0.5311,
+    "whispering_circlet": 0.4862,
+    "ardent_censer": 0.3695,
+    "ludens": 0.3858,
+    "dawncore": 0.3192
    },
    "aug_pick": {
-    "ultimate_awakening": 0.0159,
-    "cruelty": 0.0177,
-    "overloaded": 0.0547,
-    "witchful_thinking": 0.0338
+    "ultimate_awakening": 0.0155,
+    "overloaded": 0.0542,
+    "cruelty": 0.0172,
+    "archmage": 0.0738
    },
    "vs_usual_best": null,
    "raw": {
-    "dps": 374.55,
-    "damage": 3992.9666666666667,
-    "alive": 10.701500000000001,
-    "healing": 227.0,
-    "shielding": 1086.3,
-    "heal_shield_out": 3317.4333333333334,
-    "mitigated": 4535.016666666666
+    "dps": 574.6116666666666,
+    "damage": 6232.866666666667,
+    "alive": 10.874833333333333,
+    "healing": 195.7,
+    "shielding": 1196.2666666666667,
+    "heal_shield_out": 3717.3166666666666,
+    "mitigated": 3026.4666666666667
    },
    "theme": null,
    "approx_augments": [],
    "job_loss": null
   },
-  "style:ap": {
+  "fun:adapt+marksmage": {
    "items": [
     "berserkers",
-    "redemption",
+    "rite_of_ruin",
+    "statikk",
     "void_staff",
-    "ludens",
-    "lich_bane",
-    "rabadons"
+    "rabadons",
+    "redemption"
    ],
    "augments": [
-    "ultimate_awakening",
+    "adapt",
     "marksmage",
-    "forged_by_the_master",
-    "cruelty"
+    "overloaded",
+    "jeweled_gauntlet"
    ],
    "anvils": [
-    "shard_g_mpen",
-    "shard_g_mpen"
+    "shard_g_might",
+    "shard_g_might"
    ],
    "names": {
     "items": [
      "Berserker's Greaves",
-     "Redemption",
+     "Rite of Ruin",
+     "Statikk Shiv",
      "Void Staff",
-     "Luden's Echo",
-     "Lich Bane",
-     "Rabadon's Deathcap"
+     "Rabadon's Deathcap",
+     "Redemption"
     ],
     "augments": [
-     "Ultimate Awakening",
+     "ADAPt",
      "Marksmage",
-     "Forged By The Master",
-     "Cruelty"
+     "Overloaded",
+     "Jeweled Gauntlet"
     ],
     "anvils": [
-     "Magic Penetration shard (Gold)",
-     "Magic Penetration shard (Gold)"
+     "Might shard (Gold)",
+     "Might shard (Gold)"
     ]
    },
    "off_meta_items": [
-    "lich_bane"
+    "rite_of_ruin",
+    "statikk"
    ],
    "item_share": {
     "berserkers": 0,
-    "redemption": 0.1747,
-    "void_staff": 0.0579,
-    "ludens": 0.3884,
-    "lich_bane": 0.0169,
-    "rabadons": 0.2477
+    "rite_of_ruin": 0.0117,
+    "statikk": 0.0035,
+    "void_staff": 0.0586,
+    "rabadons": 0.247,
+    "redemption": 0.1738
    },
    "aug_pick": {
-    "ultimate_awakening": 0.0159,
-    "marksmage": 0.005,
-    "forged_by_the_master": 0.0267,
-    "cruelty": 0.0177
+    "adapt": 0.0349,
+    "marksmage": 0.0048,
+    "overloaded": 0.0542,
+    "jeweled_gauntlet": 0.0375
    },
    "vs_usual_best": {
-    "mean": 129.41849215918398,
-    "p95": 171.19631901840492,
-    "p95_lo": 161.99048913043475,
-    "p95_hi": 181.6326530612245,
-    "p50": 128.374569370498,
-    "p5": 96.46017699115043,
+    "mean": 29.1235798599179,
+    "p95": 55.64912280701755,
+    "p95_lo": 46.85881558207612,
+    "p95_hi": 62.05824144755445,
+    "p50": 25.248777196829163,
+    "p5": 8.122448979591844,
     "win_share": 1.0,
     "n": 120,
     "top_situations": {
@@ -250,324 +251,622 @@
     }
    },
    "raw": {
-    "dps": 846.5483333333334,
-    "damage": 8787.866666666667,
-    "alive": 10.387666666666666,
-    "healing": 186.41666666666666,
-    "shielding": 1181.3833333333334,
-    "heal_shield_out": 3071.383333333333,
-    "mitigated": 4451.433333333333
+    "dps": 729.3133333333334,
+    "damage": 7575.7,
+    "alive": 10.379166666666666,
+    "healing": 86.46666666666667,
+    "shielding": 1123.1166666666666,
+    "heal_shield_out": 4800.016666666666,
+    "mitigated": 2694.0
+   },
+   "theme": {
+    "without": [
+     "overloaded",
+     "jeweled_gauntlet",
+     "back_to_basics",
+     "mystic_punch"
+    ],
+    "adds": 2.5
+   },
+   "approx_augments": [],
+   "job_loss": -6.0,
+   "verdict": "tech, theme unused"
+  },
+  "only:adapt|adapt+marksmage": {
+   "items": [
+    "berserkers",
+    "rite_of_ruin",
+    "statikk",
+    "void_staff",
+    "rabadons",
+    "redemption"
+   ],
+   "augments": [
+    "adapt",
+    "overloaded",
+    "jeweled_gauntlet",
+    "ultimate_awakening"
+   ],
+   "anvils": [
+    "shard_g_might",
+    "shard_g_might"
+   ],
+   "names": {
+    "items": [
+     "Berserker's Greaves",
+     "Rite of Ruin",
+     "Statikk Shiv",
+     "Void Staff",
+     "Rabadon's Deathcap",
+     "Redemption"
+    ],
+    "augments": [
+     "ADAPt",
+     "Overloaded",
+     "Jeweled Gauntlet",
+     "Ultimate Awakening"
+    ],
+    "anvils": [
+     "Might shard (Gold)",
+     "Might shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "rite_of_ruin",
+    "statikk"
+   ],
+   "item_share": {
+    "berserkers": 0,
+    "rite_of_ruin": 0.0117,
+    "statikk": 0.0035,
+    "void_staff": 0.0586,
+    "rabadons": 0.247,
+    "redemption": 0.1738
+   },
+   "aug_pick": {
+    "adapt": 0.0349,
+    "overloaded": 0.0542,
+    "jeweled_gauntlet": 0.0375,
+    "ultimate_awakening": 0.0155
+   },
+   "vs_usual_best": {
+    "mean": 30.286744591095438,
+    "p95": 52.80342265255573,
+    "p95_lo": 50.10526315789474,
+    "p95_hi": 56.884365281311844,
+    "p50": 28.089528377298166,
+    "p5": 10.321213109408124,
+    "win_share": 1.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 6238.0,
+     "armor": 172.61,
+     "mr": 107.35,
+     "phys": 0.37,
+     "cc": 2.2,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4516.85,
+     "armor": 142.25,
+     "mr": 85.0,
+     "phys": 0.51,
+     "cc": 1.86,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 739.5366666666666,
+    "damage": 7884.533333333334,
+    "alive": 10.66,
+    "healing": 83.18333333333334,
+    "shielding": 1623.1166666666666,
+    "heal_shield_out": 6679.9,
+    "mitigated": 3399.5666666666666
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": -7.4,
+   "job_loss": 35.8
+  },
+  "only:marksmage|adapt+marksmage": {
+   "items": [
+    "berserkers",
+    "rite_of_ruin",
+    "statikk",
+    "void_staff",
+    "rabadons",
+    "redemption"
+   ],
+   "augments": [
+    "marksmage",
+    "overloaded",
+    "jeweled_gauntlet",
+    "ultimate_awakening"
+   ],
+   "anvils": [
+    "shard_g_might",
+    "shard_g_might"
+   ],
+   "names": {
+    "items": [
+     "Berserker's Greaves",
+     "Rite of Ruin",
+     "Statikk Shiv",
+     "Void Staff",
+     "Rabadon's Deathcap",
+     "Redemption"
+    ],
+    "augments": [
+     "Marksmage",
+     "Overloaded",
+     "Jeweled Gauntlet",
+     "Ultimate Awakening"
+    ],
+    "anvils": [
+     "Might shard (Gold)",
+     "Might shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "rite_of_ruin",
+    "statikk"
+   ],
+   "item_share": {
+    "berserkers": 0,
+    "rite_of_ruin": 0.0117,
+    "statikk": 0.0035,
+    "void_staff": 0.0586,
+    "rabadons": 0.247,
+    "redemption": 0.1738
+   },
+   "aug_pick": {
+    "marksmage": 0.0048,
+    "overloaded": 0.0542,
+    "jeweled_gauntlet": 0.0375,
+    "ultimate_awakening": 0.0155
+   },
+   "vs_usual_best": {
+    "mean": 24.977374633251294,
+    "p95": 46.48637978681405,
+    "p95_lo": 40.34614520116882,
+    "p95_hi": 54.452926208651384,
+    "p50": 23.789633567495727,
+    "p5": 4.498764790014298,
+    "win_share": 1.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 6238.0,
+     "armor": 172.61,
+     "mr": 107.35,
+     "phys": 0.37,
+     "cc": 2.2,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4516.85,
+     "armor": 142.25,
+     "mr": 85.0,
+     "phys": 0.51,
+     "cc": 1.86,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 707.0466666666667,
+    "damage": 7407.716666666666,
+    "alive": 10.478833333333334,
+    "healing": 75.71666666666667,
+    "shielding": 1407.9333333333334,
+    "heal_shield_out": 5511.916666666667,
+    "mitigated": 3095.95
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": 17.8
+  },
+  "fun:blue_barrier+overflow": {
+   "items": [
+    "sorcerers",
+    "redemption",
+    "rite_of_ruin",
+    "ludens",
+    "blackfire",
+    "rabadons"
+   ],
+   "augments": [
+    "blue_barrier",
+    "overflow",
+    "overloaded",
+    "cruelty"
+   ],
+   "anvils": [
+    "shard_g_mpen",
+    "shard_g_mpen"
+   ],
+   "names": {
+    "items": [
+     "Sorcerer's Shoes",
+     "Redemption",
+     "Rite of Ruin",
+     "Luden's Echo",
+     "Blackfire Torch",
+     "Rabadon's Deathcap"
+    ],
+    "augments": [
+     "Blue Barrier",
+     "Overflow",
+     "Overloaded",
+     "Cruelty"
+    ],
+    "anvils": [
+     "Magic Penetration shard (Gold)",
+     "Magic Penetration shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "rite_of_ruin"
+   ],
+   "item_share": {
+    "sorcerers": 0,
+    "redemption": 0.1738,
+    "rite_of_ruin": 0.0117,
+    "ludens": 0.3858,
+    "blackfire": 0.0615,
+    "rabadons": 0.247
+   },
+   "aug_pick": {
+    "blue_barrier": 0.0196,
+    "overflow": 0.0196,
+    "overloaded": 0.0542,
+    "cruelty": 0.0172
+   },
+   "vs_usual_best": {
+    "mean": 28.407968693017985,
+    "p95": 47.04427961339628,
+    "p95_lo": 44.359626802374905,
+    "p95_hi": 50.59649122807017,
+    "p50": 25.90011614401857,
+    "p5": 12.401760452687839,
+    "win_share": 1.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 6539.37,
+     "armor": 155.27,
+     "mr": 97.57,
+     "phys": 0.4,
+     "cc": 2.07,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4516.85,
+     "armor": 142.25,
+     "mr": 85.0,
+     "phys": 0.51,
+     "cc": 1.86,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 729.7883333333334,
+    "damage": 8281.016666666666,
+    "alive": 11.373,
+    "healing": 81.41666666666667,
+    "shielding": 2414.85,
+    "heal_shield_out": 3381.7833333333333,
+    "mitigated": 4478.183333333333
+   },
+   "theme": {
+    "without": [
+     "overloaded",
+     "cruelty",
+     "ultimate_awakening",
+     "forged_by_the_master"
+    ],
+    "adds": -47.7
+   },
+   "approx_augments": [
+    "overflow"
+   ],
+   "job_loss": -8.9,
+   "verdict": "tech, theme unused"
+  },
+  "only:blue_barrier|blue_barrier+overflow": {
+   "items": [
+    "sorcerers",
+    "redemption",
+    "rite_of_ruin",
+    "ludens",
+    "blackfire",
+    "rabadons"
+   ],
+   "augments": [
+    "blue_barrier",
+    "overloaded",
+    "cruelty",
+    "ultimate_awakening"
+   ],
+   "anvils": [
+    "shard_g_mpen",
+    "shard_g_mpen"
+   ],
+   "names": {
+    "items": [
+     "Sorcerer's Shoes",
+     "Redemption",
+     "Rite of Ruin",
+     "Luden's Echo",
+     "Blackfire Torch",
+     "Rabadon's Deathcap"
+    ],
+    "augments": [
+     "Blue Barrier",
+     "Overloaded",
+     "Cruelty",
+     "Ultimate Awakening"
+    ],
+    "anvils": [
+     "Magic Penetration shard (Gold)",
+     "Magic Penetration shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "rite_of_ruin"
+   ],
+   "item_share": {
+    "sorcerers": 0,
+    "redemption": 0.1738,
+    "rite_of_ruin": 0.0117,
+    "ludens": 0.3858,
+    "blackfire": 0.0615,
+    "rabadons": 0.247
+   },
+   "aug_pick": {
+    "blue_barrier": 0.0196,
+    "overloaded": 0.0542,
+    "cruelty": 0.0172,
+    "ultimate_awakening": 0.0155
+   },
+   "vs_usual_best": {
+    "mean": 52.02804511404131,
+    "p95": 68.19452207937395,
+    "p95_lo": 62.537718768859385,
+    "p95_hi": 69.5464362850972,
+    "p50": 51.00033344448151,
+    "p5": 38.43466107617051,
+    "win_share": 1.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 7166.32,
+     "armor": 177.11,
+     "mr": 101.37,
+     "phys": 0.33,
+     "cc": 1.93,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4516.85,
+     "armor": 142.25,
+     "mr": 85.0,
+     "phys": 0.51,
+     "cc": 1.86,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 870.3033333333333,
+    "damage": 10655.283333333333,
+    "alive": 12.252333333333333,
+    "healing": 104.31666666666666,
+    "shielding": 3160.4666666666667,
+    "heal_shield_out": 4978.083333333333,
+    "mitigated": 5556.5
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": 33.9
+  },
+  "only:overflow|blue_barrier+overflow": {
+   "items": [
+    "sorcerers",
+    "redemption",
+    "rite_of_ruin",
+    "ludens",
+    "blackfire",
+    "rabadons"
+   ],
+   "augments": [
+    "overflow",
+    "overloaded",
+    "cruelty",
+    "jeweled_gauntlet"
+   ],
+   "anvils": [
+    "shard_g_mpen",
+    "shard_g_mpen"
+   ],
+   "names": {
+    "items": [
+     "Sorcerer's Shoes",
+     "Redemption",
+     "Rite of Ruin",
+     "Luden's Echo",
+     "Blackfire Torch",
+     "Rabadon's Deathcap"
+    ],
+    "augments": [
+     "Overflow",
+     "Overloaded",
+     "Cruelty",
+     "Jeweled Gauntlet"
+    ],
+    "anvils": [
+     "Magic Penetration shard (Gold)",
+     "Magic Penetration shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "rite_of_ruin"
+   ],
+   "item_share": {
+    "sorcerers": 0,
+    "redemption": 0.1738,
+    "rite_of_ruin": 0.0117,
+    "ludens": 0.3858,
+    "blackfire": 0.0615,
+    "rabadons": 0.247
+   },
+   "aug_pick": {
+    "overflow": 0.0196,
+    "overloaded": 0.0542,
+    "cruelty": 0.0172,
+    "jeweled_gauntlet": 0.0375
+   },
+   "vs_usual_best": {
+    "mean": 47.716607912732705,
+    "p95": 72.28070175438597,
+    "p95_lo": 65.61024949426837,
+    "p95_hi": 76.4489680520215,
+    "p50": 45.72618616443318,
+    "p5": 29.482993197278915,
+    "win_share": 1.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 6238.0,
+     "armor": 172.61,
+     "mr": 107.35,
+     "phys": 0.37,
+     "cc": 2.2,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4516.85,
+     "armor": 142.25,
+     "mr": 85.0,
+     "phys": 0.51,
+     "cc": 1.86,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 838.6683333333333,
+    "damage": 8825.1,
+    "alive": 10.530166666666666,
+    "healing": 106.76666666666667,
+    "shielding": 1174.2333333333333,
+    "heal_shield_out": 4730.916666666667,
+    "mitigated": 2779.5833333333335
+   },
+   "theme": null,
+   "approx_augments": [
+    "overflow"
+   ],
+   "job_loss": -1.7
+  },
+  "style:ap": {
+   "items": [
+    "sorcerers",
+    "lich_bane",
+    "rite_of_ruin",
+    "ludens",
+    "void_staff",
+    "rabadons"
+   ],
+   "augments": [
+    "ultimate_awakening",
+    "overloaded",
+    "cruelty",
+    "forged_by_the_master"
+   ],
+   "anvils": [
+    "shard_g_mpen",
+    "shard_g_mpen"
+   ],
+   "names": {
+    "items": [
+     "Sorcerer's Shoes",
+     "Lich Bane",
+     "Rite of Ruin",
+     "Luden's Echo",
+     "Void Staff",
+     "Rabadon's Deathcap"
+    ],
+    "augments": [
+     "Ultimate Awakening",
+     "Overloaded",
+     "Cruelty",
+     "Forged By The Master"
+    ],
+    "anvils": [
+     "Magic Penetration shard (Gold)",
+     "Magic Penetration shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "lich_bane",
+    "rite_of_ruin"
+   ],
+   "item_share": {
+    "sorcerers": 0,
+    "lich_bane": 0.0172,
+    "rite_of_ruin": 0.0117,
+    "ludens": 0.3858,
+    "void_staff": 0.0586,
+    "rabadons": 0.247
+   },
+   "aug_pick": {
+    "ultimate_awakening": 0.0155,
+    "overloaded": 0.0542,
+    "cruelty": 0.0172,
+    "forged_by_the_master": 0.0273
+   },
+   "vs_usual_best": {
+    "mean": 97.07902757864653,
+    "p95": 116.60369854841916,
+    "p95_lo": 113.05283757338552,
+    "p95_hi": 124.29760665972944,
+    "p50": 96.29507112140257,
+    "p5": 79.41176470588236,
+    "win_share": 1.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 5425.21,
+     "armor": 169.73,
+     "mr": 109.37,
+     "phys": 0.63,
+     "cc": 2.2,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4516.85,
+     "armor": 142.25,
+     "mr": 85.0,
+     "phys": 0.51,
+     "cc": 1.86,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 1127.7633333333333,
+    "damage": 12093.6,
+    "alive": 10.727833333333333,
+    "healing": 105.86666666666666,
+    "shielding": 1351.2666666666667,
+    "heal_shield_out": 3744.3,
+    "mitigated": 3034.7833333333333
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": 0.8,
    "verdict": "tech"
   },
   "style:onhit": {
    "items": [
-    "berserkers",
+    "plated",
     "rabadons",
     "gunblade",
     "statikk",
     "nashors",
     "rageblade"
-   ],
-   "augments": [
-    "ultimate_awakening",
-    "adapt",
-    "marksmage",
-    "forged_by_the_master"
-   ],
-   "anvils": [
-    "shard_g_might",
-    "shard_g_might"
-   ],
-   "names": {
-    "items": [
-     "Berserker's Greaves",
-     "Rabadon's Deathcap",
-     "Hextech Gunblade",
-     "Statikk Shiv",
-     "Nashor's Tooth",
-     "Guinsoo's Rageblade"
-    ],
-    "augments": [
-     "Ultimate Awakening",
-     "ADAPt",
-     "Marksmage",
-     "Forged By The Master"
-    ],
-    "anvils": [
-     "Might shard (Gold)",
-     "Might shard (Gold)"
-    ]
-   },
-   "off_meta_items": [
-    "gunblade",
-    "statikk",
-    "nashors",
-    "rageblade"
-   ],
-   "item_share": {
-    "berserkers": 0,
-    "rabadons": 0.2477,
-    "gunblade": 0,
-    "statikk": 0.0034,
-    "nashors": 0.0219,
-    "rageblade": 0
-   },
-   "aug_pick": {
-    "ultimate_awakening": 0.0159,
-    "adapt": 0.0346,
-    "marksmage": 0.005,
-    "forged_by_the_master": 0.0267
-   },
-   "vs_usual_best": {
-    "mean": 104.9265885963514,
-    "p95": 141.8000711490573,
-    "p95_lo": 132.85311619166927,
-    "p95_hi": 151.45665145665146,
-    "p50": 105.23991757433033,
-    "p5": 67.0880651382044,
-    "win_share": 1.0,
-    "n": 120,
-    "top_situations": {
-     "hp": 6127.59,
-     "armor": 155.56,
-     "mr": 105.46,
-     "phys": 0.43,
-     "cc": 2.0,
-     "size": 3.0
-    },
-    "all_situations": {
-     "hp": 4516.85,
-     "armor": 142.25,
-     "mr": 85.0,
-     "phys": 0.51,
-     "cc": 1.86,
-     "size": 3.0
-    }
-   },
-   "raw": {
-    "dps": 754.6666666666666,
-    "damage": 8100.55,
-    "alive": 10.742333333333333,
-    "healing": 441.53333333333336,
-    "shielding": 1139.6666666666667,
-    "heal_shield_out": 2915.366666666667,
-    "mitigated": 4528.383333333333
-   },
-   "theme": null,
-   "approx_augments": [],
-   "job_loss": -12.1,
-   "verdict": "tech"
-  },
-  "style:crit": {
-   "items": [
-    "berserkers",
-    "redemption",
-    "rite_of_ruin",
-    "essence_reaver",
-    "lord_dominiks",
-    "yuntal"
-   ],
-   "augments": [
-    "forged_by_the_master",
-    "circle_of_death",
-    "upgrade_sheen",
-    "ok_boomerang"
-   ],
-   "anvils": [
-    "shard_g_lethality",
-    "shard_g_as"
-   ],
-   "names": {
-    "items": [
-     "Berserker's Greaves",
-     "Redemption",
-     "Rite of Ruin",
-     "Essence Reaver",
-     "Lord Dominik's Regards",
-     "Yun Tal Wildarrows"
-    ],
-    "augments": [
-     "Forged By The Master",
-     "Circle of Death",
-     "Upgrade Sheen",
-     "Ok Boomerang"
-    ],
-    "anvils": [
-     "Lethality shard (Gold)",
-     "Attack Speed shard (Gold)"
-    ]
-   },
-   "off_meta_items": [
-    "rite_of_ruin",
-    "essence_reaver",
-    "lord_dominiks",
-    "yuntal"
-   ],
-   "item_share": {
-    "berserkers": 0,
-    "redemption": 0.1747,
-    "rite_of_ruin": 0.0109,
-    "essence_reaver": 0,
-    "lord_dominiks": 0,
-    "yuntal": 0
-   },
-   "aug_pick": {
-    "forged_by_the_master": 0.0267,
-    "circle_of_death": 0.042,
-    "upgrade_sheen": 0.0017,
-    "ok_boomerang": 0.0071
-   },
-   "vs_usual_best": {
-    "mean": 55.32696436703764,
-    "p95": 125.08503401360542,
-    "p95_lo": 111.02445941155614,
-    "p95_hi": 132.64303264303265,
-    "p50": 48.58870967741935,
-    "p5": 3.2092162106562405,
-    "win_share": 0.9833333333333333,
-    "n": 120,
-    "top_situations": {
-     "hp": 6427.2,
-     "armor": 154.04,
-     "mr": 100.47,
-     "phys": 0.27,
-     "cc": 2.0,
-     "size": 3.0
-    },
-    "all_situations": {
-     "hp": 4516.85,
-     "armor": 142.25,
-     "mr": 85.0,
-     "phys": 0.51,
-     "cc": 1.86,
-     "size": 3.0
-    }
-   },
-   "raw": {
-    "dps": 559.1316666666667,
-    "damage": 5841.15,
-    "alive": 10.434166666666666,
-    "healing": 203.6,
-    "shielding": 940.4,
-    "heal_shield_out": 2767.1833333333334,
-    "mitigated": 3990.7833333333333
-   },
-   "theme": null,
-   "approx_augments": [],
-   "job_loss": -16.7,
-   "verdict": "tech, gives up its role job"
-  },
-  "style:lethality": {
-   "items": [
-    "berserkers",
-    "redemption",
-    "eclipse",
-    "profane_hydra",
-    "umbral_glaive",
-    "hubris"
-   ],
-   "augments": [
-    "ultimate_awakening",
-    "adapt",
-    "marksmage",
-    "forged_by_the_master"
-   ],
-   "anvils": [
-    "shard_g_might",
-    "shard_g_might"
-   ],
-   "names": {
-    "items": [
-     "Berserker's Greaves",
-     "Redemption",
-     "Eclipse",
-     "Profane Hydra",
-     "Umbral Glaive",
-     "Hubris"
-    ],
-    "augments": [
-     "Ultimate Awakening",
-     "ADAPt",
-     "Marksmage",
-     "Forged By The Master"
-    ],
-    "anvils": [
-     "Might shard (Gold)",
-     "Might shard (Gold)"
-    ]
-   },
-   "off_meta_items": [
-    "eclipse",
-    "profane_hydra",
-    "umbral_glaive",
-    "hubris"
-   ],
-   "item_share": {
-    "berserkers": 0,
-    "redemption": 0.1747,
-    "eclipse": 0,
-    "profane_hydra": 0,
-    "umbral_glaive": 0,
-    "hubris": 0
-   },
-   "aug_pick": {
-    "ultimate_awakening": 0.0159,
-    "adapt": 0.0346,
-    "marksmage": 0.005,
-    "forged_by_the_master": 0.0267
-   },
-   "vs_usual_best": {
-    "mean": 30.853432236696467,
-    "p95": 71.82254196642685,
-    "p95_lo": 63.220858895705526,
-    "p95_hi": 81.64268164268165,
-    "p50": 26.70655425618711,
-    "p5": -0.4320098745114187,
-    "win_share": 0.95,
-    "n": 120,
-    "top_situations": {
-     "hp": 6127.59,
-     "armor": 155.56,
-     "mr": 105.46,
-     "phys": 0.43,
-     "cc": 2.0,
-     "size": 3.0
-    },
-    "all_situations": {
-     "hp": 4516.85,
-     "armor": 142.25,
-     "mr": 85.0,
-     "phys": 0.51,
-     "cc": 1.86,
-     "size": 3.0
-    }
-   },
-   "raw": {
-    "dps": 476.79,
-    "damage": 4718.816666666667,
-    "alive": 9.9005,
-    "healing": 150.13333333333333,
-    "shielding": 1063.3833333333334,
-    "heal_shield_out": 2839.7,
-    "mitigated": 4157.0
-   },
-   "theme": null,
-   "approx_augments": [],
-   "job_loss": -14.3,
-   "verdict": "tech"
-  },
-  "style:fighter": {
-   "items": [
-    "berserkers",
-    "redemption",
-    "manamune",
-    "bloodthirster",
-    "trinity",
-    "black_cleaver"
    ],
    "augments": [
     "ultimate_awakening",
@@ -581,12 +880,12 @@
    ],
    "names": {
     "items": [
-     "Berserker's Greaves",
-     "Redemption",
-     "Manamune",
-     "Bloodthirster",
-     "Trinity Force",
-     "Black Cleaver"
+     "Plated Steelcaps",
+     "Rabadon's Deathcap",
+     "Hextech Gunblade",
+     "Statikk Shiv",
+     "Nashor's Tooth",
+     "Guinsoo's Rageblade"
     ],
     "augments": [
      "Ultimate Awakening",
@@ -600,33 +899,33 @@
     ]
    },
    "off_meta_items": [
-    "manamune",
-    "bloodthirster",
-    "trinity",
-    "black_cleaver"
+    "gunblade",
+    "statikk",
+    "nashors",
+    "rageblade"
    ],
    "item_share": {
-    "berserkers": 0,
-    "redemption": 0.1747,
-    "manamune": 0.0065,
-    "bloodthirster": 0,
-    "trinity": 0,
-    "black_cleaver": 0
+    "plated": 0,
+    "rabadons": 0.247,
+    "gunblade": 0.0007,
+    "statikk": 0.0035,
+    "nashors": 0.0215,
+    "rageblade": 0.0004
    },
    "aug_pick": {
-    "ultimate_awakening": 0.0159,
-    "adapt": 0.0346,
-    "protein_shake": 0.0714,
-    "marksmage": 0.005
+    "ultimate_awakening": 0.0155,
+    "adapt": 0.0349,
+    "protein_shake": 0.0728,
+    "marksmage": 0.0048
    },
    "vs_usual_best": {
-    "mean": 4.683848356171278,
-    "p95": 31.62513162513163,
-    "p95_lo": 27.921195652173925,
-    "p95_hi": 37.9251700680272,
-    "p50": 1.6449234259784395,
-    "p5": -15.022123893805306,
-    "win_share": 0.6166666666666667,
+    "mean": 9.561220657088677,
+    "p95": 21.63219675796533,
+    "p95_lo": 20.187134502923975,
+    "p95_hi": 27.699784017278617,
+    "p50": 9.344440420137623,
+    "p5": -4.195350045460444,
+    "win_share": 0.8666666666666667,
     "n": 120,
     "top_situations": {
      "hp": 6238.0,
@@ -646,91 +945,290 @@
     }
    },
    "raw": {
-    "dps": 383.65999999999997,
-    "damage": 4278.566666666667,
-    "alive": 11.163,
-    "healing": 297.53333333333336,
-    "shielding": 1480.5333333333333,
-    "heal_shield_out": 3991.0833333333335,
-    "mitigated": 5393.316666666667
+    "dps": 622.3016666666666,
+    "damage": 6819.583333333333,
+    "alive": 10.96,
+    "healing": 400.1166666666667,
+    "shielding": 1320.85,
+    "heal_shield_out": 3952.5833333333335,
+    "mitigated": 3417.8333333333335
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": 20.4,
+   "job_loss": 6.3,
    "verdict": "high-ceiling"
   },
-  "style:tank": {
+  "style:crit": {
    "items": [
     "sorcerers",
     "redemption",
-    "frozen_heart",
-    "liandrys",
-    "iceborn",
-    "riftmaker"
+    "rite_of_ruin",
+    "infinity_edge",
+    "lord_dominiks",
+    "yuntal"
    ],
    "augments": [
-    "ultimate_awakening",
-    "protein_shake",
-    "circle_of_death",
-    "forged_by_the_master"
+    "back_to_basics",
+    "forged_by_the_master",
+    "cruelty",
+    "overloaded"
    ],
    "anvils": [
-    "shard_g_mpen",
-    "shard_g_mpen"
+    "shard_g_as",
+    "shard_g_as"
    ],
    "names": {
     "items": [
      "Sorcerer's Shoes",
      "Redemption",
-     "Frozen Heart",
-     "Liandry's Torment",
-     "Iceborn Gauntlet",
-     "Riftmaker"
+     "Rite of Ruin",
+     "Infinity Edge",
+     "Lord Dominik's Regards",
+     "Yun Tal Wildarrows"
     ],
     "augments": [
-     "Ultimate Awakening",
-     "Protein Shake",
-     "Circle of Death",
-     "Forged By The Master"
+     "Back To Basics",
+     "Forged By The Master",
+     "Cruelty",
+     "Overloaded"
     ],
     "anvils": [
-     "Magic Penetration shard (Gold)",
-     "Magic Penetration shard (Gold)"
+     "Attack Speed shard (Gold)",
+     "Attack Speed shard (Gold)"
     ]
    },
    "off_meta_items": [
-    "frozen_heart",
-    "iceborn",
-    "riftmaker"
+    "rite_of_ruin",
+    "infinity_edge",
+    "lord_dominiks",
+    "yuntal"
    ],
    "item_share": {
     "sorcerers": 0,
-    "redemption": 0.1747,
-    "frozen_heart": 0.0126,
-    "liandrys": 0.0899,
-    "iceborn": 0,
-    "riftmaker": 0.0016
+    "redemption": 0.1738,
+    "rite_of_ruin": 0.0117,
+    "infinity_edge": 0.0018,
+    "lord_dominiks": 0,
+    "yuntal": 0
    },
    "aug_pick": {
-    "ultimate_awakening": 0.0159,
-    "protein_shake": 0.0714,
-    "circle_of_death": 0.042,
-    "forged_by_the_master": 0.0267
+    "back_to_basics": 0.0494,
+    "forged_by_the_master": 0.0273,
+    "cruelty": 0.0172,
+    "overloaded": 0.0542
    },
    "vs_usual_best": {
-    "mean": 35.86339534150654,
-    "p95": 72.78177458033575,
-    "p95_lo": 69.6657183499289,
-    "p95_hi": 91.85679185679187,
-    "p50": 30.9915164369035,
-    "p5": 2.365768360419662,
-    "win_share": 0.9833333333333333,
+    "mean": 20.438936078454386,
+    "p95": 55.13450292397661,
+    "p95_lo": 45.35014636343164,
+    "p95_hi": 64.20695504664971,
+    "p50": 17.030567685589503,
+    "p5": -5.853783231083842,
+    "win_share": 0.85,
     "n": 120,
     "top_situations": {
-     "hp": 6603.88,
-     "armor": 152.21,
-     "mr": 98.26,
-     "phys": 0.33,
+     "hp": 6238.0,
+     "armor": 172.61,
+     "mr": 107.35,
+     "phys": 0.37,
+     "cc": 2.2,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4516.85,
+     "armor": 142.25,
+     "mr": 85.0,
+     "phys": 0.51,
+     "cc": 1.86,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 675.8966666666668,
+    "damage": 7203.966666666666,
+    "alive": 10.642,
+    "healing": 74.6,
+    "shielding": 1250.2,
+    "heal_shield_out": 4321.016666666666,
+    "mitigated": 2875.0333333333333
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": 4.6,
+   "verdict": "tech"
+  },
+  "style:lethality": {
+   "items": [
+    "plated",
+    "redemption",
+    "umbral_glaive",
+    "eclipse",
+    "edge_of_night",
+    "profane_hydra"
+   ],
+   "augments": [
+    "ultimate_awakening",
+    "adapt",
+    "protein_shake",
+    "marksmage"
+   ],
+   "anvils": [
+    "shard_g_might",
+    "shard_g_might"
+   ],
+   "names": {
+    "items": [
+     "Plated Steelcaps",
+     "Redemption",
+     "Umbral Glaive",
+     "Eclipse",
+     "Edge of Night",
+     "Profane Hydra"
+    ],
+    "augments": [
+     "Ultimate Awakening",
+     "ADAPt",
+     "Protein Shake",
+     "Marksmage"
+    ],
+    "anvils": [
+     "Might shard (Gold)",
+     "Might shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "umbral_glaive",
+    "eclipse",
+    "edge_of_night",
+    "profane_hydra"
+   ],
+   "item_share": {
+    "plated": 0,
+    "redemption": 0.1738,
+    "umbral_glaive": 0,
+    "eclipse": 0,
+    "edge_of_night": 0,
+    "profane_hydra": 0
+   },
+   "aug_pick": {
+    "ultimate_awakening": 0.0155,
+    "adapt": 0.0349,
+    "protein_shake": 0.0728,
+    "marksmage": 0.0048
+   },
+   "vs_usual_best": {
+    "mean": -25.07575094514505,
+    "p95": -7.1694105151354215,
+    "p95_lo": -11.784441182637872,
+    "p95_hi": -3.1382527565733565,
+    "p50": -28.016064257028106,
+    "p5": -39.64373943570407,
+    "win_share": 0.016666666666666666,
+    "n": 120,
+    "top_situations": {
+     "hp": 6414.68,
+     "armor": 170.78,
+     "mr": 105.14,
+     "phys": 0.43,
+     "cc": 2.2,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4516.85,
+     "armor": 142.25,
+     "mr": 85.0,
+     "phys": 0.51,
+     "cc": 1.86,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 421.685,
+    "damage": 4453.05,
+    "alive": 10.562166666666666,
+    "healing": 160.05,
+    "shielding": 1236.95,
+    "heal_shield_out": 3764.4333333333334,
+    "mitigated": 3306.5333333333333
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": 1.1,
+   "verdict": "close"
+  },
+  "style:fighter": {
+   "items": [
+    "berserkers",
+    "rabadons",
+    "manamune",
+    "bloodthirster",
+    "trinity",
+    "ravenous"
+   ],
+   "augments": [
+    "adapt",
+    "ultimate_awakening",
+    "protein_shake",
+    "marksmage"
+   ],
+   "anvils": [
+    "shard_g_might",
+    "shard_g_might"
+   ],
+   "names": {
+    "items": [
+     "Berserker's Greaves",
+     "Rabadon's Deathcap",
+     "Manamune",
+     "Bloodthirster",
+     "Trinity Force",
+     "Ravenous Hydra"
+    ],
+    "augments": [
+     "ADAPt",
+     "Ultimate Awakening",
+     "Protein Shake",
+     "Marksmage"
+    ],
+    "anvils": [
+     "Might shard (Gold)",
+     "Might shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "manamune",
+    "bloodthirster",
+    "trinity",
+    "ravenous"
+   ],
+   "item_share": {
+    "berserkers": 0,
+    "rabadons": 0.247,
+    "manamune": 0.0064,
+    "bloodthirster": 0,
+    "trinity": 0,
+    "ravenous": 0
+   },
+   "aug_pick": {
+    "adapt": 0.0349,
+    "ultimate_awakening": 0.0155,
+    "protein_shake": 0.0728,
+    "marksmage": 0.0048
+   },
+   "vs_usual_best": {
+    "mean": -19.285190232762567,
+    "p95": -12.685609532538955,
+    "p95_lo": -15.234537152345373,
+    "p95_hi": -9.854211663066959,
+    "p50": -18.843537414965983,
+    "p5": -26.73567977915805,
+    "win_share": 0.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 6127.59,
+     "armor": 155.56,
+     "mr": 105.46,
+     "phys": 0.43,
      "cc": 2.0,
      "size": 3.0
     },
@@ -744,19 +1242,117 @@
     }
    },
    "raw": {
-    "dps": 497.025,
-    "damage": 5761.683333333333,
-    "alive": 11.636833333333334,
-    "healing": 293.01666666666665,
-    "shielding": 1128.4666666666667,
-    "heal_shield_out": 3499.8166666666666,
-    "mitigated": 6718.716666666666
+    "dps": 460.775,
+    "damage": 5169.166666666667,
+    "alive": 11.234833333333334,
+    "healing": 362.9166666666667,
+    "shielding": 1580.4833333333333,
+    "heal_shield_out": 4150.1,
+    "mitigated": 3610.2833333333333
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": 3.1,
-   "verdict": "tech"
+   "job_loss": 11.7,
+   "verdict": "behind"
+  },
+  "style:tank": {
+   "items": [
+    "sorcerers",
+    "redemption",
+    "frozen_heart",
+    "liandrys",
+    "bloodletters",
+    "riftmaker"
+   ],
+   "augments": [
+    "ultimate_awakening",
+    "protein_shake",
+    "first_aid_kit",
+    "cruelty"
+   ],
+   "anvils": [
+    "shard_g_mpen",
+    "shard_g_mpen"
+   ],
+   "names": {
+    "items": [
+     "Sorcerer's Shoes",
+     "Redemption",
+     "Frozen Heart",
+     "Liandry's Torment",
+     "Bloodletter's Curse",
+     "Riftmaker"
+    ],
+    "augments": [
+     "Ultimate Awakening",
+     "Protein Shake",
+     "First-Aid Kit",
+     "Cruelty"
+    ],
+    "anvils": [
+     "Magic Penetration shard (Gold)",
+     "Magic Penetration shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "frozen_heart",
+    "bloodletters",
+    "riftmaker"
+   ],
+   "item_share": {
+    "sorcerers": 0,
+    "redemption": 0.1738,
+    "frozen_heart": 0.0127,
+    "liandrys": 0.0883,
+    "bloodletters": 0.002,
+    "riftmaker": 0.0016
+   },
+   "aug_pick": {
+    "ultimate_awakening": 0.0155,
+    "protein_shake": 0.0728,
+    "first_aid_kit": 0.1244,
+    "cruelty": 0.0172
+   },
+   "vs_usual_best": {
+    "mean": 1.6405710575175125,
+    "p95": 19.77891827872087,
+    "p95_lo": 16.17100371747211,
+    "p95_hi": 27.455252918287943,
+    "p50": -0.494493144526853,
+    "p5": -17.12543875854423,
+    "win_share": 0.48333333333333334,
+    "n": 120,
+    "top_situations": {
+     "hp": 7080.68,
+     "armor": 178.5,
+     "mr": 98.88,
+     "phys": 0.3,
+     "cc": 2.0,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4516.85,
+     "armor": 142.25,
+     "mr": 85.0,
+     "phys": 0.51,
+     "cc": 1.86,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 579.3383333333334,
+    "damage": 6844.366666666667,
+    "alive": 11.786,
+    "healing": 351.46666666666664,
+    "shielding": 1248.8666666666666,
+    "heal_shield_out": 3840.0,
+    "mitigated": 4499.533333333334
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": 2.4,
+   "verdict": "high-ceiling"
   }
  },
- "noise_floor_p95": 11.350919264588333
+ "noise_floor_p95": 10.585885486018643
 }

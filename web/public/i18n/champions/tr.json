@@ -453,5 +453,13 @@
  "Not compared": "Karşılaştırılmadı",
  "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "Simülatör olağan dizilimi aynı şekilde ayarlayamıyor, bu yüzden denk bir karşılaştırma yok",
  "Best matchups: the 5% of enemy teams that suit the build most.": "En iyi eşleşmeler: dizilime en çok uyan %5'lik rakip takımlar.",
- "{n} styles": "{n} tarz"
+ "{n} styles": "{n} tarz",
+ "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "{1} ek vuruşlarıyla isabet etkilerini uygular, yani {2} daha sık tetiklenir.",
+ "{1}'s Move Speed feeds {2}'s bonus.": "{1} hareket hızıyla {2} bonusunu besler.",
+ "Combo": "Kombo",
+ "Both offered": "İkisi de sunulur",
+ "Only": "Sadece",
+ "Built around": "Şunun etrafında",
+ "Average with only this augment of the pair": "Çiftten yalnızca bu güçlendirmeyle ortalama",
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "İki güçlendirmenin tek tek olduğundan fazla birlikte kattığı: simüle edildi, gerçek oyunların gösterdiğine göre küçültüldü."
 }

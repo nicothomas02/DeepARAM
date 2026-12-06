@@ -1,0 +1,79 @@
+name: Augment pairs
+
+# Strong augment pairs (research/augment-pairs/pairs.py): every pair of each champion's verified Mayhem augments,
+# screened on its usual build and two other playstyles, the strongest rechecked on fresh seeds. Estimated (simulator).
+# Feeds research/augment-pairs/pairs.json, which research/fun-builds/ uses for combo playstyles.
+# About 2 hours of simulator time per champion, split across 24 jobs on 4 cores each.
+# Start: on a work branch (never main), change research/augment-pairs/RUN (champion list, or "all"; # lines are notes)
+# and push. It commits the merged data to that branch.
+on:
+  push:
+    branches-ignore: [main]
+    paths: [research/augment-pairs/RUN]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: augment-pairs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  run:
+    if: github.ref_name != 'main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Simulator
+        run: make -C simulator mayhem_sim
+      - name: Champions to run
+        run: |
+          c=$(grep -v '^#' research/augment-pairs/RUN | tr -d ' \n')
+          [ "$c" = "all" ] && c=""
+          echo "ONLY=$c" >> "$GITHUB_ENV"
+      - name: Pairs for this shard
+        run: python3 research/augment-pairs/pairs.py --shard ${{ matrix.shard }} --shards 24 --jobs $(nproc) ${ONLY:+--only "$ONLY"}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: augment-pairs-${{ matrix.shard }}
+          path: research/augment-pairs/out
+          if-no-files-found: ignore
+
+  data:
+    needs: run
+    if: always() && github.ref_name != 'main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: augment-pairs-*
+          path: parts
+          merge-multiple: true
+      - name: Merge
+        run: |
+          make -C simulator mayhem_sim
+          python3 research/augment-pairs/pairs.py --merge parts/*.json
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/augment-pairs/pairs.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Augment pairs: every champion's verified augment pairs, simulated"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

@@ -453,5 +453,13 @@
  "Not compared": "未比較",
  "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "模擬器無法以同樣方式優化常規出裝，沒有同等條件的比較對象",
  "Best matchups: the 5% of enemy teams that suit the build most.": "最佳對局：最適合該出裝的5%敵方陣容。",
- "{n} styles": "{n} 種玩法"
+ "{n} styles": "{n} 種玩法",
+ "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "{1}的額外命中會觸發攻擊附加效果，所以{2}觸發得更頻繁。",
+ "{1}'s Move Speed feeds {2}'s bonus.": "{1}的移動速度強化{2}的加成。",
+ "Combo": "組合",
+ "Both offered": "兩者都出現",
+ "Only": "僅",
+ "Built around": "核心",
+ "Average with only this augment of the pair": "只有這對中的這個強化時的平均",
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "兩個強化一起帶來的、超過各自單獨的部分：模擬值，依真實對局的表現縮小。"
 }
