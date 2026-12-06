@@ -26784,7 +26784,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.84";
+  var ENGINE_VERSION = "1.4.85";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -26888,7 +26888,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     rerollOrder: { source: "game data", on: true, why: "The best card's own reroll waits until every other card on the screen has used its reroll: rerolling the others first loses nothing (you keep the best card either way) and shows what you'd keep, so the best card's call is made on the screen you'd really have (math: rerolling others first can copy any order and do no worse). Captures 2026-11-28: in 12 of the 13 moments the app said to reroll the best card, other cards still had their reroll. Augment reroll review 2026-11-28." },
     rerollConflicts: { source: "game data", on: true, why: "A card that can't work with an augment you took (augmentConflicts: Back To Basics and ultimate augments, a third summoner spell) is never the card to keep, and a reroll that draws one is worth nothing more than what you hold. Before, its full score could make it the best card ('Take') while a working card was marked Reroll. Augment reroll review 2026-11-28." },
     offerWeights: { source: "data", on: true, why: "Estimated. Captures 2026-11-28 (232 cards read on 60 screens, 20 games): offered cards sit above the champion's average augment (+0.76 +- 0.20 pts, pick-rate percentile 0.57 +- 0.02 where an even draw gives 0.50; augments under 0.2% of the champion's picks came up 7 times vs 13 expected, over 3% 99 vs 80), so the game draws from a smaller or weighted pool than the full champion list (no Riot source gives weights; a secondhand report says ability augments are filtered per champion). Each augment's chance in a reroll draw, and as a combo partner still to come (partnerOdds), is 1 + 0.84 x (its pick-rate percentile at that tier - 0.5), the line that matches the 0.57 mean. Needs the caller to pass champ. Nico chose 2026-11-28 (card: 'Turn it on, marked estimated')." },
-    rerollAll: { source: "game data", on: true, why: "Every card you won't take gets Reroll: each card can be rerolled once (wiki) and you keep the best card either way, so a reroll of any other card can only help (expected best of the screen never drops). The best card gets Reroll only when the average reroll at its rarity beats it by the minimum gain, else Take. Nico 2026-11-27: use all rerolls possible unless rerolling a good augment is estimated to be worse." },
+    rerollBurn: { source: "assumption", on: true, why: "Every card shown and not taken is gone for the rest of the game (seenAugments), so a reroll also burns the card it draws. A reroll is charged that loss: for each augment it can draw, the chance it would be offered again on a later screen (partnerOdds: tier odds, SCREEN_DRAWS cards a screen, offer weights) times how much it would beat the best of that screen's other draws (the expected (score - best of SCREEN_DRAWS - 1 draws)+ from this pool). A card says Reroll only when the expected gain now beats that charge; when no card does, the screen says Take now, no rerolls. The last screen burns nothing, so it stays free. Not on Command Line's hacked reroll (hackedWeakest). Nico decides (2026-12-06): 'indicate when augment should be taken immediately without rerolling others if it's a best in slot to minimize risk of eliminating another good augment from pool'. Estimated." },
+    rerollAll: { source: "game data", on: true, why: "Every card you won't take gets Reroll: each card can be rerolled once (wiki) and you keep the best card either way, so a reroll of any other card can only help this screen (expected best of the screen never drops; rerollBurn charges what the drawn card burns from later screens). The best card gets Reroll only when the average reroll at its rarity beats it by the minimum gain, else Take. Nico 2026-11-27: use all rerolls possible unless rerolling a good augment is estimated to be worse." },
     swapsInPath: { source: "data", on: true, why: "A swap goes into the path itself, so Next and the parts to buy follow it: the item it clashes or substitutes with (or the last open one) drops out, and the swap takes the legendary slot its buyers usually buy it in (median slot, all champions, 30+ buyers in the archive's purchase timelines, all ten players), the items between it and the dropped one shifting a place. Already past that slot, it is the next buy. Nico asked for it 2026-11-28 (replace in the path, or push the rest back, whichever the reason supports)." },
     swapOwnAugment: { source: "data", on: true, why: `swapKeepsPulled keeps an open item another augment you took calls for; the swap's own augment calling for it counts only when that item is a confirmed pair of the augment (data/augment-items.json) that more holders follow than the swap, or an augment's weaker item blocks its strongest one. Practice game self-play 2026-11-30: Leona, Shen and Rell with Armored Impact kept Jak'Sho (one of Armored Impact's lean-in items) and Thornmail (its confirmed pair, 64% of holders vs 30%) stayed an option in 129 of 319 moments; Nico 2026-11-29: "Armored impact makes sense with thornmail".` },
     swapKeepsPulled: { source: "data", on: true, why: "An augment's swap that clashes or substitutes with nothing takes the last open slot whose item no other augment you took calls for (augment pairs, quests, converters, archive pulls); with none, it stays an option. Real replay 2026-11-28: Shen with Armored Impact lost Thornmail to an estimated Jak'Sho swap." },
@@ -27335,6 +27336,42 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const v = offered.every((o) => dead(o.id)) ? raw : raw.map((x, j) => dead(offered[j].id) ? -Infinity : x);
     const best = Math.max(...v);
     const after = (draw, keep) => draw.reduce((t, d) => t + d.w * (Number.isFinite(d.x) || Number.isFinite(keep) ? Math.max(keep, d.x) : d.raw), 0) / draw.reduce((t, d) => t + d.w, 0);
+    const burnMemo = /* @__PURE__ */ new Map();
+    const burn = (tier) => {
+      if (!RULES.rerollBurn.on || hacked) return 0;
+      const memo = burnMemo.get(tier);
+      if (memo !== void 0) return memo;
+      const draw = poolAt(tier);
+      const odds = { tier: r, headliner: opts.headliner, extraTaken: opts.extraTaken, extraScreen: opts.extraScreen };
+      let c = 0;
+      if (draw.length >= 5 && picksLeft(taken.length, opts.headliner, opts) > 0) {
+        const total = draw.reduce((t2, d) => t2 + d.w, 0);
+        const sorted = [...draw].sort((a, b) => a.x === b.x ? 0 : a.x < b.x ? -1 : 1);
+        const n = SCREEN_DRAWS - 1;
+        const cum = [];
+        let acc = 0;
+        for (const d of sorted) {
+          acc = acc + d.w;
+          cum.push(acc / total);
+        }
+        const edge = (x) => {
+          let e = 0;
+          for (let i = 0; i < sorted.length && sorted[i].x < x; i++) {
+            if (!Number.isFinite(sorted[i].x)) continue;
+            const hi = i + 1 < sorted.length ? Math.min(sorted[i + 1].x, x) : x;
+            let f = 1;
+            for (let k = 0; k < n; k++) f = f * cum[i];
+            e = e + f * (hi - sorted[i].x);
+          }
+          return e;
+        };
+        let t = 0;
+        for (const d of draw) t = t + d.w * (Number.isFinite(d.x) ? partnerOdds(taken.length, tier, draw.length / d.w, odds) * edge(d.x) : 0);
+        c = t / total;
+      }
+      burnMemo.set(tier, c);
+      return c;
+    };
     const bestJ0 = v.indexOf(best);
     const othersOpen = (j) => RULES.rerollOrder.on && !hacked && offered.some((o, k) => k !== j && !done.has(o.id));
     let pick = -1, gain = 0;
@@ -27344,7 +27381,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const draw = hacked ? hackedAt(tierOf(offered[j].id)) : poolAt(tierOf(offered[j].id));
       if (draw.length < 5) return;
       const keep = Math.max(...v.filter((__, k) => k !== j), -Infinity);
-      const g = after(draw, keep) - best;
+      const g = after(draw, keep) - best - burn(tierOf(offered[j].id));
       if (g > gain) {
         gain = g;
         pick = j;
@@ -27391,12 +27428,19 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         if (j === bestJ) {
           const draw = hacked ? hackedAt(tierOf(o.id)) : poolAt(tierOf(o.id));
           const keep = Math.max(...v.filter((__, k) => k !== j), -Infinity);
-          const g = draw.length >= 5 && !othersOpen(j) ? after(draw, keep) - best : -Infinity;
+          const g = draw.length >= 5 && !othersOpen(j) ? after(draw, keep) - best - burn(tierOf(o.id)) : -Infinity;
           cards[o.id] = !done.has(o.id) && g > 0 && g >= min ? "reroll" : "take";
-        } else cards[o.id] = done.has(o.id) ? "done" : "reroll";
+        } else if (done.has(o.id)) cards[o.id] = "done";
+        else {
+          const c = burn(tierOf(o.id));
+          const draw = poolAt(tierOf(o.id));
+          const keep = Math.max(...v.filter((__, k) => k !== j), -Infinity);
+          cards[o.id] = c > 0 && draw.length >= 5 && after(draw, keep) - best - c <= 0 ? "keep" : "reroll";
+        }
       });
     }
-    const out = { best: bestId, beats, gain, rarity: r, ...cards ? { cards } : {}, ...hacked ? { hacked: true } : {}, ...tie ? { tie } : {} };
+    const takeNow = !!cards && Object.values(cards).includes("keep") && !Object.values(cards).includes("reroll");
+    const out = { best: bestId, beats, gain, rarity: r, ...cards ? { cards } : {}, ...hacked ? { hacked: true } : {}, ...tie ? { tie } : {}, ...takeNow ? { takeNow: true } : {} };
     const enough = hacked && RULES.rerollAll.on && RULES.hackedWeakest.on ? gain > 0 : gain >= min;
     return pick >= 0 && gain > 0 && enough ? { action: "reroll", card: offered[pick].id, ...out } : { action: "keep", card: null, ...out };
   }

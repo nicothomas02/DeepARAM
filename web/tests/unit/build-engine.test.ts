@@ -1162,6 +1162,23 @@ describe("build engine", () => {
     for (const o of offered) if (o.id !== r.best) expect(after?.cards?.[o.id]).toBe("done");
   });
 
+  it("rerollBurn: a best card far ahead says take now, since each reroll burns a card later rounds could offer (Nico 2026-12-06)", () => {
+    const offered = [{ id: 100 }, { id: 110 }, { id: 111 }];
+    // first round: nothing in the pool beats the best card, and every draw would be gone for the three rounds left
+    const first = rerollAdvice(picks, rankAugments(picks, "Ashe", [], {}), offered, []);
+    expect(first?.takeNow).toBe(true);
+    expect(first?.cards).toEqual({ 100: "take", 110: "keep", 111: "keep" });
+    expect(first?.action).toBe("keep");
+    // last round: nothing left to burn, so the other cards' rerolls are free again
+    const taken = [200, 201, 202];
+    const last = rerollAdvice(picks, rankAugments(picks, "Ashe", taken, {}), offered, taken);
+    expect(last?.takeNow).toBeUndefined();
+    expect(last?.cards?.[110]).toBe("reroll");
+    // rule off: the old free rerolls
+    RULES.rerollBurn.on = false;
+    try { expect(rerollAdvice(picks, rankAugments(picks, "Ashe", [], {}), offered, [])?.cards?.[110]).toBe("reroll"); } finally { RULES.rerollBurn.on = true; }
+  });
+
   it("AP Ashe with Archmage follows the haste route for the loop augments taken, Hawkshot capped at its rank", () => {
     const c: OverlayChamp = {
       ...champ,
