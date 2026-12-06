@@ -307,7 +307,10 @@ bool writeTeamTrace(const Library& lib, const TeamResult& tr, const std::array<s
                 if (k < f.cooldowns.size()) o << ", \"build_cooldown\": " << num(f.cooldowns[k]);
                 o << ", \"passive\": " << (a.aura || a.onhitEvery > 0 ? "true" : "false") << ", \"range\": " << num(a.geo.range)
                   << ", \"radius\": " << num(a.geo.radius) << ", \"width\": " << num(a.geo.width) << ", \"angle\": " << num(a.geo.angle)
-                  << ", \"speed\": " << num(a.geo.speed) << "}";
+                  << ", \"speed\": " << num(a.geo.speed);
+                // A dash or blink moves its caster at once; the next "pos" (written as it lands) is where it ends.
+                if (a.geo.move != Move::None) o << ", \"move\": \"" << (a.geo.move == Move::Dash ? "dash" : "blink") << "\"";
+                o << "}";
             }
             o << "]}";
         }
