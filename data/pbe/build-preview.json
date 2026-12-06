@@ -1,6 +1,6 @@
 {
  "_about": "PBE build preview (simulator/tools/pbe_preview.py): the PBE patch's numbers run through the simulator and checked against the build engine's data before patch day. Estimated; the PBE can still change. Not read by live tabs or apps.",
- "built": "2026-12-06T00:01:41Z",
+ "built": "2026-12-06T05:30:42Z",
  "versions": {
   "live": "16.23",
   "pbe": "16.24"
@@ -413,6 +413,48 @@
    "best_build_changes": false
   },
   {
+   "champion": "Gangplank",
+   "live": {
+    "items": [
+     "berserkers",
+     "axiom_arc",
+     "botrk",
+     "essence_reaver",
+     "manamune",
+     "seryldas"
+    ],
+    "augments": [
+     "en_passant",
+     "back_to_basics",
+     "giant_slayer",
+     "overflow"
+    ],
+    "dps": 641.8,
+    "ci95": 4.0
+   },
+   "pbe": {
+    "items": [
+     "berserkers",
+     "axiom_arc",
+     "botrk",
+     "essence_reaver",
+     "manamune",
+     "seryldas"
+    ],
+    "augments": [
+     "en_passant",
+     "back_to_basics",
+     "giant_slayer",
+     "overflow"
+    ],
+    "dps": 642.0,
+    "ci95": 4.0
+   },
+   "same_build_pbe_dps": 642.0,
+   "change_alone_pct": 0.03,
+   "best_build_changes": false
+  },
+  {
    "champion": "Graves",
    "live": {
     "items": [
@@ -763,10 +805,10 @@
      "back_to_basics",
      "glass_cannon",
      "giant_slayer",
-     "jeweled_gauntlet"
+     "pursuit_of_power"
     ],
-    "dps": 1440.4,
-    "ci95": 7.3
+    "dps": 1425.5,
+    "ci95": 6.9
    },
    "pbe": {
     "items": [
@@ -781,14 +823,14 @@
      "back_to_basics",
      "glass_cannon",
      "giant_slayer",
-     "skilled_sniper"
+     "jeweled_gauntlet"
     ],
-    "dps": 1461.0,
-    "ci95": 10.1
+    "dps": 1477.6,
+    "ci95": 6.9
    },
-   "same_build_pbe_dps": 1477.6,
-   "change_alone_pct": 2.58,
-   "best_build_changes": false
+   "same_build_pbe_dps": 1461.1,
+   "change_alone_pct": 2.5,
+   "best_build_changes": true
   },
   {
    "champion": "Shaco",
@@ -797,8 +839,8 @@
      "sorcerers",
      "blackfire",
      "liandrys",
-     "shadowflame",
-     "stormsurge",
+     "lord_dominiks",
+     "manamune",
      "void_staff"
     ],
     "augments": [
@@ -807,16 +849,16 @@
      "giant_slayer",
      "back_to_basics"
     ],
-    "dps": 631.0,
-    "ci95": 4.2
+    "dps": 660.1,
+    "ci95": 4.7
    },
    "pbe": {
     "items": [
      "sorcerers",
      "blackfire",
      "liandrys",
-     "shadowflame",
-     "stormsurge",
+     "lord_dominiks",
+     "manamune",
      "void_staff"
     ],
     "augments": [
@@ -825,11 +867,11 @@
      "giant_slayer",
      "back_to_basics"
     ],
-    "dps": 626.8,
-    "ci95": 4.2
+    "dps": 658.0,
+    "ci95": 4.7
    },
-   "same_build_pbe_dps": 626.8,
-   "change_alone_pct": -0.67,
+   "same_build_pbe_dps": 658.0,
+   "change_alone_pct": -0.32,
    "best_build_changes": false
   },
   {
@@ -921,9 +963,9 @@
    "live": {
     "items": [
      "sorcerers",
+     "archangels",
      "blackfire",
      "liandrys",
-     "ludens",
      "shadowflame",
      "void_staff"
     ],
@@ -933,16 +975,16 @@
      "giant_slayer",
      "forged_by_the_master"
     ],
-    "dps": 689.4,
-    "ci95": 5.7
+    "dps": 696.0,
+    "ci95": 4.9
    },
    "pbe": {
     "items": [
      "ionian",
+     "archangels",
      "blackfire",
-     "horizon_focus",
      "liandrys",
-     "ludens",
+     "shadowflame",
      "void_staff"
     ],
     "augments": [
@@ -951,11 +993,11 @@
      "giant_slayer",
      "from_downtown"
     ],
-    "dps": 677.3,
-    "ci95": 6.4
+    "dps": 700.0,
+    "ci95": 4.8
    },
-   "same_build_pbe_dps": 704.3,
-   "change_alone_pct": 2.16,
+   "same_build_pbe_dps": 708.9,
+   "change_alone_pct": 1.85,
    "best_build_changes": false
   }
  ],
@@ -1596,7 +1638,7 @@
     "3": 20,
     "4": 70,
     "5": 90,
-    "6": 20
+    "6": 70
    },
    "pbe_wins_from": {
     "1": 60,
@@ -1604,7 +1646,7 @@
     "3": 20,
     "4": 70,
     "5": 90,
-    "6": 20
+    "6": 70
    },
    "engine_changes": false
   },
@@ -1658,7 +1700,7 @@
     "3": 120,
     "4": 90,
     "5": 180,
-    "6": 70
+    "6": 80
    },
    "pbe_wins_from": {
     "1": 150,
@@ -1666,7 +1708,7 @@
     "3": 120,
     "4": 90,
     "5": 180,
-    "6": 70
+    "6": 80
    },
    "engine_changes": false
   },
@@ -1714,7 +1756,7 @@
     "3": 80,
     "4": 80,
     "5": 100,
-    "6": 70
+    "6": 80
    },
    "pbe_wins_from": {
     "1": 80,
@@ -1722,7 +1764,7 @@
     "3": 80,
     "4": 80,
     "5": 100,
-    "6": 70
+    "6": 80
    },
    "engine_changes": false
   },
@@ -1817,16 +1859,16 @@
    "pen": 3135,
    "item": "Void Staff",
    "live_clear": {
-    "2": 80,
+    "2": 140,
     "3": 80
    },
    "pbe_clear": {
-    "2": 80,
+    "2": 140,
     "3": 80
    },
    "live_wins_from": {
     "1": null,
-    "2": 80,
+    "2": 140,
     "3": 80,
     "4": 30,
     "5": 30,
@@ -1834,11 +1876,11 @@
    },
    "pbe_wins_from": {
     "1": null,
-    "2": 80,
+    "2": 140,
     "3": 80,
     "4": 30,
     "5": 30,
-    "6": 70
+    "6": 60
    },
    "engine_changes": false
   },
@@ -1847,16 +1889,16 @@
    "pen": 3137,
    "item": "Cryptbloom",
    "live_clear": {
-    "2": 80,
+    "2": 170,
     "3": 60
    },
    "pbe_clear": {
-    "2": 80,
+    "2": 170,
     "3": 70
    },
    "live_wins_from": {
     "1": null,
-    "2": 80,
+    "2": 170,
     "3": 60,
     "4": 20,
     "5": 20,
@@ -1864,11 +1906,11 @@
    },
    "pbe_wins_from": {
     "1": null,
-    "2": 80,
+    "2": 170,
     "3": 70,
     "4": 20,
     "5": 20,
-    "6": 70
+    "6": 60
    },
    "engine_changes": true
   },
@@ -1877,29 +1919,27 @@
    "pen": 8010,
    "item": "Bloodletter's Curse",
    "live_clear": {
-    "2": 160,
     "3": 100,
     "6": 100
    },
    "pbe_clear": {
-    "2": 170,
     "3": 120,
     "6": 100
    },
    "live_wins_from": {
     "1": null,
-    "2": 160,
+    "2": null,
     "3": 100,
     "4": 20,
-    "5": 60,
+    "5": 50,
     "6": 100
    },
    "pbe_wins_from": {
     "1": null,
-    "2": 170,
+    "2": null,
     "3": 120,
     "4": 20,
-    "5": 60,
+    "5": 50,
     "6": 100
    },
    "engine_changes": true
@@ -2315,7 +2355,7 @@
     "3": 60,
     "4": 50,
     "5": 40,
-    "6": 40
+    "6": 50
    },
    "pbe_wins_from": {
     "1": null,
@@ -2323,7 +2363,7 @@
     "3": 60,
     "4": 50,
     "5": 40,
-    "6": 40
+    "6": 50
    },
    "engine_changes": true
   },
@@ -2339,7 +2379,7 @@
     "3": 20,
     "4": 40,
     "5": 20,
-    "6": 30
+    "6": 40
    },
    "pbe_wins_from": {
     "1": null,
@@ -2347,7 +2387,7 @@
     "3": 20,
     "4": 40,
     "5": 20,
-    "6": 30
+    "6": 40
    },
    "engine_changes": false
   },
@@ -2399,7 +2439,8 @@
   "best_builds_change": [
    "Ashe",
    "Graves",
-   "Nocturne"
+   "Nocturne",
+   "Ryze"
   ],
   "pen_breakpoints_change": [
    "Briar:3033",

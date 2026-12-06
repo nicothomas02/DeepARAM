@@ -1,6 +1,6 @@
 # PBE build preview: 16.23 -> 16.24
 
-Built 2026-12-06T00:01:41Z by `simulator/tools/pbe_preview.py`. Estimated: the PBE can still change, and server-side Mayhem modifiers only arrive with the patch notes. Nothing on live tabs or apps reads this.
+Built 2026-12-06T05:30:42Z by `simulator/tools/pbe_preview.py`. Estimated: the PBE can still change, and server-side Mayhem modifiers only arrive with the patch notes. Nothing on live tabs or apps reads this.
 
 ## What the simulator sees change
 
@@ -76,6 +76,7 @@ Built 2026-12-06T00:01:41Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 | Briar | -0.91% DPS | no | sorcerers, botrk, endless_hunger, hubris, profane_hydra, seryldas | ionian, axiom_arc, botrk, endless_hunger, hubris, seryldas |
 | Darius | -0.36% DPS | no | berserkers, axiom_arc, botrk, collector, profane_hydra, seryldas | berserkers, axiom_arc, botrk, collector, profane_hydra, seryldas |
 | Ekko | -1.02% DPS | no | sorcerers, blackfire, liandrys, ludens, shadowflame, void_staff | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff |
+| Gangplank | +0.03% DPS | no | berserkers, axiom_arc, botrk, essence_reaver, manamune, seryldas | berserkers, axiom_arc, botrk, essence_reaver, manamune, seryldas |
 | Graves | -4.56% DPS | yes | berserkers, botrk, hexoptics, infinity_edge, lord_dominiks, yuntal | berserkers, botrk, collector, infinity_edge, lord_dominiks, yuntal |
 | Ivern | +0.57% DPS | no | sorcerers, blackfire, liandrys, lich_bane, rabadons, void_staff | sorcerers, blackfire, liandrys, lich_bane, rabadons, void_staff |
 | Kai'Sa | -0.61% DPS | no | berserkers, botrk, lord_dominiks, phantom_dancer, rageblade, yuntal | berserkers, botrk, lord_dominiks, phantom_dancer, rageblade, yuntal |
@@ -84,11 +85,11 @@ Built 2026-12-06T00:01:41Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 | Neeko | +0.09% DPS | no | sorcerers, blackfire, liandrys, ludens, shadowflame, void_staff | sorcerers, blackfire, liandrys, ludens, shadowflame, void_staff |
 | Nocturne | +0.50% DPS | yes | berserkers, botrk, collector, kraken, profane_hydra, seryldas | berserkers, axiom_arc, botrk, collector, kraken, seryldas |
 | Rumble | -0.01% DPS | no | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff |
-| Ryze | +2.58% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
-| Shaco | -0.67% DPS | no | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff |
+| Ryze | +2.50% DPS | yes | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
+| Shaco | -0.32% DPS | no | sorcerers, blackfire, liandrys, lord_dominiks, manamune, void_staff | sorcerers, blackfire, liandrys, lord_dominiks, manamune, void_staff |
 | Vayne | -0.03% DPS | no | berserkers, botrk, lord_dominiks, rageblade, stormrazor, yuntal | berserkers, botrk, lord_dominiks, phantom_dancer, rageblade, yuntal |
 | Xayah | -0.77% DPS | no | berserkers, botrk, collector, infinity_edge, lord_dominiks, yuntal | berserkers, botrk, collector, infinity_edge, lord_dominiks, yuntal |
-| Ziggs | +2.16% DPS | no | sorcerers, blackfire, liandrys, ludens, shadowflame, void_staff | ionian, blackfire, horizon_focus, liandrys, ludens, void_staff |
+| Ziggs | +1.85% DPS | no | sorcerers, archangels, blackfire, liandrys, shadowflame, void_staff | ionian, archangels, blackfire, liandrys, shadowflame, void_staff |
 
 ## Pen and shred breakpoints (engine penSecond)
 
@@ -125,9 +126,9 @@ Clear breakpoints (slot, from which enemy resist the item beats the planned one)
 | Rumble | Void Staff | 2nd past 60 | 2nd past 60 | no |
 | Rumble | Cryptbloom | 2nd past 50 | 2nd past 50 | no |
 | Rumble | Bloodletter's Curse | 2nd past 150, 3rd past 120 | 2nd past 150, 3rd past 130 | yes |
-| Ryze | Void Staff | 2nd past 80, 3rd past 80 | 2nd past 80, 3rd past 80 | no |
-| Ryze | Cryptbloom | 2nd past 80, 3rd past 60 | 2nd past 80, 3rd past 70 | yes |
-| Ryze | Bloodletter's Curse | 2nd past 160, 3rd past 100, 6th past 100 | 2nd past 170, 3rd past 120, 6th past 100 | yes |
+| Ryze | Void Staff | 2nd past 140, 3rd past 80 | 2nd past 140, 3rd past 80 | no |
+| Ryze | Cryptbloom | 2nd past 170, 3rd past 60 | 2nd past 170, 3rd past 70 | yes |
+| Ryze | Bloodletter's Curse | 3rd past 100, 6th past 100 | 3rd past 120, 6th past 100 | yes |
 | Shaco | Mortal Reminder | 4th past 120 | 4th past 120 | no |
 | Shaco | Lord Dominik's Regards | none | none | no |
 | Shaco | Void Staff | 2nd past 180 | 2nd past 190 | yes |
