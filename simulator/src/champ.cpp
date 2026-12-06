@@ -198,6 +198,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         hit.calc = h["calc"].asString();
         hit.scaling = bagOf(h["scaling"]);
         if (h["stack_adds"].isObject()) hit.stackAdds = bagOf(h["stack_adds"]);
+        hit.whileSlots = h["while"].asString("");
         if (h["true_share"].isObject()) {
             hit.trueShare = h["true_share"]["base"].asNumber(0);
             hit.trueSharePerLevel = h["true_share"]["per_level"].asNumber(0);
@@ -4199,6 +4200,7 @@ private:
                 keepCrit = 1.0 - f + f / ownCrit;
             }
             for (const auto& h : a.hits) {
+                if (!h.whileSlots.empty() && !slotLasting(h.whileSlots)) continue;
                 double raw = hitRaw(h, *e) * amp * w * byRange * byMissing * solo;
                 if (h.target == HitTarget::Flat && !h.perSecond) raw *= keepCrit;
                 if (!h.perSecond && a.slot != 'R') raw *= rules_.longRange(from);  // ARAM long-range cut
@@ -6015,6 +6017,13 @@ private:
         hijackedUntil_[p] = t_ + std::max(get(ch_.kitEffects, "hijack_lockout_min", 40), 2.0 * r->cooldown);
     }
 
+    // Whether one of these slots' last cast is still lasting (its ability's duration): Zed's shadows.
+    bool slotLasting(const std::string& slots) const {
+        for (const char c : slots)
+            for (const auto& b : ch_.abilities)
+                if (b.slot == c && t_ < castAt_[slotIndex(c)] + b.duration) return true;
+        return false;
+    }
     bool kitCanCast(size_t i) const {
         if (holdForDagger(ch_.abilities[i])) return false;
         if (ch_.abilities[i].needsAirborne && (!hasPrimary() || t_ >= P().airborneUntil)) return false;

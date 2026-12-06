@@ -44,3 +44,10 @@ def test_karthus_requiem_counts_four_hits_once():
     c = next(c for c in load_json(DATA_DIR / "champions.json")["champions"] if c["id"] == "Karthus")
     r = next(a for a in c["abilities"] if a["slot"] == "R")
     assert r["geometry"]["shape"] == "single" and r["geometry"]["range"] >= 20000
+
+
+def test_zed_shadow_shuriken_only_while_a_shadow_lasts():
+    """The shadow's Razor Shuriken (PassThroughDamage, 60%) lands only while W's or R's shadow is out."""
+    q = _q("Zed")
+    h = next(h for h in q["hits"] if h["calc"].startswith("PassThroughDamage"))
+    assert h["while"] == "WR"

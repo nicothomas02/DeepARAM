@@ -38,6 +38,7 @@ struct Hit {
     // Q recast), plus this much per champion level, capped at all of it.
     double trueShare = 0, trueSharePerLevel = 0;
     std::string calc;
+    std::string whileSlots;  // lands only while one of these slots' casts lasts (Zed's shadow shuriken: W or R)
     Bag scaling;          // const, ap, bonus_ad, bonus_hp, bonus_armor, bonus_mr, as, crit, lethality
     Bag stackAdds;        // the part of scaling that is permanent stacks assumed at level 18 (Nasus Q): Stackosaurus Rex
 };

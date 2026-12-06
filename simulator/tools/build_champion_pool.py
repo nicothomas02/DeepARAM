@@ -1150,6 +1150,10 @@ def apply_fix(a, fix, spell_obj, base):
             for h in a["hits"]:
                 if h["calc"] in v:
                     h["true_share"] = v[h["calc"]]
+        elif k == "hit_while":  # {calc name: slots}: the hit lands only while one of those slots' casts lasts (Zed's shadows)
+            for h in a["hits"]:
+                if h["calc"] in v:
+                    h["while"] = v[h["calc"]]
         elif k == "alt_calcs":  # damage numbers that replace the main hit rather than add to it
             for h in a["hits"]:
                 if h["calc"] in v:

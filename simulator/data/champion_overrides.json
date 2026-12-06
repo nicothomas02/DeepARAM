@@ -3316,11 +3316,14 @@
    "geometry": {
     "speed": 1700
    },
-   "why": "Razor Shuriken missile speed is 1700, not 902; Living Shadow (W, 5.25s, cooldown cut 3s per E hit) and the Death Mark shadow mimic Razor Shuriken: about one shadow shuriken per cast lands on the target for the 60% damage, counted fully; Living Shadow's passive gives back 50 energy (rank 5) when Zed and a shadow hit the same target with it",
+   "why": "Razor Shuriken missile speed is 1700, not 902; Living Shadow (W, 5.25 s) and the Death Mark shadow (R, 7.5 s) mimic Razor Shuriken: while a shadow is out, its shuriken lands on the target too for 60% (PassThroughDamage, the reduced damage of a second shuriken), so that hit counts only while W's or R's shadow lasts (hit_while); Living Shadow's passive gives back 50 energy (rank 5) when Zed and a shadow hit the same target with it",
    "hit_mults": {
-    "PassThroughDamage": 2
+    "PassThroughDamage": 1
    },
-   "refund": 50
+   "refund": 50,
+   "hit_while": {
+    "PassThroughDamage": "WR"
+   }
   },
   "W": {
    "geometry": {
