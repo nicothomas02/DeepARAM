@@ -59,6 +59,9 @@
       if (!visible(el) || el.closest("script, style, template, noscript")) continue;
       const own = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(" ").trim();
       const m = own && JUNK.exec(own);
+      // A name split into one element per word (the site's .w spans) leaves "Infinity" of "Infinity Edge" alone in
+      // its element: a bare word only counts when the words around it (the parent's text) still read as junk.
+      if (m && own === m[0].trim() && el.parentElement && !JUNK.test(text(el.parentElement))) continue;
       if (m) add("junk-text", "error", `Shows "${m[0].trim()}" in "${own.slice(0, 80)}"`, el);
     }
 
@@ -90,7 +93,10 @@
     // 5. The same words twice in a row inside one label ("Take Take", "Reroll Reroll").
     for (const el of doc.body.querySelectorAll(".badge, .cue, .tag, .chip, button, h2")) {
       if (!visible(el)) continue;
-      const m = /\b(\w{3,})\s+\1\b/i.exec(text(el));
+      // Line by line, so two names on their own lines ("Double Tap" over "Tap Dancer") aren't read as one label;
+      // a word said three times running is a name on purpose ("Take'em Down Down Down").
+      const lines = (/** @type {HTMLElement} */ (el).innerText ?? el.textContent ?? "").split("\n");
+      const m = lines.map((l) => /\b(\w{3,})\s+\1\b/i.exec(l)).find((x) => x && !new RegExp(`\\b${x[1]}\\s+${x[1]}\\s+${x[1]}\\b`, "i").test(x.input));
       if (m) add("doubled-word", "warn", `"${text(el).slice(0, 60)}" repeats "${m[1]}"`, el);
     }
 
