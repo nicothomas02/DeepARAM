@@ -14,7 +14,7 @@ export { bestRow, buildOrder, scoreRows, type ItemRow, type Rated };
 import { SIMULATOR_IN_STATS } from "./sim-policy";
 import { woundsFit, type Situation } from "./situations";
 import { championTraits } from "./why-best";
-import { buyingOrder, restOfBuild, rushParts, startFirst, starterFits, styleCores, upgradeSwaps } from "./build-plan";
+import { buyingOrder, restOfBuild, rushParts, startFirst, starterFits, styleCores, tiedWith, upgradeSwaps } from "./build-plan";
 import { augmentSwaps, type AugmentSwap } from "./augment-swaps";
 import { mustHave, STACKING, TO_AD, TO_AP, TYPE_MIN } from "./engine/build-engine";
 import { damageTypes } from "./damage-types";
@@ -107,6 +107,8 @@ type Builds = {
 /** Per champion id: core build ("id,id,id") -> boots id -> core items bought before the boots. */
 /** Tear items: they turn into Muramana / Seraph's Embrace, which the feed's six-item builds never list. */
 const TEAR_ITEMS = new Set([3003, 3004]);
+/** Tear of the Goddess. */
+const TEAR = 3070;
 const TEAR_CORE_SHARE = 0.3;
 /** An earlier core still holds when each of its items is in at least this share of today's six-item builds. */
 const EARLIER_CORE_SUPPORT = 0.5;
@@ -246,6 +248,8 @@ export type ChampionPage = {
   starting: ItemRow[];
   /** The starter the top card shows: the best that builds into the best core, else none. */
   cardStart: ItemRow | null;
+  /** A Tear start wins more than any start without it, beyond noise: Tear can start a build no item of which is made from it. */
+  earlyMana: boolean;
   /** Empty when the champion skips boots (lib/card-score.ts skipsBoots). */
   boots: ItemRow[];
   core: ItemRow[];
@@ -731,13 +735,36 @@ export function championPage(alias: string): ChampionPage | null {
     ...startPool.filter((r) => !startFollowed(r) && !offDefault(r)),
     ...startPool.filter(offDefault),
   ];
-  const standalone = (i: number) => ["starter", "consumable"].includes(itemTier(i));
+  // Tear of the Goddess starts a build only when an item of the build is made from it (Manamune, Archangel's, Winter's
+  // Approach), or when the champion clearly needs the early mana: a Tear start wins more than the best start without
+  // Tear, beyond noise (both with a real following). Nico 2026-12-06 (Morgana): "would rather not have tear recommended
+  // as starting item without building into something unless champ really needs extra mana early"; he sold it for
+  // Oblivion Orb once mana stopped being a problem. Doran's items and Dark Seal stay standalone starters.
+  const hasTear = (r: ItemRow) => r.items.some((i) => i % 10000 === TEAR);
+  const followedStarts = startPool.filter(startFollowed);
+  const bestOf = (rs: ItemRow[]) => rs.reduce<ItemRow | null>((b, r) => (!b || r.winRate > b.winRate ? r : b), null);
+  const bestTear = bestOf(followedStarts.filter(hasTear));
+  // Without a followed start that skips Tear, any start without it that has games of its own stands in (Ivern's
+  // Doran's Ring + Hearthbound Axe, 1,619 games, 60.0% vs his Tear start's 59.0%).
+  const plainStarts = followedStarts.filter((r) => !hasTear(r));
+  const bestPlain = bestOf(plainStarts.length ? plainStarts : startPool.filter((r) => !hasTear(r) && !offDefault(r) && (r.games ?? 0) > 0));
+  const needsEarlyMana = !!bestTear && (!bestPlain || (bestTear.winRate > bestPlain.winRate && !tiedWith(bestPlain, bestTear)));
+  const standalone = (i: number) =>
+    itemTier(i) === "consumable" || (itemTier(i) === "starter" && (i % 10000 !== TEAR || needsEarlyMana));
+  // Which bought parts of a start say nothing about the item order (startFirst) or an Upgrade augment's target.
+  const starterTier = (i: number) => ["starter", "consumable"].includes(itemTier(i));
   const withBootsOf = (c: ItemRow, its: number[]) => [...its, ...(c.boots !== undefined ? [c.boots] : [])];
+  const pathOf = (c: ItemRow) => withBootsOf(c, [...c.items, ...(c.rest ?? restOfBuild(c.items, c.boots, full, isBoots))]);
+  // On a build with an item made from Tear (Sona's and Ivern's support item), Tear stays a standalone starter: bought
+  // first, held until that item.
+  const standaloneOn = (c: ItemRow) => {
+    const tearPath = pathOf(c).some((i) => itemParts(i).includes(TEAR));
+    return (i: number) => standalone(i) || (tearPath && i % 10000 === TEAR);
+  };
   // A start fits when its parts go into the core, its boots or the rest of the usual build (Long Sword + Guardian's
   // Blade on Zeri: the Long Sword goes into Lord Dominik's after the core).
-  const fits = (c: ItemRow) => (r: ItemRow) =>
-    starterFits(r.items, withBootsOf(c, [...c.items, ...(c.rest ?? restOfBuild(c.items, c.boots, full, isBoots))]), itemParts, standalone);
-  const fitsFirst = (c: ItemRow) => (r: ItemRow) => starterFits(r.items, withBootsOf(c, c.items.slice(0, 1)), itemParts, standalone);
+  const fits = (c: ItemRow) => (r: ItemRow) => starterFits(r.items, pathOf(c), itemParts, standaloneOn(c));
+  const fitsFirst = (c: ItemRow) => (r: ItemRow) => starterFits(r.items, withBootsOf(c, c.items.slice(0, 1)), itemParts, standaloneOn(c));
   const isBoots = (i: number) => itemTier(i) === "boots";
   // The items after the core, one by one, and split by the slot players buy them in (data/estimates/item_slots.json,
   // purchase order from the owner's archived games, all ten players: the feeds list six-item builds as sets).
@@ -837,7 +864,7 @@ export function championPage(alias: string): ChampionPage | null {
       : [];
   const finish = (c: ItemRow, need: number[] = [], minPick = 0) => {
     const st = scoredStart.find((r) => startFollowed(r) && fits(c)(r)) ?? scoredStart.find((r) => !offDefault(r) && fits(c)(r));
-    const { items } = buyingOrder(st ? startFirst(c.items, st.items, itemParts, standalone) : c.items, orderRows);
+    const { items } = buyingOrder(st ? startFirst(c.items, st.items, itemParts, starterTier) : c.items, orderRows);
     const row: ItemRow = { ...c, items, rest: restOfBuild(items, c.boots, full, isBoots) };
     return withLater(row, need, minPick);
   };
@@ -1004,8 +1031,16 @@ export function championPage(alias: string): ChampionPage | null {
           const coreHasBoots = coreIds.some((i) => itemTier(i) === "boots");
           const bootsId = noBoots || coreHasBoots ? undefined : a.boots?.[0] !== undefined ? known(a.boots[0]) : undefined;
           const row: ItemRow = { items: coreIds, ...rated(a.win_rate, a.share), boots: bootsId, bootsAt: bootsId !== undefined ? (playedSlot ?? undefined) : undefined };
-          const st = scoredStart.find((r) => startFollowed(r) && fits(row)(r)) ?? scoredStart.find((r) => !offDefault(r) && fits(row)(r)) ?? null;
-          const ordered = buyingOrder(st ? startFirst(coreIds, st.items, itemParts, standalone) : coreIds, orderRows).items;
+          // Tear only when this style makes something of it (tank Yuumi starts without the enchanter style's Tear).
+          // (its core and the later items that fit in six; Winter's Approach 5th in tank Yuumi's list doesn't)
+          const styleSix = [...coreIds, ...(a.later ?? []).map(bought).filter((i) => !coreIds.includes(i)).slice(0, Math.max(0, 6 - coreIds.length - (bootsId !== undefined ? 1 : 0)))];
+          const styleTear = styleSix.some((i) => itemParts(i).includes(TEAR));
+          const tearOk = (r: ItemRow) => !hasTear(r) || needsEarlyMana || styleTear;
+          // ... and a niche style that begins like the card leaves the card's Tear out when it makes nothing of it.
+          const nicheStart = (r: ItemRow | null): ItemRow | null =>
+            !r || tearOk(r) ? r : r.items.some((i) => i % 10000 !== TEAR) ? { ...r, items: r.items.filter((i) => i % 10000 !== TEAR) } : null;
+          const st = scoredStart.find((r) => startFollowed(r) && fits(row)(r) && tearOk(r)) ?? scoredStart.find((r) => !offDefault(r) && fits(row)(r) && tearOk(r)) ?? null;
+          const ordered = buyingOrder(st ? startFirst(coreIds, st.items, itemParts, starterTier) : coreIds, orderRows).items;
           // The style's later items fill the path to six (core, boots and rest), then the champion's six-item builds holding
           // that core (restOfBuild) when the style names too few (champion audit 2026-11-28: crit Bel'Veth showed seven
           // items, its 3-item core + boots + 3 later; fighter Ezreal four, no later items).
@@ -1020,7 +1055,7 @@ export function championPage(alias: string): ChampionPage | null {
           // The style's own starters only when no augment drives them (Armored Impact's Chain Vest on tank Volibear).
           const driven = (r: ItemRow) => starting.some((x) => x.augment && x.items.length === r.items.length && x.items.every((i) => r.items.includes(i)));
           // A niche build with no start of its own begins like the champion's card (its players' starts aren't known apart).
-          const start = st ?? (own && fits(row)(own) && !driven(own) ? own : null) ?? estimatedStart({ ...row, items: ordered }) ?? (a.niche ? cardStart : null);
+          const start = st ?? (own && fits(row)(own) && tearOk(own) && !driven(own) ? own : null) ?? estimatedStart({ ...row, items: ordered }) ?? (a.niche ? nicheStart(cardStart) : null);
           return { style: a.style, share: buyShare(a), games: a.games, winRate: a.win_rate, deepScore: sc.deepScore ?? 50, main: false, ...nicheOf,
             core: c, itemStyle: pathStyle(c.items, styleRoles, a.style), start, situational: situationalItems(c, single, full, traits), augmentSwaps: swapsFor(c), rush: rushParts(c.items[0], itemRecipe), augments: augs, skills: skillsFor(a.style) };
         });
@@ -1044,7 +1079,7 @@ export function championPage(alias: string): ChampionPage | null {
     const hit = want ? legendaries.find((it) => norm(it.name) === want) ?? legendaries.find((it) => norm(it.name).startsWith(want) || norm(it.name).endsWith(want)) : undefined;
     if (hit) return hit.id;
     if (/wooglet/i.test(name)) return RABADONS;
-    const need = start.filter((i) => !standalone(i));
+    const need = start.filter((i) => !starterTier(i));
     if (!need.length) return null;
     const pool = [...(core[0]?.items ?? []), ...builds.flatMap((x) => x.core.items)].filter((i) => !isBoots(i));
     return pool.find((x) => need.every((n) => itemParts(x).includes(n))) ?? null;
@@ -1056,6 +1091,7 @@ export function championPage(alias: string): ChampionPage | null {
     starting,
     // The card shows a starter only when one fits its core; the full list below keeps every row.
     cardStart,
+    earlyMana: needsEarlyMana,
     popular,
     typeShare,
     // Per style (Nico 2026-11-28 replay: one Infinity Edge switched Karthus and Shyvana to crit, Scopier Weapons gave
