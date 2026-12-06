@@ -16,8 +16,13 @@ export default function DeepScore({
   static: still,
   effects,
   edge,
+  floor,
 }: {
   value: number;
+  /** A small ring (the build tabs): a score at the bottom of the scale (under 5: DeepScore is clamped at 0, more than
+   *  three list deviations under its average) shows its tier letter in a part-filled ring, the number on hover, so it
+   *  doesn't read as an empty "0". */
+  floor?: boolean;
   help?: string;
   /** Lead over the list's average in win-rate points (lib/deepscore.ts grade), added to the hover. */
   edge?: number;
@@ -27,20 +32,21 @@ export default function DeepScore({
 }) {
   const t = useT("tables");
   const tier = tierOfScore(value);
-  const style = { "--ds": value } as React.CSSProperties;
+  const low = !!floor && Math.round(value) < 5;
+  const style = { "--ds": low ? Math.max(value, 12) : value } as React.CSSProperties;
   const label = t("DeepScore {n}, tier {t}", { n: value, t: tier });
   const what = effects?.length ? whatItDoesText(t, effects) : "";
   const pts = typeof edge === "number" ? t("About {pts} win-rate pts from this list's average.", { pts: `${edge > 0 ? "+" : edge < 0 ? "−" : "±"}${Math.abs(edge).toFixed(1)}` }) : "";
   const tip = help ? [t(help), pts, what].filter(Boolean).join("\n\n") : "";
   const body = (
     <>
-      {value}
+      {low ? tier : value}
       <small className="ds-tier" aria-hidden="true">{tier}</small>
     </>
   );
   if (still || !help) {
     return (
-      <span className="deepscore" data-tier={tier} style={style} aria-label={label}>
+      <span className="deepscore" data-tier={tier} style={style} aria-label={label} title={low ? label : undefined}>
         {body}
       </span>
     );
