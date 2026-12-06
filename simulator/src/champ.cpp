@@ -2051,7 +2051,11 @@ private:
         const double hpScale = (1.0 + get(fx_, "hp_pct") + sword * get(fx_, "sword_hp")) * (1.0 + get(fx_, "hp_mult"));
         maxHp_ = (baseHp + bonusHp_) * hpScale;
         bonusHp_ = maxHp_ - baseHp;
-        ap_ += get(fx_, "ap_per_bonus_hp") * (bonusHp_ - pactHp * hpScale) * (1.0 + get(fx_, "ap_amp"));  // Lich Brain, Crimson Pact
+        // Riftmaker's Void Infusion, Lich Brain, Crimson Pact: AP from bonus Health. escAPADe turns it into AD too ("Convert
+        // ALL of your ability power"; the game converts the final AP, Rabadon's included: rule ap_amp_before_conversion).
+        const double hpAp = get(fx_, "ap_per_bonus_hp") * (bonusHp_ - pactHp * hpScale) * (1.0 + get(fx_, "ap_amp"));
+        if (get(fx_, "ap_to_ad") > 0) bonusAd_ += hpAp * get(fx_, "ap_to_ad") * (1.0 + get(fx_, "ad_pct") + sword * get(fx_, "sword_ad"));
+        else ap_ += hpAp;
         double hpLethality = 0;
         if (get(fx_, "hp_to_lethality") > 0) {  // Gift of the Drowned: bonus Health becomes Lethality
             hpLethality = get(fx_, "hp_to_lethality") * bonusHp_;
@@ -2059,7 +2063,11 @@ private:
             bonusHp_ = 0;
         }
         // Health-to-AD items (Overlord's Bloodmail) and base-AD bonuses (Sterak's Gage).
-        bonusAd_ += get(fx_, "ad_per_bonus_hp") * bonusHp_ + get(fx_, "base_ad_pct") * baseAd_;
+        // ADAPt turns the AD from Health into AP too, like the rest of your bonus AD.
+        const double hpAd = get(fx_, "ad_per_bonus_hp") * bonusHp_;
+        if (get(fx_, "ad_to_ap") > 0) ap_ += hpAd * get(fx_, "ad_to_ap") * (1.0 + get(fx_, "ap_amp"));
+        else bonusAd_ += hpAd;
+        bonusAd_ += get(fx_, "base_ad_pct") * baseAd_;
         // Atma's Reckoning's Big Hands: crit chance from bonus Health, up to a cap (past 100% it becomes
         // Adaptive Force, as above).
         if (get(fx_, "crit_per_bonus_hp") > 0) {
