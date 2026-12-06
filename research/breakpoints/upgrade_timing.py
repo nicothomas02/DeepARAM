@@ -59,6 +59,13 @@ names = {int(v["key"]): k for k, v in json.load(open(DD))["data"].items()}
 SCORE = os.environ.get("UT_SCORE", "dps")
 WEIGHTS = {r: v["weights"] for r, v in json.load(open(os.path.join(ROOT, "web/src/data/item-purpose.json")))["roles"].items()}
 CROLE = {c["id"].lower(): c.get("role") for c in json.load(open(os.path.join(ROOT, "simulator/data/champions.json")))["champions"]}
+# Each metric's change is taken against max(the planned build's own value, the shared calibration's floor share of the
+# role's typical value) and capped at the calibration's clip (simulator/analysis/calibration.json: scale_floor 0.25 of
+# role_scales, clip 1.0), as calibration.py does. A plain relative change exploded on a metric the planned build barely
+# produces: Ahri with Upgrade Sheen, healing 8 -> 296 (+3,600%) times the mage healing weight was +548 of a +745 score
+# with damage only +3 (simulator thread, 2026-12-06).
+_CAL = json.load(open(os.path.join(ROOT, "simulator/analysis/calibration.json")))
+ROLE_SCALE, SCALE_FLOOR, CLIP = _CAL.get("role_scales", {}), _CAL.get("scale_floor", 0.0), _CAL.get("clip")
 METRIC = {"damage": "damage_per_fight", "alive": "time_alive", "taken": "damage_taken", "mitigated": "damage_mitigated",
           "healing": "healing", "shielding": "shielding", "heal_shield_out": "heal_shield_out", "cc": "cc_seconds"}
 
@@ -116,7 +123,11 @@ def rel1(champ, base, x, y, st, aug=None, both=False):
         if not a or not p: return None
         # relative change of each weighted metric (a metric the planned build doesn't produce adds nothing)
         on = lambda m: a.get(METRIC[m], 0) > 0 and (not both or p.get(METRIC[m], 0) > 0)
-        return round(100 * sum(wt * (p[METRIC[m]] / a[METRIC[m]] - 1) for m, wt in w.items() if wt and on(m))
+        typical = ROLE_SCALE.get(CROLE.get(champ.lower()) or "", {})
+        def ch(m):
+            x = (p[METRIC[m]] - a[METRIC[m]]) / max(a[METRIC[m]], SCALE_FLOOR * typical.get(m, 0.0))
+            return max(-CLIP, min(CLIP, x)) if CLIP else x
+        return round(100 * sum(wt * ch(m) for m, wt in w.items() if wt and on(m))
                      / max(sum(abs(wt) for m, wt in w.items() if wt and on(m)), 1e-9), 1)
     a, p = dps(champ, base + [y], st, aug), dps(champ, base + [x], st, aug)
     return round(100 * (p / a - 1), 1) if a and p else None
