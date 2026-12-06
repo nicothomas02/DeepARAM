@@ -237,7 +237,7 @@ def test_onhit_effects_data():
     assert oh["each_target"]["Katarina"] == ["R"]
 
 
-def _dps_with(run_sim, tmp_path, champ, items, aug, changes):
+def _dps_with(run_sim, tmp_path, champ, items, aug, changes, extra=()):
     """Mean DPS with one augment whose effect keys are changed in a --game-data copy of augments.json."""
     data = load_json(DATA_DIR / "augments.json")
     data["augments"][aug]["effects"].update(changes)
@@ -245,16 +245,18 @@ def _dps_with(run_sim, tmp_path, champ, items, aug, changes):
     d.mkdir()
     (d / "augments.json").write_text(json.dumps(data))
     out = run_sim("mayhem_sim", ["--game-data", d, "--champ", champ, "--items", items, "--augs", aug,
-                                 "--trials", 300, "--seed", 7, "--json"], check=True).stdout
+                                 "--trials", 300, "--seed", 7, "--json", *extra], check=True).stdout
     return json.loads(out)["builds"][0]["summary"]["mean_dps"]
 
 
 def test_conduit_counts_champion_damage_over_time(run_sim, tmp_path):
     """Infernal Conduit: 'Damage over time effects from all sources except items (bug) count as Burn sources' (wiki
-    notes). With Conduit's own burn off, Viktor's R (damage per second) alone still cuts his cooldowns."""
+    notes). With Conduit's own burn off, Viktor's R (damage per second) alone still cuts his cooldowns. On the training
+    dummy: in real fights the gain (about 0.2%) is smaller than the noise from dodges and enemies running away."""
     off = {"conduit_duration": 0, "conduit_flat_l1": 0, "conduit_flat_l18": 0, "conduit_ap": 0, "conduit_ad": 0}
-    cut = _dps_with(run_sim, tmp_path, "Viktor", "rabadons", "infernal_conduit", off)
-    no_cut = _dps_with(run_sim, tmp_path, "Viktor", "rabadons", "infernal_conduit", {**off, "conduit_cdr_per_tick": 0})
+    dummy = ("--set", "fixed_target=1")
+    cut = _dps_with(run_sim, tmp_path, "Viktor", "rabadons", "infernal_conduit", off, dummy)
+    no_cut = _dps_with(run_sim, tmp_path, "Viktor", "rabadons", "infernal_conduit", {**off, "conduit_cdr_per_tick": 0}, dummy)
     assert cut > no_cut
 
 
