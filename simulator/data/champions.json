@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-06T02:06:59+00:00",
+  "built_at": "2026-12-06T03:30:29+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -24662,16 +24662,16 @@
      "cast_time": 0.0,
      "cost": 100.0,
      "targeting": "SelfAoe",
-     "area": "aoe",
+     "area": "single",
      "duration": 6.0,
      "geometry": {
-      "shape": "circle",
-      "range": 0.0,
-      "radius": 1500.0,
+      "shape": "single",
+      "range": 4000,
+      "radius": 0,
       "width": 0.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": true,
+      "on_self": false,
       "move": "dash"
      },
      "hits": [
@@ -24688,7 +24688,9 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Paranoia's damage is the recast (NocturneParanoia2), a dash onto one champion within 4000 (rank 3), not the 1500 darkness radius around Nocturne"
+     ]
     }
    ],
    "passives": [

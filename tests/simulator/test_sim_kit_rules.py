@@ -27,3 +27,12 @@ def test_yasuo_last_breath_needs_airborne_and_q_crit_spares_base():
     for champ in ("Yasuo", "Yone"):
         q = _q(champ)
         assert q["can_crit"] and q["no_crit_flat"] > 100, champ
+
+
+def test_nocturne_paranoia_dashes_onto_one_champion():
+    """Paranoia's damage is the recast (NocturneParanoia2), a dash onto one champion; the 1500 radius is only the
+    darkness around Nocturne, so it must not hit every enemy in it."""
+    c = next(c for c in load_json(DATA_DIR / "champions.json")["champions"] if c["id"] == "Nocturne")
+    r = next(a for a in c["abilities"] if a["slot"] == "R")
+    assert r["geometry"]["shape"] == "single" and r["area"] == "single"
+    assert r["geometry"]["range"] >= 4000 and r["geometry"]["move"] == "dash"

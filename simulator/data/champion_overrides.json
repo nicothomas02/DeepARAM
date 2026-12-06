@@ -2528,6 +2528,16 @@
     "duration": 5,
     "ad": 55
    }
+  },
+  "R": {
+   "geometry": {
+    "shape": "single",
+    "range": 4000,
+    "radius": 0,
+    "on_self": false
+   },
+   "area": "single",
+   "why": "Paranoia's damage is the recast (NocturneParanoia2), a dash onto one champion within 4000 (rank 3), not the 1500 darkness radius around Nocturne"
   }
  },
  "Olaf": {
