@@ -88,7 +88,7 @@ jobs:
         if: steps.fresh.outputs.run == 'true'
         run: |
           make -C simulator wasm-mayhem
-          cp simulator/dist/mayhem_sim.js simulator/dist/mayhem_sim.wasm simulator/viewer/replay-data/
+          cp simulator/dist/mayhem_sim.js simulator/dist/mayhem_sim.wasm simulator/dist/mayhem_sim_mt.js simulator/dist/mayhem_sim_mt.wasm simulator/viewer/replay-data/
           # New WASM: bump the replay cache key so browsers fetch it (index, team and the 3D full viewer)
           v=$(sed -n 's/.*window.REPLAY_VERSION = "\([0-9]*\)".*/\1/p' simulator/viewer/index.html)
           sed -i "s/window.REPLAY_VERSION = \"$v\"/window.REPLAY_VERSION = \"$((v+1))\"/" simulator/viewer/index.html simulator/viewer/team.html

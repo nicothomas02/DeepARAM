@@ -1772,7 +1772,10 @@ export function pickBuild(base0: Named[], picks: Picks | null, k: Kinds | null, 
   // An item one of your augments calls for itself (its quest, its upgrade, its rush) is no second signal: you bought it
   // because the plan said so (interaction sweep 2026-12-05: Ultra Hydra rushes Profane Hydra on Irelia, and buying it
   // flipped her to the lethality niche build whose core holds it).
+  // A converter's own item (ADAPt, escAPADe: Hextech Gunblade) is one too: where converterSimFlip held the switch back,
+  // buying the item the plan named mustn't flip the build anyway (sweep 2026-12-06: Fiora with escAPADe went AP on Gunblade).
   const pulled = (i: number) => taken.some((a) => !!QUEST_ITEMS[a]?.includes(i) || QUEST_REWARDS[a] === i || !!UPGRADES[a]?.includes(i)
+    || ((TO_AP.has(a) || TO_AD.has(a)) && !!CONVERTERS[String(a)]?.items.includes(i))
     || (() => { const v = AUGMENT_SHIFT[String(a)]?.[String(i)]; return !!v && rushPass(a, i, v) && v[0] >= RUSH_LIFT; })());
   const intent = (st: string, trig: number[]) =>
     !RULES.nicheIntent.on || taken.some((a) => trig.includes(a) && ((TO_AP.has(a) || TO_AD.has(a)) ? converterFlipOk(a, champ, st) : typeSwitchAlone(a)))

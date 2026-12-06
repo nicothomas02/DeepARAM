@@ -1032,6 +1032,9 @@ Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::stri
       if (qr && *qr == i) return true;
       const Ids* u = UPGRADES().find(a);
       if (u && includes(*u, i)) return true;
+      // a converter's own item (TS: (TO_AP || TO_AD) && CONVERTERS[a].items)
+      if (a == 1205 || a == 205 || a == 1206 || a == 206)
+        for (const auto& ci : arr_or_empty(CONVERTERS().get(key(a)).get("items")).items()) if (ci.num() == i) return true;
       const Val v = AUGMENT_SHIFT().get(key(a)).get(key(i));
       if (v.truthy() && rush_pass(a, i, v) && v.get(0).num_coerce() >= RUSH_LIFT) return true;
     }
