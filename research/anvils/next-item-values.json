@@ -1,0 +1,2602 @@
+{
+"version": 1,
+"units": "calibrated win-rate points per fight (shared calibration)",
+"note": "The next item's value per fight, in the shared calibration's units, so an elixir or the Stat Bonus bought mid-build\ncan be weighed against getting that item a little later (Nico 2026-12-06: \"also have to decide whether early elixir is\nworth getting even if not finished with full build\").",
+"levels": {
+"9": {
+"items": 2,
+"augments": 2
+},
+"12": {
+"items": 3,
+"augments": 3
+},
+"15": {
+"items": 4,
+"augments": 4
+}
+},
+"seeds": [
+7,
+8
+],
+"trials": 300,
+"champions": {
+"Aatrox": {
+"9": {
+"item": "deaths_dance",
+"value": 2.598
+},
+"12": {
+"item": "endless_hunger",
+"value": 3.122
+},
+"15": {
+"item": "seryldas",
+"value": 1.239
+}
+},
+"Ahri": {
+"9": {
+"item": "lich_bane",
+"value": 2.987
+},
+"12": {
+"item": "rabadons",
+"value": 3.511
+},
+"15": {
+"item": "void_staff",
+"value": 2.154
+}
+},
+"Akali": {
+"9": {
+"item": "shadowflame",
+"value": 0.115
+},
+"12": {
+"item": "rabadons",
+"value": 0.217
+},
+"15": {
+"item": "void_staff",
+"value": -0.332
+}
+},
+"Akshan": {
+"9": {
+"item": "infinity_edge",
+"value": 2.064
+},
+"12": {
+"item": "lord_dominiks",
+"value": 2.816
+},
+"15": {
+"item": "edge_of_night",
+"value": 2.943
+}
+},
+"Alistar": {
+"9": {
+"item": "warmogs",
+"value": 1.936
+},
+"12": {
+"item": "unending_despair",
+"value": 0.957
+},
+"15": {
+"item": "sunfire",
+"value": 1.258
+}
+},
+"Ambessa": {
+"9": {
+"item": "deaths_dance",
+"value": 5.768
+},
+"12": {
+"item": "endless_hunger",
+"value": 3.57
+},
+"15": {
+"item": "shojin",
+"value": 3.193
+}
+},
+"Amumu": {
+"9": {
+"item": "warmogs",
+"value": 2.418
+},
+"12": {
+"item": "unending_despair",
+"value": -1.013
+},
+"15": {
+"item": "abyssal_mask",
+"value": -1.414
+}
+},
+"Anivia": {
+"9": {
+"item": "liandrys",
+"value": 3.842
+},
+"12": {
+"item": "rylais",
+"value": 0.358
+},
+"15": {
+"item": "rod_of_ages",
+"value": 5.236
+}
+},
+"Annie": {
+"9": {
+"item": "shadowflame",
+"value": 2.374
+},
+"12": {
+"item": "rabadons",
+"value": 2.306
+},
+"15": {
+"item": "lich_bane",
+"value": 1.498
+}
+},
+"Aphelios": {
+"9": {
+"item": "infinity_edge",
+"value": 2.936
+},
+"12": {
+"item": "lord_dominiks",
+"value": 4.679
+},
+"15": {
+"item": "hexoptics",
+"value": 2.619
+}
+},
+"Ashe": {
+"9": {
+"item": "lord_dominiks",
+"value": 2.778
+},
+"12": {
+"item": "infinity_edge",
+"value": 3.011
+},
+"15": {
+"item": "runaans",
+"value": 2.18
+}
+},
+"AurelionSol": {
+"9": {
+"item": "rylais",
+"value": 3.807
+},
+"12": {
+"item": "liandrys",
+"value": 4.227
+},
+"15": {
+"item": "rabadons",
+"value": 4.367
+}
+},
+"Aurora": {
+"9": {
+"item": "shadowflame",
+"value": 3.684
+},
+"12": {
+"item": "rabadons",
+"value": 4.137
+},
+"15": {
+"item": "void_staff",
+"value": 4.339
+}
+},
+"Azir": {
+"9": {
+"item": "shadowflame",
+"value": 4.104
+},
+"12": {
+"item": "rabadons",
+"value": 4.306
+},
+"15": {
+"item": "void_staff",
+"value": 3.24
+}
+},
+"Bard": {
+"9": {
+"item": "lich_bane",
+"value": -1.405
+},
+"12": {
+"item": "rabadons",
+"value": -1.53
+},
+"15": {
+"item": "shadowflame",
+"value": -1.906
+}
+},
+"Belveth": {
+"9": {
+"item": "infinity_edge",
+"value": 2.12
+},
+"12": {
+"item": "deaths_dance",
+"value": 4.208
+},
+"15": {
+"item": "lord_dominiks",
+"value": 5.074
+}
+},
+"Blitzcrank": {
+"9": {
+"item": "kaenic",
+"value": -0.731
+},
+"12": {
+"item": "thornmail",
+"value": -2.532
+},
+"15": {
+"item": "bandlepipes",
+"value": -1.068
+}
+},
+"Brand": {
+"9": {
+"item": "liandrys",
+"value": 4.397
+},
+"12": {
+"item": "rylais",
+"value": 0.708
+},
+"15": {
+"item": "bloodletters",
+"value": 1.347
+}
+},
+"Braum": {
+"9": {
+"item": "warmogs",
+"value": 1.781
+},
+"12": {
+"item": "unending_despair",
+"value": 0.247
+},
+"15": {
+"item": "jaksho",
+"value": -0.357
+}
+},
+"Briar": {
+"9": {
+"item": "deaths_dance",
+"value": 5.97
+},
+"12": {
+"item": "infinity_edge",
+"value": 4.794
+},
+"15": {
+"item": "lord_dominiks",
+"value": 4.273
+}
+},
+"Caitlyn": {
+"9": {
+"item": "infinity_edge",
+"value": 2.268
+},
+"12": {
+"item": "lord_dominiks",
+"value": 2.469
+},
+"15": {
+"item": "hexoptics",
+"value": 1.766
+}
+},
+"Camille": {
+"9": {
+"item": "ravenous",
+"value": 2.079
+},
+"12": {
+"item": "deaths_dance",
+"value": 2.838
+},
+"15": {
+"item": "endless_hunger",
+"value": 2.522
+}
+},
+"Cassiopeia": {
+"9": {
+"item": "liandrys",
+"value": 4.697
+},
+"12": {
+"item": "riftmaker",
+"value": 4.295
+},
+"15": {
+"item": "rabadons",
+"value": 4.464
+}
+},
+"Chogath": {
+"9": {
+"item": "warmogs",
+"value": 1.539
+},
+"12": {
+"item": "unending_despair",
+"value": -0.209
+},
+"15": {
+"item": "sunfire",
+"value": 0.25
+}
+},
+"Corki": {
+"9": {
+"item": "infinity_edge",
+"value": 1.26
+},
+"12": {
+"item": "lord_dominiks",
+"value": 1.519
+},
+"15": {
+"item": "endless_hunger",
+"value": 2.18
+}
+},
+"Darius": {
+"9": {
+"item": "deaths_dance",
+"value": 2.239
+},
+"12": {
+"item": "endless_hunger",
+"value": 0.866
+},
+"15": {
+"item": "youmuus",
+"value": 1.439
+}
+},
+"Diana": {
+"9": {
+"item": "unending_despair",
+"value": 2.27
+},
+"12": {
+"item": "riftmaker",
+"value": 3.808
+},
+"15": {
+"item": "abyssal_mask",
+"value": 2.424
+}
+},
+"DrMundo": {
+"9": {
+"item": "warmogs",
+"value": 5.67
+},
+"12": {
+"item": "spirit_visage",
+"value": 2.43
+},
+"15": {
+"item": "overlords_bloodmail",
+"value": 4.034
+}
+},
+"Draven": {
+"9": {
+"item": "infinity_edge",
+"value": 2.437
+},
+"12": {
+"item": "lord_dominiks",
+"value": 2.627
+},
+"15": {
+"item": "bloodthirster",
+"value": 2.006
+}
+},
+"Ekko": {
+"9": {
+"item": "shadowflame",
+"value": 3.236
+},
+"12": {
+"item": "rabadons",
+"value": 3.351
+},
+"15": {
+"item": "void_staff",
+"value": 1.772
+}
+},
+"Elise": {
+"9": {
+"item": "shadowflame",
+"value": 0.689
+},
+"12": {
+"item": "rabadons",
+"value": 0.613
+},
+"15": {
+"item": "lich_bane",
+"value": 0.784
+}
+},
+"Evelynn": {
+"9": {
+"item": "shadowflame",
+"value": 0.282
+},
+"12": {
+"item": "rabadons",
+"value": 0.555
+},
+"15": {
+"item": "stormsurge",
+"value": -0.143
+}
+},
+"Ezreal": {
+"9": {
+"item": "malignance",
+"value": 1.903
+},
+"12": {
+"item": "lich_bane",
+"value": 1.709
+},
+"15": {
+"item": "rabadons",
+"value": 1.301
+}
+},
+"Fiora": {
+"9": {
+"item": "endless_hunger",
+"value": 6.491
+},
+"12": {
+"item": "deaths_dance",
+"value": 6.132
+},
+"15": {
+"item": "shojin",
+"value": 3.789
+}
+},
+"Fizz": {
+"9": {
+"item": "shadowflame",
+"value": 1.07
+},
+"12": {
+"item": "rabadons",
+"value": 1.094
+},
+"15": {
+"item": "void_staff",
+"value": 1.0
+}
+},
+"Galio": {
+"9": {
+"item": "abyssal_mask",
+"value": -0.231
+},
+"12": {
+"item": "unending_despair",
+"value": 0.238
+},
+"15": {
+"item": "hollow_radiance",
+"value": 0.777
+}
+},
+"Gangplank": {
+"9": {
+"item": "collector",
+"value": 2.768
+},
+"12": {
+"item": "infinity_edge",
+"value": 1.863
+},
+"15": {
+"item": "lord_dominiks",
+"value": 3.251
+}
+},
+"Garen": {
+"9": {
+"item": "steraks",
+"value": 2.777
+},
+"12": {
+"item": "infinity_edge",
+"value": 1.091
+},
+"15": {
+"item": "endless_hunger",
+"value": 0.128
+}
+},
+"Gnar": {
+"9": {
+"item": "warmogs",
+"value": 0.504
+},
+"12": {
+"item": "overlords_bloodmail",
+"value": 1.601
+},
+"15": {
+"item": "unending_despair",
+"value": 1.234
+}
+},
+"Gragas": {
+"9": {
+"item": "lich_bane",
+"value": 2.029
+},
+"12": {
+"item": "rabadons",
+"value": 3.97
+},
+"15": {
+"item": "void_staff",
+"value": 3.375
+}
+},
+"Graves": {
+"9": {
+"item": "infinity_edge",
+"value": 1.302
+},
+"12": {
+"item": "lord_dominiks",
+"value": 1.684
+},
+"15": {
+"item": "bloodthirster",
+"value": 0.685
+}
+},
+"Gwen": {
+"9": {
+"item": "rabadons",
+"value": 3.841
+},
+"12": {
+"item": "shadowflame",
+"value": 2.629
+},
+"15": {
+"item": "nashors",
+"value": 2.245
+}
+},
+"Hecarim": {
+"9": {
+"item": "manamune",
+"value": 2.314
+},
+"12": {
+"item": "axiom_arc",
+"value": 2.795
+},
+"15": {
+"item": "deaths_dance",
+"value": 3.526
+}
+},
+"Heimerdinger": {
+"9": {
+"item": "liandrys",
+"value": 4.821
+},
+"12": {
+"item": "rylais",
+"value": 1.809
+},
+"15": {
+"item": "rabadons",
+"value": 2.704
+}
+},
+"Hwei": {
+"9": {
+"item": "liandrys",
+"value": 3.308
+},
+"12": {
+"item": "rabadons",
+"value": 0.713
+},
+"15": {
+"item": "shadowflame",
+"value": 1.473
+}
+},
+"Illaoi": {
+"9": {
+"item": "warmogs",
+"value": 0.006
+},
+"12": {
+"item": "overlords_bloodmail",
+"value": 4.055
+},
+"15": {
+"item": "unending_despair",
+"value": 0.857
+}
+},
+"Irelia": {
+"9": {
+"item": "endless_hunger",
+"value": 3.95
+},
+"12": {
+"item": "deaths_dance",
+"value": 4.975
+},
+"15": {
+"item": "ravenous",
+"value": 3.726
+}
+},
+"Ivern": {
+"9": {
+"item": "whispering_circlet",
+"value": 0.814
+},
+"12": {
+"item": "ardent_censer",
+"value": 0.625
+},
+"15": {
+"item": "blossoming_dawn",
+"value": -1.748
+}
+},
+"Janna": {
+"9": {
+"item": "whispering_circlet",
+"value": 0.718
+},
+"12": {
+"item": "ardent_censer",
+"value": 1.146
+},
+"15": {
+"item": "flowing_water",
+"value": 0.542
+}
+},
+"JarvanIV": {
+"9": {
+"item": "collector",
+"value": 1.552
+},
+"12": {
+"item": "infinity_edge",
+"value": 1.536
+},
+"15": {
+"item": "endless_hunger",
+"value": 1.165
+}
+},
+"Jax": {
+"9": {
+"item": "shojin",
+"value": 0.876
+},
+"12": {
+"item": "deaths_dance",
+"value": 1.775
+},
+"15": {
+"item": "endless_hunger",
+"value": 1.827
+}
+},
+"Jayce": {
+"9": {
+"item": "collector",
+"value": 1.054
+},
+"12": {
+"item": "infinity_edge",
+"value": 0.856
+},
+"15": {
+"item": "lord_dominiks",
+"value": 1.345
+}
+},
+"Jhin": {
+"9": {
+"item": "infinity_edge",
+"value": 1.636
+},
+"12": {
+"item": "lord_dominiks",
+"value": 2.798
+},
+"15": {
+"item": "edge_of_night",
+"value": 3.145
+}
+},
+"Jinx": {
+"9": {
+"item": "runaans",
+"value": 0.449
+},
+"12": {
+"item": "infinity_edge",
+"value": 2.195
+},
+"15": {
+"item": "lord_dominiks",
+"value": 1.887
+}
+},
+"KSante": {
+"9": {
+"item": "hollow_radiance",
+"value": 0.229
+},
+"12": {
+"item": "jaksho",
+"value": -0.546
+},
+"15": {
+"item": "thornmail",
+"value": -0.01
+}
+},
+"Kaisa": {
+"9": {
+"item": "shadowflame",
+"value": 5.524
+},
+"12": {
+"item": "rabadons",
+"value": 5.265
+},
+"15": {
+"item": "dusk_and_dawn",
+"value": 8.071
+}
+},
+"Kalista": {
+"9": {
+"item": "rageblade",
+"value": 1.924
+},
+"12": {
+"item": "terminus",
+"value": 1.768
+},
+"15": {
+"item": "runaans",
+"value": 1.301
+}
+},
+"Karma": {
+"9": {
+"item": "ardent_censer",
+"value": 0.869
+},
+"12": {
+"item": "moonstone",
+"value": 0.281
+},
+"15": {
+"item": "flowing_water",
+"value": 0.679
+}
+},
+"Karthus": {
+"9": {
+"item": "shadowflame",
+"value": 1.603
+},
+"12": {
+"item": "rabadons",
+"value": 1.47
+},
+"15": {
+"item": "stormsurge",
+"value": 0.803
+}
+},
+"Kassadin": {
+"9": {
+"item": "sorcerers",
+"value": 0.229
+},
+"12": {
+"item": "riftmaker",
+"value": 2.843
+},
+"15": {
+"item": "rabadons",
+"value": 0.838
+}
+},
+"Katarina": {
+"9": {
+"item": "botrk",
+"value": 0.364
+},
+"12": {
+"item": "terminus",
+"value": 0.063
+},
+"15": {
+"item": "endless_hunger",
+"value": 1.253
+}
+},
+"Kayle": {
+"9": {
+"item": "dusk_and_dawn",
+"value": 7.101
+},
+"12": {
+"item": "rabadons",
+"value": 5.285
+},
+"15": {
+"item": "void_staff",
+"value": 3.287
+}
+},
+"Kayn": {
+"9": {
+"item": "seryldas",
+"value": 2.171
+},
+"12": {
+"item": "endless_hunger",
+"value": 0.897
+},
+"15": {
+"item": "shojin",
+"value": 1.312
+}
+},
+"Kennen": {
+"9": {
+"item": "shadowflame",
+"value": 2.688
+},
+"12": {
+"item": "rabadons",
+"value": 2.682
+},
+"15": {
+"item": "banshees",
+"value": 0.93
+}
+},
+"Khazix": {
+"9": {
+"item": "endless_hunger",
+"value": 2.999
+},
+"12": {
+"item": "collector",
+"value": 1.768
+},
+"15": {
+"item": "lord_dominiks",
+"value": 1.884
+}
+},
+"Kindred": {
+"9": {
+"item": "infinity_edge",
+"value": 2.758
+},
+"12": {
+"item": "lord_dominiks",
+"value": 3.475
+},
+"15": {
+"item": "bloodthirster",
+"value": 1.162
+}
+},
+"Kled": {
+"9": {
+"item": "titanic",
+"value": 2.138
+},
+"12": {
+"item": "warmogs",
+"value": 0.857
+},
+"15": {
+"item": "overlords_bloodmail",
+"value": 3.771
+}
+},
+"KogMaw": {
+"9": {
+"item": "shadowflame",
+"value": 1.661
+},
+"12": {
+"item": "rabadons",
+"value": 1.429
+},
+"15": {
+"item": "blackfire",
+"value": 2.709
+}
+},
+"Leblanc": {
+"9": {
+"item": "shadowflame",
+"value": 0.282
+},
+"12": {
+"item": "rabadons",
+"value": 0.167
+},
+"15": {
+"item": "void_staff",
+"value": -0.815
+}
+},
+"LeeSin": {
+"9": {
+"item": "endless_hunger",
+"value": 0.565
+},
+"12": {
+"item": "deaths_dance",
+"value": 2.206
+},
+"15": {
+"item": "maw",
+"value": 3.322
+}
+},
+"Leona": {
+"9": {
+"item": "warmogs",
+"value": 1.756
+},
+"12": {
+"item": "unending_despair",
+"value": 0.515
+},
+"15": {
+"item": "sunfire",
+"value": 0.902
+}
+},
+"Lillia": {
+"9": {
+"item": "liandrys",
+"value": 4.823
+},
+"12": {
+"item": "riftmaker",
+"value": 2.812
+},
+"15": {
+"item": "rabadons",
+"value": 3.385
+}
+},
+"Lissandra": {
+"9": {
+"item": "shadowflame",
+"value": 2.245
+},
+"12": {
+"item": "rabadons",
+"value": 2.387
+},
+"15": {
+"item": "stormsurge",
+"value": 3.519
+}
+},
+"Locke": {
+"9": {
+"item": "shadowflame",
+"value": 0.767
+},
+"12": {
+"item": "rabadons",
+"value": 0.703
+},
+"15": {
+"item": "stormsurge",
+"value": 0.239
+}
+},
+"Lucian": {
+"9": {
+"item": "infinity_edge",
+"value": 2.264
+},
+"12": {
+"item": "lord_dominiks",
+"value": 2.546
+},
+"15": {
+"item": "edge_of_night",
+"value": 3.308
+}
+},
+"Lulu": {
+"9": {
+"item": "whispering_circlet",
+"value": -1.018
+},
+"12": {
+"item": "ardent_censer",
+"value": 0.02
+},
+"15": {
+"item": "blossoming_dawn",
+"value": -0.018
+}
+},
+"Lux": {
+"9": {
+"item": "shadowflame",
+"value": 2.451
+},
+"12": {
+"item": "rabadons",
+"value": 2.281
+},
+"15": {
+"item": "blackfire",
+"value": 3.512
+}
+},
+"Malphite": {
+"9": {
+"item": "lich_bane",
+"value": 0.604
+},
+"12": {
+"item": "rabadons",
+"value": 0.846
+},
+"15": {
+"item": "void_staff",
+"value": 1.033
+}
+},
+"Malzahar": {
+"9": {
+"item": "liandrys",
+"value": 4.584
+},
+"12": {
+"item": "rylais",
+"value": 1.886
+},
+"15": {
+"item": "shadowflame",
+"value": 2.821
+}
+},
+"Maokai": {
+"9": {
+"item": "rabadons",
+"value": 0.567
+},
+"12": {
+"item": "malignance",
+"value": 1.22
+},
+"15": {
+"item": "shadowflame",
+"value": 1.423
+}
+},
+"MasterYi": {
+"9": {
+"item": "infinity_edge",
+"value": 3.949
+},
+"12": {
+"item": "lord_dominiks",
+"value": 3.274
+},
+"15": {
+"item": "endless_hunger",
+"value": 2.112
+}
+},
+"Mel": {
+"9": {
+"item": "blackfire",
+"value": 5.536
+},
+"12": {
+"item": "rabadons",
+"value": 3.584
+},
+"15": {
+"item": "stormsurge",
+"value": 2.977
+}
+},
+"Milio": {
+"9": {
+"item": "whispering_circlet",
+"value": 1.07
+},
+"12": {
+"item": "ardent_censer",
+"value": 0.141
+},
+"15": {
+"item": "flowing_water",
+"value": 0.24
+}
+},
+"MissFortune": {
+"9": {
+"item": "bloodthirster",
+"value": 2.789
+},
+"12": {
+"item": "lord_dominiks",
+"value": 2.309
+},
+"15": {
+"item": "collector",
+"value": 2.129
+}
+},
+"Mordekaiser": {
+"9": {
+"item": "riftmaker",
+"value": 2.757
+},
+"12": {
+"item": "spirit_visage",
+"value": 1.395
+},
+"15": {
+"item": "unending_despair",
+"value": 1.648
+}
+},
+"Morgana": {
+"9": {
+"item": "liandrys",
+"value": -3.507
+},
+"12": {
+"item": "rylais",
+"value": 2.072
+},
+"15": {
+"item": "rabadons",
+"value": -1.906
+}
+},
+"Naafiri": {
+"9": {
+"item": "lord_dominiks",
+"value": 0.078
+},
+"12": {
+"item": "collector",
+"value": 0.673
+},
+"15": {
+"item": "infinity_edge",
+"value": 0.916
+}
+},
+"Nami": {
+"9": {
+"item": "whispering_circlet",
+"value": 0.872
+},
+"12": {
+"item": "ardent_censer",
+"value": 0.29
+},
+"15": {
+"item": "imperial_mandate",
+"value": 1.492
+}
+},
+"Nasus": {
+"9": {
+"item": "frozen_heart",
+"value": 0.694
+},
+"12": {
+"item": "spirit_visage",
+"value": -0.498
+},
+"15": {
+"item": "force_of_nature",
+"value": 0.174
+}
+},
+"Nautilus": {
+"9": {
+"item": "abyssal_mask",
+"value": 0.343
+},
+"12": {
+"item": "unending_despair",
+"value": 0.663
+},
+"15": {
+"item": "jaksho",
+"value": -0.576
+}
+},
+"Neeko": {
+"9": {
+"item": "liandrys",
+"value": 4.008
+},
+"12": {
+"item": "rabadons",
+"value": 1.567
+},
+"15": {
+"item": "stormsurge",
+"value": 2.726
+}
+},
+"Nidalee": {
+"9": {
+"item": "shadowflame",
+"value": -0.521
+},
+"12": {
+"item": "rabadons",
+"value": -0.499
+},
+"15": {
+"item": "cryptbloom",
+"value": 1.057
+}
+},
+"Nilah": {
+"9": {
+"item": "infinity_edge",
+"value": 5.173
+},
+"12": {
+"item": "lord_dominiks",
+"value": 5.331
+},
+"15": {
+"item": "bloodthirster",
+"value": 3.181
+}
+},
+"Nocturne": {
+"9": {
+"item": "deaths_dance",
+"value": 1.488
+},
+"12": {
+"item": "seryldas",
+"value": 2.193
+},
+"15": {
+"item": "youmuus",
+"value": 2.306
+}
+},
+"Nunu": {
+"9": {
+"item": "riftmaker",
+"value": 5.461
+},
+"12": {
+"item": "rabadons",
+"value": 2.051
+},
+"15": {
+"item": "malignance",
+"value": 2.617
+}
+},
+"Olaf": {
+"9": {
+"item": "infinity_edge",
+"value": 1.175
+},
+"12": {
+"item": "deaths_dance",
+"value": 1.67
+},
+"15": {
+"item": "endless_hunger",
+"value": 2.357
+}
+},
+"Orianna": {
+"9": {
+"item": "shadowflame",
+"value": 3.186
+},
+"12": {
+"item": "rabadons",
+"value": 4.063
+},
+"15": {
+"item": "void_staff",
+"value": 3.162
+}
+},
+"Ornn": {
+"9": {
+"item": "warmogs",
+"value": 1.986
+},
+"12": {
+"item": "jaksho",
+"value": -1.43
+},
+"15": {
+"item": "unending_despair",
+"value": 0.658
+}
+},
+"Pantheon": {
+"9": {
+"item": "deaths_dance",
+"value": 2.081
+},
+"12": {
+"item": "lord_dominiks",
+"value": 4.511
+},
+"15": {
+"item": "endless_hunger",
+"value": 2.0
+}
+},
+"Poppy": {
+"9": {
+"item": "jaksho",
+"value": -1.502
+},
+"12": {
+"item": "unending_despair",
+"value": -0.353
+},
+"15": {
+"item": "thornmail",
+"value": -0.556
+}
+},
+"Pyke": {
+"9": {
+"item": "axiom_arc",
+"value": -1.007
+},
+"12": {
+"item": "umbral_glaive",
+"value": -0.903
+},
+"15": {
+"item": "youmuus",
+"value": -0.945
+}
+},
+"Qiyana": {
+"9": {
+"item": "deaths_dance",
+"value": 2.633
+},
+"12": {
+"item": "voltaic",
+"value": 1.227
+},
+"15": {
+"item": "endless_hunger",
+"value": 1.922
+}
+},
+"Quinn": {
+"9": {
+"item": "infinity_edge",
+"value": 2.119
+},
+"12": {
+"item": "lord_dominiks",
+"value": 3.642
+},
+"15": {
+"item": "botrk",
+"value": 2.69
+}
+},
+"Rakan": {
+"9": {
+"item": "warmogs",
+"value": -4.245
+},
+"12": {
+"item": "unending_despair",
+"value": -3.093
+},
+"15": {
+"item": "sunfire",
+"value": -3.018
+}
+},
+"Rammus": {
+"9": {
+"item": "thornmail",
+"value": -1.604
+},
+"12": {
+"item": "warmogs",
+"value": 1.472
+},
+"15": {
+"item": "jaksho",
+"value": -1.179
+}
+},
+"RekSai": {
+"9": {
+"item": "unending_despair",
+"value": 2.405
+},
+"12": {
+"item": "overlords_bloodmail",
+"value": 4.293
+},
+"15": {
+"item": "warmogs",
+"value": 1.81
+}
+},
+"Rell": {
+"9": {
+"item": "warmogs",
+"value": 2.612
+},
+"12": {
+"item": "unending_despair",
+"value": 0.732
+},
+"15": {
+"item": "sunfire",
+"value": 1.148
+}
+},
+"Renata": {
+"9": {
+"item": "imperial_mandate",
+"value": 0.93
+},
+"12": {
+"item": "whispering_circlet",
+"value": 0.75
+},
+"15": {
+"item": "shurelyas",
+"value": -0.021
+}
+},
+"Renekton": {
+"9": {
+"item": "endless_hunger",
+"value": 1.878
+},
+"12": {
+"item": "deaths_dance",
+"value": 3.714
+},
+"15": {
+"item": "seryldas",
+"value": 3.687
+}
+},
+"Rengar": {
+"9": {
+"item": "yuntal",
+"value": 1.255
+},
+"12": {
+"item": "infinity_edge",
+"value": 1.123
+},
+"15": {
+"item": "lord_dominiks",
+"value": 0.775
+}
+},
+"Riven": {
+"9": {
+"item": "deaths_dance",
+"value": 5.123
+},
+"12": {
+"item": "endless_hunger",
+"value": 2.532
+},
+"15": {
+"item": "seryldas",
+"value": 3.316
+}
+},
+"Rumble": {
+"9": {
+"item": "riftmaker",
+"value": 1.584
+},
+"12": {
+"item": "rabadons",
+"value": 1.595
+},
+"15": {
+"item": "void_staff",
+"value": 2.325
+}
+},
+"Samira": {
+"9": {
+"item": "infinity_edge",
+"value": 0.917
+},
+"12": {
+"item": "lord_dominiks",
+"value": 1.233
+},
+"15": {
+"item": "bloodthirster",
+"value": 0.219
+}
+},
+"Sejuani": {
+"9": {
+"item": "warmogs",
+"value": 1.282
+},
+"12": {
+"item": "unending_despair",
+"value": -0.659
+},
+"15": {
+"item": "kaenic",
+"value": -1.208
+}
+},
+"Senna": {
+"9": {
+"item": "blossoming_dawn",
+"value": 1.655
+},
+"12": {
+"item": "whispering_circlet",
+"value": 1.303
+},
+"15": {
+"item": "ardent_censer",
+"value": 1.423
+}
+},
+"Seraphine": {
+"9": {
+"item": "rylais",
+"value": -1.554
+},
+"12": {
+"item": "liandrys",
+"value": -3.709
+},
+"15": {
+"item": "rabadons",
+"value": -1.626
+}
+},
+"Sett": {
+"9": {
+"item": "overlords_bloodmail",
+"value": 3.732
+},
+"12": {
+"item": "warmogs",
+"value": 0.823
+},
+"15": {
+"item": "steraks",
+"value": 2.089
+}
+},
+"Shaco": {
+"9": {
+"item": "void_staff",
+"value": -0.53
+},
+"12": {
+"item": "rabadons",
+"value": -0.491
+},
+"15": {
+"item": "nashors",
+"value": -0.255
+}
+},
+"Shen": {
+"9": {
+"item": "unending_despair",
+"value": -0.944
+},
+"12": {
+"item": "warmogs",
+"value": 1.64
+},
+"15": {
+"item": "spirit_visage",
+"value": -0.214
+}
+},
+"Shyvana": {
+"9": {
+"item": "dusk_and_dawn",
+"value": 4.688
+},
+"12": {
+"item": "riftmaker",
+"value": 5.73
+},
+"15": {
+"item": "jaksho",
+"value": 2.996
+}
+},
+"Singed": {
+"9": {
+"item": "liandrys",
+"value": 2.157
+},
+"12": {
+"item": "winters_approach",
+"value": 1.586
+},
+"15": {
+"item": "riftmaker",
+"value": 1.621
+}
+},
+"Sion": {
+"9": {
+"item": "unending_despair",
+"value": 1.443
+},
+"12": {
+"item": "warmogs",
+"value": 2.642
+},
+"15": {
+"item": "overlords_bloodmail",
+"value": 1.912
+}
+},
+"Sivir": {
+"9": {
+"item": "yuntal",
+"value": 1.364
+},
+"12": {
+"item": "infinity_edge",
+"value": 1.987
+},
+"15": {
+"item": "lord_dominiks",
+"value": 1.616
+}
+},
+"Skarner": {
+"9": {
+"item": "warmogs",
+"value": 1.441
+},
+"12": {
+"item": "unending_despair",
+"value": -0.448
+},
+"15": {
+"item": "jaksho",
+"value": -1.901
+}
+},
+"Smolder": {
+"9": {
+"item": "infinity_edge",
+"value": 3.932
+},
+"12": {
+"item": "lord_dominiks",
+"value": 3.001
+},
+"15": {
+"item": "endless_hunger",
+"value": 7.227
+}
+},
+"Sona": {
+"9": {
+"item": "ionian",
+"value": 0.342
+},
+"12": {
+"item": "dawncore",
+"value": 1.484
+},
+"15": {
+"item": "ardent_censer",
+"value": 1.181
+}
+},
+"Soraka": {
+"9": {
+"item": "whispering_circlet",
+"value": -0.077
+},
+"12": {
+"item": "dawncore",
+"value": 0.0
+},
+"15": {
+"item": "ardent_censer",
+"value": 0.886
+}
+},
+"Swain": {
+"9": {
+"item": "spirit_visage",
+"value": 2.078
+},
+"12": {
+"item": "riftmaker",
+"value": 4.24
+},
+"15": {
+"item": "rylais",
+"value": 1.844
+}
+},
+"Sylas": {
+"9": {
+"item": "rite_of_ruin",
+"value": 2.954
+},
+"12": {
+"item": "deaths_dance",
+"value": 2.127
+},
+"15": {
+"item": "infinity_edge",
+"value": 2.114
+}
+},
+"Syndra": {
+"9": {
+"item": "shadowflame",
+"value": 2.326
+},
+"12": {
+"item": "rabadons",
+"value": 2.604
+},
+"15": {
+"item": "void_staff",
+"value": 2.599
+}
+},
+"TahmKench": {
+"9": {
+"item": "dusk_and_dawn",
+"value": 5.45
+},
+"12": {
+"item": "warmogs",
+"value": 6.557
+},
+"15": {
+"item": "rabadons",
+"value": 1.15
+}
+},
+"Taliyah": {
+"9": {
+"item": "liandrys",
+"value": 4.56
+},
+"12": {
+"item": "rabadons",
+"value": 2.948
+},
+"15": {
+"item": "void_staff",
+"value": 3.122
+}
+},
+"Talon": {
+"9": {
+"item": "endless_hunger",
+"value": 3.715
+},
+"12": {
+"item": "profane_hydra",
+"value": 3.595
+},
+"15": {
+"item": "youmuus",
+"value": 3.699
+}
+},
+"Taric": {
+"9": {
+"item": "winters_approach",
+"value": 0.057
+},
+"12": {
+"item": "unending_despair",
+"value": -2.517
+},
+"15": {
+"item": "jaksho",
+"value": -2.372
+}
+},
+"Teemo": {
+"9": {
+"item": "blackfire",
+"value": 2.049
+},
+"12": {
+"item": "liandrys",
+"value": 3.985
+},
+"15": {
+"item": "rabadons",
+"value": 1.167
+}
+},
+"Thresh": {
+"9": {
+"item": "abyssal_mask",
+"value": -3.041
+},
+"12": {
+"item": "unending_despair",
+"value": -3.983
+},
+"15": {
+"item": "jaksho",
+"value": -4.797
+}
+},
+"Tristana": {
+"9": {
+"item": "navori",
+"value": 2.142
+},
+"12": {
+"item": "infinity_edge",
+"value": 2.447
+},
+"15": {
+"item": "lord_dominiks",
+"value": 2.812
+}
+},
+"Trundle": {
+"9": {
+"item": "botrk",
+"value": 4.419
+},
+"12": {
+"item": "deaths_dance",
+"value": 2.534
+},
+"15": {
+"item": "hexoptics",
+"value": 1.683
+}
+},
+"Tryndamere": {
+"9": {
+"item": "profane_hydra",
+"value": 5.317
+},
+"12": {
+"item": "infinity_edge",
+"value": 4.611
+},
+"15": {
+"item": "deaths_dance",
+"value": 5.484
+}
+},
+"TwistedFate": {
+"9": {
+"item": "blackfire",
+"value": 5.801
+},
+"12": {
+"item": "liandrys",
+"value": 4.4
+},
+"15": {
+"item": "void_staff",
+"value": 3.887
+}
+},
+"Twitch": {
+"9": {
+"item": "runaans",
+"value": 0.839
+},
+"12": {
+"item": "infinity_edge",
+"value": 2.052
+},
+"15": {
+"item": "bloodthirster",
+"value": 1.087
+}
+},
+"Udyr": {
+"9": {
+"item": "shadowflame",
+"value": 2.354
+},
+"12": {
+"item": "rabadons",
+"value": 2.163
+},
+"15": {
+"item": "void_staff",
+"value": 1.887
+}
+},
+"Urgot": {
+"9": {
+"item": "titanic",
+"value": 3.641
+},
+"12": {
+"item": "warmogs",
+"value": 2.189
+},
+"15": {
+"item": "overlords_bloodmail",
+"value": 4.508
+}
+},
+"Varus": {
+"9": {
+"item": "terminus",
+"value": 0.548
+},
+"12": {
+"item": "runaans",
+"value": 0.352
+},
+"15": {
+"item": "statikk",
+"value": 0.555
+}
+},
+"Vayne": {
+"9": {
+"item": "fiendhunter_bolts",
+"value": 0.538
+},
+"12": {
+"item": "infinity_edge",
+"value": 0.329
+},
+"15": {
+"item": "lord_dominiks",
+"value": 2.202
+}
+},
+"Veigar": {
+"9": {
+"item": "lich_bane",
+"value": 1.636
+},
+"12": {
+"item": "rabadons",
+"value": 2.231
+},
+"15": {
+"item": "void_staff",
+"value": 1.937
+}
+},
+"Velkoz": {
+"9": {
+"item": "liandrys",
+"value": 2.397
+},
+"12": {
+"item": "shadowflame",
+"value": 0.855
+},
+"15": {
+"item": "rabadons",
+"value": 1.12
+}
+},
+"Vex": {
+"9": {
+"item": "shadowflame",
+"value": 1.92
+},
+"12": {
+"item": "rabadons",
+"value": 2.878
+},
+"15": {
+"item": "void_staff",
+"value": 2.336
+}
+},
+"Vi": {
+"9": {
+"item": "yuntal",
+"value": 1.577
+},
+"12": {
+"item": "infinity_edge",
+"value": 1.081
+},
+"15": {
+"item": "lord_dominiks",
+"value": 1.838
+}
+},
+"Viego": {
+"9": {
+"item": "infinity_edge",
+"value": 1.91
+},
+"12": {
+"item": "lord_dominiks",
+"value": 2.779
+},
+"15": {
+"item": "endless_hunger",
+"value": 1.777
+}
+},
+"Viktor": {
+"9": {
+"item": "lich_bane",
+"value": 2.679
+},
+"12": {
+"item": "shadowflame",
+"value": 2.15
+},
+"15": {
+"item": "rabadons",
+"value": 3.163
+}
+},
+"Vladimir": {
+"9": {
+"item": "void_staff",
+"value": 2.918
+},
+"12": {
+"item": "rabadons",
+"value": 2.669
+},
+"15": {
+"item": "riftmaker",
+"value": 2.134
+}
+},
+"Volibear": {
+"9": {
+"item": "rabadons",
+"value": 3.542
+},
+"12": {
+"item": "dusk_and_dawn",
+"value": 3.209
+},
+"15": {
+"item": "void_staff",
+"value": 2.741
+}
+},
+"Warwick": {
+"9": {
+"item": "shadowflame",
+"value": 2.375
+},
+"12": {
+"item": "rabadons",
+"value": 1.714
+},
+"15": {
+"item": "void_staff",
+"value": 2.771
+}
+},
+"MonkeyKing": {
+"9": {
+"item": "endless_hunger",
+"value": 1.793
+},
+"12": {
+"item": "deaths_dance",
+"value": 3.726
+},
+"15": {
+"item": "seryldas",
+"value": 3.294
+}
+},
+"Xayah": {
+"9": {
+"item": "infinity_edge",
+"value": 1.815
+},
+"12": {
+"item": "lord_dominiks",
+"value": 2.95
+},
+"15": {
+"item": "bloodthirster",
+"value": 0.856
+}
+},
+"Xerath": {
+"9": {
+"item": "shadowflame",
+"value": 2.778
+},
+"12": {
+"item": "rabadons",
+"value": 2.424
+},
+"15": {
+"item": "blackfire",
+"value": 3.019
+}
+},
+"XinZhao": {
+"9": {
+"item": "dusk_and_dawn",
+"value": 1.631
+},
+"12": {
+"item": "deaths_dance",
+"value": 3.914
+},
+"15": {
+"item": "riftmaker",
+"value": 2.202
+}
+},
+"Yasuo": {
+"9": {
+"item": "rite_of_ruin",
+"value": 1.786
+},
+"12": {
+"item": "deaths_dance",
+"value": 3.905
+},
+"15": {
+"item": "infinity_edge",
+"value": 2.199
+}
+},
+"Yone": {
+"9": {
+"item": "rite_of_ruin",
+"value": 3.329
+},
+"12": {
+"item": "deaths_dance",
+"value": 3.167
+},
+"15": {
+"item": "botrk",
+"value": 1.296
+}
+},
+"Yorick": {
+"9": {
+"item": "warmogs",
+"value": 3.009
+},
+"12": {
+"item": "overlords_bloodmail",
+"value": 5.426
+},
+"15": {
+"item": "iceborn",
+"value": 3.134
+}
+},
+"Yunara": {
+"9": {
+"item": "runaans",
+"value": 0.368
+},
+"12": {
+"item": "infinity_edge",
+"value": 3.205
+},
+"15": {
+"item": "lord_dominiks",
+"value": 2.666
+}
+},
+"Yuumi": {
+"9": {
+"item": "whispering_circlet",
+"value": 0.443
+},
+"12": {
+"item": "ardent_censer",
+"value": 1.106
+},
+"15": {
+"item": "dawncore",
+"value": -0.132
+}
+},
+"Zaahen": {
+"9": {
+"item": "deaths_dance",
+"value": 3.911
+},
+"12": {
+"item": "endless_hunger",
+"value": 2.991
+},
+"15": {
+"item": "shojin",
+"value": 2.386
+}
+},
+"Zac": {
+"9": {
+"item": "spirit_visage",
+"value": 1.354
+},
+"12": {
+"item": "unending_despair",
+"value": 1.426
+},
+"15": {
+"item": "abyssal_mask",
+"value": 1.3
+}
+},
+"Zed": {
+"9": {
+"item": "axiom_arc",
+"value": 1.567
+},
+"12": {
+"item": "voltaic",
+"value": 1.738
+},
+"15": {
+"item": "deaths_dance",
+"value": 3.082
+}
+},
+"Zeri": {
+"9": {
+"item": "runaans",
+"value": 0.672
+},
+"12": {
+"item": "infinity_edge",
+"value": 3.411
+},
+"15": {
+"item": "lord_dominiks",
+"value": 2.613
+}
+},
+"Ziggs": {
+"9": {
+"item": "liandrys",
+"value": 4.34
+},
+"12": {
+"item": "shadowflame",
+"value": 1.716
+},
+"15": {
+"item": "rabadons",
+"value": 1.283
+}
+},
+"Zilean": {
+"9": {
+"item": "shadowflame",
+"value": -2.182
+},
+"12": {
+"item": "rabadons",
+"value": -2.604
+},
+"15": {
+"item": "archangels",
+"value": -0.167
+}
+},
+"Zoe": {
+"9": {
+"item": "shadowflame",
+"value": 2.565
+},
+"12": {
+"item": "rabadons",
+"value": 2.723
+},
+"15": {
+"item": "void_staff",
+"value": 3.683
+}
+},
+"Zyra": {
+"9": {
+"item": "liandrys",
+"value": 3.208
+},
+"12": {
+"item": "bloodletters",
+"value": 2.098
+},
+"15": {
+"item": "rabadons",
+"value": 2.593
+}
+}
+},
+"check": {
+"Aatrox": {
+"9": {
+"iron_here": 0.879,
+"iron_snapshot": 1.334
+},
+"12": {
+"iron_here": 0.377,
+"iron_snapshot": 0.806
+},
+"15": {
+"iron_here": 0.255,
+"iron_snapshot": 0.539
+},
+"18": {
+"iron_here": 0.229,
+"iron_snapshot": 0.727
+}
+},
+"Brand": {
+"9": {
+"iron_here": 0.016,
+"iron_snapshot": 0.407
+},
+"12": {
+"iron_here": -0.048,
+"iron_snapshot": 0.264
+},
+"15": {
+"iron_here": 0.055,
+"iron_snapshot": 0.257
+},
+"18": {
+"iron_here": -0.1,
+"iron_snapshot": 0.084
+}
+},
+"Fizz": {
+"9": {
+"iron_here": 0.156,
+"iron_snapshot": 0.23
+},
+"12": {
+"iron_here": 0.023,
+"iron_snapshot": 0.219
+},
+"15": {
+"iron_here": 0.198,
+"iron_snapshot": 0.241
+},
+"18": {
+"iron_here": 0.156,
+"iron_snapshot": 0.272
+}
+},
+"Jayce": {
+"9": {
+"iron_here": -0.108,
+"iron_snapshot": -0.045
+},
+"12": {
+"iron_here": -0.076,
+"iron_snapshot": 0.022
+},
+"15": {
+"iron_here": -0.074,
+"iron_snapshot": -0.013
+},
+"18": {
+"iron_here": -0.092,
+"iron_snapshot": 0.016
+}
+},
+"Leblanc": {
+"9": {
+"iron_here": -0.015,
+"iron_snapshot": 0.063
+},
+"12": {
+"iron_here": 0.02,
+"iron_snapshot": -0.008
+},
+"15": {
+"iron_here": 0.026,
+"iron_snapshot": 0.012
+},
+"18": {
+"iron_here": 0.11,
+"iron_snapshot": 0.114
+}
+},
+"Mordekaiser": {
+"9": {
+"iron_here": 0.662,
+"iron_snapshot": 0.893
+},
+"12": {
+"iron_here": 0.626,
+"iron_snapshot": 0.778
+},
+"15": {
+"iron_here": 0.598,
+"iron_snapshot": 0.842
+},
+"18": {
+"iron_here": 0.338,
+"iron_snapshot": 0.633
+}
+},
+"Qiyana": {
+"9": {
+"iron_here": 2.403,
+"iron_snapshot": 2.106
+},
+"12": {
+"iron_here": 2.187,
+"iron_snapshot": 2.095
+},
+"15": {
+"iron_here": 2.153,
+"iron_snapshot": 1.971
+},
+"18": {
+"iron_here": 1.917,
+"iron_snapshot": 1.961
+}
+},
+"Shaco": {
+"9": {
+"iron_here": -0.109,
+"iron_snapshot": -0.15
+},
+"12": {
+"iron_here": -0.065,
+"iron_snapshot": -0.121
+},
+"15": {
+"iron_here": -0.082,
+"iron_snapshot": -0.088
+},
+"18": {
+"iron_here": -0.045,
+"iron_snapshot": -0.084
+}
+},
+"Teemo": {
+"9": {
+"iron_here": 1.928,
+"iron_snapshot": 2.078
+},
+"12": {
+"iron_here": 1.556,
+"iron_snapshot": 2.002
+},
+"15": {
+"iron_here": 1.289,
+"iron_snapshot": 1.69
+},
+"18": {
+"iron_here": 1.274,
+"iron_snapshot": 1.498
+}
+},
+"Vladimir": {
+"9": {
+"iron_here": 0.591,
+"iron_snapshot": 0.576
+},
+"12": {
+"iron_here": 0.417,
+"iron_snapshot": 0.765
+},
+"15": {
+"iron_here": 0.325,
+"iron_snapshot": 0.408
+},
+"18": {
+"iron_here": 0.318,
+"iron_snapshot": 0.361
+}
+}
+}
+}
