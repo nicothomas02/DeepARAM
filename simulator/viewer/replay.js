@@ -2563,6 +2563,42 @@
     drawTrack();
     if (!started) { started = true; loadedAt = performance.now(); requestAnimationFrame(frame); }
   }
+  // How long a dash takes on screen (s) and how far apart units sit (draw only).
+  const TEAM_DASH = 0.2, TEAM_JITTER = 34;
+  // Replays a dash or blink on a unit's track P. The engine moves the caster at once when the cast lands and writes a
+  // "pos" there; on screen the unit slides from where it stood to that spot over the `dur` seconds before the landing
+  // (cast at `t`, landing at `land`), or after it when the windup is too short. A blink (`dur` 0) jumps. `used` holds
+  // the landings already placed, so two moves landing together (a dash, then an instant one) play one after the other.
+  /** @param {SimTrackPoint[]} P @param {number} t @param {number} land @param {number} dur @param {Set<SimTrackPoint>} used */
+  function teamDash(P, t, land, dur, used) {
+    let i = 0;
+    // Trace times are rounded to the millisecond.
+    while (i < P.length && P[i].t < land - 0.003) i++;
+    if (i >= P.length || P[i].t - land > 0.003) return;
+    const at = P[i].t;
+    let j = i;
+    while (j + 1 < P.length && P[j + 1].t - at < 1e-6) j++;
+    let from = i > 0 ? P[i - 1] : null;
+    for (let q = i; q <= j; q++) if (used.has(P[q])) from = P[q];
+    if (!from) return;
+    let n = -1;
+    for (let q = i; q <= j && n < 0; q++) if (!used.has(P[q]) && Math.hypot(P[q].x - from.x, P[q].y - from.y) >= 40) n = q;
+    if (n < 0) return;
+    const to = P[n], d = Math.max(dur, 0.001), end = { t: at, x: to.x, y: to.y };
+    let start = Math.max(t, at - d), h = i;
+    while (h > 0 && P[h - 1].t > start) {
+      if (used.has(P[h - 1])) { from = P[h - 1]; start = from.t; break; }
+      h--;
+    }
+    if (from.t >= at || (dur > 0 && at - start < d / 2)) {
+      // Too little windup to slide into the landing: slide out of it instead.
+      let k = n + 1;
+      while (k < P.length && P[k].t <= at + d) k++;
+      end.t = at + d;
+      P.splice(i, k - i, { t: at, x: from.x, y: from.y }, end);
+    } else P.splice(h, n - h + 1, { t: start, x: from.x, y: from.y }, end);
+    used.add(end);
+  }
   // A unit's owner: summons are 1000 + 100 x their owner's uid + n.
   const ownerOf = (/** @type {number} */ uid) => (uid >= 1000 ? Math.floor((uid - 1000) / 100) : uid);
   // Where a track of position samples is at `time` (between samples, in a straight line).
@@ -2651,6 +2687,19 @@
     }
     // The fallen as the fight's own list says, for a champion whose death event is missing.
     for (const d of tr.fight.deaths || []) { const un = byUid.get(d.u); if (un && un.died === null) un.died = d.t; }
+    for (const un of units) {
+      // Dashes and blinks (draw only): the engine moves the caster at once and writes a "pos" where it lands.
+      /** @type {Set<SimTrackPoint>} */
+      const used = new Set();
+      for (const c of un.casts) { const g = un.geo[c.s]; if (g && g.move) teamDash(un.pos, c.t, c.t + (c.a || 0), g.move === "dash" ? TEAM_DASH : 0, used); }
+      // A small fixed offset per unit (draw only), so champions pressed to the same lane edge don't stack.
+      const jx = TEAM_JITTER * Math.cos(un.uid * 2.39996), jy = TEAM_JITTER * Math.sin(un.uid * 2.39996);
+      for (const q of un.pos) {
+        q.x += jx;
+        const y = q.y + jy, edge = Math.sign(q.y || 1) * LANE;
+        q.y = Math.abs(y) > LANE ? 2 * edge - y : y;
+      }
+    }
     for (const un of units) {
       // Each slot's next cast, when it lands and which cast of the slot it is (castWindow, the cooldown-free poses).
       /** @type {Record<string, SimTeamCast[]>} */
@@ -3005,7 +3054,7 @@
     for (const c of tf.casts) {
       if (c.t > time) break;
       const un = tf.byUid.get(c.o);
-      if (!un || !c.from || time - c.land > 0.3 || moveOf(un.champ, c.s) !== "blink") continue;
+      if (!un || !c.from || time - c.land > 0.3 || ((un.geo[c.s] && un.geo[c.s].move) || moveOf(un.champ, c.s)) !== "blink") continue;
       const was = trackAt(un.pos, c.t);
       if (was) blinks.push({ k: time - c.land, a: scr(was), b: scr(c.from) });
     }
