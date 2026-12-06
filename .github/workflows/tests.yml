@@ -119,6 +119,12 @@ jobs:
         run: |
           pip install pytest
           python3 simulator/tools/wasm_parity.py --native simulator/build/mayhem_sim --module simulator/build-wasm/mayhem_sim.js
+      - name: The threaded WebAssembly copy prints the same bytes on 4 threads
+        run: |
+          emcmake cmake -S simulator -B simulator/build-wasm-mt -DCMAKE_BUILD_TYPE=Release -DMAYHEM_WASM_THREADS=ON
+          cmake --build simulator/build-wasm-mt -j 4 --target mayhem_sim
+          python3 simulator/tools/wasm_parity.py --native simulator/build/mayhem_sim --module simulator/build-wasm-mt/mayhem_sim_mt.js \
+            --wasm-threads 4
 
   simulator-windows:
     name: Simulator on Windows (MSVC)

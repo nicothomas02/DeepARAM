@@ -476,7 +476,7 @@ int mayhem::cliMain(int argc, char** argv) {
     std::vector<std::string> team, allies;
     int trials = 0;
     long long seed = -1;
-#ifdef __EMSCRIPTEN__
+#if !MAYHEM_THREADS
     int threads = 1;
 #else
     int threads = static_cast<int>(std::max(1u, std::thread::hardware_concurrency()));
@@ -747,7 +747,8 @@ int mayhem::cliMain(int argc, char** argv) {
                 if (team5) lib.rules.teamEngine = 1;
                 std::array<std::vector<FightTrace>, 2> traces;
                 const bool trace5 = lib.rules.teamEngine > 0 && !tracePath.empty();
-                const TeamResult tr = lib.rules.teamEngine > 0 ? runTeam5(lib, mine, theirs, n, trace5 ? &traces : nullptr) : runTeam(lib, mine, theirs, n);
+                const TeamResult tr = lib.rules.teamEngine > 0 ? runTeam5(lib, mine, theirs, n, trace5 ? &traces : nullptr, static_cast<uint64_t>(-1), threads)
+                                                                 : runTeam(lib, mine, theirs, n, threads);
                 if (trace5 && !writeTeamTrace(lib, tr, traces, tr.members.front().scenario, tracePath)) return 1;
                 if (!trace5 && !tracePath.empty() &&
                     !writeTrace(lib, *c, tr.members.front().build, tr.members.front().scenario, tr.members.front().summary, tracePath))
@@ -800,21 +801,7 @@ int mayhem::cliMain(int argc, char** argv) {
                 Build b{items, augs};
                 lib.validate(b);
                 const int n = lib.optimizer.finalTrials;
-#ifdef __EMSCRIPTEN__
-                // No threads in the browser build: the page runs the simulator in a Web Worker.
-                const std::vector<Result> res = runTrials(lib, *c, b, sc, 0, n);
-#else
-                std::vector<Result> res(static_cast<size_t>(n));
-                std::vector<std::thread> pool;
-                const int t = std::max(1, std::min(threads, n));
-                for (int w = 0; w < t; ++w)
-                    pool.emplace_back([&, w] {
-                        const int from = n * w / t, to = n * (w + 1) / t;
-                        auto part = runTrials(lib, *c, b, sc, static_cast<uint64_t>(from), to - from);
-                        std::copy(part.begin(), part.end(), res.begin() + from);
-                    });
-                for (auto& th : pool) th.join();
-#endif
+                const std::vector<Result> res = runTrialsOn(lib, *c, b, sc, n, threads);
                 ranked.push_back({b, summarize(res)});
             } else {
                 ranked = optimize(lib, *c, sc, threads, 5, metric);
