@@ -3,7 +3,7 @@ import championIds from "@/data/champion-ids.json";
 import destinySim from "@/data/destiny-sim.json";
 import type { DestinyShift, Named } from "@/lib/engine/build-engine";
 import { damageTypes } from "./damage-types";
-import { grade } from "./deepscore";
+import { grade, gradeAgainst } from "./deepscore";
 import { itemPages } from "./item-pages";
 import { items as clientItems } from "./items";
 import { aramhexLatest, shrunkLifts } from "./aramhex-real";
@@ -154,13 +154,14 @@ export type DestinyChampionRow = {
   item: ItemRef;
   /** True when the item is the simulator's pick (no real pick for the champion). */
   estimated: boolean;
-  /** Items that take over against other enemy teams (simulator, at the full tested shift). */
-  shifts: { when: string; item: ItemRef }[];
+  /** Items that take over against other enemy teams (simulator, at the full tested shift), with their own real
+   *  Weapon games on the champion when there are any: DeepScore graded against every champion's best pick, and games. */
+  shifts: { when: string; item: ItemRef; real?: { score: number; games: number } }[];
   /** The players' best item from real games with the augment, its DeepScore and games (null when there are none). */
   real: { item: ItemRef; score: number; games: number } | null;
 };
 
-type RealPick = { id: number; games: number; lift: number; followed: number[] };
+type RealPick = { id: number; games: number; lift: number; followed: number[]; all: { id: number; games: number; lift: number }[] };
 let realCache: Map<string, RealPick> | null = null;
 function realPicks(): Map<string, RealPick> {
   if (realCache) return realCache;
@@ -182,7 +183,7 @@ function realPicks(): Map<string, RealPick> {
   for (const [champion, opts] of byChamp) {
     const top = Math.max(...opts.map((o) => o.games));
     const [first] = [...opts].sort((a, b) => Number(b.games >= MIN_SHARE * top) - Number(a.games >= MIN_SHARE * top) || b.lift - a.lift);
-    out.set(champion, { ...first, followed: opts.filter((o) => o.games >= MIN_SHARE * top).map((o) => o.id) });
+    out.set(champion, { ...first, followed: opts.filter((o) => o.games >= MIN_SHARE * top).map((o) => o.id), all: opts });
   }
   return out;
 }
@@ -251,9 +252,14 @@ export function destinyByChampion(): DestinyChampionRow[] {
       continue;
     }
     const usual = opts[0];
+    const lifts = [...real.values()].map((x) => x.lift);
+    const realOf = (id: number) => {
+      const o = r?.all.find((x) => x.id === id);
+      return o ? { score: gradeAgainst([o.lift], lifts)[0].deepScore, games: o.games } : undefined;
+    };
     const shifts = DESTINY_WHEN.flatMap(([s, when]) => {
       const p = pickAt(opts, s);
-      return p.item.id !== usual.item.id ? [{ when, item: p.item }] : [];
+      return p.item.id !== usual.item.id ? [{ when, item: p.item, ...(realOf(p.id) ? { real: realOf(p.id) } : {}) }] : [];
     });
     out.push({ champion, item: usual.item, estimated, shifts, real: realRow });
   }
