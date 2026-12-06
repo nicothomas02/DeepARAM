@@ -1537,7 +1537,10 @@ void PlanRun::converters() {
       if (!rule("augmentItemsEarly")) return true;
       const Val tbl = js::coalesce(js::coalesce(AUGMENT_SHIFT().get(a), AUGMENT_SHIFT().get(a + 1000)), Val::obj());
       const Val v = tbl.get(i);
-      return v.truthy() && rush_pass(a, i, v);
+      if (v.truthy() && rush_pass(a, i, v)) return true;
+      // simConverterSlot: for the augments Nico chose to time by the simulator, its slot (past the noise bar) counts as early
+      if (rule("simConverterSlot") && a == ADAPT && conv_pays(a, i).is_num()) { applied("simConverterSlot"); return true; }
+      return false;
     };
     // converterTiming: only an item the simulator says the augment re-prices on this champion (no row: as before)
     auto pays = [&](double i) {
