@@ -192,10 +192,11 @@ MAPPING = {
         # tooltip's MaxHealthDamageTooltip, in percent); full distance assumed, as before.
         "effects.missile_max_hp": dv("MaxHealthDamageTooltip", 0.01),
         "effects.missile_cd": dv("Cooldown"),
-        # The cooldown is each enemy's own (the text fires "at each enemy hit" and names no shared cooldown). Read
-        # from the archive, not the game files: holders' true-damage share is +9.9 points over the same champions
-        # without it; a shared cooldown gives +5.4 in the simulator, one per enemy +9.4.
-        "effects.missile_per_target": assumed(1, "cooldown per enemy, measured on the archive"),
+        # The 6 s lockout is the cast's own (bin SpellIDCD; wiki "can only trigger once every 6 seconds from the
+        # same cast"): every cast fires once at each enemy it hits, and other casts aren't held back. (Archive: holders'
+        # true-damage share is +9.9 points over the same champions without it; a shared cooldown gave the simulator
+        # +5.4, one per enemy +9.4.)
+        "effects.missile_per_cast": lambda spell: (1, "lockout per cast (wiki 'from the same cast')"),
     },
     "mystic_punch": {"effects.attack_cdr_flat": dv("CooldownRefund"), "effects.attack_cdr_min": dv("MinCDR")},  # seconds per attack; no lower than MinCDR of the full cooldown
     "goliath": {"effects.hp_pct": dv("HealthAmp"), "effects.adaptive_amp_total": dv("AFAmp")},
@@ -241,8 +242,8 @@ NOTES = {
     "tank_engine": "{MaxHPIncrement_pct:g}% max Health per takedown, {PercentOfStacksLost_pct:g}% of stacks lost on "
                    "death; " + f"{TANK_ENGINE_STACKS} late-game takedowns assumed",
     "magic_missile": "{NumberOfMissiles:g} missiles at each enemy hit, each up to {MaxHealthDamageTooltip:g}% max "
-                     "Health true damage by distance (the sim assumes full distance), each enemy at most every "
-                     "{Cooldown:g} s",
+                     "Health true damage by distance (the sim assumes full distance), once per cast at each enemy "
+                     "that cast hits (the {Cooldown:g} s lockout is per cast)",
     "infernal_conduit": "Burn per second is 2-20 by level + 1.2% AP + 2.8% bonus AD for {BleedDuration:g} s, "
                         "dealt at once per application (the League wiki says 14% bonus AD and 6% AP over the "
                         "duration; the client's numbers are used)",

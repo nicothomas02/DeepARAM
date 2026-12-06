@@ -76,9 +76,10 @@ SPEC = {
     1011: {"effects": {"r_invuln": dv("InvulnDuration"), "r_invuln_cd": dv("Cooldown")}},
     1013: {"stats": {"hp": dv("Health")}, "effects": {"damage_amp": dv("DamageReduction", -1)}},
     1015: {"effects": {"heal_to_damage": dv("HealToDamageConversion")}},
-    1018: {"effects": {"trig_on": IMMOBILIZE, "trig_cd": dv("SpellIDCD"), "trig_shield_": calc("TotalShield"),
+    1018: {"effects": {"trig_on": IMMOBILIZE, "trig_cd": dv("SpellIDCD"), "trig_per_cast": 1, "trig_shield_": calc("TotalShield"),
                        "trig_shield_duration": 3},
-           "note": "shield duration 3 s from the League wiki (the client spell carries none)"},
+           "note": "shield duration 3 s from the League wiki (the client spell carries none); its 5 s cooldown is per cast "
+                   "instance (SpellIDCD, wiki), so each immobilizing cast shields once"},
     1019: {"effects": {"ah_dash": dv("Haste")}},
     1020: {"effects": {"low_heal_max_hp": dv("HealAmount"), "low_heal_threshold": dv("HealthThreshold"),
                        "low_heal_cd": dv("Cooldown")},
@@ -160,9 +161,9 @@ SPEC = {
                        "sword_lifesteal": dv("BonusLifesteal"), "sword_ms": dv("BonusMS"),
                        "sword_range": dv("MeleeAttackRange"), "sword_floor": dv("ExtraStackAttackRangeFloor"),
                        "sword_ceiling": dv("ExtraStackAttackRangeCeiling")}},
-    1136: {"effects": {"cc_af": 80, "stack_on": IMMOBILIZE, "stack_max": 99, "stack_cd": dv("SpellIDCD"),
-                       "stack_af": dv("AdaptiveForce")},
-           "note": "8 stacks from earlier fights assumed for champions that can immobilize"},
+    1136: {"effects": {"cc_af": 80, "stack_on": IMMOBILIZE, "stack_max": 99, "stack_af": dv("AdaptiveForce")},
+           "note": "8 stacks from earlier fights assumed for champions that can immobilize; its 5 s cooldown is per cast "
+                   "instance (SpellIDCD, wiki), so each immobilizing cast adds a stack"},
     1138: {"stats": {"omnivamp": dv("Omnivamp")}},
     1149: {"effects": {"trig_on": IMMOBILIZE, "trig_cd": dv("Cooldown"), "trig_type": MAGIC,
                        "trig_around_me": dv("DamageRadius"), "trig_flat_l1": dv("StartingBaseDamage"),
@@ -225,7 +226,8 @@ SPEC = {
                        "trig_shield_duration": dv("ShieldDuration")}},
     1322: {"effects": {"stack_on": KILL, "stack_max": 1, "stack_duration": dv("BuffDuration"),
                        "stack_as": dv("ASBuff")}},
-    1323: {"effects": {"trig_on": IMMOBILIZE, "trig_cd": dv("PerSpellLockout"), "trig_per_target": 1,
+    1323: {"note": "one comet per immobilizing cast: the 6 s cooldown is per cast instance (PerSpellLockout, wiki)",
+           "effects": {"trig_on": IMMOBILIZE, "trig_cd": dv("PerSpellLockout"), "trig_per_cast": 1,
                        "trig_type": MAGIC, "trig_radius": dv("Radius"), "trig_": calc("TotalDamage")}},
     1324: {"effects": {"heal_shield_power": dv("InitialHS", 0.01), "hsp_per_resist": dv("ConversionRate", 0.01)}},
     1325: {"effects": {"true_extra": dv("TrueDamagePerc"), "true_extra_ranged": 0.15,
@@ -316,10 +318,11 @@ SPEC = {
            "note": "a Vital about every 4 s at 6% + one 1.5% stack assumed"},
     2100: {"spell_bind": "any", "effects": {"spell_ah": dv("AbilityHasteReward")},
            "note": "quest assumed done: the reward haste on your strongest basic ability"},
-    2103: {"effects": {"trig_on": ABILITY, "trig_cd": dv("PerTargetPerCastIDCooldown"), "trig_per_target": 1,
+    2103: {"effects": {"trig_on": ABILITY, "trig_cd": dv("PerTargetPerCastIDCooldown"), "trig_per_target": 1, "trig_per_cast": 1,
                        "trig_min_range": dv("SnipeDistance"), "trig_type": MAGIC, "trig_scale": 1.3,
                        "trig_": calc("Damage")},
-           "note": "ability hits from over 600 away; +30% for distance assumed"},
+           "note": "ability hits from over 600 away, once per enemy per cast (PerTargetPerCastIDCooldown); +30% for "
+                   "distance assumed"},
     2107: {"effects": {"revive_frac": lvl("Calc_Revive_Max_Health"), "revive_delay": dv("Revive_Duration"),
                        "revive_af": lvl("Calc_AdaptiveForce"), "revive_vamp": lvl("Calc_Omnivamp")},
            "note": "Hellbent stacks assumed full before you die"},
@@ -508,12 +511,12 @@ SPEC = {
            "note": "10% more damage below 30% Health; a kill resets basic abilities (kills only, assists not seen)"},  # Executioner
     1052: {"effects": {"total_as_mult": dv("TotalASValue"), "onhit_magic_at_as": dv("OnHitDamage"), "onhit_at_as": dv("Breakpoint1")},
            "note": "20% total attack speed; 40 on-hit magic damage while at 1.75 attacks per second or more"},  # Lightning Strikes
-    1085: {"effects": {"trig_on": IMMOBILIZE, "trig_cd": dv("SpellIDCD"), "trig_type": MAGIC,
+    1085: {"effects": {"trig_on": IMMOBILIZE, "trig_cd": dv("SpellIDCD"), "trig_per_cast": 1, "trig_type": MAGIC,
                        "trig_max_hp": dv("PercentMaxHPDamagePer5Seconds")},
-           "note": "the 5 s burn (4% max Health) dealt when it lands; the game's 5 s cooldown is per cast, the simulator's "
-                   "one cooldown for all casts"},  # Tormentor
-    1042: {"effects": {"trig_on": IMMOBILIZE, "trig_cd": dv("SpellIDCD"), "trig_heal_": calc("TotalHeal")},
-           "note": "the game's 5 s cooldown is per cast, the simulator's one cooldown for all casts"},  # Guilty Pleasure
+           "note": "the 5 s burn (4% max Health) dealt when it lands; its 5 s cooldown is per cast, so each immobilizing "
+                   "cast burns once"},  # Tormentor
+    1042: {"effects": {"trig_on": IMMOBILIZE, "trig_cd": dv("SpellIDCD"), "trig_per_cast": 1, "trig_heal_": calc("TotalHeal")},
+           "note": "its 5 s cooldown is per cast instance (SpellIDCD, wiki), so each immobilizing cast heals once"},  # Guilty Pleasure
     1108: {"effects": {"trig_on": TIMER, "trig_cd": dv("BaseCooldown"), "trig_first": dv("BombDelay"), "trig_type": TRUE,
                        "trig_max_hp": dv("MaxHealthDamage"), "trig_around_me": dv("Radius"), "trig_cc": dv("KnockupDuration")},
            "note": "the first bomb goes off 5 s into the fight, then every 25 s"},  # Self Destruct
@@ -561,10 +564,9 @@ SPEC = {
                    "simulator's incoming damage doesn't depend on where enemies stand, so it only counts as crowd control "
                    "(and holds enemies in your areas); its peel against melee divers is not modeled"},  # Frost Wraith
     1327: {"effects": {"stack_on": IMMOBILIZE, "stack_max": dv("MaxStacks"), "stack_duration": dv("AugDuration"),
-                       "stack_cd": dv("SpellIDCD"), "stack_armor": lvl("ResistsPerLevel"), "stack_mr": lvl("ResistsPerLevel")},
+                       "stack_armor": lvl("ResistsPerLevel"), "stack_mr": lvl("ResistsPerLevel")},
            "note": "2-10 Armor and Magic Resist by level per immobilize for 10 s, up to 10 stacks; the client's 5 s lockout "
-                   "is per ability, read here as one lockout for all abilities, so champions with several immobilizes are "
-                   "undervalued"},  # Adamant
+                   "is per cast (SpellIDCD), so each immobilizing cast adds a stack"},  # Adamant
     # Slime Time: an autocast burst around you; the slime blob's heal needs walking over it.
     3262: {"effects": {"trig_on": TIMER, "trig_cd": dv("Cooldown"), "trig_around_me": dv("Radius"), "trig_type": MAGIC,
                        "trig_": calc("BaseDamage"), "trig_max_hp_l1": 0.03, "trig_max_hp_l18": 0.08,
