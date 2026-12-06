@@ -391,5 +391,10 @@
  "Recommended": "Direkomendasikan",
  "Most popular": "Paling populer",
  "Over 100% crit": "Lebih dari 100% crit",
- "Sell in this order, left first, for a non-crit item": "Jual dengan urutan ini, kiri dulu, ganti dengan item tanpa crit"
+ "Sell in this order, left first, for a non-crit item": "Jual dengan urutan ini, kiri dulu, ganti dengan item tanpa crit",
+ "estimated": "perkiraan",
+ "estimated, few games": "perkiraan, sedikit game",
+ "Search champions": "Cari champion",
+ "Class": "Kelas",
+ "No champion matches.": "Tidak ada champion yang cocok."
 }

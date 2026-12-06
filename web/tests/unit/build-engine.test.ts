@@ -23,11 +23,9 @@ import {
   TEAR_ITEMS,
   CRIT_AUGMENTS,
   FIRST_BUYS,
-  firstBuyOrder,
   cardBuyOrder,
   LATE_BUYS,
   lateBuyOrder,
-  penSecond,
   itemRules,
   LUCKY_TILT,
   luckyBuild,
@@ -40,6 +38,9 @@ import {
   situational,
   skillUp,
   slotCue,
+  masterworkPick,
+  masterworkOrder,
+  MASTERWORK_VALUE,
   destinyFor,
   destinyContext,
   WEAPON_OF_DESTINY,
@@ -74,6 +75,8 @@ import {
   laterPicks,
   AUGMENT_ITEMS,
   TYPE_MIN,
+  minutesLeft,
+  consumablePick,
 } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 
@@ -155,15 +158,26 @@ describe("build engine", () => {
     expect(swaps([3265])).toEqual([3302, 3140]); // Fortified: armor first
   });
 
-  it("at full build, spends idle gold on a Stat Bonus, else the elixir of your damage type (fullBuildShop)", () => {
+  it("on death, buys the Stat Bonus and elixirs the simulator values most over the time left, per champion (fullBuildShop)", () => {
     const k2 = { ...kinds, recipes: { ...kinds.recipes, "2138": ["Elixir of Iron", 500, []], "2139": ["Elixir of Sorcery", 500, []], "2140": ["Elixir of Wrath", 500, []] } } as Kinds;
     const full = [3006, 3031, 3046, 3036, 3094, 6333];
-    const shop = (gold: number, level: number, items = full) => plan({ champ, kinds: k2, picks, fit, game: { champ: "Ashe", items, gold, level, dead: true }, taken: [] }).tips.filter((t) => t.kind === "anvil" || t.kind === "elixir").map((t) => t.item);
-    expect(shop(800, 12)).toEqual([220000]);
-    expect(shop(800, 8)).toEqual([2140]); // Stat Bonus needs level 9; Ashe is AD
-    expect(shop(600, 12)).toEqual([2140]);
+    const shop = (gold: number, level: number, items = full, elixirs: number[] = [], who = "Ashe") => plan({ champ, kinds: k2, picks, fit, game: { champ: who, items, gold, level, dead: true, elixirs }, taken: [] }).tips.filter((t) => t.kind === "anvil" || t.kind === "elixir").map((t) => t.item);
+    // Ashe at 12 (about 8 minutes left): Iron's 3 minutes edge out a permanent shard; with 1,250 gold, both
+    expect(shop(800, 12)).toEqual([2138]);
+    expect(shop(1250, 12)).toEqual([220000, 2138]);
+    expect(shop(1000, 12)).toEqual([2138, 2140]); // two elixirs: the types stack
+    // at 18 (under 2 minutes left) Wrath beats the anvil; one already running isn't offered again
+    expect(shop(800, 18)).toEqual([2140]);
+    expect(shop(800, 18, full, [2140])).toEqual([2138]);
+    expect(shop(800, 8)).toEqual([]); // both need level 9
     expect(shop(400, 12)).toEqual([]);
-    expect(shop(800, 12, full.slice(0, 4))).toEqual([]); // build not done
+    // build not done: saving for the next item stays the call while it can still come in time
+    expect(shop(800, 12, full.slice(0, 4))).toEqual([]);
+    // a champion the simulator reads negative on all of them (Soraka at 18: ally buffs unmodeled) buys none
+    expect(shop(1500, 18, full, [], "Soraka")).toEqual([]);
+    expect(minutesLeft(9)).toBeGreaterThan(minutesLeft(15));
+    expect(consumablePick([1, 1, 1, 1], 10, 1250)).toEqual([220000, 2138]);
+    expect(consumablePick([1, 1, 1, 0.5], 2, 1250)).toEqual([2138, 2139]);
   });
 
   it("lists situational items best DeepScore first (Nico 2026-11-24)", () => {
@@ -724,8 +738,14 @@ describe("build engine", () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
     const go = (id: string, items: number[], taken: number[]) => plan({ champ: champs.find((x) => x.id === id)!, kinds: k, picks: p0, fit: null, game: { champ: id, items }, taken });
-    // replay: Ethereal Weapon's on-hit vote (Akshan has no on-hit build) used to block escAPADe's AP niche build
-    const ak = go("Akshan", [3153, 3006, 2510], [1029, 1206, 1027]);
+    // replay: Ethereal Weapon's on-hit vote (Akshan has no on-hit build) used to block escAPADe's AP niche build. The
+    // niche entry is the replay's (niche_builds.json 2026-11-24): the 2026-12-05 refresh drops it, Shadowflame's edge on
+    // him falling to z 1.44 with more games, so the test carries it rather than lean on the live data.
+    // (a champion with one style has no builds entry, so the fixture brings his crit main build of that day too)
+    const akMain = (p0.builds?.Akshan ?? []).filter(([s]) => s !== "ap");
+    const akNiche: Picks["builds"] = { ...p0.builds, Akshan: [...(akMain.length ? akMain : [["crit", 1, [3006], [6676, 3031, 3036], [3032, 3094, 3033, 3085, 2512]] as [string, number, number[], number[], number[]]]),
+      ["ap", 0.0017, [3006], [2510, 4645, 6676], [3031, 3036, 3032, 3094, 3033], [1206, 1211, 1048, 1133, 2009, 1113]]] };
+    const ak = plan({ champ: champs.find((x) => x.id === "Akshan")!, kinds: k, picks: { ...p0, builds: akNiche }, fit: null, game: { champ: "Akshan", items: [3153, 3006, 2510] }, taken: [1029, 1206, 1027] });
     expect(ak.switched?.style).toBe("AP");
     expect(ak.rules).toContain("nicheBuilds");
     // replay: Senna with Windspeaker's Blessing holding Ionian Boots, Ardent Censer and Staff of Flowing Water. Since the
@@ -807,9 +827,9 @@ describe("build engine", () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
     const briar0 = champs.find((x) => x.id === "Briar")!;
-    // her crit build, The Collector first (the card this replay started from; since 2026-11-28 her default can be
-    // another of her builds)
-    const crit = briar0.builds!.find((b) => b.style === "crit")!;
+    // her build that leads with Hubris (the card this replay started from was crit; since the 2026-12-05 stats update
+    // her crit build leads with The Collector and Hubris leads her lethality build)
+    const crit = briar0.builds!.find((b) => b.items?.[0] && itemId(b.items[0].icon) === 6697)!;
     const briar = { ...briar0, ...crit, id: "Briar" } as OverlayChamp;
     const at = (items: number[]) => plan({ champ: briar, kinds: k, picks: p0, fit: null, game: { champ: "Briar", items, gold: 3000 }, taken: [] });
     expect(itemId(at([]).next[0].icon)).toBe(6697);
@@ -988,6 +1008,22 @@ describe("build engine", () => {
     expect([...p.pointers.map((x) => ({ id: itemId(x.item.icon), why: x.why })), ...p.swaps.map((x) => ({ id: itemId(x.item.icon), why: x.why }))].some((x) => x.id === 6695 && /Shield Reaver/.test(x.why)), JSON.stringify(p.pointers)).toBe(true);
   });
 
+  it("against shields, the champion's own anti-shield item is a real swap, even when winning (shieldReaver, Nico 2026-12-05)", () => {
+    const c = { ...champ, situational: [...champ.situational!, item(6695, { when: "Vs shields" })] };
+    const swaps = (g: Parameters<typeof plan>[0]["game"]) => plan({ champ: c, kinds, picks, fit, game: g, taken: [] }).swaps.map((x) => [itemId(x.item.icon), x.kind]);
+    // an enemy Big Brain
+    expect(swaps({ ...game(["Lux"]), enemies: [{ champ: "Lux", items: [], augments: [1180] }] })).toContainEqual([6695, "kit"]);
+    // two enemies with shield items
+    const shielding = [{ champ: "Garen", items: [6617] }, { champ: "Darius", items: [3190] }];
+    expect(swaps({ ...game(["Garen", "Darius"]), enemies: shielding })).toContainEqual([6695, "kit"]);
+    expect(triggers(kinds, fit, shielding)["Vs shields"]).toMatch(/2 enemies shield/);
+    // La Ilusion's candles
+    expect(swaps(game([], { headliner: "La Ilusion" }))).toContainEqual([6695, "kit"]);
+    expect(plan({ champ: c, kinds, picks, fit, game: game([], { headliner: "La Ilusion" }), taken: [] }).rules).toContain("shieldReaver");
+    // one shielder alone doesn't
+    expect(swaps({ ...game(["Garen"]), enemies: [shielding[0]] })).toEqual([]);
+  });
+
   it("reads the enemy damage lean from the champions, not their items; haste is math only", () => {
     const apItems = { champ: "Garen", items: [3003, 3003, 3003, 3003] };
     expect(triggers(kinds, fit, [apItems, apItems, apItems])["Vs magic damage"]).toBe("");
@@ -1095,6 +1131,23 @@ describe("build engine", () => {
     const tip = plan({ champ: c, kinds, picks, fit, game: game([], { level: 4, skills: [1, 1, 1, 0] }), taken: [2087, 1349] }).tips.find((t) => t.kind === "skill");
     expect(tip?.text).toBe("W");
     expect(skillUp(["E", "Q", "W"], [2, 2, 1, 1], 7, [], "Ashe", 1)).toBe("Q");
+  });
+
+  it("statSkills: Aphelios buys lethality, then attack speed, then AD, and the tip names the stat", () => {
+    const c: OverlayChamp = { ...champ, name: "Aphelios", skills: ["Q", "W", "E"], ranks: [6, 6, 6, 3] };
+    const tip = (level: number, skills: number[]) =>
+      plan({ champ: c, kinds, picks, fit, game: game([], { champ: "Aphelios", level, skills }), taken: [] }).tips.find((t) => t.kind === "skill");
+    expect(tip(1, [0, 0, 0, 0])).toMatchObject({ text: "E", label: "Lethality" });
+    expect(tip(4, [1, 1, 1, 0])).toMatchObject({ text: "E", label: "Lethality" });
+    expect(tip(13, [0, 4, 6, 2])).toMatchObject({ text: "W", label: "AS" });
+    expect(tip(15, [0, 6, 6, 2])).toMatchObject({ text: "Q", label: "AD" });
+    expect(tip(6, [1, 2, 2, 0])).toEqual({ rank: 1, kind: "skill", text: "R" });
+    RULES.statSkills.on = false;
+    try {
+      expect(tip(4, [1, 1, 1, 0])).toEqual({ rank: 1, kind: "skill", text: "Q" });
+    } finally {
+      RULES.statSkills.on = true;
+    }
   });
 
   it("follows a split: Katarina Q to 3, then max E", () => {
@@ -1591,17 +1644,74 @@ describe("slotFirst", () => {
 
   it("Weapon of Destiny on offer: move the champion's best Weapon item to slot 1", () => {
     expect(slotCue(g({ offer: [WEAPON_OF_DESTINY] }), [], path, 3031, kinds, name)).toMatchObject({ item: 3031, estimated: false });
-    // Already first, not on offer, or only one Legendary: nothing to say.
+    // Already first, or only one Legendary: nothing to say.
     expect(slotCue(g({ items: [3031, 3094], offer: [WEAPON_OF_DESTINY] }), [], path, 3031, kinds, name)).toBeNull();
-    expect(slotCue(g({}), [], path, 3031, kinds, name)).toBeNull();
     expect(slotCue(g({ items: [3094, 3006], offer: [WEAPON_OF_DESTINY] }), [], path, 3094, kinds, name)).toBeNull();
+    // slotAlways: while Weapon of Destiny can still come (not taken, under two augments), its item stays the pick.
+    expect(slotCue(g({}), [], path, 3031, kinds, name)).toMatchObject({ item: 3031, estimated: true });
+    expect(slotCue(g({}), [1, 2], path, 3094, kinds, name)).toMatchObject({ item: 3031 });
   });
 
   it("King Me and an ally Ornn at 13-17: your earliest path item goes to slot 1 (estimated)", () => {
     expect(slotCue(g({}), [KING_ME], path, null, kinds, name)).toMatchObject({ item: 3031, estimated: true });
     expect(slotCue(g({ allies: [{ champ: "Ornn", level: 14 }] }), [], path, null, kinds, name)?.item).toBe(3031);
-    expect(slotCue(g({ allies: [{ champ: "Ornn", level: 12 }] }), [], path, null, kinds, name)).toBeNull();
     expect(slotCue(g({ champ: "Ornn", level: 12 }), [], path, null, kinds, name)?.item).toBe(3031);
+  });
+
+  it("slotAlways: with 2+ Legendaries the cue always names a slot-1 item from what you own; nothing with one", () => {
+    expect(slotCue(g({ allies: [{ champ: "Ornn", level: 12 }] }), [], path, null, kinds, name)).toMatchObject({ item: 3031, why: expect.stringContaining("Ornn") });
+    expect(slotCue(g({}), [], path, null, kinds, name)).toMatchObject({ item: 3031, why: expect.stringContaining(`#${KING_ME}`) });
+    expect(slotCue(g({ items: [3094, 3006] }), [], path, null, kinds, name)).toBeNull();
+    expect(slotCue(g({ items: [3031, 3094, 3006] }), [], path, null, kinds, name)).toBeNull();
+    RULES.slotAlways.on = false;
+    try {
+      expect(slotCue(g({}), [], path, 3031, kinds, name)).toBeNull();
+    } finally {
+      RULES.slotAlways.on = true;
+    }
+  });
+
+  it("masterworkOrder: playing Ornn at 13-17, teammates by their slot-1 item's simulated Masterwork gain", () => {
+    MASTERWORK_VALUE.alpha = { "3031": [3, 0.2] };
+    MASTERWORK_VALUE.bravo = { "3094": [8, 0.2] };
+    try {
+      const allies = [
+        { champ: "Alpha", level: 12, items: [3006, 3031, 3094] },
+        { champ: "Charlie", level: 12, items: [3036] },
+        { champ: "Bravo", level: 12, items: [3094, 3031] },
+        { champ: "Delta", level: 12, items: [3006] },
+      ];
+      const ornn = (level: number) => masterworkOrder({ champ: "Ornn", items: [], level, allies }, kinds);
+      expect(ornn(14)?.map((r) => [r.champ, r.item, r.gain])).toEqual([["Bravo", 3094, 8], ["Alpha", 3031, 3], ["Charlie", 3036, null]]);
+      expect(ornn(12)).toBeNull();
+      expect(ornn(18)).toBeNull();
+      expect(masterworkOrder({ champ: "Ashe", items: [], level: 14, allies }, kinds)).toBeNull();
+      expect(masterworkOrder({ champ: "Ornn", items: [], level: 14, allies: allies.slice(1, 2) }, kinds)).toBeNull();
+    } finally {
+      delete MASTERWORK_VALUE.alpha;
+      delete MASTERWORK_VALUE.bravo;
+    }
+  });
+
+  it("masterworkValue: the owned item the simulator gains most on wins only past the noise bar", () => {
+    MASTERWORK_VALUE.testchamp = { "3031": [5, 0.5], "3094": [9, 0.5], "3036": [5.5, 1] };
+    const was = RULES.masterworkValue.on;
+    // Off until Nico decides: the path's earliest owned item
+    RULES.masterworkValue.on = false;
+    expect(masterworkPick("Test Champ", [3094, 3031], 3031)).toBe(3031);
+    RULES.masterworkValue.on = true;
+    try {
+      expect(masterworkPick("Test Champ", [3094, 3031], 3031)).toBe(3094);
+      expect(masterworkPick("Test Champ", [3036, 3031], 3031)).toBe(3031); // +0.5: inside the noise
+      expect(masterworkPick("Test Champ", [3094, 3006], 3006)).toBe(3006); // no row for the path's pick
+      expect(masterworkPick("Test Champ", [3094, 3031], null)).toBe(3094);
+      expect(masterworkPick("Ashe", [3094, 3031], 3031)).toBe(3031);
+      expect(slotCue(g({ champ: "Test Champ" }), [KING_ME], path, null, kinds, name)?.item).toBeUndefined(); // 3094 already first
+      expect(slotCue(g({ champ: "Test Champ", items: [3031, 3094] }), [KING_ME], path, null, kinds, name)?.item).toBe(3094);
+    } finally {
+      RULES.masterworkValue.on = was;
+      delete MASTERWORK_VALUE.testchamp;
+    }
   });
 });
 

@@ -391,5 +391,10 @@
  "Recommended": "Consigliato",
  "Most popular": "Più popolare",
  "Over 100% crit": "Oltre il 100% di critico",
- "Sell in this order, left first, for a non-crit item": "Vendi in quest'ordine, da sinistra, per un oggetto senza critico"
+ "Sell in this order, left first, for a non-crit item": "Vendi in quest'ordine, da sinistra, per un oggetto senza critico",
+ "estimated": "stimato",
+ "estimated, few games": "stimato, poche partite",
+ "Search champions": "Cerca campioni",
+ "Class": "Classe",
+ "No champion matches.": "Nessun campione corrisponde."
 }

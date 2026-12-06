@@ -2010,31 +2010,13 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   flex-wrap: wrap;
   gap: 0.5rem;
 }
-.cp-tf-controls .patch-pick summary,
-.cp-tf-all {
+.cp-tf-controls .patch-pick summary {
   min-height: 2.25rem;
 }
-.cp-tf-controls .patch-pick[data-on] summary,
-.cp-tf-all[aria-pressed="true"] {
+.cp-tf-controls .patch-pick[data-on] summary {
   border-color: var(--accent);
   background: var(--raised);
   font-weight: 600;
-}
-.cp-tf-all {
-  padding: 0.35rem 0.75rem;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--fg);
-  font: 500 0.875rem var(--mono);
-  cursor: pointer;
-}
-/* The default view's pill ("{live}+ Default"): first in the row, with the live dot; its tip says what it pools. */
-.cp-tf-default {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
 }
 .cp-tf-default-word {
   padding: 0.05rem 0.4rem;
@@ -2044,26 +2026,6 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   font: 600 0.75rem var(--font-sans), system-ui, sans-serif;
   letter-spacing: 0.02em;
 }
-.cp-tf-default:hover::after,
-.cp-tf-default:focus-visible::after {
-  content: attr(data-tip);
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  z-index: 6;
-  width: max-content;
-  max-width: min(18rem, 80vw);
-  padding: 0.55rem 0.7rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--raised);
-  color: var(--fg);
-  box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6);
-  font: 400 0.875rem/1.45 var(--font-sans), system-ui, sans-serif;
-  text-align: left;
-  white-space: normal;
-  pointer-events: none;
-}
 .cp-tf-live {
   width: 0.5rem;
   height: 0.5rem;
@@ -2071,11 +2033,6 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   background: var(--good);
   box-shadow: 0 0 0 0 rgb(var(--good-rgb) / 0.6);
   animation: cp-tf-live 2s ease-out infinite;
-}
-.cp-tf-live-word {
-  color: var(--good);
-  font-size: 0.875rem;
-  font-weight: 600;
 }
 @keyframes cp-tf-live {
   70% {
@@ -2089,15 +2046,6 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   .cp-tf-live {
     animation: none;
   }
-}
-.patch-pick-list.cp-tf-sets {
-  grid-template-columns: auto;
-}
-.cp-tf-sets small {
-  margin-left: auto;
-  padding-left: 0.75rem;
-  color: var(--muted);
-  font-size: 0.875rem;
 }
 /* The one timeframe dropdown (Nico 2026-12-04): fits a phone screen; each set is a full-width box over its patches. */
 .patch-pick-list.cp-tf-list {
@@ -2118,16 +2066,14 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   font-size: 0.875rem;
 }
 /* The header clips its splash; while a timeframe dropdown is open it lets the list hang below it. */
-.cp-hero.champ-hero:has(.cp-tf-pick details[open]),
-.cp-hero.champ-hero:has(.cp-tf-default:hover),
-.cp-hero.champ-hero:has(.cp-tf-default:focus-visible) {
+.cp-hero.champ-hero:has(.cp-tf-pick details[open]) {
   overflow: visible;
   z-index: 30;
 }
 
 /* Tables with a header row don't repeat "Win rate" / "Pick rate" under every value (Nico, 2026-11-20: condense);
    only the Expected tag stays, since it says something the header doesn't. */
-.cp-panel:has(.cp-th) .cp-row .cp-cell > small:not(.xp-tag):not(.cp-vs) {
+.cp-panel:has(.cp-th) .cp-row .cp-cell > small:not(.cp-vs) {
   display: none;
 }
 .cp-panel:has(.cp-th) .cp-row {
@@ -2212,24 +2158,6 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
 .cp-rest .cp-named > small {
   display: inline;
   color: inherit;
-}
-/* Augment-aware swaps under the core. */
-.cp-swaps {
-  list-style: none;
-  margin: 0.5rem 0 0;
-  padding: 0;
-  display: grid;
-  gap: 0.3rem;
-  font-size: 14px;
-}
-.cp-swaps li {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-.cp-swaps .cp-icon {
-  width: 24px;
-  height: 24px;
 }
 /* Build style tabs (AP / Tank...) on the card. */
 .cp-style-tabs {
@@ -2556,4 +2484,18 @@ button.cp-avoid-tag {
   text-decoration: underline;
   cursor: pointer;
   font: inherit;
+}
+
+/* Phones: the build path first, then what to pick in game, then the rest (Nico 2026-12-05: "Reorder champ page if
+   needed so important and quick things are higher"). The card's tiles keep champion-select order on wider screens,
+   where they all fit one screen; on a phone the full build sat about 1,500px down. */
+@media (max-width: 560px) {
+  :is(.cp-game, .cp-style-whole) > .cp-best:has(.cp-buy-order) { order: 1; }
+  :is(.cp-game, .cp-style-whole) > .cp-best-augs { order: 2; }
+  :is(.cp-game, .cp-style-whole) > .cp-best-skill { order: 3; grid-column: 1 / -1; }
+  :is(.cp-game, .cp-style-whole) > .cp-best:not(.cp-best-wide):not(.cp-best-skill) { order: 4; }
+  :is(.cp-game, .cp-style-whole) > .cp-best-later { order: 5; }
+  :is(.cp-game, .cp-style-whole) > .cp-archmage { order: 6; }
+  :is(.cp-game, .cp-style-whole) > .cp-best-sit { order: 7; }
+  :is(.cp-game, .cp-style-whole) > .cp-same-note { order: 8; }
 }

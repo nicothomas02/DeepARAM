@@ -652,5 +652,16 @@
  "The slam is flat damage, so only magic penetration makes it bigger: Void Staff, Sorcerer's Shoes, Shadowflame and Stormsurge erase up to 70 magic resist. Malignance brings the next round sooner and Rabadon's Deathcap fattens the cannonball.": "叩きつけは固定ダメージなので、伸ばせるのは魔法防御貫通だけ。ヴォイド スタッフ、ソーサラー シューズ、シャドウフレイム、ストームサージで最大70の魔法防御を消せる。マリグナンスで次のラウンドが早まり、ラバドン デスキャップで砲弾がさらに太る。",
  "Your chosen ability targets 2 additional enemies in front of you. Additional Targets Hit: Units take less damage from the same spell.": "選んだスキルが、前方の敵2体を追加で対象にする。追加ターゲット命中時:ユニットが同じスペルから受けるダメージが減少する。",
  "After casting your Ultimate, mark all enemies and store 40% of damage you deal to them. After 5 seconds, detonate the stored damage (8 second Cooldown).": "ウルトを使用した後、すべての敵にマークをつけ、彼らに与えたダメージの40%を蓄積する。5秒後、蓄積したダメージが爆発する(クールダウン8秒)。",
- "If you use the chosen ability to kill an enemy champion, you may Recast it. Each subsequentRecastdeals additional damage.": "選んだスキルでチャンピオンをキルした場合、再発動できる。以降の再発動ごとに追加ダメージを与える。"
+ "If you use the chosen ability to kill an enemy champion, you may Recast it. Each subsequentRecastdeals additional damage.": "選んだスキルでチャンピオンをキルした場合、再発動できる。以降の再発動ごとに追加ダメージを与える。",
+ "You, Me and the Blast Radius": "ユー＆ミー！と爆発半径",
+ "Yuumi stops healing and plays hopscotch across her own team, because every hop is a dash and every dash now explodes.": "ユーミは回復をやめて味方の上でケンケンパ。ホップはすべてダッシュで、ダッシュはすべて爆発する。",
+ "Sit on a frontliner until level 11, then hop back and forth between the two allies deepest in the enemy team so every trail runs through whoever stands between them. No boots, she never walks.": "レベル11まで前衛にくっついて、そこから敵陣の奥にいる味方2人の間を行ったり来たり。軌跡は2人の間に立つ敵を全部巻き込む。ブーツなし、歩かないので。",
+ "She sold the healing items for six swords and no shoes, and now the floor between your teammates blows up": "回復アイテムを売り払って剣6本、靴はなし。おかげで味方の間の地面が爆発する",
+ "You and Me!": "ユー＆ミー！",
+ "The hop to an ally is a dash, and from level 11 it has no cooldown, just a short wait after landing. That's a fresh dash about once a second.": "味方へのホップはダッシュ扱い。レベル11以降はクールダウンがなくなり、着地後の短い待機だけになる。つまり約1秒に1回ダッシュできる。",
+ "Earthwake makes every hop leave a trail that blows up for physical damage that scales with bonus Attack Damage, once a second per enemy, which is exactly her hop speed. Glass Cannon, Giant Slayer and Hand of Baron make every explosion bigger.": "アースウェイクで、ホップのたびに軌跡が爆発し、増加攻撃力に応じた物理ダメージを敵ごとに1秒に1回与える。ちょうど彼女のホップの間隔と同じ。グラスキャノン、ジャイアント スレイヤー、バロンの牙で爆発がさらに大きくなる。",
+ "The trail is physical and scales with bonus AD, so she buys six swords. Serylda's Grudge cuts their armor by a third, then the Lethality on Youmuu's Ghostblade, Umbral Glaive and Axiom Arc wipes out the rest.": "軌跡は物理ダメージで増加攻撃力に比例するので、剣を6本買う。セリルダの怨恨で相手のアーマーを3分の1削り、妖夢の霊剣、アンブラル グレイブ、アクシオム アークの固定物理防御貫通で残りを吹き飛ばす。",
+ "Reduce max Health by 30%. Deal extra damage as true damage.": "最大体力が30%減少する。追加ダメージが確定ダメージになる。",
+ "Become tiny, gain 20% Movement Speed, and deal between 10% and 30% bonus damage to champions based on how much larger they are than you.": "小さくなり、移動速度が20%増加する。自分より大きいチャンピオンに対して、そのサイズ差に応じて10%～30%の追加ダメージを与える。",
+ "Tap a slot to empty it": "スロットをタップして空にする"
 }

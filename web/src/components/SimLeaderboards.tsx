@@ -43,31 +43,46 @@ export function SimLeaderNotes({ checks, patch }: { checks: LeaderChecks; patch:
     .sort((a, b) => Math.abs(b[1].bias) - Math.abs(a[1].bias));
   return (
     <div className="subtab-note sim-boards-note">
+      {/* One line above the table (2026-12-05 site sweep: three paragraphs sat above it); the method, the checks against
+          real games and what is still not fair fold into How it works. */}
       <p>
-        <T ns="sim-analysis">
-          {
-            "Every champion fights with the build its players use most: their most-played items and four most-picked augments. Fights are Mayhem teamfights against enemy teams drawn by how often each champion is picked, so hitting several enemies, range and being fought back all count. Sort by any column."
-          }
-        </T>
-      </p>
-      <p>
-        <T
-          ns="sim-analysis"
-          v={{
-            d: checks.dps.rho.toFixed(2),
-            t: checks.damage_taken.rho.toFixed(2),
-            m: checks.damage_mitigated.rho.toFixed(2),
-          }}
-        >
-          {
-            "Checked against real games (rank correlation, 1 = same order): damage {d} with real damage share, damage taken {t} and damage mitigated {m} with real share of damage taken. Healing, shielding and crowd control have no real number to check against."
-          }
-        </T>
+        <T ns="sim-analysis">{"Every champion fights with its players' most-used build, in Mayhem teamfights."}</T>{" "}
+        {patch && (
+          <T ns="sim-analysis" v={{ patch }}>
+            {"Builds from patch {patch}."}
+          </T>
+        )}
       </p>
       <details>
         <summary>
-          <T ns="sim-analysis">{"What is still not fair"}</T>
+          <T ns="sim-analysis">{"How it works"}</T>
         </summary>
+        <p>
+          <T ns="sim-analysis">
+            {
+              "Every champion fights with the build its players use most: their most-played items and four most-picked augments. Fights are Mayhem teamfights against enemy teams drawn by how often each champion is picked, so hitting several enemies, range and being fought back all count. Sort by any column."
+            }
+          </T>
+        </p>
+        <p>
+          <T
+            ns="sim-analysis"
+            v={{
+              d: checks.dps.rho.toFixed(2),
+              t: checks.damage_taken.rho.toFixed(2),
+              m: checks.damage_mitigated.rho.toFixed(2),
+            }}
+          >
+            {
+              "Checked against real games (rank correlation, 1 = same order): damage {d} with real damage share, damage taken {t} and damage mitigated {m} with real share of damage taken. Healing, shielding and crowd control have no real number to check against."
+            }
+          </T>
+        </p>
+        <p>
+          <strong>
+            <T ns="sim-analysis">{"What is still not fair"}</T>
+          </strong>
+        </p>
         <ul>
           {leaning.map(([role, v]) => (
             <li key={role}>
@@ -89,13 +104,6 @@ export function SimLeaderNotes({ checks, patch }: { checks: LeaderChecks; patch:
           </li>
         </ul>
       </details>
-      {patch && (
-        <p className="card-note">
-          <T ns="sim-analysis" v={{ patch }}>
-            {"Builds from patch {patch}."}
-          </T>
-        </p>
-      )}
     </div>
   );
 }

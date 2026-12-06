@@ -391,5 +391,10 @@
  "Recommended": "موصى به",
  "Most popular": "الأكثر شيوعًا",
  "Over 100% crit": "أكثر من 100% ضربة حرجة",
- "Sell in this order, left first, for a non-crit item": "بِع بهذا الترتيب، الأيسر أولًا، واشترِ عنصرًا بلا ضربة حرجة"
+ "Sell in this order, left first, for a non-crit item": "بِع بهذا الترتيب، الأيسر أولًا، واشترِ عنصرًا بلا ضربة حرجة",
+ "estimated": "تقديري",
+ "estimated, few games": "تقديري، مباريات قليلة",
+ "Search champions": "ابحث عن الأبطال",
+ "Class": "الفئة",
+ "No champion matches.": "لا يوجد بطل مطابق."
 }

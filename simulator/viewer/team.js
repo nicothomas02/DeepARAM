@@ -279,7 +279,7 @@
   /** @param {boolean} on */
   function setBusy(on) {
     busy = on;
-    for (const b of /** @type {const} */ (["runTeam", "popularTeams", "randomAllies", "randomFoes", "allySize", "foeSize", "patchSel"])) if ($(b)) $(b).disabled = on;
+    for (const b of /** @type {const} */ (["runTeam", "popularTeams", "randomBoth", "randomAllies", "randomFoes", "allySize", "foeSize", "patchSel"])) if ($(b)) $(b).disabled = on;
     for (const b of fightButtons()) b.disabled = on;
   }
   function run() {
@@ -381,6 +381,8 @@
   $("popularTeams").addEventListener("click", () => { if (meta) { popularTeams(); render(); } });
   $("randomAllies").addEventListener("click", () => { if (meta) { randomTeam("allies"); render(); } });
   $("randomFoes").addEventListener("click", () => { if (meta) { randomTeam("foes"); render(); } });
+  // Random (2026-12-05, the Simulator's Fight tab): both lineups at once, at the size the preset set.
+  $("randomBoth").addEventListener("click", () => { if (meta) { randomTeam("allies"); randomTeam("foes"); render(); } });
   for (const [id, side] of /** @type {const} */ ([["allySize", "allies"], ["foeSize", "foes"]])) {
     const sel = $(id);
     if (!sel) continue;

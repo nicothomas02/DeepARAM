@@ -1,6 +1,8 @@
 // DeepARAM for desktop: the live site in a native window, with a tray menu and patch notifications.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod anvil;
+mod anvilbar;
 #[cfg(feature = "owner")]
 mod archive;
 mod augscan;
@@ -20,6 +22,7 @@ pub(crate) use owner_off::{archive, phone, replay};
 mod replay;
 mod review;
 mod sharing;
+mod tooltip;
 mod updater;
 
 use std::{fs, path::PathBuf, sync::Mutex, thread, time::Duration};

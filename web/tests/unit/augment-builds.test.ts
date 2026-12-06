@@ -40,3 +40,13 @@ describe("augment builds", () => {
     }
   });
 });
+
+describe("augment builds keep to the champion's pool (Nico 2026-12-05)", () => {
+  it("drops builds with an augment the champion can't be offered (Braum's Ethereal Weapon)", async () => {
+    const { augmentBuilds, championAugmentPool } = await import("@/lib/augment-builds");
+    const pool = championAugmentPool("Braum");
+    expect(pool.size).toBeGreaterThan(50);
+    expect(pool.has(1029)).toBe(false);
+    for (const b of augmentBuilds("Braum")?.builds ?? []) for (const a of b.augments) expect(pool.has(a)).toBe(true);
+  });
+});

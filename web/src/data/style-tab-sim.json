@@ -1,0 +1,723 @@
+{
+ "about": "Style tab DeepBuilds (Nico 2026-12-05, AP Zeri: Nashor's over Malignance). research/page-review/tab_optimize.py searches each non-main build tab's best items within its style in the simulator (same augments, 30 enemy teams x skirmish + 5v5); tab_report.py judges them: ship = gain's 95% lower bound 5%+, the added items have 1,000+ games and 0.5%+ of the champion's games and win at least as often as the dropped same-style items, no dropped item the simulator undervalues (stacking, mana, ally buffs) and no on-hit item it over-credits; projected = as ship but real games too thin or an over-credited item. Tank and enchanter tabs not judged. swaps: [popular base id, simulator item id] applied in the tab's order.",
+ "champions": {
+  "266": {
+   "fighter": {
+    "verdict": "projected",
+    "gain": 29.1,
+    "lo": 24.0,
+    "swaps": [
+     [
+      2517,
+      3036
+     ],
+     [
+      3065,
+      3161
+     ],
+     [
+      6610,
+      3078
+     ],
+     [
+      6692,
+      6609
+     ]
+    ],
+    "real_z": 11.0
+   }
+  },
+  "432": {
+   "onhit": {
+    "verdict": "projected",
+    "gain": 19.6,
+    "lo": 18.8,
+    "swaps": [
+     [
+      2501,
+      3302
+     ]
+    ],
+    "real_z": null
+   }
+  },
+  "42": {
+   "fighter": {
+    "verdict": "projected",
+    "gain": 23.4,
+    "lo": 22.0,
+    "swaps": [
+     [
+      6696,
+      3036
+     ],
+     [
+      6699,
+      3074
+     ]
+    ],
+    "real_z": null
+   }
+  },
+  "122": {
+   "fighter": {
+    "verdict": "projected",
+    "gain": 28.5,
+    "lo": 26.2,
+    "swaps": [
+     [
+      3053,
+      3153
+     ],
+     [
+      3065,
+      3074
+     ],
+     [
+      6631,
+      3071
+     ]
+    ],
+    "real_z": 5.9
+   }
+  },
+  "114": {
+   "ap": {
+    "verdict": "projected",
+    "gain": 16.7,
+    "lo": 15.3,
+    "swaps": [
+     [
+      3074,
+      3036
+     ],
+     [
+      2517,
+      3089
+     ]
+    ],
+    "real_z": null
+   }
+  },
+  "41": {
+   "ap": {
+    "verdict": "projected",
+    "gain": 38.0,
+    "lo": 36.4,
+    "swaps": [
+     [
+      3118,
+      3036
+     ],
+     [
+      4645,
+      123430
+     ],
+     [
+      3146,
+      6653
+     ]
+    ],
+    "real_z": 4.8
+   }
+  },
+  "86": {
+   "lethality": {
+    "verdict": "projected",
+    "gain": 19.8,
+    "lo": 17.8,
+    "swaps": [
+     [
+      6694,
+      3036
+     ],
+     [
+      6699,
+      2517
+     ],
+     [
+      3814,
+      126697
+     ],
+     [
+      3156,
+      6698
+     ]
+    ],
+    "real_z": 1.1
+   },
+   "fighter": {
+    "verdict": "projected",
+    "gain": 13.4,
+    "lo": 12.2,
+    "swaps": [
+     [
+      6631,
+      3074
+     ],
+     [
+      3156,
+      3161
+     ]
+    ],
+    "real_z": 3.7
+   }
+  },
+  "150": {
+   "ap": {
+    "verdict": "projected",
+    "gain": 15.5,
+    "lo": 14.0,
+    "swaps": [
+     [
+      3089,
+      3153
+     ],
+     [
+      4645,
+      3124
+     ],
+     [
+      4646,
+      4633
+     ]
+    ],
+    "real_z": 9.3
+   }
+  },
+  "420": {
+   "fighter": {
+    "verdict": "projected",
+    "gain": 26.3,
+    "lo": 25.7,
+    "swaps": [
+     [
+      6610,
+      3071
+     ],
+     [
+      2501,
+      3161
+     ],
+     [
+      6333,
+      3053
+     ],
+     [
+      3083,
+      3074
+     ]
+    ],
+    "real_z": 1.8
+   }
+  },
+  "59": {
+   "lethality": {
+    "verdict": "projected",
+    "gain": 20.9,
+    "lo": 17.6,
+    "swaps": [
+     [
+      6696,
+      3153
+     ],
+     [
+      2517,
+      6694
+     ],
+     [
+      3036,
+      6698
+     ]
+    ],
+    "real_z": 11.9
+   },
+   "ap": {
+    "verdict": "projected",
+    "gain": 59.4,
+    "lo": 57.0,
+    "swaps": [
+     [
+      3118,
+      3036
+     ],
+     [
+      4645,
+      123430
+     ],
+     [
+      4633,
+      3115
+     ],
+     [
+      3146,
+      3124
+     ]
+    ],
+    "real_z": 1.2
+   }
+  },
+  "24": {
+   "ap": {
+    "verdict": "projected",
+    "gain": 28.7,
+    "lo": 27.1,
+    "swaps": [
+     [
+      3146,
+      3115
+     ],
+     [
+      3430,
+      3124
+     ]
+    ],
+    "real_z": 0.7
+   }
+  },
+  "145": {
+   "onhit": {
+    "verdict": "ship",
+    "gain": 18.7,
+    "lo": 17.3,
+    "swaps": [
+     [
+      6672,
+      3072
+     ],
+     [
+      3161,
+      3115
+     ]
+    ],
+    "real_z": 32.2
+   }
+  },
+  "429": {
+   "lethality": {
+    "verdict": "projected",
+    "gain": 85.7,
+    "lo": 81.3,
+    "swaps": [
+     [
+      6699,
+      3153
+     ],
+     [
+      6695,
+      6694
+     ],
+     [
+      3814,
+      6698
+     ],
+     [
+      3146,
+      126697
+     ],
+     [
+      3156,
+      6696
+     ]
+    ],
+    "real_z": 1.3
+   }
+  },
+  "55": {
+   "lethality": {
+    "verdict": "projected",
+    "gain": 12.6,
+    "lo": 11.3,
+    "swaps": [
+     [
+      6699,
+      3153
+     ],
+     [
+      3156,
+      3814
+     ]
+    ],
+    "real_z": 0.9
+   }
+  },
+  "121": {
+   "crit": {
+    "verdict": "projected",
+    "gain": 32.3,
+    "lo": 30.9,
+    "swaps": [
+     [
+      3146,
+      6698
+     ],
+     [
+      3142,
+      3032
+     ]
+    ],
+    "real_z": null
+   }
+  },
+  "21": {
+   "lethality": {
+    "verdict": "projected",
+    "gain": 66.7,
+    "lo": 65.1,
+    "swaps": [
+     [
+      6695,
+      3036
+     ],
+     [
+      6694,
+      6698
+     ],
+     [
+      6699,
+      6676
+     ],
+     [
+      3156,
+      126697
+     ]
+    ],
+    "real_z": 13.8
+   }
+  },
+  "82": {
+   "ap": {
+    "verdict": "projected",
+    "gain": 63.5,
+    "lo": 61.8,
+    "swaps": [
+     [
+      3116,
+      2510
+     ],
+     [
+      3065,
+      3135
+     ],
+     [
+      6665,
+      3161
+     ]
+    ],
+    "real_z": 21.7
+   }
+  },
+  "950": {
+   "crit": {
+    "verdict": "projected",
+    "gain": 24.9,
+    "lo": 24.0,
+    "swaps": [
+     [
+      6698,
+      6631
+     ],
+     [
+      3156,
+      3032
+     ]
+    ],
+    "real_z": null
+   }
+  },
+  "56": {
+   "crit": {
+    "verdict": "projected",
+    "gain": 22.4,
+    "lo": 19.5,
+    "swaps": [
+     [
+      3142,
+      3153
+     ],
+     [
+      6699,
+      3032
+     ]
+    ],
+    "real_z": null
+   }
+  },
+  "246": {
+   "crit": {
+    "verdict": "projected",
+    "gain": 32.3,
+    "lo": 31.3,
+    "swaps": [
+     [
+      3142,
+      3032
+     ],
+     [
+      3146,
+      6698
+     ]
+    ],
+    "real_z": null
+   }
+  },
+  "58": {
+   "fighter": {
+    "verdict": "projected",
+    "gain": 16.6,
+    "lo": 14.5,
+    "swaps": [
+     [
+      6610,
+      3036
+     ],
+     [
+      6692,
+      6631
+     ],
+     [
+      3053,
+      3161
+     ],
+     [
+      3071,
+      3181
+     ]
+    ],
+    "real_z": 9.5
+   }
+  },
+  "14": {
+   "crit": {
+    "verdict": "projected",
+    "gain": 19.2,
+    "lo": 17.8,
+    "swaps": [
+     [
+      3091,
+      3074
+     ],
+     [
+      3087,
+      3032
+     ]
+    ],
+    "real_z": null
+   }
+  },
+  "48": {
+   "fighter": {
+    "verdict": "projected",
+    "gain": 32.1,
+    "lo": 30.4,
+    "swaps": [
+     [
+      2523,
+      3748
+     ],
+     [
+      2517,
+      3071
+     ]
+    ],
+    "real_z": null
+   }
+  },
+  "4": {
+   "onhit": {
+    "verdict": "projected",
+    "gain": 59.1,
+    "lo": 56.3,
+    "swaps": [
+     [
+      6672,
+      3124
+     ],
+     [
+      3161,
+      2517
+     ],
+     [
+      3094,
+      3302
+     ]
+    ],
+    "real_z": 6.6
+   }
+  },
+  "29": {
+   "ap": {
+    "verdict": "projected",
+    "gain": 70.8,
+    "lo": 67.6,
+    "swaps": [
+     [
+      4645,
+      3087
+     ],
+     [
+      3089,
+      3124
+     ],
+     [
+      2523,
+      3146
+     ],
+     [
+      3139,
+      4633
+     ]
+    ],
+    "real_z": 8.0
+   }
+  },
+  "77": {
+   "crit": {
+    "verdict": "projected",
+    "gain": 32.3,
+    "lo": 31.6,
+    "swaps": [
+     [
+      3072,
+      3153
+     ],
+     [
+      3156,
+      3032
+     ]
+    ],
+    "real_z": null
+   }
+  },
+  "110": {
+   "ap": {
+    "verdict": "projected",
+    "gain": 141.1,
+    "lo": 135.9,
+    "swaps": [
+     [
+      3089,
+      3085
+     ],
+     [
+      3135,
+      3124
+     ],
+     [
+      4645,
+      3146
+     ],
+     [
+      4646,
+      2510
+     ]
+    ],
+    "real_z": 21.7
+   }
+  },
+  "19": {
+   "ap": {
+    "verdict": "ship",
+    "gain": 19.2,
+    "lo": 18.1,
+    "swaps": [
+     [
+      3100,
+      6655
+     ],
+     [
+      4646,
+      3115
+     ]
+    ],
+    "real_z": 0.5
+   },
+   "fighter": {
+    "verdict": "projected",
+    "gain": 80.5,
+    "lo": 74.2,
+    "swaps": [
+     [
+      6610,
+      3153
+     ],
+     [
+      6333,
+      3071
+     ],
+     [
+      3065,
+      3181
+     ],
+     [
+      8020,
+      2501
+     ]
+    ],
+    "real_z": 2.1
+   }
+  },
+  "5": {
+   "fighter": {
+    "verdict": "projected",
+    "gain": 11.0,
+    "lo": 8.4,
+    "swaps": [
+     [
+      6610,
+      3153
+     ],
+     [
+      2517,
+      3748
+     ],
+     [
+      3302,
+      3071
+     ],
+     [
+      3091,
+      3004
+     ]
+    ],
+    "real_z": 19.9
+   }
+  },
+  "238": {
+   "crit": {
+    "verdict": "projected",
+    "gain": 5.7,
+    "lo": 5.4,
+    "swaps": [
+     [
+      6333,
+      6698
+     ],
+     [
+      2517,
+      3508
+     ]
+    ],
+    "real_z": null
+   }
+  },
+  "221": {
+   "ap": {
+    "verdict": "ship",
+    "gain": 29.7,
+    "lo": 29.0,
+    "swaps": [
+     [
+      3118,
+      3115
+     ],
+     [
+      3146,
+      3135
+     ]
+    ],
+    "real_z": 4.1
+   }
+  }
+ }
+}
