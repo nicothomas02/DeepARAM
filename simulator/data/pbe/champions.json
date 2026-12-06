@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-06T06:51:19+00:00",
+  "built_at": "2026-12-06T06:52:12+00:00",
   "game_version": "16.24",
   "cdragon": "pbe",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -14949,8 +14949,16 @@
         "const": 12.0
        },
        "target": "flat",
-       "per_second": false,
-       "alt": false
+       "per_second": false
+      },
+      {
+       "type": "physical",
+       "calc": "PercentHealthDamage",
+       "scaling": {
+        "const": 0.02
+       },
+       "target": "target_max_hp",
+       "per_second": false
       }
      ]
     }

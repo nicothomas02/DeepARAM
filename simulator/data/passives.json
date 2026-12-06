@@ -238,9 +238,25 @@
   {
    "trigger": "after_ability",
    "max_charges": 1,
-   "calcs": [
-    "FlatDamage"
-   ]
+   "hits": [
+    {
+     "type": "physical",
+     "calc": "FlatDamage",
+     "scaling": {
+      "const": 12.0
+     },
+     "target": "flat"
+    },
+    {
+     "type": "physical",
+     "calc": "PercentHealthDamage",
+     "scaling": {
+      "const": 0.02
+     },
+     "target": "target_max_hp"
+    }
+   ],
+   "why": "Dauntless Instinct: his damaging abilities mark the enemies hit; his next attack on a marked enemy consumes it for 12 plus 1-2% (by level, MarkDamagePercentMin/Max: 2% at 18) of its max Health physical damage. The % part was missing (only FlatDamage was read)"
   }
  ],
  "Lillia": [

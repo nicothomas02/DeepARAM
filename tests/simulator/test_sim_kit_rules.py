@@ -80,3 +80,10 @@ def test_mel_radiant_volley_counts_all_missiles():
     """Radiant Volley's 10 missiles: the whole volley (TotalDamageTT) counts, not only the first hit."""
     q = _q("Mel")
     assert [h["calc"] for h in q["hits"]] == ["TotalDamageTT"]
+
+
+def test_ksante_mark_deals_max_health_damage():
+    """Dauntless Instinct's mark pop is 12 plus 2% (at 18) of the target's max Health, not the flat part alone."""
+    c = next(c for c in load_json(DATA_DIR / "champions.json")["champions"] if c["id"] == "KSante")
+    hits = c["passives"][0]["hits"]
+    assert any(h["target"] == "target_max_hp" and h["scaling"]["const"] == 0.02 for h in hits)
