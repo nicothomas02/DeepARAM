@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-07T09:06:45+00:00",
+  "built_at": "2026-12-07T19:00:55+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -29931,15 +29931,16 @@
    ],
    "passives": [
     {
-     "trigger": "attack",
+     "trigger": "hit",
      "every": 1,
-     "cooldown": 12.0,
-     "per_target": true,
+     "cooldown": 0.0,
+     "per_target": false,
      "charges": 1,
      "max_charges": 1,
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "needs_stunned": true,
      "hits": [
       {
        "type": "magic",
@@ -34885,8 +34886,8 @@
     {
      "trigger": "ability",
      "every": 3,
-     "cooldown": 6.0,
-     "per_target": true,
+     "cooldown": 0.0,
+     "per_target": false,
      "charges": 1,
      "max_charges": 1,
      "aoe": false,
@@ -37317,13 +37318,14 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "legs": 6,
      "hits": [
       {
        "type": "physical",
        "calc": "ADDamage",
        "scaling": {
-        "const": 196.5,
-        "bonus_ad": 1.5
+        "const": 131.0,
+        "bonus_ad": 1.0
        },
        "target": "flat",
        "per_second": false,
@@ -37333,7 +37335,7 @@
        "type": "physical",
        "calc": "PercentHPRatio",
        "scaling": {
-        "const": 0.09
+        "const": 0.06
        },
        "target": "target_max_hp",
        "per_second": false,
