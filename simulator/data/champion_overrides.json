@@ -307,7 +307,8 @@
    "as_cd_max": 0.6667,
    "can_crit": true,
    "applies_onhit": true,
-   "why": "Steel Tempest: cooldown 4 s cut 1% per 1.67% bonus attack speed, to 67% at 111.1% (bin Yone's QAttackSpeedCD 0.6 / 0.667), not by ability haste; its AD part can crit and it applies on-hit (League wiki)"
+   "why": "Steel Tempest: cooldown 4 s cut 1% per 1.67% bonus attack speed, to 67% at 111.1% (bin Yone's QAttackSpeedCD 0.6 / 0.667), not by ability haste; its AD part can crit and it applies on-hit (League wiki); only the third cast (Q3, the tornado: YasuoQ3Wrapper) knocks up, so its knock-up comes every third cast (cc_every)",
+   "cc_every": 3
   }
  },
  "Jinx": {
@@ -3236,7 +3237,8 @@
    "as_cd_max": 0.6667,
    "can_crit": true,
    "applies_onhit": true,
-   "why": "Mortal Steel's single strike is listed twice and counted twice; Mortal Steel: cooldown 4 s cut 1% per 1.67% bonus attack speed, to 67% at 111.1% (bin QAttackSpeedCDPercent/Max 0.6 / 0.667), not by ability haste; its AD part can crit and it applies on-hit (League wiki)"
+   "why": "Mortal Steel's single strike is listed twice and counted twice; Mortal Steel: cooldown 4 s cut 1% per 1.67% bonus attack speed, to 67% at 111.1% (bin QAttackSpeedCDPercent/Max 0.6 / 0.667), not by ability haste; its AD part can crit and it applies on-hit (League wiki); Mortal Steel knocks up only on its third cast (the dash, YoneQ3), so every third cast (cc_every)",
+   "cc_every": 3
   },
   "E": {
    "geometry": {

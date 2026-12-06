@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-06T00:48:38+00:00",
+  "built_at": "2026-12-06T01:32:45+00:00",
   "game_version": "16.24",
   "cdragon": "pbe",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -41251,13 +41251,14 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Steel Tempest: cooldown 4 s cut 1% per 1.67% bonus attack speed, to 67% at 111.1% (bin Yone's QAttackSpeedCD 0.6 / 0.667), not by ability haste; its AD part can crit and it applies on-hit (League wiki)"
+      "hand override: Steel Tempest: cooldown 4 s cut 1% per 1.67% bonus attack speed, to 67% at 111.1% (bin Yone's QAttackSpeedCD 0.6 / 0.667), not by ability haste; its AD part can crit and it applies on-hit (League wiki); only the third cast (Q3, the tornado: YasuoQ3Wrapper) knocks up, so its knock-up comes every third cast (cc_every)"
      ],
      "no_haste": true,
      "as_cd_per": 0.6,
      "as_cd_max": 0.6667,
      "can_crit": true,
-     "applies_onhit": true
+     "applies_onhit": true,
+     "cc_every": 3
     },
     {
      "slot": "W",
@@ -41492,13 +41493,14 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Mortal Steel's single strike is listed twice and counted twice; Mortal Steel: cooldown 4 s cut 1% per 1.67% bonus attack speed, to 67% at 111.1% (bin QAttackSpeedCDPercent/Max 0.6 / 0.667), not by ability haste; its AD part can crit and it applies on-hit (League wiki)"
+      "hand override: Mortal Steel's single strike is listed twice and counted twice; Mortal Steel: cooldown 4 s cut 1% per 1.67% bonus attack speed, to 67% at 111.1% (bin QAttackSpeedCDPercent/Max 0.6 / 0.667), not by ability haste; its AD part can crit and it applies on-hit (League wiki); Mortal Steel knocks up only on its third cast (the dash, YoneQ3), so every third cast (cc_every)"
      ],
      "no_haste": true,
      "as_cd_per": 0.6,
      "as_cd_max": 0.6667,
      "can_crit": true,
-     "applies_onhit": true
+     "applies_onhit": true,
+     "cc_every": 3
     },
     {
      "slot": "W",

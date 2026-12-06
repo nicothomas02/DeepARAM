@@ -254,6 +254,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ab.attackReset = a["attack_reset"].asBool(false);
         ab.attackBuffDuration = a["attack_buff_duration"].asBool(false);
         ab.castEveryAttacks = static_cast<int>(a["cast_every_attacks"].asNumber(0));
+        ab.ccEvery = std::max(1, static_cast<int>(a["cc_every"].asNumber(1)));
         const json::Value& cc = a["cc"];
         if (cc.isObject()) {
             ab.cc = cc["type"].asString();
@@ -1305,6 +1306,7 @@ struct EnemyCast {
     char slot = 0;
     std::string cc;            // hard crowd control it puts on you ("" for none)
     double ccDuration = 0, ccChance = 0;
+    int ccEvery = 1;           // crowd control on every this many casts only
     double range = 0, land = 1, cooldown = 10;
     double burst = 0;          // its hit, as seconds of the enemy's damage per second
     // How it finds you: targeted (cast on you: can't be started while you're unseen), around the caster (lands
@@ -1539,6 +1541,7 @@ private:
     double spellbladeArmedAt_ = 0;
     int attacks_ = 0;
     std::vector<double> readyAt_;
+    std::vector<int> ccCasts_;          // casts so far of each ability whose crowd control comes every few casts
     std::vector<int> chainCast_;        // casts made so far in each chained ability's chain (Riven Q)
     std::vector<double> chainUntil_;    // when that chain's window for the next cast runs out
     static bool isChain(const Ability& a) { return a.casts > 1 && a.recastGap > 0; }
@@ -2359,7 +2362,7 @@ private:
         if (kitCcRate > 0 && ccRate_ > 0) {
             kitCcChance_ = std::min(1.0, ccRate_ / kitCcRate);
             for (auto& [p, kit] : enemyKits_)
-                for (auto& c : kit.casts) c.ccChance = c.cc.empty() ? 0.0 : kitCcChance_;
+                for (auto& c : kit.casts) c.ccChance = c.cc.empty() ? 0.0 : kitCcChance_ / c.ccEvery;
             const double keep = std::max(0.0, 1.0 - kitCcRate / ccRate_);
             cc_.erase(std::remove_if(cc_.begin(), cc_.end(), [&](const auto&) { return !abilityRng_.chance(keep); }),
                       cc_.end());
@@ -2392,7 +2395,7 @@ private:
                 c.speed = a.geo.speed;
                 c.castTime = a.castTime;
                 if (selfVeil) c.veil = &a.veil;
-                if (hard) { c.cc = a.cc; c.ccDuration = a.ccDuration; kitCcRate += c.land / c.cooldown; }
+                if (hard) { c.cc = a.cc; c.ccDuration = a.ccDuration; c.ccEvery = a.ccEvery; kitCcRate += c.land / (c.cooldown * a.ccEvery); }
                 if (!a.hits.empty()) {
                     c.burst = a.slot == 'R' ? 2.5 : 1.0;  // a weight for now: how big a hit it is
                     weights += c.burst / c.cooldown;
@@ -2406,7 +2409,7 @@ private:
             if (weights <= 0) kit.abilityShare = 0;
             // An enemy arriving mid-fight lands its crowd control as often as the starting team's.
             if (kitCcChance_ >= 0)
-                for (auto& c : kit.casts) c.ccChance = c.cc.empty() ? 0.0 : kitCcChance_;
+                for (auto& c : kit.casts) c.ccChance = c.cc.empty() ? 0.0 : kitCcChance_ / c.ccEvery;
             enemyKits_[p] = std::move(kit);
         }
         return kitCcRate;
@@ -4071,7 +4074,13 @@ private:
         const double featherF = a.featherRecall ? featherHits() * (1.0 + get(fx_, "feather_crit_amp") * std::min(1.0, crit_)) : 1.0;
         if (a.featherRecall) feathers_.clear();
         // A chained cast deals its share of the hits, and only the last one has the crowd control.
-        const bool chain = isChain(a), ccNow = !chain || chainCast_[idx] == a.casts - 1;
+        // Crowd control on every few casts only (cc_every): Yasuo's and Yone's Q knocks up on its third cast.
+        bool ccTurn = true;
+        if (a.ccEvery > 1) {
+            ccCasts_.resize(ch_.abilities.size(), 0);
+            ccTurn = ++ccCasts_[idx] % a.ccEvery == 0;
+        }
+        const bool chain = isChain(a), ccNow = (!chain || chainCast_[idx] == a.casts - 1) && ccTurn;
         const double amp = abilityAmp_ * (alreadyCrits ? 1.0 : abilityCritFactor()) * ownCrit * spellAmp * (1.0 + crit_ * spellCrit) * focus *
                            featherF * (chain ? 1.0 / a.casts : 1.0);
         if (trace_) {
