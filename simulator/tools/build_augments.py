@@ -188,15 +188,17 @@ MAPPING = {
     "tank_engine": {"effects.hp_pct": dv_times("MaxHPIncrement", TANK_ENGINE_STACKS, "takedowns assumed")},
     "magic_missile": {
         "effects.missile_count": dv("NumberOfMissiles"),
-        # Game text: "fires 3 missiles at each enemy hit, each dealing up to 1% max Health true damage" (the
-        # tooltip's MaxHealthDamageTooltip, in percent); full distance assumed, as before.
+        # Game text: each missile deals MaxHealthDamagePerMissile (0.334%) max Health true damage, rising with the
+        # distance it flew to the tooltip's MaxHealthDamageTooltip (1%, in percent) at MaxRangeThreshold (1000 units).
+        "effects.missile_min_hp": dv("MaxHealthDamagePerMissile"),
         "effects.missile_max_hp": dv("MaxHealthDamageTooltip", 0.01),
+        "effects.missile_range": dv("MaxRangeThreshold"),
         "effects.missile_cd": dv("Cooldown"),
-        # The 6 s lockout is the cast's own (bin SpellIDCD; wiki "can only trigger once every 6 seconds from the
-        # same cast"): every cast fires once at each enemy it hits, and other casts aren't held back. (Archive: holders'
-        # true-damage share is +9.9 points over the same champions without it; a shared cooldown gave the simulator
-        # +5.4, one per enemy +9.4.)
-        "effects.missile_per_cast": lambda spell: (1, "lockout per cast (wiki 'from the same cast')"),
+        # The 6 s cooldown (wiki "can only trigger once every 6 seconds from the same cast") read as each ability's
+        # own at each enemy: with missiles by distance flown, holders' share is overrated by 0.67 points against 1.01
+        # once per cast and 0.35 for one 6 s cooldown per enemy (past games, 2026-12-06; their true-damage share is
+        # +9.9 points over the same champions without it).
+        "effects.missile_per_cast": lambda spell: (2, "6 s per ability at each enemy (wiki 'from the same cast', read per spell)"),
     },
     "mystic_punch": {"effects.attack_cdr_flat": dv("CooldownRefund"), "effects.attack_cdr_min": dv("MinCDR")},  # seconds per attack; no lower than MinCDR of the full cooldown
     "goliath": {"effects.hp_pct": dv("HealthAmp"), "effects.adaptive_amp_total": dv("AFAmp")},
@@ -242,9 +244,10 @@ NOTES = {
                "stacks; " + f"{EROSION_STACKS} stacks assumed as the mid-fight average",
     "tank_engine": "{MaxHPIncrement_pct:g}% max Health per takedown, {PercentOfStacksLost_pct:g}% of stacks lost on "
                    "death; " + f"{TANK_ENGINE_STACKS} late-game takedowns assumed",
-    "magic_missile": "{NumberOfMissiles:g} missiles at each enemy hit, each up to {MaxHealthDamageTooltip:g}% max "
-                     "Health true damage by distance (the sim assumes full distance), once per cast at each enemy "
-                     "that cast hits (the {Cooldown:g} s lockout is per cast)",
+    "magic_missile": "{NumberOfMissiles:g} missiles at each enemy hit, each {MaxHealthDamagePerMissile_pct:.3g}% max "
+                     "Health true damage rising to {MaxHealthDamageTooltip:g}% by distance flown (full at "
+                     "{MaxRangeThreshold:g} units; the sim counts the distance between you at the hit), at each enemy an ability "
+                     "hits once per {Cooldown:g} s per ability (the wiki's 'from the same cast' read per spell)",
     "infernal_conduit": "Burn per second is 2-20 by level + 1.2% AP + 2.8% bonus AD for {BleedDuration:g} s, "
                         "stacking infinitely, each application restarting every stack (wiki), once a second per "
                         "cast; dealt up front as what each application adds (the League wiki says 14% bonus AD and 6% "

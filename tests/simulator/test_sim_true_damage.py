@@ -10,12 +10,14 @@ def _aug(key):
     return (d.get("augments") or d)[key]["effects"]
 
 
-def test_magic_missile_each_missile_up_to_one_percent_once_per_cast():
-    """Game text: 3 missiles at each enemy hit, each up to 1% max Health true damage. The 6 s lockout is per cast
-    (bin SpellIDCD; wiki "once every 6 seconds from the same cast"), so every cast fires once at each enemy it hits.
-    Holders deal +9.9 points more true damage than the same champions without it (both archive halves +9.6 / +10.1)."""
+def test_magic_missile_by_distance_once_per_ability_at_each_enemy():
+    """Game file: 3 missiles at each enemy hit, each 0.334% max Health true damage (MaxHealthDamagePerMissile) rising
+    to 1% (MaxHealthDamageTooltip) by distance flown, full at 1000 units (MaxRangeThreshold). The 6 s cooldown (wiki
+    "once every 6 seconds from the same cast") is read as each ability's own at each enemy, which past games fit
+    better than once per cast. Holders deal +9.9 points more true damage than the same champions without it."""
     e = _aug("magic_missile")
-    assert e["missile_count"] == 3 and e["missile_max_hp"] == 0.01 and e["missile_per_cast"] == 1
+    assert e["missile_count"] == 3 and e["missile_max_hp"] == 0.01 and e["missile_per_cast"] == 2
+    assert e["missile_min_hp"] == 0.00334 and e["missile_range"] == 1000
     assert "missile_per_target" not in e
 
 

@@ -1317,6 +1317,7 @@ struct Enemy {
     int conduitN = 0, conduitCast = -1;  // Infernal Conduit: Burn stacks and the cast that last applied one
     double killStore = 0;  // It's Killing Time: damage stored on this enemy, detonated as true when the mark ends
     double frozenUsed = -2;  // Sejuani's Icebreaker: the stun (by its end time) whose Frozen mark was consumed
+    std::map<char, double> missileBySlot;  // Magic Missile per ability (missile_per_cast 2): next volley each slot can fire
     int missileCast = -1;  // Magic Missile per cast (missile_per_cast): the last cast that fired at this enemy
     double missileAt = 0;  // Magic Missile with a cooldown per enemy (missile_per_target): next volley it can take
     int uid = -1;
@@ -1529,7 +1530,8 @@ private:
     std::vector<Trig> trigs_;
     std::map<const Bag*, std::array<double, 2>> msBursts_;  // per effect {ends at, move speed}: short move speed from spent charges
     // Stacking buffs ("stack_" and "stack2_" keys): stats per stack, all lost when the stacks expire.
-    struct Stack { const Bag* fx = nullptr; std::string p; int n = 0; double expire = -1, readyAt = 0, ap = 0, ad = 0, as = 0, ms = 0, crit = 0, armor = 0, mr = 0; };
+    struct Stack { const Bag* fx = nullptr; std::string p; int n = 0; double expire = -1, readyAt = 0, ap = 0, ad = 0, as = 0, ms = 0, crit = 0, armor = 0, mr = 0;
+                   std::map<char, double> slotReady; };  // stack_per_spell: each ability's own lockout
     std::vector<Stack> stacks_;
     // Augments on one of your abilities (spell_bind): which ability it picked.
     struct Bound { const Bag* fx = nullptr; size_t idx = static_cast<size_t>(-1); std::string kind; };
@@ -4513,11 +4515,16 @@ private:
         // Magic Missile: "fires its missiles at each enemy hit" (client text), so a cast that finds it ready fires
         // at every enemy that cast hits; later damage over time from the cast doesn't.
         // missile_per_target: the cooldown is each enemy's own, so any ability damage on an enemy that's ready fires.
-        // missile_range: each missile deals its share of missile_max_hp by the distance it flew, in full from that far.
+        // missile_range: each missile deals missile_min_hp, rising with the distance it flew to missile_max_hp from that far.
         if (hasMissile_ && e->alive) {
             const Bag& mf = *missile_.fx;
             bool fire;
-            if (get(mf, "missile_per_cast") > 0) {
+            if (get(mf, "missile_per_cast") > 1) {
+                // missile_per_cast 2: a cooldown of its own for each ability at each enemy.
+                double& ready = e->missileBySlot[curSlot_];
+                fire = inCastHits_ && t_ >= ready;
+                if (fire) ready = t_ + get(mf, "missile_cd");
+            } else if (get(mf, "missile_per_cast") > 0) {
                 // "can only trigger once every 6 seconds from the same cast" (wiki; bin SpellIDCD): every cast fires
                 // once at each enemy it hits, whatever earlier casts did; its later damage over time doesn't.
                 fire = inCastHits_ && e->missileCast != castId_;
@@ -4535,7 +4542,8 @@ private:
             if (fire) {
                 const double range = get(mf, "missile_range");
                 const double flown = range > 0 ? std::clamp(len(e->pos - me_) / range, 0.0, 1.0) : 1.0;
-                deal(e, get(mf, "missile_count") * get(mf, "missile_max_hp") * flown * e->maxHp, DamageType::True, SrcItems);
+                const double lo = get(mf, "missile_min_hp"), hi = get(mf, "missile_max_hp");  // from lo near you to hi at range
+                deal(e, get(mf, "missile_count") * (lo + (hi - lo) * flown) * e->maxHp, DamageType::True, SrcItems);
             }
         }
         if (!first) return;
@@ -5964,10 +5972,12 @@ private:
         const Bag& f = *tr.fx;
         if (e && !e->alive) return false;
         const bool perTarget = e && get(f, "trig_per_target") > 0;
-        // trig_per_cast: the lockout belongs to the cast instance (bin SpellIDCD / PerSpellLockout /
-        // PerTargetPerCastIDCooldown, wiki "cooldown per cast instance"): each cast (each attack is its own) can set it
-        // off once in that time, other casts aren't held back. With trig_per_target, once per enemy per cast.
-        const int castKey = get(f, "trig_per_cast") > 0 ? castId_ : -1;
+        // trig_per_cast 1: the lockout belongs to the cast instance (bin PerTargetPerCastIDCooldown): each cast (each
+        // attack is its own) can set it off once in that time, other casts aren't held back. With trig_per_target, once
+        // per enemy per cast.
+        // trig_per_cast 2: the lockout is each ability's own (bin SpellIDCD / PerSpellLockout read as which spell, by slot;
+        // the wiki says "per cast instance", and past games fit per ability better: see tools/augment_effects.py).
+        const int castKey = get(f, "trig_per_cast") > 1 ? 1000000 + curSlot_ : get(f, "trig_per_cast") > 0 ? castId_ : -1;
         double& ready = castKey >= 0 ? tr.perCast[{castKey, perTarget ? e->uid : -1}]
                         : perTarget ? tr.perTarget[e->uid] : tr.readyAt;
         if (boltEmpower_) return fireTrigEffect(tr, e, scale, shieldFor);
@@ -6120,8 +6130,10 @@ private:
             if (onHitAgain ? get(f, s.p + "onhit_aug") <= 0
                            : on != kind && !(on == OnHit && (kind == OnAttack || kind == OnAbility))) continue;
             expireStack(s);
-            if (t_ < s.readyAt) continue;
-            s.readyAt = t_ + get(f, s.p + "cd");
+            // stack_per_spell: the lockout is each ability's own (bin SpellIDCD read as which spell).
+            double& ready = get(f, s.p + "per_spell") > 0 ? s.slotReady[curSlot_] : s.readyAt;
+            if (t_ < ready) continue;
+            ready = t_ + get(f, s.p + "cd");
             const double dur = get(f, s.p + "duration");
             s.expire = dur > 0 ? t_ + dur : -1;  // every stack refreshes; none: they last the fight
             if (s.n >= get(f, s.p + "max")) continue;
