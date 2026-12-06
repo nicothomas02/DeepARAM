@@ -518,11 +518,11 @@
 },
 "tahmkench": {
 "alts": [],
-"gain": 17.25,
+"gain": 12.4,
 "item": 3040,
 "none": -6.83,
 "projected": true,
-"shift": 24.08,
+"shift": 19.23,
 "slot": 2,
 "vs": 3083
 },
@@ -557,6 +557,26 @@
 "shift": 18.78,
 "slot": 2,
 "vs": 3031
+},
+"alistar": {
+"alts": [],
+"gain": 9.5,
+"item": 3042,
+"none": -5.85,
+"projected": true,
+"shift": 15.35,
+"slot": 2,
+"vs": 3083
+},
+"braum": {
+"alts": [],
+"gain": 14.12,
+"item": 3042,
+"none": -8.07,
+"projected": true,
+"shift": 22.19,
+"slot": 2,
+"vs": 3083
 },
 "camille": {
 "alts": [],
@@ -627,6 +647,16 @@
 "shift": 12.23,
 "slot": 2,
 "vs": 3124
+},
+"leona": {
+"alts": [],
+"gain": 8.55,
+"item": 3042,
+"none": -8.4,
+"projected": true,
+"shift": 16.95,
+"slot": 2,
+"vs": 3083
 },
 "naafiri": {
 "alts": [],
@@ -894,11 +924,11 @@
 },
 "singed": {
 "alts": [],
-"gain": 67.22,
+"gain": 26.27,
 "item": 3078,
-"none": 3.95,
+"none": 3.27,
 "projected": true,
-"shift": 63.27,
+"shift": 23.0,
 "slot": 2,
 "vs": 6653
 },
