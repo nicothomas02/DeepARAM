@@ -59,13 +59,18 @@ names = {int(v["key"]): k for k, v in json.load(open(DD))["data"].items()}
 SCORE = os.environ.get("UT_SCORE", "dps")
 WEIGHTS = {r: v["weights"] for r, v in json.load(open(os.path.join(ROOT, "web/src/data/item-purpose.json")))["roles"].items()}
 CROLE = {c["id"].lower(): c.get("role") for c in json.load(open(os.path.join(ROOT, "simulator/data/champions.json")))["champions"]}
-# Each metric's change is taken against max(the planned build's own value, the shared calibration's floor share of the
-# role's typical value) and capped at the calibration's clip (simulator/analysis/calibration.json: scale_floor 0.25 of
-# role_scales, clip 1.0), as calibration.py does. A plain relative change exploded on a metric the planned build barely
-# produces: Ahri with Upgrade Sheen, healing 8 -> 296 (+3,600%) times the mage healing weight was +548 of a +745 score
-# with damage only +3 (simulator thread, 2026-12-06).
+# Each side metric's change is taken against max(the planned build's own value, the shared calibration's floor share of
+# the role's typical value) (simulator/analysis/calibration.json: scale_floor 0.25 of role_scales, as calibration.py
+# floors its scales). A plain relative change exploded on a metric the planned build barely produces: Ahri with Upgrade
+# Sheen, healing 8 -> 296 (+3,600%) times the mage healing weight was +548 of a +745 score with damage only +3
+# (simulator thread, 2026-12-06); with the floor (84 for mages), +50: she gains most of a typical mage's healing.
+# Damage, which every build produces, keeps its plain relative change: the role's typical damage is a late fight's
+# (marksman 10,322), and Jinx deals 1,147 per fight at her 2nd item, so a floor there would shrink early damage changes
+# for damage-only roles. Not capped at calibration.py's clip (1.0): that cap belongs to its per-champion scales, and
+# here it would hide real doublings (Critical Healing roughly doubles Karma's heals and shields out with Rite of Ruin,
+# +117% against +56% without it, which real holders back: +14 pts, z 15.8; with the cap it no longer opened).
 _CAL = json.load(open(os.path.join(ROOT, "simulator/analysis/calibration.json")))
-ROLE_SCALE, SCALE_FLOOR, CLIP = _CAL.get("role_scales", {}), _CAL.get("scale_floor", 0.0), _CAL.get("clip")
+ROLE_SCALE, SCALE_FLOOR, CLIP = _CAL.get("role_scales", {}), _CAL.get("scale_floor", 0.0), None
 METRIC = {"damage": "damage_per_fight", "alive": "time_alive", "taken": "damage_taken", "mitigated": "damage_mitigated",
           "healing": "healing", "shielding": "shielding", "heal_shield_out": "heal_shield_out", "cc": "cc_seconds"}
 
@@ -125,7 +130,8 @@ def rel1(champ, base, x, y, st, aug=None, both=False):
         on = lambda m: a.get(METRIC[m], 0) > 0 and (not both or p.get(METRIC[m], 0) > 0)
         typical = ROLE_SCALE.get(CROLE.get(champ.lower()) or "", {})
         def ch(m):
-            x = (p[METRIC[m]] - a[METRIC[m]]) / max(a[METRIC[m]], SCALE_FLOOR * typical.get(m, 0.0))
+            floor = 0.0 if m == "damage" else SCALE_FLOOR * typical.get(m, 0.0)
+            x = (p[METRIC[m]] - a[METRIC[m]]) / max(a[METRIC[m]], floor)
             return max(-CLIP, min(CLIP, x)) if CLIP else x
         return round(100 * sum(wt * ch(m) for m, wt in w.items() if wt and on(m))
                      / max(sum(abs(wt) for m, wt in w.items() if wt and on(m)), 1e-9), 1)
