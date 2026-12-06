@@ -15,6 +15,12 @@ Equal weights: each check counts the same (a choice, not fitted; the per-check n
 The gate compares a candidate with a base on the same games and pairs. Noise band: 95% interval of the difference,
 from resampling (paired) the archive's games, the calibration's champions and the stat readings, 1,000 times. The
 simulator itself is deterministic here (fixed seed), so the band is "would this hold on other games".
+Practical floor (2026-12-06): a change counts as better or worse only when its whole interval is more than FLOOR (0.01
+point, the precision printed) from 0. Measured: with only the simulator's seeds shifted, the same simulator moves
+share by about 1.4, champion 1.5, type 0.16 and the number 0.9 point, so a paired change under 0.01 is far below
+anything another seed set could confirm. --seed-shift N reruns both sides on other seeds (still paired) to check a
+verdict; values fitted on the gate's own seeds should be re-checked there, since seed 0 scores about 1 point above
+the shifted sets.
   IMPROVES  the number's interval is above 0 and no check is worse beyond noise;
   HOLDS     neither better nor worse beyond noise (ship rule: holds or improves);
   FAILS     the number or any one check is worse beyond noise (a gain on one check can't hide a loss on another).
@@ -51,6 +57,7 @@ sys.path.insert(0, HERE)
 from archive_check import MIN_N, TYPES, replay  # noqa: E402
 
 BOOT = 1000
+FLOOR = 0.01  # points: smaller paired changes are neither better nor worse (see the note above)
 CHECKS = ("share", "champion", "type", "calibration", "stats")
 
 
@@ -180,6 +187,7 @@ def main():
     ap.add_argument("--readings", nargs="*", default=[], help="in-game stat readings (JSON lines, tools/stat_check.py)")
     ap.add_argument("--tol", type=float, default=0.03)
     ap.add_argument("--seed-offset", type=int, default=0, help="candidate's seeds shifted by this (a no-change test of the noise band)")
+    ap.add_argument("--seed-shift", type=int, default=0, help="both sides' seeds shifted by this (paired), to check a verdict on other seeds")
     ap.add_argument("--work", help="folder for the calibration outputs and caches (default a temporary folder)")
     ap.add_argument("--out")
     a = ap.parse_args()
@@ -212,9 +220,9 @@ def main():
         print(f"archive replay: base ({base_name})", file=sys.stderr, flush=True)
         def seed(off):
             return lambda g: (zlib.crc32(str(g).encode()) + off) % 1000003
-        br, bg, be, _ = replay(players, damage, a.trials, base_args, (), base_sim, seed=seed(0))
+        br, bg, be, _ = replay(players, damage, a.trials, base_args, (), base_sim, seed=seed(a.seed_shift))
         print("archive replay: candidate", file=sys.stderr, flush=True)
-        cr, cg, ce, _ = replay(players, damage, a.trials, cand_args, (), cand_sim, seed=seed(a.seed_offset))
+        cr, cg, ce, _ = replay(players, damage, a.trials, cand_args, (), cand_sim, seed=seed(a.seed_shift + a.seed_offset))
         arr = archive_arrays(br, cr)
         G = arr["games"]
         W = np.vstack([np.ones(G), rng.multinomial(G, [1 / G] * G, BOOT)])
@@ -262,14 +270,14 @@ def main():
         lo, hi = np.percentile(d, [2.5, 97.5])
         row = {"base": round(float(b[0]), 2), "candidate": round(float(c[0]), 2), "change": round(float(c[0] - b[0]), 2),
                "change_ci95": [round(float(lo), 2), round(float(hi), 2)]}
-        row["verdict"] = "better" if lo > 0 else "worse" if hi < 0 else "same within noise"
-        if hi < 0:
+        row["verdict"] = "better" if lo > FLOOR else "worse" if hi < -FLOOR else "same within noise"
+        if hi < -FLOOR:
             worse.append(k)
         if k == "accuracy":
             report["accuracy"] = row
         else:
             report["checks"][k] = row
-    better = report["accuracy"]["change_ci95"][0] > 0
+    better = report["accuracy"]["verdict"] == "better"
     report["gate"] = "FAILS" if worse else "IMPROVES" if better else "HOLDS"
     report["worse"] = worse
     report["note"] = ("Accuracy = average of the checks' skills (1 - error / no-model error) x100, equal weights. "
