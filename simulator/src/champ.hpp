@@ -453,6 +453,19 @@ struct Rules {
     // second over its Health left) instead of spreading by who soaks damage in real games; access stays from the soak
     // shares (weight = soak^(1-focus) x value^focus).
     double teamFocus = 0;  // teamCareCc: the crowd-control part alone (-1: same as teamCare)
+    // teamEngine (model key team_engine, or mayhem_sim --team5): 1 plays team fights with the true 5v5 engine
+    // (runTeam5: every champion's kit acting on the real other team); 0 the older runTeam. team5Cap: seconds a 5v5
+    // fight can last before it ends with both teams standing.
+    // team5Spread: how spread out each team starts (game units: along the lane 0.6x, across it 1x).
+    // team5FleeHp: below this share of its Health a champion runs from the fight (0: nobody runs); a team that is all
+    // down or running has lost the fight.
+    // team5Gap: champions keep this far from their teammates as they move (0: no spacing).
+    // Defaults: the best of 14 settings on a quarter of the archive (crc32(game) % 4 == 0, 310 games; README "True 5v5").
+    // team5AttackRates (model key team5_attack_rates, {champion id: rate}): in the true 5v5, these champions use this
+    // share of their attack windows instead of their kit attack_rate or class rate (fitted in the 5v5 frame,
+    // research/deep-review/sim-vs-real/fit_rates.py --sim-args=--team5 --split-half). The older mode never reads it.
+    std::map<std::string, double, std::less<>> team5AttackRates;
+    double teamEngine = 0, team5Cap = 15, team5Spread = 800, team5FleeHp = 0.25, team5Gap = 500;
     // The game minute a typical Mayhem player reaches each level (index 0 = level 1; real games, archive median),
     // for items whose stacks come with time (Rod of Ages). Empty: those stacks are full.
     std::vector<double> levelMinutes;
@@ -569,7 +582,10 @@ struct Result {
     double firstHit = -1; // when you first deal damage
     double inShort = 0, inLong = 0;  // damage dealt in the kShortFight and kLongFight seconds from then
     int kills = 0;
-    int assists = 0;  // enemies your allies finished within 3 s of your hit (ally_damage)
+    int assists = 0;  // enemies your allies finished within 3 s of your hit (ally_damage); in the true 5v5, real assists
+    // The true 5v5 only (README.md "True 5v5"): heals and shields you gave teammates (after Mayhem's and the Howling
+    // Abyss's modifiers), and the Health you had left when the fight ended.
+    double healAllies = 0, shieldAllies = 0, hpLeft = 0;
     bool died = false;
     std::array<double, SrcCount> bySource{};
     std::array<double, 3> byType{};  // physical, magic, true (DamageType order)
@@ -699,11 +715,23 @@ struct TeamResult {
     double fightLength = 0;           // median seconds until one team is down
     double winRate = 0;               // fights your team wins (a fight still going at 120 s counts half)
     std::vector<TeamEvent> timeline;  // who goes down when, in a median-length fight
+    // runTeam5 with a trace: the traced fight's trial, winner (0 yours, 1 theirs, -1 both standing), length, deaths.
+    uint64_t traceTrial = 0;
+    int traceWinner = -1;
+    double traceLength = 0;
+    std::vector<TeamEvent> traceTimeline;
+    std::array<double, 2> traceHpLeft{};  // each side's Health left at the end, as a share of its maximum
 };
 // The enemy team when none is given: the five most likely enemies that aren't on your team,
 // each with its most popular build.
 std::vector<TeamPick> defaultEnemyTeam(const Library& lib, const std::vector<TeamPick>& allies);
 TeamResult runTeam(const Library& lib, const std::vector<TeamPick>& allies, const std::vector<TeamPick>& enemies, int trials);
+// The true 5v5 (README.md "True 5v5"): all ten champions play one fight together, each with its whole kit, items
+// and augments; damage, crowd control, heals, shields, buffs, kills and assists go between them. Same result shape as
+// runTeam (share: of its team's damage over all trials). trace: also records one fight (traceTrial, or -1 for the
+// median-length one) per champion, each from its own view (TraceEvent::target = the other team's index).
+TeamResult runTeam5(const Library& lib, const std::vector<TeamPick>& allies, const std::vector<TeamPick>& enemies, int trials,
+                    std::array<std::vector<FightTrace>, 2>* trace = nullptr, uint64_t traceTrial = static_cast<uint64_t>(-1));
 
 // The command line (champ_main.cpp): mayhem_sim's main, also run by the C interface (mayhem_capi.h).
 int cliMain(int argc, char** argv);
