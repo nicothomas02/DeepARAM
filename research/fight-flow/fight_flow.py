@@ -176,6 +176,12 @@ def main():
     fk_win = [0, 0]                          # fights the first-kill side won, decided fights
     fk_multi = [0, 0, 0]                     # fights of 2+ kills: first-kill side won, tied, all
     next_kill_by_adv = defaultdict(lambda: [0, 0])   # numbers advantage of side A -> [A got next kill, kills]
+    # After each kill: "standing on the victim's side v standing on the other" -> [another kill followed, kills], for
+    # fights where both sides had 4+ champions taking part (team fights) and for all fights (Nico 2026-12-06: fights end in
+    # an ace or with one side backing off depending on the situation; the simulator's back-off is fitted to this).
+    go_on_big = defaultdict(lambda: [0, 0])
+    go_on_all = defaultdict(lambda: [0, 0])
+    size_of_fights = Counter()  # "a v b" champions taking part, smaller side first
     win_after_win = [0, 0]
     win_after_win_quick = [0, 0]             # next fight starts within 30 s of the last
     first_fight_game = [0, 0]
@@ -404,6 +410,13 @@ def main():
                     next_kill_by_adv[-key][1] += 1
                     next_kill_by_adv[-key][0] += not got
                 alive[vt] -= 1
+                other = teams[1] if vt == teams[0] else teams[0]
+                st_key = f"{max(0, alive[vt])}v{max(0, alive[other])}"
+                more = i < len(ks) - 1
+                for tbl in ((go_on_all, go_on_big) if min(sides[teams[0]], sides[teams[1]]) >= 4 else (go_on_all,)):
+                    tbl[st_key][1] += 1
+                    tbl[st_key][0] += more
+            size_of_fights[f"{min(sides[teams[0]], sides[teams[1]])}v{max(sides[teams[0]], sides[teams[1]])}"] += 1
 
             # across fights
             if winner is not None:
@@ -526,6 +539,9 @@ def main():
             "building_within_45s_after_fight_won_by_2plus": rate(*building_after),
             "building_delay_s": q(building_delay),
             "ace_share_of_fights": rate(*ace_fights),
+            "another_kill_after_kill_by_standing_team_fights": {k: rate(*v) for k, v in sorted(go_on_big.items())},
+            "another_kill_after_kill_by_standing_all": {k: rate(*v) for k, v in sorted(go_on_all.items())},
+            "champions_taking_part": shares(size_of_fights),
         },
         "kill_value_fights_of_2plus_kills": {k: rate(*v) for k, v in sorted(fight_win_by_first_victim.items())},
         "pace_by_fight_starters_in_game": {
