@@ -14,7 +14,7 @@ and execute (Collector) upgrades count.
 Estimated (simulator). upgrade_analyse.py compares the breakpoints with how early real holders build X
 (web/src/data/augment-item-shift.json, early pull).
 """
-import json, subprocess, sys, os, glob
+import json, subprocess, sys, os, glob, statistics
 from multiprocessing import Pool
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SIM = os.environ.get("SIM") or os.path.join(ROOT, "simulator", "mayhem_sim")  # SIM: a copy, safe from rebuilds
@@ -71,8 +71,11 @@ CROLE = {c["id"].lower(): c.get("role") for c in json.load(open(os.path.join(ROO
 # +117% against +56% without it, which real holders back: +14 pts, z 15.8; with the cap it no longer opened).
 _CAL = json.load(open(os.path.join(ROOT, "simulator/analysis/calibration.json")))
 ROLE_SCALE, SCALE_FLOOR, CLIP = _CAL.get("role_scales", {}), _CAL.get("scale_floor", 0.0), None
+# A role whose typical fight has none of a metric (tanks' healing, every role's shielding but supports') takes the median
+# of the roles that have it: with a zero floor, Blitzcrank with Upgrade Sheen still scored +580.
 METRIC = {"damage": "damage_per_fight", "alive": "time_alive", "taken": "damage_taken", "mitigated": "damage_mitigated",
           "healing": "healing", "shielding": "shielding", "heal_shield_out": "heal_shield_out", "cc": "cc_seconds"}
+_ANY = {m: statistics.median(v) for m in METRIC if (v := [s[m] for s in ROLE_SCALE.values() if s.get(m, 0) > 0])}
 
 
 def summary(champ, items, st, aug=None):
@@ -130,7 +133,7 @@ def rel1(champ, base, x, y, st, aug=None, both=False):
         on = lambda m: a.get(METRIC[m], 0) > 0 and (not both or p.get(METRIC[m], 0) > 0)
         typical = ROLE_SCALE.get(CROLE.get(champ.lower()) or "", {})
         def ch(m):
-            floor = 0.0 if m == "damage" else SCALE_FLOOR * typical.get(m, 0.0)
+            floor = 0.0 if m == "damage" else SCALE_FLOOR * (typical.get(m) or _ANY.get(m, 0.0))
             x = (p[METRIC[m]] - a[METRIC[m]]) / max(a[METRIC[m]], floor)
             return max(-CLIP, min(CLIP, x)) if CLIP else x
         return round(100 * sum(wt * ch(m) for m, wt in w.items() if wt and on(m))
