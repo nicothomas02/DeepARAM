@@ -40,12 +40,13 @@ import penBreakpointData from "../../data/pen-breakpoints.json";
 import bootsTradeoffData from "../../data/boots-tradeoff.json";
 import partRanksData from "../../data/part-ranks.json";
 import elixirValuesData from "../../data/elixir-values.json";
+import healProfileData from "../../data/heal-profile.json";
 import BUY_SLOT_DATA from "../../data/item-buy-slot.json";
 const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.83";
+export const ENGINE_VERSION = "1.4.84";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -178,7 +179,8 @@ export const RULES: Record<string, Rule> = {
   augmentReplan: { source: "assumption", on: false, why: "Other augments switch the build style (style tags, the other 3-vote build changers, the class-wide fallback build). Off until measured like Draw Your Sword -> Death's Dance." },
   shieldReaver: { source: "assumption", on: true, why: "Against shields, the champion's own 'Vs shields' item (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 35% ranged) is a real swap, not a hover pointer, even when the game is going well: when an enemy has Big Brain or Don't Change the Channel, the headliner is La Ilusion (candles shield whoever picks them up), or 2+ enemies shield (enchanters or shield items). Nico 2026-12-05: 'even if winning it should be taken against shields. Particularly great against big brain by nearly negating augment entirely when applied, or la ilusion'. His call: the counter tests found no clear effect from anti-shield items in normal games (no measure of shield damage absorbed), so this is estimated. Only champions whose own players build a 'Vs shields' item get one. Nico decides (he asked for it)." },
   shieldAugments: { source: "assumption", on: true, why: "An enemy with Big Brain or Don't Change the Channel lights the champion's own 'Vs shields' items (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 35% ranged and the current shield on the first hit; wiki Module:ItemData 2026-11-28). Nico approved 2026-11-25 (he asked for it); estimated: the archive can't confirm it (Serpent's builders vs an enemy Big Brain: win -22 +/- 15 pts, n 26). Needs the app to pass enemy augments." },
-  counterInCore: { source: "assumption", on: true, why: "An item an augment you took calls for, that its holders don't build earlier (augmentItemsEarly would hold it until the core is done), keeps its core place when it also answers this game: an armor item vs 2+ marksmen (the proven armor counter, research/counter-items: -7 +- 3 pts physical share taken), or an anti-heal item vs 2+ enemies who own a sustain item (SUSTAIN_ITEMS, as Vs healing counts them) when no ally already applies anti-heal often (allies' items from the app; unknown counts as none; an ally's Thornmail or Bramble Vest doesn't count, since it wounds only enemies who attack its holder: Nico 2026-12-04, 'if ally has anti-heal, it may still be worth getting if they can't apply it frequently/consistently'). Nico approved 2026-11-30 (flag 34, Armored Impact's Thornmail): 'Wherever makes sense. Consider its armor gain compared to other items and projected healing reduced considering enemy team and whether allies have anti-heal items already.' The anti-heal half is his call: the '2+ healers' count showed no effect in the counter tests (countTriggers), which measured damage taken, not healing. Estimated." },
+  counterInCore: { source: "assumption", on: true, why: "An item an augment you took calls for, that its holders don't build earlier (augmentItemsEarly would hold it until the core is done), keeps its core place when it also answers this game: an armor item vs 2+ marksmen (the proven armor counter, research/counter-items: -7 +- 3 pts physical share taken), or an anti-heal item vs 2+ enemies who heal a lot (healerCount: a sustain item, or with kitHealers a champion whose kit heals a lot) when no ally already applies anti-heal often (allies' items from the app; unknown counts as none; an ally's Thornmail or Bramble Vest doesn't count, since it wounds only enemies who attack its holder: Nico 2026-12-04, 'if ally has anti-heal, it may still be worth getting if they can't apply it frequently/consistently'). Nico approved 2026-11-30 (flag 34, Armored Impact's Thornmail): 'Wherever makes sense. Consider its armor gain compared to other items and projected healing reduced considering enemy team and whether allies have anti-heal items already.' The anti-heal half is his call: the '2+ healers' count showed no effect in the counter tests (countTriggers), which measured damage taken, not healing. Estimated." },
+  kitHealers: { source: "assumption", on: true, why: "An enemy counts as a healer when they own a sustain item or their champion heals a lot by itself: median healing per minute in the owner archive (Match-v5 totalHeal, allies included) in the top fifth of champions (708+ per minute, 36 of 172: Sylas, Illaoi, Vladimir, Aatrox, Soraka...; research/antiheal/heal_profile.py -> web/src/data/heal-profile.json). With 2+ healers and no ally applying anti-heal often (an ally's Thornmail or Bramble Vest doesn't count, as counterInCore), the champion's own 'Vs healing' item becomes a real swap, and anti-heal parts go first on death (partPick). Nico decides (2026-12-06): 'Morgana build wasn't recommending anti-heal. Even though enemies technically didn't have specific healing augments, Sylas was frequently casting w with high ap to heal and illaoi was too'. The '2+ healers' count showed no effect in the counter tests (countTriggers), which measured damage taken, not healing. Estimated." },
   countTriggers: { source: "assumption", on: false, why: "'2+ enemies' counts (tanks, burst, crit, healers, enchanters), 3+ Catcher/Vanguard, physical or mixed damage lean. Tested: no effect in the counter tests; stays off." },
   firstBuys: { source: "game data", on: true, why: "Items that grow while you hold them (item text: Heartsteel, Yun Tal, Rod of Ages, Hubris) go first while you have no legendary: each minute held earlier is more value. The archive agrees (82-93% of their buyers make each one their first legendary, item_slots.json). Nico 2026-11-27: Briar's Hubris shown 4th; find the reason, not a per-item list." },
   lateBuys: { source: "game data", on: true, why: "Items with % armor or magic penetration (item text: Void Staff, Cryptbloom, Lord Dominik's, Mortal Reminder, Serylda's, Terminus), and resist shred where the archive agrees it comes late (Bloodletter's; Nico 2026-11-28), wait until two legendaries are finished, unless an augment rule timed them (only \"players who take the augment buy it earlier\" doesn't count: penSecond still times it by the enemy's resists now, Nico 2026-12-04: \"void staff and ldr were recommended early or against teams with little resistances\"): penetration multiplies damage you already deal against resist the enemy has already built. Archive: 1-10% of buyers take them 1st or 2nd, and within a slot players take them earlier when enemies have more resist (z +1.7 to +5.9) and when they have more damage (Void Staff z +3.0, Lord Dominik's +3.4). AramHex cores put them 3rd. Against an unusually tanky team, breakpoints lights them as an option. Nico 2026-11-27: Shaco's Void Staff 2nd; find the reason, not a per-item list." },
@@ -1091,6 +1093,18 @@ export const ANTI_HEAL = new Set([3076, 3075, 3033, 3123, 3165, 3916, 6609]);
 /** Anti-heal that wounds only enemies who basic attack the holder (Bramble Vest, Thornmail). */
 export const REACTIVE_ANTI_HEAL = new Set([3076, 3075]);
 export const SUSTAIN_ITEMS = new Set([3072, 3153, 3074, 4633, 3146, 6610, 6673, 3065, 3083]);
+/** kitHealers: champions whose kit heals a lot (median healing per minute at or above the profile's cut). */
+const HEAL_PROFILE = healProfileData as { cut: number; champions: Record<string, number> };
+/** Enemies who heal a lot: a sustain item, or (kitHealers) a champion that heals a lot by itself. */
+export function healerCount(enemies: { champ: string; items: number[] }[]): number {
+  const kit = (c: string) => RULES.kitHealers.on && (HEAL_PROFILE.champions[keyIn(HEAL_PROFILE.champions, c) ?? ""] ?? 0) >= HEAL_PROFILE.cut;
+  return enemies.filter((e) => e.champ && (e.items.some((i) => SUSTAIN_ITEMS.has(base(i))) || kit(e.champ))).length;
+}
+/** An ally already applies anti-heal often: an anti-heal item that isn't reactive (Thornmail and Bramble Vest wound only
+ *  enemies who attack their holder: Nico 2026-12-04). Unknown allies count as none. */
+export function allyAntiHeal(allies: { items?: number[] }[] = []): boolean {
+  return allies.some((a) => (a.items ?? []).some((i) => ANTI_HEAL.has(base(i)) && !REACTIVE_ANTI_HEAL.has(base(i))));
+}
 /** Enemy augments with a shield big enough to light Shield Reaver items (shieldAugments): Big Brain (300% AP, lasts
  *  until broken, back every 70 s) and Don't Change the Channel (a shield every second of channelling). */
 export const SHIELD_AUGMENTS: Record<number, string> = { 1180: "Big Brain", 180: "Big Brain", 2131: "Don't Change the Channel" };
@@ -1111,7 +1125,7 @@ export const PROVEN: { when: string; items: number[] | "armor"; trigger: string 
 const HP_ITEMS = new Set([3153, 3036, 6653]);
 
 /** Each situation's reason in this game, or "" when it doesn't hold. */
-export function triggers(k: Kinds, fit: Fit | null, enemies: Enemy[]): Record<string, string> {
+export function triggers(k: Kinds, fit: Fit | null, enemies: Enemy[], allies?: { items?: number[] }[]): Record<string, string> {
   const list = enemies.filter((e) => e.champ);
   const arch = (e: Enemy) => fit?.champions?.[keyIn(fit.champions, e.champ) ?? ""]?.[1] ?? [];
   const count = (set: Set<string>) => list.filter((e) => arch(e).some((a) => set.has(a))).length;
@@ -1119,8 +1133,8 @@ export function triggers(k: Kinds, fit: Fit | null, enemies: Enemy[]): Record<st
   const owns = (e: Enemy, set: Set<number>) => e.items.some((i) => set.has(base(i)));
   const tanky = list.filter((e) => arch(e).some((a) => TANKY.has(a)) || tags(e).filter((t) => t === "armor" || t === "mr").length >= 2).length;
   const crit = list.filter((e) => tags(e).filter((t) => t === "crit").length >= 2).length;
-  // "Vs healing" (dormant, countTriggers off) counts sustain items only: the hand list of healing champions went with
-  // the other champion-specific lists (Nico 2026-11-30)
+  // countTriggers' "Vs healing" counts sustain items only (the hand list went with the champion-specific lists, Nico
+  // 2026-11-30); kitHealers adds champions that heal a lot, measured from the archive (heal-profile.json)
   const healers = list.filter((e) => owns(e, SUSTAIN_ITEMS)).length;
   const shielders = list.filter((e) => arch(e).includes("Enchanter") || owns(e, SHIELD_ITEMS)).length;
   const marksmen = list.filter((e) => arch(e).includes("Marksman")).length;
@@ -1142,13 +1156,15 @@ export function triggers(k: Kinds, fit: Fit | null, enemies: Enemy[]): Record<st
     // shieldReaver: 2+ enemies who shield light it too (the count alone stays dormant under countTriggers)
     ...(!shieldAug && RULES.shieldReaver.on && shielders >= 2 ? { "Vs shields": n(shielders, "shield themselves or allies") } : {}),
     "Vs high health": hpWhy,
+    // kitHealers: 2+ enemies who heal a lot (kit or sustain item) and no ally applying anti-heal often
+    ...(RULES.kitHealers.on && healerCount(list) >= 2 && !allyAntiHeal(allies) ? { "Vs healing": n(healerCount(list), "heal a lot") } : {}),
   };
   if (!RULES.countTriggers.on) return proven;
   return {
     ...proven,
     "Vs tanks": tanky >= 2 ? n(tanky, tanky === 1 ? "is tanky" : "are tanky") : "",
     "Vs burst": count(BURSTY) >= 2 ? n(count(BURSTY), "deal burst damage") : "",
-    "Vs healing": healers >= 2 ? n(healers, "heal a lot") : "",
+    "Vs healing": proven["Vs healing"] || (healers >= 2 ? n(healers, "heal a lot") : ""),
     "Vs physical damage": magic !== null && magic <= 0.35 ? `Enemy damage is about ${pct(1 - magic)} physical.` : "",
     "Vs mixed damage": magic !== null && magic > 0.4 && magic < 0.6 ? "Enemy damage is mixed." : "",
     "Vs crit carries": crit >= 1 ? n(crit, "build crit") : "",
@@ -1180,7 +1196,7 @@ export const RESIST_AUGMENTS: Record<number, string[]> = { 3265: ["armor"], 3264
  * doesn't). Augment-driven entries light up once you take one of their augments and come first. Armor items also
  * answer "Vs auto attacks". `proven` marks the counters that passed the mechanism test.
  */
-export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit | null, enemies: Enemy[], taken: number[], skip: Set<number>, augName: (id: number) => string = (id) => `#${id}`, styleItems?: Set<number>): LitItem[] {
+export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit | null, enemies: Enemy[], taken: number[], skip: Set<number>, augName: (id: number) => string = (id) => `#${id}`, styleItems?: Set<number>, allies?: { items?: number[] }[]): LitItem[] {
   const own = champ?.situational ?? [];
   // Measured augment -> item patterns the champion's list doesn't already have.
   const prefix = ([...(champ?.items ?? []), ...own].find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
@@ -1222,7 +1238,7 @@ export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit 
       extra.push({ name: k.recipes[id][0], icon: `${prefix}${220000 + id}.png`, when: `With ${augName(c.by)}`,
         why: `With ${augName(c.by)}, ${Math.round(c.pull * 100)}% more players build it (estimated)`, augments: [c.by] });
   }
-  const t = triggers(k, fit, enemies);
+  const t = triggers(k, fit, enemies, allies);
   // Mercury's Treads passed the mechanism test vs magic-heavy teams (research/counter-items Step 3: -5 +- 2 pts magic
   // share taken), but no champion files it as situational, so the proven swap never fired (real replay 2026-11-28:
   // "Vs magic damage" lit in 6,415 moments, 2,250 with no answer). A champion whose build has boots gets it as that
@@ -1261,7 +1277,9 @@ export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit 
     if (cc) why = t["Vs heavy crowd control"];
     // shieldReaver: the champion's own anti-shield item against shields is a real swap
     const reaver = !cc && RULES.shieldReaver.on && it.when === "Vs shields" && !!t["Vs shields"];
-    const kit = cc || reaver;
+    // kitHealers: the champion's own anti-heal item against 2+ healers is a real swap
+    const wounds = !cc && !reaver && RULES.kitHealers.on && it.when === "Vs healing" && !!t["Vs healing"];
+    const kit = cc || reaver || wounds;
     if (RULES.provenCounters.on) {
       for (const p of PROVEN) {
         const fitsItem = p.items === "armor" ? armor(id) : p.items.includes(id);
@@ -3170,7 +3188,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   // the champion's own builds, niche ones too (enchanter Annie): their items count as its own for augmentItemsOwn
   const ownStyles = picks?.builds ? picks.builds[keyIn(picks.builds, game.champ) ?? ""] ?? [] : [];
   const styleItems = new Set(ownStyles.flatMap(([, , b, c, l]) => [...b, ...c, ...l]).map(ownedId));
-  const all = (k ? situational(champ, k, fit, game.enemies ?? [], taken, owned, augName, styleItems) : []).filter((x) => !ultGated(x));
+  const all = (k ? situational(champ, k, fit, game.enemies ?? [], taken, owned, augName, styleItems, game.allies) : []).filter((x) => !ultGated(x));
   // Headliners that feed one situation (headlinerItems): candle shields (La Ilusion) and stronger health relics (Cafe
   // Cuties) light the champion's own anti-shield / anti-heal pick as a pointer, never a swap.
   const hlWhy: Record<string, [string, string]> = { lailusion: ["Vs shields", "La Ilusion: candles shield the enemy team."], cafecuties: ["Vs healing", "Cafe Cuties: health relics heal more."] };
@@ -3272,7 +3290,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       if (r) claimed.add(r);
       swaps.push({ item: it, replaces: r, at: r ? rest.indexOf(r) : -1, why: it.why, kind: it.aug ? "augment" : it.proven ? "proven" : "kit", label: situationLabel(it.when) });
       if (it.proven) applied("provenCounters");
-      if (it.kit && !it.proven) applied(id === KNIGHTS_VOW ? "vowPartner" : it.when === "Vs shields" ? "shieldReaver" : "ccCounters");
+      if (it.kit && !it.proven) applied(id === KNIGHTS_VOW ? "vowPartner" : it.when === "Vs shields" ? "shieldReaver" : it.when === "Vs healing" && !CC_ITEMS.has(id) ? "kitHealers" : "ccCounters");
     } else if (pointers.length < 1 && !swaps.some((x) => x.label === situationLabel(it.when))) {
       // an option: a lit item without a tested swap. Not when a swap already answers the same situation (Nico
       // 2026-11-27: items under the path must say why they're there, or go).
@@ -3295,10 +3313,10 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     const arch = (c: string) => fit?.champions?.[keyIn(fit.champions, c) ?? ""]?.[1] ?? [];
     const marksmen = foes.filter((e) => arch(e.champ).includes("Marksman")).length;
     if ((k.items[String(id)] ?? []).includes("armor") && marksmen >= 2) return `${marksmen} enemies are marksmen, so its armor counts now.`;
-    const healers = foes.filter((e) => e.items.some((i) => SUSTAIN_ITEMS.has(base(i)))).length;
+    const healers = healerCount(foes);
     // an ally's Thornmail or Bramble Vest wounds only enemies who attack its holder (item text), so it doesn't cover
     // the team (Nico 2026-12-04: anti-heal is still worth it when the ally can't apply theirs often)
-    const allyCut = (game.allies ?? []).some((a) => (a.items ?? []).some((i) => ANTI_HEAL.has(base(i)) && !REACTIVE_ANTI_HEAL.has(base(i))));
+    const allyCut = allyAntiHeal(game.allies);
     if (ANTI_HEAL.has(id) && healers >= 2 && !allyCut) return `${healers} enemies heal a lot and no ally applies anti-heal often yet.`;
     return "";
   };
@@ -3416,9 +3434,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   });
   if (RULES.shopTips.on && shop && k && next.length) {
     // partPick: anti-heal parts first on the counterInCore test (2+ enemies heal a lot, no ally applies it steadily)
-    const healers = (game.enemies ?? []).filter((e) => e.champ && e.items.some((i) => SUSTAIN_ITEMS.has(base(i)))).length;
-    const allyCut = (game.allies ?? []).some((a) => (a.items ?? []).some((i) => ANTI_HEAL.has(base(i)) && !REACTIVE_ANTI_HEAL.has(base(i))));
-    buyAnti = healers >= 2 && !allyCut;
+    buyAnti = healerCount((game.enemies ?? []).filter((e) => e.champ)) >= 2 && !allyAntiHeal(game.allies);
     const buy = buyNow(k, itemId(next[0].icon), owned, game.gold ?? 0, game.champ, buyAnti);
     if (buy) {
       if (!buy.whole && RULES.partPick.on) applied("partPick");

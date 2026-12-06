@@ -126,7 +126,7 @@ describe("engine regression suite (every champion, seeded games)", () => {
       for (const s of out.swaps) {
         kinds.add(s.kind);
         expect(s.why.length, at).toBeGreaterThan(0);
-        if (s.kind === "kit") expect(out.rules.some((r) => r === "ccCounters" || r === "vowPartner" || r === "shieldReaver"), at).toBe(true);
+        if (s.kind === "kit") expect(out.rules.some((r) => r === "ccCounters" || r === "vowPartner" || r === "shieldReaver" || r === "kitHealers"), at).toBe(true);
         if (s.kind === "proven") expect(out.rules, at).toContain("provenCounters");
         if (s.kind === "kit" && itemId(s.item.icon) === 3109) expect(s.why, at).toMatch(/^Pledge to /);
       }

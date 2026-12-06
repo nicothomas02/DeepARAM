@@ -56,6 +56,7 @@ import {
   tieBreak,
   TIER_ODDS,
   triggers,
+  healerCount,
   type Fit,
   type Kinds,
   type OverlayChamp,
@@ -148,6 +149,23 @@ describe("build engine", () => {
     expect(cc.rules).toContain("ccCounters");
     // two catchers aren't heavy crowd control
     expect(plan({ champ: c, kinds, picks, fit: f, game: game(["Leona", "Nautilus", "Jinx"]), taken: [] }).swaps).toEqual([]);
+  });
+
+  it("2+ enemies whose kit heals a lot make the anti-heal item a swap unless an ally applies it often (kitHealers)", () => {
+    const k2 = { ...kinds, recipes: { ...kinds.recipes, "3165": ["Morellonomicon", 2850, []] } } as Kinds;
+    const c = { ...champ, situational: [item(3165, { when: "Vs healing" })] };
+    const swaps = (allies: { champ: string; items: number[] }[] = []) =>
+      plan({ champ: c, kinds: k2, picks, fit, game: game(["Sylas", "Illaoi", "Ziggs"], { allies }), taken: [] });
+    // Nico 2026-12-06: Sylas W and Illaoi heal a lot with no healing augment or item
+    const p = swaps();
+    expect(p.swaps.map((s) => [itemId(s.item.icon), s.kind])).toEqual([[3165, "kit"]]);
+    expect(p.rules).toContain("kitHealers");
+    expect(healerCount(game(["Sylas", "Illaoi", "Ziggs"]).enemies)).toBe(2);
+    // an ally's Thornmail wounds only attackers, so it doesn't cover the team; Mortal Reminder does
+    expect(swaps([{ champ: "Rammus", items: [3075] }]).swaps.map((s) => itemId(s.item.icon))).toEqual([3165]);
+    expect(swaps([{ champ: "Jinx", items: [3033] }]).swaps).toEqual([]);
+    // one healer isn't enough
+    expect(plan({ champ: c, kinds: k2, picks, fit, game: game(["Sylas", "Ziggs", "Lux"]), taken: [] }).swaps).toEqual([]);
   });
 
   it("a resist-multiplying augment puts the swap of that resist first (resistAugmentSwaps)", () => {
