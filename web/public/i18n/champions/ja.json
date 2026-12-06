@@ -516,5 +516,13 @@
  "Only": "片方のみ",
  "Built around": "軸",
  "Average with only this augment of the pair": "ペアのうちこのオーグメントだけの平均",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "2つのオーグメントがそれぞれ単独以上に一緒に加えるもの：シミュレーション値を実戦の結果に合わせて縮小。"
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "2つのオーグメントがそれぞれ単独以上に一緒に加えるもの：シミュレーション値を実戦の結果に合わせて縮小。",
+ "The best by DeepScore: the most wins above the champion's usual in real games, among picks with enough games to trust.": "DeepScoreで最良：実際の試合でチャンピオンの平均を最も上回って勝つ選択（十分な試合数があるもの）。",
+ "What most players pick.": "多くのプレイヤーが選ぶもの。",
+ "Best by DeepScore: it wins the most above the champion's usual in real games with this augment, among items with enough games.": "DeepScoreで最良：このオーグメントがある実際の試合でチャンピオンの平均を最も上回って勝つ（十分な試合数があるアイテムの中で）。",
+ "Others": "その他",
+ "DeepScore {n}": "DeepScore {n}",
+ "{n} games": "{n}試合",
+ "{pct} of players": "プレイヤーの{pct}",
+ "Too few games to be the pick yet.": "まだ試合数が少なすぎて選択になりません。"
 }

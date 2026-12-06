@@ -461,5 +461,13 @@
  "Only": "하나만",
  "Built around": "중심 증강",
  "Average with only this augment of the pair": "쌍 중 이 증강만 있을 때 평균",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "두 증강이 각각 단독일 때보다 함께 더하는 효과: 시뮬레이션 값을 실제 게임에 맞춰 줄였습니다."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "두 증강이 각각 단독일 때보다 함께 더하는 효과: 시뮬레이션 값을 실제 게임에 맞춰 줄였습니다.",
+ "The best by DeepScore: the most wins above the champion's usual in real games, among picks with enough games to trust.": "DeepScore 기준 최고: 실제 게임에서 챔피언의 평소보다 가장 많이 이기는 선택 (충분한 게임 수가 있는 것 중).",
+ "What most players pick.": "대부분의 플레이어가 고르는 것.",
+ "Best by DeepScore: it wins the most above the champion's usual in real games with this augment, among items with enough games.": "DeepScore 기준 최고: 이 증강이 있는 실제 게임에서 챔피언의 평소보다 가장 많이 이김 (충분한 게임 수가 있는 아이템 중).",
+ "Others": "기타",
+ "DeepScore {n}": "DeepScore {n}",
+ "{n} games": "{n}게임",
+ "{pct} of players": "플레이어의 {pct}",
+ "Too few games to be the pick yet.": "아직 게임 수가 너무 적어 선택이 될 수 없습니다."
 }

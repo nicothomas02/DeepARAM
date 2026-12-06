@@ -461,5 +461,13 @@
  "Only": "فقط",
  "Built around": "مبني حول",
  "Average with only this augment of the pair": "المتوسط مع هذا التعزيز وحده من الزوج",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "ما يضيفه التعزيزان معًا فوق كل منهما وحده: محاكى، ومخفّض إلى ما تُظهره المباريات الحقيقية."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "ما يضيفه التعزيزان معًا فوق كل منهما وحده: محاكى، ومخفّض إلى ما تُظهره المباريات الحقيقية.",
+ "The best by DeepScore: the most wins above the champion's usual in real games, among picks with enough games to trust.": "الأفضل حسب DeepScore: أكثر انتصارات فوق المعتاد للبطل في مباريات حقيقية، من بين الخيارات التي لديها مباريات كافية للوثوق بها.",
+ "What most players pick.": "ما يختاره معظم اللاعبين.",
+ "Best by DeepScore: it wins the most above the champion's usual in real games with this augment, among items with enough games.": "الأفضل حسب DeepScore: يفوز أكثر من المعتاد للبطل في مباريات حقيقية مع هذا التعزيز، من بين العناصر التي لديها مباريات كافية.",
+ "Others": "أخرى",
+ "DeepScore {n}": "DeepScore {n}",
+ "{n} games": "{n} مباراة",
+ "{pct} of players": "{pct} من اللاعبين",
+ "Too few games to be the pick yet.": "مباريات قليلة جدًا ليكون الاختيار بعد."
 }

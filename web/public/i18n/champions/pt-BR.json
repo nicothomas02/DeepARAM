@@ -461,5 +461,13 @@
  "Only": "Só",
  "Built around": "Montado em torno de",
  "Average with only this augment of the pair": "Média só com este aprimoramento do par",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "O que os dois aprimoramentos somam juntos além de cada um sozinho: simulado, reduzido ao que as partidas reais mostram."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "O que os dois aprimoramentos somam juntos além de cada um sozinho: simulado, reduzido ao que as partidas reais mostram.",
+ "The best by DeepScore: the most wins above the champion's usual in real games, among picks with enough games to trust.": "O melhor pelo DeepScore: mais vitórias acima do normal do campeão em partidas reais, entre opções com partidas suficientes.",
+ "What most players pick.": "O que a maioria dos jogadores escolhe.",
+ "Best by DeepScore: it wins the most above the champion's usual in real games with this augment, among items with enough games.": "O melhor pelo DeepScore: vence mais acima do normal do campeão em partidas reais com este aumento, entre itens com partidas suficientes.",
+ "Others": "Outras",
+ "DeepScore {n}": "DeepScore {n}",
+ "{n} games": "{n} partidas",
+ "{pct} of players": "{pct} dos jogadores",
+ "Too few games to be the pick yet.": "Ainda poucas partidas para ser a escolha."
 }

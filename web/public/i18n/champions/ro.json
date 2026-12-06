@@ -461,5 +461,13 @@
  "Only": "Doar",
  "Built around": "Construit în jurul",
  "Average with only this augment of the pair": "Media doar cu acest augment din pereche",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Ce adaugă cele două augmenturi împreună peste fiecare singur: simulat, redus la ce arată meciurile reale."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Ce adaugă cele două augmenturi împreună peste fiecare singur: simulat, redus la ce arată meciurile reale.",
+ "The best by DeepScore: the most wins above the champion's usual in real games, among picks with enough games to trust.": "Cel mai bun după DeepScore: cele mai multe victorii peste nivelul obișnuit al campionului în meciuri reale, dintre opțiunile cu destule meciuri.",
+ "What most players pick.": "Ce aleg majoritatea jucătorilor.",
+ "Best by DeepScore: it wins the most above the champion's usual in real games with this augment, among items with enough games.": "Cel mai bun după DeepScore: câștigă cel mai mult peste nivelul obișnuit al campionului în meciuri reale cu acest augment, dintre obiectele cu destule meciuri.",
+ "Others": "Altele",
+ "DeepScore {n}": "DeepScore {n}",
+ "{n} games": "{n} meciuri",
+ "{pct} of players": "{pct} dintre jucători",
+ "Too few games to be the pick yet.": "Încă prea puține meciuri pentru a fi alegerea."
 }

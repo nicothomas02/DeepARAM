@@ -461,5 +461,13 @@
  "Only": "Μόνο",
  "Built around": "Χτισμένο γύρω από",
  "Average with only this augment of the pair": "Μέσος όρος μόνο με αυτό το augment του ζεύγους",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Τι προσθέτουν τα δύο augments μαζί πέρα από το καθένα μόνο του: προσομοίωση, μειωμένη σε ό,τι δείχνουν τα πραγματικά παιχνίδια."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Τι προσθέτουν τα δύο augments μαζί πέρα από το καθένα μόνο του: προσομοίωση, μειωμένη σε ό,τι δείχνουν τα πραγματικά παιχνίδια.",
+ "The best by DeepScore: the most wins above the champion's usual in real games, among picks with enough games to trust.": "Το καλύτερο κατά DeepScore: οι περισσότερες νίκες πάνω από το συνηθισμένο του champion σε πραγματικά παιχνίδια, ανάμεσα σε επιλογές με αρκετά παιχνίδια.",
+ "What most players pick.": "Αυτό που διαλέγουν οι περισσότεροι παίκτες.",
+ "Best by DeepScore: it wins the most above the champion's usual in real games with this augment, among items with enough games.": "Το καλύτερο κατά DeepScore: κερδίζει περισσότερο πάνω από το συνηθισμένο του champion σε πραγματικά παιχνίδια με αυτό το augment, ανάμεσα σε αντικείμενα με αρκετά παιχνίδια.",
+ "Others": "Άλλα",
+ "DeepScore {n}": "DeepScore {n}",
+ "{n} games": "{n} παιχνίδια",
+ "{pct} of players": "{pct} των παικτών",
+ "Too few games to be the pick yet.": "Πολύ λίγα παιχνίδια για να είναι η επιλογή ακόμα."
 }

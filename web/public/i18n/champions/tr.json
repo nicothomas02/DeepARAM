@@ -461,5 +461,13 @@
  "Only": "Sadece",
  "Built around": "Şunun etrafında",
  "Average with only this augment of the pair": "Çiftten yalnızca bu güçlendirmeyle ortalama",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "İki güçlendirmenin tek tek olduğundan fazla birlikte kattığı: simüle edildi, gerçek oyunların gösterdiğine göre küçültüldü."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "İki güçlendirmenin tek tek olduğundan fazla birlikte kattığı: simüle edildi, gerçek oyunların gösterdiğine göre küçültüldü.",
+ "The best by DeepScore: the most wins above the champion's usual in real games, among picks with enough games to trust.": "DeepScore'a göre en iyisi: gerçek oyunlarda şampiyonun olağanının en çok üstünde kazanan, yeterli oyunu olan seçenekler arasında.",
+ "What most players pick.": "Oyuncuların çoğunun seçtiği.",
+ "Best by DeepScore: it wins the most above the champion's usual in real games with this augment, among items with enough games.": "DeepScore'a göre en iyisi: bu güçlendirmeyle gerçek oyunlarda şampiyonun olağanının en çok üstünde kazanır, yeterli oyunu olan eşyalar arasında.",
+ "Others": "Diğerleri",
+ "DeepScore {n}": "DeepScore {n}",
+ "{n} games": "{n} oyun",
+ "{pct} of players": "oyuncuların {pct}'i",
+ "Too few games to be the pick yet.": "Seçim olmak için henüz çok az oyun var."
 }

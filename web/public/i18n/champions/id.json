@@ -461,5 +461,13 @@
  "Only": "Hanya",
  "Built around": "Dibangun di sekitar",
  "Average with only this augment of the pair": "Rata-rata hanya dengan augment ini dari pasangannya",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Apa yang ditambahkan dua augment bersama di luar masing-masing sendiri: disimulasikan, diperkecil sesuai yang ditunjukkan game nyata."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Apa yang ditambahkan dua augment bersama di luar masing-masing sendiri: disimulasikan, diperkecil sesuai yang ditunjukkan game nyata.",
+ "The best by DeepScore: the most wins above the champion's usual in real games, among picks with enough games to trust.": "Terbaik menurut DeepScore: menang paling banyak di atas rata-rata champion di game nyata, di antara pilihan dengan cukup game.",
+ "What most players pick.": "Pilihan sebagian besar pemain.",
+ "Best by DeepScore: it wins the most above the champion's usual in real games with this augment, among items with enough games.": "Terbaik menurut DeepScore: menang paling banyak di atas rata-rata champion di game nyata dengan augment ini, di antara item dengan cukup game.",
+ "Others": "Lainnya",
+ "DeepScore {n}": "DeepScore {n}",
+ "{n} games": "{n} game",
+ "{pct} of players": "{pct} pemain",
+ "Too few games to be the pick yet.": "Game masih terlalu sedikit untuk jadi pilihan."
 }

@@ -516,5 +516,13 @@
  "Only": "仅",
  "Built around": "核心",
  "Average with only this augment of the pair": "只有这对中的这个强化时的平均",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "两个强化一起带来的、超过各自单独的部分：模拟值，按真实对局的表现缩小。"
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "两个强化一起带来的、超过各自单独的部分：模拟值，按真实对局的表现缩小。",
+ "The best by DeepScore: the most wins above the champion's usual in real games, among picks with enough games to trust.": "DeepScore 最佳：在真实对局中比该英雄平常胜得最多的选择（对局数足够的选项中）。",
+ "What most players pick.": "大多数玩家的选择。",
+ "Best by DeepScore: it wins the most above the champion's usual in real games with this augment, among items with enough games.": "DeepScore 最佳：在带此强化的真实对局中比该英雄平常胜得最多（对局数足够的装备中）。",
+ "Others": "其他",
+ "DeepScore {n}": "DeepScore {n}",
+ "{n} games": "{n} 场",
+ "{pct} of players": "{pct} 的玩家",
+ "Too few games to be the pick yet.": "对局数太少，暂时不能成为首选。"
 }

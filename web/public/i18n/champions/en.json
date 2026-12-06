@@ -459,5 +459,13 @@
  "Only": "Only",
  "Built around": "Built around",
  "Average with only this augment of the pair": "Average with only this augment of the pair",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "What the two augments add together beyond each alone: simulated, scaled down to what real games show."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "What the two augments add together beyond each alone: simulated, scaled down to what real games show.",
+ "The best by DeepScore: the most wins above the champion's usual in real games, among picks with enough games to trust.": "The best by DeepScore: the most wins above the champion's usual in real games, among picks with enough games to trust.",
+ "What most players pick.": "What most players pick.",
+ "Best by DeepScore: it wins the most above the champion's usual in real games with this augment, among items with enough games.": "Best by DeepScore: it wins the most above the champion's usual in real games with this augment, among items with enough games.",
+ "Others": "Others",
+ "DeepScore {n}": "DeepScore {n}",
+ "{n} games": "{n} games",
+ "{pct} of players": "{pct} of players",
+ "Too few games to be the pick yet.": "Too few games to be the pick yet."
 }
