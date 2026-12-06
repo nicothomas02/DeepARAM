@@ -219,6 +219,7 @@ MAPPING = {
         "effects.conduit_flat_l18": calc_part_times_dv("BleedDamagePerSecond", "ByCharLevelInterpolationCalculationPart",
                                                        "mEndValue", "BleedDuration"),
         "effects.conduit_duration": dv("BleedDuration"),
+        "effects.conduit_stack": lambda spell: (1, "Burn stacks infinitely, refreshing every stack (wiki)"),
         "effects.conduit_cdr_per_tick": dv("FlatCooldownRefundPerTick"),
     },
     "eureka": {"effects.ah_per_ap": dv("APToHasteConversion")},
@@ -245,8 +246,9 @@ NOTES = {
                      "Health true damage by distance (the sim assumes full distance), once per cast at each enemy "
                      "that cast hits (the {Cooldown:g} s lockout is per cast)",
     "infernal_conduit": "Burn per second is 2-20 by level + 1.2% AP + 2.8% bonus AD for {BleedDuration:g} s, "
-                        "dealt at once per application (the League wiki says 14% bonus AD and 6% AP over the "
-                        "duration; the client's numbers are used)",
+                        "stacking infinitely, each application restarting every stack (wiki), once a second per "
+                        "cast; dealt up front as what each application adds (the League wiki says 14% bonus AD and 6% "
+                        "AP over the duration; the client's numbers are used)",
 }
 
 

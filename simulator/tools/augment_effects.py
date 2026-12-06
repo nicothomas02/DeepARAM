@@ -528,9 +528,10 @@ SPEC = {
     1086: {"effects": {"trig_on": HIT, "trig_min_range": dv("SnipeDistance"), "trig_cd": dv("Cooldown"), "trig_type": MAGIC,
                        "trig_": calc("Damage")},
            "note": "its 1 s delay is not modeled"},  # Trueshot Prodigy
-    1075: {"effects": {"trig_on": TIMER, "trig_cd": 1, "trig_around_me": dv("Range"), "trig_type": MAGIC, "trig_own_hp": 0.02},
-           "note": "a 3 s burn of 2% max Health (client {0a242b94}) x 0.333 per second, applied every second and stacking: "
-                   "2% of your max Health per second once three are up, so from the start here"},  # Slow Cooker
+    1075: {"effects": {"trig_on": TIMER, "trig_cd": 1, "trig_around_me": dv("Range"), "trig_type": MAGIC, "trig_own_hp": 0.02,
+                       "trig_burn_stack": 1, "trig_burn_duration": 3},
+           "note": "a 3 s Burn of 2% max Health (client {0a242b94}) applied every second to enemies in range, stacking "
+                   "infinitely, each application restarting every stack (Mayhem Burn, wiki), so it grows while they stay"},  # Slow Cooker
     1321: {"stats": {"as": dv("AS")}, "effects": {"trig_on": ATTACK, "trig_type": TRUE, "trig_": calc("MeleeItemCalcValue"),
                                                   "trig_ranged": 0.5},
            "note": "on-hit true damage 20-40 by level + 35% bonus Armor (melee); ranged 10-20 + 30% bonus Armor, here half "
@@ -577,9 +578,12 @@ SPEC = {
                    "AP and per 100 bonus AD) is the client's PercentDamage written out"},
     # Pressure Cooker: a Burn every second on enemies within 300; each lasts BleedDuration (client 2 s, wiki 3 s).
     2102: {"effects": {"trig_on": TIMER, "trig_cd": 1, "trig_around_me": dv("Range"), "trig_type": MAGIC,
-                       "trig_": calc("{0a242b94}"), "trig_burn_ticks": dv("BleedDuration")},
-           "note": "each second's Burn (0.5% max Health a second for 2 s) is dealt at once, and its ticks count for "
-                   "Infernal Conduit; the quest's range and rate rewards aren't modeled"},
+                       "trig_": calc("{0a242b94}"), "trig_burn_ticks": dv("BleedDuration"), "trig_burn_stack": 1,
+                       "trig_burn_duration": dv("BleedDuration")},
+           "note": "every second, a Burn of 0.5% max Health a second for 2 s on enemies within 300; it stacks "
+                   "infinitely and each application restarts every stack (wiki; Mayhem Burn), so an enemy that stays "
+                   "close takes more each second; its ticks count for Infernal Conduit; the quest's range and rate "
+                   "rewards aren't modeled"},
     # Weapon of Destiny: the first Legendary item gains its Destiny stats per takedown (items.json "destiny").
     3081: {"effects": {"destiny_minutes": 9.0},
            "note": "the first Legendary item is the Weapon, with the champion's real takedowns per minute (champions.json "
