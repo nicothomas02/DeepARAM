@@ -452,10 +452,16 @@
   },
   "R": {
    "lock": 3,
-   "why": "Requiem channels for 3 seconds; Requiem hits every living enemy champion regardless of distance; about 4 of 5 are alive when it lands",
    "hit_mults": {
     "TotalDamage": 4
-   }
+   },
+   "geometry": {
+    "shape": "single",
+    "range": 50000,
+    "radius": 0,
+    "on_self": false
+   },
+   "why": "Requiem channels for 3 seconds; Requiem hits every living enemy champion regardless of distance; about 4 of 5 are alive when it lands. Counted as one hit on the main target worth 4 (hit_mults), not also as an area around Karthus, which hit each enemy within 1000 for all 4"
   },
   "E": {
    "geometry": {

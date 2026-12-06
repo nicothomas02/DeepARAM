@@ -36,3 +36,11 @@ def test_nocturne_paranoia_dashes_onto_one_champion():
     r = next(a for a in c["abilities"] if a["slot"] == "R")
     assert r["geometry"]["shape"] == "single" and r["area"] == "single"
     assert r["geometry"]["range"] >= 4000 and r["geometry"]["move"] == "dash"
+
+
+def test_karthus_requiem_counts_four_hits_once():
+    """Requiem hits every living enemy anywhere (about 4 of 5): counted as 4 hits on the main target, not as an
+    area around Karthus that would give each nearby enemy all 4."""
+    c = next(c for c in load_json(DATA_DIR / "champions.json")["champions"] if c["id"] == "Karthus")
+    r = next(a for a in c["abilities"] if a["slot"] == "R")
+    assert r["geometry"]["shape"] == "single" and r["geometry"]["range"] >= 20000

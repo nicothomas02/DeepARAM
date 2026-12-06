@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-06T03:30:29+00:00",
+  "built_at": "2026-12-06T03:52:55+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -15838,13 +15838,13 @@
      "area": "aoe",
      "duration": 0.0,
      "geometry": {
-      "shape": "circle",
-      "range": 0.0,
-      "radius": 1000.0,
+      "shape": "single",
+      "range": 50000,
+      "radius": 0,
       "width": 0.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": true
+      "on_self": false
      },
      "hits": [
       {
@@ -15862,7 +15862,7 @@
      "mode_overrides": [],
      "notes": [
       "cast time from the League wiki (the game record has none)",
-      "hand override: Requiem channels for 3 seconds; Requiem hits every living enemy champion regardless of distance; about 4 of 5 are alive when it lands"
+      "hand override: Requiem channels for 3 seconds; Requiem hits every living enemy champion regardless of distance; about 4 of 5 are alive when it lands. Counted as one hit on the main target worth 4 (hit_mults), not also as an area around Karthus, which hit each enemy within 1000 for all 4"
      ],
      "lock": 3
     }
