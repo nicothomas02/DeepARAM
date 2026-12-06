@@ -39,7 +39,10 @@ def main():
         def add(ids):
             for i in ids:
                 k = item_key.get(i)
-                if k and k not in picked and len(picked) < 6 and not (k in boots and any(p in boots for p in picked)):
+                # skip an item the game won't let you hold beside one already picked (the item bin's
+                # own-only-one groups: Lord Dominik's after Serylda's, two Hydras...)
+                clash = any(set(items[k].get("groups", [])) & set(items[p].get("groups", [])) for p in picked) if k else False
+                if k and k not in picked and len(picked) < 6 and not clash and not (k in boots and any(p in boots for p in picked)):
                     picked.append(k)
         # The most popular six-item build the simulator knows four or more items of, then
         # the rest of the champion's items by popularity.

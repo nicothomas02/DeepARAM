@@ -67,5 +67,17 @@
  "Patch {patch}": "Patch {patch}",
  "{n} champions, miss {mae} pts against {base}, {in95}% in range": "{n} Champions, Abweichung {mae} Pkt. gegenüber {base}, {in95} % im Bereich",
  "All patches": "Alle Patches",
- "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "Patch {patch}: Die Prognose für 1 Champion ist gespeichert. Die Auswertung folgt nach einer Woche Spiele (Tag {day} von {of})."
+ "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "Patch {patch}: Die Prognose für 1 Champion ist gespeichert. Die Auswertung folgt nach einer Woche Spiele (Tag {day} von {of}).",
+ "Niche:": "Nische:",
+ "Main": "Haupt",
+ "Default build": "Standard-Build",
+ "projected to beat the default": "wird den Standard voraussichtlich schlagen",
+ "gains on the default": "holt auf den Standard auf",
+ "loses ground to the default": "verliert gegenüber dem Standard",
+ "Next patch's builds": "Builds im nächsten Patch",
+ "projected": "Prognose",
+ "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.": "Die Builds jedes Champions, wie seine Seite sie zeigt, im Simulator mit den Werten des Testservers neu berechnet. Die Zahl ist die Änderung des Standard-Builds in Teamkämpfen; die Zeilen zeigen, welche Builds sich gegeneinander verschieben.",
+ "No champion's builds move by more than 1% on the test server's numbers.": "Mit den Werten des Testservers ändern sich die Builds keines Champions um mehr als 1 %.",
+ "1 more champion is reached by a change, but its builds move by less than 1%.": "1 weiterer Champion ist von einer Änderung betroffen, aber seine Builds ändern sich um weniger als 1 %.",
+ "{n} more champions are reached by a change, but their builds move by less than 1%.": "{n} weitere Champions sind von einer Änderung betroffen, aber ihre Builds ändern sich um weniger als 1 %."
 }

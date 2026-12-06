@@ -2,6 +2,7 @@
 // WatchData.swift and its picks in step with the champion page's quick build.
 import { describe, expect, it } from "vitest";
 import { GET } from "@/app/data/watch.json/route";
+import { feed } from "./feed";
 
 type Champ = {
   id: string;
@@ -15,7 +16,7 @@ type Champ = {
 };
 
 describe("watch.json", async () => {
-  const body = (await GET().json()) as { patch: string | null; champions: Champ[] };
+  const body = (await feed(GET)) as { patch: string | null; champions: Champ[] };
 
   it("names the patch the way players do", () => {
     expect(body.patch).toMatch(/^2\d\.\d{1,2}$/);

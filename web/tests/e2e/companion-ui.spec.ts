@@ -190,6 +190,54 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(problems, "screens a player can't follow").toEqual([]);
   });
 
+  test("loading screen: the build is planned against the enemy team before the game's data answers", async ({ page, baseURL }) => {
+    // Nico 2026-12-06: "See if build can already adjust based on enemy loading screen" (companion.rs loading_game)
+    const errors = await openCompanion(page, baseURL!, true);
+    const fit = await (await page.request.get(`${baseURL}/data/team-fit.json`)).json();
+    const id = (c: string) => fit.ids[c] as number;
+    type W = { showLoading: (a: unknown) => Promise<void>; showGame: (g: unknown) => void };
+    await page.evaluate((a) => (window as unknown as W).showLoading(a), { mine: id("Jinx"), allies: [id("Lux")], enemies: ["Soraka", "Aatrox", "Vladimir", "Malphite", "Brand"].map(id) });
+    await settle(page);
+    // your champion, the enemy team and a build already showing
+    await expect(page.locator("#foes .mates img")).toHaveCount(5);
+    const loading = await read(page);
+    expect(loading.next, "a next item during the loading screen").toBeTruthy();
+    expect((await check(page)).filter((f) => f.level === "error"), "loading-screen view").toEqual([]);
+    // the first in-game read takes over without counting the loading view as a game read
+    await page.evaluate((g) => (window as unknown as W).showGame(g), { t: 2, champ: "Jinx", level: 1, items: [1055], dead: false, gold: 0, enemies: [], allies: [] });
+    await settle(page);
+    expect((await check(page)).filter((f) => f.level === "error"), "first in-game view").toEqual([]);
+    expect(errors, "script errors").toEqual([]);
+  });
+
+  test("start items in a big labelled box, and what to buy when dead in a labelled green box", async ({ page, baseURL }) => {
+    // Nico 2026-12-06: "Not sure if app was showing item components to go. Also starting items were still too small and
+    // could be confused for components showing before purchased"
+    const errors = await openCompanion(page, baseURL!, true);
+    type W = { showGame: (g: unknown) => void };
+    const g = { champ: "Jinx", level: 1, skills: [1, 0, 0], kda: [0, 0, 0], headliner: null, enemies: [], allies: [] };
+    await page.evaluate((x) => (window as unknown as W).showGame(x), { ...g, t: 2, items: [], dead: false, gold: 1400 });
+    await settle(page);
+    const start = page.locator("#items .startbox");
+    await expect(start).toBeVisible();
+    await expect(start.locator(".lbl")).toHaveText("Start");
+    expect(await start.locator("img").count(), "start items").toBeGreaterThan(0);
+    expect((await start.locator("img").first().boundingBox())!.width, "start icons as big as the path's").toBeGreaterThanOrEqual(40);
+    await expect(page.locator("#quick")).not.toContainText("Start");
+    // after the first buy the start is gone; dead with gold for a part, the green box says Buy now with the part
+    await page.evaluate((x) => (window as unknown as W).showGame(x), { ...g, t: 300, level: 6, items: [1055, 1036], dead: true, gold: 900 });
+    await settle(page);
+    await expect(page.locator("#items .startbox")).toHaveCount(0);
+    const shop = page.locator("#items .deadshop");
+    await expect(shop).toBeVisible();
+    await expect(shop.locator(".lbl")).toContainText("Buy now");
+    expect(await shop.locator("img").count()).toBeGreaterThan(0);
+    // the small buy cue doesn't repeat it
+    expect(await page.locator("#items .cue.gold", { hasText: /^Buy/ }).count(), "repeated buy cue").toBe(0);
+    expect((await check(page)).filter((f) => f.level === "error"), "screen checks").toEqual([]);
+    expect(errors, "script errors").toEqual([]);
+  });
+
   test("public app: the same, with no numbers on augment cards (Riot's rules)", async ({ page, baseURL }) => {
     const errors = await openCompanion(page, baseURL!, false);
     const problems: string[] = [];
@@ -200,6 +248,21 @@ test.describe("companion screen, read by a pretend player", () => {
     }
     expect(errors, "script errors").toEqual([]);
     expect(problems, "screens a player can't follow").toEqual([]);
+  });
+
+  // Fresh-eyes pass 2026-12-05: champion select said "Belveth" (Aurora's game, 2026-12-04). Champions whose id isn't
+  // their name show the game's spelling, in select and in game.
+  test("champion names read as the game writes them (Bel'Veth, not Belveth)", async ({ page, baseURL }) => {
+    const errors = await openCompanion(page, baseURL!, true);
+    for (const champ of ["Belveth", "KSante", "Kaisa", "MonkeyKing", "DrMundo"]) {
+      await page.goto(`${APP}/companion.html?replay`);
+      await page.addScriptTag({ path: join(UI, "ui-checks.js") });
+      await page.evaluate((c) => (window as unknown as { showGame: (g: unknown) => void }).showGame({ t: 3, champ: c, level: 1, items: [], dead: false, gold: 500, skills: [1, 0, 0], kda: [0, 0, 0], headliner: null, enemies: [], allies: [] }), champ);
+      await settle(page);
+      const found = await check(page);
+      expect(found.filter((f) => f.rule === "champion-id-shown"), `${champ}'s screen`).toEqual([]);
+    }
+    expect(errors, "script errors").toEqual([]);
   });
 
   // Nico 2026-12-03: enchanter stats showed after a game on champions they don't fit (Shaco, Zeri, Blitzcrank).
@@ -227,6 +290,52 @@ test.describe("companion screen, read by a pretend player", () => {
       }, [{ gameDuration: 1200, participants: parts }] as const);
       for (const l of healLabels) expect(shown, `champion ${cid} (${rs.champions?.[cid]}) is shown "${l}"`).not.toContain(l);
     }
+    expect(errors, "script errors").toEqual([]);
+  });
+
+  // Fresh-eyes pass 2026-12-05. "Pick now" only while cards are on screen (Aurora 0:23 right after a pick; Janna 18:50
+  // with all four taken). A card whose reroll is spent carries a small "rerolled" mark (Aurora 7:50). Items show their
+  // pictures: the dead-shop box and "Buy" are never empty (Janna 0:05 and 8:09).
+  test("augment heading follows the cards, spent rerolls are marked, item tiles are never blank", async ({ page, baseURL, request }) => {
+    const errors = await openCompanion(page, baseURL!, true);
+    const w = <T,>(fn: string, arg: T) => page.evaluate(([f, a]) => (window as unknown as Record<string, (x: unknown) => void>)[f as string](a), [fn, arg] as const);
+    const champ = "Janna";
+    const ck = Object.keys(picks.champions).find((k) => k.toLowerCase() === champ.toLowerCase())!;
+    const pool = picks.champions[ck].map((r) => r[0]).filter((id) => picks.augments[id]);
+    const head = () => page.locator("#augHead").innerText();
+    const game = (level: number, t: number, dead: boolean, items: number[] = []) => ({ t, champ, level, items, dead, gold: dead ? 1800 : 400, skills: [Math.ceil(level / 3), Math.floor(level / 3), Math.floor(level / 4)], kda: [2, 3, 5], headliner: null, enemies: [], allies: [] });
+    await w("showGame", game(1, 3, false));
+    await w("showOffer", pool.slice(0, 3));
+    await settle(page);
+    expect(await head()).toBe("Pick now");
+    // A reroll: one card swaps while two stay; the new card's reroll is spent.
+    await w("showOffer", []);
+    await w("showOffer", [pool[0], pool[1], pool[3]]);
+    await settle(page);
+    const marks = await page.locator("#augs .offer .card").evaluateAll((cs) => cs.map((c) => !!c.querySelector(".rr-used")));
+    expect(marks, "only the rerolled card is marked").toEqual(expect.arrayContaining([true]));
+    expect(marks.filter(Boolean).length).toBe(1);
+    // Taken: the cards close, the heading stops saying "Pick now".
+    await w("autoTaken", pool[0]);
+    await w("showOffer", []);
+    await settle(page);
+    expect(await head()).not.toBe("Pick now");
+    expect((await check(page)).filter((f) => f.rule === "pick-now-empty")).toEqual([]);
+    // Level 18 with all four taken, dead in the shop: nothing is owed.
+    for (const id of [pool[4], pool[5], pool[6]]) await w("autoTaken", id);
+    await w("showGame", game(18, 1130, true, [6617, 3158]));
+    await settle(page);
+    expect(await head()).toBe("Augments");
+    const found = await check(page);
+    expect(found.filter((f) => ["pick-now-empty", "empty-dead-shop", "action-without-item"].includes(f.rule))).toEqual([]);
+    // Every shop item's exact icon is on the site, so no tile has to guess a path.
+    const kinds = await (await request.get("/data/damage-types.json")).json();
+    const icons = Object.entries((kinds.icons ?? {}) as Record<string, string>);
+    expect(icons.length, "damage-types.json lists item icons").toBeGreaterThan(100);
+    expect(Object.keys(kinds.recipes).filter((id) => !kinds.icons[id]), "shop items without an icon").toEqual([]);
+    const missing: string[] = [];
+    for (const [id, u] of icons) if ((await request.get(u)).status() !== 200) missing.push(`${id} ${u}`);
+    expect(missing, "item icons that don't load").toEqual([]);
     expect(errors, "script errors").toEqual([]);
   });
 });

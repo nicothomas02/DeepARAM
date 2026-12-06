@@ -6,6 +6,8 @@ import { Name, T, useNames, useT } from "@/components/I18n";
 import type { ChampionBuildData } from "@/lib/champion-build";
 import type { CritSlot } from "@/lib/crit-build";
 import { ANVIL_CRIT, AUGMENT_CRIT, critOf, MAX_AUGMENTS, MAX_SHARDS, STAT_ANVIL } from "@/lib/crit-amounts";
+import { critSellRanks } from "@/lib/crit-sell";
+import { ANVIL_ICON } from "@/lib/build-labels";
 
 // The card's crit picker: add crit from augments in the champion's pool and from Stat Anvil shards, and the path
 // above re-plans with the apps' build engine (lib/crit-build.ts). Past 100% crit the engine keeps a crit item only
@@ -14,7 +16,6 @@ import { ANVIL_CRIT, AUGMENT_CRIT, critOf, MAX_AUGMENTS, MAX_SHARDS, STAT_ANVIL 
 
 const NS = "champions";
 const CRIT_ICON = "/assets/ux/floatingtext/criticon.png";
-const ANVIL_ICON = "/assets/cd/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/220000_statanvil.png";
 
 // One load per champion, shared by the card's style tabs.
 const data = new Map<string, Promise<ChampionBuildData | null>>();
@@ -158,12 +159,20 @@ export default function CritPicker({
       )}
       {slots ? (
         <ol className="cp-icons cp-buy-order">
-          {slots.map((s, i) => {
+          {slots.map((s, i, all) => {
             const why = hover(s);
+            // past 100% crit, the order to sell its crit items in (lib/crit-sell.ts); only once the picked crit reaches 100%
+            const sell = crit >= 1 ? critSellRanks(alias, all.map((x) => x.id)).get(s.id) : undefined;
+            const sellTip = sell ? (sell === 1 ? t("Past 100% crit, sell this one first") : t("Past 100% crit, sell order {n}", { n: sell })) : "";
             return (
               <li key={`${s.id}-${i}`} className={[full[i] ? "cp-full-pick" : "", s.was ? "cp-crit-swap" : ""].filter(Boolean).join(" ") || undefined} title={why}>
-                <span className="cp-named">
+                <span className="cp-named cp-sell-wrap">
                   {s.icon && <img className="cp-icon" src={s.icon} alt={itemName(s.id, s.name)} width={36} height={36} loading="lazy" />}
+                  {sell && (
+                    <span className={`cp-crit-sell${sell === 1 ? " first" : ""}`} title={sellTip} aria-label={sellTip}>
+                      {sell}
+                    </span>
+                  )}
                   <small aria-hidden="true">
                     <Name kind="items" id={s.id}>
                       {s.name}

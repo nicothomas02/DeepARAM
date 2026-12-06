@@ -120,5 +120,17 @@
  "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "按真实对局中每位英雄的伤害在敌人阵亡前命中他们的频率排序。巨蛇之牙只计算物理伤害英雄，近战英雄削减护盾更多（50%对35%）。",
  "Add your teammates above to see who should build them.": "在上方添加你的队友，即可看到谁该出。",
  "Draw Your Sword makes a ranged champion count as melee.": "亮出你的剑会让远程英雄算作近战。",
- "Fun builds": "娱乐出装"
+ "Fun builds": "娱乐出装",
+ "Amber": "琥珀色",
+ "pick rate: fewer than 10,000 games behind the row, so its win rate could be off by about 1 point.": "选取率:这一行的对局少于 10,000 场,胜率可能有约 1 个百分点的偏差。",
+ "{n} games": "{n} 场",
+ "Team shapes": "阵容类型",
+ "None: {tag}": "无：{tag}",
+ "Frontline": "前排",
+ "Frontline ×1": "前排 ×1",
+ "Frontline ×2+": "前排 ×2+",
+ "Teams like this won {p}%": "此类阵容胜率 {p}%",
+ "Teams like this won {p}% (± {r} points, 95% range) of {n} games": "此类阵容在 {n} 场中胜率 {p}%（± {r} 个百分点，95% 区间）",
+ "From {n} whole teams in real games. Teams built like this won this often; that doesn't mean the shape is why. Shapes with fewer than {min} games are left out.": "来自真实对局中的 {n} 支完整队伍。此类阵容的胜率如此，但这并不意味着阵容类型是原因。少于 {min} 场的类型不列出。",
+ "Each augment's DeepScore compares it with the others of its rarity.": "每个强化的 DeepScore 是与同稀有度的其他强化相比。"
 }

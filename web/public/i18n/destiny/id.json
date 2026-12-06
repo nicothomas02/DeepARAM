@@ -51,5 +51,15 @@
  "The second-best item to make the Weapon for this champion.": "Item terbaik kedua untuk dijadikan Weapon pada champion ini.",
  "Each champion's best item to make its Weapon of Destiny, from real games with the augment: among the items it often makes its Weapon, the one that wins most above its usual.": "Item terbaik tiap champion untuk Weapon of Destiny, dari game nyata dengan augment ini: di antara item yang sering dijadikannya Weapon, yang paling banyak menang di atas biasanya.",
  "Simulated pick": "Pilihan simulasi",
- "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "Perkiraan: item yang stat Weapon of Destiny-nya paling membantu peran champion ini di simulator (damage, heal dan shield, atau damage yang diserap), di antara item yang ia buat. Hanya menilai stat Destiny, bukan itemnya sendiri."
+ "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "Perkiraan: item yang stat Weapon of Destiny-nya paling membantu peran champion ini di simulator (damage, heal dan shield, atau damage yang diserap), di antara item yang ia buat. Hanya menilai stat Destiny, bukan itemnya sendiri.",
+ "Vs enemy team": "Vs tim musuh",
+ "high armor": "armor tinggi",
+ "high magic resist": "magic resist tinggi",
+ "high Health": "Health tinggi",
+ "low armor": "armor rendah",
+ "low magic resist": "magic resist rendah",
+ "mostly physical damage": "sebagian besar damage fisik",
+ "mostly magic damage": "sebagian besar damage magic",
+ "anti-heal": "anti-heal",
+ "estimated": "perkiraan"
 }

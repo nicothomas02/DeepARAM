@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import RowLink from "@/components/RowLink";
 import ChampionRedirect from "@/components/ChampionRedirect";
-import { Name, T } from "@/components/I18n";
+import { T } from "@/components/I18n";
 import Intro from "@/components/Intro";
 import { Breadcrumbs } from "@/components/JsonLd";
 import { championAliases, champList } from "@/lib/champions";
@@ -11,6 +10,8 @@ import "./champions.css";
 import { patchName } from "@/lib/patch-name";
 import { playstyleClusters } from "@/lib/analysis";
 import Playstyles from "./Playstyles";
+import ChampionIndex from "./ChampionIndex";
+import { championTags, championTagData } from "@/lib/champion-tags";
 
 export const metadata: Metadata = pageMeta(
   "/champions",
@@ -22,6 +23,7 @@ export const metadata: Metadata = pageMeta(
 // Old /champions#Ahri links still forward to that champion's page.
 export default function Page() {
   const tiers = new Map(liveTiers().map((c) => [c.id, c.tier]));
+  const { info } = championTagData();
   return (
     <>
       <Breadcrumbs trail={[["Champions", "/champions"]]} />
@@ -31,22 +33,12 @@ export default function Page() {
           {"Tiers are for patch {patch}. Open a champion for their build, augments and best teammates."}
         </T>
       </Intro>
-      <ul className="champ-index">
-        {champList().map((c) => (
-          <li key={c.id}>
-            <RowLink href={`/champions/${c.id}`}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/icons/champions/${c.id}.webp`} alt="" width={40} height={40} loading="lazy" />
-              <span className="champ-index-name">
-                <Name kind="champions" id={c.id}>
-                  {c.name}
-                </Name>
-              </span>
-              {tiers.has(c.id) && <span className="champ-index-tier" data-tier={tiers.get(c.id)}>{tiers.get(c.id)}</span>}
-            </RowLink>
-          </li>
-        ))}
-      </ul>
+      <ChampionIndex
+        champs={champList().map((c) => ({ id: c.id, name: c.name, tier: tiers.get(c.id), classes: championTags(c.id).filter((x) => info[x]?.kind === "class") }))}
+        classes={Object.entries(info)
+          .filter(([, x]) => x.kind === "class")
+          .map(([name, x]) => [name, x.color] as [string, string])}
+      />
       <Playstyles data={playstyleClusters()} />
     </>
   );

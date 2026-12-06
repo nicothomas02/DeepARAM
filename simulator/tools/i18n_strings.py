@@ -23,7 +23,9 @@ OUT_DIR = os.path.join(SIM, "..", "web", "public", "i18n", "simulator")
 PAGES = ["index.html", "full.html", "team.html"]
 SCRIPTS = ["replay.js", "sim-panel.js", "team.js"]
 # The site's own Simulator components that use this dictionary (useT("simulator")).
-SITE = [os.path.join(SIM, "..", "web", "src", "components", n) for n in ("SimReplayEmbed.tsx",)]
+SITE = [os.path.join(SIM, "..", "web", "src", "components", n) for n in ("SimReplayEmbed.tsx", "SimFight.tsx")]
+# The site's Simulator page, whose tab labels SubTabs translates in this dictionary (ns="simulator").
+TABS = [os.path.join(SIM, "..", "web", "src", "app", "simulator", "page.tsx")]
 # Site code that adds text inside the Simulator page (the Pop out button), which i18n.js translates there.
 INJECTED = [os.path.join(SIM, "..", "web", "src", "lib", "replay-pip.ts")]
 ATTRS = {"title", "aria-label", "placeholder"}
@@ -89,6 +91,9 @@ def collect():
     for p in SITE:
         with open(p, encoding="utf-8") as f:
             keys |= set(re.findall(r'\bt\(\s*"((?:[^"\\]|\\.)*)"', f.read()))
+    for p in TABS:
+        with open(p, encoding="utf-8") as f:
+            keys |= set(re.findall(r'\blabel: "([^"]+)"', f.read()))
     for p in INJECTED:
         with open(p, encoding="utf-8") as f:
             keys |= set(re.findall(r'\.(?:textContent|title) = "([^"]+)"', f.read()))

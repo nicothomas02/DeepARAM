@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useSyncExternalStore, type ReactNode } from "react";
+import { Fragment, useCallback, useSyncExternalStore, type ReactNode } from "react";
 import { DEFAULT_LANG, fill, LANG_EVENT, LANG_KEY, langInfo } from "@/lib/i18n";
 
 // The browser side of lib/i18n.ts. Pages render in English on the server; after hydration these swap in
@@ -129,6 +129,23 @@ export function TH({ children, ns }: { children: string; ns?: string }) {
 /** A champion, item or augment name in the page's language; `children` is the English name. */
 export function Name({ kind, id, children }: { kind: NameKind; id: string | number; children: string }) {
   return useNames()(kind, id, children);
+}
+
+/** A name under an icon, split so it wraps only between words (Nico 2026-12-05: "Shadowfla|me"): each word is its own box
+ *  that a word too wide for the cell ends with an ellipsis (globals.css .name-words); the whole name is the title.
+ *  Words in scripts written without spaces (Chinese, Japanese, Korean, Thai) wrap as those scripts do. */
+export function NameWords({ kind, id, children }: { kind: NameKind; id: string | number; children: string }) {
+  const name = useNames()(kind, id, children);
+  return (
+    <span className="name-words" title={name}>
+      {name.split(/\s+/).map((w, i) => (
+        <Fragment key={i}>
+          {i > 0 && " "}
+          <span className={/[\u0E00-\u0E7F\u3000-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]/.test(w) ? undefined : "w"}>{w}</span>
+        </Fragment>
+      ))}
+    </span>
+  );
 }
 
 /** An augment's or item's official description in the page's language (scripts/fetch_descriptions.py): one

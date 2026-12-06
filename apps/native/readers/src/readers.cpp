@@ -12,6 +12,7 @@
 #include <cstring>
 #include <deque>
 #include <map>
+#include <functional>
 #include <mutex>
 #include <set>
 #include <sstream>
@@ -445,14 +446,15 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
     }
     double t0 = p->now();
     bool ok = false;
+    pic->waited = 0;
     try {
       ok = p->capture(r.x, r.y, r.w, r.h, out_w, out_h, pic);
     } catch (...) {
       ok = false;
     }
     double took = p->now() - t0;
-    // the work of a read, without the idle wait for a new capture session's first frame (logged on its own)
-    double work = took - (ok ? pic->waited : 0.0);
+    // the work of a read, without one-off setup and idle waits (logged on their own), also when the read failed
+    double work = took - pic->waited;
     if (work > 0.050) {
       std::lock_guard<std::mutex> g(m);
       go_quiet(clock(), "a frame read took " + num(work * 1000) + " ms (limit 50)");
@@ -468,11 +470,11 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
       }
       return false;
     }
-    if (pic->waited > 0) {
+    if (pic->waited > 0.005) {
       std::lock_guard<std::mutex> g(m);
       double t = clock();
       emit(ReaderEvent::Kind::Capture, t,
-           "{\"t\":" + num(t) + ",\"first_frame_ms\":" + num(pic->waited * 1000) + ",\"read_ms\":" + num(work * 1000) + "}");
+           "{\"t\":" + num(t) + ",\"setup_ms\":" + num(pic->waited * 1000) + ",\"read_ms\":" + num(work * 1000) + "}");
     }
     {
       std::lock_guard<std::mutex> g(m);
@@ -942,6 +944,28 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
     }
   }
 
+  // A reader thread's body: an exception that gets out (2026-12-03: a new build left with no crash, no WER and no
+  // exit line, about 4 s after start) is logged and ends that thread only, never the overlay.
+  void guarded(const char* name, const std::function<void()>& body) {
+    try {
+      body();
+    } catch (const std::exception& e) {
+      thread_died(name, e.what());
+    } catch (...) {
+      thread_died(name, "unknown exception");
+    }
+  }
+  void thread_died(const char* name, const std::string& what) {
+    try {
+      std::lock_guard<std::mutex> g(m);
+      ++n_errors;
+      double t = in_game ? clock() : 0;
+      emit(ReaderEvent::Kind::Capture, t,
+           "{\"t\":" + num(t) + ",\"thread_died\":\"" + name + "\",\"what\":" + json::quote(what) + "}");
+    } catch (...) {
+    }
+  }
+
   void watchdog_loop() {
     while (running) {
       p->sleep(2.0);
@@ -963,8 +987,8 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
         } catch (...) {
         }
         auto self = shared_from_this();
-        std::thread([self, gen] { self->reader_loop(gen); }).detach();
-        std::thread([self, gen] { self->click_loop(gen); }).detach();
+        std::thread([self, gen] { self->guarded("reader", [&] { self->reader_loop(gen); }); }).detach();
+        std::thread([self, gen] { self->guarded("click", [&] { self->click_loop(gen); }); }).detach();
       }
     }
   }
@@ -990,9 +1014,9 @@ void Readers::start() {
   if (self->running.exchange(true)) return;
   uint64_t gen = self->generation;
   self->beat = self->p->now();
-  self->threads.emplace_back([self, gen] { self->reader_loop(gen); });
-  self->threads.emplace_back([self, gen] { self->click_loop(gen); });
-  self->threads.emplace_back([self] { self->watchdog_loop(); });
+  self->threads.emplace_back([self, gen] { self->guarded("reader", [&] { self->reader_loop(gen); }); });
+  self->threads.emplace_back([self, gen] { self->guarded("click", [&] { self->click_loop(gen); }); });
+  self->threads.emplace_back([self] { self->guarded("watchdog", [&] { self->watchdog_loop(); }); });
 }
 
 void Readers::stop() {

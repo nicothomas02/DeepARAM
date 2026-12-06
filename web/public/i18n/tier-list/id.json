@@ -120,5 +120,17 @@
  "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "Diurutkan dari seberapa sering damage setiap champion mengenai musuh sebelum mereka mati di game sungguhan. Serpent's Fang hanya menghitung champion AD, dan champion melee memotong shield lebih besar (50% dibanding 35%).",
  "Add your teammates above to see who should build them.": "Tambahkan rekan setimmu di atas untuk melihat siapa yang harus membelinya.",
  "Draw Your Sword makes a ranged champion count as melee.": "Draw Your Sword membuat champion ranged dihitung sebagai melee.",
- "Fun builds": "Build seru"
+ "Fun builds": "Build seru",
+ "Amber": "Kuning tua",
+ "pick rate: fewer than 10,000 games behind the row, so its win rate could be off by about 1 point.": "pick rate: kurang dari 10.000 game di balik baris, jadi win rate bisa meleset sekitar 1 poin.",
+ "{n} games": "{n} game",
+ "Team shapes": "Bentuk tim",
+ "None: {tag}": "Tidak ada: {tag}",
+ "Frontline": "Garis depan",
+ "Frontline ×1": "Garis depan ×1",
+ "Frontline ×2+": "Garis depan ×2+",
+ "Teams like this won {p}%": "Tim seperti ini menang {p}%",
+ "Teams like this won {p}% (± {r} points, 95% range) of {n} games": "Tim seperti ini menang {p}% (± {r} poin, rentang 95%) dari {n} game",
+ "From {n} whole teams in real games. Teams built like this won this often; that doesn't mean the shape is why. Shapes with fewer than {min} games are left out.": "Dari {n} tim utuh di game nyata. Tim yang disusun seperti ini menang sesering ini; itu tidak berarti bentuknya penyebabnya. Bentuk dengan kurang dari {min} game tidak ditampilkan.",
+ "Each augment's DeepScore compares it with the others of its rarity.": "DeepScore setiap augment membandingkannya dengan augment lain dengan kelangkaan yang sama."
 }

@@ -120,5 +120,17 @@
  "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "Xếp hạng theo tần suất sát thương của mỗi tướng chạm tới kẻ địch trước khi chúng chết trong các trận thật. Kiếm Ác Xà chỉ tính tướng sát thương vật lý, và tướng cận chiến giảm lá chắn nhiều hơn (50% so với 35%).",
  "Add your teammates above to see who should build them.": "Thêm đồng đội ở trên để xem ai nên mua.",
  "Draw Your Sword makes a ranged champion count as melee.": "Rút Kiếm Ra khiến tướng đánh xa được tính là cận chiến.",
- "Fun builds": "Lối lên đồ vui"
+ "Fun builds": "Lối lên đồ vui",
+ "Amber": "Màu hổ phách",
+ "pick rate: fewer than 10,000 games behind the row, so its win rate could be off by about 1 point.": "tỉ lệ chọn: dưới 10.000 trận đứng sau hàng, nên tỉ lệ thắng có thể lệch khoảng 1 điểm.",
+ "{n} games": "{n} trận",
+ "Team shapes": "Kiểu đội hình",
+ "None: {tag}": "Không có: {tag}",
+ "Frontline": "Tuyến đầu",
+ "Frontline ×1": "Tuyến đầu ×1",
+ "Frontline ×2+": "Tuyến đầu ×2+",
+ "Teams like this won {p}%": "Đội như thế này thắng {p}%",
+ "Teams like this won {p}% (± {r} points, 95% range) of {n} games": "Đội như thế này thắng {p}% (± {r} điểm, khoảng 95%) trong {n} trận",
+ "From {n} whole teams in real games. Teams built like this won this often; that doesn't mean the shape is why. Shapes with fewer than {min} games are left out.": "Từ {n} đội đầy đủ trong các trận thật. Đội xếp như thế này thắng với tần suất này; điều đó không có nghĩa là do kiểu đội hình. Các kiểu có ít hơn {min} trận bị bỏ qua.",
+ "Each augment's DeepScore compares it with the others of its rarity.": "DeepScore của mỗi lõi nâng cấp so sánh nó với các lõi khác cùng độ hiếm."
 }

@@ -57,6 +57,10 @@
   .num.t-s { color: #e0573f; } .num.t-a { color: #f0913a; } .num.t-b { color: #e6c24a; } .num.t-c { color: #7fb6e8; } .num.t-d { color: #8b93a3; }
   .row.card { padding: 10px 12px; }
   .tag { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
+  /* Champion select: who has each ranked champion (Nico 2026-12-04: "which champs are already selected") */
+  .tag.you { color: var(--accent); border-color: var(--accent); } .tag.free { color: var(--good); border-color: var(--good); }
+  .row .name .tag { white-space: nowrap; vertical-align: 1px; }
+  .tag.mate { color: var(--gold); border-color: var(--gold); } .row.mate { opacity: .62; } .row.mate:hover { opacity: 1; }
   .dim .row { opacity: .55; padding: 5px 8px; font-size: 12px; } .dim .row .name { font-size: 13px; }
   /* In-game cues (Nico 2026-11-24: icons and pictures, required text larger and coloured). */
   .cue { font-size: 15px; font-weight: 600; margin-top: 8px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
@@ -91,9 +95,18 @@
   .slot.nx img { box-shadow: 0 0 0 2px var(--gold); }
   .slot.nx span { color: var(--gold); }
   .slot.sw img { outline: 2px dashed var(--gold); outline-offset: 1px; }
+  .slot.op > img:not(.opaug) { box-shadow: 0 0 0 2px var(--gold), 0 0 10px rgba(232, 185, 74, .55); }
+  .slot.op.proj > img:not(.opaug) { box-shadow: 0 0 10px rgba(232, 185, 74, .55); outline: 2px dashed var(--gold); outline-offset: 1px; }
+  .slot .alts { display: flex; gap: 3px; justify-content: center; } .slot .alts img { width: 22px; height: 22px; border-radius: 5px; opacity: .8; box-shadow: none; }
+  /* Past 100% crit: the order to sell the crit items you own in (overlay feed critSell, Nico 2026-12-04), 1 = sell first. */
+  .slot .csell { position: absolute; top: -6px; left: -6px; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 8px; border: 1px solid var(--muted, #888); background: var(--bg, #000); color: var(--fg, #eee); font: 700 10px/14px system-ui, sans-serif; text-align: center; }
+  .slot .csell.first { border-color: var(--gold); color: var(--gold); }
+  .slot .opaug { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--gold); background: var(--bg, #000); }
   .tip.lit { color: var(--gold); }
   @media (min-width: 1000px) { .slot img { width: 52px; height: 52px; } .slot { font-size: 11px; } }
   .offer .reroll { margin: 8px 2px 2px; }
+  .rr-used { font-size: 11px; font-weight: 600; color: var(--muted, #8a93a6); white-space: nowrap; }
+  .rr-used svg { width: 11px; height: 11px; vertical-align: -1px; margin-right: 2px; opacity: 0.8; }
   .why.lbl b { text-transform: none; letter-spacing: 0; }
   .items.lst .why.lbl { margin: 4px 0 -2px; }
   .tip { margin-top: 8px; }
@@ -162,6 +175,9 @@
   .combo .lbl { font-size: 12px; font-weight: 600; color: var(--gold); margin-right: 4px; }
   .combo .ci { display: inline-flex; line-height: 0; }
   .combo .ci img { width: 36px; height: 36px; border-radius: 50%; }
+  /* the names next to the icons (Nico 2026-12-04: icons alone don't say which augments); wraps on a narrow window */
+  .combo { flex-wrap: wrap; } .combo .pair { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; }
+  .combo .cn { font-size: 13px; font-weight: 600; }
   .hovercard { position: fixed; z-index: 50; max-width: 300px; padding: 10px 12px; border-radius: 10px; background: var(--raised); border: 1px solid var(--line); box-shadow: var(--depth); font-size: 12px; line-height: 1.45; pointer-events: none; }
   .hovercard .hn { font-size: 14px; font-weight: 700; color: var(--fg); } .hovercard .hr { color: var(--gold); margin-top: 4px; white-space: pre-line; }
   .hovercard .hl { color: var(--muted); } .hovercard .hd { margin-top: 6px; color: var(--fg); }
@@ -188,7 +204,13 @@
   .trend .num { font-size: 14px; color: var(--fg); } .trend.head .num { font-size: 11px; color: var(--muted); }
   .champs { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 10px; } .champs span { display: grid; justify-items: center; gap: 2px; font-size: 12px; color: var(--muted); }
   .champs img { width: 40px; height: 40px; border-radius: 10px; }
-  .deadshop { display: flex; gap: 6px; padding: 6px; margin-bottom: 6px; border: 2px solid var(--good); border-radius: 10px; } .deadshop img { width: 44px; height: 44px; border-radius: 6px; }
+  .deadshop { display: flex; gap: 6px; padding: 6px; margin-bottom: 6px; border: 2px solid var(--good); border-radius: 10px; align-items: center; } .deadshop img { width: 44px; height: 44px; border-radius: 6px; }
+  .deadshop .lbl, .startbox .lbl { font-size: 15px; font-weight: 700; margin-right: 6px; display: flex; align-items: center; gap: 4px; }
+  .deadshop .lbl { color: var(--good); }
+  .startbox { display: flex; gap: 10px; padding: 6px 8px; margin-bottom: 8px; border: 2px solid var(--accent); border-radius: 10px; align-items: center; flex-wrap: wrap; }
+  .startbox .lbl { color: var(--accent); }
+  .startbox .st { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; color: var(--muted); max-width: 72px; text-align: center; }
+  .startbox img { width: 44px; height: 44px; border-radius: 6px; }
   .ii { width: 18px; height: 18px; border-radius: 4px; vertical-align: -4px; margin-right: 3px; }
   .ii.round { border-radius: 50%; }
   .ii.fade { opacity: .45; filter: grayscale(.6); }
@@ -245,8 +267,11 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => /** @type {Record<string, string>} */ ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   /** @param {string} alias */
   const icon = (alias) => `<img src="${SITE}/icons/champions/${encodeURIComponent(alias)}.webp" alt="">`;
+  // The game's own spelling for the champions whose id isn't their name (web/src/data/champion-names.json): the
+  // screen said "Belveth" and "Monkey King" (fresh-eyes pass 2026-12-05, Aurora's champion select).
+  const NAMES = { Belveth: "Bel'Veth", Chogath: "Cho'Gath", DrMundo: "Dr. Mundo", FiddleSticks: "Fiddlesticks", KSante: "K'Sante", Kaisa: "Kai'Sa", Khazix: "Kha'Zix", KogMaw: "Kog'Maw", Leblanc: "LeBlanc", MonkeyKing: "Wukong", Nunu: "Nunu & Willump", RekSai: "Rek'Sai", Renata: "Renata Glasc", Velkoz: "Vel'Koz" };
   /** @param {string} alias */
-  const label = (alias) => alias.replace(/([a-z])([A-Z])/g, "$1 $2");
+  const label = (alias) => (alias && /** @type {Record<string, string>} */ (NAMES)[alias]) ?? alias.replace(/([a-z])([A-Z])/g, "$1 $2");
   // Each champion's colour [hue, saturation %], worked out ahead of time from the site's splash tiles with the site's
   // own method (SplashAccent dominantHue): the site's images can't be read from this page. The header glows in it,
   // as on the site's champion page, instead of showing the splash (Nico 2026-11-24).
@@ -398,9 +423,9 @@
     }
     ranked.sort((x, y) => y.score - x.score);
     const rows = ranked.map((p, i) => `
-      <div class="row${i === 0 && p.id !== mineA ? " best" : ""}">
+      <div class="row${i === 0 && p.id !== mineA ? " best" : ""}${p.trade ? " mate" : ""}">
         ${icon(p.id)}
-        <div><div class="name">${esc(label(p.id))}${p.id === mineA ? " <span class=\"why\">(yours)</span>" : p.trade ? ` <span class="why" title="A teammate's champion: yours by trading">${ico("swap")}</span>` : ""}</div><div class="why">${[p.base >= 0.01 ? "Strong this patch" : "", p.rec ? `Your record ${p.rec.w}-${p.rec.n - p.rec.w} (${pts(p.rec.nudge)})` : ""].filter(Boolean).join(" · ")}</div><div class="sbar"><span data-style="width:${Math.max(4, Math.min(100, 50 + p.strength * 1000))}%;background:${p.strength >= 0.01 ? "var(--good)" : p.strength <= -0.01 ? "var(--bad)" : "var(--gold)"}"></span></div></div>
+        <div><div class="name">${esc(label(p.id))} ${p.id === mineA ? `<span class="tag you" title="Your champion now">Yours</span>` : p.trade ? `<span class="tag mate" title="Already picked by a teammate: yours only by trading">Taken</span>` : `<span class="tag free" title="On the bench: free to take">Bench</span>`}</div><div class="why">${[p.base >= 0.01 ? "Strong this patch" : "", p.rec ? `Your record ${p.rec.w}-${p.rec.n - p.rec.w} (${pts(p.rec.nudge)})` : ""].filter(Boolean).join(" · ")}</div><div class="sbar"><span data-style="width:${Math.max(4, Math.min(100, 50 + p.strength * 1000))}%;background:${p.strength >= 0.01 ? "var(--good)" : p.strength <= -0.01 ? "var(--bad)" : "var(--gold)"}"></span></div></div>
         <div class="num pickn"><span class="tm" title="For your team (projected): strength ${pts(p.strength)} + fit with ${p.trade ? "the other four" : "your teammates"} ${pts(p.fit)} (pair synergy against an average pick). Ranked on strength.${esc(fitTitle(p))}"><small>Team</small> <b class="${tone(p.strength + p.fit)}">${pts(p.strength + p.fit)}</b></span>
           <span title="Strength this patch${bracket !== "all" ? ` for ${esc(/** @type {string[]} */ (BRACKETS.find(([b]) => b === bracket))[1])} players` : ""}, in win-rate points. A guide, not a promise."><small>Strength</small> ${pts(p.strength)}</span></div>
       </div>`).join("");
@@ -528,6 +553,10 @@
   const AUGMENT_LEVELS = [1, 7, 11, 15];
   let picks = /** @type {Promise<CompPicks | null> | null} */ (null), builds = /** @type {Promise<CompBuilds | null> | null} */ (null), kinds = /** @type {Promise<CompKinds | null> | null} */ (null);
   // What changed the game (post-game only): each finished buy and augment taken, with what the app called then.
+  // Ornn's Living Forge (wiki: forge one item anywhere, 4 s channel; 120 s cooldown in ARAM after a forge): the game
+  // time of the last item bought while alive after the opening shop, taken as a forge. A base buy after respawning also
+  // counts, so the cue can only show late, never early.
+  let forgedAt = -Infinity;
   let calls = /** @type {CompCall[]} */ ([]), appCall = /** @type {number | number[] | null} */ (null), lastNext = -1, reviewPoints = /** @type {[number, number][]} */ ([]);
   // The path's next two items by name (for the iPhone app's Live Activity, window.companionState).
   /** @type {string[]} */
@@ -572,8 +601,11 @@
   };
   /** @param {number} id */
   const augIco = (id) => `<img class="ii round" src="${SITE}/icons/augments/${id}.webp" alt="" data-drop>`;
+  // The engine's own reading of an icon (build-engine.ts itemId): some icons are another mode's copy of the item, so
+  // the last four digits aren't its id (The Collector's 667666 is 6676, Overlord's Bloodmail's 447111 is 2501). With
+  // % 10000 alone the app logged and ringed a "7666" (Xayah 2026-12-04) and a bought Collector never read as owned.
   /** @param {string} icon */
-  const itemId = (icon) => Number((icon.match(/(\d+)\.png$/) ?? [])[1]) % 10000;
+  const itemId = (icon) => /** @type {any} */ (window).DeepEngine?.itemId?.(icon) ?? Number((icon.match(/(\d+)\.png$/) ?? [])[1]) % 10000;
   // No taps in game (Nico 2026-11-24: "Mayhem is fast-paced and can't afford it"): nothing here waits on a click.
   let game = /** @type {CompGame | null} */ (null), reached = /** @type {Record<number, number>} */ ({}), offer = /** @type {number[]} */ ([]), closedAt = /** @type {number | null} */ (null);
   // Which view is up: "idle", "pick", "game" or "over" (for the iPhone app, window.companionState).
@@ -584,9 +616,15 @@
   // Item art lives at the champion build's icon path; mode copies use 22xxxx ids (base ids 404), and an icon that
   // still fails to load just disappears.
   let iconPrefix = "";
-  // Finished items have Mayhem art (220000 + id); parts only the plain id: try one, fall back to the other (data-alt).
+  // The site's exact icon per item (damage-types.json icons, 2026-12-05): one request, no blank tile while ids are tried.
+  /** @type {Record<string, string>} */
+  let itemIcons = {};
   /** @param {number} id */
-  const itemImg = (id, cls = "ii") => { if (!iconPrefix) return ""; const b = (iconPrefix.startsWith("http") ? "" : SITE) + iconPrefix, m = id < 10000 ? 220000 + id : id, plain = m % 10000;
+  const exactIcon = (id) => { const u = itemIcons[String(id % 10000)]; return u ? (u.startsWith("http") ? u : SITE + u) : ""; };
+  // Without it: finished items have Mayhem art (220000 + id); parts only the plain id: try one, fall back to the other (data-alt).
+  /** @param {number} id */
+  const itemImg = (id, cls = "ii") => { const ex = exactIcon(id); if (ex) return `<img class="${cls}" src="${ex}" alt="" data-drop>`;
+    if (!iconPrefix) return ""; const b = (iconPrefix.startsWith("http") ? "" : SITE) + iconPrefix, m = id < 10000 ? 220000 + id : id, plain = m % 10000;
     return `<img class="${cls}" src="${b}${m}.png" data-alt="${b}${plain}.png" alt="" data-drop>`; };
   // The enemy team's physical/magic split as a bar, with their portraits: reads at a glance, no text to parse.
   /** @param {number} magic */
@@ -740,7 +778,8 @@
   function rerollAdvice(d, all, offered, taken) {
     const a = E.rerollAdvice(d, all, offered, taken, { seen: [...seen], rerolled: [...rerolled], headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], champ: game?.champ, ...kdaPicks() });
     if (!a) return { html: "", card: null };
-    // rerollAll (engine): one call per card on offer: "reroll" (free: the best card stays either way), "take" or "done".
+    // rerollAll (engine): one call per card on offer: "reroll" (free: the best card stays either way), "take", "done",
+    // or "keep" (rerollBurn: its reroll would burn more from later rounds than it can add now).
     // Two cards about even: the tie-break card is the Take and the other one is a free reroll (Nico 2026-12-03: "if two
     // augments are about even, should spend reroll").
     if (a.cards) {
@@ -751,7 +790,11 @@
       const gamble = rr.includes(a.best);
       // In game the line is a glance (Nico 2026-12-04: "Reroll marked → take X"); the badges say which cards, the
       // hover says why.
-      const html = gamble
+      // rerollBurn (Nico 2026-12-06): every card shown is gone for later rounds, so when the best card is very likely to
+      // stay best, a reroll only risks burning a good augment you could be offered later.
+      const html = a.takeNow
+        ? `<div class="cue green" title="${esc(`${a.beats ? `Only ${pct(a.beats)}` : "None"} of the augments a reroll can draw beat ${best}. Every card a reroll shows is gone for later rounds, so rerolling would likely burn a good augment for nothing. Take ${best} now.`)}">${ico("check")} Take ${esc(best)} now, no rerolls</div>`
+        : gamble
         ? `<div class="cue blue" title="${esc(`${best} is the best card now, but a reroll of it is likely to beat it. Reroll each marked card once, then take the best card on screen.`)}">${ico("reroll")} Reroll marked → take best on screen</div>`
         : rr.length
         ? `<div class="cue blue" title="${esc(`Rerolling a card you won't take is free: ${best} stays on screen either way, and a better card may come up. Reroll each marked card once, then take ${best}, unless a better card comes up.`)}">${ico("reroll")} Reroll marked → take ${esc(best)}</div>`
@@ -814,7 +857,7 @@
   const augName = (ap, id) => ap?.augments?.[id]?.[0] ?? `#${id}`;
   /** @param {CompPicks | null} ap @param {CompCombo} c @param {string} label @param {string} hover */
   const comboHtml = (ap, c, label, hover) => `<div class="box combo" title="${esc(hover)}"><span class="lbl">${esc(label)}</span>
-      <span class="ci aug" data-r="${ap?.augments?.[c.a]?.[1] ?? ""}">${augIcon(c.a)}</span>${ico("bolt")}<span class="ci aug" data-r="${ap?.augments?.[c.b]?.[1] ?? ""}">${augIcon(c.b)}</span></div>`;
+      <span class="pair"><span class="ci aug" data-r="${ap?.augments?.[c.a]?.[1] ?? ""}">${augIcon(c.a)}</span><span class="cn">${esc(augName(ap, c.a))}</span>${ico("bolt")}<span class="ci aug" data-r="${ap?.augments?.[c.b]?.[1] ?? ""}">${augIcon(c.b)}</span><span class="cn">${esc(augName(ap, c.b))}</span></span></div>`;
 
   // The public build's offer (Riot's rules, research/public-vs-owner-app-features-2026-11-29.md): no augment win rates,
   // DeepScore or points, no single pick, no reroll order, no Transmute number. Up to three cards highlighted with one
@@ -982,10 +1025,13 @@
       // Near even (Nico 2026-12-04): the cards within noise of each other show "≈" instead of their numbers, so the
       // Take card never reads as "take the lower number" (Yuumi: Take on 56, Reroll on 58). The number stays on hover.
       const even = evenSet.has(a.id) && gd >= 0;
+      // A card whose reroll is spent says so (2026-12-05, Aurora 7:50: "reroll X" on a near tie while a weaker card was
+      // left alone read as a mistake; that card had been rerolled already). A short mark only, no sentence in game.
+      const used = rerolled.has(a.id) ? `<div class="rr-used" title="Already rerolled: this card can't be rerolled again">${ico("reroll")}rerolled</div>` : "";
       return `
       <div class="row aug card${take ? " best" : ""}" data-r="${d.augments[a.id]?.[1] ?? ""}"${hover ? ` title="${esc(hover)}"` : ""}>
         ${augIcon(a.id)}
-        <div><div class="name">${esc(name(a.id))}${pick ? ` ${ico("star")}` : ""}</div>${tag ? `<div class="cue sm ${tone}">${tag}</div>` : ""}${badge}</div>
+        <div><div class="name">${esc(name(a.id))}${pick ? ` ${ico("star")}` : ""}</div>${used}${tag ? `<div class="cue sm ${tone}">${tag}</div>` : ""}${badge}</div>
         <div class="num big${even ? " even" : ""} ${gd >= 0 ? tierCls(even ? evenTop : gd) : ""}" title="${even ? `About even with the other ≈ card${evenSet.size > 2 ? "s" : ""} (within noise). ` : ""}DeepScore in this game${even ? `: ${gd}` : ""}: this champion's DeepScore with synergy, combo odds and the headliner counted">${even ? "≈" : gd >= 0 ? gd : ""}</div>
       </div>`;
     };
@@ -1061,12 +1107,40 @@
     box.innerHTML = magic === null ? "" : `<div class="why lbl">Enemy team</div><div class="mates">${foes.map((e) => icon(e.champ)).join("")}</div>${splitBar(magic)}`;
   }
 
+  // Path changed (Nico 2026-12-04, Yuumi: "For Yuumi I didn't notice swap"): when an augment you take changes your next
+  // one or two items (a new item, or a later one moved up), a short cue (the new item, a swap arrow, the item it took
+  // the place of faded, the augment) shows while you're dead (shop open), then goes once you're back alive. Never alive.
+  /** @type {{ champ: string, taken: string, up: number[] } | null} */
+  let pathMemo = null;
+  /** @type {{ champ: string, pairs: [number, number | undefined][], aug: number | undefined, seenDead: boolean } | null} */
+  let pathChange = null;
+  /** @param {CompGame} g @param {number[]} taken @param {number[]} up @param {Set<number>} owned */
+  function notePathChange(g, taken, up, owned) {
+    const tk = taken.join(",");
+    if (pathMemo && pathMemo.champ === g.champ && pathMemo.taken !== tk && taken.length > pathMemo.taken.split(",").filter(Boolean).length) {
+      const mu = pathMemo.up.filter((i) => !owned.has(i));
+      /** @type {[number, number | undefined][]} */
+      const pairs = [];
+      for (let i = 0; i < Math.min(2, up.length); i++) if (up[i] !== mu[i] && !mu.slice(0, i + 1).includes(up[i])) pairs.push([up[i], mu[i]]);
+      if (pairs.length) pathChange = { champ: g.champ, pairs, aug: taken.find((a) => !pathMemo?.taken.split(",").includes(String(a))), seenDead: false };
+    }
+    pathMemo = { champ: g.champ, taken: tk, up };
+    if (pathChange && pathChange.champ !== g.champ) pathChange = null;
+    if (!pathChange) return "";
+    if (!g.dead) { if (pathChange.seenDead) pathChange = null; return ""; }
+    pathChange.seenDead = true;
+    const pc = pathChange;
+    const aug = pc.aug != null ? ` ${augIco(pc.aug)}` : "";
+    return `<div class="cue gold" title="Path changed by the augment you took: buy the new item in this slot instead">${pc.pairs.map(([a, b]) => `${itemImg(a)}${b != null ? ` ${ico("swap")} ${itemImg(b, "ii fade")}` : ""}`).join(" ")}${aug}</div>`;
+  }
+
   async function renderItems() {
     const box = document.getElementById("items");
     if (!box || !game) return;
     const [d, k, picks, fitData, , whyData] = await Promise.all([loadBuilds(), loadKinds(), loadPicks(), loadFit(), loadMech(), loadWhy()]);
     const champ = d?.champions?.find((c) => c.id.toLowerCase() === /** @type {CompGame} */ (game).champ.toLowerCase());
     if (champ?.items?.[0]?.icon) iconPrefix = champ.items[0].icon.replace(/\d+\.png$/, "");
+    { const ic = /** @type {{ icons?: Record<string, string> } | null} */ (k)?.icons; if (ic) itemIcons = ic; }
     renderFoes(k);
     const p = E.plan({ champ, kinds: k, picks, fit: fitData, game: /** @type {CompEngineGame} */ (game), taken: getTaken(game), why: whyData, profiles: mechData }); // a null headliner reads as none
     // Engine 1.4.3 (site #733): the plan carries the skill order and split of the build it actually follows (a
@@ -1079,7 +1153,8 @@
     // nothing of you (haste maths, the attack-speed cap) stay out (Nico 2026-11-24: seconds per alt-tab).
     // As PC 1.26.18: a word and an icon; timing and stacking tips are gone (the item being built carries its reason on
     // hover). A skill point only when an augment changed the max order, a split is still owed, or Back to Basics skips R.
-    const augOrder = (p.rules ?? []).some((r) => r === "augmentSkills" || r === "archmageRoute");
+    // statSkills (Aphelios): his level-ups buy stats in the simulator's order, unlike most players', so the point always shows.
+    const augOrder = (p.rules ?? []).some((r) => r === "augmentSkills" || r === "archmageRoute" || r === "statSkills");
     const split = !augOrder ? (planSkills ? planSkills.skillSplit : champ?.skillSplit) : null;
     const si = split ? (/** @type {Record<string, number>} */ ({ Q: 0, W: 1, E: 2 })[split.first] ?? -1) : -1;
     const inSplit = si >= 0 && (game.skills ?? [])[si] < /** @type {NonNullable<typeof split>} */ (split).points; // si >= 0 needs a split
@@ -1089,10 +1164,11 @@
     /** @type {Record<string, string>} */
     const ACT = { skill: "Level", buy: "Buy", sell: "Sell", cap: "AS cap", anvil: "Buy", elixir: "Buy" };
     /** @param {CompTip} t */
-    const tipHtml = (t) => t.kind === "skill" ? `${ico("up")} <span class="key inl">${esc(t.text)}</span>`
+    const tipHtml = (t) => t.kind === "skill" ? `${ico("up")} <span class="key inl">${esc(t.label ?? t.text)}</span>`
+      // icon only, no item name (Nico 2026-12-04: "Icon only"; names were tried after the Xayah game and reverted)
       : t.kind === "buy" && t.item === nextId0 ? "Buy now"
       : t.kind === "cap" ? `${ico("warn")} AS cap`
-      : `${ACT[t.kind]} ${t.item != null && itemImg(t.item) ? itemImg(t.item) : esc(tipItem(t))}`;
+      : `${ACT[t.kind]} ${t.item != null && itemImg(t.item) ? itemImg(t.item) + (t.item2 != null ? itemImg(t.item2) : "") : esc(tipItem(t))}`;
     // The item's name, from the engine's sentence ("Buy B. F. Sword now...", "Full build: sell X for Y.").
     /** @param {CompTip} t */
     function tipItem(t) {
@@ -1120,8 +1196,10 @@
     nextNames = p.next.slice(0, 2).map((x) => x.name).filter(Boolean);
     // Dead, shop open: exactly what to buy with your gold toward the next item, icons only. The whole item if your
     // parts make up the rest, else its missing parts, most expensive first.
+    // Ornn alive with Living Forge ready: the same box, one item (one per forge)
+    const forge = !game.dead && game.champ.toLowerCase() === "ornn" && (game.t ?? 0) >= 60 && (game.t ?? 0) - forgedAt >= 120;
     const deadShop = (() => {
-      if (!game.dead || nextId < 0 || !k?.recipes || !p.next[0]?.icon) return "";
+      if (!(game.dead || forge) || nextId < 0 || !k?.recipes || !p.next[0]?.icon) return "";
       const base = src(p.next[0].icon).replace(/\d+\.png$/, "");
       /** @param {number} id */
       const cost = (id) => k.recipes[id]?.[1] ?? 0;
@@ -1136,10 +1214,16 @@
         return gold;
       };
       const out = /** @type {number[]} */ ([]), left = buy(nextId, game.items.map((i) => i % 10000), game.gold ?? 0, out);
+      // the engine's own pick when it names one (partPick: simulator rank, anti-heal first), so the box and the rule agree
+      const eng = game.dead ? p.tips.find((t) => t.kind === "buy" && t.item != null) : undefined;
+      if (eng) out.splice(0, out.length, .../** @type {number[]} */ ([eng.item, eng.item2].filter((i) => i != null)));
       if (!out.length) return "";
       /** @param {number} i */
-      const pic = (i) => { const fin = cost(i) >= 2000; return `<img src="${base}${fin ? 220000 + i : i}.png" data-alt="${base}${fin ? i : 220000 + i}.png" alt="" data-drop>`; };
-      return `<div class="deadshop" title="Dead: buy now (${esc(out.map((i) => k.recipes[i]?.[0] ?? i).join(", "))}), ${Math.round(left)} gold left">${out.map(pic).join("")}</div>`;
+      const pic = (i) => { const fin = cost(i) >= 2000; if (exactIcon(i)) return `<img src="${exactIcon(i)}" alt="" data-drop>`; return `<img src="${base}${fin ? 220000 + i : i}.png" data-alt="${base}${fin ? i : 220000 + i}.png" alt="" data-drop>`; };
+      if (!game.dead) return `<div class="deadshop" title="Living Forge ready: forge ${esc(String(k.recipes[out[0]]?.[0] ?? out[0]))} (4 s channel, one item per forge)">${pic(out[0])}</div>`;
+      // labelled (Nico 2026-12-06: "Not sure if app was showing item components to go"): a green box with a word, so it
+      // reads as what to buy now, not as items you hold or the start
+      return `<div class="deadshop" title="Dead: buy now (${esc(out.map((i) => k.recipes[i]?.[0] ?? i).join(", "))})${eng ? "" : `, ${Math.round(left)} gold left`}"><span class="lbl">${ico("up")} Buy now</span>${out.map(pic).join("")}</div>`;
     })();
     const shown = p.path.map((it, i) => {
       // engine 1.4.13 (swapsInPath): the swap is in the path itself, in the slot its buyers usually take it
@@ -1167,6 +1251,23 @@
       const have = (pid) => { const j = left.indexOf(pid); if (j >= 0) { left.splice(j, 1); return rec[pid]?.[1] ?? 0; } return (rec[pid]?.[2] ?? []).reduce((t, c) => t + have(c), 0); };
       return Math.min(1, (rec[id][2] ?? []).reduce((t, c) => t + have(c), 0) / total);
     };
+    // Past 100% crit, the order to sell the crit items you own in (Nico 2026-12-04: "to know which to sell if
+    // overcapped"; simulator, research/crit-overcap/crit_sell_order.py): a small number on each, 1 = sell first.
+    // Against a tanky team (the engine's "Vs high health" trigger), its proven items (Lord Dominik's) go to the back:
+    // Giant Slayer can't be replaced there (Nico 2026-12-04; simulator 5-tank fights and archive agree).
+    /** @type {Set<number>} */
+    let keep = new Set();
+    try {
+      if (k && E.triggers(k, fitData ?? null, game.enemies ?? [])?.["Vs high health"]) {
+        const pv = E.PROVEN.find((x) => x.when === "Vs high health")?.items;
+        if (Array.isArray(pv)) keep = new Set(pv);
+      }
+    } catch { /* an older engine without the trigger keeps the plain order */ }
+    /** @type {number[]} */
+    const ranked = (/** @type {{ critSell?: number[] } | undefined} */ (champ)?.critSell ?? []).filter((i) => owned.has(i));
+    const ownCrit = [...ranked.filter((i) => !keep.has(i)), ...ranked.filter((i) => keep.has(i))];
+    /** @type {Map<number, number>} */
+    const sellN = ((game.stats ?? [])[0] ?? 0) >= 0.995 && ownCrit.length >= 2 ? new Map(ownCrit.map((i, j) => [i, j + 1])) : new Map();
     /** @param {number} n */
     const ord = (n) => `${n}${n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th"}`;
     let n = 0;
@@ -1181,7 +1282,17 @@
       // The item being built, in place (Nico 2026-11-24, as PC 1.26.9): arrow, gold ring, a bar for the parts you own.
       const nx = st === " nx";
       const bar = nx ? `<i class="pbar"><b data-style="width:${Math.round(partsOwned(itemId(it.icon ?? "")) * 100)}%"></b></i>` : "";
-      return `<div class="slot${st}${sw ? " sw" : ""}" title="${esc([`${nx ? "Building: " : ""}${it.name} · ${why}`, does ? "" : whatItDoes("items", itemId(it.icon ?? ""))].filter(Boolean).join("\n"))}">${nx ? ico("down", "arr") : ""}<img src="${src(it.icon ?? "")}" alt="" data-drop>${bar}<span>${lbl}</span></div>`;
+      // An item an augment you took put on the path (engine 1.4.71 opened; Nico 2026-12-04: "Rare items are too small
+      // in app"): a gold ring with that augment's icon on its corner, so it reads without hovering. Dashed when projected.
+      const op = (p.opened ?? []).find((o) => o.id % 10000 === itemId(it.icon ?? "") % 10000);
+      const opCls = op && st !== " own" ? ` op${op.projected ? " proj" : ""}` : "";
+      const opBadge = op && opCls ? `<img class="opaug" src="${SITE}/icons/augments/${op.by}.webp" alt="" data-drop>` : "";
+      // The next item's ranked options (engine 1.4.71 nextAlts; Nico 2026-12-04: "show multiple item options for next
+      // item ranked by recommendation"): small icons under it, best first, name on hover.
+      const sn = sellN.get(itemId(it.icon ?? "") % 10000);
+      const sell = sn ? `<b class="csell${sn === 1 ? " first" : ""}" title="${sn === 1 ? "Past 100% crit: sell this one first" : `Past 100% crit: sell order ${sn}`}">${sn}</b>` : "";
+      const alts = nx && p.nextAlts?.length ? `<i class="alts">${p.nextAlts.map((x, j) => `<img src="${src(x.icon ?? "")}" alt="" title="${esc(`Option ${j + 2}: ${x.name}`)}" data-drop>`).join("")}</i>` : "";
+      return `<div class="slot${st}${sw ? " sw" : ""}${opCls}" title="${esc([`${nx ? "Building: " : ""}${it.name} · ${why}`, does ? "" : whatItDoes("items", itemId(it.icon ?? ""))].filter(Boolean).join("\n"))}">${nx ? ico("down", "arr") : ""}<img src="${src(it.icon ?? "")}" alt="" data-drop>${opBadge}${sell}${bar}<span>${lbl}</span>${alts}</div>`;
     };
     const tiles = shown.map(tile).join("");
     // Swaps already sit in the path (dashed ring, reason on hover). Other options: icons only, reason on hover.
@@ -1199,25 +1310,63 @@
     const bpIcon = (b) => b.kind === "augment" ? augIco(b.id) : itemImg(b.id);
     // Not for an item already in the path (penSecond moves pen there itself, labelled "Vs MR" or "Vs armor").
     const bps = (p.breakpoints ?? []).filter((b) => b.passed && !(b.kind === "item" && inPath.has(b.id))).slice(0, 2).map((b) => `<div class="cue green" title="${esc(`${b.why} (estimated, simulator math)`)}">${bpIcon(b)} Vs ${b.stat === "mr" ? "MR" : b.stat === "hp" ? "HP" : "armor"}</div>`).join("");
+    const changed = notePathChange(/** @type {CompGame} */ (game), getTaken(game), p.path.map((x) => itemId(/** @type {string} */ (x.icon)) % 10000).filter((i) => !owned.has(i) && !bootIds.has(i)), owned);
     const lines = [
+      changed,
       p.switched ? `<div class="cue gold"${p.switched.because ? ` title="For ${esc(p.switched.because)}"` : ""}>${ico("swap")} ${esc(p.switched.style)}</div>` : "",
       opts ? `<div class="cue gold">${opts}</div>` : "",
       bps,
       // slotFirst: Weapon of Destiny, King Me and Ornn upgrade the first Legendary in slots 1-6.
+      // masterworkOrder (Ornn, levels 13-17): teammates in the order to forge their Masterwork for (projected)
+      p.masterworkOrder?.length ? `<div class="cue blue" title="${esc(`Masterwork order: ${p.masterworkOrder.map((r) => `${r.champ} (${r.item.name})`).join(" > ")}. Biggest simulated gain from +1,000 gold of the slot-1 item's stats first (projected).`)}">${ico("up")} ${p.masterworkOrder.map((r) => `<img class="ii" src="${SITE}/icons/champions/${esc(r.champ)}.webp" alt="" data-drop><img class="ii" src="${src(r.item.icon ?? "")}" alt="" data-drop>`).join(" › ")}</div>` : "",
       p.slotCue ? `<div class="cue blue" title="${esc(`${p.slotCue.why}${p.slotCue.estimated ? " (estimated pick)" : ""}`)}">${p.slotCue.item.icon ? `<img class="ii" src="${src(p.slotCue.item.icon)}" alt="" data-drop>` : ""} → slot 1</div>` : "",
     ].join("");
+    // the green box already says what to buy: the small buy cue would repeat it
+    const tipShown = deadShop ? tipLines.filter((t) => ACT[t.kind] && t.kind !== "buy" && (t.kind !== "skill" || skillCue)).slice(0, 2).map((t) => `<div class="cue ${tone(t)}" title="${esc(t.text)}">${tipHtml(t)}</div>`).join("") : tip;
     box.innerHTML = `<div class="box${shop ? " now" : ""}">
+      ${startBox(champ, k)}
       ${deadShop}
       <div class="path">${tiles}</div>
       ${lines}
-      ${tip}</div>`;
+      ${tipShown}</div>`;
   }
 
+  // What to start with, at the top of the Items box until the first buy and the first 3 minutes (Nico 2026-12-06:
+  // "starting items were still too small and could be confused for components showing before purchased"): big icons
+  // with their names in a blue box labelled Start, unlike the green Buy now box. The first augment can change the
+  // start (Upgrade Stormsurge: Hextech Alternator), and extra gold goes on the first item's parts (engine goldFill).
+  /** @param {any} champ @param {any} k */
+  function startBox(champ, k) {
+    const g = /** @type {CompGame} */ (game);
+    if (!champ || bought(g) || (g.t ?? 0) >= 180) return "";
+    const b = (champ.builds ?? []).length > 1 ? { ...champ, ...champ.builds[0] } : champ;
+    /** @type {{ start: CompNamed[], augment: number | null, rich?: boolean, filled?: boolean }} */
+    const st = E.startFor ? E.startFor(b, getTaken(g), g.gold, k) : { start: b.start ?? [], augment: null };
+    if (!st.start.length) return "";
+    const src = (/** @type {string | null | undefined} */ u) => (u?.startsWith("http") ? u : SITE + (u ?? ""));
+    const why = st.filled ? "You have extra gold: spend it on these parts" : st.augment ? "Changed by your first augment" : st.rich ? "You have extra gold to start" : "Buy these first";
+    return `<div class="startbox" title="${why}"><span class="lbl">Start</span>${st.start.map((it) => `<span class="st"><img src="${src(it.icon)}" alt="" data-drop><span>${esc(it.name)}</span></span>`).join("")}</div>`;
+  }
+
+  // The loading screen (Nico 2026-12-06: "See if build can already adjust based on enemy loading screen"): the
+  // client knows both teams before the game's own data answers, so the build is planned against them from the start.
+  // Champion ids, named as in champion select; replaced by the first in-game read.
+  window.showLoading = async ({ mine, allies = [], enemies = [] }) => {
+    const d = await loadFit();
+    const byId = Object.fromEntries(Object.entries(d?.ids ?? {}).map(([a, id]) => [id, a]));
+    const champ = byId[mine];
+    if (!champ || (viewNow === "game" && !game?.loading)) return;
+    const row = (/** @type {number} */ id) => ({ champ: byId[id], items: [], level: 1 });
+    window.showGame({ loading: true, t: 0, champ, level: 1, dead: false, items: [], gold: 0,
+      enemies: enemies.filter((id) => byId[id]).map(row), allies: allies.filter((id) => byId[id]).map(row) });
+  };
   window.showGame = (g) => {
     viewNow = "game";
-    const prev = game;
+    // the loading-screen view isn't a game read: nothing in it was bought or picked
+    const prev = game?.loading ? null : game;
     game = g;
-    if (!prev || prev.champ !== g.champ) { calls = []; appCall = null; }
+    if (!prev || prev.champ !== g.champ) { calls = []; appCall = null; forgedAt = -Infinity; }
+    else if (!g.dead && !prev.dead && (g.t ?? 0) >= 60 && Array.isArray(prev.items) && (g.items ?? []).some((i) => !prev.items.includes(i))) forgedAt = g.t ?? 0;
     else if (Array.isArray(prev.items) && Array.isArray(g.items)) {
       const left = [...prev.items];
       for (const i of g.items) { const j = left.indexOf(i); if (j >= 0) left.splice(j, 1); else if (calls.length < 60) {
@@ -1257,9 +1406,8 @@
     for (const l of AUGMENT_LEVELS) if (l <= g.level && reached[l] === undefined) { reached[l] = prev ? g.t : 0; if (prev && l > 1) owed++; }
     // Back from the dead: the shop was open, so any owed screen came, even if the reading missed it.
     if (prev?.dead && !g.dead) { if (!sawOffer && !offer.length) owed = 0; sawOffer = false; }
-    // Lit while an offer is on screen or a screen is owed; "waiting" while alive (it comes at the next death).
-    const waiting = owed > 0 && !offer.length && !g.dead;
-    const pickNow = offer.length > 0 || owed > 0;
+    // Every augment taken: no screen is owed (Janna 18:50, level 18, all 4 taken, read "Pick now").
+    if (getTaken(g).length >= AUGMENT_LEVELS.length) owed = 0;
     const head0 = /** @type {HTMLElement} */ (document.getElementById("head")); // the hero's line, drawn above
     head0.textContent = `In game · ${clock(g.t)} · Level ${g.level}${g.dead ? " · Dead: shop now" : ""}`;
     head0.classList.toggle("now", !!g.dead);
@@ -1273,27 +1421,38 @@
       ${l.surrender ? `<div class="box yes" title="A new game is worth more than this one now.">Surrender: yes</div>` : ""}` : "";
     // Redrawn only when it changes, to keep the window's work small during a game.
     if (ff.lastHtml !== ffHtml) { ff.lastHtml = ffHtml; ff.innerHTML = ffHtml; }
-    const head = /** @type {HTMLElement} */ (document.getElementById("augHead")); // drawn with the view
-    head.textContent = waiting ? "Augment at your next death" : pickNow ? (OWNER ? "Pick now" : "Augment offer") : "Augments";
-    head.classList.toggle("now", pickNow);
+    setAugHead();
     // Only what the item advice reads: attack speed near its cap and ability haste from 100 (in steps of 10), so a
     // buff that ticks attack speed up and down doesn't redraw the items every two seconds.
     /** @param {CompGame} x */
-    const key = (x) => JSON.stringify([x.champ, x.items, x.dead, x.t < 60, x.t >= 600, x.enemies, x.skills, x.level, x.stats && [x.stats[0] >= 0.995, x.stats[1] >= 4.5, x.stats[2] >= 100 ? Math.floor(x.stats[2] / 10) : 0], x.dead && Math.round((x.gold ?? 0) / 100)]);
+    const key = (x) => JSON.stringify([x.champ, x.items, x.dead, x.t < 60, x.t >= 600, x.enemies, x.skills, x.level, x.stats && [x.stats[0] >= 0.995, x.stats[1] >= 4.5, x.stats[2] >= 100 ? Math.floor(x.stats[2] / 10) : 0], x.dead && Math.round((x.gold ?? 0) / 100),
+      // Ornn's Living Forge: redraw when it comes ready, and as gold changes while it is
+      x.champ.toLowerCase() === "ornn" && !x.dead && (x.t ?? 0) >= 60 && (x.t ?? 0) - forgedAt >= 120 && Math.round((x.gold ?? 0) / 100)]);
     if (setOffer(g.offer)) renderAugments();
     if (!prev || key(prev) !== key(g)) renderItems();
     // Before the first buy, extra gold (the Debonair headliner pays gold per augment pick) can change the start.
-    if (!bought(g) && prev && Math.round((prev.gold ?? 0) / 50) !== Math.round((g.gold ?? 0) / 50)) renderQuick();
+    if (!bought(g) && prev && Math.round((prev.gold ?? 0) / 50) !== Math.round((g.gold ?? 0) / 50)) renderItems();
   };
 
   // The offer changed (read off the screen the moment it did): re-rank right away instead of at the next update.
   window.showOffer = (ids) => {
     if (setOffer(ids) && game) {
       renderAugments();
-      const h = document.getElementById("augHead");
-      if (h && offer.length) { h.textContent = OWNER ? "Pick now" : "Augment offer"; h.classList.add("now"); }
+      setAugHead();
     }
   };
+
+  // The augments heading: "Pick now" only while augment cards are on screen (2026-12-05 screen pass: it read "Pick now"
+  // over no cards right after a pick, Aurora 0:23, and with all four taken, Janna 18:50). A screen owed while dead
+  // whose cards aren't read: "Pick your augment in game"; owed while alive: at the next death; else "Augments".
+  function setAugHead() {
+    const head = document.getElementById("augHead");
+    if (!head || !game) return;
+    const taken = getTaken(game);
+    const cards = offer.some((id) => !taken.includes(id)); // the cards the offer box draws (onOffer)
+    head.textContent = cards ? (OWNER ? "Pick now" : "Augment offer") : owed > 0 ? (game.dead ? "Pick your augment in game" : "Augment at your next death") : "Augments";
+    head.classList.toggle("now", cards || owed > 0);
+  }
 
   // The app saw which card you clicked as the offer closed: that's your pick. It re-ranks the rest and re-plans the
   // items around it, with nothing to tap (Nico 2026-11-24: no taps in game).
@@ -1305,6 +1464,7 @@
     setTaken(game, [...t, id]);
     renderAugments();
     renderItems();
+    setAugHead();
   };
 
   // The HUD's augment icons showed this round's pick (the card screen missed it, or `replaced` was marked wrongly).
@@ -1316,6 +1476,7 @@
     setTaken(game, [...t, id]);
     renderAugments();
     renderItems();
+    setAugHead();
   };
 
   // Bought anything yet (Poro-Snax, which ARAM hands out, doesn't count)?
@@ -1334,15 +1495,10 @@
     const b = planSkills ? { ...b0, ...planSkills } : b0;
     /** @param {string | null | undefined} u */
     const src = (u) => (u?.startsWith("http") ? u : SITE + (u ?? ""));
-    // The first augment can change the start (Upgrade Stormsurge: Hextech Alternator), as the engine says.
-    // With extra gold (Debonair, Upgrade augments) the rest goes on the first item's parts (engine goldFill).
-    const k = await loadKinds();
-    /** @type {{ start: CompNamed[], augment: number | null, rich?: boolean, filled?: boolean }} */
-    const st = E.startFor ? E.startFor(b, getTaken(game), bought(game) ? undefined : game.gold, k) : { start: b.start ?? [], augment: null };
+    // The start moved to the top of the Items box (startBox, Nico 2026-12-06).
     box.innerHTML = `<div class="quick">
       <div class="keys"${b.skillSplit ? ` title="${b.skillSplit.weak ? "Your pick, weaker evidence" : "Your pick, estimated"}"` : ""}>${b.skillSplit ? `<span class="key">${esc(b.skillSplit.first)}</span><span class="why">to ${b.skillSplit.points}, then</span>` : ""}${(b.skills ?? []).map((k, i) => `${i ? `<span class="why">›</span>` : ""}<span class="key">${esc(k)}</span>`).join("")}</div>
       ${flashOrder(b.spells ?? []).map((sp) => `<span class="spell" title="${esc([sp.name, spellWhyText(c.spellWhy, c.name)].filter(Boolean).join("\n"))}"><img src="${src(sp.icon)}" alt=""></span>`).join("")}
-      ${st.start.length ? `<span class="spell"${st.filled ? ` title="You have extra gold: spend it on these parts"` : st.augment ? ` title="Changed by your first augment"` : st.rich ? ` title="You have extra gold to start"` : ""}>Start ${st.start.map((it) => `<img src="${src(it.icon)}" alt="${esc(it.name)}" title="${esc(it.name)}" data-drop>`).join("")}</span>` : ""}
     </div>`;
   }
 
@@ -1859,8 +2015,9 @@
     /** @param {string} u */
     const src = (u) => (u.startsWith("http") ? u : SITE + u);
     const items = g.items.filter((i) => (k?.recipes[i % 10000]?.[1] ?? 0) >= 1000);
-    const itemRow = prefix && items.length
-      ? `<div class="bigs">${items.map((i) => `<img src="${src(prefix + (i < 10000 ? 220000 + i : i) + ".png")}" data-alt="${src(prefix + (i % 10000) + ".png")}" alt="${esc(k?.recipes[i % 10000]?.[0] ?? "")}" title="${esc(k?.recipes[i % 10000]?.[0] ?? `#${i}`)}" data-drop>`).join("")}</div>`
+    { const ic = /** @type {{ icons?: Record<string, string> } | null} */ (k)?.icons; if (ic) itemIcons = ic; }
+    const itemRow = (prefix || Object.keys(itemIcons).length) && items.length
+      ? `<div class="bigs">${items.map((i) => `<img src="${exactIcon(i) || src(prefix + (i < 10000 ? 220000 + i : i) + ".png")}" data-alt="${exactIcon(i) ? "" : src(prefix + (i % 10000) + ".png")}" alt="${esc(k?.recipes[i % 10000]?.[0] ?? "")}" title="${esc(k?.recipes[i % 10000]?.[0] ?? `#${i}`)}" data-drop>`).join("")}</div>`
       : "";
     const augs = g.taken.length
       ? `<div class="bigs">${g.taken.map((id) => `<span class="big aug" data-r="${p?.augments?.[id]?.[1] ?? ""}" title="${esc(p?.augments?.[id]?.[0] ?? `#${id}`)}">${augIcon(id)}</span>`).join("")}</div>`

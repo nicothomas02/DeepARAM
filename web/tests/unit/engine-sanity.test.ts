@@ -7,6 +7,7 @@ import { GET as picksGET } from "@/app/data/augment-picks.json/route";
 import { GET as fitGET } from "@/app/data/team-fit.json/route";
 import { plan, itemId, ownedId, typeSwitchAlone, BACK_TO_BASICS, type Fit, type Kinds, type OverlayChamp, type Picks, type GameState } from "@/lib/engine/build-engine";
 import augmentItems from "@/data/augment-items.json";
+import { feed } from "./feed";
 
 // Sanity flags on real archived games (Nico 2026-11-28: "test all past matches to find issues"). Each check is a
 // generic rule about the item, the kit and the augments, not a list of cases. ENGINE_SANITY_STEPS = the private steps file
@@ -64,8 +65,8 @@ function synth(champs: OverlayChamp[], k: Kinds, picks: Picks): Raw[] {
 
 describe.skipIf(!FILE)("engine sanity on real archived games", () => {
   it("flags nonsensical recommendations", async () => {
-    const champs = ((await overlayGET().json()) as { champions: OverlayChamp[] }).champions;
-    const k = (await kindsGET().json()) as Kinds, picks = (await picksGET().json()) as Picks & { styles?: Record<string, string[]>; builds?: Record<string, [string, number, number[], number[], number[], number[]?][]> }, fit = (await fitGET().json()) as Fit;
+    const champs = ((await feed(overlayGET)) as { champions: OverlayChamp[] }).champions;
+    const k = (await feed(kindsGET)) as Kinds, picks = (await feed(picksGET)) as Picks & { styles?: Record<string, string[]>; builds?: Record<string, [string, number, number[], number[], number[], number[]?][]> }, fit = (await feed(fitGET)) as Fit;
     const byId = new Map(champs.map((c) => [c.id.toLowerCase(), c]));
     // each champion's resource (Data Dragon partype: Mana, Energy, Fury, None...)
     const ddDir = join(process.cwd(), "public/assets/dd");

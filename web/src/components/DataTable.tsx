@@ -10,7 +10,7 @@ import championIds from "@/data/champion-ids.json";
 import { hintFor } from "@/lib/glossary";
 import { T, useNames, useT } from "./I18n";
 import BuildBadges from "./BuildBadges";
-import { ARCH_LABEL } from "@/lib/build-labels";
+import { ARCH_LABEL, STYLE_ICON } from "@/lib/build-labels";
 import { EmptyState } from "@/components/EmptyState";
 import DeepScore from "./DeepScore";
 import WinRate, { NextPatch, Sampled } from "./WinRate";
@@ -33,6 +33,8 @@ export type Column = {
   sortKey?: string;
   /** Explains the column; shown on hover and to screen readers. */
   hint?: string;
+  /** Row key that, when set, marks this number amber: few games behind it (the Tier List's pick rate). */
+  fewKey?: string;
   /** For "pct" win-rate and "pts" win-rate-boost columns: the row key holding the estimated games behind it, for
    *  its 95% range and a low-sample tag (components/WinRate.tsx). */
   gamesKey?: string;
@@ -43,6 +45,11 @@ export type Column = {
   /** For "champion" columns: the row key holding a build style (the Tier List's build rows, "ap"): its name shows after
    *  the champion's, and the link opens the champion page on that build's tab (?build=). */
   buildKey?: string;
+  /** For "champion" columns: the row key holding the build style every row names after the champion ("tank"); a split
+   *  build row's is its build. Without it, only build rows name a style. */
+  styleKey?: string;
+  /** For "champion" columns: the row key holding "AP" or "AD" when the style doesn't already say it (tank Mordekaiser). */
+  damageKey?: string;
   /** For "champion" columns: the row key holding its build badges, comma-separated ("tech", "low"; lib/build-badges.ts). */
   badgeKey?: string;
   /** For "tags" columns: the colour and meaning of each tag (the cell holds them comma-separated). */
@@ -107,6 +114,9 @@ const ORDER = ["S", "A", "B", "C", "D"];
 /** Hover on a patch-day mark (components/ChampionTiers.tsx patchDay). */
 export const PATCH_MARK_WHY = "Changed in the new patch. Its numbers here are still from the last patch.";
 /** Hover on a Tier List build row's label (lib/tiers.ts SPLIT_GAP). */
+export const FEW_GAMES_WHY = "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.";
+export const MAIN_STYLE_WHY =
+  "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.";
 export const BUILD_ROW_WHY = "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.";
 
 /** Hover on a borderline tier (lib/tiers.ts tierEdges). */
@@ -274,6 +284,40 @@ function ItemSet({ names, icons, hrefs }: { names: string; icons: string; hrefs:
 }
 
 // A champion's name opens its page (on one build's tab for a build row).
+// What follows a champion's name, on one wrapping line: its build style (with AP or AD when the style doesn't say it),
+// then its build badges and patch-day mark. Each mark is one chip, so Less played no longer pushes the style onto a line
+// of its own on phones (Nico 2026-12-04).
+function NameMarks({ row: r, col: c }: { row: Row; col: Column }) {
+  const t = useT("tables");
+  const style = (c.styleKey && r[c.styleKey]) || (c.buildKey && r[c.buildKey]) || null;
+  const split = !!(c.buildKey && r[c.buildKey]);
+  const dmg = c.damageKey && r[c.damageKey] ? String(r[c.damageKey]) : null;
+  const badges = c.badgeKey && r[c.badgeKey] ? String(r[c.badgeKey]) : null;
+  const mark = c.markKey && (r[c.markKey] === "buff" || r[c.markKey] === "nerf") ? String(r[c.markKey]) : null;
+  if (!style && !dmg && !badges && !mark) return null;
+  return (
+    <span className="name-marks">
+      {(style || dmg) && (
+        <small className="build-mark" title={t(split ? BUILD_ROW_WHY : MAIN_STYLE_WHY)}>
+          {style && STYLE_ICON[String(style)] && (
+            // eslint-disable-next-line @next/next/no-img-element -- a small local icon
+            <img className="mark-style" src={STYLE_ICON[String(style)]} alt="" width={12} height={12} />
+          )}
+          {dmg && <T ns="champions">{dmg}</T>}
+          {dmg && style && " "}
+          {style && <T ns="champions">{ARCH_LABEL[String(style)] ?? String(style)}</T>}
+        </small>
+      )}
+      {badges && <BuildBadges badges={badges} />}
+      {mark && (
+        <small className={`patch-mark patch-mark-${mark}`} title={t(PATCH_MARK_WHY)}>
+          {t(mark === "buff" ? "Buffed" : "Nerfed")}
+        </small>
+      )}
+    </span>
+  );
+}
+
 function Champion({ id, build }: { id: string; build?: string }) {
   const name = useNames()("champions", id, NAMES[id] ?? id.replace(/([a-z])([A-Z])/g, "$1 $2"));
   const named = <Named key={id} src={`/icons/champions/${id}.webp`} name={name} />;
@@ -347,7 +391,11 @@ export default function DataTable({
   searchKey,
   searchLabel = "Search",
   urlTab,
+  pageSize = PAGE,
 }: {
+  /** Rows shown before "Show more"; a large number shows every row (the Tier List, Nico 2026-12-05: "default tier list to
+   *  loading everything"). */
+  pageSize?: number;
   columns: Column[];
   /** Columns for the tier list's Advanced view; the standard columns are used when absent. */
   advancedColumns?: Column[];
@@ -394,7 +442,7 @@ export default function DataTable({
   const [sort, setSort] = useState(initialSort);
   const [query, setQuery] = useState("");
   const box = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useKept(PAGE, box);
+  const [shown, setShown] = useKept(pageSize, box);
   // The column hints link to the "How rankings work" panel when the page has one (HowRankings.tsx).
   const [hasRankings, setHasRankings] = useState(false);
   useEffect(() => setHasRankings(!!document.getElementById(RANKINGS_ID)), []);
@@ -478,7 +526,7 @@ export default function DataTable({
       value={query}
       onChange={(e) => {
         setQuery(e.target.value);
-        setShown(PAGE);
+        setShown(pageSize);
         share({ q: e.target.value.trim() || null });
       }}
     />
@@ -533,21 +581,15 @@ export default function DataTable({
               <tr key={rowKeys.get(r) ?? i}>
                 <td className="num muted-cell rank-col">{i + 1}</td>
                 {columns.map((c) => (
-                  <td key={c.key} className={cls(c, cellClass(c, r[c.key]))}>
+                  <td
+                    key={c.key}
+                    className={cls(c, cellClass(c, r[c.key])) + (c.fewKey && r[c.fewKey] ? " few-games" : "")}
+                    title={c.fewKey && r[c.fewKey] ? t(FEW_GAMES_WHY) : undefined}
+                  >
                     {c.format === "champion" ? (
                       <>
                         <Champion id={String(r[c.key])} build={c.buildKey && r[c.buildKey] ? String(r[c.buildKey]) : undefined} />
-                        {c.buildKey && r[c.buildKey] && (
-                          <small className="build-mark" title={t(BUILD_ROW_WHY)}>
-                            <T ns="champions">{ARCH_LABEL[String(r[c.buildKey])] ?? String(r[c.buildKey])}</T>
-                          </small>
-                        )}
-                        {c.badgeKey && r[c.badgeKey] && <BuildBadges badges={String(r[c.badgeKey])} />}
-                        {c.markKey && (r[c.markKey] === "buff" || r[c.markKey] === "nerf") && (
-                          <small className={`patch-mark patch-mark-${r[c.markKey]}`} title={t(PATCH_MARK_WHY)}>
-                            {t(r[c.markKey] === "buff" ? "Buffed" : "Nerfed")}
-                          </small>
-                        )}
+                        <NameMarks row={r} col={c} />
                       </>
                     ) : c.format === "mates" ? (
                       <Mates cell={String(r[c.key] ?? "")} pts={pts} />

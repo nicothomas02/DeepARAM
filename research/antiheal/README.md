@@ -72,3 +72,9 @@ still cuts 50%.
 - Simulator with enemies hitting back agrees on the group (melee 0.93 vs ranged 0.86 enemies hit at once) but not
   per champion (rank agreement 0.04 with real reach), so it stays out of the score.
 - Not measurable: whether the hit landed on a shielded enemy (the saved games carry no shield totals).
+
+## Heal profile (2026-12-06, used by the engine)
+`heal_profile.py` -> `web/src/data/heal-profile.json`: each champion's median healing per minute (totalHeal, heals on
+allies included) in the owner archive, and the cut for "heals a lot" (80th percentile of champions). The engine's
+kitHealers rule counts an enemy at or above the cut as a healer even with no sustain item (Nico 2026-12-06: Sylas W and
+Illaoi healed a lot with no healing augments, and the Morgana build never offered anti-heal).

@@ -67,5 +67,17 @@
  "Patch {patch}": "Patch {patch}",
  "{n} champions, miss {mae} pts against {base}, {in95}% in range": "{n} champions, απόκλιση {mae} μον. έναντι {base}, {in95}% εντός εύρους",
  "All patches": "Όλα τα patches",
- "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "Patch {patch}: η πρόβλεψη για 1 champion αποθηκεύτηκε. Το αποτέλεσμα έρχεται μετά από μια εβδομάδα παιχνιδιών (ημέρα {day} από {of})."
+ "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "Patch {patch}: η πρόβλεψη για 1 champion αποθηκεύτηκε. Το αποτέλεσμα έρχεται μετά από μια εβδομάδα παιχνιδιών (ημέρα {day} από {of}).",
+ "Niche:": "Εξειδικευμένο:",
+ "Main": "Κύριο",
+ "Default build": "Προεπιλεγμένο build",
+ "projected to beat the default": "αναμένεται να ξεπεράσει το προεπιλεγμένο",
+ "gains on the default": "κερδίζει έδαφος έναντι του προεπιλεγμένου",
+ "loses ground to the default": "χάνει έδαφος από το προεπιλεγμένο",
+ "Next patch's builds": "Τα builds του επόμενου patch",
+ "projected": "εκτίμηση",
+ "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.": "Τα builds κάθε champion, όπως τα δείχνει η σελίδα του, ξανατρέχουν στον προσομοιωτή με τα νούμερα του δοκιμαστικού διακομιστή. Ο αριθμός είναι η αλλαγή του προεπιλεγμένου build στις ομαδικές μάχες· οι γραμμές δείχνουν ποια builds μετακινούνται μεταξύ τους.",
+ "No champion's builds move by more than 1% on the test server's numbers.": "Κανενός champion τα builds δεν αλλάζουν πάνω από 1% με τα νούμερα του δοκιμαστικού διακομιστή.",
+ "1 more champion is reached by a change, but its builds move by less than 1%.": "Μια αλλαγή αγγίζει ακόμη 1 champion, αλλά τα builds του αλλάζουν λιγότερο από 1%.",
+ "{n} more champions are reached by a change, but their builds move by less than 1%.": "Μια αλλαγή αγγίζει ακόμη {n} champions, αλλά τα builds τους αλλάζουν λιγότερο από 1%."
 }

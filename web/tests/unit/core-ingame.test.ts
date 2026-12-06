@@ -8,6 +8,7 @@ import * as today from "@/lib/engine/build-engine";
 // CORE_SIM_VARIANT = absolute path of an uncommitted engine copy with one line changed, e.g. the "loose core" run:
 //   const coreLen = Math.min(<today>, picked.list.filter((x) => owned.has(ownedId(itemId(x.icon)))).length + 1);
 import type { OverlayChamp, Kinds, Picks, Fit, GameState } from "@/lib/engine/build-engine";
+import { feed } from "./feed";
 
 // In-game behavior with and without a fixed core (Nico 2026-11-28: "any other aspects of core items?"). Simulated
 // games follow the engine: augments at levels 1/7/11/15 drawn from the champion's pool, a buy of Next at levels
@@ -17,14 +18,13 @@ import type { OverlayChamp, Kinds, Picks, Fit, GameState } from "@/lib/engine/bu
 const rnd = (s: number) => () => ((s = (s * 1103515245 + 12345) % 2147483648) / 2147483648);
 describe.skipIf(!process.env.CORE_SIM)("core in-game behavior", () => {
   it("compares variants", async () => {
-    const champs = ((await overlayGET().json()) as { champions: OverlayChamp[] }).champions;
-    const k = (await kindsGET().json()) as Kinds, picks = (await picksGET().json()) as Picks, fit = (await fitGET().json()) as Fit;
+    const champs = ((await feed(overlayGET)) as { champions: OverlayChamp[] }).champions;
+    const k = (await feed(kindsGET)) as Kinds, picks = (await feed(picksGET)) as Picks, fit = (await feed(fitGET)) as Fit;
     const variants: Record<string, typeof today.plan> = { today: today.plan };
     if (process.env.CORE_SIM_VARIANT) variants.loose = (await import(/* @vite-ignore */ process.env.CORE_SIM_VARIANT)).plan;
     const byId = new Map(champs.map((c) => [c.id, c]));
     const ids = (l?: { icon: string | null }[]) => (l ?? []).map((x) => today.itemId(x.icon)).filter((i) => i > 0);
     const teams = [["Malphite", "Leona", "Jinx", "Lux", "Darius"], ["Soraka", "Ahri", "Ezreal", "Garen", "Brand"]];
-    const boots = new Set(k.boots);
     const out: Record<string, Record<string, number>> = {};
     const per: Record<string, Record<string, string>> = {};
     for (const [vn, plan] of Object.entries(variants)) {

@@ -32,6 +32,8 @@ interface CompLive {
 
 /** showGame: one update during a game (companion.rs live_game). */
 interface CompGame {
+  /** The loading-screen view (companion.rs loading_game): the teams only, before the game's own data answers. */
+  loading?: boolean;
   t: number;
   champ: string;
   level: number;
@@ -41,6 +43,8 @@ interface CompGame {
   enemies?: CompEnemy[];
   allies?: { champ: string; items?: number[]; level: number }[];
   gold?: number;
+  /** Elixirs running now (item ids), for the shop advice. */
+  elixirs?: number[];
   stats?: number[];
   skills?: number[];
   offer?: number[];
@@ -345,6 +349,7 @@ interface Window {
   showPick: (args: CompPickArgs) => Promise<void>;
   setExtraPicks: (x: CompExtraPicks | null) => void;
   showGame: (g: CompGame) => void;
+  showLoading: (args: { mine: number; allies?: number[]; enemies?: number[] }) => Promise<void>;
   showOffer: (ids: number[]) => void;
   autoTaken: (id: number) => void;
   hudTaken: (id: number, replaced: number | null) => void;

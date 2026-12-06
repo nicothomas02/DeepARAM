@@ -67,5 +67,17 @@
  "Patch {patch}": "{patch} 패치",
  "{n} champions, miss {mae} pts against {base}, {in95}% in range": "챔피언 {n}명, 오차 {mae}점(비교 {base}), 범위 안 {in95}%",
  "All patches": "모든 패치",
- "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "{patch} 패치: 챔피언 1명의 예측을 저장했습니다. 결과는 일주일간의 게임 후에 나옵니다({of}일 중 {day}일째)."
+ "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "{patch} 패치: 챔피언 1명의 예측을 저장했습니다. 결과는 일주일간의 게임 후에 나옵니다({of}일 중 {day}일째).",
+ "Niche:": "니치:",
+ "Main": "기본",
+ "Default build": "기본 빌드",
+ "projected to beat the default": "기본 빌드를 앞설 것으로 예상",
+ "gains on the default": "기본 빌드와의 격차를 좁힘",
+ "loses ground to the default": "기본 빌드에 밀림",
+ "Next patch's builds": "다음 패치의 빌드",
+ "projected": "예상",
+ "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.": "각 챔피언 페이지에 나오는 빌드를 테스트 서버 수치로 시뮬레이터에서 다시 돌린 결과입니다. 숫자는 한타에서 기본 빌드의 변화이고, 각 줄은 빌드끼리 어떻게 움직이는지 보여줍니다.",
+ "No champion's builds move by more than 1% on the test server's numbers.": "테스트 서버 수치로는 1% 넘게 바뀌는 챔피언 빌드가 없습니다.",
+ "1 more champion is reached by a change, but its builds move by less than 1%.": "변경이 닿는 챔피언이 1명 더 있지만 빌드 변화는 1% 미만입니다.",
+ "{n} more champions are reached by a change, but their builds move by less than 1%.": "변경이 닿는 챔피언이 {n}명 더 있지만 빌드 변화는 1% 미만입니다."
 }

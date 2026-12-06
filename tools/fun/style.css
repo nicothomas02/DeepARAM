@@ -130,7 +130,8 @@ main > section.result {
 #chart path.area { fill: var(--accent); opacity: 0.1; }
 #chart line.cap { stroke: var(--line); stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
 
-.stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+/* At least two tiles a row on a folded phone (2026-12-05: 130px tiles stacked one per row at 373px). */
+.stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100px, 45%), 1fr)); gap: 8px; }
 .stats div { background: var(--raised); border-radius: var(--r-sm); padding: 10px 12px; min-width: 0; }
 .stats dt { color: var(--muted); font-size: 12.5px; }
 .stats dd { font: 600 1.05rem/1.3 var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
@@ -220,3 +221,10 @@ footer { max-width: 70ch; padding-inline: 4px; }
 .tool b { display: block; font-weight: 600; }
 .tool span span { display: block; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
 .tool .arrow { color: var(--muted); flex: none; }
+
+/* Touch screens say "Tap", mice "Click" (2026-12-05 site sweep). */
+.touch-only { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .touch-only { display: inline; }
+  .mouse-only { display: none; }
+}

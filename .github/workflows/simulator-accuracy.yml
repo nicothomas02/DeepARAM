@@ -56,13 +56,17 @@ jobs:
           python3 - >> "$GITHUB_STEP_SUMMARY" <<'EOF'
           import json
           pts = json.load(open("simulator/analysis/accuracy-weekly.json"))["points"]
-          print("| Date | Commit | Patch | Rank agreement | Role-adjusted | Share error (pts) | Damage taken | Win-gap direction (held out) | Site score |")
-          print("|---|---|---|---|---|---|---|---|---|")
+          print("| Date | Commit | Patch | Rank agreement | Role-adjusted | Share error (pts) | Damage taken | Win-gap direction (held out) | Site score | Reachable (real vs itself) |")
+          print("|---|---|---|---|---|---|---|---|---|---|")
           for p in pts[-8:][::-1]:
               w = p.get("win_gap") or {}
               print(f"| {p['date']} | {p['commit']} | {p['patch']} | {p['spearman']} | {p['role_adjusted']} | {p['mae_points']} | {p['taken']} "
-                    f"| {w.get('direction_agreement', '–')} | {w.get('site_score_direction_agreement', '–')} |")
+                    f"| {w.get('direction_agreement', '–')} | {w.get('site_score_direction_agreement', '–')} "
+                    f"| {(w.get('reachable') or {}).get('direction_agreement', '–')} |")
           EOF
+      - name: Known League bugs still live (wiki), and new bug notes to review
+        # Report only: a reproduced bug whose wiki note is gone may be fixed; drop its reproduction by hand.
+        run: python3 simulator/tools/known_bugs.py --summary "$GITHUB_STEP_SUMMARY" || echo "::warning::Known-bugs check failed"
       - name: Commit the results
         run: |
           git config user.name "github-actions[bot]"

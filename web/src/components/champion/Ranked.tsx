@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- small local icons */
-import { Name, T, TH } from "@/components/I18n";
+import { Name, NameWords, T, TH } from "@/components/I18n";
 import type { Rated } from "@/lib/champion-page";
 import WinRate from "@/components/WinRate";
 import { DeepScoreInline } from "@/components/DeepScore";
@@ -165,9 +165,9 @@ export function ItemIcon({
     <span className="cp-named">
       {img}
       <small aria-hidden="true">
-        <Name kind="items" id={id}>
+        <NameWords kind="items" id={id}>
           {it.name}
-        </Name>
+        </NameWords>
       </small>
     </span>
   );
@@ -301,6 +301,7 @@ export function LaterItems({
   info,
   title = "After the core",
   inBuild = [],
+  picks,
 }: {
   rows: LaterRow[];
   /** `home`: the options shown in this slot (each option once, in its most common slot). */
@@ -310,15 +311,21 @@ export function LaterItems({
   title?: string;
   /** The full build's picks after the core, so each slot row can show which one the build already takes. */
   inBuild?: LaterRow[];
+  /** The path's own item in each slot, counted as the path reads (lib/style-path.ts slotPicks), so a slot row always
+   *  leads with the item the Full build shows there. Without it, each pick goes to the slot it's most bought in. */
+  picks?: Record<number, LaterRow>;
 }) {
-  const built = new Set(inBuild.map((r) => r.items[0]));
+  const built = new Set([...inBuild, ...Object.values(picks ?? {})].map((r) => r.items[0]));
   const placed = new Set<number>();
   const ds = (r: LaterRow) => r.deepScore ?? -Infinity;
-  const shown = (slots ?? []).filter((s) => SLOT_NAMES[s.slot]);
+  const listed = (slots ?? []).filter((s) => SLOT_NAMES[s.slot]);
+  const shown = picks
+    ? [...listed, ...Object.keys(picks).map(Number).filter((n) => SLOT_NAMES[n] && !listed.some((s) => s.slot === n)).map((slot) => ({ slot, items: [] as LaterRow[], home: undefined }))].sort((a, b) => a.slot - b.slot)
+    : listed;
   const bySlot = shown
     .map((s) => {
-      // The build's pick for this slot: the first of its picks bought in this slot, each placed once.
-      const pick = inBuild.find((b) => !placed.has(b.items[0]) && s.items.some((r) => r.items[0] === b.items[0]));
+      // The build's pick for this slot: the path's own (picks), else the first of its picks bought in this slot.
+      const pick = picks ? picks[s.slot] : inBuild.find((b) => !placed.has(b.items[0]) && s.items.some((r) => r.items[0] === b.items[0]));
       if (pick) placed.add(pick.items[0]);
       const options = s.items
         .filter((r) => !built.has(r.items[0]) && (!s.home || s.home.includes(r.items[0])))

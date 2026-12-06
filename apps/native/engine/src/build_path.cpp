@@ -1,7 +1,9 @@
 // build-engine.ts "Enemy team" up to plan(): enemy damage and triggers, situational items, build styles, the augment
 // pull tables, the build switch (pickBuild), later picks, skills, why-best, breakpoints, starts, splits, gated items.
 // One function per TS function, same order of operations (PORTING.md).
+#include <algorithm>
 #include <atomic>
+#include <functional>
 #include <cstddef>
 #include <cmath>
 #include <limits>
@@ -83,7 +85,8 @@ struct Proven {
   const char* trigger;
 };
 const std::vector<Proven>& PROVEN() {
-  static const std::vector<Proven> p{{"Vs magic damage", {2504, 3065, 3111}, false, "magic"}, {"Vs auto attacks", {}, true, "marksmen"}};
+  static const std::vector<Proven> p{{"Vs magic damage", {2504, 3065, 3111}, false, "magic"}, {"Vs auto attacks", {}, true, "marksmen"},
+                                       {"Vs high health", {3036, 6653}, false, "health"}};
   return p;
 }
 const NumSet CC_ITEMS{3111, 3140, 3139, 6035};
@@ -104,6 +107,35 @@ const char* measured_switch(double id) { return id == 1029 ? "onhit" : nullptr; 
 
 /** SUSTAIN_ITEMS.has(id) (counterInCore's healer count, plan.cpp). */
 bool is_sustain_item(double id) { return SUSTAIN_ITEMS.has(id); }
+/** CC_ITEMS.has(id) (which rule a kit swap credits, plan.cpp). */
+bool is_cc_item(double id) { return CC_ITEMS.has(id); }
+
+/** TS healerCount: enemies with a sustain item, or (kitHealers) a champion at or above heal-profile.json's cut. */
+double healer_count(const Val& enemies) {
+  const Val& hp = data("heal-profile");
+  const Val champs = hp.get("champions");
+  const double cut = hp.get("cut").num();
+  const bool on = rule("kitHealers");
+  double n = 0;
+  for (const auto& e : enemies.items()) {
+    if (!e.get("champ").truthy()) continue;
+    bool heals = false;
+    for (const auto& i : arr_or_empty(e.get("items")).items()) if (SUSTAIN_ITEMS.has(base(i.num()))) { heals = true; break; }
+    if (!heals && on) heals = champs.get(key_in_or(champs, js::to_string(e.get("champ")))).num_or(0) >= cut;
+    if (heals) n += 1;
+  }
+  return n;
+}
+
+/** TS allyAntiHeal: an ally holds anti-heal that isn't reactive (Thornmail and Bramble Vest wound only attackers). */
+bool ally_anti_heal(const Val& allies) {
+  static const NumSet reactive{3076, 3075};
+  static const NumSet anti{3076, 3075, 3033, 3123, 3165, 3916, 6609};
+  for (const auto& a : arr_or_empty(allies).items())
+    for (const auto& i : arr_or_empty(a.get("items")).items())
+      if (anti.has(base(i.num())) && !reactive.has(base(i.num()))) return true;
+  return false;
+}
 
 // ---------------------------------------------------------------------------------------------------------------
 // Enemy team
@@ -132,7 +164,7 @@ Val enemy_magic(const Val& k, const Val& enemies) {
   return Val(sum / static_cast<double>(mixes.size()));
 }
 
-Val triggers(const Val& k, const Val& fit, const Val& enemies) {
+Val triggers(const Val& k, const Val& fit, const Val& enemies, const Val& allies) {
   js::Arr list;
   for (const auto& e : enemies.items()) if (e.get("champ").truthy()) list.push_back(e);
   const Val fit_champs = fit.get("champions");
@@ -173,7 +205,8 @@ Val triggers(const Val& k, const Val& fit, const Val& enemies) {
     for (const auto& x : tags(e)) if (x.is_str() && x.str() == "crit") n += 1;
     if (n >= 2) crit += 1;
   }
-  // "Vs healing" (dormant) counts sustain items only (the hand list of healing champions is gone, Nico 2026-11-30)
+  // countTriggers' "Vs healing" counts sustain items only (the hand list went with the champion-specific lists, Nico
+  // 2026-11-30); kitHealers adds champions that heal a lot, measured from the archive (heal-profile.json)
   for (const auto& e : list) if (owns(e, SUSTAIN_ITEMS)) healers += 1;
   for (const auto& e : list) if (arch_has(e, "Enchanter") || owns(e, SHIELD_ITEMS)) shielders += 1;
   for (const auto& e : list) if (arch_has(e, "Marksman")) marksmen += 1;
@@ -197,11 +230,30 @@ Val triggers(const Val& k, const Val& fit, const Val& enemies) {
       {"Vs heavy crowd control", rule("ccCounters") && count(CATCH) >= 3 ? n(count(CATCH), "lock you down") : ""},
   });
   if (!shield_aug.empty()) proven.set("Vs shields", shield_aug);
+  // shieldReaver: 2+ enemies who shield light it too (the count alone stays dormant under countTriggers)
+  else if (rule("shieldReaver") && shielders >= 2) proven.set("Vs shields", n(shielders, "shield themselves or allies"));
+  // hpCounters: the enemy team's health over the breakpoints cut (as breakpoints())
+  {
+    std::string hp_why;
+    if (rule("hpCounters")) {
+      const auto st = enemy_stats(Val(list));
+      if (st) {
+        const double v = js::math_round(st->got[0]), cut = js::math_round(st->usual[0] * data("breakpoints").get("cut").get("hp").num());
+        if (v >= cut) hp_why = "Enemy health about " + js::num_str(v) + " (tanky from " + js::num_str(cut) + ").";
+      }
+    }
+    proven.set("Vs high health", hp_why);
+  }
+  // kitHealers: 2+ enemies who heal a lot (kit or sustain item) and no ally applying anti-heal often
+  if (rule("kitHealers")) {
+    const double h = healer_count(Val(list));
+    if (h >= 2 && !ally_anti_heal(allies)) proven.set("Vs healing", n(h, "heal a lot"));
+  }
   if (!rule("countTriggers")) return proven;
   Val out = js::spread(proven);
   out.set("Vs tanks", tanky >= 2 ? n(tanky, tanky == 1 ? "is tanky" : "are tanky") : "");
   out.set("Vs burst", count(BURSTY) >= 2 ? n(count(BURSTY), "deal burst damage") : "");
-  out.set("Vs healing", healers >= 2 ? n(healers, "heal a lot") : "");
+  out.set("Vs healing", js::or_(proven.get("Vs healing"), Val(healers >= 2 ? n(healers, "heal a lot") : "")));
   out.set("Vs physical damage", has_magic && magic <= 0.35 ? "Enemy damage is about " + pct(1 - magic) + " physical." : "");
   out.set("Vs mixed damage", has_magic && magic > 0.4 && magic < 0.6 ? "Enemy damage is mixed." : "");
   out.set("Vs crit carries", crit >= 1 ? n(crit, "build crit") : "");
@@ -211,7 +263,7 @@ Val triggers(const Val& k, const Val& fit, const Val& enemies) {
 }
 
 Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemies, const Ids& taken, const ItemSet& skip,
-                const AugName& aug_name0, const NumSet* style_items) {
+                const AugName& aug_name0, const NumSet* style_items, const Val& allies) {
   const AugName aug_name = or_default_name(aug_name0);
   const Val own = arr_or_empty(champ.get("situational"));
   const Val c_items = arr_or_empty(champ.get("items")), c_rest = arr_or_empty(champ.get("rest")), c_full = arr_or_empty(champ.get("full"));
@@ -313,7 +365,7 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
                                 {"why", "With " + aug_name(c.by) + ", " + js::num_str(js::math_round(c.pull * 100)) + "% more players build it (estimated)"},
                                 {"augments", Val::arr({c.by})}}));
   }
-  const Val t = triggers(k, fit, enemies);
+  const Val t = triggers(k, fit, enemies, allies);
   auto own_extra = [&]() { js::Arr a = own.items(); a.insert(a.end(), extra.begin(), extra.end()); return a; };
   // Mercury's Treads vs magic-heavy teams: a champion whose build has boots gets it as that situation's option.
   bool builds = false;
@@ -369,23 +421,34 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
   for (double a : taken) has.add(a);
   auto armor = [&](double id) { return has_str(tags_of(k, id), "armor"); };
   js::Arr out;
-  for (const auto& it : list) {
-    if (it.get("augments").is_arr()) {
+  for (const auto& it0 : list) {
+    if (it0.get("augments").is_arr()) {
       bool any = false;
-      for (const auto& a : it.get("augments").items()) if (has.has(a.num_coerce())) { any = true; break; }
-      Val o = js::spread(it);
+      for (const auto& a : it0.get("augments").items()) if (has.has(a.num_coerce())) { any = true; break; }
+      Val o = js::spread(it0);
       o.set("aug", true);
-      o.set("why", any ? js::or_(js::or_(it.get("why"), it.get("when")), Val("fits an augment you took")) : Val(""));
+      o.set("why", any ? js::or_(js::or_(it0.get("why"), it0.get("when")), Val("fits an augment you took")) : Val(""));
       out.push_back(o);
       continue;
     }
-    const double id = item_id(it.get("icon"));
+    const double id = item_id(it0.get("icon"));
+    // hpCounters: a %-health item filed "Vs tanks" answers a high-health team
+    Val it = it0;
+    if (rule("hpCounters") && js::strict_eq(it0.get("when"), Val("Vs tanks")) && HP_ITEMS.has(id)) {
+      it = js::spread(it0);
+      it.set("when", "Vs high health");
+    }
     Val why = js::or_(t.get(js::to_string(js::coalesce(it.get("when"), Val("")))), Val(""));
     bool proven = false;
     // tenacity and cleanse items answer heavy CC (ccCounters), whatever situation the item is filed under
-    const bool kit = rule("ccCounters") && t.get("Vs heavy crowd control").truthy() &&
-                     (CC_ITEMS.has(id) || js::strict_eq(it.get("when"), Val("Vs heavy crowd control")));
-    if (kit) why = t.get("Vs heavy crowd control");
+    const bool cc = rule("ccCounters") && t.get("Vs heavy crowd control").truthy() &&
+                    (CC_ITEMS.has(id) || js::strict_eq(it.get("when"), Val("Vs heavy crowd control")));
+    if (cc) why = t.get("Vs heavy crowd control");
+    // shieldReaver: the champion's own anti-shield item against shields is a real swap
+    const bool reaver = !cc && rule("shieldReaver") && js::strict_eq(it.get("when"), Val("Vs shields")) && t.get("Vs shields").truthy();
+    // kitHealers: the champion's own anti-heal item against 2+ healers is a real swap
+    const bool wounds = !cc && !reaver && rule("kitHealers") && js::strict_eq(it.get("when"), Val("Vs healing")) && t.get("Vs healing").truthy();
+    const bool kit = cc || reaver || wounds;
     if (rule("provenCounters")) {
       for (const auto& p : PROVEN()) {
         const bool fits_item = p.armor ? armor(id) : includes(p.items, id);
@@ -558,6 +621,57 @@ const NumMap<Ids>& UPGRADES() {
   return m;
 }
 
+const Val& MASTERWORK_VALUE() {
+  static const Val v = data("masterwork-value").get("champions");
+  return v;
+}
+
+std::optional<double> masterwork_pick(const std::string& champ, const Ids& eligible, std::optional<double> by_path) {
+  const Val row = rule("masterworkValue") ? MASTERWORK_VALUE().get(champ_key(champ)) : Val();
+  if (!row.truthy()) return by_path;
+  const Val at = by_path ? row.get(*by_path) : Val();
+  if (by_path && !at.truthy()) return by_path;
+  std::optional<double> best;
+  double top = -std::numeric_limits<double>::infinity();
+  for (const double i : eligible) {
+    const Val v = row.get(i);
+    if (v.truthy() && v.get(0).num() > top) { top = v.get(0).num(); best = i; }
+  }
+  if (!best || !at.truthy()) return best ? best : by_path;
+  if (*best == *by_path) return by_path;
+  const Val b = row.get(*best);
+  const double sb = js::coalesce(b.get(1), Val(0)).num();
+  const double sa = js::coalesce(at.get(1), Val(0)).num();
+  return b.get(0).num() - at.get(0).num() > sim_gain_bar(Val(std::sqrt(sb * sb + sa * sa))) ? best : by_path;
+}
+
+Val masterwork_order(const Val& game, const Val& k) {
+  if (!rule("masterworkOrder") || !k.truthy() || js::lower(js::to_string(game.get("champ"))) != "ornn") return Val(nullptr);
+  const double level = js::coalesce(game.get("level"), Val(0)).num();
+  if (level < 13 || level >= 18) return Val(nullptr);
+  NumSet boots;
+  for (const auto& b : arr_or_empty(k.get("boots")).items()) boots.add(b.num());
+  struct Row { std::string champ; double item; std::optional<double> gain; };
+  std::vector<Row> rows;
+  for (const auto& a : arr_or_empty(game.get("allies")).items()) {
+    std::optional<double> item;
+    for (const auto& x : arr_or_empty(a.get("items")).items()) {
+      const double i = owned_id(x.num());
+      if (js::coalesce(k.get("recipes").get(i).get(1), Val(0)).num() >= 2000 && !boots.has(i)) { item = i; break; }
+    }
+    if (!item) continue;
+    const std::string champ = js::to_string(a.get("champ"));
+    const Val v = MASTERWORK_VALUE().get(champ_key(champ)).get(*item);
+    rows.push_back({champ, *item, v.truthy() ? std::optional<double>(v.get(0).num()) : std::nullopt});
+  }
+  if (rows.size() < 2) return Val(nullptr);
+  auto g = [](const Row& r) { return r.gain ? *r.gain : -std::numeric_limits<double>::infinity(); };
+  std::stable_sort(rows.begin(), rows.end(), [&](const Row& x, const Row& y) { return g(x) > g(y); });
+  std::vector<Val> out;
+  for (const auto& r : rows) out.push_back(Val::obj({{"champ", r.champ}, {"item", r.item}, {"gain", r.gain ? Val(*r.gain) : Val(nullptr)}}));
+  return Val(std::move(out));
+}
+
 Val slot_cue(const Val& game, const Ids& taken, const Val& path, const Val& destiny, const Val& k, const AugName& aug_name0) {
   if (!rule("slotFirst") || !k.truthy()) return Val(nullptr);
   const AugName aug_name = or_default_name(aug_name0);
@@ -575,20 +689,26 @@ Val slot_cue(const Val& game, const Ids& taken, const Val& path, const Val& dest
     const double i = owned_id(item_id(it.get("icon")));
     if (includes(eligible, i)) { by_path = i; break; }
   }
+  const std::optional<double> upgrade = masterwork_pick(js::to_string(game.get("champ")), eligible, by_path);
   auto cue = [&](std::optional<double> target, const std::string& why, bool estimated) {
     return target && *target != first ? Val::obj({{"item", *target}, {"why", why}, {"estimated", estimated}}) : Val(nullptr);
   };
-  if (has_num(arr_or_empty(game.get("offer")), WEAPON_OF_DESTINY) && !destiny.is_null() && destiny.is_num() && includes(eligible, destiny.n))
+  const bool destiny_owned = !destiny.is_null() && destiny.is_num() && includes(eligible, destiny.n);
+  if (has_num(arr_or_empty(game.get("offer")), WEAPON_OF_DESTINY) && destiny_owned)
     return cue(destiny.n, "Before taking " + aug_name(WEAPON_OF_DESTINY) + ": it goes on your first Legendary (slots 1-6)", false);
   const bool me = js::lower(js::to_string(game.get("champ"))) == "ornn";
-  bool ornn_ally = false;
+  Val ornn;
   for (const auto& a : arr_or_empty(game.get("allies")).items())
-    if (js::lower(js::to_string(a.get("champ"))) == "ornn" && a.get("level").num() >= 13 && a.get("level").num() <= 17) { ornn_ally = true; break; }
+    if (js::lower(js::to_string(a.get("champ"))) == "ornn") { ornn = a; break; }
   const double level = js::coalesce(game.get("level"), Val(0)).num();
-  if ((me && level >= 11 && level < 13) || (!me && ornn_ally))
-    return cue(by_path, me ? "Masterwork at level 13 upgrades your first Legendary (slots 1-6)" : "Ornn's Masterwork upgrades your first Legendary (slots 1-6)", true);
-  if (includes(taken, KING_ME)) return cue(by_path, aug_name(KING_ME) + " upgrades your first Legendary when you enter the enemy gate", true);
-  return Val(nullptr);
+  if ((me && level >= 11 && level < 13) || (!me && ornn.truthy() && ornn.get("level").num() >= 13 && ornn.get("level").num() <= 17))
+    return cue(upgrade, me ? "Masterwork at level 13 upgrades your first Legendary (slots 1-6)" : "Ornn's Masterwork upgrades your first Legendary (slots 1-6)", true);
+  if (includes(taken, KING_ME)) return cue(upgrade, aug_name(KING_ME) + " upgrades your first Legendary when you enter the enemy gate", true);
+  if (!rule("slotAlways")) return Val(nullptr);
+  if (!includes(taken, WEAPON_OF_DESTINY) && taken.size() < 2 && destiny_owned)
+    return cue(destiny.n, "In case " + aug_name(WEAPON_OF_DESTINY) + " is offered: it upgrades your first Legendary (slots 1-6)", true);
+  if (!me && ornn.truthy() && ornn.get("level").num() < 13) return cue(upgrade, "Ornn's Masterwork (his levels 14-17) upgrades your first Legendary (slots 1-6)", true);
+  return cue(upgrade, "In case of " + aug_name(KING_ME) + " or an ally Ornn: they upgrade your first Legendary (slots 1-6)", true);
 }
 
 const Val& LEAN_IN() {
@@ -893,6 +1013,20 @@ Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::stri
     for (const auto& i : s0.get(3).items()) mainItems.add(owned_id(i.num()));
     for (const auto& i : s0.get(4).items()) mainItems.add(owned_id(i.num()));
   }
+  // an item one of your augments calls for itself (quest, upgrade, rush) is no second signal (TS pickBuild `pulled`)
+  auto pulled = [&](double i) {
+    for (double a : taken) {
+      const Ids* q = quest_items(a);
+      if (q && includes(*q, i)) return true;
+      const auto qr = quest_reward(a);
+      if (qr && *qr == i) return true;
+      const Ids* u = UPGRADES().find(a);
+      if (u && includes(*u, i)) return true;
+      const Val v = AUGMENT_SHIFT().get(key(a)).get(key(i));
+      if (v.truthy() && rush_pass(a, i, v) && v.get(0).num_coerce() >= RUSH_LIFT) return true;
+    }
+    return false;
+  };
   auto intent = [&](const std::string& st, const Val& trig) {
     if (!rule("nicheIntent")) return true;
     for (double a : taken)
@@ -903,7 +1037,7 @@ Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::stri
     Val found;
     for (const auto& row : styles.items()) if (js::to_string(row.get(0)) == st) { found = row; break; }
     for (const auto& i : found.get(3).items())
-      if (!mainItems.has(owned_id(i.num())) && owned.has(owned_id(i.num()))) return true;
+      if (!mainItems.has(owned_id(i.num())) && owned.has(owned_id(i.num())) && !pulled(owned_id(i.num()))) return true;
     return false;
   };
   for (double id : taken) {
@@ -1099,7 +1233,13 @@ Val later_picks(const Val& champ, const ItemSet& owned, const ItemRules& rules) 
   return out.empty() ? Val(nullptr) : Val(std::move(out));
 }
 
-Val buy_now(const Val& k, double next_id, const ItemSet& owned, double gold) {
+/** TS ANTI_HEAL (plan.cpp keeps its own copy): Grievous Wounds items and parts, for partPick. */
+const NumSet& BP_ANTI_HEAL() {
+  static const NumSet s{3076, 3075, 3033, 3123, 3165, 3916, 6609};
+  return s;
+}
+
+Val buy_now(const Val& k, double next_id, const ItemSet& owned, double gold, const std::string& champ, bool anti_heal) {
   const Val recipes = k.get("recipes");
   const Val r = recipes.get(next_id);
   if (!r.truthy()) return Val(nullptr);
@@ -1107,12 +1247,59 @@ Val buy_now(const Val& k, double next_id, const ItemSet& owned, double gold) {
   for (const auto& c : r.get(2).items())
     if (owned.has(c.num())) have = have + js::coalesce(recipes.get(c.num()).get(1), Val(0)).num();
   if (gold >= r.get(1).num() - have) return Val::obj({{"id", next_id}, {"name", r.get(0)}, {"whole", true}});
-  js::Arr parts;
-  for (const auto& c : r.get(2).items())
-    if (!owned.has(c.num()) && js::coalesce(recipes.get(c.num()).get(1), Val(1e9)).num() <= gold) parts.push_back(c);
-  js::sort_by(parts, [&](const Val& x, const Val& y) { return recipes.get(y.num()).get(1).num() - recipes.get(x.num()).get(1).num(); });
-  if (parts.empty()) return Val(nullptr);
-  return Val::obj({{"id", parts[0]}, {"name", recipes.get(parts[0].num()).get(0)}, {"whole", false}, {"cost", recipes.get(parts[0].num()).get(1)}});
+  if (!rule("partPick")) {
+    js::Arr parts;
+    for (const auto& c : r.get(2).items())
+      if (!owned.has(c.num()) && js::coalesce(recipes.get(c.num()).get(1), Val(1e9)).num() <= gold) parts.push_back(c);
+    js::sort_by(parts, [&](const Val& x, const Val& y) { return recipes.get(y.num()).get(1).num() - recipes.get(x.num()).get(1).num(); });
+    if (parts.empty()) return Val(nullptr);
+    return Val::obj({{"id", parts[0]}, {"name", recipes.get(parts[0].num()).get(0)}, {"whole", false}, {"cost", recipes.get(parts[0].num()).get(1)}});
+  }
+  std::function<void(double, Ids&)> grow = [&](double id, Ids& acc) {
+    for (const auto& c : js::coalesce(recipes.get(id).get(2), Val::arr()).items())
+      if (std::find(acc.begin(), acc.end(), c.num()) == acc.end()) { acc.push_back(c.num()); grow(c.num(), acc); }
+  };
+  auto tree = [&](double id) { Ids acc; grow(id, acc); return acc; };
+  auto in = [](const Ids& xs, double x) { return std::find(xs.begin(), xs.end(), x) != xs.end(); };
+  const Ids all = tree(next_id);
+  NumSet inside;
+  for (double c : all) if (owned.has(c)) for (double x : tree(c)) inside.add(x);
+  // its price less the parts of it you already hold
+  auto price = [&](double c) {
+    double held = 0;
+    for (double x : tree(c)) if (owned.has(x) && !inside.has(x)) held = held + js::coalesce(recipes.get(x).get(1), Val(0)).num();
+    return js::coalesce(recipes.get(c).get(1), Val(1e9)).num() - held;
+  };
+  static const Val ranks = data("part-ranks").get("champions");
+  const Val rank = js::coalesce(ranks.get(key_in_or(ranks, champ)).get(js::num_str(next_id)), Val::arr());
+  auto at = [&](double c) {
+    double i = 0;
+    for (const auto& x : rank.items()) { if (x.is_num() && x.n == c) return i; i += 1; }
+    return static_cast<double>(rank.items().size());
+  };
+  auto heal = [&](double c) { return anti_heal && BP_ANTI_HEAL().has(c) ? 0.0 : 1.0; };
+  Ids open;
+  for (double c : all)
+    if (!owned.has(c) && !inside.has(c) && js::coalesce(recipes.get(c).get(1), Val(0)).num() > 0 && price(c) <= gold) open.push_back(c);
+  js::sort_by(open, [&](double x, double y) {
+    const double h = heal(x) - heal(y);
+    if (h != 0) return h;
+    const double a = at(x) - at(y);
+    if (a != 0) return a;
+    return recipes.get(y).get(1).num() - recipes.get(x).get(1).num();
+  });
+  if (open.empty()) return Val(nullptr);
+  const double first = open[0];
+  const double left = gold - price(first);
+  const Ids firstTree = tree(first);
+  Val out = Val::obj({{"id", first}, {"name", recipes.get(first).get(0)}, {"whole", false}, {"cost", price(first)}});
+  for (double c : open) {
+    if (c != first && !in(firstTree, c) && !in(tree(c), first) && price(c) <= left) {
+      out.set("also", Val::obj({{"id", c}, {"name", recipes.get(c).get(0)}, {"cost", price(c)}}));
+      break;
+    }
+  }
+  return out;
 }
 
 std::string skill_up(const Val& order, const Val& pts, double level, const Ids& taken, const std::string& champ, double e_cap, const Val& split,
@@ -1426,6 +1613,7 @@ std::string situation_label(const Val& when) {
   if (w == "Vs healing") return "Vs heals";
   if (w == "Vs physical damage") return "Vs AD";
   if (w == "Vs crit carries") return "Vs crit";
+  if (w == "Vs high health") return "Vs tanks";
   return w;
 }
 

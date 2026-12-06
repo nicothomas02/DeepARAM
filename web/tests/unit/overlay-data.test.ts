@@ -4,6 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { GET } from "@/app/data/overlay.json/route";
 import { GET as watch } from "@/app/data/watch.json/route";
+import { feed } from "./feed";
 
 type Named = { name: string; icon: string | null };
 type Champ = {
@@ -18,8 +19,8 @@ type Champ = {
 };
 
 describe("overlay.json", async () => {
-  const body = (await GET().json()) as { patch: string | null; champions: Champ[] };
-  const watchBody = (await watch().json()) as { champions: { id: string; items: string[]; augments: Record<string, string[]> }[] };
+  const body = (await feed(GET)) as { patch: string | null; champions: Champ[] };
+  const watchBody = (await feed(watch)) as { champions: { id: string; items: string[]; augments: Record<string, string[]> }[] };
 
   it("names the patch the way players do", () => {
     expect(body.patch).toMatch(/^2\d\.\d{1,2}$/);

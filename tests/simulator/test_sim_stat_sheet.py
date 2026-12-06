@@ -107,3 +107,13 @@ def test_wooglets_witchcap_has_no_stats_of_its_own(run_sim):
     adds no AP itself. Real games: its old +60 AP read 22-25% too high with Rabadon's or Zhonya's."""
     assert _sheet(run_sim, "Ahri", "rabadons", "wooglets_witchcap")["abilityPower"] == \
         pytest.approx(_sheet(run_sim, "Ahri", "rabadons")["abilityPower"])
+
+
+def test_rod_of_ages_stacks_with_game_time(run_sim):
+    """Rod of Ages: +3 AP, +10 Health, +30 mana per 40 s held, 10 stacks at most (item bin SecondsPerStack,
+    MaxStacks, *PerStack). Real games' level at each minute (rules model.level_minutes) gives the fight's minute, and
+    the first legendary lands at minute 4 (505 of 604 archived Rod builds)."""
+    ap = {lvl: _sheet(run_sim, "Lux", "rod_of_ages", level=lvl)["abilityPower"] for lvl in (6, 9, 13, 18)}
+    assert ap[6] == pytest.approx(45)          # minute 4: no stacks yet
+    assert ap[9] == pytest.approx(45 + 3 * 4)  # minute 7: 3 minutes held = 4 stacks
+    assert ap[13] == pytest.approx(45 + 30) and ap[18] == pytest.approx(45 + 30)  # full at 10
