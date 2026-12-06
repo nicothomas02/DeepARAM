@@ -1876,6 +1876,9 @@ private:
         if (get(fx_, "attack_range_set2") > attackRange_ && sc_.level >= get(fx_, "attack_range_level2"))  // Kayle: farther from 16
             attackRange_ = get(fx_, "attack_range_set2");
         attackRange_ += ranged_ ? get(fx_, "range_ranged") : get(fx_, "range_melee");
+        baseAttackRange_ = attackRange_;
+        baseRanged_ = ranged_;
+        applyFormRange();
         // Flat Adaptive Force (stat anvils, Slap Around's stacks when the kit can immobilize).
         addAdaptive(get(fx_, "adaptive_flat") + (hasImmobilize_ ? get(fx_, "cc_af") : 0.0));
         // Stat anvils' damage shard (Stats!): the AP shard for AP builds, the AD one otherwise (wiki shard values).
@@ -5772,6 +5775,15 @@ private:
     bool inForm_ = false;
     std::vector<std::array<double, 2>> formReady_;
     bool swapForm() const { return get(ch_.kitEffects, "form_swap") > 0; }
+    // The toggled form's own attack range (form_attack_range: Elise's Spider Form is melee, Jayce's Cannon ranged).
+    double baseAttackRange_ = 125;
+    bool baseRanged_ = false;
+    void applyFormRange() {
+        const double r = get(ch_.kitEffects, "form_attack_range");
+        if (!swapForm() || r <= 0) return;
+        attackRange_ = inForm_ ? r : baseAttackRange_;
+        ranged_ = inForm_ ? r >= 300 : baseRanged_;
+    }
     bool formOn() const { return swapForm() ? inForm_ : t_ < rFormUntil_; }
     void formCut() {
         const double cut = get(ch_.kitEffects, "r_form_cdr");
@@ -5801,7 +5813,32 @@ private:
             if (readyAt_[j] <= t_) here = true;
             if (j >= formReady_.size() || formReady_[j][inForm_ ? 0 : 1] <= t_) there = true;
         }
+        const double ranged = get(ch_.kitEffects, "form_ranged");
+        if (ranged > 0) {
+            // A ranged form and a melee one (form_ranged 1: the starting form is the ranged one, Elise's Human;
+            // 2: the toggled one, Jayce's Cannon): poke from the ranged form, and turn melee only when jumped on
+            // or to catch an enemy out (one you hold in crowd control), then go back once the melee form's
+            // abilities are spent or the reason has passed.
+            const bool rangedNow = ranged == 1 ? !inForm_ : inForm_;
+            const bool engage = jumpedOn() || caughtOut();
+            if (rangedNow) return engage && there;
+            return !here && (there || !engage);
+        }
         return !here && (there || (!inForm_ && get(ch_.kitEffects, "form_rest") > 0));
+    }
+    // A melee enemy is on you: within its attack range of you.
+    bool jumpedOn() const {
+        for (const auto& e : enemies_) {
+            if (!e.alive) continue;
+            if (len(e.pos - me_) <= 300 + 2 * rules_.hitbox) return true;
+        }
+        return false;
+    }
+    // Your target is caught: stunned, rooted or knocked up by you.
+    bool caughtOut() const {
+        if (!hasPrimary()) return false;
+        const Enemy& e = P();
+        return e.alive && (t_ < e.ccUntil || t_ < e.rootUntil || t_ < e.airborneUntil || e.hp < 0.35 * e.maxHp);
     }
     void endPets(size_t i) {
         for (PetRun& r : pets_)
@@ -5830,6 +5867,7 @@ private:
         if (!own_) return;
         variantOf_.assign(ch_.abilities.size(), -1);
         inForm_ = swapForm() && get(ch_.kitEffects, "form_start") > 0;  // the form a fight opens in (Jayce: Cannon)
+        applyFormRange();
         const int weapons = static_cast<int>(get(ch_.kitEffects, "weapons"));
         if (weapons <= 0) return;
         for (size_t i = 0; i < ch_.abilities.size(); ++i) {
@@ -6169,7 +6207,7 @@ private:
             rFormUntil_ = t_ + get(ch_.kitEffects, "r_form");
             formCut();
         }
-        if (swapForm()) inForm_ = !inForm_;
+        if (swapForm()) { inForm_ = !inForm_; applyFormRange(); }
         if (possessUntil_ >= 0) possessUntil_ = t_;  // Heartbreaker discards the soul he wears
         if (get(ch_.kitEffects, "hijack") > 0) {
             if (stolen_) unsteal_ = true;  // the stolen ultimate is spent: R is Hijack again, on its own cooldown

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-06T06:52:12+00:00",
+  "built_at": "2026-12-06T09:23:36+00:00",
   "game_version": "16.24",
   "cdragon": "pbe",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -8087,7 +8087,9 @@
      "form_onhit_magic_ap": 0.15,
      "form_onhit_heal": 12,
      "form_onhit_heal_ap": 0.08,
-     "form_rest": 1
+     "form_rest": 1,
+     "form_ranged": 1,
+     "form_attack_range": 125
     }
    }
   },
@@ -14198,7 +14200,9 @@
    "kit": {
     "effects": {
      "form_swap": 1,
-     "form_start": 1
+     "form_start": 1,
+     "form_ranged": 2,
+     "form_attack_range": 500
     }
    }
   },

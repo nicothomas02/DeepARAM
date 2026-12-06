@@ -36,7 +36,8 @@ def _summary(run_sim, extra):
 
 def test_spider_form_fights(run_sim, tmp_path):
     """With the form, R's share (spider attacks' bonus damage and spiderlings) is real and she heals; without it
-    (Human Form only) R does nothing and she deals less."""
+    (Human Form only) R does nothing and she deals less. She turns spider only when jumped on or catching someone out
+    (form_ranged), so the gain is smaller than when she swapped whenever R was up."""
     data = tmp_path
     for name in ("items", "augments", "augment_pools"):
         (data / f"{name}.json").symlink_to(DATA_DIR / f"{name}.json")
@@ -52,7 +53,7 @@ def test_spider_form_fights(run_sim, tmp_path):
     human = _summary(run_sim, ["--game-data", str(data)])
     assert spider["share_by_source"]["R"] > 0.1 and spider["healing"] > 0
     assert human["share_by_source"]["R"] == 0
-    assert spider["damage_per_fight"] > human["damage_per_fight"] * 1.2
+    assert spider["damage_per_fight"] > human["damage_per_fight"] * 1.03
 
 
 def test_jayce_cannon_form_in_data():
@@ -65,3 +66,41 @@ def test_jayce_cannon_form_in_data():
     assert [v["name"] for s in "QWE" for v in ab[s]["variants"]] == ["JayceShockBlast", "JayceHyperCharge", "JayceAccelerationGate"]
     assert ab["Q"]["variants"][0]["hits"][0]["type"] == "physical"
     assert ab["W"]["variants"][0]["buff"]["attacks"] == 3 and ab["W"]["variants"][0]["attack_reset"]
+
+
+def test_two_form_ranged_rule_in_data():
+    """Nico (2026-12-06): two-form champions poke in the ranged form and go melee only when jumped on or catching an
+    enemy out. form_ranged names the ranged form (1 = base form, Elise; 2 = toggled form, Jayce's Cannon) and
+    form_attack_range the toggled form's attack range (Jayce 125 + RangedFormRangeIncrease 375)."""
+    champs = {c["id"]: c for c in load_json(DATA_DIR / "champions.json")["champions"]}
+    assert champs["Elise"]["kit"]["effects"]["form_ranged"] == 1
+    assert champs["Elise"]["kit"]["effects"]["form_attack_range"] == 125
+    assert champs["Jayce"]["kit"]["effects"]["form_ranged"] == 2
+    assert champs["Jayce"]["kit"]["effects"]["form_attack_range"] == 500
+
+
+def _jayce_without(run_sim, tmp_path, key):
+    data = tmp_path
+    for name in ("items", "augments", "augment_pools"):
+        (data / f"{name}.json").symlink_to(DATA_DIR / f"{name}.json")
+    champs = load_json(DATA_DIR / "champions.json")
+    for c in champs["champions"]:
+        if c["id"] == "Jayce":
+            c["kit"]["effects"].pop(key)
+    (data / "champions.json").write_text(json.dumps(champs))
+    return _jayce(run_sim, ["--game-data", str(data)])
+
+
+def _jayce(run_sim, extra):
+    out = run_sim("mayhem_sim", extra + ["--champ", "Jayce", "--trials", "100", "--seed", "7", "--json"], check=True)
+    return json.loads(out.stdout)["builds"][0]["summary"]
+
+
+def test_jayce_cannon_range_and_hammer_on_engage(run_sim, tmp_path):
+    """Cannon Form attacks from range, so his attacks land more than with melee range in both forms; and under the
+    form rule he still takes Hammer when engaged (its magic damage stays a real share)."""
+    rule = _jayce(run_sim, [])
+    melee_cannon = _jayce_without(run_sim, tmp_path, "form_attack_range")
+    assert rule["share_by_source"]["Basic attacks"] > melee_cannon["share_by_source"]["Basic attacks"] + 0.05
+    assert rule["damage_per_fight"] > melee_cannon["damage_per_fight"]
+    assert rule["share_by_type"]["magic"] > 0.05
