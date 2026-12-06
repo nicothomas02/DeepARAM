@@ -131,6 +131,16 @@ SITE_LEVEL = 17
 MIN_AUG_PICKS = 200  # an augment case needs this many of the champion's live-patch picks (build_verdicts.py pools)
 
 
+# The role whose weights score a damage tab's own change when the champion's role is support or tank.
+DAMAGE_ROLE = {"crit": "marksman", "onhit": "marksman", "lethality": "assassin", "ap": "mage", "fighter": "fighter"}
+
+
+def own_role(style, role):
+    """The role that scores a tab's own change: a damage tab (crit, on-hit, lethality, AP, fighter) on a support or tank
+    champion takes its damage role, since the support weights count damage against a build."""
+    return DAMAGE_ROLE[style] if role in ("support", "tank") and style in DAMAGE_ROLE else role
+
+
 def site_summary(task):
     """task = (champion, item keys, augment key or None, game data or None, seed) -> (task, simulator summary)."""
     champ, items, aug, game_data, seed = task
@@ -165,7 +175,7 @@ def site_case(champ, builds, aug, runs, score, need):
         if not all(lv) or not all(pv):
             out.append({**b["out"], "error": "simulator run failed"})
             continue
-        ch, se = mean_se([score(a, p, b["role"]) for a, p in zip(lv, pv)])
+        ch, se = mean_se([score(a, p, b["own_role"]) for a, p in zip(lv, pv)])
         row = {**b["out"], "change_pct": round(ch, 2), "change_se": round(se, 2), "change_counts": abs(ch) > need(se)}
         if b is not d:
             dl = [runs.get((d["i"], aug, "live", s)) for s in SITE_SEEDS]
@@ -210,7 +220,10 @@ def site_builds(path, champs_l, changed_items, changed_aug_keys, augs_l, augs_p,
             if len(b["items"]) < 5 or not all(items):
                 continue
             role = (bv.STYLE_ROLE.get(b["style"]) or bv.STYLE_ROLE.get(c["builds"][0]["style"]) or crole.get(alias.lower()) or "")
-            builds.append({"i": i, "keys": items, "role": role,
+            # A tab's own change is scored by its own kind of build: a crit or AP tab on a tank or enchanter champion
+            # is a damage build, and the support weights (which count damage against a build, Senna's crit tab with
+            # the Big Shot nerf read +4.6%) would turn its losses into gains. Tab against default keeps one shared role.
+            builds.append({"i": i, "keys": items, "role": role, "own_role": own_role(b["style"], role),
                            "out": {"style": b["style"], "default": b["default"], "niche": b["niche"], "items": b["items"]}})
         if not builds or not builds[0]["out"]["default"]:
             continue

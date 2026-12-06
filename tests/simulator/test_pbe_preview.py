@@ -55,7 +55,8 @@ def test_site_case_counts_only_real_moves():
     p = _preview()
     score = lambda a, b, role: 100 * (b["damage_per_fight"] / a["damage_per_fight"] - 1)  # noqa: E731
     need = lambda se: max(1.0, 2 * (se or 0))  # noqa: E731
-    builds = [{"i": 0, "role": "", "out": {"style": "crit", "default": True}}, {"i": 1, "role": "", "out": {"style": "ap", "default": False}}]
+    builds = [{"i": 0, "role": "", "own_role": "", "out": {"style": "crit", "default": True}},
+              {"i": 1, "role": "", "own_role": "", "out": {"style": "ap", "default": False}}]
     s = lambda v: {"damage_per_fight": v}  # noqa: E731
     same = {}
     for seed, j in zip(p.SITE_SEEDS, range(4)):
@@ -71,3 +72,13 @@ def test_site_case_counts_only_real_moves():
     v = rows[1]["vs_default"]
     assert v["shift_counts"] and v["shift"] > 8 and v["live_winner"] == "default" and v["pbe_winner"] == "this"
     assert not rows[0]["change_counts"]
+
+
+def test_damage_tabs_on_support_and_tank_champions_score_as_damage():
+    # Senna's crit tab with the Big Shot nerf lost damage but read +4.6% under the support weights (2026-12-06).
+    pp = _preview()
+    assert pp.own_role("crit", "support") == "marksman"
+    assert pp.own_role("ap", "tank") == "mage"
+    assert pp.own_role("enchanter", "support") == "support"
+    assert pp.own_role("", "support") == "support"
+    assert pp.own_role("crit", "marksman") == "marksman"
