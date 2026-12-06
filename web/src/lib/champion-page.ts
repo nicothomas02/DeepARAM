@@ -383,7 +383,7 @@ export function buildStyles(ro: string[]): string[] {
  * The Recommended path (p.recommended) opens on the main tab, which it names, unless its items read as another tab's
  * style: then it opens on that tab (`recAt`; Ashe's Recommended Yun Tal, Runaan's and Infinity Edge sat on her AP tab)
  * and the main tab keeps its players' path and name. A tab whose items read the same as another's is left out, so no two
- * tabs say "Tank"; the main and Recommended tabs always stay, else the earlier one does.
+ * tabs say "Tank" (a niche build neither); the main and Recommended tabs always stay, else the earlier one does.
  */
 export function buildTabStyles(p: Pick<ChampionPage, "builds" | "recommended" | "popularStyle">): { order: number[]; mostPlayed: number; shown: (string | null)[]; recAt: number } {
   const b = p.builds;
@@ -400,7 +400,8 @@ export function buildTabStyles(p: Pick<ChampionPage, "builds" | "recommended" | 
   // A tab that always stays: the main one, Recommended's, and Most popular without a Recommended path.
   const fixed = (i: number) => i === first[0] || i === recAt || (!p.recommended && i === mostPlayed);
   const beats = (j: number, i: number) => (fixed(j) !== fixed(i) ? fixed(j) : first.indexOf(j) < first.indexOf(i));
-  const order = first.filter((i) => fixed(i) || !first.some((j) => j !== i && styleOf(j) === styleOf(i) && !!b[j].niche === !!b[i].niche && beats(j, i)));
+  // One tab per style (Nico 2026-12-06: "Show single best option for each champ build style"), niche ones too.
+  const order = first.filter((i) => fixed(i) || !first.some((j) => j !== i && styleOf(j) === styleOf(i) && beats(j, i)));
   return { order, mostPlayed, shown: b.map((_, i) => styleOf(i)), recAt };
 }
 

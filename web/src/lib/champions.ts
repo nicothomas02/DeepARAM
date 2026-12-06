@@ -245,7 +245,7 @@ export function tierListBuildScores(alias: string): Record<string, number> {
  *   2. it is scored like any other style (styleDeepScores) at the reference build's win rate plus that lead, on the
  *      smallest share of games (nobody plays it yet), so DeepScore's play-rate weighting counts it as unproven;
  *   3. that score is moved onto the page's scale: the reference tab's shown score plus (projected - reference) from
- *      the same scoring call, clamped to 0-100.
+ *      the same scoring call (one call for all of a champion's projected tabs), clamped to 0-100.
  * `rows`: the champion's real styles (share, win rate); `ref`: the reference style among them and its shown score.
  */
 export function projectedStyleScores(
@@ -257,13 +257,13 @@ export function projectedStyleScores(
   const beta = readRepoJson<{ method?: { beta?: number } }>("data/estimates/champion_upgrades.json")?.method?.beta;
   const base = rows.find((r) => r.style === ref.style);
   if (!beta || !base || !projected.length) return {};
+  // one scoring call for all of them (each call grades every champion; one row at the minimum share barely moves the
+  // others, and each is read against the reference from the same call)
+  const key = (k: string) => `projected:${k}`;
+  const extra = projected.map((x) => ({ style: key(x.key), share: 0, winRate: base.winRate + beta * Math.log(Math.max(0.01, 1 + x.mean / 100)) }));
+  const s = styleDeepScores(alias, [...rows, ...extra]);
   const out: Record<string, number> = {};
-  for (const x of projected) {
-    const key = `projected:${x.key}`;
-    const lead = beta * Math.log(Math.max(0.01, 1 + x.mean / 100));
-    const s = styleDeepScores(alias, [...rows, { style: key, share: 0, winRate: base.winRate + lead }]);
-    if (s[key] === undefined || s[ref.style] === undefined) continue;
-    out[x.key] = Math.max(0, Math.min(100, Math.round(ref.score + s[key] - s[ref.style])));
-  }
+  if (s[ref.style] === undefined) return out;
+  for (const x of projected) if (s[key(x.key)] !== undefined) out[x.key] = Math.max(0, Math.min(100, Math.round(ref.score + s[key(x.key)] - s[ref.style])));
   return out;
 }

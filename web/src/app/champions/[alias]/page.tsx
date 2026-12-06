@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- small local icons */
 import EstMark from "@/components/EstMark";
 import { cardBuyOrder } from "@/lib/engine/first-buys";
-import { leadOf, pathOf, slotPicks, swapPath } from "@/lib/style-path";
+import { leadOf, pathOf, swapPath } from "@/lib/style-path";
 import { AUGMENT_SKILLS, CHAMPION_SKILLS } from "@/lib/augment-skills";
 import { championSplit } from "@/lib/quick-build";
 import { rankUpLabels } from "@/lib/rank-ups";
@@ -58,7 +58,6 @@ import {
   Head,
   ItemIcon,
   ItemName,
-  LaterItems,
   Keys,
   Panel,
   pct,
@@ -529,16 +528,8 @@ export default async function ChampionPage({
           </small>
         )}
       </div>
-      {(core.later ?? []).length > 0 && (
-        <LaterItems
-          rows={core.later!}
-          slots={core.slots}
-          inBuild={core.full}
-          picks={slotPicks(core)}
-          info={info}
-          title={(core.full ?? []).length ? "Items 4 to 6" : undefined}
-        />
-      )}
+      {/* One build per tab (Nico 2026-12-06: "Show single best option for each champ build style"): no Items 4 to 6
+          alternatives list; the path above is the tab's best build. */}
       {(situ.length > 0 || swaps.length > 0 || sellOrder.length > 0 || (opts.others ?? []).length > 0) && (
         <div className="cp-best cp-best-sit">
           <h4>
@@ -938,7 +929,6 @@ export default async function ChampionPage({
         const own = popularOf(b.core);
         const sp = isMain ? null : styleTabSim(c.alias, b);
         const ship = sp && sp.verdict === "ship" && sp.recommended.join() !== sp.popular.join() ? sp : null;
-        const proj = sp && sp.verdict === "projected" && sp.projected && sp.projected.join() !== sp.popular.join() ? sp : null;
         const plain: PathPlan = { core: own, situ: b.situational, rush: b.rush, swaps: b.augmentSwaps, start: b.start, tab: i };
         const deep: PathPlan = isMain
           ? { core: rec!.core, situ: rec!.situational, rush: rec!.rush, swaps: rec!.augmentSwaps, start: rec!.start ?? bestStart, tab: 0 }
@@ -983,8 +973,8 @@ export default async function ChampionPage({
           main: home,
           rec: isMain,
           deep,
-          popular: isMain || ship ? plain : proj ? { ...plain, core: swapPath(b.core, proj.projected!), sim: proj.gain, projected: true } : null,
-          projected: !!proj,
+          // one build per tab (Nico 2026-12-06): its DeepBuild only, no Popular or Projected alternative
+          popular: null,
           build: b,
           unlocks: b.niche ? unlocksFor(c.alias, b.style, b.triggers ?? []) : undefined,
         };
@@ -1002,7 +992,7 @@ export default async function ChampionPage({
             deep: rec
               ? { core: rec.core, situ: rec.situational, rush: rec.rush, swaps: rec.augmentSwaps, start: rec.start ?? bestStart, tab: null }
               : { core: popularOf(bestCore), situ: p.situational, rush: p.rush, swaps: p.augmentSwaps, start: bestStart, tab: null },
-            popular: rec ? { core: popularOf(bestCore), situ: p.situational, rush: p.rush, swaps: p.augmentSwaps, start: bestStart, tab: null } : null,
+            popular: null,
             build: null,
           },
         ]
@@ -1152,14 +1142,14 @@ export default async function ChampionPage({
   const buildTabs: BuildTab[] = specs.map((s) => ({
     key: s.key,
     variant: s.variant ? { id: s.variant, name: info[s.variant]?.name ?? "", icon: info[s.variant]?.icon ?? null } : undefined,
-    keys: s.main ? ["recommended"] : s.build?.main ? ["popular"] : undefined,
+    // ?build=popular (the old Most popular tab) opens the card's own build's tab
+    keys: s.main ? ["recommended", ...(!s.build || s.build.main ? ["popular"] : [])] : s.build?.main ? ["popular"] : undefined,
     label: s.label,
     style: s.style,
     score: s.score,
     share: s.share,
     marks: s.marks,
     panel: cardTiles(s.skill, planOf(s, s.deep), { main: s.main, ownSkill: s.ownSkill }),
-    popular: s.popular ? { key: s.main && (!s.build || s.build.main) ? "popular" : undefined, projected: s.projected, panel: cardTiles(s.skill, planOf(s, s.popular), { main: s.main, ownSkill: s.ownSkill }) } : undefined,
   }));
   for (const f of funTabs)
     buildTabs.push({

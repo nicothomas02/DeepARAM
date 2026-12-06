@@ -272,26 +272,21 @@ test("Home tier card: the first tap selects a champion, the second opens it", as
   await expect(page).toHaveURL(new RegExp(`${href}$`));
 });
 
-// 2026-12-05 (Nico: build tabs): each tab reads its style, DeepScore ring and share of games; a tab with two paths opens
-// on DeepBuild with a Popular toggle (an old ?build=popular link opens it on Popular); the other tabs' situational items
-// fold under "From other styles", and a tap on one opens its tab.
-test("champion build tabs: DeepBuild | Popular toggle and From other styles", async ({ page }) => {
+// 2026-12-05 (Nico: build tabs): each tab reads its style, DeepScore ring and share of games; the other tabs' situational
+// items fold under "From other styles", and a tap on one opens its tab. 2026-12-06 ("Show single best option for each
+// champ build style"): one build per tab, no DeepBuild | Popular toggle and no Items 4 to 6 alternatives; an old
+// ?build=popular link opens the champion's own build's tab.
+test("champion build tabs: one build per tab and From other styles", async ({ page }) => {
   await page.goto("/champions/Gnar");
   const tabs = page.locator(".cp-style-tablist [role=tab]");
   expect(await tabs.count()).toBeGreaterThan(1);
   await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
   await expect(tabs.first().locator(".deepscore")).toBeVisible();
   const panel = page.locator("[role=tabpanel]:visible");
-  const toggle = panel.locator(".cp-path-toggle");
-  const deep = toggle.getByRole("button", { name: "DeepBuild" });
-  const popular = toggle.getByRole("button", { name: "Popular" });
-  await expect(deep).toHaveAttribute("aria-pressed", "true");
-  const path = panel.locator(".cp-path:not([hidden]) .cp-buy-order").first();
-  const deepPath = await path.innerText();
-  await popular.click();
-  await expect(popular).toHaveAttribute("aria-pressed", "true");
-  await expect(panel.locator(".cp-path:not([hidden]) .cp-buy-order").first()).not.toHaveText(deepPath);
-  const other = panel.locator(".cp-path:not([hidden]) .cp-sit-other");
+  await expect(panel.locator(".cp-path-toggle")).toHaveCount(0);
+  await expect(page.locator(".cp-slot-pick")).toHaveCount(0);
+  await expect(panel.locator(".cp-buy-order")).toHaveCount(1);
+  const other = panel.locator(".cp-sit-other");
   await other.locator("summary").click();
   const tile = other.locator("[data-goto-build]").first();
   const key = await tile.getAttribute("data-goto-build");
@@ -299,30 +294,22 @@ test("champion build tabs: DeepBuild | Popular toggle and From other styles", as
   await expect(page.locator(`#build-tab-${key}`)).toHaveAttribute("aria-selected", "true");
 
   await page.goto("/champions/Gnar?build=popular");
-  await expect(page.locator("[role=tabpanel]:visible .cp-path-toggle").getByRole("button", { name: "Popular" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".cp-style-tablist [role=tab][aria-selected=true]")).toHaveCount(1);
 });
 
-// Nico 2026-12-05: AP Zeri's DeepBuild drew Void Staff 5th in the Full build but led the 6th item row with it, and broke
-// "Shadowfla|me" in the middle of the word. Each Items 4 to 6 pick sits in the path, in the path's order; names wrap
-// only between words.
-test("champion build tabs: Items 4 to 6 follow the Full build, names wrap between words", async ({ page }) => {
+// Nico 2026-12-05: AP Zeri's Full build broke "Shadowfla|me" in the middle of the word: names wrap only between words.
+// Every tab, the projected ones too (all in the bar, Nico 2026-12-06), shows one path.
+test("champion build tabs: one path per tab, names wrap between words", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto("/champions/Zeri");
-  // Every tab, the projected ones too (all in the bar, Nico 2026-12-06).
   const tabs = page.locator(".cp-style-tablist [role=tab]");
   for (let i = 0; i < (await tabs.count()); i++) {
     await tabs.nth(i).click();
-    const shown = page.locator("[role=tabpanel]:visible .cp-path:not([hidden]), [role=tabpanel]:visible:not(:has(.cp-path))");
-    for (const side of await shown.all()) {
-      const path = await side.locator(".cp-buy-order > li img.cp-icon").evaluateAll((els) => els.map((e) => e.getAttribute("alt")));
-      const picks = await side.locator(".cp-slot-pick img.cp-icon").evaluateAll((els) => els.map((e) => e.getAttribute("alt")));
-      const at = picks.map((p) => path.indexOf(p));
-      expect(at.every((k) => k >= 3)).toBe(true);
-      expect([...at].sort((a, b) => a - b)).toEqual(at);
-      // a word is one box that never splits: one line tall
-      const tall = await side.locator(".cp-buy-order .name-words .w").evaluateAll((els) => els.filter((e) => e.getClientRects().length > 1 || e.getBoundingClientRect().height > parseFloat(getComputedStyle(e).lineHeight) * 1.5 + 1).length);
-      expect(tall).toBe(0);
-    }
+    const side = page.locator("[role=tabpanel]:visible");
+    await expect(side.locator(".cp-buy-order")).toHaveCount(1);
+    // a word is one box that never splits: one line tall
+    const tall = await side.locator(".cp-buy-order .name-words .w").evaluateAll((els) => els.filter((e) => e.getClientRects().length > 1 || e.getBoundingClientRect().height > parseFloat(getComputedStyle(e).lineHeight) * 1.5 + 1).length);
+    expect(tall).toBe(0);
   }
 });
 

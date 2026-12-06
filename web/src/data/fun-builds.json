@@ -48646,6 +48646,45 @@
       3078,
       3073
      ]
+    },
+    {
+     "style": "tank",
+     "items": [
+      3006,
+      3153,
+      3084,
+      3748,
+      3039,
+      3053
+     ],
+     "augments": [
+      3063,
+      1225,
+      2009,
+      2010
+     ],
+     "anvils": [
+      "Critical",
+      "Swiftness"
+     ],
+     "mean": -71.1,
+     "best": -64.7,
+     "bestLow": -66.6,
+     "wins": 0.0,
+     "verdict": "behind",
+     "flags": [],
+     "cues": [
+      "squishy",
+      "low-mr",
+      "low-armor"
+     ],
+     "usual": false,
+     "rare": [
+      3084,
+      3748,
+      3039,
+      3053
+     ]
     }
    ]
   },
