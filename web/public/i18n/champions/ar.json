@@ -35,7 +35,7 @@
  "Kill participation": "المشاركة في القتل",
  "Level {n}": "المستوى {n}",
  "Max order": "ترتيب التطوير",
- "Max order, then the most common level-by-level order.": "ترتيب التطوير، ثم الترتيب الأكثر شيوعًا مستوى بمستوى.",
+ "Max order, then the most common level-by-level order. From {n} players in recorded games.": "ترتيب التطوير، ثم الترتيب الأكثر شيوعًا مستوى بمستوى. من {n} لاعبًا في المباريات المسجلة.",
  "Mayhem": "الفوضى",
  "Mayhem changes": "تغييرات آرام: الفوضى",
  "Mayhem doesn't change any of {name}'s ability numbers.": "لا يغيّر آرام: الفوضى أي رقم في قدرات {name}.",

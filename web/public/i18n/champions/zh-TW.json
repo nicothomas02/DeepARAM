@@ -35,7 +35,7 @@
  "Kill participation": "參戰率",
  "Level {n}": "{n} 級",
  "Max order": "主升順序",
- "Max order, then the most common level-by-level order.": "主升順序，以及最常見的逐級加點。",
+ "Max order, then the most common level-by-level order. From {n} players in recorded games.": "主升順序，以及最常見的逐級加點。來自已記錄對局中的 {n} 名玩家。",
  "Mayhem": "大混戰",
  "Mayhem changes": "大混戰變更",
  "Mayhem doesn't change any of {name}'s ability numbers.": "大混戰沒有變更 {name} 的任何技能數值。",

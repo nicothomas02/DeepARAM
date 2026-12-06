@@ -35,7 +35,7 @@
  "Kill participation": "Tham gia hạ gục",
  "Level {n}": "Cấp {n}",
  "Max order": "Thứ tự nâng tối đa",
- "Max order, then the most common level-by-level order.": "Thứ tự nâng tối đa, rồi thứ tự theo từng cấp phổ biến nhất.",
+ "Max order, then the most common level-by-level order. From {n} players in recorded games.": "Thứ tự nâng tối đa, rồi thứ tự theo từng cấp phổ biến nhất. Từ {n} người chơi trong các trận đã ghi lại.",
  "Mayhem": "Hỗn Loạn",
  "Mayhem changes": "Thay đổi trong Hỗn Loạn",
  "Mayhem doesn't change any of {name}'s ability numbers.": "Hỗn Loạn không thay đổi chỉ số kỹ năng nào của {name}.",

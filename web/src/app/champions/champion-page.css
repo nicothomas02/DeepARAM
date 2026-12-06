@@ -2926,3 +2926,156 @@ button.cp-avoid-tag {
 .cp-fun-combo .cp-fun-num img {
   vertical-align: middle;
 }
+
+/* Site sweep 2026-12-06. The row a table shares with the build at the top (the spell pair, the skill order) is
+   highlighted with a star, in place of the "Best summoner spells" and "Best skill order" tiles that repeated it. */
+.cp-row.cp-row-pick,
+.cp-aug-skill.cp-row-pick {
+  background: rgb(var(--accent-rgb) / 9%);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.cp-row.cp-row-pick:hover {
+  background: rgb(var(--accent-rgb) / 14%);
+}
+.cp-row-pick .mark-recommended {
+  border-color: transparent;
+  color: var(--accent);
+}
+.cp-skill-extra {
+  padding: 0.25rem 1rem 0.5rem;
+}
+.cp-skill-extra .cp-aug-skill {
+  margin: 0;
+  padding: 0.35rem 0.5rem;
+  border-radius: var(--r-sm);
+  font-size: 0.875rem;
+}
+/* "≈" in place of a number from under 10 games (TooFew.tsx). */
+.cp-approx {
+  color: var(--muted);
+  font-weight: 700;
+  cursor: help;
+}
+/* A name wraps only between words; a word too wide for its cell ends with "…" and the whole name shows on hover
+   (I18n.tsx NameWords; "Glutto-nous", "Mordekai-ser" on phones). */
+.cp-name .name-words {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+}
+@media (max-width: 560px) {
+  /* Skill orders: the keys keep their own room. The plain win rate gives way (the boost carries it), the keys get
+     smaller and a "Tied" tag drops under them instead of running into the numbers. */
+  .cp-th.cp-skill,
+  .cp-row.cp-skill {
+    grid-template-columns: 2rem minmax(0, 1fr) repeat(2, 3.9rem);
+  }
+  .cp-th.cp-skill > :nth-child(3),
+  .cp-row.cp-skill > :nth-child(3) {
+    display: none;
+  }
+  .cp-row.cp-skill .cp-what {
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 0.25rem;
+  }
+  .cp-row.cp-skill .cp-key {
+    min-width: 1.6rem;
+    height: 1.6rem;
+    padding: 0 0.25rem;
+    font-size: 0.875rem;
+  }
+  .cp-row.cp-skill .cp-keys,
+  .cp-row.cp-skill .cp-keys > span {
+    gap: 0.15rem;
+  }
+  .cp-row.cp-skill .cp-tied {
+    margin-left: 0;
+  }
+  /* Builds of several items (core, starter, full): a 2-wide icon grid in buying order (1 2 / 3 4) instead of one icon
+     per line; the "›" between them gives way. */
+  .cp-row.cp-items .cp-what {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 4px;
+    align-items: center;
+  }
+  .cp-row.cp-items .cp-what > :not(.cp-chain) {
+    grid-column: 1 / -1;
+  }
+  .cp-row.cp-items .cp-sep {
+    display: none;
+  }
+  .cp-row.cp-items .cp-icon {
+    width: 28px;
+    height: 28px;
+  }
+  /* One item (boots): the icon beside its name, not over it. The rank number gives way (the order still reads top to
+     bottom) and the number columns fit their numbers, so a name like "Gluttonous Greaves" wraps between its words. */
+  .cp-th.cp-single,
+  .cp-row.cp-single {
+    grid-template-columns: minmax(0, 1fr) 2.6rem 4.3rem 3.3rem;
+    gap: 0.3rem;
+  }
+  .cp-th.cp-single > :first-child,
+  .cp-row.cp-single > .cp-rk {
+    display: none;
+  }
+  .cp-row.cp-single .cp-what {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .cp-row.cp-single .cp-icon {
+    width: 26px;
+    height: 26px;
+  }
+  .cp-row.cp-single .cp-name {
+    font-size: 0.875rem;
+    hyphens: manual;
+  }
+}
+@media (max-width: 560px) {
+  /* Teammates: the boost column fits "+1.3 pts", so names like Mordekaiser fit on one line. */
+  #mates .cp-th,
+  #mates .cp-row {
+    grid-template-columns: 2rem minmax(0, 1fr) 4.3rem 3.6rem;
+  }
+  #mates .cp-row .cp-icon {
+    width: 28px;
+    height: 28px;
+  }
+  #mates .cp-row .cp-name {
+    font-size: 0.875rem;
+  }
+}
+/* The star sits by the rank number of the row the build at the top uses. */
+.cp-row-pick .cp-rk {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.cp-row-pick .cp-rk .est-mark {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+/* Spell pairs keep both icons together; a "Few players" tag goes under them. */
+.cp-spell-row .cp-what {
+  flex-wrap: wrap;
+}
+.cp-spell-row .cp-icons {
+  flex-wrap: nowrap;
+}
+@media (max-width: 560px) {
+  .cp-spell-row .cp-icons .cp-icon {
+    width: 28px;
+    height: 28px;
+  }
+}
+.cp-spell-row .aug-item-tag {
+  margin-left: 0;
+  max-width: 100%;
+  white-space: normal;
+  text-align: start;
+}

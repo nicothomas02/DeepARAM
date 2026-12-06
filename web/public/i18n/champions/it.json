@@ -35,7 +35,7 @@
  "Kill participation": "Partecipazione alle uccisioni",
  "Level {n}": "Livello {n}",
  "Max order": "Ordine di potenziamento",
- "Max order, then the most common level-by-level order.": "Ordine di potenziamento, poi l'ordine livello per livello più comune.",
+ "Max order, then the most common level-by-level order. From {n} players in recorded games.": "Ordine di potenziamento, poi l'ordine livello per livello più comune. Da {n} giocatori in partite registrate.",
  "Mayhem": "Pandemonio",
  "Mayhem changes": "Modifiche di ARAM: Pandemonio",
  "Mayhem doesn't change any of {name}'s ability numbers.": "ARAM: Pandemonio non modifica nessun valore delle abilità di {name}.",

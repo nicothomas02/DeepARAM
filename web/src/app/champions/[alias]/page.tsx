@@ -51,7 +51,7 @@ import {
 } from "@/lib/champion-tags";
 import PlaystyleBars from "@/components/champion/PlaystyleBars";
 import { pageMeta } from "@/lib/meta";
-import { LocalDate, Name, T } from "@/components/I18n";
+import { LocalDate, Name, NameWords, T } from "@/components/I18n";
 import { detailDate } from "@/lib/highlights";
 import {
   Cell,
@@ -62,9 +62,11 @@ import {
   Keys,
   Panel,
   pct,
+  PickMark,
   RatedCells,
   Row,
   signed,
+  SkillCells,
   signedPts,
   tone,
 } from "@/components/champion/Ranked";
@@ -737,7 +739,7 @@ export default async function ChampionPage({
   };
   const itemRows = (rows: typeof p.core, sep = false) =>
     rows.map((r, i) => (
-      <Row key={i} rank={i + 1} cols={4} className={augItem(r) ? "aug-item" : undefined} cells={<ScoredCells r={r} />}>
+      <Row key={i} rank={i + 1} cols={4} className={augItem(r) ? "cp-items aug-item" : "cp-items"} cells={<ScoredCells r={r} />}>
         {buildOrder(r).map((id, j) => (
           <span key={j} className="cp-chain">
             {sep && j > 0 && (
@@ -757,7 +759,7 @@ export default async function ChampionPage({
   const singleRows = (rows: typeof p.core, close = false) => {
     const c0 = close && closeCall(rows);
     return rows.map((r, i) => (
-      <Row key={i} rank={i + 1} cols={4} className={augItem(r) ? "aug-item" : undefined} cells={<ScoredCells r={r} />}>
+      <Row key={i} rank={i + 1} cols={4} className={augItem(r) ? "cp-single aug-item" : "cp-single"} cells={<ScoredCells r={r} />}>
         <ItemIcon id={r.items[0]} info={info} />
         <ItemName id={r.items[0]} info={info} />
         {augTag(r)}
@@ -766,40 +768,6 @@ export default async function ChampionPage({
     ));
   };
 
-  // same: on a style tab, the pair is the champion's (the stats don't split spells by build).
-  const spellsTileOf = (same: boolean) => (
-          <div className="cp-best">
-            <h4>
-              <T ns={NS}>Best summoner spells</T>
-              {same && (
-                <>
-                  {" "}
-                  <Mark kind="same" parts={SAME_PARTS} />
-                </>
-              )}
-            </h4>
-            {bestSpells ? (
-              <>
-                <Spells r={bestSpells} />
-                {fewPlayersSpell(bestSpells, spells, 0.25, true) && <FewPlayers spellPickRate={bestSpells.pickRate} spellFlash={bestSpells.spells.some((s) => s.id === FLASH)} {...spellWhyOf(bestSpells)} />}
-                {!spellsEstimated && closeCall(spells) && <CloseCall />}
-                <EstMark />
-                <div className="cp-mini">
-                  {bestSpells.estimated ? (
-                    <Cell value={pct(bestSpells.pickRate)} label="Pick rate" />
-                  ) : (
-                    <RatedCells r={bestSpells} />
-                  )}
-                </div>
-              </>
-            ) : (
-              <p className="cp-empty-line">
-                <T ns={NS}>Not enough games yet.</T>
-              </p>
-            )}
-          </div>
-  );
-  const spellsTile = spellsTileOf(false);
   // The card's tiles for one build (Nico, 2026-11-21: everything on the card follows the build tab). Skill order and
   // spells come champion-wide from the stats, so with several builds they say they're the same for each.
   // Augments for a style: the champion's ranking, kept to those whose build tags fit the style (estimated).
@@ -844,53 +812,30 @@ export default async function ChampionPage({
       ))}
     </div>
   );
-  // same: a style tab without enough players of its own shows the champion's order, and says so.
-  const skillTile = (skill: typeof bestSkill, same = false) =>
-    (skill || pinnedSkill) && (
+  // The card's own skill order tile only where it says something the hero's glance row and the Skill order table don't
+  // (site sweep 2026-12-06, INTEGRATE rule: the "Best skill order" card repeated both): a style tab whose players max
+  // a different order from the champion's. The champion's order, Nico's pinned order and split, and the augment orders
+  // sit in the Skill order table, its matching row highlighted.
+  const sameOrder = (a: string[], b: string[]) => a.join("") === b.join("");
+  const skillTile = (skill: typeof bestSkill) =>
+    !pinnedSkill && skill && bestSkill && !sameOrder(skill.max, bestSkill.max) && (
       <div className="cp-best cp-best-skill">
         <h4>
-          <T ns={NS}>Best skill order</T>
-          {same && (
-            <>
-              {" "}
-              <Mark kind="same" parts={SAME_PARTS} />
-            </>
-          )}
+          <T ns={NS}>Best skill order</T> <EstMark />
         </h4>
-        {skillSplit && (
-          <div className="cp-aug-skill">
-            <T ns={NS} v={{ key: skillSplit.first, points: skillSplit.points }}>{"First {key} to {points} points, then:"}</T>
-            {skillSplit.weak && (
-              <small className="cp-stale-tag">
-                <T ns={NS}>Weaker evidence</T>
-              </small>
-            )}
-          </div>
-        )}
-        <Keys keys={pinnedSkill ?? skill!.max} labels={rankUpLabels(c.alias)} />
-        {!pinnedSkill && skill && (
-          <div className="cp-mini">
-            <RatedCells r={skill} />
-          </div>
-        )}
-        {(AUGMENT_SKILLS[c.alias] ?? []).map((a) => (
-          <div key={a.augment} className="cp-aug-skill">
-            <img className="cp-icon round" src={`/icons/augments/${a.augment}.webp`} alt="" width={22} height={22} />
-            <T ns={NS} v={{ augment: AUG_NAMES[a.augment] ?? "" }}>{"With {augment}"}</T>
-            <Keys keys={a.skills} labels={rankUpLabels(c.alias)} />
-          </div>
-        ))}
-        <EstMark />
+        <Keys keys={skill.max} labels={rankUpLabels(c.alias)} />
+        <div className="cp-mini">
+          <SkillCells r={skill} />
+        </div>
       </div>
     );
-  // The card's tiles for one build, in the order Nico set (2026-12-05): the full build with its starter, summoner
-  // spells, then the skill order; the augment box follows the tabs. Spells come champion-wide from the stats, so a
-  // style tab marks them "same as the main build"; so does its skill order when the style has too few players.
-  const cardTiles = (skill: typeof bestSkill, plan: React.ReactNode, o: { main: boolean; ownSkill: boolean }) => (
+  // The card's tiles for one build, in the order Nico set (2026-12-05): the full build with its starter, then a style's
+  // own skill order where it differs; the augment box follows the tabs. Summoner spells are champion-wide: the hero's
+  // glance row shows the pair and the Summoner spells table below highlights it (sweep 2026-12-06).
+  const cardTiles = (skill: typeof bestSkill, plan: React.ReactNode, o: { ownSkill: boolean }) => (
     <>
       {plan}
-      {spellsTileOf(!o.main)}
-      {skillTile(skill, !o.ownSkill)}
+      {o.ownSkill && skillTile(skill)}
     </>
   );
   // Build tabs (Nico 2026-12-04/05): one tab per build style, the main one first. Each tab opens on its DeepBuild, the
@@ -1099,8 +1044,6 @@ export default async function ChampionPage({
               )}
           </div>
         )}
-        {spellsTileOf(true)}
-        {skillTile(bestSkill, true)}
       </>
     );
   };
@@ -1112,8 +1055,8 @@ export default async function ChampionPage({
     score: s.score,
     share: s.share,
     marks: s.marks,
-    panel: cardTiles(s.skill, planOf(s, s.deep), { main: s.main, ownSkill: s.ownSkill }),
-    popular: s.popular ? { key: s.main ? "popular" : undefined, projected: s.projected, panel: cardTiles(s.skill, planOf(s, s.popular), { main: s.main, ownSkill: s.ownSkill }) } : undefined,
+    panel: cardTiles(s.skill, planOf(s, s.deep), { ownSkill: s.ownSkill }),
+    popular: s.popular ? { key: s.main ? "popular" : undefined, projected: s.projected, panel: cardTiles(s.skill, planOf(s, s.popular), { ownSkill: s.ownSkill }) } : undefined,
   }));
   for (const f of funTabs)
     buildTabs.push({
@@ -1297,9 +1240,9 @@ export default async function ChampionPage({
 
       {/* Game card: everything needed for a game on one screen, in the order it comes up from champion select to
           late game (Nico, 2026-11-20). The taken-augments row (drag to replace) is planned to sit at its end. */}
-      <TfCard alias={c.alias} patches={c.patches} matches={matches} spells={spellsTile} skill={skillTile(glanceSkill)}>
+      <TfCard alias={c.alias} patches={c.patches} matches={matches}>
       <section className="cp-game" id="build" aria-label="Build for your game">
-          {buildTabs.length > 0 ? <StyleTabs param="build" tabs={buildTabs} /> : cardTiles(bestSkill, null, { main: true, ownSkill: true })}
+          {buildTabs.length > 0 ? <StyleTabs param="build" tabs={buildTabs} /> : cardTiles(bestSkill, null, { ownSkill: true })}
           {cardAugments}
       </section>
       </TfCard>
@@ -1471,7 +1414,7 @@ export default async function ChampionPage({
             )}
             {p.boots.length > 0 && (
               <Panel title="Boots" count={p.boots.length}>
-                <Head what="Boots" cols={SCORED_COLS} />
+                <Head what="Boots" cols={SCORED_COLS} className="cp-single" />
                 <ShowMore total={p.boots.length} limit={5}>
                   {singleRows(p.boots, true)}
                 </ShowMore>
@@ -1533,9 +1476,13 @@ export default async function ChampionPage({
                       rank={i + 1}
                       cols={spellsEstimated ? 2 : 3}
                       cells={<SpellCells r={r} />}
+                      className="cp-spell-row"
+                      pick={i === 0}
                     >
                       <Spells r={r} />
-                      {fewPlayersSpell(r, spells) && <FewPlayers spellPickRate={r.pickRate} {...spellWhyOf(r)} />}
+                      {(i === 0 ? fewPlayersSpell(r, spells, 0.25, true) : fewPlayersSpell(r, spells)) && (
+                        <FewPlayers spellPickRate={r.pickRate} spellFlash={i === 0 && r.spells.some((x) => x.id === FLASH)} {...spellWhyOf(r)} />
+                      )}
                       {i === 0 && !spellsEstimated && closeCall(spells) && <CloseCall />}
                       {!r.estimated && isDTier((r as { deepScore?: number }).deepScore) && <AvoidTag />}
                     </Row>
@@ -1552,18 +1499,47 @@ export default async function ChampionPage({
               count={p.skills.length}
               note={
                 <>
-                  <T ns={NS}>
-                    Max order, then the most common level-by-level order.
+                  {/* The orders come from the players in recorded lobbies (lib/skill-orders.ts), not the champion's
+                      whole game count: say how many, so a 92% pick rate beside "Few games" reads right (sweep 2026-12-06). */}
+                  <T ns={NS} v={{ n: p.skills.reduce((t, s) => t + (s.games ?? 0), 0).toLocaleString("en-US") }}>
+                    {"Max order, then the most common level-by-level order. From {n} players in recorded games."}
                   </T>
                   {" "}
                   <EstMark />
                 </>
               }
             >
-              <Head what="Max order" />
+              {/* Nico's order (Katarina, Kayn: a split, then the max) and the orders an augment switches to; the hero's
+                  glance row leads with them. */}
+              {(pinnedSkill || (AUGMENT_SKILLS[c.alias] ?? []).length > 0) && (
+                <div className="cp-skill-extra">
+                  {pinnedSkill && (
+                    <div className="cp-aug-skill cp-row-pick">
+                      <PickMark />
+                      {skillSplit && (
+                        <T ns={NS} v={{ key: skillSplit.first, points: skillSplit.points }}>{"First {key} to {points} points, then:"}</T>
+                      )}
+                      <Keys keys={pinnedSkill} labels={rankUpLabels(c.alias)} />
+                      {skillSplit?.weak && (
+                        <small className="cp-stale-tag">
+                          <T ns={NS}>Weaker evidence</T>
+                        </small>
+                      )}
+                    </div>
+                  )}
+                  {(AUGMENT_SKILLS[c.alias] ?? []).map((a) => (
+                    <div key={a.augment} className="cp-aug-skill">
+                      <img className="cp-icon round" src={`/icons/augments/${a.augment}.webp`} alt="" width={22} height={22} />
+                      <T ns={NS} v={{ augment: AUG_NAMES[a.augment] ?? "" }}>{"With {augment}"}</T>
+                      <Keys keys={a.skills} labels={rankUpLabels(c.alias)} />
+                    </div>
+                  ))}
+                </div>
+              )}
+              <Head what="Max order" className="cp-skill" />
               <ShowMore total={p.skills.length} limit={5}>
                 {p.skills.map((s, i) => (
-                  <Row key={i} rank={i + 1} cells={<RatedCells r={s} />}>
+                  <Row key={i} rank={i + 1} cells={<SkillCells r={s} />} className="cp-skill" pick={!pinnedSkill && !!glanceSkill && sameOrder(s.max, glanceSkill.max)}>
                     <Keys keys={s.max} labels={rankUpLabels(c.alias)} />
                     {i > 0 && tiedWith(p.skills[0], s) && (
                       <small className="cp-tied" title="Within noise of the top pick: either is fine.">
@@ -1638,9 +1614,9 @@ export default async function ChampionPage({
                         loading="lazy"
                       />
                       <span className="cp-name">
-                        <Name kind="champions" id={m.id}>
+                        <NameWords kind="champions" id={m.id}>
                           {all.find((x) => x.id === m.id)?.name ?? m.id}
-                        </Name>
+                        </NameWords>
                       </span>
                       {/* Neither champion has hard crowd control (lib/cc.ts). */}
                       {m.noCC && (

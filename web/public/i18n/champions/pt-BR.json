@@ -35,7 +35,7 @@
  "Kill participation": "Participação em abates",
  "Level {n}": "Nível {n}",
  "Max order": "Ordem de evolução",
- "Max order, then the most common level-by-level order.": "Ordem de evolução e depois a ordem nível a nível mais comum.",
+ "Max order, then the most common level-by-level order. From {n} players in recorded games.": "Ordem de evolução e depois a ordem nível a nível mais comum. De {n} jogadores em partidas registradas.",
  "Mayhem": "Desordem",
  "Mayhem changes": "Mudanças de ARAM: Desordem",
  "Mayhem doesn't change any of {name}'s ability numbers.": "ARAM: Desordem não muda nenhum valor das habilidades de {name}.",

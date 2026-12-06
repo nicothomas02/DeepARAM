@@ -302,9 +302,9 @@ export function TfPerf({ alias, patches, matches, children }: Common) {
 }
 
 
-/** The top card over the picked patches. `spells` and `skill`: the spells and skill order tiles, which don't change
- *  with the range. */
-export function TfCard({ alias, patches, matches, spells, skill, children }: Common & { spells: ReactNode; skill: ReactNode }) {
+/** The top card over the picked patches. Summoner spells and the skill order don't change with the range: the hero's
+ *  glance row and their tables below show them (sweep 2026-12-06: the tiles here repeated both). */
+export function TfCard({ alias, patches, matches, children }: Common) {
   const s = useRangeStats(alias, patches, matches);
   const load = useMemo(() => () => loadHist(alias), [alias]);
   const hist = useLoaded<HistFile>(s.picked ? load : null);
@@ -313,7 +313,7 @@ export function TfCard({ alias, patches, matches, spells, skill, children }: Com
     return cardFor(hist, s.picked, s.weight ?? {}, s.me?.win_rate ?? 0.5, s.me?.sample);
   }, [hist, s]);
   if (!s.picked) return <>{children}</>;
-  if (!hist || !s.ready) return <section className="cp-game" aria-label="Build for your game">{spells}<div className="cp-best"><Loading /></div></section>;
+  if (!hist || !s.ready) return <section className="cp-game" aria-label="Build for your game"><div className="cp-best"><Loading /></div></section>;
   const info = hist === "error" ? {} : hist.items;
   return (
     <section className="cp-game" aria-label="Build for your game">
@@ -324,9 +324,7 @@ export function TfCard({ alias, patches, matches, spells, skill, children }: Com
           </p>
         </div>
       ) : null}
-      {!card ? (
-        spells
-      ) : (
+      {card && (
         <>
           {card.core && (
             <div className="cp-best cp-best-wide">
@@ -408,8 +406,6 @@ export function TfCard({ alias, patches, matches, spells, skill, children }: Com
               </ul>
             </div>
           )}
-          {spells}
-          {skill}
           {card.augments.length > 0 && (
             <div className="cp-best cp-best-wide cp-best-augs">
               <h4>

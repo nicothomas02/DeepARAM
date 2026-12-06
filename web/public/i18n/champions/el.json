@@ -35,7 +35,7 @@
  "Kill participation": "Συμμετοχή σε εξοντώσεις",
  "Level {n}": "Επίπεδο {n}",
  "Max order": "Σειρά μεγιστοποίησης",
- "Max order, then the most common level-by-level order.": "Σειρά μεγιστοποίησης και μετά η πιο συνηθισμένη σειρά ανά επίπεδο.",
+ "Max order, then the most common level-by-level order. From {n} players in recorded games.": "Σειρά μεγιστοποίησης και μετά η πιο συνηθισμένη σειρά ανά επίπεδο. Από {n} παίκτες σε καταγεγραμμένα παιχνίδια.",
  "Mayhem": "Χαμός",
  "Mayhem changes": "Αλλαγές στο ARAM: Χαμός",
  "Mayhem doesn't change any of {name}'s ability numbers.": "Το ARAM: Χαμός δεν αλλάζει καμία τιμή στις ικανότητες του/της {name}.",

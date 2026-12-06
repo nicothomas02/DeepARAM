@@ -35,7 +35,7 @@
  "Kill participation": "킬 관여율",
  "Level {n}": "레벨 {n}",
  "Max order": "마스터 순서",
- "Max order, then the most common level-by-level order.": "마스터 순서, 그다음 가장 흔한 레벨별 순서.",
+ "Max order, then the most common level-by-level order. From {n} players in recorded games.": "마스터 순서, 그다음 가장 흔한 레벨별 순서. 기록된 게임의 플레이어 {n}명 기준.",
  "Mayhem": "아수라장",
  "Mayhem changes": "아수라장 변경 사항",
  "Mayhem doesn't change any of {name}'s ability numbers.": "아수라장은 {name}의 스킬 수치를 바꾸지 않습니다.",
