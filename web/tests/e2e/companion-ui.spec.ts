@@ -190,6 +190,26 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(problems, "screens a player can't follow").toEqual([]);
   });
 
+  test("loading screen: the build is planned against the enemy team before the game's data answers", async ({ page, baseURL }) => {
+    // Nico 2026-12-06: "See if build can already adjust based on enemy loading screen" (companion.rs loading_game)
+    const errors = await openCompanion(page, baseURL!, true);
+    const fit = await (await page.request.get(`${baseURL}/data/team-fit.json`)).json();
+    const id = (c: string) => fit.ids[c] as number;
+    type W = { showLoading: (a: unknown) => Promise<void>; showGame: (g: unknown) => void };
+    await page.evaluate((a) => (window as unknown as W).showLoading(a), { mine: id("Jinx"), allies: [id("Lux")], enemies: ["Soraka", "Aatrox", "Vladimir", "Malphite", "Brand"].map(id) });
+    await settle(page);
+    // your champion, the enemy team and a build already showing
+    await expect(page.locator("#foes .mates img")).toHaveCount(5);
+    const loading = await read(page);
+    expect(loading.next, "a next item during the loading screen").toBeTruthy();
+    expect((await check(page)).filter((f) => f.level === "error"), "loading-screen view").toEqual([]);
+    // the first in-game read takes over without counting the loading view as a game read
+    await page.evaluate((g) => (window as unknown as W).showGame(g), { t: 2, champ: "Jinx", level: 1, items: [1055], dead: false, gold: 0, enemies: [], allies: [] });
+    await settle(page);
+    expect((await check(page)).filter((f) => f.level === "error"), "first in-game view").toEqual([]);
+    expect(errors, "script errors").toEqual([]);
+  });
+
   test("public app: the same, with no numbers on augment cards (Riot's rules)", async ({ page, baseURL }) => {
     const errors = await openCompanion(page, baseURL!, false);
     const problems: string[] = [];
