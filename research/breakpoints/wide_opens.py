@@ -24,6 +24,20 @@ them as they are.
         [--shard K/N] [--out rows.jsonl] [--reuse] [--fresh] [--write]
         -> research/breakpoints/wide_opens.jsonl (every recheck) and wide_opens.json (the entries)
 --shard K/N: leads K, K+N, ... only (GitHub matrix, wide-opens-recheck.yml); --reuse re-applies the keep rule to the rows.
+
+--pull (Nico 2026-12-06, Heavy Hitter Irelia -> Heartsteel: "automatically find builds that change from augments ...
+find as many as we can rather than me having to report back after games"): a second lead source. The sweep above only
+tries items of the champion's damage type, scored by damage per second, so a Health item an augment scales with
+(Heavy Hitter, Sap Magic, Lich Brain...) is never tried. Here the leads are what real holders build: every augment/item
+pair whose 50+ holders build the item far more than other players (augment-item-shift.json build lift z >= 3), for
+every champion with the augment in its pool and the item off its usual path (any item without a damage type, or one of
+the champion's own type; melee never gets a ranged-only item). Each lead is screened at one seed at decisions 2-5
+(role-scored five-enemy fights), and from the first decision where it looks like a win the full job above replays it
+(4 seeds, opportunity cost of later path items). Since real holders already back the pair, the keep bar is the plain
+noise bar (with >= need, shift >= need) plus the same "the augment's own gain is at least the item's whole lead without
+it" (shift >= none), so an item the simulator already prefers without the augment isn't credited to it. Rows carry
+"pull": true; entries go to pull_opens.json (and with --write into augment-opens.json, never over an existing entry).
+    SIM=... python3 research/breakpoints/wide_opens.py --pull [--shard K/N] [--procs 4] [--out rows.jsonl] [--reuse] [--write]
 Estimated (simulator).
 """
 import gzip
@@ -40,7 +54,9 @@ PROJ_WITH, PROJ_SHIFT, RARE_WITH = 5.0, 4.0, 8.0  # role-score bar for a project
 NO_HOLDER_LEAD = 1.0  # without 50+ holders: the item's most lead without the augment
 
 
-def passes(st, rare):
+def passes(st, rare, pull=False):
+    if pull:  # real holders back the pair: the plain noise bar, and the augment's own gain covers the item's lead without it
+        return st["with"] >= st["need"] and st["shift"] >= st["need"] and st["shift"] >= st["none"]
     return st["with"] >= max(st["need"], RARE_WITH if rare else PROJ_WITH) and st["shift"] >= max(st["need"], PROJ_SHIFT) and st["shift"] >= st["none"]
 EXISTING = json.load(open(ro.OPENS))
 SHIFT = json.load(open(os.path.join(ut.ROOT, "web/src/data/augment-item-shift.json")))["pairs"]
@@ -83,6 +99,7 @@ def job(r):
     boots, path = ro.path_of(cid)
     s, aug, x = r["slot"], ro.AKEY[a], r["item"]
     row = {"aug": a, "champ": c, "item": x, "slot": s, "vs": r["vs"], "rare": bool(r.get("opened")), "dps_none": r["none"], "dps_with": r["with"]}
+    if r.get("pull"): row.update(pull=True, screen=r.get("screen"))
     if s - 1 >= len(path) or path[s - 1] != r["vs"] or x not in ut.KEY: return {**row, "skip": "path differs"}
     base, vs, steps = boots + path[: s - 1], r["vs"], []
     while s <= 5:
@@ -93,7 +110,7 @@ def job(r):
         need = ut.need(max(ns, ws))
         step = {"slot": s, "vs": vs, "none": n, "with": w, "shift": round(w - n, 2), "need": need, "later": []}
         steps.append(step)
-        if not passes(step, row["rare"]): break
+        if not passes(step, row["rare"], row.get("pull", False)): break
         best = None
         later = [ro.FINISHED.get(y, y) for y in path if y not in base]
         for y in later:
@@ -109,6 +126,62 @@ def job(r):
         vs, s = rest[0], s + 1
     row["steps"] = steps
     return row
+
+
+PULL_Z, PULL_HOLDERS = 3.0, 50  # a pair real holders clearly follow
+SCREEN_WITH, SCREEN_SHIFT = 2.0, 1.0  # one-seed screen: a lead worth the full 4-seed replay
+
+
+def pull_leads():
+    """Every (augment, champion, item) real holders' build pull suggests, off the champion's usual path (see --pull)."""
+    have = {(int(a), c) for a, v in EXISTING["augments"].items() for c in v}
+    pairs = [(int(a), int(i)) for a, d in SHIFT.items() for i, v in d.items() if v[2] >= PULL_HOLDERS and v[4] >= PULL_Z and v[0] > 0]
+    out = []
+    for cid_s, pool in sorted(ut.POOL.items(), key=lambda kv: int(kv[0])):
+        cid = int(cid_s); name = ut.names.get(cid)
+        if not name or not os.path.exists(os.path.join(ut.ROOT, "data/cn/builds", f"{cid}.json")): continue
+        c = key(name)
+        boots, path = ro.path_of(cid)
+        if len(path) < 5: continue
+        want = ut.AP if any(ut.ROLE.get(i, set()) & ut.AP for i in path[:3]) else ut.AD
+        for a, i in pairs:
+            k = ro.AKEY.get(a)
+            if not k or k not in pool or a in ro.ELSEWHERE or (a, c) in have: continue
+            if not (ut.AUGS[k].get("effects") or ut.AUGS[k].get("stats")): continue  # no effect in the simulator
+            x = ro.FINISHED.get(i, i)
+            if x not in ut.KEY or x in path[:5] or x in boots or not fits(name, x): continue
+            r = ut.ROLE.get(x, set())
+            if r & ut.DMG and not r & want: continue  # a damage item of the other type
+            out.append({"aug": a, "champ": name, "item": x, "pull": True})
+    return out
+
+
+def screen(r):
+    """One seed at decisions 2-5 against the planned item there; the first decision that looks like a win (or None)."""
+    cid, name = ro.CHAMP[key(r["champ"])]
+    boots, path = ro.path_of(cid)
+    aug, x, seen = ro.AKEY[r["aug"]], r["item"], []
+    keep = ut.SEEDS[:]
+    ut.SEEDS[:] = keep[:1]
+    try:
+        for s in range(2, 6):
+            vs = path[s - 1]
+            if vs == x or ro.clash(x, boots + path[: s - 1]) or vs not in ut.KEY: continue
+            st = ut.STATE[s]
+            n = ut.rel2(name, boots + path[: s - 1], x, vs, st, None, both=True)[0]
+            w = ut.rel2(name, boots + path[: s - 1], x, vs, st, aug, both=True)[0]
+            if n is None or w is None: continue
+            seen.append([s, n, w])
+            if w >= SCREEN_WITH and w - n >= SCREEN_SHIFT and w - n >= n - 1:
+                return {**r, "slot": s, "vs": vs, "none": n, "with": w, "screen": seen}
+    finally:
+        ut.SEEDS[:] = keep
+    return {**r, "screen": seen, "skip": "screen"}
+
+
+def pull_job(r):
+    sc = screen(r)
+    return sc if sc.get("skip") else job(sc)
 
 
 # tear items are listed by their unfinished form in the holders' data
@@ -128,7 +201,7 @@ def holders(a, i):
 def kept(r):
     """The first decision where the opening passes and no later path item beats it (the job stops at a failing one)."""
     for st in r.get("steps") or []:
-        if not passes(st, r["rare"]): return None
+        if not passes(st, r["rare"], r.get("pull", False)): return None
         if "beaten_by" not in st: return {"slot": st["slot"], "vs": st["vs"], "none": st["none"], "with": st["with"], "shift": st["shift"]}
     return None
 
@@ -136,8 +209,24 @@ def kept(r):
 if __name__ == "__main__":
     procs = int(sys.argv[sys.argv.index("--procs") + 1]) if "--procs" in sys.argv else 4
     out = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else os.path.join(HERE, "wide_opens.jsonl")
+    pull = "--pull" in sys.argv
+    if pull and "--out" not in sys.argv: out = os.path.join(HERE, "pull_opens.jsonl")
     if "--reuse" in sys.argv:
         rows = [json.loads(l) for l in open(out) if l.strip()]
+    elif pull:
+        todo = sorted(pull_leads(), key=lambda r: (key(r["champ"]), r["aug"], r["item"]))
+        if "--shard" in sys.argv:
+            k, n = map(int, sys.argv[sys.argv.index("--shard") + 1].split("/"))
+            todo = todo[k::n]
+        rows = [json.loads(l) for l in open(out) if l.strip()] if os.path.exists(out) and "--fresh" not in sys.argv else []
+        done = {(r["aug"], key(r["champ"]), r["item"]) for r in rows}
+        todo = [r for r in todo if (r["aug"], key(r["champ"]), r["item"]) not in done]
+        print(f"{len(todo)} pull leads ({len(rows)} done before)", file=sys.stderr, flush=True)
+        with open(out, "a" if rows else "w") as fh, Pool(procs) as p:
+            for i, r in enumerate(p.imap_unordered(pull_job, todo)):
+                rows.append(r); fh.write(json.dumps(r) + "\n"); fh.flush()
+                if i % 100 == 0: print(f"{i + 1}/{len(todo)}", file=sys.stderr, flush=True)
+        if "--shard" in sys.argv: sys.exit(0)
     else:
         todo = sorted(leads([json.loads(l) for l in (gzip.open(sys.argv[1], "rt") if sys.argv[1].endswith(".gz") else open(sys.argv[1])) if l.strip()]), key=lambda r: (r["champ"], r["aug"], r["slot"], r["item"]))
         if "--shard" in sys.argv:
@@ -154,6 +243,7 @@ if __name__ == "__main__":
                 if i % 50 == 0: print(f"{i + 1}/{len(todo)}", file=sys.stderr, flush=True)
         if "--shard" in sys.argv: sys.exit(0)
     ent = defaultdict(dict)
+    rows = [r for r in rows if bool(r.get("pull")) == pull]
     keep = [(r, kept(r)) for r in rows if not r.get("skip")]
     for r, k in sorted(((r, k) for r, k in keep if k), key=lambda x: (x[1]["slot"], -x[1]["with"])):
         if r["item"] % 10000 == ro.ESSENCE_REAVER and r["champ"] in ro.MAGES: continue
@@ -165,11 +255,12 @@ if __name__ == "__main__":
         if h is None and k["none"] > NO_HOLDER_LEAD: continue
         if r["champ"] not in ent[str(r["aug"])]:
             ent[str(r["aug"])][r["champ"]] = {"slot": k["slot"], "item": r["item"], "vs": k["vs"], "gain": k["with"],
-                                              "none": k["none"], "shift": k["shift"], "alts": [], "projected": True}
+                                              "none": k["none"], "shift": k["shift"], "alts": [], "projected": True,
+                                              **({"pull": True} if pull else {})}
     json.dump({"about": "Items any held augment opens, from the wide sweep (wide_opens.py; simulator, estimated, projected): the "
                "augment's own gain clears the noise bar and the item's whole lead without it, in five-enemy fights scored by the "
                "role's fitted weights, and no item the path buys later beats it there.", "entries": ent},
-              open(os.path.join(HERE, "wide_opens.json"), "w"), indent=0, sort_keys=True)
+              open(os.path.join(HERE, "pull_opens.json" if pull else "wide_opens.json"), "w"), indent=0, sort_keys=True)
     if "--write" in sys.argv:  # add them to augment-opens.json, never over an entry it already has
         for a, v in ent.items():
             for c, o in v.items(): EXISTING["augments"].setdefault(a, {}).setdefault(c, o)
