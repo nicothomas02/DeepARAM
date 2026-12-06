@@ -357,8 +357,14 @@
       win.textContent = f.winner === "ally" ? T("Your team wins") : f.winner === "enemy" ? T("Enemy team wins") : T("Draw");
       win.className = f.winner === "ally" ? "good" : f.winner === "enemy" ? "bad" : "";
       $("shownLen").textContent = T("{n} s", { n: f.duration.toFixed(1) });
-      $("allyHpLeft").textContent = pct(f.hp_left.ally);
-      $("foeHpLeft").textContent = pct(f.hp_left.enemy);
+      // Each team's Health left: the sum of its units' own (absolute) Health left, and that share of the team's Health.
+      const hpLeft = (/** @type {"ally" | "enemy"} */ side) => {
+        let left = 0, max = 0;
+        for (const x of trace.units) if (x.side === side) { left += Math.max(0, x.totals ? x.totals.hp_left : 0); max += x.max_hp || 0; }
+        return Math.round(left).toLocaleString() + " (" + pct(max > 0 ? left / max : 0) + ")";
+      };
+      $("allyHpLeft").textContent = hpLeft("ally");
+      $("foeHpLeft").textContent = hpLeft("enemy");
     }
     const sideOf = (/** @type {"ally" | "enemy"} */ side) => (trace ? trace.units.filter((x) => x.side === side) : []);
     table($("allyTable"), T("Your team"), res.members, sideOf("ally"));

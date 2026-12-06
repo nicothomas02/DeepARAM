@@ -470,6 +470,8 @@ interface SimTraceAbility {
   width: number;
   angle: number;
   speed: number;
+  /** 5v5 traces: the ability moves its caster (the next "pos" is where it lands). */
+  move?: "dash" | "blink";
 }
 
 interface SimTraceFight {
