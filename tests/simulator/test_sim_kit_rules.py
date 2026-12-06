@@ -65,3 +65,12 @@ def test_ivern_daisy_has_health():
     c = next(c for c in load_json(DATA_DIR / "champions.json")["champions"] if c["id"] == "Ivern")
     r = next(a for a in c["abilities"] if a["slot"] == "R")
     assert r["pet"]["hp"] == {"const": 4400.0, "ap": 0.5}
+
+
+def test_one_target_barrages_hit_one_enemy():
+    """Royal Maelstrom's strikes and Flap's shots each go to one enemy (the lowest-health one near), not to every
+    enemy around the caster."""
+    cs = {c["id"]: c for c in load_json(DATA_DIR / "champions.json")["champions"]}
+    for champ in ("Belveth", "Smolder"):
+        e = next(a for a in cs[champ]["abilities"] if a["slot"] == "E")
+        assert e["geometry"]["shape"] == "single" and e["geometry"]["range"] == 500, champ

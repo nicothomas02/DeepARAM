@@ -1854,13 +1854,19 @@
     "MaxDamagePerStrikeTooltip": 0
    },
    "lock": 1.5,
-   "why": "Royal Maelstrom is a 1.5s channel of about 8 strikes; the max-per-strike number is the low-health variant; each strike deals 1% more per 1% of the target's missing Health; Royal Maelstrom: 60% damage reduction (ARAM value of DRPercent) during the 1.5 s channel (TotalDuration); its 40% life steal is left as it was",
    "missing_amp": 1.0,
    "crits": true,
    "buff": {
     "duration": "TotalDuration",
     "damage_reduction": "DRPercent"
-   }
+   },
+   "geometry": {
+    "shape": "single",
+    "range": 500,
+    "radius": 0,
+    "on_self": false
+   },
+   "why": "Royal Maelstrom is a 1.5s channel of about 8 strikes; the max-per-strike number is the low-health variant; each strike deals 1% more per 1% of the target's missing Health; Royal Maelstrom: 60% damage reduction (ARAM value of DRPercent) during the 1.5 s channel (TotalDuration); its 40% life steal is left as it was; every strike goes to one enemy (the lowest-health one in its 500 radius), so the strikes land on one target, not on every enemy around her"
   },
   "R": {
    "cooldown": 60,
@@ -2877,13 +2883,16 @@
     "DamagePerHit": 6
    },
    "geometry": {
-    "radius": 500
+    "shape": "single",
+    "range": 500,
+    "radius": 0,
+    "on_self": false
    },
-   "why": "Flap fires ~6 shots at the lowest-health nearby enemy; Flap: 75% move speed while flying, 1.25 s (MoveSpeed, Duration)",
    "buff": {
     "duration": "Duration",
     "ms_pct": "MoveSpeed"
-   }
+   },
+   "why": "Flap fires ~6 shots at the lowest-health enemy within 500, so they land on one target, not on every enemy around him; Flap: 75% move speed while flying, 1.25 s (MoveSpeed, Duration)"
   },
   "R": {
    "why": "MMOOOMMMM!'s wave starts 600 units behind Smolder (MomDistBehindOffset) and heals him as it passes (League wiki), so the parsed heal stays"
