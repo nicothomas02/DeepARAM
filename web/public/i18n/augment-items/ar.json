@@ -27,5 +27,7 @@
  "Popular": "الأكثر شيوعًا",
  "DeepScore": "DeepScore",
  "Also shortens these cooldowns, but the simulator doesn't model what that changes yet, so they aren't ranked:": "يقصّر أيضًا فترات التهدئة هذه، لكن المحاكي لا يقدّر أثر ذلك بعد، لذا لا تُرتَّب:",
- "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "متوقَّع: ما يضيفه بين المعارك، بحسب عدد مرات عودة فترة تهدئته عند بدء المعارك الحقيقية. لم يُتحقَّق منه في مباريات حقيقية بعد."
+ "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "متوقَّع: ما يضيفه بين المعارك، بحسب عدد مرات عودة فترة تهدئته عند بدء المعارك الحقيقية. لم يُتحقَّق منه في مباريات حقيقية بعد.",
+ "with the right items": "مع العناصر المناسبة",
+ "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "متوقَّع: تقييم DeepScore إذا بنى حاملوه العناصر التي يعمل معها (المعروضة)، بحسب أدائه مع الأبطال الذين يبنونها عادةً. معظم الحاملين لا يبنونها بعد."
 }

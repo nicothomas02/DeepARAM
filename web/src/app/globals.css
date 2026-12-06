@@ -7631,3 +7631,27 @@ html[data-view="detailed"] .wr-ci {
   white-space: nowrap;
   vertical-align: top;
 }
+
+/* Augment pages: the Projected "with the right items" score, its mark beside the ring and the items' icons after the
+   label (lib/augment-tiers.ts rightItems). */
+.stat-row .aug-right-items > b {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.stat-row .aug-right-items > span {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+.aug-right-item img {
+  display: block;
+  border-radius: 4px;
+}
+/* Its mark sits near the page's left edge: open the tip rightwards. */
+.aug-right-items .est-mark:hover::after,
+.aug-right-items .est-mark:focus::after {
+  left: 0;
+  right: auto;
+}

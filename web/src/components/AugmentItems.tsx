@@ -15,10 +15,14 @@ const pct = (n: number | null) => (n == null ? null : `${Math.round(n * 100)}%`)
 const PROJECTED_WHY =
   "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.";
 
-/** The Projected icon for a row inside a link (augment pages' card): a span, its reason on hover (globals.css .est-mark). */
-export function ProjectedMark() {
+export const RIGHT_ITEMS_WHY =
+  "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.";
+
+/** The Projected icon, also for a row inside a link (augment pages' card): a span, its reason on hover (globals.css
+ *  .est-mark). `why`: another English reason from this namespace (default: the between-fights one). */
+export function ProjectedMark({ why = PROJECTED_WHY }: { why?: string }) {
   const t = useT("augment-items");
-  const text = t(PROJECTED_WHY);
+  const text = t(why);
   return (
     <span className="est-mark" data-tip={text} role="img" aria-label={text}>
       <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">

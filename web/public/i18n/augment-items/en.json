@@ -27,5 +27,7 @@
  "Popular": "Popular",
  "DeepScore": "DeepScore",
  "Also shortens these cooldowns, but the simulator doesn't model what that changes yet, so they aren't ranked:": "Also shortens these cooldowns, but the simulator doesn't model what that changes yet, so they aren't ranked:",
- "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet."
+ "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.",
+ "with the right items": "with the right items",
+ "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet."
 }

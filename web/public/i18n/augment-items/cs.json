@@ -27,5 +27,7 @@
  "Popular": "Oblíbené",
  "DeepScore": "DeepScore",
  "Also shortens these cooldowns, but the simulator doesn't model what that changes yet, so they aren't ranked:": "Zkracuje i tato přebíjení, simulátor ale zatím nemodeluje, co to změní, takže nejsou seřazená:",
- "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "Odhad: co přidá mezi souboji podle toho, jak často je jeho přebíjení připravené na začátku skutečných soubojů. Ve skutečných hrách zatím neověřeno."
+ "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "Odhad: co přidá mezi souboji podle toho, jak často je jeho přebíjení připravené na začátku skutečných soubojů. Ve skutečných hrách zatím neověřeno.",
+ "with the right items": "se správnými předměty",
+ "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "Odhad: jeho DeepScore, kdyby hráči s ním stavěli předměty, se kterými funguje (zobrazené), podle toho, jak si vede u šampionů, kteří je obvykle stavějí. Většina hráčů je zatím nestaví."
 }

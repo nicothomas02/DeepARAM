@@ -27,5 +27,7 @@
  "Popular": "Populaire",
  "DeepScore": "DeepScore",
  "Also shortens these cooldowns, but the simulator doesn't model what that changes yet, so they aren't ranked:": "Réduit aussi ces délais de récupération, mais le simulateur ne modélise pas encore ce que cela change, donc ils ne sont pas classés :",
- "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "Projeté : ce qu'il apporte entre les combats, selon la fréquence à laquelle son délai est revenu au début des vrais combats. Pas encore vérifié en vraies parties."
+ "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "Projeté : ce qu'il apporte entre les combats, selon la fréquence à laquelle son délai est revenu au début des vrais combats. Pas encore vérifié en vraies parties.",
+ "with the right items": "avec les bons objets",
+ "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "Projeté : son DeepScore si ses porteurs achetaient les objets avec lesquels il fonctionne (affichés), d'après ses résultats sur les champions qui les achètent d'habitude. La plupart ne les achètent pas encore."
 }

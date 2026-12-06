@@ -26,7 +26,18 @@ import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
 import { OwnerAugmentWinRate } from "@/components/OwnerWinRate";
 import { KING_ME, TRANSMUTE, WEAPON_OF_DESTINY } from "@/lib/engine/build-engine";
 import { augmentItemList } from "@/lib/augment-item-tiers";
-import { ProjectedMark } from "@/components/AugmentItems";
+import { ProjectedMark, RIGHT_ITEMS_WHY } from "@/components/AugmentItems";
+import DeepScore from "@/components/DeepScore";
+import { itemPages } from "@/lib/item-pages";
+
+// The right-items value's items (lib/augment-tiers.ts rightItems), those with a page and an icon.
+function rightItemIcons(ids: number[]) {
+  const pages = new Map(itemPages().map((p) => [p.id >= 100000 ? p.id % 10000 : p.id, p]));
+  return ids.flatMap((id) => {
+    const p = pages.get(id);
+    return p?.slug && p.icon ? [{ id: p.id, slug: p.slug, name: p.name, icon: p.icon }] : [];
+  });
+}
 
 // One page per augment, so each can be found in search (lib/augments.ts).
 
@@ -165,6 +176,25 @@ export default async function AugmentPage({ params }: { params: Promise<{ slug: 
                           </b>
                           <span>
                             <T ns="augments">DeepScore</T>
+                          </span>
+                        </div>
+                      )}
+                      {score?.rightItems && (
+                        // Projected (lib/augment-tiers.ts rightItems): its score with the items it works with, for
+                        // augments whose holders mostly miss them (Nico 2026-12-06).
+                        <div className="aug-right-items">
+                          <b>
+                            <DeepScore value={score.rightItems.deepScore} help={AUGMENT_DEEPSCORE_HELP} />
+                            <ProjectedMark why={RIGHT_ITEMS_WHY} />
+                          </b>
+                          <span>
+                            <T ns="augment-items">with the right items</T>{" "}
+                            {rightItemIcons(score.rightItems.items).map((i) => (
+                              <Link key={i.id} href={`/items/${i.slug}`} title={i.name} className="aug-right-item">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src={i.icon} alt={i.name} width={18} height={18} loading="lazy" />
+                              </Link>
+                            ))}
                           </span>
                         </div>
                       )}

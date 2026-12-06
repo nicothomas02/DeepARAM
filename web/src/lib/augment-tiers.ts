@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { augmentPages } from "./augments";
 import { repoHas, repoPath, readRepoJson } from "./repo-data";
 import championIds from "@/data/champion-ids.json";
-import { FIT, fittedBound, grade, lowerBound } from "./deepscore";
+import { FIT, fittedBound, grade, gradeAgainst, lowerBound } from "./deepscore";
 import { officialStyles } from "./build-tags";
 
 // Augment tier list (/augments): every live augment ranked S to D against the others of its rarity
@@ -56,7 +56,12 @@ export type TierAug = {
   winRate: number;
   pickRate: number;
   styles: Style[];
+  /** Projected (data/estimates/augment_right_items.json): its DeepScore with the right items, for augments whose holders
+   *  mostly miss the items that make it work, scored against the same rarity as if its win rate rose by that much. */
+  rightItems?: { deepScore: number; tier: string; items: number[] };
 };
+
+type RightItems = { augments: Record<string, { items: number[]; delta: number; delta_ci: [number, number]; show: boolean }> };
 
 type Raw = { augment_id: number; key?: string; tier?: string; pick_rate: number; win_rate: number };
 type ChampsData = { champions: { builds?: { styles?: { style: string; augments?: number[] }[] } }[] };
@@ -117,15 +122,29 @@ export function augmentTiers(): TierAug[] {
     // Judged against its champions: the win rate it would have if those champions were average.
     const usual = group.reduce((s, a) => s + (base.get(a.id) ?? mean) * a.pickRate, 0) / total;
     const adjusted = (a: (typeof group)[number]) => a.winRate - ((base.get(a.id) ?? usual) - usual);
+    const scoreAt = (a: (typeof group)[number], x: number) =>
+      FIT.augments
+        ? fittedBound(x, a.pickRate / median, mean, FIT.augments)
+        : lowerBound(x, (a.pickRate / median) * MEDIAN_GAMES, mean, PRIOR * MEDIAN_GAMES);
+    const scoreOf = (a: (typeof group)[number]) => scoreAt(a, adjusted(a));
     const scored = group
-      .map((a) => ({
-        a,
-        score: FIT.augments
-          ? fittedBound(adjusted(a), a.pickRate / median, mean, FIT.augments)
-          : lowerBound(adjusted(a), (a.pickRate / median) * MEDIAN_GAMES, mean, PRIOR * MEDIAN_GAMES),
-      }))
+      .map((a) => ({ a, score: scoreOf(a) }))
       .sort((x, y) => y.score - x.score);
     const grades = grade(scored.map((x) => x.score));
+    const scores = scored.map((x) => x.score);
+    const rightRaw = readRepoJson<RightItems>("data/estimates/augment_right_items.json")?.augments ?? {};
+    // Its score if its win rate rose by the right-items lead, graded on the rarity's own scale so no one else moves.
+    const rightItemsOf = (a: (typeof group)[number], r: RightItems["augments"][string] | undefined) => {
+      // The low end of its 95% range (champions resampled), as DeepScore scores everything at its low end: a lead
+      // that rests on a few champions (Overflow) counts for little.
+      if (!r?.show) return {};
+      const lead = r.delta_ci[0];
+      if (!(lead > 0)) return {};
+      const s = scoreAt(a, adjusted(a) + lead);
+      const g = gradeAgainst([s], scores)[0];
+      if (g.deepScore <= gradeAgainst([scoreOf(a)], scores)[0].deepScore) return {}; // no higher: nothing to show
+      return { rightItems: { deepScore: g.deepScore, tier: g.tier, items: r.items } };
+    };
     scored.forEach(({ a }, i) => {
       const key = (raw.get(a.id)?.key ?? "").replace(/^ARAM_/, "").toLowerCase();
       const v = votes.get(a.id) ?? {};
@@ -144,6 +163,7 @@ export function augmentTiers(): TierAug[] {
         pickRate: a.pickRate,
         // An augment that fits nearly every style says nothing about any of them.
         styles: styles.length <= 3 ? styles : [],
+        ...rightItemsOf(a, rightRaw[String(a.id)]),
       });
     });
   }

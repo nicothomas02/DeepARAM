@@ -27,5 +27,7 @@
  "Popular": "人気",
  "DeepScore": "DeepScore",
  "Also shortens these cooldowns, but the simulator doesn't model what that changes yet, so they aren't ranked:": "これらのクールダウンも短縮しますが、その効果はまだシミュレーターで再現していないため、ランク付けしていません：",
- "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "予測：実際の戦闘開始時にクールダウンが戻っている頻度から見た、戦闘と戦闘の間での追加効果。実際の試合ではまだ未検証。"
+ "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "予測：実際の戦闘開始時にクールダウンが戻っている頻度から見た、戦闘と戦闘の間での追加効果。実際の試合ではまだ未検証。",
+ "with the right items": "適切なアイテムなら",
+ "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "予測：相性の良いアイテム（表示）を作った場合の DeepScore。それらを普段作るチャンピオンでの成績から算出。多くの使用者はまだ作っていません。"
 }

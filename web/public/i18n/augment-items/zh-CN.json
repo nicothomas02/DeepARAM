@@ -27,5 +27,7 @@
  "Popular": "热门",
  "DeepScore": "DeepScore",
  "Also shortens these cooldowns, but the simulator doesn't model what that changes yet, so they aren't ranked:": "也会缩短这些冷却，但模拟器还没有模拟它带来的变化，因此不参与排名：",
- "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "预测：根据真实团战开始时其冷却已就绪的频率，估算它在团战之间带来的价值。尚未在真实对局中验证。"
+ "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "预测：根据真实团战开始时其冷却已就绪的频率，估算它在团战之间带来的价值。尚未在真实对局中验证。",
+ "with the right items": "配合合适装备",
+ "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "预测：若选择者出与之配合的装备（如图）时的 DeepScore，依据通常出这些装备的英雄的表现估算。大多数选择者目前还没有出。"
 }

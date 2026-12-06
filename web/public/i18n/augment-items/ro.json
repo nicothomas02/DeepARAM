@@ -27,5 +27,7 @@
  "Popular": "Popular",
  "DeepScore": "DeepScore",
  "Also shortens these cooldowns, but the simulator doesn't model what that changes yet, so they aren't ranked:": "Scurtează și aceste timpi de reîncărcare, dar simulatorul nu modelează încă ce schimbă asta, așa că nu sunt clasate:",
- "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "Estimat: ce adaugă între lupte, după cât de des timpul său de reîncărcare e gata la începutul luptelor reale. Încă neverificat în meciuri reale."
+ "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "Estimat: ce adaugă între lupte, după cât de des timpul său de reîncărcare e gata la începutul luptelor reale. Încă neverificat în meciuri reale.",
+ "with the right items": "cu obiectele potrivite",
+ "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "Estimat: DeepScore-ul său dacă cei care îl aleg ar construi obiectele cu care funcționează (afișate), după cum se descurcă pe campionii care le construiesc de obicei. Majoritatea încă nu le construiesc."
 }

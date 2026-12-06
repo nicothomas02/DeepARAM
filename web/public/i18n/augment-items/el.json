@@ -27,5 +27,7 @@
  "Popular": "Δημοφιλές",
  "DeepScore": "DeepScore",
  "Also shortens these cooldowns, but the simulator doesn't model what that changes yet, so they aren't ranked:": "Μειώνει επίσης αυτούς τους χρόνους επαναφόρτισης, αλλά ο προσομοιωτής δεν μοντελοποιεί ακόμη τι αλλάζει αυτό, οπότε δεν κατατάσσονται:",
- "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "Πρόβλεψη: τι προσθέτει ανάμεσα στις μάχες, με βάση το πόσο συχνά είναι έτοιμη η επαναφόρτισή του όταν ξεκινούν οι πραγματικές μάχες. Δεν έχει ελεγχθεί ακόμη σε πραγματικά παιχνίδια."
+ "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "Πρόβλεψη: τι προσθέτει ανάμεσα στις μάχες, με βάση το πόσο συχνά είναι έτοιμη η επαναφόρτισή του όταν ξεκινούν οι πραγματικές μάχες. Δεν έχει ελεγχθεί ακόμη σε πραγματικά παιχνίδια.",
+ "with the right items": "με τα σωστά αντικείμενα",
+ "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "Πρόβλεψη: το DeepScore του αν οι παίκτες έφτιαχναν τα αντικείμενα με τα οποία λειτουργεί (εμφανίζονται), με βάση την απόδοσή του στους champions που συνήθως τα φτιάχνουν. Οι περισσότεροι δεν τα φτιάχνουν ακόμη."
 }

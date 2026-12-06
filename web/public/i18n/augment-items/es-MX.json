@@ -27,5 +27,7 @@
  "Popular": "Popular",
  "DeepScore": "DeepScore",
  "Also shortens these cooldowns, but the simulator doesn't model what that changes yet, so they aren't ranked:": "También acorta estos enfriamientos, pero el simulador todavía no modela lo que eso cambia, así que no se clasifican:",
- "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "Proyectado: lo que aporta entre peleas, según qué tan seguido su enfriamiento está listo al empezar las peleas reales. Todavía no se comprueba en partidas reales."
+ "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "Proyectado: lo que aporta entre peleas, según qué tan seguido su enfriamiento está listo al empezar las peleas reales. Todavía no se comprueba en partidas reales.",
+ "with the right items": "con los objetos correctos",
+ "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "Proyectado: su DeepScore si quienes lo eligen armaran los objetos con los que funciona (mostrados), según cómo le va con los campeones que suelen armarlos. La mayoría todavía no los arma."
 }
