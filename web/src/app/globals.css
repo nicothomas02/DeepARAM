@@ -7425,6 +7425,11 @@ html[data-view="detailed"] .wr-ci {
   display: inline-flex;
   margin-bottom: 0.75rem;
 }
+/* The team presets: the replay of the fight team.html sends (true 5v5), above the team page. */
+.sim-team-replay {
+  margin-bottom: 1rem;
+  scroll-margin-top: 5rem;
+}
 
 /* "Estimated" as an icon (components/EstMark.tsx): the reason on hover, focus or tap. */
 .est-mark {
