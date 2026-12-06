@@ -26,5 +26,6 @@
  "An item can also rank high by feeding the rest of the usual build.": "Một trang bị cũng có thể xếp cao vì nó tăng sức mạnh cho phần còn lại của lối lên đồ thường ngày.",
  "Popular": "Phổ biến",
  "DeepScore": "DeepScore",
- "Also shortens these cooldowns, but they only come back between fights, so they aren't ranked:": "Cũng rút ngắn các thời gian hồi chiêu này, nhưng chúng chỉ hồi lại giữa các trận giao tranh nên không được xếp hạng:"
+ "Also shortens these cooldowns, but the simulator doesn't model what that changes yet, so they aren't ranked:": "Cũng giảm các thời gian hồi chiêu này, nhưng trình mô phỏng chưa mô hình hóa tác động đó, nên chưa được xếp hạng:",
+ "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "Dự kiến: phần giá trị thêm giữa các trận giao tranh, dựa trên tần suất hồi chiêu đã sẵn sàng khi giao tranh thật bắt đầu. Chưa được kiểm chứng trong trận thật."
 }

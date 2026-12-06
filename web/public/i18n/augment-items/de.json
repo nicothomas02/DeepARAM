@@ -26,5 +26,6 @@
  "An item can also rank high by feeding the rest of the usual build.": "Ein Gegenstand kann auch hoch stehen, weil er den Rest des üblichen Builds stärkt.",
  "Popular": "Beliebt",
  "DeepScore": "DeepScore",
- "Also shortens these cooldowns, but they only come back between fights, so they aren't ranked:": "Verkürzt auch diese Abklingzeiten, die aber erst zwischen Kämpfen zurückkommen, daher ohne Rang:"
+ "Also shortens these cooldowns, but the simulator doesn't model what that changes yet, so they aren't ranked:": "Verkürzt auch diese Abklingzeiten, doch der Simulator bildet die Wirkung noch nicht ab, daher ohne Rang:",
+ "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "Prognose: was es zwischen Kämpfen bringt, danach, wie oft seine Abklingzeit zu Beginn echter Kämpfe bereit ist. Noch nicht in echten Spielen geprüft."
 }

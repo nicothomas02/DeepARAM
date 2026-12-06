@@ -65,12 +65,29 @@
    ],
    "items": [
     {
+     "id": 6673,
+     "key": "shieldbow",
+     "boost": 0.59,
+     "se": 0.215,
+     "with": 1.71,
+     "without": 1.12,
+     "fits": 0.364,
+     "champions": 4,
+     "cooldown": 90.0,
+     "projected": true,
+     "archive": {
+      "holders": 195,
+      "built": 1,
+      "base": 0.004
+     }
+    },
+    {
      "id": 2502,
      "key": "unending_despair",
-     "boost": 0.44,
-     "se": 0.018,
-     "with": 2.02,
-     "without": 1.58,
+     "boost": 0.42,
+     "se": 0.004,
+     "with": 1.94,
+     "without": 1.52,
      "fits": 0.791,
      "champions": 9,
      "cooldown": 4.0,
@@ -89,60 +106,12 @@
      }
     },
     {
-     "id": 6692,
-     "key": "eclipse",
-     "boost": 0.4,
-     "se": 0.438,
-     "with": 0.79,
-     "without": 0.39,
-     "fits": 0.452,
-     "champions": 5,
-     "cooldown": 6.0,
-     "archive": {
-      "holders": 195,
-      "built": 18,
-      "base": 0.036
-     }
-    },
-    {
-     "id": 3073,
-     "key": "hexplate",
-     "boost": 0.28,
-     "se": 0.158,
-     "with": 2.85,
-     "without": 2.57,
-     "fits": 0.244,
-     "champions": 3,
-     "cooldown": 30.0,
-     "archive": {
-      "holders": 195,
-      "built": 1,
-      "base": 0.007
-     }
-    },
-    {
-     "id": 3143,
-     "key": "randuins",
-     "boost": 0.23,
-     "se": 0.068,
-     "with": 1.26,
-     "without": 1.03,
-     "fits": 0.938,
-     "champions": 11,
-     "cooldown": 90.0,
-     "archive": {
-      "holders": 195,
-      "built": 13,
-      "base": 0.061
-     }
-    },
-    {
      "id": 3137,
      "key": "cryptbloom",
-     "boost": 0.19,
-     "se": 0.265,
-     "with": 1.65,
-     "without": 1.46,
+     "boost": 0.23,
+     "se": 0.023,
+     "with": 1.87,
+     "without": 1.63,
      "fits": 0.718,
      "champions": 8,
      "cooldown": 60.0,
@@ -153,183 +122,95 @@
      }
     },
     {
-     "id": 2512,
-     "key": "fiendhunter_bolts",
-     "boost": 0.17,
-     "se": 0.251,
-     "with": 0.25,
-     "without": 0.07,
-     "fits": 0.452,
-     "champions": 5,
-     "cooldown": 45.0
-    },
-    {
-     "id": 3152,
-     "key": "rocketbelt",
-     "boost": 0.09,
-     "se": 0.243,
-     "with": 1.68,
-     "without": 1.59,
-     "fits": 0.841,
+     "id": 3084,
+     "key": "heartsteel",
+     "boost": 0.23,
+     "se": 0.045,
+     "with": 2.34,
+     "without": 2.12,
+     "fits": 0.853,
      "champions": 10,
-     "cooldown": 50.0,
-     "archive": {
-      "holders": 195,
-      "built": 3,
-      "base": 0.012
-     }
-    },
-    {
-     "id": 3032,
-     "key": "yuntal",
-     "boost": 0.08,
-     "se": 0.318,
-     "with": 0.18,
-     "without": 0.09,
-     "fits": 0.452,
-     "champions": 5,
      "cooldown": 30.0,
+     "projected": true,
      "archive": {
       "holders": 195,
-      "built": 3,
-      "base": 0.009
+      "built": 87,
+      "base": 0.344
      }
     },
     {
-     "id": 3100,
-     "key": "lich_bane",
-     "boost": 0.06,
-     "se": 0.33,
+     "id": 3143,
+     "key": "randuins",
+     "boost": 0.2,
+     "se": 0.024,
      "with": 1.26,
-     "without": 1.2,
-     "fits": 0.841,
-     "champions": 10,
-     "cooldown": 1.5,
+     "without": 1.06,
+     "fits": 0.938,
+     "champions": 11,
+     "cooldown": 90.0,
      "archive": {
       "holders": 195,
-      "built": 4,
-      "base": 0.022
+      "built": 13,
+      "base": 0.061
      }
     },
     {
-     "id": 3146,
-     "key": "gunblade",
-     "boost": 0.05,
-     "se": 0.201,
-     "with": 1.44,
-     "without": 1.39,
-     "fits": 0.841,
-     "champions": 10,
-     "cooldown": 60.0,
-     "archive": {
-      "holders": 195,
-      "built": 4,
-      "base": 0.012
-     }
-    },
-    {
-     "id": 4646,
-     "key": "stormsurge",
-     "boost": 0.05,
-     "se": 0.152,
-     "with": 1.14,
-     "without": 1.09,
-     "fits": 0.841,
-     "champions": 10,
-     "cooldown": 30.0,
-     "archive": {
-      "holders": 195,
-      "built": 10,
-      "base": 0.066
-     }
-    },
-    {
-     "id": 3748,
-     "key": "titanic",
-     "boost": 0.01,
-     "se": 0.052,
-     "with": 1.31,
-     "without": 1.31,
-     "fits": 0.436,
+     "id": 3074,
+     "key": "ravenous",
+     "boost": 0.14,
+     "se": 0.2,
+     "with": 1.27,
+     "without": 1.13,
+     "fits": 0.452,
      "champions": 5,
      "cooldown": 10.0,
      "archive": {
       "holders": 195,
       "built": 5,
-      "base": 0.039
+      "base": 0.021
      }
     },
     {
-     "id": 3119,
-     "key": "winters_approach",
-     "boost": 0.0,
-     "se": 0.037,
-     "with": 1.68,
-     "without": 1.68,
-     "fits": 0.576,
-     "champions": 7,
-     "cooldown": 8.0,
-     "archive": {
-      "holders": 195,
-      "built": 18,
-      "base": 0.076
-     }
-    },
-    {
-     "id": 6698,
-     "key": "profane_hydra",
-     "boost": -0.0,
-     "se": 0.355,
-     "with": 0.6,
-     "without": 0.6,
-     "fits": 0.452,
-     "champions": 5,
-     "cooldown": 10.0,
-     "archive": {
-      "holders": 195,
-      "built": 3,
-      "base": 0.018
-     }
-    },
-    {
-     "id": 2510,
-     "key": "dusk_and_dawn",
-     "boost": -0.06,
-     "se": 0.168,
-     "with": 2.61,
-     "without": 2.66,
+     "id": 3003,
+     "key": "archangels",
+     "boost": 0.12,
+     "se": 0.053,
+     "with": 1.74,
+     "without": 1.63,
      "fits": 0.841,
      "champions": 10,
-     "cooldown": 1.5,
+     "cooldown": 8.0,
+     "projected": true,
      "archive": {
       "holders": 195,
       "built": 7,
-      "base": 0.032
+      "base": 0.042
      }
     },
     {
-     "id": 3102,
-     "key": "banshees",
-     "boost": -0.14,
-     "se": 0.2,
-     "with": 0.72,
-     "without": 0.86,
-     "fits": 0.841,
-     "champions": 10,
-     "cooldown": 40.0,
+     "id": 2525,
+     "key": "protoplasm",
+     "boost": 0.12,
+     "se": 0.043,
+     "with": 4.04,
+     "without": 3.92,
+     "fits": 0.127,
+     "champions": 1,
+     "cooldown": 90.0,
+     "projected": true,
      "archive": {
       "holders": 195,
-      "built": 4,
-      "base": 0.009
+      "built": 3,
+      "base": 0.007
      }
     },
     {
      "id": 3814,
      "key": "edge_of_night",
-     "boost": -0.14,
-     "se": 0.304,
-     "with": 1.63,
-     "without": 1.77,
+     "boost": 0.11,
+     "se": 0.086,
+     "with": 2.14,
+     "without": 2.04,
      "fits": 0.452,
      "champions": 5,
      "cooldown": 40.0,
@@ -340,12 +221,103 @@
      }
     },
     {
+     "id": 2512,
+     "key": "fiendhunter_bolts",
+     "boost": 0.11,
+     "se": 0.127,
+     "with": 0.58,
+     "without": 0.48,
+     "fits": 0.452,
+     "champions": 5,
+     "cooldown": 45.0
+    },
+    {
+     "id": 3102,
+     "key": "banshees",
+     "boost": 0.09,
+     "se": 0.071,
+     "with": 0.86,
+     "without": 0.78,
+     "fits": 0.841,
+     "champions": 10,
+     "cooldown": 40.0,
+     "archive": {
+      "holders": 195,
+      "built": 4,
+      "base": 0.009
+     }
+    },
+    {
+     "id": 4646,
+     "key": "stormsurge",
+     "boost": 0.09,
+     "se": 0.092,
+     "with": 1.07,
+     "without": 0.98,
+     "fits": 0.841,
+     "champions": 10,
+     "cooldown": 30.0,
+     "archive": {
+      "holders": 195,
+      "built": 10,
+      "base": 0.066
+     }
+    },
+    {
+     "id": 6692,
+     "key": "eclipse",
+     "boost": 0.09,
+     "se": 0.215,
+     "with": 1.01,
+     "without": 0.93,
+     "fits": 0.452,
+     "champions": 5,
+     "cooldown": 6.0,
+     "archive": {
+      "holders": 195,
+      "built": 18,
+      "base": 0.036
+     }
+    },
+    {
+     "id": 2510,
+     "key": "dusk_and_dawn",
+     "boost": 0.07,
+     "se": 0.011,
+     "with": 2.79,
+     "without": 2.72,
+     "fits": 0.841,
+     "champions": 10,
+     "cooldown": 1.5,
+     "archive": {
+      "holders": 195,
+      "built": 7,
+      "base": 0.032
+     }
+    },
+    {
+     "id": 3152,
+     "key": "rocketbelt",
+     "boost": 0.07,
+     "se": 0.026,
+     "with": 1.8,
+     "without": 1.72,
+     "fits": 0.841,
+     "champions": 10,
+     "cooldown": 50.0,
+     "archive": {
+      "holders": 195,
+      "built": 3,
+      "base": 0.012
+     }
+    },
+    {
      "id": 6655,
      "key": "ludens",
-     "boost": -0.24,
-     "se": 0.172,
-     "with": 0.94,
-     "without": 1.18,
+     "boost": 0.05,
+     "se": 0.063,
+     "with": 1.27,
+     "without": 1.22,
      "fits": 0.841,
      "champions": 10,
      "cooldown": 12.0,
@@ -356,19 +328,149 @@
      }
     },
     {
-     "id": 3074,
-     "key": "ravenous",
-     "boost": -0.26,
-     "se": 0.399,
-     "with": 0.48,
-     "without": 0.73,
+     "id": 3156,
+     "key": "maw",
+     "boost": 0.05,
+     "se": 0.074,
+     "with": 1.61,
+     "without": 1.57,
+     "fits": 0.364,
+     "champions": 4,
+     "cooldown": 90.0,
+     "projected": true,
+     "archive": {
+      "holders": 195,
+      "built": 5,
+      "base": 0.011
+     }
+    },
+    {
+     "id": 3073,
+     "key": "hexplate",
+     "boost": 0.05,
+     "se": 0.016,
+     "with": 3.02,
+     "without": 2.97,
+     "fits": 0.244,
+     "champions": 3,
+     "cooldown": 30.0,
+     "archive": {
+      "holders": 195,
+      "built": 1,
+      "base": 0.007
+     }
+    },
+    {
+     "id": 3146,
+     "key": "gunblade",
+     "boost": 0.04,
+     "se": 0.068,
+     "with": 1.5,
+     "without": 1.46,
+     "fits": 0.841,
+     "champions": 10,
+     "cooldown": 60.0,
+     "archive": {
+      "holders": 195,
+      "built": 4,
+      "base": 0.012
+     }
+    },
+    {
+     "id": 3100,
+     "key": "lich_bane",
+     "boost": 0.04,
+     "se": 0.062,
+     "with": 1.21,
+     "without": 1.17,
+     "fits": 0.841,
+     "champions": 10,
+     "cooldown": 1.5,
+     "archive": {
+      "holders": 195,
+      "built": 4,
+      "base": 0.022
+     }
+    },
+    {
+     "id": 3119,
+     "key": "winters_approach",
+     "boost": 0.03,
+     "se": 0.045,
+     "with": 1.68,
+     "without": 1.65,
+     "fits": 0.576,
+     "champions": 7,
+     "cooldown": 8.0,
+     "archive": {
+      "holders": 195,
+      "built": 18,
+      "base": 0.076
+     }
+    },
+    {
+     "id": 3157,
+     "key": "zhonyas",
+     "boost": 0.03,
+     "se": 0.025,
+     "with": 0.78,
+     "without": 0.75,
+     "fits": 0.841,
+     "champions": 10,
+     "cooldown": 120.0,
+     "projected": true,
+     "archive": {
+      "holders": 195,
+      "built": 23,
+      "base": 0.07
+     }
+    },
+    {
+     "id": 6698,
+     "key": "profane_hydra",
+     "boost": 0.01,
+     "se": 0.089,
+     "with": 0.71,
+     "without": 0.71,
      "fits": 0.452,
      "champions": 5,
      "cooldown": 10.0,
      "archive": {
       "holders": 195,
+      "built": 3,
+      "base": 0.018
+     }
+    },
+    {
+     "id": 3032,
+     "key": "yuntal",
+     "boost": -0.03,
+     "se": 0.165,
+     "with": 0.33,
+     "without": 0.36,
+     "fits": 0.452,
+     "champions": 5,
+     "cooldown": 30.0,
+     "archive": {
+      "holders": 195,
+      "built": 3,
+      "base": 0.009
+     }
+    },
+    {
+     "id": 3748,
+     "key": "titanic",
+     "boost": -0.06,
+     "se": 0.009,
+     "with": 1.25,
+     "without": 1.31,
+     "fits": 0.436,
+     "champions": 5,
+     "cooldown": 10.0,
+     "archive": {
+      "holders": 195,
       "built": 5,
-      "base": 0.021
+      "base": 0.039
      }
     }
    ],
@@ -377,389 +479,389 @@
      {
       "id": 3152,
       "key": "rocketbelt",
-      "boost": 0.71,
-      "with": 2.13
+      "boost": 0.54,
+      "with": 1.95
      },
      {
       "id": 2502,
       "key": "unending_despair",
-      "boost": 0.41,
-      "with": 4.44
+      "boost": 0.53,
+      "with": 4.39
      },
      {
-      "id": 4646,
-      "key": "stormsurge",
-      "boost": 0.39,
-      "with": 0.82
-     },
-     {
-      "id": 3137,
-      "key": "cryptbloom",
-      "boost": 0.17,
-      "with": 1.72
+      "id": 3084,
+      "key": "heartsteel",
+      "boost": 0.46,
+      "with": 4.85
      },
      {
       "id": 3143,
       "key": "randuins",
-      "boost": 0.13,
-      "with": 1.46
+      "boost": 0.4,
+      "with": 1.5
+     },
+     {
+      "id": 3137,
+      "key": "cryptbloom",
+      "boost": 0.37,
+      "with": 1.85
      }
     ],
     "DrMundo": [
      {
-      "id": 2512,
-      "key": "fiendhunter_bolts",
-      "boost": 1.05,
-      "with": 0.81
+      "id": 6673,
+      "key": "shieldbow",
+      "boost": 1.0,
+      "with": 2.22
      },
      {
       "id": 3032,
       "key": "yuntal",
-      "boost": 0.64,
-      "with": 1.15
+      "boost": 0.72,
+      "with": 0.96
      },
      {
-      "id": 2502,
-      "key": "unending_despair",
-      "boost": 0.43,
-      "with": 4.03
+      "id": 3102,
+      "key": "banshees",
+      "boost": 0.55,
+      "with": 2.07
      },
      {
-      "id": 3137,
-      "key": "cryptbloom",
-      "boost": 0.36,
-      "with": 2.17
+      "id": 3814,
+      "key": "edge_of_night",
+      "boost": 0.51,
+      "with": 3.3
      },
      {
-      "id": 3143,
-      "key": "randuins",
-      "boost": 0.22,
-      "with": 2.53
+      "id": 2512,
+      "key": "fiendhunter_bolts",
+      "boost": 0.5,
+      "with": 1.32
      }
     ],
     "Swain": [
      {
       "id": 2502,
       "key": "unending_despair",
-      "boost": 1.29,
-      "with": 2.66
+      "boost": 1.44,
+      "with": 2.64
      },
      {
-      "id": 3137,
-      "key": "cryptbloom",
+      "id": 3084,
+      "key": "heartsteel",
       "boost": 0.56,
-      "with": 1.5
-     },
-     {
-      "id": 2510,
-      "key": "dusk_and_dawn",
-      "boost": 0.55,
-      "with": 2.23
-     },
-     {
-      "id": 6655,
-      "key": "ludens",
-      "boost": 0.43,
-      "with": 1.82
+      "with": 3.56
      },
      {
       "id": 3143,
       "key": "randuins",
+      "boost": 0.49,
+      "with": 0.53
+     },
+     {
+      "id": 2510,
+      "key": "dusk_and_dawn",
+      "boost": 0.44,
+      "with": 2.1
+     },
+     {
+      "id": 3137,
+      "key": "cryptbloom",
       "boost": 0.43,
-      "with": 0.6
+      "with": 1.35
      }
     ],
     "Sett": [
      {
       "id": 2502,
       "key": "unending_despair",
-      "boost": 0.52,
-      "with": 0.26
+      "boost": 0.49,
+      "with": 0.31
      },
      {
-      "id": 3748,
-      "key": "titanic",
-      "boost": 0.12,
-      "with": 0.7
+      "id": 3053,
+      "key": "steraks",
+      "boost": 0.17,
+      "with": 1.32
+     },
+     {
+      "id": 3084,
+      "key": "heartsteel",
+      "boost": 0.09,
+      "with": 0.72
+     },
+     {
+      "id": 2512,
+      "key": "fiendhunter_bolts",
+      "boost": 0.06,
+      "with": 0.54
      },
      {
       "id": 6692,
       "key": "eclipse",
-      "boost": 0.04,
-      "with": 0.65
-     },
-     {
-      "id": 6631,
-      "key": "stridebreaker",
-      "boost": 0.04,
-      "with": 0.66
-     },
-     {
-      "id": 3074,
-      "key": "ravenous",
-      "boost": 0.03,
-      "with": 0.05
+      "boost": 0.05,
+      "with": 0.71
      }
     ],
     "Ashe": [
      {
       "id": 6692,
       "key": "eclipse",
-      "boost": 3.82,
-      "with": 5.21
-     },
-     {
-      "id": 3152,
-      "key": "rocketbelt",
-      "boost": 1.4,
-      "with": 6.33
+      "boost": 1.7,
+      "with": 5.16
      },
      {
       "id": 3074,
       "key": "ravenous",
-      "boost": 1.02,
-      "with": 0.4
+      "boost": 1.68,
+      "with": 3.33
      },
      {
-      "id": 3073,
-      "key": "hexplate",
-      "boost": 0.69,
-      "with": 6.95
+      "id": 6673,
+      "key": "shieldbow",
+      "boost": 0.98,
+      "with": 4.42
      },
      {
-      "id": 3143,
-      "key": "randuins",
-      "boost": 0.47,
-      "with": 5.78
+      "id": 3156,
+      "key": "maw",
+      "boost": 0.52,
+      "with": 4.31
+     },
+     {
+      "id": 6698,
+      "key": "profane_hydra",
+      "boost": 0.51,
+      "with": 1.57
      }
     ],
     "Thresh": [
      {
       "id": 3143,
       "key": "randuins",
-      "boost": 0.81,
-      "with": 0.63
+      "boost": 0.85,
+      "with": 0.65
      },
      {
-      "id": 6698,
-      "key": "profane_hydra",
-      "boost": 0.25,
-      "with": -0.81
+      "id": 3003,
+      "key": "archangels",
+      "boost": 0.39,
+      "with": 1.72
      },
      {
-      "id": 6692,
-      "key": "eclipse",
-      "boost": 0.13,
-      "with": -1.18
+      "id": 3137,
+      "key": "cryptbloom",
+      "boost": 0.24,
+      "with": 0.6
      },
      {
       "id": 2512,
       "key": "fiendhunter_bolts",
-      "boost": 0.09,
-      "with": -0.33
+      "boost": 0.19,
+      "with": -0.31
      },
      {
-      "id": 3100,
-      "key": "lich_bane",
-      "boost": 0.07,
-      "with": -0.91
+      "id": 3032,
+      "key": "yuntal",
+      "boost": 0.18,
+      "with": -0.62
      }
     ],
     "Sion": [
      {
       "id": 2502,
       "key": "unending_despair",
-      "boost": 0.85,
-      "with": 2.22
+      "boost": 0.86,
+      "with": 2.37
+     },
+     {
+      "id": 3084,
+      "key": "heartsteel",
+      "boost": 0.38,
+      "with": 2.39
      },
      {
       "id": 3143,
       "key": "randuins",
-      "boost": 0.16,
-      "with": 0.87
-     },
-     {
-      "id": 6692,
-      "key": "eclipse",
-      "boost": 0.14,
-      "with": 0.85
+      "boost": 0.11,
+      "with": 0.81
      },
      {
       "id": 3748,
       "key": "titanic",
-      "boost": 0.13,
-      "with": 1.2
+      "boost": 0.07,
+      "with": 1.22
      },
      {
-      "id": 3073,
-      "key": "hexplate",
-      "boost": 0.12,
-      "with": 0.84
+      "id": 6673,
+      "key": "shieldbow",
+      "boost": 0.03,
+      "with": 0.5
      }
     ],
     "Chogath": [
      {
       "id": 2502,
       "key": "unending_despair",
-      "boost": 0.6,
-      "with": 1.16
+      "boost": 0.55,
+      "with": 1.23
      },
      {
-      "id": 2510,
-      "key": "dusk_and_dawn",
-      "boost": 0.24,
-      "with": 0.93
-     },
-     {
-      "id": 3146,
-      "key": "gunblade",
-      "boost": 0.12,
-      "with": 0.59
+      "id": 3084,
+      "key": "heartsteel",
+      "boost": 0.17,
+      "with": 1.48
      },
      {
       "id": 3137,
       "key": "cryptbloom",
-      "boost": 0.11,
-      "with": 0.85
+      "boost": 0.06,
+      "with": 0.67
      },
      {
-      "id": 4646,
-      "key": "stormsurge",
-      "boost": 0.11,
-      "with": 0.68
+      "id": 2510,
+      "key": "dusk_and_dawn",
+      "boost": 0.06,
+      "with": 0.74
+     },
+     {
+      "id": 3102,
+      "key": "banshees",
+      "boost": 0.05,
+      "with": 0.37
      }
     ],
     "Ryze": [
      {
       "id": 6655,
       "key": "ludens",
-      "boost": 0.43,
-      "with": 2.7
+      "boost": 0.33,
+      "with": 2.96
      },
      {
       "id": 3146,
       "key": "gunblade",
-      "boost": 0.29,
-      "with": 1.27
-     },
-     {
-      "id": 4646,
-      "key": "stormsurge",
-      "boost": 0.2,
-      "with": 1.51
-     },
-     {
-      "id": 2510,
-      "key": "dusk_and_dawn",
-      "boost": 0.18,
-      "with": 1.49
+      "boost": 0.19,
+      "with": 1.23
      },
      {
       "id": 3143,
       "key": "randuins",
-      "boost": 0.14,
-      "with": 0.24
+      "boost": 0.16,
+      "with": 0.22
+     },
+     {
+      "id": 4646,
+      "key": "stormsurge",
+      "boost": 0.15,
+      "with": 1.54
+     },
+     {
+      "id": 3152,
+      "key": "rocketbelt",
+      "boost": 0.09,
+      "with": 0.72
      }
     ],
     "Teemo": [
      {
       "id": 3146,
       "key": "gunblade",
-      "boost": 0.13,
-      "with": 1.7
+      "boost": 0.09,
+      "with": 1.76
      },
      {
       "id": 6655,
       "key": "ludens",
-      "boost": 0.05,
-      "with": 0.84
+      "boost": 0.09,
+      "with": 0.99
      },
      {
       "id": 2510,
       "key": "dusk_and_dawn",
-      "boost": 0.03,
-      "with": 4.0
+      "boost": 0.07,
+      "with": 4.24
      },
      {
       "id": 3102,
       "key": "banshees",
-      "boost": 0.0,
-      "with": 0.26
+      "boost": 0.03,
+      "with": 0.35
      },
      {
-      "id": 3100,
-      "key": "lich_bane",
-      "boost": -0.0,
-      "with": 1.14
+      "id": 3152,
+      "key": "rocketbelt",
+      "boost": 0.02,
+      "with": 2.26
      }
     ],
     "Nautilus": [
      {
       "id": 2502,
       "key": "unending_despair",
-      "boost": 0.62,
-      "with": 1.61
+      "boost": 0.69,
+      "with": 1.66
+     },
+     {
+      "id": 3084,
+      "key": "heartsteel",
+      "boost": 0.32,
+      "with": 2.27
      },
      {
       "id": 3119,
       "key": "winters_approach",
-      "boost": 0.24,
-      "with": 1.28
-     },
-     {
-      "id": 2510,
-      "key": "dusk_and_dawn",
-      "boost": 0.14,
-      "with": 0.9
-     },
-     {
-      "id": 3146,
-      "key": "gunblade",
-      "boost": 0.14,
-      "with": 0.44
-     },
-     {
-      "id": 3137,
-      "key": "cryptbloom",
-      "boost": 0.12,
-      "with": 0.57
-     }
-    ],
-    "Malphite": [
-     {
-      "id": 2502,
-      "key": "unending_despair",
-      "boost": 0.13,
-      "with": 1.29
+      "boost": 0.1,
+      "with": 1.3
      },
      {
       "id": 6655,
       "key": "ludens",
       "boost": 0.09,
-      "with": 0.51
+      "with": 0.82
      },
      {
-      "id": 3100,
-      "key": "lich_bane",
-      "boost": 0.06,
-      "with": 0.84
-     },
-     {
-      "id": 2510,
-      "key": "dusk_and_dawn",
-      "boost": 0.04,
-      "with": 1.55
-     },
+      "id": 3143,
+      "key": "randuins",
+      "boost": 0.09,
+      "with": 0.13
+     }
+    ],
+    "Malphite": [
      {
       "id": 3146,
       "key": "gunblade",
-      "boost": 0.03,
-      "with": 1.11
+      "boost": 0.15,
+      "with": 1.04
+     },
+     {
+      "id": 3084,
+      "key": "heartsteel",
+      "boost": 0.13,
+      "with": 2.4
+     },
+     {
+      "id": 2502,
+      "key": "unending_despair",
+      "boost": 0.11,
+      "with": 0.89
+     },
+     {
+      "id": 6655,
+      "key": "ludens",
+      "boost": 0.1,
+      "with": 0.52
+     },
+     {
+      "id": 3102,
+      "key": "banshees",
+      "boost": 0.07,
+      "with": 0.28
      }
     ]
    },
-   "spread": 0.202,
-   "between_fights": [
+   "spread": 0.157,
+   "unranked": [
     {
      "id": 3118,
      "key": "malignance",
@@ -771,11 +873,6 @@
      "cooldown": 8.0
     },
     {
-     "id": 3003,
-     "key": "archangels",
-     "cooldown": 8.0
-    },
-    {
      "id": 3153,
      "key": "botrk",
      "cooldown": 15.0
@@ -783,11 +880,6 @@
     {
      "id": 4628,
      "key": "horizon_focus",
-     "cooldown": 30.0
-    },
-    {
-     "id": 3084,
-     "key": "heartsteel",
      "cooldown": 30.0
     },
     {
@@ -811,44 +903,20 @@
      "cooldown": 90.0
     },
     {
-     "id": 2525,
-     "key": "protoplasm",
-     "cooldown": 90.0
-    },
-    {
      "id": 3179,
      "key": "umbral_glaive",
      "cooldown": 90.0
-    },
-    {
-     "id": 3053,
-     "key": "steraks",
-     "cooldown": 90.0
-    },
-    {
-     "id": 3156,
-     "key": "maw",
-     "cooldown": 90.0
-    },
-    {
-     "id": 6673,
-     "key": "shieldbow",
-     "cooldown": 90.0
-    },
-    {
-     "id": 3157,
-     "key": "zhonyas",
-     "cooldown": 120.0
     }
    ],
    "check": {
-    "agreement": 0.061,
-    "items_checked": 18,
+    "agreement": 0.066,
+    "items_checked": 24,
     "pair_places": [
      1
     ],
     "listed": true
-   }
+   },
+   "trials": 480
   },
   "1018": {
    "key": "courage_of_the_colossus",

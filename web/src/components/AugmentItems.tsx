@@ -12,6 +12,21 @@ import { useNames, useT } from "./I18n";
 // each of those champions' own best items with it. Weapon of Destiny keeps its own list under Headliners.
 
 const pct = (n: number | null) => (n == null ? null : `${Math.round(n * 100)}%`);
+const PROJECTED_WHY =
+  "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.";
+
+/** The Projected icon for a row inside a link (augment pages' card): a span, its reason on hover (globals.css .est-mark). */
+export function ProjectedMark() {
+  const t = useT("augment-items");
+  const text = t(PROJECTED_WHY);
+  return (
+    <span className="est-mark" data-tip={text} role="img" aria-label={text}>
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+        <path d="M3 6.2c1.3-1.4 2.7-1.4 4 0s2.7 1.4 4 0M3 10.2c1.3-1.4 2.7-1.4 4 0s2.7 1.4 4 0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+    </span>
+  );
+}
 
 export default function AugmentItems({ lists }: { lists: AugmentItemList[] }) {
   const t = useT("augment-items");
@@ -43,8 +58,9 @@ export default function AugmentItems({ lists }: { lists: AugmentItemList[] }) {
   const scoreHelp = t(
     "DeepScore rates each item from 0 to 100 against this augment's other items, where 50 is average: how much more the augment makes the item worth, simulated for the champions who take it. Tiers: S 70+, A 59+, B 44+, C 32+, D below.",
   );
+  const projectedWhy = t(PROJECTED_WHY);
   const columns: Column[] = [
-    { key: "name", label: t("Item"), format: "item", iconKey: "icon", hrefKey: "href" },
+    { key: "name", label: t("Item"), format: "item", iconKey: "icon", hrefKey: "href", estKey: "est" },
     { key: "score", label: "DeepScore", format: "deepscore", sortKey: "rank", hint: scoreHelp },
     {
       key: "built",
@@ -75,8 +91,9 @@ export default function AugmentItems({ lists }: { lists: AugmentItemList[] }) {
         fits: i.fits,
         built: i.built == null ? null : `${pct(i.built)} ${t("vs")} ${pct(i.base)}${i.confirmed ? " ✓" : ""}`,
         builtShare: i.built,
+        est: i.projected ? projectedWhy : null,
       })),
-    [list, names, t],
+    [list, names, t, projectedWhy],
   );
   const championColumns: Column[] = [
     { key: "champion", label: t("Champion"), format: "champion" },
@@ -163,10 +180,10 @@ export default function AugmentItems({ lists }: { lists: AugmentItemList[] }) {
           urlTab="augment-items"
         />
       )}
-      {view === "items" && list.betweenFights.length > 0 && (
+      {view === "items" && list.unranked.length > 0 && (
         <p className="subtab-note">
-          {t("Also shortens these cooldowns, but they only come back between fights, so they aren't ranked:")}{" "}
-          {list.betweenFights.map((i, k) => (
+          {t("Also shortens these cooldowns, but the simulator doesn't model what that changes yet, so they aren't ranked:")}{" "}
+          {list.unranked.map((i, k) => (
             <span key={i.id}>
               {k > 0 && ", "}
               {i.slug ? (

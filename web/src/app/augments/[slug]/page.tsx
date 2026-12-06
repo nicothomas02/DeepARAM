@@ -26,6 +26,7 @@ import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
 import { OwnerAugmentWinRate } from "@/components/OwnerWinRate";
 import { KING_ME, TRANSMUTE, WEAPON_OF_DESTINY } from "@/lib/engine/build-engine";
 import { augmentItemList } from "@/lib/augment-item-tiers";
+import { ProjectedMark } from "@/components/AugmentItems";
 
 // One page per augment, so each can be found in search (lib/augments.ts).
 
@@ -305,6 +306,7 @@ export default async function AugmentPage({ params }: { params: Promise<{ slug: 
                           {i.name}
                         </Name>
                       </span>
+                      {i.projected && <ProjectedMark />}
                       <span className={`chip tier-${i.tier.toLowerCase()}`}>{i.tier}</span>
                     </>
                   );

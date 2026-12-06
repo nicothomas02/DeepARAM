@@ -26,5 +26,6 @@
  "An item can also rank high by feeding the rest of the usual build.": "평소 빌드의 나머지를 강화해서 높은 순위에 오르는 아이템도 있습니다.",
  "Popular": "인기",
  "DeepScore": "DeepScore",
- "Also shortens these cooldowns, but they only come back between fights, so they aren't ranked:": "이 재사용 대기시간도 줄이지만 전투 사이에만 돌아오므로 순위에 넣지 않았습니다:"
+ "Also shortens these cooldowns, but the simulator doesn't model what that changes yet, so they aren't ranked:": "이 재사용 대기시간도 줄여 주지만, 시뮬레이터가 그 효과를 아직 반영하지 않아 순위에 넣지 않았습니다:",
+ "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "예상: 실제 교전이 시작될 때 재사용 대기시간이 돌아와 있는 빈도로 본, 교전 사이에 더해지는 가치. 실제 게임에서는 아직 검증되지 않았습니다."
 }

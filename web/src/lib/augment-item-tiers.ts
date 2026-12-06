@@ -33,11 +33,13 @@ type Raw = {
         champions: number;
         pair?: { rate: number; base: number; holders: number; payoff: Record<string, number> | null };
         archive?: { holders: number; built: number; base: number };
+        /** Item Haste: valued only by the between-fights model (a lifeline, Zhonya's or Heartsteel back for more fights). */
+        projected?: boolean;
       }[];
       by_champion: Record<string, { id: number; key: string; boost: number; with: number }[]>;
       /** The real-data check (augment_items.py check()): listed only when holders' real builds don't contradict it. */
-      /** Item Haste augments: cooldowns it shortens that only come back between fights (not ranked). */
-      between_fights?: { id: number; key: string; cooldown: number }[];
+      /** Item Haste augments: cooldowns it shortens that the simulator doesn't value yet (not ranked). */
+      unranked?: { id: number; key: string; cooldown: number }[];
       check?: { agreement: number | null; items_checked: number; pair_places: number[]; listed: boolean };
     }
   >;
@@ -60,6 +62,8 @@ export type AugmentItemRow = {
   base: number | null;
   /** A confirmed follow pattern (web/src/data/augment-items.json): holders build it far more than without. */
   confirmed: boolean;
+  /** Ranked by the simulator's between-fights model only (Item Haste: back for more fights, real fight gaps). */
+  projected: boolean;
 };
 
 export type AugmentItemList = {
@@ -71,8 +75,8 @@ export type AugmentItemList = {
   /** How far apart its items' boosts are, in win-rate points: how much the augment reorders items. */
   spread: number;
   items: AugmentItemRow[];
-  /** Items whose cooldown it shortens but only between fights, which one simulated fight can't rank (Item Haste). */
-  betweenFights: { id: number; slug: string | null; name: string; icon: string }[];
+  /** Items whose cooldown it shortens in ways the simulator doesn't value yet (Item Haste), listed unranked. */
+  unranked: { id: number; slug: string | null; name: string; icon: string }[];
   /** Each checked champion's best items with the augment. */
   champions: { champion: string; share: number; items: { id: number; slug: string | null; name: string; icon: string }[] }[];
 };
@@ -127,9 +131,10 @@ export function augmentItemLists(): AugmentItemList[] {
           built: r.pair ? r.pair.rate : r.archive && holders ? r.archive.built / holders : null,
           base: r.pair ? r.pair.base : r.archive ? r.archive.base : null,
           confirmed: !!r.pair,
+          projected: !!r.projected,
         };
       }),
-      betweenFights: (a.between_fights ?? []).flatMap((x) => {
+      unranked: (a.unranked ?? []).flatMap((x) => {
         const it = item(x.id);
         return it ? [it] : [];
       }),

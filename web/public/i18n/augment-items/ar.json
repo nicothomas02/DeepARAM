@@ -26,5 +26,6 @@
  "An item can also rank high by feeding the rest of the usual build.": "قد يحتل العنصر مرتبة عالية أيضًا لأنه يقوّي بقية البنية المعتادة.",
  "Popular": "الأكثر شيوعًا",
  "DeepScore": "DeepScore",
- "Also shortens these cooldowns, but they only come back between fights, so they aren't ranked:": "يقصّر أيضًا فترات التهدئة هذه، لكنها لا تعود إلا بين المعارك، لذا لا تُرتَّب:"
+ "Also shortens these cooldowns, but the simulator doesn't model what that changes yet, so they aren't ranked:": "يقصّر أيضًا فترات التهدئة هذه، لكن المحاكي لا يقدّر أثر ذلك بعد، لذا لا تُرتَّب:",
+ "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "متوقَّع: ما يضيفه بين المعارك، بحسب عدد مرات عودة فترة تهدئته عند بدء المعارك الحقيقية. لم يُتحقَّق منه في مباريات حقيقية بعد."
 }

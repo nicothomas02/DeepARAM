@@ -196,6 +196,7 @@ Scenario Scenario::fromJson(const json::Value& s) {
     sc.rReadyChance = s["r_ready_chance"].asNumber(sc.rReadyChance);
     sc.readyFromCooldown = s["ready_from_cooldown"].asNumber(sc.readyFromCooldown);
     sc.rReadyFromCooldown = s["r_ready_from_cooldown"].asNumber(sc.rReadyFromCooldown);
+    sc.lifelineReadyFromCooldown = s["lifeline_ready_from_cooldown"].asNumber(sc.lifelineReadyFromCooldown);
     sc.allyDamage = s["ally_damage"].asNumber(sc.allyDamage);
     sc.mark = s["mark"].asNumber(sc.mark);
     sc.retargetDelay = s["retarget_delay"].asNumber(sc.retargetDelay);

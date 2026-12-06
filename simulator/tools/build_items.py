@@ -155,7 +155,9 @@ def mana_charge():
     """Mana Charge as timed stacks (Tear items): one champion charge (the wiki: twice ManaPerCharge on champions) every
     ManaChargeAmmoCD seconds, up to MaxMana bonus mana."""
     def per(vals): return None if "ManaPerCharge" not in vals else vals["ManaPerCharge"] * 2
-    return {"timed_every": dv("ManaChargeAmmoCD"), "timed_mana": lambda v, c: per(v),
+    # timed_hasted: ManaChargeAmmoCD is an item cooldown, so item haste shortens it (the wiki's item haste table).
+    return {"timed_every": dv("ManaChargeAmmoCD"), "timed_hasted": lambda v, c: 1 if "ManaChargeAmmoCD" in v else None,
+            "timed_mana": lambda v, c: per(v),
             "timed_max": lambda v, c: None if per(v) is None or "MaxMana" not in v else -(-v["MaxMana"] // per(v))}
 
 
@@ -254,7 +256,7 @@ BIN_EFFECTS = {
                "stack_duration": dv("BuffDurationMelee"), "stack_duration~ranged": dv("BuffDurationRange")},
     "archangels": {"awe_ap_bonus_mana": dv("APFromMana"), **mana_charge()},
     "seraphs": {"awe_ap_bonus_mana": dv("APFromMana"), "lifeline_max_mana": calc_stat_coef("ShieldValue"),
-                "lifeline_duration": dv("ShieldDuration"), "lifeline_threshold": dv("HealthThreshold")},
+                "lifeline_duration": dv("ShieldDuration"), "lifeline_threshold": dv("HealthThreshold"), "lifeline_cd": dv("LifelineCooldown")},
     "manamune": {"awe_ad_max_mana": calc_stat_coef("BonusADFromMana"), **mana_charge()},
     "muramana": {"awe_ad_max_mana": calc_stat_coef("BonusADFromMana"), "onhit_phys_max_mana": calc_stat_coef("OnHitDamage"),
                  "trig_max_mana": calc_stat_coef("MeleeItemCalcValue"), "trig_max_mana~ranged": calc_stat_coef("RangedItemCalcValue")},
@@ -265,7 +267,7 @@ BIN_EFFECTS = {
     "diadem_of_songs": {"hsp_pct_per_bonus_mana": calc_stat_coef("BonusHSPCalc")},
     "dusk_and_dawn": {"spellblade_cd": dv("SpellbladeCooldown")},
     "shieldbow": {"lifeline_flat_b1": calc_level_breakpoint("ShieldAmount", 1), "lifeline_flat_b18": calc_level_breakpoint("ShieldAmount", 18),
-                  "lifeline_duration": dv("ShieldDuration"), "lifeline_threshold": dv("HealthThreshold")},
+                  "lifeline_duration": dv("ShieldDuration"), "lifeline_threshold": dv("HealthThreshold"), "lifeline_cd": dv("Cooldown")},
     "void_immolation": {"aura_bonus_hp": dv("DamageToHealthPercentage")},
     "nashors": {"onhit_magic": dv("NashorsBaseValue"), "onhit_magic_ap": dv("NashorsAPValue")},
     "wits_end": {"onhit_magic": calc_number("OnHitDamage")},
@@ -285,12 +287,13 @@ BIN_EFFECTS = {
                          "drain_heal": dv("HealMultiplier")},
     "steraks": {"base_ad_pct": dv("ADtoAD"), "lifeline_bonus_hp": dv("BaseShieldRatio"),
                 "lifeline_duration": dv("ShieldDuration"), "lifeline_threshold": dv("LowHealthThreshold"),
-                "shield_ranged": dv("RangedEffectiveness")},
+                "shield_ranged": dv("RangedEffectiveness"), "lifeline_cd": dv("Cooldown")},
     "maw": {"lifeline_flat": dv("ShieldSize"), "lifeline_bonus_ad": dv("ShieldADScaling"),
             "lifeline_duration": dv("ShieldDuration"), "lifeline_threshold": dv("LowHealthThreshold"),
-            "shield_ranged": dv("RangedShieldMod")},
+            "shield_ranged": dv("RangedShieldMod"), "lifeline_cd": dv("Cooldown")},
+    "protoplasm": {"lifeline_cd": dv("Cooldown")},
     "rabadons": {"ap_amp": dv("APAmp")},
-    "zhonyas": {"stasis_duration": dv("Duration")},
+    "zhonyas": {"stasis_duration": dv("Duration"), "stasis_cd": dv("Cooldown")},
     "liandrys": {"burn_max_hp": dv("BurnPercentHealthDamage"), "burn_duration": dv("BurnDuration"),
                  "ramp_amp_per_s": dv("DamageIncreasePerSecond"), "ramp_amp_max": dv("DamageIncreaseMax")},
     "blackfire": {"burn_flat": dv("BurnFlatDamagePerSecond"), "burn_ap": dv("APRatio"),
@@ -307,7 +310,7 @@ BIN_EFFECTS = {
     "haunting_guise": {"ramp_amp_per_s": dv("DamageIncreasePerSecond"), "ramp_amp_max": dv("DamageIncreaseMax")},
     "rocketbelt": {"active_flat": dv("BaseDamage"), "active_ap": dv("APRatio"), "active_cd": dv("Cooldown")},
     "gunblade": {"active_cd": dv("Cooldown")},
-    "hexdrinker": {"lifeline_threshold": dv("LowHealthThreshold"), "lifeline_duration": dv("ShieldLifetime")},
+    "hexdrinker": {"lifeline_threshold": dv("LowHealthThreshold"), "lifeline_duration": dv("ShieldLifetime"), "lifeline_cd": dv("Cooldown")},
     "iceborn": {"spellblade_base_ad": dv("SpellbladeMultiplier"), "spellblade_cd": dv("SpellbladeCooldown")},
     "rod_of_ages": {"timed_every": dv("SecondsPerStack"), "timed_max": dv("MaxStacks"), "timed_hp": dv("HealthPerStack"),
                     "timed_mana": dv("ManaPerStack"), "timed_ap": dv("APPerStack"), "eternity_mana_taken": dv("EternityManaRestore"),

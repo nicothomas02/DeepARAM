@@ -26,5 +26,6 @@
  "An item can also rank high by feeding the rest of the usual build.": "Un objet peut aussi être bien classé parce qu'il renforce le reste du build habituel.",
  "Popular": "Populaire",
  "DeepScore": "DeepScore",
- "Also shortens these cooldowns, but they only come back between fights, so they aren't ranked:": "Réduit aussi ces délais de récupération, mais ils ne reviennent qu'entre les combats, donc ils ne sont pas classés :"
+ "Also shortens these cooldowns, but the simulator doesn't model what that changes yet, so they aren't ranked:": "Réduit aussi ces délais de récupération, mais le simulateur ne modélise pas encore ce que cela change, donc ils ne sont pas classés :",
+ "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "Projeté : ce qu'il apporte entre les combats, selon la fréquence à laquelle son délai est revenu au début des vrais combats. Pas encore vérifié en vraies parties."
 }

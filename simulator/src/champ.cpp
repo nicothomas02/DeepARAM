@@ -557,6 +557,7 @@ const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
         {"enemy_spread", "how spread out the enemy team stands, game units"},
         {"r_ready_chance", "chance your ultimate is up when the fight starts"},
         {"ready_from_cooldown", "1: item actives and item and augment cooldowns are up at a fight's start as often as in real games (by cooldown length); 0: always"},
+        {"lifeline_ready_from_cooldown", "1: lifelines (Sterak's, Maw, Shieldbow...) and Zhonya's are up at a fight's start as often as their cooldown (after item haste) is back in real games; 0: every fight"},
         {"r_ready_from_cooldown", "1: your ultimate is up at a fight's start as often as in real games (by its cooldown, at most r_ready_chance); 0: r_ready_chance of the time"},
         {"mark", "Mark (summoner spell): taken by this share of the champion's players who take it in real games, thrown on its cooldown for true damage"},
         {"ally_damage", "allies' damage on the enemies in your fight (share of the reference allies', ally_reference); an enemy they finish within 3 s of your hit is your takedown (assist)"},
@@ -1147,6 +1148,7 @@ Scenario Library::scenarioFor(const ChampionKit& c) const {
     set("r_ready_chance", sc.rReadyChance);
     set("ready_from_cooldown", sc.readyFromCooldown);
     set("r_ready_from_cooldown", sc.rReadyFromCooldown);
+    set("lifeline_ready_from_cooldown", sc.lifelineReadyFromCooldown);
     set("ally_damage", sc.allyDamage);
     set("mark", sc.mark);
     set("retarget_delay", sc.retargetDelay);
@@ -1468,6 +1470,7 @@ private:
     double tempAs_ = 0, msToAs_ = 0, asCap_ = 5, execute_ = 0, itemAmp_ = 1, itemCrit_ = 0, vulnCd_ = 0, trueExtra_ = 0;
     double lowResistAt_ = 0, lowResistMult_ = 1;
     bool stasisUsed_ = false;
+    double stasisReadyAt_ = 0;  // lifeline_ready_from_cooldown: when Zhonya's is back in this fight
     double stasisUntil_ = -1;  // Zhonya's: untargetable until then
     double stasisAt_ = -1;     // realistic Zhonya's: when the player's press lands (Health seen low, then reacting)
     Rng playerRng_{1, 6};      // the player's own reactions, apart from the fight's other draws
@@ -1520,6 +1523,7 @@ private:
     std::vector<ShieldUp> shields_;
     std::vector<const Bag*> lifelines_;
     bool lifelineUsed_ = false;
+    double lifelineReadyAt_ = 0;  // lifeline_ready_from_cooldown: when the lifeline is back in this fight
     double magicShare_ = 0.5;
     // Item passives (README.md, item effect keys; values from the item bin and the League wiki).
     std::vector<const Bag*> rampBags_;     // damage that ramps up over the first seconds in combat (Riftmaker, Liandry's)
@@ -1734,15 +1738,21 @@ private:
 
     // Stacks an item gains with time (timed_every seconds each, up to timed_max) between the game minute it starts
     // stacking (timed_from_minute, real games) and the minute a typical player reaches this fight's level.
+    // A Mana Charge (timed_hasted) is an item cooldown, so item haste speeds it up (the wiki's item haste table: 8 s).
     double timedStacks(const Bag& f) const {
         if (get(f, "timed_max") <= 0 || get(f, "timed_every") <= 0) return 0;
-        return std::clamp(std::floor((rules_.minuteAt(sc_.level) - get(f, "timed_from_minute")) * 60.0 / get(f, "timed_every") + 1e-9),
+        const double every = get(f, "timed_every") * (get(f, "timed_hasted") > 0 ? 100.0 / (100.0 + buildItemHaste_) : 1.0);
+        return std::clamp(std::floor((rules_.minuteAt(sc_.level) - get(f, "timed_from_minute")) * 60.0 / every + 1e-9),
                           0.0, get(f, "timed_max"));
     }
+    double buildItemHaste_ = 0;  // the build's item haste, known before its effects are added up (timedStacks)
 
     void setupBuild(const Build& b) {
         Bag stats;
         std::vector<const Effect*> effects;
+        buildItemHaste_ = 0;
+        for (const auto& id : b.items) buildItemHaste_ += get(lib_.items.at(id).effects, "item_haste");
+        for (const auto& id : b.augments) buildItemHaste_ += get(lib_.augments.at(id).effects, "item_haste");
         for (const auto& id : b.items) {
             const Effect* e = &lib_.items.at(id);
             // A Tear item whose Mana Charge is full by this fight's minute has transformed (Manamune -> Muramana).
@@ -1844,6 +1854,18 @@ private:
             stats["ap"] += n * get(f, "timed_ap");
             itemHp_ += n * get(f, "timed_hp");
         }
+        // Heartsteel's stacks (heartsteel_stack_hp: the share of its Health that stands in for the stacks a game gives):
+        // a stack per enemy each time its per-target cooldown is back. With item haste it is back for more fights
+        // (ready_from_cooldown's real fight gaps), so more stacks. ASSUMPTION: stacks grow with the share of fights it
+        // is back for; engaging more often to stack it isn't modeled.
+        if (sc_.readyFromCooldown > 0)
+            for (const Bag& f : bags_) {
+                const double cd = get(f, "heartsteel_cd"), stackHp = get(f, "heartsteel_stack_hp");
+                if (cd <= 0 || stackHp <= 0 || get(fx_, "item_haste") <= 0) continue;
+                const double extra = stackHp * (readyShare(itemCd(cd)) / std::max(1e-9, readyShare(cd)) - 1.0);
+                stats["hp"] += extra;
+                itemHp_ += extra;
+            }
         overhealCap_ = get(fx_, "overheal_shield");
         // Mad Scientist: each life rolls one of two forms, half the time each (its own draw, so other fights don't shift).
         if (get(fx_, "mad_scientist") > 0) {
@@ -2541,7 +2563,7 @@ private:
     // The low-Health press (realistic Zhonya's, Rules::stasisHp): what it can use now. -2: Zhonya's; else the index of a
     // ready ability held for it (Kayle R, Taric R) or self-castable for it (Lissandra R); -1: nothing.
     int pressable(double now) const {
-        if (get(fx_, "stasis_duration") > 0 && !stasisUsed_) return -2;
+        if (get(fx_, "stasis_duration") > 0 && !stasisUsed_ && now >= stasisReadyAt_) return -2;
         for (size_t i = 0; i < ch_.abilities.size(); ++i) {
             const Ability& a = ch_.abilities[i];
             if (a.veil.on() && a.veil.use != Veil::Use::Cast && readyAt_[i] <= now && affordable(a, now)) return static_cast<int>(i);
@@ -3464,7 +3486,7 @@ private:
         recordSelf(t_);
     }
     void lifeline(double now) {
-        if (lifelineUsed_ || lifelines_.empty()) return;
+        if (lifelineUsed_ || lifelines_.empty() || now < lifelineReadyAt_) return;
         double best = 0, dur = 0;
         for (const Bag* f : lifelines_) {
             if (myHp_ >= get(*f, "lifeline_threshold") * maxHp_) continue;
@@ -6444,17 +6466,27 @@ private:
         if (sc_.readyFromCooldown <= 0) return;
         const double itemHaste = 100.0 / (100.0 + get(fx_, "item_haste"));
         for (auto& p : actives_) p.readyAt = std::max(p.readyAt, startWait(get(*p.fx, "active_cd") * itemHaste));
-        for (auto& p : abilityProcs_) p.readyAt = std::max(p.readyAt, startWait(get(*p.fx, "proc_cd")));
-        for (auto& tr : trigs_) tr.readyAt = std::max(tr.readyAt, startWait(get(*tr.fx, "trig_cd")));
-        spellShieldAt_ = std::max(spellShieldAt_, startWait(get(fx_, "spell_shield_cd")));
+        // Item haste shortens item cooldowns between fights too, so they are back for more fights (Apex Inventor).
+        for (auto& p : abilityProcs_) p.readyAt = std::max(p.readyAt, startWait(p.item ? itemCd(get(*p.fx, "proc_cd")) : get(*p.fx, "proc_cd")));
+        for (auto& tr : trigs_) tr.readyAt = std::max(tr.readyAt, startWait(tr.item ? itemCd(get(*tr.fx, "trig_cd")) : get(*tr.fx, "trig_cd")));
+        spellShieldAt_ = std::max(spellShieldAt_, startWait(itemCd(get(fx_, "spell_shield_cd"))));
         danceReady_ = std::max(danceReady_, startWait(get(fx_, "dance_cd")));
         if (hasMark_) {  // its own draws, so the rest of the fight's stay as they were
             Rng r(targetSeed_, 11);
             markReady_ = r.uniform() < readyShare(rules_.mark.cd) ? 0.0 : r.uniform() * rules_.mark.cd;
         }
-        flurryReady_ = std::max(flurryReady_, startWait(get(fx_, "flurry_cd")));
-        overdriveReady_ = std::max(overdriveReady_, startWait(get(fx_, "overdrive_cd")));
-        barrageReady_ = std::max(barrageReady_, startWait(get(fx_, "barrage_cd")));
+        flurryReady_ = std::max(flurryReady_, startWait(itemCd(get(fx_, "flurry_cd"))));
+        overdriveReady_ = std::max(overdriveReady_, startWait(itemCd(get(fx_, "overdrive_cd"))));
+        barrageReady_ = std::max(barrageReady_, startWait(itemCd(get(fx_, "barrage_cd"))));
+        // Lifelines and Zhonya's (lifeline_ready_from_cooldown, off by default): drawn last, so the draws above stay
+        // as they were. Lifelines share one cooldown (the shortest held).
+        if (sc_.lifelineReadyFromCooldown > 0) {
+            double cd = 0;
+            for (const Bag* f : lifelines_)
+                if (get(*f, "lifeline_cd") > 0) cd = cd > 0 ? std::min(cd, get(*f, "lifeline_cd")) : get(*f, "lifeline_cd");
+            if (cd > 0) lifelineReadyAt_ = startWait(itemCd(cd));
+            if (get(fx_, "stasis_duration") > 0 && get(fx_, "stasis_cd") > 0) stasisReadyAt_ = startWait(itemCd(get(fx_, "stasis_cd")));
+        }
     }
     void afterCast(size_t i) {
         const Ability& a = ch_.abilities[i];

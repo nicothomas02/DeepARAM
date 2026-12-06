@@ -68,10 +68,18 @@ AGREE = 0.1            # rank agreement (Spearman) between boost and holders' bu
 PAIR_TOP = 3           # or a confirmed follow pattern (augment-items.json) ranking in the top 3 counts as support
 
 
-def sim(champ, items, augs, trials, seed):
+# Item Haste augments are simmed with lifelines and Zhonya's back between fights only as often as real fight gaps allow
+# (scenario lifeline_ready_from_cooldown), so what haste does between fights counts.
+HASTE_SET = "lifeline_ready_from_cooldown=1"
+# One fight with every cooldown up at its start: what the augment does inside a fight only.
+IN_FIGHT_SET = "ready_from_cooldown=0,lifeline_ready_from_cooldown=0"
+
+
+def sim(champ, items, augs, trials, seed, sets=""):
     """One build's simulator results (calibration.results_of), or None when the run fails."""
     cmd = [os.environ.get("SIM", calibration.SIM_BIN), "--champ", champ, "--items", ",".join(items), "--trials", str(trials),
-           "--seed", str(seed), "--threads", "1", "--json"] + (["--augs", ",".join(augs)] if augs else [])
+           "--seed", str(seed), "--threads", "1", "--json"] + (["--augs", ",".join(augs)] if augs else []) + \
+          (["--set", sets] if sets else [])
     r = subprocess.run(cmd, capture_output=True, text=True, cwd=SIM_DIR)
     try:
         return results_of(json.loads(r.stdout)["builds"][0]["summary"])
@@ -265,19 +273,20 @@ def main():
     seeds = [int(x) for x in args.seeds.split(",")]
     cache = {}
 
-    def run_sim(champ, build, augs, seed):
-        key = (champ, tuple(build), tuple(augs), seed)
+    def run_sim(champ, build, augs, seed, sets=""):
+        key = (champ, tuple(build), tuple(augs), seed, sets)
         if key not in cache:
-            cache[key] = sim(champ, build, augs, args.trials, seed)
+            cache[key] = sim(champ, build, augs, args.trials, seed, sets)
         return cache[key]
 
     def run(j):
         a, champ, role, g, k, base, others = j
+        sets = HASTE_SET if a in haste else ""
         per = []  # (with, without) per seed
         for seed in seeds:
             r = {}
             for tag, augs in (("with", others + [a]), ("without", others)):
-                b, f = run_sim(champ, base, augs, seed), run_sim(champ, base + [k], augs, seed)
+                b, f = run_sim(champ, base, augs, seed, sets), run_sim(champ, base + [k], augs, seed, sets)
                 if not b or not f:
                     return None
                 r[tag] = predict(champ, role, f, b)
@@ -290,14 +299,19 @@ def main():
     with ThreadPoolExecutor(os.cpu_count()) as ex:
         rows = [r for r in ex.map(run, jobs) if r]
 
-    # Whether the simulator's single fight sees the interaction: the item alone, with and without the augment, on the
-    # same seed. A cooldown longer than a fight (Zhonya's, Sterak's...) only comes back between fights, which one
-    # fight can't value, so those items are listed as "between fights" and not ranked.
-    in_fight = {}
+    # Whether the simulator sees the interaction at all: the item alone, with and without the augment, on the same
+    # seed. Items it doesn't (a cooldown it doesn't model yet, or one that never holds you back) are listed as
+    # "between fights" and not ranked. Items it sees only between fights (a lifeline, Zhonya's or Heartsteel's stacks
+    # back for more fights, from real fight gaps; Nico 2026-12-06) are ranked but marked projected.
+    in_fight, projected = {}, set()
     for a in haste & set(plan):
         for k in {r["item"] for r in rows if r["augment"] == a}:
-            in_fight[(a, k)] = any(run_sim(p["champion"], [k], [], seeds[0]) != run_sim(p["champion"], [k], [a], seeds[0])
-                                   for p in plan[a])
+            def differs(sets):
+                return any(run_sim(p["champion"], [k], [], seeds[0], sets) != run_sim(p["champion"], [k], [a], seeds[0], sets)
+                           for p in plan[a])
+            in_fight[(a, k)] = differs(HASTE_SET)
+            if in_fight[(a, k)] and not differs(IN_FIGHT_SET):
+                projected.add((a, k))
 
     archive = {}
     if args.archive and os.path.exists(args.archive):
@@ -330,6 +344,8 @@ def main():
                    "fits": round(w / total, 3), "champions": len(rs)}
             if a in haste:
                 row["cooldown"] = cooldowns[k]
+                if (a, k) in projected:
+                    row["projected"] = True
             p = pair_of.get((a, k))
             if p:
                 row["pair"] = {"rate": p["rate"], "base": p["base"], "holders": p["holders"], "payoff": p.get("payoff")}
@@ -352,9 +368,9 @@ def main():
             "spread": round((sum((x["boost"] - sum(y["boost"] for y in lst) / len(lst)) ** 2 for x in lst) / len(lst)) ** 0.5, 3) if lst else 0,
         }
         if a in haste:
-            # cooldowns it shortens that only come back between fights: real, but one fight can't rank them
-            out[str(augments[a]["id"])]["between_fights"] = [{"id": items[k]["id"], "key": k, "cooldown": cooldowns[k]}
-                                                             for k in sorted(between, key=lambda k: cooldowns[k])]
+            # cooldowns it shortens that the simulator doesn't value yet: real, but not ranked
+            out[str(augments[a]["id"])]["unranked"] = [{"id": items[k]["id"], "key": k, "cooldown": cooldowns[k]}
+                                                       for k in sorted(between, key=lambda k: cooldowns[k])]
         out[str(augments[a]["id"])]["check"] = check(out[str(augments[a]["id"])])
     doc = {"patch": patch, "trials": args.trials, "seeds": seeds,
            "about": "Simulated: what each augment adds to each item, in expected win-rate points for the champions who take it "
