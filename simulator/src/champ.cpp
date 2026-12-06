@@ -659,6 +659,18 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.team5Spread = std::clamp(m["team5_spread"].asNumber(lib.rules.team5Spread), 0.0, 2000.0);
     lib.rules.team5FleeHp = std::clamp(m["team5_flee_hp"].asNumber(lib.rules.team5FleeHp), 0.0, 0.9);
     lib.rules.team5Gap = std::clamp(m["team5_gap"].asNumber(lib.rules.team5Gap), 0.0, 2000.0);
+    if (m.has("team5_back_off")) {
+        const auto& b = m["team5_back_off"];
+        lib.rules.team5BackOff = true;
+        lib.rules.team5BackOffBase = std::clamp(b["base"].asNumber(0.0), -20.0, 20.0);
+        lib.rules.team5BackOffDown = std::clamp(b["down"].asNumber(0.0), -20.0, 20.0);
+        lib.rules.team5BackOffHealth = std::clamp(b["health"].asNumber(0.0), -20.0, 20.0);
+    }
+    lib.rules.team5PokeMean = std::clamp(m["team5_poke_mean"].asNumber(lib.rules.team5PokeMean), 0.0, 60.0);
+    lib.rules.team5PokeRange = std::clamp(m["team5_poke_range"].asNumber(lib.rules.team5PokeRange), 300.0, 2500.0);
+    lib.rules.team5PokeHp = std::clamp(m["team5_poke_hp"].asNumber(lib.rules.team5PokeHp), 0.0, 1.0);
+    lib.rules.team5Pace = std::clamp(m["team5_pace"].asNumber(lib.rules.team5Pace), 0.1, 1.0);
+    lib.rules.team5ToAce = static_cast<int>(std::clamp(m["team5_to_ace"].asNumber(0.0), 0.0, 3.0));
     if (const auto& r5 = m["team5_attack_rates"]; r5.isObject())
         for (const auto& [id, v] : r5.obj)
             if (v.isNumber()) lib.rules.team5AttackRates[id] = std::clamp(v.asNumber(1), 0.05, 1.0);
@@ -1633,6 +1645,9 @@ private:
     void teamCareAll(double amount, bool shield, double duration, double radius);
     void teamBuff(const char* key, double allies, double dur, double ad, double ap, double as, double ah, double onhit, double amp, int charges);
     void teamDied(double at);
+    bool teamBackingOff() const;  // 5v5: your team has backed off (Rules::team5BackOff)
+    bool poking() const;          // 5v5: the fight is still in its poke phase (Rules::team5PokeMean)
+    bool teamToAce() const;       // 5v5: your team fights to the ace (Rules::team5ToAce)
     int careTo_ = -1;  // the teammate (slot) your last heal or shield landed on (5v5)
     bool dying_ = false;  // die() is under way
     bool fleeing_ = false;  // 5v5: running from the fight (Rules::team5FleeHp)
@@ -3342,7 +3357,12 @@ private:
         const double d = len(toT);
         const double want = std::max(wantRange_ - 15, 2 * rules_.hitbox);
         Vec v{0, 0};
-        if (d > want) {
+        const double pokeHold = poking() ? rules_.team5PokeRange : 0.0;  // poke phase: hold at poke range
+        if (pokeHold > 0 && d < pokeHold - 40) {
+            v = unit(me_ - tgt.pos) * effMs();
+        } else if (pokeHold > 0 && d < pokeHold + 40) {
+            v = {0, 0};
+        } else if (d > want) {
             v = unit(toT) * effMs();
         } else if (attackRange_ >= 300) {
             // Ranged: step back from anyone short-ranged who is getting close, if the target stays in range.
@@ -3445,6 +3465,7 @@ private:
     void addShield(double amount, double duration, char slot, const void* src = nullptr) {
         if (dead_ || amount <= 0 || duration <= 0) return;
         amount *= ch_.mayhemShielding;  // Mayhem balance
+        if (tf_) amount *= rules_.team5Pace;  // 5v5 pace (Rules::team5Pace)
         if (t_ < reaveUntil_) amount *= 1.0 - reaveCut_;  // 5v5: an enemy's Serpent's Fang
         if (src) shields_.erase(std::remove_if(shields_.begin(), shields_.end(), [src](const ShieldUp& sh) { return sh.src == src; }),
                                 shields_.end());
@@ -3571,6 +3592,7 @@ private:
         if (dead_ || amount <= 0) return 0.0;
         amount *= (vampHeal ? 1.0 : 1.0 + get(fx_, "healing_received")) * ch_.mayhemHealing * (1.0 + buffHealAmp_);  // Spirit Visage, Mayhem balance
         if (sc_.onFire) amount *= 1.0 - rules_.fireHeal;
+        if (tf_) amount *= rules_.team5Pace;  // 5v5 pace (Rules::team5Pace)
         // Grievous Wounds: an enemy whose build applies it and who can reach you cuts your healing by 40%.
         // The rest of their team (not in a small fight) applies it too, when one of them carries it.
         for (const auto& e : enemies_)
@@ -6525,14 +6547,16 @@ bool Fight::step() {
         if (advance(t_) || t_ >= duration_) return false;
         // 5v5: low on Health, the player turns to run (Rules::team5FleeHp, seen after a reaction) and comes back once
         // healed well above it; running, they neither attack nor cast.
-        if (tf_ && rules_.team5FleeHp > 0 && maxHp_ > 0) {
+        // A team that backed off runs as a whole (Rules::team5BackOff); a team fighting to the ace never runs.
+        if (tf_ && !teamToAce() && (rules_.team5FleeHp > 0 || rules_.team5BackOff) && maxHp_ > 0) {
             const double share = myHp_ / maxHp_;
-            if (!fleeing_ && share < rules_.team5FleeHp) {
+            const bool beaten = teamBackingOff();
+            if (!fleeing_ && (share < rules_.team5FleeHp || beaten)) {
                 if (fleeAt_ < 0) fleeAt_ = t_ + rules_.reactionTime * (0.5 + playerRng_.uniform());
                 else if (t_ >= fleeAt_) fleeing_ = true;
             } else if (!fleeing_) {
                 fleeAt_ = -1;
-            } else if (share > rules_.team5FleeHp + 0.2) {
+            } else if (!beaten && share > rules_.team5FleeHp + 0.2) {
                 fleeing_ = false;
                 fleeAt_ = -1;
             }
@@ -6597,6 +6621,7 @@ bool Fight::step() {
         // Cast the first ready ability that reaches the target; otherwise walk
         // until it (or your attack) does.
         wantRange_ = attackReach();
+        const bool poke = poking();
         bool cast = false, waiting = false, holding = false;
         constexpr size_t kNone = static_cast<size_t>(-1);
         size_t jump = kNone;  // an ultimate past kUltWait goes first
@@ -6614,6 +6639,8 @@ bool Fight::step() {
             if (a.refundOnly && !refundWanted(i)) continue;  // nothing on cooldown for Archmage to bring back
             if (a.healWhenHurt && maxHp_ - myHp_ < healOf(a)) continue;  // not hurt enough to use all of it
             const double need = needRange(a);
+            // Poke phase: only what reaches from poke range, no ultimate, dash or blink (Rules::team5PokeMean).
+            if (poke && (a.slot == 'R' || a.geo.move != Move::None || (!a.geo.selfBuff && need < rules_.team5PokeRange))) continue;
             if (distTo(P()) > need) {
                 wantRange_ = std::min(wantRange_, need);
                 // Nearly in range of an ability earlier in the combo: close in for it
@@ -6844,6 +6871,16 @@ public:
             lastHelp_[s].assign(picks[s].size(), std::vector<double>(picks[s].size(), -1e9));
         }
         distance_ = picks[0].empty() ? 1300.0 : picks[0].front().sc->startDistance;
+        // Backing off is its own draw, apart from the champions' (Rules::team5BackOff).
+        backOffRng_ = Rng(picks[0].empty() ? trial : picks[0].front().sc->seed ^ (trial * 0x9E3779B97F4A7C15ULL), 0x5EB0FF);
+        // The poke phase's length, its own draw (Rules::team5PokeMean).
+        if (!picks[0].empty() && picks[0].front().lib->rules.team5PokeMean > 0) {
+            Rng pokeRng(picks[0].front().sc->seed ^ (trial * 0x9E3779B97F4A7C15ULL), 0x90CE);
+            double u = pokeRng.uniform();
+            while (u <= 1e-12) u = pokeRng.uniform();
+            pokeEnd_ = -picks[0].front().lib->rules.team5PokeMean * detmath::log(u);
+            allIn_ = false;
+        }
         for (int s = 0; s < 2; ++s)
             for (size_t i = 0; i < units_[s].size(); ++i) join(s, i);
     }
@@ -6895,6 +6932,41 @@ public:
     }
 
     double cap_ = 60, end_ = 0, distance_ = 1300;
+    std::array<bool, 2> backingOff_{false, false};  // the team has backed off (Rules::team5BackOff)
+    double pokeEnd_ = 0;   // the poke phase turns into the all-in by then (Rules::team5PokeMean)
+    bool allIn_ = true;    // the poke phase is over
+    // Still poking at time t: until pokeEnd_, any champion seen under team5PokeHp of its Health, or the first death.
+    bool poking(double t) {
+        if (allIn_) return false;
+        if (t >= pokeEnd_ || !deaths_.empty()) { allIn_ = true; return false; }
+        for (int s = 0; s < 2; ++s)
+            for (const auto& u : units_[s])
+                if (u->maxHp_ > 0 && u->myHp_ < u->rules_.team5PokeHp * u->maxHp_) { allIn_ = true; return false; }
+        return true;
+    }
+    Rng backOffRng_{1, 0x5EB0FF};
+    // At a death (who just fell), each team still in the fight decides whether to back off (Rules::team5BackOff).
+    void decideBackOff(const Fight& who) {
+        std::array<int, 2> standing{0, 0};
+        std::array<double, 2> health{0, 0};
+        for (int s = 0; s < 2; ++s)
+            for (const auto& u : units_[s])
+                if (u.get() != &who && !u->dead_ && !u->fleeing_) {
+                    ++standing[static_cast<size_t>(s)];
+                    health[static_cast<size_t>(s)] += u->maxHp_ > 0 ? std::clamp(u->myHp_ / u->maxHp_, 0.0, 1.0) : 0.0;
+                }
+        for (int s = 0; s < 2; ++s) {
+            const size_t i = static_cast<size_t>(s), o = 1 - i;
+            if (units_[s].empty() || backingOff_[i] || standing[i] == 0 || standing[o] == 0) continue;
+            const Rules& r = units_[s].front()->rules_;
+            if (!r.team5BackOff || (r.team5ToAce & (s == 0 ? 1 : 2))) continue;
+            const double gap = health[o] / standing[o] - health[i] / standing[i];
+            const double x = r.team5BackOffBase + r.team5BackOffDown * (standing[o] - standing[i]) + r.team5BackOffHealth * gap;
+            // u < 1 / (1 + e^-x), compared as log odds (detmath has no exp; native and WASM stay identical).
+            const double u = std::clamp(backOffRng_.uniform(), 1e-12, 1.0 - 1e-12);
+            if (detmath::log(u / (1.0 - u)) < x) backingOff_[i] = true;
+        }
+    }
     int winner_ = -1;
     std::vector<TeamEvent> deaths_;
     std::array<std::vector<Result>, 2> results_;
@@ -6937,6 +7009,8 @@ public:
         const double reach = std::min(std::max(f.attackRange_, 125.0), 650.0), spread = f.rules_.team5Spread;
         f.me_ = {-0.5 * (reach - 400.0) + f.moveRng_.normal(0, 0.6 * spread),
                  std::clamp(f.moveRng_.normal(0, spread), -f.rules_.laneHalfWidth, f.rules_.laneHalfWidth)};
+        // A fight that opens with pokes starts with the teams apart, at least poke range between them (Rules::team5PokeMean).
+        if (!allIn_) f.me_.x = std::min(f.me_.x, 0.5 * (distance_ - f.rules_.team5PokeRange));
         // The other team, in its order: enemies_[j] is champion j of the other side.
         f.team_.clear();
         f.enemies_.clear();
@@ -6963,6 +7037,7 @@ public:
         const int vs = who.side_, ks = 1 - vs;
         const size_t v = static_cast<size_t>(who.slot_);
         deaths_.push_back({at, vs, v});
+        decideBackOff(who);
         const auto& hurt = lastHurt_[vs][v];
         int killer = -1;
         if (hitter_ && hitter_->side_ == ks) killer = hitter_->slot_;
@@ -7050,7 +7125,8 @@ bool Fight::teamHit(Enemy& target, double raw, double dmg, DamageType type, bool
     }
     const Fight* prev = tf_->hitter_;
     tf_->hitter_ = this;
-    const bool killed = b.takeHit(static_cast<size_t>(slot_), raw, dmg, type, attack, execute, t_);
+    const double pace = rules_.team5Pace;  // 5v5 pace (Rules::team5Pace)
+    const bool killed = b.takeHit(static_cast<size_t>(slot_), raw * pace, dmg * pace, type, attack, execute, t_);
     tf_->hitter_ = prev;
     target.hp = b.dead_ ? 0.0 : b.myHp_ + b.shieldLeft(t_);
     return killed;
@@ -7141,6 +7217,9 @@ void Fight::teamBuff(const char* key, double allies, double dur, double ad, doub
 }
 
 void Fight::teamDied(double at) { tf_->died(*this, at); }
+bool Fight::teamBackingOff() const { return tf_->backingOff_[static_cast<size_t>(side_)]; }
+bool Fight::poking() const { return tf_ && tf_->poking(t_); }
+bool Fight::teamToAce() const { return (rules_.team5ToAce & (side_ == 0 ? 1 : 2)) != 0; }
 
 // A push away from teammates closer than Rules::team5Gap, stronger the closer they are (at most 1).
 Vec Fight::teamSpacing() const {

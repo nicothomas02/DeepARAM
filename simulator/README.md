@@ -200,6 +200,24 @@ Augment effects come in a few families, handled by the engine in `src/champ.cpp`
 - **Kills and assists**: the last hitter gets the kill; everyone who damaged the victim, or healed, shielded or buffed someone who did, in the last 10 s gets an assist, which fires takedown effects (Endless Hunger, Hubris, Death's Dance, Arcane Axiom cooldown cuts, takedown blasts). A dead champion stays down (no respawns inside one fight).
 - **How a fight ends**: when one team is all down or running away, or at `team5_cap` seconds with both teams standing (counts as half a win). A champion below `team5_flee_hp` of its Health runs toward its base after its reaction time, and comes back above that share plus 0.2. Teammates keep `team5_gap` units apart as they move, and each team starts spread over `team5_spread` units.
 
+Fight-ending options (all off by default; model keys in a rules file):
+- `team5_to_ace` (1 your side, 2 the other side, 3 both): that side never runs or backs off and fights to the ace.
+- `team5_back_off` `{"base", "down", "health"}`: at each death, each team still in the fight backs off as a whole with
+  chance 1 / (1 + e^-x), x = base + down x (champions it is down, standing) + health x (the other team's average Health
+  share minus its own).
+- `team5_pace` (0.1-1): damage between champions, and heals and shields, are multiplied by this, so fights last longer
+  with the same balance.
+- `team5_poke_mean` (s), `team5_poke_range`, `team5_poke_hp`: the fight opens as a poke phase (teams apart, only abilities
+  reaching poke range, no ultimates or dashes) until a drawn time, a champion under `team5_poke_hp` of its Health, or the
+  first death.
+
+Measured against Nico's archive (2026-12-06, research/fight-flow/fight_flow.py on 1,237 games; 2 replays): real fights
+end in an ace 12.7% of the time; after each kill another follows about 80% of the time; the first kill comes about 13 s
+after the first clear damage. The default 5v5 ends in a wipe 65% of the time with the first death at 0.6 s. Pace
+0.5-0.65 alone brings kills per fight and the after-kill rate close to real (low-Health champions run off), but it makes
+the archive damage-share check worse (half A, attack rates refitted or not: 24.21 -> 21.81 at 0.65, -> 22.78 at 0.5), so
+the defaults stay until a refit of the 5v5 frame passes the gate.
+
 The result has the same fields as the older team mode (win share, median fight length, each champion's damage share, time standing and survival, who went down when in a median fight). `--trace` writes one shared trace for the whole fight (`"v": 1`, `"mode": "team5"`, `"pos_hz": 10`): `fight` (trial, seed, duration, winner, start distance, `hp_left` per side as a share of its maximum Health, deaths), `units` (uid = side x 5 + slot, side, champion, build, augment ids, `spells` (always empty: summoner spells aren't simulated), abilities, maximum Health, and `totals`: damage dealt, taken and mitigated, healing and shields on yourself, on teammates (`healed_allies`, `shielded_allies`), crowd control seconds, deaths and when, kills, assists, Health left) and every unit's events merged in time order, with `o` the unit acting and `u` the unit hit (summons 1000 + 100 x owner + n, which appear with a `summon` event and leave with `unsummon`); each unit writes its own `pos` every 0.1 s, positions in one shared frame (team 1 starts at x = 1300, facing team 0).
 
 Defaults (`team5_gap` 500, `team5_spread` 800, `team5_flee_hp` 0.25, `team5_cap` 15) are the best of 14 settings on a quarter of the archive (games with crc32(game) % 4 == 0, 310 games, 20 trials each), scored by each player's share of their team's damage (skill = 1 - error / everyone-20% error):

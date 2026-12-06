@@ -476,6 +476,27 @@ struct Rules {
     // The game minute a typical Mayhem player reaches each level (index 0 = level 1; real games, archive median),
     // for items whose stacks come with time (Rod of Ages). Empty: those stacks are full.
     std::vector<double> levelMinutes;
+    // Backing off (Nico 2026-12-06: a 5v5 ends in an ace or with one side backing off, depending on the fight). At each
+    // death, each team not already backing off backs off with chance 1 / (1 + exp(-x)), x = team5BackOffBase +
+    // team5BackOffDown x (champions it is down: standing, not dead or running, on the other team minus its own) +
+    // team5BackOffHealth x (the other team's average share of Health left minus its own, standing champions). Backing
+    // off, each of its champions runs after a reaction and the fight is over for it. team5BackOff false: nobody backs off
+    // (only team5FleeHp). team5ToAce (model key team5_to_ace; 1 your side, 2 the other side, 3 both): that side never
+    // backs off or runs, fighting to the ace (off by default).
+    bool team5BackOff = false;
+    double team5BackOffBase = 0, team5BackOffDown = 0, team5BackOffHealth = 0;
+    int team5ToAce = 0;
+    // team5Pace (model key team5_pace, 0.1-1): in the true 5v5, damage champions take from each other and the heals and
+    // shields they get are multiplied by this, so fights last 1 / team5Pace times as long with the same balance of
+    // damage, healing and shields (real fights lose time to misses, dodges and repositioning; Nico 2026-12-06: fights
+    // end earlier than real games). 1: off.
+    double team5Pace = 1;
+    // Poke phase (Nico 2026-12-06: many fights start as pokes and trades that escalate, not an instant teamfight). A 5v5
+    // starts with both teams holding at team5PokeRange or more, casting only abilities that reach that far (no
+    // ultimates, dashes or blinks). It turns into the all-in at a time drawn per fight (exponential, mean team5PokeMean
+    // seconds), or once any champion is seen under team5PokeHp of its Health (a pick to go on), or at the first death.
+    // team5PokeMean 0: no poke phase.
+    double team5PokeMean = 0, team5PokeRange = 750, team5PokeHp = 0.6;
     double minuteAt(int level) const {
         if (levelMinutes.empty()) return 1e9;
         return levelMinutes[static_cast<size_t>(std::clamp(level, 1, static_cast<int>(levelMinutes.size())) - 1)];
