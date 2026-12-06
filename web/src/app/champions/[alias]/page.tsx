@@ -607,7 +607,7 @@ export default async function ChampionPage({
                   {badge ? (
                     <span className="cp-sit-icon">
                       {itemImg(best.items[0])}
-                      <span className="cp-sit-badge cp-sit-why">
+                      <span className="cp-sit-badge cp-driver-badge">
                         <DriverIcon d={badge} size={14} />
                       </span>
                     </span>
@@ -1467,7 +1467,7 @@ export default async function ChampionPage({
                         <span className="cp-late-what">
                           <ItemName id={r.items[0]} info={info} />
                           {why.length > 0 && (
-                            <TipButton className="cp-why" parts={driverParts(why)}>
+                            <TipButton className="cp-drivers" parts={driverParts(why)}>
                               {why.map((d, k) => (
                                 <DriverIcon key={k} d={d} size={16} />
                               ))}

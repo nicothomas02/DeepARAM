@@ -2641,10 +2641,12 @@ button.cp-avoid-tag {
   box-shadow: 0 0 0 2px var(--card, var(--surface));
   object-fit: contain;
 }
-/* Why players buy it (lib/item-drivers.ts): the top driver on the tile's top corner, apart from an augment swap's
-   bottom badge; a dotted ring says correlation. */
-.cp-sit-badge.cp-sit-why {
+/* Why players buy it (lib/item-drivers.ts): the top driver on the tile's top-left corner, clear of an augment
+   swap's bottom-right badge and of the row above; a dashed ring says correlation. */
+.cp-sit-badge.cp-driver-badge {
   top: -4px;
+  left: -4px;
+  right: auto;
   bottom: auto;
   display: grid;
   place-items: center;
@@ -2652,12 +2654,12 @@ button.cp-avoid-tag {
   outline: 1px dashed var(--muted);
   outline-offset: 1px;
 }
-.cp-sit-why img,
-.cp-sit-why svg {
+.cp-driver-badge img,
+.cp-driver-badge svg {
   width: 14px;
   height: 14px;
 }
-.cp-why {
+.cp-drivers {
   display: inline-flex;
   gap: 2px;
   align-items: center;
@@ -2666,7 +2668,7 @@ button.cp-avoid-tag {
   color: var(--muted);
   border-radius: 999px;
 }
-.cp-why img {
+.cp-drivers img {
   width: 16px;
   height: 16px;
 }

@@ -362,3 +362,17 @@ test("champion build tabs: other playstyles are projected tabs behind +N styles,
   await expect(page.locator("#tab-champions")).toBeVisible();
   await expect(page.locator("#tab-fun-builds")).toHaveCount(0);
 });
+
+// Nico 2026-12-06: a situational item that wins a lot but few buy shows why players buy it: the top driver's icon
+// on the tile (Kled's Sunfire Aegis: Icathia's Fall), named on hover, as a correlation (lib/item-drivers.ts).
+test("situational items: a rarely bought winner carries its top driver, named on hover", async ({ page }) => {
+  await page.goto("/champions/Kled");
+  const tile = page.locator("[role=tabpanel]:visible .cp-sit-grid .cp-sit-tile").filter({ has: page.locator(".cp-driver-badge") }).first();
+  await expect(tile).toBeVisible();
+  await expect(tile).toHaveAttribute("title", /Bought more with · .+× as likely.*Correlation, not cause/);
+  const badge = tile.locator(".cp-driver-badge");
+  const [t, b] = [await tile.boundingBox(), await badge.boundingBox()];
+  // on the tile's top-left corner, apart from an augment swap's bottom-right badge
+  expect(b!.y).toBeLessThan(t!.y + t!.height / 2);
+  expect(b!.x).toBeLessThan(t!.x + t!.width / 2);
+});
