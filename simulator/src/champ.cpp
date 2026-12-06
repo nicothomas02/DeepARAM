@@ -88,6 +88,7 @@ std::map<std::string, Effect> loadEffects(const json::Value& obj, const char* de
         e.bind = v["spell_bind"].asString();
         e.headliner = v["headliner"].asString();
         for (const auto& it : v["lifts_limit"].arr) e.liftsItems.push_back(it.asString());
+        e.transformsInto = v["transforms_into"].asString();
         out[key] = e;
     }
     return out;
@@ -1664,10 +1665,25 @@ private:
         }
     }
 
+    // Stacks an item gains with time (timed_every seconds each, up to timed_max) between the game minute it starts
+    // stacking (timed_from_minute, real games) and the minute a typical player reaches this fight's level.
+    double timedStacks(const Bag& f) const {
+        if (get(f, "timed_max") <= 0 || get(f, "timed_every") <= 0) return 0;
+        return std::clamp(std::floor((rules_.minuteAt(sc_.level) - get(f, "timed_from_minute")) * 60.0 / get(f, "timed_every") + 1e-9),
+                          0.0, get(f, "timed_max"));
+    }
+
     void setupBuild(const Build& b) {
         Bag stats;
         std::vector<const Effect*> effects;
-        for (const auto& id : b.items) effects.push_back(&lib_.items.at(id));
+        for (const auto& id : b.items) {
+            const Effect* e = &lib_.items.at(id);
+            // A Tear item whose Mana Charge is full by this fight's minute has transformed (Manamune -> Muramana).
+            if (!e->transformsInto.empty() && lib_.items.count(e->transformsInto) && get(e->effects, "timed_max") > 0 &&
+                timedStacks(e->effects) >= get(e->effects, "timed_max"))
+                e = &lib_.items.at(e->transformsInto);
+            effects.push_back(e);
+        }
         for (const auto& id : b.augments) {
             const Effect& a = lib_.augments.at(id);
             // Item upgrades do nothing without their item.
@@ -1754,8 +1770,7 @@ private:
         // player reaches this fight's level (Rules::levelMinutes).
         for (const Bag& f : bags_) {
             if (get(f, "timed_max") <= 0 || get(f, "timed_every") <= 0) continue;
-            const double n = std::clamp(std::floor((rules_.minuteAt(sc_.level) - get(f, "timed_from_minute")) * 60.0 / get(f, "timed_every") + 1e-9),
-                                        0.0, get(f, "timed_max"));
+            const double n = timedStacks(f);
             stats["hp"] += n * get(f, "timed_hp");
             stats["mana"] += n * get(f, "timed_mana");
             stats["ap"] += n * get(f, "timed_ap");

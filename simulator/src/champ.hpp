@@ -340,6 +340,9 @@ struct Effect {
     // Augments that lift a group's limit for some of its items (Ultra Hydra: Tiamat, Profane, Ravenous and Titanic
     // Hydra together); each item keeps its own passives and actives, as the wiki notes.
     std::vector<std::string> liftsItems;
+    // A Tear item's transform at full Mana Charge (Manamune -> Muramana): a fight at or past the minute its timed
+    // stacks fill uses this item instead.
+    std::string transformsInto;
     int id = 0;
     double cost = 0;
     std::vector<std::string> roles;

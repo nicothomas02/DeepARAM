@@ -38,7 +38,7 @@ def augs(kiwi):
 def main():
     refresh = "--refresh" in sys.argv
     meta = B.fetch(B.CONTENT_METADATA, B.DEFAULT_CACHE, "content-metadata.json", True)
-    live_kiwi = B.fetch(B.KIWI_BIN, B.DEFAULT_CACHE, "kiwi.bin.json", refresh)
+    live_kiwi = B.fetch(B.KIWI_BIN, os.path.join(B.DEFAULT_CACHE, "builds", meta["version"].split("+")[0]), "kiwi.bin.json", refresh)
     live = augs(live_kiwi)
     m = re.match(r"(\d+)\.(\d+)", meta.get("version", ""))
     plist = patches(f"{m.group(1)}.{m.group(2)}")

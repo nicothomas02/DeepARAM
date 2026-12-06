@@ -4,7 +4,7 @@
   "rho": 0.612,
   "n": 173,
   "ci95": [
-   0.487,
+   0.488,
    0.707
   ]
  },
@@ -21,13 +21,13 @@
    "rho": 0.66,
    "n": 173,
    "ci95": [
-    0.551,
+    0.55,
     0.745
    ]
   },
   "r2_log": 0.713,
   "calibration_slope": 0.981,
-  "mae_points": 1.76,
+  "mae_points": 1.75,
   "dps_coefficient": 0.219,
   "bins": [
    {
@@ -60,19 +60,19 @@
    {
     "n": 35,
     "predicted": 21.14,
-    "real": 21.0,
+    "real": 20.95,
     "real_ci95": [
-     20.47,
-     21.53
+     20.42,
+     21.47
     ]
    },
    {
     "n": 35,
-    "predicted": 22.52,
-    "real": 21.57,
+    "predicted": 22.53,
+    "real": 21.63,
     "real_ci95": [
-     20.96,
-     22.19
+     21.01,
+     22.25
     ]
    }
   ]
@@ -131,9 +131,9 @@
      0.709
     ]
    },
-   "raw_bias": 0.039,
-   "raw_bias_se": 0.045,
-   "resid_sd": 0.111
+   "raw_bias": 0.042,
+   "raw_bias_se": 0.046,
+   "resid_sd": 0.11
   },
   {
    "role": "marksman",
@@ -185,7 +185,7 @@
   {
    "champion": "Morgana",
    "role": "support",
-   "residual": 0.38,
+   "residual": 0.39,
    "factor": 1.47,
    "real_share": 17.9,
    "sim_dps": 246
@@ -356,8 +356,8 @@
   "Anivia": 0.88,
   "Annie": 0.91,
   "Aphelios": 1.13,
-  "Ashe": 0.95,
-  "AurelionSol": 1.01,
+  "Ashe": 0.94,
+  "AurelionSol": 1.02,
   "Aurora": 1.11,
   "Azir": 0.97,
   "Bard": 1.13,
@@ -379,12 +379,12 @@
   "Elise": 0.97,
   "Evelynn": 1.07,
   "Ezreal": 1.04,
-  "Fiddlesticks": 1.1,
+  "Fiddlesticks": 1.11,
   "Fiora": 0.93,
   "Fizz": 0.93,
   "Galio": 1.03,
   "Gangplank": 1.06,
-  "Garen": 0.92,
+  "Garen": 0.91,
   "Gnar": 1.01,
   "Gragas": 0.85,
   "Graves": 1.2,
@@ -423,10 +423,10 @@
   "Locke": 1.02,
   "Lucian": 1.08,
   "Lulu": 0.7,
-  "Lux": 0.86,
+  "Lux": 0.87,
   "Malphite": 0.9,
   "Malzahar": 0.91,
-  "Maokai": 1.13,
+  "Maokai": 1.12,
   "MasterYi": 1.16,
   "Mel": 1.18,
   "Milio": 0.92,
@@ -456,11 +456,11 @@
   "RekSai": 1.07,
   "Rell": 1.03,
   "Renata": 0.91,
-  "Renekton": 1.0,
+  "Renekton": 1.01,
   "Rengar": 1.02,
   "Riven": 0.84,
   "Rumble": 1.19,
-  "Ryze": 1.05,
+  "Ryze": 1.04,
   "Samira": 1.2,
   "Sejuani": 1.09,
   "Senna": 1.24,
@@ -518,10 +518,10 @@
   "Ziggs": 0.97,
   "Zilean": 1.12,
   "Zoe": 0.97,
-  "Zyra": 0.9
+  "Zyra": 0.91
  },
  "patch": "16.23",
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "trials": 300,
  "bootstrap": 2000,
  "history": [
@@ -753,7 +753,7 @@
  "history_current": {
   "spearman": 0.612,
   "ci95": [
-   0.487,
+   0.488,
    0.707
   ],
   "role_adjusted": 0.66,

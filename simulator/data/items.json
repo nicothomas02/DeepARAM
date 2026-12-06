@@ -631,14 +631,19 @@
     "mana": 500
    },
    "effects": {
-    "awe_ad_max_mana": 0.02
+    "awe_ad_max_mana": 0.02,
+    "timed_every": 8,
+    "timed_max": 40,
+    "timed_mana": 9,
+    "timed_from_minute": 0
    },
    "confidence": "approx",
    "groups": [
     "TearItems",
     "{29affd88}"
    ],
-   "note": "Mana Charge stacks aren't counted (only the item's own mana); its Muramana counts the full mana"
+   "transforms_into": "muramana",
+   "note": "Mana Charge (game files: ManaPerCharge, a charge every ManaChargeAmmoCD s, MaxMana; the wiki doubles it on champion targets) counted as one champion charge every 8 s from minute 0 (the Tear is in the starting items of 77% of archived Manamune buyers); a player who casts less often stacks slower. At MaxMana it is its Muramana (it transforms), so a fight at or past that minute uses the Muramana"
   },
   "black_cleaver": {
    "id": 3071,
@@ -1465,7 +1470,11 @@
     "mana": 600
    },
    "effects": {
-    "awe_ap_bonus_mana": 0.01
+    "awe_ap_bonus_mana": 0.01,
+    "timed_every": 8,
+    "timed_max": 24,
+    "timed_mana": 15,
+    "timed_from_minute": 0
    },
    "confidence": "approx",
    "groups": [
@@ -1473,7 +1482,8 @@
     "TearItems",
     "{2bb000ae}"
    ],
-   "note": "Mana Charge stacks aren't counted (only the item's own mana); its Seraph's counts the full mana"
+   "transforms_into": "seraphs",
+   "note": "Mana Charge (game files: ManaPerCharge, a charge every ManaChargeAmmoCD s, MaxMana; the wiki doubles it on champion targets) counted as one champion charge every 8 s from minute 0 (the Tear is in the starting items of 61% of archived Archangel's buyers); a player who casts less often stacks slower. At MaxMana it is its Seraph's Embrace (it transforms), so a fight at or past that minute uses the Seraph's Embrace"
   },
   "cosmic_drive": {
    "id": 4629,
@@ -2207,14 +2217,19 @@
     "mana": 500
    },
    "effects": {
-    "awe_hp_bonus_mana": 0.15
+    "awe_hp_bonus_mana": 0.15,
+    "timed_every": 8,
+    "timed_max": 40,
+    "timed_mana": 9,
+    "timed_from_minute": 0
    },
    "confidence": "approx",
    "groups": [
     "TearItems",
     "{9d42d534}"
    ],
-   "note": "Mana Charge stacks aren't counted (only the item's own mana); its Fimbulwinter counts the full mana"
+   "transforms_into": "fimbulwinter",
+   "note": "Mana Charge (game files: ManaPerCharge, a charge every ManaChargeAmmoCD s, MaxMana; the wiki doubles it on champion targets) counted as one champion charge every 8 s from minute 0 (the Tear is in the starting items of 77% of archived Winter's Approach buyers); a player who casts less often stacks slower. At MaxMana it is its Fimbulwinter (it transforms), so a fight at or past that minute uses the Fimbulwinter"
   },
   "dawncore": {
    "id": 6621,
@@ -2507,14 +2522,19 @@
    },
    "effects": {
     "heal_shield_power": 0.08,
-    "hsp_pct_per_bonus_mana": 0.005
+    "hsp_pct_per_bonus_mana": 0.005,
+    "timed_every": 8,
+    "timed_max": 45,
+    "timed_mana": 8,
+    "timed_from_minute": 0
    },
    "confidence": "approx",
    "groups": [
     "TearItems",
     "{f842a497}"
    ],
-   "note": "Mana Charge stacks aren't counted (only the item's own mana); Harmony counted from that mana"
+   "transforms_into": "diadem_of_songs",
+   "note": "Mana Charge (game files: ManaPerCharge, a charge every ManaChargeAmmoCD s, MaxMana; the wiki doubles it on champion targets) counted as one champion charge every 8 s from minute 0 (it is built from the Tear, bought at the start by most Tear-item buyers; none in the archive bought it); a player who casts less often stacks slower. At MaxMana it is its Diadem of Songs (it transforms), so a fight at or past that minute uses the Diadem of Songs; Harmony counted from that mana"
   },
   "boots_t1": {
    "id": 1001,
