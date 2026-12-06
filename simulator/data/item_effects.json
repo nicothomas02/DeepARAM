@@ -50,7 +50,7 @@
   "2501": {"key": "overlords_bloodmail", "roles": ["bruiser"], "effects": {"ad_per_bonus_hp": 0.025}},
   "3156": {"key": "maw", "roles": ["ad", "bruiser"], "effects": {"lifeline_flat": 200, "lifeline_bonus_ad": 1.5, "lifeline_magic": 1, "lifeline_duration": 3, "lifeline_threshold": 0.3, "shield_ranged": 0.75}},
   "3142": {"key": "youmuus", "roles": ["lethality"]},
-  "6695": {"key": "serpents_fang", "roles": ["lethality"], "note": "Shield Reaver cuts enemies' shields, and the fight model gives enemies no shields, so it adds nothing here"},
+  "6695": {"key": "serpents_fang", "roles": ["lethality"], "effects": {"shield_reave": 0.5, "shield_reave~ranged": 0.35, "shield_wounds": 0.5, "shield_wounds~ranged": 0.35, "shield_wounds_duration": 3}, "confidence": "verified", "note": "Shield Reaver: damaging an enemy champion cuts the shields it gains for 3 s, and its shields up now once if it wasn't already affected. Only the true 5v5 (--team5) gives enemies shields; elsewhere it adds nothing."},
   "6694": {"key": "seryldas", "roles": ["lethality", "ability_ad"], "effects": {"low_hp_slow": 0.3, "low_hp_slow_duration": 1, "low_hp_slow_below": 0.5}, "confidence": "likely"},
   "6696": {"key": "axiom_arc", "roles": ["lethality"], "effects": {"kill_refund_r": 0.1, "kill_refund_r_lethality": 0.0025}, "confidence": "likely"},
   "3179": {"key": "umbral_glaive", "roles": ["lethality"]},
@@ -199,6 +199,6 @@
   "3042": {"key": "muramana", "roles": ["ability_ad"], "effects": {"awe_ad_max_mana": 0.02, "onhit_phys_max_mana": 0.012, "trig_on": 2, "trig_max_mana": 0.04, "trig_max_mana~ranged": 0.03, "trig_type": 0, "trig_per_target": 1}, "note": "Manamune after its Mana Charge stacks (the bin's full 1000 mana); Shock's ability hit counted once per cast per target"},
   "3040": {"key": "seraphs", "roles": ["ap"], "effects": {"awe_ap_bonus_mana": 0.02, "lifeline_max_mana": 0.18, "lifeline_duration": 3, "lifeline_threshold": 0.3}, "note": "Archangel's Staff after its Mana Charge stacks (the bin's full 1000 mana)"},
   "3121": {"key": "fimbulwinter", "roles": ["tank"], "effects": {"awe_hp_bonus_mana": 0.15, "trig_on": 5, "trig_shield_flat": 180, "trig_shield_max_mana": 0.081, "trig_shield_duration": 3, "trig_cd": 8}, "note": "Winter's Approach after its Mana Charge stacks (the bin's full 1000 mana). Everlasting counted at its 80% stronger shield (more than one enemy champion near, as in teamfights), from max mana (its text says current mana) and on immobilizes only (melee slows aren't seen)"},
-  "2530": {"key": "diadem_of_songs", "roles": ["support"], "effects": {"hsp_pct_per_bonus_mana": 0.005}, "note": "Whispering Circlet after its Mana Charge stacks (the bin's full 1000 mana); Harmony counted, Consonance's ally heal isn't"}
+  "2530": {"key": "diadem_of_songs", "roles": ["support"], "effects": {"hsp_pct_per_bonus_mana": 0.005, "consonance_heal_mana": 0.01, "consonance_range": 900}, "note": "Whispering Circlet after its Mana Charge stacks (the bin's full 1000 mana); Harmony counted. Consonance (each second in combat, heal the most hurt ally nearby for 1% of maximum mana) only in the true 5v5 (--team5)"}
  }
 }

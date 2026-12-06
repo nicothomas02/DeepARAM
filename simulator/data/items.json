@@ -1069,9 +1069,15 @@
     "ad": 55,
     "lethality": 15
    },
-   "effects": {},
+   "effects": {
+    "shield_reave": 0.5,
+    "shield_reave~ranged": 0.35,
+    "shield_wounds": 0.5,
+    "shield_wounds~ranged": 0.35,
+    "shield_wounds_duration": 3
+   },
    "confidence": "verified",
-   "note": "Shield Reaver cuts enemies' shields, and the fight model gives enemies no shields, so it adds nothing here"
+   "note": "Shield Reaver: damaging an enemy champion cuts the shields it gains for 3 s, and its shields up now once if it wasn't already affected. Only the true 5v5 (--team5) gives enemies shields; elsewhere it adds nothing."
   },
   "seryldas": {
    "id": 6694,
@@ -3678,13 +3684,15 @@
    },
    "effects": {
     "heal_shield_power": 0.08,
-    "hsp_pct_per_bonus_mana": 0.005
+    "hsp_pct_per_bonus_mana": 0.005,
+    "consonance_heal_mana": 0.01,
+    "consonance_range": 900
    },
    "confidence": "approx",
    "groups": [
     "{f842a497}"
    ],
-   "note": "Whispering Circlet after its Mana Charge stacks (the bin's full 1000 mana); Harmony counted, Consonance's ally heal isn't"
+   "note": "Whispering Circlet after its Mana Charge stacks (the bin's full 1000 mana); Harmony counted. Consonance (each second in combat, heal the most hurt ally nearby for 1% of maximum mana) only in the true 5v5 (--team5)"
   }
  }
 }
