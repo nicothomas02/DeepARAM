@@ -65,6 +65,9 @@
   /* In-game cues (Nico 2026-11-24: icons and pictures, required text larger and coloured). */
   .cue { font-size: 15px; font-weight: 600; margin-top: 8px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
   .cue .ii { width: 20px; height: 20px; vertical-align: middle; margin: 0; }
+  .do { font-size: 20px; font-weight: 700; margin: 4px 0 8px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .do.gold { color: var(--gold); } .do.blue { color: var(--accent); } .do .ii { width: 28px; height: 28px; }
+  .cue.more { font-size: 13px; font-weight: 600; opacity: .6; }
   .cue.rank { gap: 10px; font-weight: 500; } .cue.rank .rk { display: inline-flex; align-items: center; gap: 4px; opacity: .8; }
   .cue.rank .rk.top { opacity: 1; color: var(--gold); font-weight: 700; } .cue.rank b { font-size: .8em; min-width: 1.2em; text-align: center; border-radius: 50%; background: var(--raised, #1a2028); }
   .cue.gold { color: var(--gold); } .cue.blue { color: var(--accent); } .cue.green { color: var(--good); } .cue.red { color: var(--bad); }
@@ -1164,6 +1167,8 @@
     const nextId0 = p.next[0] ? itemId(/** @type {string} */ (p.next[0].icon)) : -1;
     /** @type {Record<string, string>} */
     const ACT = { skill: "Level", buy: "Buy", sell: "Sell", cap: "AS cap", anvil: "Buy", elixir: "Buy" };
+    // which action goes on top when several are due: selling frees a slot for the buy, a buy before a skill point
+    const TOP_ORDER = ["sell", "buy", "anvil", "elixir", "skill", "cap"];
     /** @param {CompTip} t */
     const tipHtml = (t) => t.kind === "skill" ? `${ico("up")} <span class="key inl">${esc(t.label ?? t.text)}</span>`
       // icon only, no item name (Nico 2026-12-04: "Icon only"; names were tried after the Xayah game and reverted)
@@ -1307,32 +1312,51 @@
     /** @param {CompBreakpoint} b */
     const bpIcon = (b) => b.kind === "augment" ? augIco(b.id) : itemImg(b.id);
     // Not for an item already in the path (penSecond moves pen there itself, labelled "Vs MR" or "Vs armor").
-    const bps = (p.breakpoints ?? []).filter((b) => b.passed && !(b.kind === "item" && inPath.has(b.id))).slice(0, 2).map((b) => `<div class="cue green" title="${esc(`${b.why} (estimated, simulator math)`)}">${bpIcon(b)} Vs ${b.stat === "mr" ? "MR" : b.stat === "hp" ? "HP" : "armor"}</div>`).join("");
+    const bps = (p.breakpoints ?? []).filter((b) => b.passed && !(b.kind === "item" && inPath.has(b.id))).slice(0, 2).map((b) => `<div class="cue green" title="${esc(`${b.why} (estimated, simulator math)`)}">${bpIcon(b)} Vs ${b.stat === "mr" ? "MR" : b.stat === "hp" ? "HP" : "armor"}</div>`);
     const changed = notePathChange(/** @type {CompGame} */ (game), getTaken(game), p.path.map((x) => itemId(/** @type {string} */ (x.icon)) % 10000).filter((i) => !owned.has(i) && !bootIds.has(i)), owned);
     // The next item's options, ranked (engine nextAlts; Nico 2026-12-04 "show multiple item options for next item
     // ranked by recommendation", 2026-12-06 "still just options without priority ranked"): a numbered row, best first,
     // the path's next item as 1, names on screen so the order reads at a glance.
-    const ranked = p.next[0]?.icon && p.nextAlts?.length ? [p.next[0], ...p.nextAlts] : [];
-    const nextRow = ranked.length ? `<div class="cue rank" title="Next item, best first: ${esc(ranked.map((x, j) => `${j + 1}. ${x.name}`).join("  "))}">${ranked.map((x, j) => `<span class="rk${j ? "" : " top"}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop>${esc(x.name)}</span>`).join("")}</div>` : "";
-    const lines = [
-      nextRow,
+    const nextRanked = p.next[0]?.icon && p.nextAlts?.length ? [p.next[0], ...p.nextAlts] : [];
+    const nextRow = nextRanked.length ? `<div class="cue rank" title="Next item, best first: ${esc(nextRanked.map((x, j) => `${j + 1}. ${x.name}`).join("  "))}">${nextRanked.map((x, j) => `<span class="rk${j ? "" : " top"}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop>${esc(x.name)}</span>`).join("")}</div>` : "";
+    // the cues under the path, most important first (rankCues shows two)
+    const cues = [
       changed,
       p.switched ? `<div class="cue gold"${p.switched.because ? ` title="For ${esc(p.switched.because)}"` : ""}>${ico("swap")} ${esc(p.switched.style)}</div>` : "",
       opts ? `<div class="cue gold">${opts}</div>` : "",
-      bps,
+      ...bps,
       // slotFirst: Weapon of Destiny, King Me and Ornn upgrade the first Legendary in slots 1-6.
       // masterworkOrder (Ornn, levels 13-17): teammates in the order to forge their Masterwork for (projected)
       p.masterworkOrder?.length ? `<div class="cue blue" title="${esc(`Masterwork order: ${p.masterworkOrder.map((r) => `${r.champ} (${r.item.name})`).join(" > ")}. Biggest simulated gain from +1,000 gold of the slot-1 item's stats first (projected).`)}">${ico("up")} ${p.masterworkOrder.map((r) => `<img class="ii" src="${SITE}/icons/champions/${esc(r.champ)}.webp" alt="" data-drop><img class="ii" src="${src(r.item.icon ?? "")}" alt="" data-drop>`).join(" › ")}</div>` : "",
       p.slotCue ? `<div class="cue blue" title="${esc(`${p.slotCue.why}${p.slotCue.estimated ? " (estimated pick)" : ""}`)}">${p.slotCue.item.icon ? `<img class="ii" src="${src(p.slotCue.item.icon)}" alt="" data-drop>` : ""} → slot 1</div>` : "",
-    ].join("");
-    // the green box already says what to buy: the small buy cue would repeat it
-    const tipShown = deadShop ? tipLines.filter((t) => ACT[t.kind] && t.kind !== "buy" && (t.kind !== "skill" || skillCue)).slice(0, 2).map((t) => `<div class="cue ${tone(t)}" title="${esc(t.text)}">${tipHtml(t)}</div>`).join("") : tip;
+    ].filter(Boolean);
+    // One top action, then at most two cues ranked by importance, the rest on hover (Nico 2026-12-06, "Both" on
+    // the overlay overhaul card: the most important thing first, less on screen). Dead: the green Buy now box is the
+    // action. Alive: the first action tip, sell before buy before a skill point.
+    const acts = tipLines.filter((t) => ACT[t.kind] && (t.kind !== "skill" || skillCue))
+      .sort((a, b) => TOP_ORDER.indexOf(a.kind) - TOP_ORDER.indexOf(b.kind));
+    const top = deadShop ? null : acts[0] ?? null;
+    const doNow = deadShop || (top ? `<div class="do ${tone(top)}" title="${esc(top.text)}">${tipHtml(top)}</div>` : "");
+    // the green box already says what to buy: a buy cue would repeat it
+    const tipCues = acts.filter((t) => t !== top && !(deadShop && t.kind === "buy")).map((t) => `<div class="cue ${tone(t)}" title="${esc(t.text)}">${tipHtml(t)}</div>`);
     box.innerHTML = `<div class="box${shop ? " now" : ""}">
       ${startBox(champ, k)}
-      ${deadShop}
+      ${doNow}
       <div class="path">${tiles}</div>
-      ${lines}
-      ${tipShown}</div>`;
+      ${nextRow}
+      ${rankCues([...cues, ...tipCues])}</div>`;
+  }
+
+  // At most two cues on screen, in the order given (most important first); the rest are one "+N" chip whose hover
+  // lists them (Nico 2026-12-06: fewer cues, ranked, the rest on hover).
+  /** @param {string[]} list */
+  function rankCues(list) {
+    const shown = list.slice(0, 2), rest = list.slice(2);
+    if (!rest.length) return shown.join("");
+    const t = document.createElement("template");
+    t.innerHTML = rest.join("");
+    const why = [...t.content.children].map((el) => (el.getAttribute("title") || el.textContent || "").trim().split("\n")[0]).filter(Boolean);
+    return shown.join("") + `<div class="cue more" title="${esc(why.join("\n"))}">+${rest.length}</div>`;
   }
 
   // What to start with, at the top of the Items box until the first buy and the first 3 minutes (Nico 2026-12-06:
