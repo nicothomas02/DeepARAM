@@ -1075,6 +1075,11 @@ def parse_passives(bin_data, record, rules, strings, base, attack_range, notes):
         if not hits:
             notes.append(f"P: no damage for {rule.get('calcs') or 'its passive'}")
             continue
+        # aoe_calcs: what the other enemies near the target take instead of the main hit (Sylas' Petricite Burst).
+        aoe_hits = [dict(h, per_second=False) for h in parsed["hits"]
+                    if rule.get("aoe_calcs") and h["calc"].split("~")[0] in rule["aoe_calcs"] and h["scaling"]]
+        if rule.get("aoe_calcs") and not aoe_hits:
+            notes.append(f"P: no damage for {rule['aoe_calcs']}")
         out.append({
             "trigger": rule["trigger"],
             "every": max(1, int(round(value(rule.get("every"), 1)))),
@@ -1095,6 +1100,9 @@ def parse_passives(bin_data, record, rules, strings, base, attack_range, notes):
             **({"line": rule["line"]} if rule.get("line") else {}),
             **({"onhit": float(rule["onhit"])} if rule.get("onhit") else {}),
             **({"crits": True} if rule.get("crits") else {}),
+            **({"aoe_hits": aoe_hits, "aoe_radius": round(value(rule.get("aoe_radius"), 350.0), 3)} if aoe_hits else {}),
+            **({"charged_as": round(value(rule["charged_as"], 0.0), 4)} if rule.get("charged_as") else {}),
+            **({"charge_duration": round(value(rule["charge_duration"], 0.0), 3)} if rule.get("charge_duration") else {}),
             "hits": hits,
         })
     return out
@@ -1241,6 +1249,20 @@ def load_mark_shares(version):
     return out, use[-1]
 
 
+TAKEDOWN_RATES = os.path.join(HERE, "..", "..", "research", "headliners", "takedown_rates.json")
+
+
+def load_takedown_rates():
+    """Takedowns (kills + assists) per minute by champion id, and by role for champions with too few games: the owner's
+    archived lobbies, all ten players (research/headliners/takedown_rates.py; aggregates)."""
+    if not os.path.exists(TAKEDOWN_RATES):
+        return {}, {}
+    with open(TAKEDOWN_RATES, encoding="utf-8") as f:
+        d = json.load(f)
+    return ({k: v["takedowns_pm"] for k, v in d.get("champions", {}).items()},
+            {k: v["takedowns_pm"] for k, v in d.get("roles", {}).items()})
+
+
 def load_mayhem_balance(path):
     """Per-champion Mayhem modifiers from data/wiki/mayhem_modifiers.json (fractions, ability haste in
     points), as the multipliers and bonuses the engine reads. Champions it leaves out have none."""
@@ -1300,6 +1322,7 @@ def main():
     balance, balance_patch = load_mayhem_balance(MAYHEM_MODIFIERS)
     log(f"Mayhem balance table ({balance_patch}): {len(balance)} champions")
     mark_shares, mark_patch = load_mark_shares(version)
+    takedowns_pm, takedowns_role = load_takedown_rates()
     log(f"Mark pick shares (AramHex {mark_patch}): {len(mark_shares)} champions")
 
     with open(args.pool, encoding="utf-8") as f:
@@ -1480,6 +1503,9 @@ def main():
             },
             # Share of its games with Mark (AramHex summoner pairs), for the simulator's Mark throws.
             "summoners": {"mark": mark_shares.get(c["key"], 0.0)},
+            # Takedowns per minute in real games (its role's when it has under 20 players), for takedown effects.
+            "takedowns_pm": takedowns_pm.get(c["id"]) or takedowns_role.get((p or {}).get("role") or (c.get("tags") or ["Fighter"])[0].lower())
+            or round(sum(takedowns_role.values()) / max(1, len(takedowns_role)), 3),
             "resource": resource(record),
             "cn": {k: p[k] for k in ("weight", "damage_share", "damage_taken_share", "win_rate", "cc", "phys_share")} if p else None,
             "abilities": abilities,

@@ -292,3 +292,17 @@ def test_katarina_death_lotus_daggers_apply_on_hit(run_sim):
                                               "--set", "team_size=5,ally_damage=0", "--json"], check=True).stdout)["builds"][0]["summary"]
         return s["share_by_source"]["Items and augments"]
     assert items_share("berserkers,nashors,rageblade,wits_end,riftmaker,botrk") > 0.5
+
+
+def test_bees_launches_on_ability_hits_only():
+    """BEES!!! launches from an ability hit, never an attack (game text "your next Ability hit"; Nico in game 2026-12-05:
+    "Attacks don't proc bees")."""
+    assert SIM["bees"]["effects"]["trig_on"] == 2  # OnAbility
+
+
+def test_shaco_box_fires_over_five_seconds():
+    """Jack in the Box fires at its target for 5 seconds (game text), so its shots keep item burns going (Nico in game
+    2026-12-04: boxes apply burns): its damage is per second over 5 s, not one lump."""
+    champs = {c["id"]: c for c in load_json(DATA_DIR / "champions.json")["champions"]}
+    w = next(a for a in champs["Shaco"]["abilities"] if a["slot"] == "W")
+    assert w["duration"] == 5 and all(h["per_second"] for h in w["hits"])
