@@ -4286,6 +4286,12 @@ private:
                 for (int r = 0; r < a.onHitRepeat && e->alive; ++r) onHitAgain(e, a.onHitRepeatEff);  // Master Yi Q's later marks
                 onHitSkip_ = nullptr;
                 onhitProcs(e, false);  // the champion's every-hit on-hit abilities, as before
+                // Mystic Punch is an on-hit effect (its text: "On-Hit: reduce the cooldown of your abilities"), so an
+                // ability that applies on-hit sets it off too, once per application (Fiora Q, Ezreal Q). Navori's
+                // Transcendence says "Attacks" and stays with attacks.
+                if (get(fx_, "attack_cdr_flat") > 0)
+                    for (int r = 0; r <= a.onHitRepeat; ++r)
+                        reduceCooldowns(get(fx_, "attack_cdr_flat"), 0.0, false, get(fx_, "attack_cdr_min"));
             }
             if (first && !a.hits.empty() && e->alive) passivesOn(e, false);
             first = false;
