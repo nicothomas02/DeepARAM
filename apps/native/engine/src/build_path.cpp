@@ -731,6 +731,16 @@ const Val& CONVERTER_TIMING() {
   static const Val v = data("converter-timing").get("augments");
   return v;
 }
+const Val& CONVERTER_FLIPS() {
+  static const Val v = data("converter-flips").get("augments");
+  return v;
+}
+bool converter_flip_ok(double a, const std::string& champ, const std::string& st) {
+  if (!rule("converterSimFlip") || !(TO_AP.has(a) || TO_AD.has(a))) return true;
+  const Val r = CONVERTER_FLIPS().get(TO_AP.has(a) ? "1205" : "1206").get(champ_key(champ)).get(st);
+  if (!r.truthy()) return true;
+  return r.get(0).num() > js::max_of({1.0, 2 * r.get(1).num()}) * -1;
+}
 const Val& AUGMENT_OPENS() {
   // as base ids: the simulator names Rite of Ruin by its Mayhem id 123430, the path by 3430
   static const Val v = [] {
@@ -1030,7 +1040,7 @@ Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::stri
   auto intent = [&](const std::string& st, const Val& trig) {
     if (!rule("nicheIntent")) return true;
     for (double a : taken)
-      if (has_val(trig, Val(a)) && (TO_AP.has(a) || TO_AD.has(a) || type_switch_alone(a))) return true;
+      if (has_val(trig, Val(a)) && ((TO_AP.has(a) || TO_AD.has(a)) ? converter_flip_ok(a, champ, st) : type_switch_alone(a))) return true;
     int n = 0;
     for (double a : taken) if (has_val(trig, Val(a))) ++n;
     if (n >= 2) return true;
@@ -1060,6 +1070,8 @@ Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::stri
     else if (rule("augmentReplan"))
       for (const auto& s : picks.get("styles").get(id).items()) sts.push_back(js::to_string(s));
     for (const auto& st : sts) {
+      // converterSimFlip: a converter's own vote doesn't push a style the simulator scores clearly worse with it
+      if (!converter_flip_ok(id, champ, st)) continue;
       add_vote(st, strong ? 3 : 1);
       if (strong) because.set(st, id);
     }
