@@ -313,9 +313,10 @@ SPEC = {
                        "trig_heal_missing": dv("BaseHealPercent")},
            "note": "460 outer and 240 inner radius, and the 3 s cooldown floor, from the League wiki (the client "
                    "spell carries none); the inner ring takes 50% and only enemies on the outer edge heal you"},
-    2098: {"effects": {"trig_on": HIT, "trig_cd": 4, "trig_type": TRUE, "trig_max_hp": 0.075,
+    2098: {"effects": {"trig_on": HIT, "trig_cd": 4, "trig_per_target": 1, "trig_type": TRUE, "trig_max_hp": 0.075,
                        "trig_heal_": calc("VitalHeal"), "trig_heal_missing": dv("MissingHealthHeal")},
-           "note": "a Vital about every 4 s at 6% + one 1.5% stack assumed"},
+           "note": "each enemy's next Vital 4 s after its last one is used (wiki: a new Vital appears 4 s later), at 6% "
+                   "+ one 1.5% stack assumed"},
     2100: {"spell_bind": "any", "effects": {"spell_ah": dv("AbilityHasteReward")},
            "note": "quest assumed done: the reward haste on your strongest basic ability"},
     2103: {"effects": {"trig_on": ABILITY, "trig_cd": dv("PerTargetPerCastIDCooldown"), "trig_per_target": 1, "trig_per_cast": 1,
@@ -435,9 +436,10 @@ SPEC = {
                    "also lands with that attack's Runaan's bolts (as The Boom and the Bass)"},
     3131: {"effects": {"as_missing": dv("ASPerMissingPercentHP", 70), "lifesteal_missing": dv("OmnivampPerMissingPercentHP", 70)},
            "note": "attack speed and life steal per missing Health, full at 30% Health; its haste isn't counted"},
-    3116: {"effects": {"trig_on": HIT, "trig_onhit_aug": 1, "trig_cd": 0.5, "trig_per_target": 1, "trig_type": MAGIC,
+    3116: {"effects": {"trig_on": HIT, "trig_onhit_aug": 1, "trig_type": MAGIC,
                        "trig_ranged": rmult("{c75ec8fe}"), "trig_": calc("{c75ec8fe}", 1.4)},
-           "note": "an average of 2 earlier stacks (+40%) on each hit; the burst at 5 stacks isn't modeled"},
+           "note": "every attack and ability hit, no cooldown (wiki, game text); an average of 2 earlier stacks (+40%) on "
+                   "each hit; the burst at 5 stacks isn't modeled"},
     3078: {"effects": {"trig_on": ATTACK, "trig_charges_max": dv("Max_Counters"), "trig_charge_duration": dv("Charge_Duration"),
                        "trig_charge_as": lvl("Calc_Attack_Speed"), "trig_charge_ms": lvl("Calc_Move_Speed"),
                        "trig_charge_ms_duration": dv("Move_Speed_Duration"), "trig_type": MAGIC, "trig_ranged": rmult("Calc_Damage"), "trig_": calc("Calc_Damage"),
