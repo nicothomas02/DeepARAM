@@ -127,3 +127,38 @@ def test_every_modeled_object_has_a_sweep_row(tmp_path):
     keys = {(r["kind"], r["key"]) for r in doc["objects"]}
     assert all(("item", k) in keys for k in ITEMS) and all(("augment", k) in keys for k in AUGS)
     assert not [r["key"] for r in doc["objects"] for f in r["findings"] if f["check"] in ("stat_vs_bin", "group_mismatch")]
+
+
+# ---------------------------------------------------------------- Tear items' Mana Charge over game time
+
+TEAR_ITEMS = {"manamune": "muramana", "archangels": "seraphs", "winters_approach": "fimbulwinter",
+              "whispering_circlet": "diadem_of_songs"}
+
+
+def _mana(run_sim, item, level):
+    import json
+    p = run_sim("mayhem_sim", ["--champ", "Ezreal", "--items", f"{item},trinity", "--set", f"level={level}", "--sheet"])
+    assert p.returncode == 0, p.stderr
+    return json.loads(p.stdout)["sheet"]["resourceMax"]
+
+
+def test_tear_items_read_mana_charge_from_the_item_bin():
+    """Item bin: ManaPerCharge (Mayhem 4.5; Archangel's 7.5; Whispering Circlet 4, no override), a charge every
+    ManaChargeAmmoCD (8 s), MaxMana 360. The wiki doubles a charge on champion targets (3 -> 6 base), so one champion
+    charge every 8 s fills 360 in 40 / 24 / 40 / 45 charges."""
+    want = {"manamune": (9, 40), "archangels": (15, 24), "winters_approach": (9, 40), "whispering_circlet": (8, 45)}
+    for k, (mana, n) in want.items():
+        e = ITEMS[k]["effects"]
+        assert (e["timed_mana"], e["timed_max"], e["timed_every"], e["timed_from_minute"]) == (mana, n, 8, 0), k
+        assert ITEMS[k]["transforms_into"] == TEAR_ITEMS[k]
+        assert e["timed_mana"] * e["timed_max"] >= 360
+
+
+def test_tear_item_stacks_with_game_time_then_transforms(run_sim):
+    """Manamune gains Mana Charge from minute 0 (the Tear is in the starting items of 77% of archived Manamune
+    buyers) and becomes Muramana once 360 bonus mana is reached (minute 5.3 at one champion charge every 8 s): at
+    level 3 (minute 1) it is short of Muramana; from level 8 (minute 7) it is Muramana."""
+    early, late = _mana(run_sim, "manamune", 3), _mana(run_sim, "manamune", 8)
+    assert early < _mana(run_sim, "muramana", 3)
+    assert late == _mana(run_sim, "muramana", 8)
+    assert _mana(run_sim, "manamune", 4) > early  # stacks grow with the game minute
