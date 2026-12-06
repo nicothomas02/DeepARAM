@@ -257,6 +257,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ab.castEveryAttacks = static_cast<int>(a["cast_every_attacks"].asNumber(0));
         ab.ccEvery = std::max(1, static_cast<int>(a["cc_every"].asNumber(1)));
         ab.needsAirborne = a["needs_airborne"].asBool(false);
+        ab.needsHit = std::max(0.0, a["needs_hit"].asNumber(0));
         ab.noCritFlat = std::max(0.0, a["no_crit_flat"].asNumber(0));
         const json::Value& cc = a["cc"];
         if (cc.isObject()) {
@@ -4041,7 +4042,12 @@ private:
         }
         castFrom_ = me_;  // where a knockback pushes away from (before a dash moves you onto the target)
         dashFor(a.geo);
-        const Shot shot = shoot(a);
+        Shot shot = shoot(a);
+        if (a.needsHit > 0) {
+            // Only the enemies it has marked (damaged within needsHit seconds) are hit.
+            shot.hits.erase(std::remove_if(shot.hits.begin(), shot.hits.end(), [&](Enemy* e) { return !marked(*e, a); }), shot.hits.end());
+            shot.primaryHit = hasPrimary() && std::find(shot.hits.begin(), shot.hits.end(), &P()) != shot.hits.end();
+        }
         // Where the cast drew its line, for a state tied to it (Viego's Mist trail from him to the wall it's sent at).
         castAim_ = a.toTerrain ? Vec{me_.x + 0.5 * std::clamp(shot.aim.x - me_.x, -300.0, 300.0), me_.y >= 0 ? rules_.laneHalfWidth : -rules_.laneHalfWidth}
                              : shot.aim;
@@ -6024,9 +6030,19 @@ private:
                 if (b.slot == c && t_ < castAt_[slotIndex(c)] + b.duration) return true;
         return false;
     }
+    // An enemy you damaged within needsHit seconds stands where the cast reaches (Kennen's W needs a marked enemy).
+    bool marked(const Enemy& e, const Ability& a) const { return e.alive && e.myHitAt >= 0 && t_ - e.myHitAt <= a.needsHit; }
+    bool anyMarked(const Ability& a) const {
+        const double reach = a.geo.shape == Shape::Circle && a.geo.onSelf ? a.geo.radius : std::max(a.geo.range, a.geo.radius);
+        for (const auto& e : enemies_)
+            if (marked(e, a) && len(e.pos - me_) <= reach + rules_.hitbox) return true;
+        return false;
+    }
+
     bool kitCanCast(size_t i) const {
         if (holdForDagger(ch_.abilities[i])) return false;
         if (ch_.abilities[i].needsAirborne && (!hasPrimary() || t_ >= P().airborneUntil)) return false;
+        if (ch_.abilities[i].needsHit > 0 && !anyMarked(ch_.abilities[i])) return false;
         if (!own_) return true;
         const Ability& a = ch_.abilities[i];
         if (a.slot != 'R') return true;

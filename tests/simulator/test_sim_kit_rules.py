@@ -51,3 +51,10 @@ def test_zed_shadow_shuriken_only_while_a_shadow_lasts():
     q = _q("Zed")
     h = next(h for h in q["hits"] if h["calc"].startswith("PassThroughDamage"))
     assert h["while"] == "WR"
+
+
+def test_kennen_surge_needs_a_mark():
+    """Electrical Surge's active strikes only enemies with Mark of the Storm (6 s, KennenPassive MarkDuration)."""
+    c = next(c for c in load_json(DATA_DIR / "champions.json")["champions"] if c["id"] == "Kennen")
+    w = next(a for a in c["abilities"] if a["slot"] == "W")
+    assert w["needs_hit"] == 6

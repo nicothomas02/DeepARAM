@@ -2323,7 +2323,8 @@
      "alt": false
     }
    ],
-   "why": "Electrical Surge's cast deals only the active blast; the every-5th-attack bonus is its passive (passives.json), not part of the cast"
+   "why": "Electrical Surge's cast deals only the active blast; the every-5th-attack bonus is its passive (passives.json), not part of the cast; the active only strikes enemies carrying Mark of the Storm, which lasts 6 s (KennenPassive MarkDuration) and comes from his ability hits and every fifth attack; modelled as enemies he damaged in the last 6 s (assumption: his other attacks count too)",
+   "needs_hit": 6
   },
   "E": {
    "buff": {

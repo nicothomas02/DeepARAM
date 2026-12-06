@@ -102,6 +102,7 @@ struct Ability {
     bool attackBuffDuration = false;  // the game's Trait_AttackBuff_Duration: attacks empowered for a while (Pin Cushion)
     double noCritFlat = 0;            // flat damage per cast its crits don't multiply (Yasuo's Q: only the AD part crits)
     bool needsAirborne = false;       // cast only on an airborne (knocked-up) target (Yasuo's Last Breath)
+    double needsHit = 0;              // > 0: hits only enemies you damaged within this many seconds (Kennen's W on Mark of the Storm)
     int ccEvery = 1;                  // its crowd control only on every this many casts (Yasuo's and Yone's third Q)
     int castEveryAttacks = 0;         // > 0: every this many basic attacks one is this ability's cast (Zeri Q woven with passive attacks)
     bool nailOnly = false;            // kept only for Pin Cushion (no other modelled effect): never cast without it

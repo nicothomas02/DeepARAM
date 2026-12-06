@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-06T04:15:05+00:00",
+  "built_at": "2026-12-06T04:46:49+00:00",
   "game_version": "16.24",
   "cdragon": "pbe",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -17072,8 +17072,9 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Electrical Surge's cast deals only the active blast; the every-5th-attack bonus is its passive (passives.json), not part of the cast"
-     ]
+      "hand override: Electrical Surge's cast deals only the active blast; the every-5th-attack bonus is its passive (passives.json), not part of the cast; the active only strikes enemies carrying Mark of the Storm, which lasts 6 s (KennenPassive MarkDuration) and comes from his ability hits and every fifth attack; modelled as enemies he damaged in the last 6 s (assumption: his other attacks count too)"
+     ],
+     "needs_hit": 6
     },
     {
      "slot": "E",
