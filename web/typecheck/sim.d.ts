@@ -406,6 +406,11 @@ interface SimTeamElements {
   enemyDps: HTMLElement;
   allyTable: HTMLTableElement;
   foeTable: HTMLTableElement;
+  shownStats: HTMLElement;
+  shownWinner: HTMLElement;
+  shownLen: HTMLElement;
+  allyHpLeft: HTMLElement;
+  foeHpLeft: HTMLElement;
   track: HTMLElement;
   axisEnd: HTMLElement;
   pageTitle: HTMLElement;
@@ -650,6 +655,123 @@ interface SimFrameState {
   shielded: number;
   healing: number;
   ccDealt: number;
+}
+
+// ---------------------------------------------------------------- replay.js: the true 5v5 (--team5 --trace, writeTeamTrace)
+
+/** A true 5v5 trace's event: every one names the unit acting (o; summons are 1000 + 100 x owner + n). */
+type SimTeamEvent = SimEvent & { o?: number };
+
+/** One champion's totals over the traced fight. */
+interface SimTeamTotals {
+  dmg: number;
+  taken: number;
+  mitigated: number;
+  healed: number;
+  shielded: number;
+  healed_allies: number;
+  shielded_allies: number;
+  cc: number;
+  deaths: number;
+  death_t: number | null;
+  kills: number;
+  assists: number;
+  hp_left: number;
+}
+
+/** A champion in the true 5v5 trace (uid = side x 5 + slot). */
+interface SimTeamTraceUnit {
+  uid: number;
+  side: "ally" | "enemy";
+  champion: string;
+  name: string;
+  key: number;
+  role: string;
+  ranged: boolean;
+  range: number;
+  max_hp: number;
+  died: boolean;
+  time_alive: number;
+  totals: SimTeamTotals;
+  /** Summoner spells: always empty (they aren't simulated). */
+  spells: unknown[];
+  augments: number[];
+  build: SimTrace["build"];
+  abilities: SimTraceAbility[];
+}
+
+/** `--allies ... --team5 --trace`: one shared fight. */
+interface SimTeamTrace {
+  v: number;
+  mode: "team5";
+  pos_hz: number;
+  fight: {
+    trial: number;
+    seed: number;
+    duration: number;
+    winner: "ally" | "enemy" | "none";
+    start_distance: number;
+    /** Each side's Health left at the end, as a share of its maximum. */
+    hp_left: { ally: number; enemy: number };
+    deaths: { t: number; u: number }[];
+  };
+  sources: string[];
+  units: SimTeamTraceUnit[];
+  events: SimTeamEvent[];
+}
+
+/** A position sample, game units. */
+interface SimTrackPoint { t: number; x: number; y: number }
+
+type SimTeamCast = SimEvCast & { o: number };
+type SimTeamAttack = SimEvAttack & { o: number };
+interface SimTeamSummon extends SimSummonSpan { o: number; pos: SimTrackPoint[] }
+
+/** A champion in the prepared 5v5 (prepareTeam). side: 0 your team, 1 the enemies. */
+interface SimTeamUnit {
+  uid: number;
+  side: 0 | 1;
+  champ: string;
+  name: string;
+  ranged: boolean;
+  maxHp: number;
+  geo: Record<string, SimTraceAbility>;
+  totals: SimTeamTotals;
+  pos: SimTrackPoint[];
+  died: number | null;
+  casts: SimTeamCast[];
+  attacks: SimTeamAttack[];
+  focus: { t: number; u: number }[];
+  toggles: SimEvToggle[];
+}
+
+/** The true 5v5's events sorted into the lookups the renderer needs (prepareTeam). */
+interface SimTeamFight {
+  duration: number;
+  winner: string;
+  units: SimTeamUnit[];
+  byUid: Map<number, SimTeamUnit>;
+  events: SimTeamEvent[];
+  casts: SimTeamCast[];
+  attacks: SimTeamAttack[];
+  numbers: (SimNumber & { o: number })[];
+  heals: { t: number; u: number; a: number }[];
+  shields: { t: number; u: number; a: number; l: number }[];
+  ecc: (SimEvEcc & { o: number })[];
+  kills: (SimEvKill & { o: number })[];
+  procs: (SimEvProc & { o: number })[];
+  veils: { u: number; x: string; t: number; a: number }[];
+  summons: SimTeamSummon[];
+  sattacks: SimEvSattack[];
+}
+
+/** Everyone's Health, shields and damage dealt at a moment, and each team's kills and damage (index 0: yours). */
+interface SimTeamState {
+  hp: Map<number, number>;
+  sh: Map<number, number>;
+  dealt: Map<number, number>;
+  kills: [number, number];
+  damage: [number, number];
 }
 
 /** The hooks replay.js gives sim-panel.js. */

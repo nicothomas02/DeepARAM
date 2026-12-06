@@ -2,6 +2,9 @@
 // re-run the simulator in a Web Worker (sim-worker.js) and replay the new fight.
 (() => {
   "use strict";
+  // The true 5v5 (?team=N, the Fight tab's team presets): team.html picks the teams and runs the engine, so this
+  // panel (and its own copy of the engine) stays out.
+  if (/[?&]team=\d/.test(location.search)) return;
   /** @template {keyof SimPanelElements} K @param {K} id @returns {SimPanelElements[K]} */
   const $ = (id) => /** @type {SimPanelElements[K]} */ (/** @type {unknown} */ (document.getElementById(id)));
   // The replay (replay.js) loads first and sets window.ReplayViewer.

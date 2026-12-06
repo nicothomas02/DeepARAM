@@ -14,9 +14,11 @@ const LITE_KEY = "deeparam-sim-fewer-animations";
 // The 1v1 tab: the 3D replay (champion models) by default, or the 2D one with champion icons when the
 // visitor picks "Performance mode". Both run the same fights, panel, sounds and controls; only
 // the arena's drawing differs. The pick is remembered on this device.
+// team: the Fight tab's 2v2, 3v3 or 5v5 preset (2026-12-06): the same page in its true 5v5 mode (?team=N), which
+// replays the fight team.html (on the same page) sends it, with the same Performance mode pick.
 // The frame waits until the saved pick is read: rendering the 3D page first and swapping made Performance mode
 // visitors download three.js (and, on slow phones, the 4 MB map and first models) for a page they never see.
-export default function SimReplayEmbed() {
+export default function SimReplayEmbed({ team }: { team?: number } = {}) {
   const t = useT("simulator");
   const [lite, setLite] = useState<boolean | null>(null);
   useEffect(() => {
@@ -47,8 +49,9 @@ export default function SimReplayEmbed() {
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
   }, []);
-  const src = lite ? LITE : FULL;
-  const title = "Mayhem fight replay";
+  const src = (lite ? LITE : FULL) + (team ? `&team=${team}` : "");
+  const title = team ? "Mayhem teamfight replay" : "Mayhem fight replay";
+  const minHeight = team ? 760 : 900;
   return (
     <>
       <div className="sim-view-switch">
@@ -57,11 +60,11 @@ export default function SimReplayEmbed() {
         </button>
       </div>
       {lite === null ? (
-        <div className="embed" data-loading="" style={{ minHeight: 900 }}>
+        <div className="embed" data-loading="" style={{ minHeight }}>
           <Skeleton kind="chart" label={`Loading ${title}…`} />
         </div>
       ) : (
-        <Embed key={src} src={src} title={title} minHeight={900} />
+        <Embed key={src} src={src} title={title} minHeight={minHeight} />
       )}
     </>
   );
