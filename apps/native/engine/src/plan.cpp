@@ -1537,7 +1537,7 @@ void PlanRun::converters() {
       const Val v = tbl.get(i);
       if (v.truthy() && rush_pass(a, i, v)) return true;
       // simConverterSlot: for the augments Nico chose to time by the simulator, its slot (past the noise bar) counts as early
-      if (rule("simConverterSlot") && a == ADAPT && conv_pays(a, i).is_num()) { applied("simConverterSlot"); return true; }
+      if (rule("simConverterSlot") && (a == ADAPT || a == NO_MANA_NO_PROBLEM) && conv_pays(a, i).is_num()) { applied("simConverterSlot"); return true; }
       return false;
     };
     // converterTiming: only an item the simulator says the augment re-prices on this champion (no row: as before)
@@ -2226,7 +2226,8 @@ void PlanRun::owned_in_path() {
 void PlanRun::first_buys() {
   if (!(rule("firstBuys") && !finished && timing.empty() && !next.empty() && next[0].truthy() && !FIRST_BUYS.has(owned_id(iid(next[0]))))) return;
   Val fb;
-  for (const Val& it : path) if (!is_owned(it) && FIRST_BUYS.has(owned_id(iid(it)))) { fb = it; break; }
+  // a converter item the simulator times later (converterTiming) keeps its slot
+  for (const Val& it : path) if (!is_owned(it) && FIRST_BUYS.has(owned_id(iid(it))) && !convSlot.has(it)) { fb = it; break; }
   if (!fb.truthy()) return;
   {
     Arr n2{fb};
