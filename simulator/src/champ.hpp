@@ -600,7 +600,8 @@ struct Result {
     double duration = 0, totalDamage = 0, primaryDamage = 0, timeAlive = 0, damageTaken = 0, shielded = 0;
     double mitigated = 0;  // damage your Armor, Magic Resist, shields and damage reduction kept off your Health
     double healed = 0;     // Health you restored to yourself
-    double healShieldOut = 0;  // heals and shields your abilities and items produce, before overhealing or unused shield (for you or allies)
+    double healShieldOut = 0;  // heals and shields your abilities and items produce (for you or allies): in full, before overhealing or unused
+                               // shield (an upper bound), except in a 5v5 (team engine), where only the Health filled and damage stopped count
     double ccDealt = 0;    // seconds of crowd control you put on enemies (overlaps on one enemy count once)
     double ccHard = 0;     // the same, weighted by strength: a stun 1, a root 0.75, a silence 0.5, a slow its amount
     double exposure = 0;  // share of the enemies' damage that could reach you, averaged over the fight
