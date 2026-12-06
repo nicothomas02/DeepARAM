@@ -171,13 +171,20 @@ describe("build engine", () => {
     expect(shop(800, 18, full, [2140])).toEqual([2138]);
     expect(shop(800, 8)).toEqual([]); // both need level 9
     expect(shop(400, 12)).toEqual([]);
-    // build not done: saving for the next item stays the call while it can still come in time
-    expect(shop(800, 12, full.slice(0, 4))).toEqual([]);
+    // build not done (Nico 2026-12-06): each buy is charged the next item's value per gold over the minutes left.
+    // Ashe at 12: Iron's 3 minutes still win; the parts tip then buys with the 300 gold left
+    expect(shop(800, 12, full.slice(0, 4))).toEqual([2138]);
+    const mid = plan({ champ, kinds: k2, picks, fit, game: { champ: "Ashe", items: full.slice(0, 4), gold: 800, level: 12, dead: true }, taken: [] }).tips;
+    expect(mid.find((t) => t.kind === "elixir")?.text).toMatch(/^Worth more now than your next item a bit sooner: buy Elixir of Iron/);
+    expect(mid.filter((t) => t.kind === "buy").every((t) => !/\((\d+) gold\)/.test(t.text) || Number(/\((\d+) gold\)/.exec(t.text)![1]) <= 300)).toBe(true);
+    // Ahri at 12: her next item is worth more than any of them, so she saves
+    expect(shop(1250, 12, full.slice(0, 4), [], "Ahri")).toEqual([]);
     // a champion the simulator reads negative on all of them (Soraka at 18: ally buffs unmodeled) buys none
     expect(shop(1500, 18, full, [], "Soraka")).toEqual([]);
     expect(minutesLeft(9)).toBeGreaterThan(minutesLeft(15));
     expect(consumablePick([1, 1, 1, 1], 10, 1250)).toEqual([220000, 2138]);
     expect(consumablePick([1, 1, 1, 0.5], 2, 1250)).toEqual([2138, 2139]);
+    expect(consumablePick([1, 1, 1, 1], 10, 1250, [], 0.01)).toEqual([220000]); // elixirs 3 < 5 their gold is worth; the anvil 10 > 7.5
   });
 
   it("lists situational items best DeepScore first (Nico 2026-11-24)", () => {

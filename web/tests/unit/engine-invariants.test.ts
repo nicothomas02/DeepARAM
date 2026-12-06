@@ -142,7 +142,7 @@ describe("engine regression suite (every champion, seeded games)", () => {
       for (const t of out.tips) {
         if (t.kind === "sell") expect(owned.has(t.item!), `${at}: sells ${t.item} it doesn't own`).toBe(true);
         // a Stat Bonus or elixir before the build is done only when the next item can't come in time (fullBuildShop)
-        if ((t.kind === "anvil" || t.kind === "elixir") && out.next.length) expect(t.text, at).toMatch(/can't come before the game likely ends|^That finishes your build/);
+        if ((t.kind === "anvil" || t.kind === "elixir") && out.next.length) expect(t.text, at).toMatch(/can't come before the game likely ends|^That finishes your build|^Worth more now than your next item a bit sooner/);
       }
       if (out.rules.includes("converterItems") || out.rules.includes("leanIn") || out.rules.includes("augmentRush")) expect(input.taken.length, at).toBeGreaterThan(0);
     }
