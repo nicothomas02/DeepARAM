@@ -1,6 +1,6 @@
 {
  "_about": "PBE build preview (simulator/tools/pbe_preview.py): the PBE patch's numbers run through the simulator and checked against the build engine's data before patch day. Estimated; the PBE can still change. Only the PBE tab reads it (site_builds: the \"Next patch's builds\" card); live tabs and apps don't.",
- "built": "2026-12-06T18:36:09Z",
+ "built": "2026-12-06T19:46:41Z",
  "versions": {
   "live": "16.23",
   "pbe": "16.24"
@@ -3132,7 +3132,7 @@
       "pbe": -9.2,
       "shift": 1.52,
       "shift_se": 0.71,
-      "shift_counts": true,
+      "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
      }
@@ -3164,7 +3164,7 @@
     }
    ],
    "default_change_pct": -0.54,
-   "moves": true,
+   "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
   },
@@ -9486,7 +9486,7 @@
       "pbe": -201.3,
       "shift": 7.65,
       "shift_se": 1.96,
-      "shift_counts": true,
+      "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
      }
@@ -9536,7 +9536,7 @@
       "pbe": -41.3,
       "shift": 1.75,
       "shift_se": 0.12,
-      "shift_counts": true,
+      "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
      }
