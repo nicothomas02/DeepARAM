@@ -5,8 +5,9 @@ The PC app links the C++ natively (src/mayhem_capi.h) and the site runs the same
 difference here means the app and the site would show different numbers. Runs every mayhem_sim case of the
 pinned snapshot tests (tests/simulator/test_sim_snapshots.py) plus listing, kit, trace, PBE and error cases,
 natively (all cores) and in Node (one thread, like the site), and compares stdout, the exit code and traces.
+With --wasm-threads N (for the threaded copy, mayhem_sim_mt.js) the fight cases also run on N threads in Node.
 
-    python3 tools/wasm_parity.py [--native ./mayhem_sim] [--module viewer/replay-data/mayhem_sim.js]
+    python3 tools/wasm_parity.py [--native ./mayhem_sim] [--module viewer/replay-data/mayhem_sim.js] [--wasm-threads 4]
 
 Exit code 1 when anything differs. Needs node.
 """
@@ -39,6 +40,10 @@ EXTRA = {
                    "--json", "--trace", "/parity/trace.json"],
     "trace_5v5": ["--champ", "Lux", "--allies", "Garen,Leona", "--team", "Brand,Sivir,Nami", "--trials", "60",
                   "--seed", SEED, "--json", "--trace", "/parity/trace.json"],
+    "trace_team5": ["--champ", "Lux", "--allies", "Garen,Leona,Jinx,Soraka", "--team", "Brand,Sivir,Nami,Malphite,Yasuo",
+                    "--team5", "--trials", "60", "--seed", SEED, "--json", "--trace", "/parity/trace.json"],
+    "team5_text": ["--champ", "Yunara", "--allies", "Amumu,Seraphine", "--team", "Kaisa,Ornn,Zyra", "--team5",
+                   "--trials", "40", "--seed", "7"],
     "tick_jinx": [*JINX, "--set", "tick_hz=30", "--trials", "200", "--seed", SEED, "--json", "--trace", "/parity/trace.json"],
     "tick_azir": ["--champ", "Azir", "--items", "sorcerers,nashors,rabadons", "--set", "tick_hz=30", "--trials", "200",
                   "--seed", SEED, "--json"],
@@ -76,6 +81,8 @@ def main() -> int:
     ap.add_argument("--native", default=str(SIM / "mayhem_sim"))
     ap.add_argument("--module", default=str(SIM / "viewer" / "replay-data" / "mayhem_sim.js"))
     ap.add_argument("--only", nargs="*", help="case names to run")
+    ap.add_argument("--wasm-threads", type=int, default=0,
+                    help="also pass --threads N to the WebAssembly runs that fight (the threaded build, mayhem_sim_mt.js)")
     ap.add_argument("--seed", help="run every case on this seed instead of the pinned one (the nightly check: new fights each night)")
     opts = ap.parse_args()
     # The runs start in simulator/, so paths given from elsewhere (CI runs from the repo root) are made absolute.
@@ -99,8 +106,9 @@ def main() -> int:
                 virt = "/" + gd.replace("../", "")
                 mounts += ["--mount", f"{(SIM / gd).resolve()}={virt}"]
             out = tmp / name
+            w_args = [*args, "--threads", str(opts.wasm_threads)] if opts.wasm_threads and "--champ" in args else args
             wasm = subprocess.run(["node", str(SIM / "tools" / "wasm_run.mjs"), opts.module, str(out), *mounts, "--",
-                                   *args], cwd=SIM, capture_output=True)
+                                   *w_args], cwd=SIM, capture_output=True)
             if not (out / "code.txt").exists():  # (Node itself exits with the run's code; the files say how it went)
                 failed.append(name)
                 print(f"FAIL {name}: the Node runner failed\n{wasm.stderr.decode(errors='replace')}")

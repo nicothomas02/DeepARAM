@@ -143,7 +143,7 @@ jobs:
           python3 tools/merge_best_builds.py viewer/replay-data/pbe/best-builds.json "$RUNNER_TEMP"/pbe/*/best-builds.json
           mkdir -p viewer/replay-data/traces && cp "$RUNNER_TEMP"/live/*/traces/*.json viewer/replay-data/traces/
           python3 tools/build_replay_assets.py --traces viewer/replay-data/traces --out viewer/replay-data
-          make wasm-mayhem && cp dist/mayhem_sim.js dist/mayhem_sim.wasm viewer/replay-data/
+          make wasm-mayhem && cp dist/mayhem_sim.js dist/mayhem_sim.wasm dist/mayhem_sim_mt.js dist/mayhem_sim_mt.wasm viewer/replay-data/
           python3 tools/build_team_pairs.py
           python3 tools/build_dummy_dps.py
           python3 tools/build_sim_leaderboards.py   # home and Simulator leaderboards: most-played builds in teamfights

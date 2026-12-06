@@ -87,6 +87,14 @@ if(EMSCRIPTEN)
     DEPENDS ${EMBED_IN} ${CMAKE_CURRENT_SOURCE_DIR}/tools/strip_notes.py)
   add_custom_target(mayhem_embed DEPENDS ${EMBED_OUT})
   add_dependencies(mayhem_sim mayhem_embed)
+  # -DMAYHEM_WASM_THREADS=ON (its own build folder): the threaded copy, mayhem_sim_mt.js (Makefile WASM_MT_FLAGS).
+  option(MAYHEM_WASM_THREADS "Browser build with threads (mayhem_sim_mt.js)" OFF)
+  if(MAYHEM_WASM_THREADS)
+    target_compile_options(mayhem_flags INTERFACE -pthread)
+    target_link_options(mayhem_sim PRIVATE -pthread "SHELL:-sPTHREAD_POOL_SIZE=Math.min(8,navigator.hardwareConcurrency||1)"
+      -sMALLOC=mimalloc)
+    set_target_properties(mayhem_sim PROPERTIES OUTPUT_NAME mayhem_sim_mt)
+  endif()
   target_compile_options(mayhem_flags INTERFACE -O2 -fexceptions)
   target_link_options(mayhem_sim PRIVATE -O2 -fexceptions
     -sMODULARIZE -sEXPORT_NAME=MayhemSim -sALLOW_MEMORY_GROWTH -sENVIRONMENT=worker,web,node
