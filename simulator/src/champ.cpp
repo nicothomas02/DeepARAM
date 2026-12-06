@@ -646,6 +646,9 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.longRangeFar = ruleValue(r, "long_range_damage_far", 0.70);
     lib.rules.comboTenacity = ruleValue(r, "combo_breaker_tenacity", 0.2);
     lib.rules.comboDuration = ruleValue(r, "combo_breaker_duration", 3.25);
+    lib.rules.comboCleanseHeld = ruleValue(r, "combo_breaker_cleanse_held", 5);
+    lib.rules.comboCleanseWindow = ruleValue(r, "combo_breaker_cleanse_window", 7);
+    lib.rules.comboCleanseImmune = ruleValue(r, "combo_breaker_cleanse_immune", 3);
     lib.rules.fireAs = ruleValue(r, "on_fire_attack_speed", 0.2);
     lib.rules.fireMs = ruleValue(r, "on_fire_move_speed", 0.2);
     lib.rules.fireHeal = ruleValue(r, "on_fire_healing_cut", 0.25);
@@ -1288,6 +1291,8 @@ struct Enemy {
     double ccUntil = -1, rootUntil = -1, slowUntil = -1, slow = 0, silenceUntil = -1;
     double airborneUntil = -1;  // knocked up by you until (allies' knock-ups aren't tracked)
     int combo = 0; double comboUntil = -1;  // Combo Breaker stacks
+    std::vector<std::pair<double, double>> held;  // its immobilized spans (Combo Breaker's break-free)
+    double ccImmuneUntil = -1;                     // broke free: immune to crowd control until then
     bool antiHeal = false;  // its build applies Grievous Wounds (Morellonomicon, Thornmail...)
     double armor = 0, amp = 1;  // its own Armor and damage-taken factor, for armor shred that builds up
     double mr = 0;              // its own Magic Resist, for a Magic Resist debuff
@@ -1586,6 +1591,8 @@ private:
     std::vector<size_t> order_;
     std::vector<std::pair<double, double>> cc_;
     int myCombo_ = 0; double myComboUntil_ = -1;  // Combo Breaker on you
+    std::vector<std::pair<double, double>> myHeld_;  // your immobilized spans (Combo Breaker's break-free)
+    double myCcImmuneUntil_ = -1;                   // you broke free: immune to crowd control until then
     std::vector<const EnemyProfile*> team_;
     double totalWeight_ = 0;
     // Everyone on the field. enemies_[primary_] is the current target (-1: none alive).
@@ -2369,6 +2376,17 @@ private:
             chainEnd = std::max(chainEnd, b);
         }
         myCombo_ = stacks; myComboUntil_ = comboUntil;
+        // Combo Breaker's break-free: held 5 of the last 7 s ends it all, then 3 s immune (Rules::comboCleanseHeld).
+        myHeld_.clear();
+        myCcImmuneUntil_ = -1;
+        for (auto& [a, b] : cc_) {
+            if (a < myCcImmuneUntil_) { b = a; continue; }
+            const double at = rules_.comboCleanseAt(myHeld_, a, b);
+            if (at < b) {
+                for (auto& [a2, b2] : cc_) if (a2 < at && b2 > at) b2 = at;
+                myCcImmuneUntil_ = at + rules_.comboCleanseImmune;
+            }
+        }
         // Enemy spawns and movement use their own streams so builds that kill faster
         // don't shift the rest of the fight's random draws.
         ccLeft_ = std::clamp(1.0 - std::max<size_t>(1, team_.size()) / 5.0, 0.0, 1.0);
@@ -2703,7 +2721,7 @@ private:
                 dmg *= takenMult(e, now);  // your damage reduction (counted as mitigated)
                 if (now < reductionUntil_) dmg *= 1.0 - get(fx_, "r_reduction");
                 total += dmg;
-                if (!c.cc.empty() && abilityRng_.chance(c.ccChance * acting)) {
+                if (!c.cc.empty() && now >= myCcImmuneUntil_ && abilityRng_.chance(c.ccChance * acting)) {
                     // Tenacity shortens it, except knock-ups.
                     const double ten = c.cc == "knockup" ? 0.0 : tenacity();
                     double inChain = -1;
@@ -2712,7 +2730,8 @@ private:
                     t_ = now;
                     const double dur = comboBreaker(myCombo_, myComboUntil_, now < inChain, c.ccDuration * (1.0 - ten), c.cc == "knockup");
                     t_ = keep;
-                    cc_.push_back({now, now + dur});
+                    const double end = breakMeFree(now, now + dur);
+                    cc_.push_back({now, end});
                     if (trace_ && e.profile) {
                         TraceEvent ev;
                         ev.t = now; ev.kind = "cc"; ev.amount = cc_.back().second;
@@ -3248,8 +3267,21 @@ private:
     }
     // Crowd control an enemy champion put on you at `at`: your tenacity (not on knock-ups) and Combo Breaker shorten
     // it; hard crowd control stops you (cc_), a root holds you in place, a slow slows you, a silence stops your casts.
+    // Combo Breaker's break-free on you: an immobilize to `until` that pushes you past the limit ends there, with your
+    // other crowd control, and you're immune to it for a while.
+    double breakMeFree(double from, double until) {
+        const double at = rules_.comboCleanseAt(myHeld_, from, until);
+        if (at < until) {
+            for (auto& [a, b] : cc_) if (a < at && b > at) b = at;
+            rootUntil_ = std::min(rootUntil_, std::max(from, at));
+            slowUntil_ = std::min(slowUntil_, std::max(from, at));
+            myCcImmuneUntil_ = at + rules_.comboCleanseImmune;
+        }
+        return at;
+    }
     void takeCc(const std::string& kind, double at, double duration, double slow) {
         if (dead_ || duration <= 0 || at < invulnUntil_) return;  // invulnerable (stasis too): it doesn't land
+        if (at < myCcImmuneUntil_) return;  // broke free (Combo Breaker): immune for now
         const double keep = t_;
         t_ = at;
         if (kind == "slow") {
@@ -3264,8 +3296,9 @@ private:
                 double chainEnd = rootUntil_;
                 for (const auto& [a, b] : cc_) if (a <= at) chainEnd = std::max(chainEnd, b);
                 dur = comboBreaker(myCombo_, myComboUntil_, at < chainEnd, dur, knockup);
-                if (kind == "root") rootUntil_ = std::max(rootUntil_, at + dur);
-                else cc_.push_back({at, at + dur});
+                const double end = breakMeFree(at, at + dur);
+                if (kind == "root") rootUntil_ = std::max(rootUntil_, end);
+                else cc_.push_back({at, end});
             }
         }
         t_ = keep;
@@ -3708,12 +3741,27 @@ private:
         if (!chained) { ++stacks; until = t_ + rules_.comboDuration; }
         return duration;
     }
+    // Combo Breaker's break-free on an enemy: an immobilize to `until` that pushes it past the limit ends there, with
+    // everything holding it, and it is immune to crowd control for a while.
+    double breakFree(Enemy& e, double until) {
+        const double at = rules_.comboCleanseAt(e.held, t_, until);
+        if (at < until) {  // the crowd control already counted past the break-free didn't happen
+            const double cutCc = std::max(0.0, e.ccUntil - at), cutRoot = std::max(0.0, e.rootUntil - at);
+            res_.ccDealt -= cutCc + cutRoot;
+            res_.ccHard -= cutCc + 0.75 * cutRoot;
+            e.ccUntil = std::min(e.ccUntil, at); e.rootUntil = std::min(e.rootUntil, at);
+            e.airborneUntil = std::min(e.airborneUntil, at); e.slowUntil = std::min(e.slowUntil, at);
+            e.ccImmuneUntil = at + rules_.comboCleanseImmune;
+        }
+        return at;
+    }
     void applyCc(Enemy& e, const Ability& a) { applyCc(e, a.cc, a.ccDuration, a.ccSlow); }
     void applyCc(Enemy& e, const std::string& cc, double dur, double slow) {
         if (tf_ && !cc.empty()) teamCc(e, cc, dur, slow);
-        if (!cc.empty() && cc != "slow" && cc != "silence")
-            dur = comboBreaker(e.combo, e.comboUntil, t_ < std::max(e.ccUntil, e.rootUntil), dur, cc == "knockup");
-        const double until = t_ + dur;
+        if (t_ < e.ccImmuneUntil) return;  // broke free (Combo Breaker): immune for now
+        const bool immobilize = !cc.empty() && cc != "slow" && cc != "silence";
+        if (immobilize) dur = comboBreaker(e.combo, e.comboUntil, t_ < std::max(e.ccUntil, e.rootUntil), dur, cc == "knockup");
+        const double until = immobilize ? breakFree(e, t_ + dur) : t_ + dur;
         double& held = cc == "slow" ? e.slowUntil : cc == "root" ? e.rootUntil : cc == "silence" ? e.silenceUntil : e.ccUntil;
         const double added = std::max(0.0, until - std::max(t_, held));
         res_.ccDealt += added;
@@ -3736,6 +3784,7 @@ private:
     void slowEnemy(Enemy& e, double amount, double duration) {
         if (!e.alive || duration <= 0 || amount <= 0) return;
         if (tf_) teamCc(e, "slow", duration, amount);
+        if (t_ < e.ccImmuneUntil) return;
         const double until = t_ + duration;
         const double added = std::max(0.0, until - std::max(t_, e.slowUntil));
         res_.ccDealt += added;
@@ -3748,7 +3797,9 @@ private:
     void rootEnemy(Enemy& e, double duration) {
         if (!e.alive || duration <= 0) return;
         if (tf_) teamCc(e, "root", duration, 0);
+        if (t_ < e.ccImmuneUntil) return;
         duration = comboBreaker(e.combo, e.comboUntil, t_ < std::max(e.ccUntil, e.rootUntil), duration, false);
+        duration = breakFree(e, t_ + duration) - t_;
         const double added = std::max(0.0, t_ + duration - std::max(t_, e.rootUntil));
         res_.ccDealt += added;
         res_.ccHard += added * 0.75;
@@ -3763,7 +3814,9 @@ private:
     void ccEnemy(Enemy& e, double duration, const char* kind) {
         if (!e.alive || duration <= 0) return;
         if (tf_) teamCc(e, kind, duration, 0);
+        if (t_ < e.ccImmuneUntil) return;
         duration = comboBreaker(e.combo, e.comboUntil, t_ < std::max(e.ccUntil, e.rootUntil), duration, false);
+        duration = breakFree(e, t_ + duration) - t_;
         const double added = std::max(0.0, t_ + duration - std::max(t_, e.ccUntil));
         res_.ccDealt += added;
         res_.ccHard += added;

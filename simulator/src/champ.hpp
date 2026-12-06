@@ -395,6 +395,38 @@ struct Rules {
     // Combo Breaker (Mayhem): each separate immobilize grants comboTenacity more tenacity (stacking) for
     // comboDuration seconds, refreshed by the next one.
     double comboTenacity = 0.2, comboDuration = 3.25;
+    // Combo Breaker's break-free: held immobilized comboCleanseHeld of the last comboCleanseWindow seconds cleanses all
+    // crowd control and makes the champion immune to it for comboCleanseImmune seconds (0 held: off).
+    double comboCleanseHeld = 5, comboCleanseWindow = 7, comboCleanseImmune = 3;
+    // When a new immobilize [from, until] would be cut by the break-free, given the immobilized spans so far (the new
+    // one is added; spans are kept merged): until if never. Checked every 0.05 s. A break-free clears the spans over
+    // the immunity that follows it.
+    double comboCleanseAt(std::vector<std::pair<double, double>>& held, double from, double until) const {
+        if (comboCleanseHeld <= 0 || until <= from) return until;
+        held.push_back({from, until});
+        std::sort(held.begin(), held.end());
+        std::vector<std::pair<double, double>> merged;
+        for (const auto& sp : held) {
+            if (sp.second < from - comboCleanseWindow) continue;
+            if (!merged.empty() && sp.first <= merged.back().second) merged.back().second = std::max(merged.back().second, sp.second);
+            else merged.push_back(sp);
+        }
+        held.swap(merged);
+        for (double x = from; x < until + 1e-9; x += 0.05) {
+            double in = 0;
+            for (const auto& [a, b] : held) in += std::max(0.0, std::min(b, x) - std::max(a, x - comboCleanseWindow));
+            if (in < comboCleanseHeld - 1e-9) continue;
+            const double free = x + comboCleanseImmune;
+            std::vector<std::pair<double, double>> kept;
+            for (const auto& [a, b] : held) {
+                if (a < x) kept.push_back({a, std::min(b, x)});
+                if (b > free) kept.push_back({std::max(a, free), b});
+            }
+            held.swap(kept);
+            return x;
+        }
+        return until;
+    }
     // On Fire! (an optional fight setting): bonus attack and move speed, less healing, more damage taken.
     double fireAs = 0.2, fireMs = 0.2, fireHeal = 0.25, fireTakenMelee = 1.25, fireTakenRanged = 1.35;
     double longRange(double dist) const {
