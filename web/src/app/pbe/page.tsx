@@ -13,6 +13,7 @@ import { readRepoJson } from "@/lib/repo-data";
 import { forecastScorecard, pbeForecast } from "@/lib/analysis";
 import PbeForecast from "./PbeForecast";
 import PbeScorecard from "./PbeScorecard";
+import PbeBuilds, { buildPreview } from "./PbeBuilds";
 import { livePatch } from "@/lib/highlights";
 import { patchName } from "@/lib/patch-name";
 import championNames from "@/data/champion-names.json";
@@ -154,9 +155,11 @@ export default function PbePage() {
   const schedule = readRepoJson<PatchSchedule>("data/patch-schedule.json");
   const augCount = augments.added.length + augments.removed.length + augments.changed.length;
   const dupes = tracker.length > 0;
+  const preview = buildPreview(meta.builds);
   const toc = (
     [
       ["tracker", "Change tracker", tracker.length],
+      ["builds", "Next patch's builds", preview?.site_builds?.length ?? 0],
       ["headliners", "Headliners", d.headliners.list.length],
       ["fame", "Fame", d.fame.bands.length],
       ["augments", "Augments", dupes ? 0 : augCount],
@@ -212,6 +215,8 @@ export default function PbePage() {
           ) : null}
         </Section>
       )}
+
+      <PbeBuilds preview={preview} />
 
       <PbeScorecard card={forecastScorecard()} />
 

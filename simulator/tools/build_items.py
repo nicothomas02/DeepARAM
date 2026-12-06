@@ -157,6 +157,15 @@ DESTINY = ({k: v["per_takedown"] for k, v in json.load(open(_DESTINY_PATH))["ite
 # items.json key -> effect key -> where its value lives in the item bin. Only
 # mappings whose meaning and units clearly match the simulator's effect key;
 # every other effect value stays hand-written in data/item_effects.json.
+
+def mana_charge():
+    """Mana Charge as timed stacks (Tear items): one champion charge (the wiki: twice ManaPerCharge on champions) every
+    ManaChargeAmmoCD seconds, up to MaxMana bonus mana."""
+    def per(vals): return None if "ManaPerCharge" not in vals else vals["ManaPerCharge"] * 2
+    return {"timed_every": dv("ManaChargeAmmoCD"), "timed_mana": lambda v, c: per(v),
+            "timed_max": lambda v, c: None if per(v) is None or "MaxMana" not in v else -(-v["MaxMana"] // per(v))}
+
+
 BIN_EFFECTS = {
     "navori": {"attack_cdr_pct": dv("CDRAmount")},
     # Runaan's BoltMinPercent (40) is left over from before 14.10: the bolts' formula is BoltDamage (0.6 AD).
@@ -182,6 +191,10 @@ BIN_EFFECTS = {
     "atmas": {"crit_per_bonus_hp": dv("BonusCritPerHundred", 0.01), "crit_bonus_hp_cap": dv("BonusCritCap")},
     "lord_dominiks": {"giant_slayer_max": dv("MaxBonusDamagePercent"), "giant_slayer_hp": dv("MaxBonusHealth")},
     "rapid_firecannon": {"energize_magic": dv("BonusDamage")},
+    "diadem_of_songs": {"consonance_heal_mana": dv("PercentManaToHeal"), "consonance_range": dv("AllyRangeCheck")},
+    "serpents_fang": {"shield_reave": dv("ShieldShred", 0.01), "shield_reave~ranged": dv("ShieldShredRange", 0.01),
+                      "shield_wounds": dv("ShieldWounds", 0.01), "shield_wounds~ranged": dv("ShieldWoundsRange", 0.01),
+                      "shield_wounds_duration": dv("DebuffDuration")},
     "sundered_sky": {"sky_cd": dv("Cooldown"), "sky_crit": dv("CritModifier"), "sky_heal_base_ad": dv("HealBaseADRatio"),
                      "sky_heal_base_ad~ranged": dv_product("HealBaseADRatio", "RangedHealMod"), "sky_heal_missing": dv("MissingHealthHeal")},
     "ravenous": {"trig_ad": dv("ActiveADRatio"), "trig_cd": dv("Cooldown")},
@@ -246,16 +259,16 @@ BIN_EFFECTS = {
     "hubris": {"stack_first_ad": dv("BaseADBonusMelee"), "stack_first_ad~ranged": dv_product("BaseADBonusMelee", "BaseADRangedMult"),
                "stack_ad": dv("ADPerStatueMelee"), "stack_ad~ranged": dv_product("ADPerStatueMelee", "ADPerStatueRangedMult"),
                "stack_duration": dv("BuffDurationMelee"), "stack_duration~ranged": dv("BuffDurationRange")},
-    "archangels": {"awe_ap_bonus_mana": dv("APFromMana")},
+    "archangels": {"awe_ap_bonus_mana": dv("APFromMana"), **mana_charge()},
     "seraphs": {"awe_ap_bonus_mana": dv("APFromMana"), "lifeline_max_mana": calc_stat_coef("ShieldValue"),
                 "lifeline_duration": dv("ShieldDuration"), "lifeline_threshold": dv("HealthThreshold")},
-    "manamune": {"awe_ad_max_mana": calc_stat_coef("BonusADFromMana")},
+    "manamune": {"awe_ad_max_mana": calc_stat_coef("BonusADFromMana"), **mana_charge()},
     "muramana": {"awe_ad_max_mana": calc_stat_coef("BonusADFromMana"), "onhit_phys_max_mana": calc_stat_coef("OnHitDamage"),
                  "trig_max_mana": calc_stat_coef("MeleeItemCalcValue"), "trig_max_mana~ranged": calc_stat_coef("RangedItemCalcValue")},
-    "winters_approach": {"awe_hp_bonus_mana": calc_stat_coef("BonusHPFromMana")},
+    "winters_approach": {"awe_hp_bonus_mana": calc_stat_coef("BonusHPFromMana"), **mana_charge()},
     "fimbulwinter": {"awe_hp_bonus_mana": calc_stat_coef("BonusHPFromMana"), "trig_cd": dv("Cooldown"),
                      "trig_shield_duration": dv("ShieldDuration")},
-    "whispering_circlet": {"hsp_pct_per_bonus_mana": calc_stat_coef("BonusHSPCalc")},
+    "whispering_circlet": {"hsp_pct_per_bonus_mana": calc_stat_coef("BonusHSPCalc"), **mana_charge()},
     "diadem_of_songs": {"hsp_pct_per_bonus_mana": calc_stat_coef("BonusHSPCalc")},
     "dusk_and_dawn": {"spellblade_cd": dv("SpellbladeCooldown")},
     "shieldbow": {"lifeline_flat_b1": calc_level_breakpoint("ShieldAmount", 1), "lifeline_flat_b18": calc_level_breakpoint("ShieldAmount", 18),
@@ -322,8 +335,9 @@ def log(*a):
 
 
 def fetch(url, cache_dir, name, tries=5):
-    path = os.path.join(cache_dir, name)
-    if os.path.exists(path) and os.path.getsize(path) > 0:
+    """url's JSON, cached in cache_dir/name (name None: always fetched fresh, never cached)."""
+    path = os.path.join(cache_dir, name) if name else None
+    if path and os.path.exists(path) and os.path.getsize(path) > 0:
         with open(path, encoding="utf-8") as f:
             return json.load(f)
     for i in range(tries):
@@ -336,9 +350,10 @@ def fetch(url, cache_dir, name, tries=5):
             if i == tries - 1:
                 raise RuntimeError(f"failed to fetch {url}: {e}") from e
             time.sleep(2 ** i)
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(body)
+    if path:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(body)
     return json.loads(body)
 
 
@@ -397,9 +412,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--cache", default=DEFAULT_CACHE)
     args = ap.parse_args()
-    meta = fetch(CONTENT_METADATA, args.cache, "content-metadata.json")
+    meta = fetch(CONTENT_METADATA, args.cache, None)  # fresh each run: the cache is keyed by the full build below
     version = ".".join(meta["version"].split(".")[:2])
-    sub = f"items/{version}"
+    sub = f"items/{meta['version'].split('+')[0]}"
     listing = {it["id"]: it for it in fetch(ITEM_LIST, args.cache, f"{sub}/items.json")}
     bin_doc = fetch(ITEM_BIN, args.cache, f"{sub}/items.cdtb.bin.json")
     bins = {v["itemID"]: v for v in bin_doc.values()
@@ -445,6 +460,9 @@ def main():
                 # The bin's one-per-inventory groups (LastWhisper, VoidPen, CleaveItems, LifelineItems...): two
                 # items sharing one can't be held together.
                 **({"groups": groups[iid]} if groups.get(iid) else {}),
+                # Tear items become their transform at full Mana Charge (Manamune -> Muramana): the simulator swaps
+                # them in a fight at or past the minute the stacks fill.
+                **({"transforms_into": h["transforms_into"]} if h.get("transforms_into") else {}),
                 **({"note": h["note"]} if h.get("note") else {}),
             }
     doc = {"meta": {"game_version": version,

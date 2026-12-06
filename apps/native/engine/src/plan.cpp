@@ -47,8 +47,6 @@ double or_num(double a, double b) { return (a != 0 && a == a) ? a : b; }
 /** Grievous Wounds items (TS ANTI_HEAL): Bramble Vest, Thornmail, Mortal Reminder, Executioner's Calling, Morellonomicon,
  * Oblivion Orb, Chempunk Chainsword. */
 const NumSet ANTI_HEAL{3076, 3075, 3033, 3123, 3165, 3916, 6609};
-/** TS REACTIVE_ANTI_HEAL: Bramble Vest and Thornmail wound only enemies who basic attack the holder. */
-const NumSet REACTIVE_ANTI_HEAL{3076, 3075};
 /** arr.includes(s) for a string */
 bool has_str(const Val& arr, std::string_view s) {
   for (const Val& x : each(arr)) if (x.is_str() && x.str() == s) return true;
@@ -160,7 +158,7 @@ double minutes_left(double level) {
   const double lv = std::min(18.0, std::max(6.0, std::floor(level)));
   return std::max(1.0, lv >= 18 ? at(18) / 2 : (at(lv) + at(lv + 1)) / 2);
 }
-/** fullBuildShop: [Iron, Sorcery, Wrath, Stat Anvil] value per fight at a level (linear between the simulated levels),
+/** fullBuildShop: [Iron, Sorcery, Wrath, Stat Anvil, next item per 1,000 gold] value per fight at a level (linear between the simulated levels),
  *  or empty (as elixirValues). */
 std::vector<double> elixir_values(const Val& champ, double level) {
   static const Val cs = data("elixir-values").get("champions");
@@ -182,13 +180,13 @@ std::vector<double> elixir_values(const Val& champ, double level) {
   for (std::size_t i = 0; i < a.size(); i++) out.push_back(a[i] + (b[i] - a[i]) * f);
   return out;
 }
-/** fullBuildShop: the best set of at most two (as consumablePick). */
-std::vector<double> consumable_pick(const std::vector<double>& vals, double left, double gold, const Ids& running) {
+/** fullBuildShop: the best set of at most two, each less per_gold (anvil_per_gold for the anvil) times its price (as consumablePick). */
+std::vector<double> consumable_pick(const std::vector<double>& vals, double left, double gold, const Ids& running, double per_gold, double anvil_per_gold) {
   struct C { double id, cost, v; };
-  std::vector<C> cands{{STAT_BONUS, 750, vals[3] * left}};
+  std::vector<C> cands{{STAT_BONUS, 750, vals[3] * left - anvil_per_gold * 750}};
   const double ELIXIRS[3] = {2138, 2139, 2140};
   for (int i = 0; i < 3; i++)
-    if (std::find(running.begin(), running.end(), ELIXIRS[i]) == running.end()) cands.push_back({ELIXIRS[i], 500, vals[i] * std::min(3.0, left)});
+    if (std::find(running.begin(), running.end(), ELIXIRS[i]) == running.end()) cands.push_back({ELIXIRS[i], 500, vals[i] * std::min(3.0, left) - per_gold * 500});
   std::vector<C> good;
   for (const C& c : cands) if (c.v > 0) good.push_back(c);
   std::vector<double> best;
@@ -199,6 +197,17 @@ std::vector<double> consumable_pick(const std::vector<double>& vals, double left
       if (good[i].cost + good[j].cost <= gold && good[i].v + good[j].v > bestV) { best = {good[i].id, good[j].id}; bestV = good[i].v + good[j].v; }
   }
   return best;
+}
+/** The shop tip for a buy_now result (as buyTipOf). */
+Val buy_tip_of(const Val& buy) {
+  Val tip = Val::obj({{"rank", Val(2)}, {"kind", Val("buy")}, {"item", buy.get("id")}});
+  const Val also = buy.get("also");
+  if (also.truthy()) tip.set("item2", also.get("id"));
+  tip.set("text", Val(buy.get("whole").truthy() ? "Your gold buys " + sv(buy.get("name")) + " now."
+                      : also.truthy() ? "Buy " + sv(buy.get("name")) + " and " + sv(also.get("name")) + " now (" +
+                                            js::num_str(js::coalesce(buy.get("cost"), Val(0)).num() + also.get("cost").num()) + " gold) toward it."
+                      : "Buy " + sv(buy.get("name")) + " now (" + sv(buy.get("cost")) + " gold) toward it."));
+  return tip;
 }
 /** A new Named: { name, icon } */
 Val named(const Val& name, const std::string& icon) { return Val::obj({{"name", name}, {"icon", Val(icon)}}); }
@@ -320,6 +329,8 @@ struct PlanRun {
   RefMap<std::string> swapAt;
   std::vector<std::string> why;
   Arr tips;
+  /** the anti-heal flag the buy tip used (fullBuildShop re-asks buy_now with less gold) */
+  bool buy_anti = false;
   Val styleOrder;
   Val sp;
 
@@ -1524,7 +1535,10 @@ void PlanRun::converters() {
       if (!rule("augmentItemsEarly")) return true;
       const Val tbl = js::coalesce(js::coalesce(AUGMENT_SHIFT().get(a), AUGMENT_SHIFT().get(a + 1000)), Val::obj());
       const Val v = tbl.get(i);
-      return v.truthy() && rush_pass(a, i, v);
+      if (v.truthy() && rush_pass(a, i, v)) return true;
+      // simConverterSlot: for the augments Nico chose to time by the simulator, its slot (past the noise bar) counts as early
+      if (rule("simConverterSlot") && a == ADAPT && conv_pays(a, i).is_num()) { applied("simConverterSlot"); return true; }
+      return false;
     };
     // converterTiming: only an item the simulator says the augment re-prices on this champion (no row: as before)
     auto pays = [&](double i) {
@@ -2300,7 +2314,7 @@ void PlanRun::situ() {
       for (const Val& x : each(js::coalesce(picks.get("builds").get(key_in_or(picks.get("builds"), gchamp)), Val::arr())))
         for (int j : {2, 3, 4})
           for (const Val& i : each(x.get(j))) styleItems.add(owned_id(i.num()));
-    const Val s = k.truthy() ? situational(champ, k, fit, js::coalesce(game.get("enemies"), Val::arr()), taken, owned, an, &styleItems) : Val::arr();
+    const Val s = k.truthy() ? situational(champ, k, fit, js::coalesce(game.get("enemies"), Val::arr()), taken, owned, an, &styleItems, game.get("allies")) : Val::arr();
     all.clear();
     for (const Val& x : each(s)) if (!ult_gated(x)) all.push_back(x);
   }
@@ -2514,7 +2528,7 @@ void PlanRun::swap_list() {
                                 {"label", Val(situation_label(it.get("when")))}}));
       if (proven) applied("provenCounters");
       if (kit && !proven)
-        applied(id == KNIGHTS_VOW ? "vowPartner" : (it.get("when").is_str() && it.get("when").str() == "Vs shields") ? "shieldReaver" : "ccCounters");
+        applied(id == KNIGHTS_VOW ? "vowPartner" : (it.get("when").is_str() && it.get("when").str() == "Vs shields") ? "shieldReaver" : (it.get("when").is_str() && it.get("when").str() == "Vs healing" && !is_cc_item(id)) ? "kitHealers" : "ccCounters");
     } else if (pointers.size() < 1) {
       const std::string label = situation_label(it.get("when"));
       bool dup = false;
@@ -2552,17 +2566,8 @@ void PlanRun::swaps_in_path() {
     double marksmen = 0;
     for (const Val& e : foes) if (has_str(arch(e), "Marksman")) marksmen += 1;
     if (tag(id, "armor") && marksmen >= 2) return js::num_str(marksmen) + " enemies are marksmen, so its armor counts now.";
-    double healers = 0;
-    for (const Val& e : foes) {
-      for (const Val& i : each(e.get("items")))
-        if (is_sustain_item(base(i.num()))) { healers += 1; break; }
-    }
-    bool allyCut = false;
-    for (const Val& a : each(game.get("allies"))) {
-      for (const Val& i : each(a.get("items")))
-        if (ANTI_HEAL.has(base(i.num())) && !REACTIVE_ANTI_HEAL.has(base(i.num()))) { allyCut = true; break; }
-      if (allyCut) break;
-    }
+    const double healers = healer_count(Val(js::Arr(foes.begin(), foes.end())));
+    const bool allyCut = ally_anti_heal(game.get("allies"));
     if (ANTI_HEAL.has(id) && healers >= 2 && !allyCut) return js::num_str(healers) + " enemies heal a lot and no ally applies anti-heal often yet.";
     return "";
   };
@@ -2752,29 +2757,11 @@ void PlanRun::tips_part() {
   if (!shop.empty()) tips.push_back(Val::obj({{"rank", Val(0)}, {"kind", Val("shop")}, {"text", Val(shop)}}));
   if (rule("shopTips") && !shop.empty() && k.truthy() && !next.empty()) {
     // partPick: anti-heal parts first on the counterInCore test (2+ enemies heal a lot, no ally applies it steadily)
-    double healers = 0;
-    for (const Val& e : each(game.get("enemies"))) {
-      if (!e.get("champ").truthy()) continue;
-      for (const Val& i : each(e.get("items")))
-        if (is_sustain_item(base(i.num()))) { healers += 1; break; }
-    }
-    bool allyCut = false;
-    for (const Val& a : each(game.get("allies"))) {
-      for (const Val& i : each(a.get("items")))
-        if (ANTI_HEAL.has(base(i.num())) && !REACTIVE_ANTI_HEAL.has(base(i.num()))) { allyCut = true; break; }
-      if (allyCut) break;
-    }
-    const Val buy = buy_now(k, iid(next[0]), owned, game.get("gold").num_or(0), gchamp, healers >= 2 && !allyCut);
+    buy_anti = healer_count(js::coalesce(game.get("enemies"), Val::arr())) >= 2 && !ally_anti_heal(game.get("allies"));
+    const Val buy = buy_now(k, iid(next[0]), owned, game.get("gold").num_or(0), gchamp, buy_anti);
     if (buy.truthy()) {
       if (!buy.get("whole").truthy() && rule("partPick")) applied("partPick");
-      Val tip = Val::obj({{"rank", Val(2)}, {"kind", Val("buy")}, {"item", buy.get("id")}});
-      const Val also = buy.get("also");
-      if (also.truthy()) tip.set("item2", also.get("id"));
-      tip.set("text", Val(buy.get("whole").truthy() ? "Your gold buys " + sv(buy.get("name")) + " now."
-                          : also.truthy() ? "Buy " + sv(buy.get("name")) + " and " + sv(also.get("name")) + " now (" +
-                                                js::num_str(js::coalesce(buy.get("cost"), Val(0)).num() + also.get("cost").num()) + " gold) toward it."
-                          : "Buy " + sv(buy.get("name")) + " now (" + sv(buy.get("cost")) + " gold) toward it."));
-      tips.push_back(tip);
+      tips.push_back(buy_tip_of(buy));
     }
   }
   auto has = [&](const Val& it, std::string_view kind) { return has_str(tags(iid(it)), kind); };
@@ -2818,25 +2805,45 @@ void PlanRun::tips_part() {
       for (const Val& c : each(r0.get(2))) if (owned.has(c.num())) have0 += recipe(c.num()).get(1).num_or(0);
     const bool whole = buyTip.truthy() && buyTip.get("item").num_or(-1) == n0;
     auto part_cost = [&](const Val& id) { return id.nullish() ? 0.0 : recipe(id.num()).get(1).num_or(0); };
-    // gold the item tips spend now, and what is still to pay for the next item after them
+    // gold the item tips spend now
     const double spent = !buyTip.truthy() ? 0 : whole ? r0.get(1).num_or(0) - have0 : part_cost(buyTip.get("item")) + part_cost(buyTip.get("item2"));
-    const double still = !n0 ? 0 : whole ? (next.size() > 1 && next[1].truthy() ? part_cost(Val(iid(next[1]))) : 0) : r0.get(1).num_or(0) - have0 - spent;
     const double left = minutes_left(level);
     const double gpm = data("elixir-values").get("gpm").get(js::num_str(std::min(18.0, std::max(6.0, level)))).num_or(800);
-    const bool done = still <= 0;
-    if (done || still / gpm > left) {
-      Ids running;
-      for (const Val& e : each(game.get("elixirs"))) running.push_back(e.num());
-      const std::vector<double> pick = consumable_pick(vals, left, game.get("gold").num_or(0) - spent, running);
-      const std::string why = done ? (n0 ? "That finishes your build" : "Build done") : "Your next item can't come before the game likely ends";
-      for (double id : pick)
-        tips.push_back(id == STAT_BONUS ? Val::obj({{"rank", Val(2)}, {"kind", Val("anvil")}, {"item", Val(STAT_BONUS)}, {"text", Val(why + ": buy a Stat Bonus (permanent stat).")}})
-                                        : Val::obj({{"rank", Val(2)},
-                                                    {"kind", Val("elixir")},
-                                                    {"item", Val(id)},
-                                                    {"text", Val(why + ": buy " + sv(js::coalesce(recipe(id).get(0), Val("an elixir"))) + " (3 minutes).")}}));
-      if (!pick.empty()) applied("fullBuildShop");
+    const double gold = game.get("gold").num_or(0);
+    Ids running;
+    for (const Val& e : each(game.get("elixirs"))) running.push_back(e.num());
+    // power now against the long run: gold spent here pushes every later buy back by gold / gpm minutes, the rest of
+    // the build (next item's value per gold) and then the Stat Bonuses after it (as build-engine.ts)
+    double toBuild = 0;
+    for (const Val& it : path) if (!is_owned(it)) toBuild += part_cost(Val(iid(it)));
+    toBuild = std::max(0.0, toBuild - have0);
+    const double spend = gold + gpm * left;
+    const double perGold = ((std::max(0.0, vals.size() > 4 ? vals[4] : 0.0) / 1000) * std::min(toBuild, spend) +
+                            (std::max(0.0, vals[3]) / 750) * std::max(0.0, spend - toBuild)) / gpm;
+    const bool done = toBuild <= gold;
+    const std::vector<double> pick = done ? consumable_pick(vals, left, gold - spent, running, perGold, 0)
+                                     : vals.size() > 4 ? consumable_pick(vals, left, gold, running, perGold, perGold)
+                                                       : std::vector<double>{};
+    const std::string why = done ? (n0 ? "That finishes your build" : "Build done") : "Worth more now than its gold toward your build";
+    const bool mid = !done;
+    double paid = 0;
+    for (double id : pick) paid += id == STAT_BONUS ? 750 : 500;
+    if (mid && buyTip.truthy() && paid > gold - spent) {
+      const Val b = buy_now(k, n0, owned, gold - paid, gchamp, buy_anti);
+      for (std::size_t i = 0; i < tips.size(); i++)
+        if (tips[i].get("kind").is_str() && tips[i].get("kind").str() == "buy") {
+          if (b.truthy()) tips[i] = buy_tip_of(b);
+          else tips.erase(tips.begin() + static_cast<std::ptrdiff_t>(i));
+          break;
+        }
     }
+    for (double id : pick)
+      tips.push_back(id == STAT_BONUS ? Val::obj({{"rank", Val(2)}, {"kind", Val("anvil")}, {"item", Val(STAT_BONUS)}, {"text", Val(why + ": buy a Stat Bonus (permanent stat).")}})
+                                      : Val::obj({{"rank", Val(2)},
+                                                  {"kind", Val("elixir")},
+                                                  {"item", Val(id)},
+                                                  {"text", Val(why + ": buy " + sv(js::coalesce(recipe(id).get(0), Val("an elixir"))) + " (3 minutes).")}}));
+    if (!pick.empty()) applied("fullBuildShop");
   } else if (rule("fullBuildShop") && k.truthy() && !shop.empty() && next.empty()) {
     // no simulator values for this champion: the old rule (Stat Bonus, else the elixir of its damage type)
     double nfull = 0;

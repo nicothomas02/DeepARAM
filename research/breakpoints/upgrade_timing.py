@@ -14,7 +14,7 @@ and execute (Collector) upgrades count.
 Estimated (simulator). upgrade_analyse.py compares the breakpoints with how early real holders build X
 (web/src/data/augment-item-shift.json, early pull).
 """
-import json, subprocess, sys, os, glob
+import json, subprocess, sys, os, glob, statistics
 from multiprocessing import Pool
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SIM = os.environ.get("SIM") or os.path.join(ROOT, "simulator", "mayhem_sim")  # SIM: a copy, safe from rebuilds
@@ -59,8 +59,23 @@ names = {int(v["key"]): k for k, v in json.load(open(DD))["data"].items()}
 SCORE = os.environ.get("UT_SCORE", "dps")
 WEIGHTS = {r: v["weights"] for r, v in json.load(open(os.path.join(ROOT, "web/src/data/item-purpose.json")))["roles"].items()}
 CROLE = {c["id"].lower(): c.get("role") for c in json.load(open(os.path.join(ROOT, "simulator/data/champions.json")))["champions"]}
+# Each side metric's change is taken against max(the planned build's own value, the shared calibration's floor share of
+# the role's typical value) (simulator/analysis/calibration.json: scale_floor 0.25 of role_scales, as calibration.py
+# floors its scales). A plain relative change exploded on a metric the planned build barely produces: Ahri with Upgrade
+# Sheen, healing 8 -> 296 (+3,600%) times the mage healing weight was +548 of a +745 score with damage only +3
+# (simulator thread, 2026-12-06); with the floor (84 for mages), +50: she gains most of a typical mage's healing.
+# Damage, which every build produces, keeps its plain relative change: the role's typical damage is a late fight's
+# (marksman 10,322), and Jinx deals 1,147 per fight at her 2nd item, so a floor there would shrink early damage changes
+# for damage-only roles. Not capped at calibration.py's clip (1.0): that cap belongs to its per-champion scales, and
+# here it would hide real doublings (Critical Healing roughly doubles Karma's heals and shields out with Rite of Ruin,
+# +117% against +56% without it, which real holders back: +14 pts, z 15.8; with the cap it no longer opened).
+_CAL = json.load(open(os.path.join(ROOT, "simulator/analysis/calibration.json")))
+ROLE_SCALE, SCALE_FLOOR, CLIP = _CAL.get("role_scales", {}), _CAL.get("scale_floor", 0.0), None
+# A role whose typical fight has none of a metric (tanks' healing, every role's shielding but supports') takes the median
+# of the roles that have it: with a zero floor, Blitzcrank with Upgrade Sheen still scored +580.
 METRIC = {"damage": "damage_per_fight", "alive": "time_alive", "taken": "damage_taken", "mitigated": "damage_mitigated",
           "healing": "healing", "shielding": "shielding", "heal_shield_out": "heal_shield_out", "cc": "cc_seconds"}
+_ANY = {m: statistics.median(v) for m in METRIC if (v := [s[m] for s in ROLE_SCALE.values() if s.get(m, 0) > 0])}
 
 
 def summary(champ, items, st, aug=None):
@@ -116,7 +131,12 @@ def rel1(champ, base, x, y, st, aug=None, both=False):
         if not a or not p: return None
         # relative change of each weighted metric (a metric the planned build doesn't produce adds nothing)
         on = lambda m: a.get(METRIC[m], 0) > 0 and (not both or p.get(METRIC[m], 0) > 0)
-        return round(100 * sum(wt * (p[METRIC[m]] / a[METRIC[m]] - 1) for m, wt in w.items() if wt and on(m))
+        typical = ROLE_SCALE.get(CROLE.get(champ.lower()) or "", {})
+        def ch(m):
+            floor = 0.0 if m == "damage" else SCALE_FLOOR * (typical.get(m) or _ANY.get(m, 0.0))
+            x = (p[METRIC[m]] - a[METRIC[m]]) / max(a[METRIC[m]], floor)
+            return max(-CLIP, min(CLIP, x)) if CLIP else x
+        return round(100 * sum(wt * ch(m) for m, wt in w.items() if wt and on(m))
                      / max(sum(abs(wt) for m, wt in w.items() if wt and on(m)), 1e-9), 1)
     a, p = dps(champ, base + [y], st, aug), dps(champ, base + [x], st, aug)
     return round(100 * (p / a - 1), 1) if a and p else None

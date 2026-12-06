@@ -67,5 +67,17 @@
  "Patch {patch}": "แพตช์ {patch}",
  "{n} champions, miss {mae} pts against {base}, {in95}% in range": "{n} แชมเปี้ยน คลาดเคลื่อน {mae} แต้ม เทียบกับ {base} อยู่ในช่วง {in95}%",
  "All patches": "ทุกแพตช์",
- "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "แพตช์ {patch}: บันทึกการคาดการณ์ของแชมเปี้ยน 1 ตัวแล้ว ผลจะออกหลังเล่นครบหนึ่งสัปดาห์ (วันที่ {day} จาก {of})"
+ "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "แพตช์ {patch}: บันทึกการคาดการณ์ของแชมเปี้ยน 1 ตัวแล้ว ผลจะออกหลังเล่นครบหนึ่งสัปดาห์ (วันที่ {day} จาก {of})",
+ "Niche:": "เฉพาะทาง:",
+ "Main": "หลัก",
+ "Default build": "บิลด์เริ่มต้น",
+ "projected to beat the default": "คาดว่าจะชนะบิลด์เริ่มต้น",
+ "gains on the default": "ไล่ตามบิลด์เริ่มต้น",
+ "loses ground to the default": "เสียเปรียบบิลด์เริ่มต้น",
+ "Next patch's builds": "บิลด์ของแพตช์หน้า",
+ "projected": "คาดการณ์",
+ "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.": "บิลด์ของแชมเปี้ยนแต่ละตัวตามที่หน้าของมันแสดง นำมารันใหม่ในซิมูเลเตอร์ด้วยตัวเลขของเซิร์ฟเวอร์ทดสอบ ตัวเลขคือการเปลี่ยนแปลงของบิลด์เริ่มต้นในการไฟต์ทีม ส่วนแต่ละบรรทัดบอกว่าบิลด์ใดขยับเทียบกัน",
+ "No champion's builds move by more than 1% on the test server's numbers.": "ด้วยตัวเลขของเซิร์ฟเวอร์ทดสอบ ไม่มีบิลด์ของแชมเปี้ยนใดขยับเกิน 1%",
+ "1 more champion is reached by a change, but its builds move by less than 1%.": "มีการเปลี่ยนแปลงที่ถึงแชมเปี้ยนอีก 1 ตัว แต่บิลด์ขยับน้อยกว่า 1%",
+ "{n} more champions are reached by a change, but their builds move by less than 1%.": "มีการเปลี่ยนแปลงที่ถึงแชมเปี้ยนอีก {n} ตัว แต่บิลด์ขยับน้อยกว่า 1%"
 }

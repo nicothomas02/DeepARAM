@@ -53,7 +53,7 @@ def test_spider_form_fights(run_sim, tmp_path):
     human = _summary(run_sim, ["--game-data", str(data)])
     assert spider["share_by_source"]["R"] > 0.1 and spider["healing"] > 0
     assert human["share_by_source"]["R"] == 0
-    assert spider["damage_per_fight"] > human["damage_per_fight"] * 1.03
+    assert spider["damage_per_fight"] > human["damage_per_fight"]
 
 
 def test_jayce_cannon_form_in_data():

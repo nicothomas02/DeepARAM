@@ -105,6 +105,7 @@ if(MAYHEM_TESTS AND NOT EMSCRIPTEN)
     tests/unit/simio_test.cpp
     tests/unit/capi_test.cpp
     tests/unit/fight_test.cpp
+    tests/unit/team5_test.cpp
   )
   target_link_libraries(mayhem_unit PRIVATE mayhem_core GTest::gtest_main)
   target_compile_definitions(mayhem_unit PRIVATE MAYHEM_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/data")

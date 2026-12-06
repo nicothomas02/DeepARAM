@@ -67,5 +67,17 @@
  "Patch {patch}": "Łatka {patch}",
  "{n} champions, miss {mae} pts against {base}, {in95}% in range": "{n} bohaterów, błąd {mae} pkt wobec {base}, {in95}% w zakresie",
  "All patches": "Wszystkie łatki",
- "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "Łatka {patch}: prognoza dla 1 bohatera jest zapisana. Wynik pojawi się po tygodniu gier (dzień {day} z {of})."
+ "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "Łatka {patch}: prognoza dla 1 bohatera jest zapisana. Wynik pojawi się po tygodniu gier (dzień {day} z {of}).",
+ "Niche:": "Niszowy:",
+ "Main": "Główny",
+ "Default build": "Domyślny build",
+ "projected to beat the default": "według prognozy pokona domyślny",
+ "gains on the default": "zyskuje na domyślnym",
+ "loses ground to the default": "traci do domyślnego",
+ "Next patch's builds": "Buildy w następnym patchu",
+ "projected": "prognoza",
+ "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.": "Buildy każdego bohatera, tak jak pokazuje je jego strona, ponownie przeliczone w symulatorze na liczbach z serwera testowego. Liczba to zmiana domyślnego buildu w walkach drużynowych; wiersze mówią, które buildy przesuwają się względem siebie.",
+ "No champion's builds move by more than 1% on the test server's numbers.": "Na liczbach z serwera testowego buildy żadnego bohatera nie zmieniają się o więcej niż 1%.",
+ "1 more champion is reached by a change, but its builds move by less than 1%.": "Zmiana dotyczy jeszcze 1 bohatera, ale jego buildy zmieniają się o mniej niż 1%.",
+ "{n} more champions are reached by a change, but their builds move by less than 1%.": "Zmiana dotyczy jeszcze {n} bohaterów, ale ich buildy zmieniają się o mniej niż 1%."
 }

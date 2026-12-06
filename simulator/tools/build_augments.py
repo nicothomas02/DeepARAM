@@ -450,8 +450,9 @@ def main():
     args = ap.parse_args()
 
     meta = fetch(CONTENT_METADATA, args.cache, "content-metadata.json", True)
-    kiwi = fetch(KIWI_BIN, args.cache, "kiwi.bin.json", args.refresh)
-    names = {a["id"]: a for a in fetch(AUGMENT_LIST, args.cache, "cherry-augments.json", args.refresh)}
+    cache = os.path.join(args.cache, "builds", meta["version"].split("+")[0])  # keyed by the full build: never an older build's files
+    kiwi = fetch(KIWI_BIN, cache, "kiwi.bin.json", args.refresh)
+    names = {a["id"]: a for a in fetch(AUGMENT_LIST, cache, "cherry-augments.json", args.refresh)}
     patch = meta.get("version", "?")
     print(f"{'PBE' if PBE else 'live'} patch {patch}")
 

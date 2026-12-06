@@ -149,22 +149,22 @@ test("Home keeps a current Chef Special as it is", async ({ page }) => {
   expect(refreshes).toEqual([]);
 });
 
-// 2026-12-05: a plain /tier-list link reopened the last tab used (Fun builds), and clicking it on Fun builds changed
-// the address but kept Fun builds selected. A plain link always opens Champions; the open tab follows the address.
+// 2026-12-05: a plain /tier-list link reopened the last tab used (then Fun builds, now on champion pages), and clicking it
+// on that tab changed the address but kept the tab selected. A plain link always opens Champions; the open tab follows
+// the address.
 test("a plain Tier List link opens Champions, and the open tab follows the address", async ({ page }) => {
   await page.goto("/tier-list");
-  const funTab = page.locator("#tab-fun-builds");
-  test.skip((await funTab.count()) === 0, "no Fun builds tab");
-  await funTab.click();
-  await expect(page).toHaveURL(/tab=fun-builds/);
-  await expect(funTab).toHaveAttribute("aria-selected", "true");
-  // Already on Fun builds: the plain link changes the address and the tab with it.
+  const itemsTab = page.locator("#tab-items");
+  await itemsTab.click();
+  await expect(page).toHaveURL(/tab=items/);
+  await expect(itemsTab).toHaveAttribute("aria-selected", "true");
+  // Already on Items: the plain link changes the address and the tab with it.
   await page.locator('a[href="/tier-list"]:visible').first().click();
   await expect(page).toHaveURL(/\/tier-list$/);
   await expect(page.locator("#tab-champions")).toHaveAttribute("aria-selected", "true");
   // From another page: the plain link lands on Champions, not the tab used last.
-  await page.locator("#tab-fun-builds").click();
-  await expect(page).toHaveURL(/tab=fun-builds/);
+  await page.locator("#tab-items").click();
+  await expect(page).toHaveURL(/tab=items/);
   await page.goto("/champions/Ahri");
   await page.locator('a[href="/tier-list"]:visible').first().click();
   await expect(page).toHaveURL(/\/tier-list(\?(?!.*tab=)[^#]*)?$/);
@@ -270,4 +270,95 @@ test("Home tier card: the first tap selects a champion, the second opens it", as
   await page.waitForTimeout(500);
   await settledTap(icon);
   await expect(page).toHaveURL(new RegExp(`${href}$`));
+});
+
+// 2026-12-05 (Nico: build tabs): each tab reads its style, DeepScore ring and share of games; a tab with two paths opens
+// on DeepBuild with a Popular toggle (an old ?build=popular link opens it on Popular); the other tabs' situational items
+// fold under "From other styles", and a tap on one opens its tab.
+test("champion build tabs: DeepBuild | Popular toggle and From other styles", async ({ page }) => {
+  await page.goto("/champions/Gnar");
+  const tabs = page.locator(".cp-style-tablist [role=tab]");
+  expect(await tabs.count()).toBeGreaterThan(1);
+  await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+  await expect(tabs.first().locator(".deepscore")).toBeVisible();
+  const panel = page.locator("[role=tabpanel]:visible");
+  const toggle = panel.locator(".cp-path-toggle");
+  const deep = toggle.getByRole("button", { name: "DeepBuild" });
+  const popular = toggle.getByRole("button", { name: "Popular" });
+  await expect(deep).toHaveAttribute("aria-pressed", "true");
+  const path = panel.locator(".cp-path:not([hidden]) .cp-buy-order").first();
+  const deepPath = await path.innerText();
+  await popular.click();
+  await expect(popular).toHaveAttribute("aria-pressed", "true");
+  await expect(panel.locator(".cp-path:not([hidden]) .cp-buy-order").first()).not.toHaveText(deepPath);
+  const other = panel.locator(".cp-path:not([hidden]) .cp-sit-other");
+  await other.locator("summary").click();
+  const tile = other.locator("[data-goto-build]").first();
+  const key = await tile.getAttribute("data-goto-build");
+  await tile.click();
+  await expect(page.locator(`#build-tab-${key}`)).toHaveAttribute("aria-selected", "true");
+
+  await page.goto("/champions/Gnar?build=popular");
+  await expect(page.locator("[role=tabpanel]:visible .cp-path-toggle").getByRole("button", { name: "Popular" })).toHaveAttribute("aria-pressed", "true");
+});
+
+// Nico 2026-12-05: AP Zeri's DeepBuild drew Void Staff 5th in the Full build but led the 6th item row with it, and broke
+// "Shadowfla|me" in the middle of the word. Each Items 4 to 6 pick sits in the path, in the path's order; names wrap
+// only between words.
+test("champion build tabs: Items 4 to 6 follow the Full build, names wrap between words", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto("/champions/Zeri");
+  // Every tab, the projected ones folded behind "+N styles" too.
+  const fold = page.locator(".cp-style-tablist .cp-tab-more > button");
+  if (await fold.count()) await fold.click();
+  const tabs = page.locator(".cp-style-tablist [role=tab]");
+  for (let i = 0; i < (await tabs.count()); i++) {
+    await tabs.nth(i).click();
+    const shown = page.locator("[role=tabpanel]:visible .cp-path:not([hidden]), [role=tabpanel]:visible:not(:has(.cp-path))");
+    for (const side of await shown.all()) {
+      const path = await side.locator(".cp-buy-order > li img.cp-icon").evaluateAll((els) => els.map((e) => e.getAttribute("alt")));
+      const picks = await side.locator(".cp-slot-pick img.cp-icon").evaluateAll((els) => els.map((e) => e.getAttribute("alt")));
+      const at = picks.map((p) => path.indexOf(p));
+      expect(at.every((k) => k >= 3)).toBe(true);
+      expect([...at].sort((a, b) => a - b)).toEqual(at);
+      // a word is one box that never splits: one line tall
+      const tall = await side.locator(".cp-buy-order .name-words .w").evaluateAll((els) => els.filter((e) => e.getClientRects().length > 1 || e.getBoundingClientRect().height > parseFloat(getComputedStyle(e).lineHeight) * 1.5 + 1).length);
+      expect(tall).toBe(0);
+    }
+  }
+});
+
+// Nico 2026-12-06: fun builds and More playstyles moved into the build tabs. A playstyle no tab covers is a projected tab
+// after the players' ones, with the simulator's items, augments and anvils, folded behind one "+N styles" button ("Fold
+// them") that opens by tap or keyboard; the Tier List has no Fun builds tab.
+test("champion build tabs: other playstyles are projected tabs behind +N styles, not a Tier List tab", async ({ page }) => {
+  await page.goto("/champions/Zeri");
+  await expect(page.locator("#more-playstyles")).toHaveCount(0);
+  const tab = page.locator(".cp-style-tablist .cp-tab.projected").first();
+  const fold = page.locator(".cp-style-tablist .cp-tab-more > button");
+  await expect(tab).toBeHidden();
+  await expect(fold).toHaveAttribute("aria-expanded", "false");
+  await expect(fold).toContainText(String(await page.locator(".cp-style-tablist .cp-tab.projected").count()));
+  await fold.focus();
+  await page.keyboard.press("Enter");
+  await expect(fold).toHaveAttribute("aria-expanded", "true");
+  await expect(tab).toBeVisible();
+  await tab.getByRole("tab").click();
+  const panel = page.locator("[role=tabpanel]:visible");
+  await expect(panel.locator(".cp-fun .cp-buy-order > li")).toHaveCount(6);
+  await expect(panel.locator(".cp-fun-augs .tip-btn")).not.toHaveCount(0);
+  await expect(panel.locator(".cp-fun-nums")).toBeVisible();
+  // Folding again goes back to the players' first tab.
+  await fold.click();
+  await expect(fold).toHaveAttribute("aria-expanded", "false");
+  await expect(tab).toBeHidden();
+  await expect(page.locator(".cp-style-tablist .cp-tab.on")).not.toHaveClass(/projected/);
+  // A link to a projected tab opens the fold on it.
+  const key = (await tab.locator("[role=tab]").getAttribute("id"))!.replace("build-tab-", "");
+  await page.goto(`/champions/Zeri?build=${key}`);
+  await expect(page.locator(".cp-style-tablist .cp-tab-more > button")).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator(".cp-style-tablist .cp-tab.on.projected")).toBeVisible();
+  await page.goto("/tier-list");
+  await expect(page.locator("#tab-champions")).toBeVisible();
+  await expect(page.locator("#tab-fun-builds")).toHaveCount(0);
 });

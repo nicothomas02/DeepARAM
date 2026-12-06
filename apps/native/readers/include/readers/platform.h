@@ -26,7 +26,9 @@ struct Picture {
   int w = 0, h = 0;
   Source source = Source::None;
   double age = 0;  // seconds since the frame was composed (WGC); 0 when unknown
-  double waited = 0;  // seconds spent idle waiting for a new capture session's first frame (not work)
+  // seconds of this call that weren't a frame read's own work: setting up a capture (device, session, a new size's
+  // texture), its first frame, waiting for the capture lock. The 50 ms limit counts the rest.
+  double waited = 0;
 };
 
 struct Settings {

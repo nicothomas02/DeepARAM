@@ -126,7 +126,7 @@ describe("engine regression suite (every champion, seeded games)", () => {
       for (const s of out.swaps) {
         kinds.add(s.kind);
         expect(s.why.length, at).toBeGreaterThan(0);
-        if (s.kind === "kit") expect(out.rules.some((r) => r === "ccCounters" || r === "vowPartner" || r === "shieldReaver"), at).toBe(true);
+        if (s.kind === "kit") expect(out.rules.some((r) => r === "ccCounters" || r === "vowPartner" || r === "shieldReaver" || r === "kitHealers"), at).toBe(true);
         if (s.kind === "proven") expect(out.rules, at).toContain("provenCounters");
         if (s.kind === "kit" && itemId(s.item.icon) === 3109) expect(s.why, at).toMatch(/^Pledge to /);
       }
@@ -142,7 +142,7 @@ describe("engine regression suite (every champion, seeded games)", () => {
       for (const t of out.tips) {
         if (t.kind === "sell") expect(owned.has(t.item!), `${at}: sells ${t.item} it doesn't own`).toBe(true);
         // a Stat Bonus or elixir before the build is done only when the next item can't come in time (fullBuildShop)
-        if ((t.kind === "anvil" || t.kind === "elixir") && out.next.length) expect(t.text, at).toMatch(/can't come before the game likely ends|^That finishes your build/);
+        if ((t.kind === "anvil" || t.kind === "elixir") && out.next.length) expect(t.text, at).toMatch(/^That finishes your build|^Worth more now than its gold toward your build/);
       }
       if (out.rules.includes("converterItems") || out.rules.includes("leanIn") || out.rules.includes("augmentRush")) expect(input.taken.length, at).toBeGreaterThan(0);
     }

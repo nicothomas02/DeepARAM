@@ -67,5 +67,17 @@
  "Patch {patch}": "Patch {patch}",
  "{n} champions, miss {mae} pts against {base}, {in95}% in range": "{n} campioni, errore di {mae} pti contro {base}, {in95}% nell'intervallo",
  "All patches": "Tutte le patch",
- "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "Patch {patch}: la previsione per 1 campione è salvata. Il risultato arriva dopo una settimana di partite (giorno {day} di {of})."
+ "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "Patch {patch}: la previsione per 1 campione è salvata. Il risultato arriva dopo una settimana di partite (giorno {day} di {of}).",
+ "Niche:": "Nicchia:",
+ "Main": "Principale",
+ "Default build": "Build predefinita",
+ "projected to beat the default": "dovrebbe superare quella predefinita",
+ "gains on the default": "guadagna terreno su quella predefinita",
+ "loses ground to the default": "perde terreno rispetto a quella predefinita",
+ "Next patch's builds": "Build della prossima patch",
+ "projected": "previsione",
+ "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.": "Le build di ogni campione, come le mostra la sua pagina, rilanciate nel simulatore con i numeri del server di prova. Il numero è la variazione della build predefinita negli scontri di squadra; le righe dicono quali build si spostano l'una rispetto all'altra.",
+ "No champion's builds move by more than 1% on the test server's numbers.": "Nessuna build di campione si sposta di oltre l'1% con i numeri del server di prova.",
+ "1 more champion is reached by a change, but its builds move by less than 1%.": "Una modifica tocca ancora 1 campione, ma le sue build si spostano meno dell'1%.",
+ "{n} more champions are reached by a change, but their builds move by less than 1%.": "Una modifica tocca altri {n} campioni, ma le loro build si spostano meno dell'1%."
 }

@@ -49,9 +49,13 @@ function liveGame(data, t, offer, headliner) {
     .filter((i) => typeof i.itemID === "number")
     .map((i) => [typeof i.slot === "number" ? i.slot : 99, i.itemID])
     .sort((a, b) => a[0] - b[0]).map((r) => r[1]);
+  // the trinket slot (6): Mayhem's Poro-Snax (220013) or a ward, never a build item; the flags leave it out. Kept off
+  // the game's JSON (not enumerable), so the engines' input and the re-plan key stay as they were
+  const withTrinket = (o, p) => Object.defineProperty(o, "trinket", {
+    value: (Array.isArray(p.items) ? p.items : []).find((i) => i.slot === 6)?.itemID ?? null, enumerable: false });
   const lvl = (p) => (typeof p.level === "number" ? p.level : 0);
   const ap = data.activePlayer ?? {};
-  return {
+  return withTrinket({
     t,
     champ: alias(row),
     level: lvl(row),
@@ -59,7 +63,7 @@ function liveGame(data, t, offer, headliner) {
     dead: row.isDead === true,
     items: itemsOf(row),
     enemies: players.filter((p) => typeof p.team === "string" && p.team !== team)
-      .map((p) => ({ champ: alias(p), items: itemsOf(p), level: lvl(p) })),
+      .map((p) => withTrinket({ champ: alias(p), items: itemsOf(p), level: lvl(p) }, p)),
     // allies' items (engine: an ally's anti-heal counts, so you don't double it); ignored by engines before it
     allies: players.filter((p) => p.team === team && p !== row)
       .map((p) => ({ champ: alias(p), items: itemsOf(p), level: lvl(p) })),
@@ -69,7 +73,7 @@ function liveGame(data, t, offer, headliner) {
     offer: offer ?? [],
     headliner: headliner ?? null,
     live: null,
-  };
+  }, row);
 }
 
 // What the plan depends on, without the clock, gold and score that change every tick: the overlay re-plans only
@@ -92,7 +96,9 @@ flagsReset();
 function liveFlags(g, plan, recipes, t) {
   if (!g) return [];
   const out = [];
-  const id = (x) => Number(x) % 10000;
+  // a Mayhem copy of an item (22xxxx, 32xxxx...) is its base item; an id whose base isn't an item stays whole
+  // (2026-12-06: Poro-Snax 220013 was flagged every game as an unseen item "13")
+  const id = (x) => { const n = Number(x); return n >= 10000 && (!recipes || recipes[n % 10000]) ? n % 10000 : n; };
   const add = (kind, what, subject, extra) => {
     const key = kind + "|" + what + "|" + subject;
     if (__flags.seen.has(key)) return;
@@ -103,13 +109,14 @@ function liveFlags(g, plan, recipes, t) {
   const mine = g.items.map(id);
   if (__flags.items) {
     for (const i of mine) {
-      if (__flags.items.includes(i)) continue;
+      if (__flags.items.includes(i) || i === id(g.trinket ?? -1)) continue;
       if (!known(i)) add("new_situation", "unseen_item", i, { seen: i });
       else if (__flags.planned.size && !__flags.planned.has(i))
         add("prediction_miss", "item_not_in_path", i, { expected: [...__flags.plannedPath], seen: i });
     }
   }
   for (const e of g.enemies ?? []) for (const x of e.items ?? []) {
+    if (x === e.trinket) continue;
     const i = id(x);
     if (!known(i)) add("new_situation", "unseen_item", "enemy:" + i, { seen: i, note: "enemy " + e.champ });
   }

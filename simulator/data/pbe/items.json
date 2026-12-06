@@ -737,7 +737,11 @@
     "mana": 500
    },
    "effects": {
-    "awe_ad_max_mana": 0.02
+    "awe_ad_max_mana": 0.02,
+    "timed_every": 8,
+    "timed_max": 40,
+    "timed_mana": 9,
+    "timed_from_minute": 0
    },
    "confidence": "approx",
    "destiny": {
@@ -749,7 +753,8 @@
     "TearItems",
     "{29affd88}"
    ],
-   "note": "Mana Charge stacks aren't counted (only the item's own mana); its Muramana counts the full mana"
+   "transforms_into": "muramana",
+   "note": "Mana Charge (game files: ManaPerCharge, a charge every ManaChargeAmmoCD s, MaxMana; the wiki doubles it on champion targets) counted as one champion charge every 8 s from minute 0 (the Tear is in the starting items of 77% of archived Manamune buyers); a player who casts less often stacks slower. At MaxMana it is its Muramana (it transforms), so a fight at or past that minute uses the Muramana"
   },
   "black_cleaver": {
    "id": 3071,
@@ -1255,13 +1260,19 @@
     "ad": 55,
     "lethality": 15
    },
-   "effects": {},
+   "effects": {
+    "shield_reave": 0.5,
+    "shield_reave~ranged": 0.35,
+    "shield_wounds": 0.5,
+    "shield_wounds~ranged": 0.35,
+    "shield_wounds_duration": 3
+   },
    "confidence": "verified",
    "destiny": {
     "ad": 3.0,
     "lethality": 2.0
    },
-   "note": "Shield Reaver cuts enemies' shields, and the fight model gives enemies no shields, so it adds nothing here"
+   "note": "Shield Reaver: damaging an enemy champion cuts the shields it gains for 3 s, and its shields up now once if it wasn't already affected. Only the true 5v5 (--team5) gives enemies shields; elsewhere it adds nothing."
   },
   "seryldas": {
    "id": 6694,
@@ -1745,7 +1756,11 @@
     "mana": 600
    },
    "effects": {
-    "awe_ap_bonus_mana": 0.01
+    "awe_ap_bonus_mana": 0.01,
+    "timed_every": 8,
+    "timed_max": 24,
+    "timed_mana": 15,
+    "timed_from_minute": 0
    },
    "confidence": "approx",
    "destiny": {
@@ -1758,7 +1773,8 @@
     "TearItems",
     "{2bb000ae}"
    ],
-   "note": "Mana Charge stacks aren't counted (only the item's own mana); its Seraph's counts the full mana"
+   "transforms_into": "seraphs",
+   "note": "Mana Charge (game files: ManaPerCharge, a charge every ManaChargeAmmoCD s, MaxMana; the wiki doubles it on champion targets) counted as one champion charge every 8 s from minute 0 (the Tear is in the starting items of 61% of archived Archangel's buyers); a player who casts less often stacks slower. At MaxMana it is its Seraph's Embrace (it transforms), so a fight at or past that minute uses the Seraph's Embrace"
   },
   "cosmic_drive": {
    "id": 4629,
@@ -2649,7 +2665,11 @@
     "mana": 500
    },
    "effects": {
-    "awe_hp_bonus_mana": 0.15
+    "awe_hp_bonus_mana": 0.15,
+    "timed_every": 8,
+    "timed_max": 40,
+    "timed_mana": 9,
+    "timed_from_minute": 0
    },
    "confidence": "approx",
    "destiny": {
@@ -2661,7 +2681,8 @@
     "TearItems",
     "{9d42d534}"
    ],
-   "note": "Mana Charge stacks aren't counted (only the item's own mana); its Fimbulwinter counts the full mana"
+   "transforms_into": "fimbulwinter",
+   "note": "Mana Charge (game files: ManaPerCharge, a charge every ManaChargeAmmoCD s, MaxMana; the wiki doubles it on champion targets) counted as one champion charge every 8 s from minute 0 (the Tear is in the starting items of 77% of archived Winter's Approach buyers); a player who casts less often stacks slower. At MaxMana it is its Fimbulwinter (it transforms), so a fight at or past that minute uses the Fimbulwinter"
   },
   "dawncore": {
    "id": 6621,
@@ -3022,7 +3043,11 @@
    },
    "effects": {
     "heal_shield_power": 0.08,
-    "hsp_pct_per_bonus_mana": 0.005
+    "hsp_pct_per_bonus_mana": 0.005,
+    "timed_every": 8,
+    "timed_max": 45,
+    "timed_mana": 8,
+    "timed_from_minute": 0
    },
    "confidence": "approx",
    "destiny": {
@@ -3034,7 +3059,8 @@
     "TearItems",
     "{f842a497}"
    ],
-   "note": "Mana Charge stacks aren't counted (only the item's own mana); Harmony counted from that mana"
+   "transforms_into": "diadem_of_songs",
+   "note": "Mana Charge (game files: ManaPerCharge, a charge every ManaChargeAmmoCD s, MaxMana; the wiki doubles it on champion targets) counted as one champion charge every 8 s from minute 0 (it is built from the Tear, bought at the start by most Tear-item buyers; none in the archive bought it); a player who casts less often stacks slower. At MaxMana it is its Diadem of Songs (it transforms), so a fight at or past that minute uses the Diadem of Songs; Harmony counted from that mana"
   },
   "boots_t1": {
    "id": 1001,
@@ -4193,7 +4219,9 @@
    },
    "effects": {
     "heal_shield_power": 0.08,
-    "hsp_pct_per_bonus_mana": 0.005
+    "hsp_pct_per_bonus_mana": 0.005,
+    "consonance_heal_mana": 0.01,
+    "consonance_range": 900
    },
    "confidence": "approx",
    "destiny": {
@@ -4204,7 +4232,7 @@
    "groups": [
     "{f842a497}"
    ],
-   "note": "Whispering Circlet after its Mana Charge stacks (the bin's full 1000 mana); Harmony counted, Consonance's ally heal isn't"
+   "note": "Whispering Circlet after its Mana Charge stacks (the bin's full 1000 mana); Harmony counted. Consonance (each second in combat, heal the most hurt ally nearby for 1% of maximum mana) only in the true 5v5 (--team5)"
   }
  }
 }

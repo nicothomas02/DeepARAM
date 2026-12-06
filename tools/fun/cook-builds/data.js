@@ -1,10 +1,10 @@
 window.COOK_DATA = {
  "meta": {
-  "cn_augment_date": "20261204",
-  "cn_champion_date": "20261204",
+  "cn_augment_date": "20261205",
+  "cn_champion_date": "20261205",
   "champion_count": 173,
   "augment_count": 234,
-  "generated": "2026-12-05",
+  "generated": "2026-12-06",
   "item_icons": {
    "1001": "/assets/cd/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1001_class_t1_bootsofspeed.png",
    "1004": "/assets/cd/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1004_class_t1_faeriecharm.png",
@@ -1020,28 +1020,8 @@ window.COOK_DATA = {
    "id": "tryndamere-bloodlust-doctor",
    "champion": "Tryndamere",
    "title": "Bloodlust Is Healthcare",
-   "tagline": "Screams for a living and heals off every crit",
+   "tagline": "Screams, bleeds, heals, and the heal does the killing",
    "augments": [
-    {
-     "name": "Critical Healing",
-     "id": 1118,
-     "rarity": "Gold",
-     "text": "Your healing and Shields can Critically Strike for 40% bonus amount. Gain 25% Crit Chance.",
-     "core": true,
-     "icon": "icons/augments/critical-healing.png",
-     "win_rate": 0.5022,
-     "pick_rate": 0.03,
-     "win_rank": 86,
-     "best_champions": [
-      "Senna",
-      "Sona",
-      "Yuumi",
-      "Soraka",
-      "Karma",
-      "Nami"
-     ],
-     "champion_is_best": false
-    },
     {
      "name": "Circle of Death",
      "id": 1015,
@@ -1057,81 +1037,114 @@ window.COOK_DATA = {
       "Swain",
       "Vladimir",
       "Trundle",
-      "Yuumi",
-      "Soraka"
+      "Soraka",
+      "Yuumi"
      ],
      "champion_is_best": false
     },
     {
-     "name": "Tank It Or Leave It",
-     "id": 1080,
+     "name": "ADAPt",
+     "id": 1205,
      "rarity": "Silver",
-     "text": "You can Critically Defend using your Crit Chance (max 50% chance), giving you a chance to reduce damage taken by 20%. Gain 25% Crit Chance.",
-     "core": false,
-     "icon": "icons/augments/tank-it-or-leave-it.png",
-     "win_rate": 0.517,
-     "pick_rate": 0.1516,
-     "win_rank": 39,
+     "text": "Convert Bonus Attack Damage to Ability Power. Gain 15% Ability Power.",
+     "core": true,
+     "icon": "icons/augments/adapt.png",
+     "win_rate": 0.4921,
+     "pick_rate": 0.3445,
+     "win_rank": 128,
      "best_champions": [
-      "Yone",
-      "Yasuo",
-      "Graves",
-      "Lucian",
-      "Caitlyn",
-      "Jhin"
+      "Karthus",
+      "TwistedFate",
+      "Kaisa",
+      "Ekko",
+      "Teemo",
+      "Fizz"
+     ],
+     "champion_is_best": false
+    },
+    {
+     "name": "Ominous Pact",
+     "id": 1332,
+     "rarity": "Prismatic",
+     "text": "Gain Ability Power, 50% Movement Speed, and 20% Omnivamp based on missing Health. Spell casts cost 5% of your current Health. Max benefit at 30% Health.",
+     "core": true,
+     "icon": "icons/augments/ominous-pact.png",
+     "win_rate": 0.4869,
+     "pick_rate": 0.081,
+     "win_rank": 152,
+     "best_champions": [
+      "Vladimir",
+      "Singed",
+      "Gwen",
+      "Swain",
+      "Ryze",
+      "Lillia"
      ],
      "champion_is_best": false
     }
    ],
-   "core": 2,
+   "core": 3,
    "items": [
-    "Rite of Ruin",
     "Spirit Visage",
     "Riftmaker",
-    "Warmog's Armor",
-    "Mercury's Treads",
-    "Rabadon's Deathcap"
+    "Liandry's Torment",
+    "Void Staff",
+    "Redemption",
+    "Mercury's Treads"
    ],
-   "why": "Tryndamere already crits for free: his Fury raises his crit chance as he fights, and Bloodlust spends it to heal him. Critical Healing lets heals crit for 40% more off that same crit chance, and Circle of Death turns 70% of all his healing and Health Regen into magic damage on the nearest enemy champion, so every Bloodlust is a crit roll that blasts someone. Rite of Ruin adds crit chance on every spell cast and Spirit Visage makes his heals 25% bigger. Bloodlust's heal grows with Ability Power, so the crit carry becomes an AP healer whose heals do the killing.",
-   "play": "Fill your Fury, then Bloodlust next to the enemy you want hit. Undying Rage keeps you alive long enough to cast it again. Tank It Or Leave It is the flex pick.",
+   "why": "Tryndamere stops critting and turns Bloodlust into a magic nuke that only goes off when he heals.",
+   "play": "Fight until you're low, then press Bloodlust next to the enemy you want hit. Undying Rage keeps you alive for one more.",
    "chef": "2026-10-17",
-   "menu": "off",
+   "how": [
+    [
+     "Bloodlust",
+     "Gives him Attack Damage as he loses Health, and spends Fury on a big self-heal that grows with Ability Power."
+    ],
+    [
+     "Augments",
+     "ADAPt turns Bloodlust's free Attack Damage into Ability Power, and Ominous Pact charges Health for every cast while paying more Ability Power the lower he gets. Circle of Death turns 70% of every heal into magic damage on the nearest enemy."
+    ],
+    [
+     "Items",
+     "Spirit Visage makes every heal bigger, Riftmaker and Liandry's Torment add Ability Power, Void Staff cuts magic resist and Redemption is one more heal to blast someone with."
+    ]
+   ],
    "champion_name": "Tryndamere",
    "item_ids": [
-    123430,
     3065,
     4633,
-    3083,
-    3111,
-    3089
+    6653,
+    3135,
+    3107,
+    3111
    ],
    "champion_icon": "icons/champions/23.png",
-   "champion_win_rate": 0.5081,
-   "champion_pick_rate": 0.0748,
-   "champion_win_rank": 47,
-   "core_win_rate": 0.5125,
+   "champion_win_rate": 0.5083,
+   "champion_pick_rate": 0.0744,
+   "champion_win_rank": 48,
+   "core_win_rate": 0.5006,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.057,
+   "core_pick_rate": 0.1698,
    "sim": {
-    "dps": 173,
-    "survival": 0.024,
-    "best_dps": 1242,
-    "best_survival": 0.037,
-    "pct_of_best": 0.139,
+    "dps": 170,
+    "survival": 0.057,
+    "best_dps": 837,
+    "best_survival": 0.099,
+    "pct_of_best": 0.203,
     "best_items": [
      "Berserker's Greaves",
      "Blade of The Ruined King",
-     "The Collector",
      "Essence Reaver",
-     "Kraken Slayer",
-     "Serylda's Grudge"
+     "Profane Hydra",
+     "Serylda's Grudge",
+     "Sundered Sky"
     ],
     "best_augments": [
-     "Dual Wield",
-     "Flow of Spirit",
-     "Double Tap",
-     "Third Times the Harm"
+     "Dashing",
+     "Bouncing Bees",
+     "The Boom and the Bass",
+     "Master of Duality"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -1199,7 +1212,7 @@ window.COOK_DATA = {
       "Seraphine",
       "Karma",
       "Janna",
-      "Milio"
+      "Lulu"
      ],
      "champion_is_best": true
     },
@@ -1262,18 +1275,18 @@ window.COOK_DATA = {
    ],
    "champion_icon": "icons/champions/40.png",
    "champion_win_rate": 0.5267,
-   "champion_pick_rate": 0.0221,
+   "champion_pick_rate": 0.0222,
    "champion_win_rank": 20,
    "core_win_rate": 0.5088,
    "tier": "Pure troll",
    "core_usual": 1,
    "core_pick_rate": 0.0572,
    "sim": {
-    "dps": 157,
-    "survival": 0.015,
-    "best_dps": 789,
-    "best_survival": 0.015,
-    "pct_of_best": 0.199,
+    "dps": 104,
+    "survival": 0.064,
+    "best_dps": 633,
+    "best_survival": 0.134,
+    "pct_of_best": 0.164,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
@@ -1283,10 +1296,10 @@ window.COOK_DATA = {
      "Void Staff"
     ],
     "best_augments": [
-     "Skilled Sniper",
-     "Glass Cannon",
-     "Back To Basics",
-     "Archmage"
+     "En Passant",
+     "Forged By The Master",
+     "Giant Slayer",
+     "Glass Cannon"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -1416,7 +1429,7 @@ window.COOK_DATA = {
     3006
    ],
    "champion_icon": "icons/champions/427.png",
-   "champion_win_rate": 0.5262,
+   "champion_win_rate": 0.5263,
    "champion_pick_rate": 0.0072,
    "champion_win_rank": 21,
    "core_win_rate": 0.4977,
@@ -1424,24 +1437,24 @@ window.COOK_DATA = {
    "core_usual": 0,
    "core_pick_rate": 0.0998,
    "sim": {
-    "dps": 339,
-    "survival": 0.022,
-    "best_dps": 943,
-    "best_survival": 0.028,
-    "pct_of_best": 0.359,
+    "dps": 220,
+    "survival": 0.067,
+    "best_dps": 719,
+    "best_survival": 0.086,
+    "pct_of_best": 0.306,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
      "Liandry's Torment",
      "Lich Bane",
-     "Rabadon's Deathcap",
+     "Shadowflame",
      "Void Staff"
     ],
     "best_augments": [
      "Eureka",
      "Glass Cannon",
-     "Heavy Is The Crown",
-     "Giant Slayer"
+     "Forged By The Master",
+     "Heavy Is The Crown"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -1467,9 +1480,9 @@ window.COOK_DATA = {
       "Yasuo",
       "Yone",
       "Hecarim",
-      "Fiora",
       "Ezreal",
-      "Ekko"
+      "Ekko",
+      "Fiora"
      ],
      "champion_is_best": false
     },
@@ -1527,8 +1540,8 @@ window.COOK_DATA = {
       "Ashe",
       "Teemo",
       "Katarina",
-      "Twitch",
       "Kayle",
+      "Twitch",
       "Jinx"
      ],
      "champion_is_best": false
@@ -1570,32 +1583,32 @@ window.COOK_DATA = {
     3006
    ],
    "champion_icon": "icons/champions/44.png",
-   "champion_win_rate": 0.5258,
-   "champion_pick_rate": 0.0098,
-   "champion_win_rank": 23,
+   "champion_win_rate": 0.5257,
+   "champion_pick_rate": 0.0099,
+   "champion_win_rank": 24,
    "core_win_rate": 0.5065,
    "tier": "Pure troll",
    "core_usual": 0,
    "core_pick_rate": 0.2834,
    "sim": {
-    "dps": 444,
-    "survival": 0.018,
-    "best_dps": 878,
-    "best_survival": 0.015,
-    "pct_of_best": 0.506,
+    "dps": 167,
+    "survival": 0.027,
+    "best_dps": 547,
+    "best_survival": 0.028,
+    "pct_of_best": 0.305,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
      "Liandry's Torment",
-     "Nashor's Tooth",
-     "Guinsoo's Rageblade",
+     "Shadowflame",
+     "Stormsurge",
      "Void Staff"
     ],
     "best_augments": [
-     "The Boom and the Bass",
+     "Slime Time",
      "Forged By The Master",
      "Scopiest Weapons",
-     "Third Times the Harm"
+     "The Boom and the Bass"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -1620,9 +1633,9 @@ window.COOK_DATA = {
      "best_champions": [
       "Alistar",
       "Maokai",
+      "Rell",
       "Nautilus",
       "Thresh",
-      "Rell",
       "Galio"
      ],
      "champion_is_best": false
@@ -1661,9 +1674,9 @@ window.COOK_DATA = {
       "Thresh",
       "Nautilus",
       "Alistar",
-      "Maokai",
       "Chogath",
-      "Leona"
+      "Leona",
+      "Maokai"
      ],
      "champion_is_best": false
     },
@@ -1678,8 +1691,8 @@ window.COOK_DATA = {
      "pick_rate": 0.0855,
      "win_rank": 109,
      "best_champions": [
-      "Thresh",
       "Leona",
+      "Thresh",
       "Nautilus",
       "Maokai",
       "Alistar",
@@ -1724,32 +1737,32 @@ window.COOK_DATA = {
     3006
    ],
    "champion_icon": "icons/champions/201.png",
-   "champion_win_rate": 0.4738,
-   "champion_pick_rate": 0.019,
+   "champion_win_rate": 0.4742,
+   "champion_pick_rate": 0.0191,
    "champion_win_rank": 135,
    "core_win_rate": 0.494,
    "tier": "Pure troll",
    "core_usual": 0,
    "core_pick_rate": 0.078,
    "sim": {
-    "dps": 278,
-    "survival": 0.013,
-    "best_dps": 977,
-    "best_survival": 0.017,
-    "pct_of_best": 0.285,
+    "dps": 115,
+    "survival": 0.023,
+    "best_dps": 631,
+    "best_survival": 0.018,
+    "pct_of_best": 0.182,
     "best_items": [
      "Sorcerer's Shoes",
-     "Dusk and Dawn",
+     "Blackfire Torch",
+     "Cryptbloom",
      "Liandry's Torment",
-     "Nashor's Tooth",
-     "Guinsoo's Rageblade",
-     "Wit's End"
+     "Lich Bane",
+     "Shadowflame"
     ],
     "best_augments": [
-     "Third Times the Harm",
+     "Slime Time",
      "Forged By The Master",
-     "The Boom and the Bass",
-     "Dashing"
+     "Dashing",
+     "The Boom and the Bass"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -1776,8 +1789,8 @@ window.COOK_DATA = {
       "Qiyana",
       "TwistedFate",
       "Smolder",
-      "Morgana",
-      "Brand"
+      "Brand",
+      "Morgana"
      ],
      "champion_is_best": false
     },
@@ -1814,9 +1827,9 @@ window.COOK_DATA = {
      "best_champions": [
       "Alistar",
       "Maokai",
+      "Rell",
       "Nautilus",
       "Thresh",
-      "Rell",
       "Galio"
      ],
      "champion_is_best": false
@@ -1879,23 +1892,23 @@ window.COOK_DATA = {
     3020
    ],
    "champion_icon": "icons/champions/133.png",
-   "champion_win_rate": 0.4677,
-   "champion_pick_rate": 0.0184,
+   "champion_win_rate": 0.4678,
+   "champion_pick_rate": 0.0185,
    "champion_win_rank": 146,
    "core_win_rate": 0.4806,
    "tier": "Pure troll",
    "core_usual": 0,
    "core_pick_rate": 0.0777,
    "sim": {
-    "dps": 192,
-    "survival": 0.013,
-    "best_dps": 1366,
-    "best_survival": 0.082,
-    "pct_of_best": 0.141,
+    "dps": 121,
+    "survival": 0.034,
+    "best_dps": 947,
+    "best_survival": 0.128,
+    "pct_of_best": 0.128,
     "best_items": [
      "Berserker's Greaves",
      "Blade of The Ruined King",
-     "Hexoptics C44",
+     "The Collector",
      "Infinity Edge",
      "Lord Dominik's Regards",
      "Yun Tal Wildarrows"
@@ -1903,18 +1916,18 @@ window.COOK_DATA = {
     "best_augments": [
      "Dual Wield",
      "Heavy Is The Crown",
-     "Glass Cannon",
-     "Scopiest Weapons"
+     "Scopiest Weapons",
+     "Glass Cannon"
     ],
     "items_not_modeled": [],
     "whole_build": true
    }
   },
   {
-   "id": "zoe-flash-photography",
+   "id": "zoe-spell-thief-auto",
    "champion": "Zoe",
-   "title": "Spell Thief Flash Era",
-   "tagline": "Three Flashes, zero plans and every one of them explodes",
+   "title": "Spell Thief Auto",
+   "tagline": "Three Flashes, every blink explodes, and the punchline is a Lich Bane slap",
    "augments": [
     {
      "name": "Flashy",
@@ -1931,68 +1944,68 @@ window.COOK_DATA = {
       "LeeSin",
       "Darius",
       "Shaco",
-      "Lucian",
-      "Malphite"
+      "Malphite",
+      "Lucian"
      ],
      "champion_is_best": false
     },
     {
-     "name": "Flashbang",
-     "id": 1187,
-     "rarity": "Silver",
-     "text": "Your Flash causes an explosion that damages and Slows (resets on death).",
+     "name": "Earthwake",
+     "id": 1027,
+     "rarity": "Prismatic",
+     "text": "Your dash, blink, or teleport Abilities leave behind a trail that detonates after 0.75 second.",
      "core": true,
-     "icon": "icons/augments/flashbang.png",
-     "win_rate": 0.4709,
-     "pick_rate": 0.0033,
-     "win_rank": 205,
+     "icon": "icons/augments/earthwake.png",
+     "win_rate": 0.496,
+     "pick_rate": 0.0263,
+     "win_rank": 110,
      "best_champions": [
-      "Sett",
-      "LeeSin",
+      "Yasuo",
+      "Ambessa",
       "Pyke",
-      "Darius",
-      "Blitzcrank",
-      "Pantheon"
-     ],
-     "champion_is_best": false
-    },
-    {
-     "name": "Flash 2",
-     "id": 1348,
-     "rarity": "Silver",
-     "text": "Gain a second Flash Summoner Spell and 70 Summoner Haste.",
-     "core": true,
-     "icon": "icons/augments/flash-2.png",
-     "win_rate": 0.4676,
-     "pick_rate": 0.0031,
-     "win_rank": 209,
-     "best_champions": [
-      "Sett",
       "LeeSin",
-      "Darius",
-      "Blitzcrank",
-      "Pyke",
-      "Pantheon"
+      "Fizz",
+      "Fiora"
      ],
      "champion_is_best": false
     },
     {
-     "name": "Poltergeist",
-     "id": 1347,
-     "rarity": "Silver",
-     "text": "Gain Poltergeist as a Summoner Spell. Poltergeist casts both Barrier and Ghost.",
+     "name": "Blade Waltz",
+     "id": 1006,
+     "rarity": "Prismatic",
+     "text": "Makes you untargetable while you dash at and deal damage to enemies 8 times (deals 50% On-Hit damage).",
      "core": true,
-     "icon": "icons/augments/poltergeist.png",
-     "win_rate": 0.4705,
-     "pick_rate": 0.0201,
-     "win_rank": 206,
+     "icon": "icons/augments/blade-waltz.png",
+     "win_rate": 0.4884,
+     "pick_rate": 0.1037,
+     "win_rank": 146,
      "best_champions": [
-      "Ashe",
-      "Jhin",
-      "MissFortune",
-      "Caitlyn",
-      "Lucian",
-      "Draven"
+      "Garen",
+      "Fiora",
+      "MasterYi",
+      "Zed",
+      "JarvanIV",
+      "Yasuo"
+     ],
+     "champion_is_best": false
+    },
+    {
+     "name": "Upgrade Sheen",
+     "id": 1996,
+     "rarity": "Gold",
+     "text": "Your Spellblade effects deal additional damage and heal you for a percent of the target's health. Additionally, gain 250 Gold.",
+     "core": true,
+     "icon": "icons/augments/upgrade-sheen.png",
+     "win_rate": 0.4889,
+     "pick_rate": 0.1298,
+     "win_rank": 142,
+     "best_champions": [
+      "Ezreal",
+      "Smolder",
+      "XinZhao",
+      "Ekko",
+      "Gangplank",
+      "Corki"
      ],
      "champion_is_best": false
     }
@@ -2001,51 +2014,64 @@ window.COOK_DATA = {
    "items": [
     "Ionian Boots of Lucidity",
     "Lich Bane",
-    "Rabadon's Deathcap",
-    "Shadowflame",
-    "Stormsurge",
-    "Void Staff"
+    "Nashor's Tooth",
+    "Cosmic Drive",
+    "Riftmaker",
+    "Hextech Gunblade"
    ],
-   "why": "Zoe's Spell Thief hides a second passive line under the one everyone reads: whenever she casts that Ability or any Summoner Spell, she tosses 3 missiles at the target she Attacked most recently. Flashy gives her Flash three charges and Flashbang makes every one of those Flashes explode for damage and a Slow, so a single blink is now an area nuke plus a volley, and Flash 2 hands her a second Flash plus 70 Summoner Haste so the whole bar reloads sooner. Poltergeist bolts on one more Summoner Spell that casts Barrier and Ghost together, so even her panic button is three more missiles. Ionian Boots of Lucidity feed the loop with Summoner Spell Haste, Lich Bane turns the Attack she throws after an Ability into a bonus magic hit while it also marks who the next volley chases, and Rabadon's Deathcap, Shadowflame, Stormsurge and Void Staff make each small magic hit land like a real one. The long-range Paddle Star sniper stops waiting on her star and becomes a machine gun whose trigger is the Summoner bar.",
-   "play": "Attack whoever you want dead first, because the missiles follow the last target you hit. Then empty the bar on top of them, and Flash sideways, not away.",
+   "why": "Zoe stops sniping with Paddle Star and becomes a point-blank blink brawler whose damage comes off her summoner spell keys.",
+   "play": "Portal Jump in, attack, then Flash around the target so each blink fires missiles and leaves a trail. Save Blade Waltz for when they group up.",
    "chef": "2026-10-23",
-   "menu": "off",
+   "how": [
+    [
+     "Spell Thief",
+     "Every summoner spell she casts fires 3 missiles, and she can pick up the spells enemies drop for even more casts."
+    ],
+    [
+     "Augments",
+     "Flashy gives Flash 3 charges and Blade Waltz adds a second summoner spell that blinks up to 8 times, so both keys feed Spell Thief. Earthwake makes every blink leave an exploding trail, Portal Jump included, and Upgrade Sheen adds max Health damage and a heal to Lich Bane's hit."
+    ],
+    [
+     "Items",
+     "Lich Bane loads her next attack after each ability, and Nashor's Tooth adds on-hit damage that Blade Waltz also applies. Ionian Boots of Lucidity bring summoner spell haste, with Cosmic Drive, Riftmaker and Hextech Gunblade for Ability Power."
+    ]
+   ],
    "champion_name": "Zoe",
    "item_ids": [
     3158,
     3100,
-    3089,
-    4645,
-    4646,
-    3135
+    3115,
+    4629,
+    4633,
+    3146
    ],
    "champion_icon": "icons/champions/142.png",
-   "champion_win_rate": 0.4757,
-   "champion_pick_rate": 0.0269,
-   "champion_win_rank": 129,
-   "core_win_rate": 0.4738,
+   "champion_win_rate": 0.4759,
+   "champion_pick_rate": 0.0267,
+   "champion_win_rank": 128,
+   "core_win_rate": 0.4898,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.0405,
+   "core_pick_rate": 0.0988,
    "sim": {
-    "dps": 357,
-    "survival": 0.015,
-    "best_dps": 950,
-    "best_survival": 0.018,
-    "pct_of_best": 0.375,
+    "dps": 193,
+    "survival": 0.126,
+    "best_dps": 907,
+    "best_survival": 0.069,
+    "pct_of_best": 0.213,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
+     "Horizon Focus",
      "Liandry's Torment",
-     "Rabadon's Deathcap",
      "Shadowflame",
      "Void Staff"
     ],
     "best_augments": [
-     "Ultimate Awakening",
+     "Back To Basics",
      "Glass Cannon",
-     "Forged By The Master",
-     "From Downtown"
+     "Skilled Sniper",
+     "Giant Slayer"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -2072,8 +2098,8 @@ window.COOK_DATA = {
       "Qiyana",
       "TwistedFate",
       "Smolder",
-      "Morgana",
-      "Brand"
+      "Brand",
+      "Morgana"
      ],
      "champion_is_best": false
     },
@@ -2175,32 +2201,32 @@ window.COOK_DATA = {
     6672
    ],
    "champion_icon": "icons/champions/2.png",
-   "champion_win_rate": 0.4801,
+   "champion_win_rate": 0.4799,
    "champion_pick_rate": 0.0176,
-   "champion_win_rank": 122,
+   "champion_win_rank": 123,
    "core_win_rate": 0.4894,
    "tier": "Pure troll",
    "core_usual": 0,
    "core_pick_rate": 0.1656,
    "sim": {
-    "dps": 623,
-    "survival": 0.029,
-    "best_dps": 1248,
-    "best_survival": 0.062,
-    "pct_of_best": 0.499,
+    "dps": 267,
+    "survival": 0.019,
+    "best_dps": 720,
+    "best_survival": 0.078,
+    "pct_of_best": 0.371,
     "best_items": [
-     "Berserker's Greaves",
+     "Ionian Boots of Lucidity",
+     "Axiom Arc",
      "Blade of The Ruined King",
      "The Collector",
-     "Essence Reaver",
-     "Guinsoo's Rageblade",
+     "Profane Hydra",
      "Serylda's Grudge"
     ],
     "best_augments": [
      "Scopiest Weapons",
-     "Third Times the Harm",
      "The Boom and the Bass",
-     "Dual Wield"
+     "Bouncing Bees",
+     "Scopier Weapons"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -2210,25 +2236,45 @@ window.COOK_DATA = {
    "id": "nilah-whip-blade-nurse",
    "champion": "Nilah",
    "title": "Joy Unending (Unhinged)",
-   "tagline": "Her crits heal the team and the whip does the rest",
+   "tagline": "Every swing is a heal and every heal is a bomb",
    "augments": [
     {
-     "name": "Critical Healing",
-     "id": 1118,
-     "rarity": "Gold",
-     "text": "Your healing and Shields can Critically Strike for 40% bonus amount. Gain 25% Crit Chance.",
+     "name": "Upgrade Sword of Blossoming Dawn",
+     "id": 1379,
+     "rarity": "Prismatic",
+     "text": "Gain 100% Attack Speed. Increase Sword of Blossoming Dawn's healing to 250% when you attack enemy champions.",
      "core": true,
-     "icon": "icons/augments/critical-healing.png",
-     "win_rate": 0.5022,
-     "pick_rate": 0.03,
-     "win_rank": 86,
+     "icon": "icons/augments/upgrade-sword-of-blossoming-dawn.png",
+     "win_rate": 0.4955,
+     "pick_rate": 0.0112,
+     "win_rank": 113,
      "best_champions": [
       "Senna",
       "Sona",
+      "Soraka",
+      "Lulu",
+      "Seraphine",
+      "Janna"
+     ],
+     "champion_is_best": false
+    },
+    {
+     "name": "Enchanting Butterflies",
+     "id": 3163,
+     "rarity": "Gold",
+     "text": "Healing or Shielding allied champions gathers Butterflies. After collecting Butterflies, damaging an enemy champion fires all of them to deal Magic damage.",
+     "core": true,
+     "icon": "icons/augments/enchanting-butterflies.png",
+     "win_rate": 0.5478,
+     "pick_rate": 0.0709,
+     "win_rank": 3,
+     "best_champions": [
+      "Sona",
       "Yuumi",
       "Soraka",
-      "Karma",
-      "Nami"
+      "Seraphine",
+      "Senna",
+      "Karma"
      ],
      "champion_is_best": false
     },
@@ -2267,28 +2313,8 @@ window.COOK_DATA = {
       "Soraka",
       "Yuumi",
       "Seraphine",
-      "Senna",
-      "Janna"
-     ],
-     "champion_is_best": false
-    },
-    {
-     "name": "Group Hug",
-     "id": 3149,
-     "rarity": "Prismatic",
-     "text": "Healing or Shielding an allied champion with the chosen ability casts that spell again on 2 other nearby allied champions. Heals and Shields are effective. The power of friendship!",
-     "core": true,
-     "icon": "icons/augments/group-hug.png",
-     "win_rate": 0.5212,
-     "pick_rate": 0.0153,
-     "win_rank": 31,
-     "best_champions": [
-      "Morgana",
-      "Yuumi",
-      "Karma",
       "Janna",
-      "Lulu",
-      "Nidalee"
+      "Senna"
      ],
      "champion_is_best": false
     }
@@ -2300,26 +2326,25 @@ window.COOK_DATA = {
     "Moonstone Renewer",
     "Echoes of Helia",
     "Infinity Edge",
-    "Navori Flickerblade"
+    "Runaan's Hurricane"
    ],
-   "why": "Nilah turns into a frontline medic whose auto attacks are the healing spell.",
+   "why": "Nilah stops dueling and becomes a melee healer whose auto attacks are the healing spell.",
    "how": [
     [
-     "Apotheosis",
-     "Heals every nearby ally for part of its damage. Formless Blade turns her crit chance into lifesteal."
+     "Joy Unending",
+     "Her passive boosts and shares the healing and shielding around her, so every heal below spills onto the team."
     ],
     [
      "Augments",
-     "Critical Healing lets every heal crit. Spirit Bomb and Empowered By The Faithful fire off each ally heal, and Group Hug, rolled on Apotheosis, spreads it to more allies."
+     "Upgrade Sword of Blossoming Dawn makes each attack's ally heal 250% bigger and adds 100% Attack Speed. Every heal loads Enchanting Butterflies and Spirit Bomb and blesses the ally for Empowered By The Faithful's shockwave."
     ],
     [
      "Items",
-     "Sword of Blossoming Dawn makes each attack heal the lowest ally. Ardent, Moonstone and Helia reward every heal, and Infinity Edge and Navori keep the crits coming."
+     "Sword of Blossoming Dawn is the heal, and Ardent Censer, Moonstone Renewer and Echoes of Helia reward every one. Infinity Edge and Runaan's Hurricane keep the swings coming."
     ]
    ],
-   "play": "Stick to your tankiest ally and attack anything in range. Hold Apotheosis for a brawl where the whole team is hurt.",
+   "play": "Stick to your tankiest ally and attack anything in range, every hit tops them up. Save Apotheosis for a brawl where the whole team is hurt.",
    "chef": "2026-10-25",
-   "menu": "off",
    "champion_name": "Nilah",
    "item_ids": [
     124011,
@@ -2327,35 +2352,35 @@ window.COOK_DATA = {
     6617,
     6620,
     3031,
-    6675
+    3085
    ],
    "champion_icon": "icons/champions/895.png",
-   "champion_win_rate": 0.508,
-   "champion_pick_rate": 0.0113,
-   "champion_win_rank": 48,
-   "core_win_rate": 0.5151,
+   "champion_win_rate": 0.5087,
+   "champion_pick_rate": 0.0111,
+   "champion_win_rank": 47,
+   "core_win_rate": 0.5201,
    "tier": "Holds up",
    "core_usual": 0,
-   "core_pick_rate": 0.0275,
+   "core_pick_rate": 0.0367,
    "sim": {
-    "dps": 238,
-    "survival": 0.018,
-    "best_dps": 1216,
-    "best_survival": 0.064,
-    "pct_of_best": 0.196,
+    "dps": 128,
+    "survival": 0.023,
+    "best_dps": 731,
+    "best_survival": 0.085,
+    "pct_of_best": 0.174,
     "best_items": [
      "Berserker's Greaves",
      "Blade of The Ruined King",
      "The Collector",
+     "Essence Reaver",
      "Kraken Slayer",
-     "Guinsoo's Rageblade",
      "Serylda's Grudge"
     ],
     "best_augments": [
-     "Third Times the Harm",
-     "Dual Wield",
      "Scopiest Weapons",
-     "Forged By The Master"
+     "The Boom and the Bass",
+     "Third Times the Harm",
+     "Double Tap"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -2418,8 +2443,8 @@ window.COOK_DATA = {
      "pick_rate": 0.0791,
      "win_rank": 72,
      "best_champions": [
-      "Nidalee",
       "Ashe",
+      "Nidalee",
       "Morgana",
       "Blitzcrank",
       "Ezreal",
@@ -2471,100 +2496,60 @@ window.COOK_DATA = {
     3020
    ],
    "champion_icon": "icons/champions/421.png",
-   "champion_win_rate": 0.4922,
-   "champion_pick_rate": 0.0073,
-   "champion_win_rank": 92,
+   "champion_win_rate": 0.492,
+   "champion_pick_rate": 0.0075,
+   "champion_win_rank": 94,
    "core_win_rate": 0.4844,
    "tier": "Pure troll",
    "core_usual": 0,
    "core_pick_rate": 0.1612,
    "sim": {
-    "dps": 185,
-    "survival": 0.007,
-    "best_dps": 1052,
-    "best_survival": 0.022,
-    "pct_of_best": 0.176,
+    "dps": 80,
+    "survival": 0.015,
+    "best_dps": 527,
+    "best_survival": 0.036,
+    "pct_of_best": 0.151,
     "best_items": [
      "Berserker's Greaves",
      "Blade of The Ruined King",
      "The Collector",
-     "Kraken Slayer",
-     "Guinsoo's Rageblade",
-     "Serylda's Grudge"
+     "Eclipse",
+     "Serylda's Grudge",
+     "Unending Despair"
     ],
     "best_augments": [
      "Scopiest Weapons",
      "The Boom and the Bass",
-     "Third Times the Harm",
-     "Dual Wield"
+     "Bouncing Bees",
+     "Scopier Weapons"
     ],
     "items_not_modeled": [],
     "whole_build": true
    }
   },
   {
-   "id": "skarner-crit-happens",
+   "id": "skarner-impale-in-comparison",
    "champion": "Skarner",
-   "title": "Impact Maxxing",
-   "tagline": "Every spell resets the charge and every wall hit drops a comet",
+   "title": "Impale In Comparison",
+   "tagline": "One ult becomes two, the victims leave with him, and the earthquakes never stop",
    "augments": [
     {
-     "name": "Overloaded",
-     "id": 2123,
+     "name": "Ultimate Revolution",
+     "id": 1088,
      "rarity": "Prismatic",
-     "text": "Using another Ability resets the cooldown of the chosen ability.",
+     "text": "Refresh your Ultimate after casting it (75 seconds Cooldown or reset on death).",
      "core": true,
-     "icon": "icons/augments/overloaded.png",
-     "win_rate": 0.4743,
-     "pick_rate": 0.1462,
-     "win_rank": 197,
+     "icon": "icons/augments/ultimate-revolution.png",
+     "win_rate": 0.4615,
+     "pick_rate": 0.1998,
+     "win_rank": 220,
      "best_champions": [
-      "Ryze",
-      "Qiyana",
-      "TwistedFate",
-      "Smolder",
-      "Morgana",
-      "Brand"
-     ],
-     "champion_is_best": false
-    },
-    {
-     "name": "Ravenous Bind",
-     "id": 2077,
-     "rarity": "Gold",
-     "text": "Immobilizing or Grounding enemy champions with the chosen ability deals extra damage and heals you.",
-     "core": true,
-     "icon": "icons/augments/ravenous-bind.png",
-     "win_rate": 0.4967,
-     "pick_rate": 0.1812,
-     "win_rank": 107,
-     "best_champions": [
-      "Trundle",
-      "Swain",
-      "Aatrox",
-      "Maokai",
-      "Chogath",
-      "Thresh"
-     ],
-     "champion_is_best": false
-    },
-    {
-     "name": "Cruelty",
-     "id": 1323,
-     "rarity": "Prismatic",
-     "text": "On Immobilizing or Grounding a champion, summon a comet that lands after a delay, dealing magic damage to nearby enemies.",
-     "core": true,
-     "icon": "icons/augments/cruelty.png",
-     "win_rate": 0.4923,
-     "pick_rate": 0.0842,
-     "win_rank": 127,
-     "best_champions": [
-      "Alistar",
-      "Maokai",
-      "Nautilus",
-      "Thresh",
-      "Rell",
-      "Galio"
+      "Karthus",
+      "Malphite",
+      "Ashe",
+      "Lucian",
+      "Gangplank",
+      "Chogath"
      ],
      "champion_is_best": false
     },
@@ -2580,88 +2565,127 @@ window.COOK_DATA = {
      "win_rank": 177,
      "best_champions": [
       "Hecarim",
-      "Ashe",
       "Teemo",
+      "Ashe",
       "MasterYi",
       "Karthus",
       "Trundle"
+     ],
+     "champion_is_best": false
+    },
+    {
+     "name": "It's Killing Time",
+     "id": 1211,
+     "rarity": "Gold",
+     "text": "After casting your Ultimate, mark all enemies and store 40% of damage you deal to them. After 5 seconds, detonate the stored damage (8 second Cooldown).",
+     "core": true,
+     "icon": "icons/augments/it-s-killing-time.png",
+     "win_rate": 0.4649,
+     "pick_rate": 0.2004,
+     "win_rank": 216,
+     "best_champions": [
+      "Karthus",
+      "Katarina",
+      "Teemo",
+      "Ashe",
+      "Malphite",
+      "Udyr"
+     ],
+     "champion_is_best": false
+    },
+    {
+     "name": "Final Form",
+     "id": 1344,
+     "rarity": "Prismatic",
+     "text": "After casting your Ultimate, gain a 50% max Health Shield, 20% Omnivamp and 30% bonus Movement Speed for 10 seconds. (20 seconds Cooldown).",
+     "core": true,
+     "icon": "icons/augments/final-form.png",
+     "win_rate": 0.5012,
+     "pick_rate": 0.2115,
+     "win_rank": 91,
+     "best_champions": [
+      "Katarina",
+      "Swain",
+      "Viego",
+      "Aatrox",
+      "Zed",
+      "Jayce"
      ],
      "champion_is_best": false
     }
    ],
    "core": 4,
    "items": [
-    "Rylai's Crystal Scepter",
-    "Liandry's Torment",
-    "Riftmaker",
-    "Cosmic Drive",
+    "Sorcerer's Shoes",
+    "Malignance",
     "Rabadon's Deathcap",
-    "Ionian Boots of Lucidity"
+    "Stormsurge",
+    "Cryptbloom",
+    "Cosmic Drive"
    ],
-   "why": "Skarner skips every tank item and turns Ixtal's Impact into a wall-stun loop.",
+   "why": "Skarner drops every tank item for Ability Power and plays an ult mage whose whole build fires off Impale.",
    "how": [
     [
-     "Ixtal's Impact",
-     "He grabs an enemy and carries them, and slamming into a wall stuns them."
+     "Impale",
+     "His ultimate suppresses the enemy champions it hits and drags them wherever he walks, and its damage scales with Ability Power."
     ],
     [
      "Augments",
-     "Overloaded on Ixtal's Impact resets it whenever he casts another ability, and Ultimate Awakening resets everything when he ults. Ravenous Bind on the charge damages and heals on every stun, and Cruelty drops a comet on top."
+     "Ultimate Revolution resets Impale as soon as it ends, so he drags twice in a row, and Final Form gives him a big shield and Move Speed for the walk. It's Killing Time stores 40% of his damage on every enemy for 5 seconds, and Ultimate Awakening refreshes his basic abilities with 300 haste for 15 seconds."
     ],
     [
      "Items",
-     "Rylai's, Liandry's, Riftmaker and Rabadon's make each stun hurt, and Cosmic Drive keeps him moving between walls."
+     "Malignance shortens Impale's cooldown and burns the ground under the victims. Rabadon's Deathcap, Stormsurge, Cryptbloom and Cosmic Drive stack Ability Power, penetration and speed."
     ]
    ],
-   "play": "Charge someone into a wall, cast Q or W, charge the next one.",
+   "play": "Max Seismic Bastion first. Impale, walk them into your team, Impale again, then spam Seismic Bastion while the haste lasts.",
    "chef": "2026-10-27",
-   "menu": "off",
    "champion_name": "Skarner",
    "item_ids": [
-    3116,
-    6653,
-    4633,
-    4629,
+    3020,
+    3118,
     3089,
-    3158
+    4646,
+    3137,
+    4629
    ],
    "champion_icon": "icons/champions/72.png",
-   "champion_win_rate": 0.4733,
-   "champion_pick_rate": 0.0225,
+   "champion_win_rate": 0.4734,
+   "champion_pick_rate": 0.0228,
    "champion_win_rank": 137,
-   "core_win_rate": 0.4858,
+   "core_win_rate": 0.4769,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.1572,
+   "core_pick_rate": 0.2072,
    "sim": {
-    "dps": 641,
-    "survival": 0.015,
-    "best_dps": 1707,
-    "best_survival": 0.015,
-    "pct_of_best": 0.375,
+    "dps": 445,
+    "survival": 0.022,
+    "best_dps": 1102,
+    "best_survival": 0.025,
+    "pct_of_best": 0.404,
     "best_items": [
-     "Sorcerer's Shoes",
-     "Black Cleaver",
+     "Ionian Boots of Lucidity",
      "Blackfire Torch",
+     "Cryptbloom",
      "Eclipse",
      "Liandry's Torment",
      "Spear of Shojin"
     ],
     "best_augments": [
-     "Gift of the Drowned",
-     "Back To Basics",
      "Rite of Ascension",
-     "Goliath"
+     "Back To Basics",
+     "Giant Slayer",
+     "escAPADe"
     ],
     "items_not_modeled": [],
     "whole_build": true
    }
   },
   {
-   "id": "irelia-forgot-how-to-auto",
+   "id": "irelia-defiant-dance-dance-revolution",
    "champion": "Irelia",
-   "title": "Bladesurge Locked In",
-   "tagline": "Never autos and never stops dashing",
+   "title": "Defiant Dance Dance Revolution",
+   "tagline": "No attack damage, two ults, and she will not stop dancing",
    "augments": [
     {
      "name": "Archmage",
@@ -2684,129 +2708,108 @@ window.COOK_DATA = {
      "champion_is_best": false
     },
     {
-     "name": "Ethereal Weapon",
-     "id": 1029,
-     "rarity": "Gold",
-     "text": "Your Abilities apply On-Hit effects. 1 second Cooldown per target.",
+     "name": "Ultimate Revolution",
+     "id": 1088,
+     "rarity": "Prismatic",
+     "text": "Refresh your Ultimate after casting it (75 seconds Cooldown or reset on death).",
      "core": true,
-     "icon": "icons/augments/ethereal-weapon.png",
-     "win_rate": 0.5091,
-     "pick_rate": 0.4901,
-     "win_rank": 63,
+     "icon": "icons/augments/ultimate-revolution.png",
+     "win_rate": 0.4615,
+     "pick_rate": 0.1998,
+     "win_rank": 220,
      "best_champions": [
-      "Kaisa",
-      "Teemo",
-      "Ekko",
-      "Hecarim",
-      "TahmKench",
-      "Katarina"
+      "Karthus",
+      "Malphite",
+      "Ashe",
+      "Lucian",
+      "Gangplank",
+      "Chogath"
      ],
      "champion_is_best": false
     },
     {
-     "name": "Mystic Punch",
-     "id": 1058,
-     "rarity": "Prismatic",
-     "text": "On-Hit reduce the cooldown of your abilities by 1.25 seconds.",
+     "name": "Don't Change the Channel",
+     "id": 2131,
+     "rarity": "Silver",
+     "text": "Gain a Shield for every second you spend Channeling.",
      "core": true,
-     "icon": "icons/augments/mystic-punch.png",
-     "win_rate": 0.5234,
-     "pick_rate": 0.3129,
-     "win_rank": 22,
+     "icon": "icons/augments/don-t-change-the-channel.png",
+     "win_rate": 0.5089,
+     "pick_rate": 0.0443,
+     "win_rank": 64,
      "best_champions": [
-      "Yasuo",
-      "MasterYi",
-      "Yone",
-      "Hecarim",
-      "Fiora",
-      "XinZhao"
-     ],
-     "champion_is_best": false
-    },
-    {
-     "name": "Overloaded",
-     "id": 2123,
-     "rarity": "Prismatic",
-     "text": "Using another Ability resets the cooldown of the chosen ability.",
-     "core": true,
-     "icon": "icons/augments/overloaded.png",
-     "win_rate": 0.4743,
-     "pick_rate": 0.1462,
-     "win_rank": 197,
-     "best_champions": [
-      "Ryze",
-      "Qiyana",
-      "TwistedFate",
-      "Smolder",
-      "Morgana",
-      "Brand"
+      "AurelionSol",
+      "Katarina",
+      "Varus",
+      "FiddleSticks",
+      "Vladimir",
+      "Galio"
      ],
      "champion_is_best": false
     }
    ],
-   "core": 4,
+   "core": 3,
    "items": [
-    "Nashor's Tooth",
-    "Wit's End",
+    "Ionian Boots of Lucidity",
     "Rabadon's Deathcap",
-    "Riftmaker",
+    "Cosmic Drive",
+    "Horizon Focus",
     "Zhonya's Hourglass",
-    "Ionian Boots of Lucidity"
+    "Riftmaker"
    ],
-   "why": "Irelia never right-clicks again and becomes an AP caster whose spells are the on-hits.",
+   "why": "Irelia builds pure Ability Power and turns Defiant Dance, the spell everyone taps once, into her main nuke.",
    "how": [
     [
-     "Ionian Fervor",
-     "Stacks Attack Speed every time a spell hits, plus bonus on-hit damage at full stacks."
+     "Defiant Dance",
+     "Her charged strike has her biggest Ability Power ratio, and Ability Power also raises its damage reduction while she charges."
     ],
     [
      "Augments",
-     "Ethereal Weapon makes her abilities apply on-hit, so every one triggers Mystic Punch and cuts her cooldowns. Overloaded on Bladesurge resets it whenever she casts another ability, and Archmage refunds part of a random cooldown with every cast."
+     "Archmage refunds 30% of each cast's base cooldown to another spell, so one Vanguard's Edge can fully reset Defiant Dance, and Ultimate Revolution gives her two in a row. Don't Change the Channel shields her for as long as she charges."
     ],
     [
      "Items",
-     "Nashor's and Wit's End add on-hit damage her spells now deliver. Rabadon's and Riftmaker bring the Ability Power."
+     "Rabadon's Deathcap, Zhonya's Hourglass and Riftmaker stack Ability Power. Cosmic Drive, Horizon Focus and Ionian Boots of Lucidity add haste so she dances more often."
     ]
    ],
-   "play": "Mark targets with Flawless Duet or Vanguard's Edge, then chain Bladesurge through them. Forget your attack button exists.",
+   "play": "Max Defiant Dance first. Stun with Flawless Duet, charge a full Defiant Dance, then Bladesurge through the marks, since every cast can refund the next dance.",
    "chef": "2026-10-28",
-   "menu": "off",
    "champion_name": "Irelia",
    "item_ids": [
-    3115,
-    3091,
+    3158,
     3089,
-    4633,
+    4629,
+    4628,
     3157,
-    3158
+    4633
    ],
    "champion_icon": "icons/champions/39.png",
-   "champion_win_rate": 0.5,
+   "champion_win_rate": 0.4998,
    "champion_pick_rate": 0.0364,
    "champion_win_rank": 67,
-   "core_win_rate": 0.4962,
+   "core_win_rate": 0.4828,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.3366,
+   "core_pick_rate": 0.2138,
    "sim": {
-    "dps": 489,
-    "survival": 0.021,
-    "best_dps": 1179,
-    "best_survival": 0.018,
-    "pct_of_best": 0.415,
+    "dps": 224,
+    "survival": 0.028,
+    "best_dps": 981,
+    "best_survival": 0.046,
+    "pct_of_best": 0.229,
     "best_items": [
      "Sorcerer's Shoes",
+     "Blackfire Torch",
+     "Liandry's Torment",
      "Lich Bane",
-     "Nashor's Tooth",
-     "Rabadon's Deathcap",
-     "Guinsoo's Rageblade",
+     "Shadowflame",
      "Void Staff"
     ],
     "best_augments": [
      "Third Times the Harm",
-     "The Boom and the Bass",
-     "Mystic Punch",
-     "Forged By The Master"
+     "Forged By The Master",
+     "Dashing",
+     "The Boom and the Bass"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -2915,42 +2918,42 @@ window.COOK_DATA = {
     3006
    ],
    "champion_icon": "icons/champions/240.png",
-   "champion_win_rate": 0.5019,
-   "champion_pick_rate": 0.0078,
-   "champion_win_rank": 62,
+   "champion_win_rate": 0.5012,
+   "champion_pick_rate": 0.008,
+   "champion_win_rank": 63,
    "core_win_rate": 0.4883,
    "tier": "Pure troll",
    "core_usual": 0,
    "core_pick_rate": 0.1629,
    "sim": {
-    "dps": 744,
-    "survival": 0.015,
-    "best_dps": 1219,
-    "best_survival": 0.018,
-    "pct_of_best": 0.61,
+    "dps": 336,
+    "survival": 0.018,
+    "best_dps": 876,
+    "best_survival": 0.021,
+    "pct_of_best": 0.383,
     "best_items": [
      "Berserker's Greaves",
-     "Blade of The Ruined King",
-     "Kraken Slayer",
+     "Axiom Arc",
+     "Hubris",
      "Profane Hydra",
-     "Guinsoo's Rageblade",
-     "Serylda's Grudge"
+     "Serylda's Grudge",
+     "Youmuu's Ghostblade"
     ],
     "best_augments": [
+     "Giant Slayer",
      "The Boom and the Bass",
-     "Mystic Punch",
-     "Dual Wield",
-     "Giant Slayer"
+     "Dashing",
+     "Heavy Is The Crown"
     ],
     "items_not_modeled": [],
     "whole_build": true
    }
   },
   {
-   "id": "annie-daycare-director",
+   "id": "annie-molten-shield-daycare",
    "champion": "Annie",
-   "title": "Tibbers' Babysitter Era",
-   "tagline": "Childcare by a child with fire included",
+   "title": "Molten Shield Daycare",
+   "tagline": "Childcare by a child, fire included",
    "augments": [
     {
      "name": "Group Hug",
@@ -2968,47 +2971,27 @@ window.COOK_DATA = {
       "Karma",
       "Janna",
       "Lulu",
-      "Nidalee"
+      "Ivern"
      ],
      "champion_is_best": false
     },
     {
-     "name": "Enchanting Butterflies",
-     "id": 3163,
-     "rarity": "Gold",
-     "text": "Healing or Shielding allied champions gathers Butterflies. After collecting Butterflies, damaging an enemy champion fires all of them to deal Magic damage.",
+     "name": "Overloaded",
+     "id": 2123,
+     "rarity": "Prismatic",
+     "text": "Using another Ability resets the cooldown of the chosen ability.",
      "core": true,
-     "icon": "icons/augments/enchanting-butterflies.png",
-     "win_rate": 0.5478,
-     "pick_rate": 0.0709,
-     "win_rank": 3,
+     "icon": "icons/augments/overloaded.png",
+     "win_rate": 0.4743,
+     "pick_rate": 0.1462,
+     "win_rank": 197,
      "best_champions": [
-      "Sona",
-      "Yuumi",
-      "Soraka",
-      "Seraphine",
-      "Senna",
-      "Janna"
-     ],
-     "champion_is_best": false
-    },
-    {
-     "name": "Sonic Boom",
-     "id": 1076,
-     "rarity": "Silver",
-     "text": "Buffing, Healing, or Shielding your ally deals damage and Slows enemies surrounding them.",
-     "core": true,
-     "icon": "icons/augments/sonic-boom.png",
-     "win_rate": 0.5153,
-     "pick_rate": 0.0319,
-     "win_rank": 46,
-     "best_champions": [
-      "Sona",
-      "Soraka",
-      "Yuumi",
-      "Seraphine",
-      "Nami",
-      "Senna"
+      "Ryze",
+      "Qiyana",
+      "TwistedFate",
+      "Smolder",
+      "Brand",
+      "Morgana"
      ],
      "champion_is_best": false
     },
@@ -3028,7 +3011,27 @@ window.COOK_DATA = {
       "Seraphine",
       "Karma",
       "Janna",
-      "Milio"
+      "Lulu"
+     ],
+     "champion_is_best": false
+    },
+    {
+     "name": "Searing Dawn",
+     "id": 1072,
+     "rarity": "Gold",
+     "text": "Your Abilities mark enemies, causing them to take additional magic damage from your ally's next Attack or Ability.",
+     "core": true,
+     "icon": "icons/augments/searing-dawn.png",
+     "win_rate": 0.4854,
+     "pick_rate": 0.032,
+     "win_rank": 158,
+     "best_champions": [
+      "Ashe",
+      "Morgana",
+      "AurelionSol",
+      "Seraphine",
+      "TwistedFate",
+      "Singed"
      ],
      "champion_is_best": false
     }
@@ -3042,10 +3045,23 @@ window.COOK_DATA = {
     "Dawncore",
     "Ionian Boots of Lucidity"
    ],
-   "why": "Molten Shield has a target nobody uses: Annie can cast it on an ally, handing them a shield, a burst of Move Speed and thorns that damage anyone who hits them, and Tibbers spawns wearing one too. With Group Hug rolled on Molten Shield, every cast shields two more allies, so one button is three shields, three speed boosts and three sets of thorns. Enchanting Butterflies gathers a Butterfly for every ally she shields, Sonic Boom makes each shield explode for damage and a Slow around that ally, and Sound Barrier hands every shielded teammate Move Speed and Ghost, so the moment Annie damages an enemy all the Butterflies fly out as magic damage. Moonstone Renewer chains each shield to yet another ally for one more Butterfly and boom, Staff of Flowing Water and Ardent Censer pay her and every shielded ally in Ability Power, Haste and Attack Speed, and Shurelya's Battlesong buffs the whole team for another round of booms. The point-and-click burst mage stops casting at enemies and becomes a shield bot whose damage comes out of her teammates.",
-   "play": "Stand behind the team and cast Molten Shield on whoever is about to get hit, then tag an enemy with Disintegrate or Incinerate to release the Butterflies. Save the Pyromania stun your shield casts build up for Tibbers.",
+   "why": "Annie stops bursting people and hands out fire shields to her whole team on repeat.",
+   "play": "Shield whoever is about to get hit, Disintegrate anyone, shield again. Every cast builds Pyromania, so keep the stun for Tibbers.",
    "chef": "2026-10-30",
-   "menu": "off",
+   "how": [
+    [
+     "Molten Shield",
+     "She can cast it on an ally: a shield, a burst of speed and thorns that burn anyone who hits them."
+    ],
+    [
+     "Augments",
+     "Group Hug, rolled on Molten Shield, shields two more allies per cast, and Overloaded on Molten Shield resets it every time she casts Disintegrate or Incinerate. Sound Barrier hands every shielded ally speed and Ghost, and Searing Dawn marks whoever her spells hit for the team to pop."
+    ],
+    [
+     "Items",
+     "Moonstone Renewer chains each shield to one more ally, Staff of Flowing Water and Ardent Censer pay every shielded teammate, and Shurelya's Battlesong and Dawncore make it all bigger."
+    ]
+   ],
    "champion_name": "Annie",
    "item_ids": [
     6617,
@@ -3056,25 +3072,25 @@ window.COOK_DATA = {
     3158
    ],
    "champion_icon": "icons/champions/1.png",
-   "champion_win_rate": 0.4987,
-   "champion_pick_rate": 0.0221,
-   "champion_win_rank": 70,
-   "core_win_rate": 0.527,
-   "tier": "Holds up",
+   "champion_win_rate": 0.4986,
+   "champion_pick_rate": 0.0222,
+   "champion_win_rank": 71,
+   "core_win_rate": 0.5011,
+   "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.0336,
+   "core_pick_rate": 0.0525,
    "sim": {
-    "dps": 183,
-    "survival": 0.013,
-    "best_dps": 938,
-    "best_survival": 0.015,
-    "pct_of_best": 0.196,
+    "dps": 128,
+    "survival": 0.042,
+    "best_dps": 753,
+    "best_survival": 0.035,
+    "pct_of_best": 0.171,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
      "Liandry's Torment",
-     "Lich Bane",
-     "Rabadon's Deathcap",
+     "Luden's Echo",
+     "Shadowflame",
      "Void Staff"
     ],
     "best_augments": [
@@ -3127,8 +3143,8 @@ window.COOK_DATA = {
       "Trundle",
       "Swain",
       "Aatrox",
-      "Maokai",
       "Chogath",
+      "Maokai",
       "Thresh"
      ],
      "champion_is_best": false
@@ -3146,9 +3162,9 @@ window.COOK_DATA = {
      "best_champions": [
       "Alistar",
       "Maokai",
+      "Rell",
       "Nautilus",
       "Thresh",
-      "Rell",
       "Galio"
      ],
      "champion_is_best": false
@@ -3210,7 +3226,7 @@ window.COOK_DATA = {
     3020
    ],
    "champion_icon": "icons/champions/154.png",
-   "champion_win_rate": 0.4602,
+   "champion_win_rate": 0.4603,
    "champion_pick_rate": 0.0157,
    "champion_win_rank": 156,
    "core_win_rate": 0.5041,
@@ -3218,24 +3234,24 @@ window.COOK_DATA = {
    "core_usual": 0,
    "core_pick_rate": 0.0944,
    "sim": {
-    "dps": 769,
-    "survival": 0.034,
-    "best_dps": 1452,
-    "best_survival": 0.067,
-    "pct_of_best": 0.53,
+    "dps": 588,
+    "survival": 0.067,
+    "best_dps": 1095,
+    "best_survival": 0.165,
+    "pct_of_best": 0.537,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
      "Liandry's Torment",
-     "Rabadon's Deathcap",
+     "Riftmaker",
      "Shadowflame",
      "Void Staff"
     ],
     "best_augments": [
-     "Eureka",
+     "Rite of Ascension",
      "Back To Basics",
-     "Heavy Is The Crown",
-     "Ominous Pact"
+     "Cruelty",
+     "Forged By The Master"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -3282,8 +3298,8 @@ window.COOK_DATA = {
       "Kayle",
       "Ekko",
       "Fizz",
-      "Kaisa",
-      "Gwen"
+      "Gwen",
+      "Kaisa"
      ],
      "champion_is_best": false
     },
@@ -3300,10 +3316,10 @@ window.COOK_DATA = {
      "best_champions": [
       "MissFortune",
       "Ezreal",
-      "Smolder",
       "Brand",
-      "Kaisa",
-      "TwistedFate"
+      "Smolder",
+      "TwistedFate",
+      "Kaisa"
      ],
      "champion_is_best": false
     },
@@ -3351,7 +3367,7 @@ window.COOK_DATA = {
     3020
    ],
    "champion_icon": "icons/champions/221.png",
-   "champion_win_rate": 0.4632,
+   "champion_win_rate": 0.4633,
    "champion_pick_rate": 0.0181,
    "champion_win_rank": 151,
    "core_win_rate": 0.4968,
@@ -3359,92 +3375,92 @@ window.COOK_DATA = {
    "core_usual": 0,
    "core_pick_rate": 0.2577,
    "sim": {
-    "dps": 412,
-    "survival": 0.016,
-    "best_dps": 1087,
-    "best_survival": 0.041,
-    "pct_of_best": 0.378,
+    "dps": 244,
+    "survival": 0.037,
+    "best_dps": 775,
+    "best_survival": 0.079,
+    "pct_of_best": 0.315,
     "best_items": [
      "Berserker's Greaves",
      "Blade of The Ruined King",
-     "The Collector",
      "Hexoptics C44",
      "Infinity Edge",
-     "Lord Dominik's Regards"
+     "Lord Dominik's Regards",
+     "Yun Tal Wildarrows"
     ],
     "best_augments": [
-     "Glass Cannon",
      "Bouncing Bees",
-     "Heavy Is The Crown",
-     "Giant Slayer"
+     "Glass Cannon",
+     "Giant Slayer",
+     "Big Shot"
     ],
     "items_not_modeled": [],
     "whole_build": true
    }
   },
   {
-   "id": "elise-revolving-door",
+   "id": "elise-cocoon-of-steel",
    "champion": "Elise",
-   "title": "Cocoon Maxxing",
-   "tagline": "Every spell resets the stun and the sky drops a comet",
+   "title": "Cocoon of Steel",
+   "tagline": "Every stun is a shield, a bigger health bar and a comet, then the spider walks in",
    "augments": [
     {
-     "name": "Overloaded",
-     "id": 2123,
+     "name": "Courage of the Colossus",
+     "id": 1018,
      "rarity": "Prismatic",
-     "text": "Using another Ability resets the cooldown of the chosen ability.",
+     "text": "Gain Shield after Immobilizing or Grounding an enemy champion.",
      "core": true,
-     "icon": "icons/augments/overloaded.png",
-     "win_rate": 0.4743,
-     "pick_rate": 0.1462,
-     "win_rank": 197,
+     "icon": "icons/augments/courage-of-the-colossus.png",
+     "win_rate": 0.496,
+     "pick_rate": 0.0855,
+     "win_rank": 109,
      "best_champions": [
-      "Ryze",
-      "Qiyana",
-      "TwistedFate",
-      "Smolder",
-      "Morgana",
-      "Brand"
-     ],
-     "champion_is_best": false
-    },
-    {
-     "name": "Ravenous Bind",
-     "id": 2077,
-     "rarity": "Gold",
-     "text": "Immobilizing or Grounding enemy champions with the chosen ability deals extra damage and heals you.",
-     "core": true,
-     "icon": "icons/augments/ravenous-bind.png",
-     "win_rate": 0.4967,
-     "pick_rate": 0.1812,
-     "win_rank": 107,
-     "best_champions": [
-      "Trundle",
-      "Swain",
-      "Aatrox",
+      "Leona",
+      "Thresh",
+      "Nautilus",
       "Maokai",
-      "Chogath",
-      "Thresh"
+      "Alistar",
+      "Galio"
      ],
      "champion_is_best": false
     },
     {
-     "name": "Echo Cast",
-     "id": 2062,
-     "rarity": "Prismatic",
-     "text": "Casting Your chosen ability sends a clone of the ability toward your mouse position and recasts it after 0.25 seconds.",
+     "name": "Soul Eater",
+     "id": 1375,
+     "rarity": "Gold",
+     "text": "Immobilizing an enemy champion grants 30 max Health. If taken as your second Augment, starts with Health.",
      "core": true,
-     "icon": "icons/augments/echo-cast.png",
-     "win_rate": 0.5183,
-     "pick_rate": 0.0743,
-     "win_rank": 37,
+     "icon": "icons/augments/soul-eater.png",
+     "win_rate": 0.5249,
+     "pick_rate": 0.0761,
+     "win_rank": 18,
      "best_champions": [
-      "TwistedFate",
-      "Hecarim",
-      "Lux",
-      "Sett",
-      "Darius",
-      "Blitzcrank"
+      "Thresh",
+      "Nautilus",
+      "Swain",
+      "Leona",
+      "Chogath",
+      "Alistar"
+     ],
+     "champion_is_best": false
+    },
+    {
+     "name": "Impassable",
+     "id": 1149,
+     "rarity": "Gold",
+     "text": "Gain the Aftershock and Glacial Augment Keystone Runes. Aftershock: After Immobilizing an enemy champion, gain defenses and later deal a burst of magic damage around you. Glacial Augment: Immobilizing an enemy champion will spawn 3 glacial rays that Slow nearby enemies and reduce their damage to your allies.",
+     "core": true,
+     "icon": "icons/augments/impassable.png",
+     "win_rate": 0.4825,
+     "pick_rate": 0.0418,
+     "win_rank": 170,
+     "best_champions": [
+      "Thresh",
+      "Nautilus",
+      "Alistar",
+      "Chogath",
+      "Leona",
+      "Maokai"
      ],
      "champion_is_best": false
     },
@@ -3461,9 +3477,9 @@ window.COOK_DATA = {
      "best_champions": [
       "Alistar",
       "Maokai",
+      "Rell",
       "Nautilus",
       "Thresh",
-      "Rell",
       "Galio"
      ],
      "champion_is_best": false
@@ -3471,67 +3487,66 @@ window.COOK_DATA = {
    ],
    "core": 4,
    "items": [
-    "Rylai's Crystal Scepter",
-    "Liandry's Torment",
-    "Malignance",
-    "Riftmaker",
-    "Cosmic Drive",
-    "Ionian Boots of Lucidity"
+    "Ionian Boots of Lucidity",
+    "Winter's Approach",
+    "Heartsteel",
+    "Spirit Visage",
+    "Jak'Sho, The Protean",
+    "Unending Despair"
    ],
-   "why": "Elise stops assassinating and becomes a Cocoon turret.",
+   "why": "Elise skips every Ability Power item and farms her tank stats off Cocoon before diving in as a spider.",
    "how": [
     [
      "Cocoon",
-     "A long-range stun in human form. Swapping forms counts as casting a spell, so she has more casts than anyone."
+     "Her long-range Human Form stun is the only immobilize in her kit, so it sets off every augment here."
     ],
     [
      "Augments",
-     "Overloaded on Cocoon resets it whenever she casts another ability, and Echo Cast sends a clone to throw a second Cocoon. Each stun triggers Ravenous Bind for damage and healing and Cruelty for a comet."
+     "Each Cocoon gives a Courage of the Colossus shield, permanent Health from Soul Eater and Impassable's Aftershock defenses. Cruelty drops a comet that scales with her max Health."
     ],
     [
      "Items",
-     "Rylai's, Liandry's and Malignance add slows and burns, and Riftmaker heals her through it."
+     "Winter's Approach becomes Fimbulwinter and shields her again on every immobilize, and Spirit Visage makes every shield bigger. Heartsteel, Jak'Sho and Unending Despair add the Health and resistances."
     ]
    ],
-   "play": "Cocoon, cast any spell or swap form, Cocoon again.",
+   "play": "Max Cocoon first and never dive before it lands. Once it hits, swap to Spider Form, Rappel onto the target and brawl while the shields are up.",
    "chef": "2026-11-02",
-   "menu": "off",
    "champion_name": "Elise",
    "item_ids": [
-    3116,
-    6653,
-    3118,
-    4633,
-    4629,
-    3158
+    3158,
+    3119,
+    3084,
+    3065,
+    6665,
+    2502
    ],
    "champion_icon": "icons/champions/60.png",
-   "champion_win_rate": 0.4748,
-   "champion_pick_rate": 0.0114,
-   "champion_win_rank": 132,
-   "core_win_rate": 0.4954,
+   "champion_win_rate": 0.475,
+   "champion_pick_rate": 0.0115,
+   "champion_win_rank": 131,
+   "core_win_rate": 0.4989,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.1215,
+   "core_pick_rate": 0.0719,
    "sim": {
-    "dps": 301,
-    "survival": 0.035,
-    "best_dps": 998,
-    "best_survival": 0.017,
-    "pct_of_best": 0.302,
+    "dps": 101,
+    "survival": 0.32,
+    "best_dps": 835,
+    "best_survival": 0.039,
+    "pct_of_best": 0.121,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
      "Liandry's Torment",
      "Lich Bane",
-     "Rabadon's Deathcap",
+     "Shadowflame",
      "Void Staff"
     ],
     "best_augments": [
-     "Overloaded",
+     "Forged By The Master",
      "Glass Cannon",
-     "Marksmage",
-     "Forged By The Master"
+     "Skilled Sniper",
+     "Giant Slayer"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -3555,8 +3570,8 @@ window.COOK_DATA = {
      "win_rank": 219,
      "best_champions": [
       "Sett",
-      "Hecarim",
       "Darius",
+      "Hecarim",
       "Garen",
       "Lillia",
       "Trundle"
@@ -3649,30 +3664,30 @@ window.COOK_DATA = {
    "champion_icon": "icons/champions/69.png",
    "champion_win_rate": 0.4591,
    "champion_pick_rate": 0.0199,
-   "champion_win_rank": 160,
+   "champion_win_rank": 159,
    "core_win_rate": 0.4984,
    "tier": "Pure troll",
    "core_usual": 0,
    "core_pick_rate": 0.0843,
    "sim": {
-    "dps": 287,
-    "survival": 0.019,
-    "best_dps": 1254,
-    "best_survival": 0.015,
-    "pct_of_best": 0.229,
+    "dps": 170,
+    "survival": 0.091,
+    "best_dps": 1055,
+    "best_survival": 0.103,
+    "pct_of_best": 0.161,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
      "Liandry's Torment",
+     "Rod of Ages",
      "Shadowflame",
-     "Stormsurge",
      "Void Staff"
     ],
     "best_augments": [
      "Back To Basics",
      "Glass Cannon",
      "Giant Slayer",
-     "Jeweled Gauntlet"
+     "From Downtown"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -3738,8 +3753,8 @@ window.COOK_DATA = {
       "Kaisa",
       "Teemo",
       "Ekko",
-      "Hecarim",
       "TahmKench",
+      "Hecarim",
       "Katarina"
      ],
      "champion_is_best": false
@@ -3788,32 +3803,32 @@ window.COOK_DATA = {
     3302
    ],
    "champion_icon": "icons/champions/268.png",
-   "champion_win_rate": 0.4734,
-   "champion_pick_rate": 0.0259,
+   "champion_win_rate": 0.4737,
+   "champion_pick_rate": 0.0261,
    "champion_win_rank": 136,
    "core_win_rate": 0.51,
    "tier": "Pure troll",
    "core_usual": 0,
    "core_pick_rate": 0.2063,
    "sim": {
-    "dps": 865,
-    "survival": 0.051,
-    "best_dps": 1223,
-    "best_survival": 0.017,
-    "pct_of_best": 0.707,
+    "dps": 391,
+    "survival": 0.059,
+    "best_dps": 994,
+    "best_survival": 0.064,
+    "pct_of_best": 0.394,
     "best_items": [
      "Sorcerer's Shoes",
-     "Lich Bane",
-     "Nashor's Tooth",
+     "Blackfire Torch",
+     "Liandry's Torment",
      "Rabadon's Deathcap",
      "Shadowflame",
      "Void Staff"
     ],
     "best_augments": [
      "Back To Basics",
-     "Heavy Is The Crown",
      "Glass Cannon",
-     "Rite of Ascension"
+     "Giant Slayer",
+     "Heavy Is The Crown"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -3879,8 +3894,8 @@ window.COOK_DATA = {
       "Yasuo",
       "Yone",
       "Nautilus",
-      "Mordekaiser",
       "Rumble",
+      "Mordekaiser",
       "Karma"
      ],
      "champion_is_best": false
@@ -3929,32 +3944,32 @@ window.COOK_DATA = {
     3111
    ],
    "champion_icon": "icons/champions/34.png",
-   "champion_win_rate": 0.448,
-   "champion_pick_rate": 0.0208,
+   "champion_win_rate": 0.4481,
+   "champion_pick_rate": 0.0209,
    "champion_win_rank": 170,
    "core_win_rate": 0.5107,
    "tier": "Pure troll",
    "core_usual": 0,
    "core_pick_rate": 0.0843,
    "sim": {
-    "dps": 332,
-    "survival": 0.235,
-    "best_dps": 922,
-    "best_survival": 0.017,
-    "pct_of_best": 0.36,
+    "dps": 186,
+    "survival": 0.492,
+    "best_dps": 750,
+    "best_survival": 0.124,
+    "pct_of_best": 0.248,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
      "Liandry's Torment",
      "Luden's Echo",
-     "Rabadon's Deathcap",
+     "Rod of Ages",
      "Void Staff"
     ],
     "best_augments": [
      "Back To Basics",
      "Glass Cannon",
      "Giant Slayer",
-     "Skilled Sniper"
+     "Forged By The Master"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -3980,8 +3995,8 @@ window.COOK_DATA = {
       "Ashe",
       "Teemo",
       "Katarina",
-      "Twitch",
       "Kayle",
+      "Twitch",
       "Jinx"
      ],
      "champion_is_best": false
@@ -4020,9 +4035,9 @@ window.COOK_DATA = {
       "Yasuo",
       "Yone",
       "Hecarim",
-      "Fiora",
       "Ezreal",
-      "Ekko"
+      "Ekko",
+      "Fiora"
      ],
      "champion_is_best": false
     },
@@ -4083,7 +4098,7 @@ window.COOK_DATA = {
     3006
    ],
    "champion_icon": "icons/champions/33.png",
-   "champion_win_rate": 0.4616,
+   "champion_win_rate": 0.4617,
    "champion_pick_rate": 0.016,
    "champion_win_rank": 153,
    "core_win_rate": 0.5184,
@@ -4091,24 +4106,24 @@ window.COOK_DATA = {
    "core_usual": 0,
    "core_pick_rate": 0.3025,
    "sim": {
-    "dps": 411,
-    "survival": 0.01,
-    "best_dps": 763,
-    "best_survival": 0.012,
-    "pct_of_best": 0.539,
+    "dps": 132,
+    "survival": 0.015,
+    "best_dps": 631,
+    "best_survival": 0.013,
+    "pct_of_best": 0.209,
     "best_items": [
      "Sorcerer's Shoes",
+     "Blackfire Torch",
      "Liandry's Torment",
-     "Lich Bane",
-     "Rabadon's Deathcap",
+     "Shadowflame",
      "Stormsurge",
      "Void Staff"
     ],
     "best_augments": [
      "Slime Time",
-     "The Boom and the Bass",
      "Forged By The Master",
-     "Giant Slayer"
+     "Giant Slayer",
+     "FireFox"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -4155,8 +4170,8 @@ window.COOK_DATA = {
       "Caitlyn",
       "Jinx",
       "Twitch",
-      "Tristana",
-      "Yasuo"
+      "Yasuo",
+      "Tristana"
      ],
      "champion_is_best": false
     },
@@ -4237,32 +4252,32 @@ window.COOK_DATA = {
     6675
    ],
    "champion_icon": "icons/champions/85.png",
-   "champion_win_rate": 0.4515,
-   "champion_pick_rate": 0.0205,
+   "champion_win_rate": 0.4512,
+   "champion_pick_rate": 0.0206,
    "champion_win_rank": 167,
    "core_win_rate": 0.481,
    "tier": "Pure troll",
    "core_usual": 0,
    "core_pick_rate": 0.1738,
    "sim": {
-    "dps": 374,
-    "survival": 0.014,
-    "best_dps": 989,
-    "best_survival": 0.013,
-    "pct_of_best": 0.378,
+    "dps": 218,
+    "survival": 0.03,
+    "best_dps": 761,
+    "best_survival": 0.096,
+    "pct_of_best": 0.287,
     "best_items": [
      "Sorcerer's Shoes",
+     "Blackfire Torch",
      "Liandry's Torment",
      "Lich Bane",
-     "Nashor's Tooth",
-     "Rabadon's Deathcap",
+     "Shadowflame",
      "Void Staff"
     ],
     "best_augments": [
      "Glass Cannon",
-     "Heavy Is The Crown",
-     "Marksmage",
-     "Forged By The Master"
+     "Giant Slayer",
+     "Forged By The Master",
+     "En Passant"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -4309,8 +4324,8 @@ window.COOK_DATA = {
       "Hecarim",
       "Lux",
       "Sett",
-      "Darius",
-      "Blitzcrank"
+      "Blitzcrank",
+      "Darius"
      ],
      "champion_is_best": false
     },
@@ -4327,9 +4342,9 @@ window.COOK_DATA = {
      "best_champions": [
       "Alistar",
       "Maokai",
+      "Rell",
       "Nautilus",
       "Thresh",
-      "Rell",
       "Galio"
      ],
      "champion_is_best": false
@@ -4391,7 +4406,7 @@ window.COOK_DATA = {
     3020
    ],
    "champion_icon": "icons/champions/497.png",
-   "champion_win_rate": 0.4811,
+   "champion_win_rate": 0.4812,
    "champion_pick_rate": 0.0099,
    "champion_win_rank": 119,
    "core_win_rate": 0.4966,
@@ -4399,24 +4414,24 @@ window.COOK_DATA = {
    "core_usual": 0,
    "core_pick_rate": 0.0518,
    "sim": {
-    "dps": 446,
-    "survival": 0.017,
-    "best_dps": 884,
-    "best_survival": 0.021,
-    "pct_of_best": 0.505,
+    "dps": 351,
+    "survival": 0.039,
+    "best_dps": 868,
+    "best_survival": 0.051,
+    "pct_of_best": 0.404,
     "best_items": [
      "Sorcerer's Shoes",
-     "Lich Bane",
-     "Nashor's Tooth",
-     "Rabadon's Deathcap",
+     "Blackfire Torch",
+     "Liandry's Torment",
+     "Shadowflame",
      "Stormsurge",
      "Void Staff"
     ],
     "best_augments": [
-     "Ultimate Awakening",
+     "Rite of Ascension",
+     "Forged By The Master",
      "Slime Time",
-     "Giant Slayer",
-     "Heavy Is The Crown"
+     "Giant Slayer"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -4442,8 +4457,8 @@ window.COOK_DATA = {
       "Kaisa",
       "Teemo",
       "Ekko",
-      "Hecarim",
       "TahmKench",
+      "Hecarim",
       "Katarina"
      ],
      "champion_is_best": false
@@ -4483,8 +4498,8 @@ window.COOK_DATA = {
       "Qiyana",
       "TwistedFate",
       "Smolder",
-      "Morgana",
-      "Brand"
+      "Brand",
+      "Morgana"
      ],
      "champion_is_best": false
     },
@@ -4500,8 +4515,8 @@ window.COOK_DATA = {
      "win_rank": 70,
      "best_champions": [
       "Brand",
-      "Teemo",
       "Morgana",
+      "Teemo",
       "MissFortune",
       "Malzahar",
       "Ashe"
@@ -4545,32 +4560,32 @@ window.COOK_DATA = {
     3020
    ],
    "champion_icon": "icons/champions/20.png",
-   "champion_win_rate": 0.459,
-   "champion_pick_rate": 0.0228,
+   "champion_win_rate": 0.4589,
+   "champion_pick_rate": 0.0229,
    "champion_win_rank": 161,
    "core_win_rate": 0.5035,
    "tier": "Pure troll",
    "core_usual": 0,
    "core_pick_rate": 0.2757,
    "sim": {
-    "dps": 277,
-    "survival": 0.023,
-    "best_dps": 702,
-    "best_survival": 0.035,
-    "pct_of_best": 0.395,
+    "dps": 150,
+    "survival": 0.056,
+    "best_dps": 683,
+    "best_survival": 0.161,
+    "pct_of_best": 0.219,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
      "Liandry's Torment",
-     "Nashor's Tooth",
+     "Rabadon's Deathcap",
      "Stormsurge",
      "Void Staff"
     ],
     "best_augments": [
-     "En Passant",
+     "Rite of Ascension",
+     "Cruelty",
      "Forged By The Master",
-     "Slime Time",
-     "Giant Slayer"
+     "Slime Time"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -4594,8 +4609,8 @@ window.COOK_DATA = {
      "win_rank": 177,
      "best_champions": [
       "Hecarim",
-      "Ashe",
       "Teemo",
+      "Ashe",
       "MasterYi",
       "Karthus",
       "Trundle"
@@ -4637,8 +4652,8 @@ window.COOK_DATA = {
       "Swain",
       "Vladimir",
       "Trundle",
-      "Yuumi",
-      "Soraka"
+      "Soraka",
+      "Yuumi"
      ],
      "champion_is_best": false
     },
@@ -4699,32 +4714,32 @@ window.COOK_DATA = {
     3020
    ],
    "champion_icon": "icons/champions/19.png",
-   "champion_win_rate": 0.4897,
-   "champion_pick_rate": 0.022,
+   "champion_win_rate": 0.4894,
+   "champion_pick_rate": 0.0222,
    "champion_win_rank": 98,
    "core_win_rate": 0.4988,
    "tier": "Pure troll",
    "core_usual": 0,
    "core_pick_rate": 0.2729,
    "sim": {
-    "dps": 462,
-    "survival": 0.02,
-    "best_dps": 1294,
-    "best_survival": 0.035,
-    "pct_of_best": 0.357,
+    "dps": 292,
+    "survival": 0.055,
+    "best_dps": 738,
+    "best_survival": 0.028,
+    "pct_of_best": 0.396,
     "best_items": [
      "Berserker's Greaves",
+     "Axiom Arc",
      "Blade of The Ruined King",
      "The Collector",
      "Kraken Slayer",
-     "Guinsoo's Rageblade",
      "Serylda's Grudge"
     ],
     "best_augments": [
+     "The Boom and the Bass",
+     "RISE",
      "Third Times the Harm",
-     "Tickle Monster",
-     "Scopiest Weapons",
-     "Dual Wield"
+     "Forged By The Master"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -4812,7 +4827,7 @@ window.COOK_DATA = {
       "AurelionSol",
       "Ryze",
       "Trundle",
-      "LeeSin"
+      "Gwen"
      ],
      "champion_is_best": false
     }
@@ -4853,32 +4868,32 @@ window.COOK_DATA = {
     3158
    ],
    "champion_icon": "icons/champions/429.png",
-   "champion_win_rate": 0.4853,
+   "champion_win_rate": 0.4855,
    "champion_pick_rate": 0.0223,
-   "champion_win_rank": 110,
+   "champion_win_rank": 109,
    "core_win_rate": 0.487,
    "tier": "Pure troll",
    "core_usual": 0,
    "core_pick_rate": 0.1876,
    "sim": {
-    "dps": 244,
-    "survival": 0.015,
-    "best_dps": 1064,
-    "best_survival": 0.04,
-    "pct_of_best": 0.23,
+    "dps": 127,
+    "survival": 0.044,
+    "best_dps": 623,
+    "best_survival": 0.083,
+    "pct_of_best": 0.203,
     "best_items": [
      "Berserker's Greaves",
-     "Blade of The Ruined King",
+     "Hexoptics C44",
      "Infinity Edge",
      "Kraken Slayer",
      "Lord Dominik's Regards",
      "Yun Tal Wildarrows"
     ],
     "best_augments": [
-     "Dual Wield",
+     "En Passant",
+     "Triggered Inferno",
      "Heavy Is The Crown",
-     "Glass Cannon",
-     "Double Tap"
+     "Giant Slayer"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -4888,25 +4903,25 @@ window.COOK_DATA = {
    "id": "masteryi-aura-farming",
    "champion": "MasterYi",
    "title": "Aura Farming",
-   "tagline": "He sits down. He closes his eyes. The enemy team dies.",
+   "tagline": "He sits down, he catches fire, and the enemy team melts",
    "augments": [
     {
-     "name": "Circle of Death",
-     "id": 1015,
-     "rarity": "Prismatic",
-     "text": "Your healing and Health Regen deal 70% of the value magic damage to the nearest enemy champion.",
+     "name": "Bread And Jam",
+     "id": 1150,
+     "rarity": "Gold",
+     "text": "Your W gains 100 Ability Haste.",
      "core": true,
-     "icon": "icons/augments/circle-of-death.png",
-     "win_rate": 0.5227,
-     "pick_rate": 0.084,
-     "win_rank": 27,
+     "icon": "icons/augments/bread-and-jam.png",
+     "win_rate": 0.4712,
+     "pick_rate": 0.1702,
+     "win_rank": 203,
      "best_champions": [
-      "DrMundo",
-      "Swain",
+      "Kaisa",
+      "Morgana",
+      "Khazix",
+      "Sett",
       "Vladimir",
-      "Trundle",
-      "Yuumi",
-      "Soraka"
+      "Shaco"
      ],
      "champion_is_best": false
     },
@@ -4926,113 +4941,112 @@ window.COOK_DATA = {
       "Varus",
       "FiddleSticks",
       "Vladimir",
-      "Nunu"
+      "Galio"
      ],
      "champion_is_best": false
     },
     {
-     "name": "Mosh Monster",
-     "id": 3053,
-     "rarity": "Prismatic",
-     "text": "Casting the chosen ability grants bonus Health and Slows nearby enemies for the duration of the chosen abilityGetting a takedown permanently increases this effect.",
+     "name": "Pressure Cooker",
+     "id": 2102,
+     "rarity": "Gold",
+     "text": "Surrounds you in flames, causing you to apply a Burn every second to enemy champions within 300 units for 3 seconds that deals magic damage equal to 0.5% of your maximum health per second.",
      "core": true,
-     "icon": "icons/augments/mosh-monster.png",
-     "win_rate": 0.4862,
-     "pick_rate": 0.0214,
-     "win_rank": 154,
+     "icon": "icons/augments/pressure-cooker.png",
+     "win_rate": 0.5052,
+     "pick_rate": 0.1128,
+     "win_rank": 79,
      "best_champions": [
       "DrMundo",
-      "Aatrox",
-      "Singed",
-      "FiddleSticks",
-      "Volibear",
-      "Nasus"
+      "TahmKench",
+      "Swain",
+      "Chogath",
+      "Nautilus",
+      "Leona"
      ],
      "champion_is_best": false
     },
     {
-     "name": "Overloaded",
-     "id": 2123,
-     "rarity": "Prismatic",
-     "text": "Using another Ability resets the cooldown of the chosen ability.",
+     "name": "Porcupine",
+     "id": 2139,
+     "rarity": "Gold",
+     "text": "Taking damage from champions builds up a burst of needles that fly out of you, dealing damage and slowing nearby enemies.",
      "core": true,
-     "icon": "icons/augments/overloaded.png",
-     "win_rate": 0.4743,
-     "pick_rate": 0.1462,
-     "win_rank": 197,
+     "icon": "icons/augments/porcupine.png",
+     "win_rate": 0.4886,
+     "pick_rate": 0.0592,
+     "win_rank": 145,
      "best_champions": [
-      "Ryze",
-      "Qiyana",
-      "TwistedFate",
-      "Smolder",
-      "Morgana",
-      "Brand"
+      "DrMundo",
+      "Sion",
+      "TahmKench",
+      "Leona",
+      "Thresh",
+      "Nautilus"
      ],
      "champion_is_best": false
     }
    ],
    "core": 4,
    "items": [
-    "Spirit Visage",
+    "Sunfire Aegis",
     "Unending Despair",
-    "Warmog's Armor",
-    "Riftmaker",
+    "Abyssal Mask",
+    "Frozen Heart",
     "Jak'Sho, The Protean",
     "Mercury's Treads"
    ],
-   "why": "Master Yi never attacks. He sits in the middle of the enemy team and Meditates until they're gone.",
+   "why": "Master Yi never attacks: he sits in the middle of the enemy team and Meditates while his own aura burns them down.",
    "how": [
     [
      "Meditate",
-     "A self-heal, a channel and damage reduction in one button. Every piece below hooks into one of those."
+     "A heal, a channel and damage reduction in one button. With 160 Ability Haste its cooldown is shorter than its 4-second channel, so it's ready again the moment he stands up."
     ],
     [
      "Augments",
-     "Circle of Death turns his healing into damage and Don't Change the Channel shields him every second he sits. Mosh Monster, rolled on Meditate, slows everyone around him, and Overloaded on Meditate resets it every time he casts another ability."
+     "Bread And Jam gives Meditate 100 Ability Haste and Don't Change the Channel shields him every second he sits. Pressure Cooker burns everyone around him for a slice of his max Health every second, and Porcupine fires the damage he soaks back out as a slowing burst."
     ],
     [
      "Items",
-     "Spirit Visage makes every heal bigger, so every hit gets bigger too. Warmog's, Unending Despair and Jak'Sho keep him seated."
+     "Sunfire Aegis and Unending Despair hit everyone around him too, Abyssal Mask makes all that magic damage land harder, and Frozen Heart and Jak'Sho keep him seated."
     ]
    ],
-   "play": "Walk into the middle of the fight and press W. Press Q or E to reset it, press W again. Never right-click a champion.",
+   "play": "Walk into the middle of the fight and press W. Stand up, press W again, and never right-click a champion.",
    "chef": "2026-11-12",
-   "menu": "off",
    "champion_name": "Master Yi",
    "item_ids": [
-    3065,
+    3068,
     2502,
-    3083,
-    4633,
+    8020,
+    3110,
     6665,
     3111
    ],
    "champion_icon": "icons/champions/11.png",
-   "champion_win_rate": 0.5425,
-   "champion_pick_rate": 0.1124,
+   "champion_win_rate": 0.5421,
+   "champion_pick_rate": 0.1121,
    "champion_win_rank": 8,
-   "core_win_rate": 0.498,
+   "core_win_rate": 0.4935,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.074,
+   "core_pick_rate": 0.0966,
    "sim": {
-    "dps": 119,
-    "survival": 0.117,
-    "best_dps": 1200,
-    "best_survival": 0.125,
-    "pct_of_best": 0.099,
+    "dps": 52,
+    "survival": 0.528,
+    "best_dps": 774,
+    "best_survival": 0.203,
+    "pct_of_best": 0.068,
     "best_items": [
      "Berserker's Greaves",
+     "Axiom Arc",
      "Blade of The Ruined King",
      "The Collector",
      "Kraken Slayer",
-     "Guinsoo's Rageblade",
      "Serylda's Grudge"
     ],
     "best_augments": [
+     "Scopiest Weapons",
      "Third Times the Harm",
      "Tickle Monster",
-     "Scopiest Weapons",
      "Dual Wield"
     ],
     "items_not_modeled": [],
@@ -5061,7 +5075,7 @@ window.COOK_DATA = {
       "Caitlyn",
       "Yone",
       "Twitch",
-      "Tristana"
+      "Yasuo"
      ],
      "champion_is_best": false
     },
@@ -5119,8 +5133,8 @@ window.COOK_DATA = {
       "Ashe",
       "Teemo",
       "Katarina",
-      "Twitch",
       "Kayle",
+      "Twitch",
       "Jinx"
      ],
      "champion_is_best": false
@@ -5171,24 +5185,24 @@ window.COOK_DATA = {
    "core_usual": 0,
    "core_pick_rate": 0.1737,
    "sim": {
-    "dps": 703,
-    "survival": 0.015,
-    "best_dps": 1213,
-    "best_survival": 0.021,
-    "pct_of_best": 0.58,
+    "dps": 269,
+    "survival": 0.022,
+    "best_dps": 803,
+    "best_survival": 0.032,
+    "pct_of_best": 0.335,
     "best_items": [
      "Sorcerer's Shoes",
-     "Lich Bane",
-     "Nashor's Tooth",
-     "Rabadon's Deathcap",
+     "Blackfire Torch",
+     "Liandry's Torment",
      "Shadowflame",
+     "Stormsurge",
      "Void Staff"
     ],
     "best_augments": [
      "Eureka",
-     "Archmage",
+     "Giant Slayer",
      "Back To Basics",
-     "Jeweled Gauntlet"
+     "Archmage"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -5198,7 +5212,7 @@ window.COOK_DATA = {
    "id": "kindred-healing-the-opps",
    "champion": "Kindred",
    "title": "Healing The Opps",
-   "tagline": "Nobody dies on Kindred's watch. Not even the enemy team.",
+   "tagline": "Nobody dies on Kindred's watch, not even the enemy team",
    "augments": [
     {
      "name": "Ultimate Revolution",
@@ -5221,62 +5235,62 @@ window.COOK_DATA = {
      "champion_is_best": false
     },
     {
-     "name": "Stuck In Here With Me",
-     "id": 1413,
-     "rarity": "Prismatic",
-     "text": "After using your Ultimate, gain damage reduction for 2 seconds, after which you Taunt enemies inside for 2 seconds. Gain 30 Ultimate Ability Haste.",
+     "name": "Ultimate Recursion",
+     "id": 3055,
+     "rarity": "Silver",
+     "text": "Gain Ultimate Ability Haste.",
      "core": true,
-     "icon": "icons/augments/stuck-in-here-with-me.png",
-     "win_rate": 0.4754,
-     "pick_rate": 0.051,
-     "win_rank": 193,
+     "icon": "icons/augments/ultimate-recursion.png",
+     "win_rate": 0.4662,
+     "pick_rate": 0.4062,
+     "win_rank": 214,
      "best_champions": [
-      "Malphite",
-      "Swain",
-      "JarvanIV",
-      "DrMundo",
-      "Blitzcrank",
-      "Sett"
-     ],
-     "champion_is_best": false
-    },
-    {
-     "name": "Ethereal Weapon",
-     "id": 1029,
-     "rarity": "Gold",
-     "text": "Your Abilities apply On-Hit effects. 1 second Cooldown per target.",
-     "core": true,
-     "icon": "icons/augments/ethereal-weapon.png",
-     "win_rate": 0.5091,
-     "pick_rate": 0.4901,
-     "win_rank": 63,
-     "best_champions": [
-      "Kaisa",
       "Teemo",
-      "Ekko",
-      "Hecarim",
-      "TahmKench",
-      "Katarina"
+      "Karthus",
+      "Ashe",
+      "Malphite",
+      "Ezreal",
+      "Lucian"
      ],
      "champion_is_best": false
     },
     {
-     "name": "Mystic Punch",
-     "id": 1058,
+     "name": "Ultimate Awakening",
+     "id": 1349,
      "rarity": "Prismatic",
-     "text": "On-Hit reduce the cooldown of your abilities by 1.25 seconds.",
+     "text": "Gain 30 Ultimate Ability Haste. After using your Ultimate, refresh your basic abilities and gain 300 basic ability haste for 15s. (20s Cooldown)",
      "core": true,
-     "icon": "icons/augments/mystic-punch.png",
-     "win_rate": 0.5234,
-     "pick_rate": 0.3129,
-     "win_rank": 22,
+     "icon": "icons/augments/ultimate-awakening.png",
+     "win_rate": 0.48,
+     "pick_rate": 0.2172,
+     "win_rank": 177,
      "best_champions": [
-      "Yasuo",
-      "MasterYi",
-      "Yone",
       "Hecarim",
-      "Fiora",
-      "XinZhao"
+      "Teemo",
+      "Ashe",
+      "MasterYi",
+      "Karthus",
+      "Trundle"
+     ],
+     "champion_is_best": false
+    },
+    {
+     "name": "Salvation",
+     "id": 3039,
+     "rarity": "Gold",
+     "text": "Taking damage that would reduce your Health below % releases a shockwave which damages and Knocks Back nearby enemies and restores health to all allied champions in a large area around you.",
+     "core": true,
+     "icon": "icons/augments/salvation.png",
+     "win_rate": 0.5194,
+     "pick_rate": 0.1278,
+     "win_rank": 34,
+     "best_champions": [
+      "AurelionSol",
+      "Sona",
+      "Thresh",
+      "Yasuo",
+      "Singed",
+      "Morgana"
      ],
      "champion_is_best": false
     }
@@ -5290,7 +5304,7 @@ window.COOK_DATA = {
     "Spirit Visage",
     "Ionian Boots of Lucidity"
    ],
-   "why": "Kindred plays full support, drops Lamb's Respite on everyone twice per fight and heals the enemies right along with their own team.",
+   "why": "Kindred plays full support and drops Lamb's Respite twice per fight, healing the enemies right along with their own team.",
    "how": [
     [
      "Lamb's Respite",
@@ -5298,16 +5312,15 @@ window.COOK_DATA = {
     ],
     [
      "Augments",
-     "Ultimate Revolution casts it twice and Stuck In Here With Me taunts the enemies so they stay in the zone. Ethereal Weapon makes her abilities apply on-hit, and each on-hit triggers Mystic Punch to cut the cooldowns, R included."
+     "Ultimate Revolution casts it twice, Ultimate Recursion and Ultimate Awakening add 80 Ultimate Haste, and Salvation knocks enemies back and heals the whole team when Kindred drops below half Health."
     ],
     [
      "Items",
-     "Redemption, Moonstone Renewer and Dawncore are pure support healing. Malignance adds Ultimate Haste, so the zone is up all the time."
+     "Redemption, Moonstone Renewer and Dawncore are pure support healing. Malignance brings Ultimate Haste to 100, so the zone comes back twice as fast."
     ]
    ],
-   "play": "Wait for a big fight, press R in the middle of all ten champions, then press it again. Nobody leaves, nobody dies, everybody heals.",
+   "play": "Wait for a big fight, press R in the middle of all ten champions, then press it again. Nobody dies, everybody heals.",
    "chef": "2026-11-16",
-   "menu": "off",
    "champion_name": "Kindred",
    "item_ids": [
     3107,
@@ -5318,32 +5331,32 @@ window.COOK_DATA = {
     3158
    ],
    "champion_icon": "icons/champions/203.png",
-   "champion_win_rate": 0.4651,
-   "champion_pick_rate": 0.0339,
+   "champion_win_rate": 0.4652,
+   "champion_pick_rate": 0.034,
    "champion_win_rank": 149,
-   "core_win_rate": 0.4924,
+   "core_win_rate": 0.4818,
    "tier": "Pure troll",
    "core_usual": 0,
-   "core_pick_rate": 0.2635,
+   "core_pick_rate": 0.2378,
    "sim": {
-    "dps": 128,
-    "survival": 0.013,
-    "best_dps": 1123,
-    "best_survival": 0.046,
-    "pct_of_best": 0.114,
+    "dps": 68,
+    "survival": 0.087,
+    "best_dps": 739,
+    "best_survival": 0.067,
+    "pct_of_best": 0.091,
     "best_items": [
      "Berserker's Greaves",
      "Blade of The Ruined King",
-     "The Collector",
+     "Hexoptics C44",
      "Infinity Edge",
      "Lord Dominik's Regards",
      "Yun Tal Wildarrows"
     ],
     "best_augments": [
      "Dual Wield",
-     "Heavy Is The Crown",
      "Glass Cannon",
-     "Tap Dancer"
+     "Giant Slayer",
+     "Big Shot"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -5369,8 +5382,8 @@ window.COOK_DATA = {
       "Trundle",
       "Swain",
       "Aatrox",
-      "Maokai",
       "Chogath",
+      "Maokai",
       "Thresh"
      ],
      "champion_is_best": true
@@ -5390,8 +5403,8 @@ window.COOK_DATA = {
       "Swain",
       "Vladimir",
       "Trundle",
-      "Yuumi",
-      "Soraka"
+      "Soraka",
+      "Yuumi"
      ],
      "champion_is_best": true
     },
@@ -5410,8 +5423,8 @@ window.COOK_DATA = {
       "JarvanIV",
       "Anivia",
       "Ornn",
-      "Taliyah",
-      "Azir"
+      "Azir",
+      "Taliyah"
      ],
      "champion_is_best": true
     },
@@ -5472,19 +5485,19 @@ window.COOK_DATA = {
     3158
    ],
    "champion_icon": "icons/champions/48.png",
-   "champion_win_rate": 0.5066,
-   "champion_pick_rate": 0.095,
-   "champion_win_rank": 51,
+   "champion_win_rate": 0.5068,
+   "champion_pick_rate": 0.0956,
+   "champion_win_rank": 50,
    "core_win_rate": 0.5107,
    "tier": "Pure troll",
    "core_usual": 3,
    "core_pick_rate": 0.2432,
    "sim": {
-    "dps": 302,
-    "survival": 0.033,
-    "best_dps": 1258,
-    "best_survival": 0.039,
-    "pct_of_best": 0.241,
+    "dps": 137,
+    "survival": 0.077,
+    "best_dps": 783,
+    "best_survival": 0.05,
+    "pct_of_best": 0.175,
     "best_items": [
      "Berserker's Greaves",
      "Blade of The Ruined King",
@@ -5494,10 +5507,10 @@ window.COOK_DATA = {
      "Serylda's Grudge"
     ],
     "best_augments": [
-     "Third Times the Harm",
+     "Scopiest Weapons",
+     "Scopier Weapons",
      "Dual Wield",
-     "Tap Dancer",
-     "Scopiest Weapons"
+     "Third Times the Harm"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -5524,8 +5537,8 @@ window.COOK_DATA = {
       "Qiyana",
       "TwistedFate",
       "Smolder",
-      "Morgana",
-      "Brand"
+      "Brand",
+      "Morgana"
      ],
      "champion_is_best": false
     },
@@ -5561,8 +5574,8 @@ window.COOK_DATA = {
      "win_rank": 177,
      "best_champions": [
       "Hecarim",
-      "Ashe",
       "Teemo",
+      "Ashe",
       "MasterYi",
       "Karthus",
       "Trundle"
@@ -5626,7 +5639,7 @@ window.COOK_DATA = {
     3158
    ],
    "champion_icon": "icons/champions/117.png",
-   "champion_win_rate": 0.4927,
+   "champion_win_rate": 0.4928,
    "champion_pick_rate": 0.0156,
    "champion_win_rank": 89,
    "core_win_rate": 0.4889,
@@ -5634,23 +5647,23 @@ window.COOK_DATA = {
    "core_usual": 0,
    "core_pick_rate": 0.2684,
    "sim": {
-    "dps": 332,
-    "survival": 0.018,
-    "best_dps": 872,
-    "best_survival": 0.017,
-    "pct_of_best": 0.381,
+    "dps": 191,
+    "survival": 0.096,
+    "best_dps": 675,
+    "best_survival": 0.04,
+    "pct_of_best": 0.283,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
+     "Horizon Focus",
      "Liandry's Torment",
-     "Rabadon's Deathcap",
      "Shadowflame",
      "Void Staff"
     ],
     "best_augments": [
-     "Skilled Sniper",
      "Back To Basics",
      "Glass Cannon",
+     "Skilled Sniper",
      "Giant Slayer"
     ],
     "items_not_modeled": [],
@@ -5696,8 +5709,8 @@ window.COOK_DATA = {
      "best_champions": [
       "TwistedFate",
       "Ezreal",
-      "Ryze",
       "Ziggs",
+      "Ryze",
       "Hecarim",
       "Veigar"
      ],
@@ -5717,8 +5730,8 @@ window.COOK_DATA = {
       "Yasuo",
       "Yone",
       "Nautilus",
-      "Mordekaiser",
       "Rumble",
+      "Mordekaiser",
       "Karma"
      ],
      "champion_is_best": true
@@ -5736,9 +5749,9 @@ window.COOK_DATA = {
      "best_champions": [
       "AurelionSol",
       "Jayce",
-      "Ryze",
-      "MissFortune",
       "TwistedFate",
+      "MissFortune",
+      "Ryze",
       "Jhin"
      ],
      "champion_is_best": false
@@ -5780,19 +5793,19 @@ window.COOK_DATA = {
     3020
    ],
    "champion_icon": "icons/champions/157.png",
-   "champion_win_rate": 0.5828,
-   "champion_pick_rate": 0.1221,
+   "champion_win_rate": 0.583,
+   "champion_pick_rate": 0.1218,
    "champion_win_rank": 1,
    "core_win_rate": 0.5142,
    "tier": "Pure troll",
    "core_usual": 1,
    "core_pick_rate": 0.1075,
    "sim": {
-    "dps": 331,
-    "survival": 0.019,
-    "best_dps": 1349,
-    "best_survival": 0.052,
-    "pct_of_best": 0.245,
+    "dps": 183,
+    "survival": 0.033,
+    "best_dps": 896,
+    "best_survival": 0.065,
+    "pct_of_best": 0.204,
     "best_items": [
      "Berserker's Greaves",
      "Axiom Arc",
@@ -5803,9 +5816,9 @@ window.COOK_DATA = {
     ],
     "best_augments": [
      "The Boom and the Bass",
+     "Scopiest Weapons",
      "Third Times the Harm",
-     "Double Tap",
-     "Dual Wield"
+     "Double Tap"
     ],
     "items_not_modeled": [],
     "whole_build": true
@@ -5832,8 +5845,8 @@ window.COOK_DATA = {
       "Ryze",
       "Teemo",
       "Veigar",
-      "Shaco",
-      "MissFortune"
+      "MissFortune",
+      "Shaco"
      ],
      "champion_is_best": false
     },
@@ -5934,31 +5947,31 @@ window.COOK_DATA = {
     3020
    ],
    "champion_icon": "icons/champions/18.png",
-   "champion_win_rate": 0.4725,
-   "champion_pick_rate": 0.0664,
+   "champion_win_rate": 0.4726,
+   "champion_pick_rate": 0.0665,
    "champion_win_rank": 141,
    "core_win_rate": 0.4626,
    "tier": "Pure troll",
    "core_usual": 0,
    "core_pick_rate": 0.0997,
    "sim": {
-    "dps": 324,
-    "survival": 0.011,
-    "best_dps": 1573,
-    "best_survival": 0.079,
-    "pct_of_best": 0.206,
+    "dps": 212,
+    "survival": 0.025,
+    "best_dps": 1116,
+    "best_survival": 0.092,
+    "pct_of_best": 0.189,
     "best_items": [
      "Berserker's Greaves",
      "Blade of The Ruined King",
-     "The Collector",
+     "Hexoptics C44",
      "Infinity Edge",
      "Lord Dominik's Regards",
      "Yun Tal Wildarrows"
     ],
     "best_augments": [
      "Dual Wield",
-     "Heavy Is The Crown",
      "Glass Cannon",
+     "Heavy Is The Crown",
      "Tap Dancer"
     ],
     "items_not_modeled": [],
@@ -6023,8 +6036,8 @@ window.COOK_DATA = {
      "win_rank": 44,
      "best_champions": [
       "Jhin",
-      "Caitlyn",
       "Lucian",
+      "Caitlyn",
       "MissFortune",
       "Draven",
       "Corki"
@@ -6044,9 +6057,9 @@ window.COOK_DATA = {
      "best_champions": [
       "AurelionSol",
       "Jayce",
-      "Ryze",
-      "MissFortune",
       "TwistedFate",
+      "MissFortune",
+      "Ryze",
       "Jhin"
      ],
      "champion_is_best": false
@@ -6088,32 +6101,32 @@ window.COOK_DATA = {
     3031
    ],
    "champion_icon": "icons/champions/350.png",
-   "champion_win_rate": 0.5279,
-   "champion_pick_rate": 0.0308,
+   "champion_win_rate": 0.528,
+   "champion_pick_rate": 0.0309,
    "champion_win_rank": 18,
    "core_win_rate": 0.4986,
    "tier": "Pure troll",
    "core_usual": 0,
    "core_pick_rate": 0.0986,
    "sim": {
-    "dps": 106,
-    "survival": 0.009,
-    "best_dps": 531,
-    "best_survival": 0.018,
-    "pct_of_best": 0.199,
+    "dps": 66,
+    "survival": 0.086,
+    "best_dps": 656,
+    "best_survival": 0.107,
+    "pct_of_best": 0.1,
     "best_items": [
      "Sorcerer's Shoes",
      "Blackfire Torch",
      "Liandry's Torment",
      "Luden's Echo",
-     "Stormsurge",
+     "Shadowflame",
      "Void Staff"
     ],
     "best_augments": [
+     "Forged By The Master",
+     "From Downtown",
      "Glass Cannon",
-     "Ultimate Awakening",
-     "Overloaded",
-     "Giant Slayer"
+     "Skilled Sniper"
     ],
     "items_not_modeled": [],
     "whole_build": true

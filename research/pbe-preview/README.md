@@ -13,9 +13,17 @@ What it does, per PBE build:
    simulated best build, or a modeled augment entering or leaving its pool), on live and PBE numbers, plus its live
    best build on PBE numbers (the change alone). A new best build counts only when it beats the old one on PBE
    numbers by more than both runs' 95% noise.
-3. Re-runs the pen and shred breakpoints the engine uses (`penSecond`, `web/src/data/pen-breakpoints.json`) for the
+3. Re-runs the champion pages' own builds on PBE numbers (Nico 2026-12-01; the PBE tab's "Next patch's builds" card).
+   `web/scripts/dump-site-builds.ts` writes every build tab as the live champion page shows it (boots, core, the two
+   after it); each is simulated as `research/build-verdicts/build_verdicts.py` compares builds (six items, 5-enemy fights
+   at level 17, the role score over 4 seeds), on live and PBE numbers with the same seeds, so a build nothing reaches
+   scores exactly 0. It runs for every champion whose own numbers, or an item in one of its tabs, changed, and for each
+   changed augment the simulator models on both sides that the champion takes 200+ times on the live patch (with that
+   augment). A row reaches the tab when the default build moves, or another tab moves or gains or loses on the default,
+   by more than 1% and twice the seed noise.
+4. Re-runs the pen and shred breakpoints the engine uses (`penSecond`, `web/src/data/pen-breakpoints.json`) for the
    rows a change touches, live and PBE in the same run, and lists the clear breakpoints that appear, move or vanish.
-4. Flags what patch day would trip on: a new augment with no name, icon or simulator effect; a removed augment still
+5. Flags what patch day would trip on: a new augment with no name, icon or simulator effect; a removed augment still
    named in engine data or code; a changed item the engine has data for; champions whose "{live}+" numbers will
    start fresh (5%+ of their live picks on removed augments, `web/src/lib/pool-change.ts`); and PBE tracker changes
    the simulator can't see.
@@ -32,8 +40,8 @@ From the patch-day thread's check of 16.23 (last PBE build 8384656, data as of 2
   more than normal drift (`/mnt/project-files/research/decay/`, patch-notes-decay).
 
 So augment- and item-driven build prep from PBE is sound; champion-strength prep from PBE is not, and the preview
-says so instead of guessing. Results are estimates (simulator, PBE can still change) and nothing on live tabs or the
-apps reads them (`tests/simulator/test_pbe_preview.py` checks).
+says so instead of guessing. Results are estimates (simulator, PBE can still change) and only the PBE tab reads them:
+nothing on live tabs or the apps does (`tests/simulator/test_pbe_preview.py` checks).
 
 ## Backtest
 
