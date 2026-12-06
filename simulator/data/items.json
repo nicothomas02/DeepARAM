@@ -2278,7 +2278,8 @@
     "ah": 1.33333,
     "hp": 25.0,
     "mr": 3.33333
-   }
+   },
+   "note": "Boundless Vitality: heals and shields on you +25% (game text), every shield included"
   },
   "force_of_nature": {
    "id": 4401,

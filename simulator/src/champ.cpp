@@ -3684,7 +3684,9 @@ private:
     // src: a proc whose new shield replaces its old one instead of stacking (trig_shield_refresh).
     void addShield(double amount, double duration, char slot, const void* src = nullptr) {
         if (dead_ || amount <= 0 || duration <= 0) return;
-        amount *= ch_.mayhemShielding;  // Mayhem balance
+        // Mayhem balance, and Spirit Visage: "Heals and Shields on you are increased by 25%" (game text), so every
+        // shield you get (your own, augments', allies') grows with healing_received too.
+        amount *= ch_.mayhemShielding * (1.0 + FX("healing_received"));
         if (tf_) amount *= rules_.team5Pace;  // 5v5 pace (Rules::team5Pace)
         if (t_ < reaveUntil_) amount *= 1.0 - reaveCut_;  // 5v5: an enemy's Serpent's Fang
         if (src) shields_.erase(std::remove_if(shields_.begin(), shields_.end(), [src](const ShieldUp& sh) { return sh.src == src; }),
@@ -6063,7 +6065,7 @@ private:
             double left = 0;
             if (refresh)
                 for (const auto& sh : shields_)
-                    if (sh.src == refresh && t_ < sh.until) left += sh.amount / std::max(1e-9, ch_.mayhemShielding);
+                    if (sh.src == refresh && t_ < sh.until) left += sh.amount / std::max(1e-9, ch_.mayhemShielding * (1.0 + FX("healing_received")));
             produced(std::max(0.0, shield - left), true);
             careShield(shield, std::max(shieldFor, get(f, "trig_shield_duration")), 'I', refresh);
         }

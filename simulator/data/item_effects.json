@@ -89,7 +89,7 @@
   "3742": {"key": "dead_mans", "roles": ["tank"]},
   "6665": {"key": "jaksho", "roles": ["tank"], "effects": {"resist_boost": 0.3, "resist_boost_after": 5}, "note": "Voidborn Resilience: +30% bonus armor and MR after 5 s in combat"},
   "2504": {"key": "kaenic", "roles": ["tank"], "effects": {"magic_shield_own_hp": 0.15}, "note": "Rookern: a 15% max Health shield against magic damage at the start of the fight (counted as its magic share)"},
-  "3065": {"key": "spirit_visage", "roles": ["tank"], "effects": {"healing_received": 0.25}, "confidence": "likely"},
+  "3065": {"key": "spirit_visage", "roles": ["tank"], "effects": {"healing_received": 0.25}, "confidence": "likely", "note": "Boundless Vitality: heals and shields on you +25% (game text), every shield included"},
   "4401": {"key": "force_of_nature", "roles": ["tank"]},
   "2502": {"key": "unending_despair", "roles": ["tank"], "effects": {"drain_bonus_hp": 0.03, "drain_cd": 4, "drain_range": 650}},
   "6662": {"key": "iceborn", "roles": ["tank"], "effects": {"spellblade_base_ad": 1.5, "spellblade_cd": 1.5}},
