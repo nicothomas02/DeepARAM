@@ -72,6 +72,8 @@ double owned_id(double id);
 bool bp_finished(double id);
 /** SUSTAIN_ITEMS.has(id). */
 bool is_sustain_item(double id);
+/** CC_ITEMS.has(id). */
+bool is_cc_item(double id);
 /** ICON_ID[n] or undefined. */
 std::optional<double> icon_id(double n);
 const NumMap<double>& TRANSFORMED_FROM();
@@ -137,10 +139,13 @@ inline const std::array<std::pair<const char*, double>, 3> EMPOWERS{{{"Q", 3170}
 
 Val enemy_magic(const Val& k, const Val& enemies);  // number or null
 /** triggers(): Record<string, string>. */
-Val triggers(const Val& k, const Val& fit, const Val& enemies);
+Val triggers(const Val& k, const Val& fit, const Val& enemies, const Val& allies = Val());
+/** healerCount(enemies) and allyAntiHeal(allies) (kitHealers, counterInCore, partPick). */
+double healer_count(const Val& enemies);
+bool ally_anti_heal(const Val& allies);
 /** situational(): LitItem[]. `skip` is plan()'s OwnedItems. */
 Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemies, const Ids& taken, const ItemSet& skip,
-                const AugName& aug_name = nullptr, const NumSet* style_items = nullptr);
+                const AugName& aug_name = nullptr, const NumSet* style_items = nullptr, const Val& allies = Val());
 /** deadKinds(): item kind -> rule, in JS Map order. */
 StrMap<std::string> dead_kinds(const Ids& taken);
 Val pair_fits(const Val& p, const Val& type_share);  // true, false or null
