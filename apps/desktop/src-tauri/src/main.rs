@@ -52,6 +52,9 @@ const PAGE_SCRIPT: &str = r#"
   if (!/(^|\.)deeparam\.com$/.test(location.hostname)) return;
   // set before the page draws, so site-only parts (Get the app) never flash in the app; the script can run before
   // <html> exists, so it waits for it (and sets it again once the page is ready, below)
+  try { localStorage.setItem("deeparam-app", "DESKTOP_PLATFORM"); } catch {}
+  // the download page is the website's: the app goes home instead
+  if (/^\/download(\/|$)/.test(location.pathname)) { location.replace("/"); return; }
   const markApp = () => { if (document.documentElement) document.documentElement.dataset.app = "DESKTOP_PLATFORM"; return !!document.documentElement; };
   if (!markApp()) new MutationObserver((_, o) => { if (markApp()) o.disconnect(); }).observe(document, { childList: true });
   const SECTIONS = ["/", "/tier-list", "/simulator", "/patches", "/pbe", "/champions", "/kitchen"];
@@ -103,8 +106,13 @@ const PAGE_SCRIPT: &str = r#"
       });
     }
   });
+  // React can redraw <html> (a page that didn't match its server copy), which drops the mark: put it back
+  new MutationObserver(() => { if (document.documentElement && !document.documentElement.dataset.app) markApp(); })
+    .observe(document, { childList: true });
   ready(() => {
-    document.documentElement.dataset.app = "DESKTOP_PLATFORM";
+    markApp();
+    new MutationObserver(() => { if (!document.documentElement.dataset.app) markApp(); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-app"] });
     const bar = pill("You're offline. Pages you've already opened still work.");
     const sync = () => navigator.onLine ? bar.remove() : document.body.appendChild(bar);
     addEventListener("online", sync);
