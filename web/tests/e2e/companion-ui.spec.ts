@@ -210,6 +210,34 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(errors, "script errors").toEqual([]);
   });
 
+  test("start items in a big labelled box, and what to buy when dead in a labelled green box", async ({ page, baseURL }) => {
+    // Nico 2026-12-06: "Not sure if app was showing item components to go. Also starting items were still too small and
+    // could be confused for components showing before purchased"
+    const errors = await openCompanion(page, baseURL!, true);
+    type W = { showGame: (g: unknown) => void };
+    const g = { champ: "Jinx", level: 1, skills: [1, 0, 0], kda: [0, 0, 0], headliner: null, enemies: [], allies: [] };
+    await page.evaluate((x) => (window as unknown as W).showGame(x), { ...g, t: 2, items: [], dead: false, gold: 1400 });
+    await settle(page);
+    const start = page.locator("#items .startbox");
+    await expect(start).toBeVisible();
+    await expect(start.locator(".lbl")).toHaveText("Start");
+    expect(await start.locator("img").count(), "start items").toBeGreaterThan(0);
+    expect((await start.locator("img").first().boundingBox())!.width, "start icons as big as the path's").toBeGreaterThanOrEqual(40);
+    await expect(page.locator("#quick")).not.toContainText("Start");
+    // after the first buy the start is gone; dead with gold for a part, the green box says Buy now with the part
+    await page.evaluate((x) => (window as unknown as W).showGame(x), { ...g, t: 300, level: 6, items: [1055, 1036], dead: true, gold: 900 });
+    await settle(page);
+    await expect(page.locator("#items .startbox")).toHaveCount(0);
+    const shop = page.locator("#items .deadshop");
+    await expect(shop).toBeVisible();
+    await expect(shop.locator(".lbl")).toContainText("Buy now");
+    expect(await shop.locator("img").count()).toBeGreaterThan(0);
+    // the small buy cue doesn't repeat it
+    expect(await page.locator("#items .cue.gold", { hasText: /^Buy/ }).count(), "repeated buy cue").toBe(0);
+    expect((await check(page)).filter((f) => f.level === "error"), "screen checks").toEqual([]);
+    expect(errors, "script errors").toEqual([]);
+  });
+
   test("public app: the same, with no numbers on augment cards (Riot's rules)", async ({ page, baseURL }) => {
     const errors = await openCompanion(page, baseURL!, false);
     const problems: string[] = [];

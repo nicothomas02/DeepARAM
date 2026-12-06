@@ -204,7 +204,13 @@
   .trend .num { font-size: 14px; color: var(--fg); } .trend.head .num { font-size: 11px; color: var(--muted); }
   .champs { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 10px; } .champs span { display: grid; justify-items: center; gap: 2px; font-size: 12px; color: var(--muted); }
   .champs img { width: 40px; height: 40px; border-radius: 10px; }
-  .deadshop { display: flex; gap: 6px; padding: 6px; margin-bottom: 6px; border: 2px solid var(--good); border-radius: 10px; } .deadshop img { width: 44px; height: 44px; border-radius: 6px; }
+  .deadshop { display: flex; gap: 6px; padding: 6px; margin-bottom: 6px; border: 2px solid var(--good); border-radius: 10px; align-items: center; } .deadshop img { width: 44px; height: 44px; border-radius: 6px; }
+  .deadshop .lbl, .startbox .lbl { font-size: 15px; font-weight: 700; margin-right: 6px; display: flex; align-items: center; gap: 4px; }
+  .deadshop .lbl { color: var(--good); }
+  .startbox { display: flex; gap: 10px; padding: 6px 8px; margin-bottom: 8px; border: 2px solid var(--accent); border-radius: 10px; align-items: center; flex-wrap: wrap; }
+  .startbox .lbl { color: var(--accent); }
+  .startbox .st { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; color: var(--muted); max-width: 72px; text-align: center; }
+  .startbox img { width: 44px; height: 44px; border-radius: 6px; }
   .ii { width: 18px; height: 18px; border-radius: 4px; vertical-align: -4px; margin-right: 3px; }
   .ii.round { border-radius: 50%; }
   .ii.fade { opacity: .45; filter: grayscale(.6); }
@@ -1203,11 +1209,16 @@
         return gold;
       };
       const out = /** @type {number[]} */ ([]), left = buy(nextId, game.items.map((i) => i % 10000), game.gold ?? 0, out);
+      // the engine's own pick when it names one (partPick: simulator rank, anti-heal first), so the box and the rule agree
+      const eng = game.dead ? p.tips.find((t) => t.kind === "buy" && t.item != null) : undefined;
+      if (eng) out.splice(0, out.length, .../** @type {number[]} */ ([eng.item, eng.item2].filter((i) => i != null)));
       if (!out.length) return "";
       /** @param {number} i */
       const pic = (i) => { const fin = cost(i) >= 2000; if (exactIcon(i)) return `<img src="${exactIcon(i)}" alt="" data-drop>`; return `<img src="${base}${fin ? 220000 + i : i}.png" data-alt="${base}${fin ? i : 220000 + i}.png" alt="" data-drop>`; };
       if (!game.dead) return `<div class="deadshop" title="Living Forge ready: forge ${esc(String(k.recipes[out[0]]?.[0] ?? out[0]))} (4 s channel, one item per forge)">${pic(out[0])}</div>`;
-      return `<div class="deadshop" title="Dead: buy now (${esc(out.map((i) => k.recipes[i]?.[0] ?? i).join(", "))}), ${Math.round(left)} gold left">${out.map(pic).join("")}</div>`;
+      // labelled (Nico 2026-12-06: "Not sure if app was showing item components to go"): a green box with a word, so it
+      // reads as what to buy now, not as items you hold or the start
+      return `<div class="deadshop" title="Dead: buy now (${esc(out.map((i) => k.recipes[i]?.[0] ?? i).join(", "))})${eng ? "" : `, ${Math.round(left)} gold left`}"><span class="lbl">${ico("up")} Buy now</span>${out.map(pic).join("")}</div>`;
     })();
     const shown = p.path.map((it, i) => {
       // engine 1.4.13 (swapsInPath): the swap is in the path itself, in the slot its buyers usually take it
@@ -1305,11 +1316,31 @@
       p.masterworkOrder?.length ? `<div class="cue blue" title="${esc(`Masterwork order: ${p.masterworkOrder.map((r) => `${r.champ} (${r.item.name})`).join(" > ")}. Biggest simulated gain from +1,000 gold of the slot-1 item's stats first (projected).`)}">${ico("up")} ${p.masterworkOrder.map((r) => `<img class="ii" src="${SITE}/icons/champions/${esc(r.champ)}.webp" alt="" data-drop><img class="ii" src="${src(r.item.icon ?? "")}" alt="" data-drop>`).join(" › ")}</div>` : "",
       p.slotCue ? `<div class="cue blue" title="${esc(`${p.slotCue.why}${p.slotCue.estimated ? " (estimated pick)" : ""}`)}">${p.slotCue.item.icon ? `<img class="ii" src="${src(p.slotCue.item.icon)}" alt="" data-drop>` : ""} → slot 1</div>` : "",
     ].join("");
+    // the green box already says what to buy: the small buy cue would repeat it
+    const tipShown = deadShop ? tipLines.filter((t) => ACT[t.kind] && t.kind !== "buy" && (t.kind !== "skill" || skillCue)).slice(0, 2).map((t) => `<div class="cue ${tone(t)}" title="${esc(t.text)}">${tipHtml(t)}</div>`).join("") : tip;
     box.innerHTML = `<div class="box${shop ? " now" : ""}">
+      ${startBox(champ, k)}
       ${deadShop}
       <div class="path">${tiles}</div>
       ${lines}
-      ${tip}</div>`;
+      ${tipShown}</div>`;
+  }
+
+  // What to start with, at the top of the Items box until the first buy and the first 3 minutes (Nico 2026-12-06:
+  // "starting items were still too small and could be confused for components showing before purchased"): big icons
+  // with their names in a blue box labelled Start, unlike the green Buy now box. The first augment can change the
+  // start (Upgrade Stormsurge: Hextech Alternator), and extra gold goes on the first item's parts (engine goldFill).
+  /** @param {any} champ @param {any} k */
+  function startBox(champ, k) {
+    const g = /** @type {CompGame} */ (game);
+    if (!champ || bought(g) || (g.t ?? 0) >= 180) return "";
+    const b = (champ.builds ?? []).length > 1 ? { ...champ, ...champ.builds[0] } : champ;
+    /** @type {{ start: CompNamed[], augment: number | null, rich?: boolean, filled?: boolean }} */
+    const st = E.startFor ? E.startFor(b, getTaken(g), g.gold, k) : { start: b.start ?? [], augment: null };
+    if (!st.start.length) return "";
+    const src = (/** @type {string | null | undefined} */ u) => (u?.startsWith("http") ? u : SITE + (u ?? ""));
+    const why = st.filled ? "You have extra gold: spend it on these parts" : st.augment ? "Changed by your first augment" : st.rich ? "You have extra gold to start" : "Buy these first";
+    return `<div class="startbox" title="${why}"><span class="lbl">Start</span>${st.start.map((it) => `<span class="st"><img src="${src(it.icon)}" alt="" data-drop><span>${esc(it.name)}</span></span>`).join("")}</div>`;
   }
 
   // The loading screen (Nico 2026-12-06: "See if build can already adjust based on enemy loading screen"): the
@@ -1395,7 +1426,7 @@
     if (setOffer(g.offer)) renderAugments();
     if (!prev || key(prev) !== key(g)) renderItems();
     // Before the first buy, extra gold (the Debonair headliner pays gold per augment pick) can change the start.
-    if (!bought(g) && prev && Math.round((prev.gold ?? 0) / 50) !== Math.round((g.gold ?? 0) / 50)) renderQuick();
+    if (!bought(g) && prev && Math.round((prev.gold ?? 0) / 50) !== Math.round((g.gold ?? 0) / 50)) renderItems();
   };
 
   // The offer changed (read off the screen the moment it did): re-rank right away instead of at the next update.
@@ -1459,17 +1490,10 @@
     const b = planSkills ? { ...b0, ...planSkills } : b0;
     /** @param {string | null | undefined} u */
     const src = (u) => (u?.startsWith("http") ? u : SITE + (u ?? ""));
-    // The first augment can change the start (Upgrade Stormsurge: Hextech Alternator), as the engine says.
-    // With extra gold (Debonair, Upgrade augments) the rest goes on the first item's parts (engine goldFill).
-    // Start only until the first buy and the first 3 minutes (Nico 2026-12-04: it still showed at 12:53 after a full
-    // sell, with a finished item in it).
-    const k = await loadKinds();
-    /** @type {{ start: CompNamed[], augment: number | null, rich?: boolean, filled?: boolean }} */
-    const st = E.startFor ? E.startFor(b, getTaken(game), bought(game) ? undefined : game.gold, k) : { start: b.start ?? [], augment: null };
+    // The start moved to the top of the Items box (startBox, Nico 2026-12-06).
     box.innerHTML = `<div class="quick">
       <div class="keys"${b.skillSplit ? ` title="${b.skillSplit.weak ? "Your pick, weaker evidence" : "Your pick, estimated"}"` : ""}>${b.skillSplit ? `<span class="key">${esc(b.skillSplit.first)}</span><span class="why">to ${b.skillSplit.points}, then</span>` : ""}${(b.skills ?? []).map((k, i) => `${i ? `<span class="why">›</span>` : ""}<span class="key">${esc(k)}</span>`).join("")}</div>
       ${flashOrder(b.spells ?? []).map((sp) => `<span class="spell" title="${esc([sp.name, spellWhyText(c.spellWhy, c.name)].filter(Boolean).join("\n"))}"><img src="${src(sp.icon)}" alt=""></span>`).join("")}
-      ${st.start.length && !bought(/** @type {CompGame} */ (game)) && (game?.t ?? 0) < 180 ? `<span class="spell"${st.filled ? ` title="You have extra gold: spend it on these parts"` : st.augment ? ` title="Changed by your first augment"` : st.rich ? ` title="You have extra gold to start"` : ""}>Start ${st.start.map((it) => `<img src="${src(it.icon)}" alt="${esc(it.name)}" title="${esc(it.name)}" data-drop>`).join("")}</span>` : ""}
     </div>`;
   }
 
