@@ -215,8 +215,9 @@ Measured against Nico's archive (2026-12-06, research/fight-flow/fight_flow.py o
 end in an ace 12.7% of the time; after each kill another follows about 80% of the time; the first kill comes about 13 s
 after the first clear damage. The default 5v5 ends in a wipe 65% of the time with the first death at 0.6 s. Pace
 0.5-0.65 alone brings kills per fight and the after-kill rate close to real (low-Health champions run off), but it makes
-the archive damage-share check worse (half A, attack rates refitted or not: 24.21 -> 21.81 at 0.65, -> 22.78 at 0.5), so
-the defaults stay until a refit of the 5v5 frame passes the gate.
+the archive damage-share check worse (gate, half A: with the fitted 5v5 attack rates 29.49 -> 24.25 at 0.65; with them
+removed on both sides 24.21 -> 21.81 at 0.65, -> 22.78 at 0.5), so the defaults stay until a refit of the 5v5 frame
+passes the gate.
 
 The result has the same fields as the older team mode (win share, median fight length, each champion's damage share, time standing and survival, who went down when in a median fight). `--trace` writes one shared trace for the whole fight (`"v": 1`, `"mode": "team5"`, `"pos_hz": 10`): `fight` (trial, seed, duration, winner, start distance, `hp_left` per side as a share of its maximum Health, deaths), `units` (uid = side x 5 + slot, side, champion, build, augment ids, `spells` (always empty: summoner spells aren't simulated), abilities, maximum Health, and `totals`: damage dealt, taken and mitigated, healing and shields on yourself, on teammates (`healed_allies`, `shielded_allies`), crowd control seconds, deaths and when, kills, assists, Health left) and every unit's events merged in time order, with `o` the unit acting and `u` the unit hit (summons 1000 + 100 x owner + n, which appear with a `summon` event and leave with `unsummon`); each unit writes its own `pos` every 0.1 s, positions in one shared frame (team 1 starts at x = 1300, facing team 0).
 
