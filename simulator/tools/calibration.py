@@ -75,6 +75,9 @@ SUMMARY = {"damage": "damage_per_fight", "alive": "time_alive", "taken": "damage
 # correction would be 1), and as a fit-only control it changed the simulator-only error by 0.005 (1.401 -> 1.396).
 # The style helpers below stay for tools/build_style_affinity.py (research/calibration-tests).
 SHARED = ("move_speed",)
+# Results whose weight can't be negative (fit()); CAL_SIGNS=0 turns the constraint off for comparison.
+NONNEG = {"damage", "alive", "mitigated", "healing", "shielding", "heal_shield_out", "cc", "ally_gain", "move_speed"}
+SIGNED = os.environ.get("CAL_SIGNS", "1") == "1"
 SHARED_RIDGE = 30.0
 STYLE_AFFINITY = os.path.join(R, "research", "selection-bias", "style-affinity.json")
 STYLES = ("crit", "onhit", "lethality", "ap", "fighter", "tank")
@@ -349,7 +352,24 @@ def fit(ds, alpha, cols=None, y_off=None):
     Z = X / sd
     A = Z.T @ (Z * w[:, None]) + alpha * w.sum() / len(ds) * np.eye(len(cols))
     b = np.linalg.solve(A, Z.T @ (w * y))
-    return b / sd
+    # Signs: more of a result that only helps (damage, time alive, mitigation, healing, shields, CC, ally gain, move
+    # speed) can't lose games by itself. A negative weight there is the fit reading who-carries correlation (a support
+    # dealing less damage on a winning team), and it would score doing less as better (Runaan's on Soraka, Nico
+    # 2026-12-06). Those weights are held at 0 and the rest refitted; held out it loses nothing (2026-12-06, main
+    # 8e2263b8d: direction 63.2% both ways, error 1.501 -> 1.499). Damage taken stays free: soaking it is a tank's job.
+    free = list(range(len(cols)))
+    while SIGNED:
+        bad = [k for i, k in enumerate(free) if RESULTS[cols[k]] in NONNEG and b[i] < 0]
+        if not bad:
+            break
+        free = [k for k in free if k not in bad]
+        Zf = Z[:, free]
+        Af = Zf.T @ (Zf * w[:, None]) + alpha * w.sum() / len(ds) * np.eye(len(free))
+        b = np.linalg.solve(Af, Zf.T @ (w * y)) if free else np.zeros(0)
+    full = np.zeros(len(cols))
+    for v, k in zip(b, free):
+        full[k] = v
+    return full / sd
 
 
 def fit_shared(ds):
