@@ -461,5 +461,16 @@
  "Only": "Só",
  "Built around": "Montado em torno de",
  "Average with only this augment of the pair": "Média só com este aprimoramento do par",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "O que os dois aprimoramentos somam juntos além de cada um sozinho: simulado, reduzido ao que as partidas reais mostram."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "O que os dois aprimoramentos somam juntos além de cada um sozinho: simulado, reduzido ao que as partidas reais mostram.",
+ "Bought more with": "Comprado mais com",
+ "{n}× as likely": "{n}× mais provável",
+ "Correlation, not cause": "Correlação, não causa",
+ "More enemy magic damage": "Mais dano mágico inimigo",
+ "Enemy shields": "Escudos inimigos",
+ "Enemy marksmen": "Atiradores inimigos",
+ "Enemy tanks": "Tanques inimigos",
+ "Allied marksmen": "Atiradores aliados",
+ "Allied tanks": "Tanques aliados",
+ "Allied supports": "Suportes aliados",
+ "Allied mages": "Magos aliados"
 }

@@ -461,5 +461,16 @@
  "Only": "Doar",
  "Built around": "Construit în jurul",
  "Average with only this augment of the pair": "Media doar cu acest augment din pereche",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Ce adaugă cele două augmenturi împreună peste fiecare singur: simulat, redus la ce arată meciurile reale."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Ce adaugă cele două augmenturi împreună peste fiecare singur: simulat, redus la ce arată meciurile reale.",
+ "Bought more with": "Cumpărat mai des cu",
+ "{n}× as likely": "de {n}× mai probabil",
+ "Correlation, not cause": "Corelație, nu cauză",
+ "More enemy magic damage": "Mai multe daune magice inamice",
+ "Enemy shields": "Scuturi inamice",
+ "Enemy marksmen": "Trăgători inamici",
+ "Enemy tanks": "Tancuri inamice",
+ "Allied marksmen": "Trăgători aliați",
+ "Allied tanks": "Tancuri aliate",
+ "Allied supports": "Suporturi aliate",
+ "Allied mages": "Magi aliați"
 }

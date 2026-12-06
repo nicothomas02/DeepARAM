@@ -461,5 +461,16 @@
  "Only": "Sadece",
  "Built around": "Şunun etrafında",
  "Average with only this augment of the pair": "Çiftten yalnızca bu güçlendirmeyle ortalama",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "İki güçlendirmenin tek tek olduğundan fazla birlikte kattığı: simüle edildi, gerçek oyunların gösterdiğine göre küçültüldü."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "İki güçlendirmenin tek tek olduğundan fazla birlikte kattığı: simüle edildi, gerçek oyunların gösterdiğine göre küçültüldü.",
+ "Bought more with": "Daha çok şununla alınır",
+ "{n}× as likely": "{n}× daha olası",
+ "Correlation, not cause": "Korelasyon, neden değil",
+ "More enemy magic damage": "Daha fazla düşman büyü hasarı",
+ "Enemy shields": "Düşman kalkanları",
+ "Enemy marksmen": "Düşman nişancılar",
+ "Enemy tanks": "Düşman tanklar",
+ "Allied marksmen": "Müttefik nişancılar",
+ "Allied tanks": "Müttefik tanklar",
+ "Allied supports": "Müttefik destekler",
+ "Allied mages": "Müttefik büyücüler"
 }

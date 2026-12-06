@@ -459,5 +459,16 @@
  "Only": "Only",
  "Built around": "Built around",
  "Average with only this augment of the pair": "Average with only this augment of the pair",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "What the two augments add together beyond each alone: simulated, scaled down to what real games show."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "What the two augments add together beyond each alone: simulated, scaled down to what real games show.",
+ "Bought more with": "Bought more with",
+ "{n}× as likely": "{n}× as likely",
+ "Correlation, not cause": "Correlation, not cause",
+ "More enemy magic damage": "More enemy magic damage",
+ "Enemy shields": "Enemy shields",
+ "Enemy marksmen": "Enemy marksmen",
+ "Enemy tanks": "Enemy tanks",
+ "Allied marksmen": "Allied marksmen",
+ "Allied tanks": "Allied tanks",
+ "Allied supports": "Allied supports",
+ "Allied mages": "Allied mages"
 }

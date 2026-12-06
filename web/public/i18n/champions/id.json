@@ -461,5 +461,16 @@
  "Only": "Hanya",
  "Built around": "Dibangun di sekitar",
  "Average with only this augment of the pair": "Rata-rata hanya dengan augment ini dari pasangannya",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Apa yang ditambahkan dua augment bersama di luar masing-masing sendiri: disimulasikan, diperkecil sesuai yang ditunjukkan game nyata."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Apa yang ditambahkan dua augment bersama di luar masing-masing sendiri: disimulasikan, diperkecil sesuai yang ditunjukkan game nyata.",
+ "Bought more with": "Lebih sering dibeli dengan",
+ "{n}× as likely": "{n}× lebih mungkin",
+ "Correlation, not cause": "Korelasi, bukan sebab",
+ "More enemy magic damage": "Lebih banyak magic damage musuh",
+ "Enemy shields": "Shield musuh",
+ "Enemy marksmen": "Marksman musuh",
+ "Enemy tanks": "Tank musuh",
+ "Allied marksmen": "Marksman sekutu",
+ "Allied tanks": "Tank sekutu",
+ "Allied supports": "Support sekutu",
+ "Allied mages": "Mage sekutu"
 }

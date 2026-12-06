@@ -461,5 +461,16 @@
  "Only": "Только",
  "Built around": "Строится вокруг",
  "Average with only this augment of the pair": "В среднем только с этим усилением из пары",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Что два усиления дают вместе сверх каждого по отдельности: симуляция, уменьшенная до того, что показывают реальные игры."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Что два усиления дают вместе сверх каждого по отдельности: симуляция, уменьшенная до того, что показывают реальные игры.",
+ "Bought more with": "Чаще покупают с",
+ "{n}× as likely": "в {n}× вероятнее",
+ "Correlation, not cause": "Корреляция, а не причина",
+ "More enemy magic damage": "Больше магического урона врагов",
+ "Enemy shields": "Щиты врагов",
+ "Enemy marksmen": "Вражеские стрелки",
+ "Enemy tanks": "Вражеские танки",
+ "Allied marksmen": "Союзные стрелки",
+ "Allied tanks": "Союзные танки",
+ "Allied supports": "Союзные саппорты",
+ "Allied mages": "Союзные маги"
 }

@@ -461,5 +461,16 @@
  "Only": "فقط",
  "Built around": "مبني حول",
  "Average with only this augment of the pair": "المتوسط مع هذا التعزيز وحده من الزوج",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "ما يضيفه التعزيزان معًا فوق كل منهما وحده: محاكى، ومخفّض إلى ما تُظهره المباريات الحقيقية."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "ما يضيفه التعزيزان معًا فوق كل منهما وحده: محاكى، ومخفّض إلى ما تُظهره المباريات الحقيقية.",
+ "Bought more with": "يُشترى أكثر مع",
+ "{n}× as likely": "أرجح بـ {n}×",
+ "Correlation, not cause": "ارتباط وليس سببًا",
+ "More enemy magic damage": "ضرر سحري أكثر من الأعداء",
+ "Enemy shields": "دروع الأعداء",
+ "Enemy marksmen": "رماة الأعداء",
+ "Enemy tanks": "دبابات الأعداء",
+ "Allied marksmen": "رماة الحلفاء",
+ "Allied tanks": "دبابات الحلفاء",
+ "Allied supports": "داعمو الحلفاء",
+ "Allied mages": "سحرة الحلفاء"
 }

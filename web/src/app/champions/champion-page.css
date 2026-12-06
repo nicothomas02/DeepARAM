@@ -2641,6 +2641,35 @@ button.cp-avoid-tag {
   box-shadow: 0 0 0 2px var(--card, var(--surface));
   object-fit: contain;
 }
+/* Why players buy it (lib/item-drivers.ts): the top driver on the tile's top corner, apart from an augment swap's
+   bottom badge; a dotted ring says correlation. */
+.cp-sit-badge.cp-sit-why {
+  top: -4px;
+  bottom: auto;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  outline: 1px dashed var(--muted);
+  outline-offset: 1px;
+}
+.cp-sit-why img,
+.cp-sit-why svg {
+  width: 14px;
+  height: 14px;
+}
+.cp-why {
+  display: inline-flex;
+  gap: 2px;
+  align-items: center;
+  vertical-align: middle;
+  margin-left: 0.3rem;
+  color: var(--muted);
+  border-radius: 999px;
+}
+.cp-why img {
+  width: 16px;
+  height: 16px;
+}
 .cp-sit-other > summary {
   cursor: pointer;
   color: var(--muted);

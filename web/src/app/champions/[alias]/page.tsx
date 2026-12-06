@@ -113,6 +113,8 @@ import CritPicker from "@/components/champion/CritPicker";
 import { critPool } from "@/lib/crit-amounts";
 import { damageTypes } from "@/lib/damage-types";
 import { augmentSynergy } from "@/lib/augment-synergy";
+import { DRIVER_LABEL, itemDrivers, rareWinner, timesText, type Driver } from "@/lib/item-drivers";
+import DriverIcon from "@/components/champion/DriverIcon";
 
 const AUG_NAMES = augmentNames as Record<string, string>;
 /** A situational pick from another build tab, for the card's folded "From other styles" row. */
@@ -356,6 +358,21 @@ export default async function ChampionPage({
   const info = p.itemInfo;
   // An item's icon alone, for the icon-only tiles (the situational grid); the tile's tip names it.
   const itemImg = (id: number) => (info[id]?.icon ? <img className="cp-icon" src={info[id].icon} alt="" width={36} height={36} loading="lazy" /> : null);
+  // Why players buy a situational item (lib/item-drivers.ts, Nico 2026-12-06): the held augments (from this
+  // champion's live pool) and lineups that go with buying it, on hover; a rarely bought item that wins a lot also
+  // carries the top one's icon. Correlation, not cause.
+  const livePool = p.augments.map((a) => a.id);
+  const driverParts = (ds: Driver[]) =>
+    ds.length
+      ? [
+          { t: "Bought more with" },
+          ...ds.flatMap((d) => [
+            "augment" in d ? { augment: d.augment, en: AUG_NAMES[d.augment] ?? "" } : { t: DRIVER_LABEL[d.kind] },
+            { t: "{n}× as likely", v: { n: timesText(d.rel) } },
+          ]),
+          { t: "Correlation, not cause" },
+        ]
+      : [];
   // Simulator-made panels stay off while the Simulator is a fun tool only (lib/sim-policy.ts).
   const upgrades = SIMULATOR_IN_STATS ? championUpgrades(c.alias) : null;
   const headliners = championHeadliners(c.alias);
@@ -573,6 +590,8 @@ export default async function ChampionPage({
               const clash = st.options[0] ? clashWith(st.options[0].items[0], owned) : undefined;
               const [best, ...alts] = st.options.slice(0, 3);
               if (!best) return null;
+              const why = itemDrivers(best.items[0], livePool, st.situation);
+              const badge = rareWinner(best) ? why[0] : undefined;
               return (
                 <TipButton
                   key={st.situation}
@@ -582,9 +601,19 @@ export default async function ChampionPage({
                     { item: best.items[0], en: info[best.items[0]]?.name ?? "" },
                     ...(alts.length ? [{ t: "or {items}", v: { items: alts.map((r) => info[r.items[0]]?.name ?? "").join(", ") } }] : []),
                     ...(clash !== undefined ? [{ t: "Replaces {item}", v: { item: info[clash]?.name ?? "" } }] : []),
+                    ...driverParts(why),
                   ]}
                 >
-                  {itemImg(best.items[0])}
+                  {badge ? (
+                    <span className="cp-sit-icon">
+                      {itemImg(best.items[0])}
+                      <span className="cp-sit-badge cp-sit-why">
+                        <DriverIcon d={badge} size={14} />
+                      </span>
+                    </span>
+                  ) : (
+                    itemImg(best.items[0])
+                  )}
                 </TipButton>
               );
             })}
@@ -1425,7 +1454,9 @@ export default async function ChampionPage({
                     <h4>
                       <T ns={NS}>{SITUATIONS[s.situation]}</T>
                     </h4>
-                    {s.options.map((r, i) => (
+                    {s.options.map((r, i) => {
+                      const why = rareWinner(r) ? itemDrivers(r.items[0], livePool, s.situation) : [];
+                      return (
                       <Row
                         key={i}
                         rank={i + 1}
@@ -1435,6 +1466,13 @@ export default async function ChampionPage({
                         <ItemIcon id={r.items[0]} info={info} />
                         <span className="cp-late-what">
                           <ItemName id={r.items[0]} info={info} />
+                          {why.length > 0 && (
+                            <TipButton className="cp-why" parts={driverParts(why)}>
+                              {why.map((d, k) => (
+                                <DriverIcon key={k} d={d} size={16} />
+                              ))}
+                            </TipButton>
+                          )}
                           {i > 0 && tiedWith(s.options[0], r) && (
                             <small className="cp-tied" title="Within noise of the top pick: either is fine.">
                               <T ns={NS}>Tied</T>
@@ -1453,7 +1491,8 @@ export default async function ChampionPage({
                           </small>
                         </span>
                       </Row>
-                    ))}
+                      );
+                    })}
                   </div>
                 ))}
               </div>

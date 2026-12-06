@@ -461,5 +461,16 @@
  "Only": "Jen",
  "Built around": "Postaveno na",
  "Average with only this augment of the pair": "Průměr jen s tímto augmentem z dvojice",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Co dva augmenty přidají spolu nad rámec každého zvlášť: simulováno, zmenšeno podle skutečných her."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Co dva augmenty přidají spolu nad rámec každého zvlášť: simulováno, zmenšeno podle skutečných her.",
+ "Bought more with": "Kupováno častěji s",
+ "{n}× as likely": "{n}× pravděpodobnější",
+ "Correlation, not cause": "Korelace, ne příčina",
+ "More enemy magic damage": "Více magického poškození nepřátel",
+ "Enemy shields": "Nepřátelské štíty",
+ "Enemy marksmen": "Nepřátelští střelci",
+ "Enemy tanks": "Nepřátelští tankové",
+ "Allied marksmen": "Spojenečtí střelci",
+ "Allied tanks": "Spojenečtí tankové",
+ "Allied supports": "Spojenecké podpory",
+ "Allied mages": "Spojenečtí mágové"
 }

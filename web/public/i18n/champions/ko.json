@@ -461,5 +461,16 @@
  "Only": "하나만",
  "Built around": "중심 증강",
  "Average with only this augment of the pair": "쌍 중 이 증강만 있을 때 평균",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "두 증강이 각각 단독일 때보다 함께 더하는 효과: 시뮬레이션 값을 실제 게임에 맞춰 줄였습니다."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "두 증강이 각각 단독일 때보다 함께 더하는 효과: 시뮬레이션 값을 실제 게임에 맞춰 줄였습니다.",
+ "Bought more with": "함께 더 자주 구매",
+ "{n}× as likely": "{n}배 더 높은 확률",
+ "Correlation, not cause": "상관관계이며 인과관계 아님",
+ "More enemy magic damage": "적 마법 피해 증가",
+ "Enemy shields": "적 보호막",
+ "Enemy marksmen": "적 원거리 딜러",
+ "Enemy tanks": "적 탱커",
+ "Allied marksmen": "아군 원거리 딜러",
+ "Allied tanks": "아군 탱커",
+ "Allied supports": "아군 서포터",
+ "Allied mages": "아군 마법사"
 }

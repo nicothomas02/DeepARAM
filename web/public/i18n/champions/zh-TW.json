@@ -461,5 +461,16 @@
  "Only": "僅",
  "Built around": "核心",
  "Average with only this augment of the pair": "只有這對中的這個強化時的平均",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "兩個強化一起帶來的、超過各自單獨的部分：模擬值，依真實對局的表現縮小。"
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "兩個強化一起帶來的、超過各自單獨的部分：模擬值，依真實對局的表現縮小。",
+ "Bought more with": "常與之一同購買",
+ "{n}× as likely": "可能性為 {n}×",
+ "Correlation, not cause": "相關而非因果",
+ "More enemy magic damage": "敵方魔法傷害更多",
+ "Enemy shields": "敵方護盾",
+ "Enemy marksmen": "敵方射手",
+ "Enemy tanks": "敵方坦克",
+ "Allied marksmen": "友方射手",
+ "Allied tanks": "友方坦克",
+ "Allied supports": "友方輔助",
+ "Allied mages": "友方法師"
 }

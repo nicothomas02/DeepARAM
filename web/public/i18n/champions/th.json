@@ -461,5 +461,16 @@
  "Only": "เฉพาะ",
  "Built around": "สร้างรอบ",
  "Average with only this augment of the pair": "ค่าเฉลี่ยเมื่อมีเพียงออคเมนต์นี้จากคู่",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "สิ่งที่ออคเมนต์ทั้งสองเพิ่มเมื่อมีด้วยกันเกินกว่าแต่ละอันเดี่ยว ๆ: จำลองแล้วปรับลดตามที่เกมจริงแสดง"
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "สิ่งที่ออคเมนต์ทั้งสองเพิ่มเมื่อมีด้วยกันเกินกว่าแต่ละอันเดี่ยว ๆ: จำลองแล้วปรับลดตามที่เกมจริงแสดง",
+ "Bought more with": "ซื้อบ่อยขึ้นเมื่อมี",
+ "{n}× as likely": "มีโอกาสมากกว่า {n}×",
+ "Correlation, not cause": "สหสัมพันธ์ ไม่ใช่สาเหตุ",
+ "More enemy magic damage": "ศัตรูมีดาเมจเวทมากขึ้น",
+ "Enemy shields": "โล่ของศัตรู",
+ "Enemy marksmen": "มือปืนฝ่ายศัตรู",
+ "Enemy tanks": "แทงค์ฝ่ายศัตรู",
+ "Allied marksmen": "มือปืนฝ่ายเรา",
+ "Allied tanks": "แทงค์ฝ่ายเรา",
+ "Allied supports": "ซัพพอร์ตฝ่ายเรา",
+ "Allied mages": "เมจฝ่ายเรา"
 }

@@ -461,5 +461,16 @@
  "Only": "Chỉ",
  "Built around": "Xoay quanh",
  "Average with only this augment of the pair": "Trung bình khi chỉ có lõi này của cặp",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Phần hai lõi cộng thêm khi đi cùng nhau so với từng cái riêng: mô phỏng, thu nhỏ theo những gì trận thật cho thấy."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Phần hai lõi cộng thêm khi đi cùng nhau so với từng cái riêng: mô phỏng, thu nhỏ theo những gì trận thật cho thấy.",
+ "Bought more with": "Được mua nhiều hơn khi có",
+ "{n}× as likely": "Khả năng cao gấp {n}×",
+ "Correlation, not cause": "Tương quan, không phải nguyên nhân",
+ "More enemy magic damage": "Đối thủ gây nhiều sát thương phép hơn",
+ "Enemy shields": "Lá chắn của đối thủ",
+ "Enemy marksmen": "Xạ thủ đối phương",
+ "Enemy tanks": "Đỡ đòn đối phương",
+ "Allied marksmen": "Xạ thủ đồng minh",
+ "Allied tanks": "Đỡ đòn đồng minh",
+ "Allied supports": "Hỗ trợ đồng minh",
+ "Allied mages": "Pháp sư đồng minh"
 }

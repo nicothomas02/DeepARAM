@@ -461,5 +461,16 @@
  "Only": "Csak",
  "Built around": "Erre épül",
  "Average with only this augment of the pair": "Átlag csak ezzel a kiegészítővel a párból",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Amit a két kiegészítő együtt hozzáad azon túl, amit külön adnak: szimulált, a valódi meccsek szerint csökkentve."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Amit a két kiegészítő együtt hozzáad azon túl, amit külön adnak: szimulált, a valódi meccsek szerint csökkentve.",
+ "Bought more with": "Gyakrabban vásárolják ezzel",
+ "{n}× as likely": "{n}× valószínűbb",
+ "Correlation, not cause": "Korreláció, nem ok",
+ "More enemy magic damage": "Több ellenséges varázssebzés",
+ "Enemy shields": "Ellenséges pajzsok",
+ "Enemy marksmen": "Ellenséges lövészek",
+ "Enemy tanks": "Ellenséges tankok",
+ "Allied marksmen": "Szövetséges lövészek",
+ "Allied tanks": "Szövetséges tankok",
+ "Allied supports": "Szövetséges supportok",
+ "Allied mages": "Szövetséges mágusok"
 }
