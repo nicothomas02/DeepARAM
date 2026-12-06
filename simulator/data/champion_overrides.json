@@ -4172,5 +4172,13 @@
    },
    "why": "Spider Form: 5 spiderlings at R rank 4 (BaseSpiderlingsStored) fight while Elise is a spider and go back when she turns human: 40 + 15% AP magic per attack (SpiderlingTotalDamage), 0.83 attacks a second (EliseSpiderling attack speed 0.665 with Skittering Frenzy's passive 25%, PassiveAttackSpeed rank 5; the active's burst left out), 385 Health at level 18 (EliseSpiderling base 80 + ElisePassive's level table 305). They come back at full strength each time she turns spider (the game restocks them from Human Form hits)"
   }
+ },
+ "Mel": {
+  "Q": {
+   "calcs": [
+    "TotalDamageTT"
+   ],
+   "why": "Radiant Volley fires 10 missiles (Count) that explode around the target's spot: the first hit on an enemy deals InitialDamage, each later one 26 + 9% AP, up to TotalDamageTT; the simulator counted only the first. Assumption: all 10 land on the main target (the tooltip maximum); the volley's dodge roll still applies to the whole cast"
+  }
  }
 }

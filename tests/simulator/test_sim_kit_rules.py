@@ -74,3 +74,9 @@ def test_one_target_barrages_hit_one_enemy():
     for champ in ("Belveth", "Smolder"):
         e = next(a for a in cs[champ]["abilities"] if a["slot"] == "E")
         assert e["geometry"]["shape"] == "single" and e["geometry"]["range"] == 500, champ
+
+
+def test_mel_radiant_volley_counts_all_missiles():
+    """Radiant Volley's 10 missiles: the whole volley (TotalDamageTT) counts, not only the first hit."""
+    q = _q("Mel")
+    assert [h["calc"] for h in q["hits"]] == ["TotalDamageTT"]

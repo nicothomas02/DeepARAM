@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-06T06:11:04+00:00",
+  "built_at": "2026-12-06T06:51:19+00:00",
   "game_version": "16.24",
   "cdragon": "pbe",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -21523,17 +21523,6 @@
      "hits": [
       {
        "type": "magic",
-       "calc": "InitialDamage",
-       "scaling": {
-        "const": 60.0,
-        "ap": 0.25
-       },
-       "target": "flat",
-       "per_second": false,
-       "alt": false
-      },
-      {
-       "type": "magic",
        "calc": "TotalDamageTT",
        "scaling": {
         "const": 294.0,
@@ -21541,11 +21530,13 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": true
+       "alt": false
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Radiant Volley fires 10 missiles (Count) that explode around the target's spot: the first hit on an enemy deals InitialDamage, each later one 26 + 9% AP, up to TotalDamageTT; the simulator counted only the first. Assumption: all 10 land on the main target (the tooltip maximum); the volley's dodge roll still applies to the whole cast"
+     ]
     },
     {
      "slot": "W",
