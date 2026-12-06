@@ -1312,9 +1312,22 @@
       ${tip}</div>`;
   }
 
+  // The loading screen (Nico 2026-12-06: "See if build can already adjust based on enemy loading screen"): the
+  // client knows both teams before the game's own data answers, so the build is planned against them from the start.
+  // Champion ids, named as in champion select; replaced by the first in-game read.
+  window.showLoading = async ({ mine, allies = [], enemies = [] }) => {
+    const d = await loadFit();
+    const byId = Object.fromEntries(Object.entries(d?.ids ?? {}).map(([a, id]) => [id, a]));
+    const champ = byId[mine];
+    if (!champ || (viewNow === "game" && !game?.loading)) return;
+    const row = (/** @type {number} */ id) => ({ champ: byId[id], items: [], level: 1 });
+    window.showGame({ loading: true, t: 0, champ, level: 1, dead: false, items: [], gold: 0,
+      enemies: enemies.filter((id) => byId[id]).map(row), allies: allies.filter((id) => byId[id]).map(row) });
+  };
   window.showGame = (g) => {
     viewNow = "game";
-    const prev = game;
+    // the loading-screen view isn't a game read: nothing in it was bought or picked
+    const prev = game?.loading ? null : game;
     game = g;
     if (!prev || prev.champ !== g.champ) { calls = []; appCall = null; forgedAt = -Infinity; }
     else if (!g.dead && !prev.dead && (g.t ?? 0) >= 60 && Array.isArray(prev.items) && (g.items ?? []).some((i) => !prev.items.includes(i))) forgedAt = g.t ?? 0;

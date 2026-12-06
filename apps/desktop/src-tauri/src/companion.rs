@@ -71,6 +71,10 @@ pub struct State {
     playable: Option<Vec<i64>>,
     /// Each player's champion held steady for the game, and your skill points (Steady).
     steady: Steady,
+    /// The game's data has been read this game: the loading-screen view (loading_game) stops.
+    live_seen: bool,
+    /// The last loading-screen teams sent, so the view is only redrawn when they change.
+    loading_sent: String,
 }
 
 /// Each player's champion, steady for the whole game (unusual kits audit 2026-12-05): Live Client Data reports a
@@ -716,6 +720,7 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
             .and_then(|_| app.state::<ingame::Shared>().lock().unwrap().live_call())
             .map_or(Value::Null, |(win, ff)| json!({"win": win, "surrender": ff})),
     });
+    app.state::<Shared>().lock().unwrap().live_seen = true;
     send(app, format!("window.showGame({game})"));
     let place = {
         let state = app.state::<Shared>();
@@ -725,6 +730,55 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
     if place && second_screen_on(app) {
         to_second_screen(app);
     }
+}
+
+/// The loading screen (Nico 2026-12-06: "See if build can already adjust based on enemy loading screen"): the game's
+/// own data (Live Client Data) only answers once the game has loaded, but the client knows both teams from the start
+/// (/lol-gameflow/v1/session gameData.teamOne/teamTwo, championId per player). Until the first in-game read, the view
+/// shows your build already planned against the enemy team, so it can be read during the loading screen.
+fn loading_game(app: &AppHandle, c: &Client) {
+    let Some(session) = c.get("/lol-gameflow/v1/session") else { return };
+    let Some(puuid) =
+        c.get("/lol-summoner/v1/current-summoner").and_then(|v| v.get("puuid")?.as_str().map(str::to_owned))
+    else {
+        return;
+    };
+    let Some(teams) = loading_teams(&session, &puuid) else { return };
+    let js = format!("window.showLoading && window.showLoading({teams})");
+    {
+        let state = app.state::<Shared>();
+        let mut s = state.lock().unwrap();
+        if s.loading_sent == js {
+            return;
+        }
+        s.loading_sent = js.clone();
+    }
+    send(app, js);
+}
+
+/// Your champion, your teammates' and the enemies' (champion ids), from the client's game session.
+fn loading_teams(session: &Value, puuid: &str) -> Option<Value> {
+    let side = |k: &str| -> Vec<Value> {
+        session.get("gameData").and_then(|g| g.get(k)).and_then(Value::as_array).cloned().unwrap_or_default()
+    };
+    let (one, two) = (side("teamOne"), side("teamTwo"));
+    let has_me = |t: &[Value]| t.iter().any(|p| p.get("puuid").and_then(Value::as_str) == Some(puuid));
+    let (mine, theirs) = if has_me(&one) {
+        (one, two)
+    } else if has_me(&two) {
+        (two, one)
+    } else {
+        return None;
+    };
+    let id = |p: &Value| p.get("championId").and_then(Value::as_i64).filter(|i| *i > 0);
+    let me = mine.iter().find(|p| p.get("puuid").and_then(Value::as_str) == Some(puuid)).and_then(id)?;
+    let allies: Vec<i64> =
+        mine.iter().filter(|p| p.get("puuid").and_then(Value::as_str) != Some(puuid)).filter_map(id).collect();
+    let enemies: Vec<i64> = theirs.iter().filter_map(id).collect();
+    if enemies.is_empty() {
+        return None;
+    }
+    Some(json!({ "mine": me, "allies": allies, "enemies": enemies }))
 }
 
 /// What on a scoreboard row changes the in-game view: items (by slot), level, death, kills/deaths/assists.
@@ -810,6 +864,8 @@ pub fn watch(app: AppHandle) {
                         s = state.lock().unwrap();
                     }
                     if phase == "InProgress" {
+                        s.live_seen = false;
+                        s.loading_sent.clear();
                         s.last_live = None;
                         s.placed = false;
                         s.result = None;
@@ -853,7 +909,12 @@ pub fn watch(app: AppHandle) {
             let dismissed = app.state::<Shared>().lock().unwrap().dismissed;
             match phase.as_str() {
                 "ChampSelect" if mayhem && !dismissed => champ_select(&app, c),
-                "InProgress" if mayhem && !dismissed => live_game(&app, &game_agent),
+                "InProgress" if mayhem && !dismissed => {
+                    live_game(&app, &game_agent);
+                    if !app.state::<Shared>().lock().unwrap().live_seen {
+                        loading_game(&app, c);
+                    }
+                }
                 _ => {}
             }
             thread::sleep(if phase == "InProgress" && mayhem { POLL_IN_GAME } else { POLL });
@@ -863,6 +924,19 @@ pub fn watch(app: AppHandle) {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn loading_screen_teams_from_the_client_session() {
+        let p = |id: i64, puuid: &str| json!({ "championId": id, "puuid": puuid });
+        let session = json!({ "gameData": {
+            "teamOne": [p(43, "a"), p(147, "b")],
+            "teamTwo": [p(126, "me"), p(3, "c"), p(0, "d")],
+        }});
+        let t = super::loading_teams(&session, "me").unwrap();
+        assert_eq!(t, json!({ "mine": 126, "allies": [3], "enemies": [43, 147] }));
+        assert!(super::loading_teams(&session, "nobody").is_none());
+        assert!(super::loading_teams(&json!({}), "me").is_none());
+    }
+
     #[test]
     fn viego_stays_viego_while_possessing() {
         let tick = |me: &str, foe: &str| {
