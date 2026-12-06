@@ -67,5 +67,17 @@
  "Patch {patch}": "Patch {patch}",
  "{n} champions, miss {mae} pts against {base}, {in95}% in range": "{n} champion, meleset {mae} poin dibanding {base}, {in95}% dalam rentang",
  "All patches": "Semua patch",
- "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "Patch {patch}: prakiraan untuk 1 champion sudah disimpan. Hasilnya muncul setelah seminggu permainan (hari {day} dari {of})."
+ "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "Patch {patch}: prakiraan untuk 1 champion sudah disimpan. Hasilnya muncul setelah seminggu permainan (hari {day} dari {of}).",
+ "Niche:": "Niche:",
+ "Main": "Utama",
+ "Default build": "Build default",
+ "projected to beat the default": "diproyeksikan mengalahkan default",
+ "gains on the default": "mengejar build default",
+ "loses ground to the default": "tertinggal dari default",
+ "Next patch's builds": "Build patch berikutnya",
+ "projected": "proyeksi",
+ "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.": "Build setiap champion, seperti yang ditampilkan halamannya, dijalankan ulang di simulator dengan angka server uji. Angkanya adalah perubahan build default dalam team fight; baris-barisnya menunjukkan build mana yang bergeser satu sama lain.",
+ "No champion's builds move by more than 1% on the test server's numbers.": "Tidak ada build champion yang bergeser lebih dari 1% dengan angka server uji.",
+ "1 more champion is reached by a change, but its builds move by less than 1%.": "Ada perubahan yang mengenai 1 champion lagi, tetapi build-nya bergeser kurang dari 1%.",
+ "{n} more champions are reached by a change, but their builds move by less than 1%.": "Ada perubahan yang mengenai {n} champion lagi, tetapi build mereka bergeser kurang dari 1%."
 }

@@ -3,7 +3,8 @@ name: PBE build preview
 # Runs the PBE patch's numbers through the simulator and the build engine's data whenever the simulator's PBE data
 # changes on main (the daily PBE check refreshes it with simulator/tools/refresh_pbe.sh), so patch-day effects on
 # builds and breakpoints, and what would break, are known before the patch ships (Nico 2026-11-28). Writes
-# data/pbe/build-preview.json and research/pbe-preview/latest.md (estimated; live tabs and apps don't read them).
+# data/pbe/build-preview.json and research/pbe-preview/latest.md (estimated; only the PBE tab reads them: its
+# "Next patch's builds" card re-runs each champion page's own builds on PBE numbers, Nico 2026-12-01).
 # Pushes to main only when the result changed.
 on:
   push:
@@ -11,6 +12,8 @@ on:
     paths:
       - "simulator/data/pbe/**"
       - "simulator/tools/pbe_preview.py"
+      - "web/scripts/dump-site-builds.ts"
+      - "data/estimates/build_archetypes.json"
   workflow_dispatch:
     inputs:
       all:
@@ -34,6 +37,13 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install the site (the champion pages' builds, re-run on PBE numbers)
+        run: npm ci --prefix web --no-audit --no-fund
       - name: Build the simulator
         run: make -C simulator mayhem_sim
       - name: PBE build preview

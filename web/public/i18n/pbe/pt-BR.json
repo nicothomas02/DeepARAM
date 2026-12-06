@@ -67,5 +67,17 @@
  "Patch {patch}": "Patch {patch}",
  "{n} champions, miss {mae} pts against {base}, {in95}% in range": "{n} campeões, erro de {mae} pts contra {base}, {in95}% na faixa",
  "All patches": "Todos os patches",
- "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "Patch {patch}: a previsão para 1 campeão está salva. O resultado sai depois de uma semana de partidas (dia {day} de {of})."
+ "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "Patch {patch}: a previsão para 1 campeão está salva. O resultado sai depois de uma semana de partidas (dia {day} de {of}).",
+ "Niche:": "Nicho:",
+ "Main": "Principal",
+ "Default build": "Build padrão",
+ "projected to beat the default": "deve superar a padrão",
+ "gains on the default": "ganha terreno sobre a padrão",
+ "loses ground to the default": "perde terreno para a padrão",
+ "Next patch's builds": "Builds do próximo patch",
+ "projected": "projeção",
+ "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.": "As builds de cada campeão, como a página dele mostra, rodadas de novo no simulador com os números do servidor de testes. O número é a mudança da build padrão em lutas de equipe; as linhas dizem quais builds se movem umas em relação às outras.",
+ "No champion's builds move by more than 1% on the test server's numbers.": "Nenhuma build de campeão muda mais de 1% com os números do servidor de testes.",
+ "1 more champion is reached by a change, but its builds move by less than 1%.": "Uma mudança atinge mais 1 campeão, mas as builds dele mudam menos de 1%.",
+ "{n} more champions are reached by a change, but their builds move by less than 1%.": "Uma mudança atinge mais {n} campeões, mas as builds deles mudam menos de 1%."
 }
