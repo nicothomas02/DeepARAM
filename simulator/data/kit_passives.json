@@ -365,9 +365,9 @@
    "feather_falloff": 0.05,
    "feather_floor": 0.1,
    "feather_crit_amp": 0.5,
-   "attack_rate": 0.65
+   "attack_rate": 0.89
   },
-  "why": "Clean Cuts: each ability cast gives 3 stacks (up to 5, 8 s); each attack spends one to plant a Feather for 6 s, which Bladecaller recalls (wiki). The feather's 35-55% AD to enemies behind the target isn't counted. Attack rate 0.65 from Xayah's own real games (fitted 2026-11-29 for every champion, Nico: \"can we do this to all other champs as well\"; research/deep-review/sim-vs-real/fit_rates.py): in the 1,244 archived Mayhem games (99 players) the team damage share gap is -9.2 at 0.25, -5.2 at 0.4, -1.9 at 0.55, +0.9 at 0.7, +3.4 at 0.85, +5.8 at 1.0 points; physical share is 93% real, 98% simulated at the old rate 1 and 98% at 0.65. Kept because the gap was more than twice its noise, physical share doesn't move away from real, and the rate is 0.35 or more"
+  "why": "Clean Cuts: each ability cast gives 3 stacks (up to 5, 8 s); each attack spends one to plant a Feather for 6 s, which Bladecaller recalls (wiki). The feather's 35-55% AD to enemies behind the target isn't counted. Attack rate 0.65 from Xayah's own real games (fitted 2026-11-29 for every champion, Nico: \"can we do this to all other champs as well\"; research/deep-review/sim-vs-real/fit_rates.py): in the 1,244 archived Mayhem games (99 players) the team damage share gap is -9.2 at 0.25, -5.2 at 0.4, -1.9 at 0.55, +0.9 at 0.7, +3.4 at 0.85, +5.8 at 1.0 points; physical share is 93% real, 98% simulated at the old rate 1 and 98% at 0.65. Kept because the gap was more than twice its noise, physical share doesn't move away from real, and the rate is 0.35 or more Was 0.65. Attack rate 0.89 re-measured 2026-12-04 after #996 (true self attack-speed buffs) from Xayah's own archived games (99 players, research/deep-review/sim-vs-real/fit_rates.py): team damage share gap -10.8 at 0.25, -7.5 at 0.4, -4.8 at 0.55, -2.6 at 0.7, -0.5 at 0.85, +1.3 at 1.0 points; physical share 0.979 -> 0.978 (real 0.929)."
  },
  "Yunara": {
   "effects": {
@@ -375,9 +375,9 @@
    "crit_bonus_magic_per_ap": 0.001,
    "r_form": 15.0,
    "r_form_cdr": 0.8,
-   "attack_rate": 0.5
+   "attack_rate": 0.44
   },
-  "why": "Vow of the First Lands: crits deal 10% (+0.1% per AP, so +10% per 100 AP) of the crit's damage as bonus magic damage (game data YunaraPassive Calc_Damage_Amp). Transcend One's Self: for 15 s (Buff_Duration) W is Arc of Ruin (the W variant in champion_overrides.json), and W's cooldown is cut 80% (RW_CDR) as R starts and as it ends. Attack rate 0.5 from her own real games, like Kog'Maw: in the 1,244 archived Mayhem games (146 Yunara players), with the two pieces above, her team damage share gap is +10.6 points at the ranged rate 1.0, +3.4 at 0.65 and -0.5 at 0.5, and her physical share (real 60%) is 75% at 1.0, 72% at 0.65 and 70% at 0.5 (simulator/tools/archive_check.py, 2026-11-29)"
+  "why": "Vow of the First Lands: crits deal 10% (+0.1% per AP, so +10% per 100 AP) of the crit's damage as bonus magic damage (game data YunaraPassive Calc_Damage_Amp). Transcend One's Self: for 15 s (Buff_Duration) W is Arc of Ruin (the W variant in champion_overrides.json), and W's cooldown is cut 80% (RW_CDR) as R starts and as it ends. Attack rate 0.5 from her own real games, like Kog'Maw: in the 1,244 archived Mayhem games (146 Yunara players), with the two pieces above, her team damage share gap is +10.6 points at the ranged rate 1.0, +3.4 at 0.65 and -0.5 at 0.5, and her physical share (real 60%) is 75% at 1.0, 72% at 0.65 and 70% at 0.5 (simulator/tools/archive_check.py, 2026-11-29) Was 0.5. Attack rate 0.44 re-measured 2026-12-04 after #996 (true self attack-speed buffs) from Yunara's own archived games (146 players, research/deep-review/sim-vs-real/fit_rates.py): team damage share gap -6.0 at 0.25, -1.1 at 0.4, +3.0 at 0.55, +6.4 at 0.7, +9.3 at 0.85, +11.7 at 1.0 points; physical share 0.658 -> 0.647 (real 0.599)."
  },
  "Kalista": {
   "effects": {
@@ -393,9 +393,9 @@
  },
  "Twitch": {
   "effects": {
-   "attack_rate": 0.6
+   "attack_rate": 0.49
   },
-  "why": "Attack rate 0.6 from Twitch's own real games, like Kog'Maw and Yunara (Nico chose 'Fit all five' 2026-11-29): in the 1,244 archived Mayhem games (96 players) the team damage share gap is +7.3, +4.1, +1.5 and -1.8 points at rates 1.0, 0.8, 0.65 and 0.5, and -0.1 at 0.6. Physical share (real 74%) is 85% at 1.0 and 83% at 0.6. With the five marksman fits together the archive share error falls 6.29 -> 6.03 points (champion error 3.15 -> 2.83, rank 0.695 -> 0.694); simulator/tools/archive_check.py"
+  "why": "Attack rate 0.6 from Twitch's own real games, like Kog'Maw and Yunara (Nico chose 'Fit all five' 2026-11-29): in the 1,244 archived Mayhem games (96 players) the team damage share gap is +7.3, +4.1, +1.5 and -1.8 points at rates 1.0, 0.8, 0.65 and 0.5, and -0.1 at 0.6. Physical share (real 74%) is 85% at 1.0 and 83% at 0.6. With the five marksman fits together the archive share error falls 6.29 -> 6.03 points (champion error 3.15 -> 2.83, rank 0.695 -> 0.694); simulator/tools/archive_check.py Was 0.6. Attack rate 0.49 re-measured 2026-12-04 after #996 (true self attack-speed buffs) from Twitch's own archived games (96 players, research/deep-review/sim-vs-real/fit_rates.py): team damage share gap -7.5 at 0.25, -2.4 at 0.4, +1.5 at 0.55, +4.6 at 0.7, +7.4 at 0.85, +9.6 at 1.0 points; physical share 0.839 -> 0.831 (real 0.743)."
  },
  "Akshan": {
   "effects": {
@@ -453,9 +453,11 @@
  },
  "Zeri": {
   "effects": {
-   "attack_rate": 0.75
+   "attack_rate": 0.75,
+   "own_as_cap": 1.5,
+   "excess_as_ad": 0.6
   },
-  "why": "Attack rate 0.75 from Zeri's own real games (fitted 2026-11-29 for every champion, Nico: \"can we do this to all other champs as well\"; research/deep-review/sim-vs-real/fit_rates.py): in the 1,244 archived Mayhem games (98 players) the team damage share gap is -10.2 at 0.25, -6.5 at 0.4, -3.4 at 0.55, -0.7 at 0.7, +1.6 at 0.85, +3.6 at 1.0 points; physical share is 70% real, 85% simulated at the old rate 1 and 83% at 0.75. Kept because the gap was more than twice its noise, physical share doesn't move away from real, and the rate is 0.35 or more"
+  "why": "Burst Fire: attack speed capped at 1.5, each 1% over it becomes 0.6 bonus AD (game files ZeriQ AttackSpeedCap, ExcessAttackSpeedToADMult; no Mayhem override, Arena's 0.8 not used). Attack rate 0.75 from Zeri's own real games (fitted 2026-11-29 for every champion, Nico: \"can we do this to all other champs as well\"; research/deep-review/sim-vs-real/fit_rates.py): in the 1,244 archived Mayhem games (98 players) the team damage share gap is -10.2 at 0.25, -6.5 at 0.4, -3.4 at 0.55, -0.7 at 0.7, +1.6 at 0.85, +3.6 at 1.0 points; physical share is 70% real, 85% simulated at the old rate 1 and 83% at 0.75. Kept because the gap was more than twice its noise, physical share doesn't move away from real, and the rate is 0.35 or more"
  },
  "Taliyah": {
   "effects": {
@@ -465,9 +467,10 @@
  },
  "Syndra": {
   "effects": {
-   "attack_rate": 0.27
+   "attack_rate": 0.27,
+   "ah_q": 30
   },
-  "why": "Attack rate 0.27 from Syndra's own real games, not the caster rate 0.4 (Nico 2026-11-29: casters who poke from range versus ones who weave attacks between abilities; research/deep-review/sim-vs-real/caster_range.py): in the 1,244 archived Mayhem games (104 players) its basic attacks (physical damage) were 0.5% of its team's damage, 0.7% simulated at 0.4 (4.0 standard errors apart; its own physical share 2.4% real, 3.7% simulated, the same direction). Range doesn't predict it across the 54 casters (correlation 0.0 with attack range, 0.1 with ability reach), so each rate comes from the champion's own games"
+  "why": "Attack rate 0.27 from Syndra's own real games, not the caster rate 0.4 (Nico 2026-11-29: casters who poke from range versus ones who weave attacks between abilities; research/deep-review/sim-vs-real/caster_range.py): in the 1,244 archived Mayhem games (104 players) its basic attacks (physical damage) were 0.5% of its team's damage, 0.7% simulated at 0.4 (4.0 standard errors apart; its own physical share 2.4% real, 3.7% simulated, the same direction). Range doesn't predict it across the 54 casters (correlation 0.0 with attack range, 0.1 with ability reach), so each rate comes from the champion's own games; Unleashed Power's passive: Dark Sphere (Q) gains 10 ability haste per rank of R, 30 at rank 3 (spell values QHastePerRank, TooltipOnlyTotalQHaste)"
  },
  "Seraphine": {
   "effects": {
@@ -554,5 +557,23 @@
    "ability_vamp_per_lifesteal": 0.5
   },
   "why": "Public Execution passive (game files Calc_Omnivamp, wiki): her active abilities heal her for 20% (+50% of her life steal) of their post-mitigation damage"
+ },
+ "Janna": {
+  "effects": {
+   "ms_pct": 0.1
+  },
+  "why": "Zephyr's passive: 10% move speed all fight (spell value MSPercent); its +0.02% per AP (MSAPRatio) is left out"
+ },
+ "MasterYi": {
+  "effects": {
+   "attack_rate": 0.79
+  },
+  "why": "Attack rate 0.79 re-measured 2026-12-04 after #996 (true self attack-speed buffs) from MasterYi's own archived games (47 players, research/deep-review/sim-vs-real/fit_rates.py): team damage share gap -8.9 at 0.25, -5.8 at 0.4, -3.3 at 0.55, -1.2 at 0.7, +0.7 at 0.85, +2.4 at 1.0 points; physical share 0.842 -> 0.844 (real 0.713)."
+ },
+ "Vayne": {
+  "effects": {
+   "attack_rate": 0.65
+  },
+  "why": "Attack rate 0.65 re-measured 2026-12-04 after #996 (true self attack-speed buffs) from Vayne's own archived games (108 players, research/deep-review/sim-vs-real/fit_rates.py): team damage share gap -7.6 at 0.25, -4.6 at 0.4, -1.6 at 0.55, +0.8 at 0.7, +3.2 at 0.85, +5.1 at 1.0 points; physical share 0.595 -> 0.613 (real 0.617)."
  }
 }

@@ -2,18 +2,21 @@ import "server-only";
 import { readFileSync } from "node:fs";
 import championIds from "@/data/champion-ids.json";
 import augmentNames from "@/data/augment-names.json";
+import cardSlotSwaps from "@/data/card-slot-swaps.json";
+import styleTabSimData from "@/data/style-tab-sim.json";
+import bootsVeto from "@/data/boots-veto.json";
 import { liveWithChange } from "./champions";
 import { FIT } from "./deepscore";
 import { clashWith, withoutClashes } from "./item-limits";
-import { alongCore, bestRow, buildOrder, canLead, gamesOf, ITEM_FOLLOWING, laterItems, leading, MIN_FOLLOWING, MIN_GAMES, scoreRows, sameStyle, situational, skipsBoots, slotItems, fullPicks, realFullPicks, boughtForm, type ItemRow, type Rated, type SlotCounts } from "./card-score";
+import { alongCore, bestRow, buildOrder, canLead, gamesOf, ITEM_FOLLOWING, laterItems, clearlyBetter, offClassSituational, leading, MIN_FOLLOWING, MIN_GAMES, scoreRows, sameStyle, situational, skipsBoots, slotItems, fullPicks, realFullPicks, boughtForm, hasFollowing, type ItemRow, type Rated, type SlotCounts } from "./card-score";
 
 export { bestRow, buildOrder, scoreRows, type ItemRow, type Rated };
 import { SIMULATOR_IN_STATS } from "./sim-policy";
 import { woundsFit, type Situation } from "./situations";
 import { championTraits } from "./why-best";
-import { buyingOrder, restOfBuild, rushParts, startFirst, starterFits, styleCores, upgradeSwaps } from "./build-plan";
+import { buyingOrder, restOfBuild, rushParts, startFirst, starterFits, styleCores, tiedWith, upgradeSwaps } from "./build-plan";
 import { augmentSwaps, type AugmentSwap } from "./augment-swaps";
-import { mustHave, TO_AD, TO_AP, TYPE_MIN } from "./engine/build-engine";
+import { mustHave, STACKING, TO_AD, TO_AP, TYPE_MIN } from "./engine/build-engine";
 import { damageTypes } from "./damage-types";
 
 import { orderedCores } from "./champion-history";
@@ -23,6 +26,7 @@ import {
   itemParts,
   itemRecipe,
   itemRoles,
+  styleRoles,
   itemDescription,
   itemSituation,
   itemTier,
@@ -103,6 +107,8 @@ type Builds = {
 /** Per champion id: core build ("id,id,id") -> boots id -> core items bought before the boots. */
 /** Tear items: they turn into Muramana / Seraph's Embrace, which the feed's six-item builds never list. */
 const TEAR_ITEMS = new Set([3003, 3004]);
+/** Tear of the Goddess. */
+const TEAR = 3070;
 const TEAR_CORE_SHARE = 0.3;
 /** An earlier core still holds when each of its items is in at least this share of today's six-item builds. */
 const EARLIER_CORE_SUPPORT = 0.5;
@@ -137,7 +143,13 @@ export type BuildOption = {
    *  Never the default. `triggers`: augments that unlock it (the apps switch to it when you take one). */
   niche?: boolean;
   triggers?: number[];
+  /** A style real players build however it does (niche_builds.json `played`, Nico 2026-12-05: "AP Zeri ... should still
+   *  have tab to show it's a thing"): a page tab only, after every other tab; the apps don't get it. */
+  played?: boolean;
   core: ItemRow;
+  /** The style its core's items read as (pathStyle), which its tab names: a style's players can build another style's
+   *  items (Ornn's Fighter players' core is Heartsteel, Bloodmail, Unending Despair; page review 2026-12-05). */
+  itemStyle: string | null;
   start: ItemRow | null;
   situational: SituationRow[];
   /** Items to swap in once you take certain augments (lib/augment-swaps.ts augmentSwaps). */
@@ -164,6 +176,8 @@ type Archetype = {
   niche?: boolean;
   /** Niche builds: augments after which players build this style clearly more (the apps switch on them). */
   triggers?: number[];
+  /** A style real players build whatever its win rate (page tab only). */
+  played?: boolean;
 };
 
 type BootsTiming = { champions: Record<string, Record<string, Record<string, number>>> };
@@ -234,6 +248,8 @@ export type ChampionPage = {
   starting: ItemRow[];
   /** The starter the top card shows: the best that builds into the best core, else none. */
   cardStart: ItemRow | null;
+  /** A Tear start wins more than any start without it, beyond noise: Tear can start a build no item of which is made from it. */
+  earlyMana: boolean;
   /** Empty when the champion skips boots (lib/card-score.ts skipsBoots). */
   boots: ItemRow[];
   core: ItemRow[];
@@ -257,6 +273,17 @@ export type ChampionPage = {
   builds: BuildOption[];
   /** Components to rush for the best core's first item. */
   rush: number[];
+  /** The card's core before its play-rate balance swaps (coreSwaps), as players build it; null when no swap applied.
+   *  The champion page's Most popular tab. */
+  popular: ItemRow | null;
+  /** The champion page card's Recommended path (Nico 2026-12-04: "default page should be deep recommended"): the
+   *  balanced core[0], or a core that beats it on DeepScore; null when it would match Most popular. Its own start,
+   *  situational items, rush and augment swaps. */
+  recommended: { core: ItemRow; start: ItemRow | null; situational: SituationRow[]; rush: number[]; augmentSwaps: AugmentSwap[]; style: string | null } | null;
+  /** The main card path's (core[0]) build style by its items (pathStyle), for the build tab's icon. */
+  coreStyle: string | null;
+  /** The Most popular tab's style, from the items of the core as players build it (popular, else core[0]). */
+  popularStyle: string | null;
   /** Augments the champion takes that upgrade one of its items: with it, buy that item first. */
   swaps: { augment: number; item: number }[];
   /** Items to swap in once you take certain augments (Upgrade augments, build-changing ones), for the main core. */
@@ -334,6 +361,135 @@ export function buildStyles(ro: string[]): string[] {
   const r = new Set(ro);
   return [...itemStyles(ro), ...(r.has("tank") || r.has("ap_tank") ? ["tank"] : []), ...(r.has("support") ? ["enchanter"] : [])];
 }
+
+/**
+ * The champion page's build style tabs, in order (`order`: indexes into builds), with the style each names. With a
+ * Recommended tab, the first is Most popular: the card's own build (main), as players build it, so its items are the
+ * ones its name reads (Shyvana's Most popular held her tank style's core under the name AP). Each other tab names the
+ * style its own items read as (page review 2026-12-05: Ornn's "Fighter" tab held Heartsteel, Bloodmail and Unending
+ * Despair), the players' style when its items read none. A tab whose items read the same as another's is left out, so
+ * no two tabs say "Tank"; the first tab and Most popular always stay, else the earlier one does.
+ */
+export function buildTabStyles(p: Pick<ChampionPage, "builds" | "recommended" | "popularStyle">): { order: number[]; mostPlayed: number; shown: (string | null)[] } {
+  const b = p.builds;
+  const main = Math.max(0, b.findIndex((x) => x.main));
+  const all = b.map((_, i) => i);
+  const first = p.recommended && b.length ? [main, ...all.filter((i) => i !== main)] : all;
+  const mostPlayed = b.reduce((m, x, i) => (!x.niche && x.share > b[m].share ? i : m), 0);
+  const styleOf = (i: number) => (i === first[0] && p.recommended ? p.popularStyle : (b[i].itemStyle ?? b[i].style));
+  // A tab that always stays: the first one (Recommended, or Most popular beside it) and Most popular without one.
+  const fixed = (i: number) => i === first[0] || (!p.recommended && i === mostPlayed);
+  const beats = (j: number, i: number) => (fixed(j) !== fixed(i) ? fixed(j) : first.indexOf(j) < first.indexOf(i));
+  const order = first.filter((i) => fixed(i) || !first.some((j) => j !== i && styleOf(j) === styleOf(i) && !!b[j].niche === !!b[i].niche && beats(j, i)));
+  return { order, mostPlayed, shown: b.map((_, i) => styleOf(i)) };
+}
+
+const PATH_STYLE_ORDER = ["crit", "onhit", "lethality", "ap", "fighter", "tank", "enchanter"];
+/** A build path's style from its items (buildStyles per item): the style most of its items count toward, at least
+ *  two of them; null when none does. Shown as a small stat icon on the card's build tabs (Nico 2026-12-04). */
+export function pathStyle(items: number[], rolesOf: (id: number) => string[], prefer?: string): string | null {
+  const n = new Map<string, number>();
+  // An upgraded item (126697, Mayhem's own ids) counts as its base item when it has no roles of its own.
+  const roles = (i: number) => (rolesOf(i).length ? rolesOf(i) : rolesOf(i % 10000));
+  for (const i of items) for (const st of new Set(buildStyles(roles(i)))) n.set(st, (n.get(st) ?? 0) + 1);
+  // On a tie, `prefer` (the style its players build) wins: AP on-hit items count toward both AP and on-hit, so
+  // Kayle's on-hit path (Nashor's, Rageblade, Dusk and Dawn) and AP Vayne's (Dusk and Dawn, Nashor's, Gunblade) tie.
+  const rank = (x: string) => (x === prefer ? -1 : PATH_STYLE_ORDER.indexOf(x));
+  const best = [...n].filter(([, k]) => k >= 2).sort((x, y) => y[1] - x[1] || rank(x[0]) - rank(y[0]))[0];
+  return best ? best[0] : null;
+}
+
+/**
+ * Card slot swaps (Nico 2026-12-04, "don't limit champs" and the top-10 audits: Irelia's Ravenous Hydra over Trinity
+ * Force): a later option takes a 5th/6th card item's place where the champion's own players win clearly more with it
+ * AND the simulator agrees (data/card-slot-swaps.json, research/card-slots). Only when the replacement is in the
+ * champion's later pool, not already on the card, and in no limit group the build already holds.
+ */
+const BOOTS_VETO = (bootsVeto as { champions: Record<string, number[]> }).champions;
+const SLOT_SWAPS = (cardSlotSwaps as { champions: Record<string, Record<string, number>> }).champions;
+export function slotSwaps<T extends ItemRow>(picks: T[], pool: T[], champId: number, core: number[] = []): T[] {
+  const to = SLOT_SWAPS[String(champId)];
+  if (!to) return picks;
+  const base = (i: number) => i % 10000;
+  const out = [...picks];
+  out.forEach((r, i) => {
+    const want = to[String(base(r.items[0]))];
+    if (want === undefined || out.some((p) => base(p.items[0]) === want)) return;
+    const alt = pool.find((x) => base(x.items[0]) === want);
+    // never into a game limit group the core or another pick already holds (Amumu: Hollow Radiance next to Sunfire)
+    const others = [...core, ...out.filter((_, j) => j !== i).map((p) => p.items[0])];
+    if (alt && clashWith(alt.items[0], others) === undefined) out[i] = alt;
+  });
+  return out;
+}
+
+/**
+ * The same swaps on the card's core (Nico 2026-12-04: "balance play rate with win rate, so if collector is popular but
+ * not good show alternatives like Yun tal first"): only where the swapped core is one of the champion's real 3-item
+ * cores (research/card-slots/slot_swaps_pairs.py), never into a limit group the core already holds.
+ */
+export function coreSwaps(items: number[], champId: number, idOf: (base: number) => number = (b) => b): number[] {
+  const to = SLOT_SWAPS[String(champId)];
+  if (!to) return items;
+  const base = (i: number) => i % 10000;
+  const out = [...items];
+  out.forEach((i, k) => {
+    const want = to[String(base(i))];
+    if (want === undefined || out.some((x) => base(x) === want)) return;
+    if (clashWith(idOf(want), out.filter((_, j) => j !== k)) === undefined) out[k] = idOf(want);
+  });
+  return out;
+}
+
+type TabSimRow = { verdict: "ship" | "projected"; gain: number; lo: number; swaps: [number, number][]; extra?: number[] };
+const TAB_SIM = (styleTabSimData as unknown as { champions: Record<string, Record<string, TabSimRow>> }).champions;
+export type StyleTabSim = {
+  /** The tab's path as players build it: core, then the 4th-6th picks. */
+  popular: number[];
+  /** The DeepBuild: the simulator's path where real games agree ("ship"), else the same as popular. */
+  recommended: number[];
+  /** The simulator path's damage gain over popular, % (same augments and fights). */
+  gain: number;
+  verdict: "ship" | "projected";
+  /** A simulator path real games are too thin to test: only behind the Popular toggle, labeled projected. */
+  projected?: number[];
+};
+
+/**
+ * A build tab's DeepBuild (Nico 2026-12-05: "each build tab default to DeepScore recommended (win rate and simulator
+ * tested) but also have option to show most popular ... ap Zeri would show nashor for default recommended but toggling
+ * popular would show malignance"). data/style-tab-sim.json (research/page-review/tab_optimize.py, tab_report.py) holds
+ * per champion and style the simulator's item swaps; they apply to the tab's live path all together, or not at all when
+ * an item has left the path or a swap would break an item limit. Null when the tab has no tested improvement (DeepBuild =
+ * Popular).
+ */
+export function styleTabSim(alias: string, build: Pick<BuildOption, "style" | "core" | "main">): StyleTabSim | null {
+  if (build.main) return null;
+  const row = TAB_SIM[String(IDS[alias])]?.[build.style];
+  if (!row) return null;
+  const core = build.core.items;
+  const popular = [...core, ...(build.core.full ?? []).map((r) => r.items[0]).filter((i) => !core.includes(i))];
+  const base = (i: number) => i % 10000;
+  const path = [...popular];
+  let changed = 0;
+  for (const [from, to] of row.swaps) {
+    const k = path.findIndex((i) => base(i) === from);
+    if (k < 0 || path.some((i) => base(i) === base(to))) continue;
+    if (clashWith(to, path.filter((_, j) => j !== k)) !== undefined) continue;
+    path[k] = to;
+    changed++;
+  }
+  // all or nothing: the simulator tested the whole swapped path, not part of it
+  if (!changed || changed < row.swaps.length) return null;
+  const sim = path;
+  return row.verdict === "ship"
+    ? { popular, recommended: sim, gain: row.gain, verdict: "ship" }
+    : { popular, recommended: popular, gain: row.gain, verdict: "projected", projected: sim };
+}
+
+/** Share of the champion's players an item needs to fill a later slot of the Recommended card path (Nico 2026-12-04:
+ *  2% for now, may change). */
+export const RECOMMENDED_MIN_PICK = 0.02;
 
 export function championPage(alias: string): ChampionPage | null {
   const id = IDS[alias];
@@ -498,14 +654,14 @@ export function championPage(alias: string): ChampionPage | null {
   const must = [...mustHave(alias)].map(boughtForm);
   const fullTop = Math.max(0, ...full.map((r) => r.pickRate));
   const legendary = (i: number) => itemTier(i) === "legendary";
-  const followedFull = full.filter((r) => r.pickRate >= MIN_FOLLOWING * fullTop && r.items.filter(legendary).length >= 3 && withoutClashes(r.items).length === r.items.length);
+  const followedFull = full.filter((r) => hasFollowing(r, fullTop) && r.items.filter(legendary).length >= 3 && withoutClashes(r.items).length === r.items.length);
   const holdsAll = (r: ItemRow, ids: number[]) => ids.every((i) => r.items.some((j) => boughtForm(j) === boughtForm(i)));
   // Equal DeepScores can't be told apart: the build more players finish, then the one holding the most played core.
   const topCore = [...scoredCore].sort((a, b) => b.pickRate - a.pickRate)[0];
   const holdsTop = (r: ItemRow) => (topCore && holdsAll(r, topCore.items.filter((i) => itemTier(i) !== "boots")) ? 1 : 0);
   const byScore = (a: ItemRow, b: ItemRow) => (b.deepScore ?? 0) - (a.deepScore ?? 0) || b.pickRate - a.pickRate || holdsTop(b) - holdsTop(a);
   const buildPick = [...followedFull].sort(byScore).find((r) => holdsAll(r, must)) ?? [...followedFull].sort(byScore)[0];
-  const buildCore = ((): ItemRow[] => {
+  const coreFor = (buildPick: ItemRow | undefined): ItemRow[] => {
     if (!buildPick) return scoredCore;
     const inside = scoredCore.filter((r) => holdsAll(buildPick, r.items.filter((i) => itemTier(i) !== "boots")));
     if (inside.length) {
@@ -526,8 +682,14 @@ export function championPage(alias: string): ChampionPage | null {
     const three = buildPick.items.filter(legendary).map((i) => (boughtForm(i) !== i % 10000 ? boughtForm(i) : i)).sort((a, b) => meanSlot(a) - meanSlot(b)).slice(0, 3);
     const row: ItemRow = { ...buildPick, items: buyingOrder(three, orderRows).items };
     return [row, ...scoredCore];
-  })();
-  const withBootsCore = noBoots ? buildCore : withBoots(buildCore, full, boots, timing, playedSlot ?? undefined);
+  };
+  // Boots the simulator says clearly do less than the champion's most played pair stay off the card (boots-veto.json,
+  // research/boots-sim; Nico 2026-12-04 on enchanters' Boots of Swiftness over Ionian Boots of Lucidity).
+  const vetoed = new Set((BOOTS_VETO[String(id)] ?? []).map((i) => i % 10000));
+  const keptBoots = boots.filter((r) => !vetoed.has(r.items[0] % 10000));
+  const fullKept = full.map((f) => ({ ...f, items: f.items.filter((i) => !vetoed.has(i % 10000)) }));
+  const bootsFor = (cores: ItemRow[]) => (noBoots ? cores : withBoots(cores, fullKept, keptBoots.length ? keptBoots : boots, timing, playedSlot ?? undefined));
+  const withBootsCore = bootsFor(coreFor(buildPick));
   // Items in the order players buy them (Nico, 2026-11-20): the feed's cores listed in buying order (lib/build-plan.ts
   // buyingOrder), on top of the starting items: a core opens with the item its starter builds into (Cloak + Tome:
   // Rite of Ruin), and a starter's parts build into the first item or the boots, or are standalone starters (Tear,
@@ -573,13 +735,36 @@ export function championPage(alias: string): ChampionPage | null {
     ...startPool.filter((r) => !startFollowed(r) && !offDefault(r)),
     ...startPool.filter(offDefault),
   ];
-  const standalone = (i: number) => ["starter", "consumable"].includes(itemTier(i));
+  // Tear of the Goddess starts a build only when an item of the build is made from it (Manamune, Archangel's, Winter's
+  // Approach), or when the champion clearly needs the early mana: a Tear start wins more than the best start without
+  // Tear, beyond noise (both with a real following). Nico 2026-12-06 (Morgana): "would rather not have tear recommended
+  // as starting item without building into something unless champ really needs extra mana early"; he sold it for
+  // Oblivion Orb once mana stopped being a problem. Doran's items and Dark Seal stay standalone starters.
+  const hasTear = (r: ItemRow) => r.items.some((i) => i % 10000 === TEAR);
+  const followedStarts = startPool.filter(startFollowed);
+  const bestOf = (rs: ItemRow[]) => rs.reduce<ItemRow | null>((b, r) => (!b || r.winRate > b.winRate ? r : b), null);
+  const bestTear = bestOf(followedStarts.filter(hasTear));
+  // Without a followed start that skips Tear, any start without it that has games of its own stands in (Ivern's
+  // Doran's Ring + Hearthbound Axe, 1,619 games, 60.0% vs his Tear start's 59.0%).
+  const plainStarts = followedStarts.filter((r) => !hasTear(r));
+  const bestPlain = bestOf(plainStarts.length ? plainStarts : startPool.filter((r) => !hasTear(r) && !offDefault(r) && (r.games ?? 0) > 0));
+  const needsEarlyMana = !!bestTear && (!bestPlain || (bestTear.winRate > bestPlain.winRate && !tiedWith(bestPlain, bestTear)));
+  const standalone = (i: number) =>
+    itemTier(i) === "consumable" || (itemTier(i) === "starter" && (i % 10000 !== TEAR || needsEarlyMana));
+  // Which bought parts of a start say nothing about the item order (startFirst) or an Upgrade augment's target.
+  const starterTier = (i: number) => ["starter", "consumable"].includes(itemTier(i));
   const withBootsOf = (c: ItemRow, its: number[]) => [...its, ...(c.boots !== undefined ? [c.boots] : [])];
+  const pathOf = (c: ItemRow) => withBootsOf(c, [...c.items, ...(c.rest ?? restOfBuild(c.items, c.boots, full, isBoots))]);
+  // On a build with an item made from Tear (Sona's and Ivern's support item), Tear stays a standalone starter: bought
+  // first, held until that item.
+  const standaloneOn = (c: ItemRow) => {
+    const tearPath = pathOf(c).some((i) => itemParts(i).includes(TEAR));
+    return (i: number) => standalone(i) || (tearPath && i % 10000 === TEAR);
+  };
   // A start fits when its parts go into the core, its boots or the rest of the usual build (Long Sword + Guardian's
   // Blade on Zeri: the Long Sword goes into Lord Dominik's after the core).
-  const fits = (c: ItemRow) => (r: ItemRow) =>
-    starterFits(r.items, withBootsOf(c, [...c.items, ...(c.rest ?? restOfBuild(c.items, c.boots, full, isBoots))]), itemParts, standalone);
-  const fitsFirst = (c: ItemRow) => (r: ItemRow) => starterFits(r.items, withBootsOf(c, c.items.slice(0, 1)), itemParts, standalone);
+  const fits = (c: ItemRow) => (r: ItemRow) => starterFits(r.items, pathOf(c), itemParts, standaloneOn(c));
+  const fitsFirst = (c: ItemRow) => (r: ItemRow) => starterFits(r.items, withBootsOf(c, c.items.slice(0, 1)), itemParts, standaloneOn(c));
   const isBoots = (i: number) => itemTier(i) === "boots";
   // The items after the core, one by one, and split by the slot players buy them in (data/estimates/item_slots.json,
   // purchase order from the owner's archived games, all ten players: the feeds list six-item builds as sets).
@@ -604,16 +789,29 @@ export function championPage(alias: string): ChampionPage | null {
     const attack = row.items.filter((i) => !isBoots(i)).some((i) => itemRoles(i).some((x) => x === "crit" || x === "onhit" || x === "ap_onhit"));
     return (id: number) => attack || !itemRoles(id).includes("crit");
   };
-  const withLater = (row: ItemRow): ItemRow => {
+  const withLater = (row: ItemRow, need: number[] = [], minPick = 0): ItemRow => {
     const away = foreignFor(row.items);
-    const fits = critFits(row);
+    const critOk = critFits(row);
+    // A Recommended slot needs RECOMMENDED_MIN_PICK of the champion's players (Nico 2026-12-04: Mercurial Scimitar at
+    // 0.9% is situational, so 2% for now); below that an item stays an option, not the pick.
+    const picked = (id: number) => !minPick || (single.find((r) => r.items[0] === id)?.pickRate ?? 0) >= minPick;
+    const fits = (id: number) => critOk(id) && picked(id);
     const pool = afterCore(row, single, full).filter((r) => !away.has(r.items[0] % 10000) && fits(r.items[0]));
     const bySlot = slotItems(pool, row, itemClasses, itemSlots?.champions[String(id)], itemSlots?.all);
     const later = laterItems(pool, row, itemClasses);
-    const picks = realFullPicks(row, full, single, bySlot ?? undefined, isBoots, 6, fits, must) ?? fullPicks(row, bySlot ?? undefined, later);
+    // An item that grows while held (STACKING: Hubris, Heartsteel, Tear items, Winter's Approach) is never a 5th/6th pick
+    // or a swap into one (Nico 2026-12-05, Caitlyn: "Taking hubris this late is definitely not worth it"): it stays an
+    // option below, and the core can still hold it, where it is bought early.
+    const grows = (r: ItemRow) => STACKING.has(r.items[0] % 10000) && !need.includes(r.items[0]);
+    const slotsLate = bySlot?.map((x) => ({ ...x, items: x.items.filter((r) => !grows(r)) }));
+    const lateFits = (i: number) => fits(i) && !grows({ items: [i], winRate: 0, pickRate: 0, lift: 0 });
+    const picks = slotSwaps(realFullPicks(row, full, single, slotsLate ?? undefined, isBoots, 6, lateFits, need) ?? fullPicks(row, slotsLate ?? undefined, later.filter((r) => !grows(r))), pool.filter((r) => !grows(r)), id, buildOrder(row));
     // Never two items of one game limit group (lib/item-limits.ts), against the core or an earlier pick.
     const kept = withoutClashes(picks.map((r) => r.items[0]), buildOrder(row));
-    return { ...row, later, ...(bySlot ? { slots: bySlot } : {}), full: picks.filter((r) => kept.includes(r.items[0])) };
+    // past the cap: items that clearly beat the champion's average are still options (not part of the six above)
+    const situ = situationalItems(row, single, full, traits).flatMap((x) => x.options.map((o) => o.items[0]));
+    const more = clearlyBetter(pool, later, row, itemClasses, situ, itemSituation);
+    return { ...row, later: [...later, ...more], ...(bySlot ? { slots: bySlot } : {}), full: picks.filter((r) => kept.includes(r.items[0])) };
   };
   // Share of the champion's typed legendary buys that are AP and AD (also gates augment -> item tips, pairFits).
   const typeShare = (() => {
@@ -664,12 +862,66 @@ export function championPage(alias: string): ChampionPage | null {
           typeShare,
         ).filter((sw) => tipFits(sw) && ownSwap(sw)).sort((x, y) => (swapScore.get(y.item) ?? -Infinity) - (swapScore.get(x.item) ?? -Infinity))
       : [];
-  const core = withBootsCore.map((c) => {
+  const finish = (c: ItemRow, need: number[] = [], minPick = 0) => {
     const st = scoredStart.find((r) => startFollowed(r) && fits(c)(r)) ?? scoredStart.find((r) => !offDefault(r) && fits(c)(r));
-    const { items } = buyingOrder(st ? startFirst(c.items, st.items, itemParts, standalone) : c.items, orderRows);
+    const { items } = buyingOrder(st ? startFirst(c.items, st.items, itemParts, starterTier) : c.items, orderRows);
     const row: ItemRow = { ...c, items, rest: restOfBuild(items, c.boots, full, isBoots) };
-    return withLater(row);
+    return withLater(row, need, minPick);
+  };
+  let popular: ItemRow | null = null;
+  const core = withBootsCore.map((c0, ci) => {
+    if (ci > 0) return finish(c0, must);
+    // the card's core takes its card slot swaps too (a real core of the champion's, research/card-slots)
+    const c = { ...c0, items: coreSwaps(c0.items, id, (b) => single.find((r) => r.items[0] % 10000 === b)?.items[0] ?? b) };
+    const base = (i: number) => i % 10000;
+    const to = new Map<number, number>(c0.items.map((i, k): [number, number] => [base(i), c.items[k]]).filter(([f, l]) => f !== base(l)));
+    const real = finish(c0, must);
+    if (!to.size) return real;
+    // The 5th/6th picks come from the real core (real six-item builds hold it; picked from the swapped core, Ahri's
+    // Shadowflame came back as a 5th item and pushed Void Staff out), then the swap takes the core item's place. A swap
+    // whose item is already one of those picks, or shares a limit group with one, is left out.
+    const swappedIn = new Set([...to.values()].map(base));
+    const items = real.items.map((i) => to.get(base(i)) ?? i);
+    const added = items.filter((i) => swappedIn.has(base(i)));
+    const picks = (real.full ?? []).map((r) => r.items[0]);
+    // never two items of one limit group (lib/item-limits.ts): Aatrox's Profane Hydra and a 5th-item Stridebreaker
+    if (picks.some((i) => swappedIn.has(base(i))) || added.some((i) => clashWith(i, picks) !== undefined)) return real;
+    const fitsSwap = (r: ItemRow) => !swappedIn.has(base(r.items[0])) && added.every((i) => clashWith(i, [r.items[0]]) === undefined);
+    const later = (real.later ?? []).filter(fitsSwap);
+    const slots = real.slots?.map((x) => ({ ...x, items: x.items.filter(fitsSwap) }));
+    popular = real;
+    return { ...real, items, rest: restOfBuild(items, c0.boots, full, isBoots), later, ...(slots ? { slots } : {}) };
   });
+  // Recommended (Nico 2026-12-04: "balance play rate with win rate, so if Collector is popular but not good show
+  // alternatives like Yun Tal first"; "default page should be deep recommended"): the champion page's card leads with
+  // the best core by DeepScore among those with a following (scoredCore: MIN_FOLLOWING of the most played core, rare
+  // cores trusted less), must-haves or not, and fills the rest around it. The build-first path (core[0], which the apps
+  // still use) becomes the card's Most popular tab. Jinx: Yun Tal + Runaan's + Infinity Edge (DeepScore 64) leads
+  // instead of The Collector's core (57). Null when both paths hold the same six items.
+  // Worked out only when read (the champion page): the apps' feeds and most callers never need it.
+  const recommendedOf = (): ItemRow | null => {
+    if (!core[0]) return null;
+    // One source with the apps (app thread, PR 1054): Recommended starts from the balanced card core (core[0], with
+    // its card slot swaps) and is replaced only by a core that beats it on DeepScore (as a core: the card's row can
+    // carry its full build's score). Most popular shows the unswapped core (popular).
+    const key = (r: ItemRow) => r.items.filter((i) => !isBoots(i)).map(boughtForm).sort().join();
+    const own = scoredCore.find((r) => key(r) === key(core[0]));
+    const cardScore = own?.deepScore ?? core[0].deepScore ?? 0;
+    const balanced = popular ? { ...core[0], ...(own ? { deepScore: own.deepScore, winRate: own.winRate, pickRate: own.pickRate, games: own.games } : {}) } : null;
+    const c = bootsFor(scoredCore)[0];
+    if (!c || (c.deepScore ?? 0) <= cardScore) return balanced;
+    // ... and only when its lead is beyond noise (Nico 2026-12-05, Nilah: "why is mortal reminder recommended and not
+    // ldr?": a 1,027-game Collector + Infinity Edge + Mortal Reminder core, 58.3%, had beaten the card's 2,478-game core,
+    // 57.0%, by one DeepScore point, though Lord Dominik's wins more as an item, 53.3% in 155,655 games vs 51.7%, and
+    // in the simulator, +11%): its win rate must lead the card core's by 2+ standard errors.
+    const ref = own ?? core[0];
+    const se = (r: ItemRow) => (r.games ? (r.winRate * (1 - r.winRate)) / r.games : Infinity);
+    if (!(c.winRate - ref.winRate >= 2 * Math.sqrt(se(c) + se(ref)))) return balanced;
+    const row = finish(c, [], RECOMMENDED_MIN_PICK);
+    const six = (r: ItemRow) => [...buildOrder(r), ...(r.full ?? []).map((x) => x.items[0])].map(boughtForm).sort().join();
+    return six(row) === six(core[0]) ? balanced : row;
+  };
+
   const startingRows = core[0]
     ? [startFollowed, () => true]
         .flatMap((tier) => [fitsFirst(core[0]), fits(core[0]), () => true].map((ok) => (r: ItemRow) => tier(r) && ok(r)))
@@ -682,7 +934,8 @@ export function championPage(alias: string): ChampionPage | null {
   // best core stands for the style it belongs to; the other styles take their summary from build_archetypes.json.
   const base10k = (i: number) => i % 10000;
   const archetypes0 = readRepoJson<{ champions: Record<string, Archetype[]> }>("data/estimates/build_archetypes.json")?.champions[String(id)] ?? [];
-  // Niche builds go after the usual ones, never the default (Nico 2026-11-24: enchanter Orianna).
+  // Niche builds go after the usual ones, never the default (Nico 2026-11-24: enchanter Orianna), and so do the styles
+  // real players build however they do (`played`, Nico 2026-12-05: "AP Zeri ... should still have tab to show it's a thing").
   const niches = readRepoJson<{ champions: Record<string, Archetype[]> }>("data/estimates/niche_builds.json")?.champions[String(id)] ?? [];
   const archetypes = archetypes0.length ? [...archetypes0, ...niches.filter((n) => !archetypes0.some((a) => a.style === n.style))] : [];
   const known = (i: number) => (all.has(i) ? i : ([...all.keys()].find((k) => base10k(k) === base10k(i)) ?? i));
@@ -715,7 +968,9 @@ export function championPage(alias: string): ChampionPage | null {
   const fitOf = (a: Archetype) => overlap(a.core ?? [], core[0]?.items ?? []) * 10 + overlap(a.later ?? [], core[0]?.items ?? []);
   // A core no style shares an item with gets no style toggle rather than a wrong label (Malphite's tank core
   // against his AP and enchanter styles).
-  const bestArch = core[0] && archetypes.length > 1 ? archetypes.reduce((best, a) => (fitOf(a) > fitOf(best) ? a : best)) : null;
+  // A played style never holds the card: Xin Zhao's AP style (niche_builds.json `played`) shares Dusk and Dawn with it.
+  const holders = archetypes.filter((a) => !a.played);
+  const bestArch = core[0] && archetypes.length > 1 && holders.length ? holders.reduce((best, a) => (fitOf(a) > fitOf(best) ? a : best)) : null;
   const mainArch = bestArch && fitOf(bestArch) > 0 ? bestArch : null;
   // Each style's DeepScore comes from all of its style's games, the card's style too, scored together with the
   // champion's cores (Nico chose "Same scoring for all tabs" 2026-11-28): the card's style used its single best core
@@ -727,7 +982,11 @@ export function championPage(alias: string): ChampionPage | null {
     const scored = scoreRows([...core.map((c) => ({ ...c, style: "" })), ...others], FIT.items, { bound: true });
     return archetypes
       .map((a) => ({ style: a.style, deepScore: scored.find((r) => r.style === a.style)?.deepScore }))
-      .sort((x, y) => Number(!!archetypes.find((a) => a.style === x.style)?.niche) - Number(!!archetypes.find((a) => a.style === y.style)?.niche) || (y.deepScore ?? 0) - (x.deepScore ?? 0));
+      .sort((x, y) => {
+        // usual styles, then niche builds, then played styles (page tabs only, last so the apps' tab numbers hold)
+        const rank = (st: string) => { const a = archetypes.find((b) => b.style === st); return a?.played ? 2 : a?.niche ? 1 : 0; };
+        return rank(x.style) - rank(y.style) || (y.deepScore ?? 0) - (x.deepScore ?? 0);
+      });
   })();
   // A style's share of the champion's games, from its players' legendary buys (each buy split across the item's
   // styles). The feed lists only a champion's top few 3-item cores, so the archetype's share (among those) put AP
@@ -761,10 +1020,10 @@ export function championPage(alias: string): ChampionPage | null {
         .map((sc) => {
           const a = archetypes.find((x) => x.style === sc.style)!;
           const augs = a.niche ? [...(a.triggers ?? [])] : Object.values(a.augments ?? {}).flat();
-          const nicheOf = a.niche ? { niche: true, triggers: a.triggers ?? [] } : {};
+          const nicheOf = a.niche ? { niche: true, triggers: a.triggers ?? [], ...(a.played ? { played: true } : {}) } : {};
           if (a === mainArch)
             return { style: a.style, share: buyShare(a), games: a.games, winRate: a.win_rate, deepScore: sc.deepScore ?? 50, main: true,
-              core: core[0], start: cardStart, situational: situationalItems(core[0], single, full, traits), augmentSwaps: swapsFor(core[0]), rush: rushParts(core[0].items[0], itemRecipe), augments: augs, skills: skillsFor(a.style) };
+              core: core[0], itemStyle: pathStyle(core[0].items, styleRoles, a.style), start: cardStart, situational: situationalItems(core[0], single, full, traits), augmentSwaps: swapsFor(core[0]), rush: rushParts(core[0].items[0], itemRecipe), augments: augs, skills: skillsFor(a.style) };
           // A style's items in the form you buy (Karma's enchanter core listed Diadem of Songs, which only Whispering Circlet
           // turns into; the main core already reads the bought form, card-score boughtForm).
           const coreIds = [...new Set((a.core ?? []).map(bought))];
@@ -772,8 +1031,16 @@ export function championPage(alias: string): ChampionPage | null {
           const coreHasBoots = coreIds.some((i) => itemTier(i) === "boots");
           const bootsId = noBoots || coreHasBoots ? undefined : a.boots?.[0] !== undefined ? known(a.boots[0]) : undefined;
           const row: ItemRow = { items: coreIds, ...rated(a.win_rate, a.share), boots: bootsId, bootsAt: bootsId !== undefined ? (playedSlot ?? undefined) : undefined };
-          const st = scoredStart.find((r) => startFollowed(r) && fits(row)(r)) ?? scoredStart.find((r) => !offDefault(r) && fits(row)(r)) ?? null;
-          const ordered = buyingOrder(st ? startFirst(coreIds, st.items, itemParts, standalone) : coreIds, orderRows).items;
+          // Tear only when this style makes something of it (tank Yuumi starts without the enchanter style's Tear).
+          // (its core and the later items that fit in six; Winter's Approach 5th in tank Yuumi's list doesn't)
+          const styleSix = [...coreIds, ...(a.later ?? []).map(bought).filter((i) => !coreIds.includes(i)).slice(0, Math.max(0, 6 - coreIds.length - (bootsId !== undefined ? 1 : 0)))];
+          const styleTear = styleSix.some((i) => itemParts(i).includes(TEAR));
+          const tearOk = (r: ItemRow) => !hasTear(r) || needsEarlyMana || styleTear;
+          // ... and a niche style that begins like the card leaves the card's Tear out when it makes nothing of it.
+          const nicheStart = (r: ItemRow | null): ItemRow | null =>
+            !r || tearOk(r) ? r : r.items.some((i) => i % 10000 !== TEAR) ? { ...r, items: r.items.filter((i) => i % 10000 !== TEAR) } : null;
+          const st = scoredStart.find((r) => startFollowed(r) && fits(row)(r) && tearOk(r)) ?? scoredStart.find((r) => !offDefault(r) && fits(row)(r) && tearOk(r)) ?? null;
+          const ordered = buyingOrder(st ? startFirst(coreIds, st.items, itemParts, starterTier) : coreIds, orderRows).items;
           // The style's later items fill the path to six (core, boots and rest), then the champion's six-item builds holding
           // that core (restOfBuild) when the style names too few (champion audit 2026-11-28: crit Bel'Veth showed seven
           // items, its 3-item core + boots + 3 later; fighter Ezreal four, no later items).
@@ -788,9 +1055,9 @@ export function championPage(alias: string): ChampionPage | null {
           // The style's own starters only when no augment drives them (Armored Impact's Chain Vest on tank Volibear).
           const driven = (r: ItemRow) => starting.some((x) => x.augment && x.items.length === r.items.length && x.items.every((i) => r.items.includes(i)));
           // A niche build with no start of its own begins like the champion's card (its players' starts aren't known apart).
-          const start = st ?? (own && fits(row)(own) && !driven(own) ? own : null) ?? estimatedStart({ ...row, items: ordered }) ?? (a.niche ? cardStart : null);
+          const start = st ?? (own && fits(row)(own) && tearOk(own) && !driven(own) ? own : null) ?? estimatedStart({ ...row, items: ordered }) ?? (a.niche ? nicheStart(cardStart) : null);
           return { style: a.style, share: buyShare(a), games: a.games, winRate: a.win_rate, deepScore: sc.deepScore ?? 50, main: false, ...nicheOf,
-            core: c, start, situational: situationalItems(c, single, full, traits), augmentSwaps: swapsFor(c), rush: rushParts(c.items[0], itemRecipe), augments: augs, skills: skillsFor(a.style) };
+            core: c, itemStyle: pathStyle(c.items, styleRoles, a.style), start, situational: situationalItems(c, single, full, traits), augmentSwaps: swapsFor(c), rush: rushParts(c.items[0], itemRecipe), augments: augs, skills: skillsFor(a.style) };
         });
   // AP Ashe follows AramHex's Archmage guide (Nico 2026-11-24): the haste route, from her AP build's own items.
   const apArch = id === ASHE ? archetypes.find((a) => a.style === "ap") : undefined;
@@ -812,7 +1079,7 @@ export function championPage(alias: string): ChampionPage | null {
     const hit = want ? legendaries.find((it) => norm(it.name) === want) ?? legendaries.find((it) => norm(it.name).startsWith(want) || norm(it.name).endsWith(want)) : undefined;
     if (hit) return hit.id;
     if (/wooglet/i.test(name)) return RABADONS;
-    const need = start.filter((i) => !standalone(i));
+    const need = start.filter((i) => !starterTier(i));
     if (!need.length) return null;
     const pool = [...(core[0]?.items ?? []), ...builds.flatMap((x) => x.core.items)].filter((i) => !isBoots(i));
     return pool.find((x) => need.every((n) => itemParts(x).includes(n))) ?? null;
@@ -824,6 +1091,8 @@ export function championPage(alias: string): ChampionPage | null {
     starting,
     // The card shows a starter only when one fits its core; the full list below keeps every row.
     cardStart,
+    earlyMana: needsEarlyMana,
+    popular,
     typeShare,
     // Per style (Nico 2026-11-28 replay: one Infinity Edge switched Karthus and Shyvana to crit, Scopier Weapons gave
     // Twisted Fate lethality; their damage type passed, the style itself is 0.2-2% of their buys).
@@ -862,6 +1131,16 @@ export function championPage(alias: string): ChampionPage | null {
     // A tab per real build style (tank and AP Alistar), each with its own situational items.
     buildStyles: styleCores(core, itemClasses).map((s) => ({ ...s, situational: situationalItems(s.core, single, full, traits), rush: rushParts(s.core.items[0], itemRecipe) })),
     rush: core[0] ? rushParts(core[0].items[0], itemRecipe) : [],
+    get recommended() {
+      const r = recommendedOf();
+      const value = r
+        ? { core: r, start: cardStarts.find(fits(r)) ?? null, situational: situationalItems(r, single, full, traits), rush: rushParts(r.items[0], itemRecipe), augmentSwaps: swapsFor(r), style: pathStyle(r.items, styleRoles) }
+        : null;
+      Object.defineProperty(this, "recommended", { value, enumerable: true });
+      return value;
+    },
+    coreStyle: core[0] ? pathStyle(core[0].items, styleRoles) : null,
+    popularStyle: (popular ?? core[0]) ? pathStyle((popular ?? core[0]).items, styleRoles) : null,
     swaps: upgradeSwaps(
       [...augments].sort((x, y) => y.pickRate - x.pickRate),
       [...(core[0]?.items ?? []), ...(core[0] ? sameStyle(single.filter((r) => r.tier === "legendary"), core[0].items, itemClasses) : []).map((r) => r.items[0])]
@@ -1038,7 +1317,9 @@ function situationalItems(core: ItemRow | undefined, single: ItemRow[], full: It
   // showed Wit's End (115 of ~600,000 games) and Mercurial Scimitar. An item that misses it can still light up in game
   // when an augment you took pulls it (the engine's augment-driven situational entries, from augment holders' games).
   const pool = afterCore(core, single, full, true).filter((r) => woundsFit(itemDescription(r.items[0]), fit) && (gamesOf(r) ?? MIN_GAMES) >= MIN_GAMES);
-  return situational(sameStyle(pool, core.items, itemClasses), itemSituation)
+  // off-class items that clearly beat the champion's average join their situation too (offClassSituational)
+  const off = new Set(offClassSituational(pool, core, itemClasses, itemSituation));
+  return situational(pool.filter((r) => off.has(r) || sameStyle([r], core.items, itemClasses).length), itemSituation)
     .map((s) => ({ ...s, options: [...s.options].sort((x, y) => ds(y) - ds(x)) }))
     .sort((x, y) => ds(y.options[0]) - ds(x.options[0]));
 }

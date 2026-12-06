@@ -51,8 +51,9 @@ int main() {
   // each card's centre
   CHECK((match_offer_at({line("Deft", 500, 200), line("Mystic Punch", 900, 200)}, n) == Cards{{1022, 590}, {1101, 990}}));
   // card area
-  CHECK((card_area(0, 0, 1920, 1080) == Rect{192, 108, 1536, 648}));
-  CHECK((card_area(-2560, 0, 2560, 1440) == Rect{-2304, 144, 2048, 864}));
+  CHECK((card_area(0, 0, 1920, 1080) == Rect{192, 356, 1536, 205}));
+  CHECK((card_area(0, 0, 1920, 1200) == Rect{192, 396, 1536, 228}));
+  CHECK((card_area(-2560, 0, 2560, 1440) == Rect{-2304, 475, 2048, 273}));
   // halving
   {
     std::vector<uint8_t> px = {0, 0, 0, 255, 40, 40, 40, 255, 80, 80, 80, 255, 120, 120, 120, 255};

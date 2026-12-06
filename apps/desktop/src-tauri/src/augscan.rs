@@ -56,7 +56,7 @@ fn distance(a: &str, b: &str) -> usize {
 }
 
 /// The augment a piece of text names, allowing a few misread letters on longer names (none on short ones).
-fn best_name(text: &str, names: &[(i64, String)]) -> Option<i64> {
+pub(crate) fn best_name(text: &str, names: &[(i64, String)]) -> Option<i64> {
     if text.len() < 3 {
         return None;
     }
@@ -170,10 +170,14 @@ pub fn card_at(cards: &[(i64, f64)], x: f64) -> Option<i64> {
         .map(|(id, _)| id)
 }
 
-/// The part of the game's window the cards sit in: the middle 80% across, from 10% to 70% down.
+/// The band of the game's window that holds the cards' titles: the middle 80% across, from 33% to 52% down (titles
+/// sit about 41% down). Only that band: on purple prismatic cards Windows' text recognition finds no text at all in
+/// the whole card face, but reads every title in this band (NicoPC captures 2026-12-03: Mel's Fey Magic / Archmage /
+/// Glass Cannon and Akali's Totentanz / Transmute: Chaos / Triggered Inferno read 0/3 before, 3/3 here; silver and
+/// gold cards 3/3 both ways; bands 30-55% and 36-47% read 3/3 too). A smaller picture is also less work in game.
 #[cfg_attr(not(windows), allow(dead_code))]
 pub fn card_area(left: i32, top: i32, width: i32, height: i32) -> (i32, i32, i32, i32) {
-    (left + width / 10, top + height / 10, width * 8 / 10, height * 6 / 10)
+    (left + width / 10, top + height * 33 / 100, width * 8 / 10, height * 19 / 100)
 }
 
 /// The top strip of the game's window: the start-of-game announcement (top left, "Bit Rush Riven") and the
@@ -197,6 +201,30 @@ pub fn hud_slots() -> Option<Vec<Vec<f32>>> {
     return win::hud_slots();
     #[cfg(not(windows))]
     None
+}
+
+/// The buff bar's Stat Anvil icon and its count (anvilbar.rs). None while League isn't in front.
+pub fn anvil_bar() -> Option<crate::anvilbar::Bar> {
+    #[cfg(windows)]
+    return win::anvil_bar();
+    #[cfg(not(windows))]
+    None
+}
+
+/// Text lines where an augment's tooltip can open (tooltip.rs). None while League isn't in front.
+pub fn read_tooltip() -> Option<Vec<Line>> {
+    #[cfg(windows)]
+    return win::read_tooltip();
+    #[cfg(not(windows))]
+    None
+}
+
+/// The Tab key is down (the scoreboard is up). Only that key's state is asked for.
+pub fn tab_held() -> bool {
+    #[cfg(windows)]
+    return win::tab_held();
+    #[cfg(not(windows))]
+    false
 }
 
 /// Halves a BGRA picture (each pixel the average of four), for screens wider than the recognizer reads well.
@@ -318,6 +346,18 @@ pub fn save_game_frame(_path: &std::path::Path) -> bool {
     false
 }
 
+/// Saves a part of League's window, (left, top, width, height) in window pixels, as a PNG (owner recordings). False
+/// while League isn't in front.
+pub fn save_window_part(path: &std::path::Path, area: (i32, i32, i32, i32)) -> bool {
+    #[cfg(windows)]
+    return win::save_window_part(path, area);
+    #[cfg(not(windows))]
+    {
+        let _ = (path, area);
+        false
+    }
+}
+
 /// Screen reading works on Windows only (its built-in text recognition), or with a test game's fake screen.
 pub fn available() -> bool {
     #[cfg(debug_assertions)]
@@ -346,7 +386,7 @@ mod win {
             },
             System::WinRT::{RoInitialize, RO_INIT_MULTITHREADED},
             UI::{
-                Input::KeyboardAndMouse::{GetAsyncKeyState, VK_LBUTTON},
+                Input::KeyboardAndMouse::{GetAsyncKeyState, VK_LBUTTON, VK_TAB},
                 WindowsAndMessaging::{
                     FindWindowW, GetAncestor, GetClientRect, GetCursorPos, GetForegroundWindow, IsIconic,
                     WindowFromPoint, GA_ROOT,
@@ -392,6 +432,10 @@ mod win {
             let st = GetAsyncKeyState(i32::from(VK_LBUTTON.0)) as u16;
             Some((st & 0x8000 != 0, st & 1 != 0, at.x, at.y))
         }
+    }
+
+    pub fn tab_held() -> bool {
+        unsafe { GetAsyncKeyState(i32::from(VK_TAB.0)) as u16 & 0x8000 != 0 }
     }
 
     pub fn pointer_at() -> Option<(i32, i32)> {
@@ -458,6 +502,15 @@ mod win {
 
     pub fn save_game_frame(path: &std::path::Path) -> bool {
         let Some((x, y, w, h)) = game_window() else { return false };
+        save_area(path, (x, y, w, h))
+    }
+
+    pub fn save_window_part(path: &std::path::Path, (l, t, w, h): (i32, i32, i32, i32)) -> bool {
+        let Some((x, y, _, _)) = game_window() else { return false };
+        league_in_front() && save_area(path, (x + l, y + t, w, h))
+    }
+
+    fn save_area(path: &std::path::Path, (x, y, w, h): (i32, i32, i32, i32)) -> bool {
         let Some(px) = capture(x, y, w, h, w, h) else { return false };
         let rgb: Vec<u8> = px.chunks_exact(4).flat_map(|p| [p[2], p[1], p[0]]).collect();
         let Ok(file) = std::fs::File::create(path) else { return false };
@@ -495,6 +548,12 @@ mod win {
         read_area(hud_area(gx, gy, gw, gh))
     }
 
+    pub fn read_tooltip() -> Option<Vec<Line>> {
+        let (gx, gy, gw, gh) = game_window()?;
+        let (l, t, w, h) = crate::tooltip::area(gw, gh);
+        read_area((gx + l, gy + t, w, h))
+    }
+
     pub fn hud_slots() -> Option<Vec<Vec<f32>>> {
         let (gx, gy, gw, gh) = game_window()?;
         if !league_in_front() || gw < 640 {
@@ -507,6 +566,44 @@ mod win {
                 capture(gx + l, gy + t, s, s, s, s).map(|px| crate::hud::thumb(&px, s as usize))
             })
             .collect()
+    }
+
+    pub fn anvil_bar() -> Option<crate::anvilbar::Bar> {
+        use crate::anvilbar;
+        let (gx, gy, gw, gh) = game_window()?;
+        if !league_in_front() || gw < 640 {
+            return None;
+        }
+        let (l, t, w, h) = anvilbar::strip_area(gw, gh);
+        let b = anvilbar::cell(gw);
+        let (pw, ph) = ((f64::from(w) / b).round() as i32, (f64::from(h) / b).round() as i32);
+        let px = capture(gx + l, gy + t, w, h, pw, ph)?;
+        let Some((_, i, j)) = anvilbar::find(&px, pw as usize, ph as usize) else {
+            return Some(anvilbar::Bar::default());
+        };
+        let (left, top) = (l + (i as f64 * b).round() as i32, t + (j as f64 * b).round() as i32);
+        let (dx, dy, dw, dh) = anvilbar::digit_box(gw, left, top);
+        // four times enlarged: the recognizer skips characters under about 40 pixels tall
+        let (sw, sh) = (dw * 4, dh * 4);
+        let text = capture(gx + dx, gy + dy, dw, dh, sw, sh)
+            .and_then(|px| {
+                let (ink, iw, ih) = anvilbar::ink(&px, sw as usize, sh as usize);
+                ocr_text(&ink, iw, ih)
+            })
+            .unwrap_or_default();
+        Some(anvilbar::Bar { seen: true, count: anvilbar::count_from(&text), text })
+    }
+
+    /// All the text the recognizer finds in a BGRA picture.
+    fn ocr_text(px: &[u8], w: usize, h: usize) -> Option<String> {
+        let engine = engine()?;
+        let writer = DataWriter::new().ok()?;
+        writer.WriteBytes(px).ok()?;
+        let buffer = writer.DetachBuffer().ok()?;
+        let bitmap =
+            SoftwareBitmap::CreateCopyFromBuffer(&buffer, BitmapPixelFormat::Bgra8, w as i32, h as i32).ok()?;
+        let result = engine.RecognizeAsync(&bitmap).ok()?.join().ok()?;
+        Some(result.Text().ok()?.to_string())
     }
 
     fn read_area((x, y, w, h): (i32, i32, i32, i32)) -> Option<Vec<Line>> {
@@ -664,9 +761,10 @@ mod tests {
     }
 
     #[test]
-    fn card_area_is_the_middle_of_the_window() {
-        assert_eq!(card_area(0, 0, 1920, 1080), (192, 108, 1536, 648));
-        assert_eq!(card_area(-2560, 0, 2560, 1440), (-2304, 144, 2048, 864));
+    fn card_area_is_the_title_band() {
+        assert_eq!(card_area(0, 0, 1920, 1080), (192, 356, 1536, 205));
+        assert_eq!(card_area(0, 0, 1920, 1200), (192, 396, 1536, 228));
+        assert_eq!(card_area(-2560, 0, 2560, 1440), (-2304, 475, 2048, 273));
     }
 
     #[test]

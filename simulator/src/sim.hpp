@@ -60,6 +60,9 @@ struct EnemyProfile {
     // mid-game state real games' damage numbers average over (1 = the same), and its penetration
     double power = 1.0, lethality = 0, armorPen = 0, magicPen = 0, magicPenPct = 0;
     double attackSpeed = 0, attackRange = 0;  // all-champion sim: its attacks, for thorns (Thornmail)
+    // all-champion sim: the share of its damage its basic attacks deal (physical, outside its abilities' share) and
+    // the share that lands as critical strikes (its build's crit chance and damage), for Frozen Heart and Randuin's Omen
+    double attackShare = 0, critShare = 0;
 };
 
 struct Scenario {
@@ -72,6 +75,14 @@ struct Scenario {
     double clumpChance = 0.45;
     double wHitChance = 0.75;
     double rReadyChance = 0.85;
+    // 1: item actives and the cooldowns of item and augment effects are up at a fight's start as often as a cooldown
+    // that long is back between real Mayhem fights (model fight_ready_by_cooldown); 0: always up.
+    double readyFromCooldown = 0;
+    // 1: the same for your ultimate, at most r_ready_chance of fights (r_ready_chance 1: always up); 0: up
+    // r_ready_chance of the time.
+    double rReadyFromCooldown = 0;
+    double mark = 1;  // Mark: scales the champion's share of players who take it (model key mark); 0: off
+    double allyDamage = 1;  // allies' damage on the enemies in your fight, as a share of the reference allies' (ally_reference)
     double retargetDelay = 1.5;
     // Enemy team to draw targets from. With fixedTarget every enemy uses targetHp/Armor/Mr.
     std::vector<EnemyProfile> enemies;

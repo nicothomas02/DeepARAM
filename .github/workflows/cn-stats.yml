@@ -129,5 +129,11 @@ jobs:
             echo "No new data"
           else
             git commit -m "Update Mayhem stats ($(date -u +%Y-%m-%d))"
-            git push
+            # main can move while the refresh runs (2026-12-04 lost a day's push to "fetch first"): rebase and retry.
+            for i in 1 2 3 4; do
+              git push && break
+              [ "$i" = 4 ] && exit 1
+              sleep $((i * 10))
+              git pull --rebase origin main
+            done
           fi

@@ -109,6 +109,8 @@ export function champStats(
   /** Build rows (tier_splits.json): a listed champion whose builds' DeepScores differ by SPLIT_GAP or more shows one
    *  row per build instead of its own, each on the champions' scale so no other champion's score moves. */
   splits?: TierSplits,
+  /** Least DeepScore gap for a champion's builds to get their own rows; 0 always splits (champion page build tabs). */
+  minGap = SPLIT_GAP,
 ): ChampStats[] {
   const picked = rows.filter((r) => patches.has(r.patch));
   const totalDays = [...new Set(picked.map((r) => `${r.patch}:${r.days}`))].reduce((d, k) => d + Number(k.split(":")[1]), 0);
@@ -206,7 +208,7 @@ export function champStats(
       champ_win_rate: champ.win_rate,
     }));
     const ds = gradeAgainst(builds.map((b) => b.score), ref).map((g) => g.deepScore);
-    return Math.max(...ds) - Math.min(...ds) >= SPLIT_GAP ? builds : [c];
+    return Math.max(...ds) - Math.min(...ds) >= minGap ? builds : [c];
   });
   listed.sort((a, b) => b.score - a.score);
   const grades = gradeAgainst(listed.map((b) => b.score), ref);

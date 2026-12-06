@@ -410,7 +410,8 @@
             if (app) {
               const at = (app.offer ?? []).indexOf(c), sc = at >= 0 ? app.score?.[at] : null;
               if (sc != null) cd.append(el("span", "sc", String(sc)));
-              if (app.reroll === c) cd.append(el("span", "call ti", "Reroll"));
+              // rerolls (app 2026-12-03 on): every card the screen said to reroll; older recordings name one
+              if (app.reroll === c || (app.rerolls ?? []).includes(c)) cd.append(el("span", "call ti", "Reroll"));
               else if ((app.take ?? []).includes(c)) cd.append(el("span", "call tg", "Take"));
             }
             row.append(cd);

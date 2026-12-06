@@ -1,0 +1,1433 @@
+{
+"about": "Items any held augment opens, from the wide sweep (wide_opens.py; simulator, estimated, projected): the augment's own gain clears the noise bar and the item's whole lead without it, in five-enemy fights scored by the role's fitted weights, and no item the path buys later beats it there.",
+"entries": {
+"1004": {
+"sylas": {
+"alts": [],
+"gain": 11.3,
+"item": 2503,
+"none": -7.1,
+"projected": true,
+"shift": 18.4,
+"slot": 3,
+"vs": 123430
+},
+"warwick": {
+"alts": [],
+"gain": 9.3,
+"item": 6657,
+"none": -6.0,
+"projected": true,
+"shift": 15.3,
+"slot": 2,
+"vs": 4645
+}
+},
+"1029": {
+"ekko": {
+"alts": [],
+"gain": 31.65,
+"item": 3153,
+"none": 13.95,
+"projected": true,
+"shift": 17.7,
+"slot": 2,
+"vs": 4645
+},
+"hecarim": {
+"alts": [],
+"gain": 20.8,
+"item": 3153,
+"none": 2.45,
+"projected": true,
+"shift": 18.35,
+"slot": 3,
+"vs": 2517
+},
+"kassadin": {
+"alts": [],
+"gain": 53.67,
+"item": 3153,
+"none": 22.32,
+"projected": true,
+"shift": 31.35,
+"slot": 2,
+"vs": 3004
+},
+"kayn": {
+"alts": [],
+"gain": 13.25,
+"item": 3153,
+"none": -1.98,
+"projected": true,
+"shift": 15.23,
+"slot": 3,
+"vs": 2517
+},
+"locke": {
+"alts": [],
+"gain": 39.8,
+"item": 3153,
+"none": 17.07,
+"projected": true,
+"shift": 22.73,
+"slot": 2,
+"vs": 4645
+},
+"rumble": {
+"alts": [],
+"gain": 15.1,
+"item": 3153,
+"none": 1.0,
+"projected": true,
+"shift": 14.1,
+"slot": 2,
+"vs": 4645
+},
+"zed": {
+"alts": [],
+"gain": 37.53,
+"item": 3153,
+"none": 17.57,
+"projected": true,
+"shift": 19.96,
+"slot": 3,
+"vs": 6699
+}
+},
+"1047": {
+"kalista": {
+"alts": [],
+"gain": 11.42,
+"item": 3031,
+"none": 5.4,
+"projected": true,
+"shift": 6.02,
+"slot": 2,
+"vs": 3124
+}
+},
+"1048": {
+"ashe": {
+"alts": [],
+"gain": 6.85,
+"item": 123430,
+"none": -0.37,
+"projected": true,
+"shift": 7.22,
+"slot": 4,
+"vs": 3137
+},
+"lillia": {
+"alts": [],
+"gain": 13.0,
+"item": 123430,
+"none": 3.77,
+"projected": true,
+"shift": 9.23,
+"slot": 4,
+"vs": 3116
+},
+"mordekaiser": {
+"alts": [],
+"gain": 12.1,
+"item": 123430,
+"none": 1.75,
+"projected": true,
+"shift": 10.35,
+"slot": 3,
+"vs": 3116
+},
+"seraphine": {
+"alts": [],
+"gain": 13.65,
+"item": 123430,
+"none": 6.6,
+"projected": true,
+"shift": 7.05,
+"slot": 3,
+"vs": 3116
+},
+"sivir": {
+"alts": [],
+"gain": 5.4,
+"item": 6672,
+"none": -1.52,
+"projected": true,
+"shift": 6.92,
+"slot": 5,
+"vs": 6675
+},
+"volibear": {
+"alts": [],
+"gain": 12.05,
+"item": 3036,
+"none": 5.72,
+"projected": true,
+"shift": 6.33,
+"slot": 2,
+"vs": 2510
+},
+"warwick": {
+"alts": [],
+"gain": 8.05,
+"item": 3036,
+"none": 1.5,
+"projected": true,
+"shift": 6.55,
+"slot": 2,
+"vs": 4645
+}
+},
+"1054": {
+"kayle": {
+"alts": [],
+"gain": 7.3,
+"item": 3124,
+"none": -3.73,
+"projected": true,
+"shift": 11.03,
+"slot": 3,
+"vs": 3089
+},
+"nidalee": {
+"alts": [],
+"gain": 9.4,
+"item": 2510,
+"none": 2.48,
+"projected": true,
+"shift": 6.92,
+"slot": 3,
+"vs": 3089
+}
+},
+"1058": {
+"gwen": {
+"alts": [],
+"gain": 8.45,
+"item": 3040,
+"none": -1.6,
+"projected": true,
+"shift": 10.05,
+"slot": 2,
+"vs": 4645
+}
+},
+"1103": {
+"warwick": {
+"alts": [],
+"gain": 23.65,
+"item": 3118,
+"none": 4.8,
+"projected": true,
+"shift": 18.85,
+"slot": 2,
+"vs": 4645
+}
+},
+"1113": {
+"jinx": {
+"alts": [],
+"gain": 30.55,
+"item": 3042,
+"none": 9.17,
+"projected": true,
+"shift": 21.38,
+"slot": 2,
+"vs": 3085
+}
+},
+"1129": {
+"elise": {
+"alts": [],
+"gain": 10.15,
+"item": 2510,
+"none": 3.42,
+"projected": true,
+"shift": 6.73,
+"slot": 2,
+"vs": 4645
+},
+"ezreal": {
+"alts": [],
+"gain": 12.62,
+"item": 3089,
+"none": -6.1,
+"projected": true,
+"shift": 18.72,
+"slot": 2,
+"vs": 3004
+},
+"kalista": {
+"alts": [],
+"gain": 9.0,
+"item": 3115,
+"none": -6.25,
+"projected": true,
+"shift": 15.25,
+"slot": 3,
+"vs": 3302
+},
+"leblanc": {
+"alts": [],
+"gain": 9.43,
+"item": 2510,
+"none": 3.17,
+"projected": true,
+"shift": 6.26,
+"slot": 5,
+"vs": 4646
+},
+"nidalee": {
+"alts": [],
+"gain": 15.07,
+"item": 2510,
+"none": 6.12,
+"projected": true,
+"shift": 8.95,
+"slot": 4,
+"vs": 4646
+},
+"zeri": {
+"alts": [],
+"gain": 8.05,
+"item": 3146,
+"none": -3.17,
+"projected": true,
+"shift": 11.22,
+"slot": 2,
+"vs": 3085
+}
+},
+"1134": {
+"kalista": {
+"alts": [],
+"gain": 14.0,
+"item": 3031,
+"none": 5.4,
+"projected": true,
+"shift": 8.6,
+"slot": 2,
+"vs": 3124
+},
+"twistedfate": {
+"alts": [],
+"gain": 9.22,
+"item": 3031,
+"none": -0.07,
+"projected": true,
+"shift": 9.29,
+"slot": 2,
+"vs": 4645
+},
+"twitch": {
+"alts": [],
+"gain": 76.12,
+"item": 6698,
+"none": -2.67,
+"projected": true,
+"shift": 78.79,
+"slot": 2,
+"vs": 3085
+}
+},
+"1205": {
+"kalista": {
+"alts": [],
+"gain": 13.75,
+"item": 3115,
+"none": -5.15,
+"projected": true,
+"shift": 18.9,
+"slot": 2,
+"vs": 3124
+},
+"twitch": {
+"alts": [],
+"gain": 12.12,
+"item": 3115,
+"none": -10.62,
+"projected": true,
+"shift": 22.74,
+"slot": 5,
+"vs": 3031
+}
+},
+"1206": {
+"shyvana": {
+"alts": [],
+"gain": 26.6,
+"item": 2517,
+"none": -0.72,
+"projected": true,
+"shift": 27.32,
+"slot": 4,
+"vs": 2510
+},
+"udyr": {
+"alts": [],
+"gain": 8.72,
+"item": 3036,
+"none": -10.38,
+"projected": true,
+"shift": 19.1,
+"slot": 4,
+"vs": 3118
+}
+},
+"1311": {
+"corki": {
+"alts": [],
+"gain": 28.55,
+"item": 3042,
+"none": 1.12,
+"projected": true,
+"shift": 27.43,
+"slot": 2,
+"vs": 3031
+},
+"diana": {
+"alts": [],
+"gain": 24.85,
+"item": 3040,
+"none": -3.4,
+"projected": true,
+"shift": 28.25,
+"slot": 2,
+"vs": 4645
+},
+"elise": {
+"alts": [],
+"gain": 10.9,
+"item": 3040,
+"none": 3.2,
+"projected": true,
+"shift": 7.7,
+"slot": 2,
+"vs": 4645
+},
+"fizz": {
+"alts": [],
+"gain": 46.7,
+"item": 3040,
+"none": -0.68,
+"projected": true,
+"shift": 47.38,
+"slot": 2,
+"vs": 4645
+},
+"gwen": {
+"alts": [],
+"gain": 19.48,
+"item": 3040,
+"none": -1.6,
+"projected": true,
+"shift": 21.08,
+"slot": 2,
+"vs": 4645
+},
+"jarvaniv": {
+"alts": [],
+"gain": 16.07,
+"item": 3042,
+"none": 2.15,
+"projected": true,
+"shift": 13.92,
+"slot": 2,
+"vs": 6696
+},
+"kayn": {
+"alts": [],
+"gain": 37.65,
+"item": 3042,
+"none": 2.1,
+"projected": true,
+"shift": 35.55,
+"slot": 2,
+"vs": 6696
+},
+"khazix": {
+"alts": [],
+"gain": 29.8,
+"item": 3042,
+"none": 12.32,
+"projected": true,
+"shift": 17.48,
+"slot": 2,
+"vs": 6699
+},
+"locke": {
+"alts": [],
+"gain": 48.98,
+"item": 3040,
+"none": -4.55,
+"projected": true,
+"shift": 53.53,
+"slot": 2,
+"vs": 4645
+},
+"lucian": {
+"alts": [],
+"gain": 14.15,
+"item": 3042,
+"none": 0.08,
+"projected": true,
+"shift": 14.07,
+"slot": 2,
+"vs": 3031
+},
+"naafiri": {
+"alts": [],
+"gain": 44.4,
+"item": 3042,
+"none": 6.7,
+"projected": true,
+"shift": 37.7,
+"slot": 2,
+"vs": 6696
+},
+"nocturne": {
+"alts": [],
+"gain": 119.22,
+"item": 3042,
+"none": -4.25,
+"projected": true,
+"shift": 123.47,
+"slot": 2,
+"vs": 6696
+},
+"pantheon": {
+"alts": [],
+"gain": 53.52,
+"item": 3042,
+"none": 4.53,
+"projected": true,
+"shift": 48.99,
+"slot": 2,
+"vs": 6333
+},
+"smolder": {
+"alts": [],
+"gain": 36.7,
+"item": 3042,
+"none": 6.42,
+"projected": true,
+"shift": 30.28,
+"slot": 2,
+"vs": 3031
+},
+"tahmkench": {
+"alts": [],
+"gain": 12.4,
+"item": 3040,
+"none": -6.83,
+"projected": true,
+"shift": 19.23,
+"slot": 2,
+"vs": 3083
+},
+"udyr": {
+"alts": [],
+"gain": 46.05,
+"item": 3040,
+"none": 17.82,
+"projected": true,
+"shift": 28.23,
+"slot": 2,
+"vs": 4645
+},
+"zaahen": {
+"alts": [],
+"gain": 14.82,
+"item": 3042,
+"none": -0.5,
+"projected": true,
+"shift": 15.32,
+"slot": 2,
+"vs": 6333
+}
+},
+"1349": {
+"akshan": {
+"alts": [],
+"gain": 10.78,
+"item": 3004,
+"none": -8.0,
+"projected": true,
+"shift": 18.78,
+"slot": 2,
+"vs": 3031
+},
+"alistar": {
+"alts": [],
+"gain": 9.5,
+"item": 3042,
+"none": -5.85,
+"projected": true,
+"shift": 15.35,
+"slot": 2,
+"vs": 3083
+},
+"braum": {
+"alts": [],
+"gain": 14.12,
+"item": 3042,
+"none": -8.07,
+"projected": true,
+"shift": 22.19,
+"slot": 2,
+"vs": 3083
+},
+"camille": {
+"alts": [],
+"gain": 20.93,
+"item": 3042,
+"none": -3.0,
+"projected": true,
+"shift": 23.93,
+"slot": 2,
+"vs": 3074
+},
+"graves": {
+"alts": [],
+"gain": 22.93,
+"item": 3042,
+"none": 0.0,
+"projected": true,
+"shift": 22.93,
+"slot": 2,
+"vs": 3031
+},
+"gwen": {
+"alts": [],
+"gain": 12.53,
+"item": 2503,
+"none": -1.3,
+"projected": true,
+"shift": 13.83,
+"slot": 2,
+"vs": 4645
+},
+"jarvaniv": {
+"alts": [],
+"gain": 14.15,
+"item": 3004,
+"none": -7.17,
+"projected": true,
+"shift": 21.32,
+"slot": 2,
+"vs": 6696
+},
+"jax": {
+"alts": [],
+"gain": 18.68,
+"item": 2503,
+"none": -22.35,
+"projected": true,
+"shift": 41.03,
+"slot": 2,
+"vs": 3153
+},
+"jinx": {
+"alts": [],
+"gain": 35.12,
+"item": 3004,
+"none": -1.7,
+"projected": true,
+"shift": 36.82,
+"slot": 2,
+"vs": 3085
+},
+"kalista": {
+"alts": [],
+"gain": 9.18,
+"item": 3042,
+"none": -3.05,
+"projected": true,
+"shift": 12.23,
+"slot": 2,
+"vs": 3124
+},
+"leona": {
+"alts": [],
+"gain": 8.55,
+"item": 3042,
+"none": -8.4,
+"projected": true,
+"shift": 16.95,
+"slot": 2,
+"vs": 3083
+},
+"naafiri": {
+"alts": [],
+"gain": 20.02,
+"item": 3004,
+"none": -8.95,
+"projected": true,
+"shift": 28.97,
+"slot": 2,
+"vs": 6696
+},
+"nocturne": {
+"alts": [],
+"gain": 17.1,
+"item": 3042,
+"none": -4.25,
+"projected": true,
+"shift": 21.35,
+"slot": 2,
+"vs": 6696
+},
+"pantheon": {
+"alts": [],
+"gain": 23.62,
+"item": 3004,
+"none": -6.93,
+"projected": true,
+"shift": 30.55,
+"slot": 2,
+"vs": 6333
+},
+"smolder": {
+"alts": [],
+"gain": 24.3,
+"item": 3004,
+"none": -4.9,
+"projected": true,
+"shift": 29.2,
+"slot": 2,
+"vs": 3031
+},
+"urgot": {
+"alts": [],
+"gain": 20.5,
+"item": 3042,
+"none": -4.55,
+"projected": true,
+"shift": 25.05,
+"slot": 2,
+"vs": 3748
+}
+},
+"1402": {
+"yasuo": {
+"alts": [],
+"gain": 11.9,
+"item": 6675,
+"none": -2.15,
+"projected": true,
+"shift": 14.05,
+"slot": 2,
+"vs": 123430
+}
+},
+"1996": {
+"anivia": {
+"alts": [],
+"gain": 138.45,
+"item": 2510,
+"none": 18.23,
+"projected": true,
+"shift": 120.22,
+"slot": 3,
+"vs": 6653
+},
+"ashe": {
+"alts": [],
+"gain": 18.58,
+"item": 2510,
+"none": 3.2,
+"projected": true,
+"shift": 15.38,
+"slot": 3,
+"vs": 4628
+},
+"cassiopeia": {
+"alts": [],
+"gain": 16.3,
+"item": 2510,
+"none": 1.0,
+"projected": true,
+"shift": 15.3,
+"slot": 3,
+"vs": 6653
+},
+"darius": {
+"alts": [],
+"gain": 10.78,
+"item": 3508,
+"none": -0.08,
+"projected": true,
+"shift": 10.86,
+"slot": 4,
+"vs": 6676
+},
+"drmundo": {
+"alts": [],
+"gain": 10.15,
+"item": 2510,
+"none": 1.25,
+"projected": true,
+"shift": 8.9,
+"slot": 3,
+"vs": 3065
+},
+"gragas": {
+"alts": [],
+"gain": 11.03,
+"item": 2510,
+"none": 0.05,
+"projected": true,
+"shift": 10.98,
+"slot": 4,
+"vs": 4646
+},
+"irelia": {
+"alts": [],
+"gain": 23.95,
+"item": 2510,
+"none": 6.3,
+"projected": true,
+"shift": 17.65,
+"slot": 3,
+"vs": 2517
+},
+"jarvaniv": {
+"alts": [],
+"gain": 14.6,
+"item": 3078,
+"none": 1.4,
+"projected": true,
+"shift": 13.2,
+"slot": 2,
+"vs": 6696
+},
+"khazix": {
+"alts": [],
+"gain": 18.65,
+"item": 3078,
+"none": 1.45,
+"projected": true,
+"shift": 17.2,
+"slot": 4,
+"vs": 6676
+},
+"leblanc": {
+"alts": [],
+"gain": 10.82,
+"item": 3100,
+"none": -2.98,
+"projected": true,
+"shift": 13.8,
+"slot": 3,
+"vs": 3089
+},
+"naafiri": {
+"alts": [],
+"gain": 12.8,
+"item": 3508,
+"none": 2.6,
+"projected": true,
+"shift": 10.2,
+"slot": 4,
+"vs": 6676
+},
+"nidalee": {
+"alts": [],
+"gain": 16.57,
+"item": 3100,
+"none": -0.57,
+"projected": true,
+"shift": 17.14,
+"slot": 2,
+"vs": 4645
+},
+"orianna": {
+"alts": [],
+"gain": 80.8,
+"item": 2510,
+"none": 14.8,
+"projected": true,
+"shift": 66.0,
+"slot": 3,
+"vs": 3089
+},
+"pantheon": {
+"alts": [],
+"gain": 18.3,
+"item": 3078,
+"none": 5.12,
+"projected": true,
+"shift": 13.18,
+"slot": 4,
+"vs": 6676
+},
+"rengar": {
+"alts": [],
+"gain": 38.6,
+"item": 3078,
+"none": 11.35,
+"projected": true,
+"shift": 27.25,
+"slot": 2,
+"vs": 6676
+},
+"riven": {
+"alts": [],
+"gain": 13.07,
+"item": 3078,
+"none": -1.18,
+"projected": true,
+"shift": 14.25,
+"slot": 3,
+"vs": 2517
+},
+"rumble": {
+"alts": [],
+"gain": 17.38,
+"item": 2510,
+"none": 6.55,
+"projected": true,
+"shift": 10.83,
+"slot": 4,
+"vs": 3118
+},
+"ryze": {
+"alts": [],
+"gain": 30.3,
+"item": 2510,
+"none": 8.57,
+"projected": true,
+"shift": 21.73,
+"slot": 4,
+"vs": 2522
+},
+"samira": {
+"alts": [],
+"gain": 16.5,
+"item": 3078,
+"none": 1.38,
+"projected": true,
+"shift": 15.12,
+"slot": 2,
+"vs": 3031
+},
+"shaco": {
+"alts": [],
+"gain": 12.7,
+"item": 3100,
+"none": 0.93,
+"projected": true,
+"shift": 11.77,
+"slot": 3,
+"vs": 3089
+},
+"singed": {
+"alts": [],
+"gain": 26.27,
+"item": 3078,
+"none": 3.27,
+"projected": true,
+"shift": 23.0,
+"slot": 2,
+"vs": 6653
+},
+"talon": {
+"alts": [],
+"gain": 12.82,
+"item": 3078,
+"none": -2.0,
+"projected": true,
+"shift": 14.82,
+"slot": 2,
+"vs": 6696
+},
+"teemo": {
+"alts": [],
+"gain": 18.6,
+"item": 3100,
+"none": 2.88,
+"projected": true,
+"shift": 15.72,
+"slot": 2,
+"vs": 2503
+},
+"trundle": {
+"alts": [],
+"gain": 26.15,
+"item": 3100,
+"none": 2.05,
+"projected": true,
+"shift": 24.1,
+"slot": 2,
+"vs": 2503
+},
+"tryndamere": {
+"alts": [],
+"gain": 27.68,
+"item": 3078,
+"none": 11.0,
+"projected": true,
+"shift": 16.68,
+"slot": 2,
+"vs": 2512
+},
+"twistedfate": {
+"alts": [],
+"gain": 69.47,
+"item": 2510,
+"none": 12.03,
+"projected": true,
+"shift": 57.44,
+"slot": 2,
+"vs": 4645
+},
+"udyr": {
+"alts": [],
+"gain": 15.45,
+"item": 2510,
+"none": 3.62,
+"projected": true,
+"shift": 11.83,
+"slot": 3,
+"vs": 3089
+},
+"varus": {
+"alts": [],
+"gain": 15.65,
+"item": 3078,
+"none": 3.17,
+"projected": true,
+"shift": 12.48,
+"slot": 4,
+"vs": 6676
+},
+"viego": {
+"alts": [],
+"gain": 35.25,
+"item": 3078,
+"none": 14.0,
+"projected": true,
+"shift": 21.25,
+"slot": 2,
+"vs": 3031
+},
+"vladimir": {
+"alts": [],
+"gain": 13.8,
+"item": 2510,
+"none": 2.75,
+"projected": true,
+"shift": 11.05,
+"slot": 2,
+"vs": 3089
+},
+"zed": {
+"alts": [],
+"gain": 26.2,
+"item": 3078,
+"none": 6.17,
+"projected": true,
+"shift": 20.03,
+"slot": 3,
+"vs": 6699
+},
+"zoe": {
+"alts": [],
+"gain": 80.38,
+"item": 2510,
+"none": 12.22,
+"projected": true,
+"shift": 68.16,
+"slot": 3,
+"vs": 3089
+}
+},
+"2010": {
+"graves": {
+"alts": [],
+"gain": 22.32,
+"item": 3153,
+"none": 9.72,
+"projected": true,
+"shift": 12.6,
+"slot": 4,
+"vs": 126697
+},
+"lucian": {
+"alts": [],
+"gain": 20.2,
+"item": 3153,
+"none": 8.2,
+"projected": true,
+"shift": 12.0,
+"slot": 4,
+"vs": 6696
+},
+"samira": {
+"alts": [],
+"gain": 10.35,
+"item": 3153,
+"none": 3.3,
+"projected": true,
+"shift": 7.05,
+"slot": 4,
+"vs": 3072
+},
+"smolder": {
+"alts": [],
+"gain": 10.65,
+"item": 3153,
+"none": 3.4,
+"projected": true,
+"shift": 7.25,
+"slot": 4,
+"vs": 3161
+},
+"yasuo": {
+"alts": [],
+"gain": 70.6,
+"item": 3153,
+"none": 34.52,
+"projected": true,
+"shift": 36.08,
+"slot": 2,
+"vs": 123430
+}
+},
+"2016": {
+"aphelios": {
+"alts": [],
+"gain": 11.25,
+"item": 3042,
+"none": 5.05,
+"projected": true,
+"shift": 6.2,
+"slot": 2,
+"vs": 3031
+},
+"ashe": {
+"alts": [],
+"gain": 18.18,
+"item": 3040,
+"none": 6.72,
+"projected": true,
+"shift": 11.46,
+"slot": 2,
+"vs": 4005
+},
+"ekko": {
+"alts": [],
+"gain": 10.25,
+"item": 3040,
+"none": 0.1,
+"projected": true,
+"shift": 10.15,
+"slot": 2,
+"vs": 4645
+},
+"elise": {
+"alts": [],
+"gain": 8.53,
+"item": 2510,
+"none": -0.23,
+"projected": true,
+"shift": 8.76,
+"slot": 3,
+"vs": 3089
+},
+"gangplank": {
+"alts": [],
+"gain": 12.8,
+"item": 3042,
+"none": 5.47,
+"projected": true,
+"shift": 7.33,
+"slot": 2,
+"vs": 6676
+},
+"gwen": {
+"alts": [],
+"gain": 10.65,
+"item": 3040,
+"none": -1.6,
+"projected": true,
+"shift": 12.25,
+"slot": 2,
+"vs": 4645
+},
+"kalista": {
+"alts": [],
+"gain": 10.78,
+"item": 3042,
+"none": -3.05,
+"projected": true,
+"shift": 13.83,
+"slot": 2,
+"vs": 3124
+},
+"smolder": {
+"alts": [],
+"gain": 13.73,
+"item": 3042,
+"none": 6.42,
+"projected": true,
+"shift": 7.31,
+"slot": 2,
+"vs": 3031
+},
+"warwick": {
+"alts": [],
+"gain": 18.68,
+"item": 3040,
+"none": 6.62,
+"projected": true,
+"shift": 12.06,
+"slot": 2,
+"vs": 4645
+}
+},
+"2018": {
+"sivir": {
+"alts": [],
+"gain": 7.72,
+"item": 2523,
+"none": -2.27,
+"projected": true,
+"shift": 9.99,
+"slot": 5,
+"vs": 6675
+}
+},
+"2123": {
+"fizz": {
+"alts": [],
+"gain": 10.8,
+"item": 3040,
+"none": -0.68,
+"projected": true,
+"shift": 11.48,
+"slot": 2,
+"vs": 4645
+}
+},
+"3016": {
+"warwick": {
+"alts": [],
+"gain": 10.2,
+"item": 3091,
+"none": -0.23,
+"projected": true,
+"shift": 10.43,
+"slot": 3,
+"vs": 3089
+},
+"yorick": {
+"alts": [],
+"gain": 24.0,
+"item": 2510,
+"none": -0.0,
+"projected": true,
+"shift": 24.0,
+"slot": 2,
+"vs": 6610
+}
+},
+"3058": {
+"sivir": {
+"alts": [],
+"gain": 9.0,
+"item": 3124,
+"none": 0.08,
+"projected": true,
+"shift": 8.92,
+"slot": 4,
+"vs": 3031
+},
+"tryndamere": {
+"alts": [],
+"gain": 14.47,
+"item": 6672,
+"none": -3.95,
+"projected": true,
+"shift": 18.42,
+"slot": 3,
+"vs": 2512
+}
+},
+"3063": {
+"kled": {
+"alts": [],
+"gain": 10.38,
+"item": 3074,
+"none": -4.88,
+"projected": true,
+"shift": 15.26,
+"slot": 2,
+"vs": 3748
+}
+},
+"3150": {
+"ashe": {
+"alts": [],
+"gain": 43.35,
+"item": 4646,
+"none": 1.98,
+"projected": true,
+"shift": 41.37,
+"slot": 3,
+"vs": 4628
+},
+"gwen": {
+"alts": [],
+"gain": 16.15,
+"item": 4646,
+"none": -3.97,
+"projected": true,
+"shift": 20.12,
+"slot": 4,
+"vs": 4633
+},
+"kaisa": {
+"alts": [],
+"gain": 22.25,
+"item": 4646,
+"none": -3.2,
+"projected": true,
+"shift": 25.45,
+"slot": 3,
+"vs": 3089
+},
+"karma": {
+"alts": [],
+"gain": 14.62,
+"item": 4646,
+"none": 0.82,
+"projected": true,
+"shift": 13.8,
+"slot": 4,
+"vs": 123430
+},
+"kassadin": {
+"alts": [],
+"gain": 51.98,
+"item": 4646,
+"none": 21.3,
+"projected": true,
+"shift": 30.68,
+"slot": 2,
+"vs": 3004
+},
+"mel": {
+"alts": [],
+"gain": 5.15,
+"item": 4646,
+"none": 0.1,
+"projected": true,
+"shift": 5.05,
+"slot": 3,
+"vs": 4645
+},
+"missfortune": {
+"alts": [],
+"gain": 14.6,
+"item": 4646,
+"none": 1.65,
+"projected": true,
+"shift": 12.95,
+"slot": 3,
+"vs": 4628
+},
+"nasus": {
+"alts": [],
+"gain": 9.45,
+"item": 4646,
+"none": -0.27,
+"projected": true,
+"shift": 9.72,
+"slot": 4,
+"vs": 4645
+},
+"rumble": {
+"alts": [],
+"gain": 21.82,
+"item": 4646,
+"none": 1.3,
+"projected": true,
+"shift": 20.52,
+"slot": 3,
+"vs": 3089
+},
+"shaco": {
+"alts": [],
+"gain": 23.85,
+"item": 4646,
+"none": 1.95,
+"projected": true,
+"shift": 21.9,
+"slot": 3,
+"vs": 3089
+},
+"taliyah": {
+"alts": [],
+"gain": 5.75,
+"item": 4646,
+"none": -1.28,
+"projected": true,
+"shift": 7.03,
+"slot": 5,
+"vs": 6655
+},
+"teemo": {
+"alts": [],
+"gain": 35.52,
+"item": 4646,
+"none": 5.9,
+"projected": true,
+"shift": 29.62,
+"slot": 2,
+"vs": 2503
+},
+"trundle": {
+"alts": [],
+"gain": 27.12,
+"item": 4646,
+"none": 4.22,
+"projected": true,
+"shift": 22.9,
+"slot": 4,
+"vs": 3118
+},
+"veigar": {
+"alts": [],
+"gain": 5.25,
+"item": 4646,
+"none": -2.5,
+"projected": true,
+"shift": 7.75,
+"slot": 2,
+"vs": 3003
+},
+"velkoz": {
+"alts": [],
+"gain": 5.38,
+"item": 4646,
+"none": -2.42,
+"projected": true,
+"shift": 7.8,
+"slot": 4,
+"vs": 6655
+},
+"ziggs": {
+"alts": [],
+"gain": 5.38,
+"item": 4646,
+"none": 0.82,
+"projected": true,
+"shift": 4.56,
+"slot": 4,
+"vs": 3089
+}
+}
+}
+}

@@ -206,6 +206,12 @@ stray tag; check the wiki text when a tag decides the build.
 - **Echo Cast clone stuns:** probably trigger Cruelty and Ravenous Bind like the champion's own (Nico, not sure).
 - **Ethereal Weapon on Nunu:** each Snowball Barrage snowball counts as an ability hit, so it applies on-hit (Nico).
 - **Earthwake on Skarner:** Ixtal's Impact is not a dash, so it doesn't trigger Earthwake or Dashing (Nico).
+- **Zoe (Spell Thief Auto, 2026-12-06):** Portal Jump triggers Earthwake (Nico). Flash is unconfirmed, but the wiki
+  says Earthwake fires on any dash or blink, not only abilities (Rocketbelt counts too). Blade Waltz counts as a
+  summoner spell for Spell Thief (Nico, thinks so). Only the first Blade Waltz hit procs Lich Bane and Upgrade Sheen
+  (Nico, probably).
+- **Irelia Defiant Dance:** its damage reduction has no cap when building AP (Nico).
+- **Aftershock (Impassable):** follows the wiki cooldown in Mayhem (Nico, probably).
 - **Mark (snowball) augments:** Biggest Snowball Ever, Snowday and Holy Snowball work on anyone, so a build built
   only on them is too generic for a Chef Special (Nico).
 

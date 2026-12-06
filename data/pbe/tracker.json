@@ -1,9 +1,9 @@
 {
  "builds": {
-  "pbe": "16.24.8440205",
+  "pbe": "16.24.8441371",
   "live": "16.23.8418428"
  },
- "dataAsOf": "2026-12-03",
+ "dataAsOf": "2026-12-04",
  "counts": {
   "buff": 10,
   "nerf": 9,
@@ -15,10 +15,6 @@
    "kind": "champion",
    "name": "Akshan",
    "lines": [
-    {
-     "text": "Q AD ratio 70% → 80%",
-     "tag": "buff"
-    },
     {
      "text": "E damage per shot 8/16/24/32/40 → 12/21/30/39/48",
      "tag": "buff"

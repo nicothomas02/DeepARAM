@@ -1,5 +1,7 @@
 // Weapon of Destiny tab: every ranked item is a Legendary item with a page, its per-takedown stats add up to the
 // augment's 200 gold, and the tiers follow the DeepScore from real games with the augment (AramHex, 2026-11-23).
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import championIds from "@/data/champion-ids.json";
 import { itemPages } from "@/lib/item-pages";
@@ -51,7 +53,7 @@ describe("Weapon of Destiny ranking", () => {
     // AramHex 16.23 sends no holder wins in its destiny table; with a zero baseline the list ranked raw win rate
     // (Yun Tal first at 59%, a marksman item on champions that win more anyway). The baseline now comes from the
     // champion's own augment row, so the order must not simply follow raw win rate.
-    const real = JSON.parse(require("node:fs").readFileSync(require("node:path").join(process.cwd(), "..", "data/aramhex/patches/16.23/destiny.json"), "utf8")) as Record<string, { items: Record<string, [number, number]> }>;
+    const real = JSON.parse(readFileSync(join(process.cwd(), "..", "data/aramhex/patches/16.23/destiny.json"), "utf8")) as Record<string, { items: Record<string, [number, number]> }>;
     const raw = new Map<number, [number, number]>();
     for (const c of Object.values(real)) for (const [id, [n, k]] of Object.entries(c.items)) {
       const t = raw.get(Number(id)) ?? [0, 0];

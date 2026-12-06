@@ -1,0 +1,2478 @@
+{
+ "about": "Build-style affinity of each option, pooled over champions (archive, aggregates only); tools/build_style_affinity.py. 1 = taken by the styles its champions usually play.",
+ "patch_mix": "16.23",
+ "players": 11785,
+ "shrink": 20.0,
+ "min_holders": 30,
+ "styles": [
+  "crit",
+  "onhit",
+  "lethality",
+  "ap",
+  "fighter",
+  "tank"
+ ],
+ "affinity": {
+  "augment:adapt": {
+   "crit": 1.079,
+   "onhit": 1.779,
+   "lethality": 1.449,
+   "ap": 0.934,
+   "fighter": 5.445,
+   "tank": 0.797
+  },
+  "augment:all_for_you": {
+   "crit": 2.858,
+   "onhit": 0.674,
+   "lethality": 0.18,
+   "ap": 1.035,
+   "fighter": 0.952,
+   "tank": 0.832
+  },
+  "augment:apex_inventor": {
+   "crit": 0.545,
+   "onhit": 1.091,
+   "lethality": 0.915,
+   "ap": 0.877,
+   "fighter": 1.066,
+   "tank": 1.16
+  },
+  "augment:arcane_axiom": {
+   "crit": 1.083,
+   "onhit": 0.952,
+   "lethality": 1.002,
+   "ap": 1.028,
+   "fighter": 1.198,
+   "tank": 0.882
+  },
+  "augment:archmage": {
+   "crit": 0.839,
+   "onhit": 1.176,
+   "lethality": 0.991,
+   "ap": 0.975,
+   "fighter": 1.511,
+   "tank": 1.036
+  },
+  "augment:armored_impact": {
+   "crit": 0.587,
+   "onhit": 0.596,
+   "lethality": 0.532,
+   "ap": 0.482,
+   "fighter": 0.824,
+   "tank": 1.166
+  },
+  "augment:back_to_basics": {
+   "crit": 0.986,
+   "onhit": 1.443,
+   "lethality": 0.857,
+   "ap": 0.964,
+   "fighter": 1.477,
+   "tank": 0.9
+  },
+  "augment:bees": {
+   "crit": 0.863,
+   "onhit": 1.54,
+   "lethality": 0.894,
+   "ap": 0.964,
+   "fighter": 1.382,
+   "tank": 0.946
+  },
+  "augment:big_brain": {
+   "crit": 2.51,
+   "onhit": 0.97,
+   "lethality": 0.443,
+   "ap": 1.059,
+   "fighter": 0.732,
+   "tank": 0.606
+  },
+  "augment:big_shot": {
+   "crit": 1.214,
+   "onhit": 0.851,
+   "lethality": 0.82,
+   "ap": 0.475,
+   "fighter": 1.121,
+   "tank": 0.37
+  },
+  "augment:biggest_snowball_ever": {
+   "crit": 0.768,
+   "onhit": 1.209,
+   "lethality": 0.943,
+   "ap": 0.908,
+   "fighter": 1.618,
+   "tank": 1.067
+  },
+  "augment:blade_waltz": {
+   "crit": 0.894,
+   "onhit": 1.1,
+   "lethality": 0.977,
+   "ap": 0.936,
+   "fighter": 1.196,
+   "tank": 1.057
+  },
+  "augment:blue_barrier": {
+   "crit": 1.217,
+   "onhit": 1.544,
+   "lethality": 0.826,
+   "ap": 1.017,
+   "fighter": 1.541,
+   "tank": 0.834
+  },
+  "augment:blunt_force": {
+   "crit": 1.01,
+   "onhit": 1.066,
+   "lethality": 1.014,
+   "ap": 0.299,
+   "fighter": 1.427,
+   "tank": 0.891
+  },
+  "augment:bonk": {
+   "crit": 1.096,
+   "onhit": 0.835,
+   "lethality": 0.777,
+   "ap": 0.602,
+   "fighter": 1.91,
+   "tank": 0.958
+  },
+  "augment:bread_and_butter": {
+   "crit": 0.956,
+   "onhit": 1.053,
+   "lethality": 0.988,
+   "ap": 0.958,
+   "fighter": 1.439,
+   "tank": 0.959
+  },
+  "augment:bread_and_cheese": {
+   "crit": 0.928,
+   "onhit": 1.049,
+   "lethality": 0.87,
+   "ap": 1.006,
+   "fighter": 1.498,
+   "tank": 0.969
+  },
+  "augment:bread_and_jam": {
+   "crit": 0.716,
+   "onhit": 1.336,
+   "lethality": 0.927,
+   "ap": 0.954,
+   "fighter": 1.258,
+   "tank": 1.092
+  },
+  "augment:cant_touch_this": {
+   "crit": 1.062,
+   "onhit": 1.095,
+   "lethality": 1.022,
+   "ap": 1.009,
+   "fighter": 1.047,
+   "tank": 0.841
+  },
+  "augment:celestial_body": {
+   "crit": 0.546,
+   "onhit": 1.029,
+   "lethality": 0.46,
+   "ap": 0.509,
+   "fighter": 1.037,
+   "tank": 1.172
+  },
+  "augment:chain_reaction": {
+   "crit": 0.357,
+   "onhit": 2.272,
+   "lethality": 1.129,
+   "ap": 1.038,
+   "fighter": 1.087,
+   "tank": 0.953
+  },
+  "augment:circle_of_death": {
+   "crit": 1.73,
+   "onhit": 0.779,
+   "lethality": 0.836,
+   "ap": 0.896,
+   "fighter": 1.063,
+   "tank": 1.036
+  },
+  "augment:clown_college": {
+   "crit": 0.908,
+   "onhit": 0.993,
+   "lethality": 1.104,
+   "ap": 0.983,
+   "fighter": 1.003,
+   "tank": 0.938
+  },
+  "augment:courage_of_the_colossus": {
+   "crit": 0.391,
+   "onhit": 1.577,
+   "lethality": 1.075,
+   "ap": 0.677,
+   "fighter": 0.929,
+   "tank": 1.094
+  },
+  "augment:crimson_cobalt": {
+   "crit": 1.038,
+   "onhit": 1.458,
+   "lethality": 0.835,
+   "ap": 0.969,
+   "fighter": 1.744,
+   "tank": 0.844
+  },
+  "augment:critical_healing": {
+   "crit": 1.647,
+   "onhit": 0.95,
+   "lethality": 0.762,
+   "ap": 0.902,
+   "fighter": 1.213,
+   "tank": 0.779
+  },
+  "augment:critical_rhythm": {
+   "crit": 1.032,
+   "onhit": 1.245,
+   "lethality": 0.718,
+   "ap": 0.47,
+   "fighter": 1.823,
+   "tank": 0.744
+  },
+  "augment:cruelty": {
+   "crit": 0.686,
+   "onhit": 0.977,
+   "lethality": 0.654,
+   "ap": 1.027,
+   "fighter": 1.204,
+   "tank": 0.986
+  },
+  "augment:dashing": {
+   "crit": 0.757,
+   "onhit": 1.289,
+   "lethality": 1.059,
+   "ap": 0.948,
+   "fighter": 1.008,
+   "tank": 1.145
+  },
+  "augment:dawnbringers_resolve": {
+   "crit": 0.465,
+   "onhit": 1.105,
+   "lethality": 0.563,
+   "ap": 0.708,
+   "fighter": 1.485,
+   "tank": 1.184
+  },
+  "augment:deft": {
+   "crit": 1.053,
+   "onhit": 1.22,
+   "lethality": 0.719,
+   "ap": 0.658,
+   "fighter": 1.432,
+   "tank": 0.932
+  },
+  "augment:dive_bomber": {
+   "crit": 0.861,
+   "onhit": 1.218,
+   "lethality": 1.068,
+   "ap": 0.904,
+   "fighter": 1.258,
+   "tank": 1.016
+  },
+  "augment:divine_intervention": {
+   "crit": 0.871,
+   "onhit": 1.111,
+   "lethality": 1.013,
+   "ap": 0.962,
+   "fighter": 1.386,
+   "tank": 1.008
+  },
+  "augment:donation": {
+   "crit": 0.937,
+   "onhit": 1.053,
+   "lethality": 0.93,
+   "ap": 1.028,
+   "fighter": 1.21,
+   "tank": 0.947
+  },
+  "augment:dont_blink": {
+   "crit": 0.93,
+   "onhit": 1.258,
+   "lethality": 1.085,
+   "ap": 1.044,
+   "fighter": 1.104,
+   "tank": 0.744
+  },
+  "augment:dont_change_the_channel": {
+   "crit": 0.824,
+   "onhit": 1.171,
+   "lethality": 0.689,
+   "ap": 0.957,
+   "fighter": 0.929,
+   "tank": 1.112
+  },
+  "augment:double_tap": {
+   "crit": 1.008,
+   "onhit": 1.597,
+   "lethality": 0.621,
+   "ap": 0.43,
+   "fighter": 1.433,
+   "tank": 0.82
+  },
+  "augment:double_time": {
+   "crit": 0.65,
+   "onhit": 0.938,
+   "lethality": 1.038,
+   "ap": 1.019,
+   "fighter": 1.696,
+   "tank": 0.831
+  },
+  "augment:draw_your_sword": {
+   "crit": 0.901,
+   "onhit": 0.868,
+   "lethality": 1.013,
+   "ap": 0.538,
+   "fighter": 2.25,
+   "tank": 0.933
+  },
+  "augment:dual_wield": {
+   "crit": 1.015,
+   "onhit": 1.589,
+   "lethality": 0.461,
+   "ap": 0.541,
+   "fighter": 1.478,
+   "tank": 0.681
+  },
+  "augment:earthwake": {
+   "crit": 0.624,
+   "onhit": 0.993,
+   "lethality": 1.022,
+   "ap": 0.991,
+   "fighter": 1.224,
+   "tank": 1.154
+  },
+  "augment:echo_cast": {
+   "crit": 0.864,
+   "onhit": 1.628,
+   "lethality": 0.42,
+   "ap": 1.162,
+   "fighter": 1.765,
+   "tank": 0.78
+  },
+  "augment:empowered_by_the_faithful": {
+   "crit": 2.304,
+   "onhit": 0.828,
+   "lethality": 3.674,
+   "ap": 0.933,
+   "fighter": 1.418,
+   "tank": 0.925
+  },
+  "augment:en_passant": {
+   "crit": 0.789,
+   "onhit": 1.244,
+   "lethality": 0.873,
+   "ap": 0.941,
+   "fighter": 1.112,
+   "tank": 1.18
+  },
+  "augment:endless_decimation": {
+   "crit": 0.66,
+   "onhit": 1.226,
+   "lethality": 0.815,
+   "ap": 0.881,
+   "fighter": 1.36,
+   "tank": 1.101
+  },
+  "augment:erosion": {
+   "crit": 0.877,
+   "onhit": 1.307,
+   "lethality": 0.897,
+   "ap": 0.987,
+   "fighter": 1.101,
+   "tank": 1.018
+  },
+  "augment:escapade": {
+   "crit": 0.974,
+   "onhit": 1.283,
+   "lethality": 0.911,
+   "ap": 0.787,
+   "fighter": 1.313,
+   "tank": 0.869
+  },
+  "augment:escape_plan": {
+   "crit": 0.957,
+   "onhit": 0.974,
+   "lethality": 0.905,
+   "ap": 0.959,
+   "fighter": 1.337,
+   "tank": 1.029
+  },
+  "augment:ethereal_weapon": {
+   "crit": 0.825,
+   "onhit": 2.022,
+   "lethality": 0.745,
+   "ap": 0.913,
+   "fighter": 1.3,
+   "tank": 0.873
+  },
+  "augment:eureka": {
+   "crit": 0.574,
+   "onhit": 1.242,
+   "lethality": 0.459,
+   "ap": 1.053,
+   "fighter": 1.061,
+   "tank": 0.749
+  },
+  "augment:fey_magic": {
+   "crit": 0.964,
+   "onhit": 1.062,
+   "lethality": 1.087,
+   "ap": 0.967,
+   "fighter": 1.837,
+   "tank": 0.909
+  },
+  "augment:final_form": {
+   "crit": 0.878,
+   "onhit": 1.132,
+   "lethality": 0.96,
+   "ap": 0.957,
+   "fighter": 1.294,
+   "tank": 0.948
+  },
+  "augment:firebrand": {
+   "crit": 0.972,
+   "onhit": 1.466,
+   "lethality": 0.562,
+   "ap": 0.779,
+   "fighter": 1.048,
+   "tank": 1.056
+  },
+  "augment:firefox": {
+   "crit": 0.987,
+   "onhit": 0.952,
+   "lethality": 1.534,
+   "ap": 0.976,
+   "fighter": 1.38,
+   "tank": 0.973
+  },
+  "augment:first_aid_kit": {
+   "crit": 2.076,
+   "onhit": 1.33,
+   "lethality": 0.311,
+   "ap": 0.91,
+   "fighter": 0.968,
+   "tank": 0.962
+  },
+  "augment:flashy": {
+   "crit": 0.975,
+   "onhit": 1.197,
+   "lethality": 1.161,
+   "ap": 1.048,
+   "fighter": 1.109,
+   "tank": 0.794
+  },
+  "augment:forged_by_the_master": {
+   "crit": 0.995,
+   "onhit": 1.205,
+   "lethality": 0.901,
+   "ap": 0.952,
+   "fighter": 1.113,
+   "tank": 1.044
+  },
+  "augment:from_beginning_to_end": {
+   "crit": 0.91,
+   "onhit": 0.924,
+   "lethality": 1.046,
+   "ap": 1.041,
+   "fighter": 1.217,
+   "tank": 0.767
+  },
+  "augment:from_downtown": {
+   "crit": 0.754,
+   "onhit": 0.847,
+   "lethality": 1.036,
+   "ap": 1.017,
+   "fighter": 1.4,
+   "tank": 0.987
+  },
+  "augment:get_excited": {
+   "crit": 1.002,
+   "onhit": 1.236,
+   "lethality": 0.921,
+   "ap": 0.784,
+   "fighter": 1.286,
+   "tank": 0.872
+  },
+  "augment:get_jinxed": {
+   "crit": 0.93,
+   "onhit": 1.013,
+   "lethality": 0.902,
+   "ap": 1.01,
+   "fighter": 1.283,
+   "tank": 0.967
+  },
+  "augment:giant_slayer": {
+   "crit": 1.02,
+   "onhit": 1.186,
+   "lethality": 0.938,
+   "ap": 0.897,
+   "fighter": 1.62,
+   "tank": 0.821
+  },
+  "augment:glass_cannon": {
+   "crit": 0.958,
+   "onhit": 1.102,
+   "lethality": 1.184,
+   "ap": 1.024,
+   "fighter": 1.231,
+   "tank": 0.642
+  },
+  "augment:goldrend": {
+   "crit": 1.138,
+   "onhit": 1.075,
+   "lethality": 0.898,
+   "ap": 0.996,
+   "fighter": 1.209,
+   "tank": 0.891
+  },
+  "augment:goliath": {
+   "crit": 0.698,
+   "onhit": 0.998,
+   "lethality": 0.657,
+   "ap": 0.745,
+   "fighter": 1.0,
+   "tank": 1.159
+  },
+  "augment:goredrink": {
+   "crit": 0.866,
+   "onhit": 1.213,
+   "lethality": 0.844,
+   "ap": 0.963,
+   "fighter": 1.35,
+   "tank": 1.001
+  },
+  "augment:growth_spurt": {
+   "crit": 0.685,
+   "onhit": 1.157,
+   "lethality": 0.863,
+   "ap": 0.835,
+   "fighter": 1.224,
+   "tank": 1.132
+  },
+  "augment:hand_of_baron": {
+   "crit": 0.86,
+   "onhit": 1.762,
+   "lethality": 0.839,
+   "ap": 0.993,
+   "fighter": 1.496,
+   "tank": 0.999
+  },
+  "augment:heavy": {
+   "crit": 0.993,
+   "onhit": 1.035,
+   "lethality": 0.915,
+   "ap": 0.957,
+   "fighter": 1.367,
+   "tank": 0.975
+  },
+  "augment:heavy_hitter": {
+   "crit": 0.448,
+   "onhit": 0.862,
+   "lethality": 0.305,
+   "ap": 0.291,
+   "fighter": 1.148,
+   "tank": 1.231
+  },
+  "augment:heavy_is_the_crown": {
+   "crit": 0.925,
+   "onhit": 1.26,
+   "lethality": 1.031,
+   "ap": 0.993,
+   "fighter": 1.219,
+   "tank": 0.768
+  },
+  "augment:hellbent": {
+   "crit": 0.781,
+   "onhit": 1.214,
+   "lethality": 0.758,
+   "ap": 0.865,
+   "fighter": 1.362,
+   "tank": 1.248
+  },
+  "augment:hextech_soul": {
+   "crit": 0.875,
+   "onhit": 1.06,
+   "lethality": 0.896,
+   "ap": 0.999,
+   "fighter": 1.668,
+   "tank": 0.946
+  },
+  "augment:holy_snowball": {
+   "crit": 0.962,
+   "onhit": 0.845,
+   "lethality": 1.123,
+   "ap": 0.951,
+   "fighter": 1.059,
+   "tank": 0.988
+  },
+  "augment:homeguard": {
+   "crit": 1.008,
+   "onhit": 1.314,
+   "lethality": 1.14,
+   "ap": 0.98,
+   "fighter": 1.401,
+   "tank": 0.819
+  },
+  "augment:icathias_fall": {
+   "crit": 0.202,
+   "onhit": 0.404,
+   "lethality": 0.312,
+   "ap": 0.316,
+   "fighter": 0.484,
+   "tank": 1.293
+  },
+  "augment:ice_cold": {
+   "crit": 0.953,
+   "onhit": 1.057,
+   "lethality": 1.412,
+   "ap": 0.986,
+   "fighter": 1.253,
+   "tank": 1.007
+  },
+  "augment:impassable": {
+   "crit": 0.663,
+   "onhit": 1.434,
+   "lethality": 0.828,
+   "ap": 0.738,
+   "fighter": 0.896,
+   "tank": 1.126
+  },
+  "augment:infernal_conduit": {
+   "crit": 0.665,
+   "onhit": 1.407,
+   "lethality": 0.882,
+   "ap": 1.009,
+   "fighter": 1.256,
+   "tank": 0.97
+  },
+  "augment:infernal_soul": {
+   "crit": 0.795,
+   "onhit": 0.895,
+   "lethality": 1.074,
+   "ap": 1.002,
+   "fighter": 1.376,
+   "tank": 1.023
+  },
+  "augment:infinite_recursion": {
+   "crit": 0.95,
+   "onhit": 1.262,
+   "lethality": 0.996,
+   "ap": 0.99,
+   "fighter": 1.408,
+   "tank": 0.942
+  },
+  "augment:its_critical": {
+   "crit": 0.906,
+   "onhit": 1.385,
+   "lethality": 1.036,
+   "ap": 0.641,
+   "fighter": 1.772,
+   "tank": 0.972
+  },
+  "augment:its_go_time": {
+   "crit": 0.959,
+   "onhit": 1.088,
+   "lethality": 0.884,
+   "ap": 0.653,
+   "fighter": 1.101,
+   "tank": 1.188
+  },
+  "augment:its_killing_time": {
+   "crit": 0.802,
+   "onhit": 0.99,
+   "lethality": 1.017,
+   "ap": 1.088,
+   "fighter": 1.251,
+   "tank": 0.704
+  },
+  "augment:jeweled_bracelet": {
+   "crit": 1.004,
+   "onhit": 0.751,
+   "lethality": 1.07,
+   "ap": 0.867,
+   "fighter": 1.167,
+   "tank": 0.601
+  },
+  "augment:jeweled_gauntlet": {
+   "crit": 1.201,
+   "onhit": 1.1,
+   "lethality": 0.911,
+   "ap": 0.978,
+   "fighter": 1.332,
+   "tank": 0.584
+  },
+  "augment:juiced": {
+   "crit": 1.095,
+   "onhit": 1.668,
+   "lethality": 0.609,
+   "ap": 0.885,
+   "fighter": 1.515,
+   "tank": 0.864
+  },
+  "augment:kill_secured": {
+   "crit": 0.925,
+   "onhit": 1.297,
+   "lethality": 1.038,
+   "ap": 0.927,
+   "fighter": 1.154,
+   "tank": 1.034
+  },
+  "augment:king_me": {
+   "crit": 1.168,
+   "onhit": 1.352,
+   "lethality": 1.026,
+   "ap": 0.903,
+   "fighter": 1.048,
+   "tank": 0.932
+  },
+  "augment:leg_day": {
+   "crit": 0.987,
+   "onhit": 1.303,
+   "lethality": 0.773,
+   "ap": 0.927,
+   "fighter": 1.326,
+   "tank": 1.072
+  },
+  "augment:lich_brain": {
+   "crit": 0.263,
+   "onhit": 0.962,
+   "lethality": 1.495,
+   "ap": 0.826,
+   "fighter": 0.483,
+   "tank": 1.247
+  },
+  "augment:light_em_up": {
+   "crit": 1.02,
+   "onhit": 1.479,
+   "lethality": 0.491,
+   "ap": 0.74,
+   "fighter": 1.345,
+   "tank": 0.845
+  },
+  "augment:lil_extra_help": {
+   "crit": 1.068,
+   "onhit": 1.427,
+   "lethality": 0.711,
+   "ap": 0.522,
+   "fighter": 1.445,
+   "tank": 1.003
+  },
+  "augment:lonely_warrior": {
+   "crit": 0.829,
+   "onhit": 1.034,
+   "lethality": 0.842,
+   "ap": 0.66,
+   "fighter": 1.169,
+   "tank": 1.144
+  },
+  "augment:mad_scientist": {
+   "crit": 0.955,
+   "onhit": 0.939,
+   "lethality": 0.924,
+   "ap": 0.978,
+   "fighter": 1.287,
+   "tank": 1.012
+  },
+  "augment:magic_missile": {
+   "crit": 0.94,
+   "onhit": 1.307,
+   "lethality": 1.005,
+   "ap": 0.998,
+   "fighter": 1.565,
+   "tank": 0.905
+  },
+  "augment:marksmage": {
+   "crit": 0.638,
+   "onhit": 1.218,
+   "lethality": 0.387,
+   "ap": 1.081,
+   "fighter": 0.886,
+   "tank": 0.734
+  },
+  "augment:master_of_duality": {
+   "crit": 0.919,
+   "onhit": 1.346,
+   "lethality": 0.721,
+   "ap": 0.877,
+   "fighter": 1.359,
+   "tank": 0.814
+  },
+  "augment:mercys_strike": {
+   "crit": 1.499,
+   "onhit": 1.531,
+   "lethality": 0.662,
+   "ap": 0.85,
+   "fighter": 0.92,
+   "tank": 0.543
+  },
+  "augment:mighty_shield": {
+   "crit": 0.849,
+   "onhit": 0.771,
+   "lethality": 1.275,
+   "ap": 1.045,
+   "fighter": 0.867,
+   "tank": 0.907
+  },
+  "augment:mind_to_matter": {
+   "crit": 1.001,
+   "onhit": 0.659,
+   "lethality": 0.832,
+   "ap": 0.958,
+   "fighter": 1.934,
+   "tank": 1.098
+  },
+  "augment:minionmancer": {
+   "crit": 1.068,
+   "onhit": 1.399,
+   "lethality": 0.819,
+   "ap": 1.039,
+   "fighter": 2.14,
+   "tank": 0.814
+  },
+  "augment:mountain_soul": {
+   "crit": 0.94,
+   "onhit": 1.134,
+   "lethality": 0.392,
+   "ap": 0.868,
+   "fighter": 1.741,
+   "tank": 1.084
+  },
+  "augment:multishot": {
+   "crit": 0.854,
+   "onhit": 0.968,
+   "lethality": 1.195,
+   "ap": 0.948,
+   "fighter": 1.376,
+   "tank": 1.161
+  },
+  "augment:mystic_punch": {
+   "crit": 0.86,
+   "onhit": 1.35,
+   "lethality": 0.725,
+   "ap": 0.773,
+   "fighter": 1.461,
+   "tank": 1.03
+  },
+  "augment:nature_is_healing": {
+   "crit": 0.744,
+   "onhit": 1.71,
+   "lethality": 0.942,
+   "ap": 0.999,
+   "fighter": 0.944,
+   "tank": 1.056
+  },
+  "augment:nightstalking": {
+   "crit": 0.934,
+   "onhit": 1.125,
+   "lethality": 1.062,
+   "ap": 0.92,
+   "fighter": 1.165,
+   "tank": 0.808
+  },
+  "augment:no_mana_no_problem": {
+   "crit": 0.846,
+   "onhit": 1.57,
+   "lethality": 0.357,
+   "ap": 1.04,
+   "fighter": 0.357,
+   "tank": 0.857
+  },
+  "augment:ocean_soul": {
+   "crit": 0.822,
+   "onhit": 1.042,
+   "lethality": 0.751,
+   "ap": 0.964,
+   "fighter": 1.512,
+   "tank": 1.077
+  },
+  "augment:ok_boomerang": {
+   "crit": 1.053,
+   "onhit": 1.084,
+   "lethality": 1.084,
+   "ap": 0.947,
+   "fighter": 1.301,
+   "tank": 1.081
+  },
+  "augment:ominous_pact": {
+   "crit": 0.907,
+   "onhit": 1.055,
+   "lethality": 0.806,
+   "ap": 1.013,
+   "fighter": 1.762,
+   "tank": 0.94
+  },
+  "augment:omni_soul": {
+   "crit": 0.926,
+   "onhit": 1.301,
+   "lethality": 0.982,
+   "ap": 0.926,
+   "fighter": 1.442,
+   "tank": 0.954
+  },
+  "augment:one_hit_wonder": {
+   "crit": 0.748,
+   "onhit": 0.784,
+   "lethality": 1.021,
+   "ap": 1.005,
+   "fighter": 1.431,
+   "tank": 0.904
+  },
+  "augment:outlaws_grit": {
+   "crit": 0.756,
+   "onhit": 1.242,
+   "lethality": 0.934,
+   "ap": 0.983,
+   "fighter": 1.093,
+   "tank": 1.146
+  },
+  "augment:overflow": {
+   "crit": 0.981,
+   "onhit": 1.212,
+   "lethality": 0.864,
+   "ap": 1.036,
+   "fighter": 1.469,
+   "tank": 0.811
+  },
+  "augment:overloaded": {
+   "crit": 0.724,
+   "onhit": 0.926,
+   "lethality": 1.008,
+   "ap": 1.122,
+   "fighter": 1.558,
+   "tank": 0.759
+  },
+  "augment:pandoras_box": {
+   "crit": 0.97,
+   "onhit": 1.48,
+   "lethality": 0.958,
+   "ap": 0.935,
+   "fighter": 1.274,
+   "tank": 0.956
+  },
+  "augment:phenomenal_evil": {
+   "crit": 0.691,
+   "onhit": 1.195,
+   "lethality": 0.87,
+   "ap": 1.037,
+   "fighter": 1.273,
+   "tank": 0.872
+  },
+  "augment:pin_cushion": {
+   "crit": 1.206,
+   "onhit": 1.277,
+   "lethality": 0.963,
+   "ap": 0.49,
+   "fighter": 1.147,
+   "tank": 1.063
+  },
+  "augment:pinball": {
+   "crit": 0.732,
+   "onhit": 1.195,
+   "lethality": 0.866,
+   "ap": 1.018,
+   "fighter": 1.467,
+   "tank": 0.983
+  },
+  "augment:poltergeist": {
+   "crit": 0.86,
+   "onhit": 1.436,
+   "lethality": 0.552,
+   "ap": 0.947,
+   "fighter": 1.63,
+   "tank": 1.148
+  },
+  "augment:porcupine": {
+   "crit": 0.668,
+   "onhit": 0.867,
+   "lethality": 0.582,
+   "ap": 0.529,
+   "fighter": 1.521,
+   "tank": 1.12
+  },
+  "augment:power": {
+   "crit": 0.737,
+   "onhit": 1.218,
+   "lethality": 0.725,
+   "ap": 0.969,
+   "fighter": 1.342,
+   "tank": 1.088
+  },
+  "augment:pressure_cooker": {
+   "crit": 0.373,
+   "onhit": 0.627,
+   "lethality": 0.191,
+   "ap": 0.329,
+   "fighter": 0.52,
+   "tank": 1.216
+  },
+  "augment:prom_queen": {
+   "crit": 0.582,
+   "onhit": 0.682,
+   "lethality": 1.141,
+   "ap": 0.97,
+   "fighter": 1.75,
+   "tank": 1.004
+  },
+  "augment:protein_shake": {
+   "crit": 1.727,
+   "onhit": 0.629,
+   "lethality": 0.891,
+   "ap": 0.712,
+   "fighter": 1.291,
+   "tank": 1.166
+  },
+  "augment:purist_caster": {
+   "crit": 0.895,
+   "onhit": 2.577,
+   "lethality": 1.057,
+   "ap": 0.998,
+   "fighter": 1.157,
+   "tank": 0.782
+  },
+  "augment:pursuit_of_haste": {
+   "crit": 0.701,
+   "onhit": 1.057,
+   "lethality": 1.103,
+   "ap": 1.021,
+   "fighter": 1.167,
+   "tank": 0.978
+  },
+  "augment:pursuit_of_power": {
+   "crit": 0.909,
+   "onhit": 1.192,
+   "lethality": 0.966,
+   "ap": 1.004,
+   "fighter": 1.316,
+   "tank": 0.92
+  },
+  "augment:quickstep": {
+   "crit": 1.316,
+   "onhit": 1.37,
+   "lethality": 0.983,
+   "ap": 0.946,
+   "fighter": 1.047,
+   "tank": 0.993
+  },
+  "augment:ravenous_bind": {
+   "crit": 0.29,
+   "onhit": 1.054,
+   "lethality": 0.698,
+   "ap": 0.999,
+   "fighter": 1.158,
+   "tank": 1.13
+  },
+  "augment:recursion": {
+   "crit": 0.781,
+   "onhit": 1.209,
+   "lethality": 0.966,
+   "ap": 0.976,
+   "fighter": 1.386,
+   "tank": 1.008
+  },
+  "augment:rejuvenation": {
+   "crit": 1.167,
+   "onhit": 1.3,
+   "lethality": 0.944,
+   "ap": 0.898,
+   "fighter": 1.245,
+   "tank": 1.041
+  },
+  "augment:rite_of_ascension": {
+   "crit": 0.71,
+   "onhit": 1.253,
+   "lethality": 1.03,
+   "ap": 1.087,
+   "fighter": 0.977,
+   "tank": 1.023
+  },
+  "augment:sap_magic": {
+   "crit": 0.717,
+   "onhit": 0.936,
+   "lethality": 0.837,
+   "ap": 0.615,
+   "fighter": 1.076,
+   "tank": 1.212
+  },
+  "augment:scoped_weapons": {
+   "crit": 1.058,
+   "onhit": 1.265,
+   "lethality": 0.643,
+   "ap": 0.617,
+   "fighter": 1.56,
+   "tank": 1.181
+  },
+  "augment:scopier_weapons": {
+   "crit": 1.044,
+   "onhit": 1.261,
+   "lethality": 0.855,
+   "ap": 0.61,
+   "fighter": 1.464,
+   "tank": 0.849
+  },
+  "augment:scopiest_weapons": {
+   "crit": 1.061,
+   "onhit": 1.18,
+   "lethality": 0.798,
+   "ap": 0.647,
+   "fighter": 1.52,
+   "tank": 0.836
+  },
+  "augment:searing_dawn": {
+   "crit": 0.92,
+   "onhit": 0.876,
+   "lethality": 1.006,
+   "ap": 1.014,
+   "fighter": 1.434,
+   "tank": 0.973
+  },
+  "augment:shadow_runner": {
+   "crit": 0.734,
+   "onhit": 1.34,
+   "lethality": 1.123,
+   "ap": 0.969,
+   "fighter": 1.161,
+   "tank": 0.795
+  },
+  "augment:shark_bait": {
+   "crit": 0.788,
+   "onhit": 1.199,
+   "lethality": 1.077,
+   "ap": 0.947,
+   "fighter": 1.512,
+   "tank": 0.99
+  },
+  "augment:shrink_engine": {
+   "crit": 0.928,
+   "onhit": 1.009,
+   "lethality": 1.013,
+   "ap": 1.029,
+   "fighter": 1.147,
+   "tank": 0.911
+  },
+  "augment:shrink_ray": {
+   "crit": 1.046,
+   "onhit": 1.153,
+   "lethality": 0.687,
+   "ap": 0.832,
+   "fighter": 1.215,
+   "tank": 1.138
+  },
+  "augment:siphon": {
+   "crit": 0.903,
+   "onhit": 1.303,
+   "lethality": 1.099,
+   "ap": 0.969,
+   "fighter": 1.01,
+   "tank": 1.009
+  },
+  "augment:skilled_sniper": {
+   "crit": 0.819,
+   "onhit": 0.703,
+   "lethality": 1.146,
+   "ap": 0.987,
+   "fighter": 1.637,
+   "tank": 0.983
+  },
+  "augment:slap_around": {
+   "crit": 0.604,
+   "onhit": 1.003,
+   "lethality": 0.902,
+   "ap": 0.962,
+   "fighter": 1.269,
+   "tank": 1.056
+  },
+  "augment:snowblast": {
+   "crit": 0.709,
+   "onhit": 1.85,
+   "lethality": 0.943,
+   "ap": 1.082,
+   "fighter": 0.878,
+   "tank": 1.003
+  },
+  "augment:snowday": {
+   "crit": 0.83,
+   "onhit": 1.163,
+   "lethality": 0.937,
+   "ap": 0.968,
+   "fighter": 1.055,
+   "tank": 1.074
+  },
+  "augment:sonata": {
+   "crit": 1.633,
+   "onhit": 1.27,
+   "lethality": 0.997,
+   "ap": 0.97,
+   "fighter": 1.373,
+   "tank": 0.886
+  },
+  "augment:sonic_boom": {
+   "crit": 2.658,
+   "onhit": 1.363,
+   "lethality": 0.23,
+   "ap": 1.027,
+   "fighter": 0.23,
+   "tank": 0.792
+  },
+  "augment:soul_eater": {
+   "crit": 0.419,
+   "onhit": 1.024,
+   "lethality": 0.882,
+   "ap": 0.824,
+   "fighter": 1.166,
+   "tank": 1.124
+  },
+  "augment:soul_siphon": {
+   "crit": 1.039,
+   "onhit": 1.1,
+   "lethality": 0.789,
+   "ap": 0.412,
+   "fighter": 1.414,
+   "tank": 1.072
+  },
+  "augment:spell_split": {
+   "crit": 1.018,
+   "onhit": 0.814,
+   "lethality": 0.957,
+   "ap": 1.011,
+   "fighter": 1.543,
+   "tank": 0.851
+  },
+  "augment:spin_to_win": {
+   "crit": 0.757,
+   "onhit": 1.034,
+   "lethality": 0.993,
+   "ap": 1.128,
+   "fighter": 1.203,
+   "tank": 0.909
+  },
+  "augment:spirit_bomb": {
+   "crit": 1.56,
+   "onhit": 1.248,
+   "lethality": 0.564,
+   "ap": 0.998,
+   "fighter": 1.351,
+   "tank": 0.718
+  },
+  "augment:squishy_slappy_grab": {
+   "crit": 0.561,
+   "onhit": 0.813,
+   "lethality": 1.002,
+   "ap": 0.701,
+   "fighter": 0.569,
+   "tank": 1.246
+  },
+  "augment:stackosaurus_rex": {
+   "crit": 0.732,
+   "onhit": 0.698,
+   "lethality": 1.619,
+   "ap": 0.994,
+   "fighter": 1.419,
+   "tank": 1.021
+  },
+  "augment:stats": {
+   "crit": 0.807,
+   "onhit": 1.325,
+   "lethality": 0.897,
+   "ap": 1.026,
+   "fighter": 1.295,
+   "tank": 0.88
+  },
+  "augment:stats_on_stats": {
+   "crit": 0.952,
+   "onhit": 1.23,
+   "lethality": 0.855,
+   "ap": 0.921,
+   "fighter": 1.542,
+   "tank": 1.014
+  },
+  "augment:stats_on_stats_on_stats": {
+   "crit": 1.0,
+   "onhit": 0.967,
+   "lethality": 0.797,
+   "ap": 0.967,
+   "fighter": 2.02,
+   "tank": 1.002
+  },
+  "augment:stay_resolute": {
+   "crit": 0.585,
+   "lethality": 1.05,
+   "ap": 0.797,
+   "fighter": 1.33,
+   "tank": 1.078
+  },
+  "augment:steel_your_heart": {
+   "crit": 0.337,
+   "onhit": 0.888,
+   "lethality": 0.309,
+   "ap": 0.379,
+   "fighter": 0.557,
+   "tank": 1.273
+  },
+  "augment:still_here": {
+   "crit": 1.033,
+   "onhit": 1.094,
+   "lethality": 0.825,
+   "ap": 0.584,
+   "fighter": 1.279,
+   "tank": 1.099
+  },
+  "augment:stuck_in_here_with_me": {
+   "crit": 0.692,
+   "onhit": 0.863,
+   "lethality": 1.005,
+   "ap": 0.688,
+   "fighter": 0.951,
+   "tank": 1.227
+  },
+  "augment:swift_and_safe": {
+   "crit": 0.791,
+   "onhit": 1.296,
+   "lethality": 0.914,
+   "ap": 0.959,
+   "fighter": 1.255,
+   "tank": 1.098
+  },
+  "augment:symphony_of_war": {
+   "crit": 0.978,
+   "onhit": 1.257,
+   "lethality": 0.795,
+   "ap": 0.745,
+   "fighter": 1.226,
+   "tank": 1.085
+  },
+  "augment:takeem_down_down_down": {
+   "crit": 1.021,
+   "onhit": 1.108,
+   "lethality": 0.843,
+   "ap": 1.029,
+   "fighter": 1.017,
+   "tank": 0.911
+  },
+  "augment:tank_engine": {
+   "crit": 0.45,
+   "onhit": 0.812,
+   "lethality": 0.422,
+   "ap": 0.673,
+   "fighter": 0.937,
+   "tank": 1.155
+  },
+  "augment:tank_it_or_leave_it": {
+   "crit": 1.054,
+   "onhit": 1.09,
+   "lethality": 0.777,
+   "ap": 0.689,
+   "fighter": 1.47,
+   "tank": 1.053
+  },
+  "augment:tap_dancer": {
+   "crit": 1.08,
+   "onhit": 1.291,
+   "lethality": 0.625,
+   "ap": 0.604,
+   "fighter": 1.47,
+   "tank": 0.94
+  },
+  "augment:the_boom_and_the_bass": {
+   "crit": 0.998,
+   "onhit": 1.241,
+   "lethality": 0.877,
+   "ap": 0.947,
+   "fighter": 1.224,
+   "tank": 0.914
+  },
+  "augment:thrash": {
+   "crit": 1.034,
+   "onhit": 1.139,
+   "lethality": 0.975,
+   "ap": 1.046,
+   "fighter": 0.908,
+   "tank": 0.894
+  },
+  "augment:thread_the_needle": {
+   "crit": 0.881,
+   "onhit": 1.329,
+   "lethality": 0.966,
+   "ap": 0.995,
+   "fighter": 1.374,
+   "tank": 0.84
+  },
+  "augment:titans_resolve": {
+   "crit": 0.721,
+   "onhit": 1.082,
+   "lethality": 0.771,
+   "ap": 0.762,
+   "fighter": 1.212,
+   "tank": 1.081
+  },
+  "augment:tooth_fairy": {
+   "crit": 0.832,
+   "onhit": 1.215,
+   "lethality": 1.116,
+   "ap": 1.07,
+   "fighter": 1.062,
+   "tank": 0.544
+  },
+  "augment:transmute_chaos": {
+   "crit": 0.928,
+   "onhit": 1.159,
+   "lethality": 1.014,
+   "ap": 0.946,
+   "fighter": 1.168,
+   "tank": 1.036
+  },
+  "augment:transmute_gold": {
+   "crit": 0.879,
+   "onhit": 1.481,
+   "lethality": 0.885,
+   "ap": 0.98,
+   "fighter": 1.165,
+   "tank": 1.026
+  },
+  "augment:transmute_prismatic": {
+   "crit": 0.974,
+   "onhit": 1.258,
+   "lethality": 0.872,
+   "ap": 0.966,
+   "fighter": 1.277,
+   "tank": 1.002
+  },
+  "augment:triggered_inferno": {
+   "crit": 0.688,
+   "onhit": 1.199,
+   "lethality": 0.947,
+   "ap": 0.993,
+   "fighter": 1.213,
+   "tank": 1.144
+  },
+  "augment:tripleshot": {
+   "crit": 1.044,
+   "onhit": 1.044,
+   "lethality": 1.3,
+   "ap": 0.959,
+   "fighter": 0.974,
+   "tank": 0.884
+  },
+  "augment:trusty_weapon": {
+   "crit": 1.041,
+   "onhit": 1.083,
+   "lethality": 0.722,
+   "ap": 0.962,
+   "fighter": 1.38,
+   "tank": 0.993
+  },
+  "augment:twin_fire": {
+   "crit": 1.093,
+   "onhit": 1.346,
+   "lethality": 0.855,
+   "ap": 0.936,
+   "fighter": 1.403,
+   "tank": 0.891
+  },
+  "augment:typhoon": {
+   "crit": 0.985,
+   "onhit": 1.504,
+   "lethality": 0.601,
+   "ap": 0.63,
+   "fighter": 1.423,
+   "tank": 0.892
+  },
+  "augment:ultimate_awakening": {
+   "crit": 0.875,
+   "onhit": 1.048,
+   "lethality": 1.019,
+   "ap": 1.029,
+   "fighter": 1.286,
+   "tank": 0.896
+  },
+  "augment:ultimate_recursion": {
+   "crit": 0.846,
+   "onhit": 1.347,
+   "lethality": 0.816,
+   "ap": 0.985,
+   "fighter": 1.038,
+   "tank": 1.1
+  },
+  "augment:ultimate_revolution": {
+   "crit": 0.971,
+   "onhit": 0.939,
+   "lethality": 1.039,
+   "ap": 0.981,
+   "fighter": 1.243,
+   "tank": 1.006
+  },
+  "augment:ultimate_unstoppable": {
+   "crit": 0.95,
+   "onhit": 1.049,
+   "lethality": 0.861,
+   "ap": 1.036,
+   "fighter": 1.437,
+   "tank": 0.875
+  },
+  "augment:ultra_hydra": {
+   "crit": 0.511,
+   "onhit": 0.723,
+   "lethality": 1.175,
+   "ap": 0.244,
+   "fighter": 1.433,
+   "tank": 1.432
+  },
+  "augment:upgrade_collector": {
+   "crit": 1.029,
+   "onhit": 0.891,
+   "lethality": 1.149,
+   "ap": 0.289,
+   "fighter": 1.304,
+   "tank": 0.45
+  },
+  "augment:upgrade_deaths_dance": {
+   "crit": 0.577,
+   "onhit": 0.85,
+   "lethality": 0.837,
+   "ap": 0.736,
+   "fighter": 1.805,
+   "tank": 0.809
+  },
+  "augment:upgrade_immolate": {
+   "crit": 0.368,
+   "onhit": 0.624,
+   "lethality": 0.432,
+   "ap": 0.248,
+   "fighter": 0.523,
+   "tank": 1.21
+  },
+  "augment:upgrade_infinity_edge": {
+   "crit": 1.147,
+   "onhit": 1.074,
+   "lethality": 0.764,
+   "ap": 0.186,
+   "fighter": 1.739,
+   "tank": 0.407
+  },
+  "augment:upgrade_ravenous_hydra": {
+   "crit": 0.789,
+   "onhit": 1.13,
+   "lethality": 0.688,
+   "ap": 0.525,
+   "fighter": 1.841,
+   "tank": 0.77
+  },
+  "augment:upgrade_sheen": {
+   "crit": 1.057,
+   "onhit": 1.314,
+   "lethality": 0.622,
+   "ap": 0.815,
+   "fighter": 1.527,
+   "tank": 0.834
+  },
+  "augment:upgrade_stormsurge": {
+   "crit": 1.396,
+   "onhit": 0.869,
+   "lethality": 0.761,
+   "ap": 1.133,
+   "fighter": 0.154,
+   "tank": 0.29
+  },
+  "augment:upgrade_sundered_sky": {
+   "crit": 0.557,
+   "onhit": 1.038,
+   "lethality": 0.864,
+   "ap": 0.872,
+   "fighter": 1.402,
+   "tank": 1.02
+  },
+  "augment:upgrade_zhonyas": {
+   "crit": 0.661,
+   "onhit": 1.295,
+   "lethality": 1.314,
+   "ap": 1.074,
+   "fighter": 1.839,
+   "tank": 0.577
+  },
+  "augment:urfs_champion": {
+   "crit": 0.975,
+   "onhit": 0.99,
+   "lethality": 1.027,
+   "ap": 0.946,
+   "fighter": 1.297,
+   "tank": 0.998
+  },
+  "augment:veil_of_warding": {
+   "crit": 0.885,
+   "onhit": 1.507,
+   "lethality": 0.885,
+   "ap": 1.045,
+   "fighter": 1.306,
+   "tank": 0.924
+  },
+  "augment:vulnerability": {
+   "crit": 0.914,
+   "onhit": 1.496,
+   "lethality": 0.821,
+   "ap": 0.904,
+   "fighter": 1.611,
+   "tank": 1.082
+  },
+  "augment:warlock_juicebox": {
+   "crit": 0.754,
+   "onhit": 1.091,
+   "lethality": 0.976,
+   "ap": 1.03,
+   "fighter": 1.577,
+   "tank": 0.86
+  },
+  "augment:weapon_of_destiny": {
+   "crit": 0.872,
+   "onhit": 0.941,
+   "lethality": 1.123,
+   "ap": 0.989,
+   "fighter": 1.346,
+   "tank": 0.886
+  },
+  "augment:wee_woo_wee_woo": {
+   "crit": 2.098,
+   "onhit": 1.042,
+   "lethality": 2.255,
+   "ap": 0.877,
+   "fighter": 2.328,
+   "tank": 1.012
+  },
+  "augment:windspeakers_blessing": {
+   "crit": 1.273,
+   "onhit": 1.444,
+   "lethality": 0.939,
+   "ap": 0.996,
+   "fighter": 1.267,
+   "tank": 0.857
+  },
+  "augment:witchful_thinking": {
+   "crit": 0.753,
+   "onhit": 1.239,
+   "lethality": 0.499,
+   "ap": 1.047,
+   "fighter": 0.844,
+   "tank": 0.796
+  },
+  "augment:with_haste": {
+   "crit": 0.997,
+   "onhit": 1.055,
+   "lethality": 1.008,
+   "ap": 1.025,
+   "fighter": 1.365,
+   "tank": 0.791
+  },
+  "augment:wooglets_witchcap": {
+   "crit": 0.449,
+   "onhit": 0.758,
+   "lethality": 0.387,
+   "ap": 1.139,
+   "fighter": 0.541,
+   "tank": 0.432
+  },
+  "augment:zealot": {
+   "crit": 0.89,
+   "onhit": 1.354,
+   "lethality": 0.673,
+   "ap": 0.997,
+   "fighter": 1.213,
+   "tank": 0.913
+  },
+  "item:abyssal_mask": {
+   "crit": 0.979,
+   "onhit": 0.533,
+   "lethality": 0.507,
+   "ap": 0.615,
+   "fighter": 0.929,
+   "tank": 1.259
+  },
+  "item:actualizer": {
+   "crit": 0.864,
+   "onhit": 1.124,
+   "lethality": 1.073,
+   "ap": 1.041,
+   "fighter": 2.392,
+   "tank": 0.705
+  },
+  "item:archangels": {
+   "crit": 0.526,
+   "onhit": 0.606,
+   "lethality": 0.794,
+   "ap": 1.059,
+   "fighter": 1.454,
+   "tank": 0.701
+  },
+  "item:ardent_censer": {
+   "crit": 4.193,
+   "onhit": 1.213,
+   "lethality": 1.98,
+   "ap": 0.918,
+   "fighter": 1.724,
+   "tank": 0.61
+  },
+  "item:atmas": {
+   "crit": 2.148,
+   "onhit": 0.919,
+   "lethality": 0.675,
+   "ap": 0.475,
+   "fighter": 0.793,
+   "tank": 0.95
+  },
+  "item:axiom_arc": {
+   "crit": 0.666,
+   "onhit": 0.678,
+   "lethality": 1.338,
+   "ap": 0.515,
+   "fighter": 0.871,
+   "tank": 0.252
+  },
+  "item:bandlepipes": {
+   "crit": 1.912,
+   "onhit": 1.006,
+   "lethality": 0.308,
+   "ap": 0.898,
+   "fighter": 1.013,
+   "tank": 1.034
+  },
+  "item:banshees": {
+   "crit": 0.217,
+   "onhit": 0.913,
+   "lethality": 0.188,
+   "ap": 1.108,
+   "fighter": 0.678,
+   "tank": 0.39
+  },
+  "item:black_cleaver": {
+   "crit": 0.465,
+   "onhit": 1.032,
+   "lethality": 0.625,
+   "ap": 0.373,
+   "fighter": 2.329,
+   "tank": 0.808
+  },
+  "item:blackfire": {
+   "crit": 0.355,
+   "onhit": 0.94,
+   "lethality": 0.36,
+   "ap": 1.05,
+   "fighter": 0.562,
+   "tank": 0.942
+  },
+  "item:bloodletters": {
+   "crit": 0.284,
+   "onhit": 0.856,
+   "lethality": 0.725,
+   "ap": 0.964,
+   "fighter": 0.467,
+   "tank": 1.179
+  },
+  "item:bloodthirster": {
+   "crit": 0.908,
+   "onhit": 0.838,
+   "lethality": 0.619,
+   "ap": 0.17,
+   "fighter": 3.191,
+   "tank": 0.641
+  },
+  "item:blossoming_dawn": {
+   "crit": 1.531,
+   "onhit": 1.693,
+   "lethality": 0.56,
+   "ap": 0.665,
+   "fighter": 0.77,
+   "tank": 0.809
+  },
+  "item:botrk": {
+   "crit": 0.901,
+   "onhit": 1.905,
+   "lethality": 0.454,
+   "ap": 0.448,
+   "fighter": 1.091,
+   "tank": 0.731
+  },
+  "item:chempunk": {
+   "crit": 0.835,
+   "onhit": 0.959,
+   "lethality": 1.072,
+   "ap": 0.356,
+   "fighter": 1.376,
+   "tank": 0.926
+  },
+  "item:collector": {
+   "crit": 1.068,
+   "onhit": 0.919,
+   "lethality": 1.134,
+   "ap": 0.195,
+   "fighter": 1.293,
+   "tank": 0.302
+  },
+  "item:cosmic_drive": {
+   "crit": 0.421,
+   "onhit": 0.988,
+   "lethality": 0.149,
+   "ap": 1.116,
+   "fighter": 0.098,
+   "tank": 0.664
+  },
+  "item:cryptbloom": {
+   "crit": 0.251,
+   "onhit": 0.802,
+   "lethality": 0.339,
+   "ap": 1.115,
+   "fighter": 0.395,
+   "tank": 0.521
+  },
+  "item:dawncore": {
+   "crit": 7.053,
+   "onhit": 1.094,
+   "lethality": 3.465,
+   "ap": 0.959,
+   "fighter": 0.206,
+   "tank": 0.623
+  },
+  "item:dead_mans": {
+   "crit": 0.734,
+   "onhit": 1.128,
+   "lethality": 0.4,
+   "ap": 0.788,
+   "fighter": 1.263,
+   "tank": 1.159
+  },
+  "item:deaths_dance": {
+   "crit": 0.557,
+   "onhit": 1.09,
+   "lethality": 0.741,
+   "ap": 0.563,
+   "fighter": 1.839,
+   "tank": 0.809
+  },
+  "item:dusk_and_dawn": {
+   "crit": 0.576,
+   "onhit": 1.543,
+   "lethality": 0.427,
+   "ap": 1.016,
+   "fighter": 0.666,
+   "tank": 0.671
+  },
+  "item:echoes_of_helia": {
+   "crit": 2.906,
+   "onhit": 1.535,
+   "lethality": 0.376,
+   "ap": 0.879,
+   "fighter": 0.513,
+   "tank": 0.623
+  },
+  "item:eclipse": {
+   "crit": 0.415,
+   "onhit": 1.14,
+   "lethality": 1.155,
+   "ap": 0.328,
+   "fighter": 1.131,
+   "tank": 0.881
+  },
+  "item:edge_of_night": {
+   "crit": 0.657,
+   "onhit": 0.572,
+   "lethality": 1.297,
+   "ap": 0.122,
+   "fighter": 0.887,
+   "tank": 0.302
+  },
+  "item:endless_hunger": {
+   "crit": 0.636,
+   "onhit": 0.989,
+   "lethality": 1.268,
+   "ap": 0.435,
+   "fighter": 1.144,
+   "tank": 0.593
+  },
+  "item:essence_reaver": {
+   "crit": 1.303,
+   "onhit": 1.061,
+   "lethality": 0.725,
+   "ap": 0.201,
+   "fighter": 1.143,
+   "tank": 0.298
+  },
+  "item:fiendhunter_bolts": {
+   "crit": 1.227,
+   "onhit": 0.869,
+   "lethality": 0.86,
+   "ap": 0.387,
+   "fighter": 1.175,
+   "tank": 0.676
+  },
+  "item:flowing_water": {
+   "crit": 7.416,
+   "onhit": 1.968,
+   "lethality": 0.282,
+   "ap": 0.983,
+   "fighter": 0.282,
+   "tank": 0.552
+  },
+  "item:force_of_nature": {
+   "crit": 0.52,
+   "onhit": 0.841,
+   "lethality": 0.392,
+   "ap": 0.439,
+   "fighter": 0.832,
+   "tank": 1.272
+  },
+  "item:frozen_heart": {
+   "crit": 0.304,
+   "onhit": 0.794,
+   "lethality": 0.418,
+   "ap": 0.534,
+   "fighter": 0.872,
+   "tank": 1.334
+  },
+  "item:gunblade": {
+   "crit": 0.692,
+   "onhit": 1.221,
+   "lethality": 0.64,
+   "ap": 1.231,
+   "fighter": 0.591,
+   "tank": 0.403
+  },
+  "item:heartsteel": {
+   "crit": 0.285,
+   "onhit": 0.82,
+   "lethality": 0.242,
+   "ap": 0.311,
+   "fighter": 0.644,
+   "tank": 1.28
+  },
+  "item:hexoptics": {
+   "crit": 1.205,
+   "onhit": 0.83,
+   "lethality": 0.42,
+   "ap": 0.224,
+   "fighter": 1.819,
+   "tank": 0.241
+  },
+  "item:hexplate": {
+   "crit": 0.792,
+   "onhit": 1.103,
+   "lethality": 0.923,
+   "ap": 0.932,
+   "fighter": 1.627,
+   "tank": 0.875
+  },
+  "item:hollow_radiance": {
+   "crit": 0.134,
+   "onhit": 0.763,
+   "lethality": 0.239,
+   "ap": 0.192,
+   "fighter": 0.366,
+   "tank": 1.255
+  },
+  "item:horizon_focus": {
+   "crit": 0.42,
+   "onhit": 0.447,
+   "lethality": 0.947,
+   "ap": 1.086,
+   "fighter": 0.739,
+   "tank": 0.418
+  },
+  "item:hubris": {
+   "crit": 0.751,
+   "onhit": 0.794,
+   "lethality": 1.282,
+   "ap": 0.247,
+   "fighter": 1.068,
+   "tank": 0.368
+  },
+  "item:iceborn": {
+   "crit": 0.499,
+   "onhit": 0.709,
+   "lethality": 0.569,
+   "ap": 0.205,
+   "fighter": 0.666,
+   "tank": 1.445
+  },
+  "item:imperial_mandate": {
+   "crit": 0.523,
+   "onhit": 0.73,
+   "lethality": 1.01,
+   "ap": 1.134,
+   "fighter": 0.41,
+   "tank": 0.833
+  },
+  "item:infinity_edge": {
+   "crit": 1.165,
+   "onhit": 1.043,
+   "lethality": 0.763,
+   "ap": 0.258,
+   "fighter": 1.473,
+   "tank": 0.381
+  },
+  "item:jaksho": {
+   "crit": 0.632,
+   "onhit": 1.015,
+   "lethality": 0.238,
+   "ap": 0.42,
+   "fighter": 0.726,
+   "tank": 1.242
+  },
+  "item:kaenic": {
+   "crit": 0.58,
+   "onhit": 1.055,
+   "lethality": 0.393,
+   "ap": 0.248,
+   "fighter": 1.07,
+   "tank": 1.195
+  },
+  "item:knights_vow": {
+   "crit": 5.423,
+   "onhit": 0.798,
+   "lethality": 1.268,
+   "ap": 0.679,
+   "fighter": 0.299,
+   "tank": 1.059
+  },
+  "item:kraken": {
+   "crit": 0.812,
+   "onhit": 1.936,
+   "lethality": 0.427,
+   "ap": 0.412,
+   "fighter": 1.008,
+   "tank": 0.462
+  },
+  "item:liandrys": {
+   "crit": 0.373,
+   "onhit": 0.903,
+   "lethality": 0.352,
+   "ap": 1.026,
+   "fighter": 0.924,
+   "tank": 1.054
+  },
+  "item:lich_bane": {
+   "crit": 0.597,
+   "onhit": 1.001,
+   "lethality": 0.129,
+   "ap": 1.126,
+   "fighter": 0.417,
+   "tank": 0.305
+  },
+  "item:locket": {
+   "crit": 3.167,
+   "onhit": 0.694,
+   "ap": 0.977,
+   "tank": 1.013
+  },
+  "item:lord_dominiks": {
+   "crit": 1.189,
+   "onhit": 0.978,
+   "lethality": 0.742,
+   "ap": 0.112,
+   "fighter": 1.363,
+   "tank": 0.287
+  },
+  "item:ludens": {
+   "crit": 1.028,
+   "onhit": 0.844,
+   "lethality": 0.563,
+   "ap": 1.063,
+   "fighter": 1.214,
+   "tank": 0.336
+  },
+  "item:malignance": {
+   "crit": 0.376,
+   "onhit": 0.719,
+   "lethality": 0.59,
+   "ap": 1.127,
+   "fighter": 0.868,
+   "tank": 0.602
+  },
+  "item:manamune": {
+   "crit": 0.717,
+   "onhit": 0.925,
+   "lethality": 0.995,
+   "ap": 0.487,
+   "fighter": 2.073,
+   "tank": 0.804
+  },
+  "item:maw": {
+   "crit": 0.699,
+   "onhit": 0.732,
+   "lethality": 0.77,
+   "ap": 0.349,
+   "fighter": 2.553,
+   "tank": 0.795
+  },
+  "item:mercurial_scimitar": {
+   "crit": 0.862,
+   "onhit": 0.788,
+   "lethality": 0.575,
+   "ap": 0.424,
+   "fighter": 4.133,
+   "tank": 0.497
+  },
+  "item:moonstone": {
+   "crit": 4.385,
+   "onhit": 1.434,
+   "lethality": 0.955,
+   "ap": 0.953,
+   "fighter": 0.882,
+   "tank": 0.712
+  },
+  "item:morellonomicon": {
+   "crit": 0.297,
+   "onhit": 0.789,
+   "lethality": 0.576,
+   "ap": 1.086,
+   "fighter": 0.994,
+   "tank": 0.753
+  },
+  "item:mortal_reminder": {
+   "crit": 1.208,
+   "onhit": 0.962,
+   "lethality": 0.688,
+   "ap": 0.172,
+   "fighter": 1.369,
+   "tank": 0.509
+  },
+  "item:nashors": {
+   "crit": 0.533,
+   "onhit": 1.555,
+   "lethality": 0.314,
+   "ap": 1.017,
+   "fighter": 0.544,
+   "tank": 0.463
+  },
+  "item:navori": {
+   "crit": 1.156,
+   "onhit": 0.941,
+   "lethality": 0.375,
+   "ap": 0.568,
+   "fighter": 1.446,
+   "tank": 0.752
+  },
+  "item:overlords_bloodmail": {
+   "crit": 0.331,
+   "onhit": 0.94,
+   "lethality": 0.271,
+   "ap": 0.487,
+   "fighter": 0.916,
+   "tank": 1.404
+  },
+  "item:phantom_dancer": {
+   "crit": 1.352,
+   "onhit": 1.002,
+   "lethality": 0.647,
+   "ap": 0.219,
+   "fighter": 1.235,
+   "tank": 0.53
+  },
+  "item:profane_hydra": {
+   "crit": 0.533,
+   "onhit": 0.541,
+   "lethality": 1.43,
+   "ap": 0.146,
+   "fighter": 1.208,
+   "tank": 0.864
+  },
+  "item:protoplasm": {
+   "crit": 0.65,
+   "onhit": 1.053,
+   "lethality": 0.392,
+   "ap": 0.408,
+   "fighter": 0.392,
+   "tank": 1.144
+  },
+  "item:rabadons": {
+   "crit": 0.384,
+   "onhit": 0.896,
+   "lethality": 0.297,
+   "ap": 1.115,
+   "fighter": 0.592,
+   "tank": 0.512
+  },
+  "item:rageblade": {
+   "crit": 0.79,
+   "onhit": 1.63,
+   "lethality": 0.286,
+   "ap": 0.757,
+   "fighter": 0.612,
+   "tank": 0.549
+  },
+  "item:randuins": {
+   "crit": 0.476,
+   "onhit": 0.759,
+   "lethality": 0.435,
+   "ap": 0.411,
+   "fighter": 0.849,
+   "tank": 1.24
+  },
+  "item:rapid_firecannon": {
+   "crit": 1.192,
+   "onhit": 0.869,
+   "lethality": 0.65,
+   "ap": 0.636,
+   "fighter": 1.598,
+   "tank": 0.27
+  },
+  "item:ravenous": {
+   "crit": 0.557,
+   "onhit": 0.855,
+   "lethality": 0.943,
+   "ap": 0.28,
+   "fighter": 1.682,
+   "tank": 0.869
+  },
+  "item:redemption": {
+   "crit": 4.47,
+   "onhit": 0.241,
+   "lethality": 0.939,
+   "ap": 1.071,
+   "fighter": 0.241,
+   "tank": 0.827
+  },
+  "item:riftmaker": {
+   "crit": 0.374,
+   "onhit": 0.962,
+   "lethality": 0.501,
+   "ap": 1.042,
+   "fighter": 0.506,
+   "tank": 1.002
+  },
+  "item:rite_of_ruin": {
+   "crit": 2.92,
+   "onhit": 0.903,
+   "lethality": 0.597,
+   "ap": 0.976,
+   "fighter": 0.68,
+   "tank": 0.404
+  },
+  "item:rocketbelt": {
+   "crit": 0.234,
+   "onhit": 1.217,
+   "lethality": 0.654,
+   "ap": 1.155,
+   "fighter": 0.34,
+   "tank": 0.473
+  },
+  "item:rod_of_ages": {
+   "crit": 0.975,
+   "onhit": 1.605,
+   "lethality": 0.828,
+   "ap": 1.075,
+   "fighter": 1.815,
+   "tank": 0.801
+  },
+  "item:runaans": {
+   "crit": 1.205,
+   "onhit": 1.308,
+   "lethality": 0.357,
+   "ap": 0.303,
+   "fighter": 1.795,
+   "tank": 0.656
+  },
+  "item:rylais": {
+   "crit": 0.584,
+   "onhit": 0.748,
+   "lethality": 0.787,
+   "ap": 1.013,
+   "fighter": 0.508,
+   "tank": 0.996
+  },
+  "item:serpents_fang": {
+   "crit": 0.719,
+   "onhit": 0.657,
+   "lethality": 1.455,
+   "ap": 0.486,
+   "fighter": 1.179,
+   "tank": 0.502
+  },
+  "item:seryldas": {
+   "crit": 0.522,
+   "onhit": 0.722,
+   "lethality": 1.361,
+   "ap": 0.145,
+   "fighter": 1.233,
+   "tank": 0.258
+  },
+  "item:shadowflame": {
+   "crit": 0.413,
+   "onhit": 0.74,
+   "lethality": 0.297,
+   "ap": 1.115,
+   "fighter": 0.584,
+   "tank": 0.43
+  },
+  "item:shieldbow": {
+   "crit": 1.194,
+   "onhit": 0.976,
+   "lethality": 0.679,
+   "ap": 0.336,
+   "fighter": 1.068,
+   "tank": 0.448
+  },
+  "item:shojin": {
+   "crit": 0.691,
+   "onhit": 1.061,
+   "lethality": 0.695,
+   "ap": 0.312,
+   "fighter": 1.887,
+   "tank": 0.733
+  },
+  "item:spirit_visage": {
+   "crit": 0.444,
+   "onhit": 0.741,
+   "lethality": 0.484,
+   "ap": 0.554,
+   "fighter": 1.121,
+   "tank": 1.27
+  },
+  "item:statikk": {
+   "crit": 0.753,
+   "onhit": 2.02,
+   "lethality": 0.494,
+   "ap": 0.688,
+   "fighter": 1.097,
+   "tank": 0.495
+  },
+  "item:steraks": {
+   "crit": 0.254,
+   "onhit": 0.868,
+   "lethality": 0.436,
+   "ap": 0.413,
+   "fighter": 1.289,
+   "tank": 1.413
+  },
+  "item:stormsurge": {
+   "crit": 0.65,
+   "onhit": 0.628,
+   "lethality": 0.17,
+   "ap": 1.132,
+   "fighter": 0.357,
+   "tank": 0.172
+  },
+  "item:stridebreaker": {
+   "crit": 0.892,
+   "onhit": 1.406,
+   "lethality": 0.616,
+   "ap": 0.5,
+   "fighter": 1.383,
+   "tank": 1.014
+  },
+  "item:sundered_sky": {
+   "crit": 0.244,
+   "onhit": 1.414,
+   "lethality": 0.709,
+   "ap": 0.358,
+   "fighter": 1.635,
+   "tank": 1.112
+  },
+  "item:sunfire": {
+   "crit": 0.138,
+   "onhit": 0.601,
+   "lethality": 0.179,
+   "ap": 0.284,
+   "fighter": 0.434,
+   "tank": 1.25
+  },
+  "item:terminus": {
+   "crit": 0.666,
+   "onhit": 1.71,
+   "lethality": 0.383,
+   "ap": 0.59,
+   "fighter": 0.922,
+   "tank": 0.59
+  },
+  "item:thornmail": {
+   "crit": 0.258,
+   "onhit": 0.568,
+   "lethality": 0.229,
+   "ap": 0.231,
+   "fighter": 0.72,
+   "tank": 1.229
+  },
+  "item:titanic": {
+   "crit": 0.436,
+   "onhit": 0.826,
+   "lethality": 0.685,
+   "ap": 0.338,
+   "fighter": 1.072,
+   "tank": 1.413
+  },
+  "item:trinity": {
+   "crit": 0.623,
+   "onhit": 1.003,
+   "lethality": 0.608,
+   "ap": 0.221,
+   "fighter": 2.088,
+   "tank": 0.783
+  },
+  "item:unending_despair": {
+   "crit": 0.188,
+   "onhit": 0.484,
+   "lethality": 0.288,
+   "ap": 0.19,
+   "fighter": 0.389,
+   "tank": 1.228
+  },
+  "item:void_staff": {
+   "crit": 0.247,
+   "onhit": 0.652,
+   "lethality": 0.308,
+   "ap": 1.098,
+   "fighter": 0.454,
+   "tank": 0.453
+  },
+  "item:voltaic": {
+   "crit": 0.762,
+   "onhit": 0.842,
+   "lethality": 1.425,
+   "ap": 0.175,
+   "fighter": 0.731,
+   "tank": 0.215
+  },
+  "item:warmogs": {
+   "crit": 0.256,
+   "onhit": 0.48,
+   "lethality": 0.118,
+   "ap": 0.234,
+   "fighter": 0.342,
+   "tank": 1.22
+  },
+  "item:winters_approach": {
+   "crit": 0.956,
+   "onhit": 0.399,
+   "lethality": 0.251,
+   "ap": 0.377,
+   "fighter": 1.364,
+   "tank": 1.238
+  },
+  "item:wits_end": {
+   "crit": 0.656,
+   "onhit": 1.537,
+   "lethality": 0.306,
+   "ap": 0.94,
+   "fighter": 1.038,
+   "tank": 0.887
+  },
+  "item:youmuus": {
+   "crit": 0.801,
+   "onhit": 0.188,
+   "lethality": 1.45,
+   "ap": 0.149,
+   "fighter": 0.841,
+   "tank": 0.264
+  },
+  "item:yuntal": {
+   "crit": 1.235,
+   "onhit": 0.865,
+   "lethality": 0.411,
+   "ap": 0.167,
+   "fighter": 1.126,
+   "tank": 0.703
+  },
+  "item:zhonyas": {
+   "crit": 0.56,
+   "onhit": 0.897,
+   "lethality": 0.651,
+   "ap": 1.124,
+   "fighter": 0.569,
+   "tank": 0.509
+  }
+ }
+}

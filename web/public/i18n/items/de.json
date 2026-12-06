@@ -117,5 +117,6 @@
  "{v} heals and shields": "{v} Heilung und Schilde",
  "{v} crowd control": "{v} Massenkontrolle",
  "Where this item ranks among each champion's ten most held items, judged on what that champion's role builds items for: the simulator runs its real build with and without each item, and each role's mix of damage, damage taken, crowd control, healing and shields is fitted on real item win rates (patch {patch}). A role whose mix doesn't beat damage alone on two patches is judged on damage.": "Wo dieser Gegenstand unter den zehn am häufigsten gehaltenen Gegenständen jedes Champions steht, bewertet danach, wofür seine Rolle Gegenstände baut: Der Simulator spielt seinen echten Build mit und ohne jeden Gegenstand, und die Mischung jeder Rolle aus Schaden, erlittenem Schaden, Massenkontrolle, Heilung und Schilden ist an echten Gegenstands-Siegraten angepasst (Patch {patch}). Eine Rolle, deren Mischung auf zwei Patches nicht besser ist als Schaden allein, wird nach Schaden bewertet.",
- "Best case: the simulator uses this item's active perfectly in every fight, so its rank here is an upper bound.": "Bestfall: Der Simulator setzt die aktive Fähigkeit dieses Gegenstands in jedem Kampf perfekt ein, daher ist sein Rang hier eine Obergrenze."
+ "Best case: the simulator uses this item's active perfectly in every fight, so its rank here is an upper bound.": "Bestfall: Der Simulator setzt die aktive Fähigkeit dieses Gegenstands in jedem Kampf perfekt ein, daher ist sein Rang hier eine Obergrenze.",
+ "Used for": "Wofür"
 }

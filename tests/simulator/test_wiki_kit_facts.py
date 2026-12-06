@@ -306,7 +306,7 @@ def test_next_attacks_buff_ends_after_its_attacks(run_sim, tmp_path):
     to normal (each attack's timer is set with the attack speed it starts with, as in League)."""
     import json
     trace = tmp_path / "fiora.json"
-    run_sim("mayhem_sim", ["--champ", "Fiora", "--items", "botrk,atmas", "--set", "team_size=1", "--trials", "1",
+    run_sim("mayhem_sim", ["--champ", "Fiora", "--items", "botrk,atmas", "--set", "team_size=1,ally_damage=0", "--trials", "1",
                            "--seed", "2", "--trace", trace], check=True)
     ev = json.loads(trace.read_text())["events"]
     attacks = [e["t"] for e in ev if e["k"] == "attack"]
@@ -357,3 +357,18 @@ def test_passive_resist_share_scales_the_sheet(run_sim, tmp_path):
                       check=True)
         armor[label] = json.loads(out.stdout)["sheet"]["armor"]
     assert armor["with"] == pytest.approx(1.3 * armor["without"], rel=1e-3)
+
+
+def test_zeri_attack_speed_cap_turns_into_ad(run_sim, tmp_path):
+    """Burst Fire caps Zeri's attack speed at 1.5 and turns each 1% over it into 0.6 bonus AD (game files ZeriQ
+    AttackSpeedCap and ExcessAttackSpeedToADMult; Mayhem has no override). With four attack speed items at level 18 she
+    is over the cap, so her usual attack timer is at least 1 / 1.5 s (Nico 2026-12-04, Zeri BotRK question)."""
+    import json
+    import statistics
+    assert KIT["Zeri"]["effects"]["own_as_cap"] == 1.5 and KIT["Zeri"]["effects"]["excess_as_ad"] == 0.6
+    trace = tmp_path / "zeri.json"
+    run_sim("mayhem_sim", ["--champ", "Zeri", "--items", "berserkers,runaans,botrk,yuntal", "--set", "team_size=1,level=18",
+                           "--trials", "1", "--seed", "2", "--trace", trace], check=True)
+    attacks = [e["t"] for e in json.loads(trace.read_text())["events"] if e["k"] == "attack"]
+    gaps = [y - x for x, y in zip(attacks, attacks[1:])]
+    assert len(gaps) >= 3 and statistics.median(gaps) >= 1 / 1.5, gaps

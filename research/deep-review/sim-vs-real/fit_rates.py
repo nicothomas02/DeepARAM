@@ -31,6 +31,7 @@ import shutil
 import statistics as st
 import sys
 import tempfile
+import zlib
 from collections import defaultdict
 
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
@@ -47,6 +48,11 @@ def current_rate(c, rules):
     k = (c.get("kit") or {}).get("effects", {}).get("attack_rate")
     if k:
         return k
+    return class_rate(c, rules)
+
+
+def class_rate(c, rules):
+    """The rate a champion gets without its own kit attack_rate: the caster or ranged rate, else 1."""
     phys_ability = any(h["type"] == "physical" for a in c["abilities"] for h in a.get("hits", []))
     if c["ranged"] and not phys_ability:
         return rules["caster_attack_rate"]
@@ -70,7 +76,7 @@ def game_dir(base, champs, rates):
 def run(args, base, rates):
     d = game_dir(base, None, rates)
     try:
-        rows, _, errors, _ = replay(args.players, args.damage, args.trials, ["--game-data", d])
+        rows, _, errors, _ = replay(args.players, args.damage, args.trials, ["--game-data", d] + args.sim_args.split())
     finally:
         shutil.rmtree(d)
     if errors:
@@ -117,12 +123,56 @@ def phys(keys, runs, rate):
     return sims[-1] if rate > GRID[-1] else sims[0], real
 
 
+def half(k):
+    return zlib.crc32(str(k[0]).encode()) % 2
+
+
+def split_half(out, keys_by, runs, champs, rules, now):
+    """Rule (calibration thread 2026-12-05): a champion keeps its own rate only if the rate fitted on one half of its
+    games brings the other half's gap closer to 0 than its class rate does, both ways round. Then the rate is the fit
+    on all its games; otherwise its class rate. Adds "split_half" and "rate" to each entry."""
+    for cid, keys in keys_by.items():
+        if cid not in out:
+            continue
+        e = out[cid]
+        cls = class_rate(champs[cid], rules)
+        halves = [[k for k in keys if half(k) == h] for h in (0, 1)]
+        res = {"class_rate": cls}
+        ok = len(halves[0]) >= MIN_N and len(halves[1]) >= MIN_N
+        for h in (0, 1):
+            if not ok:
+                break
+            fit_on, test_on = halves[h], halves[1 - h]
+            r = fit(fit_on, runs)
+            real = st.mean(runs[GRID[0]][k]["real"] for k in test_on)
+            c = curve(test_on, runs)
+            if r is None:
+                ok = False
+                res[f"fit_half{h}"] = None
+                break
+            g_fit, g_cls = interp(GRID, c, r) - real, interp(GRID, c, cls) - real
+            res[f"fit_half{h}"] = round(r, 2)
+            res[f"test_half{1 - h}_gap_fit"] = round(100 * g_fit, 2)
+            res[f"test_half{1 - h}_gap_class"] = round(100 * g_cls, 2)
+            if not (abs(g_fit) < abs(g_cls)) or r < MIN_RATE:
+                ok = False
+        full = fit(keys, runs)
+        res["kept"] = bool(ok and full is not None and full >= MIN_RATE)
+        e["split_half"] = res
+        e["rate"] = round(full, 2) if res["kept"] else cls
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("players")
     ap.add_argument("damage")
     ap.add_argument("--trials", default="60")
     ap.add_argument("--out")
+    ap.add_argument("--sim-args", default="", help="extra mayhem_sim arguments for every run, e.g. --team5")
+    ap.add_argument("--split-half", action="store_true",
+                    help="keep a champion's own rate only if, fitted on one half of the games (crc32(game) %% 2), it beats "
+                         "the class rate on the other half, both ways round; else the class rate")
+    ap.add_argument("--runs", help="cache of the grid runs (private rows: keep it outside the repository)")
     a = ap.parse_args()
     args = a
     base = json.load(open(os.path.join(SIM, "data", "champions.json")))
@@ -136,13 +186,19 @@ def main():
 
     # runs[rate][key] holds each player's row at that rate for their own champion (from their group's run).
     runs = {r: {} for r in GRID}
-    for g in range(GROUPS):
-        for r in GRID:
-            print(f"group {g + 1}/{GROUPS}, rate {r}", file=sys.stderr, flush=True)
-            rows = run(args, base, {cid: r for cid in names if group[cid] == g})
-            for k, row in rows.items():
-                if group[row["c"]] == g:
-                    runs[r][k] = row
+    if a.runs and os.path.exists(a.runs):
+        cached = json.load(open(a.runs))
+        runs = {float(r): {tuple(json.loads(k)): v for k, v in rows.items()} for r, rows in cached.items()}
+    else:
+        for g in range(GROUPS):
+            for r in GRID:
+                print(f"group {g + 1}/{GROUPS}, rate {r}", file=sys.stderr, flush=True)
+                rows = run(args, base, {cid: r for cid in names if group[cid] == g})
+                for k, row in rows.items():
+                    if group[row["c"]] == g:
+                        runs[r][k] = row
+        if a.runs:
+            json.dump({str(r): {json.dumps(list(k)): v for k, v in rows.items()} for r, rows in runs.items()}, open(a.runs, "w"))
     keys_by = defaultdict(list)
     for k, row in runs[GRID[0]].items():
         if all(k in runs[r] for r in GRID):
@@ -214,6 +270,8 @@ def main():
         entry["match_state"] = splits
         out[cid] = entry
 
+    if a.split_half:
+        split_half(out, keys_by, runs, champs, rules, now)
     report = {"grid": GRID, "groups": GROUPS, "min_players": MIN_PLAYERS, "split_min": SPLIT_MIN, "state_cuts": cuts,
               "note": "gap = simulated minus real share of team damage, points; aggregates only", "champions": out}
     fits = [c for c, e in out.items() if e["verdict"] == "fit"]
@@ -222,7 +280,8 @@ def main():
     for c in sorted(out, key=lambda c: -abs(out[c]["gap_points_by_rate"].get(min(GRID, key=lambda r: abs(r - out[c]["current_rate"])), 0))):
         e = out[c]
         sp = [f"{f} {s['low_rate']}->{s['high_rate']}" for f, s in e.get("match_state", {}).items() if s.get("supported")]
-        print(f"{c:14} n={e['players']:4} now {e['current_rate']:.2f} fit {e.get('fitted_rate', '-')!s:5} {e['verdict'][:40]:40} {' '.join(sp)}")
+        print(f"{c:14} n={e['players']:4} now {e['current_rate']:.2f} fit {e.get('fitted_rate', '-')!s:5} {e['verdict'][:40]:40} "
+              f"{('rate ' + str(e['rate']) + (' kept' if e['split_half']['kept'] else ' class')) if 'split_half' in e else ''} {' '.join(sp)}")
     if a.out:
         json.dump(report, open(a.out, "w"), indent=1)
 

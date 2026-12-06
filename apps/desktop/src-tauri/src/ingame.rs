@@ -42,6 +42,10 @@ const AWAY_WAIT: Duration = Duration::from_millis(1000);
 const CLICK_EVERY: Duration = Duration::from_millis(40);
 /// At most this many card reads are kept per game for sharing (a game has 4-6 screens of up to 4 reads each).
 const MAX_READS: usize = 60;
+/// Stats!, Stats on Stats! and Stats on Stats on Stats! (augment-names.json): their anvils open right after the pick.
+const STATS_AUGMENTS: [i64; 3] = [1404, 1403, 1402];
+/// How long after a Stats! pick its anvils may still be picked (tracker seconds; estimated).
+const STATS_WINDOW: f64 = 60.0;
 
 #[derive(Default)]
 pub struct State {
@@ -63,12 +67,27 @@ pub struct State {
     /// This game's headliner, once the app has seen it (headliner.rs).
     pub headliner: crate::headliner::Detector,
     ticks: u64,
-    /// Stat Bonus anvils bought this game (Mayhem item 6032), and until when (tracker clock) a new one's stat
-    /// choice is recorded: its text and pictures, to learn what the choice looks like (Nico 2026-11-28).
-    anvils: usize,
+    /// Stat Bonus anvils (anvil.rs): shop anvils bought this game, and until when (tracker clock) an anvil screen
+    /// may be up, so its text and pictures are recorded to learn what the choice looks like (Nico 2026-11-28).
+    anvils: u32,
     anvil_until: f64,
+    /// shop anvils bought whose shard is not seen yet, and the watcher
+    anvil_owed: u32,
+    anvil: crate::anvil::Watch,
+    /// True Damage: anvils the buff bar shows queued for the next death (anvilbar.rs), and those owed since a death
+    anvil_bar: Option<u32>,
+    anvil_queued: u32,
+    /// Stats! augments taken so far, and until when (tracker clock) the anvils they give may be picked
+    stat_picks: usize,
+    stats_until: f64,
+    /// Elixirs running: which, and when each runs out (app clock; they last 3 minutes and stack across types).
+    elixirs: Vec<(&'static str, f64)>,
     /// The last HUD check's answer (hud.rs): a pick is marked from the HUD only when two checks in a row agree.
     hud_seen: Option<(usize, i64)>,
+    /// The last augment tooltip read (tooltip.rs) and the scoreboard cell under the pointer, so each is logged once.
+    tip_seen: Option<crate::tooltip::Read>,
+    /// Owner recording of the Tab scoreboard's augment cells: when the last was saved (app clock) and how many.
+    tab_saved: (f64, u32),
     names: Option<Vec<(i64, String)>>,
     /// This game's card reads, for opt-in sharing (sharing::keep_offers): [game seconds, level, cards], and when the
     /// game started (Unix seconds).
@@ -94,6 +113,22 @@ impl State {
         let held = recent.first().is_some_and(|f| last.t - f.t >= review::FF_HOLD - review::SAMPLE_EVERY)
             && recent.iter().all(|s| under(s));
         Some((win, held))
+    }
+
+    /// Elixirs running now, as item ids (Iron 2138, Sorcery 2139, Wrath 2140), for the shop advice: one already
+    /// running isn't offered again.
+    pub fn elixirs_on(&self) -> Vec<i64> {
+        let now = clock(self);
+        self.elixirs
+            .iter()
+            .filter(|(_, until)| *until > now)
+            .filter_map(|(k, _)| match *k {
+                "iron" => Some(2138),
+                "sorcery" => Some(2139),
+                "wrath" => Some(2140),
+                _ => None,
+            })
+            .collect()
     }
 }
 
@@ -181,6 +216,106 @@ fn partial_read(app: &AppHandle, now: f64, lines: &[augscan::Line]) {
     input_log(app, serde_json::json!({"now": now, "lines": seen, "png": png}));
 }
 
+/// Owner recording: the game's own list of your augments, in pick order, from the client's end-of-game stats, as a
+/// last `{"final": [ids]}` line. A close's `pick` is the tracker's guess when the screen shut (it was wrong in 5 of 20
+/// games in the 2026-12-05 weekly maintenance: Katarina, Karma, Zeri, Xayah, Janna, where a reroll or an unread last
+/// card fooled it), so readers take `final` when a game has one.
+pub(crate) fn record_final(app: &AppHandle, picks: &[i64]) {
+    let Ok(base) = app.path().app_data_dir() else { return };
+    if picks.is_empty() || !crate::owner_dir(&base) {
+        return;
+    }
+    let dir = base.join("offers");
+    let _ = std::fs::create_dir_all(&dir);
+    let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join("offers.jsonl")) {
+        let _ = crate::append_line(&mut f, &serde_json::json!({"t": ms, "final": picks}).to_string());
+    }
+}
+
+/// A Stat Bonus shard taken, for the owner's offers log: game seconds, level, the shard, where the anvil came from
+/// (shop, augment or death) and the stat jump that named it.
+fn record_anvil(
+    app: &AppHandle,
+    gt: u64,
+    level: u64,
+    key: &str,
+    from: &str,
+    jump: &std::collections::BTreeMap<String, f64>,
+) {
+    let Ok(base) = app.path().app_data_dir() else { return };
+    if !crate::owner_dir(&base) {
+        return;
+    }
+    let dir = base.join("offers");
+    let _ = std::fs::create_dir_all(&dir);
+    let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
+    let name = crate::anvil::shards().iter().find(|s| s.key == key).map(|s| s.name.as_str());
+    let line =
+        serde_json::json!({"t": ms, "anvil": key, "name": name, "from": from, "at": gt, "level": level, "jump": jump});
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join("offers.jsonl")) {
+        let _ = crate::append_line(&mut f, &line.to_string());
+    }
+}
+
+/// An augment tooltip read, for the owner's offers log: game seconds, the augment, its running totals and, when the
+/// pointer was on a Tab scoreboard cell, which one ([side 0 left / 1 right, row, slot]; labels that cell's icon).
+fn record_tip(app: &AppHandle, gt: u64, tip: &crate::tooltip::Tip, cell: Option<crate::tooltip::Cell>) {
+    let Ok(base) = app.path().app_data_dir() else { return };
+    if !crate::owner_dir(&base) {
+        return;
+    }
+    let dir = base.join("offers");
+    let _ = std::fs::create_dir_all(&dir);
+    let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
+    let stats: serde_json::Map<String, Value> = tip.stats.iter().map(|(k, v)| (k.clone(), (*v).into())).collect();
+    let line = serde_json::json!({"t": ms, "tooltip": tip.id, "stats": stats, "cell": cell, "at": gt});
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join("offers.jsonl")) {
+        let _ = crate::append_line(&mut f, &line.to_string());
+    }
+}
+
+/// Owner recording: each side's augment cells on the Tab scoreboard as two small PNGs and a line in offers.jsonl with
+/// where they were cut from (window pixels), so the Tab augment reader can learn the icons after the game.
+fn save_tab(app: &AppHandle, gt: u64) {
+    let Ok(base) = app.path().app_data_dir() else { return };
+    let Some((_, _, gw, gh)) = augscan::game_window() else { return };
+    let dir = base.join("offers");
+    let _ = std::fs::create_dir_all(&dir);
+    let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
+    let rects = crate::tooltip::tab_strips(gw, gh);
+    let names: Vec<Option<String>> = rects
+        .iter()
+        .zip(["left", "right"])
+        .map(|(r, side)| {
+            let name = format!("{ms}-tab-{side}.png");
+            augscan::save_window_part(&dir.join(&name), *r).then_some(name)
+        })
+        .collect();
+    if names.iter().all(Option::is_none) {
+        return;
+    }
+    let line = serde_json::json!({"t": ms, "tab": names, "rects": rects, "window": [gw, gh], "at": gt});
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join("offers.jsonl")) {
+        let _ = crate::append_line(&mut f, &line.to_string());
+    }
+}
+
+/// An elixir bought, for the owner's offers log: game seconds, level and which (its buff lasts 3 minutes).
+fn record_elixir(app: &AppHandle, gt: u64, level: u64, kind: &str) {
+    let Ok(base) = app.path().app_data_dir() else { return };
+    if !crate::owner_dir(&base) {
+        return;
+    }
+    let dir = base.join("offers");
+    let _ = std::fs::create_dir_all(&dir);
+    let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
+    let line = serde_json::json!({"t": ms, "elixir": kind, "at": gt, "level": level, "until": gt + 180});
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join("offers.jsonl")) {
+        let _ = crate::append_line(&mut f, &line.to_string());
+    }
+}
+
 fn record(app: &AppHandle, e: &augtrack::Event) {
     let Ok(base) = app.path().app_data_dir() else { return };
     if !crate::owner_dir(&base) {
@@ -239,7 +374,7 @@ fn scan_on(app: &AppHandle) -> bool {
 }
 
 /// The game started: notes who the player is and resets the game's state.
-fn start(app: &AppHandle, agent: &ureq::Agent) -> bool {
+fn start(app: &AppHandle, agent: &ureq::Agent, game_time: f64) -> bool {
     let Some(me) = live(agent, "/activeplayername").and_then(|v| v.as_str().map(str::to_owned)) else {
         return false;
     };
@@ -261,13 +396,25 @@ fn start(app: &AppHandle, agent: &ureq::Agent) -> bool {
         s.ticks = 0;
         s.anvils = 0;
         s.anvil_until = f64::NEG_INFINITY;
+        s.anvil_owed = 0;
+        s.anvil = crate::anvil::Watch::default();
+        s.anvil_bar = None;
+        s.anvil_queued = 0;
+        s.stat_picks = 0;
+        s.stats_until = f64::NEG_INFINITY;
+        s.elixirs.clear();
         s.hud_seen = None;
+        s.tip_seen = None;
+        s.tab_saved = (f64::NEG_INFINITY, 0);
         s.samples.clear();
         s.next_sample = 0.0;
         s.result = None;
         s.reads.clear();
         s.started =
             std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
+    }
+    if game_time >= RESUME_AFTER {
+        resume(app, game_time);
     }
     if scan_on(app) {
         let first = app.state::<Store>().update(|s| !std::mem::replace(&mut s.scan_hint_shown, true));
@@ -282,6 +429,134 @@ fn start(app: &AppHandle, agent: &ureq::Agent) -> bool {
     true
 }
 
+/// The app found a game already this far in (seconds): it was restarted mid-game (closed and opened, or updated).
+const RESUME_AFTER: f64 = 30.0;
+/// This game's input log must have been written this recently (seconds) to be the game now running: a log left from
+/// an earlier game (the app wasn't running in champion select to file it away) is older than that.
+const RESUME_LOG_AGE: u64 = 240;
+
+/// What a game's input log (offers/inputs.jsonl) rebuilds: the tracker as it was, the headliner lines it saw, and the
+/// last tracker clock and game time it recorded.
+struct Resumed {
+    track: augtrack::Tracker,
+    headliners: Vec<String>,
+    last_now: f64,
+    last_game_time: f64,
+}
+
+/// Replays an input log through a fresh tracker, the same way crates/augtrack/examples/trace.rs does. Only the part
+/// since the log's newest game start counts. An earlier restart's clock jump (the clock starting again at 0) is
+/// joined up so the replayed clock never runs backwards.
+fn replay_inputs(text: &str) -> Option<Resumed> {
+    let lines: Vec<Value> = text.lines().filter_map(|l| serde_json::from_str::<Value>(l).ok()).collect();
+    let gt_of = |e: &Value| e.get("game").and_then(Value::as_array).and_then(|g| g.first()?.as_f64());
+    // the newest game start: the last place the game time drops back
+    let mut from = 0;
+    let mut prev_gt = f64::NEG_INFINITY;
+    for (i, e) in lines.iter().enumerate() {
+        if let Some(gt) = gt_of(e) {
+            if gt + 30.0 < prev_gt {
+                from = i;
+            }
+            prev_gt = gt;
+        }
+    }
+    let ids = |v: &Value| -> Vec<i64> {
+        v.as_array().map(|a| a.iter().filter_map(Value::as_i64).collect()).unwrap_or_default()
+    };
+    let nums = |v: &Value| -> Vec<f64> {
+        v.as_array().map(|a| a.iter().filter_map(Value::as_f64).collect()).unwrap_or_default()
+    };
+    let mut t = augtrack::Tracker::new();
+    let mut headliners = Vec::new();
+    let mut hl = augtrack::Headliner::None;
+    let (mut shift, mut last_raw, mut last_now, mut last_gt) = (0.0, f64::NEG_INFINITY, 0.0, None);
+    for e in &lines[from..] {
+        let Some(raw) = e.get("now").and_then(Value::as_f64) else { continue };
+        if raw + 1.0 < last_raw {
+            shift = last_now - raw;
+        }
+        last_raw = raw;
+        let now = raw + shift;
+        last_now = now;
+        if let Some(g) = e.get("game").and_then(Value::as_array) {
+            let gt = g.first().and_then(Value::as_f64).unwrap_or(0.0);
+            let lv = g.get(1).and_then(Value::as_u64).unwrap_or(0) as u32;
+            let dead = g.get(2).and_then(Value::as_bool).unwrap_or(false);
+            let width = g.get(3).and_then(Value::as_f64).unwrap_or(1920.0);
+            t.game(now, gt, lv, dead, hl, width);
+            last_gt = Some(gt);
+        } else if let Some(r) = e.get("read") {
+            let read = (!r.is_null()).then(|| augtrack::Read {
+                ids: ids(&r["ids"]),
+                xs: nums(&r["xs"]),
+                from_window: r["from_window"].as_bool().unwrap_or(false),
+                blank: r["blank"].as_bool().unwrap_or(false),
+            });
+            let c = nums(&e["cursor"]);
+            t.read(now, read, (c.len() == 2).then(|| (c[0], c[1])));
+        } else if let Some(c) = e.get("click") {
+            let c = nums(c);
+            if c.len() == 2 {
+                t.click(now, c[0], c[1]);
+            }
+        } else if let Some(f) = e.get("hud").and_then(Value::as_u64) {
+            if let Some(shows) = e.get("shows").and_then(Value::as_i64) {
+                t.hud(f as usize, shows);
+            }
+        } else if let Some(name) = e.get("headliner").and_then(|h| h.get(0)?.as_str()) {
+            let mut d = crate::headliner::Detector::default();
+            d.lines([name]);
+            hl = d.for_tracker();
+            headliners.push(name.to_owned());
+        }
+        t.events.clear();
+    }
+    Some(Resumed { track: t, headliners, last_now, last_game_time: last_gt? })
+}
+
+/// The app started while a game was already running: rebuilds what it knew from this game's input log (owner app
+/// only, where the log is kept), so a restart mid-game keeps the picks, the headliner and the rounds (Nico 2026-12-04:
+/// restarting the app in the Akali game at 8:41 lost every pick it had seen).
+fn resume(app: &AppHandle, game_time: f64) {
+    let Ok(base) = app.path().app_data_dir() else { return };
+    if !crate::owner_dir(&base) {
+        return;
+    }
+    let path = base.join("offers").join("inputs.jsonl");
+    let fresh = std::fs::metadata(&path)
+        .and_then(|m| m.modified())
+        .ok()
+        .and_then(|t| t.elapsed().ok())
+        .is_some_and(|age| age.as_secs() <= RESUME_LOG_AGE);
+    let Some(r) = fresh.then(|| std::fs::read_to_string(&path).ok()).flatten().and_then(|t| replay_inputs(&t)) else {
+        return;
+    };
+    if !resumable(r.last_game_time, game_time) {
+        return;
+    }
+    let picked = r.track.picked.clone();
+    {
+        let state = app.state::<Shared>();
+        let mut s = state.lock().unwrap();
+        // the clock goes on from the log's: the replayed tracker's times stay right
+        let since = r.last_now + (game_time - r.last_game_time).max(0.0);
+        s.clock = Instant::now().checked_sub(Duration::from_secs_f64(since)).or(s.clock);
+        s.track = r.track;
+        s.headliner.lines(r.headliners.iter().map(String::as_str));
+        let now = clock(&s);
+        input_log(app, serde_json::json!({"now": now, "resumed": [game_time, picked]}));
+    }
+    for id in picked {
+        companion::auto_taken(app, id);
+    }
+}
+
+/// The log is this game's: its last game time isn't after the game's time now, and not long before it.
+fn resumable(last_game_time: f64, game_time: f64) -> bool {
+    last_game_time <= game_time + 5.0 && game_time - last_game_time <= RESUME_LOG_AGE as f64
+}
+
 /// The game ended or the watcher was turned off.
 pub fn stop(app: &AppHandle) {
     let (was, samples, result, reads, started) = {
@@ -289,6 +564,9 @@ pub fn stop(app: &AppHandle) {
         let mut s = state.lock().unwrap();
         s.offer.clear();
         s.track = augtrack::Tracker::new();
+        // The next game's first seconds showed this game's headliner until its own start (Katarina showed La
+        // Ilusion, the Akali game's, 2026-12-03): the companion reads it before the next game's start resets it.
+        s.headliner = crate::headliner::Detector::default();
         (
             std::mem::take(&mut s.in_game),
             std::mem::take(&mut s.samples),
@@ -374,9 +652,13 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
     let level = row.and_then(|r| r.get("level")?.as_u64()).unwrap_or(0);
     let dead = row.and_then(|r| r.get("isDead")?.as_bool()).unwrap_or(false);
     let top = players.iter().filter_map(|p| p.get("level")?.as_u64()).max().unwrap_or(0);
-    let anvils = row
+    // gold, level and stats for the anvil watcher: a shop anvil is used up at once, so it never shows in items
+    let active = live(agent, "/activeplayer");
+    let mut items: Vec<i64> = row
         .and_then(|r| r.get("items")?.as_array().cloned())
-        .map_or(0, |items| items.iter().filter(|i| i.get("itemID").and_then(Value::as_i64) == Some(6032)).count());
+        .map(|items| items.iter().filter_map(|i| i.get("itemID")?.as_i64()).collect())
+        .unwrap_or_default();
+    items.sort_unstable();
     // The HUD strip every third tick (about 6 s) until the headliner is known: its announcement, or its own panel.
     let look = {
         let state = app.state::<Shared>();
@@ -385,6 +667,12 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
         s.headliner.name.is_none() && s.ticks % 3 == 1
     };
     let hud = if look { augscan::read_hud() } else { None };
+    // True Damage's queued anvils on the buff bar, on the free third tick: before and right after a death
+    let bar = {
+        let state = app.state::<Shared>();
+        let s = state.lock().unwrap();
+        (s.ticks % 3 == 0 && s.headliner.name == Some("True Damage")).then(augscan::anvil_bar).flatten()
+    };
     // The HUD's augment icons every third tick (the other two) while a round was offered in the last 90 s and no
     // screen is up: confirms the round's pick, or catches one the card screen missed (hud.rs). Not with Pentakill,
     // whose own cards may take slots too (not seen yet).
@@ -395,6 +683,17 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
         (s.ticks % 3 == 2 && s.track.offer.is_empty() && !cards.is_empty() && s.headliner.name != Some("Pentakill"))
             .then_some(cards)
     };
+    // An augment's tooltip while dead or with Tab held, unless an offer screen is up (Nico 2026-12-05: "tooltips on
+    // augments when possible (often check on death timer)"). Owner only: it is only logged, for now.
+    let want = (dead || augscan::tab_held())
+        && {
+            let state = app.state::<Shared>();
+            let s = state.lock().unwrap();
+            s.track.offer.is_empty()
+        }
+        && app.path().app_data_dir().is_ok_and(|b| crate::owner_dir(&b));
+    let tip = if want { read_tip(app) } else { None };
+    let tab = augscan::tab_held() && app.path().app_data_dir().is_ok_and(|b| crate::owner_dir(&b));
     let shown = check.and_then(|cards| Some((augscan::hud_slots()?, cards))).map(|(slots, cards)| {
         let filled = slots.iter().take_while(|v| crate::hud::filled(v)).count();
         (filled, crate::hud::last_pick(&slots, &cards), cards)
@@ -403,6 +702,7 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
         let state = app.state::<Shared>();
         let mut s = state.lock().unwrap();
         s.level = level;
+        let died = dead && !s.dead;
         s.dead = dead;
         let was = s.headliner.name;
         s.headliner.top_level(top);
@@ -413,11 +713,90 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
         if s.headliner.name != was {
             input_log(app, serde_json::json!({"now": now, "headliner": [s.headliner.name, s.headliner.how]}));
         }
-        if anvils > s.anvils {
+        // True Damage's orbs give an anvil on the death timer (Nico 2026-12-05): read the screen as a death starts
+        if died && s.headliner.name == Some("True Damage") {
             s.anvil_until = now + 20.0;
-            input_log(app, serde_json::json!({"now": now, "anvil": anvils}));
+            // what the bar showed last is what this death offers
+            s.anvil_queued = s.anvil_bar.unwrap_or(0);
+            if s.anvil_queued > 0 {
+                input_log(app, serde_json::json!({"now": now, "anvil_queued": s.anvil_queued}));
+            }
         }
-        s.anvils = s.anvils.max(anvils);
+        if let Some(bar) = bar {
+            let count = bar.seen.then_some(bar.count.unwrap_or(0));
+            // a count read as nothing keeps the last one, and the log keeps the text to learn from
+            let count = match (count, bar.count) {
+                (Some(0), None) => s.anvil_bar.or(Some(1)),
+                (c, _) => c,
+            };
+            if count != s.anvil_bar || (bar.seen && bar.count.is_none()) {
+                input_log(app, serde_json::json!({"now": now, "anvil_bar": count, "read": bar.text}));
+            }
+            s.anvil_bar = count;
+        }
+        if let Some(a) = &active {
+            let gold = a.get("currentGold").and_then(Value::as_f64).unwrap_or(0.0);
+            let lvl = a.get("level").and_then(Value::as_u64).unwrap_or(level);
+            // Anvils come from the shop, from the Stats! augments, and from True Damage's orbs on a death. A stat
+            // jump is read as a shard only while one of those can be up: on any death, or for 90 s after any
+            // augment screen, kit buffs (Irelia's passive attack speed, Neeko's W move speed, Phenomenal Evil's AP)
+            // were logged as 12 of the 13 shards on 2026-12-06.
+            let stat_picks = s.track.picked.iter().filter(|a| STATS_AUGMENTS.contains(*a)).count();
+            if stat_picks > s.stat_picks {
+                s.stats_until = now + STATS_WINDOW;
+                s.anvil_until = s.anvil_until.max(s.stats_until);
+            }
+            s.stat_picks = stat_picks;
+            let round = now < s.stats_until;
+            let open = now < s.anvil_until || s.anvil_owed > 0 || s.anvil_queued > 0;
+            for seen in s.anvil.tick(gold, items, lvl, crate::anvil::stats_of(a), open) {
+                match seen {
+                    crate::anvil::Seen::Bought(n) => {
+                        s.anvils += n;
+                        s.anvil_owed += n;
+                        s.anvil_until = now + 20.0;
+                        input_log(app, serde_json::json!({"now": now, "anvil": s.anvils}));
+                    }
+                    crate::anvil::Seen::Elixir(kind) => {
+                        s.elixirs.retain(|(k, until)| *k != kind && *until > now);
+                        s.elixirs.push((kind, now + 180.0));
+                        let gt = game_time.max(0.0).round() as u64;
+                        input_log(app, serde_json::json!({"now": now, "elixir": kind}));
+                        record_elixir(app, gt, lvl, kind);
+                    }
+                    crate::anvil::Seen::Took(key, jump) => {
+                        let from = if s.anvil_owed > 0 {
+                            s.anvil_owed -= 1;
+                            "shop"
+                        } else if s.anvil_queued > 0 {
+                            s.anvil_queued -= 1;
+                            "orbs"
+                        } else if round {
+                            "augment"
+                        } else {
+                            "death"
+                        };
+                        let gt = game_time.max(0.0).round() as u64;
+                        input_log(app, serde_json::json!({"now": now, "anvil_pick": key, "from": from, "jump": jump}));
+                        record_anvil(app, gt, lvl, &key, from, &jump);
+                    }
+                }
+            }
+        }
+        // the scoreboard's augment cells, at most every 15 s and 20 times a game, to learn their icons from
+        if tab && now - s.tab_saved.0 >= 15.0 && s.tab_saved.1 < 20 {
+            s.tab_saved = (now, s.tab_saved.1 + 1);
+            save_tab(app, game_time.max(0.0).round() as u64);
+        }
+        if let Some(seen) = tip {
+            if s.tip_seen.as_ref() != Some(&seen) {
+                let (t, cell) = &seen;
+                let stats: Vec<_> = t.stats.iter().map(|(k, v)| serde_json::json!([k, v])).collect();
+                input_log(app, serde_json::json!({"now": now, "tooltip": t.id, "stats": stats, "cell": cell}));
+                record_tip(app, game_time.max(0.0).round() as u64, t, *cell);
+            }
+            s.tip_seen = Some(seen);
+        }
         if let Some((filled, pick, cards)) = shown {
             if s.hud_seen != pick || pick.is_some() {
                 input_log(
@@ -437,6 +816,15 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
         input_log(app, serde_json::json!({"now": now, "game": [game_time, level, dead, width]}));
     }
     sample(app, agent, game_time, &players);
+}
+
+/// The augment tooltip on screen, if any, and the Tab scoreboard cell under the pointer.
+fn read_tip(app: &AppHandle) -> Option<crate::tooltip::Read> {
+    let lines = augscan::read_tooltip()?;
+    let (gx, gy, gw, gh) = augscan::game_window()?;
+    let tip = crate::tooltip::parse(&lines, &names(app)?, gh)?;
+    let cell = augscan::pointer_at().and_then(|(x, y)| crate::tooltip::tab_cell(gw, gh, x - gx, y - gy));
+    Some((tip, cell))
 }
 
 fn names(app: &AppHandle) -> Option<Vec<(i64, String)>> {
@@ -617,7 +1005,7 @@ pub fn watch(app: AppHandle) {
                 let mayhem = stats.as_ref().and_then(|s| s.get("gameMode")?.as_str()) == Some(MAYHEM_MODE);
                 let game_time = stats.as_ref().and_then(|s| s.get("gameTime")?.as_f64()).unwrap_or(0.0);
                 if mayhem && !in_game {
-                    start(&app, &agent);
+                    start(&app, &agent, game_time);
                 } else if mayhem {
                     tick(&app, &agent, game_time);
                 } else if in_game {
@@ -656,6 +1044,31 @@ pub fn watch(app: AppHandle) {
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn a_restart_mid_game_keeps_the_picks_from_the_input_log() {
+        // a round read, then the HUD showing the pick twice (two checks agree), then the clock starting again at 0
+        // after a restart (Akali 2026-12-03): the replay keeps the pick and never runs its clock backwards
+        let log = [
+            json!({"now": 1.0, "game": [1.0, 3, false, 1920.0]}),
+            json!({"now": 10.0, "read": {"ids": [1420, 3150, 3036], "xs": [550.0, 959.5, 1368.5]}, "cursor": []}),
+            json!({"now": 12.0, "read": null, "cursor": []}),
+            json!({"now": 14.0, "game": [14.0, 3, false, 1920.0]}),
+            json!({"now": 15.0, "hud": 1, "shows": 1420, "round": [1420, 3150, 3036]}),
+            json!({"now": 40.0, "game": [40.0, 4, false, 1920.0]}),
+            json!({"now": 2.0, "game": [45.0, 4, false, 1920.0]}),
+        ]
+        .iter()
+        .map(|l| l.to_string())
+        .collect::<Vec<_>>()
+        .join("\n");
+        let r = replay_inputs(&log).expect("replayed");
+        assert_eq!(r.last_game_time, 45.0);
+        assert!(r.last_now >= 40.0, "clock ran backwards: {}", r.last_now);
+        assert!(resumable(r.last_game_time, 60.0));
+        assert!(!resumable(r.last_game_time, 30.0), "a log ahead of the game is another game's");
+        assert!(!resumable(r.last_game_time, 45.0 + 600.0), "a log long before is another game's");
+    }
 
     #[test]
     fn alias_from_raw_champion_name() {

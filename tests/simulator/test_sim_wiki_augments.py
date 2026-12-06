@@ -289,6 +289,6 @@ def test_katarina_death_lotus_daggers_apply_on_hit(run_sim):
     players build on-hit on her. On-hit items deal more of her damage than when R applied them once."""
     def items_share(items):
         s = json.loads(run_sim("mayhem_sim", ["--champ", "Katarina", "--items", items, "--trials", 200, "--seed", 7,
-                                              "--set", "team_size=5", "--json"], check=True).stdout)["builds"][0]["summary"]
+                                              "--set", "team_size=5,ally_damage=0", "--json"], check=True).stdout)["builds"][0]["summary"]
         return s["share_by_source"]["Items and augments"]
     assert items_share("berserkers,nashors,rageblade,wits_end,riftmaker,botrk") > 0.5

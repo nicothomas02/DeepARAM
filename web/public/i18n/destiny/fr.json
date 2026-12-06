@@ -51,5 +51,15 @@
  "The second-best item to make the Weapon for this champion.": "Le deuxième meilleur objet à transformer en Arme pour ce champion.",
  "Each champion's best item to make its Weapon of Destiny, from real games with the augment: among the items it often makes its Weapon, the one that wins most above its usual.": "Le meilleur objet de chaque champion pour son Arme du destin, d'après de vraies parties avec l'augment : parmi les objets dont il fait souvent son Arme, celui qui gagne le plus au-dessus de son habitude.",
  "Simulated pick": "Choix simulé",
- "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "Estimation : l'objet dont les statistiques d'Arme du destin servent le plus le rôle de ce champion dans le simulateur (dégâts, soins et boucliers, ou dégâts encaissés), parmi les objets qu'il construit. Seules les statistiques du destin comptent, pas l'objet lui-même."
+ "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "Estimation : l'objet dont les statistiques d'Arme du destin servent le plus le rôle de ce champion dans le simulateur (dégâts, soins et boucliers, ou dégâts encaissés), parmi les objets qu'il construit. Seules les statistiques du destin comptent, pas l'objet lui-même.",
+ "Vs enemy team": "Contre l'équipe adverse",
+ "high armor": "armure élevée",
+ "high magic resist": "résistance magique élevée",
+ "high Health": "PV élevés",
+ "low armor": "armure faible",
+ "low magic resist": "résistance magique faible",
+ "mostly physical damage": "dégâts surtout physiques",
+ "mostly magic damage": "dégâts surtout magiques",
+ "anti-heal": "anti-soins",
+ "estimated": "estimé"
 }

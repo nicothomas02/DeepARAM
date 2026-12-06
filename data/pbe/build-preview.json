@@ -1,6 +1,6 @@
 {
  "_about": "PBE build preview (simulator/tools/pbe_preview.py): the PBE patch's numbers run through the simulator and checked against the build engine's data before patch day. Estimated; the PBE can still change. Not read by live tabs or apps.",
- "built": "2026-12-03T18:16:06Z",
+ "built": "2026-12-06T05:30:42Z",
  "versions": {
   "live": "16.23",
   "pbe": "16.24"
@@ -8,12 +8,22 @@
  "changes": {
   "items": [
    {
-    "key": "hubris",
-    "id": 126697,
-    "name": "Hubris",
+    "key": "iceborn",
+    "id": 6662,
+    "name": "Iceborn Gauntlet",
     "kind": "changed",
     "lines": [
-     "effects.stack_first_ad~ranged: 10 -> 10.005"
+     "stats.ah: 15 -> 20"
+    ]
+   },
+   {
+    "key": "ultra_hydra",
+    "id": 226668,
+    "name": "Ultra Hydra",
+    "kind": "changed",
+    "lines": [
+     "effects.trig_own_hp: 0.06 -> 0.04",
+     "effects.trig_splash_own_hp: 0.1 -> 0.07"
     ]
    }
   ],
@@ -22,33 +32,144 @@
     "champion": "Akshan",
     "kind": "changed",
     "lines": [
-     "abilities[0].hits[0].scaling.bonus_ad: 1.4 -> 1.6"
+     "abilities[2].hits[0].scaling.const: 65.75 -> 73.75"
     ]
    },
    {
-    "champion": "Kayle",
+    "champion": "Briar",
     "kind": "changed",
     "lines": [
-     "death: null -> {\"act\": 2.5, \"needs_r\": true}"
+     "abilities[0].hits[0].scaling.bonus_ad: 0.8 -> 0.6",
+     "abilities[2].hits[1].scaling.bonus_ad: 2.4 -> 2.0",
+     "abilities[2].hits[1].scaling.const: 440.0 -> 380.0"
     ]
    },
    {
-    "champion": "Taric",
+    "champion": "Darius",
     "kind": "changed",
     "lines": [
-     "death: null -> {\"act\": 2.5, \"needs_r\": true}"
+     "passives[0].hits[0].scaling.bonus_ad: 0.3 -> 0.25"
+    ]
+   },
+   {
+    "champion": "Ekko",
+    "kind": "changed",
+    "lines": [
+     "resource.pool_per_level: 70.0 -> 60.0",
+     "stats.hp_regen: 1.8 -> 1.6"
+    ]
+   },
+   {
+    "champion": "Ivern",
+    "kind": "changed",
+    "lines": [
+     "abilities[0].hits[0].scaling.ap: 0.7 -> 0.8",
+     "abilities[1].shield.scaling.ap: 0.5 -> 0.6",
+     "abilities[1].shield.scaling.const: 235.0 -> 215.0"
+    ]
+   },
+   {
+    "champion": "Kai'Sa",
+    "kind": "changed",
+    "lines": [
+     "abilities[0].hits[0].scaling.ap: 0.45 -> 0.3375",
+     "abilities[0].hits[0].scaling.const: 225.0 -> 213.75"
+    ]
+   },
+   {
+    "champion": "Leona",
+    "kind": "changed",
+    "lines": [
+     "stats.armor: 43.0 -> 38.0"
+    ]
+   },
+   {
+    "champion": "Neeko",
+    "kind": "changed",
+    "lines": [
+     "abilities[1].hits[0].scaling.bonus_ad: null -> 0.3",
+     "abilities[2].cc.duration: 2.25 -> 2.35",
+     "stats.attack_speed_ratio: 0.67 -> 0.7"
+    ]
+   },
+   {
+    "champion": "Nocturne",
+    "kind": "changed",
+    "lines": [
+     "passives[0].hits[0].scaling.const: 127.44 -> 135.6",
+     "stats.ad_per_level: 2.6 -> 3.0",
+     "stats.armor_per_level: 4.2 -> 4.6",
+     "stats.mr_per_level: 1.55 -> 2.05"
+    ]
+   },
+   {
+    "champion": "Rumble",
+    "kind": "changed",
+    "lines": [
+     "abilities[3].hits[0].scaling.ap: 0.4 -> 0.48"
+    ]
+   },
+   {
+    "champion": "Ryze",
+    "kind": "changed",
+    "lines": [
+     "abilities[0].hits[0].scaling.ap: 1.1 -> 1.2",
+     "abilities[2].hits[0].scaling.ap: 0.5 -> 0.6"
+    ]
+   },
+   {
+    "champion": "Shaco",
+    "kind": "changed",
+    "lines": [
+     "abilities[1].duration: 2.0 -> 1.5",
+     "abilities[1].hits[0].scaling.ap: 0.12 -> 0.1",
+     "abilities[1].hits[1].scaling.ap: 0.54 -> 0.45"
+    ]
+   },
+   {
+    "champion": "Vayne",
+    "kind": "changed",
+    "lines": [
+     "abilities[0].hits[0].scaling.bonus_ad: 1.15 -> 1.25",
+     "abilities[0].hits[0].scaling.const: 114.9425 -> 124.9375"
+    ]
+   },
+   {
+    "champion": "Xayah",
+    "kind": "changed",
+    "lines": [
+     "stats.ad_per_level: 3.5 -> 3.0"
+    ]
+   },
+   {
+    "champion": "Ziggs",
+    "kind": "changed",
+    "lines": [
+     "abilities[1].hits[0].scaling.const: 210.0 -> 250.0",
+     "resource.pool: 480.0 -> 420.0",
+     "resource.pool_per_level: 23.5 -> 40.0"
     ]
    }
   ],
   "augments": [
    {
-    "key": "ethereal_weapon",
-    "id": 1029,
-    "name": "Ethereal Weapon",
+    "key": "big_shot",
+    "id": 3018,
+    "name": "Big Shot",
     "kind": "changed",
     "modeled": true,
     "lines": [
-     "effects.trig_cd: 1 -> 1.5"
+     "effects.bonus_ad_pct: 0.25 -> 0.1"
+    ]
+   },
+   {
+    "key": "hands_off_the_talent",
+    "id": 3052,
+    "name": "Hands off the Talent",
+    "kind": "changed",
+    "modeled": true,
+    "lines": [
+     "effects.trig_bonus_ad: 0.15 -> 0.22"
     ]
    },
    {
@@ -58,6 +179,18 @@
     "kind": "new",
     "modeled": false,
     "note": "No effect in the simulator: its values couldn't be read"
+   },
+   {
+    "key": "titans_resolve",
+    "id": 1001,
+    "name": "Titan's Resolve",
+    "kind": "changed",
+    "modeled": true,
+    "lines": [
+     "effects.stack_af_l1: 3.57143 -> 3.125",
+     "effects.stack_af_l18: 10.7143 -> 9.375",
+     "effects.stack_max: 14 -> 16"
+    ]
    }
   ],
   "pools": [
@@ -70,87 +203,129 @@
  },
  "builds": [
   {
-   "champion": "Aatrox",
-   "live": {
-    "items": [
-     "ionian",
-     "axiom_arc",
-     "hubris",
-     "profane_hydra",
-     "seryldas",
-     "umbral_glaive"
-    ],
-    "augments": [
-     "back_to_basics",
-     "archmage",
-     "infinite_recursion",
-     "giant_slayer"
-    ],
-    "dps": 1253.0,
-    "ci95": 6.5
-   },
-   "pbe": {
-    "items": [
-     "ionian",
-     "axiom_arc",
-     "hubris",
-     "profane_hydra",
-     "seryldas",
-     "umbral_glaive"
-    ],
-    "augments": [
-     "back_to_basics",
-     "archmage",
-     "infinite_recursion",
-     "giant_slayer"
-    ],
-    "dps": 1253.0,
-    "ci95": 6.5
-   },
-   "same_build_pbe_dps": 1253.0,
-   "change_alone_pct": 0.0,
-   "best_build_changes": false
-  },
-  {
    "champion": "Akshan",
    "live": {
     "items": [
      "berserkers",
+     "botrk",
      "collector",
+     "essence_reaver",
      "infinity_edge",
-     "lord_dominiks",
-     "seryldas",
-     "yuntal"
+     "lord_dominiks"
     ],
     "augments": [
+     "glass_cannon",
      "heavy_is_the_crown",
-     "dual_wield",
-     "symphony_of_war",
-     "giant_slayer"
+     "giant_slayer",
+     "dual_wield"
     ],
-    "dps": 1081.0,
-    "ci95": 7.0
+    "dps": 836.4,
+    "ci95": 7.1
    },
    "pbe": {
     "items": [
      "berserkers",
+     "botrk",
      "collector",
+     "essence_reaver",
+     "infinity_edge",
+     "lord_dominiks"
+    ],
+    "augments": [
+     "glass_cannon",
+     "bouncing_bees",
+     "giant_slayer",
+     "heavy_is_the_crown"
+    ],
+    "dps": 839.9,
+    "ci95": 6.7
+   },
+   "same_build_pbe_dps": 836.3,
+   "change_alone_pct": -0.01,
+   "best_build_changes": false
+  },
+  {
+   "champion": "Ashe",
+   "live": {
+    "items": [
+     "berserkers",
+     "botrk",
+     "hexoptics",
      "infinity_edge",
      "lord_dominiks",
-     "seryldas",
      "yuntal"
     ],
     "augments": [
      "heavy_is_the_crown",
      "dual_wield",
-     "back_to_basics",
-     "glass_cannon"
+     "glass_cannon",
+     "big_shot"
     ],
-    "dps": 1101.6,
-    "ci95": 7.8
+    "dps": 794.4,
+    "ci95": 4.3
    },
-   "same_build_pbe_dps": 1088.0,
-   "change_alone_pct": 0.65,
+   "pbe": {
+    "items": [
+     "berserkers",
+     "botrk",
+     "collector",
+     "hexoptics",
+     "infinity_edge",
+     "lord_dominiks"
+    ],
+    "augments": [
+     "heavy_is_the_crown",
+     "dual_wield",
+     "glass_cannon",
+     "bouncing_bees"
+    ],
+    "dps": 766.3,
+    "ci95": 4.7
+   },
+   "same_build_pbe_dps": 750.1,
+   "change_alone_pct": -5.58,
+   "best_build_changes": true
+  },
+  {
+   "champion": "Briar",
+   "live": {
+    "items": [
+     "sorcerers",
+     "botrk",
+     "endless_hunger",
+     "hubris",
+     "profane_hydra",
+     "seryldas"
+    ],
+    "augments": [
+     "heavy_is_the_crown",
+     "mystic_punch",
+     "the_boom_and_the_bass",
+     "giant_slayer"
+    ],
+    "dps": 838.5,
+    "ci95": 8.5
+   },
+   "pbe": {
+    "items": [
+     "ionian",
+     "axiom_arc",
+     "botrk",
+     "endless_hunger",
+     "hubris",
+     "seryldas"
+    ],
+    "augments": [
+     "heavy_is_the_crown",
+     "bouncing_bees",
+     "mystic_punch",
+     "giant_slayer"
+    ],
+    "dps": 824.8,
+    "ci95": 8.2
+   },
+   "same_build_pbe_dps": 830.9,
+   "change_alone_pct": -0.91,
    "best_build_changes": false
   },
   {
@@ -161,547 +336,687 @@
      "axiom_arc",
      "botrk",
      "collector",
-     "hubris",
+     "profane_hydra",
      "seryldas"
     ],
     "augments": [
-     "giant_slayer",
-     "triggered_inferno",
      "scopiest_weapons",
-     "dual_wield"
-    ],
-    "dps": 1027.0,
-    "ci95": 9.1
-   },
-   "pbe": {
-    "items": [
-     "berserkers",
-     "axiom_arc",
-     "botrk",
-     "collector",
-     "hubris",
-     "seryldas"
-    ],
-    "augments": [
-     "giant_slayer",
-     "triggered_inferno",
-     "scopiest_weapons",
-     "dual_wield"
-    ],
-    "dps": 1027.0,
-    "ci95": 9.1
-   },
-   "same_build_pbe_dps": 1027.0,
-   "change_alone_pct": 0.0,
-   "best_build_changes": false
-  },
-  {
-   "champion": "Garen",
-   "live": {
-    "items": [
-     "ionian",
-     "axiom_arc",
-     "black_cleaver",
-     "botrk",
-     "profane_hydra",
-     "seryldas"
-    ],
-    "augments": [
-     "overloaded",
-     "back_to_basics",
-     "giant_slayer",
-     "archmage"
-    ],
-    "dps": 1162.3,
-    "ci95": 14.1
-   },
-   "pbe": {
-    "items": [
-     "ionian",
-     "axiom_arc",
-     "black_cleaver",
-     "botrk",
-     "profane_hydra",
-     "seryldas"
-    ],
-    "augments": [
-     "overloaded",
-     "back_to_basics",
-     "giant_slayer",
-     "archmage"
-    ],
-    "dps": 1162.3,
-    "ci95": 14.1
-   },
-   "same_build_pbe_dps": 1162.3,
-   "change_alone_pct": 0.0,
-   "best_build_changes": false
-  },
-  {
-   "champion": "Illaoi",
-   "live": {
-    "items": [
-     "berserkers",
-     "axiom_arc",
-     "hubris",
-     "profane_hydra",
-     "seryldas",
-     "umbral_glaive"
-    ],
-    "augments": [
-     "back_to_basics",
-     "echo_cast",
-     "giant_slayer",
-     "bouncing_bees"
-    ],
-    "dps": 1113.9,
-    "ci95": 15.0
-   },
-   "pbe": {
-    "items": [
-     "berserkers",
-     "axiom_arc",
-     "hubris",
-     "profane_hydra",
-     "seryldas",
-     "umbral_glaive"
-    ],
-    "augments": [
-     "back_to_basics",
-     "echo_cast",
-     "giant_slayer",
-     "bouncing_bees"
-    ],
-    "dps": 1113.9,
-    "ci95": 15.0
-   },
-   "same_build_pbe_dps": 1113.9,
-   "change_alone_pct": 0.0,
-   "best_build_changes": false
-  },
-  {
-   "champion": "Kayle",
-   "live": {
-    "items": [
-     "berserkers",
-     "botrk",
-     "lord_dominiks",
-     "rageblade",
-     "terminus",
-     "yuntal"
-    ],
-    "augments": [
-     "master_of_duality",
-     "dual_wield",
-     "marksmage",
-     "tickle_monster"
-    ],
-    "dps": 1756.2,
-    "ci95": 16.0
-   },
-   "pbe": {
-    "items": [
-     "berserkers",
-     "botrk",
-     "lord_dominiks",
-     "rageblade",
-     "terminus",
-     "yuntal"
-    ],
-    "augments": [
-     "master_of_duality",
-     "dual_wield",
-     "marksmage",
-     "tickle_monster"
-    ],
-    "dps": 1753.4,
-    "ci95": 15.6
-   },
-   "same_build_pbe_dps": 1753.4,
-   "change_alone_pct": -0.16,
-   "best_build_changes": false
-  },
-  {
-   "champion": "Pantheon",
-   "live": {
-    "items": [
-     "berserkers",
-     "axiom_arc",
-     "black_cleaver",
-     "botrk",
-     "collector",
-     "seryldas"
-    ],
-    "augments": [
-     "triggered_inferno",
-     "gift_of_the_drowned",
-     "giant_slayer",
-     "heavy_is_the_crown"
-    ],
-    "dps": 1064.9,
-    "ci95": 9.8
-   },
-   "pbe": {
-    "items": [
-     "berserkers",
-     "axiom_arc",
-     "black_cleaver",
-     "botrk",
-     "collector",
-     "seryldas"
-    ],
-    "augments": [
-     "triggered_inferno",
-     "gift_of_the_drowned",
-     "giant_slayer",
-     "heavy_is_the_crown"
-    ],
-    "dps": 1064.9,
-    "ci95": 9.8
-   },
-   "same_build_pbe_dps": 1064.9,
-   "change_alone_pct": 0.0,
-   "best_build_changes": false
-  },
-  {
-   "champion": "Pyke",
-   "live": {
-    "items": [
-     "berserkers",
-     "collector",
-     "infinity_edge",
-     "lord_dominiks",
-     "seryldas",
-     "yuntal"
-    ],
-    "augments": [
-     "heavy_is_the_crown",
      "triggered_inferno",
      "giant_slayer",
      "en_passant"
     ],
-    "dps": 790.5,
-    "ci95": 7.1
+    "dps": 604.7,
+    "ci95": 7.6
    },
    "pbe": {
     "items": [
      "berserkers",
+     "axiom_arc",
+     "botrk",
      "collector",
-     "infinity_edge",
-     "lord_dominiks",
-     "seryldas",
-     "yuntal"
+     "profane_hydra",
+     "seryldas"
     ],
     "augments": [
-     "heavy_is_the_crown",
+     "scopiest_weapons",
      "triggered_inferno",
      "giant_slayer",
      "en_passant"
     ],
-    "dps": 790.5,
-    "ci95": 7.1
+    "dps": 602.5,
+    "ci95": 7.7
    },
-   "same_build_pbe_dps": 790.5,
-   "change_alone_pct": 0.0,
+   "same_build_pbe_dps": 602.5,
+   "change_alone_pct": -0.36,
    "best_build_changes": false
   },
   {
-   "champion": "Senna",
-   "live": {
-    "items": [
-     "berserkers",
-     "hubris",
-     "infinity_edge",
-     "lord_dominiks",
-     "seryldas",
-     "yuntal"
-    ],
-    "augments": [
-     "heavy_is_the_crown",
-     "dual_wield",
-     "glass_cannon",
-     "giant_slayer"
-    ],
-    "dps": 1146.0,
-    "ci95": 10.0
-   },
-   "pbe": {
-    "items": [
-     "berserkers",
-     "hubris",
-     "infinity_edge",
-     "lord_dominiks",
-     "seryldas",
-     "yuntal"
-    ],
-    "augments": [
-     "heavy_is_the_crown",
-     "dual_wield",
-     "glass_cannon",
-     "giant_slayer"
-    ],
-    "dps": 1146.0,
-    "ci95": 10.0
-   },
-   "same_build_pbe_dps": 1146.0,
-   "change_alone_pct": 0.0,
-   "best_build_changes": false
-  },
-  {
-   "champion": "Sett",
-   "live": {
-    "items": [
-     "berserkers",
-     "axiom_arc",
-     "black_cleaver",
-     "eclipse",
-     "hubris",
-     "seryldas"
-    ],
-    "augments": [
-     "giant_slayer",
-     "rise",
-     "gift_of_the_drowned",
-     "goliath"
-    ],
-    "dps": 1055.2,
-    "ci95": 17.0
-   },
-   "pbe": {
-    "items": [
-     "berserkers",
-     "axiom_arc",
-     "black_cleaver",
-     "eclipse",
-     "hubris",
-     "seryldas"
-    ],
-    "augments": [
-     "giant_slayer",
-     "rise",
-     "gift_of_the_drowned",
-     "goliath"
-    ],
-    "dps": 1055.2,
-    "ci95": 17.0
-   },
-   "same_build_pbe_dps": 1055.2,
-   "change_alone_pct": 0.0,
-   "best_build_changes": false
-  },
-  {
-   "champion": "Taric",
+   "champion": "Ekko",
    "live": {
     "items": [
      "sorcerers",
+     "blackfire",
      "liandrys",
-     "nashors",
-     "rageblade",
-     "void_staff",
-     "wits_end"
+     "ludens",
+     "shadowflame",
+     "void_staff"
     ],
     "augments": [
-     "third_times_the_harm",
-     "scopiest_weapons",
+     "en_passant",
      "forged_by_the_master",
-     "dual_wield"
+     "rite_of_ascension",
+     "giant_slayer"
     ],
-    "dps": 786.3,
-    "ci95": 11.7
+    "dps": 684.8,
+    "ci95": 5.4
    },
    "pbe": {
     "items": [
      "sorcerers",
+     "blackfire",
      "liandrys",
-     "nashors",
-     "rageblade",
-     "void_staff",
-     "wits_end"
+     "shadowflame",
+     "stormsurge",
+     "void_staff"
     ],
     "augments": [
-     "third_times_the_harm",
-     "scopiest_weapons",
+     "en_passant",
      "forged_by_the_master",
-     "dual_wield"
+     "giant_slayer",
+     "firefox"
     ],
-    "dps": 803.5,
-    "ci95": 10.8
+    "dps": 651.4,
+    "ci95": 6.7
    },
-   "same_build_pbe_dps": 803.5,
-   "change_alone_pct": 2.19,
+   "same_build_pbe_dps": 677.8,
+   "change_alone_pct": -1.02,
    "best_build_changes": false
   },
   {
-   "champion": "Zed",
+   "champion": "Gangplank",
    "live": {
     "items": [
      "berserkers",
-     "hubris",
-     "infinity_edge",
-     "lord_dominiks",
-     "seryldas",
-     "yuntal"
+     "axiom_arc",
+     "botrk",
+     "essence_reaver",
+     "manamune",
+     "seryldas"
     ],
     "augments": [
+     "en_passant",
+     "back_to_basics",
      "giant_slayer",
-     "heavy_is_the_crown",
-     "rite_of_ascension",
-     "jeweled_gauntlet"
+     "overflow"
     ],
-    "dps": 1202.6,
-    "ci95": 8.9
+    "dps": 641.8,
+    "ci95": 4.0
    },
    "pbe": {
     "items": [
      "berserkers",
-     "hubris",
+     "axiom_arc",
+     "botrk",
+     "essence_reaver",
+     "manamune",
+     "seryldas"
+    ],
+    "augments": [
+     "en_passant",
+     "back_to_basics",
+     "giant_slayer",
+     "overflow"
+    ],
+    "dps": 642.0,
+    "ci95": 4.0
+   },
+   "same_build_pbe_dps": 642.0,
+   "change_alone_pct": 0.03,
+   "best_build_changes": false
+  },
+  {
+   "champion": "Graves",
+   "live": {
+    "items": [
+     "berserkers",
+     "botrk",
+     "hexoptics",
      "infinity_edge",
      "lord_dominiks",
-     "seryldas",
      "yuntal"
     ],
     "augments": [
+     "dual_wield",
+     "glass_cannon",
      "giant_slayer",
-     "heavy_is_the_crown",
-     "rite_of_ascension",
+     "big_shot"
+    ],
+    "dps": 717.2,
+    "ci95": 7.4
+   },
+   "pbe": {
+    "items": [
+     "berserkers",
+     "botrk",
+     "collector",
+     "infinity_edge",
+     "lord_dominiks",
+     "yuntal"
+    ],
+    "augments": [
+     "dual_wield",
+     "glass_cannon",
+     "giant_slayer",
+     "bouncing_bees"
+    ],
+    "dps": 708.8,
+    "ci95": 8.5
+   },
+   "same_build_pbe_dps": 684.5,
+   "change_alone_pct": -4.56,
+   "best_build_changes": true
+  },
+  {
+   "champion": "Ivern",
+   "live": {
+    "items": [
+     "sorcerers",
+     "blackfire",
+     "liandrys",
+     "lich_bane",
+     "rabadons",
+     "void_staff"
+    ],
+    "augments": [
+     "eureka",
+     "glass_cannon",
+     "giant_slayer",
+     "forged_by_the_master"
+    ],
+    "dps": 757.5,
+    "ci95": 6.4
+   },
+   "pbe": {
+    "items": [
+     "sorcerers",
+     "blackfire",
+     "liandrys",
+     "lich_bane",
+     "rabadons",
+     "void_staff"
+    ],
+    "augments": [
+     "eureka",
+     "glass_cannon",
+     "giant_slayer",
+     "forged_by_the_master"
+    ],
+    "dps": 761.8,
+    "ci95": 6.4
+   },
+   "same_build_pbe_dps": 761.8,
+   "change_alone_pct": 0.57,
+   "best_build_changes": false
+  },
+  {
+   "champion": "Kai'Sa",
+   "live": {
+    "items": [
+     "berserkers",
+     "botrk",
+     "lord_dominiks",
+     "phantom_dancer",
+     "rageblade",
+     "yuntal"
+    ],
+    "augments": [
+     "dual_wield",
+     "master_of_duality",
+     "tap_dancer",
+     "double_tap"
+    ],
+    "dps": 1405.2,
+    "ci95": 15.5
+   },
+   "pbe": {
+    "items": [
+     "berserkers",
+     "botrk",
+     "lord_dominiks",
+     "phantom_dancer",
+     "rageblade",
+     "yuntal"
+    ],
+    "augments": [
+     "dual_wield",
+     "master_of_duality",
+     "double_tap",
+     "tap_dancer"
+    ],
+    "dps": 1396.6,
+    "ci95": 15.3
+   },
+   "same_build_pbe_dps": 1396.6,
+   "change_alone_pct": -0.61,
+   "best_build_changes": false
+  },
+  {
+   "champion": "Leona",
+   "live": {
+    "items": [
+     "sorcerers",
+     "blackfire",
+     "liandrys",
+     "lich_bane",
+     "shadowflame",
+     "void_staff"
+    ],
+    "augments": [
+     "dashing",
+     "the_boom_and_the_bass",
+     "forged_by_the_master",
+     "slime_time"
+    ],
+    "dps": 768.0,
+    "ci95": 8.6
+   },
+   "pbe": {
+    "items": [
+     "sorcerers",
+     "blackfire",
+     "liandrys",
+     "lich_bane",
+     "shadowflame",
+     "void_staff"
+    ],
+    "augments": [
+     "dashing",
+     "the_boom_and_the_bass",
+     "forged_by_the_master",
+     "slime_time"
+    ],
+    "dps": 768.5,
+    "ci95": 8.6
+   },
+   "same_build_pbe_dps": 768.5,
+   "change_alone_pct": 0.07,
+   "best_build_changes": false
+  },
+  {
+   "champion": "Lucian",
+   "live": {
+    "items": [
+     "berserkers",
+     "botrk",
+     "collector",
+     "infinity_edge",
+     "lord_dominiks",
+     "yuntal"
+    ],
+    "augments": [
+     "glass_cannon",
+     "dual_wield",
+     "giant_slayer",
+     "heavy_is_the_crown"
+    ],
+    "dps": 835.8,
+    "ci95": 9.2
+   },
+   "pbe": {
+    "items": [
+     "berserkers",
+     "botrk",
+     "collector",
+     "infinity_edge",
+     "lord_dominiks",
+     "yuntal"
+    ],
+    "augments": [
+     "glass_cannon",
+     "dual_wield",
+     "giant_slayer",
+     "heavy_is_the_crown"
+    ],
+    "dps": 835.8,
+    "ci95": 9.2
+   },
+   "same_build_pbe_dps": 835.8,
+   "change_alone_pct": 0.0,
+   "best_build_changes": false
+  },
+  {
+   "champion": "Neeko",
+   "live": {
+    "items": [
+     "sorcerers",
+     "blackfire",
+     "liandrys",
+     "ludens",
+     "shadowflame",
+     "void_staff"
+    ],
+    "augments": [
+     "glass_cannon",
+     "skilled_sniper",
+     "echo_cast",
+     "giant_slayer"
+    ],
+    "dps": 683.2,
+    "ci95": 8.5
+   },
+   "pbe": {
+    "items": [
+     "sorcerers",
+     "blackfire",
+     "liandrys",
+     "ludens",
+     "shadowflame",
+     "void_staff"
+    ],
+    "augments": [
+     "glass_cannon",
+     "skilled_sniper",
+     "echo_cast",
+     "giant_slayer"
+    ],
+    "dps": 683.8,
+    "ci95": 8.6
+   },
+   "same_build_pbe_dps": 683.8,
+   "change_alone_pct": 0.09,
+   "best_build_changes": false
+  },
+  {
+   "champion": "Nocturne",
+   "live": {
+    "items": [
+     "berserkers",
+     "botrk",
+     "collector",
+     "kraken",
+     "profane_hydra",
+     "seryldas"
+    ],
+    "augments": [
+     "scopiest_weapons",
+     "third_times_the_harm",
+     "scopier_weapons",
+     "dual_wield"
+    ],
+    "dps": 703.3,
+    "ci95": 8.0
+   },
+   "pbe": {
+    "items": [
+     "berserkers",
+     "axiom_arc",
+     "botrk",
+     "collector",
+     "kraken",
+     "seryldas"
+    ],
+    "augments": [
+     "scopiest_weapons",
+     "third_times_the_harm",
+     "scopier_weapons",
+     "giant_slayer"
+    ],
+    "dps": 724.7,
+    "ci95": 6.9
+   },
+   "same_build_pbe_dps": 706.8,
+   "change_alone_pct": 0.5,
+   "best_build_changes": true
+  },
+  {
+   "champion": "Rumble",
+   "live": {
+    "items": [
+     "sorcerers",
+     "blackfire",
+     "liandrys",
+     "shadowflame",
+     "stormsurge",
+     "void_staff"
+    ],
+    "augments": [
+     "back_to_basics",
+     "archmage",
+     "shrink_engine",
+     "giant_slayer"
+    ],
+    "dps": 793.5,
+    "ci95": 10.5
+   },
+   "pbe": {
+    "items": [
+     "sorcerers",
+     "blackfire",
+     "liandrys",
+     "shadowflame",
+     "stormsurge",
+     "void_staff"
+    ],
+    "augments": [
+     "back_to_basics",
+     "archmage",
+     "shrink_engine",
+     "giant_slayer"
+    ],
+    "dps": 793.4,
+    "ci95": 10.5
+   },
+   "same_build_pbe_dps": 793.4,
+   "change_alone_pct": -0.01,
+   "best_build_changes": false
+  },
+  {
+   "champion": "Ryze",
+   "live": {
+    "items": [
+     "sorcerers",
+     "blackfire",
+     "liandrys",
+     "rabadons",
+     "shadowflame",
+     "void_staff"
+    ],
+    "augments": [
+     "back_to_basics",
+     "glass_cannon",
+     "giant_slayer",
+     "pursuit_of_power"
+    ],
+    "dps": 1425.5,
+    "ci95": 6.9
+   },
+   "pbe": {
+    "items": [
+     "sorcerers",
+     "blackfire",
+     "liandrys",
+     "rabadons",
+     "shadowflame",
+     "void_staff"
+    ],
+    "augments": [
+     "back_to_basics",
+     "glass_cannon",
+     "giant_slayer",
      "jeweled_gauntlet"
     ],
-    "dps": 1202.6,
-    "ci95": 8.9
+    "dps": 1477.6,
+    "ci95": 6.9
    },
-   "same_build_pbe_dps": 1202.6,
-   "change_alone_pct": 0.0,
+   "same_build_pbe_dps": 1461.1,
+   "change_alone_pct": 2.5,
+   "best_build_changes": true
+  },
+  {
+   "champion": "Shaco",
+   "live": {
+    "items": [
+     "sorcerers",
+     "blackfire",
+     "liandrys",
+     "lord_dominiks",
+     "manamune",
+     "void_staff"
+    ],
+    "augments": [
+     "en_passant",
+     "forged_by_the_master",
+     "giant_slayer",
+     "back_to_basics"
+    ],
+    "dps": 660.1,
+    "ci95": 4.7
+   },
+   "pbe": {
+    "items": [
+     "sorcerers",
+     "blackfire",
+     "liandrys",
+     "lord_dominiks",
+     "manamune",
+     "void_staff"
+    ],
+    "augments": [
+     "en_passant",
+     "forged_by_the_master",
+     "giant_slayer",
+     "back_to_basics"
+    ],
+    "dps": 658.0,
+    "ci95": 4.7
+   },
+   "same_build_pbe_dps": 658.0,
+   "change_alone_pct": -0.32,
+   "best_build_changes": false
+  },
+  {
+   "champion": "Vayne",
+   "live": {
+    "items": [
+     "berserkers",
+     "botrk",
+     "lord_dominiks",
+     "rageblade",
+     "stormrazor",
+     "yuntal"
+    ],
+    "augments": [
+     "double_tap",
+     "dual_wield",
+     "tickle_monster",
+     "scopiest_weapons"
+    ],
+    "dps": 1104.4,
+    "ci95": 12.8
+   },
+   "pbe": {
+    "items": [
+     "berserkers",
+     "botrk",
+     "lord_dominiks",
+     "phantom_dancer",
+     "rageblade",
+     "yuntal"
+    ],
+    "augments": [
+     "double_tap",
+     "dual_wield",
+     "scopiest_weapons",
+     "tickle_monster"
+    ],
+    "dps": 1100.7,
+    "ci95": 12.4
+   },
+   "same_build_pbe_dps": 1104.1,
+   "change_alone_pct": -0.03,
+   "best_build_changes": false
+  },
+  {
+   "champion": "Xayah",
+   "live": {
+    "items": [
+     "berserkers",
+     "botrk",
+     "collector",
+     "infinity_edge",
+     "lord_dominiks",
+     "yuntal"
+    ],
+    "augments": [
+     "dual_wield",
+     "scopiest_weapons",
+     "heavy_is_the_crown",
+     "tap_dancer"
+    ],
+    "dps": 950.4,
+    "ci95": 7.9
+   },
+   "pbe": {
+    "items": [
+     "berserkers",
+     "botrk",
+     "collector",
+     "infinity_edge",
+     "lord_dominiks",
+     "yuntal"
+    ],
+    "augments": [
+     "dual_wield",
+     "scopiest_weapons",
+     "heavy_is_the_crown",
+     "tap_dancer"
+    ],
+    "dps": 943.1,
+    "ci95": 7.8
+   },
+   "same_build_pbe_dps": 943.1,
+   "change_alone_pct": -0.77,
+   "best_build_changes": false
+  },
+  {
+   "champion": "Ziggs",
+   "live": {
+    "items": [
+     "sorcerers",
+     "archangels",
+     "blackfire",
+     "liandrys",
+     "shadowflame",
+     "void_staff"
+    ],
+    "augments": [
+     "glass_cannon",
+     "bread_and_butter",
+     "giant_slayer",
+     "forged_by_the_master"
+    ],
+    "dps": 696.0,
+    "ci95": 4.9
+   },
+   "pbe": {
+    "items": [
+     "ionian",
+     "archangels",
+     "blackfire",
+     "liandrys",
+     "shadowflame",
+     "void_staff"
+    ],
+    "augments": [
+     "glass_cannon",
+     "back_to_basics",
+     "giant_slayer",
+     "from_downtown"
+    ],
+    "dps": 700.0,
+    "ci95": 4.8
+   },
+   "same_build_pbe_dps": 708.9,
+   "change_alone_pct": 1.85,
    "best_build_changes": false
   }
  ],
  "pen_breakpoints": [
   {
-   "champion": "Aatrox",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 70
-   },
-   "pbe_clear": {
-    "1": 70
-   },
-   "live_wins_from": {
-    "1": 70,
-    "2": 30,
-    "3": 60,
-    "4": 30,
-    "5": 30,
-    "6": 50
-   },
-   "pbe_wins_from": {
-    "1": 70,
-    "2": 30,
-    "3": 60,
-    "4": 30,
-    "5": 30,
-    "6": 50
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Aatrox",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {
-    "1": 60
-   },
-   "pbe_clear": {
-    "1": 60
-   },
-   "live_wins_from": {
-    "1": 60,
-    "2": 30,
-    "3": 30,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 60,
-    "2": 30,
-    "3": 30,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Aatrox",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {
-    "1": 70
-   },
-   "pbe_clear": {
-    "1": 70
-   },
-   "live_wins_from": {
-    "1": 70,
-    "2": 20,
-    "3": 50,
-    "4": 30,
-    "5": 30,
-    "6": 70
-   },
-   "pbe_wins_from": {
-    "1": 70,
-    "2": 20,
-    "3": 50,
-    "4": 30,
-    "5": 30,
-    "6": 70
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Aatrox",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {
-    "1": 70
-   },
-   "pbe_clear": {
-    "1": 70
-   },
-   "live_wins_from": {
-    "1": 70,
-    "2": 30,
-    "3": 40,
-    "4": 30,
-    "5": 30,
-    "6": 50
-   },
-   "pbe_wins_from": {
-    "1": 70,
-    "2": 30,
-    "3": 40,
-    "4": 30,
-    "5": 30,
-    "6": 50
-   },
-   "engine_changes": false
-  },
-  {
    "champion": "Akshan",
    "pen": 3033,
    "item": "Mortal Reminder",
    "live_clear": {
     "1": 90,
-    "2": 170
+    "2": 220
    },
    "pbe_clear": {
     "1": 90,
-    "2": 170
+    "2": 220
    },
    "live_wins_from": {
     "1": 90,
-    "2": 170,
+    "2": 220,
     "3": null,
     "4": null,
     "5": null,
@@ -709,7 +1024,7 @@
    },
    "pbe_wins_from": {
     "1": 90,
-    "2": 170,
+    "2": 220,
     "3": null,
     "4": null,
     "5": null,
@@ -722,3284 +1037,912 @@
    "pen": 3302,
    "item": "Terminus",
    "live_clear": {
-    "1": 40,
-    "2": 120
+    "1": 30,
+    "2": 100
    },
    "pbe_clear": {
-    "1": 40,
-    "2": 130
+    "1": 30,
+    "2": 100
    },
    "live_wins_from": {
-    "1": 40,
-    "2": 120,
+    "1": 30,
+    "2": 100,
     "3": null,
+    "4": null,
+    "5": null,
+    "6": null
+   },
+   "pbe_wins_from": {
+    "1": 30,
+    "2": 100,
+    "3": null,
+    "4": null,
+    "5": null,
+    "6": null
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Akshan",
+   "pen": 6694,
+   "item": "Serylda's Grudge",
+   "live_clear": {
+    "1": 110,
+    "2": 230
+   },
+   "pbe_clear": {
+    "1": 110,
+    "2": 230
+   },
+   "live_wins_from": {
+    "1": 110,
+    "2": 230,
+    "3": null,
+    "4": null,
+    "5": null,
+    "6": null
+   },
+   "pbe_wins_from": {
+    "1": 110,
+    "2": 230,
+    "3": null,
+    "4": null,
+    "5": null,
+    "6": null
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Briar",
+   "pen": 3033,
+   "item": "Mortal Reminder",
+   "live_clear": {
+    "1": 160,
+    "2": 90,
+    "5": 120
+   },
+   "pbe_clear": {
+    "1": 150,
+    "2": 80,
+    "5": 120
+   },
+   "live_wins_from": {
+    "1": 160,
+    "2": 90,
+    "3": 30,
+    "4": 70,
+    "5": 120,
+    "6": 50
+   },
+   "pbe_wins_from": {
+    "1": 150,
+    "2": 80,
+    "3": 30,
+    "4": 70,
+    "5": 120,
+    "6": 50
+   },
+   "engine_changes": true
+  },
+  {
+   "champion": "Briar",
+   "pen": 3036,
+   "item": "Lord Dominik's Regards",
+   "live_clear": {
+    "1": 120,
+    "2": 60
+   },
+   "pbe_clear": {
+    "1": 120,
+    "2": 60
+   },
+   "live_wins_from": {
+    "1": 120,
+    "2": 60,
+    "3": 30,
+    "4": 20,
+    "5": 50,
+    "6": 40
+   },
+   "pbe_wins_from": {
+    "1": 120,
+    "2": 60,
+    "3": 30,
+    "4": 20,
+    "5": 50,
+    "6": 40
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Briar",
+   "pen": 3071,
+   "item": "Black Cleaver",
+   "live_clear": {
+    "1": 60,
+    "4": 110,
+    "5": 210
+   },
+   "pbe_clear": {
+    "1": 50,
+    "4": 100,
+    "5": 220
+   },
+   "live_wins_from": {
+    "1": 60,
+    "2": 30,
+    "3": 70,
+    "4": 110,
+    "5": 210,
+    "6": 100
+   },
+   "pbe_wins_from": {
+    "1": 50,
+    "2": 30,
+    "3": 70,
+    "4": 100,
+    "5": 220,
+    "6": 100
+   },
+   "engine_changes": true
+  },
+  {
+   "champion": "Briar",
+   "pen": 6694,
+   "item": "Serylda's Grudge",
+   "live_clear": {
+    "1": 80,
+    "4": 100
+   },
+   "pbe_clear": {
+    "1": 80,
+    "4": 100
+   },
+   "live_wins_from": {
+    "1": 80,
+    "2": 40,
+    "3": 40,
+    "4": 100,
+    "5": 90,
+    "6": 80
+   },
+   "pbe_wins_from": {
+    "1": 80,
+    "2": 40,
+    "3": 40,
+    "4": 100,
+    "5": 100,
+    "6": 80
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Darius",
+   "pen": 3033,
+   "item": "Mortal Reminder",
+   "live_clear": {
+    "1": 140,
+    "2": 110,
+    "3": 180
+   },
+   "pbe_clear": {
+    "1": 140,
+    "2": 110,
+    "3": 180
+   },
+   "live_wins_from": {
+    "1": 140,
+    "2": 110,
+    "3": 180,
     "4": 50,
     "5": 70,
+    "6": 60
+   },
+   "pbe_wins_from": {
+    "1": 140,
+    "2": 110,
+    "3": 180,
+    "4": 50,
+    "5": 70,
+    "6": 60
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Darius",
+   "pen": 3036,
+   "item": "Lord Dominik's Regards",
+   "live_clear": {
+    "1": 120,
+    "2": 80,
+    "3": 90
+   },
+   "pbe_clear": {
+    "1": 120,
+    "2": 80,
+    "3": 90
+   },
+   "live_wins_from": {
+    "1": 120,
+    "2": 80,
+    "3": 90,
+    "4": 20,
+    "5": 50,
     "6": 20
    },
    "pbe_wins_from": {
-    "1": 40,
-    "2": 130,
-    "3": null,
-    "4": 50,
+    "1": 120,
+    "2": 80,
+    "3": 90,
+    "4": 20,
+    "5": 50,
+    "6": 20
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Darius",
+   "pen": 3071,
+   "item": "Black Cleaver",
+   "live_clear": {
+    "2": 100,
+    "3": 170
+   },
+   "pbe_clear": {
+    "2": 100,
+    "3": 170
+   },
+   "live_wins_from": {
+    "1": null,
+    "2": 100,
+    "3": 170,
+    "4": 60,
+    "5": 90,
+    "6": 70
+   },
+   "pbe_wins_from": {
+    "1": null,
+    "2": 100,
+    "3": 170,
+    "4": 60,
+    "5": 90,
+    "6": 70
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Darius",
+   "pen": 6694,
+   "item": "Serylda's Grudge",
+   "live_clear": {
+    "1": 130,
+    "2": 70,
+    "3": 120
+   },
+   "pbe_clear": {
+    "1": 130,
+    "2": 70,
+    "3": 120
+   },
+   "live_wins_from": {
+    "1": 130,
+    "2": 70,
+    "3": 120,
+    "4": 60,
     "5": 70,
+    "6": 70
+   },
+   "pbe_wins_from": {
+    "1": 130,
+    "2": 70,
+    "3": 120,
+    "4": 60,
+    "5": 70,
+    "6": 70
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Ekko",
+   "pen": 3135,
+   "item": "Void Staff",
+   "live_clear": {
+    "2": 70,
+    "3": 70
+   },
+   "pbe_clear": {
+    "2": 70,
+    "3": 70
+   },
+   "live_wins_from": {
+    "1": 20,
+    "2": 70,
+    "3": 70,
+    "4": 50,
+    "5": 60,
+    "6": 50
+   },
+   "pbe_wins_from": {
+    "1": 20,
+    "2": 70,
+    "3": 70,
+    "4": 50,
+    "5": 60,
+    "6": 50
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Ekko",
+   "pen": 3137,
+   "item": "Cryptbloom",
+   "live_clear": {
+    "1": 80,
+    "2": 120,
+    "3": 90
+   },
+   "pbe_clear": {
+    "1": 80,
+    "2": 120,
+    "3": 90
+   },
+   "live_wins_from": {
+    "1": 80,
+    "2": 120,
+    "3": 90,
+    "4": 20,
+    "5": 50,
+    "6": 20
+   },
+   "pbe_wins_from": {
+    "1": 80,
+    "2": 120,
+    "3": 90,
+    "4": 20,
+    "5": 50,
+    "6": 20
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Ekko",
+   "pen": 8010,
+   "item": "Bloodletter's Curse",
+   "live_clear": {
+    "3": 160,
+    "4": 70
+   },
+   "pbe_clear": {
+    "3": 160,
+    "4": 70
+   },
+   "live_wins_from": {
+    "1": null,
+    "2": null,
+    "3": 160,
+    "4": 70,
+    "5": 60,
+    "6": 20
+   },
+   "pbe_wins_from": {
+    "1": null,
+    "2": null,
+    "3": 160,
+    "4": 70,
+    "5": 60,
+    "6": 20
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Ivern",
+   "pen": 3135,
+   "item": "Void Staff",
+   "live_clear": {},
+   "pbe_clear": {},
+   "live_wins_from": {
+    "1": 20,
+    "2": 20,
+    "3": 20,
+    "4": 20,
+    "5": 20,
+    "6": 70
+   },
+   "pbe_wins_from": {
+    "1": 20,
+    "2": 20,
+    "3": 20,
+    "4": 20,
+    "5": 20,
+    "6": 70
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Ivern",
+   "pen": 3137,
+   "item": "Cryptbloom",
+   "live_clear": {
+    "6": 150
+   },
+   "pbe_clear": {
+    "6": 150
+   },
+   "live_wins_from": {
+    "1": 20,
+    "2": 20,
+    "3": 20,
+    "4": 20,
+    "5": 20,
+    "6": 150
+   },
+   "pbe_wins_from": {
+    "1": 20,
+    "2": 20,
+    "3": 20,
+    "4": 20,
+    "5": 20,
+    "6": 150
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "KSante",
+   "pen": 3036,
+   "item": "Lord Dominik's Regards",
+   "live_clear": {},
+   "pbe_clear": {},
+   "live_wins_from": {
+    "1": 20,
+    "2": 20,
+    "3": 20,
+    "4": 20,
+    "5": 20,
+    "6": 20
+   },
+   "pbe_wins_from": {
+    "1": 20,
+    "2": 20,
+    "3": 20,
+    "4": 20,
+    "5": 20,
+    "6": 20
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Neeko",
+   "pen": 3135,
+   "item": "Void Staff",
+   "live_clear": {
+    "1": 110,
+    "2": 70
+   },
+   "pbe_clear": {
+    "1": 110,
+    "2": 70
+   },
+   "live_wins_from": {
+    "1": 110,
+    "2": 70,
+    "3": 50,
+    "4": 40,
+    "5": 50,
+    "6": 50
+   },
+   "pbe_wins_from": {
+    "1": 110,
+    "2": 70,
+    "3": 50,
+    "4": 40,
+    "5": 50,
+    "6": 50
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Neeko",
+   "pen": 3137,
+   "item": "Cryptbloom",
+   "live_clear": {
+    "2": 70
+   },
+   "pbe_clear": {
+    "2": 70
+   },
+   "live_wins_from": {
+    "1": null,
+    "2": 70,
+    "3": 40,
+    "4": 30,
+    "5": 20,
+    "6": 20
+   },
+   "pbe_wins_from": {
+    "1": null,
+    "2": 70,
+    "3": 40,
+    "4": 30,
+    "5": 20,
+    "6": 20
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Neeko",
+   "pen": 3302,
+   "item": "Terminus",
+   "live_clear": {},
+   "pbe_clear": {},
+   "live_wins_from": {
+    "1": null,
+    "2": null,
+    "3": null,
+    "4": 20,
+    "5": 20,
+    "6": 20
+   },
+   "pbe_wins_from": {
+    "1": null,
+    "2": null,
+    "3": null,
+    "4": 20,
+    "5": 60,
+    "6": 20
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Neeko",
+   "pen": 8010,
+   "item": "Bloodletter's Curse",
+   "live_clear": {
+    "2": 150,
+    "3": 210
+   },
+   "pbe_clear": {
+    "2": 150,
+    "3": 210
+   },
+   "live_wins_from": {
+    "1": null,
+    "2": 150,
+    "3": 210,
+    "4": 40,
+    "5": 20,
+    "6": 20
+   },
+   "pbe_wins_from": {
+    "1": null,
+    "2": 150,
+    "3": 210,
+    "4": 40,
+    "5": 20,
+    "6": 20
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Nocturne",
+   "pen": 3033,
+   "item": "Mortal Reminder",
+   "live_clear": {
+    "1": 60
+   },
+   "pbe_clear": {
+    "1": 60
+   },
+   "live_wins_from": {
+    "1": 60,
+    "2": 20,
+    "3": 20,
+    "4": 70,
+    "5": 90,
+    "6": 70
+   },
+   "pbe_wins_from": {
+    "1": 60,
+    "2": 20,
+    "3": 20,
+    "4": 70,
+    "5": 90,
+    "6": 70
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Nocturne",
+   "pen": 3036,
+   "item": "Lord Dominik's Regards",
+   "live_clear": {
+    "1": 50
+   },
+   "pbe_clear": {
+    "1": 50
+   },
+   "live_wins_from": {
+    "1": 50,
+    "2": 20,
+    "3": 20,
+    "4": 20,
+    "5": 80,
+    "6": 20
+   },
+   "pbe_wins_from": {
+    "1": 50,
+    "2": 20,
+    "3": 20,
+    "4": 20,
+    "5": 80,
+    "6": 20
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Nocturne",
+   "pen": 3071,
+   "item": "Black Cleaver",
+   "live_clear": {
+    "1": 150,
+    "2": 110,
+    "3": 120,
+    "5": 180
+   },
+   "pbe_clear": {
+    "1": 150,
+    "2": 110,
+    "3": 120,
+    "5": 180
+   },
+   "live_wins_from": {
+    "1": 150,
+    "2": 110,
+    "3": 120,
+    "4": 90,
+    "5": 180,
+    "6": 80
+   },
+   "pbe_wins_from": {
+    "1": 150,
+    "2": 110,
+    "3": 120,
+    "4": 90,
+    "5": 180,
+    "6": 80
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Nocturne",
+   "pen": 3302,
+   "item": "Terminus",
+   "live_clear": {},
+   "pbe_clear": {},
+   "live_wins_from": {
+    "1": 20,
+    "2": 20,
+    "3": 20,
+    "4": 20,
+    "5": 80,
+    "6": 20
+   },
+   "pbe_wins_from": {
+    "1": 20,
+    "2": 20,
+    "3": 20,
+    "4": 20,
+    "5": 80,
+    "6": 20
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Nocturne",
+   "pen": 6694,
+   "item": "Serylda's Grudge",
+   "live_clear": {
+    "1": 80,
+    "2": 70,
+    "3": 80
+   },
+   "pbe_clear": {
+    "1": 80,
+    "2": 70,
+    "3": 80
+   },
+   "live_wins_from": {
+    "1": 80,
+    "2": 70,
+    "3": 80,
+    "4": 80,
+    "5": 100,
+    "6": 80
+   },
+   "pbe_wins_from": {
+    "1": 80,
+    "2": 70,
+    "3": 80,
+    "4": 80,
+    "5": 100,
+    "6": 80
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Rumble",
+   "pen": 3135,
+   "item": "Void Staff",
+   "live_clear": {
+    "2": 60
+   },
+   "pbe_clear": {
+    "2": 60
+   },
+   "live_wins_from": {
+    "1": 20,
+    "2": 60,
+    "3": 50,
+    "4": 40,
+    "5": 50,
+    "6": 30
+   },
+   "pbe_wins_from": {
+    "1": 20,
+    "2": 60,
+    "3": 50,
+    "4": 40,
+    "5": 50,
+    "6": 30
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Rumble",
+   "pen": 3137,
+   "item": "Cryptbloom",
+   "live_clear": {
+    "2": 50
+   },
+   "pbe_clear": {
+    "2": 50
+   },
+   "live_wins_from": {
+    "1": 20,
+    "2": 50,
+    "3": 40,
+    "4": 20,
+    "5": 40,
+    "6": 20
+   },
+   "pbe_wins_from": {
+    "1": 20,
+    "2": 50,
+    "3": 40,
+    "4": 20,
+    "5": 40,
+    "6": 20
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Rumble",
+   "pen": 8010,
+   "item": "Bloodletter's Curse",
+   "live_clear": {
+    "2": 150,
+    "3": 120
+   },
+   "pbe_clear": {
+    "2": 150,
+    "3": 130
+   },
+   "live_wins_from": {
+    "1": 20,
+    "2": 150,
+    "3": 120,
+    "4": 40,
+    "5": 40,
+    "6": 20
+   },
+   "pbe_wins_from": {
+    "1": 20,
+    "2": 150,
+    "3": 130,
+    "4": 40,
+    "5": 40,
     "6": 20
    },
    "engine_changes": true
   },
   {
-   "champion": "Akshan",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {
-    "1": 80,
-    "2": 130
-   },
-   "pbe_clear": {
-    "1": 80,
-    "2": 130
-   },
-   "live_wins_from": {
-    "1": 80,
-    "2": 130,
-    "3": null,
-    "4": 70,
-    "5": 90,
-    "6": 100
-   },
-   "pbe_wins_from": {
-    "1": 80,
-    "2": 130,
-    "3": null,
-    "4": 70,
-    "5": 80,
-    "6": 100
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Ambessa",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 100,
-    "2": 70
-   },
-   "pbe_clear": {
-    "1": 100,
-    "2": 70
-   },
-   "live_wins_from": {
-    "1": 100,
-    "2": 70,
-    "3": 30,
-    "4": 50,
-    "5": 30,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 100,
-    "2": 70,
-    "3": 30,
-    "4": 50,
-    "5": 30,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Ambessa",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {
-    "1": 80
-   },
-   "pbe_clear": {
-    "1": 80
-   },
-   "live_wins_from": {
-    "1": 80,
-    "2": 50,
-    "3": 30,
-    "4": 30,
-    "5": 20,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 80,
-    "2": 50,
-    "3": 30,
-    "4": 30,
-    "5": 20,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Ambessa",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {
-    "1": 50
-   },
-   "pbe_clear": {
-    "1": 50
-   },
-   "live_wins_from": {
-    "1": 50,
-    "2": 30,
-    "3": 30,
-    "4": 40,
-    "5": 30,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 50,
-    "2": 30,
-    "3": 30,
-    "4": 40,
-    "5": 30,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Ambessa",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {
-    "1": 60
-   },
-   "pbe_clear": {
-    "1": 60
-   },
-   "live_wins_from": {
-    "1": 60,
-    "2": 30,
-    "3": 30,
-    "4": 40,
-    "5": 30,
-    "6": 40
-   },
-   "pbe_wins_from": {
-    "1": 60,
-    "2": 30,
-    "3": 30,
-    "4": 40,
-    "5": 30,
-    "6": 40
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Briar",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 160,
-    "2": 90,
-    "5": 120
-   },
-   "pbe_clear": {
-    "1": 160,
-    "2": 90,
-    "5": 120
-   },
-   "live_wins_from": {
-    "1": 160,
-    "2": 90,
-    "3": 30,
-    "4": 70,
-    "5": 120,
-    "6": 50
-   },
-   "pbe_wins_from": {
-    "1": 160,
-    "2": 90,
-    "3": 30,
-    "4": 70,
-    "5": 120,
-    "6": 50
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Briar",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {
-    "1": 120,
-    "2": 60
-   },
-   "pbe_clear": {
-    "1": 120,
-    "2": 60
-   },
-   "live_wins_from": {
-    "1": 120,
-    "2": 60,
-    "3": 30,
-    "4": 20,
-    "5": 50,
-    "6": 40
-   },
-   "pbe_wins_from": {
-    "1": 120,
-    "2": 60,
-    "3": 30,
-    "4": 20,
-    "5": 50,
-    "6": 40
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Briar",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {
-    "1": 50,
-    "4": 110,
-    "5": 170
-   },
-   "pbe_clear": {
-    "1": 50,
-    "4": 110,
-    "5": 170
-   },
-   "live_wins_from": {
-    "1": 50,
-    "2": 30,
-    "3": 70,
-    "4": 110,
-    "5": 170,
-    "6": 90
-   },
-   "pbe_wins_from": {
-    "1": 50,
-    "2": 30,
-    "3": 70,
-    "4": 110,
-    "5": 170,
-    "6": 90
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Briar",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {
-    "1": 80,
-    "4": 100
-   },
-   "pbe_clear": {
-    "1": 80,
-    "4": 100
-   },
-   "live_wins_from": {
-    "1": 80,
-    "2": 40,
-    "3": 40,
-    "4": 100,
-    "5": 90,
-    "6": 80
-   },
-   "pbe_wins_from": {
-    "1": 80,
-    "2": 40,
-    "3": 40,
-    "4": 100,
-    "5": 90,
-    "6": 80
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Darius",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 140,
-    "2": 110,
-    "3": 180
-   },
-   "pbe_clear": {
-    "1": 140,
-    "2": 110,
-    "3": 180
-   },
-   "live_wins_from": {
-    "1": 140,
-    "2": 110,
-    "3": 180,
-    "4": 50,
-    "5": 70,
-    "6": 60
-   },
-   "pbe_wins_from": {
-    "1": 140,
-    "2": 110,
-    "3": 180,
-    "4": 50,
-    "5": 70,
-    "6": 60
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Darius",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {
-    "1": 120,
-    "2": 80,
-    "3": 90
-   },
-   "pbe_clear": {
-    "1": 120,
-    "2": 80,
-    "3": 90
-   },
-   "live_wins_from": {
-    "1": 120,
-    "2": 80,
-    "3": 90,
-    "4": 20,
-    "5": 50,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 120,
-    "2": 80,
-    "3": 90,
-    "4": 20,
-    "5": 50,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Darius",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {
-    "2": 100,
-    "3": 170
-   },
-   "pbe_clear": {
-    "2": 100,
-    "3": 170
-   },
-   "live_wins_from": {
-    "1": null,
-    "2": 100,
-    "3": 170,
-    "4": 60,
-    "5": 90,
-    "6": 70
-   },
-   "pbe_wins_from": {
-    "1": null,
-    "2": 100,
-    "3": 170,
-    "4": 60,
-    "5": 90,
-    "6": 70
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Darius",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {
-    "1": 130,
-    "2": 70,
-    "3": 120
-   },
-   "pbe_clear": {
-    "1": 130,
-    "2": 70,
-    "3": 120
-   },
-   "live_wins_from": {
-    "1": 130,
-    "2": 70,
-    "3": 120,
-    "4": 60,
-    "5": 70,
-    "6": 70
-   },
-   "pbe_wins_from": {
-    "1": 130,
-    "2": 70,
-    "3": 120,
-    "4": 60,
-    "5": 70,
-    "6": 70
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Draven",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 110
-   },
-   "pbe_clear": {
-    "1": 110
-   },
-   "live_wins_from": {
-    "1": 110,
-    "2": null,
-    "3": null,
-    "4": null,
-    "5": null,
-    "6": null
-   },
-   "pbe_wins_from": {
-    "1": 110,
-    "2": null,
-    "3": null,
-    "4": null,
-    "5": null,
-    "6": null
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Draven",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {
-    "1": 80,
-    "2": 180,
-    "4": 100
-   },
-   "pbe_clear": {
-    "1": 80,
-    "2": 180,
-    "4": 100
-   },
-   "live_wins_from": {
-    "1": 80,
-    "2": 180,
-    "3": null,
-    "4": 100,
-    "5": 70,
-    "6": 90
-   },
-   "pbe_wins_from": {
-    "1": 80,
-    "2": 180,
-    "3": null,
-    "4": 100,
-    "5": 70,
-    "6": 90
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Fiora",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": null,
-    "2": 20,
-    "3": 30,
-    "4": 60,
-    "5": 20,
-    "6": 40
-   },
-   "pbe_wins_from": {
-    "1": null,
-    "2": 20,
-    "3": 30,
-    "4": 60,
-    "5": 20,
-    "6": 40
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Fiora",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {
-    "1": 140
-   },
-   "pbe_clear": {
-    "1": 140
-   },
-   "live_wins_from": {
-    "1": 140,
-    "2": 20,
-    "3": 20,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 140,
-    "2": 20,
-    "3": 20,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Fiora",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {
-    "2": 60
-   },
-   "pbe_clear": {
-    "2": 60
-   },
-   "live_wins_from": {
-    "1": null,
-    "2": 60,
-    "3": 70,
-    "4": null,
-    "5": 20,
-    "6": 80
-   },
-   "pbe_wins_from": {
-    "1": null,
-    "2": 60,
-    "3": 70,
-    "4": null,
-    "5": 20,
-    "6": 80
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Fiora",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {
-    "1": 240,
-    "4": 120
-   },
-   "pbe_clear": {
-    "1": 240,
-    "4": 120
-   },
-   "live_wins_from": {
-    "1": 240,
-    "2": 30,
-    "3": 70,
-    "4": 120,
-    "5": 20,
-    "6": 70
-   },
-   "pbe_wins_from": {
-    "1": 240,
-    "2": 30,
-    "3": 70,
-    "4": 120,
-    "5": 20,
-    "6": 70
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Gangplank",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "2": 70,
-    "3": 220
-   },
-   "pbe_clear": {
-    "2": 70,
-    "3": 220
-   },
-   "live_wins_from": {
-    "1": null,
-    "2": 70,
-    "3": 220,
-    "4": 50,
-    "5": 20,
-    "6": 50
-   },
-   "pbe_wins_from": {
-    "1": null,
-    "2": 70,
-    "3": 220,
-    "4": 50,
-    "5": 20,
-    "6": 50
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Gangplank",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {
-    "3": 90
-   },
-   "pbe_clear": {
-    "3": 90
-   },
-   "live_wins_from": {
-    "1": null,
-    "2": 50,
-    "3": 90,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": null,
-    "2": 50,
-    "3": 90,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Gangplank",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {
-    "2": 90
-   },
-   "pbe_clear": {
-    "2": 90
-   },
-   "live_wins_from": {
-    "1": null,
-    "2": 90,
-    "3": null,
-    "4": 80,
-    "5": 60,
-    "6": 60
-   },
-   "pbe_wins_from": {
-    "1": null,
-    "2": 90,
-    "3": null,
-    "4": 80,
-    "5": 60,
-    "6": 60
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Graves",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 90,
-    "2": 160
-   },
-   "pbe_clear": {
-    "1": 90,
-    "2": 160
-   },
-   "live_wins_from": {
-    "1": 90,
-    "2": 160,
-    "3": null,
-    "4": null,
-    "5": null,
-    "6": null
-   },
-   "pbe_wins_from": {
-    "1": 90,
-    "2": 160,
-    "3": null,
-    "4": null,
-    "5": null,
-    "6": null
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Graves",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {
-    "4": 120
-   },
-   "pbe_clear": {
-    "4": 120
-   },
-   "live_wins_from": {
-    "1": null,
-    "2": null,
-    "3": null,
-    "4": 120,
-    "5": 60,
-    "6": 130
-   },
-   "pbe_wins_from": {
-    "1": null,
-    "2": null,
-    "3": null,
-    "4": 120,
-    "5": 60,
-    "6": 130
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Graves",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {
-    "1": 100,
-    "2": 110
-   },
-   "pbe_clear": {
-    "1": 100,
-    "2": 110
-   },
-   "live_wins_from": {
-    "1": 100,
-    "2": 110,
-    "3": null,
-    "4": 20,
-    "5": 60,
-    "6": 110
-   },
-   "pbe_wins_from": {
-    "1": 100,
-    "2": 110,
-    "3": null,
-    "4": 20,
-    "5": 60,
-    "6": 110
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Hecarim",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": 20,
-    "2": null,
-    "3": 40,
-    "4": 20,
-    "5": 50,
-    "6": 80
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": null,
-    "3": 40,
-    "4": 20,
-    "5": 50,
-    "6": 80
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Hecarim",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {
-    "2": 170
-   },
-   "pbe_clear": {
-    "2": 170
-   },
-   "live_wins_from": {
-    "1": 20,
-    "2": 170,
-    "3": 20,
-    "4": 20,
-    "5": 20,
-    "6": 30
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": 170,
-    "3": 20,
-    "4": 20,
-    "5": 20,
-    "6": 30
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Hecarim",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {
-    "1": 30
-   },
-   "pbe_clear": {
-    "1": 30
-   },
-   "live_wins_from": {
-    "1": 30,
-    "2": null,
-    "3": 40,
-    "4": 20,
-    "5": 80,
-    "6": 30
-   },
-   "pbe_wins_from": {
-    "1": 30,
-    "2": null,
-    "3": 40,
-    "4": 20,
-    "5": 80,
-    "6": 30
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Hecarim",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": 20,
-    "2": null,
-    "3": 30,
-    "4": 20,
-    "5": 60,
-    "6": 30
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": null,
-    "3": 30,
-    "4": 20,
-    "5": 60,
-    "6": 30
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Illaoi",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "5": 140
-   },
-   "pbe_clear": {
-    "5": 140
-   },
-   "live_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 190,
-    "4": 20,
-    "5": 140,
-    "6": 60
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 190,
-    "4": 20,
-    "5": 140,
-    "6": 60
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Illaoi",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 90,
-    "4": 20,
-    "5": 50,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 90,
-    "4": 20,
-    "5": 50,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Illaoi",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 100,
-    "4": 20,
-    "5": 60,
-    "6": 60
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 100,
-    "4": 20,
-    "5": 60,
-    "6": 60
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Illaoi",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 80,
-    "4": 20,
-    "5": 80,
-    "6": 70
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 80,
-    "4": 20,
-    "5": 80,
-    "6": 70
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "JarvanIV",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 50,
-    "2": 70
-   },
-   "pbe_clear": {
-    "1": 50,
-    "2": 70
-   },
-   "live_wins_from": {
-    "1": 50,
-    "2": 70,
-    "3": 20,
-    "4": 70,
-    "5": 90,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 50,
-    "2": 70,
-    "3": 20,
-    "4": 70,
-    "5": 90,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "JarvanIV",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {
-    "1": 40
-   },
-   "pbe_clear": {
-    "1": 40
-   },
-   "live_wins_from": {
-    "1": 40,
-    "2": 20,
-    "3": 20,
-    "4": 20,
-    "5": 70,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 40,
-    "2": 20,
-    "3": 20,
-    "4": 20,
-    "5": 70,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "JarvanIV",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {
-    "1": 190,
-    "2": 120,
-    "4": 160,
-    "5": 230
-   },
-   "pbe_clear": {
-    "1": 190,
-    "2": 120,
-    "4": 160,
-    "5": 230
-   },
-   "live_wins_from": {
-    "1": 190,
-    "2": 120,
-    "3": 50,
-    "4": 160,
-    "5": 230,
-    "6": 70
-   },
-   "pbe_wins_from": {
-    "1": 190,
-    "2": 120,
-    "3": 50,
-    "4": 160,
-    "5": 230,
-    "6": 70
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "JarvanIV",
+   "champion": "Ryze",
    "pen": 3135,
    "item": "Void Staff",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": null,
-    "2": null,
-    "3": null,
-    "4": 20,
-    "5": 70,
-    "6": 70
-   },
-   "pbe_wins_from": {
-    "1": null,
-    "2": null,
-    "3": null,
-    "4": 20,
-    "5": 70,
-    "6": 70
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "JarvanIV",
-   "pen": 3137,
-   "item": "Cryptbloom",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": null,
-    "2": null,
-    "3": null,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": null,
-    "2": null,
-    "3": null,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "JarvanIV",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
    "live_clear": {
-    "1": 90,
-    "2": 80,
-    "4": 100
+    "2": 140,
+    "3": 80
    },
    "pbe_clear": {
-    "1": 90,
-    "2": 80,
-    "4": 100
+    "2": 140,
+    "3": 80
    },
    "live_wins_from": {
-    "1": 90,
-    "2": 80,
-    "3": 50,
-    "4": 100,
-    "5": 110,
+    "1": null,
+    "2": 140,
+    "3": 80,
+    "4": 30,
+    "5": 30,
     "6": 70
    },
    "pbe_wins_from": {
-    "1": 90,
-    "2": 80,
-    "3": 50,
-    "4": 100,
-    "5": 110,
-    "6": 70
+    "1": null,
+    "2": 140,
+    "3": 80,
+    "4": 30,
+    "5": 30,
+    "6": 60
    },
    "engine_changes": false
   },
   {
-   "champion": "JarvanIV",
+   "champion": "Ryze",
+   "pen": 3137,
+   "item": "Cryptbloom",
+   "live_clear": {
+    "2": 170,
+    "3": 60
+   },
+   "pbe_clear": {
+    "2": 170,
+    "3": 70
+   },
+   "live_wins_from": {
+    "1": null,
+    "2": 170,
+    "3": 60,
+    "4": 20,
+    "5": 20,
+    "6": 70
+   },
+   "pbe_wins_from": {
+    "1": null,
+    "2": 170,
+    "3": 70,
+    "4": 20,
+    "5": 20,
+    "6": 60
+   },
+   "engine_changes": true
+  },
+  {
+   "champion": "Ryze",
    "pen": 8010,
    "item": "Bloodletter's Curse",
    "live_clear": {
-    "5": 90,
-    "6": 220
-   },
-   "pbe_clear": {
-    "5": 90,
-    "6": 220
-   },
-   "live_wins_from": {
-    "1": null,
-    "2": null,
-    "3": null,
-    "4": null,
-    "5": 90,
-    "6": 220
-   },
-   "pbe_wins_from": {
-    "1": null,
-    "2": null,
-    "3": null,
-    "4": null,
-    "5": 90,
-    "6": 220
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Jayce",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 210,
-    "2": 120
-   },
-   "pbe_clear": {
-    "1": 210,
-    "2": 120
-   },
-   "live_wins_from": {
-    "1": 210,
-    "2": 120,
-    "3": 40,
-    "4": 60,
-    "5": 20,
-    "6": 80
-   },
-   "pbe_wins_from": {
-    "1": 210,
-    "2": 120,
-    "3": 40,
-    "4": 60,
-    "5": 20,
-    "6": 80
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Jayce",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {
-    "1": 140,
-    "2": 70
-   },
-   "pbe_clear": {
-    "1": 140,
-    "2": 70
-   },
-   "live_wins_from": {
-    "1": 140,
-    "2": 70,
-    "3": 20,
-    "4": 20,
-    "5": 20,
-    "6": 60
-   },
-   "pbe_wins_from": {
-    "1": 140,
-    "2": 70,
-    "3": 20,
-    "4": 20,
-    "5": 20,
-    "6": 60
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Jayce",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {
-    "1": 60,
-    "2": 60,
-    "6": 170
-   },
-   "pbe_clear": {
-    "1": 60,
-    "2": 60,
-    "6": 170
-   },
-   "live_wins_from": {
-    "1": 60,
-    "2": 60,
-    "3": 40,
-    "4": 90,
-    "5": 20,
-    "6": 170
-   },
-   "pbe_wins_from": {
-    "1": 60,
-    "2": 60,
-    "3": 40,
-    "4": 90,
-    "5": 20,
-    "6": 170
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Jayce",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {
-    "1": 60
-   },
-   "pbe_clear": {
-    "1": 60
-   },
-   "live_wins_from": {
-    "1": 60,
-    "2": 50,
-    "3": 40,
-    "4": 70,
-    "5": 20,
-    "6": 90
-   },
-   "pbe_wins_from": {
-    "1": 60,
-    "2": 50,
-    "3": 40,
-    "4": 70,
-    "5": 20,
-    "6": 90
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Jhin",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 70,
-    "2": 120
-   },
-   "pbe_clear": {
-    "1": 70,
-    "2": 120
-   },
-   "live_wins_from": {
-    "1": 70,
-    "2": 120,
-    "3": null,
-    "4": null,
-    "5": null,
-    "6": null
-   },
-   "pbe_wins_from": {
-    "1": 70,
-    "2": 120,
-    "3": null,
-    "4": null,
-    "5": null,
-    "6": null
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Jhin",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {
-    "1": 60,
-    "2": 90
-   },
-   "pbe_clear": {
-    "1": 60,
-    "2": 90
-   },
-   "live_wins_from": {
-    "1": 60,
-    "2": 90,
-    "3": null,
-    "4": 20,
-    "5": 110,
-    "6": 60
-   },
-   "pbe_wins_from": {
-    "1": 60,
-    "2": 90,
-    "3": null,
-    "4": 20,
-    "5": 110,
-    "6": 60
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Kayle",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": null,
-    "2": null,
-    "3": null,
-    "4": null,
-    "5": null,
-    "6": null
-   },
-   "pbe_wins_from": {
-    "1": null,
-    "2": null,
-    "3": null,
-    "4": null,
-    "5": null,
-    "6": null
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Kayle",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": null,
-    "2": null,
-    "3": null,
-    "4": null,
-    "5": null,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": null,
-    "2": null,
-    "3": null,
-    "4": null,
-    "5": null,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Kayle",
-   "pen": 3135,
-   "item": "Void Staff",
-   "live_clear": {
-    "3": 130,
-    "4": 80
-   },
-   "pbe_clear": {
-    "3": 130,
-    "4": 80
-   },
-   "live_wins_from": {
-    "1": null,
-    "2": 40,
-    "3": 130,
-    "4": 80,
-    "5": 30,
-    "6": 30
-   },
-   "pbe_wins_from": {
-    "1": null,
-    "2": 40,
-    "3": 130,
-    "4": 80,
-    "5": 30,
-    "6": 30
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Kayle",
-   "pen": 3137,
-   "item": "Cryptbloom",
-   "live_clear": {
-    "2": 90,
-    "4": 90
-   },
-   "pbe_clear": {
-    "2": 90,
-    "4": 90
-   },
-   "live_wins_from": {
-    "1": null,
-    "2": 90,
-    "3": null,
-    "4": 90,
-    "5": 30,
-    "6": 30
-   },
-   "pbe_wins_from": {
-    "1": null,
-    "2": 90,
-    "3": null,
-    "4": 90,
-    "5": 30,
-    "6": 30
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Kayle",
-   "pen": 3302,
-   "item": "Terminus",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 20,
-    "5": 50,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 20,
-    "5": 50,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Kayn",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 90,
-    "2": 100
-   },
-   "pbe_clear": {
-    "1": 90,
-    "2": 100
-   },
-   "live_wins_from": {
-    "1": 90,
-    "2": 100,
-    "3": 50,
-    "4": 40,
-    "5": 50,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 90,
-    "2": 100,
-    "3": 50,
-    "4": 40,
-    "5": 50,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Kayn",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {
-    "1": 80,
-    "2": 80
-   },
-   "pbe_clear": {
-    "1": 80,
-    "2": 80
-   },
-   "live_wins_from": {
-    "1": 80,
-    "2": 80,
-    "3": 50,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 80,
-    "2": 80,
-    "3": 50,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Kayn",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {
-    "1": 150,
-    "2": 110
-   },
-   "pbe_clear": {
-    "1": 150,
-    "2": 110
-   },
-   "live_wins_from": {
-    "1": 150,
-    "2": 110,
-    "3": 50,
-    "4": 40,
-    "5": 80,
-    "6": 70
-   },
-   "pbe_wins_from": {
-    "1": 150,
-    "2": 110,
-    "3": 50,
-    "4": 40,
-    "5": 80,
-    "6": 70
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Kayn",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {
-    "1": 80,
-    "2": 80
-   },
-   "pbe_clear": {
-    "1": 80,
-    "2": 80
-   },
-   "live_wins_from": {
-    "1": 80,
-    "2": 80,
-    "3": 50,
-    "4": 40,
-    "5": 60,
-    "6": 60
-   },
-   "pbe_wins_from": {
-    "1": 80,
-    "2": 80,
-    "3": 50,
-    "4": 40,
-    "5": 60,
-    "6": 60
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Khazix",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 80,
-    "2": 60
-   },
-   "pbe_clear": {
-    "1": 80,
-    "2": 60
-   },
-   "live_wins_from": {
-    "1": 80,
-    "2": 60,
-    "3": 40,
-    "4": 60,
-    "5": 20,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 80,
-    "2": 60,
-    "3": 40,
-    "4": 60,
-    "5": 20,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Khazix",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {
-    "1": 70
-   },
-   "pbe_clear": {
-    "1": 70
-   },
-   "live_wins_from": {
-    "1": 70,
-    "2": 50,
-    "3": 20,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 70,
-    "2": 50,
-    "3": 20,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Khazix",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {
-    "1": 130,
-    "2": 80
-   },
-   "pbe_clear": {
-    "1": 130,
-    "2": 80
-   },
-   "live_wins_from": {
-    "1": 130,
-    "2": 80,
-    "3": 40,
-    "4": 90,
-    "5": 50,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 130,
-    "2": 80,
-    "3": 40,
-    "4": 90,
-    "5": 50,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Khazix",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {
-    "1": 80,
-    "2": 60
-   },
-   "pbe_clear": {
-    "1": 80,
-    "2": 60
-   },
-   "live_wins_from": {
-    "1": 80,
-    "2": 60,
-    "3": 40,
-    "4": 70,
-    "5": 50,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 80,
-    "2": 60,
-    "3": 40,
-    "4": 70,
-    "5": 50,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "LeeSin",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 80
-   },
-   "pbe_clear": {
-    "1": 80
-   },
-   "live_wins_from": {
-    "1": 80,
-    "2": 20,
-    "3": 30,
-    "4": 50,
-    "5": 30,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 80,
-    "2": 20,
-    "3": 30,
-    "4": 50,
-    "5": 30,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "LeeSin",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {
-    "1": 70
-   },
-   "pbe_clear": {
-    "1": 70
-   },
-   "live_wins_from": {
-    "1": 70,
-    "2": 20,
-    "3": 20,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 70,
-    "2": 20,
-    "3": 20,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "LeeSin",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {
-    "1": 140,
-    "4": 100
-   },
-   "pbe_clear": {
-    "1": 140,
-    "4": 100
-   },
-   "live_wins_from": {
-    "1": 140,
-    "2": 20,
-    "3": 30,
-    "4": 100,
-    "5": 40,
-    "6": 80
-   },
-   "pbe_wins_from": {
-    "1": 140,
-    "2": 20,
-    "3": 30,
-    "4": 100,
-    "5": 40,
-    "6": 80
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "LeeSin",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {
-    "1": 80
-   },
-   "pbe_clear": {
-    "1": 80
-   },
-   "live_wins_from": {
-    "1": 80,
-    "2": 30,
-    "3": 30,
-    "4": 70,
-    "5": 40,
-    "6": 60
-   },
-   "pbe_wins_from": {
-    "1": 80,
-    "2": 30,
-    "3": 30,
-    "4": 70,
-    "5": 40,
-    "6": 60
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "MonkeyKing",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 130,
-    "6": 140
-   },
-   "pbe_clear": {
-    "1": 130,
-    "6": 140
-   },
-   "live_wins_from": {
-    "1": 130,
-    "2": 40,
-    "3": 20,
-    "4": 80,
-    "5": 60,
-    "6": 140
-   },
-   "pbe_wins_from": {
-    "1": 130,
-    "2": 40,
-    "3": 20,
-    "4": 80,
-    "5": 60,
-    "6": 140
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "MonkeyKing",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {
-    "1": 100
-   },
-   "pbe_clear": {
-    "1": 100
-   },
-   "live_wins_from": {
-    "1": 100,
-    "2": 40,
-    "3": 20,
-    "4": 20,
-    "5": 50,
-    "6": 60
-   },
-   "pbe_wins_from": {
-    "1": 100,
-    "2": 40,
-    "3": 20,
-    "4": 20,
-    "5": 50,
-    "6": 60
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "MonkeyKing",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {
-    "1": 170,
-    "3": 80,
-    "4": 160
-   },
-   "pbe_clear": {
-    "1": 170,
-    "3": 80,
-    "4": 160
-   },
-   "live_wins_from": {
-    "1": 170,
-    "2": 30,
-    "3": 80,
-    "4": 160,
-    "5": 80,
-    "6": null
-   },
-   "pbe_wins_from": {
-    "1": 170,
-    "2": 30,
-    "3": 80,
-    "4": 160,
-    "5": 80,
-    "6": null
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "MonkeyKing",
-   "pen": 3135,
-   "item": "Void Staff",
-   "live_clear": {
-    "4": 90,
-    "5": 80
-   },
-   "pbe_clear": {
-    "4": 90,
-    "5": 80
-   },
-   "live_wins_from": {
-    "1": null,
-    "2": null,
-    "3": null,
-    "4": 90,
-    "5": 80,
-    "6": null
-   },
-   "pbe_wins_from": {
-    "1": null,
-    "2": null,
-    "3": null,
-    "4": 90,
-    "5": 80,
-    "6": null
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "MonkeyKing",
-   "pen": 3137,
-   "item": "Cryptbloom",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": null,
-    "2": null,
-    "3": null,
-    "4": 20,
-    "5": 30,
-    "6": null
-   },
-   "pbe_wins_from": {
-    "1": null,
-    "2": null,
-    "3": null,
-    "4": 20,
-    "5": 30,
-    "6": null
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "MonkeyKing",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {
-    "1": 100,
-    "4": 130,
-    "6": 250
-   },
-   "pbe_clear": {
-    "1": 100,
-    "4": 130,
-    "6": 250
-   },
-   "live_wins_from": {
-    "1": 100,
-    "2": 40,
-    "3": 40,
-    "4": 130,
-    "5": 70,
-    "6": 250
-   },
-   "pbe_wins_from": {
-    "1": 100,
-    "2": 40,
-    "3": 40,
-    "4": 130,
-    "5": 70,
-    "6": 250
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Naafiri",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 90,
-    "2": 90
-   },
-   "pbe_clear": {
-    "1": 90,
-    "2": 90
-   },
-   "live_wins_from": {
-    "1": 90,
-    "2": 90,
-    "3": 40,
-    "4": 60,
-    "5": 20,
-    "6": 70
-   },
-   "pbe_wins_from": {
-    "1": 90,
-    "2": 90,
-    "3": 40,
-    "4": 60,
-    "5": 20,
-    "6": 70
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Naafiri",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {
-    "1": 70,
-    "2": 70
-   },
-   "pbe_clear": {
-    "1": 70,
-    "2": 70
-   },
-   "live_wins_from": {
-    "1": 70,
-    "2": 70,
-    "3": 20,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 70,
-    "2": 70,
-    "3": 20,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Naafiri",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {
-    "1": 110,
-    "2": 90
-   },
-   "pbe_clear": {
-    "1": 110,
-    "2": 90
-   },
-   "live_wins_from": {
-    "1": 110,
-    "2": 90,
-    "3": 50,
-    "4": 80,
-    "5": 70,
-    "6": 70
-   },
-   "pbe_wins_from": {
-    "1": 110,
-    "2": 90,
-    "3": 50,
-    "4": 80,
-    "5": 70,
-    "6": 70
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Naafiri",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {
-    "1": 80,
-    "2": 70
-   },
-   "pbe_clear": {
-    "1": 80,
-    "2": 70
-   },
-   "live_wins_from": {
-    "1": 80,
-    "2": 70,
-    "3": 50,
-    "4": 60,
-    "5": 70,
-    "6": 70
-   },
-   "pbe_wins_from": {
-    "1": 80,
-    "2": 70,
-    "3": 50,
-    "4": 60,
-    "5": 70,
-    "6": 70
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Nocturne",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 60
-   },
-   "pbe_clear": {
-    "1": 60
-   },
-   "live_wins_from": {
-    "1": 60,
-    "2": 20,
-    "3": 20,
-    "4": 70,
-    "5": 90,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 60,
-    "2": 20,
-    "3": 20,
-    "4": 70,
-    "5": 90,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Nocturne",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {
-    "1": 50
-   },
-   "pbe_clear": {
-    "1": 50
-   },
-   "live_wins_from": {
-    "1": 50,
-    "2": 20,
-    "3": 20,
-    "4": 20,
-    "5": 80,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 50,
-    "2": 20,
-    "3": 20,
-    "4": 20,
-    "5": 80,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Nocturne",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {
-    "1": 150,
-    "2": 100,
-    "3": 120,
-    "5": 150
-   },
-   "pbe_clear": {
-    "1": 150,
-    "2": 100,
-    "3": 120,
-    "5": 150
-   },
-   "live_wins_from": {
-    "1": 150,
-    "2": 100,
-    "3": 120,
-    "4": 90,
-    "5": 150,
-    "6": 70
-   },
-   "pbe_wins_from": {
-    "1": 150,
-    "2": 100,
-    "3": 120,
-    "4": 90,
-    "5": 150,
-    "6": 70
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Nocturne",
-   "pen": 3302,
-   "item": "Terminus",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 20,
-    "5": 80,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 20,
-    "5": 80,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Nocturne",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {
-    "1": 80,
-    "2": 70,
-    "3": 80
-   },
-   "pbe_clear": {
-    "1": 80,
-    "2": 70,
-    "3": 80
-   },
-   "live_wins_from": {
-    "1": 80,
-    "2": 70,
-    "3": 80,
-    "4": 80,
-    "5": 100,
-    "6": 70
-   },
-   "pbe_wins_from": {
-    "1": 80,
-    "2": 70,
-    "3": 80,
-    "4": 80,
-    "5": 100,
-    "6": 70
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Pantheon",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 120
-   },
-   "pbe_clear": {
-    "1": 120
-   },
-   "live_wins_from": {
-    "1": 120,
-    "2": 40,
-    "3": 40,
-    "4": 80,
-    "5": 50,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 120,
-    "2": 40,
-    "3": 40,
-    "4": 80,
-    "5": 50,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Pantheon",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {
-    "1": 100
-   },
-   "pbe_clear": {
-    "1": 100
-   },
-   "live_wins_from": {
-    "1": 100,
-    "2": 40,
-    "3": 30,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 100,
-    "2": 40,
-    "3": 30,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Pantheon",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {
-    "1": 160,
-    "4": 110
-   },
-   "pbe_clear": {
-    "1": 160,
-    "4": 110
-   },
-   "live_wins_from": {
-    "1": 160,
-    "2": 40,
-    "3": 40,
-    "4": 110,
-    "5": 60,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 160,
-    "2": 40,
-    "3": 40,
-    "4": 110,
-    "5": 60,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Pantheon",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {
-    "1": 120,
-    "4": 110
-   },
-   "pbe_clear": {
-    "1": 120,
-    "4": 110
-   },
-   "live_wins_from": {
-    "1": 120,
-    "2": 40,
-    "3": 40,
-    "4": 110,
-    "5": 60,
-    "6": 70
-   },
-   "pbe_wins_from": {
-    "1": 120,
-    "2": 40,
-    "3": 40,
-    "4": 110,
-    "5": 60,
-    "6": 70
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Poppy",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 90,
-    "5": 30,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 90,
-    "5": 30,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Poppy",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 50,
-    "5": 20,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 50,
-    "5": 20,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Poppy",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 70,
-    "5": 30,
-    "6": 30
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 70,
-    "5": 30,
-    "6": 30
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Pyke",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 90,
-    "2": 70
-   },
-   "pbe_clear": {
-    "1": 90,
-    "2": 70
-   },
-   "live_wins_from": {
-    "1": 90,
-    "2": 70,
-    "3": 50,
-    "4": 60,
-    "5": 20,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 90,
-    "2": 70,
-    "3": 50,
-    "4": 60,
-    "5": 20,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Pyke",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {
-    "1": 70,
-    "2": 60
-   },
-   "pbe_clear": {
-    "1": 70,
-    "2": 60
-   },
-   "live_wins_from": {
-    "1": 70,
-    "2": 60,
-    "3": 20,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 70,
-    "2": 60,
-    "3": 20,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Pyke",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {
-    "1": 80,
-    "2": 70
-   },
-   "pbe_clear": {
-    "1": 80,
-    "2": 70
-   },
-   "live_wins_from": {
-    "1": 80,
-    "2": 70,
-    "3": 20,
-    "4": 60,
-    "5": 20,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 80,
-    "2": 70,
-    "3": 20,
-    "4": 60,
-    "5": 20,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Qiyana",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 70
-   },
-   "pbe_clear": {
-    "1": 70
-   },
-   "live_wins_from": {
-    "1": 70,
-    "2": 50,
-    "3": 20,
-    "4": 20,
-    "5": 70,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 70,
-    "2": 50,
-    "3": 20,
-    "4": 20,
-    "5": 70,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Qiyana",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {
-    "1": 60
-   },
-   "pbe_clear": {
-    "1": 60
-   },
-   "live_wins_from": {
-    "1": 60,
-    "2": 20,
-    "3": 20,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 60,
-    "2": 20,
-    "3": 20,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Qiyana",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {
-    "1": 140,
-    "2": 80
-   },
-   "pbe_clear": {
-    "1": 140,
-    "2": 80
-   },
-   "live_wins_from": {
-    "1": 140,
-    "2": 80,
-    "3": 40,
-    "4": 80,
-    "5": 80,
-    "6": 70
-   },
-   "pbe_wins_from": {
-    "1": 140,
-    "2": 80,
-    "3": 40,
-    "4": 80,
-    "5": 80,
-    "6": 70
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Qiyana",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {
-    "1": 80,
-    "2": 70
-   },
-   "pbe_clear": {
-    "1": 80,
-    "2": 70
-   },
-   "live_wins_from": {
-    "1": 80,
-    "2": 70,
-    "3": 40,
-    "4": 80,
-    "5": 70,
-    "6": 70
-   },
-   "pbe_wins_from": {
-    "1": 80,
-    "2": 70,
-    "3": 40,
-    "4": 80,
-    "5": 70,
-    "6": 70
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "RekSai",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 30,
-    "5": 50,
-    "6": 60
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 30,
-    "5": 50,
-    "6": 60
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "RekSai",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "RekSai",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {
-    "6": 180
-   },
-   "pbe_clear": {
-    "6": 180
-   },
-   "live_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 40,
-    "5": 90,
-    "6": 180
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 40,
-    "5": 90,
-    "6": 180
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Renekton",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 120
-   },
-   "pbe_clear": {
-    "1": 120
-   },
-   "live_wins_from": {
-    "1": 120,
-    "2": 30,
-    "3": 40,
-    "4": 20,
-    "5": 40,
-    "6": 30
-   },
-   "pbe_wins_from": {
-    "1": 120,
-    "2": 30,
-    "3": 40,
-    "4": 20,
-    "5": 40,
-    "6": 30
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Renekton",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {
-    "1": 100
-   },
-   "pbe_clear": {
-    "1": 100
-   },
-   "live_wins_from": {
-    "1": 100,
-    "2": 30,
-    "3": 30,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 100,
-    "2": 30,
-    "3": 30,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Renekton",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {
-    "1": 90
-   },
-   "pbe_clear": {
-    "1": 90
-   },
-   "live_wins_from": {
-    "1": 90,
-    "2": 30,
-    "3": 50,
-    "4": 30,
-    "5": 30,
-    "6": 40
-   },
-   "pbe_wins_from": {
-    "1": 90,
-    "2": 30,
-    "3": 50,
-    "4": 30,
-    "5": 30,
-    "6": 40
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Renekton",
-   "pen": 3302,
-   "item": "Terminus",
-   "live_clear": {
-    "1": 60
-   },
-   "pbe_clear": {
-    "1": 60
-   },
-   "live_wins_from": {
-    "1": 60,
-    "2": 20,
-    "3": 30,
-    "4": 20,
-    "5": 30,
-    "6": 30
-   },
-   "pbe_wins_from": {
-    "1": 60,
-    "2": 20,
-    "3": 30,
-    "4": 20,
-    "5": 30,
-    "6": 30
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Renekton",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {
-    "1": 70
-   },
-   "pbe_clear": {
-    "1": 70
-   },
-   "live_wins_from": {
-    "1": 70,
-    "2": 30,
-    "3": 40,
-    "4": 30,
-    "5": 30,
-    "6": 30
-   },
-   "pbe_wins_from": {
-    "1": 70,
-    "2": 30,
-    "3": 40,
-    "4": 30,
-    "5": 30,
-    "6": 30
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Rengar",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 80,
-    "2": 70,
-    "3": 130
-   },
-   "pbe_clear": {
-    "1": 80,
-    "2": 70,
-    "3": 130
-   },
-   "live_wins_from": {
-    "1": 80,
-    "2": 70,
-    "3": 130,
-    "4": 40,
-    "5": 70,
-    "6": 70
-   },
-   "pbe_wins_from": {
-    "1": 80,
-    "2": 70,
-    "3": 130,
-    "4": 40,
-    "5": 70,
-    "6": 70
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Rengar",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {
-    "1": 70,
-    "2": 60
-   },
-   "pbe_clear": {
-    "1": 70,
-    "2": 60
-   },
-   "live_wins_from": {
-    "1": 70,
-    "2": 60,
-    "3": 70,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 70,
-    "2": 60,
-    "3": 70,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Rengar",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {
-    "1": 70,
-    "2": 90
-   },
-   "pbe_clear": {
-    "1": 70,
-    "2": 90
-   },
-   "live_wins_from": {
-    "1": 70,
-    "2": 90,
-    "3": null,
-    "4": 60,
-    "5": 90,
-    "6": 100
-   },
-   "pbe_wins_from": {
-    "1": 70,
-    "2": 90,
-    "3": null,
-    "4": 60,
-    "5": 90,
-    "6": 100
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Rengar",
-   "pen": 3135,
-   "item": "Void Staff",
-   "live_clear": {
-    "4": 100,
-    "6": 100
-   },
-   "pbe_clear": {
-    "4": 100,
-    "6": 100
-   },
-   "live_wins_from": {
-    "1": null,
-    "2": null,
-    "3": null,
-    "4": 100,
-    "5": null,
-    "6": 100
-   },
-   "pbe_wins_from": {
-    "1": null,
-    "2": null,
-    "3": null,
-    "4": 100,
-    "5": null,
-    "6": 100
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Rengar",
-   "pen": 3137,
-   "item": "Cryptbloom",
-   "live_clear": {
-    "5": 150
-   },
-   "pbe_clear": {
-    "5": 150
-   },
-   "live_wins_from": {
-    "1": null,
-    "2": null,
-    "3": null,
-    "4": 20,
-    "5": 150,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": null,
-    "2": null,
-    "3": null,
-    "4": 20,
-    "5": 150,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Rengar",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {
-    "1": 70,
-    "2": 90,
-    "3": 100
-   },
-   "pbe_clear": {
-    "1": 70,
-    "2": 90,
-    "3": 100
-   },
-   "live_wins_from": {
-    "1": 70,
-    "2": 90,
     "3": 100,
-    "4": 50,
-    "5": 70,
-    "6": 80
+    "6": 100
    },
-   "pbe_wins_from": {
-    "1": 70,
-    "2": 90,
+   "pbe_clear": {
+    "3": 120,
+    "6": 100
+   },
+   "live_wins_from": {
+    "1": null,
+    "2": null,
     "3": 100,
-    "4": 50,
-    "5": 70,
-    "6": 80
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Riven",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 130
-   },
-   "pbe_clear": {
-    "1": 130
-   },
-   "live_wins_from": {
-    "1": 130,
-    "2": 30,
-    "3": 30,
-    "4": 30,
-    "5": 40,
-    "6": 50
-   },
-   "pbe_wins_from": {
-    "1": 130,
-    "2": 30,
-    "3": 30,
-    "4": 30,
-    "5": 40,
-    "6": 50
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Riven",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {
-    "1": 110
-   },
-   "pbe_clear": {
-    "1": 110
-   },
-   "live_wins_from": {
-    "1": 110,
-    "2": 20,
-    "3": 20,
     "4": 20,
-    "5": 30,
-    "6": 20
+    "5": 50,
+    "6": 100
    },
    "pbe_wins_from": {
-    "1": 110,
-    "2": 20,
-    "3": 20,
+    "1": null,
+    "2": null,
+    "3": 120,
     "4": 20,
-    "5": 30,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Riven",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {
-    "1": 80
-   },
-   "pbe_clear": {
-    "1": 80
-   },
-   "live_wins_from": {
-    "1": 80,
-    "2": 30,
-    "3": 40,
-    "4": 30,
-    "5": 30,
-    "6": 80
-   },
-   "pbe_wins_from": {
-    "1": 80,
-    "2": 30,
-    "3": 40,
-    "4": 30,
-    "5": 30,
-    "6": 80
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Riven",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {
-    "1": 70
-   },
-   "pbe_clear": {
-    "1": 70
-   },
-   "live_wins_from": {
-    "1": 70,
-    "2": 30,
-    "3": 30,
-    "4": 30,
-    "5": 30,
-    "6": 70
-   },
-   "pbe_wins_from": {
-    "1": 70,
-    "2": 30,
-    "3": 30,
-    "4": 30,
-    "5": 30,
-    "6": 70
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Sett",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "4": 100
-   },
-   "pbe_clear": {
-    "4": 100
-   },
-   "live_wins_from": {
-    "1": 20,
-    "2": 90,
-    "3": 20,
-    "4": 100,
     "5": 50,
-    "6": 70
+    "6": 100
    },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": 90,
-    "3": 20,
-    "4": 100,
-    "5": 50,
-    "6": 70
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Sett",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": 20,
-    "2": 60,
-    "3": 20,
-    "4": 50,
-    "5": 20,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": 60,
-    "3": 20,
-    "4": 50,
-    "5": 20,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Sett",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": 20,
-    "2": 80,
-    "3": 20,
-    "4": 60,
-    "5": 80,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": 80,
-    "3": 20,
-    "4": 60,
-    "5": 80,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Sett",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": 20,
-    "2": 70,
-    "3": 20,
-    "4": 50,
-    "5": 60,
-    "6": 60
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": 70,
-    "3": 20,
-    "4": 50,
-    "5": 60,
-    "6": 60
-   },
-   "engine_changes": false
+   "engine_changes": true
   },
   {
    "champion": "Shaco",
@@ -4055,470 +1998,178 @@
   },
   {
    "champion": "Shaco",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": null,
-    "2": 20,
-    "3": 20,
-    "4": null,
-    "5": null,
-    "6": 80
-   },
-   "pbe_wins_from": {
-    "1": null,
-    "2": 20,
-    "3": 20,
-    "4": null,
-    "5": null,
-    "6": 80
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Sion",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "5": 130
-   },
-   "pbe_clear": {
-    "5": 130
-   },
-   "live_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 80,
-    "5": 130,
-    "6": 90
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 80,
-    "5": 130,
-    "6": 90
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Sion",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 30,
-    "5": 40,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 30,
-    "5": 40,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Sion",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 40,
-    "5": 60,
-    "6": 70
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 40,
-    "5": 60,
-    "6": 70
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Skarner",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "5": 120
-   },
-   "pbe_clear": {
-    "5": 120
-   },
-   "live_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 60,
-    "5": 120,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 60,
-    "5": 120,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Skarner",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 20,
-    "5": 60,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 20,
-    "5": 60,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Skarner",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 20,
-    "5": 60,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 20,
-    "5": 60,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Talon",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 70
-   },
-   "pbe_clear": {
-    "1": 70
-   },
-   "live_wins_from": {
-    "1": 70,
-    "2": 20,
-    "3": 60,
-    "4": 70,
-    "5": 80,
-    "6": 60
-   },
-   "pbe_wins_from": {
-    "1": 70,
-    "2": 20,
-    "3": 60,
-    "4": 70,
-    "5": 80,
-    "6": 60
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Talon",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {
-    "1": 60
-   },
-   "pbe_clear": {
-    "1": 60
-   },
-   "live_wins_from": {
-    "1": 60,
-    "2": 20,
-    "3": 50,
-    "4": 20,
-    "5": 70,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 60,
-    "2": 20,
-    "3": 50,
-    "4": 20,
-    "5": 70,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Talon",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {
-    "1": 180,
-    "2": 100,
-    "3": 80
-   },
-   "pbe_clear": {
-    "1": 180,
-    "2": 100,
-    "3": 80
-   },
-   "live_wins_from": {
-    "1": 180,
-    "2": 100,
-    "3": 80,
-    "4": 80,
-    "5": 90,
-    "6": 70
-   },
-   "pbe_wins_from": {
-    "1": 180,
-    "2": 100,
-    "3": 80,
-    "4": 80,
-    "5": 90,
-    "6": 70
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Talon",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {
-    "1": 120,
-    "2": 80
-   },
-   "pbe_clear": {
-    "1": 120,
-    "2": 80
-   },
-   "live_wins_from": {
-    "1": 120,
-    "2": 80,
-    "3": 60,
-    "4": 70,
-    "5": 90,
-    "6": 70
-   },
-   "pbe_wins_from": {
-    "1": 120,
-    "2": 80,
-    "3": 60,
-    "4": 70,
-    "5": 90,
-    "6": 70
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Udyr",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 90,
-    "5": null,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 90,
-    "5": null,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Udyr",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 30,
-    "5": 60,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 30,
-    "5": 60,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Udyr",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {},
-   "pbe_clear": {},
-   "live_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 40,
-    "5": 110,
-    "6": 50
-   },
-   "pbe_wins_from": {
-    "1": 20,
-    "2": 20,
-    "3": 20,
-    "4": 40,
-    "5": 110,
-    "6": 50
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Varus",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 80
-   },
-   "pbe_clear": {
-    "1": 80
-   },
-   "live_wins_from": {
-    "1": 80,
-    "2": 20,
-    "3": 20,
-    "4": 80,
-    "5": 80,
-    "6": 90
-   },
-   "pbe_wins_from": {
-    "1": 80,
-    "2": 20,
-    "3": 20,
-    "4": 80,
-    "5": 80,
-    "6": 90
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Varus",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {
-    "1": 70
-   },
-   "pbe_clear": {
-    "1": 70
-   },
-   "live_wins_from": {
-    "1": 70,
-    "2": 20,
-    "3": 20,
-    "4": 20,
-    "5": 60,
-    "6": 60
-   },
-   "pbe_wins_from": {
-    "1": 70,
-    "2": 20,
-    "3": 20,
-    "4": 20,
-    "5": 60,
-    "6": 60
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Varus",
    "pen": 3135,
    "item": "Void Staff",
    "live_clear": {
-    "6": 90
+    "2": 180
    },
    "pbe_clear": {
-    "6": 90
+    "2": 190
    },
    "live_wins_from": {
     "1": null,
-    "2": null,
-    "3": null,
-    "4": null,
-    "5": 60,
-    "6": 90
+    "2": 180,
+    "3": 50,
+    "4": 60,
+    "5": 20,
+    "6": 20
    },
    "pbe_wins_from": {
     "1": null,
-    "2": null,
-    "3": null,
-    "4": null,
-    "5": 60,
-    "6": 90
+    "2": 190,
+    "3": 50,
+    "4": 60,
+    "5": 20,
+    "6": 20
    },
-   "engine_changes": false
+   "engine_changes": true
   },
   {
-   "champion": "Varus",
+   "champion": "Shaco",
    "pen": 3137,
    "item": "Cryptbloom",
    "live_clear": {
-    "5": 130
+    "3": 160,
+    "4": 170
    },
    "pbe_clear": {
-    "5": 130
+    "3": 160,
+    "4": 170
    },
+   "live_wins_from": {
+    "1": null,
+    "2": null,
+    "3": 160,
+    "4": 170,
+    "5": 30,
+    "6": 30
+   },
+   "pbe_wins_from": {
+    "1": null,
+    "2": null,
+    "3": 160,
+    "4": 170,
+    "5": 30,
+    "6": 30
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Shaco",
+   "pen": 6694,
+   "item": "Serylda's Grudge",
+   "live_clear": {},
+   "pbe_clear": {},
+   "live_wins_from": {
+    "1": null,
+    "2": 20,
+    "3": 20,
+    "4": null,
+    "5": null,
+    "6": 80
+   },
+   "pbe_wins_from": {
+    "1": null,
+    "2": 20,
+    "3": 20,
+    "4": null,
+    "5": null,
+    "6": 80
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Shaco",
+   "pen": 8010,
+   "item": "Bloodletter's Curse",
+   "live_clear": {},
+   "pbe_clear": {},
    "live_wins_from": {
     "1": null,
     "2": null,
     "3": null,
     "4": null,
-    "5": 130,
+    "5": 50,
+    "6": 50
+   },
+   "pbe_wins_from": {
+    "1": null,
+    "2": null,
+    "3": null,
+    "4": null,
+    "5": 40,
+    "6": 50
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Vayne",
+   "pen": 3033,
+   "item": "Mortal Reminder",
+   "live_clear": {
+    "1": 80
+   },
+   "pbe_clear": {
+    "1": 80
+   },
+   "live_wins_from": {
+    "1": 80,
+    "2": 20,
+    "3": null,
+    "4": null,
+    "5": null,
+    "6": null
+   },
+   "pbe_wins_from": {
+    "1": 80,
+    "2": 20,
+    "3": null,
+    "4": null,
+    "5": null,
+    "6": null
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Vayne",
+   "pen": 3036,
+   "item": "Lord Dominik's Regards",
+   "live_clear": {
+    "1": 70
+   },
+   "pbe_clear": {
+    "1": 70
+   },
+   "live_wins_from": {
+    "1": 70,
+    "2": 20,
+    "3": null,
+    "4": null,
+    "5": null,
+    "6": null
+   },
+   "pbe_wins_from": {
+    "1": 70,
+    "2": 20,
+    "3": null,
+    "4": null,
+    "5": null,
+    "6": null
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Xayah",
+   "pen": 3033,
+   "item": "Mortal Reminder",
+   "live_clear": {},
+   "pbe_clear": {},
+   "live_wins_from": {
+    "1": null,
+    "2": null,
+    "3": null,
+    "4": null,
+    "5": null,
     "6": null
    },
    "pbe_wins_from": {
@@ -4526,182 +2177,34 @@
     "2": null,
     "3": null,
     "4": null,
-    "5": 130,
+    "5": null,
     "6": null
    },
    "engine_changes": false
   },
   {
-   "champion": "Varus",
+   "champion": "Xayah",
    "pen": 3302,
    "item": "Terminus",
    "live_clear": {
-    "1": 40
+    "1": 150,
+    "2": 180
    },
    "pbe_clear": {
-    "1": 40
+    "1": 150,
+    "2": 180
    },
    "live_wins_from": {
-    "1": 40,
-    "2": 20,
-    "3": 20,
-    "4": 90,
-    "5": 90,
-    "6": 100
-   },
-   "pbe_wins_from": {
-    "1": 40,
-    "2": 20,
-    "3": 20,
-    "4": 90,
-    "5": 90,
-    "6": 100
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Vi",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 60,
-    "2": 70,
-    "3": 110
-   },
-   "pbe_clear": {
-    "1": 60,
-    "2": 70,
-    "3": 110
-   },
-   "live_wins_from": {
-    "1": 60,
-    "2": 70,
-    "3": 110,
-    "4": 20,
-    "5": 20,
-    "6": 40
-   },
-   "pbe_wins_from": {
-    "1": 60,
-    "2": 70,
-    "3": 110,
-    "4": 20,
-    "5": 20,
-    "6": 40
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Vi",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {
-    "1": 50
-   },
-   "pbe_clear": {
-    "1": 50
-   },
-   "live_wins_from": {
-    "1": 50,
-    "2": 50,
-    "3": 60,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 50,
-    "2": 50,
-    "3": 60,
-    "4": 20,
-    "5": 20,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Vi",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {
-    "1": 120,
-    "2": 70
-   },
-   "pbe_clear": {
-    "1": 120,
-    "2": 70
-   },
-   "live_wins_from": {
-    "1": 120,
-    "2": 70,
-    "3": null,
-    "4": 30,
-    "5": 40,
-    "6": 40
-   },
-   "pbe_wins_from": {
-    "1": 120,
-    "2": 70,
-    "3": null,
-    "4": 30,
-    "5": 40,
-    "6": 40
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Vi",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {
-    "1": 80,
-    "3": 140
-   },
-   "pbe_clear": {
-    "1": 80,
-    "3": 140
-   },
-   "live_wins_from": {
-    "1": 80,
-    "2": 50,
-    "3": 140,
-    "4": 40,
-    "5": 40,
-    "6": 40
-   },
-   "pbe_wins_from": {
-    "1": 80,
-    "2": 50,
-    "3": 140,
-    "4": 40,
-    "5": 40,
-    "6": 40
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Viego",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 90,
-    "2": 190
-   },
-   "pbe_clear": {
-    "1": 90,
-    "2": 190
-   },
-   "live_wins_from": {
-    "1": 90,
-    "2": 190,
+    "1": 150,
+    "2": 180,
     "3": null,
     "4": null,
     "5": null,
     "6": null
    },
    "pbe_wins_from": {
-    "1": 90,
-    "2": 190,
+    "1": 150,
+    "2": 180,
     "3": null,
     "4": null,
     "5": null,
@@ -4710,266 +2213,209 @@
    "engine_changes": false
   },
   {
-   "champion": "Viego",
+   "champion": "Xayah",
    "pen": 6694,
    "item": "Serylda's Grudge",
    "live_clear": {
-    "1": 40,
-    "2": 140,
-    "5": 220
-   },
-   "pbe_clear": {
-    "1": 40,
-    "2": 140,
-    "5": 220
-   },
-   "live_wins_from": {
-    "1": 40,
-    "2": 140,
-    "3": null,
-    "4": 30,
-    "5": 220,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 40,
-    "2": 140,
-    "3": null,
-    "4": 30,
-    "5": 220,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Zaahen",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 130
-   },
-   "pbe_clear": {
-    "1": 130
-   },
-   "live_wins_from": {
-    "1": 130,
-    "2": 40,
-    "3": 20,
-    "4": 50,
-    "5": 70,
-    "6": 70
-   },
-   "pbe_wins_from": {
-    "1": 130,
-    "2": 40,
-    "3": 20,
-    "4": 50,
-    "5": 70,
-    "6": 70
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Zaahen",
-   "pen": 3036,
-   "item": "Lord Dominik's Regards",
-   "live_clear": {
-    "1": 110
-   },
-   "pbe_clear": {
-    "1": 110
-   },
-   "live_wins_from": {
-    "1": 110,
-    "2": 40,
-    "3": 20,
-    "4": 30,
-    "5": 40,
-    "6": 20
-   },
-   "pbe_wins_from": {
-    "1": 110,
-    "2": 40,
-    "3": 20,
-    "4": 30,
-    "5": 40,
-    "6": 20
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Zaahen",
-   "pen": 3071,
-   "item": "Black Cleaver",
-   "live_clear": {
-    "1": 110
-   },
-   "pbe_clear": {
-    "1": 110
-   },
-   "live_wins_from": {
-    "1": 110,
-    "2": 30,
-    "3": 20,
-    "4": 40,
-    "5": 110,
-    "6": 80
-   },
-   "pbe_wins_from": {
-    "1": 110,
-    "2": 30,
-    "3": 20,
-    "4": 40,
-    "5": 110,
-    "6": 80
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Zaahen",
-   "pen": 6694,
-   "item": "Serylda's Grudge",
-   "live_clear": {
-    "1": 100
-   },
-   "pbe_clear": {
-    "1": 100
-   },
-   "live_wins_from": {
-    "1": 100,
-    "2": 40,
-    "3": 30,
-    "4": 40,
-    "5": 90,
-    "6": 70
-   },
-   "pbe_wins_from": {
-    "1": 100,
-    "2": 40,
-    "3": 30,
-    "4": 40,
-    "5": 90,
-    "6": 70
-   },
-   "engine_changes": false
-  },
-  {
-   "champion": "Zed",
-   "pen": 3033,
-   "item": "Mortal Reminder",
-   "live_clear": {
-    "1": 120,
+    "1": 70,
     "2": 120
    },
    "pbe_clear": {
-    "1": 120,
+    "1": 70,
     "2": 120
    },
    "live_wins_from": {
-    "1": 120,
+    "1": 70,
     "2": 120,
-    "3": 50,
-    "4": 70,
-    "5": 70,
-    "6": 20
+    "3": null,
+    "4": null,
+    "5": null,
+    "6": null
    },
    "pbe_wins_from": {
-    "1": 120,
+    "1": 70,
     "2": 120,
-    "3": 50,
-    "4": 70,
-    "5": 70,
-    "6": 20
+    "3": null,
+    "4": null,
+    "5": null,
+    "6": null
    },
    "engine_changes": false
   },
   {
-   "champion": "Zed",
+   "champion": "Yorick",
+   "pen": 3033,
+   "item": "Mortal Reminder",
+   "live_clear": {},
+   "pbe_clear": {},
+   "live_wins_from": {
+    "1": 20,
+    "2": 20,
+    "3": 20,
+    "4": null,
+    "5": null,
+    "6": null
+   },
+   "pbe_wins_from": {
+    "1": 20,
+    "2": 20,
+    "3": 20,
+    "4": null,
+    "5": null,
+    "6": null
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Yorick",
    "pen": 3036,
    "item": "Lord Dominik's Regards",
-   "live_clear": {
-    "1": 90,
-    "2": 90
-   },
-   "pbe_clear": {
-    "1": 90,
-    "2": 90
-   },
+   "live_clear": {},
+   "pbe_clear": {},
    "live_wins_from": {
-    "1": 90,
-    "2": 90,
+    "1": 20,
+    "2": 20,
     "3": 20,
-    "4": 20,
-    "5": 60,
-    "6": 20
+    "4": null,
+    "5": null,
+    "6": null
    },
    "pbe_wins_from": {
-    "1": 90,
-    "2": 90,
+    "1": 20,
+    "2": 20,
     "3": 20,
-    "4": 20,
-    "5": 60,
-    "6": 20
+    "4": null,
+    "5": null,
+    "6": null
    },
    "engine_changes": false
   },
   {
-   "champion": "Zed",
+   "champion": "Yorick",
    "pen": 3071,
    "item": "Black Cleaver",
-   "live_clear": {
-    "1": 70,
-    "2": 90
-   },
-   "pbe_clear": {
-    "1": 70,
-    "2": 90
-   },
+   "live_clear": {},
+   "pbe_clear": {},
    "live_wins_from": {
-    "1": 70,
-    "2": 90,
-    "3": 50,
-    "4": 70,
-    "5": 80,
-    "6": 20
+    "1": 20,
+    "2": 20,
+    "3": 20,
+    "4": null,
+    "5": null,
+    "6": null
    },
    "pbe_wins_from": {
-    "1": 70,
-    "2": 90,
-    "3": 50,
-    "4": 70,
-    "5": 80,
-    "6": 20
+    "1": 20,
+    "2": 20,
+    "3": 20,
+    "4": null,
+    "5": null,
+    "6": null
    },
    "engine_changes": false
   },
   {
-   "champion": "Zed",
+   "champion": "Yorick",
    "pen": 6694,
    "item": "Serylda's Grudge",
-   "live_clear": {
-    "1": 70,
-    "2": 90
-   },
-   "pbe_clear": {
-    "1": 70,
-    "2": 90
-   },
+   "live_clear": {},
+   "pbe_clear": {},
    "live_wins_from": {
-    "1": 70,
-    "2": 90,
-    "3": 60,
-    "4": 70,
-    "5": 80,
-    "6": 20
+    "1": 20,
+    "2": 20,
+    "3": 20,
+    "4": null,
+    "5": null,
+    "6": null
    },
    "pbe_wins_from": {
-    "1": 70,
-    "2": 90,
+    "1": 20,
+    "2": 20,
+    "3": 20,
+    "4": null,
+    "5": null,
+    "6": null
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Ziggs",
+   "pen": 3135,
+   "item": "Void Staff",
+   "live_clear": {
+    "1": 190,
+    "3": 60
+   },
+   "pbe_clear": {
+    "3": 60
+   },
+   "live_wins_from": {
+    "1": 190,
+    "2": 30,
     "3": 60,
-    "4": 70,
-    "5": 80,
-    "6": 20
+    "4": 50,
+    "5": 40,
+    "6": 50
+   },
+   "pbe_wins_from": {
+    "1": null,
+    "2": 30,
+    "3": 60,
+    "4": 50,
+    "5": 40,
+    "6": 50
+   },
+   "engine_changes": true
+  },
+  {
+   "champion": "Ziggs",
+   "pen": 3137,
+   "item": "Cryptbloom",
+   "live_clear": {},
+   "pbe_clear": {},
+   "live_wins_from": {
+    "1": null,
+    "2": 20,
+    "3": 20,
+    "4": 40,
+    "5": 20,
+    "6": 40
+   },
+   "pbe_wins_from": {
+    "1": null,
+    "2": 20,
+    "3": 20,
+    "4": 40,
+    "5": 20,
+    "6": 40
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Ziggs",
+   "pen": 8010,
+   "item": "Bloodletter's Curse",
+   "live_clear": {
+    "3": 80
+   },
+   "pbe_clear": {
+    "3": 80
+   },
+   "live_wins_from": {
+    "1": null,
+    "2": 20,
+    "3": 80,
+    "4": 40,
+    "5": 40,
+    "6": 40
+   },
+   "pbe_wins_from": {
+    "1": null,
+    "2": 20,
+    "3": 80,
+    "4": 40,
+    "5": 40,
+    "6": 40
    },
    "engine_changes": false
   }
@@ -4977,30 +2423,12 @@
  "fresh_start": [],
  "flags": [
   "New augment Surge Field: the simulator has no effect for it (No effect in the simulator: its values couldn't be read), so simulated builds ignore it; the engine ranks it from game data only (augment prior on day 1).",
-  "Item Hubris (changed) has engine data in web/src/data/descriptions.json, web/src/data/fun-builds.json, web/src/data/item-groups.json, web/src/data/item-purpose.json, web/src/data/item-sim.json: re-check those rules once live data arrives.",
-  "PBE tracker change to champion Briar is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
-  "PBE tracker change to champion Darius is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
-  "PBE tracker change to champion Ekko is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
-  "PBE tracker change to champion Ivern is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
-  "PBE tracker change to champion Kai'Sa is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
+  "Item Iceborn Gauntlet (changed) has engine data in web/src/data/augment-item-shift.json, web/src/data/augment-lean-in.json, web/src/data/breakpoints.json, web/src/data/card-slot-swaps.json, web/src/data/core-strictness.json, web/src/data/descriptions.json, web/src/data/fun-builds.json, web/src/data/item-buy-slot.json, web/src/data/item-groups.json, web/src/data/item-keywords.json, web/src/data/item-labels.json, web/src/data/item-limits.json, web/src/data/item-purpose.json, web/src/data/item-sim.json, web/src/data/masterwork-value.json, web/src/data/part-ranks.json, web/src/lib/engine/build-engine.ts: re-check those rules once live data arrives.",
+  "Item Ultra Hydra (changed) has engine data in web/src/data/descriptions.json, web/src/data/item-groups.json, web/src/data/item-limits.json, web/src/lib/engine/build-engine.ts: re-check those rules once live data arrives.",
   "PBE tracker change to champion Kennen is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
-  "PBE tracker change to champion Leona is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
-  "PBE tracker change to champion Neeko is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
-  "PBE tracker change to champion Nocturne is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
-  "PBE tracker change to champion Rumble is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
-  "PBE tracker change to champion Ryze is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
-  "PBE tracker change to champion Shaco is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
-  "PBE tracker change to champion Vayne is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
   "PBE tracker change to champion Wukong is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
-  "PBE tracker change to champion Xayah is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
-  "PBE tracker change to champion Ziggs is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
-  "PBE tracker change to item Iceborn Gauntlet is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
-  "PBE tracker change to item Ultra Hydra is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
-  "PBE tracker change to augment Hands off the Talent is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
   "PBE tracker change to augment Brass Blast is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
   "PBE tracker change to augment Upgrade Sundered Sky is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
-  "PBE tracker change to augment Titan's Resolve is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
-  "PBE tracker change to augment Big Shot is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
   "PBE tracker change to augment Take'em Down Down Down is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it."
  ],
  "checked_ok": [
@@ -5008,10 +2436,21 @@
   "Server-side Mayhem modifiers (damage dealt/taken etc.) are not in client files, so the PBE can't show them; they arrive with the patch notes on patch day (data/official/patch_notes.py) and reset those champions."
  ],
  "summary": {
-  "best_builds_change": [],
-  "pen_breakpoints_change": [
-   "Akshan:3302"
+  "best_builds_change": [
+   "Ashe",
+   "Graves",
+   "Nocturne",
+   "Ryze"
   ],
-  "flags": 26
+  "pen_breakpoints_change": [
+   "Briar:3033",
+   "Briar:3071",
+   "Rumble:8010",
+   "Ryze:3137",
+   "Ryze:8010",
+   "Shaco:3135",
+   "Ziggs:3135"
+  ],
+  "flags": 8
  }
 }
