@@ -182,6 +182,9 @@ def main():
     go_on_big = defaultdict(lambda: [0, 0])
     go_on_all = defaultdict(lambda: [0, 0])
     size_of_fights = Counter()  # "a v b" champions taking part, smaller side first
+    # The same keyed by each whole team's champions up (five minus those still dead), unbiased by who shows in kills.
+    go_on_team = defaultdict(lambda: [0, 0])
+    first_kill_state = Counter()  # whole-team "victim side v other" right after a fight's first kill
     win_after_win = [0, 0]
     win_after_win_quick = [0, 0]             # next fight starts within 30 s of the last
     first_fight_game = [0, 0]
@@ -412,6 +415,14 @@ def main():
                 alive[vt] -= 1
                 other = teams[1] if vt == teams[0] else teams[0]
                 st_key = f"{max(0, alive[vt])}v{max(0, alive[other])}"
+                # The whole team (not only champions seen in the fight's kills): five minus those still down.
+                ts = e["timestamp"] / 1000.0
+                down = Counter(team_of[p] for d0, b0, p in dead_until if d0 <= ts < b0 and p in team_of)
+                team_key = f"{max(0, 5 - down[vt])}v{max(0, 5 - down[other])}"
+                go_on_team[team_key][1] += 1
+                go_on_team[team_key][0] += i < len(ks) - 1
+                if i == 0:
+                    first_kill_state[team_key] += 1
                 more = i < len(ks) - 1
                 for tbl in ((go_on_all, go_on_big) if min(sides[teams[0]], sides[teams[1]]) >= 4 else (go_on_all,)):
                     tbl[st_key][1] += 1
@@ -542,6 +553,8 @@ def main():
             "another_kill_after_kill_by_standing_team_fights": {k: rate(*v) for k, v in sorted(go_on_big.items())},
             "another_kill_after_kill_by_standing_all": {k: rate(*v) for k, v in sorted(go_on_all.items())},
             "champions_taking_part": shares(size_of_fights),
+            "another_kill_after_kill_by_team_up": {k: rate(*v) for k, v in sorted(go_on_team.items())},
+            "team_up_after_first_kill": shares(first_kill_state),
         },
         "kill_value_fights_of_2plus_kills": {k: rate(*v) for k, v in sorted(fight_win_by_first_victim.items())},
         "pace_by_fight_starters_in_game": {
