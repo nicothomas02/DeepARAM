@@ -39,12 +39,13 @@ import breakpointData from "../../data/breakpoints.json";
 import penBreakpointData from "../../data/pen-breakpoints.json";
 import bootsTradeoffData from "../../data/boots-tradeoff.json";
 import partRanksData from "../../data/part-ranks.json";
+import elixirValuesData from "../../data/elixir-values.json";
 import BUY_SLOT_DATA from "../../data/item-buy-slot.json";
 const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.79";
+export const ENGINE_VERSION = "1.4.81";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -153,7 +154,7 @@ export const RULES: Record<string, Rule> = {
   mustCore: { source: "data", on: true, why: "A core item most of the champion's players still hold at game end (50%+, AramHex 16.22-16.23, the same bar as 'built by most players') is a must-have: augment rushes, converters and lean-in items take a flexible core place instead, or go right after the core when every core item is a must-have (Aphelios: Collector, Infinity Edge, LDR; Irelia: Blade of the Ruined King and Death's Dance). Nico 2026-11-25: some champions need one item, others a demanding core. Hold rates are behavior, not proof of value." },
   breakpoints: { source: "kit rule", on: true, why: "Penetration and %-health items (Lord Dominik's, Mortal Reminder, Serylda's, Black Cleaver, Void Staff, Cryptbloom; Blade of the Ruined King, Liandry's) light up when this game's enemies are unusually tanky: their armor, magic resist or health (champion base stats at their level plus their items, Data Dragon) is above a typical team's with the same item counts by more than the archive's mean + 1 SD at game end (about the top 16% of games: armor x1.17, MR x1.20, health x1.10). Only items the champion's data lists and the damage type fits. Augments (Thread the Needle, Firebrand) are NOT lit: Nico 2026-11-25, only once data and simulations show a clear edge over the other augments on offer (Firebrand's archive lift vs high-health teams was +1.4 +/- 0.8 pts, not significant). Plain resist/health math (simulator rule: simple calculations only), never changes rankings. Nico 2026-11-25 asked for it; estimated (enemy stat augments aren't seen)." },
   allyAugments: { source: "kit rule", on: true, why: "Augments that act through teammates (wiki text: Empowered By The Faithful and Searing Dawn trigger on allies' hits; Sonic Boom, Windspeaker's Blessing, Empyrean Promise, Spirit Bomb and Wee Woo Wee Woo fire around allies in the fight) break a near-tie when 2+ allies fit (damage dealers, or melee fighters and tanks). Tiebreak only, never past a clearly better card. Archive, within champion: holders' win with vs without such a team -16 to +26 pts, all within noise (8 augments, 10-148 holders), so nothing contradicts it and nothing confirms it (estimated). Nico 2026-11-24 approved ally-aware augments." },
-  fullBuildShop: { source: "kit rule", on: true, why: "With six finished items and the build done: Stat Bonus (750 gold, permanent stat, level 9+) when you can afford it, else the elixir of your damage type (Sorcery for AP, Wrath for AD, Iron for tanks: 500 gold, 3 minutes) when 500-749 gold sits unspent. Permanent beats temporary for 250 more gold; the elixir only spends gold that would idle. Item text (Data Dragon 16.23); estimated, no archive data on consumables. Nico 2026-11-24 asked for elixir and anvil advice." },
+  fullBuildShop: { source: "data", on: true, why: "On death from level 9, the Stat Bonus (750 gold, a permanent stat shard) and the elixirs (500 gold, 3 minutes; the types stack, one Iron at a time) are weighed per champion, not by class (Nico 2026-12-05: 'elixirs shouldn't be strictly limited by class and should consider if tradeoff of losing stat anvil is worth it'; 'anvils can still be taken with elixirs, just would be effectively down 1 permanent stat gain for temporary power. Ok with purchasing anvils and elixirs even if items aren't finished as long as it's right call'). Each one's value per fight comes from the simulator (web/src/data/elixir-values.json from research/anvils/elixir_table.py: the shared calibration's units, the champion's real build at levels 9/12/15/18; the anvil is its expected pick over shop tier odds 55/34/11%); an elixir counts for min(3, minutes left), the anvil for all of them, minutes left being the mean once a level is reached in the owner archive (1,292 games: 11.7 at 9, 5.7 at 15, 3.7 at 18). The best set the gold left after the item tips buys is named, at most two (the anvil and an elixir, or two elixirs), skipping an elixir already running. Power now against the long run (Nico 2026-12-06: 'also have to decide whether early elixir is worth getting even if not finished with full build'; 'evaluate immediate powerspike in buying elixir(s) vs long-term downside of less gold to finish build quicker and less stat anvils'): gold spent here pushes every later buy back by gold over gold per minute (775-1,050 by level), so each buy is charged, per gold, the value of all the gold you'd spend before the game likely ends: the rest of the build at the next item's value per gold (simulator, same units: research/anvils/next_item_values.py, the item after the 2/3/4 held at levels 9/12/15), then Stat Bonuses at the anvil's. Once this shop finishes the build, Stat Bonuses are the plan, so only elixirs are charged; before that the anvil is charged too, and the parts tip buys with what is left. Minutes left come from Nico's own games (all 1,292 archive games are his; his group plays games out: wins and losses both last a median 17.7/17.6 minutes, 19% end in a surrender); the public app has no other game-length data yet, so it uses the same table. With 2/3/4 items held at levels 9/12/15 an early elixir is right for 58/74/122 of 171 champions (Ashe, Jinx, Yunara yes; Ahri, Lux no; Jax and Garen from level 12-15). Archive check (1,292 games, 199 mid-build elixir buys, within champion and gold-per-minute third): buyers where the rule says buy won 8.1 points less than non-buyers (+-8.3), where it says save 2.0 less (+-13.0): no support yet, and a borderline hint that mid-build buyers lose more (likely buyers who are behind; correlation, not cause). Values: PR #1060's simulator (flee_hp 0.4) for both files. Champions the simulator has no values for keep the old full-build rule (Stat Bonus, else the elixir of their damage type). The simulator undervalues ally buffs, so enchanters read low (Soraka: every elixir negative, no buy). Estimated." },
   pathOrder: { source: "game data", on: true, why: "The shown path follows the same order as Next for the items you haven't bought (augment pulls, rushes, timing), so the core is a starting point that moves with your augments, not a fixed list. Nico 2026-11-24: the core is only a default baseline." },
   // Design choices Nico hasn't picked yet: kept as they were.
   rerollMinGain: { source: "assumption", on: true, why: "Reroll advice needs +0.25 DeepScore points of expected gain. Nico approved 2026-11-23. Since rerollAll (2026-11-27) it applies only to rerolling the best card on offer." },
@@ -303,6 +304,8 @@ export type GameState = {
   /** Skill points in Q, W, E, R. */
   skills?: number[];
   gold?: number;
+  /** Elixirs running now (item ids; the app tracks them): fullBuildShop doesn't offer one again. */
+  elixirs?: number[];
   dead?: boolean;
   /** Seconds since the game started. */
   t?: number;
@@ -1791,6 +1794,46 @@ export function laterPicks(champ: OverlayChamp | undefined, owned: Set<number>, 
 }
 
 /** partPick: the simulator's order of each card item's parts, by champion (research/death-shopping/part_ranks.py). */
+/** fullBuildShop: per champion and level, [Iron, Sorcery, Wrath, Stat Anvil] value per fight (simulator), minutes left
+ *  once a level is reached and gold per minute at a level (archive). */
+const ELIXIR_VALUES = elixirValuesData as unknown as { minutesLeft: Record<string, number>; gpm: Record<string, number>; champions: Record<string, Record<string, number[]>> };
+const ELIXIRS = [2138, 2139, 2140];
+/** Mean minutes left at a level: halfway between reaching it and reaching the next (half of what's left at 18). */
+export function minutesLeft(level: number): number {
+  const at = (l: number) => ELIXIR_VALUES.minutesLeft[String(Math.min(18, Math.max(6, l)))] ?? 0;
+  const lv = Math.min(18, Math.max(6, Math.floor(level)));
+  return Math.max(1, lv >= 18 ? at(18) / 2 : (at(lv) + at(lv + 1)) / 2);
+}
+/** [Iron, Sorcery, Wrath, Stat Anvil, next item per 1,000 gold] value per fight at a level (between the simulated
+ *  levels: linear), or null. */
+export function elixirValues(champ: string, level: number): number[] | null {
+  const c = ELIXIR_VALUES.champions[keyIn(ELIXIR_VALUES.champions, champ) ?? ""];
+  if (!c) return null;
+  const ls = Object.keys(c).map(Number).sort((a, b) => a - b);
+  if (!ls.length) return null;
+  const lv = Math.min(ls[ls.length - 1], Math.max(ls[0], level));
+  const hi = ls.find((l) => l >= lv) ?? ls[ls.length - 1];
+  const lo = [...ls].reverse().find((l) => l <= lv) ?? ls[0];
+  const a = c[String(lo)], b = c[String(hi)];
+  const f = hi === lo ? 0 : (lv - lo) / (hi - lo);
+  return a.map((x, i) => x + (b[i] - x) * f);
+}
+/** The Stat Bonus and elixirs worth buying with this gold: the best set of at most two by value over the time left
+ *  (an elixir for min(3, minutes left), the anvil for all of them) less `perGold` times its price (what that gold is
+ *  worth toward later buys; `anvilPerGold` for the anvil), positive values only, running elixirs skipped. Ids in the order bought (the anvil first). */
+export function consumablePick(vals: number[], left: number, gold: number, running: number[] = [], perGold = 0, anvilPerGold = perGold): number[] {
+  const cands: [number, number, number][] = [[STAT_BONUS, 750, vals[3] * left - anvilPerGold * 750]];
+  ELIXIRS.forEach((id, i) => { if (!running.includes(id)) cands.push([id, 500, vals[i] * Math.min(3, left) - perGold * 500]); });
+  const good = cands.filter((c) => c[2] > 0);
+  let best: number[] = [], bestV = 0;
+  for (let i = 0; i < good.length; i++) {
+    if (good[i][1] <= gold && good[i][2] > bestV) { best = [good[i][0]]; bestV = good[i][2]; }
+    for (let j = i + 1; j < good.length; j++)
+      if (good[i][1] + good[j][1] <= gold && good[i][2] + good[j][2] > bestV) { best = [good[i][0], good[j][0]]; bestV = good[i][2] + good[j][2]; }
+  }
+  return best;
+}
+
 const PART_RANKS = (partRanksData as unknown as { champions: Record<string, Record<string, number[]>> }).champions;
 
 /** What your gold buys now toward the next item: the item itself, else the best part you can afford and, with the gold
@@ -3353,20 +3396,23 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   if (point) tips.push(stat?.labels[point] ? { rank: 1, kind: "skill", text: point, label: stat.labels[point] } : { rank: 1, kind: "skill", text: point });
   const shop = game.dead ? "You're dead: a good time to shop." : (game.t ?? 999) < 60 ? "In base: a good time to shop." : "";
   if (shop) tips.push({ rank: 0, kind: "shop", text: shop });
+  let buyAnti = false;
+  const buyTipOf = (buy: NonNullable<ReturnType<typeof buyNow>>): Tip => ({
+    rank: 2, kind: "buy", item: buy.id,
+    ...(buy.also ? { item2: buy.also.id } : {}),
+    text: buy.whole ? `Your gold buys ${buy.name} now.`
+      : buy.also ? `Buy ${buy.name} and ${buy.also.name} now (${(buy.cost ?? 0) + buy.also.cost} gold) toward it.`
+      : `Buy ${buy.name} now (${buy.cost} gold) toward it.`,
+  });
   if (RULES.shopTips.on && shop && k && next.length) {
     // partPick: anti-heal parts first on the counterInCore test (2+ enemies heal a lot, no ally applies it steadily)
     const healers = (game.enemies ?? []).filter((e) => e.champ && e.items.some((i) => SUSTAIN_ITEMS.has(base(i)))).length;
     const allyCut = (game.allies ?? []).some((a) => (a.items ?? []).some((i) => ANTI_HEAL.has(base(i)) && !REACTIVE_ANTI_HEAL.has(base(i))));
-    const buy = buyNow(k, itemId(next[0].icon), owned, game.gold ?? 0, game.champ, healers >= 2 && !allyCut);
+    buyAnti = healers >= 2 && !allyCut;
+    const buy = buyNow(k, itemId(next[0].icon), owned, game.gold ?? 0, game.champ, buyAnti);
     if (buy) {
       if (!buy.whole && RULES.partPick.on) applied("partPick");
-      tips.push({
-        rank: 2, kind: "buy", item: buy.id,
-        ...(buy.also ? { item2: buy.also.id } : {}),
-        text: buy.whole ? `Your gold buys ${buy.name} now.`
-          : buy.also ? `Buy ${buy.name} and ${buy.also.name} now (${(buy.cost ?? 0) + buy.also.cost} gold) toward it.`
-          : `Buy ${buy.name} now (${buy.cost} gold) toward it.`,
-      });
+      tips.push(buyTipOf(buy));
     }
   }
   if (nearCap) tips.push({ rank: 3, kind: "cap", text: "Attack speed is near Mayhem's 5.0 cap: attack-speed items moved back." });
@@ -3401,8 +3447,50 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
         tips.push({ rank: 3, kind: "sell", item: sell, text: `${(k.recipes[sell]?.[1] ?? 0) >= 2000 ? "Full build" : "Inventory full"}: sell ${k.recipes[sell][0]} for ${next[0].name}.` });
     }
   }
-  // Full build (fullBuildShop): spend idle gold on a permanent Stat Bonus, else your damage type's elixir.
-  if (RULES.fullBuildShop.on && k && shop && !next.length) {
+  // Stat Bonus and elixirs on death (fullBuildShop): the simulator's values per champion, weighed over the time left
+  const vals = RULES.fullBuildShop.on && k && shop ? elixirValues(game.champ, game.level ?? 0) : null;
+  // both need level 9 (item data)
+  if (vals && k && (game.level ?? 0) < 9) {
+    // nothing to buy yet
+  } else if (vals && k) {
+    const level = game.level ?? 0;
+    const buyTip = tips.find((t) => t.kind === "buy");
+    const n0 = next[0] ? itemId(next[0].icon) : 0;
+    const r0 = n0 ? k.recipes[n0] : undefined;
+    const have0 = r0 ? r0[2].filter((c) => owned.has(c)).reduce((sum, c) => sum + (k.recipes[c]?.[1] ?? 0), 0) : 0;
+    const whole = !!buyTip && buyTip.item === n0;
+    const partCost = (id?: number) => (id === undefined ? 0 : k.recipes[id]?.[1] ?? 0);
+    // gold the item tips spend now
+    const spent = !buyTip ? 0 : whole ? (r0?.[1] ?? 0) - have0 : partCost(buyTip.item) + partCost(buyTip.item2);
+    const left = minutesLeft(level);
+    const gpm = ELIXIR_VALUES.gpm[String(Math.min(18, Math.max(6, level)))] ?? 800;
+    const gold = game.gold ?? 0;
+    // Power now against the long run (Nico 2026-12-06: "also have to decide whether early elixir is worth getting even
+    // if not finished with full build"; "evaluate immediate powerspike in buying elixir(s) vs long-term downside of
+    // less gold to finish build quicker and less stat anvils"). Gold spent here pushes every later buy back by
+    // gold / gpm minutes: the rest of the build (the next item's value per gold, simulator vals[4] per 1,000) and then
+    // the Stat Bonuses after it (vals[3] per 750), for all the gold you'd spend before the game likely ends.
+    const toBuild = Math.max(0, path.filter((it) => !isOwned(it)).reduce((sum, it) => sum + partCost(itemId(it.icon)), 0) - have0);
+    const spend = gold + gpm * left;
+    const perGold = ((Math.max(0, vals[4] ?? 0) / 1000) * Math.min(toBuild, spend) + (Math.max(0, vals[3]) / 750) * Math.max(0, spend - toBuild)) / gpm;
+    // this shop finishes the build: Stat Bonuses are the plan from here, so only the elixirs are charged
+    const done = toBuild <= gold;
+    const pick = done ? consumablePick(vals, left, gold - spent, game.elixirs ?? [], perGold, 0)
+      : vals[4] !== undefined ? consumablePick(vals, left, gold, game.elixirs ?? [], perGold) : [];
+    const why = done ? (n0 ? "That finishes your build" : "Build done") : "Worth more now than its gold toward your build";
+    const mid = !done;
+    const paid = pick.reduce((sum, id) => sum + (id === STAT_BONUS ? 750 : 500), 0);
+    if (mid && buyTip && paid > gold - spent) {
+      const b = buyNow(k, n0, owned, gold - paid, game.champ, buyAnti);
+      tips.splice(tips.indexOf(buyTip), 1, ...(b ? [buyTipOf(b)] : []));
+    }
+    for (const id of pick)
+      tips.push(id === STAT_BONUS
+        ? { rank: 2, kind: "anvil", item: STAT_BONUS, text: `${why}: buy a Stat Bonus (permanent stat).` }
+        : { rank: 2, kind: "elixir", item: id, text: `${why}: buy ${k.recipes[id]?.[0] ?? "an elixir"} (3 minutes).` });
+    if (pick.length) applied("fullBuildShop");
+  } else if (RULES.fullBuildShop.on && k && shop && !next.length) {
+    // no simulator values for this champion: the old rule (Stat Bonus, else the elixir of its damage type)
     const fullSlots = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i)).length >= 5;
     const gold = game.gold ?? 0;
     if (fullSlots && gold >= 750 && (game.level ?? 0) >= 9) {

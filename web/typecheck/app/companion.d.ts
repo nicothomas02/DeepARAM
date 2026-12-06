@@ -41,6 +41,8 @@ interface CompGame {
   enemies?: CompEnemy[];
   allies?: { champ: string; items?: number[]; level: number }[];
   gold?: number;
+  /** Elixirs running now (item ids), for the shop advice. */
+  elixirs?: number[];
   stats?: number[];
   skills?: number[];
   offer?: number[];

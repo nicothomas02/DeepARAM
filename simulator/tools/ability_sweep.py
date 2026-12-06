@@ -142,8 +142,8 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--json")
     args = ap.parse_args()
-    cache = args.cache
-    version = ".".join(json.loads(bcp.fetch(bcp.CONTENT_METADATA, cache, "content-metadata.json"))["version"].split(".")[:2])
+    cache, meta = bcp.build_cache(args.cache)
+    version = ".".join(meta["version"].split(".")[:2])
     strings = {k.lower(): v for k, v in json.loads(bcp.fetch(bcp.STRINGTABLE, cache, "stringtable.json"))["entries"].items()}
     sim = sim_kit()
     only = {bcp.norm(x) for x in args.only.split(",") if x}

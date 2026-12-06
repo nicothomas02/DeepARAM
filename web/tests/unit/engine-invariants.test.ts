@@ -141,7 +141,8 @@ describe("engine regression suite (every champion, seeded games)", () => {
       const owned = new Set(input.game.items.map((i) => i % 10000));
       for (const t of out.tips) {
         if (t.kind === "sell") expect(owned.has(t.item!), `${at}: sells ${t.item} it doesn't own`).toBe(true);
-        if (t.kind === "anvil" || t.kind === "elixir") expect(out.next.length, at).toBe(0);
+        // a Stat Bonus or elixir before the build is done only when the next item can't come in time (fullBuildShop)
+        if ((t.kind === "anvil" || t.kind === "elixir") && out.next.length) expect(t.text, at).toMatch(/^That finishes your build|^Worth more now than its gold toward your build/);
       }
       if (out.rules.includes("converterItems") || out.rules.includes("leanIn") || out.rules.includes("augmentRush")) expect(input.taken.length, at).toBeGreaterThan(0);
     }

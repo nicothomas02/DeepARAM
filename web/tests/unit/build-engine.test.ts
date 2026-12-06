@@ -75,6 +75,8 @@ import {
   laterPicks,
   AUGMENT_ITEMS,
   TYPE_MIN,
+  minutesLeft,
+  consumablePick,
 } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 
@@ -156,15 +158,36 @@ describe("build engine", () => {
     expect(swaps([3265])).toEqual([3302, 3140]); // Fortified: armor first
   });
 
-  it("at full build, spends idle gold on a Stat Bonus, else the elixir of your damage type (fullBuildShop)", () => {
+  it("on death, buys the Stat Bonus and elixirs the simulator values most over the time left, per champion (fullBuildShop)", () => {
     const k2 = { ...kinds, recipes: { ...kinds.recipes, "2138": ["Elixir of Iron", 500, []], "2139": ["Elixir of Sorcery", 500, []], "2140": ["Elixir of Wrath", 500, []] } } as Kinds;
     const full = [3006, 3031, 3046, 3036, 3094, 6333];
-    const shop = (gold: number, level: number, items = full) => plan({ champ, kinds: k2, picks, fit, game: { champ: "Ashe", items, gold, level, dead: true }, taken: [] }).tips.filter((t) => t.kind === "anvil" || t.kind === "elixir").map((t) => t.item);
+    const shop = (gold: number, level: number, items = full, elixirs: number[] = [], who = "Ashe") => plan({ champ, kinds: k2, picks, fit, game: { champ: who, items, gold, level, dead: true, elixirs }, taken: [] }).tips.filter((t) => t.kind === "anvil" || t.kind === "elixir").map((t) => t.item);
+    // Ashe at 12 with her build done (about 8 minutes left): the Stat Bonus is the plan; an elixir's 3 minutes are
+    // charged the Stat Bonuses its gold pushes back (Nico 2026-12-06), so Iron only comes with gold to spare
     expect(shop(800, 12)).toEqual([220000]);
-    expect(shop(800, 8)).toEqual([2140]); // Stat Bonus needs level 9; Ashe is AD
-    expect(shop(600, 12)).toEqual([2140]);
+    expect(shop(1250, 12)).toEqual([220000, 2138]);
+    expect(shop(1000, 12)).toEqual([220000]);
+    // at 18 (under 2 minutes left) Wrath beats the anvil, and two elixirs beat both; one already running isn't offered again
+    expect(shop(2000, 18)).toEqual([2138, 2140]);
+    expect(shop(800, 18)).toEqual([2140]);
+    expect(shop(800, 18, full, [2140])).toEqual([2138]);
+    expect(shop(800, 8)).toEqual([]); // both need level 9
     expect(shop(400, 12)).toEqual([]);
-    expect(shop(800, 12, full.slice(0, 4))).toEqual([]); // build not done
+    // build not done (Nico 2026-12-06): each buy is charged what its gold would add later (the rest of the build, then Stat Bonuses).
+    // Ashe at 12: Iron's 3 minutes still win; the parts tip then buys with the 300 gold left
+    expect(shop(800, 12, full.slice(0, 4))).toEqual([2138]);
+    expect(shop(800, 9, full.slice(0, 3))).toEqual([220000]); // at 9, with most of the game left, the permanent stat wins
+    const mid = plan({ champ, kinds: k2, picks, fit, game: { champ: "Ashe", items: full.slice(0, 4), gold: 800, level: 12, dead: true }, taken: [] }).tips;
+    expect(mid.find((t) => t.kind === "elixir")?.text).toMatch(/^Worth more now than its gold toward your build: buy Elixir of Iron/);
+    expect(mid.filter((t) => t.kind === "buy").every((t) => !/\((\d+) gold\)/.test(t.text) || Number(/\((\d+) gold\)/.exec(t.text)![1]) <= 300)).toBe(true);
+    // Ahri at 12: her next item is worth more than any of them, so she saves
+    expect(shop(1250, 12, full.slice(0, 4), [], "Ahri")).toEqual([]);
+    // Soraka (ally buffs unmodeled) reads negative on every elixir: none, only the Stat Bonus once her build is done
+    expect(shop(1500, 18, full, [], "Soraka")).toEqual([220000]);
+    expect(minutesLeft(9)).toBeGreaterThan(minutesLeft(15));
+    expect(consumablePick([1, 1, 1, 1], 10, 1250)).toEqual([220000, 2138]);
+    expect(consumablePick([1, 1, 1, 0.5], 2, 1250)).toEqual([2138, 2139]);
+    expect(consumablePick([1, 1, 1, 1], 10, 1250, [], 0.01)).toEqual([220000]); // elixirs 3 < 5 their gold is worth; the anvil 10 > 7.5
   });
 
   it("lists situational items best DeepScore first (Nico 2026-11-24)", () => {

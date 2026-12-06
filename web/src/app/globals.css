@@ -7466,6 +7466,42 @@ html[data-view="detailed"] .wr-ci {
   white-space: normal;
 }
 
+/* Icon tiles and markers with a reason (components/TipButton.tsx): the title on mouse hover, this tip on focus or tap. */
+.tip-btn {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: help;
+}
+.tip-btn:focus::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 6;
+  width: max-content;
+  max-width: min(18rem, 80vw);
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--fg);
+  box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6);
+  font: 400 0.8125rem/1.45 var(--font-sans), system-ui, sans-serif;
+  text-align: left;
+  white-space: normal;
+}
+/* A marker shows its native title on hover; the drawn tip only on focus or tap, so the two never stack. */
+.est-mark.tip-btn:hover:not(:focus)::after {
+  content: none;
+}
+.tip-btn:focus:not(:focus-visible) {
+  outline: none;
+}
+
 /* Tap-to-open headings on long reading pages (components/ProseFold.tsx, phones only). */
 .fold-h {
   cursor: pointer;
@@ -7523,4 +7559,14 @@ html[data-view="detailed"] .wr-ci {
 .data-table td.aug-col .champ > img {
   transform: scale(1.35);
   clip-path: circle(37%);
+}
+/* A name under an icon (I18n.tsx NameWords): it wraps between words only; a word too long for its cell ends with an
+   ellipsis. */
+.name-words .w {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: top;
 }

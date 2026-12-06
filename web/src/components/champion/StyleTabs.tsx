@@ -1,58 +1,149 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { getParam } from "@/lib/url-state";
 import { T } from "@/components/I18n";
-import BuildBadges from "@/components/BuildBadges";
-import { ARCH_LABEL, STYLE_ICON } from "@/lib/build-labels";
+import DeepScore from "@/components/DeepScore";
+import TipButton, { Mark, MarkIcon, type TipPart } from "@/components/TipButton";
+import { STYLE_ICON } from "@/lib/build-labels";
 
-// Build style tabs on the champion card (lib/build-plan.ts styleCores): one tab per real style, e.g. Tank and AP
-// for Alistar-like champions. The server renders every panel; this only picks which one shows.
-// `whole`: the tabs switch the whole card (every tile), so each panel lays its tiles out like the card itself.
-// `param`: a link's ?<param>=<tab key> opens that tab (the Tier List's build rows link ?build=ap).
-export default function StyleTabs({ tabs, whole = false, param }: { tabs: { key: string; label: string; share: string; note?: string; badges?: string; style?: string | null; named?: boolean; panel: ReactNode }[]; whole?: boolean; param?: string }) {
+// Build style tabs on the champion card (lib/champion-page.ts builds). The server renders every panel; this only picks
+// which one shows. Each tab reads [style icon] [style name] [DeepScore ring] [share of games], with small focusable
+// markers for Recommended, niche and estimated (Nico 2026-12-05). A tab with two paths has a DeepBuild | Popular
+// toggle: DeepBuild (the default) is the best path by DeepScore, Popular the one most players build. Where the
+// simulator's path is only projected (real games too few to test it), the toggle reads DeepBuild | Projected instead.
+// `param`: a link's ?<param>=<tab key> opens that tab (the Tier List's build rows link ?build=ap); a tab's `keys` open it
+// too, and its popular key opens it on Popular (the old Recommended / Most popular tabs' ?build=recommended|popular).
+// Elements inside a panel with data-goto-build="<key>" switch to that tab (the "From other styles" situational items).
+export type BuildTab = {
+  key: string;
+  keys?: string[];
+  label: string;
+  style?: string | null;
+  score?: number;
+  share?: number;
+  marks?: { kind: string; parts: TipPart[] }[];
+  /** A projected playstyle: the simulator's best build for a style no player build covers (lib/fun-builds.ts). */
+  projected?: boolean;
+  panel: ReactNode;
+  /** The Popular side of the tab's DeepBuild | Popular toggle; no toggle without it. `projected`: the other side is the
+   *  simulator's untested path, so the button reads Projected with the estimated icon. */
+  popular?: { panel: ReactNode; key?: string; projected?: boolean };
+};
+
+export const BUILD_TAB_EVENT = "cp-build-tab";
+
+export default function StyleTabs({ tabs, param }: { tabs: BuildTab[]; param?: string }) {
   const [on, setOn] = useState(0);
+  const [popular, setPopular] = useState<Record<string, boolean>>({});
+  // Projected (simulator-only) tabs fold behind one "+N styles" button at the end of the bar (Nico 2026-12-06: "Fold
+  // them"); the open tab always shows, so a link or a "From other styles" tap to one opens the fold.
+  const [more, setMore] = useState(false);
+  const folded = tabs.filter((t) => t.projected).length;
+  const showMore = more || !!tabs[on]?.projected;
+  const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!param) return;
-    const i = tabs.findIndex((t) => t.key === getParam(param));
-    if (i >= 0) setOn(i);
+    const v = getParam(param);
+    if (!v) return;
+    const i = tabs.findIndex((t) => t.key === v || t.keys?.includes(v) || t.popular?.key === v);
+    if (i < 0) return;
+    setOn(i);
+    if (tabs[i].popular?.key === v) setPopular((p) => ({ ...p, [tabs[i].key]: true }));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- read once from the link
   }, [param]);
+  // Sections outside the tabs that follow the build (the card's augment box) listen for this.
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent(BUILD_TAB_EVENT, { detail: tabs[on]?.key }));
+  }, [on, tabs]);
+  const goto = (e: MouseEvent) => {
+    const k = (e.target as Element).closest?.("[data-goto-build]")?.getAttribute("data-goto-build");
+    const i = k ? tabs.findIndex((t) => t.key === k) : -1;
+    if (i < 0) return;
+    setOn(i);
+    root.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+  };
   return (
-    <div className="cp-style-tabs">
+    <div className="cp-style-tabs" ref={root} data-on={tabs[on]?.key} onClick={goto}>
       <div className="cp-style-tablist" role="tablist">
         {tabs.map((t, i) => (
-          <button key={t.key} type="button" role="tab" aria-selected={i === on} className={i === on ? "on" : undefined} onClick={() => setOn(i)}>
-            {t.style && STYLE_ICON[t.style] && (
-              // eslint-disable-next-line @next/next/no-img-element -- a 16px local icon
-              <img className="cp-tab-style" src={STYLE_ICON[t.style]} alt={ARCH_LABEL[t.style] ?? t.style} title={ARCH_LABEL[t.style] ?? t.style} width={16} height={16} />
-            )}
-            <T ns="champions">{t.label}</T>
-            {/* Most popular names its build type too (Nico 2026-12-05: "have most popular show build type name too"). */}
-            {t.named && t.style && (
-              <>
-                {" · "}
-                <T ns="champions">{ARCH_LABEL[t.style] ?? t.style}</T>
-              </>
-            )}
-            {t.badges && <BuildBadges badges={t.badges} />}{" "}
-            <small>
-              {t.share}
-              {t.note && (
-                <>
-                  {" "}
-                  <T ns="champions">{t.note}</T>
-                </>
+          <div key={t.key} className={`cp-tab${i === on ? " on" : ""}${t.projected ? " projected" : ""}`} data-style={t.style ?? undefined} hidden={t.projected && !showMore}>
+            <button type="button" role="tab" id={`build-tab-${t.key}`} aria-selected={i === on} aria-controls={`build-panel-${t.key}`} onClick={() => setOn(i)}>
+              {t.style && STYLE_ICON[t.style] && (
+                // eslint-disable-next-line @next/next/no-img-element -- a 16px local icon
+                <img className="cp-tab-style" src={STYLE_ICON[t.style]} alt="" width={16} height={16} />
               )}
-            </small>
-          </button>
+              <span className="cp-tab-name">
+                <T ns="champions">{t.label}</T>
+              </span>
+              {t.score !== undefined && <DeepScore value={t.score} static floor />}
+              {t.share !== undefined && <small className="cp-tab-share">{fmtShare(t.share)}</small>}
+            </button>
+            {(t.marks ?? []).map((m) => (
+              <Mark key={m.kind} kind={m.kind} parts={m.parts} />
+            ))}
+          </div>
         ))}
+        {folded > 0 && (
+          <div className="cp-tab cp-tab-more">
+            <button
+              type="button"
+              aria-expanded={showMore}
+              aria-controls={tabs.filter((t) => t.projected).map((t) => `build-tab-${t.key}`).join(" ")}
+              onClick={() => {
+                if (showMore && tabs[on]?.projected) setOn(0);
+                setMore(!showMore);
+              }}
+            >
+              <MarkIcon kind="estimated" />
+              <span aria-hidden="true">{showMore ? "−" : "+"}</span>
+              <T ns="champions" v={{ n: folded }}>{"{n} styles"}</T>
+            </button>
+          </div>
+        )}
       </div>
-      {tabs.map((t, i) => (
-        <div key={t.key} role="tabpanel" hidden={i !== on} className={whole ? "cp-style-panel cp-style-whole" : "cp-style-panel"}>
-          {t.panel}
-        </div>
-      ))}
+      {tabs.map((t, i) => {
+        const pop = !!t.popular && !!popular[t.key];
+        return (
+          <div key={t.key} id={`build-panel-${t.key}`} role="tabpanel" aria-labelledby={`build-tab-${t.key}`} hidden={i !== on} className="cp-style-panel cp-style-whole">
+            {t.popular && (
+              <div className="cp-path-toggle" role="group" aria-label={t.popular.projected ? "DeepBuild | Projected" : "DeepBuild | Popular"}>
+                <TipButton named className={pop ? undefined : "on"} pressed={!pop} parts={[{ t: "Best by DeepScore, checked in real games and the simulator." }]} onClick={() => setPopular((p) => ({ ...p, [t.key]: false }))}>
+                  DeepBuild
+                </TipButton>
+                {t.popular.projected ? (
+                  <TipButton named className={pop ? "on cp-path-projected" : "cp-path-projected"} pressed={pop} parts={[{ t: "The simulator's path, not tested in real games yet." }]} onClick={() => setPopular((p) => ({ ...p, [t.key]: true }))}>
+                    <MarkIcon kind="estimated" />
+                    <T ns="champions">Projected</T>
+                  </TipButton>
+                ) : (
+                  <TipButton named className={pop ? "on" : undefined} pressed={pop} parts={[{ t: "What most players build." }]} onClick={() => setPopular((p) => ({ ...p, [t.key]: true }))}>
+                    <T ns="champions">Popular</T>
+                  </TipButton>
+                )}
+              </div>
+            )}
+            {t.popular ? (
+              <>
+                <div className="cp-path" hidden={pop}>
+                  {t.panel}
+                </div>
+                <div className="cp-path" hidden={!pop}>
+                  {t.popular.panel}
+                </div>
+              </>
+            ) : (
+              t.panel
+            )}
+          </div>
+        );
+      })}
     </div>
   );
+}
+
+/** A tab's share of games: whole percent, one decimal under 10%, "<1%" under 1%. */
+function fmtShare(s: number): string {
+  const p = s * 100;
+  return p < 1 ? "<1%" : p < 10 ? `${p.toFixed(1)}%` : `${Math.round(p)}%`;
 }

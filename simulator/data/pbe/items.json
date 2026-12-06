@@ -631,14 +631,19 @@
     "mana": 500
    },
    "effects": {
-    "awe_ad_max_mana": 0.02
+    "awe_ad_max_mana": 0.02,
+    "timed_every": 8,
+    "timed_max": 40,
+    "timed_mana": 9,
+    "timed_from_minute": 0
    },
    "confidence": "approx",
    "groups": [
     "TearItems",
     "{29affd88}"
    ],
-   "note": "Mana Charge stacks aren't counted (only the item's own mana); its Muramana counts the full mana"
+   "transforms_into": "muramana",
+   "note": "Mana Charge (game files: ManaPerCharge, a charge every ManaChargeAmmoCD s, MaxMana; the wiki doubles it on champion targets) counted as one champion charge every 8 s from minute 0 (the Tear is in the starting items of 77% of archived Manamune buyers); a player who casts less often stacks slower. At MaxMana it is its Muramana (it transforms), so a fight at or past that minute uses the Muramana"
   },
   "black_cleaver": {
    "id": 3071,
@@ -1471,7 +1476,11 @@
     "mana": 600
    },
    "effects": {
-    "awe_ap_bonus_mana": 0.01
+    "awe_ap_bonus_mana": 0.01,
+    "timed_every": 8,
+    "timed_max": 24,
+    "timed_mana": 15,
+    "timed_from_minute": 0
    },
    "confidence": "approx",
    "groups": [
@@ -1479,7 +1488,8 @@
     "TearItems",
     "{2bb000ae}"
    ],
-   "note": "Mana Charge stacks aren't counted (only the item's own mana); its Seraph's counts the full mana"
+   "transforms_into": "seraphs",
+   "note": "Mana Charge (game files: ManaPerCharge, a charge every ManaChargeAmmoCD s, MaxMana; the wiki doubles it on champion targets) counted as one champion charge every 8 s from minute 0 (the Tear is in the starting items of 61% of archived Archangel's buyers); a player who casts less often stacks slower. At MaxMana it is its Seraph's Embrace (it transforms), so a fight at or past that minute uses the Seraph's Embrace"
   },
   "cosmic_drive": {
    "id": 4629,
@@ -1721,7 +1731,8 @@
    "stats": {
     "hp": 400,
     "mr": 40,
-    "ah": 10
+    "ah": 10,
+    "hp_regen": 1
    },
    "effects": {
     "aura_flat": 15,
@@ -1741,7 +1752,8 @@
     "tank"
    ],
    "stats": {
-    "hp": 1300
+    "hp": 1300,
+    "hp_regen": 1
    },
    "effects": {
     "heartsteel_flat": 70,
@@ -1760,13 +1772,17 @@
     "tank"
    ],
    "stats": {
-    "hp": 1000
+    "hp": 1000,
+    "hp_regen": 1
    },
    "effects": {
-    "item_hp_amp": 0.12
+    "item_hp_amp": 0.12,
+    "warmog_regen": 0.03,
+    "warmog_min_bonus_hp": 2000,
+    "warmog_delay": 8
    },
    "confidence": "approx",
-   "note": "Warmog's Heart counted (+12% Health from items); the out-of-combat regeneration isn't"
+   "note": "Warmog's Vitality (+12% Health from items) and Warmog's Heart (1.5% max Health every 0.5 s with 2,000 bonus Health from any source, 8 s after champion damage; tools/build_items.py) are modeled, with the item's +100% base health regen"
   },
   "thornmail": {
    "id": 3075,
@@ -1859,7 +1875,8 @@
    ],
    "stats": {
     "hp": 400,
-    "mr": 80
+    "mr": 80,
+    "hp_regen": 1
    },
    "effects": {
     "magic_shield_own_hp": 0.15
@@ -1878,7 +1895,8 @@
    "stats": {
     "hp": 400,
     "mr": 50,
-    "ah": 10
+    "ah": 10,
+    "hp_regen": 1
    },
    "effects": {
     "healing_received": 0.25
@@ -2077,10 +2095,14 @@
    },
    "effects": {
     "heal_shield_power": 0.12,
-    "as_per_hsp": 1.2
+    "as_per_hsp": 1.2,
+    "pepper_heal_flat_l1": 15,
+    "pepper_heal_flat_l18": 45,
+    "pepper_heal_bonus_ad": 0.1,
+    "pepper_heal_ap": 0.07
    },
    "confidence": "approx",
-   "note": "Mayhem's copy; Effervescence counted, Peppermint's ally heal isn't"
+   "note": "Mayhem's copy; Effervescence counted; Peppermint's on-hit ally heal counts as heal_shield_out and as an ally heal (allies aren't simulated)"
   },
   "endless_hunger": {
    "id": 2517,
@@ -2201,14 +2223,19 @@
     "mana": 500
    },
    "effects": {
-    "awe_hp_bonus_mana": 0.15
+    "awe_hp_bonus_mana": 0.15,
+    "timed_every": 8,
+    "timed_max": 40,
+    "timed_mana": 9,
+    "timed_from_minute": 0
    },
    "confidence": "approx",
    "groups": [
     "TearItems",
     "{9d42d534}"
    ],
-   "note": "Mana Charge stacks aren't counted (only the item's own mana); its Fimbulwinter counts the full mana"
+   "transforms_into": "fimbulwinter",
+   "note": "Mana Charge (game files: ManaPerCharge, a charge every ManaChargeAmmoCD s, MaxMana; the wiki doubles it on champion targets) counted as one champion charge every 8 s from minute 0 (the Tear is in the starting items of 77% of archived Winter's Approach buyers); a player who casts less often stacks slower. At MaxMana it is its Fimbulwinter (it transforms), so a fight at or past that minute uses the Fimbulwinter"
   },
   "dawncore": {
    "id": 6621,
@@ -2282,7 +2309,8 @@
    "stats": {
     "hp": 200,
     "armor": 40,
-    "ah": 10
+    "ah": 10,
+    "hp_regen": 1
    },
    "effects": {},
    "confidence": "verified",
@@ -2500,14 +2528,19 @@
    },
    "effects": {
     "heal_shield_power": 0.08,
-    "hsp_pct_per_bonus_mana": 0.005
+    "hsp_pct_per_bonus_mana": 0.005,
+    "timed_every": 8,
+    "timed_max": 45,
+    "timed_mana": 8,
+    "timed_from_minute": 0
    },
    "confidence": "approx",
    "groups": [
     "TearItems",
     "{f842a497}"
    ],
-   "note": "Mana Charge stacks aren't counted (only the item's own mana); Harmony counted from that mana"
+   "transforms_into": "diadem_of_songs",
+   "note": "Mana Charge (game files: ManaPerCharge, a charge every ManaChargeAmmoCD s, MaxMana; the wiki doubles it on champion targets) counted as one champion charge every 8 s from minute 0 (it is built from the Tear, bought at the start by most Tear-item buyers; none in the archive bought it); a player who casts less often stacks slower. At MaxMana it is its Diadem of Songs (it transforms), so a fight at or past that minute uses the Diadem of Songs; Harmony counted from that mana"
   },
   "boots_t1": {
    "id": 1001,
@@ -2712,7 +2745,8 @@
    "roles": [],
    "stats": {
     "hp": 200,
-    "mr": 35
+    "mr": 35,
+    "hp_regen": 1
    },
    "effects": {},
    "confidence": "verified"
@@ -3086,7 +3120,8 @@
    "cost": 800,
    "roles": [],
    "stats": {
-    "hp": 200
+    "hp": 200,
+    "hp_regen": 1
    },
    "effects": {},
    "confidence": "verified"
@@ -3321,7 +3356,9 @@
    "slot": "component",
    "cost": 300,
    "roles": [],
-   "stats": {},
+   "stats": {
+    "hp_regen": 1
+   },
    "effects": {},
    "confidence": "verified"
   },
@@ -3443,7 +3480,8 @@
     "ah": 20,
     "lifesteal": 0.1,
     "mana": 200,
-    "mana_regen": 1
+    "mana_regen": 1,
+    "hp_regen": 0.5
    },
    "effects": {
     "ms_pct": 0.1
@@ -3516,7 +3554,8 @@
     "hp": 1000,
     "armor": 100,
     "mr": 80,
-    "ah": 25
+    "ah": 25,
+    "hp_regen": 2
    },
    "effects": {
     "aura_flat": 20,

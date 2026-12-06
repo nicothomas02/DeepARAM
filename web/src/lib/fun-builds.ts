@@ -69,15 +69,20 @@ function all(): FunChampion[] {
   return cache;
 }
 
-/** A champion's other playstyles for its page, highest ceiling first (empty when none were simulated). */
-export const championPlaystyles = (alias: string): FunStyle[] => all().find((c) => c.alias === alias)?.styles ?? [];
+/** A verdict's label (fun-builds namespace). */
+export const VERDICT_LABEL: Record<Verdict, string> = {
+  "high-ceiling": "High ceiling",
+  close: "Close at its best",
+  behind: "Behind even at its best",
+  tech: "Simulator rates it higher",
+  unrated: "Not compared",
+};
+const VERDICT_RANK: Verdict[] = ["high-ceiling", "close", "tech", "behind", "unrated"];
 
-/** The Tier List's Fun builds: playstyles behind on average whose best matchups reach or beat the usual build. */
-export function funBuilds(): (FunStyle & { alias: string; name: string })[] {
-  return all()
-    .flatMap((c) => c.styles.filter((s) => s.verdict === "high-ceiling" || (s.verdict === "close" && s.best >= 0)).map((s) => ({ ...s, alias: c.alias, name: c.name })))
-    .sort((a, b) => b.best - a.best);
-}
+/** A champion's other playstyles, each a projected build tab on its page (Nico 2026-12-06: fun builds and More
+ *  playstyles moved into the build tabs): highest ceiling first, then the best matchups' gain. */
+export const championPlaystyles = (alias: string): FunStyle[] =>
+  [...(all().find((c) => c.alias === alias)?.styles ?? [])].sort((a, b) => VERDICT_RANK.indexOf(a.verdict) - VERDICT_RANK.indexOf(b.verdict) || b.best - a.best);
 
 /** "+4.9%" / "−15.6%" with a real minus sign. */
 export const signedPct = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}%`;

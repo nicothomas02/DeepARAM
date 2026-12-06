@@ -235,7 +235,12 @@ NOTES = {
 
 # GameCalculation stat parts: (mStat, mStatFormula) -> amount key (formula 0 total, 2 bonus).
 STAT_PARTS = {(0, 0): "ap", (0, 2): "ap", (2, 0): "ad", (2, 2): "bonus_ad", (12, 0): "own_hp", (12, 2): "bonus_hp",
-              (1, 2): "bonus_armor", (6, 2): "bonus_mr"}
+              (1, 2): "bonus_armor", (6, 2): "bonus_mr",
+              # 29 lethality (build_champion_pool.STAT, Pyke R); 22 flat magic penetration, inferred: it sits beside
+              # lethality with twice its coefficient in one augment and equal in Totentanz's heal
+              (29, 0): "lethality", (22, 0): "magic_pen",
+              # 34 Heal and Shield Power (Sword of Blossoming Dawn's TotalAS: ASPerHS per point of it)
+              (34, 0): "hsp"}
 
 
 def breakpoints_at(p, level):
@@ -420,8 +425,9 @@ def main():
     args = ap.parse_args()
 
     meta = fetch(CONTENT_METADATA, args.cache, "content-metadata.json", True)
-    kiwi = fetch(KIWI_BIN, args.cache, "kiwi.bin.json", args.refresh)
-    names = {a["id"]: a for a in fetch(AUGMENT_LIST, args.cache, "cherry-augments.json", args.refresh)}
+    cache = os.path.join(args.cache, "builds", meta["version"].split("+")[0])  # keyed by the full build: never an older build's files
+    kiwi = fetch(KIWI_BIN, cache, "kiwi.bin.json", args.refresh)
+    names = {a["id"]: a for a in fetch(AUGMENT_LIST, cache, "cherry-augments.json", args.refresh)}
     patch = meta.get("version", "?")
     print(f"{'PBE' if PBE else 'live'} patch {patch}")
 
