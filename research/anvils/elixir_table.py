@@ -42,6 +42,9 @@ for f in sorted(glob.glob(os.path.join(arch, "timelines", "*.json.gz"))):
 
 sim = json.load(open(os.path.join(HERE, "sim-elixir-values.json")))
 nxt = json.load(open(os.path.join(HERE, "next-item-values.json")))["champions"]
+# twice the 90th-percentile swing of one 600-trial comparison (1.5%, simNoise in the build engine's rules), the elixir
+# runs being 2 seeds x 300 trials
+NOISE_PCT = 3.0
 cost = {k: v.get("cost") for k, v in json.load(open(os.path.join(ROOT, "simulator", "data", "items.json")))["items"].items()}
 
 
@@ -55,13 +58,21 @@ champs = {}
 for c, lv in sorted(sim["champions"].items()):
     champs[c] = {}
     for L, v in sorted(lv.items(), key=lambda x: int(x[0])):
-        row = [round(v["elixirs"][i]["value"], 3) for i in ("2138", "2139", "2140")] + [round(v["anvil_ev"]["value"], 3)]
+        el = v["elixirs"]
+        # noise bar: an elixir counts only where the simulator sees it move damage or survival by NOISE_PCT or more; below
+        # that its calibrated value is noise or a role weight's sign (support's damage weight is negative, mage's time
+        # alive too), which made Wrath's 1.4% damage the best elixir on AP Morgana (Nico 2026-12-06: "Wrath was
+        # recommended for Morgana"). None = never bought.
+        def worth(i):
+            return el[i]["value"] if max(el[i]["dmg_pct"], el[i]["ehp_pct"]) >= NOISE_PCT else None
+        row = [(None if worth(i) is None else round(worth(i), 3)) for i in ("2138", "2139", "2140")] + [round(v["anvil_ev"]["value"], 3)]
         k = per_k(c, L)
         champs[c][L] = row + ([k] if k is not None else [])
 out = {
     "note": "Per champion and level: [Iron, Sorcery, Wrath, Stat Anvil, next item per 1,000 gold] value per fight (shared calibration units); an "
             "elixir's lasts 3 minutes, the anvil's for the rest of the game. minutesLeft: mean minutes left once a level "
-            "is reached; gpm: median gold per minute at a level (owner archive, %d games). research/anvils/elixir_table.py." % len(glob.glob(os.path.join(arch, "timelines", "*.json.gz"))),
+            "is reached; gpm: median gold per minute at a level (owner archive, %d games). An elixir the simulator sees move damage and survival by under "
+            "3%% is null (never bought). research/anvils/elixir_table.py." % len(glob.glob(os.path.join(arch, "timelines", "*.json.gz"))),
     "minutesLeft": {str(L): round(statistics.mean(v), 2) for L, v in sorted(left.items()) if 6 <= L <= 18},
     "gpm": {str(L): round(statistics.median(v)) for L, v in sorted(gpm.items()) if 6 <= L <= 18},
     "champions": champs,

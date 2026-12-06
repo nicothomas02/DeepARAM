@@ -77,6 +77,7 @@ import {
   TYPE_MIN,
   minutesLeft,
   consumablePick,
+  CONVERTER_TIMING,
 } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 
@@ -533,10 +534,18 @@ describe("build engine", () => {
     if (!onCard) expect(o.rules.some((r) => r === "converterTiming" || r === "augmentItemsEarly")).toBe(true);
     const lb = o.path.findIndex((x) => itemId(x.icon) === 3100);
     if (lb >= 0) expect(o.why[lb]).toMatch(onCard ? /With Ethereal Weapon/ : /With Ethereal Weapon, \d+% of players build Lich Bane/);
-    // ADAPt: its holders finish Manamune and Hextech Gunblade more, but not earlier, so neither is pushed into the core
-    // (augmentItemsEarly, Nico 2026-11-28: no Manamune unless it improves the build at that point)
-    expect(core([1205]).some((i) => CONVERTERS["1205"].items.includes(i))).toBe(false);
-    expect(run([1205]).rules).toContain("augmentItemsEarly");
+    // ADAPt: its holders finish Manamune and Hextech Gunblade more, but not earlier; Nico chose 2026-12-06 to follow the
+    // simulator's slot anyway (simConverterSlot): on Orianna Manamune pays from the 3rd item, so it joins the core there
+    const ad = run([1205]);
+    expect(ad.rules).toContain("simConverterSlot");
+    expect(core([1205])).toContain(3004);
+    expect(ad.path.filter((x) => !(k.boots ?? []).includes(itemId(x.icon)!)).findIndex((x) => itemId(x.icon) === 3004) + 1).toBe(CONVERTER_TIMING["1205"].orianna["3004"].slot);
+    RULES.simConverterSlot.on = false;
+    try {
+      // without it, the holders-build-it-earlier check keeps both out (augmentItemsEarly, Nico 2026-11-28)
+      expect(core([1205]).some((i) => CONVERTERS["1205"].items.includes(i))).toBe(false);
+      expect(run([1205]).rules).toContain("augmentItemsEarly");
+    } finally { RULES.simConverterSlot.on = true; }
     // Jeweled Gauntlet: Infinity Edge isn't built earlier by its holders either, with or without ADAPt
     expect(core([1048])).not.toContain(3031);
     // with ADAPt it's an augment swap (Jeweled Gauntlet + ADAPt, Nico 2026-11-24), placed after the core
@@ -597,7 +606,7 @@ describe("build engine", () => {
     expect(hits).toEqual([]);
   }, 60_000);
 
-  it("ADAPt never pushes Manamune or Muramana into a mage's core (augmentItemsEarly, Nico 2026-11-28)", async () => {
+  it("ADAPt puts Manamune or Muramana into a mage's core only from the simulator's slot (augmentItemsEarly 2026-11-28, simConverterSlot 2026-12-06)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
     const magic = champs.filter((c) => (Object.entries(k.champions).find(([a]) => a.toLowerCase() === c.id.toLowerCase())?.[1] ?? 0) > 0.5);
@@ -606,8 +615,15 @@ describe("build engine", () => {
     for (const c of magic) for (const aug of [1205, 205]) {
       const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: c.id, items: [] }, taken: [aug] });
       const own = new Set([c, ...(c.builds ?? [])].flatMap((b) => [...(b?.items ?? []), ...(b?.rest ?? [])]).map((x) => itemId(x.icon)));
-      // only where the champion's own build doesn't already have it
-      if (p.path.slice(0, p.coreLen).some((x) => [3004, 3042].includes(itemId(x.icon)!) && !own.has(itemId(x.icon)!))) hits.push(`${c.id} ${aug}`);
+      // only where the champion's own build doesn't already have it, and with ADAPt not before the slot from which the
+      // simulator says it pays (Nico chose to follow the simulator for ADAPt, 2026-12-06)
+      const legs = p.path.filter((x) => !(k.boots ?? []).includes(itemId(x.icon)!));
+      for (const [j, x] of legs.entries()) {
+        const id = itemId(x.icon)!;
+        if (![3004, 3042].includes(id) || own.has(id) || !p.path.slice(0, p.coreLen).includes(x)) continue;
+        const slot = aug === 1205 ? CONVERTER_TIMING["1205"]?.[c.id.toLowerCase()]?.["3004"]?.slot : null;
+        if (!slot || j + 1 < slot) hits.push(`${c.id} ${aug}`);
+      }
     }
     expect(hits).toEqual([]);
   }, 60_000);
