@@ -2505,7 +2505,11 @@ button.cp-avoid-tag {
   background: var(--accent-soft, rgba(127, 127, 255, 0.18));
   border-color: var(--accent, #7f7fff);
 }
-.cp-style-tablist .cp-tab > button[role="tab"] {
+.cp-style-tablist .cp-tab[hidden] {
+  display: none;
+}
+.cp-style-tablist .cp-tab > button[role="tab"],
+.cp-style-tablist .cp-tab-more > button {
   font: inherit;
   font-size: 14px;
   color: inherit;
@@ -2875,6 +2879,17 @@ button.cp-avoid-tag {
   }
 }
 /* Projected playstyle tabs (lib/fun-builds.ts): quieter than the players' builds until opened. */
+.cp-style-tablist .cp-tab-more {
+  padding-right: 0;
+  color: var(--muted);
+}
+.cp-style-tablist .cp-tab-more > button {
+  padding-right: 0.75rem;
+  gap: 0.3rem;
+}
+.cp-style-tablist .cp-tab-more > button[aria-expanded="true"] {
+  color: var(--fg);
+}
 .cp-style-tablist .cp-tab.projected:not(.on) {
   color: var(--muted);
 }

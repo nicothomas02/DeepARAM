@@ -481,5 +481,6 @@
  "AP-heavy teams": "AP为主的阵容",
  "Not compared": "未比较",
  "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "模拟器无法以同样方式优化常规出装，没有同等条件的对比对象",
- "Best matchups: the 5% of enemy teams that suit the build most.": "最佳对局：最适合该出装的5%敌方阵容。"
+ "Best matchups: the 5% of enemy teams that suit the build most.": "最佳对局：最适合该出装的5%敌方阵容。",
+ "{n} styles": "{n} 种玩法"
 }

@@ -481,5 +481,6 @@
  "AP-heavy teams": "AP中心のチーム",
  "Not compared": "比較なし",
  "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "シミュレーターは通常ビルドを同じ方法で最適化できないため、同条件で比較できるものがありません",
- "Best matchups: the 5% of enemy teams that suit the build most.": "得意な対面：ビルドに最も合う上位5%の敵チーム。"
+ "Best matchups: the 5% of enemy teams that suit the build most.": "得意な対面：ビルドに最も合う上位5%の敵チーム。",
+ "{n} styles": "{n}スタイル"
 }

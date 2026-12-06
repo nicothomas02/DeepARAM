@@ -452,5 +452,6 @@
  "AP-heavy teams": "AP 위주 팀",
  "Not compared": "비교 안 함",
  "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "시뮬레이터가 일반 빌드를 같은 방식으로 최적화할 수 없어 같은 조건으로 비교할 대상이 없습니다",
- "Best matchups: the 5% of enemy teams that suit the build most.": "최고의 상대: 빌드에 가장 잘 맞는 상위 5% 적 팀."
+ "Best matchups: the 5% of enemy teams that suit the build most.": "최고의 상대: 빌드에 가장 잘 맞는 상위 5% 적 팀.",
+ "{n} styles": "{n}개 스타일"
 }

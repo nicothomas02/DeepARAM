@@ -452,5 +452,6 @@
  "AP-heavy teams": "команд с большим AP",
  "Not compared": "Без сравнения",
  "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "Симулятор не может так же настроить обычную сборку, поэтому сравнить не с чем на равных",
- "Best matchups: the 5% of enemy teams that suit the build most.": "Лучшие матчапы: 5% вражеских команд, против которых сборка сильнее всего."
+ "Best matchups: the 5% of enemy teams that suit the build most.": "Лучшие матчапы: 5% вражеских команд, против которых сборка сильнее всего.",
+ "{n} styles": "Стилей: {n}"
 }

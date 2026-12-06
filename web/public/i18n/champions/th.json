@@ -452,5 +452,6 @@
  "AP-heavy teams": "ทีมที่เน้น AP",
  "Not compared": "ไม่ได้เปรียบเทียบ",
  "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "ตัวจำลองปรับบิลด์ปกติแบบเดียวกันไม่ได้ จึงไม่มีสิ่งที่เทียบกันได้อย่างเท่าเทียม",
- "Best matchups: the 5% of enemy teams that suit the build most.": "แมตช์อัพที่ดีที่สุด: 5% ของทีมศัตรูที่เข้าทางบิลด์มากที่สุด"
+ "Best matchups: the 5% of enemy teams that suit the build most.": "แมตช์อัพที่ดีที่สุด: 5% ของทีมศัตรูที่เข้าทางบิลด์มากที่สุด",
+ "{n} styles": "{n} สไตล์"
 }

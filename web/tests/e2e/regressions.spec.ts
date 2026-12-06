@@ -326,17 +326,35 @@ test("champion build tabs: Items 4 to 6 follow the Full build, names wrap betwee
 });
 
 // Nico 2026-12-06: fun builds and More playstyles moved into the build tabs. A playstyle no tab covers is a projected tab
-// after the players' ones, with the simulator's items, augments and anvils; the Tier List has no Fun builds tab.
-test("champion build tabs: other playstyles are projected tabs, not a Tier List tab", async ({ page }) => {
+// after the players' ones, with the simulator's items, augments and anvils, folded behind one "+N styles" button ("Fold
+// them") that opens by tap or keyboard; the Tier List has no Fun builds tab.
+test("champion build tabs: other playstyles are projected tabs behind +N styles, not a Tier List tab", async ({ page }) => {
   await page.goto("/champions/Zeri");
   await expect(page.locator("#more-playstyles")).toHaveCount(0);
   const tab = page.locator(".cp-style-tablist .cp-tab.projected").first();
+  const fold = page.locator(".cp-style-tablist .cp-tab-more > button");
+  await expect(tab).toBeHidden();
+  await expect(fold).toHaveAttribute("aria-expanded", "false");
+  await expect(fold).toContainText(String(await page.locator(".cp-style-tablist .cp-tab.projected").count()));
+  await fold.focus();
+  await page.keyboard.press("Enter");
+  await expect(fold).toHaveAttribute("aria-expanded", "true");
   await expect(tab).toBeVisible();
   await tab.getByRole("tab").click();
   const panel = page.locator("[role=tabpanel]:visible");
   await expect(panel.locator(".cp-fun .cp-buy-order > li")).toHaveCount(6);
   await expect(panel.locator(".cp-fun-augs .tip-btn")).not.toHaveCount(0);
   await expect(panel.locator(".cp-fun-nums")).toBeVisible();
+  // Folding again goes back to the players' first tab.
+  await fold.click();
+  await expect(fold).toHaveAttribute("aria-expanded", "false");
+  await expect(tab).toBeHidden();
+  await expect(page.locator(".cp-style-tablist .cp-tab.on")).not.toHaveClass(/projected/);
+  // A link to a projected tab opens the fold on it.
+  const key = (await tab.getByRole("tab").getAttribute("id"))!.replace("build-tab-", "");
+  await page.goto(`/champions/Zeri?build=${key}`);
+  await expect(page.locator(".cp-style-tablist .cp-tab-more > button")).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator(".cp-style-tablist .cp-tab.on.projected")).toBeVisible();
   await page.goto("/tier-list");
   await expect(page.locator("#tab-champions")).toBeVisible();
   await expect(page.locator("#tab-fun-builds")).toHaveCount(0);

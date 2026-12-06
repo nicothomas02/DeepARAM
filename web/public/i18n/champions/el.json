@@ -452,5 +452,6 @@
  "AP-heavy teams": "ομάδες με πολύ AP",
  "Not compared": "Χωρίς σύγκριση",
  "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "Ο προσομοιωτής δεν μπορεί να βελτιστοποιήσει το συνηθισμένο build με τον ίδιο τρόπο, οπότε δεν υπάρχει κάτι αντίστοιχο για σύγκριση",
- "Best matchups: the 5% of enemy teams that suit the build most.": "Καλύτερες αναμετρήσεις: το 5% των αντίπαλων ομάδων που ταιριάζουν περισσότερο στο build."
+ "Best matchups: the 5% of enemy teams that suit the build most.": "Καλύτερες αναμετρήσεις: το 5% των αντίπαλων ομάδων που ταιριάζουν περισσότερο στο build.",
+ "{n} styles": "{n} στιλ"
 }

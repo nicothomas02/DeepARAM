@@ -36,6 +36,11 @@ export const BUILD_TAB_EVENT = "cp-build-tab";
 export default function StyleTabs({ tabs, param }: { tabs: BuildTab[]; param?: string }) {
   const [on, setOn] = useState(0);
   const [popular, setPopular] = useState<Record<string, boolean>>({});
+  // Projected (simulator-only) tabs fold behind one "+N styles" button at the end of the bar (Nico 2026-12-06: "Fold
+  // them"); the open tab always shows, so a link or a "From other styles" tap to one opens the fold.
+  const [more, setMore] = useState(false);
+  const folded = tabs.filter((t) => t.projected).length;
+  const showMore = more || !!tabs[on]?.projected;
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!param) return;
@@ -62,7 +67,7 @@ export default function StyleTabs({ tabs, param }: { tabs: BuildTab[]; param?: s
     <div className="cp-style-tabs" ref={root} data-on={tabs[on]?.key} onClick={goto}>
       <div className="cp-style-tablist" role="tablist">
         {tabs.map((t, i) => (
-          <div key={t.key} className={`cp-tab${i === on ? " on" : ""}${t.projected ? " projected" : ""}`} data-style={t.style ?? undefined}>
+          <div key={t.key} className={`cp-tab${i === on ? " on" : ""}${t.projected ? " projected" : ""}`} data-style={t.style ?? undefined} hidden={t.projected && !showMore}>
             <button type="button" role="tab" id={`build-tab-${t.key}`} aria-selected={i === on} aria-controls={`build-panel-${t.key}`} onClick={() => setOn(i)}>
               {t.style && STYLE_ICON[t.style] && (
                 // eslint-disable-next-line @next/next/no-img-element -- a 16px local icon
@@ -79,6 +84,23 @@ export default function StyleTabs({ tabs, param }: { tabs: BuildTab[]; param?: s
             ))}
           </div>
         ))}
+        {folded > 0 && (
+          <div className="cp-tab cp-tab-more">
+            <button
+              type="button"
+              aria-expanded={showMore}
+              aria-controls={tabs.filter((t) => t.projected).map((t) => `build-tab-${t.key}`).join(" ")}
+              onClick={() => {
+                if (showMore && tabs[on]?.projected) setOn(0);
+                setMore(!showMore);
+              }}
+            >
+              <MarkIcon kind="estimated" />
+              <span aria-hidden="true">{showMore ? "−" : "+"}</span>
+              <T ns="champions" v={{ n: folded }}>{"{n} styles"}</T>
+            </button>
+          </div>
+        )}
       </div>
       {tabs.map((t, i) => {
         const pop = !!t.popular && !!popular[t.key];
