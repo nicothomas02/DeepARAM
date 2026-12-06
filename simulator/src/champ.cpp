@@ -2090,7 +2090,8 @@ private:
         attackRate_ = rules_.realistic < 0.5                 ? 1.0
                     : get(ch_.kitEffects, "attack_rate") > 0 ? std::clamp(get(ch_.kitEffects, "attack_rate"), 0.05, 1.0)
                     : casterKit_ ? rules_.casterAttackRate : ch_.ranged ? rules_.rangedAttackRate : 1.0;
-        rangedGap_ = rules_.realistic >= 0.5 && ch_.ranged && !casterKit_ ? rules_.rangedAttackGap : 0.0;
+        // Not on the training dummy: it stands still, so there is nothing to kite (the practice-dummy DPS stays as it was).
+        rangedGap_ = rules_.realistic >= 0.5 && ch_.ranged && !casterKit_ && !sc_.fixedTarget ? rules_.rangedAttackGap : 0.0;
         hasGrit_ = std::any_of(ch_.abilities.begin(), ch_.abilities.end(), [](const Ability& ab) { return ab.gritCap > 0; });
         shrink_ = get(fx_, "shrink");
         rWindowAmp_ = get(fx_, "r_window_amp");
