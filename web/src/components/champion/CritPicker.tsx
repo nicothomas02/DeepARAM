@@ -7,6 +7,7 @@ import type { ChampionBuildData } from "@/lib/champion-build";
 import type { CritSlot } from "@/lib/crit-build";
 import { ANVIL_CRIT, AUGMENT_CRIT, critOf, MAX_AUGMENTS, MAX_SHARDS, STAT_ANVIL } from "@/lib/crit-amounts";
 import { critSellRanks } from "@/lib/crit-sell";
+import { ANVIL_ICON } from "@/lib/build-labels";
 
 // The card's crit picker: add crit from augments in the champion's pool and from Stat Anvil shards, and the path
 // above re-plans with the apps' build engine (lib/crit-build.ts). Past 100% crit the engine keeps a crit item only
@@ -15,7 +16,6 @@ import { critSellRanks } from "@/lib/crit-sell";
 
 const NS = "champions";
 const CRIT_ICON = "/assets/ux/floatingtext/criticon.png";
-const ANVIL_ICON = "/assets/cd/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/220000_statanvil.png";
 
 // One load per champion, shared by the card's style tabs.
 const data = new Map<string, Promise<ChampionBuildData | null>>();

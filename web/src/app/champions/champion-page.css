@@ -2505,7 +2505,11 @@ button.cp-avoid-tag {
   background: var(--accent-soft, rgba(127, 127, 255, 0.18));
   border-color: var(--accent, #7f7fff);
 }
-.cp-style-tablist .cp-tab > button[role="tab"] {
+.cp-style-tablist .cp-tab[hidden] {
+  display: none;
+}
+.cp-style-tablist .cp-tab > button[role="tab"],
+.cp-style-tablist .cp-tab-more > button {
   font: inherit;
   font-size: 14px;
   color: inherit;
@@ -2775,13 +2779,13 @@ button.cp-avoid-tag {
   }
 }
 /* A tip in a row of icons or a heading opens under the whole row, so it never runs off a phone's edge. */
-:is(.cp-sit-grid, .cp-unlocks, .cp-style-tablist, .cp-best > h4) {
+:is(.cp-sit-grid, .cp-unlocks, .cp-fun-nums, .cp-style-tablist, .cp-best > h4) {
   position: relative;
 }
-:is(.cp-sit-grid, .cp-unlocks, .cp-style-tablist, .cp-best > h4) .tip-btn {
+:is(.cp-sit-grid, .cp-unlocks, .cp-fun-nums, .cp-style-tablist, .cp-best > h4) .tip-btn {
   position: static;
 }
-:is(.cp-sit-grid, .cp-unlocks, .cp-style-tablist, .cp-best > h4) .tip-btn:focus::after {
+:is(.cp-sit-grid, .cp-unlocks, .cp-fun-nums, .cp-style-tablist, .cp-best > h4) .tip-btn:focus::after {
   left: 0;
   right: 0;
   width: auto;
@@ -2873,4 +2877,45 @@ button.cp-avoid-tag {
   .cp-game .cp-build-row ol.cp-buy-order .cp-named > small {
     font-size: 0.8125rem;
   }
+}
+/* Projected playstyle tabs (lib/fun-builds.ts): quieter than the players' builds until opened. */
+.cp-style-tablist .cp-tab-more {
+  padding-right: 0;
+  color: var(--muted);
+}
+.cp-style-tablist .cp-tab-more > button {
+  padding-right: 0.75rem;
+  gap: 0.3rem;
+}
+.cp-style-tablist .cp-tab-more > button[aria-expanded="true"] {
+  color: var(--fg);
+}
+.cp-style-tablist .cp-tab.projected:not(.on) {
+  color: var(--muted);
+}
+.cp-fun-nums {
+  align-items: baseline;
+}
+.cp-fun-verdict {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.cp-fun-verdict.fv-high-ceiling,
+.cp-fun-verdict.fv-close,
+.cp-fun-verdict.fv-tech {
+  color: var(--good);
+}
+.cp-fun-num {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.cp-fun-num b.up {
+  color: var(--good);
+}
+.cp-fun-num b.down {
+  color: var(--bad);
+}
+.cp-fun-num small {
+  color: var(--muted);
 }
