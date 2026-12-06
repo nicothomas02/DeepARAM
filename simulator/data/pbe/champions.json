@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-05T23:17:46+00:00",
+  "built_at": "2026-12-06T00:14:39+00:00",
   "game_version": "16.24",
   "cdragon": "pbe",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -7861,7 +7861,55 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Spider Form swaps in Venomous Bite (the variant) while Elise is a spider (kit_passives form_swap)"
+     ],
+     "variants": [
+      {
+       "slot": "Q",
+       "name": "EliseSpiderQCast",
+       "rank": 5,
+       "cooldown": 6.0,
+       "cast_time": 0.25,
+       "targeting": "",
+       "area": "single",
+       "duration": 0.0,
+       "geometry": {
+        "shape": "single",
+        "range": 475.0,
+        "radius": 0.0,
+        "width": 0.0,
+        "angle": 0.0,
+        "speed": 0,
+        "on_self": false
+       },
+       "hits": [
+        {
+         "alt": false,
+         "per_second": false,
+         "target": "flat",
+         "type": "magic",
+         "calc": "BaseDamage",
+         "scaling": {
+          "const": 170.0
+         }
+        },
+        {
+         "alt": false,
+         "per_second": false,
+         "target": "target_missing_hp",
+         "type": "magic",
+         "calc": "MissingHPDamage",
+         "scaling": {
+          "const": 0.08,
+          "ap": 0.0003
+         }
+        }
+       ],
+       "notes": [],
+       "cost": 0
+      }
+     ]
     },
     {
      "slot": "W",
@@ -7896,7 +7944,37 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Spider Form swaps in Skittering Frenzy (the variant) while Elise is a spider (kit_passives form_swap)"
+     ],
+     "variants": [
+      {
+       "slot": "W",
+       "name": "EliseSpiderW",
+       "rank": 5,
+       "cooldown": 6.0,
+       "cast_time": 0.0,
+       "targeting": "Self",
+       "area": "aoe",
+       "duration": 3.0,
+       "geometry": {
+        "shape": "circle",
+        "range": 0.0,
+        "radius": 2000.0,
+        "width": 0.0,
+        "angle": 0.0,
+        "speed": 0,
+        "on_self": true
+       },
+       "hits": [],
+       "notes": [],
+       "cost": 0,
+       "buff": {
+        "duration": 3.0,
+        "as": 1.3
+       }
+      }
+     ]
     },
     {
      "slot": "E",
@@ -7923,7 +8001,33 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Spider Form swaps in Rappel (the variant) while Elise is a spider, so Cocoon is cast only in Human Form, on its own cooldown (kit_passives form_swap)"
+     ],
+     "variants": [
+      {
+       "slot": "E",
+       "name": "EliseSpiderEInitial",
+       "rank": 5,
+       "cooldown": 18.0,
+       "cast_time": 0.0,
+       "targeting": "TargetOrLocation",
+       "area": "aoe",
+       "duration": 5.0,
+       "geometry": {
+        "shape": "circle",
+        "range": 750.0,
+        "radius": 750.0,
+        "width": 0.0,
+        "angle": 0.0,
+        "speed": 0,
+        "on_self": false
+       },
+       "hits": [],
+       "notes": [],
+       "cost": 0
+      }
+     ]
     },
     {
      "slot": "R",
@@ -7946,13 +8050,45 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Spider Form: 5 spiderlings at R rank 4 (BaseSpiderlingsStored) fight while Elise is a spider and go back when she turns human: 40 + 15% AP magic per attack (SpiderlingTotalDamage), 0.83 attacks a second (EliseSpiderling attack speed 0.665 with Skittering Frenzy's passive 25%, PassiveAttackSpeed rank 5; the active's burst left out), 385 Health at level 18 (EliseSpiderling base 80 + ElisePassive's level table 305). They come back at full strength each time she turns spider (the game restocks them from Human Form hits)"
+     ],
+     "pet": {
+      "duration": 600,
+      "attack_speed": 0.83,
+      "count": 5,
+      "hits": [
+       {
+        "alt": false,
+        "per_second": false,
+        "target": "flat",
+        "type": "magic",
+        "calc": "SpiderlingTotalDamage",
+        "scaling": {
+         "const": 40.0,
+         "ap": 0.15
+        }
+       }
+      ],
+      "hp": {
+       "const": 385.0
+      }
+     }
     }
    ],
    "parse_quality": "good",
    "notes": [
     "ranks at level 18 from the game's level-up tooltips: R 4"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "form_swap": 1,
+     "form_onhit_magic": 44,
+     "form_onhit_magic_ap": 0.15,
+     "form_onhit_heal": 12,
+     "form_onhit_heal_ap": 0.08
+    }
+   }
   },
   {
    "id": "Evelynn",

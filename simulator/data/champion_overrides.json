@@ -4004,5 +4004,83 @@
    },
    "why": "Scrap Shield: 30% move speed for 1 s (MoveSpeed, MoveSpeedDuration); the Danger Zone 45% needs heat, not modeled"
   }
+ },
+ "Elise": {
+  "Q": {
+   "variants": [
+    {
+     "spell": "Characters/Elise/Spells/EliseSpiderQAbility/EliseSpiderQCast",
+     "cost": 0,
+     "hits": [
+      {
+       "type": "magic",
+       "calc": "BaseDamage",
+       "scaling": {
+        "const": 170.0
+       },
+       "target": "flat"
+      },
+      {
+       "type": "magic",
+       "calc": "MissingHPDamage",
+       "scaling": {
+        "const": 0.08,
+        "ap": 0.0003
+       },
+       "target": "target_missing_hp"
+      }
+     ],
+     "why": "Spider Form Venomous Bite (EliseSpiderQCast): leaps to the target for 170 at rank 5 (BaseDamage) + 8% (+3% per 100 AP) of its missing Health (TargetMissingHPDamage, APRatio) magic damage"
+    }
+   ],
+   "why": "Spider Form swaps in Venomous Bite (the variant) while Elise is a spider (kit_passives form_swap)"
+  },
+  "W": {
+   "variants": [
+    {
+     "spell": "Characters/Elise/Spells/EliseSpiderWAbility/EliseSpiderW",
+     "cost": 0,
+     "hits": [],
+     "buff": {
+      "duration": "BuffDuration",
+      "as": 1.3
+     },
+     "why": "Spider Form Skittering Frenzy (EliseSpiderW): 130% attack speed for 3 s at rank 5 (ActiveAttackSpeed, BuffDuration); its passive attack speed is the spiderlings' (on R's pet)"
+    }
+   ],
+   "why": "Spider Form swaps in Skittering Frenzy (the variant) while Elise is a spider (kit_passives form_swap)"
+  },
+  "E": {
+   "variants": [
+    {
+     "spell": "Characters/Elise/Spells/EliseSpiderEAbility/EliseSpiderEInitial",
+     "cost": 0,
+     "hits": [],
+     "why": "Spider Form Rappel (EliseSpiderEInitial): no damage; its untargetable dodge is left out"
+    }
+   ],
+   "why": "Spider Form swaps in Rappel (the variant) while Elise is a spider, so Cocoon is cast only in Human Form, on its own cooldown (kit_passives form_swap)"
+  },
+  "R": {
+   "pet": {
+    "duration": 600,
+    "attack_speed": 0.83,
+    "count": 5,
+    "hits": [
+     {
+      "type": "magic",
+      "calc": "SpiderlingTotalDamage",
+      "scaling": {
+       "const": 40.0,
+       "ap": 0.15
+      }
+     }
+    ],
+    "hp": {
+     "const": 385.0
+    }
+   },
+   "why": "Spider Form: 5 spiderlings at R rank 4 (BaseSpiderlingsStored) fight while Elise is a spider and go back when she turns human: 40 + 15% AP magic per attack (SpiderlingTotalDamage), 0.83 attacks a second (EliseSpiderling attack speed 0.665 with Skittering Frenzy's passive 25%, PassiveAttackSpeed rank 5; the active's burst left out), 385 Health at level 18 (EliseSpiderling base 80 + ElisePassive's level table 305). They come back at full strength each time she turns spider (the game restocks them from Human Form hits)"
+  }
  }
 }

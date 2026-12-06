@@ -4677,6 +4677,10 @@ private:
             deal(e, attackRaw * (get(fx_, "crit_bonus_magic") + get(fx_, "crit_bonus_magic_per_ap") * ap_), DamageType::Magic,
                  SrcPassive);
         if (barrageTrue > 0) deal(e, barrageTrue * attackRaw, DamageType::True, SrcItems);
+        if (formOn() && get(fx_, "form_onhit_magic") > 0) {  // Elise's Spider Form: bonus magic damage and a heal
+            deal(e, get(fx_, "form_onhit_magic") + get(fx_, "form_onhit_magic_ap") * ap_, DamageType::Magic, SrcR);
+            heal((get(fx_, "form_onhit_heal") + get(fx_, "form_onhit_heal_ap") * ap_) * hsp_);
+        }
         if (sky)  // Lightshield Strike's heal: base AD and missing Health
             heal((get(fx_, "sky_heal_base_ad") * baseAd_ + get(fx_, "sky_heal_missing") * (maxHp_ - myHp_)) * hsp_);
         if (crit) heal(hit * get(fx_, "crit_lifesteal"));  // Soul Siphon
@@ -5533,6 +5537,8 @@ private:
             g.dr = buffStat(a, "damage_reduction"); g.physDr = buffStat(a, "phys_reduction"); g.magicDr = buffStat(a, "magic_reduction");
             g.dodge = get(a.buffStats, "dodge_attacks"); g.tenacity = get(a.buffStats, "tenacity");
             g.hpPct = std::max(-0.9, get(a.buffStats, "max_hp_pct"));
+            g.asFlat = a.buffAs; g.vamp = a.buffVamp; g.lifesteal = get(a.buffStats, "lifesteal");
+            g.healAmp = a.buffHealAmp; g.attackMult = a.buffAttackMult;
         }
         const BuffGain& g = buffGains_[&a];
         buffDr_ += sign * g.dr; buffPhysDr_ += sign * g.physDr; buffMagicDr_ += sign * g.magicDr;
@@ -5550,12 +5556,14 @@ private:
         }
         const double ad = sign * buffGain_[&a];
         ad_ += ad; bonusAd_ += ad;
-        tempAs_ += sign * a.buffAs;
-        buffVamp_ += sign * a.buffVamp;
-        lifesteal_ += sign * get(a.buffStats, "lifesteal");
+        // What it gave as it started is what it takes back: the slot may hold another version of the ability by now
+        // (Elise's Skittering Frenzy ends after she has turned human).
+        tempAs_ += sign * g.asFlat;
+        buffVamp_ += sign * g.vamp;
+        lifesteal_ += sign * g.lifesteal;
         if (sign > 0 && get(a.buffStats, "attacks") > 0) buffAttacksLeft_[&a] = static_cast<int>(get(a.buffStats, "attacks"));
-        buffHealAmp_ += sign * a.buffHealAmp;
-        attackMult_ *= sign > 0 ? a.buffAttackMult : 1.0 / a.buffAttackMult;
+        buffHealAmp_ += sign * g.healAmp;
+        attackMult_ *= sign > 0 ? g.attackMult : 1.0 / g.attackMult;
     }
     void startBuff(const Ability& a) {
         if (a.buffDuration <= 0) return;
@@ -5570,7 +5578,10 @@ private:
     }
     std::map<const Ability*, double> buffGain_;
     std::map<const Ability*, int> buffAttacksLeft_;  // attacks a "next N attacks" buff has left
-    struct BuffGain { double ms = 0, armor = 0, mr = 0, ap = 0, as = 0, dr = 0, physDr = 0, magicDr = 0, dodge = 0, tenacity = 0, hpPct = 0; };
+    struct BuffGain {
+        double ms = 0, armor = 0, mr = 0, ap = 0, as = 0, dr = 0, physDr = 0, magicDr = 0, dodge = 0, tenacity = 0, hpPct = 0;
+        double asFlat = 0, vamp = 0, lifesteal = 0, healAmp = 0, attackMult = 1;
+    };
     double buffDr_ = 0, buffPhysDr_ = 0, buffMagicDr_ = 0, buffDodge_ = 0, buffTenacity_ = 0;
     std::map<const Ability*, BuffGain> buffGains_;
     // A buff's stat: its own number plus its shares of your stats (ms_pct_ap: move speed share per AP).
@@ -5724,6 +5735,12 @@ private:
     // with versions holds its first one (Arc of Ruin for W); entering and leaving cut those slots'
     // cooldowns left by r_form_cdr.
     double rFormUntil_ = -1;
+    // A form the ultimate toggles (Elise's Spider Form, kit form_swap): each slot with versions keeps a cooldown per
+    // form (formReady_: [own, form]), and the slot shows the form's version while she is in it.
+    bool inForm_ = false;
+    std::vector<std::array<double, 2>> formReady_;
+    bool swapForm() const { return get(ch_.kitEffects, "form_swap") > 0; }
+    bool formOn() const { return swapForm() ? inForm_ : t_ < rFormUntil_; }
     void formCut() {
         const double cut = get(ch_.kitEffects, "r_form_cdr");
         for (size_t i = 0; i < readyAt_.size(); ++i)
@@ -5731,12 +5748,32 @@ private:
                 readyAt_[i] = t_ + (readyAt_[i] - t_) * (1.0 - cut);
     }
     void holdForm() {
-        const int want = t_ < rFormUntil_ ? 0 : -1;
+        const int want = formOn() ? 0 : -1;
         for (size_t i = 0; i < ch_.abilities.size(); ++i) {
             if (base_.abilities[i].variants.empty() || variantOf_[i] == want) continue;
+            if (swapForm()) {
+                formReady_.resize(ch_.abilities.size(), {0.0, 0.0});
+                formReady_[i][variantOf_[i] + 1] = readyAt_[i];
+                readyAt_[i] = formReady_[i][want + 1];
+            }
             setAbility(i, want < 0 ? base_.abilities[i] : base_.abilities[i].variants[0]);
             variantOf_[i] = want;
         }
+    }
+    // Elise turns when her form's abilities are all down and the other form has one up; with none up in either
+    // she fights in the form (its attacks are the stronger ones).
+    bool formSwapWanted() const {
+        bool here = false, there = false;
+        for (size_t j = 0; j < ch_.abilities.size(); ++j) {
+            if (base_.abilities[j].variants.empty()) continue;
+            if (readyAt_[j] <= t_) here = true;
+            if (j >= formReady_.size() || formReady_[j][inForm_ ? 0 : 1] <= t_) there = true;
+        }
+        return !here && (there || !inForm_);
+    }
+    void endPets(size_t i) {
+        for (PetRun& r : pets_)
+            if (r.idx == i) r.until = std::min(r.until, t_);
     }
     // Viego: the kit he wears and until when, and his own while he wears it.
     const EnemyProfile* possessPending_ = nullptr;
@@ -5792,7 +5829,7 @@ private:
             holdWeapon(weaponW_, offHand_);
             return;
         }
-        if (get(ch_.kitEffects, "r_form") > 0) {
+        if (get(ch_.kitEffects, "r_form") > 0 || swapForm()) {
             if (rFormUntil_ >= 0 && t_ >= rFormUntil_) {
                 rFormUntil_ = -1;
                 formCut();
@@ -5960,6 +5997,7 @@ private:
         if (a.slot != 'R') return true;
         // Viego keeps a possession going: his ultimate (which ends it) waits for its last seconds.
         if (possessUntil_ >= 0 && possessUntil_ - t_ > 2.0) return false;
+        if (swapForm()) return formSwapWanted();
         if (get(ch_.kitEffects, "hijack") > 0 && !stolen_) {
             if (!hasPrimary() || !ultOf(P().profile)) return false;
             const auto it = hijackedUntil_.find(P().profile);
@@ -6057,7 +6095,12 @@ private:
     }
 
     void kitAfterCast(size_t i) {
-        if (ch_.abilities[i].petDuration > 0) castPet(i);
+        // A form's summons come with it and go when it ends (Elise's spiderlings).
+        const bool leaving = own_ && ch_.abilities[i].slot == 'R' && swapForm() && inForm_;
+        if (ch_.abilities[i].petDuration > 0) {
+            if (leaving) endPets(i);
+            else castPet(i);
+        }
         petLastCast_.resize(ch_.abilities.size(), 0);
         petLastCast_[i] = ++castCount_;
         afterCastDaggers(ch_.abilities[i], i);
@@ -6075,6 +6118,7 @@ private:
             rFormUntil_ = t_ + get(ch_.kitEffects, "r_form");
             formCut();
         }
+        if (swapForm()) inForm_ = !inForm_;
         if (possessUntil_ >= 0) possessUntil_ = t_;  // Heartbreaker discards the soul he wears
         if (get(ch_.kitEffects, "hijack") > 0) {
             if (stolen_) unsteal_ = true;  // the stolen ultimate is spent: R is Hijack again, on its own cooldown

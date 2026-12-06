@@ -580,5 +580,15 @@
    "attack_rate": 0.65
   },
   "why": "Attack rate 0.65 re-measured 2026-12-04 after #996 (true self attack-speed buffs) from Vayne's own archived games (108 players, research/deep-review/sim-vs-real/fit_rates.py): team damage share gap -7.6 at 0.25, -4.6 at 0.4, -1.6 at 0.55, +0.8 at 0.7, +3.2 at 0.85, +5.1 at 1.0 points; physical share 0.595 -> 0.613 (real 0.617)."
+ },
+ "Elise": {
+  "effects": {
+   "form_swap": 1,
+   "form_onhit_magic": 44,
+   "form_onhit_magic_ap": 0.15,
+   "form_onhit_heal": 12,
+   "form_onhit_heal_ap": 0.08
+  },
+  "why": "Spider Form (EliseR, R rank 4): R swaps Human and Spider Form, each form with its own Q, W and E on their own cooldowns (the variants in champion_overrides.json); she turns when her form's abilities are down and the other form has one up, and fights as a spider when neither has. As a spider her attacks deal 44 + 15% AP bonus magic damage and heal her 12 + 8% AP (PassiveBonusDamage, PassiveHealing, PassiveTotalDamage, PassiveTotalHealing), and her spiderlings fight (R's pet). Spider Form's melee range is left out"
  }
 }
