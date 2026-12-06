@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-06T04:46:48+00:00",
+  "built_at": "2026-12-06T05:26:23+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -13050,7 +13050,7 @@
      "hits": [],
      "mode_overrides": [],
      "notes": [
-      "hand override: Daisy fights for 45 s: attacks for 130 (+15% AP) at 1.2 attacks a second (rank 3), and after 2 attacks on one champion her next one (3 s cooldown) slams for the shockwave and a 1 s knock-up"
+      "hand override: Daisy fights for 45 s: attacks for 130 (+15% AP) at 1.2 attacks a second (rank 3), and after 2 attacks on one champion her next one (3 s cooldown) slams for the shockwave and a 1 s knock-up; 4400 (+50% AP) Health at level 18 (TotalDaisyHP: 1000, +50 a level from 7, +400 a level from 11), worn down like other summons"
      ],
      "pet": {
       "duration": 45,
@@ -13084,7 +13084,11 @@
         "alt": false
        }
       ],
-      "model": "daisy"
+      "model": "daisy",
+      "hp": {
+       "const": 4400.0,
+       "ap": 0.5
+      }
      }
     }
    ],

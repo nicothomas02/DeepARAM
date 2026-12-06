@@ -58,3 +58,10 @@ def test_kennen_surge_needs_a_mark():
     c = next(c for c in load_json(DATA_DIR / "champions.json")["champions"] if c["id"] == "Kennen")
     w = next(a for a in c["abilities"] if a["slot"] == "W")
     assert w["needs_hit"] == 6
+
+
+def test_ivern_daisy_has_health():
+    """Daisy has 4400 (+50% AP) Health at level 18 (TotalDaisyHP), so she can fall in a fight."""
+    c = next(c for c in load_json(DATA_DIR / "champions.json")["champions"] if c["id"] == "Ivern")
+    r = next(a for a in c["abilities"] if a["slot"] == "R")
+    assert r["pet"]["hp"] == {"const": 4400.0, "ap": 0.5}
