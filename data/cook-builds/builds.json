@@ -9,25 +9,38 @@
       "id": "tryndamere-bloodlust-doctor",
       "champion": "Tryndamere",
       "title": "Bloodlust Is Healthcare",
-      "tagline": "Screams for a living and heals off every crit",
+      "tagline": "Screams, bleeds, heals, and the heal does the killing",
       "augments": [
-        "Critical Healing",
         "Circle of Death",
-        "Tank It Or Leave It"
+        "ADAPt",
+        "Ominous Pact"
       ],
-      "core": 2,
+      "core": 3,
       "items": [
-        "Rite of Ruin",
         "Spirit Visage",
         "Riftmaker",
-        "Warmog's Armor",
-        "Mercury's Treads",
-        "Rabadon's Deathcap"
+        "Liandry's Torment",
+        "Void Staff",
+        "Redemption",
+        "Mercury's Treads"
       ],
-      "why": "Tryndamere already crits for free: his Fury raises his crit chance as he fights, and Bloodlust spends it to heal him. Critical Healing lets heals crit for 40% more off that same crit chance, and Circle of Death turns 70% of all his healing and Health Regen into magic damage on the nearest enemy champion, so every Bloodlust is a crit roll that blasts someone. Rite of Ruin adds crit chance on every spell cast and Spirit Visage makes his heals 25% bigger. Bloodlust's heal grows with Ability Power, so the crit carry becomes an AP healer whose heals do the killing.",
-      "play": "Fill your Fury, then Bloodlust next to the enemy you want hit. Undying Rage keeps you alive long enough to cast it again. Tank It Or Leave It is the flex pick.",
+      "why": "Tryndamere stops critting and turns Bloodlust into a magic nuke that only goes off when he heals.",
+      "play": "Fight until you're low, then press Bloodlust next to the enemy you want hit. Undying Rage keeps you alive for one more.",
       "chef": "2026-10-17",
-      "menu": "off"
+      "how": [
+        [
+          "Bloodlust",
+          "Gives him Attack Damage as he loses Health, and spends Fury on a big self-heal that grows with Ability Power."
+        ],
+        [
+          "Augments",
+          "ADAPt turns Bloodlust's free Attack Damage into Ability Power, and Ominous Pact charges Health for every cast while paying more Ability Power the lower he gets. Circle of Death turns 70% of every heal into magic damage on the nearest enemy."
+        ],
+        [
+          "Items",
+          "Spirit Visage makes every heal bigger, Riftmaker and Liandry's Torment add Ability Power, Void Staff cuts magic resist and Redemption is one more heal to blast someone with."
+        ]
+      ]
     },
     {
       "id": "janna-speeding-ticket",
@@ -290,12 +303,12 @@
       "id": "nilah-whip-blade-nurse",
       "champion": "Nilah",
       "title": "Joy Unending (Unhinged)",
-      "tagline": "Her crits heal the team and the whip does the rest",
+      "tagline": "Every swing is a heal and every heal is a bomb",
       "augments": [
-        "Critical Healing",
+        "Upgrade Sword of Blossoming Dawn",
+        "Enchanting Butterflies",
         "Spirit Bomb",
-        "Empowered By The Faithful",
-        "Group Hug"
+        "Empowered By The Faithful"
       ],
       "core": 4,
       "items": [
@@ -304,26 +317,25 @@
         "Moonstone Renewer",
         "Echoes of Helia",
         "Infinity Edge",
-        "Navori Flickerblade"
+        "Runaan's Hurricane"
       ],
-      "why": "Nilah turns into a frontline medic whose auto attacks are the healing spell.",
+      "why": "Nilah stops dueling and becomes a melee healer whose auto attacks are the healing spell.",
       "how": [
         [
-          "Apotheosis",
-          "Heals every nearby ally for part of its damage. Formless Blade turns her crit chance into lifesteal."
+          "Joy Unending",
+          "Her passive boosts and shares the healing and shielding around her, so every heal below spills onto the team."
         ],
         [
           "Augments",
-          "Critical Healing lets every heal crit. Spirit Bomb and Empowered By The Faithful fire off each ally heal, and Group Hug, rolled on Apotheosis, spreads it to more allies."
+          "Upgrade Sword of Blossoming Dawn makes each attack's ally heal 250% bigger and adds 100% Attack Speed. Every heal loads Enchanting Butterflies and Spirit Bomb and blesses the ally for Empowered By The Faithful's shockwave."
         ],
         [
           "Items",
-          "Sword of Blossoming Dawn makes each attack heal the lowest ally. Ardent, Moonstone and Helia reward every heal, and Infinity Edge and Navori keep the crits coming."
+          "Sword of Blossoming Dawn is the heal, and Ardent Censer, Moonstone Renewer and Echoes of Helia reward every one. Infinity Edge and Runaan's Hurricane keep the swings coming."
         ]
       ],
-      "play": "Stick to your tankiest ally and attack anything in range. Hold Apotheosis for a brawl where the whole team is hurt.",
-      "chef": "2026-10-25",
-      "menu": "off"
+      "play": "Stick to your tankiest ally and attack anything in range, every hit tops them up. Save Apotheosis for a brawl where the whole team is hurt.",
+      "chef": "2026-10-25"
     },
     {
       "id": "reksai-mole-artillery",
@@ -454,15 +466,15 @@
       "menu": "off"
     },
     {
-      "id": "annie-daycare-director",
+      "id": "annie-molten-shield-daycare",
       "champion": "Annie",
-      "title": "Tibbers' Babysitter Era",
-      "tagline": "Childcare by a child with fire included",
+      "title": "Molten Shield Daycare",
+      "tagline": "Childcare by a child, fire included",
       "augments": [
         "Group Hug",
-        "Enchanting Butterflies",
-        "Sonic Boom",
-        "Sound Barrier"
+        "Overloaded",
+        "Sound Barrier",
+        "Searing Dawn"
       ],
       "core": 4,
       "items": [
@@ -473,10 +485,23 @@
         "Dawncore",
         "Ionian Boots of Lucidity"
       ],
-      "why": "Molten Shield has a target nobody uses: Annie can cast it on an ally, handing them a shield, a burst of Move Speed and thorns that damage anyone who hits them, and Tibbers spawns wearing one too. With Group Hug rolled on Molten Shield, every cast shields two more allies, so one button is three shields, three speed boosts and three sets of thorns. Enchanting Butterflies gathers a Butterfly for every ally she shields, Sonic Boom makes each shield explode for damage and a Slow around that ally, and Sound Barrier hands every shielded teammate Move Speed and Ghost, so the moment Annie damages an enemy all the Butterflies fly out as magic damage. Moonstone Renewer chains each shield to yet another ally for one more Butterfly and boom, Staff of Flowing Water and Ardent Censer pay her and every shielded ally in Ability Power, Haste and Attack Speed, and Shurelya's Battlesong buffs the whole team for another round of booms. The point-and-click burst mage stops casting at enemies and becomes a shield bot whose damage comes out of her teammates.",
-      "play": "Stand behind the team and cast Molten Shield on whoever is about to get hit, then tag an enemy with Disintegrate or Incinerate to release the Butterflies. Save the Pyromania stun your shield casts build up for Tibbers.",
+      "why": "Annie stops bursting people and hands out fire shields to her whole team on repeat.",
+      "play": "Shield whoever is about to get hit, Disintegrate anyone, shield again. Every cast builds Pyromania, so keep the stun for Tibbers.",
       "chef": "2026-10-30",
-      "menu": "off"
+      "how": [
+        [
+          "Molten Shield",
+          "She can cast it on an ally: a shield, a burst of speed and thorns that burn anyone who hits them."
+        ],
+        [
+          "Augments",
+          "Group Hug, rolled on Molten Shield, shields two more allies per cast, and Overloaded on Molten Shield resets it every time she casts Disintegrate or Incinerate. Sound Barrier hands every shielded ally speed and Ghost, and Searing Dawn marks whoever her spells hit for the team to pop."
+        ],
+        [
+          "Items",
+          "Moonstone Renewer chains each shield to one more ally, Staff of Flowing Water and Ardent Censer pay every shielded teammate, and Shurelya's Battlesong and Dawncore make it all bigger."
+        ]
+      ]
     },
     {
       "id": "zac-deceased-repeatedly",
@@ -887,40 +912,39 @@
       "id": "masteryi-aura-farming",
       "champion": "MasterYi",
       "title": "Aura Farming",
-      "tagline": "He sits down. He closes his eyes. The enemy team dies.",
+      "tagline": "He sits down, he catches fire, and the enemy team melts",
       "augments": [
-        "Circle of Death",
+        "Bread And Jam",
         "Don't Change the Channel",
-        "Mosh Monster",
-        "Overloaded"
+        "Pressure Cooker",
+        "Porcupine"
       ],
       "core": 4,
       "items": [
-        "Spirit Visage",
+        "Sunfire Aegis",
         "Unending Despair",
-        "Warmog's Armor",
-        "Riftmaker",
+        "Abyssal Mask",
+        "Frozen Heart",
         "Jak'Sho, The Protean",
         "Mercury's Treads"
       ],
-      "why": "Master Yi never attacks. He sits in the middle of the enemy team and Meditates until they're gone.",
+      "why": "Master Yi never attacks: he sits in the middle of the enemy team and Meditates while his own aura burns them down.",
       "how": [
         [
           "Meditate",
-          "A self-heal, a channel and damage reduction in one button. Every piece below hooks into one of those."
+          "A heal, a channel and damage reduction in one button. With 160 Ability Haste its cooldown is shorter than its 4-second channel, so it's ready again the moment he stands up."
         ],
         [
           "Augments",
-          "Circle of Death turns his healing into damage and Don't Change the Channel shields him every second he sits. Mosh Monster, rolled on Meditate, slows everyone around him, and Overloaded on Meditate resets it every time he casts another ability."
+          "Bread And Jam gives Meditate 100 Ability Haste and Don't Change the Channel shields him every second he sits. Pressure Cooker burns everyone around him for a slice of his max Health every second, and Porcupine fires the damage he soaks back out as a slowing burst."
         ],
         [
           "Items",
-          "Spirit Visage makes every heal bigger, so every hit gets bigger too. Warmog's, Unending Despair and Jak'Sho keep him seated."
+          "Sunfire Aegis and Unending Despair hit everyone around him too, Abyssal Mask makes all that magic damage land harder, and Frozen Heart and Jak'Sho keep him seated."
         ]
       ],
-      "play": "Walk into the middle of the fight and press W. Press Q or E to reset it, press W again. Never right-click a champion.",
-      "chef": "2026-11-12",
-      "menu": "off"
+      "play": "Walk into the middle of the fight and press W. Stand up, press W again, and never right-click a champion.",
+      "chef": "2026-11-12"
     },
     {
       "id": "rumble-certified-crashout",
@@ -965,12 +989,12 @@
       "id": "kindred-healing-the-opps",
       "champion": "Kindred",
       "title": "Healing The Opps",
-      "tagline": "Nobody dies on Kindred's watch. Not even the enemy team.",
+      "tagline": "Nobody dies on Kindred's watch, not even the enemy team",
       "augments": [
         "Ultimate Revolution",
-        "Stuck In Here With Me",
-        "Ethereal Weapon",
-        "Mystic Punch"
+        "Ultimate Recursion",
+        "Ultimate Awakening",
+        "Salvation"
       ],
       "core": 4,
       "items": [
@@ -981,7 +1005,7 @@
         "Spirit Visage",
         "Ionian Boots of Lucidity"
       ],
-      "why": "Kindred plays full support, drops Lamb's Respite on everyone twice per fight and heals the enemies right along with their own team.",
+      "why": "Kindred plays full support and drops Lamb's Respite twice per fight, healing the enemies right along with their own team.",
       "how": [
         [
           "Lamb's Respite",
@@ -989,16 +1013,15 @@
         ],
         [
           "Augments",
-          "Ultimate Revolution casts it twice and Stuck In Here With Me taunts the enemies so they stay in the zone. Ethereal Weapon makes her abilities apply on-hit, and each on-hit triggers Mystic Punch to cut the cooldowns, R included."
+          "Ultimate Revolution casts it twice, Ultimate Recursion and Ultimate Awakening add 80 Ultimate Haste, and Salvation knocks enemies back and heals the whole team when Kindred drops below half Health."
         ],
         [
           "Items",
-          "Redemption, Moonstone Renewer and Dawncore are pure support healing. Malignance adds Ultimate Haste, so the zone is up all the time."
+          "Redemption, Moonstone Renewer and Dawncore are pure support healing. Malignance brings Ultimate Haste to 100, so the zone comes back twice as fast."
         ]
       ],
-      "play": "Wait for a big fight, press R in the middle of all ten champions, then press it again. Nobody leaves, nobody dies, everybody heals.",
-      "chef": "2026-11-16",
-      "menu": "off"
+      "play": "Wait for a big fight, press R in the middle of all ten champions, then press it again. Nobody dies, everybody heals.",
+      "chef": "2026-11-16"
     },
     {
       "id": "trundle-skibidi-pillar",
