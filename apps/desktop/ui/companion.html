@@ -778,7 +778,8 @@
   function rerollAdvice(d, all, offered, taken) {
     const a = E.rerollAdvice(d, all, offered, taken, { seen: [...seen], rerolled: [...rerolled], headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], champ: game?.champ, ...kdaPicks() });
     if (!a) return { html: "", card: null };
-    // rerollAll (engine): one call per card on offer: "reroll" (free: the best card stays either way), "take" or "done".
+    // rerollAll (engine): one call per card on offer: "reroll" (free: the best card stays either way), "take", "done",
+    // or "keep" (rerollBurn: its reroll would burn more from later rounds than it can add now).
     // Two cards about even: the tie-break card is the Take and the other one is a free reroll (Nico 2026-12-03: "if two
     // augments are about even, should spend reroll").
     if (a.cards) {
@@ -789,7 +790,11 @@
       const gamble = rr.includes(a.best);
       // In game the line is a glance (Nico 2026-12-04: "Reroll marked → take X"); the badges say which cards, the
       // hover says why.
-      const html = gamble
+      // rerollBurn (Nico 2026-12-06): every card shown is gone for later rounds, so when the best card is very likely to
+      // stay best, a reroll only risks burning a good augment you could be offered later.
+      const html = a.takeNow
+        ? `<div class="cue green" title="${esc(`${a.beats ? `Only ${pct(a.beats)}` : "None"} of the augments a reroll can draw beat ${best}. Every card a reroll shows is gone for later rounds, so rerolling would likely burn a good augment for nothing. Take ${best} now.`)}">${ico("check")} Take ${esc(best)} now, no rerolls</div>`
+        : gamble
         ? `<div class="cue blue" title="${esc(`${best} is the best card now, but a reroll of it is likely to beat it. Reroll each marked card once, then take the best card on screen.`)}">${ico("reroll")} Reroll marked → take best on screen</div>`
         : rr.length
         ? `<div class="cue blue" title="${esc(`Rerolling a card you won't take is free: ${best} stays on screen either way, and a better card may come up. Reroll each marked card once, then take ${best}, unless a better card comes up.`)}">${ico("reroll")} Reroll marked → take ${esc(best)}</div>`
