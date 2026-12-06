@@ -3079,3 +3079,59 @@ button.cp-avoid-tag {
   white-space: normal;
   text-align: start;
 }
+
+/* Spacing pass (Nico 2026-12-06: "awkward empty space"). Desktop: the full build and the situational items share the
+   first row, then items 4 to 6 run the card's width with the three slots side by side. Before, items 4 to 6 stood in
+   a tall middle column and the full build and situational tiles beside it stretched to its height, half empty. */
+@media (min-width: 1000px) {
+  .cp-style-whole {
+    grid-auto-flow: row dense;
+  }
+  .cp-style-whole > .cp-best-wide,
+  .cp-style-whole > .cp-path > .cp-best-wide {
+    grid-column: span 7;
+  }
+  .cp-style-whole > .cp-best-sit,
+  .cp-style-whole > .cp-path > .cp-best-sit {
+    grid-column: span 5;
+  }
+  .cp-style-whole > .cp-best-later,
+  .cp-style-whole > .cp-path > .cp-best-later {
+    grid-column: 1 / -1;
+  }
+  .cp-style-whole .cp-best-later .cp-slot-rows {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 var(--cp-gap);
+  }
+  .cp-style-whole .cp-best-later .cp-slot-row {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 0.35rem;
+    padding: 0 0 0 var(--cp-gap);
+    border-top: 0;
+    border-left: 1px solid var(--line, rgba(127, 127, 127, 0.18));
+  }
+  .cp-style-whole .cp-best-later .cp-slot-row:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .cp-style-whole .cp-best-later .cp-slot-row h5 {
+    margin: 0;
+  }
+}
+/* Boots at every width: the icon beside its name (it sat over the name, making each row twice as tall). */
+.cp-row.cp-single .cp-what {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+@media (max-width: 560px) {
+  /* Augment synergies without numbers (public view): the pair takes the row's whole width, and each pair sits in
+     even padding instead of touching the line above with a wide gap between its two names. */
+  #combos .cp-row[data-cols="1"] {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 0.55rem;
+  }
+  #combos .cp-pair {
+    gap: 0.3rem;
+  }
+}
