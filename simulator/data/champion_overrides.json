@@ -998,6 +998,12 @@
     "DamageCalc": 1.5
    },
    "why": "Riptide: a target in melee range is hit by waves 1 and 2 (second at 50%)"
+  },
+  "Q": {
+   "geometry": {
+    "missile_stops": true
+   },
+   "why": "Dredge Line: the anchor stops on the first enemy or terrain hit (wiki); its missile ends by script, so the game data has no DestroyOnHit and the tooltip says only 'if it hits an enemy'. A minion in front takes it."
   }
  },
  "Renekton": {
@@ -3904,6 +3910,11 @@
     "magic_reduction_ap": 0.0004
    },
    "why": "Defiant Dance: 70% (+0.08% per AP) less physical and 35% (+0.04% per AP) less magic damage while charging (spell calcs FinalPhysicalDR, FinalMagicDR), for its modeled 0.75 s charge (ChargeTimeForMax)"
+  },
+  "Q": {
+   "kill_reset": true,
+   "dash_speed_bonus": 1400,
+   "why": "Bladesurge: its cooldown is refunded when the target dies, minions included (tooltip; League wiki), and it dashes at 1400 + Irelia's move speed (spell value DashSpeedBonus). Used by the 5v5 minion waves (README.md \"Minion waves\"): Irelia hops along minions she kills to reach her target and heal"
   }
  },
  "Malphite": {

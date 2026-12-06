@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-05T00:24:49+00:00",
+  "built_at": "2026-12-06T22:11:14+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -145,7 +145,8 @@
       "width": 80.0,
       "angle": 0.0,
       "speed": 1800,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -436,7 +437,8 @@
       "width": 60.0,
       "angle": 0.0,
       "speed": 1200,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -592,6 +594,13 @@
        "alt": false
       }
      ],
+     "minion_hit": {
+      "scaling": {
+       "const": 221.765,
+       "bonus_ad": 0.65,
+       "ap": 0.7
+      }
+     },
      "mode_overrides": [
       "Kiwi:APRatio"
      ],
@@ -1649,7 +1658,8 @@
       "angle": 0.0,
       "speed": 2000,
       "on_self": false,
-      "move": "dash"
+      "move": "dash",
+      "missile_stops": true
      },
      "hits": [
       {
@@ -2987,7 +2997,8 @@
       "width": 87.5,
       "angle": 0.0,
       "speed": 1500,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -4212,7 +4223,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 1800,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -4722,7 +4734,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 1100,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -6387,7 +6400,8 @@
       "width": 40.0,
       "angle": 0.0,
       "speed": 828,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -7081,7 +7095,8 @@
       "width": 60.0,
       "angle": 0.0,
       "speed": 2000,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -7876,7 +7891,8 @@
       "width": 55.0,
       "angle": 0.0,
       "speed": 1600,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [],
      "mode_overrides": [],
@@ -8260,7 +8276,8 @@
       "width": 80.0,
       "angle": 0.0,
       "speed": 2000,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -11051,6 +11068,12 @@
        "alt": false
       }
      ],
+     "minion_hit": {
+      "scaling": {
+       "const": 108.0,
+       "bonus_ad": 0.54
+      }
+     },
      "mode_overrides": [],
      "notes": [
       "hand override: Rampage at its usual 3 stacks (8s, refreshed by every hit): base cooldown 4 - 3 x 0.75 = 1.75s and +9% (+9% per 100 bonus AD) damage, linearised at ~105 bonus AD"
@@ -11322,7 +11345,8 @@
       "width": 60.0,
       "angle": 0.0,
       "speed": 902,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -11573,7 +11597,8 @@
       "speed": 2000,
       "on_self": false,
       "self_buff": false,
-      "stops": true
+      "stops": true,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -12495,8 +12520,18 @@
        "alt": false
       }
      ],
+     "minion_hit": {
+      "scaling": {
+       "const": 421.6,
+       "bonus_ad": 0.8
+      }
+     },
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Bladesurge: its cooldown is refunded when the target dies, minions included (tooltip; League wiki), and it dashes at 1400 + Irelia's move speed (spell value DashSpeedBonus). Used by the 5v5 minion waves (README.md \"Minion waves\"): Irelia hops along minions she kills to reach her target and heal"
+     ],
+     "kill_reset": true,
+     "dash_speed_bonus": 1400
     },
     {
      "slot": "W",
@@ -12763,7 +12798,8 @@
       "width": 75.0,
       "angle": 0.0,
       "speed": 1300,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -14244,7 +14280,8 @@
       "width": 60.0,
       "angle": 0.0,
       "speed": 1200,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -14759,7 +14796,8 @@
       "width": 80.0,
       "angle": 0.0,
       "speed": 1750,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -14970,7 +15008,8 @@
       "width": 40.0,
       "angle": 0.0,
       "speed": 1200,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -15162,7 +15201,8 @@
       "width": 90.0,
       "angle": 0.0,
       "speed": 902,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -16157,7 +16197,8 @@
       "width": 60.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -16695,7 +16736,8 @@
       "width": 50.0,
       "angle": 0.0,
       "speed": 1700,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -16990,7 +17032,8 @@
       "width": 60.0,
       "angle": 0.0,
       "speed": 828,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -17666,7 +17709,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 1650,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -18011,7 +18055,8 @@
       "width": 55.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -18202,7 +18247,8 @@
       "angle": 0.0,
       "speed": 1800,
       "on_self": false,
-      "move": "dash"
+      "move": "dash",
+      "missile_stops": true
      },
      "hits": [
       {
@@ -18957,7 +19003,8 @@
       "width": 75.0,
       "angle": 0.0,
       "speed": 1200,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -19475,7 +19522,8 @@
       "width": 80.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -19536,7 +19584,8 @@
       "width": 110.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -21407,7 +21456,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 1200,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -22180,7 +22230,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 1200,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -23205,6 +23256,7 @@
       "angle": 0.0,
       "speed": 1200,
       "on_self": false,
+      "missile_stops": true,
       "move": "dash"
      },
      "hits": [
@@ -23221,7 +23273,9 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Dredge Line: the anchor stops on the first enemy or terrain hit (wiki); its missile ends by script, so the game data has no DestroyOnHit and the tooltip says only 'if it hits an enemy'. A minion in front takes it."
+     ]
     },
     {
      "slot": "W",
@@ -26051,7 +26105,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -26276,7 +26331,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -26551,7 +26607,8 @@
       "width": 60.0,
       "angle": 0.0,
       "speed": 1550,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -27594,7 +27651,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 1450,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -28216,7 +28274,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 1500,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -28695,6 +28754,12 @@
        "alt": true
       }
      ],
+     "minion_hit": {
+      "scaling": {
+       "const": 105.0,
+       "ap": 0.735
+      }
+     },
      "mode_overrides": [],
      "notes": []
     },
@@ -29703,7 +29768,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 1200,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -33102,6 +33168,12 @@
        "alt": false
       }
      ],
+     "minion_hit": {
+      "scaling": {
+       "const": 125.0,
+       "ap": 0.3
+      }
+     },
      "mode_overrides": [],
      "notes": []
     },
@@ -33126,7 +33198,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 935,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -33408,7 +33481,8 @@
       "angle": 0.0,
       "speed": 1600,
       "on_self": false,
-      "move": "dash"
+      "move": "dash",
+      "missile_stops": true
      },
      "hits": [
       {
@@ -33825,7 +33899,8 @@
       "width": 80.0,
       "angle": 0.0,
       "speed": 2800,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -35030,7 +35105,8 @@
       "angle": 0.0,
       "speed": 1200,
       "on_self": false,
-      "move": "dash"
+      "move": "dash",
+      "missile_stops": true
      },
      "hits": [
       {
@@ -38481,7 +38557,8 @@
       "angle": 0.0,
       "speed": 0,
       "on_self": false,
-      "move": "dash"
+      "move": "dash",
+      "missile_stops": true
      },
      "hits": [
       {
@@ -40088,6 +40165,12 @@
        "alt": false
       }
      ],
+     "minion_hit": {
+      "scaling": {
+       "const": 55.0,
+       "bonus_ad": 0.2
+      }
+     },
      "mode_overrides": [],
      "notes": [
       "unsupported stat 9",
@@ -40320,7 +40403,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 1600,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -41798,7 +41882,8 @@
       "width": 65.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -42313,7 +42398,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -42819,7 +42905,8 @@
       "width": 40.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -42865,7 +42952,8 @@
       "width": 40.0,
       "angle": 0.0,
       "speed": 2500,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -43531,7 +43619,8 @@
       "width": 50.0,
       "angle": 0.0,
       "speed": 1200,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {

@@ -4,7 +4,7 @@ EMCC ?= em++
 
 HDR := src/sim.hpp src/json.hpp src/rng.hpp
 CHAMP_SRC := src/sim.cpp src/simio.cpp src/champ.cpp src/champ_main.cpp src/mayhem_main.cpp
-CHAMP_HDR := $(HDR) src/champ.hpp src/simio.hpp src/detmath.hpp
+CHAMP_HDR := $(HDR) src/champ.hpp src/simio.hpp src/detmath.hpp src/minions.hpp
 
 .PHONY: all test wasm-mayhem clean replay analysis
 
@@ -25,7 +25,7 @@ test: champ_test mayhem_sim
 # are also published in viewer/replay-data/live/, so the native apps can load the data the site runs
 # (deeparam.com/embed/simulator/replay-data/live/<name>.json) instead of a copy bundled at install time;
 # live/files.json lists them, so an app learns about a newly embedded file without an update.
-EMBED_DATA = mayhem_rules champions items augments augment_pools cn_enemy_pool combos headliners onhit_effects targetability
+EMBED_DATA = mayhem_rules champions items augments augment_pools cn_enemy_pool combos headliners onhit_effects targetability minions
 wasm-mayhem: $(CHAMP_SRC) $(CHAMP_HDR)
 	mkdir -p dist dist/embed
 	python3 tools/strip_notes.py dist/embed $(EMBED_DATA:%=data/%.json)
