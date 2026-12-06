@@ -312,5 +312,16 @@
  "INVULNERABLE": "무적",
  "UNTARGETABLE": "대상 지정 불가",
  "INVISIBLE": "투명",
- "CAMOUFLAGED": "위장"
+ "CAMOUFLAGED": "위장",
+ "1: item actives and item and augment cooldowns are up at a fight's start as often as in real games (by cooldown length); 0: always": "1: 아이템 액티브와 아이템·증강의 재사용 대기시간이 실제 게임과 같은 빈도로 전투 시작 시 준비됨(재사용 대기시간 길이에 따라); 0: 항상",
+ "1: your ultimate is up at a fight's start as often as in real games (by its cooldown, at most r_ready_chance); 0: r_ready_chance of the time": "1: 궁극기가 실제 게임과 같은 빈도로 전투 시작 시 준비됨(재사용 대기시간에 따라, 최대 r_ready_chance); 0: r_ready_chance 비율로",
+ "Allies' damage on the enemies in your fight (share of the reference allies', ally_reference); an enemy they finish within 3 s of your hit is your takedown (assist)": "전투 중인 적에게 아군이 주는 피해(기준 아군 피해의 비율, ally_reference). 내 공격 후 3초 안에 아군이 처치한 적은 내 처치 관여(어시스트)로 계산됩니다",
+ "Mark (summoner spell): taken by this share of the champion's players who take it in real games, thrown on its cooldown for true damage": "Mark(소환사 주문): 실제 게임에서 이 주문을 드는 챔피언 플레이어 비율만큼 선택되며, 재사용 대기시간마다 던져 고정 피해를 줍니다",
+ "Team size": "팀 인원",
+ "Fill both teams with random champions": "양 팀을 무작위 챔피언으로 채우기",
+ "Leaderboards": "순위표",
+ "Simulated builds": "시뮬레이션 빌드",
+ "Tuning": "조정",
+ "Accuracy": "정확도",
+ "How it works": "작동 방식"
 }

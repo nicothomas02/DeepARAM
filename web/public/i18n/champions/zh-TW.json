@@ -174,7 +174,7 @@
  "All picks": "所有選擇",
  "Estimated: augments often taken at this pick on this champion.": "估算:該英雄在這次選擇時常拿的強化。",
  "Best upgrades": "最佳強化",
- "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone. Weapon of Destiny shows the item that gains the most from its upgrades.": "模擬與估計。最佳 4 個強化考慮了彼此的搭配，而不只是各自單獨的強度。命運之武器顯示從強化中獲益最多的裝備。",
+ "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone.": "模擬與估計。最佳 4 個強化考慮了彼此的搭配，而不只是各自單獨的強度。",
  "Best 4 augments together": "最佳 4 個強化組合",
  "Est. boost": "估計提升",
  "Simulated gain": "模擬提升",
@@ -385,5 +385,16 @@
  "{n}% crit": "{n}% 暴擊",
  "Replaces {item}: past 100% crit": "取代 {item}：暴擊超過 100%",
  "Replaces {item}": "取代 {item}",
- "Kept past 100% crit: still worth it": "暴擊超過 100% 仍保留：依然值得"
+ "Kept past 100% crit: still worth it": "暴擊超過 100% 仍保留：依然值得",
+ "Headliners": "主打樂團",
+ "What to pick when the game's Headliner is Weapon of Destiny or Pentakill, from real games.": "當本局主打樂團是命定武器或五殺搖滾時該選什麼，根據真實對局。",
+ "Recommended": "推薦",
+ "Most popular": "最熱門",
+ "Over 100% crit": "暴擊超過 100%",
+ "Sell in this order, left first, for a non-crit item": "依此順序賣出，從左開始，換成無暴擊裝備",
+ "estimated": "估算",
+ "estimated, few games": "估算，場次少",
+ "Search champions": "搜尋英雄",
+ "Class": "職業",
+ "No champion matches.": "沒有符合的英雄。"
 }

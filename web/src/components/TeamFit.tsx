@@ -47,6 +47,10 @@ export default function TeamFit({ version }: { version: string }) {
     setTeam(listParam("team").slice(0, MAX_TEAM));
     setOpts(listParam("opts").slice(0, MAX_OPTS));
   }, [version]);
+  // Home links straight to the anti-heal and Serpent's Fang lists (#build-who); they render once the data is in.
+  useEffect(() => {
+    if (data && location.hash === "#build-who") document.getElementById("build-who")?.scrollIntoView({ block: "start" });
+  }, [data]);
 
   const label = (id: string) =>
     names("champions", id, NAMES[id] ?? id.replace(/([a-z])([A-Z])/g, "$1 $2"));
@@ -258,7 +262,7 @@ function BuildWho({
     },
   ];
   return (
-    <section className="build-who">
+    <section className="build-who" id="build-who">
       <h3 className="tf-h">
         {t("Who should build anti-heal and Serpent's Fang")}
       </h3>

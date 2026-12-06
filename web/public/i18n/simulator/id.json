@@ -312,5 +312,16 @@
  "INVULNERABLE": "KEBAL",
  "UNTARGETABLE": "TAK BISA DITARGET",
  "INVISIBLE": "TAK TERLIHAT",
- "CAMOUFLAGED": "KAMUFLASE"
+ "CAMOUFLAGED": "KAMUFLASE",
+ "1: item actives and item and augment cooldowns are up at a fight's start as often as in real games (by cooldown length); 0: always": "1: aktif item serta cooldown item dan augment siap di awal pertarungan sesering di game nyata (menurut panjang cooldown); 0: selalu",
+ "1: your ultimate is up at a fight's start as often as in real games (by its cooldown, at most r_ready_chance); 0: r_ready_chance of the time": "1: ultimate kamu siap di awal pertarungan sesering di game nyata (menurut cooldown-nya, paling banyak r_ready_chance); 0: r_ready_chance dari waktu",
+ "Allies' damage on the enemies in your fight (share of the reference allies', ally_reference); an enemy they finish within 3 s of your hit is your takedown (assist)": "Damage sekutu ke musuh dalam pertarunganmu (bagian dari damage sekutu referensi, ally_reference); musuh yang mereka habisi dalam 3 dtk setelah seranganmu dihitung sebagai takedown-mu (assist)",
+ "Mark (summoner spell): taken by this share of the champion's players who take it in real games, thrown on its cooldown for true damage": "Mark (summoner spell): diambil oleh bagian pemain champion ini yang mengambilnya di game nyata, dilempar setiap cooldown untuk true damage",
+ "Team size": "Ukuran tim",
+ "Fill both teams with random champions": "Isi kedua tim dengan champion acak",
+ "Leaderboards": "Papan peringkat",
+ "Simulated builds": "Build simulasi",
+ "Tuning": "Penyetelan",
+ "Accuracy": "Akurasi",
+ "How it works": "Cara kerjanya"
 }

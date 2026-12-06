@@ -7,6 +7,7 @@ import SubTabs from "@/components/SubTabs";
 import { SimLeaderNotes, SimLeaderTable } from "@/components/SimLeaderboards";
 import { LEADER_STATS, simLeaderboards } from "@/lib/sim-leaderboards";
 import { pageMeta } from "@/lib/meta";
+import { patchName } from "@/lib/patch-name";
 
 export const metadata: Metadata = pageMeta(
   "/simulator/leaderboards",
@@ -29,7 +30,7 @@ export default function SimLeaderboardsPage() {
         }
         title={<T ns="tables">Simulator leaderboards</T>}
       />
-      <SimLeaderNotes checks={data.checks} patch={data.patch} />
+      <SimLeaderNotes checks={data.checks} patch={data.patch && patchName(data.patch)} />
       <SubTabs
         ns="tables"
         tabs={LEADER_STATS.map((s) => ({

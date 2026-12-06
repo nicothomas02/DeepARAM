@@ -1533,6 +1533,11 @@ html[data-device="mobile"] {
 html[data-device="mobile"] body {
   padding-bottom: calc(var(--tabbar-h) + var(--tabbar-gap) + 12px);
 }
+/* Whatever the browser scrolls to (a focused link, a #section, find-in-page) stops clear of the floating tab bar
+   instead of under it (2026-12-05: a Home link scrolled into view sat under the bar). */
+html[data-device="mobile"] {
+  scroll-padding-bottom: calc(var(--tabbar-h) + var(--tabbar-gap) + 12px);
+}
 
 html[data-device="mobile"] main,
 html[data-device="mobile"] .site-footer,
@@ -1672,6 +1677,9 @@ html[data-device="mobile"] .data-table th {
   .data-table.fit > .table-scroll .rank-col {
     display: table-cell;
     padding-right: 0;
+    /* Smaller numbers: with every champion shown, three-digit ranks (242) took the name column's room. */
+    font-size: 0.72rem;
+    letter-spacing: -0.02em;
   }
 
   .data-table.fit > .table-scroll th,
@@ -1713,11 +1721,12 @@ html[data-device="mobile"] .data-table th {
     gap: 0.45rem;
   }
 
-  /* A name too long for the room left wraps onto a second line, breaking inside a word only when it must. */
+  /* A name too long for the room left wraps onto a second line between words, never inside one ("Bloodthirst|er" at
+     373px, 2026-12-05): the longest word sets the name column's least width and the number columns shrink instead. */
   .data-table.fit > .table-scroll .champ .nm {
     min-width: 0;
     white-space: normal;
-    overflow-wrap: break-word;
+    overflow-wrap: normal;
     line-height: 1.25;
   }
 }
@@ -2102,7 +2111,15 @@ html[data-device="mobile"] .admin-bar {
 }
 .app-btn:hover { filter: brightness(1.08); }
 @media (max-width: 1360px) {
-  .app-btn span { display: none; }
+  /* Icon only, but the words stay for screen readers (hidden with display: none the link had no name). */
+  .app-btn span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .app-btn { padding: 0 0.6rem; }
 }
 @media (max-width: 1100px) {
@@ -5247,20 +5264,13 @@ th > button[data-tip] {
 .app-stats-recent span.win { border-bottom-color: var(--good); }
 .app-stats-recent img { display: block; width: 100%; height: 100%; }
 .app-stats-recent span.loss img { filter: grayscale(0.6); }
-.app-stats-top { max-width: 26rem; display: grid; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
-.app-stats-top li { display: grid; grid-template-columns: 24px 1fr auto auto; align-items: center; gap: 0.6rem; font-size: 0.9rem; }
-.app-stats-top img { border-radius: 4px; }
-.app-stats-top a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg); text-decoration: none; font-weight: 600; }
-.app-stats-top a:hover { text-decoration: underline; }
-.app-stats-top small { color: var(--muted); }
-.app-stats-top b { min-width: 3.5em; text-align: right; font-variant-numeric: tabular-nums; }
-.app-stats-top b.wr-high { color: var(--good); }
-.app-stats-top b.wr-low { color: var(--bad); }
 
 /* Item page: simulated damage */
 .item-sim { margin-top: 1.5rem; }
 .item-sim .stat-row { margin-top: 0.25rem; margin-bottom: 0.75rem; }
 .item-sim .rank-v { white-space: nowrap; }
+/* The two numbers size to their text, so "+13.8% damage" never runs into "1,024 DPS" at 373px (2026-12-05). */
+.item-sim .rank.builders a { grid-template-columns: 24px minmax(0, 1fr) auto auto; column-gap: 0.75rem; }
 
 @media (max-width: 600px) {
   .showcase { height: 190px; }
@@ -5298,10 +5308,27 @@ th > button[data-tip] {
 /* Hero: what the site is, two ways in, and the tour offer for first-time visitors. Not .lede/.eyebrow, so
    Simple view keeps it. */
 /* Home: three cards on what sets the site apart, under the hero. */
-.home-pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.75rem; margin: 0 0 1rem; }
-.home-pillar { padding: 1rem 1.15rem; border-radius: var(--r); background: var(--card, var(--surface)); box-shadow: var(--depth, none); }
-.home-pillar h2 { margin: 0 0 0.35rem; font-size: 1.1rem; }
-.home-pillar p { margin: 0; color: var(--muted); }
+/* Home: what sets the site apart, as small icon links (HomeWidgets.tsx HomePillars); the text shows below the row on
+   hover, focus or the first tap. Phones show the icons alone. */
+.home-pillars { position: relative; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+.home-pillar { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 40px; padding: 0 0.85rem 0 0.7rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card, var(--surface)); color: var(--muted); font-size: 0.875rem; text-decoration: none; }
+.home-pillar svg { flex: none; color: var(--accent); }
+.home-pillar:hover, .home-pillar[aria-current="true"] { border-color: var(--accent); color: var(--fg); }
+.home-pillar-tip { position: absolute; top: calc(100% + 6px); left: 0; z-index: 6; width: min(34rem, 100%); margin: 0; padding: 0.6rem 0.75rem; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6); color: var(--muted); font-size: 0.875rem; line-height: 1.45; }
+.home-pillar-tip b { color: var(--fg); }
+@media (max-width: 700px) {
+  .home-pillar { justify-content: center; width: 44px; height: 44px; padding: 0; }
+  .home-pillar-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* "Get the app": the header button shows it on wide screens, so Home's hero repeats it only where the header can't
+   (701 to 1100px); the app is Windows-only, so phones and touch screens show neither (2026-12-05 sweep; the footer
+   keeps its link). */
+@media (min-width: 1101px), (max-width: 700px), (pointer: coarse) {
+  .hero-actions .btn.hero-app { display: none; }
+}
+@media (max-width: 700px), (pointer: coarse) {
+  p.get-app { display: none; }
+}
 .footer-pitch { color: var(--fg); font-weight: 500; }
 .hero-tagline { max-width: 60ch; margin-top: 0.5rem; color: var(--muted); }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.6rem; margin-top: 0.9rem; }
@@ -5545,6 +5572,12 @@ html[data-patch-new] .chip[data-dir="up"]::after {
 [data-group="utility"] {
   --tag: #4aa8ff;
   --tag-rgb: 74 168 255;
+}
+/* The shop's own label ("Anti-Healing"): neutral, like the label under each row's name. */
+.items-group[data-group="label"],
+.item-tag[data-group="label"] {
+  --tag: var(--muted);
+  --tag-rgb: 150 160 175;
 }
 .items-filters {
   display: grid;
@@ -6197,7 +6230,8 @@ html[data-view="simple"] [data-detailed] {
   padding: 0.5rem;
   margin-inline: -0.5rem;
 }
-.rank.aug-stages > div { grid-template-columns: minmax(0, 1fr) 3.5rem auto; }
+/* "Augment 1" keeps its width and the rarity line wraps instead (2026-12-05: on phones the long line squeezed the label away). */
+.rank.aug-stages > div { grid-template-columns: max-content 3.5rem minmax(0, 1fr); }
 .rank.aug-stages > .is-top .rank-name { font-weight: 600; color: var(--fg); }
 .fun-kinds { flex-wrap: wrap; margin-bottom: 0.75rem; }
 .fun-kinds button { flex: 1 0 auto; }
@@ -6311,16 +6345,11 @@ html[data-view="simple"] [data-detailed] {
   }
 }
 
-/* Augment tables on phones: the row number gives way (the tier letter keeps the order) and the icon shrinks a little,
-   so augment names get the room. */
+/* Augment tables on phones: the row number gives way so augment names get the room. The icon keeps the items' 24px
+   (2026-12-05: at 20px the augment art read as a 14px glyph, hard to tell apart). */
 @media (max-width: 640px) {
   .data-table.fit > .table-scroll table:has(td.aug-col) .rank-col {
     display: none;
-  }
-
-  .data-table.fit > .table-scroll td.aug-col img {
-    width: 20px;
-    height: 20px;
   }
 
   .data-table.fit > .table-scroll td.aug-col .champ {
@@ -6515,9 +6544,23 @@ html[data-view="simple"] [data-detailed] {
   .pbe-forecast .rank.plain.recap-movers a {
     grid-template-columns: 24px minmax(0, 1fr) 4rem 5.5rem;
   }
+  .pbe-forecast .rank-v {
+    white-space: nowrap;
+  }
   .pbe-scorecard .rank.plain.recap-movers a,
   .pbe-scorecard .rank-head {
     grid-template-columns: 24px minmax(0, 1fr) 3.5rem 3.5rem 4.5rem;
+  }
+}
+
+/* Narrow phones (373px, 2026-12-05): the range gives its room to the name, which no longer breaks mid-word; it stays
+   on the row's hover. */
+@media (max-width: 420px) {
+  .pbe-forecast .rank.plain.recap-movers a {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+  }
+  .pbe-forecast .pbe-range {
+    display: none;
   }
 }
 
@@ -7009,6 +7052,38 @@ html[data-view="detailed"] .wr-ci {
   font-size: 13px;
   color: var(--muted);
 }
+/* Full teams > Team shapes (FullTeams.tsx TeamShapes): the shape's tag chips, then how teams like it did. */
+.ft-row.ts-row {
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 14rem);
+}
+.ts-tags {
+  flex-wrap: wrap;
+}
+.arch-tag.ts-off {
+  opacity: 0.35;
+  text-decoration: line-through;
+}
+.ts-won {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 0.5rem;
+  align-items: center;
+}
+.ts-won .ft-bar {
+  grid-column: 1 / -1;
+  background: var(--raised);
+}
+.ts-won small {
+  font-size: 13px;
+}
+.ts-won .ts-n {
+  color: var(--muted);
+}
+@media (max-width: 700px) {
+  .ft-row.ts-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 
 /* Tier List > HEARTSTEEL (components/Heartsteel.tsx): the six stickers ranked on their own, as cards above the table. */
 .hs-stickers {
@@ -7195,7 +7270,15 @@ html[data-view="detailed"] .wr-ci {
   color: var(--muted);
   font-size: 0.85rem;
 }
-.ds-legend a { color: var(--fg); text-decoration: none; }
+.ds-legend a { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--fg); text-decoration: none; }
+.ds-legend-i { color: var(--muted); }
+.ds-legend a:hover .ds-legend-i { color: var(--accent); }
+/* Phones (2026-12-05 sweep: the Tier List header took about 380px before the tabs): "How rankings work" has no row of
+   its own until it is opened from the legend's DeepScore link, and the legend's middle line goes (the panel says it). */
+@media (max-width: 700px) {
+  .how-rankings:not([open]) { display: none; }
+  .ds-legend > span:not(.ds-legend-tier) { display: none; }
+}
 .ds-legend-tier { display: inline-flex; align-items: center; gap: 0.25rem; font-variant-numeric: tabular-nums; }
 .ds-legend .chip { min-width: 1.5rem; padding: 0.05rem 0.35rem; font-size: 0.75rem; }
 
@@ -7226,6 +7309,17 @@ html[data-view="detailed"] .wr-ci {
 .patch-mark-buff { color: var(--good, #3fb37f); border: 1px solid currentColor; }
 .patch-mark-nerf { color: var(--bad, #e0605b); border: 1px solid currentColor; }
 /* Tier List build rows (lib/tiers.ts SPLIT_GAP): the build's name after the champion's. */
+/* What follows a champion's name in a table (DataTable NameMarks): style, badges and patch mark on one wrapping line. */
+.name-marks { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; margin-left: 0.4rem; vertical-align: middle; }
+.name-marks > small { margin-left: 0; line-height: 1.35; }
+/* Tier List pick rate with few games behind it (DataTable Column.fewKey). */
+.few-games { color: var(--gold); text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
+.build-mark .mark-style { width: 0.8rem; height: 0.8rem; margin-right: 0.2rem; vertical-align: -0.1rem; object-fit: contain; }
+/* Phones: smaller chips, so a style and Less played share one line under the name. */
+@media (max-width: 640px) {
+  .name-marks { gap: 0.2rem; }
+  .name-marks > small { font-size: 0.64rem; padding: 0 0.25rem; }
+}
 .build-mark { margin-left: 0.4rem; padding: 0 0.35rem; border-radius: 4px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; vertical-align: middle; color: var(--muted, #9aa3b2); border: 1px solid currentColor; }
 
 /* Best pick > Who should build anti-heal and Serpent's Fang (components/TeamFit.tsx BuildWho). */
@@ -7297,3 +7391,136 @@ html[data-view="detailed"] .wr-ci {
 .sim-acc-delta.down { color: var(--bad); }
 
 .sim-acc-off { color: var(--bad); font-weight: 600; }
+
+/* Home > Best items: the anti-heal and Serpent's Fang link (page.tsx), each item's icon and its top 3 champions. */
+.home-bw {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+  font-size: 14px;
+}
+.home-bw-set {
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+.home-bw-set .icon + .icon {
+  border-radius: 50%;
+}
+.home-bw-text {
+  color: var(--muted);
+}
+.home-bw:hover .home-bw-text {
+  color: var(--accent);
+}
+
+/* Simulator > Fight (components/SimFight.tsx): the size presets above the fight. */
+.sim-sizes {
+  display: inline-flex;
+  margin-bottom: 0.75rem;
+}
+
+/* "Estimated" as an icon (components/EstMark.tsx): the reason on hover, focus or tap. */
+.est-mark {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  cursor: help;
+  vertical-align: middle;
+}
+.est-mark:hover,
+.est-mark:focus-visible {
+  color: var(--fg);
+  border-color: var(--muted);
+}
+.est-mark:hover::after,
+.est-mark:focus::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 6;
+  width: max-content;
+  max-width: min(18rem, 80vw);
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--fg);
+  box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6);
+  font: 400 0.8125rem/1.45 var(--font-sans), system-ui, sans-serif;
+  text-align: left;
+  white-space: normal;
+}
+
+/* Tap-to-open headings on long reading pages (components/ProseFold.tsx, phones only). */
+.fold-h {
+  cursor: pointer;
+}
+.fold-h::before {
+  content: "▸ ";
+  color: var(--muted);
+}
+.fold-h[aria-expanded="true"]::before {
+  content: "▾ ";
+}
+
+/* Tab rows cut off on phones ("The Kitcher", "Augment s") fade at the edge that has more tabs, so it reads as
+   "scroll for more" (2026-12-05 site sweep). Scroll-driven: no fade when the row fits or the browser can't. */
+@property --fade-l {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes tab-row-fade {
+  from {
+    --fade-l: 0px;
+    --fade-r: 28px;
+  }
+  8% {
+    --fade-l: 28px;
+  }
+  92% {
+    --fade-r: 28px;
+  }
+  to {
+    --fade-l: 28px;
+    --fade-r: 0px;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  @media (max-width: 700px) {
+    .nav,
+    .subtab-list {
+      mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
+      animation: tab-row-fade linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+}
+/* Augment art draws its glyph inside a wide grey swirl, so at the items' 24px the glyph read as about 14px (2026-12-05
+   sweep). In lists the icon keeps its 24px box but shows the art's middle: scaled up, cut to a circle of the same
+   24px. */
+.rank > :is(a, div) > img.icon[src*="/icons/augments/"],
+.data-table td.aug-col .champ > img {
+  transform: scale(1.35);
+  clip-path: circle(37%);
+}

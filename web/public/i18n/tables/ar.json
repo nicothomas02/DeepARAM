@@ -198,5 +198,9 @@
  "Damage": "الضرر",
  "Healing": "العلاج",
  "Shields": "الدروع",
- "Heals and shields for allies": "العلاج والدروع للحلفاء"
+ "Heals and shields for allies": "العلاج والدروع للحلفاء",
+ "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "أسلوب البناء الموصى به لهذا البطل، مع AP أو AD عندما لا يوضح الأسلوب نوع الضرر الذي يسببه غالبًا.",
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "تختلف نتائج بناءات هذا البطل كثيرًا لدرجة أن لكل منها صفًا خاصًا. التقدير مبني على الأدوات التي يكملها لاعبو كل بناء.",
+ "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point.": "نسبة المباريات مع هذا البطل (أو البناء). الكهرماني: أقل من 10,000 مباراة، لذا قد تنحرف نسبة الفوز بنحو نقطة واحدة.",
+ "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "أقل من 10,000 مباراة خلف هذا الصف، لذا قد تنحرف نسبة الفوز بنحو نقطة واحدة."
 }

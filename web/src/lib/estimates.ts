@@ -225,7 +225,5 @@ function augmentSpreads() {
  * (a typical gap, as a share: 0.02 is 2 pts). High: great on some champions, poor on others. */
 export const augmentSpread = (id: number) => augmentSpreads().augments.get(id) ?? null;
 
-/** How much a champion's estimated win rate changes with the augments it takes (a typical gap, as a share).
- * High: the champion leans on getting the right augments. */
-export const championAugmentReliance = () => augmentSpreads().champions;
+// A champion's augment reliance comes from its real augment win rates now (lib/augment-reliance.ts).
 

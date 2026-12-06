@@ -16,7 +16,11 @@ import { buildOrder, championPage, type ItemRow } from "@/lib/champion-page";
 import { cardBuyOrder, firstBuyOrder } from "@/lib/engine/first-buys";
 import { championAliases } from "@/lib/champions";
 
-const once = (get: () => Response) => { let p: Promise<unknown> | null = null; return () => (p ??= get().json()); };
+// Each feed builds synchronously for seconds (overlay and augment picks about 10 s each locally, 1.7x that on CI). Loaded
+// back to back they ran as one block past vitest's 60 s RPC limit ("Timeout calling onTaskUpdate") with every test
+// green, so hand the worker its event loop back before and after each one.
+const tick = () => new Promise((r) => setImmediate(r));
+const once = (get: () => Response) => { let p: Promise<unknown> | null = null; return () => (p ??= (async () => { await tick(); const j = await get().json(); await tick(); return j; })()); };
 const overlayJSON = once(overlayGET), kindsJSON = once(kindsGET), picksJSON = once(picksGET), whyJSON = once(whyGET), mechJSON = once(mechGET);
 const ids = (path: { icon: string | null }[]) => path.map((x) => itemId(x.icon));
 
@@ -80,15 +84,23 @@ describe("per-champion engine inputs", () => {
       await breathe();
       const p = championPage(alias), d = championBuildData(alias);
       if (!p || !d) continue;
-      const cores = p.builds.length > 1 ? p.builds.map((b, i) => [b.core, i] as const) : [[p.core[0], null] as const];
+      // the apps' tabs: played styles are page tabs only, listed last (Nico 2026-12-05)
+      const tabsOf = p.builds.filter((b) => !b.played);
+      const cores = tabsOf.length > 1 ? tabsOf.map((b, i) => [b.core, i] as const) : [[p.core[0], null] as const];
       for (const [core, tab] of cores) {
         if (!core) continue;
         const champ = styleChamp(d.champ, tab);
         const run = (taken: number[]) => plan({ champ, kinds: d.kinds, picks: d.picks, fit: null, game: { champ: alias, items: [] }, taken, why: d.why, profiles: d.profiles });
         const r = run([]);
         // A magic kit's crit tab waits for a crit augment (jgCrit: Sylas's Infinity Edge tab): the picker's diff is
-        // against the card, and with Jeweled Gauntlet the engine plans the card's crit build
-        if (r.rules.includes("jgCrit")) expect(ids(run([1048]).path), `${alias} tab ${tab} with Jeweled Gauntlet`).toEqual(cardPath(core));
+        // against the card, and with Jeweled Gauntlet the engine plans the card's crit build, but for the swaps it makes
+        // for Jeweled Gauntlet itself, each in the place of the item it replaces (Katarina's crit tab: 74% of Jeweled
+        // Gauntlet holders build Infinity Edge, 48% without it, so it takes Maw of Malmortius's place; 2026-12-05)
+        if (r.rules.includes("jgCrit")) {
+          const jg = run([1048]);
+          const undo = new Map(jg.swaps.filter((s) => s.kind === "augment" && s.replaces).map((s) => [itemId(s.item.icon), itemId(s.replaces!.icon)]));
+          expect(ids(jg.path).map((i) => undo.get(i) ?? i), `${alias} tab ${tab} with Jeweled Gauntlet`).toEqual(cardPath(core));
+        }
         else expect(ids(r.path), `${alias} tab ${tab}`).toEqual(cardPath(core));
         tabs++;
       }

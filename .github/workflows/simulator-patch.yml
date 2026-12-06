@@ -70,7 +70,7 @@ jobs:
         if: steps.fresh.outputs.run == 'true'
         working-directory: simulator
         run: |
-          pip install xxhash pytest
+          pip install xxhash pytest numpy
           python3 tools/build_champion_pool.py
           python3 tools/build_items.py
           python3 tools/build_augments.py

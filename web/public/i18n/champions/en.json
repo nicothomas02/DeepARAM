@@ -174,7 +174,7 @@
  "All picks": "All picks",
  "Estimated: augments often taken at this pick on this champion.": "Estimated: augments often taken at this pick on this champion.",
  "Best upgrades": "Best upgrades",
- "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone. Weapon of Destiny shows the item that gains the most from its upgrades.": "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone. Weapon of Destiny shows the item that gains the most from its upgrades.",
+ "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone.": "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone.",
  "Best 4 augments together": "Best 4 augments together",
  "Est. boost": "Est. boost",
  "Simulated gain": "Simulated gain",
@@ -385,5 +385,16 @@
  "{n}% crit": "{n}% crit",
  "Replaces {item}: past 100% crit": "Replaces {item}: past 100% crit",
  "Replaces {item}": "Replaces {item}",
- "Kept past 100% crit: still worth it": "Kept past 100% crit: still worth it"
+ "Kept past 100% crit: still worth it": "Kept past 100% crit: still worth it",
+ "Headliners": "Headliners",
+ "What to pick when the game's Headliner is Weapon of Destiny or Pentakill, from real games.": "What to pick when the game's Headliner is Weapon of Destiny or Pentakill, from real games.",
+ "Recommended": "Recommended",
+ "Most popular": "Most popular",
+ "Over 100% crit": "Over 100% crit",
+ "Sell in this order, left first, for a non-crit item": "Sell in this order, left first, for a non-crit item",
+ "estimated": "estimated",
+ "estimated, few games": "estimated, few games",
+ "Search champions": "Search champions",
+ "Class": "Class",
+ "No champion matches.": "No champion matches."
 }

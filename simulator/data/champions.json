@@ -1,9 +1,10 @@
 {
  "meta": {
-  "built_at": "2026-12-04T02:57:37+00:00",
+  "built_at": "2026-12-05T00:24:49+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
+  "mark_share_patch": "16.23",
   "level": 18,
   "ranks": {
    "Q": 5,
@@ -31,6 +32,8 @@
    "stats": {
     "hp": 650.0,
     "hp_per_level": 114.0,
+    "hp_regen": 0.6,
+    "hp_regen_per_level": 0.1,
     "armor": 38.0,
     "armor_per_level": 4.8,
     "mr": 32.0,
@@ -54,6 +57,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9431
    },
    "resource": {
     "kind": "none"
@@ -205,6 +211,7 @@
      "notes": [
       "hand override: World Ender fears only minions; no crowd control on champions; World Ender: +40% AD (rank 3, about 58 + 40% bonus AD at 18) and +100% self-healing for 10s; 100% move speed decaying over 10 s (RMovementSpeedBonus, RDuration), counted as 50%"
      ],
+     "attack_buff_duration": true,
      "buff": {
       "duration": 10,
       "ad": 58,
@@ -263,6 +270,8 @@
    "stats": {
     "hp": 590.0,
     "hp_per_level": 104.0,
+    "hp_regen": 0.5,
+    "hp_regen_per_level": 0.12,
     "armor": 21.0,
     "armor_per_level": 4.2,
     "mr": 30.0,
@@ -286,6 +295,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.4844
    },
    "resource": {
     "kind": "mana",
@@ -497,6 +509,8 @@
    "stats": {
     "hp": 600.0,
     "hp_per_level": 119.0,
+    "hp_regen": 1.8,
+    "hp_regen_per_level": 0.18,
     "armor": 23.0,
     "armor_per_level": 4.7,
     "mr": 37.0,
@@ -520,6 +534,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.2
+   },
+   "summoners": {
+    "mark": 0.9433
    },
    "resource": {
     "kind": "energy",
@@ -760,6 +777,8 @@
    "stats": {
     "hp": 610.0,
     "hp_per_level": 107.0,
+    "hp_regen": 0.75,
+    "hp_regen_per_level": 0.13,
     "armor": 26.0,
     "armor_per_level": 4.7,
     "mr": 33.0,
@@ -783,6 +802,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.3597
    },
    "resource": {
     "kind": "mana",
@@ -966,6 +988,8 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "onhit": 1.0,
+     "crits": true,
      "hits": [
       {
        "type": "physical",
@@ -1026,6 +1050,8 @@
    "stats": {
     "hp": 685.0,
     "hp_per_level": 120.0,
+    "hp_regen": 1.7,
+    "hp_regen_per_level": 0.17,
     "armor": 40.0,
     "armor_per_level": 4.7,
     "mr": 32.0,
@@ -1049,6 +1075,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9549
    },
    "resource": {
     "kind": "mana",
@@ -1180,7 +1209,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 5.0
       },
       {
        "type": "magic",
@@ -1246,6 +1276,8 @@
    "stats": {
     "hp": 630.0,
     "hp_per_level": 110.0,
+    "hp_regen": 1.7,
+    "hp_regen_per_level": 0.15,
     "armor": 35.0,
     "armor_per_level": 4.9,
     "mr": 32.0,
@@ -1269,6 +1301,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9688
    },
    "resource": {
     "kind": "energy",
@@ -1547,6 +1582,8 @@
    "stats": {
     "hp": 685.0,
     "hp_per_level": 94.0,
+    "hp_regen": 1.8,
+    "hp_regen_per_level": 0.17,
     "armor": 33.0,
     "armor_per_level": 4.0,
     "mr": 32.0,
@@ -1570,6 +1607,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9335
    },
    "resource": {
     "kind": "mana",
@@ -1777,6 +1817,8 @@
    "stats": {
     "hp": 550.0,
     "hp_per_level": 92.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.11,
     "armor": 19.0,
     "armor_per_level": 4.1,
     "mr": 30.0,
@@ -1800,6 +1842,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.319
    },
    "resource": {
     "kind": "mana",
@@ -2023,6 +2068,8 @@
    "stats": {
     "hp": 560.0,
     "hp_per_level": 96.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.11,
     "armor": 23.0,
     "armor_per_level": 4.0,
     "mr": 30.0,
@@ -2046,6 +2093,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.7876
    },
    "resource": {
     "kind": "mana",
@@ -2249,6 +2299,8 @@
    "stats": {
     "hp": 600.0,
     "hp_per_level": 102.0,
+    "hp_regen": 0.65,
+    "hp_regen_per_level": 0.11,
     "armor": 26.0,
     "armor_per_level": 4.2,
     "mr": 33.0,
@@ -2272,6 +2324,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2386
    },
    "resource": {
     "kind": "mana",
@@ -2649,6 +2704,8 @@
    "stats": {
     "hp": 610.0,
     "hp_per_level": 101.0,
+    "hp_regen": 0.7,
+    "hp_regen_per_level": 0.11,
     "armor": 26.0,
     "armor_per_level": 4.6,
     "mr": 33.0,
@@ -2672,6 +2729,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2611
    },
    "resource": {
     "kind": "mana",
@@ -2728,6 +2788,7 @@
       "hand override: Ranger's Focus: costs 4 Focus (4 attacks, ~4s) and lasts 6s: +60% attack speed and flurries of 5 arrows for 130% AD (rank 5), a buff rather than a hit; resets the attack timer"
      ],
      "attack_reset": true,
+     "attack_buff_duration": true,
      "no_haste": true,
      "buff": {
       "duration": 6,
@@ -2863,6 +2924,8 @@
    "stats": {
     "hp": 600.0,
     "hp_per_level": 90.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.11,
     "armor": 22.0,
     "armor_per_level": 4.0,
     "mr": 30.0,
@@ -2886,6 +2949,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2955
    },
    "resource": {
     "kind": "mana",
@@ -3108,6 +3174,8 @@
    "stats": {
     "hp": 607.0,
     "hp_per_level": 110.0,
+    "hp_regen": 1.2,
+    "hp_regen_per_level": 0.11,
     "armor": 23.0,
     "armor_per_level": 4.5,
     "mr": 32.0,
@@ -3131,6 +3199,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.6399
    },
    "resource": {
     "kind": "mana",
@@ -3354,6 +3425,8 @@
    "stats": {
     "hp": 575.0,
     "hp_per_level": 108.0,
+    "hp_regen": 1.4,
+    "hp_regen_per_level": 0.15,
     "armor": 25.0,
     "armor_per_level": 5.0,
     "mr": 30.0,
@@ -3377,6 +3450,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.6029
    },
    "resource": {
     "kind": "mana",
@@ -3597,6 +3673,8 @@
    "stats": {
     "hp": 630.0,
     "hp_per_level": 103.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.11,
     "armor": 32.0,
     "armor_per_level": 4.7,
     "mr": 30.0,
@@ -3620,6 +3698,9 @@
     "healing": 1.2,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.3515
    },
    "resource": {
     "kind": "mana",
@@ -3816,6 +3897,8 @@
    "stats": {
     "hp": 580.0,
     "hp_per_level": 105.0,
+    "hp_regen": 1.2,
+    "hp_regen_per_level": 0.12,
     "armor": 28.0,
     "armor_per_level": 5.0,
     "mr": 32.0,
@@ -3839,6 +3922,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.948
    },
    "resource": {
     "kind": "none"
@@ -3928,7 +4014,11 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "refreshes Q's cooldown (ability text)"
+     ],
+     "resets": "Q",
+     "resets_on_hit": true
     },
     {
      "slot": "E",
@@ -4061,6 +4151,8 @@
    "stats": {
     "hp": 600.0,
     "hp_per_level": 109.0,
+    "hp_regen": 1.5,
+    "hp_regen_per_level": 0.15,
     "armor": 37.0,
     "armor_per_level": 4.7,
     "mr": 32.0,
@@ -4084,6 +4176,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.8906
    },
    "resource": {
     "kind": "mana",
@@ -4165,6 +4260,7 @@
      "notes": [
       "hand override: Overdrive: +70% attack speed for 5s (rank 5); its slow is on Blitzcrank afterwards, not on the enemy"
      ],
+     "attack_buff_duration": true,
      "buff": {
       "duration": 5,
       "as": 0.7
@@ -4287,6 +4383,8 @@
    "stats": {
     "hp": 570.0,
     "hp_per_level": 105.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.11,
     "armor": 24.0,
     "armor_per_level": 4.2,
     "mr": 30.0,
@@ -4310,6 +4408,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.4127
    },
    "resource": {
     "kind": "mana",
@@ -4513,7 +4614,8 @@
        },
        "target": "target_max_hp",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 4.0
       }
      ]
     },
@@ -4558,6 +4660,8 @@
    "stats": {
     "hp": 610.0,
     "hp_per_level": 112.0,
+    "hp_regen": 1.7,
+    "hp_regen_per_level": 0.2,
     "armor": 35.0,
     "armor_per_level": 5.0,
     "mr": 32.0,
@@ -4581,6 +4685,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.8983
    },
    "resource": {
     "kind": "mana",
@@ -4783,6 +4890,8 @@
    "stats": {
     "hp": 625.0,
     "hp_per_level": 95.0,
+    "hp_regen": 0.0,
+    "hp_regen_per_level": 0.0,
     "armor": 30.0,
     "armor_per_level": 4.5,
     "mr": 32.0,
@@ -4806,6 +4915,9 @@
     "healing": 1.1,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9537
    },
    "resource": {
     "kind": "none"
@@ -4935,6 +5047,7 @@
       "hand override: Snack Attack recast always follows the Blood Frenzy leap; count it fully; Blood Frenzy: 95% attack speed and 60% move speed for 5 s (game files BerserkAS, BerserkMS, BerserkDuration)"
      ],
      "attack_reset": true,
+     "attack_buff_duration": true,
      "buff": {
       "duration": 5,
       "as": 0.95,
@@ -5109,6 +5222,8 @@
    "stats": {
     "hp": 580.0,
     "hp_per_level": 107.0,
+    "hp_regen": 0.7,
+    "hp_regen_per_level": 0.11,
     "armor": 27.0,
     "armor_per_level": 4.7,
     "mr": 33.0,
@@ -5132,6 +5247,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2783
    },
    "resource": {
     "kind": "mana",
@@ -5370,6 +5488,8 @@
    "stats": {
     "hp": 650.0,
     "hp_per_level": 99.0,
+    "hp_regen": 1.7,
+    "hp_regen_per_level": 0.16,
     "armor": 35.0,
     "armor_per_level": 4.5,
     "mr": 32.0,
@@ -5393,6 +5513,9 @@
     "healing": 1.2,
     "shielding": 1.1,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.951
    },
    "resource": {
     "kind": "mana",
@@ -5595,7 +5718,8 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     }
    ],
    "parse_quality": "good",
@@ -5613,6 +5737,8 @@
    "stats": {
     "hp": 610.0,
     "hp_per_level": 98.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.1,
     "armor": 18.0,
     "armor_per_level": 4.7,
     "mr": 32.0,
@@ -5636,6 +5762,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.3135
    },
    "resource": {
     "kind": "mana",
@@ -5682,7 +5811,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 3.0
       }
      ],
      "mode_overrides": [],
@@ -5842,6 +5972,8 @@
    "stats": {
     "hp": 644.0,
     "hp_per_level": 94.0,
+    "hp_regen": 1.8,
+    "hp_regen_per_level": 0.17,
     "armor": 38.0,
     "armor_per_level": 4.5,
     "mr": 32.0,
@@ -5865,6 +5997,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9308
    },
    "resource": {
     "kind": "mana",
@@ -6081,6 +6216,8 @@
    "stats": {
     "hp": 610.0,
     "hp_per_level": 100.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.11,
     "armor": 27.0,
     "armor_per_level": 4.5,
     "mr": 33.0,
@@ -6104,6 +6241,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.4876
    },
    "resource": {
     "kind": "mana",
@@ -6188,7 +6328,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": true
+       "alt": true,
+       "over": 2.5
       }
      ],
      "mode_overrides": [],
@@ -6223,13 +6364,15 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 4.0
       }
      ],
      "mode_overrides": [],
      "notes": [
       "hand override: Gatling Gun: each tick stacks a flat 3-5 Armor and Magic Resist reduction, up to 4 stacks (12-20, spell value ShredMax), full after 1 second; stacks last 2 s and refresh while the 4 s spray hits, so 6 s from the cast (League wiki). The spray's own damage counts the full reduction, a little high for its first second"
      ],
+     "attack_buff_duration": true,
      "debuff": {
       "duration": 6,
       "armor_reduce": 20.0,
@@ -6330,6 +6473,8 @@
    "stats": {
     "hp": 652.0,
     "hp_per_level": 114.0,
+    "hp_regen": 2.0,
+    "hp_regen_per_level": 0.19,
     "armor": 37.0,
     "armor_per_level": 5.2,
     "mr": 32.0,
@@ -6353,6 +6498,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.8562
    },
    "resource": {
     "kind": "mana",
@@ -6565,7 +6713,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 5.0
       }
      ]
     }
@@ -6591,6 +6740,8 @@
    "stats": {
     "hp": 640.0,
     "hp_per_level": 109.0,
+    "hp_regen": 1.3,
+    "hp_regen_per_level": 0.17,
     "armor": 31.0,
     "armor_per_level": 4.3,
     "mr": 32.0,
@@ -6614,6 +6765,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9439
    },
    "resource": {
     "kind": "mana",
@@ -6721,6 +6875,7 @@
      "notes": [
       "hand override: Pale Cascade has three orbs that each hit a nearby target; each orb bursts on the first enemy it touches, so with several enemies near, the three orbs are shared among them, not three on each (split)."
      ],
+     "attack_buff_duration": true,
      "split": 1
     },
     {
@@ -6869,6 +7024,8 @@
    "stats": {
     "hp": 640.0,
     "hp_per_level": 103.0,
+    "hp_regen": 1.4,
+    "hp_regen_per_level": 0.1,
     "armor": 32.0,
     "armor_per_level": 4.5,
     "mr": 29.0,
@@ -6892,6 +7049,9 @@
     "healing": 0.9,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9315
    },
    "resource": {
     "kind": "none"
@@ -6992,7 +7152,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Heart Zapper: 80 magic damage per second for its 3s (the tooltip number is per second), then the recast blast (doubled here because a second number counts at half weight)"
-     ]
+     ],
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -7064,6 +7225,7 @@
      "notes": [
       "hand override: Maximum Dosage: 35% move speed for 10 s (SpeedBoostAmount, Duration). Its max Health from missing Health (MissingHealthHeal) isn't modeled"
      ],
+     "attack_buff_duration": true,
      "buff": {
       "duration": 10.0,
       "ms_pct": 0.35
@@ -7094,6 +7256,8 @@
    "stats": {
     "hp": 675.0,
     "hp_per_level": 104.0,
+    "hp_regen": 0.75,
+    "hp_regen_per_level": 0.14,
     "armor": 29.0,
     "armor_per_level": 4.5,
     "mr": 33.0,
@@ -7117,6 +7281,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.3414
    },
    "resource": {
     "kind": "mana",
@@ -7199,7 +7366,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -7304,6 +7472,8 @@
    "stats": {
     "hp": 655.0,
     "hp_per_level": 99.0,
+    "hp_regen": 1.8,
+    "hp_regen_per_level": 0.18,
     "armor": 32.0,
     "armor_per_level": 4.2,
     "mr": 32.0,
@@ -7327,6 +7497,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.1
+   },
+   "summoners": {
+    "mark": 0.947
    },
    "resource": {
     "kind": "mana",
@@ -7567,6 +7740,8 @@
    "stats": {
     "hp": 620.0,
     "hp_per_level": 109.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.12,
     "armor": 30.0,
     "armor_per_level": 4.5,
     "mr": 30.0,
@@ -7590,6 +7765,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.1
+   },
+   "summoners": {
+    "mark": 0.8534
    },
    "resource": {
     "kind": "mana",
@@ -7756,6 +7934,8 @@
    "stats": {
     "hp": 642.0,
     "hp_per_level": 98.0,
+    "hp_regen": 1.7,
+    "hp_regen_per_level": 0.15,
     "armor": 37.0,
     "armor_per_level": 4.7,
     "mr": 32.0,
@@ -7779,6 +7959,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.2
+   },
+   "summoners": {
+    "mark": 0.8898
    },
    "resource": {
     "kind": "mana",
@@ -8025,6 +8208,8 @@
    "stats": {
     "hp": 600.0,
     "hp_per_level": 102.0,
+    "hp_regen": 0.8,
+    "hp_regen_per_level": 0.13,
     "armor": 24.0,
     "armor_per_level": 4.2,
     "mr": 33.0,
@@ -8048,6 +8233,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.333
    },
    "resource": {
     "kind": "mana",
@@ -8238,6 +8426,8 @@
    "stats": {
     "hp": 650.0,
     "hp_per_level": 106.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.12,
     "armor": 34.0,
     "armor_per_level": 4.7,
     "mr": 30.0,
@@ -8261,6 +8451,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.897
    },
    "resource": {
     "kind": "mana",
@@ -8450,7 +8643,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 5.0
       }
      ],
      "mode_overrides": [],
@@ -8476,6 +8670,8 @@
    "stats": {
     "hp": 620.0,
     "hp_per_level": 105.0,
+    "hp_regen": 1.7,
+    "hp_regen_per_level": 0.11,
     "armor": 33.0,
     "armor_per_level": 4.7,
     "mr": 32.0,
@@ -8499,6 +8695,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9387
    },
    "resource": {
     "kind": "mana",
@@ -8704,6 +8903,8 @@
    "stats": {
     "hp": 640.0,
     "hp_per_level": 106.0,
+    "hp_regen": 1.6,
+    "hp_regen_per_level": 0.14,
     "armor": 26.0,
     "armor_per_level": 4.6,
     "mr": 32.0,
@@ -8727,6 +8928,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9511
    },
    "resource": {
     "kind": "mana",
@@ -8827,7 +9031,8 @@
      "notes": [
       "hand override: Seastone Trident cooldown is 7/6.5/6/5.5/5, not 3; Seastone Trident's cast deals the active hit; its bleed and the 5s on-hit buff are attack passives (passives.json)"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -8976,6 +9181,8 @@
    "stats": {
     "hp": 600.0,
     "hp_per_level": 126.0,
+    "hp_regen": 1.6,
+    "hp_regen_per_level": 0.16,
     "armor": 24.0,
     "armor_per_level": 4.7,
     "mr": 32.0,
@@ -8999,6 +9206,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9446
    },
    "resource": {
     "kind": "mana",
@@ -9056,7 +9266,8 @@
        },
        "target": "target_max_hp",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 2.0
       }
      ],
      "mode_overrides": [],
@@ -9272,6 +9483,8 @@
    "stats": {
     "hp": 630.0,
     "hp_per_level": 114.0,
+    "hp_regen": 1.2,
+    "hp_regen_per_level": 0.12,
     "armor": 31.0,
     "armor_per_level": 4.7,
     "mr": 32.0,
@@ -9295,6 +9508,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.8538
    },
    "resource": {
     "kind": "mana",
@@ -9504,7 +9720,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 2.5
       }
      ]
     }
@@ -9530,6 +9747,8 @@
    "stats": {
     "hp": 690.0,
     "hp_per_level": 98.0,
+    "hp_regen": 1.6,
+    "hp_regen_per_level": 0.1,
     "armor": 38.0,
     "armor_per_level": 4.2,
     "mr": 32.0,
@@ -9553,6 +9772,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9291
    },
    "resource": {
     "kind": "none"
@@ -9643,6 +9865,7 @@
       "Kiwi cooldown",
       "hand override: Courage: 41% less damage taken for 4 s (spell values DRPercent, DRDuration) and 60% tenacity for its first 0.75 s (UpfrontTenacity, UpfrontDuration), counted as 0.1125 over the 4 s like other stats that last less than the buff"
      ],
+     "attack_buff_duration": true,
      "buff": {
       "duration": 4.0,
       "damage_reduction": 0.41,
@@ -9678,7 +9901,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 6.0
       }
      ],
      "mode_overrides": [],
@@ -9760,6 +9984,8 @@
    "stats": {
     "hp": 540.0,
     "hp_per_level": 79.0,
+    "hp_regen": 0.9,
+    "hp_regen_per_level": 0.25,
     "armor": 32.0,
     "armor_per_level": 3.7,
     "mr": 30.0,
@@ -9783,6 +10009,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9099
    },
    "resource": {
     "kind": "none"
@@ -10012,6 +10241,8 @@
    "stats": {
     "hp": 640.0,
     "hp_per_level": 115.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.1,
     "armor": 38.0,
     "armor_per_level": 5.0,
     "mr": 32.0,
@@ -10035,6 +10266,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9344
    },
    "resource": {
     "kind": "mana",
@@ -10254,6 +10488,8 @@
    "stats": {
     "hp": 625.0,
     "hp_per_level": 106.0,
+    "hp_regen": 1.6,
+    "hp_regen_per_level": 0.14,
     "armor": 33.0,
     "armor_per_level": 4.6,
     "mr": 33.0,
@@ -10277,6 +10513,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9115
    },
    "resource": {
     "kind": "mana",
@@ -10476,6 +10715,8 @@
    "stats": {
     "hp": 620.0,
     "hp_per_level": 115.0,
+    "hp_regen": 1.8,
+    "hp_regen_per_level": 0.18,
     "armor": 39.0,
     "armor_per_level": 4.9,
     "mr": 32.0,
@@ -10499,6 +10740,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.8777
    },
    "resource": {
     "kind": "mana",
@@ -10627,6 +10871,7 @@
       "hand override: Skip 'n Slash: 80% attack speed for 4 s (game files BaseAttackSpeed, BuffDuration)"
      ],
      "attack_reset": true,
+     "attack_buff_duration": true,
      "buff": {
       "duration": 4,
       "as": 0.8
@@ -10739,6 +10984,8 @@
    "stats": {
     "hp": 625.0,
     "hp_per_level": 106.0,
+    "hp_regen": 1.4,
+    "hp_regen_per_level": 0.15,
     "armor": 32.0,
     "armor_per_level": 5.45,
     "mr": 32.0,
@@ -10762,6 +11009,9 @@
     "healing": 1.2,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.806
    },
    "resource": {
     "kind": "mana",
@@ -10847,7 +11097,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 4.0
       }
      ],
      "mode_overrides": [],
@@ -10980,6 +11231,8 @@
    "stats": {
     "hp": 558.0,
     "hp_per_level": 105.0,
+    "hp_regen": 1.4,
+    "hp_regen_per_level": 0.11,
     "armor": 19.0,
     "armor_per_level": 4.2,
     "mr": 30.0,
@@ -11003,6 +11256,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.3445
    },
    "resource": {
     "kind": "mana",
@@ -11262,6 +11518,8 @@
    "stats": {
     "hp": 580.0,
     "hp_per_level": 109.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.11,
     "armor": 21.0,
     "armor_per_level": 4.7,
     "mr": 30.0,
@@ -11285,6 +11543,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.259
    },
    "resource": {
     "kind": "mana",
@@ -11933,6 +12194,8 @@
    "stats": {
     "hp": 656.0,
     "hp_per_level": 115.0,
+    "hp_regen": 1.9,
+    "hp_regen_per_level": 0.16,
     "armor": 35.0,
     "armor_per_level": 5.0,
     "mr": 32.0,
@@ -11956,6 +12219,9 @@
     "healing": 0.9,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.93
    },
    "resource": {
     "kind": "mana",
@@ -12155,6 +12421,8 @@
    "stats": {
     "hp": 630.0,
     "hp_per_level": 115.0,
+    "hp_regen": 0.7,
+    "hp_regen_per_level": 0.17,
     "armor": 36.0,
     "armor_per_level": 4.7,
     "mr": 30.0,
@@ -12178,6 +12446,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9536
    },
    "resource": {
     "kind": "mana",
@@ -12436,6 +12707,8 @@
    "stats": {
     "hp": 630.0,
     "hp_per_level": 99.0,
+    "hp_regen": 1.4,
+    "hp_regen_per_level": 0.17,
     "armor": 27.0,
     "armor_per_level": 4.7,
     "mr": 30.0,
@@ -12459,6 +12732,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.4161
    },
    "resource": {
     "kind": "mana",
@@ -12666,6 +12942,8 @@
    "stats": {
     "hp": 570.0,
     "hp_per_level": 90.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.11,
     "armor": 28.0,
     "armor_per_level": 4.5,
     "mr": 30.0,
@@ -12689,6 +12967,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.3061
    },
    "resource": {
     "kind": "mana",
@@ -12889,6 +13170,8 @@
    "stats": {
     "hp": 640.0,
     "hp_per_level": 104.0,
+    "hp_regen": 1.6,
+    "hp_regen_per_level": 0.14,
     "armor": 36.0,
     "armor_per_level": 4.6,
     "mr": 32.0,
@@ -12912,6 +13195,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9572
    },
    "resource": {
     "kind": "mana",
@@ -13044,7 +13330,8 @@
      "mode_overrides": [],
      "notes": [
       "passive as 0.3 from the tooltip (kit stats)"
-     ]
+     ],
+     "attack_buff_duration": true
     },
     {
      "slot": "R",
@@ -13132,6 +13419,8 @@
    "stats": {
     "hp": 650.0,
     "hp_per_level": 103.0,
+    "hp_regen": 1.7,
+    "hp_regen_per_level": 0.11,
     "armor": 36.0,
     "armor_per_level": 4.2,
     "mr": 32.0,
@@ -13155,6 +13444,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9492
    },
    "resource": {
     "kind": "mana",
@@ -13317,6 +13609,7 @@
      "notes": [
       "hand override: a spinning ability, so Spin To Win applies (League wiki list); Counter Strike: dodges attacks for 2 s (DodgeDuration); its 25% less damage from area abilities isn't modeled (the enemies' area share isn't known), nor the bonus damage per dodge"
      ],
+     "attack_buff_duration": true,
      "spinning": true,
      "buff": {
       "duration": 2.0,
@@ -13370,6 +13663,7 @@
      "notes": [
       "hand override: Grandmaster's Might: on hitting a champion, 75 (+40% bonus AD) armor and 45 (+24% bonus AD) magic resist for 8 s (game files BaseArmor, BaseMR, Duration); more per extra champion hit is not counted"
      ],
+     "attack_buff_duration": true,
      "buff": {
       "duration": 8,
       "armor": 75,
@@ -13404,6 +13698,8 @@
    "stats": {
     "hp": 590.0,
     "hp_per_level": 109.0,
+    "hp_regen": 1.2,
+    "hp_regen_per_level": 0.12,
     "armor": 22.0,
     "armor_per_level": 5.0,
     "mr": 30.0,
@@ -13427,6 +13723,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.8584
    },
    "resource": {
     "kind": "mana",
@@ -13514,7 +13813,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 4.0
       }
      ],
      "mode_overrides": [],
@@ -13613,6 +13913,8 @@
    "stats": {
     "hp": 655.0,
     "hp_per_level": 107.0,
+    "hp_regen": 0.75,
+    "hp_regen_per_level": 0.11,
     "armor": 24.0,
     "armor_per_level": 4.7,
     "mr": 33.0,
@@ -13636,6 +13938,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2326
    },
    "resource": {
     "kind": "mana",
@@ -13882,6 +14187,8 @@
    "stats": {
     "hp": 610.0,
     "hp_per_level": 105.0,
+    "hp_regen": 0.75,
+    "hp_regen_per_level": 0.1,
     "armor": 26.0,
     "armor_per_level": 4.2,
     "mr": 33.0,
@@ -13905,6 +14212,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.24
    },
    "resource": {
     "kind": "mana",
@@ -14073,6 +14383,8 @@
    "stats": {
     "hp": 625.0,
     "hp_per_level": 120.0,
+    "hp_regen": 1.9,
+    "hp_regen_per_level": 0.2,
     "armor": 36.0,
     "armor_per_level": 5.2,
     "mr": 30.0,
@@ -14096,6 +14408,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9433
    },
    "resource": {
     "kind": "mana",
@@ -14351,6 +14666,8 @@
    "stats": {
     "hp": 640.0,
     "hp_per_level": 102.0,
+    "hp_regen": 0.8,
+    "hp_regen_per_level": 0.11,
     "armor": 25.0,
     "armor_per_level": 4.2,
     "mr": 33.0,
@@ -14374,6 +14691,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.3042
    },
    "resource": {
     "kind": "mana",
@@ -14492,6 +14812,7 @@
      "notes": [
       "hand override: each attack takes 0.5 s off its cooldown; Supercharge: 80% bonus attack speed for 4 s after the charge at rank 5 (League wiki 40 to 80%, 4 s; the game record keeps them in old effect slots the parser can't read). The charge's move speed isn't counted: it only lasts the 0.6-1.2 s cast"
      ],
+     "attack_buff_duration": true,
      "attack_cdr": 0.5,
      "buff": {
       "duration": 4,
@@ -14597,6 +14918,8 @@
    "stats": {
     "hp": 560.0,
     "hp_per_level": 114.0,
+    "hp_regen": 0.8,
+    "hp_regen_per_level": 0.15,
     "armor": 24.0,
     "armor_per_level": 5.2,
     "mr": 33.0,
@@ -14620,6 +14943,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2587
    },
    "resource": {
     "kind": "mana",
@@ -14779,6 +15105,8 @@
    "stats": {
     "hp": 630.0,
     "hp_per_level": 109.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.11,
     "armor": 28.0,
     "armor_per_level": 5.0,
     "mr": 30.0,
@@ -14802,6 +15130,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.3098
    },
    "resource": {
     "kind": "mana",
@@ -15023,6 +15354,8 @@
    "stats": {
     "hp": 620.0,
     "hp_per_level": 110.0,
+    "hp_regen": 1.3,
+    "hp_regen_per_level": 0.11,
     "armor": 21.0,
     "armor_per_level": 4.7,
     "mr": 30.0,
@@ -15046,6 +15379,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9293
    },
    "resource": {
     "kind": "mana",
@@ -15250,6 +15586,8 @@
    "stats": {
     "hp": 646.0,
     "hp_per_level": 113.0,
+    "hp_regen": 1.2,
+    "hp_regen_per_level": 0.1,
     "armor": 21.0,
     "armor_per_level": 4.0,
     "mr": 30.0,
@@ -15273,6 +15611,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.8994
    },
    "resource": {
     "kind": "mana",
@@ -15491,6 +15832,8 @@
    "stats": {
     "hp": 672.0,
     "hp_per_level": 108.0,
+    "hp_regen": 1.5,
+    "hp_regen_per_level": 0.14,
     "armor": 32.0,
     "armor_per_level": 4.7,
     "mr": 32.0,
@@ -15514,6 +15857,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.2
+   },
+   "summoners": {
+    "mark": 0.9546
    },
    "resource": {
     "kind": "none"
@@ -15758,6 +16104,8 @@
    "stats": {
     "hp": 670.0,
     "hp_per_level": 92.0,
+    "hp_regen": 1.0,
+    "hp_regen_per_level": 0.1,
     "armor": 26.0,
     "armor_per_level": 4.2,
     "mr": 22.0,
@@ -15781,6 +16129,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2921
    },
    "resource": {
     "kind": "mana",
@@ -15875,7 +16226,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -16046,6 +16398,8 @@
    "stats": {
     "hp": 655.0,
     "hp_per_level": 103.0,
+    "hp_regen": 1.6,
+    "hp_regen_per_level": 0.15,
     "armor": 38.0,
     "armor_per_level": 4.5,
     "mr": 32.0,
@@ -16069,6 +16423,9 @@
     "healing": 0.8,
     "shielding": 1.0,
     "tenacity": 0.2
+   },
+   "summoners": {
+    "mark": 0.9615
    },
    "resource": {
     "kind": "mana",
@@ -16291,6 +16648,8 @@
    "stats": {
     "hp": 580.0,
     "hp_per_level": 98.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.13,
     "armor": 29.0,
     "armor_per_level": 4.95,
     "mr": 30.0,
@@ -16314,6 +16673,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9399
    },
    "resource": {
     "kind": "energy",
@@ -16529,6 +16891,8 @@
    "stats": {
     "hp": 643.0,
     "hp_per_level": 99.0,
+    "hp_regen": 1.5,
+    "hp_regen_per_level": 0.15,
     "armor": 32.0,
     "armor_per_level": 4.2,
     "mr": 32.0,
@@ -16552,6 +16916,9 @@
     "healing": 1.2,
     "shielding": 1.0,
     "tenacity": 0.2
+   },
+   "summoners": {
+    "mark": 0.9232
    },
    "resource": {
     "kind": "mana",
@@ -16717,6 +17084,7 @@
      "notes": [
       "hand override: Void Assault turns Kha'Zix invisible; it slows no one; Void Assault: 40% move speed while invisible, 1.25 s (BonusMovementSpeedPercent, StealthDuration)"
      ],
+     "attack_buff_duration": true,
      "buff": {
       "duration": 1.25,
       "ms_pct": 0.4
@@ -16764,6 +17132,8 @@
    "stats": {
     "hp": 595.0,
     "hp_per_level": 104.0,
+    "hp_regen": 1.4,
+    "hp_regen_per_level": 0.11,
     "armor": 29.0,
     "armor_per_level": 4.7,
     "mr": 33.0,
@@ -16787,6 +17157,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.3328
    },
    "resource": {
     "kind": "mana",
@@ -16894,7 +17267,8 @@
      "mode_overrides": [],
      "notes": [
       "stack-based scaling ignored"
-     ]
+     ],
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -17004,6 +17378,8 @@
    "stats": {
     "hp": 410.0,
     "hp_per_level": 84.0,
+    "hp_regen": 1.2,
+    "hp_regen_per_level": 0.15,
     "armor": 35.0,
     "armor_per_level": 5.2,
     "mr": 28.0,
@@ -17027,6 +17403,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9396
    },
    "resource": {
     "kind": "none"
@@ -17239,6 +17618,8 @@
    "stats": {
     "hp": 635.0,
     "hp_per_level": 99.0,
+    "hp_regen": 0.75,
+    "hp_regen_per_level": 0.11,
     "armor": 24.0,
     "armor_per_level": 4.45,
     "mr": 33.0,
@@ -17262,6 +17643,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.273
    },
    "resource": {
     "kind": "mana",
@@ -17363,6 +17747,7 @@
      "notes": [
       "hand override: Bio-Arcane Barrage is an on-hit %max HP buff for 8s (~50% uptime), not one hit per cast"
      ],
+     "attack_buff_duration": true,
      "onhit_every": 1
     },
     {
@@ -17491,6 +17876,8 @@
    "stats": {
     "hp": 598.0,
     "hp_per_level": 108.0,
+    "hp_regen": 1.5,
+    "hp_regen_per_level": 0.11,
     "armor": 22.0,
     "armor_per_level": 4.2,
     "mr": 30.0,
@@ -17514,6 +17901,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.6585
    },
    "resource": {
     "kind": "mana",
@@ -17764,6 +18154,8 @@
    "stats": {
     "hp": 645.0,
     "hp_per_level": 108.0,
+    "hp_regen": 1.5,
+    "hp_regen_per_level": 0.14,
     "armor": 36.0,
     "armor_per_level": 4.5,
     "mr": 32.0,
@@ -17787,6 +18179,9 @@
     "healing": 1.1,
     "shielding": 1.2,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9528
    },
    "resource": {
     "kind": "energy",
@@ -17888,6 +18283,7 @@
      "notes": [
       "hand override: Iron Will: 26% omnivamp for 4 s (game files LifestealAndSpellVamp, LifestealAndSpellVampTime)"
      ],
+     "attack_buff_duration": true,
      "buff": {
       "duration": 4,
       "omnivamp": 0.26
@@ -18012,6 +18408,8 @@
    "stats": {
     "hp": 646.0,
     "hp_per_level": 101.0,
+    "hp_regen": 1.7,
+    "hp_regen_per_level": 0.17,
     "armor": 43.0,
     "armor_per_level": 4.8,
     "mr": 32.0,
@@ -18035,6 +18433,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9428
    },
    "resource": {
     "kind": "mana",
@@ -18130,6 +18531,7 @@
      "notes": [
       "hand override: Eclipse: 50 (+20% bonus) Armor and Magic Resist (spell calcs BonusArmorTooltip, BonusMRTooltip) for 3 s, kept 3 s more when the explosion hits someone (ArmorMRDuration): 6 s, since the model only casts it when enemies are near. The flat 24 per-hit damage reduction (FlatDamageReduction) isn't modeled"
      ],
+     "attack_buff_duration": true,
      "buff": {
       "duration": 6,
       "armor": 50,
@@ -18234,6 +18636,8 @@
    "stats": {
     "hp": 605.0,
     "hp_per_level": 105.0,
+    "hp_regen": 0.5,
+    "hp_regen_per_level": 0.11,
     "armor": 24.0,
     "armor_per_level": 4.5,
     "mr": 32.0,
@@ -18257,6 +18661,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.7406
    },
    "resource": {
     "kind": "mana",
@@ -18477,7 +18884,8 @@
        },
        "target": "target_max_hp",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 3.0
       }
      ]
     }
@@ -18502,6 +18910,8 @@
    "stats": {
     "hp": 620.0,
     "hp_per_level": 110.0,
+    "hp_regen": 1.4,
+    "hp_regen_per_level": 0.11,
     "armor": 22.0,
     "armor_per_level": 4.2,
     "mr": 30.0,
@@ -18525,6 +18935,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9224
    },
    "resource": {
     "kind": "mana",
@@ -18716,6 +19129,8 @@
    "stats": {
     "hp": 620.0,
     "hp_per_level": 109.0,
+    "hp_regen": 1.8,
+    "hp_regen_per_level": 0.18,
     "armor": 32.0,
     "armor_per_level": 4.2,
     "mr": 32.0,
@@ -18739,6 +19154,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.2
+   },
+   "summoners": {
+    "mark": 0.8925
    },
    "resource": {
     "kind": "mana",
@@ -18980,6 +19398,8 @@
    "stats": {
     "hp": 641.0,
     "hp_per_level": 100.0,
+    "hp_regen": 0.75,
+    "hp_regen_per_level": 0.13,
     "armor": 28.0,
     "armor_per_level": 4.2,
     "mr": 33.0,
@@ -19003,6 +19423,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.2
+   },
+   "summoners": {
+    "mark": 0.3226
    },
    "resource": {
     "kind": "mana",
@@ -19180,6 +19603,7 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "crits": true,
      "hits": [
       {
        "type": "physical",
@@ -19211,6 +19635,8 @@
    "stats": {
     "hp": 565.0,
     "hp_per_level": 92.0,
+    "hp_regen": 1.2,
+    "hp_regen_per_level": 0.12,
     "armor": 26.0,
     "armor_per_level": 4.6,
     "mr": 30.0,
@@ -19234,6 +19660,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2747
    },
    "resource": {
     "kind": "mana",
@@ -19327,7 +19756,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -19400,7 +19830,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     }
    ],
    "passives": [
@@ -19447,6 +19878,8 @@
    "stats": {
     "hp": 580.0,
     "hp_per_level": 99.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.11,
     "armor": 21.0,
     "armor_per_level": 5.2,
     "mr": 30.0,
@@ -19470,6 +19903,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.3303
    },
    "resource": {
     "kind": "mana",
@@ -19680,6 +20116,8 @@
    "stats": {
     "hp": 665.0,
     "hp_per_level": 104.0,
+    "hp_regen": 1.4,
+    "hp_regen_per_level": 0.11,
     "armor": 40.0,
     "armor_per_level": 4.95,
     "mr": 28.0,
@@ -19703,6 +20141,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9256
    },
    "resource": {
     "kind": "mana",
@@ -19809,7 +20250,8 @@
      "notes": [
       "passive armor_total_pct 0.3 from the tooltip (kit effects)"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -19917,6 +20359,8 @@
    "stats": {
     "hp": 580.0,
     "hp_per_level": 101.0,
+    "hp_regen": 1.2,
+    "hp_regen_per_level": 0.12,
     "armor": 18.0,
     "armor_per_level": 4.7,
     "mr": 30.0,
@@ -19940,6 +20384,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2995
    },
    "resource": {
     "kind": "mana",
@@ -20061,7 +20508,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 4.0
       }
      ],
      "mode_overrides": [],
@@ -20100,7 +20548,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 2.5
       },
       {
        "type": "magic",
@@ -20111,7 +20560,8 @@
        },
        "target": "target_max_hp",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 5.0
       }
      ],
      "mode_overrides": [],
@@ -20137,6 +20587,8 @@
    "stats": {
     "hp": 665.0,
     "hp_per_level": 109.0,
+    "hp_regen": 1.0,
+    "hp_regen_per_level": 0.15,
     "armor": 35.0,
     "armor_per_level": 5.2,
     "mr": 32.0,
@@ -20160,6 +20612,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.888
    },
    "resource": {
     "kind": "mana",
@@ -20315,7 +20770,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": true
+       "alt": true,
+       "over": 2.0
       }
      ],
      "mode_overrides": [
@@ -20384,6 +20840,8 @@
    "stats": {
     "hp": 640.0,
     "hp_per_level": 105.0,
+    "hp_regen": 1.5,
+    "hp_regen_per_level": 0.13,
     "armor": 33.0,
     "armor_per_level": 5.0,
     "mr": 32.0,
@@ -20407,6 +20865,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9294
    },
    "resource": {
     "kind": "mana",
@@ -20557,6 +21018,7 @@
      "notes": [
       "hand override: Wuju Style is on-hit true damage for 5s of a 14s cooldown, not a single hit"
      ],
+     "attack_buff_duration": true,
      "onhit_every": 1
     },
     {
@@ -20589,6 +21051,7 @@
      "notes": [
       "hand override: Highlander: 65% attack speed and 60% move speed for 7 s at rank 3 (RASBonus, RMSBonus, RDuration); the 7 s takedown extension and slow immunity aren't modeled"
      ],
+     "attack_buff_duration": true,
      "buff": {
       "duration": 7.0,
       "as": 0.65,
@@ -20607,6 +21070,8 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "onhit": 1.0,
+     "crits": true,
      "hits": [
       {
        "type": "physical",
@@ -20625,7 +21090,12 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.79
+    }
+   }
   },
   {
    "id": "Mel",
@@ -20640,6 +21110,8 @@
    "stats": {
     "hp": 590.0,
     "hp_per_level": 107.0,
+    "hp_regen": 1.2,
+    "hp_regen_per_level": 0.11,
     "armor": 21.0,
     "armor_per_level": 5.4,
     "mr": 30.0,
@@ -20663,6 +21135,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.327
    },
    "resource": {
     "kind": "mana",
@@ -20886,6 +21361,8 @@
    "stats": {
     "hp": 560.0,
     "hp_per_level": 88.0,
+    "hp_regen": 1.0,
+    "hp_regen_per_level": 0.1,
     "armor": 26.0,
     "armor_per_level": 4.6,
     "mr": 30.0,
@@ -20909,6 +21386,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.311
    },
    "resource": {
     "kind": "mana",
@@ -21105,6 +21585,8 @@
    "stats": {
     "hp": 625.0,
     "hp_per_level": 100.0,
+    "hp_regen": 0.75,
+    "hp_regen_per_level": 0.13,
     "armor": 25.0,
     "armor_per_level": 4.0,
     "mr": 33.0,
@@ -21128,6 +21610,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2586
    },
    "resource": {
     "kind": "mana",
@@ -21224,7 +21709,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Strut active: +100% attack speed for 4s (rank 5)"
-     ]
+     ],
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -21387,6 +21873,8 @@
    "stats": {
     "hp": 645.0,
     "hp_per_level": 104.0,
+    "hp_regen": 1.0,
+    "hp_regen_per_level": 0.15,
     "armor": 37.0,
     "armor_per_level": 4.2,
     "mr": 32.0,
@@ -21410,6 +21898,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.927
    },
    "resource": {
     "kind": "none"
@@ -21643,6 +22134,8 @@
    "stats": {
     "hp": 630.0,
     "hp_per_level": 104.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.08,
     "armor": 25.0,
     "armor_per_level": 4.2,
     "mr": 30.0,
@@ -21666,6 +22159,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.4695
    },
    "resource": {
     "kind": "mana",
@@ -21880,6 +22376,8 @@
    "stats": {
     "hp": 610.0,
     "hp_per_level": 105.0,
+    "hp_regen": 1.25,
+    "hp_regen_per_level": 0.12,
     "armor": 28.0,
     "armor_per_level": 4.2,
     "mr": 32.0,
@@ -21903,6 +22401,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9432
    },
    "resource": {
     "kind": "mana",
@@ -21966,7 +22467,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 5.0
       },
       {
        "type": "physical",
@@ -22150,7 +22652,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: this slot holds the NaafiriW spell (Hounds' Pursuit damage dash): basic-ability cooldown"
-     ]
+     ],
+     "attack_buff_duration": true
     }
    ],
    "passives": [
@@ -22195,6 +22698,8 @@
    "stats": {
     "hp": 560.0,
     "hp_per_level": 88.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.11,
     "armor": 29.0,
     "armor_per_level": 5.2,
     "mr": 30.0,
@@ -22218,6 +22723,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2873
    },
    "resource": {
     "kind": "mana",
@@ -22358,7 +22866,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Tidecaller's Blessing empowers Nami's next 3 attacks, each dealing the bonus damage"
-     ]
+     ],
+     "attack_buff_duration": true
     },
     {
      "slot": "R",
@@ -22416,6 +22925,8 @@
    "stats": {
     "hp": 650.0,
     "hp_per_level": 104.0,
+    "hp_regen": 1.8,
+    "hp_regen_per_level": 0.18,
     "armor": 34.0,
     "armor_per_level": 4.7,
     "mr": 32.0,
@@ -22439,6 +22950,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.8206
    },
    "resource": {
     "kind": "mana",
@@ -22571,7 +23085,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 5.0
       }
      ],
      "mode_overrides": [],
@@ -22623,7 +23138,8 @@
      "notes": [
       "cast time from the League wiki (the game record has none)",
       "hand override: Fury of the Sands burns nearby enemies for 2.5% (+0.5% per 100 AP) max HP per 0.5s tick, but capped at MaxDamageCap 240 per second, which a level-18 Nasus always reaches: 240/s for about 10 of its 15s in a typical duel (the uncapped %HP x10 was over twice that); radius is at least MinAoERadius 400"
-     ]
+     ],
+     "attack_buff_duration": true
     }
    ],
    "parse_quality": "partial",
@@ -22642,6 +23158,8 @@
    "stats": {
     "hp": 646.0,
     "hp_per_level": 100.0,
+    "hp_regen": 1.7,
+    "hp_regen_per_level": 0.11,
     "armor": 39.0,
     "armor_per_level": 4.95,
     "mr": 32.0,
@@ -22665,6 +23183,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9384
    },
    "resource": {
     "kind": "mana",
@@ -22758,7 +23279,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 2.0
       }
      ],
      "mode_overrides": [],
@@ -22904,6 +23426,8 @@
    "stats": {
     "hp": 610.0,
     "hp_per_level": 104.0,
+    "hp_regen": 1.5,
+    "hp_regen_per_level": 0.15,
     "armor": 21.0,
     "armor_per_level": 5.2,
     "mr": 30.0,
@@ -22927,6 +23451,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.8786
    },
    "resource": {
     "kind": "mana",
@@ -23025,6 +23552,7 @@
      "notes": [
       "hand override: Shapesplitter's damage is its passive: every 3rd attack deals bonus magic damage; the active is only a clone"
      ],
+     "attack_buff_duration": true,
      "onhit_every": 3
     },
     {
@@ -23127,6 +23655,8 @@
    "stats": {
     "hp": 610.0,
     "hp_per_level": 109.0,
+    "hp_regen": 1.2,
+    "hp_regen_per_level": 0.12,
     "armor": 32.0,
     "armor_per_level": 5.0,
     "mr": 30.0,
@@ -23150,6 +23680,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.6633
    },
    "resource": {
     "kind": "mana",
@@ -23253,7 +23786,8 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -23367,6 +23901,8 @@
    "stats": {
     "hp": 570.0,
     "hp_per_level": 101.0,
+    "hp_regen": 1.2,
+    "hp_regen_per_level": 0.18,
     "armor": 27.0,
     "armor_per_level": 4.2,
     "mr": 32.0,
@@ -23390,6 +23926,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.7998
    },
    "resource": {
     "kind": "mana",
@@ -23444,6 +23983,7 @@
       "unsupported stat 9",
       "hand override: Formless Blade: on a hit, 60% attack speed for 4 s (game files BonusAttackSpeedCalc, BuffDuration)"
      ],
+     "attack_buff_duration": true,
      "buff": {
       "duration": 4,
       "as": 0.6
@@ -23473,6 +24013,7 @@
      "notes": [
       "hand override: Jubilant Veil: for 2.25 s she dodges attacks, takes 25% less magic damage and gains 25% move speed (BaseDuration, MagicDamageReduction, MoveSpeedPercent)"
      ],
+     "attack_buff_duration": true,
      "buff": {
       "duration": 2.25,
       "magic_reduction": 0.25,
@@ -23557,7 +24098,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 1.0
       },
       {
        "type": "physical",
@@ -23599,6 +24141,8 @@
    "stats": {
     "hp": 640.0,
     "hp_per_level": 109.0,
+    "hp_regen": 1.4,
+    "hp_regen_per_level": 0.15,
     "armor": 36.0,
     "armor_per_level": 4.2,
     "mr": 32.0,
@@ -23622,6 +24166,9 @@
     "healing": 1.2,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9307
    },
    "resource": {
     "kind": "mana",
@@ -23747,7 +24294,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 2.0
       }
      ],
      "mode_overrides": [],
@@ -23801,6 +24349,7 @@
      "aoe": true,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "onhit": 1.0,
      "hits": [
       {
        "type": "physical",
@@ -23837,6 +24386,8 @@
    "stats": {
     "hp": 610.0,
     "hp_per_level": 90.0,
+    "hp_regen": 1.0,
+    "hp_regen_per_level": 0.16,
     "armor": 29.0,
     "armor_per_level": 4.2,
     "mr": 32.0,
@@ -23860,6 +24411,9 @@
     "healing": 1.1,
     "shielding": 1.2,
     "tenacity": 0.2
+   },
+   "summoners": {
+    "mark": 0.8166
    },
    "resource": {
     "kind": "mana",
@@ -24096,6 +24650,8 @@
    "stats": {
     "hp": 645.0,
     "hp_per_level": 119.0,
+    "hp_regen": 1.3,
+    "hp_regen_per_level": 0.12,
     "armor": 35.0,
     "armor_per_level": 4.2,
     "mr": 32.0,
@@ -24119,6 +24675,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.8494
    },
    "resource": {
     "kind": "mana",
@@ -24217,7 +24776,8 @@
      "notes": [
       "hand override: Tough It Out: +80% attack speed for 5s (rank 5) and resets the attack timer"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -24285,7 +24845,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Ragnarok makes Olaf immune to crowd control; it puts none on enemies; Ragnarok: +30 (+25% AD) attack damage (about 67 + 25% bonus AD at 18) for 3s, extended 2.5s by every attack on a champion, so for the rest of a fight"
-     ]
+     ],
+     "attack_buff_duration": true
     }
    ],
    "parse_quality": "good",
@@ -24315,6 +24876,8 @@
    "stats": {
     "hp": 565.0,
     "hp_per_level": 110.0,
+    "hp_regen": 1.4,
+    "hp_regen_per_level": 0.11,
     "armor": 20.0,
     "armor_per_level": 4.2,
     "mr": 26.0,
@@ -24338,6 +24901,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.3003
    },
    "resource": {
     "kind": "mana",
@@ -24580,6 +25146,8 @@
    "stats": {
     "hp": 660.0,
     "hp_per_level": 109.0,
+    "hp_regen": 1.8,
+    "hp_regen_per_level": 0.18,
     "armor": 33.0,
     "armor_per_level": 5.2,
     "mr": 32.0,
@@ -24603,6 +25171,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9405
    },
    "resource": {
     "kind": "mana",
@@ -24692,7 +25263,8 @@
        },
        "target": "target_max_hp",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 0.75
       },
       {
        "type": "magic",
@@ -24817,6 +25389,8 @@
    "stats": {
     "hp": 650.0,
     "hp_per_level": 109.0,
+    "hp_regen": 1.2,
+    "hp_regen_per_level": 0.13,
     "armor": 40.0,
     "armor_per_level": 4.95,
     "mr": 28.0,
@@ -24840,6 +25414,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9577
    },
    "resource": {
     "kind": "mana",
@@ -25100,6 +25677,8 @@
    "stats": {
     "hp": 610.0,
     "hp_per_level": 110.0,
+    "hp_regen": 1.8,
+    "hp_regen_per_level": 0.16,
     "armor": 35.0,
     "armor_per_level": 5.0,
     "mr": 32.0,
@@ -25123,6 +25702,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9473
    },
    "resource": {
     "kind": "mana",
@@ -25257,7 +25839,8 @@
      "notes": [
       "passive armor_total_pct 0.16 from the tooltip (kit effects)",
       "passive mr_total_pct 0.16 from the tooltip (kit effects)"
-     ]
+     ],
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -25421,6 +26004,8 @@
    "stats": {
     "hp": 670.0,
     "hp_per_level": 110.0,
+    "hp_regen": 1.4,
+    "hp_regen_per_level": 0.1,
     "armor": 37.0,
     "armor_per_level": 4.7,
     "mr": 32.0,
@@ -25444,6 +26029,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.2
+   },
+   "summoners": {
+    "mark": 0.9091
    },
    "resource": {
     "kind": "mana",
@@ -25642,6 +26230,8 @@
    "stats": {
     "hp": 590.0,
     "hp_per_level": 115.0,
+    "hp_regen": 1.6,
+    "hp_regen_per_level": 0.18,
     "armor": 31.0,
     "armor_per_level": 4.5,
     "mr": 32.0,
@@ -25665,6 +26255,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.2
+   },
+   "summoners": {
+    "mark": 0.9557
    },
    "resource": {
     "kind": "mana",
@@ -25770,8 +26363,10 @@
      ],
      "mode_overrides": [],
      "notes": [
+      "refreshes Q's cooldown (ability text)",
       "passive as 0.35 from the tooltip (kit stats)"
-     ]
+     ],
+     "resets": "Q"
     },
     {
      "slot": "E",
@@ -25914,6 +26509,8 @@
    "stats": {
     "hp": 565.0,
     "hp_per_level": 107.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.11,
     "armor": 28.0,
     "armor_per_level": 4.7,
     "mr": 33.0,
@@ -25937,6 +26534,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.2
+   },
+   "summoners": {
+    "mark": 0.417
    },
    "resource": {
     "kind": "mana",
@@ -26102,6 +26702,8 @@
    "stats": {
     "hp": 610.0,
     "hp_per_level": 99.0,
+    "hp_regen": 1.0,
+    "hp_regen_per_level": 0.1,
     "armor": 30.0,
     "armor_per_level": 4.9,
     "mr": 32.0,
@@ -26125,6 +26727,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9167
    },
    "resource": {
     "kind": "mana",
@@ -26290,6 +26895,8 @@
    "stats": {
     "hp": 645.0,
     "hp_per_level": 100.0,
+    "hp_regen": 1.6,
+    "hp_regen_per_level": 0.11,
     "armor": 35.0,
     "armor_per_level": 4.5,
     "mr": 32.0,
@@ -26313,6 +26920,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9126
    },
    "resource": {
     "kind": "mana",
@@ -26502,6 +27112,8 @@
    "stats": {
     "hp": 600.0,
     "hp_per_level": 99.0,
+    "hp_regen": 0.5,
+    "hp_regen_per_level": 0.1,
     "armor": 35.0,
     "armor_per_level": 4.5,
     "mr": 32.0,
@@ -26525,6 +27137,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9244
    },
    "resource": {
     "kind": "none"
@@ -26711,6 +27326,8 @@
    "stats": {
     "hp": 620.0,
     "hp_per_level": 104.0,
+    "hp_regen": 1.5,
+    "hp_regen_per_level": 0.17,
     "armor": 30.0,
     "armor_per_level": 4.0,
     "mr": 28.0,
@@ -26734,6 +27351,9 @@
     "healing": 1.0,
     "shielding": 0.9,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9573
    },
    "resource": {
     "kind": "mana",
@@ -26875,7 +27495,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 2.0
       }
      ],
      "mode_overrides": [],
@@ -26932,6 +27553,8 @@
    "stats": {
     "hp": 545.0,
     "hp_per_level": 94.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.11,
     "armor": 27.0,
     "armor_per_level": 4.7,
     "mr": 30.0,
@@ -26955,6 +27578,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.408
    },
    "resource": {
     "kind": "mana",
@@ -27191,6 +27817,8 @@
    "stats": {
     "hp": 660.0,
     "hp_per_level": 111.0,
+    "hp_regen": 1.6,
+    "hp_regen_per_level": 0.15,
     "armor": 35.0,
     "armor_per_level": 5.2,
     "mr": 28.0,
@@ -27214,6 +27842,9 @@
     "healing": 1.1,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9444
    },
    "resource": {
     "kind": "none"
@@ -27422,7 +28053,8 @@
      "mode_overrides": [],
      "notes": [
       "cast time from the League wiki (the game record has none)"
-     ]
+     ],
+     "attack_buff_duration": true
     }
    ],
    "parse_quality": "good",
@@ -27441,6 +28073,8 @@
    "stats": {
     "hp": 590.0,
     "hp_per_level": 104.0,
+    "hp_regen": 1.2,
+    "hp_regen_per_level": 0.1,
     "armor": 34.0,
     "armor_per_level": 4.2,
     "mr": 32.0,
@@ -27464,6 +28098,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.2
+   },
+   "summoners": {
+    "mark": 0.9203
    },
    "resource": {
     "kind": "none"
@@ -27698,6 +28335,8 @@
    "stats": {
     "hp": 630.0,
     "hp_per_level": 100.0,
+    "hp_regen": 1.7,
+    "hp_regen_per_level": 0.1,
     "armor": 33.0,
     "armor_per_level": 4.4,
     "mr": 32.0,
@@ -27721,6 +28360,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9541
    },
    "resource": {
     "kind": "none"
@@ -27918,6 +28560,7 @@
       "cast time from the League wiki (the game record has none)",
       "hand override: bonus AD is a buff not a hit; Wind Slash is one hit (min..max by missing health); Blade of the Exile grants 20% of total AD as bonus AD for 15s (23 = 20% of base AD at 18, plus 20% of bonus AD)"
      ],
+     "attack_buff_duration": true,
      "buff": {
       "duration": 15,
       "ad": 23,
@@ -27972,6 +28615,8 @@
    "stats": {
     "hp": 640.0,
     "hp_per_level": 105.0,
+    "hp_regen": 1.4,
+    "hp_regen_per_level": 0.12,
     "armor": 36.0,
     "armor_per_level": 4.7,
     "mr": 28.0,
@@ -27995,6 +28640,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.8951
    },
    "resource": {
     "kind": "none"
@@ -28036,7 +28684,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 3.0
       },
       {
        "type": "magic",
@@ -28046,7 +28695,8 @@
        },
        "target": "target_max_hp",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 3.0
       },
       {
        "type": "magic",
@@ -28219,6 +28869,8 @@
    "stats": {
     "hp": 620.0,
     "hp_per_level": 124.0,
+    "hp_regen": 1.6,
+    "hp_regen_per_level": 0.16,
     "armor": 22.0,
     "armor_per_level": 4.7,
     "mr": 32.0,
@@ -28242,6 +28894,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.3917
    },
    "resource": {
     "kind": "mana",
@@ -28414,6 +29069,8 @@
    "stats": {
     "hp": 630.0,
     "hp_per_level": 108.0,
+    "hp_regen": 0.65,
+    "hp_regen_per_level": 0.11,
     "armor": 26.0,
     "armor_per_level": 4.7,
     "mr": 33.0,
@@ -28437,6 +29094,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.8924
    },
    "resource": {
     "kind": "mana",
@@ -28672,6 +29332,8 @@
    "stats": {
     "hp": 630.0,
     "hp_per_level": 114.0,
+    "hp_regen": 1.7,
+    "hp_regen_per_level": 0.2,
     "armor": 34.0,
     "armor_per_level": 5.45,
     "mr": 32.0,
@@ -28695,6 +29357,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9347
    },
    "resource": {
     "kind": "mana",
@@ -28943,6 +29608,8 @@
    "stats": {
     "hp": 530.0,
     "hp_per_level": 89.0,
+    "hp_regen": 0.7,
+    "hp_regen_per_level": 0.11,
     "armor": 25.0,
     "armor_per_level": 4.0,
     "mr": 33.0,
@@ -28966,6 +29633,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2469
    },
    "resource": {
     "kind": "mana",
@@ -29228,6 +29898,8 @@
    "stats": {
     "hp": 570.0,
     "hp_per_level": 95.0,
+    "hp_regen": 1.3,
+    "hp_regen_per_level": 0.12,
     "armor": 26.0,
     "armor_per_level": 4.2,
     "mr": 30.0,
@@ -29251,6 +29923,9 @@
     "healing": 0.8,
     "shielding": 0.8,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2918
    },
    "resource": {
     "kind": "mana",
@@ -29456,6 +30131,8 @@
    "stats": {
     "hp": 670.0,
     "hp_per_level": 114.0,
+    "hp_regen": 1.4,
+    "hp_regen_per_level": 0.1,
     "armor": 33.0,
     "armor_per_level": 4.7,
     "mr": 28.0,
@@ -29479,6 +30156,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9654
    },
    "resource": {
     "kind": "none"
@@ -29539,6 +30219,7 @@
       "hand override: Knuckle Down empowers the next two attacks; Knuckle Down: 30% move speed toward enemy champions for 1.5 s (MSAmount, MSDuration)"
      ],
      "attack_reset": true,
+     "attack_buff_duration": true,
      "buff": {
       "duration": 1.5,
       "ms_pct": 0.3
@@ -29727,6 +30408,8 @@
    "stats": {
     "hp": 630.0,
     "hp_per_level": 99.0,
+    "hp_regen": 1.7,
+    "hp_regen_per_level": 0.11,
     "armor": 30.0,
     "armor_per_level": 4.0,
     "mr": 32.0,
@@ -29750,6 +30433,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.8274
    },
    "resource": {
     "kind": "mana",
@@ -30021,6 +30707,8 @@
    "stats": {
     "hp": 610.0,
     "hp_per_level": 99.0,
+    "hp_regen": 1.7,
+    "hp_regen_per_level": 0.15,
     "armor": 34.0,
     "armor_per_level": 4.2,
     "mr": 32.0,
@@ -30044,6 +30732,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.949
    },
    "resource": {
     "kind": "energy",
@@ -30219,6 +30910,8 @@
    "stats": {
     "hp": 625.0,
     "hp_per_level": 95.0,
+    "hp_regen": 1.4,
+    "hp_regen_per_level": 0.13,
     "armor": 35.0,
     "armor_per_level": 4.0,
     "mr": 32.0,
@@ -30242,6 +30935,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9044
    },
    "resource": {
     "kind": "none"
@@ -30532,6 +31228,8 @@
    "stats": {
     "hp": 650.0,
     "hp_per_level": 96.0,
+    "hp_regen": 1.9,
+    "hp_regen_per_level": 0.11,
     "armor": 34.0,
     "armor_per_level": 4.2,
     "mr": 32.0,
@@ -30555,6 +31253,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.8497
    },
    "resource": {
     "kind": "mana",
@@ -30744,6 +31445,8 @@
    "stats": {
     "hp": 655.0,
     "hp_per_level": 95.0,
+    "hp_regen": 1.8,
+    "hp_regen_per_level": 0.16,
     "armor": 36.0,
     "armor_per_level": 4.2,
     "mr": 32.0,
@@ -30767,6 +31470,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9445
    },
    "resource": {
     "kind": "mana",
@@ -31000,6 +31706,8 @@
    "stats": {
     "hp": 600.0,
     "hp_per_level": 104.0,
+    "hp_regen": 0.65,
+    "hp_regen_per_level": 0.11,
     "armor": 30.0,
     "armor_per_level": 4.0,
     "mr": 33.0,
@@ -31023,6 +31731,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.259
    },
    "resource": {
     "kind": "mana",
@@ -31119,6 +31830,7 @@
       "hand override: resets the basic attack timer; Ricochet: 40% attack speed for 4 s (game files RicochetAttackSpeed, BuffDuration)"
      ],
      "attack_reset": true,
+     "attack_buff_duration": true,
      "buff": {
       "duration": 4,
       "as": 0.4
@@ -31171,7 +31883,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     }
    ],
    "parse_quality": "partial",
@@ -31190,6 +31903,8 @@
    "stats": {
     "hp": 630.0,
     "hp_per_level": 110.0,
+    "hp_regen": 1.5,
+    "hp_regen_per_level": 0.15,
     "armor": 33.0,
     "armor_per_level": 4.5,
     "mr": 32.0,
@@ -31213,6 +31928,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9308
    },
    "resource": {
     "kind": "mana",
@@ -31461,7 +32179,8 @@
        },
        "target": "target_max_hp",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 4.0
       }
      ]
     }
@@ -31482,6 +32201,8 @@
    "stats": {
     "hp": 575.0,
     "hp_per_level": 100.0,
+    "hp_regen": 0.75,
+    "hp_regen_per_level": 0.12,
     "armor": 24.0,
     "armor_per_level": 4.0,
     "mr": 33.0,
@@ -31505,6 +32226,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2642
    },
    "resource": {
     "kind": "mana",
@@ -31562,7 +32286,8 @@
        },
        "target": "target_max_hp",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 3.0
       },
       {
        "type": "true",
@@ -31759,6 +32484,8 @@
    "stats": {
     "hp": 550.0,
     "hp_per_level": 91.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.11,
     "armor": 26.0,
     "armor_per_level": 4.2,
     "mr": 30.0,
@@ -31782,6 +32509,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2843
    },
    "resource": {
     "kind": "mana",
@@ -32027,6 +32757,8 @@
    "stats": {
     "hp": 605.0,
     "hp_per_level": 88.0,
+    "hp_regen": 0.5,
+    "hp_regen_per_level": 0.1,
     "armor": 32.0,
     "armor_per_level": 5.0,
     "mr": 30.0,
@@ -32050,6 +32782,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2487
    },
    "resource": {
     "kind": "mana",
@@ -32255,6 +32990,8 @@
    "stats": {
     "hp": 595.0,
     "hp_per_level": 99.0,
+    "hp_regen": 0.6,
+    "hp_regen_per_level": 0.1,
     "armor": 23.0,
     "armor_per_level": 4.7,
     "mr": 34.0,
@@ -32278,6 +33015,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.8674
    },
    "resource": {
     "kind": "mana",
@@ -32531,6 +33271,8 @@
    "stats": {
     "hp": 600.0,
     "hp_per_level": 122.0,
+    "hp_regen": 1.8,
+    "hp_regen_per_level": 0.18,
     "armor": 29.0,
     "armor_per_level": 5.2,
     "mr": 32.0,
@@ -32554,6 +33296,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.95
    },
    "resource": {
     "kind": "mana",
@@ -32788,6 +33533,8 @@
    "stats": {
     "hp": 583.0,
     "hp_per_level": 100.0,
+    "hp_regen": 1.3,
+    "hp_regen_per_level": 0.12,
     "armor": 25.0,
     "armor_per_level": 4.0,
     "mr": 30.0,
@@ -32811,6 +33558,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2486
    },
    "resource": {
     "kind": "mana",
@@ -33030,6 +33780,8 @@
    "stats": {
     "hp": 640.0,
     "hp_per_level": 103.0,
+    "hp_regen": 1.3,
+    "hp_regen_per_level": 0.11,
     "armor": 39.0,
     "armor_per_level": 4.7,
     "mr": 32.0,
@@ -33053,6 +33805,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9501
    },
    "resource": {
     "kind": "mana",
@@ -33290,6 +34045,8 @@
    "stats": {
     "hp": 550.0,
     "hp_per_level": 104.0,
+    "hp_regen": 1.3,
+    "hp_regen_per_level": 0.13,
     "armor": 18.0,
     "armor_per_level": 4.7,
     "mr": 28.0,
@@ -33313,6 +34070,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.3033
    },
    "resource": {
     "kind": "mana",
@@ -33503,6 +34263,8 @@
    "stats": {
     "hp": 658.0,
     "hp_per_level": 109.0,
+    "hp_regen": 1.7,
+    "hp_regen_per_level": 0.15,
     "armor": 30.0,
     "armor_per_level": 4.7,
     "mr": 36.0,
@@ -33526,6 +34288,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.2
+   },
+   "summoners": {
+    "mark": 0.9648
    },
    "resource": {
     "kind": "mana",
@@ -33758,7 +34523,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 2.0
       }
      ]
     }
@@ -33779,6 +34545,8 @@
    "stats": {
     "hp": 645.0,
     "hp_per_level": 99.0,
+    "hp_regen": 1.2,
+    "hp_regen_per_level": 0.1,
     "armor": 40.0,
     "armor_per_level": 4.3,
     "mr": 28.0,
@@ -33802,6 +34570,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.8971
    },
    "resource": {
     "kind": "mana",
@@ -33999,6 +34770,8 @@
    "stats": {
     "hp": 615.0,
     "hp_per_level": 104.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.13,
     "armor": 24.0,
     "armor_per_level": 4.5,
     "mr": 30.0,
@@ -34022,6 +34795,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.3514
    },
    "resource": {
     "kind": "mana",
@@ -34099,6 +34875,7 @@
      "notes": [
       "hand override: Move Quick: 56% move speed for 3 s on cast (ActiveMoveSpeedBonus, ActiveMoveSpeedBuffDuration). The passive 28% only holds while he hasn't been hit for 5 s, so it isn't counted in fights"
      ],
+     "attack_buff_duration": true,
      "buff": {
       "duration": 3.0,
       "ms_pct": 0.56
@@ -34146,7 +34923,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 4.0
       }
      ],
      "mode_overrides": [],
@@ -34190,7 +34968,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 4.0
       }
      ],
      "mode_overrides": [
@@ -34220,6 +34999,8 @@
    "stats": {
     "hp": 620.0,
     "hp_per_level": 120.0,
+    "hp_regen": 1.4,
+    "hp_regen_per_level": 0.11,
     "armor": 33.0,
     "armor_per_level": 0.0,
     "mr": 30.0,
@@ -34243,6 +35024,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9213
    },
    "resource": {
     "kind": "mana",
@@ -34484,6 +35268,8 @@
    "stats": {
     "hp": 640.0,
     "hp_per_level": 102.0,
+    "hp_regen": 0.8,
+    "hp_regen_per_level": 0.1,
     "armor": 30.0,
     "armor_per_level": 4.0,
     "mr": 33.0,
@@ -34507,6 +35293,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.3169
    },
    "resource": {
     "kind": "mana",
@@ -34548,6 +35337,7 @@
      "notes": [
       "hand override: Rapid Fire: 120% attack speed for 7 s at rank 5 (AttackSpeedMod, BuffDuration)"
      ],
+     "attack_buff_duration": true,
      "buff": {
       "duration": 7.0,
       "as": 1.2
@@ -34716,6 +35506,8 @@
    "stats": {
     "hp": 650.0,
     "hp_per_level": 110.0,
+    "hp_regen": 1.2,
+    "hp_regen_per_level": 0.15,
     "armor": 37.0,
     "armor_per_level": 4.5,
     "mr": 32.0,
@@ -34739,6 +35531,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.789
    },
    "resource": {
     "kind": "mana",
@@ -34913,6 +35708,7 @@
      "notes": [
       "hand override: Subjugate: 40% of the target's armor and magic resistance, half on cast and 5% more each drain tick over 4 seconds, lingering 4 seconds after the drain ends (League wiki; spell values ArmorMRShred, PercentOfDamageAndShredUpfront, DurationOfDrainForTooltip, ShredDuration 8). Trundle's own stolen resistances aren't modelled; Subjugate heals Trundle for all the damage it drains (League wiki), which the tooltip's <healing> text doesn't state as a share"
      ],
+     "attack_buff_duration": true,
      "debuff": {
       "duration": 8.0,
       "armor_shred": 0.4,
@@ -34941,6 +35737,8 @@
    "stats": {
     "hp": 696.0,
     "hp_per_level": 108.0,
+    "hp_regen": 1.7,
+    "hp_regen_per_level": 0.18,
     "armor": 33.0,
     "armor_per_level": 4.8,
     "mr": 32.0,
@@ -34964,6 +35762,9 @@
     "healing": 1.2,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.8879
    },
    "resource": {
     "kind": "none"
@@ -35094,7 +35895,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     }
    ],
    "parse_quality": "partial",
@@ -35126,6 +35928,8 @@
    "stats": {
     "hp": 604.0,
     "hp_per_level": 108.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.12,
     "armor": 24.0,
     "armor_per_level": 4.35,
     "mr": 30.0,
@@ -35149,6 +35953,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2677
    },
    "resource": {
     "kind": "mana",
@@ -35361,6 +36168,8 @@
    "stats": {
     "hp": 630.0,
     "hp_per_level": 98.0,
+    "hp_regen": 0.75,
+    "hp_regen_per_level": 0.12,
     "armor": 27.0,
     "armor_per_level": 4.0,
     "mr": 33.0,
@@ -35384,6 +36193,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2447
    },
    "resource": {
     "kind": "mana",
@@ -35425,6 +36237,7 @@
      "notes": [
       "hand override: Ambush: 60% attack speed for 6 s once Camouflage ends (AttackSpeedMod, AttackSpeedDuration); in a fight his first attack ends it, so it counts from the cast. The Camouflage itself is the stealth model's"
      ],
+     "attack_buff_duration": true,
      "buff": {
       "duration": 6.0,
       "as": 0.6
@@ -35561,6 +36374,7 @@
      "notes": [
       "hand override: Spray and Pray: 60 bonus AD for 6 s at rank 3 (BonusAD, Duration); its 300 bonus range and piercing bolts aren't modeled"
      ],
+     "attack_buff_duration": true,
      "buff": {
       "duration": 6.0,
       "ad": 60
@@ -35597,7 +36411,7 @@
    "notes": [],
    "kit": {
     "effects": {
-     "attack_rate": 0.6
+     "attack_rate": 0.49
     }
    }
   },
@@ -35614,6 +36428,8 @@
    "stats": {
     "hp": 664.0,
     "hp_per_level": 92.0,
+    "hp_regen": 1.2,
+    "hp_regen_per_level": 0.15,
     "armor": 31.0,
     "armor_per_level": 4.7,
     "mr": 32.0,
@@ -35637,6 +36453,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9727
    },
    "resource": {
     "kind": "mana",
@@ -35855,7 +36674,8 @@
        },
        "target": "target_max_hp",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 4.0
       }
      ],
      "mode_overrides": [],
@@ -35882,6 +36702,8 @@
    "stats": {
     "hp": 655.0,
     "hp_per_level": 102.0,
+    "hp_regen": 1.5,
+    "hp_regen_per_level": 0.14,
     "armor": 36.0,
     "armor_per_level": 5.0,
     "mr": 32.0,
@@ -35905,6 +36727,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.8975
    },
    "resource": {
     "kind": "mana",
@@ -36144,6 +36969,8 @@
    "stats": {
     "hp": 600.0,
     "hp_per_level": 105.0,
+    "hp_regen": 0.7,
+    "hp_regen_per_level": 0.11,
     "armor": 24.0,
     "armor_per_level": 4.0,
     "mr": 33.0,
@@ -36167,6 +36994,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2678
    },
    "resource": {
     "kind": "mana",
@@ -36406,6 +37236,8 @@
    "stats": {
     "hp": 580.0,
     "hp_per_level": 98.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.08,
     "armor": 23.0,
     "armor_per_level": 4.6,
     "mr": 33.0,
@@ -36429,6 +37261,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2272
    },
    "resource": {
     "kind": "mana",
@@ -36622,11 +37457,17 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.65
+    }
+   }
   },
   {
    "id": "Veigar",
@@ -36640,6 +37481,8 @@
    "stats": {
     "hp": 580.0,
     "hp_per_level": 108.0,
+    "hp_regen": 1.3,
+    "hp_regen_per_level": 0.12,
     "armor": 18.0,
     "armor_per_level": 5.2,
     "mr": 32.0,
@@ -36663,6 +37506,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.3503
    },
    "resource": {
     "kind": "mana",
@@ -36847,6 +37693,8 @@
    "stats": {
     "hp": 590.0,
     "hp_per_level": 102.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.11,
     "armor": 22.0,
     "armor_per_level": 4.7,
     "mr": 30.0,
@@ -36870,6 +37718,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.314
    },
    "resource": {
     "kind": "mana",
@@ -37050,7 +37901,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 2.5
       }
      ],
      "mode_overrides": [],
@@ -37105,6 +37957,8 @@
    "stats": {
     "hp": 590.0,
     "hp_per_level": 104.0,
+    "hp_regen": 1.3,
+    "hp_regen_per_level": 0.12,
     "armor": 23.0,
     "armor_per_level": 4.45,
     "mr": 28.0,
@@ -37128,6 +37982,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.7097
    },
    "resource": {
     "kind": "mana",
@@ -37328,6 +38185,8 @@
    "stats": {
     "hp": 655.0,
     "hp_per_level": 105.0,
+    "hp_regen": 2.0,
+    "hp_regen_per_level": 0.2,
     "armor": 30.0,
     "armor_per_level": 4.7,
     "mr": 32.0,
@@ -37351,6 +38210,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9388
    },
    "resource": {
     "kind": "mana",
@@ -37546,6 +38408,8 @@
    "stats": {
     "hp": 630.0,
     "hp_per_level": 109.0,
+    "hp_regen": 1.4,
+    "hp_regen_per_level": 0.14,
     "armor": 34.0,
     "armor_per_level": 4.6,
     "mr": 32.0,
@@ -37569,6 +38433,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9581
    },
    "resource": {
     "kind": "mana",
@@ -37825,6 +38692,8 @@
    "stats": {
     "hp": 600.0,
     "hp_per_level": 105.0,
+    "hp_regen": 1.6,
+    "hp_regen_per_level": 0.13,
     "armor": 23.0,
     "armor_per_level": 4.4,
     "mr": 30.0,
@@ -37848,6 +38717,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2248
    },
    "resource": {
     "kind": "mana",
@@ -38064,6 +38936,8 @@
    "stats": {
     "hp": 600.0,
     "hp_per_level": 110.0,
+    "hp_regen": 1.4,
+    "hp_regen_per_level": 0.12,
     "armor": 24.0,
     "armor_per_level": 4.5,
     "mr": 30.0,
@@ -38087,6 +38961,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.7425
    },
    "resource": {
     "kind": "none"
@@ -38325,6 +39202,8 @@
    "stats": {
     "hp": 650.0,
     "hp_per_level": 104.0,
+    "hp_regen": 1.8,
+    "hp_regen_per_level": 0.15,
     "armor": 35.0,
     "armor_per_level": 5.2,
     "mr": 32.0,
@@ -38348,6 +39227,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9468
    },
    "resource": {
     "kind": "mana",
@@ -38613,6 +39495,8 @@
    "stats": {
     "hp": 620.0,
     "hp_per_level": 99.0,
+    "hp_regen": 0.8,
+    "hp_regen_per_level": 0.15,
     "armor": 33.0,
     "armor_per_level": 4.4,
     "mr": 32.0,
@@ -38636,6 +39520,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.93
    },
    "resource": {
     "kind": "mana",
@@ -38730,7 +39617,8 @@
      "mode_overrides": [],
      "notes": [
       "cast time from the League wiki (the game record has none)"
-     ]
+     ],
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -38760,6 +39648,7 @@
      "notes": [
       "hand override: Primal Howl: 55% damage reduction for 2.75 s (DRAmount, DRDuration), then the fear"
      ],
+     "attack_buff_duration": true,
      "buff": {
       "duration": 2.75,
       "damage_reduction": 0.55
@@ -38853,6 +39742,8 @@
    "stats": {
     "hp": 610.0,
     "hp_per_level": 99.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.13,
     "armor": 31.0,
     "armor_per_level": 4.7,
     "mr": 28.0,
@@ -38876,6 +39767,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9502
    },
    "resource": {
     "kind": "mana",
@@ -39041,7 +39935,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 2.0
       },
       {
        "type": "physical",
@@ -39051,7 +39946,8 @@
        },
        "target": "target_max_hp",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "over": 2.0
       }
      ],
      "mode_overrides": [],
@@ -39079,6 +39975,8 @@
    "stats": {
     "hp": 630.0,
     "hp_per_level": 107.0,
+    "hp_regen": 0.65,
+    "hp_regen_per_level": 0.15,
     "armor": 25.0,
     "armor_per_level": 4.2,
     "mr": 33.0,
@@ -39102,6 +40000,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2414
    },
    "resource": {
     "kind": "mana",
@@ -39197,7 +40098,8 @@
      "notes": [
       "hand override: Deadly Plumage: 4 s of +55% attack speed (rank 5) and a second, smaller feather per attack for 25% of its damage (wiki); its movement speed isn't counted"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -39293,7 +40195,7 @@
      "feather_falloff": 0.05,
      "feather_floor": 0.1,
      "feather_crit_amp": 0.5,
-     "attack_rate": 0.65
+     "attack_rate": 0.89
     }
    }
   },
@@ -39310,6 +40212,8 @@
    "stats": {
     "hp": 575.0,
     "hp_per_level": 106.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.11,
     "armor": 22.0,
     "armor_per_level": 4.7,
     "mr": 30.0,
@@ -39333,6 +40237,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2769
    },
    "resource": {
     "kind": "mana",
@@ -39552,6 +40459,8 @@
    "stats": {
     "hp": 620.0,
     "hp_per_level": 106.0,
+    "hp_regen": 1.6,
+    "hp_regen_per_level": 0.14,
     "armor": 35.0,
     "armor_per_level": 4.4,
     "mr": 32.0,
@@ -39575,6 +40484,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9477
    },
    "resource": {
     "kind": "mana",
@@ -39787,6 +40699,7 @@
      "notes": [
       "hand override: a spinning ability, so Spin To Win applies (League wiki list)"
      ],
+     "attack_buff_duration": true,
      "spinning": true
     }
    ],
@@ -39833,6 +40746,8 @@
    "stats": {
     "hp": 590.0,
     "hp_per_level": 110.0,
+    "hp_regen": 1.3,
+    "hp_regen_per_level": 0.18,
     "armor": 32.0,
     "armor_per_level": 4.6,
     "mr": 32.0,
@@ -39856,6 +40771,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9312
    },
    "resource": {
     "kind": "none"
@@ -40054,6 +40972,8 @@
    "stats": {
     "hp": 620.0,
     "hp_per_level": 105.0,
+    "hp_regen": 1.5,
+    "hp_regen_per_level": 0.15,
     "armor": 33.0,
     "armor_per_level": 4.6,
     "mr": 32.0,
@@ -40077,6 +40997,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.954
    },
    "resource": {
     "kind": "none"
@@ -40328,6 +41251,8 @@
    "stats": {
     "hp": 650.0,
     "hp_per_level": 114.0,
+    "hp_regen": 1.6,
+    "hp_regen_per_level": 0.16,
     "armor": 36.0,
     "armor_per_level": 4.5,
     "mr": 32.0,
@@ -40351,6 +41276,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.8773
    },
    "resource": {
     "kind": "mana",
@@ -40562,6 +41490,8 @@
    "stats": {
     "hp": 590.0,
     "hp_per_level": 110.0,
+    "hp_regen": 0.8,
+    "hp_regen_per_level": 0.11,
     "armor": 25.0,
     "armor_per_level": 4.4,
     "mr": 33.0,
@@ -40585,6 +41515,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2253
    },
    "resource": {
     "kind": "mana",
@@ -40663,6 +41596,7 @@
       "hand override: Q's passive is on-hit (the Yunara simulator models her fully)"
      ],
      "attack_reset": true,
+     "attack_buff_duration": true,
      "onhit_every": 1
     },
     {
@@ -40815,7 +41749,8 @@
      "hits": [],
      "mode_overrides": [],
      "notes": [],
-     "attack_reset": true
+     "attack_reset": true,
+     "attack_buff_duration": true
     }
    ],
    "parse_quality": "good",
@@ -40828,7 +41763,7 @@
      "crit_bonus_magic_per_ap": 0.001,
      "r_form": 15.0,
      "r_form_cdr": 0.8,
-     "attack_rate": 0.5
+     "attack_rate": 0.44
     }
    }
   },
@@ -40845,6 +41780,8 @@
    "stats": {
     "hp": 500.0,
     "hp_per_level": 69.0,
+    "hp_regen": 1.0,
+    "hp_regen_per_level": 0.11,
     "armor": 25.0,
     "armor_per_level": 4.2,
     "mr": 25.0,
@@ -40868,6 +41805,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2153
    },
    "resource": {
     "kind": "mana",
@@ -41064,6 +42004,8 @@
    "stats": {
     "hp": 640.0,
     "hp_per_level": 114.0,
+    "hp_regen": 1.5,
+    "hp_regen_per_level": 0.16,
     "armor": 36.0,
     "armor_per_level": 5.0,
     "mr": 32.0,
@@ -41087,6 +42029,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9528
    },
    "resource": {
     "kind": "mana",
@@ -41356,6 +42301,8 @@
    "stats": {
     "hp": 685.0,
     "hp_per_level": 109.0,
+    "hp_regen": 1.0,
+    "hp_regen_per_level": 0.1,
     "armor": 33.0,
     "armor_per_level": 5.2,
     "mr": 32.0,
@@ -41379,6 +42326,9 @@
     "healing": 1.1,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9349
    },
    "resource": {
     "kind": "none"
@@ -41610,6 +42560,8 @@
    "stats": {
     "hp": 654.0,
     "hp_per_level": 99.0,
+    "hp_regen": 1.4,
+    "hp_regen_per_level": 0.13,
     "armor": 32.0,
     "armor_per_level": 4.7,
     "mr": 29.0,
@@ -41633,6 +42585,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.2
+   },
+   "summoners": {
+    "mark": 0.9483
    },
    "resource": {
     "kind": "energy",
@@ -41851,6 +42806,8 @@
    "stats": {
     "hp": 600.0,
     "hp_per_level": 110.0,
+    "hp_regen": 0.65,
+    "hp_regen_per_level": 0.14,
     "armor": 24.0,
     "armor_per_level": 4.2,
     "mr": 33.0,
@@ -41874,6 +42831,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2787
    },
    "resource": {
     "kind": "mana",
@@ -41926,9 +42886,10 @@
      "mode_overrides": [],
      "notes": [
       "cooldown unknown; assumed 8s",
-      "hand override: Burst Fire replaces her attacks: the attack already counts, Q only adds its small extra over an attack"
+      "hand override: Burst Fire replaces her attacks: the attack already counts, Q only adds its small extra over an attack; every other attack is a Q cast with her passive attacks woven between, and the cast arms cast-armed augments for the next attack (Nico in game 2026-12-04: The Boom and the Bass goes off on Q for the passive attacks woven between)"
      ],
      "onhit_every": 1,
+     "cast_every_attacks": 2,
      "crits": true
     },
     {
@@ -42027,6 +42988,7 @@
       "hand override: each attack hit takes 0.5 s off its cooldown (CDReductionPerHit)"
      ],
      "attack_reset": true,
+     "attack_buff_duration": true,
      "attack_cdr": 0.5,
      "crits": true
     },
@@ -42079,6 +43041,7 @@
       "cast time from the League wiki (the game record has none)",
       "hand override: Lightning Crash: on hitting a champion, 30% attack speed and 15% move speed for 5 s (game files BaseASPercent, BaseBonusMS, RDuration); the stacks that lengthen it are not counted"
      ],
+     "attack_buff_duration": true,
      "buff": {
       "duration": 5,
       "as": 0.3,
@@ -42108,6 +43071,8 @@
    "stats": {
     "hp": 606.0,
     "hp_per_level": 106.0,
+    "hp_regen": 1.3,
+    "hp_regen_per_level": 0.12,
     "armor": 21.0,
     "armor_per_level": 4.7,
     "mr": 30.0,
@@ -42131,6 +43096,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2913
    },
    "resource": {
     "kind": "mana",
@@ -42361,6 +43329,8 @@
    "stats": {
     "hp": 574.0,
     "hp_per_level": 96.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.1,
     "armor": 24.0,
     "armor_per_level": 5.0,
     "mr": 30.0,
@@ -42384,6 +43354,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2887
    },
    "resource": {
     "kind": "mana",
@@ -42545,6 +43518,8 @@
    "stats": {
     "hp": 630.0,
     "hp_per_level": 106.0,
+    "hp_regen": 1.5,
+    "hp_regen_per_level": 0.12,
     "armor": 21.0,
     "armor_per_level": 4.7,
     "mr": 30.0,
@@ -42568,6 +43543,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.603
    },
    "resource": {
     "kind": "mana",
@@ -42782,6 +43760,8 @@
    "stats": {
     "hp": 574.0,
     "hp_per_level": 93.0,
+    "hp_regen": 1.1,
+    "hp_regen_per_level": 0.1,
     "armor": 29.0,
     "armor_per_level": 4.2,
     "mr": 30.0,
@@ -42805,6 +43785,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.3245
    },
    "resource": {
     "kind": "mana",

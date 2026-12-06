@@ -62,13 +62,14 @@ const W = {
   pairOfKind: (p, ts) => E.pairOfKind(p, listOrUndef(ts)),
   augmentItemWhy: (p) => E.augmentItemWhy(p),
   slotCue: (game, taken, path, destiny, k) => E.slotCue(game, taken, path, destiny, k, augName),
+  masterworkOrder: (game, k) => E.masterworkOrder(game, k),
   shiftOf: (front, taken, id) => { E.shiftTableFor(front); return E.shiftOf(taken, id); },
   shiftSure: (v, at) => E.__shiftSure(listOrUndef(v), at),
   classBuild: (p, k, style, magic, taken) => E.classBuild(p, k, style, magic, rulesOf(taken)),
   ownBuild: (bought, p, k, taken, want) => E.ownBuild(listOrUndef(bought), p, k, rulesOf(taken), want),
   pickBuild: (base0, p, k, champ, taken, own, rtaken, forced, baseStyle, bought) => E.pickBuild(base0, p, k, champ, taken, owned(own), rulesOf(rtaken), forced, baseStyle, listOrUndef(bought)),
   laterPicks: (champ, own, taken) => E.laterPicks(champ, owned(own), rulesOf(taken)),
-  buyNow: (k, next, own, gold) => E.buyNow(k, next, owned(own), gold),
+  buyNow: (k, next, own, gold, champ, heal) => E.buyNow(k, next, owned(own), gold, champ ?? undefined, heal ?? undefined),
   skillUp: (order, pts, level, taken, champ, eCap, split, ranks) => E.skillUp(listOrUndef(order), pts, level, taken, champ, eCap ?? undefined, listOrUndef(split), listOrUndef(ranks)),
   whyBest: (id, champ, name, taken, why, profiles, ts) => E.whyBest(id, champ, name, taken, why, profiles, listOrUndef(ts)),
   luckyBuild: (champ) => E.luckyBuild(champ),
@@ -221,7 +222,7 @@ for (const champ of champs) {
     const baseStyle = maybe(0.3, pick([champ.builds?.[0]?.style ?? null, pick(STYLES)]));
     call("pickBuild", [base0, P, K, champ.id, taken, ownSet, taken, forced, baseStyle, rnd() < 0.9 ? champ.bought : null]);
     const next = pick([...core, ...all]);
-    call("buyNow", [K, next ?? 3031, sample([...parts, ...(kinds.recipes[next]?.[2] ?? [])], 2), Math.floor(rnd() * 3500)]);
+    call("buyNow", [K, next ?? 3031, sample([...parts, ...(kinds.recipes[next]?.[2] ?? [])], 2), Math.floor(rnd() * 3500), rnd() < 0.8 ? champ.id : null, rnd() < 0.3]);
     const gameItems = sample([...core, ...sample(finished, 3), ...sample(parts, 2)], Math.floor(rnd() * 6));
     const allies = sample(fitIds, 4).map((a) => ({ champ: a, level: 1 + Math.floor(rnd() * 18) }));
     if (rnd() < 0.2) allies[0].champ = "Ornn";
@@ -229,6 +230,10 @@ for (const champ of champs) {
     const slotTaken = rnd() < 0.3 ? [...taken, 1337] : taken;
     call("slotCue", [game, slotTaken, champ.items, champ.destiny ? itemId(champ.destiny.icon) : null, rnd() < 0.95 ? K : null]);
     if (s === 0) call("slotCue", [{ ...game, items: [...core.slice(1), ...core.slice(0, 1)], offer: [3081] }, slotTaken, champ.items, core[1] ?? null, K]);
+    // masterworkOrder: Ornn's teammates, each holding items of their own builds (so the simulator table has rows) and parts
+    const mwAllies = sample(champs, 4).map((c) => ({ champ: c.id, level: 1 + Math.floor(rnd() * 18),
+      items: sample([...(c.items ?? []).map((x) => itemId(x.icon)), ...parts], Math.floor(rnd() * 5)) }));
+    call("masterworkOrder", [{ champ: rnd() < 0.9 ? "Ornn" : champ.id, items: gameItems, ...(rnd() < 0.9 ? { level: 11 + Math.floor(rnd() * 9) } : {}), allies: mwAllies }, rnd() < 0.95 ? K : null]);
     const gold = rnd() < 0.3 ? null : 1000 + Math.floor(rnd() * 1500);
     call("startFor", [C, rnd() < 0.5 ? taken : (champ.augmentStarts?.length ? [pick(champ.augmentStarts).augment] : []), gold, rnd() < 0.9 ? K : null]);
     const pts = [0, 1, 2, 3].map((i) => Math.floor(rnd() * (i === 3 ? 4 : 6)));

@@ -174,7 +174,7 @@
  "All picks": "すべての選択",
  "Estimated: augments often taken at this pick on this champion.": "推定:このチャンピオンでこの選択によく取られるオーグメントです。",
  "Best upgrades": "ベストアップグレード",
- "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone. Weapon of Destiny shows the item that gains the most from its upgrades.": "シミュレーションと推定。ベスト4オーグメントは単体の強さだけでなく、組み合わせの相性も考慮しています。運命の武器は、アップグレードで最も得をするアイテムです。",
+ "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone.": "シミュレーションと推定。ベスト4オーグメントは単体の強さだけでなく、組み合わせの相性も考慮しています。",
  "Best 4 augments together": "ベスト4オーグメントの組み合わせ",
  "Est. boost": "推定上昇",
  "Simulated gain": "シミュレーション上昇",
@@ -414,5 +414,16 @@
  "{n}% crit": "クリティカル{n}%",
  "Replaces {item}: past 100% crit": "{item}と入れ替え: クリティカル100%超",
  "Replaces {item}": "{item}と入れ替え",
- "Kept past 100% crit: still worth it": "クリティカル100%超でも維持: まだ価値あり"
+ "Kept past 100% crit: still worth it": "クリティカル100%超でも維持: まだ価値あり",
+ "Headliners": "ヘッドライナー",
+ "What to pick when the game's Headliner is Weapon of Destiny or Pentakill, from real games.": "試合のヘッドライナーが運命の武器かペンタキルのときに選ぶもの。実際の試合から。",
+ "Recommended": "おすすめ",
+ "Most popular": "最も人気",
+ "Over 100% crit": "クリティカル100%超え",
+ "Sell in this order, left first, for a non-crit item": "左から順に売り、クリティカルのないアイテムに替える",
+ "estimated": "推定",
+ "estimated, few games": "推定、試合数が少ない",
+ "Search champions": "チャンピオンを検索",
+ "Class": "クラス",
+ "No champion matches.": "一致するチャンピオンはいません。"
 }

@@ -9,7 +9,11 @@ import { plan, itemId, itemRules, ownedId, mustHave, RULES, type Fit, type Kinds
 // own path with off-path detours, random enemies and allies), and every plan along the way must keep the engine's
 // promises. These hold whatever the day's data says, so a data refresh can't break them but an engine change can.
 
-const once = (get: () => Response) => { let p: Promise<unknown> | null = null; return () => (p ??= get().json()); };
+// Each feed builds synchronously for seconds (overlay and augment picks about 10 s each locally, 1.7x that on CI). Loaded
+// back to back they ran as one block past vitest's 60 s RPC limit ("Timeout calling onTaskUpdate") with every test
+// green, so hand the worker its event loop back before and after each one.
+const tick = () => new Promise((r) => setImmediate(r));
+const once = (get: () => Response) => { let p: Promise<unknown> | null = null; return () => (p ??= (async () => { await tick(); const j = await get().json(); await tick(); return j; })()); };
 const overlayJSON = once(overlayGET), kindsJSON = once(kindsGET), picksJSON = once(picksGET), fitJSON = once(fitGET);
 
 function rng(seed: number) {
@@ -30,7 +34,8 @@ function games() {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
     const steps: Step[] = [];
-    champs.forEach((c, ci) => {
+    for (const [ci, c] of champs.entries()) {
+      await new Promise((r) => setImmediate(r)); // let the test worker answer vitest between champions
       const r = rng(ci + 1);
       const pick = <T,>(a: T[]) => a[Math.floor(r() * a.length)];
       const ck = Object.keys(picks.champions).find((x) => x.toLowerCase() === c.id.toLowerCase());
@@ -63,7 +68,7 @@ function games() {
         const rules0 = itemRules(k);
         if (nextBuy !== undefined && items.length < 6 && !items.includes(nextBuy) && !items.some((o) => rules0.clash(o, nextBuy))) items.push(nextBuy);
       }
-    });
+    }
     return { steps, k };
   })());
 }
@@ -121,7 +126,7 @@ describe("engine regression suite (every champion, seeded games)", () => {
       for (const s of out.swaps) {
         kinds.add(s.kind);
         expect(s.why.length, at).toBeGreaterThan(0);
-        if (s.kind === "kit") expect(out.rules.some((r) => r === "ccCounters" || r === "vowPartner"), at).toBe(true);
+        if (s.kind === "kit") expect(out.rules.some((r) => r === "ccCounters" || r === "vowPartner" || r === "shieldReaver"), at).toBe(true);
         if (s.kind === "proven") expect(out.rules, at).toContain("provenCounters");
         if (s.kind === "kit" && itemId(s.item.icon) === 3109) expect(s.why, at).toMatch(/^Pledge to /);
       }
@@ -136,7 +141,8 @@ describe("engine regression suite (every champion, seeded games)", () => {
       const owned = new Set(input.game.items.map((i) => i % 10000));
       for (const t of out.tips) {
         if (t.kind === "sell") expect(owned.has(t.item!), `${at}: sells ${t.item} it doesn't own`).toBe(true);
-        if (t.kind === "anvil" || t.kind === "elixir") expect(out.next.length, at).toBe(0);
+        // a Stat Bonus or elixir before the build is done only when the next item can't come in time (fullBuildShop)
+        if ((t.kind === "anvil" || t.kind === "elixir") && out.next.length) expect(t.text, at).toMatch(/can't come before the game likely ends|^That finishes your build/);
       }
       if (out.rules.includes("converterItems") || out.rules.includes("leanIn") || out.rules.includes("augmentRush")) expect(input.taken.length, at).toBeGreaterThan(0);
     }

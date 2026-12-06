@@ -26,6 +26,7 @@ them as they are.
 --shard K/N: leads K, K+N, ... only (GitHub matrix, wide-opens-recheck.yml); --reuse re-applies the keep rule to the rows.
 Estimated (simulator).
 """
+import gzip
 import json, os, re, sys
 from collections import defaultdict
 from multiprocessing import Pool
@@ -138,7 +139,7 @@ if __name__ == "__main__":
     if "--reuse" in sys.argv:
         rows = [json.loads(l) for l in open(out) if l.strip()]
     else:
-        todo = sorted(leads([json.loads(l) for l in open(sys.argv[1]) if l.strip()]), key=lambda r: (r["champ"], r["aug"], r["slot"], r["item"]))
+        todo = sorted(leads([json.loads(l) for l in (gzip.open(sys.argv[1], "rt") if sys.argv[1].endswith(".gz") else open(sys.argv[1])) if l.strip()]), key=lambda r: (r["champ"], r["aug"], r["slot"], r["item"]))
         if "--shard" in sys.argv:
             k, n = map(int, sys.argv[sys.argv.index("--shard") + 1].split("/"))
             todo = todo[k::n]

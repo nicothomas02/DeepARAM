@@ -2,6 +2,7 @@
 // from. The champion page's crit picker plans from the same entry (app/data/champion-build).
 import type { Named, OverlayChamp } from "@/lib/engine/build-engine";
 import type { QuickBuild } from "@/lib/quick-build";
+import { critSellOrder } from "@/lib/crit-sell";
 
 export function overlayChampion(
   { id, name, skills, ranks, spells, spellWhy, start, items, rest, full, later, laterSlots, situational, rush, swaps, augments, builds, archmage, augmentSkills, augmentStarts, richStarts, typeShare, styleShare, critShare, bought }: QuickBuild,
@@ -45,6 +46,9 @@ export function overlayChampion(
     ...(styleShare ? { styleShare } : {}),
     // Of all its legendary buys, the share that are crit items: an augment's crit item needs the champion to build crit.
     ...(critShare !== undefined ? { critShare } : {}),
+    // Past 100% crit, the champion's crit items in the order to sell them, first to last (Nico 2026-12-04): the apps
+    // mark the ones you own. Display only: the build engine doesn't read it.
+    ...(critSellOrder(id).length ? { critSell: critSellOrder(id) } : {}),
     // The champion's own legendaries with 1,000+ games, most bought first: a build switch re-plans from these only.
     ...(bought?.length ? { bought } : {}),
     // The champion's Weapon of Destiny item vs usual enemies (simulator; real games where it has none): the build

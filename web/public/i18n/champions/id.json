@@ -174,7 +174,7 @@
  "All picks": "Semua pilihan",
  "Estimated: augments often taken at this pick on this champion.": "Perkiraan: augment yang sering diambil pada pilihan ini dengan champion ini.",
  "Best upgrades": "Upgrade terbaik",
- "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone. Weapon of Destiny shows the item that gains the most from its upgrades.": "Simulasi dan perkiraan. 4 augment terbaik menghitung seberapa baik mereka bekerja bersama, bukan hanya masing-masing. Weapon of Destiny menunjukkan item yang paling diuntungkan oleh upgrade-nya.",
+ "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone.": "Simulasi dan perkiraan. 4 augment terbaik menghitung seberapa baik mereka bekerja bersama, bukan hanya masing-masing.",
  "Best 4 augments together": "4 augment terbaik bersama",
  "Est. boost": "Tambahan perk.",
  "Simulated gain": "Tambahan simulasi",
@@ -385,5 +385,16 @@
  "{n}% crit": "{n}% crit",
  "Replaces {item}: past 100% crit": "Menggantikan {item}: di atas 100% crit",
  "Replaces {item}": "Menggantikan {item}",
- "Kept past 100% crit: still worth it": "Dipertahankan di atas 100% crit: tetap layak"
+ "Kept past 100% crit: still worth it": "Dipertahankan di atas 100% crit: tetap layak",
+ "Headliners": "Headliner",
+ "What to pick when the game's Headliner is Weapon of Destiny or Pentakill, from real games.": "Yang dipilih saat Headliner game adalah Weapon of Destiny atau Pentakill, dari game sungguhan.",
+ "Recommended": "Direkomendasikan",
+ "Most popular": "Paling populer",
+ "Over 100% crit": "Lebih dari 100% crit",
+ "Sell in this order, left first, for a non-crit item": "Jual dengan urutan ini, kiri dulu, ganti dengan item tanpa crit",
+ "estimated": "perkiraan",
+ "estimated, few games": "perkiraan, sedikit game",
+ "Search champions": "Cari champion",
+ "Class": "Kelas",
+ "No champion matches.": "Tidak ada champion yang cocok."
 }

@@ -1725,7 +1725,8 @@
    "stats": {
     "hp": 400,
     "mr": 40,
-    "ah": 10
+    "ah": 10,
+    "hp_regen": 1
    },
    "effects": {
     "aura_flat": 15,
@@ -1745,7 +1746,8 @@
     "tank"
    ],
    "stats": {
-    "hp": 1300
+    "hp": 1300,
+    "hp_regen": 1
    },
    "effects": {
     "heartsteel_flat": 70,
@@ -1764,13 +1766,17 @@
     "tank"
    ],
    "stats": {
-    "hp": 1000
+    "hp": 1000,
+    "hp_regen": 1
    },
    "effects": {
-    "item_hp_amp": 0.12
+    "item_hp_amp": 0.12,
+    "warmog_regen": 0.03,
+    "warmog_min_bonus_hp": 2000,
+    "warmog_delay": 8
    },
    "confidence": "approx",
-   "note": "Warmog's Heart counted (+12% Health from items); the out-of-combat regeneration isn't"
+   "note": "Warmog's Vitality (+12% Health from items) and Warmog's Heart (1.5% max Health every 0.5 s with 2,000 bonus Health from any source, 8 s after champion damage; tools/build_items.py) are modeled, with the item's +100% base health regen"
   },
   "thornmail": {
    "id": 3075,
@@ -1863,7 +1869,8 @@
    ],
    "stats": {
     "hp": 400,
-    "mr": 80
+    "mr": 80,
+    "hp_regen": 1
    },
    "effects": {
     "magic_shield_own_hp": 0.15
@@ -1882,7 +1889,8 @@
    "stats": {
     "hp": 400,
     "mr": 50,
-    "ah": 10
+    "ah": 10,
+    "hp_regen": 1
    },
    "effects": {
     "healing_received": 0.25
@@ -2081,10 +2089,14 @@
    },
    "effects": {
     "heal_shield_power": 0.12,
-    "as_per_hsp": 1.2
+    "as_per_hsp": 1.2,
+    "pepper_heal_flat_l1": 15,
+    "pepper_heal_flat_l18": 45,
+    "pepper_heal_bonus_ad": 0.1,
+    "pepper_heal_ap": 0.07
    },
    "confidence": "approx",
-   "note": "Mayhem's copy; Effervescence counted, Peppermint's ally heal isn't"
+   "note": "Mayhem's copy; Effervescence counted; Peppermint's on-hit ally heal counts as heal_shield_out and as an ally heal (allies aren't simulated)"
   },
   "endless_hunger": {
    "id": 2517,
@@ -2105,10 +2117,12 @@
    "effects": {
     "tenacity": 0.2,
     "ah_per_bonus_ad": 0.13,
-    "ah_per_bonus_ad~ranged": 0.1
+    "ah_per_bonus_ad~ranged": 0.1,
+    "kill_omnivamp": 0.15,
+    "kill_omnivamp_duration": 8
    },
    "confidence": "approx",
-   "note": "Famine counted (5 + 13% bonus AD ability haste, ranged 10%); Feast's takedown omnivamp isn't"
+   "note": "Famine counted (5 + 13% bonus AD ability haste, ranged 10%); Feast: 15% omnivamp for 8 s after a takedown (item bin OmnivampOnTakedown, OmnivampDuration), counted on your own kills only"
   },
   "dusk_and_dawn": {
    "id": 2510,
@@ -2289,7 +2303,8 @@
    "stats": {
     "hp": 200,
     "armor": 40,
-    "ah": 10
+    "ah": 10,
+    "hp_regen": 1
    },
    "effects": {},
    "confidence": "verified",
@@ -2724,7 +2739,8 @@
    "roles": [],
    "stats": {
     "hp": 200,
-    "mr": 35
+    "mr": 35,
+    "hp_regen": 1
    },
    "effects": {},
    "confidence": "verified"
@@ -3098,7 +3114,8 @@
    "cost": 800,
    "roles": [],
    "stats": {
-    "hp": 200
+    "hp": 200,
+    "hp_regen": 1
    },
    "effects": {},
    "confidence": "verified"
@@ -3333,7 +3350,9 @@
    "slot": "component",
    "cost": 300,
    "roles": [],
-   "stats": {},
+   "stats": {
+    "hp_regen": 1
+   },
    "effects": {},
    "confidence": "verified"
   },
@@ -3455,7 +3474,8 @@
     "ah": 20,
     "lifesteal": 0.1,
     "mana": 200,
-    "mana_regen": 1
+    "mana_regen": 1,
+    "hp_regen": 0.5
    },
    "effects": {
     "ms_pct": 0.1
@@ -3528,7 +3548,8 @@
     "hp": 1000,
     "armor": 100,
     "mr": 80,
-    "ah": 25
+    "ah": 25,
+    "hp_regen": 2
    },
    "effects": {
     "aura_flat": 20,

@@ -32,6 +32,7 @@ struct Hit {
     DamageType type = DamageType::Magic;
     HitTarget target = HitTarget::Flat;
     bool perSecond = false;
+    double over = 0;      // seconds a lumped damage-over-time hit spreads its ticks over ("over 4 seconds"), 0 if not
     double weight = 1.0;  // how much of this tooltip number counts per cast
     // Share of the hit dealt as true damage instead of its type (Gwen Q's centre, Camille's
     // Q recast), plus this much per champion level, capped at all of it.
@@ -97,6 +98,9 @@ struct Ability {
     double lock = 0;            // seconds a channel keeps the caster busy after it fires
     double castFromAttack = 0;  // > 0: the cast time is this share of the attack wind-up
     bool attackReset = false;   // the next attack can start as soon as it's cast
+    bool attackBuffDuration = false;  // the game's Trait_AttackBuff_Duration: attacks empowered for a while (Pin Cushion)
+    int castEveryAttacks = 0;         // > 0: every this many basic attacks one is this ability's cast (Zeri Q woven with passive attacks)
+    bool nailOnly = false;            // kept only for Pin Cushion (no other modelled effect): never cast without it
     // Crowd control it puts on enemies it hits: stun, root, knockup, slow... ("" for none).
     std::string cc;
     double ccDuration = 0, ccSlow = 0;
@@ -164,10 +168,15 @@ struct Ability {
     // Counted in Result::allyGain only; allies aren't simulated.
     Bag allyBuffAd, allyBuffAp, allyBuffAs, allyBuffAh, allyBuffOnhit, allyBuffAmp;
     double allyBuffDuration = 0, allyBuffAllies = 1, allyBuffAttacks = 0;
+    // Cast on a unit (the game's targeter is none or Target): its area follows that enemy, who can't sidestep it
+    // (Brand E and R, Vayne E, Tristana R, Lee Sin R, Vi R...); others in the area still can.
+    bool unitTargeted = false;
     bool canCrit = false;  // the ability crits like an attack (Gangplank Q): expected crit factor on its hits
     double critPartial = 0;  // its hits deal this much more when the attack crits (Garen Q: ~6.5%, a known League bug)
     double invuln = 0;
     double refund = 0;
+    std::string resets;         // slots whose cooldown a cast refreshes (Qiyana W: Q; its ability text)
+    bool resetsOnHit = false;   // only when the cast hits (Bel'Veth W)
     double critRefund = 0;      // seconds off its cooldown whenever an attack crits (Tryndamere E)
     double attackCdr = 0;       // seconds off its cooldown whenever an attack lands (Senna Q, Kai'Sa E)
     double readyDelay = 0;      // seconds before its cooldown starts, untouched by haste and refunds (TF W's card cycling)
@@ -264,6 +273,8 @@ struct Passive {
     double basicCdr = 0;    // seconds off the current cooldowns of Q, W and E whenever it procs (Taric)
     bool needsHit = false;  // AfterAbility: only casts that hit an enemy charge it (Lux marks the enemies she hits)
     bool onHitEffect = false;  // applies again with extra on-hit applications (data/onhit_effects.json `again`, slot I)
+    double onHitEff = 0;    // > 0: a strike of its own that applies on-hit effects at this effectiveness (Double Strike)
+    bool crits = false;     // rolls its own critical strike like an attack (Akshan's and Lucian's second shot)
     // Known League bugs (wiki, live 26.23; data/known_bugs.json): the passive's hit crits on its target at this
     // multiplier instead of the usual one (Sylas' Petricite Burst: 175% rather than 200%, items' crit damage on
     // top), and its empowered attack applies on-hit effects to the target this many extra times (Galio's
@@ -280,9 +291,11 @@ struct ChampionKit {
     int championId = 0;
     bool ranged = false;
     double hp = 600, hpG = 100, armor = 30, armorG = 4.5, mr = 32, mrG = 2;
+    double hpRegen = 1.0, hpRegenG = 0;  // health regeneration per second at level 1, and its growth
     double ad = 60, adG = 3.5, as = 0.65, asG = 0.02, asRatio = 0.65;
     double damageDealt = 1, damageTaken = 1, mayhemAh = 0, mayhemAs = 0;
     double mayhemHealing = 1, mayhemShielding = 1, mayhemTenacity = 0;  // Mayhem balance: heal and shield power, tenacity
+    double markShare = 0;  // share of its players who take Mark (summoners.mark: AramHex's summoner-pair games, live patch)
     bool hasCn = false;
     double cnDamageShare = 0.2, cnTakenShare = 0.2, cnWeight = 0, cnWinRate = 0.5;
     double attackRange = 125, moveSpeed = 335;
@@ -364,9 +377,15 @@ struct Rules {
         return longRangeNear + (longRangeFar - longRangeNear) * std::min(1.0, (dist - longRangeStart) / longRangeStart);
     }
     double extraHitWeight = 0.5;
-    double castMin = 0.0, castMax = 1.5, minCooldown = 0.75, dotDuration = 3.0, spellbladeWindow = 10.0;
+    double castMin = 0.0, castMax = 1.5, minCooldown = 0.75, dotDuration = 3.0, dotTick = 1.0, spellbladeWindow = 10.0;
+    // ASSUMPTION (Nico 2026-12-04): an ability's on-hit through Ethereal Weapon sets off an armed Spellblade (model
+    // ethereal_spellblade, 1 on); Spellblade then arms as such a cast starts. 0: only attacks do.
+    double etherealSpellblade = 0;
     // Positions: whether a skillshot lands comes from where everyone stands and moves.
     double dodgeChance = 0.5;   // chance an enemy sees a skillshot coming and sidesteps
+    // Share of real Mayhem fights a cooldown of this many seconds (after haste) is back for at the fight's start
+    // (model fight_ready_by_cooldown, research/fight-sizes/fight_gaps.py), sorted by cooldown.
+    std::vector<std::pair<double, double>> readyByCooldown;
     double reactionTime = 0.25; // seconds before a dodging enemy starts moving
     double aimLead = 0.5;       // how far ahead of a moving target skillshots are aimed (0-1)
     double hitbox = 65;         // champion radius, game units
@@ -411,6 +430,9 @@ struct Rules {
     // every champion's real build weighted by how often it is played (tools/ally_reference.py), the share of
     // magic damage that gets through a typical enemy's Magic Resist, and how many allies fight next to you
     // (allies aren't simulated). All zero: no ally gain.
+    // Mark (the Howling Abyss summoner spell, model key mark): a line skillshot dealing flat + per_level x level true
+    // damage to the first enemy hit, on its cooldown. All zero: off.
+    struct MarkSpell { double cd = 0, range = 0, width = 0, speed = 0, flat = 0, perLevel = 0; } mark;
     struct AllyRef {
         double dps = 0, perAd = 0, perAp = 0, perAs = 0, perAh = 0, perOnhit = 0, magicThrough = 0, nearby = 0;
     } ally;
@@ -441,6 +463,15 @@ struct Rules {
     // teamPeel (0-1): the share of the damage aimed at a team's carries (marksmen and mages) that its peel champions
     // (teamPeelIds: model key team_peel_champions, Nico's list 2026-12-01) take instead while one of them is up.
     double teamPeel = 0;
+    // ultUse (0.05-1): how often the ultimate is cast, as a share of what its cooldown allows; each cast's cooldown is
+    // stretched to cooldown / ultUse (players hold it for the right moment). Model key ult_use, 1 = on cooldown.
+    double ultUse = 1;
+    // takedownPerKill (model key takedown_per_kill, {champion id: ratio}): how many times each of your kills sets off
+    // your takedown effects, so they come at the real rate: real takedowns per death (kills + assists, data/estimates
+    // profiles) over the simulator's kills per life for that champion. Above 1 adds assists, below 1 thins out the
+    // simulator's extra kills (the fraction by chance). Kill-only effects (RISE, kit passives) keep every kill.
+    // Missing champion = 1.
+    std::map<int, double> takedownPerKill;
     std::vector<std::string> teamPeelIds;
 };
 
@@ -533,10 +564,12 @@ struct Result {
     double ccHard = 0;     // the same, weighted by strength: a stun 1, a root 0.75, a silence 0.5, a slow its amount
     double exposure = 0;  // share of the enemies' damage that could reach you, averaged over the fight
     double allyAmp = 0;   // how much more damage your allies deal because of your Armor/Magic Resist cuts, averaged over the fight
+    double bonusMs = 0;   // bonus move speed (after the soft caps) over the time alive, averaged
     double allyGain = 0;  // damage your allies gain from you: your resist cuts and Vulnerable marks and your buffs (Rules::ally)
     double firstHit = -1; // when you first deal damage
     double inShort = 0, inLong = 0;  // damage dealt in the kShortFight and kLongFight seconds from then
     int kills = 0;
+    int assists = 0;  // enemies your allies finished within 3 s of your hit (ally_damage)
     bool died = false;
     std::array<double, SrcCount> bySource{};
     std::array<double, 3> byType{};  // physical, magic, true (DamageType order)
@@ -607,6 +640,7 @@ struct Summary {
     double ccHardSeconds = 0;  // crowd control seconds weighted by strength (Result::ccHard)
     double allyAmp = 0;        // Result::allyAmp, averaged over fights
     double allyGain = 0;       // Result::allyGain, per fight
+    double bonusMs = 0;        // Result::bonusMs, averaged over fights
     // Short against long fights: damage per second over the first kShortFight and the first
     // kLongFight seconds from your first hit (going down early counts against both).
     double shortDps = 0, longDps = 0;

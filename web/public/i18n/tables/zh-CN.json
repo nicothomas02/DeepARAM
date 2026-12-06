@@ -198,5 +198,9 @@
  "Damage": "伤害",
  "Healing": "治疗",
  "Shields": "护盾",
- "Heals and shields for allies": "为队友治疗和护盾"
+ "Heals and shields for allies": "为队友治疗和护盾",
+ "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "该英雄推荐出装的风格；风格看不出主要伤害类型时，会加上 AP 或 AD。",
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "该英雄各出装的胜率差异很大，因此每种出装单独一行。根据各出装玩家完成的装备估算。",
+ "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point.": "该英雄(或出装)的对局占比。琥珀色:对局少于 10,000 场,胜率可能有约 1 个百分点的偏差。",
+ "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "这一行的对局少于 10,000 场,胜率可能有约 1 个百分点的偏差。"
 }

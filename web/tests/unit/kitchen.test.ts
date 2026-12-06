@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { cleanSubmission } from "@/lib/kitchen";
+import { feed } from "./feed";
 
 // The Kitchen's community builds: what the Simulator may send (lib/kitchen.ts).
 const ok = {
@@ -52,7 +53,7 @@ describe("current Chef Special route", () => {
     const { chefsSpecial } = await import("@/lib/highlights");
     const { readFileSync } = await import("node:fs");
     const raw = JSON.parse(readFileSync(new URL("../../../data/cook-builds/chefs-special.json", import.meta.url), "utf8"));
-    const body = await GET().json();
+    const body = await feed(GET);
     expect(body.id).toBe(raw.id);
     expect(body.id).toBe(chefsSpecial()?.id);
   });

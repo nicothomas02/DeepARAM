@@ -158,3 +158,14 @@ export function itemRoles(id: number): string[] {
   );
   return roles.get(id >= 100000 ? id % 10000 : id) ?? [];
 }
+
+/** An item's roles for naming a build's style (pathStyle), Mayhem's own copies included: Hubris (126697), Rite of
+ *  Ruin (123430) and Sword of Blossoming Dawn (124011) are in the simulator's items only under the long id, so
+ *  itemRoles reads none for them and 27 build tabs named no style (page review 2026-12-05). Labels only: the build
+ *  logic keeps itemRoles, which its rules were checked against. */
+export function styleRoles(id: number): string[] {
+  const own = itemRoles(id);
+  if (own.length) return own;
+  const base = id % 10000;
+  return roles!.get(id) ?? roles!.get(120000 + base) ?? [];
+}

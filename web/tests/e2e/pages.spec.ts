@@ -201,14 +201,14 @@ test("the Augments and Items tabs follow the Champions layout: filters folded ab
   const table = page.locator(".items-index .data-table").first();
   await expect(table.locator('a[href^="/items/"]').first()).toBeVisible();
   await expect(page.locator(".item-card")).toHaveCount(0);
-  // No sort menu on any screen: the column headers sort (phones hide Cost, so they sort by win rate).
+  // No sort menu on any screen: the column headers sort (phones hide Cost, so they sort by how often it's built).
   await expect(page.locator(".table-sort")).toHaveCount(0);
-  const col = test.info().project.name === "phone" ? "Est. win rate" : "Cost";
+  const col = test.info().project.name === "phone" ? "In builds" : "Cost";
   await table.locator("thead button", { hasText: col }).click();
   await expect(table.locator("th[aria-sort]")).toContainText(col);
 });
 
-test("Champions: tags behind a Filter button, Duos as a view, and Show more opens every row", async ({ page }) => {
+test("Champions: tags behind a Filter button, Duos as a view, and every row shown from the start", async ({ page }) => {
   await page.goto("/tier-list");
   const champs = page.locator("#panel-champions");
   await expect(champs.locator(".arch-tag").first()).toBeHidden();
@@ -218,11 +218,9 @@ test("Champions: tags behind a Filter button, Duos as a view, and Show more open
     await expect(champs.locator(".arch-tag").first()).toBeVisible({ timeout: 1000 });
   }).toPass();
 
-  const more = champs.locator(".show-more").first();
-  if (await more.count()) {
-    await more.click();
-    await expect(champs.locator(".show-more")).toHaveCount(0);
-  }
+  // Every champion loads at once, with no Show more (Nico 2026-12-05).
+  await expect(champs.locator(".show-more")).toHaveCount(0);
+  expect(await champs.locator("table tbody tr").count()).toBeGreaterThan(150);
 
   // Duos are a view of the Champions tab, not a tab of their own.
   await expect(page.locator("#tab-duos")).toHaveCount(0);
@@ -367,16 +365,24 @@ test("champion header timeframe: live patch by default, then patches, sets or al
   await expect(pick.locator(".cp-tf-plus")).toHaveCount(0);
   await expect(page.locator(".cp-strip").first()).toContainText("since");
   const liveStrip = await page.locator(".cp-strip").first().innerText();
+  // One dropdown holds the presets and the set and patch boxes (Nico 2026-12-04: the separate controls got cut off on
+  // phones).
+  const dropdown = pick.locator("details.cp-tf-one");
+  const open = async () => {
+    if ((await dropdown.getAttribute("open")) === null) await dropdown.locator("> summary").click();
+  };
   // All time: rates over every patch, and the card says which patches its builds cover.
+  await open();
   await pick.getByRole("button", { name: "All time" }).click();
   await expect(page).toHaveURL(/tf=all/);
   await expect(pick.locator(".stat-range-span")).toContainText("Patches");
   await expect(page.locator(".cp-strip").first()).not.toHaveText(liveStrip);
   await expect(page.locator(".cp-game .cp-best-augs .cp-named")).not.toHaveCount(0);
-  // One set at a time from the set dropdown.
-  await pick.locator(".patch-pick").nth(1).locator("> summary").click();
-  await pick.locator(".cp-tf-sets label").first().click();
+  // A set from its box in the same dropdown.
+  await open();
+  await pick.locator(".patch-pick-set-head").first().click();
   await expect(page).toHaveURL(/tf=s(:|%3A)/);
+  await open();
   await expect(pick.getByRole("button", { name: "All time" })).toHaveAttribute("aria-pressed", "false");
   // An old patch has rates but no saved builds.
   await page.goto("/champions/Ashe?tf=p:16.10");

@@ -174,7 +174,7 @@
  "All picks": "ทุกการเลือก",
  "Estimated: augments often taken at this pick on this champion.": "ประมาณการ: Augment ที่มักเลือกในรอบนี้กับแชมเปี้ยนตัวนี้",
  "Best upgrades": "การอัปเกรดที่ดีที่สุด",
- "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone. Weapon of Destiny shows the item that gains the most from its upgrades.": "จำลองและประมาณการ 4 ออกเมนต์ที่ดีที่สุดนับรวมว่าทำงานร่วมกันได้ดีแค่ไหน ไม่ใช่แค่แต่ละอันเดี่ยว ๆ อาวุธแห่งโชคชะตาแสดงไอเทมที่ได้ประโยชน์จากการอัปเกรดมากที่สุด",
+ "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone.": "จำลองและประมาณการ 4 ออกเมนต์ที่ดีที่สุดนับรวมว่าทำงานร่วมกันได้ดีแค่ไหน ไม่ใช่แค่แต่ละอันเดี่ยว ๆ",
  "Best 4 augments together": "4 ออกเมนต์ที่ดีที่สุดรวมกัน",
  "Est. boost": "เพิ่มขึ้น (ประมาณ)",
  "Simulated gain": "เพิ่มขึ้น (จำลอง)",
@@ -385,5 +385,16 @@
  "{n}% crit": "คริติคอล {n}%",
  "Replaces {item}: past 100% crit": "แทน {item}: คริติคอลเกิน 100%",
  "Replaces {item}": "แทน {item}",
- "Kept past 100% crit: still worth it": "เก็บไว้แม้คริติคอลเกิน 100%: ยังคุ้มอยู่"
+ "Kept past 100% crit: still worth it": "เก็บไว้แม้คริติคอลเกิน 100%: ยังคุ้มอยู่",
+ "Headliners": "วงหลัก",
+ "What to pick when the game's Headliner is Weapon of Destiny or Pentakill, from real games.": "สิ่งที่ควรเลือกเมื่อวงหลักของเกมคือ Weapon of Destiny หรือ Pentakill จากเกมจริง",
+ "Recommended": "แนะนำ",
+ "Most popular": "ยอดนิยมที่สุด",
+ "Over 100% crit": "คริเกิน 100%",
+ "Sell in this order, left first, for a non-crit item": "ขายตามลำดับนี้ เริ่มจากซ้าย แล้วซื้อไอเทมที่ไม่มีคริแทน",
+ "estimated": "ประมาณการ",
+ "estimated, few games": "ประมาณการ, เกมน้อย",
+ "Search champions": "ค้นหาแชมเปี้ยน",
+ "Class": "คลาส",
+ "No champion matches.": "ไม่มีแชมเปี้ยนที่ตรงกัน"
 }

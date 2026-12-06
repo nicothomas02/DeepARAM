@@ -174,7 +174,7 @@
  "All picks": "Toate alegerile",
  "Estimated: augments often taken at this pick on this champion.": "Estimat: augmente luate des la această alegere pe acest campion.",
  "Best upgrades": "Cele mai bune îmbunătățiri",
- "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone. Weapon of Destiny shows the item that gains the most from its upgrades.": "Simulat și estimat. Cele mai bune 4 augmentări țin cont de cât de bine merg împreună, nu doar fiecare singură. Arma destinului arată obiectul care câștigă cel mai mult din îmbunătățiri.",
+ "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone.": "Simulat și estimat. Cele mai bune 4 augmentări țin cont de cât de bine merg împreună, nu doar fiecare singură.",
  "Best 4 augments together": "Cele mai bune 4 augmentări împreună",
  "Est. boost": "Spor est.",
  "Simulated gain": "Spor simulat",
@@ -385,5 +385,16 @@
  "{n}% crit": "{n}% critic",
  "Replaces {item}: past 100% crit": "Înlocuiește {item}: peste 100% critic",
  "Replaces {item}": "Înlocuiește {item}",
- "Kept past 100% crit: still worth it": "Păstrat peste 100% critic: încă merită"
+ "Kept past 100% crit: still worth it": "Păstrat peste 100% critic: încă merită",
+ "Headliners": "Capi de afiș",
+ "What to pick when the game's Headliner is Weapon of Destiny or Pentakill, from real games.": "Ce să alegi când capul de afiș al jocului este Arma destinului sau Pentakill, din jocuri reale.",
+ "Recommended": "Recomandat",
+ "Most popular": "Cel mai popular",
+ "Over 100% crit": "Peste 100% critic",
+ "Sell in this order, left first, for a non-crit item": "Vinde în această ordine, de la stânga, pentru un obiect fără critic",
+ "estimated": "estimat",
+ "estimated, few games": "estimat, puține meciuri",
+ "Search champions": "Caută campioni",
+ "Class": "Clasă",
+ "No champion matches.": "Niciun campion nu se potrivește."
 }

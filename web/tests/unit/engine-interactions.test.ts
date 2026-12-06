@@ -17,7 +17,11 @@ import augmentShift from "@/data/augment-item-shift.json";
 //  - buying what Next says never makes the next plan drop it, tell you to sell it, or flip the build switch (Cho'Gath
 //    was told to rush Lich Bane for Ethereal Weapon and then to sell it; Ashe's Wooglet's AP switch undid itself)
 
-const once = (get: () => Response) => { let p: Promise<unknown> | null = null; return () => (p ??= get().json()); };
+// Each feed builds synchronously for seconds (overlay and augment picks about 10 s each locally, 1.7x that on CI). Loaded
+// back to back they ran as one block past vitest's 60 s RPC limit ("Timeout calling onTaskUpdate") with every test
+// green, so hand the worker its event loop back before and after each one.
+const tick = () => new Promise((r) => setImmediate(r));
+const once = (get: () => Response) => { let p: Promise<unknown> | null = null; return () => (p ??= (async () => { await tick(); const j = await get().json(); await tick(); return j; })()); };
 const overlayJSON = once(overlayGET), kindsJSON = once(kindsGET), picksJSON = once(picksGET), fitJSON = once(fitGET);
 const LIFTERS = Object.values(LIFTED_BY).flatMap((g) => g.by);
 
@@ -218,6 +222,7 @@ describe("sell tips (sellMismatch) on real-game shapes", () => {
     const pure = (i: number) => { const t = k.items[String(i)] ?? []; return t.includes("ad") && !t.includes("ap") ? "ad" : t.includes("ap") && !t.includes("ad") ? "ap" : ""; };
     let tips = 0;
     for (const c of champs) for (const off of [3116, 3089, 3031, 6676, 2524]) for (const gold of [0, 3000]) {
+      await new Promise((r) => setImmediate(r));
       const game: GameState = { champ: c.id, items: [off], level: 9, t: 540, gold, enemies: [] };
       const out = plan({ champ: c, kinds: k, picks, fit, game, taken: [] });
       const path = out.path.map((x) => ownedId(itemId(x.icon)));

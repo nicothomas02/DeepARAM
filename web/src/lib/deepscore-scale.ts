@@ -25,16 +25,6 @@ export function tierOfScore(deepScore: number): string {
 /** Lowest DeepScore of a tier. */
 export const tierCut = (tier: string): number => TIER_CUTS.find(([t]) => t === tier)![1];
 
-/** Tier colours (default palette), as on the site's tier chips; globals.css repeats them as --tier-* with colourblind
- *  and light-mode variants. */
-export const TIER_COLORS: Record<string, string> = {
-  S: "#e0573f",
-  A: "#f0913a",
-  B: "#e6c24a",
-  C: "#7fb6e8",
-  D: "#8b93a3",
-};
-
 /** The one explanation every DeepScore hover starts with. */
 export const DEEPSCORE_ONE_LINE =
   "DeepScore rates a pick from 0 to 100 against the rest of its own list: 50 is that list's average, and the letter is its tier (S 70+, A 59+, B 44+, C 32+, D below).";

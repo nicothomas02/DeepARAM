@@ -43,5 +43,8 @@
  "Real damage share below the prediction.": "Porcentaje de daño real por debajo de la predicción.",
  "Patch {patch}, checked {date}. {b} resamples per range. Each 1% more simulated damage per second goes with {d}% more real damage share once role is known.": "Parche {patch}, revisado el {date}. {b} remuestreos por rango. Cada 1 % más de daño por segundo simulado va con un {d} % más de porcentaje de daño real, una vez conocido el rol.",
  "Teamfight damage, simulated.": "Daño en peleas de equipo, simulado.",
- "An experiment: results can shift as the model changes. Monte Carlo teamfights against enemy teams weighted by Mayhem pick rates, with a build search for every champion. Use it to compare builds for one champion, not to rank champions.": "Un experimento: los resultados pueden cambiar a medida que cambia el modelo. Peleas de equipo de Monte Carlo contra equipos rivales ponderados por la tasa de selección del modo, con una búsqueda de builds para cada campeón. Úsalo para comparar builds de un campeón, no para clasificar campeones."
+ "An experiment: results can shift as the model changes. Monte Carlo teamfights against enemy teams weighted by Mayhem pick rates, with a build search for every champion. Use it to compare builds for one champion, not to rank champions.": "Un experimento: los resultados pueden cambiar a medida que cambia el modelo. Peleas de equipo de Monte Carlo contra equipos rivales ponderados por la tasa de selección del modo, con una búsqueda de builds para cada campeón. Úsalo para comparar builds de un campeón, no para clasificar campeones.",
+ "How it works": "Cómo funciona",
+ "Every champion fights with its players' most-used build, in Mayhem teamfights.": "Cada campeón pelea con la build que más usan sus jugadores, en peleas de equipo de Mayhem.",
+ "Builds from patch {patch}.": "Builds del parche {patch}."
 }

@@ -174,7 +174,7 @@
  "All picks": "Alle Wahlen",
  "Estimated: augments often taken at this pick on this champion.": "Geschätzt: Augments, die bei dieser Wahl auf diesem Champion oft genommen werden.",
  "Best upgrades": "Beste Verbesserungen",
- "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone. Weapon of Destiny shows the item that gains the most from its upgrades.": "Simuliert und geschätzt. Die besten 4 Augments zählen, wie gut sie zusammenwirken, nicht nur jedes einzeln. Waffe des Schicksals zeigt den Gegenstand, der am meisten von seinen Verbesserungen profitiert.",
+ "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone.": "Simuliert und geschätzt. Die besten 4 Augments zählen, wie gut sie zusammenwirken, nicht nur jedes einzeln.",
  "Best 4 augments together": "Beste 4 Augments zusammen",
  "Est. boost": "Gesch. Plus",
  "Simulated gain": "Simuliertes Plus",
@@ -414,5 +414,16 @@
  "{n}% crit": "{n} % Krit",
  "Replaces {item}: past 100% crit": "Ersetzt {item}: über 100 % Krit",
  "Replaces {item}": "Ersetzt {item}",
- "Kept past 100% crit: still worth it": "Über 100 % Krit behalten: lohnt sich weiterhin"
+ "Kept past 100% crit: still worth it": "Über 100 % Krit behalten: lohnt sich weiterhin",
+ "Headliners": "Headliner",
+ "What to pick when the game's Headliner is Weapon of Destiny or Pentakill, from real games.": "Was du wählst, wenn der Headliner der Partie Waffe des Schicksals oder Pentakill ist, aus echten Spielen.",
+ "Recommended": "Empfohlen",
+ "Most popular": "Am beliebtesten",
+ "Over 100% crit": "Über 100 % Krit",
+ "Sell in this order, left first, for a non-crit item": "In dieser Reihenfolge verkaufen, links zuerst, für ein Item ohne Krit",
+ "estimated": "geschätzt",
+ "estimated, few games": "geschätzt, wenige Spiele",
+ "Search champions": "Champions durchsuchen",
+ "Class": "Klasse",
+ "No champion matches.": "Kein Champion passt."
 }

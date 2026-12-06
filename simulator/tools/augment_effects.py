@@ -269,7 +269,7 @@ SPEC = {
                                                 "spell_ah": 30},
            "note": "on your strongest missile ability; 30 of its 10-50 ability haste assumed"},
     2062: {"spell_bind": "aoe", "effects": {"spell_recast": 0.6},
-           "note": "on your strongest area ability; the copy lands where you aim, so 60% of its damage again assumed"},
+           "note": "on your strongest area ability (the strongest damaging basic ability when none is an area); the copy lands where you aim, so 60% of its damage again assumed"},
     2065: {"spell_bind": "any", "effects": {"spell_fear": dv("MaximumFearDuration"), "spell_fear_radius": dv("FearRange")}},
     2072: {"spell_bind": "missile", "effects": {"spell_extra_targets": 2, "spell_extra_amp": 0.7, "spell_ah": 30},
            "note": "on your strongest missile ability; 2 extra targets at 70% and 30 ability haste assumed"},
@@ -310,6 +310,8 @@ SPEC = {
     2132: {"stats": {"omnivamp": 0.1}, "effects": {"omnivamp_per_ap": 0.00035}},
     2134: {"effects": {"r_window": dv("Buff_Duration"), "r_window_amp": dv("MissileDamagePercent")},
            "note": "the zone's missiles as 20% more damage for its duration; its haste isn't modeled"},
+    2135: {"effects": {"nail_dmg": lvl("DamagePerStack"), "nail_ms": dv("MSPerStack"), "nail_ms_duration": 3},
+           "note": "Nails from attacks during the ability the game tags Trait_AttackBuff_Duration (the champions it is offered on all have one), over that ability's buff or effect duration; with two tagged (Jax E and R) the first in Q, W, E, R order is assumed; the move speed lasts 3 s (tooltip); the spell's ASPerStack value, not in the tooltip, is left out"},
     2136: {"spell_bind": "any", "effects": {"spell_amp": 0.15}, "note": "about 3 Friendship stacks assumed"},
     2138: {"stats": {"armor": 24, "mr": 24}, "note": "2 stacks assumed"},
     2139: {"effects": {"trig_on": TAKEN, "trig_taken": lvl("{86966509}"), "trig_type": PHYS,
@@ -343,16 +345,32 @@ SPEC = {
            "effects": {"bonus_ad_pct": lvl("{cdab7380}"), "as_to_crit": lvl("{5615d931}"),
                        "as_crit_rate": dv("ConversionCritNum", 100)}},
     3048: {"stats": {"ad": 60},
-           "effects": {"trig_on": ATTACK, "trig_cd": 5, "trig_type": PHYS, "trig_onhit": 1, "trig_ad": lvl("{7a4416b1}")},
-           "note": "the bounce after each ability cast (about every 5 s) lands on a second enemy; 2 quest levels "
+           "effects": {"trig_on": ATTACK, "trig_cast_window": dv("BounceProcDuration"), "trig_type": PHYS, "trig_onhit": 1,
+                       "trig_ad": lvl("{7a4416b1}")},
+           "note": "the next attack within 10 s of an ability cast bounces to a second enemy; 2 quest levels "
                    "(+60 AD) assumed"},
+    3163: {"effects": {"butterfly_max": 7, "butterfly_": calc("SingleFireDamage"), "butterfly_repeat": 0.75},
+           "note": "each heal or shield on an ally gathers a Butterfly; at 7 (the spell's unnamed 7 constant, assumed to be "
+                   "MaxButterfly) the next damage to an enemy fires them all, the first at SingleFireDamage and the rest at "
+                   "75% (RepeatDamageMod). No cooldown between volleys assumed (none in the augment spell)"},
+    1401: {"effects": {"trig_on": TIMER, "trig_cd": 76.5, "trig_around_me": dv("AoERadius"), "trig_cc": dv("KnockbackDuration"),
+                       "trig_grow_hp_": calc("TotalBonusHealth"), "trig_grow_duration": dv("BuffDuration")},
+           "note": "summoner spell (76.5 s cooldown from the spell's Cooldown), cast once enemies are within its radius: "
+                   "knocks them up for 1 s and gives max Health for 7 s. The knock-up counts as a stun; abilities that need "
+                   "an airborne target (Yasuo R) aren't gated on it in the simulator"},
+    3079: {"effects": {"dance_duration": dv("Buff_Duration"), "dance_min_hp": dv("MinHealth"), "dance_heal_": calc("Calc_Heal"),
+                       "dance_cd": 120},
+           "note": "A Dance with Death (summoner spell, 120 s cooldown from the spell's Cooldown): Unkillable for 5 s; a "
+                   "takedown in that time heals, else you die. Assumed cast on the hit that would kill; the blink and the "
+                   "20 s cooldown refund (longer than a fight) are left out"},
     3086: {"effects": {"trig_on": ABILITY, "trig_cd": lvl("{4b11fb1c}"), "trig_type": MAGIC,
                        "trig_radius": dv("AoE_Radius"), "trig_": calc("Calc_Damage"), "trig_onhit": 0.4, "trig_onhit_times": 4},
            "note": "the hive's damage lands at once, with its 4 on-hit applications at 40% (wiki); its slow isn't modeled"},
     3049: {"effects": {"trig_on": ATTACK, "trig_cd": dv("Cooldown"), "trig_type": PHYS,
-                       "trig_radius": dv("AOEStartSize"), "trig_": calc("ArmorDamage")},
-           "note": "the empowered attack comes on its 10 s cooldown (you cast an ability by then); the area's growth "
-                   "with armor isn't modeled"},
+                       "trig_radius": dv("AOEStartSize"), "trig_radius_per_armor": dv("AOEScalePercentPerArmor"),
+                       "trig_": calc("ArmorDamage")},
+           "note": "the empowered attack comes on its 10 s cooldown (you cast an ability by then); the area grows "
+                   "0.5% per armor (game files AOEScalePercentPerArmor, read as its radius)"},
     3088: {"spell_bind": "any", "effects": {"trig_on": ATTACK, "trig_cd": 5, "trig_type": MAGIC, "trig_": calc("Calc_Damage")},
            "note": "a marked enemy attacked about every 5 s; the cooldown refund isn't modeled"},
     3036: {"stats": {"mana": 250},
@@ -381,18 +399,23 @@ SPEC = {
                        "trig_type": MAGIC, "trig_around_me": dv("KnockbackRange"), "trig_": calc("Damage"),
                        "trig_heal_": calc("TotalHeal")},
            "note": "goes off once your Health drops under half; the knockback and the heal on allies aren't modeled"},
-    3129: {"effects": {"trig_on": ATTACK, "trig_cd": 12, "trig_type": PHYS, "trig_": calc("{6e2963c5}"),
+    3129: {"effects": {"trig_on": ATTACK, "trig_cd": 12, "trig_onhit_empower": 1, "trig_type": PHYS, "trig_": calc("{6e2963c5}"),
                        "trig_heal_": calc("{21ee825e}")},
-           "note": "20 s cooldown less 3 s per ability cast: about every 12 s assumed"},
+           "note": "20 s cooldown less 3 s per ability cast: about every 12 s assumed; an on-hit empowered attack, so it "
+                   "also lands with that attack's Runaan's bolts (as The Boom and the Bass)"},
     3131: {"effects": {"as_missing": dv("ASPerMissingPercentHP", 70), "lifesteal_missing": dv("OmnivampPerMissingPercentHP", 70)},
            "note": "attack speed and life steal per missing Health, full at 30% Health; its haste isn't counted"},
     3116: {"effects": {"trig_on": HIT, "trig_onhit_aug": 1, "trig_cd": 0.5, "trig_per_target": 1, "trig_type": MAGIC,
                        "trig_ranged": rmult("{c75ec8fe}"), "trig_": calc("{c75ec8fe}", 1.4)},
            "note": "an average of 2 earlier stacks (+40%) on each hit; the burst at 5 stacks isn't modeled"},
-    3078: {"effects": {"trig_on": ATTACK, "trig_cd": 5, "trig_type": MAGIC,
-                       "trig_ranged": rmult("Calc_Damage"), "trig_": calc("Calc_Damage")},
-           "note": "the empowered attack after each ability cast (about every 5 s); its attack speed and move speed "
-                   "aren't modeled"},
+    3078: {"effects": {"trig_on": ATTACK, "trig_charges_max": dv("Max_Counters"), "trig_charge_duration": dv("Charge_Duration"),
+                       "trig_charge_as": lvl("Calc_Attack_Speed"), "trig_charge_ms": lvl("Calc_Move_Speed"),
+                       "trig_charge_ms_duration": dv("Move_Speed_Duration"), "trig_type": MAGIC, "trig_ranged": rmult("Calc_Damage"), "trig_": calc("Calc_Damage"),
+                       "trig_onhit_empower": 1},
+           "note": "each ability cast stores an empowered attack (2 at most, 6 s each; game files Max_Counters, "
+                   "Charge_Duration); the empowered attack gets +200% attack speed (Calc_Attack_Speed) and gives move speed "
+                   "(Calc_Move_Speed, decaying over Move_Speed_Duration: counted as half of it for the whole time); its on-hit damage also lands with the attack's Runaan's bolts "
+                   "(Nico, in game 2026-12-04)"},
     3016: {"effects": {"trig_on": ATTACK, "trig_onhit_aug": 1, "trig_every": 3, "trig_type": TRUE, "trig_ranged": rmult("Calc_Damage"),
                        "trig_max_hp": lvl("Calc_Damage"), "trig_flat": 200},
            "note": "20 stacks from earlier fights assumed (+200 true damage)"},
@@ -541,12 +564,12 @@ SPEC = {
 
 # Listed with the reason they have no effect in a simulated fight.
 NOT_MODELED = {
-    "allies": [3025, 3149, 3163, 1005, 1072, 1076, 1095, 1104, 1141, 1420, 2004, 2082, 2104, 2108, 2137, 1372, 2082, 2108, 2137],
-    "summoner spells, Snowball or Flash": [3004, 3071, 3079, 1006, 1116, 1187, 1329, 1347, 1348, 1358, 1386, 1392, 1401, 2034, 2063,
+    "allies": [3025, 3149, 1005, 1072, 1076, 1095, 1104, 1141, 1420, 2004, 2082, 2104, 2108, 2137, 1372, 2082, 2108, 2137],
+    "summoner spells, Snowball or Flash": [3004, 3071, 1006, 1116, 1187, 1329, 1347, 1348, 1358, 1386, 1392, 2034, 2063,
                                            2080, 2088, 1334, 1342, 2034, 2063],
     "gold, items or random augments": [1237, 1238, 1243, 1318, 1319, 1337, 1384, 2089,
                                        2095, 2128, 12317, 1343, 1313, 1391, 2089, 2095, 2128, 1338, 1340, 1411, 1317, 1341, 2001],
     "dying, reviving or takedowns": [3081, 3121, 1326, 2026, 2031, 2032, 1400],
     "movement or brush": [1073, 1105, 2042, 2043, 2119, 2125, 1070, 1316, 1405, 2042],
-    "abilities the simulator can't tell apart": [1154, 2055, 2064, 2078, 2096, 2126, 2129, 2135, 2148],
+    "abilities the simulator can't tell apart": [1154, 2055, 2064, 2078, 2096, 2126, 2129, 2148],
 }

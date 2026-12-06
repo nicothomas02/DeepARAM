@@ -416,7 +416,8 @@ def test_shielding_is_reported_and_ranked(run_json, run_sim, tmp_path):
     absorbed = [e["ab"] for e in tr["events"] if e["k"] in ("self", "death") and "ab" in e]
     assert absorbed and absorbed == sorted(absorbed)
     assert abs(absorbed[-1] - tr["fight"]["shielding"]) <= 1
-    proc = run_sim("mayhem_sim", ["--champ", "Riven", "--metric", "shielding", "--trials", "20", "--seed", "1", "--json"])
+    # The full build search (about 30 s on 4 cores since allies' damage and takedowns are simulated; CI runners are slower).
+    proc = run_sim("mayhem_sim", ["--champ", "Riven", "--metric", "shielding", "--trials", "20", "--seed", "1", "--json"], timeout=180)
     assert proc.returncode == 0, proc.stderr
 
 
@@ -496,7 +497,7 @@ def test_swain_ultimate_drains_for_as_long_as_he_fights(run_json):
     long as an enemy is in its reach, with a Demonflare every 8 s, so it heals far more over a long fight."""
     def run(r_chance):
         return summary(run_json("mayhem_sim", ["--champ", "Swain", "--items", "spirit_visage,mercurys,rylais,riftmaker,liandrys,rod_of_ages",
-                                               "--set", f"r_ready_chance={r_chance},enemy_damage_scale=0.5",
+                                               "--set", f"r_ready_chance={r_chance},enemy_damage_scale=0.5,ally_damage=0",  # no ally kills cutting the drain short
                                                "--trials", "100", "--seed", "4", "--json"]))
     with_r, without = run(1), run(0)
     assert with_r["share_by_source"]["R"] > 0.1 and without["share_by_source"]["R"] == 0
@@ -658,4 +659,4 @@ def test_team_resist_cuts_are_reported_for_allies(run_json):
     assert amp("Gwen", "sorcerers,nashors,riftmaker") == 0
     assert amp("Gwen", "sorcerers,nashors,abyssal_mask") > 0.01
     assert amp("Gwen", "sorcerers,nashors,malignance") > 0
-    assert amp("Darius", "plated,stridebreaker,black_cleaver") > 0.02
+    assert amp("Darius", "plated,stridebreaker,black_cleaver") > 0.015  # 0.0199 after main's one-Carve-stack-per-frame (#1007)

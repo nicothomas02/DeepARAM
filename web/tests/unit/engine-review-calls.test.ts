@@ -5,15 +5,16 @@ import { GET as kindsGET } from "@/app/data/damage-types.json/route";
 import { GET as fitGET } from "@/app/data/team-fit.json/route";
 import * as E from "@/lib/engine/build-engine";
 import type { Fit, Kinds, OverlayChamp, Picks } from "@/lib/engine/build-engine";
+import { feed } from "./feed";
 
 // Calls Nico marked bad in the self-play review (2026-11-29, thread "Run practice games automatically"), on the real
 // site data. Each one is a rule from the reason behind it, checked here on the case he named.
 
 const load = async () => ({
-  champs: ((await overlayGET().json()) as { champions: OverlayChamp[] }).champions,
-  picks: (await picksGET().json()) as Picks,
-  k: (await kindsGET().json()) as Kinds,
-  fit: (await fitGET().json()) as Fit,
+  champs: ((await feed(overlayGET)) as { champions: OverlayChamp[] }).champions,
+  picks: (await feed(picksGET)) as Picks,
+  k: (await feed(kindsGET)) as Kinds,
+  fit: (await feed(fitGET)) as Fit,
 });
 let data: Awaited<ReturnType<typeof load>> | null = null;
 const get = async () => (data ??= await load());
@@ -58,6 +59,7 @@ describe("a switched build uses the champion's own games only (ownStyleBuild)", 
     const switchers = Object.keys(E.TYPE_SWITCH).map(Number).filter((a) => picks.augments[a]);
     const bad: string[] = [];
     for (const c of champs) {
+      await new Promise((r) => setImmediate(r));
       // its own games: items with 1,000+ games, its card lists, and its own style builds (picks.builds of this champion)
       const styles = picks.builds?.[E.keyIn(picks.builds, c.id) ?? ""] ?? [];
       const own = new Set([...(c.bought ?? []).map(([i]) => E.ownedId(i)), ...styles.flatMap(([, , b0, c3, rest]) => [...b0, ...c3, ...rest].map(E.ownedId)), ...[...(c.items ?? []), ...(c.rest ?? []), ...(c.later ?? []), ...(c.situational ?? [])].map((x) => E.ownedId(E.itemId(x.icon)))]);
@@ -320,11 +322,17 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
     expect(o?.slot).toBe(2);
     const { out, names } = await path("Annie", ["Jeweled Gauntlet"], [], 7);
     const at = names.indexOf("Rite of Ruin");
-    // with the augment a Liandry's never stays on the path; when Rite of Ruin is on it, it is her card's own item
-    expect(names).not.toContain("Liandry's Torment");
+    // card slot swaps (2026-12-04): her card may plan a Liandry's as a 5th/6th item (Stormsurge's place), past the 2nd
+    // item decision the open was tested at
+    const annie = ((await feed(overlayGET)) as { champions: OverlayChamp[] }).champions.find((c) => c.id === "Annie")!;
+    const cardLiandrys = (annie.full ?? []).some((x) => E.itemId(x.icon) % 100000 === 6653);
+    // with the augment a Liandry's never stays on the path as her 2nd item; when Rite of Ruin is on it, it is her card's own item
+    if (cardLiandrys) expect(names.indexOf("Liandry's Torment")).toBeGreaterThan(1);
+    else expect(names).not.toContain("Liandry's Torment");
     if (at < 0) return;
-    // when Rite of Ruin is on her path it is her card's own item, not the open's
-    expect(out.why[at] ?? "").not.toContain("Jeweled Gauntlet:");
+    // when Rite of Ruin is on her path it is her card's own item, not the open's, unless her card plans a Liandry's for
+    // it to replace
+    if (!cardLiandrys) expect(out.why[at] ?? "").not.toContain("Jeweled Gauntlet:");
   }, 120_000);
 
   it("no Essence Reaver on mages with ADAPt alone (Nico 2026-11-29: 'Drop essence reaver')", async () => {

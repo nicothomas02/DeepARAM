@@ -272,7 +272,8 @@
    "hit_mults": {
     "ActiveDamageThatCanCrit": 0.1
    },
-   "why": "Burst Fire replaces her attacks: the attack already counts, Q only adds its small extra over an attack",
+   "cast_every_attacks": 2,
+   "why": "Burst Fire replaces her attacks: the attack already counts, Q only adds its small extra over an attack; every other attack is a Q cast with her passive attacks woven between, and the cast arms cast-armed augments for the next attack (Nico in game 2026-12-04: The Boom and the Bass goes off on Q for the passive attacks woven between)",
    "crits": true
   },
   "W": {
