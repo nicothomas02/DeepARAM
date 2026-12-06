@@ -1,6 +1,6 @@
 # PBE build preview: 16.23 -> 16.24
 
-Built 2026-12-06T18:36:09Z by `simulator/tools/pbe_preview.py`. Estimated: the PBE can still change, and server-side Mayhem modifiers only arrive with the patch notes. Only the PBE tab reads this (its "Next patch's builds" card); live tabs and apps don't.
+Built 2026-12-06T19:46:41Z by `simulator/tools/pbe_preview.py`. Estimated: the PBE can still change, and server-side Mayhem modifiers only arrive with the patch notes. Only the PBE tab reads this (its "Next patch's builds" card); live tabs and apps don't.
 
 ## What the simulator sees change
 
@@ -135,10 +135,6 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Corki | Hands off the Talent | crit (default) | +1.00% |  |  |  | no |
 | Corki | Hands off the Talent | lethality | +1.35% | -32.6 | -32.4 | +0.23 | yes |
 | Corki | Hands off the Talent | fighter | +1.59% | -21.9 | -21.4 | +0.46 | yes |
-| Darius |  | tank (default) | -0.54% |  |  |  | no |
-| Darius |  | lethality | -0.34% | -7.2 | -6.7 | +0.48 | no |
-| Darius |  | fighter | +0.11% | -10.7 | -9.2 | +1.52 | yes |
-| Darius |  | crit | -0.20% | -24.4 | -24.0 | +0.42 | no |
 | Darius | Titan's Resolve | tank (default) | +0.01% |  |  |  | no |
 | Darius | Titan's Resolve | lethality | -0.66% | -7.4 | -7.2 | +0.24 | no |
 | Darius | Titan's Resolve | fighter | -1.66% | -8.7 | -9.3 | -0.59 | yes |
@@ -369,6 +365,10 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Cho'Gath | Titan's Resolve | tank (default) | +0.01% |  |  |  | no |
 | Cho'Gath | Titan's Resolve | enchanter | +0.20% | 8.3 | 8.1 | -0.26 | no |
 | Cho'Gath | Titan's Resolve | ap | -0.12% | -9.3 | -9.3 | -0.00 | no |
+| Darius |  | tank (default) | -0.54% |  |  |  | no |
+| Darius |  | lethality | -0.34% | -7.2 | -6.7 | +0.48 | no |
+| Darius |  | fighter | +0.11% | -10.7 | -9.2 | +1.52 | no |
+| Darius |  | crit | -0.20% | -24.4 | -24.0 | +0.42 | no |
 | Diana | Titan's Resolve | ap (default) | -0.40% |  |  |  | no |
 | Diana | Titan's Resolve | tank | +0.12% | -16.0 | -15.8 | +0.18 | no |
 | Diana | Titan's Resolve | fighter | -0.50% | -15.6 | -15.7 | -0.09 | no |
