@@ -2016,6 +2016,12 @@
   track.addEventListener("pointerup", () => { dragging = false; });
 
   // ---------- 3D models ----------
+  // Starts loading every champion's model (and drops the last fight's).
+  function teamModels() {
+    const M = window.Models3D;
+    if (!FULL || !M || !M.ok || !team) return;
+    M.setFight(team.units[0].champ, team.units.slice(1).map((x) => x.champ)).catch(() => {});
+  }
   // The 3D map (4.5 MB) is left out on auto for touch screens (phone data and battery).
   const mapOff = qualitySetting === "auto" && !!window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
   let modelMode = false;
@@ -2556,12 +2562,6 @@
     trackKey = "";
     drawTrack();
     if (!started) { started = true; loadedAt = performance.now(); requestAnimationFrame(frame); }
-  }
-  // Starts loading every champion's model (and drops the last fight's).
-  function teamModels() {
-    const M = window.Models3D;
-    if (!FULL || !M || !M.ok || !team) return;
-    M.setFight(team.units[0].champ, team.units.slice(1).map((x) => x.champ)).catch(() => {});
   }
   // A unit's owner: summons are 1000 + 100 x their owner's uid + n.
   const ownerOf = (/** @type {number} */ uid) => (uid >= 1000 ? Math.floor((uid - 1000) / 100) : uid);
