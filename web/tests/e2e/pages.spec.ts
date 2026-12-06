@@ -427,7 +427,8 @@ test("each Synergies list opens on its own default sort, and no Simulator-made p
   // Sums of two augments' own scores are gone (Nico, 2026-11-20); Augment synergies holds pairs that feed each other.
   await expect(page.locator("#combos")).toContainText("Augment synergies");
   // Synergies live on augment pages now: a list sorted another way opens the next list on its default again.
-  await page.goto("/augments/adapt");
+  // (Big Brain: an augment with no "Items it makes better" card keeps its Items list here.)
+  await page.goto("/augments/big-brain");
   const syn = page.locator(".syn").first();
   await syn.locator(".syn-sort").filter({ hasText: "Games" }).click();
   await expect(syn.locator(".syn-sort[aria-pressed=true]")).toContainText("Games");
