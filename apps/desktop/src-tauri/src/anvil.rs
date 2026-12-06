@@ -27,6 +27,9 @@ pub struct Shard {
     want: Vec<(&'static str, Option<f64>)>,
     /// (field, share of the current value) for percent shards (Health and Size, Move Speed)
     pct: Vec<(&'static str, f64)>,
+    /// (field, low, high): a presence-only field whose rise must still fall in this range. Attack speed: a kit's
+    /// stacking buff (Irelia's passive, 0.23 to 0.44 at once on 2026-12-06) is far more than a Silver shard's.
+    span: Vec<(&'static str, f64, f64)>,
 }
 
 /// The simulator's stat names to championStats (Live Client Data /activeplayer).
@@ -65,9 +68,14 @@ pub fn shards() -> &'static [Shard] {
             }
             let mut want = Vec::new();
             let mut pct = Vec::new();
+            let mut span = Vec::new();
             for (stat, n) in a.get("stats").and_then(Value::as_object).into_iter().flatten() {
                 if let (Some((f, exact)), Some(n)) = (field(stat), n.as_f64()) {
                     want.push((f, exact.then_some(n)));
+                    // bonus attack speed shows times the champion's attack speed ratio (0.6 to 0.8 for most)
+                    if f == "attackSpeed" {
+                        span.push((f, 0.4 * n, 1.1 * n));
+                    }
                 }
             }
             for (stat, n) in a.get("effects").and_then(Value::as_object).into_iter().flatten() {
@@ -83,7 +91,7 @@ pub fn shards() -> &'static [Shard] {
                 }
             }
             let name = a.get("name").and_then(Value::as_str).unwrap_or(key).to_owned();
-            out.push(Shard { key: key.clone(), name, want, pct });
+            out.push(Shard { key: key.clone(), name, want, pct, span });
         }
         out
     })
@@ -104,6 +112,12 @@ fn fit(s: &Shard, d: &BTreeMap<String, f64>, before: &BTreeMap<String, f64>) -> 
             // a rise only: a buff running out (an elixir after 3 minutes) lowers stats and is never a pick
             None if x > 1e-6 => score += 1,
             _ => return 0,
+        }
+    }
+    for (f, lo, hi) in &s.span {
+        let x = d.get(*f).copied().unwrap_or(0.0);
+        if x < *lo || x > *hi {
+            return 0;
         }
     }
     for (f, n) in &s.pct {
@@ -196,6 +210,11 @@ impl Watch {
         open: bool,
     ) -> Vec<Seen> {
         let mut out = Vec::new();
+        // a read with no health is the game's empty answer (loading, a respawn frame): taken as the baseline, the next
+        // real read looked like one shard giving everything (Morgana 2026-12-06: "Magic Pen shard", +359 AP)
+        if stats.get("maxHealth").is_none_or(|h| *h <= 0.0) {
+            return out;
+        }
         let same = items == self.items && level == self.level;
         if let (Some(g), true) = (self.gold, same) {
             // gold keeps coming in (a few per second), so a drop reads a bit under 750 per anvil
@@ -285,6 +304,22 @@ mod tests {
         assert_eq!(name_jump(&d(&[("armor", 10.0), ("magicResist", 10.0)]), &b).unwrap().key, "shard_s_resist");
         assert_eq!(name_jump(&d(&[("moveSpeed", 72.0)]), &b).unwrap().key, "shard_p_ms");
         assert!(name_jump(&d(&[("abilityPower", 3.0)]), &b).is_none());
+        // a Silver attack speed shard (11% bonus) at a 0.66 ratio; Irelia's passive stacks (0.23 to 0.44) are no shard
+        assert_eq!(name_jump(&d(&[("attackSpeed", 0.073)]), &b).unwrap().key, "shard_s_as");
+        assert!(name_jump(&d(&[("attackSpeed", 0.4245)]), &b).is_none());
+    }
+
+    #[test]
+    fn an_empty_read_is_never_the_baseline() {
+        let mut w = Watch::default();
+        let items = vec![3089];
+        let zero: BTreeMap<String, f64> = st(&[]).keys().map(|k| (k.clone(), 0.0)).collect();
+        assert!(w.tick(500.0, items.clone(), 12, zero.clone(), true).is_empty());
+        assert!(w.tick(502.0, items.clone(), 12, st(&[]), true).is_empty());
+        assert!(w.tick(504.0, items.clone(), 12, st(&[]), true).is_empty());
+        // an empty read between real ones changes nothing either
+        assert!(w.tick(506.0, items.clone(), 12, zero, true).is_empty());
+        assert!(w.tick(508.0, items, 12, st(&[]), true).is_empty());
     }
 
     #[test]
