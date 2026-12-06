@@ -202,5 +202,6 @@
  "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "このチャンピオンのおすすめビルドのスタイル。スタイルから主なダメージが分からない場合は AP か AD を付けています。",
  "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "このチャンピオンはビルドごとの勝ち方が大きく違うため、ビルドごとに行を分けています。各ビルドのプレイヤーが完成させたアイテムから推定。",
  "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point.": "このチャンピオン(またはビルド)の試合の割合。琥珀色: 試合数が10,000未満のため、勝率が約1ポイントずれる可能性があります。",
- "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "この行の試合数は10,000未満のため、勝率が約1ポイントずれる可能性があります。"
+ "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "この行の試合数は10,000未満のため、勝率が約1ポイントずれる可能性があります。",
+ "DeepScore rates a pick from 0 to 100 against the rest of its own list: 50 is that list's average, and the letter is its tier (S 70+, A 59+, B 44+, C 32+, D below). Team shapes are compared with each other by how often teams built that way won, and shapes with few games are trusted less.": "DeepScore は選択肢を同じリストの他の項目と比べて 0〜100 で評価します。50 がそのリストの平均で、文字はティアです (S 70+、A 59+、B 44+、C 32+、D それ未満)。 チーム構成は、その形で組まれたチームがどれだけ勝ったかで互いに比較され、試合数の少ない構成ほど信頼度が低くなります。"
 }

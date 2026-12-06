@@ -202,5 +202,6 @@
  "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "该英雄推荐出装的风格；风格看不出主要伤害类型时，会加上 AP 或 AD。",
  "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "该英雄各出装的胜率差异很大，因此每种出装单独一行。根据各出装玩家完成的装备估算。",
  "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point.": "该英雄(或出装)的对局占比。琥珀色:对局少于 10,000 场,胜率可能有约 1 个百分点的偏差。",
- "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "这一行的对局少于 10,000 场,胜率可能有约 1 个百分点的偏差。"
+ "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "这一行的对局少于 10,000 场,胜率可能有约 1 个百分点的偏差。",
+ "DeepScore rates a pick from 0 to 100 against the rest of its own list: 50 is that list's average, and the letter is its tier (S 70+, A 59+, B 44+, C 32+, D below). Team shapes are compared with each other by how often teams built that way won, and shapes with few games are trusted less.": "DeepScore 将一个选择与其所在列表的其余项比较，打 0 到 100 分：50 是该列表的平均水平，字母是它的梯队（S 70+、A 59+、B 44+、C 32+、D 以下）。 阵容类型之间按照这样组建的队伍的获胜频率相互比较，对局数少的阵容类型可信度更低。"
 }

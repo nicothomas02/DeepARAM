@@ -362,3 +362,21 @@ test("champion build tabs: other playstyles are projected tabs behind +N styles,
   await expect(page.locator("#tab-champions")).toBeVisible();
   await expect(page.locator("#tab-fun-builds")).toHaveCount(0);
 });
+
+// Nico 2026-12-06: DeepScore is the default order, popularity and win rate a click away. Team shapes used to open in
+// raw win-rate order.
+test("team shapes open on DeepScore and can switch to most played or win rate", async ({ page }) => {
+  await page.goto("/tier-list?cview=teams");
+  await page.locator(".ft-lists button").last().click();
+  const order = page.locator(".ts-order button");
+  await expect(order).toHaveCount(3);
+  await expect(order.first()).toHaveAttribute("aria-pressed", "true");
+  const scores = await page.locator(".ts-row .deepscore").evaluateAll((els) => els.map((e) => Number(e.getAttribute("aria-label")?.match(/\d+/)?.[0])));
+  expect(scores.length).toBeGreaterThan(1);
+  expect([...scores].sort((a, b) => b - a)).toEqual(scores);
+  await order.nth(1).click();
+  await expect(order.nth(1)).toHaveAttribute("aria-pressed", "true");
+  const games = await page.locator(".ts-row .ts-n").allInnerTexts();
+  const n = games.map((g) => Number(g.replace(/\D/g, "")));
+  expect([...n].sort((a, b) => b - a)).toEqual(n);
+});
