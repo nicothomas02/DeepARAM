@@ -3727,120 +3727,120 @@ var DeepEngine = (() => {
           "3085": {
             slot: 5,
             without: 5,
-            gain: -1.5,
-            se: 0.5
+            gain: -1.8,
+            se: 0.49
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 4.4,
-            se: 1.04
+            gain: 3.4,
+            se: 0.63
           },
           "6672": {
             slot: 5,
             without: 5,
-            gain: -1.3,
-            se: 0.5
+            gain: -1.6,
+            se: 0.41
           }
         },
         aphelios: {
           "3085": {
             slot: 4,
             without: 4,
-            gain: 0.9,
-            se: 0.79
+            gain: 0.3,
+            se: 0.45
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 11.2,
-            se: 0.69
+            gain: 9.2,
+            se: 0.48
           },
           "6672": {
             slot: null,
             without: null,
-            gain: -1.1,
-            se: 0.52
+            gain: -1.2,
+            se: 0.47
           }
         },
         ashe: {
           "3085": {
             slot: 1,
-            without: 1,
-            gain: 2.9,
-            se: 0.88
+            without: 2,
+            gain: 1.5,
+            se: 0.39
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 7,
-            se: 1.36
+            gain: 3.5,
+            se: 0.52
           },
           "6672": {
             slot: 1,
             without: 1,
-            gain: 2.3,
-            se: 0.96
+            gain: 1.3,
+            se: 0.4
           }
         },
         azir: {
           "3085": {
             slot: null,
             without: null,
-            gain: 0.7,
-            se: 0.17
+            gain: 0.8,
+            se: 0.1
           },
           "3153": {
-            slot: 1,
-            without: 1,
-            gain: 6.1,
-            se: 0.27
+            slot: null,
+            without: null,
+            gain: 1.3,
+            se: 0.13
           },
           "6672": {
             slot: null,
             without: null,
-            gain: -0.1,
-            se: 0.14
+            gain: -0,
+            se: 0.1
           }
         },
         belveth: {
           "3085": {
             slot: null,
             without: null,
-            gain: 0.8,
-            se: 0.65
+            gain: 0.7,
+            se: 0.56
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 6.8,
-            se: 1.25
+            gain: 6,
+            se: 0.85
           },
           "6672": {
             slot: 5,
             without: 5,
             gain: -1.5,
-            se: 0.8
+            se: 0.62
           }
         },
         briar: {
           "3085": {
             slot: null,
             without: null,
-            gain: -0.3,
-            se: 0.54
+            gain: -0.5,
+            se: 0.56
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 4.4,
-            se: 0.95
+            gain: 4.1,
+            se: 0.89
           },
           "6672": {
             slot: null,
             without: null,
             gain: -0.4,
-            se: 0.55
+            se: 0.52
           }
         },
         caitlyn: {
@@ -3848,139 +3848,139 @@ var DeepEngine = (() => {
             slot: 2,
             without: 2,
             gain: 1.1,
-            se: 0.76
+            se: 0.73
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 11.3,
-            se: 0.72
+            gain: 10.3,
+            se: 0.66
           },
           "6672": {
             slot: 1,
             without: 1,
             gain: 0.9,
-            se: 0.34
+            se: 0.3
           }
         },
         corki: {
           "3085": {
             slot: 3,
             without: 3,
-            gain: 0.3,
-            se: 0.77
+            gain: 0.1,
+            se: 0.76
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 10.1,
-            se: 0.45
+            gain: 9.4,
+            se: 0.46
           },
           "6672": {
             slot: 1,
             without: 1,
-            gain: 1.1,
-            se: 0.49
+            gain: 1,
+            se: 0.48
           }
         },
         draven: {
           "3085": {
             slot: 4,
             without: 4,
-            gain: -3.1,
-            se: 0.69
+            gain: -3.3,
+            se: 0.61
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 10,
+            gain: 8.7,
             se: 0.76
           },
           "6672": {
             slot: 1,
             without: 1,
             gain: -0.4,
-            se: 0.44
+            se: 0.39
           }
         },
         ezreal: {
           "3085": {
             slot: 3,
             without: 4,
-            gain: 1.7,
-            se: 0.52
+            gain: 1.5,
+            se: 0.44
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 3.4,
-            se: 0.66
+            gain: 3.1,
+            se: 0.49
           },
           "6672": {
             slot: null,
             without: null,
-            gain: 0.4,
-            se: 0.4
+            gain: 0.3,
+            se: 0.31
           }
         },
         gangplank: {
           "3085": {
             slot: null,
             without: null,
-            gain: -0.5,
-            se: 0.43
+            gain: -0.6,
+            se: 0.42
           },
           "3153": {
             slot: 1,
             without: 1,
             gain: 6.3,
-            se: 0.45
+            se: 0.39
           },
           "6672": {
             slot: null,
             without: null,
-            gain: 0.5,
-            se: 0.32
+            gain: 0.3,
+            se: 0.28
           }
         },
         garen: {
           "3085": {
             slot: null,
             without: null,
-            gain: 0.1,
-            se: 0.34
+            gain: 0,
+            se: 0.33
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 7,
-            se: 0.96
+            gain: 7.1,
+            se: 0.99
           },
           "6672": {
             slot: 2,
             without: 2,
-            gain: -0.9,
-            se: 0.55
+            gain: -0.4,
+            se: 0.46
           }
         },
         gnar: {
           "3085": {
             slot: 4,
             without: null,
-            gain: 7.9,
-            se: 0.48
+            gain: 6.8,
+            se: 0.37
           },
           "3153": {
             slot: 2,
             without: 2,
-            gain: 2.1,
-            se: 0.85
+            gain: 2.2,
+            se: 0.64
           },
           "6672": {
             slot: 2,
             without: 2,
-            gain: -0.2,
-            se: 0.44
+            gain: -0.4,
+            se: 0.31
           }
         },
         graves: {
@@ -3988,19 +3988,19 @@ var DeepEngine = (() => {
             slot: 4,
             without: 4,
             gain: -3.4,
-            se: 0.83
+            se: 0.82
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 8.6,
-            se: 0.57
+            gain: 7.6,
+            se: 0.51
           },
           "6672": {
-            slot: 1,
+            slot: 4,
             without: 4,
-            gain: -0,
-            se: 0.47
+            gain: -0.1,
+            se: 0.45
           }
         },
         jhin: {
@@ -4008,159 +4008,159 @@ var DeepEngine = (() => {
             slot: 4,
             without: 4,
             gain: -0.1,
-            se: 0.47
+            se: 0.43
           },
           "3153": {
             slot: 1,
             without: 4,
-            gain: 4.2,
-            se: 0.41
+            gain: 3.7,
+            se: 0.34
           },
           "6672": {
             slot: 4,
             without: 4,
-            gain: 0.2,
-            se: 0.36
+            gain: 0.3,
+            se: 0.31
           }
         },
         jinx: {
           "3085": {
             slot: 2,
             without: 2,
-            gain: 0.4,
-            se: 0.56
+            gain: 0,
+            se: 0.23
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 18.1,
-            se: 1.09
+            gain: 15.7,
+            se: 1.07
           },
           "6672": {
             slot: 1,
             without: 1,
-            gain: -1.2,
-            se: 0.42
+            gain: -1.3,
+            se: 0.36
           }
         },
         kaisa: {
           "3085": {
             slot: 1,
             without: 2,
-            gain: 13.3,
-            se: 0.51
+            gain: 12.1,
+            se: 0.52
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 3.7,
-            se: 0.64
+            gain: 4.1,
+            se: 0.58
           },
           "6672": {
             slot: 1,
             without: 1,
-            gain: -0.3,
-            se: 0.47
+            gain: 0.2,
+            se: 0.42
           }
         },
         kalista: {
           "3085": {
             slot: 3,
-            without: 2,
-            gain: 3.6,
-            se: 0.65
+            without: 3,
+            gain: 4.3,
+            se: 0.46
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 2.9,
-            se: 0.78
+            gain: 2.1,
+            se: 0.61
           },
           "6672": {
             slot: 1,
             without: 1,
-            gain: -1.2,
-            se: 0.52
+            gain: -0.6,
+            se: 0.27
           }
         },
         kayle: {
           "3085": {
             slot: 4,
             without: 5,
-            gain: 6.1,
-            se: 0.61
+            gain: 6,
+            se: 0.59
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 5.6,
-            se: 0.67
+            gain: 4.8,
+            se: 0.58
           },
           "6672": {
             slot: null,
             without: null,
             gain: 0.7,
-            se: 0.52
+            se: 0.47
           }
         },
         kennen: {
           "3085": {
             slot: null,
             without: null,
-            gain: 0.1,
-            se: 0.37
+            gain: 0.2,
+            se: 0.12
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 16.4,
-            se: 1.45
+            gain: 3.2,
+            se: 0.28
           },
           "6672": {
             slot: null,
             without: null,
-            gain: 0.4,
-            se: 0.32
+            gain: 0.3,
+            se: 0.13
           }
         },
         kindred: {
           "3085": {
             slot: 3,
             without: 4,
-            gain: -4.2,
-            se: 0.55
+            gain: -4.4,
+            se: 0.4
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 8.9,
-            se: 0.8
+            gain: 5.1,
+            se: 0.45
           },
           "6672": {
-            slot: 1,
-            without: 1,
-            gain: -1.7,
-            se: 0.47
+            slot: null,
+            without: null,
+            gain: -1.8,
+            se: 0.39
           }
         },
         kogmaw: {
           "3085": {
             slot: 4,
             without: null,
-            gain: 8.3,
-            se: 0.38
+            gain: 7.8,
+            se: 0.36
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 1.8,
-            se: 0.31
+            gain: 1.7,
+            se: 0.29
           },
           "6672": {
             slot: null,
             without: null,
             gain: 0.3,
-            se: 0.26
+            se: 0.25
           }
         },
         lucian: {
@@ -4168,79 +4168,79 @@ var DeepEngine = (() => {
             slot: 4,
             without: 4,
             gain: -0.9,
-            se: 0.7
+            se: 0.66
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 8.1,
-            se: 0.71
+            gain: 7.6,
+            se: 0.64
           },
           "6672": {
             slot: 5,
             without: 6,
-            gain: 0.8,
-            se: 0.58
+            gain: 0.7,
+            se: 0.56
           }
         },
         masteryi: {
           "3085": {
             slot: null,
             without: null,
-            gain: -1.3,
-            se: 0.48
+            gain: -2.1,
+            se: 0.49
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 1.8,
-            se: 1.02
+            gain: 4.2,
+            se: 1.19
           },
           "6672": {
-            slot: 1,
+            slot: null,
             without: 1,
-            gain: -2.7,
-            se: 0.6
+            gain: -2.4,
+            se: 0.57
           }
         },
         missfortune: {
           "3085": {
             slot: null,
             without: null,
-            gain: 1.9,
-            se: 0.54
+            gain: 1.6,
+            se: 0.63
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 4.4,
-            se: 0.95
+            gain: 3.5,
+            se: 0.84
           },
           "6672": {
             slot: 1,
             without: 1,
-            gain: 1.6,
-            se: 0.54
+            gain: 1.2,
+            se: 0.57
           }
         },
         nilah: {
           "3085": {
             slot: null,
             without: null,
-            gain: -2.8,
-            se: 0.44
+            gain: -3,
+            se: 0.39
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 18.7,
-            se: 1.11
+            gain: 16.5,
+            se: 0.82
           },
           "6672": {
             slot: 5,
             without: 4,
-            gain: 1.7,
-            se: 0.54
+            gain: 1.8,
+            se: 0.49
           }
         },
         nocturne: {
@@ -4248,99 +4248,99 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: 0.2,
-            se: 0.41
+            se: 0.42
           },
           "3153": {
             slot: 1,
             without: 1,
             gain: 2.1,
-            se: 0.57
+            se: 0.58
           },
           "6672": {
             slot: 5,
             without: null,
             gain: -0.2,
-            se: 0.35
+            se: 0.34
           }
         },
         quinn: {
           "3085": {
             slot: 3,
             without: 3,
-            gain: -2.2,
-            se: 0.89
+            gain: -2.1,
+            se: 0.86
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 11.3,
-            se: 1.2
+            gain: 7.6,
+            se: 1.02
           },
           "6672": {
             slot: 1,
             without: 1,
-            gain: -0.7,
-            se: 0.72
+            gain: -0.8,
+            se: 0.57
           }
         },
         renata: {
           "3085": {
-            slot: 5,
-            without: 5,
+            slot: 1,
+            without: 1,
             gain: -0.3,
-            se: 0.19
+            se: 0.14
           },
           "3153": {
             slot: null,
             without: null,
-            gain: -5.9,
-            se: 0.36
+            gain: -2.6,
+            se: 0.3
           },
           "6672": {
             slot: 5,
-            without: 5,
-            gain: -0.5,
-            se: 0.14
+            without: 1,
+            gain: -0.4,
+            se: 0.12
           }
         },
         rengar: {
           "3085": {
             slot: null,
             without: null,
-            gain: -2.1,
-            se: 0.46
+            gain: -2.3,
+            se: 0.5
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 8.6,
-            se: 0.93
+            gain: 7.8,
+            se: 0.87
           },
           "6672": {
-            slot: 2,
+            slot: 5,
             without: null,
-            gain: 0,
-            se: 0.41
+            gain: -0.1,
+            se: 0.36
           }
         },
         samira: {
           "3085": {
             slot: 5,
             without: 5,
-            gain: 0.1,
-            se: 0.72
+            gain: 0,
+            se: 0.7
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 6.4,
-            se: 0.56
+            gain: 6,
+            se: 0.53
           },
           "6672": {
             slot: null,
             without: null,
-            gain: 0.9,
-            se: 0.41
+            gain: 0.8,
+            se: 0.38
           }
         },
         senna: {
@@ -4348,99 +4348,99 @@ var DeepEngine = (() => {
             slot: 3,
             without: 3,
             gain: 4.9,
-            se: 0.22
+            se: 0.24
           },
           "3153": {
             slot: 6,
             without: 6,
-            gain: -21.3,
-            se: 1.63
+            gain: -2.6,
+            se: 0.34
           },
           "6672": {
             slot: 5,
             without: 5,
             gain: -0.1,
-            se: 0.18
+            se: 0.14
           }
         },
         shaco: {
           "3085": {
             slot: null,
             without: null,
-            gain: 0.7,
+            gain: 0.5,
             se: 0.34
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 6.3,
-            se: 0.7
+            gain: 4.7,
+            se: 0.57
           },
           "6672": {
             slot: 1,
             without: 3,
-            gain: 1.5,
-            se: 0.43
+            gain: 1.2,
+            se: 0.4
           }
         },
         sivir: {
           "3085": {
             slot: 3,
             without: 3,
-            gain: -2.4,
-            se: 0.45
+            gain: -2.5,
+            se: 0.43
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 16.8,
-            se: 1.26
+            gain: 15.1,
+            se: 1.09
           },
           "6672": {
-            slot: 1,
-            without: 1,
-            gain: -1.3,
-            se: 0.48
+            slot: 4,
+            without: 4,
+            gain: -1,
+            se: 0.44
           }
         },
         smolder: {
           "3085": {
             slot: 5,
             without: 5,
-            gain: 0.7,
-            se: 0.42
+            gain: 0.5,
+            se: 0.4
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 5.9,
-            se: 0.52
+            gain: 5.5,
+            se: 0.4
           },
           "6672": {
             slot: 5,
             without: 5,
-            gain: 0.7,
-            se: 0.4
+            gain: 0.6,
+            se: 0.33
           }
         },
         teemo: {
           "3085": {
             slot: 1,
             without: 5,
-            gain: 9.3,
-            se: 0.57
+            gain: 6.7,
+            se: 0.49
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 3.3,
-            se: 0.4
+            gain: 1.7,
+            se: 0.34
           },
           "6672": {
             slot: null,
             without: null,
-            gain: 1,
-            se: 0.31
+            gain: 0.2,
+            se: 0.33
           }
         },
         tristana: {
@@ -4448,147 +4448,147 @@ var DeepEngine = (() => {
             slot: 2,
             without: 2,
             gain: -1.9,
-            se: 0.61
+            se: 0.62
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 15.3,
-            se: 0.83
+            gain: 14.8,
+            se: 0.88
           },
           "6672": {
-            slot: 1,
+            slot: 2,
             without: 1,
-            gain: -0.9,
-            se: 0.48
+            gain: -0.6,
+            se: 0.46
           }
         },
         tryndamere: {
           "3085": {
             slot: null,
             without: null,
-            gain: -1,
-            se: 0.43
+            gain: -1.6,
+            se: 0.42
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 21.5,
-            se: 0.97
+            gain: 12.5,
+            se: 0.53
           },
           "6672": {
             slot: 5,
             without: 5,
-            gain: -0.5,
-            se: 0.47
+            gain: -1.3,
+            se: 0.36
           }
         },
         twistedfate: {
           "3085": {
             slot: null,
             without: null,
-            gain: 1.2,
-            se: 0.31
+            gain: 1,
+            se: 0.09
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 15.2,
-            se: 2.06
+            gain: 3,
+            se: 0.24
           },
           "6672": {
             slot: null,
             without: null,
-            gain: 0.5,
-            se: 0.32
+            gain: 0.3,
+            se: 0.11
           }
         },
         twitch: {
           "3085": {
             slot: 2,
             without: 2,
-            gain: 0.1,
-            se: 1.85
+            gain: -0.1,
+            se: 0.37
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 10.9,
-            se: 1.31
+            gain: 7.9,
+            se: 1.02
           },
           "6672": {
             slot: 1,
             without: 1,
             gain: -1.7,
-            se: 0.44
+            se: 0.32
           }
         },
         udyr: {
           "3085": {
             slot: null,
             without: null,
-            gain: 0.4,
-            se: 0.74
+            gain: 0.2,
+            se: 0.66
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 5.3,
-            se: 1.04
+            gain: 4.2,
+            se: 0.8
           },
           "6672": {
             slot: null,
             without: null,
-            gain: 1.1,
-            se: 0.95
+            gain: 0.8,
+            se: 0.73
           }
         },
         urgot: {
           "3085": {
             slot: 4,
             without: 4,
-            gain: 1.8,
-            se: 0.47
+            gain: 1.7,
+            se: 0.45
           },
           "3153": {
             slot: 4,
             without: 4,
-            gain: 1.8,
-            se: 0.44
+            gain: 1.5,
+            se: 0.36
           },
           "6672": {
             slot: 5,
             without: 5,
-            gain: -0.4,
-            se: 0.46
+            gain: -0.5,
+            se: 0.39
           }
         },
         varus: {
           "3085": {
             slot: 2,
             without: 2,
-            gain: 3.4,
-            se: 0.86
+            gain: 3.3,
+            se: 0.85
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 3.7,
-            se: 0.45
+            gain: 3,
+            se: 0.44
           },
           "6672": {
             slot: 2,
             without: 2,
-            gain: -1,
-            se: 0.4
+            gain: -1.1,
+            se: 0.38
           }
         },
         vayne: {
           "3085": {
             slot: 2,
             without: 2,
-            gain: 13.8,
-            se: 1.1
+            gain: 13,
+            se: 1.02
           },
           "3153": {
             slot: 1,
@@ -4599,148 +4599,148 @@ var DeepEngine = (() => {
           "6672": {
             slot: null,
             without: null,
-            gain: -1.1,
-            se: 0.66
+            gain: -1,
+            se: 0.61
           }
         },
         vi: {
           "3085": {
             slot: null,
             without: null,
-            gain: 1.5,
-            se: 0.52
+            gain: 0.7,
+            se: 0.48
           },
           "3153": {
             slot: 1,
             without: 1,
             gain: 3.9,
-            se: 0.68
+            se: 0.61
           },
           "6672": {
             slot: 2,
             without: 2,
-            gain: -1,
-            se: 0.6
+            gain: -0.8,
+            se: 0.52
           }
         },
         viego: {
           "3085": {
             slot: null,
             without: null,
-            gain: -2.7,
-            se: 0.8
+            gain: -2.8,
+            se: 0.78
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 7.7,
-            se: 1.56
+            gain: 6.8,
+            se: 1.24
           },
           "6672": {
             slot: 1,
             without: 1,
-            gain: -1.2,
-            se: 0.86
+            gain: -1.3,
+            se: 0.79
           }
         },
         xayah: {
           "3085": {
             slot: 4,
             without: 4,
-            gain: -1.2,
-            se: 0.44
+            gain: -1.4,
+            se: 0.45
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 12.8,
-            se: 0.86
+            gain: 12,
+            se: 0.85
           },
           "6672": {
             slot: 5,
             without: 5,
-            gain: 0,
-            se: 0.43
+            gain: -0,
+            se: 0.41
           }
         },
         yasuo: {
           "3085": {
             slot: 2,
             without: 5,
-            gain: 0.7,
-            se: 0.59
+            gain: 0.4,
+            se: 0.6
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 17.5,
-            se: 0.88
+            gain: 16.6,
+            se: 1.03
           },
           "6672": {
             slot: 2,
             without: 4,
-            gain: 1.8,
-            se: 0.63
+            gain: 1.4,
+            se: 0.64
           }
         },
         yone: {
           "3085": {
             slot: 6,
             without: 6,
-            gain: 0.1,
+            gain: -0,
             se: 0.67
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 11.9,
-            se: 0.94
+            gain: 11.6,
+            se: 0.91
           },
           "6672": {
             slot: 2,
             without: 4,
-            gain: 2.2,
-            se: 0.64
+            gain: 2,
+            se: 0.63
           }
         },
         yunara: {
           "3085": {
             slot: 2,
             without: 2,
-            gain: 1.8,
-            se: 1.34
+            gain: 0.3,
+            se: 0.39
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 8.1,
-            se: 0.74
+            gain: 8.4,
+            se: 0.6
           },
           "6672": {
             slot: 6,
             without: 6,
-            gain: -3.4,
-            se: 0.44
+            gain: -2.9,
+            se: 0.42
           }
         },
         zeri: {
           "3085": {
             slot: 2,
             without: 2,
-            gain: -0.7,
-            se: 1.79
+            gain: -0.8,
+            se: 0.52
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 17.1,
-            se: 1.03
+            gain: 16,
+            se: 1.02
           },
           "6672": {
             slot: 5,
             without: 5,
-            gain: 0.4,
-            se: 0.3
+            gain: 0.6,
+            se: 0.26
           }
         }
       },
@@ -4750,111 +4750,111 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: 0.8,
-            se: 0.6
+            se: 0.5
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 1.1,
-            se: 0.5
+            gain: 0.8,
+            se: 0.49
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 0.8,
-            se: 0.62
+            gain: 0.7,
+            se: 0.59
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 7.6,
-            se: 0.75
+            gain: 6.7,
+            se: 0.72
           }
         },
         ahri: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: -7.7,
-            se: 2.65
+            gain: -0.4,
+            se: 0.25
           },
           "3100": {
             slot: 4,
             without: 4,
             gain: 0.3,
-            se: 0.54
+            se: 0.2
           },
           "3115": {
-            slot: 3,
+            slot: 2,
             without: null,
-            gain: 3.4,
-            se: 0.4
+            gain: 3.1,
+            se: 0.17
           },
           "3153": {
             slot: 1,
-            without: 1,
-            gain: 87.2,
-            se: 2.94
+            without: 4,
+            gain: 10.9,
+            se: 0.19
           }
         },
         akali: {
           "2510": {
             slot: 6,
             without: null,
-            gain: 2.5,
-            se: 0.39
+            gain: 2.3,
+            se: 0.33
           },
           "3100": {
             slot: 4,
             without: 6,
-            gain: 5.4,
-            se: 0.41
+            gain: 5.1,
+            se: 0.39
           },
           "3115": {
             slot: 4,
             without: 6,
-            gain: 4.2,
+            gain: 4.1,
             se: 0.39
           },
           "3153": {
             slot: 1,
             without: 2,
-            gain: 10.2,
-            se: 0.34
+            gain: 9.2,
+            se: 0.32
           }
         },
         alistar: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: -3.5,
-            se: 0.38
+            gain: 0,
+            se: 0.24
           },
           "3100": {
             slot: null,
             without: null,
             gain: -0.2,
-            se: 0.14
+            se: 0.15
           },
           "3115": {
             slot: null,
             without: null,
             gain: -0.2,
-            se: 0.2
+            se: 0.21
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 7.4,
-            se: 0.34
+            gain: 3.2,
+            se: 0.27
           }
         },
         amumu: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: -28.8,
-            se: 0.93
+            gain: -2.4,
+            se: 0.24
           },
           "3100": {
             slot: 1,
@@ -4871,8 +4871,8 @@ var DeepEngine = (() => {
           "3153": {
             slot: 1,
             without: 1,
-            gain: 54.5,
-            se: 2.02
+            gain: 0,
+            se: 0.14
           }
         },
         anivia: {
@@ -4880,117 +4880,117 @@ var DeepEngine = (() => {
             slot: 3,
             without: 3,
             gain: 0.4,
-            se: 0.66
+            se: 0.25
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0.2,
-            se: 0.31
+            gain: 0.3,
+            se: 0.33
           },
           "3115": {
             slot: 5,
             without: null,
             gain: 2.6,
-            se: 0.29
+            se: 0.3
           },
           "3153": {
-            slot: 2,
+            slot: 3,
             without: 5,
-            gain: 20.6,
-            se: 0.42
+            gain: 15.9,
+            se: 0.3
           }
         },
         annie: {
           "2510": {
-            slot: 1,
-            without: 1,
-            gain: 15.3,
-            se: 1.3
+            slot: 2,
+            without: 2,
+            gain: 0.6,
+            se: 0.17
           },
           "3100": {
             slot: 5,
             without: 5,
-            gain: 0.7,
-            se: 0.23
+            gain: 0.6,
+            se: 0.11
           },
           "3115": {
             slot: 5,
             without: 5,
-            gain: 1.5,
-            se: 0.16
+            gain: 1.4,
+            se: 0.09
           },
           "3153": {
             slot: 1,
-            without: 1,
-            gain: 24.9,
-            se: 1.06
+            without: 5,
+            gain: 5.2,
+            se: 0.14
           }
         },
         aurelionsol: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 34.8,
-            se: 1.1
+            gain: 7.3,
+            se: 0.39
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 1.6,
+            gain: 1.5,
             se: 0.27
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 2.1,
-            se: 0.31
+            gain: 1.9,
+            se: 0.29
           },
           "3153": {
             slot: 1,
-            without: 1,
-            gain: 37.4,
-            se: 0.77
+            without: null,
+            gain: 10.2,
+            se: 0.25
           }
         },
         aurora: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: -1.3,
-            se: 1.37
+            gain: 0.1,
+            se: 0.21
           },
           "3100": {
             slot: 6,
             without: null,
             gain: 0.3,
-            se: 0.28
+            se: 0.14
           },
           "3115": {
             slot: 4,
             without: null,
             gain: 1.2,
-            se: 0.2
+            se: 0.13
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 29.1,
-            se: 1.07
+            gain: 5.7,
+            se: 0.18
           }
         },
         azir: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 12.6,
-            se: 0.8
+            gain: 1.3,
+            se: 0.31
           },
           "3100": {
             slot: null,
             without: null,
             gain: 0.3,
-            se: 0.24
+            se: 0.15
           },
           "3115": {
             slot: 1,
@@ -4999,10 +4999,10 @@ var DeepEngine = (() => {
             se: null
           },
           "3153": {
-            slot: 1,
-            without: 1,
-            gain: 12.2,
-            se: 0.4
+            slot: 2,
+            without: null,
+            gain: 3.3,
+            se: 0.2
           }
         },
         belveth: {
@@ -5010,77 +5010,77 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: -0.9,
-            se: 0.61
+            se: 0.53
           },
           "3100": {
             slot: null,
             without: null,
             gain: -0.6,
-            se: 0.66
+            se: 0.55
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 0.5,
-            se: 0.58
+            gain: 0.2,
+            se: 0.5
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 12.3,
-            se: 1.46
+            gain: 8.1,
+            se: 1
           }
         },
         brand: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 7.1,
-            se: 1.64
+            gain: 0.5,
+            se: 0.23
           },
           "3100": {
             slot: null,
             without: null,
             gain: 0.3,
-            se: 0.4
+            se: 0.16
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 0.7,
-            se: 0.33
+            gain: 0.9,
+            se: 0.2
           },
           "3153": {
-            slot: 1,
-            without: 1,
-            gain: 31.1,
-            se: 1.77
+            slot: 3,
+            without: 4,
+            gain: 6.3,
+            se: 0.21
           }
         },
         briar: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0,
-            se: 0.49
+            gain: -0,
+            se: 0.44
           },
           "3100": {
             slot: null,
             without: null,
             gain: 0.2,
-            se: 0.42
+            se: 0.45
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 0.9,
-            se: 0.56
+            gain: 0.7,
+            se: 0.57
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 4.9,
-            se: 0.87
+            gain: 4,
+            se: 0.79
           }
         },
         cassiopeia: {
@@ -5099,22 +5099,22 @@ var DeepEngine = (() => {
           "3115": {
             slot: null,
             without: null,
-            gain: 0.9,
+            gain: 0.8,
             se: 0.17
           },
           "3153": {
             slot: null,
             without: null,
-            gain: 3.6,
-            se: 0.16
+            gain: 3.5,
+            se: 0.17
           }
         },
         chogath: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 14.6,
-            se: 0.44
+            gain: 1.4,
+            se: 0.16
           },
           "3100": {
             slot: null,
@@ -5126,38 +5126,38 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: -0,
-            se: 0.21
+            se: 0.2
           },
           "3153": {
-            slot: 1,
-            without: 2,
-            gain: 8.4,
-            se: 0.41
+            slot: 2,
+            without: 3,
+            gain: 5.3,
+            se: 0.33
           }
         },
         corki: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0.2,
-            se: 0.53
+            gain: 0,
+            se: 0.47
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0.3,
-            se: 0.74
+            gain: 0.1,
+            se: 0.59
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 0.9,
-            se: 0.35
+            gain: 0.6,
+            se: 0.34
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 6,
+            gain: 4.9,
             se: 0.37
           }
         },
@@ -5165,52 +5165,52 @@ var DeepEngine = (() => {
           "2510": {
             slot: 1,
             without: 2,
-            gain: 1.2,
-            se: 0.67
+            gain: 0.6,
+            se: 0.46
           },
           "3100": {
             slot: 4,
             without: 4,
-            gain: 1.8,
-            se: 0.38
+            gain: 1.3,
+            se: 0.31
           },
           "3115": {
             slot: 2,
             without: 2,
-            gain: 5.2,
-            se: 0.58
+            gain: 4.6,
+            se: 0.53
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 12.3,
-            se: 0.5
+            gain: 9.9,
+            se: 0.42
           }
         },
         drmundo: {
           "2510": {
-            slot: 3,
+            slot: 4,
             without: 3,
             gain: -0.3,
-            se: 0.36
+            se: 0.37
           },
           "3100": {
             slot: null,
             without: null,
             gain: -0.4,
-            se: 0.29
+            se: 0.31
           },
           "3115": {
             slot: 5,
             without: null,
             gain: -0.4,
-            se: 0.31
+            se: 0.32
           },
           "3153": {
             slot: 5,
             without: null,
             gain: 0.2,
-            se: 0.32
+            se: 0.33
           }
         },
         ekko: {
@@ -5223,20 +5223,20 @@ var DeepEngine = (() => {
           "3100": {
             slot: null,
             without: null,
-            gain: -4.4,
-            se: 0.68
+            gain: -1.6,
+            se: 0.17
           },
           "3115": {
             slot: 2,
             without: 5,
-            gain: 3.6,
-            se: 0.51
+            gain: 4.1,
+            se: 0.41
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 11.2,
-            se: 0.75
+            gain: 9.7,
+            se: 0.52
           }
         },
         elise: {
@@ -5244,111 +5244,111 @@ var DeepEngine = (() => {
             slot: 2,
             without: 2,
             gain: 0.1,
-            se: 0.44
+            se: 0.34
           },
           "3100": {
             slot: 2,
             without: 2,
-            gain: 0.1,
-            se: 0.46
+            gain: 0,
+            se: 0.31
           },
           "3115": {
             slot: 2,
-            without: 2,
-            gain: 1.4,
-            se: 0.42
+            without: 4,
+            gain: 1.1,
+            se: 0.37
           },
           "3153": {
             slot: 2,
             without: 2,
-            gain: 1.4,
-            se: 0.38
+            gain: 1,
+            se: 0.3
           }
         },
         ezreal: {
           "2510": {
             slot: null,
             without: null,
-            gain: -0.3,
-            se: 0.97
+            gain: -0.2,
+            se: 0.66
           },
           "3100": {
             slot: null,
             without: null,
             gain: -0.1,
-            se: 1.67
+            se: 1.03
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 1.3,
-            se: 0.46
+            gain: 1.1,
+            se: 0.38
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 5.7,
-            se: 0.63
+            gain: 4.9,
+            se: 0.46
           }
         },
         fiddlesticks: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 1.2,
-            se: 0.94
+            gain: 1.1,
+            se: 0.77
           },
           "3100": {
-            slot: 1,
+            slot: 5,
             without: 5,
             gain: 0.2,
-            se: 0.5
+            se: 0.49
           },
           "3115": {
             slot: 5,
             without: 5,
             gain: 1.1,
-            se: 0.59
+            se: 0.55
           },
           "3153": {
             slot: 1,
             without: null,
-            gain: 3.7,
-            se: 0.51
+            gain: 3.4,
+            se: 0.46
           }
         },
         fiora: {
           "2510": {
             slot: null,
             without: null,
-            gain: -0.8,
-            se: 0.78
+            gain: -0.7,
+            se: 0.89
           },
           "3100": {
             slot: null,
             without: null,
             gain: -1.1,
-            se: 0.79
+            se: 0.94
           },
           "3115": {
             slot: null,
             without: null,
-            gain: -0.7,
-            se: 0.49
+            gain: -0.8,
+            se: 0.6
           },
           "3153": {
             slot: 1,
             without: 1,
             gain: 1.2,
-            se: 0.53
+            se: 0.47
           }
         },
         galio: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 7.1,
-            se: 0.53
+            gain: 2.3,
+            se: 0.25
           },
           "3100": {
             slot: null,
@@ -5365,8 +5365,8 @@ var DeepEngine = (() => {
           "3153": {
             slot: 1,
             without: 2,
-            gain: 8,
-            se: 0.43
+            gain: 4.9,
+            se: 0.35
           }
         },
         garen: {
@@ -5374,24 +5374,24 @@ var DeepEngine = (() => {
             slot: 2,
             without: 2,
             gain: 0.2,
-            se: 0.57
+            se: 0.53
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0.2,
-            se: 0.37
+            gain: 0.1,
+            se: 0.33
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 0.5,
-            se: 0.39
+            gain: 0.4,
+            se: 0.38
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 4.3,
+            gain: 3.4,
             se: 0.84
           }
         },
@@ -5399,26 +5399,26 @@ var DeepEngine = (() => {
           "2510": {
             slot: null,
             without: null,
-            gain: 0.6,
-            se: 0.5
+            gain: 0.3,
+            se: 0.43
           },
           "3100": {
             slot: 4,
             without: 5,
-            gain: 3.3,
-            se: 0.52
+            gain: 2.5,
+            se: 0.46
           },
           "3115": {
             slot: 4,
             without: null,
-            gain: 3.9,
-            se: 0.37
+            gain: 3.5,
+            se: 0.35
           },
           "3153": {
             slot: 1,
             without: null,
-            gain: 9.7,
-            se: 0.62
+            gain: 7.7,
+            se: 0.49
           }
         },
         gwen: {
@@ -5431,118 +5431,118 @@ var DeepEngine = (() => {
           "3100": {
             slot: null,
             without: null,
-            gain: 0.4,
-            se: 0.66
+            gain: -0.2,
+            se: 0.32
           },
           "3115": {
             slot: 2,
             without: 4,
-            gain: 0.8,
-            se: 0.57
+            gain: 0.6,
+            se: 0.5
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 5.6,
-            se: 0.71
+            gain: 4.5,
+            se: 0.63
           }
         },
         hecarim: {
           "2510": {
             slot: null,
             without: null,
-            gain: 1.4,
-            se: 0.63
+            gain: 1.3,
+            se: 0.59
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 1.7,
-            se: 0.65
+            gain: 1.5,
+            se: 0.61
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 2.7,
-            se: 0.57
+            gain: 2.2,
+            se: 0.51
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 18.8,
-            se: 0.73
+            gain: 15.4,
+            se: 0.67
           }
         },
         heimerdinger: {
           "2510": {
-            slot: 1,
-            without: 1,
-            gain: -16.4,
-            se: 1.16
+            slot: 4,
+            without: 4,
+            gain: -1.5,
+            se: 0.31
           },
           "3100": {
             slot: null,
             without: null,
             gain: 0.2,
-            se: 0.22
+            se: 0.19
           },
           "3115": {
-            slot: null,
+            slot: 6,
             without: null,
-            gain: 1.9,
-            se: 0.35
+            gain: 1.6,
+            se: 0.22
           },
           "3153": {
             slot: 1,
-            without: 1,
-            gain: 46.8,
-            se: 1.12
+            without: 5,
+            gain: 10.3,
+            se: 0.27
           }
         },
         illaoi: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 1.7,
-            se: 0.51
+            gain: 1.5,
+            se: 0.46
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 1.9,
-            se: 0.5
+            gain: 1.5,
+            se: 0.44
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 1.7,
-            se: 0.53
+            gain: 1.5,
+            se: 0.47
           },
           "3153": {
             slot: 2,
             without: 2,
-            gain: 11.3,
-            se: 0.64
+            gain: 10,
+            se: 0.59
           }
         },
         irelia: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: -1.5,
-            se: 0.7
+            gain: -0.9,
+            se: 0.65
           },
           "3100": {
             slot: null,
             without: null,
-            gain: -2,
-            se: 0.63
+            gain: -1.8,
+            se: 0.59
           },
           "3115": {
             slot: 6,
             without: 6,
-            gain: -1.8,
-            se: 0.5
+            gain: -1.6,
+            se: 0.49
           },
           "3153": {
             slot: 1,
@@ -5555,78 +5555,78 @@ var DeepEngine = (() => {
           "2510": {
             slot: null,
             without: null,
-            gain: -10.7,
-            se: 0.51
+            gain: -1.4,
+            se: 0.2
           },
           "3100": {
             slot: null,
             without: null,
             gain: -0.7,
-            se: 0.22
+            se: 0.17
           },
           "3115": {
             slot: null,
             without: null,
-            gain: -0.9,
-            se: 0.19
+            gain: -0.8,
+            se: 0.16
           },
           "3153": {
             slot: null,
             without: null,
-            gain: -9.5,
-            se: 0.36
+            gain: -4.4,
+            se: 0.27
           }
         },
         janna: {
           "2510": {
             slot: null,
             without: null,
-            gain: -0.7,
-            se: 0.67
+            gain: -0.5,
+            se: 0.26
           },
           "3100": {
             slot: null,
             without: null,
-            gain: -0.9,
-            se: 0.39
+            gain: -0.8,
+            se: 0.37
           },
           "3115": {
             slot: null,
             without: null,
-            gain: -1.6,
-            se: 0.4
+            gain: -1.4,
+            se: 0.39
           },
           "3153": {
             slot: null,
             without: null,
-            gain: -7.8,
-            se: 0.47
+            gain: -6.7,
+            se: 0.45
           }
         },
         jarvaniv: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0.5,
-            se: 0.46
+            gain: 0.3,
+            se: 0.45
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0.9,
-            se: 0.45
+            gain: 0.6,
+            se: 0.44
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 1.4,
-            se: 0.58
+            gain: 1.1,
+            se: 0.56
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 10.4,
-            se: 0.73
+            gain: 8.8,
+            se: 0.67
           }
         },
         jax: {
@@ -5637,36 +5637,36 @@ var DeepEngine = (() => {
             se: null
           },
           "3100": {
-            slot: 1,
-            without: 1,
-            gain: -0.1,
-            se: 1.06
+            slot: null,
+            without: null,
+            gain: -0,
+            se: 0.44
           },
           "3115": {
-            slot: 1,
+            slot: 3,
             without: 4,
-            gain: 0.2,
+            gain: -0.1,
             se: 0.45
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 18.5,
-            se: 4.39
+            gain: 7.7,
+            se: 1.97
           }
         },
         ksante: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 4.1,
-            se: 0.54
+            gain: 4.2,
+            se: 0.55
           },
           "3100": {
             slot: null,
             without: null,
-            gain: -0.5,
-            se: 0.41
+            gain: -0.6,
+            se: 0.43
           },
           "3115": {
             slot: 3,
@@ -5677,152 +5677,152 @@ var DeepEngine = (() => {
           "3153": {
             slot: 2,
             without: 2,
-            gain: 3.9,
-            se: 0.34
+            gain: 2.9,
+            se: 0.29
           }
         },
         kaisa: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: -2,
-            se: 0.53
+            gain: -0.5,
+            se: 0.55
           },
           "3100": {
             slot: 2,
             without: 2,
             gain: -0.3,
-            se: 0.57
+            se: 0.51
           },
           "3115": {
             slot: 1,
             without: 1,
-            gain: -0.2,
-            se: 0.54
+            gain: 0.2,
+            se: 0.55
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 0.7,
-            se: 0.47
+            gain: 1.4,
+            se: 0.41
           }
         },
         karma: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 5.7,
-            se: 1.31
+            gain: 0.7,
+            se: 0.26
           },
           "3100": {
             slot: 2,
             without: 2,
-            gain: 0.9,
-            se: 0.43
+            gain: 0.2,
+            se: 0.13
           },
           "3115": {
             slot: 2,
             without: 2,
-            gain: 1.5,
-            se: 0.45
+            gain: 0.5,
+            se: 0.2
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 16.3,
-            se: 1.2
+            gain: 3.2,
+            se: 0.22
           }
         },
         karthus: {
           "2510": {
             slot: 1,
-            without: 1,
-            gain: 75.9,
-            se: 0.52
+            without: 3,
+            gain: 5.3,
+            se: 0.1
           },
           "3100": {
             slot: 5,
             without: null,
             gain: 0.8,
-            se: 0.13
+            se: 0.12
           },
           "3115": {
             slot: 5,
             without: null,
             gain: 1.5,
-            se: 0.12
+            se: 0.11
           },
           "3153": {
             slot: 1,
-            without: 1,
-            gain: 74.9,
-            se: 0.4
+            without: null,
+            gain: 19.7,
+            se: 0.13
           }
         },
         kassadin: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 3.8,
-            se: 1.1
+            gain: 1.8,
+            se: 0.46
           },
           "3100": {
             slot: 1,
             without: 1,
-            gain: 5.3,
-            se: 1.48
+            gain: 2.5,
+            se: 0.58
           },
           "3115": {
             slot: 1,
             without: 2,
-            gain: 6.3,
-            se: 1.01
+            gain: 3.1,
+            se: 0.39
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 32.1,
-            se: 1.27
+            gain: 15.2,
+            se: 0.88
           }
         },
         katarina: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: -0.8,
-            se: 0.67
+            gain: -0.9,
+            se: 0.61
           },
           "3100": {
             slot: 1,
             without: 1,
-            gain: -0,
-            se: 0.85
+            gain: -0.4,
+            se: 0.82
           },
           "3115": {
             slot: 1,
             without: 1,
-            gain: -0.6,
-            se: 0.82
+            gain: -0.9,
+            se: 0.74
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 21.2,
-            se: 2.4
+            gain: 9.7,
+            se: 3.91
           }
         },
         kayle: {
           "2510": {
             slot: 2,
             without: 1,
-            gain: -2,
-            se: 1.66
+            gain: -0.8,
+            se: 0.66
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0.8,
-            se: 0.91
+            gain: 0.5,
+            se: 0.72
           },
           "3115": {
             slot: 1,
@@ -5833,138 +5833,138 @@ var DeepEngine = (() => {
           "3153": {
             slot: 1,
             without: 1,
-            gain: 5.7,
-            se: 0.62
+            gain: 4.3,
+            se: 0.56
           }
         },
         kayn: {
           "2510": {
             slot: null,
             without: null,
-            gain: 1.7,
-            se: 0.47
+            gain: 1.3,
+            se: 0.42
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 2.9,
-            se: 0.45
+            gain: 2.3,
+            se: 0.42
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 2.2,
+            gain: 1.8,
             se: 0.42
           },
           "3153": {
             slot: 1,
             without: 6,
-            gain: 15.7,
-            se: 0.55
+            gain: 13.2,
+            se: 0.51
           }
         },
         kennen: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 6.8,
-            se: 1.57
+            gain: 0.6,
+            se: 0.28
           },
           "3100": {
             slot: 5,
             without: 5,
-            gain: 0.8,
-            se: 0.32
+            gain: 0.7,
+            se: 0.13
           },
           "3115": {
             slot: 5,
             without: 5,
-            gain: 2.2,
-            se: 0.25
+            gain: 2.1,
+            se: 0.13
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 51.7,
-            se: 1.36
+            gain: 11.2,
+            se: 0.3
           }
         },
         khazix: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0.3,
-            se: 0.45
+            gain: 0.1,
+            se: 0.43
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 1.1,
+            gain: 0.8,
             se: 0.44
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 1.9,
-            se: 0.44
+            gain: 1.4,
+            se: 0.43
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 17.7,
-            se: 0.84
+            gain: 14.5,
+            se: 0.83
           }
         },
         kindred: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0.9,
-            se: 0.47
+            gain: 0.3,
+            se: 0.36
           },
           "3100": {
+            slot: null,
+            without: null,
+            gain: 0.2,
+            se: 0.34
+          },
+          "3115": {
             slot: null,
             without: null,
             gain: 1,
             se: 0.39
           },
-          "3115": {
-            slot: null,
-            without: null,
-            gain: 2.9,
-            se: 0.51
-          },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 24.8,
-            se: 0.98
+            gain: 10.3,
+            se: 0.59
           }
         },
         kled: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0.2,
-            se: 0.35
+            gain: -0.1,
+            se: 0.36
           },
           "3100": {
             slot: null,
             without: null,
-            gain: -0,
-            se: 0.46
+            gain: -0.3,
+            se: 0.49
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 0.6,
+            gain: 0.2,
             se: 0.36
           },
           "3153": {
             slot: 1,
             without: 4,
-            gain: 5.9,
-            se: 0.52
+            gain: 4.7,
+            se: 0.43
           }
         },
         kogmaw: {
@@ -5977,19 +5977,19 @@ var DeepEngine = (() => {
           "3100": {
             slot: null,
             without: null,
-            gain: 1.8,
-            se: 0.63
+            gain: 0.6,
+            se: 0.53
           },
           "3115": {
             slot: 4,
             without: 4,
-            gain: 1.6,
-            se: 0.36
+            gain: 1.4,
+            se: 0.35
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 4.2,
+            gain: 3.9,
             se: 0.35
           }
         },
@@ -5997,34 +5997,34 @@ var DeepEngine = (() => {
           "2510": {
             slot: null,
             without: null,
-            gain: 0.4,
+            gain: 0.3,
             se: 0.41
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0.6,
+            gain: 0.5,
             se: 0.37
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 2,
-            se: 0.43
+            gain: 1.7,
+            se: 0.42
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 12.2,
-            se: 0.48
+            gain: 10.6,
+            se: 0.44
           }
         },
         leona: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: -6.8,
-            se: 0.47
+            gain: -2.2,
+            se: 0.13
           },
           "3100": {
             slot: null,
@@ -6041,68 +6041,68 @@ var DeepEngine = (() => {
           "3153": {
             slot: 1,
             without: 1,
-            gain: 7.5,
-            se: 0.56
+            gain: 1.5,
+            se: 0.24
           }
         },
         lillia: {
           "2510": {
             slot: 4,
             without: 4,
-            gain: 2.6,
-            se: 0.66
+            gain: 2.1,
+            se: 0.57
           },
           "3100": {
             slot: 4,
             without: 4,
-            gain: 4.1,
+            gain: 3.4,
             se: 0.5
           },
           "3115": {
             slot: 4,
             without: null,
-            gain: 4.6,
-            se: 0.5
+            gain: 3.8,
+            se: 0.51
           },
           "3153": {
             slot: 4,
             without: null,
-            gain: 11.7,
-            se: 0.47
+            gain: 9,
+            se: 0.51
           }
         },
         lissandra: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 28.1,
-            se: 1.15
+            gain: 1.9,
+            se: 0.11
           },
           "3100": {
             slot: 4,
             without: 4,
-            gain: 0.8,
-            se: 0.17
+            gain: 0.7,
+            se: 0.12
           },
           "3115": {
             slot: 4,
             without: 4,
-            gain: 1.9,
-            se: 0.19
+            gain: 1.7,
+            se: 0.14
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 33.4,
-            se: 0.73
+            gain: 8.1,
+            se: 0.17
           }
         },
         locke: {
           "2510": {
             slot: null,
             without: null,
-            gain: -3.6,
-            se: 1.07
+            gain: -0.9,
+            se: 0.26
           },
           "3100": {
             slot: 1,
@@ -6113,40 +6113,40 @@ var DeepEngine = (() => {
           "3115": {
             slot: 2,
             without: 4,
-            gain: 6.3,
-            se: 0.31
+            gain: 5.8,
+            se: 0.27
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 17.9,
-            se: 0.68
+            gain: 12.9,
+            se: 0.42
           }
         },
         lucian: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0.9,
-            se: 0.54
+            gain: 0.6,
+            se: 0.44
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 1.5,
-            se: 0.47
+            gain: 0.9,
+            se: 0.38
           },
           "3115": {
             slot: 6,
             without: null,
-            gain: 1.2,
-            se: 0.34
+            gain: 0.9,
+            se: 0.29
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 6.6,
-            se: 0.65
+            gain: 5.2,
+            se: 0.57
           }
         },
         lulu: {
@@ -6159,34 +6159,34 @@ var DeepEngine = (() => {
           "3100": {
             slot: 4,
             without: 4,
-            gain: 0,
+            gain: 0.1,
             se: 0.23
           },
           "3115": {
             slot: 4,
             without: 4,
-            gain: -0.4,
-            se: 0.24
+            gain: -0.3,
+            se: 0.23
           },
           "3153": {
             slot: 4,
             without: 4,
-            gain: -7.5,
-            se: 0.95
+            gain: -7,
+            se: 0.93
           }
         },
         malphite: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: -29.2,
-            se: 1.7
+            gain: -2.2,
+            se: 0.35
           },
           "3100": {
             slot: 2,
             without: 2,
             gain: -1.3,
-            se: 0.3
+            se: 0.29
           },
           "3115": {
             slot: 2,
@@ -6197,48 +6197,48 @@ var DeepEngine = (() => {
           "3153": {
             slot: 1,
             without: 1,
-            gain: 16.5,
-            se: 2.07
+            gain: -0.4,
+            se: 0.14
           }
         },
         malzahar: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 30,
-            se: 1.14
+            gain: 1.9,
+            se: 0.26
           },
           "3100": {
             slot: 6,
             without: 6,
-            gain: 0.7,
-            se: 0.37
+            gain: 0.6,
+            se: 0.2
           },
           "3115": {
-            slot: null,
+            slot: 6,
             without: null,
-            gain: 1,
-            se: 0.29
+            gain: 0.9,
+            se: 0.17
           },
           "3153": {
             slot: 1,
-            without: 1,
-            gain: 23.6,
-            se: 0.71
+            without: 4,
+            gain: 5,
+            se: 0.24
           }
         },
         maokai: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 34.8,
-            se: 1.59
+            gain: 1.3,
+            se: 0.23
           },
           "3100": {
             slot: null,
             without: 5,
             gain: -0.6,
-            se: 0.27
+            se: 0.28
           },
           "3115": {
             slot: 5,
@@ -6249,346 +6249,346 @@ var DeepEngine = (() => {
           "3153": {
             slot: 1,
             without: 1,
-            gain: 44.9,
-            se: 2.25
+            gain: 0.7,
+            se: 0.21
           }
         },
         masteryi: {
           "2510": {
             slot: null,
             without: null,
-            gain: -0.4,
+            gain: -0.5,
             se: 0.54
           },
           "3100": {
             slot: null,
             without: null,
-            gain: -0.3,
-            se: 0.45
+            gain: -0.4,
+            se: 0.48
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 0.3,
-            se: 0.56
+            gain: 0,
+            se: 0.54
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 6.3,
-            se: 1.31
+            gain: 4.7,
+            se: 1.37
           }
         },
         mel: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 17.7,
-            se: 0.92
+            gain: 1.5,
+            se: 0.21
           },
           "3100": {
             slot: 2,
-            without: 2,
-            gain: 1.7,
-            se: 0.29
+            without: 3,
+            gain: 1.2,
+            se: 0.16
           },
           "3115": {
             slot: 2,
-            without: 3,
-            gain: 2.4,
-            se: 0.37
+            without: null,
+            gain: 1.9,
+            se: 0.19
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 22.5,
-            se: 0.68
+            gain: 5.5,
+            se: 0.2
           }
         },
         milio: {
           "2510": {
             slot: null,
             without: null,
-            gain: -1.4,
-            se: 0.57
+            gain: -1.1,
+            se: 0.49
           },
           "3100": {
             slot: null,
             without: null,
-            gain: -1.1,
-            se: 0.51
+            gain: -0.6,
+            se: 0.36
           },
           "3115": {
             slot: null,
             without: null,
-            gain: -1.2,
-            se: 0.41
+            gain: -0.7,
+            se: 0.38
           },
           "3153": {
             slot: null,
             without: null,
-            gain: -4.8,
-            se: 0.57
+            gain: -2.8,
+            se: 0.6
           }
         },
         missfortune: {
           "2510": {
             slot: 3,
             without: 3,
-            gain: 0.4,
-            se: 0.74
+            gain: 0.3,
+            se: 0.75
           },
           "3100": {
             slot: 3,
             without: 3,
-            gain: 1.1,
-            se: 0.61
+            gain: 0.8,
+            se: 0.6
           },
           "3115": {
             slot: 3,
             without: 3,
-            gain: 3.2,
-            se: 0.69
+            gain: 2.9,
+            se: 0.72
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 7.8,
-            se: 0.84
+            gain: 6.3,
+            se: 0.81
           }
         },
         monkeyking: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0.3,
-            se: 0.34
+            gain: 0.2,
+            se: 0.33
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0.6,
+            gain: 0.5,
             se: 0.31
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 2.1,
+            gain: 1.7,
             se: 0.38
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 14,
-            se: 0.9
+            gain: 11.8,
+            se: 0.87
           }
         },
         mordekaiser: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 3,
-            se: 0.59
+            gain: 2.1,
+            se: 0.46
           },
           "3100": {
             slot: 2,
             without: null,
-            gain: 4.3,
-            se: 0.53
+            gain: 3.2,
+            se: 0.41
           },
           "3115": {
             slot: 2,
             without: 2,
-            gain: 4.2,
-            se: 0.82
+            gain: 3.3,
+            se: 0.6
           },
           "3153": {
             slot: 1,
             without: 2,
-            gain: 13.4,
-            se: 0.76
+            gain: 10.9,
+            se: 0.75
           }
         },
         morgana: {
           "2510": {
             slot: null,
             without: null,
-            gain: -3.5,
-            se: 0.69
+            gain: -0.3,
+            se: 0.18
           },
           "3100": {
             slot: 1,
             without: 1,
-            gain: -0.7,
-            se: 0.2
+            gain: -0.8,
+            se: 0.12
           },
           "3115": {
             slot: 1,
             without: 1,
             gain: -1.1,
-            se: 0.17
+            se: 0.16
           },
           "3153": {
             slot: null,
-            without: null,
-            gain: -17.4,
-            se: 0.63
+            without: 3,
+            gain: -5.5,
+            se: 0.2
           }
         },
         naafiri: {
           "2510": {
             slot: null,
             without: null,
-            gain: 1.8,
-            se: 0.46
+            gain: 1.3,
+            se: 0.43
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 3.1,
-            se: 0.55
+            gain: 2.2,
+            se: 0.52
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 2.5,
-            se: 0.39
+            gain: 1.8,
+            se: 0.36
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 18.9,
-            se: 0.75
+            gain: 15,
+            se: 0.64
           }
         },
         nami: {
           "2510": {
             slot: null,
             without: null,
-            gain: 1.2,
-            se: 0.39
+            gain: 0.8,
+            se: 0.35
           },
           "3100": {
-            slot: 1,
-            without: 1,
+            slot: null,
+            without: null,
             gain: -0.4,
-            se: 0.24
+            se: 0.23
           },
           "3115": {
             slot: null,
-            without: 1,
+            without: 4,
             gain: -1.9,
-            se: 0.25
+            se: 0.23
           },
           "3153": {
             slot: null,
             without: null,
-            gain: -9.4,
-            se: 0.38
+            gain: -9.3,
+            se: 0.34
           }
         },
         nasus: {
           "2510": {
             slot: 1,
             without: 3,
-            gain: 1,
-            se: 0.6
+            gain: 0.8,
+            se: 0.56
           },
           "3100": {
             slot: 3,
             without: 3,
-            gain: 1.6,
-            se: 0.54
+            gain: 1.2,
+            se: 0.53
           },
           "3115": {
             slot: 3,
             without: 3,
-            gain: 2.9,
-            se: 0.4
+            gain: 2.7,
+            se: 0.41
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 11.5,
-            se: 0.63
+            gain: 10,
+            se: 0.62
           }
         },
         neeko: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 28.2,
-            se: 1.06
+            gain: 2.8,
+            se: 0.36
           },
           "3100": {
             slot: 2,
             without: 3,
-            gain: 1.1,
-            se: 0.2
+            gain: 0.9,
+            se: 0.17
           },
           "3115": {
             slot: 2,
             without: 2,
-            gain: 1.6,
-            se: 0.27
+            gain: 1.5,
+            se: 0.22
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 23.6,
-            se: 0.94
+            gain: 6.1,
+            se: 0.25
           }
         },
         nidalee: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 1.4,
-            se: 0.94
+            gain: 1.2,
+            se: 0.79
           },
           "3100": {
             slot: 2,
             without: 4,
-            gain: 3.3,
-            se: 0.69
+            gain: 2.7,
+            se: 0.61
           },
           "3115": {
             slot: 2,
             without: 4,
-            gain: 6.5,
-            se: 0.67
+            gain: 6,
+            se: 0.59
           },
           "3153": {
             slot: 1,
             without: null,
-            gain: 10.9,
-            se: 0.66
+            gain: 8.6,
+            se: 0.62
           }
         },
         nilah: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0.4,
-            se: 0.43
+            gain: 0.3,
+            se: 0.4
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0.4,
-            se: 0.38
+            gain: 0.2,
+            se: 0.36
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 1.8,
-            se: 0.46
+            gain: 1.1,
+            se: 0.43
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 12.5,
-            se: 0.87
+            gain: 8.5,
+            se: 0.65
           }
         },
         nocturne: {
@@ -6596,39 +6596,39 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: 1,
-            se: 0.27
+            se: 0.28
           },
           "3100": {
             slot: null,
             without: null,
-            gain: -0,
-            se: 0.3
+            gain: -0.2,
+            se: 0.31
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 0.7,
+            gain: 0.6,
             se: 0.25
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 8.1,
-            se: 0.6
+            gain: 8,
+            se: 0.59
           }
         },
         nunu: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 1.2,
+            gain: 1.3,
             se: 0.51
           },
           "3100": {
             slot: 5,
             without: 1,
             gain: -1.3,
-            se: 0.26
+            se: 0.27
           },
           "3115": {
             slot: 5,
@@ -6638,7 +6638,7 @@ var DeepEngine = (() => {
           },
           "3153": {
             slot: 1,
-            without: 1,
+            without: 5,
             gain: 1,
             se: 0.26
           }
@@ -6647,52 +6647,52 @@ var DeepEngine = (() => {
           "2510": {
             slot: null,
             without: null,
-            gain: 0.1,
-            se: 0.66
+            gain: -0.1,
+            se: 0.64
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0.8,
-            se: 0.75
+            gain: 0.2,
+            se: 0.68
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 0.3,
-            se: 0.69
+            gain: -0.1,
+            se: 0.58
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 7.1,
-            se: 1.02
+            gain: 5.7,
+            se: 1.05
           }
         },
         orianna: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 12.3,
-            se: 1.14
+            gain: 0.6,
+            se: 0.23
           },
           "3100": {
             slot: 2,
             without: 5,
-            gain: 0.3,
-            se: 0.28
+            gain: 0.2,
+            se: 0.18
           },
           "3115": {
             slot: 2,
             without: 5,
-            gain: 1.2,
-            se: 0.25
+            gain: 1,
+            se: 0.18
           },
           "3153": {
             slot: 1,
-            without: 1,
-            gain: 20.7,
-            se: 0.5
+            without: 4,
+            gain: 4.2,
+            se: 0.25
           }
         },
         pantheon: {
@@ -6700,59 +6700,59 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: 0.5,
-            se: 0.35
+            se: 0.33
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0.8,
-            se: 0.33
+            gain: 0.7,
+            se: 0.31
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 1.5,
-            se: 0.3
+            gain: 1.4,
+            se: 0.28
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 13.1,
-            se: 0.52
+            gain: 11.9,
+            se: 0.5
           }
         },
         poppy: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: -0.5,
-            se: 0.49
+            gain: 0,
+            se: 0.23
           },
           "3100": {
             slot: 3,
             without: 3,
             gain: -0.3,
-            se: 0.18
+            se: 0.19
           },
           "3115": {
             slot: 3,
             without: 3,
             gain: -0.1,
-            se: 0.14
+            se: 0.15
           },
           "3153": {
             slot: 1,
             without: 2,
-            gain: 9.2,
-            se: 0.36
+            gain: 2.4,
+            se: 0.25
           }
         },
         pyke: {
           "2510": {
             slot: null,
             without: null,
-            gain: -12.8,
-            se: 0.85
+            gain: -4.2,
+            se: 0.25
           },
           "3100": {
             slot: 1,
@@ -6763,14 +6763,14 @@ var DeepEngine = (() => {
           "3115": {
             slot: 1,
             without: 1,
-            gain: -1.2,
-            se: 0.17
+            gain: -1.3,
+            se: 0.16
           },
           "3153": {
             slot: null,
             without: null,
-            gain: -53.9,
-            se: 1.96
+            gain: -12.9,
+            se: 0.49
           }
         },
         qiyana: {
@@ -6778,51 +6778,51 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: 0.4,
-            se: 0.37
+            se: 0.36
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0.6,
+            gain: 0.5,
             se: 0.36
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 2.1,
-            se: 0.35
+            gain: 1.9,
+            se: 0.33
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 15.4,
-            se: 0.61
+            gain: 14.3,
+            se: 0.59
           }
         },
         quinn: {
           "2510": {
             slot: null,
             without: null,
-            gain: -0.4,
-            se: 0.38
+            gain: -0.5,
+            se: 0.34
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0.3,
-            se: 0.42
+            gain: 0.1,
+            se: 0.36
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 0.9,
-            se: 0.43
+            gain: 0.2,
+            se: 0.39
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 9.9,
-            se: 0.9
+            gain: 4.8,
+            se: 0.72
           }
         },
         rakan: {
@@ -6836,123 +6836,123 @@ var DeepEngine = (() => {
             slot: 1,
             without: 1,
             gain: -0.2,
-            se: 0.12
+            se: 0.11
           },
           "3115": {
             slot: 1,
             without: 1,
             gain: -0.8,
-            se: 0.12
+            se: 0.11
           },
           "3153": {
-            slot: 1,
+            slot: 5,
             without: 1,
             gain: -4,
-            se: 0.19
+            se: 0.21
           }
         },
         rammus: {
           "2510": {
-            slot: 1,
+            slot: 2,
             without: 2,
-            gain: 31.8,
-            se: 0.36
+            gain: 2.3,
+            se: 0.15
           },
           "3100": {
-            slot: 2,
-            without: 2,
+            slot: null,
+            without: null,
             gain: -0.1,
-            se: 0.17
+            se: 0.18
           },
           "3115": {
-            slot: 2,
-            without: 2,
-            gain: -0.1,
+            slot: null,
+            without: null,
+            gain: -0,
             se: 0.2
           },
           "3153": {
             slot: 1,
             without: 2,
-            gain: 11.6,
-            se: 0.46
+            gain: 3.4,
+            se: 0.27
           }
         },
         reksai: {
           "2510": {
             slot: 3,
             without: 3,
-            gain: 3.8,
-            se: 0.29
+            gain: 2.2,
+            se: 0.26
           },
           "3100": {
             slot: 3,
             without: null,
-            gain: 3.9,
-            se: 0.41
+            gain: 1.5,
+            se: 0.38
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 1.4,
-            se: 0.4
+            gain: 0.2,
+            se: 0.34
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 13.5,
-            se: 0.88
+            gain: 7.1,
+            se: 0.56
           }
         },
         rell: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 3.9,
-            se: 0.43
+            gain: 1.2,
+            se: 0.22
           },
           "3100": {
             slot: null,
             without: null,
             gain: -0.1,
-            se: 0.21
+            se: 0.2
           },
           "3115": {
             slot: null,
             without: null,
-            gain: -0.1,
+            gain: -0,
             se: 0.17
           },
           "3153": {
             slot: 1,
-            without: 1,
-            gain: 4.2,
-            se: 0.42
+            without: 2,
+            gain: 2.6,
+            se: 0.28
           }
         },
         renata: {
           "2510": {
             slot: null,
             without: null,
-            gain: -4.3,
-            se: 0.53
+            gain: -0.6,
+            se: 0.19
           },
           "3100": {
             slot: 5,
             without: 5,
             gain: -0.7,
-            se: 0.21
+            se: 0.13
           },
           "3115": {
             slot: 5,
             without: 5,
-            gain: -1.5,
-            se: 0.2
+            gain: -1.4,
+            se: 0.15
           },
           "3153": {
             slot: null,
             without: null,
-            gain: -11.8,
-            se: 0.46
+            gain: -5.9,
+            se: 0.29
           }
         },
         renekton: {
@@ -6960,103 +6960,103 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: 0.5,
-            se: 0.46
+            se: 0.4
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0.5,
-            se: 0.41
+            gain: 0.4,
+            se: 0.42
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 1.8,
-            se: 0.44
+            gain: 1.4,
+            se: 0.42
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 10.9,
-            se: 0.7
+            gain: 8.5,
+            se: 0.65
           }
         },
         rengar: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0.1,
-            se: 0.46
+            gain: -0.4,
+            se: 0.42
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0.7,
-            se: 0.65
+            gain: 0.2,
+            se: 0.66
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 1.2,
-            se: 0.69
+            gain: 0.6,
+            se: 0.71
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 14.1,
-            se: 1.07
+            gain: 10,
+            se: 0.93
           }
         },
         riven: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0.7,
-            se: 0.43
+            gain: 0.5,
+            se: 0.37
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 1.1,
-            se: 0.36
+            gain: 0.9,
+            se: 0.35
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 1.8,
-            se: 0.37
+            gain: 1.4,
+            se: 0.35
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 13.6,
-            se: 0.72
+            gain: 11.2,
+            se: 0.69
           }
         },
         rumble: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 1.8,
-            se: 0.56
+            gain: 1.5,
+            se: 0.5
           },
           "3100": {
             slot: 3,
             without: 4,
-            gain: 3.8,
-            se: 0.61
+            gain: 3.3,
+            se: 0.56
           },
           "3115": {
             slot: 2,
             without: 4,
-            gain: 3.6,
-            se: 0.46
+            gain: 3.3,
+            se: 0.42
           },
           "3153": {
             slot: 2,
             without: null,
-            gain: 10.5,
-            se: 0.53
+            gain: 8.4,
+            se: 0.45
           }
         },
         ryze: {
@@ -7064,7 +7064,7 @@ var DeepEngine = (() => {
             slot: 3,
             without: 3,
             gain: 2.2,
-            se: 0.3
+            se: 0.31
           },
           "3100": {
             slot: 3,
@@ -7076,21 +7076,21 @@ var DeepEngine = (() => {
             slot: 3,
             without: null,
             gain: 2.4,
-            se: 0.27
+            se: 0.28
           },
           "3153": {
             slot: 3,
             without: null,
-            gain: 5,
-            se: 0.25
+            gain: 4.9,
+            se: 0.26
           }
         },
         sejuani: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: -3.2,
-            se: 0.41
+            gain: -0.2,
+            se: 0.23
           },
           "3100": {
             slot: null,
@@ -7107,74 +7107,74 @@ var DeepEngine = (() => {
           "3153": {
             slot: 1,
             without: 2,
-            gain: 7.6,
-            se: 0.5
+            gain: 3.3,
+            se: 0.32
           }
         },
         seraphine: {
           "2510": {
-            slot: null,
-            without: null,
-            gain: -6.8,
-            se: 0.55
+            slot: 1,
+            without: 2,
+            gain: -0.6,
+            se: 0.19
           },
           "3100": {
             slot: 1,
             without: 1,
             gain: -0.9,
-            se: 0.17
+            se: 0.16
           },
           "3115": {
             slot: 1,
             without: 1,
             gain: -1.3,
-            se: 0.17
+            se: 0.16
           },
           "3153": {
-            slot: null,
-            without: null,
-            gain: -13.8,
-            se: 0.4
+            slot: 2,
+            without: 2,
+            gain: -4.2,
+            se: 0.17
           }
         },
         shaco: {
           "2510": {
             slot: 5,
             without: 5,
-            gain: 0.7,
-            se: 0.64
+            gain: 0.4,
+            se: 0.55
           },
           "3100": {
             slot: 3,
             without: 5,
-            gain: 2,
-            se: 0.5
+            gain: 1.3,
+            se: 0.4
           },
           "3115": {
             slot: 3,
             without: 3,
-            gain: 4.3,
-            se: 0.4
+            gain: 3.6,
+            se: 0.39
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 13.5,
-            se: 0.67
+            gain: 10.1,
+            se: 0.57
           }
         },
         shen: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: -2,
-            se: 0.33
+            gain: -1,
+            se: 0.16
           },
           "3100": {
             slot: null,
             without: null,
             gain: -0.2,
-            se: 0.2
+            se: 0.21
           },
           "3115": {
             slot: null,
@@ -7185,34 +7185,34 @@ var DeepEngine = (() => {
           "3153": {
             slot: 1,
             without: 1,
-            gain: 3.9,
-            se: 0.69
+            gain: -0.4,
+            se: 0.12
           }
         },
         shyvana: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 1,
-            se: 0.56
+            gain: 0.8,
+            se: 0.51
           },
           "3100": {
             slot: 2,
             without: 3,
-            gain: 1.1,
-            se: 0.6
+            gain: 1,
+            se: 0.59
           },
           "3115": {
             slot: 2,
             without: 2,
-            gain: 2.3,
-            se: 0.56
+            gain: 2.2,
+            se: 0.55
           },
           "3153": {
             slot: 1,
             without: 2,
-            gain: 6.6,
-            se: 0.72
+            gain: 6.1,
+            se: 0.68
           }
         },
         singed: {
@@ -7231,22 +7231,22 @@ var DeepEngine = (() => {
           "3115": {
             slot: 5,
             without: 5,
-            gain: 0.7,
+            gain: 0.8,
             se: 0.22
           },
           "3153": {
             slot: 1,
             without: 2,
-            gain: 13.7,
-            se: 0.34
+            gain: 7.4,
+            se: 0.27
           }
         },
         sion: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 5.9,
-            se: 0.22
+            gain: 4.4,
+            se: 0.21
           },
           "3100": {
             slot: 6,
@@ -7263,16 +7263,16 @@ var DeepEngine = (() => {
           "3153": {
             slot: 1,
             without: 1,
-            gain: 3,
-            se: 0.66
+            gain: 0.4,
+            se: 0.21
           }
         },
         skarner: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 9.2,
-            se: 0.75
+            gain: -0.1,
+            se: 0.15
           },
           "3100": {
             slot: null,
@@ -7284,13 +7284,13 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: -0,
-            se: 0.19
+            se: 0.2
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 5.6,
-            se: 0.45
+            gain: 0.2,
+            se: 0.22
           }
         },
         smolder: {
@@ -7298,25 +7298,25 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: -0.4,
-            se: 0.48
+            se: 0.29
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0.9,
-            se: 0.74
+            gain: 0.2,
+            se: 0.32
           },
           "3115": {
             slot: 5,
             without: 5,
-            gain: 0.8,
-            se: 0.37
+            gain: 0.6,
+            se: 0.35
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 5.1,
-            se: 0.53
+            gain: 4.2,
+            se: 0.42
           }
         },
         sona: {
@@ -7324,7 +7324,7 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: -0.1,
-            se: 0.24
+            se: 0.21
           },
           "3100": {
             slot: null,
@@ -7335,14 +7335,14 @@ var DeepEngine = (() => {
           "3115": {
             slot: null,
             without: null,
-            gain: -1.8,
+            gain: -1.7,
             se: 0.21
           },
           "3153": {
             slot: null,
             without: null,
-            gain: -8.2,
-            se: 0.27
+            gain: -7.8,
+            se: 0.29
           }
         },
         soraka: {
@@ -7350,7 +7350,7 @@ var DeepEngine = (() => {
             slot: null,
             without: 4,
             gain: -1.6,
-            se: 0.25
+            se: 0.24
           },
           "3100": {
             slot: 1,
@@ -7362,168 +7362,168 @@ var DeepEngine = (() => {
             slot: 1,
             without: 1,
             gain: -2.2,
-            se: 0.2
+            se: 0.19
           },
           "3153": {
             slot: null,
             without: 4,
-            gain: -8.3,
-            se: 0.21
+            gain: -8.1,
+            se: 0.2
           }
         },
         swain: {
           "2510": {
             slot: 3,
             without: 3,
-            gain: 0.3,
-            se: 0.31
+            gain: 0.2,
+            se: 0.3
           },
           "3100": {
             slot: 6,
             without: null,
             gain: 0.4,
-            se: 0.3
+            se: 0.28
           },
           "3115": {
             slot: 6,
             without: 6,
-            gain: 1.3,
-            se: 0.32
+            gain: 1.2,
+            se: 0.33
           },
           "3153": {
             slot: 6,
             without: null,
-            gain: 3.2,
-            se: 0.26
+            gain: 2.9,
+            se: 0.27
           }
         },
         sylas: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 0.7,
-            se: 0.84
+            gain: 0.5,
+            se: 0.59
           },
           "3100": {
             slot: null,
             without: null,
             gain: -0.2,
-            se: 2.25
+            se: 2.01
           },
           "3115": {
-            slot: 1,
-            without: 1,
+            slot: 4,
+            without: 4,
             gain: 0.5,
-            se: 0.24
+            se: 0.23
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 3.5,
-            se: 0.34
+            gain: 3.2,
+            se: 0.33
           }
         },
         syndra: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 26,
-            se: 1.08
+            gain: 2.5,
+            se: 0.39
           },
           "3100": {
             slot: 5,
             without: 5,
             gain: 0.9,
-            se: 0.23
+            se: 0.2
           },
           "3115": {
             slot: 5,
-            without: null,
-            gain: 1.8,
-            se: 0.35
+            without: 5,
+            gain: 1.7,
+            se: 0.3
           },
           "3153": {
             slot: 1,
-            without: 1,
-            gain: 33.9,
-            se: 0.76
+            without: 5,
+            gain: 7.5,
+            se: 0.25
           }
         },
         tahmkench: {
           "2510": {
-            slot: 2,
+            slot: 3,
             without: 3,
-            gain: 0.6,
-            se: 0.44
+            gain: 0.7,
+            se: 0.46
           },
           "3100": {
             slot: null,
             without: null,
             gain: 0.3,
-            se: 0.48
+            se: 0.53
           },
           "3115": {
             slot: 5,
             without: 5,
             gain: -0.3,
-            se: 0.32
+            se: 0.34
           },
           "3153": {
             slot: 5,
             without: 5,
             gain: 0.4,
-            se: 0.36
+            se: 0.39
           }
         },
         taliyah: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 42.2,
-            se: 1.56
+            gain: 3.2,
+            se: 0.32
           },
           "3100": {
             slot: 2,
-            without: 2,
-            gain: 2.2,
-            se: 0.33
+            without: null,
+            gain: 2,
+            se: 0.15
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 1.8,
-            se: 0.38
+            gain: 1.5,
+            se: 0.18
           },
           "3153": {
             slot: 1,
-            without: 1,
-            gain: 23.9,
-            se: 0.8
+            without: null,
+            gain: 5.4,
+            se: 0.2
           }
         },
         taric: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: -1,
+            gain: -0.9,
             se: 0.27
           },
           "3100": {
             slot: 1,
             without: 1,
-            gain: -0.4,
-            se: 0.21
+            gain: -0.3,
+            se: 0.22
           },
           "3115": {
             slot: 1,
             without: 1,
             gain: -0.1,
-            se: 0.21
+            se: 0.22
           },
           "3153": {
             slot: 5,
-            without: 5,
-            gain: -4.8,
+            without: 1,
+            gain: -4.4,
             se: 0.44
           }
         },
@@ -7531,78 +7531,78 @@ var DeepEngine = (() => {
           "2510": {
             slot: 1,
             without: 1,
-            gain: -1,
-            se: 0.48
+            gain: -0.9,
+            se: 0.37
           },
           "3100": {
-            slot: 1,
+            slot: 2,
             without: 2,
-            gain: -0.1,
-            se: 0.32
+            gain: -0.7,
+            se: 0.29
           },
           "3115": {
             slot: 1,
             without: 1,
-            gain: 1.6,
-            se: 0.41
+            gain: 0.8,
+            se: 0.37
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 3.7,
-            se: 0.35
+            gain: 2.1,
+            se: 0.32
           }
         },
         trundle: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 2.1,
-            se: 0.61
+            gain: 1.2,
+            se: 0.47
           },
           "3100": {
             slot: 1,
             without: 1,
-            gain: 3.9,
-            se: 0.48
+            gain: 2.3,
+            se: 0.41
           },
           "3115": {
             slot: 1,
             without: 1,
-            gain: 4.5,
-            se: 0.42
+            gain: 3.3,
+            se: 0.41
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 14.6,
-            se: 1.4
+            gain: 8.7,
+            se: 1.01
           }
         },
         tryndamere: {
           "2510": {
             slot: 5,
             without: 5,
-            gain: -0.5,
-            se: 0.48
+            gain: -0.7,
+            se: 0.4
           },
           "3100": {
             slot: null,
             without: null,
-            gain: -0.7,
-            se: 0.53
+            gain: -1.1,
+            se: 0.41
           },
           "3115": {
             slot: 5,
             without: 5,
-            gain: 0.8,
-            se: 0.47
+            gain: -0,
+            se: 0.37
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 18.5,
-            se: 1.09
+            gain: 8.8,
+            se: 0.49
           }
         },
         udyr: {
@@ -7610,207 +7610,207 @@ var DeepEngine = (() => {
             slot: 2,
             without: 2,
             gain: -0.1,
-            se: 0.83
+            se: 0.76
           },
           "3100": {
             slot: 2,
             without: 2,
             gain: -0.4,
-            se: 0.78
+            se: 0.62
           },
           "3115": {
             slot: 2,
             without: 2,
-            gain: 3,
-            se: 0.83
+            gain: 2.6,
+            se: 0.62
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 9.4,
-            se: 1.06
+            gain: 7.1,
+            se: 0.8
           }
         },
         urgot: {
           "2510": {
             slot: null,
             without: null,
-            gain: -0.8,
-            se: 0.38
+            gain: -0.9,
+            se: 0.37
           },
           "3100": {
             slot: null,
             without: null,
-            gain: -0.6,
-            se: 0.36
+            gain: -0.7,
+            se: 0.35
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 0.2,
-            se: 0.43
+            gain: -0,
+            se: 0.38
           },
           "3153": {
             slot: 1,
             without: 4,
-            gain: 3,
-            se: 0.42
+            gain: 2.5,
+            se: 0.35
           }
         },
         veigar: {
           "2510": {
             slot: 3,
             without: 3,
-            gain: 8.1,
-            se: 0.47
+            gain: 0.9,
+            se: 0.31
           },
           "3100": {
             slot: 3,
             without: 4,
-            gain: 1.2,
-            se: 0.31
+            gain: 1,
+            se: 0.28
           },
           "3115": {
-            slot: 3,
+            slot: 4,
             without: 4,
-            gain: 1.2,
-            se: 0.32
+            gain: 1,
+            se: 0.29
           },
           "3153": {
             slot: 3,
             without: null,
-            gain: 5.1,
-            se: 0.34
+            gain: 4,
+            se: 0.31
           }
         },
         velkoz: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 5,
-            se: 1.45
+            gain: 0.3,
+            se: 0.36
           },
           "3100": {
             slot: 2,
             without: 2,
-            gain: 0,
-            se: 0.34
+            gain: 0.1,
+            se: 0.27
           },
           "3115": {
             slot: 2,
             without: null,
-            gain: 1,
-            se: 0.28
+            gain: 0.9,
+            se: 0.26
           },
           "3153": {
             slot: 1,
-            without: 1,
-            gain: 20.7,
-            se: 0.52
+            without: null,
+            gain: 4.5,
+            se: 0.23
           }
         },
         vex: {
           "2510": {
-            slot: 1,
-            without: 1,
-            gain: -0.4,
-            se: 0.97
+            slot: 2,
+            without: 2,
+            gain: -0.1,
+            se: 0.32
           },
           "3100": {
             slot: 3,
             without: 3,
             gain: 0.2,
-            se: 0.17
+            se: 0.16
           },
           "3115": {
             slot: 3,
             without: 4,
-            gain: 1.2,
-            se: 0.2
+            gain: 1.3,
+            se: 0.17
           },
           "3153": {
             slot: 1,
-            without: 1,
-            gain: 13.6,
-            se: 0.59
+            without: 3,
+            gain: 3.7,
+            se: 0.25
           }
         },
         vi: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 1,
-            se: 0.46
+            gain: 1.2,
+            se: 0.41
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0.6,
-            se: 0.43
+            gain: 0.1,
+            se: 0.42
           },
           "3115": {
             slot: null,
             without: null,
-            gain: -0.2,
-            se: 0.49
+            gain: -0.4,
+            se: 0.46
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 7.9,
-            se: 0.57
+            gain: 6.8,
+            se: 0.51
           }
         },
         viego: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: -0.4,
-            se: 0.86
+            gain: -0.7,
+            se: 0.74
           },
           "3100": {
             slot: null,
             without: null,
             gain: -0.4,
-            se: 0.95
+            se: 0.78
           },
           "3115": {
             slot: 1,
             without: 1,
-            gain: 0.3,
-            se: 0.92
+            gain: -0.2,
+            se: 0.85
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 14.7,
-            se: 1.59
+            gain: 11.4,
+            se: 1.22
           }
         },
         viktor: {
           "2510": {
-            slot: 1,
-            without: 1,
-            gain: 13.1,
-            se: 1.12
+            slot: 2,
+            without: 2,
+            gain: 1.1,
+            se: 0.23
           },
           "3100": {
-            slot: 3,
+            slot: null,
             without: null,
             gain: 0.4,
-            se: 0.22
+            se: 0.14
           },
           "3115": {
             slot: null,
             without: null,
             gain: 1,
-            se: 0.24
+            se: 0.17
           },
           "3153": {
-            slot: 1,
-            without: 1,
-            gain: 15.7,
-            se: 0.35
+            slot: 2,
+            without: null,
+            gain: 4.2,
+            se: 0.16
           }
         },
         vladimir: {
@@ -7818,7 +7818,7 @@ var DeepEngine = (() => {
             slot: 1,
             without: 1,
             gain: 2.1,
-            se: 0.24
+            se: 0.23
           },
           "3100": {
             slot: 1,
@@ -7829,48 +7829,48 @@ var DeepEngine = (() => {
           "3115": {
             slot: 3,
             without: null,
-            gain: 1.9,
-            se: 0.18
+            gain: 1.8,
+            se: 0.17
           },
           "3153": {
             slot: null,
             without: null,
-            gain: 3.4,
-            se: 0.19
+            gain: 3.2,
+            se: 0.17
           }
         },
         volibear: {
           "2510": {
-            slot: 1,
+            slot: 2,
             without: 2,
-            gain: 3.7,
-            se: 1.25
+            gain: 1.9,
+            se: 0.63
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 2.2,
-            se: 0.48
+            gain: 1.1,
+            se: 0.36
           },
           "3115": {
             slot: 3,
             without: 4,
-            gain: 1.2,
-            se: 0.39
+            gain: 1,
+            se: 0.38
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 4.7,
-            se: 0.75
+            gain: 4.1,
+            se: 0.74
           }
         },
         warwick: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: -0.1,
-            se: 0.37
+            gain: -0,
+            se: 0.13
           },
           "3100": {
             slot: 1,
@@ -7881,118 +7881,118 @@ var DeepEngine = (() => {
           "3115": {
             slot: 1,
             without: 1,
-            gain: 0.4,
-            se: 0.52
+            gain: 0.3,
+            se: 0.48
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 1.7,
-            se: 0.57
+            gain: 1.4,
+            se: 0.42
           }
         },
         xayah: {
           "2510": {
             slot: null,
             without: null,
-            gain: -0.1,
-            se: 0.48
+            gain: -0.2,
+            se: 0.46
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0.2,
-            se: 0.47
+            gain: 0.1,
+            se: 0.51
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 0.6,
-            se: 0.36
+            gain: 0.3,
+            se: 0.38
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 5.9,
-            se: 0.83
+            gain: 4.3,
+            se: 0.8
           }
         },
         xerath: {
           "2510": {
-            slot: 1,
-            without: 1,
-            gain: 64.8,
-            se: 1.58
+            slot: 2,
+            without: 2,
+            gain: 7.3,
+            se: 0.29
           },
           "3100": {
-            slot: 6,
+            slot: 4,
             without: null,
             gain: 1.9,
-            se: 0.28
+            se: 0.23
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 1.4,
-            se: 0.26
+            gain: 1.3,
+            se: 0.22
           },
           "3153": {
-            slot: 1,
-            without: 1,
-            gain: 28.4,
-            se: 1.08
+            slot: 2,
+            without: null,
+            gain: 6,
+            se: 0.24
           }
         },
         xinzhao: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 1.4,
-            se: 1.22
+            gain: 0.5,
+            se: 0.42
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 1.1,
-            se: 0.6
+            gain: 0.5,
+            se: 0.27
           },
           "3115": {
             slot: 4,
             without: 4,
-            gain: 2.2,
-            se: 0.51
+            gain: 1.7,
+            se: 0.45
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 9.4,
-            se: 0.89
+            gain: 7.6,
+            se: 0.83
           }
         },
         yorick: {
           "2510": {
-            slot: 2,
+            slot: 3,
             without: 3,
-            gain: 1.3,
-            se: 0.4
+            gain: 0.4,
+            se: 0.2
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 2.4,
-            se: 0.61
+            gain: 0.8,
+            se: 0.24
           },
           "3115": {
             slot: 3,
             without: 3,
-            gain: 3.7,
-            se: 0.89
+            gain: 1.4,
+            se: 0.39
           },
           "3153": {
             slot: 1,
             without: 2,
-            gain: 20.9,
-            se: 1.6
+            gain: 7.9,
+            se: 0.93
           }
         },
         yuumi: {
@@ -8006,7 +8006,7 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: -4.1,
-            se: 0.22
+            se: 0.21
           },
           "3115": {
             slot: null,
@@ -8025,34 +8025,34 @@ var DeepEngine = (() => {
           "2510": {
             slot: null,
             without: null,
-            gain: 0.4,
+            gain: 0.3,
             se: 0.53
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0.5,
-            se: 0.45
+            gain: 0.4,
+            se: 0.44
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 1.2,
-            se: 0.68
+            gain: 1.1,
+            se: 0.67
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 12,
-            se: 0.91
+            gain: 11,
+            se: 0.9
           }
         },
         zac: {
           "2510": {
             slot: 1,
             without: 2,
-            gain: 16.2,
-            se: 0.5
+            gain: 1.6,
+            se: 0.3
           },
           "3100": {
             slot: null,
@@ -8069,121 +8069,121 @@ var DeepEngine = (() => {
           "3153": {
             slot: 1,
             without: 1,
-            gain: 14.3,
-            se: 0.65
+            gain: 1.3,
+            se: 0.33
           }
         },
         zed: {
           "2510": {
             slot: null,
             without: null,
-            gain: 1.7,
-            se: 0.59
+            gain: 1.5,
+            se: 0.56
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 2.4,
-            se: 0.4
+            gain: 2.1,
+            se: 0.38
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 2.5,
-            se: 0.61
+            gain: 2.1,
+            se: 0.57
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 20.4,
-            se: 0.92
+            gain: 18.1,
+            se: 0.96
           }
         },
         ziggs: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: -9.8,
-            se: 1.4
+            gain: -0.8,
+            se: 0.3
           },
           "3100": {
             slot: 4,
-            without: 4,
+            without: null,
             gain: 0.7,
-            se: 0.4
+            se: 0.18
           },
           "3115": {
             slot: 3,
             without: 4,
-            gain: 0.9,
-            se: 0.35
+            gain: 1,
+            se: 0.18
           },
           "3153": {
             slot: 1,
-            without: 1,
-            gain: 18.6,
-            se: 1.2
+            without: 3,
+            gain: 4.5,
+            se: 0.2
           }
         },
         zoe: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 16.5,
-            se: 0.82
+            gain: 1.2,
+            se: 0.27
           },
           "3100": {
             slot: 3,
             without: 6,
-            gain: 1.6,
-            se: 0.32
+            gain: 1.5,
+            se: 0.2
           },
           "3115": {
             slot: 2,
             without: 4,
-            gain: 4,
-            se: 0.29
+            gain: 3.8,
+            se: 0.15
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 39.8,
-            se: 0.8
+            gain: 11.8,
+            se: 0.34
           }
         },
         zyra: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: -16.4,
-            se: 1.29
+            gain: -1.1,
+            se: 0.26
           },
           "3100": {
-            slot: 6,
-            without: null,
+            slot: 4,
+            without: 6,
             gain: 0.1,
-            se: 0.31
+            se: 0.24
           },
           "3115": {
             slot: 4,
             without: null,
-            gain: 1.3,
-            se: 0.36
+            gain: 0.9,
+            se: 0.27
           },
           "3153": {
             slot: 1,
-            without: 1,
-            gain: 18.6,
-            se: 0.86
+            without: 4,
+            gain: 4.4,
+            se: 0.18
           }
         }
       },
       "1048": {
         aatrox: {
           "3031": {
-            slot: 1,
+            slot: 4,
             without: null,
-            gain: 6.2,
+            gain: 5.8,
             se: 0.72
           }
         },
@@ -8191,24 +8191,24 @@ var DeepEngine = (() => {
           "3031": {
             slot: null,
             without: null,
-            gain: 2,
-            se: 0.41
+            gain: 1.7,
+            se: 0.16
           }
         },
         akali: {
           "3031": {
             slot: null,
             without: null,
-            gain: 5.5,
-            se: 0.3
+            gain: 5.1,
+            se: 0.29
           }
         },
         akshan: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 1.1,
-            se: 0.38
+            gain: 0.6,
+            se: 0.16
           }
         },
         alistar: {
@@ -8216,15 +8216,15 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: -0.2,
-            se: 0.24
+            se: 0.25
           }
         },
         ambessa: {
           "3031": {
-            slot: 1,
+            slot: 5,
             without: null,
-            gain: 5.7,
-            se: 0.78
+            gain: 5.1,
+            se: 0.77
           }
         },
         amumu: {
@@ -8240,42 +8240,34 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: 0.6,
-            se: 0.29
+            se: 0.3
           }
         },
         annie: {
           "3031": {
             slot: null,
             without: null,
-            gain: 1.1,
-            se: 0.18
+            gain: 1.2,
+            se: 0.09
           }
         },
         aphelios: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 1.2,
-            se: 0.94
+            gain: 0.6,
+            se: 0.22
           }
         },
         ashe: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 6.3,
-            se: 1.02
+            gain: 4.8,
+            se: 0.48
           }
         },
         aurelionsol: {
-          "3031": {
-            slot: null,
-            without: null,
-            gain: 1.4,
-            se: 0.23
-          }
-        },
-        aurora: {
           "3031": {
             slot: null,
             without: null,
@@ -8283,18 +8275,26 @@ var DeepEngine = (() => {
             se: 0.2
           }
         },
+        aurora: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 1.1,
+            se: 0.15
+          }
+        },
         azir: {
           "3031": {
             slot: null,
             without: null,
-            gain: 0.7,
-            se: 0.23
+            gain: 0.8,
+            se: 0.1
           }
         },
         bard: {
           "3031": {
             slot: null,
-            without: 6,
+            without: 1,
             gain: -1.5,
             se: 0.22
           }
@@ -8303,8 +8303,8 @@ var DeepEngine = (() => {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 2.1,
-            se: 0.63
+            gain: 2,
+            se: 0.53
           }
         },
         blitzcrank: {
@@ -8319,47 +8319,47 @@ var DeepEngine = (() => {
           "3031": {
             slot: null,
             without: null,
-            gain: 0.5,
-            se: 0.39
+            gain: 0.9,
+            se: 0.18
           }
         },
         braum: {
           "3031": {
             slot: null,
             without: null,
-            gain: -0.2,
-            se: 0.27
+            gain: -0.1,
+            se: 0.29
           }
         },
         briar: {
           "3031": {
             slot: 1,
             without: 4,
-            gain: 3.2,
-            se: 0.78
+            gain: 2.7,
+            se: 0.65
           }
         },
         caitlyn: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 1.3,
-            se: 0.46
+            gain: 0.7,
+            se: 0.17
           }
         },
         camille: {
           "3031": {
             slot: 1,
             without: 5,
-            gain: 5.1,
-            se: 0.69
+            gain: 4.2,
+            se: 0.68
           }
         },
         cassiopeia: {
           "3031": {
             slot: null,
             without: null,
-            gain: 1.2,
+            gain: 1,
             se: 0.19
           }
         },
@@ -8367,32 +8367,32 @@ var DeepEngine = (() => {
           "3031": {
             slot: null,
             without: null,
-            gain: -0.2,
-            se: 0.16
+            gain: -0.1,
+            se: 0.17
           }
         },
         corki: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: -0.2,
-            se: 0.69
+            gain: 0.7,
+            se: 0.33
           }
         },
         darius: {
           "3031": {
             slot: 1,
             without: 2,
-            gain: 3.1,
-            se: 0.34
+            gain: 1.4,
+            se: 0.22
           }
         },
         diana: {
           "3031": {
             slot: null,
             without: null,
-            gain: 4.7,
-            se: 0.29
+            gain: 3.5,
+            se: 0.25
           }
         },
         drmundo: {
@@ -8400,62 +8400,62 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: -0.3,
-            se: 0.29
+            se: 0.3
           }
         },
         draven: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 1.8,
-            se: 0.63
+            gain: 1,
+            se: 0.31
           }
         },
         ekko: {
           "3031": {
             slot: null,
             without: null,
-            gain: 5.2,
-            se: 0.57
+            gain: 4.1,
+            se: 0.36
           }
         },
         elise: {
           "3031": {
             slot: null,
             without: null,
-            gain: 6.2,
-            se: 0.26
+            gain: 4.3,
+            se: 0.24
           }
         },
         evelynn: {
           "3031": {
             slot: null,
             without: null,
-            gain: 5.4,
-            se: 0.4
+            gain: 4.3,
+            se: 0.25
           }
         },
         ezreal: {
           "3031": {
             slot: 2,
             without: 2,
-            gain: 4.7,
-            se: 0.71
+            gain: 3.7,
+            se: 0.53
           }
         },
         fiddlesticks: {
           "3031": {
             slot: null,
             without: null,
-            gain: 2.6,
-            se: 0.4
+            gain: 2.4,
+            se: 0.39
           }
         },
         fiora: {
           "3031": {
             slot: 4,
             without: 4,
-            gain: 3.6,
+            gain: 3,
             se: 0.64
           }
         },
@@ -8463,15 +8463,15 @@ var DeepEngine = (() => {
           "3031": {
             slot: null,
             without: null,
-            gain: 5.2,
-            se: 0.38
+            gain: 4.7,
+            se: 0.35
           }
         },
         galio: {
           "3031": {
             slot: 6,
             without: null,
-            gain: 0.1,
+            gain: 0,
             se: 0.19
           }
         },
@@ -8479,95 +8479,95 @@ var DeepEngine = (() => {
           "3031": {
             slot: 2,
             without: 2,
-            gain: 0.9,
-            se: 0.34
+            gain: 0.7,
+            se: 0.17
           }
         },
         garen: {
           "3031": {
             slot: 2,
             without: 2,
-            gain: 2.2,
-            se: 0.8
+            gain: 1.5,
+            se: 0.64
           }
         },
         gragas: {
           "3031": {
             slot: null,
             without: null,
-            gain: 5.9,
-            se: 0.37
+            gain: 4.7,
+            se: 0.31
           }
         },
         graves: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 0.8,
-            se: 0.54
+            gain: 0.5,
+            se: 0.22
           }
         },
         gwen: {
           "3031": {
             slot: null,
             without: null,
-            gain: 5.1,
-            se: 0.52
+            gain: 3.9,
+            se: 0.51
           }
         },
         hecarim: {
           "3031": {
             slot: 2,
             without: null,
-            gain: 6.4,
-            se: 0.83
+            gain: 5.6,
+            se: 0.79
           }
         },
         heimerdinger: {
           "3031": {
             slot: null,
             without: null,
-            gain: 1,
-            se: 0.22
+            gain: 0.9,
+            se: 0.17
           }
         },
         hwei: {
           "3031": {
             slot: null,
             without: null,
-            gain: -0.3,
-            se: 0.51
+            gain: -0.1,
+            se: 0.49
           }
         },
         illaoi: {
           "3031": {
             slot: 2,
             without: 2,
-            gain: 6.6,
-            se: 0.54
+            gain: 6.1,
+            se: 0.48
           }
         },
         irelia: {
           "3031": {
             slot: 4,
             without: 6,
-            gain: 4.3,
-            se: 0.69
+            gain: 3.3,
+            se: 0.67
           }
         },
         ivern: {
           "3031": {
             slot: 5,
             without: 5,
-            gain: -1.3,
-            se: 0.2
+            gain: -1.2,
+            se: 0.15
           }
         },
         janna: {
           "3031": {
             slot: null,
             without: 5,
-            gain: -2.4,
+            gain: -2.2,
             se: 0.34
           }
         },
@@ -8575,40 +8575,40 @@ var DeepEngine = (() => {
           "3031": {
             slot: 1,
             without: 5,
-            gain: 3.9,
-            se: 0.69
+            gain: 2.9,
+            se: 0.66
           }
         },
         jax: {
           "3031": {
             slot: 1,
             without: 4,
-            gain: 5.2,
-            se: 0.53
+            gain: 4.6,
+            se: 0.5
           }
         },
         jayce: {
           "3031": {
             slot: 1,
             without: 2,
-            gain: 5.2,
-            se: 0.49
+            gain: 4.5,
+            se: 0.43
           }
         },
         jhin: {
           "3031": {
             slot: 2,
-            without: 1,
-            gain: -0.6,
-            se: 0.64
+            without: 2,
+            gain: -0.2,
+            se: 0.3
           }
         },
         jinx: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 1.2,
-            se: 0.92
+            gain: 0.8,
+            se: 0.38
           }
         },
         ksante: {
@@ -8623,24 +8623,24 @@ var DeepEngine = (() => {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 6.4,
-            se: 0.48
+            gain: 5.4,
+            se: 0.44
           }
         },
         kalista: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 4.2,
-            se: 0.73
+            gain: 2.6,
+            se: 0.3
           }
         },
         karma: {
           "3031": {
-            slot: 2,
-            without: 3,
-            gain: 0.9,
-            se: 0.36
+            slot: 3,
+            without: 6,
+            gain: 0.3,
+            se: 0.1
           }
         },
         karthus: {
@@ -8648,95 +8648,95 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: 0.7,
-            se: 0.13
+            se: 0.11
           }
         },
         kassadin: {
           "3031": {
             slot: 2,
             without: null,
-            gain: 7,
-            se: 0.78
+            gain: 3.2,
+            se: 0.42
           }
         },
         katarina: {
           "3031": {
             slot: 1,
             without: null,
-            gain: 4.8,
-            se: 0.74
+            gain: 4.3,
+            se: 0.69
           }
         },
         kayle: {
           "3031": {
             slot: 1,
             without: null,
-            gain: 4.8,
-            se: 0.57
+            gain: 4.2,
+            se: 0.49
           }
         },
         kayn: {
           "3031": {
             slot: 2,
             without: null,
-            gain: 6,
-            se: 0.61
+            gain: 5.1,
+            se: 0.59
           }
         },
         kennen: {
           "3031": {
             slot: null,
             without: null,
-            gain: 2.1,
-            se: 0.32
+            gain: 1.9,
+            se: 0.12
           }
         },
         khazix: {
           "3031": {
             slot: 1,
             without: 2,
-            gain: 4.5,
-            se: 0.46
+            gain: 4,
+            se: 0.43
           }
         },
         kindred: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 3,
-            se: 0.38
+            gain: 1,
+            se: 0.13
           }
         },
         kled: {
           "3031": {
             slot: 1,
             without: null,
-            gain: 6.2,
-            se: 0.35
+            gain: 5.2,
+            se: 0.32
           }
         },
         kogmaw: {
           "3031": {
             slot: null,
             without: null,
-            gain: 5.4,
-            se: 0.23
+            gain: 5,
+            se: 0.22
           }
         },
         leblanc: {
           "3031": {
             slot: null,
             without: null,
-            gain: 6,
-            se: 0.34
+            gain: 5.4,
+            se: 0.32
           }
         },
         leesin: {
           "3031": {
             slot: 1,
             without: 2,
-            gain: 5.1,
-            se: 0.42
+            gain: 4.8,
+            se: 0.4
           }
         },
         leona: {
@@ -8751,32 +8751,32 @@ var DeepEngine = (() => {
           "3031": {
             slot: null,
             without: null,
-            gain: 3.3,
-            se: 0.42
+            gain: 2.1,
+            se: 0.47
           }
         },
         lissandra: {
           "3031": {
-            slot: null,
+            slot: 4,
             without: null,
-            gain: 1.9,
-            se: 0.19
+            gain: 1.7,
+            se: 0.13
           }
         },
         locke: {
           "3031": {
             slot: 1,
-            without: 1,
-            gain: 6,
-            se: 0.36
+            without: null,
+            gain: 4.5,
+            se: 0.2
           }
         },
         lucian: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 1.3,
-            se: 0.65
+            gain: 0.8,
+            se: 0.28
           }
         },
         lulu: {
@@ -8784,15 +8784,15 @@ var DeepEngine = (() => {
             slot: 4,
             without: 4,
             gain: -2.2,
-            se: 0.26
+            se: 0.24
           }
         },
         lux: {
           "3031": {
             slot: null,
             without: null,
-            gain: 1.2,
-            se: 0.21
+            gain: 0.9,
+            se: 0.15
           }
         },
         malphite: {
@@ -8800,15 +8800,15 @@ var DeepEngine = (() => {
             slot: 2,
             without: 1,
             gain: 0.6,
-            se: 0.23
+            se: 0.22
           }
         },
         malzahar: {
           "3031": {
             slot: null,
             without: null,
-            gain: 1.5,
-            se: 0.32
+            gain: 1.3,
+            se: 0.16
           }
         },
         maokai: {
@@ -8823,56 +8823,56 @@ var DeepEngine = (() => {
           "3031": {
             slot: null,
             without: null,
-            gain: 1.5,
-            se: 0.25
+            gain: 1,
+            se: 0.14
           }
         },
         milio: {
           "3031": {
             slot: null,
             without: null,
-            gain: -2,
-            se: 0.31
+            gain: -1.6,
+            se: 0.26
           }
         },
         missfortune: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 4.1,
-            se: 0.52
+            gain: 3.4,
+            se: 0.54
           }
         },
         monkeyking: {
           "3031": {
             slot: 1,
-            without: 1,
-            gain: 2.8,
-            se: 0.4
+            without: 3,
+            gain: 2.2,
+            se: 0.36
           }
         },
         mordekaiser: {
           "3031": {
             slot: null,
             without: null,
-            gain: 4.2,
-            se: 0.72
+            gain: 3.5,
+            se: 0.64
           }
         },
         morgana: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: -0.9,
-            se: 0.15
+            gain: -1,
+            se: 0.11
           }
         },
         naafiri: {
           "3031": {
             slot: 1,
             without: 4,
-            gain: 4.7,
-            se: 0.53
+            gain: 3.8,
+            se: 0.5
           }
         },
         nami: {
@@ -8887,8 +8887,8 @@ var DeepEngine = (() => {
           "3031": {
             slot: 3,
             without: 3,
-            gain: 3.9,
-            se: 0.34
+            gain: 3.2,
+            se: 0.35
           }
         },
         nautilus: {
@@ -8904,70 +8904,70 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: 1.1,
-            se: 0.24
+            se: 0.17
           }
         },
         nidalee: {
           "3031": {
             slot: null,
             without: null,
-            gain: 5,
-            se: 0.61
+            gain: 3.9,
+            se: 0.51
           }
         },
         nilah: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 1.4,
-            se: 0.72
+            gain: 0.8,
+            se: 0.22
           }
         },
         nocturne: {
           "3031": {
             slot: 1,
             without: 6,
-            gain: 4.6,
-            se: 0.34
+            gain: 4.4,
+            se: 0.33
           }
         },
         nunu: {
           "3031": {
             slot: null,
-            without: 5,
+            without: null,
             gain: -0.4,
-            se: 0.29
+            se: 0.28
           }
         },
         olaf: {
           "3031": {
             slot: 2,
             without: 2,
-            gain: 5.4,
-            se: 0.76
+            gain: 4.3,
+            se: 0.72
           }
         },
         orianna: {
           "3031": {
             slot: null,
             without: null,
-            gain: 1.1,
-            se: 0.16
+            gain: 1,
+            se: 0.13
           }
         },
         pantheon: {
           "3031": {
             slot: 1,
             without: null,
-            gain: 4.6,
-            se: 0.25
+            gain: 4.1,
+            se: 0.24
           }
         },
         poppy: {
           "3031": {
             slot: null,
             without: null,
-            gain: -0.6,
+            gain: -0.7,
             se: 0.19
           }
         },
@@ -8976,23 +8976,23 @@ var DeepEngine = (() => {
             slot: null,
             without: 1,
             gain: -2.6,
-            se: 0.23
+            se: 0.22
           }
         },
         qiyana: {
           "3031": {
             slot: 1,
             without: 2,
-            gain: 4.6,
-            se: 0.4
+            gain: 4.3,
+            se: 0.38
           }
         },
         quinn: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 1.9,
-            se: 0.84
+            gain: 0.8,
+            se: 0.23
           }
         },
         rakan: {
@@ -9000,23 +9000,23 @@ var DeepEngine = (() => {
             slot: 1,
             without: 1,
             gain: -1.9,
-            se: 0.13
+            se: 0.14
           }
         },
         rammus: {
           "3031": {
-            slot: 2,
-            without: 2,
+            slot: null,
+            without: null,
             gain: -0.3,
-            se: 0.16
+            se: 0.17
           }
         },
         reksai: {
           "3031": {
             slot: 2,
             without: 3,
-            gain: 6.7,
-            se: 0.43
+            gain: 4.1,
+            se: 0.36
           }
         },
         rell: {
@@ -9030,40 +9030,40 @@ var DeepEngine = (() => {
         renata: {
           "3031": {
             slot: 5,
-            without: 4,
+            without: 1,
             gain: -1.4,
-            se: 0.15
+            se: 0.12
           }
         },
         renekton: {
           "3031": {
             slot: 1,
             without: null,
-            gain: 5.5,
-            se: 0.46
+            gain: 4.6,
+            se: 0.45
           }
         },
         rengar: {
           "3031": {
             slot: 1,
             without: 2,
-            gain: 3.8,
-            se: 0.69
+            gain: 1.9,
+            se: 0.36
           }
         },
         riven: {
           "3031": {
             slot: 1,
             without: 4,
-            gain: 4.9,
-            se: 0.59
+            gain: 4.4,
+            se: 0.57
           }
         },
         rumble: {
           "3031": {
             slot: null,
             without: null,
-            gain: 3.7,
+            gain: 2.7,
             se: 0.43
           }
         },
@@ -9071,16 +9071,16 @@ var DeepEngine = (() => {
           "3031": {
             slot: null,
             without: null,
-            gain: 2.5,
-            se: 0.22
+            gain: 2.2,
+            se: 0.24
           }
         },
         samira: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 0.9,
-            se: 0.74
+            gain: 0.4,
+            se: 0.35
           }
         },
         sejuani: {
@@ -9095,8 +9095,8 @@ var DeepEngine = (() => {
           "3031": {
             slot: 4,
             without: 4,
-            gain: -1.7,
-            se: 0.26
+            gain: -1.6,
+            se: 0.21
           }
         },
         seraphine: {
@@ -9104,22 +9104,22 @@ var DeepEngine = (() => {
             slot: 1,
             without: 1,
             gain: -1.1,
-            se: 0.16
+            se: 0.13
           }
         },
         sett: {
           "3031": {
             slot: 3,
             without: null,
-            gain: 4.9,
-            se: 0.64
+            gain: 3.8,
+            se: 0.4
           }
         },
         shaco: {
           "3031": {
             slot: 1,
-            without: 1,
-            gain: 4.2,
+            without: null,
+            gain: 3.2,
             se: 0.41
           }
         },
@@ -9135,8 +9135,8 @@ var DeepEngine = (() => {
           "3031": {
             slot: null,
             without: null,
-            gain: 3.6,
-            se: 0.57
+            gain: 3.2,
+            se: 0.54
           }
         },
         singed: {
@@ -9157,10 +9157,10 @@ var DeepEngine = (() => {
         },
         sivir: {
           "3031": {
-            slot: 1,
-            without: 1,
-            gain: 1,
-            se: 1.15
+            slot: 2,
+            without: 2,
+            gain: 0.3,
+            se: 0.24
           }
         },
         skarner: {
@@ -9175,23 +9175,23 @@ var DeepEngine = (() => {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 2,
-            se: 0.52
+            gain: 1.2,
+            se: 0.21
           }
         },
         sona: {
           "3031": {
             slot: null,
             without: null,
-            gain: -2,
+            gain: -1.9,
             se: 0.18
           }
         },
         soraka: {
           "3031": {
             slot: 4,
-            without: 1,
-            gain: -2.5,
+            without: 4,
+            gain: -2.4,
             se: 0.19
           }
         },
@@ -9199,7 +9199,7 @@ var DeepEngine = (() => {
           "3031": {
             slot: null,
             without: null,
-            gain: 1.3,
+            gain: 1.1,
             se: 0.27
           }
         },
@@ -9215,8 +9215,8 @@ var DeepEngine = (() => {
           "3031": {
             slot: null,
             without: null,
-            gain: 1.3,
-            se: 0.34
+            gain: 1.4,
+            se: 0.2
           }
         },
         tahmkench: {
@@ -9224,30 +9224,30 @@ var DeepEngine = (() => {
             slot: 5,
             without: 5,
             gain: -0.4,
-            se: 0.24
+            se: 0.26
           }
         },
         taliyah: {
           "3031": {
             slot: null,
             without: null,
-            gain: 2.4,
-            se: 0.37
+            gain: 1.7,
+            se: 0.16
           }
         },
         talon: {
           "3031": {
             slot: 1,
             without: 4,
-            gain: 2.9,
-            se: 0.39
+            gain: 2.5,
+            se: 0.37
           }
         },
         taric: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: -1.3,
+            gain: -1.1,
             se: 0.16
           }
         },
@@ -9255,7 +9255,7 @@ var DeepEngine = (() => {
           "3031": {
             slot: null,
             without: null,
-            gain: 4.5,
+            gain: 2.4,
             se: 0.3
           }
         },
@@ -9263,7 +9263,7 @@ var DeepEngine = (() => {
           "3031": {
             slot: 1,
             without: 1,
-            gain: -1.4,
+            gain: -1.2,
             se: 0.13
           }
         },
@@ -9271,71 +9271,71 @@ var DeepEngine = (() => {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 0.7,
-            se: 0.57
+            gain: 2.5,
+            se: 0.51
           }
         },
         trundle: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 6.7,
-            se: 0.7
+            gain: 4.9,
+            se: 0.51
           }
         },
         tryndamere: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 1.6,
-            se: 0.57
+            gain: 1.5,
+            se: 0.32
           }
         },
         twistedfate: {
           "3031": {
             slot: 2,
             without: null,
-            gain: 2.1,
-            se: 0.33
+            gain: 1.4,
+            se: 0.11
           }
         },
         twitch: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 2.1,
-            se: 0.91
+            gain: 0.6,
+            se: 0.3
           }
         },
         udyr: {
           "3031": {
             slot: 2,
             without: null,
-            gain: 5.6,
-            se: 0.97
+            gain: 4.7,
+            se: 0.77
           }
         },
         urgot: {
           "3031": {
             slot: null,
             without: null,
-            gain: 3.4,
-            se: 0.44
+            gain: 2.9,
+            se: 0.4
           }
         },
         varus: {
           "3031": {
             slot: 1,
             without: 2,
-            gain: 6,
-            se: 0.27
+            gain: 5.2,
+            se: 0.24
           }
         },
         vayne: {
           "3031": {
             slot: null,
             without: null,
-            gain: 2.8,
+            gain: 2.3,
             se: 0.66
           }
         },
@@ -9343,7 +9343,7 @@ var DeepEngine = (() => {
           "3031": {
             slot: null,
             without: null,
-            gain: 1.3,
+            gain: 1,
             se: 0.27
           }
         },
@@ -9352,119 +9352,119 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: 1.3,
-            se: 0.33
+            se: 0.24
           }
         },
         vex: {
           "3031": {
             slot: null,
             without: null,
-            gain: 1.5,
-            se: 0.15
+            gain: 1.2,
+            se: 0.13
           }
         },
         vi: {
           "3031": {
             slot: 1,
             without: 2,
-            gain: 3.4,
-            se: 0.36
+            gain: 1.4,
+            se: 0.17
           }
         },
         viego: {
           "3031": {
             slot: 1,
             without: 2,
-            gain: 3.6,
-            se: 2.3
+            gain: 1.7,
+            se: 1
           }
         },
         viktor: {
           "3031": {
             slot: null,
             without: null,
-            gain: 0.8,
-            se: 0.19
+            gain: 1.1,
+            se: 0.1
           }
         },
         vladimir: {
           "3031": {
             slot: null,
             without: null,
-            gain: 1.2,
-            se: 0.18
+            gain: 1,
+            se: 0.17
           }
         },
         volibear: {
           "3031": {
             slot: 1,
             without: 4,
-            gain: 4.8,
-            se: 0.38
+            gain: 4.3,
+            se: 0.33
           }
         },
         warwick: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 6,
-            se: 0.35
+            gain: 4.9,
+            se: 0.29
           }
         },
         xayah: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 0.9,
-            se: 0.45
+            gain: 0.7,
+            se: 0.13
           }
         },
         xerath: {
           "3031": {
             slot: null,
             without: null,
-            gain: 1.2,
-            se: 0.19
+            gain: 1,
+            se: 0.2
           }
         },
         xinzhao: {
           "3031": {
             slot: 1,
-            without: 1,
-            gain: 3.8,
-            se: 0.43
+            without: 2,
+            gain: 3.2,
+            se: 0.36
           }
         },
         yasuo: {
           "3031": {
             slot: 2,
             without: 2,
-            gain: 1.2,
-            se: 0.57
+            gain: 1.3,
+            se: 0.55
           }
         },
         yone: {
           "3031": {
             slot: 2,
             without: 2,
-            gain: 0.1,
-            se: 0.79
+            gain: -0.1,
+            se: 0.78
           }
         },
         yorick: {
           "3031": {
             slot: 2,
             without: null,
-            gain: 7.7,
-            se: 0.69
+            gain: 2.9,
+            se: 0.24
           }
         },
         yunara: {
           "3031": {
-            slot: 1,
-            without: 1,
-            gain: 1.9,
-            se: 0.61
+            slot: 3,
+            without: 3,
+            gain: 0.9,
+            se: 0.32
           }
         },
         yuumi: {
@@ -9477,9 +9477,9 @@ var DeepEngine = (() => {
         },
         zaahen: {
           "3031": {
-            slot: 1,
+            slot: 3,
             without: 6,
-            gain: 5.2,
+            gain: 4.8,
             se: 0.56
           }
         },
@@ -9487,7 +9487,7 @@ var DeepEngine = (() => {
           "3031": {
             slot: null,
             without: null,
-            gain: -0.4,
+            gain: -0.5,
             se: 0.28
           }
         },
@@ -9495,16 +9495,16 @@ var DeepEngine = (() => {
           "3031": {
             slot: 3,
             without: null,
-            gain: 4.1,
-            se: 0.6
+            gain: 3.8,
+            se: 0.55
           }
         },
         zeri: {
           "3031": {
             slot: 1,
             without: 2,
-            gain: 1.9,
-            se: 0.66
+            gain: 1.2,
+            se: 0.4
           }
         },
         ziggs: {
@@ -9512,31 +9512,31 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: 0.7,
-            se: 0.31
+            se: 0.13
           }
         },
         zilean: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: -2.7,
-            se: 0.32
+            gain: -2.3,
+            se: 0.29
           }
         },
         zoe: {
           "3031": {
             slot: null,
             without: null,
-            gain: 1.7,
-            se: 0.29
+            gain: 1.8,
+            se: 0.17
           }
         },
         zyra: {
           "3031": {
             slot: null,
             without: null,
-            gain: 1.3,
-            se: 0.24
+            gain: 1.4,
+            se: 0.19
           }
         }
       },
@@ -9545,14 +9545,14 @@ var DeepEngine = (() => {
           "3004": {
             slot: 3,
             without: null,
-            gain: 3.5,
-            se: 0.36
+            gain: 3.6,
+            se: 0.2
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 32.1,
-            se: 5.68
+            gain: 2.3,
+            se: 0.19
           }
         },
         akali: {
@@ -9574,13 +9574,13 @@ var DeepEngine = (() => {
             slot: 6,
             without: 6,
             gain: -0.6,
-            se: 0.32
+            se: 0.31
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 1.9,
-            se: 0.59
+            gain: -0.5,
+            se: 0.18
           }
         },
         amumu: {
@@ -9588,111 +9588,111 @@ var DeepEngine = (() => {
             slot: 1,
             without: 1,
             gain: -2,
-            se: 0.21
+            se: 0.22
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 11.9,
-            se: 2.94
+            gain: -0.6,
+            se: 0.15
           }
         },
         anivia: {
           "3004": {
             slot: null,
             without: null,
-            gain: 3.5,
-            se: 0.59
+            gain: 3.3,
+            se: 0.57
           },
           "3146": {
-            slot: 2,
-            without: 2,
-            gain: 7.7,
-            se: 1.14
+            slot: 3,
+            without: 3,
+            gain: 1.6,
+            se: 0.26
           }
         },
         annie: {
           "3004": {
             slot: 5,
             without: null,
-            gain: 4.1,
-            se: 0.19
+            gain: 3.8,
+            se: 0.08
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 20.8,
-            se: 1.91
+            gain: 2.3,
+            se: 0.09
           }
         },
         ashe: {
           "3004": {
             slot: 2,
             without: 1,
-            gain: -16.6,
-            se: 0.7
+            gain: -6.7,
+            se: 0.3
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: -8.1,
-            se: 0.53
+            gain: -3.2,
+            se: 0.24
           }
         },
         aurelionsol: {
           "3004": {
             slot: 5,
             without: null,
-            gain: 6,
-            se: 0.29
+            gain: 5.4,
+            se: 0.25
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 29.2,
-            se: 2.99
+            gain: 3.5,
+            se: 0.22
           }
         },
         aurora: {
           "3004": {
-            slot: null,
+            slot: 4,
             without: null,
-            gain: 3.8,
-            se: 0.28
+            gain: 3.6,
+            se: 0.19
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 30.5,
-            se: 4.01
+            gain: 2.2,
+            se: 0.22
           }
         },
         azir: {
           "3004": {
             slot: 1,
-            without: null,
-            gain: 2.8,
-            se: 0.33
+            without: 1,
+            gain: 2.7,
+            se: 0.2
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 25.6,
-            se: 1.74
+            gain: 2.3,
+            se: 0.17
           }
         },
         bard: {
           "3004": {
             slot: 1,
             without: 1,
-            gain: 2.9,
+            gain: 2.5,
             se: 0.22
           },
           "3146": {
             slot: null,
             without: null,
-            gain: 0.2,
-            se: 0.69
+            gain: 2,
+            se: 0.36
           }
         },
         blitzcrank: {
@@ -9705,8 +9705,8 @@ var DeepEngine = (() => {
           "3146": {
             slot: 1,
             without: 1,
-            gain: 0.4,
-            se: 5.02
+            gain: -0.3,
+            se: 0.17
           }
         },
         brand: {
@@ -9714,40 +9714,40 @@ var DeepEngine = (() => {
             slot: 4,
             without: null,
             gain: 3.1,
-            se: 0.44
+            se: 0.22
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 27.6,
-            se: 5.55
+            gain: 1.9,
+            se: 0.18
           }
         },
         braum: {
           "3004": {
             slot: 3,
             without: 4,
-            gain: 0.3,
+            gain: 0.2,
             se: 0.36
           },
           "3146": {
             slot: 2,
             without: 2,
-            gain: -2.4,
-            se: 0.46
+            gain: -0.9,
+            se: 0.33
           }
         },
         cassiopeia: {
           "3004": {
             slot: null,
             without: null,
-            gain: -0.1,
-            se: 0.16
+            gain: -0.5,
+            se: 0.17
           },
           "3146": {
             slot: 3,
             without: 3,
-            gain: 0.7,
+            gain: 0.6,
             se: 0.24
           }
         },
@@ -9756,69 +9756,69 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: -1.1,
-            se: 0.25
+            se: 0.24
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 3.7,
-            se: 0.81
+            gain: -0.5,
+            se: 0.12
           }
         },
         diana: {
           "3004": {
             slot: 4,
             without: null,
-            gain: 9,
-            se: 0.4
+            gain: 7.3,
+            se: 0.37
           },
           "3146": {
-            slot: 1,
+            slot: 2,
             without: null,
-            gain: 6.4,
-            se: 0.41
+            gain: 4.9,
+            se: 0.37
           }
         },
         ekko: {
           "3004": {
             slot: 1,
             without: 1,
-            gain: 13.7,
-            se: 0.49
+            gain: 10.2,
+            se: 0.36
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 7.2,
-            se: 0.4
+            gain: 5.6,
+            se: 0.37
           }
         },
         elise: {
           "3004": {
             slot: 3,
             without: null,
-            gain: 10.6,
-            se: 0.44
+            gain: 8.4,
+            se: 0.33
           },
           "3146": {
             slot: 2,
             without: null,
-            gain: 5.3,
-            se: 0.4
+            gain: 4.1,
+            se: 0.33
           }
         },
         evelynn: {
           "3004": {
             slot: 1,
             without: null,
-            gain: 9.7,
-            se: 0.37
+            gain: 8.2,
+            se: 0.33
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 6.5,
-            se: 0.29
+            gain: 5.4,
+            se: 0.26
           }
         },
         ezreal: {
@@ -9826,41 +9826,41 @@ var DeepEngine = (() => {
             slot: 2,
             without: 2,
             gain: 0.5,
-            se: 1
+            se: 0.6
           },
           "3146": {
             slot: 2,
             without: null,
-            gain: 3.7,
-            se: 0.61
+            gain: 3.3,
+            se: 0.52
           }
         },
         fiddlesticks: {
           "3004": {
             slot: 3,
             without: 5,
-            gain: 3.2,
+            gain: 3,
             se: 0.56
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 1.8,
-            se: 0.6
+            gain: 1.7,
+            se: 0.55
           }
         },
         fizz: {
           "3004": {
             slot: 4,
             without: null,
-            gain: 9.3,
-            se: 0.42
+            gain: 8.7,
+            se: 0.38
           },
           "3146": {
             slot: 1,
             without: 6,
-            gain: 5.8,
-            se: 0.37
+            gain: 5.4,
+            se: 0.33
           }
         },
         galio: {
@@ -9873,162 +9873,162 @@ var DeepEngine = (() => {
           "3146": {
             slot: 1,
             without: 1,
-            gain: 8,
-            se: 0.87
+            gain: -0.6,
+            se: 0.16
           }
         },
         gangplank: {
           "3004": {
             slot: 3,
             without: 5,
-            gain: 3.3,
-            se: 0.39
+            gain: 3.1,
+            se: 0.34
           },
           "3146": {
             slot: null,
             without: null,
-            gain: 3.3,
-            se: 0.56
+            gain: 3.1,
+            se: 0.5
           }
         },
         gragas: {
           "3004": {
             slot: 3,
             without: null,
-            gain: 11.9,
-            se: 0.45
+            gain: 10.5,
+            se: 0.41
           },
           "3146": {
             slot: 4,
             without: null,
-            gain: 5.9,
-            se: 0.38
+            gain: 5,
+            se: 0.35
           }
         },
         gwen: {
           "3004": {
             slot: 6,
             without: null,
-            gain: 8.3,
-            se: 0.61
+            gain: 7.1,
+            se: 0.57
           },
           "3146": {
             slot: 2,
             without: null,
-            gain: 5.7,
-            se: 0.44
+            gain: 4.6,
+            se: 0.43
           }
         },
         heimerdinger: {
           "3004": {
             slot: null,
             without: null,
-            gain: 3.9,
-            se: 0.26
+            gain: 3.6,
+            se: 0.17
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 36.7,
-            se: 2.96
+            gain: 3.4,
+            se: 0.2
           }
         },
         hwei: {
           "3004": {
             slot: 3,
             without: null,
-            gain: 0.9,
-            se: 1.01
+            gain: 1.2,
+            se: 1
           },
           "3146": {
-            slot: 1,
+            slot: 2,
             without: 1,
-            gain: 6.6,
-            se: 5.22
+            gain: 1.1,
+            se: 0.65
           }
         },
         ivern: {
           "3004": {
             slot: null,
             without: null,
-            gain: -1.6,
-            se: 0.37
+            gain: -1.9,
+            se: 0.34
           },
           "3146": {
             slot: null,
             without: null,
-            gain: -10.7,
-            se: 1.25
+            gain: -1.5,
+            se: 0.14
           }
         },
         janna: {
           "3004": {
             slot: 6,
             without: 6,
-            gain: -1.3,
-            se: 0.46
+            gain: 0.2,
+            se: 0.39
           },
           "3146": {
             slot: null,
             without: null,
-            gain: -0.2,
-            se: 0.44
+            gain: 0.3,
+            se: 0.35
           }
         },
         jax: {
           "3004": {
             slot: 3,
             without: 3,
-            gain: 2.4,
-            se: 0.56
+            gain: 2,
+            se: 0.52
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 3.3,
-            se: 0.63
+            gain: 2.4,
+            se: 0.7
           }
         },
         kaisa: {
           "3004": {
             slot: 3,
             without: 2,
-            gain: -3.6,
-            se: 0.35
+            gain: -2.1,
+            se: 0.31
           },
           "3146": {
             slot: 2,
             without: 1,
-            gain: -1.3,
-            se: 0.46
+            gain: -0.5,
+            se: 0.38
           }
         },
         kalista: {
           "3004": {
             slot: null,
             without: 6,
-            gain: -8.7,
-            se: 0.58
+            gain: -4.2,
+            se: 0.39
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: -1.4,
-            se: 0.53
+            gain: -2.2,
+            se: 0.41
           }
         },
         karma: {
           "3004": {
-            slot: 1,
+            slot: 2,
             without: 2,
-            gain: 3,
-            se: 0.68
+            gain: 0.9,
+            se: 0.21
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 4.4,
-            se: 1.75
+            gain: 1,
+            se: 0.15
           }
         },
         karthus: {
@@ -10041,162 +10041,162 @@ var DeepEngine = (() => {
           "3146": {
             slot: 1,
             without: 1,
-            gain: 55.1,
-            se: 2.33
+            gain: 1.8,
+            se: 0.09
           }
         },
         kassadin: {
           "3004": {
             slot: 2,
             without: 2,
-            gain: 18.9,
-            se: 1.71
+            gain: 7.5,
+            se: 0.8
           },
           "3146": {
             slot: 1,
             without: 2,
-            gain: 2.6,
-            se: 1.56
+            gain: 0.7,
+            se: 0.59
           }
         },
         katarina: {
           "3004": {
             slot: null,
             without: null,
-            gain: 2.7,
-            se: 0.63
+            gain: 2.8,
+            se: 0.58
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 3.2,
-            se: 0.77
+            gain: 3.4,
+            se: 0.7
           }
         },
         kayle: {
           "3004": {
             slot: null,
             without: null,
-            gain: 5.6,
-            se: 0.61
+            gain: 5.4,
+            se: 0.56
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 4.4,
-            se: 0.74
+            gain: 4.2,
+            se: 0.62
           }
         },
         kennen: {
           "3004": {
             slot: null,
             without: null,
-            gain: 2.1,
-            se: 0.3
+            gain: 2.2,
+            se: 0.1
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 33.4,
-            se: 3.3
+            gain: 3.2,
+            se: 0.17
           }
         },
         kogmaw: {
           "3004": {
             slot: 1,
             without: 1,
-            gain: 6.1,
-            se: 0.57
+            gain: 5.9,
+            se: 0.55
           },
           "3146": {
             slot: null,
             without: null,
-            gain: 3.7,
-            se: 0.37
+            gain: 3.5,
+            se: 0.36
           }
         },
         leblanc: {
           "3004": {
             slot: 3,
             without: null,
-            gain: 12.1,
-            se: 0.52
+            gain: 11.5,
+            se: 0.49
           },
           "3146": {
             slot: 6,
             without: null,
-            gain: 7.2,
-            se: 0.47
+            gain: 6.7,
+            se: 0.45
           }
         },
         lillia: {
           "3004": {
             slot: 3,
             without: null,
-            gain: 14.1,
+            gain: 11.3,
             se: 0.65
           },
           "3146": {
             slot: 1,
             without: 4,
-            gain: 8.3,
-            se: 0.57
+            gain: 6.2,
+            se: 0.53
           }
         },
         lissandra: {
           "3004": {
             slot: 3,
-            without: null,
-            gain: 3.4,
-            se: 0.16
+            without: 4,
+            gain: 3.1,
+            se: 0.14
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 23.1,
-            se: 3
+            gain: 1.9,
+            se: 0.15
           }
         },
         locke: {
           "3004": {
             slot: 1,
             without: 1,
-            gain: 7.3,
-            se: 0.44
+            gain: 5.7,
+            se: 0.26
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 4.6,
-            se: 0.32
+            gain: 3.8,
+            se: 0.2
           }
         },
         lulu: {
           "3004": {
             slot: null,
             without: null,
-            gain: -0.7,
-            se: 0.59
+            gain: -0.2,
+            se: 0.58
           },
           "3146": {
             slot: null,
             without: null,
-            gain: -1.2,
+            gain: -1.1,
             se: 0.39
           }
         },
         lux: {
           "3004": {
-            slot: 3,
+            slot: 2,
             without: null,
-            gain: 4.2,
-            se: 0.28
+            gain: 3.6,
+            se: 0.22
           },
           "3146": {
             slot: 1,
-            without: 1,
-            gain: 13.6,
-            se: 1.97
+            without: 2,
+            gain: 1.9,
+            se: 0.19
           }
         },
         malphite: {
@@ -10204,27 +10204,27 @@ var DeepEngine = (() => {
             slot: 2,
             without: 1,
             gain: -1.2,
-            se: 0.29
-          },
-          "3146": {
-            slot: 1,
-            without: 1,
-            gain: 0.7,
-            se: 2.28
-          }
-        },
-        malzahar: {
-          "3004": {
-            slot: 5,
-            without: null,
-            gain: 2.4,
             se: 0.3
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 16,
-            se: 4.07
+            gain: -0.3,
+            se: 0.13
+          }
+        },
+        malzahar: {
+          "3004": {
+            slot: 6,
+            without: null,
+            gain: 2.1,
+            se: 0.21
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 1.5,
+            se: 0.23
           }
         },
         maokai: {
@@ -10237,49 +10237,49 @@ var DeepEngine = (() => {
           "3146": {
             slot: 1,
             without: 1,
-            gain: 10.3,
-            se: 4.59
+            gain: -0.3,
+            se: 0.11
           }
         },
         mel: {
           "3004": {
             slot: 3,
             without: 3,
-            gain: 1.5,
-            se: 0.36
+            gain: 1.3,
+            se: 0.19
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 6,
-            se: 1.33
+            gain: 0.9,
+            se: 0.21
           }
         },
         milio: {
           "3004": {
             slot: 1,
             without: 1,
-            gain: -1.9,
-            se: 0.58
+            gain: 0.4,
+            se: 0.45
           },
           "3146": {
             slot: null,
             without: null,
-            gain: -1,
-            se: 0.29
+            gain: -0.1,
+            se: 0.35
           }
         },
         missfortune: {
           "3004": {
             slot: 3,
             without: 3,
-            gain: -2.1,
-            se: 0.57
+            gain: -1.6,
+            se: 0.64
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: -2,
+            gain: -1.4,
             se: 0.71
           }
         },
@@ -10287,126 +10287,126 @@ var DeepEngine = (() => {
           "3004": {
             slot: null,
             without: null,
-            gain: 3.6,
-            se: 0.49
+            gain: 2.9,
+            se: 0.47
           },
           "3146": {
             slot: 2,
             without: 2,
-            gain: 4.9,
-            se: 0.5
+            gain: 3.9,
+            se: 0.42
           }
         },
         morgana: {
           "3004": {
             slot: 1,
             without: 1,
-            gain: -0.7,
-            se: 0.21
+            gain: -0.6,
+            se: 0.13
           },
           "3146": {
             slot: null,
             without: null,
-            gain: -4.7,
-            se: 1.72
+            gain: -0.3,
+            se: 0.17
           }
         },
         nami: {
           "3004": {
             slot: 5,
             without: 5,
-            gain: 1.5,
-            se: 0.65
+            gain: 0.7,
+            se: 0.45
           },
           "3146": {
             slot: null,
             without: null,
-            gain: 0.7,
-            se: 0.29
+            gain: 0.2,
+            se: 0.25
           }
         },
         nasus: {
           "3004": {
             slot: 3,
             without: 3,
-            gain: -2.3,
-            se: 0.35
+            gain: -2.4,
+            se: 0.38
           },
           "3146": {
             slot: 3,
             without: 3,
-            gain: -0.6,
-            se: 0.53
+            gain: -0.8,
+            se: 0.5
           }
         },
         nautilus: {
           "3004": {
             slot: null,
-            without: 3,
+            without: 4,
             gain: -0.9,
-            se: 0.26
+            se: 0.27
           },
           "3146": {
             slot: 2,
             without: 2,
-            gain: 3.3,
-            se: 0.8
+            gain: -0.4,
+            se: 0.33
           }
         },
         neeko: {
           "3004": {
             slot: 2,
-            without: null,
-            gain: 2.9,
-            se: 0.22
+            without: 6,
+            gain: 2.6,
+            se: 0.19
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 11.6,
-            se: 1.88
+            gain: 1.4,
+            se: 0.24
           }
         },
         nidalee: {
           "3004": {
             slot: 3,
             without: 3,
-            gain: 3.2,
-            se: 0.65
+            gain: 3,
+            se: 0.63
           },
           "3146": {
             slot: 2,
             without: 2,
-            gain: 2.4,
-            se: 0.64
+            gain: 2.2,
+            se: 0.55
           }
         },
         nunu: {
           "3004": {
             slot: 1,
             without: 1,
-            gain: 3.9,
-            se: 0.35
+            gain: 5.6,
+            se: 0.34
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 1.1,
-            se: 0.65
+            gain: 1.2,
+            se: 0.59
           }
         },
         orianna: {
           "3004": {
             slot: 3,
             without: null,
-            gain: 3,
-            se: 0.2
+            gain: 2.7,
+            se: 0.18
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 20.6,
-            se: 3.05
+            gain: 2.1,
+            se: 0.16
           }
         },
         rakan: {
@@ -10414,55 +10414,55 @@ var DeepEngine = (() => {
             slot: 1,
             without: 1,
             gain: 4.3,
-            se: 0.16
+            se: 0.15
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 2.7,
+            gain: 2.6,
             se: 0.13
           }
         },
         rammus: {
           "3004": {
-            slot: 2,
-            without: 2,
-            gain: -0.3,
-            se: 0.26
+            slot: null,
+            without: 6,
+            gain: -0.2,
+            se: 0.27
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 1,
-            se: 0.37
+            gain: 0,
+            se: 0.15
           }
         },
         renata: {
           "3004": {
             slot: null,
             without: 1,
-            gain: -2.2,
-            se: 0.26
+            gain: -3.2,
+            se: 0.18
           },
           "3146": {
             slot: null,
             without: null,
-            gain: -11.1,
-            se: 0.88
+            gain: -1.8,
+            se: 0.16
           }
         },
         rumble: {
           "3004": {
             slot: null,
             without: null,
-            gain: 3.9,
-            se: 0.46
+            gain: 3.2,
+            se: 0.49
           },
           "3146": {
             slot: 2,
             without: 6,
-            gain: 5,
-            se: 0.61
+            gain: 4.1,
+            se: 0.5
           }
         },
         sejuani: {
@@ -10475,50 +10475,50 @@ var DeepEngine = (() => {
           "3146": {
             slot: 1,
             without: 1,
-            gain: 1.1,
-            se: 1.13
+            gain: -0.5,
+            se: 0.14
           }
         },
         senna: {
           "3004": {
-            slot: 1,
+            slot: null,
             without: null,
             gain: 2,
-            se: 0.29
+            se: 0.15
           },
           "3146": {
             slot: 6,
             without: 6,
-            gain: 24.3,
-            se: 2.29
+            gain: 0,
+            se: 0.16
           }
         },
         seraphine: {
           "3004": {
             slot: 1,
             without: 1,
-            gain: -0.4,
-            se: 0.19
+            gain: -2.1,
+            se: 0.15
           },
           "3146": {
             slot: null,
             without: null,
-            gain: -4.6,
-            se: 1.56
+            gain: -1.2,
+            se: 0.17
           }
         },
         shaco: {
           "3004": {
             slot: 3,
             without: 3,
-            gain: -2.2,
+            gain: -1.7,
             se: 0.46
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: -0.5,
-            se: 0.46
+            gain: -0.4,
+            se: 0.42
           }
         },
         shen: {
@@ -10529,46 +10529,46 @@ var DeepEngine = (() => {
             se: 0.2
           },
           "3146": {
-            slot: 1,
-            without: 1,
-            gain: 1.5,
-            se: 0.58
+            slot: 2,
+            without: 2,
+            gain: 0.6,
+            se: 0.38
           }
         },
         shyvana: {
           "3004": {
             slot: null,
             without: null,
-            gain: 0.4,
+            gain: 0.2,
             se: 0.5
           },
           "3146": {
             slot: 2,
             without: 2,
-            gain: 1,
-            se: 0.54
+            gain: 0.8,
+            se: 0.53
           }
         },
         singed: {
           "3004": {
-            slot: 2,
-            without: 2,
+            slot: null,
+            without: null,
             gain: 0.2,
             se: 0.25
           },
           "3146": {
             slot: 2,
             without: 2,
-            gain: 2.6,
-            se: 0.7
+            gain: 1,
+            se: 0.48
           }
         },
         sona: {
           "3004": {
             slot: 5,
             without: 5,
-            gain: 1.3,
-            se: 0.31
+            gain: 1.6,
+            se: 0.29
           },
           "3146": {
             slot: null,
@@ -10581,12 +10581,12 @@ var DeepEngine = (() => {
           "3004": {
             slot: 6,
             without: 6,
-            gain: 1.6,
-            se: 0.32
+            gain: 2.1,
+            se: 0.3
           },
           "3146": {
             slot: 1,
-            without: 1,
+            without: 4,
             gain: 0.4,
             se: 0.25
           }
@@ -10595,14 +10595,14 @@ var DeepEngine = (() => {
           "3004": {
             slot: 3,
             without: 6,
-            gain: 2.9,
+            gain: 2.7,
             se: 0.33
           },
           "3146": {
             slot: 3,
             without: 6,
-            gain: 2.1,
-            se: 0.33
+            gain: 1.9,
+            se: 0.3
           }
         },
         sylas: {
@@ -10615,50 +10615,50 @@ var DeepEngine = (() => {
           "3146": {
             slot: 1,
             without: 1,
-            gain: 1.3,
-            se: 0.5
+            gain: 1.7,
+            se: 0.43
           }
         },
         syndra: {
           "3004": {
             slot: 3,
             without: null,
-            gain: 3.3,
-            se: 0.41
+            gain: 3.1,
+            se: 0.32
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 24.3,
-            se: 3.43
+            gain: 1.9,
+            se: 0.24
           }
         },
         tahmkench: {
           "3004": {
             slot: 5,
             without: 5,
-            gain: -0.9,
-            se: 0.29
+            gain: -0.8,
+            se: 0.3
           },
           "3146": {
             slot: 5,
             without: 5,
-            gain: -0.1,
-            se: 0.61
+            gain: 0,
+            se: 0.65
           }
         },
         taliyah: {
           "3004": {
             slot: 3,
             without: null,
-            gain: 5.1,
-            se: 0.33
+            gain: 4.3,
+            se: 0.18
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 20.1,
-            se: 2.62
+            gain: 2.8,
+            se: 0.22
           }
         },
         taric: {
@@ -10666,69 +10666,69 @@ var DeepEngine = (() => {
             slot: 1,
             without: 1,
             gain: 0.1,
-            se: 0.43
+            se: 0.47
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 0.1,
-            se: 0.21
+            gain: 0.2,
+            se: 0.22
           }
         },
         teemo: {
           "3004": {
             slot: 5,
             without: null,
-            gain: 6.9,
-            se: 0.25
+            gain: 4.7,
+            se: 0.24
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 4.3,
-            se: 0.5
+            gain: 2.6,
+            se: 0.44
           }
         },
         thresh: {
           "3004": {
             slot: 1,
             without: 1,
-            gain: -1.3,
-            se: 0.25
+            gain: -1.2,
+            se: 0.16
           },
           "3146": {
-            slot: null,
-            without: null,
-            gain: -0.9,
-            se: 0.35
+            slot: 1,
+            without: 1,
+            gain: -0.8,
+            se: 0.1
           }
         },
         trundle: {
           "3004": {
             slot: 4,
             without: 1,
-            gain: -14.7,
-            se: 0.59
+            gain: -10.2,
+            se: 0.46
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: -7.1,
-            se: 0.55
+            gain: -4.5,
+            se: 0.44
           }
         },
         tryndamere: {
           "3004": {
             slot: null,
             without: null,
-            gain: 1.5,
-            se: 0.43
+            gain: 2,
+            se: 0.37
           },
           "3146": {
             slot: 1,
             without: null,
-            gain: 5.3,
-            se: 0.63
+            gain: 2.9,
+            se: 0.48
           }
         },
         twistedfate: {
@@ -10736,111 +10736,111 @@ var DeepEngine = (() => {
             slot: 3,
             without: 3,
             gain: 0.6,
-            se: 0.33
+            se: 0.18
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 6.4,
-            se: 2.56
+            gain: 0.2,
+            se: 0.19
           }
         },
         twitch: {
           "3004": {
             slot: null,
             without: null,
-            gain: 0.1,
+            gain: 0.3,
             se: 0.29
           },
           "3146": {
             slot: 1,
-            without: 1,
-            gain: 5.9,
-            se: 0.39
+            without: null,
+            gain: 2.9,
+            se: 0.32
           }
         },
         udyr: {
           "3004": {
             slot: 2,
             without: 3,
-            gain: 2.5,
-            se: 1.21
+            gain: 2.4,
+            se: 0.88
           },
           "3146": {
             slot: 2,
             without: 2,
-            gain: 0.9,
-            se: 0.68
+            gain: 0.7,
+            se: 0.61
           }
         },
         varus: {
           "3004": {
             slot: 2,
             without: 2,
-            gain: -0.3,
-            se: 0.87
+            gain: -0.1,
+            se: 0.38
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 4.9,
-            se: 0.38
+            gain: 4.3,
+            se: 0.33
           }
         },
         veigar: {
           "3004": {
             slot: null,
             without: null,
-            gain: 4.5,
-            se: 0.32
+            gain: 2.6,
+            se: 0.26
           },
           "3146": {
-            slot: 1,
+            slot: 3,
             without: 3,
-            gain: 4.7,
-            se: 0.53
+            gain: 1.5,
+            se: 0.22
           }
         },
         velkoz: {
           "3004": {
             slot: 2,
             without: null,
-            gain: 2.3,
-            se: 0.32
+            gain: 2.1,
+            se: 0.27
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 13.8,
-            se: 2.61
+            gain: 2,
+            se: 0.24
           }
         },
         vex: {
           "3004": {
             slot: 3,
             without: 4,
-            gain: 2.4,
-            se: 0.22
+            gain: 2.3,
+            se: 0.19
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 6.6,
-            se: 1.12
+            gain: 1.4,
+            se: 0.29
           }
         },
         viktor: {
           "3004": {
             slot: 3,
             without: null,
-            gain: 3.2,
-            se: 0.19
+            gain: 2.9,
+            se: 0.13
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 10.9,
-            se: 1.64
+            gain: 1.6,
+            se: 0.16
           }
         },
         vladimir: {
@@ -10848,83 +10848,83 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: 2.5,
-            se: 0.19
+            se: 0.17
           },
           "3146": {
             slot: 1,
             without: 3,
-            gain: 3.3,
-            se: 0.2
+            gain: 3.2,
+            se: 0.19
           }
         },
         volibear: {
           "3004": {
             slot: 3,
             without: 3,
-            gain: -2.4,
-            se: 0.46
+            gain: -2.3,
+            se: 0.42
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: -0.5,
-            se: 0.36
+            gain: -0.6,
+            se: 0.32
           }
         },
         xerath: {
           "3004": {
             slot: 3,
             without: null,
-            gain: 3.3,
-            se: 0.32
+            gain: 3.4,
+            se: 0.25
           },
           "3146": {
-            slot: 1,
-            without: 1,
-            gain: 18.5,
-            se: 6.22
+            slot: 2,
+            without: 2,
+            gain: 1.7,
+            se: 0.23
           }
         },
         xinzhao: {
           "3004": {
             slot: 3,
             without: 4,
-            gain: -3.9,
-            se: 0.57
+            gain: -3.8,
+            se: 0.5
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: -1.1,
-            se: 0.38
+            gain: -1.4,
+            se: 0.31
           }
         },
         yunara: {
           "3004": {
             slot: null,
             without: null,
-            gain: 2.8,
-            se: 0.42
+            gain: 2.6,
+            se: 0.36
           },
           "3146": {
             slot: 1,
-            without: 1,
-            gain: 4.7,
-            se: 0.45
+            without: null,
+            gain: 3.5,
+            se: 0.42
           }
         },
         yuumi: {
           "3004": {
             slot: 5,
             without: 5,
-            gain: -0.1,
-            se: 0.22
+            gain: 0.2,
+            se: 0.2
           },
           "3146": {
             slot: null,
             without: null,
-            gain: -0.3,
-            se: 0.18
+            gain: -0.2,
+            se: 0.17
           }
         },
         zac: {
@@ -10937,64 +10937,64 @@ var DeepEngine = (() => {
           "3146": {
             slot: 1,
             without: 1,
-            gain: 10.4,
-            se: 1.54
+            gain: -0.4,
+            se: 0.29
           }
         },
         zeri: {
           "3004": {
             slot: 1,
             without: 5,
-            gain: 3.7,
-            se: 0.41
+            gain: 1.8,
+            se: 0.21
           },
           "3146": {
             slot: 1,
             without: 5,
-            gain: 4.4,
-            se: 0.47
+            gain: 2.1,
+            se: 0.26
           }
         },
         ziggs: {
           "3004": {
             slot: 3,
             without: 4,
-            gain: 2.3,
-            se: 0.28
+            gain: 2.4,
+            se: 0.17
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 11.4,
-            se: 3.18
+            gain: 1.4,
+            se: 0.16
           }
         },
         zilean: {
           "3004": {
             slot: 1,
             without: 1,
-            gain: -3.8,
-            se: 0.49
+            gain: -3.5,
+            se: 0.31
           },
           "3146": {
-            slot: null,
-            without: null,
-            gain: -4,
-            se: 0.95
+            slot: 4,
+            without: 4,
+            gain: -1.9,
+            se: 0.37
           }
         },
         zoe: {
           "3004": {
             slot: 3,
             without: 3,
-            gain: 2.3,
-            se: 0.33
+            gain: 2.4,
+            se: 0.16
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 14.4,
-            se: 2.1
+            gain: 1.9,
+            se: 0.25
           }
         },
         zyra: {
@@ -11002,13 +11002,13 @@ var DeepEngine = (() => {
             slot: 4,
             without: null,
             gain: 3,
-            se: 0.29
+            se: 0.19
           },
           "3146": {
             slot: 1,
             without: 1,
-            gain: 11.4,
-            se: 3.37
+            gain: 2,
+            se: 0.28
           }
         }
       },
@@ -11017,271 +11017,271 @@ var DeepEngine = (() => {
           "3146": {
             slot: 1,
             without: null,
-            gain: 9.3,
-            se: 0.29
+            gain: 7.2,
+            se: 0.28
           }
         },
         aphelios: {
           "3146": {
             slot: 1,
-            without: 1,
-            gain: 11,
-            se: 0.52
+            without: null,
+            gain: 7.7,
+            se: 0.47
           }
         },
         ashe: {
           "3146": {
             slot: 1,
             without: 1,
-            gain: -6.6,
-            se: 0.58
+            gain: -2,
+            se: 0.33
           }
         },
         belveth: {
           "3146": {
             slot: 1,
             without: null,
-            gain: 9.9,
-            se: 0.65
+            gain: 8.2,
+            se: 0.56
           }
         },
         briar: {
           "3146": {
             slot: 1,
             without: null,
-            gain: 7,
-            se: 0.62
+            gain: 6,
+            se: 0.58
           }
         },
         caitlyn: {
           "3146": {
             slot: 1,
             without: 6,
-            gain: 8.6,
-            se: 0.71
+            gain: 7.3,
+            se: 0.7
           }
         },
         corki: {
           "3146": {
             slot: 1,
             without: 1,
-            gain: 8.6,
-            se: 0.51
+            gain: 7.5,
+            se: 0.46
           }
         },
         ezreal: {
           "3146": {
             slot: 2,
             without: null,
-            gain: 4.3,
-            se: 0.61
+            gain: 3.5,
+            se: 0.52
           }
         },
         fiora: {
           "3146": {
             slot: 4,
             without: null,
-            gain: 13.8,
-            se: 0.58
+            gain: 11.9,
+            se: 0.59
           }
         },
         gangplank: {
           "3146": {
             slot: 6,
             without: null,
-            gain: 4.9,
-            se: 0.53
+            gain: 4.2,
+            se: 0.5
           }
         },
         gnar: {
           "3146": {
             slot: null,
             without: null,
-            gain: 3,
-            se: 0.47
+            gain: 2.6,
+            se: 0.36
           }
         },
         graves: {
           "3146": {
             slot: 1,
             without: null,
-            gain: 7.5,
-            se: 0.36
+            gain: 6.1,
+            se: 0.31
           }
         },
         hecarim: {
           "3146": {
             slot: 2,
             without: null,
-            gain: 4.1,
-            se: 0.7
+            gain: 3.6,
+            se: 0.61
           }
         },
         illaoi: {
           "3146": {
             slot: 2,
             without: 2,
-            gain: 6.5,
-            se: 0.48
+            gain: 5.8,
+            se: 0.46
           }
         },
         irelia: {
           "3146": {
             slot: null,
             without: null,
-            gain: 2.3,
-            se: 0.56
+            gain: 2.4,
+            se: 0.54
           }
         },
         jarvaniv: {
           "3146": {
             slot: 1,
             without: null,
-            gain: 6.8,
-            se: 0.43
+            gain: 5.6,
+            se: 0.4
           }
         },
         jax: {
           "3146": {
             slot: 1,
             without: 1,
-            gain: -0.8,
-            se: 0.54
+            gain: -0.7,
+            se: 0.65
           }
         },
         jayce: {
           "3146": {
             slot: 1,
             without: null,
-            gain: 6.7,
-            se: 0.54
+            gain: 5.4,
+            se: 0.51
           }
         },
         jhin: {
           "3146": {
             slot: 1,
-            without: 1,
-            gain: 4.4,
-            se: 0.4
+            without: 4,
+            gain: 3.8,
+            se: 0.39
           }
         },
         jinx: {
           "3146": {
             slot: 1,
             without: 1,
-            gain: 7.3,
-            se: 0.67
+            gain: 6.1,
+            se: 0.55
           }
         },
         kaisa: {
           "3146": {
             slot: 1,
             without: 1,
-            gain: 1.5,
-            se: 0.44
+            gain: 2.1,
+            se: 0.38
           }
         },
         kalista: {
           "3146": {
             slot: 1,
             without: 1,
-            gain: 4.7,
-            se: 0.52
+            gain: 2.6,
+            se: 0.33
           }
         },
         katarina: {
           "3146": {
             slot: 1,
             without: 1,
-            gain: -2.3,
-            se: 0.65
+            gain: -1.6,
+            se: 0.62
           }
         },
         khazix: {
           "3146": {
             slot: 1,
             without: null,
-            gain: 11.5,
-            se: 0.38
+            gain: 9.5,
+            se: 0.36
           }
         },
         kindred: {
           "3146": {
             slot: 1,
             without: null,
-            gain: 9.9,
-            se: 0.46
+            gain: 7,
+            se: 0.42
           }
         },
         kogmaw: {
           "3146": {
             slot: null,
             without: null,
-            gain: 2.6,
-            se: 0.31
+            gain: 2.4,
+            se: 0.3
           }
         },
         leesin: {
           "3146": {
             slot: 1,
             without: null,
-            gain: 11.8,
-            se: 0.42
+            gain: 10.5,
+            se: 0.37
           }
         },
         lucian: {
           "3146": {
             slot: 1,
-            without: 1,
-            gain: 6.2,
-            se: 0.61
+            without: null,
+            gain: 5.5,
+            se: 0.6
           }
         },
         masteryi: {
           "3146": {
             slot: 1,
             without: null,
-            gain: 12.5,
-            se: 0.75
+            gain: 9.5,
+            se: 0.73
           }
         },
         missfortune: {
           "3146": {
             slot: 1,
             without: 1,
-            gain: 1.5,
-            se: 0.88
+            gain: 1.2,
+            se: 0.82
           }
         },
         monkeyking: {
           "3146": {
             slot: 1,
             without: null,
-            gain: 6.8,
-            se: 0.42
+            gain: 5.5,
+            se: 0.41
           }
         },
         nasus: {
           "3146": {
             slot: 3,
             without: 3,
-            gain: 0,
-            se: 0.49
+            gain: -0.2,
+            se: 0.43
           }
         },
         nidalee: {
           "3146": {
             slot: 2,
             without: 2,
-            gain: 1.7,
-            se: 0.67
+            gain: 1.6,
+            se: 0.61
           }
         },
         nocturne: {
           "3146": {
             slot: 4,
             without: null,
-            gain: 8.9,
+            gain: 8.5,
             se: 0.31
           }
         },
@@ -11289,103 +11289,103 @@ var DeepEngine = (() => {
           "3146": {
             slot: 1,
             without: null,
-            gain: 5.3,
-            se: 0.32
+            gain: 4.9,
+            se: 0.31
           }
         },
         poppy: {
           "3146": {
             slot: 1,
             without: 1,
-            gain: 6.7,
-            se: 1.15
+            gain: 0.2,
+            se: 0.19
           }
         },
         qiyana: {
           "3146": {
             slot: 1,
             without: null,
-            gain: 6.2,
-            se: 0.37
+            gain: 5.7,
+            se: 0.35
           }
         },
         quinn: {
           "3146": {
             slot: 1,
             without: null,
-            gain: 11,
-            se: 0.49
+            gain: 7.5,
+            se: 0.44
           }
         },
         reksai: {
           "3146": {
             slot: 2,
             without: 3,
-            gain: 10.5,
-            se: 0.41
+            gain: 6.3,
+            se: 0.29
           }
         },
         renekton: {
           "3146": {
             slot: 1,
             without: null,
-            gain: 10.4,
-            se: 0.33
+            gain: 8.2,
+            se: 0.32
           }
         },
         rengar: {
           "3146": {
             slot: 1,
             without: null,
-            gain: 8.4,
-            se: 0.61
+            gain: 6.8,
+            se: 0.56
           }
         },
         senna: {
           "3146": {
             slot: null,
             without: 6,
-            gain: -31.3,
-            se: 2.52
+            gain: -1.2,
+            se: 0.13
           }
         },
         shaco: {
           "3146": {
             slot: 1,
             without: 1,
-            gain: 0.8,
-            se: 0.36
+            gain: 0.4,
+            se: 0.31
           }
         },
         shen: {
           "3146": {
             slot: 1,
-            without: 1,
-            gain: 3.5,
-            se: 0.61
+            without: 2,
+            gain: 1.2,
+            se: 0.33
           }
         },
         shyvana: {
           "3146": {
             slot: 2,
             without: 2,
-            gain: 0.9,
-            se: 0.5
+            gain: 0.8,
+            se: 0.47
           }
         },
         sion: {
           "3146": {
             slot: 1,
             without: 1,
-            gain: 3.9,
-            se: 0.54
+            gain: -0.3,
+            se: 0.18
           }
         },
         sivir: {
           "3146": {
-            slot: 1,
+            slot: 5,
             without: null,
-            gain: 13.6,
+            gain: 9.9,
             se: 0.66
           }
         },
@@ -11393,120 +11393,120 @@ var DeepEngine = (() => {
           "3146": {
             slot: 1,
             without: 1,
-            gain: 5.5,
-            se: 1.02
+            gain: -0.1,
+            se: 0.1
           }
         },
         smolder: {
           "3146": {
             slot: 1,
             without: 5,
-            gain: 13.8,
-            se: 0.36
+            gain: 11.4,
+            se: 0.35
           }
         },
         thresh: {
           "3146": {
-            slot: null,
-            without: null,
-            gain: 0.2,
-            se: 0.3
+            slot: 1,
+            without: 1,
+            gain: 0.6,
+            se: 0.1
           }
         },
         tristana: {
           "3146": {
             slot: 1,
             without: 2,
-            gain: 12.1,
-            se: 0.44
+            gain: 10.6,
+            se: 0.41
           }
         },
         trundle: {
           "3146": {
             slot: 1,
             without: 1,
-            gain: -1.2,
-            se: 0.56
+            gain: -1.6,
+            se: 0.49
           }
         },
         tryndamere: {
           "3146": {
             slot: 1,
             without: null,
-            gain: 6.7,
-            se: 0.56
+            gain: 5.1,
+            se: 0.44
           }
         },
         twistedfate: {
           "3146": {
             slot: 1,
             without: 1,
-            gain: 17.4,
-            se: 2.4
+            gain: 1.7,
+            se: 0.14
           }
         },
         twitch: {
           "3146": {
             slot: 1,
-            without: 1,
-            gain: 7.1,
-            se: 0.45
+            without: null,
+            gain: 4.7,
+            se: 0.32
           }
         },
         udyr: {
           "3146": {
             slot: 2,
             without: 2,
-            gain: 3.8,
-            se: 0.67
+            gain: 3.7,
+            se: 0.58
           }
         },
         varus: {
           "3146": {
             slot: 1,
             without: 1,
-            gain: 3.8,
-            se: 0.4
+            gain: 3.5,
+            se: 0.32
           }
         },
         vayne: {
           "3146": {
             slot: null,
             without: null,
-            gain: 4.1,
-            se: 0.84
+            gain: 3,
+            se: 0.81
           }
         },
         vi: {
           "3146": {
             slot: 1,
             without: null,
-            gain: 7.6,
-            se: 0.36
+            gain: 6,
+            se: 0.34
           }
         },
         viego: {
           "3146": {
             slot: 1,
             without: 1,
-            gain: 2.4,
-            se: 0.77
+            gain: 2.2,
+            se: 0.72
           }
         },
         volibear: {
           "3146": {
             slot: 1,
             without: 1,
-            gain: -1,
-            se: 0.38
+            gain: -0.9,
+            se: 0.35
           }
         },
         warwick: {
           "3146": {
             slot: 1,
             without: 1,
-            gain: -3.3,
-            se: 0.29
+            gain: -2.7,
+            se: 0.25
           }
         },
         xinzhao: {
@@ -11514,39 +11514,39 @@ var DeepEngine = (() => {
             slot: 1,
             without: 1,
             gain: -0.6,
-            se: 0.41
+            se: 0.36
           }
         },
         yasuo: {
           "3146": {
             slot: 4,
             without: 5,
-            gain: 0.9,
-            se: 0.69
+            gain: 0,
+            se: 0.64
           }
         },
         yorick: {
           "3146": {
             slot: 3,
             without: null,
-            gain: 2.8,
-            se: 0.63
+            gain: 1.4,
+            se: 0.24
           }
         },
         yunara: {
           "3146": {
             slot: 1,
-            without: 1,
-            gain: 4.4,
-            se: 0.43
+            without: null,
+            gain: 3.8,
+            se: 0.4
           }
         },
         zeri: {
           "3146": {
             slot: 1,
             without: 5,
-            gain: 9.9,
-            se: 0.48
+            gain: 8.3,
+            se: 0.4
           }
         }
       },
@@ -11555,24 +11555,24 @@ var DeepEngine = (() => {
           "3115": {
             slot: null,
             without: null,
-            gain: 4,
-            se: 0.76
+            gain: 3.4,
+            se: 0.71
           }
         },
         ahri: {
           "3115": {
             slot: 2,
             without: null,
-            gain: 3.9,
-            se: 0.42
+            gain: 3.3,
+            se: 0.23
           }
         },
         akali: {
           "3115": {
             slot: null,
             without: 6,
-            gain: -2.8,
-            se: 0.45
+            gain: -2.9,
+            se: 0.44
           }
         },
         alistar: {
@@ -11580,15 +11580,15 @@ var DeepEngine = (() => {
             slot: 6,
             without: null,
             gain: 1.9,
-            se: 0.22
+            se: 0.23
           }
         },
         ambessa: {
           "3115": {
             slot: null,
             without: null,
-            gain: 5.2,
-            se: 0.65
+            gain: 4.3,
+            se: 0.61
           }
         },
         amumu: {
@@ -11603,24 +11603,24 @@ var DeepEngine = (() => {
           "3115": {
             slot: 4,
             without: null,
-            gain: 5.6,
-            se: 0.34
+            gain: 5.3,
+            se: 0.35
           }
         },
         annie: {
           "3115": {
             slot: 5,
             without: 5,
-            gain: 0.8,
-            se: 0.14
+            gain: 0.7,
+            se: 0.09
           }
         },
         ashe: {
           "3115": {
             slot: 2,
-            without: 1,
-            gain: -3.7,
-            se: 0.6
+            without: 2,
+            gain: -1.7,
+            se: 0.28
           }
         },
         azir: {
@@ -11636,20 +11636,20 @@ var DeepEngine = (() => {
             slot: 1,
             without: 1,
             gain: -1,
-            se: 0.48
+            se: 0.49
           }
         },
         belveth: {
           "3115": {
             slot: null,
             without: null,
-            gain: 1.6,
-            se: 0.55
+            gain: 1.5,
+            se: 0.49
           }
         },
         blitzcrank: {
           "3115": {
-            slot: 1,
+            slot: 2,
             without: 2,
             gain: 2.5,
             se: 0.19
@@ -11659,8 +11659,8 @@ var DeepEngine = (() => {
           "3115": {
             slot: 4,
             without: null,
-            gain: 3.9,
-            se: 0.43
+            gain: 3.4,
+            se: 0.26
           }
         },
         braum: {
@@ -11668,14 +11668,14 @@ var DeepEngine = (() => {
             slot: 3,
             without: 6,
             gain: 2.8,
-            se: 0.25
+            se: 0.26
           }
         },
         briar: {
           "3115": {
             slot: null,
             without: null,
-            gain: 2.5,
+            gain: 2.2,
             se: 0.58
           }
         },
@@ -11683,16 +11683,16 @@ var DeepEngine = (() => {
           "3115": {
             slot: null,
             without: 6,
-            gain: -1.3,
-            se: 0.38
+            gain: -0.9,
+            se: 0.34
           }
         },
         camille: {
           "3115": {
             slot: null,
             without: null,
-            gain: 1.1,
-            se: 0.47
+            gain: 0.8,
+            se: 0.48
           }
         },
         cassiopeia: {
@@ -11705,7 +11705,7 @@ var DeepEngine = (() => {
         },
         chogath: {
           "3115": {
-            slot: 3,
+            slot: 4,
             without: null,
             gain: 2.7,
             se: 0.22
@@ -11715,7 +11715,7 @@ var DeepEngine = (() => {
           "3115": {
             slot: null,
             without: null,
-            gain: -5.6,
+            gain: -4.9,
             se: 0.41
           }
         },
@@ -11723,48 +11723,48 @@ var DeepEngine = (() => {
           "3115": {
             slot: null,
             without: null,
-            gain: -0.6,
-            se: 0.59
+            gain: -0.3,
+            se: 0.6
           }
         },
         diana: {
           "3115": {
             slot: 4,
             without: 2,
-            gain: -5.9,
-            se: 0.47
+            gain: -5.3,
+            se: 0.41
           }
         },
         ekko: {
           "3115": {
             slot: 5,
             without: 5,
-            gain: -0.9,
-            se: 0.54
+            gain: -0.4,
+            se: 0.48
           }
         },
         elise: {
           "3115": {
             slot: 2,
-            without: 2,
+            without: 4,
             gain: 3.8,
-            se: 0.44
+            se: 0.41
           }
         },
         evelynn: {
           "3115": {
             slot: 4,
             without: 4,
-            gain: -1.4,
-            se: 0.4
+            gain: -1,
+            se: 0.36
           }
         },
         ezreal: {
           "3115": {
             slot: 4,
             without: null,
-            gain: 2.9,
-            se: 0.47
+            gain: 2.6,
+            se: 0.37
           }
         },
         fiddlesticks: {
@@ -11772,7 +11772,7 @@ var DeepEngine = (() => {
             slot: 3,
             without: 5,
             gain: 6.1,
-            se: 0.55
+            se: 0.51
           }
         },
         fiora: {
@@ -11780,15 +11780,15 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: -2.4,
-            se: 0.52
+            se: 0.63
           }
         },
         fizz: {
           "3115": {
             slot: 4,
             without: 4,
-            gain: -0.6,
-            se: 0.37
+            gain: -0.4,
+            se: 0.36
           }
         },
         galio: {
@@ -11803,15 +11803,15 @@ var DeepEngine = (() => {
           "3115": {
             slot: null,
             without: null,
-            gain: 0,
-            se: 0.35
+            gain: -0.3,
+            se: 0.31
           }
         },
         garen: {
           "3115": {
             slot: null,
             without: null,
-            gain: 1.5,
+            gain: 1.1,
             se: 0.38
           }
         },
@@ -11819,15 +11819,15 @@ var DeepEngine = (() => {
           "3115": {
             slot: 4,
             without: null,
-            gain: 4.8,
-            se: 0.4
+            gain: 4.4,
+            se: 0.39
           }
         },
         graves: {
           "3115": {
             slot: null,
             without: null,
-            gain: -6.2,
+            gain: -5.5,
             se: 0.27
           }
         },
@@ -11835,101 +11835,101 @@ var DeepEngine = (() => {
           "3115": {
             slot: 4,
             without: 4,
-            gain: -2.7,
-            se: 0.61
+            gain: -2.1,
+            se: 0.57
           }
         },
         hecarim: {
           "3115": {
             slot: null,
             without: null,
-            gain: -3.5,
-            se: 0.55
+            gain: -3,
+            se: 0.52
           }
         },
         heimerdinger: {
           "3115": {
-            slot: null,
+            slot: 6,
             without: null,
-            gain: 2.1,
-            se: 0.36
+            gain: 1.8,
+            se: 0.19
           }
         },
         hwei: {
           "3115": {
             slot: 3,
             without: 4,
-            gain: 2.6,
-            se: 0.7
+            gain: 2.7,
+            se: 0.63
           }
         },
         illaoi: {
           "3115": {
             slot: 2,
             without: null,
-            gain: 4.8,
-            se: 0.5
+            gain: 4.5,
+            se: 0.44
           }
         },
         ivern: {
           "3115": {
             slot: null,
             without: null,
-            gain: 0.1,
-            se: 0.23
+            gain: 0.3,
+            se: 0.19
           }
         },
         janna: {
           "3115": {
             slot: null,
             without: null,
-            gain: -0.9,
-            se: 0.43
+            gain: -1.2,
+            se: 0.42
           }
         },
         jarvaniv: {
           "3115": {
             slot: null,
             without: null,
-            gain: -1,
-            se: 0.5
+            gain: -0.9,
+            se: 0.48
           }
         },
         jax: {
           "3115": {
             slot: 5,
             without: 4,
-            gain: -1.2,
-            se: 0.55
+            gain: -1.1,
+            se: 0.57
           }
         },
         jayce: {
           "3115": {
             slot: 2,
             without: null,
-            gain: 4.3,
-            se: 0.65
+            gain: 3,
+            se: 0.5
           }
         },
         jhin: {
           "3115": {
             slot: 4,
             without: null,
-            gain: 2.2,
-            se: 0.22
+            gain: 1.8,
+            se: 0.18
           }
         },
         jinx: {
           "3115": {
             slot: null,
             without: null,
-            gain: 1.4,
-            se: 0.53
+            gain: 1.8,
+            se: 0.39
           }
         },
         ksante: {
           "3115": {
-            slot: 2,
+            slot: 3,
             without: 3,
             gain: 1.4,
             se: 0.2
@@ -11939,88 +11939,88 @@ var DeepEngine = (() => {
           "3115": {
             slot: 2,
             without: 1,
-            gain: -12.7,
-            se: 0.61
+            gain: -10.2,
+            se: 0.56
           }
         },
         kalista: {
           "3115": {
             slot: 5,
             without: 5,
-            gain: -1.5,
-            se: 1.02
+            gain: 0.4,
+            se: 0.27
           }
         },
         karma: {
           "3115": {
-            slot: 1,
+            slot: 2,
             without: 2,
-            gain: 3.1,
-            se: 0.41
+            gain: 2.4,
+            se: 0.23
           }
         },
         karthus: {
           "3115": {
             slot: 3,
             without: null,
-            gain: 2.6,
-            se: 0.15
+            gain: 2.5,
+            se: 0.14
           }
         },
         kassadin: {
           "3115": {
             slot: 2,
             without: 2,
-            gain: 6.9,
-            se: 1.15
+            gain: 4.1,
+            se: 0.49
           }
         },
         kayn: {
           "3115": {
             slot: null,
             without: null,
-            gain: 0.7,
-            se: 0.41
+            gain: 0.2,
+            se: 0.39
           }
         },
         kennen: {
           "3115": {
-            slot: null,
+            slot: 5,
             without: 5,
-            gain: -0.2,
-            se: 0.28
+            gain: -0.5,
+            se: 0.13
           }
         },
         khazix: {
           "3115": {
             slot: null,
             without: null,
-            gain: -4.2,
-            se: 0.42
+            gain: -4,
+            se: 0.39
           }
         },
         kled: {
           "3115": {
             slot: null,
             without: null,
-            gain: -0.8,
-            se: 0.33
+            gain: -0.9,
+            se: 0.3
           }
         },
         kogmaw: {
           "3115": {
             slot: 4,
             without: 4,
-            gain: -8.1,
-            se: 0.32
+            gain: -7.6,
+            se: 0.31
           }
         },
         leblanc: {
           "3115": {
             slot: 4,
             without: 6,
-            gain: 5.2,
-            se: 0.48
+            gain: 4.9,
+            se: 0.47
           }
         },
         leesin: {
@@ -12028,7 +12028,7 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: -6.5,
-            se: 0.41
+            se: 0.39
           }
         },
         leona: {
@@ -12043,56 +12043,56 @@ var DeepEngine = (() => {
           "3115": {
             slot: 4,
             without: null,
-            gain: 5.5,
-            se: 0.53
+            gain: 5.1,
+            se: 0.54
           }
         },
         lissandra: {
           "3115": {
-            slot: 2,
+            slot: 4,
             without: 4,
             gain: 1.2,
-            se: 0.22
+            se: 0.16
           }
         },
         locke: {
           "3115": {
             slot: 4,
             without: 4,
-            gain: -3,
-            se: 0.27
+            gain: -2.7,
+            se: 0.21
           }
         },
         lucian: {
           "3115": {
             slot: 6,
             without: null,
-            gain: -2.8,
-            se: 0.33
+            gain: -2.5,
+            se: 0.26
           }
         },
         lulu: {
           "3115": {
-            slot: 1,
+            slot: 4,
             without: 4,
-            gain: -0.5,
-            se: 0.25
+            gain: -0.7,
+            se: 0.24
           }
         },
         lux: {
           "3115": {
             slot: 2,
             without: 2,
-            gain: 3.7,
-            se: 0.31
+            gain: 3.4,
+            se: 0.22
           }
         },
         malphite: {
           "3115": {
             slot: 2,
             without: 2,
-            gain: 1.6,
-            se: 0.23
+            gain: 1.7,
+            se: 0.24
           }
         },
         malzahar: {
@@ -12100,7 +12100,7 @@ var DeepEngine = (() => {
             slot: 6,
             without: null,
             gain: 0.6,
-            se: 0.21
+            se: 0.17
           }
         },
         maokai: {
@@ -12114,41 +12114,41 @@ var DeepEngine = (() => {
         mel: {
           "3115": {
             slot: 2,
-            without: 3,
-            gain: 2.6,
-            se: 0.33
+            without: null,
+            gain: 1.8,
+            se: 0.17
           }
         },
         milio: {
           "3115": {
             slot: null,
             without: null,
-            gain: -1.2,
-            se: 0.36
+            gain: -1.7,
+            se: 0.33
           }
         },
         missfortune: {
           "3115": {
             slot: 3,
             without: 3,
-            gain: -0.4,
-            se: 0.72
+            gain: -0,
+            se: 0.76
           }
         },
         monkeyking: {
           "3115": {
             slot: null,
             without: null,
-            gain: -1.3,
-            se: 0.44
+            gain: -1.5,
+            se: 0.43
           }
         },
         mordekaiser: {
           "3115": {
             slot: 2,
             without: 2,
-            gain: -1.8,
-            se: 0.84
+            gain: -1.4,
+            se: 0.65
           }
         },
         morgana: {
@@ -12156,7 +12156,7 @@ var DeepEngine = (() => {
             slot: 1,
             without: 1,
             gain: -0,
-            se: 0.21
+            se: 0.17
           }
         },
         naafiri: {
@@ -12164,30 +12164,30 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: -3.7,
-            se: 0.37
+            se: 0.33
           }
         },
         nami: {
           "3115": {
             slot: null,
-            without: 1,
-            gain: -1.4,
-            se: 0.27
+            without: 4,
+            gain: -1.3,
+            se: 0.24
           }
         },
         nasus: {
           "3115": {
             slot: 3,
             without: 3,
-            gain: 2.1,
-            se: 0.43
+            gain: 1.9,
+            se: 0.41
           }
         },
         nautilus: {
           "3115": {
             slot: 3,
             without: null,
-            gain: 2,
+            gain: 2.1,
             se: 0.24
           }
         },
@@ -12196,30 +12196,30 @@ var DeepEngine = (() => {
             slot: 2,
             without: 2,
             gain: 1.6,
-            se: 0.3
+            se: 0.24
           }
         },
         nidalee: {
           "3115": {
             slot: 2,
             without: 4,
-            gain: 6.2,
-            se: 0.67
+            gain: 5.1,
+            se: 0.61
           }
         },
         nocturne: {
           "3115": {
             slot: null,
             without: null,
-            gain: -2.5,
-            se: 0.23
+            gain: -2.3,
+            se: 0.24
           }
         },
         nunu: {
           "3115": {
-            slot: 1,
+            slot: 4,
             without: 5,
-            gain: 2.1,
+            gain: 2.2,
             se: 0.33
           }
         },
@@ -12227,21 +12227,21 @@ var DeepEngine = (() => {
           "3115": {
             slot: null,
             without: null,
-            gain: 1.3,
-            se: 0.64
+            gain: 0.6,
+            se: 0.43
           }
         },
         orianna: {
           "3115": {
             slot: 2,
             without: 5,
-            gain: 2,
-            se: 0.26
+            gain: 1.9,
+            se: 0.17
           }
         },
         ornn: {
           "3115": {
-            slot: 3,
+            slot: 4,
             without: null,
             gain: 2.4,
             se: 0.16
@@ -12251,13 +12251,13 @@ var DeepEngine = (() => {
           "3115": {
             slot: null,
             without: null,
-            gain: -0.6,
-            se: 0.37
+            gain: -0.5,
+            se: 0.35
           }
         },
         poppy: {
           "3115": {
-            slot: 2,
+            slot: 3,
             without: 3,
             gain: 1.3,
             se: 0.16
@@ -12268,14 +12268,14 @@ var DeepEngine = (() => {
             slot: 1,
             without: 1,
             gain: -0.1,
-            se: 0.25
+            se: 0.22
           }
         },
         qiyana: {
           "3115": {
             slot: null,
             without: null,
-            gain: 0.1,
+            gain: -0,
             se: 0.37
           }
         },
@@ -12284,13 +12284,13 @@ var DeepEngine = (() => {
             slot: 1,
             without: 1,
             gain: 1.5,
-            se: 0.15
+            se: 0.14
           }
         },
         rammus: {
           "3115": {
-            slot: 2,
-            without: 2,
+            slot: 6,
+            without: null,
             gain: 2,
             se: 0.19
           }
@@ -12299,15 +12299,15 @@ var DeepEngine = (() => {
           "3115": {
             slot: null,
             without: null,
-            gain: -1.4,
-            se: 0.39
+            gain: -0.8,
+            se: 0.38
           }
         },
         rell: {
           "3115": {
-            slot: 3,
+            slot: 4,
             without: null,
-            gain: 2.3,
+            gain: 2.4,
             se: 0.24
           }
         },
@@ -12316,39 +12316,39 @@ var DeepEngine = (() => {
             slot: 5,
             without: 5,
             gain: 2.6,
-            se: 0.16
+            se: 0.13
           }
         },
         renekton: {
           "3115": {
             slot: null,
             without: null,
-            gain: 0.8,
-            se: 0.5
+            gain: 0.4,
+            se: 0.48
           }
         },
         rengar: {
           "3115": {
             slot: null,
             without: null,
-            gain: 2.3,
-            se: 0.63
+            gain: 1.5,
+            se: 0.61
           }
         },
         riven: {
           "3115": {
             slot: null,
             without: null,
-            gain: 1.8,
-            se: 0.46
+            gain: 1.4,
+            se: 0.45
           }
         },
         rumble: {
           "3115": {
             slot: 2,
             without: 4,
-            gain: 9.5,
-            se: 0.5
+            gain: 8.4,
+            se: 0.44
           }
         },
         ryze: {
@@ -12356,14 +12356,14 @@ var DeepEngine = (() => {
             slot: 3,
             without: null,
             gain: 3.8,
-            se: 0.27
+            se: 0.28
           }
         },
         samira: {
           "3115": {
             slot: null,
             without: null,
-            gain: 1.7,
+            gain: 1.5,
             se: 0.49
           }
         },
@@ -12379,37 +12379,37 @@ var DeepEngine = (() => {
           "3115": {
             slot: 1,
             without: 1,
-            gain: -0,
-            se: 0.17
+            gain: 0.1,
+            se: 0.11
           }
         },
         seraphine: {
           "3115": {
             slot: 1,
             without: 1,
-            gain: -0.7,
-            se: 0.2
+            gain: -1.2,
+            se: 0.18
           }
         },
         sett: {
           "3115": {
             slot: 6,
             without: null,
-            gain: 4.7,
-            se: 0.69
+            gain: 4.1,
+            se: 0.52
           }
         },
         shaco: {
           "3115": {
             slot: 3,
             without: 3,
-            gain: -0.2,
-            se: 0.48
+            gain: 0.4,
+            se: 0.47
           }
         },
         shen: {
           "3115": {
-            slot: 2,
+            slot: null,
             without: null,
             gain: 1.4,
             se: 0.2
@@ -12419,8 +12419,8 @@ var DeepEngine = (() => {
           "3115": {
             slot: 2,
             without: 2,
-            gain: 6.8,
-            se: 0.74
+            gain: 6.4,
+            se: 0.72
           }
         },
         sion: {
@@ -12435,7 +12435,7 @@ var DeepEngine = (() => {
           "3115": {
             slot: null,
             without: null,
-            gain: -0.3,
+            gain: 0.6,
             se: 0.41
           }
         },
@@ -12443,23 +12443,23 @@ var DeepEngine = (() => {
           "3115": {
             slot: 3,
             without: null,
-            gain: 1.9,
-            se: 0.2
+            gain: 2,
+            se: 0.21
           }
         },
         smolder: {
           "3115": {
             slot: 5,
             without: 5,
-            gain: -1.7,
-            se: 0.32
+            gain: -1.2,
+            se: 0.31
           }
         },
         sona: {
           "3115": {
             slot: null,
             without: null,
-            gain: -1.7,
+            gain: -1.8,
             se: 0.22
           }
         },
@@ -12468,7 +12468,7 @@ var DeepEngine = (() => {
             slot: 1,
             without: 1,
             gain: -0.5,
-            se: 0.25
+            se: 0.24
           }
         },
         swain: {
@@ -12482,17 +12482,17 @@ var DeepEngine = (() => {
         sylas: {
           "3115": {
             slot: 1,
-            without: 1,
+            without: 4,
             gain: 1,
-            se: 0.27
+            se: 0.25
           }
         },
         syndra: {
           "3115": {
             slot: 2,
-            without: null,
-            gain: 3.4,
-            se: 0.3
+            without: 5,
+            gain: 3.5,
+            se: 0.28
           }
         },
         tahmkench: {
@@ -12500,22 +12500,22 @@ var DeepEngine = (() => {
             slot: 5,
             without: 5,
             gain: 4,
-            se: 0.32
+            se: 0.35
           }
         },
         taliyah: {
           "3115": {
-            slot: 3,
+            slot: 2,
             without: null,
-            gain: 4.4,
-            se: 0.41
+            gain: 4,
+            se: 0.19
           }
         },
         talon: {
           "3115": {
             slot: null,
             without: null,
-            gain: -1.4,
+            gain: -1.6,
             se: 0.28
           }
         },
@@ -12523,144 +12523,144 @@ var DeepEngine = (() => {
           "3115": {
             slot: 1,
             without: 1,
-            gain: 1,
-            se: 0.17
+            gain: 0.9,
+            se: 0.18
           }
         },
         teemo: {
           "3115": {
-            slot: 4,
+            slot: 5,
             without: 1,
-            gain: -3.8,
-            se: 0.33
+            gain: -1.9,
+            se: 0.31
           }
         },
         thresh: {
           "3115": {
             slot: 1,
             without: 1,
-            gain: 1.5,
-            se: 0.11
+            gain: 0.9,
+            se: 0.13
           }
         },
         trundle: {
           "3115": {
             slot: 1,
             without: 1,
-            gain: -3.3,
-            se: 0.41
+            gain: -2.5,
+            se: 0.38
           }
         },
         tryndamere: {
           "3115": {
             slot: 5,
             without: 5,
-            gain: 3.3,
-            se: 0.44
+            gain: 3.5,
+            se: 0.35
           }
         },
         twistedfate: {
           "3115": {
             slot: 2,
             without: 6,
-            gain: 0.5,
-            se: 0.34
+            gain: 0.7,
+            se: 0.14
           }
         },
         udyr: {
           "3115": {
             slot: 2,
             without: 2,
-            gain: 2.8,
-            se: 0.79
+            gain: 2.4,
+            se: 0.66
           }
         },
         urgot: {
           "3115": {
             slot: null,
             without: null,
-            gain: -4,
-            se: 0.4
+            gain: -3.7,
+            se: 0.37
           }
         },
         varus: {
           "3115": {
             slot: null,
             without: null,
-            gain: 1.2,
-            se: 0.35
+            gain: 1.3,
+            se: 0.33
           }
         },
         veigar: {
           "3115": {
             slot: 3,
             without: 4,
-            gain: 5.5,
-            se: 0.29
+            gain: 5.1,
+            se: 0.28
           }
         },
         velkoz: {
           "3115": {
             slot: 2,
             without: null,
-            gain: 3.8,
-            se: 0.38
+            gain: 3.5,
+            se: 0.31
           }
         },
         vex: {
           "3115": {
             slot: 2,
             without: 4,
-            gain: 3.4,
-            se: 0.18
+            gain: 3,
+            se: 0.17
           }
         },
         vi: {
           "3115": {
             slot: null,
             without: null,
-            gain: -7.1,
-            se: 0.5
+            gain: -5.8,
+            se: 0.48
           }
         },
         viktor: {
           "3115": {
             slot: 2,
             without: null,
-            gain: 3,
-            se: 0.26
+            gain: 3.1,
+            se: 0.18
           }
         },
         vladimir: {
           "3115": {
-            slot: 3,
+            slot: 1,
             without: null,
-            gain: 3.5,
-            se: 0.25
+            gain: 3.4,
+            se: 0.24
           }
         },
         xerath: {
           "3115": {
             slot: 4,
             without: null,
-            gain: 2,
-            se: 0.29
+            gain: 1.7,
+            se: 0.18
           }
         },
         xinzhao: {
           "3115": {
             slot: 5,
             without: 4,
-            gain: -1.2,
-            se: 0.46
+            gain: -1.1,
+            se: 0.42
           }
         },
         yorick: {
           "3115": {
-            slot: 2,
+            slot: 3,
             without: 3,
-            gain: 2.5,
-            se: 0.75
+            gain: 0.9,
+            se: 0.32
           }
         },
         yuumi: {
@@ -12691,56 +12691,56 @@ var DeepEngine = (() => {
           "3115": {
             slot: null,
             without: null,
-            gain: 1,
-            se: 0.55
+            gain: 0.4,
+            se: 0.52
           }
         },
         ziggs: {
           "3115": {
             slot: 3,
             without: 4,
-            gain: 2,
-            se: 0.37
+            gain: 2.2,
+            se: 0.2
           }
         },
         zilean: {
           "3115": {
             slot: 1,
             without: 1,
-            gain: -2.2,
-            se: 0.34
+            gain: -1.8,
+            se: 0.31
           }
         },
         zoe: {
           "3115": {
             slot: 2,
             without: 4,
-            gain: 4,
-            se: 0.31
+            gain: 4.2,
+            se: 0.25
           }
         },
         zyra: {
           "3115": {
             slot: 4,
             without: null,
-            gain: 4,
-            se: 0.4
+            gain: 3.7,
+            se: 0.26
           }
         }
       },
       "3059": {
         ahri: {
           "3003": {
-            slot: 3,
-            without: 5,
-            gain: 1.7,
-            se: 0.51
+            slot: 2,
+            without: null,
+            gain: 2,
+            se: 0.23
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: 0.4,
-            se: 2.41
+            gain: 1.7,
+            se: 0.21
           }
         },
         akali: {
@@ -12753,8 +12753,8 @@ var DeepEngine = (() => {
           "6657": {
             slot: null,
             without: null,
-            gain: -0.5,
-            se: 0.29
+            gain: -0.4,
+            se: 0.27
           }
         },
         alistar: {
@@ -12762,35 +12762,35 @@ var DeepEngine = (() => {
             slot: null,
             without: 4,
             gain: -3.1,
-            se: 0.25
+            se: 0.26
           },
           "6657": {
             slot: 1,
             without: 1,
             gain: -0.9,
-            se: 0.29
+            se: 0.24
           }
         },
         amumu: {
           "3003": {
             slot: 1,
             without: 1,
-            gain: 2.2,
-            se: 0.3
+            gain: -2,
+            se: 0.28
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: -1,
-            se: 1.11
+            gain: -1.1,
+            se: 0.08
           }
         },
         anivia: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: -12,
-            se: 0.58
+            gain: -10.7,
+            se: 0.77
           },
           "6657": {
             slot: 1,
@@ -12803,28 +12803,28 @@ var DeepEngine = (() => {
           "3003": {
             slot: 2,
             without: 2,
-            gain: -7.6,
-            se: 0.26
+            gain: -6.7,
+            se: 0.12
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: -3.7,
-            se: 1.94
+            gain: 2.5,
+            se: 0.29
           }
         },
         ashe: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: 1.7,
-            se: 0.3
+            gain: 0.8,
+            se: 0.15
           },
           "6657": {
             slot: 2,
-            without: 2,
-            gain: 3.4,
-            se: 0.34
+            without: null,
+            gain: 1.5,
+            se: 0.17
           }
         },
         aurelionsol: {
@@ -12832,91 +12832,91 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: 2,
-            se: 0.3
+            se: 0.26
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: -1.4,
-            se: 3.23
+            gain: 2.1,
+            se: 0.3
           }
         },
         aurora: {
           "3003": {
             slot: null,
             without: null,
-            gain: 2.9,
-            se: 0.3
+            gain: 2.6,
+            se: 0.22
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: 2.2,
-            se: 1.46
+            gain: 1.6,
+            se: 0.23
           }
         },
         azir: {
           "3003": {
             slot: 2,
             without: 1,
-            gain: -7.3,
-            se: 0.47
+            gain: -5.7,
+            se: 0.31
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: -1.8,
-            se: 0.9
+            gain: 0.8,
+            se: 0.26
           }
         },
         bard: {
           "3003": {
             slot: 1,
             without: 1,
-            gain: 3.6,
+            gain: 2.9,
             se: 0.26
           },
           "6657": {
             slot: null,
             without: null,
-            gain: 0,
+            gain: -0.2,
             se: 0.27
           }
         },
         blitzcrank: {
           "3003": {
-            slot: 1,
+            slot: 2,
             without: 1,
-            gain: 2,
+            gain: -2.3,
             se: 0.29
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: -0.9,
-            se: 2.75
+            gain: -0.3,
+            se: 0.14
           }
         },
         brand: {
           "3003": {
             slot: 5,
-            without: 4,
-            gain: -0.3,
-            se: 0.41
+            without: 5,
+            gain: -0,
+            se: 0.19
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: -1.7,
-            se: 1.81
+            gain: 1.8,
+            se: 0.32
           }
         },
         cassiopeia: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: 3,
-            se: 0.3
+            gain: 3.7,
+            se: 0.23
           },
           "6657": {
             slot: 1,
@@ -12929,98 +12929,98 @@ var DeepEngine = (() => {
           "3003": {
             slot: null,
             without: 6,
-            gain: -2.4,
+            gain: -2.7,
             se: 0.19
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: -0.9,
-            se: 0.3
+            gain: -0.8,
+            se: 0.24
           }
         },
         diana: {
           "3003": {
             slot: 2,
             without: 6,
-            gain: 6,
-            se: 0.47
+            gain: 4.7,
+            se: 0.43
           },
           "6657": {
             slot: 4,
             without: null,
-            gain: 7.1,
-            se: 0.43
+            gain: 5.8,
+            se: 0.38
           }
         },
         ekko: {
           "3003": {
             slot: 2,
             without: 1,
-            gain: -1.1,
-            se: 0.54
+            gain: 3.3,
+            se: 0.5
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: 8.1,
-            se: 0.66
+            gain: 6.1,
+            se: 0.39
           }
         },
         elise: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: 1.7,
-            se: 0.46
+            gain: 2.1,
+            se: 0.39
           },
           "6657": {
             slot: null,
             without: null,
-            gain: 7.9,
-            se: 0.44
+            gain: 5.7,
+            se: 0.34
           }
         },
         evelynn: {
           "3003": {
             slot: 2,
             without: 1,
-            gain: 1.5,
-            se: 0.35
+            gain: 2.3,
+            se: 0.32
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: 5.5,
-            se: 0.38
+            gain: 5.1,
+            se: 0.34
           }
         },
         ezreal: {
           "3003": {
             slot: 2,
             without: null,
-            gain: 3.9,
-            se: 0.82
+            gain: 2.3,
+            se: 0.51
           },
           "6657": {
             slot: null,
             without: null,
-            gain: 2.6,
-            se: 0.48
+            gain: 1.9,
+            se: 0.41
           }
         },
         fiddlesticks: {
           "3003": {
             slot: 3,
             without: 3,
-            gain: 0.2,
+            gain: -0,
             se: 0.55
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: 1.9,
-            se: 0.64
+            gain: 2,
+            se: 0.52
           }
         },
         fizz: {
@@ -13028,13 +13028,13 @@ var DeepEngine = (() => {
             slot: 2,
             without: 5,
             gain: 2.9,
-            se: 0.28
+            se: 0.26
           },
           "6657": {
             slot: 1,
             without: null,
-            gain: 5.8,
-            se: 0.38
+            gain: 5.5,
+            se: 0.35
           }
         },
         galio: {
@@ -13047,49 +13047,49 @@ var DeepEngine = (() => {
           "6657": {
             slot: 1,
             without: 1,
-            gain: -0,
-            se: 0.37
+            gain: -0.3,
+            se: 0.24
           }
         },
         gangplank: {
           "3003": {
             slot: null,
             without: null,
-            gain: 0.5,
-            se: 0.41
+            gain: 0.3,
+            se: 0.39
           },
           "6657": {
             slot: null,
             without: null,
-            gain: 1.4,
-            se: 0.58
+            gain: 1.2,
+            se: 0.53
           }
         },
         gragas: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: 2.7,
-            se: 0.39
+            gain: 2.6,
+            se: 0.37
           },
           "6657": {
             slot: 4,
             without: null,
-            gain: 6.6,
-            se: 0.34
+            gain: 6.1,
+            se: 0.33
           }
         },
         gwen: {
           "3003": {
             slot: 2,
             without: null,
-            gain: 6.9,
-            se: 0.54
+            gain: 5.8,
+            se: 0.52
           },
           "6657": {
             slot: 6,
             without: null,
-            gain: 8,
+            gain: 6.8,
             se: 0.52
           }
         },
@@ -13098,27 +13098,27 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: 2.3,
-            se: 0.19
+            se: 0.16
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: 0.5,
-            se: 0.99
+            gain: 1.9,
+            se: 0.22
           }
         },
         hwei: {
           "3003": {
             slot: 3,
             without: 2,
-            gain: -23.7,
-            se: 62.76
+            gain: 1.1,
+            se: 1.87
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: -4.2,
-            se: 4.9
+            gain: 0.7,
+            se: 1.13
           }
         },
         ivern: {
@@ -13126,105 +13126,105 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: 1.4,
-            se: 0.48
+            se: 0.33
           },
           "6657": {
             slot: null,
             without: null,
-            gain: -0.8,
-            se: 0.52
+            gain: -1.7,
+            se: 0.25
           }
         },
         janna: {
           "3003": {
             slot: null,
             without: null,
-            gain: 3.7,
-            se: 0.61
+            gain: 2.4,
+            se: 0.52
           },
           "6657": {
             slot: null,
             without: null,
             gain: -2,
-            se: 0.67
+            se: 0.38
           }
         },
         jax: {
           "3003": {
-            slot: 1,
+            slot: 4,
             without: 4,
-            gain: 2.4,
-            se: 0.51
+            gain: 2.3,
+            se: 0.48
           },
           "6657": {
             slot: 1,
             without: null,
-            gain: 5.5,
-            se: 0.45
+            gain: 4.9,
+            se: 0.48
           }
         },
         kaisa: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: 1.2,
-            se: 0.42
+            gain: 1.1,
+            se: 0.39
           },
           "6657": {
             slot: 5,
             without: null,
-            gain: 5.7,
-            se: 0.41
+            gain: 4.9,
+            se: 0.35
           }
         },
         kalista: {
           "3003": {
             slot: 6,
             without: null,
-            gain: -0.3,
-            se: 0.44
+            gain: 0.6,
+            se: 0.39
           },
           "6657": {
             slot: 6,
             without: null,
-            gain: 2.3,
-            se: 0.5
+            gain: 2,
+            se: 0.35
           }
         },
         karma: {
           "3003": {
             slot: 2,
             without: 1,
-            gain: -5,
-            se: 0.73
+            gain: -3.8,
+            se: 0.21
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: -3.1,
-            se: 1.85
+            gain: 0.3,
+            se: 0.19
           }
         },
         karthus: {
           "3003": {
             slot: 4,
             without: 4,
-            gain: 0,
-            se: 0.17
+            gain: 0.3,
+            se: 0.14
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: -0.4,
-            se: 0.48
+            gain: 1.8,
+            se: 0.12
           }
         },
         kassadin: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: -3.3,
-            se: 1.16
+            gain: -0.1,
+            se: 0.56
           },
           "6657": {
             slot: 1,
@@ -13237,154 +13237,154 @@ var DeepEngine = (() => {
           "3003": {
             slot: 1,
             without: 1,
-            gain: 1.2,
-            se: 0.71
+            gain: 1,
+            se: 0.69
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: 0.7,
-            se: 0.69
+            gain: 0.6,
+            se: 0.67
           }
         },
         kayle: {
           "3003": {
             slot: 2,
             without: null,
-            gain: 10.2,
-            se: 0.58
+            gain: 9.1,
+            se: 0.53
           },
           "6657": {
             slot: 4,
             without: null,
-            gain: 11.1,
-            se: 0.59
+            gain: 9.8,
+            se: 0.5
           }
         },
         kennen: {
           "3003": {
-            slot: null,
-            without: null,
-            gain: -0.2,
-            se: 0.3
+            slot: 5,
+            without: 5,
+            gain: -0.1,
+            se: 0.09
           },
           "6657": {
-            slot: null,
-            without: null,
-            gain: -0.1,
-            se: 0.24
+            slot: 5,
+            without: 5,
+            gain: -0,
+            se: 0.13
           }
         },
         kogmaw: {
           "3003": {
             slot: 2,
             without: 1,
-            gain: -11.2,
-            se: 0.58
+            gain: -9.1,
+            se: 0.55
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: 3.8,
-            se: 0.48
+            gain: 4.2,
+            se: 0.47
           }
         },
         leblanc: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: 2,
-            se: 0.47
+            gain: 1.8,
+            se: 0.44
           },
           "6657": {
             slot: 4,
             without: null,
-            gain: 6.4,
-            se: 0.46
+            gain: 6.2,
+            se: 0.44
           }
         },
         lillia: {
           "3003": {
             slot: 3,
             without: 3,
-            gain: 2.4,
-            se: 0.46
+            gain: 1.8,
+            se: 0.44
           },
           "6657": {
             slot: 4,
             without: 4,
-            gain: 5.6,
-            se: 0.53
+            gain: 4.9,
+            se: 0.54
           }
         },
         lissandra: {
           "3003": {
             slot: 4,
             without: 4,
-            gain: 1.8,
-            se: 0.21
+            gain: 1.6,
+            se: 0.14
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: 0.4,
-            se: 1.06
+            gain: 1.5,
+            se: 0.19
           }
         },
         locke: {
           "3003": {
             slot: 2,
             without: 1,
-            gain: -0.4,
-            se: 0.43
+            gain: 3.4,
+            se: 0.25
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: 7.4,
-            se: 0.46
+            gain: 5.9,
+            se: 0.21
           }
         },
         lulu: {
           "3003": {
-            slot: 1,
+            slot: null,
             without: null,
-            gain: 5.7,
-            se: 0.49
+            gain: 4.1,
+            se: 0.47
           },
           "6657": {
             slot: 4,
             without: 4,
             gain: -0.3,
-            se: 0.34
+            se: 0.35
           }
         },
         lux: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: -11.3,
-            se: 0.35
+            gain: -8.8,
+            se: 0.22
           },
           "6657": {
             slot: 1,
             without: 1,
             gain: 2.6,
-            se: 1.21
+            se: 0.21
           }
         },
         malphite: {
           "3003": {
-            slot: 3,
+            slot: 2,
             without: 1,
-            gain: 2.2,
-            se: 0.31
+            gain: -1.5,
+            se: 0.32
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: 2.6,
-            se: 2.14
+            gain: 0.1,
+            se: 0.14
           }
         },
         malzahar: {
@@ -13392,111 +13392,111 @@ var DeepEngine = (() => {
             slot: 6,
             without: null,
             gain: 2.1,
-            se: 0.37
+            se: 0.22
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: -5.8,
-            se: 2.42
+            gain: 1.7,
+            se: 0.29
           }
         },
         maokai: {
           "3003": {
-            slot: 5,
-            without: null,
-            gain: 1.7,
-            se: 0.33
+            slot: 3,
+            without: 3,
+            gain: -1.6,
+            se: 0.34
           },
           "6657": {
             slot: 1,
             without: 1,
             gain: -0.5,
-            se: 1.93
+            se: 0.17
           }
         },
         mel: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: -10.7,
-            se: 0.44
+            gain: -8,
+            se: 0.17
           },
           "6657": {
             slot: 1,
             without: 1,
             gain: 0.8,
-            se: 0.95
+            se: 0.19
           }
         },
         milio: {
           "3003": {
             slot: null,
             without: 1,
-            gain: -1.3,
-            se: 0.43
+            gain: -0.5,
+            se: 0.41
           },
           "6657": {
             slot: null,
-            without: null,
-            gain: -5.5,
-            se: 0.29
+            without: 1,
+            gain: -4.5,
+            se: 0.25
           }
         },
         missfortune: {
           "3003": {
             slot: 3,
             without: 3,
-            gain: 0.6,
-            se: 0.42
+            gain: 0.5,
+            se: 0.44
           },
           "6657": {
             slot: 3,
             without: 6,
-            gain: 4.6,
-            se: 0.43
+            gain: 4.3,
+            se: 0.48
           }
         },
         mordekaiser: {
           "3003": {
             slot: null,
             without: null,
-            gain: 0.6,
-            se: 0.55
+            gain: 0.5,
+            se: 0.49
           },
           "6657": {
             slot: null,
             without: null,
             gain: 0.1,
-            se: 0.56
+            se: 0.51
           }
         },
         morgana: {
           "3003": {
             slot: 1,
-            without: null,
-            gain: 6.4,
-            se: 0.3
+            without: 1,
+            gain: 6,
+            se: 0.25
           },
           "6657": {
             slot: null,
             without: null,
-            gain: 0.3,
-            se: 0.66
+            gain: -1.2,
+            se: 0.12
           }
         },
         nami: {
           "3003": {
             slot: 1,
             without: null,
-            gain: 9.4,
-            se: 0.5
+            gain: 6.5,
+            se: 0.3
           },
           "6657": {
             slot: null,
             without: null,
-            gain: 2.8,
-            se: 0.43
+            gain: 0.7,
+            se: 0.25
           }
         },
         nasus: {
@@ -13504,24 +13504,24 @@ var DeepEngine = (() => {
             slot: 3,
             without: 3,
             gain: -1.2,
-            se: 0.42
+            se: 0.43
           },
           "6657": {
             slot: 3,
             without: null,
-            gain: 1.4,
-            se: 0.37
+            gain: 1.2,
+            se: 0.43
           }
         },
         nautilus: {
           "3003": {
             slot: null,
             without: 3,
-            gain: -3.4,
+            gain: -3.6,
             se: 0.22
           },
           "6657": {
-            slot: 2,
+            slot: 3,
             without: 2,
             gain: -1.5,
             se: 0.43
@@ -13531,56 +13531,56 @@ var DeepEngine = (() => {
           "3003": {
             slot: 2,
             without: 6,
-            gain: 1.8,
-            se: 0.29
+            gain: 1.7,
+            se: 0.27
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: 0.3,
-            se: 0.97
+            gain: 1.2,
+            se: 0.31
           }
         },
         nidalee: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: 1.7,
-            se: 0.61
+            gain: 1.5,
+            se: 0.56
           },
           "6657": {
             slot: null,
             without: null,
-            gain: 5.2,
-            se: 0.66
+            gain: 4.7,
+            se: 0.53
           }
         },
         nunu: {
           "3003": {
             slot: 1,
             without: 1,
-            gain: -3.8,
+            gain: -4.9,
             se: 0.53
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: 1.6,
-            se: 0.81
+            gain: 0.6,
+            se: 0.46
           }
         },
         orianna: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: -6.5,
-            se: 0.33
+            gain: -6.1,
+            se: 0.19
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: 0.3,
-            se: 1.17
+            gain: 1.4,
+            se: 0.32
           }
         },
         rakan: {
@@ -13593,49 +13593,49 @@ var DeepEngine = (() => {
           "6657": {
             slot: 1,
             without: 1,
-            gain: 2,
+            gain: 1.9,
             se: 0.16
           }
         },
         rammus: {
           "3003": {
-            slot: 2,
+            slot: null,
             without: 2,
-            gain: -2.6,
+            gain: -3,
             se: 0.27
           },
           "6657": {
             slot: 1,
             without: 1,
             gain: -0.9,
-            se: 0.33
+            se: 0.3
           }
         },
         renata: {
           "3003": {
             slot: null,
             without: null,
-            gain: 9.4,
-            se: 0.47
+            gain: 7.9,
+            se: 0.25
           },
           "6657": {
             slot: null,
             without: null,
-            gain: 0.9,
-            se: 0.73
+            gain: -1,
+            se: 0.19
           }
         },
         rumble: {
           "3003": {
             slot: 4,
             without: 6,
-            gain: 0.4,
-            se: 0.56
+            gain: 0.3,
+            se: 0.52
           },
           "6657": {
             slot: null,
             without: null,
-            gain: 0.4,
+            gain: 0.3,
             se: 0.52
           }
         },
@@ -13643,8 +13643,8 @@ var DeepEngine = (() => {
           "3003": {
             slot: 2,
             without: 2,
-            gain: -9.9,
-            se: 0.45
+            gain: -4.3,
+            se: 0.42
           },
           "6657": {
             slot: 1,
@@ -13656,57 +13656,57 @@ var DeepEngine = (() => {
         sejuani: {
           "3003": {
             slot: null,
-            without: 3,
-            gain: -1.9,
+            without: null,
+            gain: -2.4,
             se: 0.24
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: -1,
-            se: 0.45
+            gain: -1.1,
+            se: 0.31
           }
         },
         senna: {
           "3003": {
             slot: 1,
             without: 1,
-            gain: 8.6,
-            se: 0.31
+            gain: 8.2,
+            se: 0.22
           },
           "6657": {
             slot: 6,
             without: 6,
-            gain: 1.2,
-            se: 1.14
+            gain: 0.3,
+            se: 0.15
           }
         },
         seraphine: {
           "3003": {
             slot: 1,
             without: 1,
-            gain: 17.2,
-            se: 0.26
+            gain: 8.4,
+            se: 0.16
           },
           "6657": {
             slot: null,
             without: null,
-            gain: 0.7,
-            se: 0.46
+            gain: -1.6,
+            se: 0.15
           }
         },
         shaco: {
           "3003": {
             slot: 5,
             without: 5,
-            gain: 0.1,
-            se: 0.46
+            gain: -0.1,
+            se: 0.45
           },
           "6657": {
             slot: 5,
             without: null,
-            gain: 3.3,
-            se: 0.43
+            gain: 2.8,
+            se: 0.32
           }
         },
         shen: {
@@ -13717,8 +13717,8 @@ var DeepEngine = (() => {
             se: 0.16
           },
           "6657": {
-            slot: 2,
-            without: 2,
+            slot: null,
+            without: null,
             gain: -0,
             se: 0.17
           }
@@ -13727,21 +13727,21 @@ var DeepEngine = (() => {
           "3003": {
             slot: null,
             without: 3,
-            gain: -0.1,
-            se: 0.5
+            gain: -0.2,
+            se: 0.51
           },
           "6657": {
             slot: null,
             without: null,
             gain: 0.1,
-            se: 0.49
+            se: 0.52
           }
         },
         singed: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: 0.3,
+            gain: -0.2,
             se: 0.26
           },
           "6657": {
@@ -13755,36 +13755,36 @@ var DeepEngine = (() => {
           "3003": {
             slot: null,
             without: null,
-            gain: 15.9,
-            se: 0.55
+            gain: 7.2,
+            se: 0.3
           },
           "6657": {
             slot: null,
             without: null,
             gain: 0.1,
-            se: 0.15
+            se: 0.14
           }
         },
         soraka: {
           "3003": {
             slot: 1,
             without: null,
-            gain: 9.4,
-            se: 0.38
+            gain: 7.7,
+            se: 0.35
           },
           "6657": {
             slot: null,
             without: 4,
-            gain: -3,
-            se: 0.36
+            gain: -3.1,
+            se: 0.32
           }
         },
         swain: {
           "3003": {
             slot: 6,
             without: 6,
-            gain: 1.2,
-            se: 0.3
+            gain: 1.3,
+            se: 0.31
           },
           "6657": {
             slot: 1,
@@ -13795,58 +13795,58 @@ var DeepEngine = (() => {
         },
         sylas: {
           "3003": {
-            slot: 1,
+            slot: 2,
             without: 1,
-            gain: -2.3,
-            se: 0.36
+            gain: -2.4,
+            se: 0.33
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: 2.5,
-            se: 0.43
+            gain: 2.2,
+            se: 0.38
           }
         },
         syndra: {
           "3003": {
-            slot: 5,
+            slot: 2,
             without: 5,
-            gain: 1.7,
-            se: 0.37
+            gain: 1.6,
+            se: 0.3
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: -0.7,
-            se: 1.83
+            gain: 1.1,
+            se: 0.3
           }
         },
         tahmkench: {
           "3003": {
             slot: 5,
             without: 5,
-            gain: -2.4,
-            se: 0.35
+            gain: -2.5,
+            se: 0.37
           },
           "6657": {
             slot: 5,
             without: 5,
             gain: -0.7,
-            se: 0.27
+            se: 0.29
           }
         },
         taliyah: {
           "3003": {
             slot: 2,
             without: null,
-            gain: 2.3,
-            se: 0.36
+            gain: 2.2,
+            se: 0.22
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: 3.5,
-            se: 2.13
+            gain: 1.9,
+            se: 0.34
           }
         },
         taric: {
@@ -13854,133 +13854,133 @@ var DeepEngine = (() => {
             slot: 1,
             without: 1,
             gain: 3.1,
-            se: 0.44
+            se: 0.46
           },
           "6657": {
             slot: 1,
             without: 1,
             gain: -1.2,
-            se: 0.19
+            se: 0.18
           }
         },
         teemo: {
           "3003": {
             slot: null,
             without: 5,
-            gain: -0.2,
-            se: 0.37
+            gain: -0.4,
+            se: 0.34
           },
           "6657": {
             slot: null,
             without: null,
-            gain: 4.5,
-            se: 0.45
+            gain: 3.4,
+            se: 0.41
           }
         },
         thresh: {
           "3003": {
             slot: 1,
             without: 1,
-            gain: 11.8,
-            se: 0.39
+            gain: 3.1,
+            se: 0.23
           },
           "6657": {
             slot: null,
             without: null,
-            gain: -1,
-            se: 0.33
+            gain: -1.1,
+            se: 0.2
           }
         },
         trundle: {
           "3003": {
-            slot: 1,
-            without: 1,
-            gain: -2.2,
-            se: 0.38
+            slot: 5,
+            without: 4,
+            gain: -1.7,
+            se: 0.34
           },
           "6657": {
             slot: 1,
             without: 1,
             gain: 0.7,
-            se: 0.42
+            se: 0.39
           }
         },
         tryndamere: {
           "3003": {
             slot: null,
             without: null,
-            gain: 0.7,
-            se: 0.46
+            gain: 0.4,
+            se: 0.41
           },
           "6657": {
             slot: null,
             without: null,
-            gain: 0.4,
-            se: 0.56
+            gain: 0.3,
+            se: 0.52
           }
         },
         twistedfate: {
           "3003": {
-            slot: 3,
+            slot: 6,
             without: null,
-            gain: 1.9,
-            se: 0.35
+            gain: 1.8,
+            se: 0.16
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: -4.6,
-            se: 1.83
+            gain: 1.3,
+            se: 0.22
           }
         },
         twitch: {
           "3003": {
             slot: null,
             without: null,
-            gain: 2.8,
-            se: 0.3
+            gain: 1.1,
+            se: 0.33
           },
           "6657": {
             slot: null,
             without: null,
-            gain: 4.4,
-            se: 0.39
+            gain: 2.4,
+            se: 0.34
           }
         },
         udyr: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: 0.3,
-            se: 1
+            gain: 0.4,
+            se: 0.76
           },
           "6657": {
             slot: 5,
             without: null,
-            gain: 5.7,
-            se: 0.91
+            gain: 4.8,
+            se: 0.75
           }
         },
         varus: {
           "3003": {
             slot: null,
             without: null,
-            gain: 2.7,
-            se: 0.55
+            gain: 1.4,
+            se: 0.34
           },
           "6657": {
             slot: null,
             without: null,
-            gain: 0.9,
-            se: 0.34
+            gain: 0.4,
+            se: 0.32
           }
         },
         veigar: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: 0.1,
-            se: 0.34
+            gain: 0.6,
+            se: 0.27
           },
           "6657": {
             slot: 1,
@@ -13992,43 +13992,43 @@ var DeepEngine = (() => {
         velkoz: {
           "3003": {
             slot: 2,
-            without: 6,
-            gain: 1.9,
+            without: null,
+            gain: 1.8,
             se: 0.26
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: 0.6,
-            se: 1.99
+            gain: 1.6,
+            se: 0.26
           }
         },
         vex: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: -6.8,
-            se: 0.33
+            gain: -6,
+            se: 0.3
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: -0.2,
-            se: 0.92
+            gain: 1.3,
+            se: 0.3
           }
         },
         viktor: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: -6.9,
-            se: 0.28
+            gain: -6.1,
+            se: 0.22
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: 1.8,
-            se: 0.89
+            gain: 1.9,
+            se: 0.29
           }
         },
         vladimir: {
@@ -14040,78 +14040,78 @@ var DeepEngine = (() => {
           },
           "6657": {
             slot: null,
-            without: null,
+            without: 1,
             gain: -0.1,
             se: 0.18
           }
         },
         volibear: {
           "3003": {
-            slot: 2,
+            slot: 3,
             without: 4,
-            gain: 4.8,
-            se: 0.46
+            gain: 4.3,
+            se: 0.43
           },
           "6657": {
             slot: 4,
             without: null,
-            gain: 5.7,
-            se: 0.31
+            gain: 5.1,
+            se: 0.3
           }
         },
         xerath: {
           "3003": {
             slot: null,
             without: null,
-            gain: -0.2,
-            se: 0.31
+            gain: 0.5,
+            se: 0.2
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: -10.4,
-            se: 2.35
+            gain: 3.9,
+            se: 0.33
           }
         },
         xinzhao: {
           "3003": {
             slot: 6,
             without: null,
-            gain: 3.8,
-            se: 0.49
+            gain: 3,
+            se: 0.45
           },
           "6657": {
             slot: null,
             without: null,
-            gain: 5.9,
-            se: 0.38
+            gain: 5,
+            se: 0.34
           }
         },
         yunara: {
           "3003": {
             slot: null,
             without: null,
-            gain: 6,
-            se: 0.46
+            gain: 4.9,
+            se: 0.32
           },
           "6657": {
             slot: null,
             without: null,
-            gain: 7.5,
-            se: 0.39
+            gain: 6.1,
+            se: 0.35
           }
         },
         yuumi: {
           "3003": {
             slot: null,
             without: null,
-            gain: 7.4,
-            se: 0.56
+            gain: 6.7,
+            se: 0.45
           },
           "6657": {
             slot: null,
             without: null,
-            gain: 0.3,
+            gain: 0.2,
             se: 0.17
           }
         },
@@ -14133,70 +14133,70 @@ var DeepEngine = (() => {
           "3003": {
             slot: null,
             without: null,
-            gain: -1.2,
-            se: 0.47
+            gain: 0.6,
+            se: 0.32
           },
           "6657": {
             slot: 6,
             without: null,
-            gain: 3.5,
-            se: 0.46
+            gain: 2.7,
+            se: 0.28
           }
         },
         ziggs: {
           "3003": {
             slot: 4,
             without: 4,
-            gain: 0.7,
-            se: 0.29
+            gain: 1,
+            se: 0.19
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: -0.6,
-            se: 1.62
+            gain: 0.9,
+            se: 0.19
           }
         },
         zilean: {
           "3003": {
             slot: 1,
             without: 1,
-            gain: 0.3,
-            se: 0.9
+            gain: 0.2,
+            se: 0.62
           },
           "6657": {
-            slot: 6,
+            slot: 4,
             without: 4,
-            gain: -2.9,
-            se: 0.82
+            gain: -1.1,
+            se: 0.41
           }
         },
         zoe: {
           "3003": {
             slot: 4,
-            without: 4,
-            gain: 2.1,
-            se: 0.38
+            without: null,
+            gain: 2,
+            se: 0.24
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: 0.1,
-            se: 0.82
+            gain: 1.5,
+            se: 0.27
           }
         },
         zyra: {
           "3003": {
             slot: 4,
             without: 4,
-            gain: 2,
-            se: 0.33
+            gain: 2.1,
+            se: 0.28
           },
           "6657": {
             slot: 1,
             without: 1,
-            gain: 2.6,
-            se: 1.31
+            gain: 1.6,
+            se: 0.19
           }
         }
       },
@@ -14205,441 +14205,441 @@ var DeepEngine = (() => {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 1.2,
-            se: 0.25
+            gain: 0.5,
+            se: 0.09
           },
           "3032": {
             slot: 5,
             without: 5,
-            gain: 0.4,
-            se: 0.41
+            gain: 0.6,
+            se: 0.35
           },
           "3046": {
             slot: 5,
             without: 6,
-            gain: -1.7,
-            se: 0.42
+            gain: -1.2,
+            se: 0.4
           },
           "3095": {
             slot: 5,
             without: 5,
-            gain: 1.6,
-            se: 0.4
+            gain: 1.5,
+            se: 0.39
           }
         },
         aphelios: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 1.8,
-            se: 0.87
+            gain: 0.4,
+            se: 0.18
           },
           "3032": {
             slot: null,
-            without: 1,
-            gain: 0.9,
-            se: 0.38
+            without: null,
+            gain: 1.1,
+            se: 0.33
           },
           "3046": {
             slot: null,
             without: null,
-            gain: -0.9,
-            se: 0.38
+            gain: -0.4,
+            se: 0.37
           },
           "3095": {
             slot: null,
             without: null,
-            gain: 0.8,
-            se: 0.4
+            gain: 0.9,
+            se: 0.36
           }
         },
         ashe: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 7.8,
-            se: 1.06
+            gain: 3,
+            se: 0.43
           },
           "3032": {
             slot: 1,
             without: 1,
-            gain: 3.9,
-            se: 0.98
+            gain: 1.4,
+            se: 0.4
           },
           "3046": {
-            slot: 2,
+            slot: null,
             without: 2,
-            gain: -1.7,
-            se: 0.43
+            gain: -0.7,
+            se: 0.21
           },
           "3095": {
             slot: 1,
             without: 1,
-            gain: 4.4,
-            se: 0.86
+            gain: 1.7,
+            se: 0.35
           }
         },
         briar: {
           "3031": {
             slot: 1,
             without: 4,
-            gain: 1,
-            se: 0.6
+            gain: 0.6,
+            se: 0.5
           },
           "3032": {
             slot: null,
             without: 4,
-            gain: -2.5,
-            se: 0.58
+            gain: -2.4,
+            se: 0.54
           },
           "3046": {
             slot: null,
             without: null,
             gain: -4,
-            se: 0.7
+            se: 0.68
           },
           "3095": {
             slot: null,
             without: null,
-            gain: -0.7,
-            se: 0.6
+            gain: -0.8,
+            se: 0.55
           }
         },
         caitlyn: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 1.1,
-            se: 0.27
+            gain: 0.5,
+            se: 0.09
           },
           "3032": {
             slot: 4,
             without: 1,
-            gain: -4.5,
-            se: 0.55
+            gain: -3.3,
+            se: 0.42
           },
           "3046": {
             slot: 6,
             without: 6,
-            gain: -3.3,
-            se: 0.4
+            gain: -2.3,
+            se: 0.36
           },
           "3095": {
             slot: 6,
             without: 6,
-            gain: -1.2,
-            se: 0.3
+            gain: -0.8,
+            se: 0.27
           }
         },
         corki: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 0.6,
-            se: 0.64
+            gain: 0.7,
+            se: 0.37
           },
           "3032": {
             slot: 1,
             without: 1,
-            gain: -6.4,
-            se: 0.43
+            gain: -5.7,
+            se: 0.41
           },
           "3046": {
             slot: null,
             without: 4,
-            gain: -10.5,
-            se: 0.41
+            gain: -9.8,
+            se: 0.43
           },
           "3095": {
             slot: null,
-            without: 1,
-            gain: -4,
-            se: 0.31
+            without: 4,
+            gain: -3.7,
+            se: 0.3
           }
         },
         draven: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 1.7,
-            se: 0.59
+            gain: 0.7,
+            se: 0.26
           },
           "3032": {
-            slot: 1,
+            slot: 4,
             without: 1,
-            gain: -5.6,
-            se: 0.46
+            gain: -4.3,
+            se: 0.45
           },
           "3046": {
             slot: 6,
             without: 4,
-            gain: -9.5,
-            se: 0.48
+            gain: -7.7,
+            se: 0.5
           },
           "3095": {
             slot: 4,
             without: 4,
-            gain: -3.9,
-            se: 0.37
+            gain: -3.2,
+            se: 0.36
           }
         },
         ezreal: {
           "3031": {
             slot: 2,
             without: 2,
-            gain: 1.9,
-            se: 0.56
+            gain: 1.2,
+            se: 0.43
           },
           "3032": {
             slot: null,
-            without: 2,
-            gain: -0.8,
-            se: 0.39
+            without: 4,
+            gain: -1,
+            se: 0.32
           },
           "3046": {
             slot: null,
             without: null,
-            gain: -3.4,
-            se: 0.52
+            gain: -3.1,
+            se: 0.47
           },
           "3095": {
             slot: null,
             without: null,
-            gain: -0.8,
-            se: 0.38
+            gain: -1,
+            se: 0.33
           }
         },
         gangplank: {
           "3031": {
             slot: 2,
             without: 2,
-            gain: 1.2,
-            se: 0.39
+            gain: 0.8,
+            se: 0.22
           },
           "3032": {
             slot: null,
             without: null,
-            gain: 0.5,
-            se: 0.37
+            gain: 0.4,
+            se: 0.35
           },
           "3046": {
             slot: null,
             without: null,
-            gain: -0.7,
-            se: 0.32
+            gain: -0.8,
+            se: 0.29
           },
           "3095": {
             slot: null,
             without: null,
-            gain: 0.2,
-            se: 0.29
+            gain: 0.1,
+            se: 0.26
           }
         },
         garen: {
           "3031": {
             slot: 2,
             without: 2,
-            gain: 4.9,
-            se: 0.84
+            gain: 2.7,
+            se: 0.59
           },
           "3032": {
             slot: 2,
             without: 2,
-            gain: 1,
-            se: 0.46
+            gain: 0.4,
+            se: 0.39
           },
           "3046": {
             slot: 2,
             without: 2,
-            gain: -0.4,
-            se: 0.82
+            gain: -0.2,
+            se: 0.79
           },
           "3095": {
             slot: 2,
             without: 2,
-            gain: 0.4,
-            se: 0.44
+            gain: -0.2,
+            se: 0.33
           }
         },
         graves: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 1.4,
-            se: 0.64
+            gain: 0.6,
+            se: 0.22
           },
           "3032": {
             slot: 4,
             without: 4,
-            gain: -1.7,
-            se: 0.55
+            gain: -1.4,
+            se: 0.53
           },
           "3046": {
             slot: 6,
             without: 4,
-            gain: -5.3,
-            se: 0.51
+            gain: -4.7,
+            se: 0.44
           },
           "3095": {
             slot: 5,
             without: 4,
-            gain: -0.7,
-            se: 0.39
+            gain: -0.5,
+            se: 0.36
           }
         },
         jayce: {
           "3031": {
-            slot: 1,
+            slot: 2,
             without: 2,
-            gain: 1.4,
-            se: 0.41
+            gain: 1.2,
+            se: 0.34
           },
           "3032": {
             slot: 2,
             without: 2,
-            gain: -1.4,
-            se: 0.36
+            gain: -1.2,
+            se: 0.34
           },
           "3046": {
             slot: null,
             without: null,
-            gain: -4.2,
-            se: 0.38
+            gain: -3.6,
+            se: 0.32
           },
           "3095": {
             slot: null,
             without: null,
-            gain: -1.1,
-            se: 0.36
+            gain: -0.9,
+            se: 0.31
           }
         },
         jhin: {
           "3031": {
-            slot: 1,
-            without: 1,
-            gain: 0.7,
-            se: 0.61
+            slot: 2,
+            without: 2,
+            gain: 0.3,
+            se: 0.28
           },
           "3032": {
             slot: 4,
             without: 4,
-            gain: 1,
-            se: 0.33
+            gain: 0.9,
+            se: 0.31
           },
           "3046": {
             slot: 4,
             without: 4,
-            gain: -0.7,
-            se: 0.42
+            gain: -0.6,
+            se: 0.35
           },
           "3095": {
             slot: 4,
             without: 4,
-            gain: -0.2,
-            se: 0.34
+            gain: -0.3,
+            se: 0.32
           }
         },
         jinx: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 3.7,
-            se: 0.95
+            gain: 1.5,
+            se: 0.33
           },
           "3032": {
             slot: 2,
-            without: 1,
-            gain: -0.9,
-            se: 0.46
+            without: 2,
+            gain: -0.6,
+            se: 0.25
           },
           "3046": {
             slot: null,
             without: null,
-            gain: -1.7,
-            se: 0.45
+            gain: -1.2,
+            se: 0.37
           },
           "3095": {
             slot: null,
             without: null,
-            gain: 0.3,
-            se: 0.41
+            gain: 0.1,
+            se: 0.31
           }
         },
         kindred: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 2.5,
-            se: 0.5
+            gain: 0.7,
+            se: 0.14
           },
           "3032": {
             slot: 4,
             without: 1,
-            gain: 1.5,
-            se: 0.58
+            gain: 2,
+            se: 0.49
           },
           "3046": {
             slot: null,
             without: null,
-            gain: -2.6,
-            se: 0.46
+            gain: -1.6,
+            se: 0.45
           },
           "3095": {
             slot: null,
             without: null,
-            gain: 1.3,
-            se: 0.43
+            gain: 1.4,
+            se: 0.38
           }
         },
         lucian: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 1.9,
-            se: 0.49
+            gain: 1,
+            se: 0.21
           },
           "3032": {
             slot: 4,
             without: 4,
-            gain: -1.3,
-            se: 0.48
+            gain: -0.9,
+            se: 0.47
           },
           "3046": {
             slot: 6,
             without: null,
-            gain: -4.5,
-            se: 0.52
+            gain: -4,
+            se: 0.49
           },
           "3095": {
             slot: 6,
             without: null,
-            gain: -1.6,
-            se: 0.46
+            gain: -1.3,
+            se: 0.44
           }
         },
         masteryi: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 2,
-            se: 0.34
+            gain: 0.9,
+            se: 0.16
           },
           "3032": {
-            slot: 1,
+            slot: 5,
             without: 1,
-            gain: 0.8,
-            se: 0.59
+            gain: 1.5,
+            se: 0.57
           },
           "3046": {
             slot: null,
             without: null,
-            gain: -3,
-            se: 0.48
+            gain: -2,
+            se: 0.49
           },
           "3095": {
             slot: null,
             without: null,
-            gain: 0.9,
+            gain: 1.2,
             se: 0.56
           }
         },
@@ -14647,72 +14647,72 @@ var DeepEngine = (() => {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 4.1,
-            se: 0.52
+            gain: 3.1,
+            se: 0.54
           },
           "3032": {
             slot: 1,
             without: 1,
-            gain: 2.3,
-            se: 0.56
+            gain: 2,
+            se: 0.59
           },
           "3046": {
             slot: null,
             without: null,
-            gain: -0.9,
-            se: 0.55
+            gain: -0.5,
+            se: 0.62
           },
           "3095": {
             slot: 1,
             without: null,
-            gain: 2.1,
-            se: 0.54
+            gain: 1.8,
+            se: 0.57
           }
         },
         nilah: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 1.3,
-            se: 0.9
+            gain: 0.4,
+            se: 0.26
           },
           "3032": {
             slot: 4,
-            without: 1,
-            gain: -0.5,
-            se: 0.57
+            without: 4,
+            gain: 0.1,
+            se: 0.46
           },
           "3046": {
             slot: null,
             without: 4,
-            gain: -3,
-            se: 0.57
+            gain: -2.1,
+            se: 0.54
           },
           "3095": {
             slot: 4,
             without: 4,
-            gain: 0.4,
-            se: 0.46
+            gain: 0.9,
+            se: 0.44
           }
         },
         nocturne: {
           "3031": {
             slot: 4,
             without: 6,
-            gain: 1.8,
-            se: 0.33
+            gain: 1.7,
+            se: 0.32
           },
           "3032": {
             slot: 5,
             without: 4,
             gain: -0.3,
-            se: 0.34
+            se: 0.33
           },
           "3046": {
             slot: null,
             without: null,
-            gain: -2.8,
-            se: 0.32
+            gain: -2.7,
+            se: 0.33
           },
           "3095": {
             slot: null,
@@ -14725,138 +14725,138 @@ var DeepEngine = (() => {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 1.8,
-            se: 0.7
+            gain: 0.4,
+            se: 0.17
           },
           "3032": {
-            slot: 1,
+            slot: 4,
             without: 1,
-            gain: -1.7,
-            se: 0.77
+            gain: -0.1,
+            se: 0.67
           },
           "3046": {
             slot: null,
             without: null,
-            gain: -4.7,
-            se: 0.49
+            gain: -3.2,
+            se: 0.43
           },
           "3095": {
             slot: null,
             without: 6,
-            gain: -0.5,
-            se: 0.55
+            gain: 0.1,
+            se: 0.45
           }
         },
         rengar: {
           "3031": {
             slot: 2,
             without: 2,
-            gain: 2.3,
-            se: 0.72
+            gain: 1.2,
+            se: 0.32
           },
           "3032": {
             slot: 5,
             without: 2,
-            gain: -0.8,
-            se: 0.51
+            gain: -0.7,
+            se: 0.47
           },
           "3046": {
             slot: null,
             without: null,
-            gain: -2.9,
-            se: 0.66
+            gain: -2.5,
+            se: 0.68
           },
           "3095": {
             slot: 5,
             without: 5,
             gain: -0.2,
-            se: 0.44
+            se: 0.42
           }
         },
         samira: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 0.7,
-            se: 0.64
+            gain: 0.4,
+            se: 0.3
           },
           "3032": {
             slot: 5,
             without: 4,
-            gain: -1.5,
-            se: 0.49
+            gain: -1.3,
+            se: 0.47
           },
           "3046": {
             slot: null,
             without: null,
-            gain: -3.2,
-            se: 0.45
+            gain: -2.8,
+            se: 0.38
           },
           "3095": {
             slot: null,
             without: null,
-            gain: -1.5,
-            se: 0.45
+            gain: -1.4,
+            se: 0.44
           }
         },
         senna: {
           "3031": {
             slot: 4,
             without: 4,
-            gain: -0.8,
-            se: 0.3
+            gain: -0.7,
+            se: 0.26
           },
           "3032": {
             slot: 4,
             without: 4,
-            gain: -1.3,
-            se: 0.16
+            gain: -1.2,
+            se: 0.12
           },
           "3046": {
             slot: 1,
-            without: 4,
+            without: 1,
             gain: -1,
-            se: 0.16
+            se: 0.12
           },
           "3095": {
             slot: 5,
             without: 4,
-            gain: -0.7,
-            se: 0.16
+            gain: -0.6,
+            se: 0.13
           }
         },
         shaco: {
           "3031": {
             slot: 1,
-            without: 1,
-            gain: 3.2,
+            without: null,
+            gain: 2.2,
             se: 0.37
           },
           "3032": {
-            slot: 1,
-            without: 1,
-            gain: 0.3,
-            se: 0.31
+            slot: 3,
+            without: 3,
+            gain: 0.2,
+            se: 0.28
           },
           "3046": {
             slot: null,
             without: null,
-            gain: -1.9,
-            se: 0.42
+            gain: -1.4,
+            se: 0.39
           },
           "3095": {
             slot: null,
             without: null,
-            gain: 0.7,
-            se: 0.33
+            gain: 0.4,
+            se: 0.31
           }
         },
         sivir: {
           "3031": {
             slot: 1,
-            without: 1,
-            gain: 8.2,
-            se: 1
+            without: 2,
+            gain: 1.7,
+            se: 0.21
           },
           "3032": {
             slot: 1,
@@ -14867,13 +14867,13 @@ var DeepEngine = (() => {
           "3046": {
             slot: null,
             without: null,
-            gain: -2.7,
-            se: 0.45
+            gain: -1.7,
+            se: 0.5
           },
           "3095": {
             slot: 4,
             without: null,
-            gain: 1.2,
+            gain: 1.1,
             se: 0.47
           }
         },
@@ -14881,34 +14881,34 @@ var DeepEngine = (() => {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 3.1,
-            se: 0.56
+            gain: 1.5,
+            se: 0.21
           },
           "3032": {
             slot: 5,
             without: 4,
-            gain: -1.5,
-            se: 0.43
+            gain: -1.2,
+            se: 0.4
           },
           "3046": {
             slot: 5,
             without: 5,
-            gain: -3.7,
-            se: 0.31
+            gain: -3.3,
+            se: 0.32
           },
           "3095": {
             slot: 5,
             without: 5,
-            gain: -0.8,
-            se: 0.34
+            gain: -0.7,
+            se: 0.3
           }
         },
         tristana: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 6.7,
-            se: 0.39
+            gain: 4.6,
+            se: 0.44
           },
           "3032": {
             slot: 1,
@@ -14919,178 +14919,178 @@ var DeepEngine = (() => {
           "3046": {
             slot: null,
             without: null,
-            gain: -1,
+            gain: -0.6,
             se: 0.37
           },
           "3095": {
             slot: 2,
             without: 2,
-            gain: 1.8,
-            se: 0.36
+            gain: 1.1,
+            se: 0.37
           }
         },
         tryndamere: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: -0.8,
-            se: 0.64
+            gain: -0.1,
+            se: 0.33
           },
           "3032": {
             slot: 2,
             without: 1,
-            gain: 0.4,
-            se: 0.48
+            gain: 1.7,
+            se: 0.41
           },
           "3046": {
             slot: 5,
             without: 6,
-            gain: -2.4,
-            se: 0.37
+            gain: -0.6,
+            se: 0.29
           },
           "3095": {
             slot: 5,
-            without: 2,
-            gain: 0.8,
-            se: 0.46
+            without: 5,
+            gain: 1.3,
+            se: 0.37
           }
         },
         twitch: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 5.4,
-            se: 1
+            gain: 1.8,
+            se: 0.32
           },
           "3032": {
             slot: 1,
             without: 1,
-            gain: 1.2,
-            se: 0.52
+            gain: 2.4,
+            se: 0.41
           },
           "3046": {
             slot: null,
             without: 6,
-            gain: -4.2,
-            se: 0.47
+            gain: -1.5,
+            se: 0.41
           },
           "3095": {
             slot: null,
             without: 1,
-            gain: 0.3,
-            se: 0.57
+            gain: 1,
+            se: 0.38
           }
         },
         varus: {
           "3031": {
             slot: 1,
             without: 2,
-            gain: 3.6,
-            se: 0.31
+            gain: 3.2,
+            se: 0.27
           },
           "3032": {
             slot: 2,
             without: 2,
-            gain: -0.8,
-            se: 0.38
+            gain: -0.5,
+            se: 0.36
           },
           "3046": {
             slot: null,
             without: 6,
-            gain: -2.9,
-            se: 0.34
+            gain: -2.5,
+            se: 0.33
           },
           "3095": {
             slot: 2,
             without: 2,
             gain: 0.1,
-            se: 0.34
+            se: 0.31
           }
         },
         vayne: {
           "3031": {
             slot: 3,
             without: null,
-            gain: 10.9,
-            se: 0.67
+            gain: 9.4,
+            se: 0.59
           },
           "3032": {
             slot: 1,
             without: 2,
-            gain: 4.9,
-            se: 0.81
+            gain: 3.3,
+            se: 0.56
           },
           "3046": {
             slot: 4,
             without: 3,
-            gain: -0.3,
-            se: 0.64
+            gain: 0.1,
+            se: 0.6
           },
           "3095": {
             slot: 3,
             without: null,
-            gain: 6.1,
-            se: 0.61
+            gain: 5.5,
+            se: 0.54
           }
         },
         vi: {
           "3031": {
             slot: 2,
             without: 2,
-            gain: 1.8,
-            se: 0.37
+            gain: 0.8,
+            se: 0.21
           },
           "3032": {
             slot: 2,
             without: 1,
-            gain: -6.5,
-            se: 0.4
+            gain: -5.2,
+            se: 0.34
           },
           "3046": {
             slot: 6,
             without: 6,
-            gain: -10.2,
-            se: 0.41
+            gain: -8.5,
+            se: 0.4
           },
           "3095": {
             slot: 6,
-            without: 2,
-            gain: -3.8,
-            se: 0.4
+            without: 6,
+            gain: -3.3,
+            se: 0.33
           }
         },
         viego: {
           "3031": {
             slot: 1,
             without: 2,
-            gain: 5.3,
-            se: 2.01
+            gain: 2.4,
+            se: 0.85
           },
           "3032": {
             slot: 6,
             without: 1,
-            gain: -3.7,
-            se: 1.07
+            gain: -2.8,
+            se: 1.03
           },
           "3046": {
             slot: null,
             without: null,
-            gain: -5.7,
-            se: 0.96
+            gain: -4.6,
+            se: 0.98
           },
           "3095": {
             slot: null,
             without: null,
-            gain: -1.4,
-            se: 0.94
+            gain: -1.2,
+            se: 0.86
           }
         },
         xayah: {
           "3031": {
             slot: 1,
             without: 1,
-            gain: 3.1,
-            se: 0.69
+            gain: 1.2,
+            se: 0.2
           },
           "3032": {
             slot: 1,
@@ -15101,48 +15101,22 @@ var DeepEngine = (() => {
           "3046": {
             slot: null,
             without: null,
-            gain: -0,
-            se: 0.42
+            gain: 0.3,
+            se: 0.45
           },
           "3095": {
             slot: null,
             without: null,
             gain: 2,
-            se: 0.46
+            se: 0.44
           }
         },
         yunara: {
           "3031": {
             slot: 1,
-            without: 1,
-            gain: 8.2,
-            se: 0.68
-          },
-          "3032": {
-            slot: 1,
-            without: 1,
-            gain: null,
-            se: null
-          },
-          "3046": {
-            slot: null,
-            without: null,
-            gain: -0.9,
-            se: 0.39
-          },
-          "3095": {
-            slot: null,
-            without: null,
-            gain: 4.2,
-            se: 0.47
-          }
-        },
-        zeri: {
-          "3031": {
-            slot: 1,
-            without: 2,
-            gain: 5.5,
-            se: 0.67
+            without: 3,
+            gain: 3.8,
+            se: 0.31
           },
           "3032": {
             slot: 1,
@@ -15154,43 +15128,69 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: -0.3,
-            se: 0.34
+            se: 0.42
+          },
+          "3095": {
+            slot: null,
+            without: null,
+            gain: 3.4,
+            se: 0.45
+          }
+        },
+        zeri: {
+          "3031": {
+            slot: 1,
+            without: 2,
+            gain: 2.3,
+            se: 0.32
+          },
+          "3032": {
+            slot: 1,
+            without: 1,
+            gain: null,
+            se: null
+          },
+          "3046": {
+            slot: null,
+            without: null,
+            gain: 0.5,
+            se: 0.28
           },
           "3095": {
             slot: 5,
             without: 6,
-            gain: 0.8,
-            se: 0.29
+            gain: 0.6,
+            se: 0.25
           }
         }
       },
       "2016": {
         ahri: {
           "3003": {
-            slot: 4,
-            without: 5,
+            slot: null,
+            without: null,
             gain: 0.4,
-            se: 0.61
+            se: 0.26
           },
           "3004": {
-            slot: 4,
+            slot: null,
             without: null,
-            gain: 0.5,
-            se: 0.45
+            gain: 0.4,
+            se: 0.2
           }
         },
         akshan: {
           "3003": {
             slot: null,
             without: null,
-            gain: 6.7,
-            se: 0.42
+            gain: 4.9,
+            se: 0.39
           },
           "3004": {
-            slot: 1,
+            slot: 5,
             without: 5,
-            gain: 4.5,
-            se: 0.41
+            gain: 3.5,
+            se: 0.35
           }
         },
         alistar: {
@@ -15198,21 +15198,21 @@ var DeepEngine = (() => {
             slot: null,
             without: 4,
             gain: -0.1,
-            se: 0.33
+            se: 0.32
           },
           "3004": {
             slot: 6,
             without: 6,
             gain: -0.1,
-            se: 0.3
+            se: 0.29
           }
         },
         amumu: {
           "3003": {
-            slot: null,
+            slot: 2,
             without: 1,
             gain: -0.3,
-            se: 0.36
+            se: 0.34
           },
           "3004": {
             slot: 1,
@@ -15225,14 +15225,14 @@ var DeepEngine = (() => {
           "3003": {
             slot: 2,
             without: 2,
-            gain: 0.9,
-            se: 0.52
+            gain: 0.8,
+            se: 0.67
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 0.4,
-            se: 0.6
+            gain: 0.3,
+            se: 0.59
           }
         },
         annie: {
@@ -15240,69 +15240,69 @@ var DeepEngine = (() => {
             slot: 2,
             without: 2,
             gain: 0.5,
-            se: 0.25
+            se: 0.12
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 0.6,
-            se: 0.14
+            gain: 0.4,
+            se: 0.07
           }
         },
         aphelios: {
           "3003": {
             slot: null,
             without: null,
-            gain: 5.1,
-            se: 0.45
+            gain: 3.2,
+            se: 0.37
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 3.5,
-            se: 0.58
+            gain: 2.3,
+            se: 0.5
           }
         },
         ashe: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: 8.1,
-            se: 0.43
+            gain: 4,
+            se: 0.2
           },
           "3004": {
             slot: 1,
             without: 1,
-            gain: 2.7,
-            se: 0.96
+            gain: 3.2,
+            se: 0.44
           }
         },
         aurora: {
           "3003": {
             slot: null,
             without: null,
-            gain: 0.6,
-            se: 0.32
+            gain: 0.5,
+            se: 0.26
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 0.5,
-            se: 0.27
+            gain: 0.4,
+            se: 0.2
           }
         },
         azir: {
           "3003": {
             slot: 1,
             without: 1,
-            gain: 0.4,
-            se: 0.53
+            gain: 0.3,
+            se: 0.25
           },
           "3004": {
-            slot: null,
-            without: null,
-            gain: 0.3,
-            se: 0.31
+            slot: 1,
+            without: 1,
+            gain: 0.4,
+            se: 0.21
           }
         },
         bard: {
@@ -15310,18 +15310,18 @@ var DeepEngine = (() => {
             slot: 1,
             without: 1,
             gain: -1,
-            se: 0.3
+            se: 0.29
           },
           "3004": {
-            slot: null,
+            slot: 1,
             without: 1,
             gain: -1,
-            se: 0.22
+            se: 0.23
           }
         },
         blitzcrank: {
           "3003": {
-            slot: 1,
+            slot: 2,
             without: 1,
             gain: -0.5,
             se: 0.2
@@ -15335,29 +15335,29 @@ var DeepEngine = (() => {
         },
         brand: {
           "3003": {
-            slot: 4,
-            without: 4,
-            gain: 0.5,
-            se: 0.42
+            slot: 5,
+            without: 5,
+            gain: 0.3,
+            se: 0.21
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 0.3,
-            se: 0.45
+            gain: 0.4,
+            se: 0.22
           }
         },
         braum: {
           "3003": {
             slot: 3,
             without: 3,
-            gain: -0,
-            se: 0.38
+            gain: 0,
+            se: 0.37
           },
           "3004": {
             slot: 3,
             without: 4,
-            gain: 0,
+            gain: 0.1,
             se: 0.35
           }
         },
@@ -15365,42 +15365,42 @@ var DeepEngine = (() => {
           "3003": {
             slot: null,
             without: null,
-            gain: 4.3,
-            se: 0.39
+            gain: 3.3,
+            se: 0.34
           },
           "3004": {
-            slot: 1,
+            slot: 6,
             without: 6,
-            gain: 3.4,
-            se: 0.33
+            gain: 2.7,
+            se: 0.27
           }
         },
         camille: {
           "3003": {
             slot: null,
             without: null,
-            gain: 6.4,
-            se: 0.62
+            gain: 5.5,
+            se: 0.57
           },
           "3004": {
             slot: 4,
             without: 5,
-            gain: 3.9,
-            se: 0.75
+            gain: 3.3,
+            se: 0.72
           }
         },
         cassiopeia: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: -0.3,
-            se: 0.21
+            gain: -0.2,
+            se: 0.16
           },
           "3004": {
             slot: null,
             without: null,
-            gain: -0,
-            se: 0.2
+            gain: -0.1,
+            se: 0.21
           }
         },
         chogath: {
@@ -15414,119 +15414,119 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: 0.1,
-            se: 0.24
+            se: 0.23
           }
         },
         corki: {
           "3003": {
             slot: null,
             without: null,
-            gain: 3.7,
-            se: 0.46
+            gain: 3,
+            se: 0.43
           },
           "3004": {
             slot: 1,
             without: 6,
-            gain: 3.5,
-            se: 0.47
+            gain: 2.8,
+            se: 0.44
           }
         },
         darius: {
           "3003": {
             slot: null,
             without: null,
-            gain: 3.2,
-            se: 0.69
+            gain: 2.3,
+            se: 0.63
           },
           "3004": {
             slot: 3,
             without: 3,
-            gain: 2.3,
-            se: 0.91
+            gain: 1.7,
+            se: 0.87
           }
         },
         diana: {
           "3003": {
             slot: 2,
             without: 6,
-            gain: 4.9,
-            se: 0.35
+            gain: 3.9,
+            se: 0.33
           },
           "3004": {
             slot: 6,
             without: null,
-            gain: 4.3,
-            se: 0.37
+            gain: 3.5,
+            se: 0.33
           }
         },
         draven: {
           "3003": {
             slot: null,
             without: null,
-            gain: 6.4,
-            se: 0.37
+            gain: 4.4,
+            se: 0.45
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 4.3,
-            se: 0.36
+            gain: 3.1,
+            se: 0.34
           }
         },
         ekko: {
           "3003": {
             slot: 1,
             without: 1,
-            gain: 5.8,
-            se: 0.55
+            gain: 5.4,
+            se: 0.51
           },
           "3004": {
             slot: 1,
             without: 1,
-            gain: 5.1,
-            se: 0.59
+            gain: 4.5,
+            se: 0.45
           }
         },
         elise: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: 6.4,
-            se: 0.58
+            gain: 5.1,
+            se: 0.5
           },
           "3004": {
             slot: 3,
             without: null,
-            gain: 5.7,
-            se: 0.36
+            gain: 4.3,
+            se: 0.28
           }
         },
         evelynn: {
           "3003": {
             slot: 1,
             without: 1,
-            gain: 6,
-            se: 0.45
+            gain: 5.1,
+            se: 0.43
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 5,
-            se: 0.41
+            gain: 4.2,
+            se: 0.31
           }
         },
         ezreal: {
           "3003": {
             slot: 2,
             without: null,
-            gain: 4.4,
-            se: 0.86
+            gain: 2.8,
+            se: 0.54
           },
           "3004": {
             slot: 2,
             without: 2,
-            gain: 3.9,
-            se: 1.18
+            gain: 1.6,
+            se: 0.67
           }
         },
         fiddlesticks: {
@@ -15540,35 +15540,35 @@ var DeepEngine = (() => {
             slot: null,
             without: 5,
             gain: 0.2,
-            se: 0.62
+            se: 0.61
           }
         },
         fiora: {
           "3003": {
             slot: null,
             without: null,
-            gain: 7.9,
-            se: 0.53
+            gain: 6.6,
+            se: 0.63
           },
           "3004": {
             slot: 3,
             without: 5,
-            gain: 5.6,
-            se: 0.61
+            gain: 4.7,
+            se: 0.59
           }
         },
         fizz: {
           "3003": {
             slot: 1,
             without: 5,
-            gain: 4.8,
-            se: 0.34
+            gain: 4.4,
+            se: 0.32
           },
           "3004": {
             slot: 6,
             without: null,
-            gain: 4.4,
-            se: 0.47
+            gain: 4,
+            se: 0.41
           }
         },
         galio: {
@@ -15589,224 +15589,224 @@ var DeepEngine = (() => {
           "3003": {
             slot: null,
             without: null,
-            gain: 5.9,
-            se: 0.4
+            gain: 4.7,
+            se: 0.38
           },
           "3004": {
             slot: 3,
             without: 5,
-            gain: 4,
-            se: 0.3
+            gain: 3.3,
+            se: 0.27
           }
         },
         gragas: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: 2.7,
-            se: 0.45
+            gain: 2.5,
+            se: 0.42
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 2.7,
-            se: 0.48
+            gain: 2.4,
+            se: 0.41
           }
         },
         graves: {
           "3003": {
             slot: null,
             without: null,
-            gain: 5,
-            se: 0.37
+            gain: 3.7,
+            se: 0.34
           },
           "3004": {
             slot: 4,
             without: null,
-            gain: 3.8,
-            se: 0.37
+            gain: 2.9,
+            se: 0.33
           }
         },
         gwen: {
           "3003": {
             slot: 2,
             without: null,
-            gain: 9,
-            se: 0.64
+            gain: 7.9,
+            se: 0.61
           },
           "3004": {
             slot: 3,
             without: null,
-            gain: 7.2,
-            se: 0.67
+            gain: 6.2,
+            se: 0.65
           }
         },
         hecarim: {
           "3003": {
             slot: null,
             without: null,
-            gain: 3.4,
-            se: 0.91
+            gain: 1.8,
+            se: 0.49
           },
           "3004": {
             slot: 2,
             without: 2,
-            gain: 3.4,
-            se: 1.36
+            gain: 1.3,
+            se: 0.51
           }
         },
         heimerdinger: {
           "3003": {
             slot: null,
             without: null,
-            gain: 0.3,
-            se: 0.28
+            gain: 0.4,
+            se: 0.2
           },
           "3004": {
             slot: null,
             without: null,
             gain: 0.5,
-            se: 0.38
+            se: 0.19
           }
         },
         hwei: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: 7.2,
-            se: 25.32
+            gain: 0.1,
+            se: 0.51
           },
           "3004": {
             slot: 3,
             without: null,
-            gain: 0,
-            se: 0.89
+            gain: 0.1,
+            se: 0.81
           }
         },
         illaoi: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: 2.4,
-            se: 0.73
+            gain: 2.2,
+            se: 0.59
           },
           "3004": {
             slot: 2,
             without: 2,
-            gain: 1.8,
-            se: 0.81
+            gain: 1.7,
+            se: 0.67
           }
         },
         irelia: {
           "3003": {
             slot: 2,
             without: null,
-            gain: 9.5,
-            se: 0.59
+            gain: 8.4,
+            se: 0.57
           },
           "3004": {
             slot: 3,
             without: 3,
-            gain: 7,
-            se: 0.52
+            gain: 6.1,
+            se: 0.51
           }
         },
         ivern: {
           "3003": {
             slot: null,
             without: null,
-            gain: -0.8,
-            se: 0.36
+            gain: -0.6,
+            se: 0.21
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 0,
-            se: 0.38
+            gain: -0.2,
+            se: 0.28
           }
         },
         janna: {
           "3003": {
             slot: null,
             without: null,
-            gain: -0.7,
-            se: 0.67
+            gain: -0.9,
+            se: 0.57
           },
           "3004": {
             slot: 6,
             without: 6,
-            gain: -0.3,
-            se: 0.42
+            gain: -0.4,
+            se: 0.37
           }
         },
         jarvaniv: {
           "3003": {
             slot: null,
             without: null,
-            gain: 5.8,
-            se: 0.48
+            gain: 5,
+            se: 0.44
           },
           "3004": {
             slot: 4,
             without: 4,
-            gain: 3.8,
-            se: 0.61
+            gain: 3.2,
+            se: 0.58
           }
         },
         jax: {
           "3003": {
             slot: 1,
             without: 4,
-            gain: 8.7,
-            se: 0.61
+            gain: 8.3,
+            se: 0.54
           },
           "3004": {
             slot: 3,
             without: 3,
-            gain: 7.1,
-            se: 0.64
+            gain: 6.7,
+            se: 0.54
           }
         },
         jayce: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: 4.7,
-            se: 0.82
+            gain: 3.6,
+            se: 0.61
           },
           "3004": {
             slot: 2,
             without: 3,
-            gain: 4.2,
-            se: 0.78
+            gain: 2.8,
+            se: 0.6
           }
         },
         jhin: {
           "3003": {
             slot: 4,
             without: 4,
-            gain: 1.4,
-            se: 0.28
+            gain: 1.2,
+            se: 0.25
           },
           "3004": {
             slot: 4,
             without: 4,
-            gain: 1.3,
-            se: 0.31
+            gain: 1.1,
+            se: 0.28
           }
         },
         jinx: {
           "3003": {
             slot: 1,
             without: 1,
-            gain: 7.1,
-            se: 0.45
+            gain: 5.3,
+            se: 0.36
           },
           "3004": {
             slot: 1,
             without: 1,
-            gain: 4.9,
-            se: 0.49
+            gain: 3.6,
+            se: 0.35
           }
         },
         ksante: {
@@ -15814,63 +15814,63 @@ var DeepEngine = (() => {
             slot: 2,
             without: 2,
             gain: 1.8,
-            se: 0.23
+            se: 0.24
           },
           "3004": {
-            slot: 2,
+            slot: 3,
             without: 3,
-            gain: 1.5,
-            se: 0.25
+            gain: 1.6,
+            se: 0.26
           }
         },
         kaisa: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: 7.6,
-            se: 0.44
+            gain: 6.7,
+            se: 0.39
           },
           "3004": {
             slot: 2,
             without: 2,
-            gain: 4.8,
-            se: 0.43
+            gain: 4.7,
+            se: 0.39
           }
         },
         kalista: {
           "3003": {
             slot: 6,
             without: null,
-            gain: 13.6,
-            se: 0.52
+            gain: 7,
+            se: 0.35
           },
           "3004": {
-            slot: 1,
+            slot: 3,
             without: 6,
-            gain: 9.7,
-            se: 0.66
+            gain: 5.4,
+            se: 0.41
           }
         },
         karma: {
           "3003": {
             slot: 1,
             without: 1,
-            gain: 0.9,
-            se: 0.71
+            gain: 0.6,
+            se: 0.27
           },
           "3004": {
-            slot: 1,
+            slot: 2,
             without: 2,
-            gain: 0.9,
-            se: 0.65
+            gain: 0.4,
+            se: 0.24
           }
         },
         karthus: {
           "3003": {
             slot: 4,
             without: 4,
-            gain: 0,
-            se: 0.15
+            gain: -0,
+            se: 0.14
           },
           "3004": {
             slot: null,
@@ -15883,98 +15883,98 @@ var DeepEngine = (() => {
           "3003": {
             slot: 2,
             without: 2,
-            gain: -0.8,
-            se: 1.26
+            gain: 1,
+            se: 0.6
           },
           "3004": {
             slot: 2,
             without: 2,
-            gain: -0.5,
-            se: 1.45
+            gain: -0.8,
+            se: 0.84
           }
         },
         kayle: {
           "3003": {
             slot: 2,
             without: null,
-            gain: 6.7,
-            se: 0.58
+            gain: 5.9,
+            se: 0.51
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 6.2,
-            se: 0.48
+            gain: 5.6,
+            se: 0.43
           }
         },
         kayn: {
           "3003": {
             slot: null,
             without: null,
-            gain: 3.9,
-            se: 0.48
+            gain: 3.4,
+            se: 0.45
           },
           "3004": {
             slot: 3,
             without: 4,
-            gain: 2.9,
-            se: 0.5
+            gain: 2.5,
+            se: 0.48
           }
         },
         khazix: {
           "3003": {
             slot: null,
             without: null,
-            gain: 6.6,
-            se: 0.56
+            gain: 5.4,
+            se: 0.49
           },
           "3004": {
             slot: 2,
             without: 4,
-            gain: 5.8,
-            se: 0.53
+            gain: 4.9,
+            se: 0.51
           }
         },
         kindred: {
           "3003": {
             slot: null,
             without: null,
-            gain: 6.6,
-            se: 0.46
+            gain: 4.1,
+            se: 0.35
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 4.7,
-            se: 0.52
+            gain: 2.8,
+            se: 0.42
           }
         },
         kogmaw: {
           "3003": {
             slot: 1,
             without: 1,
-            gain: 4.3,
-            se: 0.78
+            gain: 4.4,
+            se: 0.74
           },
           "3004": {
             slot: 1,
             without: 1,
             gain: 2.6,
-            se: 0.63
+            se: 0.61
           }
         },
         leblanc: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: 1.7,
-            se: 0.58
+            gain: 1.6,
+            se: 0.55
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 1.5,
-            se: 0.53
+            gain: 1.4,
+            se: 0.52
           }
         },
         leona: {
@@ -15995,14 +15995,14 @@ var DeepEngine = (() => {
           "3003": {
             slot: 3,
             without: 3,
-            gain: 0.7,
-            se: 0.49
+            gain: 0.5,
+            se: 0.44
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 1,
-            se: 0.67
+            gain: 0.8,
+            se: 0.68
           }
         },
         lissandra: {
@@ -16010,41 +16010,41 @@ var DeepEngine = (() => {
             slot: 4,
             without: 4,
             gain: 0.8,
-            se: 0.22
+            se: 0.13
           },
           "3004": {
             slot: 4,
-            without: null,
+            without: 4,
             gain: 0.5,
-            se: 0.2
+            se: 0.15
           }
         },
         locke: {
           "3003": {
             slot: 1,
             without: 1,
-            gain: 9,
-            se: 0.46
+            gain: 7.2,
+            se: 0.22
           },
           "3004": {
             slot: 1,
             without: 1,
-            gain: 7.4,
-            se: 0.42
+            gain: 6,
+            se: 0.23
           }
         },
         lucian: {
           "3003": {
             slot: null,
             without: null,
-            gain: 3.2,
-            se: 0.54
+            gain: 2.6,
+            se: 0.49
           },
           "3004": {
             slot: 4,
             without: null,
-            gain: 2.6,
-            se: 0.46
+            gain: 2.1,
+            se: 0.41
           }
         },
         lulu: {
@@ -16052,27 +16052,27 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: -0.9,
-            se: 0.57
+            se: 0.55
           },
           "3004": {
             slot: null,
             without: null,
-            gain: -0.6,
-            se: 0.69
+            gain: -0.5,
+            se: 0.65
           }
         },
         lux: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: 0.9,
-            se: 0.37
+            gain: 0.5,
+            se: 0.22
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 0.5,
-            se: 0.31
+            gain: 0.4,
+            se: 0.22
           }
         },
         malphite: {
@@ -16094,21 +16094,21 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: 0.5,
-            se: 0.3
+            se: 0.26
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 0.6,
-            se: 0.27
+            gain: 0.4,
+            se: 0.23
           }
         },
         maokai: {
           "3003": {
-            slot: null,
-            without: null,
+            slot: 3,
+            without: 3,
             gain: -0.1,
-            se: 0.36
+            se: 0.38
           },
           "3004": {
             slot: 1,
@@ -16121,73 +16121,101 @@ var DeepEngine = (() => {
           "3003": {
             slot: null,
             without: null,
-            gain: 11.1,
-            se: 0.58
+            gain: 8.2,
+            se: 0.57
           },
           "3004": {
             slot: 1,
             without: null,
-            gain: 8.3,
-            se: 0.67
+            gain: 6.5,
+            se: 0.63
           }
         },
         mel: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: 1.3,
-            se: 0.45
+            gain: 0.9,
+            se: 0.18
           },
           "3004": {
             slot: 3,
             without: 3,
-            gain: 0.8,
-            se: 0.32
+            gain: 0.7,
+            se: 0.17
           }
         },
         milio: {
           "3003": {
-            slot: null,
+            slot: 1,
             without: 1,
             gain: -1,
-            se: 0.62
+            se: 0.51
           },
           "3004": {
             slot: 1,
             without: 1,
-            gain: -1,
-            se: 0.46
+            gain: -0.7,
+            se: 0.37
           }
         },
         missfortune: {
           "3003": {
             slot: 3,
             without: 3,
-            gain: 6,
-            se: 0.52
+            gain: 5.4,
+            se: 0.55
           },
           "3004": {
             slot: 3,
             without: 3,
-            gain: 3.5,
-            se: 0.6
+            gain: 3.3,
+            se: 0.65
           }
         },
         monkeyking: {
           "3003": {
             slot: null,
             without: null,
-            gain: 8.1,
-            se: 0.41
+            gain: 6.6,
+            se: 0.38
           },
           "3004": {
             slot: 3,
             without: 3,
-            gain: 5.4,
-            se: 0.39
+            gain: 4.5,
+            se: 0.36
           }
         },
         morgana: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: -0.3,
+            se: 0.29
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: -0.3,
+            se: 0.13
+          }
+        },
+        naafiri: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 4.5,
+            se: 0.45
+          },
+          "3004": {
+            slot: 3,
+            without: 3,
+            gain: 2.9,
+            se: 0.56
+          }
+        },
+        nami: {
           "3003": {
             slot: null,
             without: null,
@@ -16195,52 +16223,24 @@ var DeepEngine = (() => {
             se: 0.34
           },
           "3004": {
-            slot: 1,
-            without: 1,
-            gain: -0.3,
-            se: 0.21
-          }
-        },
-        naafiri: {
-          "3003": {
-            slot: null,
-            without: null,
-            gain: 5.6,
-            se: 0.53
-          },
-          "3004": {
-            slot: 3,
-            without: 3,
-            gain: 3.6,
-            se: 0.61
-          }
-        },
-        nami: {
-          "3003": {
-            slot: null,
-            without: null,
-            gain: -0,
-            se: 0.56
-          },
-          "3004": {
             slot: 5,
             without: 5,
-            gain: 0.3,
-            se: 0.48
+            gain: 0.1,
+            se: 0.4
           }
         },
         nasus: {
           "3003": {
             slot: 3,
             without: 3,
-            gain: 3,
+            gain: 2.8,
             se: 0.46
           },
           "3004": {
             slot: 3,
             without: 3,
-            gain: 1.6,
-            se: 0.36
+            gain: 1.5,
+            se: 0.38
           }
         },
         nautilus: {
@@ -16248,69 +16248,69 @@ var DeepEngine = (() => {
             slot: 3,
             without: 3,
             gain: -0.3,
-            se: 0.28
+            se: 0.29
           },
           "3004": {
             slot: 6,
-            without: 3,
+            without: 4,
             gain: -0,
             se: 0.28
           }
         },
         neeko: {
           "3003": {
-            slot: 5,
+            slot: 6,
             without: 6,
-            gain: 0.8,
-            se: 0.31
+            gain: 0.7,
+            se: 0.3
           },
           "3004": {
-            slot: null,
-            without: null,
-            gain: 0.7,
-            se: 0.24
+            slot: 6,
+            without: 6,
+            gain: 0.6,
+            se: 0.2
           }
         },
         nidalee: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: 2.8,
-            se: 0.68
+            gain: 2.7,
+            se: 0.64
           },
           "3004": {
             slot: 3,
             without: 3,
-            gain: 2.6,
-            se: 0.56
+            gain: 2.4,
+            se: 0.55
           }
         },
         nilah: {
           "3003": {
             slot: null,
             without: null,
-            gain: 8.8,
-            se: 0.48
+            gain: 5.9,
+            se: 0.47
           },
           "3004": {
             slot: 4,
             without: null,
-            gain: 6.6,
-            se: 0.4
+            gain: 4.6,
+            se: 0.37
           }
         },
         nocturne: {
           "3003": {
             slot: null,
             without: null,
-            gain: 5.4,
+            gain: 5.2,
             se: 0.32
           },
           "3004": {
             slot: 4,
             without: 4,
-            gain: 3.9,
-            se: 0.36
+            gain: 3.7,
+            se: 0.35
           }
         },
         nunu: {
@@ -16318,27 +16318,27 @@ var DeepEngine = (() => {
             slot: 1,
             without: 1,
             gain: -0.1,
-            se: 0.6
+            se: 0.61
           },
           "3004": {
             slot: 1,
             without: 1,
             gain: -0.2,
-            se: 0.28
+            se: 0.27
           }
         },
         olaf: {
           "3003": {
             slot: null,
             without: null,
-            gain: 6.8,
-            se: 0.54
+            gain: 5.8,
+            se: 0.48
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 5.1,
-            se: 0.71
+            gain: 4.4,
+            se: 0.64
           }
         },
         orianna: {
@@ -16346,13 +16346,13 @@ var DeepEngine = (() => {
             slot: 2,
             without: 2,
             gain: 0.6,
-            se: 0.33
+            se: 0.21
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 0.6,
-            se: 0.21
+            gain: 0.4,
+            se: 0.18
           }
         },
         ornn: {
@@ -16366,27 +16366,27 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: 0,
-            se: 0.24
+            se: 0.23
           }
         },
         pantheon: {
           "3003": {
             slot: null,
             without: null,
-            gain: 4.8,
-            se: 0.42
+            gain: 4.5,
+            se: 0.41
           },
           "3004": {
             slot: 3,
             without: 3,
-            gain: 3.9,
+            gain: 3.7,
             se: 0.44
           }
         },
         poppy: {
           "3003": {
             slot: 3,
-            without: 2,
+            without: 3,
             gain: -0.2,
             se: 0.24
           },
@@ -16401,28 +16401,28 @@ var DeepEngine = (() => {
           "3003": {
             slot: null,
             without: null,
-            gain: 5.5,
-            se: 0.35
+            gain: 5.2,
+            se: 0.34
           },
           "3004": {
             slot: 2,
             without: 3,
-            gain: 3.9,
-            se: 0.43
+            gain: 3.6,
+            se: 0.41
           }
         },
         quinn: {
           "3003": {
             slot: null,
             without: null,
-            gain: 7.8,
-            se: 0.37
+            gain: 4.9,
+            se: 0.27
           },
           "3004": {
             slot: 6,
             without: null,
-            gain: 6,
-            se: 0.4
+            gain: 3.9,
+            se: 0.35
           }
         },
         rakan: {
@@ -16430,13 +16430,13 @@ var DeepEngine = (() => {
             slot: 1,
             without: 1,
             gain: -2,
-            se: 0.22
+            se: 0.21
           },
           "3004": {
             slot: 1,
             without: 1,
             gain: -1.5,
-            se: 0.15
+            se: 0.14
           }
         },
         rammus: {
@@ -16444,11 +16444,11 @@ var DeepEngine = (() => {
             slot: 2,
             without: 2,
             gain: -0.3,
-            se: 0.29
+            se: 0.3
           },
           "3004": {
-            slot: 2,
-            without: 2,
+            slot: null,
+            without: 6,
             gain: -0.1,
             se: 0.24
           }
@@ -16458,7 +16458,7 @@ var DeepEngine = (() => {
             slot: 3,
             without: 3,
             gain: -0.3,
-            se: 0.28
+            se: 0.27
           },
           "3004": {
             slot: null,
@@ -16472,47 +16472,47 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: -0.1,
-            se: 0.58
+            se: 0.32
           },
           "3004": {
-            slot: 2,
+            slot: 1,
             without: 1,
-            gain: -0,
-            se: 0.26
+            gain: 0,
+            se: 0.18
           }
         },
         ryze: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: -0.1,
-            se: 0.62
+            gain: 0.1,
+            se: 0.45
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 0.2,
-            se: 0.29
+            gain: 0.1,
+            se: 0.28
           }
         },
         samira: {
           "3003": {
             slot: null,
             without: null,
-            gain: 2.7,
-            se: 0.45
+            gain: 2,
+            se: 0.43
           },
           "3004": {
             slot: 4,
             without: 4,
-            gain: 2.4,
-            se: 0.42
+            gain: 1.9,
+            se: 0.39
           }
         },
         sejuani: {
           "3003": {
-            slot: 3,
-            without: 3,
+            slot: null,
+            without: null,
             gain: -0.2,
             se: 0.25
           },
@@ -16527,14 +16527,14 @@ var DeepEngine = (() => {
           "3003": {
             slot: 1,
             without: 1,
-            gain: -1.3,
-            se: 0.37
+            gain: -1.2,
+            se: 0.28
           },
           "3004": {
             slot: null,
             without: null,
-            gain: -0.3,
-            se: 0.31
+            gain: -0.2,
+            se: 0.19
           }
         },
         seraphine: {
@@ -16542,26 +16542,26 @@ var DeepEngine = (() => {
             slot: 1,
             without: 1,
             gain: -0.4,
-            se: 0.31
+            se: 0.16
           },
           "3004": {
             slot: 1,
             without: 1,
             gain: -0.3,
-            se: 0.16
+            se: 0.15
           }
         },
         shaco: {
           "3003": {
             slot: 3,
             without: 5,
-            gain: 4.6,
-            se: 0.48
+            gain: 4,
+            se: 0.45
           },
           "3004": {
             slot: 3,
             without: 3,
-            gain: 2.6,
+            gain: 2.1,
             se: 0.5
           }
         },
@@ -16574,7 +16574,7 @@ var DeepEngine = (() => {
           },
           "3004": {
             slot: null,
-            without: 2,
+            without: null,
             gain: 0.4,
             se: 0.26
           }
@@ -16597,14 +16597,14 @@ var DeepEngine = (() => {
           "3003": {
             slot: null,
             without: null,
-            gain: 10.3,
-            se: 0.44
+            gain: 6.5,
+            se: 0.57
           },
           "3004": {
             slot: 5,
             without: 5,
-            gain: 7.1,
-            se: 0.49
+            gain: 4.5,
+            se: 0.52
           }
         },
         skarner: {
@@ -16618,35 +16618,35 @@ var DeepEngine = (() => {
             slot: 4,
             without: 4,
             gain: 0.1,
-            se: 0.25
+            se: 0.26
           }
         },
         smolder: {
           "3003": {
             slot: 5,
             without: 5,
-            gain: 6.1,
-            se: 0.49
+            gain: 4.9,
+            se: 0.45
           },
           "3004": {
             slot: 3,
             without: 4,
-            gain: 4.6,
-            se: 0.58
+            gain: 3.8,
+            se: 0.52
           }
         },
         sona: {
           "3003": {
             slot: null,
             without: null,
-            gain: -1.5,
-            se: 0.82
+            gain: -1.4,
+            se: 0.33
           },
           "3004": {
             slot: 5,
             without: 5,
-            gain: -0.9,
-            se: 0.34
+            gain: -0.8,
+            se: 0.33
           }
         },
         soraka: {
@@ -16654,13 +16654,13 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: -0.5,
-            se: 0.39
+            se: 0.37
           },
           "3004": {
             slot: 6,
             without: 6,
             gain: -0.4,
-            se: 0.34
+            se: 0.31
           }
         },
         swain: {
@@ -16673,8 +16673,8 @@ var DeepEngine = (() => {
           "3004": {
             slot: null,
             without: 6,
-            gain: 0.3,
-            se: 0.28
+            gain: 0.2,
+            se: 0.3
           }
         },
         sylas: {
@@ -16688,21 +16688,21 @@ var DeepEngine = (() => {
             slot: 4,
             without: 4,
             gain: 0.5,
-            se: 0.23
+            se: 0.22
           }
         },
         syndra: {
           "3003": {
-            slot: 5,
+            slot: null,
             without: 5,
             gain: 0.6,
-            se: 0.4
+            se: 0.36
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 0.5,
-            se: 0.39
+            gain: 0.4,
+            se: 0.32
           }
         },
         tahmkench: {
@@ -16710,111 +16710,111 @@ var DeepEngine = (() => {
             slot: 5,
             without: 5,
             gain: 0,
-            se: 0.4
+            se: 0.42
           },
           "3004": {
             slot: 5,
             without: 5,
             gain: 0.1,
-            se: 0.32
+            se: 0.34
           }
         },
         taliyah: {
           "3003": {
             slot: null,
             without: null,
-            gain: 0.3,
-            se: 0.41
+            gain: 0.5,
+            se: 0.23
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 0.5,
-            se: 0.37
+            gain: 0.4,
+            se: 0.18
           }
         },
         talon: {
           "3003": {
             slot: null,
             without: null,
-            gain: 5,
-            se: 0.34
+            gain: 4.2,
+            se: 0.32
           },
           "3004": {
             slot: 3,
             without: 3,
-            gain: 4.1,
-            se: 0.43
+            gain: 3.6,
+            se: 0.4
           }
         },
         taric: {
           "3003": {
             slot: 1,
             without: 1,
-            gain: -0.7,
-            se: 0.48
+            gain: -0.3,
+            se: 0.45
           },
           "3004": {
             slot: 1,
             without: 1,
-            gain: -0.2,
-            se: 0.34
+            gain: 0,
+            se: 0.41
           }
         },
         teemo: {
           "3003": {
             slot: 2,
             without: 5,
-            gain: 2.9,
-            se: 0.36
+            gain: 2,
+            se: 0.34
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 2.5,
-            se: 0.31
+            gain: 1.7,
+            se: 0.3
           }
         },
         thresh: {
           "3003": {
             slot: 1,
             without: 1,
-            gain: -1.1,
-            se: 0.51
+            gain: -1,
+            se: 0.21
           },
           "3004": {
             slot: 1,
             without: 1,
             gain: -0.8,
-            se: 0.23
+            se: 0.16
           }
         },
         tristana: {
           "3003": {
             slot: 2,
             without: null,
-            gain: 9.5,
-            se: 0.38
+            gain: 7.8,
+            se: 0.36
           },
           "3004": {
             slot: 2,
             without: null,
-            gain: 7.2,
-            se: 0.46
+            gain: 6.1,
+            se: 0.45
           }
         },
         trundle: {
           "3003": {
             slot: 1,
-            without: 1,
-            gain: 9.3,
-            se: 0.53
+            without: 4,
+            gain: 6.3,
+            se: 0.37
           },
           "3004": {
             slot: 1,
             without: 1,
-            gain: 2,
-            se: 0.82
+            gain: 1.1,
+            se: 0.52
           }
         },
         twistedfate: {
@@ -16822,139 +16822,139 @@ var DeepEngine = (() => {
             slot: 6,
             without: null,
             gain: 1.3,
-            se: 0.32
+            se: 0.18
           },
           "3004": {
             slot: 3,
             without: 3,
             gain: 1,
-            se: 0.33
+            se: 0.17
           }
         },
         twitch: {
           "3003": {
             slot: null,
             without: null,
-            gain: 12.3,
+            gain: 7,
             se: 0.37
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 9.7,
-            se: 0.41
+            gain: 5.8,
+            se: 0.35
           }
         },
         udyr: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: 5.2,
-            se: 1.17
+            gain: 4.2,
+            se: 0.87
           },
           "3004": {
             slot: 2,
             without: 3,
-            gain: 3.9,
-            se: 1.31
+            gain: 3.1,
+            se: 0.91
           }
         },
         urgot: {
           "3003": {
             slot: null,
             without: null,
-            gain: 4.5,
-            se: 0.38
+            gain: 4,
+            se: 0.35
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 2.9,
-            se: 0.41
+            gain: 2.5,
+            se: 0.38
           }
         },
         varus: {
           "3003": {
             slot: 2,
             without: null,
-            gain: 3.3,
-            se: 0.6
+            gain: 1.9,
+            se: 0.37
           },
           "3004": {
             slot: 2,
             without: 2,
-            gain: 3.5,
-            se: 0.73
+            gain: 1.7,
+            se: 0.37
           }
         },
         vayne: {
           "3003": {
             slot: null,
             without: null,
-            gain: 5,
-            se: 0.5
+            gain: 4.1,
+            se: 0.54
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 3.6,
-            se: 0.6
+            gain: 3,
+            se: 0.65
           }
         },
         veigar: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: 0.5,
-            se: 0.18
+            gain: 0.3,
+            se: 0.24
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 0.1,
+            gain: -0,
             se: 0.29
           }
         },
         velkoz: {
           "3003": {
-            slot: null,
-            without: 6,
-            gain: 0,
-            se: 0.33
+            slot: 2,
+            without: null,
+            gain: 0.1,
+            se: 0.31
           },
           "3004": {
             slot: null,
             without: null,
             gain: 0.1,
-            se: 0.32
+            se: 0.27
           }
         },
         vex: {
           "3003": {
             slot: 2,
             without: 2,
-            gain: 0.4,
-            se: 0.36
+            gain: 0.5,
+            se: 0.35
           },
           "3004": {
             slot: 3,
             without: 4,
             gain: 0.3,
-            se: 0.2
+            se: 0.16
           }
         },
         vi: {
           "3003": {
             slot: null,
             without: null,
-            gain: 5.3,
-            se: 0.39
+            gain: 4.1,
+            se: 0.32
           },
           "3004": {
             slot: 3,
             without: 3,
-            gain: 3.8,
-            se: 0.43
+            gain: 3,
+            se: 0.37
           }
         },
         viktor: {
@@ -16962,55 +16962,55 @@ var DeepEngine = (() => {
             slot: 2,
             without: 2,
             gain: 0.5,
-            se: 0.33
+            se: 0.26
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 0.4,
-            se: 0.2
+            gain: 0.2,
+            se: 0.12
           }
         },
         volibear: {
           "3003": {
             slot: 2,
             without: 4,
-            gain: 7.4,
-            se: 0.55
+            gain: 6.9,
+            se: 0.53
           },
           "3004": {
             slot: 3,
             without: 3,
-            gain: 4.4,
-            se: 0.48
+            gain: 4,
+            se: 0.43
           }
         },
         warwick: {
           "3003": {
             slot: 1,
             without: 1,
-            gain: 10.5,
-            se: 1.06
+            gain: 8.3,
+            se: 0.94
           },
           "3004": {
             slot: 1,
             without: 1,
-            gain: 8.4,
-            se: 0.77
+            gain: 6.7,
+            se: 0.73
           }
         },
         xayah: {
           "3003": {
             slot: null,
             without: null,
-            gain: 6.4,
+            gain: 5.1,
             se: 0.38
           },
           "3004": {
             slot: 5,
             without: 5,
-            gain: 4.7,
-            se: 0.45
+            gain: 3.9,
+            se: 0.41
           }
         },
         xerath: {
@@ -17018,55 +17018,55 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: 0.2,
-            se: 0.29
+            se: 0.27
           },
           "3004": {
             slot: null,
             without: null,
-            gain: 0.3,
-            se: 0.32
+            gain: 0.2,
+            se: 0.28
           }
         },
         xinzhao: {
           "3003": {
             slot: 2,
             without: null,
-            gain: 9.8,
-            se: 0.53
+            gain: 8.9,
+            se: 0.48
           },
           "3004": {
             slot: 3,
             without: 4,
-            gain: 7.3,
-            se: 0.63
+            gain: 6.7,
+            se: 0.55
           }
         },
         yorick: {
           "3003": {
             slot: 2,
             without: null,
-            gain: 8.4,
-            se: 0.67
+            gain: 3.7,
+            se: 0.27
           },
           "3004": {
             slot: 3,
             without: 3,
-            gain: 5.7,
-            se: 0.62
+            gain: 2.6,
+            se: 0.33
           }
         },
         yunara: {
           "3003": {
             slot: null,
             without: null,
-            gain: 6.9,
-            se: 0.46
+            gain: 5.9,
+            se: 0.37
           },
           "3004": {
             slot: 3,
             without: null,
-            gain: 5.2,
-            se: 0.45
+            gain: 4.5,
+            se: 0.4
           }
         },
         yuumi: {
@@ -17074,26 +17074,26 @@ var DeepEngine = (() => {
             slot: null,
             without: null,
             gain: 0,
-            se: 0.63
+            se: 0.44
           },
           "3004": {
             slot: 5,
             without: 5,
             gain: 0,
-            se: 0.23
+            se: 0.21
           }
         },
         zaahen: {
           "3003": {
             slot: null,
             without: null,
-            gain: 6.1,
-            se: 0.4
+            gain: 5.7,
+            se: 0.39
           },
           "3004": {
             slot: 3,
             without: 3,
-            gain: 3.9,
+            gain: 3.6,
             se: 0.63
           }
         },
@@ -17101,56 +17101,56 @@ var DeepEngine = (() => {
           "3003": {
             slot: 6,
             without: null,
-            gain: 9.3,
-            se: 0.48
+            gain: 7.8,
+            se: 0.3
           },
           "3004": {
             slot: 1,
             without: 5,
-            gain: 7,
-            se: 0.39
+            gain: 5.9,
+            se: 0.23
           }
         },
         ziggs: {
           "3003": {
-            slot: 3,
+            slot: 4,
             without: 4,
-            gain: 0,
-            se: 0.28
+            gain: 0.2,
+            se: 0.18
           },
           "3004": {
             slot: 4,
             without: 4,
-            gain: -0.2,
-            se: 0.32
+            gain: 0.1,
+            se: 0.16
           }
         },
         zilean: {
           "3003": {
             slot: 1,
             without: 1,
-            gain: -2.9,
-            se: 0.91
+            gain: -2.4,
+            se: 0.67
           },
           "3004": {
             slot: 1,
             without: 1,
-            gain: -2,
-            se: 0.38
+            gain: -1.6,
+            se: 0.26
           }
         },
         zoe: {
           "3003": {
             slot: 4,
-            without: 4,
-            gain: 0.5,
-            se: 0.39
+            without: null,
+            gain: 0.6,
+            se: 0.24
           },
           "3004": {
             slot: 3,
             without: 3,
-            gain: 0.4,
-            se: 0.34
+            gain: 0.5,
+            se: 0.19
           }
         },
         zyra: {
@@ -17158,13 +17158,13 @@ var DeepEngine = (() => {
             slot: 4,
             without: 4,
             gain: 0.4,
-            se: 0.36
+            se: 0.28
           },
           "3004": {
             slot: null,
             without: null,
             gain: 0.3,
-            se: 0.32
+            se: 0.22
           }
         }
       }
@@ -26784,7 +26784,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.85";
+  var ENGINE_VERSION = "1.4.86";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -29534,7 +29534,7 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
   // next to this script, or deeparam.com's when it was loaded some other way; cache-busted by engine version and the
   // wasm's own hash (scripts/build-engine.mjs writes it here), so a new loader never pairs with a cached old wasm
   var base = typeof here === "string" && /^https?:\/\//.test(here) ? here.replace(/[?#].*$/, "").replace(/[^/]*$/, "") : "https://deeparam.com/engine/";
-  var hash = "19fd86f9130d";
+  var hash = "0890e00af54d";
   var url = base + "cpp/deeparam_engine.wasm?v=" + encodeURIComponent(TS.ENGINE_VERSION + (hash.charAt(0) === "_" ? "" : "-" + hash));
 
   var M = null, e = 0, native = null;
