@@ -65,6 +65,8 @@
   /* In-game cues (Nico 2026-11-24: icons and pictures, required text larger and coloured). */
   .cue { font-size: 15px; font-weight: 600; margin-top: 8px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
   .cue .ii { width: 20px; height: 20px; vertical-align: middle; margin: 0; }
+  .cue.rank { gap: 10px; font-weight: 500; } .cue.rank .rk { display: inline-flex; align-items: center; gap: 4px; opacity: .8; }
+  .cue.rank .rk.top { opacity: 1; color: var(--gold); font-weight: 700; } .cue.rank b { font-size: .8em; min-width: 1.2em; text-align: center; border-radius: 50%; background: var(--raised, #1a2028); }
   .cue.gold { color: var(--gold); } .cue.blue { color: var(--accent); } .cue.green { color: var(--good); } .cue.red { color: var(--bad); }
   .cue.sm { font-size: 13px; margin-top: 2px; }
   .cue .key.inl { font-size: 17px; min-width: 28px; height: 28px; border-radius: 8px; }
@@ -97,7 +99,6 @@
   .slot.sw img { outline: 2px dashed var(--gold); outline-offset: 1px; }
   .slot.op > img:not(.opaug) { box-shadow: 0 0 0 2px var(--gold), 0 0 10px rgba(232, 185, 74, .55); }
   .slot.op.proj > img:not(.opaug) { box-shadow: 0 0 10px rgba(232, 185, 74, .55); outline: 2px dashed var(--gold); outline-offset: 1px; }
-  .slot .alts { display: flex; gap: 3px; justify-content: center; } .slot .alts img { width: 22px; height: 22px; border-radius: 5px; opacity: .8; box-shadow: none; }
   /* Past 100% crit: the order to sell the crit items you own in (overlay feed critSell, Nico 2026-12-04), 1 = sell first. */
   .slot .csell { position: absolute; top: -6px; left: -6px; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 8px; border: 1px solid var(--muted, #888); background: var(--bg, #000); color: var(--fg, #eee); font: 700 10px/14px system-ui, sans-serif; text-align: center; }
   .slot .csell.first { border-color: var(--gold); color: var(--gold); }
@@ -1287,12 +1288,9 @@
       const op = (p.opened ?? []).find((o) => o.id % 10000 === itemId(it.icon ?? "") % 10000);
       const opCls = op && st !== " own" ? ` op${op.projected ? " proj" : ""}` : "";
       const opBadge = op && opCls ? `<img class="opaug" src="${SITE}/icons/augments/${op.by}.webp" alt="" data-drop>` : "";
-      // The next item's ranked options (engine 1.4.71 nextAlts; Nico 2026-12-04: "show multiple item options for next
-      // item ranked by recommendation"): small icons under it, best first, name on hover.
       const sn = sellN.get(itemId(it.icon ?? "") % 10000);
       const sell = sn ? `<b class="csell${sn === 1 ? " first" : ""}" title="${sn === 1 ? "Past 100% crit: sell this one first" : `Past 100% crit: sell order ${sn}`}">${sn}</b>` : "";
-      const alts = nx && p.nextAlts?.length ? `<i class="alts">${p.nextAlts.map((x, j) => `<img src="${src(x.icon ?? "")}" alt="" title="${esc(`Option ${j + 2}: ${x.name}`)}" data-drop>`).join("")}</i>` : "";
-      return `<div class="slot${st}${sw ? " sw" : ""}${opCls}" title="${esc([`${nx ? "Building: " : ""}${it.name} · ${why}`, does ? "" : whatItDoes("items", itemId(it.icon ?? ""))].filter(Boolean).join("\n"))}">${nx ? ico("down", "arr") : ""}<img src="${src(it.icon ?? "")}" alt="" data-drop>${opBadge}${sell}${bar}<span>${lbl}</span>${alts}</div>`;
+      return `<div class="slot${st}${sw ? " sw" : ""}${opCls}" title="${esc([`${nx ? "Building: " : ""}${it.name} · ${why}`, does ? "" : whatItDoes("items", itemId(it.icon ?? ""))].filter(Boolean).join("\n"))}">${nx ? ico("down", "arr") : ""}<img src="${src(it.icon ?? "")}" alt="" data-drop>${opBadge}${sell}${bar}<span>${lbl}</span></div>`;
     };
     const tiles = shown.map(tile).join("");
     // Swaps already sit in the path (dashed ring, reason on hover). Other options: icons only, reason on hover.
@@ -1311,7 +1309,13 @@
     // Not for an item already in the path (penSecond moves pen there itself, labelled "Vs MR" or "Vs armor").
     const bps = (p.breakpoints ?? []).filter((b) => b.passed && !(b.kind === "item" && inPath.has(b.id))).slice(0, 2).map((b) => `<div class="cue green" title="${esc(`${b.why} (estimated, simulator math)`)}">${bpIcon(b)} Vs ${b.stat === "mr" ? "MR" : b.stat === "hp" ? "HP" : "armor"}</div>`).join("");
     const changed = notePathChange(/** @type {CompGame} */ (game), getTaken(game), p.path.map((x) => itemId(/** @type {string} */ (x.icon)) % 10000).filter((i) => !owned.has(i) && !bootIds.has(i)), owned);
+    // The next item's options, ranked (engine nextAlts; Nico 2026-12-04 "show multiple item options for next item
+    // ranked by recommendation", 2026-12-06 "still just options without priority ranked"): a numbered row, best first,
+    // the path's next item as 1, names on screen so the order reads at a glance.
+    const ranked = p.next[0]?.icon && p.nextAlts?.length ? [p.next[0], ...p.nextAlts] : [];
+    const nextRow = ranked.length ? `<div class="cue rank" title="Next item, best first: ${esc(ranked.map((x, j) => `${j + 1}. ${x.name}`).join("  "))}">${ranked.map((x, j) => `<span class="rk${j ? "" : " top"}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop>${esc(x.name)}</span>`).join("")}</div>` : "";
     const lines = [
+      nextRow,
       changed,
       p.switched ? `<div class="cue gold"${p.switched.because ? ` title="For ${esc(p.switched.because)}"` : ""}>${ico("swap")} ${esc(p.switched.style)}</div>` : "",
       opts ? `<div class="cue gold">${opts}</div>` : "",
