@@ -6,10 +6,19 @@
 #include <algorithm>
 #include <array>
 #include <cstdint>
+#include <functional>
 #include <map>
 #include <string>
 #include <string_view>
 #include <vector>
+
+// Native builds and the threaded browser build (mayhem_sim_mt.js, Emscripten -pthread) play fights on several threads;
+// the plain browser build plays them one after another. Results are the same either way.
+#if !defined(__EMSCRIPTEN__) || defined(__EMSCRIPTEN_PTHREADS__)
+#define MAYHEM_THREADS 1
+#else
+#define MAYHEM_THREADS 0
+#endif
 
 #include "json.hpp"
 #include "sim.hpp"
@@ -118,6 +127,7 @@ struct Ability {
     bool healOnHit = false;
     Bag healOver;
     double healOverDuration = 0;
+    double healDuration = 0;  // heal_duration: the flat heal is restored over these seconds (Soraka Q, Janna R; 5v5 only)
     bool healWhenHurt = false;  // a heal-only cast held until you are missing at least what it restores
     Area area = Area::Single;
     Geometry geo;
@@ -476,6 +486,27 @@ struct Rules {
     // The game minute a typical Mayhem player reaches each level (index 0 = level 1; real games, archive median),
     // for items whose stacks come with time (Rod of Ages). Empty: those stacks are full.
     std::vector<double> levelMinutes;
+    // Backing off (Nico 2026-12-06: a 5v5 ends in an ace or with one side backing off, depending on the fight). At each
+    // death, each team not already backing off backs off with chance 1 / (1 + exp(-x)), x = team5BackOffBase +
+    // team5BackOffDown x (champions it is down: standing, not dead or running, on the other team minus its own) +
+    // team5BackOffHealth x (the other team's average share of Health left minus its own, standing champions). Backing
+    // off, each of its champions runs after a reaction and the fight is over for it. team5BackOff false: nobody backs off
+    // (only team5FleeHp). team5ToAce (model key team5_to_ace; 1 your side, 2 the other side, 3 both): that side never
+    // backs off or runs, fighting to the ace (off by default).
+    bool team5BackOff = false;
+    double team5BackOffBase = 0, team5BackOffDown = 0, team5BackOffHealth = 0;
+    int team5ToAce = 0;
+    // team5Pace (model key team5_pace, 0.1-1): in the true 5v5, damage champions take from each other and the heals and
+    // shields they get are multiplied by this, so fights last 1 / team5Pace times as long with the same balance of
+    // damage, healing and shields (real fights lose time to misses, dodges and repositioning; Nico 2026-12-06: fights
+    // end earlier than real games). 1: off.
+    double team5Pace = 1;
+    // Poke phase (Nico 2026-12-06: many fights start as pokes and trades that escalate, not an instant teamfight). A 5v5
+    // starts with both teams holding at team5PokeRange or more, casting only abilities that reach that far (no
+    // ultimates, dashes or blinks). It turns into the all-in at a time drawn per fight (exponential, mean team5PokeMean
+    // seconds), or once any champion is seen under team5PokeHp of its Health (a pick to go on), or at the first death.
+    // team5PokeMean 0: no poke phase.
+    double team5PokeMean = 0, team5PokeRange = 750, team5PokeHp = 0.6;
     double minuteAt(int level) const {
         if (levelMinutes.empty()) return 1e9;
         return levelMinutes[static_cast<size_t>(std::clamp(level, 1, static_cast<int>(levelMinutes.size())) - 1)];
@@ -579,7 +610,8 @@ struct Result {
     double duration = 0, totalDamage = 0, primaryDamage = 0, timeAlive = 0, damageTaken = 0, shielded = 0;
     double mitigated = 0;  // damage your Armor, Magic Resist, shields and damage reduction kept off your Health
     double healed = 0;     // Health you restored to yourself
-    double healShieldOut = 0;  // heals and shields your abilities and items produce, before overhealing or unused shield (for you or allies)
+    double healShieldOut = 0;  // heals and shields your abilities and items produce (for you or allies): in full, before overhealing or unused
+                               // shield (an upper bound), except in a 5v5 (team engine), where only the Health filled and damage stopped count
     double ccDealt = 0;    // seconds of crowd control you put on enemies (overlaps on one enemy count once)
     double ccHard = 0;     // the same, weighted by strength: a stun 1, a root 0.75, a silence 0.5, a slow its amount
     double exposure = 0;  // share of the enemies' damage that could reach you, averaged over the fight
@@ -732,13 +764,23 @@ struct TeamResult {
 // The enemy team when none is given: the five most likely enemies that aren't on your team,
 // each with its most popular build.
 std::vector<TeamPick> defaultEnemyTeam(const Library& lib, const std::vector<TeamPick>& allies);
-TeamResult runTeam(const Library& lib, const std::vector<TeamPick>& allies, const std::vector<TeamPick>& enemies, int trials);
+// threads: fights played at once (native builds; the browser build plays them one by one). Any number gives the same
+// result, byte for byte.
+TeamResult runTeam(const Library& lib, const std::vector<TeamPick>& allies, const std::vector<TeamPick>& enemies, int trials,
+                   int threads = 1);
 // The true 5v5 (README.md "True 5v5"): all ten champions play one fight together, each with its whole kit, items
 // and augments; damage, crowd control, heals, shields, buffs, kills and assists go between them. Same result shape as
 // runTeam (share: of its team's damage over all trials). trace: also records one fight (traceTrial, or -1 for the
 // median-length one) per champion, each from its own view (TraceEvent::target = the other team's index).
 TeamResult runTeam5(const Library& lib, const std::vector<TeamPick>& allies, const std::vector<TeamPick>& enemies, int trials,
-                    std::array<std::vector<FightTrace>, 2>* trace = nullptr, uint64_t traceTrial = static_cast<uint64_t>(-1));
+                    std::array<std::vector<FightTrace>, 2>* trace = nullptr, uint64_t traceTrial = static_cast<uint64_t>(-1),
+                    int threads = 1);
+// Runs fn(0) .. fn(n - 1), split over up to `threads` threads (one by one in the browser build). fn must only write its
+// own slot of any shared output, so the order the calls run in can't change a result.
+void parallelFor(int n, int threads, const std::function<void(int)>& fn);
+// runTrials(lib, champ, build, sc, 0, n) split over threads: the same results in the same order.
+std::vector<Result> runTrialsOn(const Library& lib, const ChampionKit& champ, const Build& build, const Scenario& sc, int n,
+                                int threads);
 
 // The command line (champ_main.cpp): mayhem_sim's main, also run by the C interface (mayhem_capi.h).
 int cliMain(int argc, char** argv);

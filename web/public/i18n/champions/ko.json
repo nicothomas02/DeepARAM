@@ -453,7 +453,6 @@
  "Not compared": "비교 안 함",
  "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "시뮬레이터가 일반 빌드를 같은 방식으로 최적화할 수 없어 같은 조건으로 비교할 대상이 없습니다",
  "Best matchups: the 5% of enemy teams that suit the build most.": "최고의 상대: 빌드에 가장 잘 맞는 상위 5% 적 팀.",
- "{n} styles": "{n}개 스타일",
  "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "{1}의 추가 타격이 적중 시 효과를 적용해서 {2}이(가) 더 자주 발동합니다.",
  "{1}'s Move Speed feeds {2}'s bonus.": "{1}의 이동 속도가 {2}의 보너스를 키웁니다.",
  "Combo": "조합",
@@ -462,6 +461,11 @@
  "Built around": "중심 증강",
  "Average with only this augment of the pair": "쌍 중 이 증강만 있을 때 평균",
  "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "두 증강이 각각 단독일 때보다 함께 더하는 효과: 시뮬레이션 값을 실제 게임에 맞춰 줄였습니다.",
+ "Projected DeepScore: extrapolated from the simulator against the usual build, lower confidence.": "예상 DeepScore: 시뮬레이터에서 일반 빌드와 비교해 추정한 값이며 신뢰도가 낮습니다.",
+ "Its most bought item: {n} games on this champion.": "가장 많이 산 아이템: 이 챔피언으로 {n}게임.",
+ "Simulator, 4 items: {dmg} damage and {heal} ally healing per fight, against {dmg2} and {heal2} with the same item on the champion's usual build.": "시뮬레이터, 아이템 4개: 전투당 피해 {dmg}, 아군 회복 {heal}. 같은 아이템을 쓴 챔피언의 일반 빌드는 {dmg2}, {heal2}.",
+ "Real games with this item on this champion, in any build (not only this path): {wr} win rate in {n} games.": "이 챔피언이 이 아이템을 쓴 실제 게임(이 경로뿐 아니라 모든 빌드): {n}게임에서 승률 {wr}.",
+ "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.": "공격이 많을수록 아군 회복이 더 자주 발동합니다: Runaan's Hurricane 화살, Statikk Shiv, Guinsoo's Rageblade.",
  "The Simulator's best build for this stat, not tested in real games yet.": "이 수치에서 시뮬레이터가 찾은 최고의 빌드로, 아직 실제 게임에서 검증되지 않았습니다.",
  "Its players' most-used build is already the best the Simulator found.": "플레이어가 가장 많이 쓰는 빌드가 이미 시뮬레이터가 찾은 최고의 빌드입니다."
 }

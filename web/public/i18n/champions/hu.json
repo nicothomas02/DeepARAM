@@ -453,7 +453,6 @@
  "Not compared": "Nincs összevetve",
  "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "A szimulátor nem tudja ugyanígy finomhangolni a megszokott buildet, így nincs mivel egyenértékűen összevetni",
  "Best matchups: the 5% of enemy teams that suit the build most.": "Legjobb párharcok: az ellenfél csapatainak az az 5%-a, amely a legjobban fekszik a buildnek.",
- "{n} styles": "{n} stílus",
  "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "A(z) {1} plusz találatai alkalmazzák a találatkori hatásokat, így a(z) {2} gyakrabban aktiválódik.",
  "{1}'s Move Speed feeds {2}'s bonus.": "A(z) {1} mozgási sebessége táplálja a(z) {2} bónuszát.",
  "Combo": "Kombó",
@@ -462,6 +461,11 @@
  "Built around": "Erre épül",
  "Average with only this augment of the pair": "Átlag csak ezzel a kiegészítővel a párból",
  "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Amit a két kiegészítő együtt hozzáad azon túl, amit külön adnak: szimulált, a valódi meccsek szerint csökkentve.",
+ "Projected DeepScore: extrapolated from the simulator against the usual build, lower confidence.": "Becsült DeepScore: a szimulátorból extrapolálva a szokásos buildhez képest, kisebb megbízhatóság.",
+ "Its most bought item: {n} games on this champion.": "A legtöbbet vett tárgya: {n} meccs ezen a hősön.",
+ "Simulator, 4 items: {dmg} damage and {heal} ally healing per fight, against {dmg2} and {heal2} with the same item on the champion's usual build.": "Szimulátor, 4 tárgy: harconként {dmg} sebzés és {heal} szövetséges gyógyítás, szemben a hős szokásos buildjének {dmg2} és {heal2} értékével ugyanazzal a tárggyal.",
+ "Real games with this item on this champion, in any build (not only this path): {wr} win rate in {n} games.": "Valós meccsek ezzel a tárggyal ezen a hősön, bármilyen buildben (nem csak ebben az útvonalban): {wr} győzelmi arány {n} meccsben.",
+ "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.": "Több támadás aktiválja a szövetséges gyógyítást: a Runaan's Hurricane lövedékei, a Statikk Shiv és a Guinsoo's Rageblade.",
  "The Simulator's best build for this stat, not tested in real games yet.": "A szimulátor legjobb buildje ehhez a statisztikához, valódi játékokban még nem kipróbálva.",
  "Its players' most-used build is already the best the Simulator found.": "A játékosai által leggyakrabban használt build már a legjobb, amit a szimulátor talált."
 }

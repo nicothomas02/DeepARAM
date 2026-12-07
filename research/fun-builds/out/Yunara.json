@@ -1243,78 +1243,77 @@
   "style:tank": {
    "items": [
     "berserkers",
-    "rageblade",
+    "botrk",
+    "heartsteel",
     "titanic",
-    "liandrys",
-    "riftmaker",
-    "bloodletters"
+    "atmas",
+    "steraks"
    ],
    "augments": [
-    "mystic_punch",
+    "gift_of_the_drowned",
     "dual_wield",
-    "master_of_duality",
-    "tickle_monster"
+    "zealot",
+    "double_tap"
    ],
    "anvils": [
-    "shard_g_ad",
-    "shard_g_might"
+    "shard_g_crit",
+    "shard_g_swift"
    ],
    "names": {
     "items": [
      "Berserker's Greaves",
-     "Guinsoo's Rageblade",
+     "Blade of The Ruined King",
+     "Heartsteel",
      "Titanic Hydra",
-     "Liandry's Torment",
-     "Riftmaker",
-     "Bloodletter's Curse"
+     "Atma's Reckoning",
+     "Sterak's Gage"
     ],
     "augments": [
-     "Mystic Punch",
+     "Gift of the Drowned",
      "Dual Wield",
-     "Master of Duality",
-     "Tickle Monster"
+     "Zealot",
+     "Double Tap"
     ],
     "anvils": [
-     "Attack Damage shard (Gold)",
-     "Might shard (Gold)"
+     "Critical shard (Gold)",
+     "Swiftness shard (Gold)"
     ]
    },
    "off_meta_items": [
-    "rageblade",
+    "heartsteel",
     "titanic",
-    "liandrys",
-    "riftmaker",
-    "bloodletters"
+    "atmas",
+    "steraks"
    ],
    "item_share": {
     "berserkers": 0,
-    "rageblade": 0.0299,
+    "botrk": 0.3474,
+    "heartsteel": 0.0018,
     "titanic": 0.001,
-    "liandrys": 0.0038,
-    "riftmaker": 0.0006,
-    "bloodletters": 0.0002
+    "atmas": 0.0002,
+    "steraks": 0.0001
    },
    "aug_pick": {
-    "mystic_punch": 0.0278,
+    "gift_of_the_drowned": 0.0055,
     "dual_wield": 0.1593,
-    "master_of_duality": 0.0715,
-    "tickle_monster": 0.0309
+    "zealot": 0.0852,
+    "double_tap": 0.0948
    },
    "vs_usual_best": {
-    "mean": -69.15270216730156,
-    "p95": -61.12221654037469,
-    "p95_lo": -64.21913540179152,
-    "p95_hi": -60.9846259302781,
-    "p50": -69.04276194361873,
-    "p5": -75.65633742199267,
+    "mean": -71.10278339230304,
+    "p95": -64.68356101102091,
+    "p95_lo": -66.61578163050194,
+    "p95_hi": -64.3138958265465,
+    "p50": -70.83441868542155,
+    "p5": -78.5229892852299,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 3039.47,
-     "armor": 110.69,
-     "mr": 62.36,
-     "phys": 0.6,
-     "cc": 1.67,
+     "hp": 3402.0,
+     "armor": 122.17,
+     "mr": 75.19,
+     "phys": 0.47,
+     "cc": 1.87,
      "size": 3.0
     },
     "all_situations": {
@@ -1327,18 +1326,19 @@
     }
    },
    "raw": {
-    "dps": 1541.98,
-    "damage": 16471.616666666665,
-    "alive": 10.664166666666667,
-    "healing": 562.0166666666667,
+    "dps": 1050.9883333333335,
+    "damage": 10532.566666666668,
+    "alive": 10.021166666666666,
+    "healing": 495.1,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "mitigated": 1993.1666666666667
+    "mitigated": 1331.15
    },
    "theme": null,
    "approx_augments": [],
    "job_loss": null,
-   "verdict": "behind"
+   "verdict": "behind",
+   "note": "2026-12-06 rerun with the corrected tank pool (ceiling.py item_styles: ap_tank items are AP, not tank), --styles crit,tank; its reference in that run was usual_best (the rerun's crit search didn't beat it), so vs_usual_best here is against the usual build at its best, not the style:crit reference of the rest of this file."
   }
  },
  "noise_floor_p95": 5.921954563258902
