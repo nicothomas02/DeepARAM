@@ -441,6 +441,7 @@ test("special augment choices: DeepScore | Most popular toggle and other options
   await expect(other).toHaveAttribute("data-tip", /DeepScore \d+/);
   // no sideways scroll on phones
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
 
 // 2026-12-07: the Simulator (and only the Simulator) is cross-origin isolated, so its engine runs on every core
 // (sim-worker.js picks mayhem_sim_mt.js); elsewhere, and in browsers without shared memory, it uses one core.
