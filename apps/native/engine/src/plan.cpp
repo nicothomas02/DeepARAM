@@ -1731,6 +1731,18 @@ void PlanRun::converters() {
       insert_after_core(it);
       applied("mustCore");
     } else if (vs >= 0) {
+      // a later slot's pick is replaced the same way, keeping the planned item as its option (opensLaterSlot)
+      Val row;
+      if (rule("opensLaterSlot"))
+        for (const Val& r : each(slotRows))
+          if (same(r.get("it"), was) || iid(r.get("it")) == iid(was)) { row = r; break; }
+      if (row.truthy()) {
+        Arr al{was};
+        for (const Val& x : each(row.get("alts"))) if (iid(x) != *id) al.push_back(x);
+        row.set("alts", Val(slice(al, 0, 2)));
+        row.set("it", it);
+        applied("opensLaterSlot");
+      }
       build[*j] = it;
     } else {
       swap_out(*j, it);
@@ -2525,6 +2537,12 @@ void PlanRun::swap_list() {
         applied("pairCritFit");
         continue;
       }
+    }
+    // ...and never brings back the planned item an augment's opening replaced (opensLaterSlot)
+    if (isAug && !proven && !kit && rule("opensLaterSlot")) {
+      bool back = false;
+      for (const Converted& c : converted) if (c.was.truthy() && iid(c.was) == id) { back = true; break; }
+      if (back) continue;
     }
     // defensive boots that cost this champion damage even against their best case stay an option (bootsTradeoff)
     bool bootsLoss = false;
