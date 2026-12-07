@@ -420,6 +420,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "Pilihan awal yang paling sering menang di game nyata dengan Headliner ini pada champion ini.",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "Pilihan level 18 yang paling sering menang di game nyata dengan Headliner ini pada champion ini.",
  "Projected": "Proyeksi",
+ "The Simulator's best build for this stat, not tested in real games yet.": "Build terbaik simulator untuk stat ini, belum diuji di game sungguhan.",
+ "Its players' most-used build is already the best the Simulator found.": "Build yang paling sering dipakai pemainnya sudah merupakan yang terbaik yang ditemukan simulator.",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "Simulator: {n}% lebih banyak damage daripada jalur populer, belum diuji di game sungguhan.",
  "The simulator's path, not tested in real games yet.": "Jalur simulator, belum diuji di game sungguhan.",
  "Bruiser": "Petarung",
@@ -466,6 +468,12 @@
  "Simulator, 4 items: {dmg} damage and {heal} ally healing per fight, against {dmg2} and {heal2} with the same item on the champion's usual build.": "Simulator, 4 item: {dmg} damage dan {heal} heal ke ally per pertarungan, dibanding {dmg2} dan {heal2} dengan item yang sama pada build biasa champion.",
  "Real games with this item on this champion, in any build (not only this path): {wr} win rate in {n} games.": "Game nyata dengan item ini pada champion ini, di build apa pun (bukan hanya jalur ini): win rate {wr} dalam {n} game.",
  "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.": "Lebih banyak serangan memicu heal ke ally: proyektil Runaan's Hurricane, Statikk Shiv, dan Guinsoo's Rageblade.",
- "The Simulator's best build for this stat, not tested in real games yet.": "Build terbaik simulator untuk stat ini, belum diuji di game sungguhan.",
- "Its players' most-used build is already the best the Simulator found.": "Build yang paling sering dipakai pemainnya sudah merupakan yang terbaik yang ditemukan simulator."
+ "The best by DeepScore: the most wins above the champion's usual in real games, among picks with enough games to trust.": "Terbaik menurut DeepScore: menang paling banyak di atas rata-rata champion di game nyata, di antara pilihan dengan cukup game.",
+ "What most players pick.": "Pilihan sebagian besar pemain.",
+ "Best by DeepScore: it wins the most above the champion's usual in real games with this augment, among items with enough games.": "Terbaik menurut DeepScore: menang paling banyak di atas rata-rata champion di game nyata dengan augment ini, di antara item dengan cukup game.",
+ "Others": "Lainnya",
+ "DeepScore {n}": "DeepScore {n}",
+ "{n} games": "{n} game",
+ "{pct} of players": "{pct} pemain",
+ "Too few games to be the pick yet.": "Game masih terlalu sedikit untuk jadi pilihan."
 }

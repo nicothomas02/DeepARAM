@@ -420,6 +420,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "The start pick that wins the most in real games with this Headliner on this champion.",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "The level 18 pick that wins the most in real games with this Headliner on this champion.",
  "Projected": "Projected",
+ "The Simulator's best build for this stat, not tested in real games yet.": "The Simulator's best build for this stat, not tested in real games yet.",
+ "Its players' most-used build is already the best the Simulator found.": "Its players' most-used build is already the best the Simulator found.",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "Simulator: {n}% more damage than the popular path, not tested in real games yet.",
  "The simulator's path, not tested in real games yet.": "The simulator's path, not tested in real games yet.",
  "Bruiser": "Bruiser",
@@ -464,6 +466,12 @@
  "Simulator, 4 items: {dmg} damage and {heal} ally healing per fight, against {dmg2} and {heal2} with the same item on the champion's usual build.": "Simulator, 4 items: {dmg} damage and {heal} ally healing per fight, against {dmg2} and {heal2} with the same item on the champion's usual build.",
  "Real games with this item on this champion, in any build (not only this path): {wr} win rate in {n} games.": "Real games with this item on this champion, in any build (not only this path): {wr} win rate in {n} games.",
  "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.": "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.",
- "The Simulator's best build for this stat, not tested in real games yet.": "The Simulator's best build for this stat, not tested in real games yet.",
- "Its players' most-used build is already the best the Simulator found.": "Its players' most-used build is already the best the Simulator found."
+ "The best by DeepScore: the most wins above the champion's usual in real games, among picks with enough games to trust.": "The best by DeepScore: the most wins above the champion's usual in real games, among picks with enough games to trust.",
+ "What most players pick.": "What most players pick.",
+ "Best by DeepScore: it wins the most above the champion's usual in real games with this augment, among items with enough games.": "Best by DeepScore: it wins the most above the champion's usual in real games with this augment, among items with enough games.",
+ "Others": "Others",
+ "DeepScore {n}": "DeepScore {n}",
+ "{n} games": "{n} games",
+ "{pct} of players": "{pct} of players",
+ "Too few games to be the pick yet.": "Too few games to be the pick yet."
 }

@@ -449,6 +449,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "此英雄在此头条模式真实对局中胜率最高的开局选择。",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "此英雄在此头条模式真实对局中胜率最高的 18 级选择。",
  "Projected": "预测",
+ "The Simulator's best build for this stat, not tested in real games yet.": "模拟器在该项数据上的最佳出装，尚未在真实对局中验证。",
+ "Its players' most-used build is already the best the Simulator found.": "玩家最常用的出装已经是模拟器找到的最佳出装。",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "模拟器:比热门路线多 {n}% 伤害,尚未在真实对局中验证。",
  "The simulator's path, not tested in real games yet.": "模拟器的路线,尚未在真实对局中验证。",
  "Bruiser": "战士",
@@ -521,6 +523,12 @@
  "Simulator, 4 items: {dmg} damage and {heal} ally healing per fight, against {dmg2} and {heal2} with the same item on the champion's usual build.": "模拟器，4 件装备：每场战斗 {dmg} 伤害和 {heal} 友军治疗，同一装备在该英雄常规出装中为 {dmg2} 和 {heal2}。",
  "Real games with this item on this champion, in any build (not only this path): {wr} win rate in {n} games.": "该英雄带这件装备的真实对局，任意出装（不只是这条路线）：{n} 场胜率 {wr}。",
  "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.": "攻击越多，友军治疗触发越多：Runaan's Hurricane 的箭矢、Statikk Shiv 和 Guinsoo's Rageblade。",
- "The Simulator's best build for this stat, not tested in real games yet.": "模拟器在该项数据上的最佳出装，尚未在真实对局中验证。",
- "Its players' most-used build is already the best the Simulator found.": "玩家最常用的出装已经是模拟器找到的最佳出装。"
+ "The best by DeepScore: the most wins above the champion's usual in real games, among picks with enough games to trust.": "DeepScore 最佳：在真实对局中比该英雄平常胜得最多的选择（对局数足够的选项中）。",
+ "What most players pick.": "大多数玩家的选择。",
+ "Best by DeepScore: it wins the most above the champion's usual in real games with this augment, among items with enough games.": "DeepScore 最佳：在带此强化的真实对局中比该英雄平常胜得最多（对局数足够的装备中）。",
+ "Others": "其他",
+ "DeepScore {n}": "DeepScore {n}",
+ "{n} games": "{n} 场",
+ "{pct} of players": "{pct} 的玩家",
+ "Too few games to be the pick yet.": "对局数太少，暂时不能成为首选。"
 }

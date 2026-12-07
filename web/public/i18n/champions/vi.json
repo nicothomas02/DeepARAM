@@ -420,6 +420,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "Lựa chọn đầu trận thắng nhiều nhất trong trận thật với Headliner này trên tướng này.",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "Lựa chọn cấp 18 thắng nhiều nhất trong trận thật với Headliner này trên tướng này.",
  "Projected": "Dự đoán",
+ "The Simulator's best build for this stat, not tested in real games yet.": "Lối lên đồ tốt nhất của trình mô phỏng cho chỉ số này, chưa được thử trong trận thật.",
+ "Its players' most-used build is already the best the Simulator found.": "Lối lên đồ người chơi dùng nhiều nhất đã là lối tốt nhất trình mô phỏng tìm được.",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "Trình mô phỏng: nhiều hơn {n}% sát thương so với lối lên đồ phổ biến, chưa được kiểm chứng trong trận thật.",
  "The simulator's path, not tested in real games yet.": "Lối lên đồ của trình mô phỏng, chưa được kiểm chứng trong trận thật.",
  "Bruiser": "Đấu sĩ",
@@ -466,6 +468,12 @@
  "Simulator, 4 items: {dmg} damage and {heal} ally healing per fight, against {dmg2} and {heal2} with the same item on the champion's usual build.": "Trình mô phỏng, 4 món: {dmg} sát thương và {heal} hồi máu đồng minh mỗi giao tranh, so với {dmg2} và {heal2} khi dùng cùng món trong build thông thường của tướng.",
  "Real games with this item on this champion, in any build (not only this path): {wr} win rate in {n} games.": "Trận thật có món này trên tướng này, ở mọi build (không chỉ lộ trình này): tỉ lệ thắng {wr} trong {n} trận.",
  "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.": "Càng nhiều đòn đánh càng kích hoạt hồi máu đồng minh: mũi tên của Runaan's Hurricane, Statikk Shiv và Guinsoo's Rageblade.",
- "The Simulator's best build for this stat, not tested in real games yet.": "Lối lên đồ tốt nhất của trình mô phỏng cho chỉ số này, chưa được thử trong trận thật.",
- "Its players' most-used build is already the best the Simulator found.": "Lối lên đồ người chơi dùng nhiều nhất đã là lối tốt nhất trình mô phỏng tìm được."
+ "The best by DeepScore: the most wins above the champion's usual in real games, among picks with enough games to trust.": "Tốt nhất theo DeepScore: thắng vượt mức thường của tướng nhiều nhất trong trận thật, trong các lựa chọn có đủ số trận.",
+ "What most players pick.": "Lựa chọn của đa số người chơi.",
+ "Best by DeepScore: it wins the most above the champion's usual in real games with this augment, among items with enough games.": "Tốt nhất theo DeepScore: thắng vượt mức thường của tướng nhiều nhất trong trận thật có lõi này, trong các trang bị có đủ số trận.",
+ "Others": "Khác",
+ "DeepScore {n}": "DeepScore {n}",
+ "{n} games": "{n} trận",
+ "{pct} of players": "{pct} người chơi",
+ "Too few games to be the pick yet.": "Còn quá ít trận để trở thành lựa chọn."
 }

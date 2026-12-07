@@ -420,6 +420,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "Η επιλογή εκκίνησης που κερδίζει περισσότερο σε πραγματικά παιχνίδια με αυτόν τον Headliner σε αυτόν τον champion.",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "Η επιλογή στο επίπεδο 18 που κερδίζει περισσότερο σε πραγματικά παιχνίδια με αυτόν τον Headliner σε αυτόν τον champion.",
  "Projected": "Προβλεπόμενο",
+ "The Simulator's best build for this stat, not tested in real games yet.": "Το καλύτερο build του προσομοιωτή για αυτό το στατιστικό, που δεν έχει δοκιμαστεί ακόμα σε πραγματικά παιχνίδια.",
+ "Its players' most-used build is already the best the Simulator found.": "Το build που χρησιμοποιούν περισσότερο οι παίκτες του είναι ήδη το καλύτερο που βρήκε ο προσομοιωτής.",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "Προσομοιωτής: {n}% περισσότερη ζημιά από τη δημοφιλή διαδρομή, δεν έχει δοκιμαστεί ακόμα σε πραγματικά παιχνίδια.",
  "The simulator's path, not tested in real games yet.": "Η διαδρομή του προσομοιωτή, δεν έχει δοκιμαστεί ακόμα σε πραγματικά παιχνίδια.",
  "Bruiser": "Μαχητής",
@@ -466,6 +468,12 @@
  "Simulator, 4 items: {dmg} damage and {heal} ally healing per fight, against {dmg2} and {heal2} with the same item on the champion's usual build.": "Προσομοιωτής, 4 αντικείμενα: {dmg} ζημιά και {heal} θεραπεία συμμάχων ανά μάχη, έναντι {dmg2} και {heal2} με το ίδιο αντικείμενο στο συνηθισμένο build του champion.",
  "Real games with this item on this champion, in any build (not only this path): {wr} win rate in {n} games.": "Πραγματικά παιχνίδια με αυτό το αντικείμενο σε αυτόν τον champion, σε οποιοδήποτε build (όχι μόνο σε αυτή τη διαδρομή): {wr} ποσοστό νικών σε {n} παιχνίδια.",
  "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.": "Περισσότερες επιθέσεις ενεργοποιούν τη θεραπεία συμμάχων: τα βέλη του Runaan's Hurricane, το Statikk Shiv και το Guinsoo's Rageblade.",
- "The Simulator's best build for this stat, not tested in real games yet.": "Το καλύτερο build του προσομοιωτή για αυτό το στατιστικό, που δεν έχει δοκιμαστεί ακόμα σε πραγματικά παιχνίδια.",
- "Its players' most-used build is already the best the Simulator found.": "Το build που χρησιμοποιούν περισσότερο οι παίκτες του είναι ήδη το καλύτερο που βρήκε ο προσομοιωτής."
+ "The best by DeepScore: the most wins above the champion's usual in real games, among picks with enough games to trust.": "Το καλύτερο κατά DeepScore: οι περισσότερες νίκες πάνω από το συνηθισμένο του champion σε πραγματικά παιχνίδια, ανάμεσα σε επιλογές με αρκετά παιχνίδια.",
+ "What most players pick.": "Αυτό που διαλέγουν οι περισσότεροι παίκτες.",
+ "Best by DeepScore: it wins the most above the champion's usual in real games with this augment, among items with enough games.": "Το καλύτερο κατά DeepScore: κερδίζει περισσότερο πάνω από το συνηθισμένο του champion σε πραγματικά παιχνίδια με αυτό το augment, ανάμεσα σε αντικείμενα με αρκετά παιχνίδια.",
+ "Others": "Άλλα",
+ "DeepScore {n}": "DeepScore {n}",
+ "{n} games": "{n} παιχνίδια",
+ "{pct} of players": "{pct} των παικτών",
+ "Too few games to be the pick yet.": "Πολύ λίγα παιχνίδια για να είναι η επιλογή ακόμα."
 }

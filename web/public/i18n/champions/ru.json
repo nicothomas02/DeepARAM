@@ -420,6 +420,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "Выбор на старте, который чаще всего побеждает в реальных играх с этим хедлайнером на этом чемпионе.",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "Выбор на 18-м уровне, который чаще всего побеждает в реальных играх с этим хедлайнером на этом чемпионе.",
  "Projected": "Прогноз",
+ "The Simulator's best build for this stat, not tested in real games yet.": "Лучшая сборка симулятора для этого показателя, ещё не проверенная в настоящих играх.",
+ "Its players' most-used build is already the best the Simulator found.": "Самая популярная у игроков сборка уже лучшая из найденных симулятором.",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "Симулятор: на {n}% больше урона, чем популярный путь, ещё не проверено в реальных играх.",
  "The simulator's path, not tested in real games yet.": "Путь симулятора, ещё не проверен в реальных играх.",
  "Bruiser": "Боец",
@@ -466,6 +468,12 @@
  "Simulator, 4 items: {dmg} damage and {heal} ally healing per fight, against {dmg2} and {heal2} with the same item on the champion's usual build.": "Симулятор, 4 предмета: {dmg} урона и {heal} лечения союзников за бой против {dmg2} и {heal2} с тем же предметом в обычной сборке чемпиона.",
  "Real games with this item on this champion, in any build (not only this path): {wr} win rate in {n} games.": "Реальные игры с этим предметом на этом чемпионе в любой сборке (не только по этому пути): {wr} побед в {n} играх.",
  "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.": "Больше атак — чаще лечение союзников: снаряды Runaan's Hurricane, Statikk Shiv и Guinsoo's Rageblade.",
- "The Simulator's best build for this stat, not tested in real games yet.": "Лучшая сборка симулятора для этого показателя, ещё не проверенная в настоящих играх.",
- "Its players' most-used build is already the best the Simulator found.": "Самая популярная у игроков сборка уже лучшая из найденных симулятором."
+ "The best by DeepScore: the most wins above the champion's usual in real games, among picks with enough games to trust.": "Лучший по DeepScore: больше всего побед сверх обычного для чемпиона в реальных играх, среди вариантов с достаточным числом игр.",
+ "What most players pick.": "То, что выбирает большинство игроков.",
+ "Best by DeepScore: it wins the most above the champion's usual in real games with this augment, among items with enough games.": "Лучший по DeepScore: побеждает больше всего сверх обычного для чемпиона в реальных играх с этим усилением, среди предметов с достаточным числом игр.",
+ "Others": "Другие",
+ "DeepScore {n}": "DeepScore {n}",
+ "{n} games": "{n} игр",
+ "{pct} of players": "{pct} игроков",
+ "Too few games to be the pick yet.": "Пока слишком мало игр, чтобы быть выбором."
 }

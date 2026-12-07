@@ -420,6 +420,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "Alegerea de început care câștigă cel mai des în meciuri reale cu acest Headliner pe acest campion.",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "Alegerea de la nivelul 18 care câștigă cel mai des în meciuri reale cu acest Headliner pe acest campion.",
  "Projected": "Estimat",
+ "The Simulator's best build for this stat, not tested in real games yet.": "Cel mai bun build al simulatorului pentru această statistică, încă netestat în jocuri reale.",
+ "Its players' most-used build is already the best the Simulator found.": "Build-ul cel mai folosit de jucătorii lui este deja cel mai bun găsit de simulator.",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "Simulator: cu {n}% mai multe daune decât traseul popular, încă netestat în meciuri reale.",
  "The simulator's path, not tested in real games yet.": "Traseul simulatorului, încă netestat în meciuri reale.",
  "Bruiser": "Luptător",
@@ -466,6 +468,12 @@
  "Simulator, 4 items: {dmg} damage and {heal} ally healing per fight, against {dmg2} and {heal2} with the same item on the champion's usual build.": "Simulator, 4 obiecte: {dmg} daune și {heal} vindecare pentru aliați pe luptă, față de {dmg2} și {heal2} cu același obiect în build-ul obișnuit al campionului.",
  "Real games with this item on this champion, in any build (not only this path): {wr} win rate in {n} games.": "Meciuri reale cu acest obiect pe acest campion, în orice build (nu doar acest traseu): {wr} rată de victorie în {n} meciuri.",
  "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.": "Mai multe atacuri declanșează vindecarea aliaților: proiectilele Runaan's Hurricane, Statikk Shiv și Guinsoo's Rageblade.",
- "The Simulator's best build for this stat, not tested in real games yet.": "Cel mai bun build al simulatorului pentru această statistică, încă netestat în jocuri reale.",
- "Its players' most-used build is already the best the Simulator found.": "Build-ul cel mai folosit de jucătorii lui este deja cel mai bun găsit de simulator."
+ "The best by DeepScore: the most wins above the champion's usual in real games, among picks with enough games to trust.": "Cel mai bun după DeepScore: cele mai multe victorii peste nivelul obișnuit al campionului în meciuri reale, dintre opțiunile cu destule meciuri.",
+ "What most players pick.": "Ce aleg majoritatea jucătorilor.",
+ "Best by DeepScore: it wins the most above the champion's usual in real games with this augment, among items with enough games.": "Cel mai bun după DeepScore: câștigă cel mai mult peste nivelul obișnuit al campionului în meciuri reale cu acest augment, dintre obiectele cu destule meciuri.",
+ "Others": "Altele",
+ "DeepScore {n}": "DeepScore {n}",
+ "{n} games": "{n} meciuri",
+ "{pct} of players": "{pct} dintre jucători",
+ "Too few games to be the pick yet.": "Încă prea puține meciuri pentru a fi alegerea."
 }

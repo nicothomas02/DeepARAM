@@ -420,6 +420,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "A kezdő választás, amely ezzel a Headlinerrel ezen a hősön valódi meccseken a legtöbbet nyer.",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "A 18. szintű választás, amely ezzel a Headlinerrel ezen a hősön valódi meccseken a legtöbbet nyer.",
  "Projected": "Becsült",
+ "The Simulator's best build for this stat, not tested in real games yet.": "A szimulátor legjobb buildje ehhez a statisztikához, valódi játékokban még nem kipróbálva.",
+ "Its players' most-used build is already the best the Simulator found.": "A játékosai által leggyakrabban használt build már a legjobb, amit a szimulátor talált.",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "Szimulátor: {n}%-kal több sebzés, mint a népszerű út, valódi játékokban még nem tesztelve.",
  "The simulator's path, not tested in real games yet.": "A szimulátor útja, valódi játékokban még nem tesztelve.",
  "Bruiser": "Harcos",
@@ -466,6 +468,12 @@
  "Simulator, 4 items: {dmg} damage and {heal} ally healing per fight, against {dmg2} and {heal2} with the same item on the champion's usual build.": "Szimulátor, 4 tárgy: harconként {dmg} sebzés és {heal} szövetséges gyógyítás, szemben a hős szokásos buildjének {dmg2} és {heal2} értékével ugyanazzal a tárggyal.",
  "Real games with this item on this champion, in any build (not only this path): {wr} win rate in {n} games.": "Valós meccsek ezzel a tárggyal ezen a hősön, bármilyen buildben (nem csak ebben az útvonalban): {wr} győzelmi arány {n} meccsben.",
  "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.": "Több támadás aktiválja a szövetséges gyógyítást: a Runaan's Hurricane lövedékei, a Statikk Shiv és a Guinsoo's Rageblade.",
- "The Simulator's best build for this stat, not tested in real games yet.": "A szimulátor legjobb buildje ehhez a statisztikához, valódi játékokban még nem kipróbálva.",
- "Its players' most-used build is already the best the Simulator found.": "A játékosai által leggyakrabban használt build már a legjobb, amit a szimulátor talált."
+ "The best by DeepScore: the most wins above the champion's usual in real games, among picks with enough games to trust.": "A legjobb DeepScore szerint: a legtöbb győzelem a hős szokásos szintje felett valódi meccseken, az elég meccsel rendelkező lehetőségek közül.",
+ "What most players pick.": "Amit a legtöbb játékos választ.",
+ "Best by DeepScore: it wins the most above the champion's usual in real games with this augment, among items with enough games.": "A legjobb DeepScore szerint: a legtöbbet nyer a hős szokásos szintje felett valódi meccseken ezzel az augmenttel, az elég meccsel rendelkező tárgyak közül.",
+ "Others": "Továbbiak",
+ "DeepScore {n}": "DeepScore {n}",
+ "{n} games": "{n} meccs",
+ "{pct} of players": "a játékosok {pct}-a",
+ "Too few games to be the pick yet.": "Még túl kevés meccs ahhoz, hogy ez legyen a választás."
 }

@@ -79,6 +79,7 @@ import {
   minutesLeft,
   consumablePick,
   CONVERTER_TIMING,
+  CONVERTER_FLIPS,
 } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 
@@ -571,6 +572,15 @@ describe("build engine", () => {
     expect(legs([3059]).indexOf(6657) + 1).toBe(CONVERTER_TIMING["3059"].orianna["6657"].slot);
     RULES.simConverterSlot.on = false;
     try { expect(legs([3059])).not.toContain(6657); } finally { RULES.simConverterSlot.on = true; }
+    // converterSimFlip (Nico 2026-12-06, 'Only when sim says it's not worse'): escAPADe alone no longer switches Vi to
+    // AP where the simulator, both holding it, scores that switch clearly worse; Diana's AD switch with ADAPt (sim +19.6)
+    // stays. With the rule off, Vi switches as before.
+    const one = (id: string, taken: number[]) => { const c = champs.find((x) => x.id === id)!; return plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: id, items: [] }, taken }); };
+    expect(CONVERTER_FLIPS["1206"].vi.ap[0]).toBeLessThan(-Math.max(1, 2 * CONVERTER_FLIPS["1206"].vi.ap[1]));
+    expect(one("Vi", [1206]).switched).toBeNull();
+    expect(one("Diana", [1205]).switched?.style).toBe("AD");
+    RULES.converterSimFlip.on = false;
+    try { expect(one("Vi", [1206]).switched?.style).toBe("AP"); } finally { RULES.converterSimFlip.on = true; }
     // Jeweled Gauntlet: Infinity Edge isn't built earlier by its holders either, with or without ADAPt
     expect(core([1048])).not.toContain(3031);
     // with ADAPt it's an augment swap (Jeweled Gauntlet + ADAPt, Nico 2026-11-24), placed after the core

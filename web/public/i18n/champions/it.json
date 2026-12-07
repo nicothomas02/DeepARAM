@@ -420,6 +420,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "La scelta iniziale che vince di più nelle partite reali con questo Headliner su questo campione.",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "La scelta al livello 18 che vince di più nelle partite reali con questo Headliner su questo campione.",
  "Projected": "Stimato",
+ "The Simulator's best build for this stat, not tested in real games yet.": "La build migliore del simulatore per questa statistica, non ancora provata in partite reali.",
+ "Its players' most-used build is already the best the Simulator found.": "La build più usata dai suoi giocatori è già la migliore trovata dal simulatore.",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "Simulatore: {n}% di danni in più rispetto al percorso popolare, non ancora testato in partite reali.",
  "The simulator's path, not tested in real games yet.": "Il percorso del simulatore, non ancora testato in partite reali.",
  "Bruiser": "Combattente",
@@ -466,6 +468,12 @@
  "Simulator, 4 items: {dmg} damage and {heal} ally healing per fight, against {dmg2} and {heal2} with the same item on the champion's usual build.": "Simulatore, 4 oggetti: {dmg} danni e {heal} cure agli alleati per scontro, contro {dmg2} e {heal2} con lo stesso oggetto nella build abituale del campione.",
  "Real games with this item on this champion, in any build (not only this path): {wr} win rate in {n} games.": "Partite reali con questo oggetto su questo campione, in qualsiasi build (non solo questo percorso): {wr} di vittorie in {n} partite.",
  "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.": "Più attacchi attivano la cura agli alleati: i proiettili di Runaan's Hurricane, Statikk Shiv e Guinsoo's Rageblade.",
- "The Simulator's best build for this stat, not tested in real games yet.": "La build migliore del simulatore per questa statistica, non ancora provata in partite reali.",
- "Its players' most-used build is already the best the Simulator found.": "La build più usata dai suoi giocatori è già la migliore trovata dal simulatore."
+ "The best by DeepScore: the most wins above the champion's usual in real games, among picks with enough games to trust.": "Il migliore per DeepScore: più vittorie sopra la media del campione in partite reali, tra le scelte con abbastanza partite.",
+ "What most players pick.": "Ciò che sceglie la maggior parte dei giocatori.",
+ "Best by DeepScore: it wins the most above the champion's usual in real games with this augment, among items with enough games.": "Il migliore per DeepScore: vince di più sopra la media del campione in partite reali con questo potenziamento, tra gli oggetti con abbastanza partite.",
+ "Others": "Altre",
+ "DeepScore {n}": "DeepScore {n}",
+ "{n} games": "{n} partite",
+ "{pct} of players": "{pct} dei giocatori",
+ "Too few games to be the pick yet.": "Ancora troppe poche partite per essere la scelta."
 }
