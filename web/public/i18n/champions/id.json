@@ -416,6 +416,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "Pilihan awal yang paling sering menang di game nyata dengan Headliner ini pada champion ini.",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "Pilihan level 18 yang paling sering menang di game nyata dengan Headliner ini pada champion ini.",
  "Projected": "Proyeksi",
+ "The Simulator's best build for this stat, not tested in real games yet.": "Build terbaik simulator untuk stat ini, belum diuji di game sungguhan.",
+ "Its players' most-used build is already the best the Simulator found.": "Build yang paling sering dipakai pemainnya sudah merupakan yang terbaik yang ditemukan simulator.",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "Simulator: {n}% lebih banyak damage daripada jalur populer, belum diuji di game sungguhan.",
  "The simulator's path, not tested in real games yet.": "Jalur simulator, belum diuji di game sungguhan.",
  "Bruiser": "Petarung",

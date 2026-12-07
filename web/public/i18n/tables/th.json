@@ -203,5 +203,14 @@
  "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "บิลด์ของแชมเปี้ยนนี้ชนะต่างกันมากจนแต่ละบิลด์มีแถวของตัวเอง ประเมินจากไอเทมที่ผู้เล่นแต่ละบิลด์ทำเสร็จ",
  "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point.": "สัดส่วนเกมที่เล่นแชมเปี้ยน (หรือบิลด์) นี้ สีเหลืองอำพัน: น้อยกว่า 10,000 เกม อัตราชนะจึงอาจคลาดเคลื่อนราว 1 จุด",
  "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "แถวนี้มีน้อยกว่า 10,000 เกม อัตราชนะจึงอาจคลาดเคลื่อนราว 1 จุด",
+ "Peak": "สูงสุด",
+ "Most common": "พบบ่อยที่สุด",
+ "Gap": "ส่วนต่าง",
+ "Gap %": "ส่วนต่าง %",
+ "The best build the Simulator found for this stat, from the champion's live Mayhem augments.": "บิลด์ที่ดีที่สุดที่ตัวจำลองหาได้สำหรับค่านี้ จากออคเมนต์ Mayhem ปัจจุบันของแชมเปี้ยน",
+ "Its players' most-used build, on the same fights.": "บิลด์ที่ผู้เล่นใช้มากที่สุด ในการต่อสู้ชุดเดียวกัน",
+ "How much the peak build adds over the most common one.": "บิลด์สูงสุดเพิ่มขึ้นจากบิลด์ที่พบบ่อยที่สุดเท่าใด",
+ "The gap as a share of the most common build's number.": "ส่วนต่างเป็นสัดส่วนของตัวเลขของบิลด์ที่พบบ่อยที่สุด",
+ "Builds": "บิลด์",
  "DeepScore rates a pick from 0 to 100 against the rest of its own list: 50 is that list's average, and the letter is its tier (S 70+, A 59+, B 44+, C 32+, D below). Team shapes are compared with each other by how often teams built that way won, and shapes with few games are trusted less.": "DeepScore ให้คะแนนตัวเลือกตั้งแต่ 0 ถึง 100 เทียบกับส่วนที่เหลือในรายการของมันเอง: 50 คือค่าเฉลี่ยของรายการนั้น และตัวอักษรคือระดับ (S 70+, A 59+, B 44+, C 32+, D ต่ำกว่า) รูปแบบทีมจะถูกเปรียบเทียบกันตามความถี่ที่ทีมซึ่งจัดแบบนั้นชนะ และรูปแบบที่มีจำนวนเกมน้อยจะได้รับความเชื่อถือน้อยกว่า"
 }

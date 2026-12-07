@@ -297,8 +297,8 @@ def test_dummy_dps_covers_every_best_build():
 
 def test_leaderboards_cover_every_champion_with_their_real_build():
     """viewer/replay-data/leaderboards.json (tools/build_sim_leaderboards.py) feeds the home page's "Most simulated
-    damage" and the Simulator's Leaderboards: every champion with its most-played build, highest damage first, every
-    stat present, and the checks against real games written next to them."""
+    damage" and the Simulator's Leaderboards: every champion with its most-played build and its peak builds, highest
+    damage first, every stat present, and the checks against real games written next to them."""
     lb = load_json(VIEWER_DIR / "replay-data/leaderboards.json")
     champs = load_json(DATA_DIR / "champions.json")["champions"]
     its = load_json(DATA_DIR / "items.json")["items"]
@@ -315,6 +315,21 @@ def test_leaderboards_cover_every_champion_with_their_real_build():
     for k in ("dps", "damage_taken", "damage_mitigated"):
         c = lb["checks"][k]
         assert -1 <= c["ci95"][0] <= c["rho"] <= c["ci95"][1] <= 1
+
+    # Peak (Nico 2026-12-06): each searched stat's best build, never below the most common build (builds[0]), which it
+    # names by index; heals and shields for allies has no search, so no peak.
+    peak_stats = ("dps", "damage_taken", "damage_mitigated", "healing", "shielding", "cc_seconds")
+    for r in rows:
+        assert r["builds"][0] == {"items": r["items"], "augments": r["augments"]}, r["champion"]
+        assert set(r["peak"]) == set(peak_stats), r["champion"]
+        for k in peak_stats:
+            p = r["peak"][k]
+            assert 0 <= p["b"] < len(r["builds"]) and p["v"] >= r[k], (r["champion"], k)
+            assert (p["from"] == "popular") == (p["b"] == 0), (r["champion"], k)
+        assert all(0 <= i < len(r["builds"]) for i in r["searched"].values()), r["champion"]
+        for b in r["builds"]:
+            assert 1 <= len(b["items"]) <= 6 and all(i in its for i in b["items"]) and len(b["augments"]) <= 4, r["champion"]
+    assert sum(r["peak"]["dps"]["v"] > r["dps"] for r in rows) > len(rows) // 2
 
 
 def test_item_page_simulations_match_the_tuned_patch():

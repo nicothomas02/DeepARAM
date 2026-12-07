@@ -203,5 +203,14 @@
  "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "A bajnok buildjei annyira eltérően nyernek, hogy mindegyik külön sort kap. Az egyes buildek játékosai által befejezett tárgyakból becsülve.",
  "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point.": "A bajnokkal (vagy builddel) játszott meccsek aránya. Borostyán: kevesebb mint 10 000 meccs, így a győzelmi arány kb. 1 ponttal eltérhet.",
  "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "Kevesebb mint 10 000 meccs áll e sor mögött, így a győzelmi arány kb. 1 ponttal eltérhet.",
+ "Peak": "Csúcs",
+ "Most common": "Leggyakoribb",
+ "Gap": "Különbség",
+ "Gap %": "Különbség %",
+ "The best build the Simulator found for this stat, from the champion's live Mayhem augments.": "A legjobb build, amit a szimulátor ehhez a statisztikához talált, a hős jelenlegi Mayhem bővítéseiből.",
+ "Its players' most-used build, on the same fights.": "A játékosai által leggyakrabban használt build, ugyanazokban a harcokban.",
+ "How much the peak build adds over the most common one.": "Mennyit tesz hozzá a csúcsbuild a leggyakoribbhoz képest.",
+ "The gap as a share of the most common build's number.": "A különbség a leggyakoribb build számának arányában.",
+ "Builds": "Buildek",
  "DeepScore rates a pick from 0 to 100 against the rest of its own list: 50 is that list's average, and the letter is its tier (S 70+, A 59+, B 44+, C 32+, D below). Team shapes are compared with each other by how often teams built that way won, and shapes with few games are trusted less.": "A DeepScore 0 és 100 között értékel egy választást a saját listája többi eleméhez képest: az 50 a lista átlaga, a betű pedig a szintje (S 70+, A 59+, B 44+, C 32+, D alatta). A csapatfelállásokat egymással vetjük össze aszerint, hogy az így összeállított csapatok milyen gyakran nyertek, és a kevés meccsel rendelkező felállásokban kevésbé bízunk."
 }

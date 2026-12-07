@@ -445,6 +445,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "このヘッドライナーでこのチャンピオンの実際の試合で最も勝つ開始時の選択。",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "このヘッドライナーでこのチャンピオンの実際の試合で最も勝つレベル18の選択。",
  "Projected": "予測",
+ "The Simulator's best build for this stat, not tested in real games yet.": "このステータスでのシミュレーターの最良ビルド。実際の試合ではまだ試されていません。",
+ "Its players' most-used build is already the best the Simulator found.": "プレイヤーが最もよく使うビルドが、すでにシミュレーターの見つけた最良のビルドです。",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "シミュレーター:人気ルートよりダメージが{n}%多いが、実際の試合ではまだ検証されていない。",
  "The simulator's path, not tested in real games yet.": "シミュレーターのルート。実際の試合ではまだ検証されていない。",
  "Bruiser": "ファイター",

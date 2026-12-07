@@ -203,5 +203,14 @@
  "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Buildy tohoto šampiona vyhrávají tak rozdílně, že každý má vlastní řádek. Odhadnuto z předmětů, které hráči daného buildu dokončí.",
  "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point.": "Podíl her s tímto šampionem (nebo buildem). Jantarová: méně než 10 000 her, takže míra výher se může lišit asi o 1 bod.",
  "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "Za tímto řádkem je méně než 10 000 her, takže míra výher se může lišit asi o 1 bod.",
+ "Peak": "Vrchol",
+ "Most common": "Nejčastější",
+ "Gap": "Rozdíl",
+ "Gap %": "Rozdíl %",
+ "The best build the Simulator found for this stat, from the champion's live Mayhem augments.": "Nejlepší build, který simulátor pro tuto statistiku našel, z aktuálních vylepšení šampiona v Mayhem.",
+ "Its players' most-used build, on the same fights.": "Build, který jeho hráči používají nejčastěji, ve stejných bojích.",
+ "How much the peak build adds over the most common one.": "Kolik vrcholový build přidá oproti nejčastějšímu.",
+ "The gap as a share of the most common build's number.": "Rozdíl jako podíl čísla nejčastějšího buildu.",
+ "Builds": "Buildy",
  "DeepScore rates a pick from 0 to 100 against the rest of its own list: 50 is that list's average, and the letter is its tier (S 70+, A 59+, B 44+, C 32+, D below). Team shapes are compared with each other by how often teams built that way won, and shapes with few games are trusted less.": "DeepScore hodnotí volbu od 0 do 100 vůči zbytku vlastního seznamu: 50 je průměr toho seznamu a písmeno je její tier (S 70+, A 59+, B 44+, C 32+, D níže). Složení týmů se porovnávají mezi sebou podle toho, jak často takto sestavené týmy vyhrály, a složením s malým počtem her se věří méně."
 }

@@ -416,6 +416,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "The start pick that wins the most in real games with this Headliner on this champion.",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "The level 18 pick that wins the most in real games with this Headliner on this champion.",
  "Projected": "Projected",
+ "The Simulator's best build for this stat, not tested in real games yet.": "The Simulator's best build for this stat, not tested in real games yet.",
+ "Its players' most-used build is already the best the Simulator found.": "Its players' most-used build is already the best the Simulator found.",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "Simulator: {n}% more damage than the popular path, not tested in real games yet.",
  "The simulator's path, not tested in real games yet.": "The simulator's path, not tested in real games yet.",
  "Bruiser": "Bruiser",

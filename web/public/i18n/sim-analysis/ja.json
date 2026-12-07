@@ -46,5 +46,7 @@
  "An experiment: results can shift as the model changes. Monte Carlo teamfights against enemy teams weighted by Mayhem pick rates, with a build search for every champion. Use it to compare builds for one champion, not to rank champions.": "実験的な機能です。モデルの変更に伴い結果が変わることがあります。モードのピック率で重み付けした敵チームとのモンテカルロ集団戦を行い、各チャンピオンのビルドを探索します。チャンピオン同士の順位付けではなく、1体のチャンピオンのビルド比較に使ってください。",
  "How it works": "仕組み",
  "Every champion fights with its players' most-used build, in Mayhem teamfights.": "各チャンピオンはプレイヤーが最もよく使うビルドで、Mayhem の集団戦を戦います。",
- "Builds from patch {patch}.": "パッチ {patch} のビルド。"
+ "Builds from patch {patch}.": "パッチ {patch} のビルド。",
+ "Peak: each champion's best build the Simulator found for the stat. Most common: its players' most-used build. Both fight the same Mayhem teamfights.": "ピーク：各チャンピオンについて、シミュレーターがそのステータスで見つけた最良のビルド。最も一般的：プレイヤーが最もよく使うビルド。どちらも同じ Mayhem の集団戦を戦います。",
+ "Peak: the Simulator searches each champion's items and its live Mayhem augments for the build that scores highest on that stat, then fights it on the same fights as the most common build. Gap is how much the peak adds over the most common build: sort by it to find champions whose players leave the most on the table. Peak builds are the Simulator's picks, not tested in real games, and they lean on what the model gets wrong more than real builds do, so the checks against real games use the most common builds. Heals and shields for allies has no search yet, so it shows the most common build only.": "ピーク：シミュレーターは各チャンピオンのアイテムと現行の Mayhem オーグメントから、そのステータスで最も高い数値を出すビルドを探し、最も一般的なビルドと同じ戦闘で戦わせます。差はピークが最も一般的なビルドをどれだけ上回るかで、これで並べ替えるとプレイヤーが最も伸びしろを残しているチャンピオンがわかります。ピークのビルドはシミュレーターの選択で、実際の試合では試されておらず、実際のビルドよりもモデルの誤りに頼りがちなので、実際の試合との照合には最も一般的なビルドを使います。味方への回復とシールドにはまだ探索がないため、最も一般的なビルドだけを表示します。"
 }

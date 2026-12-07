@@ -203,5 +203,14 @@
  "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Buildurile acestui campion câștigă atât de diferit încât fiecare are propriul rând. Estimat din obiectele pe care le termină jucătorii fiecărui build.",
  "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point.": "Ponderea meciurilor cu acest campion (sau build). Chihlimbariu: sub 10.000 de meciuri, deci rata de victorie poate varia cu aproximativ 1 punct.",
  "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "Sub 10.000 de meciuri în spatele acestui rând, deci rata de victorie poate varia cu aproximativ 1 punct.",
+ "Peak": "Vârf",
+ "Most common": "Cel mai comun",
+ "Gap": "Diferență",
+ "Gap %": "Diferență %",
+ "The best build the Simulator found for this stat, from the champion's live Mayhem augments.": "Cel mai bun build găsit de simulator pentru această statistică, din augmentările Mayhem actuale ale campionului.",
+ "Its players' most-used build, on the same fights.": "Build-ul cel mai folosit de jucătorii lui, în aceleași lupte.",
+ "How much the peak build adds over the most common one.": "Cât adaugă build-ul de vârf față de cel mai comun.",
+ "The gap as a share of the most common build's number.": "Diferența ca parte din numărul build-ului celui mai comun.",
+ "Builds": "Builduri",
  "DeepScore rates a pick from 0 to 100 against the rest of its own list: 50 is that list's average, and the letter is its tier (S 70+, A 59+, B 44+, C 32+, D below). Team shapes are compared with each other by how often teams built that way won, and shapes with few games are trusted less.": "DeepScore evaluează o alegere de la 0 la 100 față de restul propriei liste: 50 este media acelei liste, iar litera este tier-ul ei (S 70+, A 59+, B 44+, C 32+, D sub). Structurile de echipă sunt comparate între ele după cât de des au câștigat echipele construite așa, iar structurile cu puține meciuri sunt considerate mai puțin sigure."
 }

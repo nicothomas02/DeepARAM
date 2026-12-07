@@ -1,31 +1,42 @@
 import "server-only";
-import type { LeaderChecks, LeaderRow } from "@/components/SimLeaderboards";
+import type { LeaderChecks, LeaderRow, PeakFrom } from "@/components/SimLeaderboards";
 import { simPieces } from "./highlights";
 import { readRepoJson } from "./repo-data";
 
-// The Simulator's leaderboards (simulator/tools/build_sim_leaderboards.py): every champion with its players'
-// most-played build in Mayhem teamfights, one number per stat. Shown on /simulator/leaderboards; Home's
-// "Most simulated damage" card is its top five by damage.
+// The Simulator's leaderboards (simulator/tools/build_sim_leaderboards.py): every champion with two builds in Mayhem
+// teamfights, one number per stat for each: its peak (the Simulator's best build for that stat, searched within its
+// live Mayhem augments) and its most common (its players' most-played build). Shown on /simulator/leaderboards;
+// Home's "Most simulated damage" card is its top five by peak damage.
 
-/** Each stat, in tab order: its key in leaderboards.json and the tab's label. */
+/** Each stat, in tab order: its key in leaderboards.json, the tab's label and whether it has a peak (a search). */
 export const LEADER_STATS = [
-  { key: "dps", tab: "damage", label: "Damage" },
-  { key: "damage_taken", tab: "taken", label: "Damage taken" },
-  { key: "damage_mitigated", tab: "mitigated", label: "Damage mitigated" },
-  { key: "healing", tab: "healing", label: "Healing" },
-  { key: "shielding", tab: "shields", label: "Shields" },
-  { key: "ally_heal_shield", tab: "allies", label: "Heals and shields for allies" },
-  { key: "cc_seconds", tab: "cc", label: "Crowd control" },
+  { key: "dps", tab: "damage", label: "Damage", peak: true },
+  { key: "damage_taken", tab: "taken", label: "Damage taken", peak: true },
+  { key: "damage_mitigated", tab: "mitigated", label: "Damage mitigated", peak: true },
+  { key: "healing", tab: "healing", label: "Healing", peak: true },
+  { key: "shielding", tab: "shields", label: "Shields", peak: true },
+  { key: "ally_heal_shield", tab: "allies", label: "Heals and shields for allies", peak: false },
+  { key: "cc_seconds", tab: "cc", label: "Crowd control", peak: true },
 ] as const;
 
+type Build = { items: string[]; augments: string[] };
 type Board = {
   patch: string | null;
   checks: LeaderChecks;
-  champions: (Record<string, number> & { champion: string; role: string; items: string[]; augments: string[] })[];
+  champions: (Record<string, number> & {
+    champion: string;
+    role: string;
+    items: string[];
+    augments: string[];
+    builds?: Build[];
+    peak?: Record<string, { v: number; b: number; from: string }>;
+  })[];
 };
 
+const board = () => readRepoJson<Board>("simulator/viewer/replay-data/leaderboards.json");
+
 export function simLeaderboards(): { rows: LeaderRow[]; checks: LeaderChecks; patch: string | null } | null {
-  const boards = readRepoJson<Board>("simulator/viewer/replay-data/leaderboards.json");
+  const boards = board();
   if (!boards) return null;
   const { item, augment } = simPieces();
   const rows: LeaderRow[] = boards.champions.map((c) => ({
@@ -34,6 +45,13 @@ export function simLeaderboards(): { rows: LeaderRow[]; checks: LeaderChecks; pa
     stats: Object.fromEntries(LEADER_STATS.map(({ key }) => [key, Number(c[key] ?? 0)])),
     items: c.items.map(item),
     augments: c.augments.map(augment),
+    peak: Object.fromEntries(
+      Object.entries(c.peak ?? {}).map(([k, p]) => {
+        const b = c.builds?.[p.b] ?? { items: c.items, augments: c.augments };
+        const from: PeakFrom = p.from === "popular" ? "popular" : p.from === "search" ? "search" : "other";
+        return [k, { v: p.v, from, items: b.items.map(item), augments: b.augments.map(augment) }];
+      }),
+    ),
   }));
   return { rows, checks: boards.checks, patch: boards.patch };
 }

@@ -416,6 +416,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "此英雄在此頭條模式真實對戰中勝率最高的開局選擇。",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "此英雄在此頭條模式真實對戰中勝率最高的 18 級選擇。",
  "Projected": "預測",
+ "The Simulator's best build for this stat, not tested in real games yet.": "模擬器在該項數據上的最佳出裝，尚未在真實對局中驗證。",
+ "Its players' most-used build is already the best the Simulator found.": "玩家最常用的出裝已經是模擬器找到的最佳出裝。",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "模擬器:比熱門路線多 {n}% 傷害,尚未在真實對局中驗證。",
  "The simulator's path, not tested in real games yet.": "模擬器的路線,尚未在真實對局中驗證。",
  "Bruiser": "戰士",
