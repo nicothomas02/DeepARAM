@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- small local icons */
 import EstMark from "@/components/EstMark";
 import { cardBuyOrder } from "@/lib/engine/first-buys";
-import { leadOf, pathOf, slotPicks, swapPath } from "@/lib/style-path";
+import { leadOf, pathOf, swapPath } from "@/lib/style-path";
 import { AUGMENT_SKILLS, CHAMPION_SKILLS } from "@/lib/augment-skills";
 import { championSplit } from "@/lib/quick-build";
 import { rankUpLabels } from "@/lib/rank-ups";
@@ -26,7 +26,7 @@ import { championBrackets } from "@/lib/brackets";
 import { buildWhy } from "@/lib/why-best";
 import ChampionShowcase from "@/components/ChampionShowcase";
 import { notFound } from "next/navigation";
-import { championAliases, championSummary, champList, styleDeepScores, tierListBuildScores, type RadarAxis } from "@/lib/champions";
+import { championAliases, championSummary, champList, projectedStyleScores, styleDeepScores, tierListBuildScores, type RadarAxis } from "@/lib/champions";
 import { TfCard, TfPerf, TfStrip, TfTier, TimeframePicker } from "@/components/champion/Timeframe";
 import { historyPatches } from "@/lib/champion-history";
 import { matchesByPatch } from "@/lib/sample";
@@ -58,7 +58,6 @@ import {
   Head,
   ItemIcon,
   ItemName,
-  LaterItems,
   Keys,
   Panel,
   pct,
@@ -96,7 +95,7 @@ import { SITUATIONS, type Situation } from "@/lib/situations";
 import { baseItem, situationalTiles } from "@/lib/situational-tiles";
 import { championPairOdds } from "@/lib/champion-pair-odds";
 import StyleTabs, { type BuildTab } from "@/components/champion/StyleTabs";
-import TipButton, { Mark } from "@/components/TipButton";
+import TipButton, { Mark, type TipPart } from "@/components/TipButton";
 import { unlocksFor } from "@/lib/unlocks";
 import { tiedWith } from "@/lib/build-plan";
 import { clashWith } from "@/lib/item-limits";
@@ -543,16 +542,8 @@ export default async function ChampionPage({
           </small>
         )}
       </div>
-      {(core.later ?? []).length > 0 && (
-        <LaterItems
-          rows={core.later!}
-          slots={core.slots}
-          inBuild={core.full}
-          picks={slotPicks(core)}
-          info={info}
-          title={(core.full ?? []).length ? "Items 4 to 6" : undefined}
-        />
-      )}
+      {/* One build per tab (Nico 2026-12-06: "Show single best option for each champ build style"): no Items 4 to 6
+          alternatives list; the path above is the tab's best build. */}
       {(sitTiles.tiles.length > 0 || swaps.length > 0 || sellOrder.length > 0 || (opts.others ?? []).length > 0) && (
         <div className="cp-best cp-best-sit">
           <h4>
@@ -872,17 +863,32 @@ export default async function ChampionPage({
   const multi = p.builds.length > 1;
   // A path of item ids laid onto its core row: lib/style-path.ts swapPath.
   type PathPlan = { core: ItemRow; situ: typeof p.situational; rush: number[]; swaps: typeof p.augmentSwaps; start: ItemRow | null; tab: number | null; sim?: number; projected?: boolean };
-  type TabSpec = { key: string; label: string; style: string | null; score?: number; share?: number; marks: NonNullable<BuildTab["marks"]>; skill: typeof bestSkill; ownSkill: boolean; main: boolean; deep: PathPlan; popular: PathPlan | null; projected?: boolean; build: (typeof p.builds)[number] | null; unlocks?: { augment: number; sim: number }[] };
+  // `main`: the tab the card opens on (Recommended's, else the first); `rec`: it holds the Recommended path.
+  type TabSpec = { key: string; label: string; style: string | null; score?: number; share?: number; marks: NonNullable<BuildTab["marks"]>; skill: typeof bestSkill; ownSkill: boolean; main: boolean; rec?: boolean; variant?: number; deep: PathPlan; popular: PathPlan | null; projected?: boolean; build: (typeof p.builds)[number] | null; unlocks?: { augment: number; sim: number }[] };
   const tabStyles = buildTabStyles(p);
+  // A played variant's hover (data/estimates/played_variants.json): why it works, the simulator's numbers against the
+  // same item on the usual build, and the item's real games on the champion in any build (not this exact path).
+  const variantParts = (b: (typeof p.builds)[number]): TipPart[] =>
+    b.variant
+      ? [
+          { item: b.variant, en: info[b.variant]?.name ?? "" },
+          ...(b.reason ? [{ t: b.reason }] : []),
+          ...(b.sim
+            ? [{ t: "Simulator, 4 items: {dmg} damage and {heal} ally healing per fight, against {dmg2} and {heal2} with the same item on the champion's usual build.", v: { dmg: b.sim.damage.toLocaleString("en-US"), heal: b.sim.healing, dmg2: b.sim.vs.damage.toLocaleString("en-US"), heal2: b.sim.vs.healing } }]
+            : []),
+          { t: "Real games with this item on this champion, in any build (not only this path): {wr} win rate in {n} games.", v: { wr: pct(b.winRate), n: b.games.toLocaleString("en-US") } },
+        ]
+      : [];
   const specs: TabSpec[] = multi
     ? tabStyles.order.map((i, k) => {
         const b = p.builds[i];
         const style = tabStyles.shown[i] ?? b.style;
-        const isMain = k === 0 && !!rec;
-        const own = k === 0 ? popularOf(b.core) : b.core;
+        // Recommended opens on the tab its items name (buildTabStyles recAt): the main tab, or Ashe's crit tab.
+        const isMain = !!rec && i === tabStyles.recAt;
+        const home = rec ? isMain : k === 0;
+        const own = popularOf(b.core);
         const sp = isMain ? null : styleTabSim(c.alias, b);
         const ship = sp && sp.verdict === "ship" && sp.recommended.join() !== sp.popular.join() ? sp : null;
-        const proj = sp && sp.verdict === "projected" && sp.projected && sp.projected.join() !== sp.popular.join() ? sp : null;
         const plain: PathPlan = { core: own, situ: b.situational, rush: b.rush, swaps: b.augmentSwaps, start: b.start, tab: i };
         const deep: PathPlan = isMain
           ? { core: rec!.core, situ: rec!.situational, rush: rec!.rush, swaps: rec!.augmentSwaps, start: rec!.start ?? bestStart, tab: 0 }
@@ -893,27 +899,42 @@ export default async function ChampionPage({
         // enchanter build, 2.9% of his games: 63 vs Tank 38).
         const few = b.niche && (tabScore(b) ?? 0) > (mainScore ?? 0);
         const marks: TabSpec["marks"] = [
-          ...(k === 0 ? [{ kind: "recommended", parts: [{ t: "Recommended: the best build by DeepScore." }] }] : []),
+          ...(home ? [{ kind: "recommended", parts: [{ t: "Recommended: the best build by DeepScore." }] }] : []),
           ...(b.played
             ? [{ kind: "niche", parts: [{ t: "A playstyle some players build, whatever its win rate." }] }]
             : b.niche
               ? [{ kind: "niche", parts: [{ t: "Niche build: few players build it, but its items win more." }] }]
               : []),
-          ...(b.niche ? [{ kind: "estimated", parts: [{ t: "Estimated", ns: "common" }, ...(few ? [{ t: "Few games: its DeepScore stands on a small share of games." }] : [])] }] : []),
+          ...(b.niche
+            ? [
+                {
+                  kind: "estimated",
+                  parts: [
+                    { t: "Estimated", ns: "common" },
+                    // a played style shows however few games it has (Nico 2026-12-06), so its hover says how many
+                    ...(few || b.played ? [{ t: "Few games: its DeepScore stands on a small share of games." }] : []),
+                    ...(b.played && b.games ? [{ t: "Its most bought item: {n} games on this champion.", v: { n: b.games.toLocaleString("en-US") } }] : []),
+                    ...variantParts(b),
+                  ],
+                },
+              ]
+            : []),
         ];
         return {
           key: b.niche && p.builds.some((x) => !x.niche && x.style === b.style) ? `${b.style}-niche` : b.style,
           label: ARCH_LABEL[style] ?? style,
           style,
-          score: isMain ? mainScore : tabScore(b),
+          variant: b.variant,
+          score: isMain && b.main ? mainScore : tabScore(b),
           share: b.share,
           marks,
           skill: b.skills[0] ?? bestSkill,
-          ownSkill: k === 0 || b.skills !== p.skills,
-          main: k === 0,
+          ownSkill: home || b.skills !== p.skills,
+          main: home,
+          rec: isMain,
           deep,
-          popular: isMain || ship ? plain : proj ? { ...plain, core: swapPath(b.core, proj.projected!), sim: proj.gain, projected: true } : null,
-          projected: !!proj,
+          // one build per tab (Nico 2026-12-06): its DeepBuild only, no Popular or Projected alternative
+          popular: null,
           build: b,
           unlocks: b.niche ? unlocksFor(c.alias, b.style, b.triggers ?? []) : undefined,
         };
@@ -931,7 +952,7 @@ export default async function ChampionPage({
             deep: rec
               ? { core: rec.core, situ: rec.situational, rush: rec.rush, swaps: rec.augmentSwaps, start: rec.start ?? bestStart, tab: null }
               : { core: popularOf(bestCore), situ: p.situational, rush: p.rush, swaps: p.augmentSwaps, start: bestStart, tab: null },
-            popular: rec ? { core: popularOf(bestCore), situ: p.situational, rush: p.rush, swaps: p.augmentSwaps, start: bestStart, tab: null } : null,
+            popular: null,
             build: null,
           },
         ]
@@ -955,7 +976,7 @@ export default async function ChampionPage({
   // playstyles, into the build tabs): each style no tab already covers becomes a projected tab after the real ones, with
   // the simulator's best items, augments and stat anvils and how it fares against the usual build (lib/fun-builds.ts).
   // A single build (no style of its own on the tab) stands for the style players build.
-  const soleStyle = specs.length === 1 && !specs[0].style ? (p.popularStyle ?? rec?.style ?? null) : null;
+  const soleStyle = specs.length === 1 && !specs[0].style ? (rec?.style ?? p.popularStyle ?? null) : null;
   const covered = new Set<string>([...specs.flatMap((s) => (s.style ? [s.style] : [])), ...(soleStyle ? [soleStyle] : [])]);
   const funTabs = specs.length ? championPlaystyles(c.alias).filter((f) => !covered.has(f.style)) : [];
   // The single build gets a name and its marks once projected tabs sit beside it.
@@ -1063,28 +1084,60 @@ export default async function ChampionPage({
       </>
     );
   };
+  // Projected tabs' DeepScores (Nico 2026-12-06): extrapolated from the simulator against the card's own build, marked
+  // estimated (lib/champions.ts projectedStyleScores).
+  const refSpec = specs.find((s) => s.build?.main) ?? specs.find((s) => s.main);
+  const refRows = multi
+    ? p.builds.map((b) => ({ style: b.style, share: b.share, winRate: b.winRate }))
+    : soleStyle && c.winRate !== undefined
+      ? [{ style: soleStyle, share: 1, winRate: c.winRate }]
+      : [];
+  const refStyle = refSpec?.build?.style ?? soleStyle;
+  const refScore = refSpec?.score;
+  const funScores =
+    funTabs.length && refStyle && refScore !== undefined
+      ? projectedStyleScores(c.alias, refRows, { style: refStyle, score: refScore }, funTabs.filter((f) => f.verdict !== "unrated").map((f) => ({ key: f.key, mean: f.mean })))
+      : {};
   const buildTabs: BuildTab[] = specs.map((s) => ({
     key: s.key,
-    keys: s.main ? ["recommended"] : undefined,
+    variant: s.variant ? { id: s.variant, name: info[s.variant]?.name ?? "", icon: info[s.variant]?.icon ?? null } : undefined,
+    // ?build=popular (the old Most popular tab) opens the card's own build's tab
+    keys: s.main ? ["recommended", ...(!s.build || s.build.main ? ["popular"] : [])] : s.build?.main ? ["popular"] : undefined,
     label: s.label,
     style: s.style,
     score: s.score,
     share: s.share,
     marks: s.marks,
     panel: cardTiles(s.skill, planOf(s, s.deep), { ownSkill: s.ownSkill }),
-    popular: s.popular ? { key: s.main ? "popular" : undefined, projected: s.projected, panel: cardTiles(s.skill, planOf(s, s.popular), { ownSkill: s.ownSkill }) } : undefined,
   }));
   for (const f of funTabs)
     buildTabs.push({
       key: f.key,
       label: f.combo ? "Combo" : (ARCH_LABEL[f.style] ?? f.style),
       style: f.combo ? undefined : f.style,
+      score: funScores[f.key],
       projected: true,
-      marks: [{ kind: "estimated", parts: [{ t: "Projected" }, ...(f.combo ?? []).map((a) => ({ augment: a.id, en: a.name })), { t: VERDICT_LABEL[f.verdict] }, { t: "The simulator's path, not tested in real games yet." }] }],
+      marks: [
+        {
+          kind: "estimated",
+          parts: [
+            { t: "Projected" },
+            ...(f.combo ?? []).map((a) => ({ augment: a.id, en: a.name })),
+            { t: VERDICT_LABEL[f.verdict] },
+            { t: "The simulator's path, not tested in real games yet." },
+            ...(funScores[f.key] !== undefined ? [{ t: "Projected DeepScore: extrapolated from the simulator against the usual build, lower confidence." }] : []),
+          ],
+        },
+      ],
       panel: funPanel(f),
     });
+  // The card's default tab (Recommended's) first, then the rest by DeepScore, highest first, projected ones in the same
+  // order (Nico 2026-12-06), so a thin-sample tab with a high score never leads; a tab without a score goes last. Page
+  // only: the apps keep p.builds' order.
+  const openKey = specs.find((s) => s.main)?.key;
+  buildTabs.sort((x, y) => Number(y.key === openKey) - Number(x.key === openKey) || (y.score ?? -1) - (x.score ?? -1));
   // The glance row follows the card's default tab: its DeepBuild path, starter, skill order and augments.
-  const first = specs[0];
+  const first = specs.find((s) => s.main) ?? specs[0];
   const glanceSkill = first?.skill ?? bestSkill;
   const glanceAugs = multi && first?.build ? styleAugs(first.build.augments) : pickRows;
   const glancePath = first ? pathOf(first.deep.core) : [];
@@ -1258,7 +1311,7 @@ export default async function ChampionPage({
           late game (Nico, 2026-11-20). The taken-augments row (drag to replace) is planned to sit at its end. */}
       <TfCard alias={c.alias} patches={c.patches} matches={matches}>
       <section className="cp-game" id="build" aria-label="Build for your game">
-          {buildTabs.length > 0 ? <StyleTabs param="build" tabs={buildTabs} /> : cardTiles(bestSkill, null, { ownSkill: true })}
+          {buildTabs.length > 0 ? <StyleTabs param="build" tabs={buildTabs} open={openKey} /> : cardTiles(bestSkill, null, { ownSkill: true })}
           {cardAugments}
       </section>
       </TfCard>
