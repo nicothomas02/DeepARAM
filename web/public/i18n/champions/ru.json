@@ -416,6 +416,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "Выбор на старте, который чаще всего побеждает в реальных играх с этим хедлайнером на этом чемпионе.",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "Выбор на 18-м уровне, который чаще всего побеждает в реальных играх с этим хедлайнером на этом чемпионе.",
  "Projected": "Прогноз",
+ "The Simulator's best build for this stat, not tested in real games yet.": "Лучшая сборка симулятора для этого показателя, ещё не проверенная в настоящих играх.",
+ "Its players' most-used build is already the best the Simulator found.": "Самая популярная у игроков сборка уже лучшая из найденных симулятором.",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "Симулятор: на {n}% больше урона, чем популярный путь, ещё не проверено в реальных играх.",
  "The simulator's path, not tested in real games yet.": "Путь симулятора, ещё не проверен в реальных играх.",
  "Bruiser": "Боец",

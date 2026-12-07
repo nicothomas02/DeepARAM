@@ -445,6 +445,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "Die Startwahl, die in echten Spielen mit diesem Headliner auf diesem Champion am meisten gewinnt.",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "Die Wahl auf Stufe 18, die in echten Spielen mit diesem Headliner auf diesem Champion am meisten gewinnt.",
  "Projected": "Hochgerechnet",
+ "The Simulator's best build for this stat, not tested in real games yet.": "Der beste Build des Simulators für diesen Wert, noch nicht in echten Spielen getestet.",
+ "Its players' most-used build is already the best the Simulator found.": "Der meistgenutzte Build seiner Spieler ist bereits der beste, den der Simulator gefunden hat.",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "Simulator: {n} % mehr Schaden als der beliebte Weg, noch nicht in echten Spielen getestet.",
  "The simulator's path, not tested in real games yet.": "Der Weg des Simulators, noch nicht in echten Spielen getestet.",
  "Bruiser": "Bruiser",

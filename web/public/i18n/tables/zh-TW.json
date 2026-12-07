@@ -202,5 +202,14 @@
  "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "該英雄推薦出裝的風格；風格看不出主要傷害類型時，會加上 AP 或 AD。",
  "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "該英雄各出裝的勝率差異很大，因此每種出裝單獨一列。根據各出裝玩家完成的裝備估算。",
  "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point.": "該英雄(或出裝)的對局占比。琥珀色:對局少於 10,000 場,勝率可能有約 1 個百分點的偏差。",
- "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "這一列的對局少於 10,000 場,勝率可能有約 1 個百分點的偏差。"
+ "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "這一列的對局少於 10,000 場,勝率可能有約 1 個百分點的偏差。",
+ "Peak": "峰值",
+ "Most common": "最常見",
+ "Gap": "差距",
+ "Gap %": "差距 %",
+ "The best build the Simulator found for this stat, from the champion's live Mayhem augments.": "模擬器在該項數據上找到的最佳出裝，來自該英雄目前的 Mayhem 強化。",
+ "Its players' most-used build, on the same fights.": "玩家最常用的出裝，在同樣的戰鬥中。",
+ "How much the peak build adds over the most common one.": "峰值出裝比最常見出裝多出多少。",
+ "The gap as a share of the most common build's number.": "差距佔最常見出裝數值的比例。",
+ "Builds": "出裝"
 }

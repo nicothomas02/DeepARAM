@@ -416,6 +416,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "Η επιλογή εκκίνησης που κερδίζει περισσότερο σε πραγματικά παιχνίδια με αυτόν τον Headliner σε αυτόν τον champion.",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "Η επιλογή στο επίπεδο 18 που κερδίζει περισσότερο σε πραγματικά παιχνίδια με αυτόν τον Headliner σε αυτόν τον champion.",
  "Projected": "Προβλεπόμενο",
+ "The Simulator's best build for this stat, not tested in real games yet.": "Το καλύτερο build του προσομοιωτή για αυτό το στατιστικό, που δεν έχει δοκιμαστεί ακόμα σε πραγματικά παιχνίδια.",
+ "Its players' most-used build is already the best the Simulator found.": "Το build που χρησιμοποιούν περισσότερο οι παίκτες του είναι ήδη το καλύτερο που βρήκε ο προσομοιωτής.",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "Προσομοιωτής: {n}% περισσότερη ζημιά από τη δημοφιλή διαδρομή, δεν έχει δοκιμαστεί ακόμα σε πραγματικά παιχνίδια.",
  "The simulator's path, not tested in real games yet.": "Η διαδρομή του προσομοιωτή, δεν έχει δοκιμαστεί ακόμα σε πραγματικά παιχνίδια.",
  "Bruiser": "Μαχητής",

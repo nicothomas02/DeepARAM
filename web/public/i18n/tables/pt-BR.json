@@ -202,5 +202,14 @@
  "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "O estilo da build recomendada deste campeão, com AP ou AD quando o estilo não diz qual dano ele causa principalmente.",
  "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "As builds deste campeão vencem de forma tão diferente que cada uma tem sua própria linha. Estimado pelos itens que os jogadores de cada build completam.",
  "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point.": "Parcela de partidas com este campeão (ou build). Âmbar: menos de 10.000 partidas, então a taxa de vitória pode variar cerca de 1 ponto.",
- "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "Menos de 10.000 partidas por trás desta linha, então a taxa de vitória pode variar cerca de 1 ponto."
+ "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "Menos de 10.000 partidas por trás desta linha, então a taxa de vitória pode variar cerca de 1 ponto.",
+ "Peak": "Pico",
+ "Most common": "Mais comum",
+ "Gap": "Diferença",
+ "Gap %": "Diferença %",
+ "The best build the Simulator found for this stat, from the champion's live Mayhem augments.": "A melhor build que o simulador encontrou para esta estatística, com os aumentos atuais de Mayhem do campeão.",
+ "Its players' most-used build, on the same fights.": "A build mais usada pelos jogadores, nas mesmas lutas.",
+ "How much the peak build adds over the most common one.": "Quanto a build de pico acrescenta sobre a mais comum.",
+ "The gap as a share of the most common build's number.": "A diferença como parcela do número da build mais comum.",
+ "Builds": "Builds"
 }

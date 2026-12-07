@@ -416,6 +416,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "Alegerea de început care câștigă cel mai des în meciuri reale cu acest Headliner pe acest campion.",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "Alegerea de la nivelul 18 care câștigă cel mai des în meciuri reale cu acest Headliner pe acest campion.",
  "Projected": "Estimat",
+ "The Simulator's best build for this stat, not tested in real games yet.": "Cel mai bun build al simulatorului pentru această statistică, încă netestat în jocuri reale.",
+ "Its players' most-used build is already the best the Simulator found.": "Build-ul cel mai folosit de jucătorii lui este deja cel mai bun găsit de simulator.",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "Simulator: cu {n}% mai multe daune decât traseul popular, încă netestat în meciuri reale.",
  "The simulator's path, not tested in real games yet.": "Traseul simulatorului, încă netestat în meciuri reale.",
  "Bruiser": "Luptător",

@@ -416,6 +416,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "A kezdő választás, amely ezzel a Headlinerrel ezen a hősön valódi meccseken a legtöbbet nyer.",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "A 18. szintű választás, amely ezzel a Headlinerrel ezen a hősön valódi meccseken a legtöbbet nyer.",
  "Projected": "Becsült",
+ "The Simulator's best build for this stat, not tested in real games yet.": "A szimulátor legjobb buildje ehhez a statisztikához, valódi játékokban még nem kipróbálva.",
+ "Its players' most-used build is already the best the Simulator found.": "A játékosai által leggyakrabban használt build már a legjobb, amit a szimulátor talált.",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "Szimulátor: {n}%-kal több sebzés, mint a népszerű út, valódi játékokban még nem tesztelve.",
  "The simulator's path, not tested in real games yet.": "A szimulátor útja, valódi játékokban még nem tesztelve.",
  "Bruiser": "Harcos",
