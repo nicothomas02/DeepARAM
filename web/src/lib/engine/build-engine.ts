@@ -3806,8 +3806,23 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       const held = [...owned, ...ids.filter((i) => i !== id)];
       const c = converted.find((x) => itemId(x.item.icon) === id);
       const row = (slotRows ?? []).find((r) => itemId(r.it.icon) === id);
+      // A held stacking part (a Tear) opens the items built from it when no unbought path item uses it (Nico's Qiyana
+      // game 2026-12-06: she held a Tear and nothing offered Manamune): the champion's own list item made from it, else
+      // its players' most bought one. Not Tear items on a champion without mana.
+      const opens: Named[] = [];
+      const unbought = path.filter((it) => !owned.has(itemId(it.icon))).map((it) => itemId(it.icon));
+      for (const p0 of owned) {
+        if (!STACKING.has(p0) || !k?.recipes[String(p0)] || unbought.some((i) => partsOf(i).has(p0))) continue;
+        const from = (i: number) => partsOf(i).has(p0) && !(noMana && partsOf(i).has(TEAR_OF_THE_GODDESS));
+        const lists = [champ, ...(champ?.builds ?? [])].flatMap((b) => [...(b?.later ?? []),
+          ...(b?.laterSlots ?? []).flatMap((x) => x.items), ...(b?.full ?? []), ...(b?.rest ?? [])]);
+        const hit = lists.find((it) => from(itemId(it.icon)));
+        const top = hit ? undefined : (champ?.bought ?? []).map(([i]) => ownedId(i)).find((i) => from(i) && !!k.recipes[String(i)]);
+        if (hit) opens.push(hit);
+        else if (top !== undefined) opens.push({ name: k.recipes[String(top)][0], icon: `${(path.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "")}${220000 + top}.png` });
+      }
       const out: Named[] = [];
-      for (const x of [...(c?.was ? [c.was] : []), ...(row?.alts ?? [])]) {
+      for (const x of [...opens, ...(c?.was ? [c.was] : []), ...(row?.alts ?? [])]) {
         const xi = itemId(x.icon);
         if (out.length >= 2 || xi === id || out.some((o) => itemId(o.icon) === xi) || owned.has(xi) || ids.includes(xi)) continue;
         if (held.some((o) => rules.clash(o, xi))) continue;
