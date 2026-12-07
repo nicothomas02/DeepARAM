@@ -128,3 +128,7 @@ export const BUILD_DEEPSCORE_HELP = help(
 export const ITEM_TIER_DEEPSCORE_HELP = help(
   "Items are compared with the other items of their tier by how much they raise the win rate of the champions who build them, and rarely built items are trusted less.",
 );
+
+export const TEAM_SHAPE_DEEPSCORE_HELP = help(
+  "Team shapes are compared with each other by how often teams built that way won, and shapes with few games are trusted less.",
+);

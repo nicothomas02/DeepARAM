@@ -1,0 +1,1148 @@
+{
+ "source": "research/top-champ-findings/item-drivers-2026-12-06.json (why.py), project share, 2026-12-06",
+ "about": "Why players buy an item: champion x slot FE linear probability of buying the item at a legendary decision on situation drivers jointly (enemy comp at the purchase minute, ally lineup, augments held by then); z from 60 game bootstraps; z>=3 and >=25% more likely kept (rel = lift / item base buy rate). Pooled across champions, so an item's drivers apply on every champion that shows it. rel = lift / the item's base buy rate (1.0 = twice as likely). Correlation, not cause. Buyers' win rates are left out.",
+ "games": 1257,
+ "decisions": 51944,
+ "items": {
+  "6653": {
+   "name": "Liandry's Torment",
+   "drivers": [
+    {
+     "aug": 1045,
+     "rel": 1.49,
+     "z": 8.4
+    },
+    {
+     "aug": 2128,
+     "rel": 1.89,
+     "z": 4.3
+    },
+    {
+     "aug": 1406,
+     "rel": 1.32,
+     "z": 3.9
+    },
+    {
+     "aug": 1341,
+     "rel": 1.11,
+     "z": 3.1
+    }
+   ]
+  },
+  "3135": {
+   "name": "Void Staff",
+   "drivers": [
+    {
+     "aug": 1030,
+     "rel": 1.52,
+     "z": 5.2
+    },
+    {
+     "aug": 1129,
+     "rel": 1.2,
+     "z": 3.1
+    },
+    {
+     "aug": 1097,
+     "rel": 1.05,
+     "z": 3.3
+    },
+    {
+     "aug": 1084,
+     "rel": 0.87,
+     "z": 3.2
+    }
+   ]
+  },
+  "6676": {
+   "name": "The Collector",
+   "drivers": [
+    {
+     "aug": 1320,
+     "rel": 4.43,
+     "z": 19.6
+    },
+    {
+     "aug": 3123,
+     "rel": 1.75,
+     "z": 3.4
+    }
+   ]
+  },
+  "3031": {
+   "name": "Infinity Edge",
+   "drivers": [
+    {
+     "aug": 1336,
+     "rel": 1.96,
+     "z": 16.5
+    },
+    {
+     "aug": 1048,
+     "rel": 1.02,
+     "z": 9.1
+    },
+    {
+     "aug": 2010,
+     "rel": 0.85,
+     "z": 4.9
+    },
+    {
+     "aug": 1047,
+     "rel": 0.84,
+     "z": 4.9
+    }
+   ]
+  },
+  "3036": {
+   "name": "Lord Dominik's Regards",
+   "drivers": [
+    {
+     "aug": 1336,
+     "rel": 1.19,
+     "z": 4.1
+    },
+    {
+     "aug": 1138,
+     "rel": 0.58,
+     "z": 3.2
+    }
+   ]
+  },
+  "3072": {
+   "name": "Bloodthirster",
+   "drivers": [
+    {
+     "aug": 1328,
+     "rel": 2.19,
+     "z": 5.5
+    },
+    {
+     "aug": 1336,
+     "rel": 1.87,
+     "z": 5.9
+    },
+    {
+     "aug": 1356,
+     "rel": 1.96,
+     "z": 3.8
+    },
+    {
+     "aug": 1047,
+     "rel": 1.56,
+     "z": 4.3
+    }
+   ]
+  },
+  "3078": {
+   "name": "Trinity Force",
+   "drivers": [
+    {
+     "aug": 1996,
+     "rel": 5.64,
+     "z": 7.1
+    },
+    {
+     "aug": 1170,
+     "rel": 0.79,
+     "z": 3.4
+    },
+    {
+     "aug": 1068,
+     "rel": 0.8,
+     "z": 3.0
+    },
+    {
+     "aug": 1318,
+     "rel": 0.34,
+     "z": 4.1
+    }
+   ]
+  },
+  "3157": {
+   "name": "Zhonya's Hourglass",
+   "drivers": [
+    {
+     "aug": 1156,
+     "rel": 9.33,
+     "z": 31.7
+    },
+    {
+     "aug": 1318,
+     "rel": 9.29,
+     "z": 21.5
+    }
+   ]
+  },
+  "6657": {
+   "name": "Rod of Ages",
+   "drivers": [
+    {
+     "aug": 1311,
+     "rel": 1.61,
+     "z": 3.7
+    },
+    {
+     "aug": 1056,
+     "rel": 1.71,
+     "z": 3.4
+    }
+   ]
+  },
+  "3003": {
+   "name": "Archangel's Staff",
+   "drivers": [
+    {
+     "aug": 3036,
+     "rel": 7.41,
+     "z": 6.0
+    },
+    {
+     "aug": 1311,
+     "rel": 5.34,
+     "z": 10.5
+    },
+    {
+     "aug": 1056,
+     "rel": 3.46,
+     "z": 6.2
+    }
+   ]
+  },
+  "4633": {
+   "name": "Riftmaker",
+   "drivers": [
+    {
+     "aug": 1375,
+     "rel": 1.4,
+     "z": 3.2
+    },
+    {
+     "aug": 1353,
+     "rel": 1.13,
+     "z": 3.6
+    }
+   ]
+  },
+  "3153": {
+   "name": "Blade of The Ruined King",
+   "drivers": [
+    {
+     "aug": 2010,
+     "rel": 2.03,
+     "z": 5.7
+    },
+    {
+     "aug": 1225,
+     "rel": 1.74,
+     "z": 6.3
+    },
+    {
+     "aug": 1029,
+     "rel": 1.29,
+     "z": 7.1
+    },
+    {
+     "aug": 1087,
+     "rel": 1.3,
+     "z": 5.0
+    }
+   ]
+  },
+  "3124": {
+   "name": "Guinsoo's Rageblade",
+   "drivers": [
+    {
+     "aug": 1036,
+     "rel": 3.61,
+     "z": 6.0
+    },
+    {
+     "aug": 1107,
+     "rel": 4.09,
+     "z": 3.8
+    },
+    {
+     "aug": 1054,
+     "rel": 2.99,
+     "z": 3.3
+    },
+    {
+     "aug": 1051,
+     "rel": 2.7,
+     "z": 3.5
+    }
+   ]
+  },
+  "3091": {
+   "name": "Wit's End",
+   "drivers": [
+    {
+     "aug": 1036,
+     "rel": 4.31,
+     "z": 3.2
+    },
+    {
+     "kind": "magic",
+     "rel": 0.26,
+     "z": 5.0
+    }
+   ]
+  },
+  "4645": {
+   "name": "Shadowflame",
+   "drivers": [
+    {
+     "aug": 1133,
+     "rel": 0.67,
+     "z": 5.5
+    },
+    {
+     "aug": 2083,
+     "rel": 0.63,
+     "z": 5.6
+    },
+    {
+     "aug": 1308,
+     "rel": 0.96,
+     "z": 3.2
+    },
+    {
+     "aug": 1113,
+     "rel": 0.66,
+     "z": 4.3
+    }
+   ]
+  },
+  "3089": {
+   "name": "Rabadon's Deathcap",
+   "drivers": [
+    {
+     "aug": 1156,
+     "rel": 2.06,
+     "z": 18.7
+    },
+    {
+     "aug": 1030,
+     "rel": 1.13,
+     "z": 9.6
+    },
+    {
+     "aug": 1325,
+     "rel": 1.11,
+     "z": 5.5
+    },
+    {
+     "aug": 1097,
+     "rel": 0.91,
+     "z": 8.1
+    }
+   ]
+  },
+  "3046": {
+   "name": "Phantom Dancer",
+   "drivers": [
+    {
+     "aug": 3018,
+     "rel": 11.29,
+     "z": 3.1
+    }
+   ]
+  },
+  "6697": {
+   "name": "Hubris",
+   "drivers": [
+    {
+     "aug": 1338,
+     "rel": 5.55,
+     "z": 11.2
+    }
+   ]
+  },
+  "3115": {
+   "name": "Nashor's Tooth",
+   "drivers": [
+    {
+     "aug": 1029,
+     "rel": 4.73,
+     "z": 9.6
+    },
+    {
+     "aug": 2018,
+     "rel": 4.24,
+     "z": 4.7
+    },
+    {
+     "aug": 1129,
+     "rel": 2.66,
+     "z": 5.0
+    }
+   ]
+  },
+  "3102": {
+   "name": "Banshee's Veil",
+   "drivers": [
+    {
+     "kind": "magic",
+     "rel": 0.32,
+     "z": 3.6
+    }
+   ]
+  },
+  "6621": {
+   "name": "Dawncore",
+   "drivers": [
+    {
+     "aug": 1095,
+     "rel": 12.13,
+     "z": 4.1
+    },
+    {
+     "aug": 1141,
+     "rel": 9.06,
+     "z": 4.3
+    }
+   ]
+  },
+  "3504": {
+   "name": "Ardent Censer",
+   "drivers": [
+    {
+     "aug": 2004,
+     "rel": 11.89,
+     "z": 3.8
+    },
+    {
+     "aug": 1037,
+     "rel": 7.93,
+     "z": 4.0
+    },
+    {
+     "aug": 1420,
+     "rel": 6.83,
+     "z": 4.0
+    }
+   ]
+  },
+  "3032": {
+   "name": "Yun Tal Wildarrows",
+   "drivers": [
+    {
+     "aug": 1052,
+     "rel": 2.76,
+     "z": 3.4
+    }
+   ]
+  },
+  "3084": {
+   "name": "Heartsteel",
+   "drivers": [
+    {
+     "aug": 1152,
+     "rel": 2.46,
+     "z": 17.6
+    },
+    {
+     "aug": 2102,
+     "rel": 0.84,
+     "z": 4.6
+    },
+    {
+     "aug": 2006,
+     "rel": 0.65,
+     "z": 4.7
+    },
+    {
+     "aug": 1353,
+     "rel": 0.48,
+     "z": 4.0
+    }
+   ]
+  },
+  "3075": {
+   "name": "Thornmail",
+   "drivers": [
+    {
+     "aug": 3049,
+     "rel": 6.45,
+     "z": 5.4
+    },
+    {
+     "aug": 2139,
+     "rel": 3.96,
+     "z": 4.1
+    },
+    {
+     "aug": 1152,
+     "rel": 1.75,
+     "z": 4.9
+    },
+    {
+     "aug": 1013,
+     "rel": 1.86,
+     "z": 3.6
+    }
+   ]
+  },
+  "3068": {
+   "name": "Sunfire Aegis",
+   "drivers": [
+    {
+     "aug": 1361,
+     "rel": 40.4,
+     "z": 24.6
+    },
+    {
+     "aug": 1319,
+     "rel": 17.81,
+     "z": 9.3
+    }
+   ]
+  },
+  "3083": {
+   "name": "Warmog's Armor",
+   "drivers": [
+    {
+     "aug": 1353,
+     "rel": 3.79,
+     "z": 9.8
+    },
+    {
+     "aug": 1181,
+     "rel": 1.87,
+     "z": 4.3
+    },
+    {
+     "aug": 2088,
+     "rel": 2.58,
+     "z": 3.0
+    },
+    {
+     "aug": 1013,
+     "rel": 1.83,
+     "z": 3.9
+    }
+   ]
+  },
+  "6665": {
+   "name": "Jak'Sho, The Protean",
+   "drivers": [
+    {
+     "aug": 3049,
+     "rel": 6.52,
+     "z": 3.5
+    },
+    {
+     "aug": 1324,
+     "rel": 5.23,
+     "z": 3.7
+    },
+    {
+     "aug": 1375,
+     "rel": 1.98,
+     "z": 3.5
+    },
+    {
+     "aug": 1136,
+     "rel": 1.76,
+     "z": 3.3
+    }
+   ]
+  },
+  "6333": {
+   "name": "Death's Dance",
+   "drivers": [
+    {
+     "aug": 2157,
+     "rel": 11.21,
+     "z": 7.8
+    },
+    {
+     "aug": 1134,
+     "rel": 3.32,
+     "z": 5.2
+    },
+    {
+     "aug": 2091,
+     "rel": 1.81,
+     "z": 3.3
+    },
+    {
+     "aug": 3081,
+     "rel": 1.04,
+     "z": 4.3
+    }
+   ]
+  },
+  "3143": {
+   "name": "Randuin's Omen",
+   "drivers": [
+    {
+     "aug": 3049,
+     "rel": 9.47,
+     "z": 5.3
+    },
+    {
+     "kind": "marksmen",
+     "rel": 0.33,
+     "z": 5.8
+    }
+   ]
+  },
+  "3110": {
+   "name": "Frozen Heart",
+   "drivers": [
+    {
+     "aug": 3049,
+     "rel": 12.09,
+     "z": 3.8
+    },
+    {
+     "aug": 1056,
+     "rel": 4.13,
+     "z": 3.2
+    },
+    {
+     "kind": "marksmen",
+     "rel": 0.29,
+     "z": 3.7
+    }
+   ]
+  },
+  "4646": {
+   "name": "Stormsurge",
+   "drivers": [
+    {
+     "aug": 3150,
+     "rel": 10.8,
+     "z": 12.5
+    },
+    {
+     "aug": 1038,
+     "rel": 0.87,
+     "z": 3.6
+    }
+   ]
+  },
+  "6692": {
+   "name": "Eclipse",
+   "drivers": [
+    {
+     "aug": 1002,
+     "rel": 2.85,
+     "z": 3.7
+    }
+   ]
+  },
+  "2517": {
+   "name": "Endless Hunger",
+   "drivers": [
+    {
+     "aug": 3081,
+     "rel": 3.48,
+     "z": 3.9
+    }
+   ]
+  },
+  "4401": {
+   "name": "Force of Nature",
+   "drivers": [
+    {
+     "kind": "magic",
+     "rel": 0.51,
+     "z": 6.4
+    }
+   ]
+  },
+  "3508": {
+   "name": "Essence Reaver",
+   "drivers": [
+    {
+     "aug": 1996,
+     "rel": 2.64,
+     "z": 3.5
+    }
+   ]
+  },
+  "2501": {
+   "name": "Overlord's Bloodmail",
+   "drivers": [
+    {
+     "aug": 1152,
+     "rel": 3.77,
+     "z": 6.6
+    },
+    {
+     "aug": 1205,
+     "rel": 3.18,
+     "z": 5.2
+    },
+    {
+     "aug": 1181,
+     "rel": 3.3,
+     "z": 4.0
+    },
+    {
+     "aug": 1353,
+     "rel": 1.9,
+     "z": 3.8
+    }
+   ]
+  },
+  "3118": {
+   "name": "Malignance",
+   "drivers": [
+    {
+     "aug": 1194,
+     "rel": 1.66,
+     "z": 3.6
+    }
+   ]
+  },
+  "3116": {
+   "name": "Rylai's Crystal Scepter",
+   "drivers": [
+    {
+     "aug": 1044,
+     "rel": 4.79,
+     "z": 11.4
+    }
+   ]
+  },
+  "2503": {
+   "name": "Blackfire Torch",
+   "drivers": [
+    {
+     "aug": 1406,
+     "rel": 2.44,
+     "z": 3.2
+    },
+    {
+     "aug": 1045,
+     "rel": 1.42,
+     "z": 4.8
+    }
+   ]
+  },
+  "6696": {
+   "name": "Axiom Arc",
+   "drivers": [
+    {
+     "aug": 3123,
+     "rel": 6.71,
+     "z": 3.9
+    }
+   ]
+  },
+  "2504": {
+   "name": "Kaenic Rookern",
+   "drivers": [
+    {
+     "kind": "magic",
+     "rel": 0.49,
+     "z": 11.2
+    }
+   ]
+  },
+  "3119": {
+   "name": "Winter's Approach",
+   "drivers": [
+    {
+     "aug": 1056,
+     "rel": 2.89,
+     "z": 4.8
+    },
+    {
+     "aug": 1311,
+     "rel": 2.11,
+     "z": 3.7
+    }
+   ]
+  },
+  "2510": {
+   "name": "Dusk and Dawn",
+   "drivers": [
+    {
+     "aug": 1029,
+     "rel": 2.53,
+     "z": 6.6
+    },
+    {
+     "aug": 1996,
+     "rel": 1.73,
+     "z": 3.3
+    },
+    {
+     "aug": 1129,
+     "rel": 1.29,
+     "z": 3.2
+    }
+   ]
+  },
+  "3146": {
+   "name": "Hextech Gunblade",
+   "drivers": [
+    {
+     "aug": 1205,
+     "rel": 8.85,
+     "z": 7.4
+    },
+    {
+     "aug": 1206,
+     "rel": 8.13,
+     "z": 5.6
+    },
+    {
+     "aug": 1129,
+     "rel": 2.61,
+     "z": 3.2
+    }
+   ]
+  },
+  "2524": {
+   "name": "Bandlepipes",
+   "drivers": [
+    {
+     "aug": 1324,
+     "rel": 24.89,
+     "z": 3.2
+    },
+    {
+     "aug": 1076,
+     "rel": 15.51,
+     "z": 3.4
+    }
+   ]
+  },
+  "3074": {
+   "name": "Ravenous Hydra",
+   "drivers": [
+    {
+     "aug": 2140,
+     "rel": 46.55,
+     "z": 13.7
+    },
+    {
+     "aug": 2141,
+     "rel": 41.43,
+     "z": 24.0
+    }
+   ]
+  },
+  "3100": {
+   "name": "Lich Bane",
+   "drivers": [
+    {
+     "aug": 1029,
+     "rel": 4.54,
+     "z": 8.9
+    },
+    {
+     "aug": 1996,
+     "rel": 3.05,
+     "z": 5.4
+    },
+    {
+     "aug": 1129,
+     "rel": 2.19,
+     "z": 4.3
+    }
+   ]
+  },
+  "6672": {
+   "name": "Kraken Slayer",
+   "drivers": [
+    {
+     "aug": 2010,
+     "rel": 2.54,
+     "z": 4.3
+    },
+    {
+     "aug": 1225,
+     "rel": 2.76,
+     "z": 3.9
+    },
+    {
+     "aug": 1073,
+     "rel": 1.19,
+     "z": 3.2
+    }
+   ]
+  },
+  "3190": {
+   "name": "Locket of the Iron Solari",
+   "drivers": [
+    {
+     "aug": 1324,
+     "rel": 46.45,
+     "z": 4.1
+    }
+   ]
+  },
+  "2523": {
+   "name": "Hexoptics C44",
+   "drivers": [
+    {
+     "aug": 1115,
+     "rel": 4.61,
+     "z": 3.0
+    }
+   ]
+  },
+  "3161": {
+   "name": "Spear of Shojin",
+   "drivers": [
+    {
+     "aug": 1205,
+     "rel": 1.47,
+     "z": 3.2
+    }
+   ]
+  },
+  "3748": {
+   "name": "Titanic Hydra",
+   "drivers": [
+    {
+     "aug": 2141,
+     "rel": 28.95,
+     "z": 28.5
+    },
+    {
+     "aug": 1181,
+     "rel": 2.44,
+     "z": 3.8
+    },
+    {
+     "aug": 1029,
+     "rel": 1.16,
+     "z": 3.4
+    }
+   ]
+  },
+  "3065": {
+   "name": "Spirit Visage",
+   "drivers": [
+    {
+     "aug": 1018,
+     "rel": 2.16,
+     "z": 3.8
+    },
+    {
+     "aug": 1067,
+     "rel": 1.54,
+     "z": 3.3
+    }
+   ]
+  },
+  "3430": {
+   "name": "Rite Of Ruin",
+   "drivers": [
+    {
+     "aug": 1118,
+     "rel": 12.53,
+     "z": 5.8
+    },
+    {
+     "aug": 1048,
+     "rel": 6.72,
+     "z": 6.6
+    },
+    {
+     "aug": 1415,
+     "rel": 5.93,
+     "z": 4.5
+    },
+    {
+     "aug": 1092,
+     "rel": 3.9,
+     "z": 3.6
+    }
+   ]
+  },
+  "4629": {
+   "name": "Cosmic Drive",
+   "drivers": [
+    {
+     "aug": 1098,
+     "rel": 5.31,
+     "z": 3.4
+    }
+   ]
+  },
+  "3004": {
+   "name": "Manamune",
+   "drivers": [
+    {
+     "aug": 1205,
+     "rel": 4.21,
+     "z": 7.8
+    },
+    {
+     "aug": 2123,
+     "rel": 2.08,
+     "z": 3.7
+    },
+    {
+     "aug": 1311,
+     "rel": 1.13,
+     "z": 3.6
+    }
+   ]
+  },
+  "2502": {
+   "name": "Unending Despair",
+   "drivers": [
+    {
+     "aug": 1002,
+     "rel": 3.56,
+     "z": 7.7
+    },
+    {
+     "aug": 2102,
+     "rel": 2.12,
+     "z": 3.3
+    },
+    {
+     "aug": 1013,
+     "rel": 1.58,
+     "z": 3.2
+    },
+    {
+     "aug": 1152,
+     "rel": 1.35,
+     "z": 3.5
+    }
+   ]
+  },
+  "3073": {
+   "name": "Experimental Hexplate",
+   "drivers": [
+    {
+     "aug": 1205,
+     "rel": 2.89,
+     "z": 3.2
+    }
+   ]
+  },
+  "6664": {
+   "name": "Hollow Radiance",
+   "drivers": [
+    {
+     "aug": 1361,
+     "rel": 26.06,
+     "z": 27.6
+    },
+    {
+     "aug": 1319,
+     "rel": 9.54,
+     "z": 6.1
+    }
+   ]
+  },
+  "6695": {
+   "name": "Serpent's Fang",
+   "drivers": [
+    {
+     "kind": "shields",
+     "rel": 0.41,
+     "z": 7.0
+    }
+   ]
+  },
+  "6699": {
+   "name": "Voltaic Cyclosword",
+   "drivers": [
+    {
+     "aug": 1073,
+     "rel": 3.13,
+     "z": 3.9
+    },
+    {
+     "aug": 2083,
+     "rel": 2.03,
+     "z": 3.1
+    }
+   ]
+  },
+  "6698": {
+   "name": "Profane Hydra",
+   "drivers": [
+    {
+     "aug": 2141,
+     "rel": 51.31,
+     "z": 30.3
+    }
+   ]
+  },
+  "3071": {
+   "name": "Black Cleaver",
+   "drivers": [
+    {
+     "kind": "tanks",
+     "rel": 0.3,
+     "z": 3.7
+    }
+   ]
+  },
+  "3156": {
+   "name": "Maw of Malmortius",
+   "drivers": [
+    {
+     "aug": 1356,
+     "rel": 3.65,
+     "z": 3.2
+    },
+    {
+     "kind": "magic",
+     "rel": 0.55,
+     "z": 5.3
+    }
+   ]
+  },
+  "6662": {
+   "name": "Iceborn Gauntlet",
+   "drivers": [
+    {
+     "aug": 3049,
+     "rel": 22.45,
+     "z": 4.2
+    },
+    {
+     "aug": 1996,
+     "rel": 7.31,
+     "z": 4.3
+    }
+   ]
+  },
+  "6616": {
+   "name": "Staff of Flowing Water",
+   "drivers": [
+    {
+     "aug": 1005,
+     "rel": 16.66,
+     "z": 4.8
+    }
+   ]
+  },
+  "4011": {
+   "name": "Sword of Blossoming Dawn",
+   "drivers": [
+    {
+     "aug": 2133,
+     "rel": 15.57,
+     "z": 4.2
+    }
+   ]
+  },
+  "2522": {
+   "name": "Actualizer",
+   "drivers": [
+    {
+     "aug": 1311,
+     "rel": 14.47,
+     "z": 4.8
+    }
+   ]
+  }
+ }
+}

@@ -10,6 +10,7 @@ import championIds from "@/data/champion-ids.json";
 import { hintFor } from "@/lib/glossary";
 import { T, useNames, useT } from "./I18n";
 import BuildBadges from "./BuildBadges";
+import { Mark, type TipPart } from "./TipButton";
 import { ARCH_LABEL, STYLE_ICON } from "@/lib/build-labels";
 import { EmptyState } from "@/components/EmptyState";
 import DeepScore from "./DeepScore";
@@ -52,6 +53,9 @@ export type Column = {
   damageKey?: string;
   /** For "champion" columns: the row key holding its build badges, comma-separated ("tech", "low"; lib/build-badges.ts). */
   badgeKey?: string;
+  /** For "champion" columns: the row key holding how a Simulator build was found, shown as a marker icon after the name:
+   *  "projected" (the Simulator's own best build) or "simulated" (players' own build, simulated). */
+  simKey?: string;
   /** For "tags" columns: the colour and meaning of each tag (the cell holds them comma-separated). */
   tags?: TagInfo;
   /** Phones (globals.css): "hide" drops the column below 640px, "wide" only below 360px, so the main numbers fit
@@ -283,6 +287,13 @@ function ItemSet({ names, icons, hrefs }: { names: string; icons: string; hrefs:
   );
 }
 
+// The Simulator leaderboards' peak builds (Nico 2026-12-06): the Simulator's own best build, or its players' own build
+// when that is already the best it found.
+const SIM_MARK: Record<string, TipPart[]> = {
+  projected: [{ t: "Projected" }, { t: "The Simulator's best build for this stat, not tested in real games yet." }],
+  simulated: [{ t: "Simulated" }, { t: "Its players' most-used build is already the best the Simulator found." }],
+};
+
 // A champion's name opens its page (on one build's tab for a build row).
 // What follows a champion's name, on one wrapping line: its build style (with AP or AD when the style doesn't say it),
 // then its build badges and patch-day mark. Each mark is one chip, so Less played no longer pushes the style onto a line
@@ -294,7 +305,8 @@ function NameMarks({ row: r, col: c }: { row: Row; col: Column }) {
   const dmg = c.damageKey && r[c.damageKey] ? String(r[c.damageKey]) : null;
   const badges = c.badgeKey && r[c.badgeKey] ? String(r[c.badgeKey]) : null;
   const mark = c.markKey && (r[c.markKey] === "buff" || r[c.markKey] === "nerf") ? String(r[c.markKey]) : null;
-  if (!style && !dmg && !badges && !mark) return null;
+  const sim = c.simKey && (r[c.simKey] === "projected" || r[c.simKey] === "simulated") ? String(r[c.simKey]) : null;
+  if (!style && !dmg && !badges && !mark && !sim) return null;
   return (
     <span className="name-marks">
       {(style || dmg) && (
@@ -314,6 +326,7 @@ function NameMarks({ row: r, col: c }: { row: Row; col: Column }) {
           {t(mark === "buff" ? "Buffed" : "Nerfed")}
         </small>
       )}
+      {sim && <Mark kind={sim === "projected" ? "estimated" : "sim"} parts={SIM_MARK[sim]} />}
     </span>
   );
 }

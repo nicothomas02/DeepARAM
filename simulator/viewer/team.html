@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mayhem Teamfight</title>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<script>if (window.parent !== window) document.documentElement.classList.add("embedded");</script>
 <style>
 /* Same look as the fight replay page (index.html). */
 :root {
@@ -42,7 +43,7 @@
 * { box-sizing: border-box; }
 html, body { background: var(--bg); color: var(--fg); }
 body { margin: 0; font: 14px/1.5 var(--body); }
-.wrap { margin: 0 auto; padding-block: 40px 48px;
+.wrap { margin: 0 auto; padding-block: 16px 48px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   display: grid; gap: 16px; }
 header { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 24px; justify-content: space-between; }
@@ -79,6 +80,29 @@ button:disabled { opacity: .5; cursor: progress; }
 .gear select { font-size: 12px; padding: 4px 6px; min-width: 0; }
 .row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
 .row .patch { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); font-size: 13px; }
+/* Icon buttons (2026-12-07, Nico: "less buttons"): the name is in aria-label and the tooltip. */
+button.icon, summary.icon { display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; flex: none; }
+button.icon svg, summary.icon svg, button.go svg { width: 18px; height: 18px; display: block; }
+button.go { display: inline-flex; align-items: center; gap: 6px; height: 36px; }
+/* The settings menu: a gear that opens a small panel of rarely changed options. */
+/* The panel opens under the whole button row, so it never runs off a phone screen. */
+header .row { position: relative; }
+details.menu { position: static; }
+details.menu > summary { list-style: none; cursor: pointer; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+details.menu > summary::-webkit-details-marker { display: none; }
+details.menu > summary:hover, details.menu[open] > summary { background: var(--accent-soft); border-color: var(--accent-line); }
+.menu-panel { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; display: grid; gap: 12px; width: max-content; max-width: min(320px, calc(100vw - 32px));
+  padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+[dir="rtl"] .menu-panel { right: auto; left: 0; }
+.menu-panel .menu-field { display: grid; gap: 6px; color: var(--muted); font-size: 13px; }
+.menu-panel .menu-field select, .menu-panel > button { width: 100%; }
+.menu-panel .how { font-size: 13px; }
+/* On the site, the Fight tab's own Random (top bar) fills and fights both teams, so this one stays out of the way. */
+html.embedded #randomBoth { display: none; }
+/* On the site the replay above already names the fight (2v2 to 5v5), so the title gives way to the buttons. */
+html.embedded header > div:first-child { display: none; }
+html.embedded header { justify-content: flex-end; }
+html.embedded .wrap { padding-top: 4px; }
 /* Realistic / Perfect play: two joined buttons, the picked one filled. */
 .seg { display: inline-flex; }
 .seg button { border-radius: 0; margin-left: -1px; }
@@ -90,10 +114,17 @@ button:disabled { opacity: .5; cursor: progress; }
 .status.busy::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%;
   border: 2px solid var(--fg); border-right-color: transparent; animation: spin .8s linear infinite; vertical-align: -1px; }
 @keyframes spin { to { transform: rotate(1turn); } }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
-.stats div { display: grid; gap: 2px; }
-.stats small { color: var(--muted); font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
-.stats b { font: 600 24px var(--mono); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+/* Result numbers as a grid of small tiles, two to a row on phones (sweep 2026-12-06: one per line ran ~900px tall). */
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px 16px; }
+.stats div { display: grid; gap: 2px; align-content: start; }
+.stats small { color: var(--muted); font: 500 14px/1.25 var(--body); }
+.stats b { font: 600 22px var(--mono); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+  .stats b { font-size: 18px; }
+}
+.card h2.typical { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 22px; }
+.card h2.typical b { font: 600 14px var(--body); letter-spacing: 0; text-transform: none; }
 .good { color: var(--good); } .bad { color: var(--bad); }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
 th { font: 500 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: right; padding: 6px 8px; font-weight: 500; }
@@ -118,7 +149,7 @@ td.who { font-family: var(--body); }
 .tick.ally { top: 0; } .tick.enemy { top: 52px; }
 .tick.enemy img { border-color: var(--hp-low); }
 .axis { display: flex; justify-content: space-between; font: 500 10.5px var(--mono); color: var(--muted); }
-.note { color: var(--muted); font-size: 12px; max-width: 80ch; }
+.note { color: var(--muted); font-size: 14px; max-width: 80ch; }
 .how summary { cursor: pointer; }
 .how p { margin: 6px 0 0; }
 [hidden] { display: none !important; }
@@ -134,37 +165,50 @@ td.who { font-family: var(--body); }
       <div class="eyebrow">Simulator</div>
       <h1 id="pageTitle">Teamfight</h1>
     </div>
+    <!-- 2026-12-07: Simulate, Random, and a gear menu with Patch, Fight, Most popular teams and How it works. -->
     <div class="row">
-      <label class="patch">Patch <select id="patchSel" aria-label="Patch"><option value="live">Live</option><option value="pbe">PBE</option></select></label>
-      <span class="patch" id="fightPair" hidden><span id="fightLbl">Fight</span>
-        <span class="seg" id="fightSeg" role="radiogroup" aria-labelledby="fightLbl">
-          <button type="button" role="radio" aria-checked="true" data-fight="realistic" title="Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.">Realistic</button>
-          <button type="button" role="radio" aria-checked="false" data-fight="simple" title="Every hit lands, both ways, and items are timed perfectly (Zhonya's on the exact killing hit). Best for comparing raw numbers.">Perfect play</button>
-        </span>
-      </span>
-      <button id="popularTeams" type="button" title="Both teams as the lineups seen most often in real games">Most popular teams</button>
-      <button id="randomBoth" type="button" title="Fill both teams with random champions">Random</button>
-      <button id="runTeam" class="primary" type="button" disabled>Simulate the fight</button>
+      <details class="menu" id="setMenu">
+        <summary class="icon" aria-label="Settings" title="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+        </summary>
+        <div class="menu-panel">
+          <label class="menu-field">Patch <select id="patchSel" aria-label="Patch"><option value="live">Live</option><option value="pbe">PBE</option></select></label>
+          <div class="menu-field" id="fightPair" hidden><span id="fightLbl">Fight</span>
+            <span class="seg" id="fightSeg" role="radiogroup" aria-labelledby="fightLbl">
+              <button type="button" role="radio" aria-checked="true" data-fight="realistic" title="Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.">Realistic</button>
+              <button type="button" role="radio" aria-checked="false" data-fight="simple" title="Every hit lands, both ways, and items are timed perfectly (Zhonya's on the exact killing hit). Best for comparing raw numbers.">Perfect play</button>
+            </span>
+          </div>
+          <!-- The engine's model key team5_to_ace (team.js): 0 off, 1 your team, 2 the enemy team, 3 both. -->
+          <label class="menu-field" id="acePair" hidden title="Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.">Fight to the ace
+            <select id="aceSel"><option value="0">Off</option><option value="1">Your team</option><option value="2">Enemy team</option><option value="3">Both</option></select></label>
+          <button id="popularTeams" type="button" title="Both teams as the lineups seen most often in real games">Most popular teams</button>
+          <details class="how"><summary>How it works</summary>
+            <p>Pick both teams. They start as the lineups seen most often in real games, built from the champions most
+            often played together; Random and Randomize fill them with random champions. Each champion starts with its most popular
+            build; open a champion's build to change it. All the champions fight one teamfight together: every kit casts, attacks,
+            heals, shields and crowd-controls the real champions on the other side, and the fight ends when a team is down or
+            running away. Summoner spells aren't simulated. Each matchup runs 300 times, and the replay shows a typical one.</p></details>
+        </div>
+      </details>
+      <button id="randomBoth" class="icon" type="button" title="Fill both teams with random champions" aria-label="Random"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg></button>
+      <button id="runTeam" class="primary go" type="button" disabled>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
+        Simulate</button>
     </div>
   </header>
-  <details class="note how"><summary>How it works</summary>
-    <p>Pick both teams. They start as the lineups seen most often in real games, built from the champions most
-    often played together; Random and Randomize fill them with random champions. Each champion starts with its most popular
-    build; open a champion's build to change it. All the champions fight one teamfight together: every kit casts, attacks,
-    heals, shields and crowd-controls the real champions on the other side, and the fight ends when a team is down or
-    running away. Summoner spells aren't simulated. Each matchup runs 300 times, and the replay shows a typical one.</p></details>
   <div class="status" id="status" role="status">Loading the simulator…</div>
   <div class="teams">
     <section class="card" aria-labelledby="allyTitle">
       <div class="team-head"><h2 id="allyTitle">Your team</h2>
         <label>Champions <select id="allySize"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></label>
-        <button id="randomAllies" type="button">Randomize</button></div>
+        <button id="randomAllies" class="icon" type="button" aria-label="Randomize" title="Randomize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg></button></div>
       <div id="allies"></div>
     </section>
     <section class="card foe" aria-labelledby="foeTitle">
       <div class="team-head"><h2 id="foeTitle">Enemy team</h2>
         <label>Champions <select id="foeSize"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></label>
-        <button id="randomFoes" type="button">Randomize</button></div>
+        <button id="randomFoes" class="icon" type="button" aria-label="Randomize" title="Randomize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg></button></div>
       <div id="foes"></div>
     </section>
   </div>
@@ -172,16 +216,15 @@ td.who { font-family: var(--body); }
     <h2 id="resTitle">Result</h2>
     <div class="stats">
       <div><small>Wins this simulated fight</small><b id="winRate">–</b></div>
-      <div><small>Teamfights simulated</small><b id="trials">–</b></div>
       <div><small>Fight length</small><b id="fightLen">–</b></div>
       <div><small>Your team's DPS</small><b id="teamDps">–</b></div>
       <div><small>Enemy team's DPS</small><b id="enemyDps">–</b></div>
+      <div><small>Teamfights simulated</small><b id="trials">–</b></div>
     </div>
     <p class="note">One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.</p>
-    <h2 style="margin-top:22px">A typical fight</h2>
+    <!-- The fight the replay shows: its winner beside the heading, its length on the timeline's axis. -->
+    <h2 class="typical">A typical fight <b id="shownWinner" hidden></b></h2>
     <div class="stats" id="shownStats" hidden>
-      <div><small>Winner</small><b id="shownWinner">–</b></div>
-      <div><small>Fight length</small><b id="shownLen">–</b></div>
       <div><small>Your team's Health left</small><b id="allyHpLeft">–</b></div>
       <div><small>Enemy team's Health left</small><b id="foeHpLeft">–</b></div>
     </div>
@@ -193,8 +236,8 @@ td.who { font-family: var(--body); }
     </div>
   </section>
 </main>
-<script>window.REPLAY_VERSION = "113";</script>
+<script>window.REPLAY_VERSION = "114";</script>
 <script src="i18n.js?v=82"></script>
-<script src="team.js?v=86"></script>
+<script src="team.js?v=89"></script>
 </body>
 </html>

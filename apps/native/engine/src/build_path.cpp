@@ -414,6 +414,38 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
         extra.push_back(Val::obj({{"name", pick->get("name")}, {"icon", pick->get("icon")}, {"when", "Vs auto attacks"}}));
     }
   }
+  // hpCounters, same pattern: no %-health item filed -> the champion's own players' most bought proven one (bought).
+  if (rule("hpCounters") && t.get("Vs high health").truthy()) {
+    bool any = false;
+    for (const auto& it : own_extra()) if (plain(it) && HP_ITEMS.has(item_id(it.get("icon")))) { any = true; break; }
+    if (!any) {
+      Ids hp_proven;
+      for (const auto& p : PROVEN()) if (std::string(p.when) == "Vs high health") hp_proven = p.items;
+      NumSet in_core;
+      for (const auto& it : c_items.items()) in_core.add(item_id(it.get("icon")));
+      // ...of the card build's damage type (none for a build with no damage items)
+      auto pure = [&](double i) -> std::string {
+        const Val t = tags_of(k, i);
+        const bool ad = has_str(t, "ad"), ap = has_str(t, "ap");
+        return ad && !ap ? "ad" : ap && !ad ? "ap" : "";
+      };
+      int n_ap = 0, n_ad = 0;
+      for (const auto& it : cat({c_items, c_rest, c_full})) {
+        const std::string p = pure(item_id(it.get("icon")));
+        if (p == "ap") ++n_ap; else if (p == "ad") ++n_ad;
+      }
+      const bool enchanter = js::strict_eq(champ.get("builds").get(0).get("style"), Val("enchanter"));
+      const std::string type = enchanter ? "" : n_ap > n_ad ? "ap" : n_ad > n_ap ? "ad" : "";
+      const Val bought_hp = champ.get("bought");
+      if (bought_hp.is_arr())
+        for (const auto& b : bought_hp.items()) {
+          const double id = b.get(0).num();
+          if (!includes(hp_proven, id) || !recipes.get(id).truthy() || pure(id) != type || in_core.has(id) || skip.has(id)) continue;
+          extra.push_back(Val::obj({{"name", recipes.get(id).get(0)}, {"icon", prefix + js::num_str(220000 + id) + ".png"}, {"when", "Vs high health"}}));
+          break;
+        }
+    }
+  }
   js::Arr list;
   for (const auto& it : own_extra()) if (!skip.has(item_id(it.get("icon")))) list.push_back(it);
   if (list.empty()) return Val::arr();
@@ -731,6 +763,16 @@ const Val& CONVERTER_TIMING() {
   static const Val v = data("converter-timing").get("augments");
   return v;
 }
+const Val& CONVERTER_FLIPS() {
+  static const Val v = data("converter-flips").get("augments");
+  return v;
+}
+bool converter_flip_ok(double a, const std::string& champ, const std::string& st) {
+  if (!rule("converterSimFlip") || !(TO_AP.has(a) || TO_AD.has(a))) return true;
+  const Val r = CONVERTER_FLIPS().get(TO_AP.has(a) ? "1205" : "1206").get(champ_key(champ)).get(st);
+  if (!r.truthy()) return true;
+  return r.get(0).num() > js::max_of({1.0, 2 * r.get(1).num()}) * -1;
+}
 const Val& AUGMENT_OPENS() {
   // as base ids: the simulator names Rite of Ruin by its Mayhem id 123430, the path by 3430
   static const Val v = [] {
@@ -1022,6 +1064,9 @@ Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::stri
       if (qr && *qr == i) return true;
       const Ids* u = UPGRADES().find(a);
       if (u && includes(*u, i)) return true;
+      // a converter's own item (TS: (TO_AP || TO_AD) && CONVERTERS[a].items)
+      if (a == 1205 || a == 205 || a == 1206 || a == 206)
+        for (const auto& ci : arr_or_empty(CONVERTERS().get(key(a)).get("items")).items()) if (ci.num() == i) return true;
       const Val v = AUGMENT_SHIFT().get(key(a)).get(key(i));
       if (v.truthy() && rush_pass(a, i, v) && v.get(0).num_coerce() >= RUSH_LIFT) return true;
     }
@@ -1030,7 +1075,7 @@ Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::stri
   auto intent = [&](const std::string& st, const Val& trig) {
     if (!rule("nicheIntent")) return true;
     for (double a : taken)
-      if (has_val(trig, Val(a)) && (TO_AP.has(a) || TO_AD.has(a) || type_switch_alone(a))) return true;
+      if (has_val(trig, Val(a)) && ((TO_AP.has(a) || TO_AD.has(a)) ? converter_flip_ok(a, champ, st) : type_switch_alone(a))) return true;
     int n = 0;
     for (double a : taken) if (has_val(trig, Val(a))) ++n;
     if (n >= 2) return true;
@@ -1060,6 +1105,8 @@ Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::stri
     else if (rule("augmentReplan"))
       for (const auto& s : picks.get("styles").get(id).items()) sts.push_back(js::to_string(s));
     for (const auto& st : sts) {
+      // converterSimFlip: a converter's own vote doesn't push a style the simulator scores clearly worse with it
+      if (!converter_flip_ok(id, champ, st)) continue;
       add_vote(st, strong ? 3 : 1);
       if (strong) because.set(st, id);
     }
