@@ -1509,11 +1509,11 @@
     setAugHead();
   };
 
-  // Bought anything yet (Poro-Snax, which ARAM hands out, doesn't count)?
-  /** @param {CompGame} g */
   // Poro-Snax (2052, Mayhem's 220013 in the trinket slot) and the trinkets are there from the start, not bought
   // (Nico 2026-12-07: "overlay doesn't show starting items": Poro-Snax 220013 counted as a buy, so the Start box hid)
   const NOT_BOUGHT = new Set([2052, 13, 3340, 3363, 3364, 3330]);
+  // Bought anything yet (Poro-Snax, which ARAM hands out, doesn't count)?
+  /** @param {CompGame} g */
   const bought = (g) => (g.items ?? []).some((i) => !NOT_BOUGHT.has(i % 10000));
 
   // The champion's quick build, as on the site's card: skill order and spells (the items are just above, live).
