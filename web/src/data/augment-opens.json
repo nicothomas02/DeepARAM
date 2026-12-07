@@ -4228,6 +4228,19 @@
 "slot": 5,
 "vs": 3161
 },
+"belveth": {
+"alts": [],
+"gain": 1.2,
+"item": 3083,
+"none": 0.17,
+"projected": true,
+"pull": true,
+"se": 0.2,
+"shift": 1.03,
+"slot": 3,
+"team5": true,
+"vs": 3031
+},
 "diana": {
 "alts": [],
 "gain": 2.75,
@@ -4238,6 +4251,19 @@
 "shift": 5.77,
 "slot": 3,
 "vs": 4645
+},
+"garen": {
+"alts": [],
+"gain": 3.2,
+"item": 3084,
+"none": 2.15,
+"projected": true,
+"pull": true,
+"se": 0.5,
+"shift": 1.05,
+"slot": 3,
+"team5": true,
+"vs": 3031
 },
 "gragas": {
 "alts": [],
@@ -4305,6 +4331,19 @@
 "slot": 4,
 "vs": 123430
 },
+"maokai": {
+"alts": [],
+"gain": 3.68,
+"item": 3084,
+"none": 2.58,
+"projected": true,
+"pull": true,
+"se": 0.52,
+"shift": 1.1,
+"slot": 4,
+"team5": true,
+"vs": 3100
+},
 "monkeyking": {
 "alts": [],
 "gain": 8.1,
@@ -4348,6 +4387,19 @@
 "shift": 4.92,
 "slot": 2,
 "vs": 4645
+},
+"shen": {
+"alts": [],
+"gain": 2.32,
+"item": 3748,
+"none": 1.15,
+"projected": true,
+"pull": true,
+"se": 0.07,
+"shift": 1.17,
+"slot": 2,
+"team5": true,
+"vs": 2502
 },
 "volibear": {
 "alts": [],
