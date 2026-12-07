@@ -342,3 +342,26 @@ test("champion build tabs: every tab in the bar, highest DeepScore first, projec
   await expect(page.locator("#tab-champions")).toBeVisible();
   await expect(page.locator("#tab-fun-builds")).toHaveCount(0);
 });
+
+// 2026-12-06 (Nico: "For wod and pentakill choices make sure they show best option using DeepScore rather than most
+// popular. Can add toggle for most popular"): the Special augment choices box opens on DeepScore, a Most popular switch
+// shows what most players pick, and the other options sit in a compact row with their details on tap.
+test("special augment choices: DeepScore | Most popular toggle and other options", async ({ page }) => {
+  await page.goto("/champions/Kaisa");
+  const box = page.locator("#headliners");
+  const toggle = box.locator(".cp-path-toggle");
+  const deep = toggle.getByRole("button", { name: "DeepScore" });
+  const popular = toggle.getByRole("button", { name: "Most popular" });
+  await expect(deep).toHaveAttribute("aria-pressed", "true");
+  const shown = box.locator(".cp-path:not([hidden])");
+  const deepPicks = await shown.locator(".cp-choice .cp-name").allInnerTexts();
+  await expect(shown.locator(".cp-choice-others .cp-other").first()).toBeVisible();
+  await popular.click();
+  await expect(popular).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(() => box.locator(".cp-path:not([hidden]) .cp-choice .cp-name").allInnerTexts()).not.toEqual(deepPicks);
+  const other = box.locator(".cp-path:not([hidden]) .cp-other").first();
+  await other.click();
+  await expect(other).toHaveAttribute("data-tip", /DeepScore \d+/);
+  // no sideways scroll on phones
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});

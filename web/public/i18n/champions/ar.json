@@ -465,5 +465,13 @@
  "Its most bought item: {n} games on this champion.": "أكثر عنصر يُشترى فيه: {n} مباراة على هذا البطل.",
  "Simulator, 4 items: {dmg} damage and {heal} ally healing per fight, against {dmg2} and {heal2} with the same item on the champion's usual build.": "المحاكي، 4 عناصر: {dmg} ضرر و{heal} علاج للحلفاء في كل قتال، مقابل {dmg2} و{heal2} بالعنصر نفسه في البناء المعتاد للبطل.",
  "Real games with this item on this champion, in any build (not only this path): {wr} win rate in {n} games.": "مباريات حقيقية بهذا العنصر على هذا البطل، في أي بناء (وليس هذا المسار فقط): نسبة فوز {wr} في {n} مباراة.",
- "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.": "هجمات أكثر تُفعّل علاج الحلفاء: سهام Runaan's Hurricane وStatikk Shiv وGuinsoo's Rageblade."
+ "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.": "هجمات أكثر تُفعّل علاج الحلفاء: سهام Runaan's Hurricane وStatikk Shiv وGuinsoo's Rageblade.",
+ "The best by DeepScore: the most wins above the champion's usual in real games, among picks with enough games to trust.": "الأفضل حسب DeepScore: أكثر انتصارات فوق المعتاد للبطل في مباريات حقيقية، من بين الخيارات التي لديها مباريات كافية للوثوق بها.",
+ "What most players pick.": "ما يختاره معظم اللاعبين.",
+ "Best by DeepScore: it wins the most above the champion's usual in real games with this augment, among items with enough games.": "الأفضل حسب DeepScore: يفوز أكثر من المعتاد للبطل في مباريات حقيقية مع هذا التعزيز، من بين العناصر التي لديها مباريات كافية.",
+ "Others": "أخرى",
+ "DeepScore {n}": "DeepScore {n}",
+ "{n} games": "{n} مباراة",
+ "{pct} of players": "{pct} من اللاعبين",
+ "Too few games to be the pick yet.": "مباريات قليلة جدًا ليكون الاختيار بعد."
 }

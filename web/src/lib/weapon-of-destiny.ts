@@ -6,7 +6,7 @@ import { damageTypes } from "./damage-types";
 import { grade, gradeAgainst } from "./deepscore";
 import { itemPages } from "./item-pages";
 import { items as clientItems } from "./items";
-import { aramhexLatest, shrunkLifts } from "./aramhex-real";
+import { aramhexLatest, byDeepScore, mayLead, shrunkLifts } from "./aramhex-real";
 import { readRepoJson } from "./repo-data";
 
 // Weapon of Destiny tab (/tier-list?tab=weapon-of-destiny): which Legendary item is best to make your Weapon of
@@ -159,7 +159,13 @@ export type DestinyChampionRow = {
   shifts: { when: string; item: ItemRef; real?: { score: number; games: number } }[];
   /** The players' best item from real games with the augment, its DeepScore and games (null when there are none). */
   real: { item: ItemRef; score: number; games: number } | null;
+  /** Every item players made the champion's Weapon in real games, in DeepScore order (the real pick first): its
+   *  DeepScore against every champion's best pick, games, share of the champion's listed Weapon games, and whether it
+   *  may lead (MIN_GAMES real games). Empty when there are no real games. */
+  options: DestinyOption[];
 };
+
+export type DestinyOption = { item: ItemRef; score: number; games: number; share: number; lead: boolean };
 
 type RealPick = { id: number; games: number; lift: number; followed: number[]; all: { id: number; games: number; lift: number }[] };
 let realCache: Map<string, RealPick> | null = null;
@@ -182,8 +188,11 @@ function realPicks(): Map<string, RealPick> {
   all.forEach((r, k) => byChamp.set(r.champion, [...(byChamp.get(r.champion) ?? []), { id: r.id, games: r.games, lift: lifts[k] }]));
   for (const [champion, opts] of byChamp) {
     const top = Math.max(...opts.map((o) => o.games));
-    const [first] = [...opts].sort((a, b) => Number(b.games >= MIN_SHARE * top) - Number(a.games >= MIN_SHARE * top) || b.lift - a.lift);
-    out.set(champion, { ...first, followed: opts.filter((o) => o.games >= MIN_SHARE * top).map((o) => o.id), all: opts });
+    // The best by DeepScore (Nico 2026-12-06: "best option using DeepScore rather than most popular"): the highest
+    // shrunk lift among the items that may lead (MIN_GAMES real games, as builds lead, lib/card-score.ts), not only
+    // among the ones a quarter of players make their Weapon. Followed (the simulator's switch options) keeps the share.
+    const ranked = byDeepScore(opts);
+    out.set(champion, { ...ranked[0], followed: opts.filter((o) => o.games >= MIN_SHARE * top).map((o) => o.id), all: ranked });
   }
   return out;
 }
@@ -246,22 +255,30 @@ export function destinyByChampion(): DestinyChampionRow[] {
   for (const champion of champs) {
     const r = real.get(champion);
     const realRow = r && itemRef(r.id) ? { item: itemRef(r.id)!, score: realScore.get(champion)!, games: r.games } : null;
+    const lifts = [...real.values()].map((x) => x.lift);
+    const total = r ? r.all.reduce((t, o) => t + o.games, 0) : 0;
+    const lead = r ? mayLead(r.all) : () => false;
+    const options: DestinyOption[] = (r?.all ?? []).flatMap((o) => {
+      const item = itemRef(o.id);
+      // Graded on the scale of every champion's pick, so the pick's own score is the one the Tier List shows.
+      const score = gradeAgainst([o.lift], lifts)[0].deepScore;
+      return item ? [{ item, score, games: o.games, share: total ? o.games / total : 0, lead: lead(o) }] : [];
+    });
     const { options: opts, estimated } = hybridOptions(champion);
     if (!opts.length) {
-      if (realRow) out.push({ champion, item: realRow.item, estimated: false, shifts: [], real: realRow });
+      if (realRow) out.push({ champion, item: realRow.item, estimated: false, shifts: [], real: realRow, options });
       continue;
     }
     const usual = opts[0];
-    const lifts = [...real.values()].map((x) => x.lift);
     const realOf = (id: number) => {
-      const o = r?.all.find((x) => x.id === id);
-      return o ? { score: gradeAgainst([o.lift], lifts)[0].deepScore, games: o.games } : undefined;
+      const o = options.find((x) => x.item.id === itemRef(id)?.id);
+      return o ? { score: o.score, games: o.games } : undefined;
     };
     const shifts = DESTINY_WHEN.flatMap(([s, when]) => {
       const p = pickAt(opts, s);
       return p.item.id !== usual.item.id ? [{ when, item: p.item, ...(realOf(p.id) ? { real: realOf(p.id) } : {}) }] : [];
     });
-    out.push({ champion, item: usual.item, estimated, shifts, real: realRow });
+    out.push({ champion, item: usual.item, estimated, shifts, real: realRow, options });
   }
   return out;
 }
@@ -291,5 +308,6 @@ function usualMagic(): number {
   return (magicCache = v.length ? Math.round((v.reduce((a, b) => a + b, 0) / v.length) * 1000) / 1000 : 0.5);
 }
 
-/** A champion's item counts as followed with at least this share of its most made Weapon's games (as builds). */
+/** A champion's item counts as followed (the simulator may switch to it) with at least this share of its most made
+ *  Weapon's games. */
 const MIN_SHARE = 0.25;

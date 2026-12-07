@@ -1,8 +1,8 @@
 import "server-only";
 import championIds from "@/data/champion-ids.json";
 import { windowJson } from "./champion-page";
-import { aramhexLatest, shrunkLifts } from "./aramhex-real";
-import { grade } from "./deepscore";
+import { aramhexLatest, byDeepScore, mayLead, shrunkLifts } from "./aramhex-real";
+import { grade, gradeAgainst } from "./deepscore";
 
 // Pentakill tab (/tier-list?tab=pentakill): which ability each champion should Empower in a Pentakill game, one
 // basic ability at the start and a second one (the ultimate allowed) at level 18. Since AramHex (2026-11-23) the picks
@@ -14,8 +14,12 @@ import { grade } from "./deepscore";
 
 const SLOTS = { Q: "3170", W: "3171", E: "3172", R: "3173" } as const;
 type Slot = keyof typeof SLOTS;
-/** An Empower counts as a real start pick with at least this share of the champion's most picked one (as builds). */
+/** The second start pick is a close call only with at least this share of the most picked one's games. */
 const MIN_SHARE = 0.25;
+
+/** One Empower option: its ability, DeepScore (against every champion's pick at that point), games with it on the
+ *  champion, share of the champion's games with an Empower of that kind, and whether it may lead (MIN_GAMES). */
+export type EmpowerOption = { slot: string; name: string; icon: string; score: number; games: number; share: number; lead: boolean };
 
 export type PentakillRow = {
   /** Champion id, as the tables and pages use it ("MonkeyKing"). */
@@ -34,6 +38,11 @@ export type PentakillRow = {
   games: number;
   /** The second-best start pick, when it's within sampling noise of the first: either one works. */
   closeCall: string | null;
+  /** Every basic ability's Empower as a start pick, in DeepScore order (the pick first). */
+  startOptions: EmpowerOption[];
+  /** Every Empower with games as a level 18 pick, the ultimate included, in DeepScore order. The pick is the best
+   *  one other than the start pick; a view that starts with another ability leaves that one out. */
+  level18Options: EmpowerOption[];
 };
 
 type Ability = { slot: string; name: string; icon?: string };
@@ -71,19 +80,39 @@ function read(): PentakillRow[] {
   const doomShift = doom.length ? doom.reduce((t, o) => t + lifts.get(o)! * o.games, 0) / doom.reduce((t, o) => t + o.games, 0) : 0;
   const level18Lift = (o: Opt) => lifts.get(o)! - (o.slot === "R" ? doomShift : 0);
   const v = (o: Opt) => (o.base * (1 - o.base)) / Math.max(1, o.games);
+  // The best by DeepScore (Nico 2026-12-06: "best option using DeepScore rather than most popular"): the highest
+  // shrunk lift among the Empowers that may lead (MIN_GAMES real games, as builds lead), not only among the ones a
+  // quarter of players take; a level 18 pick the same way, among the others.
   const picks = champs.map((c) => {
     const basics = c.opts.filter((o) => o.slot !== "R");
     const top = Math.max(...basics.map((o) => o.games));
-    const ranked = [...basics].sort((a, b) => Number(b.games >= MIN_SHARE * top) - Number(a.games >= MIN_SHARE * top) || lifts.get(b)! - lifts.get(a)!);
+    const lifted = (o: Opt) => ({ o, games: o.games, lift: lifts.get(o)! });
+    const ranked = byDeepScore(basics.map(lifted)).map((x) => x.o);
     const [start, second] = ranked;
     const close = second && second.games >= MIN_SHARE * top && lifts.get(start)! - lifts.get(second)! < 2 * Math.sqrt(v(start) + v(second));
-    const later = c.opts.filter((o) => o !== start && o.games > 0).sort((a, b) => level18Lift(b) - level18Lift(a))[0] ?? second;
-    return { c, start, later, close: close ? second.slot : null };
+    const all18 = byDeepScore(c.opts.filter((o) => o.games > 0).map((o) => ({ o, games: o.games, lift: level18Lift(o) }))).map((x) => x.o);
+    const later = byDeepScore(c.opts.filter((o) => o !== start && o.games > 0).map((o) => ({ o, games: o.games, lift: level18Lift(o) })))[0]?.o ?? second;
+    return { c, start, later, close: close ? second.slot : null, ranked, all18 };
   });
-  const startGrades = grade(picks.map((p) => lifts.get(p.start)!));
-  const laterGrades = grade(picks.map((p) => level18Lift(p.later)));
+  const startLifts = picks.map((p) => lifts.get(p.start)!);
+  const laterLifts = picks.map((p) => level18Lift(p.later));
+  const startGrades = grade(startLifts);
+  const laterGrades = grade(laterLifts);
   return picks.map((p, k) => {
     const own = abilities.get(p.c.champion);
+    const option = (list: Opt[], lift: (o: Opt) => number, ref: number[]): EmpowerOption[] => {
+      const total = list.reduce((t, o) => t + o.games, 0);
+      const lead = mayLead(list);
+      return list.map((o) => ({
+        slot: o.slot,
+        name: own?.get(o.slot)?.name ?? "",
+        icon: own?.get(o.slot)?.icon ?? "",
+        score: gradeAgainst([lift(o)], ref)[0].deepScore,
+        games: o.games,
+        share: total ? o.games / total : 0,
+        lead: lead(o),
+      }));
+    };
     return {
       champion: p.c.champion,
       start: p.start.slot,
@@ -96,6 +125,8 @@ function read(): PentakillRow[] {
       level18Score: laterGrades[k].deepScore,
       games: p.c.games,
       closeCall: p.close,
+      startOptions: option(p.ranked, (o) => lifts.get(o)!, startLifts),
+      level18Options: option(p.all18, level18Lift, laterLifts),
     };
   });
 }
