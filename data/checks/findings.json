@@ -1,12 +1,12 @@
 {
  "patch": "16.23",
- "built": "2026-12-04",
+ "built": "2026-12-07",
  "checks": {
   "loops": 3,
-  "gap": 44,
-  "sim": 19,
+  "gap": 43,
+  "sim": 17,
   "wasted": 0,
-  "kitchen": 41
+  "kitchen": 27
  },
  "traps": [
   {
@@ -36,9 +36,9 @@
     3006
    ],
    "theory": "The Simulator puts Berserker's Greaves in Draven's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Draven's builds with Berserker's Greaves win 4.5 points less often than their builds without it.",
-   "gap": -0.0454,
-   "share": 0.0437,
+   "practice": "In real games, Draven's builds with Berserker's Greaves win 5.1 points less often than their builds without it.",
+   "gap": -0.0509,
+   "share": 0.0424,
    "status": "trap"
   },
   {
@@ -53,9 +53,9 @@
     3006
    ],
    "theory": "The Simulator puts Berserker's Greaves in Kayle's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Kayle's builds with Berserker's Greaves win 3.5 points less often than their builds without it.",
-   "gap": -0.0352,
-   "share": 0.0813,
+   "practice": "In real games, Kayle's builds with Berserker's Greaves win 3.4 points less often than their builds without it.",
+   "gap": -0.034,
+   "share": 0.0818,
    "status": "trap"
   },
   {
@@ -70,9 +70,9 @@
     3006
    ],
    "theory": "The Simulator puts Berserker's Greaves in Master Yi's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Master Yi's builds with Berserker's Greaves win 4.6 points less often than their builds without it.",
-   "gap": -0.0456,
-   "share": 0.0322,
+   "practice": "In real games, Master Yi's builds with Berserker's Greaves win 4.0 points less often than their builds without it.",
+   "gap": -0.04,
+   "share": 0.032,
    "status": "trap"
   },
   {
@@ -87,26 +87,9 @@
     3006
    ],
    "theory": "The Simulator puts Berserker's Greaves in Yunara's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Yunara's builds with Berserker's Greaves win 5.9 points less often than their builds without it.",
-   "gap": -0.0591,
-   "share": 0.1169,
-   "status": "trap"
-  },
-  {
-   "id": "sim-Riven-black_cleaver",
-   "kind": "sim",
-   "title": "Black Cleaver on Riven",
-   "champions": [
-    "Riven"
-   ],
-   "augments": [],
-   "items": [
-    3071
-   ],
-   "theory": "The Simulator puts Black Cleaver in Riven's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Riven's builds with Black Cleaver win 5.6 points less often than their builds without it.",
-   "gap": -0.056,
-   "share": 0.0327,
+   "practice": "In real games, Yunara's builds with Berserker's Greaves win 5.6 points less often than their builds without it.",
+   "gap": -0.0556,
+   "share": 0.1193,
    "status": "trap"
   },
   {
@@ -122,76 +105,25 @@
    ],
    "theory": "The Simulator puts Blade of The Ruined King in Caitlyn's best build: in a fight it adds more than the items it beats.",
    "practice": "In real games, Caitlyn's builds with Blade of The Ruined King win 3.6 points less often than their builds without it.",
-   "gap": -0.0364,
-   "share": 0.0597,
+   "gap": -0.0358,
+   "share": 0.06,
    "status": "trap"
   },
   {
-   "id": "sim-Sivir-botrk",
+   "id": "sim-Azir-liandrys",
    "kind": "sim",
-   "title": "Blade of The Ruined King on Sivir",
+   "title": "Liandry's Torment on Azir",
    "champions": [
-    "Sivir"
+    "Azir"
    ],
    "augments": [],
    "items": [
-    3153
+    6653
    ],
-   "theory": "The Simulator puts Blade of The Ruined King in Sivir's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Sivir's builds with Blade of The Ruined King win 3.3 points less often than their builds without it.",
-   "gap": -0.0327,
-   "share": 0.113,
-   "status": "trap"
-  },
-  {
-   "id": "sim-XinZhao-botrk",
-   "kind": "sim",
-   "title": "Blade of The Ruined King on Xin Zhao",
-   "champions": [
-    "XinZhao"
-   ],
-   "augments": [],
-   "items": [
-    3153
-   ],
-   "theory": "The Simulator puts Blade of The Ruined King in Xin Zhao's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Xin Zhao's builds with Blade of The Ruined King win 3.0 points less often than their builds without it.",
-   "gap": -0.0302,
-   "share": 0.0326,
-   "status": "trap"
-  },
-  {
-   "id": "sim-Karma-ludens",
-   "kind": "sim",
-   "title": "Luden's Echo on Karma",
-   "champions": [
-    "Karma"
-   ],
-   "augments": [],
-   "items": [
-    6655
-   ],
-   "theory": "The Simulator puts Luden's Echo in Karma's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Karma's builds with Luden's Echo win 6.7 points less often than their builds without it.",
-   "gap": -0.0668,
-   "share": 0.0675,
-   "status": "trap"
-  },
-  {
-   "id": "sim-Karma-rabadons",
-   "kind": "sim",
-   "title": "Rabadon's Deathcap on Karma",
-   "champions": [
-    "Karma"
-   ],
-   "augments": [],
-   "items": [
-    3089
-   ],
-   "theory": "The Simulator puts Rabadon's Deathcap in Karma's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Karma's builds with Rabadon's Deathcap win 10.5 points less often than their builds without it.",
-   "gap": -0.1052,
-   "share": 0.0975,
+   "theory": "The Simulator puts Liandry's Torment in Azir's best build: in a fight it adds more than the items it beats.",
+   "practice": "In real games, Azir's builds with Liandry's Torment win 3.1 points less often than their builds without it.",
+   "gap": -0.0306,
+   "share": 0.1033,
    "status": "trap"
   },
   {
@@ -206,60 +138,9 @@
     6694
    ],
    "theory": "The Simulator puts Serylda's Grudge in Jayce's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Jayce's builds with Serylda's Grudge win 6.5 points less often than their builds without it.",
-   "gap": -0.065,
-   "share": 0.0306,
-   "status": "trap"
-  },
-  {
-   "id": "sim-Qiyana-seryldas",
-   "kind": "sim",
-   "title": "Serylda's Grudge on Qiyana",
-   "champions": [
-    "Qiyana"
-   ],
-   "augments": [],
-   "items": [
-    6694
-   ],
-   "theory": "The Simulator puts Serylda's Grudge in Qiyana's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Qiyana's builds with Serylda's Grudge win 7.6 points less often than their builds without it.",
-   "gap": -0.0758,
-   "share": 0.0686,
-   "status": "trap"
-  },
-  {
-   "id": "sim-Talon-seryldas",
-   "kind": "sim",
-   "title": "Serylda's Grudge on Talon",
-   "champions": [
-    "Talon"
-   ],
-   "augments": [],
-   "items": [
-    6694
-   ],
-   "theory": "The Simulator puts Serylda's Grudge in Talon's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Talon's builds with Serylda's Grudge win 4.6 points less often than their builds without it.",
-   "gap": -0.0459,
-   "share": 0.0428,
-   "status": "trap"
-  },
-  {
-   "id": "sim-Zed-seryldas",
-   "kind": "sim",
-   "title": "Serylda's Grudge on Zed",
-   "champions": [
-    "Zed"
-   ],
-   "augments": [],
-   "items": [
-    6694
-   ],
-   "theory": "The Simulator puts Serylda's Grudge in Zed's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Zed's builds with Serylda's Grudge win 6.0 points less often than their builds without it.",
-   "gap": -0.0597,
-   "share": 0.0719,
+   "practice": "In real games, Jayce's builds with Serylda's Grudge win 6.7 points less often than their builds without it.",
+   "gap": -0.0671,
+   "share": 0.0303,
    "status": "trap"
   },
   {
@@ -274,9 +155,9 @@
     3020
    ],
    "theory": "The Simulator puts Sorcerer's Shoes in Aurelion Sol's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Aurelion Sol's builds with Sorcerer's Shoes win 3.4 points less often than their builds without it.",
-   "gap": -0.0344,
-   "share": 0.0634,
+   "practice": "In real games, Aurelion Sol's builds with Sorcerer's Shoes win 4.1 points less often than their builds without it.",
+   "gap": -0.041,
+   "share": 0.0647,
    "status": "trap"
   },
   {
@@ -292,8 +173,25 @@
    ],
    "theory": "The Simulator puts Sorcerer's Shoes in Ekko's best build: in a fight it adds more than the items it beats.",
    "practice": "In real games, Ekko's builds with Sorcerer's Shoes win 3.9 points less often than their builds without it.",
-   "gap": -0.0392,
-   "share": 0.2028,
+   "gap": -0.0388,
+   "share": 0.2049,
+   "status": "trap"
+  },
+  {
+   "id": "sim-Gwen-sorcerers",
+   "kind": "sim",
+   "title": "Sorcerer's Shoes on Gwen",
+   "champions": [
+    "Gwen"
+   ],
+   "augments": [],
+   "items": [
+    3020
+   ],
+   "theory": "The Simulator puts Sorcerer's Shoes in Gwen's best build: in a fight it adds more than the items it beats.",
+   "practice": "In real games, Gwen's builds with Sorcerer's Shoes win 4.4 points less often than their builds without it.",
+   "gap": -0.0437,
+   "share": 0.0354,
    "status": "trap"
   },
   {
@@ -309,8 +207,8 @@
    ],
    "theory": "The Simulator puts Sorcerer's Shoes in Karma's best build: in a fight it adds more than the items it beats.",
    "practice": "In real games, Karma's builds with Sorcerer's Shoes win 7.3 points less often than their builds without it.",
-   "gap": -0.0732,
-   "share": 0.0753,
+   "gap": -0.0727,
+   "share": 0.0755,
    "status": "trap"
   },
   {
@@ -325,9 +223,60 @@
     3020
    ],
    "theory": "The Simulator puts Sorcerer's Shoes in Lillia's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Lillia's builds with Sorcerer's Shoes win 10.1 points less often than their builds without it.",
-   "gap": -0.1009,
-   "share": 0.049,
+   "practice": "In real games, Lillia's builds with Sorcerer's Shoes win 9.7 points less often than their builds without it.",
+   "gap": -0.0967,
+   "share": 0.0498,
+   "status": "trap"
+  },
+  {
+   "id": "sim-Milio-sorcerers",
+   "kind": "sim",
+   "title": "Sorcerer's Shoes on Milio",
+   "champions": [
+    "Milio"
+   ],
+   "augments": [],
+   "items": [
+    3020
+   ],
+   "theory": "The Simulator puts Sorcerer's Shoes in Milio's best build: in a fight it adds more than the items it beats.",
+   "practice": "In real games, Milio's builds with Sorcerer's Shoes win 7.7 points less often than their builds without it.",
+   "gap": -0.0774,
+   "share": 0.0565,
+   "status": "trap"
+  },
+  {
+   "id": "sim-Teemo-sorcerers",
+   "kind": "sim",
+   "title": "Sorcerer's Shoes on Teemo",
+   "champions": [
+    "Teemo"
+   ],
+   "augments": [],
+   "items": [
+    3020
+   ],
+   "theory": "The Simulator puts Sorcerer's Shoes in Teemo's best build: in a fight it adds more than the items it beats.",
+   "practice": "In real games, Teemo's builds with Sorcerer's Shoes win 4.1 points less often than their builds without it.",
+   "gap": -0.0412,
+   "share": 0.0588,
+   "status": "trap"
+  },
+  {
+   "id": "sim-Karma-void_staff",
+   "kind": "sim",
+   "title": "Void Staff on Karma",
+   "champions": [
+    "Karma"
+   ],
+   "augments": [],
+   "items": [
+    3135
+   ],
+   "theory": "The Simulator puts Void Staff in Karma's best build: in a fight it adds more than the items it beats.",
+   "practice": "In real games, Karma's builds with Void Staff win 6.7 points less often than their builds without it.",
+   "gap": -0.0673,
+   "share": 0.0636,
    "status": "trap"
   },
   {
@@ -342,9 +291,26 @@
     3135
    ],
    "theory": "The Simulator puts Void Staff in Kassadin's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Kassadin's builds with Void Staff win 7.3 points less often than their builds without it.",
-   "gap": -0.0732,
-   "share": 0.0901,
+   "practice": "In real games, Kassadin's builds with Void Staff win 6.6 points less often than their builds without it.",
+   "gap": -0.0659,
+   "share": 0.0757,
+   "status": "trap"
+  },
+  {
+   "id": "sim-Milio-void_staff",
+   "kind": "sim",
+   "title": "Void Staff on Milio",
+   "champions": [
+    "Milio"
+   ],
+   "augments": [],
+   "items": [
+    3135
+   ],
+   "theory": "The Simulator puts Void Staff in Milio's best build: in a fight it adds more than the items it beats.",
+   "practice": "In real games, Milio's builds with Void Staff win 7.7 points less often than their builds without it.",
+   "gap": -0.0774,
+   "share": 0.0565,
    "status": "trap"
   }
  ],
@@ -1088,21 +1054,6 @@
    "status": "to_test"
   },
   {
-   "id": "gap-Velkoz",
-   "kind": "gap",
-   "title": "Vel'Koz never gets Brass Blast",
-   "champions": [
-    "Velkoz"
-   ],
-   "augments": [
-    3071
-   ],
-   "items": [],
-   "theory": "At least 98% of champions get Brass Blast, but Vel'Koz has never been seen taking it, even though Vel'Koz is picked often.",
-   "test": "Play Vel'Koz and watch your augment choices. If it never shows up, Riot has left it out for Vel'Koz. If that doesn't look like it's on purpose, it's worth reporting.",
-   "status": "to_test"
-  },
-  {
    "id": "gap-Viego",
    "kind": "gap",
    "title": "Viego never gets Weapon of Destiny and 2 more",
@@ -1216,23 +1167,6 @@
   }
  ],
  "kitchen": [
-  {
-   "id": "pool-tryndamere-bloodlust-doctor-critical_healing",
-   "kind": "pool",
-   "title": "Bloodlust Is Healthcare: Critical Healing on Tryndamere",
-   "champions": [
-    "Tryndamere"
-   ],
-   "augments": [
-    1118
-   ],
-   "items": [],
-   "theory": "The build leans on Critical Healing.",
-   "test": "Tryndamere has never been seen taking Critical Healing, so it may not be in their augment pool. Check whether it's ever offered on Tryndamere.",
-   "build": "tryndamere-bloodlust-doctor",
-   "augment": "Critical Healing",
-   "why": "unseen"
-  },
   {
    "id": "pool-janna-speeding-ticket-tap_dancer",
    "kind": "pool",
@@ -1353,57 +1287,6 @@
    "why": "unseen"
   },
   {
-   "id": "pool-zoe-flash-photography-flashbang",
-   "kind": "pool",
-   "title": "Spell Thief Flash Era: Flashbang on Zoe",
-   "champions": [
-    "Zoe"
-   ],
-   "augments": [
-    1187
-   ],
-   "items": [],
-   "theory": "The build leans on Flashbang.",
-   "test": "Zoe has never been seen taking Flashbang, so it may not be in their augment pool. Check whether it's ever offered on Zoe.",
-   "build": "zoe-flash-photography",
-   "augment": "Flashbang",
-   "why": "unseen"
-  },
-  {
-   "id": "pool-zoe-flash-photography-flash_2",
-   "kind": "pool",
-   "title": "Spell Thief Flash Era: Flash 2 on Zoe",
-   "champions": [
-    "Zoe"
-   ],
-   "augments": [
-    1348
-   ],
-   "items": [],
-   "theory": "The build leans on Flash 2.",
-   "test": "Zoe has never been seen taking Flash 2, so it may not be in their augment pool. Check whether it's ever offered on Zoe.",
-   "build": "zoe-flash-photography",
-   "augment": "Flash 2",
-   "why": "unseen"
-  },
-  {
-   "id": "pool-zoe-flash-photography-poltergeist",
-   "kind": "pool",
-   "title": "Spell Thief Flash Era: Poltergeist on Zoe",
-   "champions": [
-    "Zoe"
-   ],
-   "augments": [
-    1347
-   ],
-   "items": [],
-   "theory": "The build leans on Poltergeist.",
-   "test": "Zoe has never been seen taking Poltergeist, so it may not be in their augment pool. Check whether it's ever offered on Zoe.",
-   "build": "zoe-flash-photography",
-   "augment": "Poltergeist",
-   "why": "unseen"
-  },
-  {
    "id": "pool-olaf-health-is-mana-ominous_pact",
    "kind": "pool",
    "title": "Reckless Swing on Repeat: Ominous Pact on Olaf",
@@ -1453,23 +1336,6 @@
    "build": "olaf-health-is-mana",
    "augment": "Skilled Sniper",
    "why": "range"
-  },
-  {
-   "id": "pool-nilah-whip-blade-nurse-group_hug",
-   "kind": "pool",
-   "title": "Joy Unending (Unhinged): Group Hug on Nilah",
-   "champions": [
-    "Nilah"
-   ],
-   "augments": [
-    3149
-   ],
-   "items": [],
-   "theory": "The build leans on Group Hug.",
-   "test": "Nilah has never been seen taking Group Hug, so it may not be in their augment pool. Check whether it's ever offered on Nilah.",
-   "build": "nilah-whip-blade-nurse",
-   "augment": "Group Hug",
-   "why": "unseen"
   },
   {
    "id": "pool-reksai-mole-artillery-skilled_sniper",
@@ -1540,40 +1406,6 @@
    "why": "range"
   },
   {
-   "id": "pool-skarner-crit-happens-ravenous_bind",
-   "kind": "pool",
-   "title": "Impact Maxxing: Ravenous Bind on Skarner",
-   "champions": [
-    "Skarner"
-   ],
-   "augments": [
-    2077
-   ],
-   "items": [],
-   "theory": "The build leans on Ravenous Bind.",
-   "test": "Skarner has never been seen taking Ravenous Bind, so it may not be in their augment pool. Check whether it's ever offered on Skarner.",
-   "build": "skarner-crit-happens",
-   "augment": "Ravenous Bind",
-   "why": "unseen"
-  },
-  {
-   "id": "pool-irelia-forgot-how-to-auto-overloaded",
-   "kind": "pool",
-   "title": "Bladesurge Locked In: Overloaded on Irelia",
-   "champions": [
-    "Irelia"
-   ],
-   "augments": [
-    2123
-   ],
-   "items": [],
-   "theory": "The build leans on Overloaded.",
-   "test": "Irelia has never been seen taking Overloaded, so it may not be in their augment pool. Check whether it's ever offered on Irelia.",
-   "build": "irelia-forgot-how-to-auto",
-   "augment": "Overloaded",
-   "why": "unseen"
-  },
-  {
    "id": "pool-kled-nail-gun-salesman-reload",
    "kind": "pool",
    "title": "Beartrap Nail Gun: Reload on Kled",
@@ -1625,40 +1457,6 @@
    "why": "unseen"
   },
   {
-   "id": "pool-annie-daycare-director-enchanting_butterflies",
-   "kind": "pool",
-   "title": "Tibbers' Babysitter Era: Enchanting Butterflies on Annie",
-   "champions": [
-    "Annie"
-   ],
-   "augments": [
-    3163
-   ],
-   "items": [],
-   "theory": "The build leans on Enchanting Butterflies.",
-   "test": "Annie has never been seen taking Enchanting Butterflies, so it may not be in their augment pool. Check whether it's ever offered on Annie.",
-   "build": "annie-daycare-director",
-   "augment": "Enchanting Butterflies",
-   "why": "unseen"
-  },
-  {
-   "id": "pool-annie-daycare-director-sonic_boom",
-   "kind": "pool",
-   "title": "Tibbers' Babysitter Era: Sonic Boom on Annie",
-   "champions": [
-    "Annie"
-   ],
-   "augments": [
-    1076
-   ],
-   "items": [],
-   "theory": "The build leans on Sonic Boom.",
-   "test": "Annie has never been seen taking Sonic Boom, so it may not be in their augment pool. Check whether it's ever offered on Annie.",
-   "build": "annie-daycare-director",
-   "augment": "Sonic Boom",
-   "why": "unseen"
-  },
-  {
    "id": "pool-zeri-right-click-veigar-twin_fire",
    "kind": "pool",
    "title": "Burst Fire Veigar: Twin Fire on Zeri",
@@ -1673,23 +1471,6 @@
    "test": "Zeri has never been seen taking Twin Fire, so it may not be in their augment pool. Check whether it's ever offered on Zeri.",
    "build": "zeri-right-click-veigar",
    "augment": "Twin Fire",
-   "why": "unseen"
-  },
-  {
-   "id": "pool-elise-revolving-door-echo_cast",
-   "kind": "pool",
-   "title": "Cocoon Maxxing: Echo Cast on Elise",
-   "champions": [
-    "Elise"
-   ],
-   "augments": [
-    2062
-   ],
-   "items": [],
-   "theory": "The build leans on Echo Cast.",
-   "test": "Elise has never been seen taking Echo Cast, so it may not be in their augment pool. Check whether it's ever offered on Elise.",
-   "build": "elise-revolving-door",
-   "augment": "Echo Cast",
    "why": "unseen"
   },
   {
@@ -1778,57 +1559,6 @@
    "why": "unseen"
   },
   {
-   "id": "pool-masteryi-aura-farming-circle_of_death",
-   "kind": "pool",
-   "title": "Aura Farming: Circle of Death on Master Yi",
-   "champions": [
-    "MasterYi"
-   ],
-   "augments": [
-    1015
-   ],
-   "items": [],
-   "theory": "The build leans on Circle of Death.",
-   "test": "Master Yi has never been seen taking Circle of Death, so it may not be in their augment pool. Check whether it's ever offered on Master Yi.",
-   "build": "masteryi-aura-farming",
-   "augment": "Circle of Death",
-   "why": "unseen"
-  },
-  {
-   "id": "pool-masteryi-aura-farming-mosh_monster",
-   "kind": "pool",
-   "title": "Aura Farming: Mosh Monster on Master Yi",
-   "champions": [
-    "MasterYi"
-   ],
-   "augments": [
-    3053
-   ],
-   "items": [],
-   "theory": "The build leans on Mosh Monster.",
-   "test": "Master Yi has never been seen taking Mosh Monster, so it may not be in their augment pool. Check whether it's ever offered on Master Yi.",
-   "build": "masteryi-aura-farming",
-   "augment": "Mosh Monster",
-   "why": "unseen"
-  },
-  {
-   "id": "pool-masteryi-aura-farming-overloaded",
-   "kind": "pool",
-   "title": "Aura Farming: Overloaded on Master Yi",
-   "champions": [
-    "MasterYi"
-   ],
-   "augments": [
-    2123
-   ],
-   "items": [],
-   "theory": "The build leans on Overloaded.",
-   "test": "Master Yi has never been seen taking Overloaded, so it may not be in their augment pool. Check whether it's ever offered on Master Yi.",
-   "build": "masteryi-aura-farming",
-   "augment": "Overloaded",
-   "why": "unseen"
-  },
-  {
    "id": "pool-rumble-certified-crashout-deft",
    "kind": "pool",
    "title": "Certified Crashout: Deft on Rumble",
@@ -1894,23 +1624,6 @@
    "test": "Rumble has never been seen taking Firebrand, so it may not be in their augment pool. Check whether it's ever offered on Rumble.",
    "build": "rumble-certified-crashout",
    "augment": "Firebrand",
-   "why": "unseen"
-  },
-  {
-   "id": "pool-kindred-healing-the-opps-stuck_in_here_with_me",
-   "kind": "pool",
-   "title": "Healing The Opps: Stuck In Here With Me on Kindred",
-   "champions": [
-    "Kindred"
-   ],
-   "augments": [
-    1413
-   ],
-   "items": [],
-   "theory": "The build leans on Stuck In Here With Me.",
-   "test": "Kindred has never been seen taking Stuck In Here With Me, so it may not be in their augment pool. Check whether it's ever offered on Kindred.",
-   "build": "kindred-healing-the-opps",
-   "augment": "Stuck In Here With Me",
    "why": "unseen"
   }
  ]
