@@ -1,0 +1,72 @@
+{
+ "about": "converterSimFlip (Nico 2026-12-06 'Only when sim says it's not worse'): simulator lead (%, standard error) of the style ADAPt (1205) or escAPADe (1206) switches a champion's build to, over the path with that switch blocked, both holding the augment; five-enemy fights at the 6th legendary decision, role-weighted, seeds 7-10. The engine blocks a switch whose lead is below -max(1, 2 x se). research/augment-interactions/converter_flips.py. Estimated (simulator).",
+ "notes": [
+  "Hecarim escAPADe ap: no simulator row (6/6 modeled items)"
+ ],
+ "augments": {
+  "1206": {
+   "akshan": {
+    "ap": [
+     -11.3,
+     0.5
+    ]
+   },
+   "fiora": {
+    "ap": [
+     -3.0,
+     0.9
+    ]
+   },
+   "qiyana": {
+    "ap": [
+     -11.8,
+     0.3
+    ]
+   },
+   "vayne": {
+    "ap": [
+     -0.1,
+     0.8
+    ]
+   },
+   "vi": {
+    "ap": [
+     -26.1,
+     0.8
+    ]
+   }
+  },
+  "1205": {
+   "amumu": {
+    "fighter": [
+     2.5,
+     0.2
+    ]
+   },
+   "diana": {
+    "fighter": [
+     19.6,
+     1.4
+    ]
+   },
+   "rakan": {
+    "ap": [
+     -0.5,
+     1.1
+    ]
+   },
+   "udyr": {
+    "fighter": [
+     -6.0,
+     1.4
+    ]
+   },
+   "volibear": {
+    "fighter": [
+     -0.9,
+     0.8
+    ]
+   }
+  }
+ }
+}

@@ -227,6 +227,9 @@ const Val& AUGMENT_ITEMS();      // augment-items.json .pairs filtered to holder
 const Val& LEAN_IN();            // augment-lean-in.json .pairs
 const Val& UPGRADE_TIMING();     // upgrade-timing.json .augments
 const Val& CONVERTER_TIMING();   // converter-timing.json .augments
+const Val& CONVERTER_FLIPS();    // converter-flips.json .augments
+/** converterSimFlip (TS converterFlipOk): false where the simulator scores the converter's switch to this style clearly worse. */
+bool converter_flip_ok(double a, const std::string& champ, const std::string& st);
 const Val& AUGMENT_OPENS();      // augment-opens.json .augments
 const Val& GRIT_STACKS();        // grit-stacks.json .champions
 const Val& CONVERTERS();         // augment-converters.json .pairs
