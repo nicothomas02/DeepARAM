@@ -61,20 +61,20 @@
     "jeweled_gauntlet": 0.1174
    },
    "vs_usual_best": {
-    "mean": -50.05717658866675,
-    "p95": -45.488536155202816,
-    "p95_lo": -46.048194752857974,
-    "p95_hi": -44.17448923246825,
-    "p50": -49.68800142627919,
-    "p5": -55.15761984704346,
+    "mean": -49.32240596620644,
+    "p95": -40.339096860836,
+    "p95_lo": -44.92871690427699,
+    "p95_hi": -39.1094703533489,
+    "p50": -50.21920754404832,
+    "p5": -55.445941610522944,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 3398.33,
-     "armor": 107.86,
-     "mr": 57.71,
-     "phys": 0.4,
-     "cc": 1.8,
+     "hp": 3362.93,
+     "armor": 108.91,
+     "mr": 61.01,
+     "phys": 0.37,
+     "cc": 1.87,
      "size": 3.0
     },
     "all_situations": {
@@ -87,13 +87,13 @@
     }
    },
    "raw": {
-    "dps": 730.36,
-    "damage": 7890.783333333334,
-    "alive": 10.812999999999999,
-    "healing": 1116.1333333333334,
-    "shielding": 396.56666666666666,
-    "heal_shield_out": 583.15,
-    "mitigated": 2599.6833333333334
+    "dps": 647.1966666666667,
+    "damage": 7689.95,
+    "alive": 11.925,
+    "healing": 1082.5333333333333,
+    "shielding": 369.5,
+    "heal_shield_out": 603.8166666666667,
+    "mitigated": 2551.15
    },
    "theme": null,
    "approx_augments": [],
@@ -109,10 +109,10 @@
     "liandrys"
    ],
    "augments": [
-    "ultimate_awakening",
-    "cruelty",
+    "eureka",
     "forged_by_the_master",
-    "overloaded"
+    "goldrend",
+    "back_to_basics"
    ],
    "anvils": [
     "shard_g_mpen",
@@ -128,10 +128,10 @@
      "Liandry's Torment"
     ],
     "augments": [
-     "Ultimate Awakening",
-     "Cruelty",
+     "Eureka",
      "Forged By The Master",
-     "Overloaded"
+     "Goldrend",
+     "Back To Basics"
     ],
     "anvils": [
      "Magic Penetration shard (Gold)",
@@ -148,26 +148,26 @@
     "liandrys": 0.46
    },
    "aug_pick": {
-    "ultimate_awakening": 0.0213,
-    "cruelty": 0.0155,
+    "eureka": 0.1608,
     "forged_by_the_master": 0.036,
-    "overloaded": 0.0453
+    "goldrend": 0.0183,
+    "back_to_basics": 0.0349
    },
    "vs_usual_best": {
-    "mean": -3.458541302406764,
-    "p95": 2.391534391534389,
-    "p95_lo": 1.068040929120917,
-    "p95_hi": 3.613569321533916,
-    "p50": -2.8413259521109846,
-    "p5": -9.495627594735446,
-    "win_share": 0.2,
+    "mean": -11.74095629945438,
+    "p95": -0.7396449704141994,
+    "p95_lo": -2.1487325835152005,
+    "p95_hi": 3.9252618096888625,
+    "p50": -13.655632723008937,
+    "p5": -20.609949630856285,
+    "win_share": 0.05,
     "n": 120,
     "top_situations": {
-     "hp": 3677.77,
-     "armor": 111.33,
-     "mr": 66.71,
-     "phys": 0.4,
-     "cc": 1.6,
+     "hp": 3069.53,
+     "armor": 101.41,
+     "mr": 52.46,
+     "phys": 0.47,
+     "cc": 1.8,
      "size": 3.0
     },
     "all_situations": {
@@ -180,13 +180,13 @@
     }
    },
    "raw": {
-    "dps": 1416.72,
-    "damage": 13818.583333333334,
-    "alive": 9.763333333333332,
-    "healing": 0.0,
-    "shielding": 632.6,
-    "heal_shield_out": 917.6666666666666,
-    "mitigated": 2419.516666666667
+    "dps": 1129.25,
+    "damage": 12065.416666666666,
+    "alive": 10.723333333333333,
+    "healing": 26.333333333333332,
+    "shielding": 452.43333333333334,
+    "heal_shield_out": 895.7,
+    "mitigated": 2167.5
    },
    "theme": null,
    "approx_augments": [],
@@ -195,17 +195,17 @@
   "fun:adapt+purist_caster": {
    "items": [
     "sorcerers",
-    "redemption",
     "liandrys",
     "blackfire",
+    "manamune",
     "void_staff",
-    "lich_bane"
+    "shadowflame"
    ],
    "augments": [
     "adapt",
     "purist_caster",
     "forged_by_the_master",
-    "cruelty"
+    "eureka"
    ],
    "anvils": [
     "shard_g_mpen",
@@ -214,17 +214,17 @@
    "names": {
     "items": [
      "Sorcerer's Shoes",
-     "Redemption",
      "Liandry's Torment",
      "Blackfire Torch",
+     "Manamune",
      "Void Staff",
-     "Lich Bane"
+     "Shadowflame"
     ],
     "augments": [
      "ADAPt",
      "Purist - Caster",
      "Forged By The Master",
-     "Cruelty"
+     "Eureka"
     ],
     "anvils": [
      "Magic Penetration shard (Gold)",
@@ -232,37 +232,36 @@
     ]
    },
    "off_meta_items": [
-    "redemption",
-    "lich_bane"
+    "manamune"
    ],
    "item_share": {
     "sorcerers": 0,
-    "redemption": 0,
     "liandrys": 0.46,
     "blackfire": 0.4244,
+    "manamune": 0.0173,
     "void_staff": 0.3726,
-    "lich_bane": 0.0149
+    "shadowflame": 0.8338
    },
    "aug_pick": {
     "adapt": 0.0901,
     "purist_caster": 0.0786,
     "forged_by_the_master": 0.036,
-    "cruelty": 0.0155
+    "eureka": 0.1608
    },
    "vs_usual_best": {
-    "mean": -26.08523051569917,
-    "p95": -13.552283880709703,
-    "p95_lo": -15.974990230558817,
-    "p95_hi": -12.557965594614817,
-    "p50": -27.315276605539786,
-    "p5": -37.53791887125221,
+    "mean": -20.971843646667025,
+    "p95": -11.908030199039121,
+    "p95_lo": -14.318360351353277,
+    "p95_hi": -11.521072178265769,
+    "p50": -20.790114548570394,
+    "p5": -29.811898512685907,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 6456.29,
-     "armor": 178.47,
-     "mr": 98.61,
-     "phys": 0.33,
+     "hp": 6103.73,
+     "armor": 161.55,
+     "mr": 89.19,
+     "phys": 0.37,
      "cc": 2.0,
      "size": 3.0
     },
@@ -276,22 +275,22 @@
     }
    },
    "raw": {
-    "dps": 1082.2216666666668,
-    "damage": 10156.75,
-    "alive": 9.351333333333335,
-    "healing": 40.266666666666666,
-    "shielding": 329.26666666666665,
-    "heal_shield_out": 839.9833333333333,
-    "mitigated": 1991.9
+    "dps": 1009.8349999999999,
+    "damage": 10634.2,
+    "alive": 10.513166666666667,
+    "healing": 25.7,
+    "shielding": 398.45,
+    "heal_shield_out": 620.4833333333333,
+    "mitigated": 2091.3166666666666
    },
    "theme": {
     "without": [
      "forged_by_the_master",
-     "cruelty",
-     "ultimate_awakening",
-     "infernal_conduit"
+     "eureka",
+     "goldrend",
+     "adapt"
     ],
-    "adds": -22.5
+    "adds": -16.9
    },
    "approx_augments": [],
    "job_loss": null,
@@ -300,944 +299,72 @@
   "only:adapt|adapt+purist_caster": {
    "items": [
     "sorcerers",
-    "redemption",
     "liandrys",
     "blackfire",
-    "void_staff",
-    "lich_bane"
-   ],
-   "augments": [
-    "adapt",
-    "forged_by_the_master",
-    "cruelty",
-    "ultimate_awakening"
-   ],
-   "anvils": [
-    "shard_g_mpen",
-    "shard_g_mpen"
-   ],
-   "names": {
-    "items": [
-     "Sorcerer's Shoes",
-     "Redemption",
-     "Liandry's Torment",
-     "Blackfire Torch",
-     "Void Staff",
-     "Lich Bane"
-    ],
-    "augments": [
-     "ADAPt",
-     "Forged By The Master",
-     "Cruelty",
-     "Ultimate Awakening"
-    ],
-    "anvils": [
-     "Magic Penetration shard (Gold)",
-     "Magic Penetration shard (Gold)"
-    ]
-   },
-   "off_meta_items": [
-    "redemption",
-    "lich_bane"
-   ],
-   "item_share": {
-    "sorcerers": 0,
-    "redemption": 0,
-    "liandrys": 0.46,
-    "blackfire": 0.4244,
-    "void_staff": 0.3726,
-    "lich_bane": 0.0149
-   },
-   "aug_pick": {
-    "adapt": 0.0901,
-    "forged_by_the_master": 0.036,
-    "cruelty": 0.0155,
-    "ultimate_awakening": 0.0213
-   },
-   "vs_usual_best": {
-    "mean": -4.95789300118679,
-    "p95": 5.971082454083643,
-    "p95_lo": 4.937566892615064,
-    "p95_hi": 7.850330154071905,
-    "p50": -5.094693531796457,
-    "p5": -16.627865961199294,
-    "win_share": 0.26666666666666666,
-    "n": 120,
-    "top_situations": {
-     "hp": 6689.41,
-     "armor": 170.48,
-     "mr": 99.58,
-     "phys": 0.33,
-     "cc": 2.2,
-     "size": 3.0
-    },
-    "all_situations": {
-     "hp": 4577.17,
-     "armor": 143.2,
-     "mr": 86.04,
-     "phys": 0.52,
-     "cc": 1.82,
-     "size": 3.0
-    }
-   },
-   "raw": {
-    "dps": 1393.525,
-    "damage": 13632.883333333333,
-    "alive": 9.766,
-    "healing": 42.36666666666667,
-    "shielding": 612.5,
-    "heal_shield_out": 1225.15,
-    "mitigated": 2409.45
-   },
-   "theme": null,
-   "approx_augments": [],
-   "job_loss": null
-  },
-  "only:purist_caster|adapt+purist_caster": {
-   "items": [
-    "sorcerers",
-    "redemption",
-    "liandrys",
-    "blackfire",
-    "void_staff",
-    "lich_bane"
-   ],
-   "augments": [
-    "purist_caster",
-    "forged_by_the_master",
-    "cruelty",
-    "overloaded"
-   ],
-   "anvils": [
-    "shard_g_mpen",
-    "shard_g_mpen"
-   ],
-   "names": {
-    "items": [
-     "Sorcerer's Shoes",
-     "Redemption",
-     "Liandry's Torment",
-     "Blackfire Torch",
-     "Void Staff",
-     "Lich Bane"
-    ],
-    "augments": [
-     "Purist - Caster",
-     "Forged By The Master",
-     "Cruelty",
-     "Overloaded"
-    ],
-    "anvils": [
-     "Magic Penetration shard (Gold)",
-     "Magic Penetration shard (Gold)"
-    ]
-   },
-   "off_meta_items": [
-    "redemption",
-    "lich_bane"
-   ],
-   "item_share": {
-    "sorcerers": 0,
-    "redemption": 0,
-    "liandrys": 0.46,
-    "blackfire": 0.4244,
-    "void_staff": 0.3726,
-    "lich_bane": 0.0149
-   },
-   "aug_pick": {
-    "purist_caster": 0.0786,
-    "forged_by_the_master": 0.036,
-    "cruelty": 0.0155,
-    "overloaded": 0.0453
-   },
-   "vs_usual_best": {
-    "mean": -8.634702742002274,
-    "p95": 3.5377711293941516,
-    "p95_lo": 0.8579294449068353,
-    "p95_hi": 3.923407581086358,
-    "p50": -9.51045214719828,
-    "p5": -19.315759955131806,
-    "win_share": 0.13333333333333333,
-    "n": 120,
-    "top_situations": {
-     "hp": 6313.54,
-     "armor": 160.86,
-     "mr": 98.1,
-     "phys": 0.27,
-     "cc": 1.93,
-     "size": 3.0
-    },
-    "all_situations": {
-     "hp": 4577.17,
-     "armor": 143.2,
-     "mr": 86.04,
-     "phys": 0.52,
-     "cc": 1.82,
-     "size": 3.0
-    }
-   },
-   "raw": {
-    "dps": 1338.77,
-    "damage": 12617.933333333332,
-    "alive": 9.410833333333333,
-    "healing": 42.15,
-    "shielding": 308.78333333333336,
-    "heal_shield_out": 807.95,
-    "mitigated": 1963.2333333333333
-   },
-   "theme": null,
-   "approx_augments": [],
-   "job_loss": null
-  },
-  "fun:marksmage+master_of_duality": {
-   "items": [
-    "berserkers",
-    "botrk",
-    "nashors",
-    "dusk_and_dawn",
-    "rageblade",
-    "runaans"
-   ],
-   "augments": [
-    "marksmage",
-    "master_of_duality",
-    "dual_wield",
-    "forged_by_the_master"
-   ],
-   "anvils": [
-    "shard_g_lethality",
-    "shard_g_swift"
-   ],
-   "names": {
-    "items": [
-     "Berserker's Greaves",
-     "Blade of The Ruined King",
-     "Nashor's Tooth",
-     "Dusk and Dawn",
-     "Guinsoo's Rageblade",
-     "Runaan's Hurricane"
-    ],
-    "augments": [
-     "Marksmage",
-     "Master of Duality",
-     "Dual Wield",
-     "Forged By The Master"
-    ],
-    "anvils": [
-     "Lethality shard (Gold)",
-     "Swiftness shard (Gold)"
-    ]
-   },
-   "off_meta_items": [
-    "botrk",
-    "nashors",
-    "dusk_and_dawn",
-    "rageblade",
-    "runaans"
-   ],
-   "item_share": {
-    "berserkers": 0,
-    "botrk": 0.0008,
-    "nashors": 0.0177,
-    "dusk_and_dawn": 0.0052,
-    "rageblade": 0.0001,
-    "runaans": 0.0001
-   },
-   "aug_pick": {
-    "marksmage": 0.0211,
-    "master_of_duality": 0.0094,
-    "dual_wield": 0.0011,
-    "forged_by_the_master": 0.036
-   },
-   "vs_usual_best": {
-    "mean": 21.365954240754366,
-    "p95": 45.9839357429719,
-    "p95_lo": 42.95205738014345,
-    "p95_hi": 55.54183389935166,
-    "p50": 18.299095133284425,
-    "p5": -5.763670647391583,
-    "win_share": 0.8666666666666667,
-    "n": 120,
-    "top_situations": {
-     "hp": 5242.14,
-     "armor": 138.41,
-     "mr": 88.28,
-     "phys": 0.5,
-     "cc": 2.13,
-     "size": 3.0
-    },
-    "all_situations": {
-     "hp": 4577.17,
-     "armor": 143.2,
-     "mr": 86.04,
-     "phys": 0.52,
-     "cc": 1.82,
-     "size": 3.0
-    }
-   },
-   "raw": {
-    "dps": 1768.45,
-    "damage": 19522.45,
-    "alive": 10.965166666666667,
-    "healing": 907.2166666666667,
-    "shielding": 271.0,
-    "heal_shield_out": 416.8833333333333,
-    "mitigated": 2314.3166666666666
-   },
-   "theme": {
-    "without": [
-     "dual_wield",
-     "forged_by_the_master",
-     "master_of_duality",
-     "marksmage"
-    ],
-    "adds": 0.0
-   },
-   "approx_augments": [],
-   "job_loss": null,
-   "verdict": "tech, theme unused"
-  },
-  "only:marksmage|marksmage+master_of_duality": {
-   "items": [
-    "berserkers",
-    "botrk",
-    "nashors",
-    "dusk_and_dawn",
-    "rageblade",
-    "runaans"
-   ],
-   "augments": [
-    "marksmage",
-    "dual_wield",
-    "forged_by_the_master",
-    "light_em_up"
-   ],
-   "anvils": [
-    "shard_g_lethality",
-    "shard_g_swift"
-   ],
-   "names": {
-    "items": [
-     "Berserker's Greaves",
-     "Blade of The Ruined King",
-     "Nashor's Tooth",
-     "Dusk and Dawn",
-     "Guinsoo's Rageblade",
-     "Runaan's Hurricane"
-    ],
-    "augments": [
-     "Marksmage",
-     "Dual Wield",
-     "Forged By The Master",
-     "Light 'Em Up!"
-    ],
-    "anvils": [
-     "Lethality shard (Gold)",
-     "Swiftness shard (Gold)"
-    ]
-   },
-   "off_meta_items": [
-    "botrk",
-    "nashors",
-    "dusk_and_dawn",
-    "rageblade",
-    "runaans"
-   ],
-   "item_share": {
-    "berserkers": 0,
-    "botrk": 0.0008,
-    "nashors": 0.0177,
-    "dusk_and_dawn": 0.0052,
-    "rageblade": 0.0001,
-    "runaans": 0.0001
-   },
-   "aug_pick": {
-    "marksmage": 0.0211,
-    "dual_wield": 0.0011,
-    "forged_by_the_master": 0.036,
-    "light_em_up": 0.0052
-   },
-   "vs_usual_best": {
-    "mean": -22.991398018257257,
-    "p95": -10.764981201565249,
-    "p95_lo": -11.984176233322986,
-    "p95_hi": -7.4843260188087735,
-    "p50": -23.434777558369145,
-    "p5": -38.01382778126964,
-    "win_share": 0.0,
-    "n": 120,
-    "top_situations": {
-     "hp": 5611.37,
-     "armor": 147.99,
-     "mr": 96.78,
-     "phys": 0.57,
-     "cc": 1.87,
-     "size": 3.0
-    },
-    "all_situations": {
-     "hp": 4577.17,
-     "armor": 143.2,
-     "mr": 86.04,
-     "phys": 0.52,
-     "cc": 1.82,
-     "size": 3.0
-    }
-   },
-   "raw": {
-    "dps": 1123.1033333333332,
-    "damage": 11506.6,
-    "alive": 10.218,
-    "healing": 531.35,
-    "shielding": 244.83333333333334,
-    "heal_shield_out": 298.43333333333334,
-    "mitigated": 2102.016666666667
-   },
-   "theme": null,
-   "approx_augments": [],
-   "job_loss": null
-  },
-  "only:master_of_duality|marksmage+master_of_duality": {
-   "items": [
-    "berserkers",
-    "botrk",
-    "nashors",
-    "dusk_and_dawn",
-    "rageblade",
-    "runaans"
-   ],
-   "augments": [
-    "master_of_duality",
-    "dual_wield",
-    "forged_by_the_master",
-    "light_em_up"
-   ],
-   "anvils": [
-    "shard_g_lethality",
-    "shard_g_swift"
-   ],
-   "names": {
-    "items": [
-     "Berserker's Greaves",
-     "Blade of The Ruined King",
-     "Nashor's Tooth",
-     "Dusk and Dawn",
-     "Guinsoo's Rageblade",
-     "Runaan's Hurricane"
-    ],
-    "augments": [
-     "Master of Duality",
-     "Dual Wield",
-     "Forged By The Master",
-     "Light 'Em Up!"
-    ],
-    "anvils": [
-     "Lethality shard (Gold)",
-     "Swiftness shard (Gold)"
-    ]
-   },
-   "off_meta_items": [
-    "botrk",
-    "nashors",
-    "dusk_and_dawn",
-    "rageblade",
-    "runaans"
-   ],
-   "item_share": {
-    "berserkers": 0,
-    "botrk": 0.0008,
-    "nashors": 0.0177,
-    "dusk_and_dawn": 0.0052,
-    "rageblade": 0.0001,
-    "runaans": 0.0001
-   },
-   "aug_pick": {
-    "master_of_duality": 0.0094,
-    "dual_wield": 0.0011,
-    "forged_by_the_master": 0.036,
-    "light_em_up": 0.0052
-   },
-   "vs_usual_best": {
-    "mean": -11.652206825711032,
-    "p95": 4.942306409657848,
-    "p95_lo": 1.2661195779601453,
-    "p95_hi": 11.597915378500145,
-    "p50": -12.954422137818778,
-    "p5": -28.273313528005218,
-    "win_share": 0.16666666666666666,
-    "n": 120,
-    "top_situations": {
-     "hp": 5136.37,
-     "armor": 152.96,
-     "mr": 87.74,
-     "phys": 0.7,
-     "cc": 2.0,
-     "size": 3.0
-    },
-    "all_situations": {
-     "hp": 4577.17,
-     "armor": 143.2,
-     "mr": 86.04,
-     "phys": 0.52,
-     "cc": 1.82,
-     "size": 3.0
-    }
-   },
-   "raw": {
-    "dps": 1287.7016666666668,
-    "damage": 13235.55,
-    "alive": 10.227833333333333,
-    "healing": 490.8833333333333,
-    "shielding": 263.5,
-    "heal_shield_out": 396.1166666666667,
-    "mitigated": 2109.9166666666665
-   },
-   "theme": null,
-   "approx_augments": [],
-   "job_loss": null
-  },
-  "style:ap": {
-   "items": [
-    "sorcerers",
-    "lich_bane",
-    "liandrys",
-    "blackfire",
+    "manamune",
     "void_staff",
     "shadowflame"
    ],
    "augments": [
+    "adapt",
     "forged_by_the_master",
-    "cruelty",
-    "ultimate_awakening",
-    "overloaded"
+    "eureka",
+    "goldrend"
    ],
    "anvils": [
     "shard_g_mpen",
-    "shard_g_ap"
+    "shard_g_mpen"
    ],
    "names": {
     "items": [
      "Sorcerer's Shoes",
-     "Lich Bane",
      "Liandry's Torment",
      "Blackfire Torch",
+     "Manamune",
      "Void Staff",
      "Shadowflame"
     ],
     "augments": [
+     "ADAPt",
      "Forged By The Master",
-     "Cruelty",
-     "Ultimate Awakening",
-     "Overloaded"
+     "Eureka",
+     "Goldrend"
     ],
     "anvils": [
      "Magic Penetration shard (Gold)",
-     "Ability Power shard (Gold)"
+     "Magic Penetration shard (Gold)"
     ]
    },
    "off_meta_items": [
-    "lich_bane"
+    "manamune"
    ],
    "item_share": {
     "sorcerers": 0,
-    "lich_bane": 0.0149,
     "liandrys": 0.46,
     "blackfire": 0.4244,
+    "manamune": 0.0173,
     "void_staff": 0.3726,
     "shadowflame": 0.8338
    },
    "aug_pick": {
+    "adapt": 0.0901,
     "forged_by_the_master": 0.036,
-    "cruelty": 0.0155,
-    "ultimate_awakening": 0.0213,
-    "overloaded": 0.0453
-   },
-   "vs_usual_best": null,
-   "raw": {
-    "dps": 1466.6433333333334,
-    "damage": 14247.066666666668,
-    "alive": 9.716833333333334,
-    "healing": 0.0,
-    "shielding": 587.8833333333333,
-    "heal_shield_out": 807.7,
-    "mitigated": 2354.766666666667
-   },
-   "theme": null,
-   "approx_augments": [],
-   "job_loss": null
-  },
-  "style:onhit": {
-   "items": [
-    "berserkers",
-    "terminus",
-    "botrk",
-    "dusk_and_dawn",
-    "nashors",
-    "rageblade"
-   ],
-   "augments": [
-    "forged_by_the_master",
-    "dual_wield",
-    "light_em_up",
-    "master_of_duality"
-   ],
-   "anvils": [
-    "shard_g_as",
-    "shard_g_swift"
-   ],
-   "names": {
-    "items": [
-     "Berserker's Greaves",
-     "Terminus",
-     "Blade of The Ruined King",
-     "Dusk and Dawn",
-     "Nashor's Tooth",
-     "Guinsoo's Rageblade"
-    ],
-    "augments": [
-     "Forged By The Master",
-     "Dual Wield",
-     "Light 'Em Up!",
-     "Master of Duality"
-    ],
-    "anvils": [
-     "Attack Speed shard (Gold)",
-     "Swiftness shard (Gold)"
-    ]
-   },
-   "off_meta_items": [
-    "terminus",
-    "botrk",
-    "dusk_and_dawn",
-    "nashors",
-    "rageblade"
-   ],
-   "item_share": {
-    "berserkers": 0,
-    "terminus": 0.0001,
-    "botrk": 0.0008,
-    "dusk_and_dawn": 0.0052,
-    "nashors": 0.0177,
-    "rageblade": 0.0001
-   },
-   "aug_pick": {
-    "forged_by_the_master": 0.036,
-    "dual_wield": 0.0011,
-    "light_em_up": 0.0052,
-    "master_of_duality": 0.0094
+    "eureka": 0.1608,
+    "goldrend": 0.0183
    },
    "vs_usual_best": {
-    "mean": -24.307278301012843,
-    "p95": -11.03964098728496,
-    "p95_lo": -12.023325404741813,
-    "p95_hi": -2.4114477519653676,
-    "p50": -25.411357961457202,
-    "p5": -38.61305361305361,
-    "win_share": 0.016666666666666666,
-    "n": 120,
-    "top_situations": {
-     "hp": 5136.37,
-     "armor": 152.96,
-     "mr": 87.74,
-     "phys": 0.7,
-     "cc": 2.0,
-     "size": 3.0
-    },
-    "all_situations": {
-     "hp": 4577.17,
-     "armor": 143.2,
-     "mr": 86.04,
-     "phys": 0.52,
-     "cc": 1.82,
-     "size": 3.0
-    }
-   },
-   "raw": {
-    "dps": 1101.43,
-    "damage": 10987.466666666667,
-    "alive": 9.939,
-    "healing": 333.71666666666664,
-    "shielding": 261.46666666666664,
-    "heal_shield_out": 386.25,
-    "mitigated": 2030.1666666666667
-   },
-   "theme": null,
-   "approx_augments": [],
-   "job_loss": null,
-   "verdict": "close"
-  },
-  "style:crit": {
-   "items": [
-    "berserkers",
-    "botrk",
-    "lord_dominiks",
-    "yuntal",
-    "infinity_edge",
-    "runaans"
-   ],
-   "augments": [
-    "dual_wield",
-    "forged_by_the_master",
-    "tap_dancer",
-    "light_em_up"
-   ],
-   "anvils": [
-    "shard_g_lethality",
-    "shard_g_lethality"
-   ],
-   "names": {
-    "items": [
-     "Berserker's Greaves",
-     "Blade of The Ruined King",
-     "Lord Dominik's Regards",
-     "Yun Tal Wildarrows",
-     "Infinity Edge",
-     "Runaan's Hurricane"
-    ],
-    "augments": [
-     "Dual Wield",
-     "Forged By The Master",
-     "Tap Dancer",
-     "Light 'Em Up!"
-    ],
-    "anvils": [
-     "Lethality shard (Gold)",
-     "Lethality shard (Gold)"
-    ]
-   },
-   "off_meta_items": [
-    "botrk",
-    "lord_dominiks",
-    "yuntal",
-    "infinity_edge",
-    "runaans"
-   ],
-   "item_share": {
-    "berserkers": 0,
-    "botrk": 0.0008,
-    "lord_dominiks": 0.0002,
-    "yuntal": 0,
-    "infinity_edge": 0.0049,
-    "runaans": 0.0001
-   },
-   "aug_pick": {
-    "dual_wield": 0.0011,
-    "forged_by_the_master": 0.036,
-    "tap_dancer": 0.0012,
-    "light_em_up": 0.0052
-   },
-   "vs_usual_best": {
-    "mean": -1.7556446045299263,
-    "p95": 16.758813814891926,
-    "p95_lo": 14.520149563772344,
-    "p95_hi": 18.780773739742074,
-    "p50": -3.026412325752015,
-    "p5": -22.43970835670218,
-    "win_share": 0.43333333333333335,
-    "n": 120,
-    "top_situations": {
-     "hp": 5611.37,
-     "armor": 147.99,
-     "mr": 96.78,
-     "phys": 0.57,
-     "cc": 1.87,
-     "size": 3.0
-    },
-    "all_situations": {
-     "hp": 4577.17,
-     "armor": 143.2,
-     "mr": 86.04,
-     "phys": 0.52,
-     "cc": 1.82,
-     "size": 3.0
-    }
-   },
-   "raw": {
-    "dps": 1431.9883333333335,
-    "damage": 15086.4,
-    "alive": 10.488,
-    "healing": 804.4333333333333,
-    "shielding": 180.66666666666666,
-    "heal_shield_out": 202.7,
-    "mitigated": 1996.4333333333334
-   },
-   "theme": null,
-   "approx_augments": [],
-   "job_loss": null,
-   "verdict": "high-ceiling"
-  },
-  "style:lethality": {
-   "items": [
-    "berserkers",
-    "lord_dominiks",
-    "umbral_glaive",
-    "profane_hydra",
-    "collector",
-    "seryldas"
-   ],
-   "augments": [
-    "forged_by_the_master",
-    "dual_wield",
-    "zealot",
-    "twin_fire"
-   ],
-   "anvils": [
-    "shard_g_as",
-    "shard_g_ad"
-   ],
-   "names": {
-    "items": [
-     "Berserker's Greaves",
-     "Lord Dominik's Regards",
-     "Umbral Glaive",
-     "Profane Hydra",
-     "The Collector",
-     "Serylda's Grudge"
-    ],
-    "augments": [
-     "Forged By The Master",
-     "Dual Wield",
-     "Zealot",
-     "Twin Fire"
-    ],
-    "anvils": [
-     "Attack Speed shard (Gold)",
-     "Attack Damage shard (Gold)"
-    ]
-   },
-   "off_meta_items": [
-    "lord_dominiks",
-    "umbral_glaive",
-    "profane_hydra",
-    "collector",
-    "seryldas"
-   ],
-   "item_share": {
-    "berserkers": 0,
-    "lord_dominiks": 0.0002,
-    "umbral_glaive": 0,
-    "profane_hydra": 0,
-    "collector": 0.0012,
-    "seryldas": 0
-   },
-   "aug_pick": {
-    "forged_by_the_master": 0.036,
-    "dual_wield": 0.0011,
-    "zealot": 0.0222,
-    "twin_fire": 0.0876
-   },
-   "vs_usual_best": {
-    "mean": -39.00197772144474,
-    "p95": -29.584748379129355,
-    "p95_lo": -31.647339419360144,
-    "p95_hi": -25.846033606877693,
-    "p50": -39.14542104950377,
-    "p5": -50.069694505749794,
+    "mean": -9.24498469792301,
+    "p95": -4.5438121047877145,
+    "p95_lo": -5.8210883255288115,
+    "p95_hi": -4.314484895429905,
+    "p50": -9.208484221417478,
+    "p5": -14.44521981856245,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 4726.44,
-     "armor": 127.5,
-     "mr": 89.88,
-     "phys": 0.43,
-     "cc": 1.93,
-     "size": 3.0
-    },
-    "all_situations": {
-     "hp": 4577.17,
-     "armor": 143.2,
-     "mr": 86.04,
-     "phys": 0.52,
-     "cc": 1.82,
-     "size": 3.0
-    }
-   },
-   "raw": {
-    "dps": 887.2916666666666,
-    "damage": 7833.066666666667,
-    "alive": 8.832500000000001,
-    "healing": 0.0,
-    "shielding": 178.9,
-    "heal_shield_out": 202.41666666666666,
-    "mitigated": 1610.9
-   },
-   "theme": null,
-   "approx_augments": [],
-   "job_loss": null,
-   "verdict": "behind"
-  },
-  "style:fighter": {
-   "items": [
-    "berserkers",
-    "botrk",
-    "trinity",
-    "titanic",
-    "black_cleaver",
-    "hexplate"
-   ],
-   "augments": [
-    "forged_by_the_master",
-    "dual_wield",
-    "light_em_up",
-    "ethereal_weapon"
-   ],
-   "anvils": [
-    "shard_g_as",
-    "shard_g_lethality"
-   ],
-   "names": {
-    "items": [
-     "Berserker's Greaves",
-     "Blade of The Ruined King",
-     "Trinity Force",
-     "Titanic Hydra",
-     "Black Cleaver",
-     "Experimental Hexplate"
-    ],
-    "augments": [
-     "Forged By The Master",
-     "Dual Wield",
-     "Light 'Em Up!",
-     "Ethereal Weapon"
-    ],
-    "anvils": [
-     "Attack Speed shard (Gold)",
-     "Lethality shard (Gold)"
-    ]
-   },
-   "off_meta_items": [
-    "botrk",
-    "trinity",
-    "titanic",
-    "black_cleaver",
-    "hexplate"
-   ],
-   "item_share": {
-    "berserkers": 0,
-    "botrk": 0.0008,
-    "trinity": 0,
-    "titanic": 0,
-    "black_cleaver": 0,
-    "hexplate": 0
-   },
-   "aug_pick": {
-    "forged_by_the_master": 0.036,
-    "dual_wield": 0.0011,
-    "light_em_up": 0.0052,
-    "ethereal_weapon": 0.0396
-   },
-   "vs_usual_best": {
-    "mean": -44.15179595405983,
-    "p95": -34.75841356770603,
-    "p95_lo": -36.183552324418066,
-    "p95_hi": -31.26332794830371,
-    "p50": -44.91713428161294,
-    "p5": -54.807692307692314,
-    "win_share": 0.0,
-    "n": 120,
-    "top_situations": {
-     "hp": 5119.99,
-     "armor": 123.42,
-     "mr": 86.64,
+     "hp": 6093.75,
+     "armor": 162.69,
+     "mr": 91.4,
      "phys": 0.4,
      "cc": 1.73,
      "size": 3.0
@@ -1252,33 +379,32 @@
     }
    },
    "raw": {
-    "dps": 813.84,
-    "damage": 8698.983333333334,
-    "alive": 10.679499999999999,
-    "healing": 298.05,
-    "shielding": 186.96666666666667,
-    "heal_shield_out": 210.8,
-    "mitigated": 2612.2833333333333
+    "dps": 1160.6133333333335,
+    "damage": 12224.083333333334,
+    "alive": 10.530333333333335,
+    "healing": 25.766666666666666,
+    "shielding": 352.8833333333333,
+    "heal_shield_out": 566.1166666666667,
+    "mitigated": 2025.7166666666667
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": null,
-   "verdict": "behind"
+   "job_loss": null
   },
-  "style:tank": {
+  "only:purist_caster|adapt+purist_caster": {
    "items": [
     "sorcerers",
-    "blackfire",
     "liandrys",
-    "bloodletters",
-    "riftmaker",
-    "abyssal_mask"
+    "blackfire",
+    "manamune",
+    "void_staff",
+    "shadowflame"
    ],
    "augments": [
+    "purist_caster",
     "forged_by_the_master",
-    "cruelty",
-    "overloaded",
-    "ok_boomerang"
+    "eureka",
+    "goldrend"
    ],
    "anvils": [
     "shard_g_mpen",
@@ -1287,17 +413,17 @@
    "names": {
     "items": [
      "Sorcerer's Shoes",
-     "Blackfire Torch",
      "Liandry's Torment",
-     "Bloodletter's Curse",
-     "Riftmaker",
-     "Abyssal Mask"
+     "Blackfire Torch",
+     "Manamune",
+     "Void Staff",
+     "Shadowflame"
     ],
     "augments": [
+     "Purist - Caster",
      "Forged By The Master",
-     "Cruelty",
-     "Overloaded",
-     "Ok Boomerang"
+     "Eureka",
+     "Goldrend"
     ],
     "anvils": [
      "Magic Penetration shard (Gold)",
@@ -1305,38 +431,36 @@
     ]
    },
    "off_meta_items": [
-    "bloodletters",
-    "riftmaker",
-    "abyssal_mask"
+    "manamune"
    ],
    "item_share": {
     "sorcerers": 0,
-    "blackfire": 0.4244,
     "liandrys": 0.46,
-    "bloodletters": 0.0062,
-    "riftmaker": 0.0081,
-    "abyssal_mask": 0.0002
+    "blackfire": 0.4244,
+    "manamune": 0.0173,
+    "void_staff": 0.3726,
+    "shadowflame": 0.8338
    },
    "aug_pick": {
+    "purist_caster": 0.0786,
     "forged_by_the_master": 0.036,
-    "cruelty": 0.0155,
-    "overloaded": 0.0453,
-    "ok_boomerang": 0.0042
+    "eureka": 0.1608,
+    "goldrend": 0.0183
    },
    "vs_usual_best": {
-    "mean": -29.229140131741314,
-    "p95": -23.36990595611286,
-    "p95_lo": -24.951088285644406,
-    "p95_hi": -22.540135569033183,
-    "p50": -29.654721578415643,
-    "p5": -33.90155708065825,
+    "mean": -19.059544516515434,
+    "p95": -14.153963414634152,
+    "p95_lo": -15.202648151138376,
+    "p95_hi": -13.49519560741249,
+    "p50": -19.14855235861821,
+    "p5": -24.759108011379283,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 5992.26,
-     "armor": 167.49,
-     "mr": 91.78,
-     "phys": 0.53,
+     "hp": 4949.73,
+     "armor": 133.95,
+     "mr": 84.93,
+     "phys": 0.3,
      "cc": 1.93,
      "size": 3.0
     },
@@ -1350,13 +474,886 @@
     }
    },
    "raw": {
-    "dps": 1038.0733333333333,
-    "damage": 11526.933333333332,
-    "alive": 11.095,
-    "healing": 297.2,
-    "shielding": 278.8833333333333,
-    "heal_shield_out": 374.8666666666667,
-    "mitigated": 3384.9333333333334
+    "dps": 1034.9833333333333,
+    "damage": 10817.766666666666,
+    "alive": 10.446666666666665,
+    "healing": 25.533333333333335,
+    "shielding": 308.1,
+    "heal_shield_out": 432.43333333333334,
+    "mitigated": 1960.5333333333333
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": null
+  },
+  "fun:marksmage+master_of_duality": {
+   "items": [
+    "berserkers",
+    "dusk_and_dawn",
+    "lord_dominiks",
+    "nashors",
+    "runaans",
+    "botrk"
+   ],
+   "augments": [
+    "marksmage",
+    "master_of_duality",
+    "forged_by_the_master",
+    "dual_wield"
+   ],
+   "anvils": [
+    "shard_g_as",
+    "shard_g_might"
+   ],
+   "names": {
+    "items": [
+     "Berserker's Greaves",
+     "Dusk and Dawn",
+     "Lord Dominik's Regards",
+     "Nashor's Tooth",
+     "Runaan's Hurricane",
+     "Blade of The Ruined King"
+    ],
+    "augments": [
+     "Marksmage",
+     "Master of Duality",
+     "Forged By The Master",
+     "Dual Wield"
+    ],
+    "anvils": [
+     "Attack Speed shard (Gold)",
+     "Might shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "dusk_and_dawn",
+    "lord_dominiks",
+    "nashors",
+    "runaans",
+    "botrk"
+   ],
+   "item_share": {
+    "berserkers": 0,
+    "dusk_and_dawn": 0.0052,
+    "lord_dominiks": 0.0002,
+    "nashors": 0.0177,
+    "runaans": 0.0001,
+    "botrk": 0.0008
+   },
+   "aug_pick": {
+    "marksmage": 0.0211,
+    "master_of_duality": 0.0094,
+    "forged_by_the_master": 0.036,
+    "dual_wield": 0.0011
+   },
+   "vs_usual_best": {
+    "mean": 14.410031577979401,
+    "p95": 38.699186991869915,
+    "p95_lo": 34.87786451775372,
+    "p95_hi": 46.80509962592563,
+    "p50": 14.363124560168883,
+    "p5": -19.626309048444213,
+    "win_share": 0.7666666666666667,
+    "n": 120,
+    "top_situations": {
+     "hp": 5889.01,
+     "armor": 160.72,
+     "mr": 95.35,
+     "phys": 0.57,
+     "cc": 2.13,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4577.17,
+     "armor": 143.2,
+     "mr": 86.04,
+     "phys": 0.52,
+     "cc": 1.82,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 1457.605,
+    "damage": 17627.05,
+    "alive": 11.972166666666668,
+    "healing": 920.3,
+    "shielding": 267.3666666666667,
+    "heal_shield_out": 372.15,
+    "mitigated": 2330.95
+   },
+   "theme": {
+    "without": [
+     "forged_by_the_master",
+     "dual_wield",
+     "master_of_duality",
+     "marksmage"
+    ],
+    "adds": 0.0
+   },
+   "approx_augments": [],
+   "job_loss": null,
+   "verdict": "high-ceiling, theme unused"
+  },
+  "only:marksmage|marksmage+master_of_duality": {
+   "items": [
+    "berserkers",
+    "dusk_and_dawn",
+    "lord_dominiks",
+    "nashors",
+    "runaans",
+    "botrk"
+   ],
+   "augments": [
+    "marksmage",
+    "forged_by_the_master",
+    "dual_wield",
+    "light_em_up"
+   ],
+   "anvils": [
+    "shard_g_as",
+    "shard_g_might"
+   ],
+   "names": {
+    "items": [
+     "Berserker's Greaves",
+     "Dusk and Dawn",
+     "Lord Dominik's Regards",
+     "Nashor's Tooth",
+     "Runaan's Hurricane",
+     "Blade of The Ruined King"
+    ],
+    "augments": [
+     "Marksmage",
+     "Forged By The Master",
+     "Dual Wield",
+     "Light 'Em Up!"
+    ],
+    "anvils": [
+     "Attack Speed shard (Gold)",
+     "Might shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "dusk_and_dawn",
+    "lord_dominiks",
+    "nashors",
+    "runaans",
+    "botrk"
+   ],
+   "item_share": {
+    "berserkers": 0,
+    "dusk_and_dawn": 0.0052,
+    "lord_dominiks": 0.0002,
+    "nashors": 0.0177,
+    "runaans": 0.0001,
+    "botrk": 0.0008
+   },
+   "aug_pick": {
+    "marksmage": 0.0211,
+    "forged_by_the_master": 0.036,
+    "dual_wield": 0.0011,
+    "light_em_up": 0.0052
+   },
+   "vs_usual_best": {
+    "mean": -20.656589855128985,
+    "p95": -8.3288471891102,
+    "p95_lo": -9.367127261623033,
+    "p95_hi": -2.573781743308168,
+    "p50": -19.54603785691369,
+    "p5": -38.59580565324997,
+    "win_share": 0.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 5815.29,
+     "armor": 142.56,
+     "mr": 92.63,
+     "phys": 0.37,
+     "cc": 1.93,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4577.17,
+     "armor": 143.2,
+     "mr": 86.04,
+     "phys": 0.52,
+     "cc": 1.82,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 1010.715,
+    "damage": 11439.233333333334,
+    "alive": 11.279833333333332,
+    "healing": 592.7166666666667,
+    "shielding": 238.85,
+    "heal_shield_out": 292.55,
+    "mitigated": 2130.75
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": null
+  },
+  "only:master_of_duality|marksmage+master_of_duality": {
+   "items": [
+    "berserkers",
+    "dusk_and_dawn",
+    "lord_dominiks",
+    "nashors",
+    "runaans",
+    "botrk"
+   ],
+   "augments": [
+    "master_of_duality",
+    "forged_by_the_master",
+    "dual_wield",
+    "light_em_up"
+   ],
+   "anvils": [
+    "shard_g_as",
+    "shard_g_might"
+   ],
+   "names": {
+    "items": [
+     "Berserker's Greaves",
+     "Dusk and Dawn",
+     "Lord Dominik's Regards",
+     "Nashor's Tooth",
+     "Runaan's Hurricane",
+     "Blade of The Ruined King"
+    ],
+    "augments": [
+     "Master of Duality",
+     "Forged By The Master",
+     "Dual Wield",
+     "Light 'Em Up!"
+    ],
+    "anvils": [
+     "Attack Speed shard (Gold)",
+     "Might shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "dusk_and_dawn",
+    "lord_dominiks",
+    "nashors",
+    "runaans",
+    "botrk"
+   ],
+   "item_share": {
+    "berserkers": 0,
+    "dusk_and_dawn": 0.0052,
+    "lord_dominiks": 0.0002,
+    "nashors": 0.0177,
+    "runaans": 0.0001,
+    "botrk": 0.0008
+   },
+   "aug_pick": {
+    "master_of_duality": 0.0094,
+    "forged_by_the_master": 0.036,
+    "dual_wield": 0.0011,
+    "light_em_up": 0.0052
+   },
+   "vs_usual_best": {
+    "mean": -15.524914385262798,
+    "p95": 0.3047802374077646,
+    "p95_lo": -1.571815718157188,
+    "p95_hi": 3.689087165408367,
+    "p50": -15.42973523421589,
+    "p5": -35.83617747440273,
+    "win_share": 0.06666666666666667,
+    "n": 120,
+    "top_situations": {
+     "hp": 5985.78,
+     "armor": 140.58,
+     "mr": 91.73,
+     "phys": 0.43,
+     "cc": 2.07,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4577.17,
+     "armor": 143.2,
+     "mr": 86.04,
+     "phys": 0.52,
+     "cc": 1.82,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 1075.995,
+    "damage": 12126.766666666666,
+    "alive": 11.211166666666665,
+    "healing": 552.5166666666667,
+    "shielding": 259.1666666666667,
+    "heal_shield_out": 357.81666666666666,
+    "mitigated": 2141.55
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": null
+  },
+  "style:ap": {
+   "items": [
+    "sorcerers",
+    "liandrys",
+    "blackfire",
+    "void_staff",
+    "manamune",
+    "shadowflame"
+   ],
+   "augments": [
+    "forged_by_the_master",
+    "ultimate_awakening",
+    "goldrend",
+    "infernal_conduit"
+   ],
+   "anvils": [
+    "shard_g_mpen",
+    "shard_g_mpen"
+   ],
+   "names": {
+    "items": [
+     "Sorcerer's Shoes",
+     "Liandry's Torment",
+     "Blackfire Torch",
+     "Void Staff",
+     "Manamune",
+     "Shadowflame"
+    ],
+    "augments": [
+     "Forged By The Master",
+     "Ultimate Awakening",
+     "Goldrend",
+     "Infernal Conduit"
+    ],
+    "anvils": [
+     "Magic Penetration shard (Gold)",
+     "Magic Penetration shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "manamune"
+   ],
+   "item_share": {
+    "sorcerers": 0,
+    "liandrys": 0.46,
+    "blackfire": 0.4244,
+    "void_staff": 0.3726,
+    "manamune": 0.0173,
+    "shadowflame": 0.8338
+   },
+   "aug_pick": {
+    "forged_by_the_master": 0.036,
+    "ultimate_awakening": 0.0213,
+    "goldrend": 0.0183,
+    "infernal_conduit": 0.0794
+   },
+   "vs_usual_best": null,
+   "raw": {
+    "dps": 1279.025,
+    "damage": 13720.45,
+    "alive": 10.727333333333332,
+    "healing": 26.05,
+    "shielding": 501.4166666666667,
+    "heal_shield_out": 716.3166666666667,
+    "mitigated": 2245.733333333333
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": null
+  },
+  "style:onhit": {
+   "items": [
+    "berserkers",
+    "dusk_and_dawn",
+    "nashors",
+    "rageblade",
+    "runaans",
+    "botrk"
+   ],
+   "augments": [
+    "forged_by_the_master",
+    "marksmage",
+    "master_of_duality",
+    "dual_wield"
+   ],
+   "anvils": [
+    "shard_g_lethality",
+    "shard_g_swift"
+   ],
+   "names": {
+    "items": [
+     "Berserker's Greaves",
+     "Dusk and Dawn",
+     "Nashor's Tooth",
+     "Guinsoo's Rageblade",
+     "Runaan's Hurricane",
+     "Blade of The Ruined King"
+    ],
+    "augments": [
+     "Forged By The Master",
+     "Marksmage",
+     "Master of Duality",
+     "Dual Wield"
+    ],
+    "anvils": [
+     "Lethality shard (Gold)",
+     "Swiftness shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "dusk_and_dawn",
+    "nashors",
+    "rageblade",
+    "runaans",
+    "botrk"
+   ],
+   "item_share": {
+    "berserkers": 0,
+    "dusk_and_dawn": 0.0052,
+    "nashors": 0.0177,
+    "rageblade": 0.0001,
+    "runaans": 0.0001,
+    "botrk": 0.0008
+   },
+   "aug_pick": {
+    "forged_by_the_master": 0.036,
+    "marksmage": 0.0211,
+    "master_of_duality": 0.0094,
+    "dual_wield": 0.0011
+   },
+   "vs_usual_best": {
+    "mean": 15.099821347786904,
+    "p95": 41.9602529358627,
+    "p95_lo": 37.59437199725464,
+    "p95_hi": 42.87752875010493,
+    "p50": 12.107765451664033,
+    "p5": -13.71204701273262,
+    "win_share": 0.8333333333333334,
+    "n": 120,
+    "top_situations": {
+     "hp": 4953.25,
+     "armor": 127.4,
+     "mr": 88.72,
+     "phys": 0.63,
+     "cc": 2.07,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4577.17,
+     "armor": 143.2,
+     "mr": 86.04,
+     "phys": 0.52,
+     "cc": 1.82,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 1466.7016666666668,
+    "damage": 17598.25,
+    "alive": 11.907666666666668,
+    "healing": 897.3166666666667,
+    "shielding": 273.1333333333333,
+    "heal_shield_out": 420.98333333333335,
+    "mitigated": 2323.483333333333
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": null,
+   "verdict": "tech"
+  },
+  "style:crit": {
+   "items": [
+    "berserkers",
+    "botrk",
+    "lord_dominiks",
+    "runaans",
+    "yuntal",
+    "infinity_edge"
+   ],
+   "augments": [
+    "dual_wield",
+    "forged_by_the_master",
+    "tap_dancer",
+    "typhoon"
+   ],
+   "anvils": [
+    "shard_g_lethality",
+    "shard_g_lethality"
+   ],
+   "names": {
+    "items": [
+     "Berserker's Greaves",
+     "Blade of The Ruined King",
+     "Lord Dominik's Regards",
+     "Runaan's Hurricane",
+     "Yun Tal Wildarrows",
+     "Infinity Edge"
+    ],
+    "augments": [
+     "Dual Wield",
+     "Forged By The Master",
+     "Tap Dancer",
+     "Typhoon"
+    ],
+    "anvils": [
+     "Lethality shard (Gold)",
+     "Lethality shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "botrk",
+    "lord_dominiks",
+    "runaans",
+    "yuntal",
+    "infinity_edge"
+   ],
+   "item_share": {
+    "berserkers": 0,
+    "botrk": 0.0008,
+    "lord_dominiks": 0.0002,
+    "runaans": 0.0001,
+    "yuntal": 0,
+    "infinity_edge": 0.0049
+   },
+   "aug_pick": {
+    "dual_wield": 0.0011,
+    "forged_by_the_master": 0.036,
+    "tap_dancer": 0.0012,
+    "typhoon": 0.0037
+   },
+   "vs_usual_best": {
+    "mean": 10.561917607975953,
+    "p95": 32.04202759063202,
+    "p95_lo": 27.038591958663005,
+    "p95_hi": 39.29987928953267,
+    "p50": 10.669975186104196,
+    "p5": -15.14914680213626,
+    "win_share": 0.75,
+    "n": 120,
+    "top_situations": {
+     "hp": 5645.11,
+     "armor": 129.86,
+     "mr": 90.71,
+     "phys": 0.57,
+     "cc": 1.93,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4577.17,
+     "armor": 143.2,
+     "mr": 86.04,
+     "phys": 0.52,
+     "cc": 1.82,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 1407.3783333333333,
+    "damage": 16692.35,
+    "alive": 11.828333333333335,
+    "healing": 962.85,
+    "shielding": 179.98333333333332,
+    "heal_shield_out": 203.58333333333334,
+    "mitigated": 2076.9333333333334
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": null,
+   "verdict": "high-ceiling"
+  },
+  "style:lethality": {
+   "items": [
+    "berserkers",
+    "botrk",
+    "seryldas",
+    "collector",
+    "profane_hydra",
+    "hubris"
+   ],
+   "augments": [
+    "dual_wield",
+    "zealot",
+    "forged_by_the_master",
+    "goldrend"
+   ],
+   "anvils": [
+    "shard_g_lethality",
+    "shard_g_as"
+   ],
+   "names": {
+    "items": [
+     "Berserker's Greaves",
+     "Blade of The Ruined King",
+     "Serylda's Grudge",
+     "The Collector",
+     "Profane Hydra",
+     "Hubris"
+    ],
+    "augments": [
+     "Dual Wield",
+     "Zealot",
+     "Forged By The Master",
+     "Goldrend"
+    ],
+    "anvils": [
+     "Lethality shard (Gold)",
+     "Attack Speed shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "botrk",
+    "seryldas",
+    "collector",
+    "profane_hydra",
+    "hubris"
+   ],
+   "item_share": {
+    "berserkers": 0,
+    "botrk": 0.0008,
+    "seryldas": 0,
+    "collector": 0.0012,
+    "profane_hydra": 0,
+    "hubris": 0.0004
+   },
+   "aug_pick": {
+    "dual_wield": 0.0011,
+    "zealot": 0.0222,
+    "forged_by_the_master": 0.036,
+    "goldrend": 0.0183
+   },
+   "vs_usual_best": {
+    "mean": -42.07080225861039,
+    "p95": -31.05696636925188,
+    "p95_lo": -34.43297238311088,
+    "p95_hi": -29.51370926021728,
+    "p50": -43.25157879277427,
+    "p5": -50.95333481712294,
+    "win_share": 0.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 4675.31,
+     "armor": 121.7,
+     "mr": 73.34,
+     "phys": 0.53,
+     "cc": 1.8,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4577.17,
+     "armor": 143.2,
+     "mr": 86.04,
+     "phys": 0.52,
+     "cc": 1.82,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 737.89,
+    "damage": 7735.516666666666,
+    "alive": 10.4925,
+    "healing": 368.75,
+    "shielding": 180.85,
+    "heal_shield_out": 205.71666666666667,
+    "mitigated": 1791.6
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": null,
+   "verdict": "behind"
+  },
+  "style:fighter": {
+   "items": [
+    "sorcerers",
+    "liandrys",
+    "trinity",
+    "manamune",
+    "sundered_sky",
+    "ravenous"
+   ],
+   "augments": [
+    "forged_by_the_master",
+    "goldrend",
+    "dual_wield",
+    "light_em_up"
+   ],
+   "anvils": [
+    "shard_g_mpen",
+    "shard_g_swift"
+   ],
+   "names": {
+    "items": [
+     "Sorcerer's Shoes",
+     "Liandry's Torment",
+     "Trinity Force",
+     "Manamune",
+     "Sundered Sky",
+     "Ravenous Hydra"
+    ],
+    "augments": [
+     "Forged By The Master",
+     "Goldrend",
+     "Dual Wield",
+     "Light 'Em Up!"
+    ],
+    "anvils": [
+     "Magic Penetration shard (Gold)",
+     "Swiftness shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "trinity",
+    "manamune",
+    "sundered_sky",
+    "ravenous"
+   ],
+   "item_share": {
+    "sorcerers": 0,
+    "liandrys": 0.46,
+    "trinity": 0,
+    "manamune": 0.0173,
+    "sundered_sky": 0,
+    "ravenous": 0
+   },
+   "aug_pick": {
+    "forged_by_the_master": 0.036,
+    "goldrend": 0.0183,
+    "dual_wield": 0.0011,
+    "light_em_up": 0.0052
+   },
+   "vs_usual_best": {
+    "mean": -52.50628766718258,
+    "p95": -45.189409368635445,
+    "p95_lo": -47.192143037018376,
+    "p95_hi": -44.636562027866376,
+    "p50": -53.26119402985074,
+    "p5": -58.71434153966393,
+    "win_share": 0.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 3342.93,
+     "armor": 105.68,
+     "mr": 57.55,
+     "phys": 0.47,
+     "cc": 1.87,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4577.17,
+     "armor": 143.2,
+     "mr": 86.04,
+     "phys": 0.52,
+     "cc": 1.82,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 606.4233333333334,
+    "damage": 6950.166666666667,
+    "alive": 11.482,
+    "healing": 380.98333333333335,
+    "shielding": 217.63333333333333,
+    "heal_shield_out": 253.98333333333332,
+    "mitigated": 2339.6666666666665
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": null,
+   "verdict": "behind"
+  },
+  "style:tank": {
+   "items": [
+    "sorcerers",
+    "liandrys",
+    "heartsteel",
+    "titanic",
+    "abyssal_mask",
+    "unending_despair"
+   ],
+   "augments": [
+    "forged_by_the_master",
+    "goldrend",
+    "thread_the_needle",
+    "ok_boomerang"
+   ],
+   "anvils": [
+    "shard_g_mpen",
+    "shard_g_mpen"
+   ],
+   "names": {
+    "items": [
+     "Sorcerer's Shoes",
+     "Liandry's Torment",
+     "Heartsteel",
+     "Titanic Hydra",
+     "Abyssal Mask",
+     "Unending Despair"
+    ],
+    "augments": [
+     "Forged By The Master",
+     "Goldrend",
+     "Thread the Needle",
+     "Ok Boomerang"
+    ],
+    "anvils": [
+     "Magic Penetration shard (Gold)",
+     "Magic Penetration shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "heartsteel",
+    "titanic",
+    "abyssal_mask",
+    "unending_despair"
+   ],
+   "item_share": {
+    "sorcerers": 0,
+    "liandrys": 0.46,
+    "heartsteel": 0.0011,
+    "titanic": 0,
+    "abyssal_mask": 0.0002,
+    "unending_despair": 0.0001
+   },
+   "aug_pick": {
+    "forged_by_the_master": 0.036,
+    "goldrend": 0.0183,
+    "thread_the_needle": 0.031,
+    "ok_boomerang": 0.0042
+   },
+   "vs_usual_best": {
+    "mean": -55.705411342756776,
+    "p95": -49.12423625254583,
+    "p95_lo": -51.58048181678687,
+    "p95_hi": -48.120244104573196,
+    "p50": -55.89305607129595,
+    "p5": -61.46501799968696,
+    "win_share": 0.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 3342.93,
+     "armor": 105.68,
+     "mr": 57.55,
+     "phys": 0.47,
+     "cc": 1.87,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4577.17,
+     "armor": 143.2,
+     "mr": 86.04,
+     "phys": 0.52,
+     "cc": 1.82,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 565.9583333333334,
+    "damage": 7687.3,
+    "alive": 13.6405,
+    "healing": 67.2,
+    "shielding": 207.15,
+    "heal_shield_out": 248.1,
+    "mitigated": 5184.683333333333
    },
    "theme": null,
    "approx_augments": [],
@@ -1364,5 +1361,5 @@
    "verdict": "behind"
   }
  },
- "noise_floor_p95": 11.256950730634951
+ "noise_floor_p95": 7.604961832061075
 }

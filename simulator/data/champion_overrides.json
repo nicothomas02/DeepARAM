@@ -2301,7 +2301,8 @@
     },
     "duration": 2.5
    },
-   "why": "Inspire shields an ally or Karma for 280 (+60% AP) for 2.5 s at rank 5 (spell values BaseShield 280, ShieldRatio 0.6, ShieldDuration 2.5; League wiki); the parser found no shield. The R-empowered version (Defiance) belongs to another mantra cast"
+   "ally": true,
+   "why": "Inspire shields an ally or Karma for 280 (+60% AP) for 2.5 s at rank 5 (spell values BaseShield 280, ShieldRatio 0.6, ShieldDuration 2.5; League wiki); the parser found no shield. The R-empowered version (Defiance) belongs to another mantra cast. Inspire can target an ally (wiki), so it carries ally like the parser's ally-text abilities"
   }
  },
  "Kennen": {
