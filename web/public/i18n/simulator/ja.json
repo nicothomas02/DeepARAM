@@ -195,7 +195,6 @@
  "Sign in to send builds to The Kitchen.": "The Kitchenにビルドを送るにはサインインしてください。",
  "Silver": "シルバー",
  "Simulate": "シミュレーション",
- "Simulate the fight": "戦闘をシミュレーション",
  "Simulated best build": "シミュレーション上の最適ビルド",
  "Simulated best build (PBE patch)": "シミュレーション上の最適ビルド（PBEパッチ）",
  "Simulating 2,000 fights…": "2,000回の戦闘をシミュレーション中…",
@@ -331,5 +330,10 @@
  "Health left": "残り体力",
  "Pick both teams. They start as the lineups seen most often in real games, built from the champions most often played together; Random and Randomize fill them with random champions. Each champion starts with its most popular build; open a champion's build to change it. All the champions fight one teamfight together: every kit casts, attacks, heals, shields and crowd-controls the real champions on the other side, and the fight ends when a team is down or running away. Summoner spells aren't simulated. Each matchup runs 300 times, and the replay shows a typical one.": "両チームを選んでください。最初は実際の試合で最もよく見られる編成で、最もよく一緒にプレイされるチャンピオンで構成されています。ランダムのボタンでランダムなチャンピオンを入れられます。各チャンピオンは最も人気のあるビルドで始まります。チャンピオンのビルドを開くと変更できます。全チャンピオンが1つの集団戦を一緒に戦います。各キットがスキルを使い、攻撃し、回復し、シールドを張り、相手側の実際のチャンピオンに行動妨害をかけ、どちらかのチームが倒れるか逃げると戦闘が終わります。サモナースペルはシミュレートされません。各対戦は300回実行され、リプレイはその典型的な1回を表示します。",
  "The simulator is in beta: an experiment whose results can shift as the model changes. This is one typical fight of the ones simulated, with every champion's whole kit acting at once; summoner spells aren't simulated. The champion sounds and icons belong to Riot Games. This project isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing League of Legends.": "シミュレーターはベータ版です。モデルの変更に伴い結果が変わる可能性のある実験です。これはシミュレートされた中の典型的な戦闘の1つで、各チャンピオンのキット全体が同時に動いています。サモナースペルはシミュレートされません。チャンピオンのサウンドとアイコンはRiot Gamesに帰属します。このプロジェクトはRiot Gamesの承認を受けたものではなく、Riot GamesおよびLeague of Legendsの制作・運営に公式に関わるいかなる人物の見解や意見も反映するものではありません。",
- "The simulator is in beta: an experiment whose results can shift as the model changes. This is one typical fight of the ones simulated, with every champion's whole kit acting at once; summoner spells aren't simulated. The map, champion models, animations, sounds and icons belong to Riot Games. This project isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing League of Legends.": "シミュレーターはベータ版です。モデルの変更に伴い結果が変わる可能性のある実験です。これはシミュレートされた中の典型的な戦闘の1つで、各チャンピオンのキット全体が同時に動いています。サモナースペルはシミュレートされません。マップ、チャンピオンのモデル、アニメーション、サウンド、アイコンはRiot Gamesに帰属します。このプロジェクトはRiot Gamesの承認を受けたものではなく、Riot GamesおよびLeague of Legendsの制作・運営に公式に関わるいかなる人物の見解や意見も反映するものではありません。"
+ "The simulator is in beta: an experiment whose results can shift as the model changes. This is one typical fight of the ones simulated, with every champion's whole kit acting at once; summoner spells aren't simulated. The map, champion models, animations, sounds and icons belong to Riot Games. This project isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing League of Legends.": "シミュレーターはベータ版です。モデルの変更に伴い結果が変わる可能性のある実験です。これはシミュレートされた中の典型的な戦闘の1つで、各チャンピオンのキット全体が同時に動いています。サモナースペルはシミュレートされません。マップ、チャンピオンのモデル、アニメーション、サウンド、アイコンはRiot Gamesに帰属します。このプロジェクトはRiot Gamesの承認を受けたものではなく、Riot GamesおよびLeague of Legendsの制作・運営に公式に関わるいかなる人物の見解や意見も反映するものではありません。",
+ "Settings": "設定",
+ "Fight to the ace": "全滅まで戦う",
+ "Both": "両方",
+ "Sound": "サウンド",
+ "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "オフ：チームは全滅する前に撤退することがあります。それ以外では、そのチームは全滅するまで戦い続けます。"
 }

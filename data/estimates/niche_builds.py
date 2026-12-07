@@ -17,12 +17,16 @@ out random items) are skipped.
 Played styles (Nico 2026-12-05, "AP Zeri isn't shown as a tab ... even if play rate and/or win rate are very low, should
 still have tab to show it's a thing"): a style that isn't one of the champion's archetypes (nor kin to one, as lethality
 is to AD) is also listed when real players build it, however it does: at least 2 of its legendary items each have
->= MIN_GAMES games and >= MIN_PICK of the champion's games (AramHex), and at least MIN_PLAYERS archive players built
+>= PLAYED_MIN_GAMES games on the champion (AramHex), and at least MIN_PLAYERS archive players built
 mostly that style (3+ of their legendaries, the style they built most), and at most one of its 3 most bought items is
 in an archetype's core (crit Zed's Collector and Lord Dominik's are his lethality core). Counter items alone (tank items on a marksman)
 don't make a style: few players build 3 of them. These are marked `played` (their items needn't win more); the page
 shows their share and DeepScore so a weak style reads as weak. They are page tabs only: the apps leave them out
-(lib/quick-build.ts, lib/augment-picks.ts).
+(lib/quick-build.ts, lib/augment-picks.ts). 2026-12-06 (Nico: "Under-played styles can still be shown even if extremely
+low, just not recommended as default"): the bar for showing one is noise only, PLAYED_MIN_GAMES (200) games per item and
+no share of the champion's games (it was MIN_GAMES, 1,000, and MIN_PICK, 0.5%); a played style never holds the card
+(champion-page.ts bestArch) and the page marks it few games. `--played-only`: refresh only the played entries, keeping
+the file's other entries as they are.
 
 Usage: python3 data/estimates/niche_builds.py [archive-players.json]
   The archive is the PC app's games (DEEPARAM_ARCHIVE, *.json.gz) or, when that's missing, its anonymous export
@@ -48,7 +52,8 @@ MAX_SHARE = 0.05
 MIN_HOLDERS = 20
 Z_TRIGGER = 4.0
 SKIP = {"tank"}
-MIN_PICK = 0.005
+MIN_PICK = 0.005  # the played bar before 2026-12-06, kept for the record
+PLAYED_MIN_GAMES = 200
 MIN_PLAYERS = 2
 ARCHIVE = os.environ.get("DEEPARAM_ARCHIVE", os.path.expanduser("~/deeparam-pc/archive/games"))
 PLAYERS = os.environ.get("DEEPARAM_ARCHIVE_PLAYERS", "/mnt/project-files/aramhex/archive-players.json")
@@ -188,7 +193,7 @@ def main():
                         mainb.get(key if key == "boots" else "starters", []))
         by = defaultdict(list)
         for i, (g, w) in its.items():
-            if i not in legend or g < MIN_GAMES:
+            if i not in legend or g < PLAYED_MIN_GAMES:
                 continue
             x = main_style(i, styles)
             if not x or x in known:
@@ -196,10 +201,12 @@ def main():
             lift = w / g - avg
             se = math.sqrt(avg * (1 - avg) / g)
             by[x].append({"id": i, "games": g, "win_rate": round(w / g, 4), "lift": round(lift, 4), "z": round(lift / se, 2)})
-        for x, rows in by.items():
+        for x, rows_all in by.items():
+            # niche builds rate items with MIN_GAMES games; played styles only need PLAYED_MIN_GAMES
+            rows = [r for r in rows_all if r["games"] >= MIN_GAMES]
             good = sorted([r for r in rows if r["z"] > Z_ITEM], key=lambda r: -(r["lift"] - Z_ITEM * math.sqrt(avg * (1 - avg) / r["games"])))
-            share = max(r["games"] for r in rows) / total
-            played = sorted([r for r in rows if r["games"] >= MIN_PICK * total], key=lambda r: -r["games"])
+            share = max((r["games"] for r in rows), default=0) / total
+            played = sorted(rows_all, key=lambda r: -r["games"])
             wins_more = len(good) >= 2 and share < MAX_SHARE and x not in SKIP
             # played: real players build it, whatever its win rate (Nico 2026-12-05, AP Zeri)
             is_played = not wins_more and x not in kin and len(played) >= 2 and built[ch][x] >= MIN_PLAYERS
@@ -208,6 +215,7 @@ def main():
             if is_played and any(len(c & {r["id"] for r in played[:3]}) >= 2 for c in cores):
                 continue  # already a shown build: crit Zed's Collector + Lord Dominik's sit in his lethality core
             if is_played:
+                rows = rows_all
                 # its share of the champion's legendary buys, as the page's usual builds: its most bought item's share
                 # can be the main build's (Dusk and Dawn, 83% of Xin Zhao's games, is in his on-hit core)
                 good, share = played, buys.get(x, 0)
@@ -240,7 +248,21 @@ def main():
     for v in champions.values():
         v.sort(key=lambda a: -a["lift"])
     out = {"patches": PATCHES, "method": {"min_games": MIN_GAMES, "z_item": Z_ITEM, "max_share": MAX_SHARE, "skip": sorted(SKIP),
-           "played": {"min_pick": MIN_PICK, "min_players": MIN_PLAYERS}, "trigger": {"z": Z_TRIGGER, "min_holders": MIN_HOLDERS, "archive_players": players}}, "champions": champions}
+           "played": {"min_games": PLAYED_MIN_GAMES, "min_players": MIN_PLAYERS}, "trigger": {"z": Z_TRIGGER, "min_holders": MIN_HOLDERS, "archive_players": players}}, "champions": champions}
+    if "--played-only" in sys.argv:
+        # keep every entry the file has; add the played styles it doesn't list yet
+        old = cm.load(OUT)
+        kept = old["champions"]
+        added = 0
+        for ch, v in champions.items():
+            have = {a["style"] for a in kept.get(ch, [])}
+            new = [a for a in v if a.get("played") and a["style"] not in have]
+            if new:
+                kept.setdefault(ch, []).extend(new)
+                added += len(new)
+        out["champions"] = kept
+        print(f"{added} played styles added")
+        champions = kept
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, separators=(",", ":"))
         f.write("\n")

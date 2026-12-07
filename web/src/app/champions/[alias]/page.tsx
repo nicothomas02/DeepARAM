@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- small local icons */
 import EstMark from "@/components/EstMark";
 import { cardBuyOrder } from "@/lib/engine/first-buys";
-import { leadOf, pathOf, slotPicks, swapPath } from "@/lib/style-path";
+import { leadOf, pathOf, swapPath } from "@/lib/style-path";
 import { AUGMENT_SKILLS, CHAMPION_SKILLS } from "@/lib/augment-skills";
 import { championSplit } from "@/lib/quick-build";
 import { rankUpLabels } from "@/lib/rank-ups";
@@ -26,7 +26,7 @@ import { championBrackets } from "@/lib/brackets";
 import { buildWhy } from "@/lib/why-best";
 import ChampionShowcase from "@/components/ChampionShowcase";
 import { notFound } from "next/navigation";
-import { championAliases, championSummary, champList, styleDeepScores, tierListBuildScores, type RadarAxis } from "@/lib/champions";
+import { championAliases, championSummary, champList, projectedStyleScores, styleDeepScores, tierListBuildScores, type RadarAxis } from "@/lib/champions";
 import { TfCard, TfPerf, TfStrip, TfTier, TimeframePicker } from "@/components/champion/Timeframe";
 import { historyPatches } from "@/lib/champion-history";
 import { matchesByPatch } from "@/lib/sample";
@@ -51,21 +51,21 @@ import {
 } from "@/lib/champion-tags";
 import PlaystyleBars from "@/components/champion/PlaystyleBars";
 import { pageMeta } from "@/lib/meta";
-import { LocalDate, Name, T } from "@/components/I18n";
+import { LocalDate, Name, NameWords, T } from "@/components/I18n";
 import { detailDate } from "@/lib/highlights";
 import {
   Cell,
   Head,
   ItemIcon,
   ItemName,
-  LaterItems,
   Keys,
   Panel,
   pct,
+  PickMark,
   RatedCells,
   Row,
   signed,
-  signedPts,
+  SkillCells,
   tone,
 } from "@/components/champion/Ranked";
 import ShowMore from "@/components/champion/ShowMore";
@@ -92,8 +92,10 @@ import { championAugmentStages, championEstimates } from "@/lib/estimates";
 import { augmentTiers } from "@/lib/augment-tiers";
 import { augmentScores, byScore, offeredAlone, rankedAugments } from "@/lib/champion-augments";
 import { SITUATIONS, type Situation } from "@/lib/situations";
+import { baseItem, situationalTiles } from "@/lib/situational-tiles";
+import { championPairOdds } from "@/lib/champion-pair-odds";
 import StyleTabs, { type BuildTab } from "@/components/champion/StyleTabs";
-import TipButton, { Mark } from "@/components/TipButton";
+import TipButton, { Mark, type TipPart } from "@/components/TipButton";
 import { unlocksFor } from "@/lib/unlocks";
 import { tiedWith } from "@/lib/build-plan";
 import { clashWith } from "@/lib/item-limits";
@@ -113,6 +115,8 @@ import CritPicker from "@/components/champion/CritPicker";
 import { critPool } from "@/lib/crit-amounts";
 import { damageTypes } from "@/lib/damage-types";
 import { augmentSynergy } from "@/lib/augment-synergy";
+import { DRIVER_LABEL, itemDrivers, rareWinner, timesPart, type Driver } from "@/lib/item-drivers";
+import DriverIcon from "@/components/champion/DriverIcon";
 
 const AUG_NAMES = augmentNames as Record<string, string>;
 /** A situational pick from another build tab, for the card's folded "From other styles" row. */
@@ -214,16 +218,25 @@ function ScoredCells({ r }: { r: ItemRow }) {
 const CRIT_SELL_WHY = "Sell in this order, left first, for a non-crit item";
 const CRIT_SELL_HELP =
   "Crit chance stops at 100%, so extra crit is wasted. If augments or Stat Anvils push you past 100%, sell crit items in this order, left first, and buy a non-crit item instead. From the simulator.";
-// The slots after the core are narrow: win rate sits under the item's name, DeepScore on the right.
-function LateScore({ r }: { r: ItemRow }) {
+/** How often a game offers both augments of a pair: two cards and the chance, the formula on hover or tap. */
+function PairOdds({ p, className = "cp-pair-odds" }: { p: number | null; className?: string }) {
+  if (p == null) return null;
+  // One decimal under 10%: most pairs land between 1% and 3%, and whole percents made them all look the same.
+  const n = p < 0.001 ? "<0.1%" : p < 0.1 ? `${(p * 100).toFixed(1)}%` : `${Math.round(p * 100)}%`;
   return (
-    <div className="cp-cell">
-      {r.deepScore !== undefined ? (
-        <DeepScore value={r.deepScore} edge={r.deepEdge} help={ITEM_DEEPSCORE_HELP} />
-      ) : (
-        <b>–</b>
-      )}
-    </div>
+    <TipButton
+      className={className}
+      parts={[
+        { t: "Both offered in one game: {n}", v: { n } },
+        { t: "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity." },
+      ]}
+    >
+      <svg viewBox="0 0 20 16" width="18" height="15" aria-hidden="true">
+        <rect x="1.5" y="3" width="8" height="11" rx="1.6" fill="none" stroke="currentColor" strokeWidth="1.4" transform="rotate(-10 5.5 8.5)" />
+        <rect x="10" y="2" width="8" height="11" rx="1.6" fill="none" stroke="currentColor" strokeWidth="1.4" transform="rotate(8 14 7.5)" />
+      </svg>
+      <b>{n}</b>
+    </TipButton>
   );
 }
 
@@ -356,6 +369,21 @@ export default async function ChampionPage({
   const info = p.itemInfo;
   // An item's icon alone, for the icon-only tiles (the situational grid); the tile's tip names it.
   const itemImg = (id: number) => (info[id]?.icon ? <img className="cp-icon" src={info[id].icon} alt="" width={36} height={36} loading="lazy" /> : null);
+  // Why players buy a situational item (lib/item-drivers.ts, Nico 2026-12-06): the held augments (from this
+  // champion's live pool) and lineups that go with buying it, on hover; a rarely bought item that wins a lot also
+  // carries the top one's icon. Correlation, not cause.
+  const livePool = p.augments.map((a) => a.id);
+  const driverParts = (ds: Driver[]) =>
+    ds.length
+      ? [
+          { t: "Bought more with" },
+          ...ds.flatMap((d) => [
+            "augment" in d ? { augment: d.augment, en: AUG_NAMES[d.augment] ?? "" } : { t: DRIVER_LABEL[d.kind] },
+            timesPart(d.rel),
+          ]),
+          { t: "Correlation, not cause" },
+        ]
+      : [];
   // Simulator-made panels stay off while the Simulator is a fun tool only (lib/sim-policy.ts).
   const upgrades = SIMULATOR_IN_STATS ? championUpgrades(c.alias) : null;
   const headliners = championHeadliners(c.alias);
@@ -391,6 +419,8 @@ export default async function ChampionPage({
     const rushParts = rush.filter((id) => !firstParts.has(id % 10000));
     const sellN = critSellRanks(c.alias, path.map((x) => x.id));
     const sellOrder = [...sellN].sort((a, b) => a[1] - b[1]).map(([id]) => id);
+    // Each situational item once, augment swaps first (lib/situational-tiles.ts).
+    const sitTiles = situationalTiles(swaps, situ);
     const pathList = (
         <ol className="cp-icons cp-buy-order">
           {/* A first-buy item (Hubris, Heartsteel...: 80%+ of buyers take it first) leads the path, before the core, as in
@@ -529,17 +559,9 @@ export default async function ChampionPage({
           </small>
         )}
       </div>
-      {(core.later ?? []).length > 0 && (
-        <LaterItems
-          rows={core.later!}
-          slots={core.slots}
-          inBuild={core.full}
-          picks={slotPicks(core)}
-          info={info}
-          title={(core.full ?? []).length ? "Items 4 to 6" : undefined}
-        />
-      )}
-      {(situ.length > 0 || swaps.length > 0 || sellOrder.length > 0 || (opts.others ?? []).length > 0) && (
+      {/* One build per tab (Nico 2026-12-06: "Show single best option for each champ build style"): no Items 4 to 6
+          alternatives list; the path above is the tab's best build. */}
+      {(sitTiles.tiles.length > 0 || swaps.length > 0 || sellOrder.length > 0 || (opts.others ?? []).length > 0) && (
         <div className="cp-best cp-best-sit">
           <h4>
             <T ns={NS}>Situational items</T>
@@ -550,6 +572,7 @@ export default async function ChampionPage({
           <div className="cp-sit-grid">
             {swaps.map((sw) => {
               const clash = clashWith(sw.item, owned);
+              const also = sitTiles.joined.get(baseItem(sw.item)) ?? [];
               return (
                 <TipButton
                   key={`a${sw.item}`}
@@ -558,6 +581,7 @@ export default async function ChampionPage({
                     { t: "With {augment}", v: { augment: AUG_NAMES[sw.augments[0]] ?? "" } },
                     { item: sw.item, en: info[sw.item]?.name ?? "" },
                     { t: sw.why },
+                    ...also.map((x) => ({ t: SITUATIONS[x] })),
                     ...(clash !== undefined ? [{ t: "Replaces {item}", v: { item: info[clash]?.name ?? "" } }] : []),
                   ]}
                 >
@@ -568,23 +592,37 @@ export default async function ChampionPage({
                 </TipButton>
               );
             })}
-            {situ.map((st) => {
+            {sitTiles.tiles.map((st) => {
               // The game won't let you own both (lib/item-limits.ts): say which build item this one replaces.
-              const clash = st.options[0] ? clashWith(st.options[0].items[0], owned) : undefined;
-              const [best, ...alts] = st.options.slice(0, 3);
-              if (!best) return null;
+              const clash = clashWith(st.item, owned);
+              // Why players buy it (lib/item-drivers.ts): on hover for every tile; the top driver's icon on a rarely
+              // bought item that wins a lot.
+              const row = situ.find((x) => x.situation === st.situation)?.options.find((r) => r.items[0] === st.item);
+              const why = itemDrivers(st.item, livePool, st.situation);
+              const badge = row && rareWinner(row) ? why[0] : undefined;
               return (
                 <TipButton
                   key={st.situation}
                   className="cp-sit-tile"
                   parts={[
                     { t: SITUATIONS[st.situation] },
-                    { item: best.items[0], en: info[best.items[0]]?.name ?? "" },
-                    ...(alts.length ? [{ t: "or {items}", v: { items: alts.map((r) => info[r.items[0]]?.name ?? "").join(", ") } }] : []),
+                    { item: st.item, en: info[st.item]?.name ?? "" },
+                    ...(st.alts.length ? [{ t: "or {items}", v: { items: st.alts.map((id) => info[id]?.name ?? "").join(", ") } }] : []),
                     ...(clash !== undefined ? [{ t: "Replaces {item}", v: { item: info[clash]?.name ?? "" } }] : []),
+                    ...driverParts(why),
                   ]}
+                  note={driverParts(why)}
                 >
-                  {itemImg(best.items[0])}
+                  {badge ? (
+                    <span className="cp-sit-icon">
+                      {itemImg(st.item)}
+                      <span className="cp-sit-badge cp-driver-badge">
+                        <DriverIcon d={badge} size={14} />
+                      </span>
+                    </span>
+                  ) : (
+                    itemImg(st.item)
+                  )}
                 </TipButton>
               );
             })}
@@ -593,9 +631,9 @@ export default async function ChampionPage({
                 className="cp-sit-tile"
                 parts={[{ t: "Over 100% crit" }, { t: CRIT_SELL_WHY }, sellOrder.map((id) => info[id]?.name ?? "").join(" › "), { t: CRIT_SELL_HELP }]}
               >
-                <span className="cp-sit-icon">
-                  {itemImg(sellOrder[0])}
-                  <img className="cp-sit-badge" src="/assets/ux/floatingtext/criticon.png" alt="" width={16} height={16} />
+                {/* The crit icon, not the first item to sell: that item is often a tile already (Infinity Edge on Jinx). */}
+                <span className="cp-sit-icon cp-sit-crit">
+                  <img src="/assets/ux/floatingtext/criticon.png" alt="" width={28} height={28} />
                 </span>
               </TipButton>
             )}
@@ -709,10 +747,13 @@ export default async function ChampionPage({
   const perfOf = (axes: RadarAxis[]) => {
     const radar = new Map(axes.map((a) => [a.key, a]));
     return (
-      ["win_rate", "pick_rate", "damage", "tank", "kp", "dead"] as const
+      // Win rate and pick rate left the tiles (2026-12-06 dedupe): the header shows both over the same patches.
+      ["damage", "tank", "kp", "dead"] as const
     ).flatMap((k) => (radar.get(k) ? [radar.get(k)!] : []));
   };
   const perf = perfOf(c.radar);
+  // The chance a game offers both augments of a pair (lib/pair-odds.ts), for Augment synergies and the Combo tabs.
+  const pairOdds = championPairOdds(c.alias);
   // A row holding an item only an augment hands out is tagged. (The Adjusted / Raw switch left 2026-11-24: no list held
   // such a row, and its expected win rates moved rows with thousands of games; the lists show the real numbers.)
   const rewards = rewardItems();
@@ -737,7 +778,7 @@ export default async function ChampionPage({
   };
   const itemRows = (rows: typeof p.core, sep = false) =>
     rows.map((r, i) => (
-      <Row key={i} rank={i + 1} cols={4} className={augItem(r) ? "aug-item" : undefined} cells={<ScoredCells r={r} />}>
+      <Row key={i} rank={i + 1} cols={4} className={augItem(r) ? "cp-items aug-item" : "cp-items"} cells={<ScoredCells r={r} />}>
         {buildOrder(r).map((id, j) => (
           <span key={j} className="cp-chain">
             {sep && j > 0 && (
@@ -757,7 +798,7 @@ export default async function ChampionPage({
   const singleRows = (rows: typeof p.core, close = false) => {
     const c0 = close && closeCall(rows);
     return rows.map((r, i) => (
-      <Row key={i} rank={i + 1} cols={4} className={augItem(r) ? "aug-item" : undefined} cells={<ScoredCells r={r} />}>
+      <Row key={i} rank={i + 1} cols={4} className={augItem(r) ? "cp-single aug-item" : "cp-single"} cells={<ScoredCells r={r} />}>
         <ItemIcon id={r.items[0]} info={info} />
         <ItemName id={r.items[0]} info={info} />
         {augTag(r)}
@@ -766,40 +807,6 @@ export default async function ChampionPage({
     ));
   };
 
-  // same: on a style tab, the pair is the champion's (the stats don't split spells by build).
-  const spellsTileOf = (same: boolean) => (
-          <div className="cp-best">
-            <h4>
-              <T ns={NS}>Best summoner spells</T>
-              {same && (
-                <>
-                  {" "}
-                  <Mark kind="same" parts={SAME_PARTS} />
-                </>
-              )}
-            </h4>
-            {bestSpells ? (
-              <>
-                <Spells r={bestSpells} />
-                {fewPlayersSpell(bestSpells, spells, 0.25, true) && <FewPlayers spellPickRate={bestSpells.pickRate} spellFlash={bestSpells.spells.some((s) => s.id === FLASH)} {...spellWhyOf(bestSpells)} />}
-                {!spellsEstimated && closeCall(spells) && <CloseCall />}
-                <EstMark />
-                <div className="cp-mini">
-                  {bestSpells.estimated ? (
-                    <Cell value={pct(bestSpells.pickRate)} label="Pick rate" />
-                  ) : (
-                    <RatedCells r={bestSpells} />
-                  )}
-                </div>
-              </>
-            ) : (
-              <p className="cp-empty-line">
-                <T ns={NS}>Not enough games yet.</T>
-              </p>
-            )}
-          </div>
-  );
-  const spellsTile = spellsTileOf(false);
   // The card's tiles for one build (Nico, 2026-11-21: everything on the card follows the build tab). Skill order and
   // spells come champion-wide from the stats, so with several builds they say they're the same for each.
   // Augments for a style: the champion's ranking, kept to those whose build tags fit the style (estimated).
@@ -844,53 +851,30 @@ export default async function ChampionPage({
       ))}
     </div>
   );
-  // same: a style tab without enough players of its own shows the champion's order, and says so.
-  const skillTile = (skill: typeof bestSkill, same = false) =>
-    (skill || pinnedSkill) && (
+  // The card's own skill order tile only where it says something the hero's glance row and the Skill order table don't
+  // (site sweep 2026-12-06, INTEGRATE rule: the "Best skill order" card repeated both): a style tab whose players max
+  // a different order from the champion's. The champion's order, Nico's pinned order and split, and the augment orders
+  // sit in the Skill order table, its matching row highlighted.
+  const sameOrder = (a: string[], b: string[]) => a.join("") === b.join("");
+  const skillTile = (skill: typeof bestSkill) =>
+    !pinnedSkill && skill && bestSkill && !sameOrder(skill.max, bestSkill.max) && (
       <div className="cp-best cp-best-skill">
         <h4>
-          <T ns={NS}>Best skill order</T>
-          {same && (
-            <>
-              {" "}
-              <Mark kind="same" parts={SAME_PARTS} />
-            </>
-          )}
+          <T ns={NS}>Best skill order</T> <EstMark />
         </h4>
-        {skillSplit && (
-          <div className="cp-aug-skill">
-            <T ns={NS} v={{ key: skillSplit.first, points: skillSplit.points }}>{"First {key} to {points} points, then:"}</T>
-            {skillSplit.weak && (
-              <small className="cp-stale-tag">
-                <T ns={NS}>Weaker evidence</T>
-              </small>
-            )}
-          </div>
-        )}
-        <Keys keys={pinnedSkill ?? skill!.max} labels={rankUpLabels(c.alias)} />
-        {!pinnedSkill && skill && (
-          <div className="cp-mini">
-            <RatedCells r={skill} />
-          </div>
-        )}
-        {(AUGMENT_SKILLS[c.alias] ?? []).map((a) => (
-          <div key={a.augment} className="cp-aug-skill">
-            <img className="cp-icon round" src={`/icons/augments/${a.augment}.webp`} alt="" width={22} height={22} />
-            <T ns={NS} v={{ augment: AUG_NAMES[a.augment] ?? "" }}>{"With {augment}"}</T>
-            <Keys keys={a.skills} labels={rankUpLabels(c.alias)} />
-          </div>
-        ))}
-        <EstMark />
+        <Keys keys={skill.max} labels={rankUpLabels(c.alias)} />
+        <div className="cp-mini">
+          <SkillCells r={skill} />
+        </div>
       </div>
     );
-  // The card's tiles for one build, in the order Nico set (2026-12-05): the full build with its starter, summoner
-  // spells, then the skill order; the augment box follows the tabs. Spells come champion-wide from the stats, so a
-  // style tab marks them "same as the main build"; so does its skill order when the style has too few players.
-  const cardTiles = (skill: typeof bestSkill, plan: React.ReactNode, o: { main: boolean; ownSkill: boolean }) => (
+  // The card's tiles for one build, in the order Nico set (2026-12-05): the full build with its starter, then a style's
+  // own skill order where it differs; the augment box follows the tabs. Summoner spells are champion-wide: the hero's
+  // glance row shows the pair and the Summoner spells table below highlights it (sweep 2026-12-06).
+  const cardTiles = (skill: typeof bestSkill, plan: React.ReactNode, o: { ownSkill: boolean }) => (
     <>
       {plan}
-      {spellsTileOf(!o.main)}
-      {skillTile(skill, !o.ownSkill)}
+      {o.ownSkill && skillTile(skill)}
     </>
   );
   // Build tabs (Nico 2026-12-04/05): one tab per build style, the main one first. Each tab opens on its DeepBuild, the
@@ -912,17 +896,32 @@ export default async function ChampionPage({
   const multi = p.builds.length > 1;
   // A path of item ids laid onto its core row: lib/style-path.ts swapPath.
   type PathPlan = { core: ItemRow; situ: typeof p.situational; rush: number[]; swaps: typeof p.augmentSwaps; start: ItemRow | null; tab: number | null; sim?: number; projected?: boolean };
-  type TabSpec = { key: string; label: string; style: string | null; score?: number; share?: number; marks: NonNullable<BuildTab["marks"]>; skill: typeof bestSkill; ownSkill: boolean; main: boolean; deep: PathPlan; popular: PathPlan | null; projected?: boolean; build: (typeof p.builds)[number] | null; unlocks?: { augment: number; sim: number }[] };
+  // `main`: the tab the card opens on (Recommended's, else the first); `rec`: it holds the Recommended path.
+  type TabSpec = { key: string; label: string; style: string | null; score?: number; share?: number; marks: NonNullable<BuildTab["marks"]>; skill: typeof bestSkill; ownSkill: boolean; main: boolean; rec?: boolean; variant?: number; deep: PathPlan; popular: PathPlan | null; projected?: boolean; build: (typeof p.builds)[number] | null; unlocks?: { augment: number; sim: number }[] };
   const tabStyles = buildTabStyles(p);
+  // A played variant's hover (data/estimates/played_variants.json): why it works, the simulator's numbers against the
+  // same item on the usual build, and the item's real games on the champion in any build (not this exact path).
+  const variantParts = (b: (typeof p.builds)[number]): TipPart[] =>
+    b.variant
+      ? [
+          { item: b.variant, en: info[b.variant]?.name ?? "" },
+          ...(b.reason ? [{ t: b.reason }] : []),
+          ...(b.sim
+            ? [{ t: "Simulator, 4 items: {dmg} damage and {heal} ally healing per fight, against {dmg2} and {heal2} with the same item on the champion's usual build.", v: { dmg: b.sim.damage.toLocaleString("en-US"), heal: b.sim.healing, dmg2: b.sim.vs.damage.toLocaleString("en-US"), heal2: b.sim.vs.healing } }]
+            : []),
+          { t: "Real games with this item on this champion, in any build (not only this path): {wr} win rate in {n} games.", v: { wr: pct(b.winRate), n: b.games.toLocaleString("en-US") } },
+        ]
+      : [];
   const specs: TabSpec[] = multi
     ? tabStyles.order.map((i, k) => {
         const b = p.builds[i];
         const style = tabStyles.shown[i] ?? b.style;
-        const isMain = k === 0 && !!rec;
-        const own = k === 0 ? popularOf(b.core) : b.core;
+        // Recommended opens on the tab its items name (buildTabStyles recAt): the main tab, or Ashe's crit tab.
+        const isMain = !!rec && i === tabStyles.recAt;
+        const home = rec ? isMain : k === 0;
+        const own = popularOf(b.core);
         const sp = isMain ? null : styleTabSim(c.alias, b);
         const ship = sp && sp.verdict === "ship" && sp.recommended.join() !== sp.popular.join() ? sp : null;
-        const proj = sp && sp.verdict === "projected" && sp.projected && sp.projected.join() !== sp.popular.join() ? sp : null;
         const plain: PathPlan = { core: own, situ: b.situational, rush: b.rush, swaps: b.augmentSwaps, start: b.start, tab: i };
         const deep: PathPlan = isMain
           ? { core: rec!.core, situ: rec!.situational, rush: rec!.rush, swaps: rec!.augmentSwaps, start: rec!.start ?? bestStart, tab: 0 }
@@ -933,27 +932,42 @@ export default async function ChampionPage({
         // enchanter build, 2.9% of his games: 63 vs Tank 38).
         const few = b.niche && (tabScore(b) ?? 0) > (mainScore ?? 0);
         const marks: TabSpec["marks"] = [
-          ...(k === 0 ? [{ kind: "recommended", parts: [{ t: "Recommended: the best build by DeepScore." }] }] : []),
+          ...(home ? [{ kind: "recommended", parts: [{ t: "Recommended: the best build by DeepScore." }] }] : []),
           ...(b.played
             ? [{ kind: "niche", parts: [{ t: "A playstyle some players build, whatever its win rate." }] }]
             : b.niche
               ? [{ kind: "niche", parts: [{ t: "Niche build: few players build it, but its items win more." }] }]
               : []),
-          ...(b.niche ? [{ kind: "estimated", parts: [{ t: "Estimated", ns: "common" }, ...(few ? [{ t: "Few games: its DeepScore stands on a small share of games." }] : [])] }] : []),
+          ...(b.niche
+            ? [
+                {
+                  kind: "estimated",
+                  parts: [
+                    { t: "Estimated", ns: "common" },
+                    // a played style shows however few games it has (Nico 2026-12-06), so its hover says how many
+                    ...(few || b.played ? [{ t: "Few games: its DeepScore stands on a small share of games." }] : []),
+                    ...(b.played && b.games ? [{ t: "Its most bought item: {n} games on this champion.", v: { n: b.games.toLocaleString("en-US") } }] : []),
+                    ...variantParts(b),
+                  ],
+                },
+              ]
+            : []),
         ];
         return {
           key: b.niche && p.builds.some((x) => !x.niche && x.style === b.style) ? `${b.style}-niche` : b.style,
           label: ARCH_LABEL[style] ?? style,
           style,
-          score: isMain ? mainScore : tabScore(b),
+          variant: b.variant,
+          score: isMain && b.main ? mainScore : tabScore(b),
           share: b.share,
           marks,
           skill: b.skills[0] ?? bestSkill,
-          ownSkill: k === 0 || b.skills !== p.skills,
-          main: k === 0,
+          ownSkill: home || b.skills !== p.skills,
+          main: home,
+          rec: isMain,
           deep,
-          popular: isMain || ship ? plain : proj ? { ...plain, core: swapPath(b.core, proj.projected!), sim: proj.gain, projected: true } : null,
-          projected: !!proj,
+          // one build per tab (Nico 2026-12-06): its DeepBuild only, no Popular or Projected alternative
+          popular: null,
           build: b,
           unlocks: b.niche ? unlocksFor(c.alias, b.style, b.triggers ?? []) : undefined,
         };
@@ -971,14 +985,14 @@ export default async function ChampionPage({
             deep: rec
               ? { core: rec.core, situ: rec.situational, rush: rec.rush, swaps: rec.augmentSwaps, start: rec.start ?? bestStart, tab: null }
               : { core: popularOf(bestCore), situ: p.situational, rush: p.rush, swaps: p.augmentSwaps, start: bestStart, tab: null },
-            popular: rec ? { core: popularOf(bestCore), situ: p.situational, rush: p.rush, swaps: p.augmentSwaps, start: bestStart, tab: null } : null,
+            popular: null,
             build: null,
           },
         ]
       : [];
   // The other tabs' situational picks, for each tab's folded "From other styles" row: one per item, its tab's first.
   const othersOf = (s: TabSpec): OtherSit[] => {
-    const mine = new Set([...s.deep.situ.flatMap((st) => st.options.slice(0, 1).map((r) => r.items[0] % 10000)), ...s.deep.swaps.map((sw) => sw.item % 10000)]);
+    const mine = new Set([...situationalTiles(s.deep.swaps, s.deep.situ).tiles.map((t) => baseItem(t.item)), ...s.deep.swaps.map((sw) => baseItem(sw.item))]);
     const seen = new Set<number>();
     return specs
       .filter((o) => o !== s)
@@ -995,7 +1009,7 @@ export default async function ChampionPage({
   // playstyles, into the build tabs): each style no tab already covers becomes a projected tab after the real ones, with
   // the simulator's best items, augments and stat anvils and how it fares against the usual build (lib/fun-builds.ts).
   // A single build (no style of its own on the tab) stands for the style players build.
-  const soleStyle = specs.length === 1 && !specs[0].style ? (p.popularStyle ?? rec?.style ?? null) : null;
+  const soleStyle = specs.length === 1 && !specs[0].style ? (rec?.style ?? p.popularStyle ?? null) : null;
   const covered = new Set<string>([...specs.flatMap((s) => (s.style ? [s.style] : [])), ...(soleStyle ? [soleStyle] : [])]);
   const funTabs = specs.length ? championPlaystyles(c.alias).filter((f) => !covered.has(f.style)) : [];
   // The single build gets a name and its marks once projected tabs sit beside it.
@@ -1081,11 +1095,12 @@ export default async function ChampionPage({
             <TipButton className="cp-fun-num" parts={[{ t: "What the two augments add together beyond each alone: simulated, scaled down to what real games show." }]}>
               <b className="up">+{f.synergyLow ?? f.synergy}%</b> <small><T ns={NS}>Synergy</T></small>
             </TipButton>
-            {f.bothOffered != null && (
-              <span className="cp-fun-num">
-                <b>{Math.max(1, Math.round(100 * f.bothOffered))}%</b> <small><T ns={NS}>Both offered</T></small>
-              </span>
-            )}
+            {/* The same chance as the Augment synergies rows (lib/pair-odds.ts); the research file's own when it can't be worked out. */}
+            {(() => {
+              const both = f.combo.length === 2 ? (pairOdds(f.combo[0].id, f.combo[1].id) ?? f.bothOffered) : f.bothOffered;
+              return both != null ? <PairOdds p={both} className="cp-fun-num cp-pair-odds" /> : null;
+            })()}
+            {/* Reserved: the target build for this pair (the items to aim for once both are taken) goes here. */}
             {compared &&
               f.verdict !== "tech" &&
               f.ifOnly &&
@@ -1099,33 +1114,63 @@ export default async function ChampionPage({
               )}
           </div>
         )}
-        {spellsTileOf(true)}
-        {skillTile(bestSkill, true)}
       </>
     );
   };
+  // Projected tabs' DeepScores (Nico 2026-12-06): extrapolated from the simulator against the card's own build, marked
+  // estimated (lib/champions.ts projectedStyleScores).
+  const refSpec = specs.find((s) => s.build?.main) ?? specs.find((s) => s.main);
+  const refRows = multi
+    ? p.builds.map((b) => ({ style: b.style, share: b.share, winRate: b.winRate }))
+    : soleStyle && c.winRate !== undefined
+      ? [{ style: soleStyle, share: 1, winRate: c.winRate }]
+      : [];
+  const refStyle = refSpec?.build?.style ?? soleStyle;
+  const refScore = refSpec?.score;
+  const funScores =
+    funTabs.length && refStyle && refScore !== undefined
+      ? projectedStyleScores(c.alias, refRows, { style: refStyle, score: refScore }, funTabs.filter((f) => f.verdict !== "unrated").map((f) => ({ key: f.key, mean: f.mean })))
+      : {};
   const buildTabs: BuildTab[] = specs.map((s) => ({
     key: s.key,
-    keys: s.main ? ["recommended"] : undefined,
+    variant: s.variant ? { id: s.variant, name: info[s.variant]?.name ?? "", icon: info[s.variant]?.icon ?? null } : undefined,
+    // ?build=popular (the old Most popular tab) opens the card's own build's tab
+    keys: s.main ? ["recommended", ...(!s.build || s.build.main ? ["popular"] : [])] : s.build?.main ? ["popular"] : undefined,
     label: s.label,
     style: s.style,
     score: s.score,
     share: s.share,
     marks: s.marks,
-    panel: cardTiles(s.skill, planOf(s, s.deep), { main: s.main, ownSkill: s.ownSkill }),
-    popular: s.popular ? { key: s.main ? "popular" : undefined, projected: s.projected, panel: cardTiles(s.skill, planOf(s, s.popular), { main: s.main, ownSkill: s.ownSkill }) } : undefined,
+    panel: cardTiles(s.skill, planOf(s, s.deep), { ownSkill: s.ownSkill }),
   }));
   for (const f of funTabs)
     buildTabs.push({
       key: f.key,
       label: f.combo ? "Combo" : (ARCH_LABEL[f.style] ?? f.style),
       style: f.combo ? undefined : f.style,
+      score: funScores[f.key],
       projected: true,
-      marks: [{ kind: "estimated", parts: [{ t: "Projected" }, ...(f.combo ?? []).map((a) => ({ augment: a.id, en: a.name })), { t: VERDICT_LABEL[f.verdict] }, { t: "The simulator's path, not tested in real games yet." }] }],
+      marks: [
+        {
+          kind: "estimated",
+          parts: [
+            { t: "Projected" },
+            ...(f.combo ?? []).map((a) => ({ augment: a.id, en: a.name })),
+            { t: VERDICT_LABEL[f.verdict] },
+            { t: "The simulator's path, not tested in real games yet." },
+            ...(funScores[f.key] !== undefined ? [{ t: "Projected DeepScore: extrapolated from the simulator against the usual build, lower confidence." }] : []),
+          ],
+        },
+      ],
       panel: funPanel(f),
     });
+  // The card's default tab (Recommended's) first, then the rest by DeepScore, highest first, projected ones in the same
+  // order (Nico 2026-12-06), so a thin-sample tab with a high score never leads; a tab without a score goes last. Page
+  // only: the apps keep p.builds' order.
+  const openKey = specs.find((s) => s.main)?.key;
+  buildTabs.sort((x, y) => Number(y.key === openKey) - Number(x.key === openKey) || (y.score ?? -1) - (x.score ?? -1));
   // The glance row follows the card's default tab: its DeepBuild path, starter, skill order and augments.
-  const first = specs[0];
+  const first = specs.find((s) => s.main) ?? specs[0];
   const glanceSkill = first?.skill ?? bestSkill;
   const glanceAugs = multi && first?.build ? styleAugs(first.build.augments) : pickRows;
   const glancePath = first ? pathOf(first.deep.core) : [];
@@ -1297,9 +1342,9 @@ export default async function ChampionPage({
 
       {/* Game card: everything needed for a game on one screen, in the order it comes up from champion select to
           late game (Nico, 2026-11-20). The taken-augments row (drag to replace) is planned to sit at its end. */}
-      <TfCard alias={c.alias} patches={c.patches} matches={matches} spells={spellsTile} skill={skillTile(glanceSkill)}>
+      <TfCard alias={c.alias} patches={c.patches} matches={matches}>
       <section className="cp-game" id="build" aria-label="Build for your game">
-          {buildTabs.length > 0 ? <StyleTabs param="build" tabs={buildTabs} /> : cardTiles(bestSkill, null, { main: true, ownSkill: true })}
+          {buildTabs.length > 0 ? <StyleTabs param="build" tabs={buildTabs} open={openKey} /> : cardTiles(bestSkill, null, { ownSkill: true })}
           {cardAugments}
       </section>
       </TfCard>
@@ -1308,8 +1353,6 @@ export default async function ChampionPage({
 
         <div className="cp-main">
           <HowRankings />
-          {/* Weapon of Destiny and Pentakill picks first, so they're quick to find in a Headliner game (Nico, 2026-12-04). */}
-          {headliners && <Headliners h={headliners} same={multi} />}
           {/* Augment synergies (Nico, 2026-11-20): pairs worth more than the sum of their parts, from confirmed
               mechanics only (augment_synergy_rules.json). Pairs of two augments that are simply strong on their own
               aren't listed, and nothing here comes from the Simulator. */}
@@ -1322,7 +1365,7 @@ export default async function ChampionPage({
             >
               <ShowMore total={gains.length} limit={5}>
                 {gains.map((r, i) => (
-                  <Row key={`${r.a}-${r.b}`} rank={i + 1} cols={1} cells={null}>
+                  <Row key={`${r.a}-${r.b}`} rank={i + 1} cols={1} cells={<PairOdds p={pairOdds(r.a, r.b)} />}>
                     {/* Why they feed each other on hover, focus or tap (Nico 2026-12-05: reasons out of the row). */}
                     <TipButton className="cp-pair" parts={[{ augment: r.a, en: AUG_NAMES[r.a] ?? "" }, { augment: r.b, en: AUG_NAMES[r.b] ?? "" }, ...(r.why ? [r.why] : [])]}>
                       {[r.a, r.b].map((id) => (
@@ -1341,6 +1384,9 @@ export default async function ChampionPage({
               </ShowMore>
             </Panel>
           ) : null}
+          {/* Weapon of Destiny and Pentakill picks next, so they're quick to find in a Headliner game (Nico, 2026-12-04); the
+              augment synergies sit right under the augment list (Nico 2026-12-06). */}
+          {headliners && <Headliners h={headliners} same={multi} />}
           {upgrades && <BestUpgrades u={upgrades} />}
 
           <h2 className="cp-group" id="builds">
@@ -1405,61 +1451,8 @@ export default async function ChampionPage({
               )}
             </Panel>
           )}
-          {/* The game card above already shows each situation's pick; the ranked options with their numbers are
-              detail, behind Show more (Nico, 2026-12-04: cut clutter). */}
-          {p.situational.length > 0 && (
-            <Fold titles={["Situational items"]}>
-            <Panel
-              title="Situational items"
-              note={
-                <T ns={NS}>
-                  {
-                    "After the core, swap in what the game calls for. Each situation comes from the item's own effect; best DeepScore at the top."
-                  }
-                </T>
-              }
-            >
-              <div className="cp-late">
-                {p.situational.map((s) => (
-                  <div key={s.situation}>
-                    <h4>
-                      <T ns={NS}>{SITUATIONS[s.situation]}</T>
-                    </h4>
-                    {s.options.map((r, i) => (
-                      <Row
-                        key={i}
-                        rank={i + 1}
-                        cols={1}
-                        cells={<LateScore r={r} />}
-                      >
-                        <ItemIcon id={r.items[0]} info={info} />
-                        <span className="cp-late-what">
-                          <ItemName id={r.items[0]} info={info} />
-                          {i > 0 && tiedWith(s.options[0], r) && (
-                            <small className="cp-tied" title="Within noise of the top pick: either is fine.">
-                              <T ns={NS}>Tied</T>
-                            </small>
-                          )}
-                          <small className={tone(r.lift)}>
-                            <T ns={NS} v={{ n: signedPts(r.lift) }}>
-                              {"{n} pts boost"}
-                            </T>
-                            {" · "}
-                            <Sampled n={r.games} p={r.winRate}>
-                              <T ns={NS} v={{ n: pct(r.winRate) }}>
-                                {"{n} win rate"}
-                              </T>
-                            </Sampled>
-                          </small>
-                        </span>
-                      </Row>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </Panel>
-            </Fold>
-          )}
+          {/* Situational items live in the game card only (Nico 2026-12-06: "Situational items repeated twice"): each
+              situation's pick and runners-up show on its icon's hover or tap there. */}
           <div className="cp-two">
             {p.starting.length > 0 && (
               <Panel title="Starter items" count={p.starting.length}>
@@ -1471,7 +1464,7 @@ export default async function ChampionPage({
             )}
             {p.boots.length > 0 && (
               <Panel title="Boots" count={p.boots.length}>
-                <Head what="Boots" cols={SCORED_COLS} />
+                <Head what="Boots" cols={SCORED_COLS} className="cp-single" />
                 <ShowMore total={p.boots.length} limit={5}>
                   {singleRows(p.boots, true)}
                 </ShowMore>
@@ -1533,9 +1526,13 @@ export default async function ChampionPage({
                       rank={i + 1}
                       cols={spellsEstimated ? 2 : 3}
                       cells={<SpellCells r={r} />}
+                      className="cp-spell-row"
+                      pick={i === 0}
                     >
                       <Spells r={r} />
-                      {fewPlayersSpell(r, spells) && <FewPlayers spellPickRate={r.pickRate} {...spellWhyOf(r)} />}
+                      {(i === 0 ? fewPlayersSpell(r, spells, 0.25, true) : fewPlayersSpell(r, spells)) && (
+                        <FewPlayers spellPickRate={r.pickRate} spellFlash={i === 0 && r.spells.some((x) => x.id === FLASH)} {...spellWhyOf(r)} />
+                      )}
                       {i === 0 && !spellsEstimated && closeCall(spells) && <CloseCall />}
                       {!r.estimated && isDTier((r as { deepScore?: number }).deepScore) && <AvoidTag />}
                     </Row>
@@ -1552,18 +1549,47 @@ export default async function ChampionPage({
               count={p.skills.length}
               note={
                 <>
-                  <T ns={NS}>
-                    Max order, then the most common level-by-level order.
+                  {/* The orders come from the players in recorded lobbies (lib/skill-orders.ts), not the champion's
+                      whole game count: say how many, so a 92% pick rate beside "Few games" reads right (sweep 2026-12-06). */}
+                  <T ns={NS} v={{ n: p.skills.reduce((t, s) => t + (s.games ?? 0), 0).toLocaleString("en-US") }}>
+                    {"Max order, then the most common level-by-level order. From {n} players in recorded games."}
                   </T>
                   {" "}
                   <EstMark />
                 </>
               }
             >
-              <Head what="Max order" />
+              {/* Nico's order (Katarina, Kayn: a split, then the max) and the orders an augment switches to; the hero's
+                  glance row leads with them. */}
+              {(pinnedSkill || (AUGMENT_SKILLS[c.alias] ?? []).length > 0) && (
+                <div className="cp-skill-extra">
+                  {pinnedSkill && (
+                    <div className="cp-aug-skill cp-row-pick">
+                      <PickMark />
+                      {skillSplit && (
+                        <T ns={NS} v={{ key: skillSplit.first, points: skillSplit.points }}>{"First {key} to {points} points, then:"}</T>
+                      )}
+                      <Keys keys={pinnedSkill} labels={rankUpLabels(c.alias)} />
+                      {skillSplit?.weak && (
+                        <small className="cp-stale-tag">
+                          <T ns={NS}>Weaker evidence</T>
+                        </small>
+                      )}
+                    </div>
+                  )}
+                  {(AUGMENT_SKILLS[c.alias] ?? []).map((a) => (
+                    <div key={a.augment} className="cp-aug-skill">
+                      <img className="cp-icon round" src={`/icons/augments/${a.augment}.webp`} alt="" width={22} height={22} />
+                      <T ns={NS} v={{ augment: AUG_NAMES[a.augment] ?? "" }}>{"With {augment}"}</T>
+                      <Keys keys={a.skills} labels={rankUpLabels(c.alias)} />
+                    </div>
+                  ))}
+                </div>
+              )}
+              <Head what="Max order" className="cp-skill" />
               <ShowMore total={p.skills.length} limit={5}>
                 {p.skills.map((s, i) => (
-                  <Row key={i} rank={i + 1} cells={<RatedCells r={s} />}>
+                  <Row key={i} rank={i + 1} cells={<SkillCells r={s} />} className="cp-skill" pick={!pinnedSkill && !!glanceSkill && sameOrder(s.max, glanceSkill.max)}>
                     <Keys keys={s.max} labels={rankUpLabels(c.alias)} />
                     {i > 0 && tiedWith(p.skills[0], s) && (
                       <small className="cp-tied" title="Within noise of the top pick: either is fine.">
@@ -1638,9 +1664,9 @@ export default async function ChampionPage({
                         loading="lazy"
                       />
                       <span className="cp-name">
-                        <Name kind="champions" id={m.id}>
+                        <NameWords kind="champions" id={m.id}>
                           {all.find((x) => x.id === m.id)?.name ?? m.id}
-                        </Name>
+                        </NameWords>
                       </span>
                       {/* Neither champion has hard crowd control (lib/cc.ts). */}
                       {m.noCC && (
@@ -1863,37 +1889,8 @@ export default async function ChampionPage({
               </Name>
             </p>
           )}
-          {p.styles.length > 0 && (
-            <Panel title="Builds by style" count={p.styles.length} detailed>
-              <Head
-                what="Style"
-                cols={["Win rate", "Build share", "Win rate boost"]}
-              />
-              <div className="cp-rows">
-                {p.styles.map((s, i) => (
-                  <Row
-                    key={s.label}
-                    rank={i + 1}
-                    cells={
-                      <>
-                        <Cell value={<WinRate p={s.winRate} n={s.games} />} label="Win rate" />
-                        <Cell value={pct(s.share)} label="Build share" />
-                        <Cell
-                          value={signed(s.lift)}
-                          label="Win rate boost"
-                          tone={tone(s.lift)}
-                        />
-                      </>
-                    }
-                  >
-                    <span className="cp-name">
-                      <T ns={NS}>{s.label}</T>
-                    </span>
-                  </Row>
-                ))}
-              </div>
-            </Panel>
-          )}
+          {/* Builds by style left (Nico 2026-12-06: "repetitive"): each build tab already shows its style's DeepScore,
+              made from the same win rate boost, and its share of games, and the tab's Full build its win rate. */}
           <MayhemChanges
             alias={c.alias}
             name={c.name}

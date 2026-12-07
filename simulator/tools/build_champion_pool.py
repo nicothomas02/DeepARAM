@@ -529,6 +529,7 @@ def parse_spell(slot, spell_obj, strings, base_stats, attack_range=125):
         **({"cc": cc} if (cc := parse_cc(text, ev)) else {}),
         **({"shield": sh} if (sh := parse_shield(body, ev)) else {}),
         **({"heal": hl} if (hl := parse_heal(body, ev) or more_heal[1]) else {}),
+        **({"heal_duration": hd} if hl and (hd := heal_over(body, ev, duration)) else {}),
         **more_heal[0],
         **({"buff": bf} if (bf := buffs[0]) else {}),
         **({"passive_stats": buffs[1]} if buffs[1] else {}),
@@ -809,6 +810,12 @@ HEAL_TAG = re.compile(r"<healing>(.*?)</healing>", re.S | re.I)
 def parse_heal(body, ev):
     """The Health an ability restores to its caster (its first flat <healing> amount). Heals that
     are a share of damage dealt or of missing Health are left out."""
+    m = first_flat_heal(body, ev)
+    return {"scaling": round_lin(m[1])} if m else None
+
+
+def first_flat_heal(body, ev):
+    """(the <healing> match, its amount) of an ability's first flat heal, or None."""
     for m in HEAL_TAG.finditer(body):
         ref = REF.search(m.group(1))
         if not ref:
@@ -818,8 +825,30 @@ def parse_heal(body, ev):
             continue
         if lin.const() <= 0 and not any(k != "const" for k in round_lin(lin)):
             continue
-        return {"scaling": round_lin(lin)}
+        return m, lin
     return None
+
+
+def heal_over(body, ev, duration):
+    """Seconds the first flat heal is restored over ("<healing>X Health</healing> over @HoTDuration@ seconds",
+    "to nearby allies over ...", "over the duration": the ability's own duration): Soraka Q, Janna R, Milio W,
+    Master Yi W. 0 for an instant heal. The 5v5 lands these a tick at a time, so a heal over time counts the Health
+    it fills as it comes in rather than one lump at the cast."""
+    m = first_flat_heal(body, ev)
+    if not m:
+        return 0.0
+    after = plain_text(body[m[0].end():m[0].end() + 160])
+    om = re.match(r"\s*(?:to [^.]{0,40}?)?" + OVER_TIME.pattern.lstrip("\\s*"), after, re.I)
+    if not om:
+        return 0.0
+    if om.group(2):
+        d = float(om.group(2))
+    elif om.group(1):
+        o_lin, _ = ev.calc(om.group(1))
+        d = o_lin.const() if o_lin is not None and o_lin.is_const() else 0.0
+    else:
+        d = duration
+    return round(d, 3) if 0.5 <= d <= 30 else 0.0
 
 
 def wiki_cast_time(field):
@@ -1083,6 +1112,11 @@ def parse_passives(bin_data, record, rules, strings, base, attack_range, notes):
         if not hits:
             notes.append(f"P: no damage for {rule.get('calcs') or 'its passive'}")
             continue
+        # aoe_calcs: what the other enemies near the target take instead of the main hit (Sylas' Petricite Burst).
+        aoe_hits = [dict(h, per_second=False) for h in parsed["hits"]
+                    if rule.get("aoe_calcs") and h["calc"].split("~")[0] in rule["aoe_calcs"] and h["scaling"]]
+        if rule.get("aoe_calcs") and not aoe_hits:
+            notes.append(f"P: no damage for {rule['aoe_calcs']}")
         out.append({
             "trigger": rule["trigger"],
             "every": max(1, int(round(value(rule.get("every"), 1)))),
@@ -1103,6 +1137,9 @@ def parse_passives(bin_data, record, rules, strings, base, attack_range, notes):
             **({"line": rule["line"]} if rule.get("line") else {}),
             **({"onhit": float(rule["onhit"])} if rule.get("onhit") else {}),
             **({"crits": True} if rule.get("crits") else {}),
+            **({"aoe_hits": aoe_hits, "aoe_radius": round(value(rule.get("aoe_radius"), 350.0), 3)} if aoe_hits else {}),
+            **({"charged_as": round(value(rule["charged_as"], 0.0), 4)} if rule.get("charged_as") else {}),
+            **({"charge_duration": round(value(rule["charge_duration"], 0.0), 3)} if rule.get("charge_duration") else {}),
             "hits": hits,
         })
     return out
@@ -1150,6 +1187,10 @@ def apply_fix(a, fix, spell_obj, base):
             for h in a["hits"]:
                 if h["calc"] in v:
                     h["true_share"] = v[h["calc"]]
+        elif k == "hit_while":  # {calc name: slots}: the hit lands only while one of those slots' casts lasts (Zed's shadows)
+            for h in a["hits"]:
+                if h["calc"] in v:
+                    h["while"] = v[h["calc"]]
         elif k == "alt_calcs":  # damage numbers that replace the main hit rather than add to it
             for h in a["hits"]:
                 if h["calc"] in v:
@@ -1185,6 +1226,10 @@ def apply_fix(a, fix, spell_obj, base):
                     bval = round(x / 100.0 if bk != "duration" and abs(x) > 1 else x, 6)
                 out[bk] = bval
             a["buff"] = out
+        elif k == "no_crit":  # the spell value of the flat damage a crit doesn't multiply (Yasuo's Q: TotalDamageCrit
+            # is BaseDamage + AD x crit damage), read at the level-18 rank
+            ev = Evaluator((spell_obj or {}).get("mSpell") or {}, rank_for(a["slot"]), base, set())
+            a["no_crit_flat"] = round(ev.dv(v), 3)
         elif k == "pet" and isinstance(v, dict):
             a["pet"] = {pk: (eval_hits(pv, spell_obj, a["slot"], base) if pk in ("hits", "slam") else pv) for pk, pv in v.items()}
         elif k not in ("why", "variants", "ally_only"):
@@ -1249,6 +1294,20 @@ def load_mark_shares(version):
     return out, use[-1]
 
 
+TAKEDOWN_RATES = os.path.join(HERE, "..", "..", "research", "headliners", "takedown_rates.json")
+
+
+def load_takedown_rates():
+    """Takedowns (kills + assists) per minute by champion id, and by role for champions with too few games: the owner's
+    archived lobbies, all ten players (research/headliners/takedown_rates.py; aggregates)."""
+    if not os.path.exists(TAKEDOWN_RATES):
+        return {}, {}
+    with open(TAKEDOWN_RATES, encoding="utf-8") as f:
+        d = json.load(f)
+    return ({k: v["takedowns_pm"] for k, v in d.get("champions", {}).items()},
+            {k: v["takedowns_pm"] for k, v in d.get("roles", {}).items()})
+
+
 def load_mayhem_balance(path):
     """Per-champion Mayhem modifiers from data/wiki/mayhem_modifiers.json (fractions, ability haste in
     points), as the multipliers and bonuses the engine reads. Champions it leaves out have none."""
@@ -1307,6 +1366,7 @@ def main():
     balance, balance_patch = load_mayhem_balance(MAYHEM_MODIFIERS)
     log(f"Mayhem balance table ({balance_patch}): {len(balance)} champions")
     mark_shares, mark_patch = load_mark_shares(version)
+    takedowns_pm, takedowns_role = load_takedown_rates()
     log(f"Mark pick shares (AramHex {mark_patch}): {len(mark_shares)} champions")
 
     with open(args.pool, encoding="utf-8") as f:
@@ -1487,6 +1547,9 @@ def main():
             },
             # Share of its games with Mark (AramHex summoner pairs), for the simulator's Mark throws.
             "summoners": {"mark": mark_shares.get(c["key"], 0.0)},
+            # Takedowns per minute in real games (its role's when it has under 20 players), for takedown effects.
+            "takedowns_pm": takedowns_pm.get(c["id"]) or takedowns_role.get((p or {}).get("role") or (c.get("tags") or ["Fighter"])[0].lower())
+            or round(sum(takedowns_role.values()) / max(1, len(takedowns_role)), 3),
             "resource": resource(record),
             "cn": {k: p[k] for k in ("weight", "damage_share", "damage_taken_share", "win_rate", "cc", "phys_share")} if p else None,
             "abilities": abilities,

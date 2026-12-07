@@ -172,7 +172,7 @@ test("a plain Tier List link opens Champions, and the open tab follows the addre
 });
 
 // 2026-12-05: the Simulator's 2v2 and Teamfight tabs folded into one Fight tab with 1v1, 2v2, 3v3 and 5v5 presets.
-// Old links still land on the right fight, and Random fills both teams.
+// Old links still land on the right fight, and Random (the top bar's since 2026-12-07) fills both teams and fights.
 test("old 2v2 and Teamfight links open the Fight tab at that size", async ({ page }) => {
   test.skip(test.info().project.name !== "desktop");
   for (const [tab, size] of [["2v2", "2"], ["teamfight", "5"]]) {
@@ -184,9 +184,41 @@ test("old 2v2 and Teamfight links open the Fight tab at that size", async ({ pag
   }
   const frame = page.frameLocator('iframe[src*="team.html"]');
   await expect(frame.locator("#randomBoth")).toBeEnabled({ timeout: 60_000 });
-  await frame.locator("#randomBoth").click();
+  const lineup = () => frame.locator("#allies select, #foes select").evaluateAll((s) => s.map((x) => (x as HTMLSelectElement).value).join(","));
+  const before = await lineup();
+  // On the site the team page's own Random gives way to the top bar's.
+  await expect(frame.locator("#randomBoth")).toBeHidden();
+  await page.locator(".sim-bar").getByRole("button", { name: "Random" }).click();
+  await expect.poll(lineup).not.toBe(before);
   await expect(frame.locator("#allies .slot")).toHaveCount(5);
   await expect(frame.locator("#foes .slot")).toHaveCount(5);
+  // Fight to the ace (engine model key team5_to_ace) sits in the team page's gear menu.
+  await expect(frame.locator("#randomBoth")).toBeEnabled({ timeout: 60_000 });
+  await frame.locator("#setMenu > summary").click();
+  await expect(frame.locator("#aceSel")).toBeVisible();
+  await expect(frame.locator("#aceSel")).toHaveValue("0");
+});
+
+// 2026-12-07 (Nico: "less buttons ... instant random button toward top"): Random at the top runs a random 1v1 at once,
+// and the replay's rarely changed options (Patch, Realistic or Perfect play) sit in its gear menu.
+test("the Simulator's top Random fights a random champion, and Patch and Fight live in the gear menu", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("deeparam-sim-fewer-animations", "1"));
+  await page.goto("/simulator");
+  await expect(page.locator(".sim-sizes [aria-checked=true]")).toHaveText("1v1");
+  const frame = page.frameLocator('iframe[src*="index.html"]');
+  await expect(frame.locator("#champ option").first()).toBeAttached({ timeout: 60_000 });
+  const title = () => frame.locator("#title").textContent();
+  const first = await title();
+  // A random pick can land on the same champion: a few tries.
+  await expect(async () => {
+    await page.locator(".sim-bar").getByRole("button", { name: "Random" }).click();
+    expect(await title()).not.toBe(first);
+  }).toPass({ timeout: 20_000 });
+  await expect(frame.locator("#patchSel")).toBeHidden();
+  await frame.locator("#setMenu > summary").click();
+  await expect(frame.locator("#setMenu > summary")).toHaveAttribute("aria-label", "Settings");
+  await expect(frame.locator("#patchSel")).toBeVisible();
+  await expect(frame.getByRole("button", { name: "Pause" }).or(frame.getByRole("button", { name: "Play" }))).toBeVisible();
 });
 
 // 2026-12-05 (Nico: "compact icon grid + search"): /champions has a search box and a class filter, and on phones the
@@ -272,26 +304,21 @@ test("Home tier card: the first tap selects a champion, the second opens it", as
   await expect(page).toHaveURL(new RegExp(`${href}$`));
 });
 
-// 2026-12-05 (Nico: build tabs): each tab reads its style, DeepScore ring and share of games; a tab with two paths opens
-// on DeepBuild with a Popular toggle (an old ?build=popular link opens it on Popular); the other tabs' situational items
-// fold under "From other styles", and a tap on one opens its tab.
-test("champion build tabs: DeepBuild | Popular toggle and From other styles", async ({ page }) => {
+// 2026-12-05 (Nico: build tabs): each tab reads its style, DeepScore ring and share of games; the other tabs' situational
+// items fold under "From other styles", and a tap on one opens its tab. 2026-12-06 ("Show single best option for each
+// champ build style"): one build per tab, no DeepBuild | Popular toggle and no Items 4 to 6 alternatives; an old
+// ?build=popular link opens the champion's own build's tab.
+test("champion build tabs: one build per tab and From other styles", async ({ page }) => {
   await page.goto("/champions/Gnar");
   const tabs = page.locator(".cp-style-tablist [role=tab]");
   expect(await tabs.count()).toBeGreaterThan(1);
   await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
   await expect(tabs.first().locator(".deepscore")).toBeVisible();
   const panel = page.locator("[role=tabpanel]:visible");
-  const toggle = panel.locator(".cp-path-toggle");
-  const deep = toggle.getByRole("button", { name: "DeepBuild" });
-  const popular = toggle.getByRole("button", { name: "Popular" });
-  await expect(deep).toHaveAttribute("aria-pressed", "true");
-  const path = panel.locator(".cp-path:not([hidden]) .cp-buy-order").first();
-  const deepPath = await path.innerText();
-  await popular.click();
-  await expect(popular).toHaveAttribute("aria-pressed", "true");
-  await expect(panel.locator(".cp-path:not([hidden]) .cp-buy-order").first()).not.toHaveText(deepPath);
-  const other = panel.locator(".cp-path:not([hidden]) .cp-sit-other");
+  await expect(panel.locator(".cp-path-toggle")).toHaveCount(0);
+  await expect(page.locator(".cp-slot-pick")).toHaveCount(0);
+  await expect(panel.locator(".cp-buy-order")).toHaveCount(1);
+  const other = panel.locator(".cp-sit-other");
   await other.locator("summary").click();
   const tile = other.locator("[data-goto-build]").first();
   const key = await tile.getAttribute("data-goto-build");
@@ -299,66 +326,151 @@ test("champion build tabs: DeepBuild | Popular toggle and From other styles", as
   await expect(page.locator(`#build-tab-${key}`)).toHaveAttribute("aria-selected", "true");
 
   await page.goto("/champions/Gnar?build=popular");
-  await expect(page.locator("[role=tabpanel]:visible .cp-path-toggle").getByRole("button", { name: "Popular" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".cp-style-tablist [role=tab][aria-selected=true]")).toHaveCount(1);
 });
 
-// Nico 2026-12-05: AP Zeri's DeepBuild drew Void Staff 5th in the Full build but led the 6th item row with it, and broke
-// "Shadowfla|me" in the middle of the word. Each Items 4 to 6 pick sits in the path, in the path's order; names wrap
-// only between words.
-test("champion build tabs: Items 4 to 6 follow the Full build, names wrap between words", async ({ page }) => {
+// Nico 2026-12-05: AP Zeri's Full build broke "Shadowfla|me" in the middle of the word: names wrap only between words.
+// Every tab, the projected ones too (all in the bar, Nico 2026-12-06), shows one path.
+test("champion build tabs: one path per tab, names wrap between words", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto("/champions/Zeri");
-  // Every tab, the projected ones folded behind "+N styles" too.
-  const fold = page.locator(".cp-style-tablist .cp-tab-more > button");
-  if (await fold.count()) await fold.click();
   const tabs = page.locator(".cp-style-tablist [role=tab]");
   for (let i = 0; i < (await tabs.count()); i++) {
     await tabs.nth(i).click();
-    const shown = page.locator("[role=tabpanel]:visible .cp-path:not([hidden]), [role=tabpanel]:visible:not(:has(.cp-path))");
-    for (const side of await shown.all()) {
-      const path = await side.locator(".cp-buy-order > li img.cp-icon").evaluateAll((els) => els.map((e) => e.getAttribute("alt")));
-      const picks = await side.locator(".cp-slot-pick img.cp-icon").evaluateAll((els) => els.map((e) => e.getAttribute("alt")));
-      const at = picks.map((p) => path.indexOf(p));
-      expect(at.every((k) => k >= 3)).toBe(true);
-      expect([...at].sort((a, b) => a - b)).toEqual(at);
-      // a word is one box that never splits: one line tall
-      const tall = await side.locator(".cp-buy-order .name-words .w").evaluateAll((els) => els.filter((e) => e.getClientRects().length > 1 || e.getBoundingClientRect().height > parseFloat(getComputedStyle(e).lineHeight) * 1.5 + 1).length);
-      expect(tall).toBe(0);
-    }
+    const side = page.locator("[role=tabpanel]:visible");
+    await expect(side.locator(".cp-buy-order")).toHaveCount(1);
+    // a word is one box that never splits: one line tall
+    const tall = await side.locator(".cp-buy-order .name-words .w").evaluateAll((els) => els.filter((e) => e.getClientRects().length > 1 || e.getBoundingClientRect().height > parseFloat(getComputedStyle(e).lineHeight) * 1.5 + 1).length);
+    expect(tall).toBe(0);
   }
 });
 
 // Nico 2026-12-06: fun builds and More playstyles moved into the build tabs. A playstyle no tab covers is a projected tab
-// after the players' ones, with the simulator's items, augments and anvils, folded behind one "+N styles" button ("Fold
-// them") that opens by tap or keyboard; the Tier List has no Fun builds tab.
-test("champion build tabs: other playstyles are projected tabs behind +N styles, not a Tier List tab", async ({ page }) => {
+// with the simulator's items, augments and anvils; every tab shows in the bar ("Maybe remove show more"), each with a
+// DeepScore ring (projected ones extrapolated from the simulator), highest first, and the card opens on Recommended. The
+// Tier List has no Fun builds tab.
+test("champion build tabs: every tab in the bar, highest DeepScore first, projected ones scored, not a Tier List tab", async ({ page }) => {
   await page.goto("/champions/Zeri");
   await expect(page.locator("#more-playstyles")).toHaveCount(0);
+  await expect(page.locator(".cp-style-tablist .cp-tab-more")).toHaveCount(0);
   const tab = page.locator(".cp-style-tablist .cp-tab.projected").first();
-  const fold = page.locator(".cp-style-tablist .cp-tab-more > button");
-  await expect(tab).toBeHidden();
-  await expect(fold).toHaveAttribute("aria-expanded", "false");
-  await expect(fold).toContainText(String(await page.locator(".cp-style-tablist .cp-tab.projected").count()));
-  await fold.focus();
-  await page.keyboard.press("Enter");
-  await expect(fold).toHaveAttribute("aria-expanded", "true");
   await expect(tab).toBeVisible();
+  await expect(tab.locator(".deepscore")).toBeVisible();
+  const scores = await page.locator(".cp-style-tablist [role=tab]").evaluateAll((els) =>
+    els.map((e) => Number((e.querySelector(".deepscore")?.getAttribute("aria-label") ?? "").match(/\d+/)?.[0] ?? -1)),
+  );
+  expect([...scores].sort((x, y) => y - x)).toEqual(scores);
+  await expect(page.locator(".cp-style-tablist .cp-tab.on .mark-recommended")).toHaveCount(1);
   await tab.getByRole("tab").click();
   const panel = page.locator("[role=tabpanel]:visible");
   await expect(panel.locator(".cp-fun .cp-buy-order > li")).toHaveCount(6);
   await expect(panel.locator(".cp-fun-augs .tip-btn")).not.toHaveCount(0);
   await expect(panel.locator(".cp-fun-nums")).toBeVisible();
-  // Folding again goes back to the players' first tab.
-  await fold.click();
-  await expect(fold).toHaveAttribute("aria-expanded", "false");
-  await expect(tab).toBeHidden();
-  await expect(page.locator(".cp-style-tablist .cp-tab.on")).not.toHaveClass(/projected/);
-  // A link to a projected tab opens the fold on it.
+  // A link to a projected tab opens it.
   const key = (await tab.locator("[role=tab]").getAttribute("id"))!.replace("build-tab-", "");
   await page.goto(`/champions/Zeri?build=${key}`);
-  await expect(page.locator(".cp-style-tablist .cp-tab-more > button")).toHaveAttribute("aria-expanded", "true");
   await expect(page.locator(".cp-style-tablist .cp-tab.on.projected")).toBeVisible();
   await page.goto("/tier-list");
   await expect(page.locator("#tab-champions")).toBeVisible();
   await expect(page.locator("#tab-fun-builds")).toHaveCount(0);
+});
+
+// Nico 2026-12-06: a situational item that wins a lot but few buy shows why players buy it: the top driver's icon
+// on the tile (Kled's Sunfire Aegis: Icathia's Fall), named on hover, as a correlation (lib/item-drivers.ts).
+test("situational items: a rarely bought winner carries its top driver, named on hover", async ({ page }) => {
+  await page.goto("/champions/Kled");
+  const tile = page.locator("[role=tabpanel]:visible .cp-sit-grid .cp-sit-tile").filter({ has: page.locator(".cp-driver-badge") }).first();
+  await expect(tile).toBeVisible();
+  await expect(tile).toHaveAttribute("title", /Bought more with · .+× as likely.*Correlation, not cause/);
+  const badge = tile.locator(".cp-driver-badge");
+  const [t, b] = [await tile.boundingBox(), await badge.boundingBox()];
+  // on the tile's top-left corner, apart from an augment swap's bottom-right badge
+  expect(b!.y).toBeLessThan(t!.y + t!.height / 2);
+  expect(b!.x).toBeLessThan(t!.x + t!.width / 2);
+  // with a mouse the item card covers the tip, so the card carries the same line
+  if (test.info().project.name === "desktop") {
+    await tile.locator("img.cp-icon").hover();
+    await expect(page.locator(".hover-card .hover-card-note")).toHaveText(/Bought more with · .+× as likely.*Correlation, not cause/);
+  }
+});
+
+// Nico 2026-12-06: DeepScore is the default order, popularity and win rate a click away. Team shapes used to open in
+// raw win-rate order.
+test("team shapes open on DeepScore and can switch to most played or win rate", async ({ page }) => {
+  await page.goto("/tier-list?cview=teams");
+  await page.locator(".ft-lists button").last().click();
+  const order = page.locator(".ts-order button");
+  await expect(order).toHaveCount(3);
+  await expect(order.first()).toHaveAttribute("aria-pressed", "true");
+  const scores = await page.locator(".ts-row .deepscore").evaluateAll((els) => els.map((e) => Number(e.getAttribute("aria-label")?.match(/\d+/)?.[0])));
+  expect(scores.length).toBeGreaterThan(1);
+  expect([...scores].sort((a, b) => b - a)).toEqual(scores);
+  await order.nth(1).click();
+  await expect(order.nth(1)).toHaveAttribute("aria-pressed", "true");
+  const games = await page.locator(".ts-row .ts-n").allInnerTexts();
+  const n = games.map((g) => Number(g.replace(/\D/g, "")));
+  expect([...n].sort((a, b) => b - a)).toEqual(n);
+});
+
+// Nico 2026-12-06: "Situational items repeated twice" and "Builds by style (at bottom) is repetitive". Each build tab's
+// situational icons name each item once (an augment swap and a situation could pick the same one), the page has one
+// situational list per tab and no section twice, and the crit sell tile shows the crit icon, not an item.
+test("champion pages: no item list or section twice, each situational item once", async ({ page }) => {
+  for (const alias of ["Zeri", "Jinx", "Amumu", "Ahri", "Yunara"]) {
+    await page.goto(`/champions/${alias}`);
+    await expect(page.getByRole("heading", { name: "Builds by style" })).toHaveCount(0);
+    const titles = await page.locator("main h2, main h3").evaluateAll((els) => els.map((e) => e.textContent?.replace(/\s*\d+$/, "").trim()));
+    expect(titles.filter((t, i) => titles.indexOf(t) !== i), alias).toEqual([]);
+    await expect(page.locator("main h3", { hasText: /^Situational items/ })).toHaveCount(0);
+    const fold = page.locator(".cp-style-tablist .cp-tab-more > button");
+    if (await fold.count()) await fold.click();
+    const tabs = page.locator(".cp-style-tablist [role=tab]");
+    for (let i = 0; i < (await tabs.count()); i++) {
+      await tabs.nth(i).click();
+      const panel = page.locator("[role=tabpanel]:visible");
+      expect(await panel.locator(".cp-best-sit:visible").count(), alias).toBeLessThanOrEqual(1);
+      const ids = await panel
+        .locator(".cp-best-sit:visible > .cp-sit-grid .cp-sit-tile img.cp-icon")
+        .evaluateAll((els) => els.map((e) => Number((e.getAttribute("src") ?? "").match(/(\d+)\.\w+$/)?.[1] ?? 0) % 10000).filter(Boolean));
+      expect(ids.filter((id, k) => ids.indexOf(id) !== k), `${alias} tab ${i}`).toEqual([]);
+    }
+  }
+});
+
+// Nico 2026-12-06: Augment synergies sit right under the augment list, and each pair shows how often a game offers both
+// (lib/pair-odds.ts), with the reason on hover or tap.
+test("champion page: augment synergies under the augment list, with the chance both are offered", async ({ page }) => {
+  await page.goto("/champions/Zeri");
+  const combos = page.locator("#combos");
+  await expect(combos).toBeVisible();
+  const odds = combos.locator(".cp-pair-odds");
+  expect(await odds.count()).toBeGreaterThan(0);
+  await expect(odds.first()).toHaveText(/^(<0\.1|\d{1,2}(\.\d)?)%$/);
+  await expect(odds.first()).toHaveAttribute("aria-label", /Both offered in one game/);
+  const y = async (sel: string) => (await page.locator(sel).first().boundingBox())?.y ?? Infinity;
+  expect(await y("#augments")).toBeLessThan(await y("#combos"));
+  if (await page.locator("#headliners").count()) expect(await y("#combos")).toBeLessThan(await y("#headliners"));
+});
+
+// 2026-12-06 (Nico: "For wod and pentakill choices make sure they show best option using DeepScore rather than most
+// popular. Can add toggle for most popular"): the Special augment choices box opens on DeepScore, a Most popular switch
+// shows what most players pick, and the other options sit in a compact row with their details on tap.
+test("special augment choices: DeepScore | Most popular toggle and other options", async ({ page }) => {
+  await page.goto("/champions/Kaisa");
+  const box = page.locator("#headliners");
+  const toggle = box.locator(".cp-path-toggle");
+  const deep = toggle.getByRole("button", { name: "DeepScore" });
+  const popular = toggle.getByRole("button", { name: "Most popular" });
+  await expect(deep).toHaveAttribute("aria-pressed", "true");
+  const shown = box.locator(".cp-path:not([hidden])");
+  const deepPicks = await shown.locator(".cp-choice .cp-name").allInnerTexts();
+  await expect(shown.locator(".cp-choice-others .cp-other").first()).toBeVisible();
+  await popular.click();
+  await expect(popular).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(() => box.locator(".cp-path:not([hidden]) .cp-choice .cp-name").allInnerTexts()).not.toEqual(deepPicks);
+  const other = box.locator(".cp-path:not([hidden]) .cp-other").first();
+  await other.click();
+  await expect(other).toHaveAttribute("data-tip", /DeepScore \d+/);
+  // no sideways scroll on phones
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

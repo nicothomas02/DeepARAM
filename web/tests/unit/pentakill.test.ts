@@ -41,6 +41,25 @@ describe("Pentakill picks", () => {
   });
 });
 
+describe("Pentakill picks by DeepScore (Nico 2026-12-06)", () => {
+  it("leads with the best by DeepScore among Empowers with enough games, the others listed after", () => {
+    let notMostPicked = 0;
+    for (const r of pentakill()) {
+      expect(r.startOptions.map((o) => o.slot).sort(), r.champion).toEqual(["E", "Q", "W"]);
+      const [first] = r.startOptions;
+      expect(first.slot, r.champion).toBe(r.start);
+      expect(first.lead, r.champion).toBe(true);
+      expect(first.score, r.champion).toBe(r.startScore);
+      const lead = r.startOptions.filter((o) => o.lead);
+      expect(r.startOptions.slice(0, lead.length), r.champion).toEqual(lead);
+      // level 18: the first option that isn't the start pick
+      expect(r.level18Options.find((o) => o.slot !== r.start)?.slot, r.champion).toBe(r.level18);
+      if (r.startOptions.some((o) => o.games > first.games)) notMostPicked++;
+    }
+    expect(notMostPicked).toBeGreaterThan(0);
+  });
+});
+
 describe("Headliner picks on champion pages", () => {
   it("gives every champion its Pentakill picks and a Legendary Weapon of Destiny when it can be offered the augment", () => {
     const real = Object.keys(championIds).filter((alias) => !alias.startsWith("Jade"));

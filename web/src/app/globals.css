@@ -4350,6 +4350,13 @@ html[data-motion="reduce"] .btn:hover {
   margin: 0;
   color: var(--muted);
 }
+/* A tile's own line under the card (TipButton note): why players buy a situational item, as a correlation. */
+.hover-card .hover-card-note {
+  margin-top: 0.4rem;
+  padding-top: 0.4rem;
+  border-top: 1px dashed var(--line);
+  color: var(--muted);
+}
 
 /* Keyboard shortcut sheet (components/KeyboardShortcuts.tsx) */
 .kbd-sheet {
@@ -5296,6 +5303,9 @@ th > button[data-tip] {
 .sim-boards-note details { margin: 0 0 0.5rem; }
 .sim-boards-note summary { cursor: pointer; color: var(--fg); }
 .sim-boards-note ul { margin: 0.25rem 0 0; padding-inline-start: 1.25rem; list-style: disc; }
+/* Peak | Most common, above the stat tabs (SimBoards): as wide as its two labels, not the page. */
+.sim-boards-view { display: inline-flex; margin-bottom: 0.5rem; }
+.sim-boards-view button { padding: 0 1rem; white-space: nowrap; }
 .home-duo-icons { display: flex; }
 .home-duo-icons .icon + .icon { margin-inline-start: -6px; box-shadow: 0 0 0 2px var(--surface); }
 .chef-special a.kitchen-head { color: inherit; text-decoration: none; }
@@ -5303,8 +5313,16 @@ th > button[data-tip] {
 .home-patch { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; }
 .home-patch .patch-countdown { margin: 0; padding: 0; border: 0; background: none; }
 .home-recap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; color: inherit; text-decoration: none; }
-.home-recap span { color: var(--muted); }
+.home-recap-sum { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; color: var(--muted); }
+.home-recap-up, .home-recap-down { font-weight: 700; font-variant-numeric: tabular-nums; }
+.home-recap-up { color: var(--good); }
+.home-recap-down { color: var(--bad); }
 .home-recap:hover b { text-decoration: underline; }
+/* The whole patch card is the recap's link (the countdown in it has no links of its own). */
+.home-patch { position: relative; }
+.home-recap::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.home-recap:focus-visible { outline: none; }
+.home-recap:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* Hero: what the site is, two ways in, and the tour offer for first-time visitors. Not .lede/.eyebrow, so
    Simple view keeps it. */
 /* Home: three cards on what sets the site apart, under the hero. */
@@ -5403,6 +5421,11 @@ html[data-colors="colorblind"] :is(.deepscore, .ds-inline)[data-tier="C"] { --ds
 }
 .deepscore[data-tier="S"] .ds-tier { color: #fff; }
 .deepscore[data-tier="D"] .ds-tier { background: var(--raised); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
+/* The tag keeps its own text colour where a list greys its <small> text (.cp-slot-nums small made the A and B letters
+   grey on orange and yellow, 1.3:1 and 1.8:1; sweep 2026-12-06): dark on A, B and C, white on S. */
+:is(.deepscore, .ds-inline) .ds-tier.ds-tier { color: #10131a; }
+:is(.deepscore, .ds-inline)[data-tier="S"] .ds-tier.ds-tier { color: #fff; }
+:is(.deepscore, .ds-inline)[data-tier="D"] .ds-tier.ds-tier { color: var(--muted); }
 button.deepscore {
   cursor: help;
 }
@@ -5973,12 +5996,6 @@ html[dir="rtl"] .rank-v {
 .kitchen-sub p { margin: 0; }
 .kitchen-sub-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 
-/* "Performance mode" above the Simulator's 1v1 replay: on, the 2D replay; off, the 3D one. */
-.sim-view-switch {
-  display: flex;
-  justify-content: flex-end;
-  margin: 0;
-}
 
 /* My Stats on the account page */
 .my-stats {
@@ -6338,10 +6355,20 @@ html[data-view="simple"] [data-detailed] {
     width: 100%;
   }
 
-  /* Four choices in a 293px card (iPhone Duo folded): tighter buttons so "All time" isn't cut off. */
+  /* Four choices in a 293px card (iPhone Duo folded): tighter buttons so "All time" isn't cut off, each as wide as
+     its words plus a share of what's left, so "Live patch" isn't squeezed to the pill's edge (sweep 2026-12-06). */
   .stat-range .seg button {
+    flex: 1 1 auto;
     min-width: 0;
-    padding: 0 0.4rem;
+    padding: 0 0.45rem;
+  }
+}
+
+/* Narrower still (344px): two rows of two, so no label touches its pill's edge. */
+@media (max-width: 360px) {
+  .stat-range .seg {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -6553,8 +6580,16 @@ html[data-view="simple"] [data-detailed] {
   display: grid;
   gap: 0.75rem;
   align-items: center;
-  grid-template-columns: 24px minmax(0, 1fr) 4.5rem 4.5rem 5.5rem;
+  grid-template-columns: 24px minmax(0, 1fr) 4.5rem 4.5rem 1.5rem;
 }
+/* In range: a check or a cross (PbeHit.tsx), the words on hover. */
+.pbe-scorecard .pbe-hit {
+  display: inline-grid;
+  place-items: center end;
+  cursor: help;
+}
+.pbe-hit-yes { color: var(--good); }
+.pbe-hit-no { color: var(--bad); }
 .pbe-scorecard .rank-head {
   padding: 0 0.5rem;
   margin-inline: -0.5rem;
@@ -6577,7 +6612,8 @@ html[data-view="simple"] [data-detailed] {
   }
   .pbe-scorecard .rank.plain.recap-movers a,
   .pbe-scorecard .rank-head {
-    grid-template-columns: 24px minmax(0, 1fr) 3.5rem 3.5rem 4.5rem;
+    grid-template-columns: 24px minmax(0, 1fr) 4.6rem 4.6rem 1.25rem;
+    gap: 0.5rem;
   }
 }
 
@@ -7082,7 +7118,11 @@ html[data-view="detailed"] .wr-ci {
 }
 /* Full teams > Team shapes (FullTeams.tsx TeamShapes): the shape's tag chips, then how teams like it did. */
 .ft-row.ts-row {
-  grid-template-columns: minmax(0, 1fr) minmax(9rem, 14rem);
+  grid-template-columns: auto minmax(0, 1fr) minmax(9rem, 14rem);
+}
+.ts-order {
+  display: inline-flex;
+  margin: 0 0 0.6rem 0.5rem;
 }
 .ts-tags {
   flex-wrap: wrap;
@@ -7109,7 +7149,10 @@ html[data-view="detailed"] .wr-ci {
 }
 @media (max-width: 700px) {
   .ft-row.ts-row {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .ft-row.ts-row .ts-won {
+    grid-column: 1 / -1;
   }
 }
 
@@ -7448,14 +7491,98 @@ html[data-view="detailed"] .wr-ci {
   color: var(--accent);
 }
 
-/* Simulator > Fight (components/SimFight.tsx): the size presets above the fight. */
+/* Simulator > Fight (components/SimFight.tsx): one bar above the fight with the size presets, Random (runs a
+   random fight at once) and the Performance mode switch (on, the 2D replay; off, the 3D one). */
+.sim-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
 .sim-sizes {
   display: inline-flex;
-  margin-bottom: 0.75rem;
+}
+/* The picked size (role="radio" buttons use aria-checked, which the shared .seg styles don't cover). */
+.seg.sim-sizes button[aria-checked="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px rgb(var(--accent-rgb) / 40%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.sim-sizes button {
+  min-width: 2.75rem;
+}
+.sim-random,
+.sim-lite {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 36px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sim-random {
+  border: 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+  transition: filter 0.15s;
+}
+.sim-random:hover {
+  filter: brightness(1.08);
+}
+.sim-random:active {
+  filter: brightness(0.95);
+}
+.sim-lite {
+  margin-left: auto;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 500;
+}
+.sim-lite:hover {
+  border-color: var(--accent);
+  color: var(--fg);
+}
+.sim-lite[aria-checked="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+/* Narrow phones (344px): the sizes, Random and the switch still share one line. */
+@media (max-width: 400px) {
+  .sim-bar {
+    gap: 0.35rem;
+  }
+  .sim-sizes button {
+    min-width: 0;
+    padding: 0 0.35rem;
+    font-size: 0.8125rem;
+  }
+  .sim-random {
+    gap: 0.3rem;
+    padding: 0 0.65rem;
+  }
+}
+/* Phones: the switch shows its icon only (its name stays in aria-label and the tooltip). */
+@media (max-width: 560px) {
+  .sim-lite {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+  .sim-lite-text {
+    display: none;
+  }
 }
 /* The team presets: the replay of the fight team.html sends (true 5v5), above the team page. */
 .sim-team-replay {
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
   scroll-margin-top: 5rem;
 }
 
@@ -7602,4 +7729,39 @@ html[data-view="detailed"] .wr-ci {
   text-overflow: ellipsis;
   white-space: nowrap;
   vertical-align: top;
+}
+
+/* An explainer folded behind "(i) How it works" (components/InfoFold.tsx). */
+.info-fold {
+  margin-top: 0.75rem;
+}
+.info-fold > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 32px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  cursor: pointer;
+  list-style: none;
+}
+.info-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.info-fold > summary:hover,
+.info-fold[open] > summary {
+  color: var(--fg);
+}
+.info-fold > .table-note {
+  margin-top: 0.4rem;
+}
+
+/* A champion name followed only by a marker icon (the Simulator leaderboards' Projected or Simulated) keeps the icon on
+   the name's line on phones, so each row stays one line tall. */
+@media (max-width: 640px) {
+  .data-table.fit > .table-scroll td.pin .cell-link:has(+ .name-marks > .est-mark:only-child) {
+    display: inline-flex;
+    max-width: calc(100% - 1.75rem);
+    vertical-align: middle;
+  }
 }
