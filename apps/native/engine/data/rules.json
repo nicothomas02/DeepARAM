@@ -494,6 +494,11 @@
   "on": true,
   "why": "An augment's swap that clashes or substitutes with nothing takes the last open slot whose item no other augment you took calls for (augment pairs, quests, converters, archive pulls); with none, it stays an option. Real replay 2026-11-28: Shen with Armored Impact lost Thornmail to an estimated Jak'Sho swap."
  },
+ "clashSwapPull": {
+  "source": "data",
+  "on": true,
+  "why": "An augment's swap that would replace a planned item of its own limit group (both Spellblade, say) is left out when your augments pull the planned item up too (EB-shrunk build pull >= 0.05) and pull the swap less than SHIFT_SWAP_MIN more: Ethereal Weapon raises both Lich Bane (+12.1 pts, z 15.9) and Dusk and Dawn (+8.7, z 10.7), so Gwen, Ekko and Teemo keep their own Dusk and Dawn. Only an item the champion's own builds list: an item a simulator opening put there (Xerath's projected Dusk and Dawn) still gives way (team frame: Lich Bane +3.0 on Xerath, +2.0 on Vladimir). Five-enemy fights agree (2026-12-07, team frame, 4 seeds x 1,000): with Ethereal, Dusk and Dawn over Lich Bane Kayle +2.7, Gwen +2.5, Teemo +1.4, Ekko +0.6 pts. Nico 2026-12-07 asked whether Dusk and Dawn beats Lich Bane with Ethereal Weapon."
+ },
  "swapLastSlot": {
   "source": "assumption",
   "on": true,

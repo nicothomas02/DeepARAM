@@ -2507,6 +2507,17 @@ void PlanRun::swap_list() {
       applied("kitFit");
       continue;
     }
+    // clashSwapPull: an augment's swap doesn't push out a planned item of its own limit group, from the champion's own
+    // builds, that your augments pull up too, unless they pull the swap clearly more
+    if (isAug && !proven && !kit && rule("clashSwapPull") && rule("augmentShift")) {
+      const Val* c = nullptr;
+      for (const Val& p : path) if (!is_owned(p) && rules.clash(iid(p), id) && ownIds.has(owned_id(iid(p)))) { c = &p; break; }
+      const double pc = c ? shift_of(taken, iid(*c)).build : 0;
+      if (c && pc >= 0.05 && shift_of(taken, id).build - pc < SHIFT_SWAP_MIN) {
+        applied("clashSwapPull");
+        continue;
+      }
+    }
     // defensive boots that cost this champion damage even against their best case stay an option (bootsTradeoff)
     bool bootsLoss = false;
     if (rule("bootsTradeoff") && !isAug && (id == MERCURY || id == STEELCAPS)) {
