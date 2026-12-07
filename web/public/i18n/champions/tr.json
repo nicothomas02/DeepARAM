@@ -474,5 +474,17 @@
  "Max order, then the most common level-by-level order. From {n} players in recorded games.": "Yükseltme sırası, ardından en yaygın seviye seviye sıralama. Kayıtlı oyunlardaki {n} oyuncudan.",
  "Details": "Ayrıntılar",
  "Both offered in one game: {n}": "İkisi de tek maçta sunulur: {n}",
- "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Tahmini: dört güçlendirme seçiminin ikisinde her birinin çıkma şansı; tüm yeniden çekmeler kullanılarak, bu şampiyonun güçlendirme havuzundan ve her seçimin her nadirlikte olma sıklığından."
+ "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Tahmini: dört güçlendirme seçiminin ikisinde her birinin çıkma şansı; tüm yeniden çekmeler kullanılarak, bu şampiyonun güçlendirme havuzundan ve her seçimin her nadirlikte olma sıklığından.",
+ "Bought more with": "Daha çok şununla alınır",
+ "{n}× as likely": "{n}× daha olası",
+ "Correlation, not cause": "Korelasyon, neden değil",
+ "More enemy magic damage": "Daha fazla düşman büyü hasarı",
+ "Enemy shields": "Düşman kalkanları",
+ "Enemy marksmen": "Düşman nişancılar",
+ "Enemy tanks": "Düşman tanklar",
+ "Allied marksmen": "Müttefik nişancılar",
+ "Allied tanks": "Müttefik tanklar",
+ "Allied supports": "Müttefik destekler",
+ "Allied mages": "Müttefik büyücüler",
+ "{n}×+ as likely": "{n}×+ daha olası"
 }

@@ -529,5 +529,17 @@
  "Max order, then the most common level-by-level order. From {n} players in recorded games.": "Maximierungsreihenfolge, dann die häufigste Reihenfolge Stufe für Stufe. Aus {n} Spielern in aufgezeichneten Spielen.",
  "Details": "Details",
  "Both offered in one game: {n}": "Beide in einem Spiel angeboten: {n}",
- "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Geschätzt: die Chance, dass in zwei deiner vier Augment-Wahlen je eines davon erscheint, mit allen Rerolls, aus dem Augment-Pool dieses Champions und wie oft jede Wahl welche Seltenheit hat."
+ "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Geschätzt: die Chance, dass in zwei deiner vier Augment-Wahlen je eines davon erscheint, mit allen Rerolls, aus dem Augment-Pool dieses Champions und wie oft jede Wahl welche Seltenheit hat.",
+ "Bought more with": "Öfter gekauft mit",
+ "{n}× as likely": "{n}× so wahrscheinlich",
+ "Correlation, not cause": "Korrelation, keine Ursache",
+ "More enemy magic damage": "Mehr gegnerischer Magieschaden",
+ "Enemy shields": "Gegnerische Schilde",
+ "Enemy marksmen": "Gegnerische Schützen",
+ "Enemy tanks": "Gegnerische Tanks",
+ "Allied marksmen": "Verbündete Schützen",
+ "Allied tanks": "Verbündete Tanks",
+ "Allied supports": "Verbündete Supporter",
+ "Allied mages": "Verbündete Magier",
+ "{n}×+ as likely": "{n}×+ so wahrscheinlich"
 }

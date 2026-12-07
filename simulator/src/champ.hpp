@@ -47,6 +47,7 @@ struct Hit {
     // Q recast), plus this much per champion level, capped at all of it.
     double trueShare = 0, trueSharePerLevel = 0;
     std::string calc;
+    std::string whileSlots;  // lands only while one of these slots' casts lasts (Zed's shadow shuriken: W or R)
     Bag scaling;          // const, ap, bonus_ad, bonus_hp, bonus_armor, bonus_mr, as, crit, lethality
     Bag stackAdds;        // the part of scaling that is permanent stacks assumed at level 18 (Nasus Q): Stackosaurus Rex
 };
@@ -108,6 +109,10 @@ struct Ability {
     double castFromAttack = 0;  // > 0: the cast time is this share of the attack wind-up
     bool attackReset = false;   // the next attack can start as soon as it's cast
     bool attackBuffDuration = false;  // the game's Trait_AttackBuff_Duration: attacks empowered for a while (Pin Cushion)
+    double noCritFlat = 0;            // flat damage per cast its crits don't multiply (Yasuo's Q: only the AD part crits)
+    bool needsAirborne = false;       // cast only on an airborne (knocked-up) target (Yasuo's Last Breath)
+    double needsHit = 0;              // > 0: hits only enemies you damaged within this many seconds (Kennen's W on Mark of the Storm)
+    int ccEvery = 1;                  // its crowd control only on every this many casts (Yasuo's and Yone's third Q)
     int castEveryAttacks = 0;         // > 0: every this many basic attacks one is this ability's cast (Zeri Q woven with passive attacks)
     bool nailOnly = false;            // kept only for Pin Cushion (no other modelled effect): never cast without it
     // Crowd control it puts on enemies it hits: stun, root, knockup, slow... ("" for none).
@@ -262,6 +267,17 @@ struct Ability {
     // hit that lands keeps it going for at least petSustain more seconds.
     double petAround = 0, petSustain = 0;
     Bag petHeal;
+    // Summons that come in numbers: each summon attack is petCount attacks, at most petCountMax of them (0: no cap).
+    // petPerOtherCast adds that many for each other ability cast since this one's last cast (Malzahar's Zz'Rot
+    // stacks); petAfterCasts N brings them only on every (N+1)th cast (Last Rites raises a grave a cast, three
+    // wake the Mist Walkers); petStack makes a new cast join the summons still up (to the cap) instead of
+    // replacing them; petFeedSlot/petFeedCount: this cast also brings petFeedCount of that slot's summons (the
+    // Maiden comes with Mist Walkers). petHp: with health, the summons fall once the enemies' damage on them
+    // (rules pet_hit_share of the damage you take each second) uses it up; without, they last their duration.
+    int petCount = 1, petCountMax = 0, petPerOtherCast = 0, petAfterCasts = 0, petFeedCount = 0;
+    bool petStack = false;
+    char petFeedSlot = 0;
+    Bag petHp;
     std::vector<Hit> hits;
     Veil veil;  // its untargetability, stasis, invulnerability or stealth (data/targetability.json)
     // Versions of this ability the kit swaps in mid-fight: Hwei's three spells per slot, Aphelios' weapons.
@@ -285,6 +301,9 @@ struct Passive {
     bool onHitEffect = false;  // applies again with extra on-hit applications (data/onhit_effects.json `again`, slot I)
     double onHitEff = 0;    // > 0: a strike of its own that applies on-hit effects at this effectiveness (Double Strike)
     bool crits = false;     // rolls its own critical strike like an attack (Akshan's and Lucian's second shot)
+    double chargedAs = 0;   // AfterAbility: bonus attack speed while at least one charge is held (Sylas)
+    double chargeDuration = 0;  // AfterAbility: > 0: unused charges expire this long after the last cast
+    double aoeRadius = 350;     // aoeHits: how far from the target the other enemies are hit
     // Known League bugs (wiki, live 26.23; data/known_bugs.json): the passive's hit crits on its target at this
     // multiplier instead of the usual one (Sylas' Petricite Burst: 175% rather than 200%, items' crit damage on
     // top), and its empowered attack applies on-hit effects to the target this many extra times (Galio's
@@ -294,6 +313,7 @@ struct Passive {
     bool ownInstance = false;  // on an attack, a damage instance of its own: Black Cleaver's Carve stacks again in the
                                // same frame (Qiyana's Royal Privilege: a bug; Senna's Relic Cannon; League wiki)
     std::vector<Hit> hits;
+    std::vector<Hit> aoeHits;   // > 0 hits: what the other enemies near the target take instead (Sylas' Petricite Burst)
 };
 
 struct ChampionKit {
@@ -305,6 +325,7 @@ struct ChampionKit {
     double ad = 60, adG = 3.5, as = 0.65, asG = 0.02, asRatio = 0.65;
     double damageDealt = 1, damageTaken = 1, mayhemAh = 0, mayhemAs = 0;
     double mayhemHealing = 1, mayhemShielding = 1, mayhemTenacity = 0;  // Mayhem balance: heal and shield power, tenacity
+    double takedownsPm = 0;  // takedowns (kills + assists) per minute in real games (takedowns_pm)
     double markShare = 0;  // share of its players who take Mark (summoners.mark: AramHex's summoner-pair games, live patch)
     bool hasCn = false;
     double cnDamageShare = 0.2, cnTakenShare = 0.2, cnWeight = 0, cnWinRate = 0.5;
@@ -357,6 +378,8 @@ struct Effect {
     double cost = 0;
     std::vector<std::string> roles;
     Bag stats, effects;
+    // Weapon of Destiny: what one takedown adds to this item when it is the Weapon (data/estimates/weapon_of_destiny.json).
+    Bag destiny;
 };
 
 struct Rules {
@@ -365,7 +388,10 @@ struct Rules {
     // 1 in mayhem_rules.json from real games' stats; 0 converts first).
     double ampBeforeConvert = 0;
     double grievous = 0.4;  // healing cut by Grievous Wounds
+    double petHitShare = 0;  // share of the damage you take that lands on each of your summons with health (pet_hit_share)
     double abyssManaRegen = 0.001;  // Howling Abyss aura: share of maximum mana restored per second
+    double summonerHaste = 70;  // Mayhem aura (Mayhemic Magic): summoner spell haste for every champion (Mark's cooldown)
+    double resourceRegenBonus = 0.1;  // Mayhem: bonus mana and energy regeneration (Kiwi_Balance ManaRegenBonus/EnergyRegenBonus)
     // Mayhem stats every champion gets: base health growing from 20 at level 1 to these at 18, and bonus
     // armor and magic resist (melee only for now).
     double mayhemHpMelee = 600, mayhemHpRanged = 400, mayhemResistMelee = 15, mayhemResistRanged = 0;
@@ -380,6 +406,38 @@ struct Rules {
     // Combo Breaker (Mayhem): each separate immobilize grants comboTenacity more tenacity (stacking) for
     // comboDuration seconds, refreshed by the next one.
     double comboTenacity = 0.2, comboDuration = 3.25;
+    // Combo Breaker's break-free: held immobilized comboCleanseHeld of the last comboCleanseWindow seconds cleanses all
+    // crowd control and makes the champion immune to it for comboCleanseImmune seconds (0 held: off).
+    double comboCleanseHeld = 5, comboCleanseWindow = 7, comboCleanseImmune = 3;
+    // When a new immobilize [from, until] would be cut by the break-free, given the immobilized spans so far (the new
+    // one is added; spans are kept merged): until if never. Checked every 0.05 s. A break-free clears the spans over
+    // the immunity that follows it.
+    double comboCleanseAt(std::vector<std::pair<double, double>>& held, double from, double until) const {
+        if (comboCleanseHeld <= 0 || until <= from) return until;
+        held.push_back({from, until});
+        std::sort(held.begin(), held.end());
+        std::vector<std::pair<double, double>> merged;
+        for (const auto& sp : held) {
+            if (sp.second < from - comboCleanseWindow) continue;
+            if (!merged.empty() && sp.first <= merged.back().second) merged.back().second = std::max(merged.back().second, sp.second);
+            else merged.push_back(sp);
+        }
+        held.swap(merged);
+        for (double x = from; x < until + 1e-9; x += 0.05) {
+            double in = 0;
+            for (const auto& [a, b] : held) in += std::max(0.0, std::min(b, x) - std::max(a, x - comboCleanseWindow));
+            if (in < comboCleanseHeld - 1e-9) continue;
+            const double free = x + comboCleanseImmune;
+            std::vector<std::pair<double, double>> kept;
+            for (const auto& [a, b] : held) {
+                if (a < x) kept.push_back({a, std::min(b, x)});
+                if (b > free) kept.push_back({std::max(a, free), b});
+            }
+            held.swap(kept);
+            return x;
+        }
+        return until;
+    }
     // On Fire! (an optional fight setting): bonus attack and move speed, less healing, more damage taken.
     double fireAs = 0.2, fireMs = 0.2, fireHeal = 0.25, fireTakenMelee = 1.25, fireTakenRanged = 1.35;
     double longRange(double dist) const {
@@ -440,6 +498,9 @@ struct Rules {
     // their cooldowns, in their range), and their crowd control is their own (rate kept to real games).
     double enemyAbilities = 1;
     double enemyHitChance = 0.7;   // chance an enemy skillshot lands on you (targeted ones always do)
+    // > 0: that chance is for a champion moving this fast; faster ones sidestep more of a skillshot's misses, slower or
+    // crowd-controlled ones fewer (the room they can cover before it lands against what they must clear).
+    double enemyDodgeMsRef = 0;
     double enemyAbilityHaste = 60; // enemies' ability haste on top of their Mayhem bonus
     double enemyAbilityShare = 0.65, enemyAbilityShareMarksman = 0.35;  // share of damage from abilities
     // A typical ally, to size the damage your buffs give allies (Result::allyGain): its damage per second and

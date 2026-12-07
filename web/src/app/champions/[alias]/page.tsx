@@ -115,6 +115,8 @@ import CritPicker from "@/components/champion/CritPicker";
 import { critPool } from "@/lib/crit-amounts";
 import { damageTypes } from "@/lib/damage-types";
 import { augmentSynergy } from "@/lib/augment-synergy";
+import { DRIVER_LABEL, itemDrivers, rareWinner, timesPart, type Driver } from "@/lib/item-drivers";
+import DriverIcon from "@/components/champion/DriverIcon";
 
 const AUG_NAMES = augmentNames as Record<string, string>;
 /** A situational pick from another build tab, for the card's folded "From other styles" row. */
@@ -367,6 +369,21 @@ export default async function ChampionPage({
   const info = p.itemInfo;
   // An item's icon alone, for the icon-only tiles (the situational grid); the tile's tip names it.
   const itemImg = (id: number) => (info[id]?.icon ? <img className="cp-icon" src={info[id].icon} alt="" width={36} height={36} loading="lazy" /> : null);
+  // Why players buy a situational item (lib/item-drivers.ts, Nico 2026-12-06): the held augments (from this
+  // champion's live pool) and lineups that go with buying it, on hover; a rarely bought item that wins a lot also
+  // carries the top one's icon. Correlation, not cause.
+  const livePool = p.augments.map((a) => a.id);
+  const driverParts = (ds: Driver[]) =>
+    ds.length
+      ? [
+          { t: "Bought more with" },
+          ...ds.flatMap((d) => [
+            "augment" in d ? { augment: d.augment, en: AUG_NAMES[d.augment] ?? "" } : { t: DRIVER_LABEL[d.kind] },
+            timesPart(d.rel),
+          ]),
+          { t: "Correlation, not cause" },
+        ]
+      : [];
   // Simulator-made panels stay off while the Simulator is a fun tool only (lib/sim-policy.ts).
   const upgrades = SIMULATOR_IN_STATS ? championUpgrades(c.alias) : null;
   const headliners = championHeadliners(c.alias);
@@ -578,6 +595,11 @@ export default async function ChampionPage({
             {sitTiles.tiles.map((st) => {
               // The game won't let you own both (lib/item-limits.ts): say which build item this one replaces.
               const clash = clashWith(st.item, owned);
+              // Why players buy it (lib/item-drivers.ts): on hover for every tile; the top driver's icon on a rarely
+              // bought item that wins a lot.
+              const row = situ.find((x) => x.situation === st.situation)?.options.find((r) => r.items[0] === st.item);
+              const why = itemDrivers(st.item, livePool, st.situation);
+              const badge = row && rareWinner(row) ? why[0] : undefined;
               return (
                 <TipButton
                   key={st.situation}
@@ -587,9 +609,20 @@ export default async function ChampionPage({
                     { item: st.item, en: info[st.item]?.name ?? "" },
                     ...(st.alts.length ? [{ t: "or {items}", v: { items: st.alts.map((id) => info[id]?.name ?? "").join(", ") } }] : []),
                     ...(clash !== undefined ? [{ t: "Replaces {item}", v: { item: info[clash]?.name ?? "" } }] : []),
+                    ...driverParts(why),
                   ]}
+                  note={driverParts(why)}
                 >
-                  {itemImg(st.item)}
+                  {badge ? (
+                    <span className="cp-sit-icon">
+                      {itemImg(st.item)}
+                      <span className="cp-sit-badge cp-driver-badge">
+                        <DriverIcon d={badge} size={14} />
+                      </span>
+                    </span>
+                  ) : (
+                    itemImg(st.item)
+                  )}
                 </TipButton>
               );
             })}

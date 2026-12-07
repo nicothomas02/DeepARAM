@@ -211,5 +211,6 @@
  "Its players' most-used build, on the same fights.": "玩家最常用的出装，在同样的战斗中。",
  "How much the peak build adds over the most common one.": "峰值出装比最常见出装多出多少。",
  "The gap as a share of the most common build's number.": "差距占最常见出装数值的比例。",
- "Builds": "出装"
+ "Builds": "出装",
+ "DeepScore rates a pick from 0 to 100 against the rest of its own list: 50 is that list's average, and the letter is its tier (S 70+, A 59+, B 44+, C 32+, D below). Team shapes are compared with each other by how often teams built that way won, and shapes with few games are trusted less.": "DeepScore 将一个选择与其所在列表的其余项比较，打 0 到 100 分：50 是该列表的平均水平，字母是它的梯队（S 70+、A 59+、B 44+、C 32+、D 以下）。 阵容类型之间按照这样组建的队伍的获胜频率相互比较，对局数少的阵容类型可信度更低。"
 }

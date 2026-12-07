@@ -8,6 +8,7 @@ them) and where each value comes from:
     (flat, ap, ad, bonus_ad, own_hp, bonus_hp, bonus_armor, bonus_mr; level-based parts become
     "flat_l1"/"flat_l18", which the engine reads at the fight's level);
   - lvl("Name"): a calculation that is only a value by level, as "<key>_l1"/"<key>_l18";
+  - field("name"): a field of the spell itself (cooldownTime), its first rank;
   - rmult("Calc"[, "DataValue"]): the calculation's ranged multiplier (mRangedMultiplier), times the DataValue
     when one is named (the ranged champion's share or value).
 A key ending in "__ranged" replaces the key without it for ranged champions (the engine picks one).
@@ -39,6 +40,12 @@ class lvl:
     """A by-level calculation, times `scale`, and divided by a DataValue when `per` names one (per stack)."""
     def __init__(self, name, scale=1.0, per=None):
         self.name, self.scale, self.per = name, scale, per
+
+
+class field:
+    """A field of the augment's spell itself (cooldownTime), its first rank."""
+    def __init__(self, name):
+        self.name = name
 
 
 class rmult:
@@ -174,9 +181,23 @@ SPEC = {
            "note": "you are tiny, so 20% (of 10-30%) bonus damage by size assumed"},
     1205: {"effects": {"ad_to_ap": dv("ConversionRate"), "ap_amp": dv("APAmp")}},
     1206: {"effects": {"ap_to_ad": dv("ConversionRate"), "ad_pct": dv("ADAmp")}},
+    1329: {"effects": {"mark_given": 1, "mark_ah": dv("Haste"), "mark_extra_": calc("SnowballDamage"),
+                       "mark_extra_type": MAGIC},
+           "note": "Mark's cooldown and extra magic damage (the tooltip tags it magic); its slow, knock-up and passing "
+                   "through minions aren't modeled"},
+    1358: {"effects": {"mark_given": 1, "mark_ah": dv("AbilityHaste"), "mark_true_": calc("TrueDamage"),
+                       "mark_bounce_amp": dv("DamageAmp"), "mark_bounce_cdr": dv("CDRefundOnBounce"), "mark_bounces": 0},
+           "note": "Mark's cooldown and extra true damage; each wall bounce adds 20% damage and refunds 30% of the "
+                   "cooldown, at mark_bounces bounces a throw on average: 0, since the archive gap Pinball holders show "
+                   "(sim lift about 4 of the real 11 points) is shared by Snowday, which has no bounces, so it is Mark "
+                   "landing less often in the simulator, not bounces (fitting bounces would need 2 a throw)"},
+    2088: {"effects": {"mark_given": 1, "mark_ah": dv("AH"), "mark_amp": dv("DamageAmp")},
+           "note": "Mark's cooldown and 100% more damage (on the whole hit, with other Snowball augments' extra "
+                   "damage, assumed)"},
     1211: {"effects": {"r_window": dv("MarkDuration"), "r_window_amp": dv("DamageStorePercentage"),
-                       "r_window_cd": dv("Cooldown")},
-           "note": "the stored damage is dealt as it builds rather than all at the end"},
+                       "r_window_cd": dv("Cooldown"), "r_window_true": 1},
+           "note": "the stored share of post-mitigation damage detonates as true damage (League wiki); "
+                   "dealt as it builds rather than all at the end"},
     1214: {"effects": {"spin_amp": lvl("SpinDamageAmp"), "spin_amp_r": lvl("{90a024ae}"), "spin_ah": dv("SpinHaste")},
            "note": "spinning abilities from the League wiki's list (flagged spinning in champion_overrides.json); "
                    "spinning passives (Katarina, Nocturne, Sylas) are left out"},
@@ -190,8 +211,14 @@ SPEC = {
     1308: {"effects": {"trig_on": TIMER, "trig_cd": dv("Cooldown"), "trig_range": dv("AcquisitionRange"),
                        "trig_type": ADAPTIVE, "trig_scale": 1.6, "trig_": calc("SingleFireDamage")},
            "note": "three flames, the second and third at 30%"},
-    1310: {"effects": {"trig_on": ATTACK, "trig_onhit_aug": 1, "trig_chance": 0.3, "trig_type": PHYS, "trig_": calc("BasicAttackDamage")},
-           "note": "Backstab only, on about 30% of attacks; Deceive and Hallucinate aren't modeled"},
+    1310: {"effects": {"trig_on": ATTACK, "trig_onhit_aug": 1, "trig_chance": 0.3, "trig_type": PHYS, "trig_": calc("BasicAttackDamage"),
+                       "trig2_on": ATTACK, "trig2_cd": field("cooldownTime"), "trig2_type": PHYS, "trig2_": calc("TotalDamage"), "trig2_behind": 0.3,
+                       "trig2_behind_crit": 1.55,
+                       "death_blast_max_hp": dv("FearDamage"), "death_blast_radius": dv("FearRadius"),
+                       "death_blast_cc": dv("FearDuration")},
+           "note": "Backstab on about 30% of attacks (from behind, assumed); Deceive's empowered attack once per cooldown "
+                   "(its stealth and teleport aren't), critting for 155% plus bonus crit damage on the same 30%; "
+                   "Hallucinate's death blast (max Health true damage, fear)"},
     1314: {"effects": {"stack_on": SHIELD, "stack_max": 1, "stack_cd": dv("Cooldown"),
                        "stack_duration": dv("ShieldDuration"), "stack_af": lvl("AdaptiveAmp")}},
     1315: {"effects": {"trig_on": DASH, "trig_cd": dv("Cooldown"), "trig_shield_": calc("ShieldAmount"),
@@ -311,7 +338,7 @@ SPEC = {
     2134: {"effects": {"r_window": dv("Buff_Duration"), "r_window_amp": dv("MissileDamagePercent")},
            "note": "the zone's missiles as 20% more damage for its duration; its haste isn't modeled"},
     2135: {"effects": {"nail_dmg": lvl("DamagePerStack"), "nail_ms": dv("MSPerStack"), "nail_ms_duration": 3},
-           "note": "Nails from attacks during the ability the game tags Trait_AttackBuff_Duration (the champions it is offered on all have one), over that ability's buff or effect duration; with two tagged (Jax E and R) the first in Q, W, E, R order is assumed; the move speed lasts 3 s (tooltip); the spell's ASPerStack value, not in the tooltip, is left out"},
+           "note": "Nails from attacks during the ability the game tags Trait_AttackBuff_Duration (the champions it is offered on all have one), over that ability's buff or effect duration; with two tagged the later in Q, W, E, R order (the ultimate when tagged: Zeri R, Nico in game; Nilah Q+W and Warwick W+E unverified); the move speed lasts 3 s (tooltip); the spell's ASPerStack value, not in the tooltip, is left out"},
     2136: {"spell_bind": "any", "effects": {"spell_amp": 0.15}, "note": "about 3 Friendship stacks assumed"},
     2138: {"stats": {"armor": 24, "mr": 24}, "note": "2 stacks assumed"},
     2139: {"effects": {"trig_on": TAKEN, "trig_taken": lvl("{86966509}"), "trig_type": PHYS,
@@ -452,10 +479,10 @@ SPEC = {
            "note": "each fight rolls one form, half the time each: 30% more AP and bonus AD (client APAmp/ADAmp; the wiki says "
                    "adaptive force) and 20% more max Health (HealthAmp read as % max Health), or 70 ability haste and 40% move "
                    "speed; size is not modeled"},
-    3159: {"effects": {"rise_recasts": 2, "rise_window": 3, "rise_amp": lvl("{a4fddd2e}"), "rise_duration": lvl("{2cba9193}")},
-           "note": "a kill within 3 s of the ultimate hitting the target gives a recast for 5 s, up to 2 per cast, each 25% more "
-                   "damage than the cast before; the recast keeps the ultimate's own cooldown. Kills only (an ally's kill is not "
-                   "seen); 2 recasts and the 3 s window are from the wiki (the client has two unnamed 3s and a 10)"},
+    3159: {"effects": {"rise_recasts": 2, "rise_amp": lvl("{a4fddd2e}"), "rise_duration": lvl("{2cba9193}")},
+           "note": "killing a champion with the ultimate itself (game text: use it to kill) gives a recast, up to 2 per cast, "
+                   "each 25% more damage than the cast before; the recast keeps the ultimate's own cooldown. Assists and kills "
+                   "by other damage don't count; 2 recasts from the game text"},
 
     1379: {"requires_item": "blossoming_dawn", "stats": {"as": dv("AttackSpeed")},
            "note": "100% attack speed; Peppermint's ally heal (250%) is not modeled, nor is the client's AttackDamageNerf "
@@ -549,6 +576,12 @@ SPEC = {
                        "trig_": calc("{0a242b94}"), "trig_burn_ticks": dv("BleedDuration")},
            "note": "each second's Burn (0.5% max Health a second for 2 s) is dealt at once, and its ticks count for "
                    "Infernal Conduit; the quest's range and rate rewards aren't modeled"},
+    # Weapon of Destiny: the first Legendary item gains its Destiny stats per takedown (items.json "destiny").
+    3081: {"effects": {"destiny_minutes": 9.0},
+           "note": "the first Legendary item is the Weapon, with the champion's real takedowns per minute (champions.json "
+                   "takedowns_pm) times 9 minutes. Measured on 171 holders in the owner's archived lobbies: a Weapon holds "
+                   "5.0 minutes' worth of takedowns averaged over the game and 13.3 at game end; the accuracy check's damage "
+                   "share favours the first and win rates the second (each fails alone), so 9 is between them (fitted)"},
     # Ultra Hydra: Tiamat, Profane, Ravenous and Titanic Hydra together, each Cleave and active its own (wiki notes).
     # The free Tiamat shows in the inventory as an item; the quest's Ultra Hydra item is its own item.
     2141: {"lifts_limit": ["tiamat", "profane_hydra", "ravenous", "titanic"],
@@ -565,11 +598,11 @@ SPEC = {
 # Listed with the reason they have no effect in a simulated fight.
 NOT_MODELED = {
     "allies": [3025, 3149, 1005, 1072, 1076, 1095, 1104, 1141, 1420, 2004, 2082, 2104, 2108, 2137, 1372, 2082, 2108, 2137],
-    "summoner spells, Snowball or Flash": [3004, 3071, 1006, 1116, 1187, 1329, 1347, 1348, 1358, 1386, 1392, 2034, 2063,
-                                           2080, 2088, 1334, 1342, 2034, 2063],
+    "summoner spells, Snowball or Flash": [3004, 3071, 1006, 1116, 1187, 1347, 1348, 1386, 1392, 2034, 2063,
+                                           2080, 1334, 1342, 2034, 2063],
     "gold, items or random augments": [1237, 1238, 1243, 1318, 1319, 1337, 1384, 2089,
                                        2095, 2128, 12317, 1343, 1313, 1391, 2089, 2095, 2128, 1338, 1340, 1411, 1317, 1341, 2001],
-    "dying, reviving or takedowns": [3081, 3121, 1326, 2026, 2031, 2032, 1400],
+    "dying, reviving or takedowns": [3121, 1326, 2026, 2031, 2032, 1400],
     "movement or brush": [1073, 1105, 2042, 2043, 2119, 2125, 1070, 1316, 1405, 2042],
     "abilities the simulator can't tell apart": [1154, 2055, 2064, 2078, 2096, 2126, 2129, 2148],
 }

@@ -474,5 +474,17 @@
  "Max order, then the most common level-by-level order. From {n} players in recorded games.": "Порядок прокачки, затем самый частый порядок по уровням. По {n} игрокам из записанных игр.",
  "Details": "Подробнее",
  "Both offered in one game: {n}": "Оба предложены за одну игру: {n}",
- "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Оценка: шанс, что каждый из них выпадет в двух из четырёх выборов аугментов, если использовать все рероллы, исходя из пула аугментов этого чемпиона и частоты каждой редкости в каждом выборе."
+ "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Оценка: шанс, что каждый из них выпадет в двух из четырёх выборов аугментов, если использовать все рероллы, исходя из пула аугментов этого чемпиона и частоты каждой редкости в каждом выборе.",
+ "Bought more with": "Чаще покупают с",
+ "{n}× as likely": "в {n}× вероятнее",
+ "Correlation, not cause": "Корреляция, а не причина",
+ "More enemy magic damage": "Больше магического урона врагов",
+ "Enemy shields": "Щиты врагов",
+ "Enemy marksmen": "Вражеские стрелки",
+ "Enemy tanks": "Вражеские танки",
+ "Allied marksmen": "Союзные стрелки",
+ "Allied tanks": "Союзные танки",
+ "Allied supports": "Союзные саппорты",
+ "Allied mages": "Союзные маги",
+ "{n}×+ as likely": "в {n}×+ вероятнее"
 }
