@@ -15,11 +15,12 @@ export type TipPart =
   | { ability: string; en: string };
 
 // `goto`: a build tab key; a tap opens that tab (StyleTabs data-goto-build). `named`: the button's own text names it
-// (the DeepBuild | Popular toggle), so the tip is its description (title) rather than its name.
-export default function TipButton({ parts, className, children, onClick, pressed, goto, named }: { parts: TipPart[]; className?: string; children: ReactNode; onClick?: () => void; pressed?: boolean; goto?: string; named?: boolean }) {
+// (the DeepBuild | Popular toggle), so the tip is its description (title) rather than its name. `note`: a line the
+// desktop item card (HoverPreview) adds when the mouse rests on an icon inside, since that card covers the tip.
+export default function TipButton({ parts, className, children, onClick, pressed, goto, named, note }: { parts: TipPart[]; className?: string; children: ReactNode; onClick?: () => void; pressed?: boolean; goto?: string; named?: boolean; note?: TipPart[] }) {
   const tr: Record<string, ReturnType<typeof useT>> = { champions: useT("champions"), common: useT("common"), destiny: useT("destiny"), pentakill: useT("pentakill") };
   const name = useNames();
-  const text = parts
+  const join = (list: TipPart[]) => list
     .map((p) =>
       typeof p === "string"
         ? p
@@ -33,6 +34,7 @@ export default function TipButton({ parts, className, children, onClick, pressed
     )
     .filter(Boolean)
     .join(" · ");
+  const text = join(parts);
   return (
     <button
       type="button"
@@ -42,6 +44,7 @@ export default function TipButton({ parts, className, children, onClick, pressed
       aria-label={named ? undefined : text}
       aria-pressed={pressed}
       data-goto-build={goto}
+      data-hover-note={note?.length ? join(note) : undefined}
       onClick={onClick}
     >
       {children}

@@ -474,5 +474,17 @@
  "Max order, then the most common level-by-level order. From {n} players in recorded games.": "Fejlesztési sorrend, majd a leggyakoribb szintenkénti sorrend. {n} játékos rögzített meccseiből.",
  "Details": "Részletek",
  "Both offered in one game: {n}": "Mindkettő felajánlva egy meccsen: {n}",
- "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Becslés: az esély, hogy a négy augment-választásod közül kettőben megjelenik egy-egy, minden újrasorsolást kihasználva, a hős augment-készlete és az egyes ritkaságok gyakorisága alapján."
+ "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Becslés: az esély, hogy a négy augment-választásod közül kettőben megjelenik egy-egy, minden újrasorsolást kihasználva, a hős augment-készlete és az egyes ritkaságok gyakorisága alapján.",
+ "Bought more with": "Gyakrabban vásárolják ezzel",
+ "{n}× as likely": "{n}× valószínűbb",
+ "Correlation, not cause": "Korreláció, nem ok",
+ "More enemy magic damage": "Több ellenséges varázssebzés",
+ "Enemy shields": "Ellenséges pajzsok",
+ "Enemy marksmen": "Ellenséges lövészek",
+ "Enemy tanks": "Ellenséges tankok",
+ "Allied marksmen": "Szövetséges lövészek",
+ "Allied tanks": "Szövetséges tankok",
+ "Allied supports": "Szövetséges supportok",
+ "Allied mages": "Szövetséges mágusok",
+ "{n}×+ as likely": "{n}×+ valószínűbb"
 }

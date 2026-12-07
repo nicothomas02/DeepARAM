@@ -529,5 +529,17 @@
  "Max order, then the most common level-by-level order. From {n} players in recorded games.": "Ordre de montée, puis l'ordre niveau par niveau le plus courant. D'après {n} joueurs dans des parties enregistrées.",
  "Details": "Détails",
  "Both offered in one game: {n}": "Les deux proposés dans une partie : {n}",
- "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Estimation : la probabilité que chacun apparaisse dans deux de vos quatre choix d'augment, en utilisant chaque relance, selon le pool d'augments de ce champion et la fréquence de chaque rareté à chaque choix."
+ "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Estimation : la probabilité que chacun apparaisse dans deux de vos quatre choix d'augment, en utilisant chaque relance, selon le pool d'augments de ce champion et la fréquence de chaque rareté à chaque choix.",
+ "Bought more with": "Acheté plus souvent avec",
+ "{n}× as likely": "{n}× plus probable",
+ "Correlation, not cause": "Corrélation, pas causalité",
+ "More enemy magic damage": "Plus de dégâts magiques ennemis",
+ "Enemy shields": "Boucliers ennemis",
+ "Enemy marksmen": "Tireurs ennemis",
+ "Enemy tanks": "Tanks ennemis",
+ "Allied marksmen": "Tireurs alliés",
+ "Allied tanks": "Tanks alliés",
+ "Allied supports": "Supports alliés",
+ "Allied mages": "Mages alliés",
+ "{n}×+ as likely": "{n}×+ plus probable"
 }

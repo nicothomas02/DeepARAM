@@ -474,5 +474,17 @@
  "Max order, then the most common level-by-level order. From {n} players in recorded games.": "ترتيب التطوير، ثم الترتيب الأكثر شيوعًا مستوى بمستوى. من {n} لاعبًا في المباريات المسجلة.",
  "Details": "التفاصيل",
  "Both offered in one game: {n}": "يُعرضان معًا في مباراة واحدة: {n}",
- "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "تقدير: احتمال أن يظهر كل واحد منهما في اختيار مختلف من اختيارات التعزيزات الأربعة، مع استخدام كل إعادة سحب، حسب مجموعة تعزيزات هذا البطل وعدد مرات ظهور كل ندرة في كل اختيار."
+ "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "تقدير: احتمال أن يظهر كل واحد منهما في اختيار مختلف من اختيارات التعزيزات الأربعة، مع استخدام كل إعادة سحب، حسب مجموعة تعزيزات هذا البطل وعدد مرات ظهور كل ندرة في كل اختيار.",
+ "Bought more with": "يُشترى أكثر مع",
+ "{n}× as likely": "أرجح بـ {n}×",
+ "Correlation, not cause": "ارتباط وليس سببًا",
+ "More enemy magic damage": "ضرر سحري أكثر من الأعداء",
+ "Enemy shields": "دروع الأعداء",
+ "Enemy marksmen": "رماة الأعداء",
+ "Enemy tanks": "دبابات الأعداء",
+ "Allied marksmen": "رماة الحلفاء",
+ "Allied tanks": "دبابات الحلفاء",
+ "Allied supports": "داعمو الحلفاء",
+ "Allied mages": "سحرة الحلفاء",
+ "{n}×+ as likely": "أرجح بـ {n}×+"
 }

@@ -24,7 +24,7 @@ const load = (): Promise<Record<string, Preview>> =>
       return {};
     }));
 
-type Shown = { p: Preview; x: number; y: number; above: boolean };
+type Shown = { p: Preview; x: number; y: number; above: boolean; note?: string };
 
 export default function HoverPreview() {
   const [shown, setShown] = useState<Shown | null>(null);
@@ -80,7 +80,9 @@ export default function HoverPreview() {
         }
         const r = el.getBoundingClientRect();
         const above = r.bottom + 180 > innerHeight && r.top > 200;
-        setShown({ p, x: Math.min(Math.max(12, r.left), innerWidth - 292), y: above ? r.top - 8 : r.bottom + 8, above });
+        // A tile's own line for its icon (TipButton note: why players buy a situational item), under the card.
+        const note = el.closest("[data-hover-note]")?.getAttribute("data-hover-note") ?? undefined;
+        setShown({ p, x: Math.min(Math.max(12, r.left), innerWidth - 292), y: above ? r.top - 8 : r.bottom + 8, above, note });
       }, DELAY);
     };
     addEventListener("pointerover", over, { passive: true });
@@ -134,6 +136,7 @@ export default function HoverPreview() {
       {p.lines?.map((l) => (
         <p key={l}>{l}</p>
       ))}
+      {shown.note && <p className="hover-card-note">{shown.note}</p>}
     </div>
   );
 }

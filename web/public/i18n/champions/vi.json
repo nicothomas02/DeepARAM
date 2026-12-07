@@ -474,5 +474,17 @@
  "Max order, then the most common level-by-level order. From {n} players in recorded games.": "Thứ tự nâng tối đa, rồi thứ tự theo từng cấp phổ biến nhất. Từ {n} người chơi trong các trận đã ghi lại.",
  "Details": "Chi tiết",
  "Both offered in one game: {n}": "Cả hai được đưa ra trong một trận: {n}",
- "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Ước tính: khả năng mỗi lõi xuất hiện ở hai trong bốn lượt chọn lõi, dùng hết lượt đổi, theo kho lõi của tướng này và tần suất mỗi độ hiếm ở từng lượt."
+ "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Ước tính: khả năng mỗi lõi xuất hiện ở hai trong bốn lượt chọn lõi, dùng hết lượt đổi, theo kho lõi của tướng này và tần suất mỗi độ hiếm ở từng lượt.",
+ "Bought more with": "Được mua nhiều hơn khi có",
+ "{n}× as likely": "Khả năng cao gấp {n}×",
+ "Correlation, not cause": "Tương quan, không phải nguyên nhân",
+ "More enemy magic damage": "Đối thủ gây nhiều sát thương phép hơn",
+ "Enemy shields": "Lá chắn của đối thủ",
+ "Enemy marksmen": "Xạ thủ đối phương",
+ "Enemy tanks": "Đỡ đòn đối phương",
+ "Allied marksmen": "Xạ thủ đồng minh",
+ "Allied tanks": "Đỡ đòn đồng minh",
+ "Allied supports": "Hỗ trợ đồng minh",
+ "Allied mages": "Pháp sư đồng minh",
+ "{n}×+ as likely": "Khả năng cao gấp {n}×+"
 }

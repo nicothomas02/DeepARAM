@@ -23,6 +23,6 @@
  "Games": "對戰",
  "Pentakill games on this champion.": "這個英雄的五殺對戰數。",
  "The next best start pick when it's within the noise of the first. Either one works.": "與第一選擇相差在誤差範圍內的次佳開局選擇。選哪個都行。",
- "From real Pentakill games. Each pick is the Empower that wins most above the champion's usual, among the ones players often pick. A high score can also come from the games and players who pick it: correlated, not proof it causes the wins.": "來自真實的五殺對戰。每個選擇都是在玩家常選的強化中，比該英雄平常勝率高出最多的那個。分數高也可能與選擇它的對戰和玩家有關：是相關，不能證明它帶來了勝利。",
- "The basic ability to Empower at the start of the game: the one that wins most above the champion's usual, among those players often pick.": "開局時要強化的基礎技能：在玩家常選的技能中，比該英雄平常勝率高出最多的那個。"
+ "From real Pentakill games. Each pick is the best Empower by DeepScore among those with 1,000+ games; Most popular on the champion page shows the most picked one. A high score can also come from the games and players who pick it: correlated, not proof it causes the wins.": "來自真實的五殺對戰。每個選擇都是在有 1,000+ 場的強化中 DeepScore 最高的那個；英雄頁面的「最熱門」顯示最常被選的那個。分數高也可能與選擇它的對戰和玩家有關：是相關，不能證明它帶來了勝利。",
+ "The basic ability to Empower at the start of the game: the best by DeepScore among picks with 1,000+ games. Most popular on the champion page shows the most picked one.": "開局時要強化的基礎技能：在有 1,000+ 場的選擇中，DeepScore 最高的那個。英雄頁面的「最熱門」顯示最常被選的那個。"
 }

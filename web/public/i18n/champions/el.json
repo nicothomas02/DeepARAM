@@ -474,5 +474,17 @@
  "Max order, then the most common level-by-level order. From {n} players in recorded games.": "Σειρά μεγιστοποίησης και μετά η πιο συνηθισμένη σειρά ανά επίπεδο. Από {n} παίκτες σε καταγεγραμμένα παιχνίδια.",
  "Details": "Λεπτομέρειες",
  "Both offered in one game: {n}": "Και τα δύο προσφέρονται σε ένα παιχνίδι: {n}",
- "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Εκτίμηση: η πιθανότητα να εμφανιστεί το καθένα σε δύο από τις τέσσερις επιλογές augment, με όλα τα rerolls, από το pool augments αυτού του champion και το πόσο συχνά κάθε επιλογή έχει κάθε σπανιότητα."
+ "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Εκτίμηση: η πιθανότητα να εμφανιστεί το καθένα σε δύο από τις τέσσερις επιλογές augment, με όλα τα rerolls, από το pool augments αυτού του champion και το πόσο συχνά κάθε επιλογή έχει κάθε σπανιότητα.",
+ "Bought more with": "Αγοράζεται συχνότερα με",
+ "{n}× as likely": "{n}× πιο πιθανό",
+ "Correlation, not cause": "Συσχέτιση, όχι αιτία",
+ "More enemy magic damage": "Περισσότερη εχθρική μαγική ζημιά",
+ "Enemy shields": "Εχθρικές ασπίδες",
+ "Enemy marksmen": "Εχθροί σκοπευτές",
+ "Enemy tanks": "Εχθρικά τανκ",
+ "Allied marksmen": "Σύμμαχοι σκοπευτές",
+ "Allied tanks": "Σύμμαχα τανκ",
+ "Allied supports": "Σύμμαχοι υποστηρικτές",
+ "Allied mages": "Σύμμαχοι μάγοι",
+ "{n}×+ as likely": "{n}×+ πιο πιθανό"
 }

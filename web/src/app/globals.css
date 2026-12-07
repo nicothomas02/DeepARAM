@@ -4350,6 +4350,13 @@ html[data-motion="reduce"] .btn:hover {
   margin: 0;
   color: var(--muted);
 }
+/* A tile's own line under the card (TipButton note): why players buy a situational item, as a correlation. */
+.hover-card .hover-card-note {
+  margin-top: 0.4rem;
+  padding-top: 0.4rem;
+  border-top: 1px dashed var(--line);
+  color: var(--muted);
+}
 
 /* Keyboard shortcut sheet (components/KeyboardShortcuts.tsx) */
 .kbd-sheet {
