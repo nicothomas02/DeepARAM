@@ -211,5 +211,6 @@
  "Its players' most-used build, on the same fights.": "Build-ul cel mai folosit de jucătorii lui, în aceleași lupte.",
  "How much the peak build adds over the most common one.": "Cât adaugă build-ul de vârf față de cel mai comun.",
  "The gap as a share of the most common build's number.": "Diferența ca parte din numărul build-ului celui mai comun.",
- "Builds": "Builduri"
+ "Builds": "Builduri",
+ "DeepScore rates a pick from 0 to 100 against the rest of its own list: 50 is that list's average, and the letter is its tier (S 70+, A 59+, B 44+, C 32+, D below). Team shapes are compared with each other by how often teams built that way won, and shapes with few games are trusted less.": "DeepScore evaluează o alegere de la 0 la 100 față de restul propriei liste: 50 este media acelei liste, iar litera este tier-ul ei (S 70+, A 59+, B 44+, C 32+, D sub). Structurile de echipă sunt comparate între ele după cât de des au câștigat echipele construite așa, iar structurile cu puține meciuri sunt considerate mai puțin sigure."
 }

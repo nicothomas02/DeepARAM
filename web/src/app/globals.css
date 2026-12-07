@@ -7124,7 +7124,11 @@ html[data-view="detailed"] .wr-ci {
 }
 /* Full teams > Team shapes (FullTeams.tsx TeamShapes): the shape's tag chips, then how teams like it did. */
 .ft-row.ts-row {
-  grid-template-columns: minmax(0, 1fr) minmax(9rem, 14rem);
+  grid-template-columns: auto minmax(0, 1fr) minmax(9rem, 14rem);
+}
+.ts-order {
+  display: inline-flex;
+  margin: 0 0 0.6rem 0.5rem;
 }
 .ts-tags {
   flex-wrap: wrap;
@@ -7151,7 +7155,10 @@ html[data-view="detailed"] .wr-ci {
 }
 @media (max-width: 700px) {
   .ft-row.ts-row {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .ft-row.ts-row .ts-won {
+    grid-column: 1 / -1;
   }
 }
 

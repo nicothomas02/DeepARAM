@@ -211,5 +211,6 @@
  "Its players' most-used build, on the same fights.": "Build najczęściej używany przez jego graczy, w tych samych walkach.",
  "How much the peak build adds over the most common one.": "Ile build szczytowy dodaje względem najczęstszego.",
  "The gap as a share of the most common build's number.": "Różnica jako część liczby najczęstszego buildu.",
- "Builds": "Buildy"
+ "Builds": "Buildy",
+ "DeepScore rates a pick from 0 to 100 against the rest of its own list: 50 is that list's average, and the letter is its tier (S 70+, A 59+, B 44+, C 32+, D below). Team shapes are compared with each other by how often teams built that way won, and shapes with few games are trusted less.": "DeepScore ocenia wybór od 0 do 100 na tle reszty jego własnej listy: 50 to średnia tej listy, a litera to jego tier (S 70+, A 59+, B 44+, C 32+, D poniżej). Układy drużyn są porównywane ze sobą według tego, jak często tak złożone drużyny wygrywały, a układom z małą liczbą gier ufa się mniej."
 }
