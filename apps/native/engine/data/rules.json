@@ -284,6 +284,11 @@
   "on": true,
   "why": "A finished item you bought that isn't in the path takes the first open later slot (else the place of an unbought item it can't be owned with, else the last unbought one), so the path shows what you own and never more than six items (2026-11-27 replay: 12% of moments listed too many)."
  },
+ "ownedDropLeast": {
+  "source": "data",
+  "on": true,
+  "why": "When a finished item bought off the path needs a place and clashes with nothing, the unbought item that gives way is the one the champion's own players finish least (its legendaries with 1,000+ games), not simply the last one; items under that bar are in the path by a rule and stay. Replay of 224 archived games (every finished legendary): 13.7% had been dropped from the path right before they were bought (Rabadon's Deathcap, Shadowflame, Lord Dominik's most), e.g. Nico's Lux and Morgana games lost Rabadon's from the path and then bought it."
+ },
  "stickToType": {
   "source": "data",
   "on": true,
