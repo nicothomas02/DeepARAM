@@ -673,6 +673,8 @@ struct Result {
     double healed = 0;     // Health you restored to yourself
     double healShieldOut = 0;  // heals and shields your abilities and items produce (for you or allies): in full, before overhealing or unused
                                // shield (an upper bound), except in a 5v5 (team engine), where only the Health filled and damage stopped count
+    double careAllies = 0;     // the part of healShieldOut that went to teammates, not you: in a 5v5 what landed on them,
+                               // otherwise every heal and shield you put on an ally in full (an upper bound, no real teammates)
     double ccDealt = 0;    // seconds of crowd control you put on enemies (overlaps on one enemy count once)
     double ccHard = 0;     // the same, weighted by strength: a stun 1, a root 0.75, a silence 0.5, a slow its amount
     double exposure = 0;  // share of the enemies' damage that could reach you, averaged over the fight
@@ -753,6 +755,7 @@ struct Summary {
     // Per fight, on average: Health lost, damage mitigated, Health restored, seconds of crowd control dealt.
     double damageTaken = 0, damageMitigated = 0, healing = 0, ccSeconds = 0, shielding = 0;
     double healShieldOut = 0;  // per fight, Result::healShieldOut
+    double healShieldAllies = 0;  // per fight, Result::careAllies
     double ccHardSeconds = 0;  // crowd control seconds weighted by strength (Result::ccHard)
     double allyAmp = 0;        // Result::allyAmp, averaged over fights
     double allyGain = 0;       // Result::allyGain, per fight
