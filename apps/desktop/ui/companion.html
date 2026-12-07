@@ -146,6 +146,19 @@
   }
   /* The site's look: a header glowing in the champion's colour, cards with depth, rarity rings, the prismatic flourish. */
   .row, .box { box-shadow: var(--depth); }
+  /* The site's champion-card look (Nico 2026-12-07: "Want ui to be similar to champ cards on site"): each part in its
+     own card with a muted title, item names under the icons, Q/W/E/R in the site's skill colours. */
+  .card { display: grid; gap: 8px; padding: 12px 14px; margin-top: 12px; border-radius: 16px; background: var(--surface); box-shadow: var(--depth); }
+  .card > h4 { margin: 0; color: var(--muted); font-size: 15px; font-weight: 600; }
+  .card .box { margin-top: 0; background: transparent; border-color: transparent; box-shadow: none; padding: 0; }
+  .card .box.now { border: 0; }
+  .card .path { gap: 8px; }
+  .card .slot { min-width: 0; }
+  .slot .nm { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-style: normal; font-size: 10px;
+    line-height: 1.2; letter-spacing: -0.01em; text-transform: none; font-weight: 500; color: var(--fg); text-align: center; margin-top: 2px; overflow-wrap: normal; hyphens: auto; }
+  .slot.nx .nm { color: var(--gold); }
+  [data-k="Q"] { --skill: #4ea8ff; } [data-k="W"] { --skill: #3ccf8e; } [data-k="E"] { --skill: #b48cff; } [data-k="R"] { --skill: #f2b544; }
+  .quick .key[data-k] { background: var(--skill); color: #0b0f14; font-weight: 800; }
   .hero { position: relative; display: flex; align-items: flex-end; gap: 14px; min-height: 132px; padding: 16px 18px; margin: -4px 0 14px;
     border-radius: 18px; border: 1px solid var(--line); overflow: hidden; background: var(--surface); box-shadow: var(--depth); }
   /* The site's champion-page glow (globals.css .cp-hero-glow), in the champion's colour; the site's blue without one. */
@@ -1297,7 +1310,7 @@
       const opBadge = op && opCls ? `<img class="opaug" src="${SITE}/icons/augments/${op.by}.webp" alt="" data-drop>` : "";
       const sn = sellN.get(itemId(it.icon ?? "") % 10000);
       const sell = sn ? `<b class="csell${sn === 1 ? " first" : ""}" title="${sn === 1 ? "Past 100% crit: sell this one first" : `Past 100% crit: sell order ${sn}`}">${sn}</b>` : "";
-      return `<div class="slot${st}${sw ? " sw" : ""}${opCls}" title="${esc([`${nx ? "Building: " : ""}${it.name} · ${why}`, does ? "" : whatItDoes("items", itemId(it.icon ?? ""))].filter(Boolean).join("\n"))}">${nx ? ico("down", "arr") : ""}<img src="${src(it.icon ?? "")}" alt="" data-drop>${opBadge}${sell}${bar}<span>${lbl}</span></div>`;
+      return `<div class="slot${st}${sw ? " sw" : ""}${opCls}" title="${esc([`${nx ? "Building: " : ""}${it.name} · ${why}`, does ? "" : whatItDoes("items", itemId(it.icon ?? ""))].filter(Boolean).join("\n"))}">${nx ? ico("down", "arr") : ""}<img src="${src(it.icon ?? "")}" alt="" data-drop>${opBadge}${sell}${bar}<span>${lbl}</span><em class="nm">${esc(it.name)}</em></div>`;
     };
     const tiles = shown.map(tile).join("");
     // Swaps already sit in the path (dashed ring, reason on hover). Other options: icons only, reason on hover.
@@ -1435,8 +1448,8 @@
       setView(`
         ${hero(g.champ, esc(label(g.champ)), "", "head", true).replace(/<\/div>$/, `<div class="foes" id="foes"></div></div>`)}
         <div class="cols">
-        <section><h2>Items</h2><div id="items"></div>
-        <h2>Quick build</h2><div id="quick"></div></section>
+        <section><div class="card"><h4>Full build</h4><div id="items"></div></div>
+        <div class="card"><h4>Skill order and spells</h4><div id="quick"></div></div></section>
         <section id="augSec"><h2 id="augHead">Augments</h2>
         <div id="augs"></div></section>
         </div>
@@ -1551,7 +1564,7 @@
     const src = (u) => (u?.startsWith("http") ? u : SITE + (u ?? ""));
     // The start moved to the top of the Items box (startBox, Nico 2026-12-06).
     box.innerHTML = `<div class="quick">
-      <div class="keys"${b.skillSplit ? ` title="${b.skillSplit.weak ? "Your pick, weaker evidence" : "Your pick, estimated"}"` : ""}>${b.skillSplit ? `<span class="key">${esc(b.skillSplit.first)}</span><span class="why">to ${b.skillSplit.points}, then</span>` : ""}${(b.skills ?? []).map((k, i) => `${i ? `<span class="why">›</span>` : ""}<span class="key">${esc(k)}</span>`).join("")}</div>
+      <div class="keys"${b.skillSplit ? ` title="${b.skillSplit.weak ? "Your pick, weaker evidence" : "Your pick, estimated"}"` : ""}>${b.skillSplit ? `<span class="key">${esc(b.skillSplit.first)}</span><span class="why">to ${b.skillSplit.points}, then</span>` : ""}${(b.skills ?? []).map((k, i) => `${i ? `<span class="why">›</span>` : ""}<span class="key" data-k="${esc(k)}">${esc(k)}</span>`).join("")}</div>
       ${flashOrder(b.spells ?? []).map((sp) => `<span class="spell" title="${esc([sp.name, spellWhyText(c.spellWhy, c.name)].filter(Boolean).join("\n"))}"><img src="${src(sp.icon)}" alt=""></span>`).join("")}
     </div>`;
   }
