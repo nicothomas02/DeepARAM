@@ -5303,8 +5303,16 @@ th > button[data-tip] {
 .home-patch { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; }
 .home-patch .patch-countdown { margin: 0; padding: 0; border: 0; background: none; }
 .home-recap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; color: inherit; text-decoration: none; }
-.home-recap span { color: var(--muted); }
+.home-recap-sum { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; color: var(--muted); }
+.home-recap-up, .home-recap-down { font-weight: 700; font-variant-numeric: tabular-nums; }
+.home-recap-up { color: var(--good); }
+.home-recap-down { color: var(--bad); }
 .home-recap:hover b { text-decoration: underline; }
+/* The whole patch card is the recap's link (the countdown in it has no links of its own). */
+.home-patch { position: relative; }
+.home-recap::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.home-recap:focus-visible { outline: none; }
+.home-recap:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* Hero: what the site is, two ways in, and the tour offer for first-time visitors. Not .lede/.eyebrow, so
    Simple view keeps it. */
 /* Home: three cards on what sets the site apart, under the hero. */
@@ -5403,6 +5411,11 @@ html[data-colors="colorblind"] :is(.deepscore, .ds-inline)[data-tier="C"] { --ds
 }
 .deepscore[data-tier="S"] .ds-tier { color: #fff; }
 .deepscore[data-tier="D"] .ds-tier { background: var(--raised); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
+/* The tag keeps its own text colour where a list greys its <small> text (.cp-slot-nums small made the A and B letters
+   grey on orange and yellow, 1.3:1 and 1.8:1; sweep 2026-12-06): dark on A, B and C, white on S. */
+:is(.deepscore, .ds-inline) .ds-tier.ds-tier { color: #10131a; }
+:is(.deepscore, .ds-inline)[data-tier="S"] .ds-tier.ds-tier { color: #fff; }
+:is(.deepscore, .ds-inline)[data-tier="D"] .ds-tier.ds-tier { color: var(--muted); }
 button.deepscore {
   cursor: help;
 }
@@ -6338,10 +6351,20 @@ html[data-view="simple"] [data-detailed] {
     width: 100%;
   }
 
-  /* Four choices in a 293px card (iPhone Duo folded): tighter buttons so "All time" isn't cut off. */
+  /* Four choices in a 293px card (iPhone Duo folded): tighter buttons so "All time" isn't cut off, each as wide as
+     its words plus a share of what's left, so "Live patch" isn't squeezed to the pill's edge (sweep 2026-12-06). */
   .stat-range .seg button {
+    flex: 1 1 auto;
     min-width: 0;
-    padding: 0 0.4rem;
+    padding: 0 0.45rem;
+  }
+}
+
+/* Narrower still (344px): two rows of two, so no label touches its pill's edge. */
+@media (max-width: 360px) {
+  .stat-range .seg {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -6553,8 +6576,16 @@ html[data-view="simple"] [data-detailed] {
   display: grid;
   gap: 0.75rem;
   align-items: center;
-  grid-template-columns: 24px minmax(0, 1fr) 4.5rem 4.5rem 5.5rem;
+  grid-template-columns: 24px minmax(0, 1fr) 4.5rem 4.5rem 1.5rem;
 }
+/* In range: a check or a cross (PbeHit.tsx), the words on hover. */
+.pbe-scorecard .pbe-hit {
+  display: inline-grid;
+  place-items: center end;
+  cursor: help;
+}
+.pbe-hit-yes { color: var(--good); }
+.pbe-hit-no { color: var(--bad); }
 .pbe-scorecard .rank-head {
   padding: 0 0.5rem;
   margin-inline: -0.5rem;
@@ -6577,7 +6608,8 @@ html[data-view="simple"] [data-detailed] {
   }
   .pbe-scorecard .rank.plain.recap-movers a,
   .pbe-scorecard .rank-head {
-    grid-template-columns: 24px minmax(0, 1fr) 3.5rem 3.5rem 4.5rem;
+    grid-template-columns: 24px minmax(0, 1fr) 4.6rem 4.6rem 1.25rem;
+    gap: 0.5rem;
   }
 }
 
@@ -7602,4 +7634,29 @@ html[data-view="detailed"] .wr-ci {
   text-overflow: ellipsis;
   white-space: nowrap;
   vertical-align: top;
+}
+
+/* An explainer folded behind "(i) How it works" (components/InfoFold.tsx). */
+.info-fold {
+  margin-top: 0.75rem;
+}
+.info-fold > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 32px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  cursor: pointer;
+  list-style: none;
+}
+.info-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.info-fold > summary:hover,
+.info-fold[open] > summary {
+  color: var(--fg);
+}
+.info-fold > .table-note {
+  margin-top: 0.4rem;
 }

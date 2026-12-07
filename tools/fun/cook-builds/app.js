@@ -79,8 +79,11 @@ LabI18n.ready(function () {
     // Off-menu specials (menu: "off", Nico 2026-11-19) use augments outside the champion's pool on purpose.
     if (b.menu === "off") return `<p class="doubt offmenu"><b>${T("Off-menu")}</b> ${esc(T("Uses augments {champion} isn't normally offered. Just for fun: it may never come together in a real game.", { champion: champ(b) }))}</p>`;
     const d = doubts[b.id];
-    if (!d || !d.augments || !d.augments.length) return "";
-    const names = d.augments.map((a) => augName(a)).join(", ");
+    // Only the augments this build shows: the checks run daily, so an archived special (or one edited since) can carry a
+    // doubt about an augment it no longer uses (sweep 2026-12-06: Bloodlust Is Healthcare named Critical Healing).
+    const shown = (d && d.augments ? d.augments : []).filter((a) => b.augments.some((x) => (a.id != null && x.id === a.id) || x.name === a.name));
+    if (!shown.length) return "";
+    const names = shown.map((a) => augName(a)).join(", ");
     return `<p class="doubt"><b>${T("May not work in a real game")}</b> ${esc(T("{champion} may not be offered {augments} this patch, so this build might not come together. Try it if they show up.", { champion: champ(b), augments: names }))}</p>`;
   }
 
