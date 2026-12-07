@@ -838,6 +838,17 @@ describe("build engine", () => {
     expect(go("Akshan", [2016]).rules).toContain("augmentOpens");
   }, 30_000);
 
+  it("Jeweled Gauntlet's Infinity Edge only goes to champions who buy crit (pairCritFit: Braum, Leona, Lulu)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const go = (id: string, taken: number[]) => plan({ champ: champs.find((x) => x.id === id)!, kinds: k, picks: p0, fit: null, game: { champ: id, items: [] }, taken });
+    const ie = (id: string) => [...go(id, [1048]).path, ...go(id, [1048]).swaps.map((s) => s.item)].some((x) => itemId(x.icon) === 3031);
+    for (const c of ["Braum", "Leona", "Lulu", "Shen"]) expect(ie(c)).toBe(false);
+    // the rule is what keeps it out: with it off, the pooled pattern swaps Infinity Edge in on Braum
+    RULES.pairCritFit.on = false;
+    try { expect(ie("Braum")).toBe(true); } finally { RULES.pairCritFit.on = true; }
+  }, 30_000);
+
   it("a style vote that can't make a plan doesn't block a niche build; owned boots and items stay in the new build", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
