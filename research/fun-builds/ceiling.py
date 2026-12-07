@@ -57,14 +57,16 @@ NAME.update({k: v["name"] for k, v in SHARDS.items()})
 
 
 def item_styles(ro):
-    """As web/src/lib/champion-page.ts buildStyles(): an item's damage styles, plus tank and enchanter."""
+    """As web/src/lib/champion-page.ts labelStyles(): an item's damage styles, plus tank and enchanter. An AP item with
+    some health (ap_tank: Liandry's, Riftmaker, Rylai's, Bloodletter's) is AP, not tank (Nico 2026-12-06: Yunara's
+    tank playstyle held one tank item, Titanic Hydra; the rest were AP)."""
     r, out = set(ro or []), []
     if "crit" in r: out.append("crit")
     if r & {"onhit", "ap_onhit"}: out.append("onhit")
     if "lethality" in r: out.append("lethality")
     if r & {"ap", "ap_onhit", "ap_tank"}: out.append("ap")
     if r & {"ad", "ability_ad", "bruiser"} and not r & {"crit", "lethality", "onhit"}: out.append("fighter")
-    if r & {"tank", "ap_tank"}: out.append("tank")
+    if "tank" in r: out.append("tank")
     if "support" in r: out.append("enchanter")
     return out
 

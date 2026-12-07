@@ -482,7 +482,6 @@
  "Not compared": "未比较",
  "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "模拟器无法以同样方式优化常规出装，没有同等条件的对比对象",
  "Best matchups: the 5% of enemy teams that suit the build most.": "最佳对局：最适合该出装的5%敌方阵容。",
- "{n} styles": "{n} 种玩法",
  "Ability hits apply on-hit effects, so {1} stacks faster.": "技能命中会触发攻击特效，所以{1}叠层更快。",
  "Leaving stealth triggers {1}.": "脱离隐身会触发{1}。",
  "More Ultimate casts trigger {1} more often.": "更多的大招施放让{1}触发得更频繁。",
@@ -516,5 +515,10 @@
  "Only": "仅",
  "Built around": "核心",
  "Average with only this augment of the pair": "只有这对中的这个强化时的平均",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "两个强化一起带来的、超过各自单独的部分：模拟值，按真实对局的表现缩小。"
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "两个强化一起带来的、超过各自单独的部分：模拟值，按真实对局的表现缩小。",
+ "Projected DeepScore: extrapolated from the simulator against the usual build, lower confidence.": "预测 DeepScore：根据模拟器相对常规出装推算，可信度较低。",
+ "Its most bought item: {n} games on this champion.": "最常购买的装备：该英雄 {n} 场。",
+ "Simulator, 4 items: {dmg} damage and {heal} ally healing per fight, against {dmg2} and {heal2} with the same item on the champion's usual build.": "模拟器，4 件装备：每场战斗 {dmg} 伤害和 {heal} 友军治疗，同一装备在该英雄常规出装中为 {dmg2} 和 {heal2}。",
+ "Real games with this item on this champion, in any build (not only this path): {wr} win rate in {n} games.": "该英雄带这件装备的真实对局，任意出装（不只是这条路线）：{n} 场胜率 {wr}。",
+ "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.": "攻击越多，友军治疗触发越多：Runaan's Hurricane 的箭矢、Statikk Shiv 和 Guinsoo's Rageblade。"
 }

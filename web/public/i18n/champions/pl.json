@@ -453,7 +453,6 @@
  "Not compared": "Bez porównania",
  "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "Symulator nie potrafi dostroić zwykłego buildu w ten sam sposób, więc nie ma z czym porównać na równych zasadach",
  "Best matchups: the 5% of enemy teams that suit the build most.": "Najlepsze starcia: 5% drużyn przeciwnika, które najbardziej pasują do buildu.",
- "{n} styles": "{n} stylów",
  "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "Dodatkowe trafienia {1} nakładają efekty przy trafieniu, więc {2} działa częściej.",
  "{1}'s Move Speed feeds {2}'s bonus.": "Prędkość ruchu z {1} zasila premię {2}.",
  "Combo": "Kombinacja",
@@ -461,5 +460,10 @@
  "Only": "Tylko",
  "Built around": "Zbudowane wokół",
  "Average with only this augment of the pair": "Średnio tylko z tym wzmocnieniem z pary",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Co dwa wzmocnienia dają razem ponad każde osobno: symulacja, zmniejszona do tego, co pokazują prawdziwe gry."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Co dwa wzmocnienia dają razem ponad każde osobno: symulacja, zmniejszona do tego, co pokazują prawdziwe gry.",
+ "Projected DeepScore: extrapolated from the simulator against the usual build, lower confidence.": "Prognozowany DeepScore: ekstrapolowany z symulatora względem zwykłego buildu, mniejsza pewność.",
+ "Its most bought item: {n} games on this champion.": "Najczęściej kupowany przedmiot: {n} gier tym bohaterem.",
+ "Simulator, 4 items: {dmg} damage and {heal} ally healing per fight, against {dmg2} and {heal2} with the same item on the champion's usual build.": "Symulator, 4 przedmioty: {dmg} obrażeń i {heal} leczenia sojuszników na walkę, wobec {dmg2} i {heal2} z tym samym przedmiotem w zwykłym buildzie bohatera.",
+ "Real games with this item on this champion, in any build (not only this path): {wr} win rate in {n} games.": "Prawdziwe gry z tym przedmiotem na tym bohaterze, w dowolnym buildzie (nie tylko tej ścieżce): {wr} zwycięstw w {n} grach.",
+ "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.": "Więcej ataków uruchamia leczenie sojuszników: pociski Runaan's Hurricane, Statikk Shiv i Guinsoo's Rageblade."
 }
