@@ -1,0 +1,166 @@
+{
+ "note": "Don't Change the Channel: simulator shield per fight (usual build, 5 enemies, seeds 7-10) and AramHex win vs the champion's average. strong = 1,000+ shield per fight and real games not leaning against (>= 0 pts). research/augment-interactions/dctc_strength.py",
+ "cut_shield": 1000,
+ "strong": [
+  "AurelionSol",
+  "Nunu",
+  "Rammus"
+ ],
+ "champions": {
+  "AurelionSol": {
+   "shield_per_fight": 1705,
+   "real_win_vs_avg": 4.3,
+   "games": 720015
+  },
+  "Sion": {
+   "shield_per_fight": 1451,
+   "real_win_vs_avg": -0.9,
+   "games": 24349
+  },
+  "Xerath": {
+   "shield_per_fight": 1406,
+   "real_win_vs_avg": -2.7,
+   "games": 59310
+  },
+  "Katarina": {
+   "shield_per_fight": 1250,
+   "real_win_vs_avg": -2.0,
+   "games": 102520
+  },
+  "Vladimir": {
+   "shield_per_fight": 1248,
+   "real_win_vs_avg": -2.4,
+   "games": 74736
+  },
+  "Nunu": {
+   "shield_per_fight": 1124,
+   "real_win_vs_avg": 1.9,
+   "games": 64152
+  },
+  "Rammus": {
+   "shield_per_fight": 1027,
+   "real_win_vs_avg": 1.6,
+   "games": 15953
+  },
+  "Jhin": {
+   "shield_per_fight": 816,
+   "real_win_vs_avg": -2.2,
+   "games": 5598
+  },
+  "Karthus": {
+   "shield_per_fight": 677,
+   "real_win_vs_avg": -4.3,
+   "games": 18741
+  },
+  "TahmKench": {
+   "shield_per_fight": 661,
+   "real_win_vs_avg": -8.6,
+   "games": 13889
+  },
+  "MissFortune": {
+   "shield_per_fight": 573,
+   "real_win_vs_avg": -3.7,
+   "games": 24917
+  },
+  "Lucian": {
+   "shield_per_fight": 550,
+   "real_win_vs_avg": -2.4,
+   "games": 21628
+  },
+  "Velkoz": {
+   "shield_per_fight": 538,
+   "real_win_vs_avg": -2.9,
+   "games": 28758
+  },
+  "Zac": {
+   "shield_per_fight": 515,
+   "real_win_vs_avg": -3.4,
+   "games": 8031
+  },
+  "Galio": {
+   "shield_per_fight": 434,
+   "real_win_vs_avg": -1.0,
+   "games": 62869
+  },
+  "Malzahar": {
+   "shield_per_fight": 432,
+   "real_win_vs_avg": -2.1,
+   "games": 23934
+  },
+  "Fiddlesticks": {
+   "shield_per_fight": 428,
+   "real_win_vs_avg": 0.4,
+   "games": 77736
+  },
+  "Akshan": {
+   "shield_per_fight": 292,
+   "real_win_vs_avg": -2.2,
+   "games": 8205
+  },
+  "Irelia": {
+   "shield_per_fight": 286,
+   "real_win_vs_avg": -5.6,
+   "games": 12936
+  },
+  "Vi": {
+   "shield_per_fight": 246,
+   "real_win_vs_avg": 0.0,
+   "games": 23809
+  },
+  "Pantheon": {
+   "shield_per_fight": 212,
+   "real_win_vs_avg": -3.2,
+   "games": 14520
+  },
+  "Taliyah": {
+   "shield_per_fight": 200,
+   "real_win_vs_avg": -4.1,
+   "games": 16575
+  },
+  "Pyke": {
+   "shield_per_fight": 186,
+   "real_win_vs_avg": -2.1,
+   "games": 17875
+  },
+  "KSante": {
+   "shield_per_fight": 170,
+   "real_win_vs_avg": -2.5,
+   "games": 9997
+  },
+  "Warwick": {
+   "shield_per_fight": 149,
+   "real_win_vs_avg": -5.9,
+   "games": 3532
+  },
+  "Varus": {
+   "shield_per_fight": 129,
+   "real_win_vs_avg": -2.0,
+   "games": 69225
+  },
+  "Briar": {
+   "shield_per_fight": 112,
+   "real_win_vs_avg": -3.8,
+   "games": 8669
+  },
+  "Gragas": {
+   "shield_per_fight": 0,
+   "real_win_vs_avg": -3.1,
+   "games": 12448
+  },
+  "Janna": {
+   "shield_per_fight": 0,
+   "real_win_vs_avg": -3.6,
+   "games": 9206
+  },
+  "MasterYi": {
+   "shield_per_fight": 0,
+   "real_win_vs_avg": -7.7,
+   "games": 32102
+  },
+  "Quinn": {
+   "shield_per_fight": 0,
+   "real_win_vs_avg": -4.5,
+   "games": 1644
+  }
+ }
+}

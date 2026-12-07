@@ -5,8 +5,10 @@
 #include <atomic>
 #include <functional>
 #include <cstddef>
+#include <cctype>
 #include <cmath>
 #include <limits>
+#include <map>
 #include <memory>
 #include <stdexcept>
 #include <unordered_map>
@@ -71,10 +73,24 @@ const StrSet BURSTY{"Burst", "Assassin"};
 const StrSet CATCH{"Catcher", "Vanguard"};
 const NumSet SUSTAIN_ITEMS{3072, 3153, 3074, 4633, 3146, 6610, 6673, 3065, 3083};
 const char* shield_augment(const Val& a) {
-  // SHIELD_AUGMENTS[a]: { 1180: "Big Brain", 180: "Big Brain", 2131: "Don't Change the Channel" }
+  // SHIELD_AUGMENTS[a]: { 1180: "Big Brain", 180: "Big Brain", 2131: "Don't Change the Channel", 1333: "Escape Plan" }
   const std::string k = js::to_string(a);
   if (k == "1180" || k == "180") return "Big Brain";
   if (k == "2131") return "Don't Change the Channel";
+  if (k == "1333") return "Escape Plan";
+  return nullptr;
+}
+/** TS shieldAugment: Don't Change the Channel counts only on champions in dctc-strength.json's strong list (dctcStrength). */
+const char* shield_augment_of(const std::string& champ, const Val& a) {
+  const char* s = shield_augment(a);
+  if (!s || js::to_string(a) != "2131" || !rule("dctcStrength")) return s;
+  std::string c = champ;
+  for (auto& ch : c) ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+  for (const auto& x : data("dctc-strength").get("strong").items()) {
+    std::string y = js::to_string(x);
+    for (auto& ch : y) ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+    if (y == c) return s;
+  }
   return nullptr;
 }
 const NumSet SHIELD_ITEMS{6617, 6620, 3504, 6616, 3107, 3190, 3222, 6621, 3053, 3040, 3156};
@@ -216,11 +232,16 @@ Val triggers(const Val& k, const Val& fit, const Val& enemies, const Val& allies
   auto n = [](double x, const std::string& what) { return js::num_str(x) + " " + (x == 1 ? "enemy" : "enemies") + " " + what + "."; };
   std::vector<std::string> big;
   if (rule("shieldAugments")) {
+    // each shield augment with how many enemies hold it
     StrSet seen;
-    for (const auto& e : list)
+    std::map<std::string, int> cnt;
+    for (const auto& e : list) {
+      StrSet mine;
       for (const auto& a : arr_or_empty(e.get("augments")).items())
-        if (const char* s = shield_augment(a)) seen.add(s);
-    big = seen.order;
+        if (const char* s = shield_augment_of(js::to_string(e.get("champ")), a)) mine.add(s);
+      for (const auto& s : mine.order) { seen.add(s); ++cnt[s]; }
+    }
+    for (const auto& s : seen.order) big.push_back(cnt[s] > 1 ? s + " (" + std::to_string(cnt[s]) + " enemies)" : s);
   }
   const std::string shield_aug = big.size() ? "Enemy " + js::join(big, " and ") + ": Shield Reaver cuts the shield." : "";
   Val proven = Val::obj({

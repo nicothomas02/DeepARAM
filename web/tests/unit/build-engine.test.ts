@@ -1078,11 +1078,23 @@ describe("build engine", () => {
 
   it("an enemy Big Brain or Don't Change the Channel lights the champion's own Vs shields items (shieldAugments)", () => {
     expect(triggers(kinds, fit, [{ champ: "Lux", items: [], augments: [1180] }])["Vs shields"]).toMatch(/Big Brain/);
-    expect(triggers(kinds, fit, [{ champ: "Lux", items: [], augments: [2131] }, { champ: "Annie", items: [], augments: [1180] }])["Vs shields"]).toMatch(/Big Brain and Don't Change the Channel|Don't Change the Channel and Big Brain/);
+    expect(triggers(kinds, fit, [{ champ: "AurelionSol", items: [], augments: [2131] }, { champ: "Annie", items: [], augments: [1180] }])["Vs shields"]).toMatch(/Big Brain and Don't Change the Channel|Don't Change the Channel and Big Brain/);
     expect(triggers(kinds, fit, [{ champ: "Lux", items: [], augments: [1022] }])["Vs shields"]).toBeUndefined();
     const c = { ...champ, situational: [...champ.situational!, item(6695, { when: "Vs shields" })] };
     const p = plan({ champ: c, kinds, picks, fit, game: { ...game(["Lux"]), enemies: [{ champ: "Lux", items: [], augments: [1180] }] }, taken: [] });
     expect([...p.pointers.map((x) => ({ id: itemId(x.item.icon), why: x.why })), ...p.swaps.map((x) => ({ id: itemId(x.item.icon), why: x.why }))].some((x) => x.id === 6695 && /Shield Reaver/.test(x.why)), JSON.stringify(p.pointers)).toBe(true);
+  });
+
+  it("Don't Change the Channel lights Vs shields only on champions with a strong channel shield (dctcStrength, Nico 2026-12-06)", () => {
+    expect(triggers(kinds, fit, [{ champ: "AurelionSol", items: [], augments: [2131] }])["Vs shields"]).toMatch(/Don't Change the Channel/);
+    expect(triggers(kinds, fit, [{ champ: "Xerath", items: [], augments: [2131] }])["Vs shields"]).toBeFalsy();
+    expect(triggers(kinds, fit, [{ champ: "Lux", items: [], augments: [2131] }])["Vs shields"]).toBeFalsy();
+  });
+
+  it("an enemy Escape Plan lights Vs shields too, and the line counts its holders (shieldAugments, Nico 2026-12-07)", () => {
+    expect(triggers(kinds, fit, [{ champ: "DrMundo", items: [], augments: [1333] }])["Vs shields"]).toMatch(/Enemy Escape Plan:/);
+    const two = triggers(kinds, fit, [{ champ: "DrMundo", items: [], augments: [1333] }, { champ: "Yone", items: [], augments: [1333] }])["Vs shields"];
+    expect(two).toMatch(/Escape Plan \(2 enemies\)/);
   });
 
   it("against shields, the champion's own anti-shield item is a real swap, even when winning (shieldReaver, Nico 2026-12-05)", () => {
