@@ -8,7 +8,7 @@ import bootsVeto from "@/data/boots-veto.json";
 import { liveWithChange } from "./champions";
 import { FIT } from "./deepscore";
 import { clashWith, withoutClashes } from "./item-limits";
-import { alongCore, bestRow, buildOrder, canLead, gamesOf, ITEM_FOLLOWING, laterItems, clearlyBetter, offClassSituational, leading, MIN_FOLLOWING, MIN_GAMES, scoreRows, sameStyle, situational, skipsBoots, slotItems, fullPicks, realFullPicks, boughtForm, hasFollowing, type ItemRow, type Rated, type SlotCounts } from "./card-score";
+import { alongCore, bestRow, clearRow, buildOrder, canLead, gamesOf, ITEM_FOLLOWING, laterItems, clearlyBetter, offClassSituational, leading, MIN_FOLLOWING, MIN_GAMES, scoreRows, sameStyle, situational, skipsBoots, slotItems, fullPicks, realFullPicks, boughtForm, hasFollowing, type ItemRow, type Rated, type SlotCounts } from "./card-score";
 
 export { bestRow, buildOrder, scoreRows, type ItemRow, type Rated };
 import { SIMULATOR_IN_STATS } from "./sim-policy";
@@ -33,6 +33,7 @@ import {
   ranked,
   items,
   rewardItems,
+  transformsInto,
 } from "./items";
 import { repoHas, repoPath, readRepoJson } from "./repo-data";
 import { matesOf, type Mate } from "./duos";
@@ -104,12 +105,8 @@ type Builds = {
 };
 
 
-/** Per champion id: core build ("id,id,id") -> boots id -> core items bought before the boots. */
-/** Tear items: they turn into Muramana / Seraph's Embrace, which the feed's six-item builds never list. */
-const TEAR_ITEMS = new Set([3003, 3004]);
 /** Tear of the Goddess. */
 const TEAR = 3070;
-const TEAR_CORE_SHARE = 0.3;
 /** An earlier core still holds when each of its items is in at least this share of today's six-item builds. */
 const EARLIER_CORE_SUPPORT = 0.5;
 /** A starter can lead the card with MIN_FOLLOWING of the most common start's pick rate, or this many real games:
@@ -593,6 +590,12 @@ export function championPage(alias: string): ChampionPage | null {
     ...rows(b?.items?.boots),
     ...rows(b?.items?.starting, "start"),
   ]);
+  // Items that transform (from the game's item data) and their share of games when they clear the own-item bar.
+  const transforms = (i: number) => transformsInto(i) !== undefined || transformsInto(i % 10000) !== undefined;
+  const ownShare = (i: number) => {
+    const r = single.find((x) => boughtForm(x.items[0]) === boughtForm(i));
+    return r && (r.games ?? 0) >= OWN_ITEM_MIN && r.pickRate >= OWN_ITEM_SHARE ? r.pickRate : 0;
+  };
   const timing =
     (SIMULATOR_IN_STATS ? readRepoJson<BootsTiming>("data/estimates/boots_timing.json")?.champions[String(id)] : undefined) ?? {};
   // When players buy boots (Nico, 2026-11-20: boots in their real slot), from the purchase timelines of the owner's
@@ -604,22 +607,19 @@ export function championPage(alias: string): ChampionPage | null {
   const bootsRows = rows(b?.items?.boots);
   const noBootsFile = readRepoJson<{ skip: number[] }>("data/estimates/no_boots.json");
   const noBoots = skipsBoots(bootsRows, full, (i) => itemTier(i) === "boots", !!noBootsFile?.skip.includes(Number(id)));
-  // Tear builds (Manamune, Archangel's Staff) end the game as Muramana and Seraph's Embrace, which the feed's six-item
-  // builds never list, so a core rebuilt from them can't show those builds. Found comparing with another stats site
-  // (2026-11-21): Ezreal, Kassadin, Veigar and others lost their most played build. For a champion whose last cores
-  // from the feed itself were mostly tear builds, the card keeps those cores (labeled from earlier games).
   const orderRows = orderedCores(id);
-  const tearShare = (() => {
-    const all = orderRows.reduce((t, r) => t + r.weight, 0);
-    const tear = orderRows.filter((r) => r.items.some((i) => TEAR_ITEMS.has(i % 10000))).reduce((t, r) => t + r.weight, 0);
-    return all ? tear / all : 0;
-  })();
   // Cores rebuilt from six-item builds take the three items most often finished, which favours late items (Lord
   // Dominik's) over the one bought first (Yunara's Yun Tal, Nico 2026-11-21). So an earlier core from the feed itself, in
   // buying order, stays when today's six-item builds still back every one of its items.
   const fullWeight = full.reduce((t, r) => t + r.pickRate, 0);
-  const inFull = (i: number) =>
-    TEAR_ITEMS.has(i % 10000) ? 1 : (fullWeight ? full.filter((r) => r.items.includes(i)).reduce((t, r) => t + r.pickRate, 0) / fullWeight : 0);
+  const fullShare = (i: number) =>
+    fullWeight ? full.filter((r) => r.items.some((j) => boughtForm(j) === boughtForm(i))).reduce((t, r) => t + r.pickRate, 0) / fullWeight : 0;
+  // An item that transforms (Archangel's Staff, Manamune, Winter's Approach: lib/items.ts transformsInto, from the game's
+  // item data) is often missing from the feed's six-item builds, which list end-of-game items (Kassadin's ten builds
+  // hold no Seraph's Embrace though 85% of his players buy Archangel's). It counts by its share of the champion's games
+  // when it clears the own-item bar (OWN_ITEM_MIN games, OWN_ITEM_SHARE). This replaces the 30% Tear-core share (Nico
+  // 2026-12-07: "Make sure there aren't other cases where best items aren't being recommended").
+  const inFull = (i: number) => Math.max(fullShare(i), transforms(i) ? ownShare(i) : 0);
   const supported = (items: number[]) => items.every((i) => inFull(i) >= EARLIER_CORE_SUPPORT);
   const derivedCore = !early && !!b?.derived?.includes("items.core");
   const earlierCores = () => {
@@ -634,13 +634,12 @@ export function championPage(alias: string): ChampionPage | null {
     return [...m.values()].map((e) => ({ items: e.items, ...rated(e.wins / e.pick, e.pick) })).filter((r) => r.items.every((i) => all.has(i)));
   };
   const earlierTop = derivedCore ? [...earlierCores()].sort((x, y) => y.pickRate - x.pickRate)[0] : undefined;
-  const coreFromEarlier =
-    derivedCore && (tearShare >= TEAR_CORE_SHARE || (!!earlierTop && supported(earlierTop.items)));
+  const coreFromEarlier = derivedCore && !!earlierTop && supported(earlierTop.items);
   // A core may lead with MIN_GAMES real games (cores from earlier games, without counts: MIN_FOLLOWING of the top one).
   const scoredCore = leading(
     // Ranked by their own numbers from those games: today's six-item builds can't say which items came first.
     // Never a core the game won't let you own (Archangel's with Manamune: one Tear item, lib/item-limits.ts).
-    scoreItems((coreFromEarlier ? earlierCores().filter((r) => tearShare >= TEAR_CORE_SHARE || supported(r.items)) : rows(b?.items?.core)).filter(
+    scoreItems((coreFromEarlier ? earlierCores().filter((r) => supported(r.items)) : rows(b?.items?.core)).filter(
       (r) => withoutClashes(r.items).length === r.items.length,
     )),
     MIN_FOLLOWING,
@@ -655,7 +654,10 @@ export function championPage(alias: string): ChampionPage | null {
   const fullTop = Math.max(0, ...full.map((r) => r.pickRate));
   const legendary = (i: number) => itemTier(i) === "legendary";
   const followedFull = full.filter((r) => hasFollowing(r, fullTop) && r.items.filter(legendary).length >= 3 && withoutClashes(r.items).length === r.items.length);
-  const holdsAll = (r: ItemRow, ids: number[]) => ids.every((i) => r.items.some((j) => boughtForm(j) === boughtForm(i)));
+  // An own item that transforms and that none of the six-item builds lists (unseen) can't be checked against them, so
+  // it doesn't keep a core or a must-have out of a build (Kassadin's Archangel's Staff, 85% of his games).
+  const unseen = (i: number) => transforms(i) && fullShare(i) === 0 && ownShare(i) > 0;
+  const holdsAll = (r: ItemRow, ids: number[]) => ids.filter((i) => !unseen(i)).every((i) => r.items.some((j) => boughtForm(j) === boughtForm(i)));
   // Equal DeepScores can't be told apart: the build more players finish, then the one holding the most played core.
   const topCore = [...scoredCore].sort((a, b) => b.pickRate - a.pickRate)[0];
   const holdsTop = (r: ItemRow) => (topCore && holdsAll(r, topCore.items.filter((i) => itemTier(i) !== "boots")) ? 1 : 0);
@@ -797,6 +799,7 @@ export function championPage(alias: string): ChampionPage | null {
     const picked = (id: number) => !minPick || (single.find((r) => r.items[0] === id)?.pickRate ?? 0) >= minPick;
     const fits = (id: number) => critOk(id) && picked(id);
     const pool = afterCore(row, single, full).filter((r) => !away.has(r.items[0] % 10000) && fits(r.items[0]));
+    const poolWhole = afterCore(row, single, full, false, true).filter((r) => !away.has(r.items[0] % 10000) && fits(r.items[0]));
     const bySlot = slotItems(pool, row, itemClasses, itemSlots?.champions[String(id)], itemSlots?.all);
     const later = laterItems(pool, row, itemClasses);
     // An item that grows while held (STACKING: Hubris, Heartsteel, Tear items, Winter's Approach) is never a 5th/6th pick
@@ -811,7 +814,20 @@ export function championPage(alias: string): ChampionPage | null {
     // past the cap: items that clearly beat the champion's average are still options (not part of the six above)
     const situ = situationalItems(row, single, full, traits).flatMap((x) => x.options.map((o) => o.items[0]));
     const more = clearlyBetter(pool, later, row, itemClasses, situ, itemSituation);
-    return { ...row, later: [...later, ...more], ...(bySlot ? { slots: bySlot } : {}), full: picks.filter((r) => kept.includes(r.items[0])) };
+    // Items that transform (Archangel's Staff, Manamune, Winter's Approach: boughtWhole) join the options by the normal
+    // DeepScore comparison and own-item bar (Nico 2026-12-07, replacing the 30% Tear-core share): the champion's own
+    // players build it (OWN_ITEM_MIN games, OWN_ITEM_SHARE of games), it fits the core's style (a shared shop class) or
+    // clearly beats the champion's average (clearRow), and it scores above the weakest option shown. Added after the
+    // others, so no option is pushed out; they still never fill a 5th/6th slot (grows). Sweep 2026-12-07: Kassadin's
+    // Archangel's Staff (85% of his games) and Veigar's (45%) were on none of the card's lists.
+    const shown = [...later, ...more];
+    const weakest = Math.min(...shown.map((r) => r.deepScore ?? Infinity));
+    const styled = new Set(sameStyle(poolWhole, row.items, itemClasses).map((r) => r.items[0]));
+    const whole = poolWhole.filter(
+      (r) => boughtWhole(r) && !row.items.some((i) => boughtForm(i) === boughtForm(r.items[0])) && (r.games ?? 0) >= OWN_ITEM_MIN && r.pickRate >= OWN_ITEM_SHARE &&
+        (styled.has(r.items[0]) || clearRow(r)) && (!shown.length || (r.deepScore ?? -Infinity) > weakest),
+    );
+    return { ...row, later: [...shown, ...whole], ...(bySlot ? { slots: bySlot } : {}), full: picks.filter((r) => kept.includes(r.items[0])) };
   };
   // Share of the champion's typed legendary buys that are AP and AD (also gates augment -> item tips, pairFits).
   const typeShare = (() => {
@@ -1225,6 +1241,21 @@ function earlyBuilds(id: number): Pick<Required<Builds>["items"], "core" | "full
 }
 
 
+/** A Legendary that transforms (Archangel's Staff, Manamune, Winter's Approach; lib/items.ts transformsInto, from the
+ *  game's item data) whose row has real game counts: AramHex's rows count the transformed form's games under the item
+ *  bought (data/aramhex/fetch.py with_transformed), so its win rate is whole games, not the inventories of games that
+ *  ended before it finished (why lib/items.ts ranked leaves such items unscored). Unscored they could never reach the
+ *  card (sweep 2026-12-07: Kassadin's Archangel's Staff, 85% of his games, was on none of its lists). */
+const boughtWhole = (r: ItemRow): boolean =>
+  !ranked(r.items[0]) && (r.games ?? 0) > 0 && transformsInto(r.items[0]) !== undefined && itemTier(r.items[0]) === "legendary";
+const scorable = (r: ItemRow): boolean => ranked(r.items[0]) || boughtWhole(r);
+/** Single items best DeepScore first; boughtWhole rows are scored on the other items' scale, so no other item's score
+ *  moves (card-score scoreRows extra). */
+const scoreSinglesWith = (list: ItemRow[]): ItemRow[] => {
+  const scored = list.filter((r) => ranked(r.items[0])), extra = list.filter(boughtWhole);
+  return scored.length ? scoreRows(scored, FIT.items, { bound: true, extra }) : extra;
+};
+
 /** Every single item the champion builds, grouped by shop tier (Legendary, Boots, Epic...) and best DeepScore first within each tier. */
 function tiered(list: ItemRow[]): ItemRow[] {
   const seen = new Set<number>();
@@ -1235,8 +1266,8 @@ function tiered(list: ItemRow[]): ItemRow[] {
   // Components and items that transform are listed after the scored ones, by pick rate, without a DeepScore (lib/items.ts ranked).
   return ITEM_TIERS.flatMap((tier) => {
     const inTier = one.filter((r) => itemTier(r.items[0]) === tier);
-    const unscored = inTier.filter((r) => !ranked(r.items[0])).sort((x, y) => y.pickRate - x.pickRate);
-    return [...scoreSingles(inTier.filter((r) => ranked(r.items[0]))), ...unscored].map((r) => ({ ...r, tier }));
+    const unscored = inTier.filter((r) => !scorable(r)).sort((x, y) => y.pickRate - x.pickRate);
+    return [...scoreSinglesWith(inTier), ...unscored].map((r) => ({ ...r, tier }));
   });
 }
 
@@ -1292,11 +1323,12 @@ function withBoots(
 
 /** The legendary items to pick from after this core: scored against each other (the core items would otherwise
  *  crowd every option to the bottom of the scale), items bought with this core first (lib/card-score.ts alongCore). */
-function afterCore(core: ItemRow, single: ItemRow[], full: ItemRow[], keepClashes = false): ItemRow[] {
+function afterCore(core: ItemRow, single: ItemRow[], full: ItemRow[], keepClashes = false, whole = false): ItemRow[] {
   // Never an item the game won't let you own with a core item (Lord Dominik's after Mortal Reminder, Nico
   // 2026-11-23); situational lists keep them, as a swap for the item they clash with.
+  // whole: with the items that transform (boughtWhole), scored on the others' scale (the later list's Tear options).
   return alongCore(
-    scoreSingles(single.filter((r) => r.tier === "legendary" && ranked(r.items[0]) && !core.items.includes(r.items[0]) && (keepClashes || clashWith(r.items[0], core.items) === undefined))),
+    scoreSinglesWith(single.filter((r) => r.tier === "legendary" && (ranked(r.items[0]) || (whole && boughtWhole(r))) && !core.items.includes(r.items[0]) && (keepClashes || clashWith(r.items[0], core.items) === undefined))),
     core.items,
     full,
   );
