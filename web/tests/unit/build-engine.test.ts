@@ -602,6 +602,20 @@ describe("build engine", () => {
     expect(p.rules).toContain("tankConverter");
   }, 60_000);
 
+  it("a high-health team gets the champion's own %-health counter even unfiled, with a slot once all is core (hpCounters, swapCoreFallback: Lux)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    // Nico's Lux game 2026-12-06: Blackfire bought first (all core after that), enemy health ~36% over a typical team
+    const e = (champ: string, items: number[]) => ({ champ, items, level: 12 });
+    const game = { champ: "Lux", items: [2503, 3147, 2508, 3112, 3008], level: 12, gold: 750, t: 577, dead: false,
+      allies: ["Udyr", "Morgana", "Maokai", "MonkeyKing"].map((c) => ({ champ: c, level: 12 })),
+      enemies: [e("Kaisa", [6668]), e("TahmKench", [3084, 3070, 3111, 3083]), e("Thresh", [3084, 3121, 3158, 1033, 1033]), e("Shen", [3084, 1001, 3748]), e("Sett", [2031, 3111, 6631, 2501])] };
+    const p = plan({ champ: champs.find((x) => x.id === "Lux")!, kinds: k, picks: p0, fit: null, game, taken: [1388, 3051, 1105] });
+    expect(p.swaps.some((w) => itemId(w.item.icon) % 10000 === 6653 && w.kind === "proven" && w.replaces)).toBe(true);
+    expect(p.path.map((x) => itemId(x.icon) % 10000)).toContain(6653);
+    expect(p.rules).toContain("swapCoreFallback");
+  }, 60_000);
+
   it("no sell tip on a support item of the champion's own enchanter style (sellMismatch: Senna's Moonstone Renewer)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;

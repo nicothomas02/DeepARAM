@@ -2419,8 +2419,13 @@ Val PlanRun::target(double id, const RefSet& taken0, bool aug, const Ids& by) {
     if (!outs.empty()) return outs[0].p;
   }
   if (!rule("swapLastSlot")) return Val(nullptr);
+  // swapCoreFallback: a path that is all core has no open slot; then the last unbought item after Next gives way
+  Arr slots = open;
+  if (open.empty() && rule("swapCoreFallback"))
+    for (const Val& p : path) if (!is_owned(p) && !same(p, next.empty() ? Val() : next[0])) slots.push_back(p);
+  if (open.empty() && !slots.empty()) applied("swapCoreFallback");
   Arr free;
-  for (size_t i = open.size(); i-- > 0;) if (!taken0.has(open[i])) free.push_back(open[i]);
+  for (size_t i = slots.size(); i-- > 0;) if (!taken0.has(slots[i])) free.push_back(slots[i]);
   // the last open slot is a display rule, so an augment's swap doesn't push out an item another augment calls for
   if (rule("swapKeepsPulled") && aug) {
     // ...another augment: the swap's own augment calling for an open item keeps it only when that item is a
