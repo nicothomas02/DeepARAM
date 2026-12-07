@@ -5,7 +5,7 @@
   "n": 173,
   "ci95": [
    0.484,
-   0.704
+   0.703
   ]
  },
  "taken_vs_tank_share": {
@@ -22,17 +22,17 @@
    "n": 173,
    "ci95": [
     0.542,
-    0.742
+    0.741
    ]
   },
-  "r2_log": 0.716,
+  "r2_log": 0.714,
   "calibration_slope": 0.981,
   "mae_points": 1.75,
-  "dps_coefficient": 0.218,
+  "dps_coefficient": 0.219,
   "bins": [
    {
     "n": 34,
-    "predicted": 13.4,
+    "predicted": 13.41,
     "real": 13.78,
     "real_ci95": [
      12.48,
@@ -41,7 +41,7 @@
    },
    {
     "n": 35,
-    "predicted": 18.46,
+    "predicted": 18.45,
     "real": 19.07,
     "real_ci95": [
      18.29,
@@ -50,7 +50,7 @@
    },
    {
     "n": 34,
-    "predicted": 20.0,
+    "predicted": 19.99,
     "real": 20.58,
     "real_ci95": [
      19.98,
@@ -59,7 +59,7 @@
    },
    {
     "n": 35,
-    "predicted": 21.14,
+    "predicted": 21.13,
     "real": 21.18,
     "real_ci95": [
      20.66,
@@ -68,7 +68,7 @@
    },
    {
     "n": 35,
-    "predicted": 22.54,
+    "predicted": 22.55,
     "real": 21.47,
     "real_ci95": [
      20.87,
@@ -131,9 +131,9 @@
      0.747
     ]
    },
-   "raw_bias": 0.036,
-   "raw_bias_se": 0.051,
-   "resid_sd": 0.094
+   "raw_bias": 0.042,
+   "raw_bias_se": 0.048,
+   "resid_sd": 0.097
   },
   {
    "role": "marksman",
@@ -239,20 +239,20 @@
    "sim_dps": 291
   },
   {
-   "champion": "Hecarim",
-   "role": "fighter",
-   "residual": 0.18,
-   "factor": 1.2,
-   "real_share": 23.2,
-   "sim_dps": 258
-  },
-  {
    "champion": "Sona",
    "role": "support",
    "residual": 0.18,
    "factor": 1.2,
    "real_share": 11.0,
    "sim_dps": 67
+  },
+  {
+   "champion": "Hecarim",
+   "role": "fighter",
+   "residual": 0.18,
+   "factor": 1.2,
+   "real_share": 23.2,
+   "sim_dps": 258
   },
   {
    "champion": "Samira",
@@ -357,7 +357,7 @@
   "Annie": 0.91,
   "Aphelios": 1.13,
   "Ashe": 0.94,
-  "AurelionSol": 1.01,
+  "AurelionSol": 1.02,
   "Aurora": 1.11,
   "Azir": 0.96,
   "Bard": 1.14,
@@ -368,7 +368,7 @@
   "Briar": 0.95,
   "Caitlyn": 1.02,
   "Camille": 0.95,
-  "Cassiopeia": 0.92,
+  "Cassiopeia": 0.93,
   "Chogath": 1.11,
   "Corki": 1.16,
   "Darius": 1.02,
@@ -379,7 +379,7 @@
   "Elise": 0.89,
   "Evelynn": 1.08,
   "Ezreal": 1.04,
-  "Fiddlesticks": 1.11,
+  "Fiddlesticks": 1.12,
   "Fiora": 0.93,
   "Fizz": 0.93,
   "Galio": 1.03,
@@ -404,7 +404,7 @@
   "KSante": 1.06,
   "Kaisa": 0.95,
   "Kalista": 1.11,
-  "Karma": 0.86,
+  "Karma": 0.82,
   "Karthus": 1.19,
   "Kassadin": 0.96,
   "Katarina": 1.16,
@@ -442,9 +442,9 @@
   "Nidalee": 1.04,
   "Nilah": 0.99,
   "Nocturne": 0.95,
-  "Nunu": 0.94,
+  "Nunu": 0.93,
   "Olaf": 1.15,
-  "Orianna": 0.84,
+  "Orianna": 0.85,
   "Ornn": 0.98,
   "Pantheon": 0.96,
   "Poppy": 1.05,
@@ -477,25 +477,25 @@
   "Sona": 1.2,
   "Soraka": 0.61,
   "Swain": 1.21,
-  "Sylas": 1.07,
+  "Sylas": 1.08,
   "Syndra": 0.93,
-  "TahmKench": 1.1,
+  "TahmKench": 1.09,
   "Taliyah": 0.98,
   "Talon": 1.13,
-  "Taric": 1.16,
+  "Taric": 1.17,
   "Teemo": 0.81,
   "Thresh": 1.44,
   "Tristana": 0.87,
   "Trundle": 0.89,
   "Tryndamere": 1.02,
-  "TwistedFate": 1.0,
+  "TwistedFate": 1.01,
   "Twitch": 1.04,
   "Udyr": 1.07,
   "Urgot": 0.94,
   "Varus": 0.99,
   "Vayne": 0.96,
   "Veigar": 0.92,
-  "Velkoz": 1.12,
+  "Velkoz": 1.13,
   "Vex": 1.11,
   "Vi": 0.94,
   "Viego": 1.17,
@@ -754,7 +754,7 @@
   "spearman": 0.609,
   "ci95": [
    0.484,
-   0.704
+   0.703
   ],
   "role_adjusted": 0.654,
   "taken": 0.877,
