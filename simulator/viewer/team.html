@@ -171,9 +171,8 @@ td.who { font-family: var(--body); }
               <button type="button" role="radio" aria-checked="false" data-fight="simple" title="Every hit lands, both ways, and items are timed perfectly (Zhonya's on the exact killing hit). Best for comparing raw numbers.">Perfect play</button>
             </span>
           </div>
-          <!-- Slot for the engine's team5_to_ace setting (not on main yet): team.js shows and wires it once the engine
-               lists the key. 0 off, 1 your team, 2 the enemy team, 3 both. -->
-          <label class="menu-field" id="acePair" hidden>Fight to the ace
+          <!-- The engine's model key team5_to_ace (team.js): 0 off, 1 your team, 2 the enemy team, 3 both. -->
+          <label class="menu-field" id="acePair" hidden title="Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.">Fight to the ace
             <select id="aceSel"><option value="0">Off</option><option value="1">Your team</option><option value="2">Enemy team</option><option value="3">Both</option></select></label>
           <button id="popularTeams" type="button" title="Both teams as the lineups seen most often in real games">Most popular teams</button>
           <details class="how"><summary>How it works</summary>
@@ -230,8 +229,8 @@ td.who { font-family: var(--body); }
     </div>
   </section>
 </main>
-<script>window.REPLAY_VERSION = "113";</script>
+<script>window.REPLAY_VERSION = "114";</script>
 <script src="i18n.js?v=82"></script>
-<script src="team.js?v=88"></script>
+<script src="team.js?v=89"></script>
 </body>
 </html>

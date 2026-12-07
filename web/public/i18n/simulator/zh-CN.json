@@ -334,5 +334,6 @@
  "Settings": "设置",
  "Fight to the ace": "战至团灭",
  "Both": "双方",
- "Sound": "声音"
+ "Sound": "声音",
+ "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "关：一方可能在团灭前撤退。否则该方会一直战斗到团灭。"
 }

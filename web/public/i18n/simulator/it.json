@@ -334,5 +334,6 @@
  "Settings": "Impostazioni",
  "Fight to the ace": "Combattere fino all'ace",
  "Both": "Entrambi",
- "Sound": "Audio"
+ "Sound": "Audio",
+ "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Disattivato: una squadra può ritirarsi prima di cadere tutta. Altrimenti quella squadra combatte finché non cade tutta."
 }

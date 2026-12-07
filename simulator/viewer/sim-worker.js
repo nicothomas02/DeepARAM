@@ -1,5 +1,8 @@
 // Runs the simulator's WebAssembly engine off the page's main thread.
-// Messages in: {id, args}. Messages out: {id, ok, stdout, stderr, trace}.
+// Messages in: {id, args, model?}. Messages out: {id, ok, stdout, stderr, trace}.
+// model: rules-file model keys that --set doesn't take (like team5_to_ace, the team page's "Fight to the ace"): the
+// run reads a copy of data/mayhem_rules.json with them set. Kept next to the live data, which the engine reads from
+// beside the rules file.
 "use strict";
 const BUST = self.location.search;
 // Threads: where the page is cross-origin isolated (the browser then allows shared memory), the threaded engine
@@ -50,11 +53,23 @@ function loadPbe(sim) {
 }
 
 self.onmessage = async (e) => {
-  const { id, args } = /** @type {SimWorkerRequest} */ (e.data);
+  const { id, model } = /** @type {SimWorkerRequest} */ (e.data);
+  let { args } = /** @type {SimWorkerRequest} */ (e.data);
   const sim = await ready;
   if (args.includes("--game-data")) {
     try { await loadPbe(sim); } catch (x) {
       self.postMessage({ id, ok: false, stdout: "", stderr: "error: couldn't load the PBE patch's data", trace: null });
+      return;
+    }
+  }
+  if (model && Object.keys(model).length) {
+    try {
+      const rules = JSON.parse(/** @type {string} */ (sim.FS.readFile("data/mayhem_rules.json", { encoding: "utf8" })));
+      Object.assign(rules.model, model);
+      sim.FS.writeFile("data/page_rules.json", JSON.stringify(rules));
+      args = [...args, "--rules", "data/page_rules.json"];
+    } catch (x) {
+      self.postMessage({ id, ok: false, stdout: "", stderr: "error: couldn't apply the fight settings", trace: null });
       return;
     }
   }

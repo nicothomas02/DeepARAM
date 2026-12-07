@@ -334,5 +334,6 @@
  "Settings": "Nastavení",
  "Fight to the ace": "Bojovat až do ace",
  "Both": "Oba",
- "Sound": "Zvuk"
+ "Sound": "Zvuk",
+ "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Vypnuto: tým může ustoupit dřív, než padne celý. Jinak tento tým bojuje, dokud nepadne celý."
 }

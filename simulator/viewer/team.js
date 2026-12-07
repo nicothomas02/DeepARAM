@@ -37,14 +37,19 @@
   let nextId = 1;
   /** @type {Map<number, (r: SimWorkerResult) => void>} */
   const pending = new Map();
-  /** @param {string[]} args @returns {Promise<SimWorkerResult>} */
-  function call(args) {
+  /** @param {string[]} args @param {Record<string, number>} [model] @returns {Promise<SimWorkerResult>} */
+  function call(args, model) {
     return new Promise((resolve) => {
       const id = nextId++;
       pending.set(id, resolve);
-      /** @type {Worker} */ (worker).postMessage({ id, args });
+      /** @type {Worker} */ (worker).postMessage(model ? { id, args, model } : { id, args });
     });
   }
+  // Fight to the ace (2026-12-07, the engine's model key team5_to_ace): 0 off, the default (a side may back off
+  // before it's aced), 1 your team, 2 the enemy team, 3 both fight on until aced. Remembered on this device.
+  const ACE_KEY = "deeparam-sim-to-ace";
+  let toAce = 0;
+  try { toAce = Math.min(3, Math.max(0, Number(localStorage.getItem(ACE_KEY)) || 0)); } catch (e) { /* storage blocked */ }
   /** @param {string} text @param {string} [kind] */
   function status(text, kind) {
     const el = $("status");
@@ -300,7 +305,7 @@
   function setBusy(on) {
     busy = on;
     toSiblings({ type: "deeparam-team-busy", on });
-    for (const b of /** @type {const} */ (["runTeam", "popularTeams", "randomBoth", "randomAllies", "randomFoes", "allySize", "foeSize", "patchSel"])) if ($(b)) $(b).disabled = on;
+    for (const b of /** @type {const} */ (["runTeam", "popularTeams", "randomBoth", "randomAllies", "randomFoes", "allySize", "foeSize", "patchSel", "aceSel"])) if ($(b)) $(b).disabled = on;
     for (const b of fightButtons()) b.disabled = on;
   }
   // user: the visitor asked for this fight (the site scrolls the replay into view); the first one runs on its own.
@@ -318,7 +323,7 @@
     }
     setBusy(true);
     status(T("Simulating the teamfight…"), "busy");
-    call(args).then((r) => {
+    call(args, toAce ? { team5_to_ace: toAce } : undefined).then((r) => {
       setBusy(false);
       if (!r.ok) { status(T("The simulation failed:") + " " + (r.stderr || T("unknown error")).replace(/^error:\s*/, ""), "err"); return; }
       /** @type {SimTeamTrace | null} */
@@ -476,6 +481,14 @@
     document.title = document.title.replace(/Teamfight/, FIXED + "v" + FIXED);
     $("pageTitle").textContent = FIXED + "v" + FIXED;
   }
+  const aceSel = $("aceSel");
+  aceSel.value = String(toAce);
+  $("acePair").hidden = false;
+  aceSel.addEventListener("change", () => {
+    toAce = Number(aceSel.value) || 0;
+    try { localStorage.setItem(ACE_KEY, String(toAce)); } catch (e) { /* the pick lasts until the page closes */ }
+    if (meta && !$("result").hidden) run();  // a fight on screen is fought again the new way
+  });
   $("patchSel").addEventListener("change", (e) => {
     patch = $("patchSel").value;
     loadMeta().then((ok) => {

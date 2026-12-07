@@ -192,6 +192,11 @@ test("old 2v2 and Teamfight links open the Fight tab at that size", async ({ pag
   await expect.poll(lineup).not.toBe(before);
   await expect(frame.locator("#allies .slot")).toHaveCount(5);
   await expect(frame.locator("#foes .slot")).toHaveCount(5);
+  // Fight to the ace (engine model key team5_to_ace) sits in the team page's gear menu.
+  await expect(frame.locator("#randomBoth")).toBeEnabled({ timeout: 60_000 });
+  await frame.locator("#setMenu > summary").click();
+  await expect(frame.locator("#aceSel")).toBeVisible();
+  await expect(frame.locator("#aceSel")).toHaveValue("0");
 });
 
 // 2026-12-07 (Nico: "less buttons ... instant random button toward top"): Random at the top runs a random 1v1 at once,

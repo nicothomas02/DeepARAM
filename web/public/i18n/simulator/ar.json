@@ -334,5 +334,6 @@
  "Settings": "الإعدادات",
  "Fight to the ace": "القتال حتى الإبادة",
  "Both": "كلاهما",
- "Sound": "الصوت"
+ "Sound": "الصوت",
+ "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "إيقاف: قد يتراجع الفريق قبل إبادته. وإلا يواصل ذلك الفريق القتال حتى تتم إبادته."
 }

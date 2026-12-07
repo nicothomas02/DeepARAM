@@ -334,5 +334,6 @@
  "Settings": "Setări",
  "Fight to the ace": "Luptă până la ace",
  "Both": "Ambele",
- "Sound": "Sunet"
+ "Sound": "Sunet",
+ "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Oprit: o echipă se poate retrage înainte să cadă toată. Altfel, acea echipă luptă până cade toată."
 }

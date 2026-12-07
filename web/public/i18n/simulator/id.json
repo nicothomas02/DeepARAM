@@ -334,5 +334,6 @@
  "Settings": "Pengaturan",
  "Fight to the ace": "Bertarung sampai ace",
  "Both": "Keduanya",
- "Sound": "Suara"
+ "Sound": "Suara",
+ "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Mati: tim bisa mundur sebelum habis semua. Jika tidak, tim itu terus bertarung sampai habis semua."
 }

@@ -334,5 +334,6 @@
  "Settings": "Настройки",
  "Fight to the ace": "Бой до полного уничтожения",
  "Both": "Обе",
- "Sound": "Звук"
+ "Sound": "Звук",
+ "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Выкл.: команда может отступить, не дожидаясь полного уничтожения. Иначе эта команда сражается до полного уничтожения."
 }

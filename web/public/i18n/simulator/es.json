@@ -334,5 +334,6 @@
  "Settings": "Ajustes",
  "Fight to the ace": "Luchar hasta el ace",
  "Both": "Ambos",
- "Sound": "Sonido"
+ "Sound": "Sonido",
+ "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Desactivado: un equipo puede retirarse antes de caer entero. Si no, ese equipo sigue luchando hasta caer entero."
 }

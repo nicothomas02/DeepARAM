@@ -330,5 +330,6 @@
  "Settings": "Settings",
  "Sound": "Sound",
  "Fight to the ace": "Fight to the ace",
- "Both": "Both"
+ "Both": "Both",
+ "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced."
 }

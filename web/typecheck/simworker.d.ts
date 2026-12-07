@@ -22,4 +22,6 @@ declare function MayhemSim(opts: {
 interface SimWorkerRequest {
   id: number;
   args: string[];
+  /** Rules-file model keys for this run (sim-worker.js writes a copy of the rules with them set). */
+  model?: Record<string, number>;
 }
