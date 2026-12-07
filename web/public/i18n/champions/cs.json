@@ -453,5 +453,17 @@
  "Not compared": "Nesrovnáno",
  "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "Simulátor nedokáže obvyklý build vyladit stejným způsobem, takže není s čím srovnatelným porovnat",
  "Best matchups: the 5% of enemy teams that suit the build most.": "Nejlepší souboje: 5 % nepřátelských týmů, které buildu sedí nejvíc.",
- "{n} styles": "{n} stylů"
+ "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "Další zásahy {1} aplikují efekty při zásahu, takže se {2} spouští častěji.",
+ "{1}'s Move Speed feeds {2}'s bonus.": "Rychlost pohybu z {1} posiluje bonus {2}.",
+ "Combo": "Kombinace",
+ "Both offered": "Nabídnuty obě",
+ "Only": "Jen",
+ "Built around": "Postaveno na",
+ "Average with only this augment of the pair": "Průměr jen s tímto augmentem z dvojice",
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Co dva augmenty přidají spolu nad rámec každého zvlášť: simulováno, zmenšeno podle skutečných her.",
+ "Projected DeepScore: extrapolated from the simulator against the usual build, lower confidence.": "Odhadované DeepScore: extrapolováno ze simulátoru oproti obvyklému buildu, nižší spolehlivost.",
+ "Its most bought item: {n} games on this champion.": "Jeho nejkupovanější předmět: {n} her na tomto šampionovi.",
+ "Simulator, 4 items: {dmg} damage and {heal} ally healing per fight, against {dmg2} and {heal2} with the same item on the champion's usual build.": "Simulátor, 4 předměty: {dmg} poškození a {heal} léčení spojenců za souboj, oproti {dmg2} a {heal2} se stejným předmětem v obvyklém buildu šampiona.",
+ "Real games with this item on this champion, in any build (not only this path): {wr} win rate in {n} games.": "Skutečné hry s tímto předmětem na tomto šampionovi, v jakémkoli buildu (nejen v této cestě): {wr} výher v {n} hrách.",
+ "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.": "Více útoků spouští léčení spojenců: střely Runaan's Hurricane, Statikk Shiv a Guinsoo's Rageblade."
 }

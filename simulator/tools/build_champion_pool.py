@@ -529,6 +529,7 @@ def parse_spell(slot, spell_obj, strings, base_stats, attack_range=125):
         **({"cc": cc} if (cc := parse_cc(text, ev)) else {}),
         **({"shield": sh} if (sh := parse_shield(body, ev)) else {}),
         **({"heal": hl} if (hl := parse_heal(body, ev) or more_heal[1]) else {}),
+        **({"heal_duration": hd} if hl and (hd := heal_over(body, ev, duration)) else {}),
         **more_heal[0],
         **({"buff": bf} if (bf := buffs[0]) else {}),
         **({"passive_stats": buffs[1]} if buffs[1] else {}),
@@ -809,6 +810,12 @@ HEAL_TAG = re.compile(r"<healing>(.*?)</healing>", re.S | re.I)
 def parse_heal(body, ev):
     """The Health an ability restores to its caster (its first flat <healing> amount). Heals that
     are a share of damage dealt or of missing Health are left out."""
+    m = first_flat_heal(body, ev)
+    return {"scaling": round_lin(m[1])} if m else None
+
+
+def first_flat_heal(body, ev):
+    """(the <healing> match, its amount) of an ability's first flat heal, or None."""
     for m in HEAL_TAG.finditer(body):
         ref = REF.search(m.group(1))
         if not ref:
@@ -818,8 +825,30 @@ def parse_heal(body, ev):
             continue
         if lin.const() <= 0 and not any(k != "const" for k in round_lin(lin)):
             continue
-        return {"scaling": round_lin(lin)}
+        return m, lin
     return None
+
+
+def heal_over(body, ev, duration):
+    """Seconds the first flat heal is restored over ("<healing>X Health</healing> over @HoTDuration@ seconds",
+    "to nearby allies over ...", "over the duration": the ability's own duration): Soraka Q, Janna R, Milio W,
+    Master Yi W. 0 for an instant heal. The 5v5 lands these a tick at a time, so a heal over time counts the Health
+    it fills as it comes in rather than one lump at the cast."""
+    m = first_flat_heal(body, ev)
+    if not m:
+        return 0.0
+    after = plain_text(body[m[0].end():m[0].end() + 160])
+    om = re.match(r"\s*(?:to [^.]{0,40}?)?" + OVER_TIME.pattern.lstrip("\\s*"), after, re.I)
+    if not om:
+        return 0.0
+    if om.group(2):
+        d = float(om.group(2))
+    elif om.group(1):
+        o_lin, _ = ev.calc(om.group(1))
+        d = o_lin.const() if o_lin is not None and o_lin.is_const() else 0.0
+    else:
+        d = duration
+    return round(d, 3) if 0.5 <= d <= 30 else 0.0
 
 
 def wiki_cast_time(field):

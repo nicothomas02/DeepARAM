@@ -453,5 +453,17 @@
  "Not compared": "Sin comparar",
  "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "El simulador no puede ajustar la build habitual de la misma forma, así que no hay nada equivalente con qué comparar",
  "Best matchups: the 5% of enemy teams that suit the build most.": "Mejores enfrentamientos: el 5 % de equipos rivales que mejor le quedan a la build.",
- "{n} styles": "{n} estilos"
+ "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "Los golpes extra de {1} aplican efectos al impactar, así que {2} se activa más seguido.",
+ "{1}'s Move Speed feeds {2}'s bonus.": "La velocidad de movimiento de {1} alimenta la bonificación de {2}.",
+ "Combo": "Combo",
+ "Both offered": "Ambos ofrecidos",
+ "Only": "Solo",
+ "Built around": "Armado en torno a",
+ "Average with only this augment of the pair": "Promedio solo con este aumento del par",
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Lo que los dos aumentos suman juntos más allá de cada uno solo: simulado y reducido a lo que muestran las partidas reales.",
+ "Projected DeepScore: extrapolated from the simulator against the usual build, lower confidence.": "DeepScore proyectado: extrapolado del simulador frente a la build habitual, menor confianza.",
+ "Its most bought item: {n} games on this champion.": "Su objeto más comprado: {n} partidas con este campeón.",
+ "Simulator, 4 items: {dmg} damage and {heal} ally healing per fight, against {dmg2} and {heal2} with the same item on the champion's usual build.": "Simulador, 4 objetos: {dmg} de daño y {heal} de curación a aliados por pelea, frente a {dmg2} y {heal2} con el mismo objeto en la build habitual del campeón.",
+ "Real games with this item on this champion, in any build (not only this path): {wr} win rate in {n} games.": "Partidas reales con este objeto en este campeón, en cualquier build (no solo esta ruta): {wr} de victorias en {n} partidas.",
+ "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.": "Más ataques activan su curación a aliados: los proyectiles de Runaan's Hurricane, Statikk Shiv y Guinsoo's Rageblade."
 }

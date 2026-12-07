@@ -453,5 +453,17 @@
  "Not compared": "ไม่ได้เปรียบเทียบ",
  "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "ตัวจำลองปรับบิลด์ปกติแบบเดียวกันไม่ได้ จึงไม่มีสิ่งที่เทียบกันได้อย่างเท่าเทียม",
  "Best matchups: the 5% of enemy teams that suit the build most.": "แมตช์อัพที่ดีที่สุด: 5% ของทีมศัตรูที่เข้าทางบิลด์มากที่สุด",
- "{n} styles": "{n} สไตล์"
+ "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "การโจมตีเพิ่มเติมของ {1} ใช้เอฟเฟกต์ On-Hit {2} จึงทำงานบ่อยขึ้น",
+ "{1}'s Move Speed feeds {2}'s bonus.": "ความเร็วเคลื่อนที่จาก {1} เพิ่มโบนัสของ {2}",
+ "Combo": "คอมโบ",
+ "Both offered": "ได้รับเสนอทั้งคู่",
+ "Only": "เฉพาะ",
+ "Built around": "สร้างรอบ",
+ "Average with only this augment of the pair": "ค่าเฉลี่ยเมื่อมีเพียงออคเมนต์นี้จากคู่",
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "สิ่งที่ออคเมนต์ทั้งสองเพิ่มเมื่อมีด้วยกันเกินกว่าแต่ละอันเดี่ยว ๆ: จำลองแล้วปรับลดตามที่เกมจริงแสดง",
+ "Projected DeepScore: extrapolated from the simulator against the usual build, lower confidence.": "DeepScore คาดการณ์: ประมาณจากซิมูเลเตอร์เทียบกับบิลด์ปกติ ความเชื่อมั่นต่ำกว่า",
+ "Its most bought item: {n} games on this champion.": "ไอเทมที่ซื้อมากที่สุด: {n} เกมกับแชมเปี้ยนนี้",
+ "Simulator, 4 items: {dmg} damage and {heal} ally healing per fight, against {dmg2} and {heal2} with the same item on the champion's usual build.": "ซิมูเลเตอร์ 4 ไอเทม: ดาเมจ {dmg} และฮีลเพื่อน {heal} ต่อการต่อสู้ เทียบกับ {dmg2} และ {heal2} เมื่อใช้ไอเทมเดียวกันในบิลด์ปกติของแชมเปี้ยน",
+ "Real games with this item on this champion, in any build (not only this path): {wr} win rate in {n} games.": "เกมจริงที่ใช้ไอเทมนี้กับแชมเปี้ยนนี้ ในบิลด์ใดก็ได้ (ไม่ใช่เฉพาะเส้นทางนี้): อัตราชนะ {wr} จาก {n} เกม",
+ "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.": "การโจมตีที่มากขึ้นทำให้ฮีลเพื่อนทำงานบ่อยขึ้น: ลูกธนูของ Runaan's Hurricane, Statikk Shiv และ Guinsoo's Rageblade"
 }

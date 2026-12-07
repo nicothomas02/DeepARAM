@@ -187,7 +187,9 @@ def site_case(champ, builds, aug, runs, score, need):
                                    for a1, p1, a2, p2 in zip(dl, lv, dp, pv)])
                 verdict = lambda m, e: "this" if m > need(e) else "default" if m < -need(e) else "close"  # noqa: E731
                 row["vs_default"] = {"live": round(ll, 1), "pbe": round(pl, 1), "shift": round(sh, 2), "shift_se": round(sse, 2),
-                                     "shift_counts": abs(sh) > need(sse),
+                                     # a damage tab on a support or tank champion shares no yardstick with the
+                                     # default (Senna's crit tab "gained" on her enchanter default after the Big Shot nerf)
+                                     "shift_counts": abs(sh) > need(sse) and b["own_role"] == b["role"],
                                      "live_winner": verdict(ll, lse), "pbe_winner": verdict(pl, pse)}
         out.append(row)
     return out

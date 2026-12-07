@@ -453,5 +453,17 @@
  "Not compared": "بلا مقارنة",
  "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "لا يستطيع المحاكي ضبط البناء المعتاد بالطريقة نفسها، فلا يوجد ما يماثله للمقارنة",
  "Best matchups: the 5% of enemy teams that suit the build most.": "أفضل المواجهات: أكثر 5% من فرق الخصوم ملاءمةً للبناء.",
- "{n} styles": "{n} أساليب"
+ "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "ضربات {1} الإضافية تطبّق تأثيرات الإصابة، لذا يتفعّل {2} أكثر.",
+ "{1}'s Move Speed feeds {2}'s bonus.": "سرعة الحركة من {1} تغذّي مكافأة {2}.",
+ "Combo": "تركيبة",
+ "Both offered": "كلاهما معروض",
+ "Only": "فقط",
+ "Built around": "مبني حول",
+ "Average with only this augment of the pair": "المتوسط مع هذا التعزيز وحده من الزوج",
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "ما يضيفه التعزيزان معًا فوق كل منهما وحده: محاكى، ومخفّض إلى ما تُظهره المباريات الحقيقية.",
+ "Projected DeepScore: extrapolated from the simulator against the usual build, lower confidence.": "DeepScore متوقَّع: مستنتج من المحاكي مقارنةً بالبناء المعتاد، بثقة أقل.",
+ "Its most bought item: {n} games on this champion.": "أكثر عنصر يُشترى فيه: {n} مباراة على هذا البطل.",
+ "Simulator, 4 items: {dmg} damage and {heal} ally healing per fight, against {dmg2} and {heal2} with the same item on the champion's usual build.": "المحاكي، 4 عناصر: {dmg} ضرر و{heal} علاج للحلفاء في كل قتال، مقابل {dmg2} و{heal2} بالعنصر نفسه في البناء المعتاد للبطل.",
+ "Real games with this item on this champion, in any build (not only this path): {wr} win rate in {n} games.": "مباريات حقيقية بهذا العنصر على هذا البطل، في أي بناء (وليس هذا المسار فقط): نسبة فوز {wr} في {n} مباراة.",
+ "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.": "هجمات أكثر تُفعّل علاج الحلفاء: سهام Runaan's Hurricane وStatikk Shiv وGuinsoo's Rageblade."
 }

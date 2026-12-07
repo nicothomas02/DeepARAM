@@ -453,5 +453,17 @@
  "Not compared": "Sem comparação",
  "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "O simulador não consegue ajustar a build habitual do mesmo jeito, então não há nada equivalente para comparar",
  "Best matchups: the 5% of enemy teams that suit the build most.": "Melhores confrontos: os 5% de times inimigos que mais favorecem a build.",
- "{n} styles": "{n} estilos"
+ "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "Os acertos extras de {1} aplicam efeitos ao atingir, então {2} ativa mais vezes.",
+ "{1}'s Move Speed feeds {2}'s bonus.": "A velocidade de movimento de {1} alimenta o bônus de {2}.",
+ "Combo": "Combo",
+ "Both offered": "Ambos oferecidos",
+ "Only": "Só",
+ "Built around": "Montado em torno de",
+ "Average with only this augment of the pair": "Média só com este aprimoramento do par",
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "O que os dois aprimoramentos somam juntos além de cada um sozinho: simulado, reduzido ao que as partidas reais mostram.",
+ "Projected DeepScore: extrapolated from the simulator against the usual build, lower confidence.": "DeepScore projetado: extrapolado do simulador em relação à build habitual, menor confiança.",
+ "Its most bought item: {n} games on this champion.": "Seu item mais comprado: {n} partidas com este campeão.",
+ "Simulator, 4 items: {dmg} damage and {heal} ally healing per fight, against {dmg2} and {heal2} with the same item on the champion's usual build.": "Simulador, 4 itens: {dmg} de dano e {heal} de cura em aliados por luta, contra {dmg2} e {heal2} com o mesmo item na build habitual do campeão.",
+ "Real games with this item on this champion, in any build (not only this path): {wr} win rate in {n} games.": "Partidas reais com este item neste campeão, em qualquer build (não só neste caminho): {wr} de vitórias em {n} partidas.",
+ "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.": "Mais ataques ativam a cura em aliados: os projéteis de Runaan's Hurricane, Statikk Shiv e Guinsoo's Rageblade."
 }
