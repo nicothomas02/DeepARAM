@@ -642,6 +642,17 @@ describe("build engine", () => {
     expect(p.rules).toContain("ownedDropLeast");
   }, 60_000);
 
+  it("an owned item in an earlier later-slot doesn't skip the full path's pick for good (laterPicks: Morgana's Rabadon's)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    // Nico's Morgana game 2026-12-06: Shadowflame bought for the 4th legendary, then the 6th became the full path's
+    // 6th (Cryptbloom) and its 5th, Rabadon's Deathcap, left the path; he bought Rabadon's next
+    const p = plan({ champ: champs.find((x) => x.id === "Morgana")!, kinds: k, picks: p0, fit: null,
+      game: { champ: "Morgana", items: [2503, 6653, 3116, 4645, 3020], level: 16, gold: 500, t: 1062, dead: false }, taken: [] });
+    expect(p.path.map((x) => itemId(x.icon) % 10000)).toContain(3089);
+    expect(p.next.map((x) => itemId(x.icon) % 10000)[0]).toBe(3089);
+  }, 60_000);
+
   it("no sell tip on a support item of the champion's own enchanter style (sellMismatch: Senna's Moonstone Renewer)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;

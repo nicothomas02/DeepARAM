@@ -36257,8 +36257,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const out = [];
     for (const s of [...slots].sort((a, b) => a.slot - b.slot)) {
       if (out.length >= room) break;
-      const n = out.length;
-      const fr = fullRest[n] && ok(itemId(fullRest[n].icon)) ? fullRest[n] : null;
+      const fr = fullRest.find((x) => ok(itemId(x.icon))) ?? null;
       const pick = fr ? [(s.items ?? []).find((x) => itemId(x.icon) === itemId(fr.icon)) ?? fr] : [];
       const items = [...pick, ...(s.items ?? []).filter((x) => !pick.length || itemId(x.icon) !== itemId(pick[0].icon))];
       const free = items.filter((it2) => ok(itemId(it2.icon)));

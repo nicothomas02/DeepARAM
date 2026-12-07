@@ -1253,10 +1253,11 @@ Val later_picks(const Val& champ, const ItemSet& owned, const ItemRules& rules) 
   js::sort_by(sorted, [](const Val& a, const Val& b) { return a.get("slot").num() - b.get("slot").num(); });
   for (const auto& s : sorted) {
     if (static_cast<double>(out.size()) >= room) break;
-    const size_t n = out.size();
     const Val s_items = arr_or_empty(s.get("items"));
     // the full path's pick, with the slot's own row for it when it has one (that row carries the near-tie flag)
-    Val fr = n < full_rest.size() && ok(item_id(full_rest[n].get("icon"))) ? full_rest[n] : Val(nullptr);
+    // the full path's next pick not yet placed (not its n-th: an owned item in an earlier slot would skip that pick)
+    Val fr(nullptr);
+    for (const auto& x : full_rest) if (ok(item_id(x.get("icon")))) { fr = x; break; }
     js::Arr pick;
     if (fr.truthy()) {
       Val row;
