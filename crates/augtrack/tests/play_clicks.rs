@@ -14,9 +14,8 @@ fn nums(v: &Value) -> Vec<f64> {
         .unwrap_or_default()
 }
 
-fn replay(file: &str) -> Tracker {
-    let text = std::fs::read_to_string(format!("{}/tests/data/{file}", env!("CARGO_MANIFEST_DIR")))
-        .unwrap();
+// the logs are read next to this file, so the C++ parity crate (apps/native/readers/parity) runs these too
+fn replay(text: &str) -> Tracker {
     let mut t = Tracker::new();
     for line in text.lines() {
         let e: Value = serde_json::from_str(line).unwrap();
@@ -58,7 +57,7 @@ fn replay(file: &str) -> Tracker {
 
 #[test]
 fn a_click_after_the_screen_went_away_does_not_replace_the_pick() {
-    let t = replay("karma-2026-12-04-round4.jsonl");
+    let t = replay(include_str!("data/karma-2026-12-04-round4.jsonl"));
     assert!(t.picked.contains(&1118), "Critical Healing: {:?}", t.picked);
     assert!(
         !t.picked.contains(&1072),
@@ -69,7 +68,7 @@ fn a_click_after_the_screen_went_away_does_not_replace_the_pick() {
 
 #[test]
 fn a_pick_during_a_reroll_flip_still_counts() {
-    let t = replay("yuumi-2026-12-03-round4.jsonl");
+    let t = replay(include_str!("data/yuumi-2026-12-03-round4.jsonl"));
     assert_eq!(t.picked, vec![1015]);
 }
 
@@ -77,7 +76,7 @@ fn a_pick_during_a_reroll_flip_still_counts() {
 fn a_click_on_an_unread_middle_card_marks_neither_neighbour() {
     // Zeri 2026-12-04, round 3: Take'em Down Down Down's title (the middle card) read only now and then, so the screen
     // was its two neighbours, 818 px apart; the pick on the middle card marked It's Killing Time, the right one
-    let t = replay("zeri-2026-12-04-round3.jsonl");
+    let t = replay(include_str!("data/zeri-2026-12-04-round3.jsonl"));
     assert!(
         !t.picked.contains(&1211),
         "It's Killing Time wasn't picked: {:?}",
@@ -96,7 +95,60 @@ fn a_click_in_a_fight_just_before_dying_is_not_a_pick() {
     // was first read 2 s after the clicks, and they marked Salvation (the middle card). The screen read gone once,
     // came back with the same cards 6.4 s later, and Still Here (the right card) was picked: one round, one pick.
     // The excerpt starts at round 2 (Soul Siphon), whose whole row sets the card layout.
-    let t = replay("zeri-2026-12-04-round3-death.jsonl");
+    let t = replay(include_str!("data/zeri-2026-12-04-round3-death.jsonl"));
     assert_eq!(t.picked, vec![1077, 3131]);
     assert_eq!(t.rounds, 2);
+}
+
+fn row(ids: &[i64], xs: &[f64]) -> Option<Read> {
+    Some(Read {
+        ids: ids.to_vec(),
+        xs: xs.to_vec(),
+        from_window: false,
+        blank: false,
+    })
+}
+
+/// A screen read as two cards: an earlier click on a read card, then the pick on the place of the card never read.
+fn unread_left_card(last: (f64, f64)) -> Tracker {
+    let mut t = Tracker::new();
+    t.game(0.0, 30.0, 1, false, Headliner::None, 1920.0);
+    // the start screen, read whole (sets the card spacing), picked on the right card
+    t.read(1.0, row(&[1077, 1092, 1131], &[550.0, 959.0, 1368.0]), None);
+    t.read(1.2, row(&[1077, 1092, 1131], &[550.0, 959.0, 1368.0]), None);
+    t.click(2.0, 1368.0, 0.3);
+    for k in 0..4 {
+        t.read(2.5 + k as f64 * 0.3, row(&[], &[]), None);
+    }
+    t.game(30.0, 400.0, 7, true, Headliner::None, 1920.0);
+    // Aurora 2026-12-07, round 3: the left card was rerolled and never read again
+    t.read(31.0, row(&[1211, 1129], &[959.5, 1369.0]), None);
+    t.read(31.2, row(&[1211, 1129], &[959.5, 1369.0]), None);
+    t.click(33.0, 959.5, 0.3);
+    t.read(33.5, row(&[1211, 1129], &[959.5, 1369.0]), None);
+    t.click(35.0, last.0, last.1);
+    for k in 0..6 {
+        t.read(35.3 + k as f64 * 0.4, row(&[], &[]), None);
+    }
+    t
+}
+
+#[test]
+fn a_pick_on_a_card_never_read_leaves_the_round_unmarked() {
+    let t = unread_left_card((489.0, 0.335));
+    assert_eq!(t.rounds, 2, "{:?}", t.picked);
+    assert!(
+        !t.picked.contains(&1211),
+        "It's Killing Time wasn't picked: {:?}",
+        t.picked
+    );
+    // the HUD then shows the real pick, which isn't a card read this round: nothing else gets marked
+    assert_eq!(t.picked, vec![1131]);
+}
+
+#[test]
+fn a_click_off_the_row_keeps_the_earlier_pick() {
+    // a click outside every card place (the window's far left) is play: the click on It's Killing Time still counts
+    let t = unread_left_card((60.0, 0.335));
+    assert_eq!(t.picked, vec![1131, 1211]);
 }
