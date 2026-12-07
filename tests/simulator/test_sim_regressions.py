@@ -518,6 +518,18 @@ def _hs_out(run_json, champ, items, augs, *extra):
     return summary(out)["heal_shield_out"]
 
 
+def test_heal_shield_allies_leaves_out_self_healing(run_json):
+    """heal_shield_allies is only what goes to teammates: a tank's own healing (Ravenous Bind) counts in
+    heal_shield_out outside a 5v5 but never for allies, while an enchanter's ally heals and shields do."""
+    def run(champ, items, augs=""):
+        args = ["--champ", champ, "--items", items, "--trials", "60", "--seed", "7", "--json"] + (["--augs", augs] if augs else [])
+        return summary(run_json("mayhem_sim", args))
+    tank = run("Leona", "sorcerers,heartsteel,warmogs,rod_of_ages,dusk_and_dawn,spirit_visage", "hellbent,tank_engine,ravenous_bind,goliath")
+    assert tank["heal_shield_out"] > 10000 and tank["heal_shield_allies"] == 0
+    support = run("Janna", "moonstone,redemption,ardent_censer,dawncore,flowing_water,locket")
+    assert 0 < support["heal_shield_allies"] <= support["heal_shield_out"]
+
+
 @pytest.mark.parametrize("champ", ["Lulu", "Janna"])
 def test_heal_modifiers_multiply_with_heal_and_shield_power(run_json, champ):
     # League wiki, Heal and shield power: the stat "stacks additively with itself, but multiplicatively with other
