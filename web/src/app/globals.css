@@ -7540,14 +7540,16 @@ html[data-view="detailed"] .wr-ci {
 /* Narrow phones (344px): the sizes, Random and the switch still share one line. */
 @media (max-width: 400px) {
   .sim-bar {
-    gap: 0.4rem;
+    gap: 0.35rem;
   }
   .sim-sizes button {
     min-width: 0;
-    padding: 0 0.45rem;
+    padding: 0 0.35rem;
+    font-size: 0.8125rem;
   }
   .sim-random {
-    padding: 0 0.75rem;
+    gap: 0.3rem;
+    padding: 0 0.65rem;
   }
 }
 /* Phones: the switch shows its icon only (its name stays in aria-label and the tooltip). */
@@ -7563,7 +7565,7 @@ html[data-view="detailed"] .wr-ci {
 }
 /* The team presets: the replay of the fight team.html sends (true 5v5), above the team page. */
 .sim-team-replay {
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
   scroll-margin-top: 5rem;
 }
 
