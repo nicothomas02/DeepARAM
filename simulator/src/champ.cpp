@@ -4169,8 +4169,19 @@ private:
         }
         if (FX("low_target_amp") > 0 && target->hp < FX("low_target_below") * target->maxHp)
             raw *= 1.0 + FX("low_target_amp");  // Executioner: more damage to enemies below a Health share
-        if (msDiffAmp_ > 0)  // Don't Blink: more damage the faster you are than the target
-            raw *= 1.0 + std::min(0.5, msDiffAmp_ * std::max(0.0, effMs() - (target->moveSpeed > 0 ? target->moveSpeed : 345.0)));
+        // Don't Blink: 1% more damage per 10 Move Speed you have over the target, uncapped (wiki; the game file has
+        // only BonusDamagePerMSDifference). The target's speed counts your slows on it (Ice Cold's flat cut too).
+        if (msDiffAmp_ > 0) {
+            double theirs = target->moveSpeed > 0 ? target->moveSpeed : 345.0;
+            if (t_ < target->slowUntil) {
+                theirs *= 1.0 - target->slow;
+                if (slowFlat_ > 0) {
+                    theirs = std::max(0.0, theirs - slowFlat_);
+                    if (theirs < 220) theirs = 110 + 0.5 * theirs;
+                }
+            }
+            raw *= 1.0 + msDiffAmp_ * std::max(0.0, effMs() - theirs);
+        }
         if (t_ < rWindowUntil_ && !rWindowTrue_) raw *= 1.0 + rWindowAmp_;  // Surge Field
         if (extAmp_ != 0) raw *= 1.0 + extAmp_;  // a teammate's damage buff (5v5)
         if (openAmp_ > 0 && t_ < firstHitAt_ + openFor_) raw *= 1.0 + openAmp_;  // First Strike
