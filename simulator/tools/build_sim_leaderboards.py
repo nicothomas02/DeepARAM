@@ -58,7 +58,7 @@ METRICS = {
     "damage_mitigated": "damage_mitigated",
     "healing": "healing",
     "shielding": "shielding",
-    "ally_heal_shield": "heal_shield_out",
+    "ally_heal_shield": "heal_shield_allies",  # only what goes to teammates (heal_shield_out also counts self-healing)
     "cc_seconds": "cc_hard_seconds",
     "time_alive": "time_alive",
 }

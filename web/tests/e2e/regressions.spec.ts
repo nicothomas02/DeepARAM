@@ -474,3 +474,22 @@ test("special augment choices: DeepScore | Most popular toggle and other options
   // no sideways scroll on phones
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
+
+// 2026-12-07: the Simulator (and only the Simulator) is cross-origin isolated, so its engine runs on every core
+// (sim-worker.js picks mayhem_sim_mt.js); elsewhere, and in browsers without shared memory, it uses one core.
+test("the Simulator is cross-origin isolated and its engine runs threaded; other pages are not isolated", async ({ page }) => {
+  test.skip(test.info().project.name !== "desktop");
+  const engines: string[] = [];
+  page.context().on("request", (r) => {
+    const m = /replay-data\/(mayhem_sim(?:_mt)?)\.js/.exec(r.url());
+    if (m) engines.push(m[1]);
+  });
+  await page.addInitScript(() => localStorage.setItem("deeparam-sim-fewer-animations", "1"));
+  await page.goto("/simulator");
+  expect(await page.evaluate(() => crossOriginIsolated)).toBe(true);
+  const frame = page.frames().find((f) => f.url().includes("/embed/simulator/")) ?? (await page.waitForEvent("frameattached"));
+  await expect.poll(() => frame.evaluate(() => crossOriginIsolated).catch(() => false)).toBe(true);
+  await expect.poll(() => engines.includes("mayhem_sim_mt"), { timeout: 60_000 }).toBe(true);
+  await page.goto("/champions");
+  expect(await page.evaluate(() => crossOriginIsolated)).toBe(false);
+});

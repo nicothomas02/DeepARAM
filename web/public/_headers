@@ -6,6 +6,12 @@
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
+# The Simulator's framed pages, workers and engine files: cross-origin isolated, so the engine can use every core
+# (the page that frames them, /simulator, gets the same from next.config.ts).
+/embed/simulator/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+
 # Build files have a hash in their names, so a browser can keep them for good.
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable

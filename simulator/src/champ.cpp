@@ -3720,6 +3720,11 @@ private:
         if (dead_ || amount <= 0 || tf_) return;
         res_.healShieldOut += amount * (shield ? ch_.mayhemShielding : ch_.mayhemHealing);
     }
+    // produced() for a heal or shield that goes on an ally (Result::careAllies; outside a 5v5 it counts in full there too).
+    void producedAlly(double amount, bool shield) {
+        produced(amount, shield);
+        if (!dead_ && amount > 0 && !tf_) res_.careAllies += amount * (shield ? ch_.mayhemShielding : ch_.mayhemHealing);
+    }
     // Your own ability or item heal or shield on yourself (produced() counts it in full outside a 5v5).
     void careHeal(double amount) {
         careing_ = true;
@@ -3747,6 +3752,8 @@ private:
     // produced() for an ability's heal).
     void allyCare(double amount, bool shield) {
         if (dead_ || amount <= 0) return;
+        // Outside a 5v5 there are no real teammates: what you put on an ally counts in full (5v5: teamGive, creditCare).
+        if (!tf_) res_.careAllies += amount * (shield ? ch_.mayhemShielding : ch_.mayhemHealing);
         // Enchanting Butterflies: each heal or shield on an ally gathers one, up to butterfly_max.
         if (FX("butterfly_max") > 0) butterflies_ = std::min(butterflies_ + 1, static_cast<int>(FX("butterfly_max")));
         const double chain = get(fx_, shield ? "ally_chain_shield" : "ally_chain_heal");
@@ -3765,9 +3772,9 @@ private:
                 teamBuffTo(slot_, "rapids", FX("rapids_duration"), 0, FX("rapids_ap"), 0, FX("rapids_ah"), 0, 0, 0);
             }
         }
-        if (chain > 0) produced(amount * chain * (shield ? 1.0 : rules_.allyHealMult), shield);
+        if (chain > 0) producedAlly(amount * chain * (shield ? 1.0 : rules_.allyHealMult), shield);
         if (FX("soul_rate") > 0 && soul_ >= FX("soul_min")) {
-            produced(soul_ * FXOR("soul_conversion", 1.0) * hsp_ * rules_.allyHealMult, false);
+            producedAlly(soul_ * FXOR("soul_conversion", 1.0) * hsp_ * rules_.allyHealMult, false);
             soul_ = 0;
         }
         if (FX("censer_duration") > 0) {
@@ -7696,7 +7703,9 @@ int Fight::teamPick(double range, bool allyOnly, int skip, bool byNeed) const {
 }
 
 void Fight::creditCare(int giver, double amount) {
-    tf_->unit(side_, static_cast<size_t>(giver)).res_.healShieldOut += amount;  // what a shield stopped or a heal over time filled
+    Result& g = tf_->unit(side_, static_cast<size_t>(giver)).res_;
+    g.healShieldOut += amount;  // what a shield stopped or a heal over time filled
+    if (giver != slot_) g.careAllies += amount;  // on a teammate, not the giver
 }
 
 void Fight::teamGive(int slot, double amount, bool shield, double duration, double over) {
@@ -7711,7 +7720,9 @@ void Fight::teamGive(int slot, double amount, bool shield, double duration, doub
     tf_->lastHelp_[side_][static_cast<size_t>(slot_)][static_cast<size_t>(slot)] = t_;
     const double given = amount * (shield ? ch_.mayhemShielding : ch_.mayhemHealing * rules_.allyHealMult);
     (shield ? res_.shieldAllies : res_.healAllies) += given;
-    res_.healShieldOut += r.takeCare(given, shield, duration, t_, slot_, over);
+    const double landed = r.takeCare(given, shield, duration, t_, slot_, over);
+    res_.healShieldOut += landed;
+    res_.careAllies += landed;
 }
 
 void Fight::teamBuffTo(int slot, const char* key, double dur, double ad, double ap, double as, double ah, double onhit, double amp,
@@ -7879,6 +7890,7 @@ Summary summarize(const std::vector<Result>& results) {
         s.ccHardSeconds += r.ccHard;
         s.shielding += r.shielded;
         s.healShieldOut += r.healShieldOut;
+        s.healShieldAllies += r.careAllies;
         s.allyAmp += r.allyAmp;
         s.allyGain += r.allyGain;
         s.bonusMs += r.bonusMs;
@@ -7914,6 +7926,7 @@ Summary summarize(const std::vector<Result>& results) {
     s.healing /= n;
     s.shielding /= n;
     s.healShieldOut /= n;
+    s.healShieldAllies /= n;
     s.allyAmp /= n;
     s.allyGain /= n;
     s.bonusMs /= n;
