@@ -1,17 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { buildTabStyles, championPage, pathStyle } from "@/lib/champion-page";
+import { buildTabStyles, championPage, pathStyle, tabDeepCore, tabPath } from "@/lib/champion-page";
 import { itemRoles, styleRoles } from "@/lib/items";
 import ids from "@/data/champion-ids.json";
 
 // A build tab's style tag names the style of that build's own items (Nico 2026-12-05: "Recommended briar build is
-// tagged crit but has not crit items"): the Recommended and Most popular tabs read it from their cores.
+// tagged crit but has not crit items"): each reads it from the whole path it shows (tabPath: core and later picks;
+// 2026-12-06, Briar's "Lethality" tab's six items were mostly crit).
 describe("build tab styles follow their items", () => {
   const pages = Object.keys(ids).filter((a) => !a.startsWith("Jade_")).map((a) => [a, championPage(a)] as const);
 
   it("Recommended's style is its own core's, for every champion", () => {
     const bad = pages.flatMap(([a, p]) => {
       const r = p?.recommended;
-      return r && r.style !== pathStyle(r.core.items, styleRoles) ? [a] : [];
+      return r && r.style !== pathStyle(tabPath(r.core), styleRoles) ? [a] : [];
     });
     expect(bad).toEqual([]);
   });
@@ -26,7 +27,7 @@ describe("build tab styles follow their items", () => {
     const bad = pages.flatMap(([a, p]) => {
       if (!p) return [];
       const c = p.popular ?? p.core[0];
-      return c && p.popularStyle !== pathStyle(c.items, styleRoles) ? [a] : [];
+      return c && p.popularStyle !== pathStyle(tabPath(c), styleRoles) ? [a] : [];
     });
     expect(bad).toEqual([]);
   });
@@ -36,20 +37,23 @@ describe("build tab styles follow their items", () => {
   it("each style tab names the style its own items read as, and no two tabs name the same one", () => {
     const bad = pages.flatMap(([a, p]) => {
       if (!p) return [];
-      const { order, shown } = buildTabStyles(p);
+      const { order, shown, recAt } = buildTabStyles(p);
       const out: string[] = [];
       p.builds.forEach((b) => {
-        if (b.itemStyle !== pathStyle(b.core.items, styleRoles, b.style)) out.push(`${a} ${b.style}: itemStyle`);
+        if (b.itemStyle !== pathStyle(tabPath(b.main ? b.core : tabDeepCore(a, b)), styleRoles, b.base ?? b.style)) out.push(`${a} ${b.style}: itemStyle`);
       });
       // With a Recommended tab, Most popular comes first and is the card's own build, named by the popular core.
       if (p.recommended && p.builds.length && !p.builds[order[0]].main && p.builds.some((b) => b.main)) out.push(`${a}: Most popular isn't the main build`);
       order.forEach((i, k) => {
-        const want = k === 0 && p.recommended ? p.popularStyle : (p.builds[i].itemStyle ?? p.builds[i].style);
+        // The main tab names the Recommended path when it opens on it, else the players' path (Recommended went to the
+        // tab its items name: Ashe's crit tab).
+        const want = k === 0 && p.recommended ? (recAt === i ? p.recommended.style : p.popularStyle) : (p.builds[i].itemStyle ?? p.builds[i].style);
         if (shown[i] !== want) out.push(`${a} ${p.builds[i].style}: shown ${shown[i]}`);
       });
-      const names = order.map((i) => `${p.builds[i].niche ? "n:" : ""}${shown[i]}`);
+      // one tab per style, niche builds too (Nico 2026-12-06: "Show single best option for each champ build style")
+      const names = order.map((i) => `${shown[i]}`);
       const plain = order.filter((i, k) => k > 0 && !(p.recommended === null && i === buildTabStyles(p).mostPlayed));
-      const plainNames = plain.map((i) => `${p.builds[i].niche ? "n:" : ""}${shown[i]}`);
+      const plainNames = plain.map((i) => `${shown[i]}`);
       if (plainNames.some((n) => names.filter((m) => m === n).length > 1)) out.push(`${a}: repeated ${names}`);
       return out;
     });

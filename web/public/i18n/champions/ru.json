@@ -453,7 +453,6 @@
  "Not compared": "Без сравнения",
  "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "Симулятор не может так же настроить обычную сборку, поэтому сравнить не с чем на равных",
  "Best matchups: the 5% of enemy teams that suit the build most.": "Лучшие матчапы: 5% вражеских команд, против которых сборка сильнее всего.",
- "{n} styles": "Стилей: {n}",
  "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "Дополнительные удары {1} применяют эффекты при попадании, так что {2} срабатывает чаще.",
  "{1}'s Move Speed feeds {2}'s bonus.": "Скорость передвижения от {1} усиливает бонус {2}.",
  "Combo": "Комбо",
@@ -461,5 +460,10 @@
  "Only": "Только",
  "Built around": "Строится вокруг",
  "Average with only this augment of the pair": "В среднем только с этим усилением из пары",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Что два усиления дают вместе сверх каждого по отдельности: симуляция, уменьшенная до того, что показывают реальные игры."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Что два усиления дают вместе сверх каждого по отдельности: симуляция, уменьшенная до того, что показывают реальные игры.",
+ "Projected DeepScore: extrapolated from the simulator against the usual build, lower confidence.": "Прогнозный DeepScore: экстраполирован из симулятора относительно обычной сборки, меньшая надёжность.",
+ "Its most bought item: {n} games on this champion.": "Самый покупаемый предмет: {n} игр на этом чемпионе.",
+ "Simulator, 4 items: {dmg} damage and {heal} ally healing per fight, against {dmg2} and {heal2} with the same item on the champion's usual build.": "Симулятор, 4 предмета: {dmg} урона и {heal} лечения союзников за бой против {dmg2} и {heal2} с тем же предметом в обычной сборке чемпиона.",
+ "Real games with this item on this champion, in any build (not only this path): {wr} win rate in {n} games.": "Реальные игры с этим предметом на этом чемпионе в любой сборке (не только по этому пути): {wr} побед в {n} играх.",
+ "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.": "Больше атак — чаще лечение союзников: снаряды Runaan's Hurricane, Statikk Shiv и Guinsoo's Rageblade."
 }

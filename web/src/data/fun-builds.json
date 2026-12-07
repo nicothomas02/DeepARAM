@@ -489,7 +489,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       6653,
@@ -524,7 +524,8 @@
      "rare": [
       8010,
       8020
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "combo",
@@ -1897,7 +1898,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       3084,
@@ -1927,7 +1928,8 @@
      "rare": [
       6333,
       8010
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "combo",
@@ -2214,7 +2216,7 @@
      "bothOffered": 0.038
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       6653,
@@ -2243,7 +2245,8 @@
       "tanky"
      ],
      "usual": false,
-     "rare": []
+     "rare": [],
+     "relabeled": "tank"
     },
     {
      "style": "fighter",
@@ -2603,7 +2606,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       2503,
@@ -2633,7 +2636,8 @@
       "low-mr"
      ],
      "usual": false,
-     "rare": []
+     "rare": [],
+     "relabeled": "tank"
     },
     {
      "style": "onhit",
@@ -3529,7 +3533,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       3089,
@@ -3559,7 +3563,8 @@
       "low-armor"
      ],
      "usual": false,
-     "rare": []
+     "rare": [],
+     "relabeled": "tank"
     },
     {
      "style": "lethality",
@@ -3876,44 +3881,6 @@
      ]
     },
     {
-     "style": "tank",
-     "items": [
-      3020,
-      2503,
-      6653,
-      8010,
-      4633,
-      3119
-     ],
-     "augments": [
-      1349,
-      1113,
-      3094,
-      2087
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -33.4,
-     "best": -25.4,
-     "bestLow": -27.0,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [
-      8010,
-      4633,
-      3119
-     ]
-    },
-    {
      "style": "onhit",
      "items": [
       3006,
@@ -4182,7 +4149,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       3115,
@@ -4217,7 +4184,8 @@
      "rare": [
       8010,
       8020
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "lethality",
@@ -4447,44 +4415,6 @@
       "1324": 28.7
      },
      "bothOffered": 0.018
-    },
-    {
-     "style": "tank",
-     "items": [
-      3020,
-      3107,
-      6653,
-      4633,
-      8010,
-      3119
-     ],
-     "augments": [
-      1004,
-      1113,
-      1323,
-      2127
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": 10.3,
-     "best": 21.9,
-     "bestLow": 20.1,
-     "wins": 0.95,
-     "verdict": "tech",
-     "flags": [
-      "gives up its role job"
-     ],
-     "cues": [
-      "tanky"
-     ],
-     "usual": false,
-     "rare": [
-      4633,
-      8010,
-      3119
-     ]
     },
     {
      "style": "fighter",
@@ -5292,7 +5222,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       2503,
@@ -5326,7 +5256,8 @@
      "usual": false,
      "rare": [
       3119
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "crit",
@@ -6781,7 +6712,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       2503,
@@ -6813,7 +6744,8 @@
       "ap-heavy"
      ],
      "usual": false,
-     "rare": []
+     "rare": [],
+     "relabeled": "tank"
     },
     {
      "style": "onhit",
@@ -7914,7 +7846,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3008,
       3124,
@@ -7949,7 +7881,8 @@
      "rare": [
       3124,
       3748
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "crit",
@@ -8901,7 +8834,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       3153,
@@ -8935,7 +8868,8 @@
       3153,
       3748,
       8010
-     ]
+     ],
+     "relabeled": "tank"
     }
    ]
   },
@@ -9134,7 +9068,7 @@
      "bothOffered": 0.035
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       2503,
@@ -9167,7 +9101,8 @@
      "rare": [
       8010,
       8020
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "fighter",
@@ -9439,7 +9374,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3006,
       3115,
@@ -9474,7 +9409,8 @@
       3115,
       3748,
       8010
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "fighter",
@@ -9854,7 +9790,7 @@
    },
    "styles": [
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       3135,
@@ -9885,7 +9821,8 @@
      "usual": false,
      "rare": [
       3039
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "onhit",
@@ -10550,7 +10487,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3006,
       3115,
@@ -10581,7 +10518,8 @@
      "usual": false,
      "rare": [
       3748
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "fighter",
@@ -11995,7 +11933,7 @@
      "bothOffered": 0.022
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       3135,
@@ -12028,7 +11966,8 @@
      "rare": [
       8010,
       3116
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "fighter",
@@ -12781,7 +12720,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3006,
       3124,
@@ -12816,7 +12755,8 @@
       3124,
       8010,
       3748
-     ]
+     ],
+     "relabeled": "tank"
     }
    ]
   },
@@ -13212,7 +13152,7 @@
      "bothOffered": 0.039
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       2503,
@@ -13244,7 +13184,8 @@
      "rare": [
       4633,
       8020
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "fighter",
@@ -13502,43 +13443,6 @@
       "2018": -8.7
      },
      "bothOffered": 0.057
-    },
-    {
-     "style": "tank",
-     "items": [
-      3020,
-      2503,
-      8010,
-      6653,
-      3119,
-      3110
-     ],
-     "augments": [
-      1113,
-      1004,
-      2087,
-      1323
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -23.8,
-     "best": -15.2,
-     "bestLow": -17.3,
-     "wins": 0.0,
-     "verdict": "close",
-     "flags": [],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [
-      3119,
-      3110
-     ]
     },
     {
      "style": "crit",
@@ -14488,42 +14392,6 @@
      ]
     },
     {
-     "style": "tank",
-     "items": [
-      3020,
-      3089,
-      3084,
-      6653,
-      4633,
-      8010
-     ],
-     "augments": [
-      1349,
-      2077,
-      1323,
-      3094
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": 65.6,
-     "best": 81.5,
-     "bestLow": 77.0,
-     "wins": 1.0,
-     "verdict": "unrated",
-     "flags": [],
-     "cues": [
-      "low-mr",
-      "ad-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      4633,
-      8010
-     ]
-    },
-    {
      "style": "onhit",
      "items": [
       3006,
@@ -14795,43 +14663,6 @@
       "1180": 79.2
      },
      "bothOffered": 0.032
-    },
-    {
-     "style": "tank",
-     "items": [
-      3020,
-      2503,
-      3119,
-      6653,
-      4633,
-      8010
-     ],
-     "augments": [
-      2077,
-      1349,
-      1324,
-      1323
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": 44.2,
-     "best": 61.9,
-     "bestLow": 57.2,
-     "wins": 1.0,
-     "verdict": "unrated",
-     "flags": [],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3119,
-      4633,
-      8010
-     ]
     },
     {
      "style": "crit",
@@ -17011,7 +16842,7 @@
      "bothOffered": 0.028
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       3124,
@@ -17045,7 +16876,8 @@
       3748,
       8010,
       4633
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "fighter",
@@ -17659,43 +17491,6 @@
      ]
     },
     {
-     "style": "tank",
-     "items": [
-      3020,
-      2503,
-      6653,
-      8010,
-      4633,
-      8020
-     ],
-     "augments": [
-      2127,
-      1113,
-      1061,
-      1030
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": 19.2,
-     "best": 46.6,
-     "bestLow": 36.4,
-     "wins": 0.95,
-     "verdict": "unrated",
-     "flags": [],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      8010,
-      4633,
-      8020
-     ]
-    },
-    {
      "style": "lethality",
      "items": [
       3006,
@@ -17894,7 +17689,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       6653,
@@ -17929,7 +17724,8 @@
       8010,
       4633,
       8020
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "fighter",
@@ -18321,7 +18117,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       2510,
@@ -18352,7 +18148,8 @@
       6653,
       8010,
       3748
-     ]
+     ],
+     "relabeled": "tank"
     }
    ]
   },
@@ -18625,44 +18422,6 @@
       3071,
       3181
      ]
-    },
-    {
-     "style": "tank",
-     "items": [
-      3008,
-      4646,
-      3116,
-      8010,
-      4633,
-      6653
-     ],
-     "augments": [
-      1054,
-      1129,
-      2123,
-      1029
-     ],
-     "anvils": [
-      "Lethality",
-      "Ability Haste"
-     ],
-     "mean": -12.3,
-     "best": -1.5,
-     "bestLow": -2.7,
-     "wins": 0.05,
-     "verdict": "close",
-     "flags": [],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [
-      3116,
-      8010,
-      6653
-     ]
     }
    ]
   },
@@ -18923,43 +18682,6 @@
       6333,
       3071,
       6631
-     ]
-    },
-    {
-     "style": "tank",
-     "items": [
-      3006,
-      3124,
-      4633,
-      8020,
-      6653,
-      6665
-     ],
-     "augments": [
-      1054,
-      1225,
-      1129,
-      1081
-     ],
-     "anvils": [
-      "Attack Speed",
-      "Swiftness"
-     ],
-     "mean": -41.4,
-     "best": -31.2,
-     "bestLow": -33.2,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [
-      8020,
-      6653
      ]
     }
    ]
@@ -19553,7 +19275,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       6653,
@@ -19589,7 +19311,8 @@
       8010,
       4633,
       3748
-     ]
+     ],
+     "relabeled": "tank"
     }
    ]
   },
@@ -20760,45 +20483,6 @@
      ],
      "usual": false,
      "rare": []
-    },
-    {
-     "style": "tank",
-     "items": [
-      3006,
-      2503,
-      6653,
-      8010,
-      4633,
-      3119
-     ],
-     "augments": [
-      2123,
-      1054,
-      1029,
-      1129
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -27.6,
-     "best": -17.7,
-     "bestLow": -19.5,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      8010,
-      4633,
-      3119
-     ]
     }
    ]
   },
@@ -20954,7 +20638,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       2503,
@@ -20990,7 +20674,8 @@
       8010,
       3119,
       4633
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "crit",
@@ -21868,7 +21553,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       3107,
@@ -21898,7 +21583,8 @@
      "rare": [
       3107,
       8020
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "onhit",
@@ -22004,7 +21690,7 @@
    },
    "styles": [
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       2503,
@@ -22037,7 +21723,8 @@
      "rare": [
       8010,
       8020
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "combo",
@@ -22472,7 +22159,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3006,
       3153,
@@ -22504,7 +22191,8 @@
       6653,
       3748,
       8010
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "combo",
@@ -23098,42 +22786,6 @@
      ]
     },
     {
-     "style": "tank",
-     "items": [
-      3020,
-      123430,
-      6653,
-      8010,
-      4633,
-      3119
-     ],
-     "augments": [
-      1113,
-      1004,
-      1048,
-      2123
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": 71.1,
-     "best": 85.3,
-     "bestLow": 84.0,
-     "wins": 1.0,
-     "verdict": "unrated",
-     "flags": [],
-     "cues": [
-      "ad-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      123430,
-      8010,
-      4633
-     ]
-    },
-    {
      "style": "fighter",
      "items": [
       3020,
@@ -23336,7 +22988,7 @@
      "bothOffered": 0.03
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       2503,
@@ -23371,7 +23023,8 @@
       8010,
       4633,
       3119
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "fighter",
@@ -24133,7 +23786,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       2503,
@@ -24165,7 +23818,8 @@
      "usual": false,
      "rare": [
       3039
-     ]
+     ],
+     "relabeled": "tank"
     }
    ]
   },
@@ -25030,7 +24684,7 @@
      "bothOffered": 0.044
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       2503,
@@ -25063,7 +24717,8 @@
       8010,
       4633,
       8020
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "lethality",
@@ -25370,42 +25025,6 @@
       3146,
       3087,
       3124
-     ]
-    },
-    {
-     "style": "tank",
-     "items": [
-      3020,
-      3107,
-      3110,
-      6653,
-      8010,
-      4633
-     ],
-     "augments": [
-      1349,
-      1324,
-      1037,
-      1323
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": 1.6,
-     "best": 19.8,
-     "bestLow": 16.2,
-     "wins": 0.483,
-     "verdict": "unrated",
-     "flags": [],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      8010,
-      4633
      ]
     },
     {
@@ -26608,7 +26227,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       123430,
@@ -26645,7 +26264,8 @@
      "rare": [
       123430,
       3119
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "onhit",
@@ -27097,43 +26717,6 @@
       "1129": 74.3
      },
      "bothOffered": 0.036
-    },
-    {
-     "style": "tank",
-     "items": [
-      3020,
-      2503,
-      6653,
-      3119,
-      8010,
-      4633
-     ],
-     "augments": [
-      1113,
-      1004,
-      1048,
-      1323
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": 69.8,
-     "best": 83.1,
-     "bestLow": 81.9,
-     "wins": 1.0,
-     "verdict": "unrated",
-     "flags": [],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3119,
-      8010,
-      4633
-     ]
     },
     {
      "style": "crit",
@@ -28145,7 +27728,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       2503,
@@ -28181,7 +27764,8 @@
       8010,
       8020,
       4633
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "lethality",
@@ -28460,43 +28044,6 @@
       3124,
       3153,
       3036
-     ]
-    },
-    {
-     "style": "tank",
-     "items": [
-      3020,
-      3135,
-      8010,
-      6653,
-      4633,
-      3039
-     ],
-     "augments": [
-      1019,
-      1054,
-      2087,
-      1048
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Ability Haste"
-     ],
-     "mean": -20.0,
-     "best": -14.3,
-     "bestLow": -14.5,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [],
-     "cues": [
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [
-      8010,
-      4633,
-      3039
      ]
     },
     {
@@ -29165,7 +28712,7 @@
    },
    "styles": [
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3158,
       3075,
@@ -29198,7 +28745,8 @@
      "rare": [
       3107,
       8010
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "onhit",
@@ -29882,45 +29430,6 @@
       "2018": -13.9
      },
      "bothOffered": 0.034
-    },
-    {
-     "style": "tank",
-     "items": [
-      3020,
-      2503,
-      6653,
-      8010,
-      8020,
-      4633
-     ],
-     "augments": [
-      1004,
-      2087,
-      1048,
-      1097
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -35.0,
-     "best": -29.7,
-     "bestLow": -31.0,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      8010,
-      8020,
-      4633
-     ]
     },
     {
      "style": "fighter",
@@ -33288,43 +32797,6 @@
      ]
     },
     {
-     "style": "tank",
-     "items": [
-      3020,
-      2503,
-      8020,
-      4633,
-      6653,
-      8010
-     ],
-     "augments": [
-      1113,
-      1004,
-      2077,
-      1180
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": 5.5,
-     "best": 32.5,
-     "bestLow": 21.2,
-     "wins": 0.6,
-     "verdict": "unrated",
-     "flags": [],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      8020,
-      4633,
-      8010
-     ]
-    },
-    {
      "style": "lethality",
      "items": [
       3006,
@@ -33887,43 +33359,6 @@
      ]
     },
     {
-     "style": "tank",
-     "items": [
-      3009,
-      3036,
-      3748,
-      6653,
-      4633,
-      8010
-     ],
-     "augments": [
-      3063,
-      1349,
-      1206,
-      1041
-     ],
-     "anvils": [
-      "Might",
-      "Might"
-     ],
-     "mean": -24.1,
-     "best": -8.0,
-     "bestLow": -14.0,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [],
-     "cues": [
-      "ad-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3748,
-      6653,
-      4633,
-      8010
-     ]
-    },
-    {
      "style": "ap",
      "items": [
       3006,
@@ -34415,40 +33850,6 @@
      "rare": []
     },
     {
-     "style": "tank",
-     "items": [
-      3020,
-      3089,
-      4633,
-      8010,
-      6653,
-      8020
-     ],
-     "augments": [
-      1041,
-      1349,
-      2087,
-      1030
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -34.4,
-     "best": -30.4,
-     "bestLow": -31.8,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [],
-     "cues": [
-      "low-mr"
-     ],
-     "usual": true,
-     "rare": [
-      8020
-     ]
-    },
-    {
      "style": "fighter",
      "items": [
       3020,
@@ -34679,7 +34080,7 @@
      "bothOffered": 0.047
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       3135,
@@ -34712,7 +34113,8 @@
      "rare": [
       6653,
       8010
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "onhit",
@@ -35932,7 +35334,7 @@
      "bothOffered": 0.027
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       2503,
@@ -35966,7 +35368,8 @@
      "rare": [
       3119,
       4633
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "fighter",
@@ -37137,7 +36540,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3111,
       6696,
@@ -37168,7 +36571,8 @@
      "usual": false,
      "rare": [
       6696
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "lethality",
@@ -38470,43 +37874,6 @@
      ]
     },
     {
-     "style": "tank",
-     "items": [
-      3006,
-      3089,
-      3748,
-      6653,
-      3116,
-      4633
-     ],
-     "augments": [
-      3063,
-      1349,
-      1206,
-      1134
-     ],
-     "anvils": [
-      "Might",
-      "Might"
-     ],
-     "mean": -7.4,
-     "best": 0.8,
-     "bestLow": -0.3,
-     "wins": 0.1,
-     "verdict": "close",
-     "flags": [],
-     "cues": [
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3089,
-      3748,
-      3116,
-      4633
-     ]
-    },
-    {
      "style": "ap",
      "items": [
       3006,
@@ -38758,42 +38125,6 @@
       3032,
       3036,
       3085
-     ]
-    },
-    {
-     "style": "tank",
-     "items": [
-      3020,
-      3089,
-      6653,
-      4633,
-      8010,
-      3119
-     ],
-     "augments": [
-      1113,
-      1048,
-      1004,
-      1129
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Ability Power"
-     ],
-     "mean": 61.3,
-     "best": 82.0,
-     "bestLow": 75.8,
-     "wins": 1.0,
-     "verdict": "unrated",
-     "flags": [],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      4633,
-      8010
      ]
     },
     {
@@ -39087,41 +38418,6 @@
       "1311": 84.8
      },
      "bothOffered": 0.027
-    },
-    {
-     "style": "tank",
-     "items": [
-      3020,
-      123430,
-      3119,
-      3110,
-      6653,
-      8010
-     ],
-     "augments": [
-      1113,
-      1004,
-      1048,
-      2087
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": 65.9,
-     "best": 93.5,
-     "bestLow": 82.0,
-     "wins": 1.0,
-     "verdict": "unrated",
-     "flags": [],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      8010
-     ]
     },
     {
      "style": "crit",
@@ -39835,7 +39131,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3006,
       3115,
@@ -39870,7 +39166,8 @@
       3115,
       8010,
       3748
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "fighter",
@@ -40073,7 +39370,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       2503,
@@ -40108,7 +39405,8 @@
       8010,
       4633,
       8020
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "fighter",
@@ -40566,7 +39864,7 @@
      "bothOffered": 0.043
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       2503,
@@ -40601,7 +39899,8 @@
      "rare": [
       4633,
       8020
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "fighter",
@@ -41712,7 +41011,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3006,
       3124,
@@ -41746,7 +41045,8 @@
       3124,
       3748,
       4633
-     ]
+     ],
+     "relabeled": "tank"
     }
    ]
   },
@@ -44913,7 +44213,7 @@
      "bothOffered": 0.043
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       2503,
@@ -44946,7 +44246,8 @@
      "usual": false,
      "rare": [
       8010
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "fighter",
@@ -45209,42 +44510,6 @@
      ],
      "usual": true,
      "rare": []
-    },
-    {
-     "style": "tank",
-     "items": [
-      3020,
-      2503,
-      6653,
-      3119,
-      8010,
-      4633
-     ],
-     "augments": [
-      1113,
-      1004,
-      2127,
-      1048
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -36.5,
-     "best": -31.7,
-     "bestLow": -32.3,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [],
-     "cues": [
-      "tanky"
-     ],
-     "usual": false,
-     "rare": [
-      3119,
-      8010,
-      4633
-     ]
     },
     {
      "style": "crit",
@@ -45511,7 +44776,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       2503,
@@ -45546,7 +44811,8 @@
       4633,
       8010,
       3119
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "crit",
@@ -46445,7 +45711,7 @@
      "bothOffered": 0.053
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       2503,
@@ -46480,7 +45746,8 @@
       8010,
       4633,
       3039
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "fighter",
@@ -46715,7 +45982,7 @@
      "bothOffered": 0.024
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       3135,
@@ -46747,7 +46014,8 @@
      "rare": [
       3039,
       8010
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "lethality",
@@ -47985,7 +47253,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       2503,
@@ -48019,7 +47287,8 @@
       8010,
       4633,
       8020
-     ]
+     ],
+     "relabeled": "tank"
     }
    ]
   },
@@ -49382,25 +48651,25 @@
      "style": "tank",
      "items": [
       3006,
-      3124,
+      3153,
+      3084,
       3748,
-      6653,
-      4633,
-      8010
+      3039,
+      3053
      ],
      "augments": [
-      1058,
+      3063,
       1225,
-      1054,
-      3058
+      2009,
+      2010
      ],
      "anvils": [
-      "Attack Damage",
-      "Might"
+      "Critical",
+      "Swiftness"
      ],
-     "mean": -69.2,
-     "best": -61.1,
-     "bestLow": -64.2,
+     "mean": -71.1,
+     "best": -64.7,
+     "bestLow": -66.6,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
@@ -49411,10 +48680,10 @@
      ],
      "usual": false,
      "rare": [
+      3084,
       3748,
-      6653,
-      4633,
-      8010
+      3039,
+      3053
      ]
     }
    ]
@@ -49574,43 +48843,6 @@
       "1060": 112.3
      },
      "bothOffered": 0.033
-    },
-    {
-     "style": "tank",
-     "items": [
-      3020,
-      2503,
-      6653,
-      3119,
-      8010,
-      4633
-     ],
-     "augments": [
-      1349,
-      2123,
-      1048,
-      1415
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": 69.1,
-     "best": 89.6,
-     "bestLow": 86.8,
-     "wins": 1.0,
-     "verdict": "unrated",
-     "flags": [],
-     "cues": [
-      "tanky"
-     ],
-     "usual": false,
-     "rare": [
-      2503,
-      3119,
-      8010,
-      4633
-     ]
     },
     {
      "style": "crit",
@@ -50298,42 +49530,6 @@
       6675,
       3508,
       3039
-     ]
-    },
-    {
-     "style": "tank",
-     "items": [
-      3111,
-      2510,
-      4633,
-      8020,
-      6665,
-      8010
-     ],
-     "augments": [
-      1058,
-      2077,
-      1054,
-      1011
-     ],
-     "anvils": [
-      "Unbreakable",
-      "Magic Penetration"
-     ],
-     "mean": -12.2,
-     "best": 11.7,
-     "bestLow": 10.3,
-     "wins": 0.2,
-     "verdict": "high-ceiling",
-     "flags": [],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": true,
-     "rare": [
-      2510,
-      8010
      ]
     }
    ]
@@ -51090,7 +50286,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       2503,
@@ -51125,7 +50321,8 @@
      "rare": [
       3119,
       4633
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "lethality",
@@ -51237,7 +50434,7 @@
      "bothOffered": 0.042
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       3135,
@@ -51267,7 +50464,8 @@
      "rare": [
       8010,
       4633
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "fighter",
@@ -51589,7 +50787,7 @@
      "bothOffered": 0.038
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       6653,
@@ -51624,7 +50822,8 @@
       8010,
       8020,
       4633
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "fighter",
@@ -51939,7 +51138,7 @@
      ]
     },
     {
-     "style": "tank",
+     "style": "ap",
      "items": [
       3020,
       2503,
@@ -51972,7 +51171,8 @@
      "usual": false,
      "rare": [
       8020
-     ]
+     ],
+     "relabeled": "tank"
     },
     {
      "style": "crit",
