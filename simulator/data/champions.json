@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-07T01:52:03+00:00",
+  "built_at": "2026-12-07T09:06:45+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -15577,7 +15577,7 @@
      "hits": [],
      "mode_overrides": [],
      "notes": [
-      "hand override: Inspire shields an ally or Karma for 280 (+60% AP) for 2.5 s at rank 5 (spell values BaseShield 280, ShieldRatio 0.6, ShieldDuration 2.5; League wiki); the parser found no shield. The R-empowered version (Defiance) belongs to another mantra cast"
+      "hand override: Inspire shields an ally or Karma for 280 (+60% AP) for 2.5 s at rank 5 (spell values BaseShield 280, ShieldRatio 0.6, ShieldDuration 2.5; League wiki); the parser found no shield. The R-empowered version (Defiance) belongs to another mantra cast. Inspire can target an ally (wiki), so it carries ally like the parser's ally-text abilities"
      ],
      "shield": {
       "scaling": {
@@ -15585,7 +15585,8 @@
        "ap": 0.6
       },
       "duration": 2.5
-     }
+     },
+     "ally": true
     },
     {
      "slot": "R",
