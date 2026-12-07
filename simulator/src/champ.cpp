@@ -1524,7 +1524,7 @@ private:
     // armedAt: when an ability cast armed it (trig_cast_window); firedAt: when it last went off (an on-hit
     // empowered attack's bolts share it, trig_onhit_empower). charges: when each stored charge runs out
     // (trig_charges_max: casts store charges, each firing spends one).
-    struct Trig { const Bag* fx = nullptr; double readyAt = 0, taken = 0, armedAt = -1, firedAt = -1; int counter = 0; std::map<int, double> perTarget; std::map<std::pair<int, int>, double> perCast; std::map<int, std::pair<int, double>> burn; std::vector<double> charges; };
+    struct Trig { const Bag* fx = nullptr; double readyAt = 0, taken = 0, armedAt = -1, firedAt = -1; int counter = 0, healCast = -1; std::map<int, double> perTarget; std::map<std::pair<int, int>, double> perCast; std::map<int, std::pair<int, double>> burn; std::vector<double> charges; };
     bool boltEmpower_ = false;
     int attackCastN_ = 0;  // basic attacks so far, for an ability cast every few attacks (castEveryAttacks)  // applying an on-hit empowered attack's effect to that attack's bolts: no gates
     std::vector<Trig> trigs_;
@@ -1633,6 +1633,7 @@ private:
     int cleanCuts_ = 0;
     double cleanCutsUntil_ = -1;
     char curSlot_ = 0;                              // the ability being cast ('R': Malignance's Hatefog)
+    size_t curIdx_ = static_cast<size_t>(-1);       // its index (trig_bound: only the ability an augment is on)
     double soul_ = 0;                               // Echoes of Helia's Soul Charges
     double censerUntil_ = -1;                       // Ardent Censer's Sanctify on you
     int seethe_ = 0, phantomN_ = 0;                 // Guinsoo's Rageblade's Seething Strike and Phantom stacks
@@ -4581,6 +4582,7 @@ private:
         const int instance = ++castId_;
         const int spears = a.perStackCalc.empty() ? 0 : stacksFor(idx);  // stacks on the target this cast consumes
         curSlot_ = a.slot;
+        curIdx_ = idx;
         // Spellblade arms as the cast starts when its own on-hit can set it off: an ability that applies on-hit
         // (Irelia's Q sets off Sheen, Nico in game 2026-12-04; Ezreal's Q), or Ethereal Weapon (ethereal_spellblade).
         if (spellblade_ && t_ >= spellbladeReady_ && (a.appliesOnHit || (rules_.etherealSpellblade > 0 && hasDotOnHit()))) {
@@ -4966,6 +4968,7 @@ private:
                 if (static_cast<int>(get(*tr.fx, "trig_on")) == OnChannel) fireTrig(tr, nullptr, a.lock, a.lock + 0.5);
         if (a.slot == 'R') { onUltimate(shot.hits); itemUltimate(); }
         curSlot_ = 0;
+        curIdx_ = static_cast<size_t>(-1);
         passivesCast(chain ? 1 : a.casts, !targets.empty() && !a.hits.empty());
         if (spellblade_ && t_ >= spellbladeReady_) {
             spellbladeArmed_ = true;
@@ -6014,6 +6017,7 @@ private:
         if (get(f, "trig_self_below") > 0 && myHp_ > get(f, "trig_self_below") * maxHp_) return false;
         if (get(f, "trig_min_range") > 0 && (!e || distTo(*e) < get(f, "trig_min_range"))) return false;
         if (get(f, "trig_ult") > 0 && curSlot_ != 'R') return false;  // Malignance's Hatefog: ultimate damage only
+        if (get(f, "trig_bound") > 0 && !castingBound(f)) return false;  // Ravenous Bind: only the ability it's on
         if (++tr.counter < static_cast<int>(get(f, "trig_every", 1))) return false;
         tr.counter = 0;
         if (!tr.charges.empty()) {
@@ -6121,7 +6125,13 @@ private:
         const double missingHeal = get(f, "trig_heal_missing") * (maxHp_ - myHp_) * (inner > 0 ? outer : 1);
         const double heal_ = (amountOf(f, "trig_heal_", nullptr) + missingHeal) * scale * hsp_ +
                              get(f, "trig_heal_dealt") * dealt * hsp_;  // Quantum Computing: a share of the damage it dealt
-        if (heal_ > 0) produced(heal_, false), careHeal(heal_);
+        // trig_heal_once: one heal per cast however many enemies it sets off on (Ravenous Bind: damage to each
+        // immobilized enemy, one heal for you).
+        const bool healAgain = get(f, "trig_heal_once") > 0 && tr.healCast == castId_;
+        if (heal_ > 0 && !healAgain) {
+            produced(heal_, false), careHeal(heal_);
+            tr.healCast = castId_;
+        }
         // Growth Spurt: max Health for a while (trig_grow_hp_ for trig_grow_duration).
         const double grow = amountOf(f, "trig_grow_hp_", nullptr);
         if (grow > 0) {
@@ -6140,6 +6150,13 @@ private:
         myHp_ = std::max(1.0, myHp_ * maxHp_ / before);
         growHp_ = 0;
         growUntil_ = -1;
+    }
+
+    // Is the ability being cast the one this augment is bound to (spell_bind)?
+    bool castingBound(const Bag& f) const {
+        for (const auto& bd : bound_)
+            if (bd.fx == &f && bd.idx == curIdx_ && curIdx_ != static_cast<size_t>(-1)) return true;
+        return false;
     }
 
     // only: just the stacks of that augment (an ability's bound augment, on casting it).

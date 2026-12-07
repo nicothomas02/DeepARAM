@@ -313,7 +313,12 @@ SPEC = {
                    "them and 30 of its 10-50 ability haste (AHMin, AHMax) assumed"},
     2073: {"spell_bind": "any", "effects": {"spell_vamp": dv("Lifesteal")}},
     2076: {"stats": {"armor": 40, "mr": 40}, "note": "20 + about 20 from stacks assumed"},
-    2077: {"effects": {"trig_on": IMMOBILIZE, "trig_type": MAGIC, "trig_": calc("Damage"), "trig_heal_": calc("Heal")}},
+    2077: {"spell_bind": "cc", "effects": {"trig_on": IMMOBILIZE, "trig_bound": 1, "trig_type": MAGIC, "trig_": calc("Damage"),
+                                           "trig_heal_": calc("Heal", 1.325), "trig_heal_once": 1},
+           "note": "on one immobilizing ability (IsAbilityAugment, wiki: 'Upgrades one of your champion's abilities'): "
+                   "damage to each enemy it immobilizes, one heal per cast (wiki 'heal you'; ASSUMPTION: the game file's "
+                   "Missile_Return could carry one heal per enemy, unverified in game); the heal's +15-50% for long "
+                   "cooldowns (BonusHealingPercent_Min/Max) averages +32.5% (the cooldown thresholds aren't in the game files)"},
     2083: {"stats": {"lethality": 24, "magic_pen": 24}, "note": "8 teeth assumed"},
     2087: {"effects": {"archmage": dv("RefundPercent")}},
     2091: {"effects": {"trig_on": TIMER, "trig_cd": dv("Cooldown"), "trig_cd_cut_per_outer": dv("BaseCDRPercent"),

@@ -42,3 +42,16 @@ def test_snowball_augments_feed_mark():
     assert p["mark_ah"] == 50 and p["mark_true_flat_l1"] == 100 and p["mark_true_flat_l18"] == 500
     assert p["mark_bounces"] == 0 and p["mark_bounce_amp"] == 0.2 and p["mark_bounce_cdr"] == 0.3
     assert b["mark_ah"] == 100 and b["mark_extra_type"] == 1 and b["mark_extra_ap"] == 0.6
+
+
+def test_ravenous_bind_on_one_immobilizing_ability_heals_once_per_cast():
+    """Ability augment (IsAbilityAugment; wiki "Upgrades one of your champion's abilities that has an immobilizing
+    effect"): damage to each enemy that ability immobilizes, one heal for you per cast ("heal you"), +15-50% by the
+    ability's cooldown (BonusHealingPercent_Min/Max, averaged: the thresholds aren't in the game files). It fired on
+    every immobilizing ability with a full heal per enemy before (Leona 6.2k to 22.7k self-healing a fight)."""
+    d = load_json(DATA_DIR / "augments.json")
+    a = (d.get("augments") or d)["ravenous_bind"]
+    e = a["effects"]
+    assert a["spell_bind"] == "cc" and e["trig_bound"] == 1 and e["trig_heal_once"] == 1
+    assert e["trig_flat_l1"] == 15 and e["trig_flat_l18"] == 90
+    assert e["trig_heal_flat_l1"] == 75 * 1.325 and e["trig_heal_bonus_hp"] == 0.12 * 1.325
