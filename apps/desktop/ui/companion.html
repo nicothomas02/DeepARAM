@@ -68,7 +68,7 @@
   .do { font-size: 20px; font-weight: 700; margin: 4px 0 8px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .do.gold { color: var(--gold); } .do.blue { color: var(--accent); } .do .ii { width: 28px; height: 28px; }
   .cue.more { font-size: 13px; font-weight: 600; opacity: .6; }
-  .cue.rank { gap: 10px; font-weight: 500; } .cue.rank .rk { display: inline-flex; align-items: center; gap: 4px; opacity: .8; }
+  .cue.rank { gap: 12px; font-weight: 500; font-size: 17px; margin-top: 12px; } .cue.rank .ii { width: 30px; height: 30px; } .cue.rank .rk { display: inline-flex; align-items: center; gap: 4px; opacity: .8; }
   .cue.rank .rk.top { opacity: 1; color: var(--gold); font-weight: 700; } .cue.rank b { font-size: .8em; min-width: 1.2em; text-align: center; border-radius: 50%; background: var(--raised, #1a2028); }
   .cue.gold { color: var(--gold); } .cue.blue { color: var(--accent); } .cue.green { color: var(--good); } .cue.red { color: var(--bad); }
   .cue.sm { font-size: 13px; margin-top: 2px; }
@@ -92,10 +92,12 @@
   .items.lst { gap: 6px; }
   .items.lst .item img { width: 28px; height: 28px; }
   .item.lit .why { color: var(--gold); }
-  .path { display: flex; gap: 6px; flex-wrap: wrap; align-items: flex-start; }
+  /* the path fills the box's width (Nico 2026-12-06: "make use of negative space"): six equal columns, icons as big as
+     a column allows, up to 72 px */
+  .path { display: grid; grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 6px; align-items: start; }
   .path .gap { width: 8px; }
   .slot { display: grid; justify-items: center; gap: 3px; font-size: 10px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
-  .slot img { width: 40px; height: 40px; border-radius: 8px; }
+  .slot img { width: min(100%, 72px); height: auto; aspect-ratio: 1; border-radius: 8px; }
   .slot.own { opacity: .35; }
   .slot.nx img { box-shadow: 0 0 0 2px var(--gold); }
   .slot.nx span { color: var(--gold); }
@@ -107,7 +109,7 @@
   .slot .csell.first { border-color: var(--gold); color: var(--gold); }
   .slot .opaug { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--gold); background: var(--bg, #000); }
   .tip.lit { color: var(--gold); }
-  @media (min-width: 1000px) { .slot img { width: 52px; height: 52px; } .slot { font-size: 11px; } }
+  @media (min-width: 1000px) { .slot { font-size: 11px; } }
   .offer .reroll { margin: 8px 2px 2px; }
   .rr-used { font-size: 11px; font-weight: 600; color: var(--muted, #8a93a6); white-space: nowrap; }
   .rr-used svg { width: 11px; height: 11px; vertical-align: -1px; margin-right: 2px; opacity: 0.8; }
@@ -208,7 +210,7 @@
   .trend .num { font-size: 14px; color: var(--fg); } .trend.head .num { font-size: 11px; color: var(--muted); }
   .champs { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 10px; } .champs span { display: grid; justify-items: center; gap: 2px; font-size: 12px; color: var(--muted); }
   .champs img { width: 40px; height: 40px; border-radius: 10px; }
-  .deadshop { display: flex; gap: 6px; padding: 6px; margin-bottom: 6px; border: 2px solid var(--good); border-radius: 10px; align-items: center; } .deadshop img { width: 44px; height: 44px; border-radius: 6px; }
+  .deadshop { display: flex; gap: 6px; padding: 6px; margin-bottom: 6px; border: 2px solid var(--good); border-radius: 10px; align-items: center; } .deadshop img { width: 56px; height: 56px; border-radius: 6px; }
   .deadshop .lbl, .startbox .lbl { font-size: 15px; font-weight: 700; margin-right: 6px; display: flex; align-items: center; gap: 4px; }
   .deadshop .lbl { color: var(--good); }
   .startbox { display: flex; gap: 10px; padding: 6px 8px; margin-bottom: 8px; border: 2px solid var(--accent); border-radius: 10px; align-items: center; flex-wrap: wrap; }
