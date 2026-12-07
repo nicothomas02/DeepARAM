@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useState } from "react";
 import type { TeamRow, TeamShape } from "@/lib/teams";
 import { tagStyle, type TagInfo } from "@/lib/tag-info";
+import { TEAM_SHAPE_DEEPSCORE_HELP } from "@/lib/deepscore";
+import DeepScore from "./DeepScore";
 import { useNames, useT } from "./I18n";
 
 // The Tier List's Full teams view (lib/teams.ts): the strongest five-champion teams, all projected. Each row shows the
@@ -110,9 +112,24 @@ export default function FullTeams({ data, frontline, shapes, tagInfo }: { data: 
 // Real team shapes (lib/teams.ts teamShapes): frontliners, a Marksman, a Controller, as tag chips in the tags' own
 // colours; a missing one shows faded. "Teams like this won", never "this shape wins": the shape may only come with
 // stronger champions.
-function TeamShapes({ shapes, teams, minGames, info }: Shapes & { info: TagInfo }) {
+// Orders for the shapes: DeepScore by default (Nico 2026-12-06), most played, or raw win rate (the old order).
+const SHAPE_ORDERS = [
+  ["score", "DeepScore"],
+  ["games", "Most popular"],
+  ["win", "Win rate"],
+] as const;
+type ShapeOrder = (typeof SHAPE_ORDERS)[number][0];
+
+function TeamShapes({ shapes: given, teams, minGames, info }: Shapes & { info: TagInfo }) {
   const t = useT("tier-list");
+  const tc = useT("champions");
   const tr = useT("tags");
+  const [order, setOrder] = useState<ShapeOrder>("score");
+  // lib/teams.ts hands them over best DeepScore first.
+  const shapes =
+    order === "score"
+      ? given
+      : [...given].sort((a, b) => (order === "games" ? b.games - a.games || b.deepScore - a.deepScore : b.winRate - a.winRate || b.games - a.games));
   const chip = (tag: string, on: boolean, label: string) => (
     <span
       className={on ? "arch-tag" : "arch-tag ts-off"}
@@ -135,11 +152,19 @@ function TeamShapes({ shapes, teams, minGames, info }: Shapes & { info: TagInfo 
           min: String(minGames),
         })}
       </p>
+      <div className="seg ts-order" role="group" aria-label={t("Team shapes")}>
+        {SHAPE_ORDERS.map(([k, label]) => (
+          <button key={k} type="button" aria-pressed={order === k} onClick={() => setOrder(k)}>
+            {tc(label)}
+          </button>
+        ))}
+      </div>
       <ol className="ft-list ts-list">
         {shapes.map((s) => {
           const front = s.frontline >= 2 ? t("Frontline ×2+") : s.frontline === 1 ? t("Frontline ×1") : t("Frontline");
           return (
             <li key={`${s.frontline}${s.marksman}${s.controller}`} className="ft-row ts-row">
+              <DeepScore value={s.deepScore} edge={s.edge} help={TEAM_SHAPE_DEEPSCORE_HELP} />
               <span className="arch-tags ts-tags">
                 {chip("Tank", s.frontline > 0, front)}
                 {chip("Marksman", s.marksman, tr("Marksman"))}

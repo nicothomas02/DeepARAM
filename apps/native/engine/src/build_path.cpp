@@ -5,8 +5,10 @@
 #include <atomic>
 #include <functional>
 #include <cstddef>
+#include <cctype>
 #include <cmath>
 #include <limits>
+#include <map>
 #include <memory>
 #include <stdexcept>
 #include <unordered_map>
@@ -71,10 +73,24 @@ const StrSet BURSTY{"Burst", "Assassin"};
 const StrSet CATCH{"Catcher", "Vanguard"};
 const NumSet SUSTAIN_ITEMS{3072, 3153, 3074, 4633, 3146, 6610, 6673, 3065, 3083};
 const char* shield_augment(const Val& a) {
-  // SHIELD_AUGMENTS[a]: { 1180: "Big Brain", 180: "Big Brain", 2131: "Don't Change the Channel" }
+  // SHIELD_AUGMENTS[a]: { 1180: "Big Brain", 180: "Big Brain", 2131: "Don't Change the Channel", 1333: "Escape Plan" }
   const std::string k = js::to_string(a);
   if (k == "1180" || k == "180") return "Big Brain";
   if (k == "2131") return "Don't Change the Channel";
+  if (k == "1333") return "Escape Plan";
+  return nullptr;
+}
+/** TS shieldAugment: Don't Change the Channel counts only on champions in dctc-strength.json's strong list (dctcStrength). */
+const char* shield_augment_of(const std::string& champ, const Val& a) {
+  const char* s = shield_augment(a);
+  if (!s || js::to_string(a) != "2131" || !rule("dctcStrength")) return s;
+  std::string c = champ;
+  for (auto& ch : c) ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+  for (const auto& x : data("dctc-strength").get("strong").items()) {
+    std::string y = js::to_string(x);
+    for (auto& ch : y) ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+    if (y == c) return s;
+  }
   return nullptr;
 }
 const NumSet SHIELD_ITEMS{6617, 6620, 3504, 6616, 3107, 3190, 3222, 6621, 3053, 3040, 3156};
@@ -216,11 +232,16 @@ Val triggers(const Val& k, const Val& fit, const Val& enemies, const Val& allies
   auto n = [](double x, const std::string& what) { return js::num_str(x) + " " + (x == 1 ? "enemy" : "enemies") + " " + what + "."; };
   std::vector<std::string> big;
   if (rule("shieldAugments")) {
+    // each shield augment with how many enemies hold it
     StrSet seen;
-    for (const auto& e : list)
+    std::map<std::string, int> cnt;
+    for (const auto& e : list) {
+      StrSet mine;
       for (const auto& a : arr_or_empty(e.get("augments")).items())
-        if (const char* s = shield_augment(a)) seen.add(s);
-    big = seen.order;
+        if (const char* s = shield_augment_of(js::to_string(e.get("champ")), a)) mine.add(s);
+      for (const auto& s : mine.order) { seen.add(s); ++cnt[s]; }
+    }
+    for (const auto& s : seen.order) big.push_back(cnt[s] > 1 ? s + " (" + std::to_string(cnt[s]) + " enemies)" : s);
   }
   const std::string shield_aug = big.size() ? "Enemy " + js::join(big, " and ") + ": Shield Reaver cuts the shield." : "";
   Val proven = Val::obj({
@@ -282,10 +303,15 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
   auto fits_build = [&](double id) { return has_ad || includes(taken, ADAPT) || !has_str(tags_of(k, id), "ad"); };
   // Where the archive measured the pattern on this kind of champion, that decides (pairFits); else the type guard.
   const Val type_share = champ.get("typeShare");
+  // pairCritFit: a pattern's crit item needs the champion's own crit buys (critShare at least TYPE_MIN) unless ADAPt
+  const Val crit_share = js::coalesce(champ.get("critShare"), champ.get("styleShare").get("crit"));
+  auto crit_fit = [&](double id) {
+    return !rule("pairCritFit") || crit_share.nullish() || crit_share.num() >= TYPE_MIN || includes(taken, ADAPT) || !has_str(tags_of(k, id), "crit");
+  };
   auto fits_pair = [&](const Val& x) {
     const Val r = pair_fits(x, type_share);
-    if (!r.nullish()) return r.truthy();
-    return fits_build(x.get("item").num());
+    const bool f = !r.nullish() ? r.truthy() : fits_build(x.get("item").num());
+    return f && crit_fit(x.get("item").num());
   };
   const Val recipes = k.get("recipes");
   const Val boots = k.get("boots");
@@ -351,7 +377,7 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
     for (double a : taken)
       for (const auto& [i, v] : AUGMENT_SHIFT().get(key(a)).entries()) {
         const double id = Val(i).num_coerce();
-        if (known.has(id) || skip.has(id) || !recipes.get(id).truthy() || has_num(boots, id) || !fits(id) || !own_built(id)) continue;
+        if (known.has(id) || skip.has(id) || !recipes.get(id).truthy() || has_num(boots, id) || !fits(id) || !own_built(id) || !crit_fit(id)) continue;
         const Shift sh = shift_of(taken, id);
         if (sh.build >= SHIFT_SWAP_MIN && !cand.has(id)) cand.set(id, Cand{sh.build, a, shift_sure(v, 0)});
       }
@@ -412,6 +438,38 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
       }
       if (pick && !aug_lit(item_id(pick->get("icon"))))
         extra.push_back(Val::obj({{"name", pick->get("name")}, {"icon", pick->get("icon")}, {"when", "Vs auto attacks"}}));
+    }
+  }
+  // hpCounters, same pattern: no %-health item filed -> the champion's own players' most bought proven one (bought).
+  if (rule("hpCounters") && t.get("Vs high health").truthy()) {
+    bool any = false;
+    for (const auto& it : own_extra()) if (plain(it) && HP_ITEMS.has(item_id(it.get("icon")))) { any = true; break; }
+    if (!any) {
+      Ids hp_proven;
+      for (const auto& p : PROVEN()) if (std::string(p.when) == "Vs high health") hp_proven = p.items;
+      NumSet in_core;
+      for (const auto& it : c_items.items()) in_core.add(item_id(it.get("icon")));
+      // ...of the card build's damage type (none for a build with no damage items)
+      auto pure = [&](double i) -> std::string {
+        const Val t = tags_of(k, i);
+        const bool ad = has_str(t, "ad"), ap = has_str(t, "ap");
+        return ad && !ap ? "ad" : ap && !ad ? "ap" : "";
+      };
+      int n_ap = 0, n_ad = 0;
+      for (const auto& it : cat({c_items, c_rest, c_full})) {
+        const std::string p = pure(item_id(it.get("icon")));
+        if (p == "ap") ++n_ap; else if (p == "ad") ++n_ad;
+      }
+      const bool enchanter = js::strict_eq(champ.get("builds").get(0).get("style"), Val("enchanter"));
+      const std::string type = enchanter ? "" : n_ap > n_ad ? "ap" : n_ad > n_ap ? "ad" : "";
+      const Val bought_hp = champ.get("bought");
+      if (bought_hp.is_arr())
+        for (const auto& b : bought_hp.items()) {
+          const double id = b.get(0).num();
+          if (!includes(hp_proven, id) || !recipes.get(id).truthy() || pure(id) != type || in_core.has(id) || skip.has(id)) continue;
+          extra.push_back(Val::obj({{"name", recipes.get(id).get(0)}, {"icon", prefix + js::num_str(220000 + id) + ".png"}, {"when", "Vs high health"}}));
+          break;
+        }
     }
   }
   js::Arr list;
@@ -735,11 +793,18 @@ const Val& CONVERTER_FLIPS() {
   static const Val v = data("converter-flips").get("augments");
   return v;
 }
+const Val& CONVERTER_REAL() {
+  static const Val v = data("converter-flips").get("real");
+  return v;
+}
 bool converter_flip_ok(double a, const std::string& champ, const std::string& st) {
   if (!rule("converterSimFlip") || !(TO_AP.has(a) || TO_AD.has(a))) return true;
   const Val r = CONVERTER_FLIPS().get(TO_AP.has(a) ? "1205" : "1206").get(champ_key(champ)).get(st);
   if (!r.truthy()) return true;
-  return r.get(0).num() > js::max_of({1.0, 2 * r.get(1).num()}) * -1;
+  if (r.get(0).num() > js::max_of({1.0, 2 * r.get(1).num()}) * -1) return true;
+  // converterRealFlip: real games clearly favor the switch (the style beats the converter's holders, z >= 4)
+  const Val real = CONVERTER_REAL().get(TO_AP.has(a) ? "1205" : "1206").get(champ_key(champ)).get(st);
+  return rule("converterRealFlip") && real.truthy() && real.get(0).num() > 0 && real.get(1).num() >= 4;
 }
 const Val& AUGMENT_OPENS() {
   // as base ids: the simulator names Rite of Ruin by its Mayhem id 123430, the path by 3430
@@ -749,10 +814,11 @@ const Val& AUGMENT_OPENS() {
       Val inner = Val::obj();
       for (const auto& [c, o] : m.entries()) {
         Val x = js::spread(o);
-        x.set("item", base(o.get("item").num()));
-        x.set("vs", base(o.get("vs").num()));
+        // and a turned form (Muramana) by the item you buy (ownedId: Manamune)
+        x.set("item", owned_id(o.get("item").num()));
+        x.set("vs", owned_id(o.get("vs").num()));
         js::Arr alts;
-        for (const auto& id : o.get("alts").items()) alts.emplace_back(base(id.num()));
+        for (const auto& id : o.get("alts").items()) alts.emplace_back(owned_id(id.num()));
         x.set("alts", Val(std::move(alts)));
         inner.set(c, x);
       }

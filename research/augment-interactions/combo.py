@@ -64,9 +64,23 @@ def summ(job):
     return ut.summary(champ, items, st, augs)
 
 
+# Mages are scored on damage per fight here, not the role's fitted weights: with those, a sustain item's healing is
+# measured against a floor of a quarter of a typical mage's healing (84), so Endless Hunger on Karthus with ADAPt (healing
+# 37 -> 2,331, damage per fight -10%) scored +556% over Void Staff (2026-12-06). Damage per fight still credits staying
+# alive (fights run until the champion goes down). Fighters, assassins and marksmen already fit to damage alone; tanks and
+# supports keep the role score (their value isn't damage).
+DAMAGE_ONLY = {"mage"}
+# Supports: the fitted support weights count damage (-0.27) and own shielding (-0.17) negatively, so Hubris over
+# Archangel's on Zilean (damage 1428 -> 1212, shielding 334 -> 0) scored +33% (2026-12-06, flagged to the calibration
+# thread). Until that fit is fixed, supports here are scored on damage and heal/shield given to allies, equally
+# (research stopgap, an assumption: never shipped as a rule).
+SUPPORT_STOPGAP = {"damage": 0.5, "heal_shield_out": 0.5}
+
+
 def score(a, p, champ):
     """Role-weighted relative change of build p over build a (upgrade_timing.rel1's role score), %."""
-    w = ut.WEIGHTS.get(ut.CROLE.get(champ.lower()) or "", {"damage": 1.0})
+    role = ut.CROLE.get(champ.lower()) or ""
+    w = {"damage": 1.0} if role in DAMAGE_ONLY else SUPPORT_STOPGAP if role == "support" else ut.WEIGHTS.get(role, {"damage": 1.0})
     typical = ut.ROLE_SCALE.get(ut.CROLE.get(champ.lower()) or "", {})
     on = lambda m: a.get(ut.METRIC[m], 0) > 0
     def ch(m):
@@ -97,13 +111,15 @@ def usual_path(cid):
     return [x for x in boots if x in ut.KEY], path, b
 
 
-def search(champ, boots, usual, augs, pool):
-    """Greedy: at each decision, the legendary with the best role score over the usual item there."""
+def search(champ, boots, usual, augs, pool, restrict=None):
+    """Greedy: at each decision, the legendary with the best role score over the usual item there. restrict: only these
+    item ids are tried (the usual items always are)."""
     chosen, steps = [], []
     for s, st in ut.STATE.items():
         base = boots + chosen
         ref = next((y for y in usual if y not in chosen and not any(clash(y, c) for c in base)), None)
-        cands = [i["id"] for i in LEG if i["id"] not in chosen and not any(clash(i["id"], c) for c in base)]
+        cands = [i["id"] for i in LEG if i["id"] not in chosen and not any(clash(i["id"], c) for c in base)
+                 and (restrict is None or i["id"] in restrict or i["id"] in usual)]
         if ref is None: ref = cands[0]
         jobs = [(champ, base + [x], st, augs, sd) for x in [ref] + cands for sd in SCREEN]
         res = pool.map(summ, jobs)

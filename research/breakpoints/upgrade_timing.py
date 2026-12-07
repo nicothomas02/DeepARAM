@@ -66,15 +66,24 @@ CROLE = {c["id"].lower(): c.get("role") for c in json.load(open(os.path.join(ROO
 # (simulator thread, 2026-12-06); with the floor (84 for mages), +50: she gains most of a typical mage's healing.
 # Damage, which every build produces, keeps its plain relative change: the role's typical damage is a late fight's
 # (marksman 10,322), and Jinx deals 1,147 per fight at her 2nd item, so a floor there would shrink early damage changes
-# for damage-only roles. Not capped at calibration.py's clip (1.0): that cap belongs to its per-champion scales, and
+# for damage-only roles. (Was left uncapped at first: the cap belongs to calibration.py's per-champion scales, and
 # here it would hide real doublings (Critical Healing roughly doubles Karma's heals and shields out with Rite of Ruin,
-# +117% against +56% without it, which real holders back: +14 pts, z 15.8; with the cap it no longer opened).
+# +117% against +56% without it, which real holders back: +14 pts, z 15.8; with the cap it no longer opened).)
 _CAL = json.load(open(os.path.join(ROOT, "simulator/analysis/calibration.json")))
-ROLE_SCALE, SCALE_FLOOR, CLIP = _CAL.get("role_scales", {}), _CAL.get("scale_floor", 0.0), None
+# 2026-12-06 evening: capped at the calibration's clip after all (simulator thread: Karthus with ADAPt, Endless Hunger for
+# Void Staff, healing 37 -> 2,331 with damage -10% scored +556%; calibration.py change() caps each result at +-clip, so the
+# two scorers can't drift). Karma's Critical Healing Rite of Ruin no longer depends on the uncapped doubling: its path
+# plans Rite of Ruin itself now.
+ROLE_SCALE, SCALE_FLOOR, CLIP = _CAL.get("role_scales", {}), _CAL.get("scale_floor", 0.0), _CAL.get("clip")
 # A role whose typical fight has none of a metric (tanks' healing, every role's shielding but supports') takes the median
 # of the roles that have it: with a zero floor, Blitzcrank with Upgrade Sheen still scored +580.
 METRIC = {"damage": "damage_per_fight", "alive": "time_alive", "taken": "damage_taken", "mitigated": "damage_mitigated",
           "healing": "healing", "shielding": "shielding", "heal_shield_out": "heal_shield_out", "cc": "cc_seconds"}
+# Which way is better in an item choice: more damage, time alive, mitigation, healing, shielding, heals out, CC; less
+# damage taken. Weights fitted the other way (correlations with winning) are left out of item choices.
+DIRECTION = {"damage": 1, "alive": 1, "taken": -1, "mitigated": 1, "healing": 1, "shielding": 1, "heal_shield_out": 1, "cc": 1}
+# self-healing and shield soak, measured as health (against the fight's damage taken)
+HEALTH_TERMS = {"healing", "shielding"}
 _ANY = {m: statistics.median(v) for m in METRIC if (v := [s[m] for s in ROLE_SCALE.values() if s.get(m, 0) > 0])}
 
 
@@ -132,7 +141,19 @@ def rel1(champ, base, x, y, st, aug=None, both=False):
         # relative change of each weighted metric (a metric the planned build doesn't produce adds nothing)
         on = lambda m: a.get(METRIC[m], 0) > 0 and (not both or p.get(METRIC[m], 0) > 0)
         typical = ROLE_SCALE.get(CROLE.get(champ.lower()) or "", {})
+        # no credit for doing less: a fitted weight whose sign says less damage, healing or time alive (or more damage
+        # taken) is better counts for nothing in an item choice (Nico 2026-12-06: Runaan's "won" on Soraka with Critical
+        # Healing while her heals and shields fell 1,447 -> 1,160, because the support weights for damage and healing are
+        # negative: real supports who deal damage lose, which says nothing about an item that makes her do less)
+        w = {m: wt for m, wt in w.items() if wt * DIRECTION.get(m, 1) > 0}
         def ch(m):
+            # your own healing and the damage your shields soak are health: counted against the damage you take in the
+            # fight, as "taken" and "mitigated" are, not against the planned build's own healing (Nico 2026-12-06:
+            # Spirit Visage on Syndra with Ravenous Bind doubled 54 healing to 108, a +100% that outweighed -13% damage;
+            # 54 of 1,145 damage taken is +5%)
+            if m in HEALTH_TERMS:
+                x = (p[METRIC[m]] - a[METRIC[m]]) / max(a[METRIC["taken"]], a[METRIC[m]], 1.0)
+                return max(-CLIP, min(CLIP, x)) if CLIP else x
             floor = 0.0 if m == "damage" else SCALE_FLOOR * (typical.get(m) or _ANY.get(m, 0.0))
             x = (p[METRIC[m]] - a[METRIC[m]]) / max(a[METRIC[m]], floor)
             return max(-CLIP, min(CLIP, x)) if CLIP else x

@@ -106,7 +106,7 @@
  "AD": "AD",
  "AP": "AP",
  "boost among finished builds": "tamamlanmış buildler arasındaki kazanç",
- "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "Tamamlanmış buildler arasındaki kazanç, eşyayı şampiyonlarının diğer tamamlanmış buildleriyle karşılaştırır; böylece tamamlanmış oyunları sadece daha iyi ya da kötü giden bir şampiyon eşyanın lehine ya da aleyhine sayılmaz. Bu ölçüte göre {total} efsanevi eşya arasında {n}. sırada.",
+ "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items by this boost.": "Tamamlanmış buildler arasındaki kazanç, eşyayı şampiyonlarının diğer tamamlanmış buildleriyle karşılaştırır; böylece tamamlanmış oyunları sadece daha iyi ya da kötü giden bir şampiyon eşyanın lehine ya da aleyhine sayılmaz. Bu ölçüte göre {total} efsanevi eşya arasında {n}. sırada.",
  "What it's built for": "Ne için alınır",
  "#{rank} of {of}": "{of} içinde {rank}.",
  "{v} alive": "{v} hayatta",
