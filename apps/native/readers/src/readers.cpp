@@ -145,6 +145,8 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
   // fight (dead, on the platform at the start, a screen read up now, or just respawned with a round owed), and drop
   // to logging only for the rest of the game when the readers cost too much.
   bool quiet = false;            // logging only (self-check tripped)
+  double paused_until = -1e18;   // readers' clock: a slow frame read pauses captures until then (slowReadPause)
+  std::vector<double> slow_at;   // readers' clock of each slow frame read this game
   double game_time_now = 0;      // last tick's game clock
   double alive_since = -1e18;    // readers' clock when he last respawned
   // health
@@ -273,6 +275,8 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
     blank_noted = false;
     n_reads = n_failed = n_errors = n_clicks = 0;
     quiet = false;
+    paused_until = -1e18;
+    slow_at.clear();
     alive_since = -1e18;
     next_health = 60;
     cpu_at_health = p->cpu_seconds();
@@ -428,7 +432,7 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
   // platform with the start screen), a screen read up right now, or the first 15 s after a respawn with a round owed
   // (a screen opened on the platform). Off for the rest of the game once the self-check tripped.
   bool may_capture(double now) const {
-    if (quiet || !in_game) return false;
+    if (quiet || !in_game || now < paused_until) return false;
     return dead || game_time_now < 90.0 || !track.offer.empty() || (track.owed > 0 && now - alive_since < 15.0);
   }
 
@@ -456,8 +460,20 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
     // the work of a read, without one-off setup and idle waits (logged on their own), also when the read failed
     double work = took - pic->waited;
     if (work > 0.050) {
+      // slowReadPause (2026-12-07): one slow read pauses captures for 60 s; the third within 5 minutes sends the
+      // readers to logging only for the rest of the game. Before, the first one did (12 of 14 games quiet, most in
+      // their first seconds, from one 69-157 ms read), so they missed every round after it.
       std::lock_guard<std::mutex> g(m);
-      go_quiet(clock(), "a frame read took " + num(work * 1000) + " ms (limit 50)");
+      const double now = clock();
+      slow_at.erase(std::remove_if(slow_at.begin(), slow_at.end(), [&](double x) { return now - x > 300.0; }), slow_at.end());
+      slow_at.push_back(now);
+      const std::string why = "a frame read took " + num(work * 1000) + " ms (limit 50)";
+      if (slow_at.size() >= 3) {
+        go_quiet(now, why + ", 3 within 5 minutes");
+      } else {
+        paused_until = now + 60.0;
+        emit(ReaderEvent::Kind::Health, now, "{\"t\":" + num(now) + ",\"pause\":" + json::quote(why) + ",\"for_s\":60}");
+      }
     }
     if (!ok) {
       ++n_failed;

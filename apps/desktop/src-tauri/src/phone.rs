@@ -109,6 +109,7 @@ pub fn file_last_game(app: &AppHandle) {
             || name == "screens.jsonl"
             || name == "shown.jsonl"
             || name == "shadow.jsonl"
+            || name == "shadow-readers.jsonl"
             || name == "eog.json"
             || name.ends_with(".png");
         if keep && e.path().is_file() {
