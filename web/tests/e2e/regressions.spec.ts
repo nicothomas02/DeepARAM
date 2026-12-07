@@ -375,6 +375,43 @@ test("champion build tabs: every tab in the bar, highest DeepScore first, projec
   await expect(page.locator("#tab-fun-builds")).toHaveCount(0);
 });
 
+// Nico 2026-12-06: a situational item that wins a lot but few buy shows why players buy it: the top driver's icon
+// on the tile (Kled's Sunfire Aegis: Icathia's Fall), named on hover, as a correlation (lib/item-drivers.ts).
+test("situational items: a rarely bought winner carries its top driver, named on hover", async ({ page }) => {
+  await page.goto("/champions/Kled");
+  const tile = page.locator("[role=tabpanel]:visible .cp-sit-grid .cp-sit-tile").filter({ has: page.locator(".cp-driver-badge") }).first();
+  await expect(tile).toBeVisible();
+  await expect(tile).toHaveAttribute("title", /Bought more with · .+× as likely.*Correlation, not cause/);
+  const badge = tile.locator(".cp-driver-badge");
+  const [t, b] = [await tile.boundingBox(), await badge.boundingBox()];
+  // on the tile's top-left corner, apart from an augment swap's bottom-right badge
+  expect(b!.y).toBeLessThan(t!.y + t!.height / 2);
+  expect(b!.x).toBeLessThan(t!.x + t!.width / 2);
+  // with a mouse the item card covers the tip, so the card carries the same line
+  if (test.info().project.name === "desktop") {
+    await tile.locator("img.cp-icon").hover();
+    await expect(page.locator(".hover-card .hover-card-note")).toHaveText(/Bought more with · .+× as likely.*Correlation, not cause/);
+  }
+});
+
+// Nico 2026-12-06: DeepScore is the default order, popularity and win rate a click away. Team shapes used to open in
+// raw win-rate order.
+test("team shapes open on DeepScore and can switch to most played or win rate", async ({ page }) => {
+  await page.goto("/tier-list?cview=teams");
+  await page.locator(".ft-lists button").last().click();
+  const order = page.locator(".ts-order button");
+  await expect(order).toHaveCount(3);
+  await expect(order.first()).toHaveAttribute("aria-pressed", "true");
+  const scores = await page.locator(".ts-row .deepscore").evaluateAll((els) => els.map((e) => Number(e.getAttribute("aria-label")?.match(/\d+/)?.[0])));
+  expect(scores.length).toBeGreaterThan(1);
+  expect([...scores].sort((a, b) => b - a)).toEqual(scores);
+  await order.nth(1).click();
+  await expect(order.nth(1)).toHaveAttribute("aria-pressed", "true");
+  const games = await page.locator(".ts-row .ts-n").allInnerTexts();
+  const n = games.map((g) => Number(g.replace(/\D/g, "")));
+  expect([...n].sort((a, b) => b - a)).toEqual(n);
+});
+
 // Nico 2026-12-06: "Situational items repeated twice" and "Builds by style (at bottom) is repetitive". Each build tab's
 // situational icons name each item once (an augment swap and a situation could pick the same one), the page has one
 // situational list per tab and no section twice, and the crit sell tile shows the crit icon, not an item.
@@ -393,7 +430,7 @@ test("champion pages: no item list or section twice, each situational item once"
       const panel = page.locator("[role=tabpanel]:visible");
       expect(await panel.locator(".cp-best-sit:visible").count(), alias).toBeLessThanOrEqual(1);
       const ids = await panel
-        .locator(".cp-best-sit:visible > .cp-sit-grid .cp-sit-tile img:not(.cp-sit-badge)")
+        .locator(".cp-best-sit:visible > .cp-sit-grid .cp-sit-tile img.cp-icon")
         .evaluateAll((els) => els.map((e) => Number((e.getAttribute("src") ?? "").match(/(\d+)\.\w+$/)?.[1] ?? 0) % 10000).filter(Boolean));
       expect(ids.filter((id, k) => ids.indexOf(id) !== k), `${alias} tab ${i}`).toEqual([]);
     }

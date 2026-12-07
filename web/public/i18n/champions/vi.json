@@ -416,6 +416,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "Lựa chọn đầu trận thắng nhiều nhất trong trận thật với Headliner này trên tướng này.",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "Lựa chọn cấp 18 thắng nhiều nhất trong trận thật với Headliner này trên tướng này.",
  "Projected": "Dự đoán",
+ "The Simulator's best build for this stat, not tested in real games yet.": "Lối lên đồ tốt nhất của trình mô phỏng cho chỉ số này, chưa được thử trong trận thật.",
+ "Its players' most-used build is already the best the Simulator found.": "Lối lên đồ người chơi dùng nhiều nhất đã là lối tốt nhất trình mô phỏng tìm được.",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "Trình mô phỏng: nhiều hơn {n}% sát thương so với lối lên đồ phổ biến, chưa được kiểm chứng trong trận thật.",
  "The simulator's path, not tested in real games yet.": "Lối lên đồ của trình mô phỏng, chưa được kiểm chứng trong trận thật.",
  "Bruiser": "Đấu sĩ",
@@ -472,5 +474,17 @@
  "Max order, then the most common level-by-level order. From {n} players in recorded games.": "Thứ tự nâng tối đa, rồi thứ tự theo từng cấp phổ biến nhất. Từ {n} người chơi trong các trận đã ghi lại.",
  "Details": "Chi tiết",
  "Both offered in one game: {n}": "Cả hai được đưa ra trong một trận: {n}",
- "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Ước tính: khả năng mỗi lõi xuất hiện ở hai trong bốn lượt chọn lõi, dùng hết lượt đổi, theo kho lõi của tướng này và tần suất mỗi độ hiếm ở từng lượt."
+ "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Ước tính: khả năng mỗi lõi xuất hiện ở hai trong bốn lượt chọn lõi, dùng hết lượt đổi, theo kho lõi của tướng này và tần suất mỗi độ hiếm ở từng lượt.",
+ "Bought more with": "Được mua nhiều hơn khi có",
+ "{n}× as likely": "Khả năng cao gấp {n}×",
+ "Correlation, not cause": "Tương quan, không phải nguyên nhân",
+ "More enemy magic damage": "Đối thủ gây nhiều sát thương phép hơn",
+ "Enemy shields": "Lá chắn của đối thủ",
+ "Enemy marksmen": "Xạ thủ đối phương",
+ "Enemy tanks": "Đỡ đòn đối phương",
+ "Allied marksmen": "Xạ thủ đồng minh",
+ "Allied tanks": "Đỡ đòn đồng minh",
+ "Allied supports": "Hỗ trợ đồng minh",
+ "Allied mages": "Pháp sư đồng minh",
+ "{n}×+ as likely": "Khả năng cao gấp {n}×+"
 }

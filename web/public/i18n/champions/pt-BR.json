@@ -416,6 +416,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "A escolha inicial que mais vence em partidas reais com este Headliner neste campeão.",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "A escolha de nível 18 que mais vence em partidas reais com este Headliner neste campeão.",
  "Projected": "Projetado",
+ "The Simulator's best build for this stat, not tested in real games yet.": "A melhor build do simulador para esta estatística, ainda não testada em partidas reais.",
+ "Its players' most-used build is already the best the Simulator found.": "A build mais usada pelos jogadores já é a melhor que o simulador encontrou.",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "Simulador: {n}% mais dano que o caminho popular, ainda não testado em partidas reais.",
  "The simulator's path, not tested in real games yet.": "O caminho do simulador, ainda não testado em partidas reais.",
  "Bruiser": "Lutador",
@@ -472,5 +474,17 @@
  "Max order, then the most common level-by-level order. From {n} players in recorded games.": "Ordem de evolução e depois a ordem nível a nível mais comum. De {n} jogadores em partidas registradas.",
  "Details": "Detalhes",
  "Both offered in one game: {n}": "Ambos oferecidos em uma partida: {n}",
- "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Estimado: a chance de cada um aparecer em duas das suas quatro escolhas de aumento, usando todas as rerrolagens, a partir do conjunto de aumentos deste campeão e da frequência de cada raridade em cada escolha."
+ "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Estimado: a chance de cada um aparecer em duas das suas quatro escolhas de aumento, usando todas as rerrolagens, a partir do conjunto de aumentos deste campeão e da frequência de cada raridade em cada escolha.",
+ "Bought more with": "Comprado mais com",
+ "{n}× as likely": "{n}× mais provável",
+ "Correlation, not cause": "Correlação, não causa",
+ "More enemy magic damage": "Mais dano mágico inimigo",
+ "Enemy shields": "Escudos inimigos",
+ "Enemy marksmen": "Atiradores inimigos",
+ "Enemy tanks": "Tanques inimigos",
+ "Allied marksmen": "Atiradores aliados",
+ "Allied tanks": "Tanques aliados",
+ "Allied supports": "Suportes aliados",
+ "Allied mages": "Magos aliados",
+ "{n}×+ as likely": "{n}×+ mais provável"
 }

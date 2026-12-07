@@ -416,6 +416,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "Pilihan awal yang paling sering menang di game nyata dengan Headliner ini pada champion ini.",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "Pilihan level 18 yang paling sering menang di game nyata dengan Headliner ini pada champion ini.",
  "Projected": "Proyeksi",
+ "The Simulator's best build for this stat, not tested in real games yet.": "Build terbaik simulator untuk stat ini, belum diuji di game sungguhan.",
+ "Its players' most-used build is already the best the Simulator found.": "Build yang paling sering dipakai pemainnya sudah merupakan yang terbaik yang ditemukan simulator.",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "Simulator: {n}% lebih banyak damage daripada jalur populer, belum diuji di game sungguhan.",
  "The simulator's path, not tested in real games yet.": "Jalur simulator, belum diuji di game sungguhan.",
  "Bruiser": "Petarung",
@@ -472,5 +474,17 @@
  "Max order, then the most common level-by-level order. From {n} players in recorded games.": "Urutan max, lalu urutan level demi level yang paling umum. Dari {n} pemain di game yang direkam.",
  "Details": "Detail",
  "Both offered in one game: {n}": "Keduanya ditawarkan dalam satu game: {n}",
- "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Perkiraan: peluang masing-masing muncul di dua dari empat pilihan augment, memakai setiap reroll, dari pool augment champion ini dan seberapa sering tiap pilihan memiliki tiap kelangkaan."
+ "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Perkiraan: peluang masing-masing muncul di dua dari empat pilihan augment, memakai setiap reroll, dari pool augment champion ini dan seberapa sering tiap pilihan memiliki tiap kelangkaan.",
+ "Bought more with": "Lebih sering dibeli dengan",
+ "{n}× as likely": "{n}× lebih mungkin",
+ "Correlation, not cause": "Korelasi, bukan sebab",
+ "More enemy magic damage": "Lebih banyak magic damage musuh",
+ "Enemy shields": "Shield musuh",
+ "Enemy marksmen": "Marksman musuh",
+ "Enemy tanks": "Tank musuh",
+ "Allied marksmen": "Marksman sekutu",
+ "Allied tanks": "Tank sekutu",
+ "Allied supports": "Support sekutu",
+ "Allied mages": "Mage sekutu",
+ "{n}×+ as likely": "{n}×+ lebih mungkin"
 }

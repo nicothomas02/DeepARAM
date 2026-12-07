@@ -445,6 +445,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "Die Startwahl, die in echten Spielen mit diesem Headliner auf diesem Champion am meisten gewinnt.",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "Die Wahl auf Stufe 18, die in echten Spielen mit diesem Headliner auf diesem Champion am meisten gewinnt.",
  "Projected": "Hochgerechnet",
+ "The Simulator's best build for this stat, not tested in real games yet.": "Der beste Build des Simulators für diesen Wert, noch nicht in echten Spielen getestet.",
+ "Its players' most-used build is already the best the Simulator found.": "Der meistgenutzte Build seiner Spieler ist bereits der beste, den der Simulator gefunden hat.",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "Simulator: {n} % mehr Schaden als der beliebte Weg, noch nicht in echten Spielen getestet.",
  "The simulator's path, not tested in real games yet.": "Der Weg des Simulators, noch nicht in echten Spielen getestet.",
  "Bruiser": "Bruiser",
@@ -527,5 +529,17 @@
  "Max order, then the most common level-by-level order. From {n} players in recorded games.": "Maximierungsreihenfolge, dann die häufigste Reihenfolge Stufe für Stufe. Aus {n} Spielern in aufgezeichneten Spielen.",
  "Details": "Details",
  "Both offered in one game: {n}": "Beide in einem Spiel angeboten: {n}",
- "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Geschätzt: die Chance, dass in zwei deiner vier Augment-Wahlen je eines davon erscheint, mit allen Rerolls, aus dem Augment-Pool dieses Champions und wie oft jede Wahl welche Seltenheit hat."
+ "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Geschätzt: die Chance, dass in zwei deiner vier Augment-Wahlen je eines davon erscheint, mit allen Rerolls, aus dem Augment-Pool dieses Champions und wie oft jede Wahl welche Seltenheit hat.",
+ "Bought more with": "Öfter gekauft mit",
+ "{n}× as likely": "{n}× so wahrscheinlich",
+ "Correlation, not cause": "Korrelation, keine Ursache",
+ "More enemy magic damage": "Mehr gegnerischer Magieschaden",
+ "Enemy shields": "Gegnerische Schilde",
+ "Enemy marksmen": "Gegnerische Schützen",
+ "Enemy tanks": "Gegnerische Tanks",
+ "Allied marksmen": "Verbündete Schützen",
+ "Allied tanks": "Verbündete Tanks",
+ "Allied supports": "Verbündete Supporter",
+ "Allied mages": "Verbündete Magier",
+ "{n}×+ as likely": "{n}×+ so wahrscheinlich"
 }

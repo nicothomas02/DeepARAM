@@ -416,6 +416,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "Η επιλογή εκκίνησης που κερδίζει περισσότερο σε πραγματικά παιχνίδια με αυτόν τον Headliner σε αυτόν τον champion.",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "Η επιλογή στο επίπεδο 18 που κερδίζει περισσότερο σε πραγματικά παιχνίδια με αυτόν τον Headliner σε αυτόν τον champion.",
  "Projected": "Προβλεπόμενο",
+ "The Simulator's best build for this stat, not tested in real games yet.": "Το καλύτερο build του προσομοιωτή για αυτό το στατιστικό, που δεν έχει δοκιμαστεί ακόμα σε πραγματικά παιχνίδια.",
+ "Its players' most-used build is already the best the Simulator found.": "Το build που χρησιμοποιούν περισσότερο οι παίκτες του είναι ήδη το καλύτερο που βρήκε ο προσομοιωτής.",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "Προσομοιωτής: {n}% περισσότερη ζημιά από τη δημοφιλή διαδρομή, δεν έχει δοκιμαστεί ακόμα σε πραγματικά παιχνίδια.",
  "The simulator's path, not tested in real games yet.": "Η διαδρομή του προσομοιωτή, δεν έχει δοκιμαστεί ακόμα σε πραγματικά παιχνίδια.",
  "Bruiser": "Μαχητής",
@@ -472,5 +474,17 @@
  "Max order, then the most common level-by-level order. From {n} players in recorded games.": "Σειρά μεγιστοποίησης και μετά η πιο συνηθισμένη σειρά ανά επίπεδο. Από {n} παίκτες σε καταγεγραμμένα παιχνίδια.",
  "Details": "Λεπτομέρειες",
  "Both offered in one game: {n}": "Και τα δύο προσφέρονται σε ένα παιχνίδι: {n}",
- "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Εκτίμηση: η πιθανότητα να εμφανιστεί το καθένα σε δύο από τις τέσσερις επιλογές augment, με όλα τα rerolls, από το pool augments αυτού του champion και το πόσο συχνά κάθε επιλογή έχει κάθε σπανιότητα."
+ "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Εκτίμηση: η πιθανότητα να εμφανιστεί το καθένα σε δύο από τις τέσσερις επιλογές augment, με όλα τα rerolls, από το pool augments αυτού του champion και το πόσο συχνά κάθε επιλογή έχει κάθε σπανιότητα.",
+ "Bought more with": "Αγοράζεται συχνότερα με",
+ "{n}× as likely": "{n}× πιο πιθανό",
+ "Correlation, not cause": "Συσχέτιση, όχι αιτία",
+ "More enemy magic damage": "Περισσότερη εχθρική μαγική ζημιά",
+ "Enemy shields": "Εχθρικές ασπίδες",
+ "Enemy marksmen": "Εχθροί σκοπευτές",
+ "Enemy tanks": "Εχθρικά τανκ",
+ "Allied marksmen": "Σύμμαχοι σκοπευτές",
+ "Allied tanks": "Σύμμαχα τανκ",
+ "Allied supports": "Σύμμαχοι υποστηρικτές",
+ "Allied mages": "Σύμμαχοι μάγοι",
+ "{n}×+ as likely": "{n}×+ πιο πιθανό"
 }

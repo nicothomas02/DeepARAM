@@ -416,6 +416,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "Volba na začátku, která s tímto Headlinerem na tomto šampionovi ve skutečných hrách vyhrává nejvíc.",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "Volba na úrovni 18, která s tímto Headlinerem na tomto šampionovi ve skutečných hrách vyhrává nejvíc.",
  "Projected": "Odhad",
+ "The Simulator's best build for this stat, not tested in real games yet.": "Nejlepší build simulátoru pro tuto statistiku, zatím nevyzkoušený ve skutečných hrách.",
+ "Its players' most-used build is already the best the Simulator found.": "Build, který jeho hráči používají nejčastěji, je už ten nejlepší, který simulátor našel.",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "Simulátor: o {n} % více poškození než oblíbená cesta, zatím neověřeno ve skutečných hrách.",
  "The simulator's path, not tested in real games yet.": "Cesta simulátoru, zatím neověřená ve skutečných hrách.",
  "Bruiser": "Bojovník",
@@ -472,5 +474,17 @@
  "Max order, then the most common level-by-level order. From {n} players in recorded games.": "Pořadí maximalizace a pak nejčastější pořadí po úrovních. Z {n} hráčů v zaznamenaných hrách.",
  "Details": "Podrobnosti",
  "Both offered in one game: {n}": "Obě nabídnuty v jedné hře: {n}",
- "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Odhad: šance, že se ve dvou ze tvých čtyř výběrů augmentů objeví každý z nich, při využití všech přehození, z poolu augmentů tohoto šampiona a podle toho, jak často je každý výběr dané vzácnosti."
+ "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Odhad: šance, že se ve dvou ze tvých čtyř výběrů augmentů objeví každý z nich, při využití všech přehození, z poolu augmentů tohoto šampiona a podle toho, jak často je každý výběr dané vzácnosti.",
+ "Bought more with": "Kupováno častěji s",
+ "{n}× as likely": "{n}× pravděpodobnější",
+ "Correlation, not cause": "Korelace, ne příčina",
+ "More enemy magic damage": "Více magického poškození nepřátel",
+ "Enemy shields": "Nepřátelské štíty",
+ "Enemy marksmen": "Nepřátelští střelci",
+ "Enemy tanks": "Nepřátelští tankové",
+ "Allied marksmen": "Spojenečtí střelci",
+ "Allied tanks": "Spojenečtí tankové",
+ "Allied supports": "Spojenecké podpory",
+ "Allied mages": "Spojenečtí mágové",
+ "{n}×+ as likely": "{n}×+ pravděpodobnější"
 }

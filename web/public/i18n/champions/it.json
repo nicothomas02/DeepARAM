@@ -416,6 +416,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "La scelta iniziale che vince di più nelle partite reali con questo Headliner su questo campione.",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "La scelta al livello 18 che vince di più nelle partite reali con questo Headliner su questo campione.",
  "Projected": "Stimato",
+ "The Simulator's best build for this stat, not tested in real games yet.": "La build migliore del simulatore per questa statistica, non ancora provata in partite reali.",
+ "Its players' most-used build is already the best the Simulator found.": "La build più usata dai suoi giocatori è già la migliore trovata dal simulatore.",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "Simulatore: {n}% di danni in più rispetto al percorso popolare, non ancora testato in partite reali.",
  "The simulator's path, not tested in real games yet.": "Il percorso del simulatore, non ancora testato in partite reali.",
  "Bruiser": "Combattente",
@@ -472,5 +474,17 @@
  "Max order, then the most common level-by-level order. From {n} players in recorded games.": "Ordine di potenziamento, poi l'ordine livello per livello più comune. Da {n} giocatori in partite registrate.",
  "Details": "Dettagli",
  "Both offered in one game: {n}": "Entrambi offerti in una partita: {n}",
- "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Stima: la probabilità che ciascuno compaia in due delle tue quattro scelte di potenziamento, usando ogni reroll, dal pool di potenziamenti di questo campione e da quanto spesso ogni scelta è di ogni rarità."
+ "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Stima: la probabilità che ciascuno compaia in due delle tue quattro scelte di potenziamento, usando ogni reroll, dal pool di potenziamenti di questo campione e da quanto spesso ogni scelta è di ogni rarità.",
+ "Bought more with": "Comprato più spesso con",
+ "{n}× as likely": "{n}× più probabile",
+ "Correlation, not cause": "Correlazione, non causa",
+ "More enemy magic damage": "Più danni magici nemici",
+ "Enemy shields": "Scudi nemici",
+ "Enemy marksmen": "Tiratori nemici",
+ "Enemy tanks": "Tank nemici",
+ "Allied marksmen": "Tiratori alleati",
+ "Allied tanks": "Tank alleati",
+ "Allied supports": "Supporti alleati",
+ "Allied mages": "Maghi alleati",
+ "{n}×+ as likely": "{n}×+ più probabile"
 }

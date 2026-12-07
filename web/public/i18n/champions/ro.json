@@ -416,6 +416,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "Alegerea de început care câștigă cel mai des în meciuri reale cu acest Headliner pe acest campion.",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "Alegerea de la nivelul 18 care câștigă cel mai des în meciuri reale cu acest Headliner pe acest campion.",
  "Projected": "Estimat",
+ "The Simulator's best build for this stat, not tested in real games yet.": "Cel mai bun build al simulatorului pentru această statistică, încă netestat în jocuri reale.",
+ "Its players' most-used build is already the best the Simulator found.": "Build-ul cel mai folosit de jucătorii lui este deja cel mai bun găsit de simulator.",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "Simulator: cu {n}% mai multe daune decât traseul popular, încă netestat în meciuri reale.",
  "The simulator's path, not tested in real games yet.": "Traseul simulatorului, încă netestat în meciuri reale.",
  "Bruiser": "Luptător",
@@ -472,5 +474,17 @@
  "Max order, then the most common level-by-level order. From {n} players in recorded games.": "Ordinea de maximizare, apoi cea mai comună ordine nivel cu nivel. Din {n} jucători în meciuri înregistrate.",
  "Details": "Detalii",
  "Both offered in one game: {n}": "Ambele oferite într-un meci: {n}",
- "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Estimare: șansa ca fiecare să apară în două dintre cele patru alegeri de augment, folosind toate rerollurile, din pool-ul de augmenturi al acestui campion și cât de des are fiecare alegere fiecare raritate."
+ "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Estimare: șansa ca fiecare să apară în două dintre cele patru alegeri de augment, folosind toate rerollurile, din pool-ul de augmenturi al acestui campion și cât de des are fiecare alegere fiecare raritate.",
+ "Bought more with": "Cumpărat mai des cu",
+ "{n}× as likely": "de {n}× mai probabil",
+ "Correlation, not cause": "Corelație, nu cauză",
+ "More enemy magic damage": "Mai multe daune magice inamice",
+ "Enemy shields": "Scuturi inamice",
+ "Enemy marksmen": "Trăgători inamici",
+ "Enemy tanks": "Tancuri inamice",
+ "Allied marksmen": "Trăgători aliați",
+ "Allied tanks": "Tancuri aliate",
+ "Allied supports": "Suporturi aliate",
+ "Allied mages": "Magi aliați",
+ "{n}×+ as likely": "de {n}×+ mai probabil"
 }

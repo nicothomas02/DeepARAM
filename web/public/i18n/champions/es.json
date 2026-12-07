@@ -416,6 +416,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "La elección inicial que más gana en partidas reales con este Headliner en este campeón.",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "La elección de nivel 18 que más gana en partidas reales con este Headliner en este campeón.",
  "Projected": "Proyectado",
+ "The Simulator's best build for this stat, not tested in real games yet.": "La mejor build del simulador para esta estadística, aún sin probar en partidas reales.",
+ "Its players' most-used build is already the best the Simulator found.": "La build que más usan sus jugadores ya es la mejor que ha encontrado el simulador.",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "Simulador: {n} % más daño que la ruta popular, aún sin probar en partidas reales.",
  "The simulator's path, not tested in real games yet.": "La ruta del simulador, aún sin probar en partidas reales.",
  "Bruiser": "Luchador",
@@ -472,5 +474,17 @@
  "Max order, then the most common level-by-level order. From {n} players in recorded games.": "Orden de subida y después el orden nivel a nivel más común. De {n} jugadores en partidas registradas.",
  "Details": "Detalles",
  "Both offered in one game: {n}": "Ambos ofrecidos en una partida: {n}",
- "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Estimado: la probabilidad de que cada uno aparezca en dos de tus cuatro elecciones de aumento, usando todas las rerolls, según el grupo de aumentos de este campeón y la frecuencia de cada rareza en cada elección."
+ "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "Estimado: la probabilidad de que cada uno aparezca en dos de tus cuatro elecciones de aumento, usando todas las rerolls, según el grupo de aumentos de este campeón y la frecuencia de cada rareza en cada elección.",
+ "Bought more with": "Se compra más con",
+ "{n}× as likely": "{n}× más probable",
+ "Correlation, not cause": "Correlación, no causa",
+ "More enemy magic damage": "Más daño mágico enemigo",
+ "Enemy shields": "Escudos enemigos",
+ "Enemy marksmen": "Tiradores enemigos",
+ "Enemy tanks": "Tanques enemigos",
+ "Allied marksmen": "Tiradores aliados",
+ "Allied tanks": "Tanques aliados",
+ "Allied supports": "Soportes aliados",
+ "Allied mages": "Magos aliados",
+ "{n}×+ as likely": "{n}×+ más probable"
 }

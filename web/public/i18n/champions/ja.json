@@ -445,6 +445,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "このヘッドライナーでこのチャンピオンの実際の試合で最も勝つ開始時の選択。",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "このヘッドライナーでこのチャンピオンの実際の試合で最も勝つレベル18の選択。",
  "Projected": "予測",
+ "The Simulator's best build for this stat, not tested in real games yet.": "このステータスでのシミュレーターの最良ビルド。実際の試合ではまだ試されていません。",
+ "Its players' most-used build is already the best the Simulator found.": "プレイヤーが最もよく使うビルドが、すでにシミュレーターの見つけた最良のビルドです。",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "シミュレーター:人気ルートよりダメージが{n}%多いが、実際の試合ではまだ検証されていない。",
  "The simulator's path, not tested in real games yet.": "シミュレーターのルート。実際の試合ではまだ検証されていない。",
  "Bruiser": "ファイター",
@@ -527,5 +529,17 @@
  "Max order, then the most common level-by-level order. From {n} players in recorded games.": "スキル上げ順と、最も多いレベルごとの順番。記録された試合の{n}人のプレイヤーから。",
  "Details": "詳細",
  "Both offered in one game: {n}": "1試合で両方が提示される確率: {n}",
- "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "推定: 4回のオーグメント選択のうち2回でそれぞれが提示される確率。リロールをすべて使い、このチャンピオンのオーグメントプールと各選択のレアリティの出やすさから計算。"
+ "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "推定: 4回のオーグメント選択のうち2回でそれぞれが提示される確率。リロールをすべて使い、このチャンピオンのオーグメントプールと各選択のレアリティの出やすさから計算。",
+ "Bought more with": "一緒に買われやすい",
+ "{n}× as likely": "{n}倍の確率",
+ "Correlation, not cause": "相関であり因果ではない",
+ "More enemy magic damage": "敵の魔法ダメージが多い",
+ "Enemy shields": "敵のシールド",
+ "Enemy marksmen": "敵のマークスマン",
+ "Enemy tanks": "敵のタンク",
+ "Allied marksmen": "味方のマークスマン",
+ "Allied tanks": "味方のタンク",
+ "Allied supports": "味方のサポート",
+ "Allied mages": "味方のメイジ",
+ "{n}×+ as likely": "{n}倍以上の確率"
 }

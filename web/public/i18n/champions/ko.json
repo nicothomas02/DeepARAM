@@ -416,6 +416,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "이 헤드라이너에서 이 챔피언의 실제 게임 중 가장 많이 이기는 시작 선택.",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "이 헤드라이너에서 이 챔피언의 실제 게임 중 가장 많이 이기는 18레벨 선택.",
  "Projected": "예상",
+ "The Simulator's best build for this stat, not tested in real games yet.": "이 수치에서 시뮬레이터가 찾은 최고의 빌드로, 아직 실제 게임에서 검증되지 않았습니다.",
+ "Its players' most-used build is already the best the Simulator found.": "플레이어가 가장 많이 쓰는 빌드가 이미 시뮬레이터가 찾은 최고의 빌드입니다.",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "시뮬레이터: 인기 경로보다 피해량 {n}% 증가, 아직 실제 게임에서 검증되지 않음.",
  "The simulator's path, not tested in real games yet.": "시뮬레이터의 경로, 아직 실제 게임에서 검증되지 않음.",
  "Bruiser": "브루저",
@@ -472,5 +474,17 @@
  "Max order, then the most common level-by-level order. From {n} players in recorded games.": "마스터 순서, 그다음 가장 흔한 레벨별 순서. 기록된 게임의 플레이어 {n}명 기준.",
  "Details": "상세 정보",
  "Both offered in one game: {n}": "한 게임에서 둘 다 제시될 확률: {n}",
- "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "추정: 증강 선택 네 번 중 두 번에 각각 하나씩 나올 확률로, 리롤을 모두 쓰고 이 챔피언의 증강 풀과 선택마다 각 등급이 나오는 빈도로 계산합니다."
+ "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "추정: 증강 선택 네 번 중 두 번에 각각 하나씩 나올 확률로, 리롤을 모두 쓰고 이 챔피언의 증강 풀과 선택마다 각 등급이 나오는 빈도로 계산합니다.",
+ "Bought more with": "함께 더 자주 구매",
+ "{n}× as likely": "{n}배 더 높은 확률",
+ "Correlation, not cause": "상관관계이며 인과관계 아님",
+ "More enemy magic damage": "적 마법 피해 증가",
+ "Enemy shields": "적 보호막",
+ "Enemy marksmen": "적 원거리 딜러",
+ "Enemy tanks": "적 탱커",
+ "Allied marksmen": "아군 원거리 딜러",
+ "Allied tanks": "아군 탱커",
+ "Allied supports": "아군 서포터",
+ "Allied mages": "아군 마법사",
+ "{n}×+ as likely": "{n}배 이상 더 높은 확률"
 }

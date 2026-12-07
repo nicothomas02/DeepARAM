@@ -445,6 +445,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "此英雄在此头条模式真实对局中胜率最高的开局选择。",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "此英雄在此头条模式真实对局中胜率最高的 18 级选择。",
  "Projected": "预测",
+ "The Simulator's best build for this stat, not tested in real games yet.": "模拟器在该项数据上的最佳出装，尚未在真实对局中验证。",
+ "Its players' most-used build is already the best the Simulator found.": "玩家最常用的出装已经是模拟器找到的最佳出装。",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "模拟器:比热门路线多 {n}% 伤害,尚未在真实对局中验证。",
  "The simulator's path, not tested in real games yet.": "模拟器的路线,尚未在真实对局中验证。",
  "Bruiser": "战士",
@@ -527,5 +529,17 @@
  "Max order, then the most common level-by-level order. From {n} players in recorded games.": "主升顺序，以及最常见的逐级加点。来自已记录对局中的 {n} 名玩家。",
  "Details": "详情",
  "Both offered in one game: {n}": "一局内两个都出现：{n}",
- "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "估算：在四次强化选择中有两次分别出现这两个强化的概率，用满所有刷新，按该英雄的强化池和每次选择各稀有度出现的频率计算。"
+ "Estimated: the chance two of your four augment picks show one each, using every reroll, from this champion's augment pool and how often each pick is of each rarity.": "估算：在四次强化选择中有两次分别出现这两个强化的概率，用满所有刷新，按该英雄的强化池和每次选择各稀有度出现的频率计算。",
+ "Bought more with": "常与之一同购买",
+ "{n}× as likely": "可能性为 {n}×",
+ "Correlation, not cause": "相关而非因果",
+ "More enemy magic damage": "敌方魔法伤害更多",
+ "Enemy shields": "敌方护盾",
+ "Enemy marksmen": "敌方射手",
+ "Enemy tanks": "敌方坦克",
+ "Allied marksmen": "友方射手",
+ "Allied tanks": "友方坦克",
+ "Allied supports": "友方辅助",
+ "Allied mages": "友方法师",
+ "{n}×+ as likely": "可能性为 {n}×+"
 }
