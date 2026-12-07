@@ -21,9 +21,9 @@ describe("lean-in builds and augment items", () => {
     expect(run("Amumu", [1181]).switched).toBeNull();
     expect(run("Ashe", [1205]).switched).toBeNull(); // ADAPt: simulator -65%
     expect(run("Senna", [1047]).switched).toBeNull(); // It's Critical: 8.6 points below enchanter
-    // escAPADe on Qiyana clearly wins more in real games (+7.8), but the simulator scores her AP switch -11.8%, and Nico's
-    // card (2026-12-06, converterSimFlip: "Only when sim says it's not worse") holds a converter's lone switch back then
-    expect(run("Qiyana", [1206]).switched).toBeNull();
+    // escAPADe on Qiyana clearly wins more in real games (AP +7.3 pts over her escAPADe holders, z 18) though the
+    // simulator scores her AP switch -11.8%: Nico's card (2026-12-07, converterRealFlip: "Follow real games (switch)")
+    expect(run("Qiyana", [1206]).switched).toBeTruthy();
     expect(run("Diana", [1205]).switched).toBeTruthy(); // ADAPt: the simulator scores her AD switch +19.6%
     // First-Aid Kit's Ardent Censer and Moonstone: not on Diana (her players don't build them), still on Annie (her own
     // enchanter build holds them)

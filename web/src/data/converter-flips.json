@@ -68,5 +68,92 @@
     ]
    }
   }
- }
+ },
+ "real": {
+  "1206": {
+   "akshan": {
+    "ap": [
+     1.4,
+     1.2,
+     1714,
+     57311
+    ]
+   },
+   "fiora": {
+    "ap": [
+     0.3,
+     0.3,
+     2741,
+     129525
+    ]
+   },
+   "qiyana": {
+    "ap": [
+     7.3,
+     18.4,
+     15741,
+     87576
+    ]
+   },
+   "vayne": {
+    "ap": [
+     -0.1,
+     -0.3,
+     37840,
+     81064
+    ]
+   },
+   "vi": {
+    "ap": [
+     1.4,
+     2.2,
+     6391,
+     59671
+    ]
+   }
+  },
+  "1205": {
+   "amumu": {
+    "fighter": [
+     3.1,
+     8.7,
+     19105,
+     45149
+    ]
+   },
+   "diana": {
+    "fighter": [
+     2.9,
+     10.8,
+     33569,
+     84951
+    ]
+   },
+   "rakan": {
+    "ap": [
+     3.6,
+     9.1,
+     15998,
+     3137
+    ]
+   },
+   "udyr": {
+    "fighter": [
+     3.7,
+     14.6,
+     38897,
+     117898
+    ]
+   },
+   "volibear": {
+    "fighter": [
+     -0.3,
+     -1.9,
+     92087,
+     108943
+    ]
+   }
+  }
+ },
+ "about_real": "converterRealFlip (Nico 2026-12-07 'Follow real games (switch)'): the switched style's real win rate minus the win rate of the champion's converter holders (AramHex): [points, z, style games, holder games]. A switch the simulator blocks goes ahead where z >= 4 (nicheBuilds' trigger bar). research/augment-interactions/converter_real.py."
 }

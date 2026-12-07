@@ -788,11 +788,18 @@ const Val& CONVERTER_FLIPS() {
   static const Val v = data("converter-flips").get("augments");
   return v;
 }
+const Val& CONVERTER_REAL() {
+  static const Val v = data("converter-flips").get("real");
+  return v;
+}
 bool converter_flip_ok(double a, const std::string& champ, const std::string& st) {
   if (!rule("converterSimFlip") || !(TO_AP.has(a) || TO_AD.has(a))) return true;
   const Val r = CONVERTER_FLIPS().get(TO_AP.has(a) ? "1205" : "1206").get(champ_key(champ)).get(st);
   if (!r.truthy()) return true;
-  return r.get(0).num() > js::max_of({1.0, 2 * r.get(1).num()}) * -1;
+  if (r.get(0).num() > js::max_of({1.0, 2 * r.get(1).num()}) * -1) return true;
+  // converterRealFlip: real games clearly favor the switch (the style beats the converter's holders, z >= 4)
+  const Val real = CONVERTER_REAL().get(TO_AP.has(a) ? "1205" : "1206").get(champ_key(champ)).get(st);
+  return rule("converterRealFlip") && real.truthy() && real.get(0).num() > 0 && real.get(1).num() >= 4;
 }
 const Val& AUGMENT_OPENS() {
   // as base ids: the simulator names Rite of Ruin by its Mayhem id 123430, the path by 3430
