@@ -47,7 +47,7 @@ const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.90";
+export const ENGINE_VERSION = "1.4.91";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -1624,9 +1624,11 @@ export const simGainBar = (se?: number | null) => (RULES.simNoise.on && se != nu
 /** augmentOpens: per augment and champion (champKey), the item the augment opens (research/breakpoints/opens_rule.py). */
 export const AUGMENT_OPENS: Record<string, Record<string, { slot: number; item: number; vs: number; gain: number; alts: number[]; projected?: boolean }>> = Object.fromEntries(
   Object.entries((augmentOpensData as { augments: Record<string, Record<string, { slot: number; item: number; vs: number; gain: number; alts: number[]; projected?: boolean }>> }).augments)
-    // as base ids: the simulator names Rite of Ruin by its Mayhem id 123430, the path by 3430 (Annie's Rite of Ruin
-    // never matched, so its listed alternative went in instead)
-    .map(([a, v]) => [a, Object.fromEntries(Object.entries(v).map(([c, o]) => [c, { ...o, item: base(o.item), vs: base(o.vs), alts: o.alts.map(base) }]))]));
+    // as buyable base ids: the simulator names Rite of Ruin by its Mayhem id 123430, the path by 3430 (Annie's Rite of
+    // Ruin never matched, so its listed alternative went in instead), and a turned form by the item you buy (ownedId:
+    // Muramana is Manamune, Seraph's Embrace Archangel's Staff, Fimbulwinter Winter's Approach); 144 openings named the
+    // turned form, which has no recipe, so they never joined a path (2026-12-07, Juiced's Muramana on Akshan)
+    .map(([a, v]) => [a, Object.fromEntries(Object.entries(v).map(([c, o]) => [c, { ...o, item: ownedId(o.item), vs: ownedId(o.vs), alts: o.alts.map(ownedId) }]))]));
 /** Outlaw's Grit stacks each kit holds (gritStacks; data/estimates/grit_stacks.py), by champKey. */
 export const GRIT_STACKS = (gritStacksData as { champions: Record<string, { stacks: number }> }).champions;
 const SHIFT_ALL = (augmentShiftData as { pairs: Record<string, Record<string, number[]>> }).pairs;

@@ -781,10 +781,11 @@ const Val& AUGMENT_OPENS() {
       Val inner = Val::obj();
       for (const auto& [c, o] : m.entries()) {
         Val x = js::spread(o);
-        x.set("item", base(o.get("item").num()));
-        x.set("vs", base(o.get("vs").num()));
+        // and a turned form (Muramana) by the item you buy (ownedId: Manamune)
+        x.set("item", owned_id(o.get("item").num()));
+        x.set("vs", owned_id(o.get("vs").num()));
         js::Arr alts;
-        for (const auto& id : o.get("alts").items()) alts.emplace_back(base(id.num()));
+        for (const auto& id : o.get("alts").items()) alts.emplace_back(owned_id(id.num()));
         x.set("alts", Val(std::move(alts)));
         inner.set(c, x);
       }
