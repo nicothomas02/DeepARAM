@@ -202,5 +202,14 @@
  "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "このチャンピオンのおすすめビルドのスタイル。スタイルから主なダメージが分からない場合は AP か AD を付けています。",
  "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "このチャンピオンはビルドごとの勝ち方が大きく違うため、ビルドごとに行を分けています。各ビルドのプレイヤーが完成させたアイテムから推定。",
  "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point.": "このチャンピオン(またはビルド)の試合の割合。琥珀色: 試合数が10,000未満のため、勝率が約1ポイントずれる可能性があります。",
- "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "この行の試合数は10,000未満のため、勝率が約1ポイントずれる可能性があります。"
+ "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "この行の試合数は10,000未満のため、勝率が約1ポイントずれる可能性があります。",
+ "Peak": "ピーク",
+ "Most common": "最も一般的",
+ "Gap": "差",
+ "Gap %": "差 %",
+ "The best build the Simulator found for this stat, from the champion's live Mayhem augments.": "シミュレーターがこのステータスで見つけた最良のビルド。チャンピオンの現行の Mayhem オーグメントから選びます。",
+ "Its players' most-used build, on the same fights.": "プレイヤーが最もよく使うビルド。同じ戦闘で比べます。",
+ "How much the peak build adds over the most common one.": "ピークのビルドが最も一般的なビルドより上回る量。",
+ "The gap as a share of the most common build's number.": "差を最も一般的なビルドの数値に対する割合で示したもの。",
+ "Builds": "ビルド"
 }

@@ -516,5 +516,7 @@
  "Only": "Nur",
  "Built around": "Aufgebaut um",
  "Average with only this augment of the pair": "Durchschnitt nur mit diesem Augment des Paars",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Was die zwei Augments zusammen über jedes allein hinaus bringen: simuliert, verkleinert auf das, was echte Spiele zeigen."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Was die zwei Augments zusammen über jedes allein hinaus bringen: simuliert, verkleinert auf das, was echte Spiele zeigen.",
+ "The Simulator's best build for this stat, not tested in real games yet.": "Der beste Build des Simulators für diesen Wert, noch nicht in echten Spielen getestet.",
+ "Its players' most-used build is already the best the Simulator found.": "Der meistgenutzte Build seiner Spieler ist bereits der beste, den der Simulator gefunden hat."
 }

@@ -461,5 +461,7 @@
  "Only": "Только",
  "Built around": "Строится вокруг",
  "Average with only this augment of the pair": "В среднем только с этим усилением из пары",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Что два усиления дают вместе сверх каждого по отдельности: симуляция, уменьшенная до того, что показывают реальные игры."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Что два усиления дают вместе сверх каждого по отдельности: симуляция, уменьшенная до того, что показывают реальные игры.",
+ "The Simulator's best build for this stat, not tested in real games yet.": "Лучшая сборка симулятора для этого показателя, ещё не проверенная в настоящих играх.",
+ "Its players' most-used build is already the best the Simulator found.": "Самая популярная у игроков сборка уже лучшая из найденных симулятором."
 }

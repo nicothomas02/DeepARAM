@@ -461,5 +461,7 @@
  "Only": "Μόνο",
  "Built around": "Χτισμένο γύρω από",
  "Average with only this augment of the pair": "Μέσος όρος μόνο με αυτό το augment του ζεύγους",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Τι προσθέτουν τα δύο augments μαζί πέρα από το καθένα μόνο του: προσομοίωση, μειωμένη σε ό,τι δείχνουν τα πραγματικά παιχνίδια."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Τι προσθέτουν τα δύο augments μαζί πέρα από το καθένα μόνο του: προσομοίωση, μειωμένη σε ό,τι δείχνουν τα πραγματικά παιχνίδια.",
+ "The Simulator's best build for this stat, not tested in real games yet.": "Το καλύτερο build του προσομοιωτή για αυτό το στατιστικό, που δεν έχει δοκιμαστεί ακόμα σε πραγματικά παιχνίδια.",
+ "Its players' most-used build is already the best the Simulator found.": "Το build που χρησιμοποιούν περισσότερο οι παίκτες του είναι ήδη το καλύτερο που βρήκε ο προσομοιωτής."
 }

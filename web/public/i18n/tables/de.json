@@ -202,5 +202,14 @@
  "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "Der Stil des empfohlenen Builds dieses Champions, mit AP oder AD, wenn der Stil nicht verrät, welchen Schaden er hauptsächlich macht.",
  "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Die Builds dieses Champions gewinnen so unterschiedlich, dass jeder eine eigene Zeile bekommt. Geschätzt aus den Items, die die Spieler jedes Builds fertigstellen.",
  "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point.": "Anteil der Spiele mit diesem Champion (oder Build). Bernstein: weniger als 10.000 Spiele, die Siegrate kann daher um etwa 1 Punkt abweichen.",
- "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "Weniger als 10.000 Spiele hinter dieser Zeile, die Siegrate kann daher um etwa 1 Punkt abweichen."
+ "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "Weniger als 10.000 Spiele hinter dieser Zeile, die Siegrate kann daher um etwa 1 Punkt abweichen.",
+ "Peak": "Spitze",
+ "Most common": "Am häufigsten",
+ "Gap": "Abstand",
+ "Gap %": "Abstand %",
+ "The best build the Simulator found for this stat, from the champion's live Mayhem augments.": "Der beste Build, den der Simulator für diesen Wert gefunden hat, aus den aktuellen Mayhem-Augments des Champions.",
+ "Its players' most-used build, on the same fights.": "Der meistgenutzte Build seiner Spieler, in denselben Kämpfen.",
+ "How much the peak build adds over the most common one.": "Wie viel der Spitzen-Build gegenüber dem häufigsten hinzufügt.",
+ "The gap as a share of the most common build's number.": "Der Abstand als Anteil am Wert des häufigsten Builds.",
+ "Builds": "Builds"
 }

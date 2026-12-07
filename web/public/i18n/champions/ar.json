@@ -461,5 +461,7 @@
  "Only": "فقط",
  "Built around": "مبني حول",
  "Average with only this augment of the pair": "المتوسط مع هذا التعزيز وحده من الزوج",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "ما يضيفه التعزيزان معًا فوق كل منهما وحده: محاكى، ومخفّض إلى ما تُظهره المباريات الحقيقية."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "ما يضيفه التعزيزان معًا فوق كل منهما وحده: محاكى، ومخفّض إلى ما تُظهره المباريات الحقيقية.",
+ "The Simulator's best build for this stat, not tested in real games yet.": "أفضل بناء وجده المحاكي لهذه الإحصائية، لم يُختبر في مباريات حقيقية بعد.",
+ "Its players' most-used build is already the best the Simulator found.": "البناء الأكثر استخدامًا لدى لاعبيه هو بالفعل أفضل ما وجده المحاكي."
 }

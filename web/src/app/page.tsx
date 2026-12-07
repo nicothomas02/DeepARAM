@@ -12,6 +12,7 @@ import type { PatchSchedule } from "@/lib/patch-schedule";
 import PatchCountdown from "@/components/PatchCountdown";
 import { championSplashLite, championTile } from "@/lib/champions";
 import EstMark from "@/components/EstMark";
+import { Mark } from "@/components/TipButton";
 import { FunLists, HomePillars, KitchenPick, TierSnapshot } from "@/components/HomeWidgets";
 import { funLists, profileValue } from "@/lib/estimates";
 import { liveWithChange } from "@/lib/champions";
@@ -338,7 +339,7 @@ export default function Home() {
                     <Name kind="champions" id={c.id}>
                       {c.name}
                     </Name>
-                    {/* The build it fought with: its players' most-played items, then their most-picked augments. */}
+                    {/* The build it fought with: its peak build's items, then its augments. */}
                     <span className="home-dps-build">
                       {c.items.map((p, j) => (p.icon ? <Mini key={`i${j}`} src={p.icon} name={p.name} /> : null))}
                       {c.augments.length > 0 && <span className="home-dps-sep" aria-hidden="true" />}
@@ -353,8 +354,11 @@ export default function Home() {
                 </RowLink>
               ))}
             </div>
+            {/* Peak builds (Nico 2026-12-06): the Simulator's best build for damage per champion; the leaderboard keeps
+                the most-played builds as a tab, with the gap between them. */}
             <p className="card-note home-dps-note">
-              <T>Mayhem teamfights with each champion&apos;s most-played build</T>
+              {dps.some((c) => !c.popular) && <Mark kind="estimated" parts={[{ t: "Projected" }, { t: "The Simulator's best build for this stat, not tested in real games yet." }]} />}{" "}
+              <T>Mayhem teamfights with each champion&apos;s best build the Simulator found</T>
             </p>
           </section>
         )}

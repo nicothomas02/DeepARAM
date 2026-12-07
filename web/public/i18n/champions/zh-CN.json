@@ -516,5 +516,7 @@
  "Only": "仅",
  "Built around": "核心",
  "Average with only this augment of the pair": "只有这对中的这个强化时的平均",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "两个强化一起带来的、超过各自单独的部分：模拟值，按真实对局的表现缩小。"
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "两个强化一起带来的、超过各自单独的部分：模拟值，按真实对局的表现缩小。",
+ "The Simulator's best build for this stat, not tested in real games yet.": "模拟器在该项数据上的最佳出装，尚未在真实对局中验证。",
+ "Its players' most-used build is already the best the Simulator found.": "玩家最常用的出装已经是模拟器找到的最佳出装。"
 }

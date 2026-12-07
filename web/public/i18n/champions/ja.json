@@ -516,5 +516,7 @@
  "Only": "片方のみ",
  "Built around": "軸",
  "Average with only this augment of the pair": "ペアのうちこのオーグメントだけの平均",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "2つのオーグメントがそれぞれ単独以上に一緒に加えるもの：シミュレーション値を実戦の結果に合わせて縮小。"
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "2つのオーグメントがそれぞれ単独以上に一緒に加えるもの：シミュレーション値を実戦の結果に合わせて縮小。",
+ "The Simulator's best build for this stat, not tested in real games yet.": "このステータスでのシミュレーターの最良ビルド。実際の試合ではまだ試されていません。",
+ "Its players' most-used build is already the best the Simulator found.": "プレイヤーが最もよく使うビルドが、すでにシミュレーターの見つけた最良のビルドです。"
 }

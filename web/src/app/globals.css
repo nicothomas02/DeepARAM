@@ -5296,6 +5296,9 @@ th > button[data-tip] {
 .sim-boards-note details { margin: 0 0 0.5rem; }
 .sim-boards-note summary { cursor: pointer; color: var(--fg); }
 .sim-boards-note ul { margin: 0.25rem 0 0; padding-inline-start: 1.25rem; list-style: disc; }
+/* Peak | Most common, above the stat tabs (SimBoards): as wide as its two labels, not the page. */
+.sim-boards-view { display: inline-flex; margin-bottom: 0.5rem; }
+.sim-boards-view button { padding: 0 1rem; white-space: nowrap; }
 .home-duo-icons { display: flex; }
 .home-duo-icons .icon + .icon { margin-inline-start: -6px; box-shadow: 0 0 0 2px var(--surface); }
 .chef-special a.kitchen-head { color: inherit; text-decoration: none; }
@@ -7602,4 +7605,14 @@ html[data-view="detailed"] .wr-ci {
   text-overflow: ellipsis;
   white-space: nowrap;
   vertical-align: top;
+}
+
+/* A champion name followed only by a marker icon (the Simulator leaderboards' Projected or Simulated) keeps the icon on
+   the name's line on phones, so each row stays one line tall. */
+@media (max-width: 640px) {
+  .data-table.fit > .table-scroll td.pin .cell-link:has(+ .name-marks > .est-mark:only-child) {
+    display: inline-flex;
+    max-width: calc(100% - 1.75rem);
+    vertical-align: middle;
+  }
 }

@@ -461,5 +461,7 @@
  "Only": "Doar",
  "Built around": "Construit în jurul",
  "Average with only this augment of the pair": "Media doar cu acest augment din pereche",
- "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Ce adaugă cele două augmenturi împreună peste fiecare singur: simulat, redus la ce arată meciurile reale."
+ "What the two augments add together beyond each alone: simulated, scaled down to what real games show.": "Ce adaugă cele două augmenturi împreună peste fiecare singur: simulat, redus la ce arată meciurile reale.",
+ "The Simulator's best build for this stat, not tested in real games yet.": "Cel mai bun build al simulatorului pentru această statistică, încă netestat în jocuri reale.",
+ "Its players' most-used build is already the best the Simulator found.": "Build-ul cel mai folosit de jucătorii lui este deja cel mai bun găsit de simulator."
 }
