@@ -392,6 +392,8 @@ interface SimTeamElements {
   foes: HTMLElement;
   allySize: HTMLSelectElement;
   foeSize: HTMLSelectElement;
+  aceSel: HTMLSelectElement;
+  acePair: HTMLElement;
   patchSel: HTMLSelectElement;
   runTeam: HTMLButtonElement;
   popularTeams: HTMLButtonElement;
