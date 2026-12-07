@@ -257,13 +257,25 @@ describe("near-tied cards: the tie-break picks Take, synergy you hold first (tie
   });
 
   it("is a switch: off, Take stays the highest score and potential breaks the tie", () => {
-    E.RULES.tieBreakTake.on = false;
+    E.RULES.tieBreakTake.on = false; E.RULES.tieHeldOnly.on = false;
     try {
       expect(E.rerollAdvice(picks, ranked, offered, [900], { champ: "Ashe" })!.tie).toBeUndefined();
       expect(E.tieBreak(picks, "Ashe", [200, 201], ranked)?.id).toBe(200);
     } finally {
-      E.RULES.tieBreakTake.on = true;
+      E.RULES.tieBreakTake.on = true; E.RULES.tieHeldOnly.on = true;
     }
+  });
+
+  // tieHeldOnly (Nico 2026-12-07, Kalista: Take on Kill Secured 59 over Veil of Warding 62 and Deft 60 by combo potential)
+  it("only a held pair moves Take: more combo potential alone leaves it on the higher score (tieHeldOnly)", () => {
+    const none = E.rankAugments(picks, "Ashe", []);
+    const off = [200, 201, 207].map((id) => none.find((a) => a.id === id)!);
+    expect(none.find((a) => a.id === 200)!.potential).toBeGreaterThan(0.05);
+    expect(E.tieBreak(picks, "Ashe", [201, 200], none)).toBeNull();
+    const rr = E.rerollAdvice(picks, none, off, [], { champ: "Ashe" })!;
+    expect(rr.best).toBe(off.reduce((a, b) => (b.score > a.score ? b : a)).id);
+    expect(rr.tie).toBeUndefined();
+    expect(rr.cards?.[rr.best]).toBe("take");
   });
 });
 
@@ -458,12 +470,13 @@ describe("a thin card doesn't win a near-tie on 'fewer players' alone (thinTie, 
   });
   it("a gap inside the band at the best card's precision still goes to the rarer card", () => {
     const p = mk(0.055), ranked = E.rankAugments(p, "Ashe", []);
-    expect(E.tieBreak(p, "Ashe", [300, 301], ranked)).toEqual({ id: 301, why: "fewer players take it" });
+    E.RULES.tieHeldOnly.on = false;
+    try { expect(E.tieBreak(p, "Ashe", [300, 301], ranked)).toEqual({ id: 301, why: "fewer players take it" }); } finally { E.RULES.tieHeldOnly.on = true; }
   });
   it("is a switch", () => {
     const p = mk(0.04), ranked = E.rankAugments(p, "Ashe", []);
-    E.RULES.thinTie.on = false;
-    try { expect(E.tieBreak(p, "Ashe", [300, 301], ranked)?.id).toBe(301); } finally { E.RULES.thinTie.on = true; }
+    E.RULES.thinTie.on = false; E.RULES.tieHeldOnly.on = false;
+    try { expect(E.tieBreak(p, "Ashe", [300, 301], ranked)?.id).toBe(301); } finally { E.RULES.thinTie.on = true; E.RULES.tieHeldOnly.on = true; }
   });
 });
 
