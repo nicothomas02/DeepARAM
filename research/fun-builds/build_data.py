@@ -60,6 +60,49 @@ def both_offered(champ, a, b):
     return round(seen(a) * seen(b), 3)
 
 
+ORDER = ["crit", "onhit", "lethality", "ap", "fighter", "tank", "enchanter"]
+RELABELED = []
+
+
+def label_fits(style, counts, n):
+    """As web/src/lib/champion-page.ts labelFits: at least half the items count toward the name, or it is the class
+    most of them count toward (ties too) with two or more."""
+    mine, top = counts.get(style, 0), max(counts.values(), default=0)
+    return mine * 2 >= n or (mine == top and mine >= 2)
+
+
+def relabel(champ, rows, log):
+    """A playstyle's name follows its items (Nico 2026-12-06: "make sure builds match"): a style row whose legendaries
+    (boots left out) don't read as its name takes the class most of them read as (labelStyles), and is dropped when
+    another row of the champion already has that name. Combo rows keep theirs (named by their augments)."""
+    by_id = {i["id"]: i for i in C.ITEMS.values()}
+    # as web/src/lib/items.ts styleRoles: Mayhem's own copies (123430 Rite of Ruin) under either id
+    def item(i):
+        for k in (i, i % 10000, 120000 + i % 10000):
+            if by_id.get(k, {}).get("roles") or by_id.get(k, {}).get("role"): return by_id[k]
+        return by_id.get(i, by_id.get(i % 10000, {}))
+    out = []
+    for r in rows:
+        if r["style"] == "combo":
+            out.append(r); continue
+        legs = [i for i in r["items"] if item(i).get("slot") != "boots"]
+        counts = {}
+        for i in legs:
+            it = item(i)
+            for st in set(C.item_styles(it.get("roles") or [it.get("role")])):
+                counts[st] = counts.get(st, 0) + 1
+        if label_fits(r["style"], counts, len(legs)):
+            out.append(r); continue
+        top = max(counts.values(), default=0)
+        to = next((x for x in ORDER if counts.get(x, 0) == top and top >= 2), None)
+        taken = to is None or any(o is not r and o["style"] == to for o in rows)
+        log.append({"champion": champ, "from": r["style"], "to": None if taken else to, "items": r["items"],
+                    "count": counts.get(r["style"], 0), "of": len(legs), "reads_as": to})
+        if not taken:
+            out.append({**r, "style": to, "relabeled": r["style"]})
+    return out
+
+
 def main():
     champs, patch = {}, None
     for f in sorted(glob.glob(os.path.join(SRC, "*.json"))):
@@ -102,6 +145,7 @@ def main():
                          "synergySim": round(100 * (math.exp(pr["synergy"]) - 1)),
                          "ifOnly": {str(aug_id(x)): round(v["mean"], 1) for x, v in only.items() if v},
                          "bothOffered": both_offered(d["champion"], *th.split("+"))})
+        rows = relabel(d["champion"], rows, RELABELED)
         rows.sort(key=lambda r: -r["best"])
         champs[d["champion"]] = {"id": C.CID[d["champion"]], "role": d["role"], "noise": round(d["noise_floor_p95"], 1),
                                  "usual": {"items": [item_id(x) for x in ub["items"]], "augments": [aug_id(x) for x in ub["augments"]], "anvils": [STAT[x] for x in ub["anvils"]]},
@@ -109,6 +153,8 @@ def main():
     out = {"_note": "Estimated (simulator, Realistic, level 18). research/fun-builds/README.md. Each style's best build vs the champion's usual playstyle at its own best (both with searched items, their best augments and 2 Gold stat anvils), over 120 matchups: mean = average gain %, best = 95th percentile (the 5% of matchups that suit it best), bestLow = its 95% lower bound.",
            "anvils": C.ANVILS, "teams": C.K_TEAMS, "champions": champs}
     json.dump(out, open(DST, "w"), indent=1, ensure_ascii=False)
+    for x in RELABELED:
+        print(f"relabel {x['champion']} {x['from']} -> {x['to'] or 'dropped'} ({x['count']} of {x['of']} items; reads as {x['reads_as']})")
     print(f"{len(champs)} champions -> {DST}")
 
 

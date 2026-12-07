@@ -234,3 +234,36 @@ export function tierListBuildScores(alias: string): Record<string, number> {
   const rows = champStats(patchRows(), new Set([patch]), matchesByPatch(), false, undefined, { [alias]: mine });
   return Object.fromEntries(rows.filter((r) => r.name === alias && r.build).map((r) => [r.build!, r.deepScore]));
 }
+
+/**
+ * Projected DeepScores for simulator-only build tabs (Nico 2026-12-06: "include extrapolated deepscores for even low
+ * play rate builds"). Estimated, lower confidence. For each projected style:
+ *   1. its average simulated gain over the champion's usual build at its own best (fun-builds `mean`, %) becomes a win
+ *      rate lead: BETA x ln(1 + mean / 100), BETA being the fitted slope of real win-rate lift on simulated gain for
+ *      single augments (data/estimates/champion_upgrades.json method.beta, 0.071 on 2026-12-06: +10% simulated is
+ *      about +0.7 points of win rate);
+ *   2. it is scored like any other style (styleDeepScores) at the reference build's win rate plus that lead, on the
+ *      smallest share of games (nobody plays it yet), so DeepScore's play-rate weighting counts it as unproven;
+ *   3. that score is moved onto the page's scale: the reference tab's shown score plus (projected - reference) from
+ *      the same scoring call (one call for all of a champion's projected tabs), clamped to 0-100.
+ * `rows`: the champion's real styles (share, win rate); `ref`: the reference style among them and its shown score.
+ */
+export function projectedStyleScores(
+  alias: string,
+  rows: { style: string; share: number; winRate: number }[],
+  ref: { style: string; score: number },
+  projected: { key: string; mean: number }[],
+): Record<string, number> {
+  const beta = readRepoJson<{ method?: { beta?: number } }>("data/estimates/champion_upgrades.json")?.method?.beta;
+  const base = rows.find((r) => r.style === ref.style);
+  if (!beta || !base || !projected.length) return {};
+  // one scoring call for all of them (each call grades every champion; one row at the minimum share barely moves the
+  // others, and each is read against the reference from the same call)
+  const key = (k: string) => `projected:${k}`;
+  const extra = projected.map((x) => ({ style: key(x.key), share: 0, winRate: base.winRate + beta * Math.log(Math.max(0.01, 1 + x.mean / 100)) }));
+  const s = styleDeepScores(alias, [...rows, ...extra]);
+  const out: Record<string, number> = {};
+  if (s[ref.style] === undefined) return out;
+  for (const x of projected) if (s[key(x.key)] !== undefined) out[x.key] = Math.max(0, Math.min(100, Math.round(ref.score + s[key(x.key)] - s[ref.style])));
+  return out;
+}

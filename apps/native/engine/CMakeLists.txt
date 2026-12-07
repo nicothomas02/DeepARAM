@@ -50,6 +50,7 @@ set(ENGINE_DATA
   ${ENGINE_WEB_DATA}/augment-lean-in.json
   ${ENGINE_WEB_DATA}/upgrade-timing.json
   ${ENGINE_WEB_DATA}/converter-timing.json
+  ${ENGINE_WEB_DATA}/converter-flips.json
   ${ENGINE_WEB_DATA}/sim-kit-short.json
   ${ENGINE_WEB_DATA}/augment-opens.json
   ${ENGINE_WEB_DATA}/grit-stacks.json

@@ -2505,11 +2505,7 @@ button.cp-avoid-tag {
   background: var(--accent-soft, rgba(127, 127, 255, 0.18));
   border-color: var(--accent, #7f7fff);
 }
-.cp-style-tablist .cp-tab[hidden] {
-  display: none;
-}
-.cp-style-tablist .cp-tab > button[role="tab"],
-.cp-style-tablist .cp-tab-more > button {
+.cp-style-tablist .cp-tab > button[role="tab"] {
   font: inherit;
   font-size: 14px;
   color: inherit;
@@ -2522,6 +2518,16 @@ button.cp-avoid-tag {
   border: 0;
   border-radius: 999px;
   background: none;
+}
+.cp-style-tablist .cp-tab-variant {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin-left: -0.15rem;
+  color: var(--muted);
+}
+.cp-style-tablist .cp-tab-variant img {
+  border-radius: 3px;
 }
 .cp-style-tablist .cp-tab-style {
   margin-right: 0;
@@ -2868,6 +2874,52 @@ button.cp-avoid-tag {
   text-align: center;
   color: var(--muted);
 }
+/* DeepScore | Most popular above the picks (ChoiceToggle), and the other options under each pick: a compact row of
+   icon + DeepScore ring chips, their name, games and share on hover, focus or tap. */
+.cp-choice-toggle {
+  margin-bottom: 0.6rem;
+}
+.cp-choice-others {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.4rem;
+  margin-top: -0.1rem;
+}
+.cp-choice-others .tip-btn.cp-other {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.3rem 0.15rem 0.15rem;
+  border-radius: 999px;
+  background: var(--raised, rgba(127, 127, 127, 0.12));
+  cursor: help;
+}
+.cp-choice-others .cp-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+}
+.cp-choice-others .deepscore {
+  width: 1.55rem;
+  height: 1.55rem;
+  font-size: 0.6875rem;
+  box-shadow: none;
+}
+.cp-choice-others .deepscore .ds-tier {
+  display: none;
+}
+.cp-choice-others .cp-other-few {
+  opacity: 0.6;
+}
+.cp-choice-others .tip-btn:focus::after {
+  left: 0;
+  right: 0;
+  width: auto;
+  max-width: none;
+}
 /* Desktop: the full build and its items 4 to 6 on the first row, the situational grid beside; spells and skills next. */
 @media (min-width: 1000px) {
   .cp-style-whole {
@@ -3008,17 +3060,6 @@ button.cp-avoid-tag {
   }
 }
 /* Projected playstyle tabs (lib/fun-builds.ts): quieter than the players' builds until opened. */
-.cp-style-tablist .cp-tab-more {
-  padding-right: 0;
-  color: var(--muted);
-}
-.cp-style-tablist .cp-tab-more > button {
-  padding-right: 0.75rem;
-  gap: 0.3rem;
-}
-.cp-style-tablist .cp-tab-more > button[aria-expanded="true"] {
-  color: var(--fg);
-}
 .cp-style-tablist .cp-tab.projected:not(.on) {
   color: var(--muted);
 }
