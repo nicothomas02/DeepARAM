@@ -796,7 +796,11 @@ export function championPage(alias: string): ChampionPage | null {
     const critOk = critFits(row);
     // A Recommended slot needs RECOMMENDED_MIN_PICK of the champion's players (Nico 2026-12-04: Mercurial Scimitar at
     // 0.9% is situational, so 2% for now); below that an item stays an option, not the pick.
-    const picked = (id: number) => !minPick || (single.find((r) => r.items[0] === id)?.pickRate ?? 0) >= minPick;
+    // A core holding an item no six-item build lists (unseen: Kassadin's Archangel's Staff) has no real build to take its
+    // 5th and 6th items from, so they clear the own-item bar (OWN_ITEM_SHARE): Death's Dance, 0.2% of Kassadin's
+    // games, came 6th after his Manamune core.
+    const floor = Math.max(minPick, row.items.some(unseen) ? OWN_ITEM_SHARE : 0);
+    const picked = (id: number) => !floor || (single.find((r) => r.items[0] === id)?.pickRate ?? 0) >= floor;
     const fits = (id: number) => critOk(id) && picked(id);
     const pool = afterCore(row, single, full).filter((r) => !away.has(r.items[0] % 10000) && fits(r.items[0]));
     const poolWhole = afterCore(row, single, full, false, true).filter((r) => !away.has(r.items[0] % 10000) && fits(r.items[0]));
