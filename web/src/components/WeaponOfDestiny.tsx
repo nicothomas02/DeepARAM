@@ -131,7 +131,7 @@ export default function WeaponOfDestiny({
       hrefKey: "href",
       sortable: false,
       hint: t(
-        "From real games with the augment: among the items the champion often makes its Weapon, the one that wins most above its usual.",
+        "From real games with the augment: the best item by DeepScore among those with 1,000+ games as this champion's Weapon. Most popular on its champion page shows the most picked one.",
       ),
     },
     {
