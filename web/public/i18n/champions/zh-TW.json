@@ -465,5 +465,13 @@
  "Its most bought item: {n} games on this champion.": "最常購買的裝備：該英雄 {n} 場。",
  "Simulator, 4 items: {dmg} damage and {heal} ally healing per fight, against {dmg2} and {heal2} with the same item on the champion's usual build.": "模擬器，4 件裝備：每場戰鬥 {dmg} 傷害和 {heal} 友軍治療，同一裝備在該英雄常規出裝中為 {dmg2} 和 {heal2}。",
  "Real games with this item on this champion, in any build (not only this path): {wr} win rate in {n} games.": "該英雄帶這件裝備的真實對局，任意出裝（不只是這條路線）：{n} 場勝率 {wr}。",
- "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.": "攻擊越多，友軍治療觸發越多：Runaan's Hurricane 的箭矢、Statikk Shiv 和 Guinsoo's Rageblade。"
+ "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.": "攻擊越多，友軍治療觸發越多：Runaan's Hurricane 的箭矢、Statikk Shiv 和 Guinsoo's Rageblade。",
+ "The best by DeepScore: the most wins above the champion's usual in real games, among picks with enough games to trust.": "DeepScore 最佳：在真實對局中比該英雄平常勝得最多的選擇（對局數足夠的選項中）。",
+ "What most players pick.": "大多數玩家的選擇。",
+ "Best by DeepScore: it wins the most above the champion's usual in real games with this augment, among items with enough games.": "DeepScore 最佳：在帶此強化的真實對局中比該英雄平常勝得最多（對局數足夠的裝備中）。",
+ "Others": "其他",
+ "DeepScore {n}": "DeepScore {n}",
+ "{n} games": "{n} 場",
+ "{pct} of players": "{pct} 的玩家",
+ "Too few games to be the pick yet.": "對局數太少，暫時不能成為首選。"
 }

@@ -465,5 +465,13 @@
  "Its most bought item: {n} games on this champion.": "Món được mua nhiều nhất: {n} trận với tướng này.",
  "Simulator, 4 items: {dmg} damage and {heal} ally healing per fight, against {dmg2} and {heal2} with the same item on the champion's usual build.": "Trình mô phỏng, 4 món: {dmg} sát thương và {heal} hồi máu đồng minh mỗi giao tranh, so với {dmg2} và {heal2} khi dùng cùng món trong build thông thường của tướng.",
  "Real games with this item on this champion, in any build (not only this path): {wr} win rate in {n} games.": "Trận thật có món này trên tướng này, ở mọi build (không chỉ lộ trình này): tỉ lệ thắng {wr} trong {n} trận.",
- "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.": "Càng nhiều đòn đánh càng kích hoạt hồi máu đồng minh: mũi tên của Runaan's Hurricane, Statikk Shiv và Guinsoo's Rageblade."
+ "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.": "Càng nhiều đòn đánh càng kích hoạt hồi máu đồng minh: mũi tên của Runaan's Hurricane, Statikk Shiv và Guinsoo's Rageblade.",
+ "The best by DeepScore: the most wins above the champion's usual in real games, among picks with enough games to trust.": "Tốt nhất theo DeepScore: thắng vượt mức thường của tướng nhiều nhất trong trận thật, trong các lựa chọn có đủ số trận.",
+ "What most players pick.": "Lựa chọn của đa số người chơi.",
+ "Best by DeepScore: it wins the most above the champion's usual in real games with this augment, among items with enough games.": "Tốt nhất theo DeepScore: thắng vượt mức thường của tướng nhiều nhất trong trận thật có lõi này, trong các trang bị có đủ số trận.",
+ "Others": "Khác",
+ "DeepScore {n}": "DeepScore {n}",
+ "{n} games": "{n} trận",
+ "{pct} of players": "{pct} người chơi",
+ "Too few games to be the pick yet.": "Còn quá ít trận để trở thành lựa chọn."
 }
