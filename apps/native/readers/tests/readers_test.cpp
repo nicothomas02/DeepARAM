@@ -214,10 +214,25 @@ int main() {
       if (e.kind == ReaderEvent::Kind::Offer) offered = true;
     CHECK(offered);
     CHECK(!quiet());
+    // slowReadPause: a slow read pauses captures for 60 s, not the game; the third within 5 minutes goes quiet
+    auto paused = [&] {
+      int n = 0;
+      for (auto& e : got)
+        if (e.kind == ReaderEvent::Kind::Health && e.line.find("\"pause\"") != std::string::npos) ++n;
+      return n;
+    };
     q.cost = 0.08;
     q.clock += 0.3;
     rq.scan_now();
+    CHECK(!quiet());
+    CHECK(paused() == 1);
+    for (int k = 0; k < 2; ++k) {
+      q.clock += 61;
+      rq.on_live(live(5, 3, true));
+      rq.scan_now();
+    }
     CHECK(quiet());
+    CHECK(paused() == 2);
   }
   return done("readers");
 }
