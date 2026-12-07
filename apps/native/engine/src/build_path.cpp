@@ -303,10 +303,15 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
   auto fits_build = [&](double id) { return has_ad || includes(taken, ADAPT) || !has_str(tags_of(k, id), "ad"); };
   // Where the archive measured the pattern on this kind of champion, that decides (pairFits); else the type guard.
   const Val type_share = champ.get("typeShare");
+  // pairCritFit: a pattern's crit item needs the champion's own crit buys (critShare at least TYPE_MIN) unless ADAPt
+  const Val crit_share = js::coalesce(champ.get("critShare"), champ.get("styleShare").get("crit"));
+  auto crit_fit = [&](double id) {
+    return !rule("pairCritFit") || crit_share.nullish() || crit_share.num() >= TYPE_MIN || includes(taken, ADAPT) || !has_str(tags_of(k, id), "crit");
+  };
   auto fits_pair = [&](const Val& x) {
     const Val r = pair_fits(x, type_share);
-    if (!r.nullish()) return r.truthy();
-    return fits_build(x.get("item").num());
+    const bool f = !r.nullish() ? r.truthy() : fits_build(x.get("item").num());
+    return f && crit_fit(x.get("item").num());
   };
   const Val recipes = k.get("recipes");
   const Val boots = k.get("boots");
@@ -372,7 +377,7 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
     for (double a : taken)
       for (const auto& [i, v] : AUGMENT_SHIFT().get(key(a)).entries()) {
         const double id = Val(i).num_coerce();
-        if (known.has(id) || skip.has(id) || !recipes.get(id).truthy() || has_num(boots, id) || !fits(id) || !own_built(id)) continue;
+        if (known.has(id) || skip.has(id) || !recipes.get(id).truthy() || has_num(boots, id) || !fits(id) || !own_built(id) || !crit_fit(id)) continue;
         const Shift sh = shift_of(taken, id);
         if (sh.build >= SHIFT_SWAP_MIN && !cand.has(id)) cand.set(id, Cand{sh.build, a, shift_sure(v, 0)});
       }

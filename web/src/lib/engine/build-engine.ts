@@ -172,6 +172,7 @@ export const RULES: Record<string, Rule> = {
   offerWeights: { source: "data", on: true, why: "Estimated. Captures 2026-11-28 (232 cards read on 60 screens, 20 games): offered cards sit above the champion's average augment (+0.76 +- 0.20 pts, pick-rate percentile 0.57 +- 0.02 where an even draw gives 0.50; augments under 0.2% of the champion's picks came up 7 times vs 13 expected, over 3% 99 vs 80), so the game draws from a smaller or weighted pool than the full champion list (no Riot source gives weights; a secondhand report says ability augments are filtered per champion). Each augment's chance in a reroll draw, and as a combo partner still to come (partnerOdds), is 1 + 0.84 x (its pick-rate percentile at that tier - 0.5), the line that matches the 0.57 mean. Needs the caller to pass champ. Nico chose 2026-11-28 (card: 'Turn it on, marked estimated')." },
   rerollBurn: { source: "assumption", on: true, why: "Every card shown and not taken is gone for the rest of the game (seenAugments), so a reroll also burns the card it draws. A reroll is charged that loss: for each augment it can draw, the chance it would be offered again on a later screen (partnerOdds: tier odds, SCREEN_DRAWS cards a screen, offer weights) times how much it would beat the best of that screen's other draws (the expected (score - best of SCREEN_DRAWS - 1 draws)+ from this pool). A card says Reroll only when the expected gain now beats that charge; when no card does, the screen says Take now, no rerolls. The last screen burns nothing, so it stays free. Not on Command Line's hacked reroll (hackedWeakest). Nico decides (2026-12-06): 'indicate when augment should be taken immediately without rerolling others if it's a best in slot to minimize risk of eliminating another good augment from pool'. Estimated." },
   rerollAll: { source: "game data", on: true, why: "Every card you won't take gets Reroll: each card can be rerolled once (wiki) and you keep the best card either way, so a reroll of any other card can only help this screen (expected best of the screen never drops; rerollBurn charges what the drawn card burns from later screens). The best card gets Reroll only when the average reroll at its rarity beats it by the minimum gain, else Take. Nico 2026-11-27: use all rerolls possible unless rerolling a good augment is estimated to be worse." },
+  pairCritFit: { source: "data", on: true, why: "A crit item from a measured augment -> item pattern (augmentItems: Jeweled Gauntlet -> Infinity Edge) needs the crit style among the champion's own buys (critShare at least 3%, kitFit's crit bar), unless ADAPt turns its AD into AP. The patterns are pooled over all champions of a damage kind: 50% of 'mixed' Jeweled Gauntlet holders build Infinity Edge, which put it in the path of 20 champions whose players almost never buy crit (Braum, Leona, Thresh, Taric, Lulu, Shen, Poppy...); in the archive 2 of 19 Gauntlet holders on those champions built it (59% on champions with 10%+ crit buys). 2026-12-07, Nico's Jeweled Gauntlet question." },
   swapsInPath: { source: "data", on: true, why: "A swap goes into the path itself, so Next and the parts to buy follow it: the item it clashes or substitutes with (or the last open one) drops out, and the swap takes the legendary slot its buyers usually buy it in (median slot, all champions, 30+ buyers in the archive's purchase timelines, all ten players), the items between it and the dropped one shifting a place. Already past that slot, it is the next buy. Nico asked for it 2026-11-28 (replace in the path, or push the rest back, whichever the reason supports)." },
   swapOwnAugment: { source: "data", on: true, why: "swapKeepsPulled keeps an open item another augment you took calls for; the swap's own augment calling for it counts only when that item is a confirmed pair of the augment (data/augment-items.json) that more holders follow than the swap, or an augment's weaker item blocks its strongest one. Practice game self-play 2026-11-30: Leona, Shen and Rell with Armored Impact kept Jak'Sho (one of Armored Impact's lean-in items) and Thornmail (its confirmed pair, 64% of holders vs 30%) stayed an option in 129 of 319 moments; Nico 2026-11-29: \"Armored impact makes sense with thornmail\"." },
   swapKeepsPulled: { source: "data", on: true, why: "An augment's swap that clashes or substitutes with nothing takes the last open slot whose item no other augment you took calls for (augment pairs, quests, converters, archive pulls); with none, it stays an option. Real replay 2026-11-28: Shen with Armored Impact lost Thornmail to an estimated Jak'Sho swap." },
@@ -1280,7 +1281,14 @@ export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit 
   // augmentItemsOwn: only an item the champion's own players build (no list: as before)
   const ownBuilt = (id: number) => !RULES.augmentItemsOwn.on || !champ?.bought?.length || k.boots.includes(ownedId(id)) || (k.recipes[ownedId(id)]?.[1] ?? 0) < 2000
     || champ.bought.some(([i]) => ownedId(i) === ownedId(id)) || !!styleItems?.has(ownedId(id));
-  const fitsPair = fitsPair0;
+  // pairCritFit: a pattern's crit item needs the crit style among the champion's own buys (critShare at least TYPE_MIN,
+  // kitFit's crit bar) unless ADAPt turns its AD into AP. The pooled pattern (Jeweled Gauntlet -> Infinity Edge, 50% of
+  // "mixed" holders) put Infinity Edge in 20 low-crit paths (Braum, Leona, Thresh, Taric, Lulu, Shen, Poppy...), where
+  // 2 of 19 archive holders build it (2026-12-07)
+  const critShare = champ?.critShare ?? champ?.styleShare?.crit;
+  const critFit = (id: number) => !RULES.pairCritFit.on || critShare == null || critShare >= TYPE_MIN || taken.includes(ADAPT)
+    || !(k.items[String(id)] ?? []).includes("crit");
+  const fitsPair = (x: AugmentItem) => fitsPair0(x) && critFit(x.item);
   const extra: Situational[] = RULES.augmentItems.on
     ? [...AUGMENT_ITEMS]
         .sort((x, y) => y.rate - x.rate)
@@ -1300,7 +1308,7 @@ export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit 
     for (const a of taken)
       for (const [i, v] of Object.entries(AUGMENT_SHIFT[String(a)] ?? {})) {
         const id = Number(i);
-        if (known.has(id) || skip.has(id) || !k.recipes[id] || k.boots.includes(id) || !fits(id) || !ownBuilt(id)) continue;
+        if (known.has(id) || skip.has(id) || !k.recipes[id] || k.boots.includes(id) || !fits(id) || !ownBuilt(id) || !critFit(id)) continue;
         const sh = shiftOf(taken, id);
         if (sh.build >= SHIFT_SWAP_MIN && !cand.has(id)) cand.set(id, { pull: sh.build, by: a, sure: shiftSure(v, 0) });
       }
@@ -3393,6 +3401,11 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     if (it.aug && RULES.questItems.on && taken.some((a) => QUEST_ITEMS[a]?.includes(ownedId(id))) && !questLive.has(ownedId(id))) continue;
     // an augment's swap must fit the kit too (kitFit: Manamune with ADAPt on Katarina, who has no mana)
     if (it.aug && !it.proven && !it.kit && !kitFit(id)) { applied("kitFit"); continue; }
+    // pairCritFit: a crit item an augment's pattern or pull names needs the champion's own crit buys (rule text)
+    if (it.aug && !it.proven && !it.kit && RULES.pairCritFit.on && (k?.items[String(id)] ?? []).includes("crit") && !taken.includes(ADAPT)) {
+      const cs = champ0?.critShare ?? champ0?.styleShare?.crit;
+      if (cs != null && cs < TYPE_MIN) { applied("pairCritFit"); continue; }
+    }
     // defensive boots that cost this champion damage even against their best case stay an option (bootsTradeoff)
     const bootsLoss = RULES.bootsTradeoff.on && !it.aug && (id === MERCURY || id === STEELCAPS) && (bootsCost(game.champ, id) ?? 0) <= -1;
     // the boots keep their swap slot: a freed slot would let a second defensive item replace a damage legendary,

@@ -2518,6 +2518,14 @@ void PlanRun::swap_list() {
       applied("kitFit");
       continue;
     }
+    // pairCritFit: a crit item an augment's pattern or pull names needs the champion's own crit buys
+    if (isAug && !proven && !kit && rule("pairCritFit") && k.truthy() && has_str(tags(id), "crit") && !taken_has(ADAPT)) {
+      const Val cs = js::coalesce(champ0.get("critShare"), champ0.get("styleShare").get("crit"));
+      if (!cs.nullish() && cs.num() < TYPE_MIN) {
+        applied("pairCritFit");
+        continue;
+      }
+    }
     // defensive boots that cost this champion damage even against their best case stay an option (bootsTradeoff)
     bool bootsLoss = false;
     if (rule("bootsTradeoff") && !isAug && (id == MERCURY || id == STEELCAPS)) {
