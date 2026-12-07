@@ -336,3 +336,45 @@ describe("recommended card path (Nico 2026-12-04: popular but not good gives way
     }
   });
 });
+
+describe("items that transform (best-items sweep 2026-12-07: Tear items were on none of 132 champions' lists)", () => {
+  const TEAR = [3003, 3004, 3119];
+  const listed = (p: NonNullable<ReturnType<typeof championPage>>) => {
+    const c = p.core[0];
+    return new Set([...c.items, ...(c.full ?? []), ...(c.later ?? [])].map((x) => (typeof x === "number" ? x : x.items[0]) % 10000));
+  };
+
+  it("folds a transformed item into the item bought from the game's item data, as the build engine does", async () => {
+    const { TRANSFORMED_FROM } = await import("@/lib/engine/build-engine");
+    const { boughtForm } = await import("@/lib/card-score");
+    const { transformsInto } = await import("@/lib/items");
+    const fromData = (await import("@/data/item-transforms.json")).default as Record<string, number>;
+    // web/scripts/fetch_item_groups.py writes it from the game's specialRecipe; the engine's hand list must match it
+    expect(Object.fromEntries(Object.entries(TRANSFORMED_FROM).map(([k, v]) => [k, v]))).toEqual(fromData);
+    for (const [to, from] of Object.entries(fromData)) {
+      expect(boughtForm(Number(to))).toBe(from);
+      expect(boughtForm(220000 + Number(to))).toBe(from);
+    }
+    expect(transformsInto(3003)).toBe(3040);
+  });
+
+  it("scores Archangel's Staff, Manamune and Winter's Approach from their real games", () => {
+    const p = championPage("Ryze")!;
+    for (const i of TEAR) expect(p.items.find((r) => r.items[0] % 10000 === i)?.deepScore).toBeTypeOf("number");
+  });
+
+  it("lists a Tear item the champion's players build heavily: Kassadin's (85% of games) and Veigar's (45%) Archangel's", () => {
+    for (const a of ["Kassadin", "Veigar"]) expect(listed(championPage(a)!).has(3003)).toBe(true);
+  });
+
+  it("never lists one under the own-item bar (1,000 games and 0.5% of the champion's games)", () => {
+    for (const a of ["Kassadin", "Veigar", "Ezreal", "Zilean", "MissFortune"]) {
+      const p = championPage(a)!;
+      for (const r of p.core[0].later ?? []) {
+        if (!TEAR.includes(r.items[0] % 10000)) continue;
+        expect(r.games ?? 0).toBeGreaterThanOrEqual(1000);
+        expect(r.pickRate).toBeGreaterThanOrEqual(0.005);
+      }
+    }
+  });
+});

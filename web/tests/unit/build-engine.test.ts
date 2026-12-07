@@ -79,8 +79,7 @@ import {
   minutesLeft,
   consumablePick,
   CONVERTER_TIMING,
-  CONVERTER_FLIPS,
-} from "@/lib/engine/build-engine";
+  CONVERTER_FLIPS, AUGMENT_OPENS } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 
 const icon = (id: number) => `/icons/items/${220000 + id}.png`;
@@ -600,6 +599,32 @@ describe("build engine", () => {
     expect(run([2083, 1237]).tips.some((t) => t.kind === "sell" && t.item === 3100)).toBe(true);
   }, 60_000);
 
+  it("a tank build stays tank for an item an augment opens (tankConverter on augmentOpens: Ethereal Weapon on Zac)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    // archive replay 2026-12-06: the pull search's Ethereal Weapon -> Blade of the Ruined King reached Zac's path at 3 minutes
+    const game = { champ: "Zac", items: [1011, 1011], level: 5, gold: 903, t: 180, dead: false,
+      allies: ["Fiddlesticks", "Nocturne", "Yasuo", "Ahri"].map((c) => ({ champ: c, level: 5 })),
+      enemies: [["Maokai", [1011, 3070, 3801]], ["Draven", [1001, 6676]], ["Aurora", [3802, 1052, 1052]], ["Nautilus", [1033, 3119, 1001]], ["Renata", [3114, 3070, 1001, 3113]]].map(([c, items]) => ({ champ: c as string, items: items as number[], level: 5 })) };
+    const p = plan({ champ: champs.find((x) => x.id === "Zac")!, kinds: k, picks: p0, fit: null, game, taken: [1029] });
+    expect(p.path.map((x) => itemId(x.icon) % 10000)).not.toContain(3153);
+    expect(p.rules).toContain("tankConverter");
+  }, 60_000);
+
+  it("a high-health team gets the champion's own %-health counter even unfiled, with a slot once all is core (hpCounters, swapCoreFallback: Lux)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    // Nico's Lux game 2026-12-06: Blackfire bought first (all core after that), enemy health ~36% over a typical team
+    const e = (champ: string, items: number[]) => ({ champ, items, level: 12 });
+    const game = { champ: "Lux", items: [2503, 3147, 2508, 3112, 3008], level: 12, gold: 750, t: 577, dead: false,
+      allies: ["Udyr", "Morgana", "Maokai", "MonkeyKing"].map((c) => ({ champ: c, level: 12 })),
+      enemies: [e("Kaisa", [6668]), e("TahmKench", [3084, 3070, 3111, 3083]), e("Thresh", [3084, 3121, 3158, 1033, 1033]), e("Shen", [3084, 1001, 3748]), e("Sett", [2031, 3111, 6631, 2501])] };
+    const p = plan({ champ: champs.find((x) => x.id === "Lux")!, kinds: k, picks: p0, fit: null, game, taken: [1388, 3051, 1105] });
+    expect(p.swaps.some((w) => itemId(w.item.icon) % 10000 === 6653 && w.kind === "proven" && w.replaces)).toBe(true);
+    expect(p.path.map((x) => itemId(x.icon) % 10000)).toContain(6653);
+    expect(p.rules).toContain("swapCoreFallback");
+  }, 60_000);
+
   it("no sell tip on a support item of the champion's own enchanter style (sellMismatch: Senna's Moonstone Renewer)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
@@ -793,6 +818,17 @@ describe("build engine", () => {
     expect(path([1029])).toContain(3100);
     expect(go([1029]).rules).toContain("augmentItemsEarly");
     expect(path([1029])).not.toContain(2510); // not Dusk and Dawn
+  }, 30_000);
+
+  it("an augment opening that names a turned form opens the item you buy (Juiced: Muramana -> Manamune on Akshan)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const go = (id: string, taken: number[]) => plan({ champ: champs.find((x) => x.id === id)!, kinds: k, picks: p0, fit: null, game: { champ: id, items: [] }, taken });
+    const path = (id: string, taken: number[]) => go(id, taken).path.map((x) => itemId(x.icon));
+    expect(AUGMENT_OPENS["2016"]?.akshan?.item).toBe(3004);
+    expect(path("Akshan", [])).not.toContain(3004);
+    expect(path("Akshan", [2016])).toContain(3004);
+    expect(go("Akshan", [2016]).rules).toContain("augmentOpens");
   }, 30_000);
 
   it("a style vote that can't make a plan doesn't block a niche build; owned boots and items stay in the new build", async () => {

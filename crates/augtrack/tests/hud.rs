@@ -97,3 +97,22 @@ fn an_earlier_rounds_pick_is_never_replaced() {
     t.hud(2, OTHER);
     assert_eq!(t.picked, vec![JEWELED, 3086]);
 }
+
+#[test]
+fn an_empty_slot_fills_before_a_back_to_back_rounds_pick_is_replaced() {
+    // Yuumi 2026-12-07 (game 5693608525): two rounds at level 15 within 90 s; the first was marked, the second missed.
+    // The HUD then shows 2 filled slots past the earlier picks: the new icon is the second round's pick.
+    let mut t = Tracker::new();
+    round(&mut t);
+    t.restore(vec![3051, JEWELED], 2);
+    t.events.clear();
+    t.hud(3, BASICS);
+    assert_eq!(t.picked, vec![3051, JEWELED, BASICS]);
+    assert_eq!(
+        t.events,
+        vec![Event::Hud {
+            pick: BASICS,
+            replaced: None
+        }]
+    );
+}

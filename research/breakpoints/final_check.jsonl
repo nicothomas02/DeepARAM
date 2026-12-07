@@ -1,0 +1,164 @@
+{"aug": "1020", "champ": "orianna", "item": 2504, "slot": 2, "vs": 4645, "fam": "pull", "none": 0.17, "with": 0.47, "need": 1.2, "shift": 0.3, "ok": false, "beaten": []}
+{"aug": "1013", "champ": "naafiri", "item": 2502, "slot": 5, "vs": 6699, "fam": "pull", "none": -3.3, "with": 5.53, "need": 4.98, "shift": 8.83, "ok": true, "beaten": []}
+{"aug": "1029", "champ": "nidalee", "item": 3100, "slot": 2, "vs": 4645, "fam": "pull", "none": 0.33, "with": 4.2, "need": 2.28, "shift": 3.87, "ok": false, "beaten": [[6653, -12.43, 0.96]]}
+{"aug": "1029", "champ": "kayn", "item": 3153, "slot": 3, "vs": 2517, "fam": "wide", "none": -0.32, "with": 13.85, "need": 6.08, "shift": 14.17, "ok": false, "beaten": [[6698, -3.75, 0.93]]}
+{"aug": "1030", "champ": "zilean", "item": 3135, "slot": 4, "vs": 3089, "fam": "pull", "skip": "path differs"}
+{"aug": "1029", "champ": "annie", "item": 3115, "slot": 5, "vs": 4646, "fam": "pull", "none": 0.6, "with": 3.12, "need": 1.0, "shift": 2.52, "ok": false, "beaten": [[2503, -3.92, 0.26], [3040, -2.15, 0.32], [3137, -1.43, 0.22]]}
+{"aug": "1047", "champ": "garen", "item": 3072, "slot": 5, "vs": 6676, "fam": "pull", "skip": "path differs"}
+{"aug": "1048", "champ": "irelia", "item": 123430, "slot": 4, "vs": 2517, "fam": "wide", "skip": "path differs"}
+{"aug": "1048", "champ": "pantheon", "item": 3031, "slot": 4, "vs": 2517, "fam": "pull", "skip": "path differs"}
+{"aug": "1048", "champ": "zed", "item": 3031, "slot": 4, "vs": 6699, "fam": "wide", "skip": "path differs"}
+{"aug": "1041", "champ": "ambessa", "item": 2501, "slot": 5, "vs": 6692, "fam": "pull", "none": -7.38, "with": 2.12, "need": 2.26, "shift": 9.5, "ok": false, "beaten": []}
+{"aug": "1054", "champ": "teemo", "item": 3115, "slot": 4, "vs": 4645, "fam": "pull", "none": 1.0, "with": 2.8, "need": 2.88, "shift": 1.8, "ok": false, "beaten": []}
+{"aug": "1029", "champ": "smolder", "item": 3153, "slot": 2, "vs": 3031, "fam": "pull", "none": 4.7, "with": 9.95, "need": 1.78, "shift": 5.25, "ok": true, "beaten": []}
+{"aug": "1056", "champ": "neeko", "item": 3040, "slot": 2, "vs": 4645, "fam": "pull", "none": 8.07, "with": 10.28, "need": 3.72, "shift": 2.21, "ok": false, "beaten": []}
+{"aug": "1057", "champ": "aurelionsol", "item": 3190, "slot": 5, "vs": 4645, "fam": "pull", "none": -4.75, "with": -2.35, "need": 1.0, "shift": 2.4, "ok": false, "beaten": []}
+{"aug": "1054", "champ": "evelynn", "item": 3115, "slot": 5, "vs": 3135, "fam": "pull", "none": -0.8, "with": 1.5, "need": 1.4, "shift": 2.3, "ok": false, "beaten": [[6653, -2.73, 0.56]]}
+{"aug": "1057", "champ": "neeko", "item": 3190, "slot": 2, "vs": 4645, "fam": "pull", "none": 0.53, "with": 2.7, "need": 2.44, "shift": 2.17, "ok": false, "beaten": []}
+{"aug": "1056", "champ": "fizz", "item": 3040, "slot": 2, "vs": 4645, "fam": "pull", "none": 0.45, "with": 7.8, "need": 1.48, "shift": 7.35, "ok": true, "beaten": []}
+{"aug": "1030", "champ": "ashe", "item": 3135, "slot": 3, "vs": 4628, "fam": "pull", "none": -1.75, "with": 1.68, "need": 1.56, "shift": 3.43, "ok": false, "beaten": [[2503, -6.1, 0.69], [3115, -5.67, 1.06], [4646, -4.03, 1.28], [6653, -32.8, 1.16], [3100, -9.3, 1.29], [6655, -9.05, 0.79], [3124, -6.58, 1.84]]}
+{"aug": "1087", "champ": "teemo", "item": 3124, "slot": 5, "vs": 2503, "fam": "pull", "skip": "path differs"}
+{"aug": "1058", "champ": "ekko", "item": 2503, "slot": 2, "vs": 4645, "fam": "wide", "none": 2.65, "with": 17.75, "need": 2.2, "shift": 15.1, "ok": false, "beaten": [[6655, -2.5, 0.54], [3040, -2.45, 0.23]]}
+{"aug": "1087", "champ": "caitlyn", "item": 3153, "slot": 2, "vs": 3031, "fam": "pull", "none": 15.22, "with": 35.25, "need": 5.68, "shift": 20.03, "ok": true, "beaten": []}
+{"aug": "1118", "champ": "senna", "item": 123430, "slot": 3, "vs": 2526, "fam": "crit", "none": 45.2, "with": 83.35, "need": 2.12, "shift": 38.15, "ok": false, "beaten": []}
+{"aug": "1087", "champ": "jinx", "item": 3153, "slot": 2, "vs": 3085, "fam": "pull", "none": 19.12, "with": 40.98, "need": 3.24, "shift": 21.86, "ok": true, "beaten": []}
+{"aug": "1088", "champ": "evelynn", "item": 3118, "slot": 2, "vs": 4645, "fam": "pull", "none": 1.7, "with": 5.58, "need": 1.0, "shift": 3.88, "ok": false, "beaten": [[6653, -3.52, 0.51]]}
+{"aug": "1152", "champ": "belveth", "item": 3084, "slot": 3, "vs": 6333, "fam": "pull", "skip": "path differs"}
+{"aug": "1115", "champ": "gwen", "item": 3124, "slot": 2, "vs": 4645, "fam": "pull", "none": -3.85, "with": 5.9, "need": 1.64, "shift": 9.75, "ok": false, "beaten": [[6653, -5.9, 0.82]]}
+{"aug": "1152", "champ": "monkeyking", "item": 3084, "slot": 2, "vs": 6333, "fam": "pull", "none": 0.55, "with": 10.07, "need": 1.0, "shift": 9.52, "ok": true, "beaten": []}
+{"aug": "1129", "champ": "leblanc", "item": 2510, "slot": 4, "vs": 4646, "fam": "wide", "none": -1.62, "with": 5.6, "need": 2.74, "shift": 7.22, "ok": false, "beaten": [[3135, -2.35, 0.85]]}
+{"aug": "1152", "champ": "tryndamere", "item": 3084, "slot": 2, "vs": 2512, "fam": "pull", "none": 8.2, "with": 19.1, "need": 5.54, "shift": 10.9, "ok": true, "beaten": []}
+{"aug": "1205", "champ": "karma", "item": 3042, "slot": 4, "vs": 123430, "fam": "pull", "none": 1.4, "with": 6.78, "need": 1.32, "shift": 5.38, "ok": true, "beaten": []}
+{"aug": "1181", "champ": "renekton", "item": 3084, "slot": 2, "vs": 6333, "fam": "pull", "none": -1.47, "with": 4.03, "need": 1.0, "shift": 5.5, "ok": true, "beaten": []}
+{"aug": "1134", "champ": "lucian", "item": 6333, "slot": 4, "vs": 6696, "fam": "pull", "none": 2.85, "with": 6.9, "need": 2.52, "shift": 4.05, "ok": true, "beaten": []}
+{"aug": "1225", "champ": "caitlyn", "item": 3153, "slot": 4, "vs": 3032, "fam": "pull", "none": 1.8, "with": 4.38, "need": 3.58, "shift": 2.58, "ok": false, "beaten": []}
+{"aug": "1225", "champ": "rammus", "item": 3153, "slot": 3, "vs": 3083, "fam": "pull", "none": -4.65, "with": -4.47, "need": 1.0, "shift": 0.18, "ok": false, "beaten": []}
+{"aug": "1311", "champ": "evelynn", "item": 3040, "slot": 3, "vs": 4645, "fam": "pull", "skip": "path differs"}
+{"aug": "1180", "champ": "sylas", "item": 3089, "slot": 2, "vs": 123430, "fam": "pull", "none": -6.03, "with": 3.23, "need": 1.14, "shift": 9.26, "ok": true, "beaten": []}
+{"aug": "1308", "champ": "mordekaiser", "item": 4645, "slot": 5, "vs": 3115, "fam": "pull", "none": 4.12, "with": 4.78, "need": 2.24, "shift": 0.66, "ok": false, "beaten": []}
+{"aug": "1311", "champ": "tahmkench", "item": 3040, "slot": 2, "vs": 3083, "fam": "wide", "none": -1.15, "with": 10.8, "need": 2.28, "shift": 11.95, "ok": true, "beaten": []}
+{"aug": "1205", "champ": "zeri", "item": 3302, "slot": 3, "vs": 3031, "fam": "plain", "none": -13.75, "with": 9.6, "need": 1.34, "shift": 23.35, "ok": false, "beaten": [[3153, -26.35, 0.48], [3748, -7.7, 0.57]]}
+{"aug": "1311", "champ": "ziggs", "item": 6657, "slot": 2, "vs": 6653, "fam": "pull", "none": -13.55, "with": -11.53, "need": 1.0, "shift": 2.02, "ok": false, "beaten": []}
+{"aug": "1311", "champ": "khazix", "item": 3042, "slot": 2, "vs": 6699, "fam": "wide", "none": 12.38, "with": 30.07, "need": 1.86, "shift": 17.69, "ok": true, "beaten": []}
+{"aug": "1333", "champ": "rell", "item": 2517, "slot": 2, "vs": 3083, "fam": "pull", "none": -4.25, "with": -5.42, "need": 1.0, "shift": -1.17, "ok": false, "beaten": []}
+{"aug": "1324", "champ": "yuumi", "item": 3190, "slot": 2, "vs": 2526, "fam": "pull", "none": 33.73, "with": 55.77, "need": 2.42, "shift": 22.04, "ok": false, "beaten": []}
+{"aug": "1353", "champ": "irelia", "item": 3084, "slot": 3, "vs": 2517, "fam": "pull", "none": 4.58, "with": 9.45, "need": 1.26, "shift": 4.87, "ok": true, "beaten": []}
+{"aug": "1349", "champ": "jax", "item": 2503, "slot": 2, "vs": 3153, "fam": "wide", "none": -21.45, "with": 18.57, "need": 4.44, "shift": 40.02, "ok": true, "beaten": []}
+{"aug": "1311", "champ": "nasus", "item": 6657, "slot": 3, "vs": 3116, "fam": "pull", "none": 0.23, "with": 2.67, "need": 1.32, "shift": 2.44, "ok": false, "beaten": [[3135, -5.05, 0.69], [6655, -3.0, 0.7], [8010, -2.83, 0.65], [3040, -9.03, 0.61], [3137, -6.42, 0.4], [4633, -5.2, 0.7], [2510, -5.25, 0.8], [3100, -1.95, 0.48], [4629, -4.53, 1.19]]}
+{"aug": "1388", "champ": "diana", "item": 6653, "slot": 5, "vs": 2510, "fam": "pull", "none": 3.67, "with": 11.95, "need": 3.34, "shift": 8.28, "ok": true, "beaten": []}
+{"aug": "1996", "champ": "akali", "item": 3100, "slot": 2, "vs": 4645, "fam": "pull", "none": -4.97, "with": 6.92, "need": 1.8, "shift": 11.89, "ok": true, "beaten": []}
+{"aug": "1996", "champ": "fiddlesticks", "item": 2510, "slot": 2, "vs": 6653, "fam": "pull", "none": -5.25, "with": 2.65, "need": 1.18, "shift": 7.9, "ok": true, "beaten": []}
+{"aug": "1996", "champ": "belveth", "item": 3078, "slot": 2, "vs": 6333, "fam": "pull", "none": -3.27, "with": 24.32, "need": 2.4, "shift": 27.59, "ok": true, "beaten": []}
+{"aug": "1996", "champ": "reksai", "item": 3078, "slot": 3, "vs": 2502, "fam": "pull", "skip": "path differs"}
+{"aug": "1996", "champ": "jhin", "item": 3078, "slot": 2, "vs": 3031, "fam": "pull", "none": 1.75, "with": 11.32, "need": 2.08, "shift": 9.57, "ok": true, "beaten": []}
+{"aug": "1996", "champ": "nasus", "item": 6662, "slot": 3, "vs": 3116, "fam": "pull", "none": 9.05, "with": 22.45, "need": 1.36, "shift": 13.4, "ok": true, "beaten": []}
+{"aug": "1996", "champ": "sion", "item": 6662, "slot": 2, "vs": 2502, "fam": "pull", "none": -1.65, "with": 2.0, "need": 1.0, "shift": 3.65, "ok": true, "beaten": []}
+{"aug": "1996", "champ": "leesin", "item": 3078, "slot": 2, "vs": 6333, "fam": "pull", "none": 2.75, "with": 14.25, "need": 1.76, "shift": 11.5, "ok": false, "beaten": [[3153, -5.05, 0.7]]}
+{"aug": "2010", "champ": "sivir", "item": 3302, "slot": 5, "vs": 6675, "fam": "wide", "skip": "path differs"}
+{"aug": "1996", "champ": "veigar", "item": 2510, "slot": 2, "vs": 3003, "fam": "pull", "none": -6.2, "with": 4.53, "need": 1.0, "shift": 10.73, "ok": true, "beaten": []}
+{"aug": "2016", "champ": "kaisa", "item": 3040, "slot": 4, "vs": 4645, "fam": "pull", "skip": "path differs"}
+{"aug": "1996", "champ": "zed", "item": 3078, "slot": 3, "vs": 6699, "fam": "wide", "none": 3.43, "with": 24.25, "need": 3.1, "shift": 20.82, "ok": true, "beaten": []}
+{"aug": "2016", "champ": "ekko", "item": 3040, "slot": 2, "vs": 4645, "fam": "wide", "none": 1.22, "with": 10.0, "need": 3.74, "shift": 8.78, "ok": true, "beaten": []}
+{"aug": "2010", "champ": "ezreal", "item": 3085, "slot": 3, "vs": 3161, "fam": "pull", "none": -0.78, "with": 2.7, "need": 1.86, "shift": 3.48, "ok": false, "beaten": [[3153, -8.88, 0.39], [3036, -6.15, 0.18], [3074, -3.8, 0.35]]}
+{"aug": "2016", "champ": "nilah", "item": 3042, "slot": 2, "vs": 3031, "fam": "pull", "none": -6.4, "with": 5.47, "need": 1.04, "shift": 11.87, "ok": false, "beaten": [[3153, -16.48, 0.98], [3074, -3.57, 0.98]]}
+{"aug": "2018", "champ": "ryze", "item": 3115, "slot": 3, "vs": 3089, "fam": "pull", "none": -2.02, "with": 3.48, "need": 1.0, "shift": 5.5, "ok": true, "beaten": []}
+{"aug": "2077", "champ": "syndra", "item": 3065, "slot": 2, "vs": 4645, "fam": "pull", "none": 1.12, "with": 2.45, "need": 1.0, "shift": 1.33, "ok": true, "beaten": []}
+{"aug": "2062", "champ": "mordekaiser", "item": 3089, "slot": 5, "vs": 3115, "fam": "pull", "none": 1.9, "with": 6.38, "need": 2.48, "shift": 4.48, "ok": false, "beaten": [[3135, -5.67, 1.21], [2503, -10.25, 1.27]]}
+{"aug": "2016", "champ": "zaahen", "item": 3042, "slot": 2, "vs": 6333, "fam": "pull", "none": 0.38, "with": 5.38, "need": 3.0, "shift": 5.0, "ok": false, "beaten": [[6631, -2.83, 0.84], [3153, -6.97, 1.28], [6698, -3.17, 0.52]]}
+{"aug": "2133", "champ": "janna", "item": 3085, "slot": 3, "vs": 2526, "fam": "pull", "skip": "path differs"}
+{"aug": "2140", "champ": "belveth", "item": 3074, "slot": 3, "vs": 6333, "fam": "pull", "skip": "path differs"}
+{"aug": "3016", "champ": "vi", "item": 3124, "slot": 2, "vs": 6676, "fam": "wide", "none": 0.92, "with": 10.75, "need": 1.98, "shift": 9.83, "ok": true, "beaten": []}
+{"aug": "3058", "champ": "sivir", "item": 3124, "slot": 3, "vs": 3031, "fam": "wide", "skip": "path differs"}
+{"aug": "3078", "champ": "braum", "item": 2517, "slot": 2, "vs": 3083, "fam": "pull", "none": -2.88, "with": -2.3, "need": 3.66, "shift": 0.58, "ok": false, "beaten": []}
+{"aug": "2018", "champ": "karthus", "item": 3115, "slot": 3, "vs": 4645, "fam": "pull", "none": -3.0, "with": 2.17, "need": 1.0, "shift": 5.17, "ok": false, "beaten": [[3137, -2.55, 0.19], [3116, -12.8, 0.18]]}
+{"aug": "3094", "champ": "brand", "item": 3084, "slot": 2, "vs": 6653, "fam": "pull", "none": -5.08, "with": -3.08, "need": 2.32, "shift": 2.0, "ok": false, "beaten": []}
+{"aug": "3129", "champ": "tryndamere", "item": 3084, "slot": 5, "vs": 6675, "fam": "pull", "none": 1.73, "with": 1.72, "need": 1.02, "shift": -0.01, "ok": false, "beaten": []}
+{"aug": "3131", "champ": "rell", "item": 3036, "slot": 4, "vs": 2502, "fam": "pull", "skip": "path differs"}
+{"aug": "2123", "champ": "skarner", "item": 3042, "slot": 3, "vs": 2502, "fam": "pull", "none": -1.3, "with": 1.82, "need": 1.48, "shift": 3.12, "ok": true, "beaten": []}
+{"aug": "3150", "champ": "mordekaiser", "item": 4646, "slot": 3, "vs": 6653, "fam": "wide", "none": -13.35, "with": -2.1, "need": 2.36, "shift": 11.25, "ok": false, "beaten": []}
+{"aug": "3094", "champ": "mordekaiser", "item": 3084, "slot": 5, "vs": 3115, "fam": "pull", "none": 1.15, "with": 5.22, "need": 2.66, "shift": 4.07, "ok": true, "beaten": []}
+{"aug": "3150", "champ": "heimerdinger", "item": 4646, "slot": 5, "vs": 4645, "fam": "pull", "none": -1.57, "with": 2.85, "need": 1.08, "shift": 4.42, "ok": false, "beaten": [[3135, -1.43, 0.21]]}
+{"aug": "3150", "champ": "velkoz", "item": 4646, "slot": 4, "vs": 6655, "fam": "wide", "none": -3.52, "with": 7.4, "need": 1.9, "shift": 10.92, "ok": false, "beaten": [[6653, -2.42, 0.53]]}
+{"aug": "2107", "champ": "sett", "item": 6610, "slot": 5, "vs": 3053, "fam": "pull", "none": 0.38, "with": 3.57, "need": 2.92, "shift": 3.19, "ok": false, "beaten": [[2517, -8.5, 0.3], [3748, -6.35, 0.62], [3036, -12.22, 1.07], [3161, -5.12, 1.11], [6631, -4.38, 0.74], [3033, -1.23, 0.26], [3071, -4.92, 0.69], [6694, -9.5, 0.8], [6698, -6.53, 0.91]]}
+{"aug": "1018", "champ": "sylas", "item": 3065, "slot": 3, "vs": 123430, "fam": "pull", "skip": "path differs"}
+{"aug": "1029", "champ": "akali", "item": 3100, "slot": 5, "vs": 4646, "fam": "pull", "skip": "path differs"}
+{"aug": "1029", "champ": "shaco", "item": 3115, "slot": 4, "vs": 3089, "fam": "pull", "skip": "path differs"}
+{"aug": "1013", "champ": "leesin", "item": 2502, "slot": 5, "vs": 6692, "fam": "pull", "none": -6.67, "with": -2.02, "need": 1.96, "shift": 4.65, "ok": false, "beaten": []}
+{"aug": "1030", "champ": "xerath", "item": 3118, "slot": 5, "vs": 4628, "fam": "pull", "skip": "path differs"}
+{"aug": "1029", "champ": "karthus", "item": 2510, "slot": 2, "vs": 6653, "fam": "pull", "none": -10.57, "with": -9.38, "need": 1.0, "shift": 1.19, "ok": false, "beaten": []}
+{"aug": "1037", "champ": "seraphine", "item": 3107, "slot": 3, "vs": 3116, "fam": "pull", "none": 31.73, "with": 36.8, "need": 1.54, "shift": 5.07, "ok": false, "beaten": []}
+{"aug": "1046", "champ": "mordekaiser", "item": 4645, "slot": 5, "vs": 3115, "fam": "pull", "none": 4.12, "with": 4.75, "need": 2.6, "shift": 0.63, "ok": false, "beaten": []}
+{"aug": "1048", "champ": "hecarim", "item": 123430, "slot": 4, "vs": 6333, "fam": "plain", "none": -9.57, "with": 0.45, "need": 2.9, "shift": 10.02, "ok": false, "beaten": []}
+{"aug": "1048", "champ": "yorick", "item": 3031, "slot": 3, "vs": 6610, "fam": "pull", "skip": "path differs"}
+{"aug": "1029", "champ": "zed", "item": 3153, "slot": 3, "vs": 6699, "fam": "wide", "none": 12.88, "with": 38.58, "need": 4.7, "shift": 25.7, "ok": true, "beaten": []}
+{"aug": "1029", "champ": "naafiri", "item": 3153, "slot": 2, "vs": 6696, "fam": "pull", "none": 12.7, "with": 33.35, "need": 4.82, "shift": 20.65, "ok": true, "beaten": []}
+{"aug": "1056", "champ": "ezreal", "item": 3121, "slot": 3, "vs": 3161, "fam": "pull", "none": 0.42, "with": 2.85, "need": 2.34, "shift": 2.43, "ok": true, "beaten": []}
+{"aug": "1054", "champ": "cassiopeia", "item": 2510, "slot": 5, "vs": 3089, "fam": "pull", "none": -1.57, "with": 2.15, "need": 1.62, "shift": 3.72, "ok": false, "beaten": [[123430, -2.85, 0.37]]}
+{"aug": "1056", "champ": "zyra", "item": 3040, "slot": 5, "vs": 3089, "fam": "pull", "none": 4.97, "with": 6.72, "need": 1.56, "shift": 1.75, "ok": false, "beaten": []}
+{"aug": "1054", "champ": "nidalee", "item": 2510, "slot": 3, "vs": 3089, "fam": "wide", "none": 0.65, "with": 5.6, "need": 1.52, "shift": 4.95, "ok": false, "beaten": [[6653, -7.67, 1.22]]}
+{"aug": "1048", "champ": "naafiri", "item": 3031, "slot": 3, "vs": 6333, "fam": "pull", "none": -2.92, "with": 2.92, "need": 2.88, "shift": 5.84, "ok": false, "beaten": [[6694, -4.62, 0.93], [3036, -14.23, 0.78], [3033, -3.35, 0.31], [6698, -13.12, 0.46], [3153, -5.92, 0.52], [3042, -3.2, 0.81], [3074, -9.95, 0.73]]}
+{"aug": "1057", "champ": "maokai", "item": 3190, "slot": 2, "vs": 6653, "fam": "pull", "none": 4.72, "with": 4.83, "need": 1.02, "shift": 0.11, "ok": false, "beaten": []}
+{"aug": "1058", "champ": "ambessa", "item": 3153, "slot": 5, "vs": 6692, "fam": "pull", "none": -5.35, "with": -0.12, "need": 6.72, "shift": 5.23, "ok": false, "beaten": []}
+{"aug": "1087", "champ": "jarvaniv", "item": 3153, "slot": 2, "vs": 6696, "fam": "pull", "none": 17.57, "with": 33.58, "need": 2.98, "shift": 16.01, "ok": false, "beaten": []}
+{"aug": "1087", "champ": "aphelios", "item": 3153, "slot": 2, "vs": 3031, "fam": "pull", "none": 5.6, "with": 19.18, "need": 5.64, "shift": 13.58, "ok": true, "beaten": []}
+{"aug": "1056", "champ": "nasus", "item": 6657, "slot": 3, "vs": 3116, "fam": "pull", "none": 0.23, "with": 3.85, "need": 1.0, "shift": 3.62, "ok": false, "beaten": [[3135, -4.28, 1.1], [6655, -2.4, 1.04], [8010, -1.9, 0.74], [3040, -9.05, 0.45], [3137, -6.95, 0.78], [4633, -5.35, 0.93], [2510, -5.72, 0.6], [3100, -2.88, 0.25], [4629, -4.75, 0.22], [3115, -1.55, 0.71], [3118, -1.6, 0.42], [4628, -2.95, 0.5]]}
+{"aug": "1118", "champ": "nidalee", "item": 123430, "slot": 5, "vs": 4646, "fam": "crit", "skip": "path differs"}
+{"aug": "1115", "champ": "camille", "item": 3124, "slot": 5, "vs": 6610, "fam": "pull", "none": -4.42, "with": 0.57, "need": 2.44, "shift": 4.99, "ok": false, "beaten": []}
+{"aug": "1134", "champ": "jinx", "item": 6333, "slot": 4, "vs": 3085, "fam": "pull", "skip": "path differs"}
+{"aug": "1136", "champ": "heimerdinger", "item": 4633, "slot": 2, "vs": 6653, "fam": "pull", "none": -13.97, "with": -12.3, "need": 1.26, "shift": 1.67, "ok": false, "beaten": []}
+{"aug": "1087", "champ": "sivir", "item": 3153, "slot": 2, "vs": 3031, "fam": "pull", "none": 21.9, "with": 49.95, "need": 4.4, "shift": 28.05, "ok": true, "beaten": []}
+{"aug": "1152", "champ": "kayn", "item": 3084, "slot": 2, "vs": 6696, "fam": "pull", "none": -5.65, "with": 3.88, "need": 1.54, "shift": 9.53, "ok": true, "beaten": []}
+{"aug": "1180", "champ": "seraphine", "item": 6655, "slot": 5, "vs": 3089, "fam": "pull", "none": -6.22, "with": -7.17, "need": 1.0, "shift": -0.95, "ok": false, "beaten": []}
+{"aug": "1129", "champ": "jax", "item": 3115, "slot": 3, "vs": 6333, "fam": "pull", "none": 2.3, "with": 9.0, "need": 1.58, "shift": 6.7, "ok": true, "beaten": []}
+{"aug": "1087", "champ": "zaahen", "item": 3153, "slot": 3, "vs": 2517, "fam": "pull", "none": 15.15, "with": 31.62, "need": 2.32, "shift": 16.47, "ok": true, "beaten": []}
+{"aug": "1205", "champ": "veigar", "item": 3161, "slot": 3, "vs": 3003, "fam": "plain", "skip": "path differs"}
+{"aug": "1205", "champ": "heimerdinger", "item": 3146, "slot": 2, "vs": 6653, "fam": "pull", "none": -16.82, "with": -12.0, "need": 1.5, "shift": 4.82, "ok": false, "beaten": []}
+{"aug": "1152", "champ": "swain", "item": 3084, "slot": 2, "vs": 3116, "fam": "pull", "none": -4.12, "with": 6.08, "need": 3.66, "shift": 10.2, "ok": true, "beaten": []}
+{"aug": "1225", "champ": "nasus", "item": 3124, "slot": 5, "vs": 3089, "fam": "pull", "none": 2.2, "with": 3.65, "need": 1.68, "shift": 1.45, "ok": false, "beaten": []}
+{"aug": "1311", "champ": "ekko", "item": 3040, "slot": 3, "vs": 4645, "fam": "pull", "skip": "path differs"}
+{"aug": "1225", "champ": "xayah", "item": 3153, "slot": 2, "vs": 3031, "fam": "pull", "none": 10.85, "with": 18.65, "need": 1.98, "shift": 7.8, "ok": false, "beaten": []}
+{"aug": "1181", "champ": "monkeyking", "item": 3084, "slot": 2, "vs": 6333, "fam": "pull", "none": 0.55, "with": 8.25, "need": 1.0, "shift": 7.7, "ok": true, "beaten": []}
+{"aug": "1311", "champ": "karthus", "item": 6657, "slot": 2, "vs": 6653, "fam": "pull", "none": -14.25, "with": -8.93, "need": 1.0, "shift": 5.32, "ok": false, "beaten": []}
+{"aug": "1311", "champ": "missfortune", "item": 3121, "slot": 3, "vs": 4628, "fam": "pull", "none": 1.1, "with": 5.72, "need": 1.28, "shift": 4.62, "ok": true, "beaten": []}
+{"aug": "1206", "champ": "udyr", "item": 3036, "slot": 4, "vs": 3118, "fam": "wide", "none": -12.47, "with": 6.95, "need": 4.26, "shift": 19.42, "ok": false, "beaten": [[2517, -5.08, 1.1]]}
+{"aug": "1311", "champ": "xinzhao", "item": 3121, "slot": 2, "vs": 2510, "fam": "pull", "none": -2.88, "with": 5.83, "need": 1.7, "shift": 8.71, "ok": true, "beaten": []}
+{"aug": "1328", "champ": "zeri", "item": 3153, "slot": 4, "vs": 3036, "fam": "pull", "none": 3.85, "with": 7.67, "need": 2.58, "shift": 3.82, "ok": false, "beaten": []}
+{"aug": "1324", "champ": "soraka", "item": 3190, "slot": 2, "vs": 2526, "fam": "pull", "none": -5.08, "with": 8.93, "need": 1.86, "shift": 14.01, "ok": false, "beaten": [[3121, -15.92, 0.48], [3110, -5.08, 0.25]]}
+{"aug": "1311", "champ": "smolder", "item": 3042, "slot": 2, "vs": 3031, "fam": "wide", "none": 6.22, "with": 34.78, "need": 2.92, "shift": 28.56, "ok": true, "beaten": []}
+{"aug": "1349", "champ": "gwen", "item": 2503, "slot": 2, "vs": 4645, "fam": "wide", "none": -2.23, "with": 12.18, "need": 2.14, "shift": 14.41, "ok": false, "beaten": [[3040, -1.93, 0.88]]}
+{"aug": "1353", "champ": "xinzhao", "item": 3084, "slot": 4, "vs": 4633, "fam": "pull", "none": 1.75, "with": 3.8, "need": 1.12, "shift": 2.05, "ok": true, "beaten": []}
+{"aug": "1349", "champ": "urgot", "item": 3042, "slot": 2, "vs": 3748, "fam": "wide", "none": -3.55, "with": 23.4, "need": 2.84, "shift": 26.95, "ok": true, "beaten": []}
+{"aug": "1996", "champ": "drmundo", "item": 2510, "slot": 3, "vs": 3065, "fam": "wide", "none": -0.62, "with": 3.02, "need": 1.0, "shift": 3.64, "ok": false, "beaten": []}
+{"aug": "1996", "champ": "kled", "item": 2510, "slot": 4, "vs": 6333, "fam": "wide", "none": -3.95, "with": 1.52, "need": 1.36, "shift": 5.47, "ok": false, "beaten": []}
+{"aug": "1996", "champ": "aurora", "item": 2510, "slot": 2, "vs": 4645, "fam": "pull", "none": -0.52, "with": 10.18, "need": 1.0, "shift": 10.7, "ok": true, "beaten": []}
+{"aug": "1996", "champ": "qiyana", "item": 3078, "slot": 4, "vs": 6696, "fam": "wide", "none": -4.28, "with": 4.38, "need": 2.12, "shift": 8.66, "ok": false, "beaten": []}
+{"aug": "1996", "champ": "aatrox", "item": 3508, "slot": 3, "vs": 2517, "fam": "pull", "none": -3.67, "with": 4.88, "need": 2.24, "shift": 8.55, "ok": false, "beaten": [[3036, -4.3, 1.01], [6698, -5.17, 1.03], [3074, -3.35, 1.27]]}
+{"aug": "1996", "champ": "jarvaniv", "item": 3078, "slot": 2, "vs": 6696, "fam": "wide", "none": 1.02, "with": 14.2, "need": 1.76, "shift": 13.18, "ok": false, "beaten": [[3153, -2.83, 0.37]]}
+{"aug": "1996", "champ": "shen", "item": 6662, "slot": 2, "vs": 2502, "fam": "pull", "none": -1.05, "with": 2.7, "need": 1.0, "shift": 3.75, "ok": false, "beaten": [[3143, -2.25, 0.53]]}
+{"aug": "1996", "champ": "monkeyking", "item": 3078, "slot": 2, "vs": 6333, "fam": "pull", "none": -0.0, "with": 14.35, "need": 1.6, "shift": 14.35, "ok": false, "beaten": [[3153, -5.12, 1.06]]}
+{"aug": "1996", "champ": "urgot", "item": 3078, "slot": 4, "vs": 3071, "fam": "pull", "none": -3.25, "with": 3.2, "need": 1.0, "shift": 6.45, "ok": false, "beaten": [[3036, -6.3, 0.41]]}
+{"aug": "2010", "champ": "samira", "item": 3153, "slot": 4, "vs": 3072, "fam": "wide", "none": 3.62, "with": 12.2, "need": 2.72, "shift": 8.58, "ok": true, "beaten": []}
+{"aug": "2010", "champ": "corki", "item": 3153, "slot": 3, "vs": 3036, "fam": "pull", "none": 2.77, "with": 12.32, "need": 1.68, "shift": 9.55, "ok": true, "beaten": []}
+{"aug": "2016", "champ": "lucian", "item": 3042, "slot": 3, "vs": 3031, "fam": "pull", "skip": "path differs"}
+{"aug": "1996", "champ": "zaahen", "item": 3078, "slot": 2, "vs": 6333, "fam": "pull", "none": -3.05, "with": 10.97, "need": 1.18, "shift": 14.02, "ok": false, "beaten": [[3153, -2.23, 0.78]]}
+{"aug": "2018", "champ": "hwei", "item": 3115, "slot": 4, "vs": 3089, "fam": "pull", "skip": "path differs"}
+{"aug": "2016", "champ": "xinzhao", "item": 3040, "slot": 2, "vs": 2510, "fam": "pull", "none": -2.85, "with": 4.3, "need": 1.82, "shift": 7.15, "ok": true, "beaten": []}
+{"aug": "2016", "champ": "corki", "item": 3042, "slot": 2, "vs": 3031, "fam": "pull", "none": 0.68, "with": 6.8, "need": 2.44, "shift": 6.12, "ok": false, "beaten": [[3153, -1.98, 0.31]]}
+{"aug": "2016", "champ": "jarvaniv", "item": 3042, "slot": 2, "vs": 6696, "fam": "wide", "none": 1.7, "with": 6.75, "need": 2.52, "shift": 5.05, "ok": false, "beaten": [[3036, -3.45, 0.74], [6698, -5.47, 0.59], [3074, -4.0, 0.8], [3153, -9.22, 0.63]]}
+{"aug": "2077", "champ": "pyke", "item": 3065, "slot": 2, "vs": 6696, "fam": "pull", "none": -22.25, "with": 39.58, "need": 3.72, "shift": 61.83, "ok": false, "beaten": [[3083, -23.0, 0.66], [3084, -27.55, 0.62]]}
+{"aug": "2018", "champ": "orianna", "item": 3115, "slot": 2, "vs": 4645, "fam": "pull", "none": 0.15, "with": 4.17, "need": 1.68, "shift": 4.02, "ok": false, "beaten": [[3040, -7.6, 1.09], [6653, -2.4, 0.6], [3116, -3.38, 0.53]]}
+{"aug": "2102", "champ": "xinzhao", "item": 3084, "slot": 4, "vs": 4633, "fam": "pull", "none": 1.75, "with": 2.17, "need": 1.12, "shift": 0.42, "ok": false, "beaten": []}
+{"aug": "2132", "champ": "mordekaiser", "item": 3089, "slot": 5, "vs": 3115, "fam": "pull", "none": 1.9, "with": 4.05, "need": 3.16, "shift": 2.15, "ok": false, "beaten": []}
+{"aug": "2139", "champ": "xinzhao", "item": 3084, "slot": 4, "vs": 4633, "fam": "pull", "none": 1.75, "with": 3.23, "need": 1.22, "shift": 1.48, "ok": false, "beaten": []}
+{"aug": "3058", "champ": "gnar", "item": 3181, "slot": 5, "vs": 3078, "fam": "plain", "skip": "path differs"}
+{"aug": "2018", "champ": "ziggs", "item": 3115, "slot": 3, "vs": 4645, "fam": "pull", "none": -1.0, "with": 6.27, "need": 1.68, "shift": 7.27, "ok": true, "beaten": []}
+{"aug": "3094", "champ": "ahri", "item": 3084, "slot": 3, "vs": 3089, "fam": "pull", "none": 0.03, "with": 3.27, "need": 1.12, "shift": 3.24, "ok": true, "beaten": []}
+{"aug": "3094", "champ": "locke", "item": 3084, "slot": 2, "vs": 4645, "fam": "pull", "none": -0.7, "with": 7.65, "need": 1.0, "shift": 8.35, "ok": true, "beaten": []}
+{"aug": "3129", "champ": "jax", "item": 3084, "slot": 4, "vs": 3146, "fam": "pull", "none": 3.47, "with": 4.3, "need": 1.44, "shift": 0.83, "ok": false, "beaten": []}
+{"aug": "3131", "champ": "poppy", "item": 3036, "slot": 4, "vs": 6665, "fam": "pull", "skip": "path differs"}
+{"aug": "3016", "champ": "ashe", "item": 2510, "slot": 3, "vs": 4628, "fam": "wide", "none": 2.35, "with": 12.62, "need": 2.08, "shift": 10.27, "ok": false, "beaten": [[6653, -11.05, 1.39]]}
+{"aug": "3150", "champ": "mel", "item": 4646, "slot": 3, "vs": 4645, "fam": "wide", "skip": "path differs"}
+{"aug": "3063", "champ": "kled", "item": 3074, "slot": 2, "vs": 3748, "fam": "wide", "none": -5.0, "with": 9.85, "need": 1.0, "shift": 14.85, "ok": false, "beaten": [[3153, -2.5, 0.31]]}
+{"aug": "2123", "champ": "monkeyking", "item": 3042, "slot": 2, "vs": 6333, "fam": "pull", "none": 1.07, "with": 6.15, "need": 1.44, "shift": 5.08, "ok": false, "beaten": [[3074, -7.65, 0.48], [3748, -2.88, 0.57], [6698, -8.1, 0.48], [3153, -11.53, 0.66]]}
+{"aug": "3150", "champ": "fiddlesticks", "item": 4646, "slot": 3, "vs": 4645, "fam": "pull", "none": -0.47, "with": 5.92, "need": 1.22, "shift": 6.39, "ok": false, "beaten": [[3116, -2.75, 0.51], [2503, -1.02, 0.42]]}
+{"aug": "3150", "champ": "twistedfate", "item": 4646, "slot": 2, "vs": 4645, "fam": "pull", "none": 1.95, "with": 17.48, "need": 1.0, "shift": 15.53, "ok": true, "beaten": []}

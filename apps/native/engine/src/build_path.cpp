@@ -435,6 +435,38 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
         extra.push_back(Val::obj({{"name", pick->get("name")}, {"icon", pick->get("icon")}, {"when", "Vs auto attacks"}}));
     }
   }
+  // hpCounters, same pattern: no %-health item filed -> the champion's own players' most bought proven one (bought).
+  if (rule("hpCounters") && t.get("Vs high health").truthy()) {
+    bool any = false;
+    for (const auto& it : own_extra()) if (plain(it) && HP_ITEMS.has(item_id(it.get("icon")))) { any = true; break; }
+    if (!any) {
+      Ids hp_proven;
+      for (const auto& p : PROVEN()) if (std::string(p.when) == "Vs high health") hp_proven = p.items;
+      NumSet in_core;
+      for (const auto& it : c_items.items()) in_core.add(item_id(it.get("icon")));
+      // ...of the card build's damage type (none for a build with no damage items)
+      auto pure = [&](double i) -> std::string {
+        const Val t = tags_of(k, i);
+        const bool ad = has_str(t, "ad"), ap = has_str(t, "ap");
+        return ad && !ap ? "ad" : ap && !ad ? "ap" : "";
+      };
+      int n_ap = 0, n_ad = 0;
+      for (const auto& it : cat({c_items, c_rest, c_full})) {
+        const std::string p = pure(item_id(it.get("icon")));
+        if (p == "ap") ++n_ap; else if (p == "ad") ++n_ad;
+      }
+      const bool enchanter = js::strict_eq(champ.get("builds").get(0).get("style"), Val("enchanter"));
+      const std::string type = enchanter ? "" : n_ap > n_ad ? "ap" : n_ad > n_ap ? "ad" : "";
+      const Val bought_hp = champ.get("bought");
+      if (bought_hp.is_arr())
+        for (const auto& b : bought_hp.items()) {
+          const double id = b.get(0).num();
+          if (!includes(hp_proven, id) || !recipes.get(id).truthy() || pure(id) != type || in_core.has(id) || skip.has(id)) continue;
+          extra.push_back(Val::obj({{"name", recipes.get(id).get(0)}, {"icon", prefix + js::num_str(220000 + id) + ".png"}, {"when", "Vs high health"}}));
+          break;
+        }
+    }
+  }
   js::Arr list;
   for (const auto& it : own_extra()) if (!skip.has(item_id(it.get("icon")))) list.push_back(it);
   if (list.empty()) return Val::arr();
@@ -770,10 +802,11 @@ const Val& AUGMENT_OPENS() {
       Val inner = Val::obj();
       for (const auto& [c, o] : m.entries()) {
         Val x = js::spread(o);
-        x.set("item", base(o.get("item").num()));
-        x.set("vs", base(o.get("vs").num()));
+        // and a turned form (Muramana) by the item you buy (ownedId: Manamune)
+        x.set("item", owned_id(o.get("item").num()));
+        x.set("vs", owned_id(o.get("vs").num()));
         js::Arr alts;
-        for (const auto& id : o.get("alts").items()) alts.emplace_back(base(id.num()));
+        for (const auto& id : o.get("alts").items()) alts.emplace_back(owned_id(id.num()));
         x.set("alts", Val(std::move(alts)));
         inner.set(c, x);
       }

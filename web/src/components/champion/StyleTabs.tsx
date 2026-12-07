@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { getParam } from "@/lib/url-state";
+import { getParam, setParams } from "@/lib/url-state";
 import { T, useNames } from "@/components/I18n";
 import DeepScore from "@/components/DeepScore";
 import TipButton, { Mark, MarkIcon, type TipPart } from "@/components/TipButton";
@@ -38,8 +38,24 @@ export type BuildTab = {
 export const BUILD_TAB_EVENT = "cp-build-tab";
 
 export default function StyleTabs({ tabs, param, open }: { tabs: BuildTab[]; param?: string; open?: string }) {
-  const [on, setOn] = useState(() => Math.max(0, tabs.findIndex((t) => t.key === open)));
+  const first = Math.max(0, tabs.findIndex((t) => t.key === open));
+  const [on, setOn] = useState(first);
   const [popular, setPopular] = useState<Record<string, boolean>>({});
+  // A picked tab goes into the address (replaceState, no extra Back step), so Back from an item or augment page
+  // reopens the build that was showing, and a copied link opens it too. The tab the card opens on needs no param.
+  const keep = (i: number, pop = false) => {
+    if (!param) return;
+    const t = tabs[i];
+    setParams({ [param]: pop ? (t.popular?.key ?? t.key) : i === first ? null : t.key });
+  };
+  const pick = (i: number) => {
+    setOn(i);
+    keep(i, !!popular[tabs[i].key]);
+  };
+  const pickPath = (key: string, pop: boolean) => {
+    setPopular((p) => ({ ...p, [key]: pop }));
+    keep(on, pop);
+  };
   const names = useNames();
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -60,7 +76,7 @@ export default function StyleTabs({ tabs, param, open }: { tabs: BuildTab[]; par
     const k = (e.target as Element).closest?.("[data-goto-build]")?.getAttribute("data-goto-build");
     const i = k ? tabs.findIndex((t) => t.key === k) : -1;
     if (i < 0) return;
-    setOn(i);
+    pick(i);
     root.current?.scrollIntoView({ block: "start", behavior: "smooth" });
   };
   return (
@@ -68,7 +84,7 @@ export default function StyleTabs({ tabs, param, open }: { tabs: BuildTab[]; par
       <div className="cp-style-tablist" role="tablist">
         {tabs.map((t, i) => (
           <div key={t.key} className={`cp-tab${i === on ? " on" : ""}${t.projected ? " projected" : ""}`} data-style={t.style ?? undefined}>
-            <button type="button" role="tab" id={`build-tab-${t.key}`} aria-selected={i === on} aria-controls={`build-panel-${t.key}`} onClick={() => setOn(i)}>
+            <button type="button" role="tab" id={`build-tab-${t.key}`} aria-selected={i === on} aria-controls={`build-panel-${t.key}`} onClick={() => pick(i)}>
               {t.style && STYLE_ICON[t.style] && (
                 // eslint-disable-next-line @next/next/no-img-element -- a 16px local icon
                 <img className="cp-tab-style" src={STYLE_ICON[t.style]} alt="" width={16} height={16} />
@@ -97,16 +113,16 @@ export default function StyleTabs({ tabs, param, open }: { tabs: BuildTab[]; par
           <div key={t.key} id={`build-panel-${t.key}`} role="tabpanel" aria-labelledby={`build-tab-${t.key}`} hidden={i !== on} className="cp-style-panel cp-style-whole">
             {t.popular && (
               <div className="cp-path-toggle" role="group" aria-label={t.popular.projected ? "DeepBuild | Projected" : "DeepBuild | Popular"}>
-                <TipButton named className={pop ? undefined : "on"} pressed={!pop} parts={[{ t: "Best by DeepScore, checked in real games and the simulator." }]} onClick={() => setPopular((p) => ({ ...p, [t.key]: false }))}>
+                <TipButton named className={pop ? undefined : "on"} pressed={!pop} parts={[{ t: "Best by DeepScore, checked in real games and the simulator." }]} onClick={() => pickPath(t.key, false)}>
                   DeepBuild
                 </TipButton>
                 {t.popular.projected ? (
-                  <TipButton named className={pop ? "on cp-path-projected" : "cp-path-projected"} pressed={pop} parts={[{ t: "The simulator's path, not tested in real games yet." }]} onClick={() => setPopular((p) => ({ ...p, [t.key]: true }))}>
+                  <TipButton named className={pop ? "on cp-path-projected" : "cp-path-projected"} pressed={pop} parts={[{ t: "The simulator's path, not tested in real games yet." }]} onClick={() => pickPath(t.key, true)}>
                     <MarkIcon kind="estimated" />
                     <T ns="champions">Projected</T>
                   </TipButton>
                 ) : (
-                  <TipButton named className={pop ? "on" : undefined} pressed={pop} parts={[{ t: "What most players build." }]} onClick={() => setPopular((p) => ({ ...p, [t.key]: true }))}>
+                  <TipButton named className={pop ? "on" : undefined} pressed={pop} parts={[{ t: "What most players build." }]} onClick={() => pickPath(t.key, true)}>
                     <T ns="champions">Popular</T>
                   </TipButton>
                 )}

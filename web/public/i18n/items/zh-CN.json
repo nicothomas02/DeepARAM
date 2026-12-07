@@ -106,7 +106,7 @@
  "AD": "AD",
  "AP": "AP",
  "boost among finished builds": "完整出装内的提升",
- "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "完整出装内的提升把该装备与使用它的英雄的其他完整出装相比较，因此完整对局本身打得更好或更差的英雄不会对它有利或不利。按此标准在 {total} 件传说装备中排第 {n}。",
+ "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items by this boost.": "完整出装内的提升把该装备与使用它的英雄的其他完整出装相比较，因此完整对局本身打得更好或更差的英雄不会对它有利或不利。按此标准在 {total} 件传说装备中排第 {n}。",
  "What it's built for": "为何而出",
  "#{rank} of {of}": "{of}件中第{rank}",
  "{v} alive": "存活{v}",
