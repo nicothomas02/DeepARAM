@@ -1135,7 +1135,9 @@
       const moved = (a, i) => {
         const dlt = (baseIdx.get(a.id) ?? i) - i;
         if (a.deep < 0 || Math.abs(dlt) < 2) return "";
-        return `<span class="mv ${dlt > 0 ? "up" : "down"}" title="${dlt > 0 ? "Up" : "Down"} ${Math.abs(dlt)} places from this champion's default order (#${(baseIdx.get(a.id) ?? i) + 1}): your augments, build and team moved it">${dlt > 0 ? "▲" : "▼"}${Math.abs(dlt)}</span>`;
+        // stronger colour for a bigger move (Nico 2026-12-07): 2 places faint, 10 or more full
+        const k = Math.min(1, 0.45 + 0.55 * (Math.abs(dlt) - 2) / 8);
+        return `<span class="mv ${dlt > 0 ? "up" : "down"}" data-style="opacity:${k.toFixed(2)}" title="${dlt > 0 ? "Up" : "Down"} ${Math.abs(dlt)} places from this champion's default order (#${(baseIdx.get(a.id) ?? i) + 1}): your augments, build and team moved it">${dlt > 0 ? "▲" : "▼"}${Math.abs(dlt)}</span>`;
       };
       rows.innerHTML = shown.map((a, i) => row(a, onOffer.includes(a.id)).replace('<div class="row aug', `<div data-n="${esc(name(a.id).toLowerCase())}" class="row aug${onOffer.includes(a.id) ? " offered" : seen.has(a.id) ? " fade" : ""}`).replace(/(<div class="name">)/, `$1<span class="why">#${i + 1}</span>${moved(a, i)} `)).join("");
       // a new offer: open the page with the best card on offer
