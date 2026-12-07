@@ -339,6 +339,32 @@ impl Tracker {
         ((x - xs[i]).abs() <= gap / 2.0).then_some(i)
     }
 
+    /// A click on a card place of the row (3 cards centred in the window, a card apart) with no card read there
+    /// (Aurora 2026-12-07, round 3: a reroll's new left card never read, the screen was its two neighbours, and the pick
+    /// on it left an earlier click on It's Killing Time to mark at the close).
+    fn unread_slot(&self, x: f64, y_rel: f64) -> bool {
+        if zone(y_rel).is_none() || self.width <= 0.0 {
+            return false;
+        }
+        let xs = if !self.layout.is_empty() {
+            &self.layout
+        } else {
+            &self.last_xs
+        };
+        if xs.len() >= 3 {
+            return false;
+        }
+        let card = if self.spacing > 0.0 {
+            self.spacing
+        } else {
+            self.width * 409.0 / 1920.0
+        };
+        [-1.0, 0.0, 1.0].iter().any(|&k| {
+            let slot = self.width / 2.0 + k * card;
+            (x - slot).abs() <= card / 2.0 && xs.iter().all(|&c| (c - slot).abs() > card / 2.0)
+        })
+    }
+
     /// One read of the card area (`None`: no read was possible). `cursor`: where the pointer rests (x, y_rel).
     pub fn read(&mut self, now: f64, read: Option<Read>, cursor: Option<(f64, f64)>) {
         self.now = now;
@@ -822,6 +848,10 @@ impl Tracker {
         }
         self.burst_until = now + 2.5;
         let Some(i) = self.card_at(x, y_rel) else {
+            // a pick on a card never read: an earlier click on a read card isn't the pick (Aurora 2026-12-07, round 3)
+            if self.unread_slot(x, y_rel) {
+                self.last_click = None;
+            }
             return;
         };
         if i >= cards.len() {

@@ -40,7 +40,7 @@ static bool is_pick_zone(double y_rel) {
   return zone(y_rel, &z) && z == Zone::Pick;
 }
 
-Tracker::Tracker() : alive_at_(NEVER), seen_at_(NEVER), replaced_at_(NEVER), low_at_(NEVER) {}
+Tracker::Tracker() : alive_at_(NEVER), died_at_(NEVER), seen_at_(NEVER), replaced_at_(NEVER), low_at_(NEVER) {}
 
 bool Tracker::contains_picked(int64_t a) const { return has(picked, a); }
 
@@ -90,6 +90,7 @@ bool Tracker::game(double now, double game_time, uint32_t level, bool dead, Head
   last_lvl_ = level;
   // deaths no longer clear what is owed (Shaco 2026-11-27)
   if (was_dead_ && !dead) alive_at_ = now;
+  if (!was_dead_ && dead) died_at_ = now;
   was_dead_ = dead;
   dead_ = dead;
   bool recent = std::any_of(reached_.begin(), reached_.end(), [&](auto& r) { return now - r.second < 60.0; });
@@ -108,12 +109,31 @@ std::optional<size_t> Tracker::card_at(double x, double y_rel) const {
   double gap = INF;
   for (size_t k = 1; k < xs.size(); ++k) gap = std::min(gap, xs[k] - xs[k - 1]);
   if (!std::isfinite(gap)) gap = width_ / 3.0;
+  // a screen read without its middle card has its outer two twice a card apart: at most a card apart (Zeri
+  // 2026-12-04, round 3), the last whole row's spacing, else 409 px at 1920 wide
+  double card = spacing_ > 0.0 ? spacing_ : width_ * 409.0 / 1920.0;
+  if (card > 0.0) gap = std::min(gap, card);
   // min_by: the first of equal minima
   size_t best = 0;
   for (size_t k = 1; k < xs.size(); ++k)
     if (std::abs(x - xs[k]) < std::abs(x - xs[best])) best = k;
   if (std::abs(x - xs[best]) <= gap / 2.0) return best;
   return std::nullopt;
+}
+
+// a click on a card place of the row (3 cards centred, a card apart) with no card read there (Aurora 2026-12-07, R3)
+bool Tracker::unread_slot(double x, double y_rel) const {
+  if (!zone(y_rel, nullptr) || width_ <= 0.0) return false;
+  const std::vector<double>& xs = !layout_.empty() ? layout_ : last_xs_;
+  if (xs.size() >= 3) return false;
+  double card = spacing_ > 0.0 ? spacing_ : width_ * 409.0 / 1920.0;
+  for (double k : {-1.0, 0.0, 1.0}) {
+    double slot = width_ / 2.0 + k * card;
+    if (std::abs(x - slot) <= card / 2.0 &&
+        std::all_of(xs.begin(), xs.end(), [&](double c) { return std::abs(c - slot) > card / 2.0; }))
+      return true;
+  }
+  return false;
 }
 
 void Tracker::read(double now, const std::optional<Read>& rr, std::optional<std::pair<double, double>> cursor) {
@@ -168,7 +188,10 @@ void Tracker::read(double now, const std::optional<Read>& rr, std::optional<std:
       else
         ids = std::nullopt;
     } else {
-      if (cs.size() == raw.size()) last_xs_ = cs;
+      if (cs.size() == raw.size()) {
+        if (whole && raw.size() >= 3) spacing_ = gmin;
+        last_xs_ = cs;
+      }
       ids = raw;
     }
   } else {
@@ -198,17 +221,20 @@ void Tracker::read(double now, const std::optional<Read>& rr, std::optional<std:
 
 void Tracker::accept(double now, Ids ids) {
   misses_ = 0;
+  gone_at_.reset();
   seen_at_ = now;
   if (last_xs_.size() == ids.size()) layout_ = last_xs_;
   Ids closed_cards;
   double closed_at = 0.0;
   uint32_t closed_level = 0;
   bool closed_low = false;
+  bool closed_unmarked = false;
   if (closed_) {
     closed_cards = closed_->cards;
     closed_at = closed_->at;
     closed_level = closed_->level;
     closed_low = closed_->low;
+    closed_unmarked = closed_->unmarked;
   }
   // a reroll's card flip can read as a close (Fiora 2026-11-27); after a low click any shared card counts (Yunara)
   size_t keep = closed_low ? 1 : (ids.size() > 0 ? ids.size() - 1 : 0);
@@ -217,7 +243,10 @@ void Tracker::accept(double now, Ids ids) {
     if (has(closed_cards, a)) ++shared;
   bool rerolled = !closed_cards.empty() && ids.size() == closed_cards.size() && ids.size() > shared &&
                   shared >= keep && closed_level == level_ && now - closed_at < 20.0;
-  if (offer.empty() && ((ids == closed_cards && now - closed_at < 6.0) || rerolled)) {
+  // a screen closed with no pick seen, back with the same cards at the same level, is that round reopened however
+  // late (Zeri 2026-12-04, round 3: back 6.4 s after a death's first close)
+  bool reopened = ids == closed_cards && closed_unmarked && closed_level == level_;
+  if (offer.empty() && ((ids == closed_cards && now - closed_at < 6.0) || reopened || rerolled)) {
     // the same cards again just after a close (alt-tab, card flip): that close was early
     offer = ids;
     if (closed_ && closed_->extra) {
@@ -283,7 +312,8 @@ void Tracker::accept(double now, Ids ids) {
       std::vector<Early> early;
       early.swap(early_clicks_);
       for (const Early& ec : early) {
-        if (now - ec.at < 6.0) {
+        // a click made while still reported alive, before the death that opened the shop, was play (Zeri 2026-12-04)
+        if (now - ec.at < 6.0 && ec.at >= died_at_) {
           if (auto i = card_at(ec.x, ec.y)) {
             if (*i < ids.size()) {
               bool low = is_low(ec.y);
@@ -313,7 +343,10 @@ void Tracker::gone(double now, std::optional<std::pair<double, double>> cursor) 
     hover_since_ = hover_since_.value_or(now);
   else
     hover_since_.reset();
-  if (!hover || (hover_since_ && now - *hover_since_ > 20.0)) misses_ += 1;
+  if (!hover || (hover_since_ && now - *hover_since_ > 20.0)) {
+    misses_ += 1;
+    if (!gone_at_) gone_at_ = now;
+  }
   // gone for 2 reads and 1.5 s; after a low click only a screen still gone LOW_WAIT s later is a pick
   if (misses_ >= 2 && now - seen_at_ >= 1.5 && now - low_at_ >= LOW_WAIT) {
     Ids off = offer;
@@ -330,6 +363,7 @@ void Tracker::gone(double now, std::optional<std::pair<double, double>> cursor) 
     closed_ = Closed{off, now, level_, now - low_at_ < LOW_WAIT + 4.0, !click.has_value(), extra};
     offer.clear();
     misses_ = 0;
+    gone_at_.reset();
     for (auto& r : reached_) r.second = NEVER;
   }
 }
@@ -470,9 +504,20 @@ void Tracker::click(double now, double x, double y_rel) {
     }
     return;
   }
+  // a card body of this screen was clicked, then the screen read gone: clicks now are play, not picks (Karma
+  // 2026-12-04, round 4); not after a reroll click, whose flip reads empty too (Yuumi 2026-12-03, round 4)
+  bool picked_then_gone = gone_at_ && now - *gone_at_ > REACT && last_click_ && last_click_->cards == cards &&
+                          last_click_->at < *gone_at_ && !card_clicks_.empty() &&
+                          card_clicks_.back().cards == cards && !card_clicks_.back().low;
+  if (!late && picked_then_gone) return;
   burst_until_ = now + 2.5;
   auto i = card_at(x, y_rel);
-  if (!i || *i >= cards.size()) return;
+  if (!i) {
+    // a pick on a card never read: an earlier click on a read card isn't the pick (Aurora 2026-12-07, round 3)
+    if (unread_slot(x, y_rel)) last_click_.reset();
+    return;
+  }
+  if (*i >= cards.size()) return;
   bool low = is_low(y_rel);
   if (low) {
     low_at_ = now;
