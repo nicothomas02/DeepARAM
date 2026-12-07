@@ -36,6 +36,7 @@ var DeepEngine = (() => {
     COMBO_CAP: () => COMBO_CAP,
     COMBO_ODDS: () => COMBO_ODDS,
     CONVERTERS: () => CONVERTERS,
+    CONVERTER_FLIPS: () => CONVERTER_FLIPS,
     CONVERTER_GAIN: () => CONVERTER_GAIN,
     CONVERTER_TIMING: () => CONVERTER_TIMING,
     CORE_STRICTNESS: () => CORE_STRICTNESS,
@@ -125,6 +126,7 @@ var DeepEngine = (() => {
     cardBuyOrder: () => cardBuyOrder,
     classBuild: () => classBuild,
     consumablePick: () => consumablePick,
+    converterFlipOk: () => converterFlipOk,
     deadKinds: () => deadKinds,
     destinyContext: () => destinyContext,
     destinyFor: () => destinyFor,
@@ -17171,6 +17173,80 @@ var DeepEngine = (() => {
     },
     about: "Converter items' simulator timing per champion (research/breakpoints/converter_timing.py, 5-enemy fights, decisions 1-6; estimated). slot = first legendary slot the item clearly beats the planned one with the augment (mean of 4 seeds above both 1% and twice its seed noise), without = without it (null: never); gain = the mean of what the augment adds to its lead over the planned item across slots (pts), se = its seed noise. The engine's converterTiming rule adds a listed item only when gain clears the same bar and buys it from its slot.",
     made: "2026-12-06"
+  };
+
+  // src/data/converter-flips.json
+  var converter_flips_default = {
+    about: "converterSimFlip (Nico 2026-12-06 'Only when sim says it's not worse'): simulator lead (%, standard error) of the style ADAPt (1205) or escAPADe (1206) switches a champion's build to, over the path with that switch blocked, both holding the augment; five-enemy fights at the 6th legendary decision, role-weighted, seeds 7-10. The engine blocks a switch whose lead is below -max(1, 2 x se). research/augment-interactions/converter_flips.py. Estimated (simulator).",
+    notes: [
+      "Hecarim escAPADe ap: no simulator row (6/6 modeled items)"
+    ],
+    augments: {
+      "1206": {
+        akshan: {
+          ap: [
+            -11.3,
+            0.5
+          ]
+        },
+        fiora: {
+          ap: [
+            -3,
+            0.9
+          ]
+        },
+        qiyana: {
+          ap: [
+            -11.8,
+            0.3
+          ]
+        },
+        vayne: {
+          ap: [
+            -0.1,
+            0.8
+          ]
+        },
+        vi: {
+          ap: [
+            -26.1,
+            0.8
+          ]
+        }
+      },
+      "1205": {
+        amumu: {
+          fighter: [
+            2.5,
+            0.2
+          ]
+        },
+        diana: {
+          fighter: [
+            19.6,
+            1.4
+          ]
+        },
+        rakan: {
+          ap: [
+            -0.5,
+            1.1
+          ]
+        },
+        udyr: {
+          fighter: [
+            -6,
+            1.4
+          ]
+        },
+        volibear: {
+          fighter: [
+            -0.9,
+            0.8
+          ]
+        }
+      }
+    }
   };
 
   // src/data/sim-kit-short.json
@@ -34960,7 +35036,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.88";
+  var ENGINE_VERSION = "1.4.89";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -35047,6 +35123,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     sellMismatch: { source: "data", on: true, why: "One finished item of the other damage type (pure AD on an AP build or the reverse, no ADAPt/EscAPADe): sell it when its 70% sell value plus your gold buys the next path item now. Archive, within champion: one such item in the first three legendaries goes with -2.0 +- 0.3 pts of team damage share (two: -4.3, three: -5.4), win rate flat (+0.1 +- 3.1). Nico 2026-11-24 asked for sell pushback when it's worth it; the 'buys it now' line is estimated." },
     questItems: { source: "game data", on: true, why: "A quest augment whose requirement is a set of items (its own text: Ultra Hydra = Ravenous, Profane and Titanic Hydra; Icathia's Fall = Sunfire Aegis and Hollow Radiance; Wooglet's Witchcap = Rabadon's Deathcap and Zhonya's Hourglass) gets every one of them in the path once the path or your items hold one, or the augment's build pull adds one that fits the kit (kitFit), so it never lands on a kit that builds none. Archive, all players: 77 of 86 Ultra Hydra, 84 of 88 Icathia's Fall and 268 of 290 Wooglet's holders own them all. Where the missing ones go in the order is estimated." },
     augmentItemsEarly: { source: "data", on: true, why: "An item a converter or lean-in augment adds takes a core place only when the augment's holders build it earlier than other players (augment-item-shift early z >= 2, the same bar augmentRush uses), so no augment pushes a hand-listed item into the core without data. Nico 2026-11-28: don't force Manamune with ADAPt unless it improves the build at that point, like all other items, no item-specific bias (ADAPt holders finish Manamune more but never earlier: early z -1.4)." },
+    converterSimFlip: { source: "assumption", on: true, why: "Nico approved 2026-12-06 (card 'Should a converter switch build style only when the simulator agrees?'): 'Only when sim says it's not worse'. ADAPt or escAPADe switches the build to another style on its own (nicheIntent, or its augment-replan vote) only where the simulator, both builds holding the augment, doesn't score the switched path clearly worse than the path without the switch (five-enemy fights at the 6th legendary decision, the role's fitted weights, seeds 7-10, the simNoise bar: mean worse by more than 1% and twice its seed noise; research/augment-interactions/converter_flips.py -> converter-flips.json). Sweep 2026-12-06 (11 switches): blocked escAPADe's AP switch on Vi (-26.1%), Qiyana (-11.8%), Akshan (-11.3%; its 6 archived holders stayed AD) and Fiora (-3.0 +- 0.9), and ADAPt's AD switch on Udyr (-6.0); kept Diana AD (+19.6), Amumu AD (+2.5), Volibear AD (-0.9 +- 0.8), Rakan AP (-0.5), Vayne AP (-0.1); Hecarim has no simulator row. The other style stays a tab on the champion page; a second signal (another trigger, an owned core item of that style) still switches. Champions or styles without a simulator row switch as before. Estimated." },
     simConverterSlot: { source: "assumption", on: true, why: "Nico approved 2026-12-06 (card 'With ADAPt, should Manamune move up to slot 3 as the simulator says?'): 'Follow the simulator (slot 3)'. For ADAPt, a converter item the simulator says the augment re-prices on this champion past the noise bar (converterTiming row with a slot) counts as early even though holders don't finish it earlier (augmentItemsEarly), so it is bought from the simulator's slot (Manamune about slot 3). Real data leaned the other way (holders finish Manamune more but never earlier: early z -1.4); this is his call. No Mana, No Problem too (Nico 2026-12-06, card 'Time No Mana No Problem's Archangel's by the simulator, like ADAPt?': 'Follow the simulator'): Archangel's Staff moves up on 14 champions (Morgana, Nami, Seraphine, Soraka, Bard, Rakan: 1st; Neeko, Gragas: 2nd; Ahri, Syndra, Fizz, Kayle, LeBlanc: 3rd) and Rod of Ages goes first on 13 where the simulator times it 1st (Lux, Orianna, Brand); a Rod of Ages it times later keeps that slot over firstBuys. Estimated." },
     tankConverter: { source: "assumption", on: true, why: "A converter augment's damage item (converterItems: Ethereal Weapon's Lich Bane, Nashor's Tooth, Blade of the Ruined King) doesn't join a tank build (the champion's most-played style is tank, or its core has no AP or AD item) unless the champion's own builds list it. Nico 2026-11-29: 'Heartsteel would make most sense for tank builds. For AP, lich bane'. Replay of the archive on 1.4.51: Ethereal Weapon put Lich Bane in Nautilus's (5 moments) and Braum's (3) paths; their players never list it. Estimated; Nico approved 2026-11-29." },
     converterLater: { source: "data", on: true, why: "A converter's item that its holders build far more (build pull past the pairFdr build bar) but not earlier (early pull under the early bar) joins the path right after the core instead of in it: only on AP champions (Nico's question was for them; Blade of the Ruined King on AD champions keeps the early test and converterTiming) and only for on-hit converters (Ethereal Weapon, Double Tap; Juiced's Manamune, No Mana, No Problem's Archangel's and Big Shot's Infinity Edge keep the early test, since Nico's call was about Lich Bane), only an item of the champion's own damage type (not one a conversion makes fit, so ADAPt's Manamune stays off mages), with kitFit and tankConverter, and only where the simulator has no converterTiming row (its slot decides there). Lean-in augments (Lich Brain -> Riftmaker) keep the early test (Nico 2026-11-28: no item enters the path unless it improves the build at that point). Ethereal Weapon -> Lich Bane: build z 15.9, early z 2.6 (bar 2.9), so AP champions such as Lux, Hwei and Zilean take it after the core. Nico 2026-11-29: 'For AP, lich bane', then chose 'After the core'." },
@@ -36008,6 +36085,12 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var CONVERTERS = augment_converters_default.pairs;
   var TO_AP = /* @__PURE__ */ new Set([1205, 205]);
   var TO_AD = /* @__PURE__ */ new Set([1206, 206]);
+  var CONVERTER_FLIPS = converter_flips_default.augments;
+  function converterFlipOk(a, champ, st) {
+    if (!RULES.converterSimFlip.on || !(TO_AP.has(a) || TO_AD.has(a))) return true;
+    const r = CONVERTER_FLIPS[String(TO_AP.has(a) ? 1205 : 1206)]?.[champKey(champ)]?.[st];
+    return !r || r[0] > -Math.max(1, 2 * r[1]);
+  }
   var shiftSure = (v, at) => !!v && Math.abs(v[4 + at]) >= 4 && v[2 + at] >= 50;
   function shiftOf(taken, id) {
     let build = 0, early = 0, by = null, top = 0, sure = false;
@@ -36087,11 +36170,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const styles = ck ? picks.builds[ck] : [];
     const votes = {}, because = {};
     const mainItems = new Set(styles[0] ? [...styles[0][3], ...styles[0][4]].map(ownedId) : []);
-    const pulled = (i) => taken.some((a) => !!QUEST_ITEMS[a]?.includes(i) || QUEST_REWARDS[a] === i || !!UPGRADES[a]?.includes(i) || (() => {
+    const pulled = (i) => taken.some((a) => !!QUEST_ITEMS[a]?.includes(i) || QUEST_REWARDS[a] === i || !!UPGRADES[a]?.includes(i) || (TO_AP.has(a) || TO_AD.has(a)) && !!CONVERTERS[String(a)]?.items.includes(i) || (() => {
       const v = AUGMENT_SHIFT[String(a)]?.[String(i)];
       return !!v && rushPass(a, i, v) && v[0] >= RUSH_LIFT;
     })());
-    const intent = (st2, trig) => !RULES.nicheIntent.on || taken.some((a) => trig.includes(a) && (TO_AP.has(a) || TO_AD.has(a) || typeSwitchAlone(a))) || taken.filter((a) => trig.includes(a)).length >= 2 || (styles.find(([y]) => y === st2)?.[3] ?? []).some((i) => !mainItems.has(ownedId(i)) && owned.has(ownedId(i)) && !pulled(ownedId(i)));
+    const intent = (st2, trig) => !RULES.nicheIntent.on || taken.some((a) => trig.includes(a) && (TO_AP.has(a) || TO_AD.has(a) ? converterFlipOk(a, champ, st2) : typeSwitchAlone(a))) || taken.filter((a) => trig.includes(a)).length >= 2 || (styles.find(([y]) => y === st2)?.[3] ?? []).some((i) => !mainItems.has(ownedId(i)) && owned.has(ownedId(i)) && !pulled(ownedId(i)));
     for (const id of taken) {
       if (RULES.nicheBuilds.on) {
         for (const [st2, , , , , triggers2] of styles)
@@ -36103,6 +36186,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const measured = RULES.measuredReplan.on && MEASURED_SWITCHES[id] ? [MEASURED_SWITCHES[id]] : void 0;
       const strong = measured ?? (RULES.augmentReplan.on ? BUILD_CHANGERS[id] : void 0);
       for (const st2 of strong ?? (RULES.augmentReplan.on ? picks.styles[id] : void 0) ?? []) {
+        if (!converterFlipOk(id, champ, st2)) continue;
         votes[st2] = (votes[st2] ?? 0) + (strong ? 3 : 1);
         if (strong) because[st2] = id;
       }
