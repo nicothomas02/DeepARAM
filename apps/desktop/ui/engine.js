@@ -36040,7 +36040,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var SIM_GAIN_FLOOR = 1;
   var simGainBar = (se) => RULES.simNoise.on && se != null ? Math.max(SIM_GAIN_FLOOR, 2 * se) : CONVERTER_GAIN;
   var AUGMENT_OPENS = Object.fromEntries(
-    Object.entries(augment_opens_default.augments).map(([a, v]) => [a, Object.fromEntries(Object.entries(v).map(([c, o]) => [c, { ...o, item: base2(o.item), vs: base2(o.vs), alts: o.alts.map(base2) }]))])
+    Object.entries(augment_opens_default.augments).map(([a, v]) => [a, Object.fromEntries(Object.entries(v).map(([c, o]) => [c, { ...o, item: ownedId(o.item), vs: ownedId(o.vs), alts: o.alts.map(ownedId) }]))])
   );
   var GRIT_STACKS = grit_stacks_default.champions;
   var SHIFT_ALL = augment_item_shift_default.pairs;

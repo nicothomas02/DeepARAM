@@ -1606,9 +1606,11 @@ export const simGainBar = (se?: number | null) => (RULES.simNoise.on && se != nu
 /** augmentOpens: per augment and champion (champKey), the item the augment opens (research/breakpoints/opens_rule.py). */
 export const AUGMENT_OPENS: Record<string, Record<string, { slot: number; item: number; vs: number; gain: number; alts: number[]; projected?: boolean }>> = Object.fromEntries(
   Object.entries((augmentOpensData as { augments: Record<string, Record<string, { slot: number; item: number; vs: number; gain: number; alts: number[]; projected?: boolean }>> }).augments)
-    // as base ids: the simulator names Rite of Ruin by its Mayhem id 123430, the path by 3430 (Annie's Rite of Ruin
-    // never matched, so its listed alternative went in instead)
-    .map(([a, v]) => [a, Object.fromEntries(Object.entries(v).map(([c, o]) => [c, { ...o, item: base(o.item), vs: base(o.vs), alts: o.alts.map(base) }]))]));
+    // as buyable base ids: the simulator names Rite of Ruin by its Mayhem id 123430, the path by 3430 (Annie's Rite of
+    // Ruin never matched, so its listed alternative went in instead), and a turned form by the item you buy (ownedId:
+    // Muramana is Manamune, Seraph's Embrace Archangel's Staff, Fimbulwinter Winter's Approach); 144 openings named the
+    // turned form, which has no recipe, so they never joined a path (2026-12-07, Juiced's Muramana on Akshan)
+    .map(([a, v]) => [a, Object.fromEntries(Object.entries(v).map(([c, o]) => [c, { ...o, item: ownedId(o.item), vs: ownedId(o.vs), alts: o.alts.map(ownedId) }]))]));
 /** Outlaw's Grit stacks each kit holds (gritStacks; data/estimates/grit_stacks.py), by champKey. */
 export const GRIT_STACKS = (gritStacksData as { champions: Record<string, { stacks: number }> }).champions;
 const SHIFT_ALL = (augmentShiftData as { pairs: Record<string, Record<string, number[]>> }).pairs;

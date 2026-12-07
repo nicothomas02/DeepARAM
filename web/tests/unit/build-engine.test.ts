@@ -79,8 +79,7 @@ import {
   minutesLeft,
   consumablePick,
   CONVERTER_TIMING,
-  CONVERTER_FLIPS,
-} from "@/lib/engine/build-engine";
+  CONVERTER_FLIPS, AUGMENT_OPENS } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 
 const icon = (id: number) => `/icons/items/${220000 + id}.png`;
@@ -793,6 +792,17 @@ describe("build engine", () => {
     expect(path([1029])).toContain(3100);
     expect(go([1029]).rules).toContain("augmentItemsEarly");
     expect(path([1029])).not.toContain(2510); // not Dusk and Dawn
+  }, 30_000);
+
+  it("an augment opening that names a turned form opens the item you buy (Juiced: Muramana -> Manamune on Akshan)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const go = (id: string, taken: number[]) => plan({ champ: champs.find((x) => x.id === id)!, kinds: k, picks: p0, fit: null, game: { champ: id, items: [] }, taken });
+    const path = (id: string, taken: number[]) => go(id, taken).path.map((x) => itemId(x.icon));
+    expect(AUGMENT_OPENS["2016"]?.akshan?.item).toBe(3004);
+    expect(path("Akshan", [])).not.toContain(3004);
+    expect(path("Akshan", [2016])).toContain(3004);
+    expect(go("Akshan", [2016]).rules).toContain("augmentOpens");
   }, 30_000);
 
   it("a style vote that can't make a plan doesn't block a niche build; owned boots and items stay in the new build", async () => {
