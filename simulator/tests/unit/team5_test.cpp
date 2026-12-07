@@ -48,6 +48,52 @@ TEST(Team5, SameFightsSameResult) {
     }
 }
 
+// Fights are played on several threads (runTeam5's and runTeam's threads): any number gives the same numbers, bit for
+// bit, and the same traced fight.
+TEST(Team5, ThreadsDontChangeTheResult) {
+    const auto a = team({"Jinx", "Lulu", "Malphite", "Lux", "Garen"}), b = team({"Ashe", "Braum", "Ahri", "Darius", "Soraka"});
+    std::array<std::vector<mayhem::FightTrace>, 2> tr1, tr3;
+    const auto one = mayhem::runTeam5(lib(), a, b, 23, &tr1, static_cast<uint64_t>(-1), 1);
+    const auto three = mayhem::runTeam5(lib(), a, b, 23, &tr3, static_cast<uint64_t>(-1), 3);
+    EXPECT_EQ(one.winRate, three.winRate);
+    EXPECT_EQ(one.fightLength, three.fightLength);
+    EXPECT_EQ(one.traceTrial, three.traceTrial);
+    EXPECT_EQ(one.traceLength, three.traceLength);
+    ASSERT_EQ(one.timeline.size(), three.timeline.size());
+    for (size_t i = 0; i < one.timeline.size(); ++i) EXPECT_EQ(one.timeline[i].t, three.timeline[i].t);
+    for (const auto* side : {&one.members, &one.foes}) {
+        const auto& other = side == &one.members ? three.members : three.foes;
+        for (size_t i = 0; i < side->size(); ++i) {
+            EXPECT_EQ((*side)[i].summary.meanDps, other[i].summary.meanDps);
+            EXPECT_EQ((*side)[i].summary.p95, other[i].summary.p95);
+            EXPECT_EQ((*side)[i].share, other[i].share);
+            EXPECT_EQ((*side)[i].teamTimeAlive, other[i].teamTimeAlive);
+        }
+    }
+    for (int s = 0; s < 2; ++s)
+        for (size_t i = 0; i < tr1[s].size(); ++i) EXPECT_EQ(tr1[s][i].result.totalDamage, tr3[s][i].result.totalDamage);
+    const auto old1 = mayhem::runTeam(lib(), a, b, 17, 1), old4 = mayhem::runTeam(lib(), a, b, 17, 4);
+    EXPECT_EQ(old1.winRate, old4.winRate);
+    EXPECT_EQ(old1.fightLength, old4.fightLength);
+    for (size_t i = 0; i < old1.members.size(); ++i) EXPECT_EQ(old1.members[i].summary.meanDps, old4.members[i].summary.meanDps);
+}
+
+// A fight's effects are read through a per-fight cache once its build is set up (Fight::fxRead): two fights with
+// different builds in one process, on threads at once, each read their own.
+TEST(Team5, EffectCacheIsPerFight) {
+    const auto& k = *lib().find("Jinx");
+    const mayhem::Scenario sc = lib().scenarioFor(k);
+    const mayhem::Build crit{{"berserkers", "infinity_edge", "runaans"}, {}}, none{};
+    const auto a1 = mayhem::runTrialsOn(lib(), k, crit, sc, 40, 1), b1 = mayhem::runTrialsOn(lib(), k, none, sc, 40, 1);
+    const auto a4 = mayhem::runTrialsOn(lib(), k, crit, sc, 40, 4), b4 = mayhem::runTrialsOn(lib(), k, none, sc, 40, 4);
+    ASSERT_EQ(a1.size(), a4.size());
+    for (size_t i = 0; i < a1.size(); ++i) {
+        EXPECT_EQ(a1[i].totalDamage, a4[i].totalDamage);
+        EXPECT_EQ(b1[i].totalDamage, b4[i].totalDamage);
+    }
+    EXPECT_NE(mayhem::summarize(a1).meanDps, mayhem::summarize(b1).meanDps);
+}
+
 TEST(Team5, ATraceReplaysTheSameFight) {
     const auto a = team({"Jinx", "Lulu", "Malphite"}), b = team({"Ashe", "Braum", "Ahri", "Darius"});
     std::array<std::vector<mayhem::FightTrace>, 2> tr1, tr2;
