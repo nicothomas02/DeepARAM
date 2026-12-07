@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-05T00:24:49+00:00",
+  "built_at": "2026-12-06T22:35:44+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -5066,6 +5066,7 @@
        "bonus_hp": 0.16
       }
      },
+     "heal_duration": 1.0,
      "targeting": "Direction",
      "area": "line",
      "duration": 0.5,
@@ -13118,6 +13119,7 @@
        "ap": 1.5
       }
      },
+     "heal_duration": 3.0,
      "ally": true,
      "cost": 100.0,
      "targeting": "SelfAoe",
@@ -20938,6 +20940,7 @@
        "ap": 1.0
       }
      },
+     "heal_duration": 4.0,
      "cost": 40.0,
      "targeting": "Self",
      "area": "aoe",
@@ -21439,6 +21442,7 @@
        "ap": 0.15
       }
      },
+     "heal_duration": 6.0,
      "ally": true,
      "cost": 130.0,
      "targeting": "TargetOrLocation",
@@ -32794,6 +32798,7 @@
        "ap": 0.4
       }
      },
+     "heal_duration": 2.5,
      "cost": 65.0,
      "targeting": "Area",
      "area": "aoe",
