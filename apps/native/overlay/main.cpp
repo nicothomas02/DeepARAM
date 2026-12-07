@@ -236,6 +236,7 @@ struct ShadowGame {
   std::mutex mu;
   nlohmann::json offers = nlohmann::json::array(), closed = nlohmann::json::array(), readers_end = nullptr;
   nlohmann::json flag_kinds = nlohmann::json::object();
+  nlohmann::json quiet = nullptr;  // the readers' self-check line when it sent them to logging only ({t, quiet: why})
   // owner build: the game's stat sheets (as stats.jsonl), so the after-game check gets them with the game's upload
   nlohmann::json sheets = nlohmann::json::array();
   int flags = 0, ticks = 0, plans = 0;
@@ -245,6 +246,7 @@ struct ShadowGame {
     std::lock_guard<std::mutex> lk(mu);
     offers = nlohmann::json::array(), closed = nlohmann::json::array(), readers_end = nullptr;
     flag_kinds = nlohmann::json::object();
+    quiet = nullptr;
     sheets = nlohmann::json::array();
     flags = ticks = plans = 0;
     first_plan_s = -1, peak_cpu = peak_mb = 0;
@@ -292,6 +294,7 @@ void write_shadow_summary(bool played, const char* impl, const std::string& nati
          {"offers", g.offers},
          {"closed", g.closed},
          {"readers", g.readers_end},
+         {"readers_quiet", g.quiet},
          {"flags", g.flags},
          {"flag_kinds", g.flag_kinds},
          {"sheets", g.sheets},
@@ -308,6 +311,23 @@ void write_shadow_summary(bool played, const char* impl, const std::string& nati
     if (std::filesystem::is_directory(offers, ec)) {
       std::ofstream f(offers / L"shadow.jsonl", std::ios::app | std::ios::binary);
       f << line << "\n";
+      // the readers' own logs for this game, so a misread (wrong card, missed round, a quiet reader) can be traced
+      // from the upload without the PC (Kalista 2026-12-06): one line per log line, {"f": file, "r": its line};
+      // at most 4 MB in all, the small logs first
+      std::ofstream r(offers / L"shadow-readers.jsonl", std::ios::app | std::ios::binary);
+      size_t left = 4u << 20;
+      for (const wchar_t* name : {L"readers.jsonl", L"hud.jsonl", L"clicks.jsonl", L"flags.jsonl", L"reads.jsonl"}) {
+        std::ifstream in(g_logs.dir() / name, std::ios::binary);
+        const std::string fname = std::filesystem::path(name).string();
+        for (std::string l; left > 0 && std::getline(in, l);) {
+          if (!l.empty() && l.back() == '\r') l.pop_back();
+          if (l.empty() || l.front() != '{') continue;
+          const std::string out = "{\"f\":\"" + fname + "\",\"r\":" + l + "}\n";
+          if (out.size() > left) { left = 0; break; }
+          r << out;
+          left -= out.size();
+        }
+      }
     }
   }
 #endif
@@ -513,6 +533,12 @@ void worker_body() {
                 else if (e.kind == readers::ReaderEvent::Kind::Closed) g_shadow_game.closed.push_back(j);
                 else if (j.value("game", "") == "end") g_shadow_game.readers_end = j;
               }
+            }
+            // the self-check sent the readers to logging only (a slow frame read or CPU): when and why, in the summary
+            if (e.kind == readers::ReaderEvent::Kind::Health && e.line.find("\"quiet\":\"") != std::string::npos) {
+              auto j = nlohmann::json::parse(e.line, nullptr, false);
+              std::lock_guard<std::mutex> lk(g_shadow_game.mu);
+              if (j.is_object() && g_shadow_game.quiet.is_null()) g_shadow_game.quiet = j;
             }
             // capture setup at reader start (borderless access asked outside a game): one app.jsonl line
             if (e.kind == readers::ReaderEvent::Kind::Capture && e.line.find("\"prepare\"") != std::string::npos)
