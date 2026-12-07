@@ -43,7 +43,7 @@
 * { box-sizing: border-box; }
 html, body { background: var(--bg); color: var(--fg); }
 body { margin: 0; font: 14px/1.5 var(--body); }
-.wrap { margin: 0 auto; padding-block: 40px 48px;
+.wrap { margin: 0 auto; padding-block: 16px 48px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   display: grid; gap: 16px; }
 header { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 24px; justify-content: space-between; }
@@ -113,10 +113,17 @@ html.embedded header { justify-content: flex-end; }
 .status.busy::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%;
   border: 2px solid var(--fg); border-right-color: transparent; animation: spin .8s linear infinite; vertical-align: -1px; }
 @keyframes spin { to { transform: rotate(1turn); } }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
-.stats div { display: grid; gap: 2px; }
-.stats small { color: var(--muted); font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
-.stats b { font: 600 24px var(--mono); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+/* Result numbers as a grid of small tiles, two to a row on phones (sweep 2026-12-06: one per line ran ~900px tall). */
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px 16px; }
+.stats div { display: grid; gap: 2px; align-content: start; }
+.stats small { color: var(--muted); font: 500 14px/1.25 var(--body); }
+.stats b { font: 600 22px var(--mono); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+  .stats b { font-size: 18px; }
+}
+.card h2.typical { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 22px; }
+.card h2.typical b { font: 600 14px var(--body); letter-spacing: 0; text-transform: none; }
 .good { color: var(--good); } .bad { color: var(--bad); }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
 th { font: 500 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: right; padding: 6px 8px; font-weight: 500; }
@@ -141,7 +148,7 @@ td.who { font-family: var(--body); }
 .tick.ally { top: 0; } .tick.enemy { top: 52px; }
 .tick.enemy img { border-color: var(--hp-low); }
 .axis { display: flex; justify-content: space-between; font: 500 10.5px var(--mono); color: var(--muted); }
-.note { color: var(--muted); font-size: 12px; max-width: 80ch; }
+.note { color: var(--muted); font-size: 14px; max-width: 80ch; }
 .how summary { cursor: pointer; }
 .how p { margin: 6px 0 0; }
 [hidden] { display: none !important; }
@@ -208,16 +215,15 @@ td.who { font-family: var(--body); }
     <h2 id="resTitle">Result</h2>
     <div class="stats">
       <div><small>Wins this simulated fight</small><b id="winRate">–</b></div>
-      <div><small>Teamfights simulated</small><b id="trials">–</b></div>
       <div><small>Fight length</small><b id="fightLen">–</b></div>
       <div><small>Your team's DPS</small><b id="teamDps">–</b></div>
       <div><small>Enemy team's DPS</small><b id="enemyDps">–</b></div>
+      <div><small>Teamfights simulated</small><b id="trials">–</b></div>
     </div>
     <p class="note">One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.</p>
-    <h2 style="margin-top:22px">A typical fight</h2>
+    <!-- The fight the replay shows: its winner beside the heading, its length on the timeline's axis. -->
+    <h2 class="typical">A typical fight <b id="shownWinner" hidden></b></h2>
     <div class="stats" id="shownStats" hidden>
-      <div><small>Winner</small><b id="shownWinner">–</b></div>
-      <div><small>Fight length</small><b id="shownLen">–</b></div>
       <div><small>Your team's Health left</small><b id="allyHpLeft">–</b></div>
       <div><small>Enemy team's Health left</small><b id="foeHpLeft">–</b></div>
     </div>

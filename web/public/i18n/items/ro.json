@@ -106,7 +106,7 @@
  "AD": "AD",
  "AP": "AP",
  "boost among finished builds": "avantaj între build-urile terminate",
- "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "Avantajul între build-urile terminate compară obiectul cu celelalte build-uri complete ale campionilor săi, astfel încât un campion ale cărui meciuri terminate merg pur și simplu mai bine sau mai rău nu contează pentru sau împotriva lui. Locul {n} din {total} obiecte legendare după acest criteriu.",
+ "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items by this boost.": "Avantajul între build-urile terminate compară obiectul cu celelalte build-uri complete ale campionilor săi, astfel încât un campion ale cărui meciuri terminate merg pur și simplu mai bine sau mai rău nu contează pentru sau împotriva lui. Locul {n} din {total} obiecte legendare după acest criteriu.",
  "What it's built for": "Pentru ce se construiește",
  "#{rank} of {of}": "#{rank} din {of}",
  "{v} alive": "{v} în viață",

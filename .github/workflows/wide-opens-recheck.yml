@@ -11,6 +11,9 @@ name: Wide opens recheck
 # holders of each augment build far more (wide_opens.py --pull), any item type; it commits pull_opens.jsonl/.json.
 # mode "existing" (2026-12-06, role scorer fix) replays the wide sweep's projected entries already in augment-opens.json
 # (wide_opens.py --existing, from wide_opens.jsonl's rows); it commits wide_existing.jsonl/.json.
+# mode "final" (2026-12-06 evening, Nico's review of Ryze/Soraka/Spirit Visage) re-checks every augment-opens.json entry
+# at its own decision with the current role scorer plus same-type opportunity cost (final_check.py); it commits
+# final_check.jsonl, applied by hand with final_check.py --write in an engine release.
 on:
   workflow_dispatch:
     inputs:
@@ -19,7 +22,7 @@ on:
         required: false
         default: ""
       mode:
-        description: "wide (sweep leads), pull (real holders' item pulls) or existing (replay the live wide entries)"
+        description: "wide (sweep leads), pull (real holders' item pulls), existing (replay the live wide entries) or final (re-check every live entry)"
         required: false
         default: "wide"
 
@@ -62,6 +65,11 @@ jobs:
         run: |
           python3 research/breakpoints/wide_opens.py --existing --shard "${{ matrix.k }}/12" \
             --procs "$(nproc)" --fresh --out "shard-${{ matrix.k }}.jsonl"
+      - name: Final check shard
+        if: inputs.mode == 'final'
+        run: |
+          UT_SCORE=role python3 research/breakpoints/final_check.py --shard "${{ matrix.k }}/12" \
+            --procs "$(nproc)" --out "shard-${{ matrix.k }}.jsonl"
       - name: Recheck shard
         if: inputs.mode == 'wide'
         run: |
@@ -93,6 +101,9 @@ jobs:
             cat shards/*/*.jsonl > research/breakpoints/pull_opens.jsonl
             wc -l research/breakpoints/pull_opens.jsonl
             UT_SCORE=role python3 research/breakpoints/wide_opens.py --pull --reuse
+          elif [ "${{ inputs.mode }}" = "final" ]; then
+            cat shards/*/*.jsonl > research/breakpoints/final_check.jsonl
+            wc -l research/breakpoints/final_check.jsonl
           elif [ "${{ inputs.mode }}" = "existing" ]; then
             cat shards/*/*.jsonl > research/breakpoints/wide_existing.jsonl
             wc -l research/breakpoints/wide_existing.jsonl
@@ -106,7 +117,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in wide_opens.jsonl wide_opens.json pull_opens.jsonl pull_opens.json wide_existing.jsonl wide_existing.json; do
+          for f in wide_opens.jsonl wide_opens.json pull_opens.jsonl pull_opens.json wide_existing.jsonl wide_existing.json final_check.jsonl; do
             [ -e "research/breakpoints/$f" ] && git add "research/breakpoints/$f"
           done
           if ! git diff --cached --quiet; then

@@ -106,7 +106,7 @@
  "AD": "AD",
  "AP": "AP",
  "boost among finished builds": "přínos mezi dokončenými buildy",
- "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "Přínos mezi dokončenými buildy porovnává předmět s ostatními dokončenými buildy jeho šampionů, takže šampion, jehož dokončené hry prostě jdou lépe nebo hůře, nehraje pro ani proti němu. Podle toho {n}. z {total} legendárních předmětů.",
+ "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items by this boost.": "Přínos mezi dokončenými buildy porovnává předmět s ostatními dokončenými buildy jeho šampionů, takže šampion, jehož dokončené hry prostě jdou lépe nebo hůře, nehraje pro ani proti němu. Podle toho {n}. z {total} legendárních předmětů.",
  "What it's built for": "K čemu se staví",
  "#{rank} of {of}": "#{rank} z {of}",
  "{v} alive": "{v} naživu",

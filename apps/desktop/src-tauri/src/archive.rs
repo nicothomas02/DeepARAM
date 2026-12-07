@@ -184,6 +184,9 @@ impl FullTimelines {
 /// is the native overlay's own line for the game (written at the game's end, #1018), for its shadow-game gate.
 const LOG_FILES: [&str; 4] = ["offers.jsonl", "shown.jsonl", "screens.jsonl", SHADOW];
 const SHADOW: &str = "shadow.jsonl";
+/// The native overlay's readers' own logs for the game (readers, HUD, clicks, flags, reads), filed and sent with
+/// shadow.jsonl so a misread can be traced from the upload (Kalista 2026-12-06).
+const SHADOW_READERS: &str = "shadow-readers.jsonl";
 
 fn gz(v: &Value) -> Vec<u8> {
     gzip(v.to_string().as_bytes())
@@ -355,12 +358,17 @@ fn sync(app: &AppHandle) -> Result<bool, String> {
                     write(&git.dir.join(&p), &gzip(&bytes))?;
                     paths.push(p);
                     now_shadow.push(id);
+                    if let Ok(bytes) = fs::read(logs_of(id).join(SHADOW_READERS)) {
+                        let p = format!("archive/owner-app/games/{id}/{SHADOW_READERS}.gz");
+                        write(&git.dir.join(&p), &gzip(&bytes))?;
+                        paths.push(p);
+                    }
                 }
             }
             if has("logs", id) {
                 now_logs.push(id);
             } else if has_logs(id) {
-                for f in LOG_FILES {
+                for f in LOG_FILES.iter().copied().chain([SHADOW_READERS]) {
                     if let Ok(bytes) = fs::read(logs_of(id).join(f)) {
                         let p = format!("archive/owner-app/games/{id}/{f}.gz");
                         write(&git.dir.join(&p), &gzip(&bytes))?;

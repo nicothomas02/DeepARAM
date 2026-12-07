@@ -357,11 +357,11 @@
     $("enemyDps").textContent = Math.round(res.enemy_dps).toLocaleString();
     // The fight shown (the replay's): who won, how long it took and each team's Health left.
     $("shownStats").hidden = !trace;
+    $("shownWinner").hidden = !trace;
     if (trace) {
       const f = trace.fight, win = $("shownWinner");
       win.textContent = f.winner === "ally" ? T("Your team wins") : f.winner === "enemy" ? T("Enemy team wins") : T("Draw");
       win.className = f.winner === "ally" ? "good" : f.winner === "enemy" ? "bad" : "";
-      $("shownLen").textContent = T("{n} s", { n: f.duration.toFixed(1) });
       // Each team's Health left: the sum of its units' own (absolute) Health left, and that share of the team's Health.
       const hpLeft = (/** @type {"ally" | "enemy"} */ side) => {
         let left = 0, max = 0;
