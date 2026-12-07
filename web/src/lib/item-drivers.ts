@@ -48,11 +48,15 @@ export function itemDrivers(item: number, pool: number[], situation?: Situation 
     .map((d) => (d.aug !== undefined ? { augment: d.aug, rel: d.rel } : { kind: d.kind!, rel: d.rel }));
 }
 
+/** Largest multiple shown as is; above it the hover says "20×+" (a tiny base buy rate makes larger ones noise). */
+export const MAX_TIMES = 20;
 /** "1.5" for "1.5× as likely": rel is the lift over the item's base buy rate, so the multiple is 1 + rel. */
 export const timesText = (rel: number) => {
-  const x = 1 + rel;
+  const x = Math.min(1 + rel, MAX_TIMES);
   return x >= 10 ? String(Math.round(x)) : x.toFixed(1).replace(/\.0$/, "");
 };
+/** The hover's words for a multiple: "{n}× as likely", or "20×+ as likely" past MAX_TIMES. */
+export const timesPart = (rel: number) => ({ t: 1 + rel > MAX_TIMES ? "{n}×+ as likely" : "{n}× as likely", v: { n: timesText(rel) } });
 
 /** Hover words for a situation driver. */
 export const DRIVER_LABEL: Record<DriverKind, string> = {

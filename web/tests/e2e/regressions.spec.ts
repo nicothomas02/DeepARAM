@@ -375,6 +375,11 @@ test("situational items: a rarely bought winner carries its top driver, named on
   // on the tile's top-left corner, apart from an augment swap's bottom-right badge
   expect(b!.y).toBeLessThan(t!.y + t!.height / 2);
   expect(b!.x).toBeLessThan(t!.x + t!.width / 2);
+  // with a mouse the item card covers the tip, so the card carries the same line
+  if (test.info().project.name === "desktop") {
+    await tile.locator("img.cp-icon").hover();
+    await expect(page.locator(".hover-card .hover-card-note")).toHaveText(/Bought more with · .+× as likely.*Correlation, not cause/);
+  }
 });
 
 // Nico 2026-12-06: "Situational items repeated twice" and "Builds by style (at bottom) is repetitive". Each build tab's

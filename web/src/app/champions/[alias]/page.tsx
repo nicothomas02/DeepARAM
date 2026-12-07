@@ -116,7 +116,7 @@ import CritPicker from "@/components/champion/CritPicker";
 import { critPool } from "@/lib/crit-amounts";
 import { damageTypes } from "@/lib/damage-types";
 import { augmentSynergy } from "@/lib/augment-synergy";
-import { DRIVER_LABEL, itemDrivers, rareWinner, timesText, type Driver } from "@/lib/item-drivers";
+import { DRIVER_LABEL, itemDrivers, rareWinner, timesPart, type Driver } from "@/lib/item-drivers";
 import DriverIcon from "@/components/champion/DriverIcon";
 
 const AUG_NAMES = augmentNames as Record<string, string>;
@@ -380,7 +380,7 @@ export default async function ChampionPage({
           { t: "Bought more with" },
           ...ds.flatMap((d) => [
             "augment" in d ? { augment: d.augment, en: AUG_NAMES[d.augment] ?? "" } : { t: DRIVER_LABEL[d.kind] },
-            { t: "{n}× as likely", v: { n: timesText(d.rel) } },
+            timesPart(d.rel),
           ]),
           { t: "Correlation, not cause" },
         ]
@@ -620,6 +620,7 @@ export default async function ChampionPage({
                     ...(clash !== undefined ? [{ t: "Replaces {item}", v: { item: info[clash]?.name ?? "" } }] : []),
                     ...driverParts(why),
                   ]}
+                  note={driverParts(why)}
                 >
                   {badge ? (
                     <span className="cp-sit-icon">

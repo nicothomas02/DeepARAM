@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CORR_MAX_PICK, CORR_MIN_LIFT, DRIVER_LABEL, driverItem, itemDrivers, MAX_DRIVERS, rareWinner, timesText } from "@/lib/item-drivers";
+import { CORR_MAX_PICK, CORR_MIN_LIFT, DRIVER_LABEL, driverItem, itemDrivers, MAX_DRIVERS, rareWinner, timesPart, timesText } from "@/lib/item-drivers";
 import drivers from "@/data/item-drivers.json";
 import { championPage } from "@/lib/champion-page";
 import pools from "../../../simulator/data/augment_pools.json";
@@ -42,6 +42,10 @@ describe("item drivers", () => {
     expect(timesText(1)).toBe("2");
     expect(timesText(0.49)).toBe("1.5");
     expect(timesText(15.57)).toBe("17");
+    expect(timesPart(1)).toEqual({ t: "{n}× as likely", v: { n: "2" } });
+    // capped: Protein Shake -> Locket of the Iron Solari is 47x on a tiny base rate
+    expect(timesPart(19)).toEqual({ t: "{n}× as likely", v: { n: "20" } });
+    expect(timesPart(46.5)).toEqual({ t: "{n}×+ as likely", v: { n: "20" } });
   });
 
   it("only rarely bought items that win a lot carry the icon", () => {
