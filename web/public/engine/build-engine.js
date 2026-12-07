@@ -38,6 +38,7 @@ var DeepEngine = (() => {
     CONVERTERS: () => CONVERTERS,
     CONVERTER_FLIPS: () => CONVERTER_FLIPS,
     CONVERTER_GAIN: () => CONVERTER_GAIN,
+    CONVERTER_REAL: () => CONVERTER_REAL,
     CONVERTER_TIMING: () => CONVERTER_TIMING,
     CORE_STRICTNESS: () => CORE_STRICTNESS,
     CRIT_AUGMENTS: () => CRIT_AUGMENTS,
@@ -17247,7 +17248,94 @@ var DeepEngine = (() => {
           ]
         }
       }
-    }
+    },
+    real: {
+      "1206": {
+        akshan: {
+          ap: [
+            1.4,
+            1.2,
+            1714,
+            57311
+          ]
+        },
+        fiora: {
+          ap: [
+            0.3,
+            0.3,
+            2741,
+            129525
+          ]
+        },
+        qiyana: {
+          ap: [
+            7.3,
+            18.4,
+            15741,
+            87576
+          ]
+        },
+        vayne: {
+          ap: [
+            -0.1,
+            -0.3,
+            37840,
+            81064
+          ]
+        },
+        vi: {
+          ap: [
+            1.4,
+            2.2,
+            6391,
+            59671
+          ]
+        }
+      },
+      "1205": {
+        amumu: {
+          fighter: [
+            3.1,
+            8.7,
+            19105,
+            45149
+          ]
+        },
+        diana: {
+          fighter: [
+            2.9,
+            10.8,
+            33569,
+            84951
+          ]
+        },
+        rakan: {
+          ap: [
+            3.6,
+            9.1,
+            15998,
+            3137
+          ]
+        },
+        udyr: {
+          fighter: [
+            3.7,
+            14.6,
+            38897,
+            117898
+          ]
+        },
+        volibear: {
+          fighter: [
+            -0.3,
+            -1.9,
+            92087,
+            108943
+          ]
+        }
+      }
+    },
+    about_real: "converterRealFlip (Nico 2026-12-07 'Follow real games (switch)'): the switched style's real win rate minus the win rate of the champion's converter holders (AramHex): [points, z, style games, holder games]. A switch the simulator blocks goes ahead where z >= 4 (nicheBuilds' trigger bar). research/augment-interactions/converter_real.py."
   };
 
   // src/data/sim-kit-short.json
@@ -35257,7 +35345,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.93";
+  var ENGINE_VERSION = "1.4.94";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -35345,6 +35433,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     questItems: { source: "game data", on: true, why: "A quest augment whose requirement is a set of items (its own text: Ultra Hydra = Ravenous, Profane and Titanic Hydra; Icathia's Fall = Sunfire Aegis and Hollow Radiance; Wooglet's Witchcap = Rabadon's Deathcap and Zhonya's Hourglass) gets every one of them in the path once the path or your items hold one, or the augment's build pull adds one that fits the kit (kitFit), so it never lands on a kit that builds none. Archive, all players: 77 of 86 Ultra Hydra, 84 of 88 Icathia's Fall and 268 of 290 Wooglet's holders own them all. Where the missing ones go in the order is estimated." },
     augmentItemsEarly: { source: "data", on: true, why: "An item a converter or lean-in augment adds takes a core place only when the augment's holders build it earlier than other players (augment-item-shift early z >= 2, the same bar augmentRush uses), so no augment pushes a hand-listed item into the core without data. Nico 2026-11-28: don't force Manamune with ADAPt unless it improves the build at that point, like all other items, no item-specific bias (ADAPt holders finish Manamune more but never earlier: early z -1.4)." },
     converterSimFlip: { source: "assumption", on: true, why: "Nico approved 2026-12-06 (card 'Should a converter switch build style only when the simulator agrees?'): 'Only when sim says it's not worse'. ADAPt or escAPADe switches the build to another style on its own (nicheIntent, or its augment-replan vote) only where the simulator, both builds holding the augment, doesn't score the switched path clearly worse than the path without the switch (five-enemy fights at the 6th legendary decision, the role's fitted weights, seeds 7-10, the simNoise bar: mean worse by more than 1% and twice its seed noise; research/augment-interactions/converter_flips.py -> converter-flips.json). Sweep 2026-12-06 (11 switches): blocked escAPADe's AP switch on Vi (-26.1%), Qiyana (-11.8%), Akshan (-11.3%; its 6 archived holders stayed AD) and Fiora (-3.0 +- 0.9), and ADAPt's AD switch on Udyr (-6.0); kept Diana AD (+19.6), Amumu AD (+2.5), Volibear AD (-0.9 +- 0.8), Rakan AP (-0.5), Vayne AP (-0.1); Hecarim has no simulator row. The other style stays a tab on the champion page; a second signal (another trigger, an owned core item of that style) still switches. Champions or styles without a simulator row switch as before. Estimated." },
+    converterRealFlip: { source: "data", on: true, why: "Nico 2026-12-07 (card 'Should Qiyana's escAPADe AP build switch even though the simulator says it's worse?'): 'Follow real games (switch)': real games override converterSimFlip where real data clearly favors the switch. A converter switch the simulator blocks goes ahead when the switched style's real win rate beats the champion's converter holders' win rate (whatever they built) with z >= 4, nicheBuilds' trigger bar (converter-flips.json 'real', research/augment-interactions/converter_real.py, AramHex). Of the 5 blocked switches: escAPADe AP on Qiyana (+7.3 pts, z 18.4) and ADAPt AD on Udyr (+3.7, z 14.6) switch again; Vi (+1.4, z 2.2), Akshan (+1.4, z 1.2) and Fiora (+0.3, z 0.3) stay blocked." },
     simConverterSlot: { source: "assumption", on: true, why: "Nico approved 2026-12-06 (card 'With ADAPt, should Manamune move up to slot 3 as the simulator says?'): 'Follow the simulator (slot 3)'. For ADAPt, a converter item the simulator says the augment re-prices on this champion past the noise bar (converterTiming row with a slot) counts as early even though holders don't finish it earlier (augmentItemsEarly), so it is bought from the simulator's slot (Manamune about slot 3). Real data leaned the other way (holders finish Manamune more but never earlier: early z -1.4); this is his call. No Mana, No Problem too (Nico 2026-12-06, card 'Time No Mana No Problem's Archangel's by the simulator, like ADAPt?': 'Follow the simulator'): Archangel's Staff moves up on 14 champions (Morgana, Nami, Seraphine, Soraka, Bard, Rakan: 1st; Neeko, Gragas: 2nd; Ahri, Syndra, Fizz, Kayle, LeBlanc: 3rd) and Rod of Ages goes first on 13 where the simulator times it 1st (Lux, Orianna, Brand); a Rod of Ages it times later keeps that slot over firstBuys. Estimated." },
     tankConverter: { source: "assumption", on: true, why: "A converter augment's damage item (converterItems: Ethereal Weapon's Lich Bane, Nashor's Tooth, Blade of the Ruined King) doesn't join a tank build (the champion's most-played style is tank, or its core has no AP or AD item) unless the champion's own builds list it; the same holds for an item a held augment opens (augmentOpens: the archive replay of 2026-12-06 found Ethereal Weapon's Blade of the Ruined King on Alistar and Zac from the pull search). Nico 2026-11-29: 'Heartsteel would make most sense for tank builds. For AP, lich bane'. Replay of the archive on 1.4.51: Ethereal Weapon put Lich Bane in Nautilus's (5 moments) and Braum's (3) paths; their players never list it. Estimated; Nico approved 2026-11-29." },
     converterLater: { source: "data", on: true, why: "A converter's item that its holders build far more (build pull past the pairFdr build bar) but not earlier (early pull under the early bar) joins the path right after the core instead of in it: only on AP champions (Nico's question was for them; Blade of the Ruined King on AD champions keeps the early test and converterTiming) and only for on-hit converters (Ethereal Weapon, Double Tap; Juiced's Manamune, No Mana, No Problem's Archangel's and Big Shot's Infinity Edge keep the early test, since Nico's call was about Lich Bane), only an item of the champion's own damage type (not one a conversion makes fit, so ADAPt's Manamune stays off mages), with kitFit and tankConverter, and only where the simulator has no converterTiming row (its slot decides there). Lean-in augments (Lich Brain -> Riftmaker) keep the early test (Nico 2026-11-28: no item enters the path unless it improves the build at that point). Ethereal Weapon -> Lich Bane: build z 15.9, early z 2.6 (bar 2.9), so AP champions such as Lux, Hwei and Zilean take it after the core. Nico 2026-11-29: 'For AP, lich bane', then chose 'After the core'." },
@@ -36335,10 +36424,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var TO_AP = /* @__PURE__ */ new Set([1205, 205]);
   var TO_AD = /* @__PURE__ */ new Set([1206, 206]);
   var CONVERTER_FLIPS = converter_flips_default.augments;
+  var CONVERTER_REAL = converter_flips_default.real ?? {};
   function converterFlipOk(a, champ, st) {
     if (!RULES.converterSimFlip.on || !(TO_AP.has(a) || TO_AD.has(a))) return true;
     const r = CONVERTER_FLIPS[String(TO_AP.has(a) ? 1205 : 1206)]?.[champKey(champ)]?.[st];
-    return !r || r[0] > -Math.max(1, 2 * r[1]);
+    if (!r || r[0] > -Math.max(1, 2 * r[1])) return true;
+    const real = CONVERTER_REAL[String(TO_AP.has(a) ? 1205 : 1206)]?.[champKey(champ)]?.[st];
+    return RULES.converterRealFlip.on && !!real && real[0] > 0 && real[1] >= 4;
   }
   var shiftSure = (v, at) => !!v && Math.abs(v[4 + at]) >= 4 && v[2 + at] >= 50;
   function shiftOf(taken, id) {
@@ -38054,7 +38146,7 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
   // next to this script, or deeparam.com's when it was loaded some other way; cache-busted by engine version and the
   // wasm's own hash (scripts/build-engine.mjs writes it here), so a new loader never pairs with a cached old wasm
   var base = typeof here === "string" && /^https?:\/\//.test(here) ? here.replace(/[?#].*$/, "").replace(/[^/]*$/, "") : "https://deeparam.com/engine/";
-  var hash = "5cef8dbc28cc";
+  var hash = "b32ff6bd1a72";
   var url = base + "cpp/deeparam_engine.wasm?v=" + encodeURIComponent(TS.ENGINE_VERSION + (hash.charAt(0) === "_" ? "" : "-" + hash));
 
   var M = null, e = 0, native = null;

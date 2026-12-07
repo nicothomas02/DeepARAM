@@ -79,7 +79,7 @@ import {
   minutesLeft,
   consumablePick,
   CONVERTER_TIMING,
-  CONVERTER_FLIPS, AUGMENT_OPENS } from "@/lib/engine/build-engine";
+  CONVERTER_FLIPS, CONVERTER_REAL, AUGMENT_OPENS } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 
 const icon = (id: number) => `/icons/items/${220000 + id}.png`;
@@ -580,6 +580,13 @@ describe("build engine", () => {
     expect(one("Diana", [1205]).switched?.style).toBe("AD");
     RULES.converterSimFlip.on = false;
     try { expect(one("Vi", [1206]).switched?.style).toBe("AP"); } finally { RULES.converterSimFlip.on = true; }
+    // converterRealFlip (Nico 2026-12-07, 'Follow real games (switch)'): real games override the block where the switched
+    // style clearly beats the converter's holders (z >= 4): Qiyana AP (+7.3, z 18) switches, Vi (+1.4, z 2.2) stays
+    expect(CONVERTER_REAL["1206"].qiyana.ap[1]).toBeGreaterThanOrEqual(4);
+    expect(CONVERTER_REAL["1206"].vi.ap[1]).toBeLessThan(4);
+    expect(one("Qiyana", [1206]).switched?.style).toBe("AP");
+    RULES.converterRealFlip.on = false;
+    try { expect(one("Qiyana", [1206]).switched).toBeNull(); } finally { RULES.converterRealFlip.on = true; }
     // Jeweled Gauntlet: Infinity Edge isn't built earlier by its holders either, with or without ADAPt
     expect(core([1048])).not.toContain(3031);
     // with ADAPt it's an augment swap (Jeweled Gauntlet + ADAPt, Nico 2026-11-24), placed after the core

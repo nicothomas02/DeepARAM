@@ -384,6 +384,11 @@
   "on": true,
   "why": "Nico approved 2026-12-06 (card 'Should a converter switch build style only when the simulator agrees?'): 'Only when sim says it's not worse'. ADAPt or escAPADe switches the build to another style on its own (nicheIntent, or its augment-replan vote) only where the simulator, both builds holding the augment, doesn't score the switched path clearly worse than the path without the switch (five-enemy fights at the 6th legendary decision, the role's fitted weights, seeds 7-10, the simNoise bar: mean worse by more than 1% and twice its seed noise; research/augment-interactions/converter_flips.py -> converter-flips.json). Sweep 2026-12-06 (11 switches): blocked escAPADe's AP switch on Vi (-26.1%), Qiyana (-11.8%), Akshan (-11.3%; its 6 archived holders stayed AD) and Fiora (-3.0 +- 0.9), and ADAPt's AD switch on Udyr (-6.0); kept Diana AD (+19.6), Amumu AD (+2.5), Volibear AD (-0.9 +- 0.8), Rakan AP (-0.5), Vayne AP (-0.1); Hecarim has no simulator row. The other style stays a tab on the champion page; a second signal (another trigger, an owned core item of that style) still switches. Champions or styles without a simulator row switch as before. Estimated."
  },
+ "converterRealFlip": {
+  "source": "data",
+  "on": true,
+  "why": "Nico 2026-12-07 (card 'Should Qiyana's escAPADe AP build switch even though the simulator says it's worse?'): 'Follow real games (switch)': real games override converterSimFlip where real data clearly favors the switch. A converter switch the simulator blocks goes ahead when the switched style's real win rate beats the champion's converter holders' win rate (whatever they built) with z >= 4, nicheBuilds' trigger bar (converter-flips.json 'real', research/augment-interactions/converter_real.py, AramHex). Of the 5 blocked switches: escAPADe AP on Qiyana (+7.3 pts, z 18.4) and ADAPt AD on Udyr (+3.7, z 14.6) switch again; Vi (+1.4, z 2.2), Akshan (+1.4, z 1.2) and Fiora (+0.3, z 0.3) stay blocked."
+ },
  "simConverterSlot": {
   "source": "assumption",
   "on": true,
