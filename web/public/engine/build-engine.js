@@ -35345,7 +35345,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.94";
+  var ENGINE_VERSION = "1.4.95";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -35423,6 +35423,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     gritStacks: { source: "kit rule", on: true, why: "Outlaw's Grit gives a stack per dash or blink for 15 s, up to 5 (wiki), so its pairs (dash and armor/MR augments) count by the stacks the kit holds: points x stacks / 5, stacks = min(5, 15 x casts / cooldown over the kit's dashes and blinks; data/estimates/grit_stacks.py from the simulator's kit parse). Maokai (Twisted Advance, 10 s) holds 1.5, so +1 pairs count +0.3. Champions whose passive dashes (Kalista, Samira...) keep the flat points. Nico approved it 2026-11-29 (decision card: 'Scale by stacks the kit holds')." },
     ownAugmentRush: { source: "data", on: true, why: "An augment rush (augmentRush) comes from the augment's holders across all champions, so it rushes only an item this champion's own players build (its build lists, or 1,000+ games bought that are also 0.5%+ of its games, OWN_ITEM_MIN and OWN_ITEM_SHARE; Nico chose the share 2026-11-29), except the item the augment upgrades or quests for (Nico 2026-11-29: 'Rushing item tied to augment that upgrades it is typically best move'). Nico 2026-11-28: never borrow data from similar champions. Thin-data self-play 2026-11-29: Double Time rushed Rabadon's Deathcap and then Archangel's Staff on Ornn, whose players build neither 1,000 times." },
     thinTie: { source: "assumption", on: true, why: "In a near-tie (nearTies), 'fewer players take it' doesn't pick a lower-scored rarer card when the tie comes only from that card's own few games: the gap must still be inside the band at the better-measured card's standard error on both. Practice game self-play 2026-11-29: 'fewer players' decided 102 of 178 tie-break Takes, mostly for thin cards. Nico approved trying it 2026-11-29 ('Try this fix and see if simulator can assist in decision'; the simulator orders augment pairs like real games only 60% of the time where real games are clear, 52% inside the band, research/deep-review/sim-vs-real/aug-agree.json, so it isn't used here)." },
+    tieHeldOnly: { source: "assumption", on: true, why: "In a near-tie (nearTies), only a pair with an augment you already hold moves Take off the higher-scored card; combo potential, a team that suits it and fewer players no longer do (they are guesses about later offers, not evidence). Kalista 2026-12-06: Take went to Kill Secured (59, more combo potential) over Veil of Warding (62) and Deft (60); Nico took Deft. Nico decides (2026-12-07, decision card): 'Higher score, unless held pair'." },
     tieBreakTake: { source: "assumption", on: true, why: "When cards are near-tied (nearTies), the tie-break picks the card to take, and Take follows it with a Tie-break label (rerollAdvice tie). Order: a pair with augments you hold (known now), then combo potential, then a team that suits it, then fewer players. Nico approved it 2026-11-29 (decision card: 'Synergy you hold first; Take follows')." },
     augmentRush: { source: "data", on: true, why: "An augment whose holders build one item far more and earlier (real lobbies, augment-item-shift: build z >= 3, early z >= 2, +15 pts build share, of the build's damage type unless ADAPt; 21 pairs, e.g. Upgrade Stormsurge -> Stormsurge +52 pts, Wooglet's -> Zhonya's, Ultra Hydra -> a Hydra) puts it in the core and makes it Next. Nico 2026-11-24: the core should change when an augment calls for rushing an item; small augments don't churn it." },
     simNoise: { source: "data", on: true, why: "A simulator item result counts only when it beats both its own seed noise and the gap at which the simulator starts to agree with real games, not a fixed 2%. Each comparison is the mean of 4 seeds (300 trials each); it must clear twice its standard error and 1%. One 600-trial seed swings by 0.7 pts at the median and 1.5 at the 90th percentile (seed_noise.py, 812 comparisons), and 17 of the 45 items-an-augment-opens kept at one seed failed at another. Under a 1% gap the simulator orders a champion's items like real holders no better than a coin flip (48-55%); from 1-2% it agrees 59% of the time (95% low 55%), 6-10% 70% (item_margin.py, 173 champions, pairs with a clear real gap; correlated, not causal). Used by converterTiming (gain) and by the data in converter-timing.json, augment-opens.json and upgrade-timing.json. Rules audit 2026-11-29, row 1." },
@@ -35839,6 +35840,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const held = [...rows].sort((a, b) => (b.held ?? 0) - (a.held ?? 0));
       if ((held[0].held ?? 0) - (held[1].held ?? 0) >= 0.05) return { id: held[0].id, why: "pairs with an augment you hold" };
     }
+    if (RULES.tieHeldOnly.on) return null;
     const pot = [...rows].sort((a, b) => b.potential - a.potential);
     if (pot[0].potential - pot[1].potential >= 0.05) return { id: pot[0].id, why: "more combo potential" };
     const helps = team ? rows.filter((a) => allyFit(a.id, team.allies, team.fit)) : [];
@@ -38146,7 +38148,7 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
   // next to this script, or deeparam.com's when it was loaded some other way; cache-busted by engine version and the
   // wasm's own hash (scripts/build-engine.mjs writes it here), so a new loader never pairs with a cached old wasm
   var base = typeof here === "string" && /^https?:\/\//.test(here) ? here.replace(/[?#].*$/, "").replace(/[^/]*$/, "") : "https://deeparam.com/engine/";
-  var hash = "b32ff6bd1a72";
+  var hash = "d94ca63fb792";
   var url = base + "cpp/deeparam_engine.wasm?v=" + encodeURIComponent(TS.ENGINE_VERSION + (hash.charAt(0) === "_" ? "" : "-" + hash));
 
   var M = null, e = 0, native = null;

@@ -757,6 +757,8 @@ Val tie_break(const Val& picks, const std::string& champ, const Ids& ids_, const
     js::sort_by(held, [](const Val& a, const Val& b) { return b.get("held").num_or(0) - a.get("held").num_or(0); });
     if (held[0].get("held").num_or(0) - held[1].get("held").num_or(0) >= 0.05) return why(held[0].get("id"), "pairs with an augment you hold");
   }
+  // tieHeldOnly (Nico 2026-12-07): nothing else moves Take off the higher score
+  if (rule("tieHeldOnly")) return nullptr;
   std::vector<Val> pot = rows;
   js::sort_by(pot, [](const Val& a, const Val& b) { return b.get("potential").num() - a.get("potential").num(); });
   if (pot[0].get("potential").num() - pot[1].get("potential").num() >= 0.05) return why(pot[0].get("id"), "more combo potential");

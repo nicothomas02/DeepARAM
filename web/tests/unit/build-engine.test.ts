@@ -1491,16 +1491,25 @@ describe("build engine", () => {
   it("breaks a near-tie by combo potential, else the less common pick", () => {
     const ranked = [{ id: 1, score: 5, boost: 5, potential: 0, combo: null, mate: null, deep: 50 }, { id: 2, score: 4.8, boost: 4.7, potential: 0.1, combo: 9, mate: null, deep: 50 }];
     const p: Picks = { ...picks, champions: { Ashe: [[1, 0.05, 50, 1, 0.5, 0.2], [2, 0.047, 50, 1, 0.5, 0.05]] } };
-    expect(tieBreak(p, "Ashe", [1, 2], ranked)).toEqual({ id: 2, why: "more combo potential" });
-    expect(tieBreak(p, "Ashe", [1, 2], ranked.map((a) => ({ ...a, potential: 0 })))).toEqual({ id: 2, why: "fewer players take it" });
+    // tieHeldOnly (Nico 2026-12-07): on, neither potential nor rarity moves Take off the higher score
+    expect(tieBreak(p, "Ashe", [1, 2], ranked)).toBeNull();
+    RULES.tieHeldOnly.on = false;
+    try {
+      expect(tieBreak(p, "Ashe", [1, 2], ranked)).toEqual({ id: 2, why: "more combo potential" });
+      expect(tieBreak(p, "Ashe", [1, 2], ranked.map((a) => ({ ...a, potential: 0 })))).toEqual({ id: 2, why: "fewer players take it" });
+    } finally { RULES.tieHeldOnly.on = true; }
   });
 
   it("an augment that works through teammates breaks a near-tie when the team has them (allyAugments)", () => {
     const ranked = [{ id: 1, score: 5, boost: 5, potential: 0, combo: null, mate: null, deep: 50 }, { id: 1076, score: 4.9, boost: 4.9, potential: 0, combo: null, mate: null, deep: 50 }];
     const p: Picks = { ...picks, champions: { Ashe: [[1, 0.05, 50, 1, 0.5, 0.05], [1076, 0.049, 50, 1, 0.5, 0.2]] } };
     const f: Fit = { champions: { Leona: [0, ["Vanguard"]], Darius: [0, ["Juggernaut"]], Lux: [0, ["Burst"]], Jinx: [0, ["Marksman"]] } };
-    expect(tieBreak(p, "Ashe", [1, 1076], ranked, { allies: ["Leona", "Darius", "Lux"], fit: f })).toEqual({ id: 1076, why: "your team suits it" }); // Sonic Boom, 2 melee
-    expect(tieBreak(p, "Ashe", [1, 1076], ranked, { allies: ["Leona", "Jinx", "Lux"], fit: f })).toEqual({ id: 1, why: "fewer players take it" });
+    expect(tieBreak(p, "Ashe", [1, 1076], ranked, { allies: ["Leona", "Darius", "Lux"], fit: f })).toBeNull(); // tieHeldOnly
+    RULES.tieHeldOnly.on = false;
+    try {
+      expect(tieBreak(p, "Ashe", [1, 1076], ranked, { allies: ["Leona", "Darius", "Lux"], fit: f })).toEqual({ id: 1076, why: "your team suits it" }); // Sonic Boom, 2 melee
+      expect(tieBreak(p, "Ashe", [1, 1076], ranked, { allies: ["Leona", "Jinx", "Lux"], fit: f })).toEqual({ id: 1, why: "fewer players take it" });
+    } finally { RULES.tieHeldOnly.on = true; }
   });
 
   it("calls cards within noise of the best a near-tie (engine scorecard)", () => {
