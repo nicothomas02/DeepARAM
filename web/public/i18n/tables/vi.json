@@ -202,5 +202,14 @@
  "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "Lối build khuyên dùng của tướng này, kèm AP hoặc AD khi lối build không cho biết tướng chủ yếu gây loại sát thương nào.",
  "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Các build của tướng này thắng khác nhau đến mức mỗi build có một hàng riêng. Ước tính từ trang bị mà người chơi mỗi build hoàn thành.",
  "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point.": "Tỉ lệ trận có tướng (hoặc build) này. Màu hổ phách: dưới 10.000 trận, nên tỉ lệ thắng có thể lệch khoảng 1 điểm.",
- "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "Dưới 10.000 trận đứng sau hàng này, nên tỉ lệ thắng có thể lệch khoảng 1 điểm."
+ "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "Dưới 10.000 trận đứng sau hàng này, nên tỉ lệ thắng có thể lệch khoảng 1 điểm.",
+ "Peak": "Đỉnh",
+ "Most common": "Phổ biến nhất",
+ "Gap": "Chênh lệch",
+ "Gap %": "Chênh lệch %",
+ "The best build the Simulator found for this stat, from the champion's live Mayhem augments.": "Lối lên đồ tốt nhất trình mô phỏng tìm được cho chỉ số này, từ các lõi Mayhem hiện tại của tướng.",
+ "Its players' most-used build, on the same fights.": "Lối lên đồ người chơi dùng nhiều nhất, trong cùng các trận đánh.",
+ "How much the peak build adds over the most common one.": "Lối lên đồ đỉnh hơn lối phổ biến nhất bao nhiêu.",
+ "The gap as a share of the most common build's number.": "Chênh lệch tính theo tỉ lệ so với con số của lối lên đồ phổ biến nhất.",
+ "Builds": "Lối lên đồ"
 }

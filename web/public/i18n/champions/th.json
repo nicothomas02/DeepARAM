@@ -416,6 +416,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "ตัวเลือกตอนเริ่มที่ชนะมากที่สุดในเกมจริงกับ Headliner นี้บนแชมเปี้ยนนี้",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "ตัวเลือกเลเวล 18 ที่ชนะมากที่สุดในเกมจริงกับ Headliner นี้บนแชมเปี้ยนนี้",
  "Projected": "คาดการณ์",
+ "The Simulator's best build for this stat, not tested in real games yet.": "บิลด์ที่ดีที่สุดของตัวจำลองสำหรับค่านี้ ยังไม่ได้ทดสอบในเกมจริง",
+ "Its players' most-used build is already the best the Simulator found.": "บิลด์ที่ผู้เล่นใช้มากที่สุดเป็นบิลด์ที่ดีที่สุดที่ตัวจำลองหาได้อยู่แล้ว",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "ซิมูเลเตอร์: สร้างความเสียหายมากกว่าเส้นทางยอดนิยม {n}% ยังไม่ได้ทดสอบในเกมจริง",
  "The simulator's path, not tested in real games yet.": "เส้นทางของซิมูเลเตอร์ ยังไม่ได้ทดสอบในเกมจริง",
  "Bruiser": "นักสู้",

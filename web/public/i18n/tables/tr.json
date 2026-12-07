@@ -202,5 +202,14 @@
  "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "Bu şampiyonun önerilen buildinin stili; stil hangi hasarı çoğunlukla verdiğini söylemiyorsa AP veya AD ile.",
  "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Bu şampiyonun buildleri o kadar farklı kazanıyor ki her birinin kendi satırı var. Her buildin oyuncularının tamamladığı eşyalardan tahmin edildi.",
  "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point.": "Bu şampiyonla (veya buildle) oynanan oyunların payı. Kehribar: 10.000'den az oyun, bu yüzden kazanma oranı yaklaşık 1 puan sapabilir.",
- "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "Bu satırın arkasında 10.000'den az oyun var, bu yüzden kazanma oranı yaklaşık 1 puan sapabilir."
+ "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "Bu satırın arkasında 10.000'den az oyun var, bu yüzden kazanma oranı yaklaşık 1 puan sapabilir.",
+ "Peak": "Zirve",
+ "Most common": "En yaygın",
+ "Gap": "Fark",
+ "Gap %": "Fark %",
+ "The best build the Simulator found for this stat, from the champion's live Mayhem augments.": "Simülatörün bu değer için bulduğu en iyi dizilim, şampiyonun güncel Mayhem güçlendirmelerinden.",
+ "Its players' most-used build, on the same fights.": "Oyuncularının en çok kullandığı dizilim, aynı savaşlarda.",
+ "How much the peak build adds over the most common one.": "Zirve dizilimin en yaygın dizilime göre ne kadar eklediği.",
+ "The gap as a share of the most common build's number.": "Farkın, en yaygın dizilimin sayısına oranı.",
+ "Builds": "Dizilimler"
 }

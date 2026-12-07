@@ -416,6 +416,8 @@
  "The start pick that wins the most in real games with this Headliner on this champion.": "Bu Headliner ile bu şampiyonda gerçek maçlarda en çok kazanan başlangıç seçimi.",
  "The level 18 pick that wins the most in real games with this Headliner on this champion.": "Bu Headliner ile bu şampiyonda gerçek maçlarda en çok kazanan 18. seviye seçimi.",
  "Projected": "Tahmini",
+ "The Simulator's best build for this stat, not tested in real games yet.": "Simülatörün bu değer için en iyi dizilimi, henüz gerçek oyunlarda denenmedi.",
+ "Its players' most-used build is already the best the Simulator found.": "Oyuncularının en çok kullandığı dizilim zaten simülatörün bulduğu en iyisi.",
  "Simulator: {n}% more damage than the popular path, not tested in real games yet.": "Simülatör: popüler yoldan %{n} daha fazla hasar, henüz gerçek oyunlarda test edilmedi.",
  "The simulator's path, not tested in real games yet.": "Simülatörün yolu, henüz gerçek oyunlarda test edilmedi.",
  "Bruiser": "Dövüşçü",

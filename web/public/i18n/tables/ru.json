@@ -202,5 +202,14 @@
  "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "Стиль рекомендуемой сборки этого чемпиона, с AP или AD, когда по стилю не видно, какой урон он в основном наносит.",
  "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Сборки этого чемпиона побеждают настолько по-разному, что у каждой своя строка. Оценка по предметам, которые собирают игроки каждой сборки.",
  "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point.": "Доля игр с этим чемпионом (или сборкой). Янтарный: меньше 10 000 игр, поэтому процент побед может отличаться примерно на 1 пункт.",
- "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "За этой строкой меньше 10 000 игр, поэтому процент побед может отличаться примерно на 1 пункт."
+ "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "За этой строкой меньше 10 000 игр, поэтому процент побед может отличаться примерно на 1 пункт.",
+ "Peak": "Пик",
+ "Most common": "Самая частая",
+ "Gap": "Разница",
+ "Gap %": "Разница %",
+ "The best build the Simulator found for this stat, from the champion's live Mayhem augments.": "Лучшая сборка, которую симулятор нашёл для этого показателя, из текущих аугментов Mayhem чемпиона.",
+ "Its players' most-used build, on the same fights.": "Самая популярная у игроков сборка, в тех же боях.",
+ "How much the peak build adds over the most common one.": "Сколько пиковая сборка добавляет к самой частой.",
+ "The gap as a share of the most common build's number.": "Разница как доля числа самой частой сборки.",
+ "Builds": "Сборки"
 }

@@ -202,5 +202,14 @@
  "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "Gaya build yang direkomendasikan untuk champion ini, dengan AP atau AD jika gayanya tidak menunjukkan damage utamanya.",
  "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Build champion ini menang dengan sangat berbeda sehingga masing-masing punya baris sendiri. Diperkirakan dari item yang diselesaikan pemain tiap build.",
  "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point.": "Porsi game dengan champion (atau build) ini. Kuning tua: kurang dari 10.000 game, jadi win rate bisa meleset sekitar 1 poin.",
- "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "Kurang dari 10.000 game di balik baris ini, jadi win rate bisa meleset sekitar 1 poin."
+ "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "Kurang dari 10.000 game di balik baris ini, jadi win rate bisa meleset sekitar 1 poin.",
+ "Peak": "Puncak",
+ "Most common": "Paling umum",
+ "Gap": "Selisih",
+ "Gap %": "Selisih %",
+ "The best build the Simulator found for this stat, from the champion's live Mayhem augments.": "Build terbaik yang ditemukan simulator untuk stat ini, dari augment Mayhem champion yang berlaku sekarang.",
+ "Its players' most-used build, on the same fights.": "Build yang paling sering dipakai pemainnya, pada pertarungan yang sama.",
+ "How much the peak build adds over the most common one.": "Seberapa banyak build puncak menambah dibanding build paling umum.",
+ "The gap as a share of the most common build's number.": "Selisih sebagai bagian dari angka build paling umum.",
+ "Builds": "Build"
 }
