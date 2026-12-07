@@ -50,7 +50,7 @@ def usual(c):
     return [ut.KEY[i] for i in b], [ut.KEY[i] for i in u]
 
 
-BOOTS = {"berserkers", "sorcerers", "plated", "mercurys", "swiftness", "lucidity", "symbiotic", "boots", "boots_t1", "gluttonous"}
+BOOTS = {"berserkers", "sorcerers", "plated", "mercurys", "swiftness", "lucidity", "symbiotic", "boots", "boots_t1", "gluttonous", "ionian"}
 
 
 def main():
