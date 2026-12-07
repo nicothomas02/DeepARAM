@@ -1922,9 +1922,11 @@ export function laterPicks(champ: OverlayChamp | undefined, owned: Set<number>, 
   // slot fills the place, so the path still has six items (2026-11-28 replay: 5-item paths with Back To Basics).
   for (const s of [...slots].sort((a, b) => a.slot - b.slot)) {
     if (out.length >= room) break;
-    const n = out.length;
-    // the full path's pick, with the slot's own row for it when it has one (that row carries the near-tie flag)
-    const fr = fullRest[n] && ok(itemId(fullRest[n].icon)) ? fullRest[n] : null;
+    // the full path's next pick not yet placed, with the slot's own row for it when it has one (that row carries the
+    // near-tie flag). Not the full path's n-th item: an owned item that took an earlier slot in place of the full path's
+    // pick would skip that pick for good (Nico's Morgana game 2026-12-06: Shadowflame bought for the 5th slot, so the
+    // 6th became the full path's 6th, Cryptbloom, and Rabadon's Deathcap, its 5th, left the path; he bought it next)
+    const fr = fullRest.find((x) => ok(itemId(x.icon))) ?? null;
     const pick = fr ? [(s.items ?? []).find((x) => itemId(x.icon) === itemId(fr.icon)) ?? fr] : [];
     const items = [...pick, ...(s.items ?? []).filter((x) => !pick.length || itemId(x.icon) !== itemId(pick[0].icon))];
     const free = items.filter((it) => ok(itemId(it.icon)));
