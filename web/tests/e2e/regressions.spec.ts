@@ -172,7 +172,7 @@ test("a plain Tier List link opens Champions, and the open tab follows the addre
 });
 
 // 2026-12-05: the Simulator's 2v2 and Teamfight tabs folded into one Fight tab with 1v1, 2v2, 3v3 and 5v5 presets.
-// Old links still land on the right fight, and Random fills both teams.
+// Old links still land on the right fight, and Random (the top bar's since 2026-12-07) fills both teams and fights.
 test("old 2v2 and Teamfight links open the Fight tab at that size", async ({ page }) => {
   test.skip(test.info().project.name !== "desktop");
   for (const [tab, size] of [["2v2", "2"], ["teamfight", "5"]]) {
@@ -184,9 +184,41 @@ test("old 2v2 and Teamfight links open the Fight tab at that size", async ({ pag
   }
   const frame = page.frameLocator('iframe[src*="team.html"]');
   await expect(frame.locator("#randomBoth")).toBeEnabled({ timeout: 60_000 });
-  await frame.locator("#randomBoth").click();
+  const lineup = () => frame.locator("#allies select, #foes select").evaluateAll((s) => s.map((x) => (x as HTMLSelectElement).value).join(","));
+  const before = await lineup();
+  // On the site the team page's own Random gives way to the top bar's.
+  await expect(frame.locator("#randomBoth")).toBeHidden();
+  await page.locator(".sim-bar").getByRole("button", { name: "Random" }).click();
+  await expect.poll(lineup).not.toBe(before);
   await expect(frame.locator("#allies .slot")).toHaveCount(5);
   await expect(frame.locator("#foes .slot")).toHaveCount(5);
+  // Fight to the ace (engine model key team5_to_ace) sits in the team page's gear menu.
+  await expect(frame.locator("#randomBoth")).toBeEnabled({ timeout: 60_000 });
+  await frame.locator("#setMenu > summary").click();
+  await expect(frame.locator("#aceSel")).toBeVisible();
+  await expect(frame.locator("#aceSel")).toHaveValue("0");
+});
+
+// 2026-12-07 (Nico: "less buttons ... instant random button toward top"): Random at the top runs a random 1v1 at once,
+// and the replay's rarely changed options (Patch, Realistic or Perfect play) sit in its gear menu.
+test("the Simulator's top Random fights a random champion, and Patch and Fight live in the gear menu", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("deeparam-sim-fewer-animations", "1"));
+  await page.goto("/simulator");
+  await expect(page.locator(".sim-sizes [aria-checked=true]")).toHaveText("1v1");
+  const frame = page.frameLocator('iframe[src*="index.html"]');
+  await expect(frame.locator("#champ option").first()).toBeAttached({ timeout: 60_000 });
+  const title = () => frame.locator("#title").textContent();
+  const first = await title();
+  // A random pick can land on the same champion: a few tries.
+  await expect(async () => {
+    await page.locator(".sim-bar").getByRole("button", { name: "Random" }).click();
+    expect(await title()).not.toBe(first);
+  }).toPass({ timeout: 20_000 });
+  await expect(frame.locator("#patchSel")).toBeHidden();
+  await frame.locator("#setMenu > summary").click();
+  await expect(frame.locator("#setMenu > summary")).toHaveAttribute("aria-label", "Settings");
+  await expect(frame.locator("#patchSel")).toBeVisible();
+  await expect(frame.getByRole("button", { name: "Pause" }).or(frame.getByRole("button", { name: "Play" }))).toBeVisible();
 });
 
 // 2026-12-05 (Nico: "compact icon grid + search"): /champions has a search box and a class filter, and on phones the
