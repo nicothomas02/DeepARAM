@@ -425,7 +425,9 @@ SPEC = {
                        "trig_": calc("AdditionalDamage")},
            "note": "attacks from over 75% of max range: about 75% of a ranged champion's attacks and 30% of a melee "
                    "champion's assumed"},
-    3123: {"spell_bind": "any", "stats": {"crit": lvl("CritChance")}, "effects": {"spell_crit": lvl("{af5cdd21}")}},
+    3123: {"spell_bind": "ult", "stats": {"crit": lvl("CritChance")}, "effects": {"spell_crit": lvl("{af5cdd21}")},
+           "note": "your ultimate can crit for 145% plus bonus critical strike damage (wiki); with Jeweled Gauntlet both "
+                   "crits roll and add up"},
     3094: {"stats": {"ap": 30}, "effects": {"ap_per_bonus_hp": 0.04}},
     3134: {"stats": {"as": dv("ASPerEnemy", 2), "armor": dv("ArmorPerEnemy", 2), "mr": dv("MRPerEnemy", 2)},
            "note": "two enemy champions within range on average assumed"},

@@ -105,7 +105,7 @@
   "infinite_recursion": {"id": 1388, "name": "Infinite Recursion", "rarity": "prismatic", "stats": {"ah": 90}, "confidence": "approx", "note": "60 + 3 per takedown, 10 takedowns assumed"},
   "its_go_time": {"id": 2125, "name": "It's Go Time", "rarity": "silver", "note": "No effect in the simulator: it depends on movement or brush"},
   "its_killing_time": {"id": 1211, "name": "It's Killing Time", "rarity": "gold", "effects": {"r_window": 5, "r_window_amp": 0.4, "r_window_cd": 8, "r_window_true": 1}, "confidence": "approx", "note": "The stored share of post-mitigation damage detonates as true damage (League wiki); dealt as it builds rather than all at the end"},
-  "jeweled_bracelet": {"id": 3123, "name": "Jeweled Bracelet", "rarity": "gold", "stats": {"crit": 0.25}, "effects": {"spell_crit": 0.45}, "spell_bind": "any", "confidence": "verified"},
+  "jeweled_bracelet": {"id": 3123, "name": "Jeweled Bracelet", "rarity": "gold", "stats": {"crit": 0.25}, "effects": {"spell_crit": 0.45}, "spell_bind": "ult", "confidence": "approx", "note": "Your ultimate can crit for 145% plus bonus critical strike damage (wiki); with Jeweled Gauntlet both crits roll and add up"},
   "juiced": {"id": 2016, "name": "Juiced", "rarity": "silver", "effects": {"onhit_mana": 0.07, "onhit_mana_ranged": 0.8}, "confidence": "approx", "note": "On-hit magic damage of 7% max mana (80% when ranged); its crits and the 300-mana-spent upgrade aren't modeled"},
   "kill_secured": {"id": 2026, "name": "Kill Secured", "rarity": "silver", "note": "No effect in the simulator: it depends on dying, reviving or takedowns"},
   "king_me": {"id": 1337, "name": "King Me", "rarity": "prismatic", "note": "No effect in the simulator: it depends on gold, items or random augments"},

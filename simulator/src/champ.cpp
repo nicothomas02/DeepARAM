@@ -2301,9 +2301,9 @@ private:
         double bestV = -1;
         for (size_t i = 0; i < ch_.abilities.size(); ++i) {
             const Ability& a = ch_.abilities[i];
-            if (a.slot == 'R' || a.aura || a.onhitEvery > 0 || a.placeholder || a.nailOnly) continue;
+            if ((a.slot == 'R') != (kind == "ult") || a.aura || a.onhitEvery > 0 || a.placeholder || a.nailOnly) continue;
             const Geometry& g = a.geo;
-            const bool ok = kind == "any"       ? !a.hits.empty()
+            const bool ok = kind == "any" || kind == "ult" ? !a.hits.empty()
                             : kind == "aoe"     ? !a.hits.empty() && (g.shape == Shape::Circle || g.shape == Shape::Cone)
                             : kind == "missile" ? !a.hits.empty() && !g.selfBuff && (g.shape == Shape::Line || g.speed > 0)
                             : kind == "cc"      ? immobilizes(a)
@@ -4491,9 +4491,10 @@ private:
     }
 
     // Expected multiplier when abilities can crit (Jeweled Gauntlet).
+    // Jeweled Gauntlet: 145% plus your bonus critical strike damage (wiki).
     double abilityCritFactor() const {
         if (FX("abilities_crit") <= 0) return 1.0;
-        return 1.0 + crit_ * (FXOR("ability_crit_damage", rules_.critMult) - 1.0);
+        return 1.0 + crit_ * (FXOR("ability_crit_damage", rules_.critMult) + critDamage_ - 1.0);
     }
 
     void onAbilityDamage(Enemy* e, bool first) {
@@ -4618,7 +4619,9 @@ private:
         }
         if (a.spinning) spellAmp += get(fx_, a.slot == 'R' ? "spin_amp_r" : "spin_amp");  // Spin To Win
         if (a.slot == 'R' && riseCast_) spellAmp *= detmath::powi(1 + FX("rise_amp"), riseCount_);  // RISE recast
-        // Jeweled Bracelet: the bound ability can crit, for spell_crit more damage. Neither it nor Jeweled Gauntlet
+        // Jeweled Bracelet: the bound ability (your ultimate) can crit, for spell_crit plus your bonus critical strike
+        // damage more. With Jeweled Gauntlet both roll and their crits add up (wiki: up to 100% + 2 x (45% + bonus
+        // critical strike damage)), so their expected extras add rather than multiply. Neither it nor Jeweled Gauntlet
         // changes an ability that can already crit (wiki notes). One that crits like an attack (can_crit: Gangplank Q)
         // keeps your attack crit damage; the others' own crit is in their numbers or not modeled.
         const bool alreadyCrits = a.crits || a.canCrit;
@@ -4640,7 +4643,8 @@ private:
             ccTurn = ++ccCasts_[idx] % a.ccEvery == 0;
         }
         const bool chain = isChain(a), ccNow = (!chain || chainCast_[idx] == a.casts - 1) && ccTurn;
-        const double amp = abilityAmp_ * (alreadyCrits ? 1.0 : abilityCritFactor()) * ownCrit * spellAmp * (1.0 + crit_ * spellCrit) * focus *
+        const double jewels = alreadyCrits ? 1.0 : abilityCritFactor() + (spellCrit > 0 ? crit_ * (spellCrit + critDamage_) : 0.0);
+        const double amp = abilityAmp_ * jewels * ownCrit * spellAmp * focus *
                            featherF * (chain ? 1.0 / a.casts : 1.0);
         if (trace_) {
             TraceEvent ev;
