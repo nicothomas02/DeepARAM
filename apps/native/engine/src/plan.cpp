@@ -3197,7 +3197,7 @@ Val PlanRun::result() {
       {
         std::vector<double> unbought;
         for (const Val& x : path) if (!owned.has(iid(x))) unbought.push_back(iid(x));
-        for (double p0 : owned.list()) {
+        for (double p0 : rule("heldPartOpens") ? owned.list() : Ids{}) {
           if (!STACKING.has(p0) || !recipe(p0).truthy()) continue;
           bool used = false;
           for (double i : unbought) if (parts_of(i).has(p0)) { used = true; break; }
