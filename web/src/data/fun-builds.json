@@ -29,50 +29,6 @@
    },
    "styles": [
     {
-     "style": "combo",
-     "combo": [
-      3060,
-      1349
-     ],
-     "items": [
-      3009,
-      6333,
-      2517,
-      6694,
-      6696,
-      3053
-     ],
-     "augments": [
-      3060,
-      1349,
-      2123,
-      1015
-     ],
-     "anvils": [
-      "Ability Haste",
-      "Ability Haste"
-     ],
-     "mean": 69.8,
-     "best": 119.7,
-     "bestLow": 109.1,
-     "wins": 0.983,
-     "verdict": "unrated",
-     "flags": [],
-     "cues": [
-      "tanky"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 11,
-     "synergyLow": 10,
-     "synergySim": 31,
-     "ifOnly": {
-      "3060": 72.7,
-      "1349": 39.0
-     },
-     "bothOffered": 0.025
-    },
-    {
      "style": "lethality",
      "items": [
       3008,
@@ -173,54 +129,6 @@
      "rare": [
       3039
      ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1004,
-      1048
-     ],
-     "items": [
-      3158,
-      6333,
-      3036,
-      3161,
-      3053,
-      123430
-     ],
-     "augments": [
-      1004,
-      1048,
-      1103,
-      3063
-     ],
-     "anvils": [
-      "Ability Haste",
-      "Might"
-     ],
-     "mean": 9.7,
-     "best": 33.7,
-     "bestLow": 32.0,
-     "wins": 0.733,
-     "verdict": "unrated",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky"
-     ],
-     "usual": false,
-     "rare": [
-      123430
-     ],
-     "synergy": 5,
-     "synergyLow": 4,
-     "synergySim": 15,
-     "ifOnly": {
-      "1004": 15.4,
-      "1048": -1.2
-     },
-     "bothOffered": 0.017
     },
     {
      "style": "onhit",
@@ -401,7 +309,7 @@
      "rare": [],
      "synergy": 6,
      "synergyLow": 6,
-     "synergySim": 16,
+     "synergySim": 17,
      "ifOnly": {
       "1015": -17.1,
       "2132": -21.9
@@ -446,9 +354,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 15,
+     "synergy": 3,
+     "synergyLow": 3,
+     "synergySim": 9,
      "ifOnly": {
       "1225": -20.2,
       "1058": -18.4
@@ -801,9 +709,9 @@
      "rare": [
       3036
      ],
-     "synergy": 12,
-     "synergyLow": 12,
-     "synergySim": 37,
+     "synergy": 3,
+     "synergyLow": 3,
+     "synergySim": 10,
      "ifOnly": {
       "1205": -4.3,
       "1129": -5.5
@@ -990,56 +898,6 @@
     ]
    },
    "styles": [
-    {
-     "style": "combo",
-     "combo": [
-      1134,
-      3063
-     ],
-     "items": [
-      3006,
-      3153,
-      3036,
-      3004,
-      6631,
-      3078
-     ],
-     "augments": [
-      1134,
-      3063,
-      1004,
-      1058
-     ],
-     "anvils": [
-      "Health",
-      "Lethality"
-     ],
-     "mean": 36.3,
-     "best": 54.7,
-     "bestLow": 49.9,
-     "wins": 1.0,
-     "verdict": "tech",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky"
-     ],
-     "usual": false,
-     "rare": [
-      3004,
-      6631,
-      3078
-     ],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 14,
-     "ifOnly": {
-      "1134": 2.3,
-      "3063": 34.5
-     },
-     "bothOffered": 0.024
-    },
     {
      "style": "fighter",
      "items": [
@@ -1321,9 +1179,9 @@
      "rare": [
       6333
      ],
-     "synergy": 14,
-     "synergyLow": 14,
-     "synergySim": 43,
+     "synergy": 9,
+     "synergyLow": 8,
+     "synergySim": 25,
      "ifOnly": {
       "1015": 38.1,
       "2077": 44.1
@@ -1519,56 +1377,6 @@
      ]
     },
     {
-     "style": "combo",
-     "combo": [
-      1205,
-      1129
-     ],
-     "items": [
-      3158,
-      6333,
-      3084,
-      3119,
-      3065,
-      8020
-     ],
-     "augments": [
-      1205,
-      1129,
-      2077,
-      1015
-     ],
-     "anvils": [
-      "Ability Haste",
-      "Swiftness"
-     ],
-     "mean": -24.1,
-     "best": -18.4,
-     "bestLow": -19.5,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy",
-      "low-armor",
-      "ad-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      6333
-     ],
-     "synergy": 14,
-     "synergyLow": 14,
-     "synergySim": 44,
-     "ifOnly": {
-      "1205": 9.9,
-      "1129": 3.2
-     },
-     "bothOffered": 0.025
-    },
-    {
      "style": "lethality",
      "items": [
       3111,
@@ -1635,52 +1443,6 @@
     ]
    },
    "styles": [
-    {
-     "style": "combo",
-     "combo": [
-      1013,
-      3063
-     ],
-     "items": [
-      3111,
-      2517,
-      6696,
-      3036,
-      3161,
-      126697
-     ],
-     "augments": [
-      1013,
-      3063,
-      2123,
-      1115
-     ],
-     "anvils": [
-      "Attack Damage",
-      "Swiftness"
-     ],
-     "mean": 21.1,
-     "best": 33.6,
-     "bestLow": 32.0,
-     "wins": 1.0,
-     "verdict": "tech",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 8,
-     "synergyLow": 8,
-     "synergySim": 23,
-     "ifOnly": {
-      "1013": -13.1,
-      "3063": 31.5
-     },
-     "bothOffered": 0.035
-    },
     {
      "style": "crit",
      "items": [
@@ -2088,56 +1850,6 @@
     {
      "style": "combo",
      "combo": [
-      3051,
-      2018
-     ],
-     "items": [
-      3020,
-      8020,
-      6653,
-      123430,
-      3084,
-      3068
-     ],
-     "augments": [
-      3051,
-      2018,
-      1004,
-      2127
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -28.3,
-     "best": -18.7,
-     "bestLow": -19.9,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [
-      123430
-     ],
-     "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 11,
-     "ifOnly": {
-      "3051": -17.3,
-      "2018": -10.3
-     },
-     "bothOffered": 0.025
-    },
-    {
-     "style": "combo",
-     "combo": [
       1205,
       1129
      ],
@@ -2177,9 +1889,9 @@
       6333,
       3156
      ],
-     "synergy": 6,
-     "synergyLow": 5,
-     "synergySim": 16,
+     "synergy": 4,
+     "synergyLow": 4,
+     "synergySim": 12,
      "ifOnly": {
       "1205": -29.4,
       "1129": -44.2
@@ -2252,9 +1964,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 6,
-     "synergyLow": 6,
-     "synergySim": 16,
+     "synergy": 2,
+     "synergyLow": 2,
+     "synergySim": 6,
      "ifOnly": {
       "1205": -16.3,
       "1030": -11.8
@@ -2459,21 +2171,21 @@
   "Annie": {
    "id": 1,
    "role": "mage",
-   "noise": 12.9,
+   "noise": 12.1,
    "usual": {
     "items": [
      3020,
-     6655,
-     3089,
-     3135,
+     3003,
+     6653,
      2503,
+     3135,
      4645
     ],
     "augments": [
-     1113,
-     1004,
-     1048,
-     1389
+     1349,
+     1335,
+     2127,
+     1048
     ],
     "anvils": [
      "Magic Penetration",
@@ -2485,73 +2197,71 @@
      "style": "combo",
      "combo": [
       1205,
-      2018
+      1129
      ],
      "items": [
       3020,
-      2503,
-      6655,
-      3135,
       3004,
-      3089
+      6653,
+      3135,
+      3089,
+      2503
      ],
      "augments": [
       1205,
-      2018,
+      1129,
       1004,
-      1113
+      2087
      ],
      "anvils": [
       "Magic Penetration",
       "Magic Penetration"
      ],
-     "mean": -14.2,
-     "best": -8.6,
-     "bestLow": -9.7,
-     "wins": 0.0,
+     "mean": 1.5,
+     "best": 11.1,
+     "bestLow": 9.3,
+     "wins": 0.6,
      "verdict": "close",
      "flags": [
       "theme unused"
      ],
      "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor"
+      "tanky"
      ],
      "usual": false,
      "rare": [],
-     "synergy": 9,
-     "synergyLow": 9,
-     "synergySim": 25,
+     "synergy": 8,
+     "synergyLow": 8,
+     "synergySim": 24,
      "ifOnly": {
-      "1205": 7.4,
-      "2018": -9.0
+      "1205": 28.2,
+      "1129": -4.2
      },
-     "bothOffered": 0.05
+     "bothOffered": 0.046
     },
     {
-     "style": "crit",
+     "style": "fighter",
      "items": [
-      3006,
-      3153,
-      3085,
-      3036,
-      3032,
-      2512
+      3020,
+      3004,
+      2503,
+      3072,
+      3161,
+      3074
      ],
      "augments": [
-      2127,
-      1048,
-      1054,
-      1129
+      1205,
+      1004,
+      2087,
+      1048
      ],
      "anvils": [
-      "Lethality",
-      "Lethality"
+      "Magic Penetration",
+      "Magic Penetration"
      ],
-     "mean": -28.2,
-     "best": -17.7,
-     "bestLow": -22.2,
+     "mean": -20.3,
+     "best": -12.9,
+     "bestLow": -15.0,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
@@ -2561,157 +2271,108 @@
      ],
      "usual": false,
      "rare": [
-      3153,
-      3085,
-      3036,
-      3032,
-      2512
-     ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1129,
-      1054
-     ],
-     "items": [
-      3020,
-      6655,
-      2510,
-      3115,
-      3135,
-      3089
-     ],
-     "augments": [
-      1129,
-      1054,
-      1029,
-      1004
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Ability Power"
-     ],
-     "mean": -27.1,
-     "best": -18.5,
-     "bestLow": -19.6,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy",
-      "low-mr"
-     ],
-     "usual": false,
-     "rare": [
-      2510
-     ],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 14,
-     "ifOnly": {
-      "1129": -26.8,
-      "1054": -32.8
-     },
-     "bothOffered": 0.032
-    },
-    {
-     "style": "fighter",
-     "items": [
-      3020,
-      6655,
-      3004,
       3072,
-      3074,
-      3161
-     ],
-     "augments": [
-      1205,
-      1004,
-      1113,
-      1048
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -30.1,
-     "best": -19.2,
-     "bestLow": -21.3,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [
-      3072,
-      3074,
-      3161
+      3161,
+      3074
      ]
-    },
-    {
-     "style": "ap",
-     "items": [
-      3020,
-      2503,
-      6653,
-      8010,
-      4633,
-      3119
-     ],
-     "augments": [
-      1004,
-      2087,
-      1048,
-      1097
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -33.1,
-     "best": -23.8,
-     "bestLow": -25.2,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [],
-     "cues": [
-      "squishy",
-      "low-mr"
-     ],
-     "usual": false,
-     "rare": [],
-     "relabeled": "tank"
     },
     {
      "style": "onhit",
      "items": [
       3020,
-      6655,
+      3004,
       3115,
       2510,
       3124,
-      3302
+      3087
+     ],
+     "augments": [
+      1129,
+      1054,
+      2127,
+      1205
+     ],
+     "anvils": [
+      "Might",
+      "Swiftness"
+     ],
+     "mean": -33.3,
+     "best": -23.8,
+     "bestLow": -25.3,
+     "wins": 0.0,
+     "verdict": "behind",
+     "flags": [],
+     "cues": [
+      "tanky",
+      "low-armor"
+     ],
+     "usual": false,
+     "rare": [
+      2510,
+      3124,
+      3087
+     ]
+    },
+    {
+     "style": "crit",
+     "items": [
+      3006,
+      3004,
+      3036,
+      3032,
+      3085,
+      3031
+     ],
+     "augments": [
+      1054,
+      1349,
+      1048,
+      1335
+     ],
+     "anvils": [
+      "Magic Penetration",
+      "Lethality"
+     ],
+     "mean": -39.0,
+     "best": -30.6,
+     "bestLow": -33.4,
+     "wins": 0.0,
+     "verdict": "behind",
+     "flags": [],
+     "cues": [
+      "low-armor"
+     ],
+     "usual": false,
+     "rare": [
+      3036,
+      3032,
+      3085,
+      3031
+     ]
+    },
+    {
+     "style": "tank",
+     "items": [
+      3020,
+      6653,
+      3119,
+      3084,
+      3748,
+      8020
      ],
      "augments": [
       2127,
-      1129,
-      1054,
-      1029
+      1335,
+      3094,
+      1004
      ],
      "anvils": [
-      "Swiftness",
-      "Swiftness"
+      "Magic Penetration",
+      "Magic Penetration"
      ],
-     "mean": -40.3,
-     "best": -33.0,
-     "bestLow": -34.4,
+     "mean": -53.7,
+     "best": -47.0,
+     "bestLow": -48.3,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
@@ -2722,48 +2383,45 @@
      ],
      "usual": false,
      "rare": [
-      2510,
-      3124,
-      3302
+      3748,
+      8020
      ]
     },
     {
      "style": "lethality",
      "items": [
       3006,
-      3089,
-      3179,
-      6698,
+      6653,
+      6692,
+      6676,
       6694,
-      126697
+      6698
      ],
      "augments": [
-      1205,
-      1129,
-      1029,
-      2127
+      1335,
+      2127,
+      1061,
+      1048
      ],
      "anvils": [
-      "Might",
-      "Attack Damage"
+      "Magic Penetration",
+      "Magic Penetration"
      ],
-     "mean": -46.6,
-     "best": -36.9,
-     "bestLow": -39.1,
+     "mean": -59.4,
+     "best": -52.2,
+     "bestLow": -53.9,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
      "cues": [
-      "squishy",
-      "low-mr",
       "low-armor"
      ],
      "usual": false,
      "rare": [
-      3179,
-      6698,
+      6692,
+      6676,
       6694,
-      126697
+      6698
      ]
     }
    ]
@@ -2866,55 +2524,6 @@
       6692,
       6698
      ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1225,
-      1058
-     ],
-     "items": [
-      3006,
-      3004,
-      3036,
-      3153,
-      3031,
-      6676
-     ],
-     "augments": [
-      1225,
-      1058,
-      1004,
-      2010
-     ],
-     "anvils": [
-      "Lethality",
-      "Lethality"
-     ],
-     "mean": -15.3,
-     "best": -7.7,
-     "bestLow": -9.2,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy",
-      "ad-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3004
-     ],
-     "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 12,
-     "ifOnly": {
-      "1225": -26.4,
-      "1058": -18.9
-     },
-     "bothOffered": 0.023
     },
     {
      "style": "ap",
@@ -3192,9 +2801,9 @@
      "rare": [
       3084
      ],
-     "synergy": 13,
-     "synergyLow": 12,
-     "synergySim": 38,
+     "synergy": 11,
+     "synergyLow": 11,
+     "synergySim": 33,
      "ifOnly": {
       "1004": 106.3,
       "1206": 138.8
@@ -3427,9 +3036,9 @@
      "rare": [
       3031
      ],
-     "synergy": 8,
-     "synergyLow": 8,
-     "synergySim": 24,
+     "synergy": 0,
+     "synergyLow": 0,
+     "synergySim": 1,
      "ifOnly": {
       "1205": -9.9,
       "1004": -24.4
@@ -3473,7 +3082,7 @@
      "rare": [],
      "synergy": 4,
      "synergyLow": 4,
-     "synergySim": 11,
+     "synergySim": 12,
      "ifOnly": {
       "1029": -5.7,
       "1129": -2.1
@@ -3812,9 +3421,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 9,
+     "synergy": 8,
      "synergyLow": 8,
-     "synergySim": 25,
+     "synergySim": 23,
      "ifOnly": {
       "1205": 22.3,
       "1129": -23.5
@@ -3900,7 +3509,7 @@
      ],
      "synergy": 7,
      "synergyLow": 7,
-     "synergySim": 20,
+     "synergySim": 21,
      "ifOnly": {
       "1054": -22.3,
       "3058": -15.7
@@ -4122,9 +3731,9 @@
      "rare": [
       2517
      ],
-     "synergy": 8,
-     "synergyLow": 8,
-     "synergySim": 24,
+     "synergy": 6,
+     "synergyLow": 6,
+     "synergySim": 18,
      "ifOnly": {
       "1054": -32.8,
       "3058": -41.6
@@ -4169,9 +3778,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 6,
-     "synergyLow": 6,
-     "synergySim": 17,
+     "synergy": 2,
+     "synergyLow": 2,
+     "synergySim": 7,
      "ifOnly": {
       "1225": -6.9,
       "2107": -27.6
@@ -4357,9 +3966,9 @@
      "cues": [],
      "usual": false,
      "rare": [],
-     "synergy": 9,
-     "synergyLow": 9,
-     "synergySim": 27,
+     "synergy": 5,
+     "synergyLow": 5,
+     "synergySim": 15,
      "ifOnly": {
       "1103": -1.0,
       "3060": -24.6
@@ -4439,9 +4048,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 9,
-     "synergyLow": 9,
-     "synergySim": 27,
+     "synergy": 4,
+     "synergyLow": 3,
+     "synergySim": 11,
      "ifOnly": {
       "2133": -2.8,
       "1324": -4.8
@@ -4772,57 +4381,6 @@
      "rare": []
     },
     {
-     "style": "combo",
-     "combo": [
-      1058,
-      2018
-     ],
-     "items": [
-      3006,
-      3153,
-      2517,
-      6653,
-      3748,
-      2510
-     ],
-     "augments": [
-      1058,
-      2018,
-      2127,
-      3063
-     ],
-     "anvils": [
-      "Lethality",
-      "Lethality"
-     ],
-     "mean": -15.2,
-     "best": -4.8,
-     "bestLow": -6.2,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [
-      6653,
-      2510
-     ],
-     "synergy": 6,
-     "synergyLow": 6,
-     "synergySim": 18,
-     "ifOnly": {
-      "1058": -2.5,
-      "2018": -20.8
-     },
-     "bothOffered": 0.019
-    },
-    {
      "style": "onhit",
      "items": [
       3111,
@@ -5143,9 +4701,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 8,
-     "synergyLow": 8,
-     "synergySim": 23,
+     "synergy": 5,
+     "synergyLow": 4,
+     "synergySim": 13,
      "ifOnly": {
       "1004": -42.3,
       "2077": -37.6
@@ -5190,9 +4748,9 @@
       6333,
       6673
      ],
-     "synergy": 12,
-     "synergyLow": 12,
-     "synergySim": 36,
+     "synergy": 9,
+     "synergyLow": 9,
+     "synergySim": 26,
      "ifOnly": {
       "1205": -46.1,
       "1129": -47.8
@@ -5264,9 +4822,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 11,
-     "synergyLow": 10,
-     "synergySim": 32,
+     "synergy": 8,
+     "synergyLow": 8,
+     "synergySim": 24,
      "ifOnly": {
       "1205": 7.5,
       "1030": -1.0
@@ -5538,9 +5096,9 @@
       3036,
       3032
      ],
-     "synergy": 8,
-     "synergyLow": 8,
-     "synergySim": 24,
+     "synergy": 5,
+     "synergyLow": 5,
+     "synergySim": 13,
      "ifOnly": {
       "1225": 21.6,
       "3016": 27.2
@@ -5784,9 +5342,9 @@
       3748,
       6333
      ],
-     "synergy": 9,
-     "synergyLow": 9,
-     "synergySim": 26,
+     "synergy": 8,
+     "synergyLow": 8,
+     "synergySim": 22,
      "ifOnly": {
       "1205": -37.3,
       "1030": -28.4
@@ -5820,51 +5378,6 @@
     ]
    },
    "styles": [
-    {
-     "style": "combo",
-     "combo": [
-      2087,
-      1004
-     ],
-     "items": [
-      3111,
-      6333,
-      3036,
-      126697,
-      3161,
-      6698
-     ],
-     "augments": [
-      2087,
-      1004,
-      1019,
-      3063
-     ],
-     "anvils": [
-      "Lethality",
-      "Health"
-     ],
-     "mean": 24.7,
-     "best": 39.0,
-     "bestLow": 37.2,
-     "wins": 1.0,
-     "verdict": "tech",
-     "flags": [],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 6,
-     "synergyLow": 6,
-     "synergySim": 18,
-     "ifOnly": {
-      "2087": -34.9,
-      "1004": -40.4
-     },
-     "bothOffered": 0.015
-    },
     {
      "style": "lethality",
      "items": [
@@ -6046,58 +5559,6 @@
      "rare": [
       3039
      ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1181,
-      3058
-     ],
-     "items": [
-      3020,
-      3748,
-      3084,
-      4633,
-      2510,
-      6609
-     ],
-     "augments": [
-      1181,
-      3058,
-      1058,
-      1004
-     ],
-     "anvils": [
-      "Lethality",
-      "Lethality"
-     ],
-     "mean": -67.0,
-     "best": -57.9,
-     "bestLow": -58.5,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [
-      4633,
-      2510,
-      6609
-     ],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 15,
-     "ifOnly": {
-      "1181": -60.5,
-      "3058": -65.8
-     },
-     "bothOffered": 0.025
     }
    ]
   },
@@ -6312,54 +5773,6 @@
       3053,
       3039
      ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      3018,
-      2018
-     ],
-     "items": [
-      3008,
-      3036,
-      3031,
-      3032,
-      6676,
-      126697
-     ],
-     "augments": [
-      3018,
-      2018,
-      1225,
-      1081
-     ],
-     "anvils": [
-      "Lethality",
-      "Lethality"
-     ],
-     "mean": -54.5,
-     "best": -46.1,
-     "bestLow": -46.8,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 9,
-     "synergyLow": 9,
-     "synergySim": 26,
-     "ifOnly": {
-      "3018": -42.7,
-      "2018": -61.9
-     },
-     "bothOffered": 0.03
     }
    ]
   },
@@ -6504,9 +5917,9 @@
       3004,
       6657
      ],
-     "synergy": 6,
-     "synergyLow": 5,
-     "synergySim": 16,
+     "synergy": 4,
+     "synergyLow": 4,
+     "synergySim": 12,
      "ifOnly": {
       "3063": 16.2,
       "1353": -16.0
@@ -6695,9 +6108,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 12,
+     "synergy": 5,
+     "synergyLow": 5,
+     "synergySim": 14,
      "ifOnly": {
       "1029": -4.4,
       "1129": -1.6
@@ -6961,9 +6374,9 @@
      "rare": [
       6333
      ],
-     "synergy": 9,
-     "synergyLow": 9,
-     "synergySim": 27,
+     "synergy": 2,
+     "synergyLow": 2,
+     "synergySim": 6,
      "ifOnly": {
       "1205": 29.6,
       "1030": 25.9
@@ -7047,9 +6460,9 @@
       6333,
       2510
      ],
-     "synergy": 6,
-     "synergyLow": 6,
-     "synergySim": 16,
+     "synergy": 7,
+     "synergyLow": 7,
+     "synergySim": 21,
      "ifOnly": {
       "1029": -3.7,
       "3016": 11.9
@@ -7276,9 +6689,9 @@
      "rare": [
       3124
      ],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 14,
+     "synergy": 4,
+     "synergyLow": 4,
+     "synergySim": 11,
      "ifOnly": {
       "1026": -25.6,
       "1081": -13.0
@@ -7475,9 +6888,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 9,
-     "synergyLow": 9,
-     "synergySim": 28,
+     "synergy": 10,
+     "synergyLow": 10,
+     "synergySim": 29,
      "ifOnly": {
       "3018": -30.0,
       "2018": -48.4
@@ -7917,9 +7330,9 @@
       3004,
       2503
      ],
-     "synergy": 13,
-     "synergyLow": 13,
-     "synergySim": 40,
+     "synergy": 7,
+     "synergyLow": 7,
+     "synergySim": 20,
      "ifOnly": {
       "1205": 12.0,
       "1129": -16.2
@@ -7968,9 +7381,9 @@
      "rare": [
       2503
      ],
-     "synergy": 11,
-     "synergyLow": 11,
-     "synergySim": 33,
+     "synergy": 4,
+     "synergyLow": 3,
+     "synergySim": 10,
      "ifOnly": {
       "3085": -9.1,
       "2018": 24.3
@@ -8372,9 +7785,9 @@
      "rare": [
       3124
      ],
-     "synergy": 5,
-     "synergyLow": 4,
-     "synergySim": 13,
+     "synergy": 3,
+     "synergyLow": 3,
+     "synergySim": 9,
      "ifOnly": {
       "1026": -26.5,
       "1081": -13.6
@@ -8421,9 +7834,9 @@
      "rare": [
       6631
      ],
-     "synergy": 9,
-     "synergyLow": 9,
-     "synergySim": 27,
+     "synergy": 11,
+     "synergyLow": 10,
+     "synergySim": 31,
      "ifOnly": {
       "1013": -35.6,
       "3063": -14.1
@@ -8688,9 +8101,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 13,
+     "synergy": 2,
+     "synergyLow": 2,
+     "synergySim": 5,
      "ifOnly": {
       "2087": 0.8,
       "1004": -10.5
@@ -8735,9 +8148,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 12,
-     "synergyLow": 12,
-     "synergySim": 37,
+     "synergy": 3,
+     "synergyLow": 3,
+     "synergySim": 8,
      "ifOnly": {
       "1205": 10.0,
       "1129": -7.7
@@ -8990,7 +8403,7 @@
      "rare": [],
      "synergy": 6,
      "synergyLow": 5,
-     "synergySim": 17,
+     "synergySim": 16,
      "ifOnly": {
       "1129": -19.4,
       "1054": -29.8
@@ -9036,9 +8449,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 15,
-     "synergyLow": 15,
-     "synergySim": 47,
+     "synergy": 10,
+     "synergyLow": 10,
+     "synergySim": 30,
      "ifOnly": {
       "1205": -15.4,
       "2018": -19.6
@@ -9296,9 +8709,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 16,
-     "synergyLow": 16,
-     "synergySim": 48,
+     "synergy": 4,
+     "synergyLow": 4,
+     "synergySim": 12,
      "ifOnly": {
       "1205": -6.1,
       "1129": -10.7
@@ -9500,187 +8913,98 @@
   "Ezreal": {
    "id": 81,
    "role": "marksman",
-   "noise": 1.0,
+   "noise": 1.8,
    "usual": {
     "items": [
      3158,
-     3153,
-     6631,
-     3071,
      3004,
-     3161
+     3036,
+     3078,
+     3161,
+     3074
     ],
     "augments": [
      3063,
      1134,
-     1054,
-     1004
+     1004,
+     1054
     ],
     "anvils": [
-     "Attack Speed",
-     "Critical"
+     "Swiftness",
+     "Ability Haste"
     ]
    },
    "styles": [
     {
-     "style": "crit",
-     "items": [
-      3006,
-      3085,
-      123430,
-      3046,
-      3115,
-      3036
-     ],
-     "augments": [
-      1225,
-      1054,
-      1129,
-      2010
-     ],
-     "anvils": [
-      "Attack Speed",
-      "Swiftness"
-     ],
-     "mean": 110.6,
-     "best": 157.2,
-     "bestLow": 144.5,
-     "wins": 1.0,
-     "verdict": "tech",
-     "flags": [],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3085,
-      3046
-     ]
-    },
-    {
      "style": "onhit",
      "items": [
       3111,
-      3153,
-      3124,
-      3085,
-      3115,
-      3302
-     ],
-     "augments": [
-      1054,
-      1129,
-      1225,
-      1087
-     ],
-     "anvils": [
-      "Unbreakable",
-      "Attack Speed"
-     ],
-     "mean": 77.4,
-     "best": 102.0,
-     "bestLow": 99.8,
-     "wins": 1.0,
-     "verdict": "tech",
-     "flags": [],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3124,
-      3085,
-      3302
-     ]
-    },
-    {
-     "style": "ap",
-     "items": [
-      3008,
-      3115,
-      3085,
-      3124,
       2510,
-      3091
-     ],
-     "augments": [
-      1054,
-      1129,
-      1225,
-      2127
-     ],
-     "anvils": [
-      "Attack Speed",
-      "Attack Speed"
-     ],
-     "mean": 74.6,
-     "best": 96.9,
-     "bestLow": 95.2,
-     "wins": 1.0,
-     "verdict": "tech",
-     "flags": [],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3085,
-      3124,
-      3091
-     ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1205,
-      1129
-     ],
-     "items": [
-      3008,
       3115,
-      3153,
       3085,
       3124,
-      3032
+      3153
      ],
      "augments": [
-      1205,
-      1129,
+      1225,
       1054,
-      1225
+      1129,
+      1081
      ],
      "anvils": [
       "Unbreakable",
-      "Swiftness"
+      "Attack Speed"
      ],
-     "mean": 53.0,
-     "best": 74.1,
-     "bestLow": 70.6,
+     "mean": 59.1,
+     "best": 85.0,
+     "bestLow": 82.9,
      "wins": 1.0,
      "verdict": "tech",
-     "flags": [
-      "theme unused"
-     ],
+     "flags": [],
      "cues": [
       "tanky"
      ],
      "usual": false,
      "rare": [
       3085,
+      3124
+     ]
+    },
+    {
+     "style": "crit",
+     "items": [
+      3008,
       3124,
-      3032
+      3085,
+      3036,
+      3032,
+      123430
      ],
-     "synergy": 15,
-     "synergyLow": 15,
-     "synergySim": 46,
-     "ifOnly": {
-      "1205": 27.9,
-      "1129": 103.4
-     },
-     "bothOffered": 0.031
+     "augments": [
+      1225,
+      1115,
+      1054,
+      1129
+     ],
+     "anvils": [
+      "Attack Speed",
+      "Attack Damage"
+     ],
+     "mean": 56.3,
+     "best": 78.0,
+     "bestLow": 76.6,
+     "wins": 1.0,
+     "verdict": "tech",
+     "flags": [],
+     "cues": [
+      "tanky"
+     ],
+     "usual": false,
+     "rare": [
+      3124,
+      3085,
+      3032
+     ]
     },
     {
      "style": "combo",
@@ -9689,28 +9013,114 @@
       3132
      ],
      "items": [
-      3111,
+      3006,
       3153,
       3036,
-      3031,
       3032,
-      3087
+      3031,
+      3124
      ],
      "augments": [
       1206,
       3132,
       1225,
-      1328
+      1081
+     ],
+     "anvils": [
+      "Critical",
+      "Lethality"
+     ],
+     "mean": 18.0,
+     "best": 31.6,
+     "bestLow": 30.2,
+     "wins": 1.0,
+     "verdict": "tech",
+     "flags": [],
+     "cues": [
+      "low-mr",
+      "low-armor",
+      "ap-heavy"
+     ],
+     "usual": false,
+     "rare": [
+      3032,
+      3124
+     ],
+     "synergy": 8,
+     "synergyLow": 7,
+     "synergySim": 22,
+     "ifOnly": {
+      "1206": -7.6,
+      "3132": 11.8
+     },
+     "bothOffered": 0.031
+    },
+    {
+     "style": "ap",
+     "items": [
+      3008,
+      3004,
+      2503,
+      6653,
+      6657,
+      4633
+     ],
+     "augments": [
+      1004,
+      1058,
+      1054,
+      2087
+     ],
+     "anvils": [
+      "Swiftness",
+      "Magic Penetration"
+     ],
+     "mean": 10.7,
+     "best": 23.1,
+     "bestLow": 20.3,
+     "wins": 0.933,
+     "verdict": "tech",
+     "flags": [],
+     "cues": [
+      "low-mr",
+      "low-armor",
+      "ap-heavy"
+     ],
+     "usual": false,
+     "rare": [
+      6657,
+      4633
+     ]
+    },
+    {
+     "style": "combo",
+     "combo": [
+      1205,
+      1129
+     ],
+     "items": [
+      3006,
+      3004,
+      2510,
+      3115,
+      3036,
+      3089
+     ],
+     "augments": [
+      1205,
+      1129,
+      1054,
+      1030
      ],
      "anvils": [
       "Lethality",
       "Lethality"
      ],
-     "mean": 29.6,
-     "best": 56.0,
-     "bestLow": 48.9,
-     "wins": 1.0,
-     "verdict": "tech",
+     "mean": -1.5,
+     "best": 13.3,
+     "bestLow": 8.1,
+     "wins": 0.367,
+     "verdict": "high-ceiling",
      "flags": [
       "theme unused"
      ],
@@ -9720,90 +9130,89 @@
       "low-armor"
      ],
      "usual": false,
-     "rare": [
-      3032
-     ],
-     "synergy": 8,
-     "synergyLow": 8,
-     "synergySim": 24,
+     "rare": [],
+     "synergy": 6,
+     "synergyLow": 6,
+     "synergySim": 18,
      "ifOnly": {
-      "1206": 1.4,
-      "3132": 25.4
+      "1205": -19.4,
+      "1129": 6.6
      },
      "bothOffered": 0.031
     },
     {
-     "style": "tank",
+     "style": "lethality",
      "items": [
-      3006,
-      3085,
-      4633,
-      3083,
-      6653,
-      3748
+      3158,
+      3004,
+      6694,
+      6676,
+      126697,
+      6698
      ],
      "augments": [
-      3063,
       1004,
       1054,
-      1129
+      1058,
+      1048
      ],
      "anvils": [
-      "Swiftness",
-      "Attack Speed"
+      "Lethality",
+      "Lethality"
      ],
-     "mean": 15.6,
-     "best": 31.9,
-     "bestLow": 29.4,
-     "wins": 0.917,
-     "verdict": "tech",
+     "mean": -4.2,
+     "best": 10.6,
+     "bestLow": 5.5,
+     "wins": 0.3,
+     "verdict": "high-ceiling",
      "flags": [],
      "cues": [
       "squishy",
       "low-mr",
-      "low-armor",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3085,
-      4633,
-      3083,
-      3748
-     ]
-    },
-    {
-     "style": "lethality",
-     "items": [
-      3006,
-      3036,
-      6694,
-      6698,
-      6676,
-      126697
-     ],
-     "augments": [
-      1134,
-      1225,
-      1081,
-      1054
-     ],
-     "anvils": [
-      "Critical",
-      "Lethality"
-     ],
-     "mean": 11.8,
-     "best": 20.6,
-     "bestLow": 17.9,
-     "wins": 1.0,
-     "verdict": "tech",
-     "flags": [],
-     "cues": [
       "low-armor"
      ],
      "usual": false,
      "rare": [
       6698
+     ]
+    },
+    {
+     "style": "tank",
+     "items": [
+      3008,
+      3004,
+      3084,
+      3748,
+      3083,
+      3053
+     ],
+     "augments": [
+      3063,
+      1004,
+      1054,
+      1113
+     ],
+     "anvils": [
+      "Ability Haste",
+      "Ability Haste"
+     ],
+     "mean": -21.6,
+     "best": -2.3,
+     "bestLow": -4.6,
+     "wins": 0.05,
+     "verdict": "behind",
+     "flags": [],
+     "cues": [
+      "squishy",
+      "low-mr",
+      "low-armor"
+     ],
+     "usual": false,
+     "rare": [
+      3084,
+      3748,
+      3083,
+      3053
      ]
     }
    ]
@@ -10166,9 +9575,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 6,
-     "synergyLow": 5,
-     "synergySim": 17,
+     "synergy": 4,
+     "synergyLow": 4,
+     "synergySim": 11,
      "ifOnly": {
       "1013": -30.2,
       "3063": 16.1
@@ -10280,9 +9689,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 5,
-     "synergyLow": 4,
-     "synergySim": 14,
+     "synergy": 3,
+     "synergyLow": 3,
+     "synergySim": 9,
      "ifOnly": {
       "1026": -14.2,
       "1081": -2.2
@@ -10465,55 +9874,6 @@
      ]
     },
     {
-     "style": "combo",
-     "combo": [
-      1205,
-      1129
-     ],
-     "items": [
-      3020,
-      3004,
-      3089,
-      3135,
-      3100,
-      4645
-     ],
-     "augments": [
-      1205,
-      1129,
-      1389,
-      1030
-     ],
-     "anvils": [
-      "Might",
-      "Might"
-     ],
-     "mean": -5.2,
-     "best": 2.0,
-     "bestLow": 1.1,
-     "wins": 0.183,
-     "verdict": "close",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 10,
-     "synergyLow": 10,
-     "synergySim": 29,
-     "ifOnly": {
-      "1205": 1.8,
-      "1129": -20.5
-     },
-     "bothOffered": 0.041
-    },
-    {
      "style": "lethality",
      "items": [
       3006,
@@ -10552,54 +9912,6 @@
       6676,
       126697
      ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      3085,
-      2018
-     ],
-     "items": [
-      3020,
-      6653,
-      2503,
-      3135,
-      4645,
-      3089
-     ],
-     "augments": [
-      3085,
-      2018,
-      1030,
-      1129
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -17.2,
-     "best": -13.1,
-     "bestLow": -13.3,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 15,
-     "ifOnly": {
-      "3085": -4.9,
-      "2018": -8.7
-     },
-     "bothOffered": 0.039
     },
     {
      "style": "tank",
@@ -10740,9 +10052,9 @@
      "rare": [
       6333
      ],
-     "synergy": 6,
-     "synergyLow": 6,
-     "synergySim": 17,
+     "synergy": 5,
+     "synergyLow": 5,
+     "synergySim": 14,
      "ifOnly": {
       "1205": 39.1,
       "1030": 53.1
@@ -10823,9 +10135,9 @@
      "rare": [
       6333
      ],
-     "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 13,
+     "synergy": 2,
+     "synergyLow": 1,
+     "synergySim": 5,
      "ifOnly": {
       "3086": 5.0,
       "1054": 27.4
@@ -11052,55 +10364,6 @@
      ]
     },
     {
-     "style": "combo",
-     "combo": [
-      3018,
-      1047
-     ],
-     "items": [
-      3006,
-      3161,
-      3036,
-      3031,
-      2517,
-      3814
-     ],
-     "augments": [
-      3018,
-      1047,
-      1004,
-      3063
-     ],
-     "anvils": [
-      "Swiftness",
-      "Health"
-     ],
-     "mean": -1.1,
-     "best": 8.8,
-     "bestLow": 6.1,
-     "wins": 0.517,
-     "verdict": "high-ceiling",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy",
-      "ad-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3161
-     ],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 14,
-     "ifOnly": {
-      "3018": -5.1,
-      "1047": -0.7
-     },
-     "bothOffered": 0.033
-    },
-    {
      "style": "lethality",
      "items": [
       3158,
@@ -11245,58 +10508,6 @@
       3153,
       2510
      ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1205,
-      1030
-     ],
-     "items": [
-      3020,
-      6653,
-      3153,
-      3748,
-      3107,
-      3084
-     ],
-     "augments": [
-      1205,
-      1030,
-      1025,
-      2127
-     ],
-     "anvils": [
-      "Critical",
-      "Lethality"
-     ],
-     "mean": -37.9,
-     "best": -30.7,
-     "bestLow": -32.0,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3153,
-      3748,
-      3107,
-      3084
-     ],
-     "synergy": 13,
-     "synergyLow": 12,
-     "synergySim": 38,
-     "ifOnly": {
-      "1205": -26.9,
-      "1030": -21.1
-     },
-     "bothOffered": 0.029
     }
    ]
   },
@@ -11325,53 +10536,6 @@
     ]
    },
    "styles": [
-    {
-     "style": "combo",
-     "combo": [
-      2018,
-      3058
-     ],
-     "items": [
-      3111,
-      6665,
-      3053,
-      6610,
-      6694,
-      6333
-     ],
-     "augments": [
-      2018,
-      3058,
-      2087,
-      1004
-     ],
-     "anvils": [
-      "Critical",
-      "Ability Power"
-     ],
-     "mean": 62.1,
-     "best": 213.7,
-     "bestLow": 175.3,
-     "wins": 0.683,
-     "verdict": "unrated",
-     "flags": [],
-     "cues": [
-      "tanky"
-     ],
-     "usual": false,
-     "rare": [
-      6610,
-      6694
-     ],
-     "synergy": 26,
-     "synergyLow": 26,
-     "synergySim": 87,
-     "ifOnly": {
-      "2018": -3.5,
-      "3058": -40.8
-     },
-     "bothOffered": 0.027
-    },
     {
      "style": "lethality",
      "items": [
@@ -11439,54 +10603,6 @@
      "rare": [
       3095
      ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1071,
-      1115
-     ],
-     "items": [
-      3006,
-      3032,
-      3036,
-      3153,
-      6698,
-      3078
-     ],
-     "augments": [
-      1071,
-      1115,
-      3063,
-      1041
-     ],
-     "anvils": [
-      "Critical",
-      "Critical"
-     ],
-     "mean": 45.9,
-     "best": 83.6,
-     "bestLow": 74.9,
-     "wins": 1.0,
-     "verdict": "unrated",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky"
-     ],
-     "usual": false,
-     "rare": [
-      6698
-     ],
-     "synergy": 7,
-     "synergyLow": 7,
-     "synergySim": 20,
-     "ifOnly": {
-      "1071": 57.0,
-      "1115": 50.7
-     },
-     "bothOffered": 0.021
     },
     {
      "style": "fighter",
@@ -11900,50 +11016,6 @@
     {
      "style": "combo",
      "combo": [
-      2087,
-      1004
-     ],
-     "items": [
-      3020,
-      3003,
-      3135,
-      4645,
-      6653,
-      3089
-     ],
-     "augments": [
-      2087,
-      1004,
-      1019,
-      1323
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -14.6,
-     "best": -6.7,
-     "bestLow": -8.4,
-     "wins": 0.0,
-     "verdict": "close",
-     "flags": [],
-     "cues": [
-      "tanky"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 5,
-     "synergyLow": 4,
-     "synergySim": 14,
-     "ifOnly": {
-      "2087": -8.6,
-      "1004": -21.7
-     },
-     "bothOffered": 0.017
-    },
-    {
-     "style": "combo",
-     "combo": [
       1015,
       2132
      ],
@@ -11980,7 +11052,7 @@
      "rare": [],
      "synergy": 5,
      "synergyLow": 5,
-     "synergySim": 13,
+     "synergySim": 15,
      "ifOnly": {
       "1015": -21.5,
       "2132": -31.2
@@ -12269,9 +11341,9 @@
      "rare": [
       3084
      ],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 15,
+     "synergy": 12,
+     "synergyLow": 12,
+     "synergySim": 37,
      "ifOnly": {
       "1134": 31.9,
       "1115": 15.7
@@ -12469,9 +11541,9 @@
      "rare": [
       6698
      ],
-     "synergy": 10,
-     "synergyLow": 10,
-     "synergySim": 29,
+     "synergy": 8,
+     "synergyLow": 7,
+     "synergySim": 22,
      "ifOnly": {
       "3018": 19.1,
       "2018": -13.0
@@ -12505,58 +11577,6 @@
     ]
    },
    "styles": [
-    {
-     "style": "combo",
-     "combo": [
-      1054,
-      3058
-     ],
-     "items": [
-      3111,
-      3074,
-      3153,
-      3124,
-      3115,
-      2517
-     ],
-     "augments": [
-      1054,
-      3058,
-      1115,
-      1225
-     ],
-     "anvils": [
-      "Might",
-      "Magic Resist"
-     ],
-     "mean": 19.7,
-     "best": 39.5,
-     "bestLow": 34.2,
-     "wins": 0.983,
-     "verdict": "tech",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3074,
-      3153,
-      3124,
-      2517
-     ],
-     "synergy": 5,
-     "synergyLow": 4,
-     "synergySim": 13,
-     "ifOnly": {
-      "1054": -0.1,
-      "3058": -37.3
-     },
-     "bothOffered": 0.024
-    },
     {
      "style": "onhit",
      "items": [
@@ -12792,9 +11812,9 @@
       3153,
       3748
      ],
-     "synergy": 11,
-     "synergyLow": 11,
-     "synergySim": 33,
+     "synergy": 4,
+     "synergyLow": 3,
+     "synergySim": 11,
      "ifOnly": {
       "1205": -38.0,
       "1129": -19.4
@@ -12900,9 +11920,9 @@
       3153,
       6631
      ],
-     "synergy": 10,
-     "synergyLow": 9,
-     "synergySim": 29,
+     "synergy": 7,
+     "synergyLow": 6,
+     "synergySim": 19,
      "ifOnly": {
       "3063": 10.0,
       "1353": -20.6
@@ -13133,97 +12153,6 @@
    },
    "styles": [
     {
-     "style": "combo",
-     "combo": [
-      1205,
-      1030
-     ],
-     "items": [
-      3020,
-      3004,
-      2503,
-      6653,
-      3135,
-      3089
-     ],
-     "augments": [
-      1205,
-      1030,
-      1113,
-      1004
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -9.8,
-     "best": -4.3,
-     "bestLow": -4.9,
-     "wins": 0.017,
-     "verdict": "close",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [],
-     "usual": false,
-     "rare": [],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 14,
-     "ifOnly": {
-      "1205": -16.1,
-      "1030": -16.5
-     },
-     "bothOffered": 0.039
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1004,
-      1113
-     ],
-     "items": [
-      3020,
-      6653,
-      2503,
-      3135,
-      6655,
-      4645
-     ],
-     "augments": [
-      1004,
-      1113,
-      1323,
-      2127
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -11.2,
-     "best": -4.6,
-     "bestLow": -6.4,
-     "wins": 0.0,
-     "verdict": "close",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 14,
-     "ifOnly": {
-      "1004": -20.8,
-      "1113": -15.5
-     },
-     "bothOffered": 0.033
-    },
-    {
      "style": "fighter",
      "items": [
       3020,
@@ -13437,52 +12366,6 @@
     ]
    },
    "styles": [
-    {
-     "style": "combo",
-     "combo": [
-      1205,
-      2018
-     ],
-     "items": [
-      3020,
-      3004,
-      4645,
-      3135,
-      2503,
-      6653
-     ],
-     "augments": [
-      1205,
-      2018,
-      1113,
-      1004
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -1.4,
-     "best": 18.5,
-     "bestLow": 16.9,
-     "wins": 0.367,
-     "verdict": "high-ceiling",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "low-mr"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 10,
-     "synergyLow": 10,
-     "synergySim": 29,
-     "ifOnly": {
-      "1205": -1.4,
-      "2018": 13.8
-     },
-     "bothOffered": 0.057
-    },
     {
      "style": "crit",
      "items": [
@@ -13841,106 +12724,6 @@
      ]
     },
     {
-     "style": "combo",
-     "combo": [
-      1225,
-      1058
-     ],
-     "items": [
-      3111,
-      6692,
-      3036,
-      3161,
-      3004,
-      6610
-     ],
-     "augments": [
-      1225,
-      1058,
-      3063,
-      1041
-     ],
-     "anvils": [
-      "Attack Damage",
-      "Attack Speed"
-     ],
-     "mean": -7.7,
-     "best": 1.8,
-     "bestLow": -1.3,
-     "wins": 0.083,
-     "verdict": "close",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "ad-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      6692,
-      3004
-     ],
-     "synergy": 5,
-     "synergyLow": 4,
-     "synergySim": 13,
-     "ifOnly": {
-      "1225": 6.9,
-      "1058": 10.7
-     },
-     "bothOffered": 0.018
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1029,
-      3016
-     ],
-     "items": [
-      3009,
-      3161,
-      3036,
-      4633,
-      6692,
-      2510
-     ],
-     "augments": [
-      1029,
-      3016,
-      3063,
-      1004
-     ],
-     "anvils": [
-      "Health",
-      "Lethality"
-     ],
-     "mean": -14.2,
-     "best": -5.6,
-     "bestLow": -8.0,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky",
-      "ad-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      4633,
-      6692,
-      2510
-     ],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 14,
-     "ifOnly": {
-      "1029": -10.6,
-      "3016": -8.4
-     },
-     "bothOffered": 0.025
-    },
-    {
      "style": "onhit",
      "items": [
       3111,
@@ -14118,9 +12901,9 @@
      "rare": [
       3032
      ],
-     "synergy": 11,
-     "synergyLow": 11,
-     "synergySim": 32,
+     "synergy": 7,
+     "synergyLow": 7,
+     "synergySim": 21,
      "ifOnly": {
       "3063": 13.2,
       "1353": -16.9
@@ -14265,54 +13048,6 @@
     {
      "style": "combo",
      "combo": [
-      1205,
-      1030
-     ],
-     "items": [
-      3020,
-      3004,
-      3089,
-      3118,
-      3135,
-      4645
-     ],
-     "augments": [
-      1205,
-      1030,
-      1389,
-      2087
-     ],
-     "anvils": [
-      "Might",
-      "Might"
-     ],
-     "mean": 192.0,
-     "best": 237.5,
-     "bestLow": 230.3,
-     "wins": 1.0,
-     "verdict": "unrated",
-     "flags": [],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3004,
-      3135
-     ],
-     "synergy": 12,
-     "synergyLow": 11,
-     "synergySim": 35,
-     "ifOnly": {
-      "1205": 99.7,
-      "1030": 197.2
-     },
-     "bothOffered": 0.023
-    },
-    {
-     "style": "combo",
-     "combo": [
       1225,
       1058
      ],
@@ -14348,9 +13083,9 @@
      "rare": [
       2510
      ],
-     "synergy": 8,
-     "synergyLow": 8,
-     "synergySim": 24,
+     "synergy": 5,
+     "synergyLow": 4,
+     "synergySim": 13,
      "ifOnly": {
       "1225": 71.0,
       "1058": 90.2
@@ -14644,56 +13379,6 @@
     {
      "style": "combo",
      "combo": [
-      1205,
-      1180
-     ],
-     "items": [
-      3020,
-      123430,
-      2503,
-      3004,
-      3135,
-      6653
-     ],
-     "augments": [
-      1205,
-      1180,
-      1349,
-      1048
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": 33.9,
-     "best": 52.9,
-     "bestLow": 48.6,
-     "wins": 0.983,
-     "verdict": "unrated",
-     "flags": [
-      "theme unused",
-      "gives up its role job"
-     ],
-     "cues": [
-      "tanky"
-     ],
-     "usual": false,
-     "rare": [
-      123430,
-      3004
-     ],
-     "synergy": 13,
-     "synergyLow": 13,
-     "synergySim": 39,
-     "ifOnly": {
-      "1205": 102.6,
-      "1180": 66.5
-     },
-     "bothOffered": 0.032
-    },
-    {
-     "style": "combo",
-     "combo": [
       1029,
       1129
      ],
@@ -14731,9 +13416,9 @@
      "rare": [
       2510
      ],
-     "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 12,
+     "synergy": 3,
+     "synergyLow": 3,
+     "synergySim": 10,
      "ifOnly": {
       "1029": -8.6,
       "1129": -12.9
@@ -15040,9 +13725,9 @@
       3004,
       3032
      ],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 14,
+     "synergy": 7,
+     "synergyLow": 6,
+     "synergySim": 19,
      "ifOnly": {
       "1013": -18.3,
       "3063": 16.8
@@ -15441,9 +14126,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 12,
-     "synergyLow": 12,
-     "synergySim": 35,
+     "synergy": 6,
+     "synergyLow": 6,
+     "synergySim": 18,
      "ifOnly": {
       "1205": 19.0,
       "1129": 74.6
@@ -15530,9 +14215,9 @@
       6698,
       3508
      ],
-     "synergy": 8,
-     "synergyLow": 8,
-     "synergySim": 23,
+     "synergy": 4,
+     "synergyLow": 4,
+     "synergySim": 12,
      "ifOnly": {
       "3085": 43.1,
       "2018": -3.8
@@ -15601,55 +14286,6 @@
       3032,
       6675
      ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      3085,
-      2018
-     ],
-     "items": [
-      3006,
-      3004,
-      3036,
-      6653,
-      3161,
-      2503
-     ],
-     "augments": [
-      3085,
-      2018,
-      2087,
-      1068
-     ],
-     "anvils": [
-      "Ability Haste",
-      "Ability Haste"
-     ],
-     "mean": -11.5,
-     "best": 0.9,
-     "bestLow": -2.8,
-     "wins": 0.067,
-     "verdict": "close",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "low-mr"
-     ],
-     "usual": false,
-     "rare": [
-      6653,
-      2503
-     ],
-     "synergy": 8,
-     "synergyLow": 7,
-     "synergySim": 23,
-     "ifOnly": {
-      "3085": -22.1,
-      "2018": -0.1
-     },
-     "bothOffered": 0.039
     },
     {
      "style": "fighter",
@@ -15827,56 +14463,6 @@
    },
    "styles": [
     {
-     "style": "combo",
-     "combo": [
-      1134,
-      3063
-     ],
-     "items": [
-      3006,
-      3036,
-      6631,
-      3031,
-      3004,
-      3161
-     ],
-     "augments": [
-      1134,
-      3063,
-      1004,
-      1048
-     ],
-     "anvils": [
-      "Critical",
-      "Swiftness"
-     ],
-     "mean": 22.0,
-     "best": 39.1,
-     "bestLow": 35.9,
-     "wins": 1.0,
-     "verdict": "tech",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky"
-     ],
-     "usual": false,
-     "rare": [
-      6631,
-      3004,
-      3161
-     ],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 14,
-     "ifOnly": {
-      "1134": -10.4,
-      "3063": -5.6
-     },
-     "bothOffered": 0.031
-    },
-    {
      "style": "fighter",
      "items": [
       3006,
@@ -15947,56 +14533,6 @@
      "rare": [
       6698
      ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1004,
-      1088
-     ],
-     "items": [
-      3006,
-      3036,
-      6698,
-      2523,
-      3031,
-      3032
-     ],
-     "augments": [
-      1004,
-      1088,
-      3018,
-      1115
-     ],
-     "anvils": [
-      "Lethality",
-      "Lethality"
-     ],
-     "mean": -17.2,
-     "best": -11.2,
-     "bestLow": -12.3,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [
-      6698
-     ],
-     "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 12,
-     "ifOnly": {
-      "1004": -6.7,
-      "1088": -35.6
-     },
-     "bothOffered": 0.025
     },
     {
      "style": "tank",
@@ -16137,53 +14673,6 @@
     ]
    },
    "styles": [
-    {
-     "style": "combo",
-     "combo": [
-      2010,
-      3058
-     ],
-     "items": [
-      3006,
-      3153,
-      3036,
-      3085,
-      6676,
-      3124
-     ],
-     "augments": [
-      2010,
-      3058,
-      1225,
-      1115
-     ],
-     "anvils": [
-      "Lethality",
-      "Lethality"
-     ],
-     "mean": -3.4,
-     "best": 2.3,
-     "bestLow": 1.0,
-     "wins": 0.15,
-     "verdict": "close",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 5,
-     "synergyLow": 4,
-     "synergySim": 14,
-     "ifOnly": {
-      "2010": -4.4,
-      "3058": -13.8
-     },
-     "bothOffered": 0.034
-    },
     {
      "style": "ap",
      "items": [
@@ -16328,54 +14817,6 @@
      ]
     },
     {
-     "style": "combo",
-     "combo": [
-      3018,
-      2018
-     ],
-     "items": [
-      3006,
-      3036,
-      3084,
-      3031,
-      2523,
-      3032
-     ],
-     "augments": [
-      3018,
-      2018,
-      1225,
-      3063
-     ],
-     "anvils": [
-      "Attack Damage",
-      "Health"
-     ],
-     "mean": -46.2,
-     "best": -35.9,
-     "bestLow": -37.8,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy"
-     ],
-     "usual": false,
-     "rare": [
-      3084
-     ],
-     "synergy": 6,
-     "synergyLow": 5,
-     "synergySim": 16,
-     "ifOnly": {
-      "3018": -28.7,
-      "2018": -49.5
-     },
-     "bothOffered": 0.033
-    },
-    {
      "style": "tank",
      "items": [
       3006,
@@ -16483,9 +14924,9 @@
       3124,
       3036
      ],
-     "synergy": 6,
-     "synergyLow": 6,
-     "synergySim": 18,
+     "synergy": 5,
+     "synergyLow": 3,
+     "synergySim": 13,
      "ifOnly": {
       "1225": 20.8,
       "3016": 33.9
@@ -16684,92 +15125,43 @@
       4633,
       3102
      ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      2123,
-      2018
-     ],
-     "items": [
-      3111,
-      6333,
-      6665,
-      2502,
-      3084,
-      3068
-     ],
-     "augments": [
-      2123,
-      2018,
-      1025,
-      1004
-     ],
-     "anvils": [
-      "Lethality",
-      "Lethality"
-     ],
-     "mean": -41.5,
-     "best": -31.7,
-     "bestLow": -34.0,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      6333
-     ],
-     "synergy": 6,
-     "synergyLow": 5,
-     "synergySim": 17,
-     "ifOnly": {
-      "2123": -36.7,
-      "2018": -36.4
-     },
-     "bothOffered": 0.02
     }
    ]
   },
   "Kaisa": {
    "id": 145,
    "role": "marksman",
-   "noise": 7.9,
+   "noise": 5.3,
    "usual": {
     "items": [
-     3111,
+     3020,
      3124,
-     3072,
-     3115,
-     3146,
-     2510
+     3091,
+     2510,
+     3153,
+     3115
     ],
     "augments": [
      1054,
      1225,
-     1129,
-     3058
+     1081,
+     1129
     ],
     "anvils": [
-     "Magic Penetration",
-     "Unbreakable"
+     "Swiftness",
+     "Attack Speed"
     ]
    },
    "styles": [
     {
      "style": "crit",
      "items": [
-      3111,
+      3158,
       3032,
-      6676,
-      3153,
-      3085,
-      3036
+      3036,
+      3031,
+      2517,
+      3085
      ],
      "augments": [
       1225,
@@ -16778,142 +15170,131 @@
       3058
      ],
      "anvils": [
-      "Lethality",
+      "Armor",
       "Armor"
      ],
-     "mean": 17.9,
-     "best": 37.9,
-     "bestLow": 31.5,
-     "wins": 1.0,
-     "verdict": "tech",
+     "mean": 0.1,
+     "best": 18.2,
+     "bestLow": 13.9,
+     "wins": 0.483,
+     "verdict": "high-ceiling",
      "flags": [],
      "cues": [
-      "tanky",
-      "ap-heavy"
+      "tanky"
      ],
      "usual": false,
      "rare": [
-      3032
+      3032,
+      2517
      ]
     },
     {
      "style": "onhit",
      "items": [
-      3009,
+      3020,
       3124,
-      3072,
-      3087,
-      6672,
-      3302
+      2517,
+      3302,
+      3146,
+      3115
      ],
      "augments": [
       1054,
-      3058,
       1225,
-      1129
+      3058,
+      1081
      ],
      "anvils": [
       "Unbreakable",
-      "Health"
+      "Swiftness"
      ],
-     "mean": 11.1,
-     "best": 19.6,
-     "bestLow": 18.5,
-     "wins": 0.983,
-     "verdict": "tech",
+     "mean": 1.7,
+     "best": 9.5,
+     "bestLow": 7.6,
+     "wins": 0.583,
+     "verdict": "high-ceiling",
      "flags": [],
      "cues": [
-      "tanky",
-      "ad-heavy"
+      "tanky"
      ],
      "usual": false,
      "rare": [
-      3072
+      2517
+     ]
+    },
+    {
+     "style": "fighter",
+     "items": [
+      3111,
+      3072,
+      3124,
+      3071,
+      6333,
+      3181
+     ],
+     "augments": [
+      1225,
+      1054,
+      3058,
+      1129
+     ],
+     "anvils": [
+      "Lethality",
+      "Attack Damage"
+     ],
+     "mean": -2.9,
+     "best": 6.4,
+     "bestLow": 4.5,
+     "wins": 0.317,
+     "verdict": "close",
+     "flags": [],
+     "cues": [
+      "tanky"
+     ],
+     "usual": false,
+     "rare": [
+      3072,
+      3071,
+      6333,
+      3181
      ]
     },
     {
      "style": "lethality",
      "items": [
       3020,
-      3124,
+      2523,
+      6676,
       2517,
-      6694,
       6696,
-      6698
+      126697
      ],
      "augments": [
       1225,
       1054,
       3058,
-      1129
+      2010
      ],
      "anvils": [
-      "Armor",
-      "Unbreakable"
+      "Critical",
+      "Might"
      ],
-     "mean": 1.8,
-     "best": 6.4,
-     "bestLow": 6.0,
-     "wins": 0.667,
+     "mean": -6.3,
+     "best": 5.5,
+     "bestLow": 3.8,
+     "wins": 0.233,
      "verdict": "close",
      "flags": [],
      "cues": [
-      "tanky",
-      "ad-heavy"
+      "tanky"
      ],
      "usual": false,
      "rare": [
+      2523,
       2517,
-      6694,
       6696,
-      6698
+      126697
      ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1206,
-      3058
-     ],
-     "items": [
-      3020,
-      3124,
-      3072,
-      3087,
-      3302,
-      3153
-     ],
-     "augments": [
-      1206,
-      3058,
-      1054,
-      1129
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -11.6,
-     "best": -6.8,
-     "bestLow": -8.3,
-     "wins": 0.0,
-     "verdict": "close",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [],
-     "usual": false,
-     "rare": [
-      3072
-     ],
-     "synergy": 11,
-     "synergyLow": 11,
-     "synergySim": 32,
-     "ifOnly": {
-      "1206": -48.5,
-      "3058": 10.3
-     },
-     "bothOffered": 0.028
     },
     {
      "style": "combo",
@@ -16924,10 +15305,10 @@
      "items": [
       3111,
       3124,
+      3036,
       3115,
       3085,
-      3153,
-      3032
+      3153
      ],
      "augments": [
       1205,
@@ -16936,111 +15317,114 @@
       1225
      ],
      "anvils": [
-      "Armor",
+      "Attack Speed",
+      "Might"
+     ],
+     "mean": -14.0,
+     "best": -4.4,
+     "bestLow": -7.1,
+     "wins": 0.0,
+     "verdict": "close",
+     "flags": [
+      "theme unused"
+     ],
+     "cues": [
+      "tanky"
+     ],
+     "usual": false,
+     "rare": [],
+     "synergy": 11,
+     "synergyLow": 11,
+     "synergySim": 32,
+     "ifOnly": {
+      "1205": -15.1,
+      "1129": 0.9
+     },
+     "bothOffered": 0.028
+    },
+    {
+     "style": "tank",
+     "items": [
+      3008,
+      3032,
+      3039,
+      3748,
+      3084,
+      3053
+     ],
+     "augments": [
+      1054,
+      1225,
+      2010,
+      1081
+     ],
+     "anvils": [
+      "Attack Speed",
+      "Attack Speed"
+     ],
+     "mean": -21.0,
+     "best": -14.7,
+     "bestLow": -16.0,
+     "wins": 0.0,
+     "verdict": "behind",
+     "flags": [],
+     "cues": [
+      "tanky"
+     ],
+     "usual": false,
+     "rare": [
+      3032,
+      3039,
+      3748,
+      3084,
+      3053
+     ]
+    },
+    {
+     "style": "combo",
+     "combo": [
+      1134,
+      1115
+     ],
+     "items": [
+      3020,
+      3124,
+      3115,
+      3153,
+      3302,
+      2510
+     ],
+     "augments": [
+      1134,
+      1115,
+      1225,
+      1054
+     ],
+     "anvils": [
+      "Critical",
       "Armor"
      ],
-     "mean": -16.0,
-     "best": -9.8,
-     "bestLow": -11.1,
+     "mean": -40.0,
+     "best": -34.8,
+     "bestLow": -35.5,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [
       "theme unused"
      ],
      "cues": [
-      "low-mr",
-      "low-armor",
-      "ad-heavy"
+      "low-mr"
      ],
      "usual": false,
-     "rare": [
-      3032
-     ],
-     "synergy": 13,
-     "synergyLow": 12,
-     "synergySim": 38,
+     "rare": [],
+     "synergy": 10,
+     "synergyLow": 10,
+     "synergySim": 29,
      "ifOnly": {
-      "1205": -14.2,
-      "1129": 12.0
+      "1134": -42.1,
+      "1115": -21.4
      },
-     "bothOffered": 0.028
-    },
-    {
-     "style": "ap",
-     "items": [
-      3020,
-      3124,
-      3748,
-      8010,
-      6653,
-      4633
-     ],
-     "augments": [
-      1054,
-      1225,
-      3058,
-      1206
-     ],
-     "anvils": [
-      "Attack Damage",
-      "Health"
-     ],
-     "mean": -20.1,
-     "best": -15.3,
-     "bestLow": -15.9,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [],
-     "cues": [
-      "low-mr",
-      "ad-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3748,
-      8010,
-      4633
-     ],
-     "relabeled": "tank"
-    },
-    {
-     "style": "fighter",
-     "items": [
-      3006,
-      3124,
-      3078,
-      6631,
-      3073,
-      6610
-     ],
-     "augments": [
-      3063,
-      1225,
-      1054,
-      1129
-     ],
-     "anvils": [
-      "Attack Speed",
-      "Attack Speed"
-     ],
-     "mean": -33.4,
-     "best": -18.7,
-     "bestLow": -21.7,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [
-      3078,
-      6631,
-      3073,
-      6610
-     ]
+     "bothOffered": 0.018
     }
    ]
   },
@@ -17138,7 +15522,7 @@
      ],
      "synergy": 14,
      "synergyLow": 14,
-     "synergySim": 42,
+     "synergySim": 43,
      "ifOnly": {
       "1205": -15.7,
       "1129": 56.8
@@ -17333,8 +15717,8 @@
       6698
      ],
      "synergy": 6,
-     "synergyLow": 5,
-     "synergySim": 16,
+     "synergyLow": 6,
+     "synergySim": 18,
      "ifOnly": {
       "2018": -57.4,
       "1081": -23.0
@@ -17440,9 +15824,9 @@
      "rare": [
       3004
      ],
-     "synergy": 15,
-     "synergyLow": 15,
-     "synergySim": 47,
+     "synergy": 10,
+     "synergyLow": 9,
+     "synergySim": 29,
      "ifOnly": {
       "1205": 80.3,
       "2018": 67.7
@@ -17488,9 +15872,9 @@
      "rare": [
       2510
      ],
-     "synergy": 7,
-     "synergyLow": 7,
-     "synergySim": 20,
+     "synergy": 6,
+     "synergyLow": 6,
+     "synergySim": 17,
      "ifOnly": {
       "1129": 50.9,
       "1054": 37.9
@@ -17748,9 +16132,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 13,
+     "synergy": 6,
+     "synergyLow": 5,
+     "synergySim": 16,
      "ifOnly": {
       "1029": -13.4,
       "1129": -10.7
@@ -17794,9 +16178,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 11,
+     "synergy": 0,
+     "synergyLow": 0,
+     "synergySim": 0,
      "ifOnly": {
       "1205": -7.9,
       "1030": -16.1
@@ -18091,9 +16475,9 @@
       3115,
       3087
      ],
-     "synergy": 17,
-     "synergyLow": 17,
-     "synergySim": 54,
+     "synergy": 2,
+     "synergyLow": 2,
+     "synergySim": 6,
      "ifOnly": {
       "1205": -36.8,
       "1129": -12.2
@@ -18175,9 +16559,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 15,
+     "synergy": 4,
+     "synergyLow": 3,
+     "synergySim": 10,
      "ifOnly": {
       "1004": -11.4,
       "1058": -12.2
@@ -18362,9 +16746,9 @@
       2503,
       6653
      ],
-     "synergy": 14,
-     "synergyLow": 14,
-     "synergySim": 43,
+     "synergy": 17,
+     "synergyLow": 16,
+     "synergySim": 53,
      "ifOnly": {
       "1205": 23.4,
       "1206": -19.2
@@ -18410,9 +16794,9 @@
       6653,
       2503
      ],
-     "synergy": 13,
-     "synergyLow": 12,
-     "synergySim": 38,
+     "synergy": 7,
+     "synergyLow": 7,
+     "synergySim": 19,
      "ifOnly": {
       "2087": 4.2,
       "1004": 16.4
@@ -18731,9 +17115,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 8,
-     "synergyLow": 7,
-     "synergySim": 23,
+     "synergy": 5,
+     "synergyLow": 5,
+     "synergySim": 15,
      "ifOnly": {
       "1054": -18.9,
       "3058": -51.1
@@ -18852,9 +17236,9 @@
      "rare": [
       3046
      ],
-     "synergy": 10,
-     "synergyLow": 10,
-     "synergySim": 31,
+     "synergy": 11,
+     "synergyLow": 11,
+     "synergySim": 32,
      "ifOnly": {
       "1205": -20.9,
       "1129": 13.4
@@ -18928,54 +17312,6 @@
    },
    "styles": [
     {
-     "style": "combo",
-     "combo": [
-      3063,
-      1041
-     ],
-     "items": [
-      3009,
-      2517,
-      3036,
-      3004,
-      3161,
-      3748
-     ],
-     "augments": [
-      3063,
-      1041,
-      1004,
-      2123
-     ],
-     "anvils": [
-      "Ability Haste",
-      "Health"
-     ],
-     "mean": 38.7,
-     "best": 59.8,
-     "bestLow": 58.7,
-     "wins": 1.0,
-     "verdict": "tech",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky"
-     ],
-     "usual": false,
-     "rare": [
-      3748
-     ],
-     "synergy": 6,
-     "synergyLow": 6,
-     "synergySim": 18,
-     "ifOnly": {
-      "3063": 26.7,
-      "1041": -1.1
-     },
-     "bothOffered": 0.027
-    },
-    {
      "style": "crit",
      "items": [
       3006,
@@ -19044,54 +17380,6 @@
      "rare": [
       3074
      ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      2087,
-      2018
-     ],
-     "items": [
-      3009,
-      6610,
-      3036,
-      2517,
-      3161,
-      3748
-     ],
-     "augments": [
-      2087,
-      2018,
-      3063,
-      1041
-     ],
-     "anvils": [
-      "Attack Damage",
-      "Attack Damage"
-     ],
-     "mean": -8.9,
-     "best": 2.9,
-     "bestLow": 2.4,
-     "wins": 0.217,
-     "verdict": "close",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky"
-     ],
-     "usual": false,
-     "rare": [
-      3748
-     ],
-     "synergy": 5,
-     "synergyLow": 4,
-     "synergySim": 13,
-     "ifOnly": {
-      "2087": 29.6,
-      "2018": 12.6
-     },
-     "bothOffered": 0.027
     },
     {
      "style": "tank",
@@ -19426,9 +17714,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 11,
-     "synergyLow": 11,
-     "synergySim": 33,
+     "synergy": 6,
+     "synergyLow": 6,
+     "synergySim": 18,
      "ifOnly": {
       "1205": -10.6,
       "2018": -14.5
@@ -19580,8 +17868,8 @@
       3032
      ],
      "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 12,
+     "synergyLow": 3,
+     "synergySim": 11,
      "ifOnly": {
       "3063": 4.8,
       "1041": -11.7
@@ -19888,9 +18176,9 @@
      "rare": [
       3084
      ],
-     "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 12,
+     "synergy": 10,
+     "synergyLow": 10,
+     "synergySim": 28,
      "ifOnly": {
       "1134": -16.0,
       "1071": -34.3
@@ -20149,54 +18437,6 @@
      ]
     },
     {
-     "style": "combo",
-     "combo": [
-      2087,
-      1004
-     ],
-     "items": [
-      3111,
-      3084,
-      6333,
-      3161,
-      3071,
-      3053
-     ],
-     "augments": [
-      2087,
-      1004,
-      2018,
-      1068
-     ],
-     "anvils": [
-      "Unbreakable",
-      "Lethality"
-     ],
-     "mean": 37.8,
-     "best": 46.8,
-     "bestLow": 44.7,
-     "wins": 1.0,
-     "verdict": "tech",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky"
-     ],
-     "usual": false,
-     "rare": [
-      3161
-     ],
-     "synergy": 13,
-     "synergyLow": 12,
-     "synergySim": 38,
-     "ifOnly": {
-      "2087": -20.3,
-      "1004": -52.7
-     },
-     "bothOffered": 0.02
-    },
-    {
      "style": "fighter",
      "items": [
       3008,
@@ -20227,56 +18467,6 @@
      "rare": [
       3161
      ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1058,
-      3058
-     ],
-     "items": [
-      3111,
-      3084,
-      2501,
-      3083,
-      3161,
-      6610
-     ],
-     "augments": [
-      1058,
-      3058,
-      1041,
-      1349
-     ],
-     "anvils": [
-      "Unbreakable",
-      "Health"
-     ],
-     "mean": -16.6,
-     "best": -5.8,
-     "bestLow": -8.5,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [
-      3161
-     ],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 15,
-     "ifOnly": {
-      "1058": -11.5,
-      "3058": -36.9
-     },
-     "bothOffered": 0.027
     },
     {
      "style": "tank",
@@ -20493,9 +18683,9 @@
       3095,
       2517
      ],
-     "synergy": 6,
-     "synergyLow": 6,
-     "synergySim": 16,
+     "synergy": 4,
+     "synergyLow": 4,
+     "synergySim": 12,
      "ifOnly": {
       "2010": -3.0,
       "3058": 2.8
@@ -20644,53 +18834,6 @@
      ]
     },
     {
-     "style": "combo",
-     "combo": [
-      1205,
-      1206
-     ],
-     "items": [
-      3020,
-      3004,
-      3118,
-      3089,
-      3135,
-      4645
-     ],
-     "augments": [
-      1205,
-      1206,
-      2123,
-      1048
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Might"
-     ],
-     "mean": 1.5,
-     "best": 14.7,
-     "bestLow": 9.8,
-     "wins": 0.583,
-     "verdict": "high-ceiling",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 16,
-     "synergyLow": 16,
-     "synergySim": 49,
-     "ifOnly": {
-      "1205": 8.1,
-      "1206": -44.1
-     },
-     "bothOffered": 0.032
-    },
-    {
      "style": "tank",
      "items": [
       3006,
@@ -20793,9 +18936,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 12,
-     "synergyLow": 12,
-     "synergySim": 35,
+     "synergy": 8,
+     "synergyLow": 8,
+     "synergySim": 24,
      "ifOnly": {
       "1205": -17.8,
       "1030": 2.8
@@ -21256,9 +19399,9 @@
      "rare": [
       6631
      ],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 14,
+     "synergy": 7,
+     "synergyLow": 7,
+     "synergySim": 19,
      "ifOnly": {
       "3060": -0.9,
       "2018": -19.8
@@ -21493,9 +19636,9 @@
       2510,
       3748
      ],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 15,
+     "synergy": 2,
+     "synergyLow": 2,
+     "synergySim": 6,
      "ifOnly": {
       "1181": 26.1,
       "1353": 20.1
@@ -21649,9 +19792,9 @@
       3146,
       2517
      ],
-     "synergy": 9,
-     "synergyLow": 8,
-     "synergySim": 26,
+     "synergy": 0,
+     "synergyLow": 0,
+     "synergySim": 1,
      "ifOnly": {
       "1205": -11.6,
       "1030": -30.0
@@ -21697,9 +19840,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 14,
+     "synergy": 3,
+     "synergyLow": 3,
+     "synergySim": 8,
      "ifOnly": {
       "1029": -25.9,
       "1129": -25.7
@@ -21967,8 +20110,8 @@
       3100
      ],
      "synergy": 5,
-     "synergyLow": 4,
-     "synergySim": 13,
+     "synergyLow": 5,
+     "synergySim": 14,
      "ifOnly": {
       "1029": -8.3,
       "1129": -13.3
@@ -22355,9 +20498,9 @@
       3036,
       3153
      ],
-     "synergy": 16,
-     "synergyLow": 15,
-     "synergySim": 48,
+     "synergy": 11,
+     "synergyLow": 11,
+     "synergySim": 33,
      "ifOnly": {
       "1205": -15.5,
       "1129": -16.3
@@ -22444,9 +20587,9 @@
       3153,
       3036
      ],
-     "synergy": 9,
-     "synergyLow": 8,
-     "synergySim": 26,
+     "synergy": 3,
+     "synergyLow": 2,
+     "synergySim": 7,
      "ifOnly": {
       "3085": -11.1,
       "2018": -22.9
@@ -22561,7 +20704,7 @@
      ],
      "synergy": 4,
      "synergyLow": 4,
-     "synergySim": 12,
+     "synergySim": 11,
      "ifOnly": {
       "3063": -25.1,
       "1056": -44.8
@@ -22679,9 +20822,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 6,
-     "synergyLow": 5,
-     "synergySim": 16,
+     "synergy": 7,
+     "synergyLow": 7,
+     "synergySim": 21,
      "ifOnly": {
       "3018": -25.3,
       "2018": -46.4
@@ -22858,9 +21001,9 @@
       3004,
       3135
      ],
-     "synergy": 7,
-     "synergyLow": 7,
-     "synergySim": 21,
+     "synergy": 4,
+     "synergyLow": 3,
+     "synergySim": 11,
      "ifOnly": {
       "1205": 183.5,
       "1030": 196.1
@@ -23055,9 +21198,9 @@
       123430,
       3135
      ],
-     "synergy": 9,
-     "synergyLow": 8,
-     "synergySim": 25,
+     "synergy": 4,
+     "synergyLow": 3,
+     "synergySim": 11,
      "ifOnly": {
       "1225": 82.1,
       "1058": 71.7
@@ -23167,99 +21310,6 @@
     ]
    },
    "styles": [
-    {
-     "style": "combo",
-     "combo": [
-      1205,
-      2018
-     ],
-     "items": [
-      3020,
-      3004,
-      4645,
-      2503,
-      6653,
-      3135
-     ],
-     "augments": [
-      1205,
-      2018,
-      1113,
-      1004
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Might"
-     ],
-     "mean": -8.7,
-     "best": -4.1,
-     "bestLow": -4.8,
-     "wins": 0.0,
-     "verdict": "close",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 14,
-     "synergyLow": 13,
-     "synergySim": 41,
-     "ifOnly": {
-      "1205": -6.8,
-      "2018": -13.6
-     },
-     "bothOffered": 0.037
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1129,
-      1054
-     ],
-     "items": [
-      3020,
-      6653,
-      2503,
-      3135,
-      3003,
-      4645
-     ],
-     "augments": [
-      1129,
-      1054,
-      2127,
-      1004
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -32.9,
-     "best": -22.7,
-     "bestLow": -23.7,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky",
-      "ad-heavy"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 5,
-     "synergyLow": 4,
-     "synergySim": 13,
-     "ifOnly": {
-      "1129": -8.9,
-      "1054": -8.9
-     },
-     "bothOffered": 0.03
-    },
     {
      "style": "onhit",
      "items": [
@@ -23513,55 +21563,6 @@
      ]
     },
     {
-     "style": "combo",
-     "combo": [
-      2087,
-      1004
-     ],
-     "items": [
-      3020,
-      6657,
-      6653,
-      3003,
-      123430,
-      4633
-     ],
-     "augments": [
-      2087,
-      1004,
-      1048,
-      1030
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": 20.5,
-     "best": 46.7,
-     "bestLow": 44.2,
-     "wins": 0.833,
-     "verdict": "tech",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "ad-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      6657,
-      123430
-     ],
-     "synergy": 11,
-     "synergyLow": 10,
-     "synergySim": 32,
-     "ifOnly": {
-      "2087": 5.4,
-      "1004": -6.7
-     },
-     "bothOffered": 0.016
-    },
-    {
      "style": "tank",
      "items": [
       3006,
@@ -23748,9 +21749,9 @@
       3748,
       6333
      ],
-     "synergy": 9,
-     "synergyLow": 9,
-     "synergySim": 27,
+     "synergy": 5,
+     "synergyLow": 5,
+     "synergySim": 14,
      "ifOnly": {
       "1205": -12.6,
       "1129": -18.8
@@ -23861,9 +21862,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 5,
-     "synergyLow": 4,
-     "synergySim": 13,
+     "synergy": 10,
+     "synergyLow": 10,
+     "synergySim": 30,
      "ifOnly": {
       "2087": 0.8,
       "1004": -7.5
@@ -23905,9 +21906,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 12,
+     "synergy": 3,
+     "synergyLow": 3,
+     "synergySim": 10,
      "ifOnly": {
       "1030": -11.6,
       "3060": 4.5
@@ -24111,21 +22112,21 @@
   "Maokai": {
    "id": 57,
    "role": "tank",
-   "noise": 12.3,
+   "noise": 7.6,
    "usual": {
     "items": [
-     3020,
-     8020,
+     3111,
+     2503,
      6653,
-     2510,
-     3135,
-     4633
+     3089,
+     3084,
+     3118
     ],
     "augments": [
      2077,
-     1349,
      1323,
-     2127
+     2127,
+     1030
     ],
     "anvils": [
      "Magic Penetration",
@@ -24134,280 +22135,151 @@
    },
    "styles": [
     {
-     "style": "onhit",
+     "style": "ap",
      "items": [
-      3008,
-      6631,
-      3153,
-      3124,
-      3091,
-      3302
+      3111,
+      8020,
+      6653,
+      6657,
+      123430,
+      4633
      ],
      "augments": [
-      1181,
-      1041,
-      2127,
-      1029
+      1323,
+      1025,
+      1349,
+      2127
      ],
      "anvils": [
-      "Lethality",
-      "Attack Speed"
+      "Ability Haste",
+      "Magic Penetration"
      ],
-     "mean": -12.7,
-     "best": 2.1,
-     "bestLow": -2.8,
-     "wins": 0.067,
+     "mean": -16.1,
+     "best": -1.6,
+     "bestLow": -7.8,
+     "wins": 0.05,
      "verdict": "close",
      "flags": [],
      "cues": [
       "tanky",
       "ap-heavy"
      ],
-     "usual": false,
+     "usual": true,
      "rare": [
-      6631,
-      3153,
-      3124,
-      3091,
-      3302
+      8020,
+      6657,
+      123430
      ]
     },
     {
      "style": "tank",
      "items": [
-      3006,
-      3084,
-      3748,
-      3153,
-      6653,
-      3083
-     ],
-     "augments": [
-      1041,
-      1181,
-      2127,
-      1025
-     ],
-     "anvils": [
-      "Attack Speed",
-      "Attack Speed"
-     ],
-     "mean": -14.4,
-     "best": -1.4,
-     "bestLow": -4.9,
-     "wins": 0.017,
-     "verdict": "close",
-     "flags": [],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3748,
-      3153
-     ]
-    },
-    {
-     "style": "crit",
-     "items": [
-      3111,
-      3153,
-      3032,
-      3036,
-      3031,
-      3046
-     ],
-     "augments": [
-      1041,
-      2077,
-      1025,
-      1004
-     ],
-     "anvils": [
-      "Swiftness",
-      "Lethality"
-     ],
-     "mean": -23.2,
-     "best": -8.8,
-     "bestLow": -12.9,
-     "wins": 0.0,
-     "verdict": "close",
-     "flags": [
-      "gives up its role job"
-     ],
-     "cues": [
-      "tanky"
-     ],
-     "usual": false,
-     "rare": [
-      3153,
-      3032,
-      3036,
-      3031,
-      3046
-     ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1030,
-      3094
-     ],
-     "items": [
       3020,
       3084,
-      4633,
+      3068,
       3748,
       3083,
       2502
      ],
      "augments": [
-      1030,
-      3094,
-      1041,
-      1323
+      1323,
+      1025,
+      2127,
+      1041
      ],
      "anvils": [
       "Magic Penetration",
       "Magic Penetration"
      ],
-     "mean": -19.2,
-     "best": -9.7,
-     "bestLow": -11.1,
-     "wins": 0.0,
+     "mean": -11.3,
+     "best": -3.4,
+     "bestLow": -4.5,
+     "wins": 0.017,
      "verdict": "close",
+     "flags": [],
+     "cues": [
+      "tanky"
+     ],
+     "usual": false,
+     "rare": [
+      3748
+     ]
+    },
+    {
+     "style": "combo",
+     "combo": [
+      1205,
+      1180
+     ],
+     "items": [
+      3020,
+      2501,
+      3089,
+      3004,
+      3146,
+      3161
+     ],
+     "augments": [
+      1205,
+      1180,
+      1323,
+      1030
+     ],
+     "anvils": [
+      "Magic Penetration",
+      "Magic Penetration"
+     ],
+     "mean": -17.9,
+     "best": -12.6,
+     "bestLow": -14.0,
+     "wins": 0.0,
+     "verdict": "behind",
      "flags": [
       "theme unused"
      ],
      "cues": [
       "squishy",
       "low-mr",
-      "low-armor",
-      "ap-heavy"
+      "low-armor"
      ],
      "usual": false,
      "rare": [
-      3748
+      3004,
+      3146,
+      3161
      ],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 15,
+     "synergy": 6,
+     "synergyLow": 6,
+     "synergySim": 16,
      "ifOnly": {
-      "1030": -16.2,
-      "3094": -13.7
-     },
-     "bothOffered": 0.022
-    },
-    {
-     "style": "fighter",
-     "items": [
-      3111,
-      3084,
-      3078,
-      3748,
-      3071,
-      3181
-     ],
-     "augments": [
-      2077,
-      1004,
-      1025,
-      2127
-     ],
-     "anvils": [
-      "Attack Speed",
-      "Lethality"
-     ],
-     "mean": -35.4,
-     "best": -29.4,
-     "bestLow": -30.5,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [],
-     "cues": [
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3078,
-      3748,
-      3071,
-      3181
-     ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1205,
-      1129
-     ],
-     "items": [
-      3006,
-      3084,
-      3748,
-      3083,
-      4633,
-      2502
-     ],
-     "augments": [
-      1205,
-      1129,
-      1041,
-      3094
-     ],
-     "anvils": [
-      "Attack Speed",
-      "Swiftness"
-     ],
-     "mean": -36.4,
-     "best": -29.7,
-     "bestLow": -29.9,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy",
-      "ad-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3748
-     ],
-     "synergy": 7,
-     "synergyLow": 7,
-     "synergySim": 21,
-     "ifOnly": {
-      "1205": -33.9,
-      "1129": -25.5
+      "1205": -2.2,
+      "1180": -45.0
      },
      "bothOffered": 0.029
     },
     {
-     "style": "lethality",
+     "style": "fighter",
      "items": [
-      3006,
+      3020,
+      8020,
+      6333,
+      3161,
       3748,
-      6694,
-      3814,
-      6676,
-      6692
+      3078
      ],
      "augments": [
-      1041,
-      2077,
-      1048,
-      1025
+      1323,
+      1025,
+      2127,
+      1335
      ],
      "anvils": [
-      "Attack Speed",
-      "Critical"
+      "Magic Penetration",
+      "Magic Penetration"
      ],
-     "mean": -37.1,
-     "best": -31.3,
-     "bestLow": -31.8,
+     "mean": -29.2,
+     "best": -19.8,
+     "bestLow": -22.7,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
@@ -24417,11 +22289,171 @@
      ],
      "usual": false,
      "rare": [
+      8020,
+      6333,
+      3161,
       3748,
+      3078
+     ]
+    },
+    {
+     "style": "onhit",
+     "items": [
+      3158,
+      6333,
+      6672,
+      3153,
+      3115,
+      2510
+     ],
+     "augments": [
+      2077,
+      1025,
+      2127,
+      1004
+     ],
+     "anvils": [
+      "Might",
+      "Magic Penetration"
+     ],
+     "mean": -41.8,
+     "best": -20.0,
+     "bestLow": -25.7,
+     "wins": 0.0,
+     "verdict": "behind",
+     "flags": [],
+     "cues": [
+      "tanky"
+     ],
+     "usual": false,
+     "rare": [
+      6333,
+      6672,
+      3153,
+      2510
+     ]
+    },
+    {
+     "style": "combo",
+     "combo": [
+      3118,
+      1344
+     ],
+     "items": [
+      3020,
+      4633,
+      6653,
+      3119,
+      3748,
+      3084
+     ],
+     "augments": [
+      3118,
+      1344,
+      1323,
+      2127
+     ],
+     "anvils": [
+      "Magic Penetration",
+      "Magic Penetration"
+     ],
+     "mean": -26.3,
+     "best": -21.9,
+     "bestLow": -22.9,
+     "wins": 0.0,
+     "verdict": "behind",
+     "flags": [
+      "theme unused"
+     ],
+     "cues": [],
+     "usual": false,
+     "rare": [
+      3748
+     ],
+     "synergy": 4,
+     "synergyLow": 4,
+     "synergySim": 12,
+     "ifOnly": {
+      "3118": -13.1,
+      "1344": -20.6
+     },
+     "bothOffered": 0.024
+    },
+    {
+     "style": "lethality",
+     "items": [
+      3111,
+      6333,
       6694,
       3814,
-      6676,
-      6692
+      6692,
+      6698
+     ],
+     "augments": [
+      1025,
+      2127,
+      1004,
+      1335
+     ],
+     "anvils": [
+      "Critical",
+      "Might"
+     ],
+     "mean": -39.5,
+     "best": -23.7,
+     "bestLow": -27.9,
+     "wins": 0.0,
+     "verdict": "behind",
+     "flags": [],
+     "cues": [
+      "tanky",
+      "ap-heavy"
+     ],
+     "usual": false,
+     "rare": [
+      6333,
+      6694,
+      3814,
+      6692,
+      6698
+     ]
+    },
+    {
+     "style": "crit",
+     "items": [
+      3111,
+      6333,
+      6673,
+      123430,
+      3032,
+      3036
+     ],
+     "augments": [
+      1025,
+      1335,
+      1048,
+      1323
+     ],
+     "anvils": [
+      "Magic Penetration",
+      "Might"
+     ],
+     "mean": -38.1,
+     "best": -26.9,
+     "bestLow": -29.0,
+     "wins": 0.0,
+     "verdict": "behind",
+     "flags": [],
+     "cues": [
+      "tanky"
+     ],
+     "usual": false,
+     "rare": [
+      6333,
+      6673,
+      123430,
+      3032,
+      3036
      ]
     }
    ]
@@ -24594,9 +22626,9 @@
       3071,
       6610
      ],
-     "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 12,
+     "synergy": 3,
+     "synergyLow": 2,
+     "synergySim": 8,
      "ifOnly": {
       "1026": -28.8,
       "1081": -5.4
@@ -24677,9 +22709,9 @@
       3074,
       6692
      ],
-     "synergy": 7,
-     "synergyLow": 7,
-     "synergySim": 21,
+     "synergy": 6,
+     "synergyLow": 5,
+     "synergySim": 16,
      "ifOnly": {
       "1013": -52.4,
       "3063": -21.2
@@ -24869,9 +22901,9 @@
       3085,
       3153
      ],
-     "synergy": 8,
+     "synergy": 9,
      "synergyLow": 8,
-     "synergySim": 24,
+     "synergySim": 26,
      "ifOnly": {
       "1129": -20.7,
       "1054": -15.5
@@ -24955,9 +22987,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 14,
-     "synergyLow": 14,
-     "synergySim": 43,
+     "synergy": 8,
+     "synergyLow": 8,
+     "synergySim": 24,
      "ifOnly": {
       "1205": -9.2,
       "2018": -19.1
@@ -25180,9 +23212,9 @@
      "rare": [
       3004
      ],
-     "synergy": 7,
-     "synergyLow": 6,
-     "synergySim": 19,
+     "synergy": 3,
+     "synergyLow": 3,
+     "synergySim": 8,
      "ifOnly": {
       "1205": 45.8,
       "1129": 15.9
@@ -25305,9 +23337,9 @@
      "rare": [
       3004
      ],
-     "synergy": 6,
-     "synergyLow": 5,
-     "synergySim": 16,
+     "synergy": 4,
+     "synergyLow": 3,
+     "synergySim": 10,
      "ifOnly": {
       "3051": 1.4,
       "1311": 17.9
@@ -25527,9 +23559,9 @@
       3124,
       3085
      ],
-     "synergy": 16,
-     "synergyLow": 16,
-     "synergySim": 50,
+     "synergy": 17,
+     "synergyLow": 17,
+     "synergySim": 54,
      "ifOnly": {
       "1205": -17.5,
       "1129": 35.4
@@ -25577,9 +23609,9 @@
      "rare": [
       2523
      ],
-     "synergy": 10,
-     "synergyLow": 10,
-     "synergySim": 30,
+     "synergy": 8,
+     "synergyLow": 8,
+     "synergySim": 24,
      "ifOnly": {
       "1206": -24.2,
       "3132": -5.2
@@ -25882,9 +23914,9 @@
       3004,
       3032
      ],
-     "synergy": 6,
+     "synergy": 7,
      "synergyLow": 6,
-     "synergySim": 18,
+     "synergySim": 19,
      "ifOnly": {
       "1013": -23.8,
       "3063": 3.3
@@ -26069,7 +24101,7 @@
      "rare": [],
      "synergy": 9,
      "synergyLow": 9,
-     "synergySim": 28,
+     "synergySim": 26,
      "ifOnly": {
       "1205": -29.0,
       "1030": 0.3
@@ -26161,9 +24193,9 @@
       3161,
       3074
      ],
-     "synergy": 6,
-     "synergyLow": 6,
-     "synergySim": 17,
+     "synergy": 2,
+     "synergyLow": 2,
+     "synergySim": 5,
      "ifOnly": {
       "1054": -42.3,
       "3058": -58.3
@@ -26395,9 +24427,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 12,
+     "synergy": 1,
+     "synergyLow": 1,
+     "synergySim": 4,
      "ifOnly": {
       "1029": -42.1,
       "1058": -40.6
@@ -26443,7 +24475,7 @@
      "rare": [],
      "synergy": 9,
      "synergyLow": 9,
-     "synergySim": 27,
+     "synergySim": 26,
      "ifOnly": {
       "1205": -16.1,
       "1180": -33.4
@@ -26750,9 +24782,9 @@
       3074,
       3032
      ],
-     "synergy": 7,
-     "synergyLow": 7,
-     "synergySim": 20,
+     "synergy": 9,
+     "synergyLow": 8,
+     "synergySim": 27,
      "ifOnly": {
       "1013": -16.3,
       "3063": 29.2
@@ -27006,9 +25038,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 14,
+     "synergy": 4,
+     "synergyLow": 3,
+     "synergySim": 11,
      "ifOnly": {
       "1015": 109.4,
       "2132": 91.5
@@ -27052,9 +25084,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 5,
+     "synergy": 4,
      "synergyLow": 4,
-     "synergySim": 13,
+     "synergySim": 12,
      "ifOnly": {
       "1029": 69.9,
       "1129": 76.4
@@ -27430,9 +25462,9 @@
      "rare": [
       3153
      ],
-     "synergy": 7,
-     "synergyLow": 6,
-     "synergySim": 20,
+     "synergy": 5,
+     "synergyLow": 4,
+     "synergySim": 13,
      "ifOnly": {
       "1225": 39.5,
       "1058": 13.5
@@ -27551,9 +25583,9 @@
      "rare": [
       3814
      ],
-     "synergy": 12,
-     "synergyLow": 12,
-     "synergySim": 36,
+     "synergy": 6,
+     "synergyLow": 6,
+     "synergySim": 18,
      "ifOnly": {
       "1205": -16.1,
       "1129": -6.7
@@ -27664,7 +25696,7 @@
      ],
      "synergy": 5,
      "synergyLow": 5,
-     "synergySim": 15,
+     "synergySim": 14,
      "ifOnly": {
       "1030": 140.5,
       "3094": 109.5
@@ -27710,58 +25742,6 @@
       6694,
       6696
      ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1129,
-      1054
-     ],
-     "items": [
-      3020,
-      3003,
-      6657,
-      2510,
-      6333,
-      3137
-     ],
-     "augments": [
-      1129,
-      1054,
-      1004,
-      2087
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Unbreakable"
-     ],
-     "mean": 55.1,
-     "best": 74.2,
-     "bestLow": 72.3,
-     "wins": 1.0,
-     "verdict": "tech",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "ad-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3003,
-      6657,
-      2510,
-      6333,
-      3137
-     ],
-     "synergy": 6,
-     "synergyLow": 6,
-     "synergySim": 18,
-     "ifOnly": {
-      "1129": 52.5,
-      "1054": 74.8
-     },
-     "bothOffered": 0.026
     },
     {
      "style": "crit",
@@ -27943,9 +25923,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 12,
+     "synergy": 3,
+     "synergyLow": 2,
+     "synergySim": 8,
      "ifOnly": {
       "1030": 14.2,
       "3060": -13.4
@@ -27992,9 +25972,9 @@
      "rare": [
       3004
      ],
-     "synergy": 12,
-     "synergyLow": 12,
-     "synergySim": 37,
+     "synergy": 7,
+     "synergyLow": 6,
+     "synergySim": 19,
      "ifOnly": {
       "1205": 15.4,
       "2018": -3.2
@@ -28295,9 +26275,9 @@
       3031,
       3032
      ],
-     "synergy": 8,
-     "synergyLow": 8,
-     "synergySim": 24,
+     "synergy": 6,
+     "synergyLow": 5,
+     "synergySim": 18,
      "ifOnly": {
       "1206": -29.4,
       "3132": -32.3
@@ -28380,9 +26360,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 14,
-     "synergyLow": 13,
-     "synergySim": 41,
+     "synergy": 10,
+     "synergyLow": 10,
+     "synergySim": 31,
      "ifOnly": {
       "1205": -2.5,
       "2018": -4.1
@@ -28571,9 +26551,9 @@
      "rare": [
       3748
      ],
-     "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 12,
+     "synergy": 5,
+     "synergyLow": 5,
+     "synergySim": 15,
      "ifOnly": {
       "2010": 5.0,
       "3016": -1.9
@@ -28731,57 +26711,6 @@
       3748,
       3053
      ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      3018,
-      1047
-     ],
-     "items": [
-      3006,
-      3153,
-      3036,
-      3031,
-      6610,
-      2517
-     ],
-     "augments": [
-      3018,
-      1047,
-      3063,
-      1115
-     ],
-     "anvils": [
-      "Lethality",
-      "Attack Damage"
-     ],
-     "mean": -47.5,
-     "best": -39.9,
-     "bestLow": -40.9,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor",
-      "ad-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      6610
-     ],
-     "synergy": 6,
-     "synergyLow": 5,
-     "synergySim": 17,
-     "ifOnly": {
-      "3018": -43.0,
-      "1047": -32.3
-     },
-     "bothOffered": 0.02
     },
     {
      "style": "ap",
@@ -29072,9 +27001,9 @@
       6692,
       3119
      ],
-     "synergy": 12,
-     "synergyLow": 11,
-     "synergySim": 34,
+     "synergy": 8,
+     "synergyLow": 7,
+     "synergySim": 22,
      "ifOnly": {
       "3018": -53.4,
       "2018": -59.8
@@ -29184,9 +27113,9 @@
       3146,
       3072
      ],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 15,
+     "synergy": 8,
+     "synergyLow": 7,
+     "synergySim": 23,
      "ifOnly": {
       "1205": -10.6,
       "1180": -36.4
@@ -29344,59 +27273,6 @@
       3153,
       2510
      ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1004,
-      1150
-     ],
-     "items": [
-      3020,
-      3119,
-      8020,
-      2502,
-      123430,
-      2525
-     ],
-     "augments": [
-      1004,
-      1150,
-      1323,
-      1025
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -53.2,
-     "best": -43.4,
-     "bestLow": -46.2,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      8020,
-      123430,
-      2525
-     ],
-     "synergy": 7,
-     "synergyLow": 7,
-     "synergySim": 21,
-     "ifOnly": {
-      "1004": -46.5,
-      "1150": -41.8
-     },
-     "bothOffered": 0.024
     },
     {
      "style": "crit",
@@ -29739,9 +27615,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 6,
-     "synergyLow": 5,
-     "synergySim": 16,
+     "synergy": 9,
+     "synergyLow": 8,
+     "synergySim": 25,
      "ifOnly": {
       "1030": -5.2,
       "3060": -15.8
@@ -29861,9 +27737,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 12,
-     "synergyLow": 11,
-     "synergySim": 34,
+     "synergy": 6,
+     "synergyLow": 5,
+     "synergySim": 17,
      "ifOnly": {
       "1205": 5.0,
       "2018": -10.0
@@ -30051,63 +27927,14 @@
       8020,
       6657
      ],
-     "synergy": 6,
-     "synergyLow": 5,
-     "synergySim": 16,
+     "synergy": 2,
+     "synergyLow": 1,
+     "synergySim": 6,
      "ifOnly": {
       "2087": -12.2,
       "1004": -27.8
      },
      "bothOffered": 0.027
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1103,
-      2123
-     ],
-     "items": [
-      3111,
-      6333,
-      3119,
-      6665,
-      6657,
-      6653
-     ],
-     "augments": [
-      1103,
-      2123,
-      2087,
-      1004
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -2.6,
-     "best": 3.6,
-     "bestLow": 2.7,
-     "wins": 0.3,
-     "verdict": "close",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky"
-     ],
-     "usual": false,
-     "rare": [
-      6333,
-      6657
-     ],
-     "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 12,
-     "ifOnly": {
-      "1103": -40.2,
-      "2123": -2.7
-     },
-     "bothOffered": 0.036
     },
     {
      "style": "fighter",
@@ -30583,9 +28410,9 @@
       3004,
       6657
      ],
-     "synergy": 7,
-     "synergyLow": 7,
-     "synergySim": 21,
+     "synergy": 4,
+     "synergyLow": 3,
+     "synergySim": 10,
      "ifOnly": {
       "3063": 106.7,
       "1353": 46.2
@@ -30752,9 +28579,9 @@
       3161,
       6657
      ],
-     "synergy": 6,
-     "synergyLow": 5,
-     "synergySim": 16,
+     "synergy": 3,
+     "synergyLow": 3,
+     "synergySim": 9,
      "ifOnly": {
       "1225": 86.9,
       "3016": 77.9
@@ -30981,9 +28808,9 @@
       3161,
       6653
      ],
-     "synergy": 6,
-     "synergyLow": 6,
-     "synergySim": 18,
+     "synergy": 4,
+     "synergyLow": 3,
+     "synergySim": 10,
      "ifOnly": {
       "1015": -23.1,
       "2077": -20.2
@@ -31135,56 +28962,6 @@
     {
      "style": "combo",
      "combo": [
-      2087,
-      1004
-     ],
-     "items": [
-      3158,
-      3004,
-      3036,
-      6653,
-      2503,
-      3084
-     ],
-     "augments": [
-      2087,
-      1004,
-      2127,
-      3063
-     ],
-     "anvils": [
-      "Swiftness",
-      "Health"
-     ],
-     "mean": 51.3,
-     "best": 65.7,
-     "bestLow": 64.4,
-     "wins": 1.0,
-     "verdict": "tech",
-     "flags": [],
-     "cues": [
-      "low-mr",
-      "low-armor",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      6653,
-      2503,
-      3084
-     ],
-     "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 12,
-     "ifOnly": {
-      "2087": 27.5,
-      "1004": 7.5
-     },
-     "bothOffered": 0.022
-    },
-    {
-     "style": "combo",
-     "combo": [
       3063,
       1041
      ],
@@ -31224,9 +29001,9 @@
       3153,
       6692
      ],
-     "synergy": 6,
-     "synergyLow": 6,
-     "synergySim": 16,
+     "synergy": 4,
+     "synergyLow": 4,
+     "synergySim": 11,
      "ifOnly": {
       "3063": -2.7,
       "1041": -24.9
@@ -31425,24 +29202,24 @@
   "Quinn": {
    "id": 133,
    "role": "marksman",
-   "noise": 0.9,
+   "noise": 2.5,
    "usual": {
     "items": [
      3006,
      3153,
-     3085,
      3036,
+     3085,
      3032,
      3031
     ],
     "augments": [
      1225,
      1115,
-     2127,
-     2010
+     1081,
+     1026
     ],
     "anvils": [
-     "Lethality",
+     "Attack Speed",
      "Lethality"
     ]
    },
@@ -31452,14 +29229,14 @@
      "items": [
       3006,
       3153,
-      6672,
       3036,
       3124,
-      3302
+      6672,
+      3087
      ],
      "augments": [
-      3058,
       1225,
+      3058,
       2127,
       1087
      ],
@@ -31467,190 +29244,94 @@
       "Lethality",
       "Lethality"
      ],
-     "mean": -13.5,
-     "best": -7.1,
-     "bestLow": -9.0,
+     "mean": -13.2,
+     "best": -5.1,
+     "bestLow": -7.1,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
      "cues": [
-      "tanky",
-      "low-mr",
-      "ap-heavy"
+      "tanky"
      ],
      "usual": false,
      "rare": [
-      3124,
-      3302
+      3124
      ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1026,
-      1081
-     ],
-     "items": [
-      3006,
-      3153,
-      3036,
-      3032,
-      6698,
-      3031
-     ],
-     "augments": [
-      1026,
-      1081,
-      1225,
-      1134
-     ],
-     "anvils": [
-      "Lethality",
-      "Lethality"
-     ],
-     "mean": -15.4,
-     "best": -7.8,
-     "bestLow": -8.9,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [
-      6698
-     ],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 14,
-     "ifOnly": {
-      "1026": -22.2,
-      "1081": -15.2
-     },
-     "bothOffered": 0.022
     },
     {
      "style": "lethality",
      "items": [
       3006,
-      3036,
+      3032,
       6694,
-      6698,
       6676,
+      6698,
       126697
      ],
      "augments": [
-      1134,
       1225,
-      1081,
-      1047
+      2009,
+      1328,
+      1081
      ],
      "anvils": [
       "Lethality",
-      "Attack Speed"
+      "Lethality"
      ],
-     "mean": -29.3,
-     "best": -19.9,
-     "bestLow": -21.1,
+     "mean": -32.1,
+     "best": -18.6,
+     "bestLow": -20.1,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
      "cues": [
-      "squishy"
+      "squishy",
+      "low-mr",
+      "low-armor",
+      "ap-heavy"
      ],
      "usual": false,
      "rare": [
       6694,
       6698
      ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      3018,
-      1047
-     ],
-     "items": [
-      3006,
-      3179,
-      3036,
-      3032,
-      6698,
-      6694
-     ],
-     "augments": [
-      3018,
-      1047,
-      3085,
-      1225
-     ],
-     "anvils": [
-      "Lethality",
-      "Attack Speed"
-     ],
-     "mean": -32.2,
-     "best": -24.2,
-     "bestLow": -25.0,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [],
-     "cues": [
-      "squishy"
-     ],
-     "usual": false,
-     "rare": [
-      3179,
-      6698,
-      6694
-     ],
-     "synergy": 6,
-     "synergyLow": 6,
-     "synergySim": 18,
-     "ifOnly": {
-      "3018": -35.4,
-      "1047": -26.4
-     },
-     "bothOffered": 0.026
     },
     {
      "style": "fighter",
      "items": [
       3006,
       3153,
-      3071,
       6631,
-      3078,
-      3181
+      3071,
+      6610,
+      3078
      ],
      "augments": [
       3063,
       1134,
       1225,
-      1047
+      1115
      ],
      "anvils": [
-      "Critical",
-      "Critical"
+      "Attack Damage",
+      "Attack Damage"
      ],
-     "mean": -33.3,
-     "best": -27.1,
-     "bestLow": -27.4,
+     "mean": -25.3,
+     "best": -18.6,
+     "bestLow": -19.3,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
      "cues": [
-      "squishy"
+      "low-mr",
+      "ap-heavy"
      ],
      "usual": false,
      "rare": [
-      3071,
       6631,
-      3078,
-      3181
+      3071,
+      6610,
+      3078
      ]
     },
     {
@@ -31667,15 +29348,15 @@
       1225,
       1051,
       2127,
-      3058
+      1081
      ],
      "anvils": [
-      "Might",
-      "Might"
+      "Magic Penetration",
+      "Magic Penetration"
      ],
-     "mean": -45.7,
-     "best": -38.7,
-     "bestLow": -39.2,
+     "mean": -47.0,
+     "best": -39.1,
+     "bestLow": -40.9,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
@@ -31696,7 +29377,7 @@
      "style": "tank",
      "items": [
       3006,
-      3153,
+      3036,
       3084,
       3748,
       3053,
@@ -31709,17 +29390,19 @@
       1047
      ],
      "anvils": [
-      "Swiftness",
-      "Attack Damage"
+      "Attack Damage",
+      "Attack Speed"
      ],
-     "mean": -53.5,
-     "best": -45.2,
-     "bestLow": -46.5,
+     "mean": -46.4,
+     "best": -40.1,
+     "bestLow": -40.5,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
      "cues": [
-      "squishy"
+      "squishy",
+      "low-mr",
+      "ap-heavy"
      ],
      "usual": false,
      "rare": [
@@ -31799,9 +29482,9 @@
       6657,
       3135
      ],
-     "synergy": 8,
-     "synergyLow": 8,
-     "synergySim": 24,
+     "synergy": 6,
+     "synergyLow": 6,
+     "synergySim": 18,
      "ifOnly": {
       "2087": 40.1,
       "1004": 20.8
@@ -31924,9 +29607,9 @@
       2503,
       3137
      ],
-     "synergy": 7,
-     "synergyLow": 6,
-     "synergySim": 19,
+     "synergy": 4,
+     "synergyLow": 4,
+     "synergySim": 12,
      "ifOnly": {
       "1015": 88.1,
       "2077": 77.3
@@ -32311,9 +29994,9 @@
       6653,
       3004
      ],
-     "synergy": 13,
-     "synergyLow": 13,
-     "synergySim": 39,
+     "synergy": 17,
+     "synergyLow": 17,
+     "synergySim": 53,
      "ifOnly": {
       "1205": -10.0,
       "1180": -27.3
@@ -32362,9 +30045,9 @@
       6653,
       2503
      ],
-     "synergy": 9,
-     "synergyLow": 9,
-     "synergySim": 27,
+     "synergy": 5,
+     "synergyLow": 5,
+     "synergySim": 15,
      "ifOnly": {
       "2131": 15.5,
       "1349": -21.8
@@ -32609,8 +30292,8 @@
      "usual": false,
      "rare": [],
      "synergy": 10,
-     "synergyLow": 10,
-     "synergySim": 30,
+     "synergyLow": 9,
+     "synergySim": 28,
      "ifOnly": {
       "1004": -35.4,
       "1115": -4.2
@@ -32654,9 +30337,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 9,
-     "synergyLow": 8,
-     "synergySim": 26,
+     "synergy": 4,
+     "synergyLow": 4,
+     "synergySim": 12,
      "ifOnly": {
       "2018": -32.5,
       "1349": -21.9
@@ -32733,9 +30416,9 @@
       3032,
       6631
      ],
-     "synergy": 6,
-     "synergyLow": 6,
-     "synergySim": 18,
+     "synergy": 5,
+     "synergyLow": 5,
+     "synergySim": 15,
      "ifOnly": {
       "1225": 35.5,
       "3016": 51.0
@@ -32865,9 +30548,9 @@
       6653,
       3748
      ],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 14,
+     "synergy": 3,
+     "synergyLow": 3,
+     "synergySim": 9,
      "ifOnly": {
       "1004": 3.5,
       "2077": -0.6
@@ -33094,8 +30777,8 @@
       3085
      ],
      "synergy": 7,
-     "synergyLow": 7,
-     "synergySim": 20,
+     "synergyLow": 6,
+     "synergySim": 19,
      "ifOnly": {
       "1225": 10.1,
       "1054": 43.9
@@ -33143,9 +30826,9 @@
      "rare": [
       6657
      ],
-     "synergy": 6,
-     "synergyLow": 5,
-     "synergySim": 16,
+     "synergy": 4,
+     "synergyLow": 4,
+     "synergySim": 12,
      "ifOnly": {
       "1015": 78.3,
       "2132": 72.5
@@ -33406,100 +31089,6 @@
      ]
     },
     {
-     "style": "combo",
-     "combo": [
-      2087,
-      1004
-     ],
-     "items": [
-      3111,
-      3161,
-      2517,
-      3071,
-      3179,
-      3053
-     ],
-     "augments": [
-      2087,
-      1004,
-      1019,
-      1098
-     ],
-     "anvils": [
-      "Lethality",
-      "Lethality"
-     ],
-     "mean": 59.8,
-     "best": 79.2,
-     "bestLow": 74.2,
-     "wins": 1.0,
-     "verdict": "tech",
-     "flags": [],
-     "cues": [
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [
-      3179
-     ],
-     "synergy": 8,
-     "synergyLow": 8,
-     "synergySim": 24,
-     "ifOnly": {
-      "2087": -14.1,
-      "1004": -28.0
-     },
-     "bothOffered": 0.014
-    },
-    {
-     "style": "combo",
-     "combo": [
-      3063,
-      1353
-     ],
-     "items": [
-      3009,
-      6333,
-      3153,
-      3036,
-      3078,
-      2517
-     ],
-     "augments": [
-      3063,
-      1353,
-      1349,
-      1041
-     ],
-     "anvils": [
-      "Swiftness",
-      "Ability Haste"
-     ],
-     "mean": -2.3,
-     "best": 10.6,
-     "bestLow": 6.7,
-     "wins": 0.267,
-     "verdict": "high-ceiling",
-     "flags": [],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3078
-     ],
-     "synergy": 9,
-     "synergyLow": 9,
-     "synergySim": 27,
-     "ifOnly": {
-      "3063": 4.2,
-      "1353": -30.5
-     },
-     "bothOffered": 0.027
-    },
-    {
      "style": "crit",
      "items": [
       3111,
@@ -33680,53 +31269,6 @@
    },
    "styles": [
     {
-     "style": "combo",
-     "combo": [
-      2010,
-      1058
-     ],
-     "items": [
-      3006,
-      3153,
-      3036,
-      3032,
-      6676,
-      6698
-     ],
-     "augments": [
-      2010,
-      1058,
-      1115,
-      1225
-     ],
-     "anvils": [
-      "Lethality",
-      "Lethality"
-     ],
-     "mean": 22.6,
-     "best": 37.6,
-     "bestLow": 36.7,
-     "wins": 1.0,
-     "verdict": "tech",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 5,
-     "synergyLow": 4,
-     "synergySim": 13,
-     "ifOnly": {
-      "2010": 25.4,
-      "1058": 5.6
-     },
-     "bothOffered": 0.018
-    },
-    {
      "style": "fighter",
      "items": [
       3006,
@@ -33830,54 +31372,6 @@
       3124,
       3087
      ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      2087,
-      1004
-     ],
-     "items": [
-      3008,
-      3036,
-      6696,
-      126697,
-      6698,
-      3179
-     ],
-     "augments": [
-      2087,
-      1004,
-      1058,
-      1098
-     ],
-     "anvils": [
-      "Ability Haste",
-      "Lethality"
-     ],
-     "mean": -7.0,
-     "best": 3.1,
-     "bestLow": 1.2,
-     "wins": 0.117,
-     "verdict": "close",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "ad-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3179
-     ],
-     "synergy": 5,
-     "synergyLow": 4,
-     "synergySim": 13,
-     "ifOnly": {
-      "2087": -18.6,
-      "1004": -17.2
-     },
-     "bothOffered": 0.018
     },
     {
      "style": "tank",
@@ -34053,100 +31547,6 @@
      ]
     },
     {
-     "style": "combo",
-     "combo": [
-      2087,
-      1004
-     ],
-     "items": [
-      3158,
-      2517,
-      3036,
-      6676,
-      6692,
-      6653
-     ],
-     "augments": [
-      2087,
-      1004,
-      2018,
-      1019
-     ],
-     "anvils": [
-      "Lethality",
-      "Swiftness"
-     ],
-     "mean": -11.7,
-     "best": 1.7,
-     "bestLow": -3.0,
-     "wins": 0.067,
-     "verdict": "close",
-     "flags": [],
-     "cues": [
-      "low-mr",
-      "low-armor",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      6653
-     ],
-     "synergy": 9,
-     "synergyLow": 9,
-     "synergySim": 27,
-     "ifOnly": {
-      "2087": -32.6,
-      "1004": -32.8
-     },
-     "bothOffered": 0.017
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1013,
-      3063
-     ],
-     "items": [
-      3111,
-      6333,
-      6692,
-      2517,
-      3036,
-      3074
-     ],
-     "augments": [
-      1013,
-      3063,
-      1041,
-      2123
-     ],
-     "anvils": [
-      "Attack Damage",
-      "Ability Haste"
-     ],
-     "mean": -12.2,
-     "best": -3.6,
-     "bestLow": -6.2,
-     "wins": 0.017,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "low-mr"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 8,
-     "synergyLow": 8,
-     "synergySim": 22,
-     "ifOnly": {
-      "1013": -35.6,
-      "3063": -7.6
-     },
-     "bothOffered": 0.029
-    },
-    {
      "style": "ap",
      "items": [
       3111,
@@ -34291,103 +31691,6 @@
     ]
    },
    "styles": [
-    {
-     "style": "combo",
-     "combo": [
-      2087,
-      1004
-     ],
-     "items": [
-      3020,
-      6653,
-      123430,
-      3089,
-      3135,
-      4633
-     ],
-     "augments": [
-      2087,
-      1004,
-      1030,
-      1048
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -3.1,
-     "best": -1.5,
-     "bestLow": -1.9,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "ad-heavy"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 10,
-     "synergyLow": 10,
-     "synergySim": 30,
-     "ifOnly": {
-      "2087": -30.1,
-      "1004": -45.1
-     },
-     "bothOffered": 0.022
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1205,
-      1030
-     ],
-     "items": [
-      3020,
-      3161,
-      3146,
-      3137,
-      4633,
-      3089
-     ],
-     "augments": [
-      1205,
-      1030,
-      2087,
-      1004
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -16.8,
-     "best": -10.9,
-     "bestLow": -12.2,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [
-      3161,
-      3146
-     ],
-     "synergy": 11,
-     "synergyLow": 10,
-     "synergySim": 31,
-     "ifOnly": {
-      "1205": -19.2,
-      "1030": -19.0
-     },
-     "bothOffered": 0.026
-    },
     {
      "style": "fighter",
      "items": [
@@ -34609,56 +31912,6 @@
    },
    "styles": [
     {
-     "style": "combo",
-     "combo": [
-      1029,
-      1129
-     ],
-     "items": [
-      3020,
-      6655,
-      3135,
-      3089,
-      2503,
-      4645
-     ],
-     "augments": [
-      1029,
-      1129,
-      1004,
-      1113
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -16.3,
-     "best": -7.9,
-     "bestLow": -10.6,
-     "wins": 0.0,
-     "verdict": "close",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [
-      2503
-     ],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 14,
-     "ifOnly": {
-      "1029": -8.9,
-      "1129": -8.0
-     },
-     "bothOffered": 0.047
-    },
-    {
      "style": "ap",
      "items": [
       3020,
@@ -34876,56 +32129,6 @@
     ]
    },
    "styles": [
-    {
-     "style": "combo",
-     "combo": [
-      1134,
-      3063
-     ],
-     "items": [
-      3006,
-      3004,
-      3036,
-      126697,
-      6696,
-      3084
-     ],
-     "augments": [
-      1134,
-      3063,
-      1349,
-      1389
-     ],
-     "anvils": [
-      "Attack Damage",
-      "Ability Haste"
-     ],
-     "mean": 13.1,
-     "best": 32.2,
-     "bestLow": 28.8,
-     "wins": 0.867,
-     "verdict": "tech",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky"
-     ],
-     "usual": false,
-     "rare": [
-      3004,
-      6696,
-      3084
-     ],
-     "synergy": 5,
-     "synergyLow": 4,
-     "synergySim": 13,
-     "ifOnly": {
-      "1134": -22.8,
-      "3063": -13.5
-     },
-     "bothOffered": 0.026
-    },
     {
      "style": "fighter",
      "items": [
@@ -35257,9 +32460,9 @@
       123430,
       3036
      ],
-     "synergy": 7,
-     "synergyLow": 7,
-     "synergySim": 20,
+     "synergy": 4,
+     "synergyLow": 3,
+     "synergySim": 11,
      "ifOnly": {
       "1205": 5.4,
       "1129": 5.2
@@ -35421,9 +32624,9 @@
      "rare": [
       6333
      ],
-     "synergy": 6,
-     "synergyLow": 6,
-     "synergySim": 16,
+     "synergy": 3,
+     "synergyLow": 3,
+     "synergySim": 10,
      "ifOnly": {
       "1030": -15.8,
       "3094": -12.6
@@ -35532,9 +32735,9 @@
      "rare": [
       3115
      ],
-     "synergy": 22,
+     "synergy": 21,
      "synergyLow": 21,
-     "synergySim": 69,
+     "synergySim": 68,
      "ifOnly": {
       "1205": 120.8,
       "1129": 369.0
@@ -35685,9 +32888,9 @@
       123430,
       3089
      ],
-     "synergy": 7,
-     "synergyLow": 7,
-     "synergySim": 20,
+     "synergy": 5,
+     "synergyLow": 5,
+     "synergySim": 14,
      "ifOnly": {
       "2010": 50.9,
       "3058": 74.4
@@ -35830,63 +33033,14 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 16,
-     "synergyLow": 15,
-     "synergySim": 48,
+     "synergy": 6,
+     "synergyLow": 6,
+     "synergySim": 18,
      "ifOnly": {
       "1205": -7.9,
       "1030": -19.8
      },
      "bothOffered": 0.027
-    },
-    {
-     "style": "combo",
-     "combo": [
-      2018,
-      1113
-     ],
-     "items": [
-      3020,
-      2503,
-      3003,
-      3137,
-      6655,
-      3089
-     ],
-     "augments": [
-      2018,
-      1113,
-      1004,
-      1048
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -13.2,
-     "best": -6.6,
-     "bestLow": -8.9,
-     "wins": 0.0,
-     "verdict": "close",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor",
-      "ad-heavy"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 15,
-     "ifOnly": {
-      "2018": -31.8,
-      "1113": 15.3
-     },
-     "bothOffered": 0.036
     },
     {
      "style": "fighter",
@@ -36189,54 +33343,6 @@
      ]
     },
     {
-     "style": "combo",
-     "combo": [
-      3063,
-      1353
-     ],
-     "items": [
-      3006,
-      2517,
-      3036,
-      3161,
-      3074,
-      6610
-     ],
-     "augments": [
-      3063,
-      1353,
-      1115,
-      1004
-     ],
-     "anvils": [
-      "Attack Damage",
-      "Attack Speed"
-     ],
-     "mean": 14.4,
-     "best": 30.8,
-     "bestLow": 23.3,
-     "wins": 1.0,
-     "verdict": "tech",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky"
-     ],
-     "usual": false,
-     "rare": [
-      3074
-     ],
-     "synergy": 6,
-     "synergyLow": 6,
-     "synergySim": 17,
-     "ifOnly": {
-      "3063": 22.4,
-      "1353": -4.9
-     },
-     "bothOffered": 0.03
-    },
-    {
      "style": "fighter",
      "items": [
       3158,
@@ -36414,9 +33520,9 @@
       3124,
       3087
      ],
-     "synergy": 16,
-     "synergyLow": 15,
-     "synergySim": 48,
+     "synergy": 10,
+     "synergyLow": 9,
+     "synergySim": 28,
      "ifOnly": {
       "1205": -14.0,
       "1129": 47.2
@@ -36649,9 +33755,9 @@
      "rare": [
       6692
      ],
-     "synergy": 10,
-     "synergyLow": 10,
-     "synergySim": 30,
+     "synergy": 8,
+     "synergyLow": 7,
+     "synergySim": 23,
      "ifOnly": {
       "3018": -11.2,
       "2018": -20.2
@@ -36729,9 +33835,9 @@
       6631,
       3036
      ],
-     "synergy": 6,
-     "synergyLow": 6,
-     "synergySim": 18,
+     "synergy": 5,
+     "synergyLow": 5,
+     "synergySim": 13,
      "ifOnly": {
       "1225": 84.6,
       "3016": 124.4
@@ -36855,9 +33961,9 @@
       6653,
       3153
      ],
-     "synergy": 7,
-     "synergyLow": 7,
-     "synergySim": 21,
+     "synergy": 5,
+     "synergyLow": 4,
+     "synergySim": 13,
      "ifOnly": {
       "1205": -29.9,
       "1129": -29.7
@@ -37044,9 +34150,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 19,
-     "synergyLow": 18,
-     "synergySim": 59,
+     "synergy": 10,
+     "synergyLow": 9,
+     "synergySim": 29,
      "ifOnly": {
       "1205": 12.8,
       "1030": 7.5
@@ -37200,9 +34306,9 @@
      "rare": [
       3156
      ],
-     "synergy": 17,
-     "synergyLow": 16,
-     "synergySim": 52,
+     "synergy": 7,
+     "synergyLow": 7,
+     "synergySim": 20,
      "ifOnly": {
       "2018": -14.1,
       "3058": -28.4
@@ -37429,9 +34535,9 @@
       3748,
       3068
      ],
-     "synergy": 5,
+     "synergy": 4,
      "synergyLow": 4,
-     "synergySim": 13,
+     "synergySim": 12,
      "ifOnly": {
       "1205": 4.7,
       "1129": 3.2
@@ -37602,9 +34708,9 @@
       8020,
       3748
      ],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 14,
+     "synergy": 2,
+     "synergyLow": 1,
+     "synergySim": 5,
      "ifOnly": {
       "2077": -2.0,
       "1349": 0.0
@@ -37849,52 +34955,6 @@
    },
    "styles": [
     {
-     "style": "combo",
-     "combo": [
-      1134,
-      1115
-     ],
-     "items": [
-      3006,
-      3153,
-      3036,
-      6631,
-      3032,
-      3031
-     ],
-     "augments": [
-      1134,
-      1115,
-      1225,
-      3063
-     ],
-     "anvils": [
-      "Critical",
-      "Attack Speed"
-     ],
-     "mean": -6.7,
-     "best": 0.5,
-     "bestLow": -0.4,
-     "wins": 0.083,
-     "verdict": "close",
-     "flags": [],
-     "cues": [
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      6631
-     ],
-     "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 11,
-     "ifOnly": {
-      "1134": -13.0,
-      "1115": -28.0
-     },
-     "bothOffered": 0.021
-    },
-    {
      "style": "onhit",
      "items": [
       3006,
@@ -37962,56 +35022,6 @@
      "rare": [
       6698
      ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      3018,
-      2018
-     ],
-     "items": [
-      3006,
-      6698,
-      3036,
-      3031,
-      3032,
-      6676
-     ],
-     "augments": [
-      3018,
-      2018,
-      1225,
-      3085
-     ],
-     "anvils": [
-      "Lethality",
-      "Lethality"
-     ],
-     "mean": -33.8,
-     "best": -20.2,
-     "bestLow": -23.9,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [
-      6698
-     ],
-     "synergy": 13,
-     "synergyLow": 12,
-     "synergySim": 38,
-     "ifOnly": {
-      "3018": -12.4,
-      "2018": -38.7
-     },
-     "bothOffered": 0.029
     },
     {
      "style": "ap",
@@ -38191,9 +35201,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 15,
+     "synergy": 1,
+     "synergyLow": 1,
+     "synergySim": 3,
      "ifOnly": {
       "3063": 22.3,
       "1353": -7.8
@@ -38590,7 +35600,7 @@
   "Sona": {
    "id": 37,
    "role": "support",
-   "noise": 8.6,
+   "noise": 6.0,
    "usual": {
     "items": [
      3158,
@@ -38603,8 +35613,8 @@
     "augments": [
      1349,
      1113,
-     2123,
-     1048
+     1054,
+     1335
     ],
     "anvils": [
      "Magic Penetration",
@@ -38613,77 +35623,33 @@
    },
    "styles": [
     {
-     "style": "combo",
-     "combo": [
-      2087,
-      1004
-     ],
+     "style": "ap",
      "items": [
       3020,
+      6657,
       3089,
       2503,
-      3003,
-      3135,
-      4645
+      6653,
+      3135
      ],
      "augments": [
-      2087,
-      1004,
-      2123,
-      1048
+      1349,
+      1113,
+      2127,
+      1335
      ],
      "anvils": [
-      "Ability Haste",
+      "Magic Penetration",
       "Magic Penetration"
      ],
-     "mean": 117.6,
-     "best": 137.1,
-     "bestLow": 133.4,
+     "mean": 155.0,
+     "best": 183.6,
+     "bestLow": 180.0,
      "wins": 1.0,
      "verdict": "unrated",
      "flags": [
-      "theme unused"
+      "gives up its role job"
      ],
-     "cues": [
-      "tanky"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 9,
-     "synergyLow": 9,
-     "synergySim": 27,
-     "ifOnly": {
-      "2087": 106.2,
-      "1004": 131.9
-     },
-     "bothOffered": 0.022
-    },
-    {
-     "style": "ap",
-     "items": [
-      3006,
-      123430,
-      2503,
-      3089,
-      3115,
-      6653
-     ],
-     "augments": [
-      1113,
-      2127,
-      1129,
-      1029
-     ],
-     "anvils": [
-      "Ability Power",
-      "Swiftness"
-     ],
-     "mean": 93.2,
-     "best": 118.4,
-     "bestLow": 113.1,
-     "wins": 1.0,
-     "verdict": "unrated",
-     "flags": [],
      "cues": [
       "tanky",
       "ap-heavy"
@@ -38692,29 +35658,125 @@
      "rare": []
     },
     {
+     "style": "combo",
+     "combo": [
+      2133,
+      1324
+     ],
+     "items": [
+      3020,
+      123430,
+      124011,
+      3004,
+      6653,
+      2503
+     ],
+     "augments": [
+      2133,
+      1324,
+      1113,
+      2127
+     ],
+     "anvils": [
+      "Unbreakable",
+      "Unbreakable"
+     ],
+     "mean": 48.3,
+     "best": 80.3,
+     "bestLow": 78.2,
+     "wins": 1.0,
+     "verdict": "unrated",
+     "flags": [],
+     "cues": [
+      "tanky",
+      "ap-heavy"
+     ],
+     "usual": false,
+     "rare": [
+      3004
+     ],
+     "synergy": 6,
+     "synergyLow": 5,
+     "synergySim": 16,
+     "ifOnly": {
+      "2133": 26.1,
+      "1324": 22.2
+     },
+     "bothOffered": 0.031
+    },
+    {
+     "style": "combo",
+     "combo": [
+      1015,
+      1060
+     ],
+     "items": [
+      3020,
+      3004,
+      123430,
+      6653,
+      2503,
+      6655
+     ],
+     "augments": [
+      1015,
+      1060,
+      1113,
+      2127
+     ],
+     "anvils": [
+      "Magic Penetration",
+      "Magic Penetration"
+     ],
+     "mean": 41.8,
+     "best": 55.2,
+     "bestLow": 53.0,
+     "wins": 1.0,
+     "verdict": "unrated",
+     "flags": [
+      "theme unused"
+     ],
+     "cues": [
+      "tanky",
+      "ap-heavy"
+     ],
+     "usual": false,
+     "rare": [
+      3004
+     ],
+     "synergy": 6,
+     "synergyLow": 6,
+     "synergySim": 17,
+     "ifOnly": {
+      "1015": 82.2,
+      "1060": 58.6
+     },
+     "bothOffered": 0.03
+    },
+    {
      "style": "onhit",
      "items": [
-      3006,
-      123430,
+      3020,
+      3004,
       2510,
       3115,
       3124,
       3153
      ],
      "augments": [
-      1113,
-      1054,
+      1349,
+      1205,
       1129,
-      1029
+      1054
      ],
      "anvils": [
-      "Attack Speed",
-      "Attack Speed"
+      "Might",
+      "Lethality"
      ],
-     "mean": 83.5,
-     "best": 113.4,
-     "bestLow": 109.7,
-     "wins": 1.0,
+     "mean": 26.8,
+     "best": 46.2,
+     "bestLow": 41.9,
+     "wins": 0.983,
      "verdict": "unrated",
      "flags": [],
      "cues": [
@@ -38722,6 +35784,7 @@
      ],
      "usual": false,
      "rare": [
+      3004,
       2510,
       3124,
       3153
@@ -38732,74 +35795,70 @@
      "items": [
       3006,
       123430,
-      3153,
-      3032,
+      3004,
+      6675,
       3036,
-      3085
+      3032
      ],
      "augments": [
+      1335,
       1113,
-      1029,
-      1103,
+      1048,
       1054
      ],
      "anvils": [
       "Attack Speed",
-      "Lethality"
+      "Might"
      ],
-     "mean": 53.5,
-     "best": 90.1,
-     "bestLow": 86.4,
+     "mean": 12.2,
+     "best": 20.6,
+     "bestLow": 19.6,
      "wins": 1.0,
      "verdict": "unrated",
      "flags": [],
      "cues": [
-      "tanky",
-      "ad-heavy"
+      "tanky"
      ],
      "usual": false,
      "rare": [
-      3153,
-      3032,
+      3004,
+      6675,
       3036,
-      3085
+      3032
      ]
     },
     {
-     "style": "lethality",
+     "style": "tank",
      "items": [
       3006,
       123430,
-      6676,
-      6694,
-      6698,
-      126697
+      3119,
+      3084,
+      3039,
+      3748
      ],
      "augments": [
+      1349,
       1113,
       1048,
-      1004,
-      1054
+      3094
      ],
      "anvils": [
-      "Attack Speed",
-      "Attack Speed"
+      "Magic Penetration",
+      "Magic Penetration"
      ],
-     "mean": 13.7,
-     "best": 21.0,
-     "bestLow": 20.0,
-     "wins": 0.983,
+     "mean": 0.7,
+     "best": 4.7,
+     "bestLow": 3.9,
+     "wins": 0.6,
      "verdict": "unrated",
      "flags": [],
-     "cues": [
-      "low-armor"
-     ],
+     "cues": [],
      "usual": false,
      "rare": [
-      6676,
-      6694,
-      6698,
-      126697
+      3084,
+      3039,
+      3748
      ]
     },
     {
@@ -38807,89 +35866,75 @@
      "items": [
       3006,
       123430,
-      3078,
       3004,
-      6631,
+      6333,
+      3078,
       3071
      ],
      "augments": [
       1113,
-      1048,
-      1415,
-      1054
-     ],
-     "anvils": [
-      "Attack Speed",
-      "Attack Speed"
-     ],
-     "mean": -3.2,
-     "best": 4.5,
-     "bestLow": 3.2,
-     "wins": 0.35,
-     "verdict": "unrated",
-     "flags": [],
-     "cues": [
-      "tanky",
-      "ad-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3078,
-      3004,
-      6631,
-      3071
-     ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1015,
-      1060
-     ],
-     "items": [
-      3006,
-      6692,
-      2510,
-      3153,
-      3115,
-      3107
-     ],
-     "augments": [
-      1015,
-      1060,
+      1335,
       2127,
       1054
      ],
      "anvils": [
-      "Attack Speed",
-      "Swiftness"
+      "Magic Penetration",
+      "Magic Penetration"
      ],
-     "mean": -20.7,
-     "best": -3.0,
-     "bestLow": -7.4,
+     "mean": -7.5,
+     "best": -1.0,
+     "bestLow": -3.5,
      "wins": 0.033,
      "verdict": "unrated",
-     "flags": [
-      "theme unused"
-     ],
+     "flags": [],
      "cues": [
-      "tanky",
-      "ap-heavy"
+      "squishy",
+      "low-mr",
+      "low-armor"
      ],
      "usual": false,
      "rare": [
+      3004,
+      6333,
+      3078,
+      3071
+     ]
+    },
+    {
+     "style": "lethality",
+     "items": [
+      3006,
+      6333,
       6692,
-      2510,
-      3153
+      6698,
+      6676,
+      6694
      ],
-     "synergy": 6,
-     "synergyLow": 6,
-     "synergySim": 17,
-     "ifOnly": {
-      "1015": 8.1,
-      "1060": 3.2
-     },
-     "bothOffered": 0.03
+     "augments": [
+      1004,
+      1335,
+      2087,
+      2127
+     ],
+     "anvils": [
+      "Attack Speed",
+      "Critical"
+     ],
+     "mean": -32.4,
+     "best": -26.8,
+     "bestLow": -27.2,
+     "wins": 0.0,
+     "verdict": "unrated",
+     "flags": [],
+     "cues": [],
+     "usual": false,
+     "rare": [
+      6333,
+      6692,
+      6698,
+      6676,
+      6694
+     ]
     }
    ]
   },
@@ -38990,9 +36035,9 @@
      "rare": [
       3118
      ],
-     "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 12,
+     "synergy": 2,
+     "synergyLow": 2,
+     "synergySim": 6,
      "ifOnly": {
       "1015": 129.3,
       "1311": 50.6
@@ -39076,8 +36121,8 @@
       2510
      ],
      "synergy": 6,
-     "synergyLow": 6,
-     "synergySim": 18,
+     "synergyLow": 5,
+     "synergySim": 17,
      "ifOnly": {
       "1029": -12.3,
       "1129": 11.8
@@ -39299,9 +36344,9 @@
       3004,
       3135
      ],
-     "synergy": 8,
-     "synergyLow": 8,
-     "synergySim": 24,
+     "synergy": 6,
+     "synergyLow": 6,
+     "synergySim": 18,
      "ifOnly": {
       "1205": -2.3,
       "2018": -12.7
@@ -39347,9 +36392,9 @@
       3115,
       2510
      ],
-     "synergy": 7,
-     "synergyLow": 6,
-     "synergySim": 20,
+     "synergy": 5,
+     "synergyLow": 5,
+     "synergySim": 15,
      "ifOnly": {
       "1129": -13.2,
       "1054": -13.3
@@ -39664,9 +36709,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 6,
-     "synergyLow": 6,
-     "synergySim": 18,
+     "synergy": 3,
+     "synergyLow": 2,
+     "synergySim": 7,
      "ifOnly": {
       "1205": -3.3,
       "2018": -19.9
@@ -39932,9 +36977,9 @@
      "rare": [
       3031
      ],
-     "synergy": 9,
-     "synergyLow": 9,
-     "synergySim": 26,
+     "synergy": 0,
+     "synergyLow": 0,
+     "synergySim": 0,
      "ifOnly": {
       "1205": -11.6,
       "1030": -22.3
@@ -39976,9 +37021,9 @@
      "cues": [],
      "usual": false,
      "rare": [],
-     "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 12,
+     "synergy": 5,
+     "synergyLow": 5,
+     "synergySim": 14,
      "ifOnly": {
       "1029": -9.9,
       "1129": -7.7
@@ -40365,7 +37410,7 @@
      ],
      "synergy": 6,
      "synergyLow": 6,
-     "synergySim": 17,
+     "synergySim": 18,
      "ifOnly": {
       "1030": 0.5,
       "3094": 6.1
@@ -40512,54 +37557,6 @@
    },
    "styles": [
     {
-     "style": "combo",
-     "combo": [
-      1205,
-      1030
-     ],
-     "items": [
-      3020,
-      6653,
-      2503,
-      3135,
-      3004,
-      3089
-     ],
-     "augments": [
-      1205,
-      1030,
-      1323,
-      2127
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -11.8,
-     "best": -4.7,
-     "bestLow": -6.6,
-     "wins": 0.0,
-     "verdict": "close",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 9,
-     "synergyLow": 9,
-     "synergySim": 26,
-     "ifOnly": {
-      "1205": -13.6,
-      "1030": -16.8
-     },
-     "bothOffered": 0.043
-    },
-    {
      "style": "fighter",
      "items": [
       3020,
@@ -40636,9 +37633,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 6,
-     "synergyLow": 5,
-     "synergySim": 16,
+     "synergy": 4,
+     "synergyLow": 4,
+     "synergySim": 11,
      "ifOnly": {
       "1029": -32.6,
       "2016": -33.4
@@ -40870,9 +37867,9 @@
       6631,
       3161
      ],
-     "synergy": 5,
+     "synergy": 6,
      "synergyLow": 5,
-     "synergySim": 15,
+     "synergySim": 16,
      "ifOnly": {
       "3063": -11.9,
       "1041": -36.6
@@ -41032,8 +38029,8 @@
       6653
      ],
      "synergy": 6,
-     "synergyLow": 6,
-     "synergySim": 16,
+     "synergyLow": 5,
+     "synergySim": 17,
      "ifOnly": {
       "2087": -29.6,
       "1004": -35.2
@@ -41186,9 +38183,9 @@
       3046,
       3748
      ],
-     "synergy": 6,
-     "synergyLow": 5,
-     "synergySim": 16,
+     "synergy": 4,
+     "synergyLow": 4,
+     "synergySim": 12,
      "ifOnly": {
       "1225": 89.6,
       "3016": 112.1
@@ -41426,9 +38423,9 @@
       2510,
       3153
      ],
-     "synergy": 7,
-     "synergyLow": 6,
-     "synergySim": 20,
+     "synergy": 5,
+     "synergyLow": 5,
+     "synergySim": 14,
      "ifOnly": {
       "1205": -28.1,
       "1129": -15.1
@@ -41617,9 +38614,9 @@
       3302,
       3153
      ],
-     "synergy": 7,
-     "synergyLow": 6,
-     "synergySim": 20,
+     "synergy": 5,
+     "synergyLow": 5,
+     "synergySim": 14,
      "ifOnly": {
       "1054": 4.1,
       "3058": 5.4
@@ -41707,8 +38704,8 @@
       3124
      ],
      "synergy": 10,
-     "synergyLow": 9,
-     "synergySim": 29,
+     "synergyLow": 10,
+     "synergySim": 30,
      "ifOnly": {
       "1205": 15.7,
       "1129": 33.5
@@ -41819,55 +38816,6 @@
       3135,
       3003
      ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1004,
-      2077
-     ],
-     "items": [
-      3020,
-      3003,
-      3135,
-      6653,
-      2503,
-      4645
-     ],
-     "augments": [
-      1004,
-      2077,
-      1134,
-      2087
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": 20.0,
-     "best": 29.2,
-     "bestLow": 28.1,
-     "wins": 1.0,
-     "verdict": "tech",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [],
-     "usual": false,
-     "rare": [
-      3003,
-      3135,
-      6653,
-      2503
-     ],
-     "synergy": 8,
-     "synergyLow": 7,
-     "synergySim": 22,
-     "ifOnly": {
-      "1004": 50.2,
-      "2077": 40.1
-     },
-     "bothOffered": 0.022
     },
     {
      "style": "fighter",
@@ -42062,9 +39010,9 @@
       2503,
       3118
      ],
-     "synergy": 11,
-     "synergyLow": 11,
-     "synergySim": 33,
+     "synergy": 12,
+     "synergyLow": 12,
+     "synergySim": 37,
      "ifOnly": {
       "1205": 6.3,
       "1180": -10.0
@@ -42098,57 +39046,6 @@
     ]
    },
    "styles": [
-    {
-     "style": "combo",
-     "combo": [
-      3018,
-      1047
-     ],
-     "items": [
-      3006,
-      3031,
-      3036,
-      3032,
-      6698,
-      126697
-     ],
-     "augments": [
-      3018,
-      1047,
-      1225,
-      1081
-     ],
-     "anvils": [
-      "Lethality",
-      "Lethality"
-     ],
-     "mean": -14.5,
-     "best": 7.9,
-     "bestLow": 4.0,
-     "wins": 0.2,
-     "verdict": "high-ceiling",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [
-      6698,
-      126697
-     ],
-     "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 12,
-     "ifOnly": {
-      "3018": -5.4,
-      "1047": -16.3
-     },
-     "bothOffered": 0.028
-    },
     {
      "style": "lethality",
      "items": [
@@ -42259,54 +39156,6 @@
       6610,
       3078
      ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      2087,
-      1004
-     ],
-     "items": [
-      3006,
-      3153,
-      3036,
-      3032,
-      3031,
-      6676
-     ],
-     "augments": [
-      2087,
-      1004,
-      1225,
-      1081
-     ],
-     "anvils": [
-      "Lethality",
-      "Lethality"
-     ],
-     "mean": -28.6,
-     "best": -15.4,
-     "bestLow": -17.7,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 13,
-     "ifOnly": {
-      "2087": -26.3,
-      "1004": -21.2
-     },
-     "bothOffered": 0.019
     },
     {
      "style": "tank",
@@ -42677,9 +39526,9 @@
       123430,
       6673
      ],
-     "synergy": 14,
-     "synergyLow": 13,
-     "synergySim": 41,
+     "synergy": 7,
+     "synergyLow": 7,
+     "synergySim": 20,
      "ifOnly": {
       "1004": 67.0,
       "1206": 85.8
@@ -42964,9 +39813,9 @@
      "rare": [
       3508
      ],
-     "synergy": 19,
-     "synergyLow": 18,
-     "synergySim": 58,
+     "synergy": 6,
+     "synergyLow": 5,
+     "synergySim": 16,
      "ifOnly": {
       "3018": -26.3,
       "2018": -39.5
@@ -43012,9 +39861,9 @@
      "rare": [
       6610
      ],
-     "synergy": 18,
-     "synergyLow": 18,
-     "synergySim": 57,
+     "synergy": 12,
+     "synergyLow": 12,
+     "synergySim": 36,
      "ifOnly": {
       "1205": -36.9,
       "1129": -27.2
@@ -43122,9 +39971,9 @@
       3036,
       3032
      ],
-     "synergy": 10,
-     "synergyLow": 10,
-     "synergySim": 29,
+     "synergy": 7,
+     "synergyLow": 7,
+     "synergySim": 20,
      "ifOnly": {
       "1206": -28.0,
       "3132": -24.8
@@ -43239,9 +40088,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 13,
-     "synergyLow": 13,
-     "synergySim": 40,
+     "synergy": 10,
+     "synergyLow": 9,
+     "synergySim": 28,
      "ifOnly": {
       "1205": 14.7,
       "1129": 6.1
@@ -43393,9 +40242,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 8,
-     "synergyLow": 7,
-     "synergySim": 22,
+     "synergy": 7,
+     "synergyLow": 6,
+     "synergySim": 19,
      "ifOnly": {
       "1054": -25.4,
       "3058": -31.3
@@ -43439,9 +40288,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 28,
-     "synergyLow": 28,
-     "synergySim": 96,
+     "synergy": 16,
+     "synergyLow": 16,
+     "synergySim": 51,
      "ifOnly": {
       "1205": -23.3,
       "1129": 37.4
@@ -43762,55 +40611,6 @@
      ]
     },
     {
-     "style": "combo",
-     "combo": [
-      1004,
-      1206
-     ],
-     "items": [
-      3006,
-      3004,
-      3036,
-      6698,
-      126697,
-      6696
-     ],
-     "augments": [
-      1004,
-      1206,
-      1115,
-      2087
-     ],
-     "anvils": [
-      "Ability Haste",
-      "Ability Haste"
-     ],
-     "mean": 23.3,
-     "best": 33.6,
-     "bestLow": 33.1,
-     "wins": 1.0,
-     "verdict": "tech",
-     "flags": [],
-     "cues": [
-      "low-armor",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3004,
-      6698,
-      6696
-     ],
-     "synergy": 17,
-     "synergyLow": 17,
-     "synergySim": 54,
-     "ifOnly": {
-      "1004": -68.6,
-      "1206": -0.1
-     },
-     "bothOffered": 0.014
-    },
-    {
      "style": "fighter",
      "items": [
       3006,
@@ -43880,56 +40680,6 @@
       3124,
       3302
      ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1205,
-      1129
-     ],
-     "items": [
-      3006,
-      3124,
-      2510,
-      3115,
-      3087,
-      3153
-     ],
-     "augments": [
-      1205,
-      1129,
-      1115,
-      1054
-     ],
-     "anvils": [
-      "Attack Speed",
-      "Ability Haste"
-     ],
-     "mean": -1.5,
-     "best": 11.5,
-     "bestLow": 10.1,
-     "wins": 0.483,
-     "verdict": "high-ceiling",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy"
-     ],
-     "usual": false,
-     "rare": [
-      3124,
-      3115,
-      3087
-     ],
-     "synergy": 15,
-     "synergyLow": 15,
-     "synergySim": 45,
-     "ifOnly": {
-      "1205": -22.4,
-      "1129": 19.4
-     },
-     "bothOffered": 0.019
     },
     {
      "style": "tank",
@@ -44072,9 +40822,9 @@
      "rare": [
       3032
      ],
-     "synergy": 6,
-     "synergyLow": 5,
-     "synergySim": 16,
+     "synergy": 4,
+     "synergyLow": 4,
+     "synergySim": 12,
      "ifOnly": {
       "1013": 30.7,
       "3063": 97.5
@@ -44327,9 +41077,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 13,
-     "synergyLow": 12,
-     "synergySim": 38,
+     "synergy": 9,
+     "synergyLow": 8,
+     "synergySim": 25,
      "ifOnly": {
       "1129": 51.6,
       "1054": 84.4
@@ -44585,9 +41335,9 @@
       3084,
       3508
      ],
-     "synergy": 12,
-     "synergyLow": 12,
-     "synergySim": 36,
+     "synergy": 11,
+     "synergyLow": 10,
+     "synergySim": 32,
      "ifOnly": {
       "3018": 4.5,
       "2018": -26.8
@@ -44688,9 +41438,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 14,
+     "synergy": 4,
+     "synergyLow": 4,
+     "synergySim": 11,
      "ifOnly": {
       "1026": 10.4,
       "1081": 5.6
@@ -44736,9 +41486,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 6,
-     "synergyLow": 6,
-     "synergySim": 17,
+     "synergy": 3,
+     "synergyLow": 3,
+     "synergySim": 8,
      "ifOnly": {
       "3018": -20.7,
       "3085": 14.8
@@ -44960,9 +41710,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 6,
+     "synergy": 7,
      "synergyLow": 6,
-     "synergySim": 17,
+     "synergySim": 20,
      "ifOnly": {
       "1030": -25.8,
       "3060": -22.5
@@ -45049,9 +41799,9 @@
      "rare": [
       2510
      ],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 13,
+     "synergy": 4,
+     "synergyLow": 4,
+     "synergySim": 12,
      "ifOnly": {
       "1029": -40.9,
       "1129": -44.5
@@ -45281,9 +42031,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 6,
-     "synergyLow": 5,
-     "synergySim": 16,
+     "synergy": 1,
+     "synergyLow": 1,
+     "synergySim": 3,
      "ifOnly": {
       "2087": -25.1,
       "1004": -23.2
@@ -45545,9 +42295,9 @@
      "cues": [],
      "usual": false,
      "rare": [],
-     "synergy": 7,
-     "synergyLow": 7,
-     "synergySim": 19,
+     "synergy": 2,
+     "synergyLow": 2,
+     "synergySim": 7,
      "ifOnly": {
       "1004": -0.5,
       "1113": 17.9
@@ -45591,9 +42341,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 5,
-     "synergyLow": 4,
-     "synergySim": 13,
+     "synergy": 7,
+     "synergyLow": 7,
+     "synergySim": 20,
      "ifOnly": {
       "1205": 8.6,
       "1129": 0.8
@@ -45889,9 +42639,9 @@
       6631,
       6672
      ],
-     "synergy": 8,
-     "synergyLow": 8,
-     "synergySim": 24,
+     "synergy": 6,
+     "synergyLow": 6,
+     "synergySim": 18,
      "ifOnly": {
       "3063": 7.3,
       "1353": -29.4
@@ -46078,9 +42828,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 11,
-     "synergyLow": 10,
-     "synergySim": 33,
+     "synergy": 8,
+     "synergyLow": 7,
+     "synergySim": 22,
      "ifOnly": {
       "3018": -49.1,
       "2018": -53.7
@@ -46092,188 +42842,56 @@
   "Viego": {
    "id": 234,
    "role": "fighter",
-   "noise": 1.7,
+   "noise": 3.3,
    "usual": {
     "items": [
      3111,
      3004,
      3036,
-     3095,
      3032,
-     3031
+     123430,
+     2523
     ],
     "augments": [
-     1225,
-     1115,
-     1041,
-     3063
+     1025,
+     1087,
+     3063,
+     1041
     ],
     "anvils": [
-     "Lethality",
-     "Swiftness"
+     "Health",
+     "Health"
     ]
    },
    "styles": [
     {
-     "style": "combo",
-     "combo": [
-      3063,
-      1041
-     ],
+     "style": "ap",
      "items": [
-      3006,
+      3020,
       3004,
-      3036,
-      3153,
-      3032,
-      6631
+      6653,
+      2510,
+      4633,
+      3137
      ],
      "augments": [
-      3063,
-      1041,
-      1225,
-      1115
+      2127,
+      1015,
+      1004,
+      2087
      ],
      "anvils": [
-      "Attack Speed",
-      "Critical"
+      "Magic Penetration",
+      "Magic Penetration"
      ],
-     "mean": 17.0,
-     "best": 40.3,
-     "bestLow": 36.3,
-     "wins": 0.967,
-     "verdict": "tech",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3004,
-      6631
-     ],
-     "synergy": 5,
-     "synergyLow": 4,
-     "synergySim": 15,
-     "ifOnly": {
-      "3063": -4.5,
-      "1041": -2.4
-     },
-     "bothOffered": 0.024
-    },
-    {
-     "style": "combo",
-     "combo": [
-      2010,
-      3016
-     ],
-     "items": [
-      3006,
-      3032,
-      3004,
-      3046,
-      3036,
-      6631
-     ],
-     "augments": [
-      2010,
-      3016,
-      1225,
-      1115
-     ],
-     "anvils": [
-      "Attack Damage",
-      "Lethality"
-     ],
-     "mean": 4.9,
-     "best": 38.2,
-     "bestLow": 30.7,
-     "wins": 0.517,
+     "mean": 10.5,
+     "best": 38.5,
+     "bestLow": 34.6,
+     "wins": 0.717,
      "verdict": "high-ceiling",
      "flags": [],
      "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3004,
-      6631
-     ],
-     "synergy": 5,
-     "synergyLow": 4,
-     "synergySim": 14,
-     "ifOnly": {
-      "2010": -3.3,
-      "3016": 1.1
-     },
-     "bothOffered": 0.017
-    },
-    {
-     "style": "fighter",
-     "items": [
-      3008,
-      3004,
-      3036,
-      6631,
-      3078,
-      6610
-     ],
-     "augments": [
-      1041,
-      1225,
-      3063,
-      1115
-     ],
-     "anvils": [
-      "Might",
-      "Swiftness"
-     ],
-     "mean": 4.9,
-     "best": 20.3,
-     "bestLow": 17.6,
-     "wins": 0.683,
-     "verdict": "high-ceiling",
-     "flags": [],
-     "cues": [
-      "tanky"
-     ],
-     "usual": false,
-     "rare": [
-      3004,
-      6631
-     ]
-    },
-    {
-     "style": "tank",
-     "items": [
-      3111,
-      3004,
-      3748,
-      3053,
-      3084,
-      6653
-     ],
-     "augments": [
-      1041,
-      3058,
-      1087,
-      1115
-     ],
-     "anvils": [
-      "Lethality",
-      "Lethality"
-     ],
-     "mean": -22.5,
-     "best": -4.6,
-     "bestLow": -6.0,
-     "wins": 0.017,
-     "verdict": "behind",
-     "flags": [],
-     "cues": [
+      "squishy",
       "low-mr",
       "low-armor",
       "ap-heavy"
@@ -46281,36 +42899,73 @@
      "usual": false,
      "rare": [
       3004,
-      3748,
-      3084,
-      6653
-     ]
-    },
-    {
-     "style": "ap",
-     "items": [
-      3111,
-      3004,
       6653,
       2510,
       4633,
-      3089
+      3137
+     ]
+    },
+    {
+     "style": "fighter",
+     "items": [
+      3111,
+      3004,
+      3071,
+      6631,
+      3153,
+      6610
      ],
      "augments": [
+      2127,
+      3063,
       1041,
-      1058,
-      1004,
-      2087
+      1115
      ],
      "anvils": [
-      "Magic Penetration",
-      "Attack Speed"
+      "Health",
+      "Health"
      ],
-     "mean": -42.9,
-     "best": -16.5,
-     "bestLow": -30.1,
-     "wins": 0.0,
-     "verdict": "behind",
+     "mean": 17.0,
+     "best": 32.5,
+     "bestLow": 30.2,
+     "wins": 0.967,
+     "verdict": "tech",
+     "flags": [],
+     "cues": [
+      "squishy"
+     ],
+     "usual": false,
+     "rare": [
+      3004,
+      3071,
+      6631
+     ]
+    },
+    {
+     "style": "tank",
+     "items": [
+      3006,
+      3004,
+      3084,
+      3053,
+      3748,
+      6662
+     ],
+     "augments": [
+      3063,
+      1115,
+      1041,
+      2127
+     ],
+     "anvils": [
+      "Swiftness",
+      "Swiftness"
+     ],
+     "mean": 5.7,
+     "best": 24.9,
+     "bestLow": 21.0,
+     "wins": 0.667,
+     "verdict": "high-ceiling",
      "flags": [],
      "cues": [
       "squishy",
@@ -46320,47 +42975,47 @@
      "usual": false,
      "rare": [
       3004,
-      6653,
-      2510,
-      4633,
-      3089
+      3084,
+      3748,
+      6662
      ]
     },
     {
      "style": "onhit",
      "items": [
-      3111,
+      3020,
       3004,
       3153,
-      3302,
       3124,
-      3087
+      2510,
+      3302
      ],
      "augments": [
-      1225,
       1115,
-      1041,
-      1047
+      2127,
+      3058,
+      1087
      ],
      "anvils": [
-      "Attack Speed",
-      "Critical"
+      "Lethality",
+      "Lethality"
      ],
-     "mean": -36.8,
-     "best": -23.3,
-     "bestLow": -26.9,
-     "wins": 0.0,
-     "verdict": "behind",
+     "mean": -2.3,
+     "best": 18.7,
+     "bestLow": 16.1,
+     "wins": 0.45,
+     "verdict": "high-ceiling",
      "flags": [],
      "cues": [
+      "tanky",
       "ap-heavy"
      ],
      "usual": false,
      "rare": [
       3004,
-      3302,
       3124,
-      3087
+      2510,
+      3302
      ]
     },
     {
@@ -46368,26 +43023,26 @@
      "items": [
       3111,
       3004,
+      6694,
       6692,
       6698,
-      6699,
-      6694
+      3179
      ],
      "augments": [
-      1041,
-      1007,
-      1344,
-      1389
+      1025,
+      2127,
+      3063,
+      1041
      ],
      "anvils": [
-      "Health",
-      "Attack Damage"
+      "Lethality",
+      "Armor"
      ],
-     "mean": -42.2,
-     "best": -33.2,
-     "bestLow": -34.4,
-     "wins": 0.0,
-     "verdict": "behind",
+     "mean": 2.9,
+     "best": 10.0,
+     "bestLow": 9.3,
+     "wins": 0.633,
+     "verdict": "high-ceiling",
      "flags": [],
      "cues": [
       "squishy",
@@ -46397,9 +43052,10 @@
      "usual": false,
      "rare": [
       3004,
+      6694,
       6692,
       6698,
-      6694
+      3179
      ]
     }
    ]
@@ -46466,9 +43122,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 6,
-     "synergyLow": 6,
-     "synergySim": 17,
+     "synergy": 0,
+     "synergyLow": 0,
+     "synergySim": -1,
      "ifOnly": {
       "1205": 0.3,
       "1030": -6.6
@@ -46514,9 +43170,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 11,
+     "synergy": 3,
+     "synergyLow": 3,
+     "synergySim": 7,
      "ifOnly": {
       "1029": -4.3,
       "1129": 1.2
@@ -46739,101 +43395,6 @@
     ]
    },
    "styles": [
-    {
-     "style": "combo",
-     "combo": [
-      1205,
-      1030
-     ],
-     "items": [
-      3020,
-      6653,
-      3135,
-      3031,
-      3089,
-      4645
-     ],
-     "augments": [
-      1205,
-      1030,
-      1004,
-      1048
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -11.6,
-     "best": 3.4,
-     "bestLow": -0.3,
-     "wins": 0.1,
-     "verdict": "close",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [],
-     "usual": false,
-     "rare": [
-      3031
-     ],
-     "synergy": 17,
-     "synergyLow": 17,
-     "synergySim": 53,
-     "ifOnly": {
-      "1205": -20.4,
-      "1030": -18.7
-     },
-     "bothOffered": 0.024
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1029,
-      1129
-     ],
-     "items": [
-      3020,
-      6653,
-      2503,
-      3135,
-      3100,
-      3089
-     ],
-     "augments": [
-      1029,
-      1129,
-      2127,
-      1004
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -16.4,
-     "best": -6.8,
-     "bestLow": -8.3,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 6,
-     "synergyLow": 6,
-     "synergySim": 16,
-     "ifOnly": {
-      "1029": -4.3,
-      "1129": -11.5
-     },
-     "bothOffered": 0.037
-    },
     {
      "style": "tank",
      "items": [
@@ -47135,7 +43696,7 @@
      ],
      "synergy": 5,
      "synergyLow": 5,
-     "synergySim": 14,
+     "synergySim": 15,
      "ifOnly": {
       "1013": 10.2,
       "3063": 52.3
@@ -47220,9 +43781,9 @@
       6696,
       6653
      ],
-     "synergy": 12,
-     "synergyLow": 12,
-     "synergySim": 37,
+     "synergy": 19,
+     "synergyLow": 18,
+     "synergySim": 58,
      "ifOnly": {
       "1205": 6.3,
       "2123": 7.0
@@ -47609,56 +44170,6 @@
    },
    "styles": [
     {
-     "style": "combo",
-     "combo": [
-      1115,
-      1113
-     ],
-     "items": [
-      3006,
-      3036,
-      6698,
-      3032,
-      3031,
-      6676
-     ],
-     "augments": [
-      1115,
-      1113,
-      1004,
-      1225
-     ],
-     "anvils": [
-      "Lethality",
-      "Lethality"
-     ],
-     "mean": -18.1,
-     "best": -1.3,
-     "bestLow": -4.7,
-     "wins": 0.05,
-     "verdict": "close",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [
-      6698
-     ],
-     "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 12,
-     "ifOnly": {
-      "1115": -10.1,
-      "1113": -10.4
-     },
-     "bothOffered": 0.028
-    },
-    {
      "style": "lethality",
      "items": [
       3006,
@@ -47864,55 +44375,6 @@
     ]
    },
    "styles": [
-    {
-     "style": "combo",
-     "combo": [
-      1205,
-      2018
-     ],
-     "items": [
-      3020,
-      3004,
-      6653,
-      2503,
-      3135,
-      4645
-     ],
-     "augments": [
-      1205,
-      2018,
-      2127,
-      1004
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": 8.9,
-     "best": 18.9,
-     "bestLow": 15.1,
-     "wins": 0.967,
-     "verdict": "tech",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor",
-      "ad-heavy"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 11,
-     "synergyLow": 10,
-     "synergySim": 31,
-     "ifOnly": {
-      "1205": 16.3,
-      "2018": 10.2
-     },
-     "bothOffered": 0.057
-    },
     {
      "style": "combo",
      "combo": [
@@ -48317,9 +44779,9 @@
      "rare": [
       3161
      ],
-     "synergy": 8,
-     "synergyLow": 8,
-     "synergySim": 23,
+     "synergy": 6,
+     "synergyLow": 6,
+     "synergySim": 18,
      "ifOnly": {
       "3063": 58.9,
       "1353": 19.1
@@ -48437,9 +44899,9 @@
       6657,
       3161
      ],
-     "synergy": 10,
-     "synergyLow": 10,
-     "synergySim": 30,
+     "synergy": 13,
+     "synergyLow": 13,
+     "synergySim": 39,
      "ifOnly": {
       "1205": -1.6,
       "1030": 6.1
@@ -48549,9 +45011,9 @@
      "rare": [
       6631
      ],
-     "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 12,
+     "synergy": 3,
+     "synergyLow": 3,
+     "synergySim": 9,
      "ifOnly": {
       "3063": 9.0,
       "1041": -2.4
@@ -49034,9 +45496,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 6,
-     "synergyLow": 5,
-     "synergySim": 16,
+     "synergy": 4,
+     "synergyLow": 4,
+     "synergySim": 11,
      "ifOnly": {
       "1225": 31.1,
       "1058": 18.8
@@ -49155,9 +45617,9 @@
      "rare": [
       6675
      ],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 15,
+     "synergy": 7,
+     "synergyLow": 6,
+     "synergySim": 19,
      "ifOnly": {
       "1029": -6.1,
       "3016": 9.6
@@ -49330,50 +45792,6 @@
      "rare": []
     },
     {
-     "style": "combo",
-     "combo": [
-      1225,
-      1054
-     ],
-     "items": [
-      3006,
-      3036,
-      3085,
-      3153,
-      3115,
-      3046
-     ],
-     "augments": [
-      1225,
-      1054,
-      2010,
-      1129
-     ],
-     "anvils": [
-      "Lethality",
-      "Attack Speed"
-     ],
-     "mean": -8.5,
-     "best": -4.0,
-     "bestLow": -4.9,
-     "wins": 0.0,
-     "verdict": "close",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [],
-     "usual": false,
-     "rare": [],
-     "synergy": 7,
-     "synergyLow": 6,
-     "synergySim": 19,
-     "ifOnly": {
-      "1225": -47.0,
-      "1054": -16.0
-     },
-     "bothOffered": 0.022
-    },
-    {
      "style": "ap",
      "items": [
       3006,
@@ -49480,56 +45898,6 @@
      ],
      "usual": false,
      "rare": []
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1205,
-      1129
-     ],
-     "items": [
-      3006,
-      2510,
-      3124,
-      3115,
-      3085,
-      3153
-     ],
-     "augments": [
-      1205,
-      1129,
-      1054,
-      1225
-     ],
-     "anvils": [
-      "Attack Speed",
-      "Swiftness"
-     ],
-     "mean": -38.2,
-     "best": -31.8,
-     "bestLow": -32.8,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [
-      2510
-     ],
-     "synergy": 11,
-     "synergyLow": 11,
-     "synergySim": 32,
-     "ifOnly": {
-      "1205": -42.6,
-      "1129": -21.7
-     },
-     "bothOffered": 0.046
     },
     {
      "style": "fighter",
@@ -49676,9 +46044,9 @@
      "rare": [
       2503
      ],
-     "synergy": 5,
-     "synergyLow": 5,
-     "synergySim": 13,
+     "synergy": 1,
+     "synergyLow": 1,
+     "synergySim": 4,
      "ifOnly": {
       "2087": 169.7,
       "1004": 195.2
@@ -49758,9 +46126,9 @@
      "rare": [
       2503
      ],
-     "synergy": 6,
-     "synergyLow": 5,
-     "synergySim": 16,
+     "synergy": 7,
+     "synergyLow": 7,
+     "synergySim": 20,
      "ifOnly": {
       "1015": 132.2,
       "1060": 120.1
@@ -50230,108 +46598,6 @@
       123430,
       6333
      ]
-    },
-    {
-     "style": "combo",
-     "combo": [
-      2087,
-      1004
-     ],
-     "items": [
-      3158,
-      6333,
-      4633,
-      3137,
-      4629,
-      3161
-     ],
-     "augments": [
-      2087,
-      1004,
-      1323,
-      1041
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": 55.4,
-     "best": 67.9,
-     "bestLow": 64.5,
-     "wins": 1.0,
-     "verdict": "tech",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      6333,
-      3137,
-      4629,
-      3161
-     ],
-     "synergy": 11,
-     "synergyLow": 10,
-     "synergySim": 33,
-     "ifOnly": {
-      "2087": 16.4,
-      "1004": 11.4
-     },
-     "bothOffered": 0.017
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1015,
-      2077
-     ],
-     "items": [
-      3111,
-      3065,
-      8020,
-      3137,
-      4005,
-      3161
-     ],
-     "augments": [
-      1015,
-      2077,
-      1004,
-      2087
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": 48.9,
-     "best": 62.4,
-     "bestLow": 60.4,
-     "wins": 1.0,
-     "verdict": "tech",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky"
-     ],
-     "usual": false,
-     "rare": [
-      3137,
-      4005,
-      3161
-     ],
-     "synergy": 12,
-     "synergyLow": 11,
-     "synergySim": 35,
-     "ifOnly": {
-      "1015": 12.9,
-      "2077": 28.3
-     },
-     "bothOffered": 0.024
     },
     {
      "style": "fighter",
@@ -50839,7 +47105,7 @@
      "rare": [],
      "synergy": 7,
      "synergyLow": 7,
-     "synergySim": 20,
+     "synergySim": 21,
      "ifOnly": {
       "1206": -10.8,
       "1332": -2.3
@@ -50887,9 +47153,9 @@
       3124,
       3115
      ],
-     "synergy": 29,
-     "synergyLow": 29,
-     "synergySim": 98,
+     "synergy": 26,
+     "synergyLow": 26,
+     "synergySim": 86,
      "ifOnly": {
       "1205": -48.7,
       "1129": -19.7
@@ -51031,99 +47297,6 @@
     ]
    },
    "styles": [
-    {
-     "style": "combo",
-     "combo": [
-      1205,
-      2018
-     ],
-     "items": [
-      3020,
-      3004,
-      6653,
-      2503,
-      3135,
-      4645
-     ],
-     "augments": [
-      1205,
-      2018,
-      1349,
-      2127
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -8.7,
-     "best": -2.2,
-     "bestLow": -4.5,
-     "wins": 0.017,
-     "verdict": "close",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 9,
-     "synergyLow": 9,
-     "synergySim": 26,
-     "ifOnly": {
-      "1205": 3.1,
-      "2018": -6.2
-     },
-     "bothOffered": 0.061
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1129,
-      1054
-     ],
-     "items": [
-      3020,
-      6653,
-      2503,
-      3135,
-      4645,
-      3115
-     ],
-     "augments": [
-      1129,
-      1054,
-      2127,
-      1335
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -34.3,
-     "best": -28.9,
-     "bestLow": -29.6,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 4,
-     "synergyLow": 4,
-     "synergySim": 12,
-     "ifOnly": {
-      "1129": -11.2,
-      "1054": -10.5
-     },
-     "bothOffered": 0.041
-    },
     {
      "style": "fighter",
      "items": [
@@ -51339,100 +47512,6 @@
     ]
    },
    "styles": [
-    {
-     "style": "combo",
-     "combo": [
-      1004,
-      1113
-     ],
-     "items": [
-      3020,
-      3003,
-      3089,
-      6655,
-      3135,
-      4645
-     ],
-     "augments": [
-      1004,
-      1113,
-      1048,
-      1030
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Might"
-     ],
-     "mean": -6.2,
-     "best": 2.3,
-     "bestLow": 1.4,
-     "wins": 0.183,
-     "verdict": "close",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 15,
-     "synergyLow": 14,
-     "synergySim": 45,
-     "ifOnly": {
-      "1004": -28.5,
-      "1113": -6.9
-     },
-     "bothOffered": 0.042
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1205,
-      1180
-     ],
-     "items": [
-      3020,
-      3004,
-      3089,
-      2503,
-      3135,
-      4645
-     ],
-     "augments": [
-      1205,
-      1180,
-      1113,
-      1004
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Might"
-     ],
-     "mean": -43.5,
-     "best": -33.5,
-     "bestLow": -35.7,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 21,
-     "synergyLow": 20,
-     "synergySim": 66,
-     "ifOnly": {
-      "1205": -42.8,
-      "1180": -35.6
-     },
-     "bothOffered": 0.057
-    },
     {
      "style": "fighter",
      "items": [
@@ -51689,60 +47768,14 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 6,
-     "synergyLow": 5,
-     "synergySim": 16,
+     "synergy": 9,
+     "synergyLow": 8,
+     "synergySim": 25,
      "ifOnly": {
       "1004": -0.3,
       "1113": -0.9
      },
      "bothOffered": 0.035
-    },
-    {
-     "style": "combo",
-     "combo": [
-      1205,
-      1030
-     ],
-     "items": [
-      3020,
-      6653,
-      2503,
-      3135,
-      3004,
-      4645
-     ],
-     "augments": [
-      1205,
-      1030,
-      1004,
-      1113
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -11.3,
-     "best": -6.1,
-     "bestLow": -6.8,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "theme unused"
-     ],
-     "cues": [
-      "tanky"
-     ],
-     "usual": false,
-     "rare": [],
-     "synergy": 12,
-     "synergyLow": 12,
-     "synergySim": 35,
-     "ifOnly": {
-      "1205": 6.9,
-      "1030": -8.9
-     },
-     "bothOffered": 0.038
     },
     {
      "style": "tank",
@@ -52007,9 +48040,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 5,
-     "synergyLow": 4,
-     "synergySim": 13,
+     "synergy": 0,
+     "synergyLow": 0,
+     "synergySim": 1,
      "ifOnly": {
       "3060": 3.6,
       "1349": 3.8
@@ -52052,9 +48085,9 @@
      ],
      "usual": false,
      "rare": [],
-     "synergy": 15,
-     "synergyLow": 15,
-     "synergySim": 47,
+     "synergy": 4,
+     "synergyLow": 3,
+     "synergySim": 10,
      "ifOnly": {
       "1205": -7.6,
       "1030": 3.2
