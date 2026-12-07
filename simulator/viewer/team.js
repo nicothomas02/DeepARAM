@@ -456,6 +456,16 @@
   $("randomFoes").addEventListener("click", () => { if (meta) { randomTeam("foes"); render(); } });
   // Random (2026-12-05, the Simulator's Fight tab): both lineups at once, at the size the preset set.
   $("randomBoth").addEventListener("click", () => { if (meta) { randomTeam("allies"); randomTeam("foes"); render(); run(); } });
+  // The site's Fight tab has its own Random at the top (components/SimFight.tsx, 2026-12-07): it does the same here.
+  window.addEventListener("message", (e) => {
+    if (e.origin === location.origin && e.data && e.data.type === "deeparam-sim-random") $("randomBoth").click();
+  });
+  // The gear menu (Patch, Fight, Most popular teams, How it works) closes on a click outside it, on Escape and once
+  // Most popular teams starts a fight.
+  const setMenu = /** @type {HTMLDetailsElement} */ (document.getElementById("setMenu"));
+  document.addEventListener("click", (e) => { if (setMenu.open && !setMenu.contains(/** @type {Node} */ (e.target))) setMenu.open = false; });
+  setMenu.addEventListener("keydown", (e) => { if (e.key === "Escape" && setMenu.open) { setMenu.open = false; setMenu.querySelector("summary")?.focus(); } });
+  $("popularTeams").addEventListener("click", () => { setMenu.open = false; });
   for (const [id, side] of /** @type {const} */ ([["allySize", "allies"], ["foeSize", "foes"]])) {
     const sel = $(id);
     if (!sel) continue;

@@ -195,7 +195,6 @@
  "Sign in to send builds to The Kitchen.": "The Kitchen에 빌드를 보내려면 로그인하세요.",
  "Silver": "실버",
  "Simulate": "시뮬레이션",
- "Simulate the fight": "전투 시뮬레이션",
  "Simulated best build": "시뮬레이션 최고 빌드",
  "Simulated best build (PBE patch)": "시뮬레이션 최고 빌드(PBE 패치)",
  "Simulating 2,000 fights…": "전투 2,000회 시뮬레이션 중…",
@@ -331,5 +330,9 @@
  "Health left": "남은 체력",
  "Pick both teams. They start as the lineups seen most often in real games, built from the champions most often played together; Random and Randomize fill them with random champions. Each champion starts with its most popular build; open a champion's build to change it. All the champions fight one teamfight together: every kit casts, attacks, heals, shields and crowd-controls the real champions on the other side, and the fight ends when a team is down or running away. Summoner spells aren't simulated. Each matchup runs 300 times, and the replay shows a typical one.": "두 팀을 고르세요. 실제 게임에서 가장 자주 보이는 조합, 즉 가장 자주 함께 플레이되는 챔피언들로 시작합니다. 무작위 버튼은 무작위 챔피언으로 채웁니다. 각 챔피언은 가장 인기 있는 빌드로 시작하며, 챔피언의 빌드를 열어 바꿀 수 있습니다. 모든 챔피언이 하나의 한타를 함께 싸웁니다. 모든 키트가 스킬을 쓰고, 공격하고, 회복하고, 보호막을 씌우고, 상대편의 실제 챔피언에게 군중 제어를 걸며, 한 팀이 쓰러지거나 도망치면 전투가 끝납니다. 소환사 주문은 시뮬레이션하지 않습니다. 각 대결은 300번 실행되며, 리플레이는 그중 전형적인 하나를 보여 줍니다.",
  "The simulator is in beta: an experiment whose results can shift as the model changes. This is one typical fight of the ones simulated, with every champion's whole kit acting at once; summoner spells aren't simulated. The champion sounds and icons belong to Riot Games. This project isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing League of Legends.": "시뮬레이터는 베타 버전입니다. 모델이 바뀌면 결과도 달라질 수 있는 실험입니다. 이것은 시뮬레이션된 전투 중 전형적인 하나로, 모든 챔피언의 키트 전체가 동시에 작동합니다. 소환사 주문은 시뮬레이션하지 않습니다. 챔피언 사운드와 아이콘은 Riot Games의 소유입니다. 이 프로젝트는 Riot Games의 보증을 받지 않았으며, Riot Games 또는 League of Legends의 제작이나 관리에 공식적으로 관여하는 누구의 견해나 의견도 반영하지 않습니다.",
- "The simulator is in beta: an experiment whose results can shift as the model changes. This is one typical fight of the ones simulated, with every champion's whole kit acting at once; summoner spells aren't simulated. The map, champion models, animations, sounds and icons belong to Riot Games. This project isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing League of Legends.": "시뮬레이터는 베타 버전입니다. 모델이 바뀌면 결과도 달라질 수 있는 실험입니다. 이것은 시뮬레이션된 전투 중 전형적인 하나로, 모든 챔피언의 키트 전체가 동시에 작동합니다. 소환사 주문은 시뮬레이션하지 않습니다. 맵과 챔피언 모델, 애니메이션, 사운드, 아이콘은 Riot Games의 소유입니다. 이 프로젝트는 Riot Games의 보증을 받지 않았으며, Riot Games 또는 League of Legends의 제작이나 관리에 공식적으로 관여하는 누구의 견해나 의견도 반영하지 않습니다."
+ "The simulator is in beta: an experiment whose results can shift as the model changes. This is one typical fight of the ones simulated, with every champion's whole kit acting at once; summoner spells aren't simulated. The map, champion models, animations, sounds and icons belong to Riot Games. This project isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing League of Legends.": "시뮬레이터는 베타 버전입니다. 모델이 바뀌면 결과도 달라질 수 있는 실험입니다. 이것은 시뮬레이션된 전투 중 전형적인 하나로, 모든 챔피언의 키트 전체가 동시에 작동합니다. 소환사 주문은 시뮬레이션하지 않습니다. 맵과 챔피언 모델, 애니메이션, 사운드, 아이콘은 Riot Games의 소유입니다. 이 프로젝트는 Riot Games의 보증을 받지 않았으며, Riot Games 또는 League of Legends의 제작이나 관리에 공식적으로 관여하는 누구의 견해나 의견도 반영하지 않습니다.",
+ "Settings": "설정",
+ "Fight to the ace": "전멸할 때까지 싸우기",
+ "Both": "둘 다",
+ "Sound": "소리"
 }

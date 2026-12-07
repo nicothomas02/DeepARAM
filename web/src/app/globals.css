@@ -5973,12 +5973,6 @@ html[dir="rtl"] .rank-v {
 .kitchen-sub p { margin: 0; }
 .kitchen-sub-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 
-/* "Performance mode" above the Simulator's 1v1 replay: on, the 2D replay; off, the 3D one. */
-.sim-view-switch {
-  display: flex;
-  justify-content: flex-end;
-  margin: 0;
-}
 
 /* My Stats on the account page */
 .my-stats {
@@ -7448,10 +7442,92 @@ html[data-view="detailed"] .wr-ci {
   color: var(--accent);
 }
 
-/* Simulator > Fight (components/SimFight.tsx): the size presets above the fight. */
+/* Simulator > Fight (components/SimFight.tsx): one bar above the fight with the size presets, Random (runs a
+   random fight at once) and the Performance mode switch (on, the 2D replay; off, the 3D one). */
+.sim-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
 .sim-sizes {
   display: inline-flex;
-  margin-bottom: 0.75rem;
+}
+/* The picked size (role="radio" buttons use aria-checked, which the shared .seg styles don't cover). */
+.seg.sim-sizes button[aria-checked="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px rgb(var(--accent-rgb) / 40%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.sim-sizes button {
+  min-width: 2.75rem;
+}
+.sim-random,
+.sim-lite {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 36px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sim-random {
+  border: 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+  transition: filter 0.15s;
+}
+.sim-random:hover {
+  filter: brightness(1.08);
+}
+.sim-random:active {
+  filter: brightness(0.95);
+}
+.sim-lite {
+  margin-left: auto;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 500;
+}
+.sim-lite:hover {
+  border-color: var(--accent);
+  color: var(--fg);
+}
+.sim-lite[aria-checked="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+/* Narrow phones (344px): the sizes, Random and the switch still share one line. */
+@media (max-width: 400px) {
+  .sim-bar {
+    gap: 0.4rem;
+  }
+  .sim-sizes button {
+    min-width: 0;
+    padding: 0 0.45rem;
+  }
+  .sim-random {
+    padding: 0 0.75rem;
+  }
+}
+/* Phones: the switch shows its icon only (its name stays in aria-label and the tooltip). */
+@media (max-width: 560px) {
+  .sim-lite {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+  .sim-lite-text {
+    display: none;
+  }
 }
 /* The team presets: the replay of the fight team.html sends (true 5v5), above the team page. */
 .sim-team-replay {
