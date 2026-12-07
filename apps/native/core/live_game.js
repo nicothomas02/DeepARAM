@@ -92,9 +92,13 @@ function liveKey(data) {
 //   prediction_miss/component_not_in_path: the same for a component or starter (an item that builds into another):
 //     kept apart so starters and parts (Guardian's Orb, Tear, Cloth Armor) don't read as build misses (2026-12-07:
 //     17 of 29 misses were components).
+//   Quest rewards (Wooglet's Witchcap 8002...) are never flagged: the augment grants them.
 //   Every flag carries the augments taken so far (the screen readers' picks), so a miss can be checked against them.
 //   new_situation/unseen_item: an item (yours or an enemy's) the site's item data does not know.
 // read_conflict flags come from the screen readers (HUD icon against the marked pick), not from here.
+// Quest rewards are granted by an augment, never bought (build-engine.ts QUEST_REWARDS, build_path.cpp quest_reward):
+// Akali 12-07 flagged Wooglet's Witchcap 8002 as off-path because the plan never saw the augment.
+const QUEST_REWARD_ITEMS = new Set(Object.values(globalThis.DeepEngine?.QUEST_REWARDS ?? { 2141: 6668, 1361: 3069, 1156: 8002 }));
 let __flags;
 function flagsReset() { __flags = { items: null, planned: new Set(), plannedPath: [], seen: new Set(), parts: __flags?.parts }; }
 flagsReset();
@@ -120,7 +124,7 @@ function liveFlags(g, plan, recipes, t, taken) {
   const mine = g.items.map(id);
   if (__flags.items) {
     for (const i of mine) {
-      if (__flags.items.includes(i) || i === id(g.trinket ?? -1)) continue;
+      if (__flags.items.includes(i) || i === id(g.trinket ?? -1) || QUEST_REWARD_ITEMS.has(i % 10000)) continue;
       if (!known(i)) add("new_situation", "unseen_item", i, { seen: i });
       else if (__flags.planned.size && !__flags.planned.has(i))
         add("prediction_miss", __flags.parts?.has(i) ? "component_not_in_path" : "item_not_in_path", i, { expected: [...__flags.plannedPath], seen: i });

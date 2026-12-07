@@ -120,6 +120,11 @@ int main() {
     auto fc = host.eval_json("liveFlags(liveGame(live,3.5,[],null), pl, rec, 3.5, [1022, 3131]).map((f) => f.what + ':' + f.seen + ':' + f.augments.join('/'))", &err);
     CHECK(fc && *fc == R"(["component_not_in_path:1001:1022/3131"])");
     if (fc) std::fprintf(stderr, "%s\n", fc->c_str());
+    // a quest reward (Wooglet's Witchcap 228002, granted by its augment) is never a miss, augments read or not
+    CHECK(host.eval_json("(live.allPlayers[0].items.push({slot:5,itemID:228002}), 0)", &err));
+    auto fq = host.eval_json("liveFlags(liveGame(live,3.7,[],null), pl, rec, 3.7, []).length", &err);
+    CHECK(fq && *fq == "0");
+    CHECK(host.eval_json("(live.allPlayers[0].items.pop(), 0)", &err));
     // the trinket slot (Mayhem's Poro-Snax, 220013) is never flagged, mine or an enemy's; a Mayhem copy of a known item
     // (223031) is that item; an id whose base isn't an item is flagged whole, not as its last four digits
     CHECK(host.eval_json("(live.allPlayers[0].items.push({slot:6,itemID:220013},{slot:5,itemID:223031},{slot:1,itemID:229999}),"
