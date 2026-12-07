@@ -5,7 +5,7 @@ import type { QuickBuild } from "@/lib/quick-build";
 import { critSellOrder } from "@/lib/crit-sell";
 
 export function overlayChampion(
-  { id, name, skills, ranks, spells, spellWhy, start, items, rest, full, later, laterSlots, situational, rush, swaps, augments, builds, archmage, augmentSkills, augmentStarts, richStarts, typeShare, styleShare, critShare, bought }: QuickBuild,
+  { id, name, skills, ranks, spells, spellWhy, start, items, rest, full, later, laterSlots, situational, rush, swaps, augments, builds, archmage, augmentSkills, augmentStarts, richStarts, typeShare, styleShare, critShare, bought, itemScores }: QuickBuild,
   { destiny, destinySim }: { destiny: Named | null; destinySim?: OverlayChamp["destinySim"] },
 ) {
   return {
@@ -51,6 +51,8 @@ export function overlayChampion(
     ...(critSellOrder(id).length ? { critSell: critSellOrder(id) } : {}),
     // The champion's own legendaries with 1,000+ games, most bought first: a build switch re-plans from these only.
     ...(bought?.length ? { bought } : {}),
+    // Each item's DeepScore on this champion, by id: the apps' ranked next-item list shows it (Nico 2026-12-07).
+    ...(itemScores && Object.keys(itemScores).length ? { itemScores } : {}),
     // The champion's Weapon of Destiny item vs usual enemies (simulator; real games where it has none): the build
     // engine makes it the first legendary once Weapon of Destiny is taken.
     destiny,
