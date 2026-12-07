@@ -68,8 +68,13 @@
   .do { font-size: 20px; font-weight: 700; margin: 4px 0 8px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .do.gold { color: var(--gold); } .do.blue { color: var(--accent); } .do .ii { width: 28px; height: 28px; }
   .cue.more { font-size: 13px; font-weight: 600; opacity: .6; }
-  .cue.rank { gap: 8px 14px; flex-wrap: wrap; font-weight: 500; font-size: 16px; margin-top: 12px; } .cue.rank .ii { width: 30px; height: 30px; } .cue.rank .rk { display: inline-flex; align-items: center; gap: 4px; opacity: .8; }
-  .cue.rank .rk.top { opacity: 1; color: var(--gold); font-weight: 700; } .cue.rank b { font-size: .8em; min-width: 1.2em; text-align: center; border-radius: 50%; background: var(--raised, #1a2028); }
+  .rank { margin-top: 12px; } .rankh { color: var(--muted); font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+  .rank ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .rank .rk { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; opacity: .85; } .rank .ii { width: 28px; height: 28px; }
+  .rank .rk .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rank .tg { font-style: normal; font-size: 12px; font-weight: 700; color: var(--good); padding: 1px 8px; border-radius: 999px; background: rgb(76 201 139 / .12); }
+  .rank .tg.pl { color: var(--gold); background: rgb(224 180 92 / .12); }
+  .rank .rk.top { opacity: 1; color: var(--gold); font-weight: 700; } .rank b { font-size: .8em; min-width: 1.2em; text-align: center; border-radius: 50%; background: var(--raised, #1a2028); }
   .cue.gold { color: var(--gold); } .cue.blue { color: var(--accent); } .cue.green { color: var(--good); } .cue.red { color: var(--bad); }
   .cue.sm { font-size: 13px; margin-top: 2px; }
   .cue .key.inl { font-size: 17px; min-width: 28px; height: 28px; border-radius: 8px; }
@@ -1319,15 +1324,14 @@
     // Extras: never an item already in the path, nor one that only replaces something you own (no item twice on screen).
     const inPath = new Set(shown.map((x) => itemId(x.it.icon ?? "") % 10000));
     const ownedNames = new Set((k?.recipes ? game.items.map((i) => k.recipes[i % 10000]?.[0]) : []).filter(Boolean));
-    // An option under the path (Nico 2026-11-27: easy to decide between it and the item it would replace): the option,
-    // a swap arrow, the path item it replaces (faded), and its one-word situation. Reasons on hover.
-    const opts = p.pointers.filter((x) => x.item?.icon && !inPath.has(itemId(x.item.icon) % 10000) && !(x.replaces?.name && ownedNames.has(x.replaces.name)))
-      .map((x) => `${tipImg(x.item, `${x.why ?? ""}${x.replaces?.name ? `\nOption: take it instead of ${x.replaces.name}` : ""}`)}${x.replaces?.icon ? ` ${ico("swap")} <img class="ii fade" src="${src(x.replaces.icon)}" alt="" title="${esc(`Keep ${x.replaces.name} if this game doesn't call for it`)}" data-drop>` : ""}${x.label ? ` ${esc(x.label)}` : ""}`).join("");
     // Breakpoints (engine 1.4.0+): a stat threshold you've just passed, as an icon, an arrow and the stat.
     /** @param {CompBreakpoint} b */
     const bpIcon = (b) => b.kind === "augment" ? augIco(b.id) : itemImg(b.id);
     // Not for an item already in the path (penSecond moves pen there itself, labelled "Vs MR" or "Vs armor").
-    const bps = (p.breakpoints ?? []).filter((b) => b.passed && !(b.kind === "item" && inPath.has(b.id))).slice(0, 2).map((b) => `<div class="cue green" title="${esc(`${b.why} (estimated, simulator math)`)}">${bpIcon(b)} Vs ${b.stat === "mr" ? "MR" : b.stat === "hp" ? "HP" : "armor"}</div>`);
+    const vsLabel = (/** @type {CompBreakpoint} */ b) => `Vs ${b.stat === "mr" ? "MR" : b.stat === "hp" ? "HP" : "armor"}`;
+    // item breakpoints join the next-item list below with their "Vs" tag (Nico 2026-12-07: "move situational items
+    // (vs) there rather than being separate list"); augment breakpoints stay cues
+    const bps = (p.breakpoints ?? []).filter((b) => b.passed && b.kind === "augment").slice(0, 2).map((b) => `<div class="cue green" title="${esc(`${b.why} (estimated, simulator math)`)}">${bpIcon(b)} Vs ${b.stat === "mr" ? "MR" : b.stat === "hp" ? "HP" : "armor"}</div>`);
     const changed = notePathChange(/** @type {CompGame} */ (game), getTaken(game), p.path.map((x) => itemId(/** @type {string} */ (x.icon)) % 10000).filter((i) => !owned.has(i) && !bootIds.has(i)), owned);
     // Every option for the next item, most recommended first (Nico 2026-12-07: "all options for next item in order of
     // most recommended first"; 2026-12-06 "options without priority ranked"), under the full projected path:
@@ -1351,18 +1355,28 @@
       addOpt(p.next[0]);
       for (const x of p.nextAlts ?? []) addOpt(x);
       for (const x of p.pointers ?? []) addOpt(x.item);
+      for (const b of p.breakpoints ?? []) if (b.passed && b.kind === "item" && k?.recipes?.[b.id % 10000]) addOpt({ name: k.recipes[b.id % 10000][0], icon: `${iconPrefix ?? ""}${b.id < 10000 ? 220000 + b.id : b.id}.png` });
       const champRow = /** @type {any} */ (champ);
       // in the site's own order for this champion (its later items), not raw DeepScore: a rare item's high score
       // on a few games would otherwise jump ahead (Infinity Edge on AP Akali in the preview)
       for (const x of champRow?.later ?? []) addOpt(x);
     }
-    const nextRow = nextRanked.length >= 2 ? `<div class="cue rank" title="Options for your next item, most recommended first: ${esc(nextRanked.map((x, j) => `${j + 1}. ${x.name}`).join("  "))}">${nextRanked.map((x, j) => `<span class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${x.name}${j === 0 ? " (the build's next item)" : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop>${esc(x.name)}</span>`).join("")}</div>` : "";
+    // Why each option is there, as a short tag: "Planned" for the build's next item, the situation for a lit
+    // situational item or a passed breakpoint ("Vs armor"), nothing for the champion's usual later items.
+    /** @type {Map<number, { tag: string, why: string }>} */
+    const tags = new Map();
+    for (const x of p.pointers ?? []) if (x.item?.icon) tags.set(itemId(x.item.icon) % 10000, { tag: x.label || "This game", why: String(x.why ?? "") });
+    for (const b of p.breakpoints ?? []) if (b.passed && b.kind === "item") tags.set(b.id % 10000, { tag: vsLabel(b), why: `${b.why} (estimated, simulator math)` });
+    const rankLine = (/** @type {CompNamed} */ x, /** @type {number} */ j) => {
+      const t = j === 0 ? { tag: "Planned", why: "The build's next item" } : tags.get(itemId(x.icon ?? "") % 10000);
+      return `<li class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${x.name}${t?.why ? `: ${t.why}` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop><span class="nm">${esc(x.name)}</span>${t ? `<em class="tg${j ? "" : " pl"}">${esc(t.tag)}</em>` : ""}</li>`;
+    };
+    const nextRow = nextRanked.length >= 2 ? `<div class="rank"><div class="rankh" title="Every item you could buy next, best first. 1 is the build's plan; a tag says what this game calls for.">Next item, best first</div><ol>${nextRanked.map(rankLine).join("")}</ol></div>` : "";
     logShown("ranked", { next: nextRanked.map((x) => itemId(x.icon ?? "")), taken: getTaken(game) });
     // the cues under the path, most important first (rankCues shows two)
     const cues = [
       changed,
       p.switched ? `<div class="cue gold"${p.switched.because ? ` title="For ${esc(p.switched.because)}"` : ""}>${ico("swap")} ${esc(p.switched.style)}</div>` : "",
-      opts ? `<div class="cue gold">${opts}</div>` : "",
       ...bps,
       // slotFirst: Weapon of Destiny, King Me and Ornn upgrade the first Legendary in slots 1-6.
       // masterworkOrder (Ornn, levels 13-17): teammates in the order to forge their Masterwork for (projected)
