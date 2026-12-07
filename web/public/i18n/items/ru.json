@@ -106,7 +106,7 @@
  "AD": "AD",
  "AP": "AP",
  "boost among finished builds": "прирост среди завершённых сборок",
- "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "Прирост среди завершённых сборок сравнивает предмет с другими завершёнными сборками его чемпионов, поэтому чемпион, чьи завершённые игры просто идут лучше или хуже, не идёт ему в плюс или минус. По этому показателю {n}-й из {total} легендарных предметов.",
+ "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items by this boost.": "Прирост среди завершённых сборок сравнивает предмет с другими завершёнными сборками его чемпионов, поэтому чемпион, чьи завершённые игры просто идут лучше или хуже, не идёт ему в плюс или минус. По этому показателю {n}-й из {total} легендарных предметов.",
  "What it's built for": "Для чего его собирают",
  "#{rank} of {of}": "№{rank} из {of}",
  "{v} alive": "{v} в живых",

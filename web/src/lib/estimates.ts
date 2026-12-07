@@ -227,3 +227,6 @@ export const augmentSpread = (id: number) => augmentSpreads().augments.get(id) ?
 
 // A champion's augment reliance comes from its real augment win rates now (lib/augment-reliance.ts).
 
+
+/** How likely each of the four augment selections is to be of each rarity (fitted from real games). */
+export const rarityByStage = () => data()?.rarity_odds?.by_stage ?? [];

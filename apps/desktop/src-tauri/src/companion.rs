@@ -45,6 +45,8 @@ const LIVE: &str = "https://127.0.0.1:2999/liveclientdata/allgamedata";
 const PLAYERS: &str = "https://127.0.0.1:2999/liveclientdata/playerlist";
 /// How often the client is looked at during a game: the scoreboard check in live_game keeps changes within a second.
 const POLL_IN_GAME: Duration = Duration::from_secs(1);
+/// How many polls of the end-of-game screen (POLL apart, about 30 s) ask for its stats before giving up.
+const EOG_TRIES: u8 = 10;
 #[cfg(windows)]
 const LOCKFILES: &[&str] = &[r"C:\Riot Games\League of Legends\lockfile", r"D:\Riot Games\League of Legends\lockfile"];
 #[cfg(not(windows))]
@@ -75,6 +77,9 @@ pub struct State {
     live_seen: bool,
     /// The last loading-screen teams sent, so the view is only redrawn when they change.
     loading_sent: String,
+    /// End-of-game stats not read yet: the client can answer the first ask on its end-of-game screen with nothing
+    /// (Qiyana 2026-12-07, game 5693644491: no eog.json), so it's asked again on later polls of that screen.
+    eog_tries: u8,
 }
 
 /// Each player's champion, steady for the whole game (unusual kits audit 2026-12-05): Live Client Data reports a
@@ -834,7 +839,9 @@ pub fn watch(app: AppHandle) {
             {
                 let state = app.state::<Shared>();
                 let mut s = state.lock().unwrap();
-                if s.phase != phase {
+                // the end-of-game stats are asked for again (a few times) while the end-of-game screen is up
+                let eog_retry = phase == "EndOfGame" && s.phase == phase && s.eog_tries > 0;
+                if s.phase != phase || eog_retry {
                     // The game ended but no review is coming yet (it needs the overlay, and games of 5 minutes or
                     // more): don't leave the in-game panel up as if the game were still on.
                     let ended = s.phase == "InProgress"
@@ -870,9 +877,18 @@ pub fn watch(app: AppHandle) {
                         s.placed = false;
                         s.result = None;
                     }
-                    if phase == "EndOfGame" && mayhem {
+                    if phase != "EndOfGame" {
+                        s.eog_tries = 0;
+                    } else if !eog_retry && mayhem {
+                        s.eog_tries = EOG_TRIES;
+                    }
+                    if phase == "EndOfGame" && s.eog_tries > 0 {
+                        s.eog_tries -= 1;
                         drop(s);
                         let block = c.get("/lol-end-of-game/v1/eog-stats-block");
+                        if block.is_some() {
+                            app.state::<Shared>().lock().unwrap().eog_tries = 0;
+                        }
                         if let Some(b) = block.as_ref() {
                             crate::phone::game_ended(&app, b);
                         }

@@ -168,7 +168,8 @@ button:hover, select:hover { background: var(--accent-soft); border-color: var(-
 .bar .fill { height: 8px; border-radius: 4px; background: var(--panel-2); overflow: hidden; }
 .bar .fill i { display: block; height: 100%; border-radius: 4px; }
 .bar b { text-align: right; font: 500 13px var(--mono); font-variant-numeric: tabular-nums; }
-.note { color: var(--muted); font-size: 12px; max-width: 75ch; }
+/* 14px: the site's smallest text for reading (sweep 2026-12-06: the disclaimer under the replay was 12px). */
+.note { color: var(--muted); font-size: 14px; max-width: 75ch; }
 .note a { color: var(--fg); text-decoration: underline; text-underline-offset: 2px; }
 /* Simulation settings */
 .sim { display: grid; gap: 14px; }
@@ -237,6 +238,8 @@ fieldset.wide { grid-column: 1 / -1; }
 /* The true 5v5 (?team=N, the Fight tab's 2v2 to 5v5 presets): team.html on the same page picks the teams and sends
    the fight, so this page shows only the arena, the track and every champion's damage so far. */
 html:not(.team-mode) .team-only { display: none !important; }
+/* Team mode sits right above the team page (team.html) on the Fight tab: no tall gap between the two. */
+html.team-mode .wrap { padding-bottom: 12px; }
 html.team-mode .solo-only, html.team-mode .picker, html.team-mode #abilities, html.team-mode .clip, html.team-mode #sim { display: none !important; }
 html.team-mode .results-grid { grid-template-columns: minmax(0, 1fr); }
 </style>

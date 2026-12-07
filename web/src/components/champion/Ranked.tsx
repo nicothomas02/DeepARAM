@@ -1,8 +1,11 @@
 /* eslint-disable @next/next/no-img-element -- small local icons */
-import { Name, NameWords, T, TH } from "@/components/I18n";
+import { NameWords, T, TH } from "@/components/I18n";
 import type { Rated } from "@/lib/champion-page";
 import WinRate from "@/components/WinRate";
 import { DeepScoreInline } from "@/components/DeepScore";
+import { Mark } from "@/components/TipButton";
+import TooFew from "@/components/champion/TooFew";
+import { sampleLevel } from "@/lib/stats";
 
 // Champion page building blocks: a panel with a title and row count, a header row, and ranked rows whose
 // numbers sit in fixed columns (value on top, its label below). Rows past the first few hide behind a
@@ -43,12 +46,14 @@ export function Panel({
 export function Head({
   what,
   cols = ["Win rate", "Pick rate", "Win rate boost"],
+  className,
 }: {
   what: string;
   cols?: string[];
+  className?: string;
 }) {
   return (
-    <div className="cp-th" data-cols={cols.length}>
+    <div className={className ? `cp-th ${className}` : "cp-th"} data-cols={cols.length}>
       <span>
         <T ns={NS}>Rank</T>
       </span>
@@ -70,16 +75,23 @@ export function Row({
   children,
   cells,
   className,
+  pick,
 }: {
   rank: number;
   cols?: number;
   children: React.ReactNode;
   cells: React.ReactNode;
   className?: string;
+  /** The row the build at the top uses (its spell pair, its skill order): highlighted, with a star by its rank. */
+  pick?: boolean;
 }) {
+  const cls = ["cp-row", className, pick && "cp-row-pick"].filter(Boolean).join(" ");
   return (
-    <div className={className ? `cp-row ${className}` : "cp-row"} data-cols={cols}>
-      <span className="cp-rk">#{rank}</span>
+    <div className={cls} data-cols={cols}>
+      <span className="cp-rk">
+        #{rank}
+        {pick && <PickMark />}
+      </span>
       <div className="cp-what">{children}</div>
       {cells}
     </div>
@@ -137,6 +149,24 @@ export function RatedCells({
   );
 }
 
+/** A skill order's numbers. The orders come from the players in recorded lobbies (lib/skill-orders.ts), tens of games
+ *  each, so under 10 games the win rate and its boost show "≈" (too few to tell) instead of a red or green gap. */
+export function SkillCells({ r }: { r: Rated & { games?: number } }) {
+  if (sampleLevel(r.games, r.winRate) !== "none") return <RatedCells r={r} />;
+  return (
+    <>
+      <Cell value={<TooFew n={r.games ?? 0} />} label="Win rate" />
+      <Cell value={pct(r.pickRate)} label="Pick rate" />
+      <Cell value={<TooFew n={r.games ?? 0} />} label="Win rate boost" />
+    </>
+  );
+}
+
+/** The star on a table's row that the build at the top already uses (the table's row is highlighted, .cp-row-pick). */
+export function PickMark() {
+  return <Mark kind="recommended" parts={[{ t: "In the build" }]} />;
+}
+
 export function ItemIcon({
   id,
   info,
@@ -182,9 +212,9 @@ export function ItemName({
 }) {
   return (
     <span className="cp-name">
-      <Name kind="items" id={id}>
+      <NameWords kind="items" id={id}>
         {info[id]?.name ?? ""}
-      </Name>
+      </NameWords>
     </span>
   );
 }

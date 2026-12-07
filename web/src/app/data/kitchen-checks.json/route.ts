@@ -10,8 +10,12 @@ type Problem = { build?: string; kind?: string; augment?: string; augments?: num
 
 export function GET() {
   const builds: Record<string, { augments: { id: number | null; name: string }[] }> = {};
+  // Only augments the build still lists: findings.json can lag an edited special (sweep 2026-12-06: Bloodlust Is
+  // Healthcare's note named Critical Healing, no longer on the build).
+  const listed = new Map((readRepoJson<{ builds?: { id: string; augments?: string[] }[] }>("data/cook-builds/builds.json")?.builds ?? []).map((b) => [b.id, new Set(b.augments ?? [])]));
   for (const p of readRepoJson<{ kitchen?: Problem[] }>("data/checks/findings.json")?.kitchen ?? []) {
     if (p.kind !== "pool" || !p.build || !p.augment) continue;
+    if (listed.has(p.build) && !listed.get(p.build)!.has(p.augment)) continue;
     const why = p.why ?? (p.test?.startsWith("There are no stats") ? "no_data" : "unseen");
     if (why === "no_data") continue;
     (builds[p.build] ??= { augments: [] }).augments.push({ id: p.augments?.[0] ?? null, name: p.augment });
