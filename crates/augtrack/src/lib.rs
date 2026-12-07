@@ -876,13 +876,16 @@ impl Tracker {
         if !round.contains(&shown) {
             return;
         }
-        // only the newest pick can be this round's (an earlier round's card read again must stay)
+        // a HUD slot with no pick fills first: rounds opened back to back share the 90 s card window, so the round
+        // before's pick is among "this round's" cards (Yuumi 2026-12-07: level 15's second round, missed, replaced
+        // the first round's pick). Only then can the newest pick be a wrong mark of this round (an earlier round's
+        // card read again must stay).
         let last = self.picked.len().checked_sub(1);
-        let replaced = if let Some(p) = last.filter(|&p| round.contains(&self.picked[p])) {
-            Some(std::mem::replace(&mut self.picked[p], shown))
-        } else if self.picked.len() < filled {
+        let replaced = if self.picked.len() < filled {
             self.picked.push(shown);
             None
+        } else if let Some(p) = last.filter(|&p| round.contains(&self.picked[p])) {
+            Some(std::mem::replace(&mut self.picked[p], shown))
         } else {
             return;
         };

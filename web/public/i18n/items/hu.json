@@ -106,7 +106,7 @@
  "AD": "AD",
  "AP": "AP",
  "boost among finished builds": "előny a befejezett buildek között",
- "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "A befejezett buildek közötti előny a tárgyat a hőseinek többi befejezett buildjével veti össze, így egy hős, akinek a befejezett meccsei egyszerűen jobban vagy rosszabbul mennek, nem számít mellette vagy ellene. Eszerint {n}. a {total} legendás tárgy közül.",
+ "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items by this boost.": "A befejezett buildek közötti előny a tárgyat a hőseinek többi befejezett buildjével veti össze, így egy hős, akinek a befejezett meccsei egyszerűen jobban vagy rosszabbul mennek, nem számít mellette vagy ellene. Eszerint {n}. a {total} legendás tárgy közül.",
  "What it's built for": "Mire építik",
  "#{rank} of {of}": "{of}/{rank}.",
  "{v} alive": "{v} életben",
