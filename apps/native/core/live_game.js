@@ -87,14 +87,25 @@ function liveKey(data) {
 // Situations the test set has not seen, for the test-case miner (DeepARAM-PC tools/replay/mine.py overlay_flags,
 // Nico 2026-11-29: catch new cases in game instead of reporting them by hand). Cheap: one comparison of this tick's
 // game against the last plan, run only when the overlay re-plans. Each flag counts once per game.
-//   prediction_miss/item_not_in_path: you bought an item that is neither in the plan's path nor part of one.
+//   prediction_miss/item_not_in_path: you bought a finished item that is neither in the plan's path, among its
+//     options (next-item alternatives, situational options, swaps) nor part of one of those.
+//   prediction_miss/component_not_in_path: the same for a component or starter (an item that builds into another):
+//     kept apart so starters and parts (Guardian's Orb, Tear, Cloth Armor) don't read as build misses (2026-12-07:
+//     17 of 29 misses were components).
+//   Every flag carries the augments taken so far (the screen readers' picks), so a miss can be checked against them.
 //   new_situation/unseen_item: an item (yours or an enemy's) the site's item data does not know.
 // read_conflict flags come from the screen readers (HUD icon against the marked pick), not from here.
 let __flags;
-function flagsReset() { __flags = { items: null, planned: new Set(), plannedPath: [], seen: new Set() }; }
+function flagsReset() { __flags = { items: null, planned: new Set(), plannedPath: [], seen: new Set(), parts: __flags?.parts }; }
 flagsReset();
-function liveFlags(g, plan, recipes, t) {
+function liveFlags(g, plan, recipes, t, taken) {
   if (!g) return [];
+  const augs = Array.isArray(taken) ? taken : [];
+  // items that are a part of another item's recipe (components and starters)
+  if (recipes && __flags.parts === undefined) {
+    __flags.parts = new Set();
+    for (const r of Object.values(recipes)) for (const c of r?.[2] ?? []) __flags.parts.add(Number(c) % 10000);
+  }
   const out = [];
   // a Mayhem copy of an item (22xxxx, 32xxxx...) is its base item; an id whose base isn't an item stays whole
   // (2026-12-06: Poro-Snax 220013 was flagged every game as an unseen item "13")
@@ -103,7 +114,7 @@ function liveFlags(g, plan, recipes, t) {
     const key = kind + "|" + what + "|" + subject;
     if (__flags.seen.has(key)) return;
     __flags.seen.add(key);
-    out.push({ gameId: null, t, kind, what, champ: g.champ, augments: [], items: g.items.map(id), ...extra });
+    out.push({ gameId: null, t, kind, what, champ: g.champ, augments: augs, items: g.items.map(id), ...extra });
   };
   const known = (i) => !recipes || !!recipes[i];  // no item data: flag nothing as unseen
   const mine = g.items.map(id);
@@ -112,7 +123,7 @@ function liveFlags(g, plan, recipes, t) {
       if (__flags.items.includes(i) || i === id(g.trinket ?? -1)) continue;
       if (!known(i)) add("new_situation", "unseen_item", i, { seen: i });
       else if (__flags.planned.size && !__flags.planned.has(i))
-        add("prediction_miss", "item_not_in_path", i, { expected: [...__flags.plannedPath], seen: i });
+        add("prediction_miss", __flags.parts?.has(i) ? "component_not_in_path" : "item_not_in_path", i, { expected: [...__flags.plannedPath], seen: i });
     }
   }
   for (const e of g.enemies ?? []) for (const x of e.items ?? []) {
@@ -131,6 +142,11 @@ function liveFlags(g, plan, recipes, t) {
       for (const c of recipes?.[i]?.[2] ?? []) walk(id(c), depth + 1);
     };
     for (const i of path) walk(i, 0);
+    // the plan's own options count as planned too: next-item alternatives, situational options and swaps
+    const iconId = (it) => id((String(it?.icon ?? "").match(/(\d+)\.png$/) ?? [])[1] ?? it?.id ?? 0);
+    for (const it of plan.nextAlts ?? []) walk(iconId(it), 0);
+    for (const x of plan.pointers ?? []) walk(iconId(x.item), 0);
+    for (const x of plan.swaps ?? []) walk(iconId(x.item), 0);
     for (const tip of plan.tips ?? []) if (tip.item != null) planned.add(id(tip.item));
     __flags.planned = planned;
     __flags.plannedPath = path;

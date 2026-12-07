@@ -114,6 +114,12 @@ int main() {
     if (f1) std::fprintf(stderr, "%s\n", f1->c_str());
     auto f2 = host.eval_json("liveFlags(liveGame(live,3,[],null), pl, rec, 3).length", &err);
     CHECK(f2 && *f2 == "0");
+    // a component or starter off the path is its own kind (2026-12-07: 17 of 29 misses were parts), and every flag
+    // carries the augments taken so far
+    CHECK(host.eval_json("(live.allPlayers[0].items.push({slot:0,itemID:1001}), 0)", &err));
+    auto fc = host.eval_json("liveFlags(liveGame(live,3.5,[],null), pl, rec, 3.5, [1022, 3131]).map((f) => f.what + ':' + f.seen + ':' + f.augments.join('/'))", &err);
+    CHECK(fc && *fc == R"(["component_not_in_path:1001:1022/3131"])");
+    if (fc) std::fprintf(stderr, "%s\n", fc->c_str());
     // the trinket slot (Mayhem's Poro-Snax, 220013) is never flagged, mine or an enemy's; a Mayhem copy of a known item
     // (223031) is that item; an id whose base isn't an item is flagged whole, not as its last four digits
     CHECK(host.eval_json("(live.allPlayers[0].items.push({slot:6,itemID:220013},{slot:5,itemID:223031},{slot:1,itemID:229999}),"

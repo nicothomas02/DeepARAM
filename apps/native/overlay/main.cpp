@@ -672,7 +672,7 @@ void worker_body() {
       // Owner build: situations the test set hasn't seen, one JSON line each, for the test-case miner (DeepARAM-PC
       // tools/replay/mine.py overlay_flags). Same tick as the plan, append only.
       auto fl = host.eval_json("liveFlags(liveGame(live, " + std::to_string(t) +
-                                   ", [], null), globalThis.__plan, damage_types.recipes, live.gameData?.gameTime ?? null)"
+                                   ", [], null), globalThis.__plan, damage_types.recipes, live.gameData?.gameTime ?? null, " + taken + ")"
                                    ".map((f) => ({ at: Date.now() / 1000, ...f }))",
                                &err);
       if (fl && *fl != "[]") {
