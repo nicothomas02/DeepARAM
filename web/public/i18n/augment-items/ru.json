@@ -29,5 +29,8 @@
  "Also shortens these cooldowns, but the simulator doesn't model what that changes yet, so they aren't ranked:": "Также сокращает эти перезарядки, но симулятор пока не моделирует, что это меняет, поэтому они не ранжируются:",
  "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "Прогноз: что это даёт между боями — по тому, как часто перезарядка готова к началу реальных боёв. В реальных играх пока не проверено.",
  "with the right items": "с правильными предметами",
- "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "Прогноз: его DeepScore, если бы игроки собирали подходящие предметы (показаны), — по результатам на чемпионах, которые обычно их собирают. Большинство пока их не собирает."
+ "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "Прогноз: его DeepScore, если бы игроки собирали подходящие предметы (показаны), — по результатам на чемпионах, которые обычно их собирают. Большинство пока их не собирает.",
+ "Most popular": "Самые популярные",
+ "The best by DeepScore: the items this augment adds the most to.": "Лучшее по DeepScore: предметы, которым это усиление добавляет больше всего.",
+ "What most of the augment's holders build.": "Что собирает большинство игроков с этим усилением."
 }

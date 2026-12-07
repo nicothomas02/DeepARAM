@@ -29,5 +29,8 @@
  "Also shortens these cooldowns, but the simulator doesn't model what that changes yet, so they aren't ranked:": "Cũng giảm các thời gian hồi chiêu này, nhưng trình mô phỏng chưa mô hình hóa tác động đó, nên chưa được xếp hạng:",
  "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "Dự kiến: phần giá trị thêm giữa các trận giao tranh, dựa trên tần suất hồi chiêu đã sẵn sàng khi giao tranh thật bắt đầu. Chưa được kiểm chứng trong trận thật.",
  "with the right items": "với trang bị phù hợp",
- "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "Dự kiến: DeepScore nếu người chọn lên các trang bị hợp với nó (hiển thị), dựa trên kết quả ở các tướng thường lên chúng. Phần lớn người chọn chưa lên."
+ "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "Dự kiến: DeepScore nếu người chọn lên các trang bị hợp với nó (hiển thị), dựa trên kết quả ở các tướng thường lên chúng. Phần lớn người chọn chưa lên.",
+ "Most popular": "Phổ biến nhất",
+ "The best by DeepScore: the items this augment adds the most to.": "Tốt nhất theo DeepScore: các trang bị được lõi nâng cấp này tăng giá trị nhiều nhất.",
+ "What most of the augment's holders build.": "Những gì phần lớn người chọn lõi nâng cấp này lên."
 }

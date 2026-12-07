@@ -29,5 +29,8 @@
  "Also shortens these cooldowns, but the simulator doesn't model what that changes yet, so they aren't ranked:": "Verkürzt auch diese Abklingzeiten, doch der Simulator bildet die Wirkung noch nicht ab, daher ohne Rang:",
  "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "Prognose: was es zwischen Kämpfen bringt, danach, wie oft seine Abklingzeit zu Beginn echter Kämpfe bereit ist. Noch nicht in echten Spielen geprüft.",
  "with the right items": "mit den richtigen Gegenständen",
- "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "Prognose: sein DeepScore, wenn Spieler damit die passenden Gegenstände bauen (angezeigt), danach, wie es bei Champions abschneidet, die sie meist bauen. Die meisten bauen sie noch nicht."
+ "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "Prognose: sein DeepScore, wenn Spieler damit die passenden Gegenstände bauen (angezeigt), danach, wie es bei Champions abschneidet, die sie meist bauen. Die meisten bauen sie noch nicht.",
+ "Most popular": "Am beliebtesten",
+ "The best by DeepScore: the items this augment adds the most to.": "Das Beste nach DeepScore: die Gegenstände, denen diese Augmentierung am meisten bringt.",
+ "What most of the augment's holders build.": "Was die meisten Spieler mit dieser Augmentierung bauen."
 }

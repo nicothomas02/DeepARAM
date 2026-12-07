@@ -5,6 +5,7 @@ import DataTable, { type Column, type Row } from "@/components/DataTable";
 import type { AugmentItemList } from "@/lib/augment-item-tiers";
 import { getParam, setParams } from "@/lib/url-state";
 import { useNames, useT } from "./I18n";
+import TipButton from "./TipButton";
 
 // The Tier List's Augment items tab (?tab=augment-items, Nico 2026-11-30): pick an augment that changes what to build
 // (Apex Inventor first) and see its items ranked S to D by what the augment adds to them, simulated for the champions
@@ -132,12 +133,15 @@ export default function AugmentItems({ lists }: { lists: AugmentItemList[] }) {
         </label>{" "}
         {view === "items" && (
           <>
-            <button type="button" className="chip-toggle" aria-pressed={order === "deepscore"} onClick={() => pickOrder("deepscore")}>
-              {t("DeepScore")}
-            </button>
-            <button type="button" className="chip-toggle" aria-pressed={order === "popular"} onClick={() => pickOrder("popular")}>
-              {t("Popular")}
-            </button>{" "}
+            {/* DeepScore | Most popular, as the champion pages' switch (ChoiceToggle, Nico 2026-12-06). */}
+            <span className="ai-order" role="group" aria-label="DeepScore | Most popular">
+              <TipButton named className={order === "deepscore" ? "on" : undefined} pressed={order === "deepscore"} parts={[t("The best by DeepScore: the items this augment adds the most to.")]} onClick={() => pickOrder("deepscore")}>
+                DeepScore
+              </TipButton>
+              <TipButton named className={order === "popular" ? "on" : undefined} pressed={order === "popular"} parts={[t("What most of the augment's holders build.")]} onClick={() => pickOrder("popular")}>
+                {t("Most popular")}
+              </TipButton>
+            </span>{" "}
           </>
         )}
         {list.champions.length > 0 && (

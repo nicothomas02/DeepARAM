@@ -29,5 +29,8 @@
  "Also shortens these cooldowns, but the simulator doesn't model what that changes yet, so they aren't ranked:": "ลดคูลดาวน์เหล่านี้ด้วย แต่ตัวจำลองยังไม่ได้จำลองผลที่เปลี่ยนไป จึงไม่ได้จัดอันดับ:",
  "Projected: what it adds between fights, from how often its cooldown is back when real fights start. Not checked in real games yet.": "คาดการณ์: สิ่งที่เพิ่มขึ้นระหว่างไฟต์ จากความถี่ที่คูลดาวน์กลับมาพร้อมตอนไฟต์จริงเริ่ม ยังไม่ได้ตรวจสอบในเกมจริง",
  "with the right items": "เมื่อออกไอเทมที่ใช่",
- "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "คาดการณ์: DeepScore หากผู้เลือกออกไอเทมที่เข้ากัน (ที่แสดง) จากผลงานบนแชมเปี้ยนที่มักออกไอเทมเหล่านั้น ผู้เลือกส่วนใหญ่ยังไม่ออก"
+ "Projected: its DeepScore if holders built the items it works with (shown), from how it does on the champions who usually build them. Most holders don't build them yet.": "คาดการณ์: DeepScore หากผู้เลือกออกไอเทมที่เข้ากัน (ที่แสดง) จากผลงานบนแชมเปี้ยนที่มักออกไอเทมเหล่านั้น ผู้เลือกส่วนใหญ่ยังไม่ออก",
+ "Most popular": "ยอดนิยม",
+ "The best by DeepScore: the items this augment adds the most to.": "ดีที่สุดตาม DeepScore: ไอเทมที่ออคเมนต์นี้เพิ่มค่าให้มากที่สุด",
+ "What most of the augment's holders build.": "สิ่งที่ผู้เลือกออคเมนต์นี้ส่วนใหญ่ออก"
 }

@@ -7655,3 +7655,29 @@ html[data-view="detailed"] .wr-ci {
   left: 0;
   right: auto;
 }
+
+/* Augment items: DeepScore | Most popular, the champion pages' pill switch (champion-page.css .cp-path-toggle). */
+.ai-order {
+  display: inline-flex;
+  vertical-align: middle;
+  padding: 0.2rem;
+  border-radius: 999px;
+  background: var(--raised, rgba(127, 127, 127, 0.12));
+}
+.ai-order .tip-btn {
+  min-height: 2rem;
+  padding: 0.25rem 0.9rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font: 600 0.875rem/1 var(--font-sans), system-ui, sans-serif;
+  cursor: pointer;
+}
+.ai-order .tip-btn.on {
+  background: var(--card, var(--surface));
+  color: var(--fg);
+  box-shadow: 0 1px 4px -2px rgb(0 0 0 / 0.5);
+}
+.ai-order .tip-btn:focus::after {
+  left: 0;
+  right: auto;
+}
