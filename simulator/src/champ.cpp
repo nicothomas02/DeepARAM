@@ -3747,10 +3747,12 @@ private:
     //   half counts here; the ally's damage isn't simulated).
     // Allies aren't simulated, but a Mayhem team always has four, so these count whatever team_size says (like
     // produced() for an ability's heal).
-    void allyCare(double amount, bool shield) {
+    // cut: the Howling Abyss cut on ally heals (allyHealMult) is already in the amount (Peppermint).
+    void allyCare(double amount, bool shield, bool cut = false) {
         if (dead_ || amount <= 0) return;
-        // Outside a 5v5 there are no real teammates: what you put on an ally counts in full (5v5: teamGive, creditCare).
-        if (!tf_) res_.careAllies += amount * (shield ? ch_.mayhemShielding : ch_.mayhemHealing);
+        // Outside a 5v5 there are no real teammates: what you put on an ally counts in full, after Mayhem's modifiers and
+        // the Howling Abyss cut on ally heals, as teamGive gives it in a 5v5 (there: teamGive, creditCare).
+        if (!tf_) res_.careAllies += amount * (shield ? ch_.mayhemShielding : ch_.mayhemHealing * (cut ? 1.0 : rules_.allyHealMult));
         // Enchanting Butterflies: each heal or shield on an ally gathers one, up to butterfly_max.
         if (FX("butterfly_max") > 0) butterflies_ = std::min(butterflies_ + 1, static_cast<int>(FX("butterfly_max")));
         const double chain = get(fx_, shield ? "ally_chain_shield" : "ally_chain_heal");
@@ -5070,7 +5072,7 @@ private:
         // Sword of Blossoming Dawn's Peppermint: on-hit, heal the lowest-Health ally near you (allies aren't simulated:
         // it counts as heal_shield_out after the Howling Abyss cut, and as an ally heal for what ally heals set off).
         const double pep = amountOf(fx_, "pepper_heal_", nullptr) * hsp_ * rules_.allyHealMult;
-        if (pep > 0) produced(pep, false), allyCare(pep, false);
+        if (pep > 0) produced(pep, false), allyCare(pep, false, true);
     }
 
     // Pin Cushion: the Nails on one enemy go off (physical damage per Nail) and you gain move speed per Nail for a while.
