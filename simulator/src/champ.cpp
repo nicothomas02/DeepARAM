@@ -6752,6 +6752,7 @@ private:
     struct Dagger { Vec pos; double readyAt, gone; };
     std::vector<Dagger> daggers_;
     int blinkDagger_ = -1;  // the dagger the Shunpo being cast goes to
+    double anchorBackAt_ = -1;  // Soul Anchor (Spectral Cutlass): when its return blink comes
     bool daggerKit() const { return get(ch_.kitEffects, "dagger_life") > 0; }
     static bool daggerBlink(const Ability& a) { return a.slot == 'E' && a.geo.move != Move::None; }
     // The ready dagger Shunpo can reach whose slash catches the target, nearest the target first (-1: none).
@@ -7362,6 +7363,12 @@ bool Fight::step() {
         for (auto& p : actives_) {
             if (t_ >= p.readyAt && hasPrimary() && distTo(P()) <= 700) {
                 const Bag& f = *p.fx;
+                // Spectral Cutlass' Soul Anchor: mark where you stand, blink back to it a few seconds later.
+                if (get(f, "anchor_return") > 0) {
+                    anchorBackAt_ = t_ + get(f, "anchor_return");
+                    p.readyAt = t_ + get(f, "active_cd") * 100.0 / (100.0 + FX("item_haste"));
+                    continue;
+                }
                 // Randuin's Omen's Humility: a slow on the enemies around you, saved until one is that close.
                 std::vector<Enemy*> slowed;
                 if (get(f, "active_slow") > 0) {
@@ -7394,6 +7401,12 @@ bool Fight::step() {
                     if (get(f, "active_self") > 0) careShield(sh, get(f, "active_shield_duration"), 'I');
                 }
             }
+        }
+        // Soul Anchor's return blink is a dash for what goes off on dashes (Earthwake); its trail is taken to start
+        // by the target, where the fight is (the sim doesn't move you back to the mark).
+        if (anchorBackAt_ >= 0 && t_ >= anchorBackAt_) {
+            anchorBackAt_ = -1;
+            trigger(OnDash, hasPrimary() ? &P() : nullptr);
         }
         // Augments that go off on their own every so often (Ok Boomerang, FireFox...).
         for (auto& tr : trigs_) {

@@ -55,7 +55,7 @@
   "6696": {"key": "axiom_arc", "roles": ["lethality"], "effects": {"kill_refund_r": 0.1, "kill_refund_r_lethality": 0.0025}, "confidence": "likely"},
   "3179": {"key": "umbral_glaive", "roles": ["lethality"]},
   "3814": {"key": "edge_of_night", "roles": ["lethality"], "effects": {"spell_shield_cd": 30, "spell_shield_reset": 1}},
-  "4004": {"key": "spectral_cutlass", "roles": ["lethality"]},
+  "4004": {"key": "spectral_cutlass", "roles": ["lethality"], "effects": {"active_cd": 45, "anchor_return": 4}, "note": "Soul Anchor: marks where you stand and blinks you back 4 s later; used when a fight starts, the return blink counts as a dash (Earthwake). Not modeled: where the blink takes you (the sim keeps you in place) and the 2000-unit leash"},
   "6699": {"key": "voltaic", "roles": ["lethality"], "effects": {"energized": 1, "energize_on_ability": 1, "energize_cur_hp": 0.08, "energize_cur_hp~ranged": 0.06, "energize_lethality": 15, "energize_lethality~ranged": 12, "energize_lethality_duration": 4}},
   "3089": {"key": "rabadons", "roles": ["ap"], "effects": {"ap_amp": 0.3}, "confidence": "likely"},
   "3135": {"key": "void_staff", "roles": ["ap"], "confidence": "likely"},
