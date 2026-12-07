@@ -125,12 +125,18 @@ int main() {
     auto fq = host.eval_json("liveFlags(liveGame(live,3.7,[],null), pl, rec, 3.7, []).length", &err);
     CHECK(fq && *fq == "0");
     CHECK(host.eval_json("(live.allPlayers[0].items.pop(), 0)", &err));
-    // an id the item data knows only whole (Diadem of Songs 322530, no 2530) is that item, not an unseen "2530"
+    // an item the data knows only in a Mayhem form (Diadem of Songs 322530, Muramana 223042) is that item in any form the
+    // game reports it in, never an unseen "2530" or "3042"
     CHECK(host.eval_json("(rec[322530] = ['Diadem of Songs', 2500, []], live.allPlayers[0].items.push({slot:5,itemID:322530}), 0)", &err));
     auto fd = host.eval_json("liveFlags(liveGame(live,3.8,[],null), pl, rec, 3.8, []).map((f) => f.what + ':' + f.seen)", &err);
-    CHECK(fd && *fd == R"(["item_not_in_path:322530"])");
+    CHECK(fd && *fd == R"(["item_not_in_path:2530"])");
     if (fd) std::fprintf(stderr, "%s\n", fd->c_str());
     CHECK(host.eval_json("(live.allPlayers[0].items.pop(), delete rec[322530], 0)", &err));
+    CHECK(host.eval_json("(rec[223042] = ['Muramana', 2900, []], live.allPlayers[0].items.push({slot:5,itemID:3042}), 0)", &err));
+    auto fm = host.eval_json("liveFlags(liveGame(live,3.9,[],null), pl, rec, 3.9, []).map((f) => f.kind + ':' + f.seen)", &err);
+    CHECK(fm && *fm == R"(["prediction_miss:3042"])");
+    if (fm) std::fprintf(stderr, "%s\n", fm->c_str());
+    CHECK(host.eval_json("(live.allPlayers[0].items.pop(), delete rec[223042], 0)", &err));
     // the trinket slot (Mayhem's Poro-Snax, 220013) is never flagged, mine or an enemy's; a Mayhem copy of a known item
     // (223031) is that item; an id whose base isn't an item is flagged whole, not as its last four digits
     CHECK(host.eval_json("(live.allPlayers[0].items.push({slot:6,itemID:220013},{slot:5,itemID:223031},{slot:1,itemID:229999}),"

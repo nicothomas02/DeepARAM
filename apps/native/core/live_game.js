@@ -113,16 +113,19 @@ function liveFlags(g, plan, recipes, t, taken) {
   const out = [];
   // a Mayhem copy of an item (22xxxx, 32xxxx...) is its base item; an id whose base isn't an item stays whole
   // (2026-12-06: Poro-Snax 220013 was flagged every game as an unseen item "13")
-  // An id the item data knows whole (Diadem of Songs 322530, which has no 2530) stays whole (Yuumi 12-07: flagged as an
-  // unseen "2530" while the path showed it).
-  const id = (x) => { const n = Number(x); return n >= 10000 && (!recipes || (!recipes[n] && recipes[n % 10000])) ? n % 10000 : n; };
+  // One id per item whatever form the game or the plan uses: the base id (3042) when the item data knows it under any
+  // Mayhem form (3042, 223042, 322530...). Yuumi/Qiyana 12-07: Diadem of Songs 322530 and Muramana 223042 were in the
+  // path but flagged unseen as 2530 and 3042. An id whose base isn't an item in any form stays whole (Poro-Snax 220013).
+  const forms = (b) => [b, 220000 + b, 320000 + b];
+  const rec = (i) => recipes && forms(i).map((c) => recipes[c]).find(Boolean);
+  const id = (x) => { const n = Number(x); const b = n >= 10000 ? n % 10000 : n; return !recipes ? b : rec(b) ? b : n; };
   const add = (kind, what, subject, extra) => {
     const key = kind + "|" + what + "|" + subject;
     if (__flags.seen.has(key)) return;
     __flags.seen.add(key);
     out.push({ gameId: null, t, kind, what, champ: g.champ, augments: augs, items: g.items.map(id), ...extra });
   };
-  const known = (i) => !recipes || !!recipes[i];  // no item data: flag nothing as unseen
+  const known = (i) => !recipes || !!rec(i);  // no item data: flag nothing as unseen
   const mine = g.items.map(id);
   if (__flags.items) {
     for (const i of mine) {
@@ -145,7 +148,7 @@ function liveFlags(g, plan, recipes, t, taken) {
     const walk = (i, depth) => {
       if (!i || planned.has(i) || depth > 6) return;
       planned.add(i);
-      for (const c of recipes?.[i]?.[2] ?? []) walk(id(c), depth + 1);
+      for (const c of rec(i)?.[2] ?? []) walk(id(c), depth + 1);
     };
     for (const i of path) walk(i, 0);
     // the plan's own options count as planned too: next-item alternatives, situational options and swaps
