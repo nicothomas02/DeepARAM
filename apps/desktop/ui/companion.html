@@ -1368,7 +1368,12 @@
     for (const x of p.pointers ?? []) if (x.item?.icon) tags.set(itemId(x.item.icon) % 10000, { tag: x.label || "This game", why: String(x.why ?? "") });
     for (const b of p.breakpoints ?? []) if (b.passed && b.kind === "item") tags.set(b.id % 10000, { tag: vsLabel(b), why: `${b.why} (estimated, simulator math)` });
     const rankLine = (/** @type {CompNamed} */ x, /** @type {number} */ j) => {
-      const t = j === 0 ? { tag: "Planned", why: "The build's next item" } : tags.get(itemId(x.icon ?? "") % 10000);
+      // the Planned row says how much gold is still missing (Nico 2026-12-07: "gold to your next item"): its cost less
+      // the parts you hold and your gold now; "Can buy" once you have it
+      const nid = itemId(x.icon ?? "") % 10000, cost = k?.recipes?.[nid]?.[1];
+      const toGo = j === 0 && cost ? Math.ceil((cost * (1 - partsOwned(nid)) - (game?.gold ?? 0)) / 50) * 50 : null;
+      const plan = toGo == null ? "Planned" : toGo <= 0 ? "Can buy" : `${toGo} g to go`;
+      const t = j === 0 ? { tag: plan, why: "The build's next item" } : tags.get(nid);
       return `<li class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${x.name}${t?.why ? `: ${t.why}` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop><span class="nm">${esc(x.name)}</span>${t ? `<em class="tg${j ? "" : " pl"}">${esc(t.tag)}</em>` : ""}</li>`;
     };
     const nextRow = nextRanked.length >= 2 ? `<div class="rank"><div class="rankh" title="Every item you could buy next, best first. 1 is the build's plan; a tag says what this game calls for.">Next item, best first</div><ol>${nextRanked.map(rankLine).join("")}</ol></div>` : "";
@@ -1531,7 +1536,10 @@
     if (!head || !game) return;
     const taken = getTaken(game);
     const cards = offer.some((id) => !taken.includes(id)); // the cards the offer box draws (onOffer)
-    head.textContent = cards ? (OWNER ? "Pick now" : "Augment offer") : owed > 0 ? (game.dead ? "Pick your augment in game" : "Augment at your next death") : "Augments";
+    // the next round's level when none is owed (Nico 2026-12-07, ideas "all three": "Next augment at level 11")
+    const nextLvl = AUGMENT_LEVELS.find((l) => l > (game?.level ?? 1));
+    head.textContent = cards ? (OWNER ? "Pick now" : "Augment offer") : owed > 0 ? (game.dead ? "Pick your augment in game" : "Augment at your next death")
+      : nextLvl && taken.length < AUGMENT_LEVELS.length ? `Augments · next at level ${nextLvl}` : "Augments";
     head.classList.toggle("now", cards || owed > 0);
   }
 
