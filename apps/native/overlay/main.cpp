@@ -236,6 +236,7 @@ struct ShadowGame {
   std::mutex mu;
   nlohmann::json offers = nlohmann::json::array(), closed = nlohmann::json::array(), readers_end = nullptr;
   nlohmann::json flag_kinds = nlohmann::json::object();
+  nlohmann::json quiet = nullptr;  // the readers' self-check line when it sent them to logging only ({t, quiet: why})
   // owner build: the game's stat sheets (as stats.jsonl), so the after-game check gets them with the game's upload
   nlohmann::json sheets = nlohmann::json::array();
   int flags = 0, ticks = 0, plans = 0;
@@ -245,6 +246,7 @@ struct ShadowGame {
     std::lock_guard<std::mutex> lk(mu);
     offers = nlohmann::json::array(), closed = nlohmann::json::array(), readers_end = nullptr;
     flag_kinds = nlohmann::json::object();
+    quiet = nullptr;
     sheets = nlohmann::json::array();
     flags = ticks = plans = 0;
     first_plan_s = -1, peak_cpu = peak_mb = 0;
@@ -292,6 +294,7 @@ void write_shadow_summary(bool played, const char* impl, const std::string& nati
          {"offers", g.offers},
          {"closed", g.closed},
          {"readers", g.readers_end},
+         {"readers_quiet", g.quiet},
          {"flags", g.flags},
          {"flag_kinds", g.flag_kinds},
          {"sheets", g.sheets},
@@ -530,6 +533,12 @@ void worker_body() {
                 else if (e.kind == readers::ReaderEvent::Kind::Closed) g_shadow_game.closed.push_back(j);
                 else if (j.value("game", "") == "end") g_shadow_game.readers_end = j;
               }
+            }
+            // the self-check sent the readers to logging only (a slow frame read or CPU): when and why, in the summary
+            if (e.kind == readers::ReaderEvent::Kind::Health && e.line.find("\"quiet\":\"") != std::string::npos) {
+              auto j = nlohmann::json::parse(e.line, nullptr, false);
+              std::lock_guard<std::mutex> lk(g_shadow_game.mu);
+              if (j.is_object() && g_shadow_game.quiet.is_null()) g_shadow_game.quiet = j;
             }
             // capture setup at reader start (borderless access asked outside a game): one app.jsonl line
             if (e.kind == readers::ReaderEvent::Kind::Capture && e.line.find("\"prepare\"") != std::string::npos)
