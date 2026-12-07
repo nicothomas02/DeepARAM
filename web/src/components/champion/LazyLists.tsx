@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Name, T } from "@/components/I18n";
+import { NameWords, T } from "@/components/I18n";
 import RowLink from "@/components/RowLink";
 import WinRate, { Sampled } from "@/components/WinRate";
 import DeepScore from "@/components/DeepScore";
@@ -86,9 +86,9 @@ export function LazyMates({ alias, start }: { alias: string; start: number }) {
             {/* eslint-disable-next-line @next/next/no-img-element -- small local icons */}
             <img className="cp-icon" src={`/icons/champions/${m.id}.webp`} alt="" width={36} height={36} loading="lazy" />
             <span className="cp-name">
-              <Name kind="champions" id={m.id}>
+              <NameWords kind="champions" id={m.id}>
                 {m.name}
-              </Name>
+              </NameWords>
             </span>
             {/* Neither champion has hard crowd control (lib/cc.ts). */}
             {m.noCC && (

@@ -162,9 +162,12 @@
    "crit_damage": -0.2
   },
   "effects": {
-   "crit_chance_mult": 1
+   "crit_chance_mult": 1,
+   "flow_shield_l1": 125,
+   "flow_shield_l18": 600,
+   "flow_shield_duration": 1
   },
-  "why": "Way of the Wanderer: double crit chance, crits deal 10% less"
+  "why": "Way of the Wanderer: double crit chance, crits deal 10% less. Flow: a 125-600 shield by level (YasuoPassive ShieldValue; the game's level curve read as a straight line) for 1 s (League wiki) on the first champion damage, Flow being full when he walks into a fight"
  },
  "Yone": {
   "stats": {
@@ -277,9 +280,9 @@
  "Azir": {
   "effects": {
    "attack_ad_mult": 0,
-   "attack_onhit_mult": 0.5
+   "attack_onhit_mult": 0.67
   },
-  "why": "Azir's attacks are soldier stabs (W, onhit_every 1): no physical attack damage of their own, on-hit effects at 50% (AzirW OnHitMultiplier)"
+  "why": "Azir's attacks are soldier stabs (W, onhit_every 1): no physical attack damage of their own, on-hit effects at 67% (AzirW OnHitMultiplier 0.67 in the 16.23 game data; it was 50%, as the League wiki still says)"
  },
  "Nocturne": {
   "stats": {
@@ -293,9 +296,11 @@
    "ad_l18": 76.5
   },
   "effects": {
-   "ad_per_bonus_hp": 0.032
+   "ad_per_bonus_hp": 0.032,
+   "regen_max_hp_l1": 0.0008,
+   "regen_max_hp_l18": 0.0046
   },
-  "why": "Blunt Force Trauma passive: attack damage equal to 3.2% of max Health (rank 5): 3.2% of base Health by level plus 3.2% of bonus Health"
+  "why": "Blunt Force Trauma passive: attack damage equal to 3.2% of max Health (rank 5): 3.2% of base Health by level plus 3.2% of bonus Health. Goes Where He Pleases: regenerates MaxHealthRegen max Health every 5 seconds (bin: 0.4% at level 1 to 2.3% at 18), as a share per second; straight line between levels 1 and 18, while the game's curve is lower in mid levels (level 11: 1.15% real vs 1.5% here)"
  },
  "Viego": {
   "effects": {
@@ -517,5 +522,27 @@
    "attack_rate": 0.65
   },
   "why": "Attack rate 0.65 re-measured 2026-12-04 after #996 (true self attack-speed buffs) from Vayne's own archived games (108 players, research/deep-review/sim-vs-real/fit_rates.py): team damage share gap -7.6 at 0.25, -4.6 at 0.4, -1.6 at 0.55, +0.8 at 0.7, +3.2 at 0.85, +5.1 at 1.0 points; physical share 0.595 -> 0.613 (real 0.617)."
+ },
+ "Elise": {
+  "effects": {
+   "form_swap": 1,
+   "form_onhit_magic": 44,
+   "form_onhit_magic_ap": 0.15,
+   "form_onhit_heal": 12,
+   "form_onhit_heal_ap": 0.08,
+   "form_rest": 1,
+   "form_ranged": 1,
+   "form_attack_range": 125
+  },
+  "why": "Spider Form (EliseR, R rank 4): R swaps Human and Spider Form, each form with its own Q, W and E on their own cooldowns (the variants in champion_overrides.json); she turns when her form's abilities are down and the other form has one up, and fights as a spider when neither has. As a spider her attacks deal 44 + 15% AP bonus magic damage and heal her 12 + 8% AP (PassiveBonusDamage, PassiveHealing, PassiveTotalDamage, PassiveTotalHealing), and her spiderlings fight (R's pet). Form choice (Nico 2026-12-06): players poke in the ranged form (Human) and turn spider only when jumped on or to catch an enemy out (one held in crowd control, like a cocooned target), then go back once the spider abilities are spent (form_ranged 1: the starting form is the ranged one). Spider Form attacks in melee range (form_attack_range 125, League wiki; the game data has no number for it). Thresholds are assumptions: jumped on = an enemy within 300 units plus both hitboxes; caught out = the target is held in crowd control or below 35% health."
+ },
+ "Jayce": {
+  "effects": {
+   "form_swap": 1,
+   "form_start": 1,
+   "form_ranged": 2,
+   "form_attack_range": 500
+  },
+  "why": "Transform (JayceStanceHtG): R swaps Mercury Hammer and Mercury Cannon, each form with its own Q, W and E on their own cooldowns (the variants in champion_overrides.json); he turns when his form's abilities are down and the other form has one up. Fights open in Cannon Form, poking before the engage (an assumption: the game data doesn't say which form a fight starts in). Cannon Form attacks from 500 (125 + RangedFormRangeIncrease 375, form_attack_range); Transform's next-attack bonuses are left out. Form choice (Nico 2026-12-06): players poke in Cannon Form and take Hammer only when jumped on or to catch an enemy out (one held in crowd control), then go back once the hammer abilities are spent (form_ranged 2: the toggled form is the ranged one). Thresholds are assumptions: jumped on = an enemy within 300 units plus both hitboxes; caught out = the target is held in crowd control or below 35% health."
  }
 }

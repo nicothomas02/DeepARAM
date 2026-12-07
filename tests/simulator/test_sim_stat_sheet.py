@@ -48,6 +48,16 @@ def test_escapade_turns_all_ap_into_ad(run_sim):
     assert esc["attackDamage"] == pytest.approx((plain["attackDamage"] + 0.6 * plain["abilityPower"]) * 1.15, rel=1e-3)
 
 
+def test_escapade_converts_ap_from_health_too(run_sim):
+    """escAPADe converts ALL ability power (augment text), so Riftmaker's AP from bonus Health becomes AD as well, with
+    escAPADe's 15% more AD on it (the game converts the final AP stat; Rabadon's counts, rule ap_amp_before_conversion).
+    Before 2026-12-06 that AP stayed AP (flagged from Nico's escAPADe list)."""
+    plain = _sheet(run_sim, "Ekko", "riftmaker,warmogs")
+    esc = _sheet(run_sim, "Ekko", "riftmaker,warmogs", "escapade")
+    assert esc["abilityPower"] == 0
+    assert esc["attackDamage"] == pytest.approx((plain["attackDamage"] + 0.6 * plain["abilityPower"]) * 1.15, rel=1e-3)
+
+
 def test_adapt_leaves_attack_damage_at_base(run_sim):
     """ADAPt: all bonus AD becomes AP (1 per 0.6 AD), then AP x1.15. Real games: AD +0.43% (1,955 readings), AP 0.00%."""
     base = _sheet(run_sim, "Garen")["attackDamage"]

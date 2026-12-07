@@ -256,9 +256,11 @@ export function itemPages(): ItemPage[] {
     const counts = new Map<number, number>();
     for (const id of from) counts.set(id, (counts.get(id) ?? 0) + 1);
     p.from = [...counts].map(([id, n]) => part(id, n)).filter((x): x is RecipePart => x !== null);
+    // Best DeepScore first (Nico 2026-12-06: DeepScore is the default order), then the most built; the Items tab's
+    // "In builds" header still sorts every item by how often it's built.
     p.into = (info.get(p.id)?.to ?? [])
       .filter((id) => byId.has(id))
-      .sort((a, b) => byId.get(b)!.popularity - byId.get(a)!.popularity)
+      .sort((a, b) => (byId.get(b)!.deepScore ?? -1) - (byId.get(a)!.deepScore ?? -1) || byId.get(b)!.popularity - byId.get(a)!.popularity)
       .slice(0, 8)
       .map((id) => part(id))
       .filter((x): x is RecipePart => x !== null);
