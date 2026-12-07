@@ -106,6 +106,11 @@
   .slot.own { opacity: .35; }
   .slot.nx img { box-shadow: 0 0 0 2px var(--gold); }
   .slot.nx span { color: var(--gold); }
+  /* a slot the build just changed (Nico 2026-12-07): gold glow and a "New" chip for 90 s of game time */
+  .slot.moved > img:not(.opaug) { box-shadow: 0 0 0 2px var(--gold), 0 0 14px rgba(232, 185, 74, .8); }
+  .newb { font-size: 10px; font-weight: 800; line-height: 14px; text-transform: uppercase; letter-spacing: .04em; padding: 0 5px; border-radius: 7px; background: var(--gold); color: #111; }
+  .slot .newb { position: absolute; top: -7px; left: 50%; transform: translateX(-50%); }
+  #bchgN { float: right; } .nchg { margin-left: 8px; font-size: 12px; font-weight: 700; line-height: 16px; padding: 1px 7px; border-radius: 8px; border: 1px solid var(--gold); color: var(--gold); text-transform: none; letter-spacing: 0; cursor: help; }
   .slot.sw img { outline: 2px dashed var(--gold); outline-offset: 1px; }
   .slot.op > img:not(.opaug) { box-shadow: 0 0 0 2px var(--gold), 0 0 10px rgba(232, 185, 74, .55); }
   .slot.op.proj > img:not(.opaug) { box-shadow: 0 0 10px rgba(232, 185, 74, .55); outline: 2px dashed var(--gold); outline-offset: 1px; }
@@ -1131,31 +1136,50 @@
     box.innerHTML = magic === null ? "" : `<div class="why lbl">Enemy team</div><div class="mates">${foes.map((e) => icon(e.champ)).join("")}</div>${splitBar(magic)}`;
   }
 
-  // Path changed (Nico 2026-12-04, Yuumi: "For Yuumi I didn't notice swap"): when an augment you take changes your next
-  // one or two items (a new item, or a later one moved up), a short cue (the new item, a swap arrow, the item it took
-  // the place of faded, the augment) shows while you're dead (shop open), then goes once you're back alive. Never alive.
-  /** @type {{ champ: string, taken: string, up: number[] } | null} */
-  let pathMemo = null;
-  /** @type {{ champ: string, pairs: [number, number | undefined][], aug: number | undefined, seenDead: boolean } | null} */
-  let pathChange = null;
-  /** @param {CompGame} g @param {number[]} taken @param {number[]} up @param {Set<number>} owned */
-  function notePathChange(g, taken, up, owned) {
-    const tk = taken.join(",");
-    if (pathMemo && pathMemo.champ === g.champ && pathMemo.taken !== tk && taken.length > pathMemo.taken.split(",").filter(Boolean).length) {
-      const mu = pathMemo.up.filter((i) => !owned.has(i));
-      /** @type {[number, number | undefined][]} */
-      const pairs = [];
-      for (let i = 0; i < Math.min(2, up.length); i++) if (up[i] !== mu[i] && !mu.slice(0, i + 1).includes(up[i])) pairs.push([up[i], mu[i]]);
-      if (pairs.length) pathChange = { champ: g.champ, pairs, aug: taken.find((a) => !pathMemo?.taken.split(",").includes(String(a))), seenDead: false };
+  // Build changes (Nico 2026-12-07, Aurora: "having app document each time build adjusts so I know during game";
+  // replaces the 2026-12-04 augment-only cue, which showed only while dead). Every time a slot of the full path
+  // changes to an item you don't own (an augment opened it, a swap passed its test, the style switched, or the plan
+  // re-ran after an off-path buy), the slot gets a gold "New" mark and a "Build changed" cue leads the cues for 90 s
+  // of game time, alive or dead (same page either way, Nico 2026-12-07). The card's title keeps a "N changes" chip
+  // for the rest of the game; its hover lists every change with its game time and reason.
+  const CHANGE_SHOW = 90;
+  /** @type {Map<number, string>} item names seen on the path this game, for the old item of a change */
+  const pathNames = new Map();
+  /** @type {{ champ: string, ids: number[], taken: number[] } | null} */
+  let planMemo = null;
+  let planBefore = "", planAt = 0;
+  /** @type {{ champ: string, list: { t: number, slot: string, to: number, toName: string, from: number | undefined, fromName: string, why: string, aug: number | undefined }[] }} */
+  let buildLog = { champ: "", list: [] };
+  /** @param {CompGame} g @param {{ id: number, name: string, slot: string, why: (prev: number[]) => { why: string, aug: number | undefined } }[]} plan @param {Set<number>} owned @param {Map<number, string>} names */
+  function noteBuildChanges(g, plan, owned, names) {
+    if (buildLog.champ !== g.champ) buildLog = { champ: g.champ, list: [] };
+    const ids = plan.map((x) => x.id);
+    const taken = getTaken(g);
+    // one odd update isn't a change: a plan back to what it was within 15 s takes that change back off the list
+    if (planMemo && planMemo.champ === g.champ && ids.join() !== planMemo.ids.join() && planBefore === ids.join() && (g.t ?? 0) - planAt < 15) {
+      buildLog.list = buildLog.list.filter((c) => c.t !== planAt);
+      planBefore = "";
+      planMemo = { champ: g.champ, ids, taken };
+      return buildLog.list;
     }
-    pathMemo = { champ: g.champ, taken: tk, up };
-    if (pathChange && pathChange.champ !== g.champ) pathChange = null;
-    if (!pathChange) return "";
-    if (!g.dead) { if (pathChange.seenDead) pathChange = null; return ""; }
-    pathChange.seenDead = true;
-    const pc = pathChange;
-    const aug = pc.aug != null ? ` ${augIco(pc.aug)}` : "";
-    return `<div class="cue gold" title="Path changed by the augment you took: buy the new item in this slot instead">${pc.pairs.map(([a, b]) => `${itemImg(a)}${b != null ? ` ${ico("swap")} ${itemImg(b, "ii fade")}` : ""}`).join(" ")}${aug}</div>`;
+    if (planMemo && planMemo.champ === g.champ && ids.join() !== planMemo.ids.join()) {
+      planBefore = planMemo.ids.join();
+      planAt = g.t ?? 0;
+    }
+    if (planMemo && planMemo.champ === g.champ) {
+      const before = planMemo.ids;
+      plan.forEach((x, j) => {
+        // a new item in this slot, not one you just bought, and not one that was already on the path (a reorder)
+        if (x.id === before[j] || owned.has(x.id) || before.includes(x.id)) return;
+        // what it took the place of: the item that left the path (the rest just moved down a slot), else this slot's
+        const gone = before.filter((b) => !ids.includes(b) && !owned.has(b));
+        const from = gone.length === 1 ? gone[0] : before[j];
+        const r = x.why(planMemo?.taken ?? []);
+        buildLog.list.push({ t: g.t ?? 0, slot: x.slot, to: x.id, toName: x.name, from, fromName: from != null ? names.get(from) ?? "" : "", why: r.why, aug: r.aug });
+      });
+    }
+    planMemo = { champ: g.champ, ids, taken };
+    return buildLog.list;
   }
 
   async function renderItems() {
@@ -1315,8 +1339,29 @@
       const opBadge = op && opCls ? `<img class="opaug" src="${SITE}/icons/augments/${op.by}.webp" alt="" data-drop>` : "";
       const sn = sellN.get(itemId(it.icon ?? "") % 10000);
       const sell = sn ? `<b class="csell${sn === 1 ? " first" : ""}" title="${sn === 1 ? "Past 100% crit: sell this one first" : `Past 100% crit: sell order ${sn}`}">${sn}</b>` : "";
-      return `<div class="slot${st}${sw ? " sw" : ""}${opCls}" title="${esc([`${nx ? "Building: " : ""}${it.name} · ${why}`, does ? "" : whatItDoes("items", itemId(it.icon ?? ""))].filter(Boolean).join("\n"))}">${nx ? ico("down", "arr") : ""}<img src="${src(it.icon ?? "")}" alt="" data-drop>${opBadge}${sell}${bar}<span>${lbl}</span><em class="nm">${esc(it.name)}</em></div>`;
+      const mv = movedIds.has(itemId(it.icon ?? "") % 10000) && st !== " own";
+      return `<div class="slot${st}${sw ? " sw" : ""}${opCls}${mv ? " moved" : ""}" title="${esc([`${nx ? "Building: " : ""}${it.name} · ${why}`, does ? "" : whatItDoes("items", itemId(it.icon ?? ""))].filter(Boolean).join("\n"))}">${nx ? ico("down", "arr") : ""}<img src="${src(it.icon ?? "")}" alt="" data-drop>${opBadge}${sell}${mv ? `<b class="newb">New</b>` : ""}${bar}<span>${lbl}</span><em class="nm">${esc(it.name)}</em></div>`;
     };
+    let bn = 0;
+    const plan = shown.map(({ it, sw }) => {
+      const id = itemId(it.icon ?? "") % 10000;
+      const boot = bootIds.has(itemId(it.icon ?? ""));
+      pathNames.set(id, it.name);
+      const swp = sw ? p.swaps.find((x) => itemId(/** @type {string} */ (x.item.icon)) % 10000 === id) : undefined;
+      const op = (p.opened ?? []).find((o) => o.id % 10000 === id);
+      return { id, name: it.name, slot: boot ? "Boots" : `${ord(++bn)} item`,
+        /** @param {number[]} prevTaken */
+        why: (prevTaken) => {
+          const fresh = getTaken(/** @type {CompGame} */ (game)).find((a) => !prevTaken.includes(a));
+          if (op) return { why: `opened by ${augName(picks, op.by)}`, aug: op.by };
+          if (swp) return { why: String(swp.why ?? "swap").split("\n")[0].replace(/\.$/, ""), aug: fresh };
+          if (fresh != null) return { why: `after ${augName(picks, fresh)}`, aug: fresh };
+          if (p.switched) return { why: `switched to ${p.switched.style}`, aug: undefined };
+          return { why: "re-planned for this game", aug: undefined };
+        } };
+    });
+    noteBuildChanges(/** @type {CompGame} */ (game), plan, owned, pathNames);
+    const movedIds = new Set(buildLog.list.filter((c) => (game?.t ?? 0) - c.t < CHANGE_SHOW).map((c) => c.to));
     const tiles = shown.map(tile).join("");
     // Swaps already sit in the path (dashed ring, reason on hover). Other options: icons only, reason on hover.
     /** @param {CompNamed | null | undefined} it @param {unknown} why */
@@ -1332,7 +1377,14 @@
     // item breakpoints join the next-item list below with their "Vs" tag (Nico 2026-12-07: "move situational items
     // (vs) there rather than being separate list"); augment breakpoints stay cues
     const bps = (p.breakpoints ?? []).filter((b) => b.passed && b.kind === "augment").slice(0, 2).map((b) => `<div class="cue green" title="${esc(`${b.why} (estimated, simulator math)`)}">${bpIcon(b)} Vs ${b.stat === "mr" ? "MR" : b.stat === "hp" ? "HP" : "armor"}</div>`);
-    const changed = notePathChange(/** @type {CompGame} */ (game), getTaken(game), p.path.map((x) => itemId(/** @type {string} */ (x.icon)) % 10000).filter((i) => !owned.has(i) && !bootIds.has(i)), owned);
+    const changes = buildLog.list;
+    const nowT = game.t ?? 0;
+    const recent = changes.filter((c) => nowT - c.t < CHANGE_SHOW && !owned.has(c.to));
+    /** @param {typeof changes[number]} c */
+    const changeLine = (c) => `${clock(c.t)} ${c.slot}: ${c.toName}${c.fromName ? ` instead of ${c.fromName}` : ""} (${c.why})`;
+    const changed = recent.length ? `<div class="cue gold bchg" title="${esc(["Build changed:", ...recent.map(changeLine)].join("\n"))}"><b class="newb">New</b> ${recent.slice(-2).map((c) => `${itemImg(c.to)}${c.from != null ? ` ${ico("swap")} ${itemImg(c.from, "ii fade")}` : ""}${c.aug != null ? ` ${augIco(c.aug)}` : ""}`).join(" ")}</div>` : "";
+    const head = document.getElementById("bchgN");
+    if (head) head.innerHTML = changes.length ? `<span class="nchg" title="${esc(["Build changes this game:", ...changes.map(changeLine)].join("\n"))}">${changes.length} change${changes.length > 1 ? "s" : ""}</span>` : "";
     // Every option for the next item, most recommended first (Nico 2026-12-07: "all options for next item in order of
     // most recommended first"; 2026-12-06 "options without priority ranked"), under the full projected path:
     //   1. the engine's next item; 2. its own ranked alternatives (engine nextAlts); 3. items this game calls for
@@ -1462,7 +1514,7 @@
       setView(`
         ${hero(g.champ, esc(label(g.champ)), "", "head", true).replace(/<\/div>$/, `<div class="foes" id="foes"></div></div>`)}
         <div class="cols">
-        <section><div class="card"><h4>Full build</h4><div id="items"></div></div>
+        <section><div class="card"><h4>Full build <span id="bchgN"></span></h4><div id="items"></div></div>
         <div class="card"><h4>Skill order and spells</h4><div id="quick"></div></div></section>
         <section id="augSec"><h2 id="augHead">Augments</h2>
         <div id="augs"></div></section>
