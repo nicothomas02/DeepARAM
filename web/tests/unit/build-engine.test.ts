@@ -837,7 +837,9 @@ describe("build engine", () => {
     const go = (id: string, taken: number[]) => plan({ champ: champs.find((x) => x.id === id)!, kinds: k, picks: p0, fit: null, game: { champ: id, items: [] }, taken });
     const ie = (id: string) => [...go(id, [1048]).path, ...go(id, [1048]).swaps.map((s) => s.item)].some((x) => itemId(x.icon) === 3031);
     for (const c of ["Braum", "Leona", "Lulu", "Shen"]) expect(ie(c)).toBe(false);
-    expect(go("Braum", [1048]).rules).toContain("pairCritFit");
+    // the rule is what keeps it out: with it off, the pooled pattern swaps Infinity Edge in on Braum
+    RULES.pairCritFit.on = false;
+    try { expect(ie("Braum")).toBe(true); } finally { RULES.pairCritFit.on = true; }
   }, 30_000);
 
   it("a style vote that can't make a plan doesn't block a niche build; owned boots and items stay in the new build", async () => {
