@@ -308,6 +308,23 @@ void write_shadow_summary(bool played, const char* impl, const std::string& nati
     if (std::filesystem::is_directory(offers, ec)) {
       std::ofstream f(offers / L"shadow.jsonl", std::ios::app | std::ios::binary);
       f << line << "\n";
+      // the readers' own logs for this game, so a misread (wrong card, missed round, a quiet reader) can be traced
+      // from the upload without the PC (Kalista 2026-12-06): one line per log line, {"f": file, "r": its line};
+      // at most 4 MB in all, the small logs first
+      std::ofstream r(offers / L"shadow-readers.jsonl", std::ios::app | std::ios::binary);
+      size_t left = 4u << 20;
+      for (const wchar_t* name : {L"readers.jsonl", L"hud.jsonl", L"clicks.jsonl", L"flags.jsonl", L"reads.jsonl"}) {
+        std::ifstream in(g_logs.dir() / name, std::ios::binary);
+        const std::string fname = std::filesystem::path(name).string();
+        for (std::string l; left > 0 && std::getline(in, l);) {
+          if (!l.empty() && l.back() == '\r') l.pop_back();
+          if (l.empty() || l.front() != '{') continue;
+          const std::string out = "{\"f\":\"" + fname + "\",\"r\":" + l + "}\n";
+          if (out.size() > left) { left = 0; break; }
+          r << out;
+          left -= out.size();
+        }
+      }
     }
   }
 #endif
