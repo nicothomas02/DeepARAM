@@ -68,6 +68,16 @@
   .do { font-size: 20px; font-weight: 700; margin: 4px 0 8px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .do.gold { color: var(--gold); } .do.blue { color: var(--accent); } .do .ii { width: 28px; height: 28px; }
   .cue.more { font-size: 13px; font-weight: 600; opacity: .6; }
+  .nextlist { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .nextlist .nx { display: grid; grid-template-columns: 1.6em clamp(40px, 14vw, 64px) 1fr; align-items: center; gap: 10px; opacity: .85; }
+  .nextlist .nx.top { opacity: 1; } .nextlist .nx.top .nm { color: var(--gold); font-weight: 700; }
+  .nextlist .n { text-align: center; border-radius: 50%; background: var(--raised, #1a2028); font-size: 15px; line-height: 1.6em; }
+  .nextlist .pic { position: relative; display: block; } .nextlist .pic > img:first-child { width: 100%; aspect-ratio: 1; border-radius: 8px; display: block; }
+  .nextlist .nx.top .pic > img:first-child { box-shadow: 0 0 0 2px var(--gold); }
+  .nextlist .nx.op .pic > img:first-child { box-shadow: 0 0 0 2px var(--gold); } .nextlist .nx.op.proj .pic > img:first-child { outline: 2px dashed var(--gold); outline-offset: 1px; box-shadow: none; }
+  .nextlist .opaug { position: absolute; right: -4px; bottom: -4px; width: 40%; border-radius: 50%; }
+  .nextlist .nm { font-size: 17px; font-weight: 500; } .nextlist .or { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; font-size: 13px; font-weight: 400; color: var(--muted, #9aa4b2); } .nextlist .or .ii { width: 26px; height: 26px; }
+  .nextlist .nx:not(.top) .pic { width: 78%; justify-self: center; } .nextlist .pbar { display: block; margin-top: 4px; height: 3px; border-radius: 2px; background: var(--raised); overflow: hidden; } .nextlist .pbar b { display: block; height: 100%; background: var(--gold); }
   .cue.rank { gap: 12px; font-weight: 500; font-size: 17px; margin-top: 12px; } .cue.rank .ii { width: 30px; height: 30px; } .cue.rank .rk { display: inline-flex; align-items: center; gap: 4px; opacity: .8; }
   .cue.rank .rk.top { opacity: 1; color: var(--gold); font-weight: 700; } .cue.rank b { font-size: .8em; min-width: 1.2em; text-align: center; border-radius: 50%; background: var(--raised, #1a2028); }
   .cue.gold { color: var(--gold); } .cue.blue { color: var(--accent); } .cue.green { color: var(--good); } .cue.red { color: var(--bad); }
@@ -1244,11 +1254,6 @@
         : { it, why: r?.text ?? p.why[i] ?? "", sw: false, does: r?.kind === "does", tag: pen ? `${/only about/.test(p.why[i]) ? "Low" : "Vs"} ${/Enemy armor/.test(p.why[i]) ? "armor" : "MR"}` : "" };
     }).filter(({ it }) => { const k = itemId(it.icon ?? "") % 10000; if (seenIds.has(k)) return false; seenIds.add(k); return true; });
     logShown("items", { path: shown.map(({ it, sw }) => (sw ? -1 : 1) * itemId(it.icon ?? "")), next: nextId, taken: getTaken(game) });
-    /** @param {CompNamed} it */
-    const state = (it) => {
-      const id = itemId(/** @type {string} */ (it.icon));
-      return owned.has(id) || (hasBoots && bootIds.has(id)) ? " own" : id === nextId ? " nx" : "";
-    };
     // Share of the item's cost already in your inventory as its parts (the parts' parts count too).
     /** @param {number} id */
     const partsOwned = (id) => {
@@ -1276,30 +1281,8 @@
     const ownCrit = [...ranked.filter((i) => !keep.has(i)), ...ranked.filter((i) => keep.has(i))];
     /** @type {Map<number, number>} */
     const sellN = ((game.stats ?? [])[0] ?? 0) >= 0.995 && ownCrit.length >= 2 ? new Map(ownCrit.map((i, j) => [i, j + 1])) : new Map();
-    /** @param {number} n */
-    const ord = (n) => `${n}${n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th"}`;
-    let n = 0;
-    // No Core box (Nico 2026-11-28: the engine keeps must-have items and puts swaps where they fit itself); the item
-    // being built reads "Building".
-    /** @param {CompTile} slot */
-    const tile = ({ it, why, sw, does, tag }) => {
-      const boot = bootIds.has(itemId(/** @type {string} */ (it.icon)));
-      const slotN = boot ? "Boots" : ord(++n);
-      const lbl = tag || slotN;
-      const st = state(it);
-      // The item being built, in place (Nico 2026-11-24, as PC 1.26.9): arrow, gold ring, a bar for the parts you own.
-      const nx = st === " nx";
-      const bar = nx ? `<i class="pbar"><b data-style="width:${Math.round(partsOwned(itemId(it.icon ?? "")) * 100)}%"></b></i>` : "";
-      // An item an augment you took put on the path (engine 1.4.71 opened; Nico 2026-12-04: "Rare items are too small
-      // in app"): a gold ring with that augment's icon on its corner, so it reads without hovering. Dashed when projected.
-      const op = (p.opened ?? []).find((o) => o.id % 10000 === itemId(it.icon ?? "") % 10000);
-      const opCls = op && st !== " own" ? ` op${op.projected ? " proj" : ""}` : "";
-      const opBadge = op && opCls ? `<img class="opaug" src="${SITE}/icons/augments/${op.by}.webp" alt="" data-drop>` : "";
-      const sn = sellN.get(itemId(it.icon ?? "") % 10000);
-      const sell = sn ? `<b class="csell${sn === 1 ? " first" : ""}" title="${sn === 1 ? "Past 100% crit: sell this one first" : `Past 100% crit: sell order ${sn}`}">${sn}</b>` : "";
-      return `<div class="slot${st}${sw ? " sw" : ""}${opCls}" title="${esc([`${nx ? "Building: " : ""}${it.name} · ${why}`, does ? "" : whatItDoes("items", itemId(it.icon ?? ""))].filter(Boolean).join("\n"))}">${nx ? ico("down", "arr") : ""}<img src="${src(it.icon ?? "")}" alt="" data-drop>${opBadge}${sell}${bar}<span>${lbl}</span></div>`;
-    };
-    const tiles = shown.map(tile).join("");
+    // (with no path on screen, the order is a cue: the crit items you own, sell-first on the left)
+    const sellCue = sellN.size ? `<div class="cue gold" title="Past 100% crit: sell in this order, first on the left">${ico("down")} Sell ${ownCrit.map((i) => itemImg(i)).join(" › ")}</div>` : "";
     // Swaps already sit in the path (dashed ring, reason on hover). Other options: icons only, reason on hover.
     /** @param {CompNamed | null | undefined} it @param {unknown} why */
     const tipImg = (it, why) => (it?.icon ? `<img class="ii" src="${src(it.icon)}" alt="" title="${esc(`${it.name}: ${String(why ?? "").replace(/\.$/, "")}`)}" data-drop>` : "");
@@ -1316,14 +1299,30 @@
     // Not for an item already in the path (penSecond moves pen there itself, labelled "Vs MR" or "Vs armor").
     const bps = (p.breakpoints ?? []).filter((b) => b.passed && !(b.kind === "item" && inPath.has(b.id))).slice(0, 2).map((b) => `<div class="cue green" title="${esc(`${b.why} (estimated, simulator math)`)}">${bpIcon(b)} Vs ${b.stat === "mr" ? "MR" : b.stat === "hp" ? "HP" : "armor"}</div>`);
     const changed = notePathChange(/** @type {CompGame} */ (game), getTaken(game), p.path.map((x) => itemId(/** @type {string} */ (x.icon)) % 10000).filter((i) => !owned.has(i) && !bootIds.has(i)), owned);
-    // The next item's options, ranked (engine nextAlts; Nico 2026-12-04 "show multiple item options for next item
-    // ranked by recommendation", 2026-12-06 "still just options without priority ranked"): a numbered row, best first,
-    // the path's next item as 1, names on screen so the order reads at a glance.
-    const nextRanked = p.next[0]?.icon && p.nextAlts?.length ? [p.next[0], ...p.nextAlts] : [];
-    const nextRow = nextRanked.length ? `<div class="cue rank" title="Next item, best first: ${esc(nextRanked.map((x, j) => `${j + 1}. ${x.name}`).join("  "))}">${nextRanked.map((x, j) => `<span class="rk${j ? "" : " top"}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop>${esc(x.name)}</span>`).join("")}</div>` : "";
+    // The items to buy next, ranked, in place of the projected 6-item path (Nico 2026-12-07: "remove projected items
+    // system and replace with next items rankings"; reverses the 2026-11-23 full-path display in game): 1 is the
+    // engine's next item (with the parts you own) and its ranked alternatives beside it (engine nextAlts, "or"), then
+    // the next two items you don't own yet, in the engine's buy order. Big icons with names; the reason on hover.
+    const nextIt = p.next[0]?.icon ? p.next[0] : null;
+    const alts = nextIt ? (p.nextAlts ?? []).slice(0, 2) : [];
+    const skip = new Set([nextIt, ...alts].filter(Boolean).map((x) => itemId(/** @type {CompNamed} */ (x).icon ?? "") % 10000));
+    const later = nextIt ? shown.filter(({ it }) => { const i = itemId(it.icon ?? "") % 10000; return !owned.has(i) && !(hasBoots && bootIds.has(i)) && !skip.has(i); }).map(({ it }) => it).slice(0, 2) : [];
+    const nextRanked = nextIt ? [nextIt, ...later] : [];
+    /** @param {CompNamed} x @param {number} j */
+    const rankRow = (x, j) => {
+      const id = itemId(x.icon ?? "");
+      const t = shown.find((s) => itemId(s.it.icon ?? "") === id);
+      const op = (p.opened ?? []).find((o) => o.id % 10000 === id % 10000);
+      const bar = j === 0 && partsOwned(id) > 0 ? `<i class="pbar"><b data-style="width:${Math.round(partsOwned(id) * 100)}%"></b></i>` : "";
+      const or = j === 0 && alts.length ? `<span class="or" title="${esc(`Options for this item, best first: ${alts.map((a2) => a2.name).join(", ")}`)}">or ${alts.map((a2) => `<img class="ii" src="${src(a2.icon ?? "")}" alt="" title="${esc(a2.name)}" data-drop>`).join("")}</span>` : "";
+      return `<div class="nx${j ? "" : " top"}${op ? ` op${op.projected ? " proj" : ""}` : ""}" title="${esc([`${j + 1}. ${x.name}${t?.why ? ` · ${t.why}` : ""}`, whatItDoes("items", id)].filter(Boolean).join("\n"))}"><b class="n">${j + 1}</b><span class="pic"><img src="${src(x.icon ?? "")}" alt="" data-drop>${op ? `<img class="opaug" src="${SITE}/icons/augments/${op.by}.webp" alt="" data-drop>` : ""}</span><span class="nm">${esc(x.name)}${or}${bar}</span></div>`;
+    };
+    const nextRow = nextRanked.length ? `<div class="nextlist">${nextRanked.map(rankRow).join("")}</div>` : "";
+    logShown("ranked", { next: nextRanked.map((x) => itemId(x.icon ?? "")), alts: alts.map((x) => itemId(x.icon ?? "")), taken: getTaken(game) });
     // the cues under the path, most important first (rankCues shows two)
     const cues = [
       changed,
+      sellCue,
       p.switched ? `<div class="cue gold"${p.switched.because ? ` title="For ${esc(p.switched.because)}"` : ""}>${ico("swap")} ${esc(p.switched.style)}</div>` : "",
       opts ? `<div class="cue gold">${opts}</div>` : "",
       ...bps,
@@ -1344,7 +1343,6 @@
     box.innerHTML = `<div class="box${shop ? " now" : ""}">
       ${startBox(champ, k)}
       ${doNow}
-      <div class="path">${tiles}</div>
       ${nextRow}
       ${rankCues([...cues, ...tipCues])}</div>`;
   }
