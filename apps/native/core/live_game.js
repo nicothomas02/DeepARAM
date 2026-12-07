@@ -113,7 +113,9 @@ function liveFlags(g, plan, recipes, t, taken) {
   const out = [];
   // a Mayhem copy of an item (22xxxx, 32xxxx...) is its base item; an id whose base isn't an item stays whole
   // (2026-12-06: Poro-Snax 220013 was flagged every game as an unseen item "13")
-  const id = (x) => { const n = Number(x); return n >= 10000 && (!recipes || recipes[n % 10000]) ? n % 10000 : n; };
+  // An id the item data knows whole (Diadem of Songs 322530, which has no 2530) stays whole (Yuumi 12-07: flagged as an
+  // unseen "2530" while the path showed it).
+  const id = (x) => { const n = Number(x); return n >= 10000 && (!recipes || (!recipes[n] && recipes[n % 10000])) ? n % 10000 : n; };
   const add = (kind, what, subject, extra) => {
     const key = kind + "|" + what + "|" + subject;
     if (__flags.seen.has(key)) return;
