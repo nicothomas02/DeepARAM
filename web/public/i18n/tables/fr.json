@@ -202,5 +202,15 @@
  "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "Le style du build recommandé de ce champion, avec AP ou AD quand le style ne dit pas quels dégâts il inflige surtout.",
  "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Les builds de ce champion gagnent si différemment que chacun a sa propre ligne. Estimé d'après les objets que terminent les joueurs de chaque build.",
  "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point.": "Part des parties avec ce champion (ou build). Ambre : moins de 10 000 parties, son taux de victoire peut donc varier d'environ 1 point.",
- "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "Moins de 10 000 parties derrière cette ligne, son taux de victoire peut donc varier d'environ 1 point."
+ "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "Moins de 10 000 parties derrière cette ligne, son taux de victoire peut donc varier d'environ 1 point.",
+ "Peak": "Pic",
+ "Most common": "Le plus courant",
+ "Gap": "Écart",
+ "Gap %": "Écart %",
+ "The best build the Simulator found for this stat, from the champion's live Mayhem augments.": "Le meilleur build trouvé par le simulateur pour cette stat, parmi les augments Mayhem actuels du champion.",
+ "Its players' most-used build, on the same fights.": "Le build le plus utilisé par ses joueurs, sur les mêmes combats.",
+ "How much the peak build adds over the most common one.": "Ce que le build pic ajoute par rapport au plus courant.",
+ "The gap as a share of the most common build's number.": "L'écart en part du nombre du build le plus courant.",
+ "Builds": "Builds",
+ "DeepScore rates a pick from 0 to 100 against the rest of its own list: 50 is that list's average, and the letter is its tier (S 70+, A 59+, B 44+, C 32+, D below). Team shapes are compared with each other by how often teams built that way won, and shapes with few games are trusted less.": "Le DeepScore note un choix de 0 à 100 par rapport au reste de sa propre liste : 50 est la moyenne de cette liste, et la lettre est son rang (S 70+, A 59+, B 44+, C 32+, D en dessous). Les profils d'équipe sont comparés entre eux selon la fréquence de victoire des équipes construites ainsi, et les profils avec peu de parties sont jugés moins fiables."
 }

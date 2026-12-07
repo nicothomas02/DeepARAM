@@ -106,7 +106,7 @@
  "AD": "AD",
  "AP": "AP",
  "boost among finished builds": "Bonus unter fertigen Builds",
- "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "Der Bonus unter fertigen Builds vergleicht das Item mit den anderen fertigen Builds seiner Champions, sodass ein Champion, dessen fertige Spiele einfach besser oder schlechter laufen, nicht für oder gegen das Item zählt. Platz {n} von {total} legendären Items danach.",
+ "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items by this boost.": "Der Bonus unter fertigen Builds vergleicht das Item mit den anderen fertigen Builds seiner Champions, sodass ein Champion, dessen fertige Spiele einfach besser oder schlechter laufen, nicht für oder gegen das Item zählt. Platz {n} von {total} legendären Items danach.",
  "What it's built for": "Wofür es gebaut wird",
  "#{rank} of {of}": "#{rank} von {of}",
  "{v} alive": "{v} am Leben",

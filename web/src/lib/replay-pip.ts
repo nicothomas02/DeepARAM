@@ -20,8 +20,15 @@ export function replayPip(doc: Document) {
   const btn = doc.createElement("button");
   btn.id = "pipBtn";
   btn.type = "button";
-  btn.textContent = "Pop out";
+  btn.className = "icon";
   btn.title = "Keep the replay playing in a small floating window";
+  // An icon (2026-12-07): the name is in a visually hidden label, which the Simulator's i18n.js translates as it changes.
+  btn.innerHTML =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="12" width="7" height="5" rx="1" fill="currentColor" stroke="none"/></svg>';
+  const label = doc.createElement("span");
+  label.className = "vh";
+  btn.append(label);
+  label.textContent = "Pop out";
   doc.getElementById("restart")?.after(btn);
 
   let video: PipVideo | null = null;
@@ -30,7 +37,7 @@ export function replayPip(doc: Document) {
     win.cancelAnimationFrame(raf);
     video?.remove();
     video = null;
-    btn.textContent = "Pop out";
+    label.textContent = "Pop out";
     btn.setAttribute("aria-pressed", "false");
     if ("mediaSession" in win.navigator) for (const a of ["play", "pause"] as const) win.navigator.mediaSession.setActionHandler(a, null);
   };
@@ -72,7 +79,7 @@ export function replayPip(doc: Document) {
     try {
       await v.play();
       await v.requestPictureInPicture!();
-      btn.textContent = "Pop back in";
+      label.textContent = "Pop back in";
       btn.setAttribute("aria-pressed", "true");
       // The floating window's play and pause buttons drive the replay, not the copied video.
       if ("mediaSession" in win.navigator) {

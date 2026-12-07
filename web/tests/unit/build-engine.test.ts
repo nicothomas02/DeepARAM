@@ -79,7 +79,7 @@ import {
   minutesLeft,
   consumablePick,
   CONVERTER_TIMING,
-} from "@/lib/engine/build-engine";
+  CONVERTER_FLIPS, CONVERTER_REAL, AUGMENT_OPENS } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 
 const icon = (id: number) => `/icons/items/${220000 + id}.png`;
@@ -571,6 +571,22 @@ describe("build engine", () => {
     expect(legs([3059]).indexOf(6657) + 1).toBe(CONVERTER_TIMING["3059"].orianna["6657"].slot);
     RULES.simConverterSlot.on = false;
     try { expect(legs([3059])).not.toContain(6657); } finally { RULES.simConverterSlot.on = true; }
+    // converterSimFlip (Nico 2026-12-06, 'Only when sim says it's not worse'): escAPADe alone no longer switches Vi to
+    // AP where the simulator, both holding it, scores that switch clearly worse; Diana's AD switch with ADAPt (sim +19.6)
+    // stays. With the rule off, Vi switches as before.
+    const one = (id: string, taken: number[]) => { const c = champs.find((x) => x.id === id)!; return plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: id, items: [] }, taken }); };
+    expect(CONVERTER_FLIPS["1206"].vi.ap[0]).toBeLessThan(-Math.max(1, 2 * CONVERTER_FLIPS["1206"].vi.ap[1]));
+    expect(one("Vi", [1206]).switched).toBeNull();
+    expect(one("Diana", [1205]).switched?.style).toBe("AD");
+    RULES.converterSimFlip.on = false;
+    try { expect(one("Vi", [1206]).switched?.style).toBe("AP"); } finally { RULES.converterSimFlip.on = true; }
+    // converterRealFlip (Nico 2026-12-07, 'Follow real games (switch)'): real games override the block where the switched
+    // style clearly beats the converter's holders (z >= 4): Qiyana AP (+7.3, z 18) switches, Vi (+1.4, z 2.2) stays
+    expect(CONVERTER_REAL["1206"].qiyana.ap[1]).toBeGreaterThanOrEqual(4);
+    expect(CONVERTER_REAL["1206"].vi.ap[1]).toBeLessThan(4);
+    expect(one("Qiyana", [1206]).switched?.style).toBe("AP");
+    RULES.converterRealFlip.on = false;
+    try { expect(one("Qiyana", [1206]).switched).toBeNull(); } finally { RULES.converterRealFlip.on = true; }
     // Jeweled Gauntlet: Infinity Edge isn't built earlier by its holders either, with or without ADAPt
     expect(core([1048])).not.toContain(3031);
     // with ADAPt it's an augment swap (Jeweled Gauntlet + ADAPt, Nico 2026-11-24), placed after the core
@@ -588,6 +604,32 @@ describe("build engine", () => {
     expect(run([2083, 1237, 1205]).tips.some((t) => t.kind === "sell")).toBe(false);
     // without a converter the Lich Bane is off-type for Rengar and gets the tip
     expect(run([2083, 1237]).tips.some((t) => t.kind === "sell" && t.item === 3100)).toBe(true);
+  }, 60_000);
+
+  it("a tank build stays tank for an item an augment opens (tankConverter on augmentOpens: Ethereal Weapon on Zac)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    // archive replay 2026-12-06: the pull search's Ethereal Weapon -> Blade of the Ruined King reached Zac's path at 3 minutes
+    const game = { champ: "Zac", items: [1011, 1011], level: 5, gold: 903, t: 180, dead: false,
+      allies: ["Fiddlesticks", "Nocturne", "Yasuo", "Ahri"].map((c) => ({ champ: c, level: 5 })),
+      enemies: [["Maokai", [1011, 3070, 3801]], ["Draven", [1001, 6676]], ["Aurora", [3802, 1052, 1052]], ["Nautilus", [1033, 3119, 1001]], ["Renata", [3114, 3070, 1001, 3113]]].map(([c, items]) => ({ champ: c as string, items: items as number[], level: 5 })) };
+    const p = plan({ champ: champs.find((x) => x.id === "Zac")!, kinds: k, picks: p0, fit: null, game, taken: [1029] });
+    expect(p.path.map((x) => itemId(x.icon) % 10000)).not.toContain(3153);
+    expect(p.rules).toContain("tankConverter");
+  }, 60_000);
+
+  it("a high-health team gets the champion's own %-health counter even unfiled, with a slot once all is core (hpCounters, swapCoreFallback: Lux)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    // Nico's Lux game 2026-12-06: Blackfire bought first (all core after that), enemy health ~36% over a typical team
+    const e = (champ: string, items: number[]) => ({ champ, items, level: 12 });
+    const game = { champ: "Lux", items: [2503, 3147, 2508, 3112, 3008], level: 12, gold: 750, t: 577, dead: false,
+      allies: ["Udyr", "Morgana", "Maokai", "MonkeyKing"].map((c) => ({ champ: c, level: 12 })),
+      enemies: [e("Kaisa", [6668]), e("TahmKench", [3084, 3070, 3111, 3083]), e("Thresh", [3084, 3121, 3158, 1033, 1033]), e("Shen", [3084, 1001, 3748]), e("Sett", [2031, 3111, 6631, 2501])] };
+    const p = plan({ champ: champs.find((x) => x.id === "Lux")!, kinds: k, picks: p0, fit: null, game, taken: [1388, 3051, 1105] });
+    expect(p.swaps.some((w) => itemId(w.item.icon) % 10000 === 6653 && w.kind === "proven" && w.replaces)).toBe(true);
+    expect(p.path.map((x) => itemId(x.icon) % 10000)).toContain(6653);
+    expect(p.rules).toContain("swapCoreFallback");
   }, 60_000);
 
   it("no sell tip on a support item of the champion's own enchanter style (sellMismatch: Senna's Moonstone Renewer)", async () => {
@@ -783,6 +825,28 @@ describe("build engine", () => {
     expect(path([1029])).toContain(3100);
     expect(go([1029]).rules).toContain("augmentItemsEarly");
     expect(path([1029])).not.toContain(2510); // not Dusk and Dawn
+  }, 30_000);
+
+  it("an augment opening that names a turned form opens the item you buy (Juiced: Muramana -> Manamune on Akshan)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const go = (id: string, taken: number[]) => plan({ champ: champs.find((x) => x.id === id)!, kinds: k, picks: p0, fit: null, game: { champ: id, items: [] }, taken });
+    const path = (id: string, taken: number[]) => go(id, taken).path.map((x) => itemId(x.icon));
+    expect(AUGMENT_OPENS["2016"]?.akshan?.item).toBe(3004);
+    expect(path("Akshan", [])).not.toContain(3004);
+    expect(path("Akshan", [2016])).toContain(3004);
+    expect(go("Akshan", [2016]).rules).toContain("augmentOpens");
+  }, 30_000);
+
+  it("Jeweled Gauntlet's Infinity Edge only goes to champions who buy crit (pairCritFit: Braum, Leona, Lulu)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const go = (id: string, taken: number[]) => plan({ champ: champs.find((x) => x.id === id)!, kinds: k, picks: p0, fit: null, game: { champ: id, items: [] }, taken });
+    const ie = (id: string) => [...go(id, [1048]).path, ...go(id, [1048]).swaps.map((s) => s.item)].some((x) => itemId(x.icon) === 3031);
+    for (const c of ["Braum", "Leona", "Lulu", "Shen"]) expect(ie(c)).toBe(false);
+    // the rule is what keeps it out: with it off, the pooled pattern swaps Infinity Edge in on Braum
+    RULES.pairCritFit.on = false;
+    try { expect(ie("Braum")).toBe(true); } finally { RULES.pairCritFit.on = true; }
   }, 30_000);
 
   it("a style vote that can't make a plan doesn't block a niche build; owned boots and items stay in the new build", async () => {
@@ -1068,11 +1132,23 @@ describe("build engine", () => {
 
   it("an enemy Big Brain or Don't Change the Channel lights the champion's own Vs shields items (shieldAugments)", () => {
     expect(triggers(kinds, fit, [{ champ: "Lux", items: [], augments: [1180] }])["Vs shields"]).toMatch(/Big Brain/);
-    expect(triggers(kinds, fit, [{ champ: "Lux", items: [], augments: [2131] }, { champ: "Annie", items: [], augments: [1180] }])["Vs shields"]).toMatch(/Big Brain and Don't Change the Channel|Don't Change the Channel and Big Brain/);
+    expect(triggers(kinds, fit, [{ champ: "AurelionSol", items: [], augments: [2131] }, { champ: "Annie", items: [], augments: [1180] }])["Vs shields"]).toMatch(/Big Brain and Don't Change the Channel|Don't Change the Channel and Big Brain/);
     expect(triggers(kinds, fit, [{ champ: "Lux", items: [], augments: [1022] }])["Vs shields"]).toBeUndefined();
     const c = { ...champ, situational: [...champ.situational!, item(6695, { when: "Vs shields" })] };
     const p = plan({ champ: c, kinds, picks, fit, game: { ...game(["Lux"]), enemies: [{ champ: "Lux", items: [], augments: [1180] }] }, taken: [] });
     expect([...p.pointers.map((x) => ({ id: itemId(x.item.icon), why: x.why })), ...p.swaps.map((x) => ({ id: itemId(x.item.icon), why: x.why }))].some((x) => x.id === 6695 && /Shield Reaver/.test(x.why)), JSON.stringify(p.pointers)).toBe(true);
+  });
+
+  it("Don't Change the Channel lights Vs shields only on champions with a strong channel shield (dctcStrength, Nico 2026-12-06)", () => {
+    expect(triggers(kinds, fit, [{ champ: "AurelionSol", items: [], augments: [2131] }])["Vs shields"]).toMatch(/Don't Change the Channel/);
+    expect(triggers(kinds, fit, [{ champ: "Xerath", items: [], augments: [2131] }])["Vs shields"]).toBeFalsy();
+    expect(triggers(kinds, fit, [{ champ: "Lux", items: [], augments: [2131] }])["Vs shields"]).toBeFalsy();
+  });
+
+  it("an enemy Escape Plan lights Vs shields too, and the line counts its holders (shieldAugments, Nico 2026-12-07)", () => {
+    expect(triggers(kinds, fit, [{ champ: "DrMundo", items: [], augments: [1333] }])["Vs shields"]).toMatch(/Enemy Escape Plan:/);
+    const two = triggers(kinds, fit, [{ champ: "DrMundo", items: [], augments: [1333] }, { champ: "Yone", items: [], augments: [1333] }])["Vs shields"];
+    expect(two).toMatch(/Escape Plan \(2 enemies\)/);
   });
 
   it("against shields, the champion's own anti-shield item is a real swap, even when winning (shieldReaver, Nico 2026-12-05)", () => {
