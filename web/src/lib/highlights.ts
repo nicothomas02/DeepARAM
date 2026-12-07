@@ -64,7 +64,16 @@ export const livePatch = () => readRepoCsv("data/cn/history/patches.csv")?.at(-1
 
 type Builds = { builds: { champion: string; title: string; augments: string[]; why: string }[] };
 
-type Leaderboards = { champions: { champion: string; dps: number; items: string[]; augments: string[] }[] };
+type Leaderboards = {
+  champions: {
+    champion: string;
+    dps: number;
+    items: string[];
+    augments: string[];
+    builds?: { items: string[]; augments: string[] }[];
+    peak?: Record<string, { v: number; b: number; from: string }>;
+  }[];
+};
 type SimNamed = Record<string, { id: number; name: string }>;
 export type BuildPiece = { id: number; name: string; icon: string; href: string | null };
 
@@ -91,14 +100,19 @@ export function simPieces() {
   return { item, augment };
 }
 
-/** Simulated damage per second of each champion with the build its players use most (its most-played full build
- *  and four most-picked augments), in Mayhem teamfights against enemy teams drawn by pick rate
- *  (simulator/tools/build_sim_leaderboards.py), with that build. */
+/** Home's "Most simulated damage": each champion's peak damage per second (the Simulator's best build for damage, from
+ *  its live Mayhem augments; Nico 2026-12-06), in Mayhem teamfights against enemy teams drawn by pick rate
+ *  (simulator/tools/build_sim_leaderboards.py), with that build. `from` is "popular" when its players' most-played
+ *  build is already the best. Older files without a peak fall back to the most-played build. */
 export function topDps(n = 5) {
   const lb = readRepoJson<Leaderboards>("simulator/viewer/replay-data/leaderboards.json");
   const { item, augment } = simPieces();
   return (lb?.champions ?? [])
-    .map((c) => ({ id: c.champion, name: champName(c.champion), dps: c.dps, items: c.items.map(item), augments: c.augments.map(augment) }))
+    .map((c) => {
+      const p = c.peak?.dps;
+      const b = (p && c.builds?.[p.b]) || { items: c.items, augments: c.augments };
+      return { id: c.champion, name: champName(c.champion), dps: p?.v ?? c.dps, items: b.items.map(item), augments: b.augments.map(augment), popular: !p || p.from === "popular" };
+    })
     .sort((a, b) => b.dps - a.dps)
     .slice(0, n);
 }

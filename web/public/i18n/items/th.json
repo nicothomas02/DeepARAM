@@ -106,7 +106,7 @@
  "AD": "AD",
  "AP": "AP",
  "boost among finished builds": "ผลดีภายในบิลด์ที่ทำครบ",
- "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "ผลดีภายในบิลด์ที่ทำครบจะเทียบไอเทมกับบิลด์ที่ทำครบอื่น ๆ ของแชมเปี้ยนที่ใช้มัน แชมเปี้ยนที่เกมซึ่งทำบิลด์ครบมักไปได้ดีหรือแย่กว่าอยู่แล้วจึงไม่ส่งผลดีหรือผลเสียต่อไอเทม อยู่อันดับ {n} จาก {total} ไอเทมระดับตำนานตามเกณฑ์นี้",
+ "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items by this boost.": "ผลดีภายในบิลด์ที่ทำครบจะเทียบไอเทมกับบิลด์ที่ทำครบอื่น ๆ ของแชมเปี้ยนที่ใช้มัน แชมเปี้ยนที่เกมซึ่งทำบิลด์ครบมักไปได้ดีหรือแย่กว่าอยู่แล้วจึงไม่ส่งผลดีหรือผลเสียต่อไอเทม อยู่อันดับ {n} จาก {total} ไอเทมระดับตำนานตามเกณฑ์นี้",
  "What it's built for": "ซื้อไว้เพื่ออะไร",
  "#{rank} of {of}": "อันดับ {rank} จาก {of}",
  "{v} alive": "{v} รอดชีวิต",

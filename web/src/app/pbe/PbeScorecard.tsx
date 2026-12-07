@@ -1,5 +1,6 @@
 import RowLink from "@/components/RowLink";
-import { Name, T } from "@/components/I18n";
+import { NameWords, T } from "@/components/I18n";
+import PbeHit from "./PbeHit";
 import type { forecastScorecard } from "@/lib/analysis";
 import { patchName } from "@/lib/patch-name";
 
@@ -77,15 +78,13 @@ export default function PbeScorecard({ card }: { card: ReturnType<typeof forecas
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img className="icon" src={`/icons/champions/${r.alias}.webp`} alt="" width={24} height={24} loading="lazy" />
                 <span className="rank-name">
-                  <Name kind="champions" id={r.alias}>
+                  <NameWords kind="champions" id={r.alias}>
                     {r.name}
-                  </Name>
+                  </NameWords>
                 </span>
                 <span className="rank-v muted">{signed(r.predicted_pts)}</span>
                 <span className={`rank-v ${r.measured_pts > 0.5 ? "delta-up" : r.measured_pts < -0.5 ? "delta-down" : ""}`}>{signed(r.measured_pts)}</span>
-                <span className={`rank-v ${r.in95 ? "delta-up" : "delta-down"}`}>
-                  {r.in95 ? <P>in range</P> : <P>outside</P>}
-                </span>
+                <PbeHit hit={r.in95} />
               </RowLink>
             ))}
           </div>

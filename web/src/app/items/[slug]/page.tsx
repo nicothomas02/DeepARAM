@@ -14,7 +14,8 @@ import { itemEstimate } from "@/lib/estimates";
 import { itemLift, itemLiftSummary } from "@/lib/analysis";
 import { itemTag } from "@/lib/item-tags";
 import { pageMeta } from "@/lib/meta";
-import { Name, T } from "@/components/I18n";
+import { Name, NameWords, T } from "@/components/I18n";
+import InfoFold from "@/components/InfoFold";
 import { ItemDescription, ItemLabel } from "@/components/ItemLabels";
 import descriptions from "@/data/descriptions.json";
 import { patchName } from "@/lib/patch-name";
@@ -73,9 +74,9 @@ function builderList(list: ItemPage["builders"], games?: Map<string, number>) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="icon" src={`/icons/champions/${b.id}.webp`} alt="" width={24} height={24} loading="lazy" />
           <span className="rank-name">
-            <Name kind="champions" id={b.id}>
+            <NameWords kind="champions" id={b.id}>
               {b.name}
-            </Name>
+            </NameWords>
           </span>
           <span className="rank-v">
             <T ns="items" v={{ pct: pct(b.pickRate) }}>
@@ -281,11 +282,13 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
             )}
           </div>
           {adjusted && adjusted.rank_adjusted !== undefined && (
-            <p className="table-note">
-              <T ns="items" v={{ n: adjusted.rank_adjusted, total: adjusted.rankTotal }}>
-                {"The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it."}
-              </T>
-            </p>
+            <InfoFold>
+              <p className="table-note">
+                <T ns="items" v={{ n: adjusted.rank_adjusted, total: adjusted.rankTotal }}>
+                  {"The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items by this boost."}
+                </T>
+              </p>
+            </InfoFold>
           )}
           {est.granted && (
             <p className="table-note">
@@ -345,9 +348,9 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img className="icon" src={`/icons/champions/${c.id}.webp`} alt="" width={24} height={24} loading="lazy" />
                 <span className="rank-name">
-                  <Name kind="champions" id={c.id}>
+                  <NameWords kind="champions" id={c.id}>
                     {c.name}
-                  </Name>
+                  </NameWords>
                 </span>
                 <span className={`rank-v ${c.gain >= 0.03 ? "wr-good" : ""}`}>
                   <T ns="items" v={{ v: signed(c.gain * 100, "%") }}>
@@ -358,13 +361,15 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
               </RowLink>
             ))}
           </div>
-          <p className="table-note">
-            <T ns="items" v={{ patch: patchName(sim.patch) }}>
-              {
-                "Simulated on patch {patch}: each champion's best simulated build with and without this item, in the same fights. The top line is the middle result across these champions."
-              }
-            </T>
-          </p>
+          <InfoFold>
+            <p className="table-note">
+              <T ns="items" v={{ patch: patchName(sim.patch) }}>
+                {
+                  "Simulated on patch {patch}: each champion's best simulated build with and without this item, in the same fights. The top line is the middle result across these champions."
+                }
+              </T>
+            </p>
+          </InfoFold>
         </section>
       )}
       {purpose && (
@@ -387,9 +392,9 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
                   loading="lazy"
                 />
                 <span className="rank-name">
-                  <Name kind="champions" id={c.id}>
+                  <NameWords kind="champions" id={c.id}>
                     {c.name}
-                  </Name>
+                  </NameWords>
                 </span>
                 <span
                   className={`rank-v ${!c.bestCase && c.rank <= Math.ceil(c.of / 3) ? "wr-good" : ""}`}
@@ -413,22 +418,24 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
               </RowLink>
             ))}
           </div>
-          <p className="table-note">
-            <T ns="items" v={{ patch: patchName(purpose.patch) }}>
-              {
-                "Where this item ranks among each champion's ten most held items, judged on what that champion's role builds items for: the simulator runs its real build with and without each item, and each role's mix of damage, damage taken, crowd control, healing and shields is fitted on real item win rates (patch {patch}). A role whose mix doesn't beat damage alone on two patches is judged on damage."
-              }
-            </T>
-          </p>
-          {purpose.champs.some((c) => c.bestCase) && (
+          <InfoFold>
             <p className="table-note">
-              <T ns="items">
+              <T ns="items" v={{ patch: patchName(purpose.patch) }}>
                 {
-                  "Best case: the simulator uses this item's active perfectly in every fight, so its rank here is an upper bound."
+                  "Where this item ranks among each champion's ten most held items, judged on what that champion's role builds items for: the simulator runs its real build with and without each item, and each role's mix of damage, damage taken, crowd control, healing and shields is fitted on real item win rates (patch {patch}). A role whose mix doesn't beat damage alone on two patches is judged on damage."
                 }
               </T>
             </p>
-          )}
+            {purpose.champs.some((c) => c.bestCase) && (
+              <p className="table-note">
+                <T ns="items">
+                  {
+                    "Best case: the simulator uses this item's active perfectly in every fight, so its rank here is an upper bound."
+                  }
+                </T>
+              </p>
+            )}
+          </InfoFold>
         </section>
       )}
       <p className="patch-note">
