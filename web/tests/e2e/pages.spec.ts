@@ -11,6 +11,7 @@ const PAGES = [
   "/tier-list",
   "/tier-list?tab=augments",
   "/simulator",
+  "/simulator/leaderboards",
   "/pbe",
   "/info",
   "/kitchen",
@@ -403,6 +404,23 @@ test("each Synergies list opens on its own default sort, and no Simulator-made p
   await syn.getByRole("button", { name: /Items/ }).click();
   await syn.getByRole("button", { name: /Champions/ }).click();
   await expect(syn.locator(".syn-sort[aria-pressed=true]")).toContainText("Pick rate");
+});
+
+test("Simulator leaderboards open on each champion's peak build, sort by the gap, and keep Most common as a view", async ({ page }) => {
+  await page.goto("/simulator/leaderboards");
+  const view = page.getByRole("group", { name: "Builds" });
+  await expect(view.getByRole("button", { name: "Peak" })).toHaveAttribute("aria-pressed", "true");
+  const table = page.locator('[role="tabpanel"]:visible table');
+  // Every peak row is marked Projected or Simulated (an icon with its reason on hover).
+  await expect(table.locator("td .est-mark").first()).toHaveAttribute("title", /^(Projected|Simulated) · /);
+  await table.locator("th button", { hasText: /^Gap(?! %)/ }).first().click();
+  await expect(page).toHaveURL(/sort=gap\.(desc|asc)/);
+  // Heals and shields for allies has no search, so only Most common lists it.
+  await expect(page.getByRole("tab", { name: "Heals and shields for allies" })).toHaveCount(0);
+  await view.getByRole("button", { name: "Most common" }).click();
+  await expect(page).toHaveURL(/builds=common/);
+  await expect(page.getByRole("tab", { name: "Heals and shields for allies" })).toHaveCount(1);
+  await expect(page.locator('[role="tabpanel"]:visible td .est-mark')).toHaveCount(0);
 });
 
 test("the Simulator opens in 3D even with the old owner switch's saved 2D pick", async ({ page }) => {

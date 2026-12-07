@@ -12,6 +12,13 @@ Also web/src/data/item-limits.json: the game's ownership limits that tie two or 
 Reminder, Serylda's, Black Cleaver) or Lifeline (Sterak's, Maw, Shieldbow...): you can own at most `max` of them.
 Builds and swaps must respect them (Nico 2026-11-23). Shape: [{"group": name, "max": n, "items": [ids]}].
 
+Also web/src/data/item-transforms.json: {transformed item: the item players buy}, base ids, from the game's specialRecipe
+field (the client's items.json, mirrored under web/public/assets/cd/latest): Seraph's Embrace -> Archangel's Staff,
+Muramana -> Manamune, Fimbulwinter -> Winter's Approach, Diadem of Songs -> Whispering Circlet, Feral Flare ->
+Wriggle's Lantern. Only pairs whose two items are both Howling Abyss items (the groups above). The card folds an item
+and its transformed form into one with it (lib/card-score.ts boughtForm): six-item builds list what players end the game
+with, cores and single items what they buy.
+
 Usage (from the repo root):
   python3 web/scripts/fetch_item_groups.py
 fetch_assets.py --refresh runs it too, so the groups follow each patch.
@@ -22,6 +29,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.normpath(os.path.join(HERE, ".."))
 OUT = os.path.join(WEB, "src", "data", "item-groups.json")
 LIMITS = os.path.join(WEB, "src", "data", "item-limits.json")
+TRANSFORMS = os.path.join(WEB, "src", "data", "item-transforms.json")
+RECIPES = os.path.join(WEB, "public", "assets", "cd", "latest", "plugins", "rcp-be-lol-game-data", "global", "default", "v1", "items.json")
 URL = "https://raw.communitydragon.org/latest/game/items.cdtb.bin.json"
 MAP = "https://raw.communitydragon.org/latest/game/data/maps/shipping/map12/map12.bin.json"
 MODE = "Maps/Shipping/Map12/Modes/KIWI"
@@ -94,6 +103,28 @@ def main():
         json.dump(lim, f, separators=(",", ":"))
         f.write("\n")
     print(f"{len(lim)} item limits -> {os.path.relpath(LIMITS, os.getcwd())}")
+    tr = transforms(json.load(open(RECIPES)), out.keys())
+    with open(TRANSFORMS, "w") as f:
+        json.dump(tr, f, separators=(",", ":"))
+        f.write("\n")
+    print(f"{len(tr)} item transforms -> {os.path.relpath(TRANSFORMS, os.getcwd())}")
+
+
+def transforms(recipes, keys):
+    """{transformed base id: base id of the item bought}, for pairs (specialRecipe) whose items are both in keys,
+    followed to the start of a chain (Frostfang -> Spellthief's Edge for Shard of True Ice)."""
+    keys = {str(k) for k in keys}
+    step = {r["id"]: r["specialRecipe"] for r in recipes if r.get("specialRecipe") and r["specialRecipe"] != r["id"]
+            and str(r["id"]) in keys and str(r["specialRecipe"]) in keys}
+    out = {}
+    for to, frm in step.items():
+        for _ in range(5):
+            if frm not in step:
+                break
+            frm = step[frm]
+        if to % 10000 != frm % 10000:
+            out[str(to % 10000)] = frm % 10000
+    return dict(sorted(out.items(), key=lambda kv: int(kv[0])))
 
 
 if __name__ == "__main__":
