@@ -32,6 +32,16 @@ export function items(): Map<number, Item> {
 
 export const item = (id: number) => items().get(id);
 
+/** Items made from other items (finished items and boots upgrades), not components, potions or trinkets. */
+let built: Set<number> | null = null;
+export function builtItems(): Set<number> {
+  if (built) return built;
+  const file = join(process.cwd(), "public", "assets", "cd", "latest", GAME_DATA, "v1", "items.json");
+  const list = existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as { id: number; from?: number[] }[]) : [];
+  built = new Set(list.filter((i) => (i.from?.length ?? 0) > 0).map((i) => i.id));
+  return built;
+}
+
 /** Items only an augment hands out as a quest reward; they're left out of build lists (guide/augment_rules.json). */
 let rewards: Set<number> | null = null;
 export function rewardItems(): Set<number> {
