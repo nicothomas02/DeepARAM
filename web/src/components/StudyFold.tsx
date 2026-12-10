@@ -12,7 +12,9 @@ export default function StudyFold() {
     if (!section || !matchMedia("(max-width: 700px)").matches) return;
     const studies = [...section.querySelectorAll(":scope > .research-study")] as HTMLElement[];
     const cleanups: (() => void)[] = [];
-    const sets: Map<string, (open: boolean) => void> = new Map();
+    // Each folded study and its open/close function; a #link opens the study whose id equals it (compared, never
+    // used as a key to look a function up).
+    const folds: { id: string; set: (open: boolean) => void }[] = [];
     for (const study of studies) {
       const head = study.querySelector(":scope > h3") as HTMLElement | null;
       if (!head) continue;
@@ -28,7 +30,7 @@ export default function StudyFold() {
       head.tabIndex = 0;
       head.setAttribute("role", "button");
       set(false);
-      if (study.id) sets.set(study.id, set);
+      if (study.id) folds.push({ id: study.id, set });
       const toggle = () => set(head.getAttribute("aria-expanded") !== "true");
       const key = (e: KeyboardEvent) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -50,11 +52,16 @@ export default function StudyFold() {
       });
     }
     const openHash = () => {
-      const id = decodeURIComponent(location.hash.slice(1));
-      const set = sets.get(id);
-      if (!set) return;
-      set(true);
-      document.getElementById(id)?.scrollIntoView();
+      let id = "";
+      try {
+        id = decodeURIComponent(location.hash.slice(1));
+      } catch {
+        return;
+      }
+      const fold = folds.find((f) => f.id === id);
+      if (!fold) return;
+      fold.set(true);
+      document.getElementById(fold.id)?.scrollIntoView();
     };
     openHash();
     window.addEventListener("hashchange", openHash);
