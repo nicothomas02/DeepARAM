@@ -317,6 +317,13 @@ struct Passive {
     int onHitExtra = 0;
     bool ownInstance = false;  // on an attack, a damage instance of its own: Black Cleaver's Carve stacks again in the
                                // same frame (Qiyana's Royal Privilege: a bug; Senna's Relic Cannon; League wiki)
+    // Blitzcrank's Static Field (League wiki kit data): readySlot: only while that ability is off cooldown;
+    // stackTick > 0: each proc puts a stack on the target instead of hitting, and one stack strikes it every stackTick
+    // seconds (bin ZapCountdown); abilityDamage: the strike is that ability's damage (spell damage, wiki: ability amps,
+    // Jeweled Gauntlet's crits, ability-damage items such as Liandry's and Malignance).
+    char readySlot = 0;
+    double stackTick = 0;
+    bool abilityDamage = false;
     std::vector<Hit> hits;
     std::vector<Hit> aoeHits;   // > 0 hits: what the other enemies near the target take instead (Sylas' Petricite Burst)
 };

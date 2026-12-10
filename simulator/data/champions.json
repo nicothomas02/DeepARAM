@@ -4373,7 +4373,38 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: The cast deals the active pulse; the passive zap is only on attacks while R is off cooldown"
+      "hand override: The cast deals the active pulse; the passive zaps (basic attacks while R is ready) are the champion passive in passives.json"
+     ]
+    }
+   ],
+   "passives": [
+    {
+     "trigger": "attack",
+     "every": 1,
+     "cooldown": 0.0,
+     "per_target": false,
+     "charges": 1,
+     "max_charges": 1,
+     "aoe": false,
+     "below_hp": 0.0,
+     "ability_cdr": 0.0,
+     "ready_slot": "R",
+     "stack_tick": 1.0,
+     "ability_damage": true,
+     "onhit_effect": true,
+     "hits": [
+      {
+       "type": "magic",
+       "calc": "PassiveDamage",
+       "scaling": {
+        "const": 168.94,
+        "ap": 0.5,
+        "bonus_mana": 0.02
+       },
+       "target": "flat",
+       "per_second": false,
+       "alt": false
+      }
      ]
     }
    ],

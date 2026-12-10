@@ -56,6 +56,20 @@
    ]
   }
  ],
+ "Blitzcrank": [
+  {
+   "trigger": "attack",
+   "spell": "R",
+   "calcs": [
+    "PassiveDamage"
+   ],
+   "ready_slot": "R",
+   "stack_tick": "ZapCountdown",
+   "ability_damage": true,
+   "onhit_effect": true,
+   "why": "Static Field's passive (League wiki kit data, game file R spell): while R is off cooldown each basic attack puts a stack on the target on-hit, and one stack strikes it every 1 s (ZapCountdown) for R's PassiveDamage as spell damage; on-hit effects applied again (Blade Waltz, Statikk Shiv's chain lightning) add stacks"
+  }
+ ],
  "Brand": [
   {
    "trigger": "ability",

@@ -1071,7 +1071,7 @@ def parse_geometry(spell, slot, area, attack_range):
     return g
 
 
-def parse_passives(bin_data, record, rules, strings, base, attack_range, notes):
+def parse_passives(bin_data, record, rules, strings, base, attack_range, notes, spell_objs=None):
     """The champion's passive damage (its tooltip's damage numbers, as for abilities) with
     when it lands, from data/passives.json."""
     path = record.get("mCharacterPassiveSpell")
@@ -1083,7 +1083,7 @@ def parse_passives(bin_data, record, rules, strings, base, attack_range, notes):
     parsed = parse_spell("P", obj, strings, base, attack_range)
     ev = Evaluator(obj.get("mSpell") or {}, RANKS.get("P", 1), base, set())
 
-    def value(v, default):
+    def value(v, default, ev=ev):
         if isinstance(v, (int, float)):
             return float(v)
         if isinstance(v, str):
@@ -1096,7 +1096,15 @@ def parse_passives(bin_data, record, rules, strings, base, attack_range, notes):
     out = []
     for rule in rules:
         want = rule.get("calcs")
-        hits = [dict(h, per_second=False) for h in parsed["hits"]
+        src, rev = parsed, ev
+        if rule.get("spell"):  # numbers from an ability's spell (Blitzcrank's Static Field passive is R's)
+            sobj = (spell_objs or {}).get(rule["spell"])
+            if sobj is None:
+                notes.append(f"P: {rule['spell']} spell data not found")
+                continue
+            src = parse_spell(rule["spell"], sobj, strings, base, attack_range)
+            rev = Evaluator(sobj.get("mSpell") or {}, RANKS.get(rule["spell"], 1), base, set())
+        hits = [dict(h, per_second=False) for h in src["hits"]
                 if (want is None and not h["alt"]) or (want and h["calc"].split("~")[0] in want)]
         if rule.get("hits"):  # whole hits by hand: an ability's passive on-hit that the passive tooltip lacks
             hits = [dict(h, per_second=False) for h in rule["hits"]]
@@ -1142,6 +1150,10 @@ def parse_passives(bin_data, record, rules, strings, base, attack_range, notes):
             **({"aoe_hits": aoe_hits, "aoe_radius": round(value(rule.get("aoe_radius"), 350.0), 3)} if aoe_hits else {}),
             **({"charged_as": round(value(rule["charged_as"], 0.0), 4)} if rule.get("charged_as") else {}),
             **({"charge_duration": round(value(rule["charge_duration"], 0.0), 3)} if rule.get("charge_duration") else {}),
+            **({"ready_slot": rule["ready_slot"]} if rule.get("ready_slot") else {}),
+            **({"stack_tick": round(value(rule["stack_tick"], 0.0, rev), 3)} if rule.get("stack_tick") else {}),
+            **({"ability_damage": True} if rule.get("ability_damage") else {}),
+            **({"onhit_effect": True} if rule.get("onhit_effect") else {}),
             "hits": hits,
         })
     return out
@@ -1504,7 +1516,7 @@ def main():
             if move and "move" not in a["geometry"]:
                 a["geometry"]["move"] = move  # "dash" or "blink": the caster travels with the ability
 
-        passives = parse_passives(bin_data, record, passive_rules.get(c["id"]), strings, base, s["attackrange"], notes)
+        passives = parse_passives(bin_data, record, passive_rules.get(c["id"]), strings, base, s["attackrange"], notes, spell_objs)
 
         bal = balance.get(norm(c["name"])) or balance.get(norm(c["id"]))
         if not bal:

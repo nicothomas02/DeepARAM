@@ -311,6 +311,14 @@ SPEC = {
                    "full effects to other enemies they hit (wiki; the game's 30% DamageDeductionRatio is only for the "
                    "same enemy hit again), so they deal its full-range damage (Javelin Toss); 2 other enemies hit by "
                    "them and 30 of its 10-50 ability haste (AHMin, AHMax) assumed"},
+    1006: {"effects": {"trig_on": TIMER, "trig_cd": field("cooldownTime"), "trig_type": PHYS, "trig_": calc("Damage"),
+                       "waltz_hits": dv("TotalHits"), "waltz_cap": 6, "waltz_onhit": 0.5, "waltz_every": 0.25,
+                       "waltz_range": field("castRange")},
+           "confidence": "approx",
+           "note": "summoner spell: 8 blinks (TotalHits) over 1.75 s, the target first and last, the rest to the nearest "
+                   "other enemy; damage capped at 6 blinks' worth and on-hit at 50% (League wiki); untargetable and "
+                   "unable to act while it lasts. Cooldown 76.5 s (game file) with the Mayhem aura's summoner spell "
+                   "haste = 45 s (wiki). ASSUMPTIONS: the blinks land at once; the cap is spread evenly over the blinks"},
     2073: {"spell_bind": "any", "effects": {"spell_vamp": dv("Lifesteal")}},
     2076: {"stats": {"armor": 40, "mr": 40}, "note": "20 + about 20 from stacks assumed"},
     2077: {"spell_bind": "cc", "effects": {"trig_on": IMMOBILIZE, "trig_bound": 1, "trig_type": MAGIC, "trig_": calc("Damage"),
@@ -624,7 +632,7 @@ SPEC = {
 # Listed with the reason they have no effect in a simulated fight.
 NOT_MODELED = {
     "allies": [3025, 3149, 1005, 1072, 1076, 1095, 1104, 1141, 1420, 2004, 2082, 2104, 2108, 2137, 1372, 2082, 2108, 2137],
-    "summoner spells, Snowball or Flash": [3004, 3071, 1006, 1116, 1187, 1347, 1348, 1386, 1392, 2034, 2063,
+    "summoner spells, Snowball or Flash": [3004, 3071, 1116, 1187, 1347, 1348, 1386, 1392, 2034, 2063,
                                            2080, 1334, 1342, 2034, 2063],
     "gold, items or random augments": [1237, 1238, 1243, 1318, 1319, 1337, 1384, 2089,
                                        2095, 2128, 12317, 1343, 1313, 1391, 2089, 2095, 2128, 1338, 1340, 1411, 1317, 1341, 2001],

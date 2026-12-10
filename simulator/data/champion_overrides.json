@@ -688,7 +688,7 @@
     "PassiveDamage": 0,
     "ActiveDamage": 2
    },
-   "why": "The cast deals the active pulse; the passive zap is only on attacks while R is off cooldown"
+   "why": "The cast deals the active pulse; the passive zaps (basic attacks while R is ready) are the champion passive in passives.json"
   },
   "W": {
    "buff": {

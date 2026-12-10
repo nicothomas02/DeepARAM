@@ -258,6 +258,10 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ps.critMult = std::max(0.0, p["crit_mult"].asNumber(0));
         ps.onHitExtra = std::max(0, static_cast<int>(p["onhit_extra"].asNumber(0)));
         ps.ownInstance = p["own_instance"].asBool(false);
+        if (const std::string rs = p["ready_slot"].asString(); !rs.empty()) ps.readySlot = rs[0];
+        ps.stackTick = std::max(0.0, p["stack_tick"].asNumber(0));
+        ps.abilityDamage = p["ability_damage"].asBool(false);
+        ps.onHitEffect = p["onhit_effect"].asBool(false);
         for (const auto& h : p["hits"].arr) ps.hits.push_back(hitOf(h));
         for (const auto& h : p["aoe_hits"].arr) ps.aoeHits.push_back(hitOf(h));
         if (!ps.hits.empty()) k.passives.push_back(ps);
@@ -5664,6 +5668,16 @@ private:
             if (static_cast<int>(i) == passiveStrike_) continue;  // its own on-hit application doesn't set it off again
             if (again && (!p.onHitEffect || p.trigger == T::AfterAbility || (!primary && p.every > 1) || skipped('I'))) continue;
             if (p.needsStunned && (t_ >= e->ccUntil || e->frozenUsed == e->ccUntil)) continue;
+            if (p.readySlot && !slotReady(p.readySlot)) continue;  // Static Field: only while R is off cooldown
+            if (p.stackTick > 0) {
+                // A stack on the target; one strikes it every stackTick seconds (zapPassives). On-hit effects applied
+                // again (Blade Waltz, Statikk Shiv's bounces) add a whole stack. ASSUMPTION: their reduced
+                // effectiveness doesn't shrink the later strike (the wiki doesn't say).
+                auto& z = st.zaps[e->uid];
+                if (z.first == 0) z.second = t_ + p.stackTick;
+                ++z.first;
+                continue;
+            }
             int leg = -1;
             if (p.legs > 0) {
                 const Vec d = e->pos - me_;
@@ -5759,7 +5773,45 @@ private:
         }
         return as;
     }
-    struct PassiveState { int count = 0, charges = 0; double readyAt = 0, chargesUntil = 0; std::map<int, double> targetReady, legReady; };
+    struct PassiveState {
+        int count = 0, charges = 0;
+        double readyAt = 0, chargesUntil = 0;
+        std::map<int, double> targetReady, legReady;
+        std::map<int, std::pair<int, double>> zaps;  // stackTick: stacks on each enemy and when the next one strikes
+    };
+    bool slotReady(char slot) const {
+        for (size_t j = 0; j < readyAt_.size() && j < ch_.abilities.size(); ++j)
+            if (ch_.abilities[j].slot == slot) return readyAt_[j] <= t_;
+        return false;
+    }
+    // Static Field's stacks strike, one per enemy every stackTick seconds, up to `until`, as the ability's damage when
+    // abilityDamage. The stacks keep striking after the ability is cast (wiki: consumed while the target is afflicted).
+    void zapPassives(double until) {
+        for (size_t i = 0; i < ch_.passives.size() && i < passiveState_.size(); ++i) {
+            const Passive& p = ch_.passives[i];
+            if (p.stackTick <= 0) continue;
+            for (auto& [uid, z] : passiveState_[i].zaps) {
+                Enemy* e = nullptr;
+                for (Enemy& o : enemies_)
+                    if (o.uid == uid) e = &o;
+                while (z.first > 0 && z.second <= until + 1e-9) {
+                    --z.first;
+                    z.second += p.stackTick;
+                    if (!e || !e->alive) { z.first = 0; break; }  // a dead target's stacks are gone
+                    const char was = curSlot_;
+                    if (p.abilityDamage) curSlot_ = p.readySlot ? p.readySlot : 'R';
+                    const Source src = !p.abilityDamage ? SrcPassive : curSlot_ == 'Q' ? SrcQ : curSlot_ == 'W' ? SrcW
+                                       : curSlot_ == 'E' ? SrcE : SrcR;
+                    const double amp = p.abilityDamage ? abilityAmp_ * abilityCritFactor() : 1.0;
+                    for (const auto& h : p.hits)
+                        if (e->alive) dealHit(e, hitRaw(h, *e) * amp, h, src);
+                    if (p.abilityDamage && e->alive) onAbilityDamage(e, false);
+                    if (p.abilityDamage && e->alive) trigger(OnAbility, e);
+                    curSlot_ = was;
+                }
+            }
+        }
+    }
     std::vector<PassiveState> passiveState_;
 
     // Blackfire Torch: burn_ap_stack more Ability Power for each enemy champion your burn is on (APPerStack).
@@ -5777,6 +5829,7 @@ private:
 
     void tickAuras(double until) {
         burnAp(until);
+        zapPassives(until);
         if (windowPending_ && until >= rWindowUntil_) {  // It's Killing Time: the marks detonate
             windowPending_ = false;
             for (Enemy& e : enemies_) {
@@ -6142,6 +6195,56 @@ private:
         }
         return true;
     }
+    // Blade Waltz (League wiki; game file ARAM_BladeWaltz): blink to the target, then to the nearest other enemy
+    // champion every waltz_every seconds, waltz_hits blinks in all, the last one back on the target; each blink deals
+    // the trig_ damage and applies on-hit effects at waltz_onhit, the damage capped at waltz_cap blinks' worth. You
+    // are untargetable and can't act while it lasts. Cast when the target is within waltz_range; its cooldown is the
+    // summoner spell's, shortened by the Mayhem aura's summoner spell haste (76.5 s -> 45 s, as the wiki says).
+    // ASSUMPTIONS (flagged): the blinks land at once rather than every 0.25 s; each enemy blinked to takes an even
+    // share of the cap (8 blinks deal 6 blinks' damage); "nearest other" is nearest to the enemy you're on, so with
+    // one enemy left every blink goes to it; blink distance charges Energized items like the simulator's dashes.
+    bool bladeWaltz(Trig& tr) {
+        const Bag& f = *tr.fx;
+        const double range = get(f, "waltz_range", 600);
+        if (distTo(P()) > range) return false;
+        const int hits = std::max(1, static_cast<int>(get(f, "waltz_hits")));
+        const double share = std::min(1.0, get(f, "waltz_cap", hits) / hits), onhit = get(f, "waltz_onhit");
+        const double dur = get(f, "waltz_every", 0.25) * (hits - 1);
+        tr.readyAt = t_ + get(f, "trig_cd") * 100.0 / (100.0 + rules_.summonerHaste);
+        Enemy* first = &P();
+        std::vector<Enemy*> seq{first};
+        Enemy* cur = first;
+        for (int i = 1; i < hits - 1; ++i) {
+            Enemy* next = cur;
+            double best = range + 1;
+            for (Enemy& o : enemies_) {
+                if (&o == cur || !canHit(o, t_)) continue;
+                const double d = len(o.pos - cur->pos);
+                if (d < best) { best = d; next = &o; }
+            }
+            seq.push_back(next);
+            cur = next;
+        }
+        if (hits > 1) seq.push_back(first);
+        for (Enemy* o : seq) {
+            if (!o->alive) continue;
+            energizeMoved(len(o->pos - me_));
+            me_ = o->pos;
+            clampLane(me_);
+            const double dmg = amountOf(f, "trig_", o) * share;
+            if (dmg > 0) deal(o, dmg, DamageType::Physical, SrcItems);
+            if (onhit > 0 && o->alive) onHitAgain(o, onhit, &tr);
+        }
+        recordPositions(t_, true);
+        if (!meUntargetable(t_)) untargetFrom_ = t_;
+        untargetUntil_ = std::max(untargetUntil_, t_ + dur);
+        busyUntil_ = onTick(t_ + dur);
+        t_ = std::min(busyUntil_, duration_);
+        advance(t_);
+        nextAttack_ = std::max(nextAttack_, t_);
+        return true;
+    }
+
     // A max Health buff running out. ASSUMPTION: you keep the same share of your Health (the League wiki doesn't say).
     void endGrow() {
         if (growHp_ <= 0) return;
@@ -7431,6 +7534,10 @@ bool Fight::step() {
         }
         // Augments that go off on their own every so often (Ok Boomerang, FireFox...).
         for (auto& tr : trigs_) {
+            if (get(*tr.fx, "waltz_hits") > 0) {  // Blade Waltz: a summoner spell of its own
+                if (t_ >= tr.readyAt && hasPrimary() && !inCc(t_) && bladeWaltz(tr)) return !(dead_ || t_ >= duration_);
+                continue;
+            }
             if (static_cast<int>(get(*tr.fx, "trig_on")) != OnTimer || t_ < tr.readyAt || !hasPrimary()) continue;
             const double around = get(*tr.fx, "trig_around_me");
             if (around > 0 ? near(me_, around).empty() : distTo(P()) > get(*tr.fx, "trig_range", 700)) continue;
