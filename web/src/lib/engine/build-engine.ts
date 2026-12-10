@@ -49,7 +49,7 @@ import coreStrictnessData from "../../data/core-strictness.json";
 import realLeadData from "../../data/item-real-lead.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.99";
+export const ENGINE_VERSION = "1.4.100";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -177,6 +177,7 @@ export const RULES: Record<string, Rule> = {
   rerollConflicts: { source: "game data", on: true, why: "A card that can't work with an augment you took (augmentConflicts: Back To Basics and ultimate augments, a third summoner spell) is never the card to keep, and a reroll that draws one is worth nothing more than what you hold. Before, its full score could make it the best card ('Take') while a working card was marked Reroll. Augment reroll review 2026-11-28." },
   offerWeights: { source: "data", on: true, why: "Estimated. Captures 2026-11-28 (232 cards read on 60 screens, 20 games): offered cards sit above the champion's average augment (+0.76 +- 0.20 pts, pick-rate percentile 0.57 +- 0.02 where an even draw gives 0.50; augments under 0.2% of the champion's picks came up 7 times vs 13 expected, over 3% 99 vs 80), so the game draws from a smaller or weighted pool than the full champion list (no Riot source gives weights; a secondhand report says ability augments are filtered per champion). Each augment's chance in a reroll draw, and as a combo partner still to come (partnerOdds), is 1 + 0.84 x (its pick-rate percentile at that tier - 0.5), the line that matches the 0.57 mean. Needs the caller to pass champ. Nico chose 2026-11-28 (card: 'Turn it on, marked estimated')." },
   rerollBurn: { source: "assumption", on: true, why: "Every card shown and not taken is gone for the rest of the game (seenAugments), so a reroll also burns the card it draws. A reroll is charged that loss: for each augment it can draw, the chance it would be offered again on a later screen (partnerOdds: tier odds, SCREEN_DRAWS cards a screen, offer weights) times how much it would beat the best of that screen's other draws (the expected (score - best of SCREEN_DRAWS - 1 draws)+ from this pool). A card says Reroll only when the expected gain now beats that charge; when no card does, the screen says Take now, no rerolls. The last screen burns nothing, so it stays free. Not on Command Line's hacked reroll (hackedWeakest). Nico decides (2026-12-06): 'indicate when augment should be taken immediately without rerolling others if it's a best in slot to minimize risk of eliminating another good augment from pool'. Estimated." },
+  weakBestNow: { source: "assumption", on: true, why: "rerollOrder holds the best card's reroll until the other cards have used theirs, so on a weak screen the best card shows Take first and Reroll only at the end. When the best card sits below this champion's average draw at its tier by the minimum gain (rerollMinGain) after its burn (rerollBurn), it says Reroll at once: judged by the score gap to the pool, not by rank. Not on the last screen. Replay of Nico's 38 games (Dec 7-10, 132 screens): the app called the weak best card's reroll at the end on 14 of 18 screens under 50 DeepScore; Nico took a weak best card before rerolling the others once. Nico approved 2026-12-10 ('gamble the best card sooner', 'value each augment's score rather than ranking'). Estimated." },
   rerollAll: { source: "game data", on: true, why: "Every card you won't take gets Reroll: each card can be rerolled once (wiki) and you keep the best card either way, so a reroll of any other card can only help this screen (expected best of the screen never drops; rerollBurn charges what the drawn card burns from later screens). The best card gets Reroll only when the average reroll at its rarity beats it by the minimum gain, else Take. Nico 2026-11-27: use all rerolls possible unless rerolling a good augment is estimated to be worse." },
   pairCritFit: { source: "data", on: true, why: "A crit item from a measured augment -> item pattern (augmentItems: Jeweled Gauntlet -> Infinity Edge) needs the crit style among the champion's own buys (critShare at least 3%, kitFit's crit bar), unless ADAPt turns its AD into AP. The patterns are pooled over all champions of a damage kind: 50% of 'mixed' Jeweled Gauntlet holders build Infinity Edge, which put it in the path of 20 champions whose players almost never buy crit (Braum, Leona, Thresh, Taric, Lulu, Shen, Poppy...); in the archive 2 of 19 Gauntlet holders on those champions built it (59% on champions with 10%+ crit buys). 2026-12-07, Nico's Jeweled Gauntlet question." },
   dataVeto: { source: "data", on: true, why: "Real data first (Nico 2026-12-10: 'prioritize data until the simulator's gap closes more'). A counter or kit swap (not an augment's: those hang on the augment held, which the champion's overall win rates can't see) gives way when the champion's own real games clearly favour the planned item it would replace: its real win lead (AramHex, shrunk by games, plus the item's measured selection offset, because counters are bought into harder games; web/src/data/item-real-lead.json from research/calibration/real_lead.py) beats the swap's by more than DATA_VETO_MARGIN points plus twice their combined standard error. Items under 300 games on the champion have no say (the swap stands). Nico's Katarina game 2026-12-08: 'Vs high health' put Lord Dominik's (-5.0 on Katarina) in Terminus's place (+2.3)." },
@@ -1086,6 +1087,15 @@ export function rerollAdvice(
   // rerollAll: a reroll of a card you won't take is free (you keep the best either way); the best card only when its
   // own reroll is worth the minimum gain
   let cards: Record<number, "reroll" | "take" | "done" | "keep"> | undefined;
+  // weakBestNow: while the others still have their rerolls, the best card says Reroll at once when even an average
+  // draw beats it by the minimum gain after its burn (the score gap to the pool, not its rank); not on the last screen
+  const weakNow = (j: number) => {
+    if (!RULES.weakBestNow.on || hacked || !othersOpen(j) || picksLeft(taken.length, opts.headliner, opts) <= 0) return false;
+    const draw = poolAt(tierOf(offered[j].id)).filter((d) => Number.isFinite(d.x));
+    if (draw.length < 5) return false;
+    const mean = draw.reduce((t, d) => t + d.w * d.x, 0) / draw.reduce((t, d) => t + d.w, 0);
+    return mean - best - burn(tierOf(offered[j].id)) >= Math.max(min, Number.MIN_VALUE);
+  };
   if (RULES.rerollAll.on && hacked && RULES.hackedWeakest.on) {
     // hackedWeakest (Nico 2026-11-29): only the first reroll on a Command Line screen draws a tier higher, so it goes on
     // the weakest card (the draw then only has to beat the better two: the most it can add) and the best card is kept.
@@ -1112,7 +1122,7 @@ export function rerollAdvice(
         const draw = hacked ? hackedAt(tierOf(o.id)) : poolAt(tierOf(o.id));
         const keep = Math.max(...v.filter((__, k) => k !== j), -Infinity);
         const g = draw.length >= 5 && !othersOpen(j) ? after(draw, keep) - best - burn(tierOf(o.id)) : -Infinity;
-        cards![o.id] = !done.has(o.id) && g > 0 && g >= min ? "reroll" : "take";
+        cards![o.id] = !done.has(o.id) && ((g > 0 && g >= min) || weakNow(j)) ? "reroll" : "take";
       }
       else if (done.has(o.id)) cards![o.id] = "done";
       else {
