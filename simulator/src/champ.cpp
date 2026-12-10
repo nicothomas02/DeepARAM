@@ -1840,6 +1840,17 @@ private:
     double missingFrac() const {
         return maxHp_ > 0 ? std::clamp((1.0 - myHp_ / maxHp_) / FXOR("missing_cap", 0.7), 0.0, 1.0) : 0.0;
     }
+    // Multishot's quest: tier k (k extra missiles) once the ability has hit champions (multishot_qk / its base cooldown)
+    // times. A cast every cooldown for multishot_uptime of the game so far (rules levelMinutes at the fight's level), one
+    // champion hit a cast, makes that minutes x 60 x uptime x (1 + haste / 100) >= multishot_qk: the base cooldown cancels.
+    double multishotTier(const Bag& f) const {
+        const double m = rules_.minuteAt(sc_.level);
+        const double reach = (m >= 1e8 ? 0.0 : m) * 60.0 * get(f, "multishot_uptime") * (1.0 + ah_ / 100.0);
+        int tier = 0;
+        for (int k = 1; k <= 6; ++k)
+            if (const double need = get(f, "multishot_q" + std::to_string(k)); need > 0 && reach >= need) tier = k;
+        return tier;
+    }
     // Overlord's Bloodmail's Retribution: up to ad_missing_pct more Attack Damage, full at ad_missing_at missing Health.
     void updateRetribution() {
         const double at = FXOR("ad_missing_at", 0.7);
@@ -4707,7 +4718,7 @@ private:
         // Pentakill (HEAVY, POWER, THRASH, DOOM): more damage on one ability slot.
         const char slotKey[] = {'a', 'm', 'p', '_', static_cast<char>(a.slot - 'A' + 'a'), 0};
         double spellAmp = 1 + get(fx_, slotKey), extraTargets = 0, extraAmp = 0, recast = 0, spellVamp = 0, fear = 0, fearRadius = 0;
-        double spellCrit = 0;
+        double spellCrit = 0, missiles = 0, repeatAmp = 0;
         bool splitFar = false;  // Spell Split: the split missiles fly on past the ability's range
         for (const auto& bd : bound_) {
             if (bd.idx != idx) continue;
@@ -4717,6 +4728,10 @@ private:
             extraTargets += get(f, "spell_extra_targets");
             extraAmp = std::max(extraAmp, get(f, "spell_extra_amp"));
             splitFar = splitFar || get(f, "spell_split_far") > 0;
+            if (get(f, "multishot_q1") > 0) {
+                missiles += multishotTier(f);
+                repeatAmp = std::max(repeatAmp, get(f, "spell_repeat_amp"));
+            }
             recast += get(f, "spell_recast");
             spellVamp += get(f, "spell_vamp");
             fear = std::max(fear, std::min(get(f, "spell_fear"), a.cooldown / 20.0));
@@ -4861,6 +4876,19 @@ private:
                 targets.push_back({o, extraAmp});
                 --left;
             }
+        }
+        // Multishot: the extra missiles fan out in a cone; another enemy near the target takes one at full damage, and the
+        // rest hit the target again for spell_repeat_amp each (wiki: later hits of one cast on the same enemy deal 30%).
+        // ASSUMPTION: each other enemy within 400 of the target is in the cone.
+        if (missiles >= 0.5 && shot.primaryHit && !targets.empty()) {
+            int left = static_cast<int>(missiles + 0.5);
+            for (Enemy* o : near(shot.hits.front()->pos, 400, shot.hits.front())) {
+                if (left <= 0) break;
+                if (std::any_of(targets.begin(), targets.end(), [&](const auto& t) { return t.first == o; })) continue;
+                targets.push_back({o, 1.0});
+                --left;
+            }
+            targets.front().second += left * repeatAmp;
         }
         double dealt = 0, listed = 0;  // listed: damage before resists, for heals the game reads from that
         bool wallAny = false;  // a knockback put someone into a wall

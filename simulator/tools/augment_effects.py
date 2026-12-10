@@ -306,6 +306,15 @@ SPEC = {
     2062: {"spell_bind": "aoe", "effects": {"spell_recast": 0.6},
            "note": "on your strongest area ability (the strongest damaging basic ability when none is an area); the copy lands where you aim, so 60% of its damage again assumed"},
     2065: {"spell_bind": "any", "effects": {"spell_fear": dv("MaximumFearDuration"), "spell_fear_radius": dv("FearRange")}},
+    2055: {"spell_bind": "missile",
+           "effects": {"multishot_q1": 50, "multishot_q2": 300, "multishot_q3": 1000, "multishot_q4": 3000,
+                       "multishot_q5": 7000, "multishot_q6": 15000, "multishot_uptime": 0.5,
+                       "spell_repeat_amp": dv("DamageDeductionRatio")},
+           "note": "on your strongest missile ability: one more missile per quest tier, fanned out in a cone (wiki); "
+                   "tier k once it has hit champions (50, 250, 700, 2000, 4000, 8000 more) / its base cooldown times "
+                   "(MultishotQuest milestones); a cast each cooldown for half the game so far, one champion hit a cast, "
+                   "assumed; other enemies within 400 of the target take a missile each, the rest hit the target again "
+                   "for 30% (DamageDeductionRatio)"},
     2072: {"spell_bind": "missile", "effects": {"spell_extra_targets": 2, "spell_extra_amp": 1, "spell_split_far": 1, "spell_ah": 30},
            "note": "on your strongest missile ability: it splits in two past its range, and the split missiles apply its "
                    "full effects to other enemies they hit (wiki; the game's 30% DamageDeductionRatio is only for the "
@@ -658,5 +667,5 @@ NOT_MODELED = {
                                        2095, 2128, 12317, 1343, 1313, 1391, 2089, 2095, 2128, 1338, 1340, 1411, 1317, 1341, 2001],
     "dying, reviving or takedowns": [3121, 2026, 2031, 2032, 1400],
     "movement or brush": [1073, 1105, 2042, 2043, 2119, 2125, 1070, 1316, 1405, 2042],
-    "abilities the simulator can't tell apart": [1154, 2055, 2064, 2078, 2096, 2126, 2148],
+    "abilities the simulator can't tell apart": [1154, 2064, 2078, 2096, 2126, 2148],
 }
