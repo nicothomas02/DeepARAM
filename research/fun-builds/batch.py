@@ -21,12 +21,16 @@ COMBO_MIN = 0.10      # synergy lower bound (log value; about +10% value beyond 
 
 def combo_themes(champ):
     """'a+b' themes for ceiling.py: the champion's strongest pairs whose synergy's lower bound (mean - 2 SE over fresh
-    seeds) clears COMBO_MIN, both augments verified models or the pair a confirmed-mechanics rule, no augment reused."""
+    seeds) clears COMBO_MIN, both augments verified models or the pair a confirmed-mechanics rule, no augment reused.
+    Both augments must be in the champion's live Mayhem pool: pairs.json may predate a patch that took one out (16.24
+    dropped Dual Wield from Ivern, Purist - Caster from Kalista), and a playstyle can't use an augment it isn't offered."""
     if not os.path.exists(PAIRS): return []
     d = json.load(open(PAIRS))["champions"].get(champ)
+    pool = set(C.POOL.get(str(C.CID.get(champ))) or [])
     out, used = [], set()
     for r in (d or {}).get("pairs", []):
         if r["lo"] < COMBO_MIN or (r["approx"] and "rule" not in r) or {r["a"], r["b"]} & used: continue
+        if not {r["a"], r["b"]} <= pool: continue
         out.append(f"{r['a']}+{r['b']}"); used |= {r["a"], r["b"]}
         if len(out) == COMBOS: break
     return out

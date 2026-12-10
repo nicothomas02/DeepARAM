@@ -5,6 +5,7 @@ import WinRate from "@/components/WinRate";
 import { DeepScoreInline } from "@/components/DeepScore";
 import { Mark } from "@/components/TipButton";
 import TooFew from "@/components/champion/TooFew";
+import { TooFewPickRate } from "@/components/champion/FewPlayers";
 import { sampleLevel } from "@/lib/stats";
 
 // Champion page building blocks: a panel with a title and row count, a header row, and ranked rows whose
@@ -156,7 +157,7 @@ export function SkillCells({ r }: { r: Rated & { games?: number } }) {
   return (
     <>
       <Cell value={<TooFew n={r.games ?? 0} />} label="Win rate" />
-      <Cell value={pct(r.pickRate)} label="Pick rate" />
+      <Cell value={<TooFewPickRate text={pct(r.pickRate)} n={r.games ?? 0} />} label="Pick rate" />
       <Cell value={<TooFew n={r.games ?? 0} />} label="Win rate boost" />
     </>
   );

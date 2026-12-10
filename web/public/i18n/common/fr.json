@@ -265,5 +265,10 @@
  "Get the app": "Télécharger l'app",
  "Desktop app": "Application de bureau",
  "Next patch's Mayhem changes.": "Changements de l'ARAM du chaos au prochain patch.",
- "Mayhem teamfights with each champion's best build the Simulator found": "Combats d'équipe Mayhem avec le meilleur build trouvé par le simulateur pour chaque champion"
+ "Mayhem teamfights with each champion's best build the Simulator found": "Combats d'équipe Mayhem avec le meilleur build trouvé par le simulateur pour chaque champion",
+ "Offline": "Hors ligne",
+ "You're offline.": "Tu es hors ligne.",
+ "This page isn't saved on this device. These pages you opened recently still work without a connection.": "Cette page n'est pas enregistrée sur cet appareil. Ces pages ouvertes récemment fonctionnent sans connexion.",
+ "Saved on this device": "Enregistré sur cet appareil",
+ "Nothing saved yet. Pages you open while online are kept here.": "Rien d'enregistré pour l'instant. Les pages ouvertes en ligne sont gardées ici."
 }

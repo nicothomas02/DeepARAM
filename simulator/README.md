@@ -277,7 +277,7 @@ Boots, five legendaries and four augments. Items are searched greedily to pick a
 
 ## Tuning sensitivity and validation
 
-Two reports feed the Simulator page's Tuning and Accuracy tabs (`make analysis`, also run by `make replay`), both
+Two reports feed the two Simulator studies on Methodology > Research (deeparam.com/methodology?tab=research, #simulator-tuning and #simulator-accuracy; they were the Simulator page's Tuning and Accuracy tabs) (`make analysis`, also run by `make replay`), both
 in `analysis/`:
 
 - **Tuning sensitivity** (`tools/sensitivity.py` -> `analysis/tuning-sensitivity.json`): every champion, with its

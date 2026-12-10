@@ -335,5 +335,8 @@
  "Fight to the ace": "Luptă până la ace",
  "Both": "Ambele",
  "Sound": "Sunet",
- "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Oprit: o echipă se poate retrage înainte să cadă toată. Altfel, acea echipă luptă până cade toată."
+ "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Oprit: o echipă se poate retrage înainte să cadă toată. Altfel, acea echipă luptă până cade toată.",
+ "vs {n} champions": "contra a {n} campioni",
+ "Show all": "Arată tot",
+ "Show less": "Arată mai puțin"
 }

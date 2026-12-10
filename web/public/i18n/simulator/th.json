@@ -335,5 +335,8 @@
  "Fight to the ace": "สู้จนกว่าจะเอซ",
  "Both": "ทั้งสองทีม",
  "Sound": "เสียง",
- "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "ปิด: ทีมอาจถอยก่อนถูกเอซ มิฉะนั้นทีมนั้นจะสู้ต่อจนกว่าจะถูกเอซ"
+ "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "ปิด: ทีมอาจถอยก่อนถูกเอซ มิฉะนั้นทีมนั้นจะสู้ต่อจนกว่าจะถูกเอซ",
+ "vs {n} champions": "เจอแชมเปี้ยน {n} ตัว",
+ "Show all": "แสดงทั้งหมด",
+ "Show less": "แสดงน้อยลง"
 }

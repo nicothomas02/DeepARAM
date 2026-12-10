@@ -10,6 +10,21 @@ export const metadata: Metadata = pageMeta(
   "Get the free DeepARAM app for Windows: champ select picks, your build and augment rankings in game, and patch alerts.",
 );
 
+const FEATURES = [
+  { title: "Champ select", text: "Ranks your champion and the bench for your team.", icon: "M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v5H4zM13 14h7v5h-7z" },
+  {
+    title: "In game",
+    text: "Your next items and augments in ranking order, at the start, while dead and at augment picks.",
+    icon: "M3 6h18v11H3zM8 21h8M12 17v4",
+  },
+  { title: "After the game", text: "A short review of how the game went.", icon: "M5 20V10M12 20V4M19 20v-7" },
+  {
+    title: "Patch alerts",
+    text: "A notice when a new patch or test server build lands, plus the site in its own window.",
+    icon: "M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0",
+  },
+];
+
 // The public desktop app (apps/desktop). Sharing games is opt-in: the app asks once on first launch, off unless the
 // player says yes, and the tray item changes it later. Site rule: never name data sources or the backend here.
 export default function Download() {
@@ -24,23 +39,19 @@ export default function Download() {
       <section className="download-grid">
         <article className="card">
           <h2 className="download-h">What it does</h2>
-          <ul className="download-list">
-            <li>
-              <b>Champ select</b>
-              <span>Ranks your champion and the bench for your team.</span>
-            </li>
-            <li>
-              <b>In game</b>
-              <span>A small panel with your next items and your champion&apos;s augments in ranking order. It shows up at the start, while you&apos;re dead and at augment picks.</span>
-            </li>
-            <li>
-              <b>After the game</b>
-              <span>A short review of how the game went.</span>
-            </li>
-            <li>
-              <b>Patch alerts</b>
-              <span>A notice when a new patch or test server build lands, plus the whole site in its own window.</span>
-            </li>
+          {/* One icon and one line per feature (round 3 sweep, 2026-12-07: each was a paragraph). */}
+          <ul className="download-list download-features">
+            {FEATURES.map((f) => (
+              <li key={f.title}>
+                <svg className="download-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                  <path d={f.icon} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span>
+                  <b>{f.title}</b>
+                  <span>{f.text}</span>
+                </span>
+              </li>
+            ))}
           </ul>
           <p className="download-note">
             Following Riot&apos;s rules for in-game tools, the app never shows win rates or tells you who&apos;s winning during a game.
@@ -74,16 +85,13 @@ export default function Download() {
         </article>
 
         <article className="card">
-          <h2 className="download-h">Installing</h2>
-          <ul className="download-list">
-            <li>
-              <b>Windows 10 or 11</b>
-              <span>
-                Run the installer. The first time, Windows may say &quot;Windows protected your PC&quot;: choose More info, then Run anyway. Use Borderless or
-                Windowed mode in League to see the in-game panel.
-              </span>
-            </li>
-          </ul>
+          <details className="download-install">
+            <summary className="download-h">Installing</summary>
+            <p>
+              <b>Windows 10 or 11.</b> Run the installer. The first time, Windows may say &quot;Windows protected your PC&quot;: choose More info, then Run
+              anyway. Use Borderless or Windowed mode in League to see the in-game panel.
+            </p>
+          </details>
         </article>
       </section>
     </>

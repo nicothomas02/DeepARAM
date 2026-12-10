@@ -5,6 +5,9 @@ import { gamesFor, matchesByPatch, patchMatches } from "@/lib/sample";
 import { duoRows } from "@/lib/duos";
 import { championPage } from "@/lib/champion-page";
 import { liveWithChange } from "@/lib/champions";
+import { livePatch } from "@/lib/highlights";
+import { readRepoJson } from "@/lib/repo-data";
+import championIds from "@/data/champion-ids.json";
 
 // Confidence intervals (lib/stats.ts mirrors data/stats/intervals.py; tests/data/test_data_stats.py checks the same values).
 describe("Wilson interval", () => {
@@ -83,12 +86,18 @@ describe("estimated games behind the stats", () => {
     const p = championPage(live[0].name)!;
     const rows = [...p.core, ...p.items];
     expect(rows.length).toBeGreaterThan(0);
+    // On a new patch's first days the AramHex rows carry over from its latest patch (data/aramhex/merge.py
+    // carry_patch; Nico 2026-12-10), so their games are bounded by the champion's games on that patch.
+    const cid = (championIds as Record<string, number>)[live[0].name];
+    const raw = readRepoJson<{ aramhex_patch?: string }>(`data/cn/builds/${cid}.json`);
+    const carried = raw?.aramhex_patch && raw.aramhex_patch !== livePatch() ? raw.aramhex_patch : null;
+    const sample = carried ? readRepoJson<Record<string, [number, number]>>(`data/aramhex/patches/${carried}/heroes.json`)![String(cid)][0] : live[0].sample!;
     // Real games where the data has them (AramHex: item shares use the games without item augments, so at most the
     // champion's games x pick rate), else the champion's games x pick rate.
     for (const r of rows) {
       expect(r.games!).toBeGreaterThan(0);
       // pick rates are stored to four decimals, so a row with ~100 games can read 0
-      expect(r.games!).toBeLessThanOrEqual(live[0].sample! * (r.pickRate + 0.00005) * 1.05);
+      expect(r.games!).toBeLessThanOrEqual(sample * (r.pickRate + 0.00005) * 1.05);
     }
     const pairs = duoRows();
     expect(pairs.every((d) => typeof d.games === "number" && d.games > 0)).toBe(true);

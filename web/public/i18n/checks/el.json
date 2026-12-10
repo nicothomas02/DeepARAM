@@ -18,5 +18,7 @@
  "+{n} more": "+{n} ακόμα",
  "On paper": "Στα χαρτιά",
  "In game": "Στο παιχνίδι",
- "How to test": "Πώς να το δοκιμάσεις"
+ "How to test": "Πώς να το δοκιμάσεις",
+ "Missing augments": "Augments που λείπουν",
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Σχεδόν κάθε πρωταθλητής παίρνει αυτά τα augments, αλλά κάθε πρωταθλητής παρακάτω επιλέγεται συχνά και δεν έχει φανεί ποτέ να παίρνει αυτά που δείχνονται. Παίξε τον και πρόσεχε τις επιλογές augment: αν κάποιο δεν εμφανιστεί ποτέ, η Riot το έχει αφαιρέσει για αυτόν τον πρωταθλητή, και αν δεν μοιάζει σκόπιμο, αξίζει να το αναφέρεις."
 }
