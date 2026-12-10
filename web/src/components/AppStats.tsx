@@ -1,12 +1,12 @@
 /* eslint-disable @next/next/no-img-element -- small local icons */
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import championIds from "@/data/champion-ids.json";
 import championNames from "@/data/champion-names.json";
-import { allies, allyStats, byPatch, championStats, deathFacts, summary, teamMakeup, type HistoryGame } from "@/lib/my-stats";
+import { allies, allyStats, badges, byPatch, championStats, deathFacts, funFacts, inSet, mateFun, recap, records, setsPlayed, summary, teamMakeup, type HistoryGame } from "@/lib/my-stats";
 import { patchName } from "@/lib/patch-name";
 import type { TagInfo } from "@/lib/tag-info";
 import { DEEPSCORE_ONE_LINE } from "@/lib/deepscore-scale";
@@ -50,6 +50,7 @@ export default function AppStats() {
   const params = useSearchParams();
   const champ = params.get("champ");
   const ally = params.get("ally");
+  const set = params.get("set");
 
   useEffect(() => {
     let live = true;
@@ -62,18 +63,65 @@ export default function AppStats() {
     };
   }, []);
 
-  if (!h) return null;
+  const sets = useMemo(() => (h ? setsPlayed(h.games, h.puuid) : []), [h]);
+  const scope = set && sets.some((s) => s.name === set) ? set : null;
+  const scoped = useMemo(() => (h ? { ...h, games: inSet(h.games, scope) } : null), [h, scope]);
+  if (!h || !scoped) return null;
   const id = champ && champ in IDS ? IDS[champ] : null;
-  if (id !== null) return <ChampionView h={h} alias={champ!} id={id} />;
-  if (ally) return <AllyView h={h} allyKey={ally.toLowerCase()} />;
-  return <Overview h={h} />;
+  const view = id !== null ? <ChampionView h={scoped} alias={champ!} id={id} /> : ally ? <AllyView h={scoped} allyKey={ally.toLowerCase()} /> : <Overview h={scoped} />;
+  return (
+    <Scope.Provider value={scope}>
+      {sets.length > 1 && <ScopeBar sets={sets} scope={scope} />}
+      {view}
+    </Scope.Provider>
+  );
+}
+
+/** The Mayhem set the whole page shows (?set=), or null for all time. */
+const Scope = createContext<string | null>(null);
+
+/** A My Stats address that keeps the chosen set. */
+function useHref() {
+  const scope = useContext(Scope);
+  return (q = "") => {
+    const p = new URLSearchParams(q);
+    if (scope) p.set("set", scope);
+    const s = p.toString();
+    return s ? `/account?${s}` : "/account";
+  };
+}
+
+/** All time or one Mayhem set, for every section on the page (Nico 2026-12-10, Mayhem Tracker-style season recaps). */
+function ScopeBar({ sets, scope }: { sets: { name: string; n: number }[]; scope: string | null }) {
+  const t = useT("stats");
+  const router = useRouter();
+  const params = useSearchParams();
+  const pick = (name: string | null) => {
+    const p = new URLSearchParams(params.toString());
+    if (name) p.set("set", name);
+    else p.delete("set");
+    const q = p.toString();
+    router.replace(q ? `/account?${q}` : "/account", { scroll: false });
+  };
+  return (
+    <div className="seg app-stats-scope" role="group" aria-label={t("Show")}>
+      <button type="button" aria-pressed={!scope} onClick={() => pick(null)}>
+        {t("All time")}
+      </button>
+      {sets.map((s) => (
+        <button key={s.name} type="button" aria-pressed={scope === s.name} onClick={() => pick(s.name)} title={t("{n} games", { n: s.n.toLocaleString() })}>
+          {t(s.name)}
+        </button>
+      ))}
+    </div>
+  );
 }
 
 function Overview({ h }: { h: History }) {
+  const href = useHref();
   const t = useT("stats");
   const s = useMemo(() => summary(h.games, h.puuid, (id) => ALIAS[id]), [h]);
   if (!s) return null;
-  const rate = s.wins / s.games;
   const recentWins = s.recent.filter((g) => g.win).length;
   const columns: Column[] = [
     { key: "champion", label: t("Champion"), format: "champion", hrefKey: "open" },
@@ -87,7 +135,7 @@ function Overview({ h }: { h: History }) {
     .filter((c) => c.alias)
     .map((c) => ({
       champion: c.alias,
-      open: `/account?champ=${c.alias}`,
+      open: href(`champ=${c.alias}`),
       deepScore: c.deepScore,
       edge: c.edge,
       games: c.n,
@@ -100,26 +148,7 @@ function Overview({ h }: { h: History }) {
       <p className="acct-hint">
         {t("From the DeepARAM app")} · {t("Last game")} <LocalDate iso={new Date(s.last).toISOString()} />
       </p>
-      <div className="stat-row">
-        <div>
-          <b>{s.games.toLocaleString()}</b>
-          <span>{t("Games")}</span>
-        </div>
-        <div>
-          <b className={wrClass(rate)}>{pct(rate)}</b>
-          <span>
-            {t("Win rate")} · {s.wins}–{s.games - s.wins}
-          </span>
-        </div>
-        <div>
-          <b>{s.kda.toFixed(2)}</b>
-          <span>KDA</span>
-        </div>
-        <div>
-          <b>{s.damage.toLocaleString()}</b>
-          <span>{t("Damage")}</span>
-        </div>
-      </div>
+      <Recap h={h} />
       <h3 className="app-stats-head">
         {t("Recent form")} <small className="muted">{`${recentWins}–${s.recent.length - recentWins}`}</small>
       </h3>
@@ -128,10 +157,218 @@ function Overview({ h }: { h: History }) {
       <DataTable columns={columns} rows={rows} initialSort={{ key: "deepScore", desc: true }} searchKey="champion" searchLabel={t("Find a champion")} />
       <Patches h={h} />
       <Deaths h={h} />
+      <Fun h={h} />
       <Allies h={h} />
+      <MateFun h={h} />
       <Makeup h={h} />
     </div>
   );
+}
+
+/** The span on screen summed up (all time or one set), Mayhem Tracker-style, with a shareable image (Nico 2026-12-10). */
+function Recap({ h }: { h: History }) {
+  const t = useT("stats");
+  const names = useNames();
+  const scope = useContext(Scope);
+  const href = useHref();
+  const [dict, setDict] = useState<Names | null>(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    let live = true;
+    loadNames().then((d) => live && setDict(d));
+    return () => {
+      live = false;
+    };
+  }, []);
+  const r = useMemo(() => recap(h.games, h.puuid), [h]);
+  if (!r) return null;
+  const rate = r.wins / r.games;
+  const champ = (id: number) => names("champions", ALIAS[id] ?? "", NAMES[ALIAS[id]] ?? "");
+  const augment = r.augment ? (dict?.augments[r.augment.id] ?? null) : null;
+  const title = scope ? t("{set} recap", { set: t(scope) }) : t("All-time recap");
+  const tiles: [string, string, string?][] = [
+    [r.games.toLocaleString(), t("Games"), t("{h} hours played", { h: Math.round(r.hours).toLocaleString() })],
+    [pct(rate), t("Win rate"), `${r.wins}–${r.games - r.wins}`],
+    [r.kda.toFixed(2), "KDA", t("{n} kills", { n: r.kills.toLocaleString() })],
+    [String(r.streak), t("Best win streak")],
+    [String(r.pentas), t("Pentakills"), t("{n} quadra kills", { n: r.quadras })],
+  ];
+  const share = async () => {
+    setBusy(true);
+    try {
+      const me = h.games.flatMap((g) => g.participants).find((p) => p.puuid === h.puuid) as { riotIdGameName?: string } | undefined;
+      const blob = await recapImage({
+        title,
+        who: me?.riotIdGameName ?? "",
+        tiles: tiles.map(([v, l]) => [v, l]),
+        champs: r.champions.map((c) => ({ alias: ALIAS[c.id] ?? "", line: `${c.n} · ${pct(c.w / c.n)}` })),
+        footer: [
+          r.best && `${t("Best champion")}: ${champ(r.best.id)}`,
+          r.mate && `${t("Top teammate")}: ${r.mate.name}`,
+          augment && `${t("Most taken augment")}: ${augment}`,
+        ].filter(Boolean) as string[],
+        good: rate >= 0.5,
+      });
+      const file = new File([blob], `deeparam-${(scope ?? "all-time").toLowerCase().replace(/\s+/g, "-")}-recap.png`, { type: "image/png" });
+      if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title });
+      else {
+        const url = URL.createObjectURL(file);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = file.name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+      }
+    } catch {
+      // Share sheet closed or canvas unavailable: nothing to do.
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <section className="app-stats-recap" aria-label={title}>
+      <div className="app-stats-recap-head">
+        <h3>{title}</h3>
+        <small className="muted">
+          <LocalDate iso={new Date(r.first).toISOString()} /> – <LocalDate iso={new Date(r.last).toISOString()} />
+        </small>
+        <button type="button" className="btn ghost app-stats-share" onClick={share} disabled={busy} title={t("Save or share this recap as an image")} aria-label={t("Save or share this recap as an image")}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13" />
+          </svg>
+        </button>
+      </div>
+      <div className="stat-row">
+        {tiles.map(([v, label, sub], i) => (
+          <div key={label}>
+            <b className={i === 1 ? wrClass(rate) : undefined}>{v}</b>
+            <span>
+              {label}
+              {sub && ` · ${sub}`}
+            </span>
+          </div>
+        ))}
+      </div>
+      <div className="app-stats-highlights">
+        <div className="app-stats-hl" title={t("Most played")}>
+          <span className="muted">{t("Most played")}</span>
+          <span className="app-stats-hl-icons">
+            {r.champions.map((c) =>
+              ALIAS[c.id] ? (
+                <Link key={c.id} href={href(`champ=${ALIAS[c.id]}`)} scroll={false} title={`${champ(c.id)} · ${c.n} · ${pct(c.w / c.n)}`}>
+                  <img src={`/icons/champions/${ALIAS[c.id]}.webp`} alt={champ(c.id)} width={36} height={36} loading="lazy" />
+                </Link>
+              ) : null,
+            )}
+          </span>
+        </div>
+        {r.best && ALIAS[r.best.id] && (
+          <Link className="app-stats-hl" href={href(`champ=${ALIAS[r.best.id]}`)} scroll={false} title={`${r.best.n} · ${pct(r.best.w / r.best.n)}`}>
+            <span className="muted">{t("Best champion")}</span>
+            <span>
+              <img src={`/icons/champions/${ALIAS[r.best.id]}.webp`} alt="" width={24} height={24} loading="lazy" /> {champ(r.best.id)}{" "}
+              <b className="app-stats-hl-score">{r.best.deepScore}</b>
+            </span>
+          </Link>
+        )}
+        {r.mate && (
+          <Link className="app-stats-hl" href={href(`ally=${encodeURIComponent(r.mate.key)}`)} scroll={false} title={`${r.mate.n} · ${pct(r.mate.w / r.mate.n)}`}>
+            <span className="muted">{t("Top teammate")}</span>
+            <span>
+              {r.mate.name} <small className={wrClass(r.mate.w / r.mate.n)}>{pct(r.mate.w / r.mate.n)}</small>
+            </span>
+          </Link>
+        )}
+        {augment && r.augment && (
+          <div className="app-stats-hl" title={`${r.augment.n} · ${pct(r.augment.w / r.augment.n)}`}>
+            <span className="muted">{t("Most taken augment")}</span>
+            <span>
+              {augment} <small className="muted">×{r.augment.n}</small>
+            </span>
+          </div>
+        )}
+        {ALIAS[r.topDamage.championId] && (
+          <div className="app-stats-hl">
+            <span className="muted">{t("Most damage in a game")}</span>
+            <span>
+              <img src={`/icons/champions/${ALIAS[r.topDamage.championId]}.webp`} alt="" width={24} height={24} loading="lazy" /> {r.topDamage.damage.toLocaleString()}
+            </span>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/** Draws a recap as a 1200×630 PNG (the size link previews use) with the page's own fonts and champion icons. */
+async function recapImage(d: { title: string; who: string; tiles: [string, string][]; champs: { alias: string; line: string }[]; footer: string[]; good: boolean }): Promise<Blob> {
+  const W = 1200;
+  const H = 630;
+  const c = document.createElement("canvas");
+  c.width = W;
+  c.height = H;
+  const g = c.getContext("2d")!;
+  const css = getComputedStyle(document.body);
+  const font = css.fontFamily || "sans-serif";
+  const accent = css.getPropertyValue("--accent").trim() || "#f0913a";
+  const bg = g.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, "#0d1117");
+  bg.addColorStop(1, "#1b2230");
+  g.fillStyle = bg;
+  g.fillRect(0, 0, W, H);
+  g.fillStyle = accent;
+  g.fillRect(0, 0, W, 8);
+  g.fillStyle = "#e9edf3";
+  g.font = `700 52px ${font}`;
+  g.fillText(d.title, 60, 100);
+  g.fillStyle = "#9aa4b2";
+  g.font = `500 28px ${font}`;
+  g.fillText(d.who ? `${d.who} · ARAM Mayhem` : "ARAM Mayhem", 60, 145);
+  const colW = (W - 120) / d.tiles.length;
+  d.tiles.forEach(([v, l], i) => {
+    const x = 60 + i * colW;
+    g.fillStyle = i === 1 ? (d.good ? "#4cc38a" : "#e5484d") : "#e9edf3";
+    g.font = `700 56px ${font}`;
+    g.fillText(v, x, 250);
+    g.fillStyle = "#9aa4b2";
+    g.font = `500 24px ${font}`;
+    g.fillText(l, x, 285);
+  });
+  const icons = await Promise.all(
+    d.champs.map(
+      (ch) =>
+        new Promise<HTMLImageElement | null>((ok) => {
+          if (!ch.alias) return ok(null);
+          const im = new Image();
+          im.onload = () => ok(im);
+          im.onerror = () => ok(null);
+          im.src = `/icons/champions/${ch.alias}.webp`;
+        }),
+    ),
+  );
+  d.champs.forEach((ch, i) => {
+    const x = 60 + i * 260;
+    const im = icons[i];
+    if (im) {
+      g.save();
+      g.beginPath();
+      g.roundRect(x, 340, 96, 96, 14);
+      g.clip();
+      g.drawImage(im, x, 340, 96, 96);
+      g.restore();
+    }
+    g.fillStyle = "#e9edf3";
+    g.font = `600 26px ${font}`;
+    g.fillText(ch.line, x + 110, 400);
+  });
+  g.fillStyle = "#c5ccd6";
+  g.font = `500 26px ${font}`;
+  d.footer.forEach((line, i) => g.fillText(line, 60, 500 + i * 36));
+  g.fillStyle = accent;
+  g.font = `700 26px ${font}`;
+  g.textAlign = "right";
+  g.fillText("deeparam.com", W - 60, H - 40);
+  return new Promise((ok, fail) => c.toBlob((b) => (b ? ok(b) : fail(new Error("no image"))), "image/png"));
 }
 
 /** Your record on each patch, newest first (Nico 2026-12-10, idea 5: form by patch). */
@@ -258,8 +495,128 @@ function Makeup({ h }: { h: History }) {
   );
 }
 
+/** Hall of fame, fun facts and badges (Nico 2026-12-10: "fun stats ... as many ideas as you can think of"). */
+function Fun({ h }: { h: History }) {
+  const t = useT("stats");
+  const names = useNames();
+  const lang = useLang();
+  const recs = useMemo(() => records(h.games, h.puuid), [h]);
+  const f = useMemo(() => funFacts(h.games, h.puuid), [h]);
+  const b = useMemo(() => badges(h.games, h.puuid), [h]);
+  if (!f) return null;
+  const champ = (id: number) => names("champions", ALIAS[id] ?? "", NAMES[ALIAS[id]] ?? "");
+  const date = (ms: number) => new Date(ms).toLocaleDateString(lang === "en" ? "en-US" : lang, { month: "short", day: "numeric", year: "numeric" });
+  const show = (v: number, k: "int" | "num2" | "time") => (k === "time" ? mmss(v) : k === "num2" ? v.toFixed(2) : Math.round(v).toLocaleString());
+  const rate = h.games.length ? summary(h.games, h.puuid, () => "")!.wins / f.games : 0;
+  const vs = (r: number) => ptsText((r - rate) * 100);
+  const facts: { icon: string; label: string; value: string; note?: string; hint?: string; good?: boolean | null }[] = [];
+  if (f.firstBlood !== null) facts.push({ icon: "🩸", label: t("First blood"), value: pct(f.firstBlood), hint: t("Games where you got the first kill") });
+  if (f.firstDeath !== null) facts.push({ icon: "🎯", label: t("First to die"), value: pct(f.firstDeath), hint: t("Games where you were the first death") });
+  if (f.revenge !== null) facts.push({ icon: "⚔️", label: t("Revenge"), value: pct(f.revenge), hint: t("Deaths you paid back by killing your killer within 90 s") });
+  if (f.firstDeathAt !== null) facts.push({ icon: "⏱️", label: t("First death at"), value: mmss(f.firstDeathAt), hint: t("Average time of your first death") });
+  facts.push({ icon: "🛡️", label: t("Deathless games"), value: f.deathless.toLocaleString() });
+  if (ALIAS[f.loyal.championId] && f.loyal.n > 1) facts.push({ icon: "❤️", label: t("Longest run on one champion"), value: `${f.loyal.n}×`, note: champ(f.loyal.championId) });
+  facts.push({ icon: "🎲", label: t("Champions played"), value: f.variety.toLocaleString(), note: t("{n} games per night", { n: f.gamesPerSession.toFixed(1) }) });
+  if (f.lateNight && f.lateNight.n >= 5) facts.push({ icon: "🦉", label: t("Late night (midnight–5 AM)"), value: pct(f.lateNight.rate), note: `${vs(f.lateNight.rate)} · ${t("{n} games", { n: f.lateNight.n })}`, good: f.lateNight.rate >= rate });
+  if (f.lastGame && f.lastGame.n >= 5) facts.push({ icon: "🌙", label: t("Last game of the night"), value: pct(f.lastGame.rate), note: vs(f.lastGame.rate), hint: t("Your win rate in the last game before a break of an hour or more"), good: f.lastGame.rate >= rate });
+  if (f.comeback && f.comeback.n >= 5) facts.push({ icon: "🔥", label: t("Comebacks"), value: pct(f.comeback.rate), note: t("{n} games behind at 10 min", { n: f.comeback.n }), hint: t("Games you won after your team was behind on kills at 10 minutes"), good: null });
+  const done = b.filter((x) => x.done).length;
+  return (
+    <>
+      {recs.length > 0 && (
+        <>
+          <h3 className="app-stats-head">{t("Hall of fame")}</h3>
+          <div className="app-stats-grid">
+            {recs.map((r) => (
+              <div key={r.label} className={`app-stats-hl app-stats-record ${r.game.win ? "win" : "loss"}`} title={`${champ(r.game.championId)} · ${date(r.game.played)} · ${r.game.win ? t("Win") : t("Loss")}`}>
+                <span className="muted">{t(r.label)}</span>
+                <b>{show(r.value, r.shown)}</b>
+                <span className="app-stats-record-game">
+                  {ALIAS[r.game.championId] && <img src={`/icons/champions/${ALIAS[r.game.championId]}.webp`} alt="" width={20} height={20} loading="lazy" />}
+                  <small className="muted">{date(r.game.played)}</small>
+                </span>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+      <h3 className="app-stats-head">{t("Fun facts")}</h3>
+      <div className="app-stats-grid">
+        {facts.map((x) => (
+          <div key={x.label} className="app-stats-hl" title={x.hint}>
+            <span className="muted">
+              <span aria-hidden="true">{x.icon}</span> {x.label}
+            </span>
+            <b className={x.good === true ? "wr-high" : x.good === false ? "wr-low" : undefined}>{x.value}</b>
+            {x.note && <small className="muted">{x.note}</small>}
+          </div>
+        ))}
+      </div>
+      <h3 className="app-stats-head">
+        {t("Badges")} <small className="muted">{`${done}/${b.length}`}</small>
+      </h3>
+      <div className="app-stats-grid app-stats-badges">
+        {b.map((x) => (
+          <div key={x.name} className={`app-stats-hl app-stats-badge${x.done ? " done" : ""}`} title={t(x.how)}>
+            <span>
+              <span aria-hidden="true">{x.done ? "🏅" : "🔒"}</span> {t(x.name)}
+            </span>
+            <small className="muted">{t(x.how)}</small>
+            {!x.done && (
+              <span className="app-stats-progress" role="progressbar" aria-valuemin={0} aria-valuemax={x.need} aria-valuenow={x.have}>
+                <span style={{ width: `${(x.have / x.need) * 100}%` }} />
+              </span>
+            )}
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+/** Fun teammate facts: lucky charm, jinx, who carries you, the kill race, your bodyguard and your favourite squad. */
+function MateFun({ h }: { h: History }) {
+  const t = useT("stats");
+  const href = useHref();
+  const m = useMemo(() => mateFun(h.games, h.puuid), [h]);
+  if (!m) return null;
+  type Card = { icon: string; label: string; who: { key: string; name: string } | null; value: string; hint: string };
+  const cards: Card[] = [
+    m.lucky && { icon: "🍀", label: t("Lucky charm"), who: m.lucky, value: pct(m.lucky.w / m.lucky.n), hint: t("Best win rate together (5+ games)") },
+    m.jinx && m.jinx.key !== m.lucky?.key && { icon: "🐈‍⬛", label: t("Jinx"), who: m.jinx, value: pct(m.jinx.w / m.jinx.n), hint: t("Worst win rate together (5+ games)") },
+    m.outDamages && { icon: "💪", label: t("Carries you"), who: m.outDamages, value: pct(m.outDamages.outDmg), hint: t("Out-damages you most often") },
+    m.killRace && { icon: "🏁", label: t("Kill race"), who: m.killRace, value: pct(m.killRace.outKills), hint: t("Gets more kills than you most often") },
+    m.bodyguard && m.bodyguard.guard !== null && { icon: "🛡️", label: t("Bodyguard"), who: m.bodyguard, value: pct(m.bodyguard.guard), hint: t("Kills the enemy who just killed you, within 10 s") },
+  ].filter(Boolean) as Card[];
+  return (
+    <div className="app-stats-grid">
+      {cards.map((c) => (
+        <Link key={c.label} className="app-stats-hl" href={href(`ally=${encodeURIComponent(c.who!.key)}`)} scroll={false} title={c.hint}>
+          <span className="muted">
+            <span aria-hidden="true">{c.icon}</span> {c.label}
+          </span>
+          <span className="app-stats-mate-name">{c.who!.name}</span>
+          <b>{c.value}</b>
+        </Link>
+      ))}
+      {m.squad && (
+        <div className="app-stats-hl" title={t("The same friends together most often (3+ games)")}>
+          <span className="muted">
+            <span aria-hidden="true">👥</span> {t("Favourite squad")}
+          </span>
+          <span className="app-stats-mate-name">{m.squad.names.join(", ")}</span>
+          <b className={wrClass(m.squad.w / m.squad.n)}>
+            {pct(m.squad.w / m.squad.n)} <small className="muted">{`${m.squad.w}–${m.squad.n - m.squad.w}`}</small>
+          </b>
+        </div>
+      )}
+    </div>
+  );
+}
+
 /** Teammates you met at least twice, most games together first (a one-off random teammate says little). */
 function Allies({ h }: { h: History }) {
+  const href = useHref();
   const t = useT("stats");
   const a = useMemo(() => allies(h.games, h.puuid), [h]);
   if (!a?.rows.length) return null;
@@ -274,7 +631,7 @@ function Allies({ h }: { h: History }) {
   ];
   const rows: Row[] = a.rows.map((r) => ({
     player: r.name,
-    open: `/account?ally=${encodeURIComponent(r.key)}`,
+    open: href(`ally=${encodeURIComponent(r.key)}`),
     deepScore: r.deepScore,
     edge: r.edge,
     games: r.n,
@@ -317,6 +674,7 @@ const loadNames = () =>
     .catch(() => null));
 
 function ChampionView({ h, alias, id }: { h: History; alias: string; id: number }) {
+  const href = useHref();
   const t = useT("stats");
   const names = useNames();
   const lang = useLang();
@@ -338,7 +696,7 @@ function ChampionView({ h, alias, id }: { h: History; alias: string; id: number 
   const s = useMemo(() => championStats(h.games, h.puuid, id, (item) => !!dict?.items[item]), [h, id, dict]);
   const name = names("champions", alias, NAMES[alias] ?? alias);
   const back = (
-    <Link className="inline-link app-stats-back" href="/account" scroll={false}>
+    <Link className="inline-link app-stats-back" href={href()} scroll={false}>
       ← {t("Back to My Stats")}
     </Link>
   );
@@ -467,6 +825,7 @@ function ChampionView({ h, alias, id }: { h: History; alias: string; id: number 
 }
 
 function AllyView({ h, allyKey }: { h: History; allyKey: string }) {
+  const href = useHref();
   const t = useT("stats");
   const names = useNames();
   const lang = useLang();
@@ -477,7 +836,7 @@ function AllyView({ h, allyKey }: { h: History; allyKey: string }) {
   }, [allyKey]);
   const s = useMemo(() => allyStats(h.games, h.puuid, allyKey), [h, allyKey]);
   const back = (
-    <Link className="inline-link app-stats-back" href="/account" scroll={false}>
+    <Link className="inline-link app-stats-back" href={href()} scroll={false}>
       ← {t("Back to My Stats")}
     </Link>
   );
@@ -500,7 +859,7 @@ function AllyView({ h, allyKey }: { h: History; allyKey: string }) {
   const champRows = (list: { key: number; n: number; w: number; deepScore: number; edge: number }[], open: boolean): Row[] =>
     list
       .filter((c) => ALIAS[c.key])
-      .map((c) => ({ champion: ALIAS[c.key], ...(open && { open: `/account?champ=${ALIAS[c.key]}` }), deepScore: c.deepScore, edge: c.edge, games: c.n, winRate: c.w / c.n }));
+      .map((c) => ({ champion: ALIAS[c.key], ...(open && { open: href(`champ=${ALIAS[c.key]}`) }), deepScore: c.deepScore, edge: c.edge, games: c.n, winRate: c.w / c.n }));
   const duoColumns: Column[] = [
     { key: "duo", label: t("Duos"), format: "text" },
     { key: "deepScore", label: "DeepScore", format: "deepscore", hint: MY_DEEPSCORE_HELP },

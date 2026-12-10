@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { allies, allyKey, allyStats, byPatch, deathFacts, teamMakeup, type HistoryGame } from "@/lib/my-stats";
+import { allies, allyKey, allyStats, badges, byPatch, deathFacts, funFacts, inSet, mateFun, recap, records, setsPlayed, teamMakeup, type HistoryGame } from "@/lib/my-stats";
 
 // Teammate stats on My Stats come only from the player's own saved games (lib/match-history.ts keeps teammates' Riot
 // IDs and a few stats; the other team keeps champions only). Nothing is looked up about anyone.
@@ -110,5 +110,74 @@ describe("byPatch, deathFacts and teamMakeup", () => {
     const m = teamMakeup(games, "me", (id) => (id === 2 ? "Tank" : id === 3 ? "Mage" : undefined))!;
     expect(m.allies.map((r) => [r.cls, r.n, r.w])).toEqual([["Tank", 3, 2]]);
     expect(m.enemies.map((r) => [r.cls, r.n, r.w])).toEqual([["Mage", 3, 2]]);
+  });
+});
+
+describe("set recaps", () => {
+  const g = (gameId: number, version: string, win: boolean, champ: number, extra: Record<string, number> = {}): HistoryGame =>
+    ({
+      gameId,
+      gameCreation: gameId * 1000,
+      gameDuration: 1800,
+      gameVersion: version,
+      participants: [{ puuid: "me", championId: champ, teamId: 100, stats: { win, kills: 10, deaths: 2, assists: 8, totalDamageDealtToChampions: 1000 * gameId, ...extra } }],
+    }) as unknown as HistoryGame;
+  const games = [g(1, "16.15.1", true, 1), g(2, "16.21.3", true, 2, { pentaKills: 1, playerAugment1: 77 }), g(3, "16.24.1", true, 2, { playerAugment1: 77 }), g(4, "16.24.1", false, 3)];
+
+  it("lists sets played, newest first, and filters by set", () => {
+    expect(setsPlayed(games, "me")).toEqual([{ name: "Set 3", n: 3 }, { name: "Set 2", n: 1 }]);
+    expect(inSet(games, "Set 2").map((x) => x.gameId)).toEqual([1]);
+    expect(inSet(games, null)).toHaveLength(4);
+  });
+
+  it("sums a span up", () => {
+    const r = recap(inSet(games, "Set 3"), "me")!;
+    expect([r.games, r.wins, r.hours, r.pentas, r.streak]).toEqual([3, 2, 1.5, 1, 2]);
+    expect(r.champions[0].id).toBe(2);
+    expect(r.augment).toEqual({ id: 77, n: 2, w: 2 });
+    expect(r.topDamage.damage).toBe(4000);
+  });
+});
+
+describe("fun stats", () => {
+  const P = (id: number, team: number, champ: number, extra: Record<string, unknown> = {}) => ({ participantId: id, teamId: team, championId: champ, ...extra });
+  const game = (n: number, win: boolean, killMap: number[][], my: Record<string, number> = {}, mate: Record<string, number> = {}): HistoryGame =>
+    ({
+      gameId: n,
+      gameCreation: Date.UTC(2026, 11, 1, 20) + n * 40 * 60 * 1000,
+      gameDuration: 1200,
+      gameVersion: "16.24.1",
+      killMap,
+      participants: [
+        P(1, 100, 7, { puuid: "me", stats: { win, kills: 5, deaths: 1, assists: 5, totalDamageDealtToChampions: 20000, ...my } }),
+        P(2, 100, 8, { riotIdGameName: "Pal", riotIdTagline: "NA1", stats: { kills: 9, deaths: 1, assists: 1, totalDamageDealtToChampions: 30000, ...mate } }),
+        P(6, 200, 9),
+      ],
+    }) as unknown as HistoryGame;
+  // You get first blood, die to 6, pal kills 6 within 10 s, you kill 6 again within 90 s.
+  const map = [[30, 0, 0, 1, 6], [100, 0, 0, 6, 1], [105, 0, 0, 2, 6], [150, 0, 0, 1, 6]];
+  const games = Array.from({ length: 12 }, (_, i) => game(i + 1, i % 3 !== 0, map, i === 4 ? { kills: 30, deaths: 0, pentaKills: 1 } : {}));
+
+  it("finds records and badges", () => {
+    const r = records(games, "me");
+    expect(r.find((x) => x.label === "Most kills")!.value).toBe(30);
+    expect(r.find((x) => x.label === "Fastest win")!.value).toBe(1200);
+    const b = badges(games, "me");
+    expect(b.find((x) => x.name === "Pentakill")!.done).toBe(true);
+    expect(b.find((x) => x.name === "Regular")).toMatchObject({ have: 12, need: 100, done: false });
+  });
+
+  it("reads fun facts from the kill list", () => {
+    const f = funFacts(games, "me")!;
+    expect([f.firstBlood, f.firstDeath, f.revenge, f.firstDeathAt]).toEqual([1, 0, 1, 100]);
+    expect(f.loyal.n).toBe(12);
+    expect(f.sessions).toBe(1);
+  });
+
+  it("names the teammate who carries and guards you", () => {
+    const m = mateFun(games, "me")!;
+    expect(m.outDamages!.name).toBe("Pal#NA1");
+    expect(m.bodyguard!.guard).toBe(1);
+    expect(m.lucky!.w).toBe(8);
   });
 });

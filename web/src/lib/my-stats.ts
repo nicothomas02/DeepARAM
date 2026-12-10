@@ -2,6 +2,7 @@
 // every champion played, and one champion's own games, augments and items. No data imports, so it runs in the browser.
 
 import { grade, lowerBound, type Graded } from "./deepscore";
+import { setOf } from "./sets";
 
 export type MyStats = {
   win: boolean;
@@ -9,6 +10,11 @@ export type MyStats = {
   deaths: number;
   assists: number;
   totalDamageDealtToChampions: number;
+  totalDamageTaken?: number;
+  totalHeal?: number;
+  largestKillingSpree?: number;
+  pentaKills?: number;
+  quadraKills?: number;
 } & Partial<Record<`playerAugment${1 | 2 | 3 | 4 | 5 | 6}` | `item${0 | 1 | 2 | 3 | 4 | 5 | 6}`, number>>;
 export type Me = { championId: number; teamId?: number; stats: MyStats };
 export type HistoryGame = {
@@ -392,4 +398,288 @@ export function teamMakeup(games: HistoryGame[], me: string, classOf: (championI
     return rows.map((r, i) => ({ ...r, deepScore: scores[i].deepScore, edge: scores[i].edge }));
   };
   return { allies: tally("ally"), enemies: tally("enemy") };
+}
+
+// ---------- set recaps ----------
+// Mayhem Tracker-style season recaps (Nico 2026-12-10): the whole page can show one Mayhem set (lib/sets.ts) or all
+// time, and a recap card sums that span up.
+
+/** The set a saved game was played in ("Set 3"), from its client version; null without one. */
+export function setOfGame(g: HistoryGame): string | null {
+  const v = /^(\d+)\.(\d+)/.exec(g.gameVersion ?? "");
+  return v ? setOf(`${v[1]}.${v[2]}`).name : null;
+}
+
+/** The sets you played games in, newest first, with how many. */
+export function setsPlayed(games: HistoryGame[], me: string): { name: string; n: number }[] {
+  const m = new Map<string, { n: number; last: number }>();
+  for (const { g } of mine(games, me)) {
+    const s = setOfGame(g);
+    if (!s) continue;
+    const c = m.get(s) ?? { n: 0, last: 0 };
+    c.n++;
+    c.last = Math.max(c.last, g.gameCreation);
+    m.set(s, c);
+  }
+  return [...m].sort((a, b) => b[1].last - a[1].last).map(([name, c]) => ({ name, n: c.n }));
+}
+
+/** Only the games of one set (all games for null). */
+export const inSet = (games: HistoryGame[], set: string | null) => (set ? games.filter((g) => setOfGame(g) === set) : games);
+
+/** Longest run of wins, oldest to newest. */
+function longestStreak(list: Mine[]) {
+  let best = 0;
+  let run = 0;
+  for (const x of list.slice().sort((a, b) => a.g.gameCreation - b.g.gameCreation)) {
+    run = x.p.stats.win ? run + 1 : 0;
+    best = Math.max(best, run);
+  }
+  return best;
+}
+
+/** A span of games summed up: record, hours, kills and multikills, best streak, most played champions, your best
+ *  champion by DeepScore (5+ games), most frequent teammate, most taken augment and your biggest damage game. */
+export function recap(games: HistoryGame[], me: string) {
+  const list = mine(games, me);
+  if (!list.length) return null;
+  const s = summary(games, me, () => "")!;
+  const sum = (f: (x: Mine) => number) => list.reduce((t, x) => t + f(x), 0);
+  const most = s.champions.slice().sort((a, b) => b.n - a.n || b.w - a.w);
+  const best = s.champions.filter((c) => c.n >= 5).sort((a, b) => b.deepScore - a.deepScore)[0] ?? null;
+  const mate = allies(games, me, 3)?.rows.sort((a, b) => b.n - a.n)[0] ?? null;
+  const augs = new Map<number, { n: number; w: number }>();
+  for (const x of list)
+    for (const i of AUGMENT_SLOTS) {
+      const id = x.p.stats[`playerAugment${i}`] ?? 0;
+      if (id <= 0) continue;
+      const c = augs.get(id) ?? { n: 0, w: 0 };
+      c.n++;
+      if (x.p.stats.win) c.w++;
+      augs.set(id, c);
+    }
+  const aug = [...augs].sort((a, b) => b[1].n - a[1].n)[0];
+  const top = list.reduce((a, b) => (b.p.stats.totalDamageDealtToChampions > a.p.stats.totalDamageDealtToChampions ? b : a));
+  return {
+    games: s.games,
+    wins: s.wins,
+    hours: sum((x) => x.g.gameDuration) / 3600,
+    kills: sum((x) => x.p.stats.kills),
+    pentas: sum((x) => x.p.stats.pentaKills ?? 0),
+    quadras: sum((x) => x.p.stats.quadraKills ?? 0),
+    streak: longestStreak(list),
+    kda: s.kda,
+    first: Math.min(...list.map((x) => x.g.gameCreation)),
+    last: s.last,
+    champions: most.slice(0, 3).map((c) => ({ id: c.id, n: c.n, w: c.w })),
+    best: best && { id: best.id, n: best.n, w: best.w, deepScore: best.deepScore },
+    mate: mate && { key: mate.key, name: mate.name, n: mate.n, w: mate.w },
+    augment: aug ? { id: aug[0], ...aug[1] } : null,
+    topDamage: { championId: top.p.championId, damage: top.p.stats.totalDamageDealtToChampions, played: top.g.gameCreation },
+  };
+}
+
+// ---------- fun stats ----------
+// Records, badges and fun facts (Nico 2026-12-10: "fun stats ... as many ideas as you can think of"). Records and
+// badges match the app's stats window (dashboard/app.js RECORDS and BADGES) so both say the same thing.
+
+type Rec = { label: string; value: number; shown: "int" | "num2" | "time"; game: { championId: number; played: number; win: boolean } };
+
+/** Your single-game bests (and a few worsts), each with the game it came from. */
+export function records(games: HistoryGame[], me: string): Rec[] {
+  const list = mine(games, me);
+  const defs: [string, (x: Mine) => number, Rec["shown"]][] = [
+    ["Most kills", (x) => x.p.stats.kills, "int"],
+    ["Most assists", (x) => x.p.stats.assists, "int"],
+    ["Most deaths", (x) => x.p.stats.deaths, "int"],
+    ["Most damage", (x) => x.p.stats.totalDamageDealtToChampions, "int"],
+    ["Most damage taken", (x) => x.p.stats.totalDamageTaken ?? 0, "int"],
+    ["Most healing", (x) => x.p.stats.totalHeal ?? 0, "int"],
+    ["Longest killing spree", (x) => x.p.stats.largestKillingSpree ?? 0, "int"],
+    ["Best KDA", (x) => (x.p.stats.kills + x.p.stats.assists) / Math.max(1, x.p.stats.deaths), "num2"],
+    ["Most damage per minute", (x) => (x.g.gameDuration > 0 ? x.p.stats.totalDamageDealtToChampions / (x.g.gameDuration / 60) : 0), "int"],
+    ["Longest game", (x) => x.g.gameDuration, "time"],
+    ["Fastest win", (x) => (x.p.stats.win && x.g.gameDuration > 0 ? -x.g.gameDuration : -Infinity), "time"],
+  ];
+  const out: Rec[] = [];
+  for (const [label, f, shown] of defs) {
+    let best: Mine | null = null;
+    let bv = -Infinity;
+    for (const x of list) {
+      const v = f(x);
+      if (v > bv) [bv, best] = [v, x];
+    }
+    if (!best || !Number.isFinite(bv) || (bv <= 0 && label !== "Fastest win")) continue;
+    out.push({ label, value: Math.abs(bv), shown, game: { championId: best.p.championId, played: best.g.gameCreation, win: best.p.stats.win } });
+  }
+  return out;
+}
+
+/** Badges with progress toward each, as the app's stats window counts them. */
+export function badges(games: HistoryGame[], me: string) {
+  const list = mine(games, me);
+  const count = (f: (x: Mine) => boolean) => list.filter(f).length;
+  const max = (f: (x: Mine) => number) => list.reduce((m, x) => Math.max(m, f(x)), 0);
+  const perChamp = (wins: boolean) => {
+    const m = new Map<number, number>();
+    for (const x of list) if (!wins || x.p.stats.win) m.set(x.p.championId, (m.get(x.p.championId) ?? 0) + 1);
+    return Math.max(0, ...m.values());
+  };
+  const augs = new Set(list.flatMap((x) => AUGMENT_SLOTS.map((i) => x.p.stats[`playerAugment${i}`] ?? 0).filter((id) => id > 0)));
+  const s = (x: Mine) => x.p.stats;
+  const defs: [string, string, number, number][] = [
+    ["Pentakill", "Get a pentakill", count((x) => (s(x).pentaKills ?? 0) > 0), 1],
+    ["Quadra", "Get a quadra kill", count((x) => (s(x).quadraKills ?? 0) + (s(x).pentaKills ?? 0) > 0), 1],
+    ["Legendary", "Kill 8 champions without dying", max((x) => s(x).largestKillingSpree ?? 0), 8],
+    ["Massacre", "Get 25 kills in one game", max((x) => s(x).kills), 25],
+    ["Helping hand", "Get 40 assists in one game", max((x) => s(x).assists), 40],
+    ["Untouchable", "Win a game without dying", count((x) => s(x).win && s(x).deaths === 0), 1],
+    ["Heavy hitter", "Deal 75,000 damage to champions in one game", max((x) => s(x).totalDamageDealtToChampions), 75000],
+    ["Frontline", "Take 80,000 damage in one game", max((x) => s(x).totalDamageTaken ?? 0), 80000],
+    ["Speedrun", "Win a game in under 15 minutes", count((x) => s(x).win && x.g.gameDuration > 0 && x.g.gameDuration < 900), 1],
+    ["Marathon", "Play a game over 30 minutes", count((x) => x.g.gameDuration >= 1800), 1],
+    ["Hot streak", "Win 5 games in a row", longestStreak(list), 5],
+    ["Unstoppable", "Win 10 games in a row", longestStreak(list), 10],
+    ["Main", "Win 10 games on one champion", perChamp(true), 10],
+    ["One-trick", "Play 50 games on one champion", perChamp(false), 50],
+    ["Explorer", "Play 50 different champions", new Set(list.map((x) => x.p.championId)).size, 50],
+    ["Collector", "Pick 100 different augments", augs.size, 100],
+    ["Regular", "Play 100 games", list.length, 100],
+    ["Veteran", "Play 500 games", list.length, 500],
+    ["Winner", "Win 250 games", count((x) => s(x).win), 250],
+  ];
+  return defs.map(([name, how, have, need]) => ({ name, how, have: Math.min(have, need), need, done: have >= need }));
+}
+
+const SESSION_GAP = 60 * 60 * 1000;
+const REVENGE_WINDOW = 90;
+
+/** Fun facts from your games: first blood and first death, revenge kills, time to your first death, deathless games,
+ *  your longest run on one champion, champion variety, late-night and last-game-of-the-night win rates, and comebacks
+ *  (wins after your team was behind on kills at 10 minutes). Rates are null when nothing counts toward them. */
+export function funFacts(games: HistoryGame[], me: string) {
+  const list = mine(games, me).sort((a, b) => a.g.gameCreation - b.g.gameCreation);
+  if (!list.length) return null;
+  let maps = 0;
+  let firstBlood = 0;
+  let firstDeath = 0;
+  let deaths = 0;
+  let avenged = 0;
+  let firstDeathSecs = 0;
+  let firstDeathGames = 0;
+  let behind = 0;
+  let comebacks = 0;
+  for (const { g, p } of list) {
+    const pid = (p as { participantId?: number }).participantId;
+    if (!Array.isArray(g.killMap) || pid === undefined || !g.killMap.length) continue;
+    maps++;
+    const team = new Map(g.participants.filter((q) => q.participantId !== undefined).map((q) => [q.participantId!, q.teamId]));
+    const kills = g.killMap.filter((k) => k.length >= 5).sort((a, b) => a[0] - b[0]);
+    if (kills[0]?.[3] === pid) firstBlood++;
+    if (kills[0]?.[4] === pid) firstDeath++;
+    const mine = kills.find((k) => k[4] === pid);
+    if (mine) {
+      firstDeathSecs += mine[0];
+      firstDeathGames++;
+    }
+    for (const [secs, , , killer, victim] of kills) {
+      if (victim !== pid || !killer || team.get(killer) === p.teamId) continue;
+      deaths++;
+      if (kills.some((k) => k[3] === pid && k[4] === killer && k[0] > secs && k[0] <= secs + REVENGE_WINDOW)) avenged++;
+    }
+    const at10 = kills.filter((k) => k[0] <= 600);
+    const ours = at10.filter((k) => team.get(k[3]) === p.teamId).length;
+    if (at10.length - ours > ours) {
+      behind++;
+      if (p.stats.win) comebacks++;
+    }
+  }
+  // Longest run of games on one champion in a row.
+  let loyal = { championId: list[0].p.championId, n: 0 };
+  let run = 0;
+  list.forEach((x, i) => {
+    run = i && list[i - 1].p.championId === x.p.championId ? run + 1 : 1;
+    if (run > loyal.n) loyal = { championId: x.p.championId, n: run };
+  });
+  const rateOf = (xs: Mine[]) => (xs.length ? { n: xs.length, rate: xs.filter((x) => x.p.stats.win).length / xs.length } : null);
+  const late = list.filter((x) => new Date(x.g.gameCreation).getHours() < 5);
+  const lastOfNight = list.filter((x, i) => i === list.length - 1 || list[i + 1].g.gameCreation - x.g.gameCreation > SESSION_GAP);
+  const sessions = lastOfNight.length;
+  return {
+    games: list.length,
+    withMap: maps,
+    firstBlood: maps ? firstBlood / maps : null,
+    firstDeath: maps ? firstDeath / maps : null,
+    revenge: deaths ? avenged / deaths : null,
+    firstDeathAt: firstDeathGames ? firstDeathSecs / firstDeathGames : null,
+    deathless: list.filter((x) => x.p.stats.deaths === 0).length,
+    loyal,
+    variety: new Set(list.map((x) => x.p.championId)).size,
+    lateNight: rateOf(late),
+    lastGame: rateOf(lastOfNight),
+    sessions,
+    gamesPerSession: list.length / Math.max(1, sessions),
+    comeback: behind ? { n: behind, rate: comebacks / behind } : null,
+  };
+}
+
+/** Fun teammate facts (5+ games together): your lucky charm and your jinx (best and worst win rate together), who
+ *  out-damages you most often, who wins the kill race against you most, your bodyguard (who most often kills the enemy
+ *  that just killed you, within 10 s) and your favourite squad (the same 2+ friends together, 3+ games). */
+export function mateFun(games: HistoryGame[], me: string, min = 5) {
+  const groups = [...togetherByAlly(games, me)].filter(([, a]) => a.list.length >= min);
+  if (!groups.length) return null;
+  const rows = groups.map(([key, a]) => {
+    let outDmg = 0;
+    let outKills = 0;
+    let guards = 0;
+    let myDeaths = 0;
+    for (const { g, p, m } of a.list) {
+      const s = m.stats;
+      if ((s?.totalDamageDealtToChampions ?? 0) > p.stats.totalDamageDealtToChampions) outDmg++;
+      if ((s?.kills ?? 0) > p.stats.kills) outKills++;
+      const pid = (p as { participantId?: number }).participantId;
+      const mid = (m as { participantId?: number }).participantId;
+      if (!Array.isArray(g.killMap) || pid === undefined || mid === undefined) continue;
+      for (const [secs, , , killer, victim] of g.killMap) {
+        if (victim !== pid || !killer) continue;
+        myDeaths++;
+        if (g.killMap.some((k) => k[3] === mid && k[4] === killer && k[0] >= secs && k[0] <= secs + 10)) guards++;
+      }
+    }
+    const n = a.list.length;
+    return { key, name: a.name, n, w: a.list.filter((x) => x.p.stats.win).length, outDmg: outDmg / n, outKills: outKills / n, guard: myDeaths >= 10 ? guards / myDeaths : null };
+  });
+  const by = <T,>(f: (r: (typeof rows)[number]) => T | null, desc = true) =>
+    rows
+      .filter((r) => f(r) !== null)
+      .sort((a, b) => (desc ? 1 : -1) * ((f(b) as number) - (f(a) as number)) || b.n - a.n)[0] ?? null;
+  // Squads: the friends (5+ games) in each game, as one set, counted when 2+ of them played together.
+  const friends = new Set(groups.map(([k]) => k));
+  const squads = new Map<string, { names: string[]; n: number; w: number }>();
+  for (const { g, p } of mine(games, me)) {
+    const keys = g.participants
+      .filter((q) => q.puuid !== me && q.teamId === p.teamId)
+      .map((q) => {
+        const r = q as { riotIdGameName?: string; riotIdTagline?: string };
+        return allyKey(r.riotIdGameName, r.riotIdTagline);
+      })
+      .filter((k): k is string => !!k && friends.has(k))
+      .sort();
+    if (keys.length < 2) continue;
+    const id = keys.join("|");
+    const sq = squads.get(id) ?? { names: keys.map((k) => groups.find(([key]) => key === k)![1].name), n: 0, w: 0 };
+    sq.n++;
+    if (p.stats.win) sq.w++;
+    squads.set(id, sq);
+  }
+  const squad = [...squads.values()].filter((s) => s.n >= 3).sort((a, b) => b.n - a.n)[0] ?? null;
+  return {
+    lucky: by((r) => r.w / r.n),
+    jinx: by((r) => r.w / r.n, false),
+    outDamages: by((r) => r.outDmg),
+    killRace: by((r) => r.outKills),
+    bodyguard: by((r) => r.guard),
+    squad,
+  };
 }

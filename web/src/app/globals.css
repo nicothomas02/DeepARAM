@@ -5271,6 +5271,51 @@ html[data-motion="reduce"] .acct-gear svg { transition: none; }
 .app-stats-champ-head h3 { margin: 0; font-size: 1.25rem; }
 .app-stats-champ-head .acct-hint { margin: 0.1rem 0 0.2rem; }
 
+/* My Stats: all time or one Mayhem set, and that span's recap card (Nico 2026-12-10) */
+.app-stats-scope { justify-self: start; margin-bottom: 0.5rem; flex-wrap: wrap; }
+.app-stats-scope button { white-space: nowrap; }
+.app-stats-recap {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--depth);
+}
+.app-stats-recap-head { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
+.app-stats-recap-head h3 { margin: 0; font-size: 1.25rem; }
+.app-stats-share { margin-left: auto; align-self: center; padding: 0.35rem 0.5rem; line-height: 0; }
+.app-stats-highlights { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.app-stats-hl {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--raised);
+  color: inherit;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+a.app-stats-hl:hover { border-color: var(--accent); }
+.app-stats-hl > .muted { font-size: 0.75rem; }
+.app-stats-hl img { vertical-align: middle; border-radius: 6px; }
+.app-stats-hl-icons { display: flex; gap: 0.35rem; }
+.app-stats-hl-icons img { border-radius: 8px; }
+.app-stats-hl-score { font-family: var(--mono); color: var(--accent); }
+.app-stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.5rem; }
+.app-stats-grid .app-stats-hl > b { font: 600 1.25rem/1.2 var(--mono); font-variant-numeric: tabular-nums; }
+.app-stats-record { border-left: 3px solid var(--line); }
+.app-stats-record.win { border-left-color: var(--good); }
+.app-stats-record.loss { border-left-color: var(--bad); }
+.app-stats-record-game { display: flex; align-items: center; gap: 0.35rem; }
+.app-stats-mate-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-stats-badge { opacity: 0.7; }
+.app-stats-badge.done { opacity: 1; border-color: var(--gold); }
+.app-stats-progress { display: block; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.app-stats-progress > span { display: block; height: 100%; background: var(--accent); }
+
 /* Item page: simulated damage */
 .item-sim { margin-top: 1.5rem; }
 .item-sim .stat-row { margin-top: 0.25rem; margin-bottom: 0.75rem; }
