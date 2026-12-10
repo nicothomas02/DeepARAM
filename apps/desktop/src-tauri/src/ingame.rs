@@ -34,10 +34,6 @@ pub(crate) const MAYHEM_MODE: &str = "KIWI";
 /// How often to look for a game, and how often to ask the game for its state during one.
 const CHECK_EVERY: Duration = Duration::from_secs(5);
 const CHECK_IN_GAME: Duration = Duration::from_secs(2);
-/// How often the screen is read while an augment offer may be up: every 0.3 s with League in front (PC app
-/// 1.26.31); otherwise there's nothing to read, and the next read comes as soon as League is back in front.
-const FRONT_POLL: Duration = Duration::from_millis(100);
-const AWAY_WAIT: Duration = Duration::from_millis(1000);
 /// How often the mouse is checked while a screen may be up (only then), to see which card the player clicks.
 const CLICK_EVERY: Duration = Duration::from_millis(40);
 /// At most this many card reads are kept per game for sharing (a game has 4-6 screens of up to 4 reads each).
@@ -1019,20 +1015,14 @@ pub fn watch(app: AppHandle) {
             };
             if read && scan_on(&app) {
                 scan(&app);
-                if augscan::league_in_front() {
-                    let nap = {
-                        let s = app.state::<Shared>();
-                        let s = s.lock().unwrap();
-                        s.track.nap(clock(&s), true)
-                    };
-                    thread::sleep(Duration::from_secs_f64(nap));
-                } else {
-                    // Away from League: read again the moment it's back in front.
-                    let away = Instant::now();
-                    while away.elapsed() < AWAY_WAIT && !augscan::league_in_front() {
-                        thread::sleep(FRONT_POLL);
-                    }
-                }
+                // League covered or behind the companion reads too (League draws itself, augscan), so the pace is
+                // the same either way (Nico 12-10: he tabbed to the companion before the cards were read)
+                let nap = {
+                    let s = app.state::<Shared>();
+                    let s = s.lock().unwrap();
+                    s.track.nap(clock(&s), true)
+                };
+                thread::sleep(Duration::from_secs_f64(nap));
             } else {
                 thread::sleep(if in_game { CHECK_IN_GAME } else { CHECK_EVERY });
             }
