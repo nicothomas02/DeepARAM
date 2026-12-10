@@ -98,8 +98,14 @@ describe("per-champion engine inputs", () => {
         // Gauntlet holders build Infinity Edge, 48% without it, so it takes Maw of Malmortius's place; 2026-12-05)
         if (r.rules.includes("jgCrit")) {
           const jg = run([1048]);
-          const undo = new Map(jg.swaps.filter((s) => s.kind === "augment" && s.replaces).map((s) => [itemId(s.item.icon), itemId(s.replaces!.icon)]));
-          expect(ids(jg.path).map((i) => undo.get(i) ?? i), `${alias} tab ${tab} with Jeweled Gauntlet`).toEqual(cardPath(core));
+          // A swap takes the slot its buyers usually buy it in (swapsInPath, Nico 2026-11-28), so it can sit ahead of the
+          // item it replaces: the card's other items keep the card's order, and the swaps replace exactly the items they
+          // name (2026-12-08 data: Bard's crit tab, Infinity Edge in 5th ahead of Blade of the Ruined King for 6th Lich Bane).
+          const sw = jg.swaps.filter((s) => s.kind === "augment" && s.replaces).map((s) => [itemId(s.item.icon), itemId(s.replaces!.icon)] as const);
+          const added = new Set(sw.map(([i]) => i)), gone = new Set(sw.map(([, r]) => r)), cardIds = cardPath(core);
+          expect(ids(jg.path).filter((i) => !added.has(i)), `${alias} tab ${tab} with Jeweled Gauntlet`).toEqual(cardIds.filter((i) => !gone.has(i)));
+          expect(cardIds.filter((i) => gone.has(i)).length, `${alias} tab ${tab}: every swap replaces a card item`).toBe(gone.size);
+          expect(ids(jg.path).filter((i) => added.has(i)).length, `${alias} tab ${tab}: every swap is in the path`).toBe(added.size);
         }
         else expect(ids(r.path), `${alias} tab ${tab}`).toEqual(cardPath(core));
         tabs++;
@@ -114,11 +120,14 @@ describe("crit path", () => {
     expect(critPath(championBuildData("Caitlyn")!, null, card("Caitlyn"), [], 0, 0)).toBeNull();
   });
 
-  it("Caitlyn with It's Critical keeps every crit item: swapping them doesn't pay past 100%", () => {
+  it("Caitlyn with It's Critical keeps her crit core past 100%; only a later crit item can give way, where the swap pays", () => {
     const d = championBuildData("Caitlyn")!;
     const slots = critPath(d, null, card("Caitlyn"), [1047], 0, 0)!;
-    expect(slots.map((s) => s.id % 10000)).toEqual(card("Caitlyn").map((c) => c.id));
-    expect(slots.some((s) => s.was)).toBe(false);
+    // Since 16.24's first day her players also build Axiom Arc, and the simulator has it ahead of a Rapid Firecannon
+    // past 100% crit (critOvercapWorth): that swap is the only one, a cap swap of a crit item past 100%.
+    const swapped = slots.filter((s) => s.was);
+    expect(swapped.every((s) => s.cap && s.was!.id === 3094 && s.id === 6696)).toBe(true);
+    expect(slots.map((s) => (s.was ? s.was.id : s.id) % 10000)).toEqual(card("Caitlyn").map((c) => c.id));
     // every crit item that lands past 100% (50% + 25% for each crit item ahead of it) stays, Lord Dominik's among
     // them; which others land there follows the card's order (Hexoptics C44 ahead of Infinity Edge puts it there too)
     const isCrit = (id: number) => (d.kinds.items[String(id)] ?? []).includes("crit");
@@ -130,10 +139,10 @@ describe("crit path", () => {
       ahead++;
     }
     expect(over).toContain(3036);
-    expect(slots.filter((s) => s.kept).map((s) => s.id % 10000)).toEqual(over);
+    expect(slots.filter((s) => s.kept || s.cap).map((s) => (s.was ? s.was.id : s.id) % 10000)).toEqual(over);
     // with two Gold shards more, Infinity Edge lands past 100% too and stays as well
     const more = critPath(d, null, card("Caitlyn"), [1047], 0, 2)!;
-    expect(more.some((s) => s.was)).toBe(false);
+    expect(more.filter((s) => s.was).every((s) => s.cap && s.was!.id === 3094 && s.id === 6696)).toBe(true);
     expect(more.filter((s) => s.kept).map((s) => s.id % 10000)).toEqual(expect.arrayContaining([3031, 3036]));
   });
 

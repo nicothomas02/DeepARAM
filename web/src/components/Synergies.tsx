@@ -1,9 +1,9 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- small local icons */
 
-import { useMemo, useRef, useState } from "react";
+import { Fragment, useMemo, useRef, useState } from "react";
 import RowLink from "@/components/RowLink";
-import { useNames, useT } from "@/components/I18n";
+import { NameWords, useNames, useT } from "@/components/I18n";
 import { KEPT, useKept } from "@/lib/kept";
 import type { SynName, SynRow, SynTab } from "@/lib/synergies";
 import { useOwnerPoints } from "@/lib/owner-view";
@@ -134,7 +134,11 @@ export default function Synergies({ tabs: given, few, subject }: { tabs: SynTab[
         </p>
       )}
       <div className="syn-th" data-share={share || undefined} data-noscore={noScore || undefined}>
-        <span>{t("Rank")}</span>
+        {/* "#" like the other tables: "Rank" ran into "Champion" on phones (2026-12-10 sweep). */}
+        <span>
+          <span aria-hidden="true">#</span>
+          <span className="sr-only">{t("Rank")}</span>
+        </span>
         <span>{t(tab.what)}</span>
         {share ? (
           <span>{t("Built by")}</span>
@@ -175,7 +179,20 @@ export default function Synergies({ tabs: given, few, subject }: { tabs: SynTab[
                 ))}
               </span>
               <span className="syn-text">
-                {!many && <span className="syn-name">{label(r)}</span>}
+                {!many && (
+                  // Each name wraps between words, a word too long for the row ends with an ellipsis (2026-12-10:
+                  // "Heimerdinger9.1%" on phones).
+                  <span className="syn-name">
+                    {r.names.map((n, k) => (
+                      <Fragment key={k}>
+                        {k > 0 && " + "}
+                        <NameWords kind={n.kind} id={n.id}>
+                          {n.name}
+                        </NameWords>
+                      </Fragment>
+                    ))}
+                  </span>
+                )}
                 <span className="syn-tags">
                   {r.slot && <span className="syn-pill">{t(r.slot)}</span>}
                   {!share && r.games !== undefined && r.games < few && <span className="syn-pill syn-few-tag">{t("Few games")}</span>}

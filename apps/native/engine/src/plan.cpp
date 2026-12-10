@@ -296,6 +296,7 @@ struct PlanRun {
   NumSet ownIds;
   bool noMana = false, melee = false;
   NumSet boughtIds;
+  NumMap<double> ownGames;
 
   RefMap<std::string> questAt;
   NumSet questLive;
@@ -658,6 +659,7 @@ struct PlanRun {
   void make_path();
   void path_order();
   void owned_in_path();
+  Arr give_way(const Arr& items);
   void first_buys();
   void tear_and_bought();
   void situ();
@@ -1367,6 +1369,7 @@ void PlanRun::prep_rush() {
   for (const Val& a : each(k.get("manaless"))) if (champ_key(sv(a)) == gkey) { noMana = true; break; }
   for (const Val& a : each(k.get("melee"))) if (champ_key(sv(a)) == gkey) { melee = true; break; }
   for (const Val& b : each(champ0.get("bought"))) boughtIds.add(owned_id(b.get(0).num()));
+  for (const Val& b : each(champ0.get("bought"))) ownGames.set(owned_id(b.get(0).num()), b.get(1).num());
 }
 
 // Rush (augmentRush): an augment whose holders build one item far more AND earlier puts that item in the core.
@@ -1731,6 +1734,18 @@ void PlanRun::converters() {
       insert_after_core(it);
       applied("mustCore");
     } else if (vs >= 0) {
+      // a later slot's pick is replaced the same way, keeping the planned item as its option (opensLaterSlot)
+      Val row;
+      if (rule("opensLaterSlot"))
+        for (const Val& r : each(slotRows))
+          if (same(r.get("it"), was) || iid(r.get("it")) == iid(was)) { row = r; break; }
+      if (row.truthy()) {
+        Arr al{was};
+        for (const Val& x : each(row.get("alts"))) if (iid(x) != *id) al.push_back(x);
+        row.set("alts", Val(slice(al, 0, 2)));
+        row.set("it", it);
+        applied("opensLaterSlot");
+      }
       build[*j] = it;
     } else {
       swap_out(*j, it);
@@ -2172,6 +2187,19 @@ void PlanRun::path_order() {
   next = slice(fromPath, 0, 2);
 }
 
+// Which unbought item gives way when one must (ownedDropLeast): the one the champion's own players finish least, ties
+// and the rule off going to the later one; items without 1,000+ games give way only after the rest
+Arr PlanRun::give_way(const Arr& items) {
+  Arr late(items.rbegin(), items.rend());
+  if (!rule("ownedDropLeast")) return late;
+  const double inf = std::numeric_limits<double>::infinity();
+  auto n = [&](const Val& it) { return ownGames.get_or(owned_id(iid(it)), inf); };
+  Arr order = late;
+  js::sort_by(order, [&](const Val& x, const Val& y) { return n(x) - n(y); });
+  if (!order.empty() && !same(order[0], late[0]) && n(order[0]) != inf) applied("ownedDropLeast");
+  return order;
+}
+
 // Every finished item you own stays in the path (ownedOffPath)
 void PlanRun::owned_in_path() {
   if (!(rule("ownedOffPath") && k.truthy())) return;
@@ -2189,7 +2217,10 @@ void PlanRun::owned_in_path() {
     std::optional<size_t> j;
     for (size_t x : open1) if (rules.clash(iid(path[x]), i)) { j = x; break; }
     if (!j && path.size() >= 6) {
-      if (!open1.empty()) j = open1.back();
+      Arr opens;
+      for (size_t x : open1) opens.push_back(path[x]);
+      const Arr gw = give_way(opens);
+      if (!gw.empty()) j = static_cast<size_t>(ref_index(path, gw[0]));
       else if (!bootsOpen.empty()) j = bootsOpen.back();
     }
     if (!j && path.size() >= 6) break;
@@ -2425,7 +2456,8 @@ Val PlanRun::target(double id, const RefSet& taken0, bool aug, const Ids& by) {
     for (const Val& p : path) if (!is_owned(p) && !same(p, next.empty() ? Val() : next[0])) slots.push_back(p);
   if (open.empty() && !slots.empty()) applied("swapCoreFallback");
   Arr free;
-  for (size_t i = slots.size(); i-- > 0;) if (!taken0.has(slots[i])) free.push_back(slots[i]);
+  if (open.empty()) { for (const Val& p : give_way(slots)) if (!taken0.has(p)) free.push_back(p); }
+  else for (size_t i = slots.size(); i-- > 0;) if (!taken0.has(slots[i])) free.push_back(slots[i]);
   // the last open slot is a display rule, so an augment's swap doesn't push out an item another augment calls for
   if (rule("swapKeepsPulled") && aug) {
     // ...another augment: the swap's own augment calling for an open item keeps it only when that item is a
@@ -2518,6 +2550,17 @@ void PlanRun::swap_list() {
       applied("kitFit");
       continue;
     }
+    // clashSwapPull: an augment's swap doesn't push out a planned item of its own limit group, from the champion's own
+    // builds, that your augments pull up too, unless they pull the swap clearly more
+    if (isAug && !proven && !kit && rule("clashSwapPull") && rule("augmentShift")) {
+      const Val* c = nullptr;
+      for (const Val& p : path) if (!is_owned(p) && rules.clash(iid(p), id) && ownIds.has(owned_id(iid(p)))) { c = &p; break; }
+      const double pc = c ? shift_of(taken, iid(*c)).build : 0;
+      if (c && pc >= 0.05 && shift_of(taken, id).build - pc < SHIFT_SWAP_MIN) {
+        applied("clashSwapPull");
+        continue;
+      }
+    }
     // pairCritFit: a crit item an augment's pattern or pull names needs the champion's own crit buys
     if (isAug && !proven && !kit && rule("pairCritFit") && k.truthy() && has_str(tags(id), "crit") && !taken_has(ADAPT)) {
       const Val cs = js::coalesce(champ0.get("critShare"), champ0.get("styleShare").get("crit"));
@@ -2525,6 +2568,12 @@ void PlanRun::swap_list() {
         applied("pairCritFit");
         continue;
       }
+    }
+    // ...and never brings back the planned item an augment's opening replaced (opensLaterSlot)
+    if (isAug && !proven && !kit && rule("opensLaterSlot")) {
+      bool back = false;
+      for (const Converted& c : converted) if (c.was.truthy() && iid(c.was) == id) { back = true; break; }
+      if (back) continue;
     }
     // defensive boots that cost this champion damage even against their best case stay an option (bootsTradeoff)
     bool bootsLoss = false;

@@ -87,6 +87,8 @@
       if (!visible(el)) continue;
       const h = /** @type {HTMLElement} */ (el), st = getComputedStyle(h);
       if (st.textOverflow === "ellipsis" || st.overflowX === "visible" && st.overflow === "visible") continue;
+      // Screen-reader-only labels (1 px boxes, clipped on purpose) aren't seen, so they can't be cut off.
+      if (h.clientWidth <= 2 || h.clientHeight <= 2 || /rect\(0/.test(st.clip) || st.clipPath === "inset(50%)") continue;
       if (h.scrollWidth > h.clientWidth + 2 && h.clientWidth > 0) add("text-cut", "warn", `"${text(h).slice(0, 60)}" doesn't fit its box`, el);
     }
 

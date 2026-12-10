@@ -423,9 +423,9 @@
  ],
  "Sejuani": [
   {
-   "trigger": "attack",
-   "cooldown": 12.0,
-   "per_target": true
+   "trigger": "hit",
+   "needs_stunned": true,
+   "why": "Icebreaker: her next attack or ability on an enemy she stunned (Frozen for the stun) deals 10% of its max Health, once per stun, no cooldown (wiki Fury of the North). The 12 s cooldown here before was Frost Armor's recharge, another part of the passive. Knock-ups count as stuns in the simulator"
   }
  ],
  "Senna": [
@@ -502,8 +502,7 @@
   {
    "trigger": "ability",
    "every": 3,
-   "cooldown": 6.0,
-   "per_target": true
+   "why": "Blade's End: 3 ability hits (Wound, 6 s, refreshed) make the next attack start the bleed; no cooldown (wiki). The 6 s cooldown here before was the Wound duration"
   }
  ],
  "Taric": [
@@ -527,7 +526,8 @@
   {
    "trigger": "attack",
    "cooldown": "PerLegCD",
-   "mult": 1.5
+   "legs": 6,
+   "why": "Echoing Flames: six legs, each covering a fixed 60-degree arc that never turns (wiki), each with its own cooldown (PerLegCD); the leg facing the target fires. Replaces a flat 1.5x guess"
   }
  ],
  "Velkoz": [

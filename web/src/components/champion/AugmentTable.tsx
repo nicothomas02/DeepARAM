@@ -8,7 +8,7 @@ import EstMark from "@/components/EstMark";
 import { BUILD_TAB_EVENT } from "@/components/champion/StyleTabs";
 import { KEPT, useKept } from "@/lib/kept";
 import PooledTag from "@/components/champion/PooledTag";
-import { breakable, Name, useDescription, useNames, useT } from "@/components/I18n";
+import { breakable, Name, NameWords, useDescription, useNames, useT } from "@/components/I18n";
 import DeepScore from "@/components/DeepScore";
 import { signedPts, tone } from "@/components/champion/Ranked";
 import type { AugmentRow } from "@/lib/champion-page";
@@ -660,9 +660,10 @@ export default function AugmentTable({
               />
               <span className="cp-text">
                 <span className="cp-name">
-                  <Name kind="augments" id={a.id}>
+                  {/* Wraps between words only ("Homeguar-d" at 373px, round 3 sweep). */}
+                  <NameWords kind="augments" id={a.id}>
                     {a.name}
-                  </Name>
+                  </NameWords>
                 </span>
                 {compact ? (
                   <>

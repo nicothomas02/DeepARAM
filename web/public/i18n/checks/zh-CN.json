@@ -18,5 +18,7 @@
  "+{n} more": "还有 {n} 个",
  "On paper": "理论上",
  "In game": "实战中",
- "How to test": "测试方法"
+ "How to test": "测试方法",
+ "Missing augments": "缺失的强化",
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "几乎所有英雄都能拿到这些强化，但下面每个英雄都常被选用，却从未见过拿取所示的强化。用它玩一局并留意强化选项：如果某个从不出现，说明Riot把它对该英雄排除了；如果看起来不是有意的，值得反馈。"
 }

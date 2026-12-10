@@ -348,6 +348,14 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
     // item decision the open was tested at
     const annie = ((await feed(overlayGET)) as { champions: OverlayChamp[] }).champions.find((c) => c.id === "Annie")!;
     const cardLiandrys = (annie.full ?? []).some((x) => E.itemId(x.icon) % 100000 === 6653);
+    // since 16.24's first day her core itself has Liandry's (Malignance, Sorcerer's Shoes, Liandry's, Shadowflame):
+    // there the augment's Rite of Ruin takes its place
+    const coreLiandrys = (annie.items ?? []).some((x) => E.itemId(x.icon) % 100000 === 6653);
+    if (coreLiandrys) {
+      expect(names).not.toContain("Liandry's Torment");
+      expect(out.why[at] ?? "").toContain("Jeweled Gauntlet:");
+      return;
+    }
     // with the augment a Liandry's never stays on the path as her 2nd item; when Rite of Ruin is on it, it is her card's own item
     if (cardLiandrys) expect(names.indexOf("Liandry's Torment")).toBeGreaterThan(1);
     else expect(names).not.toContain("Liandry's Torment");
@@ -374,8 +382,9 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
 
   it("every entry is an item the champion's players don't build, at a 2nd-5th item decision", () => {
     for (const champs of Object.values(E.AUGMENT_OPENS)) for (const o of Object.values(champs)) {
-      // 2nd-4th from opens_rule.py; one slot later each time an item the path buys anyway beats it (recheck_opens.py)
-      expect([2, 3, 4, 5]).toContain(o.slot);
+      // 2nd-4th from opens_rule.py; one slot later each time an item the path buys anyway beats it (recheck_opens.py);
+      // Nico's own calls may sit in the 6th (Enchanting Butterflies: Yuumi's Mikael's for Shurelya's, 2026-12-07)
+      expect((o as { nico?: boolean }).nico ? [2, 3, 4, 5, 6] : [2, 3, 4, 5]).toContain(o.slot);
       // simNoise: past the 1% floor (and twice its seed noise, checked in recheck_opens.py)
       expect(o.gain).toBeGreaterThanOrEqual(E.SIM_GAIN_FLOOR);
     }
