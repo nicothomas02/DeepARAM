@@ -55,7 +55,7 @@ const listOrUndef = (x) => (x === null ? undefined : x);
 
 // The wrappers: the C++ side (tests/build_path_check.cpp) has the same ones.
 const W = {
-  triggers: (k, fit, enemies) => E.triggers(k, fit, enemies),
+  triggers: (k, fit, enemies, allies) => E.triggers(k, fit, enemies, allies),
   situational: (front, champ, k, fit, enemies, taken, skip, named) => { E.shiftTableFor(front); return E.situational(champ, k, fit, enemies, taken, owned(skip), named ? augName : undefined); },
   deadKinds: (taken) => [...E.deadKinds(taken)],
   pairFits: (p, ts) => E.pairFits(p, listOrUndef(ts)),
@@ -213,6 +213,8 @@ for (const champ of champs) {
     const skip = sample(all, Math.floor(rnd() * 3));
     const ownSet = rnd() < 0.2 ? { plain: sample([...core, ...parts.slice(0, 40)], 3) } : sample([...core, ...sample(parts, 4), ...sample(finished, 2)], Math.floor(rnd() * 5));
     call("triggers", [K, fitArg, enemies]);
+    // duoCover: a teammate's chance of bringing anti-heal (no random draw, so the cases after it stay the same)
+    call("triggers", [K, fitArg, enemies, [{ champ: "Lillia", level, items: [], antiHealSoon: s % 2 ? 0.7 : 0.3 }]]);
     call("situational", [rnd() < 0.5 ? 0 : 2, C, K, fitArg, enemies, taken, skip, rnd() < 0.6]);
     call("enemyStats", [enemies, rnd() < 0.3 ? null : level]);
     call("breakpoints", [enemies, level, rnd() < 0.5, [...sample(BP_IDS, 5), ...core], []]);

@@ -134,6 +134,32 @@ impl Steady {
     }
 }
 
+/// The owner's regular teammates' habits (owner PC only): partner-habits.json in the app's data folder, written from the
+/// owner's own game archive by apps/desktop/tools/partner_habits.py and never published. Read again when it changes.
+static HABITS: Mutex<Option<(std::time::SystemTime, Value)>> = Mutex::new(None);
+
+fn partner_habits(app: &AppHandle) -> Option<Value> {
+    let path = app.path().app_data_dir().ok()?.join("partner-habits.json");
+    let at = fs::metadata(&path).and_then(|m| m.modified()).ok()?;
+    let mut cache = HABITS.lock().unwrap();
+    if cache.as_ref().is_none_or(|(t, _)| *t != at) {
+        let v = fs::read_to_string(&path).ok().and_then(|s| serde_json::from_str::<Value>(&s).ok())?;
+        *cache = Some((at, v));
+    }
+    cache.as_ref().map(|(_, v)| v.clone())
+}
+
+/// A regular teammate's chance of bringing anti-heal that isn't reactive this game (engine rule duoCover): their own
+/// games on this champion, else the champion's base rate plus their usual lean. None for anyone else.
+pub(crate) fn anti_heal_soon(habits: &Value, riot_id: &str, champ: &str) -> Option<f64> {
+    let p = habits.get("partners")?.get(riot_id.to_lowercase())?;
+    if let Some(x) = p.get("champions").and_then(|c| c.get(champ)).and_then(Value::as_f64) {
+        return Some(x);
+    }
+    let base = habits.get("base")?.get(champ)?.as_f64()?;
+    Some((base + p.get("offset").and_then(Value::as_f64).unwrap_or(0.0)).clamp(0.01, 0.95))
+}
+
 fn player_key(p: &Value) -> String {
     p.get("riotId")
         .and_then(Value::as_str)
@@ -669,14 +695,23 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
         .map(|p| json!({ "champ": steady.champ(p), "items": items_of(p), "level": p.get("level").and_then(Value::as_u64).unwrap_or(0) }))
         .collect();
     // Teammates' champions, items and levels: Ornn's Masterwork upgrades (the slot-1 cue), and an ally's anti-heal
-    // counting toward yours (the engine ignores items where it doesn't use them).
+    // counting toward yours (the engine ignores items where it doesn't use them). A regular teammate also carries their
+    // chance of bringing anti-heal from the owner's own games with them (duoCover; only where the owner's file exists).
+    let habits = partner_habits(app);
     let allies: Vec<Value> = players
         .iter()
         .filter(|p| {
             p.get("team").and_then(Value::as_str).is_some_and(|x| x == team)
                 && !std::ptr::eq(*p as *const Value, row as *const Value)
         })
-        .map(|p| json!({ "champ": steady.champ(p), "items": items_of(p), "level": p.get("level").and_then(Value::as_u64).unwrap_or(0) }))
+        .map(|p| {
+            let champ = steady.champ(p);
+            let mut a = json!({ "champ": champ, "items": items_of(p), "level": p.get("level").and_then(Value::as_u64).unwrap_or(0) });
+            if let Some(x) = habits.as_ref().and_then(|h| anti_heal_soon(h, &player_key(p), &champ)) {
+                a["antiHealSoon"] = json!(x);
+            }
+            a
+        })
         .collect();
     let skills: Vec<u64> = ["Q", "W", "E", "R"]
         .iter()
@@ -951,6 +986,16 @@ mod tests {
         assert_eq!(t, json!({ "mine": 126, "allies": [3], "enemies": [43, 147] }));
         assert!(super::loading_teams(&session, "nobody").is_none());
         assert!(super::loading_teams(&json!({}), "me").is_none());
+    }
+
+    #[test]
+    fn a_regular_teammate_carries_their_anti_heal_habit() {
+        let h = json!({ "base": { "Lillia": 0.2, "Jinx": 0.1 },
+            "partners": { "friend#na1": { "offset": 0.15, "champions": { "Lillia": 0.76 } } } });
+        assert_eq!(super::anti_heal_soon(&h, "Friend#NA1", "Lillia"), Some(0.76));
+        assert!((super::anti_heal_soon(&h, "Friend#NA1", "Jinx").unwrap() - 0.25).abs() < 1e-9);
+        assert_eq!(super::anti_heal_soon(&h, "Stranger#NA1", "Lillia"), None);
+        assert_eq!(super::anti_heal_soon(&h, "Friend#NA1", "Teemo"), None);
     }
 
     #[test]
