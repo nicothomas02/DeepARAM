@@ -459,5 +459,17 @@
  "Kill timeline": "Linimasa kill",
  "You died": "Kamu mati",
  "Your kill": "Kill-mu",
- "Your games on {name}": "Game-mu dengan {name}"
+ "Your games on {name}": "Game-mu dengan {name}",
+ "By month": "Per bulan",
+ "Day of week": "Hari dalam seminggu",
+ "Your share": "Bagianmu",
+ "Hover or tap a month": "Arahkan atau ketuk sebuah bulan",
+ "Champions you face": "Champion yang kamu hadapi",
+ "At least {n} games": "Minimal {n} game",
+ "Against": "Melawan",
+ "With": "Bersama",
+ "All augments": "Semua augment",
+ "Augment pairs": "Pasangan augment",
+ "Find an augment": "Cari augment",
+ "Champions with 10+ games": "Champion dengan 10+ game"
 }

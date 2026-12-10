@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { allies, allyKey, allyStats, badges, byPatch, deathFacts, funFacts, gameDetail, inSet, mateFun, recap, records, setsPlayed, teamMakeup, type HistoryGame } from "@/lib/my-stats";
+import { allies, allyKey, allyStats, augmentPairs, augmentsTaken, badges, byMonth, champsFaced, currentStreak, trends, byPatch, deathFacts, funFacts, gameDetail, inSet, mateFun, recap, records, setsPlayed, teamMakeup, type HistoryGame } from "@/lib/my-stats";
 
 // Teammate stats on My Stats come only from the player's own saved games (lib/match-history.ts keeps teammates' Riot
 // IDs and a few stats; the other team keeps champions only). Nothing is looked up about anyone.
@@ -202,5 +202,39 @@ describe("one game", () => {
     expect(d.enemies[0]).toMatchObject({ championId: 9, kills: 2, deaths: 1 });
     expect(d.kills.map((k) => [k.ours, k.mine, k.died])).toEqual([[true, true, false], [false, false, false], [false, false, true]]);
     expect(gameDetail([g], "me", 10)).toBeNull();
+  });
+});
+
+describe("trends", () => {
+  const at = (day: number, hour: number) => new Date(2026, 10, day, hour).getTime();
+  const g = (when: number, win: boolean, champ = 1, dur = 1000, augs: number[] = []): HistoryGame =>
+    ({
+      gameCreation: when,
+      gameDuration: dur,
+      participants: [
+        { puuid: "me", championId: champ, teamId: 100, stats: { win, kills: 5, deaths: 2, assists: 5, totalDamageDealtToChampions: 300, ...Object.fromEntries(augs.map((a, i) => [`playerAugment${i + 1}`, a])) } },
+        { championId: 50, teamId: 100, stats: { kills: 5, deaths: 2, assists: 1, totalDamageDealtToChampions: 700 } },
+        { championId: 60, teamId: 200 },
+      ],
+    }) as unknown as HistoryGame;
+  // Two games back to back on Nov 2 (a Monday is Nov 2, 2026), then one a day later.
+  const games = [g(at(2, 20), true, 1, 1000, [7, 8]), g(at(2, 20) + 20 * 60 * 1000, false, 1, 1000, [7, 8]), g(at(3, 9), true, 2, 1500, [7])];
+
+  it("splits win rate by session, length and share", () => {
+    const tr = trends(games, "me");
+    expect(tr.sessions).toBe(2);
+    expect(tr.session.map((b) => b.n)).toEqual([2, 1, 0, 0, 0]);
+    expect(tr.after.find((b) => b.label === "After a win")!.n).toBe(1);
+    expect(tr.length.map((b) => b.n)).toEqual([0, 2, 0, 0, 1]);
+    expect(tr.damageShare.find((b) => b.label === "30% or more")!.n).toBe(3);
+    expect(byMonth(games, "me")).toEqual([{ key: "2026-11", label: "2026-11", n: 3, w: 2 }]);
+  });
+
+  it("lists champions faced, augments, pairs and the current streak", () => {
+    expect(champsFaced(games, "me", "enemy").map((r) => [r.id, r.n])).toEqual([[60, 3]]);
+    expect(champsFaced(games, "me", "ally").map((r) => [r.id, r.n])).toEqual([[50, 3]]);
+    expect(augmentsTaken(games, "me").find((a) => a.id === 7)).toMatchObject({ n: 3, w: 2, champs: [1, 2] });
+    expect(augmentPairs(games, "me", 2).map((p) => [p.a, p.b, p.n])).toEqual([[7, 8, 2]]);
+    expect(currentStreak(games, "me")).toEqual({ win: true, n: 1 });
   });
 });

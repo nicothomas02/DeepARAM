@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import championIds from "@/data/champion-ids.json";
 import championNames from "@/data/champion-names.json";
-import { allies, allyStats, badges, byPatch, championStats, deathFacts, funFacts, gameDetail, inSet, mateFun, recap, records, setsPlayed, summary, teamMakeup, type HistoryGame } from "@/lib/my-stats";
+import { allies, allyStats, augmentPairs, augmentsTaken, badges, byMonth, byPatch, champsFaced, championStats, currentStreak, CURVE_LABELS, deathFacts, funFacts, gameDetail, inSet, killSpots, learningCurve, trends, mateFun, recap, records, setsPlayed, summary, teamMakeup, type HistoryGame } from "@/lib/my-stats";
 import { patchName } from "@/lib/patch-name";
 import { setOf } from "@/lib/sets";
 import type { TagInfo } from "@/lib/tag-info";
@@ -135,6 +135,7 @@ function Overview({ h }: { h: History }) {
   const s = useMemo(() => summary(h.games, h.puuid, (id) => ALIAS[id]), [h]);
   if (!s) return null;
   const recentWins = s.recent.filter((g) => g.win).length;
+  const streak = currentStreak(h.games, h.puuid);
   const columns: Column[] = [
     { key: "champion", label: t("Champion"), format: "champion", hrefKey: "open" },
     { key: "deepScore", label: "DeepScore", format: "deepscore", hint: MY_DEEPSCORE_HELP },
@@ -163,11 +164,18 @@ function Overview({ h }: { h: History }) {
       <Recap h={h} />
       <h3 className="app-stats-head">
         {t("Recent form")} <small className="muted">{`${recentWins}–${s.recent.length - recentWins}`}</small>
+        {streak && streak.n > 1 && (
+          <small className={streak.win ? "wr-high" : "wr-low"}>{` · ${t("Current streak")}: ${streak.win ? t("{n} wins", { n: streak.n }) : t("{n} losses", { n: streak.n })}`}</small>
+        )}
       </h3>
       <Form games={s.recent} label={t("Recent games")} />
       <h3 className="app-stats-head">{t("Champions")}</h3>
       <DataTable columns={columns} rows={rows} initialSort={{ key: "deepScore", desc: true }} searchKey="champion" searchLabel={t("Find a champion")} />
+      <Trends h={h} />
       <Patches h={h} />
+      <Faced h={h} />
+      <AugmentsAll h={h} />
+      <Curve h={h} />
       <Deaths h={h} />
       <Fun h={h} />
       <Allies h={h} />
@@ -677,6 +685,325 @@ async function gameImage(d: { win: boolean; result: string; champion: string; ti
   return new Promise((ok, fail) => c.toBlob((b) => (b ? ok(b) : fail(new Error("no image"))), "image/png"));
 }
 
+/** Win-rate bars, as the app's stats window draws them. */
+function WrBars({ rows }: { rows: { label: string; n: number; w: number }[] }) {
+  const t = useT("stats");
+  const shown = rows.filter((r) => r.n);
+  if (!shown.length) return <p className="acct-hint">{t("No games in this view.")}</p>;
+  return (
+    <div className="app-stats-bars">
+      {shown.map((r) => {
+        const rate = r.w / r.n;
+        return (
+          <div key={r.label} className="app-stats-bar" title={`${r.w}–${r.n - r.w}`}>
+            <span className="app-stats-bar-label">{r.label}</span>
+            <span className="app-stats-bar-track">
+              <span className={wrClass(rate)} style={{ width: `${(rate * 100).toFixed(1)}%` }} />
+            </span>
+            <b className={wrClass(rate)}>{pct(rate)}</b>
+            <small className="muted">{r.n.toLocaleString()}</small>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+type TrendView = "month" | "time" | "day" | "session" | "length" | "share";
+
+/** Win rate by month, time of day, weekday, place in a session, game length and share of the team, one at a time
+ *  (the app's stats window charts, Nico 2026-12-10: one stats page). */
+function Trends({ h }: { h: History }) {
+  const t = useT("stats");
+  const lang = useLang();
+  const [view, setView] = useState<TrendView>("month");
+  const months = useMemo(() => byMonth(h.games, h.puuid), [h]);
+  const tr = useMemo(() => trends(h.games, h.puuid), [h]);
+  const loc = lang === "en" ? "en-US" : lang;
+  const hourName = (x: number) => new Intl.DateTimeFormat(loc, { hour: "numeric" }).format(new Date(2024, 0, 1, x));
+  const views: [TrendView, string][] = [
+    ["month", t("By month")],
+    ["time", t("Time of day")],
+    ["day", t("Day of week")],
+    ["session", t("Sessions")],
+    ["length", t("Game length")],
+    ["share", t("Your share")],
+  ];
+  return (
+    <>
+      <h3 className="app-stats-head">{t("Win rate")}</h3>
+      <div className="seg app-stats-scope" role="group" aria-label={t("Win rate")}>
+        {views.map(([v, label]) => (
+          <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      {view === "month" && <MonthChart rows={months} />}
+      {view === "time" && <WrBars rows={tr.hours.map((r) => ({ ...r, label: `${hourName(r.h)}–${hourName((r.h + 3) % 24)}` }))} />}
+      {view === "day" && <WrBars rows={tr.days.map((r) => ({ ...r, label: new Intl.DateTimeFormat(loc, { weekday: "long" }).format(new Date(2024, 0, 1 + r.d)) }))} />}
+      {view === "session" && (
+        <>
+          <p className="acct-hint">{t("{n} sessions, {avg} games each on average", { n: tr.sessions.toLocaleString(), avg: tr.perSession.toFixed(1) })}</p>
+          <WrBars rows={tr.session.map((r) => ({ ...r, label: t(r.label) }))} />
+          <WrBars rows={tr.after.map((r) => ({ ...r, label: t(r.label) }))} />
+        </>
+      )}
+      {view === "length" && <WrBars rows={tr.length.map((r) => ({ ...r, label: t(r.label) }))} />}
+      {view === "share" && (
+        <>
+          <p className="acct-hint">{t("Kill participation")}</p>
+          <WrBars rows={tr.kp.map((r) => ({ ...r, label: t(r.label) }))} />
+          <p className="acct-hint">{t("Your share of the team")} · {t("Damage")}</p>
+          <WrBars rows={tr.damageShare.map((r) => ({ ...r, label: t(r.label) }))} />
+        </>
+      )}
+    </>
+  );
+}
+
+/** Win rate by month as bars with a 50% line; hover or tap a bar for its record. */
+function MonthChart({ rows }: { rows: { key: string; n: number; w: number }[] }) {
+  const t = useT("stats");
+  const [hot, setHot] = useState<number | null>(null);
+  if (!rows.length) return null;
+  const W = 960;
+  const H = 240;
+  const L = 44;
+  const R = 8;
+  const T = 10;
+  const B = 28;
+  const pw = (W - L - R) / rows.length;
+  const bw = Math.max(2, Math.min(40, pw - 4));
+  const y = (v: number) => T + (1 - v) * (H - T - B);
+  const every = Math.ceil(rows.length / 12);
+  const cur = hot === null ? null : rows[hot];
+  return (
+    <div className="app-stats-month">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t("Win rate by month")} onMouseLeave={() => setHot(null)}>
+        {[0, 0.25, 0.5, 0.75, 1].map((v) => (
+          <g key={v}>
+            <line className={v === 0.5 ? "ref" : "grid"} x1={L} x2={W - R} y1={y(v)} y2={y(v)} />
+            <text className="axis" x={L - 6} y={y(v) + 4} textAnchor="end">{`${v * 100}%`}</text>
+          </g>
+        ))}
+        {rows.map((m, i) => {
+          const x = L + i * pw + (pw - bw) / 2;
+          const r = m.w / m.n;
+          return (
+            <g key={m.key} onMouseEnter={() => setHot(i)} onClick={() => setHot(i)}>
+              <rect className={`bar ${wrClass(r)}${hot === i ? " hot" : ""}`} x={x} y={y(r)} width={bw} height={Math.max(0, y(0) - y(r))} rx={Math.min(4, bw / 2)} />
+              <rect x={L + i * pw} y={T} width={pw} height={H - T - B} fill="transparent">
+                <title>{`${m.key} · ${pct(r)} · ${m.w}–${m.n - m.w}`}</title>
+              </rect>
+              {i % every === 0 && (
+                <text className="axis" x={x + bw / 2} y={H - 8} textAnchor="middle">
+                  {m.key}
+                </text>
+              )}
+            </g>
+          );
+        })}
+      </svg>
+      <p className="acct-hint app-stats-month-note" aria-live="polite">
+        {cur ? `${cur.key} · ${pct(cur.w / cur.n)} · ${cur.w}–${cur.n - cur.w}` : t("Hover or tap a month")}
+      </p>
+    </div>
+  );
+}
+
+/** Champions you faced and played with: your DeepScore and record against or alongside each (Nemesis first). */
+function Faced({ h }: { h: History }) {
+  const t = useT("stats");
+  const [side, setSide] = useState<"enemy" | "ally">("enemy");
+  const rows = useMemo(() => champsFaced(h.games, h.puuid, side), [h, side]);
+  const min = rows.reduce((s, r) => s + r.n, 0) / Math.max(1, rows.length) >= 20 ? 5 : 2;
+  const data: Row[] = rows
+    .filter((r) => ALIAS[r.id] && r.n >= min)
+    .map((r) => ({ champion: ALIAS[r.id], deepScore: r.deepScore, edge: r.edge, games: r.n, winRate: r.w / r.n }));
+  if (!rows.length) return null;
+  const columns: Column[] = [
+    { key: "champion", label: side === "enemy" ? t("Enemy") : t("Teammate"), format: "champion" },
+    { key: "deepScore", label: "DeepScore", format: "deepscore", hint: MY_DEEPSCORE_HELP },
+    { key: "games", label: t("Games"), format: "int" },
+    { key: "winRate", label: t("Win rate"), format: "pct" },
+  ];
+  return (
+    <>
+      <h3 className="app-stats-head">
+        {t("Champions you face")} <small className="muted">{t("At least {n} games", { n: min })}</small>
+      </h3>
+      <div className="seg app-stats-scope" role="group" aria-label={t("Champions you face")}>
+        <button type="button" aria-pressed={side === "enemy"} onClick={() => setSide("enemy")}>
+          {t("Against")}
+        </button>
+        <button type="button" aria-pressed={side === "ally"} onClick={() => setSide("ally")}>
+          {t("With")}
+        </button>
+      </div>
+      <DataTable key={side} columns={columns} rows={data} initialSort={{ key: "deepScore", desc: side === "ally" }} searchKey="champion" searchLabel={t("Find a champion")} />
+    </>
+  );
+}
+
+/** Every augment you took across all champions, and pairs you held together (Mayhem Tracker has augment stats). */
+function AugmentsAll({ h }: { h: History }) {
+  const t = useT("stats");
+  const names = useNames();
+  const [view, setView] = useState<"one" | "pairs">("one");
+  const [dict, setDict] = useState<Names | null>(null);
+  useEffect(() => {
+    let live = true;
+    loadNames().then((d) => live && setDict(d));
+    return () => {
+      live = false;
+    };
+  }, []);
+  const one = useMemo(() => augmentsTaken(h.games, h.puuid), [h]);
+  const pairs = useMemo(() => augmentPairs(h.games, h.puuid), [h]);
+  if (!one.length) return null;
+  const augName = (a: number) => names("augments", String(a), dict?.augments[a] ?? t("Augment {id}", { id: a }));
+  const href = (a: number) => (dict?.augmentSlugs?.[a] ? `/augments/${dict.augmentSlugs[a]}` : "");
+  const columns: Column[] =
+    view === "one"
+      ? [
+          { key: "augment", label: t("Augment"), format: "augment", hrefKey: "open" },
+          { key: "deepScore", label: "DeepScore", format: "deepscore", hint: MY_DEEPSCORE_HELP },
+          { key: "games", label: t("Games"), format: "int" },
+          { key: "winRate", label: t("Win rate"), format: "pct" },
+          { key: "main", label: t("Champions"), format: "champion-icon", sortable: false, phone: "hide" },
+        ]
+      : [
+          { key: "pair", label: t("Augments"), format: "text" },
+          { key: "deepScore", label: "DeepScore", format: "deepscore", hint: MY_DEEPSCORE_HELP },
+          { key: "games", label: t("Games"), format: "int" },
+          { key: "winRate", label: t("Win rate"), format: "pct" },
+        ];
+  const rows: Row[] =
+    view === "one"
+      ? one.map((a) => ({ id: a.id, augment: augName(a.id), open: href(a.id), deepScore: a.deepScore, edge: a.edge, games: a.n, winRate: a.w / a.n, main: ALIAS[a.champs[0]] ?? "" }))
+      : pairs.map((p) => ({ pair: `${augName(p.a)} + ${augName(p.b)}`, deepScore: p.deepScore, edge: p.edge, games: p.n, winRate: p.w / p.n }));
+  return (
+    <>
+      <h3 className="app-stats-head">{t("Augments")}</h3>
+      <div className="seg app-stats-scope" role="group" aria-label={t("Augments")}>
+        <button type="button" aria-pressed={view === "one"} onClick={() => setView("one")}>
+          {t("All augments")}
+        </button>
+        <button type="button" aria-pressed={view === "pairs"} onClick={() => setView("pairs")}>
+          {t("Augment pairs")}
+        </button>
+      </div>
+      <DataTable key={view} columns={columns} rows={rows} initialSort={{ key: "deepScore", desc: true }} searchKey={view === "one" ? "augment" : "pair"} searchLabel={t("Find an augment")} />
+    </>
+  );
+}
+
+/** How you improved on each champion with 10+ games (the app's learning curve). */
+function Curve({ h }: { h: History }) {
+  const t = useT("stats");
+  const href = useHref();
+  const rows = useMemo(() => learningCurve(h.games, h.puuid), [h]);
+  if (!rows.length) return null;
+  const columns: Column[] = [
+    { key: "champion", label: t("Champion"), format: "champion", hrefKey: "open" },
+    { key: "games", label: t("Games"), format: "int" },
+    ...CURVE_LABELS.map((label, i): Column => ({ key: `s${i}`, label: t(label), format: "pct", phone: i === 1 || i === 2 ? "hide" : undefined })),
+    { key: "change", label: t("Change"), format: "pts" },
+  ];
+  const data: Row[] = rows
+    .filter((r) => ALIAS[r.id])
+    .map((r) => ({ champion: ALIAS[r.id], open: href(`champ=${ALIAS[r.id]}`), games: r.n, ...Object.fromEntries(r.spans.map((s, i) => [`s${i}`, s.rate])), change: r.change }));
+  return (
+    <>
+      <h3 className="app-stats-head">
+        {t("Learning curve")} <small className="muted">{t("Champions with 10+ games")}</small>
+      </h3>
+      <DataTable columns={columns} rows={data} initialSort={{ key: "change", desc: true }} searchKey="champion" searchLabel={t("Find a champion")} />
+    </>
+  );
+}
+
+// Smooths points into a square grid with a small Gaussian kernel (dashboard/app.js kill map).
+const KM_GRID = 128;
+function density(points: [number, number][]) {
+  const grid = new Float32Array(KM_GRID * KM_GRID);
+  const R = 3;
+  const sigma2 = 2 * 1.6 * 1.6;
+  for (const [gx, gy] of points) {
+    const cx = Math.round(gx);
+    const cy = Math.round(gy);
+    for (let dy = -R; dy <= R; dy++)
+      for (let dx = -R; dx <= R; dx++) {
+        const x = cx + dx;
+        const y = cy + dy;
+        if (x < 0 || y < 0 || x >= KM_GRID || y >= KM_GRID) continue;
+        grid[y * KM_GRID + x] += Math.exp(-(dx * dx + dy * dy) / sigma2);
+      }
+  }
+  return grid;
+}
+
+/** Where you get kills and die over all your games, as a heat map on the Howling Abyss. */
+function KillHeat({ h }: { h: History }) {
+  const t = useT("stats");
+  const [mode, setMode] = useState<"kills" | "deaths">("deaths");
+  const spots = useMemo(() => killSpots(h.games, h.puuid), [h]);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const c = canvas.current;
+    if (!c) return;
+    const ctx = c.getContext("2d");
+    if (!ctx) return;
+    ctx.clearRect(0, 0, c.width, c.height);
+    const pts = (mode === "kills" ? spots.kills : spots.deaths).map(([x, y]): [number, number] => [
+      ((x - MAP12.minX) / (MAP12.maxX - MAP12.minX)) * KM_GRID,
+      (1 - (y - MAP12.minY) / (MAP12.maxY - MAP12.minY)) * KM_GRID,
+    ]);
+    if (!pts.length) return;
+    const grid = density(pts);
+    let max = 0;
+    for (const v of grid) if (v > max) max = v;
+    const css = getComputedStyle(c);
+    const hex = css.getPropertyValue(mode === "kills" ? "--good" : "--bad").trim();
+    const n = parseInt(hex.replace("#", ""), 16) || 0xe5484d;
+    const off = document.createElement("canvas");
+    off.width = off.height = KM_GRID;
+    const octx = off.getContext("2d")!;
+    const im = octx.createImageData(KM_GRID, KM_GRID);
+    for (let i = 0; i < grid.length; i++) {
+      const v = Math.sqrt(grid[i] / max);
+      im.data[i * 4] = n >> 16;
+      im.data[i * 4 + 1] = (n >> 8) & 255;
+      im.data[i * 4 + 2] = n & 255;
+      im.data[i * 4 + 3] = v < 0.08 ? 0 : Math.round(40 + v * 200);
+    }
+    octx.putImageData(im, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(off, 0, 0, c.width, c.height);
+  }, [spots, mode]);
+  if (!spots.games) return null;
+  return (
+    <>
+      <h3 className="app-stats-head">
+        {t("Kill map")} <small className="muted">{t("{n} games with their kill list", { n: spots.games.toLocaleString() })}</small>
+      </h3>
+      <div className="seg app-stats-scope" role="group" aria-label={t("Kill map")}>
+        <button type="button" aria-pressed={mode === "deaths"} onClick={() => setMode("deaths")}>
+          {t("Deaths")} <small className="muted">{spots.deaths.length.toLocaleString()}</small>
+        </button>
+        <button type="button" aria-pressed={mode === "kills"} onClick={() => setMode("kills")}>
+          {t("Kills")} <small className="muted">{spots.kills.length.toLocaleString()}</small>
+        </button>
+      </div>
+      <div className="app-stats-killmap app-stats-heat">
+        <img src="/assets/cd/latest/game/assets/maps/info/map12/2dlevelminimap.png" alt="" width={360} height={360} loading="lazy" />
+        <canvas ref={canvas} width={512} height={512} role="img" aria-label={t("Where you got kills and died on the map")} />
+      </div>
+    </>
+  );
+}
+
 /** Your record on each patch, newest first (Nico 2026-12-10, idea 5: form by patch). */
 function Patches({ h }: { h: History }) {
   const t = useT("stats");
@@ -745,6 +1072,7 @@ function Deaths({ h }: { h: History }) {
           <span>{t("Died first")}</span>
         </div>
       </div>
+      <KillHeat h={h} />
       {rows.length > 0 && (
         <>
           <h3 className="app-stats-head">

@@ -459,5 +459,17 @@
  "Kill timeline": "击杀时间线",
  "You died": "你阵亡",
  "Your kill": "你的击杀",
- "Your games on {name}": "你的{name}对局"
+ "Your games on {name}": "你的{name}对局",
+ "By month": "按月",
+ "Day of week": "星期",
+ "Your share": "你的占比",
+ "Hover or tap a month": "悬停或点按某个月",
+ "Champions you face": "遇到的英雄",
+ "At least {n} games": "至少 {n} 局",
+ "Against": "对阵",
+ "With": "同队",
+ "All augments": "全部强化",
+ "Augment pairs": "强化组合",
+ "Find an augment": "查找强化",
+ "Champions with 10+ games": "10+ 局的英雄"
 }

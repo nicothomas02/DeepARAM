@@ -459,5 +459,17 @@
  "Kill timeline": "Cronología de asesinatos",
  "You died": "Moriste",
  "Your kill": "Tu asesinato",
- "Your games on {name}": "Tus partidas con {name}"
+ "Your games on {name}": "Tus partidas con {name}",
+ "By month": "Por mes",
+ "Day of week": "Día de la semana",
+ "Your share": "Tu parte",
+ "Hover or tap a month": "Pasa el cursor o toca un mes",
+ "Champions you face": "Campeones a los que te enfrentas",
+ "At least {n} games": "Al menos {n} partidas",
+ "Against": "Contra",
+ "With": "Con",
+ "All augments": "Todos los aumentos",
+ "Augment pairs": "Parejas de aumentos",
+ "Find an augment": "Buscar un aumento",
+ "Champions with 10+ games": "Campeones con 10+ partidas"
 }

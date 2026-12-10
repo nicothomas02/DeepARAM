@@ -459,5 +459,17 @@
  "Kill timeline": "ไทม์ไลน์การฆ่า",
  "You died": "คุณตาย",
  "Your kill": "คิลของคุณ",
- "Your games on {name}": "เกมของคุณกับ {name}"
+ "Your games on {name}": "เกมของคุณกับ {name}",
+ "By month": "ตามเดือน",
+ "Day of week": "วันในสัปดาห์",
+ "Your share": "ส่วนของคุณ",
+ "Hover or tap a month": "ชี้หรือแตะที่เดือน",
+ "Champions you face": "แชมเปี้ยนที่คุณเจอ",
+ "At least {n} games": "อย่างน้อย {n} เกม",
+ "Against": "เจอ",
+ "With": "ร่วมทีม",
+ "All augments": "ออคเมนต์ทั้งหมด",
+ "Augment pairs": "คู่ออคเมนต์",
+ "Find an augment": "ค้นหาออคเมนต์",
+ "Champions with 10+ games": "แชมเปี้ยนที่เล่น 10+ เกม"
 }

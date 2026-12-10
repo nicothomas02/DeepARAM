@@ -459,5 +459,17 @@
  "Kill timeline": "Χρονολόγιο σκοτωμών",
  "You died": "Πέθανες",
  "Your kill": "Δικό σου σκότωμα",
- "Your games on {name}": "Τα παιχνίδια σου με {name}"
+ "Your games on {name}": "Τα παιχνίδια σου με {name}",
+ "By month": "Ανά μήνα",
+ "Day of week": "Ημέρα της εβδομάδας",
+ "Your share": "Το μερίδιό σου",
+ "Hover or tap a month": "Πέρασε πάνω ή πάτησε έναν μήνα",
+ "Champions you face": "Πρωταθλητές που συναντάς",
+ "At least {n} games": "Τουλάχιστον {n} παιχνίδια",
+ "Against": "Εναντίον",
+ "With": "Με",
+ "All augments": "Όλες οι ενισχύσεις",
+ "Augment pairs": "Ζεύγη ενισχύσεων",
+ "Find an augment": "Βρες ενίσχυση",
+ "Champions with 10+ games": "Πρωταθλητές με 10+ παιχνίδια"
 }

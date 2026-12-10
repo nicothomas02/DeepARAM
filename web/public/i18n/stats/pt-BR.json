@@ -459,5 +459,17 @@
  "Kill timeline": "Linha do tempo de abates",
  "You died": "Você morreu",
  "Your kill": "Seu abate",
- "Your games on {name}": "Suas partidas de {name}"
+ "Your games on {name}": "Suas partidas de {name}",
+ "By month": "Por mês",
+ "Day of week": "Dia da semana",
+ "Your share": "Sua parte",
+ "Hover or tap a month": "Passe o mouse ou toque em um mês",
+ "Champions you face": "Campeões que você enfrenta",
+ "At least {n} games": "Pelo menos {n} partidas",
+ "Against": "Contra",
+ "With": "Com",
+ "All augments": "Todos os aprimoramentos",
+ "Augment pairs": "Pares de aprimoramentos",
+ "Find an augment": "Encontrar um aprimoramento",
+ "Champions with 10+ games": "Campeões com 10+ partidas"
 }

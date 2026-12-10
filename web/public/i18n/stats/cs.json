@@ -459,5 +459,17 @@
  "Kill timeline": "Časová osa zabití",
  "You died": "Zemřel jsi",
  "Your kill": "Tvé zabití",
- "Your games on {name}": "Tvé hry za {name}"
+ "Your games on {name}": "Tvé hry za {name}",
+ "By month": "Podle měsíce",
+ "Day of week": "Den v týdnu",
+ "Your share": "Tvůj podíl",
+ "Hover or tap a month": "Najeď na měsíc nebo na něj klepni",
+ "Champions you face": "Šampioni, proti kterým hraješ",
+ "At least {n} games": "Alespoň {n} her",
+ "Against": "Proti",
+ "With": "S",
+ "All augments": "Všechna vylepšení",
+ "Augment pairs": "Dvojice vylepšení",
+ "Find an augment": "Najít vylepšení",
+ "Champions with 10+ games": "Šampioni s 10+ hrami"
 }

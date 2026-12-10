@@ -459,5 +459,17 @@
  "Kill timeline": "キルのタイムライン",
  "You died": "あなたのデス",
  "Your kill": "あなたのキル",
- "Your games on {name}": "{name}でのあなたの試合"
+ "Your games on {name}": "{name}でのあなたの試合",
+ "By month": "月別",
+ "Day of week": "曜日",
+ "Your share": "あなたの割合",
+ "Hover or tap a month": "月にカーソルを合わせるかタップ",
+ "Champions you face": "対戦・共闘したチャンピオン",
+ "At least {n} games": "{n}試合以上",
+ "Against": "敵",
+ "With": "味方",
+ "All augments": "すべてのオーグメント",
+ "Augment pairs": "オーグメントの組み合わせ",
+ "Find an augment": "オーグメントを検索",
+ "Champions with 10+ games": "10試合以上のチャンピオン"
 }

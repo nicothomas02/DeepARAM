@@ -728,3 +728,181 @@ export function gameDetail(games: HistoryGame[], me: string, id: number) {
     kills: kills.map(([secs, x, y, killer, victim]) => ({ secs, x, y, ours: team.get(killer) ?? !team.get(victim), mine: killer === p.participantId, died: victim === p.participantId })),
   };
 }
+
+// ---------- trends (the app's stats window charts, Nico 2026-12-10: one stats page everywhere) ----------
+// Same buckets and labels as dashboard/app.js, so the site and the app say the same thing.
+
+type Bar = { label: string; n: number; w: number };
+const bar = (label: string, list: Mine[]): Bar => ({ label, n: list.length, w: list.filter((x) => x.p.stats.win).length });
+
+/** Win rate by calendar month ("2026-11"), oldest first. */
+export function byMonth(games: HistoryGame[], me: string): (Bar & { key: string })[] {
+  const m = new Map<string, Mine[]>();
+  for (const x of mine(games, me).sort((a, b) => a.g.gameCreation - b.g.gameCreation)) {
+    const d = new Date(x.g.gameCreation);
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    m.set(key, [...(m.get(key) ?? []), x]);
+  }
+  return [...m].map(([key, list]) => ({ key, ...bar(key, list) }));
+}
+
+const TREND_SESSION_GAP = 45 * 60 * 1000;
+const SESSION_POS: [number, number, string][] = [[1, 1, "Game 1"], [2, 2, "Game 2"], [3, 3, "Game 3"], [4, 5, "Games 4–5"], [6, 1e9, "Game 6 or later"]];
+const LENGTHS: [number, number, string][] = [[0, 900, "Under 15 min"], [900, 1080, "15–18 min"], [1080, 1260, "18–21 min"], [1260, 1440, "21–24 min"], [1440, 1e9, "24 min or more"]];
+const KP_BANDS: [number, number, string][] = [[0, 0.5, "Under 50%"], [0.5, 0.6, "50–60%"], [0.6, 0.7, "60–70%"], [0.7, 0.8, "70–80%"], [0.8, 9, "80% or more"]];
+const DMG_BANDS: [number, number, string][] = [[0, 0.15, "Under 15%"], [0.15, 0.2, "15–20%"], [0.2, 0.25, "20–25%"], [0.25, 0.3, "25–30%"], [0.3, 9, "30% or more"]];
+
+/** Your team's kills and damage in a game, from the teammates' saved stats; null when they weren't saved. */
+function teamTotals({ g, p }: Mine) {
+  const team = g.participants.filter((q) => q.teamId === p.teamId && q.stats);
+  if (team.length < 2) return null;
+  return { kills: team.reduce((s, q) => s + (q.stats?.kills ?? 0), 0), damage: team.reduce((s, q) => s + (q.stats?.totalDamageDealtToChampions ?? 0), 0) };
+}
+
+/** Win rate split by when you play (3-hour slots, weekdays Monday first), where a game sits in its session (breaks
+ *  under 45 minutes), right after a win or a loss, game length, kill participation and your share of team damage. */
+export function trends(games: HistoryGame[], me: string) {
+  const list = mine(games, me).sort((a, b) => a.g.gameCreation - b.g.gameCreation);
+  const pos = new Map<Mine, { n: number; prev: Mine | null }>();
+  let prev: Mine | null = null;
+  let n = 0;
+  let sessions = 0;
+  for (const x of list) {
+    const same = prev && x.g.gameCreation - (prev.g.gameCreation + prev.g.gameDuration * 1000) <= TREND_SESSION_GAP;
+    n = same ? n + 1 : 1;
+    if (!same) sessions++;
+    pos.set(x, { n, prev: same ? prev : null });
+    prev = x;
+  }
+  const bands = (defs: [number, number, string][], f: (x: Mine) => number | null) =>
+    defs.map(([lo, hi, label]) =>
+      bar(
+        label,
+        list.filter((x) => {
+          const v = f(x);
+          return v !== null && v >= lo && v < hi;
+        }),
+      ),
+    );
+  return {
+    hours: [0, 3, 6, 9, 12, 15, 18, 21].map((h) => ({ h, ...bar(String(h), list.filter((x) => Math.floor(new Date(x.g.gameCreation).getHours() / 3) * 3 === h)) })),
+    days: [0, 1, 2, 3, 4, 5, 6].map((d) => ({ d, ...bar(String(d), list.filter((x) => (new Date(x.g.gameCreation).getDay() + 6) % 7 === d)) })),
+    sessions,
+    perSession: list.length / Math.max(1, sessions),
+    session: SESSION_POS.map(([lo, hi, label]) => bar(label, list.filter((x) => pos.get(x)!.n >= lo && pos.get(x)!.n <= hi))),
+    after: [bar("After a win", list.filter((x) => pos.get(x)!.prev?.p.stats.win === true)), bar("After a loss", list.filter((x) => pos.get(x)!.prev?.p.stats.win === false))],
+    length: bands(LENGTHS, (x) => (x.g.gameDuration > 0 ? x.g.gameDuration : null)),
+    kp: bands(KP_BANDS, (x) => {
+      const t = teamTotals(x);
+      return t && t.kills > 0 ? (x.p.stats.kills + x.p.stats.assists) / t.kills : null;
+    }),
+    damageShare: bands(DMG_BANDS, (x) => {
+      const t = teamTotals(x);
+      return t && t.damage > 0 ? x.p.stats.totalDamageDealtToChampions / t.damage : null;
+    }),
+  };
+}
+
+/** Champions on the other team (or yours, `side`), with your record and DeepScore against (or with) each. */
+export function champsFaced(games: HistoryGame[], me: string, side: "enemy" | "ally") {
+  const all = mine(games, me);
+  if (!all.length) return [];
+  const m = new Map<number, { n: number; w: number }>();
+  for (const x of all)
+    for (const id of new Set(x.g.participants.filter((q) => q.puuid !== me && q.championId && (q.teamId === x.p.teamId) === (side === "ally")).map((q) => q.championId!))) {
+      const c = m.get(id) ?? { n: 0, w: 0 };
+      c.n++;
+      if (x.p.stats.win) c.w++;
+      m.set(id, c);
+    }
+  const rows = [...m].map(([id, c]) => ({ id, ...c }));
+  const scores = personalScores(rows, all.filter((x) => x.p.stats.win).length / all.length);
+  return rows.map((r, i) => ({ ...r, deepScore: scores[i].deepScore, edge: scores[i].edge }));
+}
+
+/** Every augment you took across all champions, with your DeepScore for each and the champions you took it on. */
+export function augmentsTaken(games: HistoryGame[], me: string) {
+  const all = mine(games, me);
+  if (!all.length) return [];
+  const m = new Map<number, { n: number; w: number; champs: Map<number, number> }>();
+  for (const x of all)
+    for (const id of new Set(AUGMENT_SLOTS.map((i) => x.p.stats[`playerAugment${i}`] ?? 0).filter((a) => a > 0))) {
+      const c = m.get(id) ?? { n: 0, w: 0, champs: new Map() };
+      c.n++;
+      if (x.p.stats.win) c.w++;
+      c.champs.set(x.p.championId, (c.champs.get(x.p.championId) ?? 0) + 1);
+      m.set(id, c);
+    }
+  const rows = [...m].map(([id, c]) => ({ id, n: c.n, w: c.w, champs: [...c.champs].sort((a, b) => b[1] - a[1]).map(([cid]) => cid) }));
+  const scores = personalScores(rows, all.filter((x) => x.p.stats.win).length / all.length);
+  return rows.map((r, i) => ({ ...r, deepScore: scores[i].deepScore, edge: scores[i].edge }));
+}
+
+/** Pairs of augments you held together (`min`+ games), with your DeepScore for each pair. */
+export function augmentPairs(games: HistoryGame[], me: string, min = 3) {
+  const all = mine(games, me);
+  if (!all.length) return [];
+  const m = new Map<string, { a: number; b: number; n: number; w: number }>();
+  for (const x of all) {
+    const a = [...new Set(AUGMENT_SLOTS.map((i) => x.p.stats[`playerAugment${i}`] ?? 0).filter((id) => id > 0))].sort((p, q) => p - q);
+    for (let i = 0; i < a.length; i++)
+      for (let j = i + 1; j < a.length; j++) {
+        const k = `${a[i]}-${a[j]}`;
+        const r = m.get(k) ?? { a: a[i], b: a[j], n: 0, w: 0 };
+        r.n++;
+        if (x.p.stats.win) r.w++;
+        m.set(k, r);
+      }
+  }
+  const rows = [...m.values()].filter((r) => r.n >= min);
+  const scores = personalScores(rows, all.filter((x) => x.p.stats.win).length / all.length);
+  return rows.map((r, i) => ({ ...r, deepScore: scores[i].deepScore, edge: scores[i].edge }));
+}
+
+const CURVE: [number, number, string][] = [[1, 5, "Games 1–5"], [6, 10, "6–10"], [11, 20, "11–20"], [21, 1e9, "21+"]];
+export const CURVE_LABELS = CURVE.map((c) => c[2]);
+
+/** How you got better on each champion you played 10+ times: win rate over your games 1–5, 6–10, 11–20 and 21+ on
+ *  it, and the change from the first span to the last. */
+export function learningCurve(games: HistoryGame[], me: string) {
+  const by = new Map<number, Mine[]>();
+  for (const x of mine(games, me).sort((a, b) => a.g.gameCreation - b.g.gameCreation)) by.set(x.p.championId, [...(by.get(x.p.championId) ?? []), x]);
+  return [...by]
+    .filter(([, l]) => l.length >= 10)
+    .map(([id, l]) => {
+      const spans = CURVE.map(([lo, hi]) => l.slice(lo - 1, hi));
+      const rate = (s: Mine[]) => (s.length ? s.filter((x) => x.p.stats.win).length / s.length : null);
+      const filled = spans.filter((s) => s.length);
+      return { id, n: l.length, spans: spans.map((s) => ({ n: s.length, rate: rate(s) })), change: rate(filled[filled.length - 1])! - rate(spans[0])! };
+    });
+}
+
+/** Where you got kills and died over all your games (map x and y in game units). */
+export function killSpots(games: HistoryGame[], me: string) {
+  const kills: [number, number][] = [];
+  const deaths: [number, number][] = [];
+  let games_ = 0;
+  for (const { g, p } of mine(games, me)) {
+    const pid = (p as { participantId?: number }).participantId;
+    if (!Array.isArray(g.killMap) || pid === undefined) continue;
+    games_++;
+    for (const [, x, y, killer, victim] of g.killMap) {
+      if (killer === pid) kills.push([x, y]);
+      if (victim === pid) deaths.push([x, y]);
+    }
+  }
+  return { games: games_, kills, deaths };
+}
+
+/** Your current streak (wins or losses in a row, newest first). */
+export function currentStreak(games: HistoryGame[], me: string) {
+  const list = mine(games, me).sort(newestFirst);
+  if (!list.length) return null;
+  const win = list[0].p.stats.win;
+  let n = 0;
+  for (const x of list) {
+    if (x.p.stats.win !== win) break;
+    n++;
+  }
+  return { win, n };
+}

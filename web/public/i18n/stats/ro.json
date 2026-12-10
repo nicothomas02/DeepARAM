@@ -459,5 +459,17 @@
  "Kill timeline": "Cronologia uciderilor",
  "You died": "Ai murit",
  "Your kill": "Uciderea ta",
- "Your games on {name}": "Meciurile tale cu {name}"
+ "Your games on {name}": "Meciurile tale cu {name}",
+ "By month": "Pe lună",
+ "Day of week": "Ziua săptămânii",
+ "Your share": "Partea ta",
+ "Hover or tap a month": "Treci peste o lună sau atinge-o",
+ "Champions you face": "Campioni întâlniți",
+ "At least {n} games": "Cel puțin {n} meciuri",
+ "Against": "Împotrivă",
+ "With": "Cu",
+ "All augments": "Toate augmentările",
+ "Augment pairs": "Perechi de augmentări",
+ "Find an augment": "Găsește o augmentare",
+ "Champions with 10+ games": "Campioni cu 10+ meciuri"
 }

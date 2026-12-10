@@ -459,5 +459,17 @@
  "Kill timeline": "Dòng thời gian hạ gục",
  "You died": "Bạn đã chết",
  "Your kill": "Mạng của bạn",
- "Your games on {name}": "Các trận của bạn với {name}"
+ "Your games on {name}": "Các trận của bạn với {name}",
+ "By month": "Theo tháng",
+ "Day of week": "Ngày trong tuần",
+ "Your share": "Phần của bạn",
+ "Hover or tap a month": "Di chuột hoặc chạm vào một tháng",
+ "Champions you face": "Tướng bạn gặp",
+ "At least {n} games": "Ít nhất {n} trận",
+ "Against": "Đối đầu",
+ "With": "Cùng phe",
+ "All augments": "Tất cả lõi nâng cấp",
+ "Augment pairs": "Cặp lõi nâng cấp",
+ "Find an augment": "Tìm lõi nâng cấp",
+ "Champions with 10+ games": "Tướng có từ 10 trận"
 }

@@ -459,5 +459,17 @@
  "Kill timeline": "Kill timeline",
  "You died": "You died",
  "Your kill": "Your kill",
- "Your games on {name}": "Your games on {name}"
+ "Your games on {name}": "Your games on {name}",
+ "By month": "By month",
+ "Day of week": "Day of week",
+ "Your share": "Your share",
+ "Hover or tap a month": "Hover or tap a month",
+ "Champions you face": "Champions you face",
+ "At least {n} games": "At least {n} games",
+ "Against": "Against",
+ "With": "With",
+ "All augments": "All augments",
+ "Augment pairs": "Augment pairs",
+ "Find an augment": "Find an augment",
+ "Champions with 10+ games": "Champions with 10+ games"
 }

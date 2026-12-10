@@ -459,5 +459,17 @@
  "Kill timeline": "Хронология убийств",
  "You died": "Вы погибли",
  "Your kill": "Ваше убийство",
- "Your games on {name}": "Ваши игры на {name}"
+ "Your games on {name}": "Ваши игры на {name}",
+ "By month": "По месяцам",
+ "Day of week": "День недели",
+ "Your share": "Ваша доля",
+ "Hover or tap a month": "Наведите на месяц или нажмите",
+ "Champions you face": "Чемпионы, с которыми вы играете",
+ "At least {n} games": "Не менее {n} игр",
+ "Against": "Против",
+ "With": "С",
+ "All augments": "Все усиления",
+ "Augment pairs": "Пары усилений",
+ "Find an augment": "Найти усиление",
+ "Champions with 10+ games": "Чемпионы с 10+ играми"
 }

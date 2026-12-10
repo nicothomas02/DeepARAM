@@ -459,5 +459,17 @@
  "Kill timeline": "킬 타임라인",
  "You died": "내가 죽음",
  "Your kill": "내 킬",
- "Your games on {name}": "{name}로 한 내 게임"
+ "Your games on {name}": "{name}로 한 내 게임",
+ "By month": "월별",
+ "Day of week": "요일",
+ "Your share": "내 비중",
+ "Hover or tap a month": "월에 마우스를 올리거나 탭하세요",
+ "Champions you face": "만난 챔피언",
+ "At least {n} games": "최소 {n}게임",
+ "Against": "상대",
+ "With": "아군",
+ "All augments": "모든 증강",
+ "Augment pairs": "증강 조합",
+ "Find an augment": "증강 찾기",
+ "Champions with 10+ games": "10게임 이상 챔피언"
 }

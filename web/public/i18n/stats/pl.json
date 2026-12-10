@@ -459,5 +459,17 @@
  "Kill timeline": "Oś zabójstw",
  "You died": "Zginąłeś",
  "Your kill": "Twoje zabójstwo",
- "Your games on {name}": "Twoje gry: {name}"
+ "Your games on {name}": "Twoje gry: {name}",
+ "By month": "Według miesiąca",
+ "Day of week": "Dzień tygodnia",
+ "Your share": "Twój udział",
+ "Hover or tap a month": "Najedź lub dotknij miesiąca",
+ "Champions you face": "Bohaterowie, z którymi grasz",
+ "At least {n} games": "Co najmniej {n} gier",
+ "Against": "Przeciw",
+ "With": "Z",
+ "All augments": "Wszystkie ulepszenia",
+ "Augment pairs": "Pary ulepszeń",
+ "Find an augment": "Znajdź ulepszenie",
+ "Champions with 10+ games": "Bohaterowie z 10+ grami"
 }

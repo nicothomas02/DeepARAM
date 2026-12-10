@@ -459,5 +459,17 @@
  "Kill timeline": "خط زمني للقتل",
  "You died": "لقد مت",
  "Your kill": "قتلك",
- "Your games on {name}": "مبارياتك بـ{name}"
+ "Your games on {name}": "مبارياتك بـ{name}",
+ "By month": "حسب الشهر",
+ "Day of week": "يوم الأسبوع",
+ "Your share": "حصتك",
+ "Hover or tap a month": "مرّر أو انقر على شهر",
+ "Champions you face": "الأبطال الذين تواجههم",
+ "At least {n} games": "{n} مباراة على الأقل",
+ "Against": "ضد",
+ "With": "مع",
+ "All augments": "كل التعزيزات",
+ "Augment pairs": "أزواج التعزيزات",
+ "Find an augment": "ابحث عن تعزيز",
+ "Champions with 10+ games": "أبطال بـ10+ مباريات"
 }

@@ -5371,6 +5371,30 @@ a.app-stats-chip:hover { border-color: var(--accent); }
 .app-stats-legend .ours::before { background: var(--good); opacity: 0.55; }
 .app-stats-legend .theirs::before { background: var(--bad); opacity: 0.55; }
 
+/* My Stats: win-rate bars, the month chart and the kill heat map (the app's stats window charts) */
+.app-stats-bars { display: grid; gap: 0.35rem; max-width: 720px; }
+.app-stats-bar { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr) 4.5rem 3rem; align-items: center; gap: 0.6rem; font-size: 0.875rem; }
+.app-stats-bar-track { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; }
+.app-stats-bar-track > span { display: block; height: 100%; background: var(--muted); }
+.app-stats-bar-track > span.wr-high { background: var(--good); }
+.app-stats-bar-track > span.wr-low { background: var(--bad); }
+.app-stats-bar b { font: 600 0.9rem var(--mono); text-align: right; }
+.app-stats-bar small { text-align: right; }
+.app-stats-month svg { width: 100%; height: auto; display: block; }
+.app-stats-month .grid { stroke: var(--line); stroke-width: 1; }
+.app-stats-month .ref { stroke: var(--muted); stroke-dasharray: 4 4; }
+.app-stats-month .axis { fill: var(--muted); font-size: 12px; }
+.app-stats-month .bar { fill: var(--muted); }
+.app-stats-month .bar.wr-high { fill: var(--good); }
+.app-stats-month .bar.wr-low { fill: var(--bad); }
+.app-stats-month .bar.hot { fill: var(--accent); }
+.app-stats-month-note { margin: 0.25rem 0 0; min-height: 1.2em; }
+.app-stats-heat { grid-template-columns: minmax(0, 360px); }
+.app-stats-heat canvas { width: 100%; aspect-ratio: 1; grid-area: 1 / 1; }
+@media (pointer: coarse) {
+  .app-stats-bar { grid-template-columns: minmax(5.5rem, 8rem) minmax(0, 1fr) 4rem 2.5rem; }
+}
+
 /* Item page: simulated damage */
 .item-sim { margin-top: 1.5rem; }
 .item-sim .stat-row { margin-top: 0.25rem; margin-bottom: 0.75rem; }

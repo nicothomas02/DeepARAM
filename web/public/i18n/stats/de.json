@@ -459,5 +459,17 @@
  "Kill timeline": "Kill-Verlauf",
  "You died": "Du bist gestorben",
  "Your kill": "Dein Kill",
- "Your games on {name}": "Deine Spiele mit {name}"
+ "Your games on {name}": "Deine Spiele mit {name}",
+ "By month": "Nach Monat",
+ "Day of week": "Wochentag",
+ "Your share": "Dein Anteil",
+ "Hover or tap a month": "Fahre über einen Monat oder tippe ihn an",
+ "Champions you face": "Champions, gegen die du spielst",
+ "At least {n} games": "Mindestens {n} Spiele",
+ "Against": "Gegen",
+ "With": "Mit",
+ "All augments": "Alle Augmentierungen",
+ "Augment pairs": "Augmentierungs-Paare",
+ "Find an augment": "Augmentierung suchen",
+ "Champions with 10+ games": "Champions mit 10+ Spielen"
 }

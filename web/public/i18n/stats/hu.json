@@ -459,5 +459,17 @@
  "Kill timeline": "Ölések idővonala",
  "You died": "Meghaltál",
  "Your kill": "A te ölésed",
- "Your games on {name}": "Meccseid ezzel: {name}"
+ "Your games on {name}": "Meccseid ezzel: {name}",
+ "By month": "Havonta",
+ "Day of week": "A hét napja",
+ "Your share": "A részed",
+ "Hover or tap a month": "Vidd az egeret egy hónapra vagy koppints rá",
+ "Champions you face": "Bajnokok, akikkel játszol",
+ "At least {n} games": "Legalább {n} meccs",
+ "Against": "Ellene",
+ "With": "Vele",
+ "All augments": "Összes fejlesztés",
+ "Augment pairs": "Fejlesztéspárok",
+ "Find an augment": "Fejlesztés keresése",
+ "Champions with 10+ games": "Bajnokok 10+ meccsel"
 }

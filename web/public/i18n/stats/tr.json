@@ -459,5 +459,17 @@
  "Kill timeline": "Öldürme zaman çizelgesi",
  "You died": "Öldün",
  "Your kill": "Senin öldürmen",
- "Your games on {name}": "{name} ile maçların"
+ "Your games on {name}": "{name} ile maçların",
+ "By month": "Aya göre",
+ "Day of week": "Haftanın günü",
+ "Your share": "Payın",
+ "Hover or tap a month": "Bir ayın üzerine gel veya dokun",
+ "Champions you face": "Karşılaştığın şampiyonlar",
+ "At least {n} games": "En az {n} maç",
+ "Against": "Karşı",
+ "With": "Birlikte",
+ "All augments": "Tüm güçlendirmeler",
+ "Augment pairs": "Güçlendirme çiftleri",
+ "Find an augment": "Güçlendirme bul",
+ "Champions with 10+ games": "10+ maçlı şampiyonlar"
 }
