@@ -1434,11 +1434,12 @@
     const changed = recent.length ? `<div class="cue gold bchg" title="${esc(["Build changed:", ...recent.map(changeLine)].join("\n"))}"><b class="newb">New</b> ${recent.slice(-2).map((c) => `${itemImg(c.to)}${c.from != null ? ` ${ico("swap")} ${itemImg(c.from, "ii fade")}` : ""}${c.aug != null ? ` ${augIco(c.aug)}` : ""}`).join(" ")}</div>` : "";
     const head = document.getElementById("bchgN");
     if (head) head.innerHTML = changes.length ? `<span class="nchg" title="${esc(["Build changes this game:", ...changes.map(changeLine)].join("\n"))}">${changes.length} change${changes.length > 1 ? "s" : ""}</span>` : "";
-    // Every option for the next item, most recommended first (Nico 2026-12-07: "all options for next item in order of
-    // most recommended first"; 2026-12-06 "options without priority ranked"), under the full projected path:
-    //   1. the engine's next item; 2. its own ranked alternatives (engine nextAlts); 3. items this game calls for
-    //   (lit situational options); 4. the champion's other later items, in the site's order (overlay later).
-    // Never one you own, one already on the path, boots once you have boots, or one that clashes with what you own.
+    // Every option for the next item, under the full projected path. The options: 1. the engine's next item; 2. its
+    // own ranked alternatives (engine nextAlts); 3. items this game calls for (lit situational options and passed
+    // breakpoints); 4. the champion's other later items (overlay later). Never one you own, one already on the path,
+    // boots once you have boots, or one that clashes with what you own. Then ranked by score, not the site's order
+    // (Nico 2026-12-10: "Would prefer score order. Jumping around is indicative of adapting to game conditions"):
+    // slotScore below.
     const ruleSet = E.itemRules ? E.itemRules(k, getTaken(game)) : null;
     const pathIds = new Set(p.path.map((x) => itemId(x.icon ?? "") % 10000));
     /** @type {CompNamed[]} */
@@ -1462,24 +1463,55 @@
       // on a few games would otherwise jump ahead (Infinity Edge on AP Akali in the preview)
       for (const x of champRow?.later ?? []) addOpt(x);
     }
+    // Each option's DeepScore for the slot you're buying, given the legendaries you own (research/rule-audit/
+    // next_variants.py: on 37,600 archived moments, following this order's first item is worth 1.8 win points vs 0.9
+    // for the site's order; plain item DeepScore only 0.4, as it favours items players buy late in games they win):
+    //   - 1st to 3rd legendary: the best of the champion's cores that holds this item and everything you own;
+    //   - 4th to 6th: its row for that slot after the main core, once you own the main core;
+    //   - else the item's own DeepScore on the champion. No score: last, in today's order.
+    // The build's planned item keeps its Planned tag wherever it lands.
+    /** @type {Record<string, number>} */
+    const itemDs = /** @type {any} */ (champ)?.itemScores ?? {};
+    /** @type {[number[], number][]} */
+    const coreDs = /** @type {any} */ (champ)?.coreScores ?? [];
+    const ownedLeg = [...owned].filter((i) => !bootIds.has(i) && (k?.recipes?.[i]?.[1] ?? 0) >= 2000);
+    const mainCore = (/** @type {any} */ (champ)?.items ?? []).map((/** @type {CompNamed} */ x) => itemId(x.icon ?? "") % 10000).filter((/** @type {number} */ i) => !bootIds.has(i));
+    /** @param {number} id @returns {{ score: number, how: string } | null} */
+    const slotScore = (id) => {
+      const slot = ownedLeg.length + 1;
+      if (slot <= 3) {
+        const fits = coreDs.filter(([items]) => items.includes(id) && ownedLeg.every((o) => items.includes(o)));
+        if (fits.length) return { score: Math.max(...fits.map(([, d]) => d)), how: `best core with it${ownedLeg.length ? " and what you own" : ""}` };
+      } else if (mainCore.length && mainCore.every((/** @type {number} */ i) => owned.has(i))) {
+        const row = (/** @type {any} */ (champ)?.laterSlots ?? []).find((/** @type {{ slot: number }} */ s) => s.slot === slot);
+        const hit = row?.items?.find((/** @type {CompNamed & { deepScore?: number | null }} */ x) => itemId(x.icon ?? "") % 10000 === id);
+        if (typeof hit?.deepScore === "number") return { score: Math.round(hit.deepScore), how: `as item ${slot} after the core` };
+      }
+      return typeof itemDs[id] === "number" ? { score: itemDs[id], how: "the item on this champion" } : null;
+    };
+    const plannedId = p.next[0]?.icon ? itemId(p.next[0].icon) % 10000 : -1;
+    const scoreOf = new Map(nextRanked.map((x) => [itemId(x.icon ?? "") % 10000, slotScore(itemId(x.icon ?? "") % 10000)]));
+    const byScore = nextRanked.map((x, j) => ({ x, j, s: scoreOf.get(itemId(x.icon ?? "") % 10000)?.score ?? -Infinity }));
+    byScore.sort((a, b) => b.s - a.s || a.j - b.j);
+    nextRanked.splice(0, nextRanked.length, ...byScore.map((r) => r.x));
     // Why each option is there, as a short tag: "Planned" for the build's next item, the situation for a lit
     // situational item or a passed breakpoint ("Vs armor"), nothing for the champion's usual later items.
     /** @type {Map<number, { tag: string, why: string }>} */
     const tags = new Map();
     for (const x of p.pointers ?? []) if (x.item?.icon) tags.set(itemId(x.item.icon) % 10000, { tag: x.label || "This game", why: String(x.why ?? "") });
     for (const b of p.breakpoints ?? []) if (b.passed && b.kind === "item") tags.set(b.id % 10000, { tag: vsLabel(b), why: `${b.why} (estimated, simulator math)` });
-    // Each item's DeepScore on this champion (Nico 2026-12-07: "show DeepScore for each item in rankings"), in its
-    // tier colour as on the site. The order stays the build's (plan, then this game's needs), not the score's.
-    /** @type {Record<string, number>} */
-    const itemDs = /** @type {any} */ (champ)?.itemScores ?? {};
+    // Each option's score (slotScore) in its tier colour as on the site (Nico 2026-12-07: "show DeepScore for each item
+    // in rankings"); the list is in this order.
     const rankLine = (/** @type {CompNamed} */ x, /** @type {number} */ j) => {
       const id = itemId(x.icon ?? "") % 10000;
-      const t = j === 0 ? { tag: "Planned", why: "The build's next item" } : tags.get(id);
-      const ds = itemDs[id];
-      const dsHtml = typeof ds === "number" ? `<span class="ds ${tierCls(ds)}" title="${esc(`DeepScore on ${champ?.name ?? "this champion"}: ${ds}, tier ${deepTier(ds)} (50 is average for this champion's items). The list is in build order, not by this number.`)}">${ds}</span>` : `<span class="ds" title="No DeepScore yet: too few games with this item on this champion">–</span>`;
-      return `<li class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${x.name}${t?.why ? `: ${t.why}` : ""}${typeof ds === "number" ? `\nDeepScore ${ds} (${deepTier(ds)})` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop><span class="nm">${esc(x.name)}</span>${t ? `<em class="tg${j ? "" : " pl"}">${esc(t.tag)}</em>` : ""}${dsHtml}</li>`;
+      const planned = id === plannedId;
+      const t = planned ? { tag: "Planned", why: "The build's next item" } : tags.get(id);
+      const sc = scoreOf.get(id);
+      const ds = sc?.score;
+      const dsHtml = typeof ds === "number" ? `<span class="ds ${tierCls(ds)}" title="${esc(`DeepScore ${ds}, tier ${deepTier(ds)}: ${sc?.how} on ${champ?.name ?? "this champion"} (50 is average). The list is ranked by this number.`)}">${ds}</span>` : `<span class="ds" title="No DeepScore yet: too few games with this item on this champion">–</span>`;
+      return `<li class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${x.name}${t?.why ? `: ${t.why}` : ""}${typeof ds === "number" ? `\nDeepScore ${ds} (${deepTier(ds)}), ${sc?.how}` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop><span class="nm">${esc(x.name)}</span>${t ? `<em class="tg${planned ? " pl" : ""}">${esc(t.tag)}</em>` : ""}${dsHtml}</li>`;
     };
-    const nextRow = nextRanked.length >= 2 ? `<div class="rank"><div class="rankh" title="Every item you could buy next, best first. 1 is the build's plan; a tag says what this game calls for.">Next item, best first</div><ol>${nextRanked.map(rankLine).join("")}</ol></div>` : "";
+    const nextRow = nextRanked.length >= 2 ? `<div class="rank"><div class="rankh" title="Every item you could buy next, best DeepScore first for the slot you're on, given what you own. Planned marks the build's next item; a tag says what this game calls for.">Next item, best first</div><ol>${nextRanked.map(rankLine).join("")}</ol></div>` : "";
     logShown("ranked", { next: nextRanked.map((x) => itemId(x.icon ?? "")), taken: getTaken(game) });
     // the cues under the path, most important first (rankCues shows two)
     const cues = [
