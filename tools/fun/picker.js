@@ -19,8 +19,12 @@
       function apply() {
         var q = fold(input.value.trim());
         var picks = /** @type {NodeListOf<HTMLElement>} */ (picker.querySelectorAll(".pick"));
-        // A short list needs no search.
+        // A short list needs no search, and a very short one fits in one row with its names (round 4, 2026-12-10).
         input.hidden = picks.length < 13 && !q;
+        var short = picks.length > 0 && picks.length <= 6;
+        picker.classList.toggle("picker-short", short);
+        caption.hidden = short;
+        if (short) picker.style.setProperty("--picks", String(picks.length)); else picker.style.removeProperty("--picks");
         picks.forEach(function (p) { p.hidden = !!q && fold(p.textContent || "").indexOf(q) < 0; });
       }
       /** @param {Event} e */
