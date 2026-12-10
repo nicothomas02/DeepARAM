@@ -338,65 +338,6 @@
   ]
  },
  {
-  "id": "Olaf:fighter-vs-crit:purist_caster",
-  "objects": {
-   "champions": [
-    "Olaf"
-   ],
-   "items": [
-    "deaths_dance",
-    "endless_hunger",
-    "fiendhunter_bolts",
-    "hexplate",
-    "infinity_edge",
-    "lord_dominiks",
-    "mercurys",
-    "navori",
-    "phantom_dancer",
-    "steraks",
-    "stridebreaker"
-   ],
-   "augments": [
-    "purist_caster"
-   ]
-  },
-  "builds": {
-   "main": [
-    "fighter",
-    [
-     3111,
-     6631,
-     3073,
-     6333,
-     2517,
-     3053
-    ]
-   ],
-   "alt": [
-    "crit",
-    [
-     3111,
-     2512,
-     3031,
-     3046,
-     3036,
-     6675
-    ]
-   ]
-  },
-  "role": "fighter",
-  "augment": "purist_caster",
-  "winner": "main",
-  "margin": -16.7,
-  "se": 1.6,
-  "seeds": [
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
   "id": "Olaf:fighter-vs-crit:tickle_monster",
   "objects": {
    "champions": [
