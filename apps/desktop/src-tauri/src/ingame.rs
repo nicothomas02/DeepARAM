@@ -98,6 +98,8 @@ pub struct State {
     strengths: Option<HashMap<String, f64>>,
     next_sample: f64,
     result: Option<String>,
+    /// Turret and inhibitor events already written to the owner log (record_structures).
+    structures_logged: usize,
 }
 
 impl State {
@@ -301,6 +303,34 @@ fn save_tab(app: &AppHandle, gt: u64) {
     }
 }
 
+/// Turret and inhibitor events, raw, for the owner's offers log, each once, with the team the app counted for it:
+/// the live chance's structure count read none in Mayhem until 2026-12-10 (companion::structure_destroyer), and
+/// these lines show what the game really sends. Returns how many structure events are logged now.
+fn record_structures(app: &AppHandle, events: &[Value], players: &[Value], logged: usize, gt: f64) -> usize {
+    let structures: Vec<&Value> = events
+        .iter()
+        .filter(|e| matches!(e.get("EventName").and_then(Value::as_str), Some("TurretKilled" | "InhibKilled")))
+        .collect();
+    if structures.len() <= logged {
+        return structures.len().max(logged);
+    }
+    let Ok(base) = app.path().app_data_dir() else { return structures.len() };
+    if !crate::owner_dir(&base) {
+        return structures.len();
+    }
+    let dir = base.join("offers");
+    let _ = std::fs::create_dir_all(&dir);
+    let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join("offers.jsonl")) {
+        for e in &structures[logged..] {
+            let by = companion::structure_destroyer(e, players);
+            let line = serde_json::json!({"t": ms, "structure": e, "by": by, "at": gt as u64});
+            let _ = crate::append_line(&mut f, &line.to_string());
+        }
+    }
+    structures.len()
+}
+
 /// An elixir bought, for the owner's offers log: game seconds, level and which (its buff lasts 3 minutes).
 fn record_elixir(app: &AppHandle, gt: u64, level: u64, kind: &str) {
     let Ok(base) = app.path().app_data_dir() else { return };
@@ -409,6 +439,7 @@ fn start(app: &AppHandle, agent: &ureq::Agent, game_time: f64) -> bool {
         s.samples.clear();
         s.next_sample = 0.0;
         s.result = None;
+        s.structures_logged = 0;
         s.reads.clear();
         s.started =
             std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
@@ -624,6 +655,7 @@ fn sample(app: &AppHandle, agent: &ureq::Agent, game_time: f64, players: &[Value
     let mut st = state.lock().unwrap();
     st.samples.push(s);
     st.next_sample = game_time + review::SAMPLE_EVERY;
+    st.structures_logged = record_structures(app, &events, players, st.structures_logged, game_time);
     if result.is_some() {
         st.result = result;
     }

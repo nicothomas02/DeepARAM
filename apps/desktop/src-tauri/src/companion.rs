@@ -523,16 +523,58 @@ pub fn sample_from(t: f64, team: &str, players: &[Value], events: &[Value], fit:
         s.comp += k * (fit.get(alias).copied().unwrap_or(0.5) - 0.5);
     }
     for e in events {
-        let structure = match e.get("EventName").and_then(Value::as_str) {
-            Some("TurretKilled") => e.get("TurretKilled"),
-            Some("InhibKilled") => e.get("InhibKilled"),
-            _ => None,
-        };
-        if let Some(owner) = structure.and_then(Value::as_str).and_then(review::structure_owner) {
-            s.towers += if owner == team { -1.0 } else { 1.0 };
+        if let Some(by) = structure_destroyer(e, players) {
+            s.towers += if by == team { 1.0 } else { -1.0 };
         }
     }
     s
+}
+
+/// The team that destroyed a turret or inhibitor in a /eventdata event, or None for any other event. The
+/// structure's name says whose it was ("Turret_T1_..." is ORDER's); when it doesn't, the killer does: a champion's
+/// team from /playerlist, or a minion's or turret's own team tag ("Minion_T100...", "Turret_T2_..."). Until
+/// 2026-12-10 only the name was read, and the app's live chance replayed against the archive's timelines matched
+/// best with structures left out entirely (63 games, thread "Replace hand rules"), so Mayhem's events evidently
+/// don't carry names in that form; the owner log now records the raw events to confirm (ingame.rs).
+pub fn structure_destroyer<'a>(e: &Value, players: &'a [Value]) -> Option<&'a str> {
+    let structure = match e.get("EventName").and_then(Value::as_str) {
+        Some("TurretKilled") => e.get("TurretKilled"),
+        Some("InhibKilled") => e.get("InhibKilled"),
+        _ => return None,
+    }
+    .and_then(Value::as_str)
+    .unwrap_or_default();
+    let other = |team: &str| if team == "ORDER" { "CHAOS" } else { "ORDER" };
+    let team_of = |name: &str| -> Option<&'static str> {
+        let n = name.to_ascii_uppercase();
+        if n.contains("T100") || n.contains("_T1_") || n.ends_with("_T1") || n.contains("ORDER") {
+            Some("ORDER")
+        } else if n.contains("T200") || n.contains("_T2_") || n.ends_with("_T2") || n.contains("CHAOS") {
+            Some("CHAOS")
+        } else {
+            None
+        }
+    };
+    // a team string from /playerlist, borrowed from it so the answer lives as long as the players
+    let pick = |t: &str| players.iter().filter_map(|p| p.get("team").and_then(Value::as_str)).find(|x| *x == t);
+    if let Some(owner) = review::structure_owner(structure).or_else(|| team_of(structure)) {
+        return pick(other(owner));
+    }
+    let killer = e.get("KillerName").and_then(Value::as_str).unwrap_or_default();
+    if killer.is_empty() {
+        return None;
+    }
+    let field = |p: &Value, k: &str| p.get(k).and_then(Value::as_str).unwrap_or_default().to_owned();
+    let champ = players.iter().find(|p| {
+        ["riotIdGameName", "summonerName", "championName", "riotId"].iter().any(|k| {
+            let v = field(p, k);
+            !v.is_empty() && (v == killer || v.split('#').next() == Some(killer))
+        })
+    });
+    match champ {
+        Some(p) => p.get("team").and_then(Value::as_str),
+        None => team_of(killer).and_then(pick),
+    }
 }
 
 /// Champion ids from /lol-champions/v1/owned-champions-minimal that the player can take: owned or free to play.
@@ -1025,6 +1067,44 @@ mod tests {
         let s = sample_from(600.0, "ORDER", &players, &events, &fit);
         assert_eq!((s.kills, s.levels, s.towers), (3.0, 2.0, 1.0));
         assert!((s.comp - 0.03).abs() < 1e-9);
+    }
+
+    #[test]
+    fn structures_count_from_the_name_or_the_killer() {
+        let players = vec![
+            json!({"team": "ORDER", "riotIdGameName": "Me", "riotId": "Me#NA1", "championName": "Lux"}),
+            json!({"team": "CHAOS", "riotIdGameName": "Them", "riotId": "Them#EUW", "championName": "Jinx"}),
+        ];
+        let ev =
+            |name: &str, killer: &str| json!({"EventName": "TurretKilled", "TurretKilled": name, "KillerName": killer});
+        // by the structure's name
+        assert_eq!(structure_destroyer(&ev("Turret_T2_L_03_A", "Them"), &players), Some("ORDER"));
+        assert_eq!(
+            structure_destroyer(&json!({"EventName": "InhibKilled", "InhibKilled": "Barracks_T1_C1"}), &players),
+            Some("CHAOS")
+        );
+        // a name without a team tag: by the killer, a champion or a minion
+        assert_eq!(structure_destroyer(&ev("Turret_A_01", "Them"), &players), Some("CHAOS"));
+        assert_eq!(structure_destroyer(&ev("Turret_A_01", "Me#NA1"), &players), Some("ORDER"));
+        assert_eq!(structure_destroyer(&ev("Turret_A_01", "Minion_T200L0S12N0034"), &players), Some("CHAOS"));
+        assert_eq!(structure_destroyer(&ev("Turret_A_01", "SRU_Unknown"), &players), None);
+        assert_eq!(structure_destroyer(&json!({"EventName": "ChampionKill", "KillerName": "Me"}), &players), None);
+        let s = sample_from(
+            600.0,
+            "ORDER",
+            &players,
+            &[ev("Turret_A_01", "Them"), ev("Turret_B_02", "Me")],
+            &HashMap::new(),
+        );
+        assert_eq!(s.towers, 0.0);
+        let s = sample_from(
+            600.0,
+            "CHAOS",
+            &players,
+            &[ev("Turret_A_01", "Them"), ev("Turret_T1_C_05_A", "Me")],
+            &HashMap::new(),
+        );
+        assert_eq!(s.towers, 2.0);
     }
 
     #[test]
