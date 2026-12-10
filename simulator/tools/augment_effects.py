@@ -8,6 +8,7 @@ them) and where each value comes from:
     (flat, ap, ad, bonus_ad, own_hp, bonus_hp, bonus_armor, bonus_mr; level-based parts become
     "flat_l1"/"flat_l18", which the engine reads at the fight's level);
   - lvl("Name"): a calculation that is only a value by level, as "<key>_l1"/"<key>_l18";
+  - field("name"): a field of the spell itself (cooldownTime), its first rank;
   - rmult("Calc"[, "DataValue"]): the calculation's ranged multiplier (mRangedMultiplier), times the DataValue
     when one is named (the ranged champion's share or value).
 A key ending in "__ranged" replaces the key without it for ranged champions (the engine picks one).
@@ -41,6 +42,12 @@ class lvl:
         self.name, self.scale, self.per = name, scale, per
 
 
+class field:
+    """A field of the augment's spell itself (cooldownTime), its first rank."""
+    def __init__(self, name):
+        self.name = name
+
+
 class rmult:
     def __init__(self, name, times=None):
         self.name, self.times = name, times
@@ -51,6 +58,11 @@ INFERNAL_SOUL = {"trig_on": HIT, "trig_cd": 3, "trig_type": ADAPTIVE, "trig_radi
                  "trig_bonus_ad": 0.225, "trig_ap": 0.135, "trig_bonus_hp": 0.0275}
 MOUNTAIN_SOUL = {"start_shield_flat": 180, "start_shield_bonus_ad": 0.16, "start_shield_ap": 0.12,
                  "start_shield_bonus_hp": 0.15}
+
+# Bin SpellIDCD / PerSpellLockout: a lockout per spell. The wiki reads it as per cast instance; read here as each
+# ability's own (Q, W, E, R by slot), which past games fit better (Magic Missile, Cruelty, Courage of the Colossus
+# holders, 2026-12-06), and the bin names a cast instance "CastID" elsewhere (PerTargetPerCastIDCooldown).
+PER_SPELL = "(SpellIDCD read as per ability: the wiki says per cast instance, past games fit per ability better)"
 
 SPEC = {
     1001: {"note": "Juggernauting stacks from dealing damage, Stacks_Max (7) per level up to MaxLevel (2): Adaptive "
@@ -69,9 +81,10 @@ SPEC = {
     1011: {"effects": {"r_invuln": dv("InvulnDuration"), "r_invuln_cd": dv("Cooldown")}},
     1013: {"stats": {"hp": dv("Health")}, "effects": {"damage_amp": dv("DamageReduction", -1)}},
     1015: {"effects": {"heal_to_damage": dv("HealToDamageConversion")}},
-    1018: {"effects": {"trig_on": IMMOBILIZE, "trig_cd": dv("SpellIDCD"), "trig_shield_": calc("TotalShield"),
+    1018: {"effects": {"trig_on": IMMOBILIZE, "trig_cd": dv("SpellIDCD"), "trig_per_cast": 2, "trig_shield_": calc("TotalShield"),
                        "trig_shield_duration": 3},
-           "note": "shield duration 3 s from the League wiki (the client spell carries none)"},
+           "note": "shield duration 3 s from the League wiki (the client spell carries none); its 5 s cooldown is each "
+                   "ability's own " + PER_SPELL},
     1019: {"effects": {"ah_dash": dv("Haste")}},
     1020: {"effects": {"low_heal_max_hp": dv("HealAmount"), "low_heal_threshold": dv("HealthThreshold"),
                        "low_heal_cd": dv("Cooldown")},
@@ -153,9 +166,10 @@ SPEC = {
                        "sword_lifesteal": dv("BonusLifesteal"), "sword_ms": dv("BonusMS"),
                        "sword_range": dv("MeleeAttackRange"), "sword_floor": dv("ExtraStackAttackRangeFloor"),
                        "sword_ceiling": dv("ExtraStackAttackRangeCeiling")}},
-    1136: {"effects": {"cc_af": 80, "stack_on": IMMOBILIZE, "stack_max": 99, "stack_cd": dv("SpellIDCD"),
+    1136: {"effects": {"cc_af": 80, "stack_on": IMMOBILIZE, "stack_max": 99, "stack_cd": dv("SpellIDCD"), "stack_per_spell": 1,
                        "stack_af": dv("AdaptiveForce")},
-           "note": "8 stacks from earlier fights assumed for champions that can immobilize"},
+           "note": "8 stacks from earlier fights assumed for champions that can immobilize; its 5 s cooldown is each "
+                   "ability's own " + PER_SPELL},
     1138: {"stats": {"omnivamp": dv("Omnivamp")}},
     1149: {"effects": {"trig_on": IMMOBILIZE, "trig_cd": dv("Cooldown"), "trig_type": MAGIC,
                        "trig_around_me": dv("DamageRadius"), "trig_flat_l1": dv("StartingBaseDamage"),
@@ -174,9 +188,23 @@ SPEC = {
            "note": "you are tiny, so 20% (of 10-30%) bonus damage by size assumed"},
     1205: {"effects": {"ad_to_ap": dv("ConversionRate"), "ap_amp": dv("APAmp")}},
     1206: {"effects": {"ap_to_ad": dv("ConversionRate"), "ad_pct": dv("ADAmp")}},
+    1329: {"effects": {"mark_given": 1, "mark_ah": dv("Haste"), "mark_extra_": calc("SnowballDamage"),
+                       "mark_extra_type": MAGIC},
+           "note": "Mark's cooldown and extra magic damage (the tooltip tags it magic); its slow, knock-up and passing "
+                   "through minions aren't modeled"},
+    1358: {"effects": {"mark_given": 1, "mark_ah": dv("AbilityHaste"), "mark_true_": calc("TrueDamage"),
+                       "mark_bounce_amp": dv("DamageAmp"), "mark_bounce_cdr": dv("CDRefundOnBounce"), "mark_bounces": 0},
+           "note": "Mark's cooldown and extra true damage; each wall bounce adds 20% damage and refunds 30% of the "
+                   "cooldown, at mark_bounces bounces a throw on average: 0, since the archive gap Pinball holders show "
+                   "(sim lift about 4 of the real 11 points) is shared by Snowday, which has no bounces, so it is Mark "
+                   "landing less often in the simulator, not bounces (fitting bounces would need 2 a throw)"},
+    2088: {"effects": {"mark_given": 1, "mark_ah": dv("AH"), "mark_amp": dv("DamageAmp")},
+           "note": "Mark's cooldown and 100% more damage (on the whole hit, with other Snowball augments' extra "
+                   "damage, assumed)"},
     1211: {"effects": {"r_window": dv("MarkDuration"), "r_window_amp": dv("DamageStorePercentage"),
-                       "r_window_cd": dv("Cooldown")},
-           "note": "the stored damage is dealt as it builds rather than all at the end"},
+                       "r_window_cd": dv("Cooldown"), "r_window_true": 1},
+           "note": "the stored share of post-mitigation damage detonates as true damage (League wiki); "
+                   "dealt as it builds rather than all at the end"},
     1214: {"effects": {"spin_amp": lvl("SpinDamageAmp"), "spin_amp_r": lvl("{90a024ae}"), "spin_ah": dv("SpinHaste")},
            "note": "spinning abilities from the League wiki's list (flagged spinning in champion_overrides.json); "
                    "spinning passives (Katarina, Nocturne, Sylas) are left out"},
@@ -190,15 +218,22 @@ SPEC = {
     1308: {"effects": {"trig_on": TIMER, "trig_cd": dv("Cooldown"), "trig_range": dv("AcquisitionRange"),
                        "trig_type": ADAPTIVE, "trig_scale": 1.6, "trig_": calc("SingleFireDamage")},
            "note": "three flames, the second and third at 30%"},
-    1310: {"effects": {"trig_on": ATTACK, "trig_onhit_aug": 1, "trig_chance": 0.3, "trig_type": PHYS, "trig_": calc("BasicAttackDamage")},
-           "note": "Backstab only, on about 30% of attacks; Deceive and Hallucinate aren't modeled"},
+    1310: {"effects": {"trig_on": ATTACK, "trig_onhit_aug": 1, "trig_chance": 0.3, "trig_type": PHYS, "trig_": calc("BasicAttackDamage"),
+                       "trig2_on": ATTACK, "trig2_cd": field("cooldownTime"), "trig2_type": PHYS, "trig2_": calc("TotalDamage"), "trig2_behind": 0.3,
+                       "trig2_behind_crit": 1.55,
+                       "death_blast_max_hp": dv("FearDamage"), "death_blast_radius": dv("FearRadius"),
+                       "death_blast_cc": dv("FearDuration")},
+           "note": "Backstab on about 30% of attacks (from behind, assumed); Deceive's empowered attack once per cooldown "
+                   "(its stealth and teleport aren't), critting for 155% plus bonus crit damage on the same 30%; "
+                   "Hallucinate's death blast (max Health true damage, fear)"},
     1314: {"effects": {"stack_on": SHIELD, "stack_max": 1, "stack_cd": dv("Cooldown"),
                        "stack_duration": dv("ShieldDuration"), "stack_af": lvl("AdaptiveAmp")}},
     1315: {"effects": {"trig_on": DASH, "trig_cd": dv("Cooldown"), "trig_shield_": calc("ShieldAmount"),
                        "trig_shield_duration": dv("ShieldDuration")}},
     1322: {"effects": {"stack_on": KILL, "stack_max": 1, "stack_duration": dv("BuffDuration"),
                        "stack_as": dv("ASBuff")}},
-    1323: {"effects": {"trig_on": IMMOBILIZE, "trig_cd": dv("PerSpellLockout"), "trig_per_target": 1,
+    1323: {"note": "the 6 s cooldown is each ability's own " + PER_SPELL.replace("SpellIDCD", "PerSpellLockout"),
+           "effects": {"trig_on": IMMOBILIZE, "trig_cd": dv("PerSpellLockout"), "trig_per_cast": 2,
                        "trig_type": MAGIC, "trig_radius": dv("Radius"), "trig_": calc("TotalDamage")}},
     1324: {"effects": {"heal_shield_power": dv("InitialHS", 0.01), "hsp_per_resist": dv("ConversionRate", 0.01)}},
     1325: {"effects": {"true_extra": dv("TrueDamagePerc"), "true_extra_ranged": 0.15,
@@ -271,11 +306,19 @@ SPEC = {
     2062: {"spell_bind": "aoe", "effects": {"spell_recast": 0.6},
            "note": "on your strongest area ability (the strongest damaging basic ability when none is an area); the copy lands where you aim, so 60% of its damage again assumed"},
     2065: {"spell_bind": "any", "effects": {"spell_fear": dv("MaximumFearDuration"), "spell_fear_radius": dv("FearRange")}},
-    2072: {"spell_bind": "missile", "effects": {"spell_extra_targets": 2, "spell_extra_amp": 0.7, "spell_ah": 30},
-           "note": "on your strongest missile ability; 2 extra targets at 70% and 30 ability haste assumed"},
+    2072: {"spell_bind": "missile", "effects": {"spell_extra_targets": 2, "spell_extra_amp": 1, "spell_split_far": 1, "spell_ah": 30},
+           "note": "on your strongest missile ability: it splits in two past its range, and the split missiles apply its "
+                   "full effects to other enemies they hit (wiki; the game's 30% DamageDeductionRatio is only for the "
+                   "same enemy hit again), so they deal its full-range damage (Javelin Toss); 2 other enemies hit by "
+                   "them and 30 of its 10-50 ability haste (AHMin, AHMax) assumed"},
     2073: {"spell_bind": "any", "effects": {"spell_vamp": dv("Lifesteal")}},
     2076: {"stats": {"armor": 40, "mr": 40}, "note": "20 + about 20 from stacks assumed"},
-    2077: {"effects": {"trig_on": IMMOBILIZE, "trig_type": MAGIC, "trig_": calc("Damage"), "trig_heal_": calc("Heal")}},
+    2077: {"spell_bind": "cc", "effects": {"trig_on": IMMOBILIZE, "trig_bound": 1, "trig_type": MAGIC, "trig_": calc("Damage"),
+                                           "trig_heal_": calc("Heal", 1.325), "trig_heal_once": 1},
+           "note": "on one immobilizing ability (IsAbilityAugment, wiki: 'Upgrades one of your champion's abilities'): "
+                   "damage to each enemy it immobilizes, one heal per cast (wiki 'heal you'; ASSUMPTION: the game file's "
+                   "Missile_Return could carry one heal per enemy, unverified in game); the heal's +15-50% for long "
+                   "cooldowns (BonusHealingPercent_Min/Max) averages +32.5% (the cooldown thresholds aren't in the game files)"},
     2083: {"stats": {"lethality": 24, "magic_pen": 24}, "note": "8 teeth assumed"},
     2087: {"effects": {"archmage": dv("RefundPercent")}},
     2091: {"effects": {"trig_on": TIMER, "trig_cd": dv("Cooldown"), "trig_cd_cut_per_outer": dv("BaseCDRPercent"),
@@ -284,15 +327,17 @@ SPEC = {
                        "trig_heal_missing": dv("BaseHealPercent")},
            "note": "460 outer and 240 inner radius, and the 3 s cooldown floor, from the League wiki (the client "
                    "spell carries none); the inner ring takes 50% and only enemies on the outer edge heal you"},
-    2098: {"effects": {"trig_on": HIT, "trig_cd": 4, "trig_type": TRUE, "trig_max_hp": 0.075,
+    2098: {"effects": {"trig_on": HIT, "trig_cd": 4, "trig_per_target": 1, "trig_type": TRUE, "trig_max_hp": 0.075,
                        "trig_heal_": calc("VitalHeal"), "trig_heal_missing": dv("MissingHealthHeal")},
-           "note": "a Vital about every 4 s at 6% + one 1.5% stack assumed"},
+           "note": "each enemy's next Vital 4 s after its last one is used (wiki: a new Vital appears 4 s later), at 6% "
+                   "+ one 1.5% stack assumed"},
     2100: {"spell_bind": "any", "effects": {"spell_ah": dv("AbilityHasteReward")},
            "note": "quest assumed done: the reward haste on your strongest basic ability"},
-    2103: {"effects": {"trig_on": ABILITY, "trig_cd": dv("PerTargetPerCastIDCooldown"), "trig_per_target": 1,
+    2103: {"effects": {"trig_on": ABILITY, "trig_cd": dv("PerTargetPerCastIDCooldown"), "trig_per_target": 1, "trig_per_cast": 1,
                        "trig_min_range": dv("SnipeDistance"), "trig_type": MAGIC, "trig_scale": 1.3,
                        "trig_": calc("Damage")},
-           "note": "ability hits from over 600 away; +30% for distance assumed"},
+           "note": "ability hits from over 600 away, once per enemy per cast (PerTargetPerCastIDCooldown); +30% for "
+                   "distance assumed"},
     2107: {"effects": {"revive_frac": lvl("Calc_Revive_Max_Health"), "revive_delay": dv("Revive_Duration"),
                        "revive_af": lvl("Calc_AdaptiveForce"), "revive_vamp": lvl("Calc_Omnivamp")},
            "note": "Hellbent stacks assumed full before you die"},
@@ -311,7 +356,7 @@ SPEC = {
     2134: {"effects": {"r_window": dv("Buff_Duration"), "r_window_amp": dv("MissileDamagePercent")},
            "note": "the zone's missiles as 20% more damage for its duration; its haste isn't modeled"},
     2135: {"effects": {"nail_dmg": lvl("DamagePerStack"), "nail_ms": dv("MSPerStack"), "nail_ms_duration": 3},
-           "note": "Nails from attacks during the ability the game tags Trait_AttackBuff_Duration (the champions it is offered on all have one), over that ability's buff or effect duration; with two tagged (Jax E and R) the first in Q, W, E, R order is assumed; the move speed lasts 3 s (tooltip); the spell's ASPerStack value, not in the tooltip, is left out"},
+           "note": "Nails from attacks during the ability the game tags Trait_AttackBuff_Duration (the champions it is offered on all have one), over that ability's buff or effect duration; with two tagged the later in Q, W, E, R order (the ultimate when tagged: Zeri R, Nico in game; Nilah Q+W and Warwick W+E unverified); the move speed lasts 3 s (tooltip); the spell's ASPerStack value, not in the tooltip, is left out"},
     2136: {"spell_bind": "any", "effects": {"spell_amp": 0.15}, "note": "about 3 Friendship stacks assumed"},
     2138: {"stats": {"armor": 24, "mr": 24}, "note": "2 stacks assumed"},
     2139: {"effects": {"trig_on": TAKEN, "trig_taken": lvl("{86966509}"), "trig_type": PHYS,
@@ -366,11 +411,12 @@ SPEC = {
     3086: {"effects": {"trig_on": ABILITY, "trig_cd": lvl("{4b11fb1c}"), "trig_type": MAGIC,
                        "trig_radius": dv("AoE_Radius"), "trig_": calc("Calc_Damage"), "trig_onhit": 0.4, "trig_onhit_times": 4},
            "note": "the hive's damage lands at once, with its 4 on-hit applications at 40% (wiki); its slow isn't modeled"},
-    3049: {"effects": {"trig_on": ATTACK, "trig_cd": dv("Cooldown"), "trig_type": PHYS,
+    3049: {"effects": {"trig_on": ATTACK, "trig_cast_window": dv("Cooldown"), "trig_type": PHYS,
                        "trig_radius": dv("AOEStartSize"), "trig_radius_per_armor": dv("AOEScalePercentPerArmor"),
                        "trig_": calc("ArmorDamage")},
-           "note": "the empowered attack comes on its 10 s cooldown (you cast an ability by then); the area grows "
-                   "0.5% per armor (game files AOEScalePercentPerArmor, read as its radius)"},
+           "note": "the next attack within 10 s of an ability cast is empowered, with no cooldown (the game file names "
+                   "that 10 s window Cooldown; wiki and client text: 'your next basic attack within 10 seconds'); the "
+                   "area grows 0.5% per armor (game files AOEScalePercentPerArmor, read as its radius)"},
     3088: {"spell_bind": "any", "effects": {"trig_on": ATTACK, "trig_cd": 5, "trig_type": MAGIC, "trig_": calc("Calc_Damage")},
            "note": "a marked enemy attacked about every 5 s; the cooldown refund isn't modeled"},
     3036: {"stats": {"mana": 250},
@@ -384,7 +430,9 @@ SPEC = {
                        "trig_": calc("AdditionalDamage")},
            "note": "attacks from over 75% of max range: about 75% of a ranged champion's attacks and 30% of a melee "
                    "champion's assumed"},
-    3123: {"spell_bind": "any", "stats": {"crit": lvl("CritChance")}, "effects": {"spell_crit": lvl("{af5cdd21}")}},
+    3123: {"spell_bind": "ult", "stats": {"crit": lvl("CritChance")}, "effects": {"spell_crit": lvl("{af5cdd21}")},
+           "note": "your ultimate can crit for 145% plus bonus critical strike damage (wiki); with Jeweled Gauntlet both "
+                   "crits roll and add up"},
     3094: {"stats": {"ap": 30}, "effects": {"ap_per_bonus_hp": 0.04}},
     3134: {"stats": {"as": dv("ASPerEnemy", 2), "armor": dv("ArmorPerEnemy", 2), "mr": dv("MRPerEnemy", 2)},
            "note": "two enemy champions within range on average assumed"},
@@ -405,9 +453,10 @@ SPEC = {
                    "also lands with that attack's Runaan's bolts (as The Boom and the Bass)"},
     3131: {"effects": {"as_missing": dv("ASPerMissingPercentHP", 70), "lifesteal_missing": dv("OmnivampPerMissingPercentHP", 70)},
            "note": "attack speed and life steal per missing Health, full at 30% Health; its haste isn't counted"},
-    3116: {"effects": {"trig_on": HIT, "trig_onhit_aug": 1, "trig_cd": 0.5, "trig_per_target": 1, "trig_type": MAGIC,
+    3116: {"effects": {"trig_on": HIT, "trig_onhit_aug": 1, "trig_type": MAGIC,
                        "trig_ranged": rmult("{c75ec8fe}"), "trig_": calc("{c75ec8fe}", 1.4)},
-           "note": "an average of 2 earlier stacks (+40%) on each hit; the burst at 5 stacks isn't modeled"},
+           "note": "every attack and ability hit, no cooldown (wiki, game text); an average of 2 earlier stacks (+40%) on "
+                   "each hit; the burst at 5 stacks isn't modeled"},
     3078: {"effects": {"trig_on": ATTACK, "trig_charges_max": dv("Max_Counters"), "trig_charge_duration": dv("Charge_Duration"),
                        "trig_charge_as": lvl("Calc_Attack_Speed"), "trig_charge_ms": lvl("Calc_Move_Speed"),
                        "trig_charge_ms_duration": dv("Move_Speed_Duration"), "trig_type": MAGIC, "trig_ranged": rmult("Calc_Damage"), "trig_": calc("Calc_Damage"),
@@ -452,10 +501,10 @@ SPEC = {
            "note": "each fight rolls one form, half the time each: 30% more AP and bonus AD (client APAmp/ADAmp; the wiki says "
                    "adaptive force) and 20% more max Health (HealthAmp read as % max Health), or 70 ability haste and 40% move "
                    "speed; size is not modeled"},
-    3159: {"effects": {"rise_recasts": 2, "rise_window": 3, "rise_amp": lvl("{a4fddd2e}"), "rise_duration": lvl("{2cba9193}")},
-           "note": "a kill within 3 s of the ultimate hitting the target gives a recast for 5 s, up to 2 per cast, each 25% more "
-                   "damage than the cast before; the recast keeps the ultimate's own cooldown. Kills only (an ally's kill is not "
-                   "seen); 2 recasts and the 3 s window are from the wiki (the client has two unnamed 3s and a 10)"},
+    3159: {"effects": {"rise_recasts": 2, "rise_amp": lvl("{a4fddd2e}"), "rise_duration": lvl("{2cba9193}")},
+           "note": "killing a champion with the ultimate itself (game text: use it to kill) gives a recast, up to 2 per cast, "
+                   "each 25% more damage than the cast before; the recast keeps the ultimate's own cooldown. Assists and kills "
+                   "by other damage don't count; 2 recasts from the game text"},
 
     1379: {"requires_item": "blossoming_dawn", "stats": {"as": dv("AttackSpeed")},
            "note": "100% attack speed; Peppermint's ally heal (250%) is not modeled, nor is the client's AttackDamageNerf "
@@ -481,12 +530,12 @@ SPEC = {
            "note": "10% more damage below 30% Health; a kill resets basic abilities (kills only, assists not seen)"},  # Executioner
     1052: {"effects": {"total_as_mult": dv("TotalASValue"), "onhit_magic_at_as": dv("OnHitDamage"), "onhit_at_as": dv("Breakpoint1")},
            "note": "20% total attack speed; 40 on-hit magic damage while at 1.75 attacks per second or more"},  # Lightning Strikes
-    1085: {"effects": {"trig_on": IMMOBILIZE, "trig_cd": dv("SpellIDCD"), "trig_type": MAGIC,
+    1085: {"effects": {"trig_on": IMMOBILIZE, "trig_cd": dv("SpellIDCD"), "trig_per_cast": 2, "trig_type": MAGIC,
                        "trig_max_hp": dv("PercentMaxHPDamagePer5Seconds")},
-           "note": "the 5 s burn (4% max Health) dealt when it lands; the game's 5 s cooldown is per cast, the simulator's "
-                   "one cooldown for all casts"},  # Tormentor
-    1042: {"effects": {"trig_on": IMMOBILIZE, "trig_cd": dv("SpellIDCD"), "trig_heal_": calc("TotalHeal")},
-           "note": "the game's 5 s cooldown is per cast, the simulator's one cooldown for all casts"},  # Guilty Pleasure
+           "note": "the 5 s burn (4% max Health) dealt when it lands; its 5 s cooldown is each ability's own "
+                   + PER_SPELL},  # Tormentor
+    1042: {"effects": {"trig_on": IMMOBILIZE, "trig_cd": dv("SpellIDCD"), "trig_per_cast": 2, "trig_heal_": calc("TotalHeal")},
+           "note": "its 5 s cooldown is each ability's own " + PER_SPELL},  # Guilty Pleasure
     1108: {"effects": {"trig_on": TIMER, "trig_cd": dv("BaseCooldown"), "trig_first": dv("BombDelay"), "trig_type": TRUE,
                        "trig_max_hp": dv("MaxHealthDamage"), "trig_around_me": dv("Radius"), "trig_cc": dv("KnockupDuration")},
            "note": "the first bomb goes off 5 s into the fight, then every 25 s"},  # Self Destruct
@@ -496,9 +545,10 @@ SPEC = {
     1086: {"effects": {"trig_on": HIT, "trig_min_range": dv("SnipeDistance"), "trig_cd": dv("Cooldown"), "trig_type": MAGIC,
                        "trig_": calc("Damage")},
            "note": "its 1 s delay is not modeled"},  # Trueshot Prodigy
-    1075: {"effects": {"trig_on": TIMER, "trig_cd": 1, "trig_around_me": dv("Range"), "trig_type": MAGIC, "trig_own_hp": 0.02},
-           "note": "a 3 s burn of 2% max Health (client {0a242b94}) x 0.333 per second, applied every second and stacking: "
-                   "2% of your max Health per second once three are up, so from the start here"},  # Slow Cooker
+    1075: {"effects": {"trig_on": TIMER, "trig_cd": 1, "trig_around_me": dv("Range"), "trig_type": MAGIC, "trig_own_hp": 0.02,
+                       "trig_burn_stack": 1, "trig_burn_duration": 3},
+           "note": "a 3 s Burn of 2% max Health (client {0a242b94}) applied every second to enemies in range, stacking "
+                   "infinitely, each application restarting every stack (Mayhem Burn, wiki), so it grows while they stay"},  # Slow Cooker
     1321: {"stats": {"as": dv("AS")}, "effects": {"trig_on": ATTACK, "trig_type": TRUE, "trig_": calc("MeleeItemCalcValue"),
                                                   "trig_ranged": 0.5},
            "note": "on-hit true damage 20-40 by level + 35% bonus Armor (melee); ranged 10-20 + 30% bonus Armor, here half "
@@ -534,10 +584,10 @@ SPEC = {
                    "simulator's incoming damage doesn't depend on where enemies stand, so it only counts as crowd control "
                    "(and holds enemies in your areas); its peel against melee divers is not modeled"},  # Frost Wraith
     1327: {"effects": {"stack_on": IMMOBILIZE, "stack_max": dv("MaxStacks"), "stack_duration": dv("AugDuration"),
-                       "stack_cd": dv("SpellIDCD"), "stack_armor": lvl("ResistsPerLevel"), "stack_mr": lvl("ResistsPerLevel")},
+                       "stack_cd": dv("SpellIDCD"), "stack_per_spell": 1,
+                       "stack_armor": lvl("ResistsPerLevel"), "stack_mr": lvl("ResistsPerLevel")},
            "note": "2-10 Armor and Magic Resist by level per immobilize for 10 s, up to 10 stacks; the client's 5 s lockout "
-                   "is per ability, read here as one lockout for all abilities, so champions with several immobilizes are "
-                   "undervalued"},  # Adamant
+                   "is each ability's own " + PER_SPELL},  # Adamant
     # Slime Time: an autocast burst around you; the slime blob's heal needs walking over it.
     3262: {"effects": {"trig_on": TIMER, "trig_cd": dv("Cooldown"), "trig_around_me": dv("Radius"), "trig_type": MAGIC,
                        "trig_": calc("BaseDamage"), "trig_max_hp_l1": 0.03, "trig_max_hp_l18": 0.08,
@@ -546,9 +596,18 @@ SPEC = {
                    "AP and per 100 bonus AD) is the client's PercentDamage written out"},
     # Pressure Cooker: a Burn every second on enemies within 300; each lasts BleedDuration (client 2 s, wiki 3 s).
     2102: {"effects": {"trig_on": TIMER, "trig_cd": 1, "trig_around_me": dv("Range"), "trig_type": MAGIC,
-                       "trig_": calc("{0a242b94}"), "trig_burn_ticks": dv("BleedDuration")},
-           "note": "each second's Burn (0.5% max Health a second for 2 s) is dealt at once, and its ticks count for "
-                   "Infernal Conduit; the quest's range and rate rewards aren't modeled"},
+                       "trig_": calc("{0a242b94}"), "trig_burn_ticks": dv("BleedDuration"), "trig_burn_stack": 1,
+                       "trig_burn_duration": dv("BleedDuration")},
+           "note": "every second, a Burn of 0.5% max Health a second for 2 s on enemies within 300; it stacks "
+                   "infinitely and each application restarts every stack (wiki; Mayhem Burn), so an enemy that stays "
+                   "close takes more each second; its ticks count for Infernal Conduit; the quest's range and rate "
+                   "rewards aren't modeled"},
+    # Weapon of Destiny: the first Legendary item gains its Destiny stats per takedown (items.json "destiny").
+    3081: {"effects": {"destiny_minutes": 9.0},
+           "note": "the first Legendary item is the Weapon, with the champion's real takedowns per minute (champions.json "
+                   "takedowns_pm) times 9 minutes. Measured on 171 holders in the owner's archived lobbies: a Weapon holds "
+                   "5.0 minutes' worth of takedowns averaged over the game and 13.3 at game end; the accuracy check's damage "
+                   "share favours the first and win rates the second (each fails alone), so 9 is between them (fitted)"},
     # Ultra Hydra: Tiamat, Profane, Ravenous and Titanic Hydra together, each Cleave and active its own (wiki notes).
     # The free Tiamat shows in the inventory as an item; the quest's Ultra Hydra item is its own item.
     2141: {"lifts_limit": ["tiamat", "profane_hydra", "ravenous", "titanic"],
@@ -565,11 +624,11 @@ SPEC = {
 # Listed with the reason they have no effect in a simulated fight.
 NOT_MODELED = {
     "allies": [3025, 3149, 1005, 1072, 1076, 1095, 1104, 1141, 1420, 2004, 2082, 2104, 2108, 2137, 1372, 2082, 2108, 2137],
-    "summoner spells, Snowball or Flash": [3004, 3071, 1006, 1116, 1187, 1329, 1347, 1348, 1358, 1386, 1392, 2034, 2063,
-                                           2080, 2088, 1334, 1342, 2034, 2063],
+    "summoner spells, Snowball or Flash": [3004, 3071, 1006, 1116, 1187, 1347, 1348, 1386, 1392, 2034, 2063,
+                                           2080, 1334, 1342, 2034, 2063],
     "gold, items or random augments": [1237, 1238, 1243, 1318, 1319, 1337, 1384, 2089,
                                        2095, 2128, 12317, 1343, 1313, 1391, 2089, 2095, 2128, 1338, 1340, 1411, 1317, 1341, 2001],
-    "dying, reviving or takedowns": [3081, 3121, 1326, 2026, 2031, 2032, 1400],
+    "dying, reviving or takedowns": [3121, 1326, 2026, 2031, 2032, 1400],
     "movement or brush": [1073, 1105, 2042, 2043, 2119, 2125, 1070, 1316, 1405, 2042],
     "abilities the simulator can't tell apart": [1154, 2055, 2064, 2078, 2096, 2126, 2129, 2148],
 }

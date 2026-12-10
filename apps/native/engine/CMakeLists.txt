@@ -50,6 +50,7 @@ set(ENGINE_DATA
   ${ENGINE_WEB_DATA}/augment-lean-in.json
   ${ENGINE_WEB_DATA}/upgrade-timing.json
   ${ENGINE_WEB_DATA}/converter-timing.json
+  ${ENGINE_WEB_DATA}/converter-flips.json
   ${ENGINE_WEB_DATA}/sim-kit-short.json
   ${ENGINE_WEB_DATA}/augment-opens.json
   ${ENGINE_WEB_DATA}/grit-stacks.json
@@ -63,6 +64,7 @@ set(ENGINE_DATA
   ${ENGINE_WEB_DATA}/part-ranks.json
   ${ENGINE_WEB_DATA}/elixir-values.json
   ${ENGINE_WEB_DATA}/heal-profile.json
+  ${ENGINE_WEB_DATA}/dctc-strength.json
   ${ENGINE_WEB_DATA}/item-buy-slot.json
   ${ENGINE_WEB_DATA}/core-strictness.json
   ${CMAKE_CURRENT_SOURCE_DIR}/data/rules.json

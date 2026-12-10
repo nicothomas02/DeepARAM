@@ -8,7 +8,7 @@ import EstMark from "@/components/EstMark";
 import { BUILD_TAB_EVENT } from "@/components/champion/StyleTabs";
 import { KEPT, useKept } from "@/lib/kept";
 import PooledTag from "@/components/champion/PooledTag";
-import { breakable, Name, useDescription, useNames, useT } from "@/components/I18n";
+import { breakable, Name, NameWords, useDescription, useNames, useT } from "@/components/I18n";
 import DeepScore from "@/components/DeepScore";
 import { signedPts, tone } from "@/components/champion/Ranked";
 import type { AugmentRow } from "@/lib/champion-page";
@@ -35,8 +35,6 @@ const LABEL = {
   silver: "Silver",
 };
 const PAGE = 10;
-/** Rows a page in the card's compact box. */
-const COMPACT_PAGE = 6;
 // Augment picks: "any", or the 1st to 4th pick of the game. An augment counts for a pick when at least a fair share
 // (a quarter) of its picks, across all champions, happen there (estimated).
 const PICKS = ["any", 0, 1, 2, 3] as const;
@@ -62,7 +60,8 @@ export default function AugmentTable({
   fit,
   kit,
 }: {
-  /** The champion card's augment box (Nico 2026-12-05): filters folded, each row's reason on one line, fewer rows a page. */
+  /** The champion card's augment box (Nico 2026-12-05, 2026-12-06): filters folded, and each row only its icon, name and
+   *  numbers; the pills and the reason show on hover or keyboard focus, and on a tap of the row's (i) on phones. */
   compact?: boolean;
   /** Per build tab (StyleTabs key), the augments whose build tags fit its style (estimated); the list keeps to them
    *  while that tab is open. A tab without an entry shows every augment. */
@@ -118,6 +117,8 @@ export default function AugmentTable({
     "rarity",
   );
   const [pick, setPick] = useKept<(typeof PICKS)[number]>("any", box, "pick");
+  // Compact rows: the one whose details a tap (or Enter) opened.
+  const [opened, setOpened] = useState<number | null>(null);
   const [page, setPage] = useKept(0, box, "page");
   const top = useRef<HTMLDivElement>(null);
   // Turning the page from the buttons under the table brings the new page's first row back into view.
@@ -242,7 +243,7 @@ export default function AugmentTable({
   // Estimated win rates, when there are any: an extra column with each augment's win rate boost below it.
   const est = rows.some((r) => r.winRate !== undefined || r.lift !== undefined) || (full && taken.length > 0);
   const cols = est ? 3 : 2;
-  const per = compact ? COMPACT_PAGE : PAGE;
+  const per = PAGE;
   const pages = Math.ceil(shown.length / per);
   const at = Math.min(page, Math.max(0, pages - 1));
   const hasPicks = rows.some((r) => r.stages);
@@ -452,6 +453,172 @@ export default function AugmentTable({
       <div className="cp-rows">
         {shown.slice(at * per, (at + 1) * per).map((a, j) => {
           const i = rankOf.get(a.id) ?? at * per + j;
+          const pills = (
+            <>
+              <span className={`cp-pill ${a.rarity}`}>
+                {t(LABEL[a.rarity])}
+              </span>
+              {/* Abilities it works with (kit interactions); the reason leads the row's line below. */}
+              {(kit?.[a.id] ?? []).map((k) => (
+                <span key={k.keys.join("")} className="cp-pill cp-kit-keys" title={tk(k.text)}>
+                  {k.keys.map((key) => (
+                    <b key={key} className="cp-key" data-k={key === "P" ? undefined : key}>
+                      {key}
+                    </b>
+                  ))}
+                  {!k.confirmed && <small className="cp-stale-tag">{t("Unverified")}</small>}
+                </span>
+              ))}
+              {/* The game's own build tags for the augment (lib/build-tags.ts). */}
+              {/* The augment picks (1st to 4th) where it usually shows up on this champion (estimated). */}
+              {(() => {
+                const at = (a.stages ?? []).flatMap((share, k) => (share >= PICK_TAG_SHARE ? [k + 1] : []));
+                return at.length ? (
+                  <span className="cp-pill cp-tag" title={t("Estimated: the augment picks (1st to 4th) where it usually shows up.")}>
+                    {t("Pick {n}", { n: at.join(" · ") })}
+                  </span>
+                ) : null;
+              })()}
+              {a.changesBuild && (
+                // Not an <a>: the whole row already links to the augment, and a link inside a link breaks the page's
+                // hydration. A click here picks the augment in the augment build picker and jumps there instead of opening it.
+                <span
+                  className="cp-pill cp-changes"
+                  data-no-link
+                  title={t("The best items with this augment differ from your usual build.")}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    window.dispatchEvent(new CustomEvent(PICK_EVENT, { detail: a.id }));
+                    document.getElementById("augment-builds")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    history.replaceState(null, "", "#augment-builds");
+                  }}
+                >
+                  {t("Changes your build")}
+                </span>
+              )}
+              {(() => {
+                const total = syn.get(a.id)?.total ?? 0;
+                return Math.abs(total) >= 0.003 ? (
+                  <span className={`cp-pill cp-syn ${tone(total) ?? ""}`} title={t("Estimated synergy with the augments you took.")}>
+                    {full
+                      ? t("Synergy {n}", { n: tt("{n} pts", { n: signedPts(total) }) })
+                      : total > 0
+                        ? t("Pairs with your picks")
+                        : t("Overlaps your picks")}
+                  </span>
+                ) : null;
+              })()}
+              {(() => {
+                const c = combos.get(a.id);
+                return c && c.points > 0 ? (
+                  <span
+                    className="cp-pill cp-syn up"
+                    title={
+                      full
+                        ? t("Estimated: a confirmed partner is still to come, worth part of the pair's points while picks remain.")
+                        : t("Estimated: a confirmed partner is still in the pool while picks remain.")
+                    }
+                  >
+                    {full
+                      ? t("Combos with {name} {n}", { name: augName(c.with), n: tt("{n} pts", { n: signedPts(c.points / 100) }) })
+                      : t("Combos with {name}", { name: augName(c.with) })}
+                  </span>
+                ) : null;
+              })()}
+              {(a.tags ?? []).map((tag) => (
+                <span key={tag} className="cp-pill cp-tag">
+                  {ts(tag)}
+                </span>
+              ))}
+            </>
+          );
+          const cells = (
+            <>
+            <div className="cp-cell">
+              {a.deepScore !== undefined ? (
+                <DeepScore
+                  value={a.deepScore}
+                  edge={a.deepEdge}
+                  help={AUGMENT_DEEPSCORE_HELP}
+                />
+              ) : (
+                <b>–</b>
+              )}
+              {(() => {
+                // Champion fit (Nico, 2026-11-24): this champion's DeepScore minus the augment's DeepScore across
+                // all champions, both 0-100, so augments that work on this champion in particular stand out.
+                const all = everywhere?.[a.id];
+                if (!full || a.deepScore === undefined || all === undefined) return null;
+                const d = Math.round(a.deepScore - all);
+                return (
+                  <small
+                    className={`cp-vs ${d >= VS_ALL_GAP ? "up" : d <= -VS_ALL_GAP ? "down" : ""}`}
+                    title={t("How much better this augment is on this champion than on the average champion (DeepScore points).")}
+                  >
+                    {t("Fit {n}", { n: d > 0 ? `+${d}` : d < 0 ? `−${-d}` : "0" })}
+                  </small>
+                );
+              })()}
+            </div>
+            {est && (
+              <div className="cp-cell">
+                {sortKey === "combo" && a.combo !== undefined ? (
+                  <b className={tone(a.combo)}>{tt("{n} pts", { n: signedPts(a.combo) })}</b>
+                ) : taken.length && a.fit !== undefined ? (
+                  <b className={tone(a.fit)}>{tt("{n} pts", { n: signedPts(a.fit) })}</b>
+                ) : showWr && a.winRate !== undefined ? (
+                  <>
+                    <b className={tone(a.lift ?? 0)}>
+                      {(a.winRate * 100).toFixed(1)}%
+                    </b>
+                    {/* Phones show just the points, so the column stays narrow. */}
+                    <small className="cp-wide">
+                      {t("{n} boost", {
+                        n: tt("{n} pts", { n: signedPts(a.lift ?? 0) }),
+                      })}
+                    </small>
+                    <small className="cp-narrow">
+                      {tt("{n} pts", { n: signedPts(a.lift ?? 0) })}
+                    </small>
+                  </>
+                ) : a.lift !== undefined ? (
+                  // No win rate for this augment: just the boost, in points.
+                  <b className={tone(a.lift ?? 0)}>{tt("{n} pts", { n: signedPts(a.lift ?? 0) })}</b>
+                ) : (
+                  <b>–</b>
+                )}
+              </div>
+            )}
+            <div className="cp-cell">
+              <b>{(a.pickRate * 100).toFixed(1)}%</b>
+              {!compact && <small className="cp-wide">{t("Pick rate")}</small>}
+            </div>
+            </>
+          );
+          // Compact rows: the synergy pill as a coloured mark by the name; its words on hover and in the details.
+          const synTotal = syn.get(a.id)?.total ?? 0;
+          const combo = combos.get(a.id);
+          const pairLabel =
+            Math.abs(synTotal) >= 0.003
+              ? synTotal > 0
+                ? t("Pairs with your picks")
+                : t("Overlaps your picks")
+              : combo && combo.points > 0
+                ? t("Combos with {name}", { name: augName(combo.with) })
+                : "";
+          const pairMark = pairLabel ? (
+            <span
+              className={`cp-pair-mark ${Math.abs(synTotal) >= 0.003 ? (tone(synTotal) ?? "") : "up"}`}
+              role="img"
+              aria-label={pairLabel}
+              title={pairLabel}
+            >
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                <path d="M6.5 9.5l3-3M7 4.6l1.1-1.1a2.6 2.6 0 0 1 3.7 3.7L10.7 8.3M9 11.4l-1.1 1.1a2.6 2.6 0 0 1-3.7-3.7L5.3 7.7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+            </span>
+          ) : null;
           const body = (
             <>
               {taken.length < MAX_TAKEN && (
@@ -493,92 +660,56 @@ export default function AugmentTable({
               />
               <span className="cp-text">
                 <span className="cp-name">
-                  <Name kind="augments" id={a.id}>
+                  {/* Wraps between words only ("Homeguar-d" at 373px, round 3 sweep). */}
+                  <NameWords kind="augments" id={a.id}>
                     {a.name}
-                  </Name>
+                  </NameWords>
                 </span>
-                <span className={`cp-pill ${a.rarity}`}>
-                  {t(LABEL[a.rarity])}
-                </span>
-                {/* Abilities it works with (kit interactions); the reason leads the row's line below. */}
-                {(kit?.[a.id] ?? []).map((k) => (
-                  <span key={k.keys.join("")} className="cp-pill cp-kit-keys" title={tk(k.text)}>
-                    {k.keys.map((key) => (
-                      <b key={key} className="cp-key" data-k={key === "P" ? undefined : key}>
-                        {key}
-                      </b>
-                    ))}
-                    {!k.confirmed && <small className="cp-stale-tag">{t("Unverified")}</small>}
-                  </span>
-                ))}
-                {/* The game's own build tags for the augment (lib/build-tags.ts). */}
-                {/* The augment picks (1st to 4th) where it usually shows up on this champion (estimated). */}
-                {(() => {
-                  const at = (a.stages ?? []).flatMap((share, k) => (share >= PICK_TAG_SHARE ? [k + 1] : []));
-                  return at.length ? (
-                    <span className="cp-pill cp-tag" title={t("Estimated: the augment picks (1st to 4th) where it usually shows up.")}>
-                      {t("Pick {n}", { n: at.join(" · ") })}
-                    </span>
-                  ) : null;
-                })()}
-                {a.changesBuild && (
-                  // Not an <a>: the whole row already links to the augment, and a link inside a link breaks the page's
-                  // hydration. A click here picks the augment in the augment build picker and jumps there instead of opening it.
-                  <span
-                    className="cp-pill cp-changes"
-                    data-no-link
-                    title={t("The best items with this augment differ from your usual build.")}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      window.dispatchEvent(new CustomEvent(PICK_EVENT, { detail: a.id }));
-                      document.getElementById("augment-builds")?.scrollIntoView({ behavior: "smooth", block: "start" });
-                      history.replaceState(null, "", "#augment-builds");
-                    }}
-                  >
-                    {t("Changes your build")}
-                  </span>
-                )}
-                {(() => {
-                  const total = syn.get(a.id)?.total ?? 0;
-                  return Math.abs(total) >= 0.003 ? (
-                    <span className={`cp-pill cp-syn ${tone(total) ?? ""}`} title={t("Estimated synergy with the augments you took.")}>
-                      {full
-                        ? t("Synergy {n}", { n: tt("{n} pts", { n: signedPts(total) }) })
-                        : total > 0
-                          ? t("Pairs with your picks")
-                          : t("Overlaps your picks")}
-                    </span>
-                  ) : null;
-                })()}
-                {(() => {
-                  const c = combos.get(a.id);
-                  return c && c.points > 0 ? (
+                {compact ? (
+                  <>
+                    {pairMark}
                     <span
-                      className="cp-pill cp-syn up"
-                      title={
-                        full
-                          ? t("Estimated: a confirmed partner is still to come, worth part of the pair's points while picks remain.")
-                          : t("Estimated: a confirmed partner is still in the pool while picks remain.")
-                      }
+                      className="cp-more-btn"
+                      role="button"
+                      tabIndex={0}
+                      data-no-link
+                      aria-expanded={opened === a.id}
+                      aria-controls={`aug-more-${a.id}`}
+                      aria-label={t("Details")}
+                      title={t("Details")}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setOpened(opened === a.id ? null : a.id);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key !== "Enter" && e.key !== " ") return;
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setOpened(opened === a.id ? null : a.id);
+                      }}
                     >
-                      {full
-                        ? t("Combos with {name} {n}", { name: augName(c.with), n: tt("{n} pts", { n: signedPts(c.points / 100) }) })
-                        : t("Combos with {name}", { name: augName(c.with) })}
+                      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                        <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+                        <path d="M8 7.2v4M8 4.6v.1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                      </svg>
                     </span>
-                  ) : null;
-                })()}
-                {(a.tags ?? []).map((tag) => (
-                  <span key={tag} className="cp-pill cp-tag">
-                    {ts(tag)}
-                  </span>
-                ))}
+                  </>
+                ) : (
+                  pills
+                )}
               </span>
             </>
           );
           const reason = why(a);
           return (
-            <div key={a.id} className="cp-row cp-aug" data-cols={cols} draggable onDragStart={dragFrom(a.id)}>
+            <div
+              key={a.id}
+              className={`cp-row cp-aug${compact ? " cp-aug-compact" : ""}${opened === a.id ? " open" : ""}`}
+              data-cols={cols}
+              draggable
+              onDragStart={dragFrom(a.id)}
+            >
               <span className="cp-rk">#{i + 1}</span>
               {a.href ? (
                 <RowLink className="cp-what" href={a.href}>
@@ -587,69 +718,14 @@ export default function AugmentTable({
               ) : (
                 <div className="cp-what">{body}</div>
               )}
-              <div className="cp-cell">
-                {a.deepScore !== undefined ? (
-                  <DeepScore
-                    value={a.deepScore}
-                    edge={a.deepEdge}
-                    help={AUGMENT_DEEPSCORE_HELP}
-                  />
-                ) : (
-                  <b>–</b>
-                )}
-                {(() => {
-                  // Champion fit (Nico, 2026-11-24): this champion's DeepScore minus the augment's DeepScore across
-                  // all champions, both 0-100, so augments that work on this champion in particular stand out.
-                  const all = everywhere?.[a.id];
-                  if (!full || a.deepScore === undefined || all === undefined) return null;
-                  const d = Math.round(a.deepScore - all);
-                  return (
-                    <small
-                      className={`cp-vs ${d >= VS_ALL_GAP ? "up" : d <= -VS_ALL_GAP ? "down" : ""}`}
-                      title={t("How much better this augment is on this champion than on the average champion (DeepScore points).")}
-                    >
-                      {t("Fit {n}", { n: d > 0 ? `+${d}` : d < 0 ? `−${-d}` : "0" })}
-                    </small>
-                  );
-                })()}
-              </div>
-              {est && (
-                <div className="cp-cell">
-                  {sortKey === "combo" && a.combo !== undefined ? (
-                    <b className={tone(a.combo)}>{tt("{n} pts", { n: signedPts(a.combo) })}</b>
-                  ) : taken.length && a.fit !== undefined ? (
-                    <b className={tone(a.fit)}>{tt("{n} pts", { n: signedPts(a.fit) })}</b>
-                  ) : showWr && a.winRate !== undefined ? (
-                    <>
-                      <b className={tone(a.lift ?? 0)}>
-                        {(a.winRate * 100).toFixed(1)}%
-                      </b>
-                      {/* Phones show just the points, so the column stays narrow. */}
-                      <small className="cp-wide">
-                        {t("{n} boost", {
-                          n: tt("{n} pts", { n: signedPts(a.lift ?? 0) }),
-                        })}
-                      </small>
-                      <small className="cp-narrow">
-                        {tt("{n} pts", { n: signedPts(a.lift ?? 0) })}
-                      </small>
-                    </>
-                  ) : a.lift !== undefined ? (
-                    // No win rate for this augment: just the boost, in points.
-                    <b className={tone(a.lift ?? 0)}>{tt("{n} pts", { n: signedPts(a.lift ?? 0) })}</b>
-                  ) : (
-                    <b>–</b>
-                  )}
+              {cells}
+              {compact ? (
+                <div className="cp-aug-more" id={`aug-more-${a.id}`}>
+                  <span className="cp-aug-pills">{pills}</span>
+                  {reason && <p className="cp-why">{reason}</p>}
                 </div>
-              )}
-              <div className="cp-cell">
-                <b>{(a.pickRate * 100).toFixed(1)}%</b>
-                <small className="cp-wide">{t("Pick rate")}</small>
-              </div>
-              {reason && (
-                <p className="cp-why" title={compact ? reason : undefined}>
-                  {reason}
-                </p>
+              ) : (
+                reason && <p className="cp-why">{reason}</p>
               )}
             </div>
           );

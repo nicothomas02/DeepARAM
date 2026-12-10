@@ -147,6 +147,13 @@ def calc_part(name, what, stat=0, formula=0):
     return f
 
 
+# Weapon of Destiny's per-takedown stats for each item, from the augment's game values
+# (data/estimates/weapon_of_destiny.py: Upgrade<stat> x GoldValue / BaselineGoldAmp / stats on the item).
+_DESTINY_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "estimates", "weapon_of_destiny.json")
+DESTINY = ({k: v["per_takedown"] for k, v in json.load(open(_DESTINY_PATH))["items"].items() if v.get("per_takedown")}
+           if os.path.exists(_DESTINY_PATH) else {})
+
+
 # items.json key -> effect key -> where its value lives in the item bin. Only
 # mappings whose meaning and units clearly match the simulator's effect key;
 # every other effect value stays hand-written in data/item_effects.json.
@@ -289,11 +296,11 @@ BIN_EFFECTS = {
             "lifeline_duration": dv("ShieldDuration"), "lifeline_threshold": dv("LowHealthThreshold"),
             "shield_ranged": dv("RangedShieldMod")},
     "rabadons": {"ap_amp": dv("APAmp")},
-    "zhonyas": {"stasis_duration": dv("Duration")},
+    "zhonyas": {"stasis_duration": dv("Duration"), "stasis_cd": dv("Cooldown")},
     "liandrys": {"burn_max_hp": dv("BurnPercentHealthDamage"), "burn_duration": dv("BurnDuration"),
                  "ramp_amp_per_s": dv("DamageIncreasePerSecond"), "ramp_amp_max": dv("DamageIncreaseMax")},
     "blackfire": {"burn_flat": dv("BurnFlatDamagePerSecond"), "burn_ap": dv("APRatio"),
-                  "burn_duration": dv("BurnDuration")},
+                  "burn_duration": dv("BurnDuration"), "burn_ap_stack": dv("APPerStack")},
     "ludens": {"proc_flat": dv("BaseDamage"), "proc_ap": dv("APRatio"), "proc_cd": dv("Cooldown"), "proc_targets": dv("MaxCharges"),
                "proc_leftover_amp": dv("RepeatDamageReduction")},
     "stormsurge": {"proc_flat": dv("BaseDamage"), "proc_ap": dv("APRatio"), "proc_cd": dv("Cooldown")},
@@ -306,6 +313,10 @@ BIN_EFFECTS = {
     "haunting_guise": {"ramp_amp_per_s": dv("DamageIncreasePerSecond"), "ramp_amp_max": dv("DamageIncreaseMax")},
     "rocketbelt": {"active_flat": dv("BaseDamage"), "active_ap": dv("APRatio"), "active_cd": dv("Cooldown")},
     "gunblade": {"active_cd": dv("Cooldown")},
+    "spectral_cutlass": {"active_cd": dv("Cooldown"), "anchor_return": dv("Duration")},
+    # Dawncore's First Light: per 100% bonus base mana regen (1.0 of the mana_regen stat), from any source.
+    "dawncore": {"ap_per_mana_regen": dv("APPerManaRegen"), "hsp_per_mana_regen": dv("HSPowerPerManaRegen")},
+    "endless_hunger": {"takedown_omnivamp": dv("OmnivampOnTakedown"), "takedown_omnivamp_duration": dv("OmnivampDuration")},
     "hexdrinker": {"lifeline_threshold": dv("LowHealthThreshold"), "lifeline_duration": dv("ShieldLifetime")},
     "iceborn": {"spellblade_base_ad": dv("SpellbladeMultiplier"), "spellblade_cd": dv("SpellbladeCooldown")},
     "rod_of_ages": {"timed_every": dv("SecondsPerStack"), "timed_max": dv("MaxStacks"), "timed_hp": dv("HealthPerStack"),
@@ -445,6 +456,8 @@ def main():
                 "stats": stats,
                 "effects": effects,
                 "confidence": h.get("confidence", "approx" if h.get("effects") else "verified"),
+                # Weapon of Destiny: one takedown's stats on this item as the Weapon (game values, data/estimates).
+                **({"destiny": DESTINY[str(iid)]} if str(iid) in DESTINY else {}),
                 # The bin's one-per-inventory groups (LastWhisper, VoidPen, CleaveItems, LifelineItems...): two
                 # items sharing one can't be held together.
                 **({"groups": groups[iid]} if groups.get(iid) else {}),

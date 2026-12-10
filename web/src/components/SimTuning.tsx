@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNames, useT } from "./I18n";
 import { setParams } from "@/lib/url-state";
 import { LEVER_LABELS, signed, type Metric, type SlimCurve, type SlimTuning } from "@/lib/sim-analysis";
 
 // One champion's tuning-sensitivity curves: each lever nudged from -10% to +10%, the same fights replayed, and how
-// far the chosen result moved. Loads /data/sim-tuning.json when the tab first opens.
+// far the chosen result moved. Loads /data/sim-tuning.json when the panel first comes into view.
 
 const NS = "sim-analysis";
 const W = 220;
@@ -54,11 +54,27 @@ export default function SimTuning({ champions }: { champions: { id: string; name
     const want = new URLSearchParams(location.search).get("champ");
     if (want && champions.some((c) => c.id === want)) setChamp(want);
   }, [champions]);
+  // On Methodology > Research the curves (about 60 kB) load when this panel first comes into view, not with the page.
+  const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    fetch("/data/sim-tuning.json")
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((d: SlimTuning | null) => setData(d ?? "failed"))
-      .catch(() => setData("failed"));
+    const el = box.current;
+    if (!el) return;
+    const load = () =>
+      fetch("/data/sim-tuning.json")
+        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((d: SlimTuning | null) => setData(d ?? "failed"))
+        .catch(() => setData("failed"));
+    if (typeof IntersectionObserver === "undefined") {
+      load();
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      load();
+    }, { rootMargin: "400px" });
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
   const c = data && data !== "failed" ? data.champions[champ] : null;
@@ -74,7 +90,12 @@ export default function SimTuning({ champions }: { champions: { id: string; name
   };
 
   if (data === "failed") return <p className="tune-note">{t("The tuning curves aren't available right now.")}</p>;
-  if (!data) return <p className="tune-note">{t("Loading…")}</p>;
+  if (!data)
+    return (
+      <div ref={box}>
+        <p className="tune-note">{t("Loading…")}</p>
+      </div>
+    );
 
   const levers = data.levers.filter((l) => c?.l[l]?.[metric]);
   const ex = c ? data.levers.filter((l) => l !== "damage_dealt" && c.x[l] && c.x[l]! > 0 && c.x[l]! <= 4) : [];

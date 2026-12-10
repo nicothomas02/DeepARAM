@@ -35,11 +35,23 @@ const SECURITY_HEADERS = [
   { key: "Content-Security-Policy-Report-Only", value: CSP },
 ];
 
+// Cross-origin isolation for the Simulator only (2026-12-07): with it the browser allows shared memory, and the
+// fight engine runs on every core (simulator/viewer/sim-worker.js picks mayhem_sim_mt.js). The page that frames it
+// (/simulator) and the framed pages, workers and engine files (/embed/simulator/*) all need it; every other page
+// stays as it is. Everything these pages load is from this site, or sends CORS or CORP headers (Cloudflare's
+// analytics script and bot check). public/_headers sends the same for the static files on Cloudflare.
+const ISOLATED = [
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  { key: "Cross-Origin-Embedder-Policy", value: "require-corp" },
+];
+
 const nextConfig: NextConfig = {
   env: { DEEPARAM_LIVE_PATCH: /^\d+\.\d+$/.test(LIVE_PATCH) ? LIVE_PATCH : "" },
   async headers() {
     return [
       { source: "/:path*", headers: SECURITY_HEADERS },
+      { source: "/simulator", headers: ISOLATED },
+      { source: "/embed/simulator/:path*", headers: ISOLATED },
       // The desktop app's companion window (apps/desktop/ui/companion.html) reads these public files from its own origin.
       {
         source: "/data/:file(team-fit.json|duos.json|augment-picks.json|overlay.json|damage-types.json|mechanism-profiles.json|why-best.json|previews.json|kit-interactions.json|role-scores.json)",
@@ -113,6 +125,16 @@ const nextConfig: NextConfig = {
         { source: "/items", destination: "/tier-list?tab=items", permanent: true },
         // The build tools (Build Editor, Team Builder) were removed; their addresses open the Tier List.
         ...["/builds", "/builder", "/synergy"].map((source) => ({ source, destination: "/tier-list", permanent: true })),
+        // The Simulator's Tuning and Accuracy tabs are Methodology > Research studies now (Nico, 2026-12-07).
+        ...[
+          ["tuning", "simulator-tuning"],
+          ["accuracy", "simulator-accuracy"],
+        ].map(([tab, study]) => ({
+          source: "/simulator",
+          has: [{ type: "query" as const, key: "tab", value: tab }],
+          destination: `/methodology?tab=research#${study}`,
+          permanent: true,
+        })),
         // Infinite Ryze is a Calculators tab now (it was a Kitchen tab, and a Simulator tab before that).
         { source: "/simulator/infinite-ryze", destination: "/calculators?tab=infinite-ryze", permanent: true },
         ...["/simulator", "/kitchen"].map((source) => ({

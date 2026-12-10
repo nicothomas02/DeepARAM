@@ -296,6 +296,7 @@ struct PlanRun {
   NumSet ownIds;
   bool noMana = false, melee = false;
   NumSet boughtIds;
+  NumMap<double> ownGames;
 
   RefMap<std::string> questAt;
   NumSet questLive;
@@ -658,6 +659,7 @@ struct PlanRun {
   void make_path();
   void path_order();
   void owned_in_path();
+  Arr give_way(const Arr& items);
   void first_buys();
   void tear_and_bought();
   void situ();
@@ -1367,6 +1369,7 @@ void PlanRun::prep_rush() {
   for (const Val& a : each(k.get("manaless"))) if (champ_key(sv(a)) == gkey) { noMana = true; break; }
   for (const Val& a : each(k.get("melee"))) if (champ_key(sv(a)) == gkey) { melee = true; break; }
   for (const Val& b : each(champ0.get("bought"))) boughtIds.add(owned_id(b.get(0).num()));
+  for (const Val& b : each(champ0.get("bought"))) ownGames.set(owned_id(b.get(0).num()), b.get(1).num());
 }
 
 // Rush (augmentRush): an augment whose holders build one item far more AND earlier puts that item in the core.
@@ -1702,10 +1705,16 @@ void PlanRun::converters() {
       for (const Val& iv : cands) if (shortItem(iv.num())) { any = true; break; }
       if (any) applied("simKitShort");
     }
+    // tankConverter: a tank build stays tank here too, unless its own builds list the item
+    {
+      bool any = false;
+      for (const Val& iv : cands) if (recipe(iv.num()).truthy() && tankSkip(iv.num())) { any = true; break; }
+      if (any) applied("tankConverter");
+    }
     std::optional<double> id;
     for (const Val& iv : cands) {
       const double i = iv.num();
-      if (recipe(i).truthy() && !shortItem(i) && !(sealed && dead_kind(tags(i))) && !clash_any(with, i)) { id = i; break; }
+      if (recipe(i).truthy() && !shortItem(i) && !tankSkip(i) && !(sealed && dead_kind(tags(i))) && !clash_any(with, i)) { id = i; break; }
     }
     if (!id) continue;
     const Val it = named(recipe(*id).get(0), prefix + js::num_str(220000 + *id) + ".png");
@@ -1725,6 +1734,18 @@ void PlanRun::converters() {
       insert_after_core(it);
       applied("mustCore");
     } else if (vs >= 0) {
+      // a later slot's pick is replaced the same way, keeping the planned item as its option (opensLaterSlot)
+      Val row;
+      if (rule("opensLaterSlot"))
+        for (const Val& r : each(slotRows))
+          if (same(r.get("it"), was) || iid(r.get("it")) == iid(was)) { row = r; break; }
+      if (row.truthy()) {
+        Arr al{was};
+        for (const Val& x : each(row.get("alts"))) if (iid(x) != *id) al.push_back(x);
+        row.set("alts", Val(slice(al, 0, 2)));
+        row.set("it", it);
+        applied("opensLaterSlot");
+      }
       build[*j] = it;
     } else {
       swap_out(*j, it);
@@ -2166,6 +2187,19 @@ void PlanRun::path_order() {
   next = slice(fromPath, 0, 2);
 }
 
+// Which unbought item gives way when one must (ownedDropLeast): the one the champion's own players finish least, ties
+// and the rule off going to the later one; items without 1,000+ games give way only after the rest
+Arr PlanRun::give_way(const Arr& items) {
+  Arr late(items.rbegin(), items.rend());
+  if (!rule("ownedDropLeast")) return late;
+  const double inf = std::numeric_limits<double>::infinity();
+  auto n = [&](const Val& it) { return ownGames.get_or(owned_id(iid(it)), inf); };
+  Arr order = late;
+  js::sort_by(order, [&](const Val& x, const Val& y) { return n(x) - n(y); });
+  if (!order.empty() && !same(order[0], late[0]) && n(order[0]) != inf) applied("ownedDropLeast");
+  return order;
+}
+
 // Every finished item you own stays in the path (ownedOffPath)
 void PlanRun::owned_in_path() {
   if (!(rule("ownedOffPath") && k.truthy())) return;
@@ -2183,7 +2217,10 @@ void PlanRun::owned_in_path() {
     std::optional<size_t> j;
     for (size_t x : open1) if (rules.clash(iid(path[x]), i)) { j = x; break; }
     if (!j && path.size() >= 6) {
-      if (!open1.empty()) j = open1.back();
+      Arr opens;
+      for (size_t x : open1) opens.push_back(path[x]);
+      const Arr gw = give_way(opens);
+      if (!gw.empty()) j = static_cast<size_t>(ref_index(path, gw[0]));
       else if (!bootsOpen.empty()) j = bootsOpen.back();
     }
     if (!j && path.size() >= 6) break;
@@ -2413,8 +2450,14 @@ Val PlanRun::target(double id, const RefSet& taken0, bool aug, const Ids& by) {
     if (!outs.empty()) return outs[0].p;
   }
   if (!rule("swapLastSlot")) return Val(nullptr);
+  // swapCoreFallback: a path that is all core has no open slot; then the last unbought item after Next gives way
+  Arr slots = open;
+  if (open.empty() && rule("swapCoreFallback"))
+    for (const Val& p : path) if (!is_owned(p) && !same(p, next.empty() ? Val() : next[0])) slots.push_back(p);
+  if (open.empty() && !slots.empty()) applied("swapCoreFallback");
   Arr free;
-  for (size_t i = open.size(); i-- > 0;) if (!taken0.has(open[i])) free.push_back(open[i]);
+  if (open.empty()) { for (const Val& p : give_way(slots)) if (!taken0.has(p)) free.push_back(p); }
+  else for (size_t i = slots.size(); i-- > 0;) if (!taken0.has(slots[i])) free.push_back(slots[i]);
   // the last open slot is a display rule, so an augment's swap doesn't push out an item another augment calls for
   if (rule("swapKeepsPulled") && aug) {
     // ...another augment: the swap's own augment calling for an open item keeps it only when that item is a
@@ -2506,6 +2549,31 @@ void PlanRun::swap_list() {
     if (isAug && !proven && !kit && !kit_fit(id)) {
       applied("kitFit");
       continue;
+    }
+    // clashSwapPull: an augment's swap doesn't push out a planned item of its own limit group, from the champion's own
+    // builds, that your augments pull up too, unless they pull the swap clearly more
+    if (isAug && !proven && !kit && rule("clashSwapPull") && rule("augmentShift")) {
+      const Val* c = nullptr;
+      for (const Val& p : path) if (!is_owned(p) && rules.clash(iid(p), id) && ownIds.has(owned_id(iid(p)))) { c = &p; break; }
+      const double pc = c ? shift_of(taken, iid(*c)).build : 0;
+      if (c && pc >= 0.05 && shift_of(taken, id).build - pc < SHIFT_SWAP_MIN) {
+        applied("clashSwapPull");
+        continue;
+      }
+    }
+    // pairCritFit: a crit item an augment's pattern or pull names needs the champion's own crit buys
+    if (isAug && !proven && !kit && rule("pairCritFit") && k.truthy() && has_str(tags(id), "crit") && !taken_has(ADAPT)) {
+      const Val cs = js::coalesce(champ0.get("critShare"), champ0.get("styleShare").get("crit"));
+      if (!cs.nullish() && cs.num() < TYPE_MIN) {
+        applied("pairCritFit");
+        continue;
+      }
+    }
+    // ...and never brings back the planned item an augment's opening replaced (opensLaterSlot)
+    if (isAug && !proven && !kit && rule("opensLaterSlot")) {
+      bool back = false;
+      for (const Converted& c : converted) if (c.was.truthy() && iid(c.was) == id) { back = true; break; }
+      if (back) continue;
     }
     // defensive boots that cost this champion damage even against their best case stay an option (bootsTradeoff)
     bool bootsLoss = false;
@@ -3174,6 +3242,35 @@ Val PlanRun::result() {
       for (const Val& x : path) ids.push_back(iid(x));
       for (double i : ids) if (i != id) held.push_back(i);
       std::vector<Val> list;
+      // a held stacking part (a Tear) opens the items built from it when no unbought path item uses it (TS nextAlts)
+      {
+        std::vector<double> unbought;
+        for (const Val& x : path) if (!owned.has(iid(x))) unbought.push_back(iid(x));
+        for (double p0 : rule("heldPartOpens") ? owned.list() : Ids{}) {
+          if (!STACKING.has(p0) || !recipe(p0).truthy()) continue;
+          bool used = false;
+          for (double i : unbought) if (parts_of(i).has(p0)) { used = true; break; }
+          if (used) continue;
+          auto from = [&](double i) { return parts_of(i).has(p0) && !(noMana && parts_of(i).has(TEAR_OF_THE_GODDESS)); };
+          Arr bs;
+          bs.push_back(champ);
+          append(bs, champ.get("builds"));
+          Arr lists;
+          for (const Val& b : bs) {
+            append(lists, b.get("later"));
+            flat_key(lists, b.get("laterSlots"), "items");
+            append(lists, b.get("full"));
+            append(lists, b.get("rest"));
+          }
+          bool hit = false;
+          for (const Val& it : lists) if (from(iid(it))) { list.push_back(it); hit = true; break; }
+          if (hit) continue;
+          for (const Val& b : each(champ.get("bought"))) {
+            const double i = owned_id(b.get(0).num());
+            if (from(i) && recipe(i).truthy()) { list.push_back(named(recipe(i).get(0), prefix_of(path) + js::num_str(220000 + i) + ".png")); break; }
+          }
+        }
+      }
       for (const auto& c : converted)
         if (iid(c.item) == id) { if (c.was.truthy()) list.push_back(c.was); break; }
       for (const Val& r : each(slotRows))

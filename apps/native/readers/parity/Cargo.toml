@@ -27,6 +27,9 @@ path = "../../../../crates/augtrack/tests/hud.rs"
 name = "kda"
 path = "../../../../crates/augtrack/tests/kda.rs"
 [[test]]
+name = "play_clicks"
+path = "../../../../crates/augtrack/tests/play_clicks.rs"
+[[test]]
 name = "sim"
 path = "../../../../crates/augtrack/tests/sim.rs"
 [[test]]

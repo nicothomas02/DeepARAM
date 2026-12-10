@@ -264,5 +264,11 @@
  "Support DeepARAM": "ادعم DeepARAM",
  "Get the app": "احصل على التطبيق",
  "Desktop app": "تطبيق سطح المكتب",
- "Next patch's Mayhem changes.": "تغييرات آرام: الفوضى في التحديث القادم."
+ "Next patch's Mayhem changes.": "تغييرات آرام: الفوضى في التحديث القادم.",
+ "Mayhem teamfights with each champion's best build the Simulator found": "معارك فرق Mayhem بأفضل بناء وجده المحاكي لكل بطل",
+ "Offline": "غير متصل",
+ "You're offline.": "أنت غير متصل.",
+ "This page isn't saved on this device. These pages you opened recently still work without a connection.": "هذه الصفحة غير محفوظة على هذا الجهاز. الصفحات التي فتحتها مؤخرًا أدناه تعمل دون اتصال.",
+ "Saved on this device": "محفوظ على هذا الجهاز",
+ "Nothing saved yet. Pages you open while online are kept here.": "لا شيء محفوظ بعد. الصفحات التي تفتحها وأنت متصل تُحفظ هنا."
 }

@@ -264,5 +264,11 @@
  "Support DeepARAM": "支持 DeepARAM",
  "Get the app": "取得應用程式",
  "Desktop app": "桌面應用程式",
- "Next patch's Mayhem changes.": "下個版本的大混戰變更。"
+ "Next patch's Mayhem changes.": "下個版本的大混戰變更。",
+ "Mayhem teamfights with each champion's best build the Simulator found": "每位英雄用模擬器找到的最佳出裝進行 Mayhem 團戰",
+ "Offline": "離線",
+ "You're offline.": "你已離線。",
+ "This page isn't saved on this device. These pages you opened recently still work without a connection.": "此頁面未儲存在本裝置上。你最近開啟的這些頁面不需連線也能使用。",
+ "Saved on this device": "已儲存在本裝置",
+ "Nothing saved yet. Pages you open while online are kept here.": "尚未儲存任何頁面。你在線上時開啟的頁面會儲存在這裡。"
 }

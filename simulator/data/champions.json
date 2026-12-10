@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-06T22:46:50+00:00",
+  "built_at": "2026-12-07T19:01:00+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -61,6 +61,7 @@
    "summoners": {
     "mark": 0.9431
    },
+   "takedowns_pm": 1.766,
    "resource": {
     "kind": "none"
    },
@@ -300,6 +301,7 @@
    "summoners": {
     "mark": 0.4844
    },
+   "takedowns_pm": 1.912,
    "resource": {
     "kind": "mana",
     "pool": 418.0,
@@ -540,6 +542,7 @@
    "summoners": {
     "mark": 0.9433
    },
+   "takedowns_pm": 1.748,
    "resource": {
     "kind": "energy",
     "pool": 200.0,
@@ -594,17 +597,17 @@
        "alt": false
       }
      ],
+     "mode_overrides": [
+      "Kiwi:APRatio"
+     ],
+     "notes": [],
      "minion_hit": {
       "scaling": {
        "const": 221.765,
        "bonus_ad": 0.65,
        "ap": 0.7
       }
-     },
-     "mode_overrides": [
-      "Kiwi:APRatio"
-     ],
-     "notes": []
+     }
     },
     {
      "slot": "W",
@@ -815,6 +818,7 @@
    "summoners": {
     "mark": 0.3597
    },
+   "takedowns_pm": 1.805,
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -1088,6 +1092,7 @@
    "summoners": {
     "mark": 0.9549
    },
+   "takedowns_pm": 2.131,
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -1314,6 +1319,7 @@
    "summoners": {
     "mark": 0.9688
    },
+   "takedowns_pm": 1.932,
    "resource": {
     "kind": "energy",
     "pool": 200.0,
@@ -1620,6 +1626,7 @@
    "summoners": {
     "mark": 0.9335
    },
+   "takedowns_pm": 1.928,
    "resource": {
     "kind": "mana",
     "pool": 285.0,
@@ -1856,6 +1863,7 @@
    "summoners": {
     "mark": 0.319
    },
+   "takedowns_pm": 1.849,
    "resource": {
     "kind": "mana",
     "pool": 495.0,
@@ -2107,6 +2115,7 @@
    "summoners": {
     "mark": 0.7876
    },
+   "takedowns_pm": 2.095,
    "resource": {
     "kind": "mana",
     "pool": 418.0,
@@ -2338,6 +2347,7 @@
    "summoners": {
     "mark": 0.2386
    },
+   "takedowns_pm": 1.846,
    "resource": {
     "kind": "mana",
     "pool": 348.0,
@@ -2743,6 +2753,7 @@
    "summoners": {
     "mark": 0.2611
    },
+   "takedowns_pm": 1.85,
    "resource": {
     "kind": "mana",
     "pool": 280.0,
@@ -2963,6 +2974,7 @@
    "summoners": {
     "mark": 0.2955
    },
+   "takedowns_pm": 2.032,
    "resource": {
     "kind": "mana",
     "pool": 530.0,
@@ -3209,6 +3221,7 @@
    "summoners": {
     "mark": 0.6399
    },
+   "takedowns_pm": 1.942,
    "resource": {
     "kind": "mana",
     "pool": 475.0,
@@ -3460,6 +3473,7 @@
    "summoners": {
     "mark": 0.6029
    },
+   "takedowns_pm": 1.921,
    "resource": {
     "kind": "mana",
     "pool": 320.0,
@@ -3662,7 +3676,7 @@
    "kit": {
     "effects": {
      "attack_ad_mult": 0,
-     "attack_onhit_mult": 0.5
+     "attack_onhit_mult": 0.67
     }
    }
   },
@@ -3708,6 +3722,7 @@
    "summoners": {
     "mark": 0.3515
    },
+   "takedowns_pm": 1.952,
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -3932,6 +3947,7 @@
    "summoners": {
     "mark": 0.948
    },
+   "takedowns_pm": 1.808,
    "resource": {
     "kind": "none"
    },
@@ -4036,13 +4052,13 @@
      "area": "aoe",
      "duration": 1.5,
      "geometry": {
-      "shape": "circle",
-      "range": 525.0,
-      "radius": 500.0,
+      "shape": "single",
+      "range": 500,
+      "radius": 0,
       "width": 0.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": true
+      "on_self": false
      },
      "hits": [
       {
@@ -4070,7 +4086,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Royal Maelstrom is a 1.5s channel of about 8 strikes; the max-per-strike number is the low-health variant; each strike deals 1% more per 1% of the target's missing Health; Royal Maelstrom: 60% damage reduction (ARAM value of DRPercent) during the 1.5 s channel (TotalDuration); its 40% life steal is left as it was"
+      "hand override: Royal Maelstrom is a 1.5s channel of about 8 strikes; the max-per-strike number is the low-health variant; each strike deals 1% more per 1% of the target's missing Health; Royal Maelstrom: 60% damage reduction (ARAM value of DRPercent) during the 1.5 s channel (TotalDuration); its 40% life steal is left as it was; every strike goes to one enemy (the lowest-health one in its 500 radius), so the strikes land on one target, not on every enemy around her"
      ],
      "lock": 1.5,
      "missing_amp": 1.0,
@@ -4186,6 +4202,7 @@
    "summoners": {
     "mark": 0.8906
    },
+   "takedowns_pm": 1.794,
    "resource": {
     "kind": "mana",
     "pool": 267.0,
@@ -4419,6 +4436,7 @@
    "summoners": {
     "mark": 0.4127
    },
+   "takedowns_pm": 1.957,
    "resource": {
     "kind": "mana",
     "pool": 469.0,
@@ -4696,6 +4714,7 @@
    "summoners": {
     "mark": 0.8983
    },
+   "takedowns_pm": 2.265,
    "resource": {
     "kind": "mana",
     "pool": 311.0,
@@ -4927,6 +4946,7 @@
    "summoners": {
     "mark": 0.9537
    },
+   "takedowns_pm": 1.922,
    "resource": {
     "kind": "none"
    },
@@ -5079,6 +5099,7 @@
        "bonus_hp": 0.16
       }
      },
+     "heal_duration": 1.0,
      "targeting": "Direction",
      "area": "line",
      "duration": 0.5,
@@ -5259,6 +5280,7 @@
    "summoners": {
     "mark": 0.2783
    },
+   "takedowns_pm": 1.859,
    "resource": {
     "kind": "mana",
     "pool": 315.0,
@@ -5520,6 +5542,7 @@
    "summoners": {
     "mark": 0.951
    },
+   "takedowns_pm": 1.881,
    "resource": {
     "kind": "mana",
     "pool": 375.0,
@@ -5769,6 +5792,7 @@
    "summoners": {
     "mark": 0.3135
    },
+   "takedowns_pm": 1.879,
    "resource": {
     "kind": "mana",
     "pool": 450.0,
@@ -6004,6 +6028,7 @@
    "summoners": {
     "mark": 0.9308
    },
+   "takedowns_pm": 1.78,
    "resource": {
     "kind": "mana",
     "pool": 270.0,
@@ -6248,6 +6273,7 @@
    "summoners": {
     "mark": 0.4876
    },
+   "takedowns_pm": 2.026,
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -6506,6 +6532,7 @@
    "summoners": {
     "mark": 0.8562
    },
+   "takedowns_pm": 1.808,
    "resource": {
     "kind": "mana",
     "pool": 263.0,
@@ -6773,6 +6800,7 @@
    "summoners": {
     "mark": 0.9439
    },
+   "takedowns_pm": 1.924,
    "resource": {
     "kind": "mana",
     "pool": 375.0,
@@ -7057,6 +7085,7 @@
    "summoners": {
     "mark": 0.9315
    },
+   "takedowns_pm": 1.805,
    "resource": {
     "kind": "none"
    },
@@ -7245,7 +7274,9 @@
      "ad_l18": 76.5
     },
     "effects": {
-     "ad_per_bonus_hp": 0.032
+     "ad_per_bonus_hp": 0.032,
+     "regen_max_hp_l1": 0.0008,
+     "regen_max_hp_l18": 0.0046
     }
    }
   },
@@ -7290,6 +7321,7 @@
    "summoners": {
     "mark": 0.3414
    },
+   "takedowns_pm": 1.802,
    "resource": {
     "kind": "mana",
     "pool": 361.0,
@@ -7506,6 +7538,7 @@
    "summoners": {
     "mark": 0.947
    },
+   "takedowns_pm": 2.017,
    "resource": {
     "kind": "mana",
     "pool": 280.0,
@@ -7774,6 +7807,7 @@
    "summoners": {
     "mark": 0.8534
    },
+   "takedowns_pm": 1.781,
    "resource": {
     "kind": "mana",
     "pool": 324.0,
@@ -7833,7 +7867,55 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Spider Form swaps in Venomous Bite (the variant) while Elise is a spider (kit_passives form_swap)"
+     ],
+     "variants": [
+      {
+       "slot": "Q",
+       "name": "EliseSpiderQCast",
+       "rank": 5,
+       "cooldown": 6.0,
+       "cast_time": 0.25,
+       "targeting": "",
+       "area": "single",
+       "duration": 0.0,
+       "geometry": {
+        "shape": "single",
+        "range": 475.0,
+        "radius": 0.0,
+        "width": 0.0,
+        "angle": 0.0,
+        "speed": 0,
+        "on_self": false
+       },
+       "hits": [
+        {
+         "alt": false,
+         "per_second": false,
+         "target": "flat",
+         "type": "magic",
+         "calc": "BaseDamage",
+         "scaling": {
+          "const": 170.0
+         }
+        },
+        {
+         "alt": false,
+         "per_second": false,
+         "target": "target_missing_hp",
+         "type": "magic",
+         "calc": "MissingHPDamage",
+         "scaling": {
+          "const": 0.08,
+          "ap": 0.0003
+         }
+        }
+       ],
+       "notes": [],
+       "cost": 0
+      }
+     ]
     },
     {
      "slot": "W",
@@ -7868,7 +7950,37 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Spider Form swaps in Skittering Frenzy (the variant) while Elise is a spider (kit_passives form_swap)"
+     ],
+     "variants": [
+      {
+       "slot": "W",
+       "name": "EliseSpiderW",
+       "rank": 5,
+       "cooldown": 6.0,
+       "cast_time": 0.0,
+       "targeting": "Self",
+       "area": "aoe",
+       "duration": 3.0,
+       "geometry": {
+        "shape": "circle",
+        "range": 0.0,
+        "radius": 2000.0,
+        "width": 0.0,
+        "angle": 0.0,
+        "speed": 0,
+        "on_self": true
+       },
+       "hits": [],
+       "notes": [],
+       "cost": 0,
+       "buff": {
+        "duration": 3.0,
+        "as": 1.3
+       }
+      }
+     ]
     },
     {
      "slot": "E",
@@ -7896,7 +8008,33 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Spider Form swaps in Rappel (the variant) while Elise is a spider, so Cocoon is cast only in Human Form, on its own cooldown (kit_passives form_swap)"
+     ],
+     "variants": [
+      {
+       "slot": "E",
+       "name": "EliseSpiderEInitial",
+       "rank": 5,
+       "cooldown": 18.0,
+       "cast_time": 0.0,
+       "targeting": "TargetOrLocation",
+       "area": "aoe",
+       "duration": 5.0,
+       "geometry": {
+        "shape": "circle",
+        "range": 750.0,
+        "radius": 750.0,
+        "width": 0.0,
+        "angle": 0.0,
+        "speed": 0,
+        "on_self": false
+       },
+       "hits": [],
+       "notes": [],
+       "cost": 0
+      }
+     ]
     },
     {
      "slot": "R",
@@ -7919,13 +8057,48 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Spider Form: 5 spiderlings at R rank 4 (BaseSpiderlingsStored) fight while Elise is a spider and go back when she turns human: 40 + 15% AP magic per attack (SpiderlingTotalDamage), 0.83 attacks a second (EliseSpiderling attack speed 0.665 with Skittering Frenzy's passive 25%, PassiveAttackSpeed rank 5; the active's burst left out), 385 Health at level 18 (EliseSpiderling base 80 + ElisePassive's level table 305). They come back at full strength each time she turns spider (the game restocks them from Human Form hits)"
+     ],
+     "pet": {
+      "duration": 600,
+      "attack_speed": 0.83,
+      "count": 5,
+      "hits": [
+       {
+        "alt": false,
+        "per_second": false,
+        "target": "flat",
+        "type": "magic",
+        "calc": "SpiderlingTotalDamage",
+        "scaling": {
+         "const": 40.0,
+         "ap": 0.15
+        }
+       }
+      ],
+      "hp": {
+       "const": 385.0
+      }
+     }
     }
    ],
    "parse_quality": "good",
    "notes": [
     "ranks at level 18 from the game's level-up tooltips: R 4"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "form_swap": 1,
+     "form_onhit_magic": 44,
+     "form_onhit_magic_ap": 0.15,
+     "form_onhit_heal": 12,
+     "form_onhit_heal_ap": 0.08,
+     "form_rest": 1,
+     "form_ranged": 1,
+     "form_attack_range": 125
+    }
+   }
   },
   {
    "id": "Evelynn",
@@ -7969,6 +8142,7 @@
    "summoners": {
     "mark": 0.8898
    },
+   "takedowns_pm": 1.771,
    "resource": {
     "kind": "mana",
     "pool": 315.0,
@@ -8243,6 +8417,7 @@
    "summoners": {
     "mark": 0.333
    },
+   "takedowns_pm": 1.863,
    "resource": {
     "kind": "mana",
     "pool": 375.0,
@@ -8462,6 +8637,7 @@
    "summoners": {
     "mark": 0.897
    },
+   "takedowns_pm": 1.784,
    "resource": {
     "kind": "mana",
     "pool": 500.0,
@@ -8706,6 +8882,7 @@
    "summoners": {
     "mark": 0.9387
    },
+   "takedowns_pm": 1.746,
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -8939,6 +9116,7 @@
    "summoners": {
     "mark": 0.9511
    },
+   "takedowns_pm": 1.845,
    "resource": {
     "kind": "mana",
     "pool": 317.0,
@@ -9217,6 +9395,7 @@
    "summoners": {
     "mark": 0.9446
    },
+   "takedowns_pm": 2.083,
    "resource": {
     "kind": "mana",
     "pool": 410.0,
@@ -9519,6 +9698,7 @@
    "summoners": {
     "mark": 0.8538
    },
+   "takedowns_pm": 1.91,
    "resource": {
     "kind": "mana",
     "pool": 280.0,
@@ -9783,6 +9963,7 @@
    "summoners": {
     "mark": 0.9291
    },
+   "takedowns_pm": 1.695,
    "resource": {
     "kind": "none"
    },
@@ -10020,6 +10201,7 @@
    "summoners": {
     "mark": 0.9099
    },
+   "takedowns_pm": 1.823,
    "resource": {
     "kind": "none"
    },
@@ -10277,6 +10459,7 @@
    "summoners": {
     "mark": 0.9344
    },
+   "takedowns_pm": 1.808,
    "resource": {
     "kind": "mana",
     "pool": 400.0,
@@ -10524,6 +10707,7 @@
    "summoners": {
     "mark": 0.9115
    },
+   "takedowns_pm": 1.952,
    "resource": {
     "kind": "mana",
     "pool": 325.0,
@@ -10751,6 +10935,7 @@
    "summoners": {
     "mark": 0.8777
    },
+   "takedowns_pm": 1.868,
    "resource": {
     "kind": "mana",
     "pool": 330.0,
@@ -11020,6 +11205,7 @@
    "summoners": {
     "mark": 0.806
    },
+   "takedowns_pm": 2.1,
    "resource": {
     "kind": "mana",
     "pool": 280.0,
@@ -11068,17 +11254,17 @@
        "alt": false
       }
      ],
+     "mode_overrides": [],
+     "notes": [
+      "hand override: Rampage at its usual 3 stacks (8s, refreshed by every hit): base cooldown 4 - 3 x 0.75 = 1.75s and +9% (+9% per 100 bonus AD) damage, linearised at ~105 bonus AD"
+     ],
+     "spinning": true,
      "minion_hit": {
       "scaling": {
        "const": 108.0,
        "bonus_ad": 0.54
       }
-     },
-     "mode_overrides": [],
-     "notes": [
-      "hand override: Rampage at its usual 3 stacks (8s, refreshed by every hit): base cooldown 4 - 3 x 0.75 = 1.75s and +9% (+9% per 100 bonus AD) damage, linearised at ~105 bonus AD"
-     ],
-     "spinning": true
+     }
     },
     {
      "slot": "W",
@@ -11273,6 +11459,7 @@
    "summoners": {
     "mark": 0.3445
    },
+   "takedowns_pm": 1.884,
    "resource": {
     "kind": "mana",
     "pool": 385.0,
@@ -11561,6 +11748,7 @@
    "summoners": {
     "mark": 0.259
    },
+   "takedowns_pm": 2.433,
    "resource": {
     "kind": "mana",
     "pool": 480.0,
@@ -12238,6 +12426,7 @@
    "summoners": {
     "mark": 0.93
    },
+   "takedowns_pm": 1.761,
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -12465,6 +12654,7 @@
    "summoners": {
     "mark": 0.9536
    },
+   "takedowns_pm": 1.793,
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -12520,16 +12710,16 @@
        "alt": false
       }
      ],
+     "mode_overrides": [],
+     "notes": [
+      "hand override: Bladesurge: its cooldown is refunded when the target dies, minions included (tooltip; League wiki), and it dashes at 1400 + Irelia's move speed (spell value DashSpeedBonus). Used by the 5v5 minion waves (README.md \"Minion waves\"): Irelia hops along minions she kills to reach her target and heal"
+     ],
      "minion_hit": {
       "scaling": {
        "const": 421.6,
        "bonus_ad": 0.8
       }
      },
-     "mode_overrides": [],
-     "notes": [
-      "hand override: Bladesurge: its cooldown is refunded when the target dies, minions included (tooltip; League wiki), and it dashes at 1400 + Irelia's move speed (spell value DashSpeedBonus). Used by the 5v5 minion waves (README.md \"Minion waves\"): Irelia hops along minions she kills to reach her target and heal"
-     ],
      "kill_reset": true,
      "dash_speed_bonus": 1400
     },
@@ -12761,6 +12951,7 @@
    "summoners": {
     "mark": 0.4161
    },
+   "takedowns_pm": 2.08,
    "resource": {
     "kind": "mana",
     "pool": 450.0,
@@ -12888,7 +13079,7 @@
      "hits": [],
      "mode_overrides": [],
      "notes": [
-      "hand override: Daisy fights for 45 s: attacks for 130 (+15% AP) at 1.2 attacks a second (rank 3), and after 2 attacks on one champion her next one (3 s cooldown) slams for the shockwave and a 1 s knock-up"
+      "hand override: Daisy fights for 45 s: attacks for 130 (+15% AP) at 1.2 attacks a second (rank 3), and after 2 attacks on one champion her next one (3 s cooldown) slams for the shockwave and a 1 s knock-up; 4400 (+50% AP) Health at level 18 (TotalDaisyHP: 1000, +50 a level from 7, +400 a level from 11), worn down like other summons"
      ],
      "pet": {
       "duration": 45,
@@ -12922,7 +13113,11 @@
         "alt": false
        }
       ],
-      "model": "daisy"
+      "model": "daisy",
+      "hp": {
+       "const": 4400.0,
+       "ap": 0.5
+      }
      }
     }
    ],
@@ -12997,6 +13192,7 @@
    "summoners": {
     "mark": 0.3061
    },
+   "takedowns_pm": 2.306,
    "resource": {
     "kind": "mana",
     "pool": 360.0,
@@ -13154,6 +13350,7 @@
        "ap": 1.5
       }
      },
+     "heal_duration": 3.0,
      "ally": true,
      "cost": 100.0,
      "targeting": "SelfAoe",
@@ -13225,6 +13422,7 @@
    "summoners": {
     "mark": 0.9572
    },
+   "takedowns_pm": 2.402,
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -13474,6 +13672,7 @@
    "summoners": {
     "mark": 0.9492
    },
+   "takedowns_pm": 1.79,
    "resource": {
     "kind": "mana",
     "pool": 339.0,
@@ -13753,6 +13952,7 @@
    "summoners": {
     "mark": 0.8584
    },
+   "takedowns_pm": 2.073,
    "resource": {
     "kind": "mana",
     "pool": 375.0,
@@ -13808,7 +14008,45 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Cannon Form swaps in Shock Blast (the variant) while Jayce is in Cannon Form (kit_passives form_swap)"
+     ],
+     "variants": [
+      {
+       "slot": "Q",
+       "name": "JayceShockBlast",
+       "rank": 6,
+       "cooldown": 8.0,
+       "cast_time": 0.214,
+       "cost": 40.0,
+       "targeting": "Direction",
+       "area": "line",
+       "duration": 0.0,
+       "geometry": {
+        "shape": "line",
+        "range": 1050.0,
+        "radius": 0.0,
+        "width": 80.0,
+        "angle": 0.0,
+        "speed": 1200,
+        "on_self": false
+       },
+       "hits": [
+        {
+         "alt": false,
+         "per_second": false,
+         "target": "flat",
+         "type": "physical",
+         "calc": "Damage",
+         "scaling": {
+          "const": 342.0,
+          "bonus_ad": 1.56
+         }
+        }
+       ],
+       "notes": []
+      }
+     ]
     },
     {
      "slot": "W",
@@ -13846,9 +14084,41 @@
      "mode_overrides": [],
      "notes": [
       "cooldown from the champion's ability list",
-      "hand override: Hammer W (Lightning Field) is an instant damage aura; the attack reset belongs to cannon W (Hyper Charge)"
+      "hand override: Hammer W (Lightning Field) is an instant damage aura; the attack reset belongs to cannon W (Hyper Charge); Cannon Form swaps in Hyper Charge (the variant) while Jayce is in Cannon Form (kit_passives form_swap)"
      ],
-     "attack_reset": false
+     "attack_reset": false,
+     "variants": [
+      {
+       "slot": "W",
+       "name": "JayceHyperCharge",
+       "rank": 6,
+       "cooldown": 5.0,
+       "cast_time": 0,
+       "cost": 40.0,
+       "targeting": "SelfAoe",
+       "area": "aoe",
+       "duration": 3.6,
+       "geometry": {
+        "shape": "single",
+        "range": 125.0,
+        "radius": 0.0,
+        "width": 0.0,
+        "angle": 0.0,
+        "speed": 0,
+        "on_self": true,
+        "self_buff": true
+       },
+       "hits": [],
+       "notes": [],
+       "attack_reset": true,
+       "buff": {
+        "duration": 3.6,
+        "as": 3.6,
+        "attacks": 3,
+        "attack_mult": 1.1
+       }
+      }
+     ]
     },
     {
      "slot": "E",
@@ -13896,7 +14166,37 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Cannon Form swaps in Acceleration Gate (the variant) while Jayce is in Cannon Form (kit_passives form_swap)"
+     ],
+     "variants": [
+      {
+       "slot": "E",
+       "name": "JayceAccelerationGate",
+       "rank": 6,
+       "cooldown": 16.0,
+       "cast_time": 0.25,
+       "cost": 55.0,
+       "targeting": "Location",
+       "area": "aoe",
+       "duration": 4.0,
+       "geometry": {
+        "shape": "circle",
+        "range": 685.0,
+        "radius": 100.0,
+        "width": 0.0,
+        "angle": 0.0,
+        "speed": 1600,
+        "on_self": false
+       },
+       "hits": [],
+       "notes": [],
+       "buff": {
+        "duration": 3.0,
+        "ms_pct": 0.6
+       }
+      }
+     ]
     },
     {
      "slot": "R",
@@ -13924,7 +14224,15 @@
    "parse_quality": "good",
    "notes": [
     "ranks at level 18 from the game's level-up tooltips: Q 6, W 6, E 6"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "form_swap": 1,
+     "form_start": 1,
+     "form_ranged": 2,
+     "form_attack_range": 500
+    }
+   }
   },
   {
    "id": "Jhin",
@@ -13968,6 +14276,7 @@
    "summoners": {
     "mark": 0.2326
    },
+   "takedowns_pm": 2.02,
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -14242,6 +14551,7 @@
    "summoners": {
     "mark": 0.24
    },
+   "takedowns_pm": 1.972,
    "resource": {
     "kind": "mana",
     "pool": 260.0,
@@ -14439,6 +14749,7 @@
    "summoners": {
     "mark": 0.9433
    },
+   "takedowns_pm": 1.909,
    "resource": {
     "kind": "mana",
     "pool": 320.0,
@@ -14671,8 +14982,16 @@
         "const": 12.0
        },
        "target": "flat",
-       "per_second": false,
-       "alt": false
+       "per_second": false
+      },
+      {
+       "type": "physical",
+       "calc": "PercentHealthDamage",
+       "scaling": {
+        "const": 0.02
+       },
+       "target": "target_max_hp",
+       "per_second": false
       }
      ]
     }
@@ -14722,6 +15041,7 @@
    "summoners": {
     "mark": 0.3042
    },
+   "takedowns_pm": 1.806,
    "resource": {
     "kind": "mana",
     "pool": 345.0,
@@ -14975,6 +15295,7 @@
    "summoners": {
     "mark": 0.2587
    },
+   "takedowns_pm": 1.886,
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -15068,9 +15389,9 @@
        "type": "physical",
        "calc": "AdditionalDamage",
        "scaling": {
-        "const": 623.25,
-        "bonus_ad": 3.0,
-        "ap": 3.0
+        "const": 103.875,
+        "bonus_ad": 0.5,
+        "ap": 0.5
        },
        "target": "flat",
        "per_second": false,
@@ -15081,9 +15402,11 @@
      "notes": [
       "cooldown unknown; assumed 8s",
       "cast time from the League wiki (the game record has none)",
-      "hand override: Rend adds AdditionalDamage per extra spear (several per cycle at her attack speed); 6 at the 0.5 secondary weight is about 3 extra spears, conservative; Rend needs spears in the target (1 per attack): the counted 1 + ~3 extra spears means 4 attacks on the target since the last Rend; Rend only hurts enemies holding spears, which her attacks put in her target, so it hits that one target (Rend range 1100)."
+      "hand override: Rend: the first spear's damage plus AdditionalDamage for each spear beyond it; a spear is each attack on the target since the last Rend (wiki: attacks on-hit and Pierce lodge one, lasting 4 s and refreshed by each hit), so it grows with attack speed. Cast once it would kill the target, else off cooldown with a spear in it (per_stack_cashout 1; ASSUMPTION: how many spears players wait for has no data, and with the fitted attack rate few spears build anyway; revisit after the attack-rate refit). Rend only hurts enemies holding spears, which her attacks put in her target, so it hits that one target (Rend range 1100). Not modeled: the 4 s spear expiry (she keeps attacking in a fight), spears from Runaan's bolts on other targets and from Guinsoo's phantom hit (wiki: on-hit applies a spear, unverified for the phantom hit), the kill reset."
      ],
-     "after_attacks": 4
+     "per_stack_calc": "AdditionalDamage",
+     "after_attacks": 1,
+     "per_stack_cashout": 1
     },
     {
      "slot": "R",
@@ -15117,7 +15440,7 @@
    "notes": [],
    "kit": {
     "effects": {
-     "attack_rate": 0.45
+     "attack_rate": 0.57
     }
    }
   },
@@ -15163,6 +15486,7 @@
    "summoners": {
     "mark": 0.3098
    },
+   "takedowns_pm": 2.066,
    "resource": {
     "kind": "mana",
     "pool": 374.0,
@@ -15295,7 +15619,7 @@
      "hits": [],
      "mode_overrides": [],
      "notes": [
-      "hand override: Inspire shields an ally or Karma for 280 (+60% AP) for 2.5 s at rank 5 (spell values BaseShield 280, ShieldRatio 0.6, ShieldDuration 2.5; League wiki); the parser found no shield. The R-empowered version (Defiance) belongs to another mantra cast"
+      "hand override: Inspire shields an ally or Karma for 280 (+60% AP) for 2.5 s at rank 5 (spell values BaseShield 280, ShieldRatio 0.6, ShieldDuration 2.5; League wiki); the parser found no shield. The R-empowered version (Defiance) belongs to another mantra cast. Inspire can target an ally (wiki), so it carries ally like the parser's ally-text abilities"
      ],
      "shield": {
       "scaling": {
@@ -15303,7 +15627,8 @@
        "ap": 0.6
       },
       "duration": 2.5
-     }
+     },
+     "ally": true
     },
     {
      "slot": "R",
@@ -15413,6 +15738,7 @@
    "summoners": {
     "mark": 0.9293
    },
+   "takedowns_pm": 2.193,
    "resource": {
     "kind": "mana",
     "pool": 467.0,
@@ -15563,13 +15889,13 @@
      "area": "aoe",
      "duration": 0.0,
      "geometry": {
-      "shape": "circle",
-      "range": 0.0,
-      "radius": 1000.0,
+      "shape": "single",
+      "range": 50000,
+      "radius": 0,
       "width": 0.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": true
+      "on_self": false
      },
      "hits": [
       {
@@ -15587,7 +15913,7 @@
      "mode_overrides": [],
      "notes": [
       "cast time from the League wiki (the game record has none)",
-      "hand override: Requiem channels for 3 seconds; Requiem hits every living enemy champion regardless of distance; about 4 of 5 are alive when it lands"
+      "hand override: Requiem channels for 3 seconds; Requiem hits every living enemy champion regardless of distance; about 4 of 5 are alive when it lands. Counted as one hit on the main target worth 4 (hit_mults), not also as an area around Karthus, which hit each enemy within 1000 for all 4"
      ],
      "lock": 3
     }
@@ -15640,6 +15966,7 @@
    "summoners": {
     "mark": 0.8994
    },
+   "takedowns_pm": 1.887,
    "resource": {
     "kind": "mana",
     "pool": 400.0,
@@ -15886,6 +16213,7 @@
    "summoners": {
     "mark": 0.9546
    },
+   "takedowns_pm": 1.899,
    "resource": {
     "kind": "none"
    },
@@ -16158,6 +16486,7 @@
    "summoners": {
     "mark": 0.2921
    },
+   "takedowns_pm": 2.11,
    "resource": {
     "kind": "mana",
     "pool": 330.0,
@@ -16453,6 +16782,7 @@
    "summoners": {
     "mark": 0.9615
    },
+   "takedowns_pm": 1.749,
    "resource": {
     "kind": "mana",
     "pool": 410.0,
@@ -16703,6 +17033,7 @@
    "summoners": {
     "mark": 0.9399
    },
+   "takedowns_pm": 1.674,
    "resource": {
     "kind": "energy",
     "pool": 200.0,
@@ -16789,8 +17120,9 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Electrical Surge's cast deals only the active blast; the every-5th-attack bonus is its passive (passives.json), not part of the cast"
-     ]
+      "hand override: Electrical Surge's cast deals only the active blast; the every-5th-attack bonus is its passive (passives.json), not part of the cast; the active only strikes enemies carrying Mark of the Storm, which lasts 6 s (KennenPassive MarkDuration) and comes from his ability hits and every fifth attack; modelled as enemies he damaged in the last 6 s (assumption: his other attacks count too)"
+     ],
+     "needs_hit": 6
     },
     {
      "slot": "E",
@@ -16947,6 +17279,7 @@
    "summoners": {
     "mark": 0.9232
    },
+   "takedowns_pm": 1.834,
    "resource": {
     "kind": "mana",
     "pool": 327.0,
@@ -17189,6 +17522,7 @@
    "summoners": {
     "mark": 0.3328
    },
+   "takedowns_pm": 1.738,
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -17435,6 +17769,7 @@
    "summoners": {
     "mark": 0.9396
    },
+   "takedowns_pm": 1.873,
    "resource": {
     "kind": "none"
    },
@@ -17675,6 +18010,7 @@
    "summoners": {
     "mark": 0.273
    },
+   "takedowns_pm": 2.072,
    "resource": {
     "kind": "mana",
     "pool": 325.0,
@@ -17934,6 +18270,7 @@
    "summoners": {
     "mark": 0.6585
    },
+   "takedowns_pm": 1.889,
    "resource": {
     "kind": "mana",
     "pool": 400.0,
@@ -18213,6 +18550,7 @@
    "summoners": {
     "mark": 0.9528
    },
+   "takedowns_pm": 2.068,
    "resource": {
     "kind": "energy",
     "pool": 200.0,
@@ -18468,6 +18806,7 @@
    "summoners": {
     "mark": 0.9428
    },
+   "takedowns_pm": 1.958,
    "resource": {
     "kind": "mana",
     "pool": 302.0,
@@ -18696,6 +19035,7 @@
    "summoners": {
     "mark": 0.7406
    },
+   "takedowns_pm": 1.818,
    "resource": {
     "kind": "mana",
     "pool": 410.0,
@@ -18965,6 +19305,7 @@
    "summoners": {
     "mark": 0.9224
    },
+   "takedowns_pm": 2.127,
    "resource": {
     "kind": "mana",
     "pool": 475.0,
@@ -19185,6 +19526,7 @@
    "summoners": {
     "mark": 0.8925
    },
+   "takedowns_pm": 1.857,
    "resource": {
     "kind": "mana",
     "pool": 280.0,
@@ -19454,6 +19796,7 @@
    "summoners": {
     "mark": 0.3226
    },
+   "takedowns_pm": 1.988,
    "resource": {
     "kind": "mana",
     "pool": 320.0,
@@ -19693,6 +20036,7 @@
    "summoners": {
     "mark": 0.2747
    },
+   "takedowns_pm": 2.244,
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -19936,6 +20280,7 @@
    "summoners": {
     "mark": 0.3303
    },
+   "takedowns_pm": 2.161,
    "resource": {
     "kind": "mana",
     "pool": 440.0,
@@ -20174,6 +20519,7 @@
    "summoners": {
     "mark": 0.9256
    },
+   "takedowns_pm": 1.876,
    "resource": {
     "kind": "mana",
     "pool": 280.0,
@@ -20417,6 +20763,7 @@
    "summoners": {
     "mark": 0.2995
    },
+   "takedowns_pm": 1.831,
    "resource": {
     "kind": "mana",
     "pool": 375.0,
@@ -20491,22 +20838,35 @@
       "speed": 0,
       "on_self": false
      },
-     "hits": [
-      {
-       "type": "magic",
-       "calc": "VoidlingBonusDamageTooltip",
-       "scaling": {
-        "const": 84.5,
-        "bonus_ad": 0.4,
-        "ap": 0.2
-       },
-       "target": "flat",
-       "per_second": false,
-       "alt": false
-      }
-     ],
+     "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Void Swarm: one Voidling, plus one for each other ability cast since the last Void Swarm (Zz'Rot stacks, at most 2), each attacking 0.891 times a second for 10 s at rank 5 (VoidlingDuration) for 84.5 + 40% bonus AD + 20% AP magic per attack at level 18 (VoidlingBonusDamageTooltip is one attack, not the cast; League wiki); 201 Health at 18"
+     ],
+     "pet": {
+      "duration": 10,
+      "attack_speed": 0.891,
+      "count": 1,
+      "per_other_cast": 1,
+      "count_max": 3,
+      "hits": [
+       {
+        "alt": false,
+        "per_second": false,
+        "target": "flat",
+        "type": "magic",
+        "calc": "VoidlingBonusDamageTooltip",
+        "scaling": {
+         "const": 84.5,
+         "bonus_ad": 0.4,
+         "ap": 0.2
+        }
+       }
+      ],
+      "hp": {
+       "const": 201.0
+      }
+     }
     },
     {
      "slot": "E",
@@ -20645,6 +21005,7 @@
    "summoners": {
     "mark": 0.888
    },
+   "takedowns_pm": 2.105,
    "resource": {
     "kind": "mana",
     "pool": 375.0,
@@ -20898,6 +21259,7 @@
    "summoners": {
     "mark": 0.9294
    },
+   "takedowns_pm": 1.8,
    "resource": {
     "kind": "mana",
     "pool": 251.0,
@@ -20987,6 +21349,7 @@
        "ap": 1.0
       }
      },
+     "heal_duration": 4.0,
      "cost": 40.0,
      "targeting": "Self",
      "area": "aoe",
@@ -21168,6 +21531,7 @@
    "summoners": {
     "mark": 0.327
    },
+   "takedowns_pm": 1.995,
    "resource": {
     "kind": "mana",
     "pool": 455.0,
@@ -21206,17 +21570,6 @@
      "hits": [
       {
        "type": "magic",
-       "calc": "InitialDamage",
-       "scaling": {
-        "const": 60.0,
-        "ap": 0.25
-       },
-       "target": "flat",
-       "per_second": false,
-       "alt": false
-      },
-      {
-       "type": "magic",
        "calc": "TotalDamageTT",
        "scaling": {
         "const": 294.0,
@@ -21224,11 +21577,13 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": true
+       "alt": false
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Radiant Volley fires 10 missiles (Count) that explode around the target's spot: the first hit on an enemy deals InitialDamage, each later one 26 + 9% AP, up to TotalDamageTT; the simulator counted only the first. Assumption: all 10 land on the main target (the tooltip maximum); the volley's dodge roll still applies to the whole cast"
+     ]
     },
     {
      "slot": "W",
@@ -21419,6 +21774,7 @@
    "summoners": {
     "mark": 0.311
    },
+   "takedowns_pm": 2.376,
    "resource": {
     "kind": "mana",
     "pool": 365.0,
@@ -21489,6 +21845,7 @@
        "ap": 0.15
       }
      },
+     "heal_duration": 6.0,
      "ally": true,
      "cost": 130.0,
      "targeting": "TargetOrLocation",
@@ -21644,6 +22001,7 @@
    "summoners": {
     "mark": 0.2586
    },
+   "takedowns_pm": 1.971,
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -21932,6 +22290,7 @@
    "summoners": {
     "mark": 0.927
    },
+   "takedowns_pm": 1.896,
    "resource": {
     "kind": "none"
    },
@@ -22193,6 +22552,7 @@
    "summoners": {
     "mark": 0.4695
    },
+   "takedowns_pm": 2.198,
    "resource": {
     "kind": "mana",
     "pool": 340.0,
@@ -22436,6 +22796,7 @@
    "summoners": {
     "mark": 0.9432
    },
+   "takedowns_pm": 1.8,
    "resource": {
     "kind": "mana",
     "pool": 400.0,
@@ -22758,6 +23119,7 @@
    "summoners": {
     "mark": 0.2873
    },
+   "takedowns_pm": 2.42,
    "resource": {
     "kind": "mana",
     "pool": 365.0,
@@ -22985,6 +23347,7 @@
    "summoners": {
     "mark": 0.8206
    },
+   "takedowns_pm": 1.92,
    "resource": {
     "kind": "mana",
     "pool": 326.0,
@@ -23222,6 +23585,7 @@
    "summoners": {
     "mark": 0.9384
    },
+   "takedowns_pm": 2.0,
    "resource": {
     "kind": "mana",
     "pool": 400.0,
@@ -23260,8 +23624,8 @@
       "angle": 0.0,
       "speed": 1200,
       "on_self": false,
-      "missile_stops": true,
-      "move": "dash"
+      "move": "dash",
+      "missile_stops": true
      },
      "hits": [
       {
@@ -23493,6 +23857,7 @@
    "summoners": {
     "mark": 0.8786
    },
+   "takedowns_pm": 1.769,
    "resource": {
     "kind": "mana",
     "pool": 450.0,
@@ -23722,6 +24087,7 @@
    "summoners": {
     "mark": 0.6633
    },
+   "takedowns_pm": 1.955,
    "resource": {
     "kind": "mana",
     "pool": 295.0,
@@ -23968,6 +24334,7 @@
    "summoners": {
     "mark": 0.7998
    },
+   "takedowns_pm": 2.022,
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -24208,6 +24575,7 @@
    "summoners": {
     "mark": 0.9307
    },
+   "takedowns_pm": 1.67,
    "resource": {
     "kind": "mana",
     "pool": 275.0,
@@ -24347,16 +24715,16 @@
      "cast_time": 0.0,
      "cost": 100.0,
      "targeting": "SelfAoe",
-     "area": "aoe",
+     "area": "single",
      "duration": 6.0,
      "geometry": {
-      "shape": "circle",
-      "range": 0.0,
-      "radius": 1500.0,
+      "shape": "single",
+      "range": 4000,
+      "radius": 0,
       "width": 0.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": true,
+      "on_self": false,
       "move": "dash"
      },
      "hits": [
@@ -24373,7 +24741,9 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Paranoia's damage is the recast (NocturneParanoia2), a dash onto one champion within 4000 (rank 3), not the 1500 darkness radius around Nocturne"
+     ]
     }
    ],
    "passives": [
@@ -24453,6 +24823,7 @@
    "summoners": {
     "mark": 0.8166
    },
+   "takedowns_pm": 2.218,
    "resource": {
     "kind": "mana",
     "pool": 280.0,
@@ -24717,6 +25088,7 @@
    "summoners": {
     "mark": 0.8494
    },
+   "takedowns_pm": 1.856,
    "resource": {
     "kind": "mana",
     "pool": 316.0,
@@ -24943,6 +25315,7 @@
    "summoners": {
     "mark": 0.3003
    },
+   "takedowns_pm": 2.266,
    "resource": {
     "kind": "mana",
     "pool": 418.0,
@@ -25213,6 +25586,7 @@
    "summoners": {
     "mark": 0.9405
    },
+   "takedowns_pm": 1.78,
    "resource": {
     "kind": "mana",
     "pool": 341.0,
@@ -25456,6 +25830,7 @@
    "summoners": {
     "mark": 0.9577
    },
+   "takedowns_pm": 1.864,
    "resource": {
     "kind": "mana",
     "pool": 317.0,
@@ -25744,6 +26119,7 @@
    "summoners": {
     "mark": 0.9473
    },
+   "takedowns_pm": 1.853,
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -26071,6 +26447,7 @@
    "summoners": {
     "mark": 0.9091
    },
+   "takedowns_pm": 1.744,
    "resource": {
     "kind": "mana",
     "pool": 415.0,
@@ -26298,6 +26675,7 @@
    "summoners": {
     "mark": 0.9557
    },
+   "takedowns_pm": 1.851,
    "resource": {
     "kind": "mana",
     "pool": 375.0,
@@ -26578,6 +26956,7 @@
    "summoners": {
     "mark": 0.417
    },
+   "takedowns_pm": 1.872,
    "resource": {
     "kind": "mana",
     "pool": 269.0,
@@ -26767,6 +27146,7 @@
    "summoners": {
     "mark": 0.9167
    },
+   "takedowns_pm": 2.127,
    "resource": {
     "kind": "mana",
     "pool": 315.0,
@@ -26960,6 +27340,7 @@
    "summoners": {
     "mark": 0.9126
    },
+   "takedowns_pm": 1.874,
    "resource": {
     "kind": "mana",
     "pool": 310.0,
@@ -27177,6 +27558,7 @@
    "summoners": {
     "mark": 0.9244
    },
+   "takedowns_pm": 1.875,
    "resource": {
     "kind": "none"
    },
@@ -27391,6 +27773,7 @@
    "summoners": {
     "mark": 0.9573
    },
+   "takedowns_pm": 2.235,
    "resource": {
     "kind": "mana",
     "pool": 320.0,
@@ -27618,6 +28001,7 @@
    "summoners": {
     "mark": 0.408
    },
+   "takedowns_pm": 2.105,
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -27883,6 +28267,7 @@
    "summoners": {
     "mark": 0.9444
    },
+   "takedowns_pm": 1.869,
    "resource": {
     "kind": "none"
    },
@@ -28139,6 +28524,7 @@
    "summoners": {
     "mark": 0.9203
    },
+   "takedowns_pm": 1.697,
    "resource": {
     "kind": "none"
    },
@@ -28402,6 +28788,7 @@
    "summoners": {
     "mark": 0.9541
    },
+   "takedowns_pm": 1.846,
    "resource": {
     "kind": "none"
    },
@@ -28682,6 +29069,7 @@
    "summoners": {
     "mark": 0.8951
    },
+   "takedowns_pm": 1.979,
    "resource": {
     "kind": "none"
    },
@@ -28758,14 +29146,14 @@
        "alt": true
       }
      ],
+     "mode_overrides": [],
+     "notes": [],
      "minion_hit": {
       "scaling": {
        "const": 105.0,
        "ap": 0.735
       }
-     },
-     "mode_overrides": [],
-     "notes": []
+     }
     },
     {
      "slot": "W",
@@ -28942,6 +29330,7 @@
    "summoners": {
     "mark": 0.3917
    },
+   "takedowns_pm": 1.91,
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -29142,6 +29531,7 @@
    "summoners": {
     "mark": 0.8924
    },
+   "takedowns_pm": 1.922,
    "resource": {
     "kind": "mana",
     "pool": 349.0,
@@ -29405,6 +29795,7 @@
    "summoners": {
     "mark": 0.9347
    },
+   "takedowns_pm": 1.895,
    "resource": {
     "kind": "mana",
     "pool": 400.0,
@@ -29611,15 +30002,16 @@
    ],
    "passives": [
     {
-     "trigger": "attack",
+     "trigger": "hit",
      "every": 1,
-     "cooldown": 12.0,
-     "per_target": true,
+     "cooldown": 0.0,
+     "per_target": false,
      "charges": 1,
      "max_charges": 1,
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "needs_stunned": true,
      "hits": [
       {
        "type": "magic",
@@ -29681,6 +30073,7 @@
    "summoners": {
     "mark": 0.2469
    },
+   "takedowns_pm": 2.318,
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -29972,6 +30365,7 @@
    "summoners": {
     "mark": 0.2918
    },
+   "takedowns_pm": 2.535,
    "resource": {
     "kind": "mana",
     "pool": 360.0,
@@ -30205,6 +30599,7 @@
    "summoners": {
     "mark": 0.9654
    },
+   "takedowns_pm": 1.831,
    "resource": {
     "kind": "none"
    },
@@ -30482,6 +30877,7 @@
    "summoners": {
     "mark": 0.8274
    },
+   "takedowns_pm": 1.864,
    "resource": {
     "kind": "mana",
     "pool": 297.0,
@@ -30553,7 +30949,7 @@
      "cost": 50.0,
      "targeting": "Location",
      "area": "aoe",
-     "duration": 2.0,
+     "duration": 5,
      "geometry": {
       "shape": "circle",
       "range": 500.0,
@@ -30565,25 +30961,14 @@
      },
      "hits": [
       {
-       "type": "magic",
-       "calc": "AoEDamage",
-       "scaling": {
-        "const": 30.0,
-        "ap": 0.12
-       },
-       "target": "flat",
-       "per_second": false,
-       "alt": true
-      },
-      {
-       "type": "magic",
        "calc": "STDamage",
+       "type": "magic",
        "scaling": {
-        "const": 255.0,
-        "ap": 0.54
+        "const": 51.0,
+        "ap": 0.108
        },
        "target": "flat",
-       "per_second": false,
+       "per_second": true,
        "alt": false
       }
      ],
@@ -30591,7 +30976,7 @@
       "Kiwi:MaxTraps"
      ],
      "notes": [
-      "hand override: Box fires repeatedly at a lone target with the single-target number; AoE number is the multi-target variant"
+      "hand override: Once set off the box fires at its target for 5 seconds (game text), so its damage (3 single-target volleys of STDamage, as before) lands over 5 s: each shot is ability damage, so item burns (Liandry's, Blackfire) keep burning while it fires (Nico in game 2026-12-04: boxes apply burns); the AoE number is the multi-target variant"
      ]
     },
     {
@@ -30781,6 +31166,7 @@
    "summoners": {
     "mark": 0.949
    },
+   "takedowns_pm": 2.246,
    "resource": {
     "kind": "energy",
     "pool": 400.0,
@@ -30984,6 +31370,7 @@
    "summoners": {
     "mark": 0.9044
    },
+   "takedowns_pm": 1.85,
    "resource": {
     "kind": "none"
    },
@@ -31302,6 +31689,7 @@
    "summoners": {
     "mark": 0.8497
    },
+   "takedowns_pm": 2.055,
    "resource": {
     "kind": "mana",
     "pool": 330.0,
@@ -31519,6 +31907,7 @@
    "summoners": {
     "mark": 0.9445
    },
+   "takedowns_pm": 1.959,
    "resource": {
     "kind": "mana",
     "pool": 400.0,
@@ -31732,17 +32121,17 @@
      "hp_l18": 500
     }
    },
-   "kill_stats": {
-    "stat": "hp",
-    "unit": 3.0,
-    "large": 8.0,
-    "champion": 8.0
-   },
    "death": {
     "act": 9,
     "as": 1.75,
     "onhit_max_hp": 0.1,
     "abilities": false
+   },
+   "kill_stats": {
+    "stat": "hp",
+    "unit": 3.0,
+    "large": 8.0,
+    "champion": 8.0
    }
   },
   {
@@ -31786,6 +32175,7 @@
    "summoners": {
     "mark": 0.259
    },
+   "takedowns_pm": 2.169,
    "resource": {
     "kind": "mana",
     "pool": 340.0,
@@ -31983,6 +32373,7 @@
    "summoners": {
     "mark": 0.9308
    },
+   "takedowns_pm": 2.007,
    "resource": {
     "kind": "mana",
     "pool": 320.0,
@@ -32281,6 +32672,7 @@
    "summoners": {
     "mark": 0.2642
    },
+   "takedowns_pm": 2.024,
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -32421,13 +32813,13 @@
      "area": "aoe",
      "duration": 1.25,
      "geometry": {
-      "shape": "circle",
-      "range": 0.0,
-      "radius": 500,
+      "shape": "single",
+      "range": 500,
+      "radius": 0,
       "width": 0.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": true
+      "on_self": false
      },
      "hits": [
       {
@@ -32444,7 +32836,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Flap fires ~6 shots at the lowest-health nearby enemy; Flap: 75% move speed while flying, 1.25 s (MoveSpeed, Duration)"
+      "hand override: Flap fires ~6 shots at the lowest-health enemy within 500, so they land on one target, not on every enemy around him; Flap: 75% move speed while flying, 1.25 s (MoveSpeed, Duration)"
      ],
      "buff": {
       "duration": 1.25,
@@ -32564,6 +32956,7 @@
    "summoners": {
     "mark": 0.2843
    },
+   "takedowns_pm": 2.544,
    "resource": {
     "kind": "mana",
     "pool": 340.0,
@@ -32837,6 +33230,7 @@
    "summoners": {
     "mark": 0.2487
    },
+   "takedowns_pm": 2.388,
    "resource": {
     "kind": "mana",
     "pool": 425.0,
@@ -32870,6 +33264,7 @@
        "ap": 0.4
       }
      },
+     "heal_duration": 2.5,
      "cost": 65.0,
      "targeting": "Area",
      "area": "aoe",
@@ -33065,6 +33460,7 @@
    "summoners": {
     "mark": 0.8674
    },
+   "takedowns_pm": 1.979,
    "resource": {
     "kind": "mana",
     "pool": 400.0,
@@ -33178,14 +33574,14 @@
        "alt": false
       }
      ],
+     "mode_overrides": [],
+     "notes": [],
      "minion_hit": {
       "scaling": {
        "const": 125.0,
        "ap": 0.3
       }
-     },
-     "mode_overrides": [],
-     "notes": []
+     }
     },
     {
      "slot": "E",
@@ -33353,6 +33749,7 @@
    "summoners": {
     "mark": 0.95
    },
+   "takedowns_pm": 1.925,
    "resource": {
     "kind": "mana",
     "pool": 400.0,
@@ -33550,6 +33947,23 @@
      "below_hp": 0.0,
      "ability_cdr": 0.0,
      "crit_mult": 1.75,
+     "aoe_hits": [
+      {
+       "type": "magic",
+       "calc": "PassiveAoEDamage",
+       "scaling": {
+        "const": 44.8,
+        "bonus_ad": 0.4,
+        "ap": 0.2
+       },
+       "target": "flat",
+       "per_second": false,
+       "alt": false
+      }
+     ],
+     "aoe_radius": 300.0,
+     "charged_as": 1.25,
+     "charge_duration": 4.0,
      "hits": [
       {
        "type": "magic",
@@ -33616,6 +34030,7 @@
    "summoners": {
     "mark": 0.2486
    },
+   "takedowns_pm": 1.859,
    "resource": {
     "kind": "mana",
     "pool": 480.0,
@@ -33862,6 +34277,7 @@
    "summoners": {
     "mark": 0.9501
    },
+   "takedowns_pm": 1.887,
    "resource": {
     "kind": "mana",
     "pool": 325.0,
@@ -34128,6 +34544,7 @@
    "summoners": {
     "mark": 0.3033
    },
+   "takedowns_pm": 1.988,
    "resource": {
     "kind": "mana",
     "pool": 470.0,
@@ -34341,6 +34758,7 @@
    "summoners": {
     "mark": 0.9648
    },
+   "takedowns_pm": 1.922,
    "resource": {
     "kind": "mana",
     "pool": 400.0,
@@ -34555,8 +34973,8 @@
     {
      "trigger": "ability",
      "every": 3,
-     "cooldown": 6.0,
-     "per_target": true,
+     "cooldown": 0.0,
+     "per_target": false,
      "charges": 1,
      "max_charges": 1,
      "aoe": false,
@@ -34623,6 +35041,7 @@
    "summoners": {
     "mark": 0.8971
    },
+   "takedowns_pm": 2.431,
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -34848,6 +35267,7 @@
    "summoners": {
     "mark": 0.3514
    },
+   "takedowns_pm": 1.853,
    "resource": {
     "kind": "mana",
     "pool": 334.0,
@@ -35077,6 +35497,7 @@
    "summoners": {
     "mark": 0.9213
    },
+   "takedowns_pm": 2.168,
    "resource": {
     "kind": "mana",
     "pool": 274.0,
@@ -35347,6 +35768,7 @@
    "summoners": {
     "mark": 0.3169
    },
+   "takedowns_pm": 1.754,
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -35585,6 +36007,7 @@
    "summoners": {
     "mark": 0.789
    },
+   "takedowns_pm": 2.083,
    "resource": {
     "kind": "mana",
     "pool": 340.0,
@@ -35816,6 +36239,7 @@
    "summoners": {
     "mark": 0.8879
    },
+   "takedowns_pm": 1.803,
    "resource": {
     "kind": "none"
    },
@@ -36007,6 +36431,7 @@
    "summoners": {
     "mark": 0.2677
    },
+   "takedowns_pm": 1.877,
    "resource": {
     "kind": "mana",
     "pool": 333.0,
@@ -36247,6 +36672,7 @@
    "summoners": {
     "mark": 0.2447
    },
+   "takedowns_pm": 2.002,
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -36507,6 +36933,7 @@
    "summoners": {
     "mark": 0.9727
    },
+   "takedowns_pm": 1.894,
    "resource": {
     "kind": "mana",
     "pool": 271.0,
@@ -36781,6 +37208,7 @@
    "summoners": {
     "mark": 0.8975
    },
+   "takedowns_pm": 1.715,
    "resource": {
     "kind": "mana",
     "pool": 340.0,
@@ -36978,13 +37406,14 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "legs": 6,
      "hits": [
       {
        "type": "physical",
        "calc": "ADDamage",
        "scaling": {
-        "const": 196.5,
-        "bonus_ad": 1.5
+        "const": 131.0,
+        "bonus_ad": 1.0
        },
        "target": "flat",
        "per_second": false,
@@ -36994,7 +37423,7 @@
        "type": "physical",
        "calc": "PercentHPRatio",
        "scaling": {
-        "const": 0.09
+        "const": 0.06
        },
        "target": "target_max_hp",
        "per_second": false,
@@ -37048,6 +37477,7 @@
    "summoners": {
     "mark": 0.2678
    },
+   "takedowns_pm": 1.905,
    "resource": {
     "kind": "mana",
     "pool": 320.0,
@@ -37315,6 +37745,7 @@
    "summoners": {
     "mark": 0.2272
    },
+   "takedowns_pm": 1.722,
    "resource": {
     "kind": "mana",
     "pool": 232.0,
@@ -37560,6 +37991,7 @@
    "summoners": {
     "mark": 0.3503
    },
+   "takedowns_pm": 1.826,
    "resource": {
     "kind": "mana",
     "pool": 490.0,
@@ -37769,6 +38201,7 @@
    "summoners": {
     "mark": 0.314
    },
+   "takedowns_pm": 1.929,
    "resource": {
     "kind": "mana",
     "pool": 469.0,
@@ -38028,6 +38461,7 @@
    "summoners": {
     "mark": 0.7097
    },
+   "takedowns_pm": 2.04,
    "resource": {
     "kind": "mana",
     "pool": 490.0,
@@ -38256,6 +38690,7 @@
    "summoners": {
     "mark": 0.9388
    },
+   "takedowns_pm": 1.771,
    "resource": {
     "kind": "mana",
     "pool": 295.0,
@@ -38479,6 +38914,7 @@
    "summoners": {
     "mark": 0.9581
    },
+   "takedowns_pm": 1.693,
    "resource": {
     "kind": "mana",
     "pool": 10000.0,
@@ -38764,6 +39200,7 @@
    "summoners": {
     "mark": 0.2248
    },
+   "takedowns_pm": 2.116,
    "resource": {
     "kind": "mana",
     "pool": 405.0,
@@ -39003,6 +39440,7 @@
    "summoners": {
     "mark": 0.7425
    },
+   "takedowns_pm": 1.829,
    "resource": {
     "kind": "none"
    },
@@ -39269,6 +39707,7 @@
    "summoners": {
     "mark": 0.9468
    },
+   "takedowns_pm": 1.825,
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -39562,6 +40001,7 @@
    "summoners": {
     "mark": 0.93
    },
+   "takedowns_pm": 1.788,
    "resource": {
     "kind": "mana",
     "pool": 280.0,
@@ -39809,6 +40249,7 @@
    "summoners": {
     "mark": 0.9502
    },
+   "takedowns_pm": 1.911,
    "resource": {
     "kind": "mana",
     "pool": 330.0,
@@ -40042,6 +40483,7 @@
    "summoners": {
     "mark": 0.2414
    },
+   "takedowns_pm": 1.94,
    "resource": {
     "kind": "mana",
     "pool": 340.0,
@@ -40175,19 +40617,19 @@
        "alt": false
       }
      ],
-     "minion_hit": {
-      "scaling": {
-       "const": 55.0,
-       "bonus_ad": 0.2
-      }
-     },
      "mode_overrides": [],
      "notes": [
       "unsupported stat 9",
       "hand override: Bladecaller recalls every planted Feather: 50-110 (+40% bonus AD) each, 5% less per earlier feather (10% floor), up to +50% by crit chance; needs a planted Feather (wiki). The Feathers are planted past the attacked target and fly back through it, so only that target is counted (others in line aren't)"
      ],
      "feather_recall": true,
-     "crits": true
+     "crits": true,
+     "minion_hit": {
+      "scaling": {
+       "const": 55.0,
+       "bonus_ad": 0.2
+      }
+     }
     },
     {
      "slot": "R",
@@ -40285,6 +40727,7 @@
    "summoners": {
     "mark": 0.2769
    },
+   "takedowns_pm": 1.99,
    "resource": {
     "kind": "mana",
     "pool": 400.0,
@@ -40533,6 +40976,7 @@
    "summoners": {
     "mark": 0.9477
    },
+   "takedowns_pm": 1.846,
    "resource": {
     "kind": "mana",
     "pool": 274.0,
@@ -40820,6 +41264,7 @@
    "summoners": {
     "mark": 0.9312
    },
+   "takedowns_pm": 1.74,
    "resource": {
     "kind": "none"
    },
@@ -40870,13 +41315,15 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Steel Tempest: cooldown 4 s cut 1% per 1.67% bonus attack speed, to 67% at 111.1% (bin Yone's QAttackSpeedCD 0.6 / 0.667), not by ability haste; its AD part can crit and it applies on-hit (League wiki)"
+      "hand override: Steel Tempest: cooldown 4 s cut 1% per 1.67% bonus attack speed, to 67% at 111.1% (bin Yone's QAttackSpeedCD 0.6 / 0.667), not by ability haste; its AD part can crit and it applies on-hit (League wiki); only the third cast (Q3, the tornado: YasuoQ3Wrapper) knocks up, so its knock-up comes every third cast (cc_every); a crit multiplies only the AD part, not BaseDamage (TotalDamageCrit = BaseDamage + AD x crit damage)"
      ],
      "no_haste": true,
      "as_cd_per": 0.6,
      "as_cd_max": 0.6667,
      "can_crit": true,
-     "applies_onhit": true
+     "applies_onhit": true,
+     "cc_every": 3,
+     "no_crit_flat": 120.0
     },
     {
      "slot": "W",
@@ -40990,7 +41437,10 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Last Breath can only be cast on an airborne enemy (League wiki; RCastSearchRadius looks for knocked-up targets): here the target must be knocked up by his own Q3 (allies' knock-ups aren't tracked)"
+     ],
+     "needs_airborne": true
     }
    ],
    "parse_quality": "good",
@@ -41000,7 +41450,10 @@
      "crit_damage": -0.2
     },
     "effects": {
-     "crit_chance_mult": 1
+     "crit_chance_mult": 1,
+     "flow_shield_l1": 125,
+     "flow_shield_l18": 600,
+     "flow_shield_duration": 1
     }
    }
   },
@@ -41046,6 +41499,7 @@
    "summoners": {
     "mark": 0.954
    },
+   "takedowns_pm": 1.763,
    "resource": {
     "kind": "none"
    },
@@ -41107,13 +41561,15 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Mortal Steel's single strike is listed twice and counted twice; Mortal Steel: cooldown 4 s cut 1% per 1.67% bonus attack speed, to 67% at 111.1% (bin QAttackSpeedCDPercent/Max 0.6 / 0.667), not by ability haste; its AD part can crit and it applies on-hit (League wiki)"
+      "hand override: Mortal Steel's single strike is listed twice and counted twice; Mortal Steel: cooldown 4 s cut 1% per 1.67% bonus attack speed, to 67% at 111.1% (bin QAttackSpeedCDPercent/Max 0.6 / 0.667), not by ability haste; its AD part can crit and it applies on-hit (League wiki); Mortal Steel knocks up only on its third cast (the dash, YoneQ3), so every third cast (cc_every); a crit multiplies only the AD part, not BaseDamage (TotalDamageCrit = BaseDamage + AD x crit damage)"
      ],
      "no_haste": true,
      "as_cd_per": 0.6,
      "as_cd_max": 0.6667,
      "can_crit": true,
-     "applies_onhit": true
+     "applies_onhit": true,
+     "cc_every": 3,
+     "no_crit_flat": 125.0
     },
     {
      "slot": "W",
@@ -41325,6 +41781,7 @@
    "summoners": {
     "mark": 0.8773
    },
+   "takedowns_pm": 1.788,
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -41387,9 +41844,34 @@
       "Kiwi:MissingHealthRatio"
      ],
      "notes": [
-      "hand override: resets the basic attack timer; Last Rites heals 8% of missing Health at rank 5 in Mayhem (spell value MissingHealthRatio, Kiwi override) plus 8 to 68 by level (League wiki; the flat part is left out)"
+      "hand override: resets the basic attack timer; Last Rites heals 8% of missing Health at rank 5 in Mayhem (spell value MissingHealthRatio, Kiwi override) plus 8 to 68 by level (League wiki; the flat part is left out); Shepherd of Souls: each Last Rites on a champion raises a grave, and the cast after three wakes them as Mist Walkers (up to 4, until Yorick dies): 100 + 20% bonus AD physical at level 18 (League wiki 15-100 by level; game data GhoulADRatio 0.2), 0.9 attacks a second (0.5 base + 80% bonus attack speed at 18), 300 + 15% bonus Health (GhoulHealthRatio). Graves from nearby deaths (every 5 in ARAM) are left out"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "pet": {
+      "duration": 600,
+      "attack_speed": 0.9,
+      "count": 3,
+      "count_max": 4,
+      "after_casts": 3,
+      "stack": true,
+      "hits": [
+       {
+        "alt": false,
+        "per_second": false,
+        "target": "flat",
+        "type": "physical",
+        "calc": "GhoulAttack",
+        "scaling": {
+         "const": 100.0,
+         "bonus_ad": 0.2
+        }
+       }
+      ],
+      "hp": {
+       "const": 300.0,
+       "bonus_hp": 0.15
+      }
+     }
     },
     {
      "slot": "W",
@@ -41488,34 +41970,47 @@
       "speed": 0,
       "on_self": false
      },
-     "hits": [
-      {
-       "type": "magic",
-       "calc": "YorickBigGhoulDamage",
-       "scaling": {
-        "const": 100.0,
-        "bonus_ad": 0.3
-       },
-       "target": "flat",
-       "per_second": false,
-       "alt": false
-      },
-      {
-       "type": "magic",
-       "calc": "RMarkDamagePercent",
-       "scaling": {
-        "const": 0.03
-       },
-       "target": "target_max_hp",
-       "per_second": false,
-       "alt": false
-      }
-     ],
+     "hits": [],
      "mode_overrides": [],
      "notes": [
       "cast time from the League wiki (the game record has none)",
-      "hand override: no self-heal: those numbers are the Maiden's, not a heal"
-     ]
+      "hand override: no self-heal: those numbers are the Maiden's, not a heal; Eulogy of the Isles: the Maiden fights until she or Yorick falls: 100 + 30% bonus AD magic per attack at rank 3 (RBigGhoulBonusAD, MaidenADRatio), one attack a second (her attack time 1.0 s in her character data), each marking the target for 3% max Health magic damage on Yorick's next hit (RMarkDamagePercent); 3150 + 60% bonus Health (MaidenHealthRatio). She comes with 4 Mist Walkers at rank 3 (RGhoulNumbers), joining Shepherd of Souls' (still at most 4)"
+     ],
+     "pet": {
+      "duration": 600,
+      "attack_speed": 1.0,
+      "feeds": {
+       "slot": "Q",
+       "count": 4
+      },
+      "hits": [
+       {
+        "alt": false,
+        "per_second": false,
+        "target": "flat",
+        "type": "magic",
+        "calc": "YorickBigGhoulDamage",
+        "scaling": {
+         "const": 100.0,
+         "bonus_ad": 0.3
+        }
+       },
+       {
+        "alt": false,
+        "per_second": false,
+        "target": "target_max_hp",
+        "type": "magic",
+        "calc": "RMarkDamagePercent",
+        "scaling": {
+         "const": 0.03
+        }
+       }
+      ],
+      "hp": {
+       "const": 3150.0,
+       "bonus_hp": 0.6
+      }
+     }
     }
    ],
    "parse_quality": "good",
@@ -41564,6 +42059,7 @@
    "summoners": {
     "mark": 0.2253
    },
+   "takedowns_pm": 2.008,
    "resource": {
     "kind": "mana",
     "pool": 275.0,
@@ -41854,6 +42350,7 @@
    "summoners": {
     "mark": 0.2153
    },
+   "takedowns_pm": 2.398,
    "resource": {
     "kind": "mana",
     "pool": 440.0,
@@ -42079,6 +42576,7 @@
    "summoners": {
     "mark": 0.9528
    },
+   "takedowns_pm": 1.812,
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -42376,6 +42874,7 @@
    "summoners": {
     "mark": 0.9349
    },
+   "takedowns_pm": 1.833,
    "resource": {
     "kind": "none"
    },
@@ -42636,6 +43135,7 @@
    "summoners": {
     "mark": 0.9483
    },
+   "takedowns_pm": 1.816,
    "resource": {
     "kind": "energy",
     "pool": 200.0,
@@ -42687,17 +43187,18 @@
        "type": "physical",
        "calc": "PassThroughDamage",
        "scaling": {
-        "const": 288.0,
-        "bonus_ad": 1.2
+        "const": 144.0,
+        "bonus_ad": 0.6
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "while": "WR"
       }
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Razor Shuriken missile speed is 1700, not 902; Living Shadow (W, 5.25s, cooldown cut 3s per E hit) and the Death Mark shadow mimic Razor Shuriken: about one shadow shuriken per cast lands on the target for the 60% damage, counted fully; Living Shadow's passive gives back 50 energy (rank 5) when Zed and a shadow hit the same target with it"
+      "hand override: Razor Shuriken missile speed is 1700, not 902; Living Shadow (W, 5.25 s) and the Death Mark shadow (R, 7.5 s) mimic Razor Shuriken: while a shadow is out, its shuriken lands on the target too for 60% (PassThroughDamage, the reduced damage of a second shuriken), so that hit counts only while W's or R's shadow lasts (hit_while); Living Shadow's passive gives back 50 energy (rank 5) when Zed and a shadow hit the same target with it"
      ],
      "refund": 50
     },
@@ -42882,6 +43383,7 @@
    "summoners": {
     "mark": 0.2787
    },
+   "takedowns_pm": 1.98,
    "resource": {
     "kind": "mana",
     "pool": 250.0,
@@ -43149,6 +43651,7 @@
    "summoners": {
     "mark": 0.2913
    },
+   "takedowns_pm": 1.96,
    "resource": {
     "kind": "mana",
     "pool": 480.0,
@@ -43407,6 +43910,7 @@
    "summoners": {
     "mark": 0.2887
    },
+   "takedowns_pm": 1.997,
    "resource": {
     "kind": "mana",
     "pool": 452.0,
@@ -43596,6 +44100,7 @@
    "summoners": {
     "mark": 0.603
    },
+   "takedowns_pm": 1.898,
    "resource": {
     "kind": "mana",
     "pool": 425.0,
@@ -43839,6 +44344,7 @@
    "summoners": {
     "mark": 0.3245
    },
+   "takedowns_pm": 1.864,
    "resource": {
     "kind": "mana",
     "pool": 418.0,

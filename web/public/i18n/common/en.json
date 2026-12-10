@@ -260,5 +260,11 @@
  "Support DeepARAM": "Support DeepARAM",
  "Get the app": "Get the app",
  "Desktop app": "Desktop app",
- "Next patch's Mayhem changes.": "Next patch's Mayhem changes."
+ "Next patch's Mayhem changes.": "Next patch's Mayhem changes.",
+ "Mayhem teamfights with each champion's best build the Simulator found": "Mayhem teamfights with each champion's best build the Simulator found",
+ "Offline": "Offline",
+ "You're offline.": "You're offline.",
+ "This page isn't saved on this device. These pages you opened recently still work without a connection.": "This page isn't saved on this device. These pages you opened recently still work without a connection.",
+ "Saved on this device": "Saved on this device",
+ "Nothing saved yet. Pages you open while online are kept here.": "Nothing saved yet. Pages you open while online are kept here."
 }

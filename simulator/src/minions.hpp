@@ -60,10 +60,10 @@ struct MinionData {
     int msTimes = 12;
     double toChampions = 0.6, acquire = 500, callForHelp = 1000, siegeAuraAs = 0, siegeAuraMs = 0;
     std::vector<MinionKind> kinds;  // in spawn order
-    // data/minion_cs.json (tools/build_minion_cs.py): minions killed and takedowns a minute in real games, per
-    // champion id, and over all players (`csAll`, `takedownsAll`).
-    std::map<std::string, std::pair<double, double>, std::less<>> cs;
-    double csAll = 0, takedownsAll = 0;
+    // data/minion_cs.json (tools/build_minion_cs.py): minions killed a minute in real games, per champion id, and over
+    // all players (`csAll`).
+    std::map<std::string, double, std::less<>> cs;
+    double csAll = 0;
 
     int upgradeAt(double gameSec) const {
         if (gameSec < firstWave || upgradeInterval <= 0) return 1;

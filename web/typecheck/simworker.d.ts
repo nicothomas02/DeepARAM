@@ -12,6 +12,8 @@ interface MayhemSimModule {
 
 declare function MayhemSim(opts: {
   locateFile(path: string): string;
+  /** The threaded build (mayhem_sim_mt.js): the script its threads load. */
+  mainScriptUrlOrBlob?: string;
   print(s: string): void;
   printErr(s: string): void;
 }): Promise<MayhemSimModule>;
@@ -20,4 +22,6 @@ declare function MayhemSim(opts: {
 interface SimWorkerRequest {
   id: number;
   args: string[];
+  /** Rules-file model keys for this run (sim-worker.js writes a copy of the rules with them set). */
+  model?: Record<string, number>;
 }

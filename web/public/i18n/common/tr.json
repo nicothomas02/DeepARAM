@@ -264,5 +264,11 @@
  "Support DeepARAM": "DeepARAM'ı destekle",
  "Get the app": "Uygulamayı indir",
  "Desktop app": "Masaüstü uygulaması",
- "Next patch's Mayhem changes.": "Sonraki yamadaki ARAM: Şamata değişiklikleri."
+ "Next patch's Mayhem changes.": "Sonraki yamadaki ARAM: Şamata değişiklikleri.",
+ "Mayhem teamfights with each champion's best build the Simulator found": "Her şampiyon için simülatörün bulduğu en iyi dizilimle Mayhem takım savaşları",
+ "Offline": "Çevrimdışı",
+ "You're offline.": "Çevrimdışısın.",
+ "This page isn't saved on this device. These pages you opened recently still work without a connection.": "Bu sayfa bu cihazda kayıtlı değil. Son açtığın bu sayfalar bağlantı olmadan da çalışır.",
+ "Saved on this device": "Bu cihazda kayıtlı",
+ "Nothing saved yet. Pages you open while online are kept here.": "Henüz kayıtlı bir şey yok. Çevrimiçiyken açtığın sayfalar burada saklanır."
 }
