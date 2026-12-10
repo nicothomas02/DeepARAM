@@ -153,6 +153,8 @@ struct Ability {
     // after the last cast or when the window runs out.
     double recastGap = 0, recastWindow = 0;
     int afterAttacks = 0; // > 0: cast only once this many attacks have hit the target since its last cast (stacks to build: Twitch E)
+    std::string perStackCalc;
+    int perStackCashout = 0;  // per-stack ability: also cast at this many stacks without a kill (0: only when it kills)  // this hit counts once per stack beyond the first: the attacks on the target since the last cast (Kalista's Rend spears)
     double ramp = 0;    // on-hit passives: each proc on the same target adds a stack that multiplies the damage,
                         // lost after this many seconds without a hit (Bel'Veth R)
     bool noHaste = false;
@@ -290,6 +292,9 @@ struct Passive {
     int every = 1;          // every Nth attack / ability hit / either
     double cooldown = 0;    // seconds between procs (per enemy when perTarget)
     bool perTarget = false;
+    bool needsStunned = false;  // only against a stunned enemy, once per stun, no cooldown (Sejuani's Icebreaker on Frozen)
+    int legs = 0;           // > 0: that many fixed arcs around you, each with its own cooldown; the arc the target stands in
+                            // fires (Urgot's six legs never turn, wiki)
     int charges = 1, maxCharges = 1;  // AfterAbility: empowered attacks per cast, and how many can be stored
     bool aoe = false;       // also hits enemies near the target
     double lineLength = 0, lineWidth = 0, lineAngle = 0;  // > 0: instead hits enemies in a wave from you through the target (Kayle's Aflame)
