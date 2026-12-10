@@ -1909,8 +1909,9 @@ export default async function ChampionPage({
               </Name>
             </p>
           )}
+          {/* Base stats close the Stats group now, so its section link opens them. */}
           {p.stats && (
-            <Fold section="details" titles={["Base stats"]}>
+            <Fold section="performance" titles={["Base stats"]}>
               <BaseStatsTable stats={p.stats} />
             </Fold>
           )}

@@ -67,7 +67,8 @@ test("champion page: Simple view folds, section links open them, Detailed shows 
   const rows = panels.nth(long).locator(".cp-row");
   await expect(rows.nth(4)).toBeVisible();
   await expect(rows.nth(5)).toBeHidden();
-  await page.locator('.cp-rail a[href="#details"]').click();
+  // Base stats close the Stats group since the near-empty "More details" section went (2026-12-07): its link opens them.
+  await page.locator('.cp-rail a[href="#performance"]').click();
   await expect(stats).toBeVisible();
 
   await page.addInitScript(() => localStorage.setItem("deeparam-settings", JSON.stringify({ view: "detailed" })));
