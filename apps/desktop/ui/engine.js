@@ -35371,7 +35371,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.98";
+  var ENGINE_VERSION = "1.4.99";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -35439,6 +35439,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     masterworkValue: { source: "assumption", on: true, why: "Nico approved 2026-12-05: he chose 'Simulator's biggest gain' on the decision card (off: King Me and Ornn use the earliest owned item of your build path). Ornn's Masterwork and King Me add 1,000 gold of an item's own upgradeable stats, split evenly (Ornn's bin 16.23: AD 35 gold, AP 20, health 2.66, armor 20, MR 18, ability haste 31.25, 1% attack speed 30; King Me's text says the same). For each champion's most common build the simulator adds that upgrade to each Legendary at level 13 (four items) and level 18 (six items), two seeds, scored by the role's fitted weights (damage, healing, crowd control and time alive). The slot-1 cue picks the owned item with the biggest gain only when it beats the path's earliest owned item past the simulator noise bar (simNoise); otherwise the path's item. No real-game data on upgrades exists, so this is projected (estimated). research/slot-first/masterwork_value.py." },
     hasteMath: { source: "game data", on: true, why: "Cooldowns shorten by haste / (100 + haste): a note, not advice." },
     ownedOffPath: { source: "game data", on: true, why: "A finished item you bought that isn't in the path takes the first open later slot (else the place of an unbought item it can't be owned with, else the last unbought one), so the path shows what you own and never more than six items (2026-11-27 replay: 12% of moments listed too many)." },
+    ownedDropLeast: { source: "data", on: true, why: "When a finished item bought off the path needs a place and clashes with nothing, the unbought item that gives way is the one the champion's own players finish least (its legendaries with 1,000+ games), not simply the last one; items under that bar are in the path by a rule and stay. Replay of 224 archived games (every finished legendary): 13.7% had been dropped from the path right before they were bought (Rabadon's Deathcap, Shadowflame, Lord Dominik's most), e.g. Nico's Lux and Morgana games lost Rabadon's from the path and then bought it." },
     stickToType: { source: "data", on: true, why: `Once two or more finished items you own are of one damage type and none of the other, the path's unbought items of the other type give way to the champion's own items of that type (its players' buys, at least TYPE_MIN of them; never a pooled build). Nico 2026-11-30 (flag review 24-31): "should stick to one path", with exceptions for ADAPt and escAPADe (they convert one type into the other) and for random items (Pandora's Box, Transmutes). Replay 2026-11-30, every 4th minute of 1,268 archived games: 319 moments in 189 games mixed types this way (AP Miss Fortune told to finish Infinity Edge, AP Graves The Collector, AP Kog'Maw Blade of the Ruined King).` },
     ownedReplan: { source: "data", on: true, why: "Buying off the path re-plans what's left, like a build-changing augment (Nico approved 2026-11-24, replay QA: 'Next' stuck on Malignance for 19 minutes). Owning n finished items means the path's first n should be bought: one of those you skipped (for an item later in the path or off it) moves behind the rest, so Next moves on after the first buy that skips it (replay audit: Next stuck 8+ min with 3,500+ gold in 103 moments); boots too once bought past without starting them; two off-path items of the other damage type (one gets the sellMismatch tip: doubling down after one off-type buy lowers team damage share, archive) switch the rest of the build to the class-wide style build (AramHex, all champions) holding most of what you own. Generic evidence, no item or champion rules (Nico 2026-11-28): each off-path finished item of the other type and each augment after which players build that type (augmentTypeSwitch) counts; once they outnumber the path items you own, the build switches (archive: 64% of off-type first legendaries are followed by another of that type)." },
     upgradeTiming: { source: "assumption", on: true, why: "Upgrade Sheen makes the champion's Spellblade item Next where the simulator says the upgrade moves it earlier (40 champions, e.g. Syndra Lich Bane 5 -> 1, Caitlyn Essence Reaver 6 -> 3; +4% damage per second at every slot; five-enemy fights, research/breakpoints/upgrade_timing.py). Holders lean the same way (early z about 2) but below the rush bar. Estimated. Nico approved it 2026-11-28 (decision card)." },
@@ -36614,8 +36615,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const out = [];
     for (const s of [...slots].sort((a, b) => a.slot - b.slot)) {
       if (out.length >= room) break;
-      const n = out.length;
-      const fr = fullRest[n] && ok(itemId(fullRest[n].icon)) ? fullRest[n] : null;
+      const fr = fullRest.find((x) => ok(itemId(x.icon))) ?? null;
       const pick = fr ? [(s.items ?? []).find((x) => itemId(x.icon) === itemId(fr.icon)) ?? fr] : [];
       const items = [...pick, ...(s.items ?? []).filter((x) => !pick.length || itemId(x.icon) !== itemId(pick[0].icon))];
       const free = items.filter((it2) => ok(itemId(it2.icon)));
@@ -37667,16 +37667,29 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const fromPath = path.filter((it) => !isOwned(it)).sort((x, y) => at(x) - at(y) || path.indexOf(x) - path.indexOf(y));
       next = fromPath.slice(0, 2);
     }
+    const ownGames = new Map((champ0?.bought ?? []).map(([b, n]) => [ownedId(b), n]));
+    const giveWay = (items) => {
+      const late = [...items].reverse();
+      if (!RULES.ownedDropLeast.on) return late;
+      const n = (it) => ownGames.get(ownedId(itemId(it.icon))) ?? Infinity;
+      const order2 = [...late].sort((x, y) => n(x) - n(y));
+      if (order2[0] !== late[0] && n(order2[0]) !== Infinity) applied("ownedDropLeast");
+      return order2;
+    };
     const displaced = /* @__PURE__ */ new Map();
     if (RULES.ownedOffPath.on && k) {
       const inPathNow = new Set(path.map((it) => ownedId(itemId(it.icon))));
       const prefix = (path.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
       const missing = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && !inPathNow.has(i));
+      const leastFinished = (js) => {
+        const x = giveWay(js.map((j) => path[j]))[0];
+        return x === void 0 ? void 0 : path.indexOf(x);
+      };
       for (const i of missing) {
         const it = { name: k.recipes[i][0], icon: `${prefix}${22e4 + i}.png` };
         const open1 = [...path.keys()].filter((j2) => !isOwned(path[j2]) && !bootIds.has(itemId(path[j2].icon)));
         const bootsOpen = [...path.keys()].filter((j2) => !isOwned(path[j2]) && bootIds.has(itemId(path[j2].icon)));
-        const j = open1.find((x) => rules.clash(itemId(path[x].icon), i)) ?? (path.length < 6 ? void 0 : open1.at(-1) ?? bootsOpen.at(-1));
+        const j = open1.find((x) => rules.clash(itemId(path[x].icon), i)) ?? (path.length < 6 ? void 0 : leastFinished(open1) ?? bootsOpen.at(-1));
         if (j === void 0 && path.length >= 6) break;
         if (j === void 0) path.push(it);
         else {
@@ -37789,7 +37802,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       if (!RULES.swapLastSlot.on) return null;
       const slots = open.length || !RULES.swapCoreFallback.on ? open : path.filter((p) => !isOwned(p) && p !== next[0]);
       if (!open.length && slots.length) applied("swapCoreFallback");
-      const free = [...slots].reverse().filter((p) => !taken0.has(p));
+      const free = (open.length ? [...slots].reverse() : giveWay(slots)).filter((p) => !taken0.has(p));
       if (RULES.swapKeepsPulled.on && aug) {
         const own = RULES.swapOwnAugment.on && RULES.augmentItems.on ? by : [];
         const pairOf = (i) => Math.max(0, ...AUGMENT_ITEMS.filter((x) => own.some((a) => x.augment === a || x.augment === a + 1e3 || x.augment === a - 1e3) && ownedId(x.item) === ownedId(i)).map((x) => x.rate));
