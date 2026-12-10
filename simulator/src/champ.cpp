@@ -1654,6 +1654,8 @@ private:
     double barrageReady_ = 0, barrageUntil_ = -1, barrageAs_ = 0;
     std::deque<std::pair<double, double>> delayed_;  // Death's Dance: damage stored (when, how much), taken over delay_duration
     bool resistBoosted_ = false, spellShieldUsed_ = false, steadfast_ = false;
+    double retributionAd_ = 0;  // Overlord's Bloodmail's Retribution: the AD it adds right now
+    bool openerUsed_ = false;   // the fight's first attack went (Dead Man's Plate Shipwrecker, Umbral Glaive Nightstalker)
     double itemHp_ = 0;                             // bonus Health from items alone (Warmog's Vitality)
     bool itemsRanged_ = false;                      // which of an item's melee/ranged values apply ("key~ranged")
 
@@ -1836,6 +1838,15 @@ private:
     // Share of a missing-Health passive's full strength (Olaf's Berserker Rage: full at missing_cap missing).
     double missingFrac() const {
         return maxHp_ > 0 ? std::clamp((1.0 - myHp_ / maxHp_) / FXOR("missing_cap", 0.7), 0.0, 1.0) : 0.0;
+    }
+    // Overlord's Bloodmail's Retribution: up to ad_missing_pct more Attack Damage, full at ad_missing_at missing Health.
+    void updateRetribution() {
+        const double at = FXOR("ad_missing_at", 0.7);
+        const double frac = maxHp_ > 0 ? std::clamp((1.0 - myHp_ / maxHp_) / at, 0.0, 1.0) : 0.0;
+        const double want = FX("ad_missing_pct") * frac * (ad_ - retributionAd_);
+        ad_ += want - retributionAd_;
+        bonusAd_ += want - retributionAd_;
+        retributionAd_ = want;
     }
     void updateAs() {
         const double raw = (ch_.as + ch_.asRatio * (bonusAs_ + tempAs_ + chargedAs() + msToAs_ * effMs() +
@@ -5395,6 +5406,13 @@ private:
             deal(e, attackRaw * (FX("crit_bonus_magic") + FX("crit_bonus_magic_per_ap") * ap_), DamageType::Magic,
                  SrcPassive);
         if (barrageTrue > 0) deal(e, barrageTrue * attackRaw, DamageType::True, SrcItems);
+        if (!openerUsed_) {  // the fight's first attack, after walking in unseen at full Momentum
+            openerUsed_ = true;
+            const double ship = FX("shipwreck_flat") + FX("shipwreck_base_ad") * baseAd_;  // Dead Man's Plate
+            if (ship > 0) deal(e, ship, DamageType::Physical, SrcItems);
+            const double night = FX("nightstalker_leth") * lethality_;  // Umbral Glaive
+            if (night > 0) deal(e, night, DamageType::True, SrcItems);
+        }
         if (formOn() && FX("form_onhit_magic") > 0) {  // Elise's Spider Form: bonus magic damage and a heal
             deal(e, FX("form_onhit_magic") + FX("form_onhit_magic_ap") * ap_, DamageType::Magic, SrcR);
             heal((FX("form_onhit_heal") + FX("form_onhit_heal_ap") * ap_) * hsp_);
@@ -7542,6 +7560,7 @@ bool Fight::step() {
             }
             castingR_ = a.slot == 'R';
             blinkDagger_ = daggerFor(a);
+            if (FX("ad_missing_pct") > 0) updateRetribution();
             if (primary_ >= 0) castAbility(i, ct);
             castingR_ = false;
             castStack_[i] = {stackUid_, stackCount_};  // the stacks it used up
@@ -7673,6 +7692,7 @@ bool Fight::step() {
         // An attack winds up before it lands and can't be mixed with a cast; once it fires,
         // the rest of the attack timer is free for casting (or walking).
         if (FX("as_missing") > 0) updateAs();  // attack speed that grows as Health drops
+        if (FX("ad_missing_pct") > 0) updateRetribution();
         // An attack that spends a stored charge is faster (Boom and the Bass: +200% attack speed on it).
         double chargeAs = 0;
         for (const auto& tr : trigs_)

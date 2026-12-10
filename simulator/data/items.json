@@ -1186,7 +1186,9 @@
     "hp": 550
    },
    "effects": {
-    "ad_per_bonus_hp": 0.025
+    "ad_per_bonus_hp": 0.025,
+    "ad_missing_pct": 0.1,
+    "ad_missing_at": 0.7
    },
    "confidence": "approx",
    "destiny": {
@@ -1341,7 +1343,10 @@
     "ah": 15,
     "lethality": 18
    },
-   "effects": {},
+   "effects": {
+    "nightstalker_leth": 3,
+    "nightstalker_leth~ranged": 2
+   },
    "confidence": "verified",
    "destiny": {
     "ad": 2.0,
@@ -2205,7 +2210,9 @@
     "armor": 55
    },
    "effects": {
-    "ms_pct": 0.04
+    "ms_pct": 0.04,
+    "shipwreck_flat": 40,
+    "shipwreck_base_ad": 1
    },
    "confidence": "verified",
    "destiny": {
