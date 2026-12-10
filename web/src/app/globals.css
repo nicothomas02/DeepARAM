@@ -6762,9 +6762,10 @@ html[data-view="simple"] [data-detailed] {
 }
 .checks-gap-champ {
   display: inline-flex;
+  flex: 0 1 auto;
   align-items: center;
   gap: 0.5rem;
-  min-width: 0;
+  min-width: 6.5rem;
   color: inherit;
   text-decoration: none;
 }
@@ -6780,6 +6781,8 @@ html[data-view="simple"] [data-detailed] {
 }
 .checks-gap-augs {
   display: flex;
+  flex: 1 1 0;
+  min-width: 0;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 0.2rem;
@@ -7879,6 +7882,10 @@ html[data-view="detailed"] .wr-ci {
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
   }
+}
+/* A folded part stays hidden even where its own rule sets a display (figures, the accuracy grid). */
+.research-study > [hidden] {
+  display: none !important;
 }
 .research-study > h3.fold-h {
   margin-bottom: 0.3rem;
