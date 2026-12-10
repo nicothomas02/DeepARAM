@@ -44,6 +44,9 @@ export function useBotCheck() {
       widget.current = window.turnstile.render(box.current, {
         sitekey: cfg.siteKey,
         appearance: "interaction-only",
+        // The site's theme (html data-theme, set before paint), else the system's (round 3 sweep, 2026-12-07: the
+        // box showed light on the dark Sign in page).
+        theme: document.documentElement.dataset.theme === "light" ? "light" : document.documentElement.dataset.theme === "dark" ? "dark" : "auto",
         callback: (t: string) => setToken(t),
         "expired-callback": () => setToken(""),
       });

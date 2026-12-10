@@ -15,7 +15,7 @@ import WinRateChart from "@/components/WinRateChart";
 import WinRate, { Sampled } from "@/components/WinRate";
 import DeepScore from "@/components/DeepScore";
 import { BUILD_DEEPSCORE_HELP, FIT, ITEM_DEEPSCORE_HELP } from "@/lib/deepscore";
-import FewPlayers from "@/components/champion/FewPlayers";
+import { FewPickRate } from "@/components/champion/FewPlayers";
 import CloseCall from "@/components/champion/CloseCall";
 import AvoidTag from "@/components/champion/AvoidTag";
 import { tierOfScore } from "@/lib/deepscore-scale";
@@ -288,7 +288,7 @@ export async function generateMetadata({
 }
 
 // The section links, in page order.
-// What a player checks mid-match comes first; stats and graphs follow, and More details sits last.
+// What a player checks mid-match comes first; stats and graphs follow, with base stats last.
 // One link per section, named for what a player looks for (Nico, 2026-11-20: "Builds" hid the items).
 const SPOTS = [
   { id: "augments", label: "Augments" },
@@ -299,7 +299,6 @@ const SPOTS = [
   { id: "teammates", label: "Teammates" },
   { id: "playstyle", label: "Playstyle" },
   { id: "performance", label: "Stats" },
-  { id: "details", label: "More details" },
 ];
 
 /** D tier on the DeepScore scale; spell pairs there get the Avoid tag (AvoidTag.tsx). */
@@ -325,14 +324,21 @@ function Spells({ r }: { r: SpellRow }) {
 }
 
 /** Win rate, pick rate and win rate boost, or just pick rate and games for estimated spells. */
-function SpellCells({ r }: { r: SpellRow }) {
+// A rare leading pair: its pick rate in amber with the reason on hover or tap, in place of a "Few players" tag
+// (round 3 sweep, 2026-12-07: the tag squeezed the spell icons into a 3-line row).
+function SpellCells({ r, few }: { r: SpellRow; few?: React.ComponentProps<typeof FewPickRate> }) {
+  const pick = few ? <FewPickRate {...few} /> : pct(r.pickRate);
   return r.estimated ? (
     <>
-      <Cell value={pct(r.pickRate)} label="Pick rate" />
+      <Cell value={pick} label="Pick rate" />
       <Cell value={r.games.toLocaleString("en-US")} label="Games" />
     </>
   ) : (
-    <RatedCells r={r} />
+    <>
+      <Cell value={<WinRate p={r.winRate} n={r.games} />} label="Win rate" />
+      <Cell value={pick} label="Pick rate" />
+      <Cell value={signed(r.lift)} label="Win rate boost" tone={tone(r.lift)} />
+    </>
   );
 }
 
@@ -1525,14 +1531,20 @@ export default async function ChampionPage({
                       key={i}
                       rank={i + 1}
                       cols={spellsEstimated ? 2 : 3}
-                      cells={<SpellCells r={r} />}
+                      cells={
+                        <SpellCells
+                          r={r}
+                          few={
+                            (i === 0 ? fewPlayersSpell(r, spells, 0.25, true) : fewPlayersSpell(r, spells))
+                              ? { text: pct(r.pickRate), spellPickRate: r.pickRate, spellFlash: i === 0 && r.spells.some((x) => x.id === FLASH), ...spellWhyOf(r) }
+                              : undefined
+                          }
+                        />
+                      }
                       className="cp-spell-row"
                       pick={i === 0}
                     >
                       <Spells r={r} />
-                      {(i === 0 ? fewPlayersSpell(r, spells, 0.25, true) : fewPlayersSpell(r, spells)) && (
-                        <FewPlayers spellPickRate={r.pickRate} spellFlash={i === 0 && r.spells.some((x) => x.id === FLASH)} {...spellWhyOf(r)} />
-                      )}
                       {i === 0 && !spellsEstimated && closeCall(spells) && <CloseCall />}
                       {!r.estimated && isDTier((r as { deepScore?: number }).deepScore) && <AvoidTag />}
                     </Row>
@@ -1878,17 +1890,10 @@ export default async function ChampionPage({
             champions={champList()}
           />
 
-          <h2 className="cp-group" id="details">
-            <T ns={NS}>More details</T>
-          </h2>
-          {/* The champion's title (the spark of Zaun) moved down here from the top card (Nico 2026-12-05). */}
-          {c.title && (
-            <p className="cp-sub cp-title-line">
-              <Name kind="titles" id={c.alias}>
-                {c.title.charAt(0).toUpperCase() + c.title.slice(1)}
-              </Name>
-            </p>
-          )}
+          {/* No "More details" group (round 3 sweep, 2026-12-07: it held only the title above Base stats): Mayhem
+              changes and Base stats close the Stats group; #details still lands here. The champion's title (the
+              spark of Zaun) stays down here, where Nico moved it from the top card on 2026-12-05. */}
+          <span id="details" aria-hidden="true" />
           {/* Builds by style left (Nico 2026-12-06: "repetitive"): each build tab already shows its style's DeepScore,
               made from the same win rate boost, and its share of games, and the tab's Full build its win rate. */}
           <MayhemChanges
@@ -1897,6 +1902,13 @@ export default async function ChampionPage({
             changes={p.changes}
             modifiers={p.modifiers}
           />
+          {c.title && (
+            <p className="cp-sub cp-title-line">
+              <Name kind="titles" id={c.alias}>
+                {c.title.charAt(0).toUpperCase() + c.title.slice(1)}
+              </Name>
+            </p>
+          )}
           {p.stats && (
             <Fold section="details" titles={["Base stats"]}>
               <BaseStatsTable stats={p.stats} />

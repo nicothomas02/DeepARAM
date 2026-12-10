@@ -18,5 +18,7 @@
  "+{n} more": "ほか{n}件",
  "On paper": "理論上",
  "In game": "ゲーム内",
- "How to test": "試し方"
+ "How to test": "試し方",
+ "Missing augments": "出ないオーグメント",
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "これらのオーグメントはほぼすべてのチャンピオンに出ますが、下の各チャンピオンはよく選ばれているのに、表示されたものを取った記録がありません。プレイしてオーグメントの候補を確認してください。一度も出なければRiotがそのチャンピオンから外しています。意図的に見えなければ報告する価値があります。"
 }

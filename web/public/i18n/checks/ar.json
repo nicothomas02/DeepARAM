@@ -18,5 +18,7 @@
  "+{n} more": "+{n} أخرى",
  "On paper": "على الورق",
  "In game": "في المباراة",
- "How to test": "كيف تختبره"
+ "How to test": "كيف تختبره",
+ "Missing augments": "تعزيزات مفقودة",
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "يحصل كل الأبطال تقريبًا على هذه التعزيزات، لكن كل بطل أدناه يُختار كثيرًا ولم يُشاهد قط وهو يأخذ التعزيزات الظاهرة. العب به وراقب خيارات التعزيز: إن لم يظهر أحدها أبدًا فقد استبعدته Riot لهذا البطل، وإن لم يبدُ ذلك مقصودًا فيستحق الإبلاغ."
 }

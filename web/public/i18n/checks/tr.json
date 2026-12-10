@@ -18,5 +18,7 @@
  "+{n} more": "+{n} daha",
  "On paper": "Kâğıt üzerinde",
  "In game": "Oyunda",
- "How to test": "Nasıl denenir"
+ "How to test": "Nasıl denenir",
+ "Missing augments": "Eksik güçlendirmeler",
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Neredeyse her şampiyon bu güçlendirmeleri alıyor, ama aşağıdaki her şampiyon sık seçildiği hâlde gösterilenleri alırken hiç görülmedi. Onu oyna ve güçlendirme seçeneklerine bak: biri hiç çıkmıyorsa Riot onu o şampiyon için çıkarmıştır, bilerek yapılmış gibi görünmüyorsa bildirmeye değer."
 }

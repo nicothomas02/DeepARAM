@@ -228,3 +228,19 @@ footer { max-width: 70ch; padding-inline: 4px; }
   .touch-only { display: inline; }
   .mouse-only { display: none; }
 }
+
+/* Calculator pickers (picker.js): a search box over a long list, and on phones an icon grid with the touched icon's
+   name under it (round 3 sweep, 2026-12-07). Desktop keeps the named list. */
+.picker-search { display: block; width: 100%; margin: 0 0 6px; }
+.picker-search[hidden] { display: none; }
+.pick[hidden] { display: none; }
+.picker-name { min-height: 1.4em; margin: 4px 0 0; }
+@media (min-width: 601px) {
+  .picker-name { display: none; }
+}
+@media (max-width: 600px) {
+  .picker { grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 4px; }
+  .pick { position: relative; justify-content: center; padding: 4px; }
+  .pick > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .pick img { width: 34px; height: 34px; }
+}
