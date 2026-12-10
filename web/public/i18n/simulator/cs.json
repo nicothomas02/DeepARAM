@@ -335,5 +335,8 @@
  "Fight to the ace": "Bojovat až do ace",
  "Both": "Oba",
  "Sound": "Zvuk",
- "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Vypnuto: tým může ustoupit dřív, než padne celý. Jinak tento tým bojuje, dokud nepadne celý."
+ "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Vypnuto: tým může ustoupit dřív, než padne celý. Jinak tento tým bojuje, dokud nepadne celý.",
+ "vs {n} champions": "proti {n} šampionům",
+ "Show all": "Zobrazit vše",
+ "Show less": "Zobrazit méně"
 }

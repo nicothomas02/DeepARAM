@@ -125,6 +125,16 @@ const nextConfig: NextConfig = {
         { source: "/items", destination: "/tier-list?tab=items", permanent: true },
         // The build tools (Build Editor, Team Builder) were removed; their addresses open the Tier List.
         ...["/builds", "/builder", "/synergy"].map((source) => ({ source, destination: "/tier-list", permanent: true })),
+        // The Simulator's Tuning and Accuracy tabs are Methodology > Research studies now (Nico, 2026-12-07).
+        ...[
+          ["tuning", "simulator-tuning"],
+          ["accuracy", "simulator-accuracy"],
+        ].map(([tab, study]) => ({
+          source: "/simulator",
+          has: [{ type: "query" as const, key: "tab", value: tab }],
+          destination: `/methodology?tab=research#${study}`,
+          permanent: true,
+        })),
         // Infinite Ryze is a Calculators tab now (it was a Kitchen tab, and a Simulator tab before that).
         { source: "/simulator/infinite-ryze", destination: "/calculators?tab=infinite-ryze", permanent: true },
         ...["/simulator", "/kitchen"].map((source) => ({

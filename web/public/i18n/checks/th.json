@@ -18,5 +18,7 @@
  "+{n} more": "อีก {n}",
  "On paper": "บนกระดาษ",
  "In game": "ในเกม",
- "How to test": "วิธีทดสอบ"
+ "How to test": "วิธีทดสอบ",
+ "Missing augments": "ออคเมนต์ที่หายไป",
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "แชมเปี้ยนแทบทุกตัวได้ออคเมนต์เหล่านี้ แต่แชมเปี้ยนแต่ละตัวด้านล่างถูกเลือกบ่อยและไม่เคยถูกพบว่าเลือกออคเมนต์ที่แสดง ลองเล่นแล้วดูตัวเลือกออคเมนต์: ถ้าตัวใดไม่เคยขึ้นเลย แปลว่า Riot ตัดออกสำหรับแชมเปี้ยนนั้น และถ้าดูไม่ใช่ความตั้งใจ ก็ควรรายงาน"
 }

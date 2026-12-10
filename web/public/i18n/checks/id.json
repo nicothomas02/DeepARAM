@@ -18,5 +18,7 @@
  "+{n} more": "+{n} lagi",
  "On paper": "Di atas kertas",
  "In game": "Di game",
- "How to test": "Cara menguji"
+ "How to test": "Cara menguji",
+ "Missing augments": "Augment yang hilang",
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Hampir semua champion bisa mendapat augment ini, tapi setiap champion di bawah sering dipilih dan belum pernah terlihat mengambil augment yang ditampilkan. Mainkan dan perhatikan pilihan augment-mu: kalau salah satunya tidak pernah muncul, Riot mengecualikannya untuk champion itu, dan kalau itu tidak terlihat disengaja, layak dilaporkan."
 }

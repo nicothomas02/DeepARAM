@@ -335,5 +335,8 @@
  "Fight to the ace": "全滅まで戦う",
  "Both": "両方",
  "Sound": "サウンド",
- "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "オフ：チームは全滅する前に撤退することがあります。それ以外では、そのチームは全滅するまで戦い続けます。"
+ "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "オフ：チームは全滅する前に撤退することがあります。それ以外では、そのチームは全滅するまで戦い続けます。",
+ "vs {n} champions": "{n}体のチャンピオンと対戦",
+ "Show all": "すべて表示",
+ "Show less": "表示を減らす"
 }
