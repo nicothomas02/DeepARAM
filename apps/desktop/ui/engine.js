@@ -167,6 +167,7 @@ var DeepEngine = (() => {
     picksLeft: () => picksLeft,
     plan: () => plan,
     rankAugments: () => rankAugments,
+    realClearlyBetter: () => realClearlyBetter,
     regularLeft: () => regularLeft,
     rerollAdvice: () => rerollAdvice,
     rerolledBetween: () => rerolledBetween,
@@ -35493,6 +35494,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     weakBestNow: { source: "assumption", on: true, why: "rerollOrder holds the best card's reroll until the other cards have used theirs, so on a weak screen the best card shows Take first and Reroll only at the end. When the best card sits below this champion's average draw at its tier by the minimum gain (rerollMinGain) after its burn (rerollBurn), it says Reroll at once: judged by the score gap to the pool, not by rank. Not on the last screen. Replay of Nico's 38 games (Dec 7-10, 132 screens): the app called the weak best card's reroll at the end on 14 of 18 screens under 50 DeepScore; Nico took a weak best card before rerolling the others once. Nico approved 2026-12-10 ('gamble the best card sooner', 'value each augment's score rather than ranking'). Estimated." },
     rerollAll: { source: "game data", on: true, why: "Every card you won't take gets Reroll: each card can be rerolled once (wiki) and you keep the best card either way, so a reroll of any other card can only help this screen (expected best of the screen never drops; rerollBurn charges what the drawn card burns from later screens). The best card gets Reroll only when the average reroll at its rarity beats it by the minimum gain, else Take. Nico 2026-11-27: use all rerolls possible unless rerolling a good augment is estimated to be worse." },
     pairCritFit: { source: "data", on: true, why: "A crit item from a measured augment -> item pattern (augmentItems: Jeweled Gauntlet -> Infinity Edge) needs the crit style among the champion's own buys (critShare at least 3%, kitFit's crit bar), unless ADAPt turns its AD into AP. The patterns are pooled over all champions of a damage kind: 50% of 'mixed' Jeweled Gauntlet holders build Infinity Edge, which put it in the path of 20 champions whose players almost never buy crit (Braum, Leona, Thresh, Taric, Lulu, Shen, Poppy...); in the archive 2 of 19 Gauntlet holders on those champions built it (59% on champions with 10%+ crit buys). 2026-12-07, Nico's Jeweled Gauntlet question." },
+    augmentRealGate: { source: "data", on: true, why: "Real games decide an augment's item adds, not how holders build (Nico 2026-12-10: 'For augment adds make sure data/sim back up instead of most popular'; card 2026-12-10, 'Real-games gate'). With the champion's own real lead per item (item-real-lead.json, as dataVeto; the archive's augment x item win shifts don't replicate between halves of the games, research/rule-audit/aug_win_shift.py, so the champion's lead is the real evidence until the simulator's augment shift joins it): (1) an item an augment's holders buy earlier (augmentShift) or rush (augmentRush, not the simulator's rush) gives way at Next when the item it moved behind leads it by more than twice their combined standard error; (2) an item a lean-in augment adds takes its core place without the holders' early bar (augmentItemsEarly) when it leads the planned next item that way; (3) kitFit's own-builds and damage-type lists give way to the real lead where the item has one (300+ games on the champion): not clearly below the champion's average item passes, clearly below fails; mana, Tear and ranged-only facts stay. Exempt: converter style switches (converterItems, converterTiming: converterRealFlip has its own real check), Upgrade augments, quests, Weapon of Destiny and items with no real row (Mayhem-only, augment-unlocked). Replay of 37,596 archived moments (research/rule-audit/aug_real_gate.py): players who bought the gate's pick won +11.7 +- 4.8 pts more than those who bought augmentItemsEarly's, +11.0 +- 8.8 vs augmentShift's, +10.6 +- 12 vs kitFit's." },
     dataVeto: { source: "data", on: true, why: "Real data first (Nico 2026-12-10: 'prioritize data until the simulator's gap closes more'). A counter or kit swap (not an augment's: those hang on the augment held, which the champion's overall win rates can't see) gives way when the champion's own real games clearly favour the planned item it would replace: its real win lead (AramHex, shrunk by games, plus the item's measured selection offset, because counters are bought into harder games; web/src/data/item-real-lead.json from research/calibration/real_lead.py) beats the swap's by more than DATA_VETO_MARGIN points plus twice their combined standard error. Items under 300 games on the champion have no say (the swap stands). Nico's Katarina game 2026-12-08: 'Vs high health' put Lord Dominik's (-5.0 on Katarina) in Terminus's place (+2.3)." },
     swapsInPath: { source: "data", on: true, why: "A swap goes into the path itself, so Next and the parts to buy follow it: the item it clashes or substitutes with (or the last open one) drops out, and the swap takes the legendary slot its buyers usually buy it in (median slot, all champions, 30+ buyers in the archive's purchase timelines, all ten players), the items between it and the dropped one shifting a place. Already past that slot, it is the next buy. Nico asked for it 2026-11-28 (replace in the path, or push the rest back, whichever the reason supports)." },
     swapOwnAugment: { source: "data", on: true, why: `swapKeepsPulled keeps an open item another augment you took calls for; the swap's own augment calling for it counts only when that item is a confirmed pair of the augment (data/augment-items.json) that more holders follow than the swap, or an augment's weaker item blocks its strongest one. Practice game self-play 2026-11-30: Leona, Shen and Rell with Armored Impact kept Jak'Sho (one of Armored Impact's lean-in items) and Thornmail (its confirmed pair, 64% of holders vs 30%) stayed an option in 129 of 319 moments; Nico 2026-11-29: "Armored impact makes sense with thornmail".` },
@@ -36810,13 +36812,16 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const r = row?.[String(ownedId(id))];
     return r ? { score: r[0], se: r[1] } : null;
   }
-  function scoreBeats(champ, a, b) {
+  function scoreBeats(champ, a, b, margin = DATA_VETO_MARGIN) {
     const x = itemScore(champ, a), y = itemScore(champ, b);
     if (!x || !y) return false;
-    return x.score - y.score > DATA_VETO_MARGIN + 2 * Math.sqrt(x.se * x.se + y.se * y.se);
+    return x.score - y.score > margin + 2 * Math.sqrt(x.se * x.se + y.se * y.se);
   }
   function dataVeto(champ, id, planned) {
     return RULES.dataVeto.on && scoreBeats(champ, planned, id);
+  }
+  function realClearlyBetter(champ, a, b) {
+    return RULES.augmentRealGate.on && scoreBeats(champ, a, b, 0);
   }
   var PEN_STAT = { 3135: 2, 3137: 2, 8010: 2, 3036: 1, 3033: 1, 6694: 1, 3302: 1, 3071: 1 };
   var BREAKPOINT_ITEM_IDS = [.../* @__PURE__ */ new Set([...BP_ITEMS.map(([id]) => id), ...Object.keys(PEN_STAT).map(Number)])];
@@ -37272,13 +37277,17 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const noMana = !!k?.manaless?.some((a) => champKey(a) === champKey(game.champ));
     const melee = !!k?.melee?.some((a) => champKey(a) === champKey(game.champ));
     const needsMana = (i) => (k?.recipes[ownedId(i)]?.[2] ?? []).includes(TEAR_OF_THE_GODDESS);
-    const kitFit = (i) => {
+    const kitFit = (i, realOk = true) => {
       if (!RULES.kitFit.on || !k) return true;
       const t = k.items[String(i)] ?? [];
       if (noMana && needsMana(i)) return false;
       if (ownIds.has(ownedId(i))) return true;
       if (noMana && t.includes("mana")) return false;
       if (melee && t.includes("ranged")) return false;
+      if (RULES.augmentRealGate.on && realOk && !taken.some((a) => TO_AP.has(a) || TO_AD.has(a) || CONVERTERS[String(a)])) {
+        const r = itemScore(game.champ, i);
+        if (r) return r.score + 2 * r.se >= 0;
+      }
       const cs = champ0?.critShare ?? champ0?.styleShare?.crit;
       const onhitFit = t.includes("onhit") && (champ0?.styleShare?.onhit ?? 0) >= TYPE_MIN;
       if (t.includes("crit") && cs !== void 0 && cs < TYPE_MIN && !onhitFit && !taken.some((a) => CRIT_AUGMENTS.has(a))) return false;
@@ -37362,6 +37371,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const mainStyle = [...champ0?.builds ?? []].sort((x, y) => y.share - x.share)[0]?.style;
       const tankBuild = RULES.tankConverter.on && (mainStyle === "tank" || !build.slice(0, coreLen).some((it) => pure(itemId(it.icon))));
       const tankSkip = (i) => tankBuild && !!pure(i) && !ownIds.has(ownedId(i));
+      const baseNext2 = build.map((it) => itemId(it.icon)).find((i) => !owned.has(i) && !owned.has(ownedId(i)) && !bootIds.has(i) && (k.recipes[String(i)]?.[1] ?? 0) >= 2e3);
       for (const a of taken) {
         const cv = (RULES.converterItems.on ? CONVERTERS[String(a)] : void 0) ?? lean(a);
         if (!cv?.on || cv.champs === "ap" && !magic || cv.champs === "ad" && magic) continue;
@@ -37373,6 +37383,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           if (!!v && rushPass(a, i, v)) return true;
           if (RULES.simConverterSlot.on && SIM_SLOT_AUGMENTS.has(a) && typeof convPays(a, i) === "number") {
             applied("simConverterSlot");
+            return true;
+          }
+          if (!CONVERTERS[String(a)] && baseNext2 !== void 0 && realClearlyBetter(game.champ, i, baseNext2)) {
+            applied("augmentRealGate");
             return true;
           }
           return false;
@@ -37570,6 +37584,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       timing.push({ item: next[idx], because });
       next = [next[idx], ...next.filter((_, i) => i !== idx)];
     };
+    const nextBase0 = next[0];
     if (RULES.destinyFirst.on && taken.includes(WEAPON_OF_DESTINY) && !finished && champ?.destiny) {
       const idx = next.findIndex((it) => itemId(it.icon) === itemId(champ.destiny.icon));
       if (idx >= 0) {
@@ -37621,6 +37636,17 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       });
       if (sorted.some((it, i) => it !== rest0[i])) applied("augmentShift");
       next = [...fixed, ...sorted];
+    }
+    if (RULES.augmentRealGate.on && next.length > 1 && nextBase0 && next[0] !== nextBase0) {
+      const moved = next[0];
+      const byPull = softTimed.has(moved) || rushed.some((r) => !r.sim && !UPGRADES[r.by] && itemId(r.item.icon) === itemId(moved.icon));
+      const idx = next.indexOf(nextBase0);
+      if (byPull && idx > 0 && realClearlyBetter(game.champ, itemId(nextBase0.icon), itemId(moved.icon))) {
+        next = [nextBase0, ...next.filter((_, i) => i !== idx)];
+        const t = timing.findIndex((x) => x.item === moved);
+        if (t >= 0) timing.splice(t, 1);
+        applied("augmentRealGate");
+      }
     }
     for (const [it, at] of convSlot) {
       const moved = placeAfter(next, it, at - 1 - finished, (x) => !bootIds.has(itemId(x.icon)));

@@ -52,14 +52,16 @@ std::optional<std::pair<double, double>> item_score(const std::string& champ, do
   if (!r.truthy()) return std::nullopt;
   return std::make_pair(r.get(0).num(), r.get(1).num());
 }
-/** scoreBeats (TS): `a` beats `b` by more than DATA_VETO_MARGIN plus twice their combined error. */
-bool score_beats(const std::string& champ, double a, double b) {
+/** scoreBeats (TS): `a` beats `b` by more than `margin` (default DATA_VETO_MARGIN) plus twice their combined error. */
+bool score_beats(const std::string& champ, double a, double b, double margin = DATA_VETO_MARGIN) {
   const auto x = item_score(champ, a), y = item_score(champ, b);
   if (!x || !y) return false;
-  return x->first - y->first > DATA_VETO_MARGIN + 2 * std::sqrt(x->second * x->second + y->second * y->second);
+  return x->first - y->first > margin + 2 * std::sqrt(x->second * x->second + y->second * y->second);
 }
 /** dataVeto (TS dataVeto): the champion's own real games clearly favour `planned` over the swap `id`. */
 bool data_veto(const std::string& champ, double id, double planned) { return rule("dataVeto") && score_beats(champ, planned, id); }
+/** augmentRealGate (TS): real games clearly favour item `a` over `b` (scoreBeats with no extra margin). */
+bool real_clearly_better(const std::string& champ, double a, double b) { return rule("augmentRealGate") && score_beats(champ, a, b, 0); }
 /** String(v) */
 std::string sv(const Val& v) { return js::to_string(v); }
 bool same(const Val& a, const Val& b) { return js::strict_eq(a, b); }
@@ -535,13 +537,22 @@ struct PlanRun {
     // (k?.recipes[ownedId(i)]?.[2] ?? []).includes(TEAR_OF_THE_GODDESS)
     return val_includes(recipe(owned_id(i)).get(2), TEAR_OF_THE_GODDESS);
   }
-  bool kit_fit(double i) const {
+  bool kit_fit(double i, bool realOk = true) const {
     if (!rule("kitFit") || !k.truthy()) return true;
     const Val t = tags(i);
     if (noMana && needs_mana(i)) return false;
     if (ownIds.has(owned_id(i))) return true;
     if (noMana && has_str(t, "mana")) return false;
     if (melee && has_str(t, "ranged")) return false;
+    // augmentRealGate (3): where the champion's real games have a row for the item, they decide (not with a converter held)
+    if (rule("augmentRealGate") && realOk) {
+      bool conv = false;
+      for (double a : taken) if (TO_AP.has(a) || TO_AD.has(a) || CONVERTERS().get(a).truthy()) { conv = true; break; }
+      if (!conv) {
+        const auto r = item_score(gkey, i);
+        if (r) return r->first + 2 * r->second >= 0;
+      }
+    }
     const Val cs = js::coalesce(champ0.get("critShare"), champ0.get("styleShare").get("crit"));
     const bool onhitFit = has_str(t, "onhit") && champ0.get("styleShare").get("onhit").num_or(0) >= TYPE_MIN;
     if (has_str(t, "crit") && !cs.is_undef() && cs.num() < TYPE_MIN && !onhitFit && !any_taken(CRIT_AUGMENTS)) return false;
@@ -1541,6 +1552,12 @@ void PlanRun::converters() {
     tankBuild = str_eq(mainStyle, "tank") || !anyTyped;
   }
   auto tankSkip = [&](double i) { return tankBuild && !pure(i).empty() && !ownIds.has(owned_id(i)); };
+  // augmentRealGate (2): the planned next legendary, before any augment add (-1: none)
+  double baseNext = -1;
+  for (const Val& it : build) {
+    const double i = iid(it);
+    if (!owned.has(i) && !owned.has(owned_id(i)) && !bootIds.has(i) && recipe(i).get(1).num_or(0) >= 2000) { baseNext = i; break; }
+  }
   for (double a : taken) {
     // (RULES.converterItems.on ? CONVERTERS[String(a)] : undefined) ?? lean(a)
     const Val c0 = rule("converterItems") ? CONVERTERS().get(a) : Val();
@@ -1562,6 +1579,8 @@ void PlanRun::converters() {
       if (v.truthy() && rush_pass(a, i, v)) return true;
       // simConverterSlot: for the augments Nico chose to time by the simulator, its slot (past the noise bar) counts as early
       if (rule("simConverterSlot") && (a == ADAPT || a == NO_MANA_NO_PROBLEM) && conv_pays(a, i).is_num()) { applied("simConverterSlot"); return true; }
+      // augmentRealGate (2): a lean-in augment's item that clearly leads the planned next item in real games
+      if (!CONVERTERS().get(a).truthy() && baseNext >= 0 && real_clearly_better(gkey, i, baseNext)) { applied("augmentRealGate"); return true; }
       return false;
     };
     // converterTiming: only an item the simulator says the augment re-prices on this champion (no row: as before)
@@ -1951,6 +1970,8 @@ void PlanRun::next_order() {
 }
 
 void PlanRun::next_timing() {
+  // augmentRealGate (1): Next before any augment-aware timing
+  const Val nextBase0 = next.empty() ? Val() : next[0];
   // Augment-aware timing: Weapon of Destiny makes the first legendary its weapon
   if (rule("destinyFirst") && taken_has(WEAPON_OF_DESTINY) && !finished && champ.get("destiny").truthy()) {
     const double did = iid(champ.get("destiny"));
@@ -2023,6 +2044,21 @@ void PlanRun::next_timing() {
     if (differs(sorted, rest0)) applied("augmentShift");
     next = fixed;
     next.insert(next.end(), sorted.begin(), sorted.end());
+  }
+  // augmentRealGate (1): an item the holders' pull or rush (not the simulator's, not an Upgrade's) moved to Next gives
+  // way to the item it moved ahead of when real games clearly favour that one
+  if (rule("augmentRealGate") && next.size() > 1 && nextBase0.truthy() && !same(next[0], nextBase0)) {
+    const Val moved = next[0];
+    bool byPull = softTimed.has(moved);
+    for (const auto& r : rushed) if (!r.sim && !UPGRADES().find(r.by) && iid(r.item) == iid(moved)) { byPull = true; break; }
+    const double idx = ref_index(next, nextBase0);
+    if (byPull && idx > 0 && real_clearly_better(gkey, iid(nextBase0), iid(moved))) {
+      Arr n2{nextBase0};
+      for (size_t i = 0; i < next.size(); ++i) if (static_cast<double>(i) != idx) n2.push_back(next[i]);
+      next = std::move(n2);
+      for (size_t t = 0; t < timing.size(); ++t) if (same(timing[t].get("item"), moved)) { timing.erase(timing.begin() + static_cast<long>(t)); break; }
+      applied("augmentRealGate");
+    }
   }
 }
 

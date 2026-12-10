@@ -79,7 +79,7 @@ import {
   minutesLeft,
   consumablePick,
   CONVERTER_TIMING,
-  CONVERTER_FLIPS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto } from "@/lib/engine/build-engine";
+  CONVERTER_FLIPS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 
 const icon = (id: number) => `/icons/items/${220000 + id}.png`;
@@ -462,6 +462,9 @@ describe("build engine", () => {
     expect(shift.length).toBeGreaterThan(0);
     const [aug, id] = shift[0];
     const k2 = { ...kinds, items: { ...kinds.items, [String(id)]: ["ad"] }, recipes: { ...kinds.recipes, [String(id)]: [`#${id}`, 3000, []] } } as Kinds;
+    // the rush itself, on an item retyped for the test: the real-games gate is tested on its own (augmentRealGate)
+    RULES.augmentRealGate.on = false;
+    try {
     // ownAugmentRush: the champion's own players build it (1,000+ games); without that, no rush
     const mine = { ...champ, bought: [[id, 5000]] as [number, number][] };
     expect(plan({ champ, kinds: k2, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
@@ -485,6 +488,7 @@ describe("build engine", () => {
     expect(plan({ champ: mine, kinds: k5, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
     expect(plan({ champ: listed, kinds: k5, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).toContain("augmentRush");
     expect(plan({ champ: listed, kinds: k4, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
+    } finally { RULES.augmentRealGate.on = true; }
   });
 
   it("Upgrade Sheen makes the Spellblade item Next where the simulator times it earlier (upgradeTiming)", async () => {
@@ -769,7 +773,10 @@ describe("build engine", () => {
       // Lich Brain holders finish Riftmaker more but not earlier (early z -0.3): it isn't pushed into the core
       // (it was until 2026-11-28; Nico: no item enters the path unless it improves the build at that point)
       expect(p.path.slice(0, p.coreLen).map((x) => itemId(x.icon))).not.toContain(4633);
-      expect(p.rules).toContain("augmentItemsEarly");
+      // held back by the holders' early bar, or (augmentRealGate) by the champion's own real games where Riftmaker is
+      // clearly below its average item (Lux: -1.7 +- 0.5)
+      const rift = itemScore(id, 4633);
+      expect(p.rules.includes("augmentItemsEarly") || (!!rift && rift.score + 2 * rift.se < 0)).toBe(true);
     }
     // pairs that did clearly worse are out of every pull
     for (const [a, v] of Object.entries(LEAN_IN)) for (const i of v.blocked) expect(AUGMENT_SHIFT[a]?.[String(i)]).toBeUndefined();
@@ -1216,6 +1223,17 @@ describe("build engine", () => {
     const p = plan({ champ: c, kinds, picks, fit, game: game([]), taken: [] });
     expect(new Set(ids(p.path)).size).toBe(p.path.length);
     expect(ids(p.path)).toEqual([3006, 3031, 3046, 3036, 3094, 6333]);
+  });
+
+  it("real games decide augment item adds where the champion has a row (augmentRealGate, Nico's card 2026-12-10)", () => {
+    // Katarina: Terminus (+2.3) clearly beats Lord Dominik's (-5.0) in her own real games, not the other way round
+    expect(realClearlyBetter("Katarina", 3302, 3036)).toBe(true);
+    expect(realClearlyBetter("Katarina", 3036, 3302)).toBe(false);
+    // no row (under 300 games, or no such item): no say
+    expect(realClearlyBetter("Katarina", 999999, 3302)).toBe(false);
+    expect(itemScore("No Such Champion", 3302)).toBeNull();
+    RULES.augmentRealGate.on = false;
+    try { expect(realClearlyBetter("Katarina", 3302, 3036)).toBe(false); } finally { RULES.augmentRealGate.on = true; }
   });
 
   it("a counter swap gives way where the champion's own real games clearly favour the item it replaces (dataVeto, Nico 2026-12-10)", () => {
