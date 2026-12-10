@@ -177,7 +177,9 @@ class Logs {
 
  private:
   static constexpr std::uintmax_t kCap = 5u << 20;
-  static constexpr size_t kKeep = 30;
+  // game folders kept before the oldest is deleted: 30 lost Dec 7 games before they were reviewed, so keep about two
+  // weeks of play (Nico plays ~15 a day)
+  static constexpr size_t kKeep = 200;
   std::mutex mu_;
   std::string game_;
 };
