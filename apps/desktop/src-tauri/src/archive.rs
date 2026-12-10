@@ -52,6 +52,7 @@ pub fn watch(app: AppHandle) {
     thread::spawn(move || {
         thread::sleep(Duration::from_secs(120));
         let mut last: Option<std::time::Instant> = None;
+        let mut last_advice: Option<std::time::Instant> = None;
         // a game ended (or the app just started) and nothing has been sent since
         let mut pending = true;
         loop {
@@ -63,6 +64,16 @@ pub fn watch(app: AppHandle) {
                     match sync(&app) {
                         Ok(ran) => pending = pending && !ran,
                         Err(e) => log(&app, &format!("archive: {e}")),
+                    }
+                }
+                if !crate::procs::running("League of Legends.exe")
+                    && last_advice.map_or(true, |t| t.elapsed() >= ADVICE_EVERY)
+                {
+                    last_advice = Some(std::time::Instant::now());
+                    match relay_advice(&app) {
+                        Ok(true) => log(&app, "advice: sent the App vs you card"),
+                        Ok(false) => {}
+                        Err(e) => log(&app, &format!("advice: {e}")),
                     }
                 }
             }
@@ -136,6 +147,45 @@ fn sgp_hosts(region: &str) -> Vec<&'static str> {
     let mut hosts: Vec<&str> = first.map(|i| SGP_HOSTS[i]).into_iter().collect();
     hosts.extend(SGP_HOSTS.iter().filter(|h| Some(**h) != first.map(|i| SGP_HOSTS[i])));
     hosts
+}
+
+/// "App vs you" (Nico 2026-12-10, "measure the app against you"): the After game workflow writes the owner's advice
+/// scorecard to the private repo after every game (tools/after_game/advice_scorecard.py); this sends it on to his
+/// account on the site (web/src/app/api/advice), signed in with the Riot client's token like the saved games, only
+/// when it changed since the last send. No Claude session involved.
+const ADVICE_SRC: &str = "https://api.github.com/repos/nicothomas02/DeepARAM-PC/contents/reviews/advice-scorecard.json";
+const ADVICE_URL: &str = "https://deeparam.com/api/advice";
+/// How often to look for a new card (the workflow writes it a few minutes after each game's logs go up).
+const ADVICE_EVERY: Duration = Duration::from_secs(10 * 60);
+
+/// Sends the newest advice scorecard to the site; Ok(true) when one was sent.
+fn relay_advice(app: &AppHandle) -> Result<bool, String> {
+    let base = app.path().app_data_dir().map_err(|e| e.to_string())?;
+    let Some(lcu) = crate::sharing::Lcu::find() else { return Ok(false) };
+    let Some(token) = gh_token() else { return Err("no GitHub sign-in (gh auth token)".into()) };
+    let agent: ureq::Agent = ureq::Agent::config_builder().timeout_global(Some(Duration::from_secs(30))).build().into();
+    let card: Value = agent
+        .get(ADVICE_SRC)
+        .header("Authorization", &format!("Bearer {token}"))
+        .header("Accept", "application/vnd.github.raw+json")
+        .header("User-Agent", "DeepARAM-app")
+        .call()
+        .map_err(|e| format!("advice card: {e}"))?
+        .body_mut()
+        .read_json()
+        .map_err(|e| format!("advice card: {e}"))?;
+    let updated = card["updated"].as_str().unwrap_or("").to_string();
+    let sent_path = base.join("advice-sent.txt");
+    if updated.is_empty() || fs::read_to_string(&sent_path).is_ok_and(|s| s.trim() == updated) {
+        return Ok(false);
+    }
+    let res = crate::sharing::send_to(&lcu, ADVICE_URL, json!({ "card": card }))
+        .map_err(|_| "advice card: the site didn't take it".to_string())?;
+    if res["saved"].as_bool() != Some(true) {
+        return Err(format!("advice card: {res}"));
+    }
+    fs::write(&sent_path, &updated).map_err(|e| e.to_string())?;
+    Ok(true)
 }
 
 /// Full timelines (every event) from Riot's match-history service, signed in with the client's own session, as the

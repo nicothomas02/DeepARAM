@@ -69,14 +69,20 @@
   .do.gold { color: var(--gold); } .do.blue { color: var(--accent); } .do .ii { width: 28px; height: 28px; }
   .cue.more { font-size: 13px; font-weight: 600; opacity: .6; }
   .rank { margin-top: 12px; } .rankh { color: var(--muted); font-size: 12px; font-weight: 600; margin-bottom: 4px; }
-  .rank ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .rank ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .rank .rk { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; opacity: .85; } .rank .ii { width: 28px; height: 28px; }
   .rank .rk .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rank .rk .nm:has(.wl) { display: flex; flex-direction: column; } .rank .rk .nmt { overflow: hidden; text-overflow: ellipsis; }
+  .rank .rk .wl { font-weight: 400; } .rank .rk .wl span { overflow: hidden; text-overflow: ellipsis; }
   .rank .tg { font-style: normal; font-size: 12px; font-weight: 700; color: var(--good); padding: 1px 8px; border-radius: 999px; background: rgb(76 201 139 / .12); }
   .rank .tg.pl { color: var(--gold); background: rgb(224 180 92 / .12); }
   .rank .rk.top { opacity: 1; color: var(--gold); font-weight: 700; } .rank b { font-size: .8em; min-width: 1.2em; text-align: center; border-radius: 50%; background: var(--raised, #1a2028); }
   .cue.gold { color: var(--gold); } .cue.blue { color: var(--accent); } .cue.green { color: var(--good); } .cue.red { color: var(--bad); }
   .cue.sm { font-size: 13px; margin-top: 2px; }
+  /* The one-line "why" (Nico 2026-12-10, idea 4): on the card that says Take and the next item only, from the score's
+     own parts; every other card and item has it as the first line of its hover. */
+  .wl { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wl .i { width: 12px; height: 12px; flex: none; } .wl span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .cue .key.inl { font-size: 17px; min-width: 28px; height: 28px; border-radius: 8px; }
   h2.now { font-size: 16px; }
   @media (min-width: 900px) { .cue { font-size: 18px; } .cue .ii { width: 24px; height: 24px; } }
@@ -758,6 +764,7 @@
   const SVG = {
     warn: '<path d="M12 3 2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
     bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" fill="currentColor"/>',
+    info: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
     swap: '<path d="M4 8h14l-4-4M20 16H6l4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
     reroll: '<path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
     check: '<path d="m4 12.5 5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -771,6 +778,8 @@
   };
   /** @param {string} n */
   const ico = (n, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${SVG[n]}</svg>`;
+  /** The one-line "why" under a recommendation (Nico 2026-12-10, idea 4). @param {string} w */
+  const whyLine = (w) => (w ? `<div class="wl">${ico("info")}<span>${esc(w)}</span></div>` : "");
   // Pentakill's empowerments come as augment ids the ranking data doesn't name (Nico 2026-11-24: not "#3172").
   /** @type {Record<number, string>} */
   const PENTA = { 3170: "HEAVY · Q", 3171: "POWER · W", 3172: "THRASH · E", 3173: "DOOM · R", 3176: "Pentakill" };
@@ -1044,12 +1053,32 @@
     const evenIds = ties.length ? [offered[0].id, ...ties] : [];
     const evenSet = new Set(evenIds.length >= 2 && offered.some((a, i) => evenIds.includes(a.id) && takes(a, i)) ? evenIds : []);
     const evenTop = Math.max(-1, ...offered.filter((a) => evenSet.has(a.id) && typeof a.score === "number").map((a) => gameDeep(d, ck, /** @type {number} */ (a.score) / 100)));
+    // Why the app scores a card where it does (Nico 2026-12-10, idea 4: "a one-line why on each recommendation"), from
+    // the score's own parts (engine rankAugments): the champion's real games, pairs with augments you hold, combo odds
+    // with a later offer, the random draw; the two biggest, in points. No new numbers, only the ones it ranked by.
+    /** @param {CompRanked | CompOffered} a @returns {string} */
+    const augWhy = (a) => {
+      if (a.conflict) return `Doesn't work with what you took`;
+      const champName = label(/** @type {CompGame} */ (game).champ);
+      const held = /** @type {any} */ (a).held ?? 0;
+      const draw = typeof /** @type {any} */ (a).draw === "number" ? /** @type {any} */ (a).draw : 0;
+      const parts = [];
+      // the champion's own part: the whole score less the pairs, combo odds and draw (thin(): no real games = projected)
+      const base = (typeof a.score === "number" ? a.score : 0) - (a.potential ?? 0) - held - draw;
+      const projected = thin(a.id)?.[0] === "Projected";
+      if (typeof a.score === "number" && Math.abs(base) >= 0.1) parts.push({ v: Math.abs(base), t: `${base > 0 ? "+" : ""}${base.toFixed(1)} pts on ${champName} ${projected ? "(projected)" : "in real games"}` });
+      if (held >= 0.1 && a.mate !== null) parts.push({ v: held, t: `+${held.toFixed(1)} pts with ${name(a.mate)}` });
+      if (a.potential >= 0.1 && a.combo !== null) parts.push({ v: a.potential, t: `+${a.potential.toFixed(1)} if ${name(a.combo)} comes later` });
+      if (Math.abs(draw) >= 0.1) parts.push({ v: Math.abs(draw), t: `${draw > 0 ? "+" : ""}${draw.toFixed(1)} for what's left to draw` });
+      return parts.sort((x, y) => y.v - x.v).slice(0, 2).map((x) => x.t).join(" · ");
+    };
     // On the offer, each card: a big badge (Take, or ≈ Take for a near tie; Reroll) and its DeepScore in this game.
     /** @param {CompOffered} a @param {number} i */
     const card = (a, i) => {
       const [tag, tone, why] = reason(a);
       const pick = tb && tb.id === a.id ? `Can't decide? This one: ${tb.why}` : "";
-      const hover = [why, pick, whatItDoes("augments", Number(a.id))].filter(Boolean).join("\n");
+      const aw = augWhy(a);
+      const hover = [aw && `Why: ${aw}`, why, pick, whatItDoes("augments", Number(a.id))].filter(Boolean).join("\n");
       // One clear call per card (Nico 2026-12-03: the reroll UI must say what to do): with the engine's per-card
       // advice, the card to take says Take and every card worth rerolling says Reroll, near ties included.
       const per = advice.cards?.[a.id];
@@ -1067,7 +1096,7 @@
       return `
       <div class="row aug card${take ? " best" : ""}" data-r="${d.augments[a.id]?.[1] ?? ""}"${hover ? ` title="${esc(hover)}"` : ""}>
         ${augIcon(a.id)}
-        <div><div class="name">${esc(name(a.id))}${pick ? ` ${ico("star")}` : ""}</div>${used}${tag ? `<div class="cue sm ${tone}">${tag}</div>` : ""}${badge}</div>
+        <div><div class="name">${esc(name(a.id))}${pick ? ` ${ico("star")}` : ""}</div>${used}${tag ? `<div class="cue sm ${tone}">${tag}</div>` : ""}${badge}${take ? whyLine(aw) : ""}</div>
         <div class="num big${even ? " even" : ""} ${gd >= 0 ? tierCls(even ? evenTop : gd) : ""}" title="${even ? `About even with the other ≈ card${evenSet.size > 2 ? "s" : ""} (within noise). ` : ""}DeepScore in this game${even ? `: ${gd}` : ""}: this champion's DeepScore with synergy, combo odds and the headliner counted">${even ? "≈" : gd >= 0 ? gd : ""}</div>
       </div>`;
     };
@@ -1077,7 +1106,8 @@
       const pick = tb && tb.id === a.id ? `Can't decide? This one: ${tb.why}` : "";
       // Transmute/Pandora's Box (transmuteDraw): the live adjustment for what's left to draw (and, Pandora's, what you hold).
       const draw = typeof a.draw === "number" ? `Random draw (estimated): ${a.draw >= 0 ? "+" : ""}${a.draw.toFixed(1)} for what's left to draw${d.augments[a.id]?.[0] === "Pandora's Box" ? " and the augments you hold" : ""}` : "";
-      const hover = [why, draw, pick, whatItDoes("augments", Number(a.id))].filter(Boolean).join("\n");
+      const aw = augWhy(a);
+      const hover = [aw && `Why: ${aw}`, why, draw, pick, whatItDoes("augments", Number(a.id))].filter(Boolean).join("\n");
       return `
       <div class="row aug${best ? " best" : ""}" data-r="${d.augments[a.id]?.[1] ?? ""}"${hover ? ` title="${esc(hover)}"` : ""}>
         ${augIcon(a.id)}
@@ -1433,9 +1463,23 @@
     const tags = new Map();
     for (const x of p.pointers ?? []) if (x.item?.icon) tags.set(itemId(x.item.icon) % 10000, { tag: x.label || "This game", why: String(x.why ?? "") });
     for (const b of p.breakpoints ?? []) if (b.passed && b.kind === "item") tags.set(b.id % 10000, { tag: vsLabel(b), why: `${b.why} (estimated, simulator math)` });
+    // Why each option (Nico 2026-12-10, idea 4): the situation that lit it, else the engine's tested "why it's best" line
+    // (whyBest: an augment you took, most players build it, kit match, what it does), else the path's own reason for
+    // the planned item. Shown under the first option, on hover for the rest.
+    const pathWhy = new Map(shown.map(({ it, why }) => [itemId(it.icon ?? "") % 10000, why]));
+    const itemWhy = (/** @type {CompNamed} */ x, /** @type {number} */ j) => {
+      const id = itemId(x.icon ?? "");
+      const lit = tags.get(id % 10000)?.why;
+      if (lit) return lit;
+      const wb = E.whyBest ? E.whyBest(id, /** @type {CompGame} */ (game).champ, x.name, getTaken(/** @type {CompGame} */ (game)), whyData, mechData, /** @type {any} */ (champ)?.typeShare) : null;
+      return wb?.text ?? (j === 0 ? pathWhy.get(id % 10000) ?? "" : "");
+    };
     const rankLine = (/** @type {CompNamed} */ x, /** @type {number} */ j) => {
       const t = j === 0 ? { tag: "Planned", why: "The build's next item" } : tags.get(itemId(x.icon ?? "") % 10000);
-      return `<li class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${x.name}${t?.why ? `: ${t.why}` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop><span class="nm">${esc(x.name)}</span>${t ? `<em class="tg${j ? "" : " pl"}">${esc(t.tag)}</em>` : ""}</li>`;
+      // the engine's slot reasons, said shorter for one line (the full text stays on the path tile's hover)
+      const w = String(itemWhy(x, j) ?? "").split("\n")[0].replace(/^Core: the most played build here with the best DeepScore\.?\s*/, "Core of the best-scoring common build. ")
+        .replace(/^(\w+) item: players usually buy it \w+\.?\s*/, "Players usually buy it $1. ").trim().replace(/\.$/, "");
+      return `<li class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${x.name}${w ? `: ${w}` : t?.why ? `: ${t.why}` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop><span class="nm">${j === 0 && w ? `<span class="nmt">${esc(x.name)}</span>${whyLine(w)}` : esc(x.name)}</span>${t ? `<em class="tg${j ? "" : " pl"}">${esc(t.tag)}</em>` : ""}</li>`;
     };
     const nextRow = nextRanked.length >= 2 ? `<div class="rank"><div class="rankh" title="Every item you could buy next, best first. 1 is the build's plan; a tag says what this game calls for.">Next item, best first</div><ol>${nextRanked.map(rankLine).join("")}</ol></div>` : "";
     logShown("ranked", { next: nextRanked.map((x) => itemId(x.icon ?? "")), taken: getTaken(game) });

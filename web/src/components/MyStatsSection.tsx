@@ -5,6 +5,8 @@ import { ACCOUNT_EVENT, signedIn } from "@/lib/account-sync";
 import Link from "next/link";
 import { useT } from "./I18n";
 import AppStats from "./AppStats";
+import AdviceScorecard from "./AdviceScorecard";
+import { SignedInOnly } from "./AccountPanel";
 
 // My Stats on the account page (/account#my-stats), under the account cards. Signed in, it shows the stats
 // dashboard; signed out, a line pointing at the sign-in card above. The games themselves stay on the
@@ -165,6 +167,10 @@ export default function MyStatsSection() {
         <>
           {/* The games the app saved to this account, summed up (Nico 2026-11-30: the account page shows the app's info). */}
           {inside && <AppStats />}
+          {/* The owner's "App vs you" scorecard (Nico 2026-12-10): his picks against the app's advice. */}
+          <SignedInOnly owner>
+            <AdviceScorecard />
+          </SignedInOnly>
           <p className="lede get-app">
             {t("Your Mayhem games, win rate and matches are in the DeepARAM desktop app now.")}{" "}
             <Link href="/download">{t("Get the app →")}</Link>
