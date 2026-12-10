@@ -486,5 +486,7 @@
  "Allied tanks": "Đỡ đòn đồng minh",
  "Allied supports": "Hỗ trợ đồng minh",
  "Allied mages": "Pháp sư đồng minh",
- "{n}×+ as likely": "Khả năng cao gấp {n}×+"
+ "{n}×+ as likely": "Khả năng cao gấp {n}×+",
+ "New augment: no games with it on this champion yet, so its DeepScore is projected.": "Lõi nâng cấp mới: chưa có trận nào dùng nó với tướng này, nên DeepScore của nó là ước tính.",
+ "New augment: no games with it on this champion yet, and no projection.": "Lõi nâng cấp mới: chưa có trận nào dùng nó với tướng này và chưa có ước tính."
 }

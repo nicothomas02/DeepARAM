@@ -486,5 +486,7 @@
  "Allied tanks": "아군 탱커",
  "Allied supports": "아군 서포터",
  "Allied mages": "아군 마법사",
- "{n}×+ as likely": "{n}배 이상 더 높은 확률"
+ "{n}×+ as likely": "{n}배 이상 더 높은 확률",
+ "New augment: no games with it on this champion yet, so its DeepScore is projected.": "새 증강: 이 챔피언으로 아직 게임 기록이 없어 DeepScore는 예상치입니다.",
+ "New augment: no games with it on this champion yet, and no projection.": "새 증강: 이 챔피언으로 아직 게임 기록이 없고 예상치도 없습니다."
 }

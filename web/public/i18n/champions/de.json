@@ -541,5 +541,7 @@
  "Allied tanks": "Verbündete Tanks",
  "Allied supports": "Verbündete Supporter",
  "Allied mages": "Verbündete Magier",
- "{n}×+ as likely": "{n}×+ so wahrscheinlich"
+ "{n}×+ as likely": "{n}×+ so wahrscheinlich",
+ "New augment: no games with it on this champion yet, so its DeepScore is projected.": "Neue Verstärkung: noch keine Spiele damit auf diesem Champion, daher ist ihr DeepScore hochgerechnet.",
+ "New augment: no games with it on this champion yet, and no projection.": "Neue Verstärkung: noch keine Spiele damit auf diesem Champion und noch keine Hochrechnung."
 }

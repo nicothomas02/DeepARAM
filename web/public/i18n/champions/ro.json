@@ -486,5 +486,7 @@
  "Allied tanks": "Tancuri aliate",
  "Allied supports": "Suporturi aliate",
  "Allied mages": "Magi aliați",
- "{n}×+ as likely": "de {n}×+ mai probabil"
+ "{n}×+ as likely": "de {n}×+ mai probabil",
+ "New augment: no games with it on this champion yet, so its DeepScore is projected.": "Augment nou: încă nu există meciuri cu el pe acest campion, deci DeepScore-ul său este estimat.",
+ "New augment: no games with it on this champion yet, and no projection.": "Augment nou: încă nu există meciuri cu el pe acest campion și nicio estimare."
 }

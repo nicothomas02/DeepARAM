@@ -270,7 +270,7 @@ export async function generateMetadata({
     c.winRate !== undefined
       ? ` ${c.tier} tier, ${pct(c.winRate)} win rate on patch ${patchName(c.patch)}.`
       : "";
-  const best = rankedAugments(c.alias).filter((a) => offeredAlone(a.id)).slice(0, 3);
+  const best = rankedAugments(c.alias).filter((a) => offeredAlone(a.id) && !a.projected).slice(0, 3);
   const augs = best.length
     ? ` Best augments: ${best.map((a) => a.name).join(", ")}.`
     : "";
@@ -695,6 +695,9 @@ export default async function ChampionPage({
       pooled: undefined,
       stages: pickStages.get(a.id),
       deepScore: scores.get(a.id),
+      // No games with it yet (a new patch's new augment): its DeepScore is projected, or missing where nothing projects
+      // it yet (lib/champion-augments.ts).
+      projected: scores.projected?.has(a.id) || scores.unscored?.has(a.id) || undefined,
       // The win rate boost and the DeepScore hover's win-rate-point lead are for the signed-in owner only (Riot's
       // developer policy, lib/owner-view.ts): AugmentTable fetches them after sign-in.
       lift: undefined,
@@ -703,9 +706,10 @@ export default async function ChampionPage({
       changesBuild: changers.has(a.id),
     }))
     .sort(byScore(scores));
-  // The card's picks: augments the game offers on their own (offeredAlone; Flashbang only comes with Flashy). The table
-  // below still lists every augment.
-  const pickRows = augRows.filter((a) => offeredAlone(a.id));
+  // The card's picks: augments the game offers on their own (offeredAlone; Flashbang only comes with Flashy) that games
+  // back (a new augment's projected DeepScore stays in the table). The table below still lists every augment.
+  const offeredRows = augRows.filter((a) => offeredAlone(a.id));
+  const pickRows = offeredRows.filter((a) => !a.projected);
   const synergyPairs = augmentSynergy(c.alias, augRows.map((a) => a.id));
   // The Augment synergies panel: a short, curated list (Nico 2026-11-24: "don't need as many as 32… realistic, compounding,
   // not repeated"). Confirmed-mechanic pairs that add to each other, both augments taken by at least a quarter as many of
@@ -1188,7 +1192,7 @@ export default async function ChampionPage({
     specs.flatMap((s) => {
       if (!s.build || s.main) return [];
       const keep = new Set(s.build.augments);
-      const ids = pickRows.filter((a) => keep.has(a.id)).map((a) => a.id);
+      const ids = offeredRows.filter((a) => keep.has(a.id)).map((a) => a.id);
       return ids.length >= 3 ? [[s.key, ids]] : [];
     }),
   );
