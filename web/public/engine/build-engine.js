@@ -143,6 +143,7 @@ var DeepEngine = (() => {
     heldForm: () => heldForm,
     itemId: () => itemId,
     itemRules: () => itemRules,
+    itemScore: () => itemScore,
     keyIn: () => keyIn,
     lateBuyOrder: () => lateBuyOrder,
     laterPicks: () => laterPicks,
@@ -170,6 +171,7 @@ var DeepEngine = (() => {
     rerollAdvice: () => rerollAdvice,
     rerolledBetween: () => rerolledBetween,
     rushBars: () => rushBars,
+    scoreBeats: () => scoreBeats,
     shieldAugment: () => shieldAugment,
     shiftOf: () => shiftOf,
     shiftTableFor: () => shiftTableFor,
@@ -36795,12 +36797,18 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var PEN_BP = PEN_DATA.champions;
   var REAL_LEAD = item_real_lead_default;
   var DATA_VETO_MARGIN = 1;
-  function dataVeto(champ, id, planned) {
-    if (!RULES.dataVeto.on) return false;
+  function itemScore(champ, id) {
     const row = REAL_LEAD.champions[REAL_LEAD.keys[champKey(champ)] ?? ""];
-    const a = row?.[String(ownedId(planned))], b = row?.[String(ownedId(id))];
-    if (!a || !b) return false;
-    return a[0] - b[0] > DATA_VETO_MARGIN + 2 * Math.sqrt(a[1] * a[1] + b[1] * b[1]);
+    const r = row?.[String(ownedId(id))];
+    return r ? { score: r[0], se: r[1] } : null;
+  }
+  function scoreBeats(champ, a, b) {
+    const x = itemScore(champ, a), y = itemScore(champ, b);
+    if (!x || !y) return false;
+    return x.score - y.score > DATA_VETO_MARGIN + 2 * Math.sqrt(x.se * x.se + y.se * y.se);
+  }
+  function dataVeto(champ, id, planned) {
+    return RULES.dataVeto.on && scoreBeats(champ, planned, id);
   }
   var PEN_STAT = { 3135: 2, 3137: 2, 8010: 2, 3036: 1, 3033: 1, 6694: 1, 3302: 1, 3071: 1 };
   var BREAKPOINT_ITEM_IDS = [.../* @__PURE__ */ new Set([...BP_ITEMS.map(([id]) => id), ...Object.keys(PEN_STAT).map(Number)])];
@@ -38241,7 +38249,7 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
   // next to this script, or deeparam.com's when it was loaded some other way; cache-busted by engine version and the
   // wasm's own hash (scripts/build-engine.mjs writes it here), so a new loader never pairs with a cached old wasm
   var base = typeof here === "string" && /^https?:\/\//.test(here) ? here.replace(/[?#].*$/, "").replace(/[^/]*$/, "") : "https://deeparam.com/engine/";
-  var hash = "42c5506cf3a2";
+  var hash = "900f6c7f8b9a";
   var url = base + "cpp/deeparam_engine.wasm?v=" + encodeURIComponent(TS.ENGINE_VERSION + (hash.charAt(0) === "_" ? "" : "-" + hash));
 
   var M = null, e = 0, native = null;

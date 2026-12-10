@@ -42,21 +42,24 @@ double iid(const Val& it) { return item_id(it.get("icon")); }
 
 /** dataVeto: points by which the planned item's real lead must beat a counter swap's, past twice their combined error (TS DATA_VETO_MARGIN). */
 constexpr double DATA_VETO_MARGIN = 1;
-/** dataVeto (TS dataVeto): true when the champion's own real games clearly favour `planned` over the swap `id`
- *  (item-real-lead.json: [lead pts, se] by base item id). */
-bool data_veto(const std::string& champ, double id, double planned) {
-  if (!rule("dataVeto")) return false;
+/** itemScore (TS itemScore): the champion's own real lead [score, se] in win-rate points (item-real-lead.json), or
+ *  nothing when the item has under 300 games on the champion. */
+std::optional<std::pair<double, double>> item_score(const std::string& champ, double id) {
   static const Val v = data("item-real-lead");
-  const Val& keys = v.get("keys");
-  const std::string k = champ_key(champ);
-  const Val& cid = keys.get(k);
-  if (!cid.is_str()) return false;
-  const Val& row = v.get("champions").get(cid.str());
-  const Val& a = row.get(js::num_str(owned_id(planned)));
-  const Val& b = row.get(js::num_str(owned_id(id)));
-  if (!a.truthy() || !b.truthy()) return false;
-  return a.get(0).num() - b.get(0).num() > DATA_VETO_MARGIN + 2 * std::sqrt(a.get(1).num() * a.get(1).num() + b.get(1).num() * b.get(1).num());
+  const Val& cid = v.get("keys").get(champ_key(champ));
+  if (!cid.is_str()) return std::nullopt;
+  const Val& r = v.get("champions").get(cid.str()).get(js::num_str(owned_id(id)));
+  if (!r.truthy()) return std::nullopt;
+  return std::make_pair(r.get(0).num(), r.get(1).num());
 }
+/** scoreBeats (TS): `a` beats `b` by more than DATA_VETO_MARGIN plus twice their combined error. */
+bool score_beats(const std::string& champ, double a, double b) {
+  const auto x = item_score(champ, a), y = item_score(champ, b);
+  if (!x || !y) return false;
+  return x->first - y->first > DATA_VETO_MARGIN + 2 * std::sqrt(x->second * x->second + y->second * y->second);
+}
+/** dataVeto (TS dataVeto): the champion's own real games clearly favour `planned` over the swap `id`. */
+bool data_veto(const std::string& champ, double id, double planned) { return rule("dataVeto") && score_beats(champ, planned, id); }
 /** String(v) */
 std::string sv(const Val& v) { return js::to_string(v); }
 bool same(const Val& a, const Val& b) { return js::strict_eq(a, b); }

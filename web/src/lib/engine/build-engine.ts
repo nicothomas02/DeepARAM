@@ -2142,13 +2142,24 @@ const PEN_BP = PEN_DATA.champions;
 const REAL_LEAD = realLeadData as unknown as { keys: Record<string, string>; champions: Record<string, Record<string, [number, number]>> };
 /** Points by which the planned item's real lead must beat a counter swap's, past twice their combined error. */
 export const DATA_VETO_MARGIN = 1;
+/** One item score for every item decision (Nico 2026-12-10: data first; breakpoints and augments on top), in win-rate
+ *  points: the champion's own real lead (item-real-lead.json) plus, later, the augment shift and the simulator's
+ *  situation gain (zero until their data files exist). null when the item has under 300 games on the champion. */
+export type ItemScore = { score: number; se: number };
+export function itemScore(champ: string, id: number): ItemScore | null {
+  const row = REAL_LEAD.champions[REAL_LEAD.keys[champKey(champ)] ?? ""];
+  const r = row?.[String(ownedId(id))];
+  return r ? { score: r[0], se: r[1] } : null;
+}
+/** True when `a` clearly beats `b` on itemScore: by more than DATA_VETO_MARGIN plus twice their combined error. */
+export function scoreBeats(champ: string, a: number, b: number): boolean {
+  const x = itemScore(champ, a), y = itemScore(champ, b);
+  if (!x || !y) return false;
+  return x.score - y.score > DATA_VETO_MARGIN + 2 * Math.sqrt(x.se * x.se + y.se * y.se);
+}
 /** dataVeto: true when the champion's own real games clearly favour `planned` over the swap `id` (rule text). */
 export function dataVeto(champ: string, id: number, planned: number): boolean {
-  if (!RULES.dataVeto.on) return false;
-  const row = REAL_LEAD.champions[REAL_LEAD.keys[champKey(champ)] ?? ""];
-  const a = row?.[String(ownedId(planned))], b = row?.[String(ownedId(id))];
-  if (!a || !b) return false;
-  return a[0] - b[0] > DATA_VETO_MARGIN + 2 * Math.sqrt(a[1] * a[1] + b[1] * b[1]);
+  return RULES.dataVeto.on && scoreBeats(champ, planned, id);
 }
 
 /** Which enemy resist each penetration or shred item answers (pen-breakpoints.json). */
