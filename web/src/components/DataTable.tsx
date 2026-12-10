@@ -14,7 +14,6 @@ import { Mark, type TipPart } from "./TipButton";
 import { ARCH_LABEL, STYLE_ICON } from "@/lib/build-labels";
 import { EmptyState } from "@/components/EmptyState";
 import DeepScore from "./DeepScore";
-import { Mark } from "./TipButton";
 import WinRate, { NextPatch, Sampled } from "./WinRate";
 import { useAdvanced } from "./Advanced";
 import ArchetypeTags from "./ArchetypeTags";
