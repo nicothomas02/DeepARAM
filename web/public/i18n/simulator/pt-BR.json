@@ -335,5 +335,8 @@
  "Fight to the ace": "Lutar até o ace",
  "Both": "Ambos",
  "Sound": "Som",
- "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Desligado: um time pode recuar antes de ser eliminado por completo. Caso contrário, esse time luta até ser eliminado por completo."
+ "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Desligado: um time pode recuar antes de ser eliminado por completo. Caso contrário, esse time luta até ser eliminado por completo.",
+ "vs {n} champions": "contra {n} campeões",
+ "Show all": "Mostrar tudo",
+ "Show less": "Mostrar menos"
 }

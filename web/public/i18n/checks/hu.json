@@ -18,5 +18,7 @@
  "+{n} more": "+{n} további",
  "On paper": "Papíron",
  "In game": "Meccsen",
- "How to test": "Hogyan teszteld"
+ "How to test": "Hogyan teszteld",
+ "Missing augments": "Hiányzó augmentek",
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Szinte minden bajnok megkapja ezeket az augmenteket, de az alábbi bajnokokat gyakran választják, és még sosem látták őket a mutatottakat felvenni. Játssz vele, és figyeld az augment-választékot: ha valamelyik sosem jön fel, a Riot kihagyta ennél a bajnoknál, és ha ez nem tűnik szándékosnak, érdemes jelenteni."
 }

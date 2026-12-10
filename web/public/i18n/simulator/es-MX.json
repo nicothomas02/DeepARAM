@@ -335,5 +335,8 @@
  "Fight to the ace": "Pelear hasta el ace",
  "Both": "Ambos",
  "Sound": "Sonido",
- "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Apagado: un equipo puede retirarse antes de caer completo. Si no, ese equipo sigue peleando hasta caer completo."
+ "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Apagado: un equipo puede retirarse antes de caer completo. Si no, ese equipo sigue peleando hasta caer completo.",
+ "vs {n} champions": "contra {n} campeones",
+ "Show all": "Mostrar todo",
+ "Show less": "Mostrar menos"
 }

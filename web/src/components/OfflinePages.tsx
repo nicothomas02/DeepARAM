@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useT } from "@/components/I18n";
 
 // The pages kept for offline use (public/sw.js), newest first, each named by its own title.
 export default function OfflinePages() {
+  const t = useT();
   const [pages, setPages] = useState<{ href: string; title: string }[] | null>(null);
   useEffect(() => {
     (async () => {
@@ -25,8 +27,8 @@ export default function OfflinePages() {
     })();
   }, []);
 
-  if (!pages) return null;
-  if (!pages.length) return <p className="patch-note">No pages are saved on this device yet. Pages you open while online are kept here for next time.</p>;
+  // Until the list is read (or with none kept) the card says so instead of standing empty (2026-12-10 sweep).
+  if (!pages?.length) return <p className="patch-note">{t("Nothing saved yet. Pages you open while online are kept here.")}</p>;
   return (
     <div className="rank plain offline-pages">
       {pages.map((p) => (

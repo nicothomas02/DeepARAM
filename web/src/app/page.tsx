@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AugmentCounts from "@/components/AugmentCounts";
 import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
 import { OwnerChefWinRate } from "@/components/OwnerWinRate";
 import RowLink from "@/components/RowLink";
@@ -166,38 +167,13 @@ export default function Home() {
                 <b>
                   <T v={{ patch: patchName(latest.patch) }}>{"Patch {patch} recap"}</T> <span aria-hidden="true">→</span>
                 </b>
-                <span className="home-recap-sum">
-                  {latest.hasAugmentHistory ? (
-                    <>
-                      <T>Augments</T>
-                      {latest.added.length > 0 && (
-                        <span className="home-recap-up">
-                          +{latest.added.length}
-                          <span className="sr-only">
-                            {" "}
-                            <T ns="patches">augments added</T>
-                          </span>
-                        </span>
-                      )}
-                      {latest.removed.length > 0 && (
-                        <span className="home-recap-down">
-                          −{latest.removed.length}
-                          <span className="sr-only">
-                            {" "}
-                            <T ns="patches">removed</T>
-                          </span>
-                        </span>
-                      )}
-                      {latest.changed.length > 0 && (
-                        <span>
-                          {latest.changed.length} <T ns="patches">changed</T>
-                        </span>
-                      )}
-                    </>
-                  ) : (
+                {latest.hasAugmentHistory ? (
+                  <AugmentCounts added={latest.added.length} removed={latest.removed.length} changed={latest.changed.length} />
+                ) : (
+                  <span className="home-recap-sum">
                     <T ns="patches">Win rates only</T>
-                  )}
-                </span>
+                  </span>
+                )}
               </Link>
             )}
           </section>

@@ -335,5 +335,8 @@
  "Fight to the ace": "Ace'e kadar savaş",
  "Both": "İkisi de",
  "Sound": "Ses",
- "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Kapalı: bir takım ace yemeden önce geri çekilebilir. Aksi halde o takım ace yiyene kadar savaşır."
+ "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Kapalı: bir takım ace yemeden önce geri çekilebilir. Aksi halde o takım ace yiyene kadar savaşır.",
+ "vs {n} champions": "{n} şampiyona karşı",
+ "Show all": "Tümünü göster",
+ "Show less": "Daha az göster"
 }

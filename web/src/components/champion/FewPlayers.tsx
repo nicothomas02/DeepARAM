@@ -46,15 +46,7 @@ export type SpellWhy = { verdict: "holds" | "tie" | "mixed"; template: string | 
 /** `augment`: the augment most of its buyers take (lib/augment-swaps.ts ITEM_CHANGERS), named in the reason.
  *  `spellPickRate`: a spell pair without Flash; the reason names its pick rate. `spellWhy` + `champion` (alias, English
  *  name): the champion's own reason for that pair. */
-export default function FewPlayers({
-  augment,
-  build,
-  situation,
-  spellPickRate,
-  spellFlash,
-  spellWhy,
-  champion,
-}: {
+type FewProps = {
   augment?: string;
   /** Another build tab on the card that holds the item ("Niche: Enchanter"). */
   build?: string;
@@ -65,7 +57,9 @@ export default function FewPlayers({
   spellFlash?: boolean;
   spellWhy?: SpellWhy | null;
   champion?: { alias: string; name: string };
-}) {
+};
+
+function useFewWhy({ augment, build, situation, spellPickRate, spellFlash, spellWhy, champion }: FewProps): string {
   const t = useT("champions");
   const names = useNames();
   let why: string;
@@ -90,9 +84,37 @@ export default function FewPlayers({
           : "";
     why = extra ? `${t(FEW_PLAYERS_WHY)} ${extra}` : t(FEW_PLAYERS_WHY);
   }
+  return why;
+}
+
+export default function FewPlayers(props: FewProps) {
+  const t = useT("champions");
+  const why = useFewWhy(props);
   return (
     <button type="button" className="aug-item-tag cp-few-tag" data-tip={why} aria-description={why}>
       {t("Few players")}
+    </button>
+  );
+}
+
+/** A rare pair's pick rate in amber (the Tier List's coloured pick rate, Nico 2026-12-05) in place of a "Few players"
+ *  tag: the reason shows on hover, focus or tap and to screen readers. */
+export function FewPickRate({ text, ...props }: FewProps & { text: string }) {
+  const why = useFewWhy(props);
+  return (
+    <button type="button" className="tip-btn few-games" data-tip={why} title={why} aria-label={`${text}: ${why}`}>
+      {text}
+    </button>
+  );
+}
+
+/** A pick rate from under 10 games (skill orders), amber with the game count on hover, focus or tap. */
+export function TooFewPickRate({ text, n }: { text: string; n: number }) {
+  const t = useT("tables");
+  const why = `${t("Too few games")} (${n})`;
+  return (
+    <button type="button" className="tip-btn few-games" data-tip={why} title={why} aria-label={`${text}: ${why}`}>
+      {text}
     </button>
   );
 }

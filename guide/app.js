@@ -30,8 +30,6 @@ I18N.ready.then(() => {
   /** @param {string} n */
   const words = (n) => t(n.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/([A-Z])([A-Z][a-z])/g, "$1 $2").replace(/_/g, " "));
 
-  $("patch").textContent = t("Patch {v}", { v: ((m) => (m ? `${+m[1] >= 10 && +m[1] < 20 ? +m[1] + 10 : +m[1]}.${+m[2]}` : D.patch))(/^(\d+)\.(\d+)/.exec(D.patch)) });
-
   // ---- Tabs (?tab= or #hash picks one, so other pages can link straight to it)
   const tabs = [.../** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll("[data-tab]"))];
   /** @param {string | null | undefined} id */
