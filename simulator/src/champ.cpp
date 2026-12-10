@@ -2161,6 +2161,12 @@ private:
         ad_ = baseAd_ + bonusAd_;
         bonusArmor_ = get(stats, "armor") + (hasDash_ ? FX("dash_armor") : 0.0) + rules_.mayhemResist(ch_.ranged);
         bonusMr_ = get(stats, "mr") + (hasDash_ ? FX("dash_mr") : 0.0) + rules_.mayhemResist(ch_.ranged);
+        // Armor or Magic Resist by the damage type of the enemy struck (Adaptive Ward, Stay Resolute): split by the
+        // enemy team's physical share.
+        if (FX("adaptive_resist") > 0) {
+            bonusArmor_ += FX("adaptive_resist") * sc_.enemyPhysShare;
+            bonusMr_ += FX("adaptive_resist") * (1.0 - sc_.enemyPhysShare);
+        }
         // Percent bonus resists (Fortified, Mystic Guard, Steadfaster Presence) multiply all bonus Armor / MR.
         const double rawBonusArmor = bonusArmor_, rawBonusMr = bonusMr_;
         bonusArmor_ *= 1.0 + FX("bonus_armor_pct") + FX("bonus_resist_pct");
@@ -4040,6 +4046,14 @@ private:
                     readyAt_[i] = std::max(t_, readyAt_[i] - (FX("kill_refund_r") + FX("kill_refund_r_lethality") * lethality_) *
                                                              cooldownOf(ch_.abilities[i]));
     }
+    // Rite of Ascension: a champion takedown (kill or assist, client text) leaves an Essence; attacking it resets
+    // your basic abilities.
+    void essenceReset() {
+        if (FX("kill_reset_basics") > 0)
+            for (size_t i = 0; i < readyAt_.size(); ++i)
+                if (ch_.abilities[i].slot != 'R' && readyAt_[i] < 1e17)
+                    readyAt_[i] = std::min(readyAt_[i], t_ + FX("kill_reset_basics"));
+    }
     void takedownBlast(Vec at) {
         // Spiritual Purification: a takedown blasts nearby enemies for a share of their current Health.
         if (FX("kill_blast_cur_hp") > 0)
@@ -4067,11 +4081,7 @@ private:
             if (get(b.second->buffStats, "until_kill") > 0) b.first = std::min(b.first, t_);
         kitOnKill(*target);
         if (takedowns > 0) takedownCooldowns();
-        // Rite of Ascension: attacking the fallen enemy's Essence resets your basic abilities.
-        if (FX("kill_reset_basics") > 0)
-            for (size_t i = 0; i < readyAt_.size(); ++i)
-                if (ch_.abilities[i].slot != 'R' && readyAt_[i] < 1e17)
-                    readyAt_[i] = std::min(readyAt_[i], t_ + FX("kill_reset_basics"));
+        essenceReset();
         // RISE: killing a champion with the ultimate itself (its killing blow; game text "use it to kill") gives the
         // ultimate a recast for 5 s (up to 2 from one cast), each recast 25% stronger than the cast before. The recast
         // leaves the ultimate's cooldown as it was. Assists and kills by other damage don't count.
@@ -5234,6 +5244,7 @@ private:
         fallen.respawnAt = 1e18;
         takedownTriggers();
         takedownCooldowns();
+        essenceReset();
         takedownBlast(fallen.pos);
         if (!hasPrimary()) { primary_ = nearestAlive(me_); recordFocus(); }
         t_ = keep;
@@ -6301,7 +6312,8 @@ private:
             const Bag& f = *s.fx;
             const int on = static_cast<int>(get(f, s.p + "on"));
             if (onHitAgain ? get(f, s.p + "onhit_aug") <= 0
-                           : on != kind && !(on == OnHit && (kind == OnAttack || kind == OnAbility))) continue;
+                           : on != kind && !(on == OnHit && (kind == OnAttack || kind == OnAbility)) &&
+                                 !(kind == OnTaken && get(f, s.p + "also_taken") > 0)) continue;
             expireStack(s);
             // stack_per_spell: the lockout is each ability's own (bin SpellIDCD read as which spell).
             double& ready = get(f, s.p + "per_spell") > 0 ? s.slotReady[curSlot_] : s.readyAt;
@@ -6490,6 +6502,8 @@ private:
             lowHealReady_ = now + FX("low_heal_cd");
             heal(FX("low_heal_max_hp") * maxHp_);
         }
+        // Stacks that also build from damage you take (Titan's Resolve: "Dealing and receiving champion damage").
+        if (taken > 0) stackEvent(OnTaken);
         for (auto& tr : trigs_) {
             if (static_cast<int>(get(*tr.fx, "trig_on")) != OnTaken) continue;
             tr.taken += taken;
