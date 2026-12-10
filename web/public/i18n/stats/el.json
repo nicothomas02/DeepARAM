@@ -448,5 +448,16 @@
  "Kills the enemy who just killed you, within 10 s": "Σκοτώνει τον εχθρό που μόλις σε σκότωσε, μέσα σε 10 δευτ.",
  "The same friends together most often (3+ games)": "Οι ίδιοι φίλοι μαζί πιο συχνά (3+ παιχνίδια)",
  "Favourite squad": "Αγαπημένη παρέα",
- "Most damage per minute": "Περισσότερη ζημιά ανά λεπτό"
+ "Most damage per minute": "Περισσότερη ζημιά ανά λεπτό",
+ "This game isn't in your saved games.": "Αυτό το παιχνίδι δεν είναι στα αποθηκευμένα σου.",
+ "Victory": "Νίκη",
+ "Defeat": "Ήττα",
+ "Save or share this game as an image": "Αποθήκευση ή κοινοποίηση του παιχνιδιού ως εικόνα",
+ "Your team": "Η ομάδα σου",
+ "Enemy team": "Αντίπαλη ομάδα",
+ "You": "Εσύ",
+ "Kill timeline": "Χρονολόγιο σκοτωμών",
+ "You died": "Πέθανες",
+ "Your kill": "Δικό σου σκότωμα",
+ "Your games on {name}": "Τα παιχνίδια σου με {name}"
 }

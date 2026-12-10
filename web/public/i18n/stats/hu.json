@@ -448,5 +448,16 @@
  "Kills the enemy who just killed you, within 10 s": "10 mp-en belül megöli az ellenfelet, aki épp megölt",
  "The same friends together most often (3+ games)": "Ugyanazok a barátok együtt a legtöbbször (3+ meccs)",
  "Favourite squad": "Kedvenc csapat",
- "Most damage per minute": "Legtöbb sebzés percenként"
+ "Most damage per minute": "Legtöbb sebzés percenként",
+ "This game isn't in your saved games.": "Ez a meccs nincs a mentett meccseid között.",
+ "Victory": "Győzelem",
+ "Defeat": "Vereség",
+ "Save or share this game as an image": "Meccs mentése vagy megosztása képként",
+ "Your team": "Csapatod",
+ "Enemy team": "Ellenfél",
+ "You": "Te",
+ "Kill timeline": "Ölések idővonala",
+ "You died": "Meghaltál",
+ "Your kill": "A te ölésed",
+ "Your games on {name}": "Meccseid ezzel: {name}"
 }

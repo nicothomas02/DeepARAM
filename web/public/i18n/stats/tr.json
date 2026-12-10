@@ -448,5 +448,16 @@
  "Kills the enemy who just killed you, within 10 s": "Seni az önce öldüren rakibi 10 sn içinde öldürüyor",
  "The same friends together most often (3+ games)": "En sık birlikte oynayan aynı arkadaşlar (3+ maç)",
  "Favourite squad": "Favori ekip",
- "Most damage per minute": "Dakika başına en çok hasar"
+ "Most damage per minute": "Dakika başına en çok hasar",
+ "This game isn't in your saved games.": "Bu maç kayıtlı maçlarında yok.",
+ "Victory": "Zafer",
+ "Defeat": "Bozgun",
+ "Save or share this game as an image": "Bu maçı resim olarak kaydet veya paylaş",
+ "Your team": "Takımın",
+ "Enemy team": "Rakip takım",
+ "You": "Sen",
+ "Kill timeline": "Öldürme zaman çizelgesi",
+ "You died": "Öldün",
+ "Your kill": "Senin öldürmen",
+ "Your games on {name}": "{name} ile maçların"
 }

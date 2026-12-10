@@ -448,5 +448,16 @@
  "Kills the enemy who just killed you, within 10 s": "Membunuh musuh yang baru saja membunuhmu, dalam 10 dtk",
  "The same friends together most often (3+ games)": "Teman yang sama paling sering bersama (3+ game)",
  "Favourite squad": "Skuad favorit",
- "Most damage per minute": "Damage per menit terbanyak"
+ "Most damage per minute": "Damage per menit terbanyak",
+ "This game isn't in your saved games.": "Game ini tidak ada di game tersimpanmu.",
+ "Victory": "Menang",
+ "Defeat": "Kalah",
+ "Save or share this game as an image": "Simpan atau bagikan game ini sebagai gambar",
+ "Your team": "Timmu",
+ "Enemy team": "Tim lawan",
+ "You": "Kamu",
+ "Kill timeline": "Linimasa kill",
+ "You died": "Kamu mati",
+ "Your kill": "Kill-mu",
+ "Your games on {name}": "Game-mu dengan {name}"
 }

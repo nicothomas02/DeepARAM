@@ -448,5 +448,16 @@
  "Kills the enemy who just killed you, within 10 s": "Zabije nepřítele, který tě právě zabil, do 10 s",
  "The same friends together most often (3+ games)": "Stejní přátelé spolu nejčastěji (3+ her)",
  "Favourite squad": "Oblíbená parta",
- "Most damage per minute": "Nejvíc poškození za minutu"
+ "Most damage per minute": "Nejvíc poškození za minutu",
+ "This game isn't in your saved games.": "Tato hra není mezi tvými uloženými hrami.",
+ "Victory": "Vítězství",
+ "Defeat": "Porážka",
+ "Save or share this game as an image": "Uložit nebo sdílet tuto hru jako obrázek",
+ "Your team": "Tvůj tým",
+ "Enemy team": "Nepřátelský tým",
+ "You": "Ty",
+ "Kill timeline": "Časová osa zabití",
+ "You died": "Zemřel jsi",
+ "Your kill": "Tvé zabití",
+ "Your games on {name}": "Tvé hry za {name}"
 }

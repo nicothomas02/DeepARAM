@@ -448,5 +448,16 @@
  "Kills the enemy who just killed you, within 10 s": "10 秒内击杀刚杀了你的敌人",
  "The same friends together most often (3+ games)": "最常一起玩的同一批朋友（3+ 局）",
  "Favourite squad": "最爱小队",
- "Most damage per minute": "每分钟最高伤害"
+ "Most damage per minute": "每分钟最高伤害",
+ "This game isn't in your saved games.": "这局不在你保存的对局中。",
+ "Victory": "胜利",
+ "Defeat": "失败",
+ "Save or share this game as an image": "将这局保存或分享为图片",
+ "Your team": "你的队伍",
+ "Enemy team": "敌方队伍",
+ "You": "你",
+ "Kill timeline": "击杀时间线",
+ "You died": "你阵亡",
+ "Your kill": "你的击杀",
+ "Your games on {name}": "你的{name}对局"
 }

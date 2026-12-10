@@ -448,5 +448,16 @@
  "Kills the enemy who just killed you, within 10 s": "나를 죽인 적을 10초 안에 처치",
  "The same friends together most often (3+ games)": "가장 자주 함께한 같은 친구들 (3게임 이상)",
  "Favourite squad": "최애 파티",
- "Most damage per minute": "분당 최다 피해량"
+ "Most damage per minute": "분당 최다 피해량",
+ "This game isn't in your saved games.": "저장된 게임에 이 게임이 없습니다.",
+ "Victory": "승리",
+ "Defeat": "패배",
+ "Save or share this game as an image": "이 게임을 이미지로 저장 또는 공유",
+ "Your team": "우리 팀",
+ "Enemy team": "상대 팀",
+ "You": "나",
+ "Kill timeline": "킬 타임라인",
+ "You died": "내가 죽음",
+ "Your kill": "내 킬",
+ "Your games on {name}": "{name}로 한 내 게임"
 }

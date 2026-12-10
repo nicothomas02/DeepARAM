@@ -448,5 +448,16 @@
  "Kills the enemy who just killed you, within 10 s": "يقتل العدو الذي قتلك للتو خلال 10 ث",
  "The same friends together most often (3+ games)": "نفس الأصدقاء معًا أكثر من غيرهم (3+ مباريات)",
  "Favourite squad": "الفريق المفضل",
- "Most damage per minute": "أكبر ضرر في الدقيقة"
+ "Most damage per minute": "أكبر ضرر في الدقيقة",
+ "This game isn't in your saved games.": "هذه المباراة ليست ضمن مبارياتك المحفوظة.",
+ "Victory": "فوز",
+ "Defeat": "هزيمة",
+ "Save or share this game as an image": "احفظ هذه المباراة أو شاركها كصورة",
+ "Your team": "فريقك",
+ "Enemy team": "فريق العدو",
+ "You": "أنت",
+ "Kill timeline": "خط زمني للقتل",
+ "You died": "لقد مت",
+ "Your kill": "قتلك",
+ "Your games on {name}": "مبارياتك بـ{name}"
 }

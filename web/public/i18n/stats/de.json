@@ -448,5 +448,16 @@
  "Kills the enemy who just killed you, within 10 s": "Tötet den Gegner, der dich gerade getötet hat, innerhalb von 10 s",
  "The same friends together most often (3+ games)": "Dieselben Freunde am häufigsten zusammen (3+ Spiele)",
  "Favourite squad": "Lieblingstrupp",
- "Most damage per minute": "Höchster Schaden pro Minute"
+ "Most damage per minute": "Höchster Schaden pro Minute",
+ "This game isn't in your saved games.": "Dieses Spiel ist nicht in deinen gespeicherten Spielen.",
+ "Victory": "Sieg",
+ "Defeat": "Niederlage",
+ "Save or share this game as an image": "Spiel als Bild speichern oder teilen",
+ "Your team": "Dein Team",
+ "Enemy team": "Gegnerteam",
+ "You": "Du",
+ "Kill timeline": "Kill-Verlauf",
+ "You died": "Du bist gestorben",
+ "Your kill": "Dein Kill",
+ "Your games on {name}": "Deine Spiele mit {name}"
 }

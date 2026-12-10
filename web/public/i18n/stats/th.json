@@ -448,5 +448,16 @@
  "Kills the enemy who just killed you, within 10 s": "ฆ่าศัตรูที่เพิ่งฆ่าคุณภายใน 10 วินาที",
  "The same friends together most often (3+ games)": "เพื่อนกลุ่มเดิมที่เล่นด้วยกันบ่อยที่สุด (3+ เกม)",
  "Favourite squad": "ทีมโปรด",
- "Most damage per minute": "ดาเมจต่อนาทีสูงสุด"
+ "Most damage per minute": "ดาเมจต่อนาทีสูงสุด",
+ "This game isn't in your saved games.": "เกมนี้ไม่อยู่ในเกมที่บันทึกไว้ของคุณ",
+ "Victory": "ชนะ",
+ "Defeat": "แพ้",
+ "Save or share this game as an image": "บันทึกหรือแชร์เกมนี้เป็นรูปภาพ",
+ "Your team": "ทีมคุณ",
+ "Enemy team": "ทีมศัตรู",
+ "You": "คุณ",
+ "Kill timeline": "ไทม์ไลน์การฆ่า",
+ "You died": "คุณตาย",
+ "Your kill": "คิลของคุณ",
+ "Your games on {name}": "เกมของคุณกับ {name}"
 }

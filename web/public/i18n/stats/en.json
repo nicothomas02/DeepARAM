@@ -448,5 +448,16 @@
  "Kills the enemy who just killed you, within 10 s": "Kills the enemy who just killed you, within 10 s",
  "The same friends together most often (3+ games)": "The same friends together most often (3+ games)",
  "Favourite squad": "Favourite squad",
- "Most damage per minute": "Most damage per minute"
+ "Most damage per minute": "Most damage per minute",
+ "This game isn't in your saved games.": "This game isn't in your saved games.",
+ "Victory": "Victory",
+ "Defeat": "Defeat",
+ "Save or share this game as an image": "Save or share this game as an image",
+ "Your team": "Your team",
+ "Enemy team": "Enemy team",
+ "You": "You",
+ "Kill timeline": "Kill timeline",
+ "You died": "You died",
+ "Your kill": "Your kill",
+ "Your games on {name}": "Your games on {name}"
 }

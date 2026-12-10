@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { allies, allyKey, allyStats, badges, byPatch, deathFacts, funFacts, inSet, mateFun, recap, records, setsPlayed, teamMakeup, type HistoryGame } from "@/lib/my-stats";
+import { allies, allyKey, allyStats, badges, byPatch, deathFacts, funFacts, gameDetail, inSet, mateFun, recap, records, setsPlayed, teamMakeup, type HistoryGame } from "@/lib/my-stats";
 
 // Teammate stats on My Stats come only from the player's own saved games (lib/match-history.ts keeps teammates' Riot
 // IDs and a few stats; the other team keeps champions only). Nothing is looked up about anyone.
@@ -179,5 +179,28 @@ describe("fun stats", () => {
     expect(m.outDamages!.name).toBe("Pal#NA1");
     expect(m.bodyguard!.guard).toBe(1);
     expect(m.lucky!.w).toBe(8);
+  });
+});
+
+describe("one game", () => {
+  it("lays out both teams and every kill", () => {
+    const g = {
+      gameId: 9,
+      gameCreation: 1,
+      gameDuration: 900,
+      gameVersion: "16.24.1",
+      killMap: [[60, 100, 200, 1, 6], [70, 0, 0, 6, 2], [80, 0, 0, 6, 1]],
+      participants: [
+        { puuid: "me", participantId: 1, teamId: 100, championId: 7, stats: { win: true, kills: 1, deaths: 1, assists: 0, totalDamageDealtToChampions: 5, playerAugment1: 42, item0: 3031 } },
+        { participantId: 2, teamId: 100, championId: 8, riotIdGameName: "Pal", riotIdTagline: "NA1", stats: { kills: 0, deaths: 1, assists: 1, totalDamageDealtToChampions: 9 } },
+        { participantId: 6, teamId: 200, championId: 9 },
+      ],
+    } as unknown as HistoryGame;
+    const d = gameDetail([g], "me", 9)!;
+    expect(d.augments).toEqual([42]);
+    expect(d.allies.map((x) => [x.me, x.key])).toEqual([[true, null], [false, "pal#na1"]]);
+    expect(d.enemies[0]).toMatchObject({ championId: 9, kills: 2, deaths: 1 });
+    expect(d.kills.map((k) => [k.ours, k.mine, k.died])).toEqual([[true, true, false], [false, false, false], [false, false, true]]);
+    expect(gameDetail([g], "me", 10)).toBeNull();
   });
 });

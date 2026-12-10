@@ -448,5 +448,16 @@
  "Kills the enemy who just killed you, within 10 s": "あなたを倒した敵を10秒以内に倒す",
  "The same friends together most often (3+ games)": "最もよく一緒に遊ぶ同じ仲間（3試合以上）",
  "Favourite squad": "お気に入りのチーム",
- "Most damage per minute": "1分あたりの最多ダメージ"
+ "Most damage per minute": "1分あたりの最多ダメージ",
+ "This game isn't in your saved games.": "この試合は保存済みの試合にありません。",
+ "Victory": "勝利",
+ "Defeat": "敗北",
+ "Save or share this game as an image": "この試合を画像で保存・共有",
+ "Your team": "味方チーム",
+ "Enemy team": "敵チーム",
+ "You": "あなた",
+ "Kill timeline": "キルのタイムライン",
+ "You died": "あなたのデス",
+ "Your kill": "あなたのキル",
+ "Your games on {name}": "{name}でのあなたの試合"
 }

@@ -448,5 +448,16 @@
  "Kills the enemy who just killed you, within 10 s": "Hạ kẻ địch vừa giết bạn trong 10 giây",
  "The same friends together most often (3+ games)": "Cùng nhóm bạn chơi chung nhiều nhất (3+ trận)",
  "Favourite squad": "Đội yêu thích",
- "Most damage per minute": "Sát thương mỗi phút cao nhất"
+ "Most damage per minute": "Sát thương mỗi phút cao nhất",
+ "This game isn't in your saved games.": "Trận này không có trong các trận đã lưu của bạn.",
+ "Victory": "Chiến thắng",
+ "Defeat": "Thất bại",
+ "Save or share this game as an image": "Lưu hoặc chia sẻ trận này dưới dạng ảnh",
+ "Your team": "Đội bạn",
+ "Enemy team": "Đội địch",
+ "You": "Bạn",
+ "Kill timeline": "Dòng thời gian hạ gục",
+ "You died": "Bạn đã chết",
+ "Your kill": "Mạng của bạn",
+ "Your games on {name}": "Các trận của bạn với {name}"
 }

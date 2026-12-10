@@ -448,5 +448,16 @@
  "Kills the enemy who just killed you, within 10 s": "Ucide inamicul care tocmai te-a ucis, în 10 s",
  "The same friends together most often (3+ games)": "Aceiași prieteni împreună cel mai des (3+ meciuri)",
  "Favourite squad": "Echipa preferată",
- "Most damage per minute": "Cele mai multe daune pe minut"
+ "Most damage per minute": "Cele mai multe daune pe minut",
+ "This game isn't in your saved games.": "Acest meci nu este în meciurile tale salvate.",
+ "Victory": "Victorie",
+ "Defeat": "Înfrângere",
+ "Save or share this game as an image": "Salvează sau distribuie meciul ca imagine",
+ "Your team": "Echipa ta",
+ "Enemy team": "Echipa inamică",
+ "You": "Tu",
+ "Kill timeline": "Cronologia uciderilor",
+ "You died": "Ai murit",
+ "Your kill": "Uciderea ta",
+ "Your games on {name}": "Meciurile tale cu {name}"
 }

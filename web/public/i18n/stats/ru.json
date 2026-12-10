@@ -448,5 +448,16 @@
  "Kills the enemy who just killed you, within 10 s": "Убивает врага, который только что убил вас, за 10 с",
  "The same friends together most often (3+ games)": "Одни и те же друзья вместе чаще всего (3+ игр)",
  "Favourite squad": "Любимая команда",
- "Most damage per minute": "Больше всего урона в минуту"
+ "Most damage per minute": "Больше всего урона в минуту",
+ "This game isn't in your saved games.": "Этой игры нет среди ваших сохранённых.",
+ "Victory": "Победа",
+ "Defeat": "Поражение",
+ "Save or share this game as an image": "Сохранить или поделиться игрой картинкой",
+ "Your team": "Ваша команда",
+ "Enemy team": "Команда противника",
+ "You": "Вы",
+ "Kill timeline": "Хронология убийств",
+ "You died": "Вы погибли",
+ "Your kill": "Ваше убийство",
+ "Your games on {name}": "Ваши игры на {name}"
 }

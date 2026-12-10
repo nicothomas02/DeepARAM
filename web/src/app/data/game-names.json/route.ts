@@ -2,6 +2,7 @@
 // (components/AppStats.tsx): the saved games only carry ids. Built once per deploy.
 import augmentNames from "@/data/augment-names.json";
 import championIds from "@/data/champion-ids.json";
+import { augmentPages } from "@/lib/augments";
 import { championTagData } from "@/lib/champion-tags";
 import { builtItems, item } from "@/lib/items";
 import type { TagInfo } from "@/lib/tag-info";
@@ -24,5 +25,7 @@ export function GET() {
     classes[id] = cls;
     classInfo[cls] = info[cls];
   }
-  return Response.json({ augments: augmentNames, items, classes, classInfo });
+  // Each augment's page address, for links from a saved game.
+  const augmentSlugs = Object.fromEntries(augmentPages().map((a) => [a.id, a.slug]));
+  return Response.json({ augments: augmentNames, augmentSlugs, items, classes, classInfo });
 }

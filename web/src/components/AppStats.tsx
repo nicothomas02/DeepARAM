@@ -6,8 +6,9 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import championIds from "@/data/champion-ids.json";
 import championNames from "@/data/champion-names.json";
-import { allies, allyStats, badges, byPatch, championStats, deathFacts, funFacts, inSet, mateFun, recap, records, setsPlayed, summary, teamMakeup, type HistoryGame } from "@/lib/my-stats";
+import { allies, allyStats, badges, byPatch, championStats, deathFacts, funFacts, gameDetail, inSet, mateFun, recap, records, setsPlayed, summary, teamMakeup, type HistoryGame } from "@/lib/my-stats";
 import { patchName } from "@/lib/patch-name";
+import { setOf } from "@/lib/sets";
 import type { TagInfo } from "@/lib/tag-info";
 import { DEEPSCORE_ONE_LINE } from "@/lib/deepscore-scale";
 import DataTable, { type Column, type Row } from "./DataTable";
@@ -39,6 +40,7 @@ export const MY_DEEPSCORE_HELP = `${DEEPSCORE_ONE_LINE} Here the list is your ow
 
 type Names = {
   augments: Record<string, string>;
+  augmentSlugs?: Record<string, string>;
   items: Record<string, { name: string; icon: string | null }>;
   classes?: Record<string, string>;
   classInfo?: TagInfo;
@@ -51,6 +53,7 @@ export default function AppStats() {
   const champ = params.get("champ");
   const ally = params.get("ally");
   const set = params.get("set");
+  const game = Number(params.get("game")) || null;
 
   useEffect(() => {
     let live = true;
@@ -68,7 +71,16 @@ export default function AppStats() {
   const scoped = useMemo(() => (h ? { ...h, games: inSet(h.games, scope) } : null), [h, scope]);
   if (!h || !scoped) return null;
   const id = champ && champ in IDS ? IDS[champ] : null;
-  const view = id !== null ? <ChampionView h={scoped} alias={champ!} id={id} /> : ally ? <AllyView h={scoped} allyKey={ally.toLowerCase()} /> : <Overview h={scoped} />;
+  const view =
+    game !== null ? (
+      <GameView h={h} id={game} />
+    ) : id !== null ? (
+      <ChampionView h={scoped} alias={champ!} id={id} />
+    ) : ally ? (
+      <AllyView h={scoped} allyKey={ally.toLowerCase()} />
+    ) : (
+      <Overview h={scoped} />
+    );
   return (
     <Scope.Provider value={scope}>
       {sets.length > 1 && <ScopeBar sets={sets} scope={scope} />}
@@ -209,16 +221,7 @@ function Recap({ h }: { h: History }) {
         ].filter(Boolean) as string[],
         good: rate >= 0.5,
       });
-      const file = new File([blob], `deeparam-${(scope ?? "all-time").toLowerCase().replace(/\s+/g, "-")}-recap.png`, { type: "image/png" });
-      if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title });
-      else {
-        const url = URL.createObjectURL(file);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = file.name;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 5000);
-      }
+      await shareFile(blob, `deeparam-${(scope ?? "all-time").toLowerCase().replace(/\s+/g, "-")}-recap.png`, title);
     } catch {
       // Share sheet closed or canvas unavailable: nothing to do.
     } finally {
@@ -371,6 +374,309 @@ async function recapImage(d: { title: string; who: string; tiles: [string, strin
   return new Promise((ok, fail) => c.toBlob((b) => (b ? ok(b) : fail(new Error("no image"))), "image/png"));
 }
 
+// The Howling Abyss in game units, as its minimap image spans it (dashboard/app.js MAP12).
+const MAP12 = { minX: -28, minY: -19, maxX: 12849, maxY: 12858 };
+
+/** One game in full (?game=): result, your stats, augments and items, both teams, a kill timeline and kill map, and a
+ *  shareable image (Nico 2026-12-10, Mayhem Tracker-style breakdowns). Always from all your games, whatever set is on. */
+function GameView({ h, id }: { h: History; id: number }) {
+  const href = useHref();
+  const t = useT("stats");
+  const names = useNames();
+  const lang = useLang();
+  const [dict, setDict] = useState<Names | null>(null);
+  const [busy, setBusy] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let live = true;
+    loadNames().then((d) => live && setDict(d));
+    return () => {
+      live = false;
+    };
+  }, []);
+  useEffect(() => {
+    const el = box.current;
+    if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView();
+  }, [id]);
+  const g = useMemo(() => gameDetail(h.games, h.puuid, id), [h, id]);
+  const back = (
+    <Link className="inline-link app-stats-back" href={href()} scroll={false}>
+      ← {t("Back to My Stats")}
+    </Link>
+  );
+  if (!g) {
+    return (
+      <div className="app-stats" ref={box}>
+        {back}
+        <p className="acct-hint">{t("This game isn't in your saved games.")}</p>
+      </div>
+    );
+  }
+  const alias = ALIAS[g.championId] ?? "";
+  const champ = (cid: number) => names("champions", ALIAS[cid] ?? "", NAMES[ALIAS[cid]] ?? "");
+  const augName = (a: number) => names("augments", String(a), dict?.augments[a] ?? t("Augment {id}", { id: a }));
+  const itemName = (i: number) => names("items", i, dict?.items[i]?.name ?? String(i));
+  const patch = /^(\d+\.\d+)/.exec(g.version)?.[1];
+  const when = new Date(g.played).toLocaleString(lang === "en" ? "en-US" : lang, { dateStyle: "medium", timeStyle: "short" });
+  const s = g.stats;
+  const maxDmg = Math.max(1, ...[...g.allies, ...g.enemies].map((x) => x.damage ?? 0));
+  const share = async () => {
+    setBusy(true);
+    try {
+      const blob = await gameImage({
+        win: g.win,
+        result: t(g.win ? "Victory" : "Defeat"),
+        champion: alias,
+        title: champ(g.championId),
+        sub: `${patch ? `${t("Patch {patch}", { patch: patchName(patch) })} · ` : ""}${mmss(g.duration)} · ${when}`,
+        tiles: [
+          [`${s.kills} / ${s.deaths} / ${s.assists}`, "KDA"],
+          [s.totalDamageDealtToChampions.toLocaleString(), t("Damage")],
+          [(s.totalDamageTaken ?? 0).toLocaleString(), t("Damage taken")],
+          [(s.totalHeal ?? 0).toLocaleString(), t("Healing")],
+        ],
+        augments: g.augments.map((a) => `/icons/augments/${a}.webp`),
+        items: g.items.map((i) => dict?.items[i]?.icon ?? "").filter(Boolean),
+      });
+      await shareFile(blob, `deeparam-game-${g.id}.png`, champ(g.championId));
+    } catch {
+      // Share sheet closed or canvas unavailable: nothing to do.
+    } finally {
+      setBusy(false);
+    }
+  };
+  const team = (list: typeof g.allies, ours: boolean) => (
+    <div className={`app-stats-team ${ours === g.win ? "win" : "loss"}`}>
+      <h4>{ours ? t("Your team") : t("Enemy team")}</h4>
+      {list.map((x, i) => (
+        <div key={i} className={`app-stats-player${x.me ? " me" : ""}`}>
+          {ALIAS[x.championId] && <img src={`/icons/champions/${ALIAS[x.championId]}.webp`} alt="" width={28} height={28} loading="lazy" />}
+          <span className="app-stats-player-name">
+            {x.me ? (
+              <b>{t("You")}</b>
+            ) : x.key ? (
+              <Link href={href(`ally=${encodeURIComponent(x.key)}`)} scroll={false}>
+                {x.name}
+              </Link>
+            ) : (
+              champ(x.championId)
+            )}
+          </span>
+          <span className="app-stats-player-kda">{x.kills === null ? "–" : `${x.kills} / ${x.deaths ?? "–"}${x.assists === null ? "" : ` / ${x.assists}`}`}</span>
+          <span className="app-stats-player-dmg" title={x.damage === null ? undefined : x.damage.toLocaleString()}>
+            {x.damage !== null && <span style={{ width: `${(x.damage / maxDmg) * 100}%` }} />}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+  return (
+    <div className="app-stats" ref={box}>
+      {back}
+      <div className={`app-stats-game-head ${g.win ? "win" : "loss"}`}>
+        {alias && <img src={`/icons/champions/${alias}.webp`} alt="" width={56} height={56} />}
+        <div>
+          <h3>
+            <span className={g.win ? "wr-high" : "wr-low"}>{t(g.win ? "Victory" : "Defeat")}</span> · {champ(g.championId)}
+          </h3>
+          <p className="acct-hint">
+            {when} · {mmss(g.duration)}
+            {patch && ` · ${t("Patch {patch}", { patch: patchName(patch) })} · ${t(setOf(patch).name)}`}
+          </p>
+        </div>
+        <button type="button" className="btn ghost app-stats-share" onClick={share} disabled={busy} title={t("Save or share this game as an image")} aria-label={t("Save or share this game as an image")}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13" />
+          </svg>
+        </button>
+      </div>
+      <div className="stat-row">
+        <div>
+          <b>{`${s.kills} / ${s.deaths} / ${s.assists}`}</b>
+          <span>KDA · {((s.kills + s.assists) / Math.max(1, s.deaths)).toFixed(2)}</span>
+        </div>
+        <div>
+          <b>{s.totalDamageDealtToChampions.toLocaleString()}</b>
+          <span>{t("Damage")}</span>
+        </div>
+        <div>
+          <b>{(s.totalDamageTaken ?? 0).toLocaleString()}</b>
+          <span>{t("Damage taken")}</span>
+        </div>
+        <div>
+          <b>{(s.totalHeal ?? 0).toLocaleString()}</b>
+          <span>{t("Healing")}</span>
+        </div>
+        {(s.pentaKills ?? 0) + (s.quadraKills ?? 0) > 0 && (
+          <div>
+            <b>{s.pentaKills ? `${s.pentaKills}×` : `${s.quadraKills}×`}</b>
+            <span>{t(s.pentaKills ? "Pentakills" : "Quadra kills")}</span>
+          </div>
+        )}
+      </div>
+      {g.augments.length > 0 && (
+        <div className="app-stats-build">
+          {g.augments.map((a, i) => (
+            dict?.augmentSlugs?.[a] ? (
+              <Link key={i} href={`/augments/${dict.augmentSlugs[a]}`} className="app-stats-chip" title={augName(a)}>
+                <img src={`/icons/augments/${a}.webp`} alt="" width={28} height={28} loading="lazy" />
+                <span>{augName(a)}</span>
+              </Link>
+            ) : (
+              <span key={i} className="app-stats-chip" title={augName(a)}>
+                <img src={`/icons/augments/${a}.webp`} alt="" width={28} height={28} loading="lazy" />
+                <span>{augName(a)}</span>
+              </span>
+            )
+          ))}
+        </div>
+      )}
+      {g.items.length > 0 && dict && (
+        <div className="app-stats-build">
+          {g.items
+            .filter((i) => dict.items[i])
+            .map((i, k) => (
+              <span key={k} className="app-stats-item" title={itemName(i)}>
+                {dict.items[i].icon && <img src={dict.items[i].icon!} alt={itemName(i)} width={32} height={32} loading="lazy" />}
+              </span>
+            ))}
+        </div>
+      )}
+      <div className="app-stats-teams">
+        {team(g.allies, true)}
+        {team(g.enemies, false)}
+      </div>
+      {g.kills.length > 0 && (
+        <>
+          <h3 className="app-stats-head">{t("Kill timeline")}</h3>
+          <svg className="app-stats-timeline" viewBox="0 0 1000 120" role="img" aria-label={t("Kill timeline")}>
+            <line x1="0" x2="1000" y1="60" y2="60" />
+            {Array.from({ length: Math.floor(g.duration / 300) }, (_, i) => (
+              <line key={i} className="tick" x1={((i + 1) * 300 * 1000) / g.duration} x2={((i + 1) * 300 * 1000) / g.duration} y1="52" y2="68" />
+            ))}
+            {g.kills.map((k, i) => (
+              <circle key={i} className={k.died ? "died" : k.mine ? "mine" : k.ours ? "ours" : "theirs"} cx={(k.secs * 1000) / Math.max(1, g.duration)} cy={k.ours ? 30 : 90} r={k.mine || k.died ? 7 : 4}>
+                <title>{`${mmss(k.secs)} · ${k.died ? t("You died") : k.mine ? t("Your kill") : k.ours ? t("Your team") : t("Enemy team")}`}</title>
+              </circle>
+            ))}
+          </svg>
+          <div className="app-stats-killmap">
+            <img src="/assets/cd/latest/game/assets/maps/info/map12/2dlevelminimap.png" alt="" width={320} height={320} loading="lazy" />
+            <svg viewBox="0 0 100 100" role="img" aria-label={t("Where you got kills and died on the map")}>
+              {g.kills.map((k, i) => (
+                <circle
+                  key={i}
+                  className={k.died ? "died" : k.mine ? "mine" : k.ours ? "ours" : "theirs"}
+                  cx={((k.x - MAP12.minX) / (MAP12.maxX - MAP12.minX)) * 100}
+                  cy={(1 - (k.y - MAP12.minY) / (MAP12.maxY - MAP12.minY)) * 100}
+                  r={k.mine || k.died ? 2.4 : 1.4}
+                >
+                  <title>{mmss(k.secs)}</title>
+                </circle>
+              ))}
+            </svg>
+            <ul className="app-stats-legend">
+              <li className="mine">{t("Your kill")}</li>
+              <li className="died">{t("You died")}</li>
+              <li className="ours">{t("Your team")}</li>
+              <li className="theirs">{t("Enemy team")}</li>
+            </ul>
+          </div>
+        </>
+      )}
+      {alias && (
+        <Link className="inline-link" href={href(`champ=${alias}`)} scroll={false}>
+          {t("Your games on {name}", { name: champ(g.championId) })} →
+        </Link>
+      )}
+    </div>
+  );
+}
+
+/** Shares a file where the browser can (phones), else downloads it. */
+async function shareFile(blob: Blob, name: string, title: string) {
+  const file = new File([blob], name, { type: "image/png" });
+  if (navigator.canShare?.({ files: [file] })) return navigator.share({ files: [file], title });
+  const url = URL.createObjectURL(file);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = file.name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+const loadImage = (src: string) =>
+  new Promise<HTMLImageElement | null>((ok) => {
+    const im = new Image();
+    im.onload = () => ok(im);
+    im.onerror = () => ok(null);
+    im.src = src;
+  });
+
+/** One game as a 1200×630 PNG: champion, result, KDA and damage, augments and items. */
+async function gameImage(d: { win: boolean; result: string; champion: string; title: string; sub: string; tiles: [string, string][]; augments: string[]; items: string[] }): Promise<Blob> {
+  const W = 1200;
+  const H = 630;
+  const c = document.createElement("canvas");
+  c.width = W;
+  c.height = H;
+  const g = c.getContext("2d")!;
+  const font = getComputedStyle(document.body).fontFamily || "sans-serif";
+  const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#4aa8e0";
+  const bg = g.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, "#0d1117");
+  bg.addColorStop(1, d.win ? "#10291f" : "#2a1416");
+  g.fillStyle = bg;
+  g.fillRect(0, 0, W, H);
+  g.fillStyle = d.win ? "#4cc38a" : "#e5484d";
+  g.fillRect(0, 0, W, 8);
+  const [icon, augs, items] = await Promise.all([d.champion ? loadImage(`/icons/champions/${d.champion}.webp`) : null, Promise.all(d.augments.map(loadImage)), Promise.all(d.items.map(loadImage))]);
+  if (icon) {
+    g.save();
+    g.beginPath();
+    g.roundRect(60, 60, 140, 140, 20);
+    g.clip();
+    g.drawImage(icon, 60, 60, 140, 140);
+    g.restore();
+  }
+  g.fillStyle = d.win ? "#4cc38a" : "#e5484d";
+  g.font = `700 56px ${font}`;
+  g.fillText(d.result, 230, 120);
+  g.fillStyle = "#e9edf3";
+  g.font = `600 36px ${font}`;
+  g.fillText(d.title, 230, 168);
+  g.fillStyle = "#9aa4b2";
+  g.font = `500 22px ${font}`;
+  g.fillText(d.sub, 230, 202);
+  const colW = (W - 120) / d.tiles.length;
+  d.tiles.forEach(([v, l], i) => {
+    const x = 60 + i * colW;
+    g.fillStyle = "#e9edf3";
+    g.font = `700 44px ${font}`;
+    g.fillText(v, x, 300);
+    g.fillStyle = "#9aa4b2";
+    g.font = `500 22px ${font}`;
+    g.fillText(l, x, 332);
+  });
+  const row = (list: (HTMLImageElement | null)[], y: number, size: number) =>
+    list.forEach((im, i) => {
+      if (!im) return;
+      g.save();
+      g.beginPath();
+      g.roundRect(60 + i * (size + 14), y, size, size, 10);
+      g.clip();
+      g.drawImage(im, 60 + i * (size + 14), y, size, size);
+      g.restore();
+    });
+  row(augs, 380, 72);
+  row(items, 480, 64);
+  g.fillStyle = accent;
+  g.font = `700 26px ${font}`;
+  g.textAlign = "right";
+  g.fillText("deeparam.com", W - 60, H - 40);
+  return new Promise((ok, fail) => c.toBlob((b) => (b ? ok(b) : fail(new Error("no image"))), "image/png"));
+}
+
 /** Your record on each patch, newest first (Nico 2026-12-10, idea 5: form by patch). */
 function Patches({ h }: { h: History }) {
   const t = useT("stats");
@@ -497,6 +803,7 @@ function Makeup({ h }: { h: History }) {
 
 /** Hall of fame, fun facts and badges (Nico 2026-12-10: "fun stats ... as many ideas as you can think of"). */
 function Fun({ h }: { h: History }) {
+  const href = useHref();
   const t = useT("stats");
   const names = useNames();
   const lang = useLang();
@@ -528,14 +835,14 @@ function Fun({ h }: { h: History }) {
           <h3 className="app-stats-head">{t("Hall of fame")}</h3>
           <div className="app-stats-grid">
             {recs.map((r) => (
-              <div key={r.label} className={`app-stats-hl app-stats-record ${r.game.win ? "win" : "loss"}`} title={`${champ(r.game.championId)} · ${date(r.game.played)} · ${r.game.win ? t("Win") : t("Loss")}`}>
+              <Link key={r.label} href={href(`game=${r.game.id}`)} scroll={false} className={`app-stats-hl app-stats-record ${r.game.win ? "win" : "loss"}`} title={`${champ(r.game.championId)} · ${date(r.game.played)} · ${r.game.win ? t("Win") : t("Loss")}`}>
                 <span className="muted">{t(r.label)}</span>
                 <b>{show(r.value, r.shown)}</b>
                 <span className="app-stats-record-game">
                   {ALIAS[r.game.championId] && <img src={`/icons/champions/${ALIAS[r.game.championId]}.webp`} alt="" width={20} height={20} loading="lazy" />}
                   <small className="muted">{date(r.game.played)}</small>
                 </span>
-              </div>
+              </Link>
             ))}
           </div>
         </>
@@ -654,15 +961,23 @@ function Allies({ h }: { h: History }) {
   );
 }
 
-function Form({ games, label }: { games: { win: boolean; champ: string }[]; label: string }) {
+function Form({ games, label }: { games: { id?: number; win: boolean; champ: string }[]; label: string }) {
   const t = useT("stats");
+  const href = useHref();
   return (
     <div className="app-stats-recent" aria-label={label}>
-      {games.map((g, i) => (
-        <span key={i} className={g.win ? "win" : "loss"} title={g.win ? t("Win") : t("Loss")}>
-          {g.champ && <img src={`/icons/champions/${g.champ}.webp`} alt="" width={28} height={28} loading="lazy" />}
-        </span>
-      ))}
+      {games.map((g, i) => {
+        const img = g.champ && <img src={`/icons/champions/${g.champ}.webp`} alt="" width={28} height={28} loading="lazy" />;
+        return g.id ? (
+          <Link key={i} href={href(`game=${g.id}`)} scroll={false} className={g.win ? "win" : "loss"} title={g.win ? t("Win") : t("Loss")}>
+            {img}
+          </Link>
+        ) : (
+          <span key={i} className={g.win ? "win" : "loss"} title={g.win ? t("Win") : t("Loss")}>
+            {img}
+          </span>
+        );
+      })}
     </div>
   );
 }
@@ -734,7 +1049,7 @@ function ChampionView({ h, alias, id }: { h: History; alias: string; id: number 
   ];
   const itemRows: Row[] = s.items.map((i) => ({ id: i.id, item: itemName(i.id), icon: itemIcon(i.id), deepScore: i.deepScore, edge: i.edge, picks: i.n, winRate: i.w / i.n }));
   const gameColumns: Column[] = [
-    { key: "date", label: t("Date"), format: "text", sortKey: "played" },
+    { key: "date", label: t("Date"), format: "text", sortKey: "played", hrefKey: "open" },
     { key: "result", label: t("Result"), format: "text", sortKey: "won" },
     { key: "kda", label: t("K / D / A"), format: "text", sortKey: "kdaRatio" },
     { key: "damage", label: t("Damage"), format: "int", phone: "hide" },
@@ -743,6 +1058,7 @@ function ChampionView({ h, alias, id }: { h: History; alias: string; id: number 
   ];
   const gameRows: Row[] = s.list.map((g) => ({
     id: g.id,
+    open: href(`game=${g.id}`),
     date: date(g.played),
     played: g.played,
     result: t(g.win ? "Win" : "Loss"),
@@ -871,7 +1187,7 @@ function AllyView({ h, allyKey }: { h: History; allyKey: string }) {
     return { duo: `${champName(a)} + ${champName(b) || "?"}`, deepScore: d.deepScore, edge: d.edge, games: d.n, winRate: d.w / d.n };
   });
   const gameColumns: Column[] = [
-    { key: "date", label: t("Date"), format: "text", sortKey: "played" },
+    { key: "date", label: t("Date"), format: "text", sortKey: "played", hrefKey: "open" },
     { key: "result", label: t("Result"), format: "text", sortKey: "won" },
     { key: "mine", label: t("Champion"), format: "champion-icon", sortable: false },
     { key: "kda", label: t("K / D / A"), format: "text", sortKey: "kdaRatio" },
@@ -881,6 +1197,7 @@ function AllyView({ h, allyKey }: { h: History; allyKey: string }) {
   ];
   const gameRows: Row[] = s.list.map((g) => ({
     id: g.id,
+    open: href(`game=${g.id}`),
     date: date(g.played),
     played: g.played,
     result: t(g.win ? "Win" : "Loss"),

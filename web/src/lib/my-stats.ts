@@ -86,7 +86,7 @@ export function summary(games: HistoryGame[], me: string, alias: (id: number) =>
       .slice()
       .sort(newestFirst)
       .slice(0, recent)
-      .map((x) => ({ win: x.p.stats.win, champ: alias(x.p.championId) ?? "" })),
+      .map((x) => ({ id: x.g.gameId ?? x.g.gameCreation, win: x.p.stats.win, champ: alias(x.p.championId) ?? "" })),
     champions: rows.map((c, i) => ({ ...c, deepScore: scores[i].deepScore, edge: scores[i].edge })),
   };
 }
@@ -483,7 +483,7 @@ export function recap(games: HistoryGame[], me: string) {
 // Records, badges and fun facts (Nico 2026-12-10: "fun stats ... as many ideas as you can think of"). Records and
 // badges match the app's stats window (dashboard/app.js RECORDS and BADGES) so both say the same thing.
 
-type Rec = { label: string; value: number; shown: "int" | "num2" | "time"; game: { championId: number; played: number; win: boolean } };
+type Rec = { label: string; value: number; shown: "int" | "num2" | "time"; game: { id: number; championId: number; played: number; win: boolean } };
 
 /** Your single-game bests (and a few worsts), each with the game it came from. */
 export function records(games: HistoryGame[], me: string): Rec[] {
@@ -510,7 +510,7 @@ export function records(games: HistoryGame[], me: string): Rec[] {
       if (v > bv) [bv, best] = [v, x];
     }
     if (!best || !Number.isFinite(bv) || (bv <= 0 && label !== "Fastest win")) continue;
-    out.push({ label, value: Math.abs(bv), shown, game: { championId: best.p.championId, played: best.g.gameCreation, win: best.p.stats.win } });
+    out.push({ label, value: Math.abs(bv), shown, game: { id: best.g.gameId ?? best.g.gameCreation, championId: best.p.championId, played: best.g.gameCreation, win: best.p.stats.win } });
   }
   return out;
 }
@@ -681,5 +681,50 @@ export function mateFun(games: HistoryGame[], me: string, min = 5) {
     killRace: by((r) => r.outKills),
     bodyguard: by((r) => r.guard),
     squad,
+  };
+}
+
+// ---------- one game ----------
+
+/** One saved game in full (Mayhem Tracker-style breakdown, Nico 2026-12-10): your stats, augments and items, both
+ *  teams (teammates with their Riot ID and stats; the other team champions only, with kills and deaths counted from
+ *  the kill list when there is one) and every kill with its time and place. Null when it isn't one of your games. */
+export function gameDetail(games: HistoryGame[], me: string, id: number) {
+  const g = games.find((x) => (x.gameId ?? x.gameCreation) === id);
+  const p = g?.participants.find((q) => q.puuid === me) as (Me & { participantId?: number }) | undefined;
+  if (!g || !p?.stats) return null;
+  const kills = (g.killMap ?? []).filter((k) => k.length >= 5).sort((a, b) => a[0] - b[0]);
+  const counted = (pid: number | undefined, i: 3 | 4) => (pid === undefined || !kills.length ? null : kills.filter((k) => k[i] === pid).length);
+  const players = (g.participants as (MateRow & { participantId?: number })[]).map((q) => {
+    const own = q.puuid === me;
+    const s = q.stats;
+    return {
+      pid: q.participantId,
+      me: own,
+      ally: q.teamId === p.teamId,
+      championId: q.championId ?? 0,
+      name: own ? null : q.riotIdGameName ? (q.riotIdTagline ? `${q.riotIdGameName}#${q.riotIdTagline}` : q.riotIdGameName) : null,
+      key: own ? null : allyKey(q.riotIdGameName, q.riotIdTagline),
+      kills: s?.kills ?? counted(q.participantId, 3),
+      deaths: s?.deaths ?? counted(q.participantId, 4),
+      assists: s?.assists ?? null,
+      damage: s?.totalDamageDealtToChampions ?? null,
+    };
+  });
+  const team = new Map(players.filter((x) => x.pid !== undefined).map((x) => [x.pid!, x.ally]));
+  return {
+    id,
+    played: g.gameCreation,
+    duration: g.gameDuration,
+    version: g.gameVersion ?? "",
+    win: p.stats.win,
+    championId: p.championId,
+    stats: p.stats,
+    augments: AUGMENT_SLOTS.map((i) => p.stats[`playerAugment${i}`] ?? 0).filter((x) => x > 0),
+    items: ITEM_SLOTS.map((i) => p.stats[`item${i}`] ?? 0).filter((x) => x > 0),
+    allies: players.filter((x) => x.ally),
+    enemies: players.filter((x) => !x.ally),
+    /** Every kill: seconds, map x and y, whether your team got it, and whether you got it or died in it. */
+    kills: kills.map(([secs, x, y, killer, victim]) => ({ secs, x, y, ours: team.get(killer) ?? !team.get(victim), mine: killer === p.participantId, died: victim === p.participantId })),
   };
 }
