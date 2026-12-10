@@ -732,6 +732,8 @@ fn main() {
             let hidden = std::env::args().any(|a| a == HIDDEN_ARG);
             build_window(&handle, hidden)?;
             build_tray(&handle)?;
+            // the background screen reader starts with the app, not from a startup shortcut of its own
+            procs::start_reader();
             ingame::watch(handle.clone());
             companion::watch(handle.clone());
             sharing::watch(handle.clone());
