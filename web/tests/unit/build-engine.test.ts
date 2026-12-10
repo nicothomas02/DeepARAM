@@ -827,6 +827,20 @@ describe("build engine", () => {
     expect(path([1029])).not.toContain(2510); // not Dusk and Dawn
   }, 30_000);
 
+  it("an augment's swap keeps the champion's own item of its limit group when the augment pulls both (clashSwapPull: Gwen's Dusk and Dawn with Ethereal Weapon)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const go = (id: string, taken: number[]) => plan({ champ: champs.find((x) => x.id === id)!, kinds: k, picks: p0, fit: null, game: { champ: id, items: [] }, taken });
+    const path = (id: string, taken: number[]) => go(id, taken).path.map((x) => itemId(x.icon));
+    // Ethereal Weapon pulls Lich Bane (+12.1 pts) and Dusk and Dawn (+8.7) both; Gwen's own Dusk and Dawn stays
+    expect(path("Gwen", [])).toContain(2510);
+    expect(path("Gwen", [1029])).toContain(2510);
+    expect(path("Gwen", [1029])).not.toContain(3100);
+    expect(go("Gwen", [1029]).rules).toContain("clashSwapPull");
+    // a mage whose builds don't list Dusk and Dawn still takes Lich Bane (Aurora, above)
+    expect(path("Aurora", [1029])).toContain(3100);
+  }, 30_000);
+
   it("an augment opening that names a turned form opens the item you buy (Juiced: Muramana -> Manamune on Akshan)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
