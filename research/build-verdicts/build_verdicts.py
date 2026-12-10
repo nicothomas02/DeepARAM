@@ -64,6 +64,16 @@ def pools():
     return out
 
 
+# The live Mayhem pool (simulator/data/augment_pools.json, what tests/simulator/test_sim_outputs_in_pool.py checks):
+# a case's augment must be one the champion is still offered. AramHex's per-patch picks above lag a patch behind
+# (16.24 took Purist - Caster from Olaf while the 16.23 picks still had it).
+LIVE = {cid: set(v) for cid, v in json.load(open(os.path.join(ROOT, "simulator", "data", "augment_pools.json")))["pools"].items()}
+
+
+def in_live_pool(cid, aug):
+    return aug is None or aug in LIVE.get(str(cid), set())
+
+
 def items6(b):
     out = []
     for i in (b.get("boots") or [])[:1] + (b.get("core") or []) + (b.get("later") or []):
@@ -161,6 +171,7 @@ def pairs():
             if len(b6) < 5: continue
             role = STYLE_ROLE.get(b["style"]) or STYLE_ROLE.get(main["style"]) or ut.CROLE.get(champ.lower()) or ""
             augs = [None] + sorted({key_of(t) for t in (b.get("triggers") or []) + [c for c in CONVERTERS if c in pool.get(cid, set())]} - {None})
+            augs = [x for x in augs if in_live_pool(cid, x)]
             yield {"champion": champ, "id": int(cid), "main": main["style"], "alt": b["style"], "niche": bool(b.get("niche")),
                    "role": role, "augs": augs, "main_items": m6, "alt_items": b6}
 
@@ -213,6 +224,16 @@ def lock(res):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--prune"]:
+        # After a patch takes an augment out of a champion's pool: drop the locked cases that use it, without
+        # re-simulating (a full run re-pins every verdict, which needs Nico's OK).
+        cid = {v: k for k, v in ut.names.items()}
+        locked = json.load(open(OUT))
+        keep = [c for c in locked if in_live_pool(cid.get(c["objects"]["champions"][0]), c["augment"])]
+        json.dump(keep, open(OUT, "w"), indent=1)
+        print(len(locked) - len(keep), "locked cases dropped (augment out of the live pool):",
+              [c["id"] for c in locked if c not in keep])
+        sys.exit(0)
     todo = list(cases(with_best(list(pairs()))))
     with ThreadPoolExecutor(4) as ex:
         res = [r for r in ex.map(run, todo) if r]
