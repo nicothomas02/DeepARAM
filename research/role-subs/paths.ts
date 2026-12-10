@@ -7,7 +7,7 @@ import { GET as overlayGET } from "@/app/data/overlay.json/route";
 import { GET as kindsGET } from "@/app/data/damage-types.json/route";
 import { GET as picksGET } from "@/app/data/augment-picks.json/route";
 import { GET as fitGET } from "@/app/data/team-fit.json/route";
-import { plan, itemId } from "@/lib/engine/build-engine";
+import { plan, itemId, RULES } from "@/lib/engine/build-engine";
 import { championPage } from "@/lib/champion-page";
 import championIds from "@/data/champion-ids.json";
 
@@ -38,6 +38,7 @@ const main = async () => {
     }
     writeFileSync(cardPath, JSON.stringify(card));
   }
+  for (const r of (process.env.OFF ?? "").split(",").filter(Boolean)) (RULES as Record<string, { on: boolean }>)[r].on = false;
   writeFileSync(outPath, "");
   for (const r of rows) {
     const a = alias.get(r.champion_id);
@@ -55,7 +56,7 @@ const main = async () => {
       try { p = plan({ champ: c, kinds, picks, fit, game, taken } as never); } catch { continue; }
       const path = p.path.map((x: Named) => itemId(x?.icon ?? null) % 10000).filter((i: number) => legend(i));
       const alts = (p.nextAlts ?? []).map((x: Named) => itemId(x?.icon ?? null) % 10000).filter((i: number) => legend(i));
-      appendFileSync(outPath, JSON.stringify({ game: r.game, champ: a, cid: r.champion_id, k, taken, owned: game.items.map((i) => i % 10000), path, alts }) + "\n");
+      appendFileSync(outPath, JSON.stringify({ game: r.game, champ: a, cid: r.champion_id, k, taken, owned: game.items.map((i) => i % 10000), path, alts, applied: (p as { applied?: string[] }).applied?.includes("rolePairs") ?? null }) + "\n");
     }
   }
 };

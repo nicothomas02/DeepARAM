@@ -103,3 +103,16 @@ if d_both:
 json.dump(dict(subs={f'{a}-{b}': v for (a, b), v in subs.items()}, card=card_flags,
                owned=[[a, p[0], p[1], n] for (a, p), n in owned_case.most_common()],
                fresh=[[a, p[0], p[1], n] for (a, p), n in fresh_case.most_common()]), open(out, 'w'), indent=1)
+# Engine data (rule rolePairs, Nico's card 2026-12-10 "Block unless clearly better"): EMIT=path/role-pairs.json
+if os.environ.get('EMIT'):
+    import re
+    key = lambda a: re.sub(r'[^a-z]', '', a.lower())
+    ex = defaultdict(list)
+    for c in by_c:
+        a = alias.get(c)
+        if not a: continue
+        for p in subs:
+            if exempt(c, p): ex[key(a)].append(list(p))
+    json.dump(dict(about="Same-role item pairs: bought in about the same slot, same stat kind, and built together by a champion's players under 35% as often as chance (archive, all 10 players, pooled within champion; research/role-subs/flag.py). exempt: champions whose own players combine a pair (2+ holders, 80%+ of chance).",
+                   pairs=[list(p) for p in sorted(subs)], exempt=dict(sorted(ex.items()))), open(os.environ['EMIT'], 'w'), indent=None, separators=(',', ':'))
+    print('wrote', os.environ['EMIT'], len(subs), 'pairs,', sum(len(v) for v in ex.values()), 'exemptions')
