@@ -378,5 +378,7 @@
  "Get the app →": "Tải ứng dụng →",
  "From the DeepARAM app": "Từ ứng dụng DeepARAM",
  "Last game": "Trận gần nhất",
- "Find a champion": "Tìm tướng"
+ "Find a champion": "Tìm tướng",
+ "Find a player": "Tìm người chơi",
+ "{n} players met once not shown": "Không hiện {n} người chơi chỉ gặp một lần"
 }

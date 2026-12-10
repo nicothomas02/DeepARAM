@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import championIds from "@/data/champion-ids.json";
 import championNames from "@/data/champion-names.json";
-import { championStats, summary, type HistoryGame } from "@/lib/my-stats";
+import { allies, allyStats, championStats, summary, type HistoryGame } from "@/lib/my-stats";
 import { DEEPSCORE_ONE_LINE } from "@/lib/deepscore-scale";
 import DataTable, { type Column, type Row } from "./DataTable";
 import { LocalDate, useLang, useNames, useT } from "./I18n";
@@ -20,6 +20,9 @@ import { LocalDate, useLang, useNames, useT } from "./I18n";
 // DeepScore leads and is the default order: your own DeepScore, each champion against your other champions (and each
 // augment or item against your others on that champion), since the site's champion DeepScore says how a champion does
 // for everyone, not for you.
+// Players you played with (Nico 2026-12-10: "ally stats, most played with, ... with you"): only from your own saved
+// games, which keep your teammates' Riot IDs and a few of their stats. Nothing is looked up about them (no Riot API, no
+// other accounts), so choosing one opens your games together here (?ally=) rather than their own account's stats.
 
 const IDS = championIds as Record<string, number>;
 const ALIAS = Object.fromEntries(Object.entries(IDS).map(([a, id]) => [id, a]));
@@ -37,7 +40,9 @@ type History = { puuid: string; games: HistoryGame[] };
 
 export default function AppStats() {
   const [h, setH] = useState<History | null | undefined>(undefined);
-  const champ = useSearchParams().get("champ");
+  const params = useSearchParams();
+  const champ = params.get("champ");
+  const ally = params.get("ally");
 
   useEffect(() => {
     let live = true;
@@ -52,7 +57,9 @@ export default function AppStats() {
 
   if (!h) return null;
   const id = champ && champ in IDS ? IDS[champ] : null;
-  return id !== null ? <ChampionView h={h} alias={champ!} id={id} /> : <Overview h={h} />;
+  if (id !== null) return <ChampionView h={h} alias={champ!} id={id} />;
+  if (ally) return <AllyView h={h} allyKey={ally.toLowerCase()} />;
+  return <Overview h={h} />;
 }
 
 function Overview({ h }: { h: History }) {
@@ -112,7 +119,47 @@ function Overview({ h }: { h: History }) {
       <Form games={s.recent} label={t("Recent games")} />
       <h3 className="app-stats-head">{t("Champions")}</h3>
       <DataTable columns={columns} rows={rows} initialSort={{ key: "deepScore", desc: true }} searchKey="champion" searchLabel={t("Find a champion")} />
+      <Allies h={h} />
     </div>
+  );
+}
+
+/** Teammates you met at least twice, most games together first (a one-off random teammate says little). */
+function Allies({ h }: { h: History }) {
+  const t = useT("stats");
+  const a = useMemo(() => allies(h.games, h.puuid), [h]);
+  if (!a?.rows.length) return null;
+  const columns: Column[] = [
+    { key: "player", label: t("Player"), format: "text", hrefKey: "open" },
+    { key: "deepScore", label: "DeepScore", format: "deepscore", hint: MY_DEEPSCORE_HELP },
+    { key: "games", label: t("Games together"), format: "int" },
+    { key: "winRate", label: t("Win rate together"), format: "pct" },
+    { key: "main", label: t("Their champions"), format: "champion-icon", sortable: false },
+    { key: "kda", label: t("Their KDA"), format: "num2", phone: "hide" },
+    { key: "damage", label: t("Their damage"), format: "int", phone: "hide" },
+  ];
+  const rows: Row[] = a.rows.map((r) => ({
+    player: r.name,
+    open: `/account?ally=${encodeURIComponent(r.key)}`,
+    deepScore: r.deepScore,
+    edge: r.edge,
+    games: r.n,
+    winRate: r.w / r.n,
+    main: ALIAS[r.champs[0]] ?? "",
+    kda: r.kda,
+    damage: r.damage,
+    last: r.last,
+  }));
+  return (
+    <>
+      <h3 className="app-stats-head">
+        {t("Teammates")}{" "}
+        <small className="muted" title={t("Only from games you played together, saved in your own history.")}>
+          {t("{n} players met once not shown", { n: a.once.toLocaleString() })}
+        </small>
+      </h3>
+      <DataTable columns={columns} rows={rows} initialSort={{ key: "games", desc: true }} searchKey="player" searchLabel={t("Find a player")} />
+    </>
   );
 }
 
@@ -280,6 +327,141 @@ function ChampionView({ h, alias, id }: { h: History; alias: string; id: number 
         </>
       )}
       <h3 className="app-stats-head">{t("Games")}</h3>
+      <DataTable columns={gameColumns} rows={gameRows} initialSort={{ key: "played", desc: true }} />
+    </div>
+  );
+}
+
+function AllyView({ h, allyKey }: { h: History; allyKey: string }) {
+  const t = useT("stats");
+  const names = useNames();
+  const lang = useLang();
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = box.current;
+    if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView();
+  }, [allyKey]);
+  const s = useMemo(() => allyStats(h.games, h.puuid, allyKey), [h, allyKey]);
+  const back = (
+    <Link className="inline-link app-stats-back" href="/account" scroll={false}>
+      ← {t("Back to My Stats")}
+    </Link>
+  );
+  if (!s) {
+    return (
+      <div className="app-stats" ref={box}>
+        {back}
+      </div>
+    );
+  }
+  const champName = (id: number) => names("champions", ALIAS[id] ?? "", NAMES[ALIAS[id]] ?? "");
+  const date = (ms: number) => new Date(ms).toLocaleDateString(lang === "en" ? "en-US" : lang, { month: "short", day: "numeric", ...(new Date(ms).getFullYear() !== new Date().getFullYear() && { year: "numeric" }) });
+  const rate = s.wins / s.games;
+  const champColumns: Column[] = [
+    { key: "champion", label: t("Champion"), format: "champion" },
+    { key: "deepScore", label: "DeepScore", format: "deepscore", hint: MY_DEEPSCORE_HELP },
+    { key: "games", label: t("Games"), format: "int" },
+    { key: "winRate", label: t("Win rate"), format: "pct" },
+  ];
+  const champRows = (list: { key: number; n: number; w: number; deepScore: number; edge: number }[], open: boolean): Row[] =>
+    list
+      .filter((c) => ALIAS[c.key])
+      .map((c) => ({ champion: ALIAS[c.key], ...(open && { open: `/account?champ=${ALIAS[c.key]}` }), deepScore: c.deepScore, edge: c.edge, games: c.n, winRate: c.w / c.n }));
+  const duoColumns: Column[] = [
+    { key: "duo", label: t("Duos"), format: "text" },
+    { key: "deepScore", label: "DeepScore", format: "deepscore", hint: MY_DEEPSCORE_HELP },
+    { key: "games", label: t("Games"), format: "int" },
+    { key: "winRate", label: t("Win rate"), format: "pct" },
+  ];
+  const duoRows: Row[] = s.duos.map((d) => {
+    const [a, b] = d.key.split("-").map(Number);
+    return { duo: `${champName(a)} + ${champName(b) || "?"}`, deepScore: d.deepScore, edge: d.edge, games: d.n, winRate: d.w / d.n };
+  });
+  const gameColumns: Column[] = [
+    { key: "date", label: t("Date"), format: "text", sortKey: "played" },
+    { key: "result", label: t("Result"), format: "text", sortKey: "won" },
+    { key: "mine", label: t("Champion"), format: "champion-icon", sortable: false },
+    { key: "kda", label: t("K / D / A"), format: "text", sortKey: "kdaRatio" },
+    { key: "theirs", label: t("Their champions"), format: "champion-icon", sortable: false },
+    { key: "theirKda", label: t("Their KDA"), format: "text", sortable: false, phone: "hide" },
+    { key: "length", label: t("Length"), format: "text", sortKey: "duration", phone: "hide" },
+  ];
+  const gameRows: Row[] = s.list.map((g) => ({
+    id: g.id,
+    date: date(g.played),
+    played: g.played,
+    result: t(g.win ? "Win" : "Loss"),
+    won: g.win ? 1 : 0,
+    mine: ALIAS[g.mine] ?? "",
+    kda: `${g.kills} / ${g.deaths} / ${g.assists}`,
+    kdaRatio: (g.kills + g.assists) / Math.max(1, g.deaths),
+    theirs: ALIAS[g.theirs] ?? "",
+    theirKda: g.theirKda,
+    length: mmss(g.duration),
+    duration: g.duration,
+  }));
+  const form = s.list.slice(0, 20).map((g) => ({ win: g.win, champ: ALIAS[g.theirs] ?? "" }));
+  const formWins = form.filter((g) => g.win).length;
+  return (
+    <div className="app-stats app-stats-champ" ref={box}>
+      {back}
+      <div className="app-stats-champ-head">
+        <span className="acct-avatar" aria-hidden="true">
+          {s.name.slice(0, 1).toUpperCase()}
+        </span>
+        <div>
+          <h3>{s.name}</h3>
+          <p className="acct-hint">
+            {t(s.games === 1 ? "1 game together" : "{n} games together", { n: s.games.toLocaleString() })} · {t("{w} W · {l} L", { w: s.wins, l: s.games - s.wins })} ·{" "}
+            <LocalDate iso={new Date(s.first).toISOString()} /> – <LocalDate iso={new Date(s.last).toISOString()} />
+          </p>
+          <p className="acct-hint">{t("Only from games you played together, saved in your own history.")}</p>
+        </div>
+      </div>
+      <div className="stat-row">
+        <div>
+          <b className={wrClass(rate)}>{pct(rate)}</b>
+          <span>
+            {t("Win rate together")}
+            {s.otherRate !== null && <> · {t("{wr} in your other games", { wr: pct(s.otherRate) })}</>}
+          </span>
+        </div>
+        <div>
+          <b>{s.theirKda.toFixed(2)}</b>
+          <span>
+            {t("Their KDA")} · {s.theirKills.toFixed(1)} / {s.theirDeaths.toFixed(1)} / {s.theirAssists.toFixed(1)}
+          </span>
+        </div>
+        <div>
+          <b>{s.myKda.toFixed(2)}</b>
+          <span>
+            {t("Your KDA with them")} · {t("{kda} in all your games", { kda: s.myKdaAll.toFixed(2) })}
+          </span>
+        </div>
+        <div>
+          <b>{s.theirDamage.toLocaleString()}</b>
+          <span>
+            {t("Their damage per game")} · {t("Out-damaged you")} {pct(s.outDamaged)}
+          </span>
+        </div>
+      </div>
+      <h3 className="app-stats-head">
+        {t("Recent games together")} <small className="muted">{`${formWins}–${form.length - formWins}`}</small>
+      </h3>
+      <Form games={form} label={t("Their champions, newest first")} />
+      <h3 className="app-stats-head">{t("Your champions with them")}</h3>
+      <DataTable columns={champColumns.map((c) => (c.key === "champion" ? { ...c, hrefKey: "open" } : c))} rows={champRows(s.mine, true)} initialSort={{ key: "deepScore", desc: true }} />
+      <h3 className="app-stats-head">{t("Their champions")}</h3>
+      <DataTable columns={champColumns} rows={champRows(s.theirs, false)} initialSort={{ key: "deepScore", desc: true }} />
+      {duoRows.length > 1 && (
+        <>
+          <h3 className="app-stats-head">
+            {t("Duos")} <small className="muted">{t("Your champion + theirs")}</small>
+          </h3>
+          <DataTable columns={duoColumns} rows={duoRows} initialSort={{ key: "deepScore", desc: true }} />
+        </>
+      )}
+      <h3 className="app-stats-head">{t("Games together")}</h3>
       <DataTable columns={gameColumns} rows={gameRows} initialSort={{ key: "played", desc: true }} />
     </div>
   );

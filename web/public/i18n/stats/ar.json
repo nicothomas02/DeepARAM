@@ -378,5 +378,7 @@
  "Get the app →": "احصل على التطبيق ←",
  "From the DeepARAM app": "من تطبيق DeepARAM",
  "Last game": "آخر مباراة",
- "Find a champion": "ابحث عن بطل"
+ "Find a champion": "ابحث عن بطل",
+ "Find a player": "ابحث عن لاعب",
+ "{n} players met once not shown": "لا يظهر {n} لاعبًا التقيت بهم مرة واحدة"
 }

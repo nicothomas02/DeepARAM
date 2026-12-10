@@ -378,5 +378,7 @@
  "Get the app →": "Descargar la app →",
  "From the DeepARAM app": "Desde la app de DeepARAM",
  "Last game": "Última partida",
- "Find a champion": "Buscar campeón"
+ "Find a champion": "Buscar campeón",
+ "Find a player": "Buscar un jugador",
+ "{n} players met once not shown": "No se muestran {n} jugadores con los que coincidiste una vez"
 }

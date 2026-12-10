@@ -378,5 +378,7 @@
  "Get the app →": "获取应用 →",
  "From the DeepARAM app": "来自 DeepARAM 应用",
  "Last game": "最近一局",
- "Find a champion": "查找英雄"
+ "Find a champion": "查找英雄",
+ "Find a player": "查找玩家",
+ "{n} players met once not shown": "未显示仅同队一次的 {n} 名玩家"
 }

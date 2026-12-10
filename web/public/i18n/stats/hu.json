@@ -378,5 +378,7 @@
  "Get the app →": "Alkalmazás letöltése →",
  "From the DeepARAM app": "A DeepARAM alkalmazásból",
  "Last game": "Utolsó meccs",
- "Find a champion": "Bajnok keresése"
+ "Find a champion": "Bajnok keresése",
+ "Find a player": "Játékos keresése",
+ "{n} players met once not shown": "{n} egyszer látott játékos nem látszik"
 }

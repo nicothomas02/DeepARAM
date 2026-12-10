@@ -378,5 +378,7 @@
  "Get the app →": "Stáhnout aplikaci →",
  "From the DeepARAM app": "Z aplikace DeepARAM",
  "Last game": "Poslední hra",
- "Find a champion": "Najít šampiona"
+ "Find a champion": "Najít šampiona",
+ "Find a player": "Najít hráče",
+ "{n} players met once not shown": "{n} hráčů, se kterými jste hráli jen jednou, se nezobrazuje"
 }

@@ -378,5 +378,7 @@
  "Get the app →": "Скачать приложение →",
  "From the DeepARAM app": "Из приложения DeepARAM",
  "Last game": "Последняя игра",
- "Find a champion": "Найти чемпиона"
+ "Find a champion": "Найти чемпиона",
+ "Find a player": "Найти игрока",
+ "{n} players met once not shown": "{n} игроков, встреченных один раз, не показаны"
 }

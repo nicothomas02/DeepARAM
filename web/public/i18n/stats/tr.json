@@ -378,5 +378,7 @@
  "Get the app →": "Uygulamayı indir →",
  "From the DeepARAM app": "DeepARAM uygulamasından",
  "Last game": "Son oyun",
- "Find a champion": "Şampiyon bul"
+ "Find a champion": "Şampiyon bul",
+ "Find a player": "Oyuncu bul",
+ "{n} players met once not shown": "Bir kez karşılaştığın {n} oyuncu gösterilmiyor"
 }

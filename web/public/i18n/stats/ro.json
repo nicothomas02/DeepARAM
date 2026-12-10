@@ -378,5 +378,7 @@
  "Get the app →": "Descarcă aplicația →",
  "From the DeepARAM app": "Din aplicația DeepARAM",
  "Last game": "Ultimul meci",
- "Find a champion": "Caută un campion"
+ "Find a champion": "Caută un campion",
+ "Find a player": "Caută un jucător",
+ "{n} players met once not shown": "{n} jucători întâlniți o singură dată nu sunt afișați"
 }

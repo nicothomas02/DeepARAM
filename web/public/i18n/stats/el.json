@@ -378,5 +378,7 @@
  "Get the app →": "Κατέβασε την εφαρμογή →",
  "From the DeepARAM app": "Από την εφαρμογή DeepARAM",
  "Last game": "Τελευταίο παιχνίδι",
- "Find a champion": "Βρες πρωταθλητή"
+ "Find a champion": "Βρες πρωταθλητή",
+ "Find a player": "Βρες παίκτη",
+ "{n} players met once not shown": "Δεν εμφανίζονται {n} παίκτες που συνάντησες μία φορά"
 }

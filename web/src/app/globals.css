@@ -5198,7 +5198,7 @@ th > button[data-tip] {
 
 .btn.danger { background: var(--bad); color: #fff; }
 
-/* Signed-in account page: a welcome, links to each section, then the sections in order. */
+/* Signed-in account page: a welcome with the Profile settings button, then the stats. */
 .acct-page { display: grid; gap: 1.5rem; }
 .acct-welcome {
   display: grid;
@@ -5218,20 +5218,19 @@ th > button[data-tip] {
 .acct-status a { color: inherit; font-weight: 600; text-decoration: none; }
 .acct-status a:hover { text-decoration: underline; }
 @media (max-width: 560px) {
-  .acct-welcome { grid-template-columns: auto 1fr; }
   .acct-welcome > img, .acct-avatar { width: 56px; height: 56px; font-size: 1.6rem; }
-  .acct-welcome .btn { grid-column: 1 / -1; justify-self: start; }
 }
-.acct-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.acct-nav a {
-  padding: 0.35rem 0.85rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--fg);
-  font-size: 0.875rem;
-  text-decoration: none;
-}
-.acct-nav a:hover, .acct-nav a:focus-visible { border-color: var(--accent); color: var(--accent); }
+/* Profile settings: an icon button (hover names it) that opens the Riot account, profile and security under the welcome. */
+.acct-gear { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border-radius: 50%; }
+.acct-gear svg { transition: rotate 0.25s; }
+.acct-gear.on { border-color: var(--accent); color: var(--accent); }
+.acct-gear.on svg { rotate: 60deg; }
+html[data-motion="reduce"] .acct-gear svg { transition: none; }
+@media (prefers-reduced-motion: reduce) { .acct-gear svg { transition: none; } }
+.acct-riot-id { font-weight: 600; }
+.acct-settings-panel { padding: 0.25rem 0 0.5rem; border-bottom: 1px solid var(--line); scroll-margin-top: 5rem; }
+.acct-settings-panel > .acct-group:first-child .acct-sub { margin-top: 0; }
+.acct-signout { margin-top: 1rem; }
 .acct-group, #my-stats, #kitchen { scroll-margin-top: 5rem; }
 .acct-group > h2 { margin: 0 0 0.75rem; font-size: 1.25rem; }
 /* The owner's splash, faint behind the welcome card (src/data/profile-banner.json). */
@@ -5247,13 +5246,6 @@ th > button[data-tip] {
   mask-image: linear-gradient(to right, transparent, #000 55%);
   pointer-events: none;
 }
-/* Profile, sign-in and security: folded away until opened (or linked to). */
-.acct-settings > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; }
-.acct-settings > summary::-webkit-details-marker { display: none; }
-.acct-settings > summary h2 { margin: 0; font-size: 1.25rem; }
-.acct-settings > summary::after { content: "▸"; margin-left: auto; color: var(--muted); transition: rotate 0.15s; }
-.acct-settings[open] > summary::after { rotate: 90deg; }
-.acct-settings[open] > summary { margin-bottom: 0.75rem; }
 .acct-sub { margin: 1.25rem 0 0.5rem; font-size: 1rem; }
 /* My Stats from the app: record, recent results, top champions. */
 .app-stats { display: grid; gap: 0.75rem; margin-bottom: 1rem; }
@@ -7944,3 +7936,5 @@ html[data-view="detailed"] .wr-ci {
 .research-study.sim-analysis > .card {
   margin-top: 1rem;
 }
+/* A teammate's games together (My Stats ?ally=): their initial in place of a champion icon. */
+.app-stats-champ-head .acct-avatar { width: 56px; height: 56px; flex: none; font-size: 1.6rem; background: var(--accent); box-shadow: none; }

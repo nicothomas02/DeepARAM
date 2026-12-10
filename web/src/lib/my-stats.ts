@@ -10,7 +10,7 @@ export type MyStats = {
   assists: number;
   totalDamageDealtToChampions: number;
 } & Partial<Record<`playerAugment${1 | 2 | 3 | 4 | 5 | 6}` | `item${0 | 1 | 2 | 3 | 4 | 5 | 6}`, number>>;
-export type Me = { championId: number; stats: MyStats };
+export type Me = { championId: number; teamId?: number; stats: MyStats };
 export type HistoryGame = { gameId?: number; gameCreation: number; gameDuration: number; participants: ({ puuid?: string } & Partial<Me>)[] };
 type Mine = { g: HistoryGame; p: Me };
 
@@ -134,6 +134,136 @@ export function championStats(games: HistoryGame[], me: string, championId: numb
       damage: x.p.stats.totalDamageDealtToChampions,
       augments: augments(x),
       items: items(x),
+    })),
+  };
+}
+
+// ---------- players you played with ----------
+// Only from the player's own saved games: each game keeps its teammates' Riot IDs and a few of their stats
+// (lib/match-history.ts). Nothing is looked up about anyone (no Riot API, no other accounts), so a teammate's
+// "page" is only the games you played together.
+
+/** A teammate as a saved game keeps them. */
+type MateRow = { championId?: number; teamId?: number; puuid?: string; riotIdGameName?: string; riotIdTagline?: string; stats?: Partial<MyStats> };
+
+/** The key a teammate is grouped by: their Riot ID, lower case (Riot IDs aren't case-sensitive). Null for none. */
+export function allyKey(name?: string, tag?: string): string | null {
+  const n = (name ?? "").trim();
+  if (!n) return null;
+  return `${n}#${(tag ?? "").trim()}`.toLowerCase();
+}
+
+type Together = { g: HistoryGame; p: Me; m: MateRow };
+
+/** Every game with a teammate, newest first, grouped by teammate. */
+function togetherByAlly(games: HistoryGame[], me: string) {
+  const out = new Map<string, { name: string; list: Together[] }>();
+  for (const x of mine(games, me).sort(newestFirst)) {
+    for (const m of x.g.participants as MateRow[]) {
+      if (m.puuid === me || (x.p.teamId !== undefined && m.teamId !== x.p.teamId)) continue;
+      const key = allyKey(m.riotIdGameName, m.riotIdTagline);
+      if (!key) continue;
+      const a = out.get(key) ?? { name: m.riotIdTagline ? `${m.riotIdGameName}#${m.riotIdTagline}` : m.riotIdGameName!, list: [] };
+      a.list.push({ ...x, m });
+      out.set(key, a);
+    }
+  }
+  return out;
+}
+
+const theirKda = (list: Together[]) =>
+  (list.reduce((s, x) => s + (x.m.stats?.kills ?? 0) + (x.m.stats?.assists ?? 0), 0)) / Math.max(1, list.reduce((s, x) => s + (x.m.stats?.deaths ?? 0), 0));
+
+/** The teammates you played with at least `min` times: games and record together, your DeepScore together (each ally
+ *  against your other allies, starting from your win rate with them and trusting few games less), their KDA and
+ *  damage, the champions they played most, and how many other players you met fewer times. */
+export function allies(games: HistoryGame[], me: string, min = 2) {
+  const all = mine(games, me);
+  if (!all.length) return null;
+  const mean = all.filter((x) => x.p.stats.win).length / all.length;
+  const groups = [...togetherByAlly(games, me)];
+  const rows = groups
+    .filter(([, a]) => a.list.length >= min)
+    .map(([key, a]) => {
+      const w = a.list.filter((x) => x.p.stats.win).length;
+      const champs = new Map<number, number>();
+      for (const x of a.list) if (x.m.championId) champs.set(x.m.championId, (champs.get(x.m.championId) ?? 0) + 1);
+      return {
+        key,
+        name: a.name,
+        n: a.list.length,
+        w,
+        kda: theirKda(a.list),
+        damage: Math.round(a.list.reduce((s, x) => s + (x.m.stats?.totalDamageDealtToChampions ?? 0), 0) / a.list.length),
+        last: a.list[0].g.gameCreation,
+        champs: [...champs].sort((p, q) => q[1] - p[1]).map(([id]) => id),
+      };
+    });
+  const scores = personalScores(rows, mean);
+  return {
+    rows: rows.map((r, i) => ({ ...r, deepScore: scores[i].deepScore, edge: scores[i].edge })),
+    once: groups.filter(([, a]) => a.list.length < min).length,
+  };
+}
+
+/** Your games with one teammate: record against your other games, their KDA and damage, your champions with them,
+ *  theirs, your champion + theirs pairs, and every game, newest first. Null when you never played with them. */
+export function allyStats(games: HistoryGame[], me: string, key: string) {
+  const all = mine(games, me);
+  const a = togetherByAlly(games, me).get(key);
+  if (!a || !all.length) return null;
+  const on = a.list;
+  const ids = new Set(on.map((x) => x.g));
+  const others = all.filter((x) => !ids.has(x.g));
+  const w = on.filter((x) => x.p.stats.win).length;
+  const myT = empty();
+  on.forEach((x) => add(myT, x));
+  const allT = empty();
+  all.forEach((x) => add(allT, x));
+
+  const tally = <K>(keyOf: (x: Together) => K) => {
+    const m = new Map<K, { n: number; w: number }>();
+    for (const x of on) {
+      const k = keyOf(x);
+      const c = m.get(k) ?? { n: 0, w: 0 };
+      c.n++;
+      if (x.p.stats.win) c.w++;
+      m.set(k, c);
+    }
+    const rows = [...m].map(([k, c]) => ({ key: k, ...c }));
+    const scores = personalScores(rows, w / on.length);
+    return rows.map((r, i) => ({ ...r, deepScore: scores[i].deepScore, edge: scores[i].edge }));
+  };
+  const n = on.length;
+  return {
+    name: a.name,
+    games: n,
+    wins: w,
+    otherRate: others.length ? others.filter((x) => x.p.stats.win).length / others.length : null,
+    theirKda: theirKda(on),
+    theirKills: on.reduce((s, x) => s + (x.m.stats?.kills ?? 0), 0) / n,
+    theirDeaths: on.reduce((s, x) => s + (x.m.stats?.deaths ?? 0), 0) / n,
+    theirAssists: on.reduce((s, x) => s + (x.m.stats?.assists ?? 0), 0) / n,
+    theirDamage: Math.round(on.reduce((s, x) => s + (x.m.stats?.totalDamageDealtToChampions ?? 0), 0) / n),
+    myKda: kda(myT),
+    myKdaAll: kda(allT),
+    outDamaged: on.filter((x) => (x.m.stats?.totalDamageDealtToChampions ?? 0) > x.p.stats.totalDamageDealtToChampions).length / n,
+    first: on[n - 1].g.gameCreation,
+    last: on[0].g.gameCreation,
+    mine: tally((x) => x.p.championId),
+    theirs: tally((x) => x.m.championId ?? 0).filter((r) => r.key > 0),
+    duos: tally((x) => `${x.p.championId}-${x.m.championId ?? 0}`),
+    list: on.map((x) => ({
+      id: x.g.gameId ?? x.g.gameCreation,
+      played: x.g.gameCreation,
+      duration: x.g.gameDuration,
+      win: x.p.stats.win,
+      mine: x.p.championId,
+      theirs: x.m.championId ?? 0,
+      kills: x.p.stats.kills,
+      deaths: x.p.stats.deaths,
+      assists: x.p.stats.assists,
+      theirKda: `${x.m.stats?.kills ?? 0} / ${x.m.stats?.deaths ?? 0} / ${x.m.stats?.assists ?? 0}`,
     })),
   };
 }

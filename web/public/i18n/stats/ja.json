@@ -378,5 +378,7 @@
  "Get the app →": "アプリを入手 →",
  "From the DeepARAM app": "DeepARAM アプリから",
  "Last game": "最終試合",
- "Find a champion": "チャンピオンを検索"
+ "Find a champion": "チャンピオンを検索",
+ "Find a player": "プレイヤーを検索",
+ "{n} players met once not shown": "1回だけ一緒になった{n}人は非表示"
 }
