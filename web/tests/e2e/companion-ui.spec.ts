@@ -349,11 +349,15 @@ test.describe("companion screen, read by a pretend player", () => {
       <button>BEES!!! Take'em Down Down Down</button>
       <p>Win rate <span>NaN</span>%</p>
       <button>Take Take</button>
+      <h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">My Stats</h2>
+      <button style="width:40px;overflow:hidden;white-space:nowrap">Reroll marked cards now</button>
     </main>`);
     await page.addScriptTag({ path: join(UI, "ui-checks.js") });
     const found = (await check(page)).map((f) => `${f.rule}: ${f.text}`);
     expect(found.filter((f) => /^(junk-text|doubled-word)/.test(f) && /Infinity|Tap|Down/.test(f)), "names flagged as junk or doubled").toEqual([]);
     expect(found.some((f) => f.startsWith("junk-text") && f.includes("NaN")), "NaN still flagged").toBe(true);
     expect(found.some((f) => f.startsWith("doubled-word") && f.includes("Take Take")), "Take Take still flagged").toBe(true);
+    expect(found.filter((f) => f.startsWith("text-cut") && f.includes("My Stats")), "screen-reader-only heading flagged as cut").toEqual([]);
+    expect(found.some((f) => f.startsWith("text-cut") && f.includes("Reroll marked")), "a really cut label still flagged").toBe(true);
   });
 });
