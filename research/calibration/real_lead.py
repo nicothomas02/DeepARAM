@@ -6,7 +6,8 @@ web/src/lib/engine/build-engine.ts and apps/native/engine/src/plan.cpp), the aug
 (research/augment-interactions/best_score.py) and the base-card score all read this one table, so the real-data
 side of every item decision is computed once.
 
-Lead, in win-rate points, AramHex latest patch, all brackets: (holders' win rate - the champion's) shrunk toward 0 by
+Lead, in win-rate points, AramHex latest two patches pooled (a patch-day sample alone is thin and would flip items
+back and forth: 2026-12-10, one stats push changed 351 of 687 replayed moments), all brackets: (holders' win rate - the champion's) shrunk toward 0 by
 games (g / (g + PRIOR), PRIOR 400, as simulator/tools/calibration.py), plus the item's measured selection offset
 (research/selection-bias: the clear offsets measured without this champion's own archive games where they exist,
 else the shrunk scan), because counter items are bought into harder games and look worse than they are. se is the
@@ -17,7 +18,7 @@ Writes web/src/data/item-real-lead.json: {"about", "patch", "prior", "champions"
 import json, math, os, re
 
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-PRIOR, MIN_GAMES = 400, 300
+PRIOR, MIN_GAMES, POOL = 400, 300, 2
 OUT = os.path.join(R, "web", "src", "data", "item-real-lead.json")
 
 
@@ -36,8 +37,18 @@ def offsets():
 
 
 def build():
-    patch = json.load(open(os.path.join(R, "data", "aramhex", "patches", "index.json")))["latest"]
-    real = json.load(open(os.path.join(R, "data", "aramhex", "patches", patch, "items.json")))
+    idx = json.load(open(os.path.join(R, "data", "aramhex", "patches", "index.json")))
+    ps = idx.get("patches") or [idx["latest"]]
+    pool = ps[: ps.index(idx["latest"]) + 1][-POOL:] if idx["latest"] in ps else [idx["latest"]]
+    patch = "+".join(pool)
+    real = {}  # champion id -> {"all": [games, wins], "items": {id: [games, wins]}}, summed over the pooled patches
+    for pt in pool:
+        for cid, ri in json.load(open(os.path.join(R, "data", "aramhex", "patches", pt, "items.json"))).items():
+            r = real.setdefault(cid, {"all": [0, 0], "items": {}})
+            r["all"] = [r["all"][0] + ri["all"][0], r["all"][1] + ri["all"][1]]
+            for xid, (g, w) in ri["items"].items():
+                a = r["items"].get(xid, [0, 0])
+                r["items"][xid] = [a[0] + g, a[1] + w]
     items = json.load(open(os.path.join(R, "simulator", "data", "items.json")))["items"]
     legendary = {v["id"] for v in items.values() if v.get("slot") == "legendary"}
     off = offsets()
