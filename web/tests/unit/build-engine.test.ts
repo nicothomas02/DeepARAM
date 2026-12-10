@@ -632,6 +632,27 @@ describe("build engine", () => {
     expect(p.rules).toContain("swapCoreFallback");
   }, 60_000);
 
+  it("Enchanting Butterflies puts heal and shield power items in place of utility items without it (augmentOpens, opensLaterSlot)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    // Nico 2026-12-07 (Yuumi game, card "Yes, marked Projected"): each volley scales with heal and shield power, so his
+    // Mikael's Blessing beat the app's 6th item, Shurelya's Battlesong
+    const ids = (c: string, taken: number[]) => plan({ champ: champs.find((x) => x.id === c)!, kinds: k, picks: p0, fit: null,
+      game: { champ: c, items: [], level: 9, gold: 0, t: 500, dead: false }, taken }).path.map((x) => itemId(x.icon) % 10000);
+    // since the 12-08 stats Yuumi's own path already ends in Mikael's with no Shurelya's, so Renata carries the check
+    expect(ids("Yuumi", [3163])).not.toContain(2065);
+    expect(ids("Yuumi", [3163])).toContain(3222);
+    expect(ids("Renata", [])).toContain(2065);
+    expect(ids("Renata", [3163])).not.toContain(2065);
+    expect(ids("Renata", [3163])).toContain(3504);
+    // a 5th-slot opening takes that slot: Nami keeps her 6th item (Staff of Flowing Water), only Imperial Mandate goes
+    const nami = ids("Nami", [3163]);
+    expect(nami).not.toContain(4005);
+    expect(nami).toContain(6621);
+    expect(nami).toContain(6616);
+    expect(nami).toHaveLength(6);
+  }, 60_000);
+
   it("no sell tip on a support item of the champion's own enchanter style (sellMismatch: Senna's Moonstone Renewer)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
