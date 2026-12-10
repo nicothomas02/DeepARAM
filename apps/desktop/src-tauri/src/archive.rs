@@ -149,6 +149,56 @@ impl FullTimelines {
     }
 }
 
+/// Games per page asked of the match-history service (importer SGP_PAGE_SIZE).
+const SGP_PAGE: usize = 200;
+
+/// The player's last `count` Mayhem game ids from Riot's match-history service, newest first, signed in with the
+/// client's own session (importer walk_ids with SGP_MAYHEM_TAGS): unlike the client's own list, it pages back through
+/// the whole history. None when it can't be asked (no session, no host answers), so the caller falls back to the client.
+pub(crate) fn history_ids(lcu: &crate::sharing::Lcu, count: usize) -> Option<Vec<u64>> {
+    let puuid = lcu.get("/lol-summoner/v1/current-summoner").ok()?["puuid"].as_str()?.to_string();
+    let sgp = FullTimelines::new(lcu);
+    let token = sgp.token.clone()?;
+    let tags = "tag=q_2400&tag=q_2450&tagsQueryType=OR";
+    for host in sgp.hosts.iter() {
+        let mut ids: Vec<u64> = Vec::new();
+        let mut start = 0;
+        let mut ok = true;
+        while start < count {
+            let n = SGP_PAGE.min(count - start);
+            let url = format!(
+                "{host}/match-history-query/v1/products/lol/player/{puuid}?startIndex={start}&count={n}&{tags}"
+            );
+            let Ok(mut res) = sgp.agent.get(&url).header("Authorization", &format!("Bearer {token}")).call() else {
+                ok = false;
+                break;
+            };
+            let Ok(body) = res.body_mut().read_json::<Value>() else {
+                ok = false;
+                break;
+            };
+            let page = match_ids(&body);
+            let got = body.as_array().map_or(0, Vec::len);
+            ids.extend(page);
+            start += got;
+            if got < n {
+                break;
+            }
+        }
+        if ok {
+            ids.sort_unstable_by(|a, b| b.cmp(a));
+            ids.dedup();
+            return Some(ids);
+        }
+    }
+    None
+}
+
+/// Game ids from the service's list ("NA1_5616465966" -> 5616465966).
+fn match_ids(body: &Value) -> Vec<u64> {
+    body.as_array().into_iter().flatten().filter_map(|v| v.as_str()?.rsplit('_').next()?.parse().ok()).collect()
+}
+
 /// The recording files sent per game: small text logs only (no pictures, no mouse log). screens.jsonl is what the
 /// companion was told, for the after-game screen review (apps/desktop/tools/ui-review.mjs) on GitHub. shadow.jsonl
 /// is the native overlay's own line for the game (written at the game's end, #1018), for its shadow-game gate.
@@ -496,6 +546,12 @@ mod tests {
         assert!(!has_purchases(&thin));
         assert!(has_purchases(&whole));
         assert!(!has_purchases(&json!({})));
+    }
+
+    #[test]
+    fn service_ids_lose_their_platform() {
+        assert_eq!(match_ids(&json!(["NA1_5695877457", "EUW1_12", "junk", 7])), vec![5695877457, 12]);
+        assert!(match_ids(&json!({ "error": "x" })).is_empty());
     }
 
     #[test]

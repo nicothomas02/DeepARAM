@@ -452,10 +452,20 @@ pub fn watch(app: AppHandle) {
     });
 }
 
-/// The Mayhem game ids among the player's last `count` games, newest first, read a page at a time and stopping at
-/// the end of their history. None when the first page can't be read (client still starting), so a backfill isn't
-/// marked done early.
+/// The Mayhem game ids among the player's last `count` games, newest first, once each. None when the first page can't
+/// be read (client still starting), so a backfill isn't marked done early.
+/// The owner's build asks Riot's match-history service first (archive::history_ids, signed in with the client's own
+/// session, as the old importer did): the client's own list ignores its page numbers and only ever gives the latest
+/// ~20 games, so asking it for 100 returned the same 20 five times (archive-sent.json, 2026-12-10) and anything older
+/// could never be caught up. The client's list stays the fallback, read until a page brings nothing new.
 pub(crate) fn recent_mayhem(lcu: &Lcu, count: usize) -> Option<Vec<u64>> {
+    #[cfg(feature = "owner")]
+    if count > PAGE {
+        if let Some(ids) = crate::archive::history_ids(lcu, count) {
+            return Some(ids);
+        }
+    }
+    let mut seen = std::collections::BTreeSet::new();
     let mut ids = Vec::new();
     let mut beg = 0;
     while beg < count {
@@ -467,6 +477,9 @@ pub(crate) fn recent_mayhem(lcu: &Lcu, count: usize) -> Option<Vec<u64>> {
             }
             break;
         };
+        if !new_page(&mut seen, &games) {
+            break;
+        }
         ids.extend(mayhem_ids(&games));
         if games.len() < end - beg {
             break;
@@ -474,7 +487,17 @@ pub(crate) fn recent_mayhem(lcu: &Lcu, count: usize) -> Option<Vec<u64>> {
         beg = end;
     }
     ids.sort_unstable_by(|a, b| b.cmp(a));
+    ids.dedup();
     Some(ids)
+}
+
+/// Notes a page's games; false when it brought none the earlier pages hadn't (the client repeating its latest page).
+fn new_page(seen: &mut std::collections::BTreeSet<u64>, games: &[Value]) -> bool {
+    let mut fresh = false;
+    for id in games.iter().filter_map(|g| g["gameId"].as_u64()) {
+        fresh |= seen.insert(id);
+    }
+    fresh
 }
 
 fn mayhem_ids(games: &[Value]) -> Vec<u64> {
@@ -756,6 +779,16 @@ pub(crate) fn base64(bytes: &[u8]) -> String {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn a_repeated_client_page_ends_the_list() {
+        let page = |ids: &[u64]| ids.iter().map(|i| json!({ "gameId": i, "queueId": 2400 })).collect::<Vec<_>>();
+        let mut seen = std::collections::BTreeSet::new();
+        assert!(new_page(&mut seen, &page(&[5, 4, 3])));
+        assert!(!new_page(&mut seen, &page(&[5, 4, 3])), "the same latest games again: stop");
+        assert!(new_page(&mut seen, &page(&[3, 2])));
+        assert!(!new_page(&mut seen, &[]));
+    }
+
     use super::*;
 
     #[test]
