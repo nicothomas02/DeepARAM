@@ -18,7 +18,7 @@ export default function SimBuildsTable({ builds }: { builds: SimBuild[] }) {
     <DataTable
       columns={[
         { key: "name", label: "Champion", format: "champion" },
-        { key: "role", label: "Role", format: "text" },
+        { key: "role", label: "Role", format: "role" },
         { key: "dps", label: "Mean DPS", format: "int" },
         { key: "survival", label: "Survives", format: "pct" },
         { key: "items", label: "Items", format: "text", sortable: false },

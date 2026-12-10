@@ -1734,6 +1734,18 @@ void PlanRun::converters() {
       insert_after_core(it);
       applied("mustCore");
     } else if (vs >= 0) {
+      // a later slot's pick is replaced the same way, keeping the planned item as its option (opensLaterSlot)
+      Val row;
+      if (rule("opensLaterSlot"))
+        for (const Val& r : each(slotRows))
+          if (same(r.get("it"), was) || iid(r.get("it")) == iid(was)) { row = r; break; }
+      if (row.truthy()) {
+        Arr al{was};
+        for (const Val& x : each(row.get("alts"))) if (iid(x) != *id) al.push_back(x);
+        row.set("alts", Val(slice(al, 0, 2)));
+        row.set("it", it);
+        applied("opensLaterSlot");
+      }
       build[*j] = it;
     } else {
       swap_out(*j, it);
@@ -2538,6 +2550,17 @@ void PlanRun::swap_list() {
       applied("kitFit");
       continue;
     }
+    // clashSwapPull: an augment's swap doesn't push out a planned item of its own limit group, from the champion's own
+    // builds, that your augments pull up too, unless they pull the swap clearly more
+    if (isAug && !proven && !kit && rule("clashSwapPull") && rule("augmentShift")) {
+      const Val* c = nullptr;
+      for (const Val& p : path) if (!is_owned(p) && rules.clash(iid(p), id) && ownIds.has(owned_id(iid(p)))) { c = &p; break; }
+      const double pc = c ? shift_of(taken, iid(*c)).build : 0;
+      if (c && pc >= 0.05 && shift_of(taken, id).build - pc < SHIFT_SWAP_MIN) {
+        applied("clashSwapPull");
+        continue;
+      }
+    }
     // pairCritFit: a crit item an augment's pattern or pull names needs the champion's own crit buys
     if (isAug && !proven && !kit && rule("pairCritFit") && k.truthy() && has_str(tags(id), "crit") && !taken_has(ADAPT)) {
       const Val cs = js::coalesce(champ0.get("critShare"), champ0.get("styleShare").get("crit"));
@@ -2545,6 +2568,12 @@ void PlanRun::swap_list() {
         applied("pairCritFit");
         continue;
       }
+    }
+    // ...and never brings back the planned item an augment's opening replaced (opensLaterSlot)
+    if (isAug && !proven && !kit && rule("opensLaterSlot")) {
+      bool back = false;
+      for (const Converted& c : converted) if (c.was.truthy() && iid(c.was) == id) { back = true; break; }
+      if (back) continue;
     }
     // defensive boots that cost this champion damage even against their best case stay an option (bootsTradeoff)
     bool bootsLoss = false;
@@ -3213,6 +3242,35 @@ Val PlanRun::result() {
       for (const Val& x : path) ids.push_back(iid(x));
       for (double i : ids) if (i != id) held.push_back(i);
       std::vector<Val> list;
+      // a held stacking part (a Tear) opens the items built from it when no unbought path item uses it (TS nextAlts)
+      {
+        std::vector<double> unbought;
+        for (const Val& x : path) if (!owned.has(iid(x))) unbought.push_back(iid(x));
+        for (double p0 : rule("heldPartOpens") ? owned.list() : Ids{}) {
+          if (!STACKING.has(p0) || !recipe(p0).truthy()) continue;
+          bool used = false;
+          for (double i : unbought) if (parts_of(i).has(p0)) { used = true; break; }
+          if (used) continue;
+          auto from = [&](double i) { return parts_of(i).has(p0) && !(noMana && parts_of(i).has(TEAR_OF_THE_GODDESS)); };
+          Arr bs;
+          bs.push_back(champ);
+          append(bs, champ.get("builds"));
+          Arr lists;
+          for (const Val& b : bs) {
+            append(lists, b.get("later"));
+            flat_key(lists, b.get("laterSlots"), "items");
+            append(lists, b.get("full"));
+            append(lists, b.get("rest"));
+          }
+          bool hit = false;
+          for (const Val& it : lists) if (from(iid(it))) { list.push_back(it); hit = true; break; }
+          if (hit) continue;
+          for (const Val& b : each(champ.get("bought"))) {
+            const double i = owned_id(b.get(0).num());
+            if (from(i) && recipe(i).truthy()) { list.push_back(named(recipe(i).get(0), prefix_of(path) + js::num_str(220000 + i) + ".png")); break; }
+          }
+        }
+      }
       for (const auto& c : converted)
         if (iid(c.item) == id) { if (c.was.truthy()) list.push_back(c.was); break; }
       for (const Val& r : each(slotRows))

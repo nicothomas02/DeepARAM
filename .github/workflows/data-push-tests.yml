@@ -24,9 +24,11 @@ permissions:
   contents: read
   issues: write
 
+# Queued, not cancelled: on 2026-12-10 a second trigger cancelled the run testing 58de44ae mid-test, the cancelled run
+# still marked that commit "tested", and every later run skipped it, so a red main went unnoticed for 10 hours.
 concurrency:
   group: data-push-tests
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   test:
@@ -64,11 +66,12 @@ jobs:
           set -o pipefail
           npm ci --no-audit --no-fund
           npm test 2>&1 | tee ../vitest.log
+      # Only a finished test run counts: a cancelled or errored-out one leaves the commit untested for the next run
       - name: Remember this commit was tested
-        if: steps.done.outputs.cache-hit != 'true' && always() && steps.tests.outcome != 'skipped'
+        if: steps.done.outputs.cache-hit != 'true' && always() && (steps.tests.outcome == 'success' || steps.tests.outcome == 'failure')
         run: echo "${{ steps.tests.outcome }}" > .data-push-tested
       - uses: actions/cache/save@v6
-        if: steps.done.outputs.cache-hit != 'true' && always() && steps.tests.outcome != 'skipped'
+        if: steps.done.outputs.cache-hit != 'true' && always() && (steps.tests.outcome == 'success' || steps.tests.outcome == 'failure')
         with:
           path: .data-push-tested
           key: data-push-tested-${{ steps.head.outputs.sha }}

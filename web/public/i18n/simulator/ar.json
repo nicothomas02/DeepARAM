@@ -335,5 +335,8 @@
  "Fight to the ace": "القتال حتى الإبادة",
  "Both": "كلاهما",
  "Sound": "الصوت",
- "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "إيقاف: قد يتراجع الفريق قبل إبادته. وإلا يواصل ذلك الفريق القتال حتى تتم إبادته."
+ "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "إيقاف: قد يتراجع الفريق قبل إبادته. وإلا يواصل ذلك الفريق القتال حتى تتم إبادته.",
+ "vs {n} champions": "ضد {n} بطلًا",
+ "Show all": "عرض الكل",
+ "Show less": "عرض أقل"
 }

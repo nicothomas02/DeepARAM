@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-07T09:06:45+00:00",
+  "built_at": "2026-12-07T19:01:00+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -15350,9 +15350,9 @@
        "type": "physical",
        "calc": "AdditionalDamage",
        "scaling": {
-        "const": 623.25,
-        "bonus_ad": 3.0,
-        "ap": 3.0
+        "const": 103.875,
+        "bonus_ad": 0.5,
+        "ap": 0.5
        },
        "target": "flat",
        "per_second": false,
@@ -15363,9 +15363,11 @@
      "notes": [
       "cooldown unknown; assumed 8s",
       "cast time from the League wiki (the game record has none)",
-      "hand override: Rend adds AdditionalDamage per extra spear (several per cycle at her attack speed); 6 at the 0.5 secondary weight is about 3 extra spears, conservative; Rend needs spears in the target (1 per attack): the counted 1 + ~3 extra spears means 4 attacks on the target since the last Rend; Rend only hurts enemies holding spears, which her attacks put in her target, so it hits that one target (Rend range 1100)."
+      "hand override: Rend: the first spear's damage plus AdditionalDamage for each spear beyond it; a spear is each attack on the target since the last Rend (wiki: attacks on-hit and Pierce lodge one, lasting 4 s and refreshed by each hit), so it grows with attack speed. Cast once it would kill the target, else off cooldown with a spear in it (per_stack_cashout 1; ASSUMPTION: how many spears players wait for has no data, and with the fitted attack rate few spears build anyway; revisit after the attack-rate refit). Rend only hurts enemies holding spears, which her attacks put in her target, so it hits that one target (Rend range 1100). Not modeled: the 4 s spear expiry (she keeps attacking in a fight), spears from Runaan's bolts on other targets and from Guinsoo's phantom hit (wiki: on-hit applies a spear, unverified for the phantom hit), the kill reset."
      ],
-     "after_attacks": 4
+     "per_stack_calc": "AdditionalDamage",
+     "after_attacks": 1,
+     "per_stack_cashout": 1
     },
     {
      "slot": "R",
@@ -15399,7 +15401,7 @@
    "notes": [],
    "kit": {
     "effects": {
-     "attack_rate": 0.45
+     "attack_rate": 0.57
     }
    }
   },
@@ -29931,15 +29933,16 @@
    ],
    "passives": [
     {
-     "trigger": "attack",
+     "trigger": "hit",
      "every": 1,
-     "cooldown": 12.0,
-     "per_target": true,
+     "cooldown": 0.0,
+     "per_target": false,
      "charges": 1,
      "max_charges": 1,
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "needs_stunned": true,
      "hits": [
       {
        "type": "magic",
@@ -34885,8 +34888,8 @@
     {
      "trigger": "ability",
      "every": 3,
-     "cooldown": 6.0,
-     "per_target": true,
+     "cooldown": 0.0,
+     "per_target": false,
      "charges": 1,
      "max_charges": 1,
      "aoe": false,
@@ -37317,13 +37320,14 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "legs": 6,
      "hits": [
       {
        "type": "physical",
        "calc": "ADDamage",
        "scaling": {
-        "const": 196.5,
-        "bonus_ad": 1.5
+        "const": 131.0,
+        "bonus_ad": 1.0
        },
        "target": "flat",
        "per_second": false,
@@ -37333,7 +37337,7 @@
        "type": "physical",
        "calc": "PercentHPRatio",
        "scaling": {
-        "const": 0.09
+        "const": 0.06
        },
        "target": "target_max_hp",
        "per_second": false,

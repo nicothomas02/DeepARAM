@@ -265,5 +265,10 @@
  "Get the app": "Pobierz aplikację",
  "Desktop app": "Aplikacja na komputer",
  "Next patch's Mayhem changes.": "Zmiany w ARAM: Chaos w następnym patchu.",
- "Mayhem teamfights with each champion's best build the Simulator found": "Walki drużynowe Mayhem z najlepszym buildem, jaki symulator znalazł dla każdego bohatera"
+ "Mayhem teamfights with each champion's best build the Simulator found": "Walki drużynowe Mayhem z najlepszym buildem, jaki symulator znalazł dla każdego bohatera",
+ "Offline": "Offline",
+ "You're offline.": "Jesteś offline.",
+ "This page isn't saved on this device. These pages you opened recently still work without a connection.": "Ta strona nie jest zapisana na tym urządzeniu. Te niedawno otwarte strony działają bez połączenia.",
+ "Saved on this device": "Zapisane na tym urządzeniu",
+ "Nothing saved yet. Pages you open while online are kept here.": "Nic jeszcze nie zapisano. Strony otwarte online są przechowywane tutaj."
 }

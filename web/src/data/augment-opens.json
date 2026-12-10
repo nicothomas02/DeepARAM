@@ -10793,6 +10793,32 @@
 "slot": 4,
 "vs": 4645
 }
+},
+"3163": {
+"nami": {
+"alts": [
+3222
+],
+"gain": 22.7,
+"item": 6621,
+"nico": true,
+"projected": true,
+"slot": 5,
+"vs": 4005
+},
+"renata": {
+"alts": [
+6621,
+6616,
+3222
+],
+"gain": 16.8,
+"item": 3504,
+"nico": true,
+"projected": true,
+"slot": 5,
+"vs": 2065
+}
 }
 },
 "contradicted": [

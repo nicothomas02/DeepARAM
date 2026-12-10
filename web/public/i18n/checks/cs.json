@@ -18,5 +18,7 @@
  "+{n} more": "+{n} dalších",
  "On paper": "Na papíře",
  "In game": "Ve hře",
- "How to test": "Jak to otestovat"
+ "How to test": "Jak to otestovat",
+ "Missing augments": "Chybějící augmenty",
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Tyto augmenty dostává téměř každý šampion, ale každý šampion níže se hraje často a nikdy nebyl viděn, že by si zobrazené augmenty vzal. Zahraj si ho a sleduj nabídku augmentů: pokud se některý nikdy neobjeví, Riot ho pro tohoto šampiona vynechal, a pokud to nevypadá záměrně, stojí za to to nahlásit."
 }
