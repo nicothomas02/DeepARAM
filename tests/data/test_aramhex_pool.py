@@ -33,10 +33,10 @@ def test_builds_carry_pooled_augments():
     live = ah.live_patch()
     if not ah.has(live, "augments"):
         # A new patch's first days (patch-day rehearsal 2026-11-28): 101 has opened the patch, AramHex hasn't published
-        # it yet (it updates every 2-4 days), so merge.py leaves the live builds on 101: no real games, nothing to pool.
-        assert b.get("aramhex_patch") != live
-        assert not any("pooled" in r or "games" in r for r in rows)
-        return
+        # it yet (it updates every 2-4 days). Since 2026-12-10 (Nico: "Last patch's AramHex lists") merge.py carries
+        # AramHex's latest patch over, marked by aramhex_patch, pooled with the patches before that one.
+        carry = max((p for p in ah.patches() if ah.has(p, "heroes") and p != live), key=lambda p: [int(x) for x in p.split(".")])
+        assert b.get("aramhex_patch") == carry
     pooled = [r for r in rows if "pooled" in r]
     assert pooled, "no pooled augment rows on Jhin"
     for r in pooled:
