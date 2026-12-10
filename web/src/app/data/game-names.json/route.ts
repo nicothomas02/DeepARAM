@@ -1,0 +1,31 @@
+// English names and icons of every augment and finished item, plus each champion's Riot class, for My Stats
+// (components/AppStats.tsx): the saved games only carry ids. Built once per deploy.
+import augmentNames from "@/data/augment-names.json";
+import championIds from "@/data/champion-ids.json";
+import { augmentPages } from "@/lib/augments";
+import { championTagData } from "@/lib/champion-tags";
+import { builtItems, item } from "@/lib/items";
+import type { TagInfo } from "@/lib/tag-info";
+
+export const dynamic = "force-static";
+
+export function GET() {
+  const items: Record<number, { name: string; icon: string | null }> = {};
+  for (const id of builtItems()) {
+    const it = item(id);
+    if (it?.name) items[id] = { name: it.name, icon: it.icon ?? null };
+  }
+  // Each champion's first class tag (Mage, Tank…), keyed by champion id, and how those classes look.
+  const { tags, info } = championTagData();
+  const classes: Record<number, string> = {};
+  const classInfo: TagInfo = {};
+  for (const [alias, id] of Object.entries(championIds as Record<string, number>)) {
+    const cls = (tags[alias] ?? tags[alias.replace(/^Jade_/, "")] ?? []).find((t) => info[t]?.kind === "class");
+    if (!cls) continue;
+    classes[id] = cls;
+    classInfo[cls] = info[cls];
+  }
+  // Each augment's page address, for links from a saved game.
+  const augmentSlugs = Object.fromEntries(augmentPages().map((a) => [a.id, a.slug]));
+  return Response.json({ augments: augmentNames, augmentSlugs, items, classes, classInfo });
+}

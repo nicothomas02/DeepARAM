@@ -486,5 +486,7 @@
  "Allied tanks": "دبابات الحلفاء",
  "Allied supports": "داعمو الحلفاء",
  "Allied mages": "سحرة الحلفاء",
- "{n}×+ as likely": "أرجح بـ {n}×+"
+ "{n}×+ as likely": "أرجح بـ {n}×+",
+ "New augment: no games with it on this champion yet, so its DeepScore is projected.": "تعزيز جديد: لا توجد مباريات به على هذا البطل بعد، لذا فإن DeepScore الخاص به تقديري.",
+ "New augment: no games with it on this champion yet, and no projection.": "تعزيز جديد: لا توجد مباريات به على هذا البطل بعد، ولا يوجد تقدير له."
 }

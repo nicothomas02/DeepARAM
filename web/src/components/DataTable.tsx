@@ -2,7 +2,8 @@
 
 import RowLink from "./RowLink";
 import { textMatches } from "@/lib/fold";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { compareRows } from "@/lib/table-sort";
 import { KEPT, useKept } from "@/lib/kept";
 import championNames from "@/data/champion-names.json";
 import { setParams } from "@/lib/url-state";
@@ -29,7 +30,8 @@ export type Column = {
   /** For "augment" columns: the row key holding the augment id, for its icon; for "item" and "ability" columns, the
    *  icon's address. "items" columns hold several items: names, icons (iconKey) and pages (hrefKey), each joined by "|". */
   iconKey?: string;
-  /** The row key holding a page to open from this cell (an augment's own page, a build's replay). */
+  /** The row key holding a page to open from this cell (an augment's own page, a build's replay; for "champion"
+   *  columns, a page other than the champion's own, such as your own games on it in My Stats). */
   hrefKey?: string;
   /** Sort by this row key instead (a tier letter sorts by its score). */
   sortKey?: string;
@@ -70,6 +72,8 @@ export type Column = {
 export type Row = Record<string, string | number | null>;
 
 const NAMES = championNames as Record<string, string>;
+/** Columns of names, icons and labels: they don't break ties between rows (lib/table-sort.ts). */
+const NAME_FORMATS: string[] = ["text", "champion", "champion-icon", "augment", "item", "items", "ability", "tags", "mates", "role"];
 
 // Search matches champion ids ("MonkeyKing"), display names ("Wukong") and names in the page's language alike.
 function searchText(v: Row[string], local: (id: string, en: string) => string) {
@@ -335,10 +339,14 @@ function NameMarks({ row: r, col: c }: { row: Row; col: Column }) {
   );
 }
 
-function Champion({ id, build }: { id: string; build?: string }) {
+function Champion({ id, build, href }: { id: string; build?: string; href?: string }) {
   const name = useNames()("champions", id, NAMES[id] ?? id.replace(/([a-z])([A-Z])/g, "$1 $2"));
   const named = <Named key={id} src={`/icons/champions/${id}.webp`} name={name} />;
-  return id in championIds ? (
+  return href ? (
+    <RowLink className="cell-link" href={href} scroll={false}>
+      {named}
+    </RowLink>
+  ) : id in championIds ? (
     <RowLink className="cell-link" href={build ? `/champions/${id}?build=${build}#build` : `/champions/${id}`}>
       {named}
     </RowLink>
@@ -479,6 +487,14 @@ export default function DataTable({
   }, [urlTab]);
   const share = (values: Record<string, string | null>) => urlTab !== undefined && setParams(values);
 
+  // Names and other text open A to Z; numbers open biggest first.
+  const byName = useCallback(
+    (key: string) => {
+      const col = columns.find((c) => !c.sortKey && c.key === key);
+      return key === searchKey || (!!col && ["text", "champion", "augment", "item", "ability"].includes(col.format ?? ""));
+    },
+    [columns, searchKey],
+  );
   const sorted = useMemo(() => {
     const q = query.trim().toLowerCase();
     const local = (id: string, en: string) => names("champions", id, en);
@@ -486,17 +502,11 @@ export default function DataTable({
       q && searchKey
         ? rows.filter((r) => textMatches(`${searchText(r[searchKey], local)} ${r.id === undefined ? "" : names("augments", String(r.id), "")}`.toLowerCase(), q))
         : rows;
-    const dir = sort.desc ? -1 : 1;
-    return [...filtered].sort((a, b) => {
-      const x = a[sort.key];
-      const y = b[sort.key];
-      // Missing values (a champion new this patch has no change) stay at the bottom either way.
-      if (x === null || x === undefined) return y === null || y === undefined ? 0 : 1;
-      if (y === null || y === undefined) return -1;
-      if (typeof x === "number" && typeof y === "number") return (x - y) * dir;
-      return String(x ?? "").localeCompare(String(y ?? "")) * dir;
-    });
-  }, [rows, sort, query, searchKey, names]);
+    // Ties on the chosen column fall to the shown number columns, left to right (lib/table-sort.ts).
+    const ties = columns.filter((c) => c.sortable !== false && (c.sortKey || !NAME_FORMATS.includes(c.format ?? "text"))).map((c) => c.sortKey ?? c.key);
+    const natural = sort.desc !== byName(sort.key);
+    return [...filtered].sort((a, b) => compareRows(a, b, sort.key, sort.desc, ties, natural));
+  }, [rows, sort, query, searchKey, names, columns, byName]);
 
   // A stable key per row: its id, else its name column, with a counter for repeats (two duo rows can share a name).
   const rowKeys = useMemo(() => {
@@ -513,10 +523,7 @@ export default function DataTable({
   }, [rows, searchKey, columns]);
 
   const toggle = (key: string) => {
-    // Names and other text open A to Z; numbers open biggest first.
-    const col = columns.find((c) => !c.sortKey && c.key === key);
-    const byName = key === searchKey || (!!col && ["text", "champion", "augment", "item", "ability"].includes(col.format ?? ""));
-    const next = sort.key === key ? { key, desc: !sort.desc } : { key, desc: !byName };
+    const next = sort.key === key ? { key, desc: !sort.desc } : { key, desc: !byName(key) };
     setSort(next);
     share({ sort: `${next.key}.${next.desc ? "desc" : "asc"}` });
   };
@@ -605,7 +612,11 @@ export default function DataTable({
                   >
                     {c.format === "champion" ? (
                       <>
-                        <Champion id={String(r[c.key])} build={c.buildKey && r[c.buildKey] ? String(r[c.buildKey]) : undefined} />
+                        <Champion
+                          id={String(r[c.key])}
+                          build={c.buildKey && r[c.buildKey] ? String(r[c.buildKey]) : undefined}
+                          href={c.hrefKey && r[c.hrefKey] ? String(r[c.hrefKey]) : undefined}
+                        />
                         <NameMarks row={r} col={c} />
                       </>
                     ) : c.format === "mates" ? (
