@@ -249,4 +249,12 @@ footer { max-width: 70ch; padding-inline: 4px; }
   .pick { position: relative; justify-content: center; padding: 4px; }
   .pick > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .pick img { width: 34px; height: 34px; }
+  /* Six or fewer choices: one row, each icon with its name under it (no caption needed). */
+  body .picker.picker-short { grid-template-columns: repeat(var(--picks, 5), minmax(min-content, 1fr)); }
+  .picker-short .pick { flex-direction: column; gap: 4px; padding: 6px 1px; min-width: 0; }
+  .picker-short .pick > span {
+    position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal;
+    max-width: 100%; font-size: 10.5px; line-height: 1.2; text-align: center; overflow-wrap: normal; hyphens: none;
+  }
+  .picker-short .pick > span > span { display: none; }
 }

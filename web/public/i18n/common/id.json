@@ -265,5 +265,10 @@
  "Get the app": "Unduh aplikasi",
  "Desktop app": "Aplikasi desktop",
  "Next patch's Mayhem changes.": "Perubahan ARAM: Mayhem di patch berikutnya.",
- "Mayhem teamfights with each champion's best build the Simulator found": "Teamfight Mayhem dengan build terbaik yang ditemukan simulator untuk tiap champion"
+ "Mayhem teamfights with each champion's best build the Simulator found": "Teamfight Mayhem dengan build terbaik yang ditemukan simulator untuk tiap champion",
+ "Offline": "Offline",
+ "You're offline.": "Kamu sedang offline.",
+ "This page isn't saved on this device. These pages you opened recently still work without a connection.": "Halaman ini tidak tersimpan di perangkat ini. Halaman yang baru kamu buka ini tetap bisa dibuka tanpa koneksi.",
+ "Saved on this device": "Tersimpan di perangkat ini",
+ "Nothing saved yet. Pages you open while online are kept here.": "Belum ada yang tersimpan. Halaman yang kamu buka saat online disimpan di sini."
 }

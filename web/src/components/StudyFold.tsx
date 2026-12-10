@@ -2,14 +2,17 @@
 
 import { useEffect, useRef } from "react";
 
-// Methodology > Research on phones (round 3 sweep, 2026-12-07: every study fully open made the tab 15,000 px): each
-// study folds to its title and its result cut to two lines; a tap on the title opens the rest. A study the address
-// points at (#id) opens. Desktop keeps every study open. Put it as the first child of the section holding the studies.
+// Methodology > Research (round 3 sweep, 2026-12-07: every study fully open made the phone tab 15,000 px; round 4,
+// 2026-12-10: desktop too, 14,444 px in one narrow column): each study folds to its title and its result cut to two
+// lines; a tap or click on the title opens the rest. A study the address points at (#id) opens. On wide screens the
+// folded studies sit two to a row and an open one takes the whole row (globals.css .study-folds). Put it as the first
+// child of the section holding the studies.
 export default function StudyFold() {
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const section = ref.current?.parentElement;
-    if (!section || !matchMedia("(max-width: 700px)").matches) return;
+    if (!section) return;
+    section.classList.add("study-folds");
     const studies = [...section.querySelectorAll(":scope > .research-study")] as HTMLElement[];
     const cleanups: (() => void)[] = [];
     // Each folded study and its open/close function; a #link opens the study whose id equals it (compared, never
@@ -25,6 +28,7 @@ export default function StudyFold() {
         head.setAttribute("aria-expanded", String(open));
         rest.forEach((c) => (c.hidden = !open));
         line?.classList.toggle("research-line", !open);
+        study.classList.toggle("open", open);
       };
       head.classList.add("fold-h");
       head.tabIndex = 0;
@@ -45,6 +49,7 @@ export default function StudyFold() {
         head.removeEventListener("keydown", key);
         rest.forEach((c) => (c.hidden = false));
         line?.classList.remove("research-line");
+        study.classList.remove("open");
         head.classList.remove("fold-h");
         head.removeAttribute("role");
         head.removeAttribute("aria-expanded");
@@ -61,11 +66,21 @@ export default function StudyFold() {
       const fold = folds.find((f) => f.id === id);
       if (!fold) return;
       fold.set(true);
-      document.getElementById(fold.id)?.scrollIntoView();
+      // Scrolled once the study is laid out: on a fast load the Research tab is still hidden here (the tab follows the
+      // address after hydration), and a scroll then went nowhere. Tries each frame for about two seconds.
+      const go = (tries: number) =>
+        requestAnimationFrame(() => {
+          const el = document.getElementById(fold.id);
+          if (!el) return;
+          if (el.getClientRects().length) el.scrollIntoView();
+          else if (tries > 0) go(tries - 1);
+        });
+      go(120);
     };
     openHash();
     window.addEventListener("hashchange", openHash);
     return () => {
+      section.classList.remove("study-folds");
       window.removeEventListener("hashchange", openHash);
       cleanups.forEach((c) => c());
     };

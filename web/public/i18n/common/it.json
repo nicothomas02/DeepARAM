@@ -265,5 +265,10 @@
  "Get the app": "Scarica l'app",
  "Desktop app": "App desktop",
  "Next patch's Mayhem changes.": "Modifiche ad ARAM: Pandemonio nella prossima patch.",
- "Mayhem teamfights with each champion's best build the Simulator found": "Scontri di squadra Mayhem con la build migliore trovata dal simulatore per ogni campione"
+ "Mayhem teamfights with each champion's best build the Simulator found": "Scontri di squadra Mayhem con la build migliore trovata dal simulatore per ogni campione",
+ "Offline": "Offline",
+ "You're offline.": "Sei offline.",
+ "This page isn't saved on this device. These pages you opened recently still work without a connection.": "Questa pagina non è salvata su questo dispositivo. Queste pagine aperte di recente funzionano anche senza connessione.",
+ "Saved on this device": "Salvate su questo dispositivo",
+ "Nothing saved yet. Pages you open while online are kept here.": "Ancora niente di salvato. Le pagine che apri online vengono tenute qui."
 }

@@ -162,6 +162,7 @@ a.syn-what:hover .syn-name {
   min-width: 0;
 }
 .syn-name {
+  min-width: 0;
   font-weight: 600;
   overflow-wrap: break-word;
 }

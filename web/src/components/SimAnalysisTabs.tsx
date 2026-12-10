@@ -101,6 +101,7 @@ export function TuningTab({
           initialSort={{ key: "per_fight", desc: true }}
           searchKey="name"
           searchLabel="Find an item"
+          pageSize={10}
         />
       </section>
     </article>

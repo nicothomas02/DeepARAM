@@ -265,5 +265,10 @@
  "Get the app": "Az alkalmazás letöltése",
  "Desktop app": "Asztali alkalmazás",
  "Next patch's Mayhem changes.": "Az ARAM: Káosz változásai a következő patchben.",
- "Mayhem teamfights with each champion's best build the Simulator found": "Mayhem csapatharcok minden hős legjobb, a szimulátor által talált buildjével"
+ "Mayhem teamfights with each champion's best build the Simulator found": "Mayhem csapatharcok minden hős legjobb, a szimulátor által talált buildjével",
+ "Offline": "Offline",
+ "You're offline.": "Nincs internetkapcsolat.",
+ "This page isn't saved on this device. These pages you opened recently still work without a connection.": "Ez az oldal nincs mentve ezen az eszközön. Ezek a nemrég megnyitott oldalak kapcsolat nélkül is működnek.",
+ "Saved on this device": "Ezen az eszközön mentve",
+ "Nothing saved yet. Pages you open while online are kept here.": "Még nincs semmi mentve. Az online megnyitott oldalak ide kerülnek."
 }

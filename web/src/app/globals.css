@@ -7890,6 +7890,21 @@ html[data-view="detailed"] .wr-ci {
 .research-study > h3.fold-h {
   margin-bottom: 0.3rem;
 }
+/* Wide screens (round 4 sweep, 2026-12-10): folded studies two to a row, filling the width; an open study and
+   everything that isn't a study take the whole row. Before the script runs, the plain single column stays. */
+@media (min-width: 1000px) {
+  .research.study-folds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .research.study-folds > :not(.research-study),
+  .research.study-folds > .research-study.open {
+    grid-column: 1 / -1;
+  }
+  .research.study-folds > .research-study:not(.open) {
+    max-width: none;
+  }
+}
 
 /* Role icons in tables (components/RoleIcon.tsx). */
 .role-icon {
