@@ -7,6 +7,7 @@
 // "curves" added, as importer/mayhem_import.py saved it) and archive/timelines/<gameId>.json.gz (the full timeline).
 // The owner app's own offer log goes to archive/owner-app/offers.jsonl (its own format, so the old app's
 // archive/offers.jsonl is left alone).
+// The Practice Tool drills' readings (practice.rs) go to archive/owner-app/practice-readings.jsonl.
 //
 // Runs while League isn't in a game. Uses the GitHub CLI's sign-in on this PC (`gh auth token`) and git, both hidden,
 // with the token passed per command (nothing stored). A blob-less, sparse clone: only new files are sent.
@@ -199,10 +200,13 @@ fn match_ids(body: &Value) -> Vec<u64> {
     body.as_array().into_iter().flatten().filter_map(|v| v.as_str()?.rsplit('_').next()?.parse().ok()).collect()
 }
 
-/// The recording files sent per game: small text logs only (no pictures, no mouse log). screens.jsonl is what the
-/// companion was told, for the after-game screen review (apps/desktop/tools/ui-review.mjs) on GitHub. shadow.jsonl
-/// is the native overlay's own line for the game (written at the game's end, #1018), for its shadow-game gate.
-const LOG_FILES: [&str; 4] = ["offers.jsonl", "shown.jsonl", "screens.jsonl", SHADOW];
+/// The recording files sent per game: small text logs only (no pictures). screens.jsonl is what the companion was
+/// told, for the after-game screen review (apps/desktop/tools/ui-review.mjs) on GitHub. shadow.jsonl is the native
+/// overlay's own line for the game (written at the game's end, #1018), for its shadow-game gate. inputs.jsonl is the
+/// tracker's raw input (reads, clicks in the game window, HUD checks), so a missed or wrong augment pick can be
+/// replayed through crates/augtrack (examples/trace.rs) from the private archive (2026-12-10: 49 games had to be
+/// fetched from the PC by hand). It holds OCR lines too, so it goes to the private archive only, like the rest.
+const LOG_FILES: [&str; 5] = ["offers.jsonl", "shown.jsonl", "screens.jsonl", SHADOW, "inputs.jsonl"];
 const SHADOW: &str = "shadow.jsonl";
 /// The native overlay's readers' own logs for the game (readers, HUD, clicks, flags, reads), filed and sent with
 /// shadow.jsonl so a misread can be traced from the upload (Kalista 2026-12-06).
@@ -315,6 +319,9 @@ fn sync(app: &AppHandle) -> Result<bool, String> {
     let full_tries = |id: u64| sent["tl_tries"][id.to_string()].as_u64().unwrap_or(0);
     let wants_full = |id: u64| !has("tl_full", id) && full_tries(id) < FULL_TRIES;
     let offers_len = fs::metadata(&offers).map(|m| m.len()).unwrap_or(0);
+    // the Practice Tool drills' readings (practice.rs), for practice_drills.py grade on the archive
+    let practice = base.join("practice").join("readings.jsonl");
+    let practice_len = fs::metadata(&practice).map(|m| m.len()).unwrap_or(0);
     // the app's own recording of each game (offers/<gameId>/: the cards it read, what it showed), so the checks on
     // GitHub see the live app's misses (unread rounds, picks never marked) after every game (2026-12-03)
     // the game that just ended is still in offers/ itself until the next champion select files it (phone.rs), so
@@ -344,7 +351,10 @@ fn sync(app: &AppHandle) -> Result<bool, String> {
                 || (has_shadow(id) && !has("shadow", id))
         })
         .collect();
-    if todo.is_empty() && offers_len == sent["offers_len"].as_u64().unwrap_or(0) {
+    if todo.is_empty()
+        && offers_len == sent["offers_len"].as_u64().unwrap_or(0)
+        && practice_len == sent["practice_len"].as_u64().unwrap_or(0)
+    {
         return Ok(true);
     }
     let Some(token) = gh_token() else { return Err("no GitHub sign-in (gh auth token)".into()) };
@@ -470,6 +480,12 @@ fn sync(app: &AppHandle) -> Result<bool, String> {
             write(&git.dir.join(&p), &bytes)?;
             paths.push(p);
         }
+        if practice_len > 0 {
+            let p = "archive/owner-app/practice-readings.jsonl".to_string();
+            let bytes = fs::read(&practice).map_err(|e| e.to_string())?;
+            write(&git.dir.join(&p), &bytes)?;
+            paths.push(p);
+        }
         let mut add = vec!["add", "--sparse", "--"];
         add.extend(paths.iter().map(String::as_str));
         if !paths.is_empty() {
@@ -496,6 +512,7 @@ fn sync(app: &AppHandle) -> Result<bool, String> {
         s["logs"] = json!(now_logs);
         s["shadow"] = json!(now_shadow);
         s["offers_len"] = json!(offers_len);
+        s["practice_len"] = json!(practice_len);
         let mut tl_full: Vec<u64> =
             sent["tl_full"].as_array().into_iter().flatten().filter_map(Value::as_u64).chain(now_full).collect();
         tl_full.sort_unstable();

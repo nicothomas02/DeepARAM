@@ -27,7 +27,8 @@ export type AugmentPicks = {
   augments: Record<string, [string, string]>;
   /** alias -> augment ids, best first: [id, ranking score (boost, as a fraction), DeepScore on this champion (as on
    *  the champion page; -1 when there's none), 1 when the score is the estimated boost, 0 when it stands in from
-   *  DeepScore, the score's standard error in win-rate points (real games only, else -1), pick rate on the champion]
+   *  DeepScore, 2 for a new augment with no games on the champion yet (label it Projected; DeepScore -1 when
+   *  nothing projects it yet, ranked last), the score's standard error in win-rate points (real games only, else -1), pick rate on the champion]
    *  The last two let the engine's Feeling lucky tilt tell near-ties apart (lib/engine luckyOrder). */
   champions: Record<string, [number, number, number, number, number, number][]>;
   /** alias -> [a, b, points] synergy pairs (points: estimated win-rate points; order-dependent pairs use the larger) */
@@ -106,15 +107,19 @@ export function augmentPicks(): AugmentPicks {
           cap.set(a.id, prev);
         }
       }
+      // A new augment nothing projects yet (deep.unscored) ranks last, with no DeepScore.
+      const floor = Math.min(0, ...real.values()) - 0.0001;
       return p.augments.map((a) => {
         out.augments[a.id] = [a.name, a.rarity];
         const lead = real.get(a.id);
-        const lift = lead === undefined ? est?.augments.get(a.id)?.lift : undefined;
+        const unscored = !!deep.unscored?.has(a.id);
+        const lift = lead === undefined && !unscored ? est?.augments.get(a.id)?.lift : undefined;
         // No estimate: fall back to DeepScore around its middle (50), scaled to about the same size as a boost.
-        const score = lead ?? cap.get(a.id) ?? lift ?? ((scores.get(a.id) ?? 50) - 50) / 1000;
+        const score = lead ?? (unscored ? floor : undefined) ?? cap.get(a.id) ?? lift ?? ((scores.get(a.id) ?? 50) - 50) / 1000;
         const g = use(a);
         const se = lead !== undefined && g && g.games > 0 ? Math.round(Math.sqrt((g.winRate * (1 - g.winRate)) / g.games) * 10000) / 100 : -1;
-        return [a.id, r4(score), deep.get(a.id) ?? -1, lift === undefined ? 0 : 1, se, r4(a.pickRate)] as [number, number, number, number, number, number];
+        const kind = deep.projected?.has(a.id) || unscored ? 2 : lift === undefined ? 0 : 1;
+        return [a.id, r4(score), deep.get(a.id) ?? -1, kind, se, r4(a.pickRate)] as [number, number, number, number, number, number];
       });
     };
     const rows = rank(false);

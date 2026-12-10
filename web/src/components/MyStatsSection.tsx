@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { ACCOUNT_EVENT, signedIn } from "@/lib/account-sync";
 import Link from "next/link";
 import { useT } from "./I18n";
@@ -182,7 +182,12 @@ export default function MyStatsSection() {
       ) : (
         <>
           {/* The games the app saved to this account, summed up (Nico 2026-11-30: the account page shows the app's info). */}
-          {inside && <AppStats />}
+          {inside && (
+            // AppStats reads ?champ= (one champion's own games).
+            <Suspense fallback={null}>
+              <AppStats />
+            </Suspense>
+          )}
           <p className="lede get-app">
             {t("Your Mayhem games, win rate and matches are in the DeepARAM desktop app now.")}{" "}
             <Link href="/download">{t("Get the app →")}</Link>

@@ -486,5 +486,7 @@
  "Allied tanks": "แทงค์ฝ่ายเรา",
  "Allied supports": "ซัพพอร์ตฝ่ายเรา",
  "Allied mages": "เมจฝ่ายเรา",
- "{n}×+ as likely": "มีโอกาสมากกว่า {n}×+"
+ "{n}×+ as likely": "มีโอกาสมากกว่า {n}×+",
+ "New augment: no games with it on this champion yet, so its DeepScore is projected.": "ออคเมนต์ใหม่: ยังไม่มีเกมที่ใช้กับแชมเปี้ยนนี้ DeepScore จึงเป็นค่าคาดการณ์",
+ "New augment: no games with it on this champion yet, and no projection.": "ออคเมนต์ใหม่: ยังไม่มีเกมที่ใช้กับแชมเปี้ยนนี้ และยังไม่มีค่าคาดการณ์"
 }

@@ -270,10 +270,11 @@
   [hidden] { display: none !important; }
   #bestBox { margin-top: 14px; } #augFind { width: 100%; box-sizing: border-box; margin: 6px 0 8px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line, #333); background: transparent; color: inherit; font: inherit; }
   #bestRows .row.offered { outline: 2px solid var(--accent); border-radius: 10px; }
+  .drill img:not(.ii) { width: 20px; height: 20px; border-radius: 50%; vertical-align: middle; } .drill .chips { margin-top: 6px; } .drill .ii { vertical-align: middle; }
 </style>
 </head>
 <body class="idle">
-<main id="view"><div class="brand"><img src="icon.png" alt=""><b>DeepARAM</b></div><p class="note">Opens by itself in Mayhem champion select, follows the game on your second monitor, and shows a review after it.</p><div id="idle-site"></div></main>
+<main id="view"><div class="brand"><img src="icon.png" alt=""><b>DeepARAM</b></div><p class="note">Opens by itself in Mayhem champion select, follows the game on your second monitor, and shows a review after it.</p><div id="idle-site"></div><div id="drills"></div></main>
 <script src="engine.js"></script>
 <script>
   // The app calls showPick({allies, mine, bench}) in champion select (champion ids), showGame({t, champ, level, dead,
@@ -1870,9 +1871,11 @@
       ${traced ? `<h2>Surrender</h2>${ff}` : ""}
       <div id="trends"></div>
       <div id="invite"></div>
+      <div id="drills"></div>
       ${siteRow(lastChamp)}`);
     reviewPoints = points ?? [];
     renderRecap().finally(renderTrends);
+    renderDrills();
     renderMattered();
     if (result === "Win") inviteToShare();
   };
@@ -2071,6 +2074,36 @@
     lastFollow = null;
     return log;
   }
+  // Practice Tool drills (owner's PC, src-tauri/src/practice.rs; Nico 2026-12-10): the items the simulator gets most
+  // wrong that the Practice Tool can test. Between games only (the idle screen and under the review): each open drill
+  // is three readings at level 18 (alone, the usual items, then with the drill's item), ticked as the app reads them;
+  // a finished one shows whether the game's stat sheet matched the simulator's for the item.
+  /** @type {Record<string, string>} */
+  const STAT_LBL = { attackDamage: "AD", abilityPower: "AP", attackSpeed: "AS", critChance: "Crit", critDamage: "Crit dmg", maxHealth: "HP", armor: "Armor", magicResist: "MR", abilityHaste: "Haste", physicalLethality: "Lethality", lifeSteal: "Life steal", omnivamp: "Omnivamp", moveSpeed: "MS", resourceMax: "Mana" };
+  /** @param {string} s @param {number} v */
+  const statNum = (s, v) => (["critChance", "lifeSteal", "omnivamp"].includes(s) ? `${v >= 0 ? "+" : "−"}${Math.abs(v * 100).toFixed(1)}%` : `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(Math.abs(v) < 10 ? 2 : 0)}`);
+  async function renderDrills() {
+    const box = document.getElementById("drills");
+    if (!box || !TAURI) return;
+    const d = /** @type {CompDrills | null} */ (await TAURI.invoke("practice_drills").catch(() => null));
+    if (!d || (!d.open.length && !d.done.length)) { box.innerHTML = ""; return; }
+    // the item icons come with the damage types file (loaded in a game; between games, here)
+    if (!Object.keys(itemIcons).length) { const ic = /** @type {{ icons?: Record<string, string> } | null} */ (await loadKinds())?.icons; if (ic) itemIcons = ic; }
+    const how = `Practice Tool: play the champion, level up to ${d.level}, then hold each set of items for a few seconds (sell the rest; trinket and potions don't matter). The app reads the game's own stats.`;
+    /** @param {CompDrillStep} st @param {boolean} read @param {number | null} item */
+    const stepChip = (st, read, item) => `<span class="chip${read ? " on" : ""}" title="${esc(st.names?.length ? st.names.join(" + ") : "No items")}">${read ? ico("check") : ""}${st.items.length ? st.items.map((i) => itemImg(i, i === item ? "ii" : "ii fade")).join("") : esc(`Lv ${st.level}`)}</span>`;
+    const open = d.open.map((x) => `<div class="box drill" title="${esc(how)}"><span class="lbl">${icon(x.champ)} ${esc(x.champName)} ${ico("plus")} ${itemImg(x.item.id)} ${esc(x.item.name)}</span>
+        <div class="chips">${x.steps.map((st, n) => stepChip(st, !!x.verdict.read?.[n], x.item.id)).join("")}</div></div>`).join("");
+    const done = d.done.map((x) => {
+      const steps = Object.entries(x.verdict.itemStep ?? {});
+      const tip = steps.map(([s, [g, m]]) => `${STAT_LBL[s] ?? s}: game ${statNum(s, g)}, simulator ${statNum(s, m)}`).join("\n");
+      const ok = x.verdict.status === "match";
+      return `<div class="box drill ${ok ? "" : "yes"}" title="${esc(tip)}">${icon(x.champ)} ${itemImg(x.item.id)} ${ok ? `${ico("check")} Stats match` : `${ico("warn")} Simulator off: ${esc((x.verdict.off ?? []).map((s) => STAT_LBL[s] ?? s).join(", "))}`}</div>`;
+    }).join("");
+    box.innerHTML = `<h2 title="${esc(how)}">Practice Tool drills</h2>${done}${open}`;
+  }
+  window.drillsChanged = () => { if (viewNow === "idle" || viewNow === "over") renderDrills(); };
+  renderDrills();
   async function renderTrends() {
     const box = document.getElementById("trends");
     if (!box || !TAURI) return;

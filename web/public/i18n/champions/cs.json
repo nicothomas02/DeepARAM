@@ -486,5 +486,7 @@
  "Allied tanks": "Spojenečtí tankové",
  "Allied supports": "Spojenecké podpory",
  "Allied mages": "Spojenečtí mágové",
- "{n}×+ as likely": "{n}×+ pravděpodobnější"
+ "{n}×+ as likely": "{n}×+ pravděpodobnější",
+ "New augment: no games with it on this champion yet, so its DeepScore is projected.": "Nové vylepšení: s tímto šampionem s ním zatím nejsou žádné hry, takže jeho DeepScore je odhadnuté.",
+ "New augment: no games with it on this champion yet, and no projection.": "Nové vylepšení: s tímto šampionem s ním zatím nejsou žádné hry a zatím nemá odhad."
 }

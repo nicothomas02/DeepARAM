@@ -486,5 +486,7 @@
  "Allied tanks": "友方坦克",
  "Allied supports": "友方輔助",
  "Allied mages": "友方法師",
- "{n}×+ as likely": "可能性為 {n}×+"
+ "{n}×+ as likely": "可能性為 {n}×+",
+ "New augment: no games with it on this champion yet, so its DeepScore is projected.": "新海克斯強化：此英雄尚無使用它的對戰，因此其 DeepScore 為預測值。",
+ "New augment: no games with it on this champion yet, and no projection.": "新海克斯強化：此英雄尚無使用它的對戰，也暫無預測值。"
 }
