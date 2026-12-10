@@ -486,5 +486,7 @@
  "Allied tanks": "Sojuszniczy tankowie",
  "Allied supports": "Sojusznicze wsparcia",
  "Allied mages": "Sojuszniczy magowie",
- "{n}×+ as likely": "{n}×+ bardziej prawdopodobne"
+ "{n}×+ as likely": "{n}×+ bardziej prawdopodobne",
+ "New augment: no games with it on this champion yet, so its DeepScore is projected.": "Nowe ulepszenie: brak jeszcze gier z nim na tym bohaterze, więc jego DeepScore jest prognozowany.",
+ "New augment: no games with it on this champion yet, and no projection.": "Nowe ulepszenie: brak jeszcze gier z nim na tym bohaterze i brak prognozy."
 }

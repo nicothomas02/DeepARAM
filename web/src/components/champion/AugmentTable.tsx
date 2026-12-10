@@ -5,6 +5,7 @@ import RowLink from "@/components/RowLink";
 import { PICK_EVENT } from "@/components/champion/AugmentBuildPicker";
 import { useEffect, useRef, useState, type DragEvent, type ReactNode } from "react";
 import EstMark from "@/components/EstMark";
+import { Mark, type TipPart } from "@/components/TipButton";
 import { BUILD_TAB_EVENT } from "@/components/champion/StyleTabs";
 import { KEPT, useKept } from "@/lib/kept";
 import PooledTag from "@/components/champion/PooledTag";
@@ -16,6 +17,12 @@ import { AUGMENT_DEEPSCORE_HELP } from "@/lib/deepscore";
 import { PICK_TAG_SHARE, SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
 import { comboPotential, synergyWhyTemplate, synergyWith, type SynergyPair } from "@/lib/synergy-picks";
 import { ownerPairs, useOwnerPoints } from "@/lib/owner-view";
+
+// A new patch's new augment, no games with it here yet: its DeepScore is projected (lib/champion-augments.ts), marked
+// with the site's estimated wave like other projected values, the reason on hover or tap.
+const PROJECTED_TIP: TipPart[] = [{ t: "Projected" }, { t: "New augment: no games with it on this champion yet, so its DeepScore is projected." }];
+// One nothing can project yet (the simulator can't model it): no score, the same mark.
+const UNSCORED_TIP: TipPart[] = [{ t: "New augment: no games with it on this champion yet, and no projection." }];
 
 // A champion's augments as one ranked table with rarity and augment pick filters, best DeepScore first, each with the game's
 // build tags, ten to a page. The number columns' headers re-sort it (highest first; a second click flips it). The search box
@@ -83,6 +90,8 @@ export default function AugmentTable({
     desc?: string;
     href?: string;
     deepScore?: number;
+    /** No games with it on this champion yet (a new patch's new augment): deepScore is projected, or absent. */
+    projected?: boolean;
     /** Lead over the champion's augment average in win-rate points (earlier patches pooled in), for the badge hover. */
     deepEdge?: number;
     winRate?: number;
@@ -537,11 +546,19 @@ export default function AugmentTable({
             <>
             <div className="cp-cell">
               {a.deepScore !== undefined ? (
-                <DeepScore
-                  value={a.deepScore}
-                  edge={a.deepEdge}
-                  help={AUGMENT_DEEPSCORE_HELP}
-                />
+                <>
+                  <DeepScore
+                    value={a.deepScore}
+                    edge={a.deepEdge}
+                    help={AUGMENT_DEEPSCORE_HELP}
+                  />
+                  {a.projected && <Mark kind="estimated" parts={PROJECTED_TIP} />}
+                </>
+              ) : a.projected ? (
+                <>
+                  <b>–</b>
+                  <Mark kind="estimated" parts={UNSCORED_TIP} />
+                </>
               ) : (
                 <b>–</b>
               )}
