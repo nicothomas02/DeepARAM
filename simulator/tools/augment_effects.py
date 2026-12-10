@@ -405,7 +405,8 @@ SPEC = {
     3163: {"effects": {"butterfly_max": 7, "butterfly_": calc("SingleFireDamage"), "butterfly_repeat": 0.75},
            "note": "each heal or shield on an ally gathers a Butterfly; at 7 (the spell's unnamed 7 constant, assumed to be "
                    "MaxButterfly) the next damage to an enemy fires them all, the first at SingleFireDamage and the rest at "
-                   "75% (RepeatDamageMod). No cooldown between volleys assumed (none in the augment spell)"},
+                   "75% (RepeatDamageMod). No cooldown between volleys assumed (none in the augment spell). Butterflies are "
+                   "kept between fights: a fight starts with 0-6 at even odds (assumed)"},
     1401: {"effects": {"trig_on": TIMER, "trig_cd": 76.5, "trig_around_me": dv("AoERadius"), "trig_cc": dv("KnockbackDuration"),
                        "trig_grow_hp_": calc("TotalBonusHealth"), "trig_grow_duration": dv("BuffDuration")},
            "note": "summoner spell (76.5 s cooldown from the spell's Cooldown), cast once enemies are within its radius: "
