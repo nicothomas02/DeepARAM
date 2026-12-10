@@ -6399,7 +6399,7 @@ html[data-view="simple"] [data-detailed] {
   cursor: pointer;
 }
 
-/* Simulator Tuning and Accuracy tabs (components/SimTuning.tsx, components/SimAnalysisTabs.tsx) */
+/* Simulator tuning and accuracy studies on Methodology > Research (components/SimTuning.tsx, components/SimAnalysisTabs.tsx) */
 .sim-analysis {
   display: grid;
   gap: 1rem;
@@ -6740,6 +6740,66 @@ html[data-view="simple"] [data-detailed] {
   border-radius: 8px;
 }
 
+/* Missing augment cases as one compact list (components/BuildChecks.tsx GapList). */
+.checks-gaps {
+  grid-column: 1 / -1;
+}
+.checks-gap-rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.checks-gap-rows li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 40px;
+  border-bottom: 1px solid var(--line);
+}
+.checks-gap-champ {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 6.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+.checks-gap-champ img {
+  display: block;
+  flex: none;
+  border-radius: 8px;
+}
+.checks-gap-champ span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.checks-gap-augs {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.2rem;
+}
+.checks-gap-aug img {
+  display: block;
+  border-radius: 6px;
+}
+@media (pointer: coarse) {
+  .checks-gap-aug {
+    min-width: 32px;
+    min-height: 32px;
+    display: grid;
+    place-items: center;
+  }
+}
+
 /* Win rates with their trust (components/WinRate.tsx, lib/stats.ts): the 95% range only in Detailed view,
    a quiet tag on small samples in both views. */
 .wr {
@@ -6904,6 +6964,33 @@ html[data-view="detailed"] .wr-ci {
   margin-top: 0.75rem;
   color: var(--muted);
   font-size: 0.875rem;
+}
+.download-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.download-icon {
+  flex: none;
+  margin-top: 0.1rem;
+  color: var(--accent);
+}
+.download-features b {
+  color: var(--fg);
+}
+.download-features li > span > span {
+  display: block;
+}
+.download-install > summary {
+  margin-bottom: 0;
+  cursor: pointer;
+}
+.download-install[open] > summary {
+  margin-bottom: 0.6rem;
+}
+.download-install p {
+  margin: 0;
+  color: var(--muted);
 }
 
 /* Best pick (Tier List > Champions > Best pick, components/TeamFit.tsx). */
@@ -7764,4 +7851,74 @@ html[data-view="detailed"] .wr-ci {
     max-width: calc(100% - 1.75rem);
     vertical-align: middle;
   }
+}
+
+/* Headliners/Champions view switch on narrow phones: one line per pill ("Weapon of Destiny" wrapped at 373px);
+   a longer translation scrolls sideways instead of wrapping. */
+@media (max-width: 480px) {
+  .seg.champ-view {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .seg.champ-view::-webkit-scrollbar { display: none; }
+  .seg.champ-view button {
+    flex: 1 0 auto;
+    white-space: nowrap;
+    padding: 0 0.6rem;
+  }
+}
+
+/* A folded study on phones (components/StudyFold.tsx): its result cut to two lines. Old browsers without line-clamp
+   cut at the same height. */
+.research-line {
+  max-height: 3em;
+  overflow: hidden;
+  line-height: 1.5;
+}
+@supports (-webkit-line-clamp: 2) {
+  .research-line {
+    display: -webkit-box;
+    max-height: none;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+}
+/* A folded part stays hidden even where its own rule sets a display (figures, the accuracy grid). */
+.research-study > [hidden] {
+  display: none !important;
+}
+.research-study > h3.fold-h {
+  margin-bottom: 0.3rem;
+}
+
+/* Role icons in tables (components/RoleIcon.tsx). */
+.role-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: var(--muted);
+}
+.role-icon:hover,
+.role-icon:focus-visible {
+  color: var(--fg);
+}
+
+/* The Simulator studies on Methodology > Research (components/SimAnalysisTabs.tsx): their panels sit inside the study
+   card, so they drop their own card look. */
+.research-study .sim-study {
+  margin-top: 0.75rem;
+}
+.research-study.sim-analysis > .card,
+.research-study .sim-study > .card {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.research-study.sim-analysis {
+  display: block;
+}
+.research-study.sim-analysis > .card {
+  margin-top: 1rem;
 }

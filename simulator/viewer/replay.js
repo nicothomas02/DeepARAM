@@ -2464,16 +2464,46 @@
       [T("Time alive"), T("{n} s", { n: (sm.time_alive || 0).toFixed(1) })],
       [T("Kills / min"), sm.kills_per_minute.toFixed(1)],
       [T("This fight"), T("{n} s", { n: f.duration.toFixed(1) })],
-      [f.team.length === 1 ? T("Enemy") : T("Enemies"), f.team.map((id) => NAME("champions", id, (byId.get(id.toLowerCase()) || { name: id }).name)).join(", ")],
+      [f.team.length === 1 ? T("Enemy") : T("Enemies"), f.team.length === 1 ? enemyName(f.team[0]) : T("vs {n} champions", { n: f.team.length })],
     ];
     const box = $("stats"); box.textContent = "";
     for (const [k, v] of st) {
       const d = document.createElement("div");
       const s = document.createElement("small"); s.textContent = k;
       const bb = document.createElement("b"); bb.textContent = v;
-      if (k === "Enemy team") { bb.style.fontSize = "13px"; d.style.gridColumn = "1 / -1"; }
       d.append(s, bb); box.append(d);
     }
+    // Many enemies: a strip of their icons (name on hover, in the label for screen readers) that folds after one row,
+    // instead of a comma-separated wall of ~40 names (round 3 sweep, 2026-12-07).
+    if (f.team.length > 1) box.append(enemyStrip(f.team));
+  }
+  /** @param {string} id */
+  function enemyName(id) { return NAME("champions", id, (byId.get(String(id).toLowerCase()) || { name: id }).name); }
+  /** @param {string[]} team */
+  function enemyStrip(team) {
+    const wrap = document.createElement("div"); wrap.className = "enemy-strip";
+    const list = document.createElement("ul"); list.className = "enemy-icons";
+    list.setAttribute("aria-label", team.map(enemyName).join(", "));
+    for (const id of team) {
+      const li = document.createElement("li");
+      const c = document.createElement("canvas"); c.width = 48; c.height = 48;
+      c.title = enemyName(id); c.setAttribute("role", "img"); c.setAttribute("aria-label", c.title);
+      paintIcon(c, iconRow(id), 0, 48);
+      li.append(c); list.append(li);
+    }
+    wrap.append(list);
+    const more = document.createElement("button");
+    more.type = "button"; more.className = "enemy-more"; more.setAttribute("aria-expanded", "false");
+    more.textContent = T("Show all"); more.hidden = true;
+    more.addEventListener("click", () => {
+      const open = wrap.classList.toggle("open");
+      more.setAttribute("aria-expanded", String(open));
+      more.textContent = open ? T("Show less") : T("Show all");
+    });
+    wrap.append(more);
+    // The toggle only when the icons need a second row.
+    requestAnimationFrame(() => { more.hidden = list.scrollHeight <= list.clientHeight + 2; });
+    return wrap;
   }
   /** @param {SimFrameState} s */
   function renderBars(s) {

@@ -18,5 +18,7 @@
  "+{n} more": "+{n} a mais",
  "On paper": "No papel",
  "In game": "Na partida",
- "How to test": "Como testar"
+ "How to test": "Como testar",
+ "Missing augments": "Aumentos ausentes",
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Quase todo campeão recebe esses aumentos, mas cada campeão abaixo é escolhido com frequência e nunca foi visto pegando os mostrados. Jogue com ele e observe suas opções de aumento: se um nunca aparecer, a Riot o deixou de fora para esse campeão, e se isso não parecer intencional, vale a pena reportar."
 }

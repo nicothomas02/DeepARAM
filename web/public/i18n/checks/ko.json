@@ -18,5 +18,7 @@
  "+{n} more": "{n}개 더",
  "On paper": "이론상",
  "In game": "게임에서",
- "How to test": "시험 방법"
+ "How to test": "시험 방법",
+ "Missing augments": "나오지 않는 증강",
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "이 증강은 거의 모든 챔피언에게 나오지만, 아래 챔피언들은 자주 선택되는데도 표시된 증강을 고른 기록이 없습니다. 플레이하며 증강 선택지를 확인해 보세요. 한 번도 나오지 않으면 Riot이 그 챔피언에서 뺀 것이고, 의도된 것 같지 않다면 제보할 만합니다."
 }
