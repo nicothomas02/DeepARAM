@@ -216,6 +216,39 @@ fn partial_read(app: &AppHandle, now: f64, lines: &[augscan::Line]) {
     input_log(app, serde_json::json!({"now": now, "lines": seen, "png": png}));
 }
 
+/// Owner recording while the headliner is unknown: every text line the HUD strip read (it is read about every 6 s
+/// until one is found), and a picture of the strip now and then. K/DA is found only at 3.9-5.8 min in every game and
+/// Superfans only by its level cap at 12-14 min, while the others are found within a minute (game review 2026-12-10,
+/// 73 games); nothing logged what the strip showed before, so the next such game shows what to read instead.
+/// Pictures: from 15 s of game time, then each minute, at most 8 a game.
+fn hud_strip_log(app: &AppHandle, now: f64, game_time: f64, lines: &[augscan::Line]) {
+    static LAST: std::sync::Mutex<(f64, u32)> = std::sync::Mutex::new((f64::NEG_INFINITY, 0));
+    let Ok(base) = app.path().app_data_dir() else { return };
+    if !crate::owner_dir(&base) {
+        return;
+    }
+    let seen: Vec<_> = lines.iter().take(60).map(|l| serde_json::json!([l.text, l.x, l.y, l.w, l.h])).collect();
+    let mut png = None;
+    {
+        let mut last = LAST.lock().unwrap();
+        if game_time < last.0 {
+            *last = (f64::NEG_INFINITY, 0); // a new game
+        }
+        if game_time >= 15.0 && game_time - last.0 >= 60.0 && last.1 < 8 {
+            if let Some((_, _, gw, gh)) = augscan::game_window() {
+                let ms =
+                    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
+                let name = format!("{ms}-hud-strip.png");
+                if augscan::save_window_part(&base.join("offers").join(&name), augscan::hud_area(0, 0, gw, gh)) {
+                    png = Some(name);
+                }
+            }
+            *last = (game_time, last.1 + 1);
+        }
+    }
+    input_log(app, serde_json::json!({"now": now, "game_time": game_time, "hud_lines": seen, "png": png}));
+}
+
 /// Owner recording: the game's own list of your augments, in pick order, from the client's end-of-game stats, as a
 /// last `{"final": [ids]}` line. A close's `pick` is the tracker's guess when the screen shut (it was wrong in 5 of 20
 /// games in the 2026-12-05 weekly maintenance: Katarina, Karma, Zeri, Xayah, Janna, where a reroll or an unread last
@@ -712,6 +745,9 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
         let now = clock(&s);
         if s.headliner.name != was {
             input_log(app, serde_json::json!({"now": now, "headliner": [s.headliner.name, s.headliner.how]}));
+        }
+        if let (Some(lines), None) = (&hud, s.headliner.name) {
+            hud_strip_log(app, now, game_time, lines);
         }
         // True Damage's orbs give an anvil on the death timer (Nico 2026-12-05): read the screen as a death starts
         if died && s.headliner.name == Some("True Damage") {
