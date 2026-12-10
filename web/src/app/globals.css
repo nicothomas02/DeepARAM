@@ -6399,7 +6399,7 @@ html[data-view="simple"] [data-detailed] {
   cursor: pointer;
 }
 
-/* Simulator Tuning and Accuracy tabs (components/SimTuning.tsx, components/SimAnalysisTabs.tsx) */
+/* Simulator tuning and accuracy studies on Methodology > Research (components/SimTuning.tsx, components/SimAnalysisTabs.tsx) */
 .sim-analysis {
   display: grid;
   gap: 1rem;
@@ -7895,4 +7895,23 @@ html[data-view="detailed"] .wr-ci {
 .role-icon:hover,
 .role-icon:focus-visible {
   color: var(--fg);
+}
+
+/* The Simulator studies on Methodology > Research (components/SimAnalysisTabs.tsx): their panels sit inside the study
+   card, so they drop their own card look. */
+.research-study .sim-study {
+  margin-top: 0.75rem;
+}
+.research-study.sim-analysis > .card,
+.research-study .sim-study > .card {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.research-study.sim-analysis {
+  display: block;
+}
+.research-study.sim-analysis > .card {
+  margin-top: 1rem;
 }

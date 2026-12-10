@@ -8,6 +8,10 @@ import {
 } from "@/lib/research";
 import { scorecard } from "@/lib/scorecard";
 import StudyFold from "@/components/StudyFold";
+import { AccuracyTab, TuningTab } from "@/components/SimAnalysisTabs";
+import { itemPages } from "@/lib/item-pages";
+import { readRepoJson } from "@/lib/repo-data";
+import type { Tuning, Validation } from "@/lib/sim-analysis";
 
 // The Methodology page's Research tab (/research opens it). Nico 2026-11-27: a portfolio-grade write-up of the
 // studies behind the site, plus a public track record of how our picks and pre-patch forecasts held up.
@@ -259,6 +263,10 @@ function TrackRecord() {
 export default function ResearchStudies() {
   const impact = patchImpactSummary();
   const sim = simulatorValidation();
+  // The Simulator's accuracy report and tuning curves (simulator/tools/validation.py and sensitivity.py), here since
+  // the Simulator's Tuning and Accuracy tabs moved into Research (Nico, 2026-12-07).
+  const validation = readRepoJson<Validation>("simulator/analysis/validation.json");
+  const tuning = readRepoJson<Tuning>("simulator/analysis/tuning-sensitivity.json");
   const f2 = (x: number) => x.toFixed(2);
   return (
     <section id="research" className="research">
@@ -771,7 +779,7 @@ export default function ResearchStudies() {
       )}
       {sim && (
         <Study
-          id="sim-vs-real"
+          id="simulator-accuracy"
           title={<T ns={NS}>Does the Simulator match real games?</T>}
           q={
             <T ns={NS}>
@@ -809,6 +817,7 @@ export default function ResearchStudies() {
               }
             </T>
           }
+          figure={validation ? <AccuracyTab v={validation} /> : undefined}
           l={
             <T ns={NS}>
               Real damage share depends on how people play, not only on the
@@ -817,6 +826,13 @@ export default function ResearchStudies() {
               whether a build is good.
             </T>
           }
+        />
+      )}
+      {tuning && (
+        <TuningTab
+          tuning={tuning}
+          champions={tuning.champions.map((c) => ({ id: c.champion, name: c.name })).sort((a, b) => a.name.localeCompare(b.name))}
+          itemInfo={Object.fromEntries(itemPages().map((i) => [i.id, { icon: i.icon ?? "", slug: i.slug }]))}
         />
       )}
       {NOTEBOOK_REPO && (

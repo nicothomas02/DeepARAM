@@ -493,3 +493,12 @@ test("the Simulator is cross-origin isolated and its engine runs threaded; other
   await page.goto("/champions");
   expect(await page.evaluate(() => crossOriginIsolated)).toBe(false);
 });
+
+// 2026-12-07 (Nico): the Simulator's Tuning and Accuracy tabs became Methodology > Research studies; old links land there.
+test("old Simulator Tuning and Accuracy links open their Research study", async ({ page }) => {
+  for (const [tab, study] of [["tuning", "simulator-tuning"], ["accuracy", "simulator-accuracy"]]) {
+    await page.goto(`/simulator?tab=${tab}`);
+    await expect(page).toHaveURL(new RegExp(`/methodology\\?tab=research#${study}$`));
+    await expect(page.locator(`#${study}`)).toHaveCount(1);
+  }
+});
