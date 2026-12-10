@@ -32,3 +32,23 @@ pub fn running(exe: &str) -> bool {
 pub fn running(_exe: &str) -> bool {
     true
 }
+
+/// The background screen reader (the native shadow reader, `deeparam-overlay.exe --shadow`), started by the app
+/// so DeepARAM is one app with one startup entry (Nico 2026-12-10: "one unified app instead of split among overlay,
+/// stats, etc"). It had its own Startup-folder shortcut. Only where it's installed (the owner's PC); it keeps
+/// itself to one copy (a named mutex), so starting it again while it runs does nothing. No window, no tray icon.
+#[cfg(windows)]
+pub fn start_reader() {
+    use std::os::windows::process::CommandExt;
+    let Some(local) = std::env::var_os("LOCALAPPDATA") else { return };
+    let exe = std::path::Path::new(&local).join(r"DeepARAM\native-shadow\deeparam-overlay.exe");
+    if !exe.is_file() || running("deeparam-overlay.exe") {
+        return;
+    }
+    // detached, no console window, below normal priority
+    const FLAGS: u32 = 0x0000_0008 | 0x0800_0000 | 0x0000_4000;
+    let _ = std::process::Command::new(&exe).arg("--shadow").creation_flags(FLAGS).spawn();
+}
+
+#[cfg(not(windows))]
+pub fn start_reader() {}

@@ -43,6 +43,12 @@ int main() {
     std::vector<Line> lines = {line("Courage of the", 100, 200), line("Colossus", 100, 226), line("Deft", 500, 200)};
     CHECK((match_offer(lines, n) == std::vector<int64_t>{1018, 1022}));
   }
+  // a wrapped title stays in the row of bottom-aligned one-line neighbours (NicoPC 12-10)
+  {
+    std::vector<Line> lines = {line("Courage of the", 100, 454), line("Colossus", 100, 485), line("Deft", 500, 484),
+                               line("Mystic Punch", 900, 484)};
+    CHECK((match_offer(lines, n) == std::vector<int64_t>{1018, 1022, 1101}));
+  }
   // short names must match exactly
   CHECK(match_offer({line("Left", 100, 200)}, n).empty());
   CHECK((match_offer({line("DEFT", 100, 200)}, n) == std::vector<int64_t>{1022}));
