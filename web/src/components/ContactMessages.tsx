@@ -44,7 +44,7 @@ export default function ContactMessages() {
                   {m.page && <> · {m.page}</>}
                 </p>
                 <p className="contact-msg-text">{m.message}</p>
-                <div className="kitchen-sub-actions">
+                <div className="msg-actions">
                   {m.replyTo ? (
                     <a className="btn" href={`mailto:${m.replyTo}?subject=${encodeURIComponent("Re: your DeepARAM message")}`}>
                       {t("Reply to {email}", { email: m.replyTo })}

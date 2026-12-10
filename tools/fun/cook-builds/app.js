@@ -187,45 +187,6 @@ LabI18n.ready(function () {
     const m = location.hash.match(/^#chefs-special-(\d{4}-\d{2}-\d{2})$/);
     return (m && specials.find((s) => s.chef === m[1])) || chef;
   }
-  // Community builds: sent from the Simulator by signed-in players and approved by the site owner
-  // (/api/kitchen/community). Their own words stay as written; names follow the page's language.
-  /** @param {KitchenCommunityBuild} c */
-  function communityCard(c) {
-    const by = c.by ? T("by {name}", { name: c.by }) : T("by a DeepARAM player");
-    // Its share link's preview shows the build's card (web/src/app/share/builds).
-    const link = location.origin + "/share/builds?" + new URLSearchParams({ champ: c.champion, items: c.items.map((i) => i.id).join(","), augs: c.augments.map((a) => a.id).join(","), title: c.title, to: "kitchen" });
-    return `<article class="card community-card">
-      <div class="card-head">
-        <img src="/icons/champions/${esc(c.champion)}.webp" alt="" width="52" height="52" loading="lazy">
-        <div class="who">
-          <h2 dir="auto">${esc(c.title)}</h2>
-          <div class="sub">${esc(LabI18n.name("champions", c.champion, c.championName))} <span class="muted" dir="auto">· ${esc(by)}</span></div>
-        </div>
-        <button type="button" class="share" data-url="${esc(link)}" data-title="${esc(c.title)}" aria-label="${esc(T("Share {title}", { title: c.title }))}">${SHARE_ICON}<span aria-live="polite">${T("Share")}</span></button>
-      </div>
-      <p class="why" dir="auto">${esc(c.description)}</p>
-      <div class="cols">
-        ${c.augments.length ? `<div><h3>${T("Augments")}</h3><ul class="items">${c.augments.map((a) => `<li>${esc(LabI18n.name("augments", a.id, a.name))}</li>`).join("")}</ul></div>` : ""}
-        <div><h3>${T("Items")}</h3><ul class="items">${c.items.map((i) => itemRow(i.id, LabI18n.name("items", i.id, i.name))).join("")}</ul></div>
-      </div>
-    </article>`;
-  }
-  if (/^https?:$/.test(location.protocol)) {
-    fetch("/api/kitchen/community", { credentials: "same-origin" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => {
-        if (!j) return;
-        /** @type {KitchenCommunityBuild[]} */
-        const list = (j && Array.isArray(j.builds) ? j.builds : []).filter((/** @type {KitchenCommunityBuild} */ c) => c && c.title && Array.isArray(c.items) && Array.isArray(c.augments));
-        // No approved builds yet: only the heading and its "Send yours" link show, no empty box (Nico, 2026-11-24: cut bloat).
-        const section = /** @type {HTMLElement} */ (document.getElementById("community"));
-        /** @type {HTMLElement} */ (document.getElementById("community-builds")).innerHTML = list.map(communityCard).join("");
-        section.hidden = false;
-        if (location.hash === "#community") section.scrollIntoView();
-      })
-      .catch(() => {});
-  }
-
   if (/^https?:$/.test(location.protocol)) {
     fetch("/data/kitchen-checks.json")
       .then((r) => (r.ok ? r.json() : null))
