@@ -265,5 +265,10 @@
  "Get the app": "Tải ứng dụng",
  "Desktop app": "Ứng dụng máy tính",
  "Next patch's Mayhem changes.": "Thay đổi ARAM: Hỗn Loạn ở bản cập nhật tới.",
- "Mayhem teamfights with each champion's best build the Simulator found": "Giao tranh Mayhem với lối lên đồ tốt nhất trình mô phỏng tìm được cho từng tướng"
+ "Mayhem teamfights with each champion's best build the Simulator found": "Giao tranh Mayhem với lối lên đồ tốt nhất trình mô phỏng tìm được cho từng tướng",
+ "Offline": "Ngoại tuyến",
+ "You're offline.": "Bạn đang ngoại tuyến.",
+ "This page isn't saved on this device. These pages you opened recently still work without a connection.": "Trang này chưa được lưu trên thiết bị này. Những trang bạn mở gần đây vẫn dùng được khi không có kết nối.",
+ "Saved on this device": "Đã lưu trên thiết bị này",
+ "Nothing saved yet. Pages you open while online are kept here.": "Chưa có gì được lưu. Các trang bạn mở khi trực tuyến sẽ được giữ ở đây."
 }

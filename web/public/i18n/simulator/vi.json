@@ -335,5 +335,8 @@
  "Fight to the ace": "Đánh đến khi ace",
  "Both": "Cả hai",
  "Sound": "Âm thanh",
- "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Tắt: một đội có thể rút lui trước khi bị ace. Nếu không, đội đó đánh tiếp cho đến khi bị ace."
+ "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Tắt: một đội có thể rút lui trước khi bị ace. Nếu không, đội đó đánh tiếp cho đến khi bị ace.",
+ "vs {n} champions": "đấu {n} tướng",
+ "Show all": "Hiện tất cả",
+ "Show less": "Thu gọn"
 }

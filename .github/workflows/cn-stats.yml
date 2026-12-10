@@ -114,6 +114,13 @@ jobs:
         run: |
           python3 web/scripts/fetch_assets.py
           git checkout -- web/public/assets/manifest.json
+      # The native apps load simulator/viewer/replay-data/live/ (the note-stripped copies the WASM embeds), and
+      # tests/simulator/test_sim_data_integrity.py holds it equal to simulator/data. On 2026-12-08 this workflow
+      # changed the pools without the live copy and main failed Tests for two days, so it is refreshed here, in the
+      # same push, even when a pools step above failed part-way. (The WASM's own embedded copy waits for the next
+      # Simulator WASM or patch rebuild, as before.)
+      - name: Keep the apps' live copy of the augment pools in step
+        run: python3 simulator/tools/strip_notes.py simulator/viewer/replay-data/live simulator/data/augment_pools.json
       - name: Note when the day first appeared
         if: needs.check.outputs.new == 'true'
         run: |
@@ -124,7 +131,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/cn data/stats data/aramhex data/fill/spells_games.json data/estimates/boots_timing.json champions/data.js champions/i18n web/public/assets simulator/data/augment_pools.json simulator/data/pbe/augment_pools.json simulator/viewer/replay-data/pbe/augment_pools.json
+          git add data/cn data/stats data/aramhex data/fill/spells_games.json data/estimates/boots_timing.json champions/data.js champions/i18n web/public/assets simulator/data/augment_pools.json simulator/data/pbe/augment_pools.json simulator/viewer/replay-data/pbe/augment_pools.json simulator/viewer/replay-data/live/augment_pools.json
           if git diff --cached --quiet; then
             echo "No new data"
           else

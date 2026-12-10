@@ -67,7 +67,8 @@ test("champion page: Simple view folds, section links open them, Detailed shows 
   const rows = panels.nth(long).locator(".cp-row");
   await expect(rows.nth(4)).toBeVisible();
   await expect(rows.nth(5)).toBeHidden();
-  await page.locator('.cp-rail a[href="#details"]').click();
+  // Base stats close the Stats group since the near-empty "More details" section went (2026-12-07): its link opens them.
+  await page.locator('.cp-rail a[href="#performance"]').click();
   await expect(stats).toBeVisible();
 
   await page.addInitScript(() => localStorage.setItem("deeparam-settings", JSON.stringify({ view: "detailed" })));
@@ -492,4 +493,13 @@ test("the Simulator is cross-origin isolated and its engine runs threaded; other
   await expect.poll(() => engines.includes("mayhem_sim_mt"), { timeout: 60_000 }).toBe(true);
   await page.goto("/champions");
   expect(await page.evaluate(() => crossOriginIsolated)).toBe(false);
+});
+
+// 2026-12-07 (Nico): the Simulator's Tuning and Accuracy tabs became Methodology > Research studies; old links land there.
+test("old Simulator Tuning and Accuracy links open their Research study", async ({ page }) => {
+  for (const [tab, study] of [["tuning", "simulator-tuning"], ["accuracy", "simulator-accuracy"]]) {
+    await page.goto(`/simulator?tab=${tab}`);
+    await expect(page).toHaveURL(new RegExp(`/methodology\\?tab=research#${study}$`));
+    await expect(page.locator(`#${study}`)).toHaveCount(1);
+  }
 });

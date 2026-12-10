@@ -3323,3 +3323,11 @@ button.cp-avoid-tag {
 .tip-btn.cp-pair-odds b {
   color: var(--fg);
 }
+
+/* Phones: quest text keeps the same side room as the table rows around it (round 3 sweep, 2026-12-07: the
+   description sat flush with the card's edge). */
+@media (max-width: 560px) {
+  .cp-quest {
+    padding-inline: 0.5rem;
+  }
+}

@@ -335,5 +335,8 @@
  "Fight to the ace": "Harc az ace-ig",
  "Both": "Mindkettő",
  "Sound": "Hang",
- "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Ki: egy csapat visszavonulhat, mielőtt mindenki elesik. Különben az a csapat addig harcol, amíg mindenki el nem esik."
+ "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Ki: egy csapat visszavonulhat, mielőtt mindenki elesik. Különben az a csapat addig harcol, amíg mindenki el nem esik.",
+ "vs {n} champions": "{n} bajnok ellen",
+ "Show all": "Összes mutatása",
+ "Show less": "Kevesebb"
 }

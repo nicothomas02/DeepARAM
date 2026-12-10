@@ -335,5 +335,8 @@
  "Fight to the ace": "Combattre jusqu'à l'ace",
  "Both": "Les deux",
  "Sound": "Son",
- "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Désactivé : une équipe peut se replier avant d'être entièrement éliminée. Sinon, cette équipe se bat jusqu'à être entièrement éliminée."
+ "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Désactivé : une équipe peut se replier avant d'être entièrement éliminée. Sinon, cette équipe se bat jusqu'à être entièrement éliminée.",
+ "vs {n} champions": "contre {n} champions",
+ "Show all": "Tout afficher",
+ "Show less": "Afficher moins"
 }
