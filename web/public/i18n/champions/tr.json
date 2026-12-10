@@ -486,5 +486,7 @@
  "Allied tanks": "Müttefik tanklar",
  "Allied supports": "Müttefik destekler",
  "Allied mages": "Müttefik büyücüler",
- "{n}×+ as likely": "{n}×+ daha olası"
+ "{n}×+ as likely": "{n}×+ daha olası",
+ "New augment: no games with it on this champion yet, so its DeepScore is projected.": "Yeni güçlendirme: bu şampiyonla henüz oyunu yok, bu yüzden DeepScore'u tahminidir.",
+ "New augment: no games with it on this champion yet, and no projection.": "Yeni güçlendirme: bu şampiyonla henüz oyunu yok ve tahmini de yok."
 }

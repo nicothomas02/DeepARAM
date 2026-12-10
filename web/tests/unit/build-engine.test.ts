@@ -666,18 +666,24 @@ describe("build engine", () => {
     // Mikael's Blessing beat the app's 6th item, Shurelya's Battlesong
     const ids = (c: string, taken: number[]) => plan({ champ: champs.find((x) => x.id === c)!, kinds: k, picks: p0, fit: null,
       game: { champ: c, items: [], level: 9, gold: 0, t: 500, dead: false }, taken }).path.map((x) => itemId(x.icon) % 10000);
-    // since the 12-08 stats Yuumi's own path already ends in Mikael's with no Shurelya's, so Renata carries the check
+    // since the 12-08 stats Yuumi's own path already ends in Mikael's with no Shurelya's
     expect(ids("Yuumi", [3163])).not.toContain(2065);
     expect(ids("Yuumi", [3163])).toContain(3222);
-    expect(ids("Renata", [])).toContain(2065);
-    expect(ids("Renata", [3163])).not.toContain(2065);
-    expect(ids("Renata", [3163])).toContain(3504);
-    // a 5th-slot opening takes that slot: Nami keeps her 6th item (Staff of Flowing Water), only Imperial Mandate goes
-    const nami = ids("Nami", [3163]);
-    expect(nami).not.toContain(4005);
-    expect(nami).toContain(6621);
-    expect(nami).toContain(6616);
-    expect(nami).toHaveLength(6);
+    // Each opening is tied to the utility item it beat on the path it was tested on (vs). Where that item is on the
+    // champion's path today it gives way to the heal and shield power item, in its slot, and the path keeps six items;
+    // where today's path no longer plans it the opening changes nothing. (16.24's first day: Renata's 5th item became
+    // Moonstone Renewer and Nami's Dawncore, so neither path has its vs item; on 16.23 both swapped.)
+    const opens = (AUGMENT_OPENS["3163"] ?? {}) as Record<string, { item: number; vs: number; alts: number[] }>;
+    expect(Object.keys(opens).length).toBeGreaterThan(0);
+    for (const [key, o] of Object.entries(opens)) {
+      const c = champs.find((x) => x.id.toLowerCase() === key)!.id;
+      const base = ids(c, []), held = ids(c, [3163]);
+      expect(held, c).toHaveLength(6);
+      if (base.includes(o.vs % 10000)) {
+        expect(held, c).not.toContain(o.vs % 10000);
+        expect(held.some((i) => [o.item, ...o.alts].map((x) => x % 10000).includes(i)), c).toBe(true);
+      } else expect(held, c).toEqual(base);
+    }
   }, 60_000);
 
   it("no sell tip on a support item of the champion's own enchanter style (sellMismatch: Senna's Moonstone Renewer)", async () => {
@@ -1019,7 +1025,7 @@ describe("build engine", () => {
     expect(bought.next.map((x) => itemId(x.icon)).find((i) => !k.boots.includes(i))).toBe(after);
     // the sets come from what items do (Data Dragon text), and the archive's buy order backs them up
     const slots = JSON.parse(readFileSync(new URL("../../../data/estimates/item_slots.json", import.meta.url), "utf8")) as { all: Record<string, number[]> };
-    const dd = JSON.parse(readFileSync(new URL("../../public/assets/dd/16.23.1/data/en_US/item.json", import.meta.url), "utf8")) as { data: Record<string, { name: string; description: string; gold: { total: number; purchasable: boolean }; maps?: Record<string, boolean> }> };
+    const dd = JSON.parse(readFileSync(new URL(`../../public/assets/dd/${(JSON.parse(readFileSync(new URL("../../public/assets/manifest.json", import.meta.url), "utf8")) as { ddragon_version: string }).ddragon_version}/data/en_US/item.json`, import.meta.url), "utf8")) as { data: Record<string, { name: string; description: string; gold: { total: number; purchasable: boolean }; maps?: Record<string, boolean> }> };
     const text = (i: number) => dd.data[String(i)].description.replace(/<[^>]+>/g, " ");
     const pen = Object.entries(dd.data).filter(([i, v]) => Number(i) < 100000 && v.maps?.["12"] !== false && v.gold.purchasable && v.gold.total >= 2200 && /\d+%\s+(Magic|Armor) Penetration/.test(v.description.replace(/<[^>]+>/g, " "))).map(([i]) => Number(i));
     const share = (i: number, n: number) => { const v = slots.all[String(i)]; const t = v.reduce((a, b) => a + b, 0); return v.slice(0, n).reduce((a, b) => a + b, 0) / t; };
@@ -1487,11 +1493,13 @@ describe("build engine", () => {
     const ahri = champs.find((x) => x.id === "Ahri");
     // Normal gold: nothing changes.
     expect(startFor(ahri, [], 1400, k)).toMatchObject({ filled: false, start: ahri?.start });
-    // Debonair +1,000: a part of the first core item (Lost Chapter for Luden's Echo, Fated Ashes for Blackfire Torch),
-    // Guardian's Orb kept.
+    // Debonair +1,000: a part of the first core item (Lost Chapter for Luden's Echo, Fated Ashes for Blackfire Torch).
+    // On 16.23 Guardian's Orb was kept; since 16.24's first day her players' own rich start (Aether Wisp + Hextech
+    // Alternator, both toward Luden's Echo) takes its place, so the check is the first item's part.
     const firstParts = new Set<number>(k.recipes[String(itemId(ahri!.items![0].icon))]?.[2] ?? []);
-    const rich = startFor(ahri, [], 2400, k).start.map((s) => itemId(s.icon));
-    expect(names(ahri, [], 2400)).toEqual(expect.arrayContaining(["Guardian's Orb"]));
+    const richStart = startFor(ahri, [], 2400, k);
+    const rich = richStart.start.map((s) => itemId(s.icon));
+    expect(richStart.filled).toBe(true);
     expect(rich.some((i) => firstParts.has(i))).toBe(true);
     // Upgrade Stormsurge (+500) and Debonair (+1,000): the whole Stormsurge.
     expect(ahri?.augmentStarts?.find((a) => a.augment === 3150)?.toward).toBe(4646);

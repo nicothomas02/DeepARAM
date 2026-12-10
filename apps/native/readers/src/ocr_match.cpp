@@ -197,7 +197,9 @@ std::vector<std::pair<int64_t, double>> match_offer_at(const std::vector<Line>& 
       if (std::abs(ca - cb) < std::max(a.w, b.w) / 2.0 && gap > -a.h * 0.3 && gap < a.h * 1.2) {
         int64_t id;
         if (best_name(norm(a.text + " " + b.text), names, &id)) {
-          found.push_back({std::min(ca, cb), std::min(a.y, b.y), std::max(a.h, b.h), id});
+          // a wrapped title counts at the middle of its two lines: League bottom-aligns titles, so a one-line
+          // neighbour's top sits level with the lower line (NicoPC 12-10, Take'em Down Down Down 454/485 vs 484)
+          found.push_back({std::min(ca, cb), (a.y + b.y) / 2.0, std::max(a.h, b.h), id});
           used[i] = used[j] = true;
         }
       }

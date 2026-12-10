@@ -110,6 +110,8 @@
   .slot.moved > img:not(.opaug) { box-shadow: 0 0 0 2px var(--gold), 0 0 14px rgba(232, 185, 74, .8); }
   .newb { font-size: 10px; font-weight: 800; line-height: 14px; text-transform: uppercase; letter-spacing: .04em; padding: 0 5px; border-radius: 7px; background: var(--gold); color: #111; }
   .slot .newb { position: absolute; top: -7px; left: 50%; transform: translateX(-50%); }
+  .chlog summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--gold); }
+  .chlog .cl { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; line-height: 1.3; }
   #bchgN { float: right; } .nchg { margin-left: 8px; font-size: 12px; font-weight: 700; line-height: 16px; padding: 1px 7px; border-radius: 8px; border: 1px solid var(--gold); color: var(--gold); text-transform: none; letter-spacing: 0; cursor: help; }
   .slot.sw img { outline: 2px dashed var(--gold); outline-offset: 1px; }
   .slot.op > img:not(.opaug) { box-shadow: 0 0 0 2px var(--gold), 0 0 10px rgba(232, 185, 74, .55); }
@@ -164,7 +166,7 @@
   .card .box.now { border: 0; }
   .card .path { gap: 8px; }
   .card .slot { min-width: 0; }
-  .slot .nm { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-style: normal; font-size: 10px;
+  .slot .nm { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-style: normal; font-size: 10px;
     line-height: 1.2; letter-spacing: -0.01em; text-transform: none; font-weight: 500; color: var(--fg); text-align: center; margin-top: 2px; overflow-wrap: normal; hyphens: auto; }
   .slot.nx .nm { color: var(--gold); }
   [data-k="Q"] { --skill: #4ea8ff; } [data-k="W"] { --skill: #3ccf8e; } [data-k="E"] { --skill: #b48cff; } [data-k="R"] { --skill: #f2b544; }
@@ -207,6 +209,7 @@
   /* the names next to the icons (Nico 2026-12-04: icons alone don't say which augments); wraps on a narrow window */
   .combo { flex-wrap: wrap; } .combo .pair { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; }
   .combo .cn { font-size: 13px; font-weight: 600; }
+  .combo .ca { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; } .combo .plus { color: var(--gold); font-size: 16px; }
   .hovercard { position: fixed; z-index: 50; max-width: 300px; padding: 10px 12px; border-radius: 10px; background: var(--raised); border: 1px solid var(--line); box-shadow: var(--depth); font-size: 12px; line-height: 1.45; pointer-events: none; }
   .hovercard .hn { font-size: 14px; font-weight: 700; color: var(--fg); } .hovercard .hr { color: var(--gold); margin-top: 4px; white-space: pre-line; }
   .hovercard .hl { color: var(--muted); } .hovercard .hd { margin-top: 6px; color: var(--fg); }
@@ -221,12 +224,14 @@
   .tile.aug img { border-radius: 50%; }
   .bigs { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
   .bigs img { width: 56px; height: 56px; border-radius: 10px; }
+  .bigs .bi { display: flex; flex-direction: column; align-items: center; width: 64px; }
+  .bigs .bi em { font-style: normal; font-size: 10px; line-height: 1.2; text-align: center; margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .bigs .big.aug img { width: 56px; height: 56px; border-radius: 50%; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 999px; background: var(--raised); font-size: 13px; }
   .chip .up { color: var(--good); } .chip .down { color: var(--bad); } .chip .down svg { transform: rotate(180deg); }
   #mattered .up { color: var(--good); } #mattered .down { color: var(--bad); } #mattered .down svg { transform: rotate(180deg); }
-  .chg { display: flex; align-items: center; gap: 8px; } .chg img { width: 48px; height: 48px; border-radius: 8px; } .chg .d { margin-left: auto; font-size: 18px; font-weight: 700; }
+  .chg { display: flex; align-items: center; gap: 8px; } .chg img { width: 48px; height: 48px; border-radius: 8px; } .chg .d { margin-left: auto; font-size: 18px; font-weight: 700; white-space: nowrap; } .chg .d .dl { font-size: 11px; font-weight: 600; color: var(--muted); }
   .chg .d.up, .chg .ok { color: var(--good); } .chg .d.down { color: var(--bad); }
   .trend { display: grid; grid-template-columns: 1fr 120px 52px 52px; align-items: center; gap: 8px; }
   .trend svg { width: 120px; height: 24px; } .trend polyline { fill: none; stroke: var(--accent); stroke-width: 2; }
@@ -265,10 +270,11 @@
   [hidden] { display: none !important; }
   #bestBox { margin-top: 14px; } #augFind { width: 100%; box-sizing: border-box; margin: 6px 0 8px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line, #333); background: transparent; color: inherit; font: inherit; }
   #bestRows .row.offered { outline: 2px solid var(--accent); border-radius: 10px; }
+  .drill img:not(.ii) { width: 20px; height: 20px; border-radius: 50%; vertical-align: middle; } .drill .chips { margin-top: 6px; } .drill .ii { vertical-align: middle; }
 </style>
 </head>
 <body class="idle">
-<main id="view"><div class="brand"><img src="icon.png" alt=""><b>DeepARAM</b></div><p class="note">Opens by itself in Mayhem champion select, follows the game on your second monitor, and shows a review after it.</p><div id="idle-site"></div></main>
+<main id="view"><div class="brand"><img src="icon.png" alt=""><b>DeepARAM</b></div><p class="note">Opens by itself in Mayhem champion select, follows the game on your second monitor, and shows a review after it.</p><div id="idle-site"></div><div id="drills"></div></main>
 <script src="engine.js"></script>
 <script>
   // The app calls showPick({allies, mine, bench}) in champion select (champion ids), showGame({t, champ, level, dead,
@@ -888,7 +894,7 @@
   const augName = (ap, id) => ap?.augments?.[id]?.[0] ?? `#${id}`;
   /** @param {CompPicks | null} ap @param {CompCombo} c @param {string} label @param {string} hover */
   const comboHtml = (ap, c, label, hover) => `<div class="box combo" title="${esc(hover)}"><span class="lbl">${esc(label)}</span>
-      <span class="pair"><span class="ci aug" data-r="${ap?.augments?.[c.a]?.[1] ?? ""}">${augIcon(c.a)}</span><span class="cn">${esc(augName(ap, c.a))}</span>${ico("bolt")}<span class="ci aug" data-r="${ap?.augments?.[c.b]?.[1] ?? ""}">${augIcon(c.b)}</span><span class="cn">${esc(augName(ap, c.b))}</span></span></div>`;
+      <span class="pair"><span class="ca"><span class="ci aug" data-r="${ap?.augments?.[c.a]?.[1] ?? ""}">${augIcon(c.a)}</span><span class="cn">${esc(augName(ap, c.a))}</span></span><span class="ca"><b class="plus">+</b><span class="ci aug" data-r="${ap?.augments?.[c.b]?.[1] ?? ""}">${augIcon(c.b)}</span><span class="cn">${esc(augName(ap, c.b))}</span></span></span></div>`;
 
   // The public build's offer (Riot's rules, research/public-vs-owner-app-features-2026-11-29.md): no augment win rates,
   // DeepScore or points, no single pick, no reroll order, no Transmute number. Up to three cards highlighted with one
@@ -1387,6 +1393,13 @@
     const changed = recent.length ? `<div class="cue gold bchg" title="${esc(["Build changed:", ...recent.map(changeLine)].join("\n"))}"><b class="newb">New</b> ${recent.slice(-2).map((c) => `${itemImg(c.to)}${c.from != null ? ` ${ico("swap")} ${itemImg(c.from, "ii fade")}` : ""}${c.aug != null ? ` ${augIco(c.aug)}` : ""}`).join(" ")}</div>` : "";
     const head = document.getElementById("bchgN");
     if (head) head.innerHTML = changes.length ? `<span class="nchg" title="${esc(["Build changes this game:", ...changes.map(changeLine)].join("\n"))}">${changes.length} change${changes.length > 1 ? "s" : ""}</span>` : "";
+    // the same log as a dropdown under the full build (Nico 12-08: "a dropdown under the full build that logs what
+    // the recommendation changed during the match, with the minute and why"); stays open across refreshes
+    const logBox = document.getElementById("bchgL");
+    if (logBox) {
+      const open = !!logBox.querySelector("details[open]");
+      logBox.innerHTML = changes.length ? `<details class="chlog"${open ? " open" : ""}><summary>What changed in your build (${changes.length})</summary>${changes.map((c) => `<div class="cl"><span class="why">${clock(c.t)}</span> ${itemImg(c.to)}${c.from != null ? ` ${ico("swap")} ${itemImg(c.from, "ii fade")}` : ""}<span><b>${esc(c.slot)}: ${esc(c.toName)}</b>${c.fromName ? ` instead of ${esc(c.fromName)}` : ""}<br><span class="why">${esc(c.why)}</span></span></div>`).join("")}</details>` : "";
+    }
     // Every option for the next item, most recommended first (Nico 2026-12-07: "all options for next item in order of
     // most recommended first"; 2026-12-06 "options without priority ranked"), under the full projected path:
     //   1. the engine's next item; 2. its own ranked alternatives (engine nextAlts); 3. items this game calls for
@@ -1516,7 +1529,7 @@
       setView(`
         ${hero(g.champ, esc(label(g.champ)), "", "head", true).replace(/<\/div>$/, `<div class="foes" id="foes"></div></div>`)}
         <div class="cols">
-        <section><div class="card"><h4>Full build <span id="bchgN"></span></h4><div id="items"></div></div>
+        <section><div class="card"><h4>Full build <span id="bchgN"></span></h4><div id="items"></div><div id="bchgL"></div></div>
         <div class="card"><h4>Skill order and spells</h4><div id="quick"></div></div></section>
         <section id="augSec"><h2 id="augHead">Augments</h2>
         <div id="augs"></div></section>
@@ -1858,9 +1871,11 @@
       ${traced ? `<h2>Surrender</h2>${ff}` : ""}
       <div id="trends"></div>
       <div id="invite"></div>
+      <div id="drills"></div>
       ${siteRow(lastChamp)}`);
     reviewPoints = points ?? [];
     renderRecap().finally(renderTrends);
+    renderDrills();
     renderMattered();
     if (result === "Win") inviteToShare();
   };
@@ -1991,7 +2006,7 @@
     const row = (r) => {
       const same = known(r) && r.app % 10000 === r.got % 10000;
       const tip = `${clock(r.t)}: ${r.kind === "aug" ? "took" : "finished"} ${nameOf(r, r.got)}. ${!known(r) ? "The app's call wasn't read." : same ? "The app called the same." : `The app called ${nameOf(r, r.app)}.`} Chance to win ${pct(r.a)} → ${pct(r.b)} over the next 3 minutes (estimated; kills, towers and levels move it too).`;
-      return `<div class="box chg" title="${esc(tip)}"><span class="why">${clock(r.t)}</span> ${pic(r, r.got)}${!known(r) ? "" : same ? ` <span class="ok">✓</span>` : ` <span class="why">App</span> ${pic(r, r.app)}`} <span class="d ${r.d >= 0 ? "up" : "down"}">${r.d >= 0 ? "+" : "−"}${Math.round(Math.abs(r.d) * 100)}%</span></div>`;
+      return `<div class="box chg" title="${esc(tip)}"><span class="why">${clock(r.t)}</span> ${pic(r, r.got)}${!known(r) ? "" : same ? ` <span class="ok">✓</span>` : ` <span class="why">App</span> ${pic(r, r.app)}`} <span class="d ${r.d >= 0 ? "up" : "down"}"><small class="dl">win chance</small> ${r.d >= 0 ? "+" : "−"}${Math.round(Math.abs(r.d) * 100)}%</span></div>`;
     };
     // xs: calls whose app call was read (known), so app is a number.
     /** @param {string} kind */
@@ -2059,6 +2074,36 @@
     lastFollow = null;
     return log;
   }
+  // Practice Tool drills (owner's PC, src-tauri/src/practice.rs; Nico 2026-12-10): the items the simulator gets most
+  // wrong that the Practice Tool can test. Between games only (the idle screen and under the review): each open drill
+  // is three readings at level 18 (alone, the usual items, then with the drill's item), ticked as the app reads them;
+  // a finished one shows whether the game's stat sheet matched the simulator's for the item.
+  /** @type {Record<string, string>} */
+  const STAT_LBL = { attackDamage: "AD", abilityPower: "AP", attackSpeed: "AS", critChance: "Crit", critDamage: "Crit dmg", maxHealth: "HP", armor: "Armor", magicResist: "MR", abilityHaste: "Haste", physicalLethality: "Lethality", lifeSteal: "Life steal", omnivamp: "Omnivamp", moveSpeed: "MS", resourceMax: "Mana" };
+  /** @param {string} s @param {number} v */
+  const statNum = (s, v) => (["critChance", "lifeSteal", "omnivamp"].includes(s) ? `${v >= 0 ? "+" : "−"}${Math.abs(v * 100).toFixed(1)}%` : `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(Math.abs(v) < 10 ? 2 : 0)}`);
+  async function renderDrills() {
+    const box = document.getElementById("drills");
+    if (!box || !TAURI) return;
+    const d = /** @type {CompDrills | null} */ (await TAURI.invoke("practice_drills").catch(() => null));
+    if (!d || (!d.open.length && !d.done.length)) { box.innerHTML = ""; return; }
+    // the item icons come with the damage types file (loaded in a game; between games, here)
+    if (!Object.keys(itemIcons).length) { const ic = /** @type {{ icons?: Record<string, string> } | null} */ (await loadKinds())?.icons; if (ic) itemIcons = ic; }
+    const how = `Practice Tool: play the champion, level up to ${d.level}, then hold each set of items for a few seconds (sell the rest; trinket and potions don't matter). The app reads the game's own stats.`;
+    /** @param {CompDrillStep} st @param {boolean} read @param {number | null} item */
+    const stepChip = (st, read, item) => `<span class="chip${read ? " on" : ""}" title="${esc(st.names?.length ? st.names.join(" + ") : "No items")}">${read ? ico("check") : ""}${st.items.length ? st.items.map((i) => itemImg(i, i === item ? "ii" : "ii fade")).join("") : esc(`Lv ${st.level}`)}</span>`;
+    const open = d.open.map((x) => `<div class="box drill" title="${esc(how)}"><span class="lbl">${icon(x.champ)} ${esc(x.champName)} ${ico("plus")} ${itemImg(x.item.id)} ${esc(x.item.name)}</span>
+        <div class="chips">${x.steps.map((st, n) => stepChip(st, !!x.verdict.read?.[n], x.item.id)).join("")}</div></div>`).join("");
+    const done = d.done.map((x) => {
+      const steps = Object.entries(x.verdict.itemStep ?? {});
+      const tip = steps.map(([s, [g, m]]) => `${STAT_LBL[s] ?? s}: game ${statNum(s, g)}, simulator ${statNum(s, m)}`).join("\n");
+      const ok = x.verdict.status === "match";
+      return `<div class="box drill ${ok ? "" : "yes"}" title="${esc(tip)}">${icon(x.champ)} ${itemImg(x.item.id)} ${ok ? `${ico("check")} Stats match` : `${ico("warn")} Simulator off: ${esc((x.verdict.off ?? []).map((s) => STAT_LBL[s] ?? s).join(", "))}`}</div>`;
+    }).join("");
+    box.innerHTML = `<h2 title="${esc(how)}">Practice Tool drills</h2>${done}${open}`;
+  }
+  window.drillsChanged = () => { if (viewNow === "idle" || viewNow === "over") renderDrills(); };
+  renderDrills();
   async function renderTrends() {
     const box = document.getElementById("trends");
     if (!box || !TAURI) return;
@@ -2155,10 +2200,10 @@
     const items = g.items.filter((i) => (k?.recipes[i % 10000]?.[1] ?? 0) >= 1000);
     { const ic = /** @type {{ icons?: Record<string, string> } | null} */ (k)?.icons; if (ic) itemIcons = ic; }
     const itemRow = (prefix || Object.keys(itemIcons).length) && items.length
-      ? `<div class="bigs">${items.map((i) => `<img src="${exactIcon(i) || src(prefix + (i < 10000 ? 220000 + i : i) + ".png")}" data-alt="${exactIcon(i) ? "" : src(prefix + (i % 10000) + ".png")}" alt="${esc(k?.recipes[i % 10000]?.[0] ?? "")}" title="${esc(k?.recipes[i % 10000]?.[0] ?? `#${i}`)}" data-drop>`).join("")}</div>`
+      ? `<div class="bigs">${items.map((i) => `<span class="bi"><img src="${exactIcon(i) || src(prefix + (i < 10000 ? 220000 + i : i) + ".png")}" data-alt="${exactIcon(i) ? "" : src(prefix + (i % 10000) + ".png")}" alt="" title="${esc(k?.recipes[i % 10000]?.[0] ?? `#${i}`)}" data-drop><em>${esc(k?.recipes[i % 10000]?.[0] ?? "")}</em></span>`).join("")}</div>`
       : "";
     const augs = g.taken.length
-      ? `<div class="bigs">${g.taken.map((id) => `<span class="big aug" data-r="${p?.augments?.[id]?.[1] ?? ""}" title="${esc(p?.augments?.[id]?.[0] ?? `#${id}`)}">${augIcon(id)}</span>`).join("")}</div>`
+      ? `<div class="bigs">${g.taken.map((id) => `<span class="bi"><span class="big aug" data-r="${p?.augments?.[id]?.[1] ?? ""}" title="${esc(p?.augments?.[id]?.[0] ?? `#${id}`)}">${augIcon(id)}</span><em>${esc(p?.augments?.[id]?.[0] ?? "")}</em></span>`).join("")}</div>`
       : "";
     // Combos you made, and one to try next time (pick data only, as in champion select).
     const combos = combosFor(p, g.champ);

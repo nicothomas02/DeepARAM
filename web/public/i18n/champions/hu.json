@@ -486,5 +486,7 @@
  "Allied tanks": "Szövetséges tankok",
  "Allied supports": "Szövetséges supportok",
  "Allied mages": "Szövetséges mágusok",
- "{n}×+ as likely": "{n}×+ valószínűbb"
+ "{n}×+ as likely": "{n}×+ valószínűbb",
+ "New augment: no games with it on this champion yet, so its DeepScore is projected.": "Új fejlesztés: még nincs vele játszott meccs ezen a hősön, ezért a DeepScore-ja becsült.",
+ "New augment: no games with it on this champion yet, and no projection.": "Új fejlesztés: még nincs vele játszott meccs ezen a hősön, és becslés sincs rá."
 }

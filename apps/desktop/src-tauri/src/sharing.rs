@@ -457,6 +457,7 @@ pub fn watch(app: AppHandle) {
 /// marked done early.
 pub(crate) fn recent_mayhem(lcu: &Lcu, count: usize) -> Option<Vec<u64>> {
     let mut ids = Vec::new();
+    let mut seen: Vec<u64> = Vec::new();
     let mut beg = 0;
     while beg < count {
         let end = (beg + PAGE).min(count);
@@ -467,14 +468,33 @@ pub(crate) fn recent_mayhem(lcu: &Lcu, count: usize) -> Option<Vec<u64>> {
             }
             break;
         };
-        ids.extend(mayhem_ids(&games));
-        if games.len() < end - beg {
+        // The client can answer a later page with the same games again (NicoPC 12-10: archive-sent.json held each
+        // of 21 games 5 times, and every archive push said "5 new games" for one): a page with nothing new ends it.
+        let page_ids = page_game_ids(&games);
+        add_new(&mut ids, mayhem_ids(&games));
+        if games.len() < end - beg || (!page_ids.is_empty() && page_ids.iter().all(|g| seen.contains(g))) {
             break;
         }
+        seen.extend(page_ids);
         beg = end;
     }
     ids.sort_unstable_by(|a, b| b.cmp(a));
+    ids.dedup();
     Some(ids)
+}
+
+/// Every game id on a page of match history, Mayhem or not.
+fn page_game_ids(games: &[Value]) -> Vec<u64> {
+    games.iter().filter_map(|g| g["gameId"].as_u64()).collect()
+}
+
+/// Adds the ids not yet in `ids`.
+fn add_new(ids: &mut Vec<u64>, more: Vec<u64>) {
+    for id in more {
+        if !ids.contains(&id) {
+            ids.push(id);
+        }
+    }
 }
 
 fn mayhem_ids(games: &[Value]) -> Vec<u64> {
@@ -756,6 +776,16 @@ pub(crate) fn base64(bytes: &[u8]) -> String {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn a_repeated_history_page_adds_no_game_twice() {
+        let page = vec![json!({"gameId": 7, "queueId": super::MAYHEM_QUEUES[0]}), json!({"gameId": 8, "queueId": 420})];
+        let mut ids = Vec::new();
+        super::add_new(&mut ids, super::mayhem_ids(&page));
+        super::add_new(&mut ids, super::mayhem_ids(&page));
+        assert_eq!(ids, vec![7]);
+        assert_eq!(super::page_game_ids(&page), vec![7, 8]);
+    }
+
     use super::*;
 
     #[test]
