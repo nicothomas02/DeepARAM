@@ -9,8 +9,9 @@
   function setup() {
     var inputs = /** @type {NodeListOf<HTMLInputElement>} */ (document.querySelectorAll("input.picker-search[data-for]"));
     inputs.forEach(function (input) {
-      var picker = document.getElementById(/** @type {string} */ (input.dataset.for));
-      if (!picker) return;
+      var found = document.getElementById(/** @type {string} */ (input.dataset.for));
+      if (!found) return;
+      var picker = found;
       var caption = document.createElement("p");
       caption.className = "picker-name muted small";
       caption.setAttribute("aria-hidden", "true");
