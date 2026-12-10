@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import championIds from "@/data/champion-ids.json";
 import championNames from "@/data/champion-names.json";
-import { allies, allyStats, augmentPairs, augmentsTaken, badges, byMonth, byPatch, champsFaced, championStats, currentStreak, CURVE_LABELS, deathFacts, funFacts, gameDetail, inSet, killSpots, learningCurve, trends, mateFun, recap, records, setsPlayed, summary, teamMakeup, type HistoryGame } from "@/lib/my-stats";
+import { allies, allyStats, augmentPairs, augmentsTaken, badges, byDay, byMonth, byPatch, lobbyChamps, playstyle, PLAYSTYLE_AXES, champsFaced, championStats, currentStreak, CURVE_LABELS, deathFacts, funFacts, gameDetail, inSet, killSpots, learningCurve, trends, mateFun, recap, records, setsPlayed, summary, teamMakeup, type HistoryGame } from "@/lib/my-stats";
 import { patchName } from "@/lib/patch-name";
 import { setOf } from "@/lib/sets";
 import type { TagInfo } from "@/lib/tag-info";
@@ -133,6 +133,7 @@ function Overview({ h }: { h: History }) {
   const href = useHref();
   const t = useT("stats");
   const s = useMemo(() => summary(h.games, h.puuid, (id) => ALIAS[id]), [h]);
+  const [wall, setWall] = useState(false);
   if (!s) return null;
   const recentWins = s.recent.filter((g) => g.win).length;
   const streak = currentStreak(h.games, h.puuid);
@@ -169,8 +170,21 @@ function Overview({ h }: { h: History }) {
         )}
       </h3>
       <Form games={s.recent} label={t("Recent games")} />
+      <Calendar h={h} />
       <h3 className="app-stats-head">{t("Champions")}</h3>
-      <DataTable columns={columns} rows={rows} initialSort={{ key: "deepScore", desc: true }} searchKey="champion" searchLabel={t("Find a champion")} />
+      <div className="seg app-stats-scope" role="group" aria-label={t("Champions")}>
+        <button type="button" aria-pressed={!wall} onClick={() => setWall(false)}>
+          {t("List")}
+        </button>
+        <button type="button" aria-pressed={wall} onClick={() => setWall(true)}>
+          {t("Icon wall")}
+        </button>
+      </div>
+      {wall ? (
+        <IconWall champions={s.champions} />
+      ) : (
+        <DataTable columns={columns} rows={rows} initialSort={{ key: "deepScore", desc: true }} searchKey="champion" searchLabel={t("Find a champion")} />
+      )}
       <Trends h={h} />
       <Patches h={h} />
       <Faced h={h} />
@@ -815,18 +829,19 @@ function MonthChart({ rows }: { rows: { key: string; n: number; w: number }[] })
 /** Champions you faced and played with: your DeepScore and record against or alongside each (Nemesis first). */
 function Faced({ h }: { h: History }) {
   const t = useT("stats");
-  const [side, setSide] = useState<"enemy" | "ally">("enemy");
-  const rows = useMemo(() => champsFaced(h.games, h.puuid, side), [h, side]);
+  const [side, setSide] = useState<"enemy" | "ally" | "lobby">("enemy");
+  const rows = useMemo(() => (side === "lobby" ? lobbyChamps(h.games, h.puuid) : champsFaced(h.games, h.puuid, side)), [h, side]);
   const min = rows.reduce((s, r) => s + r.n, 0) / Math.max(1, rows.length) >= 20 ? 5 : 2;
   const data: Row[] = rows
     .filter((r) => ALIAS[r.id] && r.n >= min)
-    .map((r) => ({ champion: ALIAS[r.id], deepScore: r.deepScore, edge: r.edge, games: r.n, winRate: r.w / r.n }));
+    .map((r) => ({ champion: ALIAS[r.id], deepScore: r.deepScore, edge: r.edge, games: r.n, winRate: r.w / r.n, seen: "seen" in r ? (r.seen as number) : null }));
   if (!rows.length) return null;
   const columns: Column[] = [
-    { key: "champion", label: side === "enemy" ? t("Enemy") : t("Teammate"), format: "champion" },
-    { key: "deepScore", label: "DeepScore", format: "deepscore", hint: MY_DEEPSCORE_HELP },
+    { key: "champion", label: side === "enemy" ? t("Enemy") : side === "ally" ? t("Teammate") : t("Champion"), format: "champion" },
+    { key: "deepScore", label: "DeepScore", format: "deepscore", hint: side === "lobby" ? t("How each champion's team did in your games, on DeepScore's 0-100 scale") : MY_DEEPSCORE_HELP },
     { key: "games", label: t("Games"), format: "int" },
-    { key: "winRate", label: t("Win rate"), format: "pct" },
+    { key: "winRate", label: side === "lobby" ? t("Its team won") : t("Win rate"), format: "pct" },
+    ...(side === "lobby" ? [{ key: "seen", label: t("In your games"), format: "pct" } as Column] : []),
   ];
   return (
     <>
@@ -840,8 +855,11 @@ function Faced({ h }: { h: History }) {
         <button type="button" aria-pressed={side === "ally"} onClick={() => setSide("ally")}>
           {t("With")}
         </button>
+        <button type="button" aria-pressed={side === "lobby"} onClick={() => setSide("lobby")} title={t("Every champion in your games, either team")}>
+          {t("All players")}
+        </button>
       </div>
-      <DataTable key={side} columns={columns} rows={data} initialSort={{ key: "deepScore", desc: side === "ally" }} searchKey="champion" searchLabel={t("Find a champion")} />
+      <DataTable key={side} columns={columns} rows={data} initialSort={side === "lobby" ? { key: "games", desc: true } : { key: "deepScore", desc: side === "ally" }} searchKey="champion" searchLabel={t("Find a champion")} />
     </>
   );
 }
@@ -1000,6 +1018,136 @@ function KillHeat({ h }: { h: History }) {
         <img src="/assets/cd/latest/game/assets/maps/info/map12/2dlevelminimap.png" alt="" width={360} height={360} loading="lazy" />
         <canvas ref={canvas} width={512} height={512} role="img" aria-label={t("Where you got kills and died on the map")} />
       </div>
+    </>
+  );
+}
+
+/** A year of games as a calendar: brighter means more games that day, green or red the day's record. */
+function Calendar({ h }: { h: History }) {
+  const t = useT("stats");
+  const lang = useLang();
+  const days = useMemo(() => byDay(h.games, h.puuid), [h]);
+  const [hot, setHot] = useState<string | null>(null);
+  if (!days.size) return null;
+  const loc = lang === "en" ? "en-US" : lang;
+  const keyOf = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  // 53 weeks ending this week, Monday first.
+  const start = new Date(today);
+  start.setDate(start.getDate() - ((today.getDay() + 6) % 7) - 52 * 7);
+  const most = Math.max(...[...days.values()].map((d) => d.n));
+  const C = 13;
+  const cells: { x: number; y: number; key: string; d: Date }[] = [];
+  const months: { x: number; label: string }[] = [];
+  for (let i = 0; i < 53 * 7; i++) {
+    const d = new Date(start);
+    d.setDate(start.getDate() + i);
+    if (d > today) break;
+    const x = Math.floor(i / 7);
+    if (d.getDate() === 1 || (i === 0 && d.getDate() <= 14)) months.push({ x, label: d.toLocaleDateString(loc, { month: "short" }) });
+    cells.push({ x, y: i % 7, key: keyOf(d), d });
+  }
+  const played = cells.filter((c) => days.has(c.key));
+  const total = played.reduce((s, c) => s + days.get(c.key)!.n, 0);
+  const cur = hot ? days.get(hot) : null;
+  return (
+    <>
+      <h3 className="app-stats-head">
+        {t("Activity")} <small className="muted">{t("{n} games on {d} days this year", { n: total.toLocaleString(), d: played.length })}</small>
+      </h3>
+      <div className="app-stats-calendar">
+        <svg viewBox={`0 0 ${53 * C + 2} ${7 * C + 16}`} role="img" aria-label={t("Activity")} onMouseLeave={() => setHot(null)}>
+          {months.map((m, i) => (
+            <text key={i} className="axis" x={m.x * C + 1} y={9}>
+              {m.label}
+            </text>
+          ))}
+          {cells.map((c) => {
+            const v = days.get(c.key);
+            const rate = v ? v.w / v.n : 0;
+            return (
+              <rect
+                key={c.key}
+                className={v ? `day ${rate >= 0.52 ? "wr-high" : rate <= 0.48 ? "wr-low" : "even"}${hot === c.key ? " hot" : ""}` : "day none"}
+                x={c.x * C + 1}
+                y={c.y * C + 14}
+                width={C - 3}
+                height={C - 3}
+                rx={2}
+                style={v ? { opacity: 0.35 + 0.65 * (v.n / most) } : undefined}
+                onMouseEnter={() => setHot(c.key)}
+                onClick={() => setHot(c.key)}
+              >
+                <title>{`${c.d.toLocaleDateString(loc, { dateStyle: "medium" })}${v ? ` · ${v.w}–${v.n - v.w}` : ""}`}</title>
+              </rect>
+            );
+          })}
+        </svg>
+        <p className="acct-hint app-stats-month-note" aria-live="polite">
+          {hot ? `${new Date(`${hot}T12:00:00`).toLocaleDateString(loc, { dateStyle: "medium" })} · ${cur ? t("{w} W · {l} L", { w: cur.w, l: cur.n - cur.w }) : t("No games")}` : t("Hover or tap a day")}
+        </p>
+      </div>
+    </>
+  );
+}
+
+/** Every champion you played as an icon: bigger for more games, ringed green or red by your win rate. */
+function IconWall({ champions }: { champions: { id: number; alias: string; n: number; w: number; deepScore: number }[] }) {
+  const href = useHref();
+  const names = useNames();
+  const list = champions.filter((c) => c.alias).sort((a, b) => b.n - a.n);
+  const most = Math.max(1, ...list.map((c) => c.n));
+  return (
+    <div className="app-stats-wall">
+      {list.map((c) => {
+        const size = Math.round(32 + 40 * Math.sqrt(c.n / most));
+        const rate = c.w / c.n;
+        return (
+          <Link key={c.id} href={href(`champ=${c.alias}`)} scroll={false} className={wrClass(rate)} style={{ width: size, height: size }} title={`${names("champions", c.alias, NAMES[c.alias] ?? c.alias)} · ${c.n} · ${pct(rate)} · DeepScore ${c.deepScore}`}>
+            <img src={`/icons/champions/${c.alias}.webp`} alt={names("champions", c.alias, NAMES[c.alias] ?? c.alias)} width={size} height={size} loading="lazy" />
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
+
+/** How you play one champion against your own average (per minute), as a radar. */
+function Radar({ h, id }: { h: History; id: number }) {
+  const t = useT("stats");
+  const axes = useMemo(() => playstyle(h.games, h.puuid, id), [h, id]);
+  if (!axes) return null;
+  const R = 80;
+  const cx = 130;
+  const cy = 105;
+  const pt = (i: number, v: number) => {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / axes.length;
+    return [cx + Math.cos(a) * R * (v / 2), cy + Math.sin(a) * R * (v / 2)];
+  };
+  const ring = (v: number) => axes.map((_, i) => pt(i, v).join(",")).join(" ");
+  return (
+    <>
+      <h3 className="app-stats-head">
+        {t("Playstyle")} <small className="muted">{t("vs your average (the inner ring)")}</small>
+      </h3>
+      <svg className="app-stats-radar" viewBox="0 0 260 210" role="img" aria-label={t("Playstyle")}>
+        <polygon className="ring" points={ring(2)} />
+        <polygon className="ring avg" points={ring(1)} />
+        {axes.map((_, i) => {
+          const [x, y] = pt(i, 2);
+          return <line key={i} className="ring" x1={cx} y1={cy} x2={x} y2={y} />;
+        })}
+        <polygon className="shape" points={axes.map((a, i) => pt(i, a.value).join(",")).join(" ")} />
+        {axes.map((a, i) => {
+          const [x, y] = pt(i, 2.35);
+          return (
+            <text key={a.label} className="axis" x={x} y={y + 4} textAnchor={Math.abs(x - cx) < 5 ? "middle" : x > cx ? "start" : "end"}>
+              {t(a.label)} <title>{`${Math.round(a.value * 100)}%`}</title>
+            </text>
+          );
+        })}
+      </svg>
     </>
   );
 }
@@ -1400,7 +1548,7 @@ function ChampionView({ h, alias, id }: { h: History; alias: string; id: number 
     icon: g.items.map(itemIcon).join("|"),
     href: g.items.map(() => "").join("|"),
   }));
-  const formGames = s.list.slice(0, 20).map((g) => ({ win: g.win, champ: alias }));
+  const formGames = s.list.slice(0, 20).map((g) => ({ id: g.id, win: g.win, champ: alias }));
   const formWins = formGames.filter((g) => g.win).length;
 
   return (
@@ -1448,6 +1596,7 @@ function ChampionView({ h, alias, id }: { h: History; alias: string; id: number 
         {t("Recent form")} <small className="muted">{`${formWins}–${formGames.length - formWins}`}</small>
       </h3>
       <Form games={formGames} label={t("Latest {n} games, newest first", { n: formGames.length })} />
+      <Radar h={h} id={id} />
       {augRows.length > 0 && (
         <>
           <h3 className="app-stats-head">{t("Augments")}</h3>

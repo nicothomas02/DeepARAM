@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { allies, allyKey, allyStats, augmentPairs, augmentsTaken, badges, byMonth, champsFaced, currentStreak, trends, byPatch, deathFacts, funFacts, gameDetail, inSet, mateFun, recap, records, setsPlayed, teamMakeup, type HistoryGame } from "@/lib/my-stats";
+import { allies, allyKey, allyStats, augmentPairs, augmentsTaken, badges, byDay, byMonth, lobbyChamps, playstyle, champsFaced, currentStreak, trends, byPatch, deathFacts, funFacts, gameDetail, inSet, mateFun, recap, records, setsPlayed, teamMakeup, type HistoryGame } from "@/lib/my-stats";
 
 // Teammate stats on My Stats come only from the player's own saved games (lib/match-history.ts keeps teammates' Riot
 // IDs and a few stats; the other team keeps champions only). Nothing is looked up about anyone.
@@ -236,5 +236,36 @@ describe("trends", () => {
     expect(augmentsTaken(games, "me").find((a) => a.id === 7)).toMatchObject({ n: 3, w: 2, champs: [1, 2] });
     expect(augmentPairs(games, "me", 2).map((p) => [p.a, p.b, p.n])).toEqual([[7, 8, 2]]);
     expect(currentStreak(games, "me")).toEqual({ win: true, n: 1 });
+  });
+});
+
+describe("visuals", () => {
+  const g = (day: number, win: boolean, champ: number, kills: number): HistoryGame =>
+    ({
+      gameCreation: new Date(2026, 10, day, 20).getTime(),
+      gameDuration: 600,
+      participants: [
+        { puuid: "me", championId: champ, teamId: 100, stats: { win, kills, deaths: 2, assists: 4, totalDamageDealtToChampions: 1000, totalDamageTaken: 1000, totalHeal: 100 } },
+        { championId: 50, teamId: 100 },
+        { championId: 60, teamId: 200 },
+      ],
+    }) as unknown as HistoryGame;
+  const games = [g(1, true, 1, 10), g(1, false, 1, 10), g(1, true, 1, 10), g(2, true, 2, 2), g(3, false, 2, 2), g(4, false, 2, 2)];
+
+  it("counts games per day", () => {
+    expect(byDay(games, "me").get("2026-11-01")).toEqual({ n: 3, w: 2 });
+  });
+
+  it("compares a champion with your average", () => {
+    const p = playstyle(games, "me", 1)!;
+    expect(p.find((a) => a.label === "Kills")!.value).toBeCloseTo(10 / 6);
+    expect(p.find((a) => a.label === "Damage")!.value).toBeCloseTo(1);
+    expect(playstyle(games, "me", 3)).toBeNull();
+  });
+
+  it("counts every champion in your games and how its team did", () => {
+    const l = lobbyChamps(games, "me");
+    expect(l.find((r) => r.id === 50)).toMatchObject({ n: 6, w: 3, seen: 1 });
+    expect(l.find((r) => r.id === 60)).toMatchObject({ n: 6, w: 3 });
   });
 });

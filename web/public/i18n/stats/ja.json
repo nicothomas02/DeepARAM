@@ -471,5 +471,19 @@
  "All augments": "すべてのオーグメント",
  "Augment pairs": "オーグメントの組み合わせ",
  "Find an augment": "オーグメントを検索",
- "Champions with 10+ games": "10試合以上のチャンピオン"
+ "Champions with 10+ games": "10試合以上のチャンピオン",
+ "List": "一覧",
+ "Icon wall": "アイコンウォール",
+ "Activity": "アクティビティ",
+ "{n} games on {d} days this year": "今年{d}日間で{n}試合",
+ "No games": "試合なし",
+ "Hover or tap a day": "日にカーソルを合わせるかタップ",
+ "Playstyle": "プレイスタイル",
+ "vs your average (the inner ring)": "あなたの平均と比較（内側の輪）",
+ "Survival": "生存",
+ "How each champion's team did in your games, on DeepScore's 0-100 scale": "あなたの試合での各チャンピオンのチーム成績（DeepScore 0〜100）",
+ "Its team won": "そのチームが勝利",
+ "In your games": "あなたの試合で",
+ "Every champion in your games, either team": "あなたの試合の全チャンピオン（両チーム）",
+ "All players": "全プレイヤー"
 }

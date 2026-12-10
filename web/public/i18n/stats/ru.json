@@ -471,5 +471,19 @@
  "All augments": "Все усиления",
  "Augment pairs": "Пары усилений",
  "Find an augment": "Найти усиление",
- "Champions with 10+ games": "Чемпионы с 10+ играми"
+ "Champions with 10+ games": "Чемпионы с 10+ играми",
+ "List": "Список",
+ "Icon wall": "Стена значков",
+ "Activity": "Активность",
+ "{n} games on {d} days this year": "{n} игр за {d} дн. в этом году",
+ "No games": "Нет игр",
+ "Hover or tap a day": "Наведите на день или нажмите",
+ "Playstyle": "Стиль игры",
+ "vs your average (the inner ring)": "относительно вашего среднего (внутреннее кольцо)",
+ "Survival": "Выживание",
+ "How each champion's team did in your games, on DeepScore's 0-100 scale": "Как выступала команда каждого чемпиона в ваших играх, по шкале DeepScore 0–100",
+ "Its team won": "Его команда победила",
+ "In your games": "В ваших играх",
+ "Every champion in your games, either team": "Каждый чемпион в ваших играх, обе команды",
+ "All players": "Все игроки"
 }

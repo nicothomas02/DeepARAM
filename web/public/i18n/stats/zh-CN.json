@@ -471,5 +471,19 @@
  "All augments": "全部强化",
  "Augment pairs": "强化组合",
  "Find an augment": "查找强化",
- "Champions with 10+ games": "10+ 局的英雄"
+ "Champions with 10+ games": "10+ 局的英雄",
+ "List": "列表",
+ "Icon wall": "头像墙",
+ "Activity": "活跃度",
+ "{n} games on {d} days this year": "今年 {d} 天共 {n} 局",
+ "No games": "没有对局",
+ "Hover or tap a day": "悬停或点按某一天",
+ "Playstyle": "玩法风格",
+ "vs your average (the inner ring)": "对比你的平均（内圈）",
+ "Survival": "生存",
+ "How each champion's team did in your games, on DeepScore's 0-100 scale": "你对局中各英雄所在队伍的表现，DeepScore 0–100",
+ "Its team won": "其队伍获胜",
+ "In your games": "在你的对局中",
+ "Every champion in your games, either team": "你对局中的所有英雄，双方队伍",
+ "All players": "所有玩家"
 }

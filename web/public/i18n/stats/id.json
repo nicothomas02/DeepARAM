@@ -471,5 +471,19 @@
  "All augments": "Semua augment",
  "Augment pairs": "Pasangan augment",
  "Find an augment": "Cari augment",
- "Champions with 10+ games": "Champion dengan 10+ game"
+ "Champions with 10+ games": "Champion dengan 10+ game",
+ "List": "Daftar",
+ "Icon wall": "Dinding ikon",
+ "Activity": "Aktivitas",
+ "{n} games on {d} days this year": "{n} game dalam {d} hari tahun ini",
+ "No games": "Tidak ada game",
+ "Hover or tap a day": "Arahkan atau ketuk sebuah hari",
+ "Playstyle": "Gaya bermain",
+ "vs your average (the inner ring)": "dibanding rata-ratamu (lingkar dalam)",
+ "Survival": "Bertahan hidup",
+ "How each champion's team did in your games, on DeepScore's 0-100 scale": "Hasil tim tiap champion di game-mu, dalam skala DeepScore 0–100",
+ "Its team won": "Timnya menang",
+ "In your games": "Di game-mu",
+ "Every champion in your games, either team": "Setiap champion di game-mu, kedua tim",
+ "All players": "Semua pemain"
 }

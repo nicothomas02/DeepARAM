@@ -471,5 +471,19 @@
  "All augments": "Tất cả lõi nâng cấp",
  "Augment pairs": "Cặp lõi nâng cấp",
  "Find an augment": "Tìm lõi nâng cấp",
- "Champions with 10+ games": "Tướng có từ 10 trận"
+ "Champions with 10+ games": "Tướng có từ 10 trận",
+ "List": "Danh sách",
+ "Icon wall": "Tường biểu tượng",
+ "Activity": "Hoạt động",
+ "{n} games on {d} days this year": "{n} trận trong {d} ngày năm nay",
+ "No games": "Không có trận",
+ "Hover or tap a day": "Di chuột hoặc chạm vào một ngày",
+ "Playstyle": "Lối chơi",
+ "vs your average (the inner ring)": "so với mức trung bình của bạn (vòng trong)",
+ "Survival": "Sống sót",
+ "How each champion's team did in your games, on DeepScore's 0-100 scale": "Kết quả đội của mỗi tướng trong các trận của bạn, theo thang DeepScore 0–100",
+ "Its team won": "Đội của nó thắng",
+ "In your games": "Trong các trận của bạn",
+ "Every champion in your games, either team": "Mọi tướng trong các trận của bạn, cả hai đội",
+ "All players": "Tất cả người chơi"
 }

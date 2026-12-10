@@ -471,5 +471,19 @@
  "All augments": "Tüm güçlendirmeler",
  "Augment pairs": "Güçlendirme çiftleri",
  "Find an augment": "Güçlendirme bul",
- "Champions with 10+ games": "10+ maçlı şampiyonlar"
+ "Champions with 10+ games": "10+ maçlı şampiyonlar",
+ "List": "Liste",
+ "Icon wall": "Simge duvarı",
+ "Activity": "Etkinlik",
+ "{n} games on {d} days this year": "Bu yıl {d} günde {n} maç",
+ "No games": "Maç yok",
+ "Hover or tap a day": "Bir günün üzerine gel veya dokun",
+ "Playstyle": "Oyun tarzı",
+ "vs your average (the inner ring)": "ortalamana göre (iç halka)",
+ "Survival": "Hayatta kalma",
+ "How each champion's team did in your games, on DeepScore's 0-100 scale": "Maçlarında her şampiyonun takımının durumu, 0–100 DeepScore ölçeğinde",
+ "Its team won": "Takımı kazandı",
+ "In your games": "Maçlarında",
+ "Every champion in your games, either team": "Maçlarındaki her şampiyon, iki takım",
+ "All players": "Tüm oyuncular"
 }

@@ -471,5 +471,19 @@
  "All augments": "Összes fejlesztés",
  "Augment pairs": "Fejlesztéspárok",
  "Find an augment": "Fejlesztés keresése",
- "Champions with 10+ games": "Bajnokok 10+ meccsel"
+ "Champions with 10+ games": "Bajnokok 10+ meccsel",
+ "List": "Lista",
+ "Icon wall": "Ikonfal",
+ "Activity": "Aktivitás",
+ "{n} games on {d} days this year": "{n} meccs {d} napon idén",
+ "No games": "Nincs meccs",
+ "Hover or tap a day": "Vidd az egeret egy napra vagy koppints rá",
+ "Playstyle": "Játékstílus",
+ "vs your average (the inner ring)": "az átlagodhoz képest (belső kör)",
+ "Survival": "Túlélés",
+ "How each champion's team did in your games, on DeepScore's 0-100 scale": "Hogyan teljesített minden bajnok csapata a meccseidben, a 0–100-as DeepScore skálán",
+ "Its team won": "A csapata nyert",
+ "In your games": "A meccseidben",
+ "Every champion in your games, either team": "Minden bajnok a meccseidben, mindkét csapatból",
+ "All players": "Minden játékos"
 }

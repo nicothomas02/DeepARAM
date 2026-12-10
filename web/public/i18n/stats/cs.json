@@ -471,5 +471,19 @@
  "All augments": "Všechna vylepšení",
  "Augment pairs": "Dvojice vylepšení",
  "Find an augment": "Najít vylepšení",
- "Champions with 10+ games": "Šampioni s 10+ hrami"
+ "Champions with 10+ games": "Šampioni s 10+ hrami",
+ "List": "Seznam",
+ "Icon wall": "Stěna ikon",
+ "Activity": "Aktivita",
+ "{n} games on {d} days this year": "{n} her za {d} dní letos",
+ "No games": "Žádné hry",
+ "Hover or tap a day": "Najeď na den nebo na něj klepni",
+ "Playstyle": "Styl hry",
+ "vs your average (the inner ring)": "proti tvému průměru (vnitřní kruh)",
+ "Survival": "Přežití",
+ "How each champion's team did in your games, on DeepScore's 0-100 scale": "Jak si vedl tým každého šampiona v tvých hrách, na stupnici DeepScore 0–100",
+ "Its team won": "Jeho tým vyhrál",
+ "In your games": "Ve tvých hrách",
+ "Every champion in your games, either team": "Každý šampion ve tvých hrách, oba týmy",
+ "All players": "Všichni hráči"
 }

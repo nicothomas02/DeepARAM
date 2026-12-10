@@ -471,5 +471,19 @@
  "All augments": "Wszystkie ulepszenia",
  "Augment pairs": "Pary ulepszeń",
  "Find an augment": "Znajdź ulepszenie",
- "Champions with 10+ games": "Bohaterowie z 10+ grami"
+ "Champions with 10+ games": "Bohaterowie z 10+ grami",
+ "List": "Lista",
+ "Icon wall": "Ściana ikon",
+ "Activity": "Aktywność",
+ "{n} games on {d} days this year": "{n} gier w {d} dni w tym roku",
+ "No games": "Brak gier",
+ "Hover or tap a day": "Najedź lub dotknij dnia",
+ "Playstyle": "Styl gry",
+ "vs your average (the inner ring)": "względem twojej średniej (wewnętrzny pierścień)",
+ "Survival": "Przetrwanie",
+ "How each champion's team did in your games, on DeepScore's 0-100 scale": "Jak radziła sobie drużyna każdego bohatera w twoich grach, w skali DeepScore 0–100",
+ "Its team won": "Jego drużyna wygrała",
+ "In your games": "W twoich grach",
+ "Every champion in your games, either team": "Każdy bohater w twoich grach, obie drużyny",
+ "All players": "Wszyscy gracze"
 }

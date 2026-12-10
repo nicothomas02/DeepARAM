@@ -906,3 +906,54 @@ export function currentStreak(games: HistoryGame[], me: string) {
   }
   return { win, n };
 }
+
+// ---------- visuals ----------
+
+/** Games and wins per local calendar day ("2026-12-10"), for the activity calendar. */
+export function byDay(games: HistoryGame[], me: string) {
+  const m = new Map<string, { n: number; w: number }>();
+  for (const x of mine(games, me)) {
+    const d = new Date(x.g.gameCreation);
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const c = m.get(key) ?? { n: 0, w: 0 };
+    c.n++;
+    if (x.p.stats.win) c.w++;
+    m.set(key, c);
+  }
+  return m;
+}
+
+export const PLAYSTYLE_AXES = ["Kills", "Assists", "Damage", "Damage taken", "Healing", "Survival"] as const;
+
+/** How one champion plays against your average over all champions, per minute: kills, assists, damage, damage
+ *  taken, healing and survival (fewer deaths). 1 is your average; each axis is capped at 2. */
+export function playstyle(games: HistoryGame[], me: string, championId: number) {
+  const all = mine(games, me);
+  const on = all.filter((x) => x.p.championId === championId);
+  if (on.length < 3) return null;
+  const per = (list: Mine[]) => {
+    const mins = list.reduce((s, x) => s + x.g.gameDuration, 0) / 60 || 1;
+    const sum = (f: (s: MyStats) => number) => list.reduce((t, x) => t + f(x.p.stats), 0) / mins;
+    return [sum((s) => s.kills), sum((s) => s.assists), sum((s) => s.totalDamageDealtToChampions), sum((s) => s.totalDamageTaken ?? 0), sum((s) => s.totalHeal ?? 0), 1 / Math.max(0.05, sum((s) => s.deaths))];
+  };
+  const base = per(all);
+  const mineNow = per(on);
+  return PLAYSTYLE_AXES.map((label, i) => ({ label, value: base[i] > 0 ? Math.min(2, mineNow[i] / base[i]) : 1 }));
+}
+
+/** Every champion in your games other than yours, on either team: how often it showed up and how its team did. */
+export function lobbyChamps(games: HistoryGame[], me: string) {
+  const all = mine(games, me);
+  const m = new Map<number, { n: number; w: number }>();
+  for (const x of all)
+    for (const q of x.g.participants) {
+      if (q.puuid === me || !q.championId || q.teamId === undefined) continue;
+      const c = m.get(q.championId) ?? { n: 0, w: 0 };
+      c.n++;
+      if ((q.teamId === x.p.teamId) === x.p.stats.win) c.w++;
+      m.set(q.championId, c);
+    }
+  const rows = [...m].map(([id, c]) => ({ id, ...c, seen: c.n / Math.max(1, all.length) }));
+  const scores = personalScores(rows, 0.5);
+  return rows.map((r, i) => ({ ...r, deepScore: scores[i].deepScore, edge: scores[i].edge }));
+}

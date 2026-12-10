@@ -471,5 +471,19 @@
  "All augments": "Όλες οι ενισχύσεις",
  "Augment pairs": "Ζεύγη ενισχύσεων",
  "Find an augment": "Βρες ενίσχυση",
- "Champions with 10+ games": "Πρωταθλητές με 10+ παιχνίδια"
+ "Champions with 10+ games": "Πρωταθλητές με 10+ παιχνίδια",
+ "List": "Λίστα",
+ "Icon wall": "Τοίχος εικονιδίων",
+ "Activity": "Δραστηριότητα",
+ "{n} games on {d} days this year": "{n} παιχνίδια σε {d} μέρες φέτος",
+ "No games": "Κανένα παιχνίδι",
+ "Hover or tap a day": "Πέρασε πάνω ή πάτησε μια μέρα",
+ "Playstyle": "Στυλ παιχνιδιού",
+ "vs your average (the inner ring)": "σε σχέση με τον μέσο όρο σου (εσωτερικός κύκλος)",
+ "Survival": "Επιβίωση",
+ "How each champion's team did in your games, on DeepScore's 0-100 scale": "Πώς τα πήγε η ομάδα κάθε πρωταθλητή στα παιχνίδια σου, στην κλίμακα DeepScore 0–100",
+ "Its team won": "Η ομάδα του κέρδισε",
+ "In your games": "Στα παιχνίδια σου",
+ "Every champion in your games, either team": "Κάθε πρωταθλητής στα παιχνίδια σου, και των δύο ομάδων",
+ "All players": "Όλοι οι παίκτες"
 }

@@ -471,5 +471,19 @@
  "All augments": "ออคเมนต์ทั้งหมด",
  "Augment pairs": "คู่ออคเมนต์",
  "Find an augment": "ค้นหาออคเมนต์",
- "Champions with 10+ games": "แชมเปี้ยนที่เล่น 10+ เกม"
+ "Champions with 10+ games": "แชมเปี้ยนที่เล่น 10+ เกม",
+ "List": "รายการ",
+ "Icon wall": "กำแพงไอคอน",
+ "Activity": "กิจกรรม",
+ "{n} games on {d} days this year": "{n} เกมใน {d} วันปีนี้",
+ "No games": "ไม่มีเกม",
+ "Hover or tap a day": "ชี้หรือแตะที่วัน",
+ "Playstyle": "สไตล์การเล่น",
+ "vs your average (the inner ring)": "เทียบกับค่าเฉลี่ยของคุณ (วงใน)",
+ "Survival": "การเอาตัวรอด",
+ "How each champion's team did in your games, on DeepScore's 0-100 scale": "ผลของทีมแชมเปี้ยนแต่ละตัวในเกมของคุณ ตามสเกล DeepScore 0–100",
+ "Its team won": "ทีมของมันชนะ",
+ "In your games": "ในเกมของคุณ",
+ "Every champion in your games, either team": "แชมเปี้ยนทุกตัวในเกมของคุณ ทั้งสองทีม",
+ "All players": "ผู้เล่นทั้งหมด"
 }

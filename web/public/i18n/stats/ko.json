@@ -471,5 +471,19 @@
  "All augments": "모든 증강",
  "Augment pairs": "증강 조합",
  "Find an augment": "증강 찾기",
- "Champions with 10+ games": "10게임 이상 챔피언"
+ "Champions with 10+ games": "10게임 이상 챔피언",
+ "List": "목록",
+ "Icon wall": "아이콘 벽",
+ "Activity": "활동",
+ "{n} games on {d} days this year": "올해 {d}일 동안 {n}게임",
+ "No games": "게임 없음",
+ "Hover or tap a day": "날짜에 마우스를 올리거나 탭하세요",
+ "Playstyle": "플레이 스타일",
+ "vs your average (the inner ring)": "내 평균 대비 (안쪽 원)",
+ "Survival": "생존",
+ "How each champion's team did in your games, on DeepScore's 0-100 scale": "내 게임에서 각 챔피언 팀의 성적, DeepScore 0–100 기준",
+ "Its team won": "그 팀 승리",
+ "In your games": "내 게임에서",
+ "Every champion in your games, either team": "내 게임의 모든 챔피언, 양 팀",
+ "All players": "모든 플레이어"
 }

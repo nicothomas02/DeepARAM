@@ -471,5 +471,19 @@
  "All augments": "كل التعزيزات",
  "Augment pairs": "أزواج التعزيزات",
  "Find an augment": "ابحث عن تعزيز",
- "Champions with 10+ games": "أبطال بـ10+ مباريات"
+ "Champions with 10+ games": "أبطال بـ10+ مباريات",
+ "List": "قائمة",
+ "Icon wall": "جدار الأيقونات",
+ "Activity": "النشاط",
+ "{n} games on {d} days this year": "{n} مباراة في {d} يومًا هذا العام",
+ "No games": "لا مباريات",
+ "Hover or tap a day": "مرّر أو انقر على يوم",
+ "Playstyle": "أسلوب اللعب",
+ "vs your average (the inner ring)": "مقارنة بمتوسطك (الحلقة الداخلية)",
+ "Survival": "البقاء",
+ "How each champion's team did in your games, on DeepScore's 0-100 scale": "أداء فريق كل بطل في مبارياتك، على مقياس DeepScore من 0 إلى 100",
+ "Its team won": "فاز فريقه",
+ "In your games": "في مبارياتك",
+ "Every champion in your games, either team": "كل بطل في مبارياتك، من الفريقين",
+ "All players": "كل اللاعبين"
 }

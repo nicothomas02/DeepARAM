@@ -471,5 +471,19 @@
  "All augments": "All augments",
  "Augment pairs": "Augment pairs",
  "Find an augment": "Find an augment",
- "Champions with 10+ games": "Champions with 10+ games"
+ "Champions with 10+ games": "Champions with 10+ games",
+ "List": "List",
+ "Icon wall": "Icon wall",
+ "Activity": "Activity",
+ "{n} games on {d} days this year": "{n} games on {d} days this year",
+ "No games": "No games",
+ "Hover or tap a day": "Hover or tap a day",
+ "Playstyle": "Playstyle",
+ "vs your average (the inner ring)": "vs your average (the inner ring)",
+ "Survival": "Survival",
+ "How each champion's team did in your games, on DeepScore's 0-100 scale": "How each champion's team did in your games, on DeepScore's 0-100 scale",
+ "Its team won": "Its team won",
+ "In your games": "In your games",
+ "Every champion in your games, either team": "Every champion in your games, either team",
+ "All players": "All players"
 }

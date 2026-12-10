@@ -471,5 +471,19 @@
  "All augments": "Toate augmentările",
  "Augment pairs": "Perechi de augmentări",
  "Find an augment": "Găsește o augmentare",
- "Champions with 10+ games": "Campioni cu 10+ meciuri"
+ "Champions with 10+ games": "Campioni cu 10+ meciuri",
+ "List": "Listă",
+ "Icon wall": "Perete de pictograme",
+ "Activity": "Activitate",
+ "{n} games on {d} days this year": "{n} meciuri în {d} zile anul acesta",
+ "No games": "Niciun meci",
+ "Hover or tap a day": "Treci peste o zi sau atinge-o",
+ "Playstyle": "Stil de joc",
+ "vs your average (the inner ring)": "față de media ta (inelul interior)",
+ "Survival": "Supraviețuire",
+ "How each champion's team did in your games, on DeepScore's 0-100 scale": "Cum s-a descurcat echipa fiecărui campion în meciurile tale, pe scala DeepScore 0–100",
+ "Its team won": "Echipa lui a câștigat",
+ "In your games": "În meciurile tale",
+ "Every champion in your games, either team": "Fiecare campion din meciurile tale, ambele echipe",
+ "All players": "Toți jucătorii"
 }

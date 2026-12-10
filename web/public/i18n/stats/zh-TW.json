@@ -471,5 +471,19 @@
  "All augments": "全部強化",
  "Augment pairs": "強化組合",
  "Find an augment": "查找強化",
- "Champions with 10+ games": "10+ 場的英雄"
+ "Champions with 10+ games": "10+ 場的英雄",
+ "List": "列表",
+ "Icon wall": "頭像牆",
+ "Activity": "活躍度",
+ "{n} games on {d} days this year": "今年 {d} 天共 {n} 場",
+ "No games": "沒有對戰",
+ "Hover or tap a day": "滑過或點按某一天",
+ "Playstyle": "玩法風格",
+ "vs your average (the inner ring)": "對比你的平均（內圈）",
+ "Survival": "生存",
+ "How each champion's team did in your games, on DeepScore's 0-100 scale": "你對戰中各英雄所在隊伍的表現，DeepScore 0–100",
+ "Its team won": "其隊伍獲勝",
+ "In your games": "在你的對戰中",
+ "Every champion in your games, either team": "你對戰中的所有英雄，雙方隊伍",
+ "All players": "所有玩家"
 }

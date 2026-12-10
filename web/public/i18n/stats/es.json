@@ -471,5 +471,19 @@
  "All augments": "Todos los aumentos",
  "Augment pairs": "Parejas de aumentos",
  "Find an augment": "Buscar un aumento",
- "Champions with 10+ games": "Campeones con 10+ partidas"
+ "Champions with 10+ games": "Campeones con 10+ partidas",
+ "List": "Lista",
+ "Icon wall": "Muro de iconos",
+ "Activity": "Actividad",
+ "{n} games on {d} days this year": "{n} partidas en {d} días este año",
+ "No games": "Sin partidas",
+ "Hover or tap a day": "Pasa el cursor o toca un día",
+ "Playstyle": "Estilo de juego",
+ "vs your average (the inner ring)": "frente a tu media (anillo interior)",
+ "Survival": "Supervivencia",
+ "How each champion's team did in your games, on DeepScore's 0-100 scale": "Cómo le fue al equipo de cada campeón en tus partidas, en la escala DeepScore 0–100",
+ "Its team won": "Su equipo ganó",
+ "In your games": "En tus partidas",
+ "Every champion in your games, either team": "Cada campeón de tus partidas, de ambos equipos",
+ "All players": "Todos los jugadores"
 }

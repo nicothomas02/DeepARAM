@@ -471,5 +471,19 @@
  "All augments": "Alle Augmentierungen",
  "Augment pairs": "Augmentierungs-Paare",
  "Find an augment": "Augmentierung suchen",
- "Champions with 10+ games": "Champions mit 10+ Spielen"
+ "Champions with 10+ games": "Champions mit 10+ Spielen",
+ "List": "Liste",
+ "Icon wall": "Symbolwand",
+ "Activity": "Aktivität",
+ "{n} games on {d} days this year": "{n} Spiele an {d} Tagen in diesem Jahr",
+ "No games": "Keine Spiele",
+ "Hover or tap a day": "Fahre über einen Tag oder tippe ihn an",
+ "Playstyle": "Spielstil",
+ "vs your average (the inner ring)": "im Vergleich zu deinem Schnitt (innerer Ring)",
+ "Survival": "Überleben",
+ "How each champion's team did in your games, on DeepScore's 0-100 scale": "Wie das Team jedes Champions in deinen Spielen abschnitt, auf der DeepScore-Skala 0–100",
+ "Its team won": "Sein Team gewann",
+ "In your games": "In deinen Spielen",
+ "Every champion in your games, either team": "Jeder Champion in deinen Spielen, beide Teams",
+ "All players": "Alle Spieler"
 }
