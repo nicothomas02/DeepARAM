@@ -47,6 +47,7 @@ import BUY_SLOT_DATA from "../../data/item-buy-slot.json";
 const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 import realLeadData from "../../data/item-real-lead.json";
+import rolePairsData from "../../data/role-pairs.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
 export const ENGINE_VERSION = "1.4.102";
@@ -77,6 +78,7 @@ export type Rule = { source: RuleSource; on: boolean; why: string };
 export const RULES: Record<string, Rule> = {
   // Backed by data or the game's own rules: on.
   itemLimits: { source: "game data", on: true, why: "The game's own-only-one groups; never broken in 1,730 public full builds or 1,245 archived games. Immolate and Hydras only with the augment that lifts them (Icathia's Fall, Ultra Hydra: their own text; archive 84/88 and 77/86 holders own them all, 3 + 3 of 12,440 other players ever held two)." },
+  rolePairs: { source: "data", on: true, why: "Two items one champion's players treat as either-or don't share a path (Nico 2026-12-10: 'items that are typically bought at certain slot or is mutually exclusive with another ... like stormrazor or yuntal on Zeri first, or Ahri starting blackfire or luden'; card 2026-12-10, 'Block unless clearly better'). Pairs: web/src/data/role-pairs.json (research/role-subs/flag.py: same stat kind, median buy slots within one, and built together by a champion's players under 35% as often as chance, pooled within champion over the archive's 12,490 players: 41 pairs, e.g. Mortal Reminder / Lord Dominik's 9 vs 124 expected, Moonstone / Luden's 16 vs 54) plus the role substitutes (item-substitutes.json, Blackfire / Luden's). A champion whose own players combine a pair (2+ holders, 80%+ of chance) is exempt. With one item of a pair owned or earlier in the path, the later unbought one gives way to that slot's next option that fits (its slot row's alternatives, then the champion's later items), unless the champion's real games clearly favour it over that option (scoreBeats with dataVeto's margin: more than DATA_VETO_MARGIN points plus twice the combined standard error; the leads are over all the champion's games, not games that already hold the pair's other item, and with AramHex's sample sizes a 0.1-point gap already clears two standard errors, so the margin keeps small leads from undoing the pair rule). Replay of 56,730 archived moments on engine 1.4.99: 4.0% of paths held a pair; site cards Kayle (Guinsoo's + Shadowflame), Nunu and Rumble (Riftmaker + Stormsurge)." },
   substitutes: { source: "data", on: true, why: "Pairs rarely built together in 101's full builds, confirmed in the archive (data/item-substitutes.json)." },
   seenAugments: { source: "game data", on: true, why: "Wiki: an augment shown once is never offered again that game." },
   rerollOnce: { source: "game data", on: true, why: "Wiki: each card can be rerolled once." },
@@ -2168,6 +2170,17 @@ export function scoreBeats(champ: string, a: number, b: number, margin = DATA_VE
   if (!x || !y) return false;
   return x.score - y.score > margin + 2 * Math.sqrt(x.se * x.se + y.se * y.se);
 }
+/** rolePairs: items `a` and `b` fill one role for this champion (role-pairs.json + the role substitutes), unless its
+ *  own players combine them (rule text). */
+const ROLE_PAIRS = rolePairsData as unknown as { pairs: number[][]; exempt: Record<string, number[][]> };
+const pairKey = (a: number, b: number) => `${Math.min(base(a), base(b))}-${Math.max(base(a), base(b))}`;
+const ROLE_SET = new Set(ROLE_PAIRS.pairs.map(([a, b]) => pairKey(a, b)));
+export function rolePair(champ: string, a: number, b: number, subs: number[][] = []): boolean {
+  if (!RULES.rolePairs.on || base(a) === base(b)) return false;
+  const key = pairKey(a, b);
+  if (!ROLE_SET.has(key) && !subs.some(([x, y]) => pairKey(x, y) === key)) return false;
+  return !(ROLE_PAIRS.exempt[champKey(champ)] ?? []).some(([x, y]) => pairKey(x, y) === key);
+}
 /** dataVeto: true when the champion's own real games clearly favour `planned` over the swap `id` (rule text). */
 export function dataVeto(champ: string, id: number, planned: number): boolean {
   return RULES.dataVeto.on && scoreBeats(champ, planned, id);
@@ -3351,6 +3364,32 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       if (j >= 0 || path.includes(it)) { applied("ownedOffPath"); if (!missing.length) { coreItems = path.slice(0, coreItems.length); rest = path.slice(coreItems.length); } }
     }
     if (missing.length) {
+      coreItems = path.slice(0, coreItems.length);
+      rest = path.slice(coreItems.length);
+      const at = (it: Named) => order.get(itemId(it.icon)) ?? Infinity;
+      next = path.filter((it) => !isOwned(it)).sort((x, y) => at(x) - at(y) || path.indexOf(x) - path.indexOf(y)).slice(0, 2);
+    }
+  }
+  // Same-role pairs (rolePairs, rule text): the later unbought item of a pair gives way to its slot's next option
+  if (RULES.rolePairs.on && k) {
+    const subs = RULES.substitutes.on ? (k.substitutes ?? []) : [];
+    const pairs = (a: Named, b: Named) => rolePair(game.champ, ownedId(itemId(a.icon)), ownedId(itemId(b.icon)), subs);
+    const legendOk = (x: Named) => !!x?.icon && (k.recipes[itemId(x.icon)]?.[1] ?? 0) >= 2000 && !bootIds.has(itemId(x.icon));
+    let changed = false;
+    for (let j = 0; j < path.length; j++) {
+      const it = path[j];
+      if (isOwned(it) || !legendOk(it)) continue;
+      if (!path.some((x, n) => n !== j && (n < j || isOwned(x)) && pairs(x, it))) continue;
+      const row = (slotRows ?? []).find((r) => itemId(r.it.icon) === itemId(it.icon));
+      const cands = [...(row?.alts ?? []), ...(slotRows ?? []).flatMap((r) => [r.it, ...r.alts]), ...(champ?.rest ?? []), ...(champ?.full ?? []), ...(champ?.later ?? [])];
+      const fill = cands.find((x) => legendOk(x) && !isOwned(x) && !path.some((p) => ownedId(itemId(p.icon)) === ownedId(itemId(x.icon)))
+        && !path.some((p, n) => n !== j && (rules.clash(itemId(p.icon), itemId(x.icon)) || pairs(p, x))));
+      if (!fill || scoreBeats(game.champ, ownedId(itemId(it.icon)), ownedId(itemId(fill.icon)))) continue;
+      path[j] = fill;
+      changed = true;
+      applied("rolePairs");
+    }
+    if (changed) {
       coreItems = path.slice(0, coreItems.length);
       rest = path.slice(coreItems.length);
       const at = (it: Named) => order.get(itemId(it.icon)) ?? Infinity;

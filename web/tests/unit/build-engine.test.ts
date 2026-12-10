@@ -79,7 +79,7 @@ import {
   minutesLeft,
   consumablePick,
   CONVERTER_TIMING,
-  CONVERTER_FLIPS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter } from "@/lib/engine/build-engine";
+  CONVERTER_FLIPS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 
 const icon = (id: number) => `/icons/items/${220000 + id}.png`;
@@ -1680,6 +1680,23 @@ describe("build engine", () => {
     expect(fillStart([], [4], 2000, recipes)).toEqual([4]);
     expect(fillStart([1], [4], 400, recipes)).toBeNull();
   });
+
+  it("never plans two items one champion's players treat as either-or (rolePairs, Nico's card 2026-12-10)", async () => {
+    // pooled archive pairs (role-pairs.json) and the role substitutes (Blackfire / Luden's), both ways round
+    expect(rolePair("Seraphine", 6617, 6655)).toBe(true);
+    expect(rolePair("Seraphine", 6655, 6617)).toBe(true);
+    expect(rolePair("Ahri", 2503, 6655, [[2503, 6655]])).toBe(true);
+    expect(rolePair("Ahri", 2503, 3089)).toBe(false);
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds;
+    const pk = (await picksJSON()) as Picks;
+    // Ahri who opened Blackfire Torch: the path doesn't add Luden's later (Nico 2026-12-10)
+    const ahri = champs.find((c) => c.id === "Ahri")!;
+    const p = plan({ champ: ahri, kinds: k, picks: pk, fit: null, game: { champ: "Ahri", items: [2503], level: 9 }, taken: [] });
+    expect(ids(p.path).map((i) => i % 10000)).not.toContain(6655);
+    RULES.rolePairs.on = false;
+    try { expect(rolePair("Seraphine", 6617, 6655)).toBe(false); } finally { RULES.rolePairs.on = true; }
+  }, 60_000);
 
   it("never plans two items of one limit group, on any champion's real data", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;

@@ -62,6 +62,20 @@ bool score_beats(const std::string& champ, double a, double b, double margin = D
 bool data_veto(const std::string& champ, double id, double planned) { return rule("dataVeto") && score_beats(champ, planned, id); }
 /** augmentRealGate (TS): real games clearly favour item `a` over `b` (scoreBeats with no extra margin). */
 bool real_clearly_better(const std::string& champ, double a, double b) { return rule("augmentRealGate") && score_beats(champ, a, b, 0); }
+/** rolePairs (TS rolePair): items `a` and `b` fill one role for this champion (role-pairs.json + the role substitutes),
+ *  unless its own players combine them. */
+bool role_pair(const std::string& champ, double a, double b, const Val& subs) {
+  if (!rule("rolePairs") || base(a) == base(b)) return false;
+  static const Val v = data("role-pairs");
+  const double lo = std::min(base(a), base(b)), hi = std::max(base(a), base(b));
+  auto is = [&](const Val& pr) { return std::min(base(pr.get(0).num()), base(pr.get(1).num())) == lo && std::max(base(pr.get(0).num()), base(pr.get(1).num())) == hi; };
+  bool hit = false;
+  for (const Val& pr : each(v.get("pairs"))) if (is(pr)) { hit = true; break; }
+  if (!hit) for (const Val& pr : each(subs)) if (is(pr)) { hit = true; break; }
+  if (!hit) return false;
+  for (const Val& pr : each(v.get("exempt").get(champ_key(champ)))) if (is(pr)) return false;
+  return true;
+}
 /** String(v) */
 std::string sv(const Val& v) { return js::to_string(v); }
 bool same(const Val& a, const Val& b) { return js::strict_eq(a, b); }
@@ -691,6 +705,7 @@ struct PlanRun {
   void make_path();
   void path_order();
   void owned_in_path();
+  void role_pairs();
   Arr give_way(const Arr& items);
   void first_buys();
   void tear_and_bought();
@@ -2316,6 +2331,47 @@ void PlanRun::owned_in_path() {
   }
 }
 
+// Same-role pairs (rolePairs, TS rule text): the later unbought item of a pair gives way to its slot's next option
+void PlanRun::role_pairs() {
+  if (!(rule("rolePairs") && k.truthy())) return;
+  const Val subs = rule("substitutes") ? k.get("substitutes") : Val();
+  auto pairs = [&](const Val& a, const Val& b) { return role_pair(gkey, owned_id(iid(a)), owned_id(iid(b)), subs); };
+  auto legend_ok = [&](const Val& x) { return x.truthy() && x.get("icon").truthy() && cost(iid(x)) >= 2000 && !bootIds.has(iid(x)); };
+  bool changed = false;
+  for (size_t j = 0; j < path.size(); ++j) {
+    const Val it = path[j];
+    if (is_owned(it) || !legend_ok(it)) continue;
+    bool paired = false;
+    for (size_t n = 0; n < path.size(); ++n) if (n != j && (n < j || is_owned(path[n])) && pairs(path[n], it)) { paired = true; break; }
+    if (!paired) continue;
+    Arr cands;
+    if (slotRows.truthy()) {
+      for (const Val& r : each(slotRows)) if (iid(r.get("it")) == iid(it)) { append(cands, r.get("alts")); break; }
+      for (const Val& r : each(slotRows)) { cands.push_back(r.get("it")); append(cands, r.get("alts")); }
+    }
+    append(cands, champ.get("rest"));
+    append(cands, champ.get("full"));
+    append(cands, champ.get("later"));
+    std::optional<Val> fill;
+    for (const Val& x : cands) {
+      if (!legend_ok(x) || is_owned(x)) continue;
+      bool bad = false;
+      for (const Val& p : path) if (owned_id(iid(p)) == owned_id(iid(x))) { bad = true; break; }
+      if (!bad) for (size_t n = 0; n < path.size(); ++n) if (n != j && (rules.clash(iid(path[n]), iid(x)) || pairs(path[n], x))) { bad = true; break; }
+      if (!bad) { fill = x; break; }
+    }
+    if (!fill || score_beats(gkey, owned_id(iid(it)), owned_id(iid(*fill)))) continue;
+    path[j] = *fill;
+    changed = true;
+    applied("rolePairs");
+  }
+  if (changed) {
+    coreItems = slice(path, 0, static_cast<double>(coreItems.size()));
+    rest = slice(path, static_cast<double>(coreItems.size()));
+    next = slice(open_sorted([this](const Val& it) { return order_at(it); }), 0, 2);
+  }
+}
+
 // First buys (firstBuys): an item players buy as their first legendary 80%+ of the time is Next while you have none.
 void PlanRun::first_buys() {
   if (!(rule("firstBuys") && !finished && timing.empty() && !next.empty() && next[0].truthy() && !FIRST_BUYS.has(owned_id(iid(next[0]))))) return;
@@ -3418,6 +3474,7 @@ Val plan(const Val& input) {
   p.make_path();
   p.path_order();
   p.owned_in_path();
+  p.role_pairs();
   p.first_buys();
   p.tear_and_bought();
   p.situ();

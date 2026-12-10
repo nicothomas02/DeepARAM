@@ -68,6 +68,7 @@ set(ENGINE_DATA
   ${ENGINE_WEB_DATA}/item-buy-slot.json
   ${ENGINE_WEB_DATA}/core-strictness.json
   ${ENGINE_WEB_DATA}/item-real-lead.json
+  ${ENGINE_WEB_DATA}/role-pairs.json
   ${CMAKE_CURRENT_SOURCE_DIR}/data/rules.json
 )
 set(ENGINE_EMBED ${CMAKE_CURRENT_BINARY_DIR}/embedded.cpp)
