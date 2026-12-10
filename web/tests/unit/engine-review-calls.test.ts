@@ -348,6 +348,14 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
     // item decision the open was tested at
     const annie = ((await feed(overlayGET)) as { champions: OverlayChamp[] }).champions.find((c) => c.id === "Annie")!;
     const cardLiandrys = (annie.full ?? []).some((x) => E.itemId(x.icon) % 100000 === 6653);
+    // since 16.24's first day her core itself has Liandry's (Malignance, Sorcerer's Shoes, Liandry's, Shadowflame):
+    // there the augment's Rite of Ruin takes its place
+    const coreLiandrys = (annie.items ?? []).some((x) => E.itemId(x.icon) % 100000 === 6653);
+    if (coreLiandrys) {
+      expect(names).not.toContain("Liandry's Torment");
+      expect(out.why[at] ?? "").toContain("Jeweled Gauntlet:");
+      return;
+    }
     // with the augment a Liandry's never stays on the path as her 2nd item; when Rite of Ruin is on it, it is her card's own item
     if (cardLiandrys) expect(names.indexOf("Liandry's Torment")).toBeGreaterThan(1);
     else expect(names).not.toContain("Liandry's Torment");
