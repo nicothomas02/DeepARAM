@@ -1639,6 +1639,8 @@
      "name": "BandageToss",
      "rank": 5,
      "cooldown": 12.0,
+     "ammo": 2,
+     "ammo_gap": 3.0,
      "cast_time": 0.25,
      "cc": {
       "type": "stun",
@@ -2851,6 +2853,8 @@
      "name": "AsheSpiritOfTheHawk",
      "rank": 5,
      "cooldown": 50.0,
+     "ammo": 2,
+     "ammo_gap": 5.0,
      "cast_time": 0.25,
      "targeting": "Location",
      "area": "aoe",
@@ -3528,6 +3532,8 @@
      "name": "AzirW",
      "rank": 5,
      "cooldown": 6.0,
+     "ammo": 1,
+     "ammo_gap": 1.5,
      "cast_time": 0.25,
      "cost": 20.0,
      "targeting": "TargetOrLocation",
@@ -3558,7 +3564,7 @@
      "mode_overrides": [],
      "notes": [
       "cooldown is the ammo recharge time",
-      "hand override: Arise! summons a soldier (no damage of its own); Azir's attacks near soldiers become soldier stabs for the W damage instead of his physical attack, applying on-hit at 50% (OnHitMultiplier; kit effects attack_ad_mult 0, attack_onhit_mult 0.5). Two soldiers are usually up (2 charges, 10 s each): the second stab on the same target adds 25% (SubsequentDamageMod) Replay only (no numbers change): Sand Soldiers rise for 10 s, 2 stocked and one back per recharge (the cooldown), within 525 of Azir; a stab comes from one within 375 of the target, and one farther than 660 from Azir crumbles (League wiki, Arise!)."
+      "hand override: Arise! summons a soldier (no damage of its own); Azir's attacks near soldiers become soldier stabs for the W damage instead of his physical attack, applying on-hit at 50% (OnHitMultiplier; kit effects attack_ad_mult 0, attack_onhit_mult 0.5). Two soldiers are usually up (2 charges, 10 s each): the second stab on the same target adds 25% (SubsequentDamageMod) Replay only (no numbers change): Sand Soldiers rise for 10 s, 2 stocked and one back per recharge (the cooldown), within 525 of Azir; a stab comes from one within 375 of the target, and one farther than 660 from Azir crumbles (League wiki, Arise!). Its 2 stocked soldiers are already counted, so no extra charges (ammo 1)."
      ],
      "onhit_every": 1,
      "soldiers": {
@@ -3788,6 +3794,8 @@
      "name": "BardW",
      "rank": 5,
      "cooldown": 18.0,
+     "ammo": 2,
+     "ammo_gap": 0.0,
      "cast_time": 0.25,
      "heal": {
       "scaling": {
@@ -5372,6 +5380,8 @@
      "name": "CaitlynW",
      "rank": 5,
      "cooldown": 10.0,
+     "ammo": 5,
+     "ammo_gap": 0.5,
      "cast_time": 0.25,
      "cc": {
       "type": "root",
@@ -6434,6 +6444,8 @@
      "name": "MissileBarrage",
      "rank": 3,
      "cooldown": 20,
+     "ammo": 1,
+     "ammo_gap": 2.0,
      "cast_time": 0.25,
      "cost": 35.0,
      "targeting": "Location",
@@ -6475,7 +6487,7 @@
      "mode_overrides": [],
      "notes": [
       "cooldown is the ammo recharge time",
-      "hand override: Missile Barrage: every third missile is the big one (double damage), so 4/3 of the small one on average; a charge recharges in 20s, cut by 2s per attack on a champion, so missiles come as fast as Corki attacks"
+      "hand override: Missile Barrage: every third missile is the big one (double damage), so 4/3 of the small one on average; a charge recharges in 20s, cut by 2s per attack on a champion, so missiles come as fast as Corki attacks. Its stored missiles are already in that rate, so no extra charges at the fight's start (ammo 1)"
      ],
      "attack_cdr": 2
     }
@@ -9814,6 +9826,8 @@
      "name": "GangplankE",
      "rank": 5,
      "cooldown": 13.0,
+     "ammo": 5,
+     "ammo_gap": 0.0,
      "cast_time": 0.25,
      "cc": {
       "type": "slow",
@@ -11491,6 +11505,8 @@
      "name": "HeimerdingerQ",
      "rank": 5,
      "cooldown": 20.0,
+     "ammo": 3,
+     "ammo_gap": 1.0,
      "cast_time": 0.25,
      "cost": 20.0,
      "targeting": "Location",
@@ -14371,6 +14387,8 @@
      "name": "JhinE",
      "rank": 5,
      "cooldown": 14.0,
+     "ammo": 2,
+     "ammo_gap": 2.0,
      "cast_time": 0.25,
      "cc": {
       "type": "slow",
@@ -15754,6 +15772,8 @@
      "name": "KarthusLayWasteA1",
      "rank": 5,
      "cooldown": 1.0,
+     "ammo": 2,
+     "ammo_gap": 0.0,
      "cast_time": 0.25,
      "cost": 40.0,
      "targeting": "Area",
@@ -21854,6 +21874,8 @@
      "name": "MilioE",
      "rank": 5,
      "cooldown": 13.0,
+     "ammo": 2,
+     "ammo_gap": 0.5,
      "cast_time": 0.0,
      "shield": {
       "scaling": {
@@ -24408,6 +24430,8 @@
      "name": "NilahE",
      "rank": 5,
      "cooldown": 12.0,
+     "ammo": 2,
+     "ammo_gap": 0.5,
      "cast_time": 0.15,
      "cost": 40.0,
      "targeting": "Target",
@@ -29164,6 +29188,8 @@
      "name": "RumbleGrenade",
      "rank": 5,
      "cooldown": 6.0,
+     "ammo": 2,
+     "ammo_gap": 0.5,
      "cast_time": 0.25,
      "cc": {
       "type": "slow",
@@ -35360,6 +35386,8 @@
      "name": "TeemoR",
      "rank": 3,
      "cooldown": 25.0,
+     "ammo": 5,
+     "ammo_gap": 0.25,
      "cast_time": 0.25,
      "cc": {
       "type": "slow",
@@ -38215,6 +38243,8 @@
      "name": "VelkozW",
      "rank": 5,
      "cooldown": 14.0,
+     "ammo": 2,
+     "ammo_gap": 1.5,
      "cast_time": 0.25,
      "cost": 70.0,
      "targeting": "Location",
@@ -38743,6 +38773,8 @@
      "name": "ViE",
      "rank": 5,
      "cooldown": 8.0,
+     "ammo": 2,
+     "ammo_gap": 1.0,
      "cast_time": 0.0,
      "cost": 50.0,
      "targeting": "Self",
@@ -44353,6 +44385,8 @@
      "name": "ZyraW",
      "rank": 5,
      "cooldown": 10.0,
+     "ammo": 2,
+     "ammo_gap": 0.0,
      "cast_time": 0.243,
      "targeting": "Area",
      "area": "aoe",

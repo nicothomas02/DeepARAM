@@ -504,8 +504,14 @@ def parse_spell(slot, spell_obj, strings, base_stats, attack_range=125):
             cooldown = mode_cd
     cd = float(cooldown[min(rank, len(cooldown) - 1)])
     recharge = spell.get("mAmmoRechargeTime") or []
+    max_ammo = spell.get("mMaxAmmo") or []
+    ammo = {}
     if recharge and float(recharge[min(rank, len(recharge) - 1)]) > cd:
-        # Ammo abilities: sustained use is one cast per recharge.
+        # Ammo abilities: sustained use is one cast per recharge; the charges stored beyond the first can go
+        # right after it (mMaxAmmo, with the spell's own cooldown between casts).
+        n_ammo = int(max_ammo[min(rank, len(max_ammo) - 1)]) if max_ammo else 1
+        if n_ammo > 1:
+            ammo = {"ammo": n_ammo, "ammo_gap": round(cd, 3)}
         cd = float(recharge[min(rank, len(recharge) - 1)])
         notes.add("cooldown is the ammo recharge time")
     durations = [v for k, v in ev.values.items() if "duration" in k and v]
@@ -525,6 +531,7 @@ def parse_spell(slot, spell_obj, strings, base_stats, attack_range=125):
         "name": spell_obj.get("mScriptName", ""),
         "rank": rank,
         "cooldown": round(cd, 3),
+        **ammo,
         **cast_timing(spell, rank, targeting),
         **({"cc": cc} if (cc := parse_cc(text, ev)) else {}),
         **({"shield": sh} if (sh := parse_shield(body, ev)) else {}),

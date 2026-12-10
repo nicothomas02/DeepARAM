@@ -105,6 +105,8 @@ struct Ability {
     char slot = 'Q';
     std::string name;
     double cooldown = 10, castTime = 0.25, duration = 0;
+    int ammo = 1;               // charges it stores (the game's mMaxAmmo); cooldown is then the recharge per charge
+    double ammoGap = 0;         // seconds between two stored charges (the game's lockout cooldown)
     double lock = 0;            // seconds a channel keeps the caster busy after it fires
     double castFromAttack = 0;  // > 0: the cast time is this share of the attack wind-up
     bool attackReset = false;   // the next attack can start as soon as it's cast

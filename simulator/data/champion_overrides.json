@@ -3716,7 +3716,7 @@
    "hit_mults": {
     "TotalDamage": 1.25
    },
-   "why": "Arise! summons a soldier (no damage of its own); Azir's attacks near soldiers become soldier stabs for the W damage instead of his physical attack, applying on-hit at 50% (OnHitMultiplier; kit effects attack_ad_mult 0, attack_onhit_mult 0.5). Two soldiers are usually up (2 charges, 10 s each): the second stab on the same target adds 25% (SubsequentDamageMod) Replay only (no numbers change): Sand Soldiers rise for 10 s, 2 stocked and one back per recharge (the cooldown), within 525 of Azir; a stab comes from one within 375 of the target, and one farther than 660 from Azir crumbles (League wiki, Arise!).",
+   "why": "Arise! summons a soldier (no damage of its own); Azir's attacks near soldiers become soldier stabs for the W damage instead of his physical attack, applying on-hit at 50% (OnHitMultiplier; kit effects attack_ad_mult 0, attack_onhit_mult 0.5). Two soldiers are usually up (2 charges, 10 s each): the second stab on the same target adds 25% (SubsequentDamageMod) Replay only (no numbers change): Sand Soldiers rise for 10 s, 2 stocked and one back per recharge (the cooldown), within 525 of Azir; a stab comes from one within 375 of the target, and one farther than 660 from Azir crumbles (League wiki, Arise!). Its 2 stocked soldiers are already counted, so no extra charges (ammo 1).",
    "soldiers": {
     "model": "azirsoldier",
     "stay": 10,
@@ -3724,7 +3724,8 @@
     "range": 525,
     "reach": 375,
     "tether": 660
-   }
+   },
+   "ammo": 1
   },
   "Q": {
    "moves_soldiers": true,
@@ -3834,7 +3835,8 @@
    },
    "cooldown": 20,
    "attack_cdr": 2,
-   "why": "Missile Barrage: every third missile is the big one (double damage), so 4/3 of the small one on average; a charge recharges in 20s, cut by 2s per attack on a champion, so missiles come as fast as Corki attacks"
+   "why": "Missile Barrage: every third missile is the big one (double damage), so 4/3 of the small one on average; a charge recharges in 20s, cut by 2s per attack on a champion, so missiles come as fast as Corki attacks. Its stored missiles are already in that rate, so no extra charges at the fight's start (ammo 1)",
+   "ammo": 1
   },
   "E": {
    "debuff": {

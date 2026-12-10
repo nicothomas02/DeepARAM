@@ -275,6 +275,8 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ab.slot = slot.empty() ? 'Q' : slot[0];
         ab.name = a["name"].asString();
         ab.cooldown = a["cooldown"].asNumber(10);
+        ab.ammo = std::max(1, (int)a["ammo"].asNumber(1));
+        ab.ammoGap = std::max(0.0, a["ammo_gap"].asNumber(0));
         ab.castTime = std::clamp(a["cast_time"].asNumber(0.25), rules.castMin, rules.castMax);
         ab.lock = std::max(0.0, a["lock"].asNumber(0));
         ab.castFromAttack = a["cast_from_attack"].asNumber(0);
@@ -1663,6 +1665,8 @@ private:
     std::vector<double> readyAt_;
     std::vector<int> ccCasts_;          // casts so far of each ability whose crowd control comes every few casts
     std::vector<int> chainCast_;        // casts made so far in each chained ability's chain (Riven Q)
+    std::vector<int> charges_;          // stored charges of each ammo ability (Bard W, Teemo R)
+    std::vector<double> rechargeAt_;    // when the next charge comes back (1e18: all charges stored)
     std::vector<double> chainUntil_;    // when that chain's window for the next cast runs out
     static bool isChain(const Ability& a) { return a.casts > 1 && a.recastGap > 0; }
     // Attacks on one target in a row (afterAttacks), and the count each ability last cast at.
@@ -2276,6 +2280,9 @@ private:
         // combo_order setting is on), otherwise R when it's up, then the rest by damage per cast.
         readyAt_.assign(ch_.abilities.size(), 0.0);
         chainCast_.assign(ch_.abilities.size(), 0);
+        charges_.resize(ch_.abilities.size());
+        for (size_t i = 0; i < ch_.abilities.size(); ++i) charges_[i] = ch_.abilities[i].ammo;
+        rechargeAt_.assign(ch_.abilities.size(), 1e18);
         chainUntil_.assign(ch_.abilities.size(), 0.0);
         castStack_.assign(ch_.abilities.size(), {-1, 0});
         passiveState_.assign(ch_.passives.size(), PassiveState{});
@@ -7539,6 +7546,16 @@ bool Fight::step() {
             castingR_ = false;
             castStack_[i] = {stackUid_, stackCount_};  // the stacks it used up
             readyAt_[i] = t_ + cooldownOf(a) / (a.slot == 'R' ? rules_.ultUse : 1.0);
+            if (a.ammo > 1 && !isChain(a)) {  // stored charges: the next one is up after the gap; each recharges on its own
+                const double every = readyAt_[i] - t_;
+                while (rechargeAt_[i] <= t_ && charges_[i] < a.ammo) {
+                    ++charges_[i];
+                    rechargeAt_[i] = charges_[i] < a.ammo ? rechargeAt_[i] + every : 1e18;
+                }
+                if (charges_[i] > 0) --charges_[i];
+                if (rechargeAt_[i] >= 1e17) rechargeAt_[i] = t_ + every;
+                readyAt_[i] = charges_[i] > 0 ? t_ + std::max(a.ammoGap, 0.25) : rechargeAt_[i];
+            }
             if (isChain(a) && ++chainCast_[i] < a.casts) {  // the next cast of the chain is up after the gap
                 readyAt_[i] = t_ + a.recastGap;
                 chainUntil_[i] = t_ + a.recastWindow;
