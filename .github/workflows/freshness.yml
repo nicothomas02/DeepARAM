@@ -14,15 +14,18 @@ on:
     workflows: ["Tests", "Deploy watch", "Uptime", "Mayhem stats", "Patch day", "Practice game self-play",
                 "Fight simulator check", "Simulator accuracy", "Patch-day rehearsal", "Tests after data pushes"]
     types: [completed]
+    branches: [main]
   repository_dispatch:
     types: [uptime]
   schedule:
     - cron: "47 */6 * * *"
   workflow_dispatch:
 
+# one run at a time and the newest waiting one after it: cancelling the running one let busy afternoons (a finished
+# job every minute) cancel every run before it reached the issue (2026-12-10)
 concurrency:
   group: freshness
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   actions: read
