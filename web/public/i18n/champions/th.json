@@ -453,7 +453,7 @@
  "Best matchups: the 5% of enemy teams that suit the build most.": "แมตช์อัพที่ดีที่สุด: 5% ของทีมศัตรูที่เข้าทางบิลด์มากที่สุด",
  "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "การโจมตีเพิ่มเติมของ {1} ใช้เอฟเฟกต์ On-Hit {2} จึงทำงานบ่อยขึ้น",
  "{1}'s Move Speed feeds {2}'s bonus.": "ความเร็วเคลื่อนที่จาก {1} เพิ่มโบนัสของ {2}",
- "Combo": "คอมโบ",
+ "Hybrid": "ไฮบริด",
  "Only": "เฉพาะ",
  "Built around": "สร้างรอบ",
  "Average with only this augment of the pair": "ค่าเฉลี่ยเมื่อมีเพียงออคเมนต์นี้จากคู่",
@@ -488,5 +488,7 @@
  "Allied mages": "เมจฝ่ายเรา",
  "{n}×+ as likely": "มีโอกาสมากกว่า {n}×+",
  "New augment: no games with it on this champion yet, so its DeepScore is projected.": "ออคเมนต์ใหม่: ยังไม่มีเกมที่ใช้กับแชมเปี้ยนนี้ DeepScore จึงเป็นค่าคาดการณ์",
- "New augment: no games with it on this champion yet, and no projection.": "ออคเมนต์ใหม่: ยังไม่มีเกมที่ใช้กับแชมเปี้ยนนี้ และยังไม่มีค่าคาดการณ์"
+ "New augment: no games with it on this champion yet, and no projection.": "ออคเมนต์ใหม่: ยังไม่มีเกมที่ใช้กับแชมเปี้ยนนี้ และยังไม่มีค่าคาดการณ์",
+ "Relies on both augments": "ต้องใช้ทั้งสอง Augment",
+ "Relies on one of these augments": "ต้องใช้ Augment ใดอันหนึ่งเหล่านี้"
 }

@@ -451,7 +451,7 @@
  "Not compared": "Not compared",
  "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with",
  "Best matchups: the 5% of enemy teams that suit the build most.": "Best matchups: the 5% of enemy teams that suit the build most.",
- "Combo": "Combo",
+ "Hybrid": "Hybrid",
  "Only": "Only",
  "Built around": "Built around",
  "Average with only this augment of the pair": "Average with only this augment of the pair",
@@ -486,5 +486,7 @@
  "Allied mages": "Allied mages",
  "{n}×+ as likely": "{n}×+ as likely",
  "New augment: no games with it on this champion yet, so its DeepScore is projected.": "New augment: no games with it on this champion yet, so its DeepScore is projected.",
- "New augment: no games with it on this champion yet, and no projection.": "New augment: no games with it on this champion yet, and no projection."
+ "New augment: no games with it on this champion yet, and no projection.": "New augment: no games with it on this champion yet, and no projection.",
+ "Relies on both augments": "Relies on both augments",
+ "Relies on one of these augments": "Relies on one of these augments"
 }

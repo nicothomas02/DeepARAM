@@ -453,7 +453,7 @@
  "Best matchups: the 5% of enemy teams that suit the build most.": "最佳對局：最適合該出裝的5%敵方陣容。",
  "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "{1}的額外命中會觸發攻擊附加效果，所以{2}觸發得更頻繁。",
  "{1}'s Move Speed feeds {2}'s bonus.": "{1}的移動速度強化{2}的加成。",
- "Combo": "組合",
+ "Hybrid": "混合",
  "Only": "僅",
  "Built around": "核心",
  "Average with only this augment of the pair": "只有這對中的這個強化時的平均",
@@ -488,5 +488,7 @@
  "Allied mages": "友方法師",
  "{n}×+ as likely": "可能性為 {n}×+",
  "New augment: no games with it on this champion yet, so its DeepScore is projected.": "新海克斯強化：此英雄尚無使用它的對戰，因此其 DeepScore 為預測值。",
- "New augment: no games with it on this champion yet, and no projection.": "新海克斯強化：此英雄尚無使用它的對戰，也暫無預測值。"
+ "New augment: no games with it on this champion yet, and no projection.": "新海克斯強化：此英雄尚無使用它的對戰，也暫無預測值。",
+ "Relies on both augments": "需要同時擁有兩個強化",
+ "Relies on one of these augments": "需要以下任一強化"
 }
