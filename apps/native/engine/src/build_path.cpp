@@ -143,13 +143,17 @@ double healer_count(const Val& enemies) {
   return n;
 }
 
-/** TS allyAntiHeal: an ally holds anti-heal that isn't reactive (Thornmail and Bramble Vest wound only attackers). */
+/** TS allyAntiHeal: an ally holds anti-heal that isn't reactive (Thornmail and Bramble Vest wound only attackers), or
+ *  (duoCover) a regular teammate's own games put their chance of bringing it at DUO_COVER_LIKELY or more. */
 bool ally_anti_heal(const Val& allies) {
   static const NumSet reactive{3076, 3075};
   static const NumSet anti{3076, 3075, 3033, 3123, 3165, 3916, 6609};
-  for (const auto& a : arr_or_empty(allies).items())
+  const bool duo = rule("duoCover");
+  for (const auto& a : arr_or_empty(allies).items()) {
     for (const auto& i : arr_or_empty(a.get("items")).items())
       if (anti.has(base(i.num())) && !reactive.has(base(i.num()))) return true;
+    if (duo && a.get("antiHealSoon").num_or(0) >= 0.5) return true;
+  }
   return false;
 }
 
