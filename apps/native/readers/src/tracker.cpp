@@ -506,15 +506,21 @@ void Tracker::click(double now, double x, double y_rel) {
   }
   // a card body of this screen was clicked, then the screen read gone: clicks now are play, not picks (Karma
   // 2026-12-04, round 4); not after a reroll click, whose flip reads empty too (Yuumi 2026-12-03, round 4)
-  bool picked_then_gone = gone_at_ && now - *gone_at_ > REACT && last_click_ && last_click_->cards == cards &&
-                          last_click_->at < *gone_at_ && !card_clicks_.empty() &&
-                          card_clicks_.back().cards == cards && !card_clicks_.back().low;
+  // also after a pick on a card never read (Aurora 2026-12-07, round 3, as logged)
+  bool picked_then_gone =
+      gone_at_ && now - *gone_at_ > REACT &&
+      ((last_click_ && last_click_->cards == cards && last_click_->at < *gone_at_ && !card_clicks_.empty() &&
+        card_clicks_.back().cards == cards && !card_clicks_.back().low) ||
+       (unread_click_ && unread_click_->first == cards && unread_click_->second < *gone_at_));
   if (!late && picked_then_gone) return;
   burst_until_ = now + 2.5;
   auto i = card_at(x, y_rel);
   if (!i) {
     // a pick on a card never read: an earlier click on a read card isn't the pick (Aurora 2026-12-07, round 3)
-    if (unread_slot(x, y_rel)) last_click_.reset();
+    if (unread_slot(x, y_rel)) {
+      last_click_.reset();
+      if (is_pick_zone(y_rel)) unread_click_ = std::make_pair(cards, now);
+    }
     return;
   }
   if (*i >= cards.size()) return;
@@ -556,10 +562,14 @@ void Tracker::hud(size_t filled, int64_t shown) {
   // a HUD slot with no pick fills first: rounds opened back to back share the 90 s card window, so the round before's
   // pick is among "this round's" cards (Yuumi 2026-12-07: level 15's second round, missed, replaced the first round's
   // pick). Only then can the newest pick be a wrong mark of this round (an earlier round's card read again must stay).
+  // A missed pick only when a closed round has none: the HUD's slot count also holds K/DA's band augments (Katarina
+  // 2026-12-09). The newest slot is this round's only if the HUD shows at least as many slots as picks: a short count
+  // reads an older slot (Ashe 2026-12-09: Scopier Weapons' icon matched Scopiest Weapons and replaced Dual Wield).
+  bool missed = picked.size() < static_cast<size_t>(rounds) + extra_taken;
   std::optional<int64_t> replaced;
-  if (picked.size() < filled) {
+  if (missed && picked.size() < filled) {
     picked.push_back(shown);
-  } else if (!picked.empty() && has(round, picked.back())) {
+  } else if (!picked.empty() && filled >= picked.size() && has(round, picked.back())) {
     replaced = picked.back();
     picked.back() = shown;
   } else {

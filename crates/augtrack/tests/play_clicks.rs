@@ -152,3 +152,44 @@ fn a_click_off_the_row_keeps_the_earlier_pick() {
     let t = unread_left_card((60.0, 0.335));
     assert_eq!(t.picked, vec![1131, 1211]);
 }
+
+#[test]
+fn a_play_click_after_a_pick_on_a_card_never_read_marks_nothing() {
+    // Aurora 2026-12-07, round 3 as logged (game 5693756059): the left card's reroll was never read, the pick on its
+    // place came 1.8 s later, the screen read gone, and a play click 3 s after that (near the top, over the middle
+    // card) marked It's Killing Time while the close still waited for the reroll click
+    let mut t = Tracker::new();
+    t.game(0.0, 30.0, 1, false, Headliner::None, 1920.0);
+    t.read(1.0, row(&[1077, 1092, 1131], &[550.0, 959.0, 1368.0]), None);
+    t.read(1.2, row(&[1077, 1092, 1131], &[550.0, 959.0, 1368.0]), None);
+    t.click(2.0, 1368.0, 0.3);
+    for k in 0..4 {
+        t.read(2.5 + k as f64 * 0.3, row(&[], &[]), None);
+    }
+    t.game(30.0, 400.0, 7, true, Headliner::None, 1920.0);
+    t.read(
+        31.0,
+        row(&[1098, 1211, 1129], &[550.5, 959.5, 1369.0]),
+        None,
+    );
+    t.read(
+        31.2,
+        row(&[1098, 1211, 1129], &[550.5, 959.5, 1369.0]),
+        None,
+    );
+    t.click(38.5, 538.0, 0.704);
+    t.read(38.85, row(&[1211, 1129], &[959.5, 1369.0]), None);
+    t.read(39.2, row(&[1211, 1129], &[959.5, 1369.0]), None);
+    t.click(40.33, 489.0, 0.335);
+    t.read(40.65, row(&[], &[]), None);
+    t.click(41.32, 1254.0, 0.976);
+    t.read(41.6, row(&[], &[]), None);
+    t.click(42.9, 1221.0, 0.983);
+    t.read(43.1, row(&[], &[]), None);
+    t.click(43.46, 1111.0, 0.161);
+    for k in 0..6 {
+        t.read(43.8 + k as f64 * 0.4, row(&[], &[]), None);
+    }
+    assert_eq!(t.rounds, 2, "{:?}", t.picked);
+    assert_eq!(t.picked, vec![1131], "It's Killing Time wasn't picked");
+}
