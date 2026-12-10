@@ -18,5 +18,7 @@
  "+{n} more": "Ещё {n}",
  "On paper": "На бумаге",
  "In game": "В игре",
- "How to test": "Как проверить"
+ "How to test": "Как проверить",
+ "Missing augments": "Недостающие аугменты",
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Эти аугменты достаются почти каждому чемпиону, но каждого чемпиона ниже часто выбирают, и ни разу не видели, чтобы он брал показанные. Сыграйте им и следите за выбором аугментов: если один так и не появится, Riot убрала его для этого чемпиона, а если это не похоже на задумку, стоит сообщить."
 }

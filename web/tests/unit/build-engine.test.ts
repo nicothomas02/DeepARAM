@@ -639,9 +639,12 @@ describe("build engine", () => {
     // Mikael's Blessing beat the app's 6th item, Shurelya's Battlesong
     const ids = (c: string, taken: number[]) => plan({ champ: champs.find((x) => x.id === c)!, kinds: k, picks: p0, fit: null,
       game: { champ: c, items: [], level: 9, gold: 0, t: 500, dead: false }, taken }).path.map((x) => itemId(x.icon) % 10000);
-    expect(ids("Yuumi", [])).toContain(2065);
+    // since the 12-08 stats Yuumi's own path already ends in Mikael's with no Shurelya's, so Renata carries the check
     expect(ids("Yuumi", [3163])).not.toContain(2065);
     expect(ids("Yuumi", [3163])).toContain(3222);
+    expect(ids("Renata", [])).toContain(2065);
+    expect(ids("Renata", [3163])).not.toContain(2065);
+    expect(ids("Renata", [3163])).toContain(3504);
     // a 5th-slot opening takes that slot: Nami keeps her 6th item (Staff of Flowing Water), only Imperial Mandate goes
     const nami = ids("Nami", [3163]);
     expect(nami).not.toContain(4005);
@@ -843,6 +846,20 @@ describe("build engine", () => {
     expect(path([1029])).toContain(3100);
     expect(go([1029]).rules).toContain("augmentItemsEarly");
     expect(path([1029])).not.toContain(2510); // not Dusk and Dawn
+  }, 30_000);
+
+  it("an augment's swap keeps the champion's own item of its limit group when the augment pulls both (clashSwapPull: Gwen's Dusk and Dawn with Ethereal Weapon)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const go = (id: string, taken: number[]) => plan({ champ: champs.find((x) => x.id === id)!, kinds: k, picks: p0, fit: null, game: { champ: id, items: [] }, taken });
+    const path = (id: string, taken: number[]) => go(id, taken).path.map((x) => itemId(x.icon));
+    // Ethereal Weapon pulls Lich Bane (+12.1 pts) and Dusk and Dawn (+8.7) both; Gwen's own Dusk and Dawn stays
+    expect(path("Gwen", [])).toContain(2510);
+    expect(path("Gwen", [1029])).toContain(2510);
+    expect(path("Gwen", [1029])).not.toContain(3100);
+    expect(go("Gwen", [1029]).rules).toContain("clashSwapPull");
+    // a mage whose builds don't list Dusk and Dawn still takes Lich Bane (Aurora, above)
+    expect(path("Aurora", [1029])).toContain(3100);
   }, 30_000);
 
   it("an augment opening that names a turned form opens the item you buy (Juiced: Muramana -> Manamune on Akshan)", async () => {
@@ -1118,6 +1135,21 @@ describe("build engine", () => {
     const path = [...(ryze.items ?? []), ...(ryze.full ?? []), ...(ryze.rest ?? [])].map((it) => ownedId(itemId(it.icon)));
     expect(path.some((i) => i === 3003 || i === 3040)).toBe(true);
     expect(sells(ryze, [6657, 3158, 3070, 3067, 3916, 3116]).some((t) => t.item === 3070)).toBe(false);
+  }, 30_000);
+
+  // Nico 2026-12-06 (Qiyana): she held a Tear and nothing offered Manamune. A held stacking part opens the items built
+  // from it as next-item options when no unbought path item uses it; a path that uses it keeps it there.
+  it("a held Tear opens its Tear items as next-item options (nextAlts)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const tearItem = (i: number) => (k.recipes[String(i)]?.[2] ?? []).includes(3070) || [3004, 3003, 3119, 3042, 3040, 3121].includes(i);
+    const run = (c: OverlayChamp, items: number[]) => plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: c.id, items, gold: 400, t: 300 }, taken: [] });
+    const qiyana = champs.find((x) => x.id === "Qiyana")!;
+    const p = run(qiyana, [3070, 3047]);
+    expect(p.path.some((it) => tearItem(ownedId(itemId(it.icon))))).toBe(false);
+    expect(p.nextAlts.some((it) => tearItem(ownedId(itemId(it.icon))))).toBe(true);
+    // without the Tear nothing opens a Tear item
+    expect(run(qiyana, [3047]).nextAlts.some((it) => tearItem(ownedId(itemId(it.icon))))).toBe(false);
   }, 30_000);
 
   it("a rushed item that a later slot also lists shows once (Kai'Sa / Orianna with Upgrade Stormsurge)", () => {

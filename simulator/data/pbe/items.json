@@ -1388,9 +1388,11 @@
     "lethality": 15
    },
    "effects": {
-    "ms_pct": 0.04
+    "ms_pct": 0.04,
+    "active_cd": 45,
+    "anchor_return": 4
    },
-   "confidence": "verified",
+   "confidence": "approx",
    "destiny": {
     "ad": 2.0,
     "lethality": 1.33333,
@@ -1398,7 +1400,8 @@
    },
    "groups": [
     "{602a9b91}"
-   ]
+   ],
+   "note": "Soul Anchor: marks where you stand and blinks you back 4 s later; used when a fight starts, the return blink counts as a dash (Earthwake). Not modeled: where the blink takes you (the sim keeps you in place) and the 2000-unit leash"
   },
   "voltaic": {
    "id": 6699,
@@ -2278,7 +2281,8 @@
     "ah": 1.33333,
     "hp": 25.0,
     "mr": 3.33333
-   }
+   },
+   "note": "Boundless Vitality: heals and shields on you +25% (game text), every shield included"
   },
   "force_of_nature": {
    "id": 4401,

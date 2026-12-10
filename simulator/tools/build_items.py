@@ -313,6 +313,7 @@ BIN_EFFECTS = {
     "haunting_guise": {"ramp_amp_per_s": dv("DamageIncreasePerSecond"), "ramp_amp_max": dv("DamageIncreaseMax")},
     "rocketbelt": {"active_flat": dv("BaseDamage"), "active_ap": dv("APRatio"), "active_cd": dv("Cooldown")},
     "gunblade": {"active_cd": dv("Cooldown")},
+    "spectral_cutlass": {"active_cd": dv("Cooldown"), "anchor_return": dv("Duration")},
     # Dawncore's First Light: per 100% bonus base mana regen (1.0 of the mana_regen stat), from any source.
     "dawncore": {"ap_per_mana_regen": dv("APPerManaRegen"), "hsp_per_mana_regen": dv("HSPowerPerManaRegen")},
     "endless_hunger": {"takedown_omnivamp": dv("OmnivampOnTakedown"), "takedown_omnivamp_duration": dv("OmnivampDuration")},

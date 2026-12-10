@@ -4,8 +4,8 @@ import SimTuning from "./SimTuning";
 import { patchName } from "@/lib/patch-name";
 import { LEVER_LABELS, signed, type Tuning, type Validation } from "@/lib/sim-analysis";
 
-// The Simulator's Tuning and Accuracy tabs: what a small balance change does to a simulated fight, and how far the
-// Simulator can be trusted. Methods only on the page, never where numbers come from (site rule).
+// Two Methodology > Research studies (they were the Simulator's Tuning and Accuracy tabs until Nico moved them,
+// 2026-12-07): what a small balance change does to a simulated fight, and how far the Simulator can be trusted. Methods only on the page, never where numbers come from (site rule).
 const NS = "sim-analysis";
 
 const ROLE_LABELS: Record<string, string> = {
@@ -44,11 +44,10 @@ export function TuningTab({
       alive: i.median.alive ?? null,
     }));
   return (
-    <div className="sim-analysis">
-      <article className="card prose">
-        <h2>
-          <T ns={NS}>What a small balance change does to a fight</T>
-        </h2>
+    <article className="card research-study sim-analysis sim-study" id="simulator-tuning">
+      <h3 className="research-q">
+        <T ns={NS}>What a small balance change does to a fight</T>
+      </h3>
         <p>
           <T ns={NS}>
             Each number below is nudged from 10% lower to 10% higher and the same fights are played again, with the same luck in every run, so the difference is the change itself. The figure on each card is how much the result moves for every 1% change: +1.00 means one for one, +0.30 means most of the change is lost on the way (overkill, enemies dying sooner, walking time).
@@ -59,7 +58,6 @@ export function TuningTab({
             {"Patch {patch}, each champion's most-played build, {n} fights per point. ± is the 95% range across repeat runs."}
           </T>
         </p>
-      </article>
       <section className="card">
         <SimTuning champions={champions} />
       </section>
@@ -103,9 +101,10 @@ export function TuningTab({
           initialSort={{ key: "per_fight", desc: true }}
           searchKey="name"
           searchLabel="Find an item"
+          pageSize={10}
         />
       </section>
-    </div>
+    </article>
   );
 }
 
@@ -201,17 +200,9 @@ export function AccuracyTab({ v }: { v: Validation }) {
     list.slice(0, 6).map((c) => ({ name: c.champion, role: ROLE_LABELS[c.role] ?? c.role, factor: c.factor, real: c.real_share / 100 }));
   const hist = [...v.history, { commit: "now", date: v.date, pr: null, title: "", ...v.history_current }];
   return (
-    <div className="sim-analysis">
-      <article className="card prose">
-        <h2>
-          <T ns={NS}>How far to trust the Simulator</T>
-        </h2>
-        <p>
-          <T ns={NS}>
-            Every champion fights with their most-played build, and the Simulator&apos;s ranking is compared with how much damage each champion really deals and takes in games. A rank correlation of 1 would mean the same order exactly, 0 no relation. Ranges are 95% intervals from resampling the champions.
-          </T>
-        </p>
-      </article>
+    // Inside the "Does the Simulator match real games?" study, whose question and method say what the old tab's
+    // intro said, so only the figures follow.
+    <div className="sim-analysis sim-study">
       <div className="tiles acc-tiles">
         <div>
           <b>

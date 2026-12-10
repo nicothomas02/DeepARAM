@@ -1,4 +1,4 @@
-// Types and helpers for the Simulator's Tuning and Accuracy tabs (simulator/analysis/*.json, written by
+// Types and helpers for the Simulator's tuning and accuracy studies on Methodology > Research (simulator/analysis/*.json, written by
 // simulator/tools/sensitivity.py and simulator/tools/validation.py).
 
 export type Metric = "dps" | "alive" | "per_fight" | "taken";
