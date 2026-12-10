@@ -89,7 +89,10 @@ pub fn match_offer_at(lines: &[Line], names: &[(i64, String)]) -> Vec<(i64, f64)
             let gap = b.y - (a.y + a.h);
             if (ca - cb).abs() < a.w.max(b.w) / 2.0 && gap > -a.h * 0.3 && gap < a.h * 1.2 {
                 if let Some(id) = best_name(&norm(&format!("{} {}", a.text, b.text)), names) {
-                    found.push((ca.min(cb), a.y.min(b.y), a.h.max(b.h), id));
+                    // a wrapped title counts at the middle of its two lines: League bottom-aligns titles, so a one-line
+                    // neighbour's top sits level with the lower line (NicoPC 12-10, Take'em Down Down Down 454/485 vs
+                    // 484) while the first line sits a line higher, past one_row's tolerance
+                    found.push((ca.min(cb), (a.y + b.y) / 2.0, a.h.max(b.h), id));
                     used[i] = true;
                     used[j] = true;
                 }
@@ -730,6 +733,18 @@ mod tests {
         let lines =
             vec![line("Courage of the", 100.0, 200.0), line("Colossus", 100.0, 226.0), line("Deft", 500.0, 200.0)];
         assert_eq!(match_offer(&lines, &names()), vec![1018, 1022]);
+    }
+
+    #[test]
+    fn a_wrapped_title_stays_in_the_row_of_bottom_aligned_neighbours() {
+        // in game: "Take'em Down Down" at 454 + "Down" at 485 beside one-line titles at 484 (NicoPC 12-10)
+        let lines = vec![
+            line("Courage of the", 100.0, 454.0),
+            line("Colossus", 100.0, 485.0),
+            line("Deft", 500.0, 484.0),
+            line("Mystic Punch", 900.0, 484.0),
+        ];
+        assert_eq!(match_offer(&lines, &names()), vec![1018, 1022, 1101]);
     }
 
     #[test]
