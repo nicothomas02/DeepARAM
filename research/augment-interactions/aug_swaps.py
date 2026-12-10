@@ -56,17 +56,19 @@ BOOTS = {"berserkers", "sorcerers", "plated", "mercurys", "swiftness", "lucidity
 def main():
     global PATHS
     if arg("--paths"): PATHS = json.load(open(arg("--paths")))
-    aug = cb.resolve_aug(arg("--aug"))
+    augs = [cb.resolve_aug(a) for a in arg("--aug").split(",")]  # "a,b": the pair held together (Nico 12-07 combos)
+    aug = ",".join(augs)
+    bcands = arg("--boots", "").split(",") if arg("--boots") else []  # boots to try in place of the usual boots
     cands = arg("--cands").split(",")
     stage = arg("--stage", "screen")
     budget = float(arg("--budget", "560"))
-    out = arg("--out", f"/mnt/project-files/research/augment-interactions/swaps-{aug}.jsonl")
+    out = arg("--out", f"/mnt/project-files/research/augment-interactions/swaps-{aug.replace(',', '+')}.jsonl")
     st = int(arg("--screen-trials", "400"))
     ct = int(arg("--trials", "1000"))
     top = int(arg("--top", "3"))
     seeds = [7, 8]
     only = set(arg("--champs").split(",")) if arg("--champs") else None
-    champs = [c for c in cb.LIST["champions"] if aug in (c.get("augments") or []) and (not only or c["id"] in only) and (PATHS is None or c["id"] in PATHS)]
+    champs = [c for c in cb.LIST["champions"] if all(a in (c.get("augments") or []) for a in augs) and (not only or c["id"] in only) and (PATHS is None or c["id"] in PATHS)]
     done = {}
     if os.path.exists(out):
         for l in open(out):
@@ -78,6 +80,8 @@ def main():
         except Exception: continue
         if stage == "screen":
             jobs.append((c["id"], boots + u, aug, 7, st, "usual"))
+            for b in bcands:
+                if boots and b not in boots: jobs.append((c["id"], [b] + u, aug, 7, st, f"{b}>{boots[0]}"))
             for k in range(0 if PATHS is not None else 1, len(u)):
                 for it in cands:
                     if it in u: continue
