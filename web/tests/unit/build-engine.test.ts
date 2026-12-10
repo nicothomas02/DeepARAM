@@ -1102,6 +1102,21 @@ describe("build engine", () => {
     expect(sells(ryze, [6657, 3158, 3070, 3067, 3916, 3116]).some((t) => t.item === 3070)).toBe(false);
   }, 30_000);
 
+  // Nico 2026-12-06 (Qiyana): she held a Tear and nothing offered Manamune. A held stacking part opens the items built
+  // from it as next-item options when no unbought path item uses it; a path that uses it keeps it there.
+  it("a held Tear opens its Tear items as next-item options (nextAlts)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const tearItem = (i: number) => (k.recipes[String(i)]?.[2] ?? []).includes(3070) || [3004, 3003, 3119, 3042, 3040, 3121].includes(i);
+    const run = (c: OverlayChamp, items: number[]) => plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: c.id, items, gold: 400, t: 300 }, taken: [] });
+    const qiyana = champs.find((x) => x.id === "Qiyana")!;
+    const p = run(qiyana, [3070, 3047]);
+    expect(p.path.some((it) => tearItem(ownedId(itemId(it.icon))))).toBe(false);
+    expect(p.nextAlts.some((it) => tearItem(ownedId(itemId(it.icon))))).toBe(true);
+    // without the Tear nothing opens a Tear item
+    expect(run(qiyana, [3047]).nextAlts.some((it) => tearItem(ownedId(itemId(it.icon))))).toBe(false);
+  }, 30_000);
+
   it("a rushed item that a later slot also lists shows once (Kai'Sa / Orianna with Upgrade Stormsurge)", () => {
     const [aug, id] = Object.entries(AUGMENT_SHIFT).flatMap(([a, m]) => Object.entries(m).filter(([, v]) => v[4] >= RUSH_Z_BUILD && v[5] >= RUSH_Z_EARLY && v[0] >= RUSH_LIFT).map(([i]) => [Number(a), Number(i)]))[0];
     const k2 = { ...kinds, recipes: { ...kinds.recipes, [String(id)]: [`#${id}`, 3000, []] } } as Kinds;
