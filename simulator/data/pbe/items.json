@@ -1214,7 +1214,8 @@
     "lifeline_magic": 1,
     "lifeline_duration": 3,
     "lifeline_threshold": 0.3,
-    "shield_ranged": 0.75
+    "shield_ranged": 0.75,
+    "lifeline_omnivamp": 0.1
    },
    "confidence": "approx",
    "destiny": {
@@ -2297,7 +2298,10 @@
     "mr": 55
    },
    "effects": {
-    "ms_pct": 0.04
+    "ms_pct": 0.04,
+    "steadfast_mr": 70,
+    "steadfast_stacks": 8,
+    "steadfast_every": 1
    },
    "confidence": "verified",
    "destiny": {

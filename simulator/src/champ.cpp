@@ -1651,7 +1651,7 @@ private:
     int barrageLeft_ = 0;                           // Fiendhunter Bolts' Opening Barrage
     double barrageReady_ = 0, barrageUntil_ = -1, barrageAs_ = 0;
     std::deque<std::pair<double, double>> delayed_;  // Death's Dance: damage stored (when, how much), taken over delay_duration
-    bool resistBoosted_ = false, spellShieldUsed_ = false;
+    bool resistBoosted_ = false, spellShieldUsed_ = false, steadfast_ = false;
     double itemHp_ = 0;                             // bonus Health from items alone (Warmog's Vitality)
     bool itemsRanged_ = false;                      // which of an item's melee/ranged values apply ("key~ranged")
 
@@ -3226,6 +3226,12 @@ private:
             if (now < invulnUntil_) dps = burst = 0;
             // Jak'Sho: more bonus Armor and Magic Resist after a few seconds in combat.
             if (!resistBoosted_ && FX("resist_boost") > 0 && now >= engageAt_ + FXOR("resist_boost_after", 5)) boostResists();
+            // Force of Nature's Steadfast: Magic Resist once magic damage from champions has hit you steadfast_stacks
+            // times, at most one stack a second (StackRefreshTimer): ASSUMED one stack each second of the fight while
+            // the enemies deal any magic damage.
+            if (!steadfast_ && FX("steadfast_mr") > 0 && magicShare_ > 0.05 &&
+                now >= engageAt_ + FX("steadfast_stacks") * FXOR("steadfast_every", 1))
+                steadfastResist();
             // Banshee's Veil / Edge of Night: champion damage restarts a used spell shield's timer.
             if ((dps > 0 || burst > 0) && FX("spell_shield_reset") > 0 && now < spellShieldAt_)
                 spellShieldAt_ = std::max(spellShieldAt_, now + FX("spell_shield_cd"));
@@ -3743,17 +3749,18 @@ private:
     }
     void lifeline(double now) {
         if (lifelineUsed_ || lifelines_.empty()) return;
-        double best = 0, dur = 0;
+        double best = 0, dur = 0, vamp = 0;
         for (const Bag* f : lifelines_) {
             if (myHp_ >= get(*f, "lifeline_threshold") * maxHp_) continue;
             double amt = get(*f, "lifeline_flat") + get(*f, "lifeline_bonus_hp") * bonusHp_ + get(*f, "lifeline_bonus_ad") * bonusAd_ +
                          get(*f, "lifeline_max_hp") * maxHp_ + (ch_.resource == 1 ? get(*f, "lifeline_max_mana") * maxMana_ : 0.0);
             if (ranged_ && get(*f, "shield_ranged") > 0) amt *= get(*f, "shield_ranged");
             if (get(*f, "lifeline_magic") > 0) amt *= magicShare_;  // stops magic damage only
-            if (amt > best) { best = amt; dur = get(*f, "lifeline_duration"); }
+            if (amt > best) { best = amt; dur = get(*f, "lifeline_duration"); vamp = get(*f, "lifeline_omnivamp"); }
         }
         if (best <= 0) return;
         lifelineUsed_ = true;
+        omnivamp_ += vamp;  // Maw's Lifeline: Omnivamp until the end of combat (the fight)
         const double keep = t_;
         t_ = now;
         addShield(best, dur, 'I');
@@ -6476,6 +6483,16 @@ private:
         else
             m = throughOf(nullptr);
         return m;
+    }
+    void steadfastResist() {
+        steadfast_ = true;
+        const double before = teamMitigation(), b = FX("steadfast_mr");
+        mr_ += b; bonusMr_ += b;
+        hspStat_ += FX("hsp_per_resist") * b;
+        hsp_ = (1.0 + hspStat_) * healAmp_;
+        const double after = teamMitigation();
+        mitigation_ *= before > 0 ? after / before : 1.0;
+        if (before > 0) { incomingDps_ *= after / before; throughResists_ = std::clamp(throughResists_ * after / before, 1e-6, 1.0); }
     }
     void boostResists() {
         resistBoosted_ = true;
