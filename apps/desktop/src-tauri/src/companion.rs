@@ -361,8 +361,15 @@ fn send(app: &AppHandle, script: String) {
         .build();
     if let Ok(win) = built {
         // One DeepARAM window at a time: the companion takes over from the main window, which stays in the tray.
+        // Closed rather than hidden where a tray keeps DeepARAM running: a hidden page still holds its own WebView2
+        // renderer (NicoPC 12-10: 425 MB private for the app's 6 WebView2 processes at idle). Opening DeepARAM
+        // again builds it anew.
         if let Some(main) = app.get_webview_window("main") {
-            let _ = main.hide();
+            if crate::can_free_main() {
+                let _ = main.destroy();
+            } else {
+                let _ = main.hide();
+            }
         }
         // Straight to the second monitor, from champion select on, so it's never in front of League.
         if second_screen_on(app) {
