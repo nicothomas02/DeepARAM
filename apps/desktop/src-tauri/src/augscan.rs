@@ -190,7 +190,7 @@ pub fn hud_area(left: i32, top: i32, width: i32, height: i32) -> (i32, i32, i32,
     (left, top, width, height * 27 / 100)
 }
 
-/// Text lines in the HUD strip (hud_area), for the headliner (headliner.rs). None while League isn't in front.
+/// Text lines in the HUD strip (hud_area), for the headliner (headliner.rs). None while League is minimized.
 pub fn read_hud() -> Option<Vec<Line>> {
     #[cfg(windows)]
     return win::read_hud();
@@ -198,7 +198,7 @@ pub fn read_hud() -> Option<Vec<Line>> {
     None
 }
 
-/// The six HUD augment slots (hud.rs), each as the vector it is compared as. None while League isn't in front.
+/// The six HUD augment slots (hud.rs), each as the vector it is compared as. None while League is minimized.
 pub fn hud_slots() -> Option<Vec<Vec<f32>>> {
     #[cfg(windows)]
     return win::hud_slots();
@@ -206,7 +206,7 @@ pub fn hud_slots() -> Option<Vec<Vec<f32>>> {
     None
 }
 
-/// The buff bar's Stat Anvil icon and its count (anvilbar.rs). None while League isn't in front.
+/// The buff bar's Stat Anvil icon and its count (anvilbar.rs). None while League is minimized.
 pub fn anvil_bar() -> Option<crate::anvilbar::Bar> {
     #[cfg(windows)]
     return win::anvil_bar();
@@ -214,7 +214,7 @@ pub fn anvil_bar() -> Option<crate::anvilbar::Bar> {
     None
 }
 
-/// Text lines where an augment's tooltip can open (tooltip.rs). None while League isn't in front.
+/// Text lines where an augment's tooltip can open (tooltip.rs). None while League is minimized.
 pub fn read_tooltip() -> Option<Vec<Line>> {
     #[cfg(windows)]
     return win::read_tooltip();
@@ -350,7 +350,7 @@ pub fn save_game_frame(_path: &std::path::Path) -> bool {
 }
 
 /// Saves a part of League's window, (left, top, width, height) in window pixels, as a PNG (owner recordings). False
-/// while League isn't in front.
+/// while League is minimized.
 pub fn save_window_part(path: &std::path::Path, area: (i32, i32, i32, i32)) -> bool {
     #[cfg(windows)]
     return win::save_window_part(path, area);
@@ -385,8 +385,9 @@ mod win {
             Graphics::Gdi::{
                 BitBlt, ClientToScreen, CreateCompatibleBitmap, CreateCompatibleDC, DeleteDC, DeleteObject, GetDC,
                 GetDIBits, ReleaseDC, SelectObject, SetBrushOrgEx, SetStretchBltMode, StretchBlt, BITMAPINFO,
-                BITMAPINFOHEADER, BI_RGB, DIB_RGB_COLORS, HALFTONE, SRCCOPY,
+                BITMAPINFOHEADER, BI_RGB, DIB_RGB_COLORS, HALFTONE, HDC, SRCCOPY,
             },
+            Storage::Xps::{PrintWindow, PRINT_WINDOW_FLAGS, PW_CLIENTONLY},
             System::WinRT::{RoInitialize, RO_INIT_MULTITHREADED},
             UI::{
                 Input::KeyboardAndMouse::{GetAsyncKeyState, VK_LBUTTON, VK_TAB},
@@ -461,22 +462,70 @@ mod win {
 
     /// Copies a part of the screen as top-down BGRA pixels, as a screenshot does, scaled to `w` x `h` during the
     /// copy (Windows' own smooth scaling, so no pass over the pixels afterwards).
+    /// PrintWindow's flag to have the window draw its DirectX content too (PW_RENDERFULLCONTENT, Windows 8.1+).
+    const PW_RENDERFULLCONTENT: u32 = 2;
+
+    /// League's whole client area drawn by League itself (PrintWindow), into a memory picture, for reads while League
+    /// is covered or in the background (Nico 12-10: he picks, alt-tabs to the companion, and the cards weren't read
+    /// yet). It's League's own pixels whatever is in front, as the native readers' PrintWindow fallback (about 58 of
+    /// 60 reads covered in the old app's log). Returns the DC and bitmap with the client's screen origin.
+    unsafe fn print_league(screen: HDC) -> Option<(HDC, windows::Win32::Graphics::Gdi::HBITMAP, i32, i32)> {
+        let hwnd = FindWindowW(None, w!("League of Legends (TM) Client")).ok()?;
+        if IsIconic(hwnd).as_bool() {
+            return None;
+        }
+        let mut r = RECT::default();
+        GetClientRect(hwnd, &mut r).ok()?;
+        let mut at = POINT::default();
+        if !ClientToScreen(hwnd, &mut at).as_bool() || r.right <= 0 || r.bottom <= 0 {
+            return None;
+        }
+        let dc = CreateCompatibleDC(Some(screen));
+        let bmp = CreateCompatibleBitmap(screen, r.right, r.bottom);
+        let old = SelectObject(dc, bmp.into());
+        let ok = PrintWindow(hwnd, dc, PRINT_WINDOW_FLAGS(PW_CLIENTONLY.0 | PW_RENDERFULLCONTENT)).as_bool();
+        SelectObject(dc, old);
+        if !ok {
+            let _ = DeleteObject(bmp.into());
+            let _ = DeleteDC(dc);
+            return None;
+        }
+        Some((dc, bmp, at.x, at.y))
+    }
+
     fn capture(x: i32, y: i32, sw: i32, sh: i32, w: i32, h: i32) -> Option<Vec<u8>> {
         unsafe {
             let screen = GetDC(None);
             if screen.is_invalid() {
                 return None;
             }
+            // League in front: the screen is League, a plain copy is cheapest. Covered or behind: League draws itself.
+            let printed = if league_in_front() { None } else { print_league(screen) };
+            if !league_in_front() && printed.is_none() {
+                ReleaseDC(None, screen);
+                return None;
+            }
+            let (src, sx, sy) = match printed {
+                Some((dc, bmp, ox, oy)) => {
+                    SelectObject(dc, bmp.into());
+                    (dc, x - ox, y - oy)
+                }
+                None => (screen, x, y),
+            };
             let mem = CreateCompatibleDC(Some(screen));
             let bmp = CreateCompatibleBitmap(screen, w, h);
             let old = SelectObject(mem, bmp.into());
             let copied = if (sw, sh) == (w, h) {
-                BitBlt(mem, 0, 0, w, h, Some(screen), x, y, SRCCOPY).is_ok()
+                BitBlt(mem, 0, 0, w, h, Some(src), sx, sy, SRCCOPY).is_ok()
             } else {
                 SetStretchBltMode(mem, HALFTONE);
                 let _ = SetBrushOrgEx(mem, 0, 0, None);
-                StretchBlt(mem, 0, 0, w, h, Some(screen), x, y, sw, sh, SRCCOPY).as_bool()
+                StretchBlt(mem, 0, 0, w, h, Some(src), sx, sy, sw, sh, SRCCOPY).as_bool()
             };
+            if let Some((dc, pbmp, _, _)) = printed {
+                let _ = DeleteDC(dc);
+                let _ = DeleteObject(pbmp.into());
+            }
             let mut info = BITMAPINFO {
                 bmiHeader: BITMAPINFOHEADER {
                     biSize: std::mem::size_of::<BITMAPINFOHEADER>() as u32,
@@ -510,7 +559,7 @@ mod win {
 
     pub fn save_window_part(path: &std::path::Path, (l, t, w, h): (i32, i32, i32, i32)) -> bool {
         let Some((x, y, _, _)) = game_window() else { return false };
-        league_in_front() && save_area(path, (x + l, y + t, w, h))
+        save_area(path, (x + l, y + t, w, h))
     }
 
     fn save_area(path: &std::path::Path, (x, y, w, h): (i32, i32, i32, i32)) -> bool {
@@ -559,7 +608,7 @@ mod win {
 
     pub fn hud_slots() -> Option<Vec<Vec<f32>>> {
         let (gx, gy, gw, gh) = game_window()?;
-        if !league_in_front() || gw < 640 {
+        if gw < 640 {
             return None;
         }
         (0..6)
@@ -574,7 +623,7 @@ mod win {
     pub fn anvil_bar() -> Option<crate::anvilbar::Bar> {
         use crate::anvilbar;
         let (gx, gy, gw, gh) = game_window()?;
-        if !league_in_front() || gw < 640 {
+        if gw < 640 {
             return None;
         }
         let (l, t, w, h) = anvilbar::strip_area(gw, gh);
@@ -610,9 +659,6 @@ mod win {
     }
 
     fn read_area((x, y, w, h): (i32, i32, i32, i32)) -> Option<Vec<Line>> {
-        if !league_in_front() {
-            return None;
-        }
         if w < 64 || h < 64 {
             return None;
         }
