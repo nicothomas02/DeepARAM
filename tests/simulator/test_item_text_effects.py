@@ -10,6 +10,7 @@
   MaxStacks + MaxStacksADRatio base AD), on the fight's first attack after walking in.
 - Umbral Glaive: "After being unseen by enemies briefly, your next attack against a champion deals an additional true
   damage" (MeleeDamage / RangedDamage per Lethality), on the fight's first attack.
+- Quicksilver Sash, Mercurial Scimitar: "Removes all crowd control debuffs (excluding Airborne)" (Cooldown).
 """
 from __future__ import annotations
 
@@ -66,3 +67,9 @@ def test_dead_mans_plate_adds_item_damage(run_json):
     with_dmp = items_share("sunfire,dead_mans,thornmail,force_of_nature,jaksho,plated")
     without = items_share("sunfire,randuins,thornmail,force_of_nature,jaksho,plated")
     assert with_dmp > without
+
+
+def test_quicksilver_cooldown_from_the_bin():
+    items = _items()
+    assert items["quicksilver_sash"]["effects"]["qss_cd"] > 0
+    assert items["mercurial_scimitar"]["effects"]["qss_cd"] > 0

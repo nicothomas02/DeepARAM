@@ -1655,6 +1655,7 @@ private:
     std::deque<std::pair<double, double>> delayed_;  // Death's Dance: damage stored (when, how much), taken over delay_duration
     bool resistBoosted_ = false, spellShieldUsed_ = false, steadfast_ = false;
     double retributionAd_ = 0;  // Overlord's Bloodmail's Retribution: the AD it adds right now
+    double qssReadyAt_ = 0;     // Quicksilver (Quicksilver Sash, Mercurial Scimitar): when it can cleanse again
     bool openerUsed_ = false;   // the fight's first attack went (Dead Man's Plate Shipwrecker, Umbral Glaive Nightstalker)
     double itemHp_ = 0;                             // bonus Health from items alone (Warmog's Vitality)
     bool itemsRanged_ = false;                      // which of an item's melee/ranged values apply ("key~ranged")
@@ -2520,6 +2521,14 @@ private:
                 myCcImmuneUntil_ = at + rules_.comboCleanseImmune;
             }
         }
+        // Quicksilver on the fight's drawn crowd control: the first one that holds you past a reaction ends then.
+        qssReadyAt_ = 0;
+        if (FX("qss_cd") > 0)
+            for (auto& [a, b] : cc_)
+                if (a >= qssReadyAt_ && b - a > rules_.reactionTime) {
+                    b = a + rules_.reactionTime;
+                    qssReadyAt_ = a + FX("qss_cd");
+                }
         // Enemy spawns and movement use their own streams so builds that kill faster
         // don't shift the rest of the fight's random draws.
         ccLeft_ = std::clamp(1.0 - std::max<size_t>(1, team_.size()) / 5.0, 0.0, 1.0);
@@ -2872,7 +2881,7 @@ private:
                     t_ = now;
                     const double dur = comboBreaker(myCombo_, myComboUntil_, now < inChain, c.ccDuration * (1.0 - ten), c.cc == "knockup");
                     t_ = keep;
-                    const double end = breakMeFree(now, now + dur);
+                    const double end = quicksilver(now, breakMeFree(now, now + dur), c.cc == "knockup");
                     cc_.push_back({now, end});
                     if (trace_ && e.profile) {
                         TraceEvent ev;
@@ -3428,6 +3437,17 @@ private:
         }
         return at;
     }
+    // Quicksilver (Quicksilver Sash, Mercurial Scimitar): "Removes all crowd control debuffs (excluding Airborne)". Used on
+    // the first one that would hold you past a reaction, then on cooldown (ASSUMPTION: no saving it for a bigger one).
+    double quicksilver(double at, double end, bool airborne) {
+        if (airborne || FX("qss_cd") <= 0 || at < qssReadyAt_ || end - at <= rules_.reactionTime) return end;
+        qssReadyAt_ = at + FX("qss_cd");
+        const double free = at + rules_.reactionTime;
+        for (auto& [a2, b2] : cc_) if (a2 <= at && b2 > free) b2 = free;
+        rootUntil_ = std::min(rootUntil_, std::max(at, free));
+        silenceUntil_ = std::min(silenceUntil_, std::max(at, free));
+        return free;
+    }
     void takeCc(const std::string& kind, double at, double duration, double slow) {
         if (dead_ || duration <= 0 || at < invulnUntil_) return;  // invulnerable (stasis too): it doesn't land
         if (at < myCcImmuneUntil_) return;  // broke free (Combo Breaker): immune for now
@@ -3445,7 +3465,7 @@ private:
                 double chainEnd = rootUntil_;
                 for (const auto& [a, b] : cc_) if (a <= at) chainEnd = std::max(chainEnd, b);
                 dur = comboBreaker(myCombo_, myComboUntil_, at < chainEnd, dur, knockup);
-                const double end = breakMeFree(at, at + dur);
+                const double end = quicksilver(at, breakMeFree(at, at + dur), knockup);
                 if (kind == "root") rootUntil_ = std::max(rootUntil_, end);
                 else cc_.push_back({at, end});
             }

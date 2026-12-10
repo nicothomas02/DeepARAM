@@ -286,6 +286,8 @@ BIN_EFFECTS = {
                 "proc_shield_bonus_ad": dv("MeleeBonusADShieldRatio"), "proc_shield_duration": dv("ShieldDuration"),
                 "shield_ranged": dv("RangedShieldMult")},
     "heartsteel": {"heartsteel_flat": dv("BaseDamage"), "heartsteel_own_hp": dv("MaxHPRatio"), "heartsteel_cd": dv("PerTargetCooldown")},
+    "quicksilver_sash": {"qss_cd": dv("Cooldown")},
+    "mercurial_scimitar": {"qss_cd": dv("Cooldown")},
     "dead_mans": {"shipwreck_flat": dv_product("BonusDamagePerStack", "MaxStacks"), "shipwreck_base_ad": dv("MaxStacksADRatio")},
     "umbral_glaive": {"nightstalker_leth": dv("MeleeDamage"), "nightstalker_leth~ranged": dv("RangedDamage")},
     "overlords_bloodmail": {"ad_per_bonus_hp": dv("HPToADPercentage"), "ad_missing_pct": dv("MissingHealthAD"),

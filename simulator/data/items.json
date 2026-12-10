@@ -2434,7 +2434,9 @@
     "mr": 35,
     "lifesteal": 0.1
    },
-   "effects": {},
+   "effects": {
+    "qss_cd": 90
+   },
    "confidence": "verified",
    "destiny": {
     "ad": 2.0,
@@ -3256,7 +3258,9 @@
    "stats": {
     "mr": 30
    },
-   "effects": {},
+   "effects": {
+    "qss_cd": 90
+   },
    "confidence": "verified",
    "groups": [
     "Quicksilver"
