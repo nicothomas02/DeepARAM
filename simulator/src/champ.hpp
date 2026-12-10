@@ -466,6 +466,9 @@ struct Rules {
     // otherwise does (archive_check.py: real physical share vs simulated attack share).
     double casterAttackRate = 1.0;
     double rangedAttackRate = 1.0;  // the same for every other ranged champion (marksmen)
+    // Seconds a ranged attacker (not a caster) loses per attack to kiting (Nico 2026-12-06: move-command misclicks and
+    // wrong targets add up faster at high attack speed), so its attack uptime falls as attack speed rises (0: none).
+    double rangedAttackGap = 0;
     double focusRamp = 0;     // seconds over which the enemies' damage on you builds up to full
     double deathBlastLife = 0;  // damage dealt on death counts in full only after a life this long
     bool focusFromContact = false;  // the ramp starts when an enemy first has you in reach
