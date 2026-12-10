@@ -335,5 +335,8 @@
  "Fight to the ace": "Walka do ace'a",
  "Both": "Obie",
  "Sound": "Dźwięk",
- "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Wył.: drużyna może się wycofać, zanim zginie cała. W przeciwnym razie ta drużyna walczy, dopóki nie zginie cała."
+ "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Wył.: drużyna może się wycofać, zanim zginie cała. W przeciwnym razie ta drużyna walczy, dopóki nie zginie cała.",
+ "vs {n} champions": "przeciw {n} bohaterom",
+ "Show all": "Pokaż wszystko",
+ "Show less": "Pokaż mniej"
 }

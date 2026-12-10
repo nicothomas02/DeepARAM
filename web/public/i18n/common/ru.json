@@ -265,5 +265,10 @@
  "Get the app": "Скачать приложение",
  "Desktop app": "Приложение для ПК",
  "Next patch's Mayhem changes.": "Изменения ARAM: Хаос в следующем патче.",
- "Mayhem teamfights with each champion's best build the Simulator found": "Командные бои Mayhem с лучшей сборкой, найденной симулятором для каждого чемпиона"
+ "Mayhem teamfights with each champion's best build the Simulator found": "Командные бои Mayhem с лучшей сборкой, найденной симулятором для каждого чемпиона",
+ "Offline": "Офлайн",
+ "You're offline.": "Вы офлайн.",
+ "This page isn't saved on this device. These pages you opened recently still work without a connection.": "Эта страница не сохранена на устройстве. Эти недавно открытые страницы работают без подключения.",
+ "Saved on this device": "Сохранено на устройстве",
+ "Nothing saved yet. Pages you open while online are kept here.": "Пока ничего не сохранено. Страницы, открытые онлайн, сохраняются здесь."
 }

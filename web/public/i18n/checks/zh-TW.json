@@ -18,5 +18,7 @@
  "+{n} more": "還有 {n} 個",
  "On paper": "理論上",
  "In game": "實戰中",
- "How to test": "測試方法"
+ "How to test": "測試方法",
+ "Missing augments": "缺少的強化",
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "幾乎所有英雄都能拿到這些強化，但下面每位英雄都常被選用，卻從未見過拿取所示的強化。用它玩一場並留意強化選項：如果某個從不出現，代表Riot把它對該英雄排除了；如果看起來不是刻意的，值得回報。"
 }
