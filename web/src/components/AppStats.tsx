@@ -6,7 +6,9 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import championIds from "@/data/champion-ids.json";
 import championNames from "@/data/champion-names.json";
-import { allies, allyStats, championStats, summary, type HistoryGame } from "@/lib/my-stats";
+import { allies, allyStats, byPatch, championStats, deathFacts, summary, teamMakeup, type HistoryGame } from "@/lib/my-stats";
+import { patchName } from "@/lib/patch-name";
+import type { TagInfo } from "@/lib/tag-info";
 import { DEEPSCORE_ONE_LINE } from "@/lib/deepscore-scale";
 import DataTable, { type Column, type Row } from "./DataTable";
 import { LocalDate, useLang, useNames, useT } from "./I18n";
@@ -35,7 +37,12 @@ const ptsText = (d: number) => `${d > 0.05 ? "▲ " : d < -0.05 ? "▼ " : ""}${
 /** The DeepScore column's hover on this page. */
 export const MY_DEEPSCORE_HELP = `${DEEPSCORE_ONE_LINE} Here the list is your own picks: it starts from your win rate with each and trusts the ones you've played less.`;
 
-type Names = { augments: Record<string, string>; items: Record<string, { name: string; icon: string | null }> };
+type Names = {
+  augments: Record<string, string>;
+  items: Record<string, { name: string; icon: string | null }>;
+  classes?: Record<string, string>;
+  classInfo?: TagInfo;
+};
 type History = { puuid: string; games: HistoryGame[] };
 
 export default function AppStats() {
@@ -119,8 +126,135 @@ function Overview({ h }: { h: History }) {
       <Form games={s.recent} label={t("Recent games")} />
       <h3 className="app-stats-head">{t("Champions")}</h3>
       <DataTable columns={columns} rows={rows} initialSort={{ key: "deepScore", desc: true }} searchKey="champion" searchLabel={t("Find a champion")} />
+      <Patches h={h} />
+      <Deaths h={h} />
       <Allies h={h} />
+      <Makeup h={h} />
     </div>
+  );
+}
+
+/** Your record on each patch, newest first (Nico 2026-12-10, idea 5: form by patch). */
+function Patches({ h }: { h: History }) {
+  const t = useT("stats");
+  const rows = useMemo(() => byPatch(h.games, h.puuid), [h]);
+  if (rows.length < 2) return null;
+  const columns: Column[] = [
+    { key: "patch", label: t("Patch"), format: "text", sortKey: "order" },
+    { key: "deepScore", label: "DeepScore", format: "deepscore", hint: MY_DEEPSCORE_HELP },
+    { key: "games", label: t("Games"), format: "int" },
+    { key: "winRate", label: t("Win rate"), format: "pct" },
+    { key: "kda", label: "KDA", format: "num2", phone: "hide" },
+    { key: "damage", label: t("Damage"), format: "int", phone: "hide" },
+  ];
+  const data: Row[] = rows.map((r, i) => ({
+    patch: patchName(r.patch),
+    order: rows.length - i,
+    deepScore: r.deepScore,
+    edge: r.edge,
+    games: r.n,
+    winRate: r.w / r.n,
+    kda: r.kda,
+    damage: Math.round(r.dmg / r.n),
+  }));
+  return (
+    <>
+      <h3 className="app-stats-head">{t("Form by patch")}</h3>
+      <DataTable columns={columns} rows={data} initialSort={{ key: "patch", desc: true }} />
+    </>
+  );
+}
+
+/** How you die, from each saved game's kill list (Nico 2026-12-10, idea 4), as the app's dashboard shows it. */
+function Deaths({ h }: { h: History }) {
+  const t = useT("stats");
+  const f = useMemo(() => deathFacts(h.games, h.puuid), [h]);
+  if (!f.withMap) return null;
+  // At least 20 games against (5 while the history is small), so one bad night doesn't top the list.
+  const min = f.withMap >= 300 ? 20 : 5;
+  const columns: Column[] = [
+    { key: "champion", label: t("Enemy"), format: "champion" },
+    { key: "perGame", label: t("Kills you per game"), format: "num2" },
+    { key: "faced", label: t("Games against"), format: "int" },
+  ];
+  const rows: Row[] = f.killers
+    .filter((k) => k.faced >= min && ALIAS[k.id])
+    .map((k) => ({ champion: ALIAS[k.id], perGame: k.perGame, faced: k.faced }));
+  const share = (n: number | null) => (n === null ? "–" : pct(n));
+  return (
+    <>
+      <h3 className="app-stats-head">
+        {t("How you die")} <small className="muted">{t("{n} games with their kill list", { n: f.withMap.toLocaleString() })}</small>
+      </h3>
+      <div className="stat-row">
+        <div>
+          <b>{f.deathsPerGame.toFixed(1)}</b>
+          <span>
+            {t("Deaths per game")} · {t("{m} min per death", { m: f.minutesPerDeath === null ? "–" : f.minutesPerDeath.toFixed(1) })}
+          </span>
+        </div>
+        <div title={t("deaths with no kill back by your team within 10 s")}>
+          <b>{share(f.notTraded)}</b>
+          <span>{t("Not traded")}</span>
+        </div>
+        <div title={t("of fights you died in (2+ deaths)")}>
+          <b>{share(f.diedFirst)}</b>
+          <span>{t("Died first")}</span>
+        </div>
+      </div>
+      {rows.length > 0 && (
+        <>
+          <h3 className="app-stats-head">
+            {t("Champions that kill you most")} <small className="muted">{t("At least {n} games against", { n: min })}</small>
+          </h3>
+          <DataTable columns={columns} rows={rows} initialSort={{ key: "perGame", desc: true }} searchKey="champion" searchLabel={t("Find a champion")} />
+        </>
+      )}
+    </>
+  );
+}
+
+/** Your record by the champion classes on each team (Nico 2026-12-10, idea 3: teammate types you win with). */
+function Makeup({ h }: { h: History }) {
+  const t = useT("stats");
+  const [dict, setDict] = useState<Names | null>(null);
+  useEffect(() => {
+    let live = true;
+    loadNames().then((d) => live && setDict(d));
+    return () => {
+      live = false;
+    };
+  }, []);
+  const m = useMemo(() => (dict?.classes ? teamMakeup(h.games, h.puuid, (id) => dict.classes![id]) : null), [h, dict]);
+  if (!m || !dict?.classInfo) return null;
+  const against = new Map(m.enemies.map((r) => [r.cls, r]));
+  const columns: Column[] = [
+    { key: "cls", label: t("Class"), format: "tags", tags: dict.classInfo, sortable: false },
+    { key: "deepScore", label: "DeepScore", format: "deepscore", hint: MY_DEEPSCORE_HELP },
+    { key: "games", label: t("Games with"), format: "int", phone: "hide" },
+    { key: "winRate", label: t("Win rate with"), format: "pct" },
+    { key: "gap", label: t("vs without"), format: "pts", hint: t("Your win rate with this class on your team, minus your games without it") },
+    { key: "enemyRate", label: t("Win rate against"), format: "pct" },
+    { key: "enemyGap", label: t("vs not facing"), format: "pts", hint: t("Your win rate against this class, minus your games without it on the other team") },
+  ];
+  const rows: Row[] = m.allies.map((r) => {
+    const e = against.get(r.cls);
+    return {
+      cls: r.cls,
+      deepScore: r.deepScore,
+      edge: r.edge,
+      games: r.n,
+      winRate: r.w / r.n,
+      gap: r.gap,
+      enemyRate: e ? e.w / e.n : null,
+      enemyGap: e ? e.gap : null,
+    };
+  });
+  return (
+    <>
+      <h3 className="app-stats-head">{t("Team makeup")}</h3>
+      <DataTable columns={columns} rows={rows} initialSort={{ key: "deepScore", desc: true }} />
+    </>
   );
 }
 

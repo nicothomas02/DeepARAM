@@ -11,7 +11,15 @@ export type MyStats = {
   totalDamageDealtToChampions: number;
 } & Partial<Record<`playerAugment${1 | 2 | 3 | 4 | 5 | 6}` | `item${0 | 1 | 2 | 3 | 4 | 5 | 6}`, number>>;
 export type Me = { championId: number; teamId?: number; stats: MyStats };
-export type HistoryGame = { gameId?: number; gameCreation: number; gameDuration: number; participants: ({ puuid?: string } & Partial<Me>)[] };
+export type HistoryGame = {
+  gameId?: number;
+  gameCreation: number;
+  gameDuration: number;
+  gameVersion?: string;
+  /** [seconds, x, y, killer participantId, victim participantId] for every champion kill (from the game's timeline). */
+  killMap?: number[][];
+  participants: ({ puuid?: string; participantId?: number } & Partial<Me>)[];
+};
 type Mine = { g: HistoryGame; p: Me };
 
 /** Pseudo-games pulling each pick toward the player's own average before it's scored, so a 2-0 champion doesn't
@@ -266,4 +274,122 @@ export function allyStats(games: HistoryGame[], me: string, key: string) {
       theirKda: `${x.m.stats?.kills ?? 0} / ${x.m.stats?.deaths ?? 0} / ${x.m.stats?.assists ?? 0}`,
     })),
   };
+}
+
+// ---------- your form by patch ----------
+
+/** Your record on each patch you played (client version "16.24"), newest first, with your DeepScore per patch
+ *  against your other patches. */
+export function byPatch(games: HistoryGame[], me: string) {
+  const all = mine(games, me);
+  if (!all.length) return [];
+  const m = new Map<string, Tally>();
+  for (const x of all) {
+    const v = /^(\d+)\.(\d+)/.exec(x.g.gameVersion ?? "");
+    if (!v) continue;
+    const key = `${v[1]}.${v[2]}`;
+    const t = m.get(key) ?? empty();
+    add(t, x);
+    m.set(key, t);
+  }
+  const rows = [...m].map(([patch, t]) => ({ patch, ...t, kda: kda(t) }));
+  const scores = personalScores(rows, all.filter((x) => x.p.stats.win).length / all.length);
+  const order = (p: string) => p.split(".").reduce((a, b) => a * 100 + Number(b), 0);
+  return rows.map((r, i) => ({ ...r, deepScore: scores[i].deepScore, edge: scores[i].edge })).sort((a, b) => order(b.patch) - order(a.patch));
+}
+
+// ---------- how you die ----------
+// From each game's kill list (killMap), as the old Stats window and the app's dashboard read it: deaths per game, how
+// often a death wasn't traded (no kill by your team from 3 s before to 10 s after it), how often you were your team's
+// first death in a fight (kills no more than 15 s apart, 2+ deaths), and which enemy champions kill you most.
+const TRADE_BEFORE = 3;
+const TRADE_AFTER = 10;
+const FIGHT_GAP = 15;
+
+export function deathFacts(games: HistoryGame[], me: string) {
+  const all = mine(games, me);
+  let withMap = 0;
+  let deaths = 0;
+  let caught = 0;
+  let fights = 0;
+  let first = 0;
+  const killers = new Map<number, { faced: number; kills: number }>();
+  for (const { g, p } of all) {
+    const pid = (p as { participantId?: number }).participantId;
+    if (!Array.isArray(g.killMap) || pid === undefined) continue;
+    withMap++;
+    const roster = new Map(g.participants.filter((q) => q.participantId !== undefined).map((q) => [q.participantId!, q]));
+    const team = (id: number) => roster.get(id)?.teamId;
+    const mineTeam = p.teamId;
+    for (const champ of new Set(g.participants.filter((q) => q.teamId !== mineTeam && q.championId).map((q) => q.championId!))) {
+      const k = killers.get(champ) ?? { faced: 0, kills: 0 };
+      k.faced++;
+      killers.set(champ, k);
+    }
+    const kills = g.killMap.filter((k) => Array.isArray(k) && k.length >= 5).sort((a, b) => a[0] - b[0]);
+    for (const [secs, , , killer, victim] of kills) {
+      if (victim !== pid) continue;
+      deaths++;
+      if (!kills.some(([s2, , , k2, v2]) => s2 >= secs - TRADE_BEFORE && s2 <= secs + TRADE_AFTER && team(k2) === mineTeam && team(v2) !== mineTeam)) caught++;
+      const champ = killer && team(killer) !== mineTeam ? roster.get(killer)?.championId : undefined;
+      if (champ) killers.get(champ)!.kills++;
+    }
+    const groups: number[][][] = [];
+    for (const k of kills) {
+      const last = groups[groups.length - 1];
+      if (last && k[0] - last[last.length - 1][0] <= FIGHT_GAP) last.push(k);
+      else groups.push([k]);
+    }
+    for (const f of groups) {
+      if (f.length < 2 || !f.some((k) => k[4] === pid)) continue;
+      fights++;
+      if (f.find((k) => team(k[4]) === mineTeam)?.[4] === pid) first++;
+    }
+  }
+  const allDeaths = all.reduce((s, x) => s + x.p.stats.deaths, 0);
+  const secs = all.reduce((s, x) => s + x.g.gameDuration, 0);
+  return {
+    games: all.length,
+    withMap,
+    deathsPerGame: all.length ? allDeaths / all.length : 0,
+    minutesPerDeath: allDeaths ? secs / 60 / allDeaths : null,
+    notTraded: deaths ? caught / deaths : null,
+    diedFirst: fights ? first / fights : null,
+    killers: [...killers].map(([id, k]) => ({ id, ...k, perGame: k.kills / k.faced })),
+  };
+}
+
+// ---------- who you win with and against ----------
+
+/** Your record by the classes on your team and on the other team (Riot's champion classes, `classOf`): each class
+ *  with the games it was there, your win rate, and the gap to your games without it; your DeepScore with each. */
+export function teamMakeup(games: HistoryGame[], me: string, classOf: (championId: number) => string | undefined) {
+  const all = mine(games, me);
+  if (!all.length) return null;
+  const mean = all.filter((x) => x.p.stats.win).length / all.length;
+  const tally = (side: "ally" | "enemy") => {
+    const m = new Map<string, { n: number; w: number }>();
+    for (const x of all) {
+      const cls = new Set<string>();
+      for (const q of x.g.participants) {
+        if (q.puuid === me || !q.championId || q.teamId === undefined) continue;
+        if ((side === "ally") !== (q.teamId === x.p.teamId)) continue;
+        const c = classOf(q.championId);
+        if (c) cls.add(c);
+      }
+      for (const c of cls) {
+        const t = m.get(c) ?? { n: 0, w: 0 };
+        t.n++;
+        if (x.p.stats.win) t.w++;
+        m.set(c, t);
+      }
+    }
+    const rows = [...m].map(([cls, t]) => {
+      const without = { n: all.length - t.n, w: all.filter((x) => x.p.stats.win).length - t.w };
+      return { cls, ...t, gap: without.n ? t.w / t.n - without.w / without.n : 0 };
+    });
+    const scores = personalScores(rows, mean);
+    return rows.map((r, i) => ({ ...r, deepScore: scores[i].deepScore, edge: scores[i].edge }));
+  };
+  return { allies: tally("ally"), enemies: tally("enemy") };
 }
