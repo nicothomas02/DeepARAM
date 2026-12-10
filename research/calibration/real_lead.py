@@ -13,9 +13,9 @@ else the shrunk scan), because counter items are bought into harder games and lo
 unshrunk binomial standard error, in points. Correlated, not causal: holders differ in more than the item.
 
 Writes web/src/data/item-real-lead.json: {"about", "patch", "prior", "champions": {champion id: {item id: [lead, se,
-games]}}}, legendaries with MIN_GAMES or more holder games.
+games]}}, "keys": {engine champion key: champion id}}, base item ids, legendaries with MIN_GAMES or more holder games.
 """
-import json, math, os
+import json, math, os, re
 
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PRIOR, MIN_GAMES = 400, 300
@@ -58,11 +58,14 @@ def build():
             o, by = off.get(str(base), (0.0, {}))
             lead = (p - wr) * 100 * g / (g + PRIOR) + by.get(cid, o)
             se = 100 * math.sqrt(max(p * (1 - p), 1e-6) / g)
-            row[xid] = [round(lead, 2), round(se, 2), g]
+            if str(base) not in row or row[str(base)][2] < g:  # Mayhem copies (120000 +) under the base id
+                row[str(base)] = [round(lead, 2), round(se, 2), g]
         if row:
             champions[cid] = row
+    ids = json.load(open(os.path.join(R, "web", "src", "data", "champion-ids.json")))
+    keys = {re.sub("[^a-z]", "", name.lower()): str(i) for name, i in ids.items() if str(i) in champions}
     return {"about": __doc__.split("\n\n")[2].replace("\n", " ") + " research/calibration/real_lead.py.",
-            "patch": patch, "prior": PRIOR, "champions": champions}
+            "patch": patch, "prior": PRIOR, "keys": keys, "champions": champions}
 
 
 if __name__ == "__main__":

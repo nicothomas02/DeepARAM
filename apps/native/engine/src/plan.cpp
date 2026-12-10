@@ -39,6 +39,24 @@ Each each(const Val& v) { return Each{v}; }
 // ---- small JS helpers ----
 /** itemId(it.icon) */
 double iid(const Val& it) { return item_id(it.get("icon")); }
+
+/** dataVeto: points by which the planned item's real lead must beat a counter swap's, past twice their combined error (TS DATA_VETO_MARGIN). */
+constexpr double DATA_VETO_MARGIN = 1;
+/** dataVeto (TS dataVeto): true when the champion's own real games clearly favour `planned` over the swap `id`
+ *  (item-real-lead.json: [lead pts, se, games] by base item id). */
+bool data_veto(const std::string& champ, double id, double planned) {
+  if (!rule("dataVeto")) return false;
+  static const Val v = data("item-real-lead");
+  const Val& keys = v.get("keys");
+  const std::string k = champ_key(champ);
+  const Val& cid = keys.get(k);
+  if (!cid.is_str()) return false;
+  const Val& row = v.get("champions").get(cid.str());
+  const Val& a = row.get(js::num_str(owned_id(planned)));
+  const Val& b = row.get(js::num_str(owned_id(id)));
+  if (!a.truthy() || !b.truthy()) return false;
+  return a.get(0).num() - b.get(0).num() > DATA_VETO_MARGIN + 2 * std::sqrt(a.get(1).num() * a.get(1).num() + b.get(1).num() * b.get(1).num());
+}
 /** String(v) */
 std::string sv(const Val& v) { return js::to_string(v); }
 bool same(const Val& a, const Val& b) { return js::strict_eq(a, b); }
@@ -2588,6 +2606,8 @@ void PlanRun::swap_list() {
       Ids by;
       for (const Val& a : each(it.get("augments"))) by.push_back(a.num());
       const Val r = target(id, claimed, isAug && !proven && !kit, by);
+      // dataVeto: a counter or kit swap gives way where the champion's own real games clearly favour what it replaces
+      if (!isAug && r.truthy() && data_veto(gchamp, id, iid(r))) { applied("dataVeto"); continue; }
       if (r.truthy()) claimed.add(r);
       swaps.push_back(Val::obj({{"item", it},
                                 {"replaces", r},
