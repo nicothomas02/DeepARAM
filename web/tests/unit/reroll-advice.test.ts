@@ -34,6 +34,38 @@ describe("reroll advice", () => {
   });
 
   it("the best card waits for the other cards' rerolls (rerollOrder)", () => {
+    // weakBestNow (below) calls this weak screen's best-card reroll at once; this test checks the order on its own
+    RULES.weakBestNow.on = false;
+    try {
+      rerollOrderCase();
+    } finally {
+      RULES.weakBestNow.on = true;
+    }
+  });
+
+  it("a best card below the average draw says Reroll at once, judged by score gap, not rank (weakBestNow, Nico 2026-12-10)", () => {
+    const ranked = rankAugments(picks, "Ashe", []);
+    // G9 (1.5) against a pool averaging about 4: the best card's reroll is called while the other two still have theirs
+    const weak = [209, 210, 211].map((id) => ranked.find((a) => a.id === id)!);
+    expect(rerollAdvice(picks, ranked, weak, [])!.cards).toEqual({ 209: "reroll", 210: "reroll", 211: "reroll" });
+    // G1 (5.5) sits above the average draw: it still waits for the others (rerollOrder)
+    const strong = [201, 210, 211].map((id) => ranked.find((a) => a.id === id)!);
+    expect(rerollAdvice(picks, ranked, strong, [])!.cards?.[201]).toBe("take");
+    // not on the last screen (three augments taken): the burn is free there and the order call stays as it was
+    const takenLast = [1004, 200, 201];
+    const rankedLast = rankAugments(picks, "Ashe", takenLast);
+    const last = [209, 210, 211].map((id) => rankedLast.find((a) => a.id === id)!);
+    expect(rerollAdvice(picks, rankedLast, last, takenLast)!.cards?.[209]).toBe("take");
+    // off: the best card says Take until the others used their rerolls
+    RULES.weakBestNow.on = false;
+    try {
+      expect(rerollAdvice(picks, ranked, weak, [])!.cards?.[209]).toBe("take");
+    } finally {
+      RULES.weakBestNow.on = true;
+    }
+  });
+
+  function rerollOrderCase() {
     const ranked = rankAugments(picks, "Ashe", []);
     // G9 (1.5) is the best of three weak cards: rerolling it is worth it, but only after the other two are rerolled
     const offered = [209, 210, 211].map((id) => ranked.find((a) => a.id === id)!);
@@ -52,7 +84,7 @@ describe("reroll advice", () => {
     } finally {
       RULES.rerollOrder.on = true;
     }
-  });
+  }
 
   it("a hacked Command Line screen: the upgraded first reroll goes on the weakest card (hackedWeakest, Nico 2026-11-29)", () => {
     const p = { ...picks, augments: { ...picks.augments, ...Object.fromEntries(Array.from({ length: 6 }, (_, n) => [String(400 + n), [`P${n}`, "prismatic"]])) },

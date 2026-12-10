@@ -7,8 +7,10 @@ name: Simulator patch data
 # make test, the browser WASM, the Simulator tests (fight snapshots re-pinned, as every patch does), then a push to
 # main. Patch-change alerts (Nico 2026-11-30): every champion's page builds on the old and the new patch's numbers,
 # listing champions whose simulated best build flipped (research/patch-alerts/latest.md; the daily website run tells
-# Nico). Tuning, accuracy checks, best builds, replays and simulator/data/tuned_patch.txt stay with the daily run's
-# part B, which still sees tuned_patch.txt behind the live patch and finishes the job.
+# Nico). New augments AramHex has no games with yet get projected leads (simulator/tools/project_new_augments.py ->
+# data/estimates/augment_projected.json, the site's Projected DeepScore). Tuning, accuracy checks, best builds,
+# replays and simulator/data/tuned_patch.txt stay with the daily run's part B, which still sees tuned_patch.txt behind
+# the live patch and finishes the job.
 on:
   workflow_run:
     workflows: ["Patch day"]
@@ -111,6 +113,10 @@ jobs:
           python3 simulator/tools/patch_alerts.py "$RUNNER_TEMP/feeds" --patch "${{ steps.fresh.outputs.live }}" \
             --before "$RUNNER_TEMP/before-data" --before-patch "$(cat "$RUNNER_TEMP/before-patch.txt")" --procs 4
           cat research/patch-alerts/latest.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Projected leads for new augments with no real games yet (the site's Projected DeepScore)
+        if: steps.fresh.outputs.run == 'true'
+        continue-on-error: true   # without it the site falls back to its grade prior for those augments
+        run: python3 simulator/tools/project_new_augments.py --workers 4
       - name: Push to main
         if: steps.fresh.outputs.run == 'true'
         run: |
@@ -118,7 +124,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add simulator/data data/wiki/mayhem_modifiers.json champions/modifiers.js simulator/viewer tests/simulator
-          git add research/patch-alerts 2>/dev/null || true
+          git add research/patch-alerts data/estimates/augment_projected.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "Nothing changed"
           else

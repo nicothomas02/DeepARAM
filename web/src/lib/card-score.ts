@@ -165,7 +165,20 @@ export function augmentPrior(lists: Record<string, LeadRow[]>): AugmentPrior {
     }
   const tau2 = trueSpread(raw.map((r) => r.mu), raw.map((r) => r.mv));
   const out = new Map(raw.map((r) => [r.key, (tau2 / (tau2 + r.mv)) * r.mu]));
-  return (champion, id) => out.get(`${champion}:${id}`) ?? 0;
+  // A champion without games for an augment (a patch's new augment, projectedLead) leans on every champion that has
+  // them, shrunk the same way; an augment no champion has games with yet stays at 0.
+  const all = new Map([...sum].map(([id, s]) => [id, (tau2 / (tau2 + 1 / s.w)) * (s.wx / s.w)]));
+  return (champion, id) => out.get(`${champion}:${id}`) ?? all.get(id) ?? 0;
+}
+
+/** A projected lead (patch day, 2026-12-10) for an augment with no games on this champion yet, on priorLeads' scale,
+ *  so a new augment gets a Projected DeepScore while the rest of the list keeps its real-games ranking: the
+ *  simulator's lead for it (`sim`, win-rate fraction; data/estimates/augment_projected.json), else how it leads on the
+ *  champions that have games with it (`mu`), times the fit's carry-over. Null when neither backs a projection (an
+ *  augment the simulator can't model yet, King Me on 16.24): the page shows it unscored. */
+export function projectedLead(mu: number, sim: number | undefined, fit: Fit): number | null {
+  if (typeof sim === "number") return fit.b * sim;
+  return mu ? fit.b * mu : null;
 }
 
 /** Each augment's score on this champion, as a win-rate lead (fraction): the lead shrunk toward the prior `mu`, times

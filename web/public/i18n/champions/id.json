@@ -486,5 +486,7 @@
  "Allied tanks": "Tank sekutu",
  "Allied supports": "Support sekutu",
  "Allied mages": "Mage sekutu",
- "{n}×+ as likely": "{n}×+ lebih mungkin"
+ "{n}×+ as likely": "{n}×+ lebih mungkin",
+ "New augment: no games with it on this champion yet, so its DeepScore is projected.": "Augment baru: belum ada game dengannya pada champion ini, jadi DeepScore-nya diproyeksikan.",
+ "New augment: no games with it on this champion yet, and no projection.": "Augment baru: belum ada game dengannya pada champion ini, dan belum ada proyeksi."
 }

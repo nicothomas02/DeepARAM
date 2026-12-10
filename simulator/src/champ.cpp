@@ -1684,7 +1684,7 @@ private:
     std::vector<std::pair<double, Veil>> laterVeils_;  // delayed states (Taric's star): when, which state
     std::array<double, 4> castAt_{{-1e9, -1e9, -1e9, -1e9}};  // when Q, W, E and R were last cast
     size_t pressCast_ = static_cast<size_t>(-1);  // an ability pressed for low Health whose hit is still to land
-    double msDiffAmp_ = 0, hsp_ = 1, hspStat_ = 0, healAmp_ = 1, cdr_ = 0, incomingMult_ = 1, shrink_ = 0, rWindowAmp_ = 0, openAmp_ = 0, openFor_ = 0;
+    double msDiffAmp_ = 0, hsp_ = 1, hspStat_ = 0, healAmp_ = 1, cdr_ = 0, incomingMult_ = 1, shrink_ = 0, rWindowAmp_ = 0, openAmp_ = 0, openFor_ = 0, zoneAmp_ = 0, zoneFor_ = 0;
     double rInvulnReady_ = 0, rBuffReady_ = 0, rRefreshReady_ = 0, rAwakenReady_ = 0, rWindowReady_ = 0, rCcReady_ = 0;
     double rUnstopReady_ = 0, rReductionReady_ = 0, rVampUntil_ = -1, takedownVampUntil_ = -1, rBasicAhUntil_ = -1, rWindowUntil_ = -1;
     double reductionUntil_ = -1, firstHitAt_ = -1, lowHealReady_ = 0, nextInvuln_ = 1e18, reviveFrac_ = 0;
@@ -2384,6 +2384,8 @@ private:
         rWindowTrue_ = FX("r_window_true") > 0;
         openAmp_ = FX("open_amp");
         openFor_ = FX("open_duration");
+        zoneAmp_ = FX("zone_amp");
+        zoneFor_ = FX("zone_duration");
         noUlt_ = FX("no_ult") > 0;
         ultOnlyHaste_ = FX("ult_only_haste") > 0;
         if (FX("invuln_every") > 0) nextInvuln_ = FX("invuln_first");
@@ -4316,6 +4318,7 @@ private:
         if (t_ < rWindowUntil_ && !rWindowTrue_) raw *= 1.0 + rWindowAmp_;  // Surge Field
         if (extAmp_ != 0) raw *= 1.0 + extAmp_;  // a teammate's damage buff (5v5)
         if (openAmp_ > 0 && t_ < firstHitAt_ + openFor_) raw *= 1.0 + openAmp_;  // First Strike
+        if (zoneAmp_ > 0 && inZone()) raw *= 1.0 + zoneAmp_;  // Surge Field's missiles
         raw *= itemDamageMult(*target, type, src, physicalAttack);
         if (t_ < target->vulnUntil) raw *= 1.0 + target->vulnAmp;  // Imperial Mandate's Vulnerable mark
         if (FX("soul_rate") > 0)  // Echoes of Helia: Soul Charges from pre-mitigation damage, up to the cap
@@ -6044,6 +6047,9 @@ private:
 
     // Ability haste on one ability: the build's, plus haste for that slot, dashes or the
     // augment on it; Ult Bot puts all of it (half again) on the ultimate.
+    // Surge Field: a summoner-spell zone cast as the fight opens (zone_duration seconds from the first hit; before it
+    // counts too, the cast being the engage). Its cooldown starts when the zone ends, so it's up once per fight.
+    bool inZone() const { return firstHitAt_ < 0 || t_ < firstHitAt_ + zoneFor_; }
     double hasteFor(const Ability& a) const {
         // One Hit Wonder: the chosen ability ignores general ability haste (its own slot's haste still counts)
         bool noGeneral = false;
@@ -6057,6 +6063,7 @@ private:
         for (const auto& bd : bound_)
             if (bd.idx < ch_.abilities.size() && &ch_.abilities[bd.idx] == &a) h += get(*bd.fx, "spell_ah");
         if (a.slot != 'R' && t_ < rBasicAhUntil_) h += FX("r_basic_ah");
+        if (a.slot != 'R' && zoneFor_ > 0 && inZone()) h += FX("zone_basic_ah");  // Surge Field's Basic Ability Haste
         if (ultOnlyHaste_) h = a.slot == 'R' ? 1.5 * h : 0.0;
         return h;
     }
