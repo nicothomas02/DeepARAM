@@ -319,6 +319,12 @@ SPEC = {
                    "other enemy; damage capped at 6 blinks' worth and on-hit at 50% (League wiki); untargetable and "
                    "unable to act while it lasts. Cooldown 76.5 s (game file) with the Mayhem aura's summoner spell "
                    "haste = 45 s (wiki). ASSUMPTIONS: the blinks land at once; the cap is spread evenly over the blinks"},
+    2129: {"spell_bind": "terrain", "effects": {"terrain_": calc("TickDamage", 4), "terrain_ult_mult": 3, "terrain_radius": 300,
+                                                "spell_ah": 40},
+           "confidence": "approx",
+           "note": "on the ability that raises terrain (Trait_CreateTerrain): enemies near the terrain take TickDamage x 4 "
+                   "(20-180 + 20% AP, wiki), x3 on an ultimate; ASSUMPTIONS: every enemy within 300 of where it's cast takes "
+                   "all 4 ticks, and 40 of its 20-60 ability haste (AHMin, AHMax)"},
     2073: {"spell_bind": "any", "effects": {"spell_vamp": dv("Lifesteal")}},
     2076: {"stats": {"armor": 40, "mr": 40}, "note": "20 + about 20 from stacks assumed"},
     2077: {"spell_bind": "cc", "effects": {"trig_on": IMMOBILIZE, "trig_bound": 1, "trig_type": MAGIC, "trig_": calc("Damage"),
@@ -639,5 +645,5 @@ NOT_MODELED = {
                                        2095, 2128, 12317, 1343, 1313, 1391, 2089, 2095, 2128, 1338, 1340, 1411, 1317, 1341, 2001],
     "dying, reviving or takedowns": [3121, 1326, 2026, 2031, 2032, 1400],
     "movement or brush": [1073, 1105, 2042, 2043, 2119, 2125, 1070, 1316, 1405, 2042],
-    "abilities the simulator can't tell apart": [1154, 2055, 2064, 2078, 2096, 2126, 2129, 2148],
+    "abilities the simulator can't tell apart": [1154, 2055, 2064, 2078, 2096, 2126, 2148],
 }

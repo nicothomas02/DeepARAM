@@ -1943,7 +1943,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "creates_terrain": true
     },
     {
      "slot": "E",
@@ -3652,6 +3653,7 @@
      "notes": [
       "hand override: Replay only: Emperor's Divide raises a wall of 8 soldiers 950 wide for 5 s at rank 3 (6/7/8 soldiers, 750/850/950 wide; League wiki), drawn where the charge stops (575 forward from 175 behind Azir)."
      ],
+     "creates_terrain": true,
      "soldier_wall": {
       "count": 8,
       "width": 950,
@@ -13588,7 +13590,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Cataclysm leaps Jarvan onto the target"
-     ]
+     ],
+     "creates_terrain": true
     }
    ],
    "passives": [
@@ -25614,7 +25617,8 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "creates_terrain": true
     },
     {
      "slot": "W",
@@ -34655,7 +34659,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "creates_terrain": true
     }
    ],
    "parse_quality": "good",
@@ -36088,7 +36093,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "creates_terrain": true
     },
     {
      "slot": "R",

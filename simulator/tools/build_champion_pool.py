@@ -1467,6 +1467,10 @@ def main():
             if any("Trait_AttackBuff_Duration" in ((v.get("mSpell") or {}).get("mSpellTags") or [])
                    for k, v in bin_data.items() if isinstance(v, dict) and (k == path or k.startswith(box))):
                 abilities[-1]["attack_buff_duration"] = True
+            # Trait_CreateTerrain: the ability raises terrain (Trundle E, Jarvan IV R, Anivia W...): Terrain'd goes on it.
+            if any("Trait_CreateTerrain" in ((v.get("mSpell") or {}).get("mSpellTags") or [])
+                   for k, v in bin_data.items() if isinstance(v, dict) and (k == path or k.startswith(box))):
+                abilities[-1]["creates_terrain"] = True
         if any(a["cooldown"] <= 0 for a in abilities):
             # A few abilities keep their cooldown outside the spell record; the client's champion data has it.
             for a, sp in zip(abilities, c["spells"]):

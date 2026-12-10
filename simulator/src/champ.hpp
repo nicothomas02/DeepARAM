@@ -108,6 +108,7 @@ struct Ability {
     double lock = 0;            // seconds a channel keeps the caster busy after it fires
     double castFromAttack = 0;  // > 0: the cast time is this share of the attack wind-up
     bool attackReset = false;   // the next attack can start as soon as it's cast
+    bool createsTerrain = false;  // the game's Trait_CreateTerrain: raises terrain (Terrain'd goes on it)
     bool attackBuffDuration = false;  // the game's Trait_AttackBuff_Duration: attacks empowered for a while (Pin Cushion)
     double noCritFlat = 0;            // flat damage per cast its crits don't multiply (Yasuo's Q: only the AD part crits)
     bool needsAirborne = false;       // cast only on an airborne (knocked-up) target (Yasuo's Last Breath)
@@ -115,6 +116,7 @@ struct Ability {
     int ccEvery = 1;                  // its crowd control only on every this many casts (Yasuo's and Yone's third Q)
     int castEveryAttacks = 0;         // > 0: every this many basic attacks one is this ability's cast (Zeri Q woven with passive attacks)
     bool nailOnly = false;            // kept only for Pin Cushion (no other modelled effect): never cast without it
+    bool terrainOnly = false;         // a wall with no other modelled effect (Anivia W): cast only for Terrain'd
     // Crowd control it puts on enemies it hits: stun, root, knockup, slow... ("" for none).
     std::string cc;
     double ccDuration = 0, ccSlow = 0;

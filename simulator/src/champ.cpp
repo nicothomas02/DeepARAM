@@ -279,6 +279,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ab.castFromAttack = a["cast_from_attack"].asNumber(0);
         ab.attackReset = a["attack_reset"].asBool(false);
         ab.attackBuffDuration = a["attack_buff_duration"].asBool(false);
+        ab.createsTerrain = a["creates_terrain"].asBool(false);
         ab.castEveryAttacks = static_cast<int>(a["cast_every_attacks"].asNumber(0));
         ab.ccEvery = std::max(1, static_cast<int>(a["cc_every"].asNumber(1)));
         ab.needsAirborne = a["needs_airborne"].asBool(false);
@@ -555,6 +556,8 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
             ab.geo.selfBuff = true;
             ab.geo.range = k.attackRange;
         }
+        // A wall with no other modelled effect (Anivia W): kept only for Terrain'd, never cast without it.
+        if (!keep && !variant && ab.createsTerrain) ab.terrainOnly = keep = true;
         return ab;
     };
     for (const auto& a : c["abilities"].arr) {
@@ -2286,9 +2289,13 @@ private:
             if (a.placeholder) readyAt_[i] = 1e18;
             if (a.refundOnly && FX("archmage") <= 0) readyAt_[i] = 1e18;
             if (a.nailOnly && static_cast<int>(i) != nailSlot_) readyAt_[i] = 1e18;
+            if (a.terrainOnly) readyAt_[i] = 1e18;  // opened below when Terrain'd binds it
             if (a.slot == 'R' && (!rUp_ || noUlt_)) readyAt_[i] = 1e18;
         }
-        for (auto& bd : bound_) bd.idx = bindAbility(bd.kind);
+        for (auto& bd : bound_) {
+            bd.idx = bindAbility(bd.kind);
+            if (bd.kind == "terrain" && bd.idx < ch_.abilities.size() && ch_.abilities[bd.idx].terrainOnly) readyAt_[bd.idx] = 0;
+        }
         if (rules_.comboOrder > 0.5 && !ch_.combo.empty())
             for (auto& [d, i] : byDamage) {
                 const auto pos = ch_.combo.find(ch_.abilities[i].slot);
@@ -2306,7 +2313,12 @@ private:
         double bestV = -1;
         for (size_t i = 0; i < ch_.abilities.size(); ++i) {
             const Ability& a = ch_.abilities[i];
-            if ((a.slot == 'R') != (kind == "ult") || a.aura || a.onhitEvery > 0 || a.placeholder || a.nailOnly) continue;
+            // Terrain'd: the ability that raises terrain, ultimate or not (the game's Trait_CreateTerrain).
+            if (kind == "terrain") {
+                if (!a.createsTerrain || a.placeholder) continue;
+                return i;
+            }
+            if ((a.slot == 'R') != (kind == "ult") || a.aura || a.onhitEvery > 0 || a.placeholder || a.nailOnly || a.terrainOnly) continue;
             const Geometry& g = a.geo;
             const bool ok = kind == "any" || kind == "ult" ? !a.hits.empty()
                             : kind == "aoe"     ? !a.hits.empty() && (g.shape == Shape::Circle || g.shape == Shape::Cone)
@@ -4631,6 +4643,16 @@ private:
             spellVamp += get(f, "spell_vamp");
             fear = std::max(fear, std::min(get(f, "spell_fear"), a.cooldown / 20.0));
             fearRadius = std::max(fearRadius, get(f, "spell_fear_radius"));
+        }
+        // Terrain'd: the terrain this ability raises burns the enemies near it (TickDamage x 4 ticks, x3 on an
+        // ultimate; League wiki, game file). ASSUMPTIONS: the enemies within terrain_radius of where it's cast take
+        // every tick.
+        for (const auto& bd : bound_) {
+            if (bd.idx != idx || get(*bd.fx, "terrain_radius") <= 0) continue;
+            const Bag& f = *bd.fx;
+            const double mult = a.slot == 'R' ? get(f, "terrain_ult_mult", 1) : 1.0;
+            for (Enemy* o : near(shot.aim, get(f, "terrain_radius")))
+                if (o->alive) deal(o, amountOf(f, "terrain_", o) * mult, DamageType::Magic, SrcItems);
         }
         if (a.spinning) spellAmp += get(fx_, a.slot == 'R' ? "spin_amp_r" : "spin_amp");  // Spin To Win
         if (a.slot == 'R' && riseCast_) spellAmp *= detmath::powi(1 + FX("rise_amp"), riseCount_);  // RISE recast
