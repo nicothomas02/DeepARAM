@@ -303,6 +303,12 @@ fn fake_screen() -> Option<Vec<Line>> {
 /// so the companion learns the pick without a tap (Nico 2026-11-24: no taps in game). Gives (down now, pressed since
 /// the last call, x, y): the second catches a click between two samples (augtrack::Button). Only the click watcher
 /// may call it, since asking takes that bit; anything else that only needs the pointer uses `pointer_at`.
+///
+/// That bit is shared by every program that asks, so a quick click another program asked about first was lost: the
+/// reader started beside the app polls the same button (Senna 2026-12-09, round 2: the reader logged the pick on Urf's
+/// Champion, the app saw no click and the round stayed unknown; 13 of 18 unknown rounds since Dec 6 had no pick click
+/// logged). Windows' raw input (the same input API games and OBS read, not a hook) also counts every press, to this
+/// process alone, so "pressed since" no longer depends on who asked first.
 #[cfg(windows)]
 pub fn mouse() -> Option<(bool, bool, i32, i32)> {
     win::mouse()
@@ -373,6 +379,9 @@ pub fn available() -> bool {
 #[cfg(windows)]
 mod win {
     use std::cell::RefCell;
+    use std::mem::size_of;
+    use std::sync::atomic::{AtomicU32, AtomicU64, Ordering};
+    use std::sync::Once;
 
     use windows::{
         core::w,
@@ -390,10 +399,16 @@ mod win {
             Storage::Xps::{PrintWindow, PRINT_WINDOW_FLAGS, PW_CLIENTONLY},
             System::WinRT::{RoInitialize, RO_INIT_MULTITHREADED},
             UI::{
-                Input::KeyboardAndMouse::{GetAsyncKeyState, VK_LBUTTON, VK_TAB},
+                Input::{
+                    GetRawInputData,
+                    KeyboardAndMouse::{GetAsyncKeyState, VK_LBUTTON, VK_TAB},
+                    RegisterRawInputDevices, HRAWINPUT, RAWINPUT, RAWINPUTDEVICE, RAWINPUTHEADER, RIDEV_INPUTSINK,
+                    RID_INPUT, RIM_TYPEMOUSE,
+                },
                 WindowsAndMessaging::{
-                    FindWindowW, GetAncestor, GetClientRect, GetCursorPos, GetForegroundWindow, IsIconic,
-                    WindowFromPoint, GA_ROOT,
+                    CreateWindowExW, DispatchMessageW, FindWindowW, GetAncestor, GetClientRect, GetCursorPos,
+                    GetForegroundWindow, GetMessageW, IsIconic, WindowFromPoint, GA_ROOT, HWND_MESSAGE, MSG,
+                    RI_MOUSE_LEFT_BUTTON_DOWN, WINDOW_EX_STYLE, WINDOW_STYLE, WM_INPUT,
                 },
             },
         },
@@ -429,12 +444,81 @@ mod win {
     }
 
     pub fn mouse() -> Option<(bool, bool, i32, i32)> {
+        RAW_START.call_once(|| {
+            std::thread::spawn(raw_clicks);
+        });
         unsafe {
             let mut at = POINT::default();
             GetCursorPos(&mut at).ok()?;
             // The high bit: the button is down right now. The low bit: it was pressed since the last call.
             let st = GetAsyncKeyState(i32::from(VK_LBUTTON.0)) as u16;
-            Some((st & 0x8000 != 0, st & 1 != 0, at.x, at.y))
+            // a press raw input saw since the last call, and where the pointer was then (it may have moved on)
+            let raw = RAW_DOWNS.swap(0, Ordering::Relaxed) > 0;
+            if raw {
+                let p = RAW_AT.load(Ordering::Relaxed);
+                at = POINT { x: (p >> 32) as i32, y: p as i32 };
+            }
+            Some((st & 0x8000 != 0, st & 1 != 0 || raw, at.x, at.y))
+        }
+    }
+
+    static RAW_START: Once = Once::new();
+    /// Left-button presses raw input delivered since the click watcher last asked
+    static RAW_DOWNS: AtomicU32 = AtomicU32::new(0);
+    /// The pointer at the newest of those presses: x in the high 32 bits, y in the low
+    static RAW_AT: AtomicU64 = AtomicU64::new(0);
+
+    /// Receives the mouse's raw input on a hidden message-only window, in the background too (RIDEV_INPUTSINK), and
+    /// counts left-button presses. Reads only: nothing is hooked, blocked or sent. If any step fails the watcher keeps
+    /// working on GetAsyncKeyState alone, as before.
+    fn raw_clicks() {
+        unsafe {
+            let Ok(hwnd) = CreateWindowExW(
+                WINDOW_EX_STYLE::default(),
+                w!("STATIC"),
+                w!("DeepARAM clicks"),
+                WINDOW_STYLE::default(),
+                0,
+                0,
+                0,
+                0,
+                Some(HWND_MESSAGE),
+                None,
+                None,
+                None,
+            ) else {
+                return;
+            };
+            let mouse = RAWINPUTDEVICE { usUsagePage: 0x01, usUsage: 0x02, dwFlags: RIDEV_INPUTSINK, hwndTarget: hwnd };
+            if RegisterRawInputDevices(&[mouse], size_of::<RAWINPUTDEVICE>() as u32).is_err() {
+                return;
+            }
+            let mut msg = MSG::default();
+            while GetMessageW(&mut msg, None, 0, 0).as_bool() {
+                if msg.message == WM_INPUT {
+                    let mut input = RAWINPUT::default();
+                    let mut size = size_of::<RAWINPUT>() as u32;
+                    let got = GetRawInputData(
+                        HRAWINPUT(msg.lParam.0 as _),
+                        RID_INPUT,
+                        Some((&raw mut input).cast()),
+                        &mut size,
+                        size_of::<RAWINPUTHEADER>() as u32,
+                    );
+                    if got != u32::MAX
+                        && input.header.dwType == RIM_TYPEMOUSE.0
+                        && u32::from(input.data.mouse.Anonymous.Anonymous.usButtonFlags) & RI_MOUSE_LEFT_BUTTON_DOWN
+                            != 0
+                    {
+                        let mut at = POINT::default();
+                        if GetCursorPos(&mut at).is_ok() {
+                            RAW_AT.store((u64::from(at.x as u32) << 32) | u64::from(at.y as u32), Ordering::Relaxed);
+                        }
+                        RAW_DOWNS.fetch_add(1, Ordering::Relaxed);
+                    }
+                }
+                DispatchMessageW(&msg);
+            }
         }
     }
 
