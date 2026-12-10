@@ -98,8 +98,14 @@ describe("per-champion engine inputs", () => {
         // Gauntlet holders build Infinity Edge, 48% without it, so it takes Maw of Malmortius's place; 2026-12-05)
         if (r.rules.includes("jgCrit")) {
           const jg = run([1048]);
-          const undo = new Map(jg.swaps.filter((s) => s.kind === "augment" && s.replaces).map((s) => [itemId(s.item.icon), itemId(s.replaces!.icon)]));
-          expect(ids(jg.path).map((i) => undo.get(i) ?? i), `${alias} tab ${tab} with Jeweled Gauntlet`).toEqual(cardPath(core));
+          // A swap takes the slot its buyers usually buy it in (swapsInPath, Nico 2026-11-28), so it can sit ahead of the
+          // item it replaces: the card's other items keep the card's order, and the swaps replace exactly the items they
+          // name (2026-12-08 data: Bard's crit tab, Infinity Edge in 5th ahead of Blade of the Ruined King for 6th Lich Bane).
+          const sw = jg.swaps.filter((s) => s.kind === "augment" && s.replaces).map((s) => [itemId(s.item.icon), itemId(s.replaces!.icon)] as const);
+          const added = new Set(sw.map(([i]) => i)), gone = new Set(sw.map(([, r]) => r)), cardIds = cardPath(core);
+          expect(ids(jg.path).filter((i) => !added.has(i)), `${alias} tab ${tab} with Jeweled Gauntlet`).toEqual(cardIds.filter((i) => !gone.has(i)));
+          expect(cardIds.filter((i) => gone.has(i)).length, `${alias} tab ${tab}: every swap replaces a card item`).toBe(gone.size);
+          expect(ids(jg.path).filter((i) => added.has(i)).length, `${alias} tab ${tab}: every swap is in the path`).toBe(added.size);
         }
         else expect(ids(r.path), `${alias} tab ${tab}`).toEqual(cardPath(core));
         tabs++;
