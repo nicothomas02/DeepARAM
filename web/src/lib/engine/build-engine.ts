@@ -2138,8 +2138,8 @@ export function enemyStats(enemies: Enemy[], level = 18): { got: number[]; usual
 
 const PEN_DATA = penBreakpointData as unknown as { typical: { mr: number[]; armor: number[] }; champions: Record<string, Record<string, (number | null)[]>> };
 const PEN_BP = PEN_DATA.champions;
-/** dataVeto: the champion's real win lead per item (item-real-lead.json), [lead pts, se, games] by base item id. */
-const REAL_LEAD = realLeadData as unknown as { keys: Record<string, string>; champions: Record<string, Record<string, [number, number, number]>> };
+/** dataVeto: the champion's real win lead per item (item-real-lead.json), [lead pts, se] by base item id. */
+const REAL_LEAD = realLeadData as unknown as { keys: Record<string, string>; champions: Record<string, Record<string, [number, number]>> };
 /** Points by which the planned item's real lead must beat a counter swap's, past twice their combined error. */
 export const DATA_VETO_MARGIN = 1;
 /** dataVeto: true when the champion's own real games clearly favour `planned` over the swap `id` (rule text). */

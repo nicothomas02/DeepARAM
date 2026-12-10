@@ -43,7 +43,7 @@ double iid(const Val& it) { return item_id(it.get("icon")); }
 /** dataVeto: points by which the planned item's real lead must beat a counter swap's, past twice their combined error (TS DATA_VETO_MARGIN). */
 constexpr double DATA_VETO_MARGIN = 1;
 /** dataVeto (TS dataVeto): true when the champion's own real games clearly favour `planned` over the swap `id`
- *  (item-real-lead.json: [lead pts, se, games] by base item id). */
+ *  (item-real-lead.json: [lead pts, se] by base item id). */
 bool data_veto(const std::string& champ, double id, double planned) {
   if (!rule("dataVeto")) return false;
   static const Val v = data("item-real-lead");
