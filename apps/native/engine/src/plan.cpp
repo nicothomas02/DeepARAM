@@ -559,9 +559,13 @@ struct PlanRun {
     if (noMana && has_str(t, "mana")) return false;
     if (melee && has_str(t, "ranged")) return false;
     // augmentRealGate (3): where the champion's real games have a row for the item, they decide (not with a converter held)
-    if (rule("augmentRealGate") && realOk) {
+    if (rule("augmentRealGate") && realOk && !picked.get("style").truthy()) {
       bool conv = false;
       for (double a : taken) if (TO_AP.has(a) || TO_AD.has(a) || CONVERTERS().get(a).truthy()) { conv = true; break; }
+      // nor for an augment's confirmed pair item (Steel Your Heart -> Heartsteel): the augment is why it's bought
+      for (const Val& x : each(AUGMENT_ITEMS()))
+        if (x.get("rate").num() >= KIT_PAIR_RATE && x.get("rate").num() - x.get("base").num() >= KIT_PAIR_LIFT && taken_has(x.get("augment")) &&
+            owned_id(x.get("item").num()) == owned_id(i)) { conv = true; break; }
       if (!conv) {
         const auto r = item_score(gkey, i);
         if (r) return r->first + 2 * r->second >= 0;
@@ -1595,7 +1599,7 @@ void PlanRun::converters() {
       // simConverterSlot: for the augments Nico chose to time by the simulator, its slot (past the noise bar) counts as early
       if (rule("simConverterSlot") && (a == ADAPT || a == NO_MANA_NO_PROBLEM) && conv_pays(a, i).is_num()) { applied("simConverterSlot"); return true; }
       // augmentRealGate (2): a lean-in augment's item that clearly leads the planned next item in real games
-      if (!CONVERTERS().get(a).truthy() && baseNext >= 0 && real_clearly_better(gkey, i, baseNext)) { applied("augmentRealGate"); return true; }
+      if (!CONVERTERS().get(a).truthy() && baseNext >= 0 && !picked.get("style").truthy() && real_clearly_better(gkey, i, baseNext)) { applied("augmentRealGate"); return true; }
       return false;
     };
     // converterTiming: only an item the simulator says the augment re-prices on this champion (no row: as before)
@@ -2067,7 +2071,7 @@ void PlanRun::next_timing() {
     bool byPull = softTimed.has(moved);
     for (const auto& r : rushed) if (!r.sim && !UPGRADES().find(r.by) && iid(r.item) == iid(moved)) { byPull = true; break; }
     const double idx = ref_index(next, nextBase0);
-    if (byPull && idx > 0 && real_clearly_better(gkey, iid(nextBase0), iid(moved))) {
+    if (byPull && idx > 0 && !picked.get("style").truthy() && real_clearly_better(gkey, iid(nextBase0), iid(moved))) {
       Arr n2{nextBase0};
       for (size_t i = 0; i < next.size(); ++i) if (static_cast<double>(i) != idx) n2.push_back(next[i]);
       next = std::move(n2);
@@ -2341,6 +2345,16 @@ void PlanRun::role_pairs() {
   for (size_t j = 0; j < path.size(); ++j) {
     const Val it = path[j];
     if (is_owned(it) || !legend_ok(it)) continue;
+    // an item a held augment quests for or upgrades stays (the augment is why it's there)
+    const double id0 = owned_id(iid(it));
+    bool held = false;
+    for (double a : taken) {
+      const Ids* q = quest_items(a);
+      const Ids* up = UPGRADES().find(a);
+      const auto qr = quest_reward(a);
+      if ((q && includes(*q, id0)) || (up && includes(*up, id0)) || (qr && *qr == id0)) { held = true; break; }
+    }
+    if (held) continue;
     bool paired = false;
     for (size_t n = 0; n < path.size(); ++n) if (n != j && (n < j || is_owned(path[n])) && pairs(path[n], it)) { paired = true; break; }
     if (!paired) continue;
