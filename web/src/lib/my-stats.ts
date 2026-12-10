@@ -2,6 +2,7 @@
 // every champion played, and one champion's own games, augments and items. No data imports, so it runs in the browser.
 
 import { grade, lowerBound, type Graded } from "./deepscore";
+import { setOf } from "./sets";
 
 export type MyStats = {
   win: boolean;
@@ -9,9 +10,22 @@ export type MyStats = {
   deaths: number;
   assists: number;
   totalDamageDealtToChampions: number;
+  totalDamageTaken?: number;
+  totalHeal?: number;
+  largestKillingSpree?: number;
+  pentaKills?: number;
+  quadraKills?: number;
 } & Partial<Record<`playerAugment${1 | 2 | 3 | 4 | 5 | 6}` | `item${0 | 1 | 2 | 3 | 4 | 5 | 6}`, number>>;
-export type Me = { championId: number; stats: MyStats };
-export type HistoryGame = { gameId?: number; gameCreation: number; gameDuration: number; participants: ({ puuid?: string } & Partial<Me>)[] };
+export type Me = { championId: number; teamId?: number; stats: MyStats };
+export type HistoryGame = {
+  gameId?: number;
+  gameCreation: number;
+  gameDuration: number;
+  gameVersion?: string;
+  /** [seconds, x, y, killer participantId, victim participantId] for every champion kill (from the game's timeline). */
+  killMap?: number[][];
+  participants: ({ puuid?: string; participantId?: number } & Partial<Me>)[];
+};
 type Mine = { g: HistoryGame; p: Me };
 
 /** Pseudo-games pulling each pick toward the player's own average before it's scored, so a 2-0 champion doesn't
@@ -72,7 +86,7 @@ export function summary(games: HistoryGame[], me: string, alias: (id: number) =>
       .slice()
       .sort(newestFirst)
       .slice(0, recent)
-      .map((x) => ({ win: x.p.stats.win, champ: alias(x.p.championId) ?? "" })),
+      .map((x) => ({ id: x.g.gameId ?? x.g.gameCreation, win: x.p.stats.win, champ: alias(x.p.championId) ?? "" })),
     champions: rows.map((c, i) => ({ ...c, deepScore: scores[i].deepScore, edge: scores[i].edge })),
   };
 }
@@ -136,4 +150,810 @@ export function championStats(games: HistoryGame[], me: string, championId: numb
       items: items(x),
     })),
   };
+}
+
+// ---------- players you played with ----------
+// Only from the player's own saved games: each game keeps its teammates' Riot IDs and a few of their stats
+// (lib/match-history.ts). Nothing is looked up about anyone (no Riot API, no other accounts), so a teammate's
+// "page" is only the games you played together.
+
+/** A teammate as a saved game keeps them. */
+type MateRow = { championId?: number; teamId?: number; puuid?: string; riotIdGameName?: string; riotIdTagline?: string; stats?: Partial<MyStats> };
+
+/** The key a teammate is grouped by: their Riot ID, lower case (Riot IDs aren't case-sensitive). Null for none. */
+export function allyKey(name?: string, tag?: string): string | null {
+  const n = (name ?? "").trim();
+  if (!n) return null;
+  return `${n}#${(tag ?? "").trim()}`.toLowerCase();
+}
+
+type Together = { g: HistoryGame; p: Me; m: MateRow };
+
+/** Every game with a teammate, newest first, grouped by teammate. */
+function togetherByAlly(games: HistoryGame[], me: string) {
+  const out = new Map<string, { name: string; list: Together[] }>();
+  for (const x of mine(games, me).sort(newestFirst)) {
+    for (const m of x.g.participants as MateRow[]) {
+      if (m.puuid === me || (x.p.teamId !== undefined && m.teamId !== x.p.teamId)) continue;
+      const key = allyKey(m.riotIdGameName, m.riotIdTagline);
+      if (!key) continue;
+      const a = out.get(key) ?? { name: m.riotIdTagline ? `${m.riotIdGameName}#${m.riotIdTagline}` : m.riotIdGameName!, list: [] };
+      a.list.push({ ...x, m });
+      out.set(key, a);
+    }
+  }
+  return out;
+}
+
+const theirKda = (list: Together[]) =>
+  (list.reduce((s, x) => s + (x.m.stats?.kills ?? 0) + (x.m.stats?.assists ?? 0), 0)) / Math.max(1, list.reduce((s, x) => s + (x.m.stats?.deaths ?? 0), 0));
+
+/** The teammates you played with at least `min` times: games and record together, your DeepScore together (each ally
+ *  against your other allies, starting from your win rate with them and trusting few games less), their KDA and
+ *  damage, the champions they played most, and how many other players you met fewer times. */
+export function allies(games: HistoryGame[], me: string, min = 2) {
+  const all = mine(games, me);
+  if (!all.length) return null;
+  const mean = all.filter((x) => x.p.stats.win).length / all.length;
+  const groups = [...togetherByAlly(games, me)];
+  const rows = groups
+    .filter(([, a]) => a.list.length >= min)
+    .map(([key, a]) => {
+      const w = a.list.filter((x) => x.p.stats.win).length;
+      const champs = new Map<number, number>();
+      for (const x of a.list) if (x.m.championId) champs.set(x.m.championId, (champs.get(x.m.championId) ?? 0) + 1);
+      return {
+        key,
+        name: a.name,
+        n: a.list.length,
+        w,
+        kda: theirKda(a.list),
+        damage: Math.round(a.list.reduce((s, x) => s + (x.m.stats?.totalDamageDealtToChampions ?? 0), 0) / a.list.length),
+        last: a.list[0].g.gameCreation,
+        champs: [...champs].sort((p, q) => q[1] - p[1]).map(([id]) => id),
+      };
+    });
+  const scores = personalScores(rows, mean);
+  return {
+    rows: rows.map((r, i) => ({ ...r, deepScore: scores[i].deepScore, edge: scores[i].edge })),
+    once: groups.filter(([, a]) => a.list.length < min).length,
+  };
+}
+
+/** Your games with one teammate: record against your other games, their KDA and damage, your champions with them,
+ *  theirs, your champion + theirs pairs, and every game, newest first. Null when you never played with them. */
+export function allyStats(games: HistoryGame[], me: string, key: string) {
+  const all = mine(games, me);
+  const a = togetherByAlly(games, me).get(key);
+  if (!a || !all.length) return null;
+  const on = a.list;
+  const ids = new Set(on.map((x) => x.g));
+  const others = all.filter((x) => !ids.has(x.g));
+  const w = on.filter((x) => x.p.stats.win).length;
+  const myT = empty();
+  on.forEach((x) => add(myT, x));
+  const allT = empty();
+  all.forEach((x) => add(allT, x));
+
+  const tally = <K>(keyOf: (x: Together) => K) => {
+    const m = new Map<K, { n: number; w: number }>();
+    for (const x of on) {
+      const k = keyOf(x);
+      const c = m.get(k) ?? { n: 0, w: 0 };
+      c.n++;
+      if (x.p.stats.win) c.w++;
+      m.set(k, c);
+    }
+    const rows = [...m].map(([k, c]) => ({ key: k, ...c }));
+    const scores = personalScores(rows, w / on.length);
+    return rows.map((r, i) => ({ ...r, deepScore: scores[i].deepScore, edge: scores[i].edge }));
+  };
+  const n = on.length;
+  return {
+    name: a.name,
+    games: n,
+    wins: w,
+    otherRate: others.length ? others.filter((x) => x.p.stats.win).length / others.length : null,
+    theirKda: theirKda(on),
+    theirKills: on.reduce((s, x) => s + (x.m.stats?.kills ?? 0), 0) / n,
+    theirDeaths: on.reduce((s, x) => s + (x.m.stats?.deaths ?? 0), 0) / n,
+    theirAssists: on.reduce((s, x) => s + (x.m.stats?.assists ?? 0), 0) / n,
+    theirDamage: Math.round(on.reduce((s, x) => s + (x.m.stats?.totalDamageDealtToChampions ?? 0), 0) / n),
+    myKda: kda(myT),
+    myKdaAll: kda(allT),
+    outDamaged: on.filter((x) => (x.m.stats?.totalDamageDealtToChampions ?? 0) > x.p.stats.totalDamageDealtToChampions).length / n,
+    first: on[n - 1].g.gameCreation,
+    last: on[0].g.gameCreation,
+    mine: tally((x) => x.p.championId),
+    theirs: tally((x) => x.m.championId ?? 0).filter((r) => r.key > 0),
+    duos: tally((x) => `${x.p.championId}-${x.m.championId ?? 0}`),
+    list: on.map((x) => ({
+      id: x.g.gameId ?? x.g.gameCreation,
+      played: x.g.gameCreation,
+      duration: x.g.gameDuration,
+      win: x.p.stats.win,
+      mine: x.p.championId,
+      theirs: x.m.championId ?? 0,
+      kills: x.p.stats.kills,
+      deaths: x.p.stats.deaths,
+      assists: x.p.stats.assists,
+      theirKda: `${x.m.stats?.kills ?? 0} / ${x.m.stats?.deaths ?? 0} / ${x.m.stats?.assists ?? 0}`,
+    })),
+  };
+}
+
+// ---------- your form by patch ----------
+
+/** Your record on each patch you played (client version "16.24"), newest first, with your DeepScore per patch
+ *  against your other patches. */
+export function byPatch(games: HistoryGame[], me: string) {
+  const all = mine(games, me);
+  if (!all.length) return [];
+  const m = new Map<string, Tally>();
+  for (const x of all) {
+    const v = /^(\d+)\.(\d+)/.exec(x.g.gameVersion ?? "");
+    if (!v) continue;
+    const key = `${v[1]}.${v[2]}`;
+    const t = m.get(key) ?? empty();
+    add(t, x);
+    m.set(key, t);
+  }
+  const rows = [...m].map(([patch, t]) => ({ patch, ...t, kda: kda(t) }));
+  const scores = personalScores(rows, all.filter((x) => x.p.stats.win).length / all.length);
+  const order = (p: string) => p.split(".").reduce((a, b) => a * 100 + Number(b), 0);
+  return rows.map((r, i) => ({ ...r, deepScore: scores[i].deepScore, edge: scores[i].edge })).sort((a, b) => order(b.patch) - order(a.patch));
+}
+
+// ---------- how you die ----------
+// From each game's kill list (killMap), as the old Stats window and the app's dashboard read it: deaths per game, how
+// often a death wasn't traded (no kill by your team from 3 s before to 10 s after it), how often you were your team's
+// first death in a fight (kills no more than 15 s apart, 2+ deaths), and which enemy champions kill you most.
+const TRADE_BEFORE = 3;
+const TRADE_AFTER = 10;
+const FIGHT_GAP = 15;
+
+export function deathFacts(games: HistoryGame[], me: string) {
+  const all = mine(games, me);
+  let withMap = 0;
+  let deaths = 0;
+  let caught = 0;
+  let fights = 0;
+  let first = 0;
+  const killers = new Map<number, { faced: number; kills: number }>();
+  for (const { g, p } of all) {
+    const pid = (p as { participantId?: number }).participantId;
+    if (!Array.isArray(g.killMap) || pid === undefined) continue;
+    withMap++;
+    const roster = new Map(g.participants.filter((q) => q.participantId !== undefined).map((q) => [q.participantId!, q]));
+    const team = (id: number) => roster.get(id)?.teamId;
+    const mineTeam = p.teamId;
+    for (const champ of new Set(g.participants.filter((q) => q.teamId !== mineTeam && q.championId).map((q) => q.championId!))) {
+      const k = killers.get(champ) ?? { faced: 0, kills: 0 };
+      k.faced++;
+      killers.set(champ, k);
+    }
+    const kills = g.killMap.filter((k) => Array.isArray(k) && k.length >= 5).sort((a, b) => a[0] - b[0]);
+    for (const [secs, , , killer, victim] of kills) {
+      if (victim !== pid) continue;
+      deaths++;
+      if (!kills.some(([s2, , , k2, v2]) => s2 >= secs - TRADE_BEFORE && s2 <= secs + TRADE_AFTER && team(k2) === mineTeam && team(v2) !== mineTeam)) caught++;
+      const champ = killer && team(killer) !== mineTeam ? roster.get(killer)?.championId : undefined;
+      if (champ) killers.get(champ)!.kills++;
+    }
+    const groups: number[][][] = [];
+    for (const k of kills) {
+      const last = groups[groups.length - 1];
+      if (last && k[0] - last[last.length - 1][0] <= FIGHT_GAP) last.push(k);
+      else groups.push([k]);
+    }
+    for (const f of groups) {
+      if (f.length < 2 || !f.some((k) => k[4] === pid)) continue;
+      fights++;
+      if (f.find((k) => team(k[4]) === mineTeam)?.[4] === pid) first++;
+    }
+  }
+  const allDeaths = all.reduce((s, x) => s + x.p.stats.deaths, 0);
+  const secs = all.reduce((s, x) => s + x.g.gameDuration, 0);
+  return {
+    games: all.length,
+    withMap,
+    deathsPerGame: all.length ? allDeaths / all.length : 0,
+    minutesPerDeath: allDeaths ? secs / 60 / allDeaths : null,
+    notTraded: deaths ? caught / deaths : null,
+    diedFirst: fights ? first / fights : null,
+    killers: [...killers].map(([id, k]) => ({ id, ...k, perGame: k.kills / k.faced })),
+  };
+}
+
+// ---------- who you win with and against ----------
+
+/** Your record by the classes on your team and on the other team (Riot's champion classes, `classOf`): each class
+ *  with the games it was there, your win rate, and the gap to your games without it; your DeepScore with each. */
+export function teamMakeup(games: HistoryGame[], me: string, classOf: (championId: number) => string | undefined) {
+  const all = mine(games, me);
+  if (!all.length) return null;
+  const mean = all.filter((x) => x.p.stats.win).length / all.length;
+  const tally = (side: "ally" | "enemy") => {
+    const m = new Map<string, { n: number; w: number }>();
+    for (const x of all) {
+      const cls = new Set<string>();
+      for (const q of x.g.participants) {
+        if (q.puuid === me || !q.championId || q.teamId === undefined) continue;
+        if ((side === "ally") !== (q.teamId === x.p.teamId)) continue;
+        const c = classOf(q.championId);
+        if (c) cls.add(c);
+      }
+      for (const c of cls) {
+        const t = m.get(c) ?? { n: 0, w: 0 };
+        t.n++;
+        if (x.p.stats.win) t.w++;
+        m.set(c, t);
+      }
+    }
+    const rows = [...m].map(([cls, t]) => {
+      const without = { n: all.length - t.n, w: all.filter((x) => x.p.stats.win).length - t.w };
+      return { cls, ...t, gap: without.n ? t.w / t.n - without.w / without.n : 0 };
+    });
+    const scores = personalScores(rows, mean);
+    return rows.map((r, i) => ({ ...r, deepScore: scores[i].deepScore, edge: scores[i].edge }));
+  };
+  return { allies: tally("ally"), enemies: tally("enemy") };
+}
+
+// ---------- set recaps ----------
+// Mayhem Tracker-style season recaps (Nico 2026-12-10): the whole page can show one Mayhem set (lib/sets.ts) or all
+// time, and a recap card sums that span up.
+
+/** The set a saved game was played in ("Set 3"), from its client version; null without one. */
+export function setOfGame(g: HistoryGame): string | null {
+  const v = /^(\d+)\.(\d+)/.exec(g.gameVersion ?? "");
+  return v ? setOf(`${v[1]}.${v[2]}`).name : null;
+}
+
+/** The sets you played games in, newest first, with how many. */
+export function setsPlayed(games: HistoryGame[], me: string): { name: string; n: number }[] {
+  const m = new Map<string, { n: number; last: number }>();
+  for (const { g } of mine(games, me)) {
+    const s = setOfGame(g);
+    if (!s) continue;
+    const c = m.get(s) ?? { n: 0, last: 0 };
+    c.n++;
+    c.last = Math.max(c.last, g.gameCreation);
+    m.set(s, c);
+  }
+  return [...m].sort((a, b) => b[1].last - a[1].last).map(([name, c]) => ({ name, n: c.n }));
+}
+
+/** Only the games of one set (all games for null). */
+export const inSet = (games: HistoryGame[], set: string | null) => (set ? games.filter((g) => setOfGame(g) === set) : games);
+
+/** Longest run of wins, oldest to newest. */
+function longestStreak(list: Mine[]) {
+  let best = 0;
+  let run = 0;
+  for (const x of list.slice().sort((a, b) => a.g.gameCreation - b.g.gameCreation)) {
+    run = x.p.stats.win ? run + 1 : 0;
+    best = Math.max(best, run);
+  }
+  return best;
+}
+
+/** A span of games summed up: record, hours, kills and multikills, best streak, most played champions, your best
+ *  champion by DeepScore (5+ games), most frequent teammate, most taken augment and your biggest damage game. */
+export function recap(games: HistoryGame[], me: string) {
+  const list = mine(games, me);
+  if (!list.length) return null;
+  const s = summary(games, me, () => "")!;
+  const sum = (f: (x: Mine) => number) => list.reduce((t, x) => t + f(x), 0);
+  const most = s.champions.slice().sort((a, b) => b.n - a.n || b.w - a.w);
+  const best = s.champions.filter((c) => c.n >= 5).sort((a, b) => b.deepScore - a.deepScore)[0] ?? null;
+  const mate = allies(games, me, 3)?.rows.sort((a, b) => b.n - a.n)[0] ?? null;
+  const augs = new Map<number, { n: number; w: number }>();
+  for (const x of list)
+    for (const i of AUGMENT_SLOTS) {
+      const id = x.p.stats[`playerAugment${i}`] ?? 0;
+      if (id <= 0) continue;
+      const c = augs.get(id) ?? { n: 0, w: 0 };
+      c.n++;
+      if (x.p.stats.win) c.w++;
+      augs.set(id, c);
+    }
+  const aug = [...augs].sort((a, b) => b[1].n - a[1].n)[0];
+  const top = list.reduce((a, b) => (b.p.stats.totalDamageDealtToChampions > a.p.stats.totalDamageDealtToChampions ? b : a));
+  return {
+    games: s.games,
+    wins: s.wins,
+    hours: sum((x) => x.g.gameDuration) / 3600,
+    kills: sum((x) => x.p.stats.kills),
+    pentas: sum((x) => x.p.stats.pentaKills ?? 0),
+    quadras: sum((x) => x.p.stats.quadraKills ?? 0),
+    streak: longestStreak(list),
+    kda: s.kda,
+    first: Math.min(...list.map((x) => x.g.gameCreation)),
+    last: s.last,
+    champions: most.slice(0, 3).map((c) => ({ id: c.id, n: c.n, w: c.w })),
+    best: best && { id: best.id, n: best.n, w: best.w, deepScore: best.deepScore },
+    mate: mate && { key: mate.key, name: mate.name, n: mate.n, w: mate.w },
+    augment: aug ? { id: aug[0], ...aug[1] } : null,
+    topDamage: { championId: top.p.championId, damage: top.p.stats.totalDamageDealtToChampions, played: top.g.gameCreation },
+  };
+}
+
+// ---------- fun stats ----------
+// Records, badges and fun facts (Nico 2026-12-10: "fun stats ... as many ideas as you can think of"). Records and
+// badges match the app's stats window (dashboard/app.js RECORDS and BADGES) so both say the same thing.
+
+type Rec = { label: string; value: number; shown: "int" | "num2" | "time"; game: { id: number; championId: number; played: number; win: boolean } };
+
+/** Your single-game bests (and a few worsts), each with the game it came from. */
+export function records(games: HistoryGame[], me: string): Rec[] {
+  const list = mine(games, me);
+  const defs: [string, (x: Mine) => number, Rec["shown"]][] = [
+    ["Most kills", (x) => x.p.stats.kills, "int"],
+    ["Most assists", (x) => x.p.stats.assists, "int"],
+    ["Most deaths", (x) => x.p.stats.deaths, "int"],
+    ["Most damage", (x) => x.p.stats.totalDamageDealtToChampions, "int"],
+    ["Most damage taken", (x) => x.p.stats.totalDamageTaken ?? 0, "int"],
+    ["Most healing", (x) => x.p.stats.totalHeal ?? 0, "int"],
+    ["Longest killing spree", (x) => x.p.stats.largestKillingSpree ?? 0, "int"],
+    ["Best KDA", (x) => (x.p.stats.kills + x.p.stats.assists) / Math.max(1, x.p.stats.deaths), "num2"],
+    ["Most damage per minute", (x) => (x.g.gameDuration > 0 ? x.p.stats.totalDamageDealtToChampions / (x.g.gameDuration / 60) : 0), "int"],
+    ["Longest game", (x) => x.g.gameDuration, "time"],
+    ["Fastest win", (x) => (x.p.stats.win && x.g.gameDuration > 0 ? -x.g.gameDuration : -Infinity), "time"],
+  ];
+  const out: Rec[] = [];
+  for (const [label, f, shown] of defs) {
+    let best: Mine | null = null;
+    let bv = -Infinity;
+    for (const x of list) {
+      const v = f(x);
+      if (v > bv) [bv, best] = [v, x];
+    }
+    if (!best || !Number.isFinite(bv) || (bv <= 0 && label !== "Fastest win")) continue;
+    out.push({ label, value: Math.abs(bv), shown, game: { id: best.g.gameId ?? best.g.gameCreation, championId: best.p.championId, played: best.g.gameCreation, win: best.p.stats.win } });
+  }
+  return out;
+}
+
+/** Badges with progress toward each, as the app's stats window counts them. */
+export function badges(games: HistoryGame[], me: string) {
+  const list = mine(games, me);
+  const count = (f: (x: Mine) => boolean) => list.filter(f).length;
+  const max = (f: (x: Mine) => number) => list.reduce((m, x) => Math.max(m, f(x)), 0);
+  const perChamp = (wins: boolean) => {
+    const m = new Map<number, number>();
+    for (const x of list) if (!wins || x.p.stats.win) m.set(x.p.championId, (m.get(x.p.championId) ?? 0) + 1);
+    return Math.max(0, ...m.values());
+  };
+  const augs = new Set(list.flatMap((x) => AUGMENT_SLOTS.map((i) => x.p.stats[`playerAugment${i}`] ?? 0).filter((id) => id > 0)));
+  const s = (x: Mine) => x.p.stats;
+  const defs: [string, string, number, number][] = [
+    ["Pentakill", "Get a pentakill", count((x) => (s(x).pentaKills ?? 0) > 0), 1],
+    ["Quadra", "Get a quadra kill", count((x) => (s(x).quadraKills ?? 0) + (s(x).pentaKills ?? 0) > 0), 1],
+    ["Legendary", "Kill 8 champions without dying", max((x) => s(x).largestKillingSpree ?? 0), 8],
+    ["Massacre", "Get 25 kills in one game", max((x) => s(x).kills), 25],
+    ["Helping hand", "Get 40 assists in one game", max((x) => s(x).assists), 40],
+    ["Untouchable", "Win a game without dying", count((x) => s(x).win && s(x).deaths === 0), 1],
+    ["Heavy hitter", "Deal 75,000 damage to champions in one game", max((x) => s(x).totalDamageDealtToChampions), 75000],
+    ["Frontline", "Take 80,000 damage in one game", max((x) => s(x).totalDamageTaken ?? 0), 80000],
+    ["Speedrun", "Win a game in under 15 minutes", count((x) => s(x).win && x.g.gameDuration > 0 && x.g.gameDuration < 900), 1],
+    ["Marathon", "Play a game over 30 minutes", count((x) => x.g.gameDuration >= 1800), 1],
+    ["Hot streak", "Win 5 games in a row", longestStreak(list), 5],
+    ["Unstoppable", "Win 10 games in a row", longestStreak(list), 10],
+    ["Main", "Win 10 games on one champion", perChamp(true), 10],
+    ["One-trick", "Play 50 games on one champion", perChamp(false), 50],
+    ["Explorer", "Play 50 different champions", new Set(list.map((x) => x.p.championId)).size, 50],
+    ["Collector", "Pick 100 different augments", augs.size, 100],
+    ["Regular", "Play 100 games", list.length, 100],
+    ["Veteran", "Play 500 games", list.length, 500],
+    ["Winner", "Win 250 games", count((x) => s(x).win), 250],
+  ];
+  return defs.map(([name, how, have, need]) => ({ name, how, have: Math.min(have, need), need, done: have >= need }));
+}
+
+const SESSION_GAP = 60 * 60 * 1000;
+const REVENGE_WINDOW = 90;
+
+/** Fun facts from your games: first blood and first death, revenge kills, time to your first death, deathless games,
+ *  your longest run on one champion, champion variety, late-night and last-game-of-the-night win rates, and comebacks
+ *  (wins after your team was behind on kills at 10 minutes). Rates are null when nothing counts toward them. */
+export function funFacts(games: HistoryGame[], me: string) {
+  const list = mine(games, me).sort((a, b) => a.g.gameCreation - b.g.gameCreation);
+  if (!list.length) return null;
+  let maps = 0;
+  let firstBlood = 0;
+  let firstDeath = 0;
+  let deaths = 0;
+  let avenged = 0;
+  let firstDeathSecs = 0;
+  let firstDeathGames = 0;
+  let behind = 0;
+  let comebacks = 0;
+  for (const { g, p } of list) {
+    const pid = (p as { participantId?: number }).participantId;
+    if (!Array.isArray(g.killMap) || pid === undefined || !g.killMap.length) continue;
+    maps++;
+    const team = new Map(g.participants.filter((q) => q.participantId !== undefined).map((q) => [q.participantId!, q.teamId]));
+    const kills = g.killMap.filter((k) => k.length >= 5).sort((a, b) => a[0] - b[0]);
+    if (kills[0]?.[3] === pid) firstBlood++;
+    if (kills[0]?.[4] === pid) firstDeath++;
+    const mine = kills.find((k) => k[4] === pid);
+    if (mine) {
+      firstDeathSecs += mine[0];
+      firstDeathGames++;
+    }
+    for (const [secs, , , killer, victim] of kills) {
+      if (victim !== pid || !killer || team.get(killer) === p.teamId) continue;
+      deaths++;
+      if (kills.some((k) => k[3] === pid && k[4] === killer && k[0] > secs && k[0] <= secs + REVENGE_WINDOW)) avenged++;
+    }
+    const at10 = kills.filter((k) => k[0] <= 600);
+    const ours = at10.filter((k) => team.get(k[3]) === p.teamId).length;
+    if (at10.length - ours > ours) {
+      behind++;
+      if (p.stats.win) comebacks++;
+    }
+  }
+  // Longest run of games on one champion in a row.
+  let loyal = { championId: list[0].p.championId, n: 0 };
+  let run = 0;
+  list.forEach((x, i) => {
+    run = i && list[i - 1].p.championId === x.p.championId ? run + 1 : 1;
+    if (run > loyal.n) loyal = { championId: x.p.championId, n: run };
+  });
+  const rateOf = (xs: Mine[]) => (xs.length ? { n: xs.length, rate: xs.filter((x) => x.p.stats.win).length / xs.length } : null);
+  const late = list.filter((x) => new Date(x.g.gameCreation).getHours() < 5);
+  const lastOfNight = list.filter((x, i) => i === list.length - 1 || list[i + 1].g.gameCreation - x.g.gameCreation > SESSION_GAP);
+  const sessions = lastOfNight.length;
+  return {
+    games: list.length,
+    withMap: maps,
+    firstBlood: maps ? firstBlood / maps : null,
+    firstDeath: maps ? firstDeath / maps : null,
+    revenge: deaths ? avenged / deaths : null,
+    firstDeathAt: firstDeathGames ? firstDeathSecs / firstDeathGames : null,
+    deathless: list.filter((x) => x.p.stats.deaths === 0).length,
+    loyal,
+    variety: new Set(list.map((x) => x.p.championId)).size,
+    lateNight: rateOf(late),
+    lastGame: rateOf(lastOfNight),
+    sessions,
+    gamesPerSession: list.length / Math.max(1, sessions),
+    comeback: behind ? { n: behind, rate: comebacks / behind } : null,
+  };
+}
+
+/** Fun teammate facts (5+ games together): your lucky charm and your jinx (best and worst win rate together), who
+ *  out-damages you most often, who wins the kill race against you most, your bodyguard (who most often kills the enemy
+ *  that just killed you, within 10 s) and your favourite squad (the same 2+ friends together, 3+ games). */
+export function mateFun(games: HistoryGame[], me: string, min = 5) {
+  const groups = [...togetherByAlly(games, me)].filter(([, a]) => a.list.length >= min);
+  if (!groups.length) return null;
+  const rows = groups.map(([key, a]) => {
+    let outDmg = 0;
+    let outKills = 0;
+    let guards = 0;
+    let myDeaths = 0;
+    for (const { g, p, m } of a.list) {
+      const s = m.stats;
+      if ((s?.totalDamageDealtToChampions ?? 0) > p.stats.totalDamageDealtToChampions) outDmg++;
+      if ((s?.kills ?? 0) > p.stats.kills) outKills++;
+      const pid = (p as { participantId?: number }).participantId;
+      const mid = (m as { participantId?: number }).participantId;
+      if (!Array.isArray(g.killMap) || pid === undefined || mid === undefined) continue;
+      for (const [secs, , , killer, victim] of g.killMap) {
+        if (victim !== pid || !killer) continue;
+        myDeaths++;
+        if (g.killMap.some((k) => k[3] === mid && k[4] === killer && k[0] >= secs && k[0] <= secs + 10)) guards++;
+      }
+    }
+    const n = a.list.length;
+    return { key, name: a.name, n, w: a.list.filter((x) => x.p.stats.win).length, outDmg: outDmg / n, outKills: outKills / n, guard: myDeaths >= 10 ? guards / myDeaths : null };
+  });
+  const by = <T,>(f: (r: (typeof rows)[number]) => T | null, desc = true) =>
+    rows
+      .filter((r) => f(r) !== null)
+      .sort((a, b) => (desc ? 1 : -1) * ((f(b) as number) - (f(a) as number)) || b.n - a.n)[0] ?? null;
+  // Squads: the friends (5+ games) in each game, as one set, counted when 2+ of them played together.
+  const friends = new Set(groups.map(([k]) => k));
+  const squads = new Map<string, { names: string[]; n: number; w: number }>();
+  for (const { g, p } of mine(games, me)) {
+    const keys = g.participants
+      .filter((q) => q.puuid !== me && q.teamId === p.teamId)
+      .map((q) => {
+        const r = q as { riotIdGameName?: string; riotIdTagline?: string };
+        return allyKey(r.riotIdGameName, r.riotIdTagline);
+      })
+      .filter((k): k is string => !!k && friends.has(k))
+      .sort();
+    if (keys.length < 2) continue;
+    const id = keys.join("|");
+    const sq = squads.get(id) ?? { names: keys.map((k) => groups.find(([key]) => key === k)![1].name), n: 0, w: 0 };
+    sq.n++;
+    if (p.stats.win) sq.w++;
+    squads.set(id, sq);
+  }
+  const squad = [...squads.values()].filter((s) => s.n >= 3).sort((a, b) => b.n - a.n)[0] ?? null;
+  return {
+    lucky: by((r) => r.w / r.n),
+    jinx: by((r) => r.w / r.n, false),
+    outDamages: by((r) => r.outDmg),
+    killRace: by((r) => r.outKills),
+    bodyguard: by((r) => r.guard),
+    squad,
+  };
+}
+
+// ---------- one game ----------
+
+/** One saved game in full (Mayhem Tracker-style breakdown, Nico 2026-12-10): your stats, augments and items, both
+ *  teams (teammates with their Riot ID and stats; the other team champions only, with kills and deaths counted from
+ *  the kill list when there is one) and every kill with its time and place. Null when it isn't one of your games. */
+export function gameDetail(games: HistoryGame[], me: string, id: number) {
+  const g = games.find((x) => (x.gameId ?? x.gameCreation) === id);
+  const p = g?.participants.find((q) => q.puuid === me) as (Me & { participantId?: number }) | undefined;
+  if (!g || !p?.stats) return null;
+  const kills = (g.killMap ?? []).filter((k) => k.length >= 5).sort((a, b) => a[0] - b[0]);
+  const counted = (pid: number | undefined, i: 3 | 4) => (pid === undefined || !kills.length ? null : kills.filter((k) => k[i] === pid).length);
+  const players = (g.participants as (MateRow & { participantId?: number })[]).map((q) => {
+    const own = q.puuid === me;
+    const s = q.stats;
+    return {
+      pid: q.participantId,
+      me: own,
+      ally: q.teamId === p.teamId,
+      championId: q.championId ?? 0,
+      name: own ? null : q.riotIdGameName ? (q.riotIdTagline ? `${q.riotIdGameName}#${q.riotIdTagline}` : q.riotIdGameName) : null,
+      key: own ? null : allyKey(q.riotIdGameName, q.riotIdTagline),
+      kills: s?.kills ?? counted(q.participantId, 3),
+      deaths: s?.deaths ?? counted(q.participantId, 4),
+      assists: s?.assists ?? null,
+      damage: s?.totalDamageDealtToChampions ?? null,
+    };
+  });
+  const team = new Map(players.filter((x) => x.pid !== undefined).map((x) => [x.pid!, x.ally]));
+  return {
+    id,
+    played: g.gameCreation,
+    duration: g.gameDuration,
+    version: g.gameVersion ?? "",
+    win: p.stats.win,
+    championId: p.championId,
+    stats: p.stats,
+    augments: AUGMENT_SLOTS.map((i) => p.stats[`playerAugment${i}`] ?? 0).filter((x) => x > 0),
+    items: ITEM_SLOTS.map((i) => p.stats[`item${i}`] ?? 0).filter((x) => x > 0),
+    allies: players.filter((x) => x.ally),
+    enemies: players.filter((x) => !x.ally),
+    /** Every kill: seconds, map x and y, whether your team got it, and whether you got it or died in it. */
+    kills: kills.map(([secs, x, y, killer, victim]) => ({ secs, x, y, ours: team.get(killer) ?? !team.get(victim), mine: killer === p.participantId, died: victim === p.participantId })),
+  };
+}
+
+// ---------- trends (the app's stats window charts, Nico 2026-12-10: one stats page everywhere) ----------
+// Same buckets and labels as dashboard/app.js, so the site and the app say the same thing.
+
+type Bar = { label: string; n: number; w: number };
+const bar = (label: string, list: Mine[]): Bar => ({ label, n: list.length, w: list.filter((x) => x.p.stats.win).length });
+
+/** Win rate by calendar month ("2026-11"), oldest first. */
+export function byMonth(games: HistoryGame[], me: string): (Bar & { key: string })[] {
+  const m = new Map<string, Mine[]>();
+  for (const x of mine(games, me).sort((a, b) => a.g.gameCreation - b.g.gameCreation)) {
+    const d = new Date(x.g.gameCreation);
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    m.set(key, [...(m.get(key) ?? []), x]);
+  }
+  return [...m].map(([key, list]) => ({ key, ...bar(key, list) }));
+}
+
+const TREND_SESSION_GAP = 45 * 60 * 1000;
+const SESSION_POS: [number, number, string][] = [[1, 1, "Game 1"], [2, 2, "Game 2"], [3, 3, "Game 3"], [4, 5, "Games 4–5"], [6, 1e9, "Game 6 or later"]];
+const LENGTHS: [number, number, string][] = [[0, 900, "Under 15 min"], [900, 1080, "15–18 min"], [1080, 1260, "18–21 min"], [1260, 1440, "21–24 min"], [1440, 1e9, "24 min or more"]];
+const KP_BANDS: [number, number, string][] = [[0, 0.5, "Under 50%"], [0.5, 0.6, "50–60%"], [0.6, 0.7, "60–70%"], [0.7, 0.8, "70–80%"], [0.8, 9, "80% or more"]];
+const DMG_BANDS: [number, number, string][] = [[0, 0.15, "Under 15%"], [0.15, 0.2, "15–20%"], [0.2, 0.25, "20–25%"], [0.25, 0.3, "25–30%"], [0.3, 9, "30% or more"]];
+
+/** Your team's kills and damage in a game, from the teammates' saved stats; null when they weren't saved. */
+function teamTotals({ g, p }: Mine) {
+  const team = g.participants.filter((q) => q.teamId === p.teamId && q.stats);
+  if (team.length < 2) return null;
+  return { kills: team.reduce((s, q) => s + (q.stats?.kills ?? 0), 0), damage: team.reduce((s, q) => s + (q.stats?.totalDamageDealtToChampions ?? 0), 0) };
+}
+
+/** Win rate split by when you play (3-hour slots, weekdays Monday first), where a game sits in its session (breaks
+ *  under 45 minutes), right after a win or a loss, game length, kill participation and your share of team damage. */
+export function trends(games: HistoryGame[], me: string) {
+  const list = mine(games, me).sort((a, b) => a.g.gameCreation - b.g.gameCreation);
+  const pos = new Map<Mine, { n: number; prev: Mine | null }>();
+  let prev: Mine | null = null;
+  let n = 0;
+  let sessions = 0;
+  for (const x of list) {
+    const same = prev && x.g.gameCreation - (prev.g.gameCreation + prev.g.gameDuration * 1000) <= TREND_SESSION_GAP;
+    n = same ? n + 1 : 1;
+    if (!same) sessions++;
+    pos.set(x, { n, prev: same ? prev : null });
+    prev = x;
+  }
+  const bands = (defs: [number, number, string][], f: (x: Mine) => number | null) =>
+    defs.map(([lo, hi, label]) =>
+      bar(
+        label,
+        list.filter((x) => {
+          const v = f(x);
+          return v !== null && v >= lo && v < hi;
+        }),
+      ),
+    );
+  return {
+    hours: [0, 3, 6, 9, 12, 15, 18, 21].map((h) => ({ h, ...bar(String(h), list.filter((x) => Math.floor(new Date(x.g.gameCreation).getHours() / 3) * 3 === h)) })),
+    days: [0, 1, 2, 3, 4, 5, 6].map((d) => ({ d, ...bar(String(d), list.filter((x) => (new Date(x.g.gameCreation).getDay() + 6) % 7 === d)) })),
+    sessions,
+    perSession: list.length / Math.max(1, sessions),
+    session: SESSION_POS.map(([lo, hi, label]) => bar(label, list.filter((x) => pos.get(x)!.n >= lo && pos.get(x)!.n <= hi))),
+    after: [bar("After a win", list.filter((x) => pos.get(x)!.prev?.p.stats.win === true)), bar("After a loss", list.filter((x) => pos.get(x)!.prev?.p.stats.win === false))],
+    length: bands(LENGTHS, (x) => (x.g.gameDuration > 0 ? x.g.gameDuration : null)),
+    kp: bands(KP_BANDS, (x) => {
+      const t = teamTotals(x);
+      return t && t.kills > 0 ? (x.p.stats.kills + x.p.stats.assists) / t.kills : null;
+    }),
+    damageShare: bands(DMG_BANDS, (x) => {
+      const t = teamTotals(x);
+      return t && t.damage > 0 ? x.p.stats.totalDamageDealtToChampions / t.damage : null;
+    }),
+  };
+}
+
+/** Champions on the other team (or yours, `side`), with your record and DeepScore against (or with) each. */
+export function champsFaced(games: HistoryGame[], me: string, side: "enemy" | "ally") {
+  const all = mine(games, me);
+  if (!all.length) return [];
+  const m = new Map<number, { n: number; w: number }>();
+  for (const x of all)
+    for (const id of new Set(x.g.participants.filter((q) => q.puuid !== me && q.championId && (q.teamId === x.p.teamId) === (side === "ally")).map((q) => q.championId!))) {
+      const c = m.get(id) ?? { n: 0, w: 0 };
+      c.n++;
+      if (x.p.stats.win) c.w++;
+      m.set(id, c);
+    }
+  const rows = [...m].map(([id, c]) => ({ id, ...c }));
+  const scores = personalScores(rows, all.filter((x) => x.p.stats.win).length / all.length);
+  return rows.map((r, i) => ({ ...r, deepScore: scores[i].deepScore, edge: scores[i].edge }));
+}
+
+/** Every augment you took across all champions, with your DeepScore for each and the champions you took it on. */
+export function augmentsTaken(games: HistoryGame[], me: string) {
+  const all = mine(games, me);
+  if (!all.length) return [];
+  const m = new Map<number, { n: number; w: number; champs: Map<number, number> }>();
+  for (const x of all)
+    for (const id of new Set(AUGMENT_SLOTS.map((i) => x.p.stats[`playerAugment${i}`] ?? 0).filter((a) => a > 0))) {
+      const c = m.get(id) ?? { n: 0, w: 0, champs: new Map() };
+      c.n++;
+      if (x.p.stats.win) c.w++;
+      c.champs.set(x.p.championId, (c.champs.get(x.p.championId) ?? 0) + 1);
+      m.set(id, c);
+    }
+  const rows = [...m].map(([id, c]) => ({ id, n: c.n, w: c.w, champs: [...c.champs].sort((a, b) => b[1] - a[1]).map(([cid]) => cid) }));
+  const scores = personalScores(rows, all.filter((x) => x.p.stats.win).length / all.length);
+  return rows.map((r, i) => ({ ...r, deepScore: scores[i].deepScore, edge: scores[i].edge }));
+}
+
+/** Pairs of augments you held together (`min`+ games), with your DeepScore for each pair. */
+export function augmentPairs(games: HistoryGame[], me: string, min = 3) {
+  const all = mine(games, me);
+  if (!all.length) return [];
+  const m = new Map<string, { a: number; b: number; n: number; w: number }>();
+  for (const x of all) {
+    const a = [...new Set(AUGMENT_SLOTS.map((i) => x.p.stats[`playerAugment${i}`] ?? 0).filter((id) => id > 0))].sort((p, q) => p - q);
+    for (let i = 0; i < a.length; i++)
+      for (let j = i + 1; j < a.length; j++) {
+        const k = `${a[i]}-${a[j]}`;
+        const r = m.get(k) ?? { a: a[i], b: a[j], n: 0, w: 0 };
+        r.n++;
+        if (x.p.stats.win) r.w++;
+        m.set(k, r);
+      }
+  }
+  const rows = [...m.values()].filter((r) => r.n >= min);
+  const scores = personalScores(rows, all.filter((x) => x.p.stats.win).length / all.length);
+  return rows.map((r, i) => ({ ...r, deepScore: scores[i].deepScore, edge: scores[i].edge }));
+}
+
+const CURVE: [number, number, string][] = [[1, 5, "Games 1–5"], [6, 10, "6–10"], [11, 20, "11–20"], [21, 1e9, "21+"]];
+export const CURVE_LABELS = CURVE.map((c) => c[2]);
+
+/** How you got better on each champion you played 10+ times: win rate over your games 1–5, 6–10, 11–20 and 21+ on
+ *  it, and the change from the first span to the last. */
+export function learningCurve(games: HistoryGame[], me: string) {
+  const by = new Map<number, Mine[]>();
+  for (const x of mine(games, me).sort((a, b) => a.g.gameCreation - b.g.gameCreation)) by.set(x.p.championId, [...(by.get(x.p.championId) ?? []), x]);
+  return [...by]
+    .filter(([, l]) => l.length >= 10)
+    .map(([id, l]) => {
+      const spans = CURVE.map(([lo, hi]) => l.slice(lo - 1, hi));
+      const rate = (s: Mine[]) => (s.length ? s.filter((x) => x.p.stats.win).length / s.length : null);
+      const filled = spans.filter((s) => s.length);
+      return { id, n: l.length, spans: spans.map((s) => ({ n: s.length, rate: rate(s) })), change: rate(filled[filled.length - 1])! - rate(spans[0])! };
+    });
+}
+
+/** Where you got kills and died over all your games (map x and y in game units). */
+export function killSpots(games: HistoryGame[], me: string) {
+  const kills: [number, number][] = [];
+  const deaths: [number, number][] = [];
+  let games_ = 0;
+  for (const { g, p } of mine(games, me)) {
+    const pid = (p as { participantId?: number }).participantId;
+    if (!Array.isArray(g.killMap) || pid === undefined) continue;
+    games_++;
+    for (const [, x, y, killer, victim] of g.killMap) {
+      if (killer === pid) kills.push([x, y]);
+      if (victim === pid) deaths.push([x, y]);
+    }
+  }
+  return { games: games_, kills, deaths };
+}
+
+/** Your current streak (wins or losses in a row, newest first). */
+export function currentStreak(games: HistoryGame[], me: string) {
+  const list = mine(games, me).sort(newestFirst);
+  if (!list.length) return null;
+  const win = list[0].p.stats.win;
+  let n = 0;
+  for (const x of list) {
+    if (x.p.stats.win !== win) break;
+    n++;
+  }
+  return { win, n };
+}
+
+// ---------- visuals ----------
+
+/** Games and wins per local calendar day ("2026-12-10"), for the activity calendar. */
+export function byDay(games: HistoryGame[], me: string) {
+  const m = new Map<string, { n: number; w: number }>();
+  for (const x of mine(games, me)) {
+    const d = new Date(x.g.gameCreation);
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const c = m.get(key) ?? { n: 0, w: 0 };
+    c.n++;
+    if (x.p.stats.win) c.w++;
+    m.set(key, c);
+  }
+  return m;
+}
+
+export const PLAYSTYLE_AXES = ["Kills", "Assists", "Damage", "Damage taken", "Healing", "Survival"] as const;
+
+/** How one champion plays against your average over all champions, per minute: kills, assists, damage, damage
+ *  taken, healing and survival (fewer deaths). 1 is your average; each axis is capped at 2. */
+export function playstyle(games: HistoryGame[], me: string, championId: number) {
+  const all = mine(games, me);
+  const on = all.filter((x) => x.p.championId === championId);
+  if (on.length < 3) return null;
+  const per = (list: Mine[]) => {
+    const mins = list.reduce((s, x) => s + x.g.gameDuration, 0) / 60 || 1;
+    const sum = (f: (s: MyStats) => number) => list.reduce((t, x) => t + f(x.p.stats), 0) / mins;
+    return [sum((s) => s.kills), sum((s) => s.assists), sum((s) => s.totalDamageDealtToChampions), sum((s) => s.totalDamageTaken ?? 0), sum((s) => s.totalHeal ?? 0), 1 / Math.max(0.05, sum((s) => s.deaths))];
+  };
+  const base = per(all);
+  const mineNow = per(on);
+  return PLAYSTYLE_AXES.map((label, i) => ({ label, value: base[i] > 0 ? Math.min(2, mineNow[i] / base[i]) : 1 }));
+}
+
+/** Every champion in your games other than yours, on either team: how often it showed up and how its team did. */
+export function lobbyChamps(games: HistoryGame[], me: string) {
+  const all = mine(games, me);
+  const m = new Map<number, { n: number; w: number }>();
+  for (const x of all)
+    for (const q of x.g.participants) {
+      if (q.puuid === me || !q.championId || q.teamId === undefined) continue;
+      const c = m.get(q.championId) ?? { n: 0, w: 0 };
+      c.n++;
+      if ((q.teamId === x.p.teamId) === x.p.stats.win) c.w++;
+      m.set(q.championId, c);
+    }
+  const rows = [...m].map(([id, c]) => ({ id, ...c, seen: c.n / Math.max(1, all.length) }));
+  const scores = personalScores(rows, 0.5);
+  return rows.map((r, i) => ({ ...r, deepScore: scores[i].deepScore, edge: scores[i].edge }));
 }
