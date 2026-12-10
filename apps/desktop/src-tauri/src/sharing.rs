@@ -524,7 +524,7 @@ fn send_to(lcu: &Lcu, url: &str, mut body: Value) -> Result<Value, ()> {
 }
 
 /// The game server the site uses for a client region, as the My Stats helper maps it.
-fn platform_for(region: &str) -> Option<&'static str> {
+pub(crate) fn platform_for(region: &str) -> Option<&'static str> {
     Some(match region.to_uppercase().as_str() {
         "NA" | "NA1" => "na1",
         "EUW" | "EUW1" => "euw1",

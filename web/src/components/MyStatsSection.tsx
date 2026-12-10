@@ -5,6 +5,7 @@ import { ACCOUNT_EVENT, signedIn } from "@/lib/account-sync";
 import Link from "next/link";
 import { useT } from "./I18n";
 import AppStats from "./AppStats";
+import Embed from "./Embed";
 
 // My Stats on the account page (/account#my-stats), under the account cards. Signed in, it shows the stats
 // dashboard; signed out, a line pointing at the sign-in card above. The games themselves stay on the
@@ -131,13 +132,18 @@ function ConnectCard({ pair, onDone }: { pair: string; onDone: () => void }) {
   );
 }
 
+/** Inside the DeepARAM desktop app (its page script marks <html data-app>), which keeps this player's games. */
+const inDesktopApp = () => ["windows", "linux"].includes(document.documentElement.dataset.app ?? "");
+
 export default function MyStatsSection() {
   const t = useT("stats");
   const [inside, setInside] = useState<boolean | null>(null);
+  const [app, setApp] = useState(false);
   const [pair, setPair] = useState<string | null>(null);
   const clearPair = useCallback(() => setPair(null), []);
 
   useEffect(() => setPair(takePair()), []);
+  useEffect(() => setApp(inDesktopApp()), []);
 
   useEffect(() => {
     const update = () => setInside(signedIn());
@@ -152,8 +158,20 @@ export default function MyStatsSection() {
   }, [inside]);
 
   if (inside === null) return null;
-  // The stats dashboard moved to the desktop apps (Nico, 2026-11-24: "App has taken over my stats"); the section keeps
-  // the one-click connect and a link to the app.
+  // In the desktop app, My Stats is the full stats dashboard (dashboard/, embedded), read from the games the app keeps
+  // on this computer (apps/desktop/src-tauri/src/stats.rs, answering at the old helper's address). It replaced the
+  // separate "DeepARAM Stats" window (Nico 2026-12-09: "combine DeepARAM Stats into the main app ... profile
+  // section"). Signed in or not: the games never leave the computer for it.
+  if (app)
+    return (
+      <section id="my-stats" className="my-stats my-stats-app">
+        <h2 className="sr-only">{t("My Stats")}</h2>
+        {pair && inside && <ConnectCard pair={pair} onDone={clearPair} />}
+        <Embed src="/embed/dashboard/index.html" title={t("My Stats")} minHeight={900} ownTitle />
+      </section>
+    );
+  // On the website: the games the app saved to this account, and where the full stats are (Nico, 2026-11-24: "App has
+  // taken over my stats").
   return (
     <section id="my-stats" className="my-stats">
       {/* The page's own title is My Stats now; the heading stays for screen readers and #my-stats links. */}

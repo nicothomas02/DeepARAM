@@ -22,6 +22,7 @@ pub(crate) use owner_off::{archive, phone, replay};
 mod replay;
 mod review;
 mod sharing;
+mod stats;
 mod tooltip;
 mod updater;
 
@@ -524,6 +525,8 @@ fn build_tray(app: &AppHandle) -> tauri::Result<()> {
     let sim = MenuItem::with_id(app, "sim", "Simulator", true, None::<&str>)?;
     let patches = MenuItem::with_id(app, "patches", "Patches", true, None::<&str>)?;
     let pbe = MenuItem::with_id(app, "pbe", "PBE", true, None::<&str>)?;
+    // My Stats, on the account page (the old "DeepARAM Stats" window, Nico 2026-12-09; stats.rs keeps its games).
+    let my_stats = MenuItem::with_id(app, "stats", "My Stats", true, None::<&str>)?;
     let check = MenuItem::with_id(app, "check", "Check for patch updates", true, None::<&str>)?;
     let notes = CheckMenuItem::with_id(app, "notes", "Patch notifications", true, notifications_on, None::<&str>)?;
     let updates = CheckMenuItem::with_id(
@@ -589,6 +592,7 @@ fn build_tray(app: &AppHandle) -> tauri::Result<()> {
             &sim,
             &patches,
             &pbe,
+            &my_stats,
             &sep()?,
             &companion_menu,
             &share,
@@ -620,6 +624,7 @@ fn build_tray(app: &AppHandle) -> tauri::Result<()> {
             "sim" => go(app, "/simulator"),
             "patches" => go(app, "/patches"),
             "pbe" => go(app, "/pbe"),
+            "stats" => go(app, "/account#my-stats"),
             "check" => {
                 let app = app.clone();
                 thread::spawn(move || check_patch(&app, true));
@@ -730,6 +735,8 @@ fn main() {
             ingame::watch(handle.clone());
             companion::watch(handle.clone());
             sharing::watch(handle.clone());
+            // My Stats: the player's own game archive, kept up to date and read by the site's My Stats page.
+            stats::start(&handle);
             updater::watch(handle.clone());
             // The owner's game backup to the private repo (owner PC only).
             archive::watch(handle.clone());

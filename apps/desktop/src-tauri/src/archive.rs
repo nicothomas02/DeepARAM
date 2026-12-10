@@ -22,6 +22,9 @@ use std::time::Duration;
 use serde_json::{json, Value};
 use tauri::{AppHandle, Manager};
 
+// Shared with My Stats' archive (stats.rs), which keeps the same per-game kill map and curves.
+use crate::stats::{compact_curves, compact_kills};
+
 const REPO: &str = "https://github.com/nicothomas02/DeepARAM-PC.git";
 const COMMITTER: (&str, &str) = ("nicothomas02", "24816836+nicothomas02@users.noreply.github.com");
 /// How often to look for new games (a game's timeline can take a while to appear in the client).
@@ -58,7 +61,7 @@ pub fn watch(app: AppHandle) {
             if crate::owner_pc(app.clone()) {
                 if crate::procs::running("League of Legends.exe") {
                     pending = true; // in a game: nothing else, not even a client call
-                } else if pending || last.map_or(true, |t| t.elapsed() >= EVERY) {
+                } else if pending || last.is_none_or(|t| t.elapsed() >= EVERY) {
                     last = Some(std::time::Instant::now());
                     match sync(&app) {
                         Ok(ran) => pending = pending && !ran,
@@ -80,39 +83,6 @@ fn log(app: &AppHandle, msg: &str) {
 
 fn now_secs() -> u64 {
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)
-}
-
-/// Kills as [seconds, x, y, killerId, victimId] (importer/mayhem_import.py compact_kills).
-pub(crate) fn compact_kills(timeline: &Value) -> Value {
-    let mut kills = Vec::new();
-    for frame in timeline["frames"].as_array().into_iter().flatten() {
-        for ev in frame["events"].as_array().into_iter().flatten() {
-            if !ev["type"].as_str().is_some_and(|t| t.eq_ignore_ascii_case("CHAMPION_KILL")) {
-                continue;
-            }
-            let (Some(x), Some(y)) = (ev["position"]["x"].as_i64(), ev["position"]["y"].as_i64()) else { continue };
-            let secs = (ev["timestamp"].as_f64().unwrap_or(0.0) / 1000.0).round() as i64;
-            kills.push(json!([secs, x, y, ev["killerId"].as_i64().unwrap_or(0), ev["victimId"].as_i64().unwrap_or(0)]));
-        }
-    }
-    Value::Array(kills)
-}
-
-/// Each player's [total gold, xp] per frame (compact_curves).
-pub(crate) fn compact_curves(timeline: &Value) -> Value {
-    let mut curves = serde_json::Map::new();
-    for frame in timeline["frames"].as_array().into_iter().flatten() {
-        for (pid, pf) in frame["participantFrames"].as_object().into_iter().flatten() {
-            if !pf.is_object() || pid.is_empty() || !pid.chars().all(|c| c.is_ascii_digit()) {
-                continue;
-            }
-            let entry = curves.entry(pid.clone()).or_insert_with(|| Value::Array(Vec::new()));
-            if let Value::Array(a) = entry {
-                a.push(json!([pf["totalGold"].as_i64().unwrap_or(0), pf["xp"].as_i64().unwrap_or(0)]));
-            }
-        }
-    }
-    Value::Object(curves)
 }
 
 /// Whether a timeline has the item purchases the weekly estimates read (the client's own timelines don't).

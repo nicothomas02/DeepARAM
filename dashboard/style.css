@@ -171,6 +171,12 @@ td.augs { text-align: left; white-space: normal; color: var(--muted); font-size:
 .tier.kGold { color: var(--gold); background: color-mix(in srgb, var(--gold) 18%, transparent); border-color: color-mix(in srgb, var(--gold) 60%, transparent); }
 .tier.kPrismatic { border: 0; color: #1a1030; background: linear-gradient(100deg, #9fe7ff, #c9b8ff 40%, #ffb8e0 70%, #ffe2a3); box-shadow: 0 0 12px -4px #c9b8ff; }
 
+/* DeepScore (site data): the tier letter's colour carries the grade, the number the detail. */
+.ds { font: 500 12.5px var(--mono); white-space: nowrap; color: var(--muted); }
+.ds.t-S { color: var(--gold); font-weight: 600; }
+.ds.t-A { color: var(--good); }
+.ds.t-C, .ds.t-D { color: var(--bad); }
+
 .chart svg { display: block; width: 100%; height: auto; }
 .chart .bar { fill: var(--accent); }
 .chart .bar:hover, .chart .bar.hot { opacity: .65; }
@@ -349,3 +355,6 @@ td .name-link { color: color-mix(in srgb, var(--accent) 72%, var(--fg)); }
 }
 .detail .wrbar { grid-template-columns: minmax(0, 12em) 1fr 4.2em 3.5em; }
 @media (max-width: 640px) { .detail .wrbar { grid-template-columns: minmax(0, 8em) 1fr 4.2em 3em; } }
+
+/* How you die: the killers list sits under the tiles. */
+#deaths-card h4 { margin: 18px 0 2px; }
