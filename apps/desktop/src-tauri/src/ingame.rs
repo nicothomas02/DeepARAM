@@ -354,7 +354,7 @@ pub(crate) fn local_agent() -> ureq::Agent {
         .into()
 }
 
-fn live(agent: &ureq::Agent, path: &str) -> Option<Value> {
+pub(crate) fn live(agent: &ureq::Agent, path: &str) -> Option<Value> {
     agent.get(format!("{LIVE}{path}")).call().ok()?.body_mut().read_json().ok()
 }
 
@@ -1002,7 +1002,8 @@ pub fn watch(app: AppHandle) {
             if last_check.is_none_or(|at| at.elapsed() >= every) {
                 last_check = Some(Instant::now());
                 let stats = if enabled(&app) { live(&agent, "/gamestats") } else { None };
-                let mayhem = stats.as_ref().and_then(|s| s.get("gameMode")?.as_str()) == Some(MAYHEM_MODE);
+                let mode = stats.as_ref().and_then(|s| s.get("gameMode")?.as_str());
+                let mayhem = mode == Some(MAYHEM_MODE);
                 let game_time = stats.as_ref().and_then(|s| s.get("gameTime")?.as_f64()).unwrap_or(0.0);
                 if mayhem && !in_game {
                     start(&app, &agent, game_time);
@@ -1010,6 +1011,9 @@ pub fn watch(app: AppHandle) {
                     tick(&app, &agent, game_time);
                 } else if in_game {
                     stop(&app);
+                } else if mode == Some(crate::practice::PRACTICE_MODE) {
+                    // the owner's Practice Tool drills: the game's stat sheet, between Mayhem games (practice.rs)
+                    crate::practice::tick(&app, &agent);
                 }
             }
             let (in_game, read) = {

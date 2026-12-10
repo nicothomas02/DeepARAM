@@ -12,12 +12,14 @@ mod hud;
 mod ingame;
 #[cfg(feature = "owner")]
 mod phone;
+#[cfg(feature = "owner")]
+mod practice;
 mod procs;
 // Public build: empty stand-ins, so the owner-only code above isn't compiled in.
 #[cfg(not(feature = "owner"))]
 mod owner_off;
 #[cfg(not(feature = "owner"))]
-pub(crate) use owner_off::{archive, phone, replay};
+pub(crate) use owner_off::{archive, phone, practice, replay};
 #[cfg(feature = "owner")]
 mod replay;
 mod review;
@@ -698,6 +700,7 @@ fn main() {
             replay::replay_history,
             replay::replay_history_part,
             phone::companion_prefs,
+            practice::practice_drills,
             sharing::offers_choice
         ])
         // Must come first: a second launch focuses the running app instead of opening another.
