@@ -81,7 +81,7 @@ const main = async () => {
       const lit = new Set<number>([...(p.pointers ?? []).map((x: { item: Named }) => itemId(x.item?.icon ?? null) % 10000), ...(p.breakpoints ?? []).filter((b: { passed: boolean; kind: string }) => b.passed && b.kind === "item").map((b: { id: number }) => b.id % 10000)]);
       const off: Record<string, number | null> = {};
       for (const name of ruleNames) { rules[name].on = false; off[name] = engineNext(run()) ?? null; rules[name].on = true; }
-      appendFileSync(outPath, JSON.stringify({ champ: a, k, win: r.win, owned: game.items.map((i) => i % 10000), real: items[k] % 10000, next: nx, site: opts, sc: opts.map((i) => sc.get(i) ?? null), lit: opts.filter((i) => lit.has(i)), off }) + "\n");
+      appendFileSync(outPath, JSON.stringify({ game: r.game, taken, champ: a, k, win: r.win, owned: game.items.map((i) => i % 10000), real: items[k] % 10000, next: nx, site: opts, sc: opts.map((i) => sc.get(i) ?? null), lit: opts.filter((i) => lit.has(i)), off }) + "\n");
     }
   }
 };
