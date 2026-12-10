@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Each champion's real win lead per legendary item, shared by the build engine's data checks and the item scores.
+
+Nico 2026-12-10: "prioritize data until the simulator's gap closes more". The engine's data veto (dataVeto in
+web/src/lib/engine/build-engine.ts and apps/native/engine/src/plan.cpp), the augment-interactions item score
+(research/augment-interactions/best_score.py) and the base-card score all read this one table, so the real-data
+side of every item decision is computed once.
+
+Lead, in win-rate points, AramHex latest patch, all brackets: (holders' win rate - the champion's) shrunk toward 0 by
+games (g / (g + PRIOR), PRIOR 400, as simulator/tools/calibration.py), plus the item's measured selection offset
+(research/selection-bias: the clear offsets measured without this champion's own archive games where they exist,
+else the shrunk scan), because counter items are bought into harder games and look worse than they are. se is the
+unshrunk binomial standard error, in points. Correlated, not causal: holders differ in more than the item.
+
+Writes web/src/data/item-real-lead.json: {"about", "patch", "prior", "champions": {champion id: {item id: [lead, se,
+games]}}}, legendaries with MIN_GAMES or more holder games.
+"""
+import json, math, os
+
+R = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+PRIOR, MIN_GAMES = 400, 300
+OUT = os.path.join(R, "web", "src", "data", "item-real-lead.json")
+
+
+def offsets():
+    """item id -> (default offset, {champion id: offset without that champion's games}), in points."""
+    out = {}
+    shrunk = os.path.join(R, "research", "selection-bias", "item-situation-offsets-shrunk.json")
+    clear = os.path.join(R, "research", "selection-bias", "item-situation-offsets-clear.json")
+    if os.path.exists(shrunk):
+        for k, v in json.load(open(shrunk)).items():
+            out[k] = (v if isinstance(v, (int, float)) else v.get("offset", 0.0), {})
+    if os.path.exists(clear):
+        for k, v in json.load(open(clear))["offsets"].items():
+            out[k] = (v["offset"], v.get("by_champion") or {})
+    return out
+
+
+def build():
+    patch = json.load(open(os.path.join(R, "data", "aramhex", "patches", "index.json")))["latest"]
+    real = json.load(open(os.path.join(R, "data", "aramhex", "patches", patch, "items.json")))
+    items = json.load(open(os.path.join(R, "simulator", "data", "items.json")))["items"]
+    legendary = {v["id"] for v in items.values() if v.get("slot") == "legendary"}
+    off = offsets()
+    champions = {}
+    for cid, ri in real.items():
+        games, wins = ri["all"]
+        if not games:
+            continue
+        wr = wins / games
+        row = {}
+        for xid, (g, w) in ri["items"].items():
+            i = int(xid)
+            base = i - 120000 if i > 120000 else i
+            if g < MIN_GAMES or (i not in legendary and base not in legendary):
+                continue
+            p = w / g
+            o, by = off.get(str(base), (0.0, {}))
+            lead = (p - wr) * 100 * g / (g + PRIOR) + by.get(cid, o)
+            se = 100 * math.sqrt(max(p * (1 - p), 1e-6) / g)
+            row[xid] = [round(lead, 2), round(se, 2), g]
+        if row:
+            champions[cid] = row
+    return {"about": __doc__.split("\n\n")[2].replace("\n", " ") + " research/calibration/real_lead.py.",
+            "patch": patch, "prior": PRIOR, "champions": champions}
+
+
+if __name__ == "__main__":
+    d = build()
+    with open(OUT, "w") as f:
+        json.dump(d, f, separators=(",", ":"), sort_keys=True)
+        f.write("\n")
+    print(f"{len(d['champions'])} champions, {sum(len(v) for v in d['champions'].values())} items -> {OUT}")
