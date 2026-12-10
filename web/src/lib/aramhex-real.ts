@@ -1,4 +1,5 @@
 import "server-only";
+import { MIN_GAMES } from "./card-score";
 import { readRepoJson } from "./repo-data";
 
 // Real game counts straight from the AramHex files (data/aramhex/patches/<latest>/, written by fetch.py), for the
@@ -32,4 +33,17 @@ export function shrunkLifts(rows: Count[]): number[] {
   const noise = ok.reduce((t, r) => t + r.games * v(r), 0) / n;
   const tau2 = Math.max(1e-6, spread - noise);
   return rows.map((r) => (r.games ? mean + (tau2 / (tau2 + v(r))) * (lift(r) - mean) : mean));
+}
+
+/** Options in DeepScore order: those with MIN_GAMES real games first (else the most played alone may lead, so a tiny
+ *  sample can't win; lib/card-score.ts canLead), each group by shrunk lift. Weapon of Destiny and Pentakill picks (Nico 2026-12-06). */
+export function byDeepScore<T extends { games: number; lift: number }>(opts: T[], lift: (o: T) => number = (o) => o.lift): T[] {
+  const lead = mayLead(opts);
+  return [...opts].sort((a, b) => Number(lead(b)) - Number(lead(a)) || lift(b) - lift(a));
+}
+
+/** Which options may lead: MIN_GAMES real games, else only the most played. */
+export function mayLead<T extends { games: number }>(opts: T[]): (o: T) => boolean {
+  const most = opts.reduce<T | null>((a, b) => (!a || b.games > a.games ? b : a), null);
+  return opts.some((o) => o.games >= MIN_GAMES) ? (o) => o.games >= MIN_GAMES : (o) => o === most;
 }

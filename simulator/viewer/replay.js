@@ -65,6 +65,14 @@
   onSettings(() => { reduceMotion = readMotion(); });
   /** @template {keyof SimReplayElements} K @param {K} id @returns {SimReplayElements[K]} */
   const $ = (id) => /** @type {SimReplayElements[K]} */ (/** @type {unknown} */ (document.getElementById(id)));
+  // The play button is an icon (2026-12-07): its name and tooltip say what pressing it does.
+  /** @param {boolean} on */
+  function showPlay(on) {
+    const b = $("play");
+    if (on) b.dataset.on = "1"; else delete b.dataset.on;
+    b.setAttribute("aria-label", on ? T("Pause") : T("Play"));
+    b.title = on ? T("Pause") : T("Play");
+  }
 
   // index and traces are null until index.json is in, and champ, trace and fight until the first fight loads
   // (load()); what reads them runs after.
@@ -205,7 +213,7 @@
     trace = custom[champ.id] || traces[champ.id];
     fight = prepare(trace);
     t = 0; playing = true; shown.clear(); clipState.slot = null;
-    $("play").textContent = T("Pause");
+    showPlay(true);
     // Titles ("the Loose Cannon") are English only, so other languages show the name alone.
     $("title").textContent = champ.name;
     $("total").textContent = fight.duration.toFixed(1);
@@ -2304,7 +2312,7 @@
     if (!soundOn) for (const a of voices) a.pause();
     syncAmbience();
     const b = $("sound");
-    b.textContent = soundOn ? T("Sound on") : T("Sound off");
+    b.title = soundOn ? T("Sound on") : T("Sound off");
     b.setAttribute("aria-pressed", String(soundOn));
   }
   for (const type of ["pointerdown", "keydown"])
@@ -2456,16 +2464,46 @@
       [T("Time alive"), T("{n} s", { n: (sm.time_alive || 0).toFixed(1) })],
       [T("Kills / min"), sm.kills_per_minute.toFixed(1)],
       [T("This fight"), T("{n} s", { n: f.duration.toFixed(1) })],
-      [f.team.length === 1 ? T("Enemy") : T("Enemies"), f.team.map((id) => NAME("champions", id, (byId.get(id.toLowerCase()) || { name: id }).name)).join(", ")],
+      [f.team.length === 1 ? T("Enemy") : T("Enemies"), f.team.length === 1 ? enemyName(f.team[0]) : T("vs {n} champions", { n: f.team.length })],
     ];
     const box = $("stats"); box.textContent = "";
     for (const [k, v] of st) {
       const d = document.createElement("div");
       const s = document.createElement("small"); s.textContent = k;
       const bb = document.createElement("b"); bb.textContent = v;
-      if (k === "Enemy team") { bb.style.fontSize = "13px"; d.style.gridColumn = "1 / -1"; }
       d.append(s, bb); box.append(d);
     }
+    // Many enemies: a strip of their icons (name on hover, in the label for screen readers) that folds after one row,
+    // instead of a comma-separated wall of ~40 names (round 3 sweep, 2026-12-07).
+    if (f.team.length > 1) box.append(enemyStrip(f.team));
+  }
+  /** @param {string} id */
+  function enemyName(id) { return NAME("champions", id, (byId.get(String(id).toLowerCase()) || { name: id }).name); }
+  /** @param {string[]} team */
+  function enemyStrip(team) {
+    const wrap = document.createElement("div"); wrap.className = "enemy-strip";
+    const list = document.createElement("ul"); list.className = "enemy-icons";
+    list.setAttribute("aria-label", team.map(enemyName).join(", "));
+    for (const id of team) {
+      const li = document.createElement("li");
+      const c = document.createElement("canvas"); c.width = 48; c.height = 48;
+      c.title = enemyName(id); c.setAttribute("role", "img"); c.setAttribute("aria-label", c.title);
+      paintIcon(c, iconRow(id), 0, 48);
+      li.append(c); list.append(li);
+    }
+    wrap.append(list);
+    const more = document.createElement("button");
+    more.type = "button"; more.className = "enemy-more"; more.setAttribute("aria-expanded", "false");
+    more.textContent = T("Show all"); more.hidden = true;
+    more.addEventListener("click", () => {
+      const open = wrap.classList.toggle("open");
+      more.setAttribute("aria-expanded", String(open));
+      more.textContent = open ? T("Show less") : T("Show all");
+    });
+    wrap.append(more);
+    // The toggle only when the icons need a second row.
+    requestAnimationFrame(() => { more.hidden = list.scrollHeight <= list.clientHeight + 2; });
+    return wrap;
   }
   /** @param {SimFrameState} s */
   function renderBars(s) {
@@ -2551,7 +2589,7 @@
     team = tf;
     tacc = null;
     t = 0; playing = true; shown.clear(); cam.x = null;
-    $("play").textContent = T("Pause");
+    showPlay(true);
     const n = [0, 1].map((side) => tf.units.filter((x) => x.side === side).length);
     $("title").textContent = n[0] + "v" + n[1];
     $("total").textContent = tf.duration.toFixed(1);
@@ -2861,7 +2899,7 @@
     if (playing && !dragging) {
       t = Math.min(tf.duration, t + dt * speed);
       if (t >= tf.duration) {
-        playing = false; $("play").textContent = T("Play");
+        playing = false; showPlay(false);
         if (before < tf.duration) {
           if (tf.winner === "ally") haptic("win");
           if (mapSounds && tf.winner !== "none") announce(tf.winner === "ally" ? "victory" : "defeat");
@@ -3335,7 +3373,7 @@
       const before = t;
       if (playing && !dragging) {
         t = Math.min(fight.duration, t + dt * speed);
-        if (t >= fight.duration) { playing = false; $("play").textContent = T("Play"); if (before < fight.duration && !fight.death) haptic("win"); if (before < fight.duration) mapEnd(); }
+        if (t >= fight.duration) { playing = false; showPlay(false); if (before < fight.duration && !fight.death) haptic("win"); if (before < fight.duration) mapEnd(); }
         // Clips for casts that started during this frame.
         let latest = null;
         for (const c of fight.casts) if (c.t > before && c.t <= t) latest = !latest || c.s === "R" ? c : latest;
@@ -3373,18 +3411,30 @@
   $("champ").addEventListener("change", () => { load($("champ").value); });
   $("rand").addEventListener("click", () => {
     const opts = $("champ").options;
+    if (!opts.length) return;
     const pick = opts[Math.floor(Math.random() * opts.length)].value;
     $("champ").value = pick; load(pick);
   });
+  // The site's Fight tab has its own Random at the top (components/SimFight.tsx): in 1v1 it picks a random champion
+  // here; the team page (team.html) answers it in 2v2 to 5v5.
+  window.addEventListener("message", (e) => {
+    if (e.origin === location.origin && e.data && e.data.type === "deeparam-sim-random" && !TEAM) $("rand").click();
+  });
+  // The gear menu closes on a click outside it and on Escape.
+  const setMenu = /** @type {HTMLDetailsElement | null} */ (document.getElementById("setMenu"));
+  if (setMenu) {
+    document.addEventListener("click", (e) => { if (setMenu.open && !setMenu.contains(/** @type {Node} */ (e.target))) setMenu.open = false; });
+    setMenu.addEventListener("keydown", (e) => { if (e.key === "Escape" && setMenu.open) { setMenu.open = false; setMenu.querySelector("summary")?.focus(); } });
+  }
   $("play").addEventListener("click", () => {
     const cur = team || fight;
     if (!cur) return;
     if (t >= cur.duration) { t = 0; shown.clear(); }
     playing = !playing;
-    $("play").textContent = playing ? T("Pause") : T("Play");
+    showPlay(playing);
     if (!playing) video.pause();
   });
-  $("restart").addEventListener("click", () => { t = 0; shown.clear(); playing = true; $("play").textContent = T("Pause"); });
+  $("restart").addEventListener("click", () => { t = 0; shown.clear(); playing = true; showPlay(true); });
   $("speed").addEventListener("change", () => { speed = parseFloat($("speed").value); });
   $("sound").addEventListener("click", () => { soundOn = !soundOn; saveSound(); syncSound(); });
   syncSound();  // the button shows the saved setting from the start

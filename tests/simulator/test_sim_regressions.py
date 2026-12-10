@@ -518,6 +518,23 @@ def _hs_out(run_json, champ, items, augs, *extra):
     return summary(out)["heal_shield_out"]
 
 
+def test_heal_shield_allies_leaves_out_self_healing(run_json):
+    """heal_shield_allies is only what goes to teammates: a tank's own healing (Ravenous Bind) counts in
+    heal_shield_out outside a 5v5 but never for allies, while an enchanter's ally heals and shields do."""
+    def run(champ, items, augs=""):
+        args = ["--champ", champ, "--trials", "60", "--seed", "7", "--json"] + (["--items", items] if items else []) + (["--augs", augs] if augs else [])
+        return summary(run_json("mayhem_sim", args))
+    tank = run("Leona", "sorcerers,heartsteel,warmogs,rod_of_ages,dusk_and_dawn,spirit_visage", "hellbent,tank_engine,ravenous_bind,goliath")
+    assert tank["heal_shield_out"] > 10000 and tank["heal_shield_allies"] == 0
+    support = run("Janna", "moonstone,redemption,ardent_censer,dawncore,flowing_water,locket")
+    assert 0 < support["heal_shield_allies"] <= support["heal_shield_out"]
+    # Karma's E (Inspire) shields an ally (a hand override that needed the ally flag); ally-only heals (Senna Q)
+    # count after the Howling Abyss cut on ally heals, the same as in heal_shield_out.
+    assert run("Karma", "shurelyas,moonstone,redemption,ardent_censer,flowing_water,locket")["heal_shield_allies"] > 0
+    senna = run("Senna", "")
+    assert senna["heal_shield_allies"] == pytest.approx(senna["heal_shield_out"], abs=1)
+
+
 @pytest.mark.parametrize("champ", ["Lulu", "Janna"])
 def test_heal_modifiers_multiply_with_heal_and_shield_power(run_json, champ):
     # League wiki, Heal and shield power: the stat "stacks additively with itself, but multiplicatively with other
@@ -680,10 +697,13 @@ def test_item_haste_shortens_unending_despairs_drain(run_json):
 
 
 def test_unending_despair_heals_from_its_drain(run_json):
-    with_ud = summary(run_json("mayhem_sim", MUNDO + ["--items", "plated,warmogs,unending_despair"]))
-    without = summary(run_json("mayhem_sim", MUNDO + ["--items", "plated,warmogs,spirit_visage"]))
-    # Spirit Visage raises healing received by 25%; the drain's own heal still puts Unending Despair close to it.
-    assert with_ud["healing"] > 0.85 * without["healing"]
+    # On a tank with no healing of its own (Malphite), Unending Despair's drain heal shows plainly: about twice the
+    # healing of Randuin's in the same slot (without the heal they're even). It was compared with Spirit Visage on
+    # Dr. Mundo, whose own regeneration (amplified by Spirit Visage) grew with main's 12-10 healing changes.
+    args = ["--champ", "Malphite", "--trials", "200", "--seed", "7", "--threads", "1", "--json"]
+    with_ud = summary(run_json("mayhem_sim", args + ["--items", "plated,jaksho,unending_despair"]))
+    randuins = summary(run_json("mayhem_sim", args + ["--items", "plated,jaksho,randuins"]))
+    assert with_ud["healing"] > 1.5 * randuins["healing"], (with_ud["healing"], randuins["healing"])
 
 
 def test_item_haste_leaves_items_without_cooldowns_alone(run_json):

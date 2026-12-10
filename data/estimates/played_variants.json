@@ -1,0 +1,40 @@
+{
+ "_note": "Played variants: a style built around one off-style item, shown as its own page tab (played, few games, never the default; the apps leave it out). Not found by niche_builds.py, whose styles go by each item's main style: one item doesn't make a style. Listed by Nico's decision 2026-12-06 ('Own playstyle tab'). games / win_rate: AramHex 16.22 + 16.23 item stats for the signature item on the champion, in any build (public data has item totals only, so not this exact path); share: of the champion's games. sim: the simulator at 4 items, seeds 7-10 (research/find-missed-builds), against the same item on the usual crit build.",
+ "champions": {
+  "804": [
+   {
+    "style": "onhit-124011",
+    "base": "onhit",
+    "variant": 124011,
+    "niche": true,
+    "played": true,
+    "share": 0.0005,
+    "games": 2828,
+    "win_rate": 0.543,
+    "starters": [
+     1038
+    ],
+    "boots": [
+     3006
+    ],
+    "core": [
+     124011,
+     3085,
+     3087
+    ],
+    "later": [
+     3124
+    ],
+    "reason": "More attacks proc its ally heal: Runaan's Hurricane bolts, Statikk Shiv and Guinsoo's Rageblade.",
+    "sim": {
+     "damage": 2996,
+     "healing": 518,
+     "vs": {
+      "damage": 3322,
+      "healing": 317
+     }
+    }
+   }
+  ]
+ }
+}

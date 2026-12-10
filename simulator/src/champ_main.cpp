@@ -381,10 +381,10 @@ std::string summaryJson(const Summary& s) {
                   "{\"mean_dps\": %.1f, \"ci95\": %.1f, \"p5\": %.1f, \"median\": %.1f, \"p95\": %.1f, "
                   "\"single_target_dps\": %.1f, \"kills_per_minute\": %.3f, \"survival_rate\": %.4f, "
                   "\"time_alive\": %.2f, \"damage_per_fight\": %.0f, \"damage_taken_per_s\": %.1f, \"dps_short_fight\": %.1f, \"dps_long_fight\": %.1f, "
-                  "\"damage_taken\": %.0f, \"damage_mitigated\": %.0f, \"healing\": %.0f, \"shielding\": %.0f, \"heal_shield_out\": %.0f, \"cc_seconds\": %.2f, \"cc_hard_seconds\": %.2f, \"ally_amp\": %.4f, \"ally_gain\": %.0f, \"bonus_move_speed\": %.1f, \"share_by_source\": {",
+                  "\"damage_taken\": %.0f, \"damage_mitigated\": %.0f, \"healing\": %.0f, \"shielding\": %.0f, \"heal_shield_out\": %.0f, \"heal_shield_allies\": %.0f, \"cc_seconds\": %.2f, \"cc_hard_seconds\": %.2f, \"ally_amp\": %.4f, \"ally_gain\": %.0f, \"bonus_move_speed\": %.1f, \"share_by_source\": {",
                   s.meanDps, s.ci95, s.p5, s.median, s.p95, s.singleTargetDps, s.killsPerMinute, s.survivalRate,
                   s.meanTimeAlive, s.damagePerFight, s.damageTakenPerSec, s.shortDps, s.longDps, s.damageTaken, s.damageMitigated, s.healing,
-                  s.shielding, s.healShieldOut, s.ccSeconds, s.ccHardSeconds, s.allyAmp, s.allyGain, s.bonusMs);
+                  s.shielding, s.healShieldOut, s.healShieldAllies, s.ccSeconds, s.ccHardSeconds, s.allyAmp, s.allyGain, s.bonusMs);
     std::string out = buf;
     for (int i = 0; i < SrcCount; ++i) {
         std::snprintf(buf, sizeof buf, "%s\"%s\": %.4f", i ? ", " : "", kSourceNames[i], s.shareBySource[i]);
@@ -476,7 +476,7 @@ int mayhem::cliMain(int argc, char** argv) {
     std::vector<std::string> team, allies;
     int trials = 0;
     long long seed = -1;
-#ifdef __EMSCRIPTEN__
+#if !MAYHEM_THREADS
     int threads = 1;
 #else
     int threads = static_cast<int>(std::max(1u, std::thread::hardware_concurrency()));
@@ -747,7 +747,8 @@ int mayhem::cliMain(int argc, char** argv) {
                 if (team5) lib.rules.teamEngine = 1;
                 std::array<std::vector<FightTrace>, 2> traces;
                 const bool trace5 = lib.rules.teamEngine > 0 && !tracePath.empty();
-                const TeamResult tr = lib.rules.teamEngine > 0 ? runTeam5(lib, mine, theirs, n, trace5 ? &traces : nullptr) : runTeam(lib, mine, theirs, n);
+                const TeamResult tr = lib.rules.teamEngine > 0 ? runTeam5(lib, mine, theirs, n, trace5 ? &traces : nullptr, static_cast<uint64_t>(-1), threads)
+                                                                 : runTeam(lib, mine, theirs, n, threads);
                 if (trace5 && !writeTeamTrace(lib, tr, traces, tr.members.front().scenario, tracePath)) return 1;
                 if (!trace5 && !tracePath.empty() &&
                     !writeTrace(lib, *c, tr.members.front().build, tr.members.front().scenario, tr.members.front().summary, tracePath))
@@ -800,21 +801,7 @@ int mayhem::cliMain(int argc, char** argv) {
                 Build b{items, augs};
                 lib.validate(b);
                 const int n = lib.optimizer.finalTrials;
-#ifdef __EMSCRIPTEN__
-                // No threads in the browser build: the page runs the simulator in a Web Worker.
-                const std::vector<Result> res = runTrials(lib, *c, b, sc, 0, n);
-#else
-                std::vector<Result> res(static_cast<size_t>(n));
-                std::vector<std::thread> pool;
-                const int t = std::max(1, std::min(threads, n));
-                for (int w = 0; w < t; ++w)
-                    pool.emplace_back([&, w] {
-                        const int from = n * w / t, to = n * (w + 1) / t;
-                        auto part = runTrials(lib, *c, b, sc, static_cast<uint64_t>(from), to - from);
-                        std::copy(part.begin(), part.end(), res.begin() + from);
-                    });
-                for (auto& th : pool) th.join();
-#endif
+                const std::vector<Result> res = runTrialsOn(lib, *c, b, sc, n, threads);
                 ranked.push_back({b, summarize(res)});
             } else {
                 ranked = optimize(lib, *c, sc, threads, 5, metric);

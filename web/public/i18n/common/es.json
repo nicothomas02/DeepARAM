@@ -264,5 +264,11 @@
  "Support DeepARAM": "Apoya a DeepARAM",
  "Get the app": "Descarga la app",
  "Desktop app": "App de escritorio",
- "Next patch's Mayhem changes.": "Cambios de ARAM: Caos del próximo parche."
+ "Next patch's Mayhem changes.": "Cambios de ARAM: Caos del próximo parche.",
+ "Mayhem teamfights with each champion's best build the Simulator found": "Peleas de equipo de Mayhem con la mejor build que ha encontrado el simulador para cada campeón",
+ "Offline": "Sin conexión",
+ "You're offline.": "Estás sin conexión.",
+ "This page isn't saved on this device. These pages you opened recently still work without a connection.": "Esta página no está guardada en este dispositivo. Estas páginas que abriste hace poco funcionan sin conexión.",
+ "Saved on this device": "Guardado en este dispositivo",
+ "Nothing saved yet. Pages you open while online are kept here.": "Aún no hay nada guardado. Las páginas que abras con conexión se guardan aquí."
 }

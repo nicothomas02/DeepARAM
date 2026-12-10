@@ -96,6 +96,28 @@ describe("Weapon of Destiny by champion", () => {
     expect(rows.filter((r) => r.real).length).toBeGreaterThan(140);
   });
 
+  it("picks the best by DeepScore, not the most made, among items with enough games (Nico 2026-12-06)", () => {
+    let notMostMade = 0;
+    for (const r of rows) {
+      if (!r.real) {
+        expect(r.options, r.champion).toEqual([]);
+        continue;
+      }
+      const [first] = r.options;
+      expect(first.item.id, r.champion).toBe(r.real.item.id);
+      expect(first.score, r.champion).toBe(r.real.score);
+      expect(first.lead, r.champion).toBe(true);
+      // leaders first, each group by DeepScore; a low-sample item never ranks above one that may lead
+      const lead = r.options.filter((o) => o.lead);
+      expect(r.options.slice(0, lead.length), r.champion).toEqual(lead);
+      for (let k = 1; k < lead.length; k++) expect(lead[k].score, r.champion).toBeLessThanOrEqual(lead[k - 1].score);
+      if (r.options.some((o) => o.games > first.games)) notMostMade++;
+      expect(r.options.reduce((t, o) => t + o.share, 0), r.champion).toBeCloseTo(1, 5);
+    }
+    // some champions' best item is not their most made one
+    expect(notMostMade).toBeGreaterThan(0);
+  });
+
   it("switches against other enemy teams only to items players also make their Weapon, each a Legendary with a page", () => {
     for (const r of rows)
       for (const x of r.shifts) {

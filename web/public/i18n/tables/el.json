@@ -202,5 +202,15 @@
  "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "Το στυλ του προτεινόμενου build αυτού του πρωταθλητή, με AP ή AD όταν το στυλ δεν λέει τι ζημιά κάνει κυρίως.",
  "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Τα builds αυτού του πρωταθλητή κερδίζουν τόσο διαφορετικά που το καθένα έχει δική του σειρά. Εκτίμηση από τα αντικείμενα που ολοκληρώνουν οι παίκτες κάθε build.",
  "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point.": "Ποσοστό αγώνων με αυτόν τον πρωταθλητή (ή build). Κεχριμπαρί: λιγότεροι από 10.000 αγώνες, άρα το ποσοστό νίκης μπορεί να αποκλίνει περίπου 1 μονάδα.",
- "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "Λιγότεροι από 10.000 αγώνες πίσω από αυτή τη σειρά, άρα το ποσοστό νίκης μπορεί να αποκλίνει περίπου 1 μονάδα."
+ "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "Λιγότεροι από 10.000 αγώνες πίσω από αυτή τη σειρά, άρα το ποσοστό νίκης μπορεί να αποκλίνει περίπου 1 μονάδα.",
+ "Peak": "Κορυφή",
+ "Most common": "Πιο συνηθισμένο",
+ "Gap": "Διαφορά",
+ "Gap %": "Διαφορά %",
+ "The best build the Simulator found for this stat, from the champion's live Mayhem augments.": "Το καλύτερο build που βρήκε ο προσομοιωτής για αυτό το στατιστικό, από τις τρέχουσες ενισχύσεις Mayhem του πρωταθλητή.",
+ "Its players' most-used build, on the same fights.": "Το build που χρησιμοποιούν περισσότερο οι παίκτες του, στις ίδιες μάχες.",
+ "How much the peak build adds over the most common one.": "Πόσα προσθέτει το build κορυφής σε σχέση με το πιο συνηθισμένο.",
+ "The gap as a share of the most common build's number.": "Η διαφορά ως ποσοστό του αριθμού του πιο συνηθισμένου build.",
+ "Builds": "Builds",
+ "DeepScore rates a pick from 0 to 100 against the rest of its own list: 50 is that list's average, and the letter is its tier (S 70+, A 59+, B 44+, C 32+, D below). Team shapes are compared with each other by how often teams built that way won, and shapes with few games are trusted less.": "Το DeepScore βαθμολογεί μια επιλογή από 0 έως 100 σε σχέση με την υπόλοιπη λίστα της: 50 είναι ο μέσος όρος της λίστας και το γράμμα είναι το tier της (S 70+, A 59+, B 44+, C 32+, D κάτω). Τα σχήματα ομάδων συγκρίνονται μεταξύ τους με βάση το πόσο συχνά κέρδισαν ομάδες στημένες έτσι, και τα σχήματα με λίγα παιχνίδια έχουν μικρότερη εμπιστοσύνη."
 }

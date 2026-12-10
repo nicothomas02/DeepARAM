@@ -23,6 +23,6 @@
  "Games": "게임 수",
  "Pentakill games on this champion.": "이 챔피언의 펜타킬 게임 수.",
  "The next best start pick when it's within the noise of the first. Either one works.": "첫 선택과 오차 범위 안에 있는 다음으로 좋은 시작 선택. 둘 다 괜찮습니다.",
- "From real Pentakill games. Each pick is the Empower that wins most above the champion's usual, among the ones players often pick. A high score can also come from the games and players who pick it: correlated, not proof it causes the wins.": "실제 펜타킬 게임 기준입니다. 각 선택은 플레이어가 자주 고르는 것 중 챔피언의 평소보다 가장 많이 이기는 강화입니다. 점수가 높은 것은 이를 고르는 게임과 플레이어 때문일 수도 있습니다. 상관관계이지 승리의 원인이라는 증거는 아닙니다.",
- "The basic ability to Empower at the start of the game: the one that wins most above the champion's usual, among those players often pick.": "게임 시작 때 강화할 기본 스킬: 플레이어가 자주 고르는 것 중 챔피언의 평소보다 가장 많이 이기는 것."
+ "From real Pentakill games. Each pick is the best Empower by DeepScore among those with 1,000+ games; Most popular on the champion page shows the most picked one. A high score can also come from the games and players who pick it: correlated, not proof it causes the wins.": "실제 펜타킬 게임 기준입니다. 각 선택은 1,000게임 이상인 것 중 DeepScore가 가장 높은 강화이며, 챔피언 페이지의 '가장 인기'는 가장 많이 고른 것을 보여줍니다. 점수가 높은 것은 이를 고르는 게임과 플레이어 때문일 수도 있습니다. 상관관계이지 승리의 원인이라는 증거는 아닙니다.",
+ "The basic ability to Empower at the start of the game: the best by DeepScore among picks with 1,000+ games. Most popular on the champion page shows the most picked one.": "게임 시작 시 강화할 기본 스킬: 1,000게임 이상인 선택 중 DeepScore가 가장 높은 것입니다. 챔피언 페이지의 '가장 인기'는 가장 많이 고른 것을 보여줍니다."
 }

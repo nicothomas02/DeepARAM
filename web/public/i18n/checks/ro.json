@@ -18,5 +18,7 @@
  "+{n} more": "Încă {n}",
  "On paper": "Pe hârtie",
  "In game": "În meci",
- "How to test": "Cum testezi"
+ "How to test": "Cum testezi",
+ "Missing augments": "Augmentări lipsă",
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Aproape fiecare campion primește aceste augmentări, dar fiecare campion de mai jos e ales des și n-a fost văzut niciodată luându-le pe cele arătate. Joacă-l și urmărește alegerile de augmentări: dacă una nu apare niciodată, Riot a scos-o pentru acel campion, iar dacă nu pare intenționat, merită raportat."
 }

@@ -10,6 +10,7 @@ import championIds from "@/data/champion-ids.json";
 import { hintFor } from "@/lib/glossary";
 import { T, useNames, useT } from "./I18n";
 import BuildBadges from "./BuildBadges";
+import { Mark, type TipPart } from "./TipButton";
 import { ARCH_LABEL, STYLE_ICON } from "@/lib/build-labels";
 import { EmptyState } from "@/components/EmptyState";
 import DeepScore from "./DeepScore";
@@ -19,11 +20,12 @@ import { useAdvanced } from "./Advanced";
 import ArchetypeTags from "./ArchetypeTags";
 import { openRankings, RANKINGS_ID } from "./HowRankings";
 import type { TagInfo } from "@/lib/tag-info";
+import RoleIcon from "./RoleIcon";
 
 export type Column = {
   key: string;
   label: string;
-  format?: "pct" | "pts" | "spread" | "num" | "num2" | "int" | "sec" | "text" | "champion" | "champion-icon" | "augment" | "item" | "items" | "ability" | "tier" | "deepscore" | "tags" | "mates";
+  format?: "pct" | "pts" | "spread" | "num" | "num2" | "int" | "sec" | "text" | "champion" | "champion-icon" | "augment" | "item" | "items" | "ability" | "tier" | "deepscore" | "tags" | "mates" | "role";
   sortable?: boolean;
   /** For "augment" columns: the row key holding the augment id, for its icon; for "item" and "ability" columns, the
    *  icon's address. "items" columns hold several items: names, icons (iconKey) and pages (hrefKey), each joined by "|". */
@@ -56,6 +58,9 @@ export type Column = {
   estKey?: string;
   /** For "champion" columns: the row key holding its build badges, comma-separated ("tech", "low"; lib/build-badges.ts). */
   badgeKey?: string;
+  /** For "champion" columns: the row key holding how a Simulator build was found, shown as a marker icon after the name:
+   *  "projected" (the Simulator's own best build) or "simulated" (players' own build, simulated). */
+  simKey?: string;
   /** For "tags" columns: the colour and meaning of each tag (the cell holds them comma-separated). */
   tags?: TagInfo;
   /** Phones (globals.css): "hide" drops the column below 640px, "wide" only below 360px, so the main numbers fit
@@ -149,7 +154,7 @@ function TierChip({ tier, was, edge }: { tier: string; was: Row[string] | undefi
 
 // Numbers get a colour where it means something: win rates above or below an even 50%, and changes up or down.
 function cellClass(c: Column, v: Row[string]) {
-  if (!c.format || ["text", "champion", "champion-icon", "augment", "item", "items", "ability", "tier", "tags", "mates"].includes(c.format)) return "";
+  if (!c.format || ["text", "champion", "champion-icon", "augment", "item", "items", "ability", "tier", "tags", "mates", "role"].includes(c.format)) return "";
   const n = Number(v);
   if (v === null || v === "" || Number.isNaN(n)) return "num";
   if (c.format === "pct" && /win/.test(c.key)) return n >= 0.52 ? "num wr-high" : n <= 0.48 ? "num wr-low" : "num";
@@ -287,6 +292,13 @@ function ItemSet({ names, icons, hrefs }: { names: string; icons: string; hrefs:
   );
 }
 
+// The Simulator leaderboards' peak builds (Nico 2026-12-06): the Simulator's own best build, or its players' own build
+// when that is already the best it found.
+const SIM_MARK: Record<string, TipPart[]> = {
+  projected: [{ t: "Projected" }, { t: "The Simulator's best build for this stat, not tested in real games yet." }],
+  simulated: [{ t: "Simulated" }, { t: "Its players' most-used build is already the best the Simulator found." }],
+};
+
 // A champion's name opens its page (on one build's tab for a build row).
 // What follows a champion's name, on one wrapping line: its build style (with AP or AD when the style doesn't say it),
 // then its build badges and patch-day mark. Each mark is one chip, so Less played no longer pushes the style onto a line
@@ -298,7 +310,8 @@ function NameMarks({ row: r, col: c }: { row: Row; col: Column }) {
   const dmg = c.damageKey && r[c.damageKey] ? String(r[c.damageKey]) : null;
   const badges = c.badgeKey && r[c.badgeKey] ? String(r[c.badgeKey]) : null;
   const mark = c.markKey && (r[c.markKey] === "buff" || r[c.markKey] === "nerf") ? String(r[c.markKey]) : null;
-  if (!style && !dmg && !badges && !mark) return null;
+  const sim = c.simKey && (r[c.simKey] === "projected" || r[c.simKey] === "simulated") ? String(r[c.simKey]) : null;
+  if (!style && !dmg && !badges && !mark && !sim) return null;
   return (
     <span className="name-marks">
       {(style || dmg) && (
@@ -318,6 +331,7 @@ function NameMarks({ row: r, col: c }: { row: Row; col: Column }) {
           {t(mark === "buff" ? "Buffed" : "Nerfed")}
         </small>
       )}
+      {sim && <Mark kind={sim === "projected" ? "estimated" : "sim"} parts={SIM_MARK[sim]} />}
     </span>
   );
 }
@@ -558,7 +572,7 @@ export default function DataTable({
               {columns.map((c) => (
                 <th
                   key={c.key}
-                  className={cls(c, c.format && !["text", "champion", "champion-icon", "augment", "item", "items", "ability", "tier", "tags", "mates"].includes(c.format) ? "num" : "")}
+                  className={cls(c, c.format && !["text", "champion", "champion-icon", "augment", "item", "items", "ability", "tier", "tags", "mates", "role"].includes(c.format) ? "num" : "")}
                   aria-sort={c.sortable !== false && sort.key === (c.sortKey ?? c.key) ? (sort.desc ? "descending" : "ascending") : undefined}
                 >
                   {c.sortable === false ? (
@@ -639,6 +653,8 @@ export default function DataTable({
                       <DeepScore value={r[c.key] as number} help={c.hint} edge={typeof r.edge === "number" ? r.edge : typeof r.deepEdge === "number" ? r.deepEdge : undefined} />
                     ) : c.format === "tags" && c.tags ? (
                       <ArchetypeTags names={String(r[c.key] ?? "").split(",")} info={c.tags} compact />
+                    ) : c.format === "role" && r[c.key] ? (
+                      <RoleIcon role={String(r[c.key])} />
                     ) : c.format === "tier" && r[c.key] ? (
                       <TierChip tier={String(r[c.key])} was={r[`${c.key}_was`]} edge={r[`${c.key}_edge`]} />
                     ) : c.format === "pct" && c.rangeKeys && typeof r[c.key] === "number" && typeof r[c.rangeKeys[0]] === "number" && typeof r[c.rangeKeys[1]] === "number" ? (

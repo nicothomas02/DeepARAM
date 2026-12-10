@@ -22,7 +22,7 @@ export default function Pentakill({ rows }: { rows: PentakillRow[] }) {
       format: "ability",
       iconKey: "startIcon",
       sortable: false,
-      hint: t("The basic ability to Empower at the start of the game: the one that wins most above the champion's usual, among those players often pick."),
+      hint: t("The basic ability to Empower at the start of the game: the best by DeepScore among picks with 1,000+ games. Most popular on the champion page shows the most picked one."),
     },
     {
       key: "level18",
@@ -89,7 +89,7 @@ export default function Pentakill({ rows }: { rows: PentakillRow[] }) {
       <DataTable columns={columns} rows={data} initialSort={{ key: "startScore", desc: true }} searchKey="champion" searchLabel={t("Find a champion")} urlTab="pentakill" />
       <p className="patch-note">
         {t(
-          "From real Pentakill games. Each pick is the Empower that wins most above the champion's usual, among the ones players often pick. A high score can also come from the games and players who pick it: correlated, not proof it causes the wins.",
+          "From real Pentakill games. Each pick is the best Empower by DeepScore among those with 1,000+ games; Most popular on the champion page shows the most picked one. A high score can also come from the games and players who pick it: correlated, not proof it causes the wins.",
         )}
       </p>
     </>

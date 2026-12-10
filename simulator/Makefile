@@ -25,6 +25,9 @@ test: champ_test mayhem_sim
 # are also published in viewer/replay-data/live/, so the native apps can load the data the site runs
 # (deeparam.com/embed/simulator/replay-data/live/<name>.json) instead of a copy bundled at install time;
 # live/files.json lists them, so an app learns about a newly embedded file without an update.
+# Threaded browser build: a thread pool as big as the device's cores (at most 8), and mimalloc, whose per-thread
+# heaps keep the threads from queueing on one allocator lock (without it four threads ran slower than one).
+WASM_MT_FLAGS = '-sPTHREAD_POOL_SIZE=Math.min(8,navigator.hardwareConcurrency||1)' -sMALLOC=mimalloc
 EMBED_DATA = mayhem_rules champions items augments augment_pools cn_enemy_pool combos headliners onhit_effects targetability
 wasm-mayhem: $(CHAMP_SRC) $(CHAMP_HDR)
 	mkdir -p dist dist/embed
@@ -36,6 +39,12 @@ wasm-mayhem: $(CHAMP_SRC) $(CHAMP_HDR)
 		-sMODULARIZE -sEXPORT_NAME=MayhemSim -sALLOW_MEMORY_GROWTH -sENVIRONMENT=worker,web,node \
 		-sINVOKE_RUN=0 -sEXIT_RUNTIME=0 -sEXPORTED_RUNTIME_METHODS=callMain,FS \
 		$(foreach f,$(EMBED_DATA),--embed-file dist/embed/$(f).json@data/$(f).json)
+	# The same engine with threads (mayhem_sim_mt.js): fights spread over the device's cores, the same results. The
+	# page's worker uses it only where the browser allows threads (a cross-origin isolated page), else mayhem_sim.js.
+	$(EMCC) -std=c++17 -O2 -ffp-contract=off -fexceptions -pthread $(CHAMP_SRC) -o dist/mayhem_sim_mt.js \
+		-sMODULARIZE -sEXPORT_NAME=MayhemSim -sALLOW_MEMORY_GROWTH -sENVIRONMENT=worker,web,node \
+		-sINVOKE_RUN=0 -sEXIT_RUNTIME=0 -sEXPORTED_RUNTIME_METHODS=callMain,FS \
+		$(WASM_MT_FLAGS) $(foreach f,$(EMBED_DATA),--embed-file dist/embed/$(f).json@data/$(f).json)
 
 # Fight replays for viewer/: one traced fight per champion, plus Riot's icons and
 # ability clips (CLIPS=--clips stores shrunk clips locally instead of streaming them).
@@ -49,7 +58,7 @@ replay: mayhem_sim
 	./mayhem_sim --all --search smart --trace-dir viewer/replay-data/traces --json > viewer/replay-data/best-builds.json
 	./mayhem_sim --all --search smart --game-data data/pbe --json > viewer/replay-data/pbe/best-builds.json
 	python3 tools/build_replay_assets.py --traces viewer/replay-data/traces --out viewer/replay-data $(CLIPS)
-	$(MAKE) wasm-mayhem && cp dist/mayhem_sim.js dist/mayhem_sim.wasm viewer/replay-data/
+	$(MAKE) wasm-mayhem && cp dist/mayhem_sim.js dist/mayhem_sim.wasm dist/mayhem_sim_mt.js dist/mayhem_sim_mt.wasm viewer/replay-data/
 	$(if $(MODELS),node tools/build_models.mjs --index viewer/replay-data/index.json --out viewer/replay-data/models)
 	python3 tools/build_team_pairs.py
 	python3 tools/build_dummy_dps.py

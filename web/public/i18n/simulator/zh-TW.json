@@ -195,7 +195,6 @@
  "Sign in to send builds to The Kitchen.": "登入後即可向 The Kitchen 提交出裝。",
  "Silver": "白銀",
  "Simulate": "模擬",
- "Simulate the fight": "模擬戰鬥",
  "Simulated best build": "模擬最佳出裝",
  "Simulated best build (PBE patch)": "模擬最佳出裝（PBE 版本）",
  "Simulating 2,000 fights…": "正在模擬 2,000 場戰鬥…",
@@ -332,5 +331,14 @@
  "Pick both teams. They start as the lineups seen most often in real games, built from the champions most often played together; Random and Randomize fill them with random champions. Each champion starts with its most popular build; open a champion's build to change it. All the champions fight one teamfight together: every kit casts, attacks, heals, shields and crowd-controls the real champions on the other side, and the fight ends when a team is down or running away. Summoner spells aren't simulated. Each matchup runs 300 times, and the replay shows a typical one.": "選擇兩支隊伍。它們一開始是真實對戰中最常見的陣容，由最常一起出場的英雄組成；隨機按鈕會用隨機英雄填滿它們。每位英雄從其最熱門的出裝開始；打開英雄的出裝即可修改。所有英雄一起打一場團戰：每套技能都會施放、攻擊、治療、提供護盾並控制對面真實的英雄，當一方全部倒下或撤退時戰鬥結束。召喚師技能不進行模擬。每場對戰模擬 300 次，重播展示其中一場典型戰鬥。",
  "The simulator is in beta: an experiment whose results can shift as the model changes. This is one typical fight of the ones simulated, with every champion's whole kit acting at once; summoner spells aren't simulated. The champion sounds and icons belong to Riot Games. This project isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing League of Legends.": "模擬器處於測試階段：這是一項實驗，結果可能隨模型變動而改變。這是模擬中的一場典型戰鬥，每位英雄的整套技能同時生效；召喚師技能不進行模擬。英雄音效和圖示屬於 Riot Games。本專案未經 Riot Games 認可，亦不代表 Riot Games 或任何正式參與製作或管理 League of Legends 人員的觀點或意見。",
  "The simulator is in beta: an experiment whose results can shift as the model changes. This is one typical fight of the ones simulated, with every champion's whole kit acting at once; summoner spells aren't simulated. The map, champion models, animations, sounds and icons belong to Riot Games. This project isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing League of Legends.": "模擬器處於測試階段：這是一項實驗，結果可能隨模型變動而改變。這是模擬中的一場典型戰鬥，每位英雄的整套技能同時生效；召喚師技能不進行模擬。地圖以及英雄模型、動畫、音效和圖示屬於 Riot Games。本專案未經 Riot Games 認可，亦不代表 Riot Games 或任何正式參與製作或管理 League of Legends 人員的觀點或意見。",
- "1: lifelines (Sterak's, Maw, Shieldbow...) and Zhonya's are up at a fight's start as often as their cooldown (after item haste) is back in real games; 0: every fight": "1：保命裝備（Sterak's、Maw、Shieldbow 等）和 Zhonya's 在團戰開始時就緒的頻率與真實對局中其冷卻（計入裝備急速後）轉好的頻率相同；0：每場團戰都就緒"
+ "Settings": "設定",
+ "Fight to the ace": "戰至團滅",
+ "Both": "雙方",
+ "Sound": "聲音",
+ "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "關：一方可能在團滅前撤退。否則該方會一直戰鬥到團滅。",
+ "vs {n} champions": "對戰 {n} 位英雄",
+ "Show all": "顯示全部",
+ "Show less": "收合",
+ "Simulate the fight": "模擬戰鬥",
+ "1: lifelines (Sterak's, Maw, Shieldbow...) are up at a fight's start as often as their cooldown (after item haste) is back in real games; 0: every fight": "1：保命裝備（Sterak's、Maw、Shieldbow 等）在團戰開始時就緒的頻率與真實對局中其冷卻（計入裝備急速後）轉好的頻率相同；0：每場團戰都就緒"
 }

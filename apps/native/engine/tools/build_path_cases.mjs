@@ -149,7 +149,9 @@ const enemiesFor = (champ, kind) => {
     if (rnd() < 0.1 && items.length) items[0] += 220000;
     const e = { champ: rnd() < 0.05 ? "" : c, items };
     if (rnd() < 0.8) e.level = 1 + Math.floor(rnd() * 18);
-    if (rnd() < 0.3) e.augments = sample([1180, 180, 2131, 1001, 1205], 2);
+    if (rnd() < 0.3) e.augments = sample([1180, 180, 2131, 1001, 1205, 1333], 2);
+    // dctcStrength: strong channelers holding Don't Change the Channel (only these light Vs shields)
+    if (rnd() < 0.05) { e.champ = pick(["AurelionSol", "Nunu", "Rammus"]); e.augments = [2131]; }
     return e;
   });
 };

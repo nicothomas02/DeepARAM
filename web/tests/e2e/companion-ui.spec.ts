@@ -338,4 +338,26 @@ test.describe("companion screen, read by a pretend player", () => {
     expect(missing, "item icons that don't load").toEqual([]);
     expect(errors, "script errors").toEqual([]);
   });
+
+  // Site sweep 2026-12-06: names split into one element per word ("Infinity" of "Infinity Edge"), two names on their
+  // own lines ("Double Tap" over "Tap Dancer") and a name that repeats on purpose ("Take'em Down Down Down") were
+  // flagged. Real junk and a real doubled label still are.
+  test("checks don't flag item and augment names, and still flag real junk", async ({ page }) => {
+    await page.setContent(`<main>
+      <p><span class="w">Infinity</span> <span class="w">Edge</span></p>
+      <button><div>Double Tap</div><div>Tap Dancer</div></button>
+      <button>BEES!!! Take'em Down Down Down</button>
+      <p>Win rate <span>NaN</span>%</p>
+      <button>Take Take</button>
+      <h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">My Stats</h2>
+      <button style="width:40px;overflow:hidden;white-space:nowrap">Reroll marked cards now</button>
+    </main>`);
+    await page.addScriptTag({ path: join(UI, "ui-checks.js") });
+    const found = (await check(page)).map((f) => `${f.rule}: ${f.text}`);
+    expect(found.filter((f) => /^(junk-text|doubled-word)/.test(f) && /Infinity|Tap|Down/.test(f)), "names flagged as junk or doubled").toEqual([]);
+    expect(found.some((f) => f.startsWith("junk-text") && f.includes("NaN")), "NaN still flagged").toBe(true);
+    expect(found.some((f) => f.startsWith("doubled-word") && f.includes("Take Take")), "Take Take still flagged").toBe(true);
+    expect(found.filter((f) => f.startsWith("text-cut") && f.includes("My Stats")), "screen-reader-only heading flagged as cut").toEqual([]);
+    expect(found.some((f) => f.startsWith("text-cut") && f.includes("Reroll marked")), "a really cut label still flagged").toBe(true);
+  });
 });

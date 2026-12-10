@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AugmentCounts from "@/components/AugmentCounts";
 import RowLink from "@/components/RowLink";
 import Intro from "@/components/Intro";
 import { pageMeta } from "@/lib/meta";
@@ -72,27 +73,7 @@ export default function PatchesPage() {
                     </b>
                     <span className="recap-meta">
                       {r.hasAugmentHistory ? (
-                        <>
-                          {r.added.length > 0 && (
-                            <>
-                              <T ns="patches" v={{ n: r.added.length }}>
-                                {"{n} added"}
-                              </T>
-                              {" · "}
-                            </>
-                          )}
-                          {r.removed.length > 0 && (
-                            <>
-                              <T ns="patches" v={{ n: r.removed.length }}>
-                                {"{n} removed"}
-                              </T>
-                              {" · "}
-                            </>
-                          )}
-                          <T ns="patches" v={{ n: r.changed.length }}>
-                            {"{n} augments changed"}
-                          </T>
-                        </>
+                        <AugmentCounts added={r.added.length} removed={r.removed.length} changed={r.changed.length} />
                       ) : (
                         <T ns="patches">Win rates only</T>
                       )}

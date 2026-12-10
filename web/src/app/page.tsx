@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AugmentCounts from "@/components/AugmentCounts";
 import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
 import { OwnerChefWinRate } from "@/components/OwnerWinRate";
 import RowLink from "@/components/RowLink";
@@ -12,6 +13,7 @@ import type { PatchSchedule } from "@/lib/patch-schedule";
 import PatchCountdown from "@/components/PatchCountdown";
 import { championSplashLite, championTile } from "@/lib/champions";
 import EstMark from "@/components/EstMark";
+import { Mark } from "@/components/TipButton";
 import { FunLists, HomePillars, KitchenPick, TierSnapshot } from "@/components/HomeWidgets";
 import { funLists, profileValue } from "@/lib/estimates";
 import { liveWithChange } from "@/lib/champions";
@@ -158,40 +160,20 @@ export default function Home() {
           <section className="card span-all home-patch" data-accent="pbe">
             <PatchCountdown schedule={schedule} asOf={new Date().toISOString()} dataPatch={livePatch()} />
             {latest && (
+              /* The whole card opens the recap (.home-recap's link covers it). What changed reads as augment counts
+                 with signs and colours, +4 added, −3 removed, 2 changed, each named for screen readers (sweep
+                 2026-12-06: "4 added · 3 removed" didn't say what). */
               <Link className="home-recap" href={`/patches/${patchName(latest.patch)}`}>
                 <b>
-                  <T v={{ patch: patchName(latest.patch) }}>{"Patch {patch} recap"}</T>
+                  <T v={{ patch: patchName(latest.patch) }}>{"Patch {patch} recap"}</T> <span aria-hidden="true">→</span>
                 </b>
-                <span>
-                  {latest.hasAugmentHistory ? (
-                    <>
-                      {/* Same summary as the Patches page: added and removed first, so a patch that only adds
-                          augments doesn't read as "2 augments changed". */}
-                      {latest.added.length > 0 && (
-                        <>
-                          <T ns="patches" v={{ n: latest.added.length }}>
-                            {"{n} added"}
-                          </T>
-                          {" · "}
-                        </>
-                      )}
-                      {latest.removed.length > 0 && (
-                        <>
-                          <T ns="patches" v={{ n: latest.removed.length }}>
-                            {"{n} removed"}
-                          </T>
-                          {" · "}
-                        </>
-                      )}
-                      <T ns="patches" v={{ n: latest.changed.length }}>
-                        {"{n} augments changed"}
-                      </T>
-                    </>
-                  ) : (
+                {latest.hasAugmentHistory ? (
+                  <AugmentCounts added={latest.added.length} removed={latest.removed.length} changed={latest.changed.length} />
+                ) : (
+                  <span className="home-recap-sum">
                     <T ns="patches">Win rates only</T>
-                  )}
-                </span>
-                <span aria-hidden="true">→</span>
+                  </span>
+                )}
               </Link>
             )}
           </section>
@@ -338,7 +320,7 @@ export default function Home() {
                     <Name kind="champions" id={c.id}>
                       {c.name}
                     </Name>
-                    {/* The build it fought with: its players' most-played items, then their most-picked augments. */}
+                    {/* The build it fought with: its peak build's items, then its augments. */}
                     <span className="home-dps-build">
                       {c.items.map((p, j) => (p.icon ? <Mini key={`i${j}`} src={p.icon} name={p.name} /> : null))}
                       {c.augments.length > 0 && <span className="home-dps-sep" aria-hidden="true" />}
@@ -353,8 +335,11 @@ export default function Home() {
                 </RowLink>
               ))}
             </div>
+            {/* Peak builds (Nico 2026-12-06): the Simulator's best build for damage per champion; the leaderboard keeps
+                the most-played builds as a tab, with the gap between them. */}
             <p className="card-note home-dps-note">
-              <T>Mayhem teamfights with each champion&apos;s most-played build</T>
+              {dps.some((c) => !c.popular) && <Mark kind="estimated" parts={[{ t: "Projected" }, { t: "The Simulator's best build for this stat, not tested in real games yet." }]} />}{" "}
+              <T>Mayhem teamfights with each champion&apos;s best build the Simulator found</T>
             </p>
           </section>
         )}
