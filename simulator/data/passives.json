@@ -245,7 +245,9 @@
  "Khazix": [
   {
    "trigger": "attack",
-   "cooldown": 12.0
+   "cooldown": 12.0,
+   "unseen": true,
+   "why": "Unseen Threat re-arms whenever Kha'Zix leaves enemy vision; the 12 s cooldown stands in for that, and stealth (Nightstalking's takedown invisibility) re-arms it at once (Nico 2026-12-10)"
   }
  ],
  "KSante": [

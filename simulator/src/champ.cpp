@@ -262,6 +262,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ps.stackTick = std::max(0.0, p["stack_tick"].asNumber(0));
         ps.abilityDamage = p["ability_damage"].asBool(false);
         ps.onHitEffect = p["onhit_effect"].asBool(false);
+        ps.unseen = p["unseen"].asBool(false);
         for (const auto& h : p["hits"].arr) ps.hits.push_back(hitOf(h));
         for (const auto& h : p["aoe_hits"].arr) ps.aoeHits.push_back(hitOf(h));
         if (!ps.hits.empty()) k.passives.push_back(ps);
@@ -2330,6 +2331,8 @@ private:
                             : kind == "aoe"     ? !a.hits.empty() && (g.shape == Shape::Circle || g.shape == Shape::Cone)
                             : kind == "missile" ? !a.hits.empty() && !g.selfBuff && (g.shape == Shape::Line || g.speed > 0)
                             : kind == "cc"      ? immobilizes(a)
+                            // Heals or shields an ally (Mercy's Strike: "After healing or shielding your ally with").
+                            : kind == "ally"    ? (a.ally && (!a.heal.empty() || !a.shield.empty())) || !a.allyHeal.empty() || !a.allyShield.empty()
                             : kind == "buff"    ? g.selfBuff || a.attackReset  // an empowered next attack counts
                             : kind == "dash"    ? g.move != Move::None
                                                 : false;
@@ -2342,6 +2345,7 @@ private:
         // An area pick is a preference, not the game's rule (Echo Cast works on any of the champion's abilities,
         // wiki): with no area basic ability, the strongest damaging one.
         if (best == static_cast<size_t>(-1) && kind == "aoe") return bindAbility("any");
+        if (best == static_cast<size_t>(-1) && kind == "ally") return bindAbility("any");
         return best;
     }
 
@@ -4008,6 +4012,7 @@ private:
         }
     }
     bool executeHit_ = false;
+    double stealthReady_ = 0;  // Nightstalking: when a takedown can turn you invisible again
     double spellShieldAt_ = 0, abilityCleaveAt_ = 0;  // Veil of Warding, Upgrade Ravenous Hydra: when each is back
     double riseUntil_ = -1, riseSaved_ = 0;  // RISE: a recast is up until then; the ultimate's own cooldown meanwhile
     int riseCount_ = 0;                      // recasts granted since the ultimate's last first cast
@@ -4022,6 +4027,16 @@ private:
     void takedownTriggers() {
         stackEvent(OnKill);
         trigger(OnKill, nullptr);
+        // Nightstalking: a takedown turns you invisible (takedown_stealth seconds, its own cooldown), which re-arms
+        // passives that need you unseen (Kha'Zix Unseen Threat).
+        if (FX("takedown_stealth") > 0 && t_ >= stealthReady_) {
+            stealthReady_ = t_ + FX("takedown_stealth_cd");
+            for (size_t i = 0; i < ch_.passives.size() && i < passiveState_.size(); ++i)
+                if (ch_.passives[i].unseen) {
+                    passiveState_[i].readyAt = std::min(passiveState_[i].readyAt, t_);
+                    passiveState_[i].targetReady.clear();
+                }
+        }
         if (danceOn_ && dieAt_ > t_) {  // Totentanz: the takedown saves you
             danceOn_ = false;
             dieAt_ = -1;

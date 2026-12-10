@@ -324,6 +324,7 @@ struct Passive {
     // seconds (bin ZapCountdown); abilityDamage: the strike is that ability's damage (spell damage, wiki: ability amps,
     // Jeweled Gauntlet's crits, ability-damage items such as Liandry's and Malignance).
     char readySlot = 0;
+    bool unseen = false;  // re-armed by becoming unseen (Kha'Zix Unseen Threat): stealth resets its cooldown
     double stackTick = 0;
     bool abilityDamage = false;
     std::vector<Hit> hits;

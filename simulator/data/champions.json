@@ -17454,6 +17454,7 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "unseen": true,
      "hits": [
       {
        "type": "magic",

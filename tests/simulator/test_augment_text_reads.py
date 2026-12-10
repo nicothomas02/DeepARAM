@@ -34,3 +34,24 @@ def test_rite_of_ascension_counts_assists():
     src = SRC.read_text()
     body = src[src.index("void assist(Enemy& fallen"):]
     assert "essenceReset();" in body[: body.index("\n    }\n")]
+
+
+def test_nightstalking_rearms_unseen_passives():
+    eff = _augs()["nightstalking"]["effects"]
+    assert eff["takedown_stealth"] > 0 and eff["takedown_stealth_cd"] > 0
+    d = json.loads((DATA / "champions.json").read_text())
+    champs = d["champions"] if isinstance(d, dict) and "champions" in d else d
+    khazix = next(c for c in champs if c["name"] == "Kha'Zix")
+    assert khazix["passives"][0].get("unseen") is True
+
+
+def test_mercys_strike_binds_the_ally_heal_and_fires_on_bard(run_json):
+    assert _augs()["mercys_strike"]["spell_bind"] == "ally"
+    args = ["--champ", "Bard", "--items", "ionian,dawncore,moonstone,redemption,ardent_censer,rapid_firecannon",
+            "--allies", "Ezreal,Garen,Lux,Sona", "--team5", "--trials", "600", "--seed", "1", "--json"]
+
+    def share(augs):
+        out = run_json("mayhem_sim", [*args, "--augs", augs])
+        return out["members"][0]["summary"]["share_by_source"]["Items and augments"]
+
+    assert share("first_aid_kit,recursion,mercys_strike") > share("first_aid_kit,recursion")

@@ -387,6 +387,9 @@ SPEC = {
            "note": "the simulator's Heartsteel stands in for 400 stacks; tripled, that's 800 more Health"},
     1320: {"requires_item": "collector", "effects": {"execute": dv("ExecutionInc", 5)},
            "note": "five executes assumed (+2.5% threshold); the Gold has no effect"},
+    1326: {"effects": {"takedown_stealth": dv("StealthDuration"), "takedown_stealth_cd": dv("Cooldown")},
+           "note": "a takedown makes you invisible, which re-arms passives that need you unseen (Kha'Zix Unseen Threat; "
+                   "Nico 2026-12-10); the invisibility's own effect on enemy targeting and its move speed aren't modeled"},
     2099: {"effects": {"kill_reset_basics": dv("Windup_Duration")},
            "note": "every takedown, kills and assists alike (client text: 'Champion takedowns'), leaves an Essence that is "
                    "always picked up; its Movement Speed isn't modeled"},
@@ -513,10 +516,11 @@ SPEC = {
     3060: {"spell_bind": "any", "effects": {"spell_no_haste": 1, "spell_amp_per_ah": 0.0075},
            "note": "7.5% more damage per 10 ability haste (wiki; client 75 per 100); the game picks the ability per champion, "
                    "the simulator its best basic ability by damage per cooldown"},
-    2133: {"spell_bind": "any", "effects": {"cast_empower_max_hp": dv("HealthPercentBase"), "cast_empower_max_hp_per_hsp": dv("HSPercent")},
+    2133: {"spell_bind": "ally", "effects": {"cast_empower_max_hp": dv("HealthPercentBase"), "cast_empower_max_hp_per_hsp": dv("HSPercent")},
            "note": "the attack after the bound cast deals 2.5% (client; the wiki says 3%) + 2% per 10% heal and shield power of "
-                   "the target's max Health; its 300 range and 75% attack speed are not modeled; the game picks the ability "
-                   "per champion, the simulator its best basic ability"},
+                   "the target's max Health; its 300 range and 75% attack speed are not modeled; bound to the basic "
+                   "ability that heals or shields an ally (client text: 'After healing or shielding your ally with'; "
+                   "Bard W, Nico 2026-12-10). Ability charges (Bard W's 2) aren't modeled, so it arms once per cooldown"},
     1053: {"effects": {"mad_scientist": 1, "mad_ap_amp": dv("APAmp"), "mad_ad_amp": dv("ADAmp"), "mad_hp_pct": dv("HealthAmp"),
                        "mad_ah": dv("Haste"), "mad_ms_pct": dv("MovespeedAmp")},
            "note": "each fight rolls one form, half the time each: 30% more AP and bonus AD (client APAmp/ADAmp; the wiki says "
@@ -649,7 +653,7 @@ NOT_MODELED = {
                                            2080, 1334, 1342, 2034, 2063],
     "gold, items or random augments": [1237, 1238, 1243, 1318, 1319, 1337, 1384, 2089,
                                        2095, 2128, 12317, 1343, 1313, 1391, 2089, 2095, 2128, 1338, 1340, 1411, 1317, 1341, 2001],
-    "dying, reviving or takedowns": [3121, 1326, 2026, 2031, 2032, 1400],
+    "dying, reviving or takedowns": [3121, 2026, 2031, 2032, 1400],
     "movement or brush": [1073, 1105, 2042, 2043, 2119, 2125, 1070, 1316, 1405, 2042],
     "abilities the simulator can't tell apart": [1154, 2055, 2064, 2078, 2096, 2126, 2148],
 }

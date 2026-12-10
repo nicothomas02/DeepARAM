@@ -1154,6 +1154,8 @@ def parse_passives(bin_data, record, rules, strings, base, attack_range, notes, 
             **({"stack_tick": round(value(rule["stack_tick"], 0.0, rev), 3)} if rule.get("stack_tick") else {}),
             **({"ability_damage": True} if rule.get("ability_damage") else {}),
             **({"onhit_effect": True} if rule.get("onhit_effect") else {}),
+            # Re-armed whenever the champion becomes unseen (Kha'Zix Unseen Threat): stealth resets its cooldown.
+            **({"unseen": True} if rule.get("unseen") else {}),
             "hits": hits,
         })
     return out
