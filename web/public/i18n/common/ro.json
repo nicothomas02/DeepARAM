@@ -265,5 +265,10 @@
  "Get the app": "Descarcă aplicația",
  "Desktop app": "Aplicația desktop",
  "Next patch's Mayhem changes.": "Modificările ARAM: Haos din următorul patch.",
- "Mayhem teamfights with each champion's best build the Simulator found": "Lupte de echipă Mayhem cu cel mai bun build găsit de simulator pentru fiecare campion"
+ "Mayhem teamfights with each champion's best build the Simulator found": "Lupte de echipă Mayhem cu cel mai bun build găsit de simulator pentru fiecare campion",
+ "Offline": "Offline",
+ "You're offline.": "Ești offline.",
+ "This page isn't saved on this device. These pages you opened recently still work without a connection.": "Această pagină nu este salvată pe acest dispozitiv. Aceste pagini deschise recent funcționează și fără conexiune.",
+ "Saved on this device": "Salvate pe acest dispozitiv",
+ "Nothing saved yet. Pages you open while online are kept here.": "Nimic salvat încă. Paginile pe care le deschizi online sunt păstrate aici."
 }

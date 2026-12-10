@@ -82,7 +82,6 @@ export default function WeaponOfDestiny({
   );
   const gamesHelp = t("Games with Weapon of Destiny where this was the first Legendary item, so the Weapon.");
   const columns: Column[] = [
-    { key: "tier", label: t("Tier"), format: "tier", sortKey: "rank", hint: scoreHelp },
     { key: "name", label: t("Item"), format: "item", iconKey: "icon", hrefKey: "href" },
     { key: "score", label: "DeepScore", format: "deepscore", sortKey: "rank", hint: scoreHelp },
     { key: "games", label: t("Games"), format: "int", hint: gamesHelp },

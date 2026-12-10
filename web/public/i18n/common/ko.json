@@ -265,5 +265,10 @@
  "Get the app": "앱 받기",
  "Desktop app": "데스크톱 앱",
  "Next patch's Mayhem changes.": "다음 패치의 아수라장 변경 사항.",
- "Mayhem teamfights with each champion's best build the Simulator found": "챔피언마다 시뮬레이터가 찾은 최고의 빌드로 치른 Mayhem 한타"
+ "Mayhem teamfights with each champion's best build the Simulator found": "챔피언마다 시뮬레이터가 찾은 최고의 빌드로 치른 Mayhem 한타",
+ "Offline": "오프라인",
+ "You're offline.": "오프라인 상태입니다.",
+ "This page isn't saved on this device. These pages you opened recently still work without a connection.": "이 페이지는 이 기기에 저장되어 있지 않습니다. 최근에 연 아래 페이지는 연결 없이도 열립니다.",
+ "Saved on this device": "이 기기에 저장됨",
+ "Nothing saved yet. Pages you open while online are kept here.": "아직 저장된 페이지가 없습니다. 온라인에서 연 페이지가 여기에 보관됩니다."
 }

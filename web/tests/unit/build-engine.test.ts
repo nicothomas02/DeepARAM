@@ -632,6 +632,54 @@ describe("build engine", () => {
     expect(p.rules).toContain("swapCoreFallback");
   }, 60_000);
 
+  it("an off-path buy pushes out the unbought item players finish least, not just the last one (ownedDropLeast: Lux)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    // archive replay 2026-12-07 (engine 1.4.88): five items owned, the path's last place went to Blackfire Torch and
+    // Shadowflame (bought next in the real game, and in far more Lux games) was dropped
+    const e = (champ: string, items: number[]) => ({ champ, items, level: 18 });
+    const game = { champ: "Lux", items: [3118, 3020, 4628, 3089, 3135, 1058], level: 17, gold: 564, t: 1080, dead: false,
+      allies: ["Yunara", "Chogath", "Evelynn", "Rakan"].map((c) => ({ champ: c, level: 17 })),
+      enemies: [e("Karma", [6617, 3158, 6620, 2524, 4005, 6032]), e("Shaco", [2503, 3158, 6653, 3916, 3089, 1058]), e("Yone", [3184, 3006, 3153, 3031, 6665, 6333]),
+        e("MissFortune", [6676, 3031, 6696, 3006, 3072]), e("Ryze", [3020, 6657, 3089, 123430, 4630])] };
+    const p = plan({ champ: champs.find((x) => x.id === "Lux")!, kinds: k, picks: p0, fit: null, game, taken: [2008, 1390, 2018, 1388] });
+    expect(p.path.map((x) => itemId(x.icon) % 10000)).toContain(4645);
+    expect(p.next.map((x) => itemId(x.icon) % 10000)[0]).toBe(4645);
+    expect(p.rules).toContain("ownedDropLeast");
+  }, 60_000);
+
+  it("an owned item in an earlier later-slot doesn't skip the full path's pick for good (laterPicks: Morgana's Rabadon's)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    // Nico's Morgana game 2026-12-06: Shadowflame bought for the 4th legendary, then the 6th became the full path's
+    // 6th (Cryptbloom) and its 5th, Rabadon's Deathcap, left the path; he bought Rabadon's next
+    const p = plan({ champ: champs.find((x) => x.id === "Morgana")!, kinds: k, picks: p0, fit: null,
+      game: { champ: "Morgana", items: [2503, 6653, 3116, 4645, 3020], level: 16, gold: 500, t: 1062, dead: false }, taken: [] });
+    expect(p.path.map((x) => itemId(x.icon) % 10000)).toContain(3089);
+    expect(p.next.map((x) => itemId(x.icon) % 10000)[0]).toBe(3089);
+  }, 60_000);
+
+  it("Enchanting Butterflies puts heal and shield power items in place of utility items without it (augmentOpens, opensLaterSlot)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    // Nico 2026-12-07 (Yuumi game, card "Yes, marked Projected"): each volley scales with heal and shield power, so his
+    // Mikael's Blessing beat the app's 6th item, Shurelya's Battlesong
+    const ids = (c: string, taken: number[]) => plan({ champ: champs.find((x) => x.id === c)!, kinds: k, picks: p0, fit: null,
+      game: { champ: c, items: [], level: 9, gold: 0, t: 500, dead: false }, taken }).path.map((x) => itemId(x.icon) % 10000);
+    // since the 12-08 stats Yuumi's own path already ends in Mikael's with no Shurelya's, so Renata carries the check
+    expect(ids("Yuumi", [3163])).not.toContain(2065);
+    expect(ids("Yuumi", [3163])).toContain(3222);
+    expect(ids("Renata", [])).toContain(2065);
+    expect(ids("Renata", [3163])).not.toContain(2065);
+    expect(ids("Renata", [3163])).toContain(3504);
+    // a 5th-slot opening takes that slot: Nami keeps her 6th item (Staff of Flowing Water), only Imperial Mandate goes
+    const nami = ids("Nami", [3163]);
+    expect(nami).not.toContain(4005);
+    expect(nami).toContain(6621);
+    expect(nami).toContain(6616);
+    expect(nami).toHaveLength(6);
+  }, 60_000);
+
   it("no sell tip on a support item of the champion's own enchanter style (sellMismatch: Senna's Moonstone Renewer)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
@@ -825,6 +873,20 @@ describe("build engine", () => {
     expect(path([1029])).toContain(3100);
     expect(go([1029]).rules).toContain("augmentItemsEarly");
     expect(path([1029])).not.toContain(2510); // not Dusk and Dawn
+  }, 30_000);
+
+  it("an augment's swap keeps the champion's own item of its limit group when the augment pulls both (clashSwapPull: Gwen's Dusk and Dawn with Ethereal Weapon)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const go = (id: string, taken: number[]) => plan({ champ: champs.find((x) => x.id === id)!, kinds: k, picks: p0, fit: null, game: { champ: id, items: [] }, taken });
+    const path = (id: string, taken: number[]) => go(id, taken).path.map((x) => itemId(x.icon));
+    // Ethereal Weapon pulls Lich Bane (+12.1 pts) and Dusk and Dawn (+8.7) both; Gwen's own Dusk and Dawn stays
+    expect(path("Gwen", [])).toContain(2510);
+    expect(path("Gwen", [1029])).toContain(2510);
+    expect(path("Gwen", [1029])).not.toContain(3100);
+    expect(go("Gwen", [1029]).rules).toContain("clashSwapPull");
+    // a mage whose builds don't list Dusk and Dawn still takes Lich Bane (Aurora, above)
+    expect(path("Aurora", [1029])).toContain(3100);
   }, 30_000);
 
   it("an augment opening that names a turned form opens the item you buy (Juiced: Muramana -> Manamune on Akshan)", async () => {

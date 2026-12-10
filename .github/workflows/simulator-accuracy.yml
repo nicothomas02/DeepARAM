@@ -3,7 +3,7 @@ name: Simulator accuracy
 # Weekly check of the simulator against real games (Nico 2026-11-30: watch drift as fixes land). Runs every
 # champion's most-played real build and compares it with real damage shares (simulator/tools/validation.py weekly):
 # rank agreement, the role-adjusted fit and its error in points of team damage share, and damage taken. Writes
-# simulator/analysis/validation.json (the Simulator page's Accuracy tab) and adds a point to
+# simulator/analysis/validation.json (Methodology > Research, the "Does the Simulator match real games?" study) and adds a point to
 # simulator/analysis/accuracy-weekly.json (the owner's section on /account). Public data only (101.qq.com builds and
 # shares in data/cn); the private match archive check stays off GitHub's machines. Before that, refits the shared
 # calibration from simulator gaps to real win-rate gaps (simulator/tools/calibration.py, public AramHex data) and records

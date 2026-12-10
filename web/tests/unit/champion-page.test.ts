@@ -3,7 +3,7 @@ import { buildOrder, championPage, RECOMMENDED_MIN_PICK, scoreRows } from "@/lib
 import { champList } from "@/lib/champions";
 import { itemSituation, itemTier } from "@/lib/items";
 import { championAugmentStages } from "@/lib/estimates";
-import { MIN_FOLLOWING } from "@/lib/card-score";
+import { canLead, MIN_FOLLOWING } from "@/lib/card-score";
 import coreStrictness from "@/data/core-strictness.json";
 
 // Champion page builds: the core shows its boots where they're bought, then the 4th, 5th and 6th item options.
@@ -83,8 +83,10 @@ describe("DeepScore ranking of build lists", () => {
 
   it("ranks every list on the champion page best DeepScore first (cores: among those with a real following)", () => {
     const p = championPage("Annie")!;
-    const top = Math.max(...p.core.map((r) => r.pickRate));
-    const followedCores = p.core.filter((r) => r.pickRate >= MIN_FOLLOWING * top);
+    // "a real following" is the page's own rule (canLead, Nico 2026-11-24 "flat sample size minimum"): 1,000+ real games
+    // where the cores have counts, else MIN_FOLLOWING of the top one's pick rate. A pick-rate-only filter here broke on the
+    // 2026-12-10 data (Annie's 4,012-game core leads on games at 0.36% pick rate).
+    const followedCores = p.core.filter(canLead(p.core, MIN_FOLLOWING));
     expect(p.core.slice(0, followedCores.length)).toEqual(followedCores);
     // Build first (2026-11-28): the first core is the one inside the card's build; the others follow best DeepScore first.
     const scores = followedCores.slice(1).map((r) => r.deepScore!);

@@ -18,5 +18,7 @@
  "+{n} more": "+{n} nữa",
  "On paper": "Trên lý thuyết",
  "In game": "Trong trận",
- "How to test": "Cách thử"
+ "How to test": "Cách thử",
+ "Missing augments": "Lõi nâng cấp bị thiếu",
+ "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.": "Gần như mọi tướng đều nhận được các lõi này, nhưng mỗi tướng bên dưới được chọn thường xuyên mà chưa từng thấy lấy các lõi được hiển thị. Hãy chơi tướng đó và để ý lựa chọn lõi: nếu một lõi không bao giờ xuất hiện, Riot đã bỏ nó khỏi tướng đó, và nếu điều đó có vẻ không cố ý thì nên báo cáo."
 }

@@ -265,5 +265,10 @@
  "Get the app": "获取应用",
  "Desktop app": "桌面应用",
  "Next patch's Mayhem changes.": "下个版本的海克斯大乱斗改动。",
- "Mayhem teamfights with each champion's best build the Simulator found": "每个英雄用模拟器找到的最佳出装进行 Mayhem 团战"
+ "Mayhem teamfights with each champion's best build the Simulator found": "每个英雄用模拟器找到的最佳出装进行 Mayhem 团战",
+ "Offline": "离线",
+ "You're offline.": "你已离线。",
+ "This page isn't saved on this device. These pages you opened recently still work without a connection.": "此页面未保存在本设备上。你最近打开的这些页面无需联网也能使用。",
+ "Saved on this device": "已保存在本设备",
+ "Nothing saved yet. Pages you open while online are kept here.": "还没有保存任何页面。你在线时打开的页面会保存在这里。"
 }
