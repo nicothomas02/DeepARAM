@@ -48,7 +48,10 @@ jobs:
             check "$WORKER/" 50000 'Best augments'
             check "$WORKER/tier-list" 200000 'href="/champions/[A-Za-z]+"' 30
             check "$WORKER/champions/Ahri" 200000 'src="/assets/dd/[^"]*/img/item/' 10
-            check "$WORKER/simulator" 50000 '/embed/simulator/'
+            # The simulator's iframe is added in the browser now (the server page no longer names
+            # /embed/simulator/, which kept this check red from 12-06 to 12-10), so check the page and its embed apart.
+            check "$WORKER/simulator" 50000 '<h1'
+            check "$WORKER/embed/simulator/full" 10000 'replay\.js'
             check "$WORKER/data/version.json" 10 '"built"'
             # The public address: any answer but a bot challenge must be 200.
             for path in / /champions/Ahri; do

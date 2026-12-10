@@ -486,5 +486,7 @@
  "Allied tanks": "Σύμμαχα τανκ",
  "Allied supports": "Σύμμαχοι υποστηρικτές",
  "Allied mages": "Σύμμαχοι μάγοι",
- "{n}×+ as likely": "{n}×+ πιο πιθανό"
+ "{n}×+ as likely": "{n}×+ πιο πιθανό",
+ "New augment: no games with it on this champion yet, so its DeepScore is projected.": "Νέα ενίσχυση: δεν υπάρχουν ακόμη παιχνίδια με αυτή σε αυτόν τον champion, οπότε το DeepScore της είναι προβλεπόμενο.",
+ "New augment: no games with it on this champion yet, and no projection.": "Νέα ενίσχυση: δεν υπάρχουν ακόμη παιχνίδια με αυτή σε αυτόν τον champion και καμία πρόβλεψη."
 }

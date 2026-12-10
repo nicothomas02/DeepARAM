@@ -1015,6 +1015,22 @@ Val reroll_advice(const Val& picks, const Val& ranked, const Val& offered_v, con
     for (size_t j = 0; j < offered.size(); ++j) if (js::strict_eq(offered[j].get("id"), best_id)) return static_cast<long>(j);
     return -1;
   };
+  // weakBestNow: while the others still have their rerolls, the best card says Reroll at once when even an average
+  // draw beats it by the minimum gain after its burn (the score gap to the pool, not its rank); not on the last screen
+  auto weak_now = [&](size_t j) {
+    if (!rule("weakBestNow") || hacked || !others_open(j) || picks_left(static_cast<double>(taken.size()), opts.get("headliner"), opts) <= 0) return false;
+    const std::string tier = tier_of(picks, oid(j));
+    double tw = 0, tx = 0;
+    size_t n = 0;
+    for (const auto& d : pool_at(tier, 0)) {
+      if (!std::isfinite(d.x)) continue;
+      tw = tw + d.w;
+      tx = tx + d.w * d.x;
+      ++n;
+    }
+    if (n < 5) return false;
+    return tx / tw - best - burn(tier) >= js::max_of({min, std::numeric_limits<double>::denorm_min()});
+  };
   if (rule("rerollAll") && hacked && rule("hackedWeakest")) {
     // hackedWeakest (Nico 2026-11-29): only the first reroll on a Command Line screen draws a tier higher, so it goes on
     // the weakest card (the draw then only has to beat the better two: the most it can add) and the best card is kept.
@@ -1052,7 +1068,7 @@ Val reroll_advice(const Val& picks, const Val& ranked, const Val& offered_v, con
         const auto draw = hacked ? hacked_at(tier_of(picks, id)) : pool_at(tier_of(picks, id), 0);
         const double keep = keep_without(j);
         const double g = draw.size() >= 5 && !others_open(j) ? after(draw, keep) - best - burn(tier_of(picks, id)) : -INF;
-        cards.set(js::to_string(o.get("id")), Val(!done.has(id) && g > 0 && g >= min ? "reroll" : "take"));
+        cards.set(js::to_string(o.get("id")), Val(!done.has(id) && ((g > 0 && g >= min) || weak_now(j)) ? "reroll" : "take"));
       } else if (done.has(id)) {
         cards.set(js::to_string(o.get("id")), Val("done"));
       } else {

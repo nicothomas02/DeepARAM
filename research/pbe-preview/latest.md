@@ -1,6 +1,6 @@
 # PBE build preview: 16.23 -> 16.24
 
-Built 2026-12-10T18:21:03Z by `simulator/tools/pbe_preview.py`. Estimated: the PBE can still change, and server-side Mayhem modifiers only arrive with the patch notes. Only the PBE tab reads this (its "Next patch's builds" card); live tabs and apps don't.
+Built 2026-12-10T22:39:14Z by `simulator/tools/pbe_preview.py`. Estimated: the PBE can still change, and server-side Mayhem modifiers only arrive with the patch notes. Only the PBE tab reads this (its "Next patch's builds" card); live tabs and apps don't.
 
 ## What the simulator sees change
 
@@ -151,14 +151,18 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Ashe | Hands off the Talent | ap (default) | +1.03% |  |  |  | yes |
 | Ashe | Hands off the Talent | crit | +0.93% | 273.7 | 273.3 | -0.35 | no |
 | Ashe | Hands off the Talent | fighter | +0.92% | 42.7 | 42.6 | -0.18 | no |
-| Briar | Big Shot | lethality (default) | -10.43% |  |  |  | yes |
-| Briar | Big Shot | crit | -9.98% | 3.1 | 3.5 | +0.49 | yes |
-| Briar | Big Shot | fighter | -8.95% | -21.2 | -20.0 | +1.27 | yes |
-| Briar | Big Shot | tank | +0.81% | 8.8 | 9.5 | +0.69 | no |
-| Briar | Titan's Resolve | lethality (default) | -3.23% |  |  |  | no |
-| Briar | Titan's Resolve | crit | -2.90% | 9.6 | 10.0 | +0.35 | yes |
-| Briar | Titan's Resolve | fighter | -2.52% | -20.2 | -19.7 | +0.58 | yes |
-| Briar | Titan's Resolve | tank | -0.02% | 12.6 | 12.2 | -0.33 | no |
+| Briar |  | lethality (default) | -0.38% |  |  |  | no |
+| Briar |  | crit | -0.54% | 27.4 | 27.2 | -0.17 | no |
+| Briar |  | fighter | -2.28% | -5.3 | -7.1 | -1.82 | no |
+| Briar |  | tank | +0.07% | 12.3 | 10.8 | -1.52 | yes |
+| Briar | Big Shot | lethality (default) | -11.03% |  |  |  | yes |
+| Briar | Big Shot | crit | -9.98% | 21.4 | 22.8 | +1.43 | yes |
+| Briar | Big Shot | fighter | -8.95% | -7.3 | -5.1 | +2.17 | yes |
+| Briar | Big Shot | tank | +0.81% | 10.6 | 10.4 | -0.16 | no |
+| Briar | Titan's Resolve | lethality (default) | -1.52% |  |  |  | no |
+| Briar | Titan's Resolve | crit | -2.90% | 29.8 | 28.0 | -1.82 | yes |
+| Briar | Titan's Resolve | fighter | -2.52% | -5.5 | -6.5 | -0.91 | yes |
+| Briar | Titan's Resolve | tank | -0.02% | 13.3 | 11.9 | -1.36 | no |
 | Caitlyn | Big Shot | main (default) | -6.65% |  |  |  | yes |
 | Corki | Big Shot | crit (default) | -8.98% |  |  |  | yes |
 | Corki | Big Shot | lethality | -6.42% | -35.1 | -33.2 | +1.84 | yes |
@@ -167,13 +171,14 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Darius | Titan's Resolve | lethality | -1.07% | -6.5 | -6.9 | -0.42 | yes |
 | Darius | Titan's Resolve | fighter | -1.56% | -8.0 | -9.0 | -1.00 | yes |
 | Darius | Titan's Resolve | crit | -0.83% | -24.2 | -24.4 | -0.23 | no |
-| Draven | Big Shot | main (default) | -9.32% |  |  |  | yes |
-| Ezreal | Big Shot | ap (default) | +0.06% |  |  |  | no |
-| Ezreal | Big Shot | fighter | -6.11% | 40.5 | 31.8 | -8.68 | yes |
-| Ezreal | Big Shot | crit | -6.29% | 34.1 | 25.6 | -8.52 | yes |
-| Ezreal | Hands off the Talent | ap (default) | -0.01% |  |  |  | no |
-| Ezreal | Hands off the Talent | fighter | +1.16% | 21.3 | 22.7 | +1.41 | no |
-| Ezreal | Hands off the Talent | crit | +1.48% | 9.7 | 11.4 | +1.63 | yes |
+| Draven | Big Shot | main (default) | -8.59% |  |  |  | yes |
+| Draven | Hands off the Talent | main (default) | +1.39% |  |  |  | yes |
+| Ezreal | Big Shot | ap (default) | -1.49% |  |  |  | yes |
+| Ezreal | Big Shot | fighter | -6.11% | 55.8 | 48.5 | -7.33 | yes |
+| Ezreal | Big Shot | crit | -6.29% | 48.8 | 41.5 | -7.25 | yes |
+| Ezreal | Hands off the Talent | ap (default) | +0.90% |  |  |  | no |
+| Ezreal | Hands off the Talent | fighter | +1.16% | 45.8 | 46.1 | +0.37 | no |
+| Ezreal | Hands off the Talent | crit | +1.48% | 31.8 | 32.6 | +0.75 | yes |
 | Fiora | Titan's Resolve | fighter (default) | -1.58% |  |  |  | yes |
 | Fiora | Titan's Resolve | ap | -2.33% | -16.4 | -17.0 | -0.65 | yes |
 | Fiora | Titan's Resolve | tank | -0.03% | -18.3 | -18.1 | +0.18 | no |
@@ -196,8 +201,8 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Jax | Titan's Resolve | ap | -0.22% | -33.5 | -32.8 | +0.67 | no |
 | Jax | Titan's Resolve | fighter | +0.43% | -1.2 | 0.5 | +1.65 | yes |
 | Jax | Titan's Resolve | tank | -0.04% | -2.3 | -2.1 | +0.21 | no |
-| Jayce | Big Shot | lethality (default) | -9.72% |  |  |  | yes |
-| Jayce | Big Shot | crit | -6.57% | -14.5 | -11.5 | +3.00 | yes |
+| Jayce | Big Shot | lethality (default) | -7.38% |  |  |  | yes |
+| Jayce | Big Shot | crit | -6.57% | 31.8 | 32.9 | +1.18 | yes |
 | Jhin | Big Shot | crit (default) | -6.29% |  |  |  | yes |
 | Jhin | Big Shot | lethality | -5.22% | -33.1 | -32.3 | +0.82 | yes |
 | Jhin | Hands off the Talent | crit (default) | +1.13% |  |  |  | yes |
@@ -211,46 +216,50 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Kalista |  | lethality | -20.69% | -48.5 | -52.3 | -3.84 | yes |
 | Kalista | Hands off the Talent | onhit (default) | -14.24% |  |  |  | yes |
 | Kalista | Hands off the Talent | lethality | -18.92% | -46.8 | -49.7 | -2.90 | yes |
-| Karma |  | ap (default) | -0.01% |  |  |  | no |
+| Karma |  | ap (default) | +0.02% |  |  |  | no |
 | Karma |  | enchanter | -7.01% | 26.9 | 16.0 | -10.90 | yes |
-| Karma | Titan's Resolve | ap (default) | -0.18% |  |  |  | no |
-| Karma | Titan's Resolve | enchanter | -7.14% | 27.1 | 15.8 | -11.29 | yes |
+| Karma | Titan's Resolve | ap (default) | -0.35% |  |  |  | no |
+| Karma | Titan's Resolve | enchanter | -7.14% | 27.1 | 15.8 | -11.34 | yes |
 | Katarina | Titan's Resolve | onhit (default) | +0.74% |  |  |  | no |
 | Katarina | Titan's Resolve | lethality | -0.26% | -15.3 | -16.1 | -0.79 | no |
 | Katarina | Titan's Resolve | ap | -1.77% | -14.0 | -16.1 | -2.08 | yes |
-| Kha'Zix | Titan's Resolve | lethality (default) | +0.68% |  |  |  | no |
-| Kha'Zix | Titan's Resolve | crit | -1.13% | -0.4 | -2.2 | -1.78 | yes |
+| Kha'Zix | Titan's Resolve | lethality (default) | -1.29% |  |  |  | no |
+| Kha'Zix | Titan's Resolve | crit | -1.13% | 17.1 | 17.3 | +0.20 | yes |
 | Kindred | Big Shot | crit (default) | -6.34% |  |  |  | yes |
 | Kindred | Big Shot | lethality | -6.72% | -31.3 | -31.5 | -0.25 | yes |
 | Kindred | Hands off the Talent | crit (default) | +1.85% |  |  |  | yes |
 | Kindred | Hands off the Talent | lethality | +1.33% | -33.8 | -34.1 | -0.34 | yes |
 | Lucian | Big Shot | crit (default) | -5.84% |  |  |  | yes |
 | Lucian | Big Shot | ap | +0.01% | -55.0 | -52.3 | +2.78 | yes |
-| Master Yi | Big Shot | crit (default) | -6.68% |  |  |  | yes |
-| Master Yi | Big Shot | lethality | -8.27% | -23.4 | -24.7 | -1.30 | yes |
+| Master Yi | Big Shot | crit (default) | -9.33% |  |  |  | yes |
+| Master Yi | Big Shot | lethality | -8.27% | -20.1 | -19.1 | +1.01 | yes |
+| Master Yi | Titan's Resolve | crit (default) | -1.71% |  |  |  | yes |
+| Master Yi | Titan's Resolve | lethality | -0.12% | -15.6 | -14.2 | +1.37 | yes |
 | Miss Fortune | Big Shot | ap (default) | +0.02% |  |  |  | no |
 | Miss Fortune | Big Shot | crit | -7.21% | 32.6 | 22.9 | -9.61 | yes |
 | Miss Fortune | Big Shot | lethality | -4.69% | -15.8 | -19.8 | -3.97 | yes |
 | Miss Fortune | Hands off the Talent | ap (default) | +0.03% |  |  |  | no |
 | Miss Fortune | Hands off the Talent | crit | +0.91% | 11.8 | 12.8 | +1.01 | yes |
 | Miss Fortune | Hands off the Talent | lethality | +0.87% | -21.6 | -20.9 | +0.68 | no |
-| Naafiri | Titan's Resolve | lethality (default) | -2.06% |  |  |  | yes |
-| Naafiri | Titan's Resolve | crit | -0.21% | 0.2 | 2.1 | +1.90 | no |
+| Wukong | Titan's Resolve | lethality (default) | -1.34% |  |  |  | no |
+| Wukong | Titan's Resolve | crit | -1.15% | 1.0 | 1.2 | +0.23 | yes |
+| Wukong | Titan's Resolve | fighter | -0.67% | -25.7 | -25.1 | +0.54 | no |
+| Wukong | Titan's Resolve | tank | -0.01% | -16.9 | -16.9 | +0.03 | no |
 | Nilah | Big Shot | crit (default) | -8.12% |  |  |  | yes |
 | Nilah | Big Shot | lethality | -7.88% | -30.4 | -30.2 | +0.19 | yes |
 | Nilah | Titan's Resolve | crit (default) | -2.36% |  |  |  | yes |
 | Nilah | Titan's Resolve | lethality | -0.58% | -22.6 | -21.2 | +1.42 | yes |
-| Nocturne |  | lethality (default) | +2.10% |  |  |  | yes |
-| Nocturne |  | crit | +3.15% | 17.3 | 18.5 | +1.17 | yes |
-| Nocturne | Big Shot | lethality (default) | -4.12% |  |  |  | yes |
-| Nocturne | Big Shot | crit | -2.94% | 26.1 | 27.7 | +1.58 | yes |
-| Nocturne | Titan's Resolve | lethality (default) | +0.76% |  |  |  | no |
-| Nocturne | Titan's Resolve | crit | +1.45% | 16.3 | 17.1 | +0.80 | yes |
+| Nocturne |  | lethality (default) | +2.54% |  |  |  | yes |
+| Nocturne |  | crit | +3.15% | -1.5 | -0.9 | +0.59 | yes |
+| Nocturne | Big Shot | lethality (default) | -4.72% |  |  |  | yes |
+| Nocturne | Big Shot | crit | -2.94% | 0.9 | 2.8 | +1.91 | yes |
+| Nocturne | Titan's Resolve | lethality (default) | +1.97% |  |  |  | yes |
+| Nocturne | Titan's Resolve | crit | +1.45% | -1.2 | -1.7 | -0.51 | yes |
 | Olaf | Titan's Resolve | fighter (default) | -1.12% |  |  |  | yes |
 | Olaf | Titan's Resolve | lethality | -0.31% | 6.5 | 7.3 | +0.83 | no |
 | Olaf | Titan's Resolve | crit | -1.24% | 19.0 | 18.7 | -0.24 | no |
-| Quinn | Big Shot | main (default) | -7.21% |  |  |  | yes |
-| Quinn | Hands off the Talent | main (default) | +3.04% |  |  |  | yes |
+| Quinn | Big Shot | main (default) | -8.40% |  |  |  | yes |
+| Quinn | Hands off the Talent | main (default) | +1.96% |  |  |  | yes |
 | Rengar | Big Shot | crit (default) | -6.02% |  |  |  | yes |
 | Rengar | Big Shot | tank | +0.07% | -14.1 | -15.5 | -1.45 | yes |
 | Rengar | Big Shot | ap | +0.02% | -60.5 | -57.9 | +2.55 | yes |
@@ -258,20 +267,20 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Rengar | Titan's Resolve | tank | -0.10% | -3.1 | -2.3 | +0.80 | no |
 | Rengar | Titan's Resolve | ap | -0.14% | -57.1 | -56.6 | +0.46 | no |
 | Rumble |  | main (default) | +1.97% |  |  |  | yes |
-| Samira | Big Shot | crit (default) | -6.87% |  |  |  | yes |
-| Samira | Big Shot | lethality | -6.14% | -16.8 | -16.2 | +0.65 | yes |
-| Sejuani |  | tank (default) | +0.88% |  |  |  | no |
-| Sejuani |  | enchanter | +11.40% | 6.5 | 9.4 | +2.92 | yes |
-| Sejuani | Titan's Resolve | tank (default) | +1.11% |  |  |  | yes |
-| Sejuani | Titan's Resolve | enchanter | +10.61% | 6.1 | 9.1 | +2.97 | yes |
-| Senna | Big Shot | enchanter (default) | +0.65% |  |  |  | no |
-| Senna | Big Shot | crit | -6.21% | -163.9 | -119.8 | +44.04 | yes |
-| Senna | Big Shot | ap | -1.42% | -38.0 | -37.2 | +0.80 | yes |
-| Senna | Big Shot | lethality | -6.94% | -41.2 | -39.3 | +1.93 | yes |
-| Senna | Hands off the Talent | enchanter (default) | -0.14% |  |  |  | no |
-| Senna | Hands off the Talent | crit | +1.00% | -86.2 | -51.7 | +34.54 | no |
-| Senna | Hands off the Talent | ap | +0.12% | -36.9 | -36.9 | -0.09 | no |
-| Senna | Hands off the Talent | lethality | +1.42% | -36.1 | -36.6 | -0.56 | yes |
+| Samira | Big Shot | crit (default) | -6.70% |  |  |  | yes |
+| Samira | Big Shot | lethality | -6.14% | -13.6 | -13.1 | +0.52 | yes |
+| Sejuani |  | tank (default) | +0.49% |  |  |  | no |
+| Sejuani |  | enchanter | +11.40% | 7.3 | 9.8 | +2.45 | yes |
+| Sejuani | Titan's Resolve | tank (default) | +0.74% |  |  |  | no |
+| Sejuani | Titan's Resolve | enchanter | +10.61% | 7.1 | 9.3 | +2.15 | yes |
+| Senna | Big Shot | enchanter (default) | +0.58% |  |  |  | no |
+| Senna | Big Shot | crit | -6.21% | -199.6 | -186.6 | +12.92 | yes |
+| Senna | Big Shot | ap | -1.42% | -47.1 | -46.2 | +0.92 | yes |
+| Senna | Big Shot | lethality | -6.94% | -45.9 | -43.7 | +2.13 | yes |
+| Senna | Hands off the Talent | enchanter (default) | -0.16% |  |  |  | no |
+| Senna | Hands off the Talent | crit | +1.00% | -89.1 | -121.7 | -32.62 | no |
+| Senna | Hands off the Talent | ap | +0.12% | -45.9 | -45.9 | -0.07 | no |
+| Senna | Hands off the Talent | lethality | +1.42% | -40.5 | -41.0 | -0.51 | yes |
 | Shaco |  | crit (default) | -0.03% |  |  |  | no |
 | Shaco |  | ap | -1.98% | -2.4 | -4.3 | -1.92 | yes |
 | Shaco |  | lethality | +0.04% | -15.7 | -15.6 | +0.06 | no |
@@ -291,20 +300,21 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Smolder | Hands off the Talent | crit (default) | +0.29% |  |  |  | no |
 | Smolder | Hands off the Talent | lethality | +0.56% | -0.9 | -0.7 | +0.26 | no |
 | Smolder | Hands off the Talent | fighter | +1.57% | 10.7 | 12.2 | +1.42 | yes |
-| Tristana | Big Shot | crit (default) | -6.47% |  |  |  | yes |
-| Tristana | Big Shot | lethality | -7.28% | -40.1 | -40.6 | -0.50 | yes |
-| Tristana | Hands off the Talent | crit (default) | -0.02% |  |  |  | no |
-| Tristana | Hands off the Talent | lethality | +1.21% | -41.9 | -41.2 | +0.70 | yes |
-| Trundle | Titan's Resolve | ap (default) | -0.02% |  |  |  | no |
-| Trundle | Titan's Resolve | fighter | +0.33% | 160.1 | 161.0 | +0.91 | no |
-| Trundle | Titan's Resolve | tank | -0.00% | -27.3 | -27.3 | -0.00 | no |
-| Trundle | Titan's Resolve | lethality | +0.01% | 22.0 | 22.0 | +0.03 | no |
-| Trundle | Titan's Resolve | crit | -1.32% | 144.4 | 141.2 | -3.19 | yes |
-| Trundle | Titan's Resolve | enchanter | -0.01% | -9.8 | -9.8 | -0.02 | no |
-| Tryndamere | Big Shot | crit (default) | -6.83% |  |  |  | yes |
-| Tryndamere | Big Shot | lethality | -7.32% | -2.6 | -3.1 | -0.48 | yes |
-| Tryndamere | Titan's Resolve | crit (default) | -0.55% |  |  |  | no |
-| Tryndamere | Titan's Resolve | lethality | -1.12% | -20.0 | -20.4 | -0.47 | yes |
+| Talon |  | main (default) | -1.34% |  |  |  | yes |
+| Tristana | Big Shot | crit (default) | -6.34% |  |  |  | yes |
+| Tristana | Big Shot | lethality | -7.28% | -42.7 | -43.3 | -0.58 | yes |
+| Tristana | Hands off the Talent | crit (default) | +0.21% |  |  |  | no |
+| Tristana | Hands off the Talent | lethality | +1.21% | -44.8 | -44.2 | +0.56 | yes |
+| Trundle | Titan's Resolve | fighter (default) | -0.22% |  |  |  | no |
+| Trundle | Titan's Resolve | ap | +0.00% | -61.6 | -61.5 | +0.09 | no |
+| Trundle | Titan's Resolve | tank | -0.00% | -14.2 | -14.1 | +0.04 | no |
+| Trundle | Titan's Resolve | lethality | +0.01% | -52.5 | -52.3 | +0.11 | no |
+| Trundle | Titan's Resolve | crit | -1.32% | -4.7 | -5.8 | -1.07 | yes |
+| Trundle | Titan's Resolve | enchanter | -0.01% | 0.3 | 0.2 | -0.05 | no |
+| Tryndamere | Big Shot | crit (default) | -7.69% |  |  |  | yes |
+| Tryndamere | Big Shot | lethality | -7.32% | -24.3 | -23.9 | +0.30 | yes |
+| Tryndamere | Titan's Resolve | crit (default) | -0.82% |  |  |  | no |
+| Tryndamere | Titan's Resolve | lethality | -1.12% | -27.7 | -27.9 | -0.22 | yes |
 | Twitch | Big Shot | crit (default) | -5.77% |  |  |  | yes |
 | Twitch | Big Shot | lethality | -7.24% | -71.9 | -72.4 | -0.43 | yes |
 | Twitch | Big Shot | ap | -0.01% | -68.3 | -66.3 | +1.94 | yes |
@@ -321,14 +331,14 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Urgot | Hands off the Talent | tank | -0.30% | -4.1 | -4.2 | -0.02 | no |
 | Urgot | Titan's Resolve | fighter (default) | +4.33% |  |  |  | yes |
 | Urgot | Titan's Resolve | tank | -0.38% | -3.5 | -3.4 | +0.15 | no |
-| Varus | Big Shot | crit (default) | -5.52% |  |  |  | yes |
-| Varus | Big Shot | onhit | -2.80% | -20.8 | -18.5 | +2.29 | yes |
-| Varus | Big Shot | lethality | -5.76% | -33.0 | -33.1 | -0.17 | yes |
-| Varus | Big Shot | ap | -0.27% | -47.1 | -44.2 | +2.94 | yes |
-| Varus | Hands off the Talent | crit (default) | -0.41% |  |  |  | no |
-| Varus | Hands off the Talent | onhit | +1.47% | -8.1 | -6.4 | +1.74 | yes |
-| Varus | Hands off the Talent | lethality | +0.82% | -45.4 | -44.7 | +0.68 | no |
-| Varus | Hands off the Talent | ap | +0.17% | -48.5 | -48.2 | +0.31 | no |
+| Varus | Big Shot | crit (default) | -6.95% |  |  |  | yes |
+| Varus | Big Shot | onhit | -2.80% | -35.4 | -32.5 | +2.91 | yes |
+| Varus | Big Shot | ap | -0.27% | -56.9 | -53.7 | +3.11 | yes |
+| Varus | Big Shot | lethality | -5.76% | -45.3 | -44.6 | +0.70 | yes |
+| Varus | Hands off the Talent | crit (default) | +1.48% |  |  |  | yes |
+| Varus | Hands off the Talent | onhit | +1.47% | -14.8 | -14.8 | -0.01 | no |
+| Varus | Hands off the Talent | ap | +0.17% | -52.3 | -52.9 | -0.61 | no |
+| Varus | Hands off the Talent | lethality | +0.82% | -49.4 | -49.7 | -0.32 | no |
 | Vayne |  | onhit (default) | +1.04% |  |  |  | no |
 | Vayne |  | crit | +0.68% | 0.9 | 0.6 | -0.33 | no |
 | Vayne |  | lethality | +1.82% | -46.4 | -45.9 | +0.42 | yes |
@@ -372,7 +382,7 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Zeri | Hands off the Talent | crit (default) | -0.32% |  |  |  | no |
 | Zeri | Hands off the Talent | fighter | +2.51% | -57.2 | -56.0 | +1.21 | yes |
 | Zeri | Hands off the Talent | ap | +0.01% | -55.5 | -55.3 | +0.14 | no |
-| Ahri | Hands off the Talent | main (default) | +0.08% |  |  |  | no |
+| Ahri | Hands off the Talent | main (default) | +0.02% |  |  |  | no |
 | Akali | Titan's Resolve | ap (default) | -0.54% |  |  |  | no |
 | Akali | Titan's Resolve | tank | -0.13% | 4.9 | 4.3 | -0.66 | no |
 | Akshan |  | crit (default) | +0.10% |  |  |  | no |
@@ -381,10 +391,10 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Alistar | Titan's Resolve | ap | -0.01% | -16.6 | -16.4 | +0.23 | no |
 | Alistar | Titan's Resolve | enchanter | +0.36% | 33.2 | 33.0 | -0.16 | no |
 | Ambessa | Titan's Resolve | main (default) | +1.86% |  |  |  | no |
-| Amumu | Titan's Resolve | tank (default) | -0.04% |  |  |  | no |
-| Amumu | Titan's Resolve | ap | +0.04% | -8.6 | -8.5 | +0.04 | no |
-| Amumu | Titan's Resolve | enchanter | +0.69% | 23.8 | 23.9 | +0.12 | no |
-| Amumu | Titan's Resolve | fighter | -0.46% | 4.8 | 4.9 | +0.10 | no |
+| Amumu | Titan's Resolve | tank (default) | +0.05% |  |  |  | no |
+| Amumu | Titan's Resolve | ap | +0.04% | -7.7 | -7.7 | -0.03 | no |
+| Amumu | Titan's Resolve | enchanter | +0.69% | 23.4 | 23.7 | +0.27 | no |
+| Amumu | Titan's Resolve | fighter | -0.46% | 9.1 | 9.1 | +0.01 | no |
 | Aphelios | Hands off the Talent | main (default) | +0.91% |  |  |  | no |
 | Aurora | Hands off the Talent | main (default) | +0.02% |  |  |  | no |
 | Azir | Hands off the Talent | main (default) | -0.00% |  |  |  | no |
@@ -394,19 +404,15 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Bard | Titan's Resolve | ap (default) | -0.00% |  |  |  | no |
 | Bard | Titan's Resolve | onhit | +0.12% | -16.8 | -16.8 | -0.05 | no |
 | Bard | Titan's Resolve | enchanter | +0.27% | 26.3 | 26.3 | +0.01 | no |
-| Bel'Veth | Titan's Resolve | onhit (default) | -1.45% |  |  |  | no |
-| Bel'Veth | Titan's Resolve | crit | -0.74% | 18.2 | 19.1 | +0.90 | no |
-| Bel'Veth | Titan's Resolve | ap | -0.02% | -48.7 | -47.9 | +0.80 | no |
-| Blitzcrank | Titan's Resolve | ap (default) | +0.03% |  |  |  | no |
-| Blitzcrank | Titan's Resolve | tank | -0.00% | -51.7 | -51.8 | -0.05 | no |
-| Blitzcrank | Titan's Resolve | enchanter | +0.52% | 0.7 | 1.1 | +0.34 | no |
-| Blitzcrank | Titan's Resolve | crit | -0.07% | -0.8 | -0.7 | +0.15 | no |
+| Bel'Veth | Titan's Resolve | onhit (default) | -0.57% |  |  |  | no |
+| Bel'Veth | Titan's Resolve | crit | -0.74% | 25.3 | 25.1 | -0.21 | no |
+| Bel'Veth | Titan's Resolve | ap | -0.02% | -45.6 | -45.3 | +0.30 | no |
+| Blitzcrank | Titan's Resolve | ap (default) | -0.07% |  |  |  | no |
+| Blitzcrank | Titan's Resolve | tank | -0.00% | -48.7 | -48.7 | -0.02 | no |
+| Blitzcrank | Titan's Resolve | enchanter | +0.52% | 3.7 | 3.9 | +0.21 | no |
+| Blitzcrank | Titan's Resolve | crit | -0.07% | 1.7 | 1.9 | +0.16 | no |
 | Braum | Titan's Resolve | tank (default) | +0.01% |  |  |  | no |
 | Braum | Titan's Resolve | enchanter | +0.04% | 36.8 | 36.9 | +0.03 | no |
-| Briar |  | lethality (default) | -1.42% |  |  |  | no |
-| Briar |  | crit | -0.54% | 8.1 | 9.1 | +0.96 | no |
-| Briar |  | fighter | -2.28% | -19.6 | -20.4 | -0.76 | no |
-| Briar |  | tank | +0.07% | 11.2 | 10.2 | -0.96 | no |
 | Caitlyn | Hands off the Talent | main (default) | +0.91% |  |  |  | no |
 | Camille | Titan's Resolve | fighter (default) | -0.16% |  |  |  | no |
 | Camille | Titan's Resolve | tank | -0.01% | -18.9 | -18.9 | -0.06 | no |
@@ -424,9 +430,8 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Diana | Titan's Resolve | ap (default) | +0.00% |  |  |  | no |
 | Diana | Titan's Resolve | tank | +0.08% | -15.8 | -15.6 | +0.17 | no |
 | Diana | Titan's Resolve | fighter | -0.47% | -13.9 | -14.3 | -0.40 | no |
-| Dr. Mundo | Titan's Resolve | tank (default) | -0.36% |  |  |  | no |
-| Dr. Mundo | Titan's Resolve | enchanter | -0.29% | 5.1 | 4.6 | -0.51 | no |
-| Draven | Hands off the Talent | main (default) | +0.80% |  |  |  | no |
+| Dr. Mundo | Titan's Resolve | tank (default) | -0.30% |  |  |  | no |
+| Dr. Mundo | Titan's Resolve | enchanter | -0.29% | 4.6 | 4.3 | -0.33 | no |
 | Ekko |  | main (default) | -0.39% |  |  |  | no |
 | Ekko | Titan's Resolve | main (default) | -0.94% |  |  |  | no |
 | Elise | Titan's Resolve | main (default) | -0.49% |  |  |  | no |
@@ -443,9 +448,9 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Gnar | Titan's Resolve | fighter (default) | -0.41% |  |  |  | no |
 | Gnar | Titan's Resolve | tank | +0.15% | 49.4 | 50.0 | +0.65 | no |
 | Gnar | Titan's Resolve | ap | -0.67% | -8.3 | -8.5 | -0.22 | no |
-| Gragas | Titan's Resolve | ap (default) | -0.21% |  |  |  | no |
-| Gragas | Titan's Resolve | enchanter | +0.42% | 19.5 | 19.6 | +0.12 | no |
-| Gragas | Titan's Resolve | tank | +0.28% | 26.7 | 26.7 | -0.07 | no |
+| Gragas | Titan's Resolve | ap (default) | -0.51% |  |  |  | no |
+| Gragas | Titan's Resolve | enchanter | +0.42% | 18.5 | 18.6 | +0.10 | no |
+| Gragas | Titan's Resolve | tank | +0.28% | 25.2 | 25.8 | +0.57 | no |
 | Graves | Titan's Resolve | crit (default) | -0.90% |  |  |  | no |
 | Graves | Titan's Resolve | fighter | -0.34% | -41.3 | -41.0 | +0.33 | no |
 | Graves | Titan's Resolve | ap | +0.05% | -62.1 | -61.7 | +0.36 | no |
@@ -456,10 +461,10 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Illaoi | Titan's Resolve | tank (default) | +0.10% |  |  |  | no |
 | Illaoi | Titan's Resolve | lethality | -0.03% | 23.8 | 24.0 | +0.15 | no |
 | Illaoi | Titan's Resolve | fighter | +0.52% | 31.3 | 31.8 | +0.51 | no |
-| Irelia | Titan's Resolve | fighter (default) | +0.08% |  |  |  | no |
-| Irelia | Titan's Resolve | onhit | +0.04% | 18.2 | 18.1 | -0.06 | no |
-| Irelia | Titan's Resolve | tank | +0.17% | 6.9 | 7.1 | +0.26 | no |
-| Irelia | Titan's Resolve | ap | -0.05% | -40.5 | -40.6 | -0.03 | no |
+| Irelia | Titan's Resolve | fighter (default) | +1.36% |  |  |  | no |
+| Irelia | Titan's Resolve | onhit | +0.04% | -10.4 | -11.6 | -1.18 | no |
+| Irelia | Titan's Resolve | tank | +0.17% | -0.8 | -0.9 | -0.08 | no |
+| Irelia | Titan's Resolve | ap | -0.05% | -55.0 | -55.6 | -0.62 | no |
 | Ivern |  | main (default) | -0.12% |  |  |  | no |
 | Ivern | Hands off the Talent | main (default) | -0.02% |  |  |  | no |
 | Janna |  | enchanter (default) | -0.01% |  |  |  | no |
@@ -477,10 +482,10 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Kassadin | Titan's Resolve |  | simulator run failed | | | | |
 | Kayn | Titan's Resolve | main (default) | -1.18% |  |  |  | no |
 | Kennen | Hands off the Talent | main (default) | +0.00% |  |  |  | no |
-| Kled | Titan's Resolve | fighter (default) | -0.18% |  |  |  | no |
-| Kled | Titan's Resolve | tank | +0.05% | 28.1 | 34.5 | +6.38 | no |
-| Kog'Maw | Hands off the Talent | onhit (default) | +0.28% |  |  |  | no |
-| Kog'Maw | Hands off the Talent | ap | -0.18% | 17.8 | 17.3 | -0.52 | no |
+| Kled | Titan's Resolve | fighter (default) | -0.73% |  |  |  | no |
+| Kled | Titan's Resolve | tank | +0.05% | 7.0 | 7.4 | +0.36 | no |
+| Kog'Maw | Hands off the Talent | onhit (default) | +0.21% |  |  |  | no |
+| Kog'Maw | Hands off the Talent | ap | -0.18% | 11.0 | 10.6 | -0.42 | no |
 | Lee Sin | Titan's Resolve | lethality (default) | -0.68% |  |  |  | no |
 | Lee Sin | Titan's Resolve | enchanter | +0.24% | 23.3 | 23.5 | +0.15 | no |
 | Leona |  | tank (default) | +0.14% |  |  |  | no |
@@ -496,31 +501,22 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Malphite | Titan's Resolve | ap (default) | -0.16% |  |  |  | no |
 | Malphite | Titan's Resolve | tank | +0.09% | -52.0 | -52.0 | +0.02 | no |
 | Malphite | Titan's Resolve | enchanter | +0.34% | 7.0 | 7.2 | +0.23 | no |
-| Maokai | Titan's Resolve | ap (default) | -0.27% |  |  |  | no |
-| Maokai | Titan's Resolve | tank | +0.05% | -15.0 | -14.9 | +0.14 | no |
-| Master Yi |  | crit (default) | +0.02% |  |  |  | no |
-| Master Yi |  | lethality | +0.02% | -24.5 | -24.5 | -0.00 | no |
-| Master Yi | Titan's Resolve | crit (default) | -0.06% |  |  |  | no |
-| Master Yi | Titan's Resolve | lethality | -0.12% | -24.3 | -24.4 | -0.04 | no |
+| Maokai | Titan's Resolve | tank (default) | +0.13% |  |  |  | no |
+| Maokai | Titan's Resolve | ap | -0.26% | -8.0 | -8.1 | -0.11 | no |
+| Master Yi |  | crit (default) | +0.00% |  |  |  | no |
+| Master Yi |  | lethality | +0.02% | -11.4 | -11.3 | +0.01 | no |
 | Mel | Hands off the Talent | main (default) | +0.01% |  |  |  | no |
 | Milio |  | enchanter (default) | +0.01% |  |  |  | no |
 | Milio |  | ap | +0.00% | -48.4 | -48.5 | -0.04 | no |
-| Wukong | Titan's Resolve | crit (default) | -1.67% |  |  |  | no |
-| Wukong | Titan's Resolve | lethality | -0.49% | -26.3 | -25.4 | +0.91 | no |
-| Wukong | Titan's Resolve | fighter | -0.67% | -28.3 | -27.6 | +0.74 | no |
-| Wukong | Titan's Resolve | tank | -0.01% | -15.5 | -15.3 | +0.18 | no |
-| Mordekaiser | Titan's Resolve | tank (default) | -0.89% |  |  |  | no |
-| Mordekaiser | Titan's Resolve | ap | -0.26% | -9.7 | -9.2 | +0.45 | no |
-| Nasus |  | tank (default) | -0.07% |  |  |  | no |
-| Nasus |  | ap | +0.06% | 8.8 | 9.0 | +0.19 | no |
-| Nasus |  | lethality | +0.02% | 4.8 | 4.9 | +0.08 | no |
-| Nasus |  | enchanter | +0.01% | 5.2 | 6.8 | +1.60 | no |
-| Nasus |  | fighter | -0.06% | 73.8 | 73.8 | -0.01 | no |
-| Nasus | Titan's Resolve | tank (default) | -0.20% |  |  |  | no |
-| Nasus | Titan's Resolve | ap | -0.07% | 7.8 | 8.0 | +0.15 | no |
-| Nasus | Titan's Resolve | lethality | -0.66% | 3.5 | 3.6 | +0.12 | no |
-| Nasus | Titan's Resolve | enchanter | +0.07% | 4.2 | 4.2 | +0.05 | no |
-| Nasus | Titan's Resolve | fighter | +0.25% | 82.5 | 84.3 | +1.84 | no |
+| Mordekaiser | Titan's Resolve | tank (default) | -0.04% |  |  |  | no |
+| Mordekaiser | Titan's Resolve | ap | -0.26% | -10.1 | -10.3 | -0.28 | no |
+| Naafiri | Titan's Resolve | lethality (default) | -0.17% |  |  |  | no |
+| Naafiri | Titan's Resolve | crit | -0.21% | 29.9 | 29.8 | -0.06 | no |
+| Nasus | Titan's Resolve | tank (default) | -0.10% |  |  |  | no |
+| Nasus | Titan's Resolve | ap | -0.07% | 14.3 | 14.4 | +0.06 | no |
+| Nasus | Titan's Resolve | lethality | -0.66% | 9.6 | 9.1 | -0.44 | no |
+| Nasus | Titan's Resolve | enchanter | +0.07% | 5.4 | 4.9 | -0.52 | no |
+| Nasus | Titan's Resolve | fighter | +0.25% | 113.9 | 115.5 | +1.56 | no |
 | Nautilus | Titan's Resolve | tank (default) | +0.12% |  |  |  | no |
 | Nautilus | Titan's Resolve | enchanter | +0.14% | 10.0 | 9.9 | -0.09 | no |
 | Nautilus | Titan's Resolve | ap | -0.28% | -10.9 | -11.2 | -0.22 | no |
@@ -543,54 +539,53 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Qiyana | Titan's Resolve | lethality (default) | -0.86% |  |  |  | no |
 | Qiyana | Titan's Resolve | ap | +0.10% | -50.0 | -49.5 | +0.49 | no |
 | Qiyana | Titan's Resolve | crit | -0.49% | 9.6 | 10.0 | +0.41 | no |
-| Rakan | Titan's Resolve | tank (default) | -0.20% |  |  |  | no |
-| Rakan | Titan's Resolve | ap | -0.02% | 18.3 | 18.8 | +0.44 | no |
-| Rakan | Titan's Resolve | enchanter | +0.16% | 36.3 | 36.6 | +0.37 | no |
+| Rakan | Titan's Resolve | tank (default) | -0.31% |  |  |  | no |
+| Rakan | Titan's Resolve | ap | -0.02% | 18.6 | 19.2 | +0.61 | no |
+| Rakan | Titan's Resolve | enchanter | +0.16% | 17.2 | 17.3 | +0.07 | no |
 | Rammus | Titan's Resolve | tank (default) | +0.12% |  |  |  | no |
 | Rammus | Titan's Resolve | enchanter | +0.10% | 18.3 | 18.4 | +0.14 | no |
-| Rek'Sai | Titan's Resolve | tank (default) | +0.41% |  |  |  | no |
-| Rek'Sai | Titan's Resolve | fighter | +0.66% | 275.9 | 278.8 | +2.97 | no |
+| Rek'Sai | Titan's Resolve | tank (default) | -0.23% |  |  |  | no |
+| Rek'Sai | Titan's Resolve | fighter | +0.66% | 185.6 | 191.3 | +5.69 | no |
 | Rell | Titan's Resolve | main (default) | -0.05% |  |  |  | no |
 | Renata Glasc | Hands off the Talent | enchanter (default) | +0.00% |  |  |  | no |
 | Renata Glasc | Hands off the Talent | tank | +0.07% | -45.5 | -45.4 | +0.09 | no |
-| Renekton | Titan's Resolve | lethality (default) | -0.10% |  |  |  | no |
-| Renekton | Titan's Resolve | fighter | +0.60% | 4.1 | 4.8 | +0.73 | no |
-| Renekton | Titan's Resolve | onhit | -0.55% | 11.3 | 10.8 | -0.46 | no |
-| Renekton | Titan's Resolve | tank | -0.07% | 2.9 | 3.2 | +0.29 | no |
+| Renekton | Titan's Resolve | fighter (default) | -0.21% |  |  |  | no |
+| Renekton | Titan's Resolve | lethality | +0.03% | 5.6 | 5.9 | +0.26 | no |
+| Renekton | Titan's Resolve | onhit | -0.55% | -1.1 | -1.4 | -0.31 | no |
+| Renekton | Titan's Resolve | tank | -0.07% | 1.7 | 1.6 | -0.03 | no |
 | Riven | Titan's Resolve | lethality (default) | -0.45% |  |  |  | no |
 | Riven | Titan's Resolve | fighter | +0.44% | -2.7 | -1.9 | +0.81 | no |
 | Rumble | Titan's Resolve | main (default) | +1.40% |  |  |  | no |
 | Ryze |  |  | simulator run failed | | | | |
-| Samira | Hands off the Talent | crit (default) | -0.04% |  |  |  | no |
-| Samira | Hands off the Talent | lethality | +0.95% | -13.6 | -12.8 | +0.87 | no |
-| Sett | Titan's Resolve | tank (default) | -0.06% |  |  |  | no |
-| Sett | Titan's Resolve | lethality | -0.02% | 185.7 | 185.1 | -0.60 | no |
+| Samira | Hands off the Talent | crit (default) | +0.68% |  |  |  | no |
+| Samira | Hands off the Talent | lethality | +0.95% | -10.4 | -10.1 | +0.23 | no |
+| Sett | Titan's Resolve | tank (default) | +0.29% |  |  |  | no |
+| Sett | Titan's Resolve | lethality | -0.02% | -5.8 | -6.1 | -0.35 | no |
 | Shen | Titan's Resolve | tank (default) | +0.04% |  |  |  | no |
 | Shen | Titan's Resolve | enchanter | +0.61% | 10.3 | 10.4 | +0.10 | no |
-| Shyvana | Titan's Resolve | ap (default) | -0.27% |  |  |  | no |
-| Shyvana | Titan's Resolve | tank | -0.29% | 5.4 | 5.1 | -0.31 | no |
-| Shyvana | Titan's Resolve | fighter | +0.38% | 35.6 | 36.5 | +0.90 | no |
-| Singed | Titan's Resolve | ap (default) | -0.21% |  |  |  | no |
-| Singed | Titan's Resolve | tank | -0.05% | 9.1 | 9.1 | +0.03 | no |
-| Singed | Titan's Resolve | enchanter | +0.58% | 34.0 | 34.1 | +0.08 | no |
+| Shyvana | Titan's Resolve | tank (default) | -0.42% |  |  |  | no |
+| Shyvana | Titan's Resolve | ap | -0.55% | -11.6 | -11.6 | -0.06 | no |
+| Shyvana | Titan's Resolve | fighter | +0.38% | -8.1 | -7.6 | +0.50 | no |
+| Singed | Titan's Resolve | ap (default) | -0.30% |  |  |  | no |
+| Singed | Titan's Resolve | tank | -0.05% | 8.3 | 8.5 | +0.16 | no |
+| Singed | Titan's Resolve | enchanter | +0.58% | 34.5 | 34.4 | -0.01 | no |
 | Sion | Titan's Resolve | tank (default) | -0.24% |  |  |  | no |
 | Sion | Titan's Resolve | enchanter | -0.11% | 8.1 | 7.9 | -0.22 | no |
 | Sion | Titan's Resolve | lethality | -0.71% | -14.7 | -15.4 | -0.75 | no |
 | Sion | Titan's Resolve | crit | -0.31% | -19.7 | -20.5 | -0.74 | no |
-| Skarner | Titan's Resolve | tank (default) | +0.08% |  |  |  | no |
-| Skarner | Titan's Resolve | enchanter | +0.07% | 3.3 | 3.4 | +0.15 | no |
+| Skarner | Titan's Resolve | tank (default) | +0.06% |  |  |  | no |
+| Skarner | Titan's Resolve | enchanter | +0.07% | 3.5 | 3.6 | +0.08 | no |
 | Soraka |  | main (default) | +0.01% |  |  |  | no |
-| Swain | Titan's Resolve | tank (default) | -0.26% |  |  |  | no |
-| Swain | Titan's Resolve | ap | +0.29% | 94.5 | 96.1 | +1.64 | no |
-| Sylas | Titan's Resolve | fighter (default) | +0.32% |  |  |  | no |
-| Sylas | Titan's Resolve | crit | -0.25% | 6.9 | 3.6 | -3.24 | no |
-| Sylas | Titan's Resolve | ap | -0.47% | -13.9 | -14.9 | -0.97 | no |
+| Swain | Titan's Resolve | tank (default) | +0.01% |  |  |  | no |
+| Swain | Titan's Resolve | ap | +0.29% | 97.2 | 98.6 | +1.36 | no |
+| Sylas | Titan's Resolve | ap (default) | -0.15% |  |  |  | no |
+| Sylas | Titan's Resolve | fighter | -0.22% | 889.7 | 867.4 | -22.29 | no |
+| Sylas | Titan's Resolve | crit | -0.25% | 1167.0 | 1136.2 | -30.83 | no |
 | Tahm Kench | Titan's Resolve | tank (default) | +0.46% |  |  |  | no |
 | Tahm Kench | Titan's Resolve | ap | +0.06% | -16.7 | -16.9 | -0.22 | no |
-| Talon |  | main (default) | -1.13% |  |  |  | no |
 | Taric | Titan's Resolve | main (default) | -0.01% |  |  |  | no |
 | Teemo | Hands off the Talent | ap (default) | -0.01% |  |  |  | no |
-| Teemo | Hands off the Talent | onhit | +0.05% | -17.9 | -17.8 | +0.05 | no |
+| Teemo | Hands off the Talent | onhit | +0.05% | -12.7 | -12.6 | +0.05 | no |
 | Thresh | Hands off the Talent | tank (default) | -0.00% |  |  |  | no |
 | Thresh | Hands off the Talent | enchanter | +0.01% | 57.7 | 57.7 | +0.00 | no |
 | Thresh | Hands off the Talent | ap | -0.00% | -3.1 | -3.1 | +0.02 | no |
@@ -605,16 +600,16 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Viego | Titan's Resolve | crit (default) | -0.30% |  |  |  | no |
 | Viego | Titan's Resolve | lethality | +1.02% | 6.4 | 7.8 | +1.38 | no |
 | Viego | Titan's Resolve | fighter | -1.55% | -16.3 | -17.3 | -0.99 | no |
-| Vladimir | Titan's Resolve | ap (default) | -0.44% |  |  |  | no |
-| Vladimir | Titan's Resolve | tank | -0.18% | 11.4 | 11.7 | +0.29 | no |
+| Vladimir | Titan's Resolve | tank (default) | -0.11% |  |  |  | no |
+| Vladimir | Titan's Resolve | ap | -0.10% | -7.7 | -7.5 | +0.15 | no |
 | Volibear | Titan's Resolve | onhit (default) | -0.36% |  |  |  | no |
 | Volibear | Titan's Resolve | tank | -0.27% | -6.0 | -6.2 | -0.16 | no |
 | Volibear | Titan's Resolve | fighter | -0.64% | 10.2 | 9.9 | -0.29 | no |
 | Volibear | Titan's Resolve | ap | -0.57% | 7.2 | 7.0 | -0.20 | no |
-| Warwick | Titan's Resolve | onhit (default) | +0.20% |  |  |  | no |
-| Warwick | Titan's Resolve | ap | +0.32% | -20.9 | -20.8 | +0.09 | no |
-| Warwick | Titan's Resolve | fighter | +0.04% | 7.3 | 7.2 | -0.18 | no |
-| Warwick | Titan's Resolve | tank | -0.01% | -9.3 | -9.6 | -0.32 | no |
+| Warwick | Titan's Resolve | onhit (default) | -0.09% |  |  |  | no |
+| Warwick | Titan's Resolve | ap | +0.32% | -17.4 | -17.1 | +0.30 | no |
+| Warwick | Titan's Resolve | fighter | +0.04% | 12.0 | 12.0 | +0.09 | no |
+| Warwick | Titan's Resolve | tank | -0.01% | -5.1 | -5.0 | +0.09 | no |
 | Xayah | Hands off the Talent | crit (default) | -0.27% |  |  |  | no |
 | Xayah | Hands off the Talent | lethality | -0.33% | -32.7 | -32.7 | -0.04 | no |
 | Xayah | Hands off the Talent | fighter | +0.21% | -53.8 | -53.6 | +0.22 | no |

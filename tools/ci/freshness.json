@@ -1,0 +1,18 @@
+{
+  "_doc": "Jobs tools/ci/freshness.py watches (Nico 2026-12-10: find what's silently broken). max_hours: a successful run must exist within this many hours. latest_must_pass: the newest finished run on the branch must not be a failure for longer than grace_hours. Keep it to jobs whose staleness matters; on-demand workflows stay out.",
+  "label": "stale-jobs",
+  "title": "Stale or failing automation",
+  "workflows": [
+    {"file": "tests.yml", "name": "Tests on main", "branch": "main", "latest_must_pass": true, "grace_hours": 6},
+    {"file": "deploy-watch.yml", "name": "Deploy watch (auto-rollback)", "branch": "main", "latest_must_pass": true, "grace_hours": 2},
+    {"file": "uptime.yml", "name": "Uptime", "max_hours": 12},
+    {"file": "cn-stats.yml", "name": "Mayhem stats (hourly data)", "max_hours": 8},
+    {"file": "data-push-tests.yml", "name": "Tests after data pushes", "latest_must_pass": true, "grace_hours": 12},
+    {"file": "selfplay.yml", "name": "Practice game self-play (nightly)", "max_hours": 54},
+    {"file": "fight-sim-check.yml", "name": "Fight simulator check (nightly)", "max_hours": 54},
+    {"file": "simulator-accuracy.yml", "name": "Simulator accuracy (weekly)", "max_hours": 200},
+    {"file": "patch-rehearsal.yml", "name": "Patch-day rehearsal (weekly)", "max_hours": 200},
+    {"file": "patch-day.yml", "name": "Patch day", "latest_must_pass": true, "grace_hours": 12}
+  ],
+  "checks": ["live_patch"]
+}
