@@ -2079,7 +2079,9 @@
    },
    "effects": {
     "aura_flat": 15,
-    "aura_bonus_hp": 0.01
+    "aura_bonus_hp": 0.01,
+    "desolate_mult": 4,
+    "desolate_radius": 500
    },
    "confidence": "approx",
    "destiny": {

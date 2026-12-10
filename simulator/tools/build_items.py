@@ -298,6 +298,8 @@ BIN_EFFECTS = {
     # Steadfast: Magic Resist after magic damage from champions hits you MaxStacks times (a stack a StackRefreshTimer).
     "force_of_nature": {"steadfast_mr": dv("BonusMagicResist"), "steadfast_stacks": dv("MaxStacks"),
                         "steadfast_every": dv("StackRefreshTimer")},
+    # Desolate: a takedown deals ChampProcDPSMultiplier x Immolate's damage a second around the fallen champion.
+    "hollow_radiance": {"desolate_mult": dv("ChampProcDPSMultiplier"), "desolate_radius": dv("ChampProcAoE")},
     "rabadons": {"ap_amp": dv("APAmp")},
     "zhonyas": {"stasis_duration": dv("Duration"), "stasis_cd": dv("Cooldown")},
     "liandrys": {"burn_max_hp": dv("BurnPercentHealthDamage"), "burn_duration": dv("BurnDuration"),

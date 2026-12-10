@@ -1,6 +1,7 @@
 """Item effects the client text names that the simulator left out (audit 2026-12-10), read from the item bin.
 
 - Maw of Malmortius: "Lifeline ... and 10% Omnivamp until end of combat" (BuffVamp).
+- Hollow Radiance: "Desolate: Killing an enemy deals magic damage around them" (ChampProcDPSMultiplier x Immolate).
 - Force of Nature: "Gain 70 Magic Resist ... after taking magic damage from Champions 8 times" (BonusMagicResist,
   MaxStacks, a stack at most every StackRefreshTimer).
 """
@@ -31,3 +32,8 @@ def test_maws_lifeline_heals_afterwards(run_json):
 
     with_maw = healing("plated,sundered_sky,maw,deaths_dance,black_cleaver,spirit_visage")
     assert with_maw > 0
+
+
+def test_hollow_radiance_desolate_from_the_bin():
+    eff = _items()["hollow_radiance"]["effects"]
+    assert eff["desolate_mult"] > 0 and eff["desolate_radius"] > 0

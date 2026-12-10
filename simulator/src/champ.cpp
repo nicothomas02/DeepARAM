@@ -4081,6 +4081,11 @@ private:
         if (FX("kill_blast_cur_hp") > 0)
             for (Enemy* o : near(at, FXOR("kill_blast_radius", 500)))
                 deal(o, FX("kill_blast_cur_hp") * o->hp, DamageType::Magic, SrcItems);
+        // Hollow Radiance's Desolate: a champion takedown deals desolate_mult x Immolate's damage a second (magic)
+        // to enemies around the fallen one.
+        if (FX("desolate_mult") > 0 && auraDps_ > 0)
+            for (Enemy* o : near(at, FXOR("desolate_radius", 500)))
+                deal(o, FX("desolate_mult") * auraDps_, DamageType::Magic, SrcItems);
     }
 
     // mine: your kill; else an enemy an ally finished soon after your hit (allyHits), an assist.
