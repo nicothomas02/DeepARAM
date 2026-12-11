@@ -87,8 +87,9 @@ SPEC = {
                    "ability's own " + PER_SPELL},
     1019: {"effects": {"ah_dash": dv("Haste")}},
     1020: {"effects": {"low_heal_max_hp": dv("HealAmount"), "low_heal_threshold": dv("HealthThreshold"),
-                       "low_heal_cd": dv("Cooldown")},
-           "note": "the heal lands at once instead of over 3 s"},
+                       "low_heal_cd": dv("Cooldown"), "low_heal_over": dv("Duration")},
+           "note": "healed over Duration seconds (lost if you die first); back at the fight's start as often as real "
+                   "fights leave a Cooldown that long back"},
     1026: {"effects": {"ms_diff_amp": dv("BonusDamagePerMSDifference")}},
     1027: {"effects": {"trig_on": DASH, "trig_cd": dv("PerwaveDamageCD"), "trig_type": PHYS,
                        "trig_around_me": dv("ExplosionRadius"), "trig_": calc("Damage")},
@@ -353,10 +354,14 @@ SPEC = {
                        "trig_heal_missing": dv("BaseHealPercent")},
            "note": "460 outer and 240 inner radius, and the 3 s cooldown floor, from the League wiki (the client "
                    "spell carries none); the inner ring takes 50% and only enemies on the outer edge heal you"},
+    # trig_chance: the share of Vitals real players hit, FITTED (not a game value): with every Vital hit, holders'
+    # true share of their own damage ran 14.2 points above real (101 archived holders, vs the same champions'
+    # other players; both halves of the games -14.4/-14.0); 0.5 left -3.6, 0.25 +2.9, so 0.36 (2026-12-11).
     2098: {"effects": {"trig_on": HIT, "trig_cd": 4, "trig_per_target": 1, "trig_type": TRUE, "trig_max_hp": 0.075,
-                       "trig_heal_": calc("VitalHeal"), "trig_heal_missing": dv("MissingHealthHeal")},
+                       "trig_heal_": calc("VitalHeal"), "trig_heal_missing": dv("MissingHealthHeal"),
+                       "trig_chance": 0.36},
            "note": "each enemy's next Vital 4 s after its last one is used (wiki: a new Vital appears 4 s later), at 6% "
-                   "+ one 1.5% stack assumed"},
+                   "+ one 1.5% stack assumed; 36% of Vitals hit, fitted on archived holders' true damage share"},
     2100: {"spell_bind": "any", "effects": {"spell_ah": dv("AbilityHasteReward")},
            "note": "quest assumed done: the reward haste on your strongest basic ability"},
     2103: {"effects": {"trig_on": ABILITY, "trig_cd": dv("PerTargetPerCastIDCooldown"), "trig_per_target": 1, "trig_per_cast": 1,
@@ -365,8 +370,11 @@ SPEC = {
            "note": "ability hits from over 600 away, once per enemy per cast (PerTargetPerCastIDCooldown); +30% for "
                    "distance assumed"},
     2107: {"effects": {"revive_frac": lvl("Calc_Revive_Max_Health"), "revive_delay": dv("Revive_Duration"),
-                       "revive_af": lvl("Calc_AdaptiveForce"), "revive_vamp": lvl("Calc_Omnivamp")},
-           "note": "Hellbent stacks assumed full before you die"},
+                       "revive_af": lvl("Calc_AdaptiveForce"), "revive_vamp": lvl("Calc_Omnivamp"),
+                       "revive_cd": dv("Cooldown"), "revive_stacks": dv("Stacks_Max"), "revive_stack_time": dv("Stacks_Duration")},
+           "note": "revives only at Stacks_Max stacks (one per attack, or per ability cast, that strikes a champion; all "
+                   "lost Stacks_Duration seconds after the last: ASSUMPTION, the text doesn't say whether stacks refresh) "
+                   "and when back from its Cooldown (drawn at the fight's start like other cooldowns)"},
     2109: {"spell_bind": "dash", "effects": {"trig_on": BOUND, "trig_type": MAGIC, "trig_around_me": 300,
                                              "trig_": calc("SnapDamage")}},
     2111: {"spell_bind": "buff", "effects": {"spell_amp": dv("DamageMultiplier")}},

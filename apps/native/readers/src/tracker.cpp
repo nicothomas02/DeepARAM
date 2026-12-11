@@ -307,6 +307,9 @@ void Tracker::accept(double now, Ids ids) {
     offer = ids;
     last_click_ = carry_click(std::move(last_click_), card_clicks_, old, ids);
     card_clicks_.clear();
+    // the carried pick is this screen's last card click, so a play click after the screen goes doesn't replace it
+    // (Ahri 2026-12-08, round 3)
+    if (last_click_) card_clicks_.push_back({ids, last_click_->i, false});
     if (old.empty()) {
       // clicks made before the cards were first read (Alistar 2026-11-27)
       std::vector<Early> early;

@@ -81,7 +81,7 @@ export { MIN_PAIR_PICK };
 /** games: real games behind the row when the source has them (AramHex rows, data/aramhex/merge.py). */
 /** augment: on a starting row, the augment whose first-screen picks explain most of its games (augment_share, at least
  *  half; data/aramhex/merge.py mark_augment_starts); such a start never leads the card. */
-type Raw = { items: number[]; pick_rate: number; win_rate?: number; games?: number; pooled?: { win_rate: number; games: number; patches: number }; augment?: number; augment_share?: number };
+type Raw = { items: number[]; pick_rate: number; win_rate?: number; games?: number; pooled?: { win_rate: number; games: number; patches: number }; augment?: number; augment_share?: number; earlier?: string };
 type Builds = {
   /** The AramHex patch the real counts come from (data/aramhex/merge.py). */
   aramhex_patch?: string;
@@ -644,6 +644,7 @@ export function championPage(alias: string): ChampionPage | null {
         ...(r.games ? { games: r.games } : {}),
         ...(r.pooled ? { pooled: { winRate: r.pooled.win_rate, games: r.pooled.games, patches: r.pooled.patches } } : {}),
         ...(r.augment ? { augment: r.augment } : {}),
+        ...(r.earlier ? { earlier: r.earlier } : {}),
       }));
 
   // Skill orders from real level-ups, best DeepScore first (lib/skill-orders.ts; Nico 2026-11-24). The feed's list is
@@ -839,7 +840,10 @@ export function championPage(alias: string): ChampionPage | null {
   // starts aren't the default; with the gold, the apps pick the best one you can afford (richStarts).
   const startCost = (r: ItemRow) => r.items.reduce((sum, i) => sum + (itemRecipe(i)?.price ?? 0), 0);
   const overBudget = (r: ItemRow) => startCost(r) > STARTING_GOLD;
-  const offDefault = (r: ItemRow) => !!r.augment || overBudget(r);
+  // A start that left the feed's top list this patch (data/aramhex/merge.py pool_starts `earlier`, Nico 2026-12-11:
+  // "bf sword is only basic item with data for her. Can we add more?") is listed with its earlier patch's numbers,
+  // never as the default.
+  const offDefault = (r: ItemRow) => !!r.augment || overBudget(r) || !!r.earlier;
   // An estimated boot start counts as followed when at least 1 in 4 of the champion's archived players starts with it.
   const startFollowed = (r: ItemRow) =>
     !offDefault(r) && (r.estimated ? r.pickRate >= MIN_FOLLOWING : r.pickRate >= MIN_FOLLOWING * startTop || (r.games ?? 0) >= START_MIN_GAMES);

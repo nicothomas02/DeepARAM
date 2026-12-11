@@ -193,3 +193,13 @@ fn a_play_click_after_a_pick_on_a_card_never_read_marks_nothing() {
     assert_eq!(t.rounds, 2, "{:?}", t.picked);
     assert_eq!(t.picked, vec![1131], "It's Killing Time wasn't picked");
 }
+
+#[test]
+fn a_play_click_after_a_carried_pick_does_not_replace_it() {
+    // Ahri 2026-12-08, round 3 (game 5695142222): the middle and left cards rerolled, the pick on the right card (No
+    // Mana, No Problem) came 0.01 s before the left reroll's new card was read, so it was carried onto the new row;
+    // the screen read gone, and a play click 3 s later near the top, over the middle card, marked Upgrade Zhonya's.
+    // The excerpt starts at round 2 (Electrocute), whose whole row sets the card layout.
+    let t = replay(include_str!("data/ahri-2026-12-08-round3.jsonl"));
+    assert_eq!(t.picked, vec![3051, 3059]);
+}

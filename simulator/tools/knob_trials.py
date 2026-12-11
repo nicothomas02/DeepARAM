@@ -67,6 +67,27 @@ def totals(pc, champs):
     return (agree / clear if clear else 0.0), (err / n if n else 0.0)
 
 
+def games_worth(rows):
+    """Real games one held-out call is worth, all kinds together (the same formula as calibration.py games_worth,
+    point estimate only, without numpy so the record job needs no install)."""
+    rows = [r for r in rows if r.get("se") is not None and r.get("games")]
+    if len(rows) < 10:
+        return None
+    y = [r["real"] for r in rows]
+    p = [r["pred"] for r in rows]
+    n = len(rows)
+    my, mp = sum(y) / n, sum(p) / n
+    vp = sum((v - mp) ** 2 for v in p) / n
+    if vp <= 0:
+        return 0
+    c = sorted(r["se"] ** 2 * r["games"] for r in rows)
+    c = (c[(n - 1) // 2] + c[n // 2]) / 2
+    tau2 = max(sum((v - my) ** 2 for v in y) / n - sum(r["se"] ** 2 for r in rows) / n, 1e-9)
+    cov = sum((a - my) * (b - mp) for a, b in zip(y, p)) / n
+    rho2 = min(max(cov, 0.0) ** 2 / (vp * tau2), 0.999)
+    return round(c / tau2 * rho2 / (1 - rho2))
+
+
 def compare(base_rows, cand_rows, boot=BOOT, seed=1):
     """Paired held-out comparison: direction agreement (points of %) and error (points of win rate)."""
     b, c = per_champion(base_rows), per_champion(cand_rows)
@@ -88,7 +109,9 @@ def compare(base_rows, cand_rows, boot=BOOT, seed=1):
            "direction": {"base": round(100 * d0, 2), "cand": round(100 * d1, 2), "diff": round(100 * (d1 - d0), 2),
                          "ci95": [round(dd[lo], 2), round(dd[hi], 2)]},
            "error": {"base": round(e0, 4), "cand": round(e1, 4), "diff": round(e1 - e0, 4),
-                     "ci95": [round(de[lo], 4), round(de[hi], 4)]}}
+                     "ci95": [round(de[lo], 4), round(de[hi], 4)]},
+           # reported, not part of the verdict (roadmap M0)
+           "games_worth": {"base": games_worth(base_rows), "cand": games_worth(cand_rows)}}
     res["verdict"] = verdict(res)
     return res
 
@@ -114,12 +137,13 @@ def proposal(cand, seeds, results, commit):
     """Markdown body for the draft pull request that would make this candidate the default."""
     lines = [f"Knob trial: **{cand['id']}** beat the current simulator settings on the held-out check on every seed.",
              "", f"Settings: `{' '.join(cand['set'])}`. Why it was tried: {cand.get('why', '')}", "",
-             "| Seed | Direction (base → with) | 95% interval | Error (base → with) | 95% interval |",
-             "|---|---|---|---|---|"]
+             "| Seed | Direction (base → with) | 95% interval | Error (base → with) | 95% interval | Games worth (base → with) |",
+             "|---|---|---|---|---|---|"]
     for s, r in zip(seeds, results):
-        d, e = r["direction"], r["error"]
+        d, e, w = r["direction"], r["error"], r.get("games_worth") or {}
         lines.append(f"| {s} | {d['base']}% → {d['cand']}% | {d['ci95'][0]:+.2f}..{d['ci95'][1]:+.2f} | "
-                     f"{e['base']} → {e['cand']} | {e['ci95'][0]:+.4f}..{e['ci95'][1]:+.4f} |")
+                     f"{e['base']} → {e['cand']} | {e['ci95'][0]:+.4f}..{e['ci95'][1]:+.4f} | "
+                     f"{w.get('base', '–')} → {w.get('cand', '–')} |")
     lines += ["", f"Tested on {commit}. This changes a simulator default, so it goes through the engine merge queue,",
               "and its snapshot re-pins need Nico's own OK. Real data stays primary: the simulator only fills where",
               "real data is thin (Nico 2026-12-11)."]

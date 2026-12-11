@@ -1,0 +1,17 @@
+{
+ "about": "Converter dominance (converterBeats): items a held stat-converting augment makes strictly better than another item of the same kind (boots vs boots, legendary vs legendary). Nico 2026-12-11: a general rule from simple stat comparisons, not item- or champion-specific cases. Built by research/augment-interactions/converter_beats.py.",
+ "pairs": [
+  {
+   "augment": 2018,
+   "augmentName": "Purist - Caster",
+   "replaces": 3158,
+   "by": 3006,
+   "was": "10 ability haste",
+   "now": "19.5 ability haste",
+   "givesUp": [
+    "10 summoner spell haste"
+   ],
+   "gold": 200
+  }
+ ]
+}
