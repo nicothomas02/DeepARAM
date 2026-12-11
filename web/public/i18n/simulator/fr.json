@@ -319,6 +319,8 @@
  "vs {n} champions": "contre {n} champions",
  "Show all": "Tout afficher",
  "Show less": "Afficher moins",
+ "Simulate the fight": "Simuler le combat",
+ "1: lifelines (Sterak's, Maw, Shieldbow...) are up at a fight's start as often as their cooldown (after item haste) is back in real games; 0: every fight": "1 : les boucliers de survie (Sterak's, Maw, Shieldbow...) sont prêts au début d'un combat aussi souvent que leur délai (après accélération d'objets) est revenu en vraies parties ; 0 : à chaque combat",
  "1: the true 5v5 fight has Mayhem's lane minion waves in it (they block skillshots, give life steal and kills); 0: no minions": "1 : le vrai combat 5v5 contient les vagues de sbires de Mayhem (elles bloquent les skillshots, donnent du vol de vie et des kills) ; 0 : pas de sbires",
  "5v5 minion waves: the share of each wave still standing when the fight starts is drawn between this and 1": "Vagues de sbires 5v5 : la part de chaque vague encore debout au début du combat est tirée entre cette valeur et 1",
  "5v5 minion waves: a champion hits a minion in reach only while its champion target is this far past its attack reach": "Vagues de sbires 5v5 : un champion frappe un sbire à portée seulement si sa cible champion est à cette distance au-delà de sa portée d'attaque",

@@ -54,6 +54,9 @@ export type Column = {
   styleKey?: string;
   /** For "champion" columns: the row key holding "AP" or "AD" when the style doesn't already say it (tank Mordekaiser). */
   damageKey?: string;
+  /** For "item" columns: the row key holding the reason for a Projected mark after the name (its text on hover), for a
+   *  row only the simulator's model backs. */
+  estKey?: string;
   /** For "champion" columns: the row key holding its build badges, comma-separated ("tech", "low"; lib/build-badges.ts). */
   badgeKey?: string;
   /** For "champion" columns: the row key holding how a Simulator build was found, shown as a marker icon after the name:
@@ -622,13 +625,16 @@ export default function DataTable({
                       r[c.key] ? <ChampionIcon id={String(r[c.key])} /> : "–"
                     ) : c.format === "item" ? (
                       // The row carries the item's name in the page's language already; items without a page aren't links.
-                      r[c.hrefKey ?? "href"] ? (
-                        <RowLink className="cell-link" href={String(r[c.hrefKey ?? "href"])}>
+                      <>
+                        {r[c.hrefKey ?? "href"] ? (
+                          <RowLink className="cell-link" href={String(r[c.hrefKey ?? "href"])}>
+                            <Named key={String(r[c.iconKey ?? "icon"] ?? "")} src={String(r[c.iconKey ?? "icon"] ?? "")} name={String(r[c.key] ?? "")} />
+                          </RowLink>
+                        ) : (
                           <Named key={String(r[c.iconKey ?? "icon"] ?? "")} src={String(r[c.iconKey ?? "icon"] ?? "")} name={String(r[c.key] ?? "")} />
-                        </RowLink>
-                      ) : (
-                        <Named key={String(r[c.iconKey ?? "icon"] ?? "")} src={String(r[c.iconKey ?? "icon"] ?? "")} name={String(r[c.key] ?? "")} />
-                      )
+                        )}
+                        {c.estKey && r[c.estKey] ? <Mark kind="estimated" parts={[String(r[c.estKey])]} /> : null}
+                      </>
                     ) : c.format === "items" ? (
                       <ItemSet names={String(r[c.key] ?? "")} icons={String(r[c.iconKey ?? "icon"] ?? "")} hrefs={String(r[c.hrefKey ?? "href"] ?? "")} />
                     ) : c.format === "ability" ? (

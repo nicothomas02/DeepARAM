@@ -319,6 +319,8 @@
  "vs {n} champions": "vs {n} champion",
  "Show all": "Tampilkan semua",
  "Show less": "Tampilkan lebih sedikit",
+ "Simulate the fight": "Simulasikan pertarungan",
+ "1: lifelines (Sterak's, Maw, Shieldbow...) are up at a fight's start as often as their cooldown (after item haste) is back in real games; 0: every fight": "1: lifeline (Sterak's, Maw, Shieldbow...) siap di awal pertarungan sesering cooldown-nya (setelah item haste) kembali di game sungguhan; 0: setiap pertarungan",
  "1: the true 5v5 fight has Mayhem's lane minion waves in it (they block skillshots, give life steal and kills); 0: no minions": "1: pertarungan 5v5 sebenarnya berisi gelombang minion Mayhem (memblokir skillshot, memberi life steal dan kill); 0: tanpa minion",
  "5v5 minion waves: the share of each wave still standing when the fight starts is drawn between this and 1": "Gelombang minion 5v5: bagian tiap gelombang yang masih berdiri saat pertarungan mulai diundi antara nilai ini dan 1",
  "5v5 minion waves: a champion hits a minion in reach only while its champion target is this far past its attack reach": "Gelombang minion 5v5: champion memukul minion dalam jangkauan hanya selama target champion-nya sejauh ini di luar jangkauan serangnya",
