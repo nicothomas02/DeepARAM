@@ -50,7 +50,7 @@
     },
     {
       "champion": "Zoe",
-      "ability": "Passive",
+      "ability": "P",
       "live": "20% Ability Power ratio",
       "pbe": "40% Ability Power ratio",
       "note": "Mayhem only. Regular games are unchanged."
