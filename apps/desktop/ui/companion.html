@@ -1567,7 +1567,12 @@
     });
     noteBuildChanges(/** @type {CompGame} */ (game), plan, owned, pathNames);
     const movedIds = new Set(buildLog.list.filter((c) => (game?.t ?? 0) - c.t < CHANGE_SHOW).map((c) => c.to));
-    const tiles = shown.map(tile).join("");
+    // The list's top off the path (an alternative, a counter or a later item scoring above the planned one) takes the
+    // planned item's tile on screen, so the next item is always ringed in the path (the build-change log above reads
+    // the engine's own path, so a score flip isn't logged as a build change).
+    const leadOff = leadMoved && engineNext?.icon && !shown.some(({ it }) => itemId(it.icon ?? "") % 10000 === nextId % 10000);
+    const tiles = (leadOff ? shown.map((x) => (itemId(x.it.icon ?? "") % 10000 === itemId(/** @type {CompNamed} */ (engineNext).icon ?? "") % 10000
+      ? { ...x, it: /** @type {CompNamed} */ (p.next[0]), why: "Best DeepScore for the slot you're buying now", sw: false, tag: "" } : x)) : shown).map(tile).join("");
     // Swaps already sit in the path (dashed ring, reason on hover). Other options: icons only, reason on hover.
     /** @param {CompNamed | null | undefined} it @param {unknown} why */
     const tipImg = (it, why) => (it?.icon ? `<img class="ii" src="${src(it.icon)}" alt="" title="${esc(`${it.name}: ${String(why ?? "").replace(/\.$/, "")}`)}" data-drop>` : "");
