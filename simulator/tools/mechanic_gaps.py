@@ -103,6 +103,8 @@ def shares(rows, real):
             continue
         sim_vals = {"taken": [m.get("taken") or 0 for m in members], "mitigated": [m.get("mit") or 0 for m in members],
                     "healing": [(m.get("heal") or 0) + (m.get("heal_allies") or 0) for m in members],
+                    # The game's crowd control score (timeCCingOthers: slows 1/6 per second) once the sim reports
+                    # cc_score (PR #1240); raw CC seconds before that, which over-count slows (Rylai's).
                     "cc": [m.get("cc_all") or 0 for m in members],
                     "deaths": [1 - (m.get("team_survival") if m.get("team_survival") is not None else 1) for m in members]}
         real_vals = {k: [real[m["key"]][k] for m in members] for k in sim_vals}

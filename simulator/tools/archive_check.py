@@ -142,7 +142,7 @@ def replay(players_path, damage_path, trials="60", extra=(), patches=(), sim=Non
                              "dps": m["summary"].get("mean_dps"), "taken": m["summary"].get("damage_taken"), "cc": m["summary"].get("cc_hard_seconds"),
                              "hso": m["summary"].get("heal_shield_out"), "alive": m["summary"].get("time_alive"),
                              "heal": m["summary"].get("healing"), "heal_allies": m["summary"].get("heal_shield_allies"),
-                             "mit": m["summary"].get("damage_mitigated"), "cc_all": m["summary"].get("cc_seconds")})
+                             "mit": m["summary"].get("damage_mitigated"), "cc_all": m["summary"].get("cc_score", m["summary"].get("cc_seconds"))})
         return rows
 
     with cf.ThreadPoolExecutor(os.cpu_count()) as ex:
