@@ -1934,6 +1934,11 @@ void PlanRun::converter_beats() {
   for (const Val& p : each(CONVERTER_BEATS())) {
     const double by = p.get("by").num(), was = p.get("replaces").num();
     if (!taken_has(p.get("augment").num()) || !recipe(by).truthy() || owned.has(was)) continue;
+    if (p.has("champions")) {  // simulator tier: only these champions
+      bool mine = false;
+      for (const Val& c : each(p.get("champions"))) if (c.str() == gkey) { mine = true; break; }
+      if (!mine) continue;
+    }
     long j = -1;
     for (size_t n = 0; n < build.size(); ++n) if (owned_id(iid(build[n])) == was) { j = static_cast<long>(n); break; }
     if (j < 0) continue;
@@ -1949,6 +1954,7 @@ void PlanRun::converter_beats() {
     for (const Val& g : each(p.get("givesUp"))) gives += (gives.empty() ? "" : " and ") + g.str();
     std::string cost = gives.empty() ? "" : "gives up " + gives;
     if (p.get("gold").num() > 0) cost += (cost.empty() ? "" : ", ") + std::string("costs ") + js::num_str(p.get("gold").num()) + " gold more";
+    if (p.has("why")) { beatsWhy.set(it, p.get("why").str()); applied("converterBeats"); continue; }
     beatsWhy.set(it, p.get("augmentName").str() + ": " + p.get("now").str() + " instead of " + recipe(was).get(0).str() + "'s " +
                          p.get("was").str() + (cost.empty() ? "" : " (" + cost + ")") + ".");
     applied("converterBeats");

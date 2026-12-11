@@ -19,7 +19,7 @@ type Team = {
   pairs_known: number;
   best_pairs?: [string, string][];
 };
-type TeamsFile = { teams: Team[]; frontline_teams?: Team[] };
+type TeamsFile = { teams: Team[] };
 
 export type TeamRow = {
   /** Champion aliases ("TwistedFate"), strongest first. */
@@ -34,12 +34,12 @@ export type TeamRow = {
   bestPair: [string, string] | null;
 };
 
-/** The two lists (Nico chose "Show both lists", 2026-11-24): strongest by data alone, and the best teams that hold a
- *  frontline (a Warden, Vanguard or Juggernaut; a design rule, not measured). No champion is in more than 3 teams of a
- *  list (teams.py MAX_PER_CHAMPION), so the list isn't one champion plus four others. */
-export function fullTeams(): { data: TeamRow[]; frontline: TeamRow[] } {
+/** The strongest teams by data alone. No champion is in more than 3 teams of the list (teams.py MAX_PER_CHAMPION), so
+ *  the list isn't one champion plus four others. The file's frontline_teams list isn't shown since 2026-12-11 (Nico:
+ *  the main list already holds frontliners). */
+export function fullTeams(): { data: TeamRow[] } {
   const file = readRepoJson<TeamsFile>("data/estimates/teams.json");
-  return { data: toRows(file?.teams), frontline: toRows(file?.frontline_teams) };
+  return { data: toRows(file?.teams) };
 }
 
 function toRows(teams: Team[] | undefined): TeamRow[] {
