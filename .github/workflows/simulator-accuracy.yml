@@ -90,11 +90,16 @@ jobs:
       - name: Known League bugs still live (wiki), and new bug notes to review
         # Report only: a reproduced bug whose wiki note is gone may be fixed; drop its reproduction by hand.
         run: python3 simulator/tools/known_bugs.py --summary "$GITHUB_STEP_SUMMARY" || echo "::warning::Known-bugs check failed"
+      - name: Wiki notes as per-effect checks (worklist of notes no test or model covers yet)
+        # Report only (Nico 2026-12-11: read the wiki's notes before asking him or drilling in Practice Tool).
+        timeout-minutes: 20
+        continue-on-error: true
+        run: python3 simulator/tools/known_bugs.py --notes simulator/analysis/wiki-notes.json --summary "$GITHUB_STEP_SUMMARY" || echo "::warning::Wiki notes check failed"
       - name: Commit the results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add simulator/analysis/validation.json simulator/analysis/accuracy-weekly.json simulator/analysis/calibration.json simulator/analysis/practice-drills.json
+          git add simulator/analysis/validation.json simulator/analysis/accuracy-weekly.json simulator/analysis/calibration.json simulator/analysis/practice-drills.json simulator/analysis/wiki-notes.json
           if git diff --cached --quiet; then
             echo "No change."
             exit 0

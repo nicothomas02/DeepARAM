@@ -19,6 +19,14 @@ Usage:
   python3 tools/known_bugs.py --summary FILE  # also append the report as Markdown (e.g. $GITHUB_STEP_SUMMARY)
   python3 tools/known_bugs.py --strict        # exit 1 when a reproduced bug's note is gone
   python3 tools/known_bugs.py --mark-reviewed # after a review: every current note counts as reviewed
+  python3 tools/known_bugs.py --notes OUT     # every numbers note, not only bugs: the per-effect worklist
+
+--notes (Nico 2026-12-11: check the wiki's notes before asking him or drilling in Practice Tool): every note that
+reads as numbers on each champion's ability data pages (Template:Data <Champion>/<Ability>), on the page of every
+item the Simulator models (Item info "notes") and on the rule pages above, each with its status from
+data/wiki_notes_covered.json: "test" (a test asserts it, named), "modeled" (the Simulator does it, no test yet),
+"gap" (known and not modeled) or "n/a" (no effect on a fight). Notes with no status are the worklist, champions by
+how often they are played. Writes OUT (JSON) and adds a count to the report.
 """
 import argparse
 import hashlib
@@ -35,6 +43,7 @@ SIM = os.path.dirname(HERE)
 REPO = os.path.dirname(SIM)
 CATALOG = os.path.join(SIM, "data", "known_bugs.json")
 REVIEWED = os.path.join(SIM, "data", "known_bugs_reviewed.json")
+COVERED = os.path.join(SIM, "data", "wiki_notes_covered.json")
 KIT_FACTS = os.path.join(REPO, "data", "wiki", "kit_facts.json")
 API = "https://wiki.leagueoflegends.com/en-us/api.php"
 UA = {"User-Agent": "DeepARAM-simulator-known-bugs/1.0"}
@@ -128,6 +137,97 @@ def check(offline=False):
     return {"bugs": rows, "new_notes": new, "notes_seen": len(current), "keys": sorted(current)}
 
 
+def _kit_facts():
+    """data/wiki/kit_facts.py, for its wiki fetch and markup helpers (one parser for ability pages)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("kit_facts", os.path.join(REPO, "data", "wiki", "kit_facts.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def numbers_note(text):
+    return bool(NUMERIC.search(text)) and not NOT_NUMBERS.search(text)
+
+
+def all_notes(cache):
+    """Every numbers note: (kind, owner, where, text, weight). Weight orders the worklist (champion play share)."""
+    kf = _kit_facts()
+    with open(os.path.join(SIM, "data", "champions.json"), encoding="utf-8") as f:
+        champs = json.load(f)["champions"]
+    champs = champs.values() if isinstance(champs, dict) else champs
+    out = []
+    for c in sorted(champs, key=lambda c: c["name"]):
+        w = kf.WIKI_NAME.get(c["name"], c["name"])
+        try:
+            pages = kf.fetch(w)
+        except RuntimeError:
+            out.append(("unread", c["name"], "", "", 0.0))
+            continue
+        weight = float((c.get("cn") or {}).get("weight") or 0)
+        for page, text in sorted(pages.items()):
+            f = kf.fields(text)
+            slot = kf.SLOTS.get(f.get("skill", "").upper(), f.get("skill", ""))
+            for n in kf.notes_of(f.get("notes", "")):
+                t = kf.plain(n)
+                if t and numbers_note(t):
+                    out.append(("champion", c["name"], f"{slot} {page}".strip(), t, weight))
+        time.sleep(0.1)
+    with open(os.path.join(SIM, "data", "items.json"), encoding="utf-8") as f:
+        items = json.load(f)["items"]
+    names = sorted({v["name"] for v in items.values() if v.get("name")} | set(PAGES))
+    for name in names:
+        text = wikitext(name, cache)
+        if text is None:
+            out.append(("unread", name, "", "", 0.0))
+            continue
+        raw = kf.fields(text).get("notes", "") if "{{Item info" in text else ""
+        if not raw:  # a rule page: the bullets of its Notes section
+            m = re.search(r"^==+\s*Notes\s*==+\s*$(.*?)(?=^==)", text + "\n==", re.M | re.S)
+            raw = m.group(1) if m else ""
+        notes = kf.notes_of(raw) if raw else []
+        for n in notes:
+            t = kf.plain(n)
+            if t and numbers_note(t):
+                out.append(("item" if raw else "rule", name, "", t, 0.0))
+    return out
+
+
+def notes_worklist(cache):
+    covered = {}
+    if os.path.exists(COVERED):
+        with open(COVERED, encoding="utf-8") as f:
+            covered = json.load(f)["notes"]
+    rows, unread = [], []
+    for kind, owner, where, text, weight in all_notes(cache):
+        if kind == "unread":
+            unread.append(owner)
+            continue
+        key = note_key(text)
+        st = covered.get(key, {})
+        rows.append({"key": key, "kind": kind, "owner": owner, "where": where, "note": text[:500],
+                     "status": st.get("status", "todo"), "by": st.get("by", ""), "weight": round(weight, 4)})
+    rows.sort(key=lambda r: (r["status"] != "todo", {"champion": 0, "item": 1, "rule": 2}[r["kind"]], -r["weight"],
+                             r["owner"], r["where"]))
+    counts = {}
+    for r in rows:
+        counts[r["status"]] = counts.get(r["status"], 0) + 1
+    return {"counts": counts, "unread": unread, "notes": rows}
+
+
+def notes_report(res):
+    c = res["counts"]
+    lines = ["## Wiki notes as per-effect checks (data/wiki_notes_covered.json)", "",
+             f"{sum(c.values())} numbers notes: " + ", ".join(f"{k} {v}" for k, v in sorted(c.items())) + "."]
+    if res["unread"]:
+        lines.append("Not read (network): " + ", ".join(res["unread"][:20]))
+    todo = [r for r in res["notes"] if r["status"] == "todo"]
+    if todo:
+        lines += ["", "Next to check (most played first):", ""]
+        lines += [f"- {r['owner']} {r['where']}: {r['note'][:200]}" for r in todo[:25]]
+    return "\n".join(lines) + "\n"
+
+
 def report(res):
     gone = [r for r in res["bugs"] if r["wiki"] == "gone"]
     unread = [r for r in res["bugs"] if r["wiki"] == "unread"]
@@ -156,7 +256,18 @@ def main():
     ap.add_argument("--json", action="store_true", help="print the result as JSON")
     ap.add_argument("--strict", action="store_true", help="exit 1 when a reproduced bug's note is gone")
     ap.add_argument("--mark-reviewed", action="store_true", help="count every current note as reviewed")
+    ap.add_argument("--notes", help="write every numbers note with its coverage status to this JSON file")
     args = ap.parse_args()
+    if args.notes:
+        res = notes_worklist({})
+        with open(args.notes, "w", encoding="utf-8") as f:
+            json.dump(res, f, indent=1, ensure_ascii=False)
+            f.write("\n")
+        sys.stdout.write(notes_report(res))
+        if args.summary:
+            with open(args.summary, "a", encoding="utf-8") as f:
+                f.write(notes_report(res))
+        return
     res = check(args.offline)
     if args.mark_reviewed:
         if args.offline:
