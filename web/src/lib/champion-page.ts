@@ -5,6 +5,7 @@ import augmentNames from "@/data/augment-names.json";
 import cardSlotSwaps from "@/data/card-slot-swaps.json";
 import styleTabSimData from "@/data/style-tab-sim.json";
 import bootsVeto from "@/data/boots-veto.json";
+import itemBuySlot from "@/data/item-buy-slot.json";
 import { liveWithChange } from "./champions";
 import { swapPath } from "./style-path";
 import { FIT } from "./deepscore";
@@ -139,9 +140,12 @@ export type BuildOption = {
   /** The card's own best build (the one the rest of the page shows) rather than the style's summary. */
   main: boolean;
   /** A niche build (data/estimates/niche_builds.json, Nico 2026-11-24): rare, its items win clearly more; estimated.
-   *  Never the default. `triggers`: augments that unlock it (the apps switch to it when you take one). */
+   *  Not the default, unless it contends. `triggers`: augments that unlock it (the apps switch to it when you take one). */
   niche?: boolean;
   triggers?: number[];
+  /** A niche or played style that took the default (styleContender, STYLE_CONTEND_SHARE): first tab, Recommended,
+   *  and the apps' build. */
+  contends?: boolean;
   /** A style real players build however it does (niche_builds.json `played`, Nico 2026-12-05: "AP Zeri ... should still
    *  have tab to show it's a thing"): a page tab only, after every other tab; the apps don't get it. */
   played?: boolean;
@@ -583,6 +587,14 @@ export function tabDeepCore(alias: string, b: Pick<BuildOption, "style" | "core"
 /** Share of the champion's players an item needs to fill a later slot of the Recommended card path (Nico 2026-12-04:
  *  2% for now, may change). */
 export const RECOMMENDED_MIN_PICK = 0.02;
+/**
+ * A niche or played style real players build in at least this share of the champion's games may take the default when
+ * its items clearly win more than the default's (styleContender). Nico chose 2026-12-11 (card "Let well-played styles
+ * (5%+ of games) compete for the page default?": "Yes, if items clearly lead"). Lower floors only add styles whose items
+ * each sit under 2% of games (support items on tanks, lethality marksmen): the rare-item lead held-out games didn't keep.
+ */
+export const STYLE_CONTEND_SHARE = 0.05;
+const BUY_SLOT = (itemBuySlot as { items: Record<string, number>; champions: Record<string, Record<string, number>> });
 
 export function championPage(alias: string): ChampionPage | null {
   const id = IDS[alias];
@@ -1025,6 +1037,9 @@ export function championPage(alias: string): ChampionPage | null {
   // Worked out only when read (the champion page): the apps' feeds and most callers never need it.
   const recommendedOf = (): ItemRow | null => {
     if (!core[0]) return null;
+    // A contending style (styleContender) is Recommended: its own tab's path.
+    const lead = contender ? builds.find((x) => x.contends) : undefined;
+    if (lead) return lead.core;
     // One source with the apps (app thread, PR 1054): Recommended starts from the balanced card core (core[0], with
     // its card slot swaps) and is replaced only by a core that beats it on DeepScore (as a core: the card's row can
     // carry its full build's score). Most popular shows the unswapped core (popular).
@@ -1103,6 +1118,49 @@ export function championPage(alias: string): ChampionPage | null {
   // (AP Sylas 53.7%, DeepScore 62) against the others' style averages (crit Sylas 52.7%, 51), so the comparison
   // favoured whichever style held the card. Same scoring: crit Sylas 55 vs AP 32; the default tab changes on 9 of 35
   // champions with two or more styles; card paths on the held-out archive fair test +0.6 +- 0.4 pts.
+  // styleContender (Nico 2026-12-11, STYLE_CONTEND_SHARE): a niche or played style with 5%+ of the champion's games
+  // whose core items, each 2%+ of games (RECOMMENDED_MIN_PICK), win clearly more than the card path's item at the same
+  // legendary buy slot (the champion's own players' median slot, else all players', else its place in the core; item
+  // win rates without augment-driven players, augmentFree): mean lead 1+ point and 2+ standard errors (the card's
+  // clear bar). Comparing at the same slot keeps late items' longer-game win rates out of it. Research:
+  // research/style-gaps/contenders.py (Rakan enchanter +3.4, Nasus fighter +2.5, Nunu tank +2.1, Tahm Kench AP +1.9).
+  const contender = (() => {
+    if (!core[0]) return null;
+    const legendary = (i: number) => itemTier(i) === "legendary";
+    const path = [...buildOrder(core[0]), ...(core[0].full ?? []).map((x) => x.items[0])].filter(legendary);
+    if (!path.length) return null;
+    const ownSlots = BUY_SLOT.champions[alias.toLowerCase().replace(/[^a-z]/g, "")] ?? {};
+    const freeOf = (i: number) => {
+      const r = single.find((x) => x.tier === "legendary" && boughtForm(x.items[0]) === boughtForm(i));
+      if (!r || !r.games) return null;
+      const wr = r.winRate - (r.augmentFree?.points ?? 0) / 100;
+      return { wr, var: (r.winRate * (1 - r.winRate)) / r.games, pick: r.pickRate };
+    };
+    const lead = (a: Archetype) => {
+      const ds: number[] = [];
+      let v = 0;
+      for (const [k, i0] of (a.core ?? []).entries()) {
+        const i = bought(i0);
+        const s = freeOf(i);
+        if (!s || s.pick < RECOMMENDED_MIN_PICK) return null;
+        const slot = ownSlots[String(i % 10000)] ?? BUY_SLOT.items[String(i % 10000)] ?? k + 1;
+        const j = path[Math.min(path.length, slot) - 1];
+        const t = boughtForm(j) === boughtForm(i) ? null : freeOf(j);
+        if (!t) continue;
+        ds.push(s.wr - t.wr);
+        v += s.var + t.var;
+      }
+      if (ds.length < 2) return null;
+      const m = ds.reduce((x, y) => x + y, 0) / ds.length;
+      const se = Math.sqrt(v) / ds.length;
+      return m >= 0.01 && m >= 2 * se ? m : null;
+    };
+    return archetypes
+      .filter((a) => a.niche && !a.variant && a.share >= STYLE_CONTEND_SHARE && a.style !== mainArch?.style)
+      .map((a) => ({ style: a.style, lead: lead(a) }))
+      .filter((x): x is { style: string; lead: number } => x.lead !== null)
+      .sort((x, y) => y.lead - x.lead)[0]?.style ?? null;
+  })();
   const archScores = (() => {
     const others = archetypes.map((a) => ({ style: a.style, items: [] as number[], winRate: a.win_rate, pickRate: a.share, lift: a.win_rate - base, games: a.games }));
     const scored = scoreRows([...core.map((c) => ({ ...c, style: "" })), ...others], FIT.items, { bound: true });
@@ -1110,7 +1168,8 @@ export function championPage(alias: string): ChampionPage | null {
       .map((a) => ({ style: a.style, deepScore: scored.find((r) => r.style === a.style)?.deepScore }))
       .sort((x, y) => {
         // usual styles, then niche builds, then played styles (page tabs only, last so the apps' tab numbers hold)
-        const rank = (st: string) => { const a = archetypes.find((b) => b.style === st); return a?.played ? 2 : a?.niche ? 1 : 0; };
+        // ... except a contending style (styleContender), which leads.
+        const rank = (st: string) => { const a = archetypes.find((b) => b.style === st); return st === contender ? -1 : a?.played ? 2 : a?.niche ? 1 : 0; };
         return rank(x.style) - rank(y.style) || (y.deepScore ?? 0) - (x.deepScore ?? 0);
       });
   })();
@@ -1147,7 +1206,7 @@ export function championPage(alias: string): ChampionPage | null {
           const a = archetypes.find((x) => x.style === sc.style)!;
           const augs = a.niche ? [...(a.triggers ?? [])] : Object.values(a.augments ?? {}).flat();
           const nicheOf = a.niche
-            ? { niche: true, triggers: a.triggers ?? [], ...(a.played ? { played: true } : {}), ...(a.variant ? { base: a.base, variant: a.variant, reason: a.reason, sim: a.sim } : {}) }
+            ? { niche: true, triggers: a.triggers ?? [], ...(a.style === contender ? { contends: true } : {}), ...(a.played ? { played: true } : {}), ...(a.variant ? { base: a.base, variant: a.variant, reason: a.reason, sim: a.sim } : {}) }
             : {};
           if (a === mainArch)
             return { style: a.style, share: buyShare(a), games: a.games, winRate: a.win_rate, deepScore: sc.deepScore ?? 50, main: true,
