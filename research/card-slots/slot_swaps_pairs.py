@@ -59,7 +59,7 @@ for c in cards:
                                    and all(i != x % 10000 for x in c["later"])]
         for l in pool:
             rl = rows.get(l % 10000)
-            if not rl or any(l % 10000 == x % 10000 for x in c["full"] + c["core"]) or rl["games"] < 1000 or rl["pick_rate"] < 0.005:
+            if not rl or any(l % 10000 == x % 10000 for x in c["full"] + c["core"]) or rl["games"] < 1000 or rl["pick_rate"] < 0.02:
                 continue
             if f in c["core"] and {i % 10000 for i in c["core"] if i % 10000 not in BOOTS and i != f} | {l % 10000} not in cores \
                     and mean_slot(ids[c["id"]], l) > mean_slot(ids[c["id"]], f) + 1:

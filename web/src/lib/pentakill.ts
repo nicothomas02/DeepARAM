@@ -53,6 +53,23 @@ export function pentakill(): PentakillRow[] {
   return (cache ??= read());
 }
 
+// One champion's Empower picks for the apps (Nico 2026-12-11: the app ranks the Empower cards and says which to take
+// at level 18): ability slot and DeepScore, best first, as on the Pentakill tab; level18 includes the ultimate.
+type EmpowerPick = { slot: string; score: number };
+let forApps: Map<string, { start: EmpowerPick[]; level18: EmpowerPick[] }> | null = null;
+export function pentakillForOverlay(champion: string) {
+  const map = (forApps ??= new Map(
+    pentakill().map((r) => [
+      r.champion,
+      {
+        start: r.startOptions.map((o) => ({ slot: o.slot, score: o.score })),
+        level18: r.level18Options.map((o) => ({ slot: o.slot, score: o.score })),
+      },
+    ]),
+  ));
+  return map.get(champion) ?? null;
+}
+
 function read(): PentakillRow[] {
   const data = aramhexLatest<Record<string, Record<string, [number, number]>>>("augments");
   if (!data) return [];
@@ -91,7 +108,11 @@ function read(): PentakillRow[] {
     const [start, second] = ranked;
     const close = second && second.games >= MIN_SHARE * top && lifts.get(start)! - lifts.get(second)! < 2 * Math.sqrt(v(start) + v(second));
     const all18 = byDeepScore(c.opts.filter((o) => o.games > 0).map((o) => ({ o, games: o.games, lift: level18Lift(o) }))).map((x) => x.o);
-    const later = byDeepScore(c.opts.filter((o) => o !== start && o.games > 0).map((o) => ({ o, games: o.games, lift: level18Lift(o) })))[0]?.o ?? second;
+    // The level 18 pick is the first of that list other than the start pick, so the tab and the apps' list agree.
+    // Ranking the others on their own disagreed when no Empower has MIN_GAMES (a patch's first day): only the most
+    // played may lead then, and without the start pick a different one is the most played (16.24 day one,
+    // Fiddlesticks: Q picked, R listed first).
+    const later = all18.find((o) => o !== start) ?? second;
     return { c, start, later, close: close ? second.slot : null, ranked, all18 };
   });
   const startLifts = picks.map((p) => lifts.get(p.start)!);

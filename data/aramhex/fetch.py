@@ -129,6 +129,17 @@ def convert(src, ds, prev_hashes):
         dump(os.path.join(out, "spells.json"), {h: {k: gw(r) for k, r in v.items() if r["games"] >= MIN_SPELL_GAMES} for h, v in sp.items()})
         written.append("spells")
     carried = []
+    comps = meta.get("components") or {}
+
+    def reused(component, *names):
+        """AramHex reused this component from an earlier patch: meta.json's components.<c>.reused_from (since seq 22;
+        16.24 seq 26 reuses 16.23's equipment holdings, cores and Destiny), or the same file hash as an earlier patch."""
+        c = comps.get(component)
+        if isinstance(c, dict) and c.get("reused_from"):
+            return True
+        return any((files.get(n) or {}).get("sha256") in prev_hashes.get(n, set()) for n in names
+                   if (files.get(n) or {}).get("sha256"))
+
     items = load("hero_items.json")
     denom = load("equipment_recommendation_heroes.json")
     recipe = transforms()
@@ -139,6 +150,11 @@ def convert(src, ds, prev_hashes):
             h: {"all": gw(denom[h]), "items": {i: r for i, r in v.items() if r[0] >= MIN_ITEM_GAMES}}
             for h, v in rows.items() if h in denom})
         written.append("items")
+        # Items and boots held at game end are one component upstream (equipment_holdings). A reused one is the earlier
+        # patch's table, whole-patch counts and all: merge.py must not read it as this patch's own (16.24 seq 26, one
+        # day of games, listed Yasuo's Yun Tal at 3.6M games against his 557k) nor pool it with its own source.
+        if reused("equipment_holdings", "hero_items.json", "equipment_recommendation_heroes.json"):
+            carried.append("items")
     hold = load("hero_item_holdings.json")
     eq = load("equipment_heroes.json")
     meta_items = load("item_metadata.json") or {}
@@ -148,15 +164,15 @@ def convert(src, ds, prev_hashes):
             h: {"all": gw(eq[h]), "items": {i: gw(r) for i, r in v.items() if i in boots_ids and r["games"] >= MIN_ITEM_GAMES}}
             for h, v in hold.items() if h in eq})
         written.append("boots")
+        if reused("equipment_holdings", "hero_item_holdings.json", "equipment_heroes.json"):
+            carried.append("boots")
     cores = load("core_builds.json")
     if cores:
         dump(os.path.join(out, "cores.json"), {h: [[[int(i) for i in c["items"]], int(c["games"]), int(c["wins"])] for c in v] for h, v in cores.items()})
         written.append("cores")
-        sha = files["core_builds.json"].get("sha256")
         # Reused from an earlier patch: the same file, or (since seq 22) meta.json's components.core.reused_from, which
         # can come with a few champions recounted (hero_overrides) so the file hash differs.
-        reused = ((meta.get("components") or {}).get("core") or {}).get("reused_from")
-        if (sha and sha in prev_hashes.get("core_builds.json", set())) or reused:
+        if reused("core", "core_builds.json"):
             carried.append("cores")
     dest = load("hero_augment_items.json")
     if dest:
@@ -173,8 +189,7 @@ def convert(src, ds, prev_hashes):
                     "items": {x["item"]: [int(x["games"]), int(x["wins"])] for x in w.get("items", [])}}
         dump(os.path.join(out, "destiny.json"), d)
         written.append("destiny")
-        sha = files["hero_augment_items.json"].get("sha256")
-        if sha and sha in prev_hashes.get("hero_augment_items.json", set()):
+        if reused("destiny", "hero_augment_items.json"):
             carried.append("destiny")
     # Skill brackets (AramHex's own rating, not official ranks): casual, mid and top 5% ("high"; "top" is a copy).
     bands = []

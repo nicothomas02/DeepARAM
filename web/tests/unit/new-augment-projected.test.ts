@@ -37,7 +37,8 @@ describe("augmentPrior for a champion without games for an augment", () => {
 
 // The real data with two game-less rows added to Yunara's list, as 101's patch-day rows carry them: Surge Field, which
 // the simulator projects (augment_projected.json, mocked here: the file arrives with its own PR), and King Me, which it
-// can't model.
+// can't model. Once AramHex publishes the patch (16.24 on 2026-12-11) Surge Field has real games of its own, so the
+// patch-day list is rebuilt from today's: both rows taken out of Yunara's list before and after.
 const NEW = 2134;
 const KING = 1337;
 let inject = false;
@@ -55,11 +56,13 @@ vi.mock("@/lib/champion-page", async (orig) => {
     ...real,
     championPage: (alias: string) => {
       const p = real.championPage(alias);
-      if (!p || !inject || alias !== "Yunara" || p.augments.some((a) => a.id === NEW)) return p;
+      if (!p || alias !== "Yunara") return p;
+      const day = p.augments.filter((a) => a.id !== NEW && a.id !== KING);
+      if (!inject) return { ...p, augments: day };
       return {
         ...p,
         augments: [
-          ...p.augments,
+          ...day,
           { id: NEW, name: "Surge Field", rarity: "gold" as const, pickRate: 0.0066, grade: "C", tags: [] },
           { id: KING, name: "King Me", rarity: "prismatic" as const, pickRate: 0.0024, grade: "C", tags: [] },
         ],
