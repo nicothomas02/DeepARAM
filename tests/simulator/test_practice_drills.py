@@ -58,12 +58,19 @@ def test_one_session_per_champion_unsure_items_first(drills):
             assert s["checks"] and all(c in pd.STATS for c in s["checks"])
             for c in s["checks"]:  # each check is a stat the item moves
                 assert pd.moved(c, steps[1]["expect"][c], s["expect"][c])
-    # every testable item the calibration is unsure of is in some session
-    cal = load_json(SIM_DIR / "analysis/calibration.json")
-    across, own = pd.uncertain(cal, ITEMS)
-    drilled = {s["item"]["key"] for x in drills["sessions"] for s in x["steps"][2:]}
-    unsure = (set(across) | {k for k, _ in own.values()})
-    assert not {k for k in unsure if pd.testable(k, ITEMS[k], dd) is None} - drilled
+            # only where the simulator adds more than the item's own numbers: the game files settle the rest
+            assert s["formula"] and set(s["formula"]) <= set(s["checks"]) - pd.GAME_WIDE, s["id"]
+            assert pd.beyond_files(ITEMS[s["item"]["key"]], steps[1]["expect"], s["expect"], s["checks"]) == s["formula"]
+
+
+def test_plain_stat_items_need_no_reading():
+    """An item that only adds its own numbers: nothing for a reading to settle."""
+    ctx = {"attackDamage": 100.0, "critChance": 0.9, "attackSpeed": 1.0}
+    item = {"stats": {"ad": 40, "crit": 0.25, "as": 0.3}}
+    full = {"attackDamage": 140.0, "critChance": 1.0, "attackSpeed": 1.2}
+    assert pd.beyond_files(item, ctx, full, ["attackDamage", "critChance", "attackSpeed"]) == []
+    # a conversion on top (Jhin's passive, Rabadon's on other AP...) is what a reading checks
+    assert pd.beyond_files(item, ctx, dict(full, attackDamage=152.0), ["attackDamage"]) == ["attackDamage"]
 
 
 def test_expected_sheets_have_no_mayhem_values(drills, run_sim):

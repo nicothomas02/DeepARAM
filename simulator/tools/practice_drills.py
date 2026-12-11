@@ -14,7 +14,9 @@ for each champ by my games played. Make sure we don't miss anything"). The items
   option when it is an item (disagreements, why "worst"), then every item the calibration misses across champions
   (option_misses, why "miss") that the champion buys in 2%+ of its games, by how far off the simulator is;
 - then the champion's other usual items (5%+ of its games, why "usual"), so nothing it builds goes unchecked;
-at most 10. Only what the Practice Tool can test: an item sold on Summoner's Rift (Data Dragon maps["11"]) whose stats
+at most 10, and only where the simulator's step is more than the item's own numbers added (a kit or item conversion,
+a % boost, a stat from a passive: "formula"); a plain stat stick is settled by the game files (Nico 2026-12-11: "Are you
+sure practice drills are necessary instead of using wiki/game files?"). Only what the Practice Tool can test: an item sold on Summoner's Rift (Data Dragon maps["11"]) whose stats
 as bought are the ones the simulator holds, with no stacks or charges (Heartsteel, tear items, Mejai's, Rod of
 Ages...: the game would show them empty). The desktop app orders the sessions by the owner's own games per champion.
 
@@ -186,7 +188,8 @@ def moved(stat, a, b):
 
 
 def plan(champ, rates, across, own, why_not, items, settled, max_items):
-    """One champion's session: (context item keys, [(item key, why, points)]), uncertain items first."""
+    """One champion's session: (context item keys, [(item key, why, points)]), uncertain items first (max_items: at
+    most this many, None for all)."""
     usual = sorted((k for k, r in rates.items() if r >= USUAL_PICK and not why_not.get(k, "?")
                     and items[k].get("slot") in ("legendary", "boots")), key=lambda k: -rates[k])
     picks = {}
@@ -205,6 +208,32 @@ def plan(champ, rates, across, own, why_not, items, settled, max_items):
            and not set(items[k].get("groups") or ()) & {g for c in context for g in items[c].get("groups") or ()}]
     out.sort(key=lambda p: (p[1] == "usual", -p[2], -rates.get(p[0], 0.0)))
     return context, out[:max_items]
+
+
+# Item stats (game files) -> the sheet stat they add to one for one.
+FILE_STATS = {"attackDamage": "ad", "abilityPower": "ap", "maxHealth": "hp", "armor": "armor", "magicResist": "mr",
+              "abilityHaste": "ah", "physicalLethality": "lethality", "lifeSteal": "lifesteal", "critChance": "crit",
+              "resourceMax": "mana", "omnivamp": "omnivamp"}
+# Game-wide formulas (attack speed ratio and cap, move speed soft caps, crit damage) that every real game's stat sheet
+# already checks (tools/stat_check.py on the overlay's logs): never a reason for a drill on their own.
+GAME_WIDE = {"attackSpeed", "moveSpeed", "critDamage"}
+
+
+def beyond_files(item, ctx, full, checks):
+    """The stats where the simulator's step for this item is more than the item's own numbers added (a kit or item
+    conversion, a % boost, a stat from a passive): the only steps a reading can teach anything (Nico 2026-12-11: "Are
+    you sure practice drills are necessary instead of using wiki/game files?"). The rest the game files settle."""
+    stats = item.get("stats", {})
+    out = []
+    for s in checks:
+        if s in GAME_WIDE:
+            continue
+        add = float(stats.get(FILE_STATS.get(s, ""), 0.0))
+        if s == "critChance":
+            add = min(1.0, ctx[s] + add) - ctx[s]
+        if abs((full[s] - ctx[s]) - add) > 1e-3 * max(1.0, abs(add)):
+            out.append(s)
+    return out
 
 
 def compact(doc, key):
@@ -238,7 +267,7 @@ def build(args):
 
     plans = []
     for c in champions:
-        context, picks = plan(c["id"], rates.get(c["id"], {}), across, own, why_not, items, settled, args.max_items)
+        context, picks = plan(c["id"], rates.get(c["id"], {}), across, own, why_not, items, settled, None)
         if picks:
             plans.append((c, context, picks))
     req = []
@@ -260,16 +289,19 @@ def build(args):
              "names": [items[k]["name"] for k in context], "expect": {s: round(ctx[s], 4) for s in STATS if s in ctx}},
         ]
         for (k, why, pts), full in zip(picks, fulls):
+            if len(steps) - 2 >= args.max_items:
+                break
             if "error" in full:  # can't be held with the context items (one of a kind): tested on other champions
                 continue
             checks = [s for s in STATS if s in full and s in ctx and moved(s, ctx[s], full[s])]
-            if not checks:
-                continue  # changes nothing the game reports on this champion (a passive only)
             it = items[k]
+            formula = beyond_files(it, ctx, full, checks)
+            if not formula:
+                continue  # the item's own numbers, added: the game files settle it, no reading needed (Nico 12-11)
             # its reading: the context items plus this one, at the session's level
             steps.append({"step": "item", "id": f"{c['id']}-{k}".lower(),
                           "item": {"key": k, "id": it["id"], "name": it["name"]}, "why": why, "off": pts,
-                          "checks": checks, "expect": {s: round(full[s], 4) for s in checks}})
+                          "checks": checks, "formula": formula, "expect": {s: round(full[s], 4) for s in checks}})
         if len(steps) > 2:
             sessions.append({"id": c["id"].lower(), "champ": c["id"], "champName": c["name"],
                              "championId": int(c["champion_id"]), "level": LEVEL,
@@ -285,7 +317,7 @@ def build(args):
                 "champion alone, then with its two usual items (context), then each item in turn on top of those "
                 "(sell the last, buy the next). Items the simulator and real games disagree on come first (why "
                 "worst: the champion's worst-predicted option; miss: an item missed across champions), then its other "
-                "usual items. expect = the simulator's stat sheet with Summoner's Rift data and rules (no Mayhem "
+                "usual items, each only where the simulator adds more than the item's own numbers (formula). expect = the simulator's stat sheet with Summoner's Rift data and rules (no Mayhem "
                 "values at all); each item's step (its reading minus the context's) settles it.",
         "sessions": sessions,
         "skipped": [{"item": k, "why": v} for k, v in skipped.items()],
