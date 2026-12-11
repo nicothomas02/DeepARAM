@@ -149,6 +149,7 @@ struct Ability {
     double uptime = 0;   // an on-hit buff lasting this long each cooldown (Kog'Maw W, 8 s): its hits count for that share
     bool lockCasts = false;  // its lock holds your attacks only: other abilities can be cast meanwhile (Vladimir E's charge)
     int marks = 1;       // Mark of the Storm marks one cast puts on each enemy hit (Kennen R: 6 bolts)
+    bool minionStacks = false;  // its stacks can be built on minions before the fight (stacks_from_minions; model key prefight_stacks)
     bool once = false;   // cast once a fight (Quinn R: flown in out of combat before the fight)
     bool takedownCast = false;  // its active needs a takedown first (Bel'Veth R's Void Coral): cast as the takedown happens
     // A placed toggle (Anivia R): the area stays where it was put, deals placedForming of its damage while it
@@ -635,6 +636,10 @@ struct Rules {
     // 1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie),
     // as players line up two or three; 0: always at the focused enemy. Model key aim_most.
     double aimMost = 0;
+    // Stacks an ability can build on minions before a trade (Nico 2026-12-11: Gwen's Snippy, Hecarim's Rampage): the
+    // share of their maximum held when the fight starts, on abilities marked stacks_from_minions. Model key
+    // prefight_stacks; 0: every fight starts at 0 stacks.
+    double prefightStacks = 0;
     double minuteAt(int level) const {
         if (levelMinutes.empty()) return 1e9;
         return levelMinutes[static_cast<size_t>(std::clamp(level, 1, static_cast<int>(levelMinutes.size())) - 1)];

@@ -1,21 +1,89 @@
 {
-  "note": "Candidate simulator settings the weekly knob trials grade against the current ones (simulator/tools/knob_trials.py, Simulator accuracy workflow). Each is tried every week on two seeds, since other fixes can make one start helping. Add a candidate with an id, its calibration.py --set values, and why; set retired: true to stop trying it. A candidate that improves on every seed becomes a draft pull request; merging stays with people.",
-  "candidates": [
-    {"id": "poke-6", "set": ["poke_mean=6"], "since": "2026-12-11",
-     "why": "Nico 2026-12-11: mimic full games (poke and siege between fights). Each enemy that steps in alone opens with a poke phase of 6 s on average: both hold at poke range, no ultimates or dashes."},
-    {"id": "three-enemies", "set": ["team_size=3"], "since": "2026-12-11",
-     "why": "Multi-enemy fights (Nico 2026-12-11): with one enemy at a time, area damage, Typhoon's extra bolts and splash are worth nothing. Seed 7 alone: direction +1.0 pts (95% +0.1..+2.0), error -0.019."},
-    {"id": "poke-6-three-enemies", "set": ["poke_mean=6", "team_size=3"], "since": "2026-12-11",
-     "why": "Both together: the full-game frame step by step."},
-    {"id": "poke-15", "set": ["poke_mean=15"], "since": "2026-12-11",
-     "why": "A longer siege before each all-in (real first damage to first kill is about 13 s)."},
-    {"id": "aim-most", "set": ["aim_most=1"], "since": "2026-12-11",
-     "why": "Line and area skillshots aim where they hit the most enemies, as players line up two (Ahri's Q return is 30.8% of her real damage vs 16% in the sim; piercing lines hit under one champion per cast in 5v5 replays)."},
-    {"id": "aim-most-three-enemies", "set": ["aim_most=1", "team_size=3"], "since": "2026-12-11",
-     "why": "aim_most only matters with more than one enemy, so it is tried with the 3-enemy fight too."},
-    {"id": "three-enemies-half-damage", "set": ["team_size=3", "enemy_damage_scale=0.5"], "since": "2026-12-11",
-     "why": "until_death_damage_scale 5.2 was tuned for one enemy; three enemies at that scale cut a champion's life from about 27-34 s to 11-12 s (Jinx, Malphite, Veigar). Half the enemy damage gives 15-17 s."},
-    {"id": "three-enemies-third-damage", "set": ["team_size=3", "enemy_damage_scale=0.35"], "since": "2026-12-11",
-     "why": "As above with about a third of the enemy damage (each of three enemies hitting like a third of one): 18-20 s lives."}
-  ]
+ "note": "Candidate simulator settings the weekly knob trials grade against the current ones (simulator/tools/knob_trials.py, Simulator accuracy workflow). Each is tried every week on two seeds, since other fixes can make one start helping. Add a candidate with an id, its calibration.py --set values, and why; set retired: true to stop trying it. A candidate that improves on every seed becomes a draft pull request; merging stays with people.",
+ "candidates": [
+  {
+   "id": "poke-6",
+   "set": [
+    "poke_mean=6"
+   ],
+   "since": "2026-12-11",
+   "why": "Nico 2026-12-11: mimic full games (poke and siege between fights). Each enemy that steps in alone opens with a poke phase of 6 s on average: both hold at poke range, no ultimates or dashes."
+  },
+  {
+   "id": "three-enemies",
+   "set": [
+    "team_size=3"
+   ],
+   "since": "2026-12-11",
+   "why": "Multi-enemy fights (Nico 2026-12-11): with one enemy at a time, area damage, Typhoon's extra bolts and splash are worth nothing. Seed 7 alone: direction +1.0 pts (95% +0.1..+2.0), error -0.019."
+  },
+  {
+   "id": "poke-6-three-enemies",
+   "set": [
+    "poke_mean=6",
+    "team_size=3"
+   ],
+   "since": "2026-12-11",
+   "why": "Both together: the full-game frame step by step."
+  },
+  {
+   "id": "poke-15",
+   "set": [
+    "poke_mean=15"
+   ],
+   "since": "2026-12-11",
+   "why": "A longer siege before each all-in (real first damage to first kill is about 13 s)."
+  },
+  {
+   "id": "aim-most",
+   "set": [
+    "aim_most=1"
+   ],
+   "since": "2026-12-11",
+   "why": "Line and area skillshots aim where they hit the most enemies, as players line up two (Ahri's Q return is 30.8% of her real damage vs 16% in the sim; piercing lines hit under one champion per cast in 5v5 replays)."
+  },
+  {
+   "id": "aim-most-three-enemies",
+   "set": [
+    "aim_most=1",
+    "team_size=3"
+   ],
+   "since": "2026-12-11",
+   "why": "aim_most only matters with more than one enemy, so it is tried with the 3-enemy fight too."
+  },
+  {
+   "id": "three-enemies-half-damage",
+   "set": [
+    "team_size=3",
+    "enemy_damage_scale=0.5"
+   ],
+   "since": "2026-12-11",
+   "why": "until_death_damage_scale 5.2 was tuned for one enemy; three enemies at that scale cut a champion's life from about 27-34 s to 11-12 s (Jinx, Malphite, Veigar). Half the enemy damage gives 15-17 s."
+  },
+  {
+   "id": "three-enemies-third-damage",
+   "set": [
+    "team_size=3",
+    "enemy_damage_scale=0.35"
+   ],
+   "since": "2026-12-11",
+   "why": "As above with about a third of the enemy damage (each of three enemies hitting like a third of one): 18-20 s lives."
+  },
+  {
+   "id": "prefight-stacks-full",
+   "set": [
+    "prefight_stacks=1"
+   ],
+   "since": "2026-12-11",
+   "why": "Nico 2026-12-11: Gwen and Hecarim stack on minions before a trade. Abilities marked stacks_from_minions start each fight with 100% of their stacks (Gwen's Snippy, Hecarim's Rampage)."
+  },
+  {
+   "id": "prefight-stacks-half",
+   "set": [
+    "prefight_stacks=0.5"
+   ],
+   "since": "2026-12-11",
+   "why": "Nico 2026-12-11: Gwen and Hecarim stack on minions before a trade. Abilities marked stacks_from_minions start each fight with 50% of their stacks (Gwen's Snippy, Hecarim's Rampage)."
+  }
+ ]
 }

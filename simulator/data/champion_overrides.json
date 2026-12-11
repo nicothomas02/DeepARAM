@@ -393,7 +393,8 @@
    "true_share": {
     "MiniSwipeDamage": 0.5,
     "FinalSwipeDamage": 0.5
-   }
+   },
+   "stacks_from_minions": true
   },
   "R": {
    "hit_mults": {
@@ -439,7 +440,8 @@
     "damage_bonus_ad": 0.0003
    },
    "why": "Rampage: each cast that hits gives a stack (8s, refreshed by the next hit, up to 3); each cuts the base cooldown of 4s by 0.75s and adds 3% (+3% per 100 bonus AD) damage (League wiki). Fights start at 0 stacks (was: always at 3, cooldown 1.75s and +9% linearised at ~105 bonus AD)",
-   "spinning": true
+   "spinning": true,
+   "stacks_from_minions": true
   }
  },
  "Karthus": {

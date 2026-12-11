@@ -345,6 +345,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ab.passivePerHit = a["passive_per_hit"].asBool(false);
         ab.toggle = a["toggle"].asBool(false);
         ab.once = a["once"].asBool(false);
+        ab.minionStacks = a["stacks_from_minions"].asBool(false);
         ab.marks = std::max(1, static_cast<int>(a["marks"].asNumber(1)));
         ab.uptime = std::max(0.0, a["uptime"].asNumber(0));
         ab.lockCasts = a["lock_casts"].asBool(false);
@@ -750,6 +751,7 @@ const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
         {"stacks_from_cs", "1: kill stacks (Nasus Q, Sion's Health) at the fight's game minute from the minions each champion kills a minute in real games; 0: the level-based estimate"},
         {"minion_hop_in_reach", "5v5 minion waves: 1 lets a dash refunded on a kill (Irelia's Q) take a minion it kills while its target is already in reach"},
         {"poke_mean", "outside the 5v5: each enemy that steps in alone opens with a poke phase of this many seconds on average (both hold at poke range, no ultimates); 0: off"},
+        {"prefight_stacks", "share of their maximum held at the fight's start by ability stacks that can be built on minions before a trade (stacks_from_minions: Gwen's Snippy, Hecarim's Rampage); 0: start at 0"},
         {"aim_most", "1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie), as players line up two; 0: always at the focused enemy"},
         {"realistic", "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands"},
     };
@@ -760,7 +762,7 @@ static bool isModelKey(const std::string& k) {
     return k == "dodge_chance" || k == "reaction_time" || k == "aim_lead" || k == "combo_order" || k == "realistic" ||
            k == "stasis_hp" || k == "stasis_react" || k == "team5_minions" || k == "minion_fill_lo" || k == "minion_attack_gap" ||
            k == "minion_hop_in_reach" || k == "stacks_from_cs" || k == "poke_mean" ||
-           k == "aim_most";
+           k == "aim_most" || k == "prefight_stacks";
 }
 
 Library Library::load(const std::string& rulesPath, const Settings& settings, const std::string& gameDir) {
@@ -853,6 +855,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.team5PokeHp = std::clamp(m["team5_poke_hp"].asNumber(lib.rules.team5PokeHp), 0.0, 1.0);
     lib.rules.soloPokeMean = std::clamp(m["poke_mean"].asNumber(lib.rules.soloPokeMean), 0.0, 60.0);
     lib.rules.aimMost = m["aim_most"].asNumber(lib.rules.aimMost) > 0 ? 1.0 : 0.0;
+    lib.rules.prefightStacks = std::clamp(m["prefight_stacks"].asNumber(lib.rules.prefightStacks), 0.0, 1.0);
     lib.rules.team5Pace = std::clamp(m["team5_pace"].asNumber(lib.rules.team5Pace), 0.1, 1.0);
     lib.rules.team5ToAce = static_cast<int>(std::clamp(m["team5_to_ace"].asNumber(0.0), 0.0, 3.0));
     if (const auto& r5 = m["team5_attack_rates"]; r5.isObject())
@@ -923,6 +926,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     if (auto it = settings.find("minion_attack_gap"); it != settings.end()) lib.rules.minionAttackGap = std::clamp(it->second, 0.0, 5000.0);
     if (auto it = settings.find("poke_mean"); it != settings.end()) lib.rules.soloPokeMean = std::clamp(it->second, 0.0, 60.0);
     if (auto it = settings.find("aim_most"); it != settings.end()) lib.rules.aimMost = it->second > 0 ? 1.0 : 0.0;
+    if (auto it = settings.find("prefight_stacks"); it != settings.end()) lib.rules.prefightStacks = std::clamp(it->second, 0.0, 1.0);
     if (lib.rules.realistic < 0.5) {  // simple calculation: nothing dodged, nothing missed, every attack window used
         lib.rules.dodgeChance = 0;
         lib.rules.enemyHitChance = 1;
@@ -1820,6 +1824,7 @@ private:
     // Stacks your attacks and ability hits leave on the main target (Ability::perStackFromHits), and how long they last.
     int hitStackUid_ = -1, hitStackN_ = 0;
     double hitStackUntil_ = -1, hitStackFor_ = 0;
+    std::vector<int> preStacks_;  // stacks built on minions before the fight, counted toward each ability's first cast
     std::vector<int> selfN_;          // each ability's own self stacks (Ability::selfStackMax)
     std::vector<double> selfUntil_;   // and when they run out
     void hitStack(const Enemy* e) {
@@ -2531,6 +2536,20 @@ private:
         castStack_.assign(ch_.abilities.size(), {-1, 0});
         selfN_.assign(ch_.abilities.size(), 0);
         selfUntil_.assign(ch_.abilities.size(), -1.0);
+        preStacks_.assign(ch_.abilities.size(), 0);
+        // Stacks built on minions before the trade (model key prefight_stacks): self stacks (Hecarim's Rampage) start
+        // that share full, lasting their usual time; attack-count stacks (Gwen's Snippy) count toward the first cast.
+        if (rules_.prefightStacks > 0)
+            for (size_t i = 0; i < ch_.abilities.size(); ++i) {
+                const Ability& ab = ch_.abilities[i];
+                if (!ab.minionStacks) continue;
+                if (ab.selfStackMax > 0) {
+                    selfN_[i] = static_cast<int>(std::lround(rules_.prefightStacks * ab.selfStackMax));
+                    selfUntil_[i] = ab.selfStackDuration;
+                } else if (!ab.perStackCalc.empty() && ab.perStackMax > 0) {
+                    preStacks_[i] = static_cast<int>(std::lround(rules_.prefightStacks * (ab.perStackMax - std::max(0, ab.perStackOffset))));
+                }
+            }
         hitStackUid_ = -1, hitStackN_ = 0, hitStackUntil_ = -1, hitStackFor_ = 0;
         for (const auto& ab : ch_.abilities) hitStackFor_ = std::max(hitStackFor_, ab.perStackFromHits);
         passiveState_.assign(ch_.passives.size(), PassiveState{});
@@ -6529,8 +6548,9 @@ private:
     int stacksFor(size_t i) const {  // attacks on the target since ability i was last cast on it
         if (ch_.abilities[i].perStackFromHits > 0)  // or the target's own stacks from your hits (Hemorrhage)
             return hasPrimary() && P().uid == hitStackUid_ && t_ < hitStackUntil_ ? hitStackN_ : 0;
-        if (!hasPrimary() || P().uid != stackUid_) return 0;
-        return castStack_[i].first == stackUid_ ? stackCount_ - castStack_[i].second : stackCount_;
+        const int pre = i < preStacks_.size() ? preStacks_[i] : 0;  // built on minions before the fight
+        if (!hasPrimary() || P().uid != stackUid_) return pre;
+        return pre + (castStack_[i].first == stackUid_ ? stackCount_ - castStack_[i].second : stackCount_);
     }
     int liveFeathers() {
         feathers_.erase(std::remove_if(feathers_.begin(), feathers_.end(), [this](double until) { return until <= t_; }),
@@ -8052,6 +8072,7 @@ bool Fight::step() {
             if (primary_ >= 0) castAbility(i, ct);
             castingR_ = false;
             castStack_[i] = {stackUid_, stackCount_};  // the stacks it used up
+            if (i < preStacks_.size()) preStacks_[i] = 0;
             readyAt_[i] = t_ + cooldownOf(a) / (a.slot == 'R' ? rules_.ultUse : 1.0);
             if (a.ammo > 1 && !isChain(a)) {  // stored charges: the next one is up after the gap; each recharges on its own
                 const double every = readyAt_[i] - t_;
