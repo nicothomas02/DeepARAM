@@ -247,6 +247,7 @@ struct Ability {
     // A buff on yourself when cast, for buffDuration seconds: bonus attack speed, attack damage
     // (flat, and a share of your bonus AD), damage of your attacks (multiplier), omnivamp, healing received, and
     // bonus move speed (a share, plus buffMsAp per AP: Viego's Harrowed Path).
+    bool buffLiftsAsCap = false;  // its attack speed may go past the kit's own cap (Zeri R), see updateAs
     double buffDuration = 0, buffAs = 0, buffAd = 0, buffBonusAdPct = 0, buffAttackMult = 1, buffVamp = 0, buffHealAmp = 0;
     Bag buffStats;  // every number of the buff, for the generic stats (ms, ms_pct, armor, mr, ap) and their ratios
     bool toTerrain = false;

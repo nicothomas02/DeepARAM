@@ -477,6 +477,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
             const json::Value& b = a["buff"];
             ab.buffDuration = b["duration"].asNumber(0);
             ab.buffAs = b["as"].asNumber(0);
+            ab.buffLiftsAsCap = b["lifts_as_cap"].asBool(false);
             ab.buffAd = b["ad"].asNumber(0);
             ab.buffBonusAdPct = b["bonus_ad_pct"].asNumber(0);
             ab.buffAttackMult = b["attack_mult"].asNumber(1);
@@ -1642,6 +1643,7 @@ private:
     }
     Bag itemFx_;  // the items' effects alone (Vulnerability crits item effects, not augments)
     double excessAd_ = 0;  // bonus AD from attack speed over a kit's own cap (updateAs)
+    double capLiftAs_ = 0;  // bonus attack speed from buffs allowed past that cap (lifts_as_cap), inside tempAs_
     double ad_ = 0, bonusAd_ = 0, baseAd_ = 0, ap_ = 0, bonusAs_ = 0, crit_ = 0, critDamage_ = 0;
     double maxHp_ = 0, bonusHp_ = 0, armor_ = 0, bonusArmor_ = 0, mr_ = 0, bonusMr_ = 0, ah_ = 0, bonusMana_ = 0;
     double lethality_ = 0, armorPen_ = 0, magicPen_ = 0, magicPenPct_ = 0, lifesteal_ = 0, omnivamp_ = 0;
@@ -2029,13 +2031,20 @@ private:
         // before buffs took back exactly what they gave) once made the wind-up negative and ran the clock backwards forever.
         attackSpeed_ = std::max(1e-3, std::min(asCap_, raw));
         // A kit's own lower cap whose excess becomes bonus AD (Zeri's Burst Fire: AttackSpeedCap 1.5,
-        // ExcessAttackSpeedToADMult 0.6 bonus AD per 1% attack speed over it; game files), redone as attack speed changes.
+        // ExcessAttackSpeedToADMult 0.6 bonus AD per 1% bonus attack speed over it; game files), redone as attack speed
+        // changes. The wiki: the AD counts excess bonus attack speed percent, not raw attack speed, so the raw excess is
+        // divided by the attack speed ratio. Only a buff marked lifts_as_cap (Lightning Crash's Overcharge) goes past the
+        // cap, by its own attack speed, and adds no AD (the excess is counted before it).
         if (FX("own_as_cap") > 0) {
-            const double extra = FX("excess_as_ad") * 100.0 * std::max(0.0, std::min(asCap_, raw) - FX("own_as_cap"));
+            const double mult = 1.0 + FX("total_as_mult") + ch_.mayhemAs;
+            const double lift = ch_.asRatio * capLiftAs_ * mult;
+            const double under = std::min(asCap_, raw - lift);
+            const double ratio = ch_.asRatio > 0 ? ch_.asRatio * mult : 1.0;
+            const double extra = FX("excess_as_ad") * 100.0 * std::max(0.0, under - FX("own_as_cap")) / ratio;
             bonusAd_ += extra - excessAd_;
             ad_ += extra - excessAd_;
             excessAd_ = extra;
-            attackSpeed_ = std::min(attackSpeed_, FX("own_as_cap"));
+            attackSpeed_ = std::max(1e-3, std::min(asCap_, std::min(under, FX("own_as_cap")) + lift));
         }
     }
 
@@ -6899,6 +6908,7 @@ private:
         // What it gave as it started is what it takes back: the slot may hold another version of the ability by now
         // (Elise's Skittering Frenzy ends after she has turned human).
         tempAs_ += sign * g.asFlat;
+        if (a.buffLiftsAsCap) capLiftAs_ += sign * g.asFlat;
         buffVamp_ += sign * g.vamp;
         lifesteal_ += sign * g.lifesteal;
         if (sign > 0 && get(a.buffStats, "attacks") > 0) buffAttacksLeft_[&a] = static_cast<int>(get(a.buffStats, "attacks"));
