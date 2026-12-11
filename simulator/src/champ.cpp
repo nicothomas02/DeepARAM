@@ -333,6 +333,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ab.perStackCashout = static_cast<int>(a["per_stack_cashout"].asNumber(0));
         ab.perStackOffset = static_cast<int>(a["per_stack_offset"].asNumber(-1));
         ab.perStackMax = static_cast<int>(a["per_stack_max"].asNumber(0));
+        ab.passivePerHit = a["passive_per_hit"].asBool(false);
         ab.toggle = a["toggle"].asBool(false);
         ab.once = a["once"].asBool(false);
         ab.marks = std::max(1, static_cast<int>(a["marks"].asNumber(1)));
@@ -5361,7 +5362,16 @@ private:
                     for (int r = 0; r <= a.onHitRepeat; ++r)
                         reduceCooldowns(FX("attack_cdr_flat"), 0.0, false, FX("attack_cdr_min"));
             }
-            if (first && !a.hits.empty() && e->alive) passivesOn(e, false);
+            if (first && !a.hits.empty() && e->alive) {
+                int times = 1;
+                if (a.passivePerHit) {  // once per snip: every hit, a per-stack hit as many times as it counts
+                    times = 0;
+                    for (const auto& h : a.hits)
+                        if (!h.perSecond)
+                            times += !a.perStackCalc.empty() && h.calc == a.perStackCalc ? static_cast<int>(stackUnits(a, spears)) : 1;
+                }
+                for (int k = 0; k < times && e->alive; ++k) passivesOn(e, false);
+            }
             first = false;
         }
         missileVolley_ = false;
