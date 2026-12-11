@@ -72,7 +72,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/estimates/augment_synergy_full.json data/estimates/augment_synergy.json
+          git add data/estimates/augment_synergy*.json
           git diff --cached --quiet && exit 0
           git commit -m "Augment synergy: ${{ inputs.mode }} run"
           git pull --rebase origin "$GITHUB_REF_NAME"
