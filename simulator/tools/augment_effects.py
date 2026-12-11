@@ -328,10 +328,14 @@ SPEC = {
                        "trig_heal_missing": dv("BaseHealPercent")},
            "note": "460 outer and 240 inner radius, and the 3 s cooldown floor, from the League wiki (the client "
                    "spell carries none); the inner ring takes 50% and only enemies on the outer edge heal you"},
+    # trig_chance: the share of Vitals real players hit, FITTED (not a game value): with every Vital hit, holders'
+    # true share of their own damage ran 14.2 points above real (101 archived holders, vs the same champions'
+    # other players; both halves of the games -14.4/-14.0); 0.5 left -3.6, 0.25 +2.9, so 0.36 (2026-12-11).
     2098: {"effects": {"trig_on": HIT, "trig_cd": 4, "trig_per_target": 1, "trig_type": TRUE, "trig_max_hp": 0.075,
-                       "trig_heal_": calc("VitalHeal"), "trig_heal_missing": dv("MissingHealthHeal")},
+                       "trig_heal_": calc("VitalHeal"), "trig_heal_missing": dv("MissingHealthHeal"),
+                       "trig_chance": 0.36},
            "note": "each enemy's next Vital 4 s after its last one is used (wiki: a new Vital appears 4 s later), at 6% "
-                   "+ one 1.5% stack assumed"},
+                   "+ one 1.5% stack assumed; 36% of Vitals hit, fitted on archived holders' true damage share"},
     2100: {"spell_bind": "any", "effects": {"spell_ah": dv("AbilityHasteReward")},
            "note": "quest assumed done: the reward haste on your strongest basic ability"},
     2103: {"effects": {"trig_on": ABILITY, "trig_cd": dv("PerTargetPerCastIDCooldown"), "trig_per_target": 1, "trig_per_cast": 1,

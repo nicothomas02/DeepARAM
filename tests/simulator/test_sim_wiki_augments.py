@@ -337,3 +337,10 @@ def test_dawnbringers_resolve_heals_over_three_seconds(run_sim):
     items = "steraks,deaths_dance,sunfire"
     assert _summary(run_sim, "Garen", items, "dawnbringers_resolve", "--set", "level=14")["healing"] > \
         _summary(run_sim, "Garen", items, "", "--set", "level=14")["healing"]
+
+
+def test_en_passant_hits_a_fitted_share_of_vitals():
+    """En Passant: real players hit only some Vitals. With every one hit, holders' true damage share ran 14 points
+    above real (101 archived holders, both halves of the games); trig_chance is that fitted share, not a game value."""
+    fx = SIM["en_passant"]["effects"]
+    assert 0.25 <= fx["trig_chance"] <= 0.5 and fx["trig_cd"] == 4
