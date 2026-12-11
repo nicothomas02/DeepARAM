@@ -1,5 +1,5 @@
 {
-"about": "Card slot swaps (Nico 2026-12-04 asks; research/card-slots): a later option takes a card item's place (5th/6th items, and a core item where the swapped core is one of the champion's real 3-item cores) with 1,000+ games and 0.5%+ pick, in two tiers. Clear: real games show it clearly ahead (1+ pt, 3+ standard errors) and the simulator agrees (level 15, card build vs the swapped build: default fight mix damage +1% or more, time alive down at most 2%; full 5v5 fights vs a mixed team, five tanks and five mages: no team below -2% damage). Even (Nico: balance play rate with win rate, so a popular item that isn't better gives way): real games rate it at least as high and the simulator clearly favours it (mix damage +3% or more, time alive down at most 2% in the mix and in every 5v5 team, no team below -2% damage). Enchanter ally-buff items are left out (the simulator doesn't count ally buffs yet). Items whose stacks the simulator undercounts (Mana Charge items, Hubris) are never swapped out. Champions whose role score is support are judged on heal and shield given in place of damage. Keys: champion id -> {card item base id: replacement base id}. Since 2026-12-05: the replacement needs 2%+ of the champion's games, or 1%+ with a real lead beyond noise (z >= 1.96); swaps follow the card's style (heal and shield given only on support cards; no support-only item on an AP or AD card). Since 2026-12-11 (Nico's card 'Swap when real + sim agree', research/card-slots/slot_swaps_rare.py): also rarer items (0.5%+ of games) whose real lead over the card item in their buy slot clears 1 pt + 2 SE and that the calibrated simulator puts +0.5 pts or more ahead; replacements whose buyers are augment-led (40%+ of the role's buyers hold an augment that drives the item) are left out, old ones included.",
+"about": "Card slot swaps (Nico 2026-12-04 asks; research/card-slots): a later option takes a card item's place (5th/6th items, and a core item where the swapped core is one of the champion's real 3-item cores) with 1,000+ games and 0.5%+ pick, in two tiers. Clear: real games show it clearly ahead (1+ pt, 3+ standard errors) and the simulator agrees (level 15, card build vs the swapped build: default fight mix damage +1% or more, time alive down at most 2%; full 5v5 fights vs a mixed team, five tanks and five mages: no team below -2% damage). Even (Nico: balance play rate with win rate, so a popular item that isn't better gives way): real games rate it at least as high and the simulator clearly favours it (mix damage +3% or more, time alive down at most 2% in the mix and in every 5v5 team, no team below -2% damage). Enchanter ally-buff items are left out (the simulator doesn't count ally buffs yet). Items whose stacks the simulator undercounts (Mana Charge items, Hubris) are never swapped out. Champions whose role score is support are judged on heal and shield given in place of damage. Keys: champion id -> {card item base id: replacement base id}. Since 2026-12-05: the replacement needs 2%+ of the champion's games, or 1%+ with a real lead beyond noise (z >= 1.96); swaps follow the card's style (heal and shield given only on support cards; no support-only item on an AP or AD card). Since 2026-12-11 (Nico's card 'Swap when real + sim agree', research/card-slots/slot_swaps_rare.py): also rarer items (0.5%+ of games) whose real lead over the card item in their buy slot clears 1 pt + 2 SE and that the calibrated simulator puts +0.5 pts or more ahead; replacements whose buyers are augment-led (40%+ of the role's buyers hold an augment that drives the item) are left out, old ones included. Items that pay off only in some games (an augment drives them, or their buyers face a particular enemy team: research/rare-items/circumstances.py) stay in-game options, and Nico's kept card items (Nami Moonstone Renewer, Xayah Bloodthirster) stay.",
 "champions": {
 "84": {
 "4646": 3135
@@ -21,8 +21,7 @@
 "4645": 4633
 },
 "1": {
-"3135": 3137,
-"4645": 3003
+"3135": 3137
 },
 "136": {
 "4645": 3135
@@ -36,8 +35,7 @@
 "3089": 8010
 },
 "201": {
-"3065": 8020,
-"2504": 6664
+"3065": 8020
 },
 "233": {
 "6676": 6675
@@ -45,7 +43,7 @@
 "51": {
 "6676": 3032,
 "6696": 3814,
-"3094": 3143
+"3094": 2517
 },
 "69": {
 "3116": 4633
@@ -53,19 +51,22 @@
 "42": {
 "6676": 3032
 },
+"131": {
+"3065": 3083
+},
 "60": {
 "4646": 3135
 },
 "114": {
 "3078": 3508,
-"3161": 3004
+"3161": 3004,
+"3065": 3072
 },
 "105": {
 "3157": 3102
 },
 "3": {
-"3083": 8020,
-"6665": 4401
+"3083": 8020
 },
 "86": {
 "3046": 3053
@@ -77,7 +78,11 @@
 },
 "420": {
 "6610": 3071,
+"3065": 2502,
 "6665": 3053
+},
+"39": {
+"3091": 3074
 },
 "59": {
 "6676": 3031,
@@ -96,7 +101,7 @@
 },
 "897": {
 "6662": 6664,
-"2504": 4401
+"2504": 3065
 },
 "30": {
 "3118": 3135
@@ -106,15 +111,13 @@
 },
 "141": {
 "3161": 3036,
-"6696": 6694,
-"6676": 3004
+"6696": 6694
 },
 "85": {
 "3118": 3102
 },
 "203": {
-"6676": 3032,
-"3031": 2504
+"6676": 3032
 },
 "240": {
 "2517": 3071,
@@ -137,8 +140,7 @@
 "3135": 3119
 },
 "57": {
-"3118": 3100,
-"6665": 4401
+"3118": 3100
 },
 "11": {
 "6676": 3032
@@ -152,16 +154,14 @@
 "3135": 4629
 },
 "950": {
-"6696": 6698,
-"6676": 3004
+"6696": 6698
 },
 "75": {
 "3075": 3161,
 "6665": 6333
 },
 "111": {
-"3083": 8020,
-"6665": 4401
+"3083": 8020
 },
 "518": {
 "4645": 6653,
@@ -185,11 +185,13 @@
 "3089": 4629
 },
 "2": {
-"3073": 3031,
-"3065": 3036
+"3073": 3031
 },
 "516": {
 "3083": 2501
+},
+"78": {
+"3143": 3068
 },
 "555": {
 "6699": 3179,
@@ -199,8 +201,10 @@
 "3075": 3068
 },
 "421": {
-"3065": 2501,
-"3075": 4401
+"3065": 2501
+},
+"526": {
+"6664": 3068
 },
 "888": {
 "3118": 6620
@@ -224,8 +228,7 @@
 "6676": 3032
 },
 "147": {
-"3116": 2503,
-"4645": 3100
+"3116": 2503
 },
 "102": {
 "6653": 2501
@@ -254,19 +257,16 @@
 },
 "44": {
 "3075": 3068,
-"3065": 6665,
-"6665": 3143
+"3065": 6665
 },
 "17": {
 "3118": 2510
 },
 "412": {
-"3083": 8020,
-"6665": 3143
+"3083": 8020
 },
 "18": {
-"6676": 3032,
-"6675": 2504
+"6676": 3032
 },
 "23": {
 "3046": 6333,
@@ -288,7 +288,6 @@
 },
 "67": {
 "6676": 3046,
-"3091": 2504,
 "3124": 3078
 },
 "254": {
@@ -299,12 +298,11 @@
 },
 "19": {
 "3100": 3115,
-"3084": 3004,
-"3075": 2501
+"3075": 2501,
+"3084": 3087
 },
 "498": {
-"6676": 3032,
-"3072": 2517
+"6676": 3032
 },
 "101": {
 "4628": 2503
@@ -323,6 +321,7 @@
 },
 "238": {
 "3142": 6333,
+"3156": 2517,
 "6699": 3142
 },
 "26": {
@@ -339,32 +338,17 @@
 "3072": 2517
 },
 "133": {
-"3094": 3143
-},
-"145": {
-"4628": 3102
+"3094": 3046
 },
 "150": {
 "3091": 3053
 },
 "22": {
-"4628": 3143,
+"4628": 6665,
 "4005": 2510
 },
-"267": {
-"6617": 4011
-},
 "268": {
-"3116": 3003
-},
-"28": {
-"4645": 3102
-},
-"31": {
-"2504": 4401
-},
-"33": {
-"3083": 4401
+"3116": 4646
 },
 "35": {
 "6676": 3046
@@ -373,19 +357,13 @@
 "3222": 6620
 },
 "36": {
-"6665": 4401
-},
-"37": {
-"6617": 4011
+"6665": 2525
 },
 "41": {
 "3031": 6333
 },
-"43": {
-"4645": 3003
-},
 "48": {
-"3065": 3036
+"3065": 3033
 },
 "523": {
 "3085": 3046
@@ -394,20 +372,8 @@
 "3157": 3137,
 "6655": 6657
 },
-"711": {
-"3135": 3003
-},
 "8": {
 "3065": 4646
-},
-"805": {
-"3135": 3102
-},
-"81": {
-"3089": 3430
-},
-"82": {
-"2502": 4401
 },
 "9": {
 "3157": 4646
@@ -416,7 +382,7 @@
 "3089": 4646
 },
 "901": {
-"3094": 3143
+"3094": 3814
 },
 "96": {
 "6672": 3046

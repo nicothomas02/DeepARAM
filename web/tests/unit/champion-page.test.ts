@@ -297,17 +297,20 @@ describe("boot starts (Nico 2026-11-24: allow boots as starting items)", () => {
 // Hydra and Upgrade Ravenous Hydra holders, so it left her card; Xayah's Endless Hunger (+3.6 pts over Bloodthirster,
 // +1.5 in the calibrated simulator) took Bloodthirster's place.
 describe("card slot swaps", () => {
-  it("puts Endless Hunger on Xayah's card in place of Bloodthirster, and drops augment-led swaps", async () => {
-    // the listed swap itself (card-slot-swaps.json: Xayah 3072 -> 2517), independent of the daily data
+  it("puts Voltaic Cyclosword on Riven's card in place of Black Cleaver; keeps Nico's kept items and swaps whose card item answers an enemy", async () => {
+    // the listed swaps themselves (card-slot-swaps.json), independent of the daily data
     const { slotSwaps } = await import("@/lib/champion-page");
     const row = (i: number) => ({ items: [i], winRate: 0.5, pickRate: 0.1, lift: 0 });
-    expect(slotSwaps([row(3072), row(3053)], [row(2517)], 498).map((r) => r.items[0])).toEqual([2517, 3053]);
-    expect(slotSwaps([row(3091), row(3053)], [row(3074)], 39).map((r) => r.items[0])).toEqual([3091, 3053]);
-    // on the live card: Bloodthirster never stays a pick while Endless Hunger is one of the card's options
-    const c = championPage("Xayah")!.core[0] as { full?: { items: number[] }[]; later?: { items: number[] }[] };
+    expect(slotSwaps([row(3071), row(3053)], [row(6699)], 92).map((r) => r.items[0])).toEqual([6699, 3053]);
+    // Irelia: Wit's End answers magic damage, so the old Ravenous Hydra swap stays (Nico 2026-12-11)
+    expect(slotSwaps([row(3091), row(3053)], [row(3074)], 39).map((r) => r.items[0])).toEqual([3074, 3053]);
+    // Xayah keeps Bloodthirster (Nico 2026-12-11: Endless Hunger only with Draw Your Sword or Weapon of Destiny)
+    expect(slotSwaps([row(3072), row(3053)], [row(2517)], 498).map((r) => r.items[0])).toEqual([3072, 3053]);
+    // on the live card: Black Cleaver never stays a pick while Voltaic Cyclosword is one of the card's options
+    const c = championPage("Riven")!.core[0] as { full?: { items: number[] }[]; later?: { items: number[] }[] };
     const full = c.full?.map((r) => r.items[0] % 10000) ?? [];
     const options = [...(c.later ?? []), ...(c.full ?? [])].map((r) => r.items[0] % 10000);
-    if (options.includes(2517)) expect(full).not.toContain(3072);
+    if (options.includes(6699)) expect(full).not.toContain(3071);
   });
   it("leaves a card alone without a listed swap and never doubles an item", async () => {
     const { slotSwaps } = await import("@/lib/champion-page");

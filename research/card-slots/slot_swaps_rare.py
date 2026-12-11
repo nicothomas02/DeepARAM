@@ -12,10 +12,22 @@ never follows a card without crit or on-hit items (the card's critFits), a repla
 type or none (defensive items), and one slot per
 replacement item, best simulator gain first.
 
-    python3 research/card-slots/slot_swaps_rare.py research/rare-items/rare-items-all-judged.json research/rare-items/aug-led.json
+Since Nico's verdicts on the first list (2026-12-11): an item that only pays off in some games goes in game, not on the
+card. research/rare-items/circumstances.py measures, from the owner archive (same-role players, against each
+champion's own), who buys each item: an augment that drives it (held by 15%+ of buyers at 4x+ the usual rate, z 5+,
+or the 40% augment-led share above) or an enemy team it answers (buyers face more enemy magic damage, z 3+ and +3
+pts or more; more enemy marksmen or tanks, z 3+). Such an item is not added to a card (Nami's Sword of Blossoming
+Dawn: Upgrade Sword of Blossoming Dawn and Ethereal Weapon; Banshee's Veil: enemy magic), and an old swap isn't dropped
+when the card item it would bring back is one of these (Irelia's Wit's End, vs magic damage). KEEP: card items Nico
+kept by name (Nami Moonstone Renewer, Xayah Bloodthirster).
+
+    python3 research/card-slots/slot_swaps_rare.py research/rare-items/rare-items-all-judged.json research/rare-items/aug-led.json research/rare-items/item-circumstances.json
 """
 import json, re, sys
-judged = json.load(open(sys.argv[1])); led = json.load(open(sys.argv[2]))
+judged = json.load(open(sys.argv[1])); led = json.load(open(sys.argv[2])); CIRC = json.load(open(sys.argv[3]))
+# Nico 2026-12-11: "Nami probably wants moonstone unless she gets upgrade sword of blossoming dawn and/or enchanting
+# shiv combo"; "Xayah probably doesn't want endless hunger over bt unless she has draw your sword and/or wod"
+KEEP = {"nami": {6617}, "xayah": {3072}}
 IDS = json.load(open("web/src/data/champion-ids.json"))
 SIMC = {c["id"].lower(): c for c in json.load(open("simulator/data/champions.json"))["champions"]}
 ROLE_OF = {c["champion_id"]: c.get("role") for c in SIMC.values()}
@@ -31,10 +43,26 @@ def dmg(i):
 path = "web/src/data/card-slot-swaps.json"
 cur = json.load(open(path))
 aug_led = lambda role, i: ((led.get(f"{role}:{i}") or {}).get("led_share") or 0) >= 0.4
-dropped = []
+DDC = json.load(open(sorted(glob.glob("web/public/assets/dd/*/data/en_US/champion.json"))[-1]))["data"]
+TAG = {int(v["key"]): v["tags"][0] for v in DDC.values()}
+def circ(cid, i):
+    return CIRC.get(f"{TAG.get(int(cid), '')}:{i % 10000}") or CIRC.get(f"All:{i % 10000}")
+def aug_driven(cid, i):
+    p = circ(cid, i)
+    return bool(p) and any(obs >= 0.15 * p["n"] and lift >= 4 and z >= 5 for _, _, obs, _, lift, z in p["augs"])
+def enemy_cond(cid, i):
+    p = circ(cid, i)
+    if not p: return None
+    z = lambda k: p[k][0] / p[k][1] if p[k][1] else 0
+    if z("emag") >= 3 and p["emag"][0] >= 0.03: return "vs magic damage"
+    if z("emark") >= 3: return "vs marksmen"
+    if z("etank") >= 3: return "vs tanks"
+    return None
+dropped = []; kept_old = []; conditional = []
 for c, m in list(cur["champions"].items()):
     for f, l in list(m.items()):
         if aug_led(ROLE_OF.get(int(c)), l):
+            if enemy_cond(c, int(f)): kept_old.append((c, int(f), l, enemy_cond(c, int(f)))); continue
             dropped.append((c, int(f), l)); del m[f]
     if not m: del cur["champions"][c]
 added = []
@@ -52,6 +80,9 @@ for alias, v in judged.items():
     for r in v["rare"]:
         if not (r["clear"] and r["sim"] is not None and r["sim"] >= 0.5 and not aug_led(role, r["id"])): continue
         f = r["rep_id"]
+        if f in KEEP.get(alias, ()): continue
+        why = ("augment" if aug_driven(cid, r["id"]) else None) or enemy_cond(cid, r["id"])
+        if why: conditional.append((alias, r["replaces"], r["item"], why)); continue
         if str(f) in have or f in UNSTACKED or (not support_card and roles(r["id"]) == {"support"}): continue
         if "crit" in roles(r["id"]) and not attack: continue  # the card's crit rule (champion-page critFits)
         # the card's damage type stays: a replacement deals the card's damage type or none (a defensive item); Riftmaker
@@ -62,7 +93,9 @@ for alias, v in judged.items():
     for f, r in sorted(best.items(), key=lambda x: -x[1]["sim"]):
         if r["id"] in used: continue
         used.add(r["id"]); cur["champions"].setdefault(cid, {})[str(f)] = r["id"]; added.append((alias, r))
-cur["about"] = cur["about"].split(" Since 2026-12-11")[0] + (" Since 2026-12-11 (Nico's card 'Swap when real + sim agree', research/card-slots/slot_swaps_rare.py): also rarer items (0.5%+ of games) whose real lead over the card item in their buy slot clears 1 pt + 2 SE and that the calibrated simulator puts +0.5 pts or more ahead; replacements whose buyers are augment-led (40%+ of the role's buyers hold an augment that drives the item) are left out, old ones included.")
+cur["about"] = cur["about"].split(" Since 2026-12-11")[0] + (" Since 2026-12-11 (Nico's card 'Swap when real + sim agree', research/card-slots/slot_swaps_rare.py): also rarer items (0.5%+ of games) whose real lead over the card item in their buy slot clears 1 pt + 2 SE and that the calibrated simulator puts +0.5 pts or more ahead; replacements whose buyers are augment-led (40%+ of the role's buyers hold an augment that drives the item) are left out, old ones included. Items that pay off only in some games (an augment drives them, or their buyers face a particular enemy team: research/rare-items/circumstances.py) stay in-game options, and Nico's kept card items (Nami Moonstone Renewer, Xayah Bloodthirster) stay.")
 json.dump(cur, open(path, "w"), indent=0)
 print(f"added {len(added)}, dropped {len(dropped)} augment-led; now {sum(len(m) for m in cur['champions'].values())} slots on {len(cur['champions'])} champions")
-json.dump(dict(added=[(a, r["replaces"], r["item"], r["gap"], r["sim"]) for a, r in added], dropped=dropped), open("/tmp/slot-swaps-rare-log.json", "w"), indent=1)
+json.dump(dict(added=[(a, r["replaces"], r["item"], r["gap"], r["sim"]) for a, r in added], dropped=dropped, kept_old=kept_old,
+               conditional=sorted(set(conditional))), open("/tmp/slot-swaps-rare-log.json", "w"), indent=1)
+print(f"kept {len(kept_old)} old swaps (card item answers an enemy); {len(set(conditional))} candidates left for in game")
