@@ -560,7 +560,7 @@ describe("build engine", () => {
     // the simulator's slot, counted after a Rod of Ages that firstBuys puts first (since 2026-12-11 Orianna's card opens
     // with Rod of Ages, a card slot swap over Luden's Echo: Nico's card "Swap when real + sim agree")
     const adLegs = ad.path.filter((x) => !(k.boots ?? []).includes(itemId(x.icon)!)).map((x) => itemId(x.icon) % 10000);
-    expect(adLegs.indexOf(3004) + 1).toBe(CONVERTER_TIMING["1205"].orianna["3004"].slot + (adLegs[0] === 6657 ? 1 : 0));
+    expect(adLegs.indexOf(3004) + 1).toBe(CONVERTER_TIMING["1205"].orianna["3004"].slot! + (adLegs[0] === 6657 ? 1 : 0));
     RULES.simConverterSlot.on = false;
     try {
       // without it, the holders-build-it-earlier check keeps both out (augmentItemsEarly, Nico 2026-11-28)
