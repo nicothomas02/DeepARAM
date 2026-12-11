@@ -53,6 +53,23 @@ export function pentakill(): PentakillRow[] {
   return (cache ??= read());
 }
 
+// One champion's Empower picks for the apps (Nico 2026-12-11: the app ranks the Empower cards and says which to take
+// at level 18): ability slot and DeepScore, best first, as on the Pentakill tab; level18 includes the ultimate.
+type EmpowerPick = { slot: string; score: number };
+let forApps: Map<string, { start: EmpowerPick[]; level18: EmpowerPick[] }> | null = null;
+export function pentakillForOverlay(champion: string) {
+  const map = (forApps ??= new Map(
+    pentakill().map((r) => [
+      r.champion,
+      {
+        start: r.startOptions.map((o) => ({ slot: o.slot, score: o.score })),
+        level18: r.level18Options.map((o) => ({ slot: o.slot, score: o.score })),
+      },
+    ]),
+  ));
+  return map.get(champion) ?? null;
+}
+
 function read(): PentakillRow[] {
   const data = aramhexLatest<Record<string, Record<string, [number, number]>>>("augments");
   if (!data) return [];

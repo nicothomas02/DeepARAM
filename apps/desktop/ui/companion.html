@@ -764,14 +764,29 @@
   }
   // Pandora's Box turns every augment you hold into a random Prismatic: the ones taken before it are gone, so plans
   // and rankings go by what is still held (Lulu 2026-12-07, game 5693736871: First-Aid Kit became Mystic Punch or
-  // Multishot, and the build kept planning for First-Aid Kit all game). The new ones aren't read yet.
+  // Multishot, and the build kept planning for First-Aid Kit all game). The new ones are named by hovering your HUD
+  // augments while dead or holding Tab (heldSlot, Nico 2026-12-11); Transmute's random augment the same way.
   const SWAPS_ALL = new Set([12317, 317]);
+  const DRAWS = new Set([1237, 237, 1238, 238, 1243, 243]);
+  /** HUD slot (pick order) -> the augment a tooltip read there named, this game. @type {Record<number, number>} */
+  let slotNamed = {};
   /** @param {number[]} ids */
   function held(ids) {
     let k = -1;
     ids.forEach((id, i) => { if (SWAPS_ALL.has(id)) k = i; });
-    return k < 0 ? ids : ids.slice(k);
+    // slots up to Pandora's Box hold what a hover named (or nothing known); Transmute's slot its named augment
+    const out = ids.flatMap((id, i) => (slotNamed[i] && (i <= k || DRAWS.has(id)) ? [slotNamed[i]] : i < k ? [] : [id]));
+    // Transmute: Chaos's second augment (or any slot past the picks) shows up as an extra slot
+    for (const [i, id] of Object.entries(slotNamed)) if (Number(i) >= ids.length && !out.includes(id)) out.push(id);
+    return out;
   }
+  // A tooltip read on HUD slot `slot` named its augment (ingame.rs, once a random-draw augment is held).
+  window.heldSlot = (slot, id) => {
+    if (!game || slotNamed[slot] === id) return;
+    slotNamed = { ...slotNamed, [slot]: id };
+    renderAugments();
+    renderItems();
+  };
   /** @param {CompGame} g @param {number[]} ids */
   function setTaken(g, ids) {
     const had = getTaken(g);
@@ -836,6 +851,13 @@
   /** @type {Record<string, string>} */
   let allNames = {};
   fetch(`${SITE}/data/game-names.json`).then((r) => r.json()).then((j) => { allNames = j?.augments ?? {}; }).catch(() => {});
+  const EMPOWER_IDS = [3170, 3171, 3172, 3173];
+  const SLOT_ORDER = ["Q", "W", "E", "R"];
+  /** This champion's Empower picks from the overlay feed (app/data/overlay.json pentakill), or null. */
+  const empowerRow = async () => {
+    const b = await loadBuilds();
+    return game ? /** @type {any} */ (b?.champions?.find((c) => c.id.toLowerCase() === /** @type {CompGame} */ (game).champ.toLowerCase()))?.pentakill ?? null : null;
+  };
 
   // DeepScore tier, as on the site: 50 is average, S from 70, A 59, B 44, C 32, D below.
   /** @param {number} x */
@@ -1087,6 +1109,21 @@
     const taken = getTaken(game);
     /** @param {number} id */
     const name = (id) => d.augments[id]?.[0] ?? PENTA[id] ?? allNames[id] ?? `#${id}`;
+    // Pentakill's Empower cards on offer (Nico 2026-12-11: the app hadn't ranked them): best first by the Pentakill
+    // tab's DeepScore for this champion (real Pentakill games, AramHex), the start list before level 18 and the level 18
+    // list (the ultimate allowed) after; an ability already Empowered is left out. Highlight only.
+    const empOffer = offer.filter((id) => EMPOWER_IDS.includes(id) && !taken.includes(id));
+    if (empOffer.length >= 2) {
+      const pk = /** @type {any} */ (await empowerRow());
+      const lvl18 = (game.level ?? 1) >= 18;
+      /** @type {{ slot: string, score: number }[]} */
+      const opts = (lvl18 ? pk?.level18 : pk?.start) ?? [];
+      const rows = empOffer.map((id) => ({ id, o: opts.find((x) => EMPOWER_IDS[SLOT_ORDER.indexOf(x.slot)] === id) }))
+        .sort((a, b) => (b.o?.score ?? -1) - (a.o?.score ?? -1));
+      if (rows.length) appCall = rows[0].id;
+      box.innerHTML = `<div class="rank"><div class="rankh" title="Empower picks best first: DeepScore from real Pentakill games on this champion (${lvl18 ? "level 18 pick, the ultimate allowed" : "start pick"}). Correlated, not causal.">Empower, best first</div><ol>${rows.map((r, j) => `<li class="rk${j ? "" : " top"}"><b>${j + 1}</b><span class="nm">${esc(PENTA[r.id] ?? String(r.id))}</span>${j ? "" : `<em class="tg pl">Take</em>`}${r.o ? `<span class="ds ${tierCls(r.o.score)}">${r.o.score}</span>` : `<span class="ds" title="Too few Pentakill games with it">–</span>`}</li>`).join("")}</ol></div>`;
+      return;
+    }
     const tier = offer.length ? d.augments[offer[0]]?.[1] : undefined;
     const ranked = rankAugments(d, ck, taken, tier);
     // An offer on screen: its augments side by side in ranking order (highlighted, never picked for you). The rest of
@@ -1696,6 +1733,19 @@
       // slotFirst: Weapon of Destiny, King Me and Ornn upgrade the first Legendary in slots 1-6.
       // masterworkOrder (Ornn, levels 13-17): teammates in the order to forge their Masterwork for (projected)
       p.masterworkOrder?.length ? `<div class="cue blue" title="${esc(`Masterwork order: ${p.masterworkOrder.map((r) => `${r.champ} (${r.item.name})`).join(" > ")}. Biggest simulated gain from +1,000 gold of the slot-1 item's stats first (projected).`)}">${ico("up")} ${p.masterworkOrder.map((r) => `<img class="ii" src="${SITE}/icons/champions/${esc(r.champ)}.webp" alt="" data-drop><img class="ii" src="${src(r.item.icon ?? "")}" alt="" data-drop>`).join(" › ")}</div>` : "",
+      // Pentakill heads-up (Nico 2026-12-11): the second Empower opens at level 18 (the ultimate allowed); from level 16
+      // the best one you don't hold yet, so the pick is ready when the cards come.
+      (() => {
+        const pk = /** @type {any} */ (champ)?.pentakill;
+        const lv = game.level ?? 1;
+        if (game.headliner !== "Pentakill" || !pk || lv < 16 || lv >= 18) return "";
+        const held = getTaken(game).filter((id) => EMPOWER_IDS.includes(id));
+        if (held.length >= 2) return "";
+        const best = (pk.level18 ?? []).find((/** @type {{ slot: string }} */ o) => !held.includes(EMPOWER_IDS[SLOT_ORDER.indexOf(o.slot)]));
+        if (!best) return "";
+        const id = EMPOWER_IDS[SLOT_ORDER.indexOf(best.slot)];
+        return `<div class="cue blue" title="${esc(`Pentakill: your second Empower comes at level 18. Best for ${champ?.name ?? "this champion"} from real Pentakill games: ${PENTA[id]} (DeepScore ${best.score}).`)}">${ico("up")} At 18: <span class="key inl">${esc(PENTA[id] ?? best.slot)}</span></div>`;
+      })(),
       p.slotCue ? `<div class="cue blue" title="${esc(`${p.slotCue.why}${p.slotCue.estimated ? " (estimated pick)" : ""}`)}">${p.slotCue.item.icon ? `<img class="ii" src="${src(p.slotCue.item.icon)}" alt="" data-drop>` : ""} → slot 1</div>` : "",
     ].filter(Boolean);
     // One top action, then at most two cues ranked by importance, the rest on hover (Nico 2026-12-06, "Both" on
@@ -2079,7 +2129,7 @@
     viewNow = "over";
     game = null;
     stickersOn = {}; stickerPts = {};
-    takenNow = null; planSkills = null; planSkillsKey = "";
+    takenNow = null; planSkills = null; planSkillsKey = ""; slotNamed = {}; bestOpen = true;
     resetTrack();
     offer = [];
     closedAt = null;
@@ -2109,7 +2159,7 @@
   window.showReview = ({ points, turns, ffFrom, result }) => {
     viewNow = "over";
     game = null;
-    takenNow = null; planSkills = null; planSkillsKey = "";
+    takenNow = null; planSkills = null; planSkillsKey = ""; slotNamed = {}; bestOpen = true;
     // A section shows only when it has something in it (PC app 1.26.24): no chart, no surrender call, without a trace.
     const traced = (points ?? []).length >= 2;
     turns = turns ?? [];

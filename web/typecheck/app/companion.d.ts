@@ -393,6 +393,7 @@ interface Window {
   showStickers: (m: Record<string, string> | null) => void;
   autoTaken: (id: number) => void;
   hudTaken: (id: number, replaced: number | null) => void;
+  heldSlot: (slot: number, id: number) => void;
   companionState: () => Record<string, unknown>;
   applyPrefs: (p: CompPrefs) => void;
   showOver: () => void;

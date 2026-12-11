@@ -22,8 +22,12 @@ pub struct Line {
 }
 
 /// Augment names for matching, from /data/augment-picks.json ("augments": {id: [name, rarity]}).
+/// Pentakill's Empower cards (client ids 3170-3173) aren't in that list: their titles are the band words alone
+/// (NicoPC captures 2026-12-11, saved as unread "partial" screens at levels 3 and 18).
+const EMPOWER_CARDS: [(i64, &str); 4] = [(3170, "heavy"), (3171, "power"), (3172, "thrash"), (3173, "doom")];
+
 pub fn names_from(picks: &Value) -> Vec<(i64, String)> {
-    picks
+    let mut names: Vec<(i64, String)> = picks
         .get("augments")
         .and_then(Value::as_object)
         .map(|o| {
@@ -32,7 +36,15 @@ pub fn names_from(picks: &Value) -> Vec<(i64, String)> {
                 .filter(|(_, n): &(i64, String)| n.len() >= 3)
                 .collect()
         })
-        .unwrap_or_default()
+        .unwrap_or_default();
+    if !names.is_empty() {
+        for (id, n) in EMPOWER_CARDS {
+            if !names.iter().any(|(i, _)| *i == id) {
+                names.push((id, n.to_string()));
+            }
+        }
+    }
+    names
 }
 
 /// Every other Mayhem augment's name (deeparam.com/data/game-names.json), so a card with no stats yet is still read as a
@@ -860,6 +872,13 @@ mod tests {
             "1100": ["Ethereal Weapon", "gold"],
             "1101": ["Mystic Punch", "gold"],
         }}))
+    }
+
+    #[test]
+    fn pentakill_empower_cards_read_as_their_ids() {
+        // NicoPC 2026-12-11: Empower screens at levels 3 and 18 were saved unread ("partial")
+        let lines = [line("HEAVY", 600.0, 450.0), line("POWER", 900.0, 450.0), line("THRASH", 1200.0, 450.0)];
+        assert_eq!(match_offer(&lines, &names()), vec![3170, 3171, 3172]);
     }
 
     #[test]
