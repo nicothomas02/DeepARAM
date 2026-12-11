@@ -539,10 +539,8 @@
   },
   "W": {
    "onhit_every": 1,
-   "hit_mults": {
-    "TotalHealthDamage": 0.5
-   },
-   "why": "Bio-Arcane Barrage is an on-hit %max HP buff for 8s (~50% uptime), not one hit per cast"
+   "why": "Bio-Arcane Barrage is an on-hit %max HP buff for 8 s (Duration) every 17 s cooldown, not one hit per cast: its hits count for 8 / cooldown of the time (47% with no haste, more with ability haste on W such as Bread and Jam; was a fixed 50%)",
+   "uptime": 8
   },
   "Q": {
    "debuff": {
@@ -688,7 +686,7 @@
     "PassiveDamage": 0,
     "ActiveDamage": 2
    },
-   "why": "The cast deals the active pulse; the passive zap is only on attacks while R is off cooldown"
+   "why": "The cast deals the active pulse; the passive zaps (basic attacks while R is ready) are the champion passive in passives.json"
   },
   "W": {
    "buff": {
@@ -1879,7 +1877,7 @@
   },
   "R": {
    "cooldown": 60,
-   "why": "Endless Banquet passive: every on-hit against the marked target deals 6 (+3% bonus AD) true damage (rank 3) times the number of hits on it so far (stacking infinitely, the mark lasts 5s); the Void Coral active (needs a takedown) and its explosion are left out; no self-heal",
+   "why": "Endless Banquet passive: every on-hit against the marked target deals 6 (+3% bonus AD) true damage (rank 3) times the number of hits on it so far (stacking infinitely, the mark lasts 5s); the Void Coral active (needs a takedown) and its explosion are left out; no self-heal; the Void Coral active counts as an ultimate cast at her first takedown once the 60 s cooldown is up, so augments on casting R act (its true form and explosion are still left out)",
    "heal": null,
    "onhit_every": 1,
    "ramp": 5,
@@ -1895,7 +1893,8 @@
      "per_second": false,
      "alt": false
     }
-   ]
+   ],
+   "takedown_cast": true
   },
   "Q": {
    "cooldown": 2.4,
@@ -2318,7 +2317,7 @@
    "geometry": {
     "radius": 550
    },
-   "why": "Slicing Maelstrom storm radius is 550, not 210; Slicing Maelstrom hits every 0.5s for 3s (6 hits), each 10% stronger than the last: 1+1.1+...+1.5 = 7.5 times the per-hit number; Slicing Maelstrom: 75 Armor and Magic Resist for 3 s at rank 3 (KennenRDefenses, KennenRDuration)",
+   "why": "Slicing Maelstrom storm radius is 550, not 210; Slicing Maelstrom hits every 0.5s for 3s (6 hits), each 10% stronger than the last: 1+1.1+...+1.5 = 7.5 times the per-hit number; Slicing Maelstrom: 75 Armor and Magic Resist for 3 s at rank 3 (KennenRDefenses, KennenRDuration); each of the 6 bolts puts a Mark of the Storm on the enemies it hits (League wiki)",
    "hit_mults": {
     "PerTickDamageCalculated": 7.5
    },
@@ -2326,7 +2325,8 @@
     "duration": "KennenRDuration",
     "armor": 75,
     "mr": 75
-   }
+   },
+   "marks": 6
   },
   "W": {
    "hits": [
@@ -2696,8 +2696,9 @@
  },
  "Quinn": {
   "R": {
-   "skip": true,
-   "why": "Behind Enemy Lines is a 2s out-of-combat transform, not a 3s-cooldown damage spell"
+   "once": true,
+   "cast_time": 0,
+   "why": "Behind Enemy Lines is a 2 s out-of-combat channel to fly into a fight; Skystrike (its Damage, around her) lands as she arrives. Cast once a fight as it opens, with no cast time (the channel is done before the fight). Was skipped, so augments on casting R never fired"
   },
   "E": {
    "cc": {
@@ -2853,7 +2854,7 @@
   },
   "R": {
    "skip": true,
-   "why": "Stand United only shields an allied champion; does nothing in a 1v1"
+   "why": "Stand United only shields an allied champion and channels 3 s to reach them. Tried casting it once its cooldown is up (12-11): Shen's damage share on past games moved further from real (14.7% -> 13.4%, real 17.2%), so it stays skipped until the channel's real cost in fights is known"
   }
  },
  "Singed": {
@@ -3190,13 +3191,14 @@
     "MinDamageTooltip"
    ],
    "lock": 1.0,
-   "why": "Tides of Blood: min and max charge are alternatives; model the standard full 1s charge; Tides of Blood releases a nova of 15 blood bolts around Vladimir, 600 range each, hitting every enemy around him once (League wiki); the bolt width (mLineWidth) made the parser read a single 40-wide line",
+   "why": "Tides of Blood: min and max charge are alternatives; model the standard full 1s charge; Tides of Blood releases a nova of 15 blood bolts around Vladimir, 600 range each, hitting every enemy around him once (League wiki); the bolt width (mLineWidth) made the parser read a single 40-wide line; while charging he can still cast his other abilities (Transfusion mid-charge), only his attacks wait (lock_casts). Bug hunt 12-11: the lock held Q back, so more haste lowered his damage",
    "geometry": {
     "shape": "circle",
     "range": 0,
     "radius": 600,
     "on_self": true
-   }
+   },
+   "lock_casts": true
   },
   "R": {
    "debuff": {
@@ -3725,7 +3727,7 @@
    "hit_mults": {
     "TotalDamage": 1.25
    },
-   "why": "Arise! summons a soldier (no damage of its own); Azir's attacks near soldiers become soldier stabs for the W damage instead of his physical attack, applying on-hit at 50% (OnHitMultiplier; kit effects attack_ad_mult 0, attack_onhit_mult 0.5). Two soldiers are usually up (2 charges, 10 s each): the second stab on the same target adds 25% (SubsequentDamageMod) Replay only (no numbers change): Sand Soldiers rise for 10 s, 2 stocked and one back per recharge (the cooldown), within 525 of Azir; a stab comes from one within 375 of the target, and one farther than 660 from Azir crumbles (League wiki, Arise!).",
+   "why": "Arise! summons a soldier (no damage of its own); Azir's attacks near soldiers become soldier stabs for the W damage instead of his physical attack, applying on-hit at 50% (OnHitMultiplier; kit effects attack_ad_mult 0, attack_onhit_mult 0.5). Two soldiers are usually up (2 charges, 10 s each): the second stab on the same target adds 25% (SubsequentDamageMod) Replay only (no numbers change): Sand Soldiers rise for 10 s, 2 stocked and one back per recharge (the cooldown), within 525 of Azir; a stab comes from one within 375 of the target, and one farther than 660 from Azir crumbles (League wiki, Arise!). Its 2 stocked soldiers are already counted, so no extra charges (ammo 1).",
    "soldiers": {
     "model": "azirsoldier",
     "stay": 10,
@@ -3733,7 +3735,8 @@
     "range": 525,
     "reach": 375,
     "tether": 660
-   }
+   },
+   "ammo": 1
   },
   "Q": {
    "moves_soldiers": true,
@@ -3843,7 +3846,8 @@
    },
    "cooldown": 20,
    "attack_cdr": 2,
-   "why": "Missile Barrage: every third missile is the big one (double damage), so 4/3 of the small one on average; a charge recharges in 20s, cut by 2s per attack on a champion, so missiles come as fast as Corki attacks"
+   "why": "Missile Barrage: every third missile is the big one (double damage), so 4/3 of the small one on average; a charge recharges in 20s, cut by 2s per attack on a champion, so missiles come as fast as Corki attacks. Its stored missiles are already in that rate, so no extra charges at the fight's start (ammo 1)",
+   "ammo": 1
   },
   "E": {
    "debuff": {
@@ -3969,6 +3973,13 @@
     "duration": 4
    },
    "why": "Indestructible stores 45% of the damage he deals and 7.5% of the damage he takes as a shield, up to 30% of his max Health, which is full again well inside its 8 s cooldown in a fight; the shield decays over 4 s, so about 20% of max Health is counted. The parser read only the 5% floor"
+  },
+  "E": {
+   "cc": {
+    "type": "knockup",
+    "duration": 0.75
+   },
+   "why": "Death's Grasp pulls the enemies it hits (a displacement: the game tags it Trait_ImmobilizingCCSpell; its buff MordekaiserEPull reads \"This unit is being displaced\"); the tooltip has no status tag, so the parser missed it. ASSUMPTION: 0.75 s, the builder's default for a pull with no duration (the game files give none)"
   }
  },
  "Lillia": {
