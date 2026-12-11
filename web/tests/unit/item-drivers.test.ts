@@ -3,6 +3,7 @@ import { CORR_MAX_PICK, CORR_MIN_LIFT, DRIVER_LABEL, driverItem, itemDrivers, MA
 import drivers from "@/data/item-drivers.json";
 import { championPage } from "@/lib/champion-page";
 import pools from "../../../simulator/data/augment_pools.json";
+import simAugs from "../../../simulator/data/augments.json";
 
 // Why players buy a situational item (data/item-drivers.json, Nico 2026-12-06): held augments from the champion's
 // live pool and enemy or ally lineups, strongest first, correlation not cause.
@@ -71,7 +72,10 @@ describe("item drivers", () => {
     const p = championPage("Yunara")!;
     const pool = p.augments.map((x) => x.id);
     const live = (pools as { pools: Record<string, string[]> }).pools["804"];
-    expect(pool.length).toBe(live.length);
+    // the simulator's live pool is her page's augments that it models (build_augment_pools.py): on a new patch's
+    // carry-over days the page also lists new augments the simulator's live data doesn't have yet (16.24: Surge Field)
+    const modeled = new Set(Object.values((simAugs as { augments: Record<string, { id: number }> }).augments).map((a) => a.id));
+    expect(pool.filter((id) => modeled.has(id)).length).toBe(live.length);
     expect(pool).not.toContain(2133);
     expect(pool).not.toContain(1379); // Upgrade Sword of the Blossoming Dawn
     expect(live).not.toContain("upgrade_sword_of_blossoming_dawn");

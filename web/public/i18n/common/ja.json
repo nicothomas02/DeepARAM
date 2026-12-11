@@ -213,7 +213,7 @@
  "See all champions →": "すべてのチャンピオンを見る →",
  "{ds} DeepScore · {wr} win · {pr} pick": "{ds} DeepScore · 勝率{wr} · ピック率{pr}",
  "This page doesn't exist.": "このページは存在しません。",
- "It may have moved, or the link has a typo. Search with / or ⌘K, or try one of these.": "移動したか、リンクに誤字がある可能性があります。/ または ⌘K で検索するか、次のいずれかをお試しください。",
+ "It may have moved, or the link has a typo. Search with / or {key}, or try one of these.": "移動したか、リンクに誤字がある可能性があります。/ または {key} で検索するか、次のいずれかをお試しください。",
  "Did you mean": "もしかして",
  "Stats over": "統計の期間",
  "Last patch": "前のパッチ",

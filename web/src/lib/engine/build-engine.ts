@@ -46,9 +46,10 @@ import dctcStrengthData from "../../data/dctc-strength.json";
 import BUY_SLOT_DATA from "../../data/item-buy-slot.json";
 const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
+import realLeadData from "../../data/item-real-lead.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.100";
+export const ENGINE_VERSION = "1.4.101";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -179,6 +180,7 @@ export const RULES: Record<string, Rule> = {
   weakBestNow: { source: "assumption", on: true, why: "rerollOrder holds the best card's reroll until the other cards have used theirs, so on a weak screen the best card shows Take first and Reroll only at the end. When the best card sits below this champion's average draw at its tier by the minimum gain (rerollMinGain) after its burn (rerollBurn), it says Reroll at once: judged by the score gap to the pool, not by rank. Not on the last screen. Replay of Nico's 38 games (Dec 7-10, 132 screens): the app called the weak best card's reroll at the end on 14 of 18 screens under 50 DeepScore; Nico took a weak best card before rerolling the others once. Nico approved 2026-12-10 ('gamble the best card sooner', 'value each augment's score rather than ranking'). Estimated." },
   rerollAll: { source: "game data", on: true, why: "Every card you won't take gets Reroll: each card can be rerolled once (wiki) and you keep the best card either way, so a reroll of any other card can only help this screen (expected best of the screen never drops; rerollBurn charges what the drawn card burns from later screens). The best card gets Reroll only when the average reroll at its rarity beats it by the minimum gain, else Take. Nico 2026-11-27: use all rerolls possible unless rerolling a good augment is estimated to be worse." },
   pairCritFit: { source: "data", on: true, why: "A crit item from a measured augment -> item pattern (augmentItems: Jeweled Gauntlet -> Infinity Edge) needs the crit style among the champion's own buys (critShare at least 3%, kitFit's crit bar), unless ADAPt turns its AD into AP. The patterns are pooled over all champions of a damage kind: 50% of 'mixed' Jeweled Gauntlet holders build Infinity Edge, which put it in the path of 20 champions whose players almost never buy crit (Braum, Leona, Thresh, Taric, Lulu, Shen, Poppy...); in the archive 2 of 19 Gauntlet holders on those champions built it (59% on champions with 10%+ crit buys). 2026-12-07, Nico's Jeweled Gauntlet question." },
+  dataVeto: { source: "data", on: true, why: "Real data first (Nico 2026-12-10: 'prioritize data until the simulator's gap closes more'). A counter or kit swap (not an augment's: those hang on the augment held, which the champion's overall win rates can't see) gives way when the champion's own real games clearly favour the planned item it would replace: its real win lead (AramHex, shrunk by games, plus the item's measured selection offset, because counters are bought into harder games; web/src/data/item-real-lead.json from research/calibration/real_lead.py) beats the swap's by more than DATA_VETO_MARGIN points plus twice their combined standard error. Items under 300 games on the champion have no say (the swap stands). Nico's Katarina game 2026-12-08: 'Vs high health' put Lord Dominik's (-5.0 on Katarina) in Terminus's place (+2.3)." },
   swapsInPath: { source: "data", on: true, why: "A swap goes into the path itself, so Next and the parts to buy follow it: the item it clashes or substitutes with (or the last open one) drops out, and the swap takes the legendary slot its buyers usually buy it in (median slot, all champions, 30+ buyers in the archive's purchase timelines, all ten players), the items between it and the dropped one shifting a place. Already past that slot, it is the next buy. Nico asked for it 2026-11-28 (replace in the path, or push the rest back, whichever the reason supports)." },
   swapOwnAugment: { source: "data", on: true, why: "swapKeepsPulled keeps an open item another augment you took calls for; the swap's own augment calling for it counts only when that item is a confirmed pair of the augment (data/augment-items.json) that more holders follow than the swap, or an augment's weaker item blocks its strongest one. Practice game self-play 2026-11-30: Leona, Shen and Rell with Armored Impact kept Jak'Sho (one of Armored Impact's lean-in items) and Thornmail (its confirmed pair, 64% of holders vs 30%) stayed an option in 129 of 319 moments; Nico 2026-11-29: \"Armored impact makes sense with thornmail\"." },
   swapKeepsPulled: { source: "data", on: true, why: "An augment's swap that clashes or substitutes with nothing takes the last open slot whose item no other augment you took calls for (augment pairs, quests, converters, archive pulls); with none, it stays an option. Real replay 2026-11-28: Shen with Armored Impact lost Thornmail to an estimated Jak'Sho swap." },
@@ -2146,6 +2148,30 @@ export function enemyStats(enemies: Enemy[], level = 18): { got: number[]; usual
 
 const PEN_DATA = penBreakpointData as unknown as { typical: { mr: number[]; armor: number[] }; champions: Record<string, Record<string, (number | null)[]>> };
 const PEN_BP = PEN_DATA.champions;
+/** dataVeto: the champion's real win lead per item (item-real-lead.json), [lead pts, se] by base item id. */
+const REAL_LEAD = realLeadData as unknown as { keys: Record<string, string>; champions: Record<string, Record<string, [number, number]>> };
+/** Points by which the planned item's real lead must beat a counter swap's, past twice their combined error. */
+export const DATA_VETO_MARGIN = 1;
+/** One item score for every item decision (Nico 2026-12-10: data first; breakpoints and augments on top), in win-rate
+ *  points: the champion's own real lead (item-real-lead.json) plus, later, the augment shift and the simulator's
+ *  situation gain (zero until their data files exist). null when the item has under 300 games on the champion. */
+export type ItemScore = { score: number; se: number };
+export function itemScore(champ: string, id: number): ItemScore | null {
+  const row = REAL_LEAD.champions[REAL_LEAD.keys[champKey(champ)] ?? ""];
+  const r = row?.[String(ownedId(id))];
+  return r ? { score: r[0], se: r[1] } : null;
+}
+/** True when `a` clearly beats `b` on itemScore: by more than DATA_VETO_MARGIN plus twice their combined error. */
+export function scoreBeats(champ: string, a: number, b: number): boolean {
+  const x = itemScore(champ, a), y = itemScore(champ, b);
+  if (!x || !y) return false;
+  return x.score - y.score > DATA_VETO_MARGIN + 2 * Math.sqrt(x.se * x.se + y.se * y.se);
+}
+/** dataVeto: true when the champion's own real games clearly favour `planned` over the swap `id` (rule text). */
+export function dataVeto(champ: string, id: number, planned: number): boolean {
+  return RULES.dataVeto.on && scoreBeats(champ, planned, id);
+}
+
 /** Which enemy resist each penetration or shred item answers (pen-breakpoints.json). */
 const PEN_STAT: Record<number, 1 | 2> = { 3135: 2, 3137: 2, 8010: 2, 3036: 1, 3033: 1, 6694: 1, 3302: 1, 3071: 1 };
 /** Every item id the breakpoint rules name (tests/unit/breakpoint-items-live.test.ts: only items you can buy on the live
@@ -3474,6 +3500,8 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     if (bootsLoss) { applied("bootsTradeoff"); bootsHeld = 1; }
     if (!bootsLoss && (it.aug || it.proven || it.kit) && swaps.length + bootsHeld < 2) {
       const r = target(id, claimed, !!it.aug && !it.proven && !it.kit, (it as Situational).augments ?? []);
+      // dataVeto: a counter or kit swap gives way where the champion's own real games clearly favour what it replaces
+      if (!it.aug && r && dataVeto(game.champ, id, itemId(r.icon))) { applied("dataVeto"); continue; }
       if (r) claimed.add(r);
       swaps.push({ item: it, replaces: r, at: r ? rest.indexOf(r) : -1, why: it.why, kind: it.aug ? "augment" : it.proven ? "proven" : "kit", label: situationLabel(it.when) });
       if (it.proven) applied("provenCounters");
