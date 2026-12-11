@@ -1,32 +1,25 @@
 {
   "meta": {
     "mode": "ARAM: Mayhem",
-    "label": "Patch 26.24",
-    "dataAsOf": "2026-12-07",
+    "label": "Patch 27.1",
+    "dataAsOf": "2026-12-11",
     "caveat": "PBE content can change before release.",
     "augmentPool": {
-      "live": 243,
+      "live": 244,
       "pbe": 244
     },
     "augmentCounts": {
-      "added": 1,
+      "added": 0,
       "removed": 0
     },
     "chinaPoolChanged": false,
     "notes": [
-      "Live is patch 26.23. This page lists what patch 26.24 changes.",
-      "Update 2026-11-18: patch 26.23 is live, so its changes left this page. The first patch 26.24 test build changes no Mayhem augments, Headliners or items. Akshan's Q scales more with AD (70% → 80%), and Goliath gets an extra effect for clones.",
-      "Update 2026-11-20 (patch 26.24): Surge Field returns to the augment pool.",
-      "Update 2026-11-21 (patch 26.24): Biggest Snowball Ever now starts small and slow, grows as it flies, and gains a stun and a knockback.",
-      "Update 2026-11-24 (patch 26.24): Biggest Snowball Ever's stun goes up to 1 second, its damage now grows with distance, and it no longer slows or knocks up. Surge Field's Ability Haste now applies to basic abilities only, and you can recast it to teleport back to the zone.",
-      "Update 2026-11-25 (patch 26.24): Biggest Snowball Ever's changes were undone, so it works the same as on live again.",
-      "Update 2026-12-03 (patch 26.24): six Mayhem augments change. Hands off the Talent, Brass Blast and Upgrade Sundered Sky get stronger; Titan's Resolve needs 8 stacks per level instead of 7; Big Shot trades bonus Attack Damage percent for flat Attack Damage; Take'em Down Down Down's burst now grows with level. Ultra Hydra's active hits for less, Iceborn Gauntlet gains Ability Haste, and 17 champions get balance changes.",
-      "Update 2026-12-04 (patch 26.24): a new test build reverts Akshan's Q change, so its Attack Damage ratio stays at 70%. Mayhem augments, Headliners and items are unchanged.",
-      "Ability values are listed for ranks 1-5 (basic abilities) or 1-3 (ultimates)."
+      "Live is patch 26.24. This page lists what patch 27.1 changes.",
+      "Update 2026-12-11: patch 26.24 is live, so its changes left this page. The first patch 27.1 test build starts the new season: it changes no Mayhem augments or Headliners, reworks several items, and gives many fighters more Health, Attack Damage, Armor or Magic Resist as they level. Four new items (Lifebloom Crown, Gravescourge, Fatetaker and Hextech Revolver) are in the test build, but the Mayhem shop doesn't list them yet."
     ],
     "builds": {
-      "pbe": "16.24.8447084",
-      "live": "16.23.8418428"
+      "pbe": "17.1.8470040",
+      "live": "16.24.8469498"
     }
   },
   "fame": {
@@ -43,102 +36,26 @@
     }
   },
   "augments": {
-    "added": [
-      {
-        "name": "Surge Field",
-        "tier": "prismatic",
-        "description": "Gain the Surge Field summoner spell. Casting it creates a zone for 10 seconds: while in it, you gain 40% Movement Speed and 150 Ability Haste for basic abilities, and fire missiles at enemies that deal 30% of the damage you deal. Recast it to teleport back to the zone.",
-        "icon": "/assets/augments/pbe/surgefield_large.png"
-      }
-    ],
+    "added": [],
     "removed": [],
-    "changed": [
-      {
-        "name": "Hands off the Talent",
-        "changes": [
-          {
-            "stat": "Bonus damage on long-range attacks",
-            "live": "15% bonus Attack Damage",
-            "pbe": "22% bonus Attack Damage"
-          }
-        ],
-        "direction": "buff",
-        "tier": "silver",
-        "icon": "/assets/augments/pbe/bonk_large.png"
-      },
-      {
-        "name": "Brass Blast",
-        "changes": [
-          {
-            "stat": "Damage at full charge",
-            "live": "200 to 600 (by level) + 115% bonus Attack Damage + 80% Ability Power",
-            "pbe": "200 to 700 (by level) + 125% bonus Attack Damage + 90% Ability Power"
-          },
-          {
-            "stat": "Damage at minimum charge",
-            "live": "120 to 140 (by level) + 70% bonus Attack Damage + 50% Ability Power",
-            "pbe": "90 to 160 (by level) + 80% bonus Attack Damage + 60% Ability Power"
-          }
-        ],
-        "direction": "buff",
-        "tier": "gold",
-        "icon": "/assets/augments/pbe/camo_large.png"
-      },
-      {
-        "name": "Upgrade Sundered Sky",
-        "changes": [
-          {
-            "stat": "Healing from missing Health",
-            "live": "9%",
-            "pbe": "15%"
-          }
-        ],
-        "direction": "buff",
-        "tier": "gold",
-        "icon": "/assets/augments/pbe/upgradeie_large.png"
-      },
-      {
-        "name": "Titan's Resolve",
-        "changes": [
-          {
-            "stat": "Stacks needed per level",
-            "live": "7",
-            "pbe": "8"
-          }
-        ],
-        "direction": "nerf",
-        "tier": "prismatic",
-        "icon": "/assets/augments/pbe/iamthejuggernaut_large.png"
-      },
-      {
-        "name": "Big Shot",
-        "changes": [
-          {
-            "stat": "Bonus Attack Damage",
-            "live": "25% more bonus Attack Damage",
-            "pbe": "10% more bonus Attack Damage + 40 Attack Damage"
-          }
-        ],
-        "direction": "mixed",
-        "tier": "prismatic",
-        "icon": "/assets/augments/pbe/bigshot_large.png"
-      },
-      {
-        "name": "Take'em Down Down Down",
-        "changes": [
-          {
-            "stat": "Burst at 5 stacks",
-            "live": "17% of the target's missing Health",
-            "pbe": "75 to 275 (by level) + 10% of the target's missing Health"
-          }
-        ],
-        "direction": "mixed",
-        "tier": "gold",
-        "icon": "/assets/augments/pbe/takeemdowndowndown_large.png"
-      }
-    ]
+    "changed": []
   },
-  "championOverrides": [],
+  "championOverrides": [
+    {
+      "champion": "Zoe",
+      "ability": "W",
+      "live": "15/25/35/45/55 base damage per shard",
+      "pbe": "20/35/50/65/80 base damage per shard",
+      "note": "Mayhem only. Regular games are unchanged."
+    },
+    {
+      "champion": "Zoe",
+      "ability": "Passive",
+      "live": "20% Ability Power ratio",
+      "pbe": "40% Ability Power ratio",
+      "note": "Mayhem only. Regular games are unchanged."
+    }
+  ],
   "headliners": {
     "summary": "No new Headliners on the test server yet.",
     "list": []
@@ -147,125 +64,160 @@
     "summary": "Base-game champion changes on the test server. They also apply in Mayhem.",
     "list": [
       {
-        "champion": "Akshan",
+        "champion": "Aatrox",
         "changes": [
-          "E damage per shot 8/16/24/32/40 → 12/21/30/39/48",
-          "E on-hit ratio 25% → 30%"
+          "Health per level 114 → 119",
+          "Attack Damage per level 5 → 5.1"
         ]
       },
       {
-        "champion": "Briar",
+        "champion": "Cho'Gath",
         "changes": [
-          "Q damage ratio 80% → 60%",
-          "E wall-hit damage 140/215/290/365/440 → 120/185/250/315/380",
-          "E wall-hit damage ratio 240% → 200%"
+          "Health per level 94 → 99",
+          "Attack Damage per level 4.2 → 4.3"
         ]
       },
       {
         "champion": "Darius",
         "changes": [
-          "Passive bleed per stack bonus AD ratio 30% → 25%"
+          "Passive bonus Attack Damage at level 1: 30 → 25",
+          "Passive bonus Attack Damage now also grows with 4% bonus Health"
         ]
       },
       {
-        "champion": "Ekko",
+        "champion": "Dr. Mundo",
         "changes": [
-          "Mana per level 70 → 60",
-          "Base health regen 1.8 → 1.6"
+          "Health per level 103 → 108",
+          "Attack Damage per level 2.5 → 2.6"
         ]
       },
       {
-        "champion": "Ivern",
+        "champion": "Fiora",
         "changes": [
-          "Q AP ratio 70% → 80%",
-          "W bonus damage 20/27.5/35/42.5/50 → 20/30/40/50/60",
-          "W AP ratio 20% → 30%",
-          "E shield 75/115/155/195/235 → 75/110/145/180/215",
-          "E shield AP ratio 50% → 60%"
+          "Armor per level 4.7 → 5.0",
+          "Magic Resist per level 2.05 → 2.15"
         ]
       },
       {
-        "champion": "Kai'Sa",
+        "champion": "Gangplank",
         "changes": [
-          "Q damage per missile 40/55/70/85/100 → 35/50/65/80/95",
-          "Q AP ratio 20% → 15%"
+          "Armor per level 4.7 → 5.0",
+          "Magic Resist per level 2.05 → 2.15"
         ]
       },
       {
-        "champion": "Kennen",
+        "champion": "Garen",
         "changes": [
-          "Q damage 40/80/120/160/200 → 50/85/120/155/190",
-          "E attack speed 50/60/70/80/90% → 50/65/80/95/110%",
-          "E attack speed duration 4 → 5 seconds"
+          "E damage ratio per spin 40/43/46/49/52% → 38/40/42/44/46% Attack Damage"
         ]
       },
       {
-        "champion": "Leona",
+        "champion": "Gwen",
         "changes": [
-          "Base armor 43 → 38"
+          "Armor per level 4.9 → 5.2",
+          "Magic Resist per level 2.05 → 2.15"
         ]
       },
       {
-        "champion": "Neeko",
+        "champion": "Illaoi",
         "changes": [
-          "E minimum root 0.7/0.9/1.1/1.3/1.5 → 0.9/1.1/1.3/1.5/1.7 seconds",
-          "W passive damage bonus AD ratio 0% → 30%",
-          "Attack speed ratio 0.67 → 0.7"
+          "Tentacle damage at level 18: 180 → 160",
+          "Tentacle damage now also grows with 3% bonus Health"
         ]
       },
       {
-        "champion": "Nocturne",
+        "champion": "Irelia",
         "changes": [
-          "Attack damage per level 2.6 → 3",
-          "Armor per level 4.2 → 4.6",
-          "Magic resist per level 1.55 → 2.05"
+          "Armor per level 4.7 → 5.0",
+          "Magic Resist per level 2.05 → 2.15"
         ]
       },
       {
-        "champion": "Rumble",
+        "champion": "Jax",
         "changes": [
-          "R damage per second AP ratio 40% → 48%"
+          "Armor per level 4.2 → 4.5",
+          "Magic Resist per level 2.05 → 2.15"
         ]
       },
       {
-        "champion": "Ryze",
+        "champion": "Mordekaiser",
         "changes": [
-          "Q AP ratio 55% → 60%",
-          "E AP ratio 50% → 60%"
+          "E Magic Penetration 5/7.5/10/12.5/15% → 5/9/13/17/21%"
         ]
       },
       {
-        "champion": "Shaco",
+        "champion": "Nasus",
         "changes": [
-          "Passive damage 15 to 50 → 15 to 30 (by level)",
-          "Passive bonus AD ratio 0% → 10%"
+          "Health per level 104 → 109",
+          "Attack Damage per level 4 → 4.1"
         ]
       },
       {
-        "champion": "Vayne",
+        "champion": "Riven",
         "changes": [
-          "Q AD ratio 75/85/95/105/115% → 85/95/105/115/125%"
+          "Armor per level 4.4 → 4.7",
+          "Magic Resist per level 2.05 → 2.15"
         ]
       },
       {
-        "champion": "Wukong",
+        "champion": "Sett",
         "changes": [
-          "W clone damage 40/45/50/55/60% → 35/40/45/50/55%",
-          "R cooldown 130/110/90 → 130/120/110 seconds"
+          "Health per level 114 → 119",
+          "Attack Damage per level 4 → 4.1"
         ]
       },
       {
-        "champion": "Xayah",
+        "champion": "Trundle",
         "changes": [
-          "Attack damage per level 3.5 → 3"
+          "Health per level 110 → 115",
+          "Attack Damage per level 4.5 → 4.6"
         ]
       },
       {
-        "champion": "Ziggs",
+        "champion": "Tryndamere",
         "changes": [
-          "Base mana 480 → 420",
-          "Mana per level 23.5 → 40",
-          "W damage 70/105/140/175/210 → 70/115/160/205/250"
+          "Armor per level 4.8 → 5.1",
+          "Magic Resist per level 2.05 → 2.15"
+        ]
+      },
+      {
+        "champion": "Urgot",
+        "changes": [
+          "Passive damage keeps growing at levels 15 and 17"
+        ]
+      },
+      {
+        "champion": "Volibear",
+        "changes": [
+          "R bonus Health now also grows with his bonus Attack Damage"
+        ]
+      },
+      {
+        "champion": "Yasuo",
+        "changes": [
+          "Armor per level 4.6 → 4.9",
+          "Magic Resist per level 2.05 → 2.15"
+        ]
+      },
+      {
+        "champion": "Yone",
+        "changes": [
+          "Armor per level 4.6 → 4.9",
+          "Magic Resist per level 2.05 → 2.15"
+        ]
+      },
+      {
+        "champion": "Yorick",
+        "changes": [
+          "Health per level 114 → 119",
+          "Attack Damage per level 5 → 5.1"
+        ]
+      },
+      {
+        "champion": "Zaahen",
+        "changes": [
+          "Health per level 114 → 119",
+          "Attack Damage per level 4 → 4.1"
         ]
       }
     ]
@@ -274,17 +226,63 @@
     "summary": "Changes to items in the Mayhem shop. Runes are unchanged.",
     "list": [
       {
-        "item": "Iceborn Gauntlet",
+        "item": "Wit's End",
         "changes": [
-          "Ability Haste 15 → 20"
+          "Attack Speed 50% → 35%",
+          "Magic Resist 45 → 50",
+          "Tenacity 20% → 0%",
+          "Passive reworked: its on-hit magic damage and Move Speed now grow with your missing Health"
         ]
       },
       {
-        "item": "Ultra Hydra",
+        "item": "Terminus",
         "changes": [
-          "Active damage to the target 6% → 4% of max Health",
-          "Active splash damage 10% → 7% of max Health",
-          "Active AD ratio 80% → 60%"
+          "Passive reworked: Light attacks deal bonus physical damage and stack Armor Penetration; Dark attacks deal bonus magic damage and stack Magic Penetration. It no longer grants Armor and Magic Resist"
+        ]
+      },
+      {
+        "item": "Riftmaker",
+        "changes": [
+          "Health 350 → 300",
+          "Ability Haste 15 → 0",
+          "Now grants 10% Omnivamp",
+          "Passive reworked: each second in combat with champions adds 0.7% of your damage as true damage, instead of up to 8% bonus damage",
+          "Bonus Health to Ability Power 2% → 2.5%"
+        ]
+      },
+      {
+        "item": "Mikael's Blessing",
+        "changes": [
+          "Ability Haste 0 → 15"
+        ]
+      },
+      {
+        "item": "Blade of The Ruined King",
+        "changes": [
+          "Life Steal 10% → 12%",
+          "No longer slows after 3 attacks"
+        ]
+      },
+      {
+        "item": "Rod of Ages",
+        "changes": [
+          "Ability Power per stack 3 → 4"
+        ]
+      },
+      {
+        "item": "Horizon Focus",
+        "changes": [
+          "Ability Power 75 → 95",
+          "Now deals more damage to revealed enemies",
+          "Reveal range around the target 1400 → 1000",
+          "Reveal duration around the target 3s → 2s"
+        ]
+      },
+      {
+        "item": "Serpent's Fang",
+        "changes": [
+          "Attack Damage 55 → 60",
+          "Passive reworked: deals more damage to shields and heals you for the extra"
         ]
       }
     ]
