@@ -2554,6 +2554,61 @@ button.cp-avoid-tag {
   color: var(--accent, #e6c24a);
   border-color: color-mix(in srgb, var(--accent, #e6c24a) 50%, transparent);
 }
+/* "!" before a tab whose style relies on certain augments (StyleTabs NeedsMark, Nico 2026-12-07): the augments open
+   under the tab row on hover, focus or tap. */
+.cp-style-tablist .cp-needs {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0 -0.35rem 0 0.4rem;
+  padding: 0;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: 700 0.75rem/1 var(--font-sans), system-ui, sans-serif;
+  cursor: help;
+}
+.cp-style-tablist .cp-needs:focus:not(:focus-visible) {
+  outline: none;
+}
+.cp-needs-tip {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 6;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--fg);
+  box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6);
+  font: 400 0.8125rem/1.45 var(--font-sans), system-ui, sans-serif;
+  text-align: left;
+}
+.cp-needs:hover + .cp-needs-tip,
+.cp-needs:focus + .cp-needs-tip {
+  display: flex;
+}
+.cp-needs-tip > b {
+  flex-basis: 100%;
+  font-weight: 600;
+}
+.cp-needs-aug {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.cp-needs-aug img {
+  border-radius: 50%;
+}
 /* A single build: no tab row, the toggle alone. */
 .cp-style-tabs:has(> .cp-style-tablist > .cp-tab:only-child) > .cp-style-tablist {
   display: none;

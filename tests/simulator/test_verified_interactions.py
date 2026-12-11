@@ -52,7 +52,7 @@ def test_ids_are_unique():
 
 def test_game_checks_exist():
     """At least the conversions real games settled (escAPADe, ADAPt, Blunt Force) stay locked as game-verified."""
-    game = {k for r in REG if r["source"] == "game" for k in r["objects"].get("augments", [])}
+    game = {k for r in REG if r["source"] == "game" for k in r.get("objects", {}).get("augments", [])}
     assert {"escapade", "adapt", "blunt_force", "witchful_thinking"} <= game
 
 

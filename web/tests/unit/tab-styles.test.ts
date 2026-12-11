@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildTabStyles, championPage, pathStyle, tabDeepCore, tabPath } from "@/lib/champion-page";
-import { itemRoles, styleRoles } from "@/lib/items";
+import { itemRoles, labelRoles, styleRoles } from "@/lib/items";
 import ids from "@/data/champion-ids.json";
 
 // A build tab's style tag names the style of that build's own items (Nico 2026-12-05: "Recommended briar build is
@@ -12,7 +12,7 @@ describe("build tab styles follow their items", () => {
   it("Recommended's style is its own core's, for every champion", () => {
     const bad = pages.flatMap(([a, p]) => {
       const r = p?.recommended;
-      return r && r.style !== pathStyle(tabPath(r.core), styleRoles) ? [a] : [];
+      return r && r.style !== pathStyle(tabPath(r.core), labelRoles) ? [a] : [];
     });
     expect(bad).toEqual([]);
   });
@@ -27,7 +27,7 @@ describe("build tab styles follow their items", () => {
     const bad = pages.flatMap(([a, p]) => {
       if (!p) return [];
       const c = p.popular ?? p.core[0];
-      return c && p.popularStyle !== pathStyle(tabPath(c), styleRoles) ? [a] : [];
+      return c && p.popularStyle !== pathStyle(tabPath(c), labelRoles) ? [a] : [];
     });
     expect(bad).toEqual([]);
   });
@@ -40,7 +40,7 @@ describe("build tab styles follow their items", () => {
       const { order, shown, recAt } = buildTabStyles(p);
       const out: string[] = [];
       p.builds.forEach((b) => {
-        if (b.itemStyle !== pathStyle(tabPath(b.main ? b.core : tabDeepCore(a, b)), styleRoles, b.base ?? b.style)) out.push(`${a} ${b.style}: itemStyle`);
+        if (b.itemStyle !== pathStyle(tabPath(b.main ? b.core : tabDeepCore(a, b)), labelRoles, b.base ?? b.style)) out.push(`${a} ${b.style}: itemStyle`);
       });
       // With a Recommended tab, Most popular comes first and is the card's own build, named by the popular core.
       if (p.recommended && p.builds.length && !p.builds[order[0]].main && p.builds.some((b) => b.main)) out.push(`${a}: Most popular isn't the main build`);

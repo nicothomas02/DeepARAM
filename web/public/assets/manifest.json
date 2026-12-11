@@ -1,20 +1,22 @@
 {
- "patch": "16.23",
- "ddragon_version": "16.23.1",
- "updated": "2026-11-21T15:30:36+00:00",
+ "patch": "16.24",
+ "ddragon_version": "16.24.1",
+ "updated": "2026-12-10T23:53:08+00:00",
  "files": {
-  "ux": 3,
-  "vfx": 351,
-  "sounds": 5,
-  "models": 174,
-  "dd": 2252,
-  "fonts": 19,
-  "lib": 5,
+  "map3d": 11,
+  "splash-lite": 173,
   "art": 6,
-  "augments": 77,
-  "cd": 2582,
-  "map3d": 9
+  "models": 174,
+  "profile": 1,
+  "dd": 2252,
+  "fonts": 22,
+  "ux": 3,
+  "lib": 5,
+  "sounds": 5,
+  "vfx": 353,
+  "cd": 2591,
+  "augments": 79
  },
- "bytes": 449400406,
+ "bytes": 462946531,
  "split": {}
 }

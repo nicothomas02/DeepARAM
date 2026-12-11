@@ -1,5 +1,5 @@
 {
- "patch": "16.23.8418428",
+ "patch": "16.24.8469498",
  "augments": {
   "1205": {
    "name": "ADAPt",
@@ -274,7 +274,7 @@
    "grants": [],
    "values": {
     "MaxDistanceProximity": 0.75,
-    "IncreasedDamage": 0.15
+    "IncreasedDamage": 0.22
    },
    "unlockLevel": null
   },
@@ -2263,7 +2263,8 @@
     "KillTrackDuration": 3.0,
     "VFX_Breakpoint_High": 85.0,
     "VFX_Breakpoint_Medium": 55.0,
-    "ConversionCritNum": 0.0067
+    "ConversionCritNum": 0.0067,
+    "FlatAD": 40.0
    },
    "unlockLevel": null
   },
@@ -3016,6 +3017,22 @@
    },
    "unlockLevel": null
   },
+  "2134": {
+   "name": "Surge Field",
+   "tier": "Prismatic",
+   "text": "Gain Surge Field Summoner Spell. On cast, spawn a Zone that grants you Movement Speed and Ability Haste.",
+   "tooltip": "Gain Surge Field Summoner Spell.\n\nOn cast, spawn a Zone for 10 seconds.\n\nCooldown starts when the Zone expires.",
+   "grants": [
+    "Surge Field"
+   ],
+   "values": {
+    "Buff_Duration": 10.0,
+    "Radius": 360.0,
+    "ZoneAbilityHaste": 150.0,
+    "MaxLevel": 1.0
+   },
+   "unlockLevel": null
+  },
   "1079": {
    "name": "Symphony of War",
    "tier": "Prismatic",
@@ -3069,11 +3086,11 @@
   "1001": {
    "name": "Titan's Resolve",
    "tier": "Prismatic",
-   "text": "Gain stacks when taking or dealing damage. For every 7 stacks, gain Adaptive Force, Armor, Magic Resist, Size, and Tenacity.",
+   "text": "Gain stacks when taking or dealing damage. For every 8 stacks, gain Adaptive Force, Armor, Magic Resist, Size, and Tenacity.",
    "tooltip": "Dealing and receiving champion damage grants you 1 stack of Juggernauting for 6 seconds.\n\nStacks fall off faster the more you have.",
    "grants": [],
    "values": {
-    "Stacks_Max": 7.0,
+    "Stacks_Max": 8.0,
     "Stack_Duration": 6.0,
     "StacksPerHit": 1.0,
     "MaxLevel": 2.0

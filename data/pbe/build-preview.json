@@ -1,6 +1,6 @@
 {
  "_about": "PBE build preview (simulator/tools/pbe_preview.py): the PBE patch's numbers run through the simulator and checked against the build engine's data before patch day. Estimated; the PBE can still change. Only the PBE tab reads it (site_builds: the \"Next patch's builds\" card); live tabs and apps don't.",
- "built": "2026-12-10T22:39:14Z",
+ "built": "2026-12-11T00:30:06Z",
  "versions": {
   "live": "16.23",
   "pbe": "16.24"
@@ -252,8 +252,8 @@
     "id": 2134,
     "name": "Surge Field",
     "kind": "new",
-    "modeled": false,
-    "note": "No effect in the simulator: its values couldn't be read"
+    "modeled": true,
+    "note": "A summoner spell cast as the fight opens, its cooldown starting when the zone ends, so once per fight; you stay in the zone its whole duration; its missiles (30% of damage dealt, the spell's unnamed calculation, as magic damage) as 30% more of your own damage; its Move Speed isn't modeled"
    },
    {
     "key": "titans_resolve",
@@ -811,13 +811,13 @@
      "void_staff"
     ],
     "augments": [
-     "ultimate_awakening",
-     "the_boom_and_the_bass",
-     "takeem_down_down_down",
+     "surge_field",
+     "cruelty",
+     "dashing",
      "forged_by_the_master"
     ],
-    "dps": 769.1,
-    "ci95": 11.4
+    "dps": 746.7,
+    "ci95": 11.2
    },
    "same_build_pbe_dps": 781.6,
    "change_alone_pct": 0.1,
@@ -1099,19 +1099,19 @@
     "items": [
      "sorcerers",
      "blackfire",
-     "cryptbloom",
      "liandrys",
      "shadowflame",
-     "stormsurge"
+     "stormsurge",
+     "void_staff"
     ],
     "augments": [
-     "en_passant",
+     "surge_field",
      "giant_slayer",
-     "forged_by_the_master",
-     "slime_time"
+     "slime_time",
+     "forged_by_the_master"
     ],
-    "dps": 909.1,
-    "ci95": 8.3
+    "dps": 876.7,
+    "ci95": 9.7
    },
    "same_build_pbe_dps": 853.4,
    "change_alone_pct": -8.91,
@@ -1442,12 +1442,12 @@
     ],
     "augments": [
      "glass_cannon",
-     "back_to_basics",
-     "weapon_of_destiny",
-     "from_downtown"
+     "surge_field",
+     "from_downtown",
+     "forged_by_the_master"
     ],
-    "dps": 750.4,
-    "ci95": 4.1
+    "dps": 773.1,
+    "ci95": 8.6
    },
    "same_build_pbe_dps": 734.6,
    "change_alone_pct": 0.64,
@@ -17410,7 +17410,6 @@
  ],
  "fresh_start": [],
  "flags": [
-  "New augment Surge Field: the simulator has no effect for it (No effect in the simulator: its values couldn't be read), so simulated builds ignore it; the engine ranks it from game data only (augment prior on day 1).",
   "Item Iceborn Gauntlet (changed) has engine data in web/src/data/augment-item-shift.json, web/src/data/augment-lean-in.json, web/src/data/breakpoints.json, web/src/data/card-slot-swaps.json, web/src/data/core-strictness.json, web/src/data/descriptions.json, web/src/data/fun-builds.json, web/src/data/item-buy-slot.json, web/src/data/item-drivers.json, web/src/data/item-groups.json, web/src/data/item-keywords.json, web/src/data/item-labels.json, web/src/data/item-limits.json, web/src/data/item-purpose.json, web/src/data/item-sim.json, web/src/data/masterwork-value.json, web/src/data/part-ranks.json, web/src/lib/engine/build-engine.ts: re-check those rules once live data arrives.",
   "Item Ultra Hydra (changed) has engine data in web/src/data/descriptions.json, web/src/data/item-groups.json, web/src/data/item-limits.json, web/src/lib/engine/build-engine.ts: re-check those rules once live data arrives.",
   "PBE tracker change to champion Kennen is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
@@ -17511,6 +17510,6 @@
    "Yorick:8010",
    "Ziggs:3135"
   ],
-  "flags": 8
+  "flags": 7
  }
 }

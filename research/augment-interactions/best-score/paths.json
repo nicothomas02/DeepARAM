@@ -1,0 +1,3087 @@
+{
+"_about": "Engine (main dd51e33, 1.4.96) no-augment path per champion as simulator keys, for best_score.py / aug_swaps.py --paths.",
+"Aatrox": {
+"path": [
+6697,
+3008,
+6333,
+2517,
+6694,
+3161
+],
+"keys": [
+"gluttonous",
+"deaths_dance",
+"endless_hunger",
+"seryldas",
+"shojin"
+]
+},
+"Ahri": {
+"path": [
+6655,
+3008,
+3100,
+3089,
+3135,
+4646
+],
+"keys": [
+"ludens",
+"gluttonous",
+"lich_bane",
+"rabadons",
+"void_staff",
+"stormsurge"
+]
+},
+"Akali": {
+"path": [
+3146,
+3020,
+4645,
+3089,
+3135,
+3100
+],
+"keys": [
+"gunblade",
+"sorcerers",
+"shadowflame",
+"rabadons",
+"void_staff",
+"lich_bane"
+]
+},
+"Akshan": {
+"path": [
+3032,
+3008,
+3031,
+3036,
+3814,
+2512
+],
+"keys": [
+"yuntal",
+"gluttonous",
+"infinity_edge",
+"lord_dominiks",
+"edge_of_night",
+"fiendhunter_bolts"
+]
+},
+"Alistar": {
+"path": [
+3084,
+3047,
+3083,
+2502,
+3068,
+6665
+],
+"keys": [
+"heartsteel",
+"plated",
+"warmogs",
+"unending_despair",
+"sunfire",
+"jaksho"
+]
+},
+"Ambessa": {
+"path": [
+6697,
+3008,
+6333,
+2517,
+3161,
+6692
+],
+"keys": [
+"gluttonous",
+"deaths_dance",
+"endless_hunger",
+"shojin",
+"eclipse"
+]
+},
+"Amumu": {
+"path": [
+3084,
+3047,
+3083,
+2502,
+8020,
+3068
+],
+"keys": [
+"heartsteel",
+"plated",
+"warmogs",
+"unending_despair",
+"abyssal_mask",
+"sunfire"
+]
+},
+"Anivia": {
+"path": [
+6657,
+3008,
+3003,
+6653,
+3089,
+3118
+],
+"keys": [
+"rod_of_ages",
+"gluttonous",
+"archangels",
+"liandrys",
+"rabadons",
+"malignance"
+]
+},
+"Annie": {
+"path": [
+3118,
+3020,
+4645,
+3089,
+3100,
+3137
+],
+"keys": [
+"malignance",
+"sorcerers",
+"shadowflame",
+"rabadons",
+"lich_bane",
+"cryptbloom"
+]
+},
+"Aphelios": {
+"path": [
+6676,
+3008,
+3031,
+3036,
+2523,
+3072
+],
+"keys": [
+"collector",
+"gluttonous",
+"infinity_edge",
+"lord_dominiks",
+"hexoptics",
+"bloodthirster"
+]
+},
+"Ashe": {
+"path": [
+3032,
+3006,
+3031,
+3036,
+3085,
+3153
+],
+"keys": [
+"yuntal",
+"berserkers",
+"infinity_edge",
+"lord_dominiks",
+"runaans",
+"botrk"
+]
+},
+"AurelionSol": {
+"path": [
+2503,
+3008,
+3116,
+6653,
+3089,
+3135
+],
+"keys": [
+"blackfire",
+"gluttonous",
+"rylais",
+"liandrys",
+"rabadons",
+"void_staff"
+]
+},
+"Aurora": {
+"path": [
+6655,
+3008,
+4645,
+3089,
+3135,
+4646
+],
+"keys": [
+"ludens",
+"gluttonous",
+"shadowflame",
+"rabadons",
+"void_staff",
+"stormsurge"
+]
+},
+"Azir": {
+"path": [
+3115,
+3008,
+4645,
+3089,
+3135,
+3116
+],
+"keys": [
+"nashors",
+"gluttonous",
+"shadowflame",
+"rabadons",
+"void_staff",
+"rylais"
+]
+},
+"Bard": {
+"path": [
+6655,
+3020,
+3100,
+3089,
+4645,
+3135
+],
+"keys": [
+"ludens",
+"sorcerers",
+"lich_bane",
+"rabadons",
+"shadowflame",
+"void_staff"
+]
+},
+"Belveth": {
+"path": [
+3032,
+3153,
+3111,
+3031,
+6333,
+3036
+],
+"keys": [
+"yuntal",
+"botrk",
+"mercurys",
+"infinity_edge",
+"deaths_dance",
+"lord_dominiks"
+]
+},
+"Blitzcrank": {
+"path": [
+3083,
+3111,
+2504,
+3075,
+2524,
+3190
+],
+"keys": [
+"warmogs",
+"mercurys",
+"kaenic",
+"thornmail",
+"bandlepipes",
+"locket"
+]
+},
+"Brand": {
+"path": [
+2503,
+3008,
+6653,
+3116,
+8010,
+4645
+],
+"keys": [
+"blackfire",
+"gluttonous",
+"liandrys",
+"rylais",
+"bloodletters",
+"shadowflame"
+]
+},
+"Braum": {
+"path": [
+3084,
+3047,
+3083,
+2502,
+6665,
+8020
+],
+"keys": [
+"heartsteel",
+"plated",
+"warmogs",
+"unending_despair",
+"jaksho",
+"abyssal_mask"
+]
+},
+"Briar": {
+"path": [
+6676,
+3111,
+6333,
+3031,
+3036,
+2517
+],
+"keys": [
+"collector",
+"mercurys",
+"deaths_dance",
+"infinity_edge",
+"lord_dominiks",
+"endless_hunger"
+]
+},
+"Caitlyn": {
+"path": [
+3032,
+3008,
+3031,
+3036,
+2523,
+3072
+],
+"keys": [
+"yuntal",
+"gluttonous",
+"infinity_edge",
+"lord_dominiks",
+"hexoptics",
+"bloodthirster"
+]
+},
+"Camille": {
+"path": [
+3078,
+3008,
+3074,
+6333,
+2517,
+3156
+],
+"keys": [
+"trinity",
+"gluttonous",
+"ravenous",
+"deaths_dance",
+"endless_hunger",
+"maw"
+]
+},
+"Cassiopeia": {
+"path": [
+6657,
+3008,
+3003,
+6653,
+3089,
+4633
+],
+"keys": [
+"rod_of_ages",
+"gluttonous",
+"archangels",
+"liandrys",
+"rabadons",
+"riftmaker"
+]
+},
+"Chogath": {
+"path": [
+3084,
+3047,
+3083,
+2502,
+3068,
+6665
+],
+"keys": [
+"heartsteel",
+"plated",
+"warmogs",
+"unending_despair",
+"sunfire",
+"jaksho"
+]
+},
+"Corki": {
+"path": [
+3032,
+3008,
+3031,
+3036,
+2517,
+6333
+],
+"keys": [
+"yuntal",
+"gluttonous",
+"infinity_edge",
+"lord_dominiks",
+"endless_hunger",
+"deaths_dance"
+]
+},
+"Darius": {
+"path": [
+6697,
+3111,
+6333,
+2517,
+3142,
+3156
+],
+"keys": [
+"mercurys",
+"deaths_dance",
+"endless_hunger",
+"youmuus",
+"maw"
+]
+},
+"Diana": {
+"path": [
+3084,
+3111,
+2502,
+4633,
+8020,
+3083
+],
+"keys": [
+"heartsteel",
+"mercurys",
+"unending_despair",
+"riftmaker",
+"abyssal_mask",
+"warmogs"
+]
+},
+"DrMundo": {
+"path": [
+3084,
+3111,
+3083,
+3065,
+2501,
+2502
+],
+"keys": [
+"heartsteel",
+"mercurys",
+"warmogs",
+"spirit_visage",
+"overlords_bloodmail",
+"unending_despair"
+]
+},
+"Draven": {
+"path": [
+6676,
+3008,
+3031,
+3036,
+6696,
+2517
+],
+"keys": [
+"collector",
+"gluttonous",
+"infinity_edge",
+"lord_dominiks",
+"axiom_arc",
+"endless_hunger"
+]
+},
+"Ekko": {
+"path": [
+2510,
+3008,
+4645,
+3089,
+3135,
+3115
+],
+"keys": [
+"dusk_and_dawn",
+"gluttonous",
+"shadowflame",
+"rabadons",
+"void_staff",
+"nashors"
+]
+},
+"Elise": {
+"path": [
+6655,
+3020,
+4645,
+3089,
+3100,
+3135
+],
+"keys": [
+"ludens",
+"sorcerers",
+"shadowflame",
+"rabadons",
+"lich_bane",
+"void_staff"
+]
+},
+"Evelynn": {
+"path": [
+3100,
+3008,
+4645,
+3089,
+4646,
+3102
+],
+"keys": [
+"lich_bane",
+"gluttonous",
+"shadowflame",
+"rabadons",
+"stormsurge",
+"banshees"
+]
+},
+"Ezreal": {
+"path": [
+4646,
+3008,
+3118,
+3100,
+3089,
+3135
+],
+"keys": [
+"stormsurge",
+"gluttonous",
+"malignance",
+"lich_bane",
+"rabadons",
+"void_staff"
+]
+},
+"Fiddlesticks": {
+"path": [
+3118,
+3008,
+6653,
+4645,
+3089,
+3135
+],
+"keys": [
+"malignance",
+"gluttonous",
+"liandrys",
+"shadowflame",
+"rabadons",
+"void_staff"
+]
+},
+"Fiora": {
+"path": [
+3074,
+3008,
+2517,
+6333,
+3161,
+3078
+],
+"keys": [
+"ravenous",
+"gluttonous",
+"endless_hunger",
+"deaths_dance",
+"shojin",
+"trinity"
+]
+},
+"Fizz": {
+"path": [
+3100,
+3008,
+4645,
+3089,
+3135,
+4646
+],
+"keys": [
+"lich_bane",
+"gluttonous",
+"shadowflame",
+"rabadons",
+"void_staff",
+"stormsurge"
+]
+},
+"Galio": {
+"path": [
+3084,
+3111,
+8020,
+2502,
+6664,
+6665
+],
+"keys": [
+"heartsteel",
+"mercurys",
+"abyssal_mask",
+"unending_despair",
+"hollow_radiance",
+"jaksho"
+]
+},
+"Gangplank": {
+"path": [
+3508,
+3008,
+6676,
+3031,
+3036,
+2517
+],
+"keys": [
+"essence_reaver",
+"gluttonous",
+"collector",
+"infinity_edge",
+"lord_dominiks",
+"endless_hunger"
+]
+},
+"Garen": {
+"path": [
+6631,
+3006,
+3053,
+3031,
+2517,
+3036
+],
+"keys": [
+"stridebreaker",
+"berserkers",
+"steraks",
+"infinity_edge",
+"endless_hunger",
+"lord_dominiks"
+]
+},
+"Gnar": {
+"path": [
+3084,
+3111,
+3083,
+2501,
+2502,
+3156
+],
+"keys": [
+"heartsteel",
+"mercurys",
+"warmogs",
+"overlords_bloodmail",
+"unending_despair",
+"maw"
+]
+},
+"Gragas": {
+"path": [
+4645,
+3020,
+3100,
+3089,
+3135,
+4646
+],
+"keys": [
+"shadowflame",
+"sorcerers",
+"lich_bane",
+"rabadons",
+"void_staff",
+"stormsurge"
+]
+},
+"Graves": {
+"path": [
+6676,
+3008,
+3031,
+3036,
+3072,
+6696
+],
+"keys": [
+"collector",
+"gluttonous",
+"infinity_edge",
+"lord_dominiks",
+"bloodthirster",
+"axiom_arc"
+]
+},
+"Gwen": {
+"path": [
+2510,
+3008,
+3089,
+4645,
+3115,
+4633
+],
+"keys": [
+"dusk_and_dawn",
+"gluttonous",
+"rabadons",
+"shadowflame",
+"nashors",
+"riftmaker"
+]
+},
+"Hecarim": {
+"path": [
+3004,
+3008,
+6696,
+6694,
+6333,
+3065
+],
+"keys": [
+"manamune",
+"gluttonous",
+"axiom_arc",
+"seryldas",
+"deaths_dance",
+"spirit_visage"
+]
+},
+"Heimerdinger": {
+"path": [
+2503,
+3008,
+6653,
+3116,
+3089,
+3135
+],
+"keys": [
+"blackfire",
+"gluttonous",
+"liandrys",
+"rylais",
+"rabadons",
+"void_staff"
+]
+},
+"Hwei": {
+"path": [
+2503,
+3008,
+6653,
+3089,
+3135,
+4645
+],
+"keys": [
+"blackfire",
+"gluttonous",
+"liandrys",
+"rabadons",
+"void_staff",
+"shadowflame"
+]
+},
+"Illaoi": {
+"path": [
+3084,
+3008,
+3083,
+2501,
+2502,
+6665
+],
+"keys": [
+"heartsteel",
+"gluttonous",
+"warmogs",
+"overlords_bloodmail",
+"unending_despair",
+"jaksho"
+]
+},
+"Irelia": {
+"path": [
+3153,
+3111,
+2517,
+6333,
+3074,
+6665
+],
+"keys": [
+"botrk",
+"mercurys",
+"endless_hunger",
+"deaths_dance",
+"ravenous",
+"jaksho"
+]
+},
+"Ivern": {
+"path": [
+6617,
+3158,
+2526,
+3504,
+4011,
+6616
+],
+"keys": [
+"moonstone",
+"ionian",
+"whispering_circlet",
+"ardent_censer",
+"flowing_water"
+]
+},
+"Janna": {
+"path": [
+6617,
+3158,
+2526,
+3504,
+6616,
+6621
+],
+"keys": [
+"moonstone",
+"ionian",
+"whispering_circlet",
+"ardent_censer",
+"flowing_water",
+"dawncore"
+]
+},
+"JarvanIV": {
+"path": [
+6697,
+3008,
+6676,
+3031,
+2517,
+3036
+],
+"keys": [
+"gluttonous",
+"collector",
+"infinity_edge",
+"endless_hunger",
+"lord_dominiks"
+]
+},
+"Jax": {
+"path": [
+3153,
+3111,
+3161,
+6333,
+2517,
+2510
+],
+"keys": [
+"botrk",
+"mercurys",
+"shojin",
+"deaths_dance",
+"endless_hunger",
+"dusk_and_dawn"
+]
+},
+"Jayce": {
+"path": [
+6697,
+3158,
+6676,
+3031,
+3036,
+2517
+],
+"keys": [
+"ionian",
+"collector",
+"infinity_edge",
+"lord_dominiks",
+"endless_hunger"
+]
+},
+"Jhin": {
+"path": [
+6676,
+3008,
+3031,
+3036,
+6696,
+2523
+],
+"keys": [
+"collector",
+"gluttonous",
+"infinity_edge",
+"lord_dominiks",
+"axiom_arc",
+"hexoptics"
+]
+},
+"Jinx": {
+"path": [
+3032,
+3008,
+3085,
+3031,
+3036,
+3072
+],
+"keys": [
+"yuntal",
+"gluttonous",
+"runaans",
+"infinity_edge",
+"lord_dominiks",
+"bloodthirster"
+]
+},
+"KSante": {
+"path": [
+3084,
+3047,
+6664,
+6665,
+3075,
+2502
+],
+"keys": [
+"heartsteel",
+"plated",
+"hollow_radiance",
+"jaksho",
+"thornmail",
+"unending_despair"
+]
+},
+"Kaisa": {
+"path": [
+6655,
+3020,
+4645,
+3089,
+2510,
+4646
+],
+"keys": [
+"ludens",
+"sorcerers",
+"shadowflame",
+"rabadons",
+"dusk_and_dawn",
+"stormsurge"
+]
+},
+"Kalista": {
+"path": [
+3008,
+3153,
+3124,
+3302,
+3085,
+6665
+],
+"keys": [
+"gluttonous",
+"botrk",
+"rageblade",
+"terminus",
+"runaans",
+"jaksho"
+]
+},
+"Karma": {
+"path": [
+2526,
+3020,
+3504,
+6617,
+6616,
+6621
+],
+"keys": [
+"whispering_circlet",
+"sorcerers",
+"ardent_censer",
+"moonstone",
+"flowing_water",
+"dawncore"
+]
+},
+"Karthus": {
+"path": [
+2503,
+6653,
+4645,
+3089,
+4646,
+3135
+],
+"keys": [
+"blackfire",
+"liandrys",
+"shadowflame",
+"rabadons",
+"stormsurge",
+"void_staff"
+]
+},
+"Kassadin": {
+"path": [
+6657,
+3004,
+3008,
+3003,
+3430,
+3089
+],
+"keys": [
+"rod_of_ages",
+"manamune",
+"gluttonous",
+"archangels",
+"rabadons"
+]
+},
+"Katarina": {
+"path": [
+6672,
+3008,
+3153,
+3302,
+2517,
+6333
+],
+"keys": [
+"kraken",
+"gluttonous",
+"botrk",
+"terminus",
+"endless_hunger",
+"deaths_dance"
+]
+},
+"Kayle": {
+"path": [
+3008,
+3115,
+2510,
+3089,
+3135,
+4645
+],
+"keys": [
+"gluttonous",
+"nashors",
+"dusk_and_dawn",
+"rabadons",
+"void_staff",
+"shadowflame"
+]
+},
+"Kayn": {
+"path": [
+6697,
+3008,
+2517,
+6694,
+3161,
+6333
+],
+"keys": [
+"gluttonous",
+"endless_hunger",
+"seryldas",
+"shojin",
+"deaths_dance"
+]
+},
+"Kennen": {
+"path": [
+4646,
+3020,
+4645,
+3089,
+3102,
+3135
+],
+"keys": [
+"stormsurge",
+"sorcerers",
+"shadowflame",
+"rabadons",
+"banshees",
+"void_staff"
+]
+},
+"Khazix": {
+"path": [
+6697,
+3008,
+2517,
+6676,
+3036,
+6333
+],
+"keys": [
+"gluttonous",
+"endless_hunger",
+"collector",
+"lord_dominiks",
+"deaths_dance"
+]
+},
+"Kindred": {
+"path": [
+3032,
+3008,
+3031,
+3036,
+3085,
+3153
+],
+"keys": [
+"yuntal",
+"gluttonous",
+"infinity_edge",
+"lord_dominiks",
+"runaans",
+"botrk"
+]
+},
+"Kled": {
+"path": [
+3084,
+3111,
+3748,
+3083,
+3053,
+2501
+],
+"keys": [
+"heartsteel",
+"mercurys",
+"titanic",
+"warmogs",
+"steraks",
+"overlords_bloodmail"
+]
+},
+"KogMaw": {
+"path": [
+3020,
+2510,
+4645,
+3089,
+2503,
+3430
+],
+"keys": [
+"sorcerers",
+"dusk_and_dawn",
+"shadowflame",
+"rabadons",
+"blackfire"
+]
+},
+"Leblanc": {
+"path": [
+6655,
+3008,
+4645,
+3089,
+3135,
+4646
+],
+"keys": [
+"ludens",
+"gluttonous",
+"shadowflame",
+"rabadons",
+"void_staff",
+"stormsurge"
+]
+},
+"LeeSin": {
+"path": [
+6697,
+3008,
+2517,
+6333,
+3156,
+6694
+],
+"keys": [
+"gluttonous",
+"endless_hunger",
+"deaths_dance",
+"maw",
+"seryldas"
+]
+},
+"Leona": {
+"path": [
+3084,
+3047,
+3083,
+2502,
+3068,
+6665
+],
+"keys": [
+"heartsteel",
+"plated",
+"warmogs",
+"unending_despair",
+"sunfire",
+"jaksho"
+]
+},
+"Lillia": {
+"path": [
+2503,
+3008,
+6653,
+4633,
+3089,
+8010
+],
+"keys": [
+"blackfire",
+"gluttonous",
+"liandrys",
+"riftmaker",
+"rabadons",
+"bloodletters"
+]
+},
+"Lissandra": {
+"path": [
+2503,
+3020,
+4645,
+3089,
+4646,
+3135
+],
+"keys": [
+"blackfire",
+"sorcerers",
+"shadowflame",
+"rabadons",
+"stormsurge",
+"void_staff"
+]
+},
+"Locke": {
+"path": [
+3100,
+3008,
+4645,
+3089,
+4646,
+3135
+],
+"keys": [
+"lich_bane",
+"gluttonous",
+"shadowflame",
+"rabadons",
+"stormsurge",
+"void_staff"
+]
+},
+"Lucian": {
+"path": [
+3032,
+3008,
+3031,
+3036,
+3814,
+2517
+],
+"keys": [
+"yuntal",
+"gluttonous",
+"infinity_edge",
+"lord_dominiks",
+"edge_of_night",
+"endless_hunger"
+]
+},
+"Lulu": {
+"path": [
+6617,
+3009,
+2526,
+3504,
+4011,
+6616
+],
+"keys": [
+"moonstone",
+"swiftness",
+"whispering_circlet",
+"ardent_censer",
+"flowing_water"
+]
+},
+"Lux": {
+"path": [
+6655,
+3020,
+4645,
+3089,
+2503,
+3100
+],
+"keys": [
+"ludens",
+"sorcerers",
+"shadowflame",
+"rabadons",
+"blackfire",
+"lich_bane"
+]
+},
+"Malphite": {
+"path": [
+3118,
+3020,
+3100,
+3089,
+3135,
+4646
+],
+"keys": [
+"malignance",
+"sorcerers",
+"lich_bane",
+"rabadons",
+"void_staff",
+"stormsurge"
+]
+},
+"Malzahar": {
+"path": [
+2503,
+3008,
+6653,
+3116,
+4645,
+3089
+],
+"keys": [
+"blackfire",
+"gluttonous",
+"liandrys",
+"rylais",
+"shadowflame",
+"rabadons"
+]
+},
+"Maokai": {
+"path": [
+2503,
+3020,
+6653,
+3089,
+3100,
+4645
+],
+"keys": [
+"blackfire",
+"sorcerers",
+"liandrys",
+"rabadons",
+"lich_bane",
+"shadowflame"
+]
+},
+"MasterYi": {
+"path": [
+3032,
+3006,
+3031,
+3036,
+2517,
+6333
+],
+"keys": [
+"yuntal",
+"berserkers",
+"infinity_edge",
+"lord_dominiks",
+"endless_hunger",
+"deaths_dance"
+]
+},
+"Mel": {
+"path": [
+6655,
+3008,
+2503,
+3089,
+4646,
+6653
+],
+"keys": [
+"ludens",
+"gluttonous",
+"blackfire",
+"rabadons",
+"stormsurge",
+"liandrys"
+]
+},
+"Milio": {
+"path": [
+6617,
+3158,
+2526,
+3504,
+6616,
+6621
+],
+"keys": [
+"moonstone",
+"ionian",
+"whispering_circlet",
+"ardent_censer",
+"flowing_water",
+"dawncore"
+]
+},
+"MissFortune": {
+"path": [
+3031,
+3006,
+3072,
+3036,
+6676,
+3814
+],
+"keys": [
+"infinity_edge",
+"berserkers",
+"bloodthirster",
+"lord_dominiks",
+"collector",
+"edge_of_night"
+]
+},
+"Mordekaiser": {
+"path": [
+3084,
+3008,
+4633,
+3065,
+2502,
+3083
+],
+"keys": [
+"heartsteel",
+"gluttonous",
+"riftmaker",
+"spirit_visage",
+"unending_despair",
+"warmogs"
+]
+},
+"Morgana": {
+"path": [
+2503,
+3020,
+6653,
+3116,
+3089,
+3137
+],
+"keys": [
+"blackfire",
+"sorcerers",
+"liandrys",
+"rylais",
+"rabadons",
+"cryptbloom"
+]
+},
+"Naafiri": {
+"path": [
+6697,
+3008,
+6676,
+3036,
+3031,
+2517
+],
+"keys": [
+"gluttonous",
+"collector",
+"lord_dominiks",
+"infinity_edge",
+"endless_hunger"
+]
+},
+"Nami": {
+"path": [
+6617,
+3158,
+2526,
+3504,
+4005,
+6616
+],
+"keys": [
+"moonstone",
+"ionian",
+"whispering_circlet",
+"ardent_censer",
+"imperial_mandate",
+"flowing_water"
+]
+},
+"Nasus": {
+"path": [
+3078,
+3111,
+3110,
+3065,
+4401,
+6665
+],
+"keys": [
+"trinity",
+"mercurys",
+"frozen_heart",
+"spirit_visage",
+"force_of_nature",
+"jaksho"
+]
+},
+"Nautilus": {
+"path": [
+3084,
+3047,
+8020,
+2502,
+3065,
+6665
+],
+"keys": [
+"heartsteel",
+"plated",
+"abyssal_mask",
+"unending_despair",
+"spirit_visage",
+"jaksho"
+]
+},
+"Neeko": {
+"path": [
+6655,
+3020,
+6653,
+3089,
+4646,
+3135
+],
+"keys": [
+"ludens",
+"sorcerers",
+"liandrys",
+"rabadons",
+"stormsurge",
+"void_staff"
+]
+},
+"Nidalee": {
+"path": [
+6655,
+3020,
+4645,
+3089,
+3137,
+4646
+],
+"keys": [
+"ludens",
+"sorcerers",
+"shadowflame",
+"rabadons",
+"cryptbloom",
+"stormsurge"
+]
+},
+"Nilah": {
+"path": [
+3032,
+3008,
+3031,
+3036,
+3072,
+6333
+],
+"keys": [
+"yuntal",
+"gluttonous",
+"infinity_edge",
+"lord_dominiks",
+"bloodthirster",
+"deaths_dance"
+]
+},
+"Nocturne": {
+"path": [
+6697,
+3008,
+6333,
+6694,
+3142,
+6699
+],
+"keys": [
+"gluttonous",
+"deaths_dance",
+"seryldas",
+"youmuus",
+"voltaic"
+]
+},
+"Nunu": {
+"path": [
+4646,
+3020,
+4633,
+3089,
+3135,
+3102
+],
+"keys": [
+"stormsurge",
+"sorcerers",
+"riftmaker",
+"rabadons",
+"void_staff",
+"banshees"
+]
+},
+"Olaf": {
+"path": [
+6631,
+3008,
+3031,
+6333,
+3053,
+3065
+],
+"keys": [
+"stridebreaker",
+"gluttonous",
+"infinity_edge",
+"deaths_dance",
+"steraks",
+"spirit_visage"
+]
+},
+"Orianna": {
+"path": [
+6655,
+3008,
+4645,
+3089,
+3135,
+3100
+],
+"keys": [
+"ludens",
+"gluttonous",
+"shadowflame",
+"rabadons",
+"void_staff",
+"lich_bane"
+]
+},
+"Ornn": {
+"path": [
+3084,
+3111,
+3083,
+6665,
+2502,
+6664
+],
+"keys": [
+"heartsteel",
+"mercurys",
+"warmogs",
+"jaksho",
+"unending_despair",
+"hollow_radiance"
+]
+},
+"Pantheon": {
+"path": [
+6697,
+3111,
+6333,
+3036,
+2517,
+6699
+],
+"keys": [
+"mercurys",
+"deaths_dance",
+"lord_dominiks",
+"endless_hunger",
+"voltaic"
+]
+},
+"Poppy": {
+"path": [
+3084,
+3047,
+6665,
+2502,
+3075,
+3068
+],
+"keys": [
+"heartsteel",
+"plated",
+"jaksho",
+"unending_despair",
+"thornmail",
+"sunfire"
+]
+},
+"Pyke": {
+"path": [
+6697,
+3158,
+6696,
+3179,
+3142,
+3814
+],
+"keys": [
+"ionian",
+"axiom_arc",
+"umbral_glaive",
+"youmuus",
+"edge_of_night"
+]
+},
+"Qiyana": {
+"path": [
+6697,
+3008,
+6333,
+6699,
+2517,
+3161
+],
+"keys": [
+"gluttonous",
+"deaths_dance",
+"voltaic",
+"endless_hunger",
+"shojin"
+]
+},
+"Quinn": {
+"path": [
+3032,
+6676,
+3008,
+3031,
+3036,
+3153
+],
+"keys": [
+"yuntal",
+"collector",
+"gluttonous",
+"infinity_edge",
+"lord_dominiks",
+"botrk"
+]
+},
+"Rakan": {
+"path": [
+3084,
+3111,
+3083,
+2502,
+3068,
+6665
+],
+"keys": [
+"heartsteel",
+"mercurys",
+"warmogs",
+"unending_despair",
+"sunfire",
+"jaksho"
+]
+},
+"Rammus": {
+"path": [
+3084,
+3047,
+3075,
+3083,
+6664,
+6665
+],
+"keys": [
+"heartsteel",
+"plated",
+"thornmail",
+"warmogs",
+"hollow_radiance",
+"jaksho"
+]
+},
+"RekSai": {
+"path": [
+3084,
+3047,
+2502,
+3065,
+3083,
+2501
+],
+"keys": [
+"heartsteel",
+"plated",
+"unending_despair",
+"spirit_visage",
+"warmogs",
+"overlords_bloodmail"
+]
+},
+"Rell": {
+"path": [
+3084,
+3047,
+3083,
+2502,
+3068,
+6665
+],
+"keys": [
+"heartsteel",
+"plated",
+"warmogs",
+"unending_despair",
+"sunfire",
+"jaksho"
+]
+},
+"Renata": {
+"path": [
+6620,
+3047,
+4005,
+2526,
+2065,
+3107
+],
+"keys": [
+"echoes_of_helia",
+"plated",
+"imperial_mandate",
+"whispering_circlet",
+"shurelyas",
+"redemption"
+]
+},
+"Renekton": {
+"path": [
+6697,
+3111,
+2517,
+6333,
+6694,
+3161
+],
+"keys": [
+"mercurys",
+"endless_hunger",
+"deaths_dance",
+"seryldas",
+"shojin"
+]
+},
+"Rengar": {
+"path": [
+6697,
+3008,
+3032,
+3031,
+3036,
+2517
+],
+"keys": [
+"gluttonous",
+"yuntal",
+"infinity_edge",
+"lord_dominiks",
+"endless_hunger"
+]
+},
+"Riven": {
+"path": [
+6697,
+3008,
+6333,
+2517,
+3074,
+6694
+],
+"keys": [
+"gluttonous",
+"deaths_dance",
+"endless_hunger",
+"ravenous",
+"seryldas"
+]
+},
+"Rumble": {
+"path": [
+6653,
+3008,
+4633,
+3089,
+3135,
+4646
+],
+"keys": [
+"liandrys",
+"gluttonous",
+"riftmaker",
+"rabadons",
+"void_staff",
+"stormsurge"
+]
+},
+"Ryze": {
+"path": [
+6657,
+3008,
+3003,
+3089,
+4633,
+3119
+],
+"keys": [
+"rod_of_ages",
+"gluttonous",
+"archangels",
+"rabadons",
+"riftmaker",
+"winters_approach"
+]
+},
+"Samira": {
+"path": [
+3032,
+3008,
+3031,
+3036,
+3072,
+6333
+],
+"keys": [
+"yuntal",
+"gluttonous",
+"infinity_edge",
+"lord_dominiks",
+"bloodthirster",
+"deaths_dance"
+]
+},
+"Sejuani": {
+"path": [
+3084,
+3047,
+3083,
+2502,
+2504,
+6665
+],
+"keys": [
+"heartsteel",
+"plated",
+"warmogs",
+"unending_despair",
+"kaenic",
+"jaksho"
+]
+},
+"Senna": {
+"path": [
+3087,
+3158,
+4011,
+2526,
+3504,
+6621
+],
+"keys": [
+"statikk",
+"ionian",
+"whispering_circlet",
+"ardent_censer",
+"dawncore"
+]
+},
+"Seraphine": {
+"path": [
+2503,
+3020,
+3116,
+6653,
+3089,
+4645
+],
+"keys": [
+"blackfire",
+"sorcerers",
+"rylais",
+"liandrys",
+"rabadons",
+"shadowflame"
+]
+},
+"Sett": {
+"path": [
+3084,
+3111,
+2501,
+3083,
+3053,
+3748
+],
+"keys": [
+"heartsteel",
+"mercurys",
+"overlords_bloodmail",
+"warmogs",
+"steraks",
+"titanic"
+]
+},
+"Shaco": {
+"path": [
+2503,
+3158,
+3089,
+3135,
+3115,
+6653
+],
+"keys": [
+"blackfire",
+"ionian",
+"rabadons",
+"void_staff",
+"nashors",
+"liandrys"
+]
+},
+"Shen": {
+"path": [
+3084,
+3047,
+2502,
+3083,
+3065,
+3068
+],
+"keys": [
+"heartsteel",
+"plated",
+"unending_despair",
+"warmogs",
+"spirit_visage",
+"sunfire"
+]
+},
+"Shyvana": {
+"path": [
+3084,
+3111,
+2510,
+4633,
+6665,
+6333
+],
+"keys": [
+"heartsteel",
+"mercurys",
+"dusk_and_dawn",
+"riftmaker",
+"jaksho",
+"deaths_dance"
+]
+},
+"Singed": {
+"path": [
+3116,
+3111,
+6653,
+3119,
+4633,
+4629
+],
+"keys": [
+"rylais",
+"mercurys",
+"liandrys",
+"winters_approach",
+"riftmaker",
+"cosmic_drive"
+]
+},
+"Sion": {
+"path": [
+3084,
+3111,
+2502,
+3083,
+2501,
+3748
+],
+"keys": [
+"heartsteel",
+"mercurys",
+"unending_despair",
+"warmogs",
+"overlords_bloodmail",
+"titanic"
+]
+},
+"Sivir": {
+"path": [
+3032,
+6676,
+3006,
+3031,
+3036,
+3072
+],
+"keys": [
+"yuntal",
+"collector",
+"berserkers",
+"infinity_edge",
+"lord_dominiks",
+"bloodthirster"
+]
+},
+"Skarner": {
+"path": [
+3084,
+3047,
+3083,
+2502,
+3065,
+6665
+],
+"keys": [
+"heartsteel",
+"plated",
+"warmogs",
+"unending_despair",
+"spirit_visage",
+"jaksho"
+]
+},
+"Smolder": {
+"path": [
+3508,
+3008,
+3031,
+3036,
+2517,
+6696
+],
+"keys": [
+"essence_reaver",
+"gluttonous",
+"infinity_edge",
+"lord_dominiks",
+"endless_hunger",
+"axiom_arc"
+]
+},
+"Sona": {
+"path": [
+6617,
+2526,
+3158,
+6621,
+3504,
+6616
+],
+"keys": [
+"moonstone",
+"whispering_circlet",
+"ionian",
+"dawncore",
+"ardent_censer",
+"flowing_water"
+]
+},
+"Soraka": {
+"path": [
+6617,
+3158,
+2526,
+6621,
+3504,
+3430
+],
+"keys": [
+"moonstone",
+"ionian",
+"whispering_circlet",
+"dawncore",
+"ardent_censer"
+]
+},
+"Swain": {
+"path": [
+6657,
+3111,
+3065,
+4633,
+3116,
+6653
+],
+"keys": [
+"rod_of_ages",
+"mercurys",
+"spirit_visage",
+"riftmaker",
+"rylais",
+"liandrys"
+]
+},
+"Sylas": {
+"path": [
+3508,
+3008,
+3430,
+6333,
+2517,
+3031
+],
+"keys": [
+"essence_reaver",
+"gluttonous",
+"deaths_dance",
+"endless_hunger",
+"infinity_edge"
+]
+},
+"Syndra": {
+"path": [
+2503,
+3008,
+4645,
+3089,
+3135,
+3100
+],
+"keys": [
+"blackfire",
+"gluttonous",
+"shadowflame",
+"rabadons",
+"void_staff",
+"lich_bane"
+]
+},
+"TahmKench": {
+"path": [
+3084,
+3111,
+2510,
+3083,
+3089,
+4633
+],
+"keys": [
+"heartsteel",
+"mercurys",
+"dusk_and_dawn",
+"warmogs",
+"rabadons",
+"riftmaker"
+]
+},
+"Taliyah": {
+"path": [
+2503,
+3008,
+6653,
+3089,
+3135,
+3157
+],
+"keys": [
+"blackfire",
+"gluttonous",
+"liandrys",
+"rabadons",
+"void_staff",
+"zhonyas"
+]
+},
+"Talon": {
+"path": [
+6697,
+3008,
+2517,
+6698,
+3142,
+6333
+],
+"keys": [
+"gluttonous",
+"endless_hunger",
+"profane_hydra",
+"youmuus",
+"deaths_dance"
+]
+},
+"Taric": {
+"path": [
+3084,
+3009,
+3119,
+2502,
+6665,
+3068
+],
+"keys": [
+"heartsteel",
+"swiftness",
+"winters_approach",
+"unending_despair",
+"jaksho",
+"sunfire"
+]
+},
+"Teemo": {
+"path": [
+2510,
+3020,
+2503,
+6653,
+3089,
+4645
+],
+"keys": [
+"dusk_and_dawn",
+"sorcerers",
+"blackfire",
+"liandrys",
+"rabadons",
+"shadowflame"
+]
+},
+"Thresh": {
+"path": [
+3084,
+3047,
+8020,
+2502,
+6665,
+3075
+],
+"keys": [
+"heartsteel",
+"plated",
+"abyssal_mask",
+"unending_despair",
+"jaksho",
+"thornmail"
+]
+},
+"Tristana": {
+"path": [
+3032,
+3008,
+6675,
+3031,
+3036,
+3072
+],
+"keys": [
+"yuntal",
+"gluttonous",
+"navori",
+"infinity_edge",
+"lord_dominiks",
+"bloodthirster"
+]
+},
+"Trundle": {
+"path": [
+3078,
+3111,
+3153,
+6333,
+2523,
+2517
+],
+"keys": [
+"trinity",
+"mercurys",
+"botrk",
+"deaths_dance",
+"hexoptics",
+"endless_hunger"
+]
+},
+"Tryndamere": {
+"path": [
+6676,
+3006,
+6698,
+3031,
+6333,
+3036
+],
+"keys": [
+"collector",
+"berserkers",
+"profane_hydra",
+"infinity_edge",
+"deaths_dance",
+"lord_dominiks"
+]
+},
+"TwistedFate": {
+"path": [
+6655,
+3008,
+2503,
+6653,
+3135,
+4646
+],
+"keys": [
+"ludens",
+"gluttonous",
+"blackfire",
+"liandrys",
+"void_staff",
+"stormsurge"
+]
+},
+"Twitch": {
+"path": [
+6676,
+3008,
+3085,
+3031,
+3072,
+3036
+],
+"keys": [
+"collector",
+"gluttonous",
+"runaans",
+"infinity_edge",
+"bloodthirster",
+"lord_dominiks"
+]
+},
+"Udyr": {
+"path": [
+6653,
+3020,
+4645,
+3089,
+3135,
+4646
+],
+"keys": [
+"liandrys",
+"sorcerers",
+"shadowflame",
+"rabadons",
+"void_staff",
+"stormsurge"
+]
+},
+"Urgot": {
+"path": [
+3084,
+3111,
+3748,
+3083,
+2501,
+3071
+],
+"keys": [
+"heartsteel",
+"mercurys",
+"titanic",
+"warmogs",
+"overlords_bloodmail",
+"black_cleaver"
+]
+},
+"Varus": {
+"path": [
+3153,
+3006,
+3085,
+3302,
+3087,
+3124
+],
+"keys": [
+"botrk",
+"berserkers",
+"runaans",
+"terminus",
+"statikk",
+"rageblade"
+]
+},
+"Vayne": {
+"path": [
+3006,
+3153,
+2512,
+3031,
+3036,
+3046
+],
+"keys": [
+"berserkers",
+"botrk",
+"fiendhunter_bolts",
+"infinity_edge",
+"lord_dominiks",
+"phantom_dancer"
+]
+},
+"Veigar": {
+"path": [
+6655,
+3008,
+3100,
+3089,
+3135,
+4646
+],
+"keys": [
+"ludens",
+"gluttonous",
+"lich_bane",
+"rabadons",
+"void_staff",
+"stormsurge"
+]
+},
+"Velkoz": {
+"path": [
+2503,
+3008,
+4645,
+3089,
+6653,
+3135
+],
+"keys": [
+"blackfire",
+"gluttonous",
+"shadowflame",
+"rabadons",
+"liandrys",
+"void_staff"
+]
+},
+"Vex": {
+"path": [
+6655,
+3008,
+4645,
+3089,
+3135,
+4646
+],
+"keys": [
+"ludens",
+"gluttonous",
+"shadowflame",
+"rabadons",
+"void_staff",
+"stormsurge"
+]
+},
+"Vi": {
+"path": [
+6697,
+3008,
+3032,
+3031,
+3036,
+2517
+],
+"keys": [
+"gluttonous",
+"yuntal",
+"infinity_edge",
+"lord_dominiks",
+"endless_hunger"
+]
+},
+"Viego": {
+"path": [
+6676,
+3008,
+3031,
+3036,
+2517,
+6333
+],
+"keys": [
+"collector",
+"gluttonous",
+"infinity_edge",
+"lord_dominiks",
+"endless_hunger",
+"deaths_dance"
+]
+},
+"Viktor": {
+"path": [
+2503,
+3008,
+4645,
+3089,
+3135,
+3100
+],
+"keys": [
+"blackfire",
+"gluttonous",
+"shadowflame",
+"rabadons",
+"void_staff",
+"lich_bane"
+]
+},
+"Vladimir": {
+"path": [
+4645,
+3020,
+3089,
+3135,
+4633,
+4629
+],
+"keys": [
+"shadowflame",
+"sorcerers",
+"rabadons",
+"void_staff",
+"riftmaker",
+"cosmic_drive"
+]
+},
+"Volibear": {
+"path": [
+3087,
+3008,
+3089,
+2510,
+3135,
+3115
+],
+"keys": [
+"statikk",
+"gluttonous",
+"rabadons",
+"dusk_and_dawn",
+"void_staff",
+"nashors"
+]
+},
+"Warwick": {
+"path": [
+3100,
+3111,
+4645,
+3089,
+3135,
+4646
+],
+"keys": [
+"lich_bane",
+"mercurys",
+"shadowflame",
+"rabadons",
+"void_staff",
+"stormsurge"
+]
+},
+"MonkeyKing": {
+"path": [
+6697,
+3111,
+2517,
+6333,
+6694,
+6696
+],
+"keys": [
+"mercurys",
+"endless_hunger",
+"deaths_dance",
+"seryldas",
+"axiom_arc"
+]
+},
+"Xayah": {
+"path": [
+3032,
+3008,
+3031,
+3036,
+3072,
+6675
+],
+"keys": [
+"yuntal",
+"gluttonous",
+"infinity_edge",
+"lord_dominiks",
+"bloodthirster",
+"navori"
+]
+},
+"Xerath": {
+"path": [
+6655,
+3020,
+4645,
+3089,
+2503,
+4646
+],
+"keys": [
+"ludens",
+"sorcerers",
+"shadowflame",
+"rabadons",
+"blackfire",
+"stormsurge"
+]
+},
+"XinZhao": {
+"path": [
+3087,
+3008,
+2510,
+6333,
+4633,
+3115
+],
+"keys": [
+"statikk",
+"gluttonous",
+"dusk_and_dawn",
+"deaths_dance",
+"riftmaker",
+"nashors"
+]
+},
+"Yasuo": {
+"path": [
+3032,
+3006,
+3430,
+6333,
+3031,
+3153
+],
+"keys": [
+"yuntal",
+"berserkers",
+"deaths_dance",
+"infinity_edge",
+"botrk"
+]
+},
+"Yone": {
+"path": [
+3032,
+3006,
+3430,
+6333,
+3153,
+3031
+],
+"keys": [
+"yuntal",
+"berserkers",
+"deaths_dance",
+"botrk",
+"infinity_edge"
+]
+},
+"Yorick": {
+"path": [
+3084,
+3111,
+6610,
+6662,
+2501,
+3083
+],
+"keys": [
+"heartsteel",
+"mercurys",
+"sundered_sky",
+"iceborn",
+"overlords_bloodmail",
+"warmogs"
+]
+},
+"Yunara": {
+"path": [
+3032,
+3008,
+3085,
+3031,
+3036,
+3072
+],
+"keys": [
+"yuntal",
+"gluttonous",
+"runaans",
+"infinity_edge",
+"lord_dominiks",
+"bloodthirster"
+]
+},
+"Yuumi": {
+"path": [
+6617,
+6616,
+2526,
+3504,
+6621,
+2065
+],
+"keys": [
+"moonstone",
+"flowing_water",
+"whispering_circlet",
+"ardent_censer",
+"dawncore",
+"shurelyas"
+]
+},
+"Zaahen": {
+"path": [
+6697,
+3008,
+6333,
+2517,
+3065,
+6610
+],
+"keys": [
+"gluttonous",
+"deaths_dance",
+"endless_hunger",
+"spirit_visage",
+"sundered_sky"
+]
+},
+"Zac": {
+"path": [
+3084,
+3111,
+3065,
+2502,
+8020,
+6664
+],
+"keys": [
+"heartsteel",
+"mercurys",
+"spirit_visage",
+"unending_despair",
+"abyssal_mask",
+"hollow_radiance"
+]
+},
+"Zed": {
+"path": [
+6697,
+3008,
+6696,
+6699,
+6333,
+2517
+],
+"keys": [
+"gluttonous",
+"axiom_arc",
+"voltaic",
+"deaths_dance",
+"endless_hunger"
+]
+},
+"Zeri": {
+"path": [
+3032,
+3008,
+3085,
+3031,
+3036,
+3072
+],
+"keys": [
+"yuntal",
+"gluttonous",
+"runaans",
+"infinity_edge",
+"lord_dominiks",
+"bloodthirster"
+]
+},
+"Ziggs": {
+"path": [
+2503,
+3020,
+6653,
+4645,
+3089,
+3135
+],
+"keys": [
+"blackfire",
+"sorcerers",
+"liandrys",
+"shadowflame",
+"rabadons",
+"void_staff"
+]
+},
+"Zilean": {
+"path": [
+3100,
+3158,
+4645,
+3089,
+3003,
+3135
+],
+"keys": [
+"lich_bane",
+"ionian",
+"shadowflame",
+"rabadons",
+"archangels",
+"void_staff"
+]
+},
+"Zoe": {
+"path": [
+6655,
+3008,
+4645,
+3089,
+3135,
+3100
+],
+"keys": [
+"ludens",
+"gluttonous",
+"shadowflame",
+"rabadons",
+"void_staff",
+"lich_bane"
+]
+},
+"Zyra": {
+"path": [
+2503,
+3020,
+6653,
+8010,
+3089,
+4645
+],
+"keys": [
+"blackfire",
+"sorcerers",
+"liandrys",
+"bloodletters",
+"rabadons",
+"shadowflame"
+]
+}
+}

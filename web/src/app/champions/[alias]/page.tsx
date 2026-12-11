@@ -72,7 +72,7 @@ import ShowMore from "@/components/champion/ShowMore";
 import { LazyItems, LazyMates } from "@/components/champion/LazyLists";
 import { MATES_FIRST } from "@/lib/champion-lists";
 import SimTag from "@/components/champion/SimTag";
-import { championPlaystyles, CUE_LABEL, signedPct, VERDICT_LABEL, type FunStyle } from "@/lib/fun-builds";
+import { CUE_LABEL, signedPct, VERDICT_LABEL, type FunStyle } from "@/lib/fun-builds";
 import Quests from "@/components/champion/Quests";
 import AugmentTable from "@/components/champion/AugmentTable";
 import SectionRail from "@/components/champion/SectionRail";
@@ -117,6 +117,8 @@ import { damageTypes } from "@/lib/damage-types";
 import { augmentSynergy } from "@/lib/augment-synergy";
 import { DRIVER_LABEL, itemDrivers, rareWinner, timesPart, type Driver } from "@/lib/item-drivers";
 import DriverIcon from "@/components/champion/DriverIcon";
+import { projectedTabs } from "@/lib/tab-labels";
+import { nicheNeeds, projectedNeeds, type TabNeeds } from "@/lib/tab-augments";
 
 const AUG_NAMES = augmentNames as Record<string, string>;
 /** A situational pick from another build tab, for the card's folded "From other styles" row. */
@@ -270,7 +272,7 @@ export async function generateMetadata({
     c.winRate !== undefined
       ? ` ${c.tier} tier, ${pct(c.winRate)} win rate on patch ${patchName(c.patch)}.`
       : "";
-  const best = rankedAugments(c.alias).filter((a) => offeredAlone(a.id)).slice(0, 3);
+  const best = rankedAugments(c.alias).filter((a) => offeredAlone(a.id) && !a.projected).slice(0, 3);
   const augs = best.length
     ? ` Best augments: ${best.map((a) => a.name).join(", ")}.`
     : "";
@@ -695,6 +697,9 @@ export default async function ChampionPage({
       pooled: undefined,
       stages: pickStages.get(a.id),
       deepScore: scores.get(a.id),
+      // No games with it yet (a new patch's new augment): its DeepScore is projected, or missing where nothing projects
+      // it yet (lib/champion-augments.ts).
+      projected: scores.projected?.has(a.id) || scores.unscored?.has(a.id) || undefined,
       // The win rate boost and the DeepScore hover's win-rate-point lead are for the signed-in owner only (Riot's
       // developer policy, lib/owner-view.ts): AugmentTable fetches them after sign-in.
       lift: undefined,
@@ -703,9 +708,10 @@ export default async function ChampionPage({
       changesBuild: changers.has(a.id),
     }))
     .sort(byScore(scores));
-  // The card's picks: augments the game offers on their own (offeredAlone; Flashbang only comes with Flashy). The table
-  // below still lists every augment.
-  const pickRows = augRows.filter((a) => offeredAlone(a.id));
+  // The card's picks: augments the game offers on their own (offeredAlone; Flashbang only comes with Flashy) that games
+  // back (a new augment's projected DeepScore stays in the table). The table below still lists every augment.
+  const offeredRows = augRows.filter((a) => offeredAlone(a.id));
+  const pickRows = offeredRows.filter((a) => !a.projected);
   const synergyPairs = augmentSynergy(c.alias, augRows.map((a) => a.id));
   // The Augment synergies panel: a short, curated list (Nico 2026-11-24: "don't need as many as 32… realistic, compounding,
   // not repeated"). Confirmed-mechanic pairs that add to each other, both augments taken by at least a quarter as many of
@@ -758,7 +764,7 @@ export default async function ChampionPage({
     ).flatMap((k) => (radar.get(k) ? [radar.get(k)!] : []));
   };
   const perf = perfOf(c.radar);
-  // The chance a game offers both augments of a pair (lib/pair-odds.ts), for Augment synergies and the Combo tabs.
+  // The chance a game offers both augments of a pair (lib/pair-odds.ts), for Augment synergies and the Hybrid tabs.
   const pairOdds = championPairOdds(c.alias);
   // A row holding an item only an augment hands out is tagged. (The Adjusted / Raw switch left 2026-11-24: no list held
   // such a row, and its expected win rates moved rows with thousands of games; the lists show the real numbers.)
@@ -903,7 +909,7 @@ export default async function ChampionPage({
   // A path of item ids laid onto its core row: lib/style-path.ts swapPath.
   type PathPlan = { core: ItemRow; situ: typeof p.situational; rush: number[]; swaps: typeof p.augmentSwaps; start: ItemRow | null; tab: number | null; sim?: number; projected?: boolean };
   // `main`: the tab the card opens on (Recommended's, else the first); `rec`: it holds the Recommended path.
-  type TabSpec = { key: string; label: string; style: string | null; score?: number; share?: number; marks: NonNullable<BuildTab["marks"]>; skill: typeof bestSkill; ownSkill: boolean; main: boolean; rec?: boolean; variant?: number; deep: PathPlan; popular: PathPlan | null; projected?: boolean; build: (typeof p.builds)[number] | null; unlocks?: { augment: number; sim: number }[] };
+  type TabSpec = { key: string; label: string; style: string | null; score?: number; share?: number; marks: NonNullable<BuildTab["marks"]>; skill: typeof bestSkill; ownSkill: boolean; main: boolean; rec?: boolean; variant?: number; deep: PathPlan; popular: PathPlan | null; projected?: boolean; build: (typeof p.builds)[number] | null; unlocks?: { augment: number; sim: number }[]; needs?: TabNeeds | null };
   const tabStyles = buildTabStyles(p);
   // A played variant's hover (data/estimates/played_variants.json): why it works, the simulator's numbers against the
   // same item on the usual build, and the item's real games on the champion in any build (not this exact path).
@@ -976,6 +982,8 @@ export default async function ChampionPage({
           popular: null,
           build: b,
           unlocks: b.niche ? unlocksFor(c.alias, b.style, b.triggers ?? []) : undefined,
+          // "!" on a tab whose style relies on certain augments (Nico 2026-12-07; lib/tab-augments.ts)
+          needs: b.niche && !isMain ? nicheNeeds(c.alias, style, b.style, b.triggers ?? []) : null,
         };
       })
     : bestCore
@@ -1017,7 +1025,7 @@ export default async function ChampionPage({
   // A single build (no style of its own on the tab) stands for the style players build.
   const soleStyle = specs.length === 1 && !specs[0].style ? (rec?.style ?? p.popularStyle ?? null) : null;
   const covered = new Set<string>([...specs.flatMap((s) => (s.style ? [s.style] : [])), ...(soleStyle ? [soleStyle] : [])]);
-  const funTabs = specs.length ? championPlaystyles(c.alias).filter((f) => !covered.has(f.style)) : [];
+  const funTabs = specs.length ? projectedTabs(c.alias, covered, new Set(specs.map((s) => s.key))) : [];
   // The single build gets a name and its marks once projected tabs sit beside it.
   if (funTabs.length && specs.length === 1 && !specs[0].style) {
     const style = soleStyle;
@@ -1085,7 +1093,7 @@ export default async function ChampionPage({
           </div>
         </div>
         {f.combo && f.synergy != null && (
-          // Combo playstyle (research/augment-pairs): the pair it is built around, what the pair adds beyond the two
+          // Hybrid playstyle (research/augment-pairs): the pair it is built around, what the pair adds beyond the two
           // alone (simulated, scaled to what real games show), how often a game offers both, and the build with only one.
           <div className="cp-mini cp-fun-nums cp-fun-combo">
             <small>
@@ -1147,13 +1155,17 @@ export default async function ChampionPage({
     score: s.score,
     share: s.share,
     marks: s.marks,
+    needs: s.needs ?? undefined,
     panel: cardTiles(s.skill, planOf(s, s.deep), { ownSkill: s.ownSkill }),
   }));
   for (const f of funTabs)
     buildTabs.push({
       key: f.key,
-      label: f.combo ? "Combo" : (ARCH_LABEL[f.style] ?? f.style),
+      // the old "Combo" tab's links (?build=combo-<ids>) open its Hybrid tab
+      keys: f.combo ? [`combo-${f.combo.map((a) => a.id).join("-")}`] : undefined,
+      label: f.combo ? "Hybrid" : (ARCH_LABEL[f.style] ?? f.style),
       style: f.combo ? undefined : f.style,
+      needs: projectedNeeds(c.alias, f.style, f.augments.map((a) => a.id), f.combo?.map((a) => a.id)) ?? undefined,
       score: funScores[f.key],
       projected: true,
       marks: [
@@ -1188,7 +1200,7 @@ export default async function ChampionPage({
     specs.flatMap((s) => {
       if (!s.build || s.main) return [];
       const keep = new Set(s.build.augments);
-      const ids = pickRows.filter((a) => keep.has(a.id)).map((a) => a.id);
+      const ids = offeredRows.filter((a) => keep.has(a.id)).map((a) => a.id);
       return ids.length >= 3 ? [[s.key, ids]] : [];
     }),
   );
