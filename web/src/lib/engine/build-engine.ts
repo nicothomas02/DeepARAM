@@ -3166,7 +3166,11 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     // skipped for something else (later in the path or off it) and moves behind the rest. Boots are skipped once you've
     // bought past their place without starting them (plain Boots owned means you're building them).
     // a first-buy item bought before the path's first item doesn't pass it over (firstBuys: Hubris then The Collector)
-    const n = fin.filter((i) => !(RULES.firstBuys.on && FIRST_BUYS.has(i))).length;
+    // ... nor does the Weapon of Destiny item with the augment held: destinyFirst made it the path's first legendary,
+    // so buying it follows the path (Nico 2026-12-11, Akshan: Blade of the Ruined King as the Weapon pushed Yun Tal last
+    // and Infinity Edge up with no crit yet)
+    const destinyId = RULES.destinyFirst.on && taken.includes(WEAPON_OF_DESTINY) && champ?.destiny ? itemId(champ.destiny.icon) : null;
+    const n = fin.filter((i) => !(RULES.firstBuys.on && FIRST_BUYS.has(i)) && i !== destinyId).length;
     const nonBoot = build.filter((it) => !bootIds.has(itemId(it.icon)));
     const bootsAt = build.findIndex((it) => bootIds.has(itemId(it.icon)));
     const beforeBoots = bootsAt < 0 ? 0 : build.slice(0, bootsAt).filter((it) => !bootIds.has(itemId(it.icon))).length;

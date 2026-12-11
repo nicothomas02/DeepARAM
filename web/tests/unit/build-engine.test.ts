@@ -1718,6 +1718,23 @@ describe("build engine", () => {
     try { expect(rolePair("Seraphine", 6617, 6655)).toBe(false); } finally { RULES.rolePairs.on = true; }
   }, 60_000);
 
+  it("buying the Weapon of Destiny item the path put first doesn't count as skipping the path's first item (destinyFirst, ownedReplan: Akshan)", async () => {
+    // Nico's Akshan game 2026-12-11: Weapon of Destiny made Blade of the Ruined King the first legendary; once bought, the
+    // card's first item (Yun Tal) counted as skipped and went last, and Infinity Edge came next with no crit yet
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, pk = (await picksJSON()) as Picks;
+    const c = champs.find((x) => x.id === "Akshan")!;
+    const enemies = ["Belveth", "Sylas", "Sion", "Aurora", "Yasuo"].map((e) => ({ champ: e, items: [] as number[], level: 6 }));
+    const run = (items: number[]) => plan({ champ: c, kinds: k, picks: pk, fit: null, game: { champ: "Akshan", items, level: 9, enemies }, taken: [3081] });
+    const d = run([]).next[0];
+    expect(d).toBeTruthy();
+    const destiny = itemId(d.icon)!;
+    const before = ids(run([]).path).filter((i) => i !== destiny && !k.boots.includes(i!))[0];
+    const after = run([destiny]);
+    expect(itemId(after.next.find((x) => !k.boots.includes(itemId(x.icon)!))!.icon)).toBe(before);
+    expect(after.rules).not.toContain("ownedReplan");
+  }, 60_000);
+
   it("never plans two items of one limit group, on any champion's real data", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds;

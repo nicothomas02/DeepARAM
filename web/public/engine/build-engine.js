@@ -38398,7 +38398,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     if (RULES.ownedReplan.on) {
       const buildIds = build.map((it) => itemId(it.icon));
       const fin = [...owned].filter((i) => (k?.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i));
-      const n = fin.filter((i) => !(RULES.firstBuys.on && FIRST_BUYS.has(i))).length;
+      const destinyId = RULES.destinyFirst.on && taken.includes(WEAPON_OF_DESTINY) && champ?.destiny ? itemId(champ.destiny.icon) : null;
+      const n = fin.filter((i) => !(RULES.firstBuys.on && FIRST_BUYS.has(i)) && i !== destinyId).length;
       const nonBoot = build.filter((it) => !bootIds.has(itemId(it.icon)));
       const bootsAt = build.findIndex((it) => bootIds.has(itemId(it.icon)));
       const beforeBoots = bootsAt < 0 ? 0 : build.slice(0, bootsAt).filter((it) => !bootIds.has(itemId(it.icon))).length;

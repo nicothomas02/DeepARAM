@@ -1958,7 +1958,9 @@ void PlanRun::next_order() {
     Ids fin;
     for (double i : owned.list()) if (cost(i) >= 2000 && !bootIds.has(i)) fin.push_back(i);
     double n = 0;
-    for (double i : fin) if (!(rule("firstBuys") && FIRST_BUYS.has(i))) n++;
+    // ... nor the Weapon of Destiny item with the augment held (destinyFirst made it the path's first legendary)
+    const double destinyId = rule("destinyFirst") && taken_has(WEAPON_OF_DESTINY) && champ.get("destiny").truthy() ? iid(champ.get("destiny")) : -1;
+    for (double i : fin) if (!(rule("firstBuys") && FIRST_BUYS.has(i)) && i != destinyId) n++;
     Arr nonBoot;
     for (const Val& it : build) if (!bootIds.has(iid(it))) nonBoot.push_back(it);
     double bootsAt = -1;
