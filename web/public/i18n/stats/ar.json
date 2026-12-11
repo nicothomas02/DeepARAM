@@ -485,5 +485,12 @@
  "Its team won": "فاز فريقه",
  "In your games": "في مبارياتك",
  "Every champion in your games, either team": "كل بطل في مبارياتك، من الفريقين",
- "All players": "كل اللاعبين"
+ "All players": "كل اللاعبين",
+ "Play": "الأداء",
+ "Last played": "آخر لعب",
+ "How you played compared with your usual game: takedowns, deaths, damage, damage taken and healing per minute, each against that champion's usual with the same kind of build, weighted by how much it moves wins. Strong or weak teammates sway it less than the win rate.": "أداؤك مقارنةً بلعبتك المعتادة: عمليات القتل والمساعدة والوفيات والضرر والضرر المتلقى والشفاء في الدقيقة، كلٌّ منها مقارنةً بالمعتاد لهذا البطل بنفس نوع البناء، وموزونة بمدى تأثيرها على الفوز. يؤثر الزملاء الأقوياء أو الضعفاء فيه أقل من نسبة الفوز.",
+ "pts vs your usual game": "نقطة مقابل لعبتك المعتادة",
+ "Epic": "ملحمي",
+ "Basic": "أساسي",
+ "Starter": "بداية"
 }

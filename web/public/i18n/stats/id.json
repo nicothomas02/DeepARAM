@@ -485,5 +485,12 @@
  "Its team won": "Timnya menang",
  "In your games": "Di game-mu",
  "Every champion in your games, either team": "Setiap champion di game-mu, kedua tim",
- "All players": "Semua pemain"
+ "All players": "Semua pemain",
+ "Play": "Main",
+ "Last played": "Terakhir dimainkan",
+ "How you played compared with your usual game: takedowns, deaths, damage, damage taken and healing per minute, each against that champion's usual with the same kind of build, weighted by how much it moves wins. Strong or weak teammates sway it less than the win rate.": "Cara kamu bermain dibandingkan permainan biasamu: takedown, kematian, damage, damage diterima, dan heal per menit, masing-masing dibandingkan nilai biasa champion itu dengan jenis build yang sama, dibobot menurut pengaruhnya pada kemenangan. Rekan tim kuat atau lemah memengaruhinya lebih sedikit daripada win rate.",
+ "pts vs your usual game": "poin vs permainan biasamu",
+ "Epic": "Epik",
+ "Basic": "Dasar",
+ "Starter": "Awal"
 }

@@ -485,5 +485,12 @@
  "Its team won": "Echipa lui a câștigat",
  "In your games": "În meciurile tale",
  "Every champion in your games, either team": "Fiecare campion din meciurile tale, ambele echipe",
- "All players": "Toți jucătorii"
+ "All players": "Toți jucătorii",
+ "Play": "Joc",
+ "Last played": "Ultima dată jucat",
+ "How you played compared with your usual game: takedowns, deaths, damage, damage taken and healing per minute, each against that champion's usual with the same kind of build, weighted by how much it moves wins. Strong or weak teammates sway it less than the win rate.": "Cum ai jucat față de meciul tău obișnuit: eliminări, morți, daune, daune primite și vindecare pe minut, fiecare față de valoarea obișnuită a campionului cu același tip de build, ponderate după cât influențează victoria. Coechipierii puternici sau slabi îl influențează mai puțin decât rata de victorii.",
+ "pts vs your usual game": "pct. față de meciul tău obișnuit",
+ "Epic": "Epic",
+ "Basic": "De bază",
+ "Starter": "De start"
 }

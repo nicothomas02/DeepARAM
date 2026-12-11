@@ -1,7 +1,8 @@
 // My Stats on /account (components/AppStats.tsx), from the games the DeepARAM app saved to this account: the totals,
 // every champion played, and one champion's own games, augments and items. No data imports, so it runs in the browser.
 
-import { grade, lowerBound, type Graded } from "./deepscore";
+import { grade, gradeAgainst, lowerBound, type Graded } from "./deepscore";
+import { playScore } from "./play-score";
 import { setOf } from "./sets";
 
 export type MyStats = {
@@ -46,10 +47,37 @@ export function personalScores(picks: { n: number; w: number }[], mean: number):
   return grade(picks.map((p) => lowerBound(p.w / Math.max(1, p.n), p.n, mean, PERSONAL_PRIOR)));
 }
 
-type Tally = { n: number; w: number; k: number; d: number; a: number; dmg: number; secs: number; last: number };
-const empty = (): Tally => ({ n: 0, w: 0, k: 0, d: 0, a: 0, dmg: 0, secs: 0, last: 0 });
+/** Pseudo-games of an average play score added to each champion's games (lib/play-score.ts), so a few good games
+ *  don't lift a champion on their own. Weight of the play score next to the win rate: 2 to 1, the mix that held up
+ *  best on held-out games (research/personal-score). */
+export const PLAY_PRIOR = 4;
+export const PLAY_WEIGHT = 2;
+
+/** Champion DeepScore from both the win rate (as personalScores) and the average play score: each put on one scale
+ *  across the list, then added (play counting PLAY_WEIGHT times). The edge stays the win-rate one. Falls back to personalScores when no game has a play score. */
+export function blendedScores(picks: { n: number; w: number; play: number; pn: number }[], mean: number): Graded[] {
+  const wins = picks.map((p) => lowerBound(p.w / Math.max(1, p.n), p.n, mean, PERSONAL_PRIOR));
+  const base = gradeAgainst(wins, wins);
+  if (!picks.some((p) => p.pn > 0)) return base;
+  const play = picks.map((p) => p.play / (p.pn + PLAY_PRIOR));
+  const z = (v: number[]) => {
+    const m = v.reduce((a, b) => a + b, 0) / v.length;
+    const sd = Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / v.length) || 1;
+    return v.map((x) => (x - m) / sd);
+  };
+  const zw = z(wins), zp = z(play);
+  return grade(zw.map((w, i) => w + PLAY_WEIGHT * zp[i])).map((g, i) => ({ ...g, edge: base[i].edge }));
+}
+
+type Tally = { n: number; w: number; k: number; d: number; a: number; dmg: number; secs: number; last: number; play: number; pn: number };
+const empty = (): Tally => ({ n: 0, w: 0, k: 0, d: 0, a: 0, dmg: 0, secs: 0, last: 0, play: 0, pn: 0 });
 function add(t: Tally, { g, p }: Mine) {
   t.n++;
+  const ps = playScore(p.championId, p.stats, g.gameDuration);
+  if (ps !== null) {
+    t.play += ps;
+    t.pn++;
+  }
   if (p.stats.win) t.w++;
   t.k += p.stats.kills;
   t.d += p.stats.deaths;
@@ -75,7 +103,7 @@ export function summary(games: HistoryGame[], me: string, alias: (id: number) =>
   }
   const rate = all.w / all.n;
   const rows = [...champs].map(([id, c]) => ({ id, alias: alias(id) ?? "", ...c, kda: kda(c) }));
-  const scores = personalScores(rows, rate);
+  const scores = blendedScores(rows, rate);
   return {
     games: all.n,
     wins: all.w,
@@ -87,6 +115,8 @@ export function summary(games: HistoryGame[], me: string, alias: (id: number) =>
       .sort(newestFirst)
       .slice(0, recent)
       .map((x) => ({ id: x.g.gameId ?? x.g.gameCreation, win: x.p.stats.win, champ: alias(x.p.championId) ?? "" })),
+    /** Average play score over every game that has one: Play columns show each champion and game against it. */
+    playMean: all.pn ? all.play / all.pn : 0,
     champions: rows.map((c, i) => ({ ...c, deepScore: scores[i].deepScore, edge: scores[i].edge })),
   };
 }
@@ -96,19 +126,23 @@ const ITEM_SLOTS = [0, 1, 2, 3, 4, 5, 6] as const;
 
 /** One champion's games: totals against the player's other games, its augments and finished items (`known` says
  *  which item ids count) with their own DeepScores, and every game, newest first. Null if they haven't played it. */
-export function championStats(games: HistoryGame[], me: string, championId: number, known: (item: number) => boolean) {
+export function championStats(games: HistoryGame[], me: string, championId: number, known: (item: number) => boolean, tierOf: (item: number) => string = () => "") {
   const list = mine(games, me);
   const on = list.filter((x) => x.p.championId === championId).sort(newestFirst);
   if (!on.length) return null;
   const t = empty();
   on.forEach((x) => add(t, x));
   const others = list.filter((x) => x.p.championId !== championId);
+  const everyone = empty();
+  list.forEach((x) => add(everyone, x));
   const otherRate = others.length ? others.filter((x) => x.p.stats.win).length / others.length : null;
   const played = new Map<number, number>();
   for (const x of list) played.set(x.p.championId, (played.get(x.p.championId) ?? 0) + 1);
   const rank = [...played.values()].filter((n) => n > on.length).length + 1;
 
-  const picks = (ids: (x: Mine) => number[]) => {
+  // Each pick scored against the others of its group only (items: of its tier, so a legendary isn't ranked against
+  // components, Nico 2026-12-11; augments: one group).
+  const picks = (ids: (x: Mine) => number[], groupOf: (id: number) => string = () => "") => {
     const m = new Map<number, { n: number; w: number }>();
     for (const x of on)
       for (const id of new Set(ids(x))) {
@@ -117,9 +151,13 @@ export function championStats(games: HistoryGame[], me: string, championId: numb
         if (x.p.stats.win) c.w++;
         m.set(id, c);
       }
-    const rows = [...m].map(([id, c]) => ({ id, ...c }));
-    const scores = personalScores(rows, t.w / t.n);
-    return rows.map((r, i) => ({ ...r, deepScore: scores[i].deepScore, edge: scores[i].edge }));
+    const rows = [...m].map(([id, c]) => ({ id, ...c, tier: groupOf(id) }));
+    const out = new Map<number, { deepScore: number; edge: number }>();
+    for (const tier of new Set(rows.map((r) => r.tier))) {
+      const part = rows.filter((r) => r.tier === tier);
+      personalScores(part, t.w / t.n).forEach((g, i) => out.set(part[i].id, g));
+    }
+    return rows.map((r) => ({ ...r, deepScore: out.get(r.id)!.deepScore, edge: out.get(r.id)!.edge }));
   };
   const augments = (x: Mine) => AUGMENT_SLOTS.map((i) => x.p.stats[`playerAugment${i}`] ?? 0).filter((id) => id > 0);
   const items = (x: Mine) => ITEM_SLOTS.map((i) => x.p.stats[`item${i}`] ?? 0).filter((id) => id > 0 && known(id));
@@ -133,10 +171,14 @@ export function championStats(games: HistoryGame[], me: string, championId: numb
     assists: t.a / t.n,
     damage: Math.round(t.dmg / t.n),
     duration: Math.round(t.secs / t.n),
+    /** Average play score (lib/play-score.ts) in log-odds, null when no game has one. */
+    play: t.pn ? t.play / t.pn : null,
+    /** The same over all the player's games, to show this champion's against. */
+    playMean: everyone.pn ? everyone.play / everyone.pn : 0,
     otherRate,
     rank,
     augments: picks(augments),
-    items: picks(items),
+    items: picks(items, tierOf),
     list: on.map((x) => ({
       id: x.g.gameId ?? x.g.gameCreation,
       played: x.g.gameCreation,
@@ -146,6 +188,7 @@ export function championStats(games: HistoryGame[], me: string, championId: numb
       deaths: x.p.stats.deaths,
       assists: x.p.stats.assists,
       damage: x.p.stats.totalDamageDealtToChampions,
+      play: playScore(x.p.championId, x.p.stats, x.g.gameDuration),
       augments: augments(x),
       items: items(x),
     })),
