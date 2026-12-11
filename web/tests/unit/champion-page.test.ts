@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildOrder, championPage, OWN_ITEM_SHARE, RECOMMENDED_MIN_PICK, scoreRows } from "@/lib/champion-page";
+import { buildOrder, buildTabStyles, championPage, OWN_ITEM_SHARE, RECOMMENDED_MIN_PICK, scoreRows, STYLE_CONTEND_SHARE } from "@/lib/champion-page";
 import cardSlotSwaps from "@/data/card-slot-swaps.json";
 import championIds from "@/data/champion-ids.json";
 import { champList } from "@/lib/champions";
@@ -412,4 +412,46 @@ describe("items that transform (best-items sweep 2026-12-07: Tear items were on 
       }
     }
   });
+});
+
+// Nico 2026-12-11 (card "Let well-played styles (5%+ of games) compete for the page default?": "Yes, if items clearly
+// lead"): a niche or played style with 5%+ of games whose items win clearly more at the same buy slot takes the default.
+describe("a well-played style whose items clearly win more takes the default (styleContender)", () => {
+  it("Rakan's enchanter style (Zeke's, Locket, Knight's Vow; 18% of games) is his first tab and Recommended", () => {
+    const p = championPage("Rakan")!;
+    expect(p.builds[0].style).toBe("enchanter");
+    expect(p.builds[0].contends).toBe(true);
+    expect(p.recommended?.core.items).toEqual(p.builds[0].core.items);
+    const t = buildTabStyles(p);
+    expect(t.recAt).toBe(p.builds.indexOf(p.builds[0]));
+  });
+  it("a rare style never contends, however much its items win (Lux's enchanter build, under 1% of games)", () => {
+    const p = championPage("Lux")!;
+    expect(p.builds[0].style).toBe("ap");
+    expect(p.builds.some((b) => b.contends)).toBe(false);
+  });
+  it("a style whose items its players buy late isn't a style to open with (Zeri: Bloodthirster and Mercurial come 5th in her crit builds)", () => {
+    const p = championPage("Zeri")!;
+    expect(p.builds.some((b) => b.contends)).toBe(false);
+    expect(p.builds[0].style).toBe("crit");
+  });
+  it("on every champion, at most one style contends, with 5%+ of games and core items each 2%+ of games", () => {
+    let n = 0;
+    for (const alias of Object.keys(championIds)) {
+      const p = championPage(alias);
+      if (!p) continue;
+      const c = p.builds.filter((b) => b.contends);
+      expect(c.length, alias).toBeLessThanOrEqual(1);
+      if (!c.length) continue;
+      n++;
+      expect(p.builds[0], alias).toBe(c[0]);
+      expect(c[0].share, alias).toBeGreaterThanOrEqual(STYLE_CONTEND_SHARE);
+      for (const i of c[0].core.items) {
+        const r = p.items.find((x) => x.items.length === 1 && x.items[0] === i);
+        expect(r?.pickRate ?? 0, `${alias} ${i}`).toBeGreaterThanOrEqual(RECOMMENDED_MIN_PICK);
+      }
+    }
+    expect(n).toBeGreaterThan(0);
+    expect(n).toBeLessThan(15);
+  }, 240_000);
 });
