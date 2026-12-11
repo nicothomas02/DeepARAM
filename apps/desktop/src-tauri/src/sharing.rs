@@ -535,8 +535,9 @@ fn new_key() -> Option<String> {
     Some(b.iter().map(|x| format!("{x:02x}")).collect())
 }
 
-/// Only for the one-time move of games shared before the key: posts with the client's sign-in token and server.
-fn send_to(lcu: &Lcu, url: &str, mut body: Value) -> Result<Value, ()> {
+/// Posts with the client's sign-in token and server: the one-time move of games shared before the key, and the owner's
+/// "App vs you" card (archive.rs relay_advice).
+pub(crate) fn send_to(lcu: &Lcu, url: &str, mut body: Value) -> Result<Value, ()> {
     let region = lcu.get("/riotclient/region-locale").unwrap_or(Value::Null);
     let platform = platform_for(region["region"].as_str().unwrap_or("")).ok_or(())?;
     let token = lcu

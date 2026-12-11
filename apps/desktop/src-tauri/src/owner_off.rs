@@ -4,6 +4,10 @@
 
 pub mod archive {
     pub fn watch(_app: tauri::AppHandle) {}
+    #[tauri::command]
+    pub fn my_champions(_app: tauri::AppHandle) -> serde_json::Value {
+        serde_json::Value::Null
+    }
 }
 
 pub mod phone {
