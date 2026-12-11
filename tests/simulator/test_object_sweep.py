@@ -81,7 +81,7 @@ def test_icathias_fall_lifts_the_immolate_limit(run_sim):
     assert _clash(run_sim, "Ornn", "hollow_radiance,bamis_cinder", "icathias_fall")  # Bami's isn't lifted
 
 
-def test_titans_resolve_levels_every_few_stacks():
+def test_titans_resolve_levels_every_seven_stacks():
     """kiwi.bin: Stacks_Max per level (7 until 26.23, 8 from 26.24), MaxLevel 2; wiki 'For every 7 stacks of
     Juggernauting'. Each stack carries one level's share of that level's Adaptive Force (25-75 by level), so the full
     stacks give the same top as before, sooner."""
