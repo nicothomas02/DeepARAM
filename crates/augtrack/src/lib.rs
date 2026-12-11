@@ -572,6 +572,12 @@ impl Tracker {
             // a reroll or a new screen: only clicks on these cards count (a pick on a card the reroll didn't change
             // carries over: Alistar 2026-11-27)
             self.card_clicks.clear();
+            // the carried pick is this screen's last card click, so a play click after the screen goes doesn't replace
+            // it (Ahri 2026-12-08, round 3: the pick on No Mana, No Problem came 0.01 s before the reroll's new card
+            // was read; a click over the middle card 3 s after the screen went marked Upgrade Zhonya's)
+            if let Some(c) = &self.last_click {
+                self.card_clicks.push((ids.clone(), c.i, false));
+            }
             if old.is_empty() {
                 // clicks made before the cards were first read (Alistar 2026-11-27: picked 2 s after the screen opened)
                 let early = std::mem::take(&mut self.early_clicks);
