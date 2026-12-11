@@ -25,6 +25,16 @@ his verdicts are observations to test with data and the simulator).
 """
 import json, re, sys
 judged = json.load(open(sys.argv[1])); led = json.load(open(sys.argv[2])); CIRC = json.load(open(sys.argv[3]))
+# Nico 2026-12-11: "keep default build as assuming no augments impacting build". Each gap is re-measured on augment-free
+# games (data/estimates/augment_free.json, the card's own augment-free scoring: each item's augment-driven share of its
+# players and the win-rate points they carry come out, its games shrink by that share) and must still clear 1 pt + 2 SE.
+AF = json.load(open("data/estimates/augment_free.json"))["champions"]
+def free_clear(cid, r):
+    h = AF.get(str(cid), {}).get("hold", {})
+    R = h.get(str(r["id"]), [0, 0]); C = h.get(str(r["rep_id"]), [0, 0])
+    se = r["gap"] / r["z"] if r.get("z") else 9
+    gap = r["gap"] - (R[1] - C[1]); se = se / max(0.3, 1 - max(R[0], C[0])) ** 0.5
+    return gap - 1 - 2 * se >= 0, round(gap, 1)
 # Nico 2026-12-11: his verdicts are observations to test, never per-champion rules, so there is no keep list: his
 # Nami / Xayah / Irelia notes became the general augment and enemy-team screen below.
 IDS = json.load(open("web/src/data/champion-ids.json"))
@@ -57,7 +67,7 @@ def enemy_cond(cid, i):
     if z("emark") >= 3: return "vs marksmen"
     if z("etank") >= 3: return "vs tanks"
     return None
-dropped = []; kept_old = []; conditional = []
+dropped = []; kept_old = []; conditional = []; not_free = []
 for c, m in list(cur["champions"].items()):
     for f, l in list(m.items()):
         if aug_led(ROLE_OF.get(int(c)), l):
@@ -78,6 +88,8 @@ for alias, v in judged.items():
     best = {}
     for r in v["rare"]:
         if not (r["clear"] and r["sim"] is not None and r["sim"] >= 0.5 and not aug_led(role, r["id"])): continue
+        ok, r["free_gap"] = free_clear(cid, r)
+        if not ok: not_free.append((alias, r["replaces"], r["item"], r["gap"], r["free_gap"])); continue
         f = r["rep_id"]
         why = ("augment" if aug_driven(cid, r["id"]) else None) or enemy_cond(cid, r["id"])
         if why: conditional.append((alias, r["replaces"], r["item"], why)); continue
@@ -91,9 +103,10 @@ for alias, v in judged.items():
     for f, r in sorted(best.items(), key=lambda x: -x[1]["sim"]):
         if r["id"] in used: continue
         used.add(r["id"]); cur["champions"].setdefault(cid, {})[str(f)] = r["id"]; added.append((alias, r))
-cur["about"] = cur["about"].split(" Since 2026-12-11")[0] + (" Since 2026-12-11 (Nico's card 'Swap when real + sim agree', research/card-slots/slot_swaps_rare.py): also rarer items (0.5%+ of games) whose real lead over the card item in their buy slot clears 1 pt + 2 SE and that the calibrated simulator puts +0.5 pts or more ahead; replacements whose buyers are augment-led (40%+ of the role's buyers hold an augment that drives the item) are left out, old ones included. Items that pay off only in some games (an augment drives them, or their buyers face a particular enemy team: research/rare-items/circumstances.py) stay in-game options.")
+cur["about"] = cur["about"].split(" Since 2026-12-11")[0] + (" Since 2026-12-11 (Nico's card 'Swap when real + sim agree', research/card-slots/slot_swaps_rare.py): also rarer items (0.5%+ of games) whose real lead over the card item in their buy slot clears 1 pt + 2 SE and that the calibrated simulator puts +0.5 pts or more ahead; replacements whose buyers are augment-led (40%+ of the role's buyers hold an augment that drives the item) are left out, old ones included. Items that pay off only in some games (an augment drives them, or their buyers face a particular enemy team: research/rare-items/circumstances.py) stay in-game options, and every gap must also clear on augment-free games (augment_free.json: Nico, 'keep default build as assuming no augments impacting build').")
 json.dump(cur, open(path, "w"), indent=0)
 print(f"added {len(added)}, dropped {len(dropped)} augment-led; now {sum(len(m) for m in cur['champions'].values())} slots on {len(cur['champions'])} champions")
-json.dump(dict(added=[(a, r["replaces"], r["item"], r["gap"], r["sim"]) for a, r in added], dropped=dropped, kept_old=kept_old,
+json.dump(dict(added=[(a, r["replaces"], r["item"], r["gap"], r["sim"], r.get("free_gap")) for a, r in added], not_augment_free=not_free, dropped=dropped, kept_old=kept_old,
                conditional=sorted(set(conditional))), open("/tmp/slot-swaps-rare-log.json", "w"), indent=1)
+print(f"{len(not_free)} no longer clear on augment-free games: {not_free}")
 print(f"kept {len(kept_old)} old swaps (card item answers an enemy); {len(set(conditional))} candidates left for in game")

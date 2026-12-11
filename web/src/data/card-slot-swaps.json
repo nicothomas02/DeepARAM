@@ -1,5 +1,5 @@
 {
-"about": "Card slot swaps (Nico 2026-12-04 asks; research/card-slots): a later option takes a card item's place (5th/6th items, and a core item where the swapped core is one of the champion's real 3-item cores) with 1,000+ games and 0.5%+ pick, in two tiers. Clear: real games show it clearly ahead (1+ pt, 3+ standard errors) and the simulator agrees (level 15, card build vs the swapped build: default fight mix damage +1% or more, time alive down at most 2%; full 5v5 fights vs a mixed team, five tanks and five mages: no team below -2% damage). Even (Nico: balance play rate with win rate, so a popular item that isn't better gives way): real games rate it at least as high and the simulator clearly favours it (mix damage +3% or more, time alive down at most 2% in the mix and in every 5v5 team, no team below -2% damage). Enchanter ally-buff items are left out (the simulator doesn't count ally buffs yet). Items whose stacks the simulator undercounts (Mana Charge items, Hubris) are never swapped out. Champions whose role score is support are judged on heal and shield given in place of damage. Keys: champion id -> {card item base id: replacement base id}. Since 2026-12-05: the replacement needs 2%+ of the champion's games, or 1%+ with a real lead beyond noise (z >= 1.96); swaps follow the card's style (heal and shield given only on support cards; no support-only item on an AP or AD card). Since 2026-12-11 (Nico's card 'Swap when real + sim agree', research/card-slots/slot_swaps_rare.py): also rarer items (0.5%+ of games) whose real lead over the card item in their buy slot clears 1 pt + 2 SE and that the calibrated simulator puts +0.5 pts or more ahead; replacements whose buyers are augment-led (40%+ of the role's buyers hold an augment that drives the item) are left out, old ones included. Items that pay off only in some games (an augment drives them, or their buyers face a particular enemy team: research/rare-items/circumstances.py) stay in-game options.",
+"about": "Card slot swaps (Nico 2026-12-04 asks; research/card-slots): a later option takes a card item's place (5th/6th items, and a core item where the swapped core is one of the champion's real 3-item cores) with 1,000+ games and 0.5%+ pick, in two tiers. Clear: real games show it clearly ahead (1+ pt, 3+ standard errors) and the simulator agrees (level 15, card build vs the swapped build: default fight mix damage +1% or more, time alive down at most 2%; full 5v5 fights vs a mixed team, five tanks and five mages: no team below -2% damage). Even (Nico: balance play rate with win rate, so a popular item that isn't better gives way): real games rate it at least as high and the simulator clearly favours it (mix damage +3% or more, time alive down at most 2% in the mix and in every 5v5 team, no team below -2% damage). Enchanter ally-buff items are left out (the simulator doesn't count ally buffs yet). Items whose stacks the simulator undercounts (Mana Charge items, Hubris) are never swapped out. Champions whose role score is support are judged on heal and shield given in place of damage. Keys: champion id -> {card item base id: replacement base id}. Since 2026-12-05: the replacement needs 2%+ of the champion's games, or 1%+ with a real lead beyond noise (z >= 1.96); swaps follow the card's style (heal and shield given only on support cards; no support-only item on an AP or AD card). Since 2026-12-11 (Nico's card 'Swap when real + sim agree', research/card-slots/slot_swaps_rare.py): also rarer items (0.5%+ of games) whose real lead over the card item in their buy slot clears 1 pt + 2 SE and that the calibrated simulator puts +0.5 pts or more ahead; replacements whose buyers are augment-led (40%+ of the role's buyers hold an augment that drives the item) are left out, old ones included. Items that pay off only in some games (an augment drives them, or their buyers face a particular enemy team: research/rare-items/circumstances.py) stay in-game options, and every gap must also clear on augment-free games (augment_free.json: Nico, 'keep default build as assuming no augments impacting build').",
 "champions": {
 "84": {
 "4646": 3135
@@ -136,7 +136,6 @@
 },
 "54": {
 "4645": 3100,
-"3089": 4633,
 "3135": 3119
 },
 "57": {
@@ -270,8 +269,7 @@
 },
 "23": {
 "3046": 6333,
-"6676": 6696,
-"3031": 2517
+"6676": 6696
 },
 "4": {
 "4645": 2503,
@@ -282,13 +280,10 @@
 "3085": 3073
 },
 "110": {
-"3124": 3032,
-"3085": 2517,
-"6676": 6672
+"3124": 3032
 },
 "67": {
-"6676": 3046,
-"3124": 3078
+"6676": 3046
 },
 "254": {
 "6676": 3032
@@ -335,9 +330,6 @@
 "10": {
 "3124": 4633
 },
-"104": {
-"3072": 2517
-},
 "133": {
 "3094": 3046
 },
@@ -375,6 +367,9 @@
 "61": {
 "3157": 3137,
 "6655": 6657
+},
+"8": {
+"3065": 4646
 },
 "9": {
 "3157": 4646
