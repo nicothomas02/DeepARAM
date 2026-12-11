@@ -492,5 +492,18 @@
  "Basic": "Podstawowy",
  "Starter": "Startowy",
  "{set} at a glance": "{set} w skrócie",
- "All time at a glance": "Całość w skrócie"
+ "All time at a glance": "Całość w skrócie",
+ "Big comebacks": "Wielkie powroty",
+ "{n} games 5+ kills behind": "{n} gier 5+ zabójstw straty",
+ "Games you won after your team was 5 or more kills behind at any point": "Gry wygrane, choć twoja drużyna w którymś momencie traciła 5 lub więcej zabójstw",
+ "Throws": "Roztrwonione prowadzenie",
+ "{n} games 5+ kills ahead": "{n} gier 5+ zabójstw przewagi",
+ "Games you lost after your team was 5 or more kills ahead at any point": "Gry przegrane, choć twoja drużyna w którymś momencie miała 5 lub więcej zabójstw przewagi",
+ "{wr} after a win": "{wr} po wygranej",
+ "Your win rate in the next game of a session after a loss, against after a win": "Twój odsetek wygranych w następnej grze tej samej sesji po porażce, w porównaniu z grą po wygranej",
+ "Fastest triple": "Najszybsza potrójna",
+ "{s} s": "{s} s",
+ "Shortest time you took to get three kills in a game": "Najkrótszy czas, w jakim zdobyłeś trzy zabójstwa w grze",
+ "Clutch kills": "Zabójstwa w ostatniej chwili",
+ "Share of your kills in won games that came in the last 2 minutes": "Odsetek twoich zabójstw w wygranych grach, które padły w ostatnich 2 minutach"
 }

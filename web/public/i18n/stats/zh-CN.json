@@ -262,7 +262,7 @@
  "1 win": "1 胜",
  "{n} losses": "{n} 连败",
  "{n} wins": "{n} 连胜",
- "After a loss": "输掉一局后",
+ "After a loss": "输后一局",
  "After a win": "赢下一局后",
  "Assists": "助攻",
  "Best champion": "最佳英雄",
@@ -492,5 +492,18 @@
  "Basic": "基础",
  "Starter": "初始",
  "{set} at a glance": "{set} 一览",
- "All time at a glance": "全部时间一览"
+ "All time at a glance": "全部时间一览",
+ "Big comebacks": "大逆转",
+ "{n} games 5+ kills behind": "{n} 场落后 5+ 击杀",
+ "Games you won after your team was 5 or more kills behind at any point": "你的队伍曾落后 5 个或更多击杀后仍获胜的对局",
+ "Throws": "优势被翻",
+ "{n} games 5+ kills ahead": "{n} 场领先 5+ 击杀",
+ "Games you lost after your team was 5 or more kills ahead at any point": "你的队伍曾领先 5 个或更多击杀后仍落败的对局",
+ "{wr} after a win": "赢后一局 {wr}",
+ "Your win rate in the next game of a session after a loss, against after a win": "同一轮连续游戏中，输掉后下一局的胜率与赢下后下一局的胜率对比",
+ "Fastest triple": "最快三杀",
+ "{s} s": "{s} 秒",
+ "Shortest time you took to get three kills in a game": "一局中拿到三次击杀所用的最短时间",
+ "Clutch kills": "关键时刻击杀",
+ "Share of your kills in won games that came in the last 2 minutes": "获胜对局中最后 2 分钟内的击杀占你击杀的比例"
 }

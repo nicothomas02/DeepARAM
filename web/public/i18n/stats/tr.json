@@ -492,5 +492,18 @@
  "Basic": "Temel",
  "Starter": "Başlangıç",
  "{set} at a glance": "{set} bir bakışta",
- "All time at a glance": "Tüm zamanlar bir bakışta"
+ "All time at a glance": "Tüm zamanlar bir bakışta",
+ "Big comebacks": "Büyük geri dönüşler",
+ "{n} games 5+ kills behind": "{n} maç 5+ leş geride",
+ "Games you won after your team was 5 or more kills behind at any point": "Takımın bir noktada 5 veya daha fazla leş gerideyken kazandığın maçlar",
+ "Throws": "Kaçan üstünlükler",
+ "{n} games 5+ kills ahead": "{n} maç 5+ leş önde",
+ "Games you lost after your team was 5 or more kills ahead at any point": "Takımın bir noktada 5 veya daha fazla leş öndeyken kaybettiğin maçlar",
+ "{wr} after a win": "Galibiyetten sonra {wr}",
+ "Your win rate in the next game of a session after a loss, against after a win": "Aynı oturumda mağlubiyetten sonraki maçtaki kazanma oranın, galibiyetten sonrakine kıyasla",
+ "Fastest triple": "En hızlı üçlü",
+ "{s} s": "{s} sn",
+ "Shortest time you took to get three kills in a game": "Bir maçta üç leş almanın en kısa süresi",
+ "Clutch kills": "Son dakika leşleri",
+ "Share of your kills in won games that came in the last 2 minutes": "Kazandığın maçlarda son 2 dakikada aldığın leşlerin payı"
 }

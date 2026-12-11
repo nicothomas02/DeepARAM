@@ -1362,6 +1362,11 @@ function Fun({ h }: { h: History }) {
   if (f.lateNight && f.lateNight.n >= 5) facts.push({ icon: "🦉", label: t("Late night (midnight–5 AM)"), value: pct(f.lateNight.rate), note: `${vs(f.lateNight.rate)} · ${t("{n} games", { n: f.lateNight.n })}`, good: f.lateNight.rate >= rate });
   if (f.lastGame && f.lastGame.n >= 5) facts.push({ icon: "🌙", label: t("Last game of the night"), value: pct(f.lastGame.rate), note: vs(f.lastGame.rate), hint: t("Your win rate in the last game before a break of an hour or more"), good: f.lastGame.rate >= rate });
   if (f.comeback && f.comeback.n >= 5) facts.push({ icon: "🔥", label: t("Comebacks"), value: pct(f.comeback.rate), note: t("{n} games behind at 10 min", { n: f.comeback.n }), hint: t("Games you won after your team was behind on kills at 10 minutes"), good: null });
+  if (f.bigComeback && f.bigComeback.n >= 5) facts.push({ icon: "🎢", label: t("Big comebacks"), value: pct(f.bigComeback.rate), note: t("{n} games 5+ kills behind", { n: f.bigComeback.n }), hint: t("Games you won after your team was 5 or more kills behind at any point"), good: null });
+  if (f.throws && f.throws.n >= 5) facts.push({ icon: "🫠", label: t("Throws"), value: pct(f.throws.rate), note: t("{n} games 5+ kills ahead", { n: f.throws.n }), hint: t("Games you lost after your team was 5 or more kills ahead at any point"), good: null });
+  if (f.tilt && f.tilt.afterLoss.n >= 5 && f.tilt.afterWin.n >= 5) facts.push({ icon: "🧊", label: t("After a loss"), value: pct(f.tilt.afterLoss.rate), note: t("{wr} after a win", { wr: pct(f.tilt.afterWin.rate) }), hint: t("Your win rate in the next game of a session after a loss, against after a win"), good: f.tilt.afterLoss.rate >= f.tilt.afterWin.rate });
+  if (f.fastestTriple) facts.push({ icon: "⚡", label: t("Fastest triple"), value: t("{s} s", { s: f.fastestTriple.secs < 1 ? "<1" : Math.round(f.fastestTriple.secs) }), note: ALIAS[f.fastestTriple.championId] ? champ(f.fastestTriple.championId) : undefined, hint: t("Shortest time you took to get three kills in a game") });
+  if (f.clutch && f.clutch.kills > 0) facts.push({ icon: "⏳", label: t("Clutch kills"), value: pct(f.clutch.rate), note: t("{n} kills", { n: f.clutch.kills }), hint: t("Share of your kills in won games that came in the last 2 minutes") });
   const done = b.filter((x) => x.done).length;
   return (
     <>

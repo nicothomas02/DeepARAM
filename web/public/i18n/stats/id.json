@@ -492,5 +492,18 @@
  "Basic": "Dasar",
  "Starter": "Awal",
  "{set} at a glance": "{set} sekilas",
- "All time at a glance": "Semua waktu sekilas"
+ "All time at a glance": "Semua waktu sekilas",
+ "Big comebacks": "Comeback besar",
+ "{n} games 5+ kills behind": "{n} game tertinggal 5+ kill",
+ "Games you won after your team was 5 or more kills behind at any point": "Game yang kamu menangkan setelah timmu sempat tertinggal 5 kill atau lebih",
+ "Throws": "Keunggulan terbuang",
+ "{n} games 5+ kills ahead": "{n} game unggul 5+ kill",
+ "Games you lost after your team was 5 or more kills ahead at any point": "Game yang kamu kalahkan setelah timmu sempat unggul 5 kill atau lebih",
+ "{wr} after a win": "{wr} setelah menang",
+ "Your win rate in the next game of a session after a loss, against after a win": "Win rate kamu di game berikutnya dalam sesi yang sama setelah kalah, dibanding setelah menang",
+ "Fastest triple": "Triple tercepat",
+ "{s} s": "{s} dtk",
+ "Shortest time you took to get three kills in a game": "Waktu tersingkat yang kamu butuhkan untuk mendapat tiga kill dalam satu game",
+ "Clutch kills": "Kill penentu",
+ "Share of your kills in won games that came in the last 2 minutes": "Porsi kill kamu di game yang dimenangkan yang terjadi di 2 menit terakhir"
 }

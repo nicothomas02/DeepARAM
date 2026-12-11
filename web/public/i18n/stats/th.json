@@ -492,5 +492,18 @@
  "Basic": "พื้นฐาน",
  "Starter": "เริ่มต้น",
  "{set} at a glance": "{set} แบบสรุป",
- "All time at a glance": "ทั้งหมดแบบสรุป"
+ "All time at a glance": "ทั้งหมดแบบสรุป",
+ "Big comebacks": "พลิกกลับครั้งใหญ่",
+ "{n} games 5+ kills behind": "{n} เกมที่ตามหลัง 5+ คิล",
+ "Games you won after your team was 5 or more kills behind at any point": "เกมที่คุณชนะหลังจากทีมเคยตามหลัง 5 คิลขึ้นไป",
+ "Throws": "เกมที่ทิ้งชัยชนะ",
+ "{n} games 5+ kills ahead": "{n} เกมที่นำ 5+ คิล",
+ "Games you lost after your team was 5 or more kills ahead at any point": "เกมที่คุณแพ้หลังจากทีมเคยนำ 5 คิลขึ้นไป",
+ "{wr} after a win": "{wr} หลังชนะ",
+ "Your win rate in the next game of a session after a loss, against after a win": "อัตราชนะของคุณในเกมถัดไปของเซสชันเดียวกันหลังแพ้ เทียบกับหลังชนะ",
+ "Fastest triple": "ทริปเปิลเร็วที่สุด",
+ "{s} s": "{s} วิ",
+ "Shortest time you took to get three kills in a game": "เวลาสั้นที่สุดที่คุณใช้ทำสามคิลในหนึ่งเกม",
+ "Clutch kills": "คิลช่วงท้าย",
+ "Share of your kills in won games that came in the last 2 minutes": "สัดส่วนคิลของคุณในเกมที่ชนะซึ่งเกิดใน 2 นาทีสุดท้าย"
 }

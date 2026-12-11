@@ -492,5 +492,18 @@
  "Basic": "Alap",
  "Starter": "Kezdő",
  "{set} at a glance": "{set} egy pillantással",
- "All time at a glance": "Minden egy pillantással"
+ "All time at a glance": "Minden egy pillantással",
+ "Big comebacks": "Nagy fordítások",
+ "{n} games 5+ kills behind": "{n} meccs 5+ ölés hátrányban",
+ "Games you won after your team was 5 or more kills behind at any point": "Meccsek, amelyeket megnyertél, miután a csapatod valamikor 5 vagy több öléssel hátrányban volt",
+ "Throws": "Elszórt meccsek",
+ "{n} games 5+ kills ahead": "{n} meccs 5+ ölés előnyben",
+ "Games you lost after your team was 5 or more kills ahead at any point": "Meccsek, amelyeket elvesztettél, miután a csapatod valamikor 5 vagy több öléssel előnyben volt",
+ "{wr} after a win": "{wr} győzelem után",
+ "Your win rate in the next game of a session after a loss, against after a win": "A győzelmi arányod ugyanazon játékmenet következő meccsén vereség után, győzelem utánihoz képest",
+ "Fastest triple": "Leggyorsabb tripla",
+ "{s} s": "{s} mp",
+ "Shortest time you took to get three kills in a game": "A legrövidebb idő, amíg egy meccsen három ölést szereztél",
+ "Clutch kills": "Utolsó pillanatos ölések",
+ "Share of your kills in won games that came in the last 2 minutes": "A megnyert meccseken szerzett öléseid aránya, amelyek az utolsó 2 percben történtek"
 }

@@ -615,10 +615,17 @@ export function badges(games: HistoryGame[], me: string) {
 
 const SESSION_GAP = 60 * 60 * 1000;
 const REVENGE_WINDOW = 90;
+/** Kill lead that counts as far ahead or far behind for big comebacks and throws. */
+const BIG_LEAD = 5;
+/** The closing seconds of a won game whose kills count as clutch. */
+const CLUTCH_WINDOW = 120;
 
 /** Fun facts from your games: first blood and first death, revenge kills, time to your first death, deathless games,
- *  your longest run on one champion, champion variety, late-night and last-game-of-the-night win rates, and comebacks
- *  (wins after your team was behind on kills at 10 minutes). Rates are null when nothing counts toward them. */
+ *  your longest run on one champion, champion variety, late-night and last-game-of-the-night win rates, comebacks
+ *  (wins after your team was behind on kills at 10 minutes), big comebacks and throws (won after 5+ kills behind, lost
+ *  after 5+ ahead, at any point), the tilt check (next game of a session after a loss against after a win), your
+ *  fastest three kills and clutch kills (share of your kills in won games that came in the last 2 minutes). Rates are
+ *  null when nothing counts toward them. */
 export function funFacts(games: HistoryGame[], me: string) {
   const list = mine(games, me).sort((a, b) => a.g.gameCreation - b.g.gameCreation);
   if (!list.length) return null;
@@ -631,6 +638,13 @@ export function funFacts(games: HistoryGame[], me: string) {
   let firstDeathGames = 0;
   let behind = 0;
   let comebacks = 0;
+  let wayBehind = 0;
+  let bigComebacks = 0;
+  let wayAhead = 0;
+  let throws = 0;
+  let triple: { secs: number; championId: number } | null = null;
+  let winKills = 0;
+  let clutch = 0;
   for (const { g, p } of list) {
     const pid = (p as { participantId?: number }).participantId;
     if (!Array.isArray(g.killMap) || pid === undefined || !g.killMap.length) continue;
@@ -655,7 +669,41 @@ export function funFacts(games: HistoryGame[], me: string) {
       behind++;
       if (p.stats.win) comebacks++;
     }
+    // Running kill lead, counted by whose champion died (executions have no killing champion).
+    let lead = 0;
+    let low = 0;
+    let high = 0;
+    for (const k of kills) {
+      const side = team.get(k[4]);
+      if (side === undefined) continue;
+      lead += side === p.teamId ? -1 : 1;
+      low = Math.min(low, lead);
+      high = Math.max(high, lead);
+    }
+    if (low <= -BIG_LEAD) {
+      wayBehind++;
+      if (p.stats.win) bigComebacks++;
+    }
+    if (high >= BIG_LEAD) {
+      wayAhead++;
+      if (!p.stats.win) throws++;
+    }
+    const myKills = kills.filter((k) => k[3] === pid && team.get(k[4]) !== p.teamId).map((k) => k[0]);
+    for (let i = 2; i < myKills.length; i++) {
+      const secs = myKills[i] - myKills[i - 2];
+      if (!triple || secs < triple.secs) triple = { secs, championId: p.championId };
+    }
+    if (p.stats.win && g.gameDuration > CLUTCH_WINDOW) {
+      winKills += myKills.length;
+      clutch += myKills.filter((t) => t >= g.gameDuration - CLUTCH_WINDOW).length;
+    }
   }
+  // Tilt check: the next game of the same session after a loss, against after a win.
+  const after = { loss: [] as Mine[], win: [] as Mine[] };
+  list.forEach((x, i) => {
+    const next = list[i + 1];
+    if (next && next.g.gameCreation - x.g.gameCreation <= SESSION_GAP) after[x.p.stats.win ? "win" : "loss"].push(next);
+  });
   // Longest run of games on one champion in a row.
   let loyal = { championId: list[0].p.championId, n: 0 };
   let run = 0;
@@ -682,6 +730,11 @@ export function funFacts(games: HistoryGame[], me: string) {
     sessions,
     gamesPerSession: list.length / Math.max(1, sessions),
     comeback: behind ? { n: behind, rate: comebacks / behind } : null,
+    bigComeback: wayBehind ? { n: wayBehind, wins: bigComebacks, rate: bigComebacks / wayBehind } : null,
+    throws: wayAhead ? { n: wayAhead, losses: throws, rate: throws / wayAhead } : null,
+    tilt: after.loss.length && after.win.length ? { afterLoss: rateOf(after.loss)!, afterWin: rateOf(after.win)! } : null,
+    fastestTriple: triple,
+    clutch: winKills ? { kills: clutch, rate: clutch / winKills } : null,
   };
 }
 

@@ -262,7 +262,7 @@
  "1 win": "1勝",
  "{n} losses": "{n}連敗",
  "{n} wins": "{n}連勝",
- "After a loss": "敗北の後",
+ "After a loss": "負けの後",
  "After a win": "勝利の後",
  "Assists": "アシスト",
  "Best champion": "ベストチャンピオン",
@@ -492,5 +492,18 @@
  "Basic": "ベーシック",
  "Starter": "スターター",
  "{set} at a glance": "{set}をひと目で",
- "All time at a glance": "全期間をひと目で"
+ "All time at a glance": "全期間をひと目で",
+ "Big comebacks": "大逆転",
+ "{n} games 5+ kills behind": "{n}試合 5キル以上ビハインド",
+ "Games you won after your team was 5 or more kills behind at any point": "チームが一度でも5キル以上ビハインドになった後に勝った試合",
+ "Throws": "逆転負け",
+ "{n} games 5+ kills ahead": "{n}試合 5キル以上リード",
+ "Games you lost after your team was 5 or more kills ahead at any point": "チームが一度でも5キル以上リードした後に負けた試合",
+ "{wr} after a win": "勝ちの後 {wr}",
+ "Your win rate in the next game of a session after a loss, against after a win": "同じセッションで負けた次の試合の勝率と、勝った次の試合の勝率の比較",
+ "Fastest triple": "最速トリプル",
+ "{s} s": "{s}秒",
+ "Shortest time you took to get three kills in a game": "1試合で3キルを取るまでにかかった最短時間",
+ "Clutch kills": "土壇場のキル",
+ "Share of your kills in won games that came in the last 2 minutes": "勝った試合で最後の2分間に取ったキルの割合"
 }

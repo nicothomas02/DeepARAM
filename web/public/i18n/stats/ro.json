@@ -492,5 +492,18 @@
  "Basic": "De bază",
  "Starter": "De start",
  "{set} at a glance": "{set} pe scurt",
- "All time at a glance": "Totul pe scurt"
+ "All time at a glance": "Totul pe scurt",
+ "Big comebacks": "Reveniri mari",
+ "{n} games 5+ kills behind": "{n} meciuri cu 5+ ucideri în urmă",
+ "Games you won after your team was 5 or more kills behind at any point": "Meciuri câștigate după ce echipa ta a fost la un moment dat cu 5 sau mai multe ucideri în urmă",
+ "Throws": "Avantaje pierdute",
+ "{n} games 5+ kills ahead": "{n} meciuri cu 5+ ucideri în avans",
+ "Games you lost after your team was 5 or more kills ahead at any point": "Meciuri pierdute după ce echipa ta a fost la un moment dat cu 5 sau mai multe ucideri în avans",
+ "{wr} after a win": "{wr} după o victorie",
+ "Your win rate in the next game of a session after a loss, against after a win": "Rata ta de victorii în următorul meci din aceeași sesiune după o înfrângere, față de după o victorie",
+ "Fastest triple": "Cea mai rapidă triplă",
+ "{s} s": "{s} s",
+ "Shortest time you took to get three kills in a game": "Cel mai scurt timp în care ai obținut trei ucideri într-un meci",
+ "Clutch kills": "Ucideri decisive",
+ "Share of your kills in won games that came in the last 2 minutes": "Ponderea uciderilor tale din meciurile câștigate care au venit în ultimele 2 minute"
 }

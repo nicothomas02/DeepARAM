@@ -492,5 +492,18 @@
  "Basic": "Βασικό",
  "Starter": "Αρχικό",
  "{set} at a glance": "{set} με μια ματιά",
- "All time at a glance": "Όλα με μια ματιά"
+ "All time at a glance": "Όλα με μια ματιά",
+ "Big comebacks": "Μεγάλες ανατροπές",
+ "{n} games 5+ kills behind": "{n} παιχνίδια 5+ φόνους πίσω",
+ "Games you won after your team was 5 or more kills behind at any point": "Παιχνίδια που κέρδισες αφού η ομάδα σου ήταν 5 ή περισσότερους φόνους πίσω σε κάποια στιγμή",
+ "Throws": "Χαμένα προβάδισμα",
+ "{n} games 5+ kills ahead": "{n} παιχνίδια 5+ φόνους μπροστά",
+ "Games you lost after your team was 5 or more kills ahead at any point": "Παιχνίδια που έχασες αφού η ομάδα σου ήταν 5 ή περισσότερους φόνους μπροστά σε κάποια στιγμή",
+ "{wr} after a win": "{wr} μετά από νίκη",
+ "Your win rate in the next game of a session after a loss, against after a win": "Το ποσοστό νικών σου στο επόμενο παιχνίδι της ίδιας συνεδρίας μετά από ήττα, σε σύγκριση με μετά από νίκη",
+ "Fastest triple": "Ταχύτερο triple",
+ "{s} s": "{s} δ",
+ "Shortest time you took to get three kills in a game": "Ο συντομότερος χρόνος που χρειάστηκες για τρεις φόνους σε ένα παιχνίδι",
+ "Clutch kills": "Φόνοι της τελευταίας στιγμής",
+ "Share of your kills in won games that came in the last 2 minutes": "Ποσοστό των φόνων σου σε νικηφόρα παιχνίδια που έγιναν στα τελευταία 2 λεπτά"
 }

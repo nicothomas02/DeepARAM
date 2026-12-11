@@ -492,5 +492,18 @@
  "Basic": "Basic",
  "Starter": "Starter",
  "{set} at a glance": "{set} at a glance",
- "All time at a glance": "All time at a glance"
+ "All time at a glance": "All time at a glance",
+ "Big comebacks": "Big comebacks",
+ "{n} games 5+ kills behind": "{n} games 5+ kills behind",
+ "Games you won after your team was 5 or more kills behind at any point": "Games you won after your team was 5 or more kills behind at any point",
+ "Throws": "Throws",
+ "{n} games 5+ kills ahead": "{n} games 5+ kills ahead",
+ "Games you lost after your team was 5 or more kills ahead at any point": "Games you lost after your team was 5 or more kills ahead at any point",
+ "{wr} after a win": "{wr} after a win",
+ "Your win rate in the next game of a session after a loss, against after a win": "Your win rate in the next game of a session after a loss, against after a win",
+ "Fastest triple": "Fastest triple",
+ "{s} s": "{s} s",
+ "Shortest time you took to get three kills in a game": "Shortest time you took to get three kills in a game",
+ "Clutch kills": "Clutch kills",
+ "Share of your kills in won games that came in the last 2 minutes": "Share of your kills in won games that came in the last 2 minutes"
 }
