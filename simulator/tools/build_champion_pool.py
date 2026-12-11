@@ -1188,6 +1188,13 @@ def apply_fix(a, fix, spell_obj, base):
                     h["scaling"][stat] = round_coef(h["scaling"].get(stat, 0) + amt)
                     if k == "stack_adds":
                         h.setdefault("stack_adds", {})[stat] = amt
+        elif k == "add_hits":  # hits given outright, added to the parsed ones (Smolder's Dragon Practice magic damage)
+            a["hits"].extend({"alt": False, "per_second": False, "target": "flat", **h} for h in v)
+        elif k == "hit_stacks":  # {calc name: {per_stack, min_stacks}}: damage per kit stack (ability_stacks_pm), and the
+            # stack count the hit needs at all (Smolder Q's third-tier burn)
+            for h in a["hits"]:
+                if h["calc"] in v:
+                    h.update(v[h["calc"]])
         elif k == "true_share":  # {calc name: share or {base, per_level}} dealt as true damage (Gwen Q centre)
             for h in a["hits"]:
                 if h["calc"] in v:

@@ -431,9 +431,10 @@
  },
  "Smolder": {
   "effects": {
-   "attack_rate": 0.53
+   "attack_rate": 0.53,
+   "ability_stacks_pm": 12
   },
-  "why": "Attack rate 0.53 from Smolder's own real games (fitted 2026-11-29 for every champion, Nico: \"can we do this to all other champs as well\"; research/deep-review/sim-vs-real/fit_rates.py): in the 1,244 archived Mayhem games (114 players) the team damage share gap is -2.0 at 0.25, -0.9 at 0.4, +0.1 at 0.55, +0.9 at 0.7, +1.7 at 0.85, +2.4 at 1.0 points; physical share is 80% real, 82% simulated at the old rate 1 and 79% at 0.53. Kept because the gap was more than twice its noise, physical share doesn't move away from real, and the rate is 0.35 or more"
+  "why": "Attack rate 0.53 from Smolder's own real games (fitted 2026-11-29 for every champion, Nico: \"can we do this to all other champs as well\"; research/deep-review/sim-vs-real/fit_rates.py): in the 1,244 archived Mayhem games (114 players) the team damage share gap is -2.0 at 0.25, -0.9 at 0.4, +0.1 at 0.55, +0.9 at 0.7, +1.7 at 0.85, +2.4 at 1.0 points; physical share is 80% real, 82% simulated at the old rate 1 and 79% at 0.53. Kept because the gap was more than twice its noise, physical share doesn't move away from real, and the rate is 0.35 or more; Dragon Practice: 12 stacks a minute of game time (fitted 2026-12-11 on Smolder's 114 archived players, simulator/tools/archive_check.py: damage type split physical/magic/true real 79.8/12.3/7.9%, simulator 87.2/11.1/1.7 at 12 a minute single-target, 86.3/11.8/1.9 with the 285 Q area; 5 and 8 a minute leave magic at 6.7 and 8.6%; 13+ puts the 225-stack burn on every level-18 fight, true 20-29%). Before this the burn landed at every level with no stacks and no magic damage: 78.3/2.7/19.0"
  },
  "Varus": {
   "effects": {

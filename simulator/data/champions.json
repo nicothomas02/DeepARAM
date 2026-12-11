@@ -32699,12 +32699,12 @@
      "cast_from_attack": 1.0,
      "cost": 25.0,
      "targeting": "",
-     "area": "single",
+     "area": "aoe",
      "duration": 0.0,
      "geometry": {
-      "shape": "single",
+      "shape": "circle",
       "range": 550.0,
-      "radius": 0.0,
+      "radius": 285,
       "width": 0.0,
       "angle": 0.0,
       "speed": 1800,
@@ -32731,7 +32731,11 @@
        "target": "target_max_hp",
        "per_second": false,
        "alt": false,
-       "over": 3.0
+       "over": 3.0,
+       "per_stack": {
+        "const": 5e-05
+       },
+       "min_stacks": 225
       },
       {
        "type": "true",
@@ -32742,13 +32746,24 @@
        "target": "target_max_hp",
        "per_second": false,
        "alt": false
+      },
+      {
+       "alt": false,
+       "per_second": false,
+       "target": "flat",
+       "type": "magic",
+       "calc": "TotalDamage",
+       "scaling": {},
+       "per_stack": {
+        "const": 0.25
+       }
       }
      ],
      "mode_overrides": [],
      "notes": [
       "stack-based scaling ignored",
       "unsupported stat 9",
-      "hand override: the execute threshold is a %HP threshold, not damage"
+      "hand override: the execute threshold is a %HP threshold, not damage; Dragon Practice (client text 16.24): Q deals 0.25 magic damage per stack on top (QDamagePerStack, same hit, so it counts like the main number; its crit share left out) and only burns from 225 stacks (StackTier3), for Tier3_Burn plus 0.005% max Health per stack (Tier3_Burn_Stack_Mult); from 25 stacks (StackTier1, about minute 2) it damages every enemy within 285 of the target (Tier1_ExplosionRadius), so it lands as a 285 circle on the target; the 125-stack blowback explosions are left out; stacks from the kit's ability_stacks_pm"
      ]
     },
     {
@@ -32798,10 +32813,23 @@
        "target": "flat",
        "per_second": false,
        "alt": false
+      },
+      {
+       "alt": false,
+       "per_second": false,
+       "target": "flat",
+       "type": "magic",
+       "calc": "ExplosionDamage",
+       "scaling": {},
+       "per_stack": {
+        "const": 0.55
+       }
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Dragon Practice (client text 16.24): the explosion deals 0.55 magic damage per stack on top (WDamagePerStack), counted like the explosion"
+     ]
     },
     {
      "slot": "E",
@@ -32833,11 +32861,22 @@
        "target": "flat",
        "per_second": false,
        "alt": false
+      },
+      {
+       "alt": false,
+       "per_second": false,
+       "target": "flat",
+       "type": "magic",
+       "calc": "DamagePerHit",
+       "scaling": {},
+       "per_stack": {
+        "const": 0.48
+       }
       }
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Flap fires ~6 shots at the lowest-health enemy within 500, so they land on one target, not on every enemy around him; Flap: 75% move speed while flying, 1.25 s (MoveSpeed, Duration)"
+      "hand override: Flap fires ~6 shots at the lowest-health enemy within 500, so they land on one target, not on every enemy around him; Flap: 75% move speed while flying, 1.25 s (MoveSpeed, Duration); Dragon Practice: each shot 0.08 magic damage per stack on top (EDamagePerStack), x6 shots = 0.48 (the extra shot every 100 stacks and the crit share left out)"
      ],
      "buff": {
       "duration": 1.25,
@@ -32911,7 +32950,8 @@
    "notes": [],
    "kit": {
     "effects": {
-     "attack_rate": 0.53
+     "attack_rate": 0.53,
+     "ability_stacks_pm": 12
     }
    }
   },

@@ -51,6 +51,11 @@ struct Hit {
     std::string whileSlots;  // lands only while one of these slots' casts lasts (Zed's shadow shuriken: W or R)
     Bag scaling;          // const, ap, bonus_ad, bonus_hp, bonus_armor, bonus_mr, as, crit, lethality
     Bag stackAdds;        // the part of scaling that is permanent stacks assumed at level 18 (Nasus Q): Stackosaurus Rex
+    // Damage per stack of a kit stack count that grows through the game (kit effect ability_stacks_pm, Smolder's
+    // Dragon Practice): this many of each stat per stack is added, and with minStacks > 0 the whole hit lands only
+    // from that many stacks on (Smolder Q's third-tier burn at 225).
+    Bag perStack;
+    double minStacks = 0;
 };
 
 // Where an ability reaches and what it covers on the ground, in game units

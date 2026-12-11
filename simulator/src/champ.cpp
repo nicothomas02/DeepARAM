@@ -222,6 +222,8 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         hit.calc = h["calc"].asString();
         hit.scaling = bagOf(h["scaling"]);
         if (h["stack_adds"].isObject()) hit.stackAdds = bagOf(h["stack_adds"]);
+        if (h["per_stack"].isObject()) hit.perStack = bagOf(h["per_stack"]);
+        hit.minStacks = h["min_stacks"].asNumber(0);
         hit.whileSlots = h["while"].asString("");
         if (h["true_share"].isObject()) {
             hit.trueShare = h["true_share"]["base"].asNumber(0);
@@ -1697,6 +1699,7 @@ private:
     Effect kitFx_;  // the champion's own stat and stacking passives
     Effect destinyFx_;  // Weapon of Destiny's takedown stats on the Weapon
     double stackEst_ = -1;  // stacks_from_cs: the ability's kill stacks by this fight's minute (Nasus Q); -1 off
+    double kitStacks_ = 0;  // ability_stacks_pm: the kit's stacks by this fight's game minute (Smolder's Dragon Practice)
     double stackAmp_ = 0;  // Stackosaurus Rex: extra stacks as a share of the level-18 count (those gained after the pick)
     std::map<const EnemyProfile*, EnemyKit> enemyKits_;
     double ccRate_ = 0;
@@ -2005,6 +2008,11 @@ private:
         // (takedowns_pm, the same figure Weapon of Destiny uses).
         stackEst_ = -1;
         double killStatEst = -1;
+        // ability_stacks_pm (kit effect): stacks the kit gains a minute in real games, so a fight at this level's game
+        // minute sees that many (Smolder's Dragon Practice); Stackosaurus Rex adds to them through hitRaw.
+        kitStacks_ = 0;
+        if (!rules_.levelMinutes.empty())
+            kitStacks_ = get(ch_.kitEffects, "ability_stacks_pm") * rules_.minuteAt(sc_.level);
         if (rules_.stacksFromCs > 0 && !rules_.minions.cs.empty()) {
             const MinionData& md = rules_.minions;
             const auto it = md.cs.find(ch_.id);
@@ -4648,6 +4656,11 @@ private:
         if (stackEst_ >= 0 && !h.stackAdds.empty()) v += stackEst_ - scaled(h.stackAdds);  // stacks_from_cs
         if (stackAmp_ > 0 && !h.stackAdds.empty())
             v += stackAmp_ * (stackEst_ >= 0 ? stackEst_ : scaled(h.stackAdds));  // Stackosaurus Rex (stacks after the pick)
+        if (!h.perStack.empty()) {
+            const double stacks = kitStacks_ * (1.0 + stackAmp_);
+            if (stacks < h.minStacks) return 0.0;
+            v += stacks * scaled(h.perStack);
+        }
         switch (h.target) {
             case HitTarget::MaxHp: v *= e.maxHp; break;
             case HitTarget::CurrentHp: v *= e.hp; break;
