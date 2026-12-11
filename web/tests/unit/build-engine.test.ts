@@ -656,7 +656,10 @@ describe("build engine", () => {
     const game = { champ: "Lux", items: [2503, 3147, 2508, 3112, 3008], level: 12, gold: 750, t: 577, dead: false,
       allies: ["Udyr", "Morgana", "Maokai", "MonkeyKing"].map((c) => ({ champ: c, level: 12 })),
       enemies: [e("Kaisa", [6668]), e("TahmKench", [3084, 3070, 3111, 3083]), e("Thresh", [3084, 3121, 3158, 1033, 1033]), e("Shen", [3084, 1001, 3748]), e("Sett", [2031, 3111, 6631, 2501])] };
-    const p = plan({ champ: champs.find((x) => x.id === "Lux")!, kinds: k, picks: p0, fit: null, game, taken: [1388, 3051, 1105] });
+    // Lux's own enemyAnswers (Liandry's vs high health) would bring Liandry's in first: off here, this checks the fallback
+    RULES.enemyAnswers.on = false;
+    let p: ReturnType<typeof plan>;
+    try { p = plan({ champ: champs.find((x) => x.id === "Lux")!, kinds: k, picks: p0, fit: null, game, taken: [1388, 3051, 1105] }); } finally { RULES.enemyAnswers.on = true; }
     expect(p.swaps.some((w) => itemId(w.item.icon) % 10000 === 6653 && w.kind === "proven" && w.replaces)).toBe(true);
     expect(p.path.map((x) => itemId(x.icon) % 10000)).toContain(6653);
     expect(p.rules).toContain("swapCoreFallback");
