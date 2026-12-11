@@ -58,8 +58,11 @@ def served(rs: str) -> set[tuple[str, str]]:
     out = {(m, p) for m, p in re.findall(r'\("(GET|POST)", "(/[^"]+)"\)\s*=>', rs)}
     post = re.search(r'\("POST", path\)\s*=>\s*\{(.*?)\n        \}\n', rs, re.S)
     if post:
-        for arm in re.findall(r'^\s*((?:"/[^"]+"\s*\|?\s*)+)=>', post.group(1), re.M):
-            out |= {("POST", p) for p in re.findall(r'"(/[^"]+)"', arm)}
+        for line in post.group(1).splitlines():
+            # a match arm: "/a" | "/b" => ...
+            head, arrow, _ = line.partition("=>")
+            if arrow and head.strip().startswith('"/'):
+                out |= {("POST", p) for p in re.findall(r'"(/[^"]+)"', head)}
     return out
 
 
