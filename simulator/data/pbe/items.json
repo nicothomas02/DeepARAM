@@ -1188,7 +1188,9 @@
     "hp": 550
    },
    "effects": {
-    "ad_per_bonus_hp": 0.025
+    "ad_per_bonus_hp": 0.025,
+    "ad_missing_at": 0.7,
+    "ad_missing_pct": 0.1
    },
    "confidence": "approx",
    "destiny": {
@@ -1217,7 +1219,8 @@
     "lifeline_duration": 3,
     "lifeline_threshold": 0.3,
     "shield_ranged": 0.75,
-    "lifeline_cd": 60
+    "lifeline_cd": 60,
+    "lifeline_omnivamp": 0.1
    },
    "confidence": "approx",
    "destiny": {
@@ -1343,7 +1346,10 @@
     "ah": 15,
     "lethality": 18
    },
-   "effects": {},
+   "effects": {
+    "nightstalker_leth~ranged": 2,
+    "nightstalker_leth": 3
+   },
    "confidence": "verified",
    "destiny": {
     "ad": 2.0,
@@ -2082,7 +2088,9 @@
    },
    "effects": {
     "aura_flat": 15,
-    "aura_bonus_hp": 0.01
+    "aura_bonus_hp": 0.01,
+    "desolate_radius": 500,
+    "desolate_mult": 4
    },
    "confidence": "approx",
    "destiny": {
@@ -2207,7 +2215,9 @@
     "armor": 55
    },
    "effects": {
-    "ms_pct": 0.04
+    "ms_pct": 0.04,
+    "shipwreck_base_ad": 1,
+    "shipwreck_flat": 40
    },
    "confidence": "verified",
    "destiny": {
@@ -2302,7 +2312,10 @@
     "mr": 55
    },
    "effects": {
-    "ms_pct": 0.04
+    "ms_pct": 0.04,
+    "steadfast_every": 1,
+    "steadfast_mr": 70,
+    "steadfast_stacks": 8
    },
    "confidence": "verified",
    "destiny": {
@@ -2427,7 +2440,9 @@
     "mr": 35,
     "lifesteal": 0.1
    },
-   "effects": {},
+   "effects": {
+    "qss_cd": 90
+   },
    "confidence": "verified",
    "destiny": {
     "ad": 2.0,
@@ -3254,7 +3269,9 @@
    "stats": {
     "mr": 30
    },
-   "effects": {},
+   "effects": {
+    "qss_cd": 90
+   },
    "confidence": "verified",
    "groups": [
     "Quicksilver"

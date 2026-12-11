@@ -504,8 +504,14 @@ def parse_spell(slot, spell_obj, strings, base_stats, attack_range=125):
             cooldown = mode_cd
     cd = float(cooldown[min(rank, len(cooldown) - 1)])
     recharge = spell.get("mAmmoRechargeTime") or []
+    max_ammo = spell.get("mMaxAmmo") or []
+    ammo = {}
     if recharge and float(recharge[min(rank, len(recharge) - 1)]) > cd:
-        # Ammo abilities: sustained use is one cast per recharge.
+        # Ammo abilities: sustained use is one cast per recharge; the charges stored beyond the first can go
+        # right after it (mMaxAmmo, with the spell's own cooldown between casts).
+        n_ammo = int(max_ammo[min(rank, len(max_ammo) - 1)]) if max_ammo else 1
+        if n_ammo > 1:
+            ammo = {"ammo": n_ammo, "ammo_gap": round(cd, 3)}
         cd = float(recharge[min(rank, len(recharge) - 1)])
         notes.add("cooldown is the ammo recharge time")
     durations = [v for k, v in ev.values.items() if "duration" in k and v]
@@ -525,6 +531,7 @@ def parse_spell(slot, spell_obj, strings, base_stats, attack_range=125):
         "name": spell_obj.get("mScriptName", ""),
         "rank": rank,
         "cooldown": round(cd, 3),
+        **ammo,
         **cast_timing(spell, rank, targeting),
         **({"cc": cc} if (cc := parse_cc(text, ev)) else {}),
         **({"shield": sh} if (sh := parse_shield(body, ev)) else {}),
@@ -1074,7 +1081,7 @@ def parse_geometry(spell, slot, area, attack_range):
     return g
 
 
-def parse_passives(bin_data, record, rules, strings, base, attack_range, notes):
+def parse_passives(bin_data, record, rules, strings, base, attack_range, notes, spell_objs=None):
     """The champion's passive damage (its tooltip's damage numbers, as for abilities) with
     when it lands, from data/passives.json."""
     path = record.get("mCharacterPassiveSpell")
@@ -1086,7 +1093,7 @@ def parse_passives(bin_data, record, rules, strings, base, attack_range, notes):
     parsed = parse_spell("P", obj, strings, base, attack_range)
     ev = Evaluator(obj.get("mSpell") or {}, RANKS.get("P", 1), base, set())
 
-    def value(v, default):
+    def value(v, default, ev=ev):
         if isinstance(v, (int, float)):
             return float(v)
         if isinstance(v, str):
@@ -1099,7 +1106,15 @@ def parse_passives(bin_data, record, rules, strings, base, attack_range, notes):
     out = []
     for rule in rules:
         want = rule.get("calcs")
-        hits = [dict(h, per_second=False) for h in parsed["hits"]
+        src, rev = parsed, ev
+        if rule.get("spell"):  # numbers from an ability's spell (Blitzcrank's Static Field passive is R's)
+            sobj = (spell_objs or {}).get(rule["spell"])
+            if sobj is None:
+                notes.append(f"P: {rule['spell']} spell data not found")
+                continue
+            src = parse_spell(rule["spell"], sobj, strings, base, attack_range)
+            rev = Evaluator(sobj.get("mSpell") or {}, RANKS.get(rule["spell"], 1), base, set())
+        hits = [dict(h, per_second=False) for h in src["hits"]
                 if (want is None and not h["alt"]) or (want and h["calc"].split("~")[0] in want)]
         if rule.get("hits"):  # whole hits by hand: an ability's passive on-hit that the passive tooltip lacks
             hits = [dict(h, per_second=False) for h in rule["hits"]]
@@ -1145,6 +1160,12 @@ def parse_passives(bin_data, record, rules, strings, base, attack_range, notes):
             **({"aoe_hits": aoe_hits, "aoe_radius": round(value(rule.get("aoe_radius"), 350.0), 3)} if aoe_hits else {}),
             **({"charged_as": round(value(rule["charged_as"], 0.0), 4)} if rule.get("charged_as") else {}),
             **({"charge_duration": round(value(rule["charge_duration"], 0.0), 3)} if rule.get("charge_duration") else {}),
+            **({"ready_slot": rule["ready_slot"]} if rule.get("ready_slot") else {}),
+            **({"stack_tick": round(value(rule["stack_tick"], 0.0, rev), 3)} if rule.get("stack_tick") else {}),
+            **({"ability_damage": True} if rule.get("ability_damage") else {}),
+            **({"onhit_effect": True} if rule.get("onhit_effect") else {}),
+            # Re-armed whenever the champion becomes unseen (Kha'Zix Unseen Threat): stealth resets its cooldown.
+            **({"unseen": True} if rule.get("unseen") else {}),
             "hits": hits,
         })
     return out
@@ -1474,6 +1495,10 @@ def main():
             if any("Trait_AttackBuff_Duration" in ((v.get("mSpell") or {}).get("mSpellTags") or [])
                    for k, v in bin_data.items() if isinstance(v, dict) and (k == path or k.startswith(box))):
                 abilities[-1]["attack_buff_duration"] = True
+            # Trait_CreateTerrain: the ability raises terrain (Trundle E, Jarvan IV R, Anivia W...): Terrain'd goes on it.
+            if any("Trait_CreateTerrain" in ((v.get("mSpell") or {}).get("mSpellTags") or [])
+                   for k, v in bin_data.items() if isinstance(v, dict) and (k == path or k.startswith(box))):
+                abilities[-1]["creates_terrain"] = True
             # DestroyOnHit: the ability's missile (its own spell or a sibling in its folder, LuxLightBindingAbility/
             # LuxLightBindingMis, as build_vfx.py reads it) ends on the first unit it hits. Read with the text below.
             destroy_on_hit[slot] = any(
@@ -1553,7 +1578,7 @@ def main():
             if a["geometry"]["shape"] == "line" and not dash_only and missile_stops(text, dho):
                 a["geometry"]["missile_stops"] = True
 
-        passives = parse_passives(bin_data, record, passive_rules.get(c["id"]), strings, base, s["attackrange"], notes)
+        passives = parse_passives(bin_data, record, passive_rules.get(c["id"]), strings, base, s["attackrange"], notes, spell_objs)
 
         bal = balance.get(norm(c["name"])) or balance.get(norm(c["id"]))
         if not bal:

@@ -485,5 +485,12 @@
  "Its team won": "Его команда победила",
  "In your games": "В ваших играх",
  "Every champion in your games, either team": "Каждый чемпион в ваших играх, обе команды",
- "All players": "Все игроки"
+ "All players": "Все игроки",
+ "Play": "Игра",
+ "Last played": "Последняя игра",
+ "How you played compared with your usual game: takedowns, deaths, damage, damage taken and healing per minute, each against that champion's usual with the same kind of build, weighted by how much it moves wins. Strong or weak teammates sway it less than the win rate.": "Как вы играли по сравнению с вашей обычной игрой: участие в убийствах, смерти, урон, полученный урон и лечение в минуту, каждое относительно обычного для этого чемпиона с тем же типом сборки, взвешенные по влиянию на победу. Сильные или слабые союзники влияют на это меньше, чем на процент побед.",
+ "pts vs your usual game": "п. против вашей обычной игры",
+ "Epic": "Эпические",
+ "Basic": "Базовые",
+ "Starter": "Стартовые"
 }

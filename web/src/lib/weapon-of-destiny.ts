@@ -6,7 +6,7 @@ import { damageTypes } from "./damage-types";
 import { grade, gradeAgainst } from "./deepscore";
 import { itemPages } from "./item-pages";
 import { items as clientItems } from "./items";
-import { aramhexLatest, byDeepScore, mayLead, shrunkLifts } from "./aramhex-real";
+import { aramhexHistory, byDeepScore, mayLead, pooledRows, shrunkLifts } from "./aramhex-real";
 import { readRepoJson } from "./repo-data";
 
 // Weapon of Destiny tab (/tier-list?tab=weapon-of-destiny): which Legendary item is best to make your Weapon of
@@ -60,8 +60,10 @@ const WEAPON_OF_DESTINY = "3081";
 // sending the holders' wins in its destiny table (16.23 has games only), so they come from the champion's own row
 // for the augment in the augments table, the same games; a champion with neither is left out rather than measured
 // against a baseline of zero, which made the list rank raw win rate.
-function baselines(real: Destiny): Map<string, [number, number]> {
-  const augs = aramhexLatest<Record<string, Record<string, [number, number]>>>("augments");
+// The augments table of the patch the Destiny table is from: 16.24's first snapshot carried 16.23's Destiny over, and
+// measuring 16.23's items against 16.24's holders mixed two patches.
+function baselines(real: Destiny, patch: string | null): Map<string, [number, number]> {
+  const augs = patch ? readRepoJson<Record<string, Record<string, [number, number]>>>(`data/aramhex/patches/${patch}/augments.json`) : null;
   const out = new Map<string, [number, number]>();
   for (const [key, c] of Object.entries(real)) {
     const [g, w] = c.all;
@@ -71,12 +73,24 @@ function baselines(real: Destiny): Map<string, [number, number]> {
   }
   return out;
 }
+// "{live}+": the newest own Destiny table, each champion's item rows pooled with earlier patches where they didn't
+// change (lib/aramhex-real.ts poolTables; Nico 2026-12-11: patch+ wherever possible).
+let destinyCache: { real: Destiny; patch: string | null } | null = null;
+function destiny(): { real: Destiny | null; patch: string | null } {
+  if (destinyCache) return destinyCache;
+  const hist = aramhexHistory<Destiny>("destiny");
+  if (!hist.length) return { real: null, patch: null };
+  const real: Destiny = Object.fromEntries(
+    Object.entries(hist[0].table).map(([key, c]) => [key, { all: c.all, items: pooledRows(hist.map((h) => h.table[key]?.items ?? {})) }]),
+  );
+  return (destinyCache = { real, patch: hist[0].patch });
+}
 const ALIAS = new Map(Object.entries(championIds).map(([alias, key]) => [String(key), alias]));
 const base10k = (i: number) => (i >= 100000 ? i % 10000 : i);
 
 export function weaponOfDestiny(): { gold: number; rows: DestinyRow[] } | null {
   const data = readRepoJson<Data>("data/estimates/weapon_of_destiny.json");
-  const real = aramhexLatest<Destiny>("destiny");
+  const { real, patch } = destiny();
   if (!data || !real) return null;
   const pages = new Map<number, { id: number; slug: string | null; name: string; icon?: string }>(
     itemPages().map((p) => [base10k(p.id), p]),
@@ -85,7 +99,7 @@ export function weaponOfDestiny(): { gold: number; rows: DestinyRow[] } | null {
   for (const [id, i] of clientItems()) if (!pages.has(base10k(id)) && real && Object.values(real).some((c) => String(base10k(id)) in c.items)) pages.set(base10k(id), { id, slug: null, name: i.name, icon: i.icon });
   // Per item: its games and wins, and the wins its champions would expect on average with the augment.
   const sum = new Map<number, { games: number; wins: number; expect: number; top: [string, number] | null }>();
-  const base = baselines(real);
+  const base = baselines(real, patch);
   for (const [key, c] of Object.entries(real)) {
     const [g, w] = base.get(key) ?? [0, 0];
     if (!g) continue;
@@ -171,12 +185,12 @@ type RealPick = { id: number; games: number; lift: number; followed: number[]; a
 let realCache: Map<string, RealPick> | null = null;
 function realPicks(): Map<string, RealPick> {
   if (realCache) return realCache;
-  const real = aramhexLatest<Destiny>("destiny");
+  const { real, patch } = destiny();
   const out = (realCache = new Map<string, RealPick>());
   if (!real) return out;
   const pages = new Map(itemPages().map((p) => [base10k(p.id), p]));
   const all: { champion: string; id: number; games: number; wins: number; base: number }[] = [];
-  const base = baselines(real);
+  const base = baselines(real, patch);
   for (const [key, c] of Object.entries(real)) {
     const champion = ALIAS.get(key);
     const [g, w] = base.get(key) ?? [0, 0];
