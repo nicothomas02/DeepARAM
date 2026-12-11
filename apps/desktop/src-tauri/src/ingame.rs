@@ -25,6 +25,8 @@ use crate::{
 const LIVE: &str = "https://127.0.0.1:2999/liveclientdata";
 /// Augment names, to match the offer read off the screen.
 const PICKS_URL: &str = "https://deeparam.com/data/augment-picks.json";
+/// Every augment's name, scored or not (augscan::add_unscored).
+const NAMES_URL: &str = "https://deeparam.com/data/game-names.json";
 /// Each champion's expected win rate, for the after-game review's team strength.
 const FIT_URL: &str = "https://deeparam.com/data/team-fit.json";
 /// Games shorter than this (remakes) get no review.
@@ -898,9 +900,12 @@ fn names(app: &AppHandle) -> Option<Vec<(i64, String)>> {
         return Some(n);
     }
     let picks: Value = ureq::get(PICKS_URL).call().ok()?.body_mut().read_json().ok()?;
-    let names = augscan::names_from(&picks);
+    let mut names = augscan::names_from(&picks);
     if names.is_empty() {
         return None;
+    }
+    if let Some(all) = ureq::get(NAMES_URL).call().ok().and_then(|mut r| r.body_mut().read_json::<Value>().ok()) {
+        augscan::add_unscored(&mut names, &all);
     }
     app.state::<Shared>().lock().unwrap().names = Some(names.clone());
     Some(names)

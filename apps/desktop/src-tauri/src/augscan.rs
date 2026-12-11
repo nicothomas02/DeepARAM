@@ -35,6 +35,22 @@ pub fn names_from(picks: &Value) -> Vec<(i64, String)> {
         .unwrap_or_default()
 }
 
+/// Every other Mayhem augment's name (deeparam.com/data/game-names.json), so a card with no stats yet is still read as a
+/// card (NicoPC 2026-12-11, Akali 5696533409: King Me, 1337, was read but never matched, so round 3 had two cards).
+/// Mayhem ids only (1000 and up), and never a name the scored list already has.
+pub fn add_unscored(names: &mut Vec<(i64, String)>, all: &Value) {
+    let Some(o) = all.get("augments").and_then(Value::as_object) else { return };
+    let mut extra: Vec<(i64, String)> = o
+        .iter()
+        .filter_map(|(id, v)| Some((id.parse::<i64>().ok()?, norm(v.as_str()?))))
+        .filter(|(id, n)| *id >= 1000 && n.len() >= 3 && n.chars().any(char::is_alphabetic))
+        .filter(|(id, n)| !names.iter().any(|(i, m)| i == id || m == n))
+        .collect();
+    extra.sort();
+    extra.dedup_by(|a, b| a.1 == b.1);
+    names.extend(extra);
+}
+
 /// Lower case letters and digits only, so "Can't Touch This" and an OCR'd "Can’t Touch This" compare equal.
 pub fn norm(s: &str) -> String {
     s.chars().filter(|c| c.is_alphanumeric()).flat_map(char::to_lowercase).collect()
@@ -854,6 +870,20 @@ mod tests {
             [line("Sett: 30 Health per Level", 1300.0, 700.0), line("QUEST: Possess Sunfire Aegis", 500.0, 680.0)];
         assert_eq!(stickers(&lines, &cards), vec![(1101, "Sett")]);
         assert!(stickers(&[line("Settle: nothing", 1300.0, 700.0)], &cards).is_empty());
+    }
+
+    #[test]
+    fn augments_with_no_stats_still_read_as_cards() {
+        // NicoPC 2026-12-11 (Akali 5696533409): King Me was on screen, read right, and left out of the offer
+        let mut n = names();
+        let all = serde_json::json!({"augments": {"1337": "King Me", "37": "King Me", "9": "Buff Buddies", "1100": "Ethereal Weapon", "1424": "???"}});
+        add_unscored(&mut n, &all);
+        assert!(n.contains(&(1337, "kingme".into())));
+        assert!(!n.iter().any(|(i, _)| *i == 9 || *i == 37 || *i == 1424));
+        assert_eq!(n.iter().filter(|(_, m)| m == "etherealweapon").count(), 1);
+        let lines =
+            [line("King Me", 550.0, 484.0), line("Ethereal Weapon", 960.0, 484.0), line("Mystic Punch", 1370.0, 484.0)];
+        assert_eq!(match_offer(&lines, &n), vec![1337, 1100, 1101]);
     }
 
     fn line(text: &str, x: f64, y: f64) -> Line {
