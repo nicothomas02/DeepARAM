@@ -270,7 +270,9 @@ SPEC = {
            "note": "10 takedowns assumed"},
     1375: {"effects": {"cc_hp": 400}, "note": "about 20 immobilizes over a game assumed (only for champions that can immobilize)"},
     1388: {"stats": {"ah": 90}, "note": "60 + 3 per takedown, 10 takedowns assumed"},
-    1389: {"effects": {"adaptive_amp": dv("AFAmp")}},
+    1389: {"effects": {"adaptive_amp": dv("AFAmp"), "baron_minions": 1},
+           "note": "Nearby allied minions are empowered (client text, effect baron_minions); the minion buffs are the Summoner's "
+                   "Rift Hand of Baron values from the wiki (minions.json wiki.hand_of_baron), only with team5_minions on"},
     1390: {"stats": {"ap": 100},
            "effects": {"stack_on": ABILITY, "stack_max": 999, "stack_cd": dv("ProcCooldown"), "stack_ap": dv("APPerProc")},
            "note": "100 AP from earlier fights assumed (40 to start as a second augment, plus stacks)"},
