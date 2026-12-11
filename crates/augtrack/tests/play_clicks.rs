@@ -203,3 +203,12 @@ fn a_play_click_after_a_carried_pick_does_not_replace_it() {
     let t = replay(include_str!("data/ahri-2026-12-08-round3.jsonl"));
     assert_eq!(t.picked, vec![3051, 3059]);
 }
+
+#[test]
+fn a_pick_on_an_unread_place_takes_the_title_read_alone_there() {
+    // Katarina 2026-12-10, round 2 (game 5695859350): the left card rerolled into Take'em Down Down Down, read once on
+    // its own at the left place, then the screen read as its two neighbours; the pick click on the left place marked
+    // nothing. The excerpt starts at round 2's screen.
+    let t = replay(include_str!("data/katarina-2026-12-10-round2.jsonl"));
+    assert_eq!(t.picked, vec![3116]);
+}

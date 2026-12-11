@@ -878,6 +878,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.dotTick = m["dot_tick"].asNumber(lib.rules.dotTick);
     lib.rules.spellbladeWindow = m["spellblade_window"].asNumber(lib.rules.spellbladeWindow);
     lib.rules.etherealSpellblade = m["ethereal_spellblade"].asNumber(lib.rules.etherealSpellblade);
+    lib.rules.abilityOnhitEmpowered = m["ability_onhit_empowered"].asNumber(lib.rules.abilityOnhitEmpowered);
     lib.rules.enemyAbilities = m["enemy_abilities"].asNumber(lib.rules.enemyAbilities);
     lib.rules.enemyHitChance = m["enemy_hit_chance"].asNumber(lib.rules.enemyHitChance);
     lib.rules.enemyDodgeMsRef = m["enemy_dodge_ms_ref"].asNumber(lib.rules.enemyDodgeMsRef);
@@ -1862,6 +1863,7 @@ private:
     struct Placed { bool on = false; Vec at; double since = 0, lastIn = 0, readyAt = 0, clock = -1; };
     std::map<const Ability*, Placed> placed_;  // placed toggles (Anivia R): where each stands and since when
     std::vector<const Ability*> onhitAbilities_;
+    bool abilityOnHitCall_ = false;  // an ability is applying its own on-hit effects (onHitAgain from castAbility)
     const Enemy* abilityOnHitOn_ = nullptr;  // the target the ability being cast applied on-hit effects to itself
     double vileDot_ = 0;  // seconds of damage over time the hit being dealt keeps ticking (Vile Decay stacks per tick)
     bool dead_ = false;
@@ -1890,6 +1892,9 @@ private:
     void teamBuffTo(int slot, const char* key, double dur, double ad, double ap, double as, double ah, double onhit, double amp, int charges);
     bool teamCare(double amount, bool shield, double duration, double range, bool allyOnly, double over = 0);
     void teamCareAll(double amount, bool shield, double duration, double radius);
+    // The same around another spot (Cryptbloom's nova where an enemy fell); you aren't included. Returns how many.
+    int teamCareAllAt(double amount, bool shield, double duration, double radius, Vec center);
+    Vec takedownAt_{};  // where the enemy of the takedown being handled fell (takedownTriggers)
     void teamBuff(const char* key, double allies, double dur, double ad, double ap, double as, double ah, double onhit, double amp, int charges);
     void teamDied(double at);
     bool teamBackingOff() const;  // 5v5: your team has backed off (Rules::team5BackOff)
@@ -4442,6 +4447,7 @@ private:
             takedowns = static_cast<int>(r);
             if (rng_.uniform() < r - takedowns) ++takedowns;
         }
+        takedownAt_ = target->pos;
         if (takedowns > 0) takedownTriggers();
         for (auto& b : buffs_)  // a buff that lasts until its hunt ends (Briar R): the takedown ends it
             if (get(b.second->buffStats, "until_kill") > 0) b.first = std::min(b.first, t_);
@@ -5375,8 +5381,10 @@ private:
                 // 6 Energize stacks per hit, like an attack without Electroshock's bonus (League wiki, Statikk Shiv).
                 if (!energized_.empty() && rules_.energizeAbilityOnhit > 0) energize_ = std::min(100.0, energize_ + 6.0);
                 onHitSkip_ = &a.onHitSkip;
+                abilityOnHitCall_ = true;
                 onHitAgain(e, a.onHitEff);
                 for (int r = 0; r < a.onHitRepeat && e->alive; ++r) onHitAgain(e, a.onHitRepeatEff);  // Master Yi Q's later marks
+                abilityOnHitCall_ = false;
                 onHitSkip_ = nullptr;
                 onhitProcs(e, false);  // the champion's every-hit on-hit abilities, as before
                 // Mystic Punch is an on-hit effect (its text: "On-Hit: reduce the cooldown of your abilities"), so an
@@ -5609,10 +5617,15 @@ private:
         deal(e, scale * itemPhys, DamageType::Physical, SrcItems, true, FxOnHitPhys);
         deal(e, scale * (phys - itemPhys), DamageType::Physical, SrcItems, true);
         if (deathOnhit_ > 0) deal(e, scale * deathOnhit_ * e->maxHp, DamageType::Physical, SrcPassive, true);
-        // Sword of Blossoming Dawn's Peppermint: on-hit, heal the lowest-Health ally near you (allies aren't simulated:
-        // it counts as heal_shield_out after the Howling Abyss cut, and as an ally heal for what ally heals set off).
-        const double pep = amountOf(fx_, "pepper_heal_", nullptr) * hsp_ * rules_.allyHealMult;
-        if (pep > 0) produced(pep, false), allyCare(pep, false, true);
+        // Sword of Blossoming Dawn's Peppermint: on-hit, heal the most wounded allied champion near you (wiki: "the most
+        // wounded and nearest allied champion"). In a 5v5 it heals that teammate, within pepper_range (the item bin's
+        // missile castRange, 25000: any distance); outside one there are no teammates, so it counts as heal_shield_out
+        // after the Howling Abyss cut. Either way it is an ally heal for what ally heals set off.
+        const double pepRaw = amountOf(fx_, "pepper_heal_", nullptr) * hsp_;
+        if (pepRaw > 0) {
+            if (!tf_) produced(pepRaw * rules_.allyHealMult, false), allyCare(pepRaw * rules_.allyHealMult, false, true);
+            else if (teamCare(pepRaw, false, 0, FXOR("pepper_range", 25000.0), true)) allyCare(pepRaw * rules_.allyHealMult, false, true);
+        }
     }
 
     // Pin Cushion: the Nails on one enemy go off (physical damage per Nail) and you gain move speed per Nail for a while.
@@ -5671,6 +5684,7 @@ private:
         t_ = std::max(t_, at);
         fallen.alive = false;
         fallen.respawnAt = 1e18;
+        takedownAt_ = fallen.pos;
         takedownTriggers();
         takedownCooldowns();
         essenceReset();
@@ -6133,6 +6147,17 @@ private:
         if (from && rules_.etherealSpellblade > 0 && spellbladeArmed_ && static_cast<int>(get(*from->fx, "trig_on")) == OnAbility &&
             t_ - spellbladeArmedAt_ <= rules_.spellbladeWindow)
             procSpellblade(e);
+        if (!e->alive) return;
+        // A stored "next Attack deals ... On-Hit" effect (trig_onhit_empower: The Boom and the Bass, Sap Magic) is used
+        // up by the next on-hit trigger after an ability cast (model ability_onhit_empowered): an ability's own on-hit
+        // application (Akshan E, Ezreal Q) or one through Ethereal Weapon or BEES!!!, at that application's
+        // effectiveness, as Spellblade is (ethereal_spellblade). Nico in game 2026-12-11 ("Boom and the Bass triggers off
+        // abilities with ethereal I think"); the game text says only "your next Attack".
+        if (rules_.abilityOnhitEmpowered > 0 && !boltEmpower_ &&
+            (abilityOnHitCall_ || (from && static_cast<int>(get(*from->fx, "trig_on")) == OnAbility)))
+            for (auto& tr : trigs_)
+                if (&tr != from && get(*tr.fx, "trig_onhit_empower") > 0 && static_cast<int>(get(*tr.fx, "trig_on")) == OnAttack && e->alive)
+                    fireTrig(tr, e, eff);
         if (!e->alive) return;
         applyOnHit(e, eff);
         cleave(e, eff);  // Tiamat, Stridebreaker and Titanic Hydra's Cleave apply again (wiki Phantom Hit record)
@@ -6689,6 +6714,11 @@ private:
         if (heal_ > 0 && !healAgain) {
             produced(heal_, false), careHeal(heal_);
             tr.healCast = castId_;
+            // trig_heal_allies_radius: the heal also lands on teammates that close to where the enemy fell (Cryptbloom's
+            // nova, 5v5 only: outside one there are no teammates and only your own heal counts).
+            if (tf_ && get(f, "trig_heal_allies_radius") > 0 && static_cast<int>(get(f, "trig_on")) == OnKill &&
+                teamCareAllAt(heal_, false, 0, get(f, "trig_heal_allies_radius"), takedownAt_) > 0)
+                allyCare(heal_ * rules_.allyHealMult, false, true);
         }
         // Growth Spurt: max Health for a while (trig_grow_hp_ for trig_grow_duration).
         const double grow = amountOf(f, "trig_grow_hp_", nullptr);
@@ -8577,6 +8607,22 @@ bool Fight::teamCare(double amount, bool shield, double duration, double range, 
     teamGive(to, amount, shield, duration, over);
     careTo_ = to;
     return true;
+}
+
+int Fight::teamCareAllAt(double amount, bool shield, double duration, double radius, Vec center) {
+    int n = 0;
+    double low = 2;
+    const auto& team = tf_->units_[side_];
+    for (size_t i = 0; i < team.size(); ++i) {
+        const Fight& u = *team[i];
+        const int k = static_cast<int>(i);
+        if (u.dead_ || k == slot_ || len(u.me_ - center) > radius + rules_.hitbox) continue;
+        const double share = u.maxHp_ > 0 ? u.myHp_ / u.maxHp_ : 1.0;
+        teamGive(k, amount, shield, duration);
+        ++n;
+        if (share < low) { low = share; careTo_ = k; }
+    }
+    return n;
 }
 
 void Fight::teamCareAll(double amount, bool shield, double duration, double radius) {

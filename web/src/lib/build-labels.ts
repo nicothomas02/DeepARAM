@@ -25,14 +25,16 @@ export function rowDamage(style: string | null, magicShare: number | undefined):
 // (Nico 2026-12-04: "see if build path tabs can use icons like that"; 12-05: "icon next to champ tag in tier list too"):
 // the game's own crit icon and rune stat-shard icons, self-hosted.
 const SHARD = "/assets/cd/latest/game/assets/perks/statmods/statmods";
+// Nico's picks (2026-12-11): fighter the AD sword, lethality armor penetration and enchanter heal and shield power (the
+// game's stat text icons), tank plain health.
 export const STYLE_ICON: Record<string, string> = {
   crit: "/assets/ux/floatingtext/criticon.png",
   onhit: `${SHARD}attackspeedicon.png`,
-  lethality: `${SHARD}attackdamageicon.png`,
-  fighter: `${SHARD}healthscalingicon.png`,
+  lethality: "/assets/cd/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/fonts/texticons/lol/statsicon/scaleapen.png",
+  fighter: `${SHARD}attackdamageicon.png`,
   ap: `${SHARD}abilitypowericon.png`,
-  tank: `${SHARD}armoricon.png`,
-  enchanter: `${SHARD}cdrscalingicon.png`,
+  tank: `${SHARD}healthscalingicon.png`,
+  enchanter: "/assets/cd/latest/plugins/rcp-be-lol-game-data/global/default/assets/ux/fonts/texticons/lol/statsicon/scalehealshield.png",
 };
 
 /** The Stat Anvil's icon (the crit picker's shards, a projected playstyle's two anvils). */

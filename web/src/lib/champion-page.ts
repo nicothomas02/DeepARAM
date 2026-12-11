@@ -267,6 +267,9 @@ export type ChampionPage = {
   /** A Tear start wins more than any start without it, beyond noise: Tear can start a build no item of which is made from it. */
   earlyMana: boolean;
   /** Empty when the champion skips boots (lib/card-score.ts skipsBoots). */
+  /** Each build style's share of the champion's styled legendary buys, each buy split across its item's styles (adds
+   *  up to 1): the build tabs' play shares (lib/tab-shares.ts). Page only. */
+  styleSplit: Record<string, number>;
   boots: ItemRow[];
   core: ItemRow[];
   full: ItemRow[];
@@ -1057,9 +1060,21 @@ export function championPage(alias: string): ChampionPage | null {
     // ldr?": a 1,027-game Collector + Infinity Edge + Mortal Reminder core, 58.3%, had beaten the card's 2,478-game core,
     // 57.0%, by one DeepScore point, though Lord Dominik's wins more as an item, 53.3% in 155,655 games vs 51.7%, and
     // in the simulator, +11%): its win rate must lead the card core's by 2+ standard errors.
+    // The lead must also hold without the players an augment made buy each core's items (augmentFree, estimated; Nico
+    // 2026-11-29 "everywhere", 2026-12-11 "default would be no augments"): Irelia's Ravenous Hydra core, 57.9% in 4,183
+    // games, led her Blade of the Ruined King core, 54.3% in 11,342, but 58% of her Ravenous buyers took it for an
+    // augment (Ultra Hydra, Upgrade Ravenous Hydra) and carried 3.4 of its points, so Blade of the Ruined King, 78% of
+    // her players' item and their usual first, came 5th. Only ever keeps the card core: a lead must pass both ways.
     const ref = own ?? core[0];
-    const se = (r: ItemRow) => (r.games ? (r.winRate * (1 - r.winRate)) / r.games : Infinity);
-    if (!(c.winRate - ref.winRate >= 2 * Math.sqrt(se(c) + se(ref)))) return balanced;
+    const clear = (drop: boolean) => {
+      const at = (r: ItemRow) => {
+        const a = drop ? (r.augmentFree ?? pushOf(r.items, "hold").augmentFree) : undefined;
+        return { w: r.winRate - (a?.points ?? 0) / 100, g: (r.games ?? 0) * (1 - (a?.share ?? 0)) };
+      };
+      const se = (r: ItemRow) => { const f = at(r); return f.g ? (f.w * (1 - f.w)) / f.g : Infinity; };
+      return at(c).w - at(ref).w >= 2 * Math.sqrt(se(c) + se(ref));
+    };
+    if (!clear(false) || !clear(true)) return balanced;
     const row = finish(c, [], RECOMMENDED_MIN_PICK);
     const six = (r: ItemRow) => [...buildOrder(r), ...(r.full ?? []).map((x) => x.items[0])].map(boughtForm).sort().join();
     return six(row) === six(core[0]) ? balanced : row;
@@ -1185,7 +1200,9 @@ export function championPage(alias: string): ChampionPage | null {
   // styles). The feed lists only a champion's top few 3-item cores, so the archetype's share (among those) put AP
   // Ezreal at 93% where 41% of his typed buys are AP, and AP Ashe at 92% (champion study 2026-11-28). Niche builds
   // keep their own share of games. Estimated: a buy share stands for a share of players.
-  const buyShare = (() => {
+  // The split itself, each style's share of the champion's styled legendary buys (adds up to 1): the page's build tabs
+  // read it by the style each displays (lib/tab-shares.ts).
+  const styleSplit = (() => {
     const n: Record<string, number> = {};
     let t = 0;
     for (const r of single) {
@@ -1195,6 +1212,10 @@ export function championPage(alias: string): ChampionPage | null {
       t += r.pickRate;
       for (const x of st) n[x] = (n[x] ?? 0) + r.pickRate / st.length;
     }
+    return { n, t };
+  })();
+  const buyShare = (() => {
+    const { n, t } = styleSplit;
     // A style with no build of its own counts toward the champion's build of the same kind (crit and lethality
     // Ezreal buy toward his AD build), the biggest one when there are two.
     const kindOf = (x: string) => (x === "ap" || x === "enchanter" ? "ap" : x === "tank" ? "tank" : "ad");
@@ -1286,6 +1307,7 @@ export function championPage(alias: string): ChampionPage | null {
   };
   const page = {
     builds,
+    styleSplit: styleSplit.t ? Object.fromEntries(Object.entries(styleSplit.n).map(([x, v]) => [x, v / styleSplit.t])) : {},
     winRate: base,
     skills,
     starting,

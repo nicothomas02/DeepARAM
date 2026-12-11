@@ -8,9 +8,11 @@ import type { SynergyPair } from "./synergy-picks";
 // The champion page's augment table re-ranks with them once a visitor marks the augments they took
 // (lib/synergy-picks.ts). Only confirmed mechanics (augment_synergy_rules.json) count: the Simulator doesn't play
 // like a real game yet, so pairs only it found are left out (Nico 2026-11-20: the Simulator is a fun tool for now).
+// A rule bonus whose two augments the Simulator models exactly is sized by it ("measured", capped at the rule's
+// points, dropped under 0.15; Nico's card 2026-12-11 "Shrink verified pairs").
 
 type Data = {
-  champions: Record<string, { a: number; b: number; points?: number; a_first?: number; b_first?: number; source: "sim" | "rule" | "order"; why?: string }[]>;
+  champions: Record<string, { a: number; b: number; points?: number; a_first?: number; b_first?: number; source: "sim" | "rule" | "order" | "measured"; why?: string }[]>;
 };
 
 // Re-tested on Mayhem games as the archive grows (data/estimates/pair_check.py, Nico approved 2026-11-25): a pair

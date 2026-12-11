@@ -9,7 +9,7 @@
 
 namespace deeparam::eng {
 
-const char* const ENGINE_VERSION = "1.4.109";
+const char* const ENGINE_VERSION = "1.4.112";
 
 namespace {
 

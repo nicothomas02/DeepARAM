@@ -64,9 +64,14 @@ jobs:
       - name: Pick Practice Tool drills
         # Nico 2026-12-10 (idea 5): the items the refit calibration gets most wrong that the Practice Tool can test,
         # with the stat sheets the simulator expects; the owner's desktop app shows them between games and checks his
-        # readings (simulator/tools/practice_drills.py). Report only: a failure leaves last week's drills.
+        # readings (simulator/tools/practice_drills.py). Nico 12-11: one session per champion, every unsure item it
+        # builds, and Summoner's Rift numbers (data/rift, refreshed here so item passives edited this week count).
+        # Report only: a failure leaves last week's drills.
         continue-on-error: true
-        run: python3 simulator/tools/practice_drills.py build
+        run: |
+          (cd simulator && python3 tools/build_champion_pool.py --rift > /dev/null && python3 tools/build_items.py --rift > /dev/null) \
+            || echo "::warning::Summoner's Rift data not refreshed; using the saved one"
+          python3 simulator/tools/practice_drills.py build
       - name: Score the simulator against real games
         run: |
           python3 simulator/tools/validation.py weekly simulator/mayhem_sim simulator/analysis/validation.json \
@@ -94,7 +99,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add simulator/analysis/validation.json simulator/analysis/accuracy-weekly.json simulator/analysis/calibration.json simulator/analysis/practice-drills.json
+          git add simulator/analysis/validation.json simulator/analysis/accuracy-weekly.json simulator/analysis/calibration.json simulator/analysis/practice-drills.json simulator/data/rift
           if git diff --cached --quiet; then
             echo "No change."
             exit 0

@@ -11,7 +11,7 @@ const PAGES = [
   "/tier-list",
   "/tier-list?tab=augments",
   "/simulator",
-  "/simulator/leaderboards",
+  "/simulator?tab=leaderboards",
   "/pbe",
   "/info",
   "/kitchen",
@@ -174,18 +174,25 @@ test("a link to the Tier List's last tab shows that tab in the tab row", async (
     .toBe(true);
 });
 
-test("the Tier List's smaller tabs open from its More list, which then names the open tab", async ({ page }) => {
-  // Nico 2026-11-30: small tabs under a More menu; Augment items stays in the row.
+test("the Tier List keeps every tab in the row, Headliners included, with no More list", async ({ page }) => {
+  // Nico 2026-12-11: remove the More subtab so Headliners is always visible with the others.
   await page.goto("/tier-list");
-  await expect(page.getByRole("tab", { name: "Augment items" })).toBeVisible();
-  const more = page.locator("#tab-more");
-  await expect(more).toHaveText(/More/);
-  await more.click();
-  await page.locator(".subtab-menu").getByRole("button", { name: "Headliners" }).click();
+  await expect(page.locator("#tab-more")).toHaveCount(0);
+  const tab = page.getByRole("tab", { name: "Headliners" });
+  await tab.scrollIntoViewIfNeeded();
+  await tab.click();
   await expect(page).toHaveURL(/tab=headliners/);
-  await expect(more).toHaveAttribute("aria-selected", "true");
-  await expect(more).toHaveText(/Headliners/);
+  await expect(tab).toHaveAttribute("aria-selected", "true");
   await expect(page.locator("#panel-headliners")).toBeVisible();
+  // The row scrolls sideways on phones; the page itself never does.
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test("Anti-heal & anti-shield lists every scored champion in two tables, old ?cview=team links included", async ({ page }) => {
+  await page.goto("/tier-list?cview=team");
+  const view = page.locator("#build-who");
+  await expect(view.locator(".data-table")).toHaveCount(2);
+  await expect(view.locator(".data-table").first().locator("tbody tr").first()).toBeVisible();
 });
 
 test("Augment items opens on Apex Inventor and switches augment from its picker", async ({ page }) => {
@@ -439,10 +446,12 @@ test("each Synergies list opens on its own default sort, and no Simulator-made p
 });
 
 test("Simulator leaderboards open on each champion's peak build, sort by the gap, and keep Most common as a view", async ({ page }) => {
-  await page.goto("/simulator/leaderboards");
+  await page.goto("/simulator?tab=leaderboards");
   const view = page.getByRole("group", { name: "Builds" });
   await expect(view.getByRole("button", { name: "Peak" })).toHaveAttribute("aria-pressed", "true");
-  const table = page.locator('[role="tabpanel"]:visible table');
+  // Opened straight on Leaderboards, the Fight tab's replay never loads behind it.
+  await expect(page.locator("iframe")).toHaveCount(0);
+  const table = page.locator("table:visible");
   // Every peak row is marked Projected or Simulated (an icon with its reason on hover).
   await expect(table.locator("td .est-mark").first()).toHaveAttribute("title", /^(Projected|Simulated) · /);
   await table.locator("th button", { hasText: /^Gap(?! %)/ }).first().click();
@@ -452,12 +461,22 @@ test("Simulator leaderboards open on each champion's peak build, sort by the gap
   // Best case (Nico 2026-12-10): the searched builds' items and augments mixed, beside Peak.
   await view.getByRole("button", { name: "Best case" }).click();
   await expect(page).toHaveURL(/builds=best/);
-  await expect(page.locator('[role="tabpanel"]:visible th', { hasText: "Best case" })).toHaveCount(1);
+  await expect(page.locator("th:visible", { hasText: "Best case" })).toHaveCount(1);
   await view.getByRole("button", { name: "Most common" }).click();
   await expect(page).toHaveURL(/builds=common/);
   await expect(page.getByRole("tab", { name: "Heals and shields for allies" })).toHaveCount(1);
   await expect(page.getByRole("tab", { name: "Time alive" })).toHaveCount(1);
-  await expect(page.locator('[role="tabpanel"]:visible td .est-mark')).toHaveCount(0);
+  await expect(page.locator("td:visible .est-mark")).toHaveCount(0);
+  // Switching to another Simulator tab drops the leaderboards' own keys from the address.
+  await page.getByRole("tab", { name: "Fight" }).click();
+  await expect(page).not.toHaveURL(/builds=|stat=/);
+});
+
+test("the old leaderboards page redirects to the Simulator's Leaderboards tab with its view", async ({ page }) => {
+  await page.goto("/simulator/leaderboards?tab=taken&builds=common");
+  await expect(page).toHaveURL(/\/simulator\?(?=.*tab=leaderboards)(?=.*stat=taken)(?=.*builds=common)/);
+  await expect(page.getByRole("tab", { name: "Damage taken" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("group", { name: "Builds" }).getByRole("button", { name: "Most common" })).toHaveAttribute("aria-pressed", "true");
 });
 
 test("the Simulator opens in 3D even with the old owner switch's saved 2D pick", async ({ page }) => {
