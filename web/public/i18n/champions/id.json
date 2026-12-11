@@ -19,7 +19,6 @@
  "Best teammates": "Rekan tim terbaik",
  "Boots": "Boot",
  "Builds": "Build",
- "Core item builds": "Build item inti",
  "Core items": "Item inti",
  "Damage dealt": "Damage yang diberikan",
  "Damage taken": "Damage yang diterima",
@@ -483,5 +482,8 @@
  "Relies on both augments": "Bergantung pada kedua augment",
  "Relies on one of these augments": "Bergantung pada salah satu augment ini",
  "Item options by slot": "Pilihan item per urutan",
- "Few games: the buying order comes from {n} buys of this slot.": "Sedikit game: urutan beli berasal dari {n} pembelian di urutan ini."
+ "Few games: the buying order comes from {n} buys of this slot.": "Sedikit game: urutan beli berasal dari {n} pembelian di urutan ini.",
+ "Other": "Lainnya",
+ "See more builds: {n}": "Lihat build lainnya: {n}",
+ "Few games": "Sedikit game"
 }

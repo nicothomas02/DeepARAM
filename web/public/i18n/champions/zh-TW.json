@@ -19,7 +19,6 @@
  "Best teammates": "最佳隊友",
  "Boots": "鞋子",
  "Builds": "出裝",
- "Core item builds": "核心裝備出裝",
  "Core items": "核心裝備",
  "Damage dealt": "造成的傷害",
  "Damage taken": "承受的傷害",
@@ -483,5 +482,8 @@
  "Relies on both augments": "需要同時擁有兩個強化",
  "Relies on one of these augments": "需要以下任一強化",
  "Item options by slot": "依購買順序的裝備選項",
- "Few games: the buying order comes from {n} buys of this slot.": "場次較少：購買順序來自該位置的 {n} 次購買。"
+ "Few games: the buying order comes from {n} buys of this slot.": "場次較少：購買順序來自該位置的 {n} 次購買。",
+ "Other": "其他",
+ "See more builds: {n}": "查看更多出裝：{n}",
+ "Few games": "場次少"
 }

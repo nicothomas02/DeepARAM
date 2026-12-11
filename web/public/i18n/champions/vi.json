@@ -19,7 +19,6 @@
  "Best teammates": "Đồng đội hợp nhất",
  "Boots": "Giày",
  "Builds": "Lối lên đồ",
- "Core item builds": "Lối lên đồ chính",
  "Core items": "Trang bị chủ chốt",
  "Damage dealt": "Sát thương gây ra",
  "Damage taken": "Sát thương phải nhận",
@@ -483,5 +482,8 @@
  "Relies on both augments": "Cần cả hai Lõi Nâng Cấp",
  "Relies on one of these augments": "Cần một trong các Lõi Nâng Cấp này",
  "Item options by slot": "Lựa chọn trang bị theo thứ tự",
- "Few games: the buying order comes from {n} buys of this slot.": "Ít trận: thứ tự mua lấy từ {n} lượt mua ở vị trí này."
+ "Few games: the buying order comes from {n} buys of this slot.": "Ít trận: thứ tự mua lấy từ {n} lượt mua ở vị trí này.",
+ "Other": "Khác",
+ "See more builds: {n}": "Xem thêm lối lên đồ: {n}",
+ "Few games": "Ít trận"
 }

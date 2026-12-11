@@ -19,7 +19,6 @@
  "Best teammates": "相性の良い味方",
  "Boots": "ブーツ",
  "Builds": "ビルド",
- "Core item builds": "コアアイテムビルド",
  "Core items": "コアアイテム",
  "Damage dealt": "与ダメージ",
  "Damage taken": "被ダメージ",
@@ -538,5 +537,8 @@
  "Relies on both augments": "両方のオーグメントが必要",
  "Relies on one of these augments": "いずれかのオーグメントが必要",
  "Item options by slot": "購入順ごとのアイテム候補",
- "Few games: the buying order comes from {n} buys of this slot.": "試合数が少ない: この購入順の {n} 件の購入から推定しています。"
+ "Few games: the buying order comes from {n} buys of this slot.": "試合数が少ない: この購入順の {n} 件の購入から推定しています。",
+ "Other": "その他",
+ "See more builds: {n}": "他のビルドを表示: {n}",
+ "Few games": "試合数少"
 }

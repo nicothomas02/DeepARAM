@@ -19,7 +19,6 @@
  "Best teammates": "Best teammates",
  "Boots": "Boots",
  "Builds": "Builds",
- "Core item builds": "Core item builds",
  "Core items": "Core items",
  "Damage dealt": "Damage dealt",
  "Damage taken": "Damage taken",
@@ -481,5 +480,8 @@
  "Relies on both augments": "Relies on both augments",
  "Relies on one of these augments": "Relies on one of these augments",
  "Item options by slot": "Item options by slot",
- "Few games: the buying order comes from {n} buys of this slot.": "Few games: the buying order comes from {n} buys of this slot."
+ "Few games: the buying order comes from {n} buys of this slot.": "Few games: the buying order comes from {n} buys of this slot.",
+ "Other": "Other",
+ "See more builds: {n}": "See more builds: {n}",
+ "Few games": "Few games"
 }

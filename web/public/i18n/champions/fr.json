@@ -19,7 +19,6 @@
  "Best teammates": "Meilleurs coéquipiers",
  "Boots": "Bottes",
  "Builds": "Builds",
- "Core item builds": "Builds d'objets principaux",
  "Core items": "Objets clés",
  "Damage dealt": "Dégâts infligés",
  "Damage taken": "Dégâts subis",
@@ -538,5 +537,8 @@
  "Relies on both augments": "Repose sur les deux augments",
  "Relies on one of these augments": "Repose sur l'un de ces augments",
  "Item options by slot": "Options d'objets par emplacement",
- "Few games: the buying order comes from {n} buys of this slot.": "Peu de parties : l'ordre d'achat vient de {n} achats à cet emplacement."
+ "Few games: the buying order comes from {n} buys of this slot.": "Peu de parties : l'ordre d'achat vient de {n} achats à cet emplacement.",
+ "Other": "Autres",
+ "See more builds: {n}": "Voir plus de builds : {n}",
+ "Few games": "Peu de parties"
 }

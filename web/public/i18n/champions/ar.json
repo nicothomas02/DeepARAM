@@ -19,7 +19,6 @@
  "Best teammates": "أفضل الزملاء",
  "Boots": "أحذية",
  "Builds": "البنيات",
- "Core item builds": "البناءات الأساسية للعناصر",
  "Core items": "العناصر الأساسية",
  "Damage dealt": "الضرر المُلحَق",
  "Damage taken": "الضرر المُتلقّى",
@@ -483,5 +482,8 @@
  "Relies on both augments": "يعتمد على التعزيزين معًا",
  "Relies on one of these augments": "يعتمد على أحد هذه التعزيزات",
  "Item options by slot": "خيارات العناصر حسب الترتيب",
- "Few games: the buying order comes from {n} buys of this slot.": "ألعاب قليلة: ترتيب الشراء مأخوذ من {n} عملية شراء في هذا الترتيب."
+ "Few games: the buying order comes from {n} buys of this slot.": "ألعاب قليلة: ترتيب الشراء مأخوذ من {n} عملية شراء في هذا الترتيب.",
+ "Other": "أخرى",
+ "See more builds: {n}": "عرض المزيد من البنيات: {n}",
+ "Few games": "مباريات قليلة"
 }

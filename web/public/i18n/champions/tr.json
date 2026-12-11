@@ -19,7 +19,6 @@
  "Best teammates": "En iyi takım arkadaşları",
  "Boots": "Çizme",
  "Builds": "Dizilimler",
- "Core item builds": "Ana eşya dizilimleri",
  "Core items": "Temel eşyalar",
  "Damage dealt": "Verilen hasar",
  "Damage taken": "Alınan hasar",
@@ -483,5 +482,8 @@
  "Relies on both augments": "İki güçlendirmeye de dayanır",
  "Relies on one of these augments": "Bu güçlendirmelerden birine dayanır",
  "Item options by slot": "Sıraya göre eşya seçenekleri",
- "Few games: the buying order comes from {n} buys of this slot.": "Az oyun: satın alma sırası bu sıradaki {n} satın almadan geliyor."
+ "Few games: the buying order comes from {n} buys of this slot.": "Az oyun: satın alma sırası bu sıradaki {n} satın almadan geliyor.",
+ "Other": "Diğer",
+ "See more builds: {n}": "Daha fazla dizilim gör: {n}",
+ "Few games": "Az oyun"
 }

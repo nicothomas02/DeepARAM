@@ -19,7 +19,6 @@
  "Best teammates": "最佳队友",
  "Boots": "鞋子",
  "Builds": "出装",
- "Core item builds": "核心装备出装",
  "Core items": "核心装备",
  "Damage dealt": "造成的伤害",
  "Damage taken": "承受的伤害",
@@ -538,5 +537,8 @@
  "Relies on both augments": "需要同时拥有两个强化符文",
  "Relies on one of these augments": "需要以下任一强化符文",
  "Item options by slot": "按购买顺序的装备选项",
- "Few games: the buying order comes from {n} buys of this slot.": "场次较少：购买顺序来自该位置的 {n} 次购买。"
+ "Few games: the buying order comes from {n} buys of this slot.": "场次较少：购买顺序来自该位置的 {n} 次购买。",
+ "Other": "其他",
+ "See more builds: {n}": "查看更多出装：{n}",
+ "Few games": "场次少"
 }

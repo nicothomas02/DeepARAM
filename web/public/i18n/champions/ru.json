@@ -19,7 +19,6 @@
  "Best teammates": "Лучшие союзники",
  "Boots": "Ботинки",
  "Builds": "Сборки",
- "Core item builds": "Основные сборки предметов",
  "Core items": "Ключевые предметы",
  "Damage dealt": "Наносимый урон",
  "Damage taken": "Получаемый урон",
@@ -483,5 +482,8 @@
  "Relies on both augments": "Требует обеих аугментаций",
  "Relies on one of these augments": "Требует одной из этих аугментаций",
  "Item options by slot": "Варианты предметов по порядку покупки",
- "Few games: the buying order comes from {n} buys of this slot.": "Мало игр: порядок покупки основан на {n} покупках в этой позиции."
+ "Few games: the buying order comes from {n} buys of this slot.": "Мало игр: порядок покупки основан на {n} покупках в этой позиции.",
+ "Other": "Другие",
+ "See more builds: {n}": "Показать другие сборки: {n}",
+ "Few games": "Мало игр"
 }

@@ -19,7 +19,6 @@
  "Best teammates": "Legjobb csapattársak",
  "Boots": "Cipők",
  "Builds": "Buildek",
- "Core item builds": "Alap tárgybuildek",
  "Core items": "Alaptárgyak",
  "Damage dealt": "Okozott sebzés",
  "Damage taken": "Elszenvedett sebzés",
@@ -483,5 +482,8 @@
  "Relies on both augments": "Mindkét bővítésre épül",
  "Relies on one of these augments": "Ezen bővítések egyikére épül",
  "Item options by slot": "Tárgyopciók sorrend szerint",
- "Few games: the buying order comes from {n} buys of this slot.": "Kevés meccs: a vásárlási sorrend {n} vásárlásból származik ezen a helyen."
+ "Few games: the buying order comes from {n} buys of this slot.": "Kevés meccs: a vásárlási sorrend {n} vásárlásból származik ezen a helyen.",
+ "Other": "Egyéb",
+ "See more builds: {n}": "További buildek: {n}",
+ "Few games": "Kevés meccs"
 }

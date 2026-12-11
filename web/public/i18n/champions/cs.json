@@ -19,7 +19,6 @@
  "Best teammates": "Nejlepší spoluhráči",
  "Boots": "Boty",
  "Builds": "Buildy",
- "Core item builds": "Hlavní buildy předmětů",
  "Core items": "Hlavní předměty",
  "Damage dealt": "Způsobené poškození",
  "Damage taken": "Přijaté poškození",
@@ -483,5 +482,8 @@
  "Relies on both augments": "Vyžaduje oba augmenty",
  "Relies on one of these augments": "Vyžaduje jeden z těchto augmentů",
  "Item options by slot": "Možnosti předmětů podle pořadí",
- "Few games: the buying order comes from {n} buys of this slot.": "Málo her: pořadí nákupu vychází z {n} nákupů v tomto pořadí."
+ "Few games: the buying order comes from {n} buys of this slot.": "Málo her: pořadí nákupu vychází z {n} nákupů v tomto pořadí.",
+ "Other": "Ostatní",
+ "See more builds: {n}": "Zobrazit další buildy: {n}",
+ "Few games": "Málo her"
 }

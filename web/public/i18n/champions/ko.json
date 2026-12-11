@@ -19,7 +19,6 @@
  "Best teammates": "잘 맞는 아군",
  "Boots": "장화",
  "Builds": "빌드",
- "Core item builds": "핵심 아이템 빌드",
  "Core items": "핵심 아이템",
  "Damage dealt": "가한 피해량",
  "Damage taken": "받은 피해량",
@@ -483,5 +482,8 @@
  "Relies on both augments": "두 증강이 모두 필요",
  "Relies on one of these augments": "이 증강 중 하나가 필요",
  "Item options by slot": "구매 순서별 아이템 선택지",
- "Few games: the buying order comes from {n} buys of this slot.": "게임 수 적음: 이 순서의 구매 {n}건에서 나온 구매 순서입니다."
+ "Few games: the buying order comes from {n} buys of this slot.": "게임 수 적음: 이 순서의 구매 {n}건에서 나온 구매 순서입니다.",
+ "Other": "기타",
+ "See more builds: {n}": "빌드 더 보기: {n}",
+ "Few games": "판수 적음"
 }

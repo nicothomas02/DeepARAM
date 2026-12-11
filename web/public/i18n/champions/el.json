@@ -19,7 +19,6 @@
  "Best teammates": "Καλύτεροι συμπαίκτες",
  "Boots": "Μπότες",
  "Builds": "Builds",
- "Core item builds": "Βασικά builds αντικειμένων",
  "Core items": "Βασικά αντικείμενα",
  "Damage dealt": "Ζημιά που προκαλείς",
  "Damage taken": "Ζημιά που δέχεσαι",
@@ -483,5 +482,8 @@
  "Relies on both augments": "Βασίζεται και στις δύο βελτιώσεις",
  "Relies on one of these augments": "Βασίζεται σε μία από αυτές τις βελτιώσεις",
  "Item options by slot": "Επιλογές αντικειμένων ανά θέση",
- "Few games: the buying order comes from {n} buys of this slot.": "Λίγα παιχνίδια: η σειρά αγοράς προέρχεται από {n} αγορές σε αυτή τη θέση."
+ "Few games: the buying order comes from {n} buys of this slot.": "Λίγα παιχνίδια: η σειρά αγοράς προέρχεται από {n} αγορές σε αυτή τη θέση.",
+ "Other": "Άλλα",
+ "See more builds: {n}": "Περισσότερα builds: {n}",
+ "Few games": "Λίγα παιχνίδια"
 }

@@ -66,7 +66,11 @@ export default function AugmentTable({
   compact = false,
   fit,
   kit,
+  destiny,
 }: {
+  /** The champion's best Weapon of Destiny item (Nico 2026-12-11: "icon for champ's best weapon of destiny item next to
+   *  weapon of destiny augment"): drawn small beside the augment's name, named on hover, focus or tap. */
+  destiny?: { augment: number; item: { id: number; name: string; icon: string } };
   /** The champion card's augment box (Nico 2026-12-05, 2026-12-06): filters folded, and each row only its icon, name and
    *  numbers; the pills and the reason show on hover or keyboard focus, and on a tap of the row's (i) on phones. */
   compact?: boolean;
@@ -106,6 +110,7 @@ export default function AugmentTable({
   const tk = useT("kit-interactions");
   const tt = useT("tables");
   const ts = useT("tier-list");
+  const td = useT("destiny");
   const names = useNames();
   const describe = useDescription();
   const box = useRef<HTMLDivElement>(null);
@@ -674,6 +679,28 @@ export default function AugmentTable({
                     {a.name}
                   </NameWords>
                 </span>
+                {destiny && a.id === destiny.augment && (() => {
+                  const tip = `${td("Best item")}: ${names("items", destiny.item.id, destiny.item.name)}`;
+                  // Not a <button>: the row is a link (the "+" and "Details" handle their own clicks the same way).
+                  return (
+                  <span
+                    className="tip-btn cp-wod-item"
+                    role="img"
+                    tabIndex={0}
+                    data-no-link
+                    data-tip={tip}
+                    title={tip}
+                    aria-label={tip}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                    }}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element -- a 20px local item icon */}
+                    <img src={destiny.item.icon} alt="" width={20} height={20} loading="lazy" />
+                  </span>
+                  );
+                })()}
                 {compact ? (
                   // the marks stay together when a long name pushes them onto a line of their own
                   <span className="cp-aug-marks">
