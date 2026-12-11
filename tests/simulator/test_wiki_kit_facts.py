@@ -190,10 +190,10 @@ def test_spell_sent_at_a_wall_lands_on_the_wall(run_sim, tmp_path):
     run_sim("mayhem_sim", ["--champ", "Viego", "--set", "team_size=5", "--trials", "50", "--trace", trace], check=True)
     ev = json.loads(trace.read_text())["events"]
     casts = [e for e in ev if e["k"] == "cast" and e.get("s") == "E"]
-    # His own E up to the first kill (after it, he may wear a possessed champion's E; a cast in the kill's own tick
-    # comes before the possession).
-    first_kill = min([e["t"] for e in ev if e["k"] == "kill"] + [1e9])
-    own = [e for e in casts if e["t"] <= first_kill]
+    # His own E: the casts listed before the first kill (after it, he may wear a possessed champion's E, even in the
+    # kill's own tick).
+    first_kill = next((i for i, e in enumerate(ev) if e["k"] == "kill"), len(ev))
+    own = [e for e in ev[:first_kill] if e["k"] == "cast" and e.get("s") == "E"]
     assert own and all(e["x"] == "terrain" and e.get("u", -1) == -1 for e in own)
     assert all(abs(e["ay"]) == 550 for e in casts if e["x"] == "terrain")
 
