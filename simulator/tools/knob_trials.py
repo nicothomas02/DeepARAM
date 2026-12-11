@@ -112,7 +112,7 @@ def load_json(path, default):
 
 def proposal(cand, seeds, results, commit):
     """Markdown body for the draft pull request that would make this candidate the default."""
-    lines = [f"Knob trial: **{cand['name']}** beat the current simulator settings on the held-out check on every seed.",
+    lines = [f"Knob trial: **{cand['id']}** beat the current simulator settings on the held-out check on every seed.",
              "", f"Settings: `{' '.join(cand['set'])}`. Why it was tried: {cand.get('why', '')}", "",
              "| Seed | Direction (base → with) | 95% interval | Error (base → with) | 95% interval |",
              "|---|---|---|---|---|"]
