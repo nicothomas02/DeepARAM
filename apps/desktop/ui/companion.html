@@ -870,7 +870,30 @@
   // tier: the screen on offer (the picks left are counted per partner tier). headliner: only once the game reports one.
   // The game says null for no headliner yet, which the engine reads as none (headlinerKey), the same as undefined.
   /** @param {CompPicks} d @param {string} ck @param {number[]} taken @param {string | undefined} tier */
-  const rankAugments = (d, ck, taken, tier) => E.rankAugments(d, ck, taken, { seen: [...seen], tier, headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], ...kdaPicks() });
+  const rankAugments = (d, ck, taken, tier) => E.rankAugments(d, ck, taken, { seen: [...seen], tier, headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], stickers: stickerPts, ...kdaPicks() });
+  // HEARTSTEEL stickers on the cards on offer, read off the screen ({augment id: band member}, Nico 2026-12-11: the app
+  // had never read them), and their estimated value in points for the ranking (engine heartsteelStickers, stickerValue).
+  /** @type {Record<string, string>} */
+  let stickersOn = {};
+  /** @type {Record<string, number>} */
+  let stickerPts = {};
+  async function priceStickers() {
+    stickerPts = {};
+    const ids = Object.keys(stickersOn);
+    if (!ids.length || !game || !E.stickerValue) return;
+    const [b, k, d] = await Promise.all([loadBuilds(), loadKinds(), loadPicks()]);
+    const row = b?.champions?.find((c) => c.id.toLowerCase() === /** @type {CompGame} */ (game).champ.toLowerCase());
+    for (const id of ids) {
+      const v = E.stickerValue(stickersOn[id], /** @type {any} */ (row), /** @type {any} */ (k), /** @type {any} */ (d), game.level ?? 1, [...getTaken(game), Number(id)]);
+      if (v) stickerPts[id] = v.points;
+    }
+  }
+  /** @param {Record<string, string> | null} m */
+  window.showStickers = async (m) => {
+    stickersOn = m ?? {};
+    await priceStickers();
+    if (game) renderAugments();
+  };
   /** @param {CompPicks} d @param {CompRanked[]} all @param {CompOffered[]} offered @param {number[]} taken @returns {{ html: string, card: number | null, why?: string, cards?: Record<number, string>, best?: number }} */
   function rerollAdvice(d, all, offered, taken) {
     const a = E.rerollAdvice(d, all, offered, taken, { seen: [...seen], rerolled: [...rerolled], headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], champ: game?.champ, ...kdaPicks() });
@@ -2051,6 +2074,7 @@
   window.showOver = () => {
     viewNow = "over";
     game = null;
+    stickersOn = {}; stickerPts = {};
     takenNow = null; planSkills = null; planSkillsKey = "";
     resetTrack();
     offer = [];
