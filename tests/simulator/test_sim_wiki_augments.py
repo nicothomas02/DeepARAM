@@ -308,3 +308,32 @@ def test_shaco_box_fires_over_five_seconds():
     champs = {c["id"]: c for c in load_json(DATA_DIR / "champions.json")["champions"]}
     w = next(a for a in champs["Shaco"]["abilities"] if a["slot"] == "W")
     assert w["duration"] == 5 and all(h["per_second"] for h in w["hits"])
+
+
+def _summary(run_sim, champ, items, augs, *extra):
+    args = ["--champ", champ, "--items", items, "--trials", 300, "--seed", 7, "--json", *extra]
+    if augs:
+        args += ["--augs", augs]
+    return json.loads(run_sim("mayhem_sim", args, check=True).stdout)["builds"][0]["summary"]
+
+
+def test_hellbent_needs_its_stacks_and_cooldown(run_sim):
+    """Hellbent (Kiwi text 16.24): revive only at Stacks_Max (10) Revivemaxxing stacks from striking champions, each
+    for Stacks_Duration (6) s, on a 90 s Cooldown. It used to revive in every fight, which doubled Darius' time alive;
+    real holders take less damage and die more than that (missing-mechanic finder 2026-12-11: deaths +7.3 points)."""
+    fx = SIM["hellbent"]["effects"]
+    assert (fx["revive_stacks"], fx["revive_stack_time"], fx["revive_cd"]) == (10, 6, 90)
+    items = "black_cleaver,steraks,deaths_dance"
+    base = _summary(run_sim, "Darius", items, "", "--set", "level=14")["time_alive"]
+    hb = _summary(run_sim, "Darius", items, "hellbent", "--set", "level=14")["time_alive"]
+    assert base <= hb < 1.3 * base
+
+
+def test_dawnbringers_resolve_heals_over_three_seconds(run_sim):
+    """Dawnbringer's Resolve (Kiwi text 16.24): below 50% Health, heal 35% max Health over 3 seconds, every 45 s; a
+    death before the 3 s are up cuts it short, and it is back at a fight's start only as often as real fights leave it."""
+    fx = SIM["dawnbringers_resolve"]["effects"]
+    assert fx["low_heal_over"] == 3 and fx["low_heal_cd"] == 45
+    items = "steraks,deaths_dance,sunfire"
+    assert _summary(run_sim, "Garen", items, "dawnbringers_resolve", "--set", "level=14")["healing"] > \
+        _summary(run_sim, "Garen", items, "", "--set", "level=14")["healing"]

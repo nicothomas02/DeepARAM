@@ -170,6 +170,8 @@ Augment effects come in a few families, handled by the engine in `src/champ.cpp`
 | `rise_recasts`, `rise_window`, `rise_amp`, `rise_duration` | RISE: a kill soon after your ultimate hit the target gives a recast (kept within the ultimate's own cooldown), each one stronger |
 | `cast_empower_max_hp`, `cast_empower_max_hp_per_hsp` | Mercy's Strike: the attack after the bound cast deals a share of the target's max Health as magic damage, more with heal and shield power |
 | `mad_scientist` + `mad_ap_amp`, `mad_ad_amp`, `mad_hp_pct`, `mad_ah`, `mad_ms_pct` | Mad Scientist: each fight rolls one of its two forms, half the time each |
+| `revive_frac`, `revive_delay`, `revive_af`, `revive_vamp`, `revive_cd`, `revive_stacks`, `revive_stack_time` | Hellbent: revive after `revive_delay` s at `revive_frac` max Health, then Adaptive Force and Omnivamp; only at `revive_stacks` stacks (one per attack, or per ability cast, that strikes a champion; all lost `revive_stack_time` s after the last, assumed to refresh) and when back from `revive_cd` (drawn at the fight's start) |
+| `low_heal_max_hp`, `low_heal_threshold`, `low_heal_cd`, `low_heal_over` | Dawnbringer's Resolve: below the threshold, heal that share of max Health over `low_heal_over` s (a death cuts it short), every `low_heal_cd` s, drawn at the fight's start |
 | `trig_max_hp_per_ap` | a proc's share of the target's max Health that grows with AP (Upgrade Stormsurge: 10% + 2% per 100 AP) |
 | `low_target_amp`, `low_target_below` | more damage to enemies below a share of their max Health (Executioner) |
 | `onhit_magic_at_as`, `onhit_at_as` | on-hit magic damage while your attack speed is at a breakpoint or above (Lightning Strikes) |

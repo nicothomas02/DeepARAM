@@ -1643,6 +1643,7 @@ private:
     bool inMark_ = false, rWindowTrue_ = false, windowPending_ = false;
     double buffVamp_ = 0, buffHealAmp_ = 0, attackMult_ = 1;
     double hotPerSec_ = 0, hotUntil_ = -1;  // a heal over time running (Dr. Mundo R)
+    double lowHealPerSec_ = 0, lowHealUntil_ = -1;  // Dawnbringer's Resolve's heal over low_heal_over seconds
     // 5v5: heals over time on you (Soraka Q, Janna R, Milio W): Health a second, until when, and the teammate slot
     // credited with the Health each tick fills (its heal_shield_out).
     struct Hot { double perSec, until; int giver; };
@@ -1873,6 +1874,10 @@ private:
     double invulnUntil_ = -1, dieAt_ = -1, reviveAt_ = -1, deathOnhit_ = 0;
     int butterflies_ = 0;  // Enchanting Butterflies gathered
     double danceReady_ = 0;  // Totentanz: when A Dance with Death is back
+    // Hellbent: back after revive_cd (drawn at the fight's start like other cooldowns), and only at revive_stacks
+    // stacks: a stack per attack or ability cast that hits a champion, all lost revive_stack_time seconds after the last.
+    double reviveReady_ = 0, hellAt_ = -1e9;
+    int hellN_ = 0, hellCast_ = -1;
     double growHp_ = 0, growUntil_ = -1;  // Growth Spurt's max Health and when it ends
     bool danceOn_ = false;
 
@@ -3292,6 +3297,7 @@ private:
             tickAuras(now);
             allyHits(now, dt);
             if (now <= hotUntil_ + 1e-9) careHeal(hotPerSec_ * dt);
+            if (now <= lowHealUntil_ + 1e-9) heal(lowHealPerSec_ * dt);
             if (!hots_.empty()) tickHots(now, dt);
             tickNails(now);
             // Health regeneration, every 0.5 s. Warmog's Heart adds 1.5% max Health a tick (3%/s) with 2,000 bonus Health
@@ -4319,6 +4325,14 @@ private:
             if (!target->alive) return 0.0;
         }
         if (firstHitAt_ < 0) firstHitAt_ = t_;
+        // Hellbent's Revivemaxxing: striking a champion with an attack or an ability adds a stack (one per cast).
+        if (FX("revive_stacks") > 0 && (src == SrcAttack || (src >= SrcQ && src <= SrcR)) &&
+            (src == SrcAttack || castId_ != hellCast_)) {
+            if (src != SrcAttack) hellCast_ = castId_;
+            if (t_ - hellAt_ > FX("revive_stack_time")) hellN_ = 0;
+            hellN_ = std::min(hellN_ + 1, static_cast<int>(FX("revive_stacks")));
+            hellAt_ = t_;
+        }
         if (src == SrcItems) {
             raw *= itemAmp_;  // Forged By The Master
             // Vulnerability: an item effect can crit once per SpellIDCD seconds (expected crit).
@@ -5395,7 +5409,9 @@ private:
             return true;
         }
         // Hellbent: revive once, a few seconds later, with a share of max Health.
-        if (augReviveUsed_ || FX("revive_frac") <= 0) return false;
+        if (augReviveUsed_ || FX("revive_frac") <= 0 || at < reviveReady_) return false;
+        if (FX("revive_stacks") > 0 && (hellN_ < static_cast<int>(FX("revive_stacks")) || at - hellAt_ > FX("revive_stack_time")))
+            return false;
         augReviveUsed_ = augRevive_ = true;
         reviveFrac_ = FX("revive_frac");
         invulnUntil_ = reviveAt_ = at + FX("revive_delay");
@@ -6529,7 +6545,12 @@ private:
         }
         if (FX("low_heal_max_hp") > 0 && myHp_ < FX("low_heal_threshold") * maxHp_ && now >= lowHealReady_) {
             lowHealReady_ = now + FX("low_heal_cd");
-            heal(FX("low_heal_max_hp") * maxHp_);
+            if (FX("low_heal_over") > 0) {  // over its duration: a death cuts it short
+                lowHealPerSec_ = FX("low_heal_max_hp") * maxHp_ / FX("low_heal_over");
+                lowHealUntil_ = now + FX("low_heal_over");
+            } else {
+                heal(FX("low_heal_max_hp") * maxHp_);
+            }
         }
         for (auto& tr : trigs_) {
             if (static_cast<int>(get(*tr.fx, "trig_on")) != OnTaken) continue;
@@ -7304,6 +7325,8 @@ private:
         for (auto& tr : trigs_) tr.readyAt = std::max(tr.readyAt, startWait(tr.item ? itemCd(get(*tr.fx, "trig_cd")) : get(*tr.fx, "trig_cd")));
         spellShieldAt_ = std::max(spellShieldAt_, startWait(itemCd(FX("spell_shield_cd"))));
         danceReady_ = std::max(danceReady_, startWait(FX("dance_cd")));
+        reviveReady_ = std::max(reviveReady_, startWait(FX("revive_cd")));
+        lowHealReady_ = std::max(lowHealReady_, startWait(FX("low_heal_cd")));
         // Zhonya's Stasis: its 120 s cooldown (item haste counts) leaves it down in many fights (it was used in an earlier one).
         stasisReadyAt_ = std::max(stasisReadyAt_, startWait(FX("stasis_cd") * itemHaste));
         if (hasMark_) {  // its own draws, so the rest of the fight's stay as they were
