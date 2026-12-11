@@ -37,8 +37,10 @@ export default function SubTabs({
   // Each tab is a Back step: Back and Forward reopen the tab the address names.
   useEffect(() => {
     const sync = () => {
-      const want = new URLSearchParams(location.search).get("tab");
-      const hit = want ? tabs.find((t) => t.id === want || t.aliases?.includes(want)) : undefined;
+      // Case-insensitive: a hand-typed or shared ?tab=AUGMENTS opened Champions instead (walkthrough 2026-12-11).
+      const want = new URLSearchParams(location.search).get("tab")?.toLowerCase();
+      const same = (id: string) => id.toLowerCase() === want;
+      const hit = want ? tabs.find((t) => same(t.id) || t.aliases?.some(same)) : undefined;
       setActive(hit?.id ?? tabs[0]?.id);
     };
     sync();
