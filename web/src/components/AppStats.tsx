@@ -136,7 +136,7 @@ function ScopeBar({ sets, scope }: { sets: { name: string; n: number }[]; scope:
         {t("All time")}
       </button>
       {sets.map((s) => (
-        <button key={s.name} type="button" aria-pressed={scope === s.name} onClick={() => pick(s.name)} title={t("{n} games", { n: s.n.toLocaleString() })}>
+        <button key={s.name} type="button" aria-pressed={scope === s.name} onClick={() => pick(s.name)} title={t("{n} games", { n: s.n.toLocaleString() })} data-tip={t("{n} games", { n: s.n.toLocaleString() })}>
           {t(s.name)}
         </button>
       ))}
@@ -334,7 +334,7 @@ function Recap({ h }: { h: History }) {
         <small className="muted">
           <LocalDate iso={new Date(r.first).toISOString()} /> – <LocalDate iso={new Date(r.last).toISOString()} />
         </small>
-        <button type="button" className="btn ghost app-stats-share" onClick={share} disabled={busy} title={t("Save or share this recap as an image")} aria-label={t("Save or share this recap as an image")}>
+        <button type="button" className="btn ghost app-stats-share" onClick={share} disabled={busy} title={t("Save or share this recap as an image")} data-tip={t("Save or share this recap as an image")} aria-label={t("Save or share this recap as an image")}>
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13" />
           </svg>
@@ -357,7 +357,7 @@ function Recap({ h }: { h: History }) {
           <span className="app-stats-hl-icons">
             {r.champions.map((c) =>
               ALIAS[c.id] ? (
-                <Link key={c.id} href={href(`champ=${ALIAS[c.id]}`)} scroll={false} title={`${champ(c.id)} · ${c.n} · ${pct(c.w / c.n)}`}>
+                <Link key={c.id} href={href(`champ=${ALIAS[c.id]}`)} scroll={false} title={`${champ(c.id)} · ${c.n} · ${pct(c.w / c.n)}`} data-tip={`${champ(c.id)} · ${c.n} · ${pct(c.w / c.n)}`}>
                   <img src={`/icons/champions/${ALIAS[c.id]}.webp`} alt={champ(c.id)} width={36} height={36} loading="lazy" />
                 </Link>
               ) : null,
@@ -365,7 +365,7 @@ function Recap({ h }: { h: History }) {
           </span>
         </div>
         {r.best && ALIAS[r.best.id] && (
-          <Link className="app-stats-hl" href={href(`champ=${ALIAS[r.best.id]}`)} scroll={false} title={`${r.best.n} · ${pct(r.best.w / r.best.n)}`}>
+          <Link className="app-stats-hl" href={href(`champ=${ALIAS[r.best.id]}`)} scroll={false} title={`${r.best.n} · ${pct(r.best.w / r.best.n)}`} data-tip={`${r.best.n} · ${pct(r.best.w / r.best.n)}`}>
             <span className="muted">{t("Best champion")}</span>
             <span>
               <img src={`/icons/champions/${ALIAS[r.best.id]}.webp`} alt="" width={24} height={24} loading="lazy" /> {champ(r.best.id)}{" "}
@@ -374,7 +374,7 @@ function Recap({ h }: { h: History }) {
           </Link>
         )}
         {r.mate && (
-          <Link className="app-stats-hl" href={href(`ally=${encodeURIComponent(r.mate.key)}`)} scroll={false} title={`${r.mate.n} · ${pct(r.mate.w / r.mate.n)}`}>
+          <Link className="app-stats-hl" href={href(`ally=${encodeURIComponent(r.mate.key)}`)} scroll={false} title={`${r.mate.n} · ${pct(r.mate.w / r.mate.n)}`} data-tip={`${r.mate.n} · ${pct(r.mate.w / r.mate.n)}`}>
             <span className="muted">{t("Top teammate")}</span>
             <span>
               {r.mate.name} <small className={wrClass(r.mate.w / r.mate.n)}>{pct(r.mate.w / r.mate.n)}</small>
@@ -583,7 +583,7 @@ function GameView({ h, id }: { h: History; id: number }) {
             {patch && ` · ${t("Patch {patch}", { patch: patchName(patch) })} · ${t(setOf(patch).name)}`}
           </p>
         </div>
-        <button type="button" className="btn ghost app-stats-share" onClick={share} disabled={busy} title={t("Save or share this game as an image")} aria-label={t("Save or share this game as an image")}>
+        <button type="button" className="btn ghost app-stats-share" onClick={share} disabled={busy} title={t("Save or share this game as an image")} data-tip={t("Save or share this game as an image")} aria-label={t("Save or share this game as an image")}>
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13" />
           </svg>
@@ -617,7 +617,7 @@ function GameView({ h, id }: { h: History; id: number }) {
         <div className="app-stats-build">
           {g.augments.map((a, i) => (
             dict?.augmentSlugs?.[a] ? (
-              <Link key={i} href={`/augments/${dict.augmentSlugs[a]}`} className="app-stats-chip" title={augName(a)}>
+              <Link key={i} href={`/augments/${dict.augmentSlugs[a]}`} className="app-stats-chip" title={augName(a)} data-tip={augName(a)}>
                 <img src={`/icons/augments/${a}.webp`} alt="" width={28} height={28} loading="lazy" />
                 <span>{augName(a)}</span>
               </Link>
@@ -932,7 +932,7 @@ function Faced({ h }: { h: History }) {
         <button type="button" aria-pressed={side === "ally"} onClick={() => setSide("ally")}>
           {t("With")}
         </button>
-        <button type="button" aria-pressed={side === "lobby"} onClick={() => setSide("lobby")} title={t("Every champion in your games, either team")}>
+        <button type="button" aria-pressed={side === "lobby"} onClick={() => setSide("lobby")} title={t("Every champion in your games, either team")} data-tip={t("Every champion in your games, either team")}>
           {t("All players")}
         </button>
       </div>
@@ -1181,7 +1181,7 @@ function IconWall({ champions }: { champions: { id: number; alias: string; n: nu
         const size = Math.round(32 + 40 * Math.sqrt(c.n / most));
         const rate = c.w / c.n;
         return (
-          <Link key={c.id} href={href(`champ=${c.alias}`)} scroll={false} className={wrClass(rate)} style={{ width: size, height: size }} title={`${names("champions", c.alias, NAMES[c.alias] ?? c.alias)} · ${c.n} · ${pct(rate)} · DeepScore ${c.deepScore}`}>
+          <Link key={c.id} href={href(`champ=${c.alias}`)} scroll={false} className={wrClass(rate)} style={{ width: size, height: size }} title={`${names("champions", c.alias, NAMES[c.alias] ?? c.alias)} · ${c.n} · ${pct(rate)} · DeepScore ${c.deepScore}`} data-tip={`${names("champions", c.alias, NAMES[c.alias] ?? c.alias)} · ${c.n} · ${pct(rate)} · DeepScore ${c.deepScore}`}>
             <img src={`/icons/champions/${c.alias}.webp`} alt={names("champions", c.alias, NAMES[c.alias] ?? c.alias)} width={size} height={size} loading="lazy" />
           </Link>
         );
@@ -1393,7 +1393,7 @@ function Fun({ h }: { h: History }) {
           <h3 className="app-stats-head">{t("Hall of fame")}</h3>
           <div className="app-stats-grid">
             {recs.map((r) => (
-              <Link key={r.label} href={href(`game=${r.game.id}`)} scroll={false} className={`app-stats-hl app-stats-record ${r.game.win ? "win" : "loss"}`} title={`${champ(r.game.championId)} · ${date(r.game.played)} · ${r.game.win ? t("Win") : t("Loss")}`}>
+              <Link key={r.label} href={href(`game=${r.game.id}`)} scroll={false} className={`app-stats-hl app-stats-record ${r.game.win ? "win" : "loss"}`} title={`${champ(r.game.championId)} · ${date(r.game.played)} · ${r.game.win ? t("Win") : t("Loss")}`} data-tip={`${champ(r.game.championId)} · ${date(r.game.played)} · ${r.game.win ? t("Win") : t("Loss")}`}>
                 <span className="muted">{t(r.label)}</span>
                 <b>{show(r.value, r.shown)}</b>
                 <span className="app-stats-record-game">
@@ -1456,7 +1456,7 @@ function MateFun({ h }: { h: History }) {
   return (
     <div className="app-stats-grid">
       {cards.map((c) => (
-        <Link key={c.label} className="app-stats-hl" href={href(`ally=${encodeURIComponent(c.who!.key)}`)} scroll={false} title={c.hint}>
+        <Link key={c.label} className="app-stats-hl" href={href(`ally=${encodeURIComponent(c.who!.key)}`)} scroll={false} title={c.hint} data-tip={c.hint}>
           <span className="muted">
             <span aria-hidden="true">{c.icon}</span> {c.label}
           </span>
@@ -1528,7 +1528,7 @@ function Form({ games, label }: { games: { id?: number; win: boolean; champ: str
       {games.map((g, i) => {
         const img = g.champ && <img src={`/icons/champions/${g.champ}.webp`} alt="" width={28} height={28} loading="lazy" />;
         return g.id ? (
-          <Link key={i} href={href(`game=${g.id}`)} scroll={false} className={g.win ? "win" : "loss"} title={g.win ? t("Win") : t("Loss")}>
+          <Link key={i} href={href(`game=${g.id}`)} scroll={false} className={g.win ? "win" : "loss"} title={g.win ? t("Win") : t("Loss")} data-tip={g.win ? t("Win") : t("Loss")}>
             {img}
           </Link>
         ) : (
