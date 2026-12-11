@@ -235,8 +235,9 @@ function oneBuild(id: string, name: string, t: ReturnType<typeof liveTiers>[numb
   const se = (b: { winRate: number; games: number }) => (b.winRate * (1 - b.winRate)) / Math.max(1, b.games);
   const near = (b: { winRate: number; games: number }) =>
     !!lead && b !== lead && lead.games > 0 && b.games > 0 && Math.abs(lead.winRate - b.winRate) <= 1.96 * Math.sqrt(se(lead) + se(b));
-  // Played styles (a page tab for every real playstyle, Nico 2026-12-05) stay on the page: the apps get the usual and niche ones.
-  const builds = p.builds.filter((b) => !b.played).map((b) => ({
+  // Played styles (a page tab for every real playstyle, Nico 2026-12-05) stay on the page: the apps get the usual and niche
+  // ones, and a played style that took the default (styleContender, Nico 2026-12-11).
+  const builds = p.builds.filter((b) => !b.played || b.contends).map((b) => ({
     style: b.style,
     share: Math.round(b.share * 1000) / 1000,
     deepScore: b.deepScore,

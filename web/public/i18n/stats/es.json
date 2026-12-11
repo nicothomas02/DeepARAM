@@ -485,5 +485,12 @@
  "Its team won": "Su equipo ganó",
  "In your games": "En tus partidas",
  "Every champion in your games, either team": "Cada campeón de tus partidas, de ambos equipos",
- "All players": "Todos los jugadores"
+ "All players": "Todos los jugadores",
+ "Play": "Juego",
+ "Last played": "Última partida",
+ "How you played compared with your usual game: takedowns, deaths, damage, damage taken and healing per minute, each against that champion's usual with the same kind of build, weighted by how much it moves wins. Strong or weak teammates sway it less than the win rate.": "Cómo jugaste frente a tu partida habitual: participaciones en asesinatos, muertes, daño, daño recibido y curación por minuto, cada uno frente a lo habitual de ese campeón con el mismo tipo de build, ponderados por cuánto influyen en ganar. Los compañeros fuertes o débiles lo afectan menos que la tasa de victorias.",
+ "pts vs your usual game": "pts frente a tu partida habitual",
+ "Epic": "Épico",
+ "Basic": "Básico",
+ "Starter": "Inicial"
 }

@@ -71,7 +71,7 @@ pub fn watch(app: AppHandle) {
                     }
                 }
                 if !crate::procs::running("League of Legends.exe")
-                    && last_advice.map_or(true, |t| t.elapsed() >= ADVICE_EVERY)
+                    && last_advice.is_none_or(|t| t.elapsed() >= ADVICE_EVERY)
                 {
                     last_advice = Some(std::time::Instant::now());
                     match relay_advice(&app) {

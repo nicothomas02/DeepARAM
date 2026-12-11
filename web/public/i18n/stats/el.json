@@ -485,5 +485,12 @@
  "Its team won": "Η ομάδα του κέρδισε",
  "In your games": "Στα παιχνίδια σου",
  "Every champion in your games, either team": "Κάθε πρωταθλητής στα παιχνίδια σου, και των δύο ομάδων",
- "All players": "Όλοι οι παίκτες"
+ "All players": "Όλοι οι παίκτες",
+ "Play": "Παιχνίδι",
+ "Last played": "Τελευταία φορά",
+ "How you played compared with your usual game: takedowns, deaths, damage, damage taken and healing per minute, each against that champion's usual with the same kind of build, weighted by how much it moves wins. Strong or weak teammates sway it less than the win rate.": "Πώς έπαιξες σε σύγκριση με το συνηθισμένο σου παιχνίδι: εξουδετερώσεις, θάνατοι, ζημιά, ζημιά που δέχτηκες και θεραπεία ανά λεπτό, το καθένα σε σχέση με το συνηθισμένο αυτού του champion με το ίδιο είδος build, σταθμισμένα με το πόσο επηρεάζει τις νίκες. Οι δυνατοί ή αδύναμοι συμπαίκτες το επηρεάζουν λιγότερο από το ποσοστό νικών.",
+ "pts vs your usual game": "μον. έναντι του συνηθισμένου σου παιχνιδιού",
+ "Epic": "Επικό",
+ "Basic": "Βασικό",
+ "Starter": "Αρχικό"
 }

@@ -273,9 +273,13 @@
  },
  "Annie": {
   "effects": {
-   "magic_pen_pct_kit": 0.2
+   "magic_pen_pct_kit": 0.2,
+   "cast_cc_every": 4,
+   "cast_stun": 1.25,
+   "cast_stun_lv6": 0.25,
+   "cast_stun_lv11": 0.25
   },
-  "why": "Summon: Tibbers passive: 20% magic penetration at rank 3 (RPercentPenBuff)"
+  "why": "Summon: Tibbers passive: 20% magic penetration at rank 3 (RPercentPenBuff); Pyromania: every ability cast adds a stack, and at 4 (MaxStacks) her next ability that hits stuns for 1.25 s, +0.25 at levels 6 and 11 (StunDuration breakpoints, game file AnniePassive)"
  },
  "Azir": {
   "effects": {
@@ -544,5 +548,27 @@
    "form_attack_range": 500
   },
   "why": "Transform (JayceStanceHtG): R swaps Mercury Hammer and Mercury Cannon, each form with its own Q, W and E on their own cooldowns (the variants in champion_overrides.json); he turns when his form's abilities are down and the other form has one up. Fights open in Cannon Form, poking before the engage (an assumption: the game data doesn't say which form a fight starts in). Cannon Form attacks from 500 (125 + RangedFormRangeIncrease 375, form_attack_range); Transform's next-attack bonuses are left out. Form choice (Nico 2026-12-06): players poke in Cannon Form and take Hammer only when jumped on or to catch an enemy out (one held in crowd control), then go back once the hammer abilities are spent (form_ranged 2: the toggled form is the ranged one). Thresholds are assumptions: jumped on = an enemy within 300 units plus both hitboxes; caught out = the target is held in crowd control or below 35% health."
+ },
+ "Vex": {
+  "effects": {
+   "cast_cc_cd": 25,
+   "cast_cc_cd_lv6": -3,
+   "cast_cc_cd_lv11": -3,
+   "cast_cc_cd_lv16": -3,
+   "cast_fear": 0.75,
+   "cast_fear_lv6": 0.25,
+   "cast_fear_lv9": 0.25,
+   "cast_fear_lv13": 0.25
+  },
+  "why": "Doom 'n Gloom: when Doom is up her next ability that hits fears for 0.75 s, +0.25 at levels 6, 9 and 13 (FearDuration); Doom comes back after 25 s, -3 at levels 6, 11 and 16 (DoomCD; game file VexP). ASSUMPTION: Gloom's cooldown cut (25% per marked champion hit, after enemies dash) is left out, so Doom comes back no sooner than its cooldown"
+ },
+ "Kennen": {
+  "effects": {
+   "mark_stun": 1.25,
+   "mark_stun_again": 0.5,
+   "mark_stun_marks": 3,
+   "mark_window": 6
+  },
+  "why": "Mark of the Storm: each ability hit marks the enemy for 6 s (MarkDuration); the third mark stuns it for 1.25 s (StunDuration), or 0.5 s if it was stunned by the marks in the last 6 s (ReducedStunDuration, DiminishingReturnDuration; game file KennenPassive). Slicing Maelstrom's 6 bolts mark 6 times (marks in champion_overrides.json). ASSUMPTION: Electrical Surge's every-5th-attack mark is left out, and all of a cast's marks land at once"
  }
 }
