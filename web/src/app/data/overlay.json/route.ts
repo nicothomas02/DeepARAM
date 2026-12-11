@@ -7,25 +7,10 @@ import { patchName } from "@/lib/patch-name";
 import { quickBuilds } from "@/lib/quick-build";
 import { destinyForOverlay } from "@/lib/weapon-of-destiny";
 import { overlayChampion } from "@/lib/overlay-champion";
-import { pentakill } from "@/lib/pentakill";
 
 export const dynamic = "force-static";
 
 export function GET() {
-  // Pentakill's Empower picks as on the Pentakill tab (Nico 2026-12-11: the app ranks the Empower cards and says which
-  // to take at level 18): ability slot and DeepScore, best first; level18 includes the ultimate.
-  const empowers = new Map(
-    pentakill().map((r) => [
-      r.champion,
-      {
-        start: r.startOptions.map((o) => ({ slot: o.slot, score: o.score })),
-        level18: r.level18Options.map((o) => ({ slot: o.slot, score: o.score })),
-      },
-    ]),
-  );
-  const champions = quickBuilds().map((q) => {
-    const e = empowers.get(q.id);
-    return { ...overlayChampion(q, destinyForOverlay(q.id)), ...(e ? { pentakill: e } : {}) };
-  });
+  const champions = quickBuilds().map((q) => overlayChampion(q, destinyForOverlay(q.id)));
   return Response.json({ patch: patchName(livePatch()) || null, champions });
 }
