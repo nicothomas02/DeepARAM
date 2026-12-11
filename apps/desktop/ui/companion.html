@@ -75,7 +75,8 @@
   .rank ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .rank .rk { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; opacity: .85; } .rank .ii { width: 28px; height: 28px; }
   .rank .rk .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .rank .rk .nm:has(.wl) { display: flex; flex-direction: column; } .rank .rk .nmt { overflow: hidden; text-overflow: ellipsis; }
+  .rank .rk .nm:has(.wl), .rank .rk .nm:has(.parts) { display: flex; flex-direction: column; } .rank .rk .nmt { overflow: hidden; text-overflow: ellipsis; }
+  .rank .rk .parts { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 500; color: var(--green, #5fc47a); white-space: nowrap; overflow: hidden; } .rank .rk .parts .ip { width: 20px; height: 20px; border-radius: 3px; } .rank .rk .parts.later { color: var(--muted); }
   .rank .rk .wl { font-weight: 400; } .rank .rk .wl span { overflow: hidden; text-overflow: ellipsis; }
   .rank .tg { font-style: normal; font-size: 12px; font-weight: 700; color: var(--good); padding: 1px 8px; border-radius: 999px; background: rgb(76 201 139 / .12); }
   .rank .ds { min-width: 2.2em; text-align: right; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; } .rank .ds:not([class*="t-"]) { color: var(--muted); }
@@ -1689,6 +1690,23 @@
         .replace(/^Core: the most played build here with the best DeepScore\.?\s*/, "Core of the best-scoring common build. ")
         .replace(/^(\w+) item: players usually buy it \w+\.?\s*/, "Players usually buy it $1. ").trim().replace(/\.$/, "");
     };
+    // The parts toward the top item, in the engine's own order (buyNow, partPick: simulator rank by champion), shown
+    // alive too (Nico 2026-12-11: "App isn't showing which components it recommends like oblivion orb or Tiamat"; "Show
+    // components affordable"). What your gold buys now, in green; else the first parts to save for, dimmed.
+    const partsFor = (/** @type {number} */ id) => {
+      const r = k?.recipes?.[id];
+      if (!k || !r || !(r[2] ?? []).length || !E.buyNow) return "";
+      const g = /** @type {CompGame} */ (game), gold = g.gold ?? 0;
+      const have = (r[2] ?? []).filter((c) => owned.has(c)).reduce((t, c) => t + (k.recipes[c]?.[1] ?? 0), 0);
+      const now = E.buyNow(k, id, owned, gold, g.champ);
+      if (now?.whole) return `<span class="parts" title="${esc(`Your ${Math.round(gold)} gold buys ${now.name} now`)}">${ico("up")}<span>Buy it now</span></span>`;
+      const b = now ?? E.buyNow(k, id, owned, r[1] - have - 1, g.champ);
+      if (!b || b.whole) return "";
+      const ps = [b, ...(b.also ? [b.also] : [])];
+      const pic = (/** @type {number} */ i) => exactIcon(i) ? `<img class="ip" src="${exactIcon(i)}" alt="" data-drop>` : "";
+      const why = now ? `Your ${Math.round(gold)} gold buys ${ps.map((x) => x.name).join(" and ")} now` : `Parts first, when you have the gold: ${ps.map((x) => `${x.name} (${x.cost} gold)`).join(", then ")}`;
+      return `<span class="parts${now ? "" : " later"}" title="${esc(why)}">${now ? ico("up") : ""}${ps.map((x) => `${pic(x.id)}<span>${esc(x.name)}</span>`).join("")}${now ? "" : `<span class="sm">${ps[0].cost ?? ""}g</span>`}</span>`;
+    };
     const rankLine = (/** @type {CompNamed} */ x, /** @type {number} */ j) => {
       const id = itemId(x.icon ?? "") % 10000;
       const planned = id === plannedId;
@@ -1698,7 +1716,7 @@
       // nothing tested to say: the top option is there for its DeepScore, the number the list ranks by
       const w = itemWhy(x) || (j === 0 && sc ? `Best DeepScore ${sc.how}` : "");
       const dsHtml = typeof ds === "number" ? `<span class="ds ${tierCls(ds)}" title="${esc(`DeepScore ${ds}, tier ${deepTier(ds)}: ${sc?.how} on ${champ?.name ?? "this champion"} (50 is average). The list is ranked by this number.`)}">${ds}</span>` : `<span class="ds" title="No DeepScore yet: too few games with this item on this champion">–</span>`;
-      return `<li class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${x.name}${w ? `: ${w}` : t?.why ? `: ${t.why}` : ""}${typeof ds === "number" ? `\nDeepScore ${ds} (${deepTier(ds)}), ${sc?.how}` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop><span class="nm">${j === 0 && w ? `<span class="nmt">${esc(x.name)}</span>${whyLine(w)}` : esc(x.name)}</span>${t ? `<em class="tg${planned ? " pl" : ""}">${esc(t.tag)}</em>` : ""}${dsHtml}</li>`;
+      return `<li class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${x.name}${w ? `: ${w}` : t?.why ? `: ${t.why}` : ""}${typeof ds === "number" ? `\nDeepScore ${ds} (${deepTier(ds)}), ${sc?.how}` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop><span class="nm">${j === 0 && w ? `<span class="nmt">${esc(x.name)}</span>${whyLine(w)}${partsFor(id)}` : j === 0 && partsFor(id) ? `<span class="nmt">${esc(x.name)}</span>${partsFor(id)}` : esc(x.name)}</span>${t ? `<em class="tg${planned ? " pl" : ""}">${esc(t.tag)}</em>` : ""}${dsHtml}</li>`;
     };
     // Weapon of Destiny taken (Nico 2026-12-11: "Want to see list of best weapon of destiny options in order when
     // augment is taken"): its item options best first, scored as the engine picks them (destinyEnemy: simulated gain
