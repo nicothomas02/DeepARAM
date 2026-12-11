@@ -308,3 +308,10 @@ def test_shaco_box_fires_over_five_seconds():
     champs = {c["id"]: c for c in load_json(DATA_DIR / "champions.json")["champions"]}
     w = next(a for a in champs["Shaco"]["abilities"] if a["slot"] == "W")
     assert w["duration"] == 5 and all(h["per_second"] for h in w["hits"])
+
+
+def test_en_passant_hits_a_fitted_share_of_vitals():
+    """En Passant: real players hit only some Vitals. With every one hit, holders' true damage share ran 14 points
+    above real (101 archived holders, both halves of the games); trig_chance is that fitted share, not a game value."""
+    fx = SIM["en_passant"]["effects"]
+    assert 0.25 <= fx["trig_chance"] <= 0.5 and fx["trig_cd"] == 4
