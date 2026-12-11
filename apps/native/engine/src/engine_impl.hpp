@@ -241,6 +241,7 @@ const Val& CONVERTERS();         // augment-converters.json .pairs
 const Val& CRIT_OVERCAP();       // crit-overcap.json .champions
 const Val& CORE_STRICTNESS();    // core-strictness.json .champions
 const Val& BUY_SLOT();           // item-buy-slot.json .items
+const Val& BUY_SLOT_OWN();       // item-buy-slot.json .champions (champion's own median where it differs)
 /** SIM_KIT_SHORT: champion keys of sim-kit-short.json .champions. */
 const StrSet& SIM_KIT_SHORT();
 /** The augment pull table plan() picked for this game (shiftTableFor); AUGMENT_SHIFT. */
