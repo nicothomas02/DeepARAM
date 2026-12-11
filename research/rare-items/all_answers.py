@@ -4,7 +4,8 @@ its card. An item is an answer when its buyers of the same role face that enemy 
 (circumstances.py, item-circumstances.json: magic share z 3+ and +3 pts / marksmen z 3+ / tanks z 3+) and it is not
 augment-driven. It goes in game in place of the weakest card item within one buy slot when real games don't clearly put
 that card item ahead (augment-free lead, 1 pt + 2 SE: the engine's dataVeto) and the calibrated simulator puts it
-+0.5 pts or more ahead against five champions of that kind. One general screen; no champion or item cases.
++0.5 pts or more ahead against five champions of that kind, and either 0.5 more there than vs usual enemies or
+clearly ahead in real games overall. One general screen; no champion or item cases.
 
     python3 all_answers.py <aramhex patches> <item-real-lead.json> <rare-items-all-judged.json> <archive-players.json> <item-circumstances.json> <out enemy-answers.json>
 """
@@ -52,6 +53,9 @@ def answer(c, i):
 def free(c, i, l):  # augment-free lead: remove the points augment-driven holders carry, as the card does
     sh, pts = AF.get(c, {}).get('hold', {}).get(str(i), [0, 0]); return l - pts, sh
 TEAMS = {'Vs magic damage': 'Lux,Brand,Syndra,Veigar,Annie', 'Vs auto attacks': 'Ashe,Caitlyn,Jinx,Draven,MissFortune', 'Vs high health': 'Malphite,Ornn,Sion,Leona,Chogath'}
+SPARE = {'Vs magic damage': 'Xerath', 'Vs auto attacks': 'Vayne', 'Vs high health': 'Rammus'}
+def team(why, me):  # no mirror: the champion itself is swapped for a spare of the same kind
+    return ','.join(SPARE[why] if t.lower() == me.lower() else t for t in TEAMS[why].split(','))
 items = json.load(open(os.path.join(R, 'simulator', 'data', 'items.json')))['items']
 key = {v['id'] % 10000: k for k, v in items.items() if v.get('id')}
 champs = {c['id'].lower(): c for c in json.load(open(os.path.join(R, 'simulator', 'data', 'champions.json')))['champions']}
@@ -76,14 +80,19 @@ def run(x):
     ch = champs.get(x['champ']); path = judged[x['champ']]['card_ids']
     if x['vetoed'] or not ch or x['item'] not in key or any(i not in key for i in path): return x, None
     base = [key[i] for i in path]; swap = [key[x['item']] if i == x['card'] else key[i] for i in path]
-    w = cal.sim(ch['id'], swap, [], 400, ['--team', TEAMS[x['why']]]); o = cal.sim(ch['id'], base, [], 400, ['--team', TEAMS[x['why']]])
-    return x, (round(cal.predict(ch['id'], ch['role'], w, o), 1) if w and o else None)
+    r = []
+    for extra in (['--team', team(x['why'], ch['id'])], []):
+        w = cal.sim(ch['id'], swap, [], 400, extra); o = cal.sim(ch['id'], base, [], 400, extra)
+        r.append(round(cal.predict(ch['id'], ch['role'], w, o), 1) if w and o else None)
+    return x, r
 with ThreadPoolExecutor(8) as ex: res = list(ex.map(run, cands))
 out = defaultdict(list); log = []
-for x, t in res:
-    x['sim_team'] = t; log.append(x)
-    if t is not None and t >= 0.5: out[x['champ']].append([x['item'], x['why'], x['card']])
+# an answer: +0.5 vs that team, and either it gains 0.5+ more there than vs usual enemies or real games already put it
+# clearly ahead overall (its buyers face that enemy, which is why it stays off the card)
+for x, r in res:
+    t, u = r or (None, None); x['sim_team'], x['sim_usual'] = t, u; log.append(x)
+    if t is not None and t >= 0.5 and ((u is not None and t - u >= 0.5) or x['gap'] >= 1 + 2 * x['se']): out[x['champ']].append([x['item'], x['why'], x['card']])
 json.dump(log, open(os.path.join(os.path.dirname(OUT) or '.', 'all-answers-log.json'), 'w'), indent=0)
 json.dump(dict(champions=dict(sorted(out.items()))), open(OUT, 'w'), indent=0)
 print(f"candidates {len(cands)}, vetoed by real data {sum(x['vetoed'] for x in cands)}, not modeled {sum(1 for x, t in res if t is None and not x['vetoed'])}, "
-      f"sim +0.5 vs that team {sum(len(v) for v in out.values())} answers on {len(out)} champions")
+      f"answers {sum(len(v) for v in out.values())} answers on {len(out)} champions")

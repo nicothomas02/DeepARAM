@@ -1,0 +1,16 @@
+130 answers on 79 champions (was 33 on 27); kept 28; dropped: ashe Lord Dominik's Regards, ashe Terminus, ksante Force of Nature, locke Banshee's Veil, zed Maw of Malmortius
+zeri: Vs magic damage: Kaenic Rookern for Lord Dominik's Regards (sim +5.2 vs that team, +1.9 usual; real +1.3; pick 0.9%) NEW; Vs auto attacks: Randuin's Omen for Lord Dominik's Regards (sim +5.0 vs that team, +2.7 usual; real +0.9; pick 1.4%) NEW; Vs high health: Blade of The Ruined King for Lord Dominik's Regards (sim +1.9 vs that team, -0.0 usual; real +0.1; pick 14.1%) NEW
+yunara: Vs magic damage: Kaenic Rookern for Lord Dominik's Regards (sim +5.7 vs that team, +2.7 usual; real +1.7; pick 0.9%) NEW; Vs magic damage: Wit's End for Lord Dominik's Regards (sim +1.7 vs that team, +0.1 usual; real -0.7; pick 1.1%) NEW; Vs auto attacks: Randuin's Omen for Lord Dominik's Regards (sim +5.6 vs that team, +2.7 usual; real +0.8; pick 1.4%) NEW; Vs high health: Blade of The Ruined King for Lord Dominik's Regards (sim +1.7 vs that team, +0.2 usual; real +1.3; pick 21.4%) NEW
+gwen: -
+aurora: -
+katarina: -
+qiyana: Vs magic damage: Maw of Malmortius for Serylda's Grudge (sim +1.2 vs that team, -0.3 usual; real +2.9; pick 1.3%) NEW
+irelia: -
+xayah: Vs magic damage: Kaenic Rookern for Navori Flickerblade (sim +5.4 vs that team, +3.0 usual; real +0.7; pick 0.9%) NEW; Vs auto attacks: Randuin's Omen for Lord Dominik's Regards (sim +5.7 vs that team, +3.9 usual; real -0.8; pick 1.2%) NEW; Vs magic damage: Maw of Malmortius for Lord Dominik's Regards (sim +1.8 vs that team, -0.5 usual; real +0.5; pick 0.7%) NEW
+nami: -
+syndra: -
+ahri: Vs high health: Liandry's Torment for Stormsurge (sim +1.1 vs that team, -0.1 usual; real +1.1; pick 12.0%) NEW
+riven: Vs high health: Lord Dominik's Regards for Black Cleaver (sim +1.0 vs that team, +1.5 usual; real +2.5; pick 6.4%)
+soraka: -
+janna: -
+kaisa: Vs magic damage: Banshee's Veil for Horizon Focus (sim +2.2 vs that team, +1.1 usual; real +1.6; pick 0.8%)
