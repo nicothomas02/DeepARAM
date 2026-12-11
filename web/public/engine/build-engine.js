@@ -37034,7 +37034,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/data/enemy-answers.json
   var enemy_answers_default = {
-    about: `enemyAnswers (Nico 2026-12-11: items that pay off vs one kind of enemy team go in game, not on the card; "should we do this for all items?"). Per champion: [item, situation, card item it takes the place of]. Every legendary the champion's own players hold in 0.5%+ of games (1,000+ games), not on its card, whose same-role buyers face that enemy more than their champion usually does (research/rare-items/circumstances.py: magic share z 3+ and +3 pts, marksmen or tanks z 3+), not augment-driven; it takes the place of the weakest card item within one buy slot when real games (augment-free) don't clearly put that card item ahead, and the calibrated simulator puts it +0.5 pts or more ahead vs five mages / marksmen / tanks real games don't put it behind the card item (data first, Nico 2026-12-11), and either 0.5 more than vs usual enemies or real games clearly ahead overall (research/rare-items/all_answers.py).`,
+    about: `enemyAnswers (Nico 2026-12-11: items that pay off vs one kind of enemy team go in game, not on the card; "should we do this for all items?"). Per champion: [item, situation, card item it takes the place of]. Every legendary the champion's own players hold in 0.5%+ of games (1,000+ games), not on its card, whose buyers of the same measured style (Tank: most of the champion's players finish a defensive build; else AP or AD by their real magic damage share) face that enemy more than their champion usually does, enemy tanks and marksmen judged by what they built (Riot's tag only before a first legendary; Nico 2026-12-11, no class generalizations) (research/rare-items/circumstances.py: magic share z 3+ and +3 pts, marksmen or tanks z 3+), not augment-driven; it takes the place of the weakest card item within one buy slot when real games (augment-free) don't clearly put that card item ahead, and the calibrated simulator puts it +0.5 pts or more ahead vs five mages / marksmen / tanks real games don't put it behind the card item (data first, Nico 2026-12-11), and either 0.5 more than vs usual enemies or real games clearly ahead overall (research/rare-items/all_answers.py).`,
     champions: {
       aatrox: [
         [
@@ -37081,6 +37081,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           6333
         ]
       ],
+      amumu: [
+        [
+          6664,
+          "Vs magic damage",
+          3068
+        ]
+      ],
       aphelios: [
         [
           2504,
@@ -37117,6 +37124,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           3143,
           "Vs auto attacks",
           2504
+        ],
+        [
+          4401,
+          "Vs magic damage",
+          2504
         ]
       ],
       briar: [
@@ -37148,6 +37160,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           4401,
           "Vs magic damage",
           2504
+        ],
+        [
+          6664,
+          "Vs magic damage",
+          2504
         ]
       ],
       corki: [
@@ -37160,6 +37177,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           3143,
           "Vs auto attacks",
           3031
+        ]
+      ],
+      diana: [
+        [
+          6653,
+          "Vs high health",
+          4646
         ]
       ],
       drmundo: [
@@ -37176,13 +37200,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           4645
         ]
       ],
-      fiddlesticks: [
-        [
-          3135,
-          "Vs high health",
-          3089
-        ]
-      ],
       fiora: [
         [
           3153,
@@ -37195,13 +37212,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           3102,
           "Vs magic damage",
           3089
-        ]
-      ],
-      galio: [
-        [
-          4401,
-          "Vs magic damage",
-          6665
         ]
       ],
       gnar: [
@@ -37228,11 +37238,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       illaoi: [
         [
           3036,
-          "Vs high health",
-          6665
-        ],
-        [
-          3071,
           "Vs high health",
           6665
         ],
@@ -37309,6 +37314,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           3102,
           "Vs magic damage",
           3302
+        ],
+        [
+          6653,
+          "Vs high health",
+          6672
         ]
       ],
       leblanc: [
@@ -37353,6 +37363,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       ],
       maokai: [
         [
+          3143,
+          "Vs auto attacks",
+          6665
+        ],
+        [
           4401,
           "Vs magic damage",
           6665
@@ -37365,6 +37380,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           3135
         ]
       ],
+      mordekaiser: [
+        [
+          6653,
+          "Vs high health",
+          3083
+        ]
+      ],
       nasus: [
         [
           3036,
@@ -37373,6 +37395,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         ]
       ],
       nautilus: [
+        [
+          3143,
+          "Vs auto attacks",
+          6665
+        ],
         [
           4401,
           "Vs magic damage",
@@ -37422,18 +37449,18 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           3157
         ]
       ],
-      ornn: [
-        [
-          4401,
-          "Vs magic damage",
-          2502
-        ]
-      ],
       pantheon: [
         [
           3036,
           "Vs high health",
           3071
+        ]
+      ],
+      poppy: [
+        [
+          4401,
+          "Vs magic damage",
+          6665
         ]
       ],
       qiyana: [
@@ -37509,6 +37536,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       ],
       sejuani: [
         [
+          3143,
+          "Vs auto attacks",
+          3075
+        ],
+        [
           4401,
           "Vs magic damage",
           3075
@@ -37521,6 +37553,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           3075
         ]
       ],
+      sion: [
+        [
+          4401,
+          "Vs magic damage",
+          6664
+        ]
+      ],
       sivir: [
         [
           2504,
@@ -37530,8 +37569,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       ],
       skarner: [
         [
-          4401,
-          "Vs magic damage",
+          3143,
+          "Vs auto attacks",
           6665
         ]
       ],
@@ -37684,6 +37723,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           3036
         ]
       ],
+      zed: [
+        [
+          3036,
+          "Vs high health",
+          6699
+        ]
+      ],
       zeri: [
         [
           2504,
@@ -37707,7 +37753,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
   var BUY_SLOT_OWN = item_buy_slot_default.champions ?? {};
-  var ENGINE_VERSION = "1.4.107";
+  var ENGINE_VERSION = "1.4.108";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -40713,7 +40759,7 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
   // next to this script, or deeparam.com's when it was loaded some other way; cache-busted by engine version and the
   // wasm's own hash (scripts/build-engine.mjs writes it here), so a new loader never pairs with a cached old wasm
   var base = typeof here === "string" && /^https?:\/\//.test(here) ? here.replace(/[?#].*$/, "").replace(/[^/]*$/, "") : "https://deeparam.com/engine/";
-  var hash = "d048eb035071";
+  var hash = "6bf2a34f1686";
   var url = base + "cpp/deeparam_engine.wasm?v=" + encodeURIComponent(TS.ENGINE_VERSION + (hash.charAt(0) === "_" ? "" : "-" + hash));
 
   var M = null, e = 0, native = null;
