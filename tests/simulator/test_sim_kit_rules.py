@@ -87,3 +87,12 @@ def test_ksante_mark_deals_max_health_damage():
     c = next(c for c in load_json(DATA_DIR / "champions.json")["champions"] if c["id"] == "KSante")
     hits = c["passives"][0]["hits"]
     assert any(h["target"] == "target_max_hp" and h["scaling"]["const"] == 0.02 for h in hits)
+
+
+def test_hits_after_a_cheated_death_are_not_mitigated(run_json):
+    """Karthus' Death Defied: enemy hits while he is a zombie don't count as damage mitigated (the game counts none;
+    real Karthus players' mitigated share ran 45 points under a simulator that counted them, 5,447 a fight against
+    1,821 taken). The same holds for revives, Totentanz and Hellbent; ultimates that keep you up still count."""
+    args = ["--champ", "Karthus", "--trials", 200, "--seed", 7, "--json", "--set", "level=14"]
+    s = run_json("mayhem_sim", args)["builds"][0]["summary"]
+    assert s["damage_mitigated"] < s["damage_taken"]

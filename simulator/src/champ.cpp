@@ -1871,6 +1871,10 @@ private:
     // Cheating death (ChampionKit::deathAct / reviveFrac): used once a fight.
     bool deathUsed_ = false;
     double invulnUntil_ = -1, dieAt_ = -1, reviveAt_ = -1, deathOnhit_ = 0;
+    // A window after a death you cheated (a zombie passive, a revive, Totentanz, Hellbent): hits in it don't count as
+    // damage mitigated (the game counts none: real holders' mitigated share runs 15-45 points under a simulator that
+    // counted them, missing-mechanic finder 2026-12-11). An ultimate that keeps you up (Tryndamere, Kindred) still counts.
+    double deadUntil_ = -1;
     int butterflies_ = 0;  // Enchanting Butterflies gathered
     double danceReady_ = 0;  // Totentanz: when A Dance with Death is back
     double growHp_ = 0, growUntil_ = -1;  // Growth Spurt's max Health and when it ends
@@ -3379,7 +3383,7 @@ private:
                 usePress(instant ? std::min(std::max(0.0, rawTick), myHp_) : 0.0);
                 if (instant) continue;
             }
-            if (incoming <= 0 && now >= stasisUntil_) res_.mitigated += rawTick;  // invulnerable (not untargetable)
+            if (incoming <= 0 && now >= stasisUntil_ && now >= deadUntil_) res_.mitigated += rawTick;  // invulnerable (not untargetable)
             if (incoming > 0) {
                 if (!attached_) lastHurt_ = now;  // attached Yuumi is untargetable: her damage here is her ally's
                 // A passive shield the first champion damage sets off, full when the fight starts (Yasuo's Flow
@@ -3462,7 +3466,7 @@ private:
         const double now = t_;
         bool killed = false;
         if (now < invulnUntil_) {
-            res_.mitigated += raw;
+            if (now >= deadUntil_) res_.mitigated += raw;
         } else {
             Enemy& e = enemies_[from];
             double hit = dmg * takenMult(e, now);  // your damage reduction (Garen W...); its weakening debuff from you
@@ -4153,7 +4157,7 @@ private:
         if (danceOn_ && dieAt_ > t_) {  // Totentanz: the takedown saves you
             danceOn_ = false;
             dieAt_ = -1;
-            invulnUntil_ = t_;
+            invulnUntil_ = deadUntil_ = t_;
             heal(amountOf(fx_, "dance_heal_", nullptr));
         }
         delayed_.clear();  // Death's Dance: a takedown cleanses the damage still stored
@@ -5390,7 +5394,7 @@ private:
             danceReady_ = 1e18;
             danceOn_ = true;
             myHp_ = std::max(1.0, FX("dance_min_hp"));
-            invulnUntil_ = dieAt_ = at + FX("dance_duration");
+            invulnUntil_ = deadUntil_ = dieAt_ = at + FX("dance_duration");
             recordSelf(at, "defy");
             return true;
         }
@@ -5398,7 +5402,7 @@ private:
         if (augReviveUsed_ || FX("revive_frac") <= 0) return false;
         augReviveUsed_ = augRevive_ = true;
         reviveFrac_ = FX("revive_frac");
-        invulnUntil_ = reviveAt_ = at + FX("revive_delay");
+        invulnUntil_ = deadUntil_ = reviveAt_ = at + FX("revive_delay");
         cc_.push_back({at, reviveAt_});
         recordSelf(at, "defy");
         return true;
@@ -5416,13 +5420,14 @@ private:
         if (!rng_.chance(ch_.deathChance)) return false;
         if (ch_.deathAct > 0) {  // keeps fighting, then dies
             invulnUntil_ = dieAt_ = at + ch_.deathAct;
+            if (!ch_.deathNeedsR) deadUntil_ = dieAt_;
             myHp_ = 1;
             if (ch_.deathAs > 0) { asCap_ = ch_.deathAs; tempAs_ += 100; updateAs(); }  // pinned to the cap
             deathOnhit_ = ch_.deathOnhitMaxHp;
             if (!ch_.deathAbilities) readyAt_.assign(readyAt_.size(), 1e18);
         } else {  // down (can't act, be hurt or targeted), then back with some Health
             reviveFrac_ = ch_.reviveFrac;
-            invulnUntil_ = reviveAt_ = at + ch_.reviveDelay;
+            invulnUntil_ = deadUntil_ = reviveAt_ = at + ch_.reviveDelay;
             cc_.push_back({at, at + ch_.reviveDelay});
             if (ch_.reviveUntargetable) reviveVeil(at);
         }
@@ -8183,7 +8188,7 @@ bool Fight::takeMinionHit(double dmg, double at) {
     const double now = t_;
     bool killed = false;
     if (now < invulnUntil_) {
-        res_.mitigated += dmg;
+        if (now >= deadUntil_) res_.mitigated += dmg;
     } else {
         double hit = dmg * 100.0 / (100.0 + std::max(0.0, armor_));
         hit *= (1.0 - std::clamp(buffDr_, 0.0, 1.0)) * (1.0 - std::clamp(buffPhysDr_, 0.0, 1.0)) * (1.0 - std::clamp(buffDodge_, 0.0, 1.0));
