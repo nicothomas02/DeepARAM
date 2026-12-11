@@ -109,7 +109,14 @@ def markdown(report, per_flag=15):
     out.append(" · ".join(f"{k} {v}" for k, v in report["flag_counts"].items()))
     by = defaultdict(list)
     grouped = defaultdict(list)  # dead_here by augment and fight size: the champions it is dead for
+    seen = set()
     for f in report["flags"]:
+        # The same finding at each fight size (a stat that reads wrong whatever the fight) is listed once.
+        key = (f["flag"], f.get("kind"), f.get("champion"), f.get("what"), str(f.get("values") or f.get("error") or ""))
+        if f["flag"] in ("bad_number", "crash"):
+            if key in seen:
+                continue
+            seen.add(key)
         if f["flag"] == "dead_here":
             grouped[(f["what"], f.get("size"))].append(f)
         else:
@@ -201,9 +208,18 @@ def main():
                 add("ref_augment", c, its, ags3, size=size)
                 for x in pool:
                     need = augs[x].get("requires_item")
+                    # An augment that only upgrades Spellblade (Upgrade Sheen) needs a Spellblade item: Sheen itself.
+                    fx = augs[x].get("effects") or {}
+                    if not need and fx and all(k.startswith("spellblade") for k in fx) and \
+                            not any(k.startswith("spellblade") for i in its for k in (items.get(i, {}).get("effects") or {})):
+                        need = "sheen"
                     # An item upgrade needs its item: in the last slot when the build lacks it (the reference too).
                     if need and need not in its:
-                        its_x = its5 + [need]
+                        # It takes the slot of an item it can't be bought with (one Cleave item: Stridebreaker,
+                        # Titanic, Profane for Upgrade Ravenous Hydra), else the last slot.
+                        ng = set(items.get(need, {}).get("groups") or [])
+                        clash = [i for i in its if ng & set(items.get(i, {}).get("groups") or [])]
+                        its_x = [i for i in its if i != clash[0]] + [need] if clash else its5 + [need]
                         add("ref_needs", c, its_x, ags3, need, size=size)
                         add("augment", c, its_x, ags3 + [x], x, size=size)
                     else:
@@ -267,7 +283,9 @@ def main():
     for m, r in zip(meta, results):
         if m["kind"] not in ("augment", "item") or "error" in r:
             continue
-        need = augs.get(m["what"], {}).get("requires_item") if m["kind"] == "augment" else None
+        # The item it was given (requires_item, or Sheen for a Spellblade upgrade): the reference with that item.
+        need = next((k[3] for k in base if k[0] == "needs" and k[1] == m["champion"] and k[2] == m["size"]
+                     and k[3] in m["items"]), None) if m["kind"] == "augment" else None
         refs = base.get(("needs", m["champion"], m["size"], need)) if need and need in m["items"] and \
             ("needs", m["champion"], m["size"], need) in base else base.get((m["kind"], m["champion"], m["size"]))
         if not refs or not refs.get("mean_dps"):
