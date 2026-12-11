@@ -485,5 +485,12 @@
  "Its team won": "그 팀 승리",
  "In your games": "내 게임에서",
  "Every champion in your games, either team": "내 게임의 모든 챔피언, 양 팀",
- "All players": "모든 플레이어"
+ "All players": "모든 플레이어",
+ "Play": "플레이",
+ "Last played": "마지막 플레이",
+ "How you played compared with your usual game: takedowns, deaths, damage, damage taken and healing per minute, each against that champion's usual with the same kind of build, weighted by how much it moves wins. Strong or weak teammates sway it less than the win rate.": "평소 게임과 비교한 플레이: 분당 킬 관여, 데스, 피해량, 받은 피해량, 회복량을 각각 해당 챔피언의 같은 종류 빌드 평균과 비교하고 승리에 미치는 영향만큼 가중한 값입니다. 강하거나 약한 팀원의 영향은 승률보다 적습니다.",
+ "pts vs your usual game": "평소 게임 대비 포인트",
+ "Epic": "서사",
+ "Basic": "기본",
+ "Starter": "시작"
 }

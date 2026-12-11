@@ -159,6 +159,8 @@ interface StatsGroupRow<K, G> {
   d: number;
   a: number;
   dmg: number;
+  /** Newest game's time (epoch ms). */
+  last: number;
   sample: G;
 }
 

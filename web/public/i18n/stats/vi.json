@@ -485,5 +485,12 @@
  "Its team won": "Đội của nó thắng",
  "In your games": "Trong các trận của bạn",
  "Every champion in your games, either team": "Mọi tướng trong các trận của bạn, cả hai đội",
- "All players": "Tất cả người chơi"
+ "All players": "Tất cả người chơi",
+ "Play": "Lối chơi",
+ "Last played": "Chơi lần cuối",
+ "How you played compared with your usual game: takedowns, deaths, damage, damage taken and healing per minute, each against that champion's usual with the same kind of build, weighted by how much it moves wins. Strong or weak teammates sway it less than the win rate.": "Cách bạn chơi so với trận thông thường của bạn: tham gia hạ gục, số lần chết, sát thương, sát thương nhận vào và hồi máu mỗi phút, mỗi chỉ số so với mức thông thường của tướng đó với cùng kiểu build, có trọng số theo mức ảnh hưởng đến chiến thắng. Đồng đội mạnh hay yếu ảnh hưởng ít hơn so với tỉ lệ thắng.",
+ "pts vs your usual game": "điểm so với trận thông thường của bạn",
+ "Epic": "Sử thi",
+ "Basic": "Cơ bản",
+ "Starter": "Khởi đầu"
 }
