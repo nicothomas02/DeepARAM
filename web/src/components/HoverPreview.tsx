@@ -82,7 +82,7 @@ export default function HoverPreview() {
         const above = r.bottom + 180 > innerHeight && r.top > 200;
         // A tile's own line for its icon (TipButton note: why players buy a situational item), under the card.
         const note = el.closest("[data-hover-note]")?.getAttribute("data-hover-note") ?? undefined;
-        setShown({ p, x: Math.min(Math.max(12, r.left), innerWidth - 292), y: above ? r.top - 8 : r.bottom + 8, above, note });
+        setShown({ p, x: Math.min(Math.max(12, r.left), document.documentElement.clientWidth - 292), y: above ? r.top - 8 : r.bottom + 8, above, note });
       }, DELAY);
     };
     addEventListener("pointerover", over, { passive: true });
