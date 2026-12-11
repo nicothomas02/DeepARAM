@@ -8,24 +8,29 @@ the simulator's inputs: what an item gives this champion at this level, kit conv
 bonus AD, Endless Hunger's haste from bonus AD, Rabadon's on other AP...). A match rules the item's stats out as the
 cause of the gap (the miss is in its passive or the fight model); a miss is a modelling error to fix generically.
 
-Picked from the shared calibration (simulator/analysis/calibration.json): each champion's worst-predicted option
-(disagreements) and the items whose misses gather across champions (option_misses), items only, ranked by how far off
-the simulator is. Only what the Practice Tool can test: an item sold on Summoner's Rift (Data Dragon maps["11"]) whose
-Summoner's Rift stats are the ones the simulator plays (no Mayhem-only value), with no stacks or charges the sheet
-holds at fight values (Heartsteel, tear items, Mejai's, Rod of Ages...): the game would show them empty.
+One session per champion, so one Practice Tool game covers all of that champion's items (Nico 2026-12-11: "order
+for each champ by my games played. Make sure we don't miss anything"). The items, in order:
+- unsure first, from the shared calibration (simulator/analysis/calibration.json): the champion's own worst-predicted
+  option when it is an item (disagreements, why "worst"), then every item the calibration misses across champions
+  (option_misses, why "miss") that the champion buys in 2%+ of its games, by how far off the simulator is;
+- then the champion's other usual items (5%+ of its games, why "usual"), so nothing it builds goes unchecked;
+at most 10. Only what the Practice Tool can test: an item sold on Summoner's Rift (Data Dragon maps["11"]) whose stats
+as bought are the ones the simulator holds, with no stacks or charges (Heartsteel, tear items, Mejai's, Rod of
+Ages...: the game would show them empty). The desktop app orders the sessions by the owner's own games per champion.
 
-Each drill is three readings at level 18: no items (the champion alone), the champion's two most-bought items
-(context, so conversions act on a real build), then those plus the drill's item. The verdict compares the item's step
-(third minus second reading) with the simulator's, so whatever Summoner's Rift and Mayhem do differently to the
-champion alone (Mayhem's bonus health and resists, champion mode values) cancels out; the first reading shows those.
-Expected sheets come from mayhem_sim --sheets with Practice Tool rules (no Mayhem bonus health or resists, 175% crit
-damage, 2.5 attack speed cap).
+Steps at level 18: the champion alone, then its two most-bought items the session doesn't test (context, so
+conversions act on a real build), then each item in turn on top of the context (sell the last one, buy the next,
+stand still a moment). Each item's verdict compares its step (its reading minus the context's) with the simulator's.
+The Practice Tool is Summoner's Rift, so the expected sheets use Summoner's Rift's own numbers: data/rift (built by
+tools/build_items.py --rift and build_champion_pool.py --rift: no Mayhem per-mode overrides, no Mayhem balance table)
+and Summoner's Rift rules (no Mayhem bonus health or resists, 175% crit damage, 2.5 attack speed cap). The alone
+step then checks the champion's own base stats too.
 
-    python3 simulator/tools/practice_drills.py build [--out simulator/analysis/practice-drills.json] [--top 12]
+    python3 simulator/tools/practice_drills.py build [--out simulator/analysis/practice-drills.json] [--max-items 10]
     python3 simulator/tools/practice_drills.py grade READINGS.jsonl [...] [--out report.md] [--lock]
 
 grade reads the app's Practice Tool readings (one JSON line each: champ, level, items, stats, as the desktop app's
-practice/readings.jsonl writes them), finds each drill's steps and prints the verdicts. --lock adds the drills whose
+practice/readings.jsonl writes them), finds each session's steps and prints the verdicts. --lock adds the items whose
 step matched to tests/simulator/practice_settled.json (source "game" in the verified-interactions registry), so the
 simulator can't drift from them; the drills that missed go in the report for "Make the simulator match real games".
 Prints and writes aggregates per drill only.
@@ -44,6 +49,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SIM_DIR = os.path.abspath(os.path.join(HERE, ".."))
 REPO = os.path.abspath(os.path.join(SIM_DIR, ".."))
 DATA = os.path.join(SIM_DIR, "data")
+# Summoner's Rift's own numbers (tools/build_items.py --rift, build_champion_pool.py --rift): no Mayhem per-mode
+# overrides and no Mayhem balance table. The Practice Tool is Summoner's Rift (Nico 2026-12-11).
+RIFT = os.path.join(DATA, "rift")
 DEFAULT_OUT = os.path.join(SIM_DIR, "analysis", "practice-drills.json")
 SETTLED = os.path.join(REPO, "tests", "simulator", "practice_settled.json")
 
@@ -55,6 +63,13 @@ STATS = {
     "magicResist": ("rel", 0.02), "abilityHaste": ("abs", 1.0), "physicalLethality": ("abs", 1.0),
     "lifeSteal": ("abs", 0.01), "omnivamp": ("abs", 0.01), "moveSpeed": ("rel", 0.02), "resourceMax": ("rel", 0.02),
 }
+# A champion's usual items: bought in this share of its games or more (the first two are the session's context).
+USUAL_PICK = 0.05
+# An item the calibration misses across champions joins a champion's session from this share of its games (the 2%
+# line the site uses for card swaps).
+UNCERTAIN_PICK = 0.02
+# Items per session at most (about 15 seconds each: sell, buy, stand still).
+MAX_ITEMS = 10
 # The smallest step that counts as the item changing a stat (below it the stat isn't part of the drill's check).
 MOVES = {"rel": 0.5, "abs": 0.005}
 # Practice Tool (Summoner's Rift) values for the Mayhem-only rules that reach the stat sheet.
@@ -97,7 +112,7 @@ def testable(key, item, dd):
     for dk, sk in DD_STATS.items():
         a, b = float(d.get("stats", {}).get(dk, 0)), float(item.get("stats", {}).get(sk, 0))
         if abs(a - b) > 1e-6 * max(1.0, abs(a)):
-            return f"Mayhem plays a different {sk} ({b:g} vs {a:g} on Summoner's Rift)"
+            return f"the simulator holds {sk} {b:g} (stacks or a fight-state stand-in), {a:g} as bought"
     text = (d.get("description") or "") + " " + (d.get("plaintext") or "")
     if any(STACK_EFFECT.search(e) for e in item.get("effects", {})) or STACK_TEXT.search(text):
         return "its stats grow with stacks or charges"
@@ -118,54 +133,51 @@ def practice_rules_file():
     return path
 
 
-def sheets(requests, sim):
-    """mayhem_sim --sheets under Practice Tool rules: one sheet (or {"error"}) per request."""
+def sheets(requests, sim, data=RIFT):
+    """mayhem_sim --sheets under Practice Tool rules with Summoner's Rift data: one sheet (or {"error"}) per request."""
     if not requests:
         return []
+    if not os.path.exists(os.path.join(data, "augments.json")):
+        raise SystemExit(f"no Summoner's Rift data in {data}: run tools/build_items.py --rift and "
+                         "tools/build_champion_pool.py --rift")
     rules = practice_rules_file()
     try:
         text = "".join(json.dumps(q) + "\n" for q in requests)
-        out = subprocess.run([sim, "--rules", rules, "--sheets", "-"], input=text,
+        out = subprocess.run([sim, "--rules", rules, "--game-data", os.path.abspath(data), "--sheets", "-"], input=text,
                              capture_output=True, text=True, cwd=SIM_DIR, check=True)
     finally:
         os.unlink(rules)
     return [json.loads(line) for line in out.stdout.splitlines()]
 
 
-def candidates(cal, items):
-    """(item key, champion or None, how far off in win-rate points), worst first, items only."""
-    out = []
+def uncertain(cal, items):
+    """{item key: how far off in win-rate points} for items the calibration misses across champions (option_misses),
+    and {champion: (item key, points)} for each champion's own worst-predicted option when it is an item."""
+    across = {o["key"]: abs(o["miss_points"]) for o in cal.get("option_misses") or []
+              if o.get("kind") == "item" and o.get("key") in items}
+    own = {}
     for champ, row in (cal.get("disagreements") or {}).items():
         w = row.get("worst") or {}
         if w.get("kind") == "item" and w.get("key") in items:
-            out.append((w["key"], champ, abs(w["real_points"] - w["predicted_points"])))
-    for o in cal.get("option_misses") or []:
-        if o.get("kind") == "item" and o.get("key") in items:
-            out.append((o["key"], None, abs(o["miss_points"])))
-    out.sort(key=lambda c: -c[2])
-    return out
+            own[champ] = (w["key"], abs(w["real_points"] - w["predicted_points"]))
+    return across, own
 
 
-def buyers(champions, items_by_id):
-    """{item key: [(games, champion), ...] most first} and {champion: [item keys, most bought first]}, from the real
-    builds (data/cn/builds)."""
-    by_item, by_champ = {}, {}
+def bought(champions, items_by_id):
+    """{champion: {item key: pick rate}} from the real builds (data/cn/builds, one-item rows)."""
+    out = {}
     for c in champions:
         f = os.path.join(REPO, "data", "cn", "builds", f"{c['champion_id']}.json")
         if not os.path.exists(f):
             continue
-        rows = load(f).get("items", {}).get("other", [])
-        own = []
-        for r in sorted(rows, key=lambda r: -r.get("games", 0)):
-            for i in r.get("items", []):
-                k = items_by_id.get(i)
-                if k and k not in own:
-                    own.append(k)
-                    by_item.setdefault(k, []).append((r.get("games", 0), c["id"]))
-        by_champ[c["id"]] = own
-    for v in by_item.values():
-        v.sort(reverse=True)
-    return by_item, by_champ
+        rates = {}
+        for r in load(f).get("items", {}).get("other", []):
+            its = r.get("items", [])
+            k = items_by_id.get(its[0]) if len(its) == 1 else None
+            if k:
+                rates[k] = max(rates.get(k, 0.0), float(r.get("pick_rate") or 0.0))
+        out[c["id"]] = rates
+    return out
 
 
 def moved(stat, a, b):
@@ -173,93 +185,118 @@ def moved(stat, a, b):
     return abs(b - a) >= MOVES[kind]
 
 
+def plan(champ, rates, across, own, why_not, items, settled, max_items):
+    """One champion's session: (context item keys, [(item key, why, points)]), uncertain items first."""
+    usual = sorted((k for k, r in rates.items() if r >= USUAL_PICK and not why_not.get(k, "?")
+                    and items[k].get("slot") in ("legendary", "boots")), key=lambda k: -rates[k])
+    picks = {}
+    if champ in own:
+        k, pts = own[champ]
+        picks[k] = ("worst", pts)
+    for k, pts in across.items():
+        if rates.get(k, 0.0) >= UNCERTAIN_PICK and k not in picks:
+            picks[k] = ("miss", pts)
+    # the context: its two most-bought items the session doesn't test (an unsure item gets its own step)
+    context = ([k for k in usual if k not in picks] + [k for k in usual if k in picks])[:2]
+    for k in usual:
+        picks.setdefault(k, ("usual", 0.0))
+    out = [(k, why, round(pts, 2)) for k, (why, pts) in picks.items()
+           if k not in context and not why_not.get(k) and (champ, k) not in settled
+           and not set(items[k].get("groups") or ()) & {g for c in context for g in items[c].get("groups") or ()}]
+    out.sort(key=lambda p: (p[1] == "usual", -p[2], -rates.get(p[0], 0.0)))
+    return context, out[:max_items]
+
+
+def compact(doc, key):
+    """The document indented, with each entry of doc[key] on one line (smaller, and a weekly diff stays readable)."""
+    rows = doc[key]
+    text = json.dumps(dict(doc, **{key: "@ROWS@"}), indent=1)
+    body = "[\n" + ",\n".join("  " + json.dumps(r, separators=(",", ":")) for r in rows) + "\n ]" if rows else "[]"
+    return text.replace('"@ROWS@"', body) + "\n"
+
+
+def step_items(session, step):
+    """The items a step's reading holds: none alone, the context, or the context plus the step's item."""
+    if step["step"] == "alone":
+        return []
+    ctx = session["steps"][1]["items"]
+    return ctx + [step["item"]["id"]] if step["step"] == "item" else ctx
+
+
 def build(args):
-    items = load(os.path.join(DATA, "items.json"))["items"]
-    champions = load(os.path.join(DATA, "champions.json"))["champions"]
-    champ_ids = {c["id"] for c in champions}
-    names = {c["id"]: c["name"] for c in champions}
+    data = args.data
+    items = load(os.path.join(data, "items.json"))["items"]
+    champions = load(os.path.join(data, "champions.json"))["champions"]
     cal = load(args.calibration)
     dd = dd_items()
     items_by_id = {v["id"]: k for k, v in items.items() if v.get("id")}
-    by_item, by_champ = buyers(champions, items_by_id)
+    rates = bought(champions, items_by_id)
     why_not = {k: testable(k, v, dd) for k, v in items.items()}
     settled = {(c["champ"], c["item"]) for c in (load(SETTLED) if os.path.exists(SETTLED) else [])}
+    across, own = uncertain(cal, items)
+    skipped = {k: why_not[k] for k in sorted(set(across) | {k for k, _ in own.values()}) if why_not[k]}
 
-    picked, skipped, seen = [], {}, set()
-    cands = candidates(cal, items)
-    # first one drill per item (more items covered), then a second champion for the worst ones
-    for once in (True, False):
-        for key, champ, off in cands:
-            if len(picked) >= args.top:
-                break
-            if why_not[key]:
-                skipped.setdefault(key, why_not[key])
-                continue
-            if once and any(p["item"] == key for p in picked):
-                continue
-            # an item missed across champions: its biggest buyer not already drilled with it
-            choices = [champ] if champ else [c for _, c in by_item.get(key, [])]
-            who = next((c for c in choices if c in champ_ids and (c, key) not in seen and (c, key) not in settled),
-                       None)
-            if not who:
-                continue
-            context = [k for k in by_champ.get(who, []) if k != key and not why_not.get(k, "?")
-                       and items[k].get("slot") in ("legendary", "boots")][:2]
-            picked.append({"champ": who, "item": key, "context": context, "off": round(off, 2)})
-            seen.add((who, key))
-    picked.sort(key=lambda p: -p["off"])
-
+    plans = []
+    for c in champions:
+        context, picks = plan(c["id"], rates.get(c["id"], {}), across, own, why_not, items, settled, args.max_items)
+        if picks:
+            plans.append((c, context, picks))
     req = []
-    for d in picked:
-        for its in ([], d["context"], d["context"] + [d["item"]]):
-            req.append({"champ": d["champ"], "level": LEVEL, "items": its, "augs": []})
-    got = sheets(req, args.sim)
-    drills = []
-    for n, d in enumerate(picked):
-        base, ctx, full = got[3 * n:3 * n + 3]
-        if any("error" in s for s in (base, ctx, full)):
-            skipped.setdefault(d["item"], "simulator error: " + next(s["error"] for s in (base, ctx, full) if "error" in s))
+    for c, context, picks in plans:
+        req.append({"champ": c["id"], "level": LEVEL, "items": [], "augs": []})
+        req.append({"champ": c["id"], "level": LEVEL, "items": context, "augs": []})
+        req += [{"champ": c["id"], "level": LEVEL, "items": context + [k], "augs": []} for k, _, _ in picks]
+    got = iter(sheets(req, args.sim, data))
+    sessions = []
+    for c, context, picks in plans:
+        base, ctx = next(got), next(got)
+        fulls = [next(got) for _ in picks]
+        if "error" in base or "error" in ctx:
+            print(f"  {c['id']}: simulator error {base.get('error') or ctx.get('error')}", file=sys.stderr)
             continue
-        checks = [s for s in STATS if s in full and moved(s, ctx[s], full[s])]
-        if not checks:
-            skipped.setdefault(d["item"], f"changes no stat the game reports on {d['champ']}")
-            continue
-        it = items[d["item"]]
-        drills.append({
-            "id": f"{d['champ']}-{d['item']}".lower(),
-            "champ": d["champ"], "champName": names.get(d["champ"], d["champ"]),
-            "item": {"key": d["item"], "id": it["id"], "name": it["name"]},
-            "rank": len(drills) + 1,
-            "checks": checks,
-            "steps": [
-                {"step": "alone", "level": LEVEL, "items": [],
-                 "expect": {s: round(base[s], 4) for s in STATS if s in base}},
-                {"step": "context", "level": LEVEL, "items": [items[k]["id"] for k in d["context"]],
-                 "names": [items[k]["name"] for k in d["context"]],
-                 "expect": {s: round(ctx[s], 4) for s in STATS if s in ctx}},
-                {"step": "with item", "level": LEVEL, "items": [items[k]["id"] for k in d["context"] + [d["item"]]],
-                 "names": [items[k]["name"] for k in d["context"] + [d["item"]]],
-                 "expect": {s: round(full[s], 4) for s in STATS if s in full}},
-            ],
-        })
+        steps = [
+            {"step": "alone", "items": [], "expect": {s: round(base[s], 4) for s in STATS if s in base}},
+            {"step": "context", "items": [items[k]["id"] for k in context],
+             "names": [items[k]["name"] for k in context], "expect": {s: round(ctx[s], 4) for s in STATS if s in ctx}},
+        ]
+        for (k, why, pts), full in zip(picks, fulls):
+            if "error" in full:  # can't be held with the context items (one of a kind): tested on other champions
+                continue
+            checks = [s for s in STATS if s in full and s in ctx and moved(s, ctx[s], full[s])]
+            if not checks:
+                continue  # changes nothing the game reports on this champion (a passive only)
+            it = items[k]
+            # its reading: the context items plus this one, at the session's level
+            steps.append({"step": "item", "id": f"{c['id']}-{k}".lower(),
+                          "item": {"key": k, "id": it["id"], "name": it["name"]}, "why": why, "off": pts,
+                          "checks": checks, "expect": {s: round(full[s], 4) for s in checks}})
+        if len(steps) > 2:
+            sessions.append({"id": c["id"].lower(), "champ": c["id"], "champName": c["name"],
+                             "championId": int(c["champion_id"]), "level": LEVEL,
+                             "off": max(s.get("off", 0.0) for s in steps), "steps": steps})
+    sessions.sort(key=lambda s: (-s["off"], s["champName"]))
     doc = {
-        "version": 1,
+        "version": 2,
         "date": datetime.date.today().isoformat(),
         "patch": cal.get("patch"),
         "level": LEVEL,
         "tolerance": {s: list(v) for s, v in STATS.items()},
-        "note": "Practice Tool drills (simulator/tools/practice_drills.py): items where the simulator and real games "
-                "disagree most that the Practice Tool can test. Each drill: three readings at level 18 (alone, the "
-                "champion's usual items, then with the drill's item); expect = the simulator's stat sheet under "
-                "Practice Tool rules. The item's step (third minus second) settles it.",
-        "drills": drills,
+        "note": "Practice Tool sessions (simulator/tools/practice_drills.py), one per champion: at level 18 the "
+                "champion alone, then with its two usual items (context), then each item in turn on top of those "
+                "(sell the last, buy the next). Items the simulator and real games disagree on come first (why "
+                "worst: the champion's worst-predicted option; miss: an item missed across champions), then its other "
+                "usual items. expect = the simulator's stat sheet with Summoner's Rift data and rules (no Mayhem "
+                "values at all); each item's step (its reading minus the context's) settles it.",
+        "sessions": sessions,
         "skipped": [{"item": k, "why": v} for k, v in skipped.items()],
     }
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
-        json.dump(doc, f, indent=1)
-        f.write("\n")
-    print(f"{len(drills)} drills -> {args.out}; skipped {len(skipped)} items:")
+        f.write(compact(doc, "sessions"))
+    n = sum(len(x["steps"]) - 2 for x in sessions)
+    unsure = sum(1 for x in sessions for st in x["steps"][2:] if st["why"] != "usual")
+    print(f"{len(sessions)} sessions, {n} item steps ({unsure} for items the simulator is unsure of) -> {args.out}; "
+          f"skipped {len(skipped)} unsure items:")
     for k, v in skipped.items():
         print(f"  {k}: {v}")
     return 0
@@ -272,37 +309,46 @@ def own_items(ids):
     return sorted(int(i) for i in ids or [] if int(i) and int(i) not in IGNORED_ITEMS)
 
 
-def verdict(drill, readings):
-    """A drill's verdict from the readings, or None while a step is missing.
-    {drill, champ, item, status "match" | "off", steps: {step: game sheet}, item_step: {stat: [game, sim]}, off: [...]}"""
-    got = {}
+def past(stat, game, sim, scale):
+    kind, tol = STATS[stat]
+    return abs(game - sim) > (tol * max(abs(scale), 1.0) if kind == "rel" else tol)
+
+
+def verdict(session, readings):
+    """A session's state from the readings: which steps are read ("read", one bool per step), each item whose step
+    and the context's are read ("items": {drill id, item, status "match" | "off", item_step {stat: [game, sim]}, off}),
+    and the stats where the champion alone differs from the simulator ("alone_off", once read)."""
+    steps = session["steps"]
+    got = [None] * len(steps)
     for r in readings:
-        if r.get("champ") != drill["champ"] or not isinstance(r.get("stats"), dict):
+        if r.get("champ") != session["champ"] or not isinstance(r.get("stats"), dict):
             continue
-        for st in drill["steps"]:
-            if int(r.get("level") or 0) == st["level"] and own_items(r.get("items")) == sorted(st["items"]):
-                got[st["step"]] = r["stats"]  # the latest reading of a step wins
-    if len(got) < len(drill["steps"]):
-        return None
-    ctx, full = drill["steps"][1], drill["steps"][2]
-    step, off = {}, []
-    for s in drill["checks"]:
-        g0, g1 = got[ctx["step"]].get(s), got[full["step"]].get(s)
-        if g0 is None or g1 is None:
+        for n, st in enumerate(steps):
+            if int(r.get("level") or 0) == session["level"] and own_items(r.get("items")) == sorted(step_items(session, st)):
+                got[n] = r["stats"]  # the latest reading of a step wins
+    out = {"session": session["id"], "champ": session["champ"], "read": [g is not None for g in got], "items": []}
+    if got[0] is not None:
+        out["alone_off"] = [s for s, e in steps[0]["expect"].items()
+                            if s in STATS and s in got[0] and past(s, float(got[0][s]), e, float(got[0][s]))]
+    ctx = got[1]
+    if ctx is None:
+        return out
+    for st, g in zip(steps[2:], got[2:]):
+        if g is None:
             continue
-        game, sim = float(g1) - float(g0), full["expect"][s] - ctx["expect"][s]
-        kind, tol = STATS[s]
-        allow = tol * max(abs(float(g1)), 1.0) if kind == "rel" else tol
-        step[s] = [round(game, 4), round(sim, 4)]
-        if abs(game - sim) > allow:
-            off.append(s)
-    alone = {s: [float(got["alone"][s]), drill["steps"][0]["expect"][s]] for s in drill["steps"][0]["expect"]
-             if s in got["alone"]}
-    return {"drill": drill["id"], "champ": drill["champ"], "item": drill["item"]["key"],
-            "status": "off" if off else "match", "item_step": step, "off": off,
-            "alone_off": [s for s, (g, e) in alone.items() if s in STATS and abs(g - e) > (
-                STATS[s][1] * max(abs(g), 1.0) if STATS[s][0] == "rel" else STATS[s][1])],
-            "game": {k: {s: got[k][s] for s in STATS if s in got[k]} for k in got}}
+        step, off = {}, []
+        for s in st["checks"]:
+            if ctx.get(s) is None or g.get(s) is None:
+                continue
+            game, sim = float(g[s]) - float(ctx[s]), st["expect"][s] - steps[1]["expect"][s]
+            step[s] = [round(game, 4), round(sim, 4)]
+            if past(s, game, sim, float(g[s])):
+                off.append(s)
+        out["items"].append({"drill": st["id"], "item": st["item"]["key"], "status": "off" if off else "match",
+                             "item_step": step, "off": off,
+                             "game": {s: g[s] for s in STATS if s in g}})
+    out["context_game"] = {s: ctx[s] for s in STATS if s in ctx}
+    return out
 
 
 def grade(args):
@@ -311,13 +357,21 @@ def grade(args):
     for path in args.readings:
         with open(path, encoding="utf-8") as f:
             readings += [json.loads(line) for line in f if line.strip()]
-    results = [v for v in (verdict(d, readings) for d in drills["drills"]) if v]
-    lines = ["# Practice Tool drills", "",
-             f"{len(readings)} readings; {len(results)} of {len(drills['drills'])} drills complete.", "",
-             "| Drill | Verdict | Item's step, game vs simulator |", "|---|---|---|"]
+    sessions = drills.get("sessions") or []
+    states = [verdict(x, readings) for x in sessions]
+    results = [dict(r, champ=st["champ"], alone_off=st.get("alone_off", [])) for st in states for r in st["items"]]
+    total = sum(len(x["steps"]) - 2 for x in sessions)
+    lines = ["# Practice Tool sessions", "",
+             f"{len(readings)} readings; {len(results)} of {total} item steps read, "
+             f"in {sum(1 for st in states if st['items'])} of {len(sessions)} sessions.", "",
+             "| Champion + item | Verdict | Item's step, game vs simulator |", "|---|---|---|"]
     for r in results:
         cells = ", ".join(f"{s} {g:+g} vs {m:+g}" for s, (g, m) in r["item_step"].items())
         lines.append(f"| {r['champ']} + {r['item']} | {'stats match' if r['status'] == 'match' else 'OFF: ' + ', '.join(r['off'])} | {cells} |")
+    alone = [(st["champ"], st["alone_off"]) for st in states if st.get("alone_off")]
+    if alone:
+        lines += ["", "Champion alone differs from the simulator (Summoner's Rift base stats): "
+                  + "; ".join(f"{c} {', '.join(o)}" for c, o in alone)]
     report = "\n".join(lines) + "\n"
     print(report)
     if args.out:
@@ -325,23 +379,24 @@ def grade(args):
             f.write(report)
     if args.json_out:
         with open(args.json_out, "w", encoding="utf-8") as f:
-            json.dump({"date": datetime.date.today().isoformat(), "results": results}, f, indent=1)
+            json.dump({"date": datetime.date.today().isoformat(), "results": results,
+                       "alone_off": dict(alone)}, f, indent=1)
     if args.lock:
         cases = load(SETTLED) if os.path.exists(SETTLED) else []
         have = {c["id"] for c in cases}
-        by_id = {d["id"]: d for d in drills["drills"]}
+        by_id = {st["id"]: (x, st) for x in sessions for st in x["steps"][2:]}
         for r in results:
             if r["status"] != "match" or r["drill"] in have:
                 continue
-            d = by_id[r["drill"]]
-            ctx = list(d["steps"][1].get("names", []))
+            x, st = by_id[r["drill"]]
             cases.append({
-                "id": r["drill"], "champ": d["champ"], "item": d["item"]["key"], "level": d["steps"][2]["level"],
-                "objects": {"champions": [d["champ"]], "items": [d["item"]["key"]]},
-                "context": [k for k in item_keys(d["steps"][1]["items"])], "context_names": ctx,
+                "id": r["drill"], "champ": x["champ"], "item": st["item"]["key"], "level": x["level"],
+                "objects": {"champions": [x["champ"]], "items": [st["item"]["key"]]},
+                "context": item_keys(x["steps"][1]["items"]), "context_names": list(x["steps"][1].get("names", [])),
                 "game_step": {s: v[0] for s, v in r["item_step"].items()},
                 "date": datetime.date.today().isoformat(), "patch": drills.get("patch"),
             })
+            have.add(r["drill"])
         with open(SETTLED, "w", encoding="utf-8") as f:
             json.dump(cases, f, indent=1)
             f.write("\n")
@@ -394,7 +449,8 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build", help="pick the drills and their expected stat sheets")
     b.add_argument("--out", default=DEFAULT_OUT)
-    b.add_argument("--top", type=int, default=12, help="drills to keep (the app shows the first ones you can play)")
+    b.add_argument("--max-items", type=int, default=MAX_ITEMS, help="items per champion's session at most")
+    b.add_argument("--data", default=RIFT, help="Summoner's Rift game data (tools/build_items.py --rift)")
     b.add_argument("--calibration", default=os.path.join(SIM_DIR, "analysis", "calibration.json"))
     b.add_argument("--sim", default=os.path.join(SIM_DIR, "mayhem_sim"))
     g = sub.add_parser("grade", help="verdicts from the app's Practice Tool readings")

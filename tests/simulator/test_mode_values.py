@@ -36,7 +36,10 @@ def test_builders_apply_only_mayhem_overrides(builder):
     src = (TOOLS / f"{builder}.py").read_text()
     m = re.search(r"^MODE_LAYERS = (.+)$", src, re.M)
     assert m, f"{builder}.py lost MODE_LAYERS"
-    assert eval(m.group(1)) == ("Kiwi",), f"{builder}.py applies {m.group(1)}; Mayhem only gets Kiwi's overrides"
+    assert eval(m.group(1), {"RIFT": False}) == ("Kiwi",), \
+        f"{builder}.py applies {m.group(1)}; Mayhem only gets Kiwi's overrides"
+    # --rift (Summoner's Rift numbers for the Practice Tool drills, data/rift) layers no mode's overrides at all
+    assert eval(m.group(1), {"RIFT": True}) == (), f"{builder}.py --rift applies {m.group(1)}"
 
 
 def test_builders_read_no_other_mode_files():
