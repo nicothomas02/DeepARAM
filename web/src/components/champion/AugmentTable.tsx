@@ -66,7 +66,11 @@ export default function AugmentTable({
   compact = false,
   fit,
   kit,
+  destiny,
 }: {
+  /** The champion's best Weapon of Destiny item (Nico 2026-12-11: "icon for champ's best weapon of destiny item next to
+   *  weapon of destiny augment"): drawn small beside the augment's name, named on hover, focus or tap. */
+  destiny?: { augment: number; item: { id: number; name: string; icon: string } };
   /** The champion card's augment box (Nico 2026-12-05, 2026-12-06): filters folded, and each row only its icon, name and
    *  numbers; the pills and the reason show on hover or keyboard focus, and on a tap of the row's (i) on phones. */
   compact?: boolean;
@@ -106,6 +110,7 @@ export default function AugmentTable({
   const tk = useT("kit-interactions");
   const tt = useT("tables");
   const ts = useT("tier-list");
+  const td = useT("destiny");
   const names = useNames();
   const describe = useDescription();
   const box = useRef<HTMLDivElement>(null);
@@ -258,8 +263,6 @@ export default function AugmentTable({
   const hasPicks = rows.some((r) => r.stages);
   // Why an augment ranks where it does (visitor feedback 2026-11-06): what it does, then how much it moves this
   // champion's win rate, in plain words. The biggest boost on the champion says so.
-  const champ = champion ? names("champions", champion, champion.replace(/([a-z])([A-Z])/g, "$1 $2")) : "";
-  const topLift = Math.max(...rows.map((r) => r.lift ?? -Infinity));
   const augName = (id: number) => {
     const r = byId.get(id);
     return r ? names("augments", id, r.name) : String(id);
@@ -282,12 +285,6 @@ export default function AugmentTable({
       // The reason translates as a template with the augments' names in the page's language.
       const w = p.why ? synergyWhyTemplate(p.why, [[byId.get(a.id)?.name ?? "", a.id], [byId.get(p.with)?.name ?? "", p.with]]) : null;
       parts.push(w ? `${line} ${t(w.key, Object.fromEntries(w.ids.map((id, i) => [String(i + 1), augName(id)])))}` : line);
-    }
-    const n = Math.abs((a.lift ?? 0) * 100).toFixed(1);
-    if (champ && a.lift !== undefined) {
-      if (a.lift === topLift && a.lift >= 0.005) parts.push(t("The biggest win rate boost of any augment on {champ}: +{n} pts.", { champ, n }));
-      else if (a.lift >= 0.005) parts.push(t("Raises {champ}'s win rate by {n} pts.", { champ, n }));
-      else if (a.lift <= -0.005) parts.push(t("Lowers {champ}'s win rate by {n} pts.", { champ, n }));
     }
     return parts.filter(Boolean).join(" ");
   };
@@ -682,6 +679,28 @@ export default function AugmentTable({
                     {a.name}
                   </NameWords>
                 </span>
+                {destiny && a.id === destiny.augment && (() => {
+                  const tip = `${td("Best item")}: ${names("items", destiny.item.id, destiny.item.name)}`;
+                  // Not a <button>: the row is a link (the "+" and "Details" handle their own clicks the same way).
+                  return (
+                  <span
+                    className="tip-btn cp-wod-item"
+                    role="img"
+                    tabIndex={0}
+                    data-no-link
+                    data-tip={tip}
+                    title={tip}
+                    aria-label={tip}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                    }}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element -- a 20px local item icon */}
+                    <img src={destiny.item.icon} alt="" width={20} height={20} loading="lazy" />
+                  </span>
+                  );
+                })()}
                 {compact ? (
                   // the marks stay together when a long name pushes them onto a line of their own
                   <span className="cp-aug-marks">

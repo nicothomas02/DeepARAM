@@ -10,11 +10,13 @@ const SLOT_NAMES = ["1st item", "2nd item", "3rd item", "4th item", "5th item", 
 // display"): All shows the path as before; a slot number lists the items players buy in that slot, with the same
 // DeepScore | Most popular switch as the Special augment choices. Every slot's lists are rendered on the server
 // (lib/slot-options.ts); this only picks which one shows.
-export default function SlotPicker({ slots }: { slots: { slot: number; deep: ReactNode; popular: ReactNode; mark?: ReactNode }[] }) {
+// All items (Nico 2026-12-11) uses the same picker: `all` is what All shows (every item by tier), a slot the items
+// players buy there, ranked against each other.
+export default function SlotPicker({ slots, all }: { slots: { slot: number; deep: ReactNode; popular: ReactNode; mark?: ReactNode }[]; all?: ReactNode }) {
   const [on, setOn] = useState(0);
   const t = useT("items");
   const tc = useT("champions");
-  if (!slots.length) return null;
+  if (!slots.length) return all ? <>{all}</> : null;
   const open = slots.find((s) => s.slot === on);
   return (
     <div className="cp-slot-picker">
@@ -28,6 +30,7 @@ export default function SlotPicker({ slots }: { slots: { slot: number; deep: Rea
           </button>
         ))}
       </div>
+      {!open && all}
       {open && (
         <div className="cp-slot-open" key={open.slot}>
           <h5>
