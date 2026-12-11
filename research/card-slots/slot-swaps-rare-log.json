@@ -169,6 +169,13 @@
    2.6
   ],
   [
+   "nami",
+   "Moonstone Renewer",
+   "Echoes of Helia",
+   2.5,
+   0.5
+  ],
+  [
    "azir",
    "Rylai's Crystal Scepter",
    "Stormsurge",
@@ -230,6 +237,13 @@
    "Mortal Reminder",
    2.2,
    1.1
+  ],
+  [
+   "xayah",
+   "Bloodthirster",
+   "Endless Hunger",
+   3.6,
+   1.5
   ],
   [
    "caitlyn",
@@ -328,13 +342,6 @@
    "Death's Dance",
    4.5,
    1.7
-  ],
-  [
-   "vladimir",
-   "Spirit Visage",
-   "Stormsurge",
-   3.3,
-   2.0
   ],
   [
    "ksante",
@@ -726,6 +733,12 @@
    "naafiri",
    "The Collector",
    "Manamune",
+   "augment"
+  ],
+  [
+   "nami",
+   "Moonstone Renewer",
+   "Sword of Blossoming Dawn",
    "augment"
   ],
   [
