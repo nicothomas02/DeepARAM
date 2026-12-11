@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { archetypeRows, duoRows, duoSoloRate, duoVersion, matesOf } from "@/lib/duos";
+import { archetypeRows, duoMeasured, duoRows, duoSoloRate, duoVersion, matesOf, poolSynergy } from "@/lib/duos";
 import { readRepoJson } from "@/lib/repo-data";
 import { synergy } from "@/lib/synergy";
 import championIds from "@/data/champion-ids.json";
@@ -55,11 +55,13 @@ describe("duo win rate boost and archetypes", () => {
     return synergy(p.win_rate, duoSoloRate(x.champion_id), duoSoloRate(y.champion_id));
   };
 
+  // Measured here is the pair's synergy pooled with earlier patches ("{live}+"), what the shrink starts from.
   it("pulls each pair's measured synergy toward the average, never past it", () => {
     const mean = rows.reduce((a, r) => a + r.delta, 0) / rows.length;
+    const pooled = duoMeasured();
     let shrunk = 0;
     for (const r of rows.slice(0, 500)) {
-      const m = measured(r);
+      const m = pooled.get(r.pair)!;
       expect(Math.abs(r.delta - mean)).toBeLessThanOrEqual(Math.abs(m - mean) + 0.002);
       if (Math.abs(r.delta) < Math.abs(m) - 0.001) shrunk++;
     }
@@ -98,5 +100,30 @@ describe("duo data version", () => {
     expect(mates[0]).toMatchObject({ id: top.b, synergy: top.delta });
     expect(mates.map((m) => m.synergy)).toEqual([...mates.map((m) => m.synergy)].sort((x, y) => y - x));
     for (const m of mates) expect(m.pickRate).toBeGreaterThan(0);
+  });
+});
+
+// "{live}+" (Nico 2026-12-11): each pair's synergy pools earlier patches in where it didn't change, as the champion
+// pages' builds do (data/aramhex/common.py pool).
+describe("duo synergy pooled with earlier patches", () => {
+  it("leans on a big steady earlier sample but keeps the live patch first", () => {
+    const p = poolSynergy(0.03, 5_000, [{ x: 0.02, g: 100_000 }]);
+    expect(p.patches).toBe(2);
+    expect(p.x).toBeGreaterThan(0.02);
+    expect(p.x).toBeLessThan(0.03);
+    expect(p.games).toBeGreaterThan(5_000);
+  });
+
+  it("drops an earlier patch whose synergy moved by more than 4 standard errors, and anything older", () => {
+    const p = poolSynergy(0.05, 100_000, [{ x: -0.02, g: 100_000 }, { x: 0.05, g: 100_000 }]);
+    expect(p.patches).toBe(1);
+    expect(p.x).toBeCloseTo(0.05, 6);
+    expect(p.games).toBeCloseTo(100_000, 0);
+  });
+
+  it("pools most pairs on the live data and counts their pooled games", () => {
+    const rows = duoRows();
+    expect(rows.every((r) => r.patches >= 1 && r.patches <= 3)).toBe(true);
+    expect(rows.filter((r) => r.patches > 1).length).toBeGreaterThan(rows.length / 2);
   });
 });

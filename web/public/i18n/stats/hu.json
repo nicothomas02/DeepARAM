@@ -485,5 +485,12 @@
  "Its team won": "A csapata nyert",
  "In your games": "A meccseidben",
  "Every champion in your games, either team": "Minden bajnok a meccseidben, mindkét csapatból",
- "All players": "Minden játékos"
+ "All players": "Minden játékos",
+ "Play": "Játék",
+ "Last played": "Utoljára játszva",
+ "How you played compared with your usual game: takedowns, deaths, damage, damage taken and healing per minute, each against that champion's usual with the same kind of build, weighted by how much it moves wins. Strong or weak teammates sway it less than the win rate.": "Hogyan játszottál a szokásos meccsedhez képest: leszedések, halálok, sebzés, elszenvedett sebzés és gyógyítás percenként, mindegyik a hős szokásos értékéhez mérve ugyanilyen buildtípussal, aszerint súlyozva, mennyire befolyásolja a győzelmet. Az erős vagy gyenge csapattársak kevésbé befolyásolják, mint a győzelmi arányt.",
+ "pts vs your usual game": "pont a szokásos meccsedhez képest",
+ "Epic": "Epikus",
+ "Basic": "Alap",
+ "Starter": "Kezdő"
 }

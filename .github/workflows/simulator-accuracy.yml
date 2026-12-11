@@ -9,6 +9,12 @@ name: Simulator accuracy
 # calibration from simulator gaps to real win-rate gaps (simulator/tools/calibration.py, public AramHex data) and records
 # its held-out grade: how often it orders a champion's options the way real win rates do, on champions it was not
 # fitted on (Nico 2026-11-30).
+#
+# Knob trials (Nico 2026-12-11: "automate simulator learning"): alongside, every candidate setting in
+# simulator/analysis/knob-candidates.json is graded against the current settings on the same held-out check, on two
+# seeds, paired by champion (simulator/tools/knob_trials.py). Every result goes into simulator/analysis/knob-trials.json;
+# a candidate that improves on both seeds is opened as a draft pull request changing the default. Merging stays with
+# people (engine queue, snapshot re-pins need Nico's OK), and the simulator never overrides clear real data.
 on:
   schedule:
     - cron: "41 11 * * 1"
@@ -17,9 +23,14 @@ on:
       trials:
         description: "Fights per champion"
         default: "300"
+      knobs_only:
+        description: "Only the knob trials (no weekly accuracy point)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: simulator-accuracy
@@ -27,6 +38,7 @@ concurrency:
 
 jobs:
   accuracy:
+    if: ${{ !inputs.knobs_only }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -88,3 +100,95 @@ jobs:
             sleep $((i * 15))
           done
           exit 1
+
+  knob-list:
+    runs-on: ubuntu-24.04
+    outputs:
+      runs: ${{ steps.m.outputs.runs }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: m
+        run: echo "runs=$(python3 simulator/tools/knob_trials.py matrix)" >> "$GITHUB_OUTPUT"
+
+  knob-runs:
+    needs: knob-list
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        run: ${{ fromJSON(needs.knob-list.outputs.runs) }}
+        seed: [7, 19]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - run: make -C simulator -j 4 mayhem_sim
+      - name: Held-out grade with this setting
+        run: |
+          python3 simulator/tools/calibration.py --trials 400 --seed ${{ matrix.seed }} \
+            $(python3 simulator/tools/knob_trials.py args ${{ matrix.run }}) \
+            --out "$RUNNER_TEMP/cal.json" --pairs-out "pairs-${{ matrix.run }}-${{ matrix.seed }}.json"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pairs-${{ matrix.run }}-${{ matrix.seed }}
+          path: pairs-${{ matrix.run }}-${{ matrix.seed }}.json
+          retention-days: 14
+
+  knob-record:
+    needs: [knob-list, knob-runs]
+    if: ${{ always() && needs.knob-list.result == 'success' }}
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: pairs-*
+          merge-multiple: true
+      - name: Grade each candidate against the current settings
+        run: |
+          echo "### Knob trials" >> "$GITHUB_STEP_SUMMARY"
+          for id in $(python3 -c "import json,sys; print(' '.join(json.loads(sys.argv[1])[1:]))" '${{ needs.knob-list.outputs.runs }}'); do
+            if [ ! -f "pairs-base-7.json" ] || [ ! -f "pairs-base-19.json" ] || [ ! -f "pairs-$id-7.json" ] || [ ! -f "pairs-$id-19.json" ]; then
+              echo "- $id: a run is missing, skipped" >> "$GITHUB_STEP_SUMMARY"; continue
+            fi
+            out=$(python3 simulator/tools/knob_trials.py record --candidate "$id" --seeds 7,19 \
+              --base pairs-base-7.json,pairs-base-19.json --cand "pairs-$id-7.json,pairs-$id-19.json" --proposal "proposal-$id.md")
+            echo "- $out" >> "$GITHUB_STEP_SUMMARY"
+          done
+      - name: Commit the trial log
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add simulator/analysis/knob-trials.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Simulator knob trials, $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep $((i * 15))
+          done
+          exit 1
+      - name: Open a draft pull request for each candidate that improved
+        # Only from main: a test run on a branch shows its results in the summary.
+        if: ${{ github.ref == 'refs/heads/main' }}
+        run: |
+          for f in proposal-*.md; do
+            [ -f "$f" ] || continue
+            id="${f#proposal-}"; id="${id%.md}"
+            branch="knob/$id"
+            if [ "$(gh api "repos/${GITHUB_REPOSITORY}/pulls?head=${GITHUB_REPOSITORY_OWNER}:$branch&state=open" --jq length)" != "0" ]; then
+              echo "$branch already has an open pull request"; continue
+            fi
+            git checkout -B "$branch" "origin/${GITHUB_REF_NAME}"
+            python3 simulator/tools/knob_trials.py apply "$id"
+            git add simulator/data/mayhem_rules.json
+            git commit -m "Simulator default: $id (knob trial improved held-out on both seeds)"
+            git push -f origin "$branch"
+            gh api "repos/${GITHUB_REPOSITORY}/pulls" -f title="Simulator default: $id (knob trial)" \
+              -f head="$branch" -f base="${GITHUB_REF_NAME}" -F draft=true -f body="$(cat "$f")" --jq .html_url \
+              | tee -a "$GITHUB_STEP_SUMMARY"
+          done

@@ -75,6 +75,7 @@ bool bp_finished(double id);
 bool is_sustain_item(double id);
 /** CC_ITEMS.has(id). */
 bool is_cc_item(double id);
+bool is_shield_item(double id);
 /** ICON_ID[n] or undefined. */
 std::optional<double> icon_id(double n);
 const NumMap<double>& TRANSFORMED_FROM();
@@ -143,6 +144,10 @@ Val enemy_magic(const Val& k, const Val& enemies);  // number or null
 Val triggers(const Val& k, const Val& fit, const Val& enemies, const Val& allies = Val());
 /** healerCount(enemies) and allyAntiHeal(allies) (kitHealers, counterInCore, partPick). */
 double healer_count(const Val& enemies);
+/** defensiveBuild(items, k): -1 none, 0 no, 1 yes; frontCount(enemies, k, arch). Nico 2026-12-11: builds, not class. */
+int defensive_build(const std::vector<double>& items, const Val& k);
+double front_count(const Val& enemies, const Val& k, const Val& fit);
+double attacker_count(const Val& enemies, const Val& k, const Val& fit);
 bool ally_anti_heal(const Val& allies);
 /** situational(): LitItem[]. `skip` is plan()'s OwnedItems. */
 Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemies, const Ids& taken, const ItemSet& skip,
@@ -236,6 +241,7 @@ const Val& CONVERTERS();         // augment-converters.json .pairs
 const Val& CRIT_OVERCAP();       // crit-overcap.json .champions
 const Val& CORE_STRICTNESS();    // core-strictness.json .champions
 const Val& BUY_SLOT();           // item-buy-slot.json .items
+const Val& BUY_SLOT_OWN();       // item-buy-slot.json .champions (champion's own median where it differs)
 /** SIM_KIT_SHORT: champion keys of sim-kit-short.json .champions. */
 const StrSet& SIM_KIT_SHORT();
 /** The augment pull table plan() picked for this game (shiftTableFor); AUGMENT_SHIFT. */

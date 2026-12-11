@@ -1,6 +1,6 @@
 # PBE build preview: 16.24 -> 16.24
 
-Built 2026-12-11T10:32:11Z by `simulator/tools/pbe_preview.py`. Estimated: the PBE can still change, and server-side Mayhem modifiers only arrive with the patch notes. Only the PBE tab reads this (its "Next patch's builds" card); live tabs and apps don't.
+Built 2026-12-11T14:50:34Z by `simulator/tools/pbe_preview.py`. Estimated: the PBE can still change, and server-side Mayhem modifiers only arrive with the patch notes. Only the PBE tab reads this (its "Next patch's builds" card); live tabs and apps don't.
 
 ## What the simulator sees change
 
@@ -435,7 +435,7 @@ Built 2026-12-11T10:32:11Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 | Ashe | +0.00% DPS | no | berserkers, botrk, hexoptics, infinity_edge, lord_dominiks, yuntal | berserkers, botrk, hexoptics, infinity_edge, lord_dominiks, yuntal |
 | Aurelion Sol | +0.00% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
 | Aurora | -0.02% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
-| Azir | +0.00% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
+| Azir | -0.03% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
 | Bard | +0.00% DPS | no | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff |
 | Bel'Veth | +0.00% DPS | no | berserkers, botrk, dusk_and_dawn, kraken, liandrys, seryldas | berserkers, botrk, dusk_and_dawn, kraken, liandrys, seryldas |
 | Blitzcrank | +0.00% DPS | no | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff |
@@ -448,7 +448,7 @@ Built 2026-12-11T10:32:11Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 | Cho'Gath | +0.00% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
 | Corki | -0.01% DPS | no | berserkers, botrk, hexoptics, infinity_edge, lord_dominiks, yuntal | berserkers, botrk, hexoptics, infinity_edge, lord_dominiks, yuntal |
 | Darius | +0.00% DPS | no | swiftness, axiom_arc, botrk, kraken, profane_hydra, seryldas | swiftness, axiom_arc, botrk, kraken, profane_hydra, seryldas |
-| Diana | +0.02% DPS | no | sorcerers, blackfire, liandrys, ludens, shadowflame, void_staff | sorcerers, blackfire, liandrys, ludens, shadowflame, void_staff |
+| Diana | +0.01% DPS | no | sorcerers, blackfire, horizon_focus, liandrys, shadowflame, void_staff | sorcerers, blackfire, horizon_focus, liandrys, shadowflame, void_staff |
 | Dr. Mundo | +0.02% DPS | no | swiftness, abyssal_mask, eclipse, endless_hunger, shojin, trinity | swiftness, abyssal_mask, eclipse, endless_hunger, shojin, trinity |
 | Draven | +0.00% DPS | no | berserkers, botrk, hexoptics, infinity_edge, lord_dominiks, yuntal | berserkers, botrk, hexoptics, infinity_edge, lord_dominiks, yuntal |
 | Ekko | +0.01% DPS | no | sorcerers, blackfire, liandrys, ludens, shadowflame, void_staff | sorcerers, blackfire, liandrys, ludens, shadowflame, void_staff |
@@ -464,7 +464,7 @@ Built 2026-12-11T10:32:11Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 | Gragas | +0.00% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
 | Gwen | +0.01% DPS | no | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff |
 | Hecarim | +0.02% DPS | no | berserkers, blackfire, botrk, kraken, liandrys, seryldas | berserkers, blackfire, botrk, kraken, liandrys, seryldas |
-| Heimerdinger | +0.00% DPS | no | ionian, blackfire, liandrys, rabadons, shadowflame, void_staff | ionian, blackfire, liandrys, rabadons, shadowflame, void_staff |
+| Heimerdinger | +0.00% DPS | no | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff |
 | Hwei | +0.00% DPS | no | sorcerers, archangels, blackfire, liandrys, shadowflame, void_staff | sorcerers, archangels, blackfire, liandrys, shadowflame, void_staff |
 | Illaoi | -0.01% DPS | no | swiftness, hubris, profane_hydra, seryldas, umbral_glaive, youmuus | swiftness, hubris, profane_hydra, seryldas, umbral_glaive, youmuus |
 | Irelia | +0.00% DPS | no | sorcerers, blackfire, cryptbloom, liandrys, lich_bane, rabadons | sorcerers, blackfire, cryptbloom, liandrys, lich_bane, rabadons |
@@ -472,7 +472,7 @@ Built 2026-12-11T10:32:11Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 | Janna | -0.01% DPS | no | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff |
 | Jarvan IV | +0.00% DPS | no | berserkers, axiom_arc, collector, manamune, profane_hydra, seryldas | berserkers, axiom_arc, collector, manamune, profane_hydra, seryldas |
 | Jax | +0.00% DPS | no | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff |
-| Jayce | -0.01% DPS | no | ionian, botrk, collector, essence_reaver, manamune, seryldas | ionian, botrk, collector, essence_reaver, manamune, seryldas |
+| Jayce | +0.00% DPS | no | ionian, botrk, collector, essence_reaver, manamune, seryldas | ionian, botrk, collector, essence_reaver, manamune, seryldas |
 | Jinx | +0.00% DPS | no | berserkers, botrk, hexoptics, infinity_edge, lord_dominiks, yuntal | berserkers, botrk, hexoptics, infinity_edge, lord_dominiks, yuntal |
 | K'Sante | +0.00% DPS | no | ionian, black_cleaver, eclipse, heartsteel, sundered_sky, titanic | ionian, black_cleaver, eclipse, heartsteel, sundered_sky, titanic |
 | Kai'Sa | +0.01% DPS | no | berserkers, botrk, infinity_edge, lord_dominiks, rageblade, yuntal | berserkers, botrk, infinity_edge, lord_dominiks, rageblade, yuntal |
@@ -486,11 +486,11 @@ Built 2026-12-11T10:32:11Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 | Kennen | +0.00% DPS | no | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff |
 | Kha'Zix | +0.00% DPS | no | berserkers, eclipse, hubris, lord_dominiks, manamune, voltaic | berserkers, eclipse, hubris, lord_dominiks, manamune, voltaic |
 | Kindred | +0.00% DPS | no | berserkers, botrk, collector, infinity_edge, lord_dominiks, yuntal | berserkers, botrk, collector, infinity_edge, lord_dominiks, yuntal |
-| Kled | -0.01% DPS | no | berserkers, axiom_arc, hubris, profane_hydra, seryldas, umbral_glaive | berserkers, axiom_arc, hubris, profane_hydra, seryldas, umbral_glaive |
+| Kled | +0.01% DPS | no | berserkers, axiom_arc, hubris, profane_hydra, seryldas, voltaic | berserkers, axiom_arc, hubris, profane_hydra, seryldas, voltaic |
 | Kog'Maw | +0.00% DPS | no | sorcerers, blackfire, liandrys, malignance, shadowflame, void_staff | sorcerers, blackfire, liandrys, malignance, shadowflame, void_staff |
 | LeBlanc | +0.01% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | ionian, archangels, blackfire, liandrys, shadowflame, void_staff |
 | Lee Sin | +0.00% DPS | no | berserkers, axiom_arc, botrk, collector, profane_hydra, seryldas | berserkers, axiom_arc, botrk, collector, profane_hydra, seryldas |
-| Leona | +0.01% DPS | no | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff |
+| Leona | -0.04% DPS | no | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff |
 | Lillia | +0.00% DPS | no | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff |
 | Lissandra | -0.02% DPS | no | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff |
 | Locke | -0.01% DPS | no | sorcerers, blackfire, liandrys, lich_bane, stormsurge, void_staff | sorcerers, blackfire, liandrys, lich_bane, stormsurge, void_staff |
@@ -499,7 +499,7 @@ Built 2026-12-11T10:32:11Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 | Lux | -0.02% DPS | no | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff |
 | Malphite | +0.00% DPS | no | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff |
 | Malzahar | +0.00% DPS | no | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff |
-| Maokai | -0.01% DPS | no | sorcerers, blackfire, cryptbloom, liandrys, shadowflame, stormsurge | sorcerers, blackfire, cryptbloom, liandrys, shadowflame, stormsurge |
+| Maokai | +0.00% DPS | no | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff |
 | Master Yi | +0.00% DPS | no | berserkers, axiom_arc, botrk, kraken, rageblade, seryldas | berserkers, axiom_arc, botrk, kraken, rageblade, seryldas |
 | Mel | +0.01% DPS | no | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff |
 | Milio | +0.00% DPS | no | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff |
@@ -517,7 +517,7 @@ Built 2026-12-11T10:32:11Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 | Nunu & Willump | +0.00% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
 | Olaf | +0.00% DPS | no | ionian, axiom_arc, hubris, manamune, profane_hydra, seryldas | ionian, axiom_arc, hubris, manamune, profane_hydra, seryldas |
 | Orianna | +0.01% DPS | no | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff |
-| Ornn | +0.04% DPS | no | ionian, abyssal_mask, black_cleaver, eclipse, ravenous, shojin | ionian, abyssal_mask, black_cleaver, eclipse, ravenous, shojin |
+| Ornn | +0.02% DPS | no | ionian, abyssal_mask, black_cleaver, eclipse, ravenous, shojin | ionian, abyssal_mask, black_cleaver, eclipse, ravenous, shojin |
 | Pantheon | +0.00% DPS | no | berserkers, axiom_arc, botrk, manamune, profane_hydra, seryldas | berserkers, axiom_arc, botrk, manamune, profane_hydra, seryldas |
 | Poppy | +0.01% DPS | no | ionian, black_cleaver, eclipse, shojin, trinity, winters_approach | ionian, black_cleaver, eclipse, shojin, trinity, winters_approach |
 | Pyke | +0.00% DPS | no | ionian, axiom_arc, eclipse, lord_dominiks, manamune, profane_hydra | ionian, axiom_arc, eclipse, lord_dominiks, manamune, profane_hydra |
@@ -526,7 +526,7 @@ Built 2026-12-11T10:32:11Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 | Rakan | +0.00% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
 | Rammus | +0.00% DPS | no | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff |
 | Rek'Sai | +0.00% DPS | no | swiftness, axiom_arc, eclipse, profane_hydra, seryldas, youmuus | swiftness, axiom_arc, eclipse, profane_hydra, seryldas, youmuus |
-| Rell | +0.00% DPS | no | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff |
+| Rell | +0.00% DPS | no | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff |
 | Renata Glasc | +0.01% DPS | no | sorcerers, blackfire, liandrys, nashors, rabadons, void_staff | sorcerers, blackfire, liandrys, nashors, rabadons, void_staff |
 | Renekton | -0.04% DPS | no | ionian, botrk, collector, eclipse, kraken, seryldas | ionian, botrk, collector, eclipse, kraken, seryldas |
 | Rengar | +0.00% DPS | no | ionian, eclipse, essence_reaver, hubris, lord_dominiks, profane_hydra | ionian, eclipse, essence_reaver, hubris, lord_dominiks, profane_hydra |
@@ -534,12 +534,12 @@ Built 2026-12-11T10:32:11Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 | Rumble | +0.01% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
 | Ryze | +0.00% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
 | Samira | +0.00% DPS | no | ionian, collector, hubris, infinity_edge, lord_dominiks, profane_hydra | ionian, collector, hubris, infinity_edge, lord_dominiks, profane_hydra |
-| Sejuani | -13.31% DPS | yes | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff | sorcerers, blackfire, liandrys, riftmaker, shadowflame, void_staff |
+| Sejuani | -16.21% DPS | yes | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff |
 | Senna | +0.00% DPS | no | berserkers, hubris, infinity_edge, lord_dominiks, umbral_glaive, yuntal | berserkers, hubris, infinity_edge, lord_dominiks, umbral_glaive, yuntal |
 | Seraphine | +0.01% DPS | no | sorcerers, archangels, blackfire, liandrys, shadowflame, void_staff | sorcerers, archangels, blackfire, liandrys, shadowflame, void_staff |
 | Sett | +0.00% DPS | no | ionian, hubris, profane_hydra, seryldas, shojin, umbral_glaive | ionian, hubris, profane_hydra, seryldas, shojin, umbral_glaive |
 | Shaco | +0.01% DPS | no | sorcerers, blackfire, eclipse, liandrys, lord_dominiks, manamune | sorcerers, blackfire, eclipse, liandrys, lord_dominiks, manamune |
-| Shen | +0.00% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
+| Shen | +0.01% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
 | Shyvana | +0.02% DPS | no | sorcerers, blackfire, cryptbloom, horizon_focus, liandrys, shadowflame | sorcerers, blackfire, cryptbloom, horizon_focus, liandrys, shadowflame |
 | Singed | +0.00% DPS | no | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff |
 | Sion | +0.57% DPS | no | ionian, black_cleaver, eclipse, ravenous, shojin, steraks | ionian, black_cleaver, eclipse, ravenous, shojin, steraks |
@@ -549,14 +549,14 @@ Built 2026-12-11T10:32:11Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 | Sona | +0.00% DPS | no | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff |
 | Soraka | +0.01% DPS | no | sorcerers, archangels, blackfire, liandrys, shadowflame, void_staff | sorcerers, archangels, blackfire, liandrys, shadowflame, void_staff |
 | Swain | +0.00% DPS | no | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff |
-| Sylas | -0.01% DPS | no | ionian, blackfire, liandrys, rabadons, shadowflame, void_staff | ionian, blackfire, liandrys, rabadons, shadowflame, void_staff |
+| Sylas | +0.00% DPS | no | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff |
 | Syndra | +0.00% DPS | no | sorcerers, blackfire, horizon_focus, liandrys, shadowflame, void_staff | sorcerers, blackfire, horizon_focus, liandrys, shadowflame, void_staff |
 | Tahm Kench | +0.00% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
 | Taliyah | +0.00% DPS | no | sorcerers, blackfire, horizon_focus, liandrys, shadowflame, void_staff | sorcerers, blackfire, horizon_focus, liandrys, shadowflame, void_staff |
 | Talon | -0.96% DPS | no | ionian, axiom_arc, hubris, lord_dominiks, manamune, profane_hydra | berserkers, axiom_arc, eclipse, lord_dominiks, manamune, profane_hydra |
-| Taric | +0.00% DPS | no | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff |
+| Taric | -0.02% DPS | no | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff |
 | Teemo | +0.00% DPS | no | sorcerers, blackfire, dusk_and_dawn, liandrys, nashors, void_staff | sorcerers, blackfire, dusk_and_dawn, liandrys, nashors, void_staff |
-| Thresh | +0.00% DPS | no | sorcerers, blackfire, cryptbloom, liandrys, shadowflame, stormsurge | sorcerers, blackfire, cryptbloom, liandrys, shadowflame, stormsurge |
+| Thresh | +0.01% DPS | no | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff |
 | Tristana | +0.00% DPS | no | berserkers, botrk, collector, infinity_edge, lord_dominiks, yuntal | berserkers, botrk, collector, infinity_edge, lord_dominiks, yuntal |
 | Trundle | +0.00% DPS | no | berserkers, botrk, collector, hubris, kraken, seryldas | berserkers, botrk, collector, hubris, kraken, seryldas |
 | Tryndamere | +0.00% DPS | no | berserkers, botrk, eclipse, profane_hydra, seryldas, sundered_sky | berserkers, botrk, eclipse, profane_hydra, seryldas, sundered_sky |
@@ -574,7 +574,7 @@ Built 2026-12-11T10:32:11Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 | Viktor | +0.00% DPS | no | sorcerers, archangels, blackfire, liandrys, shadowflame, void_staff | sorcerers, archangels, blackfire, liandrys, shadowflame, void_staff |
 | Vladimir | +0.00% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
 | Warwick | +0.00% DPS | no | berserkers, axiom_arc, botrk, essence_reaver, manamune, seryldas | berserkers, axiom_arc, botrk, essence_reaver, manamune, seryldas |
-| Wukong | +0.00% DPS | no | ionian, axiom_arc, botrk, collector, manamune, seryldas | ionian, axiom_arc, botrk, collector, manamune, seryldas |
+| Wukong | +0.00% DPS | no | ionian, axiom_arc, botrk, manamune, seryldas, voltaic | ionian, axiom_arc, botrk, manamune, seryldas, voltaic |
 | Xayah | +0.00% DPS | no | berserkers, essence_reaver, hubris, infinity_edge, lord_dominiks, yuntal | berserkers, essence_reaver, hubris, infinity_edge, lord_dominiks, yuntal |
 | Xerath | +0.00% DPS | no | sorcerers, archangels, blackfire, liandrys, shadowflame, void_staff | sorcerers, archangels, blackfire, liandrys, shadowflame, void_staff |
 | Xin Zhao | +0.00% DPS | no | ionian, botrk, collector, kraken, manamune, seryldas | ionian, botrk, collector, kraken, manamune, seryldas |
@@ -590,7 +590,7 @@ Built 2026-12-11T10:32:11Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 | Ziggs | -0.03% DPS | no | sorcerers, blackfire, horizon_focus, liandrys, shadowflame, void_staff | sorcerers, blackfire, horizon_focus, liandrys, shadowflame, void_staff |
 | Zilean | +0.00% DPS | no | sorcerers, blackfire, cryptbloom, horizon_focus, liandrys, shadowflame | sorcerers, blackfire, cryptbloom, horizon_focus, liandrys, shadowflame |
 | Zoe | +0.00% DPS | no | sorcerers, blackfire, horizon_focus, liandrys, shadowflame, void_staff | sorcerers, blackfire, horizon_focus, liandrys, shadowflame, void_staff |
-| Zyra | +0.00% DPS | no | ionian, blackfire, liandrys, rabadons, shadowflame, void_staff | ionian, blackfire, liandrys, rabadons, shadowflame, void_staff |
+| Zyra | +0.00% DPS | no | ionian, blackfire, liandrys, ludens, shadowflame, void_staff | ionian, blackfire, liandrys, ludens, shadowflame, void_staff |
 
 ## The site's builds on PBE numbers (the PBE tab's "Next patch's builds")
 
@@ -630,8 +630,8 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Annie |  | enchanter | +0.00% | 23.3 | 23.3 | +0.00 | no |
 | Aphelios |  | main (default) | +0.00% |  |  |  | no |
 | Ashe |  | ap (default) | +0.00% |  |  |  | no |
-| Ashe |  | crit | +0.00% | 357.4 | 357.4 | +0.02 | no |
-| Ashe |  | fighter | +0.00% | 70.0 | 70.0 | +0.00 | no |
+| Ashe |  | crit | +0.00% | 293.1 | 293.1 | +0.02 | no |
+| Ashe |  | fighter | +0.00% | 46.1 | 46.1 | +0.00 | no |
 | Aurelion Sol |  | main (default) | -0.01% |  |  |  | no |
 | Aurora |  | main (default) | +0.00% |  |  |  | no |
 | Azir |  | main (default) | +0.01% |  |  |  | no |
@@ -684,24 +684,24 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Fiora |  | tank | -0.04% | -19.5 | -19.6 | -0.04 | no |
 | Fizz |  | ap (default) | +0.00% |  |  |  | no |
 | Fizz |  | tank | +0.00% | 68.6 | 68.6 | +0.00 | no |
-| Galio |  | tank (default) | -0.00% |  |  |  | no |
-| Galio |  | enchanter | -0.00% | 16.8 | 16.7 | -0.00 | no |
-| Galio |  | fighter | +0.00% | -7.8 | -7.8 | +0.00 | no |
-| Galio |  | ap | -0.00% | -25.0 | -25.0 | -0.00 | no |
+| Galio |  | tank (default) | +0.00% |  |  |  | no |
+| Galio |  | enchanter | -0.00% | 16.4 | 16.4 | +0.00 | no |
+| Galio |  | fighter | +0.00% | -6.8 | -6.8 | -0.00 | no |
+| Galio |  | ap | -0.00% | -24.4 | -24.4 | -0.00 | no |
 | Gangplank |  | crit (default) | +0.00% |  |  |  | no |
 | Gangplank |  | ap | +0.00% | -30.7 | -30.7 | +0.00 | no |
 | Garen |  | crit (default) | +0.00% |  |  |  | no |
-| Garen |  | lethality | +0.00% | -16.6 | -16.6 | +0.00 | no |
-| Garen |  | onhit | +0.00% | -25.2 | -25.2 | +0.00 | no |
-| Garen |  | fighter | +0.00% | -4.6 | -4.6 | +0.00 | no |
-| Garen |  | tank | +0.00% | 1576.4 | 1576.4 | +0.00 | no |
+| Garen |  | lethality | +0.00% | -23.6 | -23.6 | +0.00 | no |
+| Garen |  | onhit | +0.00% | -31.5 | -31.5 | +0.00 | no |
+| Garen |  | fighter | +0.00% | -12.5 | -12.5 | +0.00 | no |
+| Garen |  | tank | +0.00% | 63.8 | 63.8 | +0.00 | no |
 | Gragas |  | ap (default) | +0.00% |  |  |  | no |
 | Gragas |  | enchanter | +0.08% | 18.6 | 18.7 | +0.05 | no |
 | Gragas |  | tank | -0.05% | 2148.1 | 2145.1 | -2.99 | no |
 | Gwen |  | main (default) | +0.05% |  |  |  | no |
-| Hecarim |  | fighter (default) | +0.00% |  |  |  | no |
+| Hecarim |  | fighter (default) | +0.07% |  |  |  | no |
 | Hecarim |  | ap | simulator run failed | | | | |
-| Hecarim |  | tank | +0.01% | -74.0 | -74.0 | +0.01 | no |
+| Hecarim |  | tank | +0.01% | 4.1 | 4.1 | -0.00 | no |
 | Heimerdinger |  | main (default) | -0.02% |  |  |  | no |
 | Hwei |  | main (default) | +0.01% |  |  |  | no |
 | Illaoi |  | tank (default) | -0.01% |  |  |  | no |
@@ -715,10 +715,10 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Janna |  | enchanter (default) | +0.00% |  |  |  | no |
 | Janna |  | ap | +0.00% | -16.2 | -16.2 | +0.00 | no |
 | Jarvan IV |  | crit (default) | +0.00% |  |  |  | no |
-| Jarvan IV |  | lethality | +0.00% | -16.0 | -16.0 | +0.00 | no |
-| Jarvan IV |  | enchanter | +0.00% | 18.1 | 18.1 | +0.00 | no |
-| Jarvan IV |  | tank | +0.00% | 23.2 | 23.2 | +0.00 | no |
-| Jarvan IV |  | ap | +0.00% | -44.8 | -44.8 | +0.00 | no |
+| Jarvan IV |  | lethality | +0.00% | -19.0 | -19.0 | +0.00 | no |
+| Jarvan IV |  | enchanter | +0.00% | 19.7 | 19.7 | +0.00 | no |
+| Jarvan IV |  | tank | +0.00% | 20.8 | 20.8 | +0.00 | no |
+| Jarvan IV |  | ap | +0.00% | -46.8 | -46.8 | +0.00 | no |
 | Jax |  | onhit (default) | +0.00% |  |  |  | no |
 | Jax |  | ap | +0.00% | -32.3 | -32.3 | +0.00 | no |
 | Jax |  | fighter | +0.00% | 0.3 | 0.3 | +0.00 | no |
@@ -747,7 +747,7 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Kled |  | fighter (default) | -0.02% |  |  |  | no |
 | Kled |  | tank | -0.05% | 6.2 | 6.1 | -0.10 | no |
 | Kog'Maw |  | onhit (default) | +0.00% |  |  |  | no |
-| Kog'Maw |  | ap | +0.00% | 10.7 | 10.7 | +0.00 | no |
+| Kog'Maw |  | ap | +0.00% | 9.3 | 9.3 | +0.00 | no |
 | LeBlanc |  | main (default) | -0.02% |  |  |  | no |
 | Lee Sin |  | lethality (default) | +0.00% |  |  |  | no |
 | Lee Sin |  | enchanter | +0.00% | 24.3 | 24.3 | +0.00 | no |
@@ -756,8 +756,8 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Lillia |  | main (default) | -0.05% |  |  |  | no |
 | Lissandra |  | main (default) | +0.03% |  |  |  | no |
 | Locke |  | main (default) | +0.00% |  |  |  | no |
-| Lucian |  | crit (default) | -0.00% |  |  |  | no |
-| Lucian |  | ap | -0.02% | -44.2 | -44.2 | -0.01 | no |
+| Lucian |  | crit (default) | +0.01% |  |  |  | no |
+| Lucian |  | ap | -0.02% | -48.0 | -48.0 | -0.02 | no |
 | Lulu |  | main (default) | +0.00% |  |  |  | no |
 | Lux |  | ap (default) | +0.00% |  |  |  | no |
 | Lux |  | enchanter | +0.00% | 28.1 | 28.1 | +0.00 | no |
@@ -792,16 +792,16 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Nasus |  | enchanter | -0.67% | 3.7 | 3.1 | -0.54 | no |
 | Nasus |  | fighter | +0.89% | 103.9 | 102.6 | -1.36 | no |
 | Nautilus |  | tank (default) | +0.00% |  |  |  | no |
-| Nautilus |  | enchanter | +0.00% | 20.4 | 20.4 | -0.00 | no |
-| Nautilus |  | ap | -0.00% | -26.3 | -26.3 | -0.00 | no |
+| Nautilus |  | enchanter | +0.00% | 20.1 | 20.1 | +0.00 | no |
+| Nautilus |  | ap | -0.00% | -24.9 | -24.9 | +0.00 | no |
 | Neeko |  | main (default) | -0.02% |  |  |  | no |
 | Nidalee |  | main (default) | +0.00% |  |  |  | no |
 | Nilah |  | crit (default) | +0.03% |  |  |  | no |
 | Nilah |  | lethality | -0.02% | -25.1 | -25.1 | -0.03 | no |
 | Nocturne |  | lethality (default) | +0.00% |  |  |  | no |
 | Nocturne |  | crit | +0.00% | -1.1 | -1.1 | +0.00 | no |
-| Nunu & Willump |  | ap (default) | -0.02% |  |  |  | no |
-| Nunu & Willump |  | tank | -0.02% | 44.1 | 44.0 | -0.04 | no |
+| Nunu & Willump |  | ap (default) | +0.01% |  |  |  | no |
+| Nunu & Willump |  | tank | -0.02% | 59.7 | 59.6 | -0.12 | no |
 | Olaf |  | fighter (default) | +0.00% |  |  |  | no |
 | Olaf |  | lethality | +0.00% | 9.8 | 9.8 | +0.00 | no |
 | Olaf |  | crit | +0.00% | 17.7 | 17.7 | +0.00 | no |
@@ -815,7 +815,7 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Poppy |  | enchanter | -0.01% | 9.6 | 9.5 | -0.08 | no |
 | Poppy |  | fighter | -0.17% | 4.4 | 4.4 | -0.05 | no |
 | Poppy |  | lethality | +0.00% | -21.5 | -21.5 | +0.02 | no |
-| Pyke |  | main (default) | +0.01% |  |  |  | no |
+| Pyke |  | main (default) | +0.00% |  |  |  | no |
 | Qiyana |  | lethality (default) | +0.00% |  |  |  | no |
 | Qiyana |  | ap | +0.00% | -44.9 | -44.9 | +0.00 | no |
 | Qiyana |  | crit | +0.00% | 10.8 | 10.8 | +0.00 | no |
@@ -829,20 +829,20 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Rek'Sai |  | fighter | -0.01% | -19.4 | -19.4 | +0.00 | no |
 | Rell |  | main (default) | +0.00% |  |  |  | no |
 | Renata Glasc |  | enchanter (default) | +0.00% |  |  |  | no |
-| Renata Glasc |  | tank | -0.01% | -48.6 | -48.6 | -0.01 | no |
+| Renata Glasc |  | tank | -0.01% | -48.1 | -48.1 | -0.01 | no |
 | Renekton |  | fighter (default) | +0.00% |  |  |  | no |
 | Renekton |  | lethality | -0.01% | 4.7 | 4.7 | -0.01 | no |
 | Renekton |  | onhit | -0.03% | -3.6 | -3.7 | -0.02 | no |
 | Renekton |  | tank | +0.02% | 9.6 | 9.6 | +0.00 | no |
 | Rengar |  | crit (default) | +0.00% |  |  |  | no |
-| Rengar |  | tank | -0.01% | 53.9 | 53.9 | -0.03 | no |
-| Rengar |  | ap | +0.00% | -52.7 | -52.7 | +0.00 | no |
+| Rengar |  | tank | -0.01% | 59.2 | 59.1 | -0.03 | no |
+| Rengar |  | ap | +0.00% | -49.6 | -49.6 | +0.00 | no |
 | Riven |  | lethality (default) | -0.03% |  |  |  | no |
 | Riven |  | fighter | -0.01% | -0.3 | -0.3 | +0.02 | no |
 | Rumble |  | main (default) | +0.00% |  |  |  | no |
 | Ryze |  |  | simulator run failed | | | | |
 | Samira |  | crit (default) | +0.00% |  |  |  | no |
-| Samira |  | lethality | +0.00% | -9.1 | -9.1 | +0.00 | no |
+| Samira |  | lethality | +0.00% | -9.8 | -9.8 | +0.00 | no |
 | Senna |  | enchanter (default) | +0.00% |  |  |  | no |
 | Senna |  | crit | +0.00% | -159.7 | -159.7 | +0.00 | no |
 | Senna |  | ap | +0.00% | -45.6 | -45.6 | +0.00 | no |
@@ -852,8 +852,8 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Sett |  | tank (default) | +0.00% |  |  |  | no |
 | Sett |  | lethality | +0.00% | -7.0 | -7.0 | +0.00 | no |
 | Shaco |  | crit (default) | +0.00% |  |  |  | no |
-| Shaco |  | ap | +0.00% | -15.2 | -15.2 | +0.00 | no |
-| Shaco |  | lethality | +0.00% | -25.6 | -25.6 | +0.00 | no |
+| Shaco |  | ap | +0.00% | -4.2 | -4.2 | +0.00 | no |
+| Shaco |  | lethality | +0.00% | -16.0 | -16.0 | +0.00 | no |
 | Shen |  | tank (default) | +0.01% |  |  |  | no |
 | Shen |  | enchanter | -0.00% | 11.1 | 11.1 | +0.01 | no |
 | Shyvana |  | tank (default) | +0.00% |  |  |  | no |
@@ -884,9 +884,9 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Teemo |  | ap (default) | +0.00% |  |  |  | no |
 | Teemo |  | onhit | +0.00% | -13.6 | -13.6 | +0.00 | no |
 | Thresh |  | tank (default) | -0.01% |  |  |  | no |
-| Thresh |  | enchanter | +0.00% | 61.5 | 61.5 | -0.00 | no |
-| Thresh |  | ap | +0.01% | -24.9 | -24.9 | +0.01 | no |
-| Thresh |  | crit | -0.01% | -30.5 | -30.5 | -0.00 | no |
+| Thresh |  | enchanter | +0.00% | 64.4 | 64.4 | -0.00 | no |
+| Thresh |  | ap | +0.01% | -23.0 | -23.0 | -0.00 | no |
+| Thresh |  | crit | -0.01% | -29.3 | -29.3 | -0.01 | no |
 | Tristana |  | crit (default) | +0.00% |  |  |  | no |
 | Tristana |  | lethality | +0.00% | -44.4 | -44.4 | +0.00 | no |
 | Trundle |  | fighter (default) | +0.00% |  |  |  | no |
@@ -901,8 +901,8 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Twisted Fate |  | crit | +0.00% | -11.5 | -11.5 | +0.00 | no |
 | Twisted Fate |  | onhit | +0.00% | -4.7 | -4.7 | +0.00 | no |
 | Twitch |  | crit (default) | +0.00% |  |  |  | no |
-| Twitch |  | lethality | +0.00% | -59.3 | -59.3 | +0.00 | no |
-| Twitch |  | ap | +0.00% | -47.7 | -47.7 | +0.00 | no |
+| Twitch |  | lethality | +0.00% | -69.0 | -69.0 | +0.00 | no |
+| Twitch |  | ap | +0.00% | -60.1 | -60.1 | +0.00 | no |
 | Udyr |  | ap (default) | +0.00% |  |  |  | no |
 | Udyr |  | fighter | +0.00% | -2.8 | -2.8 | +0.00 | no |
 | Udyr |  | crit | +0.00% | 3.3 | 3.3 | +0.00 | no |
@@ -918,11 +918,11 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Veigar |  | main (default) | +0.00% |  |  |  | no |
 | Vel'Koz |  | main (default) | +0.00% |  |  |  | no |
 | Vex |  | main (default) | +0.00% |  |  |  | no |
-| Vi |  | crit (default) | +0.15% |  |  |  | no |
-| Vi |  | lethality | +0.02% | -28.8 | -28.9 | -0.09 | no |
-| Vi |  | ap | -0.00% | -34.5 | -34.6 | -0.10 | no |
-| Vi |  | onhit | +0.11% | -18.6 | -18.6 | -0.03 | no |
-| Vi |  | tank | -0.03% | 35.4 | 35.2 | -0.16 | no |
+| Vi |  | lethality (default) | -0.23% |  |  |  | no |
+| Vi |  | crit | -0.01% | -4.6 | -4.4 | +0.20 | no |
+| Vi |  | ap | -0.00% | -28.4 | -28.2 | +0.16 | no |
+| Vi |  | onhit | +0.11% | -10.9 | -10.6 | +0.30 | no |
+| Vi |  | tank | -0.03% | 38.1 | 38.2 | +0.13 | no |
 | Viego |  | crit (default) | +0.00% |  |  |  | no |
 | Viego |  | lethality | +0.00% | 7.1 | 7.1 | +0.00 | no |
 | Viego |  | fighter | +0.00% | -17.6 | -17.6 | +0.00 | no |
@@ -952,7 +952,7 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Zaahen |  | lethality (default) | -0.01% |  |  |  | no |
 | Zaahen |  | fighter | -0.09% | -0.3 | -0.3 | -0.08 | no |
 | Zac |  | tank (default) | +0.00% |  |  |  | no |
-| Zac |  | enchanter | +0.00% | 22.2 | 22.2 | +0.00 | no |
+| Zac |  | enchanter | +0.00% | 15.0 | 15.0 | +0.00 | no |
 | Zed |  | lethality (default) | +0.00% |  |  |  | no |
 | Zed |  | crit | +0.00% | 36.3 | 36.3 | +0.00 | no |
 | Zeri |  | crit (default) | -0.01% |  |  |  | no |

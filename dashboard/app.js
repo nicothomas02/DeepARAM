@@ -1020,11 +1020,20 @@ function group(games, keyFn) {
   /** @type {Map<K, StatsGroupRow<K, G>>} */
   const map = new Map();
   for (const g of games) for (const k of /** @type {K[]} */ ([]).concat(keyFn(g))) {
-    const r = map.get(k) || { key: k, n: 0, w: 0, k: 0, d: 0, a: 0, dmg: 0, sample: g };
-    r.n++; r.w += +g.win; r.k += g.kills; r.d += g.deaths; r.a += g.assists; r.dmg += g.damage;
+    const r = map.get(k) || { key: k, n: 0, w: 0, k: 0, d: 0, a: 0, dmg: 0, last: 0, sample: g };
+    r.n++; r.w += +g.win; r.k += g.kills; r.d += g.deaths; r.a += g.assists; r.dmg += g.damage; r.last = Math.max(r.last, g.time);
     map.set(k, r);
   }
   return [...map.values()];
+}
+
+/** "3 days ago", "last month"... in the page's language, for a past epoch-ms time. @param {number} ms */
+function ago(ms) {
+  const days = Math.round((Date.now() - ms) / 86_400_000);
+  const rtf = new Intl.RelativeTimeFormat(LANG, { numeric: "auto" });
+  if (days < 30) return rtf.format(-Math.max(0, days), "day");
+  if (days < 365) return rtf.format(-Math.round(days / 30.4), "month");
+  return rtf.format(-Math.round(days / 365), "year");
 }
 
 /** @param {StatsGame[]} games */
@@ -1037,6 +1046,8 @@ function renderChamps(games) {
     { label: "Win rate", get: (r) => r.w / r.n, fmt: (r) => pct(r.w / r.n), cls: (r) => wrClass(r.w / r.n) },
     { label: "KDA", get: (r) => (r.k + r.a) / Math.max(1, r.d), fmt: (r) => kda(r.k, r.d, r.a) },
     { label: "Damage", get: (r) => r.dmg / r.n, fmt: (r) => Math.round(r.dmg / r.n).toLocaleString() },
+    // When you last played it, as "3 days ago" in the page's language (Nico 2026-12-11), sorted by the real time.
+    { label: "Last played", get: (r) => r.last, fmt: (r) => `<span title="${esc(fmtDate(new Date(r.last)))}">${esc(ago(r.last))}</span>` },
     // The champion's strength this patch from everyone's games (the Tier List's DeepScore), and how your win rate
     // compares with everyone's on it (from 5 games, below that it's mostly noise). Old Stats window, Nico 2026-12-09.
     { label: "DeepScore", get: (r) => state.champScores[r.key]?.deepScore ?? -1, fmt: (r) => scoreHtml(state.champScores[r.key]) },
@@ -1408,8 +1419,8 @@ function renderChampionPage(id) {
     `${t(n === 1 ? "1 game" : "{n} games", { n: n.toLocaleString() })} · ${t("{w} W · {l} L", { w, l: n - w })} · ${t("Your #{rank} most played", { rank })}`, link) + `
     <div class="stats-row">${tiles.map(tileHtml).join("")}</div>
     <div class="two-col">
-      ${detailCard(t("Recent form"), `<div class="form-strip">${formStripHtml(G, (g) => g.champId)}</div>`, t("Latest {n} games, newest first", { n: Math.min(20, n) }))}
       ${matchupCard}
+      ${detailCard(t("Boots"), tableBox("d-boots"), t("In your final items"))}
     </div>
     <div class="two-col">
       ${detailCard(t("Augments"), tableBox("d-augs"), t("Picked with {name}", { name }))}
@@ -1431,12 +1442,17 @@ function renderChampionPage(id) {
     { label: "Picks", get: (r) => r.n },
     { label: "Win rate", get: (r) => r.w / r.n + r.n / 1e6, fmt: (r) => pct(r.w / r.n), cls: (r) => wrClass(r.w / r.n) },
   ], group(G, (g) => [...new Set(g.augs)]), 1);
+  // Finished items and boots in separate tables, so boots aren't ranked against legendaries (Nico 2026-12-11). No
+  // recent form card here: the view is already one champion.
   const builtItems = group(G, (g) => [...new Set(g.items)].filter((i) => !ITEMS[i] || ITEMS[i].full));
-  table("d-items", [
+  /** @type {StatsColumn<StatsGroupRow<number, StatsGame>>[]} */
+  const itemCols = [
     { label: "Item", get: (r) => itemName(r.key), fmt: (r) => itemCell(r.key) },
     { label: "Games", get: (r) => r.n },
     { label: "Win rate", get: (r) => r.w / r.n + r.n / 1e6, fmt: (r) => pct(r.w / r.n), cls: (r) => wrClass(r.w / r.n) },
-  ], builtItems, 1);
+  ];
+  table("d-items", itemCols, builtItems.filter((r) => !state.boots.has(r.key)), 1);
+  table("d-boots", itemCols, builtItems.filter((r) => state.boots.has(r.key)), 1);
   sortState["d-enemies"] ||= { col: 2, asc: true };
   table("d-enemies", [
     { label: "Enemy", get: (r) => champById(r.key), fmt: (r) => champLink(r.key, champById(r.key)) },

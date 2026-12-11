@@ -809,14 +809,7 @@ void PlanRun::setup() {
   champ0 = destiny_for(champ0, game, taken, k, [this](const std::string& r) { applied(r); });
   {
     const Val enemies = js::coalesce(game.get("enemies"), Val::arr());
-    double front = 0;
-    for (const Val& e : each(enemies)) {
-      const Val a = js::coalesce(by_key(fit.get("champions"), e.get("champ")).get(1), Val::arr());
-      bool tanky = false;
-      for (const Val& x : each(a)) if (str_in(TANKY, x)) { tanky = true; break; }
-      if (tanky) front++;
-    }
-    shift_table_for(front);
+    shift_table_for(front_count(enemies, k, fit));
   }
   bool big = false;
   for (double i : gitems) if (cost(owned_id(i)) >= 2000) { big = true; break; }
@@ -2505,15 +2498,19 @@ void PlanRun::situ() {
   if (rule("vowPartner") && recipe(KNIGHTS_VOW).truthy() && !inPath.has(KNIGHTS_VOW) && !owned.has(KNIGHTS_VOW)) {
     auto archOf = [this](const Val& c) { return js::coalesce(by_key(fit.get("champions"), c).get(1), Val::arr()); };
     const Val enemies = js::coalesce(game.get("enemies"), Val::arr());
-    double front = 0;
-    for (const Val& e : each(enemies)) {
-      const Val a = archOf(e.get("champ"));
-      for (const Val& x : each(a)) if (str_in(TANKY, x)) { front++; break; }
-    }
+    const double front = front_count(enemies, k, fit);
+    // the owner by their own build: a defensive path, or 2+ heal-and-shield items; class before a legendary (TS)
+    std::vector<double> pathIds;
+    for (const Val& it : each(path)) { const double i = item_id(it.get("icon")); if (!std::isnan(i)) pathIds.push_back(i); }
+    const int mine = defensive_build(pathIds, k);
     bool owner = false;
-    {
+    if (mine == -1) {
       const Val a = archOf(game.get("champ"));
       for (const Val& x : each(a)) if (str_in(VOW_OWNERS, x)) { owner = true; break; }
+    } else {
+      double sh = 0;
+      for (double i : pathIds) if (is_shield_item(base(i))) sh++;
+      owner = mine == 1 || sh >= 2;
     }
     const Val allies = owner && front >= 2 ? js::coalesce(game.get("allies"), Val::arr()) : Val::arr();
     // the ally who deals the most of a team's damage on average, if more than an even fifth (build-engine.ts vowPartner)
@@ -2765,14 +2762,8 @@ void PlanRun::swaps_in_path() {
     if (!rule("counterInCore") || !k.truthy()) return "";
     std::vector<Val> foes;
     for (const Val& e : each(js::coalesce(game.get("enemies"), Val::arr()))) if (e.get("champ").truthy()) foes.push_back(e);
-    const Val fitChamps = fit.get("champions");
-    auto arch = [&](const Val& e) {
-      if (!fitChamps.truthy()) return Val::arr();
-      return js::coalesce(fitChamps.get(key_in_or(fitChamps, js::to_string(e.get("champ")))).get(1), Val::arr());
-    };
-    double marksmen = 0;
-    for (const Val& e : foes) if (has_str(arch(e), "Marksman")) marksmen += 1;
-    if (tag(id, "armor") && marksmen >= 2) return js::num_str(marksmen) + " enemies are marksmen, so its armor counts now.";
+    const double marksmen = attacker_count(Val(js::Arr(foes.begin(), foes.end())), k, fit);
+    if (tag(id, "armor") && marksmen >= 2) return js::num_str(marksmen) + " enemies fight with auto attacks, so its armor counts now.";
     const double healers = healer_count(Val(js::Arr(foes.begin(), foes.end())));
     const bool allyCut = ally_anti_heal(game.get("allies"));
     if (ANTI_HEAL.has(id) && healers >= 2 && !allyCut) return js::num_str(healers) + " enemies heal a lot and no ally applies anti-heal often yet.";
@@ -2799,7 +2790,8 @@ void PlanRun::swaps_in_path() {
       used.erase("penSecond");
       penWhy = "";
     }
-    const Val slot = BUY_SLOT().get(owned_id(id));
+    const Val own = BUY_SLOT_OWN().get(gkey).get(owned_id(id));
+    const Val slot = own.is_undef() ? BUY_SLOT().get(owned_id(id)) : own;
     double at = r;
     if (slot.truthy()) {
       std::vector<double> legs;

@@ -120,6 +120,7 @@ var DeepEngine = (() => {
     WEAPON_OF_DESTINY: () => WEAPON_OF_DESTINY,
     allyAntiHeal: () => allyAntiHeal,
     allyFit: () => allyFit,
+    attackerCount: () => attackerCount,
     augmentConflict: () => augmentConflict,
     augmentItemWhy: () => augmentItemWhy,
     bhBar: () => bhBar,
@@ -127,11 +128,13 @@ var DeepEngine = (() => {
     breakpoints: () => breakpoints,
     buyNow: () => buyNow,
     cardBuyOrder: () => cardBuyOrder,
+    ccCount: () => ccCount,
     classBuild: () => classBuild,
     consumablePick: () => consumablePick,
     converterFlipOk: () => converterFlipOk,
     dataVeto: () => dataVeto,
     deadKinds: () => deadKinds,
+    defensiveBuild: () => defensiveBuild,
     destinyContext: () => destinyContext,
     destinyFor: () => destinyFor,
     elixirValues: () => elixirValues,
@@ -140,6 +143,7 @@ var DeepEngine = (() => {
     enemyStats: () => enemyStats,
     fillStart: () => fillStart,
     firstBuyOrder: () => firstBuyOrder,
+    frontCount: () => frontCount,
     headlinerKey: () => headlinerKey,
     healerCount: () => healerCount,
     heldForm: () => heldForm,
@@ -177,6 +181,7 @@ var DeepEngine = (() => {
     rushBars: () => rushBars,
     scoreBeats: () => scoreBeats,
     shieldAugment: () => shieldAugment,
+    shieldCount: () => shieldCount,
     shiftOf: () => shiftOf,
     shiftTableFor: () => shiftTableFor,
     simGainBar: () => simGainBar,
@@ -36838,6 +36843,12 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
   // src/data/heal-profile.json
   var heal_profile_default = { note: "Median healing done per minute (totalHeal, allies included) per champion, owner archive (1295 games of 8+ min, champions with 20+ games); heals a lot at or above cut, the 80th percentile of champions. research/antiheal/heal_profile.py.", cut: 708, champions: { Aatrox: 1170, Ahri: 429, Akali: 346, Akshan: 186, Alistar: 1164, Ambessa: 661, Amumu: 188, Anivia: 306, Annie: 70, Aphelios: 361, Ashe: 165, AurelionSol: 217, Aurora: 382, Azir: 124, Bard: 909, Belveth: 715, Blitzcrank: 173, Brand: 100, Braum: 388, Briar: 1505, Caitlyn: 181, Camille: 561, Cassiopeia: 476, Chogath: 434, Corki: 210, Darius: 725, Diana: 159, DrMundo: 883, Draven: 274, Ekko: 507, Elise: 262, Evelynn: 408, Ezreal: 255, Fiddlesticks: 570, Fiora: 929, Fizz: 97, Galio: 340, Gangplank: 445, Garen: 200, Gnar: 285, Gragas: 689, Graves: 417, Gwen: 793, Hecarim: 968, Heimerdinger: 133, Hwei: 106, Illaoi: 887, Irelia: 595, Ivern: 413, Janna: 1205, JarvanIV: 326, Jax: 399, Jayce: 170, Jhin: 178, Jinx: 182, KSante: 392, Kaisa: 171, Kalista: 315, Karma: 436, Karthus: 44, Kassadin: 349, Katarina: 388, Kayle: 594, Kayn: 646, Kennen: 102, Khazix: 354, Kindred: 708, KogMaw: 177, Leblanc: 159, LeeSin: 512, Leona: 379, Lillia: 544, Lissandra: 207, Locke: 499, Lucian: 217, Lulu: 573, Lux: 122, Malphite: 150, Malzahar: 92, Maokai: 1092, MasterYi: 351, Mel: 171, Milio: 954, MissFortune: 136, MonkeyKing: 430, Mordekaiser: 673, Morgana: 285, Naafiri: 345, Nami: 1305, Nasus: 579, Nautilus: 394, Neeko: 110, Nidalee: 618, Nilah: 488, Nocturne: 240, Nunu: 724, Olaf: 726, Orianna: 147, Ornn: 394, Pantheon: 379, Poppy: 347, Pyke: 577, Qiyana: 197, Quinn: 152, Rakan: 531, Rammus: 324, RekSai: 1291, Rell: 376, Renata: 375, Renekton: 837, Rengar: 395, Riven: 476, Rumble: 167, Ryze: 541, Samira: 441, Sejuani: 332, Senna: 766, Seraphine: 298, Sett: 302, Shaco: 125, Shen: 372, Shyvana: 466, Singed: 495, Sion: 458, Sivir: 294, Skarner: 249, Smolder: 261, Sona: 1654, Soraka: 2750, Swain: 1374, Sylas: 1004, Syndra: 155, TahmKench: 1446, Taliyah: 98, Talon: 205, Taric: 1561, Teemo: 104, Thresh: 289, Tristana: 255, Trundle: 1184, Tryndamere: 741, TwistedFate: 121, Twitch: 182, Udyr: 312, Urgot: 215, Varus: 164, Vayne: 251, Veigar: 126, Velkoz: 101, Vex: 105, Vi: 285, Viego: 610, Viktor: 148, Vladimir: 1913, Volibear: 470, Warwick: 1191, Xayah: 327, Xerath: 97, XinZhao: 1425, Yasuo: 368, Yone: 316, Yorick: 805, Yunara: 392, Yuumi: 721, Zaahen: 978, Zac: 2030, Zed: 181, Zeri: 314, Ziggs: 103, Zilean: 511, Zoe: 118, Zyra: 147 } };
 
+  // src/data/cc-profile.json
+  var cc_profile_default = { note: "Median seconds of crowd control on enemy champions per minute (timeCCingOthers) per champion, owner archive (1342 games of 8+ min, champions with 20+ games); CCs a lot at or above cut, the 80th percentile of champions. research/generalizations/cc_profile.py.", cut: 2.68, champions: { Aatrox: 1.37, Ahri: 1.49, Akali: 0.12, Akshan: 0, Alistar: 4, Ambessa: 0.75, Amumu: 2.78, Anivia: 3.31, Annie: 2.27, Aphelios: 0.81, Ashe: 2.61, AurelionSol: 1.42, Aurora: 0.62, Azir: 0.78, Bard: 3.07, Belveth: 1.3, Blitzcrank: 3.18, Brand: 1.45, Braum: 2.89, Briar: 2.03, Caitlyn: 1.42, Camille: 1.48, Cassiopeia: 2.26, Chogath: 5.38, Corki: 0, Darius: 1.57, Diana: 0.54, DrMundo: 0.86, Draven: 0.59, Ekko: 1.74, Elise: 1.48, Evelynn: 0.69, Ezreal: 0, Fiddlesticks: 3.17, Fiora: 0.6, Fizz: 0.75, Galio: 3.34, Gangplank: 0.69, Garen: 2.05, Gnar: 1.87, Gragas: 2.78, Graves: 1.29, Gwen: 0.37, Hecarim: 1.23, Heimerdinger: 1.8, Hwei: 2.15, Illaoi: 0.19, Irelia: 1.2, Ivern: 3.24, Janna: 3.15, JarvanIV: 2.09, Jax: 1.4, Jayce: 0.66, Jhin: 1.77, Jinx: 1.21, KSante: 2.56, Kaisa: 0, Kalista: 0.54, Karma: 1.58, Karthus: 1.52, Kassadin: 0.41, Katarina: 0.06, Kayle: 0.33, Kayn: 1.16, Kennen: 1.53, Khazix: 0.74, Kindred: 0.17, KogMaw: 0.73, Leblanc: 0.64, LeeSin: 1.18, Leona: 3.42, Lillia: 1.71, Lissandra: 3.85, Locke: 0.83, Lucian: 0, Lulu: 2.68, Lux: 3.78, Malphite: 1.94, Malzahar: 3.94, Maokai: 4.86, MasterYi: 0, Mel: 2.55, Milio: 1.64, MissFortune: 0.81, MonkeyKing: 0.79, Mordekaiser: 1.02, Morgana: 3.74, Naafiri: 0.03, Nami: 2.58, Nasus: 1.07, Nautilus: 5.48, Neeko: 2.85, Nidalee: 0, Nilah: 0.59, Nocturne: 7.53, Nunu: 2.31, Olaf: 0.92, Orianna: 1.74, Ornn: 2.32, Pantheon: 1.61, Poppy: 2.69, Pyke: 2.22, Qiyana: 1.13, Quinn: 1.64, Rakan: 3.18, Rammus: 2.66, RekSai: 2.24, Rell: 2.78, Renata: 1.7, Renekton: 1.19, Rengar: 0.48, Riven: 2.19, Rumble: 1.08, Ryze: 1.43, Samira: 0.08, Sejuani: 1.86, Senna: 1.96, Seraphine: 2.69, Sett: 1.62, Shaco: 1.75, Shen: 2.53, Shyvana: 0.71, Singed: 3.34, Sion: 2.46, Sivir: 0, Skarner: 2.77, Smolder: 0.69, Sona: 1.11, Soraka: 3.56, Swain: 3.24, Sylas: 1.49, Syndra: 3.22, TahmKench: 2.06, Taliyah: 2.84, Talon: 0.29, Taric: 2.2, Teemo: 2.85, Thresh: 2.95, Tristana: 0.21, Trundle: 2.58, Tryndamere: 1.21, TwistedFate: 1.65, Twitch: 0.56, Udyr: 2.4, Urgot: 1.61, Varus: 1.53, Vayne: 0.49, Veigar: 2.03, Velkoz: 2.04, Vex: 2.28, Vi: 1.9, Viego: 1.05, Viktor: 2.3, Vladimir: 0.38, Volibear: 1.62, Warwick: 1.84, Xayah: 0.97, Xerath: 1.82, XinZhao: 1.87, Yasuo: 1.37, Yone: 1.44, Yorick: 0.66, Yunara: 0.49, Yuumi: 1.32, Zaahen: 1.78, Zac: 2.97, Zed: 0.39, Zeri: 0.25, Ziggs: 1.42, Zilean: 1.79, Zoe: 2.05, Zyra: 3.14 } };
+
+  // src/data/shield-profile.json
+  var shield_profile_default = { note: "Shield per fight in the simulator (own shields absorbed + shields put on allies), each champion's most-played build and augments, default Mayhem teamfight, 300 trials; shields a lot at or above cut (80th percentile). simGaps: a shield in the kit (wiki ability tags) the simulator doesn't produce yet: left out, so they count by class (Enchanter). Match data has no shield stat. research/generalizations/shield_profile.py", cut: 817, simGaps: ["Akshan", "Blitzcrank", "Camille", "Lucian", "Lulu", "Malphite", "Poppy", "Rakan", "Shen", "Vi"], champions: { Aatrox: 0, Ahri: 0, Akali: 0, Alistar: 0, Ambessa: 543, Amumu: 0, Anivia: 0, Annie: 1217, Aphelios: 367, Ashe: 0, AurelionSol: 1761, Aurora: 0, Azir: 406, Bard: 0, Belveth: 0, Brand: 0, Braum: 0, Briar: 0, Caitlyn: 0, Cassiopeia: 0, Chogath: 0, Corki: 549, Darius: 0, Diana: 397, DrMundo: 0, Draven: 335, Ekko: 506, Elise: 0, Evelynn: 0, Ezreal: 0, Fiddlesticks: 0, Fiora: 0, Fizz: 0, Galio: 3023, Gangplank: 0, Garen: 45, Gnar: 1163, Gragas: 0, Graves: 360, Gwen: 0, Hecarim: 0, Heimerdinger: 0, Hwei: 35, Illaoi: 0, Irelia: 0, Ivern: 12728, Janna: 3898, JarvanIV: 395, Jax: 0, Jayce: 0, Jhin: 0, Jinx: 0, KSante: 4029, Kaisa: 0, Kalista: 0, Karma: 4975, Karthus: 0, Kassadin: 3234, Katarina: 0, Kayle: 0, Kayn: 0, Kennen: 0, Khazix: 0, Kindred: 0, Kled: 2153, KogMaw: 0, Leblanc: 0, LeeSin: 1434, Leona: 0, Lillia: 0, Lissandra: 0, Locke: 0, Lux: 1061, Malzahar: 0, Maokai: 0, MasterYi: 0, Mel: 1379, Milio: 3697, MissFortune: 0, MonkeyKing: 0, Mordekaiser: 2441, Morgana: 1741, Naafiri: 906, Nami: 0, Nasus: 0, Nautilus: 2891, Neeko: 0, Nidalee: 0, Nilah: 452, Nocturne: 0, Nunu: 301, Olaf: 1469, Orianna: 3771, Ornn: 0, Pantheon: 0, Pyke: 0, Qiyana: 0, Quinn: 0, Rammus: 0, RekSai: 0, Rell: 1322, Renata: 2638, Renekton: 282, Rengar: 0, Riven: 3949, Rumble: 180, Ryze: 1022, Samira: 397, Sejuani: 0, Senna: 143, Seraphine: 96, Sett: 3224, Shaco: 0, Shyvana: 1493, Singed: 0, Sion: 1046, Sivir: 0, Skarner: 1428, Smolder: 0, Sona: 1172, Soraka: 0, Swain: 0, Sylas: 41, Syndra: 0, TahmKench: 1975, Taliyah: 0, Talon: 0, Taric: 1833, Teemo: 0, Thresh: 706, Tristana: 0, Trundle: 0, Tryndamere: 0, TwistedFate: 0, Twitch: 0, Udyr: 429, Urgot: 1986, Varus: 0, Vayne: 0, Veigar: 0, Velkoz: 0, Vex: 498, Viego: 179, Viktor: 693, Vladimir: 0, Volibear: 817, Warwick: 0, Xayah: 0, Xerath: 0, XinZhao: 0, Yasuo: 2153, Yone: 1898, Yorick: 0, Yunara: 0, Yuumi: 2791, Zaahen: 0, Zac: 0, Zed: 0, Zeri: 0, Ziggs: 0, Zilean: 0, Zoe: 0, Zyra: 0 } };
+
   // src/data/dctc-strength.json
   var dctc_strength_default = {
     note: "Don't Change the Channel: simulator shield per fight (usual build, 5 enemies, seeds 7-10) and AramHex win vs the champion's average. strong = 1,000+ shield per fight and real games not leaning against (>= 0 pts). research/augment-interactions/dctc_strength.py",
@@ -37007,7 +37018,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
   };
 
   // src/data/item-buy-slot.json
-  var item_buy_slot_default = { _about: "Median legendary slot (1st to 6th) buyers first buy each item in, all champions, items with 30+ buyers (from data/estimates/item_slots.json: the purchase timelines of all ten players in the owner's archived Mayhem games (1,241 games, 12,410 player rows, 2026-01-18 to 2026-11-27)). Read by the build engine to place a swap in the path (swapsInPath).", items: { "2065": 4, "2501": 3, "2502": 3, "2503": 1, "2504": 3, "2510": 2, "2512": 3, "2517": 4, "2522": 3, "2523": 3, "2524": 3, "2525": 4, "2526": 2, "3003": 3, "3004": 2, "3008": 2, "3031": 3, "3032": 1, "3033": 4, "3036": 4, "3039": 4, "3046": 3, "3053": 4, "3065": 3, "3068": 2, "3071": 3, "3072": 4, "3073": 3, "3074": 2, "3075": 4, "3078": 1, "3083": 3, "3084": 1, "3085": 2, "3087": 1, "3089": 3, "3091": 4, "3094": 3, "3100": 2, "3102": 5, "3107": 4, "3109": 4, "3110": 4, "3115": 2, "3116": 3, "3118": 1, "3119": 2, "3124": 3, "3135": 5, "3137": 5, "3139": 5, "3142": 4, "3143": 4, "3146": 3, "3152": 2, "3153": 3, "3156": 5, "3157": 3, "3161": 3, "3165": 5, "3190": 4, "3222": 4, "3302": 4, "3430": 3, "3504": 3, "3508": 1, "3742": 4, "3748": 3, "3814": 4, "4005": 2, "4011": 2, "4401": 4, "4628": 3, "4629": 4, "4633": 3, "4645": 3, "4646": 3, "6333": 3, "6609": 5, "6610": 2, "6616": 4, "6617": 1, "6620": 3, "6621": 5, "6631": 1, "6653": 2, "6655": 1, "6657": 1, "6662": 2, "6664": 3, "6665": 4, "6672": 2, "6673": 3, "6675": 3, "6676": 2, "6692": 2, "6694": 4, "6695": 4, "6696": 3, "6697": 1, "6698": 3, "6699": 3, "8010": 4, "8020": 4 } };
+  var item_buy_slot_default = { _about: "Median legendary slot (1st to 6th) buyers first buy each item in, all champions, items with 30+ buyers (from data/estimates/item_slots.json: the purchase timelines of all ten players in the owner's archived Mayhem games (1,241 games, 12,410 player rows, 2026-01-18 to 2026-11-27)). champions: a champion's own median where its own players bought the item 30+ times and it differs. Read by the build engine to place a swap in the path (swapsInPath).", items: { "2065": 4, "2501": 3, "2502": 3, "2503": 1, "2504": 3, "2510": 2, "2512": 3, "2517": 4, "2522": 3, "2523": 3, "2524": 3, "2525": 4, "2526": 2, "3003": 3, "3004": 2, "3008": 2, "3031": 3, "3032": 1, "3033": 4, "3036": 4, "3039": 4, "3046": 3, "3053": 4, "3065": 3, "3068": 2, "3071": 3, "3072": 4, "3073": 3, "3074": 2, "3075": 4, "3078": 1, "3083": 3, "3084": 1, "3085": 2, "3087": 1, "3089": 3, "3091": 4, "3094": 3, "3100": 2, "3102": 5, "3107": 4, "3109": 4, "3110": 4, "3115": 2, "3116": 3, "3118": 1, "3119": 2, "3124": 3, "3135": 5, "3137": 5, "3139": 5, "3142": 4, "3143": 4, "3146": 3, "3152": 2, "3153": 3, "3156": 5, "3157": 3, "3161": 3, "3165": 5, "3190": 4, "3222": 4, "3302": 4, "3430": 3, "3504": 3, "3508": 1, "3742": 4, "3748": 3, "3814": 4, "4005": 2, "4011": 2, "4401": 4, "4628": 3, "4629": 4, "4633": 3, "4645": 3, "4646": 3, "6333": 3, "6609": 5, "6610": 2, "6616": 4, "6617": 1, "6620": 3, "6621": 5, "6631": 1, "6653": 2, "6655": 1, "6657": 1, "6662": 2, "6664": 3, "6665": 4, "6672": 2, "6673": 3, "6675": 3, "6676": 2, "6692": 2, "6694": 4, "6695": 4, "6696": 3, "6697": 1, "6698": 3, "6699": 3, "8010": 4, "8020": 4 }, champions: { galio: { "6664": 2 }, twistedfate: { "3089": 4, "3094": 2, "4645": 4 }, leblanc: { "4645": 2, "4646": 2 }, vladimir: { "4629": 2, "4633": 2 }, kayle: { "3115": 1, "3124": 2, "3153": 2 }, masteryi: { "3153": 2, "6676": 1 }, ryze: { "3003": 2, "3089": 4 }, sion: { "2502": 2, "3083": 2 }, sivir: { "3031": 2, "6675": 2 }, soraka: { "6621": 4 }, teemo: { "3089": 4 }, tristana: { "3031": 2, "3153": 4, "6675": 2 }, missfortune: { "3031": 2, "6676": 1 }, ashe: { "3153": 2, "6672": 3 }, morgana: { "3089": 4 }, zilean: { "3003": 2, "3089": 4 }, singed: { "4633": 4 }, twitch: { "3153": 4, "6676": 1 }, karthus: { "2503": 2 }, chogath: { "3083": 2 }, drmundo: { "2501": 4, "3083": 2 }, sona: { "6621": 4 }, kassadin: { "3003": 2, "3118": 3 }, irelia: { "3153": 1 }, janna: { "6621": 4 }, veigar: { "3003": 2 }, trundle: { "4005": 1 }, swain: { "3116": 2, "6653": 3 }, caitlyn: { "2523": 2, "3031": 2, "3036": 3, "6676": 1 }, malphite: { "3075": 3, "4646": 2 }, katarina: { "3124": 4, "3146": 1, "3153": 2, "6672": 1 }, maokai: { "3119": 3 }, elise: { "3089": 2 }, monkeyking: { "6610": 1 }, brand: { "3089": 4, "3165": 4, "4645": 4 }, vayne: { "3031": 2, "3091": 3, "3124": 2, "3153": 1, "3302": 3 }, rumble: { "3089": 4, "6653": 1 }, heimerdinger: { "3089": 4, "3116": 2 }, nidalee: { "4646": 2 }, pantheon: { "6610": 1 }, mordekaiser: { "3116": 2, "4633": 1 }, akali: { "3146": 1, "4645": 2 }, garen: { "3046": 2 }, leona: { "3075": 3 }, malzahar: { "3089": 4 }, riven: { "6696": 1 }, kogmaw: { "3124": 2, "3153": 1 }, shen: { "2502": 2, "6664": 2 }, xerath: { "4645": 2 }, ahri: { "3157": 4 }, graves: { "3031": 2, "6676": 1 }, fizz: { "3089": 4 }, volibear: { "3065": 4 }, varus: { "3124": 2, "6676": 1 }, nautilus: { "2502": 2, "3075": 3, "3083": 4 }, viktor: { "4645": 2 }, fiora: { "3074": 1 }, draven: { "3031": 2, "3036": 3, "6676": 1 }, hecarim: { "3161": 1, "6333": 4 }, darius: { "3053": 3, "6610": 1 }, jayce: { "6694": 3, "6695": 3 }, aurelionsol: { "3089": 4, "3116": 2, "4645": 4, "6653": 3 }, kaisa: { "3089": 4, "3115": 3, "3124": 2, "3153": 4, "6672": 1 }, seraphine: { "3116": 2, "6653": 3 }, zac: { "3065": 2 }, yasuo: { "3031": 2, "3153": 2, "6333": 4 }, velkoz: { "4645": 2 }, taliyah: { "3089": 4 }, akshan: { "3031": 2, "6676": 1 }, belveth: { "3153": 2 }, jhin: { "3031": 2, "3072": 5, "6676": 1 }, kindred: { "3031": 2 }, zeri: { "3072": 5 }, jinx: { "3031": 2, "3153": 4, "6676": 1 }, tahmkench: { "2502": 2, "3083": 2 }, briar: { "6610": 1 }, senna: { "6676": 1 }, lucian: { "6676": 1 }, zed: { "6676": 3, "6696": 2 }, ekko: { "2510": 1 }, qiyana: { "3004": 3 }, aatrox: { "6610": 1 }, nami: { "6621": 4 }, azir: { "3115": 1 }, samira: { "3031": 2, "3036": 3, "6676": 1 }, thresh: { "3083": 2 }, kalista: { "3085": 3, "3124": 2, "3153": 1 }, xayah: { "3031": 2, "6675": 2 }, sylas: { "4633": 2 }, aphelios: { "3031": 2, "6676": 1 }, rell: { "2502": 2 }, pyke: { "6696": 2, "6699": 4 }, yone: { "3031": 2, "3153": 1 }, mel: { "3135": 4 }, yunara: { "3072": 5, "6672": 1 }, locke: { "3100": 1, "4645": 2 }, sett: { "2501": 2 }, lillia: { "3089": 4 }, gwen: { "2510": 1, "3089": 4, "4645": 4 }, zaahen: { "6610": 1 } } };
 
   // src/data/core-strictness.json
   var core_strictness_default = { about: `How demanding each champion's core is (Nico 2026-11-25: "Irelia only wants BotRK, Aphelios has a more demanding
@@ -37023,7 +37034,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/data/enemy-answers.json
   var enemy_answers_default = {
-    about: `enemyAnswers (Nico 2026-12-11: items that pay off vs one kind of enemy team go in game, not on the card; "should we do this for all items?"). Per champion: [item, situation, card item it takes the place of]. Every legendary the champion's own players hold in 0.5%+ of games (1,000+ games), not on its card, whose same-role buyers face that enemy more than their champion usually does (research/rare-items/circumstances.py: magic share z 3+ and +3 pts, marksmen or tanks z 3+), not augment-driven; it takes the place of the weakest card item within one buy slot when real games (augment-free) don't clearly put that card item ahead, and the calibrated simulator puts it +0.5 pts or more ahead vs five mages / marksmen / tanks real games don't put it behind the card item (data first, Nico 2026-12-11), and either 0.5 more than vs usual enemies or real games clearly ahead overall (research/rare-items/all_answers.py).`,
+    about: `enemyAnswers (Nico 2026-12-11: items that pay off vs one kind of enemy team go in game, not on the card; "should we do this for all items?"). Per champion: [item, situation, card item it takes the place of]. Every legendary the champion's own players hold in 0.5%+ of games (1,000+ games), not on its card, whose buyers of the same measured style (Tank: most of the champion's players finish a defensive build; else AP or AD by their real magic damage share) face that enemy more than their champion usually does, enemy tanks and marksmen judged by what they built (Riot's tag only before a first legendary; Nico 2026-12-11, no class generalizations) (research/rare-items/circumstances.py: magic share z 3+ and +3 pts, marksmen or tanks z 3+), not augment-driven; it takes the place of the weakest card item within one buy slot when real games (augment-free) don't clearly put that card item ahead, and the calibrated simulator puts it +0.5 pts or more ahead vs five mages / marksmen / tanks real games don't put it behind the card item (data first, Nico 2026-12-11), and either 0.5 more than vs usual enemies or real games clearly ahead overall (research/rare-items/all_answers.py).`,
     champions: {
       aatrox: [
         [
@@ -37070,6 +37081,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           6333
         ]
       ],
+      amumu: [
+        [
+          6664,
+          "Vs magic damage",
+          3068
+        ]
+      ],
       aphelios: [
         [
           2504,
@@ -37106,6 +37124,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           3143,
           "Vs auto attacks",
           2504
+        ],
+        [
+          4401,
+          "Vs magic damage",
+          2504
         ]
       ],
       briar: [
@@ -37137,6 +37160,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           4401,
           "Vs magic damage",
           2504
+        ],
+        [
+          6664,
+          "Vs magic damage",
+          2504
         ]
       ],
       corki: [
@@ -37149,6 +37177,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           3143,
           "Vs auto attacks",
           3031
+        ]
+      ],
+      diana: [
+        [
+          6653,
+          "Vs high health",
+          4646
         ]
       ],
       drmundo: [
@@ -37165,13 +37200,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           4645
         ]
       ],
-      fiddlesticks: [
-        [
-          3135,
-          "Vs high health",
-          3089
-        ]
-      ],
       fiora: [
         [
           3153,
@@ -37184,13 +37212,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           3102,
           "Vs magic damage",
           3089
-        ]
-      ],
-      galio: [
-        [
-          4401,
-          "Vs magic damage",
-          6665
         ]
       ],
       gnar: [
@@ -37217,11 +37238,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       illaoi: [
         [
           3036,
-          "Vs high health",
-          6665
-        ],
-        [
-          3071,
           "Vs high health",
           6665
         ],
@@ -37298,6 +37314,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           3102,
           "Vs magic damage",
           3302
+        ],
+        [
+          6653,
+          "Vs high health",
+          6672
         ]
       ],
       leblanc: [
@@ -37342,6 +37363,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       ],
       maokai: [
         [
+          3143,
+          "Vs auto attacks",
+          6665
+        ],
+        [
           4401,
           "Vs magic damage",
           6665
@@ -37354,6 +37380,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           3135
         ]
       ],
+      mordekaiser: [
+        [
+          6653,
+          "Vs high health",
+          3083
+        ]
+      ],
       nasus: [
         [
           3036,
@@ -37362,6 +37395,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         ]
       ],
       nautilus: [
+        [
+          3143,
+          "Vs auto attacks",
+          6665
+        ],
         [
           4401,
           "Vs magic damage",
@@ -37411,18 +37449,18 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           3157
         ]
       ],
-      ornn: [
-        [
-          4401,
-          "Vs magic damage",
-          2502
-        ]
-      ],
       pantheon: [
         [
           3036,
           "Vs high health",
           3071
+        ]
+      ],
+      poppy: [
+        [
+          4401,
+          "Vs magic damage",
+          6665
         ]
       ],
       qiyana: [
@@ -37498,6 +37536,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       ],
       sejuani: [
         [
+          3143,
+          "Vs auto attacks",
+          3075
+        ],
+        [
           4401,
           "Vs magic damage",
           3075
@@ -37510,6 +37553,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           3075
         ]
       ],
+      sion: [
+        [
+          4401,
+          "Vs magic damage",
+          6664
+        ]
+      ],
       sivir: [
         [
           2504,
@@ -37519,8 +37569,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       ],
       skarner: [
         [
-          4401,
-          "Vs magic damage",
+          3143,
+          "Vs auto attacks",
           6665
         ]
       ],
@@ -37673,6 +37723,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           3036
         ]
       ],
+      zed: [
+        [
+          3036,
+          "Vs high health",
+          6699
+        ]
+      ],
       zeri: [
         [
           2504,
@@ -37695,7 +37752,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.104";
+  var BUY_SLOT_OWN = item_buy_slot_default.champions ?? {};
+  var ENGINE_VERSION = "1.4.108";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -37713,7 +37771,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     seenAugments: { source: "game data", on: true, why: "Wiki: an augment shown once is never offered again that game." },
     rerollOnce: { source: "game data", on: true, why: "Wiki: each card can be rerolled once." },
     hpCounters: { source: "data", on: true, why: `Lord Dominik's Regards and Liandry's Torment are real swaps against a high-health enemy team ("Vs high health": the team's health from champions, levels and held items at least the breakpoints cut over a typical team's, 1.097); Blade of the Ruined King lights as an option only. Mechanism test on the archive (research/counter-items/hp_counter_test.py, 1,240 games, all ten players): the buyer's share of the team's takedowns in the 5 minutes after the purchase, minus matched buyers of something else, against teams over the cut vs under a typical team: Lord Dominik's +5.4 pts [+1.7, +9.1], Liandry's +2.7 [+0.5, +5.1], placebos (the 5 minutes before) +1.5 and +0.4, Infinity Edge as a control +0.4 [-1.9, +2.9]. Blade of the Ruined King +2.1 [-1.0, +5.1] is not clear, though players buy it when the enemy has more health (within each slot z +1.3 to +2.7, pooled +4.3). Nico 2026-12-04: Zeri 'BT usually, BotRK when enemy max health justifies it'. A champion with no %-health item filed as situational gets its own players' most bought proven one (Liandry's or Lord Dominik's, 1,000+ games), as armorVsMarksmen does: Nico's Lux game 2026-12-06 (4 tanky enemies, health 23-37% over a typical team all game) never offered Liandry's, which is in 185k Lux games; simulator against that team: Liandry's in Blackfire's slot +28% damage per fight (+7.5% against usual enemies).` },
-    provenCounters: { source: "data", on: true, why: "Mechanism tests: MR items, Kaenic, Spirit Visage, Mercury's vs magic-heavy teams (the effect is clearly larger from 60-65% magic up, so 65% holds); armor vs 2+ marksmen." },
+    provenCounters: { source: "data", on: true, why: "Mechanism tests: MR items, Kaenic, Spirit Visage, Mercury's vs magic-heavy teams (the effect is clearly larger from 60-65% magic up, so 65% holds); armor vs 2+ enemies who fight with auto attacks, counted by what they built (attackerCount: mostly attack-speed or crit legendaries, the Marksman class only before their first; Nico 2026-12-11, no class generalizations; armor works as well on those teams: research/generalizations/armor_vs_attackers.py)." },
     bootsTradeoff: { source: "assumption", on: true, why: "Mercury's Treads and Plated Steelcaps are proven counters (they cut the damage taken of their type), but that says nothing about the boots they replace. Where the simulator has the champion losing 1%+ damage per fight when they replace its own boots even against a whole team of the damage type they answer (five mages, five marksmen; research/counter-items/boots_tradeoff.py, level 11, its first two legendaries), they stay an option under the path, not a swap (Nico 2026-12-04: 'merc treads or steel caps ... on champs that poke or deal damage. Not sure if damage/omnivamp tradeoff is worth it'). 114 champions measured: every Sorcerer's Shoes champion but one loses (median -5.4% with Mercury's, -3.3% with Steelcaps: Xerath, Ziggs, Viktor...), while Gluttonous Greaves, Swiftness and Ionian champions mostly gain (fighters +4.9% with Mercury's). 1% is the gap at which the simulator orders a champion's items as real games do (upgrade_timing FLOOR). Nico approved simulator breakpoints for item choices 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine'). Estimated." },
     mercuryVsMagic: { source: "data", on: true, why: "Mercury's Treads is a Vs magic damage option for every champion whose build has boots (it passed the mechanism test, -5 +- 2 pts magic share, but no champion listed it, so the proven swap never fired; real replay 2026-11-28). Takes the boots' place; never when other boots are owned." },
     armorVsMarksmen: { source: "data", on: true, why: "Vs 2+ marksmen, a champion with no armor item filed as situational gets its own players' first armor legendary from its build lists (armor passed the mechanism test vs 2+ marksmen, any armor item; real replay 2026-11-28: 610 lit moments had one in those lists, unoffered)." },
@@ -37795,8 +37853,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     converterLater: { source: "data", on: true, why: "A converter's item that its holders build far more (build pull past the pairFdr build bar) but not earlier (early pull under the early bar) joins the path right after the core instead of in it: only on AP champions (Nico's question was for them; Blade of the Ruined King on AD champions keeps the early test and converterTiming) and only for on-hit converters (Ethereal Weapon, Double Tap; Juiced's Manamune, No Mana, No Problem's Archangel's and Big Shot's Infinity Edge keep the early test, since Nico's call was about Lich Bane), only an item of the champion's own damage type (not one a conversion makes fit, so ADAPt's Manamune stays off mages), with kitFit and tankConverter, and only where the simulator has no converterTiming row (its slot decides there). Lean-in augments (Lich Brain -> Riftmaker) keep the early test (Nico 2026-11-28: no item enters the path unless it improves the build at that point). Ethereal Weapon -> Lich Bane: build z 15.9, early z 2.6 (bar 2.9), so AP champions such as Lux, Hwei and Zilean take it after the core. Nico 2026-11-29: 'For AP, lich bane', then chose 'After the core'." },
     kitFit: { source: "data", on: true, why: "An item an augment adds (augmentRush, converterItems, leanIn, augment swaps) must fit the champion: one its own builds list (any style, later slots), or of a damage type its players build (typeShare at least TYPE_MIN; with ADAPt or EscAPADe, which convert one type into the other, either type). An item with no damage type (tank, support) only from its own builds or a confirmed pair most holders follow and the augment moves by 20+ pts (augment-items, rate 50%+: Steel Your Heart -> Heartsteel); a typed item from such a pair still needs its type (Dual Wield -> Blade of the Ruined King stays off Orianna, 0.6% AD), and never a Tear item (built from Tear of the Goddess, stacks with mana spent) on a champion without mana (even one its builds list), a crit item only for a champion whose players build crit (critShare at least TYPE_MIN) or with a crit augment (or, for a crit item that applies on-hit, Runaan's bolts, one whose players build on-hit: Nico 2026-11-29), and another mana item only when its own builds list it (Malignance: 40% of Kennen's and 34% of Rumble's builds). Nico 2026-11-28: items must fit the kit. Replay of every archived moment (2026-11-28): Rejuvenation put Unending Despair on Jinx (AD holders build it no more than other AD players: 1 of 35 vs 93 of 5,233), Ravenous Bind put Spirit Visage on Zilean and Brand (206), No Mana, No Problem and ADAPt put Tear items on Katarina, Zac and Rumble. Never a ranged-only item (shop text 'Ranged attacks...': Runaan's Hurricane) on a melee champion (Data Dragon base attack range 325 or less) unless its own builds list it (replay 2026-11-28: Double Tap -> Runaan's on Gangplank, Briar, Master Yi)." },
     leanIn: { source: "kit rule", on: true, why: "Augments whose own number grows with a stat (Lich Brain: AP from bonus health; Armored Impact, Porcupine, Courage of the Colossus, Ravenous Bind, Rejuvenation, Sap Magic) put the item their holders build most that gives that stat into the core, preferring one that also gives the champion's damage type (Lich Brain on a mage: Riftmaker). Pairs where archive players following an augment's pull did clearly worse (damage share or win below zero by 3 SE: tested only on champions that normally build the item, so it isn't forcing it on champions that can't use it: Dual Wield -> Blade of the Ruined King, Magic Missile -> Shadowflame; a loss on win rate alone needs 20+ matched holders, which cleared Critical Healing -> Moonstone) lose the augment's push, only vs 0-1 enemy frontliners where the loss isn't seen vs 2+ (BotRK is best vs high health, Nico 2026-11-24); the item stays wherever the champion's own build has it. Nico 2026-11-24 (kit rules on unless data contradicts); data/estimates/augment_lean_in.py, 645 pair tests: only All For You -> Moonstone Renewer passes 3 SE as a measured gain." },
-    ccCounters: { source: "kit rule", on: true, why: "3+ enemies built to lock you down (Catcher/Vanguard) light up tenacity and cleanse items (Mercury's Treads, Quicksilver Sash, Mercurial Scimitar, Silvermere Dawn) as a swap. Nico 2026-11-20: Mayhem has more CC than SR; 2026-11-24 approved enemy-aware swaps when damage mix or CC clearly calls for it. Untestable so far (match data has no CC-received stat; 3+ engage -> QSS had 5 buyers), so estimated." },
-    vowPartner: { source: "kit rule", on: true, why: "Knight's Vow heals its owner for 12% of the damage the pledged (Worthy) ally deals to champions (item text, Data Dragon 16.23), so on a frontliner or enchanter, with 2+ enemy frontliners (Warden/Vanguard/Juggernaut) and an ally who deals more than a fifth of a team's damage on average (101.qq.com Mayhem stats), it lights up as a swap: pledge to the ally who deals the most (Nico 2026-11-30: no champion lists; this replaced a hand list of max-health kits with a marksman fallback). Archive, within champion: each enemy frontliner adds +1.1 +- 0.3 pts of team damage share for max-health kits and +0.7 +- 0.2 for marksmen (assassins -0.8, artillery -0.7), so the heal grows with exactly that matchup. The heal itself isn't measured (estimated). Nico 2026-11-24 asked for unconventional mechanism ideas; his example (Knight's Vow on the max-health champion itself) doesn't work: the item heals its owner from the ally's damage, not the damage dealer." },
+    ccCounters: { source: "kit rule", on: true, why: "3+ enemies whose champion crowd-controls a lot light up tenacity and cleanse items (Mercury's Treads, Quicksilver Sash, Mercurial Scimitar, Silvermere Dawn) as a swap. Nico 2026-11-20: Mayhem has more CC than SR; 2026-11-24 approved enemy-aware swaps when damage mix or CC clearly calls for it. Untestable so far (match data has no CC-received stat; 3+ engage -> QSS had 5 buyers), so estimated. Who counts is measured, not Riot's class (Nico 2026-12-11: 'make sure generalizations aren't being made like champ classes'): the champion's median seconds of CC on enemy champions per minute in the owner archive (timeCCingOthers) in the top fifth of champions (2.68+, web/src/data/cc-profile.json); a champion with too few archive games counts by class (Catcher/Vanguard) until it has them. Archive team-games (research/generalizations/class_triggers.py): 3+ such enemies fire in 4.4% of games and those teams deal +5.3 s/min more CC than the rest, against 1.8% and +3.5 for the class count." },
+    vowPartner: { source: "kit rule", on: true, why: "Knight's Vow heals its owner for 12% of the damage the pledged (Worthy) ally deals to champions (item text, Data Dragon 16.23), so on a frontliner or enchanter, with 2+ enemy frontliners and an ally who deals more than a fifth of a team's damage on average (101.qq.com Mayhem stats), it lights up as a swap: pledge to the ally who deals the most (Nico 2026-11-30: no champion lists; this replaced a hand list of max-health kits with a marksman fallback). Archive, within champion: each enemy frontliner adds +1.1 +- 0.3 pts of team damage share for max-health kits and +0.7 +- 0.2 for marksmen (assassins -0.8, artillery -0.7), so the heal grows with exactly that matchup. The heal itself isn't measured (estimated). Nico 2026-11-24 asked for unconventional mechanism ideas; his example (Knight's Vow on the max-health champion itself) doesn't work: the item heals its owner from the ally's damage, not the damage dealer. Frontliners and the owner are judged by what they built (Nico 2026-12-11: no class generalizations): at least half of their finished legendaries carry no damage stat (defensiveBuild); the owner also counts with 2+ heal-and-shield items on the path; before a first legendary, the class (Warden/Vanguard/Juggernaut; owner also Enchanter/Catcher) stands in. The same item split re-measured on the archive leaves the frontline-dependent augment blocks unchanged (data/estimates/augment_lean_in.py)." },
     headlinerItems: { source: "kit rule", on: true, why: "La Ilusion (a dying ally drops a candle that shields whoever picks it up) lights the champion's own 'Vs shields' item; Cafe Cuties (health relics heal 20% more missing health) lights its 'Vs healing' item. Pointers only (hover), never a swap: anti-heal and anti-shield items showed no clear effect in normal games, and these headliners leave no trace in match data to test (research/headliners). Nico's ideas 2026-11-24; estimated, used once the app knows the headliner." },
     mustCore: { source: "data", on: true, why: "A core item most of the champion's players still hold at game end (50%+, AramHex 16.22-16.23, the same bar as 'built by most players') is a must-have: augment rushes, converters and lean-in items take a flexible core place instead, or go right after the core when every core item is a must-have (Aphelios: Collector, Infinity Edge, LDR; Irelia: Blade of the Ruined King and Death's Dance). Nico 2026-11-25: some champions need one item, others a demanding core. Hold rates are behavior, not proof of value." },
     breakpoints: { source: "kit rule", on: true, why: "Penetration and %-health items (Lord Dominik's, Mortal Reminder, Serylda's, Black Cleaver, Void Staff, Cryptbloom; Blade of the Ruined King, Liandry's) light up when this game's enemies are unusually tanky: their armor, magic resist or health (champion base stats at their level plus their items, Data Dragon) is above a typical team's with the same item counts by more than the archive's mean + 1 SD at game end (about the top 16% of games: armor x1.17, MR x1.20, health x1.10). Only items the champion's data lists and the damage type fits. Augments (Thread the Needle, Firebrand) are NOT lit: Nico 2026-11-25, only once data and simulations show a clear edge over the other augments on offer (Firebrand's archive lift vs high-health teams was +1.4 +/- 0.8 pts, not significant). Plain resist/health math (simulator rule: simple calculations only), never changes rankings. Nico 2026-11-25 asked for it; estimated (enemy stat augments aren't seen)." },
@@ -37814,7 +37872,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     pairCritFit: { source: "data", on: true, why: "A crit item from a measured augment -> item pattern (augmentItems: Jeweled Gauntlet -> Infinity Edge) needs the crit style among the champion's own buys (critShare at least 3%, kitFit's crit bar), unless ADAPt turns its AD into AP. The patterns are pooled over all champions of a damage kind: 50% of 'mixed' Jeweled Gauntlet holders build Infinity Edge, which put it in the path of 20 champions whose players almost never buy crit (Braum, Leona, Thresh, Taric, Lulu, Shen, Poppy...); in the archive 2 of 19 Gauntlet holders on those champions built it (59% on champions with 10%+ crit buys). 2026-12-07, Nico's Jeweled Gauntlet question." },
     augmentRealGate: { source: "data", on: true, why: "Real games decide an augment's item adds, not how holders build (Nico 2026-12-10: 'For augment adds make sure data/sim back up instead of most popular'; card 2026-12-10, 'Real-games gate'). With the champion's own real lead per item (item-real-lead.json, as dataVeto; the archive's augment x item win shifts don't replicate between halves of the games, research/rule-audit/aug_win_shift.py, so the champion's lead is the real evidence until the simulator's augment shift joins it): (1) an item an augment's holders buy earlier (augmentShift) or rush (augmentRush, not the simulator's rush) gives way at Next when the item it moved behind leads it by more than twice their combined standard error; (2) an item a lean-in augment adds takes its core place without the holders' early bar (augmentItemsEarly) when it leads the planned next item that way; (3) kitFit's own-builds and damage-type lists give way to the real lead where the item has one (300+ games on the champion): not clearly below the champion's average item passes, clearly below fails; mana, Tear and ranged-only facts stay. Exempt: a build an augment switched to another style (Wooglet's Shen as an enchanter: the champion's real leads are mostly its usual style's games), converter style switches (converterItems, converterTiming: converterRealFlip has its own real check), an augment's confirmed pair item (Steel Your Heart -> Heartsteel), Upgrade augments, quests, Weapon of Destiny and items with no real row (Mayhem-only, augment-unlocked). Replay of 37,596 archived moments (research/rule-audit/aug_real_gate.py): players who bought the gate's pick won +11.7 +- 4.8 pts more than those who bought augmentItemsEarly's, +11.0 +- 8.8 vs augmentShift's, +10.6 +- 12 vs kitFit's." },
     dataVeto: { source: "data", on: true, why: "Real data first (Nico 2026-12-10: 'prioritize data until the simulator's gap closes more'). A counter or kit swap (not an augment's: those hang on the augment held, which the champion's overall win rates can't see) gives way when the champion's own real games clearly favour the planned item it would replace: its real win lead (AramHex, shrunk by games, plus the item's measured selection offset, because counters are bought into harder games; web/src/data/item-real-lead.json from research/calibration/real_lead.py) beats the swap's by more than DATA_VETO_MARGIN points plus twice their combined standard error. Items under 300 games on the champion have no say (the swap stands). Nico's Katarina game 2026-12-08: 'Vs high health' put Lord Dominik's (-5.0 on Katarina) in Terminus's place (+2.3)." },
-    swapsInPath: { source: "data", on: true, why: "A swap goes into the path itself, so Next and the parts to buy follow it: the item it clashes or substitutes with (or the last open one) drops out, and the swap takes the legendary slot its buyers usually buy it in (median slot, all champions, 30+ buyers in the archive's purchase timelines, all ten players), the items between it and the dropped one shifting a place. Already past that slot, it is the next buy. Nico asked for it 2026-11-28 (replace in the path, or push the rest back, whichever the reason supports)." },
+    swapsInPath: { source: "data", on: true, why: "A swap goes into the path itself, so Next and the parts to buy follow it: the item it clashes or substitutes with (or the last open one) drops out, and the swap takes the legendary slot its buyers usually buy it in (median slot in the archive's purchase timelines, all ten players: the champion's own players where they bought it 30+ times, else all champions with 30+ buyers; Nico 2026-12-11, no all-champion generalization where the champion's own data is enough), the items between it and the dropped one shifting a place. Already past that slot, it is the next buy. Nico asked for it 2026-11-28 (replace in the path, or push the rest back, whichever the reason supports)." },
     swapOwnAugment: { source: "data", on: true, why: `swapKeepsPulled keeps an open item another augment you took calls for; the swap's own augment calling for it counts only when that item is a confirmed pair of the augment (data/augment-items.json) that more holders follow than the swap, or an augment's weaker item blocks its strongest one. Practice game self-play 2026-11-30: Leona, Shen and Rell with Armored Impact kept Jak'Sho (one of Armored Impact's lean-in items) and Thornmail (its confirmed pair, 64% of holders vs 30%) stayed an option in 129 of 319 moments; Nico 2026-11-29: "Armored impact makes sense with thornmail".` },
     swapKeepsPulled: { source: "data", on: true, why: "An augment's swap that clashes or substitutes with nothing takes the last open slot whose item no other augment you took calls for (augment pairs, quests, converters, archive pulls); with none, it stays an option. Real replay 2026-11-28: Shen with Armored Impact lost Thornmail to an estimated Jak'Sho swap." },
     clashSwapPull: { source: "data", on: true, why: "An augment's swap that would replace a planned item of its own limit group (both Spellblade, say) is left out when your augments pull the planned item up too (EB-shrunk build pull >= 0.05) and pull the swap less than SHIFT_SWAP_MIN more: Ethereal Weapon raises both Lich Bane (+12.1 pts, z 15.9) and Dusk and Dawn (+8.7, z 10.7), so Gwen, Ekko and Teemo keep their own Dusk and Dawn. Only an item the champion's own builds list: an item a simulator opening put there (Xerath's projected Dusk and Dawn) still gives way (team frame: Lich Bane +3.0 on Xerath, +2.0 on Vladimir). Five-enemy fights agree (2026-12-07, team frame, 4 seeds x 1,000): with Ethereal, Dusk and Dawn over Lich Bane Kayle +2.7, Gwen +2.5, Teemo +1.4, Ekko +0.6 pts. Nico 2026-12-07 asked whether Dusk and Dawn beats Lich Bane with Ethereal Weapon, then chose 'Keep Dusk and Dawn on those 6' (card 'With Ethereal Weapon, keep Dusk and Dawn on on-hit champions instead of Lich Bane?', 2026-12-07 18:57Z), refining his 2026-11-29 verdict 'AP champions go Lich Bane' for champions whose own builds hold Dusk and Dawn." },
@@ -37827,7 +37885,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     augmentItemsOwn: { source: "data", on: true, why: "An item an augment brings in (augmentItems, augmentShift) must be one this champion's own players build (bought: 1,000+ games and 0.5%+ of its games, the ownStyleBuild bar). The augment -> item patterns are measured over all champions, so First-Aid Kit put Ardent Censer and Moonstone into Annie (130 and 210 games, 0.1%), Diana and Shyvana (none) and Windspeaker's Blessing put Moonstone and Dawncore into Mordekaiser (31 and 63). Nico 2026-11-30: 'The tag-only flips don't look right either.' Upgrade augments and the owner's picks are unaffected." },
     augmentShift: { source: "data", on: true, why: "Every augment pulls items earlier/later and in/out of the build by how players who took it really build, vs the same champion's players without it (10-player archive lobbies, EB-shrunk so thin pairs barely move; data/augment-item-shift.json). Nico 2026-11-24: all augments change build and order." },
     augmentReplan: { source: "assumption", on: false, why: "Other augments switch the build style (style tags, the other 3-vote build changers, the class-wide fallback build). Off until measured like Draw Your Sword -> Death's Dance." },
-    shieldReaver: { source: "assumption", on: true, why: "Against shields, the champion's own 'Vs shields' item (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 35% ranged) is a real swap, not a hover pointer, even when the game is going well: when an enemy has Big Brain or Don't Change the Channel, the headliner is La Ilusion (candles shield whoever picks them up), or 2+ enemies shield (enchanters or shield items). Nico 2026-12-05: 'even if winning it should be taken against shields. Particularly great against big brain by nearly negating augment entirely when applied, or la ilusion'. His call: the counter tests found no clear effect from anti-shield items in normal games (no measure of shield damage absorbed), so this is estimated. Only champions whose own players build a 'Vs shields' item get one. Nico decides (he asked for it)." },
+    shieldReaver: { source: "assumption", on: true, why: "Against shields, the champion's own 'Vs shields' item (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 35% ranged) is a real swap, not a hover pointer, even when the game is going well: when an enemy has Big Brain or Don't Change the Channel, the headliner is La Ilusion (candles shield whoever picks them up), or 2+ enemies shield: champions that shield a lot (simulator shield per fight on their usual build, top fifth; match data has no shield stat; Riot's Enchanter class only for a champion not measured yet or whose kit shield the simulator doesn't produce yet; archive: Serpent's Fang buyers lose nothing where this fires (49.3 vs 49.3) and 4.9 pts where it doesn't, the class count split them the other way; Nico 2026-12-11, no class generalizations) or owners of shield items. Nico 2026-12-05: 'even if winning it should be taken against shields. Particularly great against big brain by nearly negating augment entirely when applied, or la ilusion'. His call: the counter tests found no clear effect from anti-shield items in normal games (no measure of shield damage absorbed), so this is estimated. Only champions whose own players build a 'Vs shields' item get one. Nico decides (he asked for it)." },
     shieldAugments: { source: "assumption", on: true, why: "An enemy with Big Brain, Don't Change the Channel or Escape Plan (Nico 2026-12-07: 'Escape plan on enemy (or multiple) should also consider serpents fang'; 5v5 simulator: an enemy's Escape Plan is worth +6 to +11 pts to their team, Serpent's Fang wins back about +1, a second holder adds nothing; the archive is neutral, -2.1 vs -2.4 pts, n 50; the reason line counts the holders) lights the champion's own 'Vs shields' items (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 35% ranged and the current shield on the first hit; wiki Module:ItemData 2026-11-28). Nico approved 2026-11-25 (he asked for it); estimated: the archive can't confirm it (Serpent's builders vs an enemy Big Brain: win -22 +/- 15 pts, n 26). Needs the app to pass enemy augments." },
     counterInCore: { source: "assumption", on: true, why: "An item an augment you took calls for, that its holders don't build earlier (augmentItemsEarly would hold it until the core is done), keeps its core place when it also answers this game: an armor item vs 2+ marksmen (the proven armor counter, research/counter-items: -7 +- 3 pts physical share taken), or an anti-heal item vs 2+ enemies who heal a lot (healerCount: a sustain item, or with kitHealers a champion whose kit heals a lot) when no ally already applies anti-heal often (allies' items from the app; unknown counts as none; an ally's Thornmail or Bramble Vest doesn't count, since it wounds only enemies who attack its holder: Nico 2026-12-04, 'if ally has anti-heal, it may still be worth getting if they can't apply it frequently/consistently'). Nico approved 2026-11-30 (flag 34, Armored Impact's Thornmail): 'Wherever makes sense. Consider its armor gain compared to other items and projected healing reduced considering enemy team and whether allies have anti-heal items already.' The anti-heal half is his call: the '2+ healers' count showed no effect in the counter tests (countTriggers), which measured damage taken, not healing. Estimated." },
     dctcStrength: { source: "data", on: true, why: "An enemy's Don't Change the Channel lights 'Vs shields' (shieldAugments) only on champions whose channel shield is strong: 1,000+ shield per fight in the simulator (usual build, five enemies) and AramHex holders not doing worse than the champion's average (Aurelion Sol 1,705 per fight, +4.3 pts on 720k games; Nunu; Rammus). Xerath, Katarina, Vladimir and Sion shield a lot in the simulator but their holders win less, so they no longer light it. Nico 2026-12-06: 'serpents fang also considers don't change the channel along with effectiveness on champ using it (asol extremely powerful with q not ending)'. In 5v5 the simulator has an enemy Aurelion Sol's channel shield worth +4 pts to his team; Serpent's Fang wins back only about +0.6 of them (Zed, Draven; within noise), so it stays a pointer, not a swap. research/augment-interactions/dctc_strength.py -> web/src/data/dctc-strength.json. Estimated." },
@@ -38401,6 +38459,40 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var REACTIVE_ANTI_HEAL = /* @__PURE__ */ new Set([3076, 3075]);
   var SUSTAIN_ITEMS = /* @__PURE__ */ new Set([3072, 3153, 3074, 4633, 3146, 6610, 6673, 3065, 3083]);
   var HEAL_PROFILE = heal_profile_default;
+  var CC_PROFILE = cc_profile_default;
+  function ccCount(enemies, arch) {
+    return enemies.filter((e) => {
+      const v = CC_PROFILE.champions[keyIn(CC_PROFILE.champions, e.champ) ?? ""];
+      return v === void 0 ? arch(e.champ).some((a) => CATCH.has(a)) : v >= CC_PROFILE.cut;
+    }).length;
+  }
+  var SHIELD_PROFILE = shield_profile_default;
+  function shieldCount(enemies, arch, owns) {
+    return enemies.filter((e) => {
+      if (owns(e)) return true;
+      const v = SHIELD_PROFILE.champions[keyIn(SHIELD_PROFILE.champions, e.champ) ?? ""];
+      return v === void 0 ? arch(e.champ).includes("Enchanter") : v >= SHIELD_PROFILE.cut;
+    }).length;
+  }
+  var DAMAGE_KINDS = /* @__PURE__ */ new Set(["ad", "ap", "as", "crit"]);
+  function defensiveBuild(items, k) {
+    const legs = items.map((i) => ownedId(i)).filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !k.boots.includes(base2(i)));
+    if (!legs.length) return null;
+    return legs.filter((i) => !(k.items[String(base2(i))] ?? []).some((t) => DAMAGE_KINDS.has(t))).length * 2 >= legs.length;
+  }
+  function attackerCount(enemies, k, arch) {
+    return enemies.filter((e) => {
+      const legs = k ? (e.items ?? []).map((i) => ownedId(i)).filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !k.boots.includes(base2(i))) : [];
+      if (!legs.length) return arch(e.champ).includes("Marksman");
+      return legs.filter((i) => (k.items[String(base2(i))] ?? []).some((t) => t === "as" || t === "crit")).length * 2 > legs.length;
+    }).length;
+  }
+  function frontCount(enemies, k, arch) {
+    return enemies.filter((e) => {
+      const d = k ? defensiveBuild(e.items ?? [], k) : null;
+      return d === null ? arch(e.champ).some((a) => TANKY.has(a)) : d;
+    }).length;
+  }
   function healerCount(enemies) {
     const kit = (c) => RULES.kitHealers.on && (HEAL_PROFILE.champions[keyIn(HEAL_PROFILE.champions, c) ?? ""] ?? 0) >= HEAL_PROFILE.cut;
     return enemies.filter((e) => e.champ && (e.items.some((i) => SUSTAIN_ITEMS.has(base2(i))) || kit(e.champ))).length;
@@ -38436,8 +38528,9 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const tanky = list.filter((e) => arch(e).some((a) => TANKY.has(a)) || tags(e).filter((t) => t === "armor" || t === "mr").length >= 2).length;
     const crit = list.filter((e) => tags(e).filter((t) => t === "crit").length >= 2).length;
     const healers = list.filter((e) => owns(e, SUSTAIN_ITEMS)).length;
-    const shielders = list.filter((e) => arch(e).includes("Enchanter") || owns(e, SHIELD_ITEMS)).length;
-    const marksmen = list.filter((e) => arch(e).includes("Marksman")).length;
+    const shielders = shieldCount(list, (c) => arch({ champ: c, items: [] }), (e) => owns(e, SHIELD_ITEMS));
+    const marksmen = attackerCount(list, k, (c) => arch({ champ: c, items: [] }));
+    const cc = ccCount(list, (c) => arch({ champ: c, items: [] }));
     const magic = enemyMagic(k, list);
     const pct = (p) => `${Math.round(p * 100)}%`;
     const n = (x, what) => `${x} ${x === 1 ? "enemy" : "enemies"} ${what}.`;
@@ -38452,9 +38545,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const hpWhy = hpSt && hpVal >= hpCut ? `Enemy health about ${hpVal} (tanky from ${hpCut}).` : "";
     const proven = {
       "Vs magic damage": magic !== null && magic >= 0.65 ? `Enemy damage is about ${pct(magic)} magic.` : "",
-      // Armor cut the share of physical damage taken vs 2+ marksmen (-7 ± 3 pts, placebo -2 ± 1).
-      "Vs auto attacks": marksmen >= 2 ? n(marksmen, "are marksmen") : "",
-      "Vs heavy crowd control": RULES.ccCounters.on && count(CATCH) >= 3 ? n(count(CATCH), "lock you down") : "",
+      // Armor cut the share of physical damage taken vs 2+ marksmen (-7 ± 3 pts, placebo -2 ± 1), and as much vs 2+ enemies
+      // counted by their attack-speed/crit builds (attackerCount, 2026-12-11).
+      "Vs auto attacks": marksmen >= 2 ? n(marksmen, "fight with auto attacks") : "",
+      "Vs heavy crowd control": RULES.ccCounters.on && cc >= 3 ? n(cc, "lock you down") : "",
       ...shieldAug ? { "Vs shields": shieldAug } : {},
       // shieldReaver: 2+ enemies who shield light it too (the count alone stays dormant under countTriggers)
       ...!shieldAug && RULES.shieldReaver.on && shielders >= 2 ? { "Vs shields": n(shielders, "shield themselves or allies") } : {},
@@ -38472,7 +38566,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       "Vs mixed damage": magic !== null && magic > 0.4 && magic < 0.6 ? "Enemy damage is mixed." : "",
       "Vs crit carries": crit >= 1 ? n(crit, "build crit") : "",
       "Vs shields": shieldAug || (shielders >= 2 ? n(shielders, "shield themselves or allies") : ""),
-      "Vs heavy crowd control": count(CATCH) >= 3 ? n(count(CATCH), "lock you down") : ""
+      "Vs heavy crowd control": cc >= 3 ? n(cc, "lock you down") : ""
     };
   }
   var KNIGHTS_VOW = 3109;
@@ -39348,7 +39442,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const used = /* @__PURE__ */ new Set();
     const applied = (r) => used.add(r);
     const champ0 = destinyFor(champIn, game, taken, k, applied);
-    shiftTableFor((game.enemies ?? []).filter((e) => (fit?.champions?.[keyIn(fit.champions, e.champ) ?? ""]?.[1] ?? []).some((a) => TANKY.has(a))).length);
+    shiftTableFor(frontCount(game.enemies ?? [], k, (c) => fit?.champions?.[keyIn(fit.champions, c) ?? ""]?.[1] ?? []));
     const alt = lucky && !game.items.some((i) => (k?.recipes[ownedId(i)]?.[1] ?? 0) >= 2e3) ? luckyBuild(champ0) : null;
     if (alt) applied("luckyTilt");
     const champ1 = alt && champ0 ? { ...champ0, ...alt, id: champ0.id, builds: champ0.builds, destiny: champ0.destiny } : champ0;
@@ -40194,8 +40288,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     }
     if (RULES.vowPartner.on && k?.recipes[KNIGHTS_VOW] && !inPath.has(KNIGHTS_VOW) && !owned.has(KNIGHTS_VOW)) {
       const arch2 = (c) => fit?.champions?.[keyIn(fit.champions, c) ?? ""]?.[1] ?? [];
-      const front2 = (game.enemies ?? []).filter((e) => arch2(e.champ).some((a) => TANKY.has(a))).length;
-      const allies = arch2(game.champ).some((a) => VOW_OWNERS.has(a)) && front2 >= 2 ? game.allies ?? [] : [];
+      const front2 = frontCount(game.enemies ?? [], k, arch2);
+      const pathIds = path.map((it) => itemId(it.icon)).filter((i) => i !== null);
+      const mine = defensiveBuild(pathIds, k);
+      const owner = mine === null ? arch2(game.champ).some((a) => VOW_OWNERS.has(a)) : mine || pathIds.filter((i) => SHIELD_ITEMS.has(base2(i))).length >= 2;
+      const allies = owner && front2 >= 2 ? game.allies ?? [] : [];
       const dealt = (c) => k.dealt?.[keyIn(k.dealt, c) ?? ""] ?? 0;
       const ally = allies.filter((a) => dealt(a.champ) > 0.2).reduce((best, a) => !best || dealt(a.champ) > dealt(best.champ) ? a : best, void 0);
       const prefix = (path.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
@@ -40309,8 +40406,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       if (!RULES.counterInCore.on || !k) return "";
       const foes = (game.enemies ?? []).filter((e) => e.champ);
       const arch2 = (c) => fit?.champions?.[keyIn(fit.champions, c) ?? ""]?.[1] ?? [];
-      const marksmen = foes.filter((e) => arch2(e.champ).includes("Marksman")).length;
-      if ((k.items[String(id)] ?? []).includes("armor") && marksmen >= 2) return `${marksmen} enemies are marksmen, so its armor counts now.`;
+      const marksmen = attackerCount(foes, k, arch2);
+      if ((k.items[String(id)] ?? []).includes("armor") && marksmen >= 2) return `${marksmen} enemies fight with auto attacks, so its armor counts now.`;
       const healers = healerCount(foes);
       const allyCut = allyAntiHeal(game.allies);
       if (ANTI_HEAL.has(id) && healers >= 2 && !allyCut) return `${healers} enemies heal a lot and no ally applies anti-heal often yet.`;
@@ -40329,7 +40426,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           used.delete("penSecond");
           penWhy = "";
         }
-        const slot = BUY_SLOT[String(ownedId(id))];
+        const slot = BUY_SLOT_OWN[champKey(game.champ)]?.[String(ownedId(id))] ?? BUY_SLOT[String(ownedId(id))];
         let at = r;
         if (slot) {
           const legs = [...path.keys()].filter((j) => !bootIds.has(itemId(path[j].icon)));

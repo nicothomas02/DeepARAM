@@ -10406,65 +10406,6 @@
   ]
  },
  {
-  "id": "KogMaw:ap-vs-onhit best:gift_of_the_drowned",
-  "objects": {
-   "champions": [
-    "KogMaw"
-   ],
-   "items": [
-    "archangels",
-    "berserkers",
-    "botrk",
-    "dusk_and_dawn",
-    "lord_dominiks",
-    "rabadons",
-    "rageblade",
-    "runaans",
-    "shadowflame",
-    "sorcerers",
-    "wits_end"
-   ],
-   "augments": [
-    "gift_of_the_drowned"
-   ]
-  },
-  "builds": {
-   "main": [
-    "ap",
-    [
-     3020,
-     2510,
-     4645,
-     3089,
-     3124,
-     3003
-    ]
-   ],
-   "alt": [
-    "onhit best",
-    [
-     3006,
-     3124,
-     3153,
-     3036,
-     3085,
-     3091
-    ]
-   ]
-  },
-  "role": "marksman",
-  "augment": "gift_of_the_drowned",
-  "winner": "alt",
-  "margin": 5.1,
-  "se": 1.59,
-  "seeds": [
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
   "id": "KogMaw:ap-vs-onhit best:none",
   "objects": {
    "champions": [

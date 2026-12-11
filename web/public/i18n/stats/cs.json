@@ -485,5 +485,12 @@
  "Its team won": "Jeho tým vyhrál",
  "In your games": "Ve tvých hrách",
  "Every champion in your games, either team": "Každý šampion ve tvých hrách, oba týmy",
- "All players": "Všichni hráči"
+ "All players": "Všichni hráči",
+ "Play": "Hra",
+ "Last played": "Naposledy hráno",
+ "How you played compared with your usual game: takedowns, deaths, damage, damage taken and healing per minute, each against that champion's usual with the same kind of build, weighted by how much it moves wins. Strong or weak teammates sway it less than the win rate.": "Jak jsi hrál ve srovnání se svou běžnou hrou: zabití a asistence, smrti, poškození, přijaté poškození a léčení za minutu, každé oproti běžné hodnotě šampiona se stejným typem buildu, vážené podle vlivu na výhry. Silní nebo slabí spoluhráči ho ovlivňují méně než procento výher.",
+ "pts vs your usual game": "b. oproti tvé běžné hře",
+ "Epic": "Epický",
+ "Basic": "Základní",
+ "Starter": "Startovní"
 }

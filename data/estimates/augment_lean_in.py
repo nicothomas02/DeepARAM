@@ -75,8 +75,17 @@ def main(players_path, damage_path):
     tags = json.load(open(os.path.join(ROOT, "champions", "tags.json")))["champions"]
     sub = {v["id"]: (v.get("subclasses") or v.get("classes") or ["?"])[0] for v in tags.values()}
     sides = collections.defaultdict(lambda: collections.defaultdict(int))
+    # A frontliner by what they built (Nico 2026-12-11: no class generalizations): first finished legendary a defensive
+    # one (health, armor or magic resist, no damage stats); with no finished legendary, the class (Warden/Vanguard/
+    # Juggernaut) stands in. Same test as the engine's frontCount.
+    DEF, DMG = {"Health", "Armor", "SpellBlock"}, {"Damage", "SpellDamage", "AttackSpeed", "CriticalStrike"}
+    def front(p):
+        first = next((s % 10000 for s in p["items_in_order"] if s % 10000 in fin), None)
+        if first is None or os.environ.get("FRONT_BY") == "class":
+            return sub.get(p["champion_id"]) in FRONT
+        return bool(tag[first] & DEF) and not tag[first] & DMG
     for p in P:
-        sides[p["game"]][p["side"]] += sub.get(p["champion_id"]) in FRONT
+        sides[p["game"]][p["side"]] += front(p)
     lean = collections.defaultdict(lambda: [0, 0])
     for p in P:
         p["front"] = sum(n for s, n in sides[p["game"]].items() if s != p["side"])

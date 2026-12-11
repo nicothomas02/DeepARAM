@@ -107,9 +107,12 @@ struct Ability {
     char slot = 'Q';
     std::string name;
     double cooldown = 10, castTime = 0.25, duration = 0;
+    int ammo = 1;               // charges it stores (the game's mMaxAmmo); cooldown is then the recharge per charge
+    double ammoGap = 0;         // seconds between two stored charges (the game's lockout cooldown)
     double lock = 0;            // seconds a channel keeps the caster busy after it fires
     double castFromAttack = 0;  // > 0: the cast time is this share of the attack wind-up
     bool attackReset = false;   // the next attack can start as soon as it's cast
+    bool createsTerrain = false;  // the game's Trait_CreateTerrain: raises terrain (Terrain'd goes on it)
     bool attackBuffDuration = false;  // the game's Trait_AttackBuff_Duration: attacks empowered for a while (Pin Cushion)
     double noCritFlat = 0;            // flat damage per cast its crits don't multiply (Yasuo's Q: only the AD part crits)
     bool needsAirborne = false;       // cast only on an airborne (knocked-up) target (Yasuo's Last Breath)
@@ -117,6 +120,7 @@ struct Ability {
     int ccEvery = 1;                  // its crowd control only on every this many casts (Yasuo's and Yone's third Q)
     int castEveryAttacks = 0;         // > 0: every this many basic attacks one is this ability's cast (Zeri Q woven with passive attacks)
     bool nailOnly = false;            // kept only for Pin Cushion (no other modelled effect): never cast without it
+    bool terrainOnly = false;         // a wall with no other modelled effect (Anivia W): cast only for Terrain'd
     // Crowd control it puts on enemies it hits: stun, root, knockup, slow... ("" for none).
     std::string cc;
     double ccDuration = 0, ccSlow = 0;
@@ -142,6 +146,11 @@ struct Ability {
     Geometry geo;
     bool aura = false;  // per-second damage on a toggle or very short cooldown: always on
     bool toggle = false; // switched on while enemies are in reach (Singed Q, Karthus E, Amumu W)
+    double uptime = 0;   // an on-hit buff lasting this long each cooldown (Kog'Maw W, 8 s): its hits count for that share
+    bool lockCasts = false;  // its lock holds your attacks only: other abilities can be cast meanwhile (Vladimir E's charge)
+    int marks = 1;       // Mark of the Storm marks one cast puts on each enemy hit (Kennen R: 6 bolts)
+    bool once = false;   // cast once a fight (Quinn R: flown in out of combat before the fight)
+    bool takedownCast = false;  // its active needs a takedown first (Bel'Veth R's Void Coral): cast as the takedown happens
     // A placed toggle (Anivia R): the area stays where it was put, deals placedForming of its damage while it
     // forms (placedForm seconds) and placedFormed after; it ends when no enemy has been in it for a second, you
     // are hard crowd controlled, walk beyond placedTether, or can't pay placedDrain mana a second, and its
@@ -171,6 +180,7 @@ struct Ability {
     bool spinning = false;    // a spinning ability (Spin To Win: more damage and haste)  // no effect of its own; cast only to feed Archmage refunds (Ashe E)
     bool appliesOnHit = false;
     double onHitEff = 1.0;     // the on-hit effectiveness it applies them at (Urgot W: 50%; data/onhit_effects.json)
+    bool onHitFromData = false;  // its effectiveness comes from the game files (spell value OnHitRatio), not the wiki list
     int onHitRepeat = 0;       // later strikes on the same target that apply them again (Master Yi Q: 3 more marks)
     double onHitRepeatEff = 0; // at this effectiveness (Master Yi Q: 18.75%)
     bool onHitEachTarget = false;  // every target the cast hits gets them, not only the first (Katarina R's daggers)
@@ -325,6 +335,14 @@ struct Passive {
     int onHitExtra = 0;
     bool ownInstance = false;  // on an attack, a damage instance of its own: Black Cleaver's Carve stacks again in the
                                // same frame (Qiyana's Royal Privilege: a bug; Senna's Relic Cannon; League wiki)
+    // Blitzcrank's Static Field (League wiki kit data): readySlot: only while that ability is off cooldown;
+    // stackTick > 0: each proc puts a stack on the target instead of hitting, and one stack strikes it every stackTick
+    // seconds (bin ZapCountdown); abilityDamage: the strike is that ability's damage (spell damage, wiki: ability amps,
+    // Jeweled Gauntlet's crits, ability-damage items such as Liandry's and Malignance).
+    char readySlot = 0;
+    bool unseen = false;  // re-armed by becoming unseen (Kha'Zix Unseen Threat): stealth resets its cooldown
+    double stackTick = 0;
+    bool abilityDamage = false;
     std::vector<Hit> hits;
     std::vector<Hit> aoeHits;   // > 0 hits: what the other enemies near the target take instead (Sylas' Petricite Burst)
 };
@@ -404,6 +422,8 @@ struct Rules {
     // 1: % Ability Power boosts (Rabadon's) apply before escAPADe turns AP into AD (rule ap_amp_before_conversion,
     // 1 in mayhem_rules.json from real games' stats; 0 converts first).
     double ampBeforeConvert = 0;
+    double convertStacks = 0;  // stack AD/AP go through converters and amplifiers (rule convert_stacks)
+    double energizeAbilityOnhit = 0;  // abilities that apply on-hit add 6 Energize stacks (Statikk Shiv)
     double grievous = 0.4;  // healing cut by Grievous Wounds
     double petHitShare = 0;  // share of the damage you take that lands on each of your summons with health (pet_hit_share)
     double abyssManaRegen = 0.001;  // Howling Abyss aura: share of maximum mana restored per second
@@ -588,6 +608,16 @@ struct Rules {
     // seconds), or once any champion is seen under team5PokeHp of its Health (a pick to go on), or at the first death.
     // team5PokeMean 0: no poke phase.
     double team5PokeMean = 0, team5PokeRange = 750, team5PokeHp = 0.6;
+    // The same poke phase outside the 5v5 (Nico 2026-12-11: poke and siege between fights). Each time a new enemy
+    // steps in with no other enemy left standing (the first at the engage, each replacement after a kill), you and it
+    // hold at team5PokeRange, you cast only what reaches that far (no ultimates, dashes or blinks), it casts what
+    // reaches you (no ultimate) and its attacks wait. It turns into the all-in at a time drawn per enemy (exponential,
+    // mean soloPokeMean seconds), or once you or it is under team5PokeHp of its Health. Realistic mode only, never
+    // against a fight dummy. Model key poke_mean; 0: off.
+    double soloPokeMean = 0;
+    // 1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie),
+    // as players line up two or three; 0: always at the focused enemy. Model key aim_most.
+    double aimMost = 0;
     double minuteAt(int level) const {
         if (levelMinutes.empty()) return 1e9;
         return levelMinutes[static_cast<size_t>(std::clamp(level, 1, static_cast<int>(levelMinutes.size())) - 1)];

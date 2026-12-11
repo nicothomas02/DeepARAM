@@ -412,9 +412,11 @@ void printKit(const ChampionKit& c) {
         simio::printf("Real Mayhem games: %.1f%% of team damage, %.1f%% of damage taken, %.1f%% win rate\n",
                     c.cnDamageShare * 100, c.cnTakenShare * 100, c.cnWinRate * 100);
     for (const auto& a : c.abilities) {
-        simio::printf("  %c %-28s cd %5.1fs  %s%s\n", a.slot, a.name.c_str(), a.cooldown,
+        simio::printf("  %c %-28s cd %5.1fs  %s%s", a.slot, a.name.c_str(), a.cooldown,
                     a.area == Area::Aoe ? "area" : a.area == Area::Line ? "line" : "single target",
                     a.aura ? ", always on" : "");
+        if (a.ammo > 1) simio::printf(", %d charges %gs apart", a.ammo, a.ammoGap);
+        simio::printf("\n");
         for (const auto& h : a.hits) {
             std::string scale;
             for (const auto& [k, v] : h.scaling) {
@@ -629,7 +631,7 @@ int mayhem::cliMain(int argc, char** argv) {
             {"reaction_time", r.reactionTime}, {"aim_lead", r.aimLead}, {"combo_order", r.comboOrder},
             {"stasis_hp", r.stasisHp}, {"stasis_react", r.stasisReact},
             {"team5_minions", r.team5Minions}, {"minion_fill_lo", r.minionFillLo}, {"minion_attack_gap", r.minionAttackGap},
-            {"minion_hop_in_reach", r.minionHopInReach}, {"stacks_from_cs", r.stacksFromCs},
+            {"minion_hop_in_reach", r.minionHopInReach}, {"stacks_from_cs", r.stacksFromCs}, {"poke_mean", r.soloPokeMean}, {"aim_most", r.aimMost},
             {"realistic", r.realistic}};
         simio::printf("],\n \"settings\": [");
         bool first = true;

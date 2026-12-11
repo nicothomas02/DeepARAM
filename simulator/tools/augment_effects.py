@@ -65,10 +65,10 @@ MOUNTAIN_SOUL = {"start_shield_flat": 180, "start_shield_bonus_ad": 0.16, "start
 PER_SPELL = "(SpellIDCD read as per ability: the wiki says per cast instance, past games fit per ability better)"
 
 SPEC = {
-    1001: {"note": "Juggernauting stacks from dealing damage, Stacks_Max per level (7 until 26.23, 8 from 26.24) up to MaxLevel (2): Adaptive "
-                   "Force builds up during the fight, one level's share per stack; its Armor and Magic Resist at the "
-                   "full 2 levels",
-           "effects": {"stack_on": HIT, "stack_max": dv("Stacks_Max", times="MaxLevel"),
+    1001: {"note": "Juggernauting stacks from dealing and from receiving champion damage (client text), Stacks_Max "
+                   "per level (7 until 26.23, 8 from 26.24) up to MaxLevel (2): Adaptive Force builds up during the fight, one level's share per "
+                   "stack; its Armor and Magic Resist at the full 2 levels",
+           "effects": {"stack_on": HIT, "stack_also_taken": 1, "stack_max": dv("Stacks_Max", times="MaxLevel"),
                        "stack_duration": dv("Stack_Duration"), "stack_af": lvl("Calc_AF", per="Stacks_Max")},
            "stats": {"armor": lvl("Calc_Defenses", 2), "mr": lvl("Calc_Defenses", 2)}},
     1002: {"effects": {"item_haste": dv("ItemHaste")}},
@@ -307,13 +307,39 @@ SPEC = {
     2062: {"spell_bind": "aoe", "effects": {"spell_recast": 0.6},
            "note": "on your strongest area ability (the strongest damaging basic ability when none is an area); the copy lands where you aim, so 60% of its damage again assumed"},
     2065: {"spell_bind": "any", "effects": {"spell_fear": dv("MaximumFearDuration"), "spell_fear_radius": dv("FearRange")}},
+    2055: {"spell_bind": "missile",
+           "effects": {"multishot_q1": 50, "multishot_q2": 300, "multishot_q3": 1000, "multishot_q4": 3000,
+                       "multishot_q5": 7000, "multishot_q6": 15000, "multishot_uptime": 0.5,
+                       "spell_repeat_amp": dv("DamageDeductionRatio")},
+           "note": "on your strongest missile ability: one more missile per quest tier, fanned out in a cone (wiki); "
+                   "tier k once it has hit champions (50, 250, 700, 2000, 4000, 8000 more) / its base cooldown times "
+                   "(MultishotQuest milestones); a cast each cooldown for half the game so far, one champion hit a cast, "
+                   "assumed; other enemies within 400 of the target take a missile each, the rest hit the target again "
+                   "for 30% (DamageDeductionRatio)"},
     2072: {"spell_bind": "missile", "effects": {"spell_extra_targets": 2, "spell_extra_amp": 1, "spell_split_far": 1, "spell_ah": 30},
            "note": "on your strongest missile ability: it splits in two past its range, and the split missiles apply its "
                    "full effects to other enemies they hit (wiki; the game's 30% DamageDeductionRatio is only for the "
                    "same enemy hit again), so they deal its full-range damage (Javelin Toss); 2 other enemies hit by "
                    "them and 30 of its 10-50 ability haste (AHMin, AHMax) assumed"},
+    1006: {"effects": {"trig_on": TIMER, "trig_cd": field("cooldownTime"), "trig_type": PHYS, "trig_": calc("Damage"),
+                       "waltz_hits": dv("TotalHits"), "waltz_cap": 6, "waltz_onhit": 0.5, "waltz_every": 0.25,
+                       "waltz_range": field("castRange")},
+           "confidence": "approx",
+           "note": "summoner spell: 8 blinks (TotalHits) over 1.75 s, the target first and last, the rest to the nearest "
+                   "other enemy; damage capped at 6 blinks' worth and on-hit at 50% (League wiki); untargetable and "
+                   "unable to act while it lasts. Cooldown 76.5 s (game file) with the Mayhem aura's summoner spell "
+                   "haste = 45 s (wiki). ASSUMPTIONS: the blinks land at once; the cap is spread evenly over the blinks"},
+    2129: {"spell_bind": "terrain", "effects": {"terrain_": calc("TickDamage", 4), "terrain_ult_mult": 3, "terrain_radius": 300,
+                                                "spell_ah": 40},
+           "confidence": "approx",
+           "note": "on the ability that raises terrain (Trait_CreateTerrain): enemies near the terrain take TickDamage x 4 "
+                   "(20-180 + 20% AP, wiki), x3 on an ultimate; ASSUMPTIONS: every enemy within 300 of where it's cast takes "
+                   "all 4 ticks, and 40 of its 20-60 ability haste (AHMin, AHMax)"},
     2073: {"spell_bind": "any", "effects": {"spell_vamp": dv("Lifesteal")}},
-    2076: {"stats": {"armor": 40, "mr": 40}, "note": "20 + about 20 from stacks assumed"},
+    2076: {"stats": {"armor": dv("AdditionalARMR"), "mr": dv("AdditionalARMR")}, "effects": {"adaptive_resist": 20},
+           "note": "AdditionalARMR Armor and Magic Resist (not a first augment), plus about 20 from stacks (assumed), "
+                   "each stack Armor or Magic Resist by the struck enemy's damage type (client text): split by the "
+                   "enemy team's physical share"},
     2077: {"spell_bind": "cc", "effects": {"trig_on": IMMOBILIZE, "trig_bound": 1, "trig_type": MAGIC, "trig_": calc("Damage"),
                                            "trig_heal_": calc("Heal", 1.325), "trig_heal_once": 1},
            "note": "on one immobilizing ability (IsAbilityAugment, wiki: 'Upgrades one of your champion's abilities'): "
@@ -369,7 +395,9 @@ SPEC = {
     2135: {"effects": {"nail_dmg": lvl("DamagePerStack"), "nail_ms": dv("MSPerStack"), "nail_ms_duration": 3},
            "note": "Nails from attacks during the ability the game tags Trait_AttackBuff_Duration (the champions it is offered on all have one), over that ability's buff or effect duration; with two tagged the later in Q, W, E, R order (the ultimate when tagged: Zeri R, Nico in game; Nilah Q+W and Warwick W+E unverified); the move speed lasts 3 s (tooltip); the spell's ASPerStack value, not in the tooltip, is left out"},
     2136: {"spell_bind": "any", "effects": {"spell_amp": 0.15}, "note": "about 3 Friendship stacks assumed"},
-    2138: {"stats": {"armor": 24, "mr": 24}, "note": "2 stacks assumed"},
+    2138: {"effects": {"adaptive_resist": 24},
+           "note": "2 stacks of 12 assumed, each Armor or Magic Resist by the struck enemy's damage type (client text): "
+                   "split by the enemy team's physical share"},
     2139: {"effects": {"trig_on": TAKEN, "trig_taken": lvl("{86966509}"), "trig_type": PHYS,
                        "trig_around_me": dv("Radius"), "trig_": calc("Calc_Damage")}},
     2144: {"effects": {"heal_shield_amp": 0.3}, "note": "about half of the 60% assumed"},
@@ -379,8 +407,12 @@ SPEC = {
            "note": "the simulator's Heartsteel stands in for 400 stacks; tripled, that's 800 more Health"},
     1320: {"requires_item": "collector", "effects": {"execute": dv("ExecutionInc", 5)},
            "note": "five executes assumed (+2.5% threshold); the Gold has no effect"},
+    1326: {"effects": {"takedown_stealth": dv("StealthDuration"), "takedown_stealth_cd": dv("Cooldown")},
+           "note": "a takedown makes you invisible, which re-arms passives that need you unseen (Kha'Zix Unseen Threat; "
+                   "Nico 2026-12-10); the invisibility's own effect on enemy targeting and its move speed aren't modeled"},
     2099: {"effects": {"kill_reset_basics": dv("Windup_Duration")},
-           "note": "the Essence is always picked up; its Movement Speed isn't modeled"},
+           "note": "every takedown, kills and assists alike (client text: 'Champion takedowns'), leaves an Essence that is "
+                   "always picked up; its Movement Speed isn't modeled"},
     2123: {"spell_bind": "any", "effects": {"bound_reset_on_cast": 1}},
     2140: {"requires_item": "ravenous", "effects": {"ability_cleave_cd": dv("Cooldown")},
            "note": "the Gold has no effect"},
@@ -408,7 +440,8 @@ SPEC = {
     3163: {"effects": {"butterfly_max": 7, "butterfly_": calc("SingleFireDamage"), "butterfly_repeat": 0.75},
            "note": "each heal or shield on an ally gathers a Butterfly; at 7 (the spell's unnamed 7 constant, assumed to be "
                    "MaxButterfly) the next damage to an enemy fires them all, the first at SingleFireDamage and the rest at "
-                   "75% (RepeatDamageMod). No cooldown between volleys assumed (none in the augment spell)"},
+                   "75% (RepeatDamageMod). No cooldown between volleys assumed (none in the augment spell). Butterflies are "
+                   "kept between fights: a fight starts with 0-6 at even odds (assumed)"},
     1401: {"effects": {"trig_on": TIMER, "trig_cd": 76.5, "trig_around_me": dv("AoERadius"), "trig_cc": dv("KnockbackDuration"),
                        "trig_grow_hp_": calc("TotalBonusHealth"), "trig_grow_duration": dv("BuffDuration")},
            "note": "summoner spell (76.5 s cooldown from the spell's Cooldown), cast once enemies are within its radius: "
@@ -499,14 +532,15 @@ SPEC = {
     3051: {"effects": {"mana_shield": lvl("{fbcf6ee7}"), "mana_shield_cap": lvl("ShieldMax"),
                        "mana_shield_duration": dv("ShieldDuration")}},
     3118: {"effects": {"kill_refund_r": lvl("UltimateRefund")},
-           "note": "takedowns within 3 s of damaging the champion; the simulator counts your kills, not assists"},
+           "note": "takedowns within 3 s of damaging the champion; the 5v5 counts kills and assists (assists by its 10 s window), the single-target mode only your kills"},
     3060: {"spell_bind": "any", "effects": {"spell_no_haste": 1, "spell_amp_per_ah": 0.0075},
            "note": "7.5% more damage per 10 ability haste (wiki; client 75 per 100); the game picks the ability per champion, "
                    "the simulator its best basic ability by damage per cooldown"},
-    2133: {"spell_bind": "any", "effects": {"cast_empower_max_hp": dv("HealthPercentBase"), "cast_empower_max_hp_per_hsp": dv("HSPercent")},
+    2133: {"spell_bind": "ally", "effects": {"cast_empower_max_hp": dv("HealthPercentBase"), "cast_empower_max_hp_per_hsp": dv("HSPercent")},
            "note": "the attack after the bound cast deals 2.5% (client; the wiki says 3%) + 2% per 10% heal and shield power of "
-                   "the target's max Health; its 300 range and 75% attack speed are not modeled; the game picks the ability "
-                   "per champion, the simulator its best basic ability"},
+                   "the target's max Health; its 300 range and 75% attack speed are not modeled; bound to the basic "
+                   "ability that heals or shields an ally (client text: 'After healing or shielding your ally with'; "
+                   "Bard W, Nico 2026-12-10). Ability charges (Bard W's 2) aren't modeled, so it arms once per cooldown"},
     1053: {"effects": {"mad_scientist": 1, "mad_ap_amp": dv("APAmp"), "mad_ad_amp": dv("ADAmp"), "mad_hp_pct": dv("HealthAmp"),
                        "mad_ah": dv("Haste"), "mad_ms_pct": dv("MovespeedAmp")},
            "note": "each fight rolls one form, half the time each: 30% more AP and bonus AD (client APAmp/ADAmp; the wiki says "
@@ -635,11 +669,11 @@ SPEC = {
 # Listed with the reason they have no effect in a simulated fight.
 NOT_MODELED = {
     "allies": [3025, 3149, 1005, 1072, 1076, 1095, 1104, 1141, 1420, 2004, 2082, 2104, 2108, 2137, 1372, 2082, 2108, 2137],
-    "summoner spells, Snowball or Flash": [3004, 3071, 1006, 1116, 1187, 1347, 1348, 1386, 1392, 2034, 2063,
+    "summoner spells, Snowball or Flash": [3004, 3071, 1116, 1187, 1347, 1348, 1386, 1392, 2034, 2063,
                                            2080, 1334, 1342, 2034, 2063],
     "gold, items or random augments": [1237, 1238, 1243, 1318, 1319, 1337, 1384, 2089,
                                        2095, 2128, 12317, 1343, 1313, 1391, 2089, 2095, 2128, 1338, 1340, 1411, 1317, 1341, 2001],
-    "dying, reviving or takedowns": [3121, 1326, 2026, 2031, 2032, 1400],
+    "dying, reviving or takedowns": [3121, 2026, 2031, 2032, 1400],
     "movement or brush": [1073, 1105, 2042, 2043, 2119, 2125, 1070, 1316, 1405, 2042],
-    "abilities the simulator can't tell apart": [1154, 2055, 2064, 2078, 2096, 2126, 2129, 2148],
+    "abilities the simulator can't tell apart": [1154, 2064, 2078, 2096, 2126, 2148],
 }

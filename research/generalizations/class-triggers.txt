@@ -1,0 +1,40 @@
+2440 team-games, items as held at minute 10
+
+Vs auto attacks -> outcome: team physical share of champion damage
+  class: 2+ Marksman                         fires 26.4%  outcome on 0.512 off 0.412  diff +0.100 +- 0.006 (z 16.8)
+  items: 2+ with an attack-speed/crit legendary fires 59.0%  outcome on 0.481 off 0.377  diff +0.103 +- 0.006 (z 18.2)
+  hybrid (class until first legendary)       fires 59.8%  outcome on 0.482 off 0.374  diff +0.108 +- 0.006 (z 19.1)
+  agreement class vs hybrid 61.2%
+
+Vs heavy crowd control -> outcome: team CC seconds per minute (measured cut 2.66 s/min per champion, top fifth)
+  class: 3+ Catcher/Vanguard                 fires  1.8%  outcome on 12.155 off 8.658  diff +3.497 +- 0.488 (z 7.2)
+  measured: 2+ top-fifth CC champions        fires 24.3%  outcome on 11.401 off 7.865  diff +3.537 +- 0.172 (z 20.5)
+  measured: 3+ top-fifth CC champions        fires  4.4%  outcome on 13.826 off 8.486  diff +5.340 +- 0.387 (z 13.8)
+  agreement class vs measured(2+) 76.8%
+
+2+ tanky enemies -> outcome: damage taken + mitigated per minute per player
+  class: 2+ Vanguard/Warden/Juggernaut       fires 19.1%  outcome on 5704.769 off 4160.165  diff +1544.604 +- 99.095 (z 15.6)
+  items: 2+ with a defensive legendary       fires 27.7%  outcome on 5565.647 off 4029.593  diff +1536.054 +- 81.042 (z 19.0)
+  hybrid                                     fires 27.8%  outcome on 5541.077 off 4036.432  diff +1504.645 +- 81.911 (z 18.4)
+  agreement class vs hybrid 75.8%
+
+1594 team-games, items as held at minute 14
+
+Vs auto attacks -> outcome: team physical share of champion damage
+  class: 2+ Marksman                         fires 25.7%  outcome on 0.501 off 0.399  diff +0.102 +- 0.008 (z 13.6)
+  items: 2+ with an attack-speed/crit legendary fires 64.9%  outcome on 0.462 off 0.356  diff +0.106 +- 0.008 (z 14.1)
+  hybrid (class until first legendary)       fires 66.1%  outcome on 0.464 off 0.349  diff +0.114 +- 0.007 (z 15.4)
+  agreement class vs hybrid 57.0%
+
+Vs heavy crowd control -> outcome: team CC seconds per minute (measured cut 2.64 s/min per champion, top fifth)
+  class: 3+ Catcher/Vanguard                 fires  2.0%  outcome on 12.054 off 8.637  diff +3.417 +- 0.519 (z 6.6)
+  measured: 2+ top-fifth CC champions        fires 26.9%  outcome on 11.334 off 7.737  diff +3.598 +- 0.208 (z 17.3)
+  measured: 3+ top-fifth CC champions        fires  5.2%  outcome on 13.243 off 8.456  diff +4.787 +- 0.429 (z 11.2)
+  agreement class vs measured(2+) 74.1%
+
+2+ tanky enemies -> outcome: damage taken + mitigated per minute per player
+  class: 2+ Vanguard/Warden/Juggernaut       fires 18.6%  outcome on 6259.116 off 4430.861  diff +1828.255 +- 134.457 (z 13.6)
+  items: 2+ with a defensive legendary       fires 34.3%  outcome on 5941.806 off 4158.345  diff +1783.461 +- 97.135 (z 18.4)
+  hybrid                                     fires 34.5%  outcome on 5909.465 off 4170.258  diff +1739.207 +- 98.345 (z 17.7)
+  agreement class vs hybrid 71.5%
+

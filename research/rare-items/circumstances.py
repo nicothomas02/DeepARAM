@@ -27,6 +27,27 @@ augn = {int(k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.pat
 def load(p):
     with (gzip.open(p) if p.endswith('.gz') else open(p)) as f: return json.load(f)
 dmg = lambda st, k: st.get(f'{k}DamageDealtToChampions', 0)
+# Nico 2026-12-11 (no class generalizations): enemy tanks and marksmen are judged by what they built, and buyers are
+# pooled by their champion's measured build style, not Riot's tags. BY=class keeps the old tag-based counts.
+BY_CLASS = os.environ.get('BY') == 'class'
+DMG_STATS = ('FlatPhysicalDamageMod', 'FlatMagicDamageMod', 'PercentAttackSpeedMod', 'FlatCritChanceMod')
+def kinds_of(i):
+    st = dd.get(str(i), {}).get('stats', {})
+    return {k for k in DMG_STATS if st.get(k)}
+def legs_of(st):
+    return [i for i in ({st.get(f'item{k}', 0) % 10000 for k in range(7)} - {0}) if legend(i)]
+def defensive(st):  # half or more finished legendaries without a damage stat; None with no legendary
+    l = legs_of(st)
+    return None if not l else 2 * sum(1 for i in l if not kinds_of(i)) >= len(l)
+def attacker(st):  # more than half of the finished legendaries carry attack speed or crit; None with no legendary
+    l = legs_of(st)
+    return None if not l else 2 * sum(1 for i in l if kinds_of(i) & {'PercentAttackSpeedMod', 'FlatCritChanceMod'}) > len(l)
+def is_tank(q):
+    d = None if BY_CLASS else defensive(q.get('stats', {}))
+    return ('Tank' in tags.get(q['championId'], [])) if d is None else d
+def is_mark(q):
+    d = None if BY_CLASS else attacker(q.get('stats', {}))
+    return ('Marksman' in tags.get(q['championId'], [])) if d is None else d
 rows = []
 for fn in sorted(os.listdir(os.path.join(A, 'games'))):
     gid = fn.split('.')[0]
@@ -59,17 +80,27 @@ for fn in sorted(os.listdir(os.path.join(A, 'games'))):
             at[i] = (k, None if m is None else (gold[m][p['teamId']] - sum(v for tm, v in gold[m].items() if tm != p['teamId'])) / 1000)
         rows.append(dict(champ=p['championId'], win=bool(st.get('win')), items={st.get(f'item{k}', 0) % 10000 for k in range(7)} - {0},
                          augs={st.get(f'playerAugment{k}', 0) for k in range(1, 7)} - {0}, at=at,
-                         c=dict(emag=share(foes), amag=share(mates), etank=sum('Tank' in tags.get(q['championId'], []) for q in foes),
-                                emark=sum('Marksman' in tags.get(q['championId'], []) for q in foes), len=dur)))
+                         c=dict(emag=share(foes), amag=share(mates), etank=sum(is_tank(q) for q in foes),
+                                emark=sum(is_mark(q) for q in foes), len=dur),
+                         defensive=defensive(st), mag=dmg(st, 'magic') / max(1, dmg(st, 'magic') + dmg(st, 'physical') + dmg(st, 'true'))))
 by = defaultdict(list)
 for r in rows: by[r['champ']].append(r)
+# a champion's style, measured on its own players: Tank when most of them finish a defensive build, else AP or AD by
+# the magic share of their damage to champions (BY=class: Riot's first tag, as before)
+def style_of(c):
+    rs = by.get(c, [])
+    if BY_CLASS or not rs: return tags.get(c, [''])[0]
+    d = [r['defensive'] for r in rs if r['defensive'] is not None]
+    if d and sum(d) * 2 > len(d): return 'Tank'
+    return 'AP' if statistics.mean(r['mag'] for r in rs) > 0.5 else 'AD'
+STYLE = {c: style_of(c) for c in set(tags) | set(by)}
 base = {c: {k: statistics.mean(r['c'][k] for r in rs) for k in rs[0]['c']} for c, rs in by.items()}
 arate = {c: Counter(a for r in rs for a in r['augs']) for c, rs in by.items()}
 KEYS = ('emag', 'amag', 'etank', 'emark', 'len')
 def ms(x):
     return (statistics.mean(x), statistics.stdev(x) / len(x) ** .5) if len(x) > 1 else ((x[0], float('nan')) if x else (float('nan'), float('nan')))
 def profile(item, role=None):
-    h = [r for r in rows if item in r['items'] and (role is None or tags.get(r['champ'], [''])[0] == role)]
+    h = [r for r in rows if item in r['items'] and (role is None or STYLE.get(r['champ'], '') == role)]
     out = dict(n=len(h), wins=sum(r['win'] for r in h))
     for k in KEYS:
         d = [r['c'][k] - base[r['champ']][k] for r in h]
@@ -105,7 +136,7 @@ for c, frm, to, *_ in log['added']:
 res = []
 seen = {}
 for c, rare, card, src in pairs:
-    role = tags.get(ckey.get(c, -1), [''])[0]
+    role = STYLE.get(ckey.get(c, -1), '')
     for it in (rare, card):
         if (it, role) not in seen: seen[it, role] = profile(it, role)
     p, q = seen[rare, role], seen[card, role]
@@ -125,11 +156,12 @@ for c, rare, card, src in pairs:
 json.dump(res, open(OUT, 'w'), indent=1)
 # every (role, item) with 20+ holders, for the card-swap screen (research/card-slots/slot_swaps_rare.py)
 allp = {}
-for role in sorted({t[0] for t in tags.values() if t}) + [None]:
-    for it in sorted({i for r in rows if role is None or tags.get(r['champ'], [''])[0] == role for i in r['items'] if legend(i)}):
+for role in sorted({v for v in STYLE.values() if v}) + [None]:
+    for it in sorted({i for r in rows if role is None or STYLE.get(r['champ'], '') == role for i in r['items'] if legend(i)}):
         p = profile(it, role)
         if p['n'] >= 20: allp[f'{role or "All"}:{it}'] = {k: p[k] for k in ('n', 'emag', 'emark', 'etank', 'augs')}
 json.dump(allp, open(os.path.join(os.path.dirname(OUT), 'item-circumstances.json'), 'w'))
+json.dump({str(c): v for c, v in STYLE.items()}, open(os.path.join(os.path.dirname(OUT), 'champion-styles.json'), 'w'), indent=0)
 LBL = dict(emag='enemy magic share', amag='ally magic share', etank='enemy tanks', emark='enemy marksmen', len='game min', slot='buy slot', gold='team gold lead k')
 for r in res:
     if r['champ'] != 'zeri' and r['src'] == 'card swap' and not r['flags'] and not r['win_split'] and not r['rare_augs']: continue
