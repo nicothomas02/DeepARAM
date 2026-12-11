@@ -307,6 +307,17 @@ def test_mystic_punch_through_ethereal_cuts_the_casting_ability(run_sim):
     assert dps("mystic_punch,ethereal_weapon") > dps("mystic_punch") * 1.06
 
 
+def test_crimson_cobalt_mark_refunds_the_upgraded_ability(run_sim):
+    """CRIMSON COBALT: the upgraded ability marks enemies it damages; the next on-hit on a marked enemy consumes it for
+    magic damage and cuts the upgraded ability's current cooldown by 65% of its total (wiki). Before, it was
+    only the damage on an attack every 5 s, with no refund (Jax +9%; with the refund +35%)."""
+    def dps(augs):
+        return json.loads(run_sim("mayhem_sim", ["--champ", "Jax", "--items", "trinity,botrk,steraks", "--augs", augs,
+                                                 "--trials", 200, "--seed", 7, "--set", "level=14,team_size=3", "--json"],
+                                  check=True).stdout)["builds"][0]["summary"]["mean_dps"]
+    assert dps("crimson_cobalt") > dps("") * 1.2
+
+
 def test_bees_launches_on_ability_hits_only():
     """BEES!!! launches from an ability hit, never an attack (game text "your next Ability hit"; Nico in game 2026-12-05:
     "Attacks don't proc bees")."""
