@@ -18,7 +18,59 @@
   "acquire_range": 500,
   "call_for_help_range": 1000,
   "siege_aura_as": 0.2,
-  "siege_aura_ms": 0.2
+  "siege_aura_ms": 0.2,
+  "hand_of_baron": {
+   "gain_range": 600,
+   "empower_range": 1450,
+   "keep_range": 1500,
+   "min_ms_share": 0.925,
+   "min_ms_cap": 500,
+   "champion_dr": {
+    "minutes": [
+     20,
+     30,
+     40
+    ],
+    "values": [
+     0.5,
+     0.58,
+     0.7
+    ]
+   },
+   "types": {
+    "melee": {
+     "range": 75,
+     "size": 0.3,
+     "champion_dr": 1,
+     "minion_dr": 0.85,
+     "aoe_dr": 0.15,
+     "ms_near": 0.5,
+     "ms_near_range": 500
+    },
+    "caster": {
+     "range": 100,
+     "missile_speed": 900,
+     "ad": 20,
+     "champion_dr": 1,
+     "aoe_dr": 0.15
+    },
+    "siege": {
+     "range": 750,
+     "missile_speed": 1600,
+     "as_mult": 0.5,
+     "ad": 50,
+     "bonus_ad_mult": 2,
+     "splash": 200,
+     "size": 0.3
+    },
+    "super": {
+     "as_mult": 1.25,
+     "size": 0.15,
+     "ms_near": 0.5,
+     "ms_near_range": 800
+    }
+   }
+  }
  },
  "types": {
   "super": {

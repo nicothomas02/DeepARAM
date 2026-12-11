@@ -49,6 +49,28 @@ WIKI = {
     # Mayhem (wiki "ARAM: Mayhem", Miscellaneous changes): siege minions' aura.
     "siege_aura_as": 0.2,
     "siege_aura_ms": 0.2,
+    # Hand of Baron (wiki "Hand_of_Baron", read 2026-12-11): the Summoner's Rift buff's minion empowerment. The Mayhem
+    # augment's client text only says "Nearby allied minions are greatly empowered" (no numbers in the Kiwi bin), so
+    # these are the Rift values, ASSUMED to be what the augment gives. An unempowered allied minion within 600 of a
+    # holder empowers every allied minion within 1450 of it; a minion loses it with no holder within 1500.
+    "hand_of_baron": {
+        "gain_range": 600, "empower_range": 1450, "keep_range": 1500,
+        # Minimum move speed: 92.5% of the nearby champions' average, at most 500.
+        "min_ms_share": 0.925, "min_ms_cap": 500,
+        # Melee and caster damage reduction against champions by game minute (wiki: 50% / 58% / 70% at 20 / 30 / 40,
+        # formula unknown; ASSUMED 50% before minute 20, the buff's earliest Rift time).
+        "champion_dr": {"minutes": [20, 30, 40], "values": [0.5, 0.58, 0.7]},
+        "types": {
+            "melee": {"range": 75, "size": 0.3, "champion_dr": 1, "minion_dr": 0.85, "aoe_dr": 0.15,
+                      "ms_near": 0.5, "ms_near_range": 500},
+            "caster": {"range": 100, "missile_speed": 900, "ad": 20, "champion_dr": 1, "aoe_dr": 0.15},
+            # Siege: 50% slower attacks, +50 AD, attacks deal base AD + 200% bonus AD to champions and minions and
+            # splash in a 200-unit radius.
+            "siege": {"range": 750, "missile_speed": 1600, "as_mult": 0.5, "ad": 50, "bonus_ad_mult": 2,
+                      "splash": 200, "size": 0.3},
+            "super": {"as_mult": 1.25, "size": 0.15, "ms_near": 0.5, "ms_near_range": 800},
+        },
+    },
 }
 
 

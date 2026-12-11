@@ -641,6 +641,17 @@ void loadMinions(Rules& r, const std::string& dir, const json::Value& m) {
     o.callForHelp = w["call_for_help_range"].asNumber(o.callForHelp);
     o.siegeAuraAs = w["siege_aura_as"].asNumber(0);
     o.siegeAuraMs = w["siege_aura_ms"].asNumber(0);
+    const json::Value& hb = w["hand_of_baron"];
+    o.baronLoaded = hb.isObject();
+    o.baronGain = hb["gain_range"].asNumber(o.baronGain);
+    o.baronEmpower = hb["empower_range"].asNumber(o.baronEmpower);
+    o.baronKeep = hb["keep_range"].asNumber(o.baronKeep);
+    o.baronMsShare = hb["min_ms_share"].asNumber(o.baronMsShare);
+    o.baronMsCap = hb["min_ms_cap"].asNumber(o.baronMsCap);
+    o.baronDrMin.clear();
+    o.baronDrVal.clear();
+    for (const auto& v : hb["champion_dr"]["minutes"].arr) o.baronDrMin.push_back(v.asNumber(0));
+    for (const auto& v : hb["champion_dr"]["values"].arr) o.baronDrVal.push_back(v.asNumber(0));
     auto growth = [](const json::Value& g) {
         MinionGrowth x;
         x.early = g["early"].asNumber(0);
@@ -666,6 +677,19 @@ void loadMinions(Rules& r, const std::string& dir, const json::Value& m) {
         k.radius = t["radius"].asNumber(48);
         k.gold = t["gold"].asNumber(0);
         k.exp = t["exp"].asNumber(0);
+        const json::Value& kb = hb["types"][name.asString()];
+        k.baron.range = kb["range"].asNumber(0);
+        k.baron.size = kb["size"].asNumber(0);
+        k.baron.champDr = kb["champion_dr"].asNumber(0);
+        k.baron.minionDr = kb["minion_dr"].asNumber(0);
+        k.baron.aoeDr = kb["aoe_dr"].asNumber(0);
+        k.baron.ad = kb["ad"].asNumber(0);
+        k.baron.bonusAdMult = kb["bonus_ad_mult"].asNumber(1);
+        k.baron.asMult = kb["as_mult"].asNumber(1);
+        k.baron.missile = kb["missile_speed"].asNumber(0);
+        k.baron.splash = kb["splash"].asNumber(0);
+        k.baron.msNear = kb["ms_near"].asNumber(0);
+        k.baron.msNearRange = kb["ms_near_range"].asNumber(0);
         for (const auto& wv : t["waves"].arr) {
             MinionKind::Wave x;
             x.from = wv["from"].asNumber(0);
@@ -1900,7 +1924,7 @@ private:
     bool minionAttack();
     bool minionHop(size_t i, double need);
     double minionHitRaw(const Ability& a, const Minion& m, double amp);
-    bool minionDamage(size_t k, double dmg, bool physical, bool attack);
+    bool minionDamage(size_t k, double dmg, bool physical, bool attack, bool area = false);
     int blockedBy_ = -1;  // the minion that stopped this cast's skillshot (minionBlock -> minionsFromCast)
     int careTo_ = -1;  // the teammate (slot) your last heal or shield landed on (5v5)
     bool dying_ = false;  // die() is under way
@@ -8623,6 +8647,8 @@ void TeamFight::stepMinions(double upTo) {
             c.alive = !u.dead_;
             c.targetable = !u.meUntargetable(to) && !u.meHidden(to);
             c.radius = u.rules_.hitbox;
+            c.baron = get(u.fx_, "baron_minions") > 0;  // Hand of Baron
+            c.ms = u.effMs();
             // Call for help: it hurt a champion of the minions' side lately (wiki: they keep at it a short while).
             for (const auto& victim : lastHurt_[1 - s])
                 if (i < victim.size() && victim[i] >= to - 2.0) { c.hitAlly = true; break; }
@@ -8671,10 +8697,11 @@ bool Fight::takeMinionHit(double dmg, double at) {
 
 // Your damage to minion k (after its resists): life steal (attacks) and omnivamp heal you for it (heal(), so 5v5
 // healing rules apply). Returns true if it died by your hand.
-bool Fight::minionDamage(size_t k, double dmg, bool physical, bool attack) {
+bool Fight::minionDamage(size_t k, double dmg, bool physical, bool attack, bool area) {
     MinionField& f = tf_->minions_;
     Minion& m = f.minions()[k];
     if (!m.here(t_) || dmg <= 0) return false;
+    dmg *= f.takenFromChampion(k, area);  // Hand of Baron empowered minions
     const double dealt = std::min(m.hp, dmg);
     res_.minionDamage += dealt;
     double vamp = omnivamp_ + buffVamp_ + (attack ? lifesteal_ : 0.0) + (physical ? get(fx_, "physical_vamp") : 0.0);
@@ -8746,7 +8773,7 @@ void Fight::minionsFromCast(const Ability& a, Vec aim, double amp) {
     for (size_t k : hit) {
         const Minion& m = f.minions()[k];
         if (!m.here(t_)) continue;
-        minionDamage(k, minionHitRaw(a, m, amp), physical, false);
+        minionDamage(k, minionHitRaw(a, m, amp), physical, false, blocked < 0);
     }
 }
 
@@ -8792,7 +8819,7 @@ bool Fight::minionHop(size_t i, double need) {
     int best = -1;
     for (size_t k : f.near(1 - side_, w.x, w.y, range, t_)) {
         const Minion& m = f.minions()[k];
-        if (minionHitRaw(a, m, abilityAmp_) < m.hp) continue;  // it wouldn't die: no refund
+        if (minionHitRaw(a, m, abilityAmp_) * f.takenFromChampion(k, false) < m.hp) continue;  // it wouldn't die: no refund
         const double gap = len(Vec{m.x, m.y} - tw);
         if (gap < bestGap) { bestGap = gap; best = static_cast<int>(k); }
     }
