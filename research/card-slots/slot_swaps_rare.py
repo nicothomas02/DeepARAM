@@ -3,7 +3,9 @@
 Adds to web/src/data/card-slot-swaps.json, for card items that have no swap yet, the best replacement from
 research/rare-items (rare-items-all-judged.json): 1,000+ games and 2%+ of the champion's games (0.5% until Nico's 2026-12-11 card); real games clearly
 ahead of the card item bought within one slot of it (item-real-lead, selection offsets included: gap > 1 pt + 2 SE);
-the shared calibration's simulator prediction for the card build with the swap +0.5 pts or more; and its buyers not
+the shared calibration's simulator prediction for the card build with the swap not clearly against it (above -1 pt;
++0.5 or more until Nico's 2026-12-11 card "Data first": real games decide unless the simulator is clearly against the
+swap, research/rare-items/high-score-left-out-2026-12-11.md); and its buyers not
 augment-led (under 40% of the same role's archive buyers hold an augment that makes players build it 2x+ more).
 Drops existing swaps whose replacement is augment-led the same way (the card is augment-free: those items win
 because of Ethereal Weapon, Ultra Hydra, Upgrade Immolate, Draw Your Sword...). As step 3: items whose stacks the
@@ -24,6 +26,8 @@ his verdicts are observations to test with data and the simulator).
     python3 research/card-slots/slot_swaps_rare.py research/rare-items/rare-items-all-judged.json research/rare-items/aug-led.json research/rare-items/item-circumstances.json
 """
 import json, re, sys
+# Nico 2026-12-11 card "Data first": the simulator only blocks a swap it is clearly against (was +0.5 or more)
+SIM_FLOOR = -1.0
 judged = json.load(open(sys.argv[1])); led = json.load(open(sys.argv[2])); CIRC = json.load(open(sys.argv[3]))
 # Nico 2026-12-11: "keep default build as assuming no augments impacting build". Each gap is re-measured on augment-free
 # games (data/estimates/augment_free.json, the card's own augment-free scoring: each item's augment-driven share of its
@@ -87,7 +91,7 @@ for alias, v in judged.items():
     have = cur["champions"].get(cid, {})
     best = {}
     for r in v["rare"]:
-        if not (r["clear"] and r["sim"] is not None and r["sim"] >= 0.5 and not aug_led(role, r["id"])): continue
+        if not (r["clear"] and r["sim"] is not None and r["sim"] > SIM_FLOOR and not aug_led(role, r["id"])): continue
         # Nico 2026-12-11 card "Raise the card swap minimum pick rate from 0.5% to 2%?" (min_pick_sweep.py: replacements
         # under 2% lost to the card item in archive games the swaps never saw)
         if r["pick"] < 2: continue
@@ -106,7 +110,7 @@ for alias, v in judged.items():
     for f, r in sorted(best.items(), key=lambda x: -x[1]["sim"]):
         if r["id"] in used: continue
         used.add(r["id"]); cur["champions"].setdefault(cid, {})[str(f)] = r["id"]; added.append((alias, r))
-cur["about"] = cur["about"].split(" Since 2026-12-11")[0] + (" Since 2026-12-11 (Nico's card 'Swap when real + sim agree', research/card-slots/slot_swaps_rare.py): also rarer items (0.5%+ of games) whose real lead over the card item in their buy slot clears 1 pt + 2 SE and that the calibrated simulator puts +0.5 pts or more ahead; replacements whose buyers are augment-led (40%+ of the role's buyers hold an augment that drives the item) are left out, old ones included. Items that pay off only in some games (an augment drives them, or their buyers face a particular enemy team: research/rare-items/circumstances.py) stay in-game options, and every gap must also clear on augment-free games (augment_free.json: Nico, 'keep default build as assuming no augments impacting build').")
+cur["about"] = cur["about"].split(" Since 2026-12-11")[0] + (" Since 2026-12-11 (Nico's card 'Swap when real + sim agree', research/card-slots/slot_swaps_rare.py): also rarer items whose real lead over the card item in their buy slot clears 1 pt + 2 SE; replacements whose buyers are augment-led (40%+ of the role's buyers hold an augment that drives the item) are left out, old ones included. Items that pay off only in some games (an augment drives them, or their buyers face a particular enemy team: research/rare-items/circumstances.py) stay in-game options, and every gap must also clear on augment-free games (augment_free.json: Nico, 'keep default build as assuming no augments impacting build'). Since 2026-12-11 (Nico's card 'Raise the card swap minimum pick rate from 0.5% to 2%?'): every replacement needs 2%+ of the champion's games; in owner-archive games the swaps never saw (Nico's own left out), replacements under 2% went 7-23, -25.2 +- 10.8 pts vs the card item, 2%+ swaps +2.9 +- 2.5 (research/card-slots/min_pick_sweep.py). Rarer items stay page options and in-game answers. Since 2026-12-11 (Nico's card 'Data first'): real games decide a rarer swap unless the calibrated simulator is clearly against it (worse than -1 pt; it was +0.5 or more): swaps blocked by the simulator alone did +1.7 +- 3.4 pts vs the card item in owner-archive games, shipped swaps +2.7 +- 2.5 (research/rare-items/high-score-left-out-2026-12-11.md).")
 json.dump(cur, open(path, "w"), indent=0)
 print(f"added {len(added)}, dropped {len(dropped)} augment-led; now {sum(len(m) for m in cur['champions'].values())} slots on {len(cur['champions'])} champions")
 json.dump(dict(added=[(a, r["replaces"], r["item"], r["gap"], r["sim"], r.get("free_gap")) for a, r in added], not_augment_free=not_free, dropped=dropped, kept_old=kept_old,
