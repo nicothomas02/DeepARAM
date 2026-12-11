@@ -2706,8 +2706,14 @@
  },
  "Rakan": {
   "E": {
-   "skip": true,
-   "why": "Battle Dance can only target an allied champion; no self shield or dash in a 1v1"
+   "ally_only": [
+    "shield"
+   ],
+   "shield": null,
+   "geometry": {
+    "move": "none"
+   },
+   "why": "Battle Dance can only target an allied champion: counted only as the shield it gives allies (ally_only, BaseShield plus 70% AP for 3 s), cast on cooldown in team fights; the dash to the ally is not modeled (geometry move none); no self shield in a 1v1"
   }
  },
  "Rell": {

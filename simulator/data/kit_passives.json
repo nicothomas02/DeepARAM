@@ -401,9 +401,17 @@
  },
  "Akshan": {
   "effects": {
-   "attack_rate": 0.6
+   "attack_rate": 0.6,
+   "trig_on": 3,
+   "trig_every": 3,
+   "trig_cd_l1": 16,
+   "trig_cd_l18": 4,
+   "trig_shield_flat_l1": 40,
+   "trig_shield_flat_l18": 280,
+   "trig_shield_bonus_ad": 0.35,
+   "trig_shield_duration": 2
   },
-  "why": "Attack rate 0.6 from Akshan's own real games (fitted 2026-11-29 for every champion, Nico: \"can we do this to all other champs as well\"; research/deep-review/sim-vs-real/fit_rates.py): in the 1,244 archived Mayhem games (76 players) the team damage share gap is -6.0 at 0.25, -3.2 at 0.4, -0.7 at 0.55, +1.6 at 0.7, +3.6 at 0.85, +5.4 at 1.0 points; physical share is 79% real, 89% simulated at the old rate 1 and 89% at 0.6. Kept because the gap was more than twice its noise, physical share doesn't move away from real, and the rate is 0.35 or more"
+  "why": "Attack rate 0.6 from Akshan's own real games (fitted 2026-11-29 for every champion, Nico: \"can we do this to all other champs as well\"; research/deep-review/sim-vs-real/fit_rates.py): in the 1,244 archived Mayhem games (76 players) the team damage share gap is -6.0 at 0.25, -3.2 at 0.4, -0.7 at 0.55, +1.6 at 0.7, +3.6 at 0.85, +5.4 at 1.0 points; physical share is 79% real, 89% simulated at the old rate 1 and 89% at 0.6. Kept because the gap was more than twice its noise, physical share doesn't move away from real, and the rate is 0.35 or more Kit shield (game files, ~/.cache bins 11-30; the sim measured 0 shield per fight before, 12-11). Dirty Fighting: every third hit on a champion gives a shield of 40 to 280 (by level) plus 35% bonus AD for 2 s; cooldown 16 s, 4 s less at levels 6, 11 and 16 (read as a straight line 16 to 4). Counted on any third hit, not only on the same champion."
  },
  "Draven": {
   "effects": {
@@ -475,9 +483,17 @@
  },
  "Rakan": {
   "effects": {
-   "attack_rate": 0.66
+   "attack_rate": 0.66,
+   "trig_on": 7,
+   "trig_cd_l1": 40,
+   "trig_cd_l18": 14.5,
+   "trig_shield_flat_l1": 30,
+   "trig_shield_flat_l18": 225,
+   "trig_shield_ap": 0.95,
+   "trig_shield_duration_l1": 40,
+   "trig_shield_duration_l18": 14.5
   },
-  "why": "Attack rate 0.66 from Rakan's own real games, not the caster rate 0.4 (Nico 2026-11-29: casters who poke from range versus ones who weave attacks between abilities; research/deep-review/sim-vs-real/caster_range.py): in the 1,244 archived Mayhem games (35 players) its basic attacks (physical damage) were 2.8% of its team's damage, 1.7% simulated at 0.4 (3.8 standard errors apart; its own physical share 25.7% real, 15.3% simulated, the same direction). Range doesn't predict it across the 54 casters (correlation 0.0 with attack range, 0.1 with ability reach), so each rate comes from the champion's own games"
+  "why": "Attack rate 0.66 from Rakan's own real games, not the caster rate 0.4 (Nico 2026-11-29: casters who poke from range versus ones who weave attacks between abilities; research/deep-review/sim-vs-real/caster_range.py): in the 1,244 archived Mayhem games (35 players) its basic attacks (physical damage) were 2.8% of its team's damage, 1.7% simulated at 0.4 (3.8 standard errors apart; its own physical share 25.7% real, 15.3% simulated, the same direction). Range doesn't predict it across the 54 casters (correlation 0.0 with attack range, 0.1 with ability reach), so each rate comes from the champion's own games Kit shield (game files, ~/.cache bins 11-30; the sim measured 0 shield per fight before, 12-11). Fey Feathers: a shield of 30 to 225 (by level) plus 95% AP that stays until broken, back every 40 s minus 1.5 s per level (14.5 s at 18), taken here when Rakan is in a fight (within 700 of an enemy). Not counted: attacks and abilities on champions cutting the cooldown by 1 s."
  },
  "Gangplank": {
   "effects": {
@@ -544,5 +560,64 @@
    "form_attack_range": 500
   },
   "why": "Transform (JayceStanceHtG): R swaps Mercury Hammer and Mercury Cannon, each form with its own Q, W and E on their own cooldowns (the variants in champion_overrides.json); he turns when his form's abilities are down and the other form has one up. Fights open in Cannon Form, poking before the engage (an assumption: the game data doesn't say which form a fight starts in). Cannon Form attacks from 500 (125 + RangedFormRangeIncrease 375, form_attack_range); Transform's next-attack bonuses are left out. Form choice (Nico 2026-12-06): players poke in Cannon Form and take Hammer only when jumped on or to catch an enemy out (one held in crowd control), then go back once the hammer abilities are spent (form_ranged 2: the toggled form is the ranged one). Thresholds are assumptions: jumped on = an enemy within 300 units plus both hitboxes; caught out = the target is held in crowd control or below 35% health."
+ },
+ "Blitzcrank": {
+  "effects": {
+   "trig_on": 12,
+   "trig_self_below": 0.3,
+   "trig_cd": 90,
+   "trig_shield_max_mana": 0.35,
+   "trig_shield_duration": 10
+  },
+  "why": "Kit shield (game files, ~/.cache bins 11-30; the sim measured 0 shield per fight before, 12-11). Mana Barrier: when damage leaves Blitzcrank below 30% Health, a shield of 35% maximum Mana for 10 s, every 90 s (bin ManaRatio 0.35, the cherry-mode ratio 2 / 20 s cooldown is Arena only, not Kiwi)."
+ },
+ "Malphite": {
+  "effects": {
+   "start_shield_own_hp": 0.1
+  },
+  "why": "Kit shield (game files, ~/.cache bins 11-30; the sim measured 0 shield per fight before, 12-11). Granite Shield: 10% maximum Health, up while Malphite takes no damage. ASSUMPTION: full when the fight starts and not regained in it (it comes back only after PassiveCooldown, 10 s down to 8 s, with no damage taken, which rarely happens mid-fight)."
+ },
+ "Poppy": {
+  "effects": {
+   "trig_on": 1,
+   "trig_cd_l1": 16,
+   "trig_cd_l18": 8,
+   "trig_shield_own_hp_l1": 0.11,
+   "trig_shield_own_hp_l18": 0.2,
+   "trig_shield_duration": 3
+  },
+  "why": "Kit shield (game files, ~/.cache bins 11-30; the sim measured 0 shield per fight before, 12-11). Iron Ambassador: an attack throws the buckler; picking it up gives a shield of 11% to 20% maximum Health (by level) for 3 s; cooldown 16 s, 4 s less at levels 7 and 13 (read as a straight line 16 to 8). ASSUMPTION: every buckler is picked up (ShieldPickUpTime 4 s; how often players miss it is not known)."
+ },
+ "Vi": {
+  "effects": {
+   "trig_on": 2,
+   "trig_cd_l1": 16,
+   "trig_cd_l18": 11.5,
+   "trig_shield_own_hp": 0.1,
+   "trig_shield_duration": 3
+  },
+  "why": "Kit shield (game files, ~/.cache bins 11-30; the sim measured 0 shield per fight before, 12-11). Blast Shield: an ability that hits an enemy gives a shield of 10% maximum Health for 3 s; cooldown 16 s at level 1, 0.5 s less per level to 11.5 s at level 10 (read as a straight line to level 18). Denting Blows' 4 s off the cooldown is not counted."
+ },
+ "Camille": {
+  "effects": {
+   "trig_on": 1,
+   "trig_cd_l1": 14,
+   "trig_cd_l18": 8,
+   "trig_shield_own_hp_l1": 0.1,
+   "trig_shield_own_hp_l18": 0.2,
+   "trig_shield_duration": 2
+  },
+  "why": "Kit shield (game files, ~/.cache bins 11-30; the sim measured 0 shield per fight before, 12-11). Adaptive Defenses: an attack on an enemy champion gives a shield of 10/15/20% maximum Health (levels 1/7/13) for 2 s; cooldown 14/11/8 s (both read as straight lines). ASSUMPTION: it blocks all damage; in game it blocks only that champion's damage type, so this overcounts a little against mixed teams."
+ },
+ "Shen": {
+  "effects": {
+   "trig_on": 13,
+   "trig_cd": 11,
+   "trig_shield_flat_l1": 47,
+   "trig_shield_flat_l18": 120,
+   "trig_shield_bonus_hp": 0.13,
+   "trig_shield_duration": 2.5
+  },
+  "why": "Kit shield (game files, ~/.cache bins 11-30; the sim measured 0 shield per fight before, 12-11). Ki Barrier: casting an ability gives a shield of 47 to 120 (by level) plus 13% bonus Health for 2.5 s, every 11 s. Not counted: Twilight Assault cutting the cooldown when it hits, and the 1.3x Zed quest."
  }
 }

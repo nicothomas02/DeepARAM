@@ -87,3 +87,17 @@ def test_ksante_mark_deals_max_health_damage():
     c = next(c for c in load_json(DATA_DIR / "champions.json")["champions"] if c["id"] == "KSante")
     hits = c["passives"][0]["hits"]
     assert any(h["target"] == "target_max_hp" and h["scaling"]["const"] == 0.02 for h in hits)
+
+
+def test_kit_shields_absorb_damage(run_json):
+    """Passive and ability shields in the kits (kit_passives.json triggers, Malphite's start shield; game file values)
+    absorb damage: each of these measured 0 shield a fight before 2026-12-11. Rakan's Battle Dance only shields allies,
+    so it counts in heal_shield_allies (a fixed build, as a search could pick an augment that changes the kit)."""
+    for champ in ("Blitzcrank", "Malphite", "Poppy", "Vi", "Camille", "Shen", "Rakan", "Akshan"):
+        args = ["--champ", champ, "--trials", 60, "--seed", 7, "--json", "--set", "level=14"]
+        if champ == "Rakan":
+            args += ["--items", "unending_despair,thornmail,warmogs"]
+        s = run_json("mayhem_sim", args)["builds"][0]["summary"]
+        assert s["shielding"] > 0, champ
+        if champ == "Rakan":
+            assert s["heal_shield_allies"] > 0, champ

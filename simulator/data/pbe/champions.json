@@ -1046,7 +1046,15 @@
    "notes": [],
    "kit": {
     "effects": {
-     "attack_rate": 0.6
+     "attack_rate": 0.6,
+     "trig_on": 3,
+     "trig_every": 3,
+     "trig_cd_l1": 16,
+     "trig_cd_l18": 4,
+     "trig_shield_flat_l1": 40,
+     "trig_shield_flat_l18": 280,
+     "trig_shield_bonus_ad": 0.35,
+     "trig_shield_duration": 2
     }
    }
   },
@@ -4392,7 +4400,16 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "trig_on": 12,
+     "trig_self_below": 0.3,
+     "trig_cd": 90,
+     "trig_shield_max_mana": 0.35,
+     "trig_shield_duration": 10
+    }
+   }
   },
   {
    "id": "Brand",
@@ -5749,7 +5766,17 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "trig_on": 1,
+     "trig_cd_l1": 14,
+     "trig_cd_l18": 8,
+     "trig_shield_own_hp_l1": 0.1,
+     "trig_shield_own_hp_l18": 0.2,
+     "trig_shield_duration": 2
+    }
+   }
   },
   {
    "id": "Cassiopeia",
@@ -20730,6 +20757,7 @@
    ],
    "kit": {
     "effects": {
+     "start_shield_own_hp": 0.1,
      "armor_total_pct": 0.3
     }
    }
@@ -26413,6 +26441,12 @@
    ],
    "kit": {
     "effects": {
+     "trig_on": 1,
+     "trig_cd_l1": 16,
+     "trig_cd_l18": 8,
+     "trig_shield_own_hp_l1": 0.11,
+     "trig_shield_own_hp_l18": 0.2,
+     "trig_shield_duration": 3,
      "armor_total_pct": 0.16,
      "mr_total_pct": 0.16
     }
@@ -27259,6 +27293,42 @@
      "notes": []
     },
     {
+     "slot": "E",
+     "name": "RakanE",
+     "rank": 5,
+     "cooldown": 12.0,
+     "cast_time": 0.25,
+     "shield": null,
+     "ally": true,
+     "cost": 60.0,
+     "targeting": "TargetOrLocation",
+     "area": "aoe",
+     "duration": 3.0,
+     "geometry": {
+      "shape": "circle",
+      "range": 650.0,
+      "radius": 175.0,
+      "width": 0.0,
+      "angle": 0.0,
+      "speed": 0,
+      "on_self": false,
+      "move": "none"
+     },
+     "hits": [],
+     "mode_overrides": [],
+     "notes": [
+      "cooldown is the ammo recharge time",
+      "hand override: Battle Dance can only target an allied champion: counted only as the shield it gives allies (ally_only, BaseShield plus 70% AP for 3 s), cast on cooldown in team fights; the dash to the ally is not modeled (geometry move none); no self shield in a 1v1"
+     ],
+     "ally_shield": {
+      "scaling": {
+       "const": 150.0,
+       "ap": 0.7
+      },
+      "duration": 3.0
+     }
+    },
+    {
      "slot": "R",
      "name": "RakanR",
      "rank": 3,
@@ -27308,7 +27378,15 @@
    "notes": [],
    "kit": {
     "effects": {
-     "attack_rate": 0.66
+     "attack_rate": 0.66,
+     "trig_on": 7,
+     "trig_cd_l1": 40,
+     "trig_cd_l18": 14.5,
+     "trig_shield_flat_l1": 30,
+     "trig_shield_flat_l18": 225,
+     "trig_shield_ap": 0.95,
+     "trig_shield_duration_l1": 40,
+     "trig_shield_duration_l18": 14.5
     }
    }
   },
@@ -31339,7 +31417,17 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "trig_on": 13,
+     "trig_cd": 11,
+     "trig_shield_flat_l1": 47,
+     "trig_shield_flat_l18": 120,
+     "trig_shield_bonus_hp": 0.13,
+     "trig_shield_duration": 2.5
+    }
+   }
   },
   {
    "id": "Shyvana",
@@ -38883,7 +38971,16 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "trig_on": 2,
+     "trig_cd_l1": 16,
+     "trig_cd_l18": 11.5,
+     "trig_shield_own_hp": 0.1,
+     "trig_shield_duration": 3
+    }
+   }
   },
   {
    "id": "Viego",
