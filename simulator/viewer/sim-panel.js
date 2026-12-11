@@ -203,7 +203,6 @@
 
   window.onReplayLoad = (c, tr, isCustom) => {
     const changedChamp = !champ || champ.id !== c.id;
-    if (changedChamp) offerKitchen(null);
     champ = c; trace = tr; custom = isCustom;
     setTitle();
     if (meta && (changedChamp || !isCustom)) fillFromTrace();
@@ -808,140 +807,11 @@
       d.textContent = ` ${change > 0 ? "▲" : "▼"} ` + (isSimple ? T("{pct}% {what} vs the Realistic default", vs) : T("{pct}% {what} vs default", vs));
       $("simStatus").append(d);
     }
-    offerKitchen({ champion: champ.id, items: res.builds[0].build.items, augments: res.builds[0].build.augments,
-      sim: { mode, mean_dps: best.mean_dps, survival_rate: best.survival_rate, time_alive: best.time_alive } }, patch === "live", isSimple);
     showAlternatives(withBuild ? [] : res.builds);
     RV().showTrace(tr);
     trace = tr;
     fillFromTrace();
   }
-  // ---------- The Kitchen ----------
-  // A simulated build can be sent to The Kitchen with a title and a few words, by a signed-in visitor.
-  // It goes into The Kitchen's review queue (POST /api/kitchen/submissions) and shows there once accepted.
-  /** @type {SimKitchenBuild | null} */
-  let kitchen = null;
-  const entry = (/** @type {"items" | "augments"} */ list, /** @type {string} */ key) => (meta && meta[list].find((e) => e.key === key)) || null;
-  // Only Realistic fights go, so every build there is measured the same way.
-  /** @param {SimKitchenBuild | null} build @param {boolean} [live] @param {boolean} [isSimple] */
-  function offerKitchen(build, live, isSimple) {
-    $("submitBox").hidden = !build;
-    kitchen = build && live && !isSimple ? build : null;
-    $("kitchenBtn").hidden = !kitchen;
-    $("kitchenBtn").disabled = false;
-    $("kitchenForm").hidden = true;
-    $("kitchenNote").textContent = build && !live ? T("Only live-patch builds can go to The Kitchen.")
-      : build && isSimple ? T("Only Realistic fights can go to The Kitchen.") : "";
-  }
-  // The site's bot check, when it's switched on: usually invisible, sometimes a box to tick under the button.
-  /** @type {string | null} */
-  let checkWidget = null;
-  /** @returns {Promise<string>} */
-  async function botCheck() {
-    /** @type {{siteKey?: string, script?: string}} */
-    const cfg = await fetch("/api/bot-check").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-    if (!cfg.siteKey) return "";
-    if (!window.turnstile) {
-      await new Promise((ok, fail) => {
-        const s = document.createElement("script");
-        s.src = /** @type {string} */ (cfg.script); s.async = true; s.onload = ok;
-        s.onerror = () => fail(new Error(T("The bot check couldn't load. Try again in a moment.")));
-        document.head.append(s);
-      });
-    }
-    let box = $("submitCheck");
-    if (!box) { box = document.createElement("div"); box.id = "submitCheck"; $("submitBox").append(box); }
-    // The script above sets window.turnstile.
-    const turnstile = /** @type {SimTurnstile} */ (window.turnstile);
-    if (checkWidget !== null) turnstile.remove(checkWidget);
-    const into = box;
-    return new Promise((ok, fail) => {
-      checkWidget = turnstile.render(into, {
-        sitekey: /** @type {string} */ (cfg.siteKey), appearance: "interaction-only",
-        callback: ok,
-        "error-callback": () => fail(new Error(T("The bot check didn't pass. Try again."))),
-      });
-    });
-  }
-  // The Kitchen's own messages come in English and are translated from its dictionary (/i18n/kitchen/).
-  /** @type {Promise<Record<string, string>> | null} */
-  let kitchenDict = null;
-  /** @param {string} s */
-  async function kitchenText(s) {
-    if (window.I18N.lang === "en") return s;
-    if (!kitchenDict) kitchenDict = fetch(`/i18n/kitchen/${window.I18N.lang}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-    return (await kitchenDict)[s] || s;
-  }
-  /** @param {string} text @param {{href: string, text: string}} [link] */
-  function kitchenNote(text, link) {
-    const n = $("kitchenNote");
-    n.textContent = text;
-    if (link) {
-      const a = document.createElement("a");
-      a.href = link.href; a.target = "_top"; a.textContent = link.text;
-      n.append(" ", a);
-    }
-  }
-  $("kitchenBtn").addEventListener("click", async () => {
-    if (!kitchen) return;
-    $("kitchenBtn").disabled = true;
-    kitchenNote(T("Checking your account…"));
-    /** @type {{signedIn?: boolean}} */
-    const acct = await fetch("/api/account", { cache: "no-store" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-    $("kitchenBtn").disabled = false;
-    if (!acct.signedIn) {
-      kitchenNote(T("Sign in to send builds to The Kitchen."), { href: "/account", text: T("Sign in") });
-      return;
-    }
-    kitchenNote("");
-    $("kitchenBtn").hidden = true;
-    $("kitchenForm").hidden = false;
-    $("kitchenTitle").focus();
-  });
-  $("kitchenCancel").addEventListener("click", () => {
-    $("kitchenForm").hidden = true;
-    $("kitchenBtn").hidden = !kitchen;
-    kitchenNote("");
-  });
-  $("kitchenForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    if (!kitchen) return;
-    const title = $("kitchenTitle").value.trim(), description = $("kitchenDesc").value.trim();
-    if (title.length < 3) { kitchenNote(T("Give your build a title of at least 3 characters.")); $("kitchenTitle").focus(); return; }
-    if (description.length < 20) { kitchenNote(T("Write at least 20 characters on why it works.")); $("kitchenDesc").focus(); return; }
-    $("kitchenSend").disabled = true;
-    kitchenNote(T("Sending…"));
-    try {
-      const check = await botCheck();
-      /** @type {SimKitchenBuild & {title: string, description: string, lang: string, item_ids: number[], augment_ids: number[], item_names: string[], augment_names: string[], check?: string}} */
-      const body = {
-        ...kitchen, title, description, lang: window.I18N.lang,
-        // Ids for the names in other languages, and the English names, both in build order.
-        item_ids: /** @type {number[]} */ (kitchen.items.map((k) => entry("items", k)?.id).filter(Boolean)),
-        augment_ids: /** @type {number[]} */ (kitchen.augments.map((k) => entry("augments", k)?.id).filter(Boolean)),
-        item_names: /** @type {string[]} */ (kitchen.items.map((k) => entry("items", k)?.en).filter(Boolean)),
-        augment_names: /** @type {string[]} */ (kitchen.augments.map((k) => entry("augments", k)?.en).filter(Boolean)),
-      };
-      if (check) body.check = check;
-      const r = await fetch("/api/kitchen/submissions", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-      /** @type {{error?: string}} */
-      const b = await r.json().catch(() => ({}));
-      if (r.status === 401) {
-        kitchenNote(T("Sign in to send builds to The Kitchen."), { href: "/account", text: T("Sign in") });
-        return;
-      }
-      if (r.status === 404) throw new Error(T("Submissions open soon."));
-      if (!r.ok) throw new Error(b.error ? await kitchenText(b.error) : "");
-      $("kitchenForm").hidden = true;
-      $("kitchenTitle").value = ""; $("kitchenDesc").value = "";
-      kitchen = null;
-      kitchenNote(T("Sent! It shows in The Kitchen once it's approved."));
-    } catch (err) {
-      kitchenNote(/** @type {Error} */ (err).message || T("The Kitchen couldn't be reached. Try again in a moment."));
-    } finally {
-      $("kitchenSend").disabled = false;
-    }
-  });
-
   /** @param {SimBuildsResult["builds"]} builds */
   function showAlternatives(builds) {
     const box = $("alts");

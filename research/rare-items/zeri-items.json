@@ -1,0 +1,639 @@
+[
+ {
+  "item": "Death's Dance",
+  "id": 6333,
+  "pick": 0.7,
+  "lead": 4.8,
+  "se": 0.45,
+  "free": 3.9,
+  "aug_share": 0.222,
+  "slot": 3,
+  "n": 56,
+  "diffs": [],
+  "aug": [
+   "Draw Your Sword",
+   4.4
+  ]
+ },
+ {
+  "item": "Endless Hunger",
+  "id": 2517,
+  "pick": 0.8,
+  "lead": 4.7,
+  "se": 0.44,
+  "free": 3.4,
+  "aug_share": 0.403,
+  "slot": 4,
+  "n": 51,
+  "diffs": [],
+  "aug": [
+   "Blunt Force",
+   2.9
+  ]
+ },
+ {
+  "item": "Hexoptics C44",
+  "id": 2523,
+  "pick": 1.1,
+  "lead": 3.5,
+  "se": 0.37,
+  "free": 3.5,
+  "aug_share": 0.056,
+  "slot": 3,
+  "n": 161,
+  "diffs": [
+   "enemy tanks -0.22",
+   "game min -1.44"
+  ],
+  "aug": null
+ },
+ {
+  "item": "Mercurial Scimitar",
+  "id": 3139,
+  "pick": 2.2,
+  "lead": 3.3,
+  "se": 0.26,
+  "free": 3.3,
+  "aug_share": 0,
+  "slot": 5,
+  "n": 57,
+  "diffs": [
+   "ally magic +0.07"
+  ],
+  "aug": [
+   "Leg Day",
+   4.5
+  ]
+ },
+ {
+  "item": "Maw of Malmortius",
+  "id": 3156,
+  "pick": 0.7,
+  "lead": 2.9,
+  "se": 0.46,
+  "free": 2.6,
+  "aug_share": 0.176,
+  "slot": 5,
+  "n": 85,
+  "diffs": [
+   "enemy magic +0.08"
+  ],
+  "aug": [
+   "Critical Missile",
+   2.1
+  ]
+ },
+ {
+  "item": "Experimental Hexplate",
+  "id": 3073,
+  "pick": 2.0,
+  "lead": 2.3,
+  "se": 0.28,
+  "free": 2.2,
+  "aug_share": 0.063,
+  "slot": 3,
+  "n": 26,
+  "diffs": [],
+  "aug": [
+   "Dashing",
+   9.7
+  ]
+ },
+ {
+  "item": "Stormrazor",
+  "id": 3095,
+  "pick": 1.4,
+  "lead": 2.2,
+  "se": 0.32,
+  "free": 2.5,
+  "aug_share": 0.091,
+  "slot": null,
+  "n": 19,
+  "diffs": [],
+  "aug": [
+   "HEAVY",
+   6.5
+  ]
+ },
+ {
+  "item": "Kaenic Rookern",
+  "id": 2504,
+  "pick": 1.4,
+  "lead": 2.1,
+  "se": 0.33,
+  "free": 2.1,
+  "aug_share": 0,
+  "slot": 3,
+  "n": 14,
+  "diffs": [],
+  "aug": null
+ },
+ {
+  "item": "Terminus",
+  "id": 3302,
+  "pick": 1.2,
+  "lead": 1.9,
+  "se": 0.36,
+  "free": 1.9,
+  "aug_share": 0,
+  "slot": 4,
+  "n": 235,
+  "diffs": [
+   "enemy tanks +0.18",
+   "game min -1.42"
+  ],
+  "aug": [
+   "3176",
+   2.0
+  ]
+ },
+ {
+  "item": "Randuin's Omen",
+  "id": 3143,
+  "pick": 2.1,
+  "lead": 1.6,
+  "se": 0.26,
+  "free": 1.7,
+  "aug_share": 0.044,
+  "slot": 4,
+  "n": 17,
+  "diffs": [
+   "enemy magic -0.08"
+  ],
+  "aug": [
+   "Twice Thrice",
+   5.1
+  ]
+ },
+ {
+  "item": "Mortal Reminder",
+  "id": 3033,
+  "pick": 14.9,
+  "lead": 1.5,
+  "se": 0.1,
+  "free": 1.5,
+  "aug_share": 0,
+  "slot": 4,
+  "n": 342,
+  "diffs": [
+   "enemy tanks -0.11",
+   "game min -0.98"
+  ],
+  "aug": [
+   "Bread and Cheese",
+   2.5
+  ]
+ },
+ {
+  "item": "Lord Dominik's Regards",
+  "id": 3036,
+  "pick": 42.6,
+  "lead": 1.5,
+  "se": 0.06,
+  "free": 0.8,
+  "aug_share": 0.303,
+  "slot": 4,
+  "n": 725,
+  "diffs": [
+   "enemy tanks +0.19",
+   "game min -1.26",
+   "ally magic +0.02"
+  ],
+  "aug": [
+   "Big Shot",
+   1.7
+  ]
+ },
+ {
+  "item": "Infinity Edge",
+  "id": 3031,
+  "pick": 69.9,
+  "lead": 1.3,
+  "se": 0.05,
+  "free": 1.2,
+  "aug_share": 0.272,
+  "slot": 3,
+  "n": 1795,
+  "diffs": [
+   "game min -1.95"
+  ],
+  "aug": [
+   "Upgrade Infinity Edge",
+   1.3
+  ]
+ },
+ {
+  "item": "Bloodthirster",
+  "id": 3072,
+  "pick": 17.8,
+  "lead": 1.3,
+  "se": 0.09,
+  "free": 1.3,
+  "aug_share": 0.152,
+  "slot": 4,
+  "n": 705,
+  "diffs": [
+   "game min -0.38",
+   "ally magic +0.02"
+  ],
+  "aug": [
+   "Upgrade Infinity Edge",
+   1.3
+  ]
+ },
+ {
+  "item": "Phantom Dancer",
+  "id": 3046,
+  "pick": 1.3,
+  "lead": 1.2,
+  "se": 0.34,
+  "free": 1.5,
+  "aug_share": 0.097,
+  "slot": 3,
+  "n": 115,
+  "diffs": [
+   "enemy tanks -0.21",
+   "game min -1.65"
+  ],
+  "aug": [
+   "Big Shot",
+   3.6
+  ]
+ },
+ {
+  "item": "Runaan's Hurricane",
+  "id": 3085,
+  "pick": 64.7,
+  "lead": 1.2,
+  "se": 0.05,
+  "free": 1.2,
+  "aug_share": 0.104,
+  "slot": 2,
+  "n": 621,
+  "diffs": [
+   "game min -2.71"
+  ],
+  "aug": [
+   "Tap Dancer",
+   1.4
+  ]
+ },
+ {
+  "item": "Yun Tal Wildarrows",
+  "id": 3032,
+  "pick": 63.3,
+  "lead": 0.8,
+  "se": 0.05,
+  "free": 0.5,
+  "aug_share": 0.232,
+  "slot": 1,
+  "n": 455,
+  "diffs": [
+   "game min -3.37"
+  ],
+  "aug": [
+   "Still Here",
+   1.9
+  ]
+ },
+ {
+  "item": "Blade of The Ruined King",
+  "id": 3153,
+  "pick": 21.2,
+  "lead": 0.8,
+  "se": 0.08,
+  "free": 0.9,
+  "aug_share": 0.19,
+  "slot": 3,
+  "n": 841,
+  "diffs": [
+   "enemy tanks +0.15",
+   "game min -1.89"
+  ],
+  "aug": [
+   "Double Tap",
+   1.5
+  ]
+ },
+ {
+  "item": "Fiendhunter Bolts",
+  "id": 2512,
+  "pick": 26.1,
+  "lead": 0.4,
+  "se": 0.08,
+  "free": 0.7,
+  "aug_share": 0.088,
+  "slot": 3,
+  "n": 101,
+  "diffs": [
+   "game min -1.03"
+  ],
+  "aug": [
+   "Lightning Strikes",
+   3.1
+  ]
+ },
+ {
+  "item": "Wit's End",
+  "id": 3091,
+  "pick": 0.7,
+  "lead": -0.1,
+  "se": 0.47,
+  "free": -0.0,
+  "aug_share": 0.123,
+  "slot": 4,
+  "n": 163,
+  "diffs": [
+   "enemy magic +0.04",
+   "game min -1.78"
+  ],
+  "aug": [
+   "Typhoon",
+   1.7
+  ]
+ },
+ {
+  "item": "Kraken Slayer",
+  "id": 6672,
+  "pick": 3.7,
+  "lead": -0.5,
+  "se": 0.2,
+  "free": -0.3,
+  "aug_share": 0.127,
+  "slot": 2,
+  "n": 338,
+  "diffs": [
+   "game min -1.81"
+  ],
+  "aug": [
+   "Double Tap",
+   1.7
+  ]
+ },
+ {
+  "item": "Titanic Hydra",
+  "id": 3748,
+  "pick": 0.7,
+  "lead": -0.7,
+  "se": 0.45,
+  "free": -0.9,
+  "aug_share": 0.281,
+  "slot": 3,
+  "n": 6,
+  "diffs": [],
+  "aug": null
+ },
+ {
+  "item": "Statikk Shiv",
+  "id": 3087,
+  "pick": 26.7,
+  "lead": -0.8,
+  "se": 0.07,
+  "free": -0.7,
+  "aug_share": 0.066,
+  "slot": 1,
+  "n": 177,
+  "diffs": [
+   "game min -1.67"
+  ],
+  "aug": null
+ },
+ {
+  "item": "Immortal Shieldbow",
+  "id": 6673,
+  "pick": 1.9,
+  "lead": -1.0,
+  "se": 0.28,
+  "free": -1.1,
+  "aug_share": 0.038,
+  "slot": 3,
+  "n": 77,
+  "diffs": [],
+  "aug": [
+   "Vampirism",
+   2.9
+  ]
+ },
+ {
+  "item": "The Collector",
+  "id": 6676,
+  "pick": 13.5,
+  "lead": -1.1,
+  "se": 0.11,
+  "free": -1.0,
+  "aug_share": 0.145,
+  "slot": 2,
+  "n": 913,
+  "diffs": [
+   "game min -1.64"
+  ],
+  "aug": [
+   "Upgrade Collector",
+   2.1
+  ]
+ },
+ {
+  "item": "Jak'Sho, The Protean",
+  "id": 6665,
+  "pick": 1.4,
+  "lead": -1.2,
+  "se": 0.33,
+  "free": -1.3,
+  "aug_share": 0.095,
+  "slot": 4,
+  "n": 48,
+  "diffs": [],
+  "aug": [
+   "Soul Siphon",
+   2.6
+  ]
+ },
+ {
+  "item": "Navori Flickerblade",
+  "id": 6675,
+  "pick": 0.6,
+  "lead": -1.7,
+  "se": 0.51,
+  "free": -1.8,
+  "aug_share": 0.014,
+  "slot": 3,
+  "n": 246,
+  "diffs": [
+   "game min -2.65"
+  ],
+  "aug": null
+ },
+ {
+  "item": "Nashor's Tooth",
+  "id": 3115,
+  "pick": 0.9,
+  "lead": -3.5,
+  "se": 0.4,
+  "free": -3.5,
+  "aug_share": 0.036,
+  "slot": 2,
+  "n": 198,
+  "diffs": [
+   "game min -2.70"
+  ],
+  "aug": [
+   "Marksmage",
+   1.7
+  ]
+ },
+ {
+  "item": "Lich Bane",
+  "id": 3100,
+  "pick": 0.8,
+  "lead": -3.7,
+  "se": 0.42,
+  "free": -3.7,
+  "aug_share": 0.02,
+  "slot": 2,
+  "n": 23,
+  "diffs": [
+   "game min -1.69"
+  ],
+  "aug": [
+   "Marksmage",
+   3.9
+  ]
+ },
+ {
+  "item": "Zhonya's Hourglass",
+  "id": 3157,
+  "pick": 0.8,
+  "lead": -3.9,
+  "se": 0.44,
+  "free": -3.8,
+  "aug_share": 0.02,
+  "slot": 3,
+  "n": 31,
+  "diffs": [],
+  "aug": [
+   "Upgrade Zhonya's",
+   17.9
+  ]
+ },
+ {
+  "item": "Void Staff",
+  "id": 3135,
+  "pick": 1.6,
+  "lead": -4.4,
+  "se": 0.3,
+  "free": -4.3,
+  "aug_share": 0.047,
+  "slot": 5,
+  "n": 54,
+  "diffs": [],
+  "aug": [
+   "It's Killing Time",
+   4.3
+  ]
+ },
+ {
+  "item": "Stormsurge",
+  "id": 4646,
+  "pick": 1.9,
+  "lead": -5.5,
+  "se": 0.28,
+  "free": -5.8,
+  "aug_share": 0.21,
+  "slot": 3,
+  "n": 30,
+  "diffs": [],
+  "aug": [
+   "Upgrade Stormsurge",
+   13.8
+  ]
+ },
+ {
+  "item": "Rabadon's Deathcap",
+  "id": 3089,
+  "pick": 3.3,
+  "lead": -5.6,
+  "se": 0.21,
+  "free": -5.5,
+  "aug_share": 0.134,
+  "slot": 3,
+  "n": 208,
+  "diffs": [],
+  "aug": [
+   "Eureka",
+   2.6
+  ]
+ },
+ {
+  "item": "Serpent's Fang",
+  "id": 6695,
+  "pick": 1.5,
+  "lead": -5.9,
+  "se": 0.31,
+  "free": -5.9,
+  "aug_share": 0,
+  "slot": 4,
+  "n": 112,
+  "diffs": [
+   "game min -1.30"
+  ],
+  "aug": [
+   "Weapon of Destiny",
+   3.0
+  ]
+ },
+ {
+  "item": "Shadowflame",
+  "id": 4645,
+  "pick": 4.0,
+  "lead": -6.8,
+  "se": 0.19,
+  "free": -6.7,
+  "aug_share": 0.085,
+  "slot": 3,
+  "n": 158,
+  "diffs": [
+   "game min -0.88"
+  ],
+  "aug": [
+   "Witchful Thinking",
+   2.5
+  ]
+ },
+ {
+  "item": "Malignance",
+  "id": 3118,
+  "pick": 3.3,
+  "lead": -6.9,
+  "se": 0.21,
+  "free": -6.8,
+  "aug_share": 0.077,
+  "slot": 1,
+  "n": 125,
+  "diffs": [
+   "game min -2.17"
+  ],
+  "aug": [
+   "Glass Cannon",
+   5.4
+  ]
+ },
+ {
+  "item": "Luden's Echo",
+  "id": 6655,
+  "pick": 0.5,
+  "lead": -7.3,
+  "se": 0.53,
+  "free": -7.2,
+  "aug_share": 0.036,
+  "slot": 1,
+  "n": 80,
+  "diffs": [
+   "enemy tanks -0.23",
+   "game min -1.71"
+  ],
+  "aug": [
+   "Apex Inventor",
+   5.0
+  ]
+ }
+]

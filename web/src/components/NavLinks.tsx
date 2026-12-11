@@ -62,7 +62,7 @@ function NavMenu({ item, current, pathname }: { item: NavItem; current: boolean;
   const toggle = () => {
     if (at) return setAt(null);
     const r = btn.current!.getBoundingClientRect();
-    setAt({ top: r.bottom + 8, left: Math.max(8, Math.min(r.left, window.innerWidth - 328)) });
+    setAt({ top: r.bottom + 8, left: Math.max(8, Math.min(r.left, document.documentElement.clientWidth - 328)) });
   };
 
   return (

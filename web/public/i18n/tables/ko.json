@@ -213,5 +213,9 @@
  "The gap as a share of the most common build's number.": "차이를 가장 흔한 빌드 수치에 대한 비율로 나타낸 것입니다.",
  "Builds": "빌드",
  "DeepScore rates a pick from 0 to 100 against the rest of its own list: 50 is that list's average, and the letter is its tier (S 70+, A 59+, B 44+, C 32+, D below). Team shapes are compared with each other by how often teams built that way won, and shapes with few games are trusted less.": "DeepScore는 선택지를 같은 목록의 나머지와 비교해 0~100점으로 평가합니다. 50은 그 목록의 평균이고, 글자는 티어입니다 (S 70+, A 59+, B 44+, C 32+, D 그 미만). 팀 구성은 그렇게 짜인 팀이 얼마나 자주 이겼는지로 서로 비교되며, 게임 수가 적은 구성은 덜 신뢰합니다.",
- "DeepScore rates a pick from 0 to 100 against the rest of its own list: 50 is that list's average, and the letter is its tier (S 70+, A 59+, B 44+, C 32+, D below). Here the list is your own picks: it starts from your win rate with each and trusts the ones you've played less.": "DeepScore는 선택지를 같은 목록의 나머지와 비교해 0~100점으로 평가합니다. 50은 그 목록의 평균이고, 글자는 티어입니다 (S 70+, A 59+, B 44+, C 32+, D 그 미만). 여기서 목록은 내가 고른 선택지입니다. 각 선택지의 내 승률에서 출발하며, 적게 플레이한 것은 덜 신뢰합니다."
+ "DeepScore rates a pick from 0 to 100 against the rest of its own list: 50 is that list's average, and the letter is its tier (S 70+, A 59+, B 44+, C 32+, D below). Here the list is your own picks: it starts from your win rate with each and trusts the ones you've played less.": "DeepScore는 선택지를 같은 목록의 나머지와 비교해 0~100점으로 평가합니다. 50은 그 목록의 평균이고, 글자는 티어입니다 (S 70+, A 59+, B 44+, C 32+, D 그 미만). 여기서 목록은 내가 고른 선택지입니다. 각 선택지의 내 승률에서 출발하며, 적게 플레이한 것은 덜 신뢰합니다.",
+ "Best case": "최상의 경우",
+ "The best of every build tried for this stat: the searched builds, their items and augments mixed, and best-in-slot builds.": "이 수치로 시험한 모든 빌드 중 최고: 탐색으로 찾은 빌드, 그 아이템과 증강의 조합, 최적 빌드.",
+ "How much the best case adds over the most common build.": "최상의 경우가 가장 흔한 빌드보다 얼마나 더하는지.",
+ "Seconds alive in a fight, averaged over the fights.": "한 전투에서 살아 있던 시간(초), 전투 평균."
 }

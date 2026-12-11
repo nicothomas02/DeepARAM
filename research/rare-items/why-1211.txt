@@ -1,0 +1,50 @@
+kayle        Riftmaker                 6.6% vs Guinsoo's Rageblade       58.9% | free gap 2.5 | by bracket:  | buyers (5 vs 334): buy slot +1.67, gold lead k +0.87, ally magic -0.08
+rengar       Youmuu's Ghostblade       1.6% vs Infinity Edge             59.7% | free gap 3.0 | by bracket:  | buyers (47 vs 136): buy slot +0.97
+fiora        Bloodthirster             1.2% vs Spirit Visage             11.8% | free gap 2.8 | by bracket:  | buyers (78 vs 390): buy slot +0.47
+hecarim      Sterak's Gage             0.9% vs Spirit Visage             20.5% | free gap 3.1 | by bracket:  | buyers (283 vs 390): enemy magic -0.05, enemy marksmen +0.27
+quinn        Phantom Dancer            3.4% vs Rapid Firecannon           9.6% | free gap 2.9 | by bracket:  | buyers (115 vs 225): -
+gnar         Sterak's Gage            13.0% vs Wit's End                 23.8% | free gap 1.6 | by bracket:  | buyers (283 vs 142): buy slot +0.34, enemy magic -0.05
+taliyah      Cosmic Drive              0.8% vs Zhonya's Hourglass        13.7% | free gap 2.2 | by bracket:  | buyers (101 vs 415): -
+akshan       Endless Hunger            3.3% vs Lord Dominik's Regards    59.0% | free gap 2.5 | by bracket:  | buyers (51 vs 725): buy slot +0.74
+warwick      Overlord's Bloodmail      6.4% vs Thornmail                 13.6% | free gap 3.5 | by bracket:  | buyers (258 vs 215): buy slot -0.97, game min -1.51, enemy magic +0.04, enemy marksmen -0.18
+warwick      Statikk Shiv              2.7% vs Heartsteel                42.3% | free gap 4.1 | by bracket:  | buyers (67 vs 579): buy slot +0.64
+nunu         Lich Bane                 0.8% vs Luden's Echo              46.4% | free gap 2.9 | by bracket:  | buyers (11 vs 86): -
+nunu         Cosmic Drive              1.1% vs Rabadon's Deathcap        53.8% | free gap 2.5 | by bracket:  | buyers (16 vs 160): enemy tanks -0.58
+jhin         Endless Hunger            4.9% vs Lord Dominik's Regards    63.2% | free gap 1.9 | by bracket:  | buyers (51 vs 725): buy slot +0.74
+missfortune  Cosmic Drive              2.6% vs Void Staff                 8.9% | free gap 1.7 | by bracket:  | buyers (5 vs 54): buy slot -2.03, ally magic -0.17
+ashe         Jak'Sho, The Protean      0.7% vs Horizon Focus             47.8% | free gap 2.5 | by bracket:  | buyers (48 vs 33): -
+ashe         Dusk and Dawn             0.7% vs Imperial Mandate          66.7% | free gap 1.5 | by bracket:  | buyers (137 vs 24): enemy marksmen -0.51
+tryndamere   Axiom Arc                 4.3% vs The Collector             21.2% | free gap 3.6 | by bracket:  | buyers (152 vs 390): buy slot +0.83
+lucian       Phantom Dancer            1.7% vs Infinity Edge             87.3% | free gap 4.3 | by bracket:  | buyers (115 vs 1795): buy slot +1.00
+zed          Youmuu's Ghostblade       2.0% vs Voltaic Cyclosword        50.0% | free gap 3.1 | by bracket:  | buyers (47 vs 187): buy slot +1.11
+kled         Axiom Arc                 3.0% vs Black Cleaver             12.9% | free gap 3.4 | by bracket:  | buyers (152 vs 192): enemy marksmen +0.30, enemy tanks -0.33
+nami         Echoes of Helia           4.0% vs Moonstone Renewer         66.0% | free gap 2.7 | by bracket:  | buyers (159 vs 560): buy slot +1.52, game min +1.04
+azir         Stormsurge                0.8% vs Rylai's Crystal Scepter   25.3% | free gap 4.3 | by bracket:  | buyers (493 vs 494): buy slot +0.25
+singed       Blackfire Torch           5.9% vs Rod of Ages               57.0% | free gap 1.8 | by bracket:  | buyers (22 vs 92): buy slot +1.24
+twitch       Experimental Hexplate     1.4% vs Runaan's Hurricane        63.1% | free gap 4.5 | by bracket:  | buyers (26 vs 621): buy slot +1.30
+shaco        Phantom Dancer            1.8% vs The Collector             49.1% | free gap 3.0 | by bracket:  | buyers (4 vs 255): buy slot +3.00
+yuumi        Echoes of Helia           4.0% vs Mikael's Blessing         33.8% | free gap 2.9 | by bracket:  | buyers (159 vs 77): -
+drmundo      Protoplasm Harness        1.2% vs Jak'Sho, The Protean      15.4% | free gap 10.9 | by bracket:  | buyers (26 vs 279): gold lead k +1.53
+gangplank    Death's Dance             3.4% vs Infinity Edge             66.1% | free gap 1.8 | by bracket:  | buyers (785 vs 464): buy slot +0.70, game min +1.22, enemy magic -0.02
+illaoi       Sterak's Gage             9.4% vs Jak'Sho, The Protean      10.8% | free gap 3.0 | by bracket:  | buyers (283 vs 118): buy slot -0.61
+trundle      Mortal Reminder           1.0% vs Spirit Visage             20.6% | free gap 2.0 | by bracket:  | buyers (101 vs 390): buy slot +0.45, enemy magic -0.05
+xayah        Endless Hunger            1.5% vs Bloodthirster             23.2% | free gap 2.4 | by bracket:  | buyers (51 vs 705): -
+caitlyn      Endless Hunger            4.3% vs Rapid Firecannon          21.1% | free gap 2.4 | by bracket:  | buyers (51 vs 225): buy slot +0.99
+aphelios     Phantom Dancer            4.4% vs Runaan's Hurricane        44.6% | free gap 1.5 | by bracket:  | buyers (115 vs 621): buy slot +0.88, game min +1.06, enemy tanks -0.22
+blitzcrank   Lich Bane                 5.0% vs Shadowflame               32.9% | free gap 1.8 | by bracket:  | buyers (11 vs 151): -
+blitzcrank   Cosmic Drive              2.5% vs Void Staff                 7.8% | free gap 1.7 | by bracket:  | buyers (16 vs 64): enemy tanks -0.77
+malphite     Winter's Approach         1.4% vs Void Staff                22.0% | free gap 2.7 | by bracket:  | buyers (15 vs 64): buy slot -0.97, game min -4.25
+pyke         Profane Hydra            10.5% vs Edge of Night             35.7% | free gap 1.8 | by bracket:  | buyers (10 vs 42): -
+nocturne     Fiendhunter Bolts         4.0% vs The Collector             70.2% | free gap 2.1 | by bracket:  | buyers (27 vs 390): buy slot +1.15
+renekton     Axiom Arc                 2.6% vs Sundered Sky              33.7% | free gap 6.0 | by bracket:  | buyers (152 vs 615): buy slot +0.88
+jarvaniv     Youmuu's Ghostblade       1.3% vs Infinity Edge             24.2% | free gap 3.3 | by bracket:  | buyers (28 vs 464): -
+orianna      Cryptbloom                6.5% vs Zhonya's Hourglass        18.5% | free gap 2.5 | by bracket:  | buyers (80 vs 415): buy slot +0.82, ally magic +0.05
+orianna      Rod of Ages               2.9% vs Luden's Echo              54.5% | free gap 1.6 | by bracket:  | buyers (405 vs 924): -
+nasus        Death's Dance            10.4% vs Jak'Sho, The Protean       8.9% | free gap 5.6 | by bracket:  | buyers (785 vs 118): buy slot -0.95, game min -1.31
+vladimir     Stormsurge               10.3% vs Spirit Visage             32.7% | free gap 3.0 | by bracket:  | buyers (493 vs 106): buy slot -0.46, game min -1.35
+ksante       Spirit Visage            16.6% vs Kaenic Rookern            25.0% | free gap 2.2 | by bracket:  | buyers (331 vs 273): game min -1.00, enemy magic -0.05
+fiddlesticks Stormsurge               10.0% vs Zhonya's Hourglass        48.2% | free gap 3.1 | by bracket:  | buyers (493 vs 415): buy slot -0.49, game min -1.23
+malzahar     Stormsurge                0.8% vs Rabadon's Deathcap        33.3% | free gap 1.8 | by bracket:  | buyers (493 vs 1554): buy slot -0.43, game min -0.66
+smolder      Edge of Night             1.9% vs Rapid Firecannon          31.7% | free gap 4.6 | by bracket:  | buyers (38 vs 225): buy slot +1.34
+riven        Voltaic Cyclosword        2.2% vs Black Cleaver             16.1% | free gap 3.1 | by bracket:  | buyers (89 vs 192): enemy marksmen +0.33, enemy tanks -0.30
+kogmaw       Phantom Dancer            1.2% vs Kraken Slayer             15.3% | free gap 1.8 | by bracket:  | buyers (115 vs 338): buy slot +0.71

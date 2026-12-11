@@ -242,7 +242,7 @@ export async function changeEmail(a: SessionAccount, email: string, password: un
 export async function deleteAccount(id: string) {
   const d = await db();
   await d.batch(["passkeys", "sessions", "link_codes", "logins", "account_profile"].map((t) => d.prepare(`DELETE FROM ${t} WHERE account = ?`).bind(id)).concat(d.prepare("DELETE FROM accounts WHERE id = ?").bind(id)));
-  // Builds sent to The Kitchen (lib/kitchen.ts); the table exists only once someone has sent one.
+  // Builds once sent to The Kitchen from the Simulator (feature removed 2026-12-10; the table and its rows stay).
   await d.prepare("DELETE FROM kitchen_submissions WHERE account = ?").bind(id).run().catch(() => undefined);
   // Games saved from My Stats (lib/match-history.ts), likewise.
   await d.prepare("DELETE FROM account_games WHERE account = ?").bind(id).run().catch(() => undefined);

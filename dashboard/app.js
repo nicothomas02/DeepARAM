@@ -27,6 +27,10 @@ const state = {
   live: [],         // game recordings from the helper, newest first
   /** @type {{ champions: number[] } | null} */
   owned: null,      // {champions: [ids]} from the client, when synced
+  /** @type {Record<string, StatsChampScore>} */
+  champScores: {},  // championId -> the champion's live DeepScore, tier and win rate (site data, everyone's games)
+  /** @type {Record<string, Record<string, number>>} */
+  augScores: {},    // champion alias -> augmentId -> the augment's DeepScore on that champion (site data)
 };
 
 // A page can ship name tables and an example archive ahead of time.
@@ -150,6 +154,7 @@ async function loadText(text, { sample = false } = {}) {
   setupFilters();
   render();
   Promise.all([loadNames(), loadItems()]).then(() => { render(); setupBanner(); linkRecentlyPlayed(); });
+  if (!Object.keys(state.champScores).length) loadScores();
 }
 
 /** @param {StatsArchive} data @returns {StatsRawMatch[]} */
@@ -235,6 +240,8 @@ function normalize(g, owner) {
     name: me.name,
     // [seconds, x, y, killerId, victimId] per kill; undefined until synced
     killMap: g.killMap,
+    // participantId -> [teamId, championId], to read whose kills those were (How you die)
+    roster: Object.fromEntries((info.participants || []).filter((o) => o.participantId != null).map((o) => [o.participantId, [o.teamId ?? 0, o.championId]])),
     pid: p.participantId,
     penta: s.pentaKills || 0,
     quadra: s.quadraKills || 0,
@@ -392,6 +399,7 @@ function render() {
   renderPairs(games);
   renderMates(games);
   renderKillMap(games);
+  renderDeaths(games);
   renderRecords(state.games);
   renderTotals(state.games);
   renderBadges(state.games);
@@ -665,6 +673,78 @@ function renderEnemies(games) {
     { label: "Games", get: (r) => r.n },
     { label: "Win rate", get: (r) => r.w / r.n - r.n / 1e6, fmt: (r) => pct(r.w / r.n), cls: (r) => wrClass(r.w / r.n) },
   ], rows, 2);
+}
+
+// ---------- how you die (the old Stats window's death cards, Nico 2026-12-09) ----------
+// From each game's kill list (killMap: [seconds, x, y, killerId, victimId]): how often you die, how often a death
+// wasn't traded (no kill by your team from 3 s before to 10 s after it), how often you were your team's first death
+// in a fight (kills no more than 15 s apart, fights with 2 or more deaths), and which enemy champions kill you most.
+const TRADE_BEFORE = 3, TRADE_AFTER = 10, FIGHT_GAP = 15;
+
+/** @param {StatsGame[]} games */
+function deathFacts(games) {
+  const G = games.filter((g) => Array.isArray(g.killMap) && g.pid != null && g.roster);
+  let deaths = 0, caught = 0, fights = 0, first = 0;
+  /** @type {Map<number, { faced: number; kills: number }>} */
+  const killers = new Map();
+  for (const g of G) {
+    const km = /** @type {StatsKillEvent[]} */ (g.killMap), me = /** @type {number} */ (g.pid);
+    const team = (/** @type {number} */ pid) => (g.roster[pid] || [0])[0];
+    const mine = team(me);
+    for (const champ of new Set(Object.values(g.roster).filter(([tm]) => tm !== mine).map(([, c]) => c))) {
+      const k = killers.get(champ) || { faced: 0, kills: 0 };
+      k.faced++;
+      killers.set(champ, k);
+    }
+    const kills = [...km].sort((a, b) => a[0] - b[0]);
+    for (const [s, , , killer, victim] of kills) {
+      if (victim !== me) continue;
+      deaths++;
+      if (!kills.some(([s2, , , k2, v2]) => s2 >= s - TRADE_BEFORE && s2 <= s + TRADE_AFTER && team(k2) === mine && team(v2) !== mine)) caught++;
+      const champ = killer && team(killer) !== mine ? (g.roster[killer] || [])[1] : undefined;
+      if (champ) { const k = killers.get(champ); if (k) k.kills++; }
+    }
+    // fights: kills no more than FIGHT_GAP seconds apart
+    /** @type {StatsKillEvent[][]} */
+    const groups = [];
+    for (const k of kills) {
+      const last = groups[groups.length - 1];
+      if (last && k[0] - last[last.length - 1][0] <= FIGHT_GAP) last.push(k); else groups.push([k]);
+    }
+    for (const f of groups) {
+      if (f.length < 2 || !f.some((k) => k[4] === me)) continue;
+      fights++;
+      if (f.find((k) => team(k[4]) === mine)?.[4] === me) first++;
+    }
+  }
+  return { games: G.length, deaths, caught, fights, first, killers };
+}
+
+/** @param {StatsGame[]} games */
+function renderDeaths(games) {
+  const f = deathFacts(games);
+  $("deaths-card").hidden = !f.games;
+  if (!f.games) return;
+  const n = games.length;
+  const D = sum(games, (g) => g.deaths);
+  $("n-deaths").textContent = t("{n} games with their kill list", { n: f.games.toLocaleString() });
+  /** @type {StatsTile[]} */
+  const tiles = [
+    [t("Deaths per game"), n ? (D / n).toFixed(1) : "–", t("{m} min per death", { m: D ? (sum(games, (g) => g.duration) / 60 / D).toFixed(1) : "–" })],
+    [t("Not traded"), f.deaths ? pct(f.caught / f.deaths) : "–", t("deaths with no kill back by your team within 10 s")],
+    [t("Died first"), f.fights ? pct(f.first / f.fights) : "–", t("of fights you died in (2+ deaths)")],
+  ];
+  $("death-tiles").innerHTML = tiles.map(tileHtml).join("");
+  // At least 20 games against (5 while the archive is small), so one bad night doesn't top the list.
+  const min = f.games >= 300 ? 20 : 5;
+  const rows = [...f.killers].filter(([, k]) => k.faced >= min).map(([key, k]) => ({ key, n: k.faced, kills: k.kills }));
+  sortState["t-killers"] ||= { col: 2, asc: false };
+  table("t-killers", [
+    { label: "Enemy", get: (r) => champById(r.key), fmt: (r) => champLink(r.key, champById(r.key)) },
+    { label: "Games against", get: (r) => r.n },
+    { label: "Kills you per game", get: (r) => r.kills / r.n, fmt: (r) => (r.kills / r.n).toFixed(2) },
+  ], rows.sort((a, b) => b.kills / b.n - a.kills / a.n).slice(0, 10), 2);
+  $("killers-note").textContent = t("At least {n} games against", { n: min });
 }
 
 // Lifetime totals count every imported game, whatever the filters show.
@@ -957,7 +1037,47 @@ function renderChamps(games) {
     { label: "Win rate", get: (r) => r.w / r.n, fmt: (r) => pct(r.w / r.n), cls: (r) => wrClass(r.w / r.n) },
     { label: "KDA", get: (r) => (r.k + r.a) / Math.max(1, r.d), fmt: (r) => kda(r.k, r.d, r.a) },
     { label: "Damage", get: (r) => r.dmg / r.n, fmt: (r) => Math.round(r.dmg / r.n).toLocaleString() },
+    // The champion's strength this patch from everyone's games (the Tier List's DeepScore), and how your win rate
+    // compares with everyone's on it (from 5 games, below that it's mostly noise). Old Stats window, Nico 2026-12-09.
+    { label: "DeepScore", get: (r) => state.champScores[r.key]?.deepScore ?? -1, fmt: (r) => scoreHtml(state.champScores[r.key]) },
+    { label: "vs everyone", get: (r) => vsEveryone(r) ?? -1e9, fmt: (r) => { const d = vsEveryone(r); return d == null ? "" : `<span class="${d >= 2 ? "wr-high" : d <= -2 ? "wr-low" : ""}" title="${esc(t("Your win rate on this champion minus everyone's this patch, in points"))}">${d > 0 ? "+" : ""}${d.toFixed(1)}</span>`; } },
   ], rows, 1);
+}
+
+/** @param {StatsChampScore | undefined} s */
+const scoreHtml = (s) => (s && s.deepScore != null ? `<span class="ds t-${esc(s.tier || "")}" title="${esc(t("DeepScore this patch, from everyone's games"))}">${esc(s.tier || "")} ${s.deepScore}</span>` : "");
+/** @param {StatsGroupRow<number, StatsGame>} r @returns {number | null} */
+function vsEveryone(r) {
+  const s = state.champScores[r.key];
+  return s && s.winRate != null && r.n >= 5 ? (r.w / r.n - s.winRate) * 100 : null;
+}
+
+// The live DeepScore of champions, and of augments on each champion, from the site (on deeparam.com only; the
+// helper's own page goes without). Drawn again once they arrive.
+async function loadScores() {
+  if (PRESET.sample) return;
+  try {
+    /** @type {Record<string, StatsChampScore>} */
+    const c = await (await fetch("/data/champion-tiers.json")).json();
+    Object.assign(state.champScores, c);
+  } catch (e) { /* not on the site */ }
+  try {
+    /** @type {{ champions?: Record<string, [number, number, number][]> }} */
+    const a = await (await fetch("/data/augment-picks.json")).json();
+    for (const [alias, rows] of Object.entries(a.champions || {})) {
+      /** @type {Record<string, number>} */
+      const m = {};
+      for (const [id, , deep] of rows) if (deep >= 0) m[id] = deep;
+      state.augScores[alias] = m;
+    }
+  } catch (e) { /* not on the site */ }
+  if (state.games.length) render();
+}
+
+/** An augment's DeepScore averaged over the champions you took it on (only games where the site has one). @param {StatsGroupRow<number, StatsGame>} r @param {StatsGame[]} games */
+function augScore(r, games) {
+  const v = games.filter((g) => g.augs.includes(r.key)).map((g) => state.augScores[state.champAlias[g.champId]]?.[r.key]).filter(/** @returns {x is number} */ (x) => x != null);
+  return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null;
 }
 
 /** @param {StatsGame[]} games */
@@ -972,6 +1092,7 @@ function renderAugs(games) {
     { label: "Picks", get: (r) => r.n },
     { label: "Pick rate", get: (r) => r.n / total, fmt: (r) => pct(r.n / total) },
     { label: "Win rate", get: (r) => r.w / r.n, fmt: (r) => pct(r.w / r.n), cls: (r) => wrClass(r.w / r.n) },
+    { label: "DeepScore", get: (r) => augScore(r, games) ?? -1, fmt: (r) => { const v = augScore(r, games); return v == null ? "" : `<span class="ds" title="${esc(t("This augment's DeepScore on the champions you took it on, from everyone's games this patch"))}">${v}</span>`; } },
   ], rows, 2);
 }
 
@@ -1490,12 +1611,16 @@ let helperOnline = false;
 // The helper serves this page at its root; the site's copy (under /embed/) has no helper behind it, so it
 // never asks for the archive or the helper's endpoints.
 const ON_HELPER = location.protocol !== "file:" && !location.pathname.startsWith("/embed/");
+// Inside the DeepARAM desktop app (its page script marks the site; the embed shares its storage): the app keeps the
+// archive and answers at the helper's address, so My Stats always looks for it there (Nico 2026-12-09: Stats moved
+// into the app's Profile page).
+const IN_APP = (() => { try { return ["windows", "linux"].includes(localStorage.getItem("deeparam-app") || ""); } catch (e) { return false; } })();
 // On deeparam.com, My Stats talks to the helper on this computer at its own address. The helper only answers
 // the site's own origin. The browser may ask the player to allow it the first time.
 const HELPER = ON_HELPER ? "" : "http://127.0.0.1:8787/";
 // Some browsers don't let a site reach this computer at all (or the player said no when asked), so the hint also
 // points at the helper's own page; games it saves to the account show up here either way.
-const SITE_HINT = () => t("Couldn't reach Mayhem Stats on this computer. Open the Riot Client and sign in, start Mayhem Stats (Open Mayhem Stats.command), then press Import again. If your browser blocks it, import at 127.0.0.1:8787 instead and turn on saving to your account; your games then show up here.");
+const SITE_HINT = () => IN_APP ? t("Open the Riot Client and sign in, then press Import again. DeepARAM also imports by itself after each game.") : t("Couldn't reach Mayhem Stats on this computer. Open the Riot Client and sign in, start Mayhem Stats (Open Mayhem Stats.command), then press Import again. If your browser blocks it, import at 127.0.0.1:8787 instead and turn on saving to your account; your games then show up here.");
 const HELPER_SEEN = "deeparam-helper-seen";
 /** @param {boolean} on */
 function rememberHelper(on) {
@@ -1684,7 +1809,7 @@ for (const b of syncBtns) b.addEventListener("click", startSync);
 async function setupSync() {
   // The empty state already explains Sync, so this only picks up a running sync. On the site it only looks for
   // the helper once the player has imported through it, so other visitors' browsers never ask about it.
-  if (PRESET.sample || (!ON_HELPER && !helperSeen())) return;
+  if (PRESET.sample || (!ON_HELPER && !helperSeen() && !IN_APP)) return;
   try {
     const s = await syncState();
     helperOnline = true;
@@ -1793,9 +1918,12 @@ profileBtns.remove.addEventListener("click", () => profileAction("remove"));
 async function setupProfile() {
   // Publishing goes through the helper, so the card only shows when it's running and there are games
   if (!helperOnline || state.sample || !(state.games || []).length) return;
-  profileCard.hidden = false;
-  showProfile(null);
-  try { showProfile(await profileCall("status")); } catch (e) { /* stays "Off" until they try */ }
+  // Shown once the helper answers: the public app has no public-page card (it never sends a sign-in token).
+  try {
+    const st = await profileCall("status");
+    profileCard.hidden = false;
+    showProfile(st);
+  } catch (e) { profileCard.hidden = !!IN_APP; if (!IN_APP) showProfile(null); }
 }
 
 // ---------- connect account ----------
@@ -1932,9 +2060,14 @@ shareBox.addEventListener("change", async () => {
 });
 
 async function setupShare() {
-  if (!helperOnline || state.sample || !(state.games || []).length) return;
-  $("share-card").hidden = false;
-  try { showShare(await shareCall()); } catch (e) { /* stays off */ }
+  // the app's stats server has no share endpoint: sharing is the tray's switch there, so don't ask
+  if (IN_APP || !helperOnline || state.sample || !(state.games || []).length) return;
+  // In the app, sharing is the tray's switch ("Share match data"), so the card shows only where the helper has it.
+  try {
+    const st = await shareCall();
+    $("share-card").hidden = false;
+    showShare(st);
+  } catch (e) { $("share-card").hidden = false; }
 }
 
 // ---------- games saved to the account ----------
@@ -2146,7 +2279,8 @@ function renderLive() {
 }
 
 async function setupLive() {
-  if (!helperOnline || state.sample) return;
+  // the app doesn't record live snapshots (that was the old helper's), so there's nothing to ask it for
+  if (IN_APP || !helperOnline || state.sample) return;
   try {
     const res = await fetch(HELPER + "api/live", { cache: "no-store" });
     if (!res.ok) return;

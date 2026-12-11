@@ -9,7 +9,7 @@
   <p><a href="cook-builds/index.html">The Kitchen</a></p>
   <script>
     // The Kitchen is the Chef Special page. Old Lab links still work: #chefs-special, #chefs-special-YYYY-MM-DD and
-    // #chef-archive open that special, #community the community builds, and the calculators that moved to other tabs open there.
+    // #chef-archive open that special, and the calculators that moved to other tabs open there.
     (function () {
       var go = location.hash.slice(1).replace(/[^a-z0-9-]/g, "");
       var moved = { "ryze-calculator": "/calculators?tab=infinite-ryze", "ashe-calculator": "/calculators?tab=infinite-ashe", "zilean-calculator": "/calculators?tab=infinite-zilean", "karma-calculator": "/calculators?tab=infinite-karma", "graves-calculator": "/calculators?tab=infinite-graves", "ezreal-calculator": "/calculators", "region-teams": "/info" }[go];
@@ -17,7 +17,7 @@
         try { if (window.top !== window) return void /** @type {Window} */ (window.top).location.replace(moved); } catch (e) { /* not same origin */ }
         return location.replace(go + "/index.html");
       }
-      location.replace("cook-builds/index.html" + (/^(chefs-special|chef-archive|community$)/.test(go) ? "#" + go : ""));
+      location.replace("cook-builds/index.html" + (/^(chefs-special|chef-archive)/.test(go) ? "#" + go : ""));
     })();
   </script>
 </body>

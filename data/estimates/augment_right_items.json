@@ -1,0 +1,903 @@
+{
+ "patch": "16.23",
+ "about": "Projected: each augment's win-rate edge on the champions who usually build its follow-up items, minus its edge overall (delta, win-rate fraction); see data/estimates/augment_right_items.py.",
+ "augments": {
+  "1002": {
+   "items": [
+    2502,
+    3137,
+    3143
+   ],
+   "champions": 173,
+   "games": 3694479,
+   "built": 0.264,
+   "edge": -0.026,
+   "delta": 0.012,
+   "delta_ci": [
+    0.0085,
+    0.0156
+   ],
+   "show": true,
+   "archive": {
+    "holders": 191,
+    "gap": -0.1202,
+    "ci": [
+     -0.2899,
+     0.0728
+    ]
+   }
+  },
+  "1022": {
+   "items": [
+    3071,
+    3074,
+    3153
+   ],
+   "champions": 71,
+   "games": 8530434,
+   "built": 0.365,
+   "edge": -0.0004,
+   "delta": 0.0026,
+   "delta_ci": [
+    0.0005,
+    0.0053
+   ],
+   "show": true,
+   "archive": {
+    "holders": 395,
+    "gap": 0.02,
+    "ci": [
+     -0.1084,
+     0.1447
+    ]
+   }
+  },
+  "1029": {
+   "items": [
+    2510,
+    3100,
+    3115,
+    3153
+   ],
+   "champions": 132,
+   "games": 17574426,
+   "built": 0.321,
+   "edge": 0.0036,
+   "delta": 0.0285,
+   "delta_ci": [
+    0.02,
+    0.0361
+   ],
+   "show": true,
+   "archive": {
+    "holders": 628,
+    "gap": 0.0404,
+    "ci": [
+     -0.0441,
+     0.1284
+    ]
+   }
+  },
+  "1030": {
+   "items": [
+    2510,
+    3089,
+    6655
+   ],
+   "champions": 105,
+   "games": 17631278,
+   "built": 0.69,
+   "edge": 0.0092,
+   "delta": 0.0028,
+   "delta_ci": [
+    0.0008,
+    0.005
+   ],
+   "show": false,
+   "archive": {
+    "holders": 617,
+    "gap": -0.0588,
+    "ci": [
+     -0.1437,
+     0.03
+    ]
+   }
+  },
+  "1041": {
+   "items": [
+    2501,
+    3084,
+    6333
+   ],
+   "champions": 106,
+   "games": 13383284,
+   "built": 0.704,
+   "edge": 0.0168,
+   "delta": 0.0056,
+   "delta_ci": [
+    0.0028,
+    0.0081
+   ],
+   "show": false,
+   "archive": {
+    "holders": 425,
+    "gap": -0.0137,
+    "ci": [
+     -0.1096,
+     0.0923
+    ]
+   }
+  },
+  "1044": {
+   "items": [
+    3116
+   ],
+   "champions": 101,
+   "games": 5908007,
+   "built": 0.391,
+   "edge": -0.016,
+   "delta": 0.0095,
+   "delta_ci": [
+    0.0049,
+    0.0136
+   ],
+   "show": true,
+   "archive": {
+    "holders": 352,
+    "gap": -0.0515,
+    "ci": [
+     -0.1816,
+     0.0839
+    ]
+   }
+  },
+  "1047": {
+   "items": [
+    3161,
+    6609,
+    6692
+   ],
+   "champions": 43,
+   "games": 4981866,
+   "built": 0.028,
+   "edge": -0.0183,
+   "delta": -0.0029,
+   "delta_ci": [
+    -0.0079,
+    0.0086
+   ],
+   "show": false,
+   "archive": {
+    "holders": 248,
+    "gap": 0.0162,
+    "ci": [
+     -0.5096,
+     0.5155
+    ]
+   }
+  },
+  "1048": {
+   "items": [
+    3031,
+    3089,
+    3146,
+    3430
+   ],
+   "champions": 170,
+   "games": 25110053,
+   "built": 0.519,
+   "edge": -0.0078,
+   "delta": 0.0071,
+   "delta_ci": [
+    0.0037,
+    0.0104
+   ],
+   "show": false,
+   "archive": {
+    "holders": 634,
+    "gap": -0.0154,
+    "ci": [
+     -0.1073,
+     0.0861
+    ]
+   }
+  },
+  "1056": {
+   "items": [
+    3003,
+    3118,
+    3121,
+    6655
+   ],
+   "champions": 124,
+   "games": 4634713,
+   "built": 0.529,
+   "edge": 0.0103,
+   "delta": 0.0144,
+   "delta_ci": [
+    0.0058,
+    0.018
+   ],
+   "show": false,
+   "archive": {
+    "holders": 269,
+    "gap": 0.0556,
+    "ci": [
+     -0.0789,
+     0.1814
+    ]
+   }
+  },
+  "1061": {
+   "items": [
+    3073,
+    3089,
+    3146
+   ],
+   "champions": 80,
+   "games": 870375,
+   "built": 0.334,
+   "edge": -0.0024,
+   "delta": 0.0059,
+   "delta_ci": [
+    0.0035,
+    0.0088
+   ],
+   "show": true,
+   "archive": {
+    "holders": 140,
+    "gap": -0.2149,
+    "ci": [
+     -0.5385,
+     0.1214
+    ]
+   }
+  },
+  "1129": {
+   "items": [
+    3115
+   ],
+   "champions": 102,
+   "games": 7021008,
+   "built": 0.159,
+   "edge": -0.0064,
+   "delta": 0.0253,
+   "delta_ci": [
+    0.0024,
+    0.0369
+   ],
+   "show": true,
+   "archive": {
+    "holders": 377,
+    "gap": 0.0712,
+    "ci": [
+     -0.0897,
+     0.2166
+    ]
+   }
+  },
+  "1134": {
+   "items": [
+    2510,
+    3073,
+    6333
+   ],
+   "champions": 31,
+   "games": 5383101,
+   "built": 0.051,
+   "edge": 0.0859,
+   "delta": 0.0109,
+   "delta_ci": [
+    -0.0321,
+    0.0471
+   ],
+   "show": false,
+   "archive": {
+    "holders": 183,
+    "gap": -0.0126,
+    "ci": [
+     -0.5164,
+     0.4255
+    ]
+   }
+  },
+  "1152": {
+   "items": [
+    2501,
+    3084
+   ],
+   "champions": 85,
+   "games": 10000424,
+   "built": 0.659,
+   "edge": 0.0211,
+   "delta": 0.0106,
+   "delta_ci": [
+    0.0066,
+    0.0152
+   ],
+   "show": false,
+   "archive": {
+    "holders": 443,
+    "gap": -0.0605,
+    "ci": [
+     -0.4765,
+     0.3361
+    ]
+   }
+  },
+  "1181": {
+   "items": [
+    3053,
+    3084,
+    6333
+   ],
+   "champions": 83,
+   "games": 7745561,
+   "built": 0.793,
+   "edge": 0.0167,
+   "delta": 0.0004,
+   "delta_ci": [
+    -0.001,
+    0.002
+   ],
+   "show": false,
+   "archive": {
+    "holders": 446,
+    "gap": 0.0793,
+    "ci": [
+     -0.0696,
+     0.2184
+    ]
+   }
+  },
+  "1205": {
+   "items": [
+    3032,
+    3072,
+    3146,
+    6695
+   ],
+   "champions": 105,
+   "games": 12352402,
+   "built": 0.029,
+   "edge": -0.0081,
+   "delta": -0.0037,
+   "delta_ci": [
+    -0.0163,
+    0.0051
+   ],
+   "show": false,
+   "archive": {
+    "holders": 348,
+    "gap": 0.2533,
+    "ci": [
+     0.0198,
+     0.4782
+    ]
+   }
+  },
+  "1206": {
+   "items": [
+    3089,
+    3146,
+    3430
+   ],
+   "champions": 67,
+   "games": 6455442,
+   "built": 0.057,
+   "edge": 0.0149,
+   "delta": -0.0182,
+   "delta_ci": [
+    -0.0339,
+    -0.007
+   ],
+   "show": false,
+   "archive": {
+    "holders": 263,
+    "gap": -0.3974,
+    "ci": [
+     -0.6093,
+     -0.0977
+    ]
+   }
+  },
+  "1225": {
+   "items": [
+    3072,
+    3153,
+    6672,
+    6694
+   ],
+   "champions": 97,
+   "games": 9020506,
+   "built": 0.565,
+   "edge": 0.0162,
+   "delta": 0.0082,
+   "delta_ci": [
+    0.0034,
+    0.0126
+   ],
+   "show": false,
+   "archive": {
+    "holders": 387,
+    "gap": 0.0016,
+    "ci": [
+     -0.1191,
+     0.1155
+    ]
+   }
+  },
+  "1311": {
+   "items": [
+    2522,
+    3040
+   ],
+   "champions": 103,
+   "games": 3645596,
+   "built": 0.089,
+   "edge": -0.0015,
+   "delta": 0.047,
+   "delta_ci": [
+    0.0027,
+    0.0497
+   ],
+   "show": true,
+   "archive": {
+    "holders": 315,
+    "gap": 0.3352,
+    "ci": [
+     -0.2671,
+     0.7902
+    ]
+   }
+  },
+  "1324": {
+   "items": [
+    3190
+   ],
+   "champions": 21,
+   "games": 1025377,
+   "built": 0.034,
+   "edge": 0.0017,
+   "delta": -0.0012,
+   "delta_ci": [
+    -0.0123,
+    0.0068
+   ],
+   "show": false,
+   "archive": {
+    "holders": 83,
+    "gap": -0.1424,
+    "ci": [
+     -0.6497,
+     0.364
+    ]
+   }
+  },
+  "1333": {
+   "items": [
+    2523,
+    3095,
+    6692
+   ],
+   "champions": 123,
+   "games": 10036085,
+   "built": 0.036,
+   "edge": 0.0241,
+   "delta": 0.0081,
+   "delta_ci": [
+    0.0053,
+    0.0112
+   ],
+   "show": true,
+   "archive": {
+    "holders": 263,
+    "gap": 0.0325,
+    "ci": [
+     -0.4077,
+     0.4662
+    ]
+   }
+  },
+  "1336": {
+   "items": [
+    3031,
+    3072,
+    3139
+   ],
+   "champions": 43,
+   "games": 14024337,
+   "built": 0.797,
+   "edge": -0.012,
+   "delta": 0.0024,
+   "delta_ci": [
+    0.0008,
+    0.0044
+   ],
+   "show": false,
+   "archive": {
+    "holders": 592,
+    "gap": -0.0251,
+    "ci": [
+     -0.1374,
+     0.0808
+    ]
+   }
+  },
+  "1349": {
+   "items": [
+    2523,
+    3036,
+    3302
+   ],
+   "champions": 168,
+   "games": 7786747,
+   "built": 0.103,
+   "edge": -0.017,
+   "delta": -0.0126,
+   "delta_ci": [
+    -0.0231,
+    -0.0027
+   ],
+   "show": false,
+   "archive": null
+  },
+  "1353": {
+   "items": [
+    2501,
+    3083,
+    3084,
+    4633
+   ],
+   "champions": 80,
+   "games": 14623276,
+   "built": 0.848,
+   "edge": 0.0226,
+   "delta": 0.0035,
+   "delta_ci": [
+    0.0017,
+    0.0056
+   ],
+   "show": false,
+   "archive": {
+    "holders": 573,
+    "gap": 0.0724,
+    "ci": [
+     -0.0327,
+     0.1811
+    ]
+   }
+  },
+  "1390": {
+   "items": [
+    3089
+   ],
+   "champions": 104,
+   "games": 10834563,
+   "built": 0.447,
+   "edge": 0.0045,
+   "delta": 0.002,
+   "delta_ci": [
+    -0.0,
+    0.0044
+   ],
+   "show": false,
+   "archive": {
+    "holders": 665,
+    "gap": 0.0133,
+    "ci": [
+     -0.1222,
+     0.1405
+    ]
+   }
+  },
+  "1996": {
+   "items": [
+    2510,
+    3078,
+    3100
+   ],
+   "champions": 159,
+   "games": 4655215,
+   "built": 0.343,
+   "edge": -0.0139,
+   "delta": 0.0089,
+   "delta_ci": [
+    0.0044,
+    0.0144
+   ],
+   "show": true,
+   "archive": {
+    "holders": 253,
+    "gap": -0.0112,
+    "ci": [
+     -0.1351,
+     0.1143
+    ]
+   }
+  },
+  "2005": {
+   "items": [
+    6333,
+    6694,
+    6697
+   ],
+   "champions": 161,
+   "games": 5080895,
+   "built": 0.266,
+   "edge": -0.0215,
+   "delta": 0.0118,
+   "delta_ci": [
+    0.0052,
+    0.0171
+   ],
+   "show": true,
+   "archive": {
+    "holders": 97,
+    "gap": 0.0259,
+    "ci": [
+     -0.4239,
+     0.5198
+    ]
+   }
+  },
+  "2010": {
+   "items": [
+    3124,
+    3153
+   ],
+   "champions": 51,
+   "games": 4873069,
+   "built": 0.399,
+   "edge": -0.0224,
+   "delta": 0.0171,
+   "delta_ci": [
+    0.0092,
+    0.0249
+   ],
+   "show": true,
+   "archive": {
+    "holders": 321,
+    "gap": 0.055,
+    "ci": [
+     -0.0684,
+     0.189
+    ]
+   }
+  },
+  "2018": {
+   "items": [
+    3115
+   ],
+   "champions": 147,
+   "games": 12624150,
+   "built": 0.047,
+   "edge": -0.0112,
+   "delta": 0.0052,
+   "delta_ci": [
+    -0.0091,
+    0.013
+   ],
+   "show": false,
+   "archive": {
+    "holders": 208,
+    "gap": 0.1499,
+    "ci": [
+     -0.1554,
+     0.43
+    ]
+   }
+  },
+  "2062": {
+   "items": [
+    3089
+   ],
+   "champions": 38,
+   "games": 2663958,
+   "built": 0.315,
+   "edge": 0.0092,
+   "delta": 0.0402,
+   "delta_ci": [
+    0.0068,
+    0.059
+   ],
+   "show": true,
+   "archive": {
+    "holders": 61,
+    "gap": 0.2087,
+    "ci": [
+     -0.3238,
+     0.5683
+    ]
+   }
+  },
+  "2077": {
+   "items": [
+    3071,
+    6609,
+    6692
+   ],
+   "champions": 71,
+   "games": 6496002,
+   "built": 0.037,
+   "edge": -0.0009,
+   "delta": 0.0012,
+   "delta_ci": [
+    -0.0075,
+    0.0067
+   ],
+   "show": false,
+   "archive": {
+    "holders": 164,
+    "gap": 0.3591,
+    "ci": [
+     -0.0108,
+     0.6269
+    ]
+   }
+  },
+  "2091": {
+   "items": [
+    3748,
+    6610,
+    6631
+   ],
+   "champions": 141,
+   "games": 6745181,
+   "built": 0.132,
+   "edge": -0.021,
+   "delta": 0.0079,
+   "delta_ci": [
+    0.0033,
+    0.0118
+   ],
+   "show": true,
+   "archive": {
+    "holders": 159,
+    "gap": -0.018,
+    "ci": [
+     -0.1899,
+     0.1688
+    ]
+   }
+  },
+  "2133": {
+   "items": [
+    3032,
+    3072,
+    3814
+   ],
+   "champions": 11,
+   "games": 758523,
+   "built": 0.035,
+   "edge": -0.0008,
+   "delta": 0.0061,
+   "delta_ci": [
+    -0.0083,
+    0.0413
+   ],
+   "show": false,
+   "archive": null
+  },
+  "3049": {
+   "items": [
+    2512,
+    3075,
+    3142,
+    3143,
+    6699
+   ],
+   "champions": 38,
+   "games": 7394809,
+   "built": 0.391,
+   "edge": 0.0361,
+   "delta": -0.0003,
+   "delta_ci": [
+    -0.0066,
+    0.0056
+   ],
+   "show": false,
+   "archive": {
+    "holders": 74,
+    "gap": 0.0706,
+    "ci": [
+     -0.2129,
+     0.3678
+    ]
+   }
+  },
+  "3051": {
+   "items": [
+    2501,
+    6664,
+    8020
+   ],
+   "champions": 105,
+   "games": 3350374,
+   "built": 0.019,
+   "edge": 0.0341,
+   "delta": -0.0172,
+   "delta_ci": [
+    -0.0248,
+    -0.0081
+   ],
+   "show": false,
+   "archive": null
+  },
+  "3088": {
+   "items": [
+    3124,
+    3146,
+    6333
+   ],
+   "champions": 85,
+   "games": 9339320,
+   "built": 0.125,
+   "edge": -0.0255,
+   "delta": 0.0083,
+   "delta_ci": [
+    0.0037,
+    0.0129
+   ],
+   "show": true,
+   "archive": {
+    "holders": 82,
+    "gap": -0.2302,
+    "ci": [
+     -0.5876,
+     0.2727
+    ]
+   }
+  },
+  "3094": {
+   "items": [
+    2526,
+    3083,
+    3084
+   ],
+   "champions": 102,
+   "games": 5969128,
+   "built": 0.413,
+   "edge": 0.0069,
+   "delta": 0.0172,
+   "delta_ci": [
+    0.0098,
+    0.0239
+   ],
+   "show": true,
+   "archive": {
+    "holders": 58,
+    "gap": -0.0361,
+    "ci": [
+     -0.3231,
+     0.2
+    ]
+   }
+  },
+  "3131": {
+   "items": [
+    3124,
+    3157,
+    6631
+   ],
+   "champions": 102,
+   "games": 16437191,
+   "built": 0.084,
+   "edge": 0.0187,
+   "delta": -0.0,
+   "delta_ci": [
+    -0.0076,
+    0.0079
+   ],
+   "show": false,
+   "archive": {
+    "holders": 120,
+    "gap": 0.2879,
+    "ci": [
+     -0.0924,
+     0.652
+    ]
+   }
+  }
+ }
+}

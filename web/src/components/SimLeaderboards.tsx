@@ -14,8 +14,9 @@ export type Piece = {
   href: string | null;
 };
 /** How a peak build was found: its players' most common build is already the best ("popular"), the search for this
- *  stat found it ("search"), or the search for another stat did ("other"). */
-export type PeakFrom = "popular" | "search" | "other";
+ *  stat found it ("search"), or the search for another stat did ("other"); a best case can also be one search's items
+ *  with another's augments ("mix") or a best-in-slot build from the augment research ("bis"). */
+export type PeakFrom = "popular" | "search" | "other" | "mix" | "bis";
 export type Peak = { v: number; from: PeakFrom; items: Piece[]; augments: Piece[] };
 export type LeaderRow = {
   champion: string;
@@ -25,6 +26,8 @@ export type LeaderRow = {
   augments: Piece[];
   /** Per stat with a search: the champion's peak build and its number (simulator/tools/build_sim_leaderboards.py). */
   peak: Record<string, Peak>;
+  /** The same over a wider set of builds: the searched builds' items and augments mixed, and best-in-slot builds. */
+  best: Record<string, Peak>;
 };
 export type LeaderStat = { key: string; tab: string; label: string; peak: boolean };
 export type LeaderChecks = {
@@ -57,7 +60,7 @@ export function SimLeaderNotes({ checks, patch }: { checks: LeaderChecks; patch:
       {/* One line above the table (2026-12-05 site sweep: three paragraphs sat above it); the method, the checks against
           real games and what is still not fair fold into How it works. */}
       <p>
-        <T ns="sim-analysis">{"Peak: each champion's best build the Simulator found for the stat. Most common: its players' most-used build. Both fight the same Mayhem teamfights."}</T>{" "}
+        <T ns="sim-analysis">{"Peak: each champion's best build the Simulator found for the stat. Best case: the best of more builds, mixing items and augments across searches. Most common: its players' most-used build. All fight the same Mayhem teamfights."}</T>{" "}
         {patch && (
           <T ns="sim-analysis" v={{ patch }}>
             {"Builds from patch {patch}."}
@@ -79,6 +82,13 @@ export function SimLeaderNotes({ checks, patch }: { checks: LeaderChecks; patch:
           <T ns="sim-analysis">
             {
               "Peak: the Simulator searches each champion's items and its live Mayhem augments for the build that scores highest on that stat, then fights it on the same fights as the most common build. Gap is how much the peak adds over the most common build: sort by it to find champions whose players leave the most on the table. Peak builds are the Simulator's picks, not tested in real games, and they lean on what the model gets wrong more than real builds do, so the checks against real games use the most common builds. Heals and shields for allies has no search yet, so it shows the most common build only."
+            }
+          </T>
+        </p>
+        <p>
+          <T ns="sim-analysis">
+            {
+              "Best case: every item set the searches found is also tried with every four-augment set they found, along with best-in-slot builds from the augment research where a champion has one, all from its live Mayhem augments. Each stat shows the best of all of them."
             }
           </T>
         </p>
@@ -134,11 +144,11 @@ const pieces = (name: ReturnType<typeof useNames>, ps: Piece[], kind: "items" | 
 
 /** One stat's peak board: each champion's peak build and number, its most common build's number on the same fights,
  *  and the gap between them (sortable, Nico 2026-12-06: "allowing champs to be sorted by greatest difference"). */
-export function SimPeakTable({ rows, stat, urlTab }: { rows: LeaderRow[]; stat: LeaderStat; urlTab: string }) {
+export function SimPeakTable({ rows, stat, urlTab, view = "peak" }: { rows: LeaderRow[]; stat: LeaderStat; urlTab: string; view?: "peak" | "best" }) {
   const name = useNames();
   const sec = stat.key === "cc_seconds";
   const table: Row[] = rows.flatMap((r) => {
-    const p = r.peak[stat.key];
+    const p = r[view][stat.key];
     if (!p) return [];
     const common = r.stats[stat.key] ?? 0;
     const it = pieces(name, p.items, "items");
@@ -168,9 +178,11 @@ export function SimPeakTable({ rows, stat, urlTab }: { rows: LeaderRow[]; stat: 
       columns={[
         { key: "name", label: "Champion", format: "champion", simKey: "sim" },
         { key: "role", label: "Role", format: "text", phone: "hide" },
-        { key: "peak", label: "Peak", format: num, hint: "The best build the Simulator found for this stat, from the champion's live Mayhem augments." },
+        view === "best"
+          ? { key: "peak", label: "Best case", format: num, hint: "The best of every build tried for this stat: the searched builds, their items and augments mixed, and best-in-slot builds." }
+          : { key: "peak", label: "Peak", format: num, hint: "The best build the Simulator found for this stat, from the champion's live Mayhem augments." },
         { key: "common", label: "Most common", format: num, phone: "hide", hint: "Its players' most-used build, on the same fights." },
-        { key: "gap", label: "Gap", format: num, hint: "How much the peak build adds over the most common one." },
+        { key: "gap", label: "Gap", format: num, hint: view === "best" ? "How much the best case adds over the most common build." : "How much the peak build adds over the most common one." },
         { key: "gap_pct", label: "Gap %", format: "pct", phone: "hide", hint: "The gap as a share of the most common build's number." },
         { key: "items", label: "Items", format: "items", iconKey: "item_icons", hrefKey: "item_hrefs", sortable: false, phone: "hide" },
         { key: "augments", label: "Augments", format: "items", iconKey: "aug_icons", hrefKey: "aug_hrefs", sortable: false, phone: "hide" },
@@ -184,15 +196,16 @@ export function SimPeakTable({ rows, stat, urlTab }: { rows: LeaderRow[]; stat: 
   );
 }
 
-type View = "peak" | "common";
+type View = "peak" | "best" | "common";
 
-/** The leaderboards: Peak (default) or Most common, then a tab per stat. The view sits in ?builds=common so a link
- *  opens it; the stat tab in ?tab=. */
+/** The leaderboards: Peak (default), Best case or Most common, then a tab per stat. The view sits in ?builds=best or
+ *  ?builds=common so a link opens it; the stat tab in ?tab=. */
 export function SimBoards({ rows, stats }: { rows: LeaderRow[]; stats: LeaderStat[] }) {
   const t = useT("tables");
   const [view, setView] = useState<View>("peak");
   useEffect(() => {
-    if (new URLSearchParams(location.search).get("builds") === "common") setView("common");
+    const b = new URLSearchParams(location.search).get("builds");
+    if (b === "common" || b === "best") setView(b);
   }, []);
   const pick = (v: View) => {
     if (v === view) return;
@@ -201,16 +214,17 @@ export function SimBoards({ rows, stats }: { rows: LeaderRow[]; stats: LeaderSta
     // Sort and search belong to the view they were set on; a stat without a peak opens Damage.
     const tab = new URLSearchParams(location.search).get("tab");
     const keep = v === "common" || stats.some((s) => s.peak && s.tab === tab);
-    setParams({ builds: v === "common" ? "common" : null, sort: null, q: null, ...(keep ? {} : { tab: null }) });
+    setParams({ builds: v === "peak" ? null : v, sort: null, q: null, ...(keep ? {} : { tab: null }) });
     if (!keep) dispatchEvent(new Event("deeparam-tab-url"));
   };
-  const shown = view === "peak" ? stats.filter((s) => s.peak) : stats;
+  const shown = view === "common" ? stats : stats.filter((s) => s.peak);
   return (
     <>
       <div className="seg sim-boards-view" role="group" aria-label={t("Builds")}>
         {(
           [
             ["peak", "Peak"],
+            ["best", "Best case"],
             ["common", "Most common"],
           ] as [View, string][]
         ).map(([v, label]) => (
@@ -219,20 +233,23 @@ export function SimBoards({ rows, stats }: { rows: LeaderRow[]; stats: LeaderSta
           </button>
         ))}
       </div>
-      <SubTabs
-        key={view}
-        ns="tables"
-        tabs={shown.map((s, i) => ({
-          id: s.tab,
-          label: s.label,
-          content:
-            view === "peak" ? (
-              <SimPeakTable rows={rows} stat={s} urlTab={i === 0 ? "" : s.tab} />
-            ) : (
-              <SimLeaderTable rows={rows} sort={s.key} urlTab={i === 0 ? "" : s.tab} />
-            ),
-        }))}
-      />
+      {/* Touch screens: a first tap on a build's item or augment icon shows its card (HoverPreview), a second opens it. */}
+      <div data-tap-preview>
+        <SubTabs
+          key={view}
+          ns="tables"
+          tabs={shown.map((s, i) => ({
+            id: s.tab,
+            label: s.label,
+            content:
+              view !== "common" ? (
+                <SimPeakTable rows={rows} stat={s} urlTab={i === 0 ? "" : s.tab} view={view} />
+              ) : (
+                <SimLeaderTable rows={rows} sort={s.key} urlTab={i === 0 ? "" : s.tab} />
+              ),
+          }))}
+        />
+      </div>
     </>
   );
 }
@@ -310,6 +327,13 @@ export function SimLeaderTable({ rows, sort, urlTab }: { rows: LeaderRow[]; sort
           format: "sec",
           phone: "hide",
           hint: "Seconds of stuns, roots, knockups and other hard crowd control on enemies in a fight.",
+        },
+        {
+          key: "time_alive",
+          label: "Time alive",
+          format: "sec",
+          phone: "hide",
+          hint: "Seconds alive in a fight, averaged over the fights.",
         },
         {
           key: "items",

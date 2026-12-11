@@ -1,6 +1,6 @@
 {
  "_about": "PBE build preview (simulator/tools/pbe_preview.py): the PBE patch's numbers run through the simulator and checked against the build engine's data before patch day. Estimated; the PBE can still change. Only the PBE tab reads it (site_builds: the \"Next patch's builds\" card); live tabs and apps don't.",
- "built": "2026-12-11T00:30:06Z",
+ "built": "2026-12-11T01:24:07Z",
  "versions": {
   "live": "16.23",
   "pbe": "16.24"
@@ -2347,10 +2347,10 @@
      "niche": false,
      "items": [
       3020,
-      6655,
       3100,
-      3089,
       4645,
+      3089,
+      6655,
       3115
      ],
      "change_pct": -0.0,
@@ -2429,10 +2429,10 @@
      "niche": false,
      "items": [
       3020,
-      6655,
       3100,
-      3089,
       4645,
+      3089,
+      6655,
       3115
      ],
      "change_pct": -0.0,
@@ -13983,15 +13983,15 @@
      "default": true,
      "niche": false,
      "items": [
-      3008,
-      3084,
+      3111,
+      6610,
+      3074,
       3153,
       3065,
-      6333,
-      3075
+      6333
      ],
-     "change_pct": -0.09,
-     "change_se": 0.71,
+     "change_pct": -0.41,
+     "change_se": 0.29,
      "change_counts": false
     },
     {
@@ -14010,10 +14010,10 @@
      "change_se": 0.36,
      "change_counts": false,
      "vs_default": {
-      "live": -17.4,
-      "pbe": -17.1,
-      "shift": 0.3,
-      "shift_se": 0.69,
+      "live": -33.8,
+      "pbe": -33.3,
+      "shift": 0.49,
+      "shift_se": 0.32,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
@@ -14035,13 +14035,13 @@
      "change_se": 0.55,
      "change_counts": false,
      "vs_default": {
-      "live": 12.0,
-      "pbe": 12.0,
-      "shift": 0.09,
-      "shift_se": 1.36,
+      "live": -10.2,
+      "pbe": -9.8,
+      "shift": 0.39,
+      "shift_se": 0.46,
       "shift_counts": false,
-      "live_winner": "this",
-      "pbe_winner": "this"
+      "live_winner": "default",
+      "pbe_winner": "default"
      }
     },
     {
@@ -14060,17 +14060,17 @@
      "change_se": 0.13,
      "change_counts": false,
      "vs_default": {
-      "live": -5.1,
-      "pbe": -5.0,
-      "shift": 0.09,
-      "shift_se": 0.54,
+      "live": -0.9,
+      "pbe": -2.0,
+      "shift": -1.06,
+      "shift_se": 1.09,
       "shift_counts": false,
-      "live_winner": "default",
-      "pbe_winner": "default"
+      "live_winner": "close",
+      "pbe_winner": "close"
      }
     }
    ],
-   "default_change_pct": -0.09,
+   "default_change_pct": -0.41,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -14467,59 +14467,6 @@
    "champion": "Yorick",
    "name": "Yorick",
    "id": 83,
-   "augment": null,
-   "builds": [
-    {
-     "style": "tank",
-     "default": true,
-     "niche": false,
-     "items": [
-      3111,
-      3084,
-      6610,
-      6662,
-      3065,
-      3075
-     ],
-     "change_pct": 0.53,
-     "change_se": 0.5,
-     "change_counts": false
-    },
-    {
-     "style": "fighter",
-     "default": false,
-     "niche": true,
-     "items": [
-      3111,
-      6610,
-      3078,
-      3161,
-      2501,
-      3004
-     ],
-     "change_pct": -0.01,
-     "change_se": 0.02,
-     "change_counts": false,
-     "vs_default": {
-      "live": -1.5,
-      "pbe": -2.0,
-      "shift": -0.48,
-      "shift_se": 0.42,
-      "shift_counts": false,
-      "live_winner": "default",
-      "pbe_winner": "default"
-     }
-    }
-   ],
-   "default_change_pct": 0.53,
-   "moves": false,
-   "overtakes_default": [],
-   "falls_behind_default": []
-  },
-  {
-   "champion": "Yorick",
-   "name": "Yorick",
-   "id": 83,
    "augment": {
     "key": "titans_resolve",
     "id": 1001,
@@ -14533,13 +14480,13 @@
      "items": [
       3111,
       3084,
-      6610,
-      6662,
-      3065,
-      3075
+      3083,
+      2501,
+      2502,
+      3065
      ],
      "change_pct": -0.26,
-     "change_se": 0.37,
+     "change_se": 0.16,
      "change_counts": false
     },
     {
@@ -14558,13 +14505,13 @@
      "change_se": 0.82,
      "change_counts": false,
      "vs_default": {
-      "live": -2.2,
-      "pbe": -2.1,
-      "shift": 0.13,
-      "shift_se": 0.53,
+      "live": 1.7,
+      "pbe": 1.9,
+      "shift": 0.24,
+      "shift_se": 0.39,
       "shift_counts": false,
-      "live_winner": "close",
-      "pbe_winner": "default"
+      "live_winner": "this",
+      "pbe_winner": "this"
      }
     }
    ],

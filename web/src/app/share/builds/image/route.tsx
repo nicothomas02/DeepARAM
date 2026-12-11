@@ -44,7 +44,7 @@ export async function GET(req: Request) {
     (
       <div style={{ display: "flex", flexDirection: "column", width: "100%", height: "100%", background: "#090b0f", color: "#e9edf2", padding: "52px 64px", position: "relative", fontSize: 28 }}>
         <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 8, background: "linear-gradient(90deg, #e0b04a, #7a3b6e)" }} />
-        <div style={{ display: "flex", color: "#e0b04a", fontSize: 24, letterSpacing: 3 }}>{q.get("to") === "kitchen" ? "THE KITCHEN · COMMUNITY BUILD" : "ARAM MAYHEM BUILD"}</div>
+        <div style={{ display: "flex", color: "#e0b04a", fontSize: 24, letterSpacing: 3 }}>ARAM MAYHEM BUILD</div>
         <div style={{ display: "flex", alignItems: "center", marginTop: 24 }}>
           {champImg && <img src={champImg} width={150} height={150} style={{ borderRadius: 24, border: "3px solid #4a2a44" }} alt="" />}
           <div style={{ display: "flex", flexDirection: "column", marginLeft: champImg ? 36 : 0, maxWidth: champImg ? 860 : 1072 }}>

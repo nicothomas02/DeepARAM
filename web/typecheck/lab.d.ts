@@ -411,19 +411,5 @@ type LabHashField<B> = Exclude<keyof B, "augments">;
 /** A build seen as plain fields, for load() to fill the hash fields one by one. */
 type LabFields<B> = { [K in keyof B]: unknown };
 
-/** An approved community build from /api/kitchen/community (web/src/lib/kitchen.ts view()). */
-interface KitchenCommunityBuild {
-  id: string;
-  champion: string;
-  championName: string;
-  items: { id: number; name: string }[];
-  augments: { id: number; name: string }[];
-  title: string;
-  description: string;
-  created: string;
-  /** The sender's display name; null when they have none. */
-  by?: string | null;
-}
-
 /** /data/kitchen-checks.json: per build id, the augments the champion may not be offered this patch. */
 type KitchenChecks = Record<string, { augments: { id: number | null; name: string }[] }>;
