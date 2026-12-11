@@ -1,11 +1,47 @@
 {
-"about": "enemyAnswers (Nico 2026-12-11: rare items that pay off vs one kind of enemy team go in game, not on the card; Irelia 'ravenous to wits end should probably be against magic damage'). Per champion: [item, situation, card item it takes the place of]. From research/rare-items/circumstances.py (its buyers face that enemy: magic share z 3+ and +3 pts, marksmen or tanks z 3+, same-role owner-archive players vs each champion's own), real games clearly ahead of the card item overall (rare-items, 1 pt + 2 SE) and the simulator not against it vs that team (+0.5 calibrated pts or more vs five mages / marksmen / tanks; research/rare-items/cond_sim.py).",
+"about": "enemyAnswers (Nico 2026-12-11: items that pay off vs one kind of enemy team go in game, not on the card; \"should we do this for all items?\"). Per champion: [item, situation, card item it takes the place of]. Every legendary the champion's own players hold in 0.5%+ of games (1,000+ games), not on its card, whose same-role buyers face that enemy more than their champion usually does (research/rare-items/circumstances.py: magic share z 3+ and +3 pts, marksmen or tanks z 3+), not augment-driven; it takes the place of the weakest card item within one buy slot when real games (augment-free) don't clearly put that card item ahead, and the calibrated simulator puts it +0.5 pts or more ahead vs five mages / marksmen / tanks and either 0.5 more than vs usual enemies or real games clearly ahead overall (research/rare-items/all_answers.py).",
 "champions": {
 "aatrox": [
 [
 3036,
 "Vs high health",
 3065
+],
+[
+3071,
+"Vs high health",
+3065
+],
+[
+3156,
+"Vs magic damage",
+3065
+]
+],
+"ahri": [
+[
+6653,
+"Vs high health",
+4646
+]
+],
+"akshan": [
+[
+3091,
+"Vs magic damage",
+3036
+],
+[
+3143,
+"Vs auto attacks",
+3036
+]
+],
+"alistar": [
+[
+3143,
+"Vs auto attacks",
+6665
 ]
 ],
 "ambessa": [
@@ -13,27 +49,46 @@
 3036,
 "Vs high health",
 3071
+],
+[
+3156,
+"Vs magic damage",
+6333
+]
+],
+"anivia": [
+[
+3135,
+"Vs high health",
+3089
+]
+],
+"aphelios": [
+[
+2504,
+"Vs magic damage",
+3085
+],
+[
+3143,
+"Vs auto attacks",
+3036
+],
+[
+3153,
+"Vs high health",
+3036
 ]
 ],
 "ashe": [
 [
-3036,
-"Vs high health",
+3091,
+"Vs magic damage",
 4628
 ],
 [
 3143,
 "Vs auto attacks",
-4628
-],
-[
-3302,
-"Vs high health",
-4628
-],
-[
-3091,
-"Vs magic damage",
 4628
 ]
 ],
@@ -44,18 +99,59 @@
 3116
 ]
 ],
+"braum": [
+[
+3143,
+"Vs auto attacks",
+2504
+]
+],
+"briar": [
+[
+3036,
+"Vs high health",
+2517
+],
+[
+3153,
+"Vs high health",
+2517
+]
+],
 "caitlyn": [
 [
 3143,
 "Vs auto attacks",
 3094
+],
+[
+3153,
+"Vs high health",
+3094
 ]
 ],
 "chogath": [
 [
+3143,
+"Vs auto attacks",
+2504
+],
+[
 4401,
 "Vs magic damage",
 2504
+]
+],
+"corki": [
+[
+2504,
+"Vs magic damage",
+3031
+],
+[
+3143,
+"Vs auto attacks",
+3031
 ]
 ],
 "drmundo": [
@@ -63,6 +159,34 @@
 4401,
 "Vs magic damage",
 6665
+]
+],
+"evelynn": [
+[
+3102,
+"Vs magic damage",
+4645
+]
+],
+"ezreal": [
+[
+3156,
+"Vs magic damage",
+3135
+]
+],
+"fiora": [
+[
+3153,
+"Vs high health",
+3065
+]
+],
+"fizz": [
+[
+3102,
+"Vs magic damage",
+3089
 ]
 ],
 "gnar": [
@@ -79,11 +203,45 @@
 3065
 ]
 ],
+"hwei": [
+[
+3102,
+"Vs magic damage",
+3135
+]
+],
 "illaoi": [
+[
+3036,
+"Vs high health",
+6665
+],
 [
 3071,
 "Vs high health",
 6665
+],
+[
+4401,
+"Vs magic damage",
+6665
+]
+],
+"jinx": [
+[
+3091,
+"Vs magic damage",
+3036
+],
+[
+3143,
+"Vs auto attacks",
+3036
+],
+[
+3153,
+"Vs high health",
+3036
 ]
 ],
 "kaisa": [
@@ -93,24 +251,127 @@
 4628
 ]
 ],
+"kalista": [
+[
+2504,
+"Vs magic damage",
+3085
+],
+[
+3143,
+"Vs auto attacks",
+3085
+]
+],
+"kayle": [
+[
+2504,
+"Vs magic damage",
+3124
+],
+[
+3091,
+"Vs magic damage",
+3124
+],
+[
+3102,
+"Vs magic damage",
+4645
+]
+],
+"khazix": [
+[
+3156,
+"Vs magic damage",
+6694
+]
+],
 "kindred": [
 [
 2504,
 "Vs magic damage",
-3031
-]
+3085
 ],
-"ksante": [
 [
-4401,
+3091,
 "Vs magic damage",
-2504
+3036
+],
+[
+3143,
+"Vs auto attacks",
+3036
 ]
 ],
-"locke": [
+"kled": [
+[
+3156,
+"Vs magic damage",
+2501
+]
+],
+"kogmaw": [
+[
+2504,
+"Vs magic damage",
+6672
+],
 [
 3102,
 "Vs magic damage",
+3302
+]
+],
+"leblanc": [
+[
+3102,
+"Vs magic damage",
+3135
+]
+],
+"leona": [
+[
+3143,
+"Vs auto attacks",
+6665
+],
+[
+4401,
+"Vs magic damage",
+6665
+]
+],
+"lissandra": [
+[
+6653,
+"Vs high health",
+3135
+]
+],
+"lucian": [
+[
+3143,
+"Vs auto attacks",
+3036
+],
+[
+3156,
+"Vs magic damage",
+3036
+]
+],
+"lux": [
+[
+6653,
+"Vs high health",
+3157
+]
+],
+"malphite": [
+[
+3143,
+"Vs auto attacks",
 3135
 ]
 ],
@@ -128,6 +389,13 @@
 3135
 ]
 ],
+"mordekaiser": [
+[
+4401,
+"Vs magic damage",
+3083
+]
+],
 "nasus": [
 [
 3036,
@@ -142,16 +410,95 @@
 6665
 ]
 ],
+"nilah": [
+[
+3153,
+"Vs high health",
+3031
+]
+],
+"nocturne": [
+[
+3153,
+"Vs high health",
+6676
+]
+],
+"nunu": [
+[
+3143,
+"Vs auto attacks",
+3089
+],
+[
+4401,
+"Vs magic damage",
+3089
+]
+],
 "olaf": [
+[
+2504,
+"Vs magic damage",
+3065
+],
 [
 3036,
 "Vs high health",
 3065
+],
+[
+3153,
+"Vs high health",
+3065
+],
+[
+4401,
+"Vs magic damage",
+3065
+]
+],
+"orianna": [
+[
+6653,
+"Vs high health",
+3157
+]
+],
+"ornn": [
+[
+4401,
+"Vs magic damage",
+2502
+]
+],
+"pantheon": [
+[
+3036,
+"Vs high health",
+3071
+],
+[
+3153,
+"Vs high health",
+3071
+]
+],
+"qiyana": [
+[
+3156,
+"Vs magic damage",
+6694
 ]
 ],
 "quinn": [
 [
 2504,
+"Vs magic damage",
+3094
+],
+[
+3091,
 "Vs magic damage",
 3094
 ],
@@ -163,9 +510,40 @@
 ],
 "rammus": [
 [
+3143,
+"Vs auto attacks",
+6665
+],
+[
 4401,
 "Vs magic damage",
-3083
+6665
+]
+],
+"reksai": [
+[
+3036,
+"Vs high health",
+3075
+],
+[
+3071,
+"Vs high health",
+3075
+]
+],
+"rell": [
+[
+3143,
+"Vs auto attacks",
+6665
+]
+],
+"renekton": [
+[
+3153,
+"Vs high health",
+6610
 ]
 ],
 "riven": [
@@ -173,6 +551,53 @@
 3036,
 "Vs high health",
 3071
+]
+],
+"samira": [
+[
+3065,
+"Vs magic damage",
+3036
+]
+],
+"sejuani": [
+[
+4401,
+"Vs magic damage",
+3075
+]
+],
+"shen": [
+[
+4401,
+"Vs magic damage",
+3075
+]
+],
+"shyvana": [
+[
+3153,
+"Vs high health",
+6333
+]
+],
+"sivir": [
+[
+2504,
+"Vs magic damage",
+6676
+],
+[
+3143,
+"Vs auto attacks",
+3036
+]
+],
+"skarner": [
+[
+4401,
+"Vs magic damage",
+6665
 ]
 ],
 "smolder": [
@@ -185,6 +610,37 @@
 3143,
 "Vs auto attacks",
 3094
+],
+[
+3153,
+"Vs high health",
+3094
+],
+[
+3156,
+"Vs magic damage",
+3036
+]
+],
+"swain": [
+[
+4401,
+"Vs magic damage",
+3065
+]
+],
+"teemo": [
+[
+3102,
+"Vs magic damage",
+3135
+]
+],
+"thresh": [
+[
+4401,
+"Vs magic damage",
+6665
 ]
 ],
 "tristana": [
@@ -192,6 +648,16 @@
 2504,
 "Vs magic damage",
 6675
+],
+[
+3091,
+"Vs magic damage",
+3036
+],
+[
+3143,
+"Vs auto attacks",
+3036
 ]
 ],
 "trundle": [
@@ -199,6 +665,35 @@
 3036,
 "Vs high health",
 3065
+],
+[
+3091,
+"Vs magic damage",
+3065
+],
+[
+4401,
+"Vs magic damage",
+3065
+]
+],
+"tryndamere": [
+[
+3153,
+"Vs high health",
+6676
+]
+],
+"twitch": [
+[
+3091,
+"Vs magic damage",
+3031
+],
+[
+3153,
+"Vs high health",
+3031
 ]
 ],
 "vayne": [
@@ -211,13 +706,107 @@
 3065,
 "Vs magic damage",
 3091
+],
+[
+3143,
+"Vs auto attacks",
+6665
+],
+[
+4401,
+"Vs magic damage",
+6665
 ]
 ],
-"zed": [
+"vi": [
+[
+3153,
+"Vs high health",
+3031
+]
+],
+"viego": [
+[
+3153,
+"Vs high health",
+6676
+]
+],
+"vladimir": [
+[
+6653,
+"Vs high health",
+3084
+]
+],
+"xayah": [
+[
+2504,
+"Vs magic damage",
+6675
+],
+[
+3143,
+"Vs auto attacks",
+3036
+],
 [
 3156,
 "Vs magic damage",
-2517
+3036
+]
+],
+"yunara": [
+[
+2504,
+"Vs magic damage",
+3036
+],
+[
+3091,
+"Vs magic damage",
+3036
+],
+[
+3143,
+"Vs auto attacks",
+3036
+],
+[
+3153,
+"Vs high health",
+3036
+]
+],
+"zaahen": [
+[
+3036,
+"Vs high health",
+3161
+]
+],
+"zeri": [
+[
+2504,
+"Vs magic damage",
+3036
+],
+[
+3143,
+"Vs auto attacks",
+3036
+],
+[
+3153,
+"Vs high health",
+3036
+]
+],
+"zoe": [
+[
+6653,
+"Vs high health",
+4628
 ]
 ]
 }
