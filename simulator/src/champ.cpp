@@ -133,6 +133,7 @@ Geometry geometryOf(const json::Value& g, Area area, double attackRange) {
     geo.onSelf = g["on_self"].asBool(false);
     geo.selfBuff = g["self_buff"].asBool(false);
     geo.stops = g["stops"].asBool(false);
+    geo.missileStops = g["missile_stops"].asBool(false);
     const std::string move = g["move"].asString();
     geo.move = move == "dash" ? Move::Dash : move == "blink" ? Move::Blink : Move::None;
     if (geo.range <= 0 && !geo.onSelf) geo.range = std::max(600.0, attackRange + 100);
@@ -186,6 +187,10 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
     k.manaRegenG = res["regen_per_level"].asNumber(0);
     k.kitStats = bagOf(c["kit"]["stats"]);
     k.kitEffects = bagOf(c["kit"]["effects"]);
+    k.killStat = c["kill_stats"]["stat"].asString("");
+    k.killStatUnit = c["kill_stats"]["unit"].asNumber(0);
+    k.killStatLarge = c["kill_stats"]["large"].asNumber(0);
+    k.killStatChampion = c["kill_stats"]["champion"].asNumber(0);
     const json::Value& d = c["death"];
     k.deathAct = d["act"].asNumber(0.0);
     k.reviveFrac = d["revive_frac"].asNumber(0.0);
@@ -288,6 +293,9 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
             if (!variant && ab.cc != "slow" && ab.cc != "silence" && ab.cc != "root") k.hardCc.push_back({ab.slot, ab.cc});
         }
         if (a["heal"].isObject()) ab.heal = bagOf(a["heal"]["scaling"]);
+        if (a["minion_hit"].isObject()) ab.minionHit = bagOf(a["minion_hit"]["scaling"]);
+        ab.killStacksUnit = a["kill_stacks"]["unit"].asNumber(0);
+        ab.killStacksLarge = a["kill_stacks"]["large"].asNumber(0);
         if (a["heal_dealt"].isObject()) ab.healDealt = bagOf(a["heal_dealt"]);
         ab.healOfListed = a["heal_of_listed"].asBool(false);
         if (a["heal_missing"].isObject()) {
@@ -330,6 +338,8 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ab.ramp = a["ramp"].asNumber(0);
         ab.noHaste = a["no_haste"].asBool(false);
         ab.refundOnly = a["cast_for_refund"].asBool(false);
+        ab.killReset = a["kill_reset"].asBool(false);
+        ab.dashSpeedBonus = a["dash_speed_bonus"].asNumber(0);
         ab.spinning = a["spinning"].asBool(false);
         ab.crits = a["crits"].asBool(false);
         ab.appliesOnHit = a["applies_onhit"].asBool(false);
@@ -574,6 +584,79 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
     return k;
 }
 
+
+// Minion waves (README.md "Minion waves"): data/minions.json (tools/build_minions.py) and the model keys that use it.
+void loadMinions(Rules& r, const std::string& dir, const json::Value& m) {
+    r.team5Minions = std::clamp(m["team5_minions"].asNumber(r.team5Minions), 0.0, 1.0);
+    r.minionFillLo = std::clamp(m["minion_fill_lo"].asNumber(r.minionFillLo), 0.0, 1.0);
+    r.minionAttackGap = std::clamp(m["minion_attack_gap"].asNumber(r.minionAttackGap), 0.0, 5000.0);
+    r.minionHopInReach = std::clamp(m["minion_hop_in_reach"].asNumber(r.minionHopInReach), 0.0, 1.0);
+    r.stacksFromCs = std::clamp(m["stacks_from_cs"].asNumber(r.stacksFromCs), 0.0, 1.0);
+    if (const std::string cs = dir + "/minion_cs.json"; simio::exists(cs)) {
+        const json::Value d = json::parse(readFile(cs));
+        r.minions.csAll = d["all"]["cs_pm"].asNumber(0);
+        for (const auto& [id, c] : d["champions"].obj) r.minions.cs[id] = c["cs_pm"].asNumber(r.minions.csAll);
+    }
+    const std::string path = dir + "/minions.json";
+    if (!simio::exists(path)) return;
+    const json::Value d = json::parse(readFile(path));
+    MinionData& o = r.minions;
+    o.firstWave = d["first_wave"].asNumber(o.firstWave);
+    o.waveInterval = std::max(1.0, d["wave_interval"].asNumber(o.waveInterval));
+    o.spawnGap = d["spawn_gap"].asNumber(o.spawnGap);
+    o.upgradeInterval = d["upgrade_interval"].asNumber(o.upgradeInterval);
+    o.upgradesBeforeLate = static_cast<int>(d["upgrades_before_late"].asNumber(o.upgradesBeforeLate));
+    const json::Value& ms = d["ms_increase"];
+    o.msFrom = ms["from"].asNumber(o.msFrom);
+    o.msEvery = ms["every"].asNumber(o.msEvery);
+    o.msAmount = ms["amount"].asNumber(o.msAmount);
+    o.msTimes = static_cast<int>(ms["times"].asNumber(o.msTimes));
+    const json::Value& w = d["wiki"];
+    o.toChampions = w["damage_to_champions"].asNumber(o.toChampions);
+    o.acquire = w["acquire_range"].asNumber(o.acquire);
+    o.callForHelp = w["call_for_help_range"].asNumber(o.callForHelp);
+    o.siegeAuraAs = w["siege_aura_as"].asNumber(0);
+    o.siegeAuraMs = w["siege_aura_ms"].asNumber(0);
+    auto growth = [](const json::Value& g) {
+        MinionGrowth x;
+        x.early = g["early"].asNumber(0);
+        x.late = g["late"].asNumber(x.early);
+        x.lateGrowth = g["late_growth"].asNumber(0);
+        x.cap = g["cap"].asNumber(1e9);
+        return x;
+    };
+    o.kinds.clear();
+    for (const auto& name : d["spawn_order"].arr) {
+        const json::Value& t = d["types"][name.asString()];
+        MinionKind k;
+        k.name = name.asString();
+        k.hp = t["hp"].asNumber(0);
+        k.damage = t["damage"].asNumber(0);
+        k.armor = t["armor"].asNumber(0);
+        k.mr = t["mr"].asNumber(0);
+        k.moveSpeed = t["move_speed"].asNumber(325);
+        k.range = t["range"].asNumber(110);
+        k.attackTime = t["attack_time"].asNumber(1);
+        k.windup = t["windup"].asNumber(0.3);
+        k.missileSpeed = t["missile_speed"].asNumber(0);
+        k.radius = t["radius"].asNumber(48);
+        k.gold = t["gold"].asNumber(0);
+        k.exp = t["exp"].asNumber(0);
+        for (const auto& wv : t["waves"].arr) {
+            MinionKind::Wave x;
+            x.from = wv["from"].asNumber(0);
+            for (const auto& c : wv["counts"].arr) x.counts.push_back(static_cast<int>(c.asNumber(0)));
+            k.waves.push_back(x);
+        }
+        const json::Value& u = t["upgrades"];
+        k.hpUp = growth(u["hp"]);
+        k.damageUp = growth(u["damage"]);
+        k.armorUp = growth(u["armor"]);
+        k.mrUp = growth(u["mr"]);
+        o.kinds.push_back(k);
+    }
+    o.loaded = !o.kinds.empty();
+}
 }  // namespace
 
 const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
@@ -624,6 +707,11 @@ const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
         {"combo_order", "1: cast abilities in each champion's recommended combo order; 0: strongest first"},
         {"stasis_hp", "realistic Zhonya's: pressed once your Health is seen under this share of its maximum"},
         {"stasis_react", "realistic Zhonya's: seconds from seeing your Health that low to the press (on average)"},
+        {"team5_minions", "1: the true 5v5 fight has Mayhem's lane minion waves in it (they block skillshots, give life steal and kills); 0: no minions"},
+        {"minion_fill_lo", "5v5 minion waves: the share of each wave still standing when the fight starts is drawn between this and 1"},
+        {"minion_attack_gap", "5v5 minion waves: a champion hits a minion in reach only while its champion target is this far past its attack reach"},
+        {"stacks_from_cs", "1: kill stacks (Nasus Q, Sion's Health) at the fight's game minute from the minions each champion kills a minute in real games; 0: the level-based estimate"},
+        {"minion_hop_in_reach", "5v5 minion waves: 1 lets a dash refunded on a kill (Irelia's Q) take a minion it kills while its target is already in reach"},
         {"realistic", "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands"},
     };
     return keys;
@@ -631,7 +719,8 @@ const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
 
 static bool isModelKey(const std::string& k) {
     return k == "dodge_chance" || k == "reaction_time" || k == "aim_lead" || k == "combo_order" || k == "realistic" ||
-           k == "stasis_hp" || k == "stasis_react";
+           k == "stasis_hp" || k == "stasis_react" || k == "team5_minions" || k == "minion_fill_lo" || k == "minion_attack_gap" ||
+           k == "minion_hop_in_reach" || k == "stacks_from_cs";
 }
 
 Library Library::load(const std::string& rulesPath, const Settings& settings, const std::string& gameDir) {
@@ -726,6 +815,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
         for (const auto& [id, v] : r5.obj)
             if (v.isNumber()) lib.rules.team5AttackRates[id] = std::clamp(v.asNumber(1), 0.05, 1.0);
     for (const auto& v : m["level_minutes"].arr) lib.rules.levelMinutes.push_back(v.asNumber(0));
+    loadMinions(lib.rules, dir, m);  // README.md "Minion waves"
     lib.rules.teamPeel = std::clamp(m["team_peel"].asNumber(0.0), 0.0, 1.0);
     lib.rules.ultUse = std::clamp(m["ult_use"].asNumber(1.0), 0.05, 1.0);
     if (const auto& tk = m["takedown_per_kill"]; tk.isObject())
@@ -782,11 +872,17 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     setRule("stasis_react", lib.rules.stasisReact);
     lib.rules.realistic = m["realistic"].asNumber(lib.rules.realistic);
     setRule("realistic", lib.rules.realistic);
+    setRule("team5_minions", lib.rules.team5Minions);
+    setRule("minion_fill_lo", lib.rules.minionFillLo);
+    setRule("minion_hop_in_reach", lib.rules.minionHopInReach);
+    setRule("stacks_from_cs", lib.rules.stacksFromCs);
+    if (auto it = settings.find("minion_attack_gap"); it != settings.end()) lib.rules.minionAttackGap = std::clamp(it->second, 0.0, 5000.0);
     if (lib.rules.realistic < 0.5) {  // simple calculation: nothing dodged, nothing missed, every attack window used
         lib.rules.dodgeChance = 0;
         lib.rules.enemyHitChance = 1;
         lib.rules.enemyHitMsSlope = 0;
         lib.rules.fleeHp = 0;
+        lib.rules.team5Minions = 0;  // no minion waves in the plain calculation
         lib.rules.casterAttackRate = lib.rules.rangedAttackRate = 1;
     }
     const json::Value& o = root["optimizer"];
@@ -1594,6 +1690,7 @@ private:
     double reductionUntil_ = -1, firstHitAt_ = -1, lowHealReady_ = 0, nextInvuln_ = 1e18, reviveFrac_ = 0;
     Effect kitFx_;  // the champion's own stat and stacking passives
     Effect destinyFx_;  // Weapon of Destiny's takedown stats on the Weapon
+    double stackEst_ = -1;  // stacks_from_cs: the ability's kill stacks by this fight's minute (Nasus Q); -1 off
     double stackAmp_ = 0;  // Stackosaurus Rex: extra stacks as a share of the level-18 count (those gained after the pick)
     std::map<const EnemyProfile*, EnemyKit> enemyKits_;
     double ccRate_ = 0;
@@ -1746,6 +1843,16 @@ private:
     bool teamBackingOff() const;  // 5v5: your team has backed off (Rules::team5BackOff)
     bool poking() const;          // 5v5: the fight is still in its poke phase (Rules::team5PokeMean)
     bool teamToAce() const;       // 5v5: your team fights to the ace (Rules::team5ToAce)
+    // Minion waves (minions.hpp, README.md "Minion waves"): defined with the 5v5 hooks below.
+    bool takeMinionHit(double dmg, double at);
+    bool minionsOn() const;
+    void minionBlock(std::vector<std::pair<double, Enemy*>>& hit, Vec dir, const Ability& a);
+    void minionsFromCast(const Ability& a, Vec aim, double amp);
+    bool minionAttack();
+    bool minionHop(size_t i, double need);
+    double minionHitRaw(const Ability& a, const Minion& m, double amp);
+    bool minionDamage(size_t k, double dmg, bool physical, bool attack);
+    int blockedBy_ = -1;  // the minion that stopped this cast's skillshot (minionBlock -> minionsFromCast)
     int careTo_ = -1;  // the teammate (slot) your last heal or shield landed on (5v5)
     bool dying_ = false;  // die() is under way
     bool fleeing_ = false;  // 5v5: running from the fight (Rules::team5FleeHp)
@@ -1880,6 +1987,24 @@ private:
             if (get(e->effects, "permanent_stack_amp") > 0)
                 stackAmp_ += get(e->effects, "permanent_stack_amp") *
                              std::clamp((std::min(static_cast<double>(sc_.level), 18.0) - get(e->effects, "permanent_stack_from_level", 1)) / 17.0, 0.0, 1.0);
+        // stacks_from_cs: kill stacks by this fight's game minute from the minions this champion kills a minute in real
+        // games (data/minion_cs.json), a large-minion share from the waves spawned so far, and its takedowns a minute
+        // (takedowns_pm, the same figure Weapon of Destiny uses).
+        stackEst_ = -1;
+        double killStatEst = -1;
+        if (rules_.stacksFromCs > 0 && !rules_.minions.cs.empty()) {
+            const MinionData& md = rules_.minions;
+            const auto it = md.cs.find(ch_.id);
+            const double csPm = it != md.cs.end() ? it->second : md.csAll;
+            const double tdPm = ch_.takedownsPm;  // takedowns a minute in real games (champions.json takedowns_pm)
+            const double minute = rules_.minuteAt(sc_.level);
+            const double large = md.loaded ? md.largeShare(minute * 60.0) : 0.0;
+            const double kills = csPm * minute;
+            for (const auto& a : ch_.abilities)
+                if (a.killStacksUnit > 0) stackEst_ = kills * (a.killStacksUnit * (1 - large) + a.killStacksLarge * large);
+            if (!ch_.killStat.empty())
+                killStatEst = kills * (ch_.killStatUnit * (1 - large) + ch_.killStatLarge * large) + tdPm * minute * ch_.killStatChampion;
+        }
         // Weapon of Destiny: the first Legendary item is the Weapon; each takedown adds its Destiny stats. The fight sees
         // the champion's takedowns per minute times destiny_minutes, the minutes of takedowns a Weapon holds on average
         // over a real game (the augment's note). Move speed and heal power are effect keys.
@@ -1895,9 +2020,14 @@ private:
                 effects.push_back(&destinyFx_);
                 break;
             }
-        if (!ch_.kitStats.empty() || !ch_.kitEffects.empty()) {
+        if (!ch_.kitStats.empty() || !ch_.kitEffects.empty() || killStatEst >= 0) {
             kitFx_.stats = ch_.kitStats;
             kitFx_.effects = ch_.kitEffects;
+            if (killStatEst >= 0) {  // replaces the level-based estimate; Stackosaurus Rex's later stacks count again
+                kitFx_.stats.erase(ch_.killStat + "_l1");
+                kitFx_.stats.erase(ch_.killStat + "_l18");
+                kitFx_.stats[ch_.killStat] = killStatEst * (1 + stackAmp_);
+            }
             if (stackAmp_ > 0) {
                 std::vector<std::pair<std::string, double>> more;
                 for (const auto& [k, v] : kitFx_.stats) {
@@ -4445,7 +4575,11 @@ private:
                 hit.push_back({dot(q - me_, dir), &e});
             }
         }
-        if (g.shape == Shape::Line && g.stops && hit.size() > 1) {
+        // A missile that ends on the first unit it hits (game data) stops only with minion waves on, so the fights
+        // without them keep their numbers; hand-set stops always do.
+        const bool stopsLine = g.shape == Shape::Line && (g.stops || (g.missileStops && minionsOn()));
+        if (tf_ && stopsLine) minionBlock(hit, dir, a);  // a minion in the way takes it
+        if (stopsLine && hit.size() > 1) {
             std::stable_sort(hit.begin(), hit.end(), [](const auto& x, const auto& y) { return x.first < y.first; });
             hit.resize(1);
         }
@@ -4484,7 +4618,9 @@ private:
 
     double hitRaw(const Hit& h, const Enemy& e) const {
         double v = scaled(h.scaling);
-        if (stackAmp_ > 0 && !h.stackAdds.empty()) v += stackAmp_ * scaled(h.stackAdds);  // Stackosaurus Rex (stacks after the pick)
+        if (stackEst_ >= 0 && !h.stackAdds.empty()) v += stackEst_ - scaled(h.stackAdds);  // stacks_from_cs
+        if (stackAmp_ > 0 && !h.stackAdds.empty())
+            v += stackAmp_ * (stackEst_ >= 0 ? stackEst_ : scaled(h.stackAdds));  // Stackosaurus Rex (stacks after the pick)
         switch (h.target) {
             case HitTarget::MaxHp: v *= e.maxHp; break;
             case HitTarget::CurrentHp: v *= e.hp; break;
@@ -4651,6 +4787,7 @@ private:
         const double jewels = alreadyCrits ? 1.0 : abilityCritFactor() + (spellCrit > 0 ? crit_ * (spellCrit + critDamage_) : 0.0);
         const double amp = abilityAmp_ * jewels * ownCrit * spellAmp * focus *
                            featherF * (chain ? 1.0 / a.casts : 1.0);
+        if (tf_) minionsFromCast(a, shot.aim, amp);  // minions in its area (or the one that stopped it)
         if (trace_) {
             TraceEvent ev;
             ev.t = t_ - castTime; ev.kind = "cast"; ev.slot = a.slot; ev.amount = castTime; ev.flag = shot.primaryHit;
@@ -7320,6 +7457,7 @@ bool Fight::step() {
             const double need = needRange(a);
             // Poke phase: only what reaches from poke range, no ultimate, dash or blink (Rules::team5PokeMean).
             if (poke && (a.slot == 'R' || a.geo.move != Move::None || (!a.geo.selfBuff && need < rules_.team5PokeRange))) continue;
+            if (tf_ && a.killReset && minionHop(i, need)) { cast = true; break; }  // onto a minion it kills
             if (distTo(P()) > need) {
                 wantRange_ = std::min(wantRange_, need);
                 // Nearly in range of an ability earlier in the combo: close in for it
@@ -7457,6 +7595,7 @@ bool Fight::step() {
         if (!hasPrimary()) return true;
 
         const bool inRange = distTo(P()) <= attackReach();
+        if (tf_ && !inRange && !attached_ && nextAttack_ <= t_ && minionAttack()) return true;  // nothing champion in reach: a minion
         if (nextAttack_ > t_ || !inRange || attached_) {
             // Attached (Yuumi on an ally): no attacks of her own, only her abilities.
             double nt = attached_ ? duration_ : inRange ? nextAttack_ : t_ + step_;
@@ -7575,6 +7714,7 @@ public:
         }
         for (int s = 0; s < 2; ++s)
             for (size_t i = 0; i < units_[s].size(); ++i) join(s, i);
+        setupMinions(picks, trial);  // README.md "Minion waves" (off unless team5_minions)
     }
 
     // Plays the fight out; then results_, end_ (seconds), winner_ (0, 1, or -1 if both teams still stand at the cap)
@@ -7600,6 +7740,7 @@ public:
                     if (!next || u.t_ < next->t_) { next = &u; ns = s; ni = i; }
                 }
             if (!next) break;
+            if (minions_.active() && minions_.nextAt() < next->t_) { stepMinions(next->t_); continue; }  // the waves first
             if (!next->step()) done[ns][ni] = true;
         }
         std::stable_sort(deaths_.begin(), deaths_.end(), [](const TeamEvent& a, const TeamEvent& b) { return a.t < b.t; });
@@ -7668,6 +7809,10 @@ public:
     // lastHelp_[side][giver][receiver]: when a champion last healed, shielded or buffed a teammate.
     std::array<std::vector<std::vector<double>>, 2> lastHelp_;
     const Fight* hitter_ = nullptr;  // the champion whose hit is being taken right now (kill credit)
+    // Minion waves (README.md "Minion waves"; minions.hpp), defined with the Fight minion hooks.
+    MinionField minions_;
+    void setupMinions(const std::array<std::vector<Pick>, 2>& picks, uint64_t trial);
+    void stepMinions(double upTo);
     static constexpr double kAssistWindow = 10.0;  // League: damage or help in the last 10 s earns an assist
 
     static Vec flip(Vec v, double d) { return {d - v.x, -v.y}; }
@@ -7933,6 +8078,253 @@ Vec Fight::teamSpacing() const {
     }
     return len(push) > 1 ? unit(push) : push;
 }
+
+// ---- Minion waves (README.md "Minion waves"; minions.hpp) ----------------------------------------------------------
+// The field works in the shared frame (team 0's); a team 1 champion sees it turned half way round, the same turn
+// teamSync gives the other team (x -> distance - x, y -> -y), which is its own inverse.
+static Vec minionFrame(int side, Vec v, double distance) { return side == 0 ? v : Vec{distance - v.x, -v.y}; }
+
+// A minion as a stand-in enemy, for the damage formulas (resists, max/current Health scalings, your penetration).
+static Enemy minionProxy(const Minion& m) {
+    Enemy e;
+    e.hp = m.hp;
+    e.maxHp = m.maxHp;
+    e.armor = m.armor;
+    e.mr = m.mr;
+    e.alive = true;
+    return e;
+}
+
+void TeamFight::setupMinions(const std::array<std::vector<Pick>, 2>& picks, uint64_t trial) {
+    if (picks[0].empty() || picks[1].empty()) return;
+    const Rules& r = picks[0].front().lib->rules;
+    if (r.team5Minions < 0.5 || !r.minions.loaded) return;
+    // The fight's game second: the minute a typical Mayhem player reaches the fight's level (both teams' mean).
+    double lv = 0, n = 0;
+    for (int s = 0; s < 2; ++s)
+        for (const auto& p : picks[s]) lv += p.sc->level, n += 1;
+    const double minute = r.minuteAt(static_cast<int>(std::floor(lv / n + 0.5)));
+    if (minute > 1e8) return;  // no level minutes: no game time to place the waves at
+    // Its own random stream, so the champions' draws stay what they were without minions.
+    mcrng::Rng rng(picks[0].front().sc->seed ^ 0x6d696e696f6e73ULL, trial);
+    minions_.setup(r.minions, minute * 60.0, distance_, r.laneHalfWidth, rng, r.minionFillLo);
+}
+
+void TeamFight::stepMinions(double upTo) {
+    const double to = std::min(upTo, minions_.nextAt());
+    std::vector<MinionChamp> champs[2];
+    for (int s = 0; s < 2; ++s)
+        for (size_t i = 0; i < units_[s].size(); ++i) {
+            const Fight& u = *units_[s][i];
+            MinionChamp c;
+            const Vec p = minionFrame(s, u.me_, distance_);
+            c.x = p.x;
+            c.y = p.y;
+            c.alive = !u.dead_;
+            c.targetable = !u.meUntargetable(to) && !u.meHidden(to);
+            c.radius = u.rules_.hitbox;
+            // Call for help: it hurt a champion of the minions' side lately (wiki: they keep at it a short while).
+            for (const auto& victim : lastHurt_[1 - s])
+                if (i < victim.size() && victim[i] >= to - 2.0) { c.hitAlly = true; break; }
+            champs[s].push_back(c);
+        }
+    std::vector<MinionChampHit> hits;
+    minions_.advance(to, champs, hits);
+    for (const auto& h : hits)
+        if (static_cast<size_t>(h.slot) < units_[h.side].size()) units_[h.side][static_cast<size_t>(h.slot)]->takeMinionHit(h.damage, h.at);
+}
+
+// A minion's attack lands on you: physical, through your Armor (minions have no penetration), damage reduction,
+// dodges and shields. Not a champion's hit: no thorns, no on-hit reactions, no Zhonya's press timing.
+bool Fight::takeMinionHit(double dmg, double at) {
+    if (dead_ || dying_ || at < 0) return false;
+    const double keep = t_;
+    t_ = std::max(at, 0.0);
+    const double now = t_;
+    bool killed = false;
+    if (now < invulnUntil_) {
+        res_.mitigated += dmg;
+    } else {
+        double hit = dmg * 100.0 / (100.0 + std::max(0.0, armor_));
+        hit *= (1.0 - std::clamp(buffDr_, 0.0, 1.0)) * (1.0 - std::clamp(buffPhysDr_, 0.0, 1.0)) * (1.0 - std::clamp(buffDodge_, 0.0, 1.0));
+        if (now < reductionUntil_) hit *= 1.0 - get(fx_, "r_reduction");
+        const double lost = absorb(hit, now);
+        res_.mitigated += std::max(0.0, dmg - std::min(lost, myHp_));
+        if (lost >= myHp_) {
+            res_.damageTaken += myHp_;
+            myHp_ = 0;
+            if (!cheatDeath(now)) {
+                die(now);
+                killed = true;
+            }
+        } else if (lost > 0) {
+            myHp_ -= lost;
+            res_.damageTaken += lost;
+            lifeline(now);
+            afterDamageTaken(now, lost);
+            recordSelf(now);
+        }
+    }
+    t_ = keep;
+    return killed;
+}
+
+// Your damage to minion k (after its resists): life steal (attacks) and omnivamp heal you for it (heal(), so 5v5
+// healing rules apply). Returns true if it died by your hand.
+bool Fight::minionDamage(size_t k, double dmg, bool physical, bool attack) {
+    MinionField& f = tf_->minions_;
+    Minion& m = f.minions()[k];
+    if (!m.here(t_) || dmg <= 0) return false;
+    const double dealt = std::min(m.hp, dmg);
+    res_.minionDamage += dealt;
+    double vamp = omnivamp_ + buffVamp_ + (attack ? lifesteal_ : 0.0) + (physical ? get(fx_, "physical_vamp") : 0.0);
+    if (vamp > 0) {
+        const double before = res_.healed;
+        heal(dealt * vamp * vampStat(), true);
+        res_.minionHealed += res_.healed - before;
+    }
+    if (!f.hurt(k, dmg)) return false;
+    ++res_.minionKills;
+    return true;
+}
+
+double Fight::minionHitRaw(const Ability& a, const Minion& m, double amp) {
+    Enemy e = minionProxy(m);
+    if (!a.minionHit.empty() && !a.hits.empty()) {  // the game's own damage to minions replaces the hits
+        const DamageType ty = a.hits.front().type;
+        return scaled(a.minionHit) * amp * (ty == DamageType::Physical ? physMultOf(e) : ty == DamageType::Magic ? magicMultOf(e) : 1.0);
+    }
+    double total = 0;
+    for (const auto& h : a.hits) {
+        double raw = hitRaw(h, e) * amp;
+        if (h.perSecond) raw *= std::min(a.duration > 0 ? a.duration : rules_.dotDuration, cooldownOf(a));
+        total += raw * (h.type == DamageType::Physical ? physMultOf(e) : h.type == DamageType::Magic ? magicMultOf(e) : 1.0);
+    }
+    return total;
+}
+
+bool Fight::minionsOn() const { return tf_ && tf_->minions_.active(); }
+
+// A stopping skillshot (Line + stops, or missile_stops from game data: Ezreal Q, Morgana Q, Blitzcrank Q) hits the first unit in its path: a minion
+// standing in front of the champion it would hit takes it instead. `hit` is (distance along the line, champion).
+void Fight::minionBlock(std::vector<std::pair<double, Enemy*>>& hit, Vec dir, const Ability& a) {
+    MinionField& f = tf_->minions_;
+    blockedBy_ = -1;
+    if (!f.active()) return;
+    const Vec o = minionFrame(side_, me_, tf_->distance_);
+    const Vec d = side_ == 0 ? dir : Vec{-dir.x, -dir.y};
+    double along = 0;
+    const int k = f.firstOnLine(1 - side_, o.x, o.y, d.x, d.y, a.geo.range, 0.5 * a.geo.width, t_, &along);
+    if (k < 0) return;
+    double first = 1e18;
+    for (const auto& [x, e] : hit) first = std::min(first, x);
+    if (along >= first) return;  // the champion is nearer: it takes the hit
+    if (!hit.empty()) ++res_.minionBlocks;
+    hit.clear();
+    blockedBy_ = k;
+}
+
+// The cast's damage on minions: the one that stopped its skillshot, or every minion in its area.
+void Fight::minionsFromCast(const Ability& a, Vec aim, double amp) {
+    MinionField& f = tf_->minions_;
+    const int blocked = std::exchange(blockedBy_, -1);
+    if (!f.active() || a.hits.empty()) return;
+    const Geometry& g = a.geo;
+    std::vector<size_t> hit;
+    if (blocked >= 0) {
+        hit.push_back(static_cast<size_t>(blocked));
+    } else {
+        if (g.selfBuff || g.shape == Shape::Single || (g.shape == Shape::Line && (g.stops || g.missileStops))) return;
+        const Vec w = minionFrame(side_, me_, tf_->distance_);
+        const Vec dir = unit(aim - me_);
+        for (size_t k : f.near(1 - side_, w.x, w.y, std::max(0.0, g.range) + g.radius + 100.0, t_)) {
+            const Minion& m = f.minions()[k];
+            if (inside(g, minionFrame(side_, {m.x, m.y}, tf_->distance_), me_, dir, aim)) hit.push_back(k);
+        }
+    }
+    const bool physical = a.hits.front().type == DamageType::Physical;
+    for (size_t k : hit) {
+        const Minion& m = f.minions()[k];
+        if (!m.here(t_)) continue;
+        minionDamage(k, minionHitRaw(a, m, amp), physical, false);
+    }
+}
+
+// No champion within reach (its target is more than Rules::minionAttackGap past it): attack the lowest-Health
+// enemy minion in reach (last hits), for life steal and on-kill effects, as players do while they close in.
+bool Fight::minionAttack() {
+    MinionField& f = tf_->minions_;
+    if (!f.active() || dead_ || fleeing_) return false;
+    if (hasPrimary() && distTo(P()) <= attackReach() + rules_.minionAttackGap) return false;
+    const Vec w = minionFrame(side_, me_, tf_->distance_);
+    const auto in = f.near(1 - side_, w.x, w.y, attackRange_ + rules_.hitbox, t_);
+    if (in.empty()) return false;
+    size_t pick = in.front();
+    for (size_t k : in)
+        if (f.minions()[k].hp < f.minions()[pick].hp) pick = k;
+    const double start = t_, wu = ticked(t_, windupTime());
+    busyUntil_ = t_ + wu;
+    t_ += wu;
+    if (t_ >= duration_ || advance(t_)) return true;
+    nextAttack_ = start + 1.0 / attackSpeed_;
+    if (attackRate_ < 1.0) nextAttack_ += (1.0 / attackRate_ - 1.0) / attackSpeed_;
+    const Minion& m = f.minions()[pick];
+    if (!m.here(t_)) return true;
+    const Enemy e = minionProxy(m);
+    const double raw = ad_ * attackMult_ * (1.0 + std::min(1.0, crit_) * (rules_.critMult + critDamage_ - 1.0));
+    minionDamage(pick, raw * physMultOf(e), true, true);
+    return true;
+}
+
+// A kill-reset dash (Irelia Q): with the target out of its range, dash onto an enemy minion it kills that is nearer
+// the target; the kill gives the cooldown back and its heal lands, as players chain it in lane.
+bool Fight::minionHop(size_t i, double need) {
+    MinionField& f = tf_->minions_;
+    if (!f.active() || !hasPrimary() || fleeing_) return false;
+    const Ability& a = ch_.abilities[i];
+    const double range = a.geo.range > 0 ? a.geo.range : 600.0;
+    const Vec w = minionFrame(side_, me_, tf_->distance_), tw = minionFrame(side_, P().pos, tf_->distance_);
+    // Out of reach, it must bring you real ground closer. In reach, with Rules::minionHopInReach, a free refunded
+    // cast (its heal, on-hit stacks) that leaves the target still in reach.
+    const double away = len(P().pos - me_);
+    if (away <= need && !(rules_.minionHopInReach > 0)) return false;
+    double bestGap = away > need ? away - 100.0 : need;
+    int best = -1;
+    for (size_t k : f.near(1 - side_, w.x, w.y, range, t_)) {
+        const Minion& m = f.minions()[k];
+        if (minionHitRaw(a, m, abilityAmp_) < m.hp) continue;  // it wouldn't die: no refund
+        const double gap = len(Vec{m.x, m.y} - tw);
+        if (gap < bestGap) { bestGap = gap; best = static_cast<int>(k); }
+    }
+    if (best < 0) return false;
+    const size_t k = static_cast<size_t>(best);
+    const Vec to = minionFrame(side_, {f.minions()[k].x, f.minions()[k].y}, tf_->distance_);
+    const double dist = len(to - me_);
+    spend(costOf(a), t_);
+    castAt_[slotIndex(a.slot)] = t_;
+    breakStealth(t_, a.slot);
+    const double dt = ticked(t_, dist / std::max(1.0, a.dashSpeedBonus + effMs()));
+    busyUntil_ = t_ + dt;
+    me_ = to - unit(to - me_) * rules_.hitbox;
+    clampLane(me_);
+    energizeMoved(dist);
+    recordPositions(t_, true);
+    t_ += dt;
+    if (t_ >= duration_ || advance(t_)) return true;
+    const Minion& m = f.minions()[k];
+    bool killed = false;
+    if (m.here(t_)) {
+        killed = minionDamage(k, minionHitRaw(a, m, abilityAmp_), a.hits.empty() || a.hits.front().type == DamageType::Physical, false);
+        if (!a.heal.empty()) {  // its heal lands on any unit hit (Bladesurge)
+            const double before = res_.healed;
+            heal(scaled(a.heal) * hsp_);
+            res_.minionHealed += res_.healed - before;
+        }
+    }
+    readyAt_[i] = killed ? t_ : t_ + cooldownOf(a);
+    nextAttack_ = a.attackReset ? t_ : std::max(nextAttack_, t_);
+    return true;
+}
 }  // namespace
 
 // How much of the enemies' damage can reach this champion, on average over a fight
@@ -8040,6 +8432,7 @@ Summary summarize(const std::vector<Result>& results) {
         s.allyAmp += r.allyAmp;
         s.allyGain += r.allyGain;
         s.bonusMs += r.bonusMs;
+        s.minionDamage += r.minionDamage, s.minionKills += r.minionKills, s.minionHealed += r.minionHealed, s.minionBlocks += r.minionBlocks;
         total += r.totalDamage;
         for (int i = 0; i < SrcCount; ++i) s.shareBySource[i] += r.bySource[i];
         for (size_t i = 0; i < 3; ++i) s.shareByType[i] += r.byType[i];
@@ -8076,6 +8469,7 @@ Summary summarize(const std::vector<Result>& results) {
     s.allyAmp /= n;
     s.allyGain /= n;
     s.bonusMs /= n;
+    s.minionDamage /= n, s.minionKills /= n, s.minionHealed /= n, s.minionBlocks /= n;
     s.ccSeconds /= n;
     s.ccHardSeconds /= n;
     s.shortDps /= n;
