@@ -629,7 +629,7 @@ int mayhem::cliMain(int argc, char** argv) {
             {"reaction_time", r.reactionTime}, {"aim_lead", r.aimLead}, {"combo_order", r.comboOrder},
             {"stasis_hp", r.stasisHp}, {"stasis_react", r.stasisReact},
             {"team5_minions", r.team5Minions}, {"minion_fill_lo", r.minionFillLo}, {"minion_attack_gap", r.minionAttackGap},
-            {"minion_hop_in_reach", r.minionHopInReach}, {"stacks_from_cs", r.stacksFromCs},
+            {"minion_hop_in_reach", r.minionHopInReach}, {"stacks_from_cs", r.stacksFromCs}, {"poke_mean", r.soloPokeMean}, {"aim_most", r.aimMost},
             {"realistic", r.realistic}};
         simio::printf("],\n \"settings\": [");
         bool first = true;

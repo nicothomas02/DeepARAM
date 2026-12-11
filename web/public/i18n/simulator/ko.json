@@ -325,5 +325,7 @@
  "5v5 minion waves: the share of each wave still standing when the fight starts is drawn between this and 1": "5v5 미니언 웨이브: 전투 시작 시 남아 있는 각 웨이브의 비율을 이 값과 1 사이에서 뽑음",
  "5v5 minion waves: a champion hits a minion in reach only while its champion target is this far past its attack reach": "5v5 미니언 웨이브: 챔피언 대상이 공격 사거리보다 이만큼 멀리 있을 때만 사거리 안의 미니언을 공격",
  "5v5 minion waves: 1 lets a dash refunded on a kill (Irelia's Q) take a minion it kills while its target is already in reach": "5v5 미니언 웨이브: 1이면 처치 시 재사용 대기시간이 돌아오는 돌진(이렐리아 Q)이 대상이 이미 사거리 안이어도 처치할 수 있는 미니언을 사용",
- "1: kill stacks (Nasus Q, Sion's Health) at the fight's game minute from the minions each champion kills a minute in real games; 0: the level-based estimate": "1: 처치 중첩(나서스 Q, 사이온 체력)을 실제 게임에서 각 챔피언이 분당 처치하는 미니언 수로 전투의 게임 시간에 맞춰 계산; 0: 레벨별 추정"
+ "1: kill stacks (Nasus Q, Sion's Health) at the fight's game minute from the minions each champion kills a minute in real games; 0: the level-based estimate": "1: 처치 중첩(나서스 Q, 사이온 체력)을 실제 게임에서 각 챔피언이 분당 처치하는 미니언 수로 전투의 게임 시간에 맞춰 계산; 0: 레벨별 추정",
+ "1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie), as players line up two; 0: always at the focused enemy": "1: 직선·범위 스킬샷이 가장 많은 적을 맞히는 적의 위치를 노림(동률이면 집중 대상), 플레이어가 둘을 일렬로 맞추듯이; 0: 항상 집중 대상",
+ "Outside the 5v5: each enemy that steps in alone opens with a poke phase of this many seconds on average (both hold at poke range, no ultimates); 0: off": "5v5 외: 혼자 들어오는 적마다 평균 이 초만큼 견제 단계로 시작(둘 다 견제 거리 유지, 궁극기 없음); 0: 끔"
 }

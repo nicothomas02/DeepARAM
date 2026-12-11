@@ -325,5 +325,7 @@
  "5v5 minion waves: the share of each wave still standing when the fight starts is drawn between this and 1": "5v5ミニオンウェーブ: 戦闘開始時に残っている各ウェーブの割合は、この値と1の間で抽選",
  "5v5 minion waves: a champion hits a minion in reach only while its champion target is this far past its attack reach": "5v5ミニオンウェーブ: チャンピオンは対象のチャンピオンが通常攻撃射程よりこの距離以上離れている間だけ、射程内のミニオンを攻撃",
  "5v5 minion waves: 1 lets a dash refunded on a kill (Irelia's Q) take a minion it kills while its target is already in reach": "5v5ミニオンウェーブ: 1にすると、キルでクールダウンが戻るダッシュ（イレリアのQ）が、対象が既に射程内でも倒せるミニオンを使う",
- "1: kill stacks (Nasus Q, Sion's Health) at the fight's game minute from the minions each champion kills a minute in real games; 0: the level-based estimate": "1: キルスタック（ナサスのQ、サイオンの体力）を、実際の試合で各チャンピオンが1分に倒すミニオン数から戦闘のゲーム時間に合わせて算出; 0: レベル別の推定"
+ "1: kill stacks (Nasus Q, Sion's Health) at the fight's game minute from the minions each champion kills a minute in real games; 0: the level-based estimate": "1: キルスタック（ナサスのQ、サイオンの体力）を、実際の試合で各チャンピオンが1分に倒すミニオン数から戦闘のゲーム時間に合わせて算出; 0: レベル別の推定",
+ "1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie), as players line up two; 0: always at the focused enemy": "1: 直線・範囲スキルショットは最も多くの敵に当たる敵の位置を狙う(同数ならフォーカス中の敵)。プレイヤーが2人を並べて狙うように。0: 常にフォーカス中の敵",
+ "Outside the 5v5: each enemy that steps in alone opens with a poke phase of this many seconds on average (both hold at poke range, no ultimates); 0: off": "5v5以外: 単独で来た敵ごとに、平均この秒数のポーク段階から始まる(両者ポーク距離を保ち、アルティメットなし)。0: オフ"
 }

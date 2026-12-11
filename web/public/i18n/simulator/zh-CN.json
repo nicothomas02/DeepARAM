@@ -325,5 +325,7 @@
  "5v5 minion waves: the share of each wave still standing when the fight starts is drawn between this and 1": "5v5小兵兵线：战斗开始时每波兵线仍存活的比例在此值与1之间随机抽取",
  "5v5 minion waves: a champion hits a minion in reach only while its champion target is this far past its attack reach": "5v5小兵兵线：只有当英雄目标超出普攻射程这么远时，英雄才会攻击射程内的小兵",
  "5v5 minion waves: 1 lets a dash refunded on a kill (Irelia's Q) take a minion it kills while its target is already in reach": "5v5小兵兵线：1 允许击杀后返还冷却的突进（艾瑞莉娅Q）在目标已在射程内时也使用能击杀的小兵",
- "1: kill stacks (Nasus Q, Sion's Health) at the fight's game minute from the minions each champion kills a minute in real games; 0: the level-based estimate": "1：击杀层数（内瑟斯Q、塞恩的生命值）按战斗所在的游戏分钟，依据真实对局中每个英雄每分钟击杀的小兵数计算；0：按等级的估计"
+ "1: kill stacks (Nasus Q, Sion's Health) at the fight's game minute from the minions each champion kills a minute in real games; 0: the level-based estimate": "1：击杀层数（内瑟斯Q、塞恩的生命值）按战斗所在的游戏分钟，依据真实对局中每个英雄每分钟击杀的小兵数计算；0：按等级的估计",
+ "1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie), as players line up two; 0: always at the focused enemy": "1:直线和范围技能瞄准能命中最多敌人的那个敌人位置(相同时瞄准集火目标),如同玩家把两人连成一线;0:总是瞄准集火目标",
+ "Outside the 5v5: each enemy that steps in alone opens with a poke phase of this many seconds on average (both hold at poke range, no ultimates); 0: off": "5v5 之外:每个单独上前的敌人都以平均这么多秒的消耗阶段开场(双方保持消耗距离,不放大招);0:关闭"
 }
