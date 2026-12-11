@@ -4,7 +4,8 @@ its card. An item is an answer when its buyers of the same role face that enemy 
 (circumstances.py, item-circumstances.json: magic share z 3+ and +3 pts / marksmen z 3+ / tanks z 3+) and it is not
 augment-driven. It goes in game in place of the weakest card item within one buy slot when real games don't clearly put
 that card item ahead (augment-free lead, 1 pt + 2 SE: the engine's dataVeto) and the calibrated simulator puts it
-+0.5 pts or more ahead against five champions of that kind, and either 0.5 more there than vs usual enemies or
++0.5 pts or more ahead against five champions of that kind, real games don't put it behind the card item
+(data first, Nico 2026-12-11), and either 0.5 more there than vs usual enemies or
 clearly ahead in real games overall. One general screen; no champion or item cases.
 
     python3 all_answers.py <aramhex patches> <item-real-lead.json> <rare-items-all-judged.json> <archive-players.json> <item-circumstances.json> <out enemy-answers.json>
@@ -91,7 +92,9 @@ out = defaultdict(list); log = []
 # clearly ahead overall (its buyers face that enemy, which is why it stays off the card)
 for x, r in res:
     t, u = r or (None, None); x['sim_team'], x['sim_usual'] = t, u; log.append(x)
-    if t is not None and t >= 0.5 and ((u is not None and t - u >= 0.5) or x['gap'] >= 1 + 2 * x['se']): out[x['champ']].append([x['item'], x['why'], x['card']])
+    # data first (Nico 2026-12-11: 'keep relying primarily on data rather than simulator'): the simulator only decides
+    # where real games don't lean against the item (its augment-free lead at least the card item's)
+    if t is not None and t >= 0.5 and x['gap'] >= 0 and ((u is not None and t - u >= 0.5) or x['gap'] >= 1 + 2 * x['se']): out[x['champ']].append([x['item'], x['why'], x['card']])
 json.dump(log, open(os.path.join(os.path.dirname(OUT) or '.', 'all-answers-log.json'), 'w'), indent=0)
 json.dump(dict(champions=dict(sorted(out.items()))), open(OUT, 'w'), indent=0)
 print(f"candidates {len(cands)}, vetoed by real data {sum(x['vetoed'] for x in cands)}, not modeled {sum(1 for x, t in res if t is None and not x['vetoed'])}, "
