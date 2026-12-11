@@ -661,6 +661,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.critOverflowAf = ruleValue(r, "crit_overflow_adaptive_per_percent", 0.75);
     lib.rules.asCap = ruleValue(r, "attack_speed_cap", 5.0);
     lib.rules.ampBeforeConvert = ruleValue(r, "ap_amp_before_conversion", 0.0);
+    lib.rules.energizeAbilityOnhit = ruleValue(r, "energize_ability_onhit", 0.0);
     lib.rules.mayhemHpMelee = ruleValue(r, "mayhem_health_melee", 600);
     lib.rules.mayhemHpRanged = ruleValue(r, "mayhem_health_ranged", 400);
     lib.rules.mayhemResistMelee = ruleValue(r, "mayhem_resists_melee", 15);
@@ -4903,6 +4904,9 @@ private:
             if ((first || a.onHitEachTarget) && a.appliesOnHit && e->alive) {  // Bel'Veth Q, Ezreal Q: the first target
                 if (first && spellbladeArmed_ && t_ - spellbladeArmedAt_ <= rules_.spellbladeWindow) procSpellblade(e);
                 if (!e->alive) { first = false; continue; }
+                // Energized items (Statikk Shiv, Stormrazor...): an ability that applies on-hit effects generates
+                // 6 Energize stacks per hit, like an attack without Electroshock's bonus (League wiki, Statikk Shiv).
+                if (!energized_.empty() && rules_.energizeAbilityOnhit > 0) energize_ = std::min(100.0, energize_ + 6.0);
                 onHitSkip_ = &a.onHitSkip;
                 onHitAgain(e, a.onHitEff);
                 for (int r = 0; r < a.onHitRepeat && e->alive; ++r) onHitAgain(e, a.onHitRepeatEff);  // Master Yi Q's later marks

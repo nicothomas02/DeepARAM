@@ -113,6 +113,15 @@ int main(int argc, char** argv) {
         CHECK(summarize(runTrials(harsh, *harsh.find("Ahri"), cap, harsh.scenarioFor(*harsh.find("Ahri")), 0, 800)).meanTimeAlive <
                   summarize(runTrials(lib, *ahri, cap, sc, 0, 800)).meanTimeAlive,
               "tripling enemy damage shortens how long you live");
+        // An ability that applies on-hit charges Energized items (energize_ability_onhit): Ezreal's Q fills Statikk Shiv sooner.
+        Library noCharge = lib;
+        noCharge.rules.energizeAbilityOnhit = 0;
+        auto shivDps = [&](const Library& l) {
+            Scenario d = l.scenarioFor(*l.find("Ezreal"));
+            d.fixedTarget = true;
+            return meanDps(l, *l.find("Ezreal"), Build{{"statikk", "trinity"}, {}}, d, 600);
+        };
+        CHECK(shivDps(lib) > shivDps(noCharge), "an ability that applies on-hit charges Statikk Shiv (energize_ability_onhit)");
         Library picked = lib;
         picked.enemyTeam = {"Malphite:hp=6000:armor=300", "Brand"};
         const Scenario psc = picked.scenarioFor(*ahri);
