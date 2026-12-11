@@ -658,7 +658,8 @@ describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items fal
   it("Mercury's Treads stays an option, not a swap, where it costs the champion damage even vs five mages (bootsTradeoff)", { timeout: 120000 }, async () => {
     const { champs, picks, k, fit } = await get();
     const foe = (champ: string) => ({ champ, items: [], level: 11 });
-    const mages = ["Lux", "Brand", "Syndra", "Annie", "Veigar"].map(foe);
+    // mages who don't shield (Lux W and Annie E do: 2 shielders would light Serpent's Fang, which takes the swap place)
+    const mages = ["Brand", "Syndra", "Veigar", "Ziggs", "Velkoz"].map(foe);
     const run = (champ: string) => {
       const c = champs.find((x) => x.id === champ)!;
       const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ, items: [], level: 11, t: 600, enemies: mages }, taken: [] });

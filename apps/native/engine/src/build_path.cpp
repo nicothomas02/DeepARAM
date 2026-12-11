@@ -190,6 +190,27 @@ double front_count(const Val& enemies, const Val& k, const Val& fit) {
   return n;
 }
 
+/** TS shieldCount: enemies who own a shield item or are at or above shield-profile.json's cut; one missing from the
+ *  profile counts by class (Enchanter). */
+template <class Arch, class Owns>
+double shield_count(const Val& enemies, Arch arch, Owns owns) {
+  const Val& sp = data("shield-profile");
+  const Val champs = sp.get("champions");
+  const double cut = sp.get("cut").num();
+  double n = 0;
+  for (const auto& e : enemies.items()) {
+    bool hit = owns(e);
+    const std::string c = js::to_string(e.get("champ"));
+    if (!hit) {
+      const Val v = champs.get(key_in_or(champs, c));
+      if (v.is_undef()) { for (const auto& a : arch(e).items()) if (a.is_str() && a.str() == "Enchanter") { hit = true; break; } }
+      else hit = v.num() >= cut;
+    }
+    if (hit) n++;
+  }
+  return n;
+}
+
 /** TS ccCount: enemies whose champion is at or above cc-profile.json's cut; one missing from it counts by class
  *  (Catcher/Vanguard). */
 template <class Arch>
@@ -291,7 +312,6 @@ Val triggers(const Val& k, const Val& fit, const Val& enemies, const Val& allies
     for (const auto& i : e.get("items").items()) if (set.has(base(i.num()))) return true;
     return false;
   };
-  auto arch_has = [&](const Val& e, std::string_view s) { return has_str(arch(e), s); };
   double tanky = 0, crit = 0, healers = 0, shielders = 0, marksmen = 0;
   const double cc = cc_count(Val(list), arch);
   for (const auto& e : list) {
@@ -312,7 +332,7 @@ Val triggers(const Val& k, const Val& fit, const Val& enemies, const Val& allies
   // countTriggers' "Vs healing" counts sustain items only (the hand list went with the champion-specific lists, Nico
   // 2026-11-30); kitHealers adds champions that heal a lot, measured from the archive (heal-profile.json)
   for (const auto& e : list) if (owns(e, SUSTAIN_ITEMS)) healers += 1;
-  for (const auto& e : list) if (arch_has(e, "Enchanter") || owns(e, SHIELD_ITEMS)) shielders += 1;
+  shielders = shield_count(Val(list), arch, [&](const Val& e) { return owns(e, SHIELD_ITEMS); });
   marksmen = attacker_count(Val(list), k, fit);
   const Val magic_v = enemy_magic(k, Val(list));
   const bool has_magic = !magic_v.is_null();
