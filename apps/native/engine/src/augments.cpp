@@ -539,7 +539,11 @@ Val rank_augments(const Val& picks, const std::string& champ, const Ids& taken, 
         }
       }
     }
-    const double base_score = o.score * 100 + bonus + (rule("heartsteelStickers") ? stickers.get(id).num_or(0) : 0);
+    // styleAugShift: the planned build style's shift on this augment vs the champion's default style (Projected)
+    double styled = 0;
+    if (rule("styleAugShift") && opts.get("style").truthy())
+      styled = data("style-aug-shift").get("champions").get(champ_key(champ)).get(opts.get("style").str()).get(id).num_or(0);
+    const double base_score = o.score * 100 + bonus + (rule("heartsteelStickers") ? stickers.get(id).num_or(0) : 0) + styled;
     const Val conflict = augment_conflict(picks, taken, id);
     Val row = Val::obj({{"id", Val(id)},
                         {"score", Val(base_score + potential)},
@@ -549,6 +553,7 @@ Val rank_augments(const Val& picks, const std::string& champ, const Ids& taken, 
                         {"mate", mate},
                         {"deep", o.deep}});
     if (bonus != 0 && !std::isnan(bonus)) row.set("held", Val(bonus));
+    if (styled != 0 && !std::isnan(styled)) row.set("styled", Val(styled));
     if (conflict.truthy()) row.set("conflict", conflict);
     ranked.push_back(row);
   }

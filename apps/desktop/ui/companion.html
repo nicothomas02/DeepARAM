@@ -894,10 +894,12 @@
   let bestRarity = "auto", bestRound = 0;
   /** Cards read on screen per augment round (index 0 = the level 1 round). @type {Set<number>[]} */
   let roundCards = [];
+  /** styleAugShift: the build style the latest plan follows when it isn't the champion's default (set by the plan below). */
+  let planStyle = /** @type {string | null} */ (null);
   // tier: the screen on offer (the picks left are counted per partner tier). headliner: only once the game reports one.
   // The game says null for no headliner yet, which the engine reads as none (headlinerKey), the same as undefined.
   /** @param {CompPicks} d @param {string} ck @param {number[]} taken @param {string | undefined} tier */
-  const rankAugments = (d, ck, taken, tier) => E.rankAugments(d, ck, taken, { seen: [...seen], tier, headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], stickers: stickerPts, ...kdaPicks() });
+  const rankAugments = (d, ck, taken, tier) => E.rankAugments(d, ck, taken, { seen: [...seen], tier, headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], stickers: stickerPts, ...kdaPicks(), ...(planStyle ? { style: planStyle } : {}) });
   // HEARTSTEEL stickers on the cards on offer, read off the screen ({augment id: band member}, Nico 2026-12-11: the app
   // had never read them), and their estimated value in points for the ranking (engine heartsteelStickers, stickerValue).
   /** @type {Record<string, string>} */
@@ -1387,6 +1389,8 @@
     { const ic = /** @type {{ icons?: Record<string, string> } | null} */ (k)?.icons; if (ic) itemIcons = ic; }
     renderFoes(k);
     let p = E.plan({ champ, kinds: k, picks, fit: fitData, game: /** @type {CompEngineGame} */ (game), taken: held(getTaken(game)), why: whyData, profiles: mechData }); // a null headliner reads as none
+    // styleAugShift: augment cards follow the style this plan builds (a switched build or Feeling lucky's)
+    planStyle = p.switched?.style ?? p.luckyStyle ?? null;
     // Engine 1.4.3 (site #733): the plan carries the skill order and split of the build it actually follows (a
     // switched build has its own); the Quick bar follows it (as PC 1.26.27). Older engines leave them out.
     const sk = JSON.stringify([p.skills, p.skillSplit]);

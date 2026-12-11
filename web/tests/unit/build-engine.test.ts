@@ -80,7 +80,7 @@ import {
   minutesLeft,
   consumablePick,
   CONVERTER_TIMING,
-  CONVERTER_FLIPS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair, enemyAnswers, shieldCount } from "@/lib/engine/build-engine";
+  CONVERTER_FLIPS, STYLE_AUG_SHIFT, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair, enemyAnswers, shieldCount } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 import buySlot from "@/data/item-buy-slot.json";
 
@@ -757,6 +757,28 @@ describe("build engine", () => {
     // other boots aren't beaten (Sorcerer's Shoes keep their pen)
     const sorc = champs.find((c) => (c.items ?? []).some((it) => itemId(it.icon) % 10000 === 3020))!;
     expect(plan({ champ: sorc, kinds: k, picks: p0, fit: null, game: game(sorc.id), taken: [2018] }).rules).not.toContain("converterBeats");
+  }, 60_000);
+
+  it("augment cards follow the planned build style (styleAugShift, Projected)", async () => {
+    const p0 = (await picksJSON()) as Picks;
+    // Nico 2026-12-11, enchanter Lux: card "Yes, by planned style"
+    const [ck, styles] = Object.entries(STYLE_AUG_SHIFT)[0];
+    const [style, shifts] = Object.entries(styles)[0];
+    const alias = Object.keys(p0.champions).find((a) => a.toLowerCase().replace(/[^a-z]/g, "") === ck)!;
+    const base = rankAugments(p0, alias, []);
+    const styled = rankAugments(p0, alias, [], { style });
+    let checked = 0;
+    for (const [id, pts] of Object.entries(shifts)) {
+      const a = base.find((r) => r.id === Number(id)), b = styled.find((r) => r.id === Number(id));
+      if (!a || !b) continue;
+      checked++;
+      expect(b.styled).toBe(pts);
+      expect(b.score - a.score).toBeCloseTo(pts, 6);
+    }
+    expect(checked).toBeGreaterThan(0);
+    // the default style (the champion's first build) adds nothing
+    const first = p0.builds?.[alias]?.[0]?.[0];
+    if (first) expect(rankAugments(p0, alias, [], { style: first }).every((r) => !r.styled)).toBe(true);
   }, 60_000);
 
   it("an owned item in an earlier later-slot doesn't skip the full path's pick for good (laterPicks: Morgana's Rabadon's)", async () => {
