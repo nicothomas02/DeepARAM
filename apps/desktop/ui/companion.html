@@ -1456,8 +1456,23 @@
         const hit = row?.items?.find((/** @type {CompNamed & { deepScore?: number | null }} */ x) => itemId(x.icon ?? "") % 10000 === id);
         if (typeof hit?.deepScore === "number") return { score: Math.round(hit.deepScore), how: `as item ${slot} after the core` };
       }
-      return typeof itemDs[id] === "number" ? { score: itemDs[id], how: "the item on this champion" } : null;
+      if (typeof itemDs[id] !== "number") return null;
+      // An item under 2% of the champion's games leads on its own score only with a reason from this game (Nico
+      // 2026-12-11: "Ok with rare items topping next list as long as reasoning makes sense", reasons from builds, not
+      // class): the build plans it, the enemy team's builds or damage call for it (a lit situation), the simulator's
+      // breakpoint passed at their stats, or an augment you took. Else it scores at most the champion's usual items'
+      // median: without a reason a rare item's lead is mostly who buys it (card swaps need 2% for the same reason,
+      // held out -25 +- 11 pts below it).
+      if (rareIds.has(id) && id !== plannedId && !reasoned(id)) return { score: Math.min(itemDs[id], usualMedian), how: "a rare item on this champion with no reason in this game, held to its usual items' middle" };
+      return { score: itemDs[id], how: "the item on this champion" };
     };
+    const rareIds = new Set(/** @type {number[]} */ (/** @type {any} */ (champ)?.rareItems ?? []));
+    const litIds = new Set([...(p.pointers ?? []).flatMap((x) => (x.item?.icon ? [itemId(x.item.icon) % 10000] : [])),
+      ...(p.breakpoints ?? []).flatMap((b) => (b.passed && b.kind === "item" ? [b.id % 10000] : []))]);
+    /** @param {number} id */
+    const reasoned = (id) => litIds.has(id) || (!!E.whyBest && E.whyBest(id, /** @type {CompGame} */ (game).champ, "", getTaken(/** @type {CompGame} */ (game)), whyData, mechData, /** @type {any} */ (champ)?.typeShare)?.kind === "augment");
+    const usualScores = Object.entries(itemDs).filter(([i]) => !rareIds.has(Number(i))).map(([, d]) => d).sort((a, b) => a - b);
+    const usualMedian = usualScores.length ? usualScores[Math.floor(usualScores.length / 2)] : -Infinity;
     const plannedId = p.next[0]?.icon ? itemId(p.next[0].icon) % 10000 : -1;
     const scoreOf = new Map(nextRanked.map((x) => [itemId(x.icon ?? "") % 10000, slotScore(itemId(x.icon ?? "") % 10000)]));
     const byScore = nextRanked.map((x, j) => ({ x, j, s: scoreOf.get(itemId(x.icon ?? "") % 10000)?.score ?? -Infinity }));
