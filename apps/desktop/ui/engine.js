@@ -35384,16 +35384,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/data/enemy-answers.json
   var enemy_answers_default = {
-    about: `enemyAnswers (Nico 2026-12-11: items that pay off vs one kind of enemy team go in game, not on the card; "should we do this for all items?"). Per champion: [item, situation, card item it takes the place of]. Every legendary the champion's own players hold in 0.5%+ of games (1,000+ games), not on its card, whose same-role buyers face that enemy more than their champion usually does (research/rare-items/circumstances.py: magic share z 3+ and +3 pts, marksmen or tanks z 3+), not augment-driven; it takes the place of the weakest card item within one buy slot when real games (augment-free) don't clearly put that card item ahead, and the calibrated simulator puts it +0.5 pts or more ahead vs five mages / marksmen / tanks and either 0.5 more than vs usual enemies or real games clearly ahead overall (research/rare-items/all_answers.py).`,
+    about: `enemyAnswers (Nico 2026-12-11: items that pay off vs one kind of enemy team go in game, not on the card; "should we do this for all items?"). Per champion: [item, situation, card item it takes the place of]. Every legendary the champion's own players hold in 0.5%+ of games (1,000+ games), not on its card, whose same-role buyers face that enemy more than their champion usually does (research/rare-items/circumstances.py: magic share z 3+ and +3 pts, marksmen or tanks z 3+), not augment-driven; it takes the place of the weakest card item within one buy slot when real games (augment-free) don't clearly put that card item ahead, and the calibrated simulator puts it +0.5 pts or more ahead vs five mages / marksmen / tanks real games don't put it behind the card item (data first, Nico 2026-12-11), and either 0.5 more than vs usual enemies or real games clearly ahead overall (research/rare-items/all_answers.py).`,
     champions: {
       aatrox: [
         [
           3036,
-          "Vs high health",
-          3065
-        ],
-        [
-          3071,
           "Vs high health",
           3065
         ],
@@ -35411,11 +35406,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         ]
       ],
       akshan: [
-        [
-          3091,
-          "Vs magic damage",
-          3036
-        ],
         [
           3143,
           "Vs auto attacks",
@@ -35441,13 +35431,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           6333
         ]
       ],
-      anivia: [
-        [
-          3135,
-          "Vs high health",
-          3089
-        ]
-      ],
       aphelios: [
         [
           2504,
@@ -35457,11 +35440,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         [
           3143,
           "Vs auto attacks",
-          3036
-        ],
-        [
-          3153,
-          "Vs high health",
           3036
         ]
       ],
@@ -35494,11 +35472,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       briar: [
         [
           3036,
-          "Vs high health",
-          2517
-        ],
-        [
-          3153,
           "Vs high health",
           2517
         ]
@@ -35553,11 +35526,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           4645
         ]
       ],
-      ezreal: [
+      fiddlesticks: [
         [
-          3156,
-          "Vs magic damage",
-          3135
+          3135,
+          "Vs high health",
+          3089
         ]
       ],
       fiora: [
@@ -35572,6 +35545,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           3102,
           "Vs magic damage",
           3089
+        ]
+      ],
+      galio: [
+        [
+          4401,
+          "Vs magic damage",
+          6665
         ]
       ],
       gnar: [
@@ -35614,11 +35594,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       ],
       jinx: [
         [
-          3091,
-          "Vs magic damage",
-          3036
-        ],
-        [
           3143,
           "Vs auto attacks",
           3036
@@ -35655,11 +35630,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           3124
         ],
         [
-          3091,
-          "Vs magic damage",
-          3124
-        ],
-        [
           3102,
           "Vs magic damage",
           4645
@@ -35679,29 +35649,12 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           3085
         ],
         [
-          3091,
-          "Vs magic damage",
-          3036
-        ],
-        [
           3143,
           "Vs auto attacks",
           3036
         ]
       ],
-      kled: [
-        [
-          3156,
-          "Vs magic damage",
-          2501
-        ]
-      ],
       kogmaw: [
-        [
-          2504,
-          "Vs magic damage",
-          6672
-        ],
         [
           3102,
           "Vs magic damage",
@@ -35734,18 +35687,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           3135
         ]
       ],
-      lucian: [
-        [
-          3143,
-          "Vs auto attacks",
-          3036
-        ],
-        [
-          3156,
-          "Vs magic damage",
-          3036
-        ]
-      ],
       lux: [
         [
           6653,
@@ -35774,13 +35715,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           3135
         ]
       ],
-      mordekaiser: [
-        [
-          4401,
-          "Vs magic damage",
-          3083
-        ]
-      ],
       nasus: [
         [
           3036,
@@ -35793,13 +35727,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           4401,
           "Vs magic damage",
           6665
-        ]
-      ],
-      nilah: [
-        [
-          3153,
-          "Vs high health",
-          3031
         ]
       ],
       nocturne: [
@@ -35822,11 +35749,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         ]
       ],
       olaf: [
-        [
-          2504,
-          "Vs magic damage",
-          3065
-        ],
         [
           3036,
           "Vs high health",
@@ -35860,11 +35782,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       pantheon: [
         [
           3036,
-          "Vs high health",
-          3071
-        ],
-        [
-          3153,
           "Vs high health",
           3071
         ]
@@ -35908,11 +35825,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       reksai: [
         [
           3036,
-          "Vs high health",
-          3075
-        ],
-        [
-          3071,
           "Vs high health",
           3075
         ]
@@ -35959,23 +35871,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           3075
         ]
       ],
-      shyvana: [
-        [
-          3153,
-          "Vs high health",
-          6333
-        ]
-      ],
       sivir: [
         [
           2504,
           "Vs magic damage",
           6676
-        ],
-        [
-          3143,
-          "Vs auto attacks",
-          3036
         ]
       ],
       skarner: [
@@ -36035,11 +35935,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           6675
         ],
         [
-          3091,
-          "Vs magic damage",
-          3036
-        ],
-        [
           3143,
           "Vs auto attacks",
           3036
@@ -36060,13 +35955,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           4401,
           "Vs magic damage",
           3065
-        ]
-      ],
-      tryndamere: [
-        [
-          3153,
-          "Vs high health",
-          6676
         ]
       ],
       twitch: [
@@ -36110,13 +35998,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           3031
         ]
       ],
-      viego: [
-        [
-          3153,
-          "Vs high health",
-          6676
-        ]
-      ],
       vladimir: [
         [
           6653,
@@ -36131,11 +36012,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           6675
         ],
         [
-          3143,
-          "Vs auto attacks",
-          3036
-        ],
-        [
           3156,
           "Vs magic damage",
           3036
@@ -36148,11 +36024,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           3036
         ],
         [
-          3091,
-          "Vs magic damage",
-          3036
-        ],
-        [
           3143,
           "Vs auto attacks",
           3036
@@ -36161,13 +36032,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           3153,
           "Vs high health",
           3036
-        ]
-      ],
-      zaahen: [
-        [
-          3036,
-          "Vs high health",
-          3161
         ]
       ],
       zeri: [
@@ -36185,13 +36049,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           3153,
           "Vs high health",
           3036
-        ]
-      ],
-      zoe: [
-        [
-          6653,
-          "Vs high health",
-          4628
         ]
       ]
     }
