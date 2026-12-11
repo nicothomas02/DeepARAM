@@ -11,7 +11,7 @@ else()
   set(WV2_ARCH x86)
 endif()
 
-add_executable(deeparam-app WIN32 main.cpp ../dpi.manifest)
+add_executable(deeparam-app WIN32 main.cpp ../dpi.manifest ${DEEPARAM_ICON_RC})
 target_include_directories(deeparam-app PRIVATE ${webview2_SOURCE_DIR}/build/native/include)
 target_link_libraries(deeparam-app PRIVATE deeparam_core
   ${webview2_SOURCE_DIR}/build/native/${WV2_ARCH}/WebView2LoaderStatic.lib

@@ -123,6 +123,8 @@ interface StatsGame {
   augs: number[];
   name: string | undefined;
   killMap: StatsKillEvent[] | undefined;
+  /** participantId -> [teamId, championId]. */
+  roster: Record<number, [number, number]>;
   pid: number | undefined;
   penta: number;
   quadra: number;
@@ -137,6 +139,15 @@ interface StatsGame {
   teamKills: number | null;
   teamDmg: number | null;
   topDmg: boolean | null;
+}
+
+/** A champion's live strength from the site's /data/champion-tiers.json (everyone's games). */
+interface StatsChampScore {
+  id: string;
+  name: string;
+  tier: string | null;
+  winRate: number | null;
+  deepScore?: number | null;
 }
 
 /** Games grouped by a key (champion, augment, weekday...). */

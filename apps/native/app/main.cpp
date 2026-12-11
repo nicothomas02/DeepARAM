@@ -374,6 +374,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show) {
   wc.lpfnWndProc = wnd_proc;
   wc.hInstance = inst;
   wc.hCursor = LoadCursor(nullptr, IDC_ARROW);
+  wc.hIcon = LoadIconW(inst, MAKEINTRESOURCEW(1));  // the logo from deeparam-icon.rc (title bar, taskbar, Alt+Tab)
   wc.hbrBackground = CreateSolidBrush(RGB(9, 11, 15));  // the site's background while it loads
   wc.lpszClassName = L"DeepARAMApp";
   RegisterClassExW(&wc);
