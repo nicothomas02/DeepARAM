@@ -1456,8 +1456,17 @@
         const hit = row?.items?.find((/** @type {CompNamed & { deepScore?: number | null }} */ x) => itemId(x.icon ?? "") % 10000 === id);
         if (typeof hit?.deepScore === "number") return { score: Math.round(hit.deepScore), how: `as item ${slot} after the core` };
       }
-      return typeof itemDs[id] === "number" ? { score: itemDs[id], how: "the item on this champion" } : null;
+      if (typeof itemDs[id] !== "number") return null;
+      // An item under 2% of the champion's games scores at most its usual items' median unless the build plans it
+      // (Nico 2026-12-11, "make sure build responsiveness isn't too high or low": Kaenic Rookern, 0.7% on Katarina,
+      // led the list at 8 to 10 minutes before her core). A rare item's lead is mostly who buys it; card swaps need
+      // 2% for the same reason (held out: -25 +- 11 pts below it).
+      if (rareIds.has(id) && id !== plannedId) return { score: Math.min(itemDs[id], usualMedian), how: "a rare item on this champion, at its usual items' median" };
+      return { score: itemDs[id], how: "the item on this champion" };
     };
+    const rareIds = new Set(/** @type {number[]} */ (/** @type {any} */ (champ)?.rareItems ?? []));
+    const usualScores = Object.entries(itemDs).filter(([i]) => !rareIds.has(Number(i))).map(([, d]) => d).sort((a, b) => a - b);
+    const usualMedian = usualScores.length ? usualScores[Math.floor(usualScores.length / 2)] : -Infinity;
     const plannedId = p.next[0]?.icon ? itemId(p.next[0].icon) % 10000 : -1;
     const scoreOf = new Map(nextRanked.map((x) => [itemId(x.icon ?? "") % 10000, slotScore(itemId(x.icon ?? "") % 10000)]));
     const byScore = nextRanked.map((x, j) => ({ x, j, s: scoreOf.get(itemId(x.icon ?? "") % 10000)?.score ?? -Infinity }));

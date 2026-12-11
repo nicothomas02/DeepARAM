@@ -6,7 +6,7 @@ import { critSellOrder } from "@/lib/crit-sell";
 import { pentakillForOverlay } from "@/lib/pentakill";
 
 export function overlayChampion(
-  { id, name, skills, ranks, spells, spellWhy, start, items, rest, full, later, laterSlots, situational, rush, swaps, augments, builds, archmage, augmentSkills, augmentStarts, richStarts, typeShare, styleShare, critShare, bought, itemScores, coreScores }: QuickBuild,
+  { id, name, skills, ranks, spells, spellWhy, start, items, rest, full, later, laterSlots, situational, rush, swaps, augments, builds, archmage, augmentSkills, augmentStarts, richStarts, typeShare, styleShare, critShare, bought, itemScores, rareItems, coreScores }: QuickBuild,
   { destiny, destinySim }: { destiny: Named | null; destinySim?: OverlayChamp["destinySim"] },
 ) {
   return {
@@ -54,6 +54,8 @@ export function overlayChampion(
     ...(bought?.length ? { bought } : {}),
     // Each item's DeepScore on this champion, by id: the apps' ranked next-item list shows it (Nico 2026-12-07).
     ...(itemScores && Object.keys(itemScores).length ? { itemScores } : {}),
+    // Its items under 2% of games: the ranked list caps their score at its usual items' median unless planned (2026-12-11).
+    ...(rareItems?.length ? { rareItems } : {}),
     // Its 3-item cores with their DeepScore: the ranked list scores a 2nd or 3rd item by them (Nico 2026-12-10).
     ...(coreScores?.length ? { coreScores } : {}),
     // The champion's Weapon of Destiny item vs usual enemies (simulator; real games where it has none): the build
