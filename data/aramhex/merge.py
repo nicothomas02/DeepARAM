@@ -14,7 +14,8 @@ And on the live patch:
   data/cn/augments.json                   each augment's win rate and pick rate over all champions
   data/cn/builds/<id>.json                augments (real games + wins), boots, single items, 3-item cores (when the
                                           cores are this patch's own); 101 keeps skill orders, starting items,
-                                          six-item builds and teammates
+                                          six-item builds and teammates. Tables AramHex carried over from an earlier
+                                          patch come from that patch with its own counts (core_patch, items_patch)
   data/fill/spells_games.json             real summoner spell pairs (estimated: false)
 Each replaced file gets "aramhex" in its source notes. Standard library only.
 
@@ -249,13 +250,20 @@ def row(ids, g, w, denom, pooled=None):
 
 
 def pooled_table(live, name, cid, key=None, drift=None):
-    """common.pool for one champion's rows in one table, with the earlier patches that have the table."""
+    """common.pool for one champion's rows in one table, with the earlier patches that have the table. A patch whose
+    table AramHex carried over from an earlier one is that patch's games again, not more games: it is skipped, and the
+    pool starts from the table's own patch (pooling 16.24's copy of 16.23's boots with 16.23 counted 16.23 twice)."""
+    src = ah.own_patch(live, name)
     hist = []
-    for p in [live] + ah.earlier(live):
+    for p in ([src] + ah.earlier(src, n=len(ah.patches()))) if src else []:
+        if name in ah.carried(p):
+            continue
         t = (ah.load(p, name) or {}).get(cid)
         if t is None:
             break
         hist.append(t["items"] if key == "items" else t)
+        if len(hist) > ah.POOL_DEPTH:
+            break
     return ah.pool(hist, drift=drift) if hist else {}
 
 
@@ -402,8 +410,13 @@ def merge_builds(check, live, carry=False):
     heroes = ah.load(live, "heroes") or {}
     A = ah.load(live, "augments") or {}
     info = ah.load(live, "augment_info") or {}
-    items = ah.load(live, "items") or {}
-    boots = ah.load(live, "boots") or {}
+    # Items and boots held at game end: the newest patch with its own (16.24 seq 26 carries 16.23's), with that patch's
+    # own counts and pick rates, marked items_patch like core_patch. Read as the live patch's, they listed whole-patch
+    # 16.23 games against one day of 16.24 champion games (Yasuo's Yun Tal 3.6M vs 557k).
+    items_patch = ah.own_patch(live, "items")
+    items = (ah.load(items_patch, "items") or {}) if items_patch else {}
+    boots_patch = ah.own_patch(live, "boots")
+    boots = (ah.load(boots_patch, "boots") or {}) if boots_patch else {}
     cores = ah.load(live, "cores") or {}
     own_cores = "cores" not in ah.carried(live)
     # A patch whose cores AramHex carried over from an earlier one (16.23 reuses 16.22's) takes that patch's own
@@ -515,6 +528,10 @@ def merge_builds(check, live, carry=False):
         for k in ("items.core", "items.other"):
             if src.get(k) == "aramhex" and k in (b.get("derived") or []):
                 b["derived"] = [x for x in b["derived"] if x != k]
+        if ti and ti["items"] and items_patch != live:
+            b["items_patch"] = items_patch
+        else:
+            b.pop("items_patch", None)
         b["sources"] = src
         b["aramhex_patch"] = live
         write_json(path, b, check, compact=True)
