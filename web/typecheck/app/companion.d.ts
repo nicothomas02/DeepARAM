@@ -51,6 +51,8 @@ interface CompGame {
   /** null until the app has seen this game's headliner. */
   headliner?: string | null;
   live?: CompLive | null;
+  /** Owner build only: your skin's name and the other players' (empty names left out). */
+  skins?: { mine: string; others: string[] } | null;
 }
 
 /** The game's last update kept for the review, with what you took. */

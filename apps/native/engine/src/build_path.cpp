@@ -1069,6 +1069,10 @@ const StrSet& R_PASSIVE() {
   static const StrSet s = kit_list("rPassive");
   return s;
 }
+const Val& CONVERTER_BEATS() {
+  static const Val v = data("converter-beats").get("pairs");
+  return v;
+}
 const Val& CONVERTERS() {
   static const Val v = data("augment-converters").get("pairs");
   return v;

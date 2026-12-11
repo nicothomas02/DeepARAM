@@ -732,6 +732,33 @@ describe("build engine", () => {
     expect(p.rules).toContain("ownedDropLeast");
   }, 60_000);
 
+  it("a held converter swaps planned boots for boots it makes strictly better (converterBeats: Purist - Caster)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    // Nico's Sona 2026-12-11: with Purist - Caster, Berserker's Greaves give 19.5 ability haste against Ionian Boots' 10
+    const game = (champ: string, items: number[] = []) => ({ champ, items, level: 9, gold: 500, t: 600, dead: false });
+    const ids = (p: ReturnType<typeof plan>) => p.path.map((x) => itemId(x.icon) % 10000);
+    const ionian = champs.filter((c) => (c.items ?? []).some((it) => itemId(it.icon) % 10000 === 3158));
+    expect(ionian.length).toBeGreaterThan(5);
+    let checked = 0;
+    for (const c of ionian.slice(0, 12)) {
+      const base = plan({ champ: c, kinds: k, picks: p0, fit: null, game: game(c.id), taken: [] });
+      if (!ids(base).includes(3158)) continue;
+      checked++;
+      const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game: game(c.id), taken: [2018] });
+      expect(ids(p), c.id).toContain(3006);
+      expect(ids(p), c.id).not.toContain(3158);
+      expect(p.rules).toContain("converterBeats");
+      expect(p.why[ids(p).indexOf(3006)]).toMatch(/19\.5 ability haste instead of Ionian Boots of Lucidity's 10 ability haste \(gives up 10 summoner spell haste, costs 200 gold more\)/);
+      // owned Ionian Boots stay (selling is the sell tips' call)
+      expect(ids(plan({ champ: c, kinds: k, picks: p0, fit: null, game: game(c.id, [3158]), taken: [2018] }))).toContain(3158);
+    }
+    expect(checked).toBeGreaterThan(5);
+    // other boots aren't beaten (Sorcerer's Shoes keep their pen)
+    const sorc = champs.find((c) => (c.items ?? []).some((it) => itemId(it.icon) % 10000 === 3020))!;
+    expect(plan({ champ: sorc, kinds: k, picks: p0, fit: null, game: game(sorc.id), taken: [2018] }).rules).not.toContain("converterBeats");
+  }, 60_000);
+
   it("an owned item in an earlier later-slot doesn't skip the full path's pick for good (laterPicks: Morgana's Rabadon's)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
