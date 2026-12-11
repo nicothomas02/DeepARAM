@@ -60,6 +60,8 @@ pub struct State {
     clock: Option<Instant>,
     /// The augments on offer right now, left to right (what the companion shows).
     pub offer: Vec<i64>,
+    /// HEARTSTEEL stickers seen on the cards on offer: (augment, band member) (augscan::stickers).
+    pub stickers: Vec<(i64, &'static str)>,
     /// This game's headliner, once the app has seen it (headliner.rs).
     pub headliner: crate::headliner::Detector,
     ticks: u64,
@@ -915,6 +917,7 @@ fn scan(app: &AppHandle) {
     let Some(names) = names(app) else { return };
     let mut partial: Option<Vec<augscan::Line>> = None;
     let mut texts: Option<Vec<String>> = None;
+    let mut seen_stickers: Vec<(i64, &'static str)> = Vec::new();
     let read = augscan::read_screen().map(|lines| {
         texts = Some(lines.iter().map(|l| l.text.clone()).collect());
         // a stray name plus three evenly spaced cards keeps the three (4 only with Maestro's even row)
@@ -922,6 +925,7 @@ fn scan(app: &AppHandle) {
         if cards.len() == 1 || cards.len() == 2 {
             partial = Some(lines.clone());
         }
+        seen_stickers = augscan::stickers(&lines, &cards);
         augtrack::Read {
             ids: cards.iter().map(|c| c.0).collect(),
             xs: cards.iter().map(|c| c.1).collect(),
@@ -953,6 +957,19 @@ fn scan(app: &AppHandle) {
         }
         s.track.read(now, read, cursor);
         s.offer = s.track.offer.clone();
+        // stickers on the cards on offer: new ones join, cards that left the offer drop theirs (Nico 2026-12-11)
+        let offer = s.offer.clone();
+        let mut st: Vec<(i64, &'static str)> =
+            s.stickers.iter().copied().filter(|(id, _)| offer.contains(id)).collect();
+        for (id, m) in seen_stickers {
+            if offer.contains(&id) && !st.iter().any(|(i, _)| *i == id) {
+                st.push((id, m));
+            }
+        }
+        if st != s.stickers {
+            s.stickers = st.clone();
+            companion::show_stickers(app, &st);
+        }
         // a round owed, the shop open (dead) and no offer read: a screen may be up that the reader can't see; pictures
         // keep coming every few seconds (Nico 2026-11-28: "capturing continuous in select"), for the recording
         if partial.is_none() && had && s.track.owed > 0 && s.track.offer.is_empty() && s.dead {
