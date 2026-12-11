@@ -81,6 +81,9 @@ struct Scenario {
     // 1: the same for your ultimate, at most r_ready_chance of fights (r_ready_chance 1: always up); 0: up
     // r_ready_chance of the time.
     double rReadyFromCooldown = 0;
+    // 1: lifelines (Sterak's, Maw, Shieldbow...) and Zhonya's Stasis are up at a fight's start only as often as their
+    // cooldown (after item haste) is back between real fights, like ready_from_cooldown; 0: up every fight (default).
+    double lifelineReadyFromCooldown = 0;
     double mark = 1;  // Mark: scales the champion's share of players who take it (model key mark); 0: off
     double allyDamage = 1;  // allies' damage on the enemies in your fight, as a share of the reference allies' (ally_reference)
     double retargetDelay = 1.5;

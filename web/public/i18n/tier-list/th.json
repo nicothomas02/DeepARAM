@@ -132,5 +132,7 @@
  "Teams like this won {p}%": "ทีมแบบนี้ชนะ {p}%",
  "Teams like this won {p}% (± {r} points, 95% range) of {n} games": "ทีมแบบนี้ชนะ {p}% (± {r} แต้ม ช่วง 95%) จาก {n} เกม",
  "From {n} whole teams in real games. Teams built like this won this often; that doesn't mean the shape is why. Shapes with fewer than {min} games are left out.": "จาก {n} ทีมเต็มในเกมจริง ทีมที่จัดแบบนี้ชนะบ่อยเท่านี้ ซึ่งไม่ได้หมายความว่ารูปแบบทีมเป็นสาเหตุ รูปแบบที่มีน้อยกว่า {min} เกมจะไม่แสดง",
- "Each augment's DeepScore compares it with the others of its rarity.": "DeepScore ของออคเมนต์แต่ละอันเทียบกับอันอื่นที่ระดับความหายากเดียวกัน"
+ "Each augment's DeepScore compares it with the others of its rarity.": "DeepScore ของออคเมนต์แต่ละอันเทียบกับอันอื่นที่ระดับความหายากเดียวกัน",
+ "Augment items": "ไอเทมของออคเมนต์",
+ "More": "เพิ่มเติม"
 }

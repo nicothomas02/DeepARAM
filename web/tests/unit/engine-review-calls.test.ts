@@ -294,11 +294,12 @@ describe("augment rushes only to items the champion's own players build (ownAugm
 
   it("is a switch", async () => {
     // pairFdr off too: Double Time -> Tear's early pull (z 2.5) no longer passes the false-discovery bar on its own
-    E.RULES.ownAugmentRush.on = false; E.RULES.pairFdr.on = false;
+    // (the real-games gate, which can undo a rush its own way, is tested on its own: augmentRealGate)
+    E.RULES.ownAugmentRush.on = false; E.RULES.pairFdr.on = false; E.RULES.augmentRealGate.on = false;
     try {
       expect((await path("Ornn", ["Double Time"])).out.why.join(" ")).toContain("Double Time: players who take it rush this");
     } finally {
-      E.RULES.ownAugmentRush.on = true; E.RULES.pairFdr.on = true;
+      E.RULES.ownAugmentRush.on = true; E.RULES.pairFdr.on = true; E.RULES.augmentRealGate.on = true;
     }
   }, 120_000);
 });
@@ -657,7 +658,8 @@ describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items fal
   it("Mercury's Treads stays an option, not a swap, where it costs the champion damage even vs five mages (bootsTradeoff)", { timeout: 120000 }, async () => {
     const { champs, picks, k, fit } = await get();
     const foe = (champ: string) => ({ champ, items: [], level: 11 });
-    const mages = ["Lux", "Brand", "Syndra", "Annie", "Veigar"].map(foe);
+    // mages who don't shield (Lux W and Annie E do: 2 shielders would light Serpent's Fang, which takes the swap place)
+    const mages = ["Brand", "Syndra", "Veigar", "Ziggs", "Velkoz"].map(foe);
     const run = (champ: string) => {
       const c = champs.find((x) => x.id === champ)!;
       const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ, items: [], level: 11, t: 600, enemies: mages }, taken: [] });

@@ -132,5 +132,7 @@
  "Teams like this won {p}%": "Az ilyen csapatok {p}%-ot nyertek",
  "Teams like this won {p}% (± {r} points, 95% range) of {n} games": "Az ilyen csapatok {n} meccsből {p}%-ot nyertek (± {r} pont, 95%-os tartomány)",
  "From {n} whole teams in real games. Teams built like this won this often; that doesn't mean the shape is why. Shapes with fewer than {min} games are left out.": "{n} teljes csapat valódi meccseiből. Az így felállt csapatok ilyen gyakran nyertek; ez nem jelenti, hogy a felállás az oka. A {min} meccsnél kevesebb felállások kimaradnak.",
- "Each augment's DeepScore compares it with the others of its rarity.": "Minden augment DeepScore-ja az azonos ritkaságúakhoz méri."
+ "Each augment's DeepScore compares it with the others of its rarity.": "Minden augment DeepScore-ja az azonos ritkaságúakhoz méri.",
+ "Augment items": "Bővítés-tárgyak",
+ "More": "Továbbiak"
 }

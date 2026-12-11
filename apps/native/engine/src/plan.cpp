@@ -52,14 +52,30 @@ std::optional<std::pair<double, double>> item_score(const std::string& champ, do
   if (!r.truthy()) return std::nullopt;
   return std::make_pair(r.get(0).num(), r.get(1).num());
 }
-/** scoreBeats (TS): `a` beats `b` by more than DATA_VETO_MARGIN plus twice their combined error. */
-bool score_beats(const std::string& champ, double a, double b) {
+/** scoreBeats (TS): `a` beats `b` by more than `margin` (default DATA_VETO_MARGIN) plus twice their combined error. */
+bool score_beats(const std::string& champ, double a, double b, double margin = DATA_VETO_MARGIN) {
   const auto x = item_score(champ, a), y = item_score(champ, b);
   if (!x || !y) return false;
-  return x->first - y->first > DATA_VETO_MARGIN + 2 * std::sqrt(x->second * x->second + y->second * y->second);
+  return x->first - y->first > margin + 2 * std::sqrt(x->second * x->second + y->second * y->second);
 }
 /** dataVeto (TS dataVeto): the champion's own real games clearly favour `planned` over the swap `id`. */
 bool data_veto(const std::string& champ, double id, double planned) { return rule("dataVeto") && score_beats(champ, planned, id); }
+/** augmentRealGate (TS): real games clearly favour item `a` over `b` (scoreBeats with no extra margin). */
+bool real_clearly_better(const std::string& champ, double a, double b) { return rule("augmentRealGate") && score_beats(champ, a, b, 0); }
+/** rolePairs (TS rolePair): items `a` and `b` fill one role for this champion (role-pairs.json + the role substitutes),
+ *  unless its own players combine them. */
+bool role_pair(const std::string& champ, double a, double b, const Val& subs) {
+  if (!rule("rolePairs") || base(a) == base(b)) return false;
+  static const Val v = data("role-pairs");
+  const double lo = std::min(base(a), base(b)), hi = std::max(base(a), base(b));
+  auto is = [&](const Val& pr) { return std::min(base(pr.get(0).num()), base(pr.get(1).num())) == lo && std::max(base(pr.get(0).num()), base(pr.get(1).num())) == hi; };
+  bool hit = false;
+  for (const Val& pr : each(v.get("pairs"))) if (is(pr)) { hit = true; break; }
+  if (!hit) for (const Val& pr : each(subs)) if (is(pr)) { hit = true; break; }
+  if (!hit) return false;
+  for (const Val& pr : each(v.get("exempt").get(champ_key(champ)))) if (is(pr)) return false;
+  return true;
+}
 /** String(v) */
 std::string sv(const Val& v) { return js::to_string(v); }
 bool same(const Val& a, const Val& b) { return js::strict_eq(a, b); }
@@ -535,13 +551,26 @@ struct PlanRun {
     // (k?.recipes[ownedId(i)]?.[2] ?? []).includes(TEAR_OF_THE_GODDESS)
     return val_includes(recipe(owned_id(i)).get(2), TEAR_OF_THE_GODDESS);
   }
-  bool kit_fit(double i) const {
+  bool kit_fit(double i, bool realOk = true) const {
     if (!rule("kitFit") || !k.truthy()) return true;
     const Val t = tags(i);
     if (noMana && needs_mana(i)) return false;
     if (ownIds.has(owned_id(i))) return true;
     if (noMana && has_str(t, "mana")) return false;
     if (melee && has_str(t, "ranged")) return false;
+    // augmentRealGate (3): where the champion's real games have a row for the item, they decide (not with a converter held)
+    if (rule("augmentRealGate") && realOk && !picked.get("style").truthy()) {
+      bool conv = false;
+      for (double a : taken) if (TO_AP.has(a) || TO_AD.has(a) || CONVERTERS().get(a).truthy()) { conv = true; break; }
+      // nor for an augment's confirmed pair item (Steel Your Heart -> Heartsteel): the augment is why it's bought
+      for (const Val& x : each(AUGMENT_ITEMS()))
+        if (x.get("rate").num() >= KIT_PAIR_RATE && x.get("rate").num() - x.get("base").num() >= KIT_PAIR_LIFT && taken_has(x.get("augment")) &&
+            owned_id(x.get("item").num()) == owned_id(i)) { conv = true; break; }
+      if (!conv) {
+        const auto r = item_score(gkey, i);
+        if (r) return r->first + 2 * r->second >= 0;
+      }
+    }
     const Val cs = js::coalesce(champ0.get("critShare"), champ0.get("styleShare").get("crit"));
     const bool onhitFit = has_str(t, "onhit") && champ0.get("styleShare").get("onhit").num_or(0) >= TYPE_MIN;
     if (has_str(t, "crit") && !cs.is_undef() && cs.num() < TYPE_MIN && !onhitFit && !any_taken(CRIT_AUGMENTS)) return false;
@@ -680,6 +709,7 @@ struct PlanRun {
   void make_path();
   void path_order();
   void owned_in_path();
+  void role_pairs();
   Arr give_way(const Arr& items);
   void first_buys();
   void tear_and_bought();
@@ -779,14 +809,7 @@ void PlanRun::setup() {
   champ0 = destiny_for(champ0, game, taken, k, [this](const std::string& r) { applied(r); });
   {
     const Val enemies = js::coalesce(game.get("enemies"), Val::arr());
-    double front = 0;
-    for (const Val& e : each(enemies)) {
-      const Val a = js::coalesce(by_key(fit.get("champions"), e.get("champ")).get(1), Val::arr());
-      bool tanky = false;
-      for (const Val& x : each(a)) if (str_in(TANKY, x)) { tanky = true; break; }
-      if (tanky) front++;
-    }
-    shift_table_for(front);
+    shift_table_for(front_count(enemies, k, fit));
   }
   bool big = false;
   for (double i : gitems) if (cost(owned_id(i)) >= 2000) { big = true; break; }
@@ -1541,6 +1564,12 @@ void PlanRun::converters() {
     tankBuild = str_eq(mainStyle, "tank") || !anyTyped;
   }
   auto tankSkip = [&](double i) { return tankBuild && !pure(i).empty() && !ownIds.has(owned_id(i)); };
+  // augmentRealGate (2): the planned next legendary, before any augment add (-1: none)
+  double baseNext = -1;
+  for (const Val& it : build) {
+    const double i = iid(it);
+    if (!owned.has(i) && !owned.has(owned_id(i)) && !bootIds.has(i) && recipe(i).get(1).num_or(0) >= 2000) { baseNext = i; break; }
+  }
   for (double a : taken) {
     // (RULES.converterItems.on ? CONVERTERS[String(a)] : undefined) ?? lean(a)
     const Val c0 = rule("converterItems") ? CONVERTERS().get(a) : Val();
@@ -1562,6 +1591,8 @@ void PlanRun::converters() {
       if (v.truthy() && rush_pass(a, i, v)) return true;
       // simConverterSlot: for the augments Nico chose to time by the simulator, its slot (past the noise bar) counts as early
       if (rule("simConverterSlot") && (a == ADAPT || a == NO_MANA_NO_PROBLEM) && conv_pays(a, i).is_num()) { applied("simConverterSlot"); return true; }
+      // augmentRealGate (2): a lean-in augment's item that clearly leads the planned next item in real games
+      if (!CONVERTERS().get(a).truthy() && baseNext >= 0 && !picked.get("style").truthy() && real_clearly_better(gkey, i, baseNext)) { applied("augmentRealGate"); return true; }
       return false;
     };
     // converterTiming: only an item the simulator says the augment re-prices on this champion (no row: as before)
@@ -1920,7 +1951,9 @@ void PlanRun::next_order() {
     Ids fin;
     for (double i : owned.list()) if (cost(i) >= 2000 && !bootIds.has(i)) fin.push_back(i);
     double n = 0;
-    for (double i : fin) if (!(rule("firstBuys") && FIRST_BUYS.has(i))) n++;
+    // ... nor the Weapon of Destiny item with the augment held (destinyFirst made it the path's first legendary)
+    const double destinyId = rule("destinyFirst") && taken_has(WEAPON_OF_DESTINY) && champ.get("destiny").truthy() ? iid(champ.get("destiny")) : -1;
+    for (double i : fin) if (!(rule("firstBuys") && FIRST_BUYS.has(i)) && i != destinyId) n++;
     Arr nonBoot;
     for (const Val& it : build) if (!bootIds.has(iid(it))) nonBoot.push_back(it);
     double bootsAt = -1;
@@ -1951,6 +1984,8 @@ void PlanRun::next_order() {
 }
 
 void PlanRun::next_timing() {
+  // augmentRealGate (1): Next before any augment-aware timing
+  const Val nextBase0 = next.empty() ? Val() : next[0];
   // Augment-aware timing: Weapon of Destiny makes the first legendary its weapon
   if (rule("destinyFirst") && taken_has(WEAPON_OF_DESTINY) && !finished && champ.get("destiny").truthy()) {
     const double did = iid(champ.get("destiny"));
@@ -2023,6 +2058,21 @@ void PlanRun::next_timing() {
     if (differs(sorted, rest0)) applied("augmentShift");
     next = fixed;
     next.insert(next.end(), sorted.begin(), sorted.end());
+  }
+  // augmentRealGate (1): an item the holders' pull or rush (not the simulator's, not an Upgrade's) moved to Next gives
+  // way to the item it moved ahead of when real games clearly favour that one
+  if (rule("augmentRealGate") && next.size() > 1 && nextBase0.truthy() && !same(next[0], nextBase0)) {
+    const Val moved = next[0];
+    bool byPull = softTimed.has(moved);
+    for (const auto& r : rushed) if (!r.sim && !UPGRADES().find(r.by) && iid(r.item) == iid(moved)) { byPull = true; break; }
+    const double idx = ref_index(next, nextBase0);
+    if (byPull && idx > 0 && !picked.get("style").truthy() && real_clearly_better(gkey, iid(nextBase0), iid(moved))) {
+      Arr n2{nextBase0};
+      for (size_t i = 0; i < next.size(); ++i) if (static_cast<double>(i) != idx) n2.push_back(next[i]);
+      next = std::move(n2);
+      for (size_t t = 0; t < timing.size(); ++t) if (same(timing[t].get("item"), moved)) { timing.erase(timing.begin() + static_cast<long>(t)); break; }
+      applied("augmentRealGate");
+    }
   }
 }
 
@@ -2280,6 +2330,57 @@ void PlanRun::owned_in_path() {
   }
 }
 
+// Same-role pairs (rolePairs, TS rule text): the later unbought item of a pair gives way to its slot's next option
+void PlanRun::role_pairs() {
+  if (!(rule("rolePairs") && k.truthy())) return;
+  const Val subs = rule("substitutes") ? k.get("substitutes") : Val();
+  auto pairs = [&](const Val& a, const Val& b) { return role_pair(gkey, owned_id(iid(a)), owned_id(iid(b)), subs); };
+  auto legend_ok = [&](const Val& x) { return x.truthy() && x.get("icon").truthy() && cost(iid(x)) >= 2000 && !bootIds.has(iid(x)); };
+  bool changed = false;
+  for (size_t j = 0; j < path.size(); ++j) {
+    const Val it = path[j];
+    if (is_owned(it) || !legend_ok(it)) continue;
+    // an item a held augment quests for or upgrades stays (the augment is why it's there)
+    const double id0 = owned_id(iid(it));
+    bool held = false;
+    for (double a : taken) {
+      const Ids* q = quest_items(a);
+      const Ids* up = UPGRADES().find(a);
+      const auto qr = quest_reward(a);
+      if ((q && includes(*q, id0)) || (up && includes(*up, id0)) || (qr && *qr == id0)) { held = true; break; }
+    }
+    if (held) continue;
+    bool paired = false;
+    for (size_t n = 0; n < path.size(); ++n) if (n != j && (n < j || is_owned(path[n])) && pairs(path[n], it)) { paired = true; break; }
+    if (!paired) continue;
+    Arr cands;
+    if (slotRows.truthy()) {
+      for (const Val& r : each(slotRows)) if (iid(r.get("it")) == iid(it)) { append(cands, r.get("alts")); break; }
+      for (const Val& r : each(slotRows)) { cands.push_back(r.get("it")); append(cands, r.get("alts")); }
+    }
+    append(cands, champ.get("rest"));
+    append(cands, champ.get("full"));
+    append(cands, champ.get("later"));
+    std::optional<Val> fill;
+    for (const Val& x : cands) {
+      if (!legend_ok(x) || is_owned(x)) continue;
+      bool bad = false;
+      for (const Val& p : path) if (owned_id(iid(p)) == owned_id(iid(x))) { bad = true; break; }
+      if (!bad) for (size_t n = 0; n < path.size(); ++n) if (n != j && (rules.clash(iid(path[n]), iid(x)) || pairs(path[n], x))) { bad = true; break; }
+      if (!bad) { fill = x; break; }
+    }
+    if (!fill || score_beats(gkey, owned_id(iid(it)), owned_id(iid(*fill)))) continue;
+    path[j] = *fill;
+    changed = true;
+    applied("rolePairs");
+  }
+  if (changed) {
+    coreItems = slice(path, 0, static_cast<double>(coreItems.size()));
+    rest = slice(path, static_cast<double>(coreItems.size()));
+    next = slice(open_sorted([this](const Val& it) { return order_at(it); }), 0, 2);
+  }
+}
+
 // First buys (firstBuys): an item players buy as their first legendary 80%+ of the time is Next while you have none.
 void PlanRun::first_buys() {
   if (!(rule("firstBuys") && !finished && timing.empty() && !next.empty() && next[0].truthy() && !FIRST_BUYS.has(owned_id(iid(next[0]))))) return;
@@ -2397,15 +2498,19 @@ void PlanRun::situ() {
   if (rule("vowPartner") && recipe(KNIGHTS_VOW).truthy() && !inPath.has(KNIGHTS_VOW) && !owned.has(KNIGHTS_VOW)) {
     auto archOf = [this](const Val& c) { return js::coalesce(by_key(fit.get("champions"), c).get(1), Val::arr()); };
     const Val enemies = js::coalesce(game.get("enemies"), Val::arr());
-    double front = 0;
-    for (const Val& e : each(enemies)) {
-      const Val a = archOf(e.get("champ"));
-      for (const Val& x : each(a)) if (str_in(TANKY, x)) { front++; break; }
-    }
+    const double front = front_count(enemies, k, fit);
+    // the owner by their own build: a defensive path, or 2+ heal-and-shield items; class before a legendary (TS)
+    std::vector<double> pathIds;
+    for (const Val& it : each(path)) { const double i = item_id(it.get("icon")); if (!std::isnan(i)) pathIds.push_back(i); }
+    const int mine = defensive_build(pathIds, k);
     bool owner = false;
-    {
+    if (mine == -1) {
       const Val a = archOf(game.get("champ"));
       for (const Val& x : each(a)) if (str_in(VOW_OWNERS, x)) { owner = true; break; }
+    } else {
+      double sh = 0;
+      for (double i : pathIds) if (is_shield_item(base(i))) sh++;
+      owner = mine == 1 || sh >= 2;
     }
     const Val allies = owner && front >= 2 ? js::coalesce(game.get("allies"), Val::arr()) : Val::arr();
     // the ally who deals the most of a team's damage on average, if more than an even fifth (build-engine.ts vowPartner)
@@ -2445,6 +2550,13 @@ Val PlanRun::target(double id, const RefSet& taken0, bool aug, const Ids& by) {
   if (clashP.nullish())
     for (const Val& p : path) if (rules.clash(iid(p), id)) { clashP = p; break; }
   if (clashP.truthy()) return clashP;
+  // enemyAnswers: a rare answer takes the place of the card item it was measured against
+  if (!aug && rule("enemyAnswers"))
+    for (const Val& a : each(data("enemy-answers").get("champions").get(champ_key(gchamp))))
+      if (a.get(0).num() == id) {
+        for (const Val& p : unbought) if (iid(p) == a.get(2).num()) { applied("enemyAnswers"); return p; }
+        break;
+      }
   // boots for the plain Boots you hold (tier 1, a part of every boots, so no clash): they're what the swap upgrades,
   // not the last open legendary (archive check 2026-12-01: Mercury's Treads took Rylai's place next to held Boots)
   if (bootIds.has(id))
@@ -2620,7 +2732,7 @@ void PlanRun::swap_list() {
                                 {"label", Val(situation_label(it.get("when")))}}));
       if (proven) applied("provenCounters");
       if (kit && !proven)
-        applied(id == KNIGHTS_VOW ? "vowPartner" : (it.get("when").is_str() && it.get("when").str() == "Vs shields") ? "shieldReaver" : (it.get("when").is_str() && it.get("when").str() == "Vs healing" && !is_cc_item(id)) ? "kitHealers" : "ccCounters");
+        applied(id == KNIGHTS_VOW ? "vowPartner" : it.get("answer").truthy() ? "enemyAnswers" : (it.get("when").is_str() && it.get("when").str() == "Vs shields") ? "shieldReaver" : (it.get("when").is_str() && it.get("when").str() == "Vs healing" && !is_cc_item(id)) ? "kitHealers" : "ccCounters");
     } else if (pointers.size() < 1) {
       const std::string label = situation_label(it.get("when"));
       bool dup = false;
@@ -2650,14 +2762,8 @@ void PlanRun::swaps_in_path() {
     if (!rule("counterInCore") || !k.truthy()) return "";
     std::vector<Val> foes;
     for (const Val& e : each(js::coalesce(game.get("enemies"), Val::arr()))) if (e.get("champ").truthy()) foes.push_back(e);
-    const Val fitChamps = fit.get("champions");
-    auto arch = [&](const Val& e) {
-      if (!fitChamps.truthy()) return Val::arr();
-      return js::coalesce(fitChamps.get(key_in_or(fitChamps, js::to_string(e.get("champ")))).get(1), Val::arr());
-    };
-    double marksmen = 0;
-    for (const Val& e : foes) if (has_str(arch(e), "Marksman")) marksmen += 1;
-    if (tag(id, "armor") && marksmen >= 2) return js::num_str(marksmen) + " enemies are marksmen, so its armor counts now.";
+    const double marksmen = attacker_count(Val(js::Arr(foes.begin(), foes.end())), k, fit);
+    if (tag(id, "armor") && marksmen >= 2) return js::num_str(marksmen) + " enemies fight with auto attacks, so its armor counts now.";
     const double healers = healer_count(Val(js::Arr(foes.begin(), foes.end())));
     const bool allyCut = ally_anti_heal(game.get("allies"));
     if (ANTI_HEAL.has(id) && healers >= 2 && !allyCut) return js::num_str(healers) + " enemies heal a lot and no ally applies anti-heal often yet.";
@@ -2684,7 +2790,8 @@ void PlanRun::swaps_in_path() {
       used.erase("penSecond");
       penWhy = "";
     }
-    const Val slot = BUY_SLOT().get(owned_id(id));
+    const Val own = BUY_SLOT_OWN().get(gkey).get(owned_id(id));
+    const Val slot = own.is_undef() ? BUY_SLOT().get(owned_id(id)) : own;
     double at = r;
     if (slot.truthy()) {
       std::vector<double> legs;
@@ -3382,6 +3489,7 @@ Val plan(const Val& input) {
   p.make_path();
   p.path_order();
   p.owned_in_path();
+  p.role_pairs();
   p.first_buys();
   p.tear_and_bought();
   p.situ();

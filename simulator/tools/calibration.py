@@ -214,9 +214,12 @@ def predict(champion, role, with_results, without_results, cal=None):
     return raw * cal["champion_multiplier"].get(champion, 1.0)
 
 
+SEED = 7  # the simulator's seed for every run (--seed; knob trials repeat a test on a second seed)
+
+
 def sim(champ, items, augs, trials, extra):
     cmd = [SIM_BIN, "--champ", champ, "--items", ",".join(items), "--trials", str(trials),
-           "--seed", "7", "--threads", "1", "--json"] + extra
+           "--seed", str(SEED), "--threads", "1", "--json"] + extra
     if augs:
         cmd += ["--augs", ",".join(augs)]
     r = subprocess.run(cmd, capture_output=True, text=True, cwd=SIM)
@@ -507,6 +510,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--trials", type=int, default=400)
     ap.add_argument("--set", action="append", default=[])
+    ap.add_argument("--seed", type=int, default=7, help="the simulator's seed (default 7)")
     ap.add_argument("--out", default=DEFAULT_OUT)
     ap.add_argument("--sim", help="simulator to run (default simulator/mayhem_sim), e.g. a wrapper that adds --rules")
     ap.add_argument("--rows", help="cache of the simulator runs: read if it exists, else written (for refitting only)")
@@ -514,7 +518,8 @@ def main():
     ap.add_argument("--fit-cores", action="store_true", help="fit on the core comparisons too (an experiment; default grade only)")
     a = ap.parse_args()
     fit_kinds = FIT_KINDS + (("core",) if a.fit_cores else ())
-    global SIM_BIN
+    global SIM_BIN, SEED
+    SEED = a.seed
     SIM_BIN = os.path.abspath(a.sim) if a.sim else SIM_BIN
     extra = [x for s in a.set for x in ("--set", s)]
     if a.rows and os.path.exists(a.rows):
