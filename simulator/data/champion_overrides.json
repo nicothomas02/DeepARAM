@@ -2844,14 +2844,8 @@
    }
   },
   "R": {
-   "ally_only": [
-    "shield"
-   ],
-   "shield": null,
-   "geometry": {
-    "move": ""
-   },
-   "why": "Stand United shields one allied champion (the game's ShieldBase, bonus Health and AP ratios) for 5 s and channels 3 s to teleport to them; a Mayhem fight always has an ally in reach, so it is cast once its cooldown is up, with the channel as its lock. The teleport itself isn't modeled (he is already in the fight). Was skipped, so augments on casting R (Final Form, It's Killing Time) never fired"
+   "skip": true,
+   "why": "Stand United only shields an allied champion and channels 3 s to reach them. Tried casting it once its cooldown is up (12-11): Shen's damage share on past games moved further from real (14.7% -> 13.4%, real 17.2%), so it stays skipped until the channel's real cost in fights is known"
   }
  },
  "Singed": {
