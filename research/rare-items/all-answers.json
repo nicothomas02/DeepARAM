@@ -7,11 +7,6 @@
 3065
 ],
 [
-3071,
-"Vs high health",
-3065
-],
-[
 3156,
 "Vs magic damage",
 3065
@@ -25,11 +20,6 @@
 ]
 ],
 "akshan": [
-[
-3091,
-"Vs magic damage",
-3036
-],
 [
 3143,
 "Vs auto attacks",
@@ -55,13 +45,6 @@
 6333
 ]
 ],
-"anivia": [
-[
-3135,
-"Vs high health",
-3089
-]
-],
 "aphelios": [
 [
 2504,
@@ -71,11 +54,6 @@
 [
 3143,
 "Vs auto attacks",
-3036
-],
-[
-3153,
-"Vs high health",
 3036
 ]
 ],
@@ -108,11 +86,6 @@
 "briar": [
 [
 3036,
-"Vs high health",
-2517
-],
-[
-3153,
 "Vs high health",
 2517
 ]
@@ -167,11 +140,11 @@
 4645
 ]
 ],
-"ezreal": [
+"fiddlesticks": [
 [
-3156,
-"Vs magic damage",
-3135
+3135,
+"Vs high health",
+3089
 ]
 ],
 "fiora": [
@@ -186,6 +159,13 @@
 3102,
 "Vs magic damage",
 3089
+]
+],
+"galio": [
+[
+4401,
+"Vs magic damage",
+6665
 ]
 ],
 "gnar": [
@@ -228,11 +208,6 @@
 ],
 "jinx": [
 [
-3091,
-"Vs magic damage",
-3036
-],
-[
 3143,
 "Vs auto attacks",
 3036
@@ -269,11 +244,6 @@
 3124
 ],
 [
-3091,
-"Vs magic damage",
-3124
-],
-[
 3102,
 "Vs magic damage",
 4645
@@ -293,29 +263,12 @@
 3085
 ],
 [
-3091,
-"Vs magic damage",
-3036
-],
-[
 3143,
 "Vs auto attacks",
 3036
 ]
 ],
-"kled": [
-[
-3156,
-"Vs magic damage",
-2501
-]
-],
 "kogmaw": [
-[
-2504,
-"Vs magic damage",
-6672
-],
 [
 3102,
 "Vs magic damage",
@@ -348,18 +301,6 @@
 3135
 ]
 ],
-"lucian": [
-[
-3143,
-"Vs auto attacks",
-3036
-],
-[
-3156,
-"Vs magic damage",
-3036
-]
-],
 "lux": [
 [
 6653,
@@ -388,13 +329,6 @@
 3135
 ]
 ],
-"mordekaiser": [
-[
-4401,
-"Vs magic damage",
-3083
-]
-],
 "nasus": [
 [
 3036,
@@ -407,13 +341,6 @@
 4401,
 "Vs magic damage",
 6665
-]
-],
-"nilah": [
-[
-3153,
-"Vs high health",
-3031
 ]
 ],
 "nocturne": [
@@ -436,11 +363,6 @@
 ]
 ],
 "olaf": [
-[
-2504,
-"Vs magic damage",
-3065
-],
 [
 3036,
 "Vs high health",
@@ -474,11 +396,6 @@
 "pantheon": [
 [
 3036,
-"Vs high health",
-3071
-],
-[
-3153,
 "Vs high health",
 3071
 ]
@@ -522,11 +439,6 @@
 "reksai": [
 [
 3036,
-"Vs high health",
-3075
-],
-[
-3071,
 "Vs high health",
 3075
 ]
@@ -573,23 +485,11 @@
 3075
 ]
 ],
-"shyvana": [
-[
-3153,
-"Vs high health",
-6333
-]
-],
 "sivir": [
 [
 2504,
 "Vs magic damage",
 6676
-],
-[
-3143,
-"Vs auto attacks",
-3036
 ]
 ],
 "skarner": [
@@ -649,11 +549,6 @@
 6675
 ],
 [
-3091,
-"Vs magic damage",
-3036
-],
-[
 3143,
 "Vs auto attacks",
 3036
@@ -674,13 +569,6 @@
 4401,
 "Vs magic damage",
 3065
-]
-],
-"tryndamere": [
-[
-3153,
-"Vs high health",
-6676
 ]
 ],
 "twitch": [
@@ -724,13 +612,6 @@
 3031
 ]
 ],
-"viego": [
-[
-3153,
-"Vs high health",
-6676
-]
-],
 "vladimir": [
 [
 6653,
@@ -745,11 +626,6 @@
 6675
 ],
 [
-3143,
-"Vs auto attacks",
-3036
-],
-[
 3156,
 "Vs magic damage",
 3036
@@ -762,11 +638,6 @@
 3036
 ],
 [
-3091,
-"Vs magic damage",
-3036
-],
-[
 3143,
 "Vs auto attacks",
 3036
@@ -775,13 +646,6 @@
 3153,
 "Vs high health",
 3036
-]
-],
-"zaahen": [
-[
-3036,
-"Vs high health",
-3161
 ]
 ],
 "zeri": [
@@ -799,13 +663,6 @@
 3153,
 "Vs high health",
 3036
-]
-],
-"zoe": [
-[
-6653,
-"Vs high health",
-4628
 ]
 ]
 }

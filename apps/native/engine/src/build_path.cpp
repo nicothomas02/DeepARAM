@@ -476,6 +476,15 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
         }
     }
   }
+  // enemyAnswers: the champion's own rare answer to this game's enemy team joins the options (TS rule text)
+  const Val answers = arr_or_empty(rule("enemyAnswers") ? data("enemy-answers").get("champions").get(champ_key(js::to_string(js::coalesce(champ.get("id"), Val(""))))) : Val());
+  for (const auto& a : answers.items()) {
+    const double id = a.get(0).num();
+    if (!t.get(js::to_string(a.get(1))).truthy() || !recipes.get(id).truthy() || skip.has(id)) continue;
+    bool known = false;
+    for (const auto& it : own_extra()) if (plain(it) && item_id(it.get("icon")) == id) { known = true; break; }
+    if (!known) extra.push_back(Val::obj({{"name", recipes.get(id).get(0)}, {"icon", prefix + js::num_str(220000 + id) + ".png"}, {"when", a.get(1)}}));
+  }
   js::Arr list;
   for (const auto& it : own_extra()) if (!skip.has(item_id(it.get("icon")))) list.push_back(it);
   if (list.empty()) return Val::arr();
@@ -510,7 +519,12 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
     const bool reaver = !cc && rule("shieldReaver") && js::strict_eq(it.get("when"), Val("Vs shields")) && t.get("Vs shields").truthy();
     // kitHealers: the champion's own anti-heal item against 2+ healers is a real swap
     const bool wounds = !cc && !reaver && rule("kitHealers") && js::strict_eq(it.get("when"), Val("Vs healing")) && t.get("Vs healing").truthy();
-    const bool kit = cc || reaver || wounds;
+    // enemyAnswers: the champion's rare answer to this game's enemy team is a real swap
+    Val answer;
+    if (!cc && !reaver && !wounds)
+      for (const auto& a : answers.items()) if (a.get(0).num() == id && t.get(js::to_string(a.get(1))).truthy()) { answer = a; break; }
+    if (answer.truthy()) why = t.get(js::to_string(answer.get(1)));
+    const bool kit = cc || reaver || wounds || answer.truthy();
     if (rule("provenCounters")) {
       for (const auto& p : PROVEN()) {
         const bool fits_item = p.armor ? armor(id) : includes(p.items, id);
@@ -522,6 +536,7 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
     o.set("why", why);
     o.set("proven", proven);
     o.set("kit", kit);
+    if (answer.truthy()) o.set("answer", true);
     out.push_back(o);
   }
   // Best item first in each group; entries without a DeepScore keep their place after the scored ones.

@@ -79,7 +79,7 @@ import {
   minutesLeft,
   consumablePick,
   CONVERTER_TIMING,
-  CONVERTER_FLIPS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto } from "@/lib/engine/build-engine";
+  CONVERTER_FLIPS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair, enemyAnswers } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 
 const icon = (id: number) => `/icons/items/${220000 + id}.png`;
@@ -157,6 +157,8 @@ describe("build engine", () => {
     try {
       const k2 = { ...kinds, recipes: { ...kinds.recipes, "3165": ["Morellonomicon", 2850, []] } } as Kinds;
       const c = { ...champ, situational: [item(3165, { when: "Vs healing" })] };
+      // (the fixture borrows Ashe's name, whose real enemyAnswers would add Wit's End vs magic: off here)
+      RULES.enemyAnswers.on = false;
       const swaps = (allies: { champ: string; items: number[]; antiHealSoon?: number }[] = []) =>
         plan({ champ: c, kinds: k2, picks, fit, game: game(["Sylas", "Illaoi", "Ziggs"], { allies }), taken: [] });
       // Nico 2026-12-06: Sylas W and Illaoi heal a lot with no healing augment or item
@@ -172,7 +174,7 @@ describe("build engine", () => {
       expect(swaps([{ champ: "Lillia", items: [], antiHealSoon: 0.3 }]).swaps.map((s) => itemId(s.item.icon))).toEqual([3165]);
       // one healer isn't enough
       expect(plan({ champ: c, kinds: k2, picks, fit, game: game(["Sylas", "Ziggs", "Lux"]), taken: [] }).swaps).toEqual([]);
-    } finally { RULES.dataVeto.on = true; }
+    } finally { RULES.dataVeto.on = true; RULES.enemyAnswers.on = true; }
   });
 
   it("a resist-multiplying augment puts the swap of that resist first (resistAugmentSwaps)", () => {
@@ -236,8 +238,23 @@ describe("build engine", () => {
     expect(p.swaps).toEqual([]);
   });
 
+  it("swaps the champion's rare answer for the card item it was measured against vs that enemy team (enemyAnswers)", () => {
+    // enemy-answers.json: Ashe [3091 Wit's End, "Vs magic damage", 4628 Horizon Focus] (circumstances.py + cond_sim.py)
+    expect(enemyAnswers("Ashe").some(([i, w, c]) => i === 3091 && w === "Vs magic damage" && c === 4628)).toBe(true);
+    const c = { ...champ, laterSlots: [{ slot: 4, items: [item(3036)] }, { slot: 5, items: [item(4628)] }, { slot: 6, items: [item(6333)] }] };
+    const k2 = { ...kinds, recipes: { ...kinds.recipes, "4628": ["Horizon Focus", 2750, []] } } as Kinds;
+    const p = plan({ champ: c, kinds: k2, picks, fit, game: game(["Lux", "Brand", "Annie"]), taken: [] });
+    expect(p.swaps.map((s) => [itemId(s.item.icon), s.kind, itemId(s.replaces?.icon)])).toContainEqual([3091, "kit", 4628]);
+    expect(p.rules).toContain("enemyAnswers");
+    // not without the enemy team it answers
+    expect(plan({ champ: c, kinds: k2, picks, fit, game: game(["Garen", "Darius"]), taken: [] }).swaps.map((s) => itemId(s.item.icon))).not.toContain(3091);
+  });
+
   it("swaps in a proven counter for the last open slot vs a magic-heavy team", () => {
-    const p = plan({ champ, kinds, picks, fit, game: game(["Lux", "Brand", "Annie"]), taken: [] });
+    // (the fixture borrows Ashe's name, whose real enemyAnswers would add Wit's End: off here, tested below)
+    RULES.enemyAnswers.on = false;
+    let p: ReturnType<typeof plan>;
+    try { p = plan({ champ, kinds, picks, fit, game: game(["Lux", "Brand", "Annie"]), taken: [] }); } finally { RULES.enemyAnswers.on = true; }
     expect(p.swaps.map((s) => [itemId(s.item.icon), s.kind, itemId(s.replaces?.icon)])).toEqual([[3065, "proven", 6333]]);
     // swapsInPath: it goes into the path itself, as the 3rd legendary (its buyers' median slot), the rest moving back
     expect(ids(p.path)).toEqual([3006, 3031, 3046, 3065, 3036, 3094]);
@@ -465,6 +482,9 @@ describe("build engine", () => {
     expect(shift.length).toBeGreaterThan(0);
     const [aug, id] = shift[0];
     const k2 = { ...kinds, items: { ...kinds.items, [String(id)]: ["ad"] }, recipes: { ...kinds.recipes, [String(id)]: [`#${id}`, 3000, []] } } as Kinds;
+    // the rush itself, on an item retyped for the test: the real-games gate is tested on its own (augmentRealGate)
+    RULES.augmentRealGate.on = false;
+    try {
     // ownAugmentRush: the champion's own players build it (1,000+ games); without that, no rush
     const mine = { ...champ, bought: [[id, 5000]] as [number, number][] };
     expect(plan({ champ, kinds: k2, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
@@ -488,6 +508,7 @@ describe("build engine", () => {
     expect(plan({ champ: mine, kinds: k5, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
     expect(plan({ champ: listed, kinds: k5, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).toContain("augmentRush");
     expect(plan({ champ: listed, kinds: k4, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
+    } finally { RULES.augmentRealGate.on = true; }
   });
 
   it("Upgrade Sheen makes the Spellblade item Next where the simulator times it earlier (upgradeTiming)", async () => {
@@ -638,7 +659,10 @@ describe("build engine", () => {
     const game = { champ: "Lux", items: [2503, 3147, 2508, 3112, 3008], level: 12, gold: 750, t: 577, dead: false,
       allies: ["Udyr", "Morgana", "Maokai", "MonkeyKing"].map((c) => ({ champ: c, level: 12 })),
       enemies: [e("Kaisa", [6668]), e("TahmKench", [3084, 3070, 3111, 3083]), e("Thresh", [3084, 3121, 3158, 1033, 1033]), e("Shen", [3084, 1001, 3748]), e("Sett", [2031, 3111, 6631, 2501])] };
-    const p = plan({ champ: champs.find((x) => x.id === "Lux")!, kinds: k, picks: p0, fit: null, game, taken: [1388, 3051, 1105] });
+    // Lux's own enemyAnswers (Liandry's vs high health) would bring Liandry's in first: off here, this checks the fallback
+    RULES.enemyAnswers.on = false;
+    let p: ReturnType<typeof plan>;
+    try { p = plan({ champ: champs.find((x) => x.id === "Lux")!, kinds: k, picks: p0, fit: null, game, taken: [1388, 3051, 1105] }); } finally { RULES.enemyAnswers.on = true; }
     expect(p.swaps.some((w) => itemId(w.item.icon) % 10000 === 6653 && w.kind === "proven" && w.replaces)).toBe(true);
     expect(p.path.map((x) => itemId(x.icon) % 10000)).toContain(6653);
     expect(p.rules).toContain("swapCoreFallback");
@@ -772,7 +796,10 @@ describe("build engine", () => {
       // Lich Brain holders finish Riftmaker more but not earlier (early z -0.3): it isn't pushed into the core
       // (it was until 2026-11-28; Nico: no item enters the path unless it improves the build at that point)
       expect(p.path.slice(0, p.coreLen).map((x) => itemId(x.icon))).not.toContain(4633);
-      expect(p.rules).toContain("augmentItemsEarly");
+      // held back by the holders' early bar, or (augmentRealGate) by the champion's own real games where Riftmaker is
+      // clearly below its average item (Lux: -1.7 +- 0.5)
+      const rift = itemScore(id, 4633);
+      expect(p.rules.includes("augmentItemsEarly") || (!!rift && rift.score + 2 * rift.se < 0)).toBe(true);
     }
     // pairs that did clearly worse are out of every pull
     for (const [a, v] of Object.entries(LEAN_IN)) for (const i of v.blocked) expect(AUGMENT_SHIFT[a]?.[String(i)]).toBeUndefined();
@@ -1221,6 +1248,17 @@ describe("build engine", () => {
     expect(ids(p.path)).toEqual([3006, 3031, 3046, 3036, 3094, 6333]);
   });
 
+  it("real games decide augment item adds where the champion has a row (augmentRealGate, Nico's card 2026-12-10)", () => {
+    // Katarina: Terminus (+2.3) clearly beats Lord Dominik's (-5.0) in her own real games, not the other way round
+    expect(realClearlyBetter("Katarina", 3302, 3036)).toBe(true);
+    expect(realClearlyBetter("Katarina", 3036, 3302)).toBe(false);
+    // no row (under 300 games, or no such item): no say
+    expect(realClearlyBetter("Katarina", 999999, 3302)).toBe(false);
+    expect(itemScore("No Such Champion", 3302)).toBeNull();
+    RULES.augmentRealGate.on = false;
+    try { expect(realClearlyBetter("Katarina", 3302, 3036)).toBe(false); } finally { RULES.augmentRealGate.on = true; }
+  });
+
   it("a counter swap gives way where the champion's own real games clearly favour the item it replaces (dataVeto, Nico 2026-12-10)", () => {
     // Katarina (AramHex 16.23): Lord Dominik's -5.0 +- 0.2 vs Terminus +2.3 +- 0.03 (item-real-lead.json)
     expect(dataVeto("Katarina", 3036, 3302)).toBe(true);
@@ -1665,6 +1703,40 @@ describe("build engine", () => {
     expect(fillStart([], [4], 2000, recipes)).toEqual([4]);
     expect(fillStart([1], [4], 400, recipes)).toBeNull();
   });
+
+  it("never plans two items one champion's players treat as either-or (rolePairs, Nico's card 2026-12-10)", async () => {
+    // pooled archive pairs (role-pairs.json) and the role substitutes (Blackfire / Luden's), both ways round
+    expect(rolePair("Seraphine", 6617, 6655)).toBe(true);
+    expect(rolePair("Seraphine", 6655, 6617)).toBe(true);
+    expect(rolePair("Ahri", 2503, 6655, [[2503, 6655]])).toBe(true);
+    expect(rolePair("Ahri", 2503, 3089)).toBe(false);
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds;
+    const pk = (await picksJSON()) as Picks;
+    // Ahri who opened Blackfire Torch: the path doesn't add Luden's later (Nico 2026-12-10)
+    const ahri = champs.find((c) => c.id === "Ahri")!;
+    const p = plan({ champ: ahri, kinds: k, picks: pk, fit: null, game: { champ: "Ahri", items: [2503], level: 9 }, taken: [] });
+    expect(ids(p.path).map((i) => i % 10000)).not.toContain(6655);
+    RULES.rolePairs.on = false;
+    try { expect(rolePair("Seraphine", 6617, 6655)).toBe(false); } finally { RULES.rolePairs.on = true; }
+  }, 60_000);
+
+  it("buying the Weapon of Destiny item the path put first doesn't count as skipping the path's first item (destinyFirst, ownedReplan: Akshan)", async () => {
+    // Nico's Akshan game 2026-12-11: Weapon of Destiny made Blade of the Ruined King the first legendary; once bought, the
+    // card's first item (Yun Tal) counted as skipped and went last, and Infinity Edge came next with no crit yet
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, pk = (await picksJSON()) as Picks;
+    const c = champs.find((x) => x.id === "Akshan")!;
+    const enemies = ["Belveth", "Sylas", "Sion", "Aurora", "Yasuo"].map((e) => ({ champ: e, items: [] as number[], level: 6 }));
+    const run = (items: number[]) => plan({ champ: c, kinds: k, picks: pk, fit: null, game: { champ: "Akshan", items, level: 9, enemies }, taken: [3081] });
+    const d = run([]).next[0];
+    expect(d).toBeTruthy();
+    const destiny = itemId(d.icon)!;
+    const before = ids(run([]).path).filter((i) => i !== destiny && !k.boots.includes(i!))[0];
+    const after = run([destiny]);
+    expect(itemId(after.next.find((x) => !k.boots.includes(itemId(x.icon)!))!.icon)).toBe(before);
+    expect(after.rules).not.toContain("ownedReplan");
+  }, 60_000);
 
   it("never plans two items of one limit group, on any champion's real data", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;

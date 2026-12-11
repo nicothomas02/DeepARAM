@@ -318,5 +318,6 @@
  "{n} s": "{n} s",
  "{pct}% {what} vs default": "{pct}% {what} vs default",
  "{pct}% {what} vs the Realistic default": "{pct}% {what} vs the Realistic default",
- "{slot}: {name}. Click to see it.": "{slot}: {name}. Click to see it."
+ "{slot}: {name}. Click to see it.": "{slot}: {name}. Click to see it.",
+ "1: lifelines (Sterak's, Maw, Shieldbow...) are up at a fight's start as often as their cooldown (after item haste) is back in real games; 0: every fight": "1: lifelines (Sterak's, Maw, Shieldbow...) are up at a fight's start as often as their cooldown (after item haste) is back in real games; 0: every fight"
 }

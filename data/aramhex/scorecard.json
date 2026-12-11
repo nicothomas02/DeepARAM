@@ -74,7 +74,7 @@
    "from": "16.22",
    "to": "16.23",
    "to_matches": 68166658,
-   "to_partial": true,
+   "to_partial": false,
    "augments": {
     "deepscore": {
      "n": 865,
@@ -103,6 +103,41 @@
     "n": 20,
     "still_above_50": 0.95,
     "avg_next": 0.5439
+   }
+  },
+  {
+   "from": "16.23",
+   "to": "16.24",
+   "to_matches": 4769761,
+   "to_partial": true,
+   "augments": {
+    "deepscore": {
+     "n": 865,
+     "hit": 0.993,
+     "lead": 0.0536
+    },
+    "popular": {
+     "n": 865,
+     "hit": 0.754,
+     "lead": 0.0169
+    }
+   },
+   "items": {
+    "deepscore": {
+     "n": 519,
+     "hit": 1.0,
+     "lead": 0.0411
+    },
+    "popular": {
+     "n": 519,
+     "hit": 0.692,
+     "lead": 0.0046
+    }
+   },
+   "champions": {
+    "n": 20,
+    "still_above_50": 1.0,
+    "avg_next": 0.5475
    }
   }
  ]

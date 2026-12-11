@@ -319,6 +319,8 @@
  "vs {n} champions": "đấu {n} tướng",
  "Show all": "Hiện tất cả",
  "Show less": "Thu gọn",
+ "Simulate the fight": "Mô phỏng trận đánh",
+ "1: lifelines (Sterak's, Maw, Shieldbow...) are up at a fight's start as often as their cooldown (after item haste) is back in real games; 0: every fight": "1: các trang bị cứu mạng (Sterak's, Maw, Shieldbow...) sẵn sàng khi bắt đầu giao tranh thường xuyên như thời gian hồi (sau điểm hồi trang bị) trở lại trong trận thật; 0: mọi giao tranh",
  "1: the true 5v5 fight has Mayhem's lane minion waves in it (they block skillshots, give life steal and kills); 0: no minions": "1: trận 5v5 thật có các đợt lính của Mayhem (chặn kỹ năng định hướng, cho hút máu và hạ gục); 0: không có lính",
  "5v5 minion waves: the share of each wave still standing when the fight starts is drawn between this and 1": "Đợt lính 5v5: phần của mỗi đợt còn đứng khi trận bắt đầu được rút ngẫu nhiên giữa giá trị này và 1",
  "5v5 minion waves: a champion hits a minion in reach only while its champion target is this far past its attack reach": "Đợt lính 5v5: tướng chỉ đánh lính trong tầm khi mục tiêu tướng của nó ở xa ngoài tầm đánh chừng này",

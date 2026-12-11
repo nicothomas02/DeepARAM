@@ -319,6 +319,8 @@
  "vs {n} champions": "챔피언 {n}명 상대",
  "Show all": "모두 보기",
  "Show less": "간단히 보기",
+ "Simulate the fight": "전투 시뮬레이션",
+ "1: lifelines (Sterak's, Maw, Shieldbow...) are up at a fight's start as often as their cooldown (after item haste) is back in real games; 0: every fight": "1: 생명선 아이템(Sterak's, Maw, Shieldbow 등)이 실제 게임에서 재사용 대기시간(아이템 가속 적용 후)이 돌아오는 빈도만큼 교전 시작 시 준비됨; 0: 매 교전",
  "1: the true 5v5 fight has Mayhem's lane minion waves in it (they block skillshots, give life steal and kills); 0: no minions": "1: 실제 5v5 전투에 Mayhem의 미니언 웨이브가 포함됨 (스킬샷을 막고 생명력 흡수와 처치를 줌); 0: 미니언 없음",
  "5v5 minion waves: the share of each wave still standing when the fight starts is drawn between this and 1": "5v5 미니언 웨이브: 전투 시작 시 남아 있는 각 웨이브의 비율을 이 값과 1 사이에서 뽑음",
  "5v5 minion waves: a champion hits a minion in reach only while its champion target is this far past its attack reach": "5v5 미니언 웨이브: 챔피언 대상이 공격 사거리보다 이만큼 멀리 있을 때만 사거리 안의 미니언을 공격",

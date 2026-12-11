@@ -319,6 +319,8 @@
  "vs {n} champions": "對戰 {n} 位英雄",
  "Show all": "顯示全部",
  "Show less": "收合",
+ "Simulate the fight": "模擬戰鬥",
+ "1: lifelines (Sterak's, Maw, Shieldbow...) are up at a fight's start as often as their cooldown (after item haste) is back in real games; 0: every fight": "1：保命裝備（Sterak's、Maw、Shieldbow 等）在團戰開始時就緒的頻率與真實對局中其冷卻（計入裝備急速後）轉好的頻率相同；0：每場團戰都就緒",
  "1: the true 5v5 fight has Mayhem's lane minion waves in it (they block skillshots, give life steal and kills); 0: no minions": "1：真正的5v5戰鬥包含Mayhem的小兵兵線（阻擋技能射擊，提供生命偷取與擊殺）；0：沒有小兵",
  "5v5 minion waves: the share of each wave still standing when the fight starts is drawn between this and 1": "5v5小兵兵線：戰鬥開始時每波兵線仍存活的比例在此值與1之間隨機抽取",
  "5v5 minion waves: a champion hits a minion in reach only while its champion target is this far past its attack reach": "5v5小兵兵線：只有當英雄目標超出普攻射程這麼遠時，英雄才會攻擊射程內的小兵",

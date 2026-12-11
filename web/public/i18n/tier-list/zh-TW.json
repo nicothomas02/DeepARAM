@@ -132,5 +132,7 @@
  "Teams like this won {p}%": "此類陣容勝率 {p}%",
  "Teams like this won {p}% (± {r} points, 95% range) of {n} games": "此類陣容在 {n} 場中勝率 {p}%（± {r} 個百分點，95% 區間）",
  "From {n} whole teams in real games. Teams built like this won this often; that doesn't mean the shape is why. Shapes with fewer than {min} games are left out.": "來自真實對局中的 {n} 支完整隊伍。此類陣容的勝率如此，但這並不代表陣容類型是原因。少於 {min} 場的類型不列出。",
- "Each augment's DeepScore compares it with the others of its rarity.": "每個強化的 DeepScore 是與同稀有度的其他強化相比。"
+ "Each augment's DeepScore compares it with the others of its rarity.": "每個強化的 DeepScore 是與同稀有度的其他強化相比。",
+ "Augment items": "強化裝備",
+ "More": "更多"
 }
