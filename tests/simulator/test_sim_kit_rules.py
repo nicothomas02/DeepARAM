@@ -101,3 +101,12 @@ def test_cc_score_counts_slows_at_a_sixth(run_json):
     raw1, score1 = cc("rylais,liandrys,ludens")
     assert score0 < raw0 and score1 < raw1
     assert raw1 - raw0 > 3 * (score1 - score0) > 0
+
+
+def test_hits_after_a_cheated_death_are_not_mitigated(run_json):
+    """Karthus' Death Defied: enemy hits while he is a zombie don't count as damage mitigated (the game counts none;
+    real Karthus players' mitigated share ran 45 points under a simulator that counted them, 5,447 a fight against
+    1,821 taken). The same holds for revives, Totentanz and Hellbent; ultimates that keep you up still count."""
+    args = ["--champ", "Karthus", "--trials", 200, "--seed", 7, "--json", "--set", "level=14"]
+    s = run_json("mayhem_sim", args)["builds"][0]["summary"]
+    assert s["damage_mitigated"] < s["damage_taken"]
