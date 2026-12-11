@@ -6106,7 +6106,12 @@ private:
         if (bladeHeal > 0) heal(bladeHeal * hsp_);
         spellbladeArmed_ = false;
         spellbladeReady_ = t_ + itemCd(get(f, "spellblade_cd"));
-        if (get(f, "spellblade_onhit") > 0) onHitAgain(e, get(f, "spellblade_onhit"));
+        if (get(f, "spellblade_onhit") > 0) {
+            // Its repeat on-hit is the attack's on-hit again, so a kit that stacks from basic attacks on-hit on that
+            // target counts it too (Nico in game 2026-12-11: Gwen gets a second Snippy stack from it).
+            if (e->uid == stackUid_) ++stackCount_;
+            onHitAgain(e, get(f, "spellblade_onhit"));
+        }
     }
     void onHitAgain(Enemy* e, double eff, const Trig* from = nullptr) {
         if (!e || !e->alive || eff <= 0) return;

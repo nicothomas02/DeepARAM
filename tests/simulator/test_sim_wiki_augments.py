@@ -308,3 +308,24 @@ def test_shaco_box_fires_over_five_seconds():
     champs = {c["id"]: c for c in load_json(DATA_DIR / "champions.json")["champions"]}
     w = next(a for a in champs["Shaco"]["abilities"] if a["slot"] == "W")
     assert w["duration"] == 5 and all(h["per_second"] for h in w["hits"])
+
+
+def test_dusk_and_dawn_repeat_onhit_adds_a_snippy_stack(run_sim, tmp_path):
+    """Dusk and Dawn's spellblade applies on-hit effects again, and that counts as a basic attack on-hit for kits that
+    stack from them: Gwen gets a second Snippy stack (Nico in game 2026-12-11). Taking the repeat away only removes
+    on-hit damage, so Snip Snip!'s own damage per fight only drops if the repeat also fed her stacks."""
+    import json, shutil
+    from sim_paths import SIM_DIR
+    plain = tmp_path / "data"
+    shutil.copytree(SIM_DIR / "data", plain)
+    items = json.loads((plain / "items.json").read_text())
+    items["items"]["dusk_and_dawn"]["effects"].pop("spellblade_onhit")
+    (plain / "items.json").write_text(json.dumps(items))
+    share = {}
+    for label, extra in (("with", []), ("without", ["--game-data", str(plain)])):
+        out = run_sim("mayhem_sim", extra + ["--champ", "Gwen", "--items", "nashors,dusk_and_dawn", "--set",
+                                             "level=14,team_size=1", "--trials", "200", "--seed", "7", "--json"],
+                      check=True)
+        summary = json.loads(out.stdout)["builds"][0]["summary"]
+        share[label] = summary["share_by_source"]["Q"] * summary["damage_per_fight"]
+    assert share["with"] > 1.05 * share["without"], share
