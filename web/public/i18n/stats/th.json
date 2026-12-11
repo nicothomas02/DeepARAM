@@ -485,5 +485,12 @@
  "Its team won": "ทีมของมันชนะ",
  "In your games": "ในเกมของคุณ",
  "Every champion in your games, either team": "แชมเปี้ยนทุกตัวในเกมของคุณ ทั้งสองทีม",
- "All players": "ผู้เล่นทั้งหมด"
+ "All players": "ผู้เล่นทั้งหมด",
+ "Play": "การเล่น",
+ "Last played": "เล่นล่าสุด",
+ "How you played compared with your usual game: takedowns, deaths, damage, damage taken and healing per minute, each against that champion's usual with the same kind of build, weighted by how much it moves wins. Strong or weak teammates sway it less than the win rate.": "คุณเล่นเป็นอย่างไรเทียบกับเกมปกติของคุณ: การมีส่วนร่วมในการสังหาร การตาย ดาเมจ ดาเมจที่รับ และการฮีลต่อนาที แต่ละอย่างเทียบกับค่าปกติของแชมเปี้ยนนั้นด้วยบิลด์แบบเดียวกัน ถ่วงน้ำหนักตามผลต่อการชนะ เพื่อนร่วมทีมที่เก่งหรืออ่อนมีผลน้อยกว่าอัตราชนะ",
+ "pts vs your usual game": "แต้มเทียบเกมปกติของคุณ",
+ "Epic": "ระดับมหากาพย์",
+ "Basic": "พื้นฐาน",
+ "Starter": "เริ่มต้น"
 }

@@ -107,9 +107,12 @@ struct Ability {
     char slot = 'Q';
     std::string name;
     double cooldown = 10, castTime = 0.25, duration = 0;
+    int ammo = 1;               // charges it stores (the game's mMaxAmmo); cooldown is then the recharge per charge
+    double ammoGap = 0;         // seconds between two stored charges (the game's lockout cooldown)
     double lock = 0;            // seconds a channel keeps the caster busy after it fires
     double castFromAttack = 0;  // > 0: the cast time is this share of the attack wind-up
     bool attackReset = false;   // the next attack can start as soon as it's cast
+    bool createsTerrain = false;  // the game's Trait_CreateTerrain: raises terrain (Terrain'd goes on it)
     bool attackBuffDuration = false;  // the game's Trait_AttackBuff_Duration: attacks empowered for a while (Pin Cushion)
     double noCritFlat = 0;            // flat damage per cast its crits don't multiply (Yasuo's Q: only the AD part crits)
     bool needsAirborne = false;       // cast only on an airborne (knocked-up) target (Yasuo's Last Breath)
@@ -117,6 +120,7 @@ struct Ability {
     int ccEvery = 1;                  // its crowd control only on every this many casts (Yasuo's and Yone's third Q)
     int castEveryAttacks = 0;         // > 0: every this many basic attacks one is this ability's cast (Zeri Q woven with passive attacks)
     bool nailOnly = false;            // kept only for Pin Cushion (no other modelled effect): never cast without it
+    bool terrainOnly = false;         // a wall with no other modelled effect (Anivia W): cast only for Terrain'd
     // Crowd control it puts on enemies it hits: stun, root, knockup, slow... ("" for none).
     std::string cc;
     double ccDuration = 0, ccSlow = 0;
@@ -142,6 +146,11 @@ struct Ability {
     Geometry geo;
     bool aura = false;  // per-second damage on a toggle or very short cooldown: always on
     bool toggle = false; // switched on while enemies are in reach (Singed Q, Karthus E, Amumu W)
+    double uptime = 0;   // an on-hit buff lasting this long each cooldown (Kog'Maw W, 8 s): its hits count for that share
+    bool lockCasts = false;  // its lock holds your attacks only: other abilities can be cast meanwhile (Vladimir E's charge)
+    int marks = 1;       // Mark of the Storm marks one cast puts on each enemy hit (Kennen R: 6 bolts)
+    bool once = false;   // cast once a fight (Quinn R: flown in out of combat before the fight)
+    bool takedownCast = false;  // its active needs a takedown first (Bel'Veth R's Void Coral): cast as the takedown happens
     // A placed toggle (Anivia R): the area stays where it was put, deals placedForming of its damage while it
     // forms (placedForm seconds) and placedFormed after; it ends when no enemy has been in it for a second, you
     // are hard crowd controlled, walk beyond placedTether, or can't pay placedDrain mana a second, and its
@@ -326,6 +335,14 @@ struct Passive {
     int onHitExtra = 0;
     bool ownInstance = false;  // on an attack, a damage instance of its own: Black Cleaver's Carve stacks again in the
                                // same frame (Qiyana's Royal Privilege: a bug; Senna's Relic Cannon; League wiki)
+    // Blitzcrank's Static Field (League wiki kit data): readySlot: only while that ability is off cooldown;
+    // stackTick > 0: each proc puts a stack on the target instead of hitting, and one stack strikes it every stackTick
+    // seconds (bin ZapCountdown); abilityDamage: the strike is that ability's damage (spell damage, wiki: ability amps,
+    // Jeweled Gauntlet's crits, ability-damage items such as Liandry's and Malignance).
+    char readySlot = 0;
+    bool unseen = false;  // re-armed by becoming unseen (Kha'Zix Unseen Threat): stealth resets its cooldown
+    double stackTick = 0;
+    bool abilityDamage = false;
     std::vector<Hit> hits;
     std::vector<Hit> aoeHits;   // > 0 hits: what the other enemies near the target take instead (Sylas' Petricite Burst)
 };

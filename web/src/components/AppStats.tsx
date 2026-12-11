@@ -33,15 +33,30 @@ const NAMES = championNames as Record<string, string>;
 const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
 const wrClass = (n: number) => (n >= 0.52 ? "wr-high" : n <= 0.48 ? "wr-low" : "");
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
+/** "3 days ago", "last month"... in the page's language (Intl.RelativeTimeFormat), for a past epoch-ms time. */
+function ago(ms: number, lang: string, now = Date.now()): string {
+  const days = Math.round((now - ms) / 86_400_000);
+  const rtf = new Intl.RelativeTimeFormat(lang, { numeric: "auto" });
+  if (days < 30) return rtf.format(-Math.max(0, days), "day");
+  if (days < 365) return rtf.format(-Math.round(days / 30.4), "month");
+  return rtf.format(-Math.round(days / 365), "year");
+}
 const ptsText = (d: number) => `${d > 0.05 ? "▲ " : d < -0.05 ? "▼ " : ""}${Math.abs(d).toFixed(1)}`;
 
 /** The DeepScore column's hover on this page. */
 export const MY_DEEPSCORE_HELP = `${DEEPSCORE_ONE_LINE} Here the list is your own picks: it starts from your win rate with each and trusts the ones you've played less.`;
+/** The champion list's DeepScore hover: win rate plus play score (lib/play-score.ts, Nico 2026-12-11). */
+export const MY_CHAMP_DEEPSCORE_HELP = `${DEEPSCORE_ONE_LINE} Here the list is your own champions: your win rate with each plus how you played them (Play, counted twice as much), trusting the ones you've played less.`;
+/** Item tiers My Stats lists, in order, and their labels (lib/items.ts itemTier; consumables and rewards left out). */
+const TIER_LABEL: Record<string, string> = { legendary: "Legendary", boots: "Boots", epic: "Epic", basic: "Basic", starter: "Starter" };
+/** A play-score gap (log-odds) as a win-chance difference from 50%, as a fraction for "pts" columns. */
+const playPts = (logOdds: number) => 1 / (1 + Math.exp(-logOdds)) - 0.5;
+const PLAY_HELP = "How you played compared with your usual game: takedowns, deaths, damage, damage taken and healing per minute, each against that champion's usual with the same kind of build, weighted by how much it moves wins. Strong or weak teammates sway it less than the win rate.";
 
 type Names = {
   augments: Record<string, string>;
   augmentSlugs?: Record<string, string>;
-  items: Record<string, { name: string; icon: string | null }>;
+  items: Record<string, { name: string; icon: string | null; tier?: string }>;
   classes?: Record<string, string>;
   classInfo?: TagInfo;
 };
@@ -132,6 +147,7 @@ function ScopeBar({ sets, scope }: { sets: { name: string; n: number }[]; scope:
 function Overview({ h }: { h: History }) {
   const href = useHref();
   const t = useT("stats");
+  const lang = useLang();
   const s = useMemo(() => summary(h.games, h.puuid, (id) => ALIAS[id]), [h]);
   const [wall, setWall] = useState(false);
   if (!s) return null;
@@ -139,11 +155,13 @@ function Overview({ h }: { h: History }) {
   const streak = currentStreak(h.games, h.puuid);
   const columns: Column[] = [
     { key: "champion", label: t("Champion"), format: "champion", hrefKey: "open" },
-    { key: "deepScore", label: "DeepScore", format: "deepscore", hint: MY_DEEPSCORE_HELP },
+    { key: "deepScore", label: "DeepScore", format: "deepscore", hint: MY_CHAMP_DEEPSCORE_HELP },
+    { key: "play", label: t("Play"), format: "pts", hint: t(PLAY_HELP), phone: "hide" },
     { key: "games", label: t("Games"), format: "int" },
     { key: "winRate", label: t("Win rate"), format: "pct" },
     { key: "kda", label: "KDA", format: "num2" },
     { key: "damage", label: t("Damage"), format: "int", phone: "hide" },
+    { key: "lastPlayed", label: t("Last played"), format: "text", sortKey: "lastTs", phone: "hide" },
   ];
   const rows: Row[] = s.champions
     .filter((c) => c.alias)
@@ -152,10 +170,13 @@ function Overview({ h }: { h: History }) {
       open: href(`champ=${c.alias}`),
       deepScore: c.deepScore,
       edge: c.edge,
+      play: c.pn ? playPts(c.play / c.pn - s.playMean) : null,
       games: c.n,
       winRate: c.w / c.n,
       kda: c.kda,
       damage: Math.round(c.dmg / c.n),
+      lastPlayed: ago(c.last, lang),
+      lastTs: c.last,
     }));
   return (
     <div className="app-stats">
@@ -1484,7 +1505,11 @@ function ChampionView({ h, alias, id }: { h: History; alias: string; id: number 
     if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView();
   }, [alias]);
 
-  const s = useMemo(() => championStats(h.games, h.puuid, id, (item) => !!dict?.items[item]), [h, id, dict]);
+  const s = useMemo(
+    () => championStats(h.games, h.puuid, id, (item) => !!dict?.items[item] && TIER_LABEL[dict.items[item].tier ?? "legendary"] !== undefined, (item) => dict?.items[item]?.tier ?? "legendary"),
+    [h, id, dict],
+  );
+  const [tierPick, setTierPick] = useState<string | null>(null);
   const name = names("champions", alias, NAMES[alias] ?? alias);
   const back = (
     <Link className="inline-link app-stats-back" href={href()} scroll={false}>
@@ -1523,11 +1548,18 @@ function ChampionView({ h, alias, id }: { h: History; alias: string; id: number 
     { key: "picks", label: t("Games"), format: "int", phone: "hide" },
     { key: "winRate", label: t("Win rate"), format: "pct" },
   ];
-  const itemRows: Row[] = s.items.map((i) => ({ id: i.id, item: itemName(i.id), icon: itemIcon(i.id), deepScore: i.deepScore, edge: i.edge, picks: i.n, winRate: i.w / i.n }));
+  // Items by tier (Nico 2026-12-11: "so legendaries aren't being compared to epic components"): one tier at a time,
+  // each scored against its own tier, legendaries first.
+  const tiers = Object.keys(TIER_LABEL).filter((k) => s.items.some((i) => i.tier === k));
+  const tier = tierPick && tiers.includes(tierPick) ? tierPick : tiers[0];
+  const itemRows: Row[] = s.items
+    .filter((i) => i.tier === tier)
+    .map((i) => ({ id: i.id, item: itemName(i.id), icon: itemIcon(i.id), deepScore: i.deepScore, edge: i.edge, picks: i.n, winRate: i.w / i.n }));
   const gameColumns: Column[] = [
     { key: "date", label: t("Date"), format: "text", sortKey: "played", hrefKey: "open" },
     { key: "result", label: t("Result"), format: "text", sortKey: "won" },
     { key: "kda", label: t("K / D / A"), format: "text", sortKey: "kdaRatio" },
+    { key: "play", label: t("Play"), format: "pts", hint: t(PLAY_HELP) },
     { key: "damage", label: t("Damage"), format: "int", phone: "hide" },
     { key: "length", label: t("Length"), format: "text", sortKey: "duration", phone: "hide" },
     { key: "items", label: t("Items"), format: "items", sortable: false, phone: "hide" },
@@ -1541,6 +1573,7 @@ function ChampionView({ h, alias, id }: { h: History; alias: string; id: number 
     won: g.win ? 1 : 0,
     kda: `${g.kills} / ${g.deaths} / ${g.assists}`,
     kdaRatio: (g.kills + g.assists) / Math.max(1, g.deaths),
+    play: g.play === null ? null : playPts(g.play - s.playMean),
     damage: g.damage,
     length: mmss(g.duration),
     duration: g.duration,
@@ -1548,8 +1581,6 @@ function ChampionView({ h, alias, id }: { h: History; alias: string; id: number 
     icon: g.items.map(itemIcon).join("|"),
     href: g.items.map(() => "").join("|"),
   }));
-  const formGames = s.list.slice(0, 20).map((g) => ({ id: g.id, win: g.win, champ: alias }));
-  const formWins = formGames.filter((g) => g.win).length;
 
   return (
     <div className="app-stats app-stats-champ" ref={box}>
@@ -1585,6 +1616,14 @@ function ChampionView({ h, alias, id }: { h: History; alias: string; id: number 
             {t("Damage to champions")} · {t("per game")}
           </span>
         </div>
+        {s.play !== null && (
+          <div title={t(PLAY_HELP)}>
+            <b className={s.play - s.playMean > 0.08 ? "wr-high" : s.play - s.playMean < -0.08 ? "wr-low" : ""}>{ptsText(playPts(s.play - s.playMean) * 100)}</b>
+            <span>
+              {t("Play")} · {t("pts vs your usual game")}
+            </span>
+          </div>
+        )}
         <div>
           <b>{mmss(s.duration)}</b>
           <span>
@@ -1592,10 +1631,6 @@ function ChampionView({ h, alias, id }: { h: History; alias: string; id: number 
           </span>
         </div>
       </div>
-      <h3 className="app-stats-head">
-        {t("Recent form")} <small className="muted">{`${formWins}–${formGames.length - formWins}`}</small>
-      </h3>
-      <Form games={formGames} label={t("Latest {n} games, newest first", { n: formGames.length })} />
       <Radar h={h} id={id} />
       {augRows.length > 0 && (
         <>
@@ -1603,12 +1638,21 @@ function ChampionView({ h, alias, id }: { h: History; alias: string; id: number 
           <DataTable columns={augColumns} rows={augRows} initialSort={{ key: "deepScore", desc: true }} />
         </>
       )}
-      {itemRows.length > 0 && (
+      {s.items.length > 0 && (
         <>
           <h3 className="app-stats-head">
             {t("Items")} <small className="muted">{t("In your final items")}</small>
           </h3>
-          <DataTable columns={itemColumns} rows={itemRows} initialSort={{ key: "deepScore", desc: true }} />
+          {tiers.length > 1 && (
+            <div className="seg app-stats-scope" role="group" aria-label={t("Items")}>
+              {tiers.map((k) => (
+                <button key={k} type="button" aria-pressed={k === tier} onClick={() => setTierPick(k)}>
+                  {t(TIER_LABEL[k])}
+                </button>
+              ))}
+            </div>
+          )}
+          <DataTable key={tier} columns={itemColumns} rows={itemRows} initialSort={{ key: "deepScore", desc: true }} />
         </>
       )}
       <h3 className="app-stats-head">{t("Games")}</h3>

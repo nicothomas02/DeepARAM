@@ -34,8 +34,12 @@ pub const PORT: u16 = 8787;
 const SITE_ORIGINS: [&str; 2] = ["https://deeparam.com", "https://www.deeparam.com"];
 /// How often to look for new games while the client is open, besides right after each game.
 const EVERY: Duration = Duration::from_secs(30 * 60);
-/// Riot's match history lists a game a little after it ends.
-const AFTER_GAME: Duration = Duration::from_secs(90);
+/// Right after a game the import runs as soon as the client is idle (end-of-game screen, lobby or queue), and again
+/// every AFTER_GAME_STEP until the game shows up in the match history (it is listed a little after it ends), at most
+/// AFTER_GAME_TRIES times. Nico 2026-12-11: he re-queues straight away, so the old 90 s wait often ran into the next
+/// champ select and the game waited for the one after.
+const AFTER_GAME_STEP: Duration = Duration::from_secs(15);
+const AFTER_GAME_TRIES: u32 = 12;
 /// How far back the first import looks (the client's own list; the old archives cover what's older), then each later one.
 const FIRST_DEPTH: usize = 200;
 const DEPTH: usize = 60;
@@ -249,6 +253,11 @@ fn idle(lcu: &Lcu) -> bool {
     )
 }
 
+const GAME_STARTED: &str = "A game started; your games import after it.";
+fn game_running() -> bool {
+    crate::procs::running("League of Legends.exe")
+}
+
 /// Starts an import unless one is running. Returns what My Stats shows.
 fn start_sync(stats: &Arc<Stats>) -> Value {
     let mut s = stats.state.lock().unwrap();
@@ -315,6 +324,9 @@ fn import(stats: &Stats) -> Result<Value, String> {
     let mut new_games = Vec::new();
     let mut failed = 0;
     for (n, id) in pending.iter().enumerate() {
+        if n % 10 == 9 && game_running() {
+            return Err(GAME_STARTED.into());
+        }
         match lcu.get(&format!("/lol-match-history/v1/games/{id}")) {
             Ok(g) if g["gameId"].as_u64() == Some(*id) => {
                 if let Some(p) = pick(&g, &puuid) {
@@ -336,7 +348,10 @@ fn import(stats: &Stats) -> Result<Value, String> {
     let mut todo: Vec<&mut Value> = games.iter_mut().filter(|g| g.get("killMap").is_none()).collect();
     todo.sort_by_key(|g| std::cmp::Reverse(g["gameCreation"].as_u64().unwrap_or(0)));
     let mut mapped = 0;
-    for g in todo.into_iter().take(TIMELINES_PER_RUN) {
+    for (n, g) in todo.into_iter().take(TIMELINES_PER_RUN).enumerate() {
+        if n % 10 == 9 && game_running() {
+            break;
+        }
         let id = g["gameId"].as_u64().unwrap_or(0);
         match lcu.get(&format!("/lol-match-history/v1/game-timelines/{id}")) {
             Ok(t) if t["frames"].is_array() => {
@@ -353,6 +368,10 @@ fn import(stats: &Stats) -> Result<Value, String> {
         }
     }
     let total = games.len();
+    // Never write the large archive or send games while a game loads: the next import picks them up again.
+    if game_running() {
+        return Err(GAME_STARTED.into());
+    }
     if added > 0 || mapped > 0 || first {
         archive["puuid"] = json!(puuid);
         archive["gameName"] = me["gameName"].clone();
@@ -378,37 +397,63 @@ fn import(stats: &Stats) -> Result<Value, String> {
     Ok(json!({ "added": added, "total": total, "failed": failed, "account": name, "notes": notes }))
 }
 
-/// Imports on start, a minute and a half after each game, and every half hour while the client is open; never in a game.
+/// Imports on start, right after each game (retrying until the game is listed) and every half hour while the client is
+/// open; never in a game or champ select.
 fn watch(stats: Arc<Stats>) {
     thread::spawn(move || {
         thread::sleep(Duration::from_secs(60));
         let mut last: Option<Instant> = None;
-        let mut ended: Option<Instant> = None;
+        // Set when a game ends: the tries left to find it in the match history.
+        let mut after_game: Option<u32> = None;
         let mut in_game = false;
         loop {
-            // One process check a minute while League is closed; the client is asked only when it runs.
-            let playing = crate::procs::running("League of Legends.exe");
-            if playing {
+            // One process check per pass while League is closed; the client is asked only when it runs.
+            if crate::procs::running("League of Legends.exe") {
                 in_game = true;
-            } else {
-                if in_game {
-                    in_game = false;
-                    ended = Some(Instant::now());
-                }
-                let due = last.is_none_or(|t| t.elapsed() >= EVERY) || ended.is_some_and(|t| t.elapsed() >= AFTER_GAME);
-                if due && crate::procs::running("LeagueClientUx.exe") {
-                    if let Some(lcu) = Lcu::find() {
-                        if idle(&lcu) {
-                            let _ = start_sync(&stats);
-                            last = Some(Instant::now());
-                            ended = None;
-                        }
+                thread::sleep(Duration::from_secs(60));
+                continue;
+            }
+            if in_game {
+                in_game = false;
+                after_game = Some(AFTER_GAME_TRIES);
+            }
+            let due = after_game.is_some() || last.is_none_or(|t| t.elapsed() >= EVERY);
+            if due && crate::procs::running("LeagueClientUx.exe") {
+                if let Some(lcu) = Lcu::find() {
+                    if idle(&lcu) {
+                        let added = sync_now(&stats);
+                        last = Some(Instant::now());
+                        after_game = match after_game {
+                            // found it (or a run that found nothing new is not worth repeating outside the game window)
+                            Some(left) if added == Some(0) && left > 1 => Some(left - 1),
+                            _ => None,
+                        };
                     }
                 }
             }
-            thread::sleep(Duration::from_secs(60));
+            thread::sleep(if after_game.is_some() { AFTER_GAME_STEP } else { Duration::from_secs(60) });
         }
     });
+}
+
+/// Runs an import in this thread unless one is running (My Stats' Import button). The games it added, or None.
+fn sync_now(stats: &Arc<Stats>) -> Option<u64> {
+    {
+        let mut s = stats.state.lock().unwrap();
+        if s.running {
+            return None;
+        }
+        *s = SyncState { running: true, ..SyncState::default() };
+    }
+    let out = import(stats);
+    let mut s = stats.state.lock().unwrap();
+    s.running = false;
+    let added = out.as_ref().ok().and_then(|r| r["added"].as_u64());
+    match out {
+        Ok(r) => s.result = Some(r),
+        Err(e) => s.error = Some(e),
+    }
+    added
 }
 
 // ---------- the local address My Stats reads ----------
