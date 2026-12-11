@@ -27,14 +27,22 @@ type RawStyle = {
   cues: string[];
   usual: boolean;
   rare: number[];
+  // combo playstyles (research/augment-pairs): the pair, its synergy beyond the two alone (% value, and its lower
+  // bound), the build's average when only one of the pair shows up, and the share of games offering both
+  combo?: number[];
+  synergy?: number;
+  synergyLow?: number;
+  synergySim?: number;
+  ifOnly?: Record<string, number>;
+  bothOffered?: number;
 };
 type RawChamp = { id: number; role: string; noise: number; usual: { items: number[]; augments: number[]; anvils: string[] }; styles: RawStyle[] };
 
 export type Icon = { id: number; name: string; icon: string | null };
-export type FunStyle = Omit<RawStyle, "items" | "augments" | "verdict"> & { verdict: Verdict; items: Icon[]; augments: Icon[]; label: string };
+export type FunStyle = Omit<RawStyle, "items" | "augments" | "verdict" | "combo"> & { verdict: Verdict; items: Icon[]; augments: Icon[]; label: string; key: string; combo?: Icon[] };
 export type FunChampion = { alias: string; name: string; role: string; styles: FunStyle[] };
 
-export const STYLE_LABEL: Record<string, string> = { ap: "AP", onhit: "On-hit", crit: "Crit", lethality: "Lethality", fighter: "Bruiser", tank: "Tank" };
+export const STYLE_LABEL: Record<string, string> = { ap: "AP", onhit: "On-hit", crit: "Crit", lethality: "Lethality", fighter: "Bruiser", tank: "Tank", combo: "Combo" };
 export const CUE_LABEL: Record<string, string> = {
   tanky: "tanky teams",
   squishy: "squishy teams",
@@ -50,8 +58,21 @@ const itemIcon = (id: number): Icon => ({ id, name: item(id)?.name ?? "", icon: 
 const augIcon = (id: number): Icon => ({ id, name: NAMES[String(id)] ?? "", icon: NAMES[String(id)] ? `/icons/augments/${id}.webp` : null });
 
 function shape(s: RawStyle): FunStyle {
-  return { ...s, verdict: s.verdict as Verdict, label: STYLE_LABEL[s.style] ?? s.style, items: s.items.map(itemIcon), augments: s.augments.map(augIcon) };
+  const combo = s.combo?.map(augIcon);
+  return {
+    ...s,
+    verdict: s.verdict as Verdict,
+    label: STYLE_LABEL[s.style] ?? s.style,
+    key: combo ? `combo-${s.combo!.join("-")}` : s.style,
+    items: s.items.map(itemIcon),
+    augments: s.augments.map(augIcon),
+    combo,
+  };
 }
+
+/** A combo playstyle is shown only when its pair drives it (the same items without the pair score within noise:
+ *  "theme unused") and its best matchups reach the usual build. */
+const showCombo = (s: RawStyle) => !s.flags.includes("theme unused") && s.verdict !== "behind";
 
 let cache: FunChampion[] | null = null;
 function all(): FunChampion[] {
@@ -64,20 +85,25 @@ function all(): FunChampion[] {
       role: c.role,
       // A style whose best build is the champion's usual one isn't a new playstyle; a tank or support search that
       // gave up its job isn't shown either.
-      styles: c.styles.filter((s) => !s.usual && !s.flags.includes("gives up its role job")).map(shape),
+      styles: c.styles.filter((s) => !s.usual && !s.flags.includes("gives up its role job") && (!s.combo || showCombo(s))).map(shape),
     }));
   return cache;
 }
 
-/** A champion's other playstyles for its page, highest ceiling first (empty when none were simulated). */
-export const championPlaystyles = (alias: string): FunStyle[] => all().find((c) => c.alias === alias)?.styles ?? [];
+/** A verdict's label (fun-builds namespace). */
+export const VERDICT_LABEL: Record<Verdict, string> = {
+  "high-ceiling": "High ceiling",
+  close: "Close at its best",
+  behind: "Behind even at its best",
+  tech: "Simulator rates it higher",
+  unrated: "Not compared",
+};
+const VERDICT_RANK: Verdict[] = ["high-ceiling", "close", "tech", "behind", "unrated"];
 
-/** The Tier List's Fun builds: playstyles behind on average whose best matchups reach or beat the usual build. */
-export function funBuilds(): (FunStyle & { alias: string; name: string })[] {
-  return all()
-    .flatMap((c) => c.styles.filter((s) => s.verdict === "high-ceiling" || (s.verdict === "close" && s.best >= 0)).map((s) => ({ ...s, alias: c.alias, name: c.name })))
-    .sort((a, b) => b.best - a.best);
-}
+/** A champion's other playstyles, each a projected build tab on its page (Nico 2026-12-06: fun builds and More
+ *  playstyles moved into the build tabs): highest ceiling first, then the best matchups' gain. */
+export const championPlaystyles = (alias: string): FunStyle[] =>
+  [...(all().find((c) => c.alias === alias)?.styles ?? [])].sort((a, b) => VERDICT_RANK.indexOf(a.verdict) - VERDICT_RANK.indexOf(b.verdict) || b.best - a.best);
 
 /** "+4.9%" / "−15.6%" with a real minus sign. */
 export const signedPct = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}%`;

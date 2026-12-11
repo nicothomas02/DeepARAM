@@ -65,6 +65,14 @@
   onSettings(() => { reduceMotion = readMotion(); });
   /** @template {keyof SimReplayElements} K @param {K} id @returns {SimReplayElements[K]} */
   const $ = (id) => /** @type {SimReplayElements[K]} */ (/** @type {unknown} */ (document.getElementById(id)));
+  // The play button is an icon (2026-12-07): its name and tooltip say what pressing it does.
+  /** @param {boolean} on */
+  function showPlay(on) {
+    const b = $("play");
+    if (on) b.dataset.on = "1"; else delete b.dataset.on;
+    b.setAttribute("aria-label", on ? T("Pause") : T("Play"));
+    b.title = on ? T("Pause") : T("Play");
+  }
 
   // index and traces are null until index.json is in, and champ, trace and fight until the first fight loads
   // (load()); what reads them runs after.
@@ -107,6 +115,10 @@
   let trace = /** @type {SimTrace} */ (/** @type {unknown} */ (null));
   let fight = /** @type {SimFight} */ (/** @type {unknown} */ (null));
   let t = 0, playing = true, speed = 1, lastFrame = 0;
+  // The true 5v5 (?team=N, the Fight tab's 2v2 to 5v5 presets): the fight team.html sent, prepared (prepareTeam).
+  const TEAM = /[?&]team=\d/.test(location.search);
+  /** @type {SimTeamFight | null} */
+  let team = null;
   /** @type {Map<number, {x: number, y: number, hp?: number, wx?: number, wy?: number}>} */
   const shown = new Map(); // enemy uid -> displayed {x, y, hp}
   /** @type {Record<string, SimTrace>} */
@@ -139,6 +151,8 @@
   ]).then((/** @type {[SimIndex, void]} */ [idx]) => {
     index = idx; traces = {};
     for (const c of index.champions) { c.name = NAME("champions", c.id, c.name); byId.set(c.id.toLowerCase(), c); }
+    // The true 5v5 (?team=N) waits for team.html's fight instead of opening a champion's.
+    if (TEAM) { teamReady(); return; }
     const sel = $("champ");
     const list = index.champions.slice().sort((a, b) => a.name.localeCompare(b.name));
     for (const c of list) sel.add(new Option(c.name, c.id));
@@ -199,7 +213,7 @@
     trace = custom[champ.id] || traces[champ.id];
     fight = prepare(trace);
     t = 0; playing = true; shown.clear(); clipState.slot = null;
-    $("play").textContent = T("Pause");
+    showPlay(true);
     // Titles ("the Loose Cannon") are English only, so other languages show the name alone.
     $("title").textContent = champ.name;
     $("total").textContent = fight.duration.toFixed(1);
@@ -1096,20 +1110,14 @@
     g.restore();
   }
 
-  /** @param {number} time @param {number} dt @returns {SimFrameState} */
-  function drawArena(time, dt) {
-    const dpr = resize();
-    // Scale: bigger shapes on narrow screens so portraits stay readable on a phone.
-    const W = arena.width, H = arena.height, u = W / dpr < 600 ? W / 760 : W / 1280;
-    const s = stateAt(time);
-    const world = fight.positional ? worldAt(fight, time, scratch[0]) : null;
-    // view is null exactly when world is (a trace without positions), and only read with it.
-    const view = world ? camera(W, H, world, s.focus, dt, playing ? speed : 1) : /** @type {ReturnType<typeof camera>} */ (/** @type {unknown} */ (null));
-    curView = view;
-    const scr = (/** @type {SimXY} */ p) => view.proj(p);
+  // The ground under the fight: the Howling Abyss itself with the 3D models (drawn under the arena's 2D layer, which
+  // stays clear), otherwise a plain, dark lane. view is null for a trace without positions. Returns whether the map
+  // is drawn.
+  /** @param {SimView | null} view @param {number} W @param {number} H @param {number} dpr @param {number} u */
+  function drawGround(view, W, H, dpr, u) {
+    const g = ctx;
     // Ground: with the 3D models, the Howling Abyss itself (drawn under this layer, which stays clear);
     // otherwise a plain, dark lane, kept quiet so champions and ability effects stand out.
-    const g = ctx;
     g.setTransform(1, 0, 0, 1, 0, 0);
     const M3 = window.Models3D && window.Models3D.ok ? window.Models3D : null;
     // The 3D layers look through the same camera (a trace without positions: the default view).
@@ -1126,14 +1134,14 @@
       if (M3) M3.clearGround();
       g.fillStyle = "#091017"; g.fillRect(0, 0, W, H);
       // The lane's edges run straight across the screen (the camera has no yaw).
-      const top = world ? view.proj({ x: view.cx, y: -LANE }).y : H * 0.18, bottom = world ? view.proj({ x: view.cx, y: LANE }).y : H * 0.92;
+      const top = view ? view.proj({ x: view.cx, y: -LANE }).y : H * 0.18, bottom = view ? view.proj({ x: view.cx, y: LANE }).y : H * 0.92;
       const lane = g.createLinearGradient(0, top, 0, bottom);
       lane.addColorStop(0, "#111b25"); lane.addColorStop(0.5, "#15212c"); lane.addColorStop(1, "#111b25");
       g.fillStyle = lane; g.fillRect(0, top, W, bottom - top);
       // Faint marks across the lane every 250 units scroll with the view, so you can see the fight move.
       g.strokeStyle = "rgba(143,211,255,.045)"; g.lineWidth = 1.5 * u;
       g.beginPath();
-      if (world) {
+      if (view) {
         // Each mark from the lane's far edge to its near edge, through the camera (they lean with the perspective).
         const a = view.unproj(0, top).x, b = view.unproj(W, top).x;
         for (let x = Math.floor(a / 250) * 250; x <= b; x += 250) {
@@ -1145,6 +1153,23 @@
       g.strokeStyle = "rgba(143,211,255,.16)"; g.lineWidth = 2 * u;
       g.beginPath(); g.moveTo(0, top); g.lineTo(W, top); g.moveTo(0, bottom); g.lineTo(W, bottom); g.stroke();
     }
+
+    return onMap;
+  }
+
+  /** @param {number} time @param {number} dt @returns {SimFrameState} */
+  function drawArena(time, dt) {
+    const dpr = resize();
+    // Scale: bigger shapes on narrow screens so portraits stay readable on a phone.
+    const W = arena.width, H = arena.height, u = W / dpr < 600 ? W / 760 : W / 1280;
+    const s = stateAt(time);
+    const world = fight.positional ? worldAt(fight, time, scratch[0]) : null;
+    // view is null exactly when world is (a trace without positions), and only read with it.
+    const view = world ? camera(W, H, world, s.focus, dt, playing ? speed : 1) : /** @type {ReturnType<typeof camera>} */ (/** @type {unknown} */ (null));
+    curView = view;
+    const scr = (/** @type {SimXY} */ p) => view.proj(p);
+    const onMap = drawGround(view, W, H, dpr, u);
+    const g = ctx;
 
     // The fallen stay ~2 s so a 3D model can play its death and fade (a portrait goes after 0.8 s).
     let alive = [...s.enemies.values()].filter((e) => e.died === null || time - e.died < DEAD_FOR);
@@ -1698,13 +1723,16 @@
   // range, else to the target or the spot aimed at); hit: on the target when it lands; area: on the
   // spot aimed at; buff: on the target for as long as your crowd control holds it.
   /** @typedef {typeof import("./effects3d.js").default} Effects */
-  /** @param {SimVfxPart[]} out @param {Effects} FX @param {SimEvCast} c @param {number} time @param {(p: SimXY) => SimXY} scr @param {(uid: number) => SimXY} posOf */
-  function castEffects(out, FX, c, time, scr, posOf) {
+  // who: the caster in a true 5v5 (its champion, abilities, the fight's crowd control and its uid); left out, you.
+  /** @typedef {{id: string, geo: Record<string, SimTraceAbility>, ecc: SimEvEcc[], self: number}} SimCaster */
+  /** @param {SimVfxPart[]} out @param {Effects} FX @param {SimEvCast} c @param {number} time @param {(p: SimXY) => SimXY} scr @param {(uid: number) => SimXY} posOf @param {SimCaster} [who] */
+  function castEffects(out, FX, c, time, scr, posOf, who) {
     const since = time - c.t;
+    const by = who || { id: champ.id, geo: fight.geo, ecc: fight.ecc, self: -1 };
     if (since < 0 || since > 10) return;
-    const roles = FX.roles(champ.id, c.s);
+    const roles = FX.roles(by.id, c.s);
     if (!roles) return;
-    const geo = fight.geo[c.s] || {}, id = champ.id, s = c.s;
+    const geo = by.geo[c.s] || {}, id = by.id, s = c.s;
     const from = scr(/** @type {SimXY} */ (c.from)), target = c.u !== undefined && c.u >= 0 ? posOf(c.u) : null;
     const aim = c.ax !== undefined ? scr({ x: c.ax, y: c.ay }) : target || from;
     const dir = { x: aim.x - from.x, y: aim.y - from.y }, dl = floorDist(from, aim) || 1;
@@ -1715,7 +1743,7 @@
     const end = reach ? along(from, aim, reach) : c.x === "line" || c.x === "single" ? target || aim : null;
     // An effect with its charge-up built in (Lux's R: roles.early seconds) fires as the cast ends.
     const lead = roles.early ? time - c.land + roles.early : null;
-    if (roles.cast) out.push({ champ: id, slot: s, role: "cast", t: lead ?? since, at: from, end, dir, dur: (c.a || 0) + (c.l || 0) + 0.5, h: 0, on: -1 });
+    if (roles.cast) out.push({ champ: id, slot: s, role: "cast", t: lead ?? since, at: from, end, dir, dur: (c.a || 0) + (c.l || 0) + 0.5, h: 0, on: by.self });
     // When the missile reaches the target: a line at its speed, otherwise the flight the trace gives.
     let hitAt = c.land + fl;
     if (roles.missile) {
@@ -1739,7 +1767,7 @@
     if (c.f && target) {
       if (roles.hit) out.push({ champ: id, slot: s, role: "hit", t: time - hitAt, at: target, src: from, dir, dur: 0.6, h: 0, on: c.u });
       if (roles.buff) {
-        const held = fight.ecc.find((e) => e.u === c.u && Math.abs(e.t - hitAt) < 0.4);
+        const held = by.ecc.find((e) => e.u === c.u && Math.abs(e.t - hitAt) < 0.4);
         const hold = held ? held.a - held.t : 1.5;
         out.push({ champ: id, slot: s, role: "buff", t: time - hitAt, at: target, dir, dur: hold, kill: hold, h: 0, on: c.u });
       }
@@ -1814,9 +1842,10 @@
 
   // One of your abilities drawn to scale where it was aimed: a line's path and missile,
   // a circle landing after its missile flies, a cone, or a ring around you.
-  /** @param {CanvasRenderingContext2D} g @param {SimEvCast} c @param {number} time @param {string} col @param {(p: SimXY) => SimXY} scr @param {number} u */
-  function drawShape(g, c, time, col, scr, u) {
-    const geo = fight.geo[c.s] || {};
+  // geoBy and id: the caster's abilities and champion in a true 5v5 (left out, yours).
+  /** @param {CanvasRenderingContext2D} g @param {SimEvCast} c @param {number} time @param {string} col @param {(p: SimXY) => SimXY} scr @param {number} u @param {Record<string, SimTraceAbility>} [geoBy] @param {string} [id] */
+  function drawShape(g, c, time, col, scr, u, geoBy, id) {
+    const geo = (geoBy || fight.geo)[c.s] || {};
     const cf = /** @type {SimXY} */ (c.from);  // drawn only on positional traces, where every cast has one
     const from = scr(cf), aim = scr({ x: c.ax, y: c.ay });
     const fl = c.fl || 0, since = time - c.land, hitAge = since - fl;
@@ -1835,7 +1864,7 @@
       let reach = geo.speed > 0 ? (geo.range || wl) / wl : 1;
       let span = geo.speed > 0 ? (geo.range || wl) / geo.speed : fl > 0 ? fl * 1.25 : 0.15;
       // One that stops on the first champion it hits ends at the target (its flight there is fl).
-      const stop = stopsOnHit[String(champ.id).toLowerCase()];
+      const stop = stopsOnHit[String(id || champ.id).toLowerCase()];
       if (c.f && fl > 0 && geo.speed > 0 && stop && stop.includes(c.s)) { reach = Math.min(reach, (fl * geo.speed) / wl); span = fl; }
       const p = reach * Math.min(1, since / span), fade = since > span ? 1 - (since - span) / 0.3 : 1;
       if (fade > 0) {
@@ -1938,21 +1967,23 @@
   const track = $("track"), tc = $("trackCanvas"), tg = /** @type {CanvasRenderingContext2D} */ (tc.getContext("2d"));
   // The track is drawn once into a spare canvas (again when the fight, size or quality changes);
   // each frame only copies it and adds the playhead.
-  /** @type {HTMLCanvasElement & {fight?: SimFight}} */
+  /** @type {HTMLCanvasElement & {fight?: SimFight | SimTeamFight}} */
   const trackCache = document.createElement("canvas");
   const tcg = /** @type {CanvasRenderingContext2D} */ (trackCache.getContext("2d"));
   let trackKey = "";
   function drawTrack() {
-    if (!fight) return;
+    const cur = team || fight;
+    if (!cur) return;
     const dpr = pixelRatio();
     const w = Math.round(track.clientWidth * dpr), h = Math.round(track.clientHeight * dpr);
     if (!w || !h) return; // hidden (another Simulator tab is open): nothing to draw until it shows
     if (tc.width !== w || tc.height !== h) { tc.width = w; tc.height = h; }
     const key = w + "x" + h;
-    if (trackKey === key && trackCache.fight === fight) return;
-    trackKey = key; trackCache.fight = fight;
+    if (trackKey === key && trackCache.fight === cur) return;
+    trackKey = key; trackCache.fight = cur;
     trackCache.width = w; trackCache.height = h;
     const tg = tcg;
+    if (team) { teamTrack(tg, team, w, h, dpr); return; }
     const W = w, H = h, X = (/** @type {number} */ s) => (s / fight.duration) * W;
     tg.clearRect(0, 0, W, H);
     tg.fillStyle = "#14171b"; tg.fillRect(0, 0, W, H);
@@ -1975,7 +2006,7 @@
   function drawPlayhead() {
     drawTrack();
     if (!trackCache.width || !trackCache.height || !tc.width || !tc.height) return;
-    const W = tc.width, H = tc.height, x = (t / fight.duration) * W;
+    const W = tc.width, H = tc.height, x = (t / (team || fight).duration) * W;
     tg.drawImage(trackCache, 0, 0);
     tg.fillStyle = "rgba(10,16,23,.45)"; tg.fillRect(x, 0, W - x, H);
     tg.fillStyle = "#ededed"; tg.fillRect(x - 1, 0, 3, H);
@@ -1983,7 +2014,8 @@
   /** @param {PointerEvent} ev */
   function seek(ev) {
     const r = track.getBoundingClientRect();
-    t = Math.max(0, Math.min(fight.duration, ((ev.clientX - r.left) / r.width) * fight.duration));
+    const length = (team || fight).duration;
+    t = Math.max(0, Math.min(length, ((ev.clientX - r.left) / r.width) * length));
     shown.clear();
   }
   let dragging = false;
@@ -1992,6 +2024,12 @@
   track.addEventListener("pointerup", () => { dragging = false; });
 
   // ---------- 3D models ----------
+  // Starts loading every champion's model (and drops the last fight's).
+  function teamModels() {
+    const M = window.Models3D;
+    if (!FULL || !M || !M.ok || !team) return;
+    M.setFight(team.units[0].champ, team.units.slice(1).map((x) => x.champ)).catch(() => {});
+  }
   // The 3D map (4.5 MB) is left out on auto for touch screens (phone data and battery).
   const mapOff = qualitySetting === "auto" && !!window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
   let modelMode = false;
@@ -2001,7 +2039,8 @@
     // The 3D map waits until a step above the lowest draws it (mapOff: never on auto on touch screens).
     if (!M || M.arena || !M.attach($("arena3d"), !antialias(), $("arenaMap"), lowQuality() || mapOff)) return;
     M.setDetail(antialias(), quality().fx);
-    if (champ) setupModels();
+    if (team) teamModels();
+    else if (champ) setupModels();
   }
   window.addEventListener("models3d-ready", attachModels);
   attachModels();
@@ -2273,7 +2312,7 @@
     if (!soundOn) for (const a of voices) a.pause();
     syncAmbience();
     const b = $("sound");
-    b.textContent = soundOn ? T("Sound on") : T("Sound off");
+    b.title = soundOn ? T("Sound on") : T("Sound off");
     b.setAttribute("aria-pressed", String(soundOn));
   }
   for (const type of ["pointerdown", "keydown"])
@@ -2425,16 +2464,46 @@
       [T("Time alive"), T("{n} s", { n: (sm.time_alive || 0).toFixed(1) })],
       [T("Kills / min"), sm.kills_per_minute.toFixed(1)],
       [T("This fight"), T("{n} s", { n: f.duration.toFixed(1) })],
-      [f.team.length === 1 ? T("Enemy") : T("Enemies"), f.team.map((id) => NAME("champions", id, (byId.get(id.toLowerCase()) || { name: id }).name)).join(", ")],
+      [f.team.length === 1 ? T("Enemy") : T("Enemies"), f.team.length === 1 ? enemyName(f.team[0]) : T("vs {n} champions", { n: f.team.length })],
     ];
     const box = $("stats"); box.textContent = "";
     for (const [k, v] of st) {
       const d = document.createElement("div");
       const s = document.createElement("small"); s.textContent = k;
       const bb = document.createElement("b"); bb.textContent = v;
-      if (k === "Enemy team") { bb.style.fontSize = "13px"; d.style.gridColumn = "1 / -1"; }
       d.append(s, bb); box.append(d);
     }
+    // Many enemies: a strip of their icons (name on hover, in the label for screen readers) that folds after one row,
+    // instead of a comma-separated wall of ~40 names (round 3 sweep, 2026-12-07).
+    if (f.team.length > 1) box.append(enemyStrip(f.team));
+  }
+  /** @param {string} id */
+  function enemyName(id) { return NAME("champions", id, (byId.get(String(id).toLowerCase()) || { name: id }).name); }
+  /** @param {string[]} team */
+  function enemyStrip(team) {
+    const wrap = document.createElement("div"); wrap.className = "enemy-strip";
+    const list = document.createElement("ul"); list.className = "enemy-icons";
+    list.setAttribute("aria-label", team.map(enemyName).join(", "));
+    for (const id of team) {
+      const li = document.createElement("li");
+      const c = document.createElement("canvas"); c.width = 48; c.height = 48;
+      c.title = enemyName(id); c.setAttribute("role", "img"); c.setAttribute("aria-label", c.title);
+      paintIcon(c, iconRow(id), 0, 48);
+      li.append(c); list.append(li);
+    }
+    wrap.append(list);
+    const more = document.createElement("button");
+    more.type = "button"; more.className = "enemy-more"; more.setAttribute("aria-expanded", "false");
+    more.textContent = T("Show all"); more.hidden = true;
+    more.addEventListener("click", () => {
+      const open = wrap.classList.toggle("open");
+      more.setAttribute("aria-expanded", String(open));
+      more.textContent = open ? T("Show less") : T("Show all");
+    });
+    wrap.append(more);
+    // The toggle only when the icons need a second row.
+    requestAnimationFrame(() => { more.hidden = list.scrollHeight <= list.clientHeight + 2; });
+    return wrap;
   }
   /** @param {SimFrameState} s */
   function renderBars(s) {
@@ -2466,6 +2535,828 @@
     try { if (window.parent !== window) window.parent.postMessage({ type: "deeparam-haptic", kind }, location.origin); } catch {}
   }
 
+  // ---------- the true 5v5 (?team=N) ----------
+  // The Fight tab's 2v2, 3v3 and 5v5 presets run team.html (on the same page) with the engine's true 5v5 (--team5),
+  // which sends its traced fight here ("deeparam-team-trace" messages): one shared fight in which every champion's
+  // kit acts (README.md "True 5v5"). Every champion is drawn alike at the positions the engine recorded, your team
+  // in blue and the enemies in red: models, ability effects and shapes, attacks, Health and shields, crowd control,
+  // numbers and kills. Summoner spells aren't simulated, so none show. The 1v1 replay keeps its own path above.
+  /** @type {SimTeamTrace | null} */
+  let teamPending = null;
+  let teamBooted = false;
+  /** Your team, then the enemies: the feet ring, its soft glow (r,g,b) and the Health bar. */
+  const SIDE_LOOK = [
+    { ring: "#8fd3ff", soft: "143,211,255", bar: "#5fd38a" },
+    { ring: "#f0605a", soft: "240,96,90", bar: "#f0605a" },
+  ];
+  /** A message to the page's other frames (team.html), when this page is embedded on the same origin. @param {unknown} msg */
+  function toSiblings(msg) {
+    if (window.parent === window) return;
+    try {
+      const frames = window.parent.frames;
+      for (let i = 0; i < frames.length; i++) if (frames[i] !== window) frames[i].postMessage(msg, location.origin);
+    } catch (e) { /* not same-origin */ }
+  }
+  if (TEAM) {
+    document.documentElement.classList.add("team-mode");
+    window.addEventListener("message", (e) => {
+      if (e.origin !== location.origin || !e.data) return;
+      // team.html's engine is running: draw less meanwhile, as while sim-panel.js runs (simBusy).
+      if (e.data.type === "deeparam-team-busy") {
+        if (e.data.on) document.documentElement.dataset.simBusy = "1";
+        else delete document.documentElement.dataset.simBusy;
+      }
+      if (e.data.type !== "deeparam-team-trace" || typeof e.data.trace !== "string") return;
+      /** @type {SimTeamTrace | null} */
+      let tr = null;
+      try { tr = JSON.parse(e.data.trace); } catch (x) { return; }
+      if (!tr || tr.mode !== "team5" || !Array.isArray(tr.units) || !Array.isArray(tr.events)) return;
+      if (teamBooted) loadTeam(tr); else teamPending = tr;
+    });
+  }
+  // index.json is in (names, icons): show the fight that came meanwhile, else ask team.html for the one it has
+  // (this page can load after it ran one, and loads again when Performance mode switches).
+  function teamReady() {
+    teamBooted = true;
+    $("title").textContent = T("Teamfight");
+    $("state").textContent = T("Simulating the teamfight…");
+    if (teamPending) { loadTeam(teamPending); teamPending = null; }
+    toSiblings({ type: "deeparam-team-ready" });
+  }
+  /** @param {SimTeamTrace} tr */
+  function loadTeam(tr) {
+    const tf = prepareTeam(tr);
+    team = tf;
+    tacc = null;
+    t = 0; playing = true; shown.clear(); cam.x = null;
+    showPlay(true);
+    const n = [0, 1].map((side) => tf.units.filter((x) => x.side === side).length);
+    $("title").textContent = n[0] + "v" + n[1];
+    $("total").textContent = tf.duration.toFixed(1);
+    $("state").textContent = "";
+    const bars = $("bars");
+    bars.replaceChildren(); bars.drawn = null;
+    teamModels();
+    trackKey = "";
+    drawTrack();
+    if (!started) { started = true; loadedAt = performance.now(); requestAnimationFrame(frame); }
+  }
+  // How long a dash takes on screen (s) and how far apart units sit (draw only).
+  const TEAM_DASH = 0.2, TEAM_JITTER = 34;
+  // Replays a dash or blink on a unit's track P. The engine moves the caster at once when the cast lands and writes a
+  // "pos" there; on screen the unit slides from where it stood to that spot over the `dur` seconds before the landing
+  // (cast at `t`, landing at `land`), or after it when the windup is too short. A blink (`dur` 0) jumps. `used` holds
+  // the landings already placed, so two moves landing together (a dash, then an instant one) play one after the other.
+  /** @param {SimTrackPoint[]} P @param {number} t @param {number} land @param {number} dur @param {Set<SimTrackPoint>} used */
+  function teamDash(P, t, land, dur, used) {
+    let i = 0;
+    // Trace times are rounded to the millisecond.
+    while (i < P.length && P[i].t < land - 0.003) i++;
+    if (i >= P.length || P[i].t - land > 0.003) return;
+    const at = P[i].t;
+    let j = i;
+    while (j + 1 < P.length && P[j + 1].t - at < 1e-6) j++;
+    let from = i > 0 ? P[i - 1] : null;
+    for (let q = i; q <= j; q++) if (used.has(P[q])) from = P[q];
+    if (!from) return;
+    let n = -1;
+    for (let q = i; q <= j && n < 0; q++) if (!used.has(P[q]) && Math.hypot(P[q].x - from.x, P[q].y - from.y) >= 40) n = q;
+    if (n < 0) return;
+    const to = P[n], d = Math.max(dur, 0.001), end = { t: at, x: to.x, y: to.y };
+    let start = Math.max(t, at - d), h = i;
+    while (h > 0 && P[h - 1].t > start) {
+      if (used.has(P[h - 1])) { from = P[h - 1]; start = from.t; break; }
+      h--;
+    }
+    if (from.t >= at || (dur > 0 && at - start < d / 2)) {
+      // Too little windup to slide into the landing: slide out of it instead.
+      let k = n + 1;
+      while (k < P.length && P[k].t <= at + d) k++;
+      end.t = at + d;
+      P.splice(i, k - i, { t: at, x: from.x, y: from.y }, end);
+    } else P.splice(h, n - h + 1, { t: start, x: from.x, y: from.y }, end);
+    used.add(end);
+  }
+  // A unit's owner: summons are 1000 + 100 x their owner's uid + n.
+  const ownerOf = (/** @type {number} */ uid) => (uid >= 1000 ? Math.floor((uid - 1000) / 100) : uid);
+  // Where a track of position samples is at `time` (between samples, in a straight line).
+  /** @param {SimTrackPoint[]} P @param {number} time @returns {SimXY | null} */
+  function trackAt(P, time) {
+    if (!P.length) return null;
+    let lo = 0, hi = P.length - 1;
+    if (time <= P[0].t) return P[0];
+    if (time >= P[hi].t) return P[hi];
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (P[mid].t <= time) lo = mid; else hi = mid; }
+    const a = P[lo], b = P[hi], k = (time - a.t) / Math.max(1e-6, b.t - a.t);
+    return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k };
+  }
+
+  // Sorts the shared trace into per-unit lookups, as prepare() does for one champion's fight.
+  /** @param {SimTeamTrace} tr @returns {SimTeamFight} */
+  function prepareTeam(tr) {
+    /** @type {Map<number, SimTeamUnit>} */
+    const byUid = new Map();
+    const units = tr.units.map((x) => {
+      /** @type {Record<string, SimTraceAbility>} */
+      const geo = {};
+      for (const a of x.abilities || []) geo[a.slot] = a;
+      /** @type {SimTeamUnit} */
+      const unit = { uid: x.uid, side: x.side === "enemy" ? 1 : 0, champ: x.champion, name: NAME("champions", x.champion, x.name),
+        ranged: !!x.ranged, maxHp: x.max_hp, geo, totals: x.totals, pos: [], died: null, casts: [], attacks: [], focus: [], toggles: [] };
+      byUid.set(x.uid, unit);
+      return unit;
+    });
+    /** @type {SimTeamFight} */
+    const f = { duration: tr.fight.duration, winner: tr.fight.winner, units, byUid, events: tr.events, casts: [], attacks: [], numbers: [],
+      heals: [], shields: [], ecc: [], kills: [], procs: [], veils: [], summons: [], sattacks: [] };
+    /** @type {Map<number, SimTeamSummon>} */
+    const open = new Map();
+    /** @type {(SimNumber & {o: number}) | null} */
+    let lastNum = null;
+    for (const ev of tr.events) {
+      const o = ev.o === undefined ? -1 : ev.o, me = byUid.get(o);
+      const e = /** @type {SimEvent} */ (ev);
+      switch (e.k) {
+        case "pos":
+          for (let i = 0; i + 2 < e.p.length; i += 3) {
+            const at = { t: e.t, x: e.p[i + 1], y: e.p[i + 2] }, un = byUid.get(e.p[i]);
+            if (un) un.pos.push(at);
+            else { const q = open.get(e.p[i]); if (q) q.pos.push(at); }
+          }
+          break;
+        case "cast": if (me) { const c = /** @type {SimTeamCast} */ (ev); f.casts.push(c); me.casts.push(c); } break;
+        case "attack": if (me) { const a = /** @type {SimTeamAttack} */ (ev); f.attacks.push(a); me.attacks.push(a); } break;
+        case "focus": if (me) me.focus.push({ t: e.t, u: e.u }); break;
+        case "toggle": if (me) me.toggles.push(e); break;
+        case "proc": if (me) f.procs.push(/** @type {SimEvProc & {o: number}} */ (ev)); break;
+        case "ecc": f.ecc.push(/** @type {SimEvEcc & {o: number}} */ (ev)); break;
+        case "kill": f.kills.push(/** @type {SimEvKill & {o: number}} */ (ev)); break;
+        case "death": if (me && me.died === null) me.died = e.t; break;
+        case "heal": {
+          // Healing on a champion pops up as one number per half second.
+          let last = null;
+          for (let i = f.heals.length - 1; i >= 0 && !last; i--) if (f.heals[i].u === o) last = f.heals[i];
+          if (last && e.t - last.t < 0.5) last.a += e.a || 0; else if (me) f.heals.push({ t: e.t, u: o, a: e.a || 0 });
+          break;
+        }
+        case "shield": if (me) f.shields.push({ t: e.t, u: o, a: e.a, l: e.l || 1 }); break;
+        case "veil": f.veils.push({ u: e.u === undefined ? o : e.u, x: e.x, t: e.t, a: e.a }); break;
+        case "unveil": {
+          const u = e.u === undefined ? o : e.u;
+          for (const v of f.veils) if (v.u === u && (v.x === "invisible" || v.x === "camouflage") && v.t <= e.t && e.t < v.a) v.a = e.t;
+          break;
+        }
+        case "summon": {
+          /** @type {SimTeamSummon} */
+          const q = { u: e.u, o, x: e.x, t: e.t, end: e.a !== undefined && e.a > 0 ? e.t + e.a : Infinity, at: { x: e.ax, y: e.ay }, pos: [] };
+          f.summons.push(q); open.set(e.u, q);
+          break;
+        }
+        case "unsummon": for (const q of f.summons) if (q.u === e.u && q.t <= e.t) q.end = Math.min(q.end, e.t); break;
+        case "sattack": f.sattacks.push(e); break;
+        case "damage": {
+          if (!byUid.has(e.u)) break;
+          // Ticks landing together on one champion merge, so numbers stay readable.
+          if (lastNum && lastNum.u === e.u && lastNum.x === e.x && lastNum.o === o && e.t - lastNum.t < 0.12) lastNum.a += e.a || 0;
+          else { lastNum = { t: e.t, u: e.u, x: e.x, a: e.a || 0, src: e.src, o }; f.numbers.push(lastNum); }
+          break;
+        }
+      }
+    }
+    // The fallen as the fight's own list says, for a champion whose death event is missing.
+    for (const d of tr.fight.deaths || []) { const un = byUid.get(d.u); if (un && un.died === null) un.died = d.t; }
+    for (const un of units) {
+      // Dashes and blinks (draw only): the engine moves the caster at once and writes a "pos" where it lands.
+      /** @type {Set<SimTrackPoint>} */
+      const used = new Set();
+      for (const c of un.casts) { const g = un.geo[c.s]; if (g && g.move) teamDash(un.pos, c.t, c.t + (c.a || 0), g.move === "dash" ? TEAM_DASH : 0, used); }
+      // A small fixed offset per unit (draw only), so champions pressed to the same lane edge don't stack.
+      const jx = TEAM_JITTER * Math.cos(un.uid * 2.39996), jy = TEAM_JITTER * Math.sin(un.uid * 2.39996);
+      for (const q of un.pos) {
+        q.x += jx;
+        const y = q.y + jy, edge = Math.sign(q.y || 1) * LANE;
+        q.y = Math.abs(y) > LANE ? 2 * edge - y : y;
+      }
+    }
+    for (const un of units) {
+      // Each slot's next cast, when it lands and which cast of the slot it is (castWindow, the cooldown-free poses).
+      /** @type {Record<string, SimTeamCast[]>} */
+      const bySlot = {};
+      for (const c of un.casts) (bySlot[c.s] = bySlot[c.s] || []).push(c);
+      for (const list of Object.values(bySlot))
+        list.forEach((c, i) => { c.next = i + 1 < list.length ? list[i + 1].t : f.duration; c.land = c.t + (c.a || 0); c.n = i; });
+      for (const c of un.casts) {
+        c.from = trackAt(un.pos, c.land) || { x: 0, y: 0 };
+        const g = un.geo[c.s];
+        if (c.x === "line" && g && g.speed > 0 && c.ax !== undefined)
+          c.life = Math.max(0.6, (g.range || Math.hypot(c.ax - c.from.x, c.ay - c.from.y)) / g.speed + 0.3 - (c.fl || 0));
+      }
+      // A ranged attack's missile flies distance / speed and lands as the hit does.
+      for (const a of un.attacks) {
+        let fly = 0;
+        if (un.ranged) {
+          const p = trackAt(un.pos, a.t), q = byUid.get(a.u), qp = q ? trackAt(q.pos, a.t) : null;
+          fly = p && qp ? Math.min(0.6, Math.max(0.05, Math.hypot(qp.x - p.x, qp.y - p.y) / ATTACK_MISSILE)) : 0.18;
+        }
+        a.fly = fly;
+        a.start = a.t - fly - (a.a || 0.3);
+      }
+      un.attacks.forEach((a, i) => { a.n = i; a.span = i + 1 < un.attacks.length ? un.attacks[i + 1].start - a.start : Infinity; });
+    }
+    // Numbers on one champion close together stack upward and fly off to alternate sides; crits are tagged.
+    /** @type {Map<number, SimNumber>} */
+    const recent = new Map();
+    for (const n of f.numbers) {
+      const prev = recent.get(n.u);
+      n.fan = prev && n.t - prev.t < 0.25 ? (/** @type {number} */ (prev.fan) + 1) % 4 : 0;
+      n.side = prev ? -(/** @type {number} */ (prev.side)) : 1;
+      recent.set(n.u, n);
+    }
+    for (const a of f.attacks) if (a.f) {
+      const n = f.numbers.find((x) => x.u === a.u && x.o === a.o && Math.abs(x.t - a.t) < 1e-6 && x.src === 0);
+      if (n) n.crit = true;
+    }
+    return f;
+  }
+
+  // Everyone's Health, shields and damage so far at `time`, kept between frames like stateAt's totals.
+  /** @type {(SimTeamState & {fight: SimTeamFight, time: number, i: number}) | null} */
+  let tacc = null;
+  /** @param {SimTeamFight} tf @param {number} time @returns {SimTeamState} */
+  function teamStateAt(tf, time) {
+    if (!tacc || tacc.fight !== tf || time < tacc.time) {
+      tacc = { fight: tf, time: 0, i: 0, hp: new Map(), sh: new Map(), dealt: new Map(), kills: [0, 0], damage: [0, 0] };
+      for (const un of tf.units) { tacc.hp.set(un.uid, un.maxHp); tacc.sh.set(un.uid, 0); tacc.dealt.set(un.uid, 0); }
+    }
+    const A = tacc, ev = tf.events;
+    for (; A.i < ev.length; A.i++) {
+      const e = ev[A.i];
+      if (e.t > time) break;
+      const o = e.o === undefined ? -1 : e.o;
+      if (e.k === "self" || e.k === "death") { if (A.hp.has(o)) { A.hp.set(o, e.hp); A.sh.set(o, e.sh || 0); } }
+      else if (e.k === "damage") {
+        if (A.hp.has(e.u)) A.hp.set(e.u, e.hp);
+        const by = tf.byUid.get(ownerOf(o));
+        if (by) { A.dealt.set(by.uid, (A.dealt.get(by.uid) || 0) + (e.a || 0)); A.damage[by.side] += e.a || 0; }
+      } else if (e.k === "kill") {
+        const un = tf.byUid.get(e.u);
+        if (un) { A.hp.set(un.uid, 0); A.kills[1 - un.side]++; }
+      }
+    }
+    A.time = time;
+    return A;
+  }
+  // A unit's shield now: the last sample's, unless every shield on it has run out since.
+  /** @param {SimTeamFight} tf @param {SimTeamState} s @param {number} uid @param {number} time */
+  function teamShield(tf, s, uid, time) {
+    const sh = s.sh.get(uid) || 0;
+    return sh > 0 && tf.shields.some((q) => q.u === uid && q.t <= time && time < q.t + q.l) ? sh : 0;
+  }
+  // The crowd control holding a champion at `time` (the one that ends last).
+  /** @param {SimTeamFight} tf @param {number} uid @param {number} time */
+  function teamCc(tf, uid, time) {
+    /** @type {SimEvEcc | null} */
+    let best = null;
+    for (const c of tf.ecc) {
+      if (c.t > time) break;
+      if (c.u === uid && time < c.a && (!best || c.a > best.a)) best = c;
+    }
+    return best;
+  }
+  // The state a champion is in (stasis, untargetable, stealth...), strongest first.
+  /** @param {SimTeamFight} tf @param {number} uid @param {number} time @returns {string | null} */
+  function teamVeil(tf, uid, time) {
+    let best = null;
+    for (const v of tf.veils) {
+      if (v.t > time) break;
+      if (v.u === uid && time < v.a && (best === null || VEIL_RANK.indexOf(v.x) < VEIL_RANK.indexOf(best))) best = v.x;
+    }
+    return best;
+  }
+  // Which animation a champion plays at `time`, from its own casts, attacks, crowd control and kills (as myAnim).
+  /** @param {SimTeamFight} tf @param {SimTeamUnit} un @param {number} time @returns {SimAnim} */
+  function teamAnim(tf, un, time) {
+    if (un.died !== null && time >= un.died) return { role: "death", t: time - un.died, loop: false };
+    const key = "u" + un.uid;
+    /** @type {SimTeamCast | null} */
+    let cast = null;
+    for (const c of un.casts) { if (c.t > time) break; cast = c; }
+    if (cast && time - cast.t < castWindow(key, cast))
+      return { role: cast.s, t: time - cast.t, loop: false, n: cast.n, free: time - cast.t > (cast.a || 0.25) + (cast.l || 0) + 0.1 };
+    const held = teamCc(tf, un.uid, time);
+    const pose = held && ccPose(held.x, time - held.t, held.a - held.t);
+    if (pose) return pose;
+    /** @type {SimTeamAttack | null} */
+    let atk = null;
+    for (const a of un.attacks) { if (a.start > time) break; atk = a; }
+    if (atk) {
+      const role = atk.f ? "crit" : "attack", age = time - atk.start;
+      const M = window.Models3D && window.Models3D.ok ? window.Models3D : null;
+      const len = (M && M.castLength(key, role, atk.n)) || (atk.a || 0.3) + 0.45;
+      const fit = Math.min(len, atk.span);
+      if (age < fit) return { role, t: age * (len / fit), loop: false, n: atk.n, free: age > (atk.a || 0.3) + atk.fly + 0.1 };
+    }
+    // A takedown: a laugh, taunt or joke (in turn) after the target falls.
+    let kn = 0;
+    /** @type {SimEvKill | null} */
+    let kill = null;
+    for (const k of tf.kills) { if (k.t > time) break; if (k.o === un.uid) { kill = k; kn++; } }
+    if (kill && time - kill.t > CHEER_DELAY && time - kill.t < CHEER_DELAY + CHEER_FOR)
+      return { role: CHEERS[(kn - 1) % CHEERS.length], t: time - kill.t - CHEER_DELAY, loop: false, free: true };
+    return { role: "idle", t: time + un.uid * 0.7, loop: true, base: true };
+  }
+  // The camera: the game's own zoom, on everyone standing when they all fit, else on the middle of the crowd.
+  /** @param {number} W @param {number} H @param {SimXY[]} pts @param {number} dt @param {number} rate */
+  function teamCamera(W, H, pts, dt, rate) {
+    /** @type {SimCamView} */
+    const v = { x: 0, y: 0, d: GCAM.zoomDefault, W, H };
+    let want = { x: 650, y: 0 };
+    if (pts.length) {
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, sx = 0, sy = 0;
+      for (const p of pts) { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); sx += p.x; sy += p.y; }
+      const clampY = (/** @type {number} */ y) => Math.max(-LANE / 2, Math.min(LANE / 2, y));
+      want = { x: (x0 + x1) / 2, y: clampY((y0 + y1) / 2) };
+      v.x = want.x; v.y = want.y;
+      const whole = fits(v, pts);
+      camFit.all++; if (whole) camFit.fit++;
+      if (!whole) want = { x: sx / pts.length, y: clampY(sy / pts.length) };
+    }
+    if (cam.x === null || dt <= 0 || dt > 0.5) { cam.x = want.x; cam.y = want.y; }
+    else {
+      const k = 1 - Math.exp(-dt * (rate || 1) * 3);
+      cam.x += (want.x - cam.x) * k; cam.y += (want.y - cam.y) * k;
+    }
+    v.x = cam.x; v.y = cam.y;
+    cam.d = v.d;
+    return makeView(v);
+  }
+
+  // One frame of the true 5v5: the clock, the casts' and deaths' sounds, the arena, the track and the bars.
+  /** @param {number} dt */
+  function teamFrame(dt) {
+    const tf = /** @type {SimTeamFight} */ (team);
+    const before = t;
+    if (playing && !dragging) {
+      t = Math.min(tf.duration, t + dt * speed);
+      if (t >= tf.duration) {
+        playing = false; showPlay(false);
+        if (before < tf.duration) {
+          if (tf.winner === "ally") haptic("win");
+          if (mapSounds && tf.winner !== "none") announce(tf.winner === "ally" ? "victory" : "defeat");
+        }
+      }
+      const champOf = (/** @type {number} */ uid) => { const un = tf.byUid.get(uid); return un ? byId.get(un.champ.toLowerCase()) : undefined; };
+      // Your champion's casts loudest, everyone else's softer.
+      for (const c of tf.casts) if (c.t > before && c.t <= t) playSound(champOf(c.o), c.s, c.o === 0 ? 0.8 : 0.35);
+      for (const k of tf.kills) if (k.t > before && k.t <= t) {
+        playSound(champOf(k.u), "D", 0.6);
+        if (mapSounds) playMapSound((mapSounds.clips || {}).kill, 0.4);
+      }
+    }
+    syncAmbience();
+    const s = drawTeam(tf, t, reduceMotion ? 0 : dt);
+    drawPlayhead();
+    renderTeamBars(tf, s);
+    $("now").textContent = t.toFixed(1);
+  }
+
+  /** @param {SimTeamFight} tf @param {number} time @param {number} dt @returns {SimTeamState} */
+  function drawTeam(tf, time, dt) {
+    const dpr = resize();
+    const W = arena.width, H = arena.height, u = W / dpr < 600 ? W / 760 : W / 1280;
+    const s = teamStateAt(tf, time);
+    // Everyone on the map: the standing, and the fallen for a moment (a model plays its death and fades).
+    /** @type {Map<number, SimXY>} */
+    const at = new Map();
+    for (const un of tf.units) { const p = trackAt(un.pos, time); if (p) at.set(un.uid, p); }
+    const up = (/** @type {SimTeamUnit} */ un) => un.died === null || time < un.died;
+    const shownUnits = tf.units.filter((un) => at.has(un.uid) && (un.died === null || time < un.died + DEAD_FOR));
+    const standing = shownUnits.filter(up);
+    const view = teamCamera(W, H, standing.map((un) => /** @type {SimXY} */ (at.get(un.uid))), dt, playing ? speed : 1);
+    curView = view;
+    const scr = (/** @type {SimXY} */ p) => view.proj(p);
+    const onMap = drawGround(view, W, H, dpr, u);
+    const g = ctx;
+    /** @type {Map<number, SimXY>} */
+    const sp = new Map();
+    for (const [uid, p] of at) sp.set(uid, scr(p));
+    // Summons out now: where the owner's positions put them (else where they were summoned); Viego's souls drift
+    // into him.
+    /** @type {{q: SimTeamSummon, p: SimXY, role: string, t: number, alpha: number}[]} */
+    const summons = [];
+    for (const q of tf.summons) {
+      const soul = q.x === "viegosoul", end = soul ? q.t + SOUL_FOR : Math.min(q.end, tf.duration);
+      if (time < q.t || time > end + (soul ? 0 : SUMMON_FADE)) continue;
+      let p = scr(trackAt(q.pos, time) || q.at), role = "idle", age = time - q.t, alpha = 1;
+      if (soul) {
+        const k = Math.max(0, Math.min(1, (age - 0.4) / 0.5)), to = sp.get(q.o);
+        if (to) p = { x: p.x + (to.x - p.x) * k, y: p.y + (to.y - p.y) * k };
+        role = "respawn"; alpha = 1 - k;
+      } else if (time > end) { role = "death"; age = time - end; alpha = Math.max(0, 1 - age / SUMMON_FADE); }
+      else if (age < SUMMON_ENTER) role = "respawn";
+      else {
+        /** @type {SimEvSattack | null} */
+        let hit = null;
+        for (const a of tf.sattacks) { if (a.t > time) break; if (a.by === q.u) hit = a; }
+        if (hit && time - hit.t < 0.6) { role = "attack"; age = time - hit.t; }
+      }
+      sp.set(q.u, p);
+      summons.push({ q, p, role, t: age, alpha });
+    }
+    const posOf = (/** @type {number} */ uid) => sp.get(uid) || { x: W / 2, y: H / 2 };
+    const r = 30 * u;  // portrait radius (Performance mode)
+    const M = window.Models3D && window.Models3D.ok ? window.Models3D : null;
+    const FX = M && M.effects;
+    /** @type {SimVfxPart[]} */
+    const fx = [];
+    if (onMap && FX && FX.has("map", "Relic"))
+      for (const p of RELICS) fx.push({ champ: "map", slot: "Relic", role: "area", t: 3 + time, at: scr(p), dur: 1e6, h: 0 });
+
+    // Toggles: a slowly turning ring around the champion while switched on.
+    for (const un of standing) {
+      /** @type {SimEvToggle | null} */
+      let on = null;
+      for (const e of un.toggles) { if (e.t > time) break; on = e.f ? e : null; }
+      if (!on) continue;
+      const p = posOf(un.uid), rad = Math.max(20 * u, (on.a || 300) * kAt(p)), col = SLOT_COLORS[on.s] || "#fff";
+      g.save();
+      g.strokeStyle = col; g.globalAlpha = 0.5; g.lineWidth = 2.5 * u; g.setLineDash([10 * u, 8 * u]); g.lineDashOffset = -time * 30 * u;
+      g.beginPath(); g.ellipse(p.x, p.y, rad, rad * FLOOR_TILT, 0, 0, Math.PI * 2); g.stroke();
+      g.restore();
+    }
+
+    // Every champion's casts: the game's effects where the champion has them (3D), else the shapes to scale.
+    for (const c of tf.casts) {
+      if (c.t > time) break;
+      const un = tf.byUid.get(c.o);
+      if (!un) continue;
+      const fxOn = !!(FX && c.from && FX.has(un.champ, c.s));
+      if (fxOn && FX) castEffects(fx, FX, c, time, scr, posOf, { id: un.champ, geo: un.geo, ecc: tf.ecc, self: un.uid });
+      const age = time - c.land - (c.fl || 0), life = c.life || 0.6;
+      if (age > life && !(c.l && time < c.land + c.l)) continue;
+      const col = SLOT_COLORS[c.s] || "#fff", me = posOf(un.uid);
+      const ring = (M && M.actors.has("u" + un.uid) ? 22 : r / u + 8) * u;
+      if (time < c.land || (c.l && time < c.land + c.l)) {
+        // Wind-up (filling) and channel (emptying) rings around the caster.
+        const p = time < c.land ? (time - c.t) / Math.max(0.05, c.a || 0.05) : 1 - (time - c.land) / /** @type {number} */ (c.l);
+        g.strokeStyle = col; g.lineWidth = 3 * u;
+        if (time >= c.land) g.setLineDash([6 * u, 5 * u]);
+        g.beginPath(); g.arc(me.x, me.y, ring, -Math.PI / 2, -Math.PI / 2 + p * Math.PI * 2); g.stroke();
+        g.setLineDash([]);
+      }
+      if (age > life || fxOn) continue;
+      const to = c.u !== undefined && c.u >= 0 ? posOf(c.u) : null;
+      if (c.from && ["line", "circle", "cone", "self", "terrain"].includes(c.x)) drawShape(g, c, time, col, scr, u, un.geo, un.champ);
+      else if (to && c.x === "aoe") {
+        if (age > -0.1) {
+          const p = ease((age + 0.1) / 0.5), rad = (30 + 110 * p) * u;
+          g.strokeStyle = col; g.globalAlpha = 1 - p * 0.9; g.lineWidth = 5 * u;
+          g.beginPath(); g.ellipse(to.x, to.y, rad, rad * FLOOR_TILT, 0, 0, Math.PI * 2); g.stroke();
+          g.globalAlpha = 1;
+        }
+      } else if (to) {
+        // Aimed at a champion: a bolt from the caster to the target, landing as the hit does.
+        const fly = Math.max(0.15, c.fl || 0.2), k = 1 + age / fly;
+        if (k > 0 && k <= 1) {
+          g.fillStyle = col;
+          g.beginPath(); g.arc(me.x + (to.x - me.x) * k, me.y + (to.y - me.y) * k - 30 * u, 8 * u, 0, Math.PI * 2); g.fill();
+        }
+      }
+      if (to && !c.f && age > 0 && age < 0.6) floatText(overlay, T("MISS"), to.x, to.y - 70 * u - age * 40 * u, 1 - age / 0.6, "#c9d6e2", 16 * u);
+    }
+
+    // Models (3D) where they're loaded, posed from each champion's own timeline.
+    /** @type {Record<string, SimPoint>} */
+    let heads = {};
+    /** @type {{k: number, a: SimXY, b: SimXY}[]} */
+    const blinks = [];
+    if (M) {
+      const pace = (/** @type {SimXY | null} */ v) => (v ? Math.hypot(v.x, v.y) : 0);
+      /** @param {SimTrackPoint[]} P */
+      const velocity = (P) => {
+        const a = trackAt(P, time - 0.15), b = trackAt(P, time + 0.15);
+        return a && b ? { x: (b.x - a.x) / 0.3, y: (b.y - a.y) / 0.3 } : null;
+      };
+      /** @param {SimAnim} anim @param {SimXY | null} v */
+      const runs = (anim, v) => { const k = pace(v); return k > 60 && (anim.role === "idle" || (!!anim.free && k < 1000)); };
+      /** @param {SimXY | null} v @returns {SimAnim} */
+      const runPose = (v) => pace(v) > 480
+        ? { role: "haste", t: time, loop: true, rate: Math.min(2, Math.max(0.5, pace(v) / 480)) }
+        : { role: "run", t: time, loop: true, rate: Math.min(2, Math.max(0.5, pace(v) / 345)) };
+      /** @type {SimFighter[]} */
+      const fighters = [];
+      for (const un of shownUnits) {
+        const p = posOf(un.uid), alive = up(un);
+        const anim = teamAnim(tf, un, time), v = alive ? velocity(un.pos) : null, run = alive && runs(anim, v);
+        // Facing: where it runs, else its target, else the nearest enemy standing.
+        /** @type {SimXY | null} */
+        let face = null;
+        if (run && v) face = screenDir(p, v);
+        else if (alive) {
+          let focus = -1;
+          for (const fe of un.focus) { if (fe.t > time) break; focus = fe.u; }
+          const tu = tf.byUid.get(focus);
+          let to = tu && up(tu) ? sp.get(tu.uid) : undefined;
+          if (!to) {
+            let best = Infinity;
+            for (const o of standing) if (o.side !== un.side) {
+              const q = /** @type {SimXY} */ (sp.get(o.uid)), d = Math.hypot(q.x - p.x, q.y - p.y);
+              if (d < best) { best = d; to = q; }
+            }
+          }
+          if (to) face = { x: to.x - p.x, y: to.y - p.y };
+        }
+        const veil = alive ? teamVeil(tf, un.uid, time) : null;
+        const gone = alive ? 0 : time - /** @type {number} */ (un.died);
+        fighters.push({ key: "u" + un.uid, champ: un.champ, x: p.x, y: p.y, face: un.side ? -1 : 1, dir: face,
+          alpha: Math.max(0, Math.min(1, (DEAD_FOR - gone) / 0.6)) * (veil ? VEIL_LOOK[veil][2] : 1),
+          ...(run ? runPose(v) : anim) });
+      }
+      for (const q of summons) fighters.push({ key: "s" + q.q.u, champ: "summon:" + q.q.x, x: q.p.x, y: q.p.y, face: 1, alpha: q.alpha,
+        role: q.role, t: q.t, loop: q.role === "idle" });
+      // Knocked up into the air: raised off the floor.
+      for (const fi of /** @type {(SimFighter & {lift?: number})[]} */ (fighters)) if (fi.lift) fi.up = fi.lift * 100;
+      if (FX) teamEffects(fx, FX, tf, time, posOf, standing);
+      // A part on a champion ends when that champion falls; missiles and zones already out keep going.
+      for (const q of fx) {
+        if (q.on === undefined) continue;
+        const on = tf.byUid.get(q.on), died = on ? on.died : null;
+        if (died === null || died > time) continue;
+        const end = died - (time - q.t);
+        if (end < (q.kill !== undefined ? q.kill : q.dur)) q.kill = Math.max(0, end);
+      }
+      heads = M.frame(fighters, W, H, quality().s3d, fx);
+      for (const k in heads) heads[k].y = Math.max(heads[k].y, 56 * dpr);
+    }
+    // Blinks: a flash where the caster leaves and where it lands.
+    for (const c of tf.casts) {
+      if (c.t > time) break;
+      const un = tf.byUid.get(c.o);
+      if (!un || !c.from || time - c.land > 0.3 || ((un.geo[c.s] && un.geo[c.s].move) || moveOf(un.champ, c.s)) !== "blink") continue;
+      const was = trackAt(un.pos, c.t);
+      if (was) blinks.push({ k: time - c.land, a: scr(was), b: scr(c.from) });
+    }
+    const og = overlay;
+    og.setTransform(1, 0, 0, 1, 0, 0);
+    og.clearRect(0, 0, W, H);
+    for (const b of blinks) {
+      if (b.k < 0 || b.k > 0.3) continue;
+      og.globalAlpha = 1 - b.k / 0.3; og.strokeStyle = "#e9f3ff"; og.lineWidth = 2.5 * u;
+      for (const p of [b.a, b.b]) { og.beginPath(); og.ellipse(p.x, p.y, (18 + b.k * 90) * u, (7 + b.k * 35) * u, 0, 0, Math.PI * 2); og.stroke(); }
+    }
+    og.globalAlpha = 1;
+
+    // Ranged attacks: the missile leaves after the wind-up and lands as the hit does (the game's own where the
+    // champion has it, drawn with the models).
+    const mid = (/** @type {SimXY} */ p, /** @type {SimPoint | undefined} */ head) => (head ? p.y + (head.y - p.y) * 0.45 : p.y - 0.6 * r);
+    for (const a of tf.attacks) {
+      const age = time - a.t;
+      if (age < -0.6) break;
+      if (age >= 0 || age < -a.fly) continue;
+      const un = tf.byUid.get(a.o);
+      if (!un || !un.ranged || !up(un)) continue;
+      const roles = FX && FX.has(un.champ, "attack") ? FX.roles(un.champ, "attack") : null;
+      if (roles && roles.missile) continue;
+      const from = posOf(a.o), to = posOf(a.u), p = 1 + age / a.fly;
+      const y0 = mid(from, heads["u" + a.o]), y1 = mid(to, heads["u" + a.u]);
+      og.fillStyle = a.f ? "#ffd36b" : "#e9f3ff";
+      og.beginPath(); og.arc(from.x + (to.x - from.x) * p, y0 + (y1 - y0) * p, (a.f ? 6 : 4) * u, 0, Math.PI * 2); og.fill();
+    }
+
+    // Every champion: a ring at the feet in its team's colour, its Health and shields, crowd control, the ability it
+    // casts; in Performance mode its portrait.
+    /** @type {Map<number, number>} */
+    const numTop = new Map();
+    for (const un of shownUnits) {
+      const p = posOf(un.uid), look = SIDE_LOOK[un.side], alive = up(un), head = heads["u" + un.uid];
+      const fade = alive ? 1 : Math.max(0, 1 - (time - /** @type {number} */ (un.died)) / DEAD_FOR);
+      let d = shown.get(un.uid);
+      const hpNow = s.hp.get(un.uid) || 0;
+      if (!d) { d = { x: p.x, y: p.y, hp: hpNow }; shown.set(un.uid, d); }
+      d.hp = d.hp === undefined || dt <= 0 || dt > 0.5 ? hpNow : d.hp + (hpNow - d.hp) * (1 - Math.exp(-dt * 12));
+      const frac = Math.max(0, d.hp) / un.maxHp, shield = alive ? teamShield(tf, s, un.uid, time) / un.maxHp : 0;
+      const held = alive ? teamCc(tf, un.uid, time) : null, veil = alive ? teamVeil(tf, un.uid, time) : null;
+      const you = un.uid === 0;
+      /** @type {SimTeamCast | null} */
+      let cast = null;
+      if (alive) for (const c of un.casts) { if (c.t > time) break; if (time - c.t < 1.1) cast = c; }
+      const bw = (you ? 70 : 60) * u;
+      let barY, cx;
+      if (head) {
+        const hb = Math.max(6 * u, hitboxOf(un.champ) * kAt(p));
+        g.globalAlpha = fade;
+        footShadow(g, p.x, p.y, hb * 1.15, look.soft);
+        g.strokeStyle = alive ? look.ring : "rgba(120,120,120,.6)"; g.lineWidth = (you ? 3.5 : 2.5) * u;
+        g.beginPath(); g.ellipse(p.x, p.y, hb, hb * FLOOR_TILT, 0, 0, Math.PI * 2); g.stroke();
+        g.globalAlpha = 1;
+        if (veil) veilRing(g, p.x, p.y, hb * 1.2, veil, u, null);
+        cx = head.x; barY = head.y - 4 * u;
+      } else {
+        g.globalAlpha = fade;
+        g.fillStyle = `rgba(${look.soft},.2)`;
+        g.beginPath(); g.arc(p.x, p.y, r + 5 * u, 0, Math.PI * 2); g.fill();
+        if (!alive && extras()) g.filter = "grayscale(1) brightness(.6)";
+        if (veil) g.globalAlpha *= VEIL_LOOK[veil][2];
+        drawIcon(g, iconRow(un.champ), 0, p.x - r, p.y - r, r * 2, true);
+        g.filter = "none"; g.globalAlpha = fade;
+        g.strokeStyle = look.ring; g.lineWidth = (you ? 4 : 2.5) * u;
+        g.beginPath(); g.arc(p.x, p.y, r, 0, Math.PI * 2); g.stroke();
+        if (veil) veilRing(g, p.x, p.y, r + 7 * u, veil, u, null);
+        if (!alive) {
+          g.strokeStyle = "#f4f4f4"; g.lineWidth = 4 * u;
+          g.beginPath(); g.moveTo(p.x - r * 0.55, p.y - r * 0.55); g.lineTo(p.x + r * 0.55, p.y + r * 0.55);
+          g.moveTo(p.x + r * 0.55, p.y - r * 0.55); g.lineTo(p.x - r * 0.55, p.y + r * 0.55); g.stroke();
+        }
+        g.globalAlpha = 1;
+        cx = p.x; barY = p.y - r - 14 * u;
+      }
+      if (you && alive) floatText(og, T("You"), p.x, p.y + (head ? 26 : r + 20) * u, 0.85, look.ring, 11 * u);
+      if (!alive) continue;
+      if (head) drawIcon(og, iconRow(un.champ), 0, cx - bw / 2 - 20 * u, barY - 6 * u, 16 * u, true);
+      hpBar(og, cx - bw / 2, barY, bw, frac, frac < 0.3 && !un.side ? "#f0605a" : look.bar, shield);
+      let top = barY - 6 * u;
+      if (held) { ccBadge(og, cx, top, held.x, held.a - time, held.a - held.t, u); top -= 19 * u; }
+      if (cast) {
+        // The ability it's casting, over its head.
+        const ic = 26 * u;
+        og.globalAlpha = Math.max(0, Math.min(1, (1.1 - (time - cast.t)) / 0.3));
+        drawIcon(og, iconRow(un.champ), SLOT_COL[cast.s] || 0, cx - ic / 2, top - ic, ic, false);
+        og.strokeStyle = SLOT_COLORS[cast.s] || "#fff"; og.lineWidth = 2 * u;
+        og.strokeRect(cx - ic / 2, top - ic, ic, ic);
+        og.globalAlpha = 1;
+        top -= ic + 4 * u;
+      }
+      numTop.set(un.uid, top - 6 * u);
+    }
+
+    // Summons in Performance mode (or while their model loads): their icon.
+    for (const q of summons) {
+      if (heads["s" + q.q.u]) continue;
+      const rs = r * 0.6;
+      g.globalAlpha = q.alpha;
+      g.fillStyle = "rgba(143,211,255,.18)";
+      g.beginPath(); g.arc(q.p.x, q.p.y, rs + 4 * u, 0, Math.PI * 2); g.fill();
+      const im = summonIcon(q.q.x);
+      if (im) { g.save(); g.beginPath(); g.arc(q.p.x, q.p.y, rs, 0, Math.PI * 2); g.clip(); g.drawImage(im, q.p.x - rs, q.p.y - rs, rs * 2, rs * 2); g.restore(); }
+      const owner = tf.byUid.get(q.q.o);
+      g.strokeStyle = owner ? SIDE_LOOK[owner.side].ring : "#8fd3ff"; g.lineWidth = 2 * u;
+      g.beginPath(); g.arc(q.p.x, q.p.y, rs, 0, Math.PI * 2); g.stroke();
+      g.globalAlpha = 1;
+    }
+
+    // Damage numbers on whoever takes them.
+    for (const n of tf.numbers) {
+      const age = time - n.t;
+      if (age < 0) break;
+      // Ticks under 10 stay out: with ten champions they would bury the hits that matter.
+      if (age > 0.9 || n.a < 10) continue;
+      const p = posOf(n.u), head = heads["u" + n.u];
+      const baseY = (numTop.get(n.u) ?? (head ? head.y - 20 * u : p.y - r - 26 * u)) - (n.fan || 0) * 14 * u;
+      const fl = floating(n.crit ? FLOAT.crit : FLOAT.hit, age, n.side || 1, n.t * 997 + n.u, u * 0.85);
+      if (!fl) continue;
+      gameNumber(og, Math.round(n.a).toString(), (head ? head.x : p.x) + fl.dx, baseY - fl.dy, fl.alpha,
+        FLOAT_COLORS[n.x] || FLOAT_COLORS.true, fl.size, n.crit ? CRIT_ICONS[n.x] : null);
+    }
+    // Healing (green) and shields (white) on each champion.
+    for (const h of tf.heals) {
+      const age = time - h.t;
+      if (age < 0) break;
+      if (age > 1 || h.a < 5) continue;
+      const p = posOf(h.u), head = heads["u" + h.u], top = head ? head.y - 24 * u : p.y - r - 30 * u;
+      const fl = floating(FLOAT.heal, age, 1, h.t * 997 + h.u, u * 0.85);
+      if (fl) gameNumber(og, "+" + Math.round(h.a), (head ? head.x : p.x) + 36 * u + fl.dx, top + 28 * u - fl.dy, fl.alpha, FLOAT_COLORS.heal, fl.size * 0.8);
+    }
+    for (const q of tf.shields) {
+      const age = time - q.t;
+      if (age < 0) break;
+      if (age > 1 || q.a < 20) continue;
+      const p = posOf(q.u), head = heads["u" + q.u], top = head ? head.y - 24 * u : p.y - r - 30 * u;
+      floatText(og, T("+{n} shield", { n: Math.round(q.a) }), (head ? head.x : p.x) - 36 * u, top - age * 45 * u, 1 - age, "#eef3f8", 12 * u);
+    }
+    // Kills: a burst where the champion falls; executes say so.
+    for (const k of tf.kills) {
+      const age = time - k.t;
+      if (age < 0) break;
+      if (age > 0.9) continue;
+      const p = posOf(k.u), head = heads["u" + k.u], y = head ? head.y : p.y - r;
+      if (extras() && age < 0.5) {
+        og.globalAlpha = 1 - age / 0.5; og.strokeStyle = k.f ? "#ff5a4f" : "#ffd36b"; og.lineWidth = 4 * u;
+        og.beginPath(); og.ellipse(p.x, p.y, (30 + age * 160) * u, (12 + age * 60) * u, 0, 0, Math.PI * 2); og.stroke();
+        og.globalAlpha = 1;
+      }
+      floatText(og, k.f ? T("EXECUTED") : T("KILL"), p.x, y - 30 * u - age * 30 * u, 1 - age / 0.9, k.f ? "#ff5a4f" : "#ffd36b", (k.f ? 17 : 15) * u);
+    }
+
+    $("kills").textContent = s.kills[0] + " – " + s.kills[1];
+    $("dmg").textContent = Math.round(s.damage[0]).toLocaleString() + " – " + Math.round(s.damage[1]).toLocaleString();
+    $("modeHud").hidden = true;
+    const over = time >= tf.duration - 1e-6;
+    $("state").textContent = !over ? "" : tf.winner === "ally" ? T("Your team wins") : tf.winner === "enemy" ? T("Enemy team wins") : T("Draw");
+    return s;
+  }
+
+  // The game's effects for the rest of the fight (3D): every champion's attacks (missile, hit, crit) and on-hit
+  // passive, and the stun's swirl over whoever a stun holds.
+  /** @param {SimVfxPart[]} out @param {Effects} FX @param {SimTeamFight} tf @param {number} time @param {(uid: number) => SimXY} posOf @param {SimTeamUnit[]} standing */
+  function teamEffects(out, FX, tf, time, posOf, standing) {
+    const live = new Set(standing.map((un) => un.uid));
+    for (const a of tf.attacks) {
+      if (a.t - a.fly > time) break;
+      if (time - a.t > 1.5 || !live.has(a.o)) continue;
+      const un = /** @type {SimTeamUnit} */ (tf.byUid.get(a.o));
+      const atk = FX.has(un.champ, "attack") && FX.roles(un.champ, "attack");
+      if (!atk) continue;
+      const from = posOf(a.o), to = posOf(a.u), dir = { x: to.x - from.x, y: to.y - from.y };
+      if (atk.missile && a.fly > 0) out.push({ champ: un.champ, slot: "attack", role: "missile", t: time - (a.t - a.fly), from, to, dur: a.fly, kill: a.fly, dir, h: 100 });
+      const hit = a.f && atk.crit ? "crit" : "hit";
+      if (atk[hit]) out.push({ champ: un.champ, slot: "attack", role: hit, t: time - a.t, at: to, src: from, dir, dur: 0.4, h: 0, on: a.u });
+    }
+    for (const pr of tf.procs) {
+      if (pr.t > time) break;
+      if (time - pr.t > 1.5) continue;
+      const un = tf.byUid.get(pr.o), pas = un && FX.has(un.champ, "P") && FX.roles(un.champ, "P");
+      if (un && pas) out.push({ champ: un.champ, slot: "P", role: pas.hit ? "hit" : "buff", t: time - pr.t, at: posOf(pr.u), dur: 0.6, h: 0, on: pr.u });
+    }
+    if (FX.has("cc", "stun"))
+      for (const c of tf.ecc) {
+        if (c.t > time) break;
+        if (c.x === "stun" && time < c.a && live.has(c.u))
+          out.push({ champ: "cc", slot: "stun", role: "buff", t: time - c.t, at: posOf(c.u), dur: c.a - c.t, kill: c.a - c.t, h: 190, on: c.u });
+      }
+  }
+
+  // The track under the arena: each team's Health (a share of its maximum) over the fight, and who goes down when.
+  /** @param {CanvasRenderingContext2D} tg @param {SimTeamFight} tf @param {number} W @param {number} H @param {number} dpr */
+  function teamTrack(tg, tf, W, H, dpr) {
+    const X = (/** @type {number} */ s) => (s / tf.duration) * W;
+    tg.clearRect(0, 0, W, H);
+    tg.fillStyle = "#14171b"; tg.fillRect(0, 0, W, H);
+    const max = [0, 0];
+    /** @type {Map<number, number>} */
+    const hp = new Map();
+    for (const un of tf.units) { max[un.side] += un.maxHp; hp.set(un.uid, un.maxHp); }
+    const total = [max[0], max[1]];
+    /** @type {[number, number, number][]} */
+    const pts = [[0, total[0], total[1]]];
+    /** @param {number} uid @param {number} v */
+    const set = (uid, v) => {
+      const un = tf.byUid.get(uid);
+      if (!un) return;
+      total[un.side] += v - /** @type {number} */ (hp.get(uid));
+      hp.set(uid, v);
+    };
+    for (const e of tf.events) {
+      if (e.k === "self" || e.k === "death") set(e.o === undefined ? -1 : e.o, e.hp);
+      else if (e.k === "damage") set(e.u, e.hp);
+      else if (e.k === "kill") set(e.u, 0);
+      else continue;
+      pts.push([e.t, total[0], total[1]]);
+    }
+    for (const side of [0, 1]) {
+      tg.strokeStyle = SIDE_LOOK[side].bar; tg.lineWidth = 1.5 * dpr; tg.beginPath();
+      pts.forEach(([at, a, b], i) => {
+        const y = H * (0.12 + 0.76 * (1 - Math.max(0, side ? b : a) / Math.max(1, max[side])));
+        if (i) tg.lineTo(X(at), y); else tg.moveTo(X(at), y);
+      });
+      tg.lineTo(W, H * (0.12 + 0.76 * (1 - Math.max(0, side ? total[1] : total[0]) / Math.max(1, max[side]))));
+      tg.stroke();
+    }
+    // Who goes down: a mark in the fallen's team colour.
+    for (const un of tf.units) {
+      if (un.died === null) continue;
+      tg.fillStyle = SIDE_LOOK[un.side].ring;
+      tg.fillRect(X(un.died) - dpr, un.side ? H * 0.5 : 0, 2 * dpr, H * 0.5);
+      tg.fillStyle = "#f4f4f4";
+      tg.beginPath(); tg.arc(X(un.died), un.side ? H * 0.88 : H * 0.12, 3 * dpr, 0, Math.PI * 2); tg.fill();
+    }
+  }
+
+  // "Damage so far": every champion's damage up to now, your team first.
+  /** @param {SimTeamFight} tf @param {SimTeamState} s */
+  function renderTeamBars(tf, s) {
+    const box = $("bars");
+    if (box.childElementCount !== tf.units.length) {
+      box.replaceChildren(); box.drawn = null;
+      for (const un of tf.units) {
+        const row = document.createElement("div"); row.className = "bar";
+        const label = document.createElement("span"); label.textContent = un.name;
+        const fill = document.createElement("div"); fill.className = "fill";
+        const bar = document.createElement("i"); bar.style.background = SIDE_LOOK[un.side].ring; fill.append(bar);
+        const v = document.createElement("b");
+        row.append(label, fill, v); box.append(row);
+      }
+    }
+    const vals = tf.units.map((un) => s.dealt.get(un.uid) || 0);
+    const key = vals.map(Math.round).join();
+    if (box.drawn === key) return;
+    box.drawn = key;
+    const max = Math.max(1, ...vals);
+    [...box.children].forEach((row, i) => {
+      /** @type {HTMLElement} */ (row.querySelector("i")).style.width = (100 * vals[i] / max).toFixed(1) + "%";
+      /** @type {HTMLElement} */ (row.querySelector("b")).textContent = Math.round(vals[i]).toLocaleString();
+    });
+  }
+
   // ---------- main loop ----------
   /** @param {number} now */
   function frame(now) {
@@ -2477,11 +3368,12 @@
     if (lastFrame && playing && !document.hidden && !busy) watchSpeed(now, now - lastFrame, lastWork);
     lastFrame = now;
     window.replayFrames = (window.replayFrames || 0) + 1;
-    if (fight) {
+    if (team) teamFrame(dt);
+    else if (fight) {
       const before = t;
       if (playing && !dragging) {
         t = Math.min(fight.duration, t + dt * speed);
-        if (t >= fight.duration) { playing = false; $("play").textContent = T("Play"); if (before < fight.duration && !fight.death) haptic("win"); if (before < fight.duration) mapEnd(); }
+        if (t >= fight.duration) { playing = false; showPlay(false); if (before < fight.duration && !fight.death) haptic("win"); if (before < fight.duration) mapEnd(); }
         // Clips for casts that started during this frame.
         let latest = null;
         for (const c of fight.casts) if (c.t > before && c.t <= t) latest = !latest || c.s === "R" ? c : latest;
@@ -2519,17 +3411,30 @@
   $("champ").addEventListener("change", () => { load($("champ").value); });
   $("rand").addEventListener("click", () => {
     const opts = $("champ").options;
+    if (!opts.length) return;
     const pick = opts[Math.floor(Math.random() * opts.length)].value;
     $("champ").value = pick; load(pick);
   });
+  // The site's Fight tab has its own Random at the top (components/SimFight.tsx): in 1v1 it picks a random champion
+  // here; the team page (team.html) answers it in 2v2 to 5v5.
+  window.addEventListener("message", (e) => {
+    if (e.origin === location.origin && e.data && e.data.type === "deeparam-sim-random" && !TEAM) $("rand").click();
+  });
+  // The gear menu closes on a click outside it and on Escape.
+  const setMenu = /** @type {HTMLDetailsElement | null} */ (document.getElementById("setMenu"));
+  if (setMenu) {
+    document.addEventListener("click", (e) => { if (setMenu.open && !setMenu.contains(/** @type {Node} */ (e.target))) setMenu.open = false; });
+    setMenu.addEventListener("keydown", (e) => { if (e.key === "Escape" && setMenu.open) { setMenu.open = false; setMenu.querySelector("summary")?.focus(); } });
+  }
   $("play").addEventListener("click", () => {
-    if (!fight) return;
-    if (t >= fight.duration) { t = 0; shown.clear(); }
+    const cur = team || fight;
+    if (!cur) return;
+    if (t >= cur.duration) { t = 0; shown.clear(); }
     playing = !playing;
-    $("play").textContent = playing ? T("Pause") : T("Play");
+    showPlay(playing);
     if (!playing) video.pause();
   });
-  $("restart").addEventListener("click", () => { t = 0; shown.clear(); playing = true; $("play").textContent = T("Pause"); });
+  $("restart").addEventListener("click", () => { t = 0; shown.clear(); playing = true; showPlay(true); });
   $("speed").addEventListener("change", () => { speed = parseFloat($("speed").value); });
   $("sound").addEventListener("click", () => { soundOn = !soundOn; saveSound(); syncSound(); });
   syncSound();  // the button shows the saved setting from the start
@@ -2544,8 +3449,8 @@
   document.addEventListener("keydown", (e) => {
     if (/** @type {HTMLElement} */ (e.target).tagName === "SELECT") return;
     if (e.code === "Space") { e.preventDefault(); $("play").click(); }
-    else if (e.key === "ArrowRight" && fight) { t = Math.min(fight.duration, t + 1); shown.clear(); }
-    else if (e.key === "ArrowLeft" && fight) { t = Math.max(0, t - 1); shown.clear(); }
+    else if (e.key === "ArrowRight" && (team || fight)) { t = Math.min((team || fight).duration, t + 1); shown.clear(); }
+    else if (e.key === "ArrowLeft" && (team || fight)) { t = Math.max(0, t - 1); shown.clear(); }
     else if ("qwer".includes(e.key.toLowerCase()) && e.key.length === 1 && champ) showAbility(e.key.toUpperCase());
   });
   window.addEventListener("resize", drawTrack);

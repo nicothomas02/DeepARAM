@@ -172,6 +172,8 @@ pub struct Tracker {
     close_marked: Option<i64>,
     replaced_at: f64,
     last_click: Option<Click>,
+    /// A pick-zone click on a card place with no card read there: the screen's cards then, and when
+    unread_click: Option<(Vec<i64>, f64)>,
     card_clicks: Vec<(Vec<i64>, usize, bool)>,
     early_clicks: Vec<(f64, f64, f64)>,
     low_at: f64,
@@ -337,6 +339,32 @@ impl Tracker {
         let gap = if card > 0.0 { gap.min(card) } else { gap };
         let i = (0..xs.len()).min_by(|&a, &b| (x - xs[a]).abs().total_cmp(&(x - xs[b]).abs()))?;
         ((x - xs[i]).abs() <= gap / 2.0).then_some(i)
+    }
+
+    /// A click on a card place of the row (3 cards centred in the window, a card apart) with no card read there
+    /// (Aurora 2026-12-07, round 3: a reroll's new left card never read, the screen was its two neighbours, and the pick
+    /// on it left an earlier click on It's Killing Time to mark at the close).
+    fn unread_slot(&self, x: f64, y_rel: f64) -> bool {
+        if zone(y_rel).is_none() || self.width <= 0.0 {
+            return false;
+        }
+        let xs = if !self.layout.is_empty() {
+            &self.layout
+        } else {
+            &self.last_xs
+        };
+        if xs.len() >= 3 {
+            return false;
+        }
+        let card = if self.spacing > 0.0 {
+            self.spacing
+        } else {
+            self.width * 409.0 / 1920.0
+        };
+        [-1.0, 0.0, 1.0].iter().any(|&k| {
+            let slot = self.width / 2.0 + k * card;
+            (x - slot).abs() <= card / 2.0 && xs.iter().all(|&c| (c - slot).abs() > card / 2.0)
+        })
     }
 
     /// One read of the card area (`None`: no read was possible). `cursor`: where the pointer rests (x, y_rel).
@@ -806,22 +834,35 @@ impl Tracker {
         // Critical Healing clicked, the screen gone 0.25 s later, then a click 3 s later near the top of the window,
         // above the middle card, "picked" Searing Dawn). Not after a reroll click: the flip reads empty too, and the
         // pick comes during it (Yuumi 2026-12-03, round 4: Circle of Death clicked while a reroll flipped).
+        // Also after a pick on a card never read (Aurora 2026-12-07, round 3: Take'em Down Down Down rerolled in
+        // unread, clicked, the screen gone, then a play click 3 s later near the top "picked" It's Killing Time).
         let picked_then_gone = self.gone_at.is_some_and(|g| {
             now - g > REACT
-                && self
+                && (self
                     .last_click
                     .as_ref()
                     .is_some_and(|c| c.cards == cards && c.at < g)
-                && self
-                    .card_clicks
-                    .last()
-                    .is_some_and(|c| c.0 == cards && !c.2)
+                    && self
+                        .card_clicks
+                        .last()
+                        .is_some_and(|c| c.0 == cards && !c.2)
+                    || self
+                        .unread_click
+                        .as_ref()
+                        .is_some_and(|(c, at)| *c == cards && *at < g))
         });
         if !late && picked_then_gone {
             return;
         }
         self.burst_until = now + 2.5;
         let Some(i) = self.card_at(x, y_rel) else {
+            // a pick on a card never read: an earlier click on a read card isn't the pick (Aurora 2026-12-07, round 3)
+            if self.unread_slot(x, y_rel) {
+                self.last_click = None;
+                if zone(y_rel) == Some(Zone::Pick) {
+                    self.unread_click = Some((cards.clone(), now));
+                }
+            }
             return;
         };
         if i >= cards.len() {
@@ -876,13 +917,24 @@ impl Tracker {
         if !round.contains(&shown) {
             return;
         }
-        // only the newest pick can be this round's (an earlier round's card read again must stay)
+        // a HUD slot with no pick fills first: rounds opened back to back share the 90 s card window, so the round
+        // before's pick is among "this round's" cards (Yuumi 2026-12-07: level 15's second round, missed, replaced
+        // the first round's pick). Only then can the newest pick be a wrong mark of this round (an earlier round's
+        // card read again must stay).
+        // A missed pick only when a closed round has none: the HUD's slot count also holds K/DA's band augments, so
+        // more slots than picks alone is no missed round (Katarina 2026-12-09: the band slot made round 1's HUD read
+        // an extra pick, and the wrong click mark stayed). The newest slot is this round's only if the HUD shows at
+        // least as many slots as picks: a short count reads an older slot (Ashe 2026-12-09: 1 slot filled at round 3,
+        // whose Scopier Weapons icon matched Scopiest Weapons and replaced the right Dual Wield).
+        let missed = (self.picked.len() as u32) < self.rounds + self.extra_taken;
         let last = self.picked.len().checked_sub(1);
-        let replaced = if let Some(p) = last.filter(|&p| round.contains(&self.picked[p])) {
-            Some(std::mem::replace(&mut self.picked[p], shown))
-        } else if self.picked.len() < filled {
+        let replaced = if missed && self.picked.len() < filled {
             self.picked.push(shown);
             None
+        } else if let Some(p) =
+            last.filter(|&p| filled >= self.picked.len() && round.contains(&self.picked[p]))
+        {
+            Some(std::mem::replace(&mut self.picked[p], shown))
         } else {
             return;
         };

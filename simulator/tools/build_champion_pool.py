@@ -92,6 +92,8 @@ def level18_ranks(spell_objs):
         return {}
     return {slot: n for slot, n in counts.items() if n != RANKS.get(slot)}
 DEFAULT_COOLDOWN, DEFAULT_R_COOLDOWN = 8.0, 90.0
+# "refreshes <spellName>Edge of Ixtal</spellName>'s Cooldown", "refreshes the Cooldown of <spellName>Void Surge</spellName>"
+RESET_RE = re.compile(r"(?i)(?:refresh|reset)\w*\s+(?:the\s+cooldowns?\s+of\s+)?<spellName>([^<]+)</spellName>")
 DEFAULT_OVERRIDES = os.path.join(DATA, "champion_overrides.json")
 DEFAULT_ANIMS = os.path.join(HERE, "..", "viewer", "replay-data", "anims.json")
 DEFAULT_PASSIVES = os.path.join(DATA, "passives.json")
@@ -145,6 +147,14 @@ def fetch(url, cache_dir, name=None, tries=5):
         with open(path, "w", encoding="utf-8") as f:
             f.write(body)
     return body
+
+
+def build_cache(root):
+    """(cache folder for the game build CommunityDragon serves now, its content metadata). The metadata is read fresh on
+    every run and the cache is keyed by the full build, so a new build (a PBE build each day, a live hotfix within a
+    patch) never reuses an older build's files."""
+    meta = json.loads(fetch(CONTENT_METADATA, root))
+    return os.path.join(root, "builds", meta["version"].split("+")[0]), meta
 
 
 def level_stat(base, per_level, level=LEVEL):
@@ -519,6 +529,7 @@ def parse_spell(slot, spell_obj, strings, base_stats, attack_range=125):
         **({"cc": cc} if (cc := parse_cc(text, ev)) else {}),
         **({"shield": sh} if (sh := parse_shield(body, ev)) else {}),
         **({"heal": hl} if (hl := parse_heal(body, ev) or more_heal[1]) else {}),
+        **({"heal_duration": hd} if hl and (hd := heal_over(body, ev, duration)) else {}),
         **more_heal[0],
         **({"buff": bf} if (bf := buffs[0]) else {}),
         **({"passive_stats": buffs[1]} if buffs[1] else {}),
@@ -799,6 +810,12 @@ HEAL_TAG = re.compile(r"<healing>(.*?)</healing>", re.S | re.I)
 def parse_heal(body, ev):
     """The Health an ability restores to its caster (its first flat <healing> amount). Heals that
     are a share of damage dealt or of missing Health are left out."""
+    m = first_flat_heal(body, ev)
+    return {"scaling": round_lin(m[1])} if m else None
+
+
+def first_flat_heal(body, ev):
+    """(the <healing> match, its amount) of an ability's first flat heal, or None."""
     for m in HEAL_TAG.finditer(body):
         ref = REF.search(m.group(1))
         if not ref:
@@ -808,8 +825,30 @@ def parse_heal(body, ev):
             continue
         if lin.const() <= 0 and not any(k != "const" for k in round_lin(lin)):
             continue
-        return {"scaling": round_lin(lin)}
+        return m, lin
     return None
+
+
+def heal_over(body, ev, duration):
+    """Seconds the first flat heal is restored over ("<healing>X Health</healing> over @HoTDuration@ seconds",
+    "to nearby allies over ...", "over the duration": the ability's own duration): Soraka Q, Janna R, Milio W,
+    Master Yi W. 0 for an instant heal. The 5v5 lands these a tick at a time, so a heal over time counts the Health
+    it fills as it comes in rather than one lump at the cast."""
+    m = first_flat_heal(body, ev)
+    if not m:
+        return 0.0
+    after = plain_text(body[m[0].end():m[0].end() + 160])
+    om = re.match(r"\s*(?:to [^.]{0,40}?)?" + OVER_TIME.pattern.lstrip("\\s*"), after, re.I)
+    if not om:
+        return 0.0
+    if om.group(2):
+        d = float(om.group(2))
+    elif om.group(1):
+        o_lin, _ = ev.calc(om.group(1))
+        d = o_lin.const() if o_lin is not None and o_lin.is_const() else 0.0
+    else:
+        d = duration
+    return round(d, 3) if 0.5 <= d <= 30 else 0.0
 
 
 def wiki_cast_time(field):
@@ -1073,6 +1112,11 @@ def parse_passives(bin_data, record, rules, strings, base, attack_range, notes):
         if not hits:
             notes.append(f"P: no damage for {rule.get('calcs') or 'its passive'}")
             continue
+        # aoe_calcs: what the other enemies near the target take instead of the main hit (Sylas' Petricite Burst).
+        aoe_hits = [dict(h, per_second=False) for h in parsed["hits"]
+                    if rule.get("aoe_calcs") and h["calc"].split("~")[0] in rule["aoe_calcs"] and h["scaling"]]
+        if rule.get("aoe_calcs") and not aoe_hits:
+            notes.append(f"P: no damage for {rule['aoe_calcs']}")
         out.append({
             "trigger": rule["trigger"],
             "every": max(1, int(round(value(rule.get("every"), 1)))),
@@ -1086,11 +1130,18 @@ def parse_passives(bin_data, record, rules, strings, base, attack_range, notes):
             **({"restore": float(rule["restore"])} if rule.get("restore") else {}),
             **({"basic_cdr": float(rule["basic_cdr"])} if rule.get("basic_cdr") else {}),
             **({"needs_hit": True} if rule.get("needs_hit") else {}),
+            **({"needs_stunned": True} if rule.get("needs_stunned") else {}),
+            **({"legs": int(rule["legs"])} if rule.get("legs") else {}),
             # Known League bugs (data/known_bugs.json): the passive's own crit multiplier, extra on-hit applications.
             **({"crit_mult": float(rule["crit_mult"])} if rule.get("crit_mult") else {}),
             **({"onhit_extra": int(rule["onhit_extra"])} if rule.get("onhit_extra") else {}),
             **({"own_instance": True} if rule.get("own_instance") else {}),
             **({"line": rule["line"]} if rule.get("line") else {}),
+            **({"onhit": float(rule["onhit"])} if rule.get("onhit") else {}),
+            **({"crits": True} if rule.get("crits") else {}),
+            **({"aoe_hits": aoe_hits, "aoe_radius": round(value(rule.get("aoe_radius"), 350.0), 3)} if aoe_hits else {}),
+            **({"charged_as": round(value(rule["charged_as"], 0.0), 4)} if rule.get("charged_as") else {}),
+            **({"charge_duration": round(value(rule["charge_duration"], 0.0), 3)} if rule.get("charge_duration") else {}),
             "hits": hits,
         })
     return out
@@ -1138,6 +1189,10 @@ def apply_fix(a, fix, spell_obj, base):
             for h in a["hits"]:
                 if h["calc"] in v:
                     h["true_share"] = v[h["calc"]]
+        elif k == "hit_while":  # {calc name: slots}: the hit lands only while one of those slots' casts lasts (Zed's shadows)
+            for h in a["hits"]:
+                if h["calc"] in v:
+                    h["while"] = v[h["calc"]]
         elif k == "alt_calcs":  # damage numbers that replace the main hit rather than add to it
             for h in a["hits"]:
                 if h["calc"] in v:
@@ -1173,6 +1228,10 @@ def apply_fix(a, fix, spell_obj, base):
                     bval = round(x / 100.0 if bk != "duration" and abs(x) > 1 else x, 6)
                 out[bk] = bval
             a["buff"] = out
+        elif k == "no_crit":  # the spell value of the flat damage a crit doesn't multiply (Yasuo's Q: TotalDamageCrit
+            # is BaseDamage + AD x crit damage), read at the level-18 rank
+            ev = Evaluator((spell_obj or {}).get("mSpell") or {}, rank_for(a["slot"]), base, set())
+            a["no_crit_flat"] = round(ev.dv(v), 3)
         elif k == "pet" and isinstance(v, dict):
             a["pet"] = {pk: (eval_hits(pv, spell_obj, a["slot"], base) if pk in ("hits", "slam") else pv) for pk, pv in v.items()}
         elif k not in ("why", "variants", "ally_only"):
@@ -1213,6 +1272,43 @@ def find_spell(bin_data, path):
 # ---------------------------------------------------------------------------
 # ARAM Mayhem balance table
 # ---------------------------------------------------------------------------
+
+# AramHex's per-champion summoner-spell pairs (data/aramhex/patches/<patch>/spells.json: "a+b" -> [games, wins]).
+ARAMHEX_PATCHES = os.path.join(HERE, "..", "..", "data", "aramhex", "patches")
+MARK_ID = "32"  # SummonerSnowball
+
+
+def load_mark_shares(version):
+    """Share of each champion's games (by numeric id) with Mark, from AramHex's summoner pairs for this patch (or the
+    latest patch before it that AramHex has), and the patch used."""
+    have = sorted((d for d in os.listdir(ARAMHEX_PATCHES) if os.path.isfile(os.path.join(ARAMHEX_PATCHES, d, "spells.json"))),
+                  key=lambda d: [int(x) for x in d.split(".")])
+    use = [d for d in have if [int(x) for x in d.split(".")] <= [int(x) for x in version.split(".")]] or have
+    if not use:
+        return {}, None
+    with open(os.path.join(ARAMHEX_PATCHES, use[-1], "spells.json"), encoding="utf-8") as f:
+        pairs = json.load(f)
+    out = {}
+    for cid, rows in pairs.items():
+        games = sum(v[0] for v in rows.values())
+        if games > 0:
+            out[cid] = round(sum(v[0] for k, v in rows.items() if MARK_ID in k.split("+")) / games, 4)
+    return out, use[-1]
+
+
+TAKEDOWN_RATES = os.path.join(HERE, "..", "..", "research", "headliners", "takedown_rates.json")
+
+
+def load_takedown_rates():
+    """Takedowns (kills + assists) per minute by champion id, and by role for champions with too few games: the owner's
+    archived lobbies, all ten players (research/headliners/takedown_rates.py; aggregates)."""
+    if not os.path.exists(TAKEDOWN_RATES):
+        return {}, {}
+    with open(TAKEDOWN_RATES, encoding="utf-8") as f:
+        d = json.load(f)
+    return ({k: v["takedowns_pm"] for k, v in d.get("champions", {}).items()},
+            {k: v["takedowns_pm"] for k, v in d.get("roles", {}).items()})
+
 
 def load_mayhem_balance(path):
     """Per-champion Mayhem modifiers from data/wiki/mayhem_modifiers.json (fractions, ability haste in
@@ -1259,9 +1355,8 @@ def main():
     ap.add_argument("--anims", default=DEFAULT_ANIMS, help="anims.json with which abilities dash or blink")
     ap.add_argument("--passives", default=DEFAULT_PASSIVES, help="when each champion's passive deals its damage")
     args = ap.parse_args()
-    cache = args.cache
-
-    version = ".".join(json.loads(fetch(CONTENT_METADATA, cache, "content-metadata.json"))["version"].split(".")[:2])
+    cache, meta = build_cache(args.cache)
+    version = ".".join(meta["version"].split(".")[:2])
     summary = json.loads(fetch(GAME_DATA + "/champion-summary.json", cache, f"gd/{version}/champion-summary.json"))
     # Ids from 60000 up are mode copies (e.g. Jade); -1 is "None".
     # The client spells one alias differently from everywhere else (FiddleSticks).
@@ -1272,6 +1367,9 @@ def main():
     strings = {k.lower(): v for k, v in json.loads(fetch(STRINGTABLE, cache, "stringtable.json"))["entries"].items()}
     balance, balance_patch = load_mayhem_balance(MAYHEM_MODIFIERS)
     log(f"Mayhem balance table ({balance_patch}): {len(balance)} champions")
+    mark_shares, mark_patch = load_mark_shares(version)
+    takedowns_pm, takedowns_role = load_takedown_rates()
+    log(f"Mark pick shares (AramHex {mark_patch}): {len(mark_shares)} champions")
 
     with open(args.pool, encoding="utf-8") as f:
         pool = json.load(f)
@@ -1317,6 +1415,11 @@ def main():
             "attackspeedperlevel": st("attackSpeedPerLevelModifiable", "attackSpeedPerLevel"),
             "attackrange": st("attackRangeModifiable", "attackRange"),
             "movespeed": st("baseMoveSpeedModifiable", "baseMoveSpeed"),
+            # Health regeneration per second; a record without the base value uses the game's default of 1.0
+            # (Yuumi, Zac, Rakan...: Data Dragon gives them 5 per 5 seconds).
+            "hpregen": st("baseStaticHPRegenModifiable", "baseStaticHPRegen") if any(
+                n in record for n in ("baseStaticHPRegenModifiable", "baseStaticHPRegen")) else 1.0,
+            "hpregenperlevel": st("hpRegenPerLevelModifiable", "hpRegenPerLevel"),
         }
         base = {
             "ad": level_stat(s["attackdamage"], s["attackdamageperlevel"]),
@@ -1347,6 +1450,11 @@ def main():
             if any("Trait_AttackReset" in ((v.get("mSpell") or {}).get("mSpellTags") or [])
                    for k, v in bin_data.items() if isinstance(v, dict) and (k == path or k.startswith(box))):
                 abilities[-1]["attack_reset"] = True
+            # Trait_AttackBuff_Duration: an ability with a duration that empowers basic attacks (Ashe Q, Kog'Maw W).
+            # Pin Cushion and Lil' Extra Help are offered only on champions with one (every pick in the stats).
+            if any("Trait_AttackBuff_Duration" in ((v.get("mSpell") or {}).get("mSpellTags") or [])
+                   for k, v in bin_data.items() if isinstance(v, dict) and (k == path or k.startswith(box))):
+                abilities[-1]["attack_buff_duration"] = True
         if any(a["cooldown"] <= 0 for a in abilities):
             # A few abilities keep their cooldown outside the spell record; the client's champion data has it.
             for a, sp in zip(abilities, c["spells"]):
@@ -1360,6 +1468,24 @@ def main():
                 # Passives, resource-gated and charge abilities keep no usable cooldown.
                 a["cooldown"] = DEFAULT_R_COOLDOWN if a["slot"] == "R" else DEFAULT_COOLDOWN
                 a["notes"].append(f"cooldown unknown; assumed {a['cooldown']:g}s")
+        # An ability whose text refreshes another of the champion's abilities' cooldown: Qiyana's W refreshes her
+        # Q; Bel'Veth's W, when it hits a champion, one direction of her Q (her Q is one ability here, so all of
+        # it). "resets": the slots it brings back; "resets_on_hit": only when the cast hits.
+        spell_slot = {}
+        for sp in c["spells"]:
+            for n in (sp.get("name") or "").split(" / "):
+                spell_slot[n.strip().lower()] = (sp.get("spellKey") or "").upper()
+        by_key = {(sp.get("spellKey") or "").upper(): sp for sp in c["spells"]}
+        for a in abilities:
+            text = (by_key.get(a["slot"]) or {}).get("dynamicDescription") or ""
+            for m in RESET_RE.finditer(text):
+                slots = {spell_slot.get(x.strip().lower()) for x in m.group(1).split(" / ")} - {None, a["slot"]}
+                if slots:
+                    a["resets"] = "".join(sorted(slots))
+                    sentence = text[:m.start()].rsplit(".", 1)[-1]
+                    if re.search(r"(?i)\bif\b[^.]*\bhit", sentence):
+                        a["resets_on_hit"] = True
+                    a["notes"].append("refreshes " + a["resets"] + "'s cooldown (ability text)")
         for a in abilities:
             wiki_cast_fix(a, (wiki_abilities.get(c["id"]) or wiki_abilities.get(c["name"]) or {}).get(a["slot"]))
         for slot, fix in overrides.get(c["id"], {}).items():
@@ -1397,6 +1523,7 @@ def main():
             "ranged": s["attackrange"] >= 300,
             "stats": {
                 "hp": s["hp"], "hp_per_level": s["hpperlevel"],
+                "hp_regen": s["hpregen"], "hp_regen_per_level": s["hpregenperlevel"],
                 "armor": s["armor"], "armor_per_level": s["armorperlevel"],
                 "mr": s["spellblock"], "mr_per_level": s["spellblockperlevel"],
                 "ad": s["attackdamage"], "ad_per_level": s["attackdamageperlevel"],
@@ -1420,6 +1547,11 @@ def main():
                 "shielding": (bal or {}).get("shielding", 1.0),
                 "tenacity": (bal or {}).get("tenacity", 0.0),
             },
+            # Share of its games with Mark (AramHex summoner pairs), for the simulator's Mark throws.
+            "summoners": {"mark": mark_shares.get(c["key"], 0.0)},
+            # Takedowns per minute in real games (its role's when it has under 20 players), for takedown effects.
+            "takedowns_pm": takedowns_pm.get(c["id"]) or takedowns_role.get((p or {}).get("role") or (c.get("tags") or ["Fighter"])[0].lower())
+            or round(sum(takedowns_role.values()) / max(1, len(takedowns_role)), 3),
             "resource": resource(record),
             "cn": {k: p[k] for k in ("weight", "damage_share", "damage_taken_share", "win_rate", "cc", "phys_share")} if p else None,
             "abilities": abilities,
@@ -1460,6 +1592,7 @@ def main():
             "game_version": version,
             "cdragon": "pbe" if PBE else "latest",
             "mayhem_balance_patch": balance_patch,
+            "mark_share_patch": mark_patch,
             "level": LEVEL,
             "ranks": RANKS,
             "notes": [

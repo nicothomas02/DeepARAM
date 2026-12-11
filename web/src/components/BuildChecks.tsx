@@ -5,6 +5,7 @@ import type { CheckKind, Finding, Named } from "@/lib/checks";
 import { foldName } from "@/lib/fold";
 import { EmptyState } from "./EmptyState";
 import { useNames, useT } from "./I18n";
+import TipButton from "./TipButton";
 
 // The Kitchen's Traps and Bug finder tabs (lib/checks.ts). Traps: builds that look great on paper and fall flat in
 // real games. Bug finder: interactions that might be broken, each with how to test it in game.
@@ -58,9 +59,12 @@ export default function BuildChecks({ mode, findings }: { mode: "traps" | "bugs"
         <EmptyState title={findings.length ? t("Nothing matches") : mode === "traps" ? t("No traps found this patch") : t("Nothing to test this patch")} />
       ) : (
         <div className="checks-list">
-          {shown.map((f) => (
-            <Card key={f.id} f={f} />
-          ))}
+          {shown
+            .filter((f) => !isGap(f))
+            .map((f) => (
+              <Card key={f.id} f={f} />
+            ))}
+          {shown.some(isGap) && <GapList gaps={shown.filter(isGap)} />}
         </div>
       )}
     </>
@@ -93,7 +97,7 @@ function Card({ f }: { f: Finding }) {
       {f.champions.length > 0 && (
         <div className="checks-champs">
           {champs.map((c) => (
-            <ChampIcon key={c.id} c={c} name={names("champions", c.id, c.name)} />
+            <ChampIcon key={c.id} c={c} name={names("champions", c.id, c.name)} note={f.perChampion?.[c.id]} />
           ))}
           {f.champions.length > SHOWN && (
             <button type="button" className="chip-toggle" onClick={() => setAll(!all)}>
@@ -119,6 +123,60 @@ function Card({ f }: { f: Finding }) {
   );
 }
 
+// "X never gets Y" cases all share one explanation (round 3 sweep, 2026-12-07: each card repeated the same two
+// paragraphs, 25,000 px on phones), so they are one card: the explanation once, then a row per champion with the
+// missing augments as icons (name on hover, focus or tap).
+const isGap = (f: Finding) => f.kind === "gap" && f.champions.length === 1;
+
+function GapList({ gaps }: { gaps: Finding[] }) {
+  const t = useT("checks");
+  const names = useNames();
+  return (
+    <article className="card checks-card checks-gaps" id="missing-augments">
+      <div className="checks-head">
+        <h3>{t("Missing augments")}</h3>
+        <span className="tag tag-mixed">{t("Needs a test")}</span>
+      </div>
+      <p>
+        {t(
+          "Nearly every champion gets these augments, but each champion below is picked often and has never been seen taking the ones shown. Play it and watch your augment choices: if one never shows up, Riot has left it out for that champion, and if that doesn't look like it's on purpose, it's worth reporting.",
+        )}
+      </p>
+      <ul className="checks-gap-rows">
+        {gaps.map((f) => {
+          const c = f.champions[0];
+          const name = names("champions", c.id, c.name);
+          return (
+            <li key={f.id} id={f.id}>
+              {c.href ? (
+                <a className="checks-gap-champ" href={c.href}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="champ-icon" src={c.icon} alt="" width={32} height={32} loading="lazy" />
+                  <span>{name}</span>
+                </a>
+              ) : (
+                <span className="checks-gap-champ">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="champ-icon" src={c.icon} alt="" width={32} height={32} loading="lazy" />
+                  <span>{name}</span>
+                </span>
+              )}
+              <span className="checks-gap-augs">
+                {f.augments.map((a) => (
+                  <TipButton key={a.id} className="checks-gap-aug" parts={[{ augment: Number(a.id), en: a.name }]}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={a.icon} alt="" width={28} height={28} loading="lazy" />
+                  </TipButton>
+                ))}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </article>
+  );
+}
+
 function Thing({ n, name }: { n: Named; name: string }) {
   const body = (
     <>
@@ -138,8 +196,10 @@ function Thing({ n, name }: { n: Named; name: string }) {
   );
 }
 
-function ChampIcon({ c, name }: { c: Named; name: string }) {
+function ChampIcon({ c, name, note }: { c: Named; name: string; note?: string }) {
+  // A merged card's champion carries its own real-game line on hover, focus or tap (lib/checks.ts mergeSimTraps).
+  const tip = note ? `${name}: ${note}` : name;
   // eslint-disable-next-line @next/next/no-img-element
-  const img = <img className="champ-icon" src={c.icon} alt={name} title={name} width={32} height={32} loading="lazy" />;
+  const img = <img className="champ-icon" src={c.icon} alt={tip} title={tip} width={32} height={32} loading="lazy" />;
   return c.href ? <a href={c.href}>{img}</a> : img;
 }

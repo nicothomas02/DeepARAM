@@ -13,6 +13,11 @@ const eslintConfig = [
     },
   },
   {
+    // Type shapes for the plain-script pages: their globals are declared with `declare var`, as the page scripts use them.
+    files: ["typecheck/**/*.d.ts"],
+    rules: { "no-var": "off", "@next/next/no-assign-module-variable": "off" },
+  },
+  {
     ignores: ["node_modules/**", ".next/**", ".open-next/**", "public/**", ".wrangler/**", "cloudflare-env.d.ts", "out/**", "build/**", "next-env.d.ts"],
   },
 ];

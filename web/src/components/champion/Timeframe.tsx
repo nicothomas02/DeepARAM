@@ -279,7 +279,8 @@ export function TfPerf({ alias, patches, matches, children }: Common) {
   const s = useRangeStats(alias, patches, matches);
   if (!s.picked) return <>{children}</>;
   if (!s.ready || !s.all) return <Loading />;
-  const tiles = radarFor(alias, s.all);
+  // Win rate and pick rate are the header's (TfStrip), over the same patches.
+  const tiles = radarFor(alias, s.all).filter((a) => a.key !== "win_rate" && a.key !== "pick_rate");
   if (!tiles.length) return null;
   return (
     <div className="cp-perf">
@@ -302,9 +303,9 @@ export function TfPerf({ alias, patches, matches, children }: Common) {
 }
 
 
-/** The top card over the picked patches. `spells` and `skill`: the spells and skill order tiles, which don't change
- *  with the range. */
-export function TfCard({ alias, patches, matches, spells, skill, children }: Common & { spells: ReactNode; skill: ReactNode }) {
+/** The top card over the picked patches. Summoner spells and the skill order don't change with the range: the hero's
+ *  glance row and their tables below show them (sweep 2026-12-06: the tiles here repeated both). */
+export function TfCard({ alias, patches, matches, children }: Common) {
   const s = useRangeStats(alias, patches, matches);
   const load = useMemo(() => () => loadHist(alias), [alias]);
   const hist = useLoaded<HistFile>(s.picked ? load : null);
@@ -313,60 +314,41 @@ export function TfCard({ alias, patches, matches, spells, skill, children }: Com
     return cardFor(hist, s.picked, s.weight ?? {}, s.me?.win_rate ?? 0.5, s.me?.sample);
   }, [hist, s]);
   if (!s.picked) return <>{children}</>;
-  if (!hist || !s.ready) return <section className="cp-game" aria-label="Build for your game">{spells}<div className="cp-best"><Loading /></div></section>;
+  if (!hist || !s.ready) return <section className="cp-game" aria-label="Build for your game"><div className="cp-best"><Loading /></div></section>;
   const info = hist === "error" ? {} : hist.items;
   return (
     <section className="cp-game" aria-label="Build for your game">
-      {spells}
       {!card ? (
         <div className="cp-best cp-best-wide">
           <p className="cp-empty-line">
             <T>No saved builds for these patches.</T>
           </p>
         </div>
-      ) : (
+      ) : null}
+      {card && (
         <>
-          {card.starting && (
-            <div className="cp-best">
-              <h4>
-                <T ns="champions">Starter items</T>
-              </h4>
-              <div className="cp-icons">
-                {card.starting.items.map((id, i) => (
-                  <ItemIcon key={i} id={id} info={info} named />
-                ))}
-              </div>
-              <div className="cp-mini">
-                <RatedCells r={card.starting} />
-              </div>
-            </div>
-          )}
-          {card.augments.length > 0 && (
-            <div className="cp-best cp-best-wide cp-best-augs">
-              <h4>
-                <T>Best augments</T>
-              </h4>
-              <span className="cp-icons">
-                {card.augments.map((a) => (
-                  <a key={a.id} href="#augments" title={a.name} className={`cp-named rarity-${a.rarity}`}>
-                    <img className="cp-icon round" src={`/icons/augments/${a.id}.webp`} alt={a.name} width={40} height={40} />
-                    <small aria-hidden="true">{a.name}</small>
-                  </a>
-                ))}
-              </span>
-            </div>
-          )}
-          {skill}
           {card.core && (
             <div className="cp-best cp-best-wide">
               <h4>
                 <T ns="champions">{(card.core.full ?? []).length ? "Full build" : "Best core build"}</T>
               </h4>
+              <div className="cp-build-row">
+              {card.starting && (
+                <div className="cp-start-box">
+                  <span className="sr-only">
+                    <T ns="champions">Starter items</T>
+                  </span>
+                  {card.starting.items.map((id, i) => (
+                    <ItemIcon key={i} id={id} info={info} />
+                  ))}
+                </div>
+              )}
               <div className="cp-icons">
                 {/* a first-buy item (Hubris, Heartsteel...) leads and late buys (Void Staff...) wait, as in the apps' path (lib/engine/first-buys.ts) */}
                 {cardBuyOrder([...buildOrder(card.core), ...(card.core.full ?? []).map((r) => r.items[0])], (i) => i === card.core!.boots).map((id) => (
                   <ItemIcon key={id} id={id} info={info} named />
                 ))}
+              </div>
               </div>
               {!card.core.later?.length && (card.core.rest ?? []).length > 0 && (
                 <p className="cp-rest">
@@ -423,6 +405,21 @@ export function TfCard({ alias, patches, matches, spells, skill, children }: Com
                   );
                 })}
               </ul>
+            </div>
+          )}
+          {card.augments.length > 0 && (
+            <div className="cp-best cp-best-wide cp-best-augs">
+              <h4>
+                <T>Best augments</T>
+              </h4>
+              <span className="cp-icons">
+                {card.augments.map((a) => (
+                  <a key={a.id} href="#augments" title={a.name} className={`cp-named rarity-${a.rarity}`}>
+                    <img className="cp-icon round" src={`/icons/augments/${a.id}.webp`} alt={a.name} width={40} height={40} />
+                    <small aria-hidden="true">{a.name}</small>
+                  </a>
+                ))}
+              </span>
             </div>
           )}
         </>

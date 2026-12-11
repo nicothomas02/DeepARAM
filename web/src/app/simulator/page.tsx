@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/meta";
-import Embed from "@/components/Embed";
 import Intro from "@/components/Intro";
 import { T } from "@/components/I18n";
 import { text } from "@/lib/content";
 import Pending from "@/components/Pending";
 import SimBuildsTable, { type SimBuild } from "@/components/SimBuildsTable";
-import SimReplayEmbed from "@/components/SimReplayEmbed";
+import SimFight from "@/components/SimFight";
 import SubTabs from "@/components/SubTabs";
 import Link from "next/link";
-import { AccuracyTab, TuningTab } from "@/components/SimAnalysisTabs";
-import { itemPages } from "@/lib/item-pages";
-import type { Tuning, Validation } from "@/lib/sim-analysis";
 import { readRepoJson, repoHas } from "@/lib/repo-data";
 
 export const metadata: Metadata = pageMeta("/simulator", "ARAM Mayhem Teamfight Simulator", "Simulated ARAM Mayhem teamfights, simulated builds and fight replays for every champion.");
@@ -46,26 +42,14 @@ export default function SimulatorPage() {
   const hasReplays = repoHas(`${VIEWER}/replay-data/index.json`);
 
   const tabs = [];
-  if (hasReplays) {
+  // One Fight tab (2026-12-05): size presets 1v1, 2v2, 3v3 and 5v5 (components/SimFight.tsx). The old 2v2 and
+  // Teamfight tabs' links open it at 2v2 and 5v5.
+  if (hasReplays || repoHas(`${VIEWER}/team.html`)) {
     tabs.push({
       id: "replays",
-      label: "1v1",
-      content: <SimReplayEmbed />,
-    });
-  }
-  if (repoHas(`${VIEWER}/team.html`)) {
-    // The same teamfight page with both teams fixed at two.
-    tabs.push({
-      id: "2v2",
-      label: "2v2",
-      lazy: true,
-      content: <Embed src="/embed/simulator/team.html?size=2" title="Mayhem 2v2" minHeight={900} />,
-    });
-    tabs.push({
-      id: "teamfight",
-      label: "Teamfight",
-      lazy: true,
-      content: <Embed src="/embed/simulator/team.html" title="Mayhem teamfight" minHeight={1100} />,
+      label: "Fight",
+      aliases: ["2v2", "teamfight"],
+      content: <SimFight />,
     });
   }
   // The leaderboards have their own page now (/simulator/leaderboards, a tab per stat); this tab keeps old links working.
@@ -95,16 +79,8 @@ export default function SimulatorPage() {
     });
   }
 
-
-  // Tuning-sensitivity curves and the accuracy report (simulator/tools/sensitivity.py and validation.py).
-  const tuning = readRepoJson<Tuning>("simulator/analysis/tuning-sensitivity.json");
-  if (tuning) {
-    const champions = tuning.champions.map((c) => ({ id: c.champion, name: c.name })).sort((a, b) => a.name.localeCompare(b.name));
-    const itemInfo = Object.fromEntries(itemPages().map((i) => [i.id, { icon: i.icon ?? "", slug: i.slug }]));
-    tabs.push({ id: "tuning", label: "Tuning", lazy: true, content: <TuningTab tuning={tuning} champions={champions} itemInfo={itemInfo} /> });
-  }
-  const validation = readRepoJson<Validation>("simulator/analysis/validation.json");
-  if (validation) tabs.push({ id: "accuracy", label: "Accuracy", content: <AccuracyTab v={validation} /> });
+  // Tuning and Accuracy are Methodology > Research studies now (Nico, 2026-12-07); next.config.ts redirects their old
+  // ?tab= links there.
 
   return (
     <>
@@ -116,7 +92,7 @@ export default function SimulatorPage() {
         </T>
       </Intro>
       {tabs.length ? (
-        <SubTabs tabs={tabs} />
+        <SubTabs tabs={tabs} ns="simulator" />
       ) : (
         <Pending pr={4}>
           The simulator is in the repo, but its results haven&apos;t been generated for the site yet. See

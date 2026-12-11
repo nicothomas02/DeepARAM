@@ -56,7 +56,7 @@ fn distance(a: &str, b: &str) -> usize {
 }
 
 /// The augment a piece of text names, allowing a few misread letters on longer names (none on short ones).
-fn best_name(text: &str, names: &[(i64, String)]) -> Option<i64> {
+pub(crate) fn best_name(text: &str, names: &[(i64, String)]) -> Option<i64> {
     if text.len() < 3 {
         return None;
     }
@@ -89,7 +89,10 @@ pub fn match_offer_at(lines: &[Line], names: &[(i64, String)]) -> Vec<(i64, f64)
             let gap = b.y - (a.y + a.h);
             if (ca - cb).abs() < a.w.max(b.w) / 2.0 && gap > -a.h * 0.3 && gap < a.h * 1.2 {
                 if let Some(id) = best_name(&norm(&format!("{} {}", a.text, b.text)), names) {
-                    found.push((ca.min(cb), a.y.min(b.y), a.h.max(b.h), id));
+                    // a wrapped title counts at the middle of its two lines: League bottom-aligns titles, so a one-line
+                    // neighbour's top sits level with the lower line (NicoPC 12-10, Take'em Down Down Down 454/485 vs
+                    // 484) while the first line sits a line higher, past one_row's tolerance
+                    found.push((ca.min(cb), (a.y + b.y) / 2.0, a.h.max(b.h), id));
                     used[i] = true;
                     used[j] = true;
                 }
@@ -187,7 +190,7 @@ pub fn hud_area(left: i32, top: i32, width: i32, height: i32) -> (i32, i32, i32,
     (left, top, width, height * 27 / 100)
 }
 
-/// Text lines in the HUD strip (hud_area), for the headliner (headliner.rs). None while League isn't in front.
+/// Text lines in the HUD strip (hud_area), for the headliner (headliner.rs). None while League is minimized.
 pub fn read_hud() -> Option<Vec<Line>> {
     #[cfg(windows)]
     return win::read_hud();
@@ -195,12 +198,36 @@ pub fn read_hud() -> Option<Vec<Line>> {
     None
 }
 
-/// The six HUD augment slots (hud.rs), each as the vector it is compared as. None while League isn't in front.
+/// The six HUD augment slots (hud.rs), each as the vector it is compared as. None while League is minimized.
 pub fn hud_slots() -> Option<Vec<Vec<f32>>> {
     #[cfg(windows)]
     return win::hud_slots();
     #[cfg(not(windows))]
     None
+}
+
+/// The buff bar's Stat Anvil icon and its count (anvilbar.rs). None while League is minimized.
+pub fn anvil_bar() -> Option<crate::anvilbar::Bar> {
+    #[cfg(windows)]
+    return win::anvil_bar();
+    #[cfg(not(windows))]
+    None
+}
+
+/// Text lines where an augment's tooltip can open (tooltip.rs). None while League is minimized.
+pub fn read_tooltip() -> Option<Vec<Line>> {
+    #[cfg(windows)]
+    return win::read_tooltip();
+    #[cfg(not(windows))]
+    None
+}
+
+/// The Tab key is down (the scoreboard is up). Only that key's state is asked for.
+pub fn tab_held() -> bool {
+    #[cfg(windows)]
+    return win::tab_held();
+    #[cfg(not(windows))]
+    false
 }
 
 /// Halves a BGRA picture (each pixel the average of four), for screens wider than the recognizer reads well.
@@ -276,6 +303,12 @@ fn fake_screen() -> Option<Vec<Line>> {
 /// so the companion learns the pick without a tap (Nico 2026-11-24: no taps in game). Gives (down now, pressed since
 /// the last call, x, y): the second catches a click between two samples (augtrack::Button). Only the click watcher
 /// may call it, since asking takes that bit; anything else that only needs the pointer uses `pointer_at`.
+///
+/// That bit is shared by every program that asks, so a quick click another program asked about first was lost: the
+/// reader started beside the app polls the same button (Senna 2026-12-09, round 2: the reader logged the pick on Urf's
+/// Champion, the app saw no click and the round stayed unknown; 13 of 18 unknown rounds since Dec 6 had no pick click
+/// logged). Windows' raw input (the same input API games and OBS read, not a hook) also counts every press, to this
+/// process alone, so "pressed since" no longer depends on who asked first.
 #[cfg(windows)]
 pub fn mouse() -> Option<(bool, bool, i32, i32)> {
     win::mouse()
@@ -322,6 +355,18 @@ pub fn save_game_frame(_path: &std::path::Path) -> bool {
     false
 }
 
+/// Saves a part of League's window, (left, top, width, height) in window pixels, as a PNG (owner recordings). False
+/// while League is minimized.
+pub fn save_window_part(path: &std::path::Path, area: (i32, i32, i32, i32)) -> bool {
+    #[cfg(windows)]
+    return win::save_window_part(path, area);
+    #[cfg(not(windows))]
+    {
+        let _ = (path, area);
+        false
+    }
+}
+
 /// Screen reading works on Windows only (its built-in text recognition), or with a test game's fake screen.
 pub fn available() -> bool {
     #[cfg(debug_assertions)]
@@ -334,6 +379,9 @@ pub fn available() -> bool {
 #[cfg(windows)]
 mod win {
     use std::cell::RefCell;
+    use std::mem::size_of;
+    use std::sync::atomic::{AtomicU32, AtomicU64, Ordering};
+    use std::sync::Once;
 
     use windows::{
         core::w,
@@ -346,14 +394,21 @@ mod win {
             Graphics::Gdi::{
                 BitBlt, ClientToScreen, CreateCompatibleBitmap, CreateCompatibleDC, DeleteDC, DeleteObject, GetDC,
                 GetDIBits, ReleaseDC, SelectObject, SetBrushOrgEx, SetStretchBltMode, StretchBlt, BITMAPINFO,
-                BITMAPINFOHEADER, BI_RGB, DIB_RGB_COLORS, HALFTONE, SRCCOPY,
+                BITMAPINFOHEADER, BI_RGB, DIB_RGB_COLORS, HALFTONE, HDC, SRCCOPY,
             },
+            Storage::Xps::{PrintWindow, PRINT_WINDOW_FLAGS, PW_CLIENTONLY},
             System::WinRT::{RoInitialize, RO_INIT_MULTITHREADED},
             UI::{
-                Input::KeyboardAndMouse::{GetAsyncKeyState, VK_LBUTTON},
+                Input::{
+                    GetRawInputData,
+                    KeyboardAndMouse::{GetAsyncKeyState, VK_LBUTTON, VK_TAB},
+                    RegisterRawInputDevices, HRAWINPUT, RAWINPUT, RAWINPUTDEVICE, RAWINPUTHEADER, RIDEV_INPUTSINK,
+                    RID_INPUT, RIM_TYPEMOUSE,
+                },
                 WindowsAndMessaging::{
-                    FindWindowW, GetAncestor, GetClientRect, GetCursorPos, GetForegroundWindow, IsIconic,
-                    WindowFromPoint, GA_ROOT,
+                    CreateWindowExW, DispatchMessageW, FindWindowW, GetAncestor, GetClientRect, GetCursorPos,
+                    GetForegroundWindow, GetMessageW, IsIconic, WindowFromPoint, GA_ROOT, HWND_MESSAGE, MSG,
+                    RI_MOUSE_LEFT_BUTTON_DOWN, WINDOW_EX_STYLE, WINDOW_STYLE, WM_INPUT,
                 },
             },
         },
@@ -389,13 +444,86 @@ mod win {
     }
 
     pub fn mouse() -> Option<(bool, bool, i32, i32)> {
+        RAW_START.call_once(|| {
+            std::thread::spawn(raw_clicks);
+        });
         unsafe {
             let mut at = POINT::default();
             GetCursorPos(&mut at).ok()?;
             // The high bit: the button is down right now. The low bit: it was pressed since the last call.
             let st = GetAsyncKeyState(i32::from(VK_LBUTTON.0)) as u16;
-            Some((st & 0x8000 != 0, st & 1 != 0, at.x, at.y))
+            // a press raw input saw since the last call, and where the pointer was then (it may have moved on)
+            let raw = RAW_DOWNS.swap(0, Ordering::Relaxed) > 0;
+            if raw {
+                let p = RAW_AT.load(Ordering::Relaxed);
+                at = POINT { x: (p >> 32) as i32, y: p as i32 };
+            }
+            Some((st & 0x8000 != 0, st & 1 != 0 || raw, at.x, at.y))
         }
+    }
+
+    static RAW_START: Once = Once::new();
+    /// Left-button presses raw input delivered since the click watcher last asked
+    static RAW_DOWNS: AtomicU32 = AtomicU32::new(0);
+    /// The pointer at the newest of those presses: x in the high 32 bits, y in the low
+    static RAW_AT: AtomicU64 = AtomicU64::new(0);
+
+    /// Receives the mouse's raw input on a hidden message-only window, in the background too (RIDEV_INPUTSINK), and
+    /// counts left-button presses. Reads only: nothing is hooked, blocked or sent. If any step fails the watcher keeps
+    /// working on GetAsyncKeyState alone, as before.
+    fn raw_clicks() {
+        unsafe {
+            let Ok(hwnd) = CreateWindowExW(
+                WINDOW_EX_STYLE::default(),
+                w!("STATIC"),
+                w!("DeepARAM clicks"),
+                WINDOW_STYLE::default(),
+                0,
+                0,
+                0,
+                0,
+                Some(HWND_MESSAGE),
+                None,
+                None,
+                None,
+            ) else {
+                return;
+            };
+            let mouse = RAWINPUTDEVICE { usUsagePage: 0x01, usUsage: 0x02, dwFlags: RIDEV_INPUTSINK, hwndTarget: hwnd };
+            if RegisterRawInputDevices(&[mouse], size_of::<RAWINPUTDEVICE>() as u32).is_err() {
+                return;
+            }
+            let mut msg = MSG::default();
+            while GetMessageW(&mut msg, None, 0, 0).as_bool() {
+                if msg.message == WM_INPUT {
+                    let mut input = RAWINPUT::default();
+                    let mut size = size_of::<RAWINPUT>() as u32;
+                    let got = GetRawInputData(
+                        HRAWINPUT(msg.lParam.0 as _),
+                        RID_INPUT,
+                        Some((&raw mut input).cast()),
+                        &mut size,
+                        size_of::<RAWINPUTHEADER>() as u32,
+                    );
+                    if got != u32::MAX
+                        && input.header.dwType == RIM_TYPEMOUSE.0
+                        && u32::from(input.data.mouse.Anonymous.Anonymous.usButtonFlags) & RI_MOUSE_LEFT_BUTTON_DOWN
+                            != 0
+                    {
+                        let mut at = POINT::default();
+                        if GetCursorPos(&mut at).is_ok() {
+                            RAW_AT.store((u64::from(at.x as u32) << 32) | u64::from(at.y as u32), Ordering::Relaxed);
+                        }
+                        RAW_DOWNS.fetch_add(1, Ordering::Relaxed);
+                    }
+                }
+                DispatchMessageW(&msg);
+            }
+        }
+    }
+
+    pub fn tab_held() -> bool {
+        unsafe { GetAsyncKeyState(i32::from(VK_TAB.0)) as u16 & 0x8000 != 0 }
     }
 
     pub fn pointer_at() -> Option<(i32, i32)> {
@@ -418,22 +546,70 @@ mod win {
 
     /// Copies a part of the screen as top-down BGRA pixels, as a screenshot does, scaled to `w` x `h` during the
     /// copy (Windows' own smooth scaling, so no pass over the pixels afterwards).
+    /// PrintWindow's flag to have the window draw its DirectX content too (PW_RENDERFULLCONTENT, Windows 8.1+).
+    const PW_RENDERFULLCONTENT: u32 = 2;
+
+    /// League's whole client area drawn by League itself (PrintWindow), into a memory picture, for reads while League
+    /// is covered or in the background (Nico 12-10: he picks, alt-tabs to the companion, and the cards weren't read
+    /// yet). It's League's own pixels whatever is in front, as the native readers' PrintWindow fallback (about 58 of
+    /// 60 reads covered in the old app's log). Returns the DC and bitmap with the client's screen origin.
+    unsafe fn print_league(screen: HDC) -> Option<(HDC, windows::Win32::Graphics::Gdi::HBITMAP, i32, i32)> {
+        let hwnd = FindWindowW(None, w!("League of Legends (TM) Client")).ok()?;
+        if IsIconic(hwnd).as_bool() {
+            return None;
+        }
+        let mut r = RECT::default();
+        GetClientRect(hwnd, &mut r).ok()?;
+        let mut at = POINT::default();
+        if !ClientToScreen(hwnd, &mut at).as_bool() || r.right <= 0 || r.bottom <= 0 {
+            return None;
+        }
+        let dc = CreateCompatibleDC(Some(screen));
+        let bmp = CreateCompatibleBitmap(screen, r.right, r.bottom);
+        let old = SelectObject(dc, bmp.into());
+        let ok = PrintWindow(hwnd, dc, PRINT_WINDOW_FLAGS(PW_CLIENTONLY.0 | PW_RENDERFULLCONTENT)).as_bool();
+        SelectObject(dc, old);
+        if !ok {
+            let _ = DeleteObject(bmp.into());
+            let _ = DeleteDC(dc);
+            return None;
+        }
+        Some((dc, bmp, at.x, at.y))
+    }
+
     fn capture(x: i32, y: i32, sw: i32, sh: i32, w: i32, h: i32) -> Option<Vec<u8>> {
         unsafe {
             let screen = GetDC(None);
             if screen.is_invalid() {
                 return None;
             }
+            // League in front: the screen is League, a plain copy is cheapest. Covered or behind: League draws itself.
+            let printed = if league_in_front() { None } else { print_league(screen) };
+            if !league_in_front() && printed.is_none() {
+                ReleaseDC(None, screen);
+                return None;
+            }
+            let (src, sx, sy) = match printed {
+                Some((dc, bmp, ox, oy)) => {
+                    SelectObject(dc, bmp.into());
+                    (dc, x - ox, y - oy)
+                }
+                None => (screen, x, y),
+            };
             let mem = CreateCompatibleDC(Some(screen));
             let bmp = CreateCompatibleBitmap(screen, w, h);
             let old = SelectObject(mem, bmp.into());
             let copied = if (sw, sh) == (w, h) {
-                BitBlt(mem, 0, 0, w, h, Some(screen), x, y, SRCCOPY).is_ok()
+                BitBlt(mem, 0, 0, w, h, Some(src), sx, sy, SRCCOPY).is_ok()
             } else {
                 SetStretchBltMode(mem, HALFTONE);
                 let _ = SetBrushOrgEx(mem, 0, 0, None);
-                StretchBlt(mem, 0, 0, w, h, Some(screen), x, y, sw, sh, SRCCOPY).as_bool()
+                StretchBlt(mem, 0, 0, w, h, Some(src), sx, sy, sw, sh, SRCCOPY).as_bool()
             };
+            if let Some((dc, pbmp, _, _)) = printed {
+                let _ = DeleteDC(dc);
+                let _ = DeleteObject(pbmp.into());
+            }
             let mut info = BITMAPINFO {
                 bmiHeader: BITMAPINFOHEADER {
                     biSize: std::mem::size_of::<BITMAPINFOHEADER>() as u32,
@@ -462,6 +638,15 @@ mod win {
 
     pub fn save_game_frame(path: &std::path::Path) -> bool {
         let Some((x, y, w, h)) = game_window() else { return false };
+        save_area(path, (x, y, w, h))
+    }
+
+    pub fn save_window_part(path: &std::path::Path, (l, t, w, h): (i32, i32, i32, i32)) -> bool {
+        let Some((x, y, _, _)) = game_window() else { return false };
+        save_area(path, (x + l, y + t, w, h))
+    }
+
+    fn save_area(path: &std::path::Path, (x, y, w, h): (i32, i32, i32, i32)) -> bool {
         let Some(px) = capture(x, y, w, h, w, h) else { return false };
         let rgb: Vec<u8> = px.chunks_exact(4).flat_map(|p| [p[2], p[1], p[0]]).collect();
         let Ok(file) = std::fs::File::create(path) else { return false };
@@ -499,9 +684,15 @@ mod win {
         read_area(hud_area(gx, gy, gw, gh))
     }
 
+    pub fn read_tooltip() -> Option<Vec<Line>> {
+        let (gx, gy, gw, gh) = game_window()?;
+        let (l, t, w, h) = crate::tooltip::area(gw, gh);
+        read_area((gx + l, gy + t, w, h))
+    }
+
     pub fn hud_slots() -> Option<Vec<Vec<f32>>> {
         let (gx, gy, gw, gh) = game_window()?;
-        if !league_in_front() || gw < 640 {
+        if gw < 640 {
             return None;
         }
         (0..6)
@@ -513,10 +704,45 @@ mod win {
             .collect()
     }
 
-    fn read_area((x, y, w, h): (i32, i32, i32, i32)) -> Option<Vec<Line>> {
-        if !league_in_front() {
+    pub fn anvil_bar() -> Option<crate::anvilbar::Bar> {
+        use crate::anvilbar;
+        let (gx, gy, gw, gh) = game_window()?;
+        if gw < 640 {
             return None;
         }
+        let (l, t, w, h) = anvilbar::strip_area(gw, gh);
+        let b = anvilbar::cell(gw);
+        let (pw, ph) = ((f64::from(w) / b).round() as i32, (f64::from(h) / b).round() as i32);
+        let px = capture(gx + l, gy + t, w, h, pw, ph)?;
+        let Some((_, i, j)) = anvilbar::find(&px, pw as usize, ph as usize) else {
+            return Some(anvilbar::Bar::default());
+        };
+        let (left, top) = (l + (i as f64 * b).round() as i32, t + (j as f64 * b).round() as i32);
+        let (dx, dy, dw, dh) = anvilbar::digit_box(gw, left, top);
+        // four times enlarged: the recognizer skips characters under about 40 pixels tall
+        let (sw, sh) = (dw * 4, dh * 4);
+        let text = capture(gx + dx, gy + dy, dw, dh, sw, sh)
+            .and_then(|px| {
+                let (ink, iw, ih) = anvilbar::ink(&px, sw as usize, sh as usize);
+                ocr_text(&ink, iw, ih)
+            })
+            .unwrap_or_default();
+        Some(anvilbar::Bar { seen: true, count: anvilbar::count_from(&text), text })
+    }
+
+    /// All the text the recognizer finds in a BGRA picture.
+    fn ocr_text(px: &[u8], w: usize, h: usize) -> Option<String> {
+        let engine = engine()?;
+        let writer = DataWriter::new().ok()?;
+        writer.WriteBytes(px).ok()?;
+        let buffer = writer.DetachBuffer().ok()?;
+        let bitmap =
+            SoftwareBitmap::CreateCopyFromBuffer(&buffer, BitmapPixelFormat::Bgra8, w as i32, h as i32).ok()?;
+        let result = engine.RecognizeAsync(&bitmap).ok()?.join().ok()?;
+        Some(result.Text().ok()?.to_string())
+    }
+
+    fn read_area((x, y, w, h): (i32, i32, i32, i32)) -> Option<Vec<Line>> {
         if w < 64 || h < 64 {
             return None;
         }
@@ -637,6 +863,18 @@ mod tests {
         let lines =
             vec![line("Courage of the", 100.0, 200.0), line("Colossus", 100.0, 226.0), line("Deft", 500.0, 200.0)];
         assert_eq!(match_offer(&lines, &names()), vec![1018, 1022]);
+    }
+
+    #[test]
+    fn a_wrapped_title_stays_in_the_row_of_bottom_aligned_neighbours() {
+        // in game: "Take'em Down Down" at 454 + "Down" at 485 beside one-line titles at 484 (NicoPC 12-10)
+        let lines = vec![
+            line("Courage of the", 100.0, 454.0),
+            line("Colossus", 100.0, 485.0),
+            line("Deft", 500.0, 484.0),
+            line("Mystic Punch", 900.0, 484.0),
+        ];
+        assert_eq!(match_offer(&lines, &names()), vec![1018, 1022, 1101]);
     }
 
     #[test]

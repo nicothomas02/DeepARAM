@@ -106,7 +106,7 @@
  "AD": "AD",
  "AP": "AP",
  "boost among finished builds": "tamamlanmış buildler arasındaki kazanç",
- "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "Tamamlanmış buildler arasındaki kazanç, eşyayı şampiyonlarının diğer tamamlanmış buildleriyle karşılaştırır; böylece tamamlanmış oyunları sadece daha iyi ya da kötü giden bir şampiyon eşyanın lehine ya da aleyhine sayılmaz. Bu ölçüte göre {total} efsanevi eşya arasında {n}. sırada.",
+ "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items by this boost.": "Tamamlanmış buildler arasındaki kazanç, eşyayı şampiyonlarının diğer tamamlanmış buildleriyle karşılaştırır; böylece tamamlanmış oyunları sadece daha iyi ya da kötü giden bir şampiyon eşyanın lehine ya da aleyhine sayılmaz. Bu ölçüte göre {total} efsanevi eşya arasında {n}. sırada.",
  "What it's built for": "Ne için alınır",
  "#{rank} of {of}": "{of} içinde {rank}.",
  "{v} alive": "{v} hayatta",
@@ -117,5 +117,6 @@
  "{v} heals and shields": "{v} iyileştirme ve kalkan",
  "{v} crowd control": "{v} kitle kontrolü",
  "Where this item ranks among each champion's ten most held items, judged on what that champion's role builds items for: the simulator runs its real build with and without each item, and each role's mix of damage, damage taken, crowd control, healing and shields is fitted on real item win rates (patch {patch}). A role whose mix doesn't beat damage alone on two patches is judged on damage.": "Bu eşyanın her şampiyonun en çok tuttuğu on eşya arasındaki yeri, o şampiyonun rolünün ne için eşya aldığına göre: simülatör gerçek dizilimini her eşyayla ve eşyasız oynatır, her rolün hasar, alınan hasar, kitle kontrolü, iyileştirme ve kalkan karışımı eşyaların gerçek kazanma oranlarına göre ayarlanır (yama {patch}). Karışımı iki yamada yalnızca hasardan iyi olmayan bir rol hasara göre değerlendirilir.",
- "Best case: the simulator uses this item's active perfectly in every fight, so its rank here is an upper bound.": "En iyi durum: simülatör bu eşyanın aktifini her savaşta kusursuz kullanır, bu yüzden buradaki sırası bir üst sınırdır."
+ "Best case: the simulator uses this item's active perfectly in every fight, so its rank here is an upper bound.": "En iyi durum: simülatör bu eşyanın aktifini her savaşta kusursuz kullanır, bu yüzden buradaki sırası bir üst sınırdır.",
+ "Used for": "Ne için"
 }

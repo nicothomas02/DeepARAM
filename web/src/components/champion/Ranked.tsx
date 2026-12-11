@@ -1,8 +1,12 @@
 /* eslint-disable @next/next/no-img-element -- small local icons */
-import { Name, T, TH } from "@/components/I18n";
+import { NameWords, T, TH } from "@/components/I18n";
 import type { Rated } from "@/lib/champion-page";
 import WinRate from "@/components/WinRate";
 import { DeepScoreInline } from "@/components/DeepScore";
+import { Mark } from "@/components/TipButton";
+import TooFew from "@/components/champion/TooFew";
+import { TooFewPickRate } from "@/components/champion/FewPlayers";
+import { sampleLevel } from "@/lib/stats";
 
 // Champion page building blocks: a panel with a title and row count, a header row, and ranked rows whose
 // numbers sit in fixed columns (value on top, its label below). Rows past the first few hide behind a
@@ -43,12 +47,14 @@ export function Panel({
 export function Head({
   what,
   cols = ["Win rate", "Pick rate", "Win rate boost"],
+  className,
 }: {
   what: string;
   cols?: string[];
+  className?: string;
 }) {
   return (
-    <div className="cp-th" data-cols={cols.length}>
+    <div className={className ? `cp-th ${className}` : "cp-th"} data-cols={cols.length}>
       <span>
         <T ns={NS}>Rank</T>
       </span>
@@ -70,16 +76,23 @@ export function Row({
   children,
   cells,
   className,
+  pick,
 }: {
   rank: number;
   cols?: number;
   children: React.ReactNode;
   cells: React.ReactNode;
   className?: string;
+  /** The row the build at the top uses (its spell pair, its skill order): highlighted, with a star by its rank. */
+  pick?: boolean;
 }) {
+  const cls = ["cp-row", className, pick && "cp-row-pick"].filter(Boolean).join(" ");
   return (
-    <div className={className ? `cp-row ${className}` : "cp-row"} data-cols={cols}>
-      <span className="cp-rk">#{rank}</span>
+    <div className={cls} data-cols={cols}>
+      <span className="cp-rk">
+        #{rank}
+        {pick && <PickMark />}
+      </span>
       <div className="cp-what">{children}</div>
       {cells}
     </div>
@@ -137,6 +150,24 @@ export function RatedCells({
   );
 }
 
+/** A skill order's numbers. The orders come from the players in recorded lobbies (lib/skill-orders.ts), tens of games
+ *  each, so under 10 games the win rate and its boost show "≈" (too few to tell) instead of a red or green gap. */
+export function SkillCells({ r }: { r: Rated & { games?: number } }) {
+  if (sampleLevel(r.games, r.winRate) !== "none") return <RatedCells r={r} />;
+  return (
+    <>
+      <Cell value={<TooFew n={r.games ?? 0} />} label="Win rate" />
+      <Cell value={<TooFewPickRate text={pct(r.pickRate)} n={r.games ?? 0} />} label="Pick rate" />
+      <Cell value={<TooFew n={r.games ?? 0} />} label="Win rate boost" />
+    </>
+  );
+}
+
+/** The star on a table's row that the build at the top already uses (the table's row is highlighted, .cp-row-pick). */
+export function PickMark() {
+  return <Mark kind="recommended" parts={[{ t: "In the build" }]} />;
+}
+
 export function ItemIcon({
   id,
   info,
@@ -165,9 +196,9 @@ export function ItemIcon({
     <span className="cp-named">
       {img}
       <small aria-hidden="true">
-        <Name kind="items" id={id}>
+        <NameWords kind="items" id={id}>
           {it.name}
-        </Name>
+        </NameWords>
       </small>
     </span>
   );
@@ -182,9 +213,9 @@ export function ItemName({
 }) {
   return (
     <span className="cp-name">
-      <Name kind="items" id={id}>
+      <NameWords kind="items" id={id}>
         {info[id]?.name ?? ""}
-      </Name>
+      </NameWords>
     </span>
   );
 }
@@ -301,6 +332,7 @@ export function LaterItems({
   info,
   title = "After the core",
   inBuild = [],
+  picks,
 }: {
   rows: LaterRow[];
   /** `home`: the options shown in this slot (each option once, in its most common slot). */
@@ -310,15 +342,21 @@ export function LaterItems({
   title?: string;
   /** The full build's picks after the core, so each slot row can show which one the build already takes. */
   inBuild?: LaterRow[];
+  /** The path's own item in each slot, counted as the path reads (lib/style-path.ts slotPicks), so a slot row always
+   *  leads with the item the Full build shows there. Without it, each pick goes to the slot it's most bought in. */
+  picks?: Record<number, LaterRow>;
 }) {
-  const built = new Set(inBuild.map((r) => r.items[0]));
+  const built = new Set([...inBuild, ...Object.values(picks ?? {})].map((r) => r.items[0]));
   const placed = new Set<number>();
   const ds = (r: LaterRow) => r.deepScore ?? -Infinity;
-  const shown = (slots ?? []).filter((s) => SLOT_NAMES[s.slot]);
+  const listed = (slots ?? []).filter((s) => SLOT_NAMES[s.slot]);
+  const shown = picks
+    ? [...listed, ...Object.keys(picks).map(Number).filter((n) => SLOT_NAMES[n] && !listed.some((s) => s.slot === n)).map((slot) => ({ slot, items: [] as LaterRow[], home: undefined }))].sort((a, b) => a.slot - b.slot)
+    : listed;
   const bySlot = shown
     .map((s) => {
-      // The build's pick for this slot: the first of its picks bought in this slot, each placed once.
-      const pick = inBuild.find((b) => !placed.has(b.items[0]) && s.items.some((r) => r.items[0] === b.items[0]));
+      // The build's pick for this slot: the path's own (picks), else the first of its picks bought in this slot.
+      const pick = picks ? picks[s.slot] : inBuild.find((b) => !placed.has(b.items[0]) && s.items.some((r) => r.items[0] === b.items[0]));
       if (pick) placed.add(pick.items[0]);
       const options = s.items
         .filter((r) => !built.has(r.items[0]) && (!s.home || s.home.includes(r.items[0])))

@@ -161,9 +161,10 @@
   font-size: 0.875rem;
   line-height: 1.2;
   text-align: center;
-  /* Only a word too long for the slot (Bloodthirster) breaks, instead of being cut off. */
-  overflow-wrap: break-word;
-  hyphens: auto;
+  /* Names wrap only between words (Nico 2026-12-05: "Shadowfla|me"); a word too long for the slot ends with an
+     ellipsis, the whole name on hover (I18n.tsx NameWords). */
+  overflow-wrap: normal;
+  hyphens: manual;
 }
 /* Best augments on the game card: one row whatever the rarity; the icon's ring shows it (Nico, 2026-11-20). */
 .cp-best-augs .cp-named.rarity-prismatic .cp-icon {
@@ -370,7 +371,7 @@
 /* Performance tiles */
 .cp-perf {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--cp-gap);
 }
 .cp-perf > div {
@@ -875,7 +876,7 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
     white-space: nowrap;
   }
   .cp-perf {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 820px) {
@@ -1862,16 +1863,17 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   border-color: var(--accent);
   color: var(--accent);
 }
+/* "Combos with X" and "Pairs with your picks": coloured words, no outline (Nico 2026-12-06: the ring around them read
+   like a pencil circle on the page). */
 .cp-pill.cp-syn {
-  border-color: var(--line);
+  padding-inline: 0;
+  border: 0;
   font-weight: 600;
 }
 .cp-pill.cp-syn.up {
-  border-color: var(--good);
   color: var(--good);
 }
 .cp-pill.cp-syn.down {
-  border-color: var(--bad);
   color: var(--bad);
 }
 .cp-took {
@@ -2010,31 +2012,13 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   flex-wrap: wrap;
   gap: 0.5rem;
 }
-.cp-tf-controls .patch-pick summary,
-.cp-tf-all {
+.cp-tf-controls .patch-pick summary {
   min-height: 2.25rem;
 }
-.cp-tf-controls .patch-pick[data-on] summary,
-.cp-tf-all[aria-pressed="true"] {
+.cp-tf-controls .patch-pick[data-on] summary {
   border-color: var(--accent);
   background: var(--raised);
   font-weight: 600;
-}
-.cp-tf-all {
-  padding: 0.35rem 0.75rem;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--fg);
-  font: 500 0.875rem var(--mono);
-  cursor: pointer;
-}
-/* The default view's pill ("{live}+ Default"): first in the row, with the live dot; its tip says what it pools. */
-.cp-tf-default {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
 }
 .cp-tf-default-word {
   padding: 0.05rem 0.4rem;
@@ -2044,26 +2028,6 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   font: 600 0.75rem var(--font-sans), system-ui, sans-serif;
   letter-spacing: 0.02em;
 }
-.cp-tf-default:hover::after,
-.cp-tf-default:focus-visible::after {
-  content: attr(data-tip);
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  z-index: 6;
-  width: max-content;
-  max-width: min(18rem, 80vw);
-  padding: 0.55rem 0.7rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--raised);
-  color: var(--fg);
-  box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6);
-  font: 400 0.875rem/1.45 var(--font-sans), system-ui, sans-serif;
-  text-align: left;
-  white-space: normal;
-  pointer-events: none;
-}
 .cp-tf-live {
   width: 0.5rem;
   height: 0.5rem;
@@ -2071,11 +2035,6 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   background: var(--good);
   box-shadow: 0 0 0 0 rgb(var(--good-rgb) / 0.6);
   animation: cp-tf-live 2s ease-out infinite;
-}
-.cp-tf-live-word {
-  color: var(--good);
-  font-size: 0.875rem;
-  font-weight: 600;
 }
 @keyframes cp-tf-live {
   70% {
@@ -2089,15 +2048,6 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   .cp-tf-live {
     animation: none;
   }
-}
-.patch-pick-list.cp-tf-sets {
-  grid-template-columns: auto;
-}
-.cp-tf-sets small {
-  margin-left: auto;
-  padding-left: 0.75rem;
-  color: var(--muted);
-  font-size: 0.875rem;
 }
 /* The one timeframe dropdown (Nico 2026-12-04): fits a phone screen; each set is a full-width box over its patches. */
 .patch-pick-list.cp-tf-list {
@@ -2118,16 +2068,14 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   font-size: 0.875rem;
 }
 /* The header clips its splash; while a timeframe dropdown is open it lets the list hang below it. */
-.cp-hero.champ-hero:has(.cp-tf-pick details[open]),
-.cp-hero.champ-hero:has(.cp-tf-default:hover),
-.cp-hero.champ-hero:has(.cp-tf-default:focus-visible) {
+.cp-hero.champ-hero:has(.cp-tf-pick details[open]) {
   overflow: visible;
   z-index: 30;
 }
 
 /* Tables with a header row don't repeat "Win rate" / "Pick rate" under every value (Nico, 2026-11-20: condense);
    only the Expected tag stays, since it says something the header doesn't. */
-.cp-panel:has(.cp-th) .cp-row .cp-cell > small:not(.xp-tag):not(.cp-vs) {
+.cp-panel:has(.cp-th) .cp-row .cp-cell > small:not(.cp-vs) {
   display: none;
 }
 .cp-panel:has(.cp-th) .cp-row {
@@ -2213,24 +2161,6 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   display: inline;
   color: inherit;
 }
-/* Augment-aware swaps under the core. */
-.cp-swaps {
-  list-style: none;
-  margin: 0.5rem 0 0;
-  padding: 0;
-  display: grid;
-  gap: 0.3rem;
-  font-size: 14px;
-}
-.cp-swaps li {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-.cp-swaps .cp-icon {
-  width: 24px;
-  height: 24px;
-}
 /* Build style tabs (AP / Tank...) on the card. */
 .cp-style-tabs {
   grid-column: 1 / -1;
@@ -2241,7 +2171,7 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   display: flex;
   gap: 0.4rem;
 }
-.cp-style-tablist button {
+.cp-style-tablist > button {
   font: inherit;
   font-size: 14px;
   padding: 0.35rem 0.8rem;
@@ -2251,7 +2181,7 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   color: inherit;
   cursor: pointer;
 }
-.cp-style-tablist button.on {
+.cp-style-tablist > button.on {
   background: var(--accent-soft, rgba(127, 127, 255, 0.18));
   border-color: var(--accent, #7f7fff);
 }
@@ -2558,16 +2488,846 @@ button.cp-avoid-tag {
   font: inherit;
 }
 
-/* Phones: the build path first, then what to pick in game, then the rest (Nico 2026-12-05: "Reorder champ page if
-   needed so important and quick things are higher"). The card's tiles keep champion-select order on wider screens,
-   where they all fit one screen; on a phone the full build sat about 1,500px down. */
+/* The card in Nico's order (2026-12-05), the same on every screen: the full build with its starter (then items 4 to 6
+   and situational items), summoner spells, skill order, then the augment box under the tabs. The tiles come in that
+   order in the page, so no reordering rules. */
+
+/* Build tabs (Nico 2026-12-05): [style icon] [name] [DeepScore ring] [share], with focusable markers beside. */
+.cp-style-tablist .cp-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-right: 0.3rem;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(127, 127, 127, 0.35));
+}
+.cp-style-tablist .cp-tab.on {
+  background: var(--accent-soft, rgba(127, 127, 255, 0.18));
+  border-color: var(--accent, #7f7fff);
+}
+.cp-style-tablist .cp-tab > button[role="tab"] {
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.4rem;
+  padding: 0.25rem 0.3rem 0.25rem 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+}
+.cp-style-tablist .cp-tab-variant {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin-left: -0.15rem;
+  color: var(--muted);
+}
+.cp-style-tablist .cp-tab-variant img {
+  border-radius: 3px;
+}
+.cp-style-tablist .cp-tab-style {
+  margin-right: 0;
+}
+.cp-style-tablist .deepscore {
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: 0.75rem;
+  box-shadow: none;
+}
+.cp-style-tablist .deepscore .ds-tier {
+  display: none;
+}
+.cp-style-tablist .cp-tab-share {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.cp-style-tablist .est-mark {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.cp-style-tablist .mark-recommended {
+  color: var(--accent, #e6c24a);
+  border-color: color-mix(in srgb, var(--accent, #e6c24a) 50%, transparent);
+}
+/* A single build: no tab row, the toggle alone. */
+.cp-style-tabs:has(> .cp-style-tablist > .cp-tab:only-child) > .cp-style-tablist {
+  display: none;
+}
+.cp-path {
+  display: contents;
+}
+.cp-path[hidden] {
+  display: none;
+}
+/* DeepBuild | Popular: a two-way switch on the tab's first row. */
+.cp-path-toggle {
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: inline-flex;
+  padding: 0.2rem;
+  border-radius: 999px;
+  background: var(--raised, rgba(127, 127, 127, 0.12));
+}
+.cp-path-toggle .tip-btn {
+  min-height: 2rem;
+  padding: 0.25rem 0.9rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font: 600 0.875rem/1 var(--font-sans), system-ui, sans-serif;
+  cursor: pointer;
+}
+.cp-path-toggle .tip-btn.on {
+  background: var(--card, var(--surface));
+  color: var(--fg);
+  box-shadow: 0 1px 4px -2px rgb(0 0 0 / 0.5);
+}
+.cp-path-toggle .tip-btn:focus::after {
+  left: 0;
+  right: auto;
+}
+/* The starter in a small box at the start of the full build. */
+.cp-build-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.cp-start-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  align-self: flex-start;
+  padding: 0.3rem;
+  border: 1px dashed var(--line, rgba(127, 127, 127, 0.4));
+  border-radius: 10px;
+}
+.cp-game .cp-start-box .cp-icon {
+  width: 32px;
+  height: 32px;
+}
+.cp-start-box .est-mark {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+/* Situational items: an icon grid, the reason on hover, focus or tap. */
+.cp-sit-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.cp-sit-tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+}
+.cp-sit-icon {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+.cp-game .cp-sit-tile .cp-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+}
+/* The crit sell order's tile: the crit icon on an item-sized square. */
+.cp-sit-crit {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.cp-sit-badge {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 0 0 2px var(--card, var(--surface));
+  object-fit: contain;
+}
+/* Why players buy it (lib/item-drivers.ts): the top driver on the tile's top-left corner, clear of an augment
+   swap's bottom-right badge and of the row above; a dashed ring says correlation. */
+.cp-sit-badge.cp-driver-badge {
+  top: -4px;
+  left: -4px;
+  right: auto;
+  bottom: auto;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  outline: 1px dashed var(--muted);
+  outline-offset: 1px;
+}
+.cp-driver-badge img,
+.cp-driver-badge svg {
+  width: 14px;
+  height: 14px;
+}
+.cp-sit-other > summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.cp-sit-other[open] > summary {
+  margin-bottom: 0.45rem;
+}
+/* Unlocks with: augment icons on a niche or played-style tab. */
+.cp-unlocks .tip-btn {
+  border-radius: 50%;
+}
+.cp-game .cp-unlocks .cp-icon {
+  width: 28px;
+  height: 28px;
+}
+.cp-path-toggle .cp-path-projected {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+/* The augment box: under the tabs, the card's full width. */
+.cp-game > .cp-aug-box,
+.cp-game > .cp-best.cp-aug-box {
+  grid-column: 1 / -1;
+}
+.cp-aug-box > h4 .cp-count {
+  margin-left: 0.3rem;
+  font-size: 0.8125rem;
+}
+.cp-filter-fold > summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.875rem;
+  padding: 0.2rem 0;
+}
+.cp-filter-fold[open] {
+  display: grid;
+  gap: 0.6rem;
+}
+.cp-filters-compact {
+  gap: 0.5rem;
+}
+.cp-filters-compact .table-search {
+  max-width: 22rem;
+}
+/* Compact augment rows (Nico 2026-12-06): icon, name and numbers only. The pills and the reason are the row's details:
+   a card over the rows below on hover or keyboard focus, and in the row itself once its (i) is tapped or pressed. */
+.cp-row.cp-aug-compact {
+  position: relative;
+  padding-block: 0.3rem;
+}
+.cp-aug-compact .cp-icon {
+  width: 30px;
+  height: 30px;
+}
+.cp-aug-compact .cp-text {
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+}
+.cp-aug-compact .cp-text .cp-name {
+  flex: 0 1 auto;
+}
+.cp-more-btn,
+.cp-pair-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  color: var(--muted);
+}
+.cp-more-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.cp-more-btn:hover,
+.cp-more-btn:focus-visible,
+.cp-aug-compact.open .cp-more-btn {
+  color: var(--accent);
+}
+.cp-pair-mark.up {
+  color: var(--good);
+}
+.cp-pair-mark.down {
+  color: var(--bad);
+}
+.cp-aug-more {
+  display: none;
+}
+.cp-aug-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+.cp-aug-more .cp-why {
+  margin: 0.35rem 0 0;
+  padding: 0;
+  color: var(--fg);
+}
+/* Opened by a tap or a key: in the row, so the "Changes your build" pill can be pressed. */
+.cp-aug-compact.open .cp-aug-more {
+  display: block;
+  grid-column: 1 / -1;
+  padding: 0.2rem 0 0.35rem calc(2.6rem + 0.5rem + 24px + 0.5rem + 30px + 0.5rem);
+}
+/* Pointed at or focused: a card over the rows below, so the list doesn't jump; the pointer passes through it to the next row. */
+@media (hover: hover) {
+  .cp-aug-compact:not(.open):hover .cp-aug-more {
+    display: block;
+    position: absolute;
+    top: calc(100% - 2px);
+    left: calc(1rem + 2.6rem + 0.5rem + 24px + 0.5rem);
+    right: 1rem;
+    z-index: 6;
+    max-width: 42rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--raised);
+    box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6);
+    font-size: 0.875rem;
+    pointer-events: none;
+  }
+}
+.cp-aug-compact:not(.open) > .cp-what:focus-visible ~ .cp-aug-more {
+  display: block;
+  position: absolute;
+  top: calc(100% - 2px);
+  left: calc(1rem + 2.6rem + 0.5rem + 24px + 0.5rem);
+  right: 1rem;
+  z-index: 6;
+  max-width: 42rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6);
+  font-size: 0.875rem;
+  pointer-events: none;
+}
 @media (max-width: 560px) {
-  :is(.cp-game, .cp-style-whole) > .cp-best:has(.cp-buy-order) { order: 1; }
-  :is(.cp-game, .cp-style-whole) > .cp-best-augs { order: 2; }
-  :is(.cp-game, .cp-style-whole) > .cp-best-skill { order: 3; grid-column: 1 / -1; }
-  :is(.cp-game, .cp-style-whole) > .cp-best:not(.cp-best-wide):not(.cp-best-skill) { order: 4; }
-  :is(.cp-game, .cp-style-whole) > .cp-best-later { order: 5; }
-  :is(.cp-game, .cp-style-whole) > .cp-archmage { order: 6; }
-  :is(.cp-game, .cp-style-whole) > .cp-best-sit { order: 7; }
-  :is(.cp-game, .cp-style-whole) > .cp-same-note { order: 8; }
+  .cp-aug-compact .cp-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .cp-aug-compact.open .cp-aug-more {
+    padding-left: calc(24px + 0.45rem);
+  }
+  .cp-aug-compact:not(.open) > .cp-what:focus-visible ~ .cp-aug-more {
+    left: 0.5rem;
+    right: 0.5rem;
+  }
+}
+.cp-kit-keys {
+  display: inline-flex;
+  gap: 0.15rem;
+  align-items: center;
+}
+.cp-kit-keys .cp-key {
+  width: 1.2rem;
+  height: 1.2rem;
+  font-size: 0.6875rem;
+}
+/* Augment synergies: the pair is the tip's button. */
+#combos .tip-btn.cp-pair {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  text-align: left;
+  color: inherit;
+}
+/* Special augment choices: each option with its DeepScore, games and why. */
+.cp-choices {
+  display: grid;
+  gap: 0.4rem;
+}
+.cp-choice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 5.5rem auto;
+  align-items: center;
+  gap: 0.6rem;
+}
+.cp-choice-what {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+.cp-choice-games {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-align: right;
+}
+.cp-choice-none {
+  width: 1.75rem;
+  text-align: center;
+  color: var(--muted);
+}
+/* DeepScore | Most popular above the picks (ChoiceToggle), and the other options under each pick: a compact row of
+   icon + DeepScore ring chips, their name, games and share on hover, focus or tap. */
+.cp-choice-toggle {
+  margin-bottom: 0.6rem;
+}
+.cp-choice-others {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.4rem;
+  margin-top: -0.1rem;
+}
+.cp-choice-others .tip-btn.cp-other {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.3rem 0.15rem 0.15rem;
+  border-radius: 999px;
+  background: var(--raised, rgba(127, 127, 127, 0.12));
+  cursor: help;
+}
+.cp-choice-others .cp-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+}
+.cp-choice-others .deepscore {
+  width: 1.55rem;
+  height: 1.55rem;
+  font-size: 0.6875rem;
+  box-shadow: none;
+}
+.cp-choice-others .deepscore .ds-tier {
+  display: none;
+}
+.cp-choice-others .cp-other-few {
+  opacity: 0.6;
+}
+.cp-choice-others .tip-btn:focus::after {
+  left: 0;
+  right: 0;
+  width: auto;
+  max-width: none;
+}
+/* Desktop: the full build and its items 4 to 6 on the first row, the situational grid beside; spells and skills next. */
+@media (min-width: 1000px) {
+  .cp-style-whole {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .cp-style-whole > .cp-best,
+  .cp-style-whole > .cp-path > .cp-best {
+    grid-column: span 3;
+  }
+  .cp-style-whole > .cp-best-wide,
+  .cp-style-whole > .cp-path > .cp-best-wide {
+    grid-column: span 5;
+  }
+  .cp-style-whole > .cp-best-later,
+  .cp-style-whole > .cp-path > .cp-best-later {
+    grid-column: span 4;
+  }
+  .cp-style-whole > .cp-archmage,
+  .cp-style-whole > .cp-path > .cp-archmage {
+    grid-column: span 6;
+  }
+}
+/* Phones: the full build and its rows across the card; spells and skill order side by side. */
+@media (max-width: 999px) {
+  .cp-style-whole > .cp-best-wide,
+  .cp-style-whole > .cp-path > .cp-best-wide,
+  .cp-style-whole > .cp-best-sit,
+  .cp-style-whole > .cp-path > .cp-best-sit {
+    grid-column: 1 / -1;
+  }
+  .cp-choice {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .cp-choice-games {
+    grid-column: 1;
+    grid-row: 2;
+    text-align: left;
+  }
+}
+/* A tip in a row of icons or a heading opens under the whole row, so it never runs off a phone's edge. */
+:is(.cp-sit-grid, .cp-unlocks, .cp-fun-nums, .cp-style-tablist, .cp-best > h4) {
+  position: relative;
+}
+:is(.cp-sit-grid, .cp-unlocks, .cp-fun-nums, .cp-style-tablist, .cp-best > h4) .tip-btn {
+  position: static;
+}
+:is(.cp-sit-grid, .cp-unlocks, .cp-fun-nums, .cp-style-tablist, .cp-best > h4) .tip-btn:focus::after {
+  left: 0;
+  right: 0;
+  width: auto;
+  max-width: none;
+}
+/* The starter box sits left of the path, which wraps in the room left beside it. */
+.cp-build-row > :not(.cp-start-box) {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+/* Phones: the glance wraps onto a few lines; no divider at the start of a wrapped line. */
+@media (max-width: 700px) {
+  .cp-glance {
+    gap: 0.45rem 0.6rem;
+  }
+  .cp-glance-part + .cp-glance-part {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .cp-glance .cp-icon {
+    width: 30px;
+    height: 30px;
+  }
+}
+/* The six items always start their own line, with no divider before them. */
+.cp-glance-part.cp-glance-items {
+  flex-basis: 100%;
+  padding-left: 0;
+  border-left: 0;
+}
+/* The Full build's path: a tidy grid, three items a row, each after an arrow in a column of its own (a row's first
+   arrow is kept invisible so the columns line up). Phones put the starter box on a line of its own above it. */
+.cp-game .cp-build-row ol.cp-buy-order {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem 0;
+}
+.cp-game .cp-build-row ol.cp-buy-order > li {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  align-items: start;
+}
+.cp-game .cp-build-row ol.cp-buy-order > li::before {
+  content: "›";
+  margin: 0;
+  padding-top: 0.6rem;
+  color: var(--muted);
+  font-size: 18px;
+  text-align: center;
+}
+.cp-game .cp-build-row ol.cp-buy-order > li:nth-child(3n + 1)::before {
+  visibility: hidden;
+}
+.cp-game .cp-build-row ol.cp-buy-order .cp-named {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 700px) {
+  .cp-build-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cp-build-row > .cp-start-box {
+    align-self: flex-start;
+  }
+  .cp-build-row > :not(.cp-start-box) {
+    flex: none;
+  }
+}
+@media (max-width: 400px) {
+  .cp-game .cp-build-row ol.cp-buy-order .cp-named > small {
+    font-size: 0.8125rem;
+  }
+}
+@media (max-width: 400px) {
+  .cp-game .cp-build-row ol.cp-buy-order > li {
+    grid-template-columns: 0.75rem minmax(0, 1fr);
+  }
+}
+/* The narrowest phones: a smaller name, so a long single word (Shadowflame, Bloodthirster) fits its cell whole. */
+@media (max-width: 360px) {
+  .cp-game .cp-build-row ol.cp-buy-order .cp-named > small {
+    font-size: 0.75rem;
+  }
+}
+/* Wider screens: the path shares its card with the starter box, so its names are a little smaller too. (Not a
+   container query: one per path item made every page change re-lay out the whole page, over a second on a phone.) */
+@media (min-width: 701px) {
+  .cp-game .cp-build-row ol.cp-buy-order .cp-named > small {
+    font-size: 0.8125rem;
+  }
+}
+/* Projected playstyle tabs (lib/fun-builds.ts): quieter than the players' builds until opened. */
+.cp-style-tablist .cp-tab.projected:not(.on) {
+  color: var(--muted);
+}
+.cp-fun-nums {
+  align-items: baseline;
+}
+.cp-fun-verdict {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.cp-fun-verdict.fv-high-ceiling,
+.cp-fun-verdict.fv-close,
+.cp-fun-verdict.fv-tech {
+  color: var(--good);
+}
+.cp-fun-num {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.cp-fun-num b.up {
+  color: var(--good);
+}
+.cp-fun-num b.down {
+  color: var(--bad);
+}
+.cp-fun-num small {
+  color: var(--muted);
+}
+.cp-fun-combo {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.cp-fun-combo .cp-fun-num img {
+  vertical-align: middle;
+}
+
+/* Site sweep 2026-12-06. The row a table shares with the build at the top (the spell pair, the skill order) is
+   highlighted with a star, in place of the "Best summoner spells" and "Best skill order" tiles that repeated it. */
+.cp-row.cp-row-pick,
+.cp-aug-skill.cp-row-pick {
+  background: rgb(var(--accent-rgb) / 9%);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.cp-row.cp-row-pick:hover {
+  background: rgb(var(--accent-rgb) / 14%);
+}
+.cp-row-pick .mark-recommended {
+  border-color: transparent;
+  color: var(--accent);
+}
+.cp-skill-extra {
+  padding: 0.25rem 1rem 0.5rem;
+}
+.cp-skill-extra .cp-aug-skill {
+  margin: 0;
+  padding: 0.35rem 0.5rem;
+  border-radius: var(--r-sm);
+  font-size: 0.875rem;
+}
+/* "≈" in place of a number from under 10 games (TooFew.tsx). */
+.cp-approx {
+  color: var(--muted);
+  font-weight: 700;
+  cursor: help;
+}
+/* A name wraps only between words; a word too wide for its cell ends with "…" and the whole name shows on hover
+   (I18n.tsx NameWords; "Glutto-nous", "Mordekai-ser" on phones). */
+.cp-name .name-words {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+}
+@media (max-width: 560px) {
+  /* Skill orders: the keys keep their own room. The plain win rate gives way (the boost carries it), the keys get
+     smaller and a "Tied" tag drops under them instead of running into the numbers. */
+  .cp-th.cp-skill,
+  .cp-row.cp-skill {
+    grid-template-columns: 2rem minmax(0, 1fr) repeat(2, 3.9rem);
+  }
+  .cp-th.cp-skill > :nth-child(3),
+  .cp-row.cp-skill > :nth-child(3) {
+    display: none;
+  }
+  .cp-row.cp-skill .cp-what {
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 0.25rem;
+  }
+  .cp-row.cp-skill .cp-key {
+    min-width: 1.6rem;
+    height: 1.6rem;
+    padding: 0 0.25rem;
+    font-size: 0.875rem;
+  }
+  .cp-row.cp-skill .cp-keys,
+  .cp-row.cp-skill .cp-keys > span {
+    gap: 0.15rem;
+  }
+  .cp-row.cp-skill .cp-tied {
+    margin-left: 0;
+  }
+  /* Builds of several items (core, starter, full): a 2-wide icon grid in buying order (1 2 / 3 4) instead of one icon
+     per line; the "›" between them gives way. */
+  .cp-row.cp-items .cp-what {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 4px;
+    align-items: center;
+  }
+  .cp-row.cp-items .cp-what > :not(.cp-chain) {
+    grid-column: 1 / -1;
+  }
+  .cp-row.cp-items .cp-sep {
+    display: none;
+  }
+  .cp-row.cp-items .cp-icon {
+    width: 28px;
+    height: 28px;
+  }
+  /* One item (boots): the icon beside its name, not over it. The rank number gives way (the order still reads top to
+     bottom) and the number columns fit their numbers, so a name like "Gluttonous Greaves" wraps between its words. */
+  .cp-th.cp-single,
+  .cp-row.cp-single {
+    grid-template-columns: minmax(0, 1fr) 2.6rem 4.3rem 3.3rem;
+    gap: 0.3rem;
+  }
+  .cp-th.cp-single > :first-child,
+  .cp-row.cp-single > .cp-rk {
+    display: none;
+  }
+  .cp-row.cp-single .cp-what {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .cp-row.cp-single .cp-icon {
+    width: 26px;
+    height: 26px;
+  }
+  .cp-row.cp-single .cp-name {
+    font-size: 0.875rem;
+    hyphens: manual;
+  }
+}
+@media (max-width: 560px) {
+  /* Teammates: the boost column fits "+1.3 pts", so names like Mordekaiser fit on one line. */
+  #mates .cp-th,
+  #mates .cp-row {
+    grid-template-columns: 2rem minmax(0, 1fr) 4.3rem 3.6rem;
+  }
+  #mates .cp-row .cp-icon {
+    width: 28px;
+    height: 28px;
+  }
+  #mates .cp-row .cp-name {
+    font-size: 0.875rem;
+  }
+}
+/* The star sits by the rank number of the row the build at the top uses. */
+.cp-row-pick .cp-rk {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.cp-row-pick .cp-rk .est-mark {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+/* Spell pairs keep both icons together; a "Few players" tag goes under them. */
+.cp-spell-row .cp-what {
+  flex-wrap: wrap;
+}
+.cp-spell-row .cp-icons {
+  flex-wrap: nowrap;
+}
+@media (max-width: 560px) {
+  .cp-spell-row .cp-icons .cp-icon {
+    width: 28px;
+    height: 28px;
+  }
+}
+.cp-spell-row .aug-item-tag {
+  margin-left: 0;
+  max-width: 100%;
+  white-space: normal;
+  text-align: start;
+}
+
+/* Spacing pass (Nico 2026-12-06: "awkward empty space"). Desktop: the full build and the situational items share the
+   first row, then items 4 to 6 run the card's width with the three slots side by side. Before, items 4 to 6 stood in
+   a tall middle column and the full build and situational tiles beside it stretched to its height, half empty. */
+@media (min-width: 1000px) {
+  .cp-style-whole {
+    grid-auto-flow: row dense;
+  }
+  .cp-style-whole > .cp-best-wide,
+  .cp-style-whole > .cp-path > .cp-best-wide {
+    grid-column: span 7;
+  }
+  .cp-style-whole > .cp-best-sit,
+  .cp-style-whole > .cp-path > .cp-best-sit {
+    grid-column: span 5;
+  }
+  .cp-style-whole > .cp-best-later,
+  .cp-style-whole > .cp-path > .cp-best-later {
+    grid-column: 1 / -1;
+  }
+  .cp-style-whole .cp-best-later .cp-slot-rows {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 var(--cp-gap);
+  }
+  .cp-style-whole .cp-best-later .cp-slot-row {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 0.35rem;
+    padding: 0 0 0 var(--cp-gap);
+    border-top: 0;
+    border-left: 1px solid var(--line, rgba(127, 127, 127, 0.18));
+  }
+  .cp-style-whole .cp-best-later .cp-slot-row:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .cp-style-whole .cp-best-later .cp-slot-row h5 {
+    margin: 0;
+  }
+}
+/* Boots at every width: the icon beside its name (it sat over the name, making each row twice as tall). */
+.cp-row.cp-single .cp-what {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+@media (max-width: 560px) {
+  /* Augment synergies without numbers (public view): the pair takes the row's whole width, and each pair sits in
+     even padding instead of touching the line above with a wide gap between its two names. */
+  #combos .cp-row[data-cols="1"] {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-block: 0.55rem;
+  }
+  #combos .cp-pair {
+    gap: 0.3rem;
+  }
+}
+
+/* Augment synergies: the chance a game offers both (lib/pair-odds.ts), two cards and a percent at the row's end; the
+   Combo tab shows the same. */
+@media (min-width: 561px) {
+  #combos .cp-row[data-cols="1"] {
+    grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+  }
+}
+.tip-btn.cp-pair-odds {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.tip-btn.cp-pair-odds b {
+  color: var(--fg);
+}
+
+/* Phones: quest text keeps the same side room as the table rows around it (round 3 sweep, 2026-12-07: the
+   description sat flush with the card's edge). */
+@media (max-width: 560px) {
+  .cp-quest {
+    padding-inline: 0.5rem;
+  }
 }

@@ -2,7 +2,8 @@
 
 import RowLink from "./RowLink";
 import { textMatches } from "@/lib/fold";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { compareRows } from "@/lib/table-sort";
 import { KEPT, useKept } from "@/lib/kept";
 import championNames from "@/data/champion-names.json";
 import { setParams } from "@/lib/url-state";
@@ -10,6 +11,7 @@ import championIds from "@/data/champion-ids.json";
 import { hintFor } from "@/lib/glossary";
 import { T, useNames, useT } from "./I18n";
 import BuildBadges from "./BuildBadges";
+import { Mark, type TipPart } from "./TipButton";
 import { ARCH_LABEL, STYLE_ICON } from "@/lib/build-labels";
 import { EmptyState } from "@/components/EmptyState";
 import DeepScore from "./DeepScore";
@@ -18,16 +20,18 @@ import { useAdvanced } from "./Advanced";
 import ArchetypeTags from "./ArchetypeTags";
 import { openRankings, RANKINGS_ID } from "./HowRankings";
 import type { TagInfo } from "@/lib/tag-info";
+import RoleIcon from "./RoleIcon";
 
 export type Column = {
   key: string;
   label: string;
-  format?: "pct" | "pts" | "spread" | "num" | "num2" | "int" | "sec" | "text" | "champion" | "champion-icon" | "augment" | "item" | "items" | "ability" | "tier" | "deepscore" | "tags" | "mates";
+  format?: "pct" | "pts" | "spread" | "num" | "num2" | "int" | "sec" | "text" | "champion" | "champion-icon" | "augment" | "item" | "items" | "ability" | "tier" | "deepscore" | "tags" | "mates" | "role";
   sortable?: boolean;
   /** For "augment" columns: the row key holding the augment id, for its icon; for "item" and "ability" columns, the
    *  icon's address. "items" columns hold several items: names, icons (iconKey) and pages (hrefKey), each joined by "|". */
   iconKey?: string;
-  /** The row key holding a page to open from this cell (an augment's own page, a build's replay). */
+  /** The row key holding a page to open from this cell (an augment's own page, a build's replay; for "champion"
+   *  columns, a page other than the champion's own, such as your own games on it in My Stats). */
   hrefKey?: string;
   /** Sort by this row key instead (a tier letter sorts by its score). */
   sortKey?: string;
@@ -52,6 +56,9 @@ export type Column = {
   damageKey?: string;
   /** For "champion" columns: the row key holding its build badges, comma-separated ("tech", "low"; lib/build-badges.ts). */
   badgeKey?: string;
+  /** For "champion" columns: the row key holding how a Simulator build was found, shown as a marker icon after the name:
+   *  "projected" (the Simulator's own best build) or "simulated" (players' own build, simulated). */
+  simKey?: string;
   /** For "tags" columns: the colour and meaning of each tag (the cell holds them comma-separated). */
   tags?: TagInfo;
   /** Phones (globals.css): "hide" drops the column below 640px, "wide" only below 360px, so the main numbers fit
@@ -62,6 +69,8 @@ export type Column = {
 export type Row = Record<string, string | number | null>;
 
 const NAMES = championNames as Record<string, string>;
+/** Columns of names, icons and labels: they don't break ties between rows (lib/table-sort.ts). */
+const NAME_FORMATS: string[] = ["text", "champion", "champion-icon", "augment", "item", "items", "ability", "tags", "mates", "role"];
 
 // Search matches champion ids ("MonkeyKing"), display names ("Wukong") and names in the page's language alike.
 function searchText(v: Row[string], local: (id: string, en: string) => string) {
@@ -145,7 +154,7 @@ function TierChip({ tier, was, edge }: { tier: string; was: Row[string] | undefi
 
 // Numbers get a colour where it means something: win rates above or below an even 50%, and changes up or down.
 function cellClass(c: Column, v: Row[string]) {
-  if (!c.format || ["text", "champion", "champion-icon", "augment", "item", "items", "ability", "tier", "tags", "mates"].includes(c.format)) return "";
+  if (!c.format || ["text", "champion", "champion-icon", "augment", "item", "items", "ability", "tier", "tags", "mates", "role"].includes(c.format)) return "";
   const n = Number(v);
   if (v === null || v === "" || Number.isNaN(n)) return "num";
   if (c.format === "pct" && /win/.test(c.key)) return n >= 0.52 ? "num wr-high" : n <= 0.48 ? "num wr-low" : "num";
@@ -283,6 +292,13 @@ function ItemSet({ names, icons, hrefs }: { names: string; icons: string; hrefs:
   );
 }
 
+// The Simulator leaderboards' peak builds (Nico 2026-12-06): the Simulator's own best build, or its players' own build
+// when that is already the best it found.
+const SIM_MARK: Record<string, TipPart[]> = {
+  projected: [{ t: "Projected" }, { t: "The Simulator's best build for this stat, not tested in real games yet." }],
+  simulated: [{ t: "Simulated" }, { t: "Its players' most-used build is already the best the Simulator found." }],
+};
+
 // A champion's name opens its page (on one build's tab for a build row).
 // What follows a champion's name, on one wrapping line: its build style (with AP or AD when the style doesn't say it),
 // then its build badges and patch-day mark. Each mark is one chip, so Less played no longer pushes the style onto a line
@@ -294,7 +310,8 @@ function NameMarks({ row: r, col: c }: { row: Row; col: Column }) {
   const dmg = c.damageKey && r[c.damageKey] ? String(r[c.damageKey]) : null;
   const badges = c.badgeKey && r[c.badgeKey] ? String(r[c.badgeKey]) : null;
   const mark = c.markKey && (r[c.markKey] === "buff" || r[c.markKey] === "nerf") ? String(r[c.markKey]) : null;
-  if (!style && !dmg && !badges && !mark) return null;
+  const sim = c.simKey && (r[c.simKey] === "projected" || r[c.simKey] === "simulated") ? String(r[c.simKey]) : null;
+  if (!style && !dmg && !badges && !mark && !sim) return null;
   return (
     <span className="name-marks">
       {(style || dmg) && (
@@ -314,14 +331,19 @@ function NameMarks({ row: r, col: c }: { row: Row; col: Column }) {
           {t(mark === "buff" ? "Buffed" : "Nerfed")}
         </small>
       )}
+      {sim && <Mark kind={sim === "projected" ? "estimated" : "sim"} parts={SIM_MARK[sim]} />}
     </span>
   );
 }
 
-function Champion({ id, build }: { id: string; build?: string }) {
+function Champion({ id, build, href }: { id: string; build?: string; href?: string }) {
   const name = useNames()("champions", id, NAMES[id] ?? id.replace(/([a-z])([A-Z])/g, "$1 $2"));
   const named = <Named key={id} src={`/icons/champions/${id}.webp`} name={name} />;
-  return id in championIds ? (
+  return href ? (
+    <RowLink className="cell-link" href={href} scroll={false}>
+      {named}
+    </RowLink>
+  ) : id in championIds ? (
     <RowLink className="cell-link" href={build ? `/champions/${id}?build=${build}#build` : `/champions/${id}`}>
       {named}
     </RowLink>
@@ -462,6 +484,14 @@ export default function DataTable({
   }, [urlTab]);
   const share = (values: Record<string, string | null>) => urlTab !== undefined && setParams(values);
 
+  // Names and other text open A to Z; numbers open biggest first.
+  const byName = useCallback(
+    (key: string) => {
+      const col = columns.find((c) => !c.sortKey && c.key === key);
+      return key === searchKey || (!!col && ["text", "champion", "augment", "item", "ability"].includes(col.format ?? ""));
+    },
+    [columns, searchKey],
+  );
   const sorted = useMemo(() => {
     const q = query.trim().toLowerCase();
     const local = (id: string, en: string) => names("champions", id, en);
@@ -469,17 +499,11 @@ export default function DataTable({
       q && searchKey
         ? rows.filter((r) => textMatches(`${searchText(r[searchKey], local)} ${r.id === undefined ? "" : names("augments", String(r.id), "")}`.toLowerCase(), q))
         : rows;
-    const dir = sort.desc ? -1 : 1;
-    return [...filtered].sort((a, b) => {
-      const x = a[sort.key];
-      const y = b[sort.key];
-      // Missing values (a champion new this patch has no change) stay at the bottom either way.
-      if (x === null || x === undefined) return y === null || y === undefined ? 0 : 1;
-      if (y === null || y === undefined) return -1;
-      if (typeof x === "number" && typeof y === "number") return (x - y) * dir;
-      return String(x ?? "").localeCompare(String(y ?? "")) * dir;
-    });
-  }, [rows, sort, query, searchKey, names]);
+    // Ties on the chosen column fall to the shown number columns, left to right (lib/table-sort.ts).
+    const ties = columns.filter((c) => c.sortable !== false && (c.sortKey || !NAME_FORMATS.includes(c.format ?? "text"))).map((c) => c.sortKey ?? c.key);
+    const natural = sort.desc !== byName(sort.key);
+    return [...filtered].sort((a, b) => compareRows(a, b, sort.key, sort.desc, ties, natural));
+  }, [rows, sort, query, searchKey, names, columns, byName]);
 
   // A stable key per row: its id, else its name column, with a counter for repeats (two duo rows can share a name).
   const rowKeys = useMemo(() => {
@@ -496,10 +520,7 @@ export default function DataTable({
   }, [rows, searchKey, columns]);
 
   const toggle = (key: string) => {
-    // Names and other text open A to Z; numbers open biggest first.
-    const col = columns.find((c) => !c.sortKey && c.key === key);
-    const byName = key === searchKey || (!!col && ["text", "champion", "augment", "item", "ability"].includes(col.format ?? ""));
-    const next = sort.key === key ? { key, desc: !sort.desc } : { key, desc: !byName };
+    const next = sort.key === key ? { key, desc: !sort.desc } : { key, desc: !byName(key) };
     setSort(next);
     share({ sort: `${next.key}.${next.desc ? "desc" : "asc"}` });
   };
@@ -554,7 +575,7 @@ export default function DataTable({
               {columns.map((c) => (
                 <th
                   key={c.key}
-                  className={cls(c, c.format && !["text", "champion", "champion-icon", "augment", "item", "items", "ability", "tier", "tags", "mates"].includes(c.format) ? "num" : "")}
+                  className={cls(c, c.format && !["text", "champion", "champion-icon", "augment", "item", "items", "ability", "tier", "tags", "mates", "role"].includes(c.format) ? "num" : "")}
                   aria-sort={c.sortable !== false && sort.key === (c.sortKey ?? c.key) ? (sort.desc ? "descending" : "ascending") : undefined}
                 >
                   {c.sortable === false ? (
@@ -588,7 +609,11 @@ export default function DataTable({
                   >
                     {c.format === "champion" ? (
                       <>
-                        <Champion id={String(r[c.key])} build={c.buildKey && r[c.buildKey] ? String(r[c.buildKey]) : undefined} />
+                        <Champion
+                          id={String(r[c.key])}
+                          build={c.buildKey && r[c.buildKey] ? String(r[c.buildKey]) : undefined}
+                          href={c.hrefKey && r[c.hrefKey] ? String(r[c.hrefKey]) : undefined}
+                        />
                         <NameMarks row={r} col={c} />
                       </>
                     ) : c.format === "mates" ? (
@@ -632,6 +657,8 @@ export default function DataTable({
                       <DeepScore value={r[c.key] as number} help={c.hint} edge={typeof r.edge === "number" ? r.edge : typeof r.deepEdge === "number" ? r.deepEdge : undefined} />
                     ) : c.format === "tags" && c.tags ? (
                       <ArchetypeTags names={String(r[c.key] ?? "").split(",")} info={c.tags} compact />
+                    ) : c.format === "role" && r[c.key] ? (
+                      <RoleIcon role={String(r[c.key])} />
                     ) : c.format === "tier" && r[c.key] ? (
                       <TierChip tier={String(r[c.key])} was={r[`${c.key}_was`]} edge={r[`${c.key}_edge`]} />
                     ) : c.format === "pct" && c.rangeKeys && typeof r[c.key] === "number" && typeof r[c.rangeKeys[0]] === "number" && typeof r[c.rangeKeys[1]] === "number" ? (

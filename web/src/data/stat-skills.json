@@ -1,0 +1,6 @@
+{
+  "about": "Kits whose Q/W/E level-ups buy stats instead of ability ranks (rule statSkills): the order to buy them, from the simulator, and what each key buys. Aphelios (Data Dragon ranks 6/6/6/3; game files: 4 AD, 9% attack speed, 4.5 lethality per point): lethality, then attack speed, then AD. Simulator 2026-12-05 (4 builds by level, 4 seeds x 4,000 trials): at level 13 Lethality > AS > AD deals 256 DPS vs 239-241 for AD first (+7%), at 18 +4%; it stays first with Blunt Force, Draw Your Sword, Dual Wield, Deft and It's Critical, and with his weapon abilities' AD ratios doubled (at x4 it ties Lethality > AD > AS). Level 11 and earlier: within 2%. No archived player levels AD last (35 of 52 level AD first), so real games can't check it: projected. Nico chose 'Lethality > AS > AD' 2026-12-05.",
+  "champions": {
+    "aphelios": { "order": ["E", "W", "Q"], "labels": { "Q": "AD", "W": "AS", "E": "Lethality" }, "projected": true }
+  }
+}

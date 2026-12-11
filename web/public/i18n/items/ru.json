@@ -106,7 +106,7 @@
  "AD": "AD",
  "AP": "AP",
  "boost among finished builds": "прирост среди завершённых сборок",
- "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "Прирост среди завершённых сборок сравнивает предмет с другими завершёнными сборками его чемпионов, поэтому чемпион, чьи завершённые игры просто идут лучше или хуже, не идёт ему в плюс или минус. По этому показателю {n}-й из {total} легендарных предметов.",
+ "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items by this boost.": "Прирост среди завершённых сборок сравнивает предмет с другими завершёнными сборками его чемпионов, поэтому чемпион, чьи завершённые игры просто идут лучше или хуже, не идёт ему в плюс или минус. По этому показателю {n}-й из {total} легендарных предметов.",
  "What it's built for": "Для чего его собирают",
  "#{rank} of {of}": "№{rank} из {of}",
  "{v} alive": "{v} в живых",
@@ -117,5 +117,6 @@
  "{v} heals and shields": "{v} лечения и щитов",
  "{v} crowd control": "{v} контроля",
  "Where this item ranks among each champion's ten most held items, judged on what that champion's role builds items for: the simulator runs its real build with and without each item, and each role's mix of damage, damage taken, crowd control, healing and shields is fitted on real item win rates (patch {patch}). A role whose mix doesn't beat damage alone on two patches is judged on damage.": "Место этого предмета среди десяти предметов, которые чаще всего держит каждый чемпион, с оценкой по тому, ради чего его роль собирает предметы: симулятор проигрывает его настоящую сборку с каждым предметом и без него, а смесь урона, полученного урона, контроля, лечения и щитов для каждой роли подобрана по реальным винрейтам предметов (патч {patch}). Роль, чей набор не лучше одного урона на двух патчах, оценивается по урону.",
- "Best case: the simulator uses this item's active perfectly in every fight, so its rank here is an upper bound.": "Лучший случай: симулятор идеально использует активный эффект этого предмета в каждом бою, поэтому его место здесь — верхняя граница."
+ "Best case: the simulator uses this item's active perfectly in every fight, so its rank here is an upper bound.": "Лучший случай: симулятор идеально использует активный эффект этого предмета в каждом бою, поэтому его место здесь — верхняя граница.",
+ "Used for": "Назначение"
 }

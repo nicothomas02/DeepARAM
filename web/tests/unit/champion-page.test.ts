@@ -3,7 +3,7 @@ import { buildOrder, championPage, RECOMMENDED_MIN_PICK, scoreRows } from "@/lib
 import { champList } from "@/lib/champions";
 import { itemSituation, itemTier } from "@/lib/items";
 import { championAugmentStages } from "@/lib/estimates";
-import { MIN_FOLLOWING } from "@/lib/card-score";
+import { canLead, MIN_FOLLOWING } from "@/lib/card-score";
 import coreStrictness from "@/data/core-strictness.json";
 
 // Champion page builds: the core shows its boots where they're bought, then the 4th, 5th and 6th item options.
@@ -83,8 +83,10 @@ describe("DeepScore ranking of build lists", () => {
 
   it("ranks every list on the champion page best DeepScore first (cores: among those with a real following)", () => {
     const p = championPage("Annie")!;
-    const top = Math.max(...p.core.map((r) => r.pickRate));
-    const followedCores = p.core.filter((r) => r.pickRate >= MIN_FOLLOWING * top);
+    // "a real following" is the page's own rule (canLead, Nico 2026-11-24 "flat sample size minimum"): 1,000+ real games
+    // where the cores have counts, else MIN_FOLLOWING of the top one's pick rate. A pick-rate-only filter here broke on the
+    // 2026-12-10 data (Annie's 4,012-game core leads on games at 0.36% pick rate).
+    const followedCores = p.core.filter(canLead(p.core, MIN_FOLLOWING));
     expect(p.core.slice(0, followedCores.length)).toEqual(followedCores);
     // Build first (2026-11-28): the first core is the one inside the card's build; the others follow best DeepScore first.
     const scores = followedCores.slice(1).map((r) => r.deepScore!);
@@ -153,7 +155,8 @@ describe("every build style's path", () => {
     const { champList } = await import("@/lib/champions");
     const size = (c: { items: number[]; boots?: number; rest?: number[] }) => c.items.length + (c.boots !== undefined ? 1 : 0) + (c.rest?.length ?? 0);
     for (const { id } of champList()) for (const b of championPage(id)!.builds) expect(size(b.core), `${id} ${b.style}`).toBeLessThanOrEqual(6);
-  });
+    // every champion's page builds in turn: 5.4 s on CI (PR #1074), past vitest's 5 s default
+  }, 60_000);
   // Champion study 2026-11-28: the feed lists a champion's top two or three 3-item cores, so a style's share among
   // them showed AP Ezreal at 93% (41% of his typed buys are AP) and crit Ashe at 8%. Shares come from buys now.
   it("shares a champion's games between its builds as its players buy them", async () => {
@@ -181,7 +184,8 @@ describe("champion card builds by style", () => {
       // the main build's items are the card's core (the style row only lends its label)
       expect(m.core.items, id).toEqual(p.core[0].items);
     }
-  });
+    // builds every champion's page: 3.8 s alone here, past the 5 s default on a busy CI runner (#1076, 12-05)
+  }, 120000);
 
   it("gives Ashe a crit and an AP build, best DeepScore first, each with its own core", () => {
     const p = championPage("Ashe")!;
@@ -331,6 +335,48 @@ describe("recommended card path (Nico 2026-12-04: popular but not good gives way
     for (const a of ["Jinx", "Caitlyn", "Ahri", "Tristana"]) {
       const rec = championPage(a)?.recommended;
       for (const r of rec?.core.full ?? []) expect(r.pickRate, `${a} ${r.items[0]}`).toBeGreaterThanOrEqual(RECOMMENDED_MIN_PICK);
+    }
+  });
+});
+
+describe("items that transform (best-items sweep 2026-12-07: Tear items were on none of 132 champions' lists)", () => {
+  const TEAR = [3003, 3004, 3119];
+  const listed = (p: NonNullable<ReturnType<typeof championPage>>) => {
+    const c = p.core[0];
+    return new Set([...c.items, ...(c.full ?? []), ...(c.later ?? [])].map((x) => (typeof x === "number" ? x : x.items[0]) % 10000));
+  };
+
+  it("folds a transformed item into the item bought from the game's item data, as the build engine does", async () => {
+    const { TRANSFORMED_FROM } = await import("@/lib/engine/build-engine");
+    const { boughtForm } = await import("@/lib/card-score");
+    const { transformsInto } = await import("@/lib/items");
+    const fromData = (await import("@/data/item-transforms.json")).default as Record<string, number>;
+    // web/scripts/fetch_item_groups.py writes it from the game's specialRecipe; the engine's hand list must match it
+    expect(Object.fromEntries(Object.entries(TRANSFORMED_FROM).map(([k, v]) => [k, v]))).toEqual(fromData);
+    for (const [to, from] of Object.entries(fromData)) {
+      expect(boughtForm(Number(to))).toBe(from);
+      expect(boughtForm(220000 + Number(to))).toBe(from);
+    }
+    expect(transformsInto(3003)).toBe(3040);
+  });
+
+  it("scores Archangel's Staff, Manamune and Winter's Approach from their real games", () => {
+    const p = championPage("Ryze")!;
+    for (const i of TEAR) expect(p.items.find((r) => r.items[0] % 10000 === i)?.deepScore).toBeTypeOf("number");
+  });
+
+  it("lists a Tear item the champion's players build heavily: Kassadin's (85% of games) and Veigar's (45%) Archangel's", () => {
+    for (const a of ["Kassadin", "Veigar"]) expect(listed(championPage(a)!).has(3003)).toBe(true);
+  });
+
+  it("never lists one under the own-item bar (1,000 games and 0.5% of the champion's games)", () => {
+    for (const a of ["Kassadin", "Veigar", "Ezreal", "Zilean", "MissFortune"]) {
+      const p = championPage(a)!;
+      for (const r of p.core[0].later ?? []) {
+        if (!TEAR.includes(r.items[0] % 10000)) continue;
+        expect(r.games ?? 0).toBeGreaterThanOrEqual(1000);
+        expect(r.pickRate).toBeGreaterThanOrEqual(0.005);
+      }
     }
   });
 });

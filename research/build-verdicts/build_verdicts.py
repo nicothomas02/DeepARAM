@@ -33,7 +33,8 @@ import upgrade_timing as ut  # noqa: E402
 
 FULL = os.path.join(ROOT, "research", "build-verdicts", "build_verdicts_full.json")
 OUT = os.path.join(ROOT, "tests", "simulator", "build_verdicts.json")
-PATCHES = ["16.22", "16.23"]
+# the live patch only: an augment a champion lost (Sett's Tickle Monster after 16.22) is no longer its build (Nico 2026-12-05)
+PATCHES = ["16.23"]
 CONVERTERS = [1205, 1206, 3058, 2018, 3059, 3018, 1048, 1029, 2010, 2016, 3063]
 STYLE_ROLE = {"enchanter": "support", "tank": "tank"}
 FLOOR = 0.10
@@ -48,7 +49,9 @@ LIMITS = [{i % 10000 for i in g["items"]} for g in json.load(open(os.path.join(R
 arch = json.load(open(os.path.join(ROOT, "data/estimates/build_archetypes.json")))["champions"]
 niche = json.load(open(os.path.join(ROOT, "data/estimates/niche_builds.json")))["champions"]
 by_id = {a["id"]: k for k, a in ut.AUGS.items() if isinstance(a, dict) and a.get("id") and (a.get("effects") or a.get("stats"))}
-key_of = lambda t: by_id.get(t) or by_id.get(t - 1000) or by_id.get(t + 1000)
+# exact id only: t +- 1000 is another augment (Sonic Boom 1076 is not Stay Resolute 2076; Nico 2026-12-05: simulator
+# builds keep to the champion's pool)
+key_of = lambda t: by_id.get(t)
 
 
 def pools():
@@ -59,6 +62,16 @@ def pools():
             for ch, a in json.load(open(f)).items():
                 out.setdefault(ch, set()).update(int(x) for x, (g, _) in a.items() if g >= 200)
     return out
+
+
+# The live Mayhem pool (simulator/data/augment_pools.json, what tests/simulator/test_sim_outputs_in_pool.py checks):
+# a case's augment must be one the champion is still offered. AramHex's per-patch picks above lag a patch behind
+# (16.24 took Purist - Caster from Olaf while the 16.23 picks still had it).
+LIVE = {cid: set(v) for cid, v in json.load(open(os.path.join(ROOT, "simulator", "data", "augment_pools.json")))["pools"].items()}
+
+
+def in_live_pool(cid, aug):
+    return aug is None or aug in LIVE.get(str(cid), set())
 
 
 def items6(b):
@@ -158,6 +171,7 @@ def pairs():
             if len(b6) < 5: continue
             role = STYLE_ROLE.get(b["style"]) or STYLE_ROLE.get(main["style"]) or ut.CROLE.get(champ.lower()) or ""
             augs = [None] + sorted({key_of(t) for t in (b.get("triggers") or []) + [c for c in CONVERTERS if c in pool.get(cid, set())]} - {None})
+            augs = [x for x in augs if in_live_pool(cid, x)]
             yield {"champion": champ, "id": int(cid), "main": main["style"], "alt": b["style"], "niche": bool(b.get("niche")),
                    "role": role, "augs": augs, "main_items": m6, "alt_items": b6}
 
@@ -210,6 +224,16 @@ def lock(res):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--prune"]:
+        # After a patch takes an augment out of a champion's pool: drop the locked cases that use it, without
+        # re-simulating (a full run re-pins every verdict, which needs Nico's OK).
+        cid = {v: k for k, v in ut.names.items()}
+        locked = json.load(open(OUT))
+        keep = [c for c in locked if in_live_pool(cid.get(c["objects"]["champions"][0]), c["augment"])]
+        json.dump(keep, open(OUT, "w"), indent=1)
+        print(len(locked) - len(keep), "locked cases dropped (augment out of the live pool):",
+              [c["id"] for c in locked if c not in keep])
+        sys.exit(0)
     todo = list(cases(with_best(list(pairs()))))
     with ThreadPoolExecutor(4) as ex:
         res = [r for r in ex.map(run, todo) if r]

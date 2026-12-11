@@ -182,7 +182,8 @@ def resolve(ev, value, evs):
 
 def build(cache):
     sim = {c["id"]: c for c in json.load(open(CHAMPS, encoding="utf-8"))["champions"]}
-    version = ".".join(json.loads(bcp.fetch(bcp.CONTENT_METADATA, cache, "content-metadata.json"))["version"].split(".")[:2])
+    cache, meta = bcp.build_cache(cache)
+    version = ".".join(meta["version"].split(".")[:2])
     out = {}
     for champ in sorted({c for c, _ in TABLE}):
         bin_data = json.loads(bcp.fetch(bcp.CHAMP_BIN.format(c=champ.lower()), cache, f"bins/{champ.lower()}.json"))

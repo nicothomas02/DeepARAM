@@ -1,6 +1,7 @@
-import { fittedBound, grade, lowerBound, nextPatch, trueSpread, type Fit } from "./deepscore";
+import { fittedBound, gradeAgainst, lowerBound, nextPatch, trueSpread, type Fit } from "./deepscore";
 import type { ItemTier } from "./items";
 import { clashWith } from "./item-limits";
+import itemTransforms from "@/data/item-transforms.json";
 
 // Scoring shared by the champion page's server code (lib/champion-page.ts) and the top card's timeframe picker,
 // which re-ranks builds in the browser for the patches picked (components/champion/Timeframe.tsx).
@@ -49,13 +50,18 @@ const MEDIAN_GAMES = 1000; // pseudo-games for an item of median popularity, as 
 const PRIOR = 0.25; // the average's weight, in median items' worth of games
 
 /** DeepScore for each row against the rest of the champion's list (items, builds, spell pairs; lib/deepscore.ts), best first.
- *  `fit`: fitted next-patch settings (single items); without it, the old hand-set prior (builds, spell pairs). */
+ *  `fit`: fitted next-patch settings (single items); without it, the old hand-set prior (builds, spell pairs).
+ *  `opts.extra`: rows scored on the given rows' scale (their average, spread and grades) without moving any of them,
+ *  as the Tier List's build rows are (lib/deepscore.ts gradeAgainst); returned with them. */
 export function scoreRows<T extends { winRate: number; pickRate: number }>(
-  given: T[],
+  given0: T[],
   fit: Fit | null = null,
-  opts: { bound?: boolean } = {},
+  opts: { bound?: boolean; extra?: T[] } = {},
 ): (T & { deepScore?: number; deepEdge?: number })[] {
-  if (!given.length) return given;
+  if (!given0.length) return given0;
+  const ref = given0.length;
+  const given = [...given0, ...(opts.extra ?? [])];
+  const of = <X,>(xs: X[]) => xs.slice(0, ref);
   // Rows with earlier patches pooled in score on those (Nico 2026-11-23: small samples); the rows returned are the
   // given ones, with their live-patch numbers.
   // Rows an augment pushes (augmentFree, Nico chose 2026-11-29 "Yes, everywhere (estimated)") score without the
@@ -69,10 +75,10 @@ export function scoreRows<T extends { winRate: number; pickRate: number }>(
     const g = (row as { games?: number }).games;
     return { ...row, winRate: row.winRate - a.points / 100, ...(g ? { games: g * (1 - a.share) } : {}) };
   });
-  const picks = list.map((r) => r.pickRate).sort((x, y) => x - y);
+  const picks = of(list).map((r) => r.pickRate).sort((x, y) => x - y);
   const median = picks[Math.floor(picks.length / 2)] || 1;
-  const total = list.reduce((s, r) => s + r.pickRate, 0) || 1;
-  const mean = list.reduce((s, r) => s + r.winRate * r.pickRate, 0) / total;
+  const total = of(list).reduce((s, r) => s + r.pickRate, 0) || 1;
+  const mean = of(list).reduce((s, r) => s + r.winRate * r.pickRate, 0) / total;
   // Real games when every row has them (Nico, 2026-11-21: popularity alone shouldn't read as good). Each row's lead
   // over the list is shrunk by its own sampling noise (empirical Bayes: tau2 / (tau2 + v)) and scored on that
   // estimate, with no extra penalty for a smaller sample: once a row has a real following (MIN_FOLLOWING or enough
@@ -85,7 +91,7 @@ export function scoreRows<T extends { winRate: number; pickRate: number }>(
     // which read the spread of a few-game list as real and left a 5-of-7 skill order nearly unshrunk over 14 of 21
     // (champion study 2026-11-28: Bel'Veth's card led with W>E>Q from 7 lobby games).
     const vs = list.map((r, i) => (mean * (1 - mean)) / games[i]);
-    const tau2 = trueSpread(list.map((r) => r.winRate), vs);
+    const tau2 = trueSpread(of(list).map((r) => r.winRate), of(vs));
     const bounds = list.map((r, i) => {
       // bound (Nico 2026-11-23, analysis/scoring/RESULTS.md): rank on the estimate minus one typical miss, as the Tier
       // List does. Rarely picked rows really do win less next patch (augments under 1% of the top row's games: -4 pts),
@@ -96,7 +102,7 @@ export function scoreRows<T extends { winRate: number; pickRate: number }>(
       const w = tau2 / (tau2 + vs[i]);
       return mean + w * (r.winRate - mean);
     });
-    const grades = grade(bounds);
+    const grades = gradeAgainst(bounds, of(bounds));
     return given
       .map((r, i) => ({ ...r, deepScore: grades[i].deepScore, deepEdge: grades[i].edge }))
       .sort((x, y) => y.deepScore! - x.deepScore! || y.pickRate - x.pickRate);
@@ -111,7 +117,7 @@ export function scoreRows<T extends { winRate: number; pickRate: number }>(
           PRIOR * MEDIAN_GAMES,
         ),
   );
-  const grades = grade(bounds);
+  const grades = gradeAgainst(bounds, of(bounds));
   return given
     .map((r, i) => ({ ...r, deepScore: grades[i].deepScore, deepEdge: grades[i].edge }))
     .sort((x, y) => y.deepScore! - x.deepScore! || y.pickRate - x.pickRate);
@@ -159,7 +165,20 @@ export function augmentPrior(lists: Record<string, LeadRow[]>): AugmentPrior {
     }
   const tau2 = trueSpread(raw.map((r) => r.mu), raw.map((r) => r.mv));
   const out = new Map(raw.map((r) => [r.key, (tau2 / (tau2 + r.mv)) * r.mu]));
-  return (champion, id) => out.get(`${champion}:${id}`) ?? 0;
+  // A champion without games for an augment (a patch's new augment, projectedLead) leans on every champion that has
+  // them, shrunk the same way; an augment no champion has games with yet stays at 0.
+  const all = new Map([...sum].map(([id, s]) => [id, (tau2 / (tau2 + 1 / s.w)) * (s.wx / s.w)]));
+  return (champion, id) => out.get(`${champion}:${id}`) ?? all.get(id) ?? 0;
+}
+
+/** A projected lead (patch day, 2026-12-10) for an augment with no games on this champion yet, on priorLeads' scale,
+ *  so a new augment gets a Projected DeepScore while the rest of the list keeps its real-games ranking: the
+ *  simulator's lead for it (`sim`, win-rate fraction; data/estimates/augment_projected.json), else how it leads on the
+ *  champions that have games with it (`mu`), times the fit's carry-over. Null when neither backs a projection (an
+ *  augment the simulator can't model yet, King Me on 16.24): the page shows it unscored. */
+export function projectedLead(mu: number, sim: number | undefined, fit: Fit): number | null {
+  if (typeof sim === "number") return fit.b * sim;
+  return mu ? fit.b * mu : null;
 }
 
 /** Each augment's score on this champion, as a win-rate lead (fraction): the lead shrunk toward the prior `mu`, times
@@ -182,6 +201,15 @@ export function priorLeads(list: LeadRow[], mu: (id: number) => number, fit: Fit
 
 /** Share of the most common row's pick rate a row needs to lead a list (FOLLOWED). */
 export const MIN_FOLLOWING = 0.25;
+/**
+ * Real games at which a six-item build may lead on DeepScore whatever share of players follow it: the site's Few-games
+ * threshold, where a win rate is good to about 1 point (Nico's standing rules 2026-12-05: "default = highest DeepScore
+ * regardless of popularity", "ahead of the meta"; Yunara's 27k-game Bloodthirster build). MIN_FOLLOWING applies below it.
+ */
+export const LEAD_GAMES = 10_000;
+/** Whether a build row may lead: MIN_FOLLOWING of the most common row's pick rate, or LEAD_GAMES real games. */
+export const hasFollowing = (r: { pickRate: number; games?: number; pooled?: Pooled }, top: number): boolean =>
+  r.pickRate >= MIN_FOLLOWING * top || (gamesOf(r) ?? 0) >= LEAD_GAMES;
 /**
  * Real games a row needs to lead an item, boots, spell-pair or core list (Nico chose 2026-11-24, "maybe consider flat
  * sample size minimum instead of percentage requirement"), counted as the games its DeepScore stands on (pooled where
@@ -278,10 +306,14 @@ export function followed<T extends { pickRate: number }>(rows: T[], share = MIN_
  * only the champion's AP players buy (Nico, 2026-11-20: make every champion's card read like a real build).
  */
 export function alongCore<T extends { items: number[] }>(pool: T[], core: number[], full: { items: number[] }[]): T[] {
+  // an item and the form it turns into are one item (Archangel's Staff in a core, Seraph's Embrace in a six-item build)
   const along = new Set<number>();
-  for (const f of full) if (core.filter((i) => f.items.includes(i)).length >= Math.min(2, core.length)) f.items.forEach((i) => along.add(i));
+  for (const f of full) {
+    const held = new Set(f.items.map(boughtForm));
+    if (core.filter((i) => held.has(boughtForm(i))).length >= Math.min(2, core.length)) held.forEach((i) => along.add(i));
+  }
   if (!along.size) return pool;
-  const ok = (r: T) => along.has(r.items[0]);
+  const ok = (r: T) => along.has(boughtForm(r.items[0]));
   return [...pool.filter(ok), ...pool.filter((r) => !ok(r))];
 }
 
@@ -494,8 +526,9 @@ export function fullPicks<T extends ItemRow>(core: ItemRow, slots: { slot: numbe
  * 173 champions: the per-slot path was a real build for only 66 (and won 2.0 pts less than the best followed real
  * build where it was); this one is a real build (boots aside) for 148, and a followed build holds the core for 165.
  */
-/** Items that turn into another in your inventory -> the item bought (same as the build engine's TRANSFORMED_FROM). */
-const TRANSFORMED: Record<number, number> = { 3040: 3003, 3042: 3004, 3121: 3119, 2530: 2526, 3160: 3154 };
+/** Items that turn into another in your inventory -> the item bought, from the game's item data (specialRecipe;
+ *  web/scripts/fetch_item_groups.py writes it each patch). The build engine's TRANSFORMED_FROM must match it (test). */
+const TRANSFORMED: Record<number, number> = Object.fromEntries(Object.entries(itemTransforms).map(([k, v]) => [Number(k), v]));
 /** The item a player buys for an item id (Mayhem copies and transformed forms folded: Seraph's Embrace -> Archangel's). */
 export const boughtForm = (i: number): number => { const b = i >= 100000 ? i % 10000 : i; return TRANSFORMED[b] ?? b; };
 
@@ -516,7 +549,7 @@ export function realFullPicks<T extends ItemRow>(
   const holds = (r: ItemRow, ids: number[]) => ids.every((i) => r.items.some((j) => n(j) === n(i)));
   const top = Math.max(0, ...builds.map((r) => r.pickRate));
   // the build's items past the core must fit the core (fits: champion-page critFits), else the next followed build
-  const fol = builds.filter((r) => r.items.length >= size && r.pickRate >= MIN_FOLLOWING * top
+  const fol = builds.filter((r) => r.items.length >= size && hasFollowing(r, top)
     && r.items.every((i) => core.items.some((c) => n(c) === n(i)) || isBoots(i) || fits(i)));
   const byScore = (a: ItemRow, b: ItemRow) => (b.deepScore ?? 0) - (a.deepScore ?? 0);
   const withCore = fol.filter((r) => holds(r, core.items)).sort(byScore);

@@ -68,6 +68,7 @@ export function RangePicker({ ranges }: { ranges: RangeOption[] }) {
             key={r.key}
             type="button"
             aria-pressed={r.key === shown.key}
+            title={r.patches.length === 1 ? t("Patch {patch}", { patch: patchName(r.patches[0]) }) : t("Patches {a} to {b}", { a: patchName(r.patches[0]), b: patchName(r.patches[r.patches.length - 1]) })}
             onClick={() => {
               pick(r.key);
               setParams({ range: r.key === "live" ? null : r.key });
@@ -77,10 +78,14 @@ export function RangePicker({ ranges }: { ranges: RangeOption[] }) {
           </button>
         ))}
       </div>
-      <small className="stat-range-span">
-        {first === last ? t("Patch {patch}", { patch: first }) : t("Patches {a} to {b}", { a: first, b: last })}
-        {shown.key !== "live" && <> · {t("The rest of the page stays on the live patch.")}</>}
-      </small>
+      {/* The live patch's number left the line (2026-12-05: the same case as the champion page's patch line); its
+          button says it on hover. A wider range still names its patches. */}
+      {shown.key !== "live" && (
+        <small className="stat-range-span">
+          {first === last ? t("Patch {patch}", { patch: first }) : t("Patches {a} to {b}", { a: first, b: last })} ·{" "}
+          {t("The rest of the page stays on the live patch.")}
+        </small>
+      )}
     </div>
   );
 }

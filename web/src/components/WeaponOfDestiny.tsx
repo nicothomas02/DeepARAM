@@ -82,7 +82,6 @@ export default function WeaponOfDestiny({
   );
   const gamesHelp = t("Games with Weapon of Destiny where this was the first Legendary item, so the Weapon.");
   const columns: Column[] = [
-    { key: "tier", label: t("Tier"), format: "tier", sortKey: "rank", hint: scoreHelp },
     { key: "name", label: t("Item"), format: "item", iconKey: "icon", hrefKey: "href" },
     { key: "score", label: "DeepScore", format: "deepscore", sortKey: "rank", hint: scoreHelp },
     { key: "games", label: t("Games"), format: "int", hint: gamesHelp },
@@ -131,7 +130,7 @@ export default function WeaponOfDestiny({
       hrefKey: "href",
       sortable: false,
       hint: t(
-        "From real games with the augment: among the items the champion often makes its Weapon, the one that wins most above its usual.",
+        "From real games with the augment: the best item by DeepScore among those with 1,000+ games as this champion's Weapon. Most popular on its champion page shows the most picked one.",
       ),
     },
     {

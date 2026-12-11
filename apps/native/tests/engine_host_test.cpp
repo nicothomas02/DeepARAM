@@ -75,6 +75,23 @@ int main() {
       auto me = host.eval_json("!!liveGame(live, 0, [], null)", &e2);
       CHECK(me && *me == "true");
     }
+    // Viego: Live Client Data names a possessing Viego after his victim; the champion stays the most seen one and
+    // skill levels never drop or follow the borrowed abilities (unusual kits audit 2026-12-05)
+    {
+      std::string e3;
+      auto vg = host.eval_json(
+          "(() => { const mk = (t, me, sk) => ({gameData:{gameTime:t},activePlayer:{riotId:'V#1',abilities:"
+          "{Q:{abilityLevel:sk[0]},W:{abilityLevel:sk[1]},E:{abilityLevel:sk[2]},R:{abilityLevel:sk[3]}}},"
+          "allPlayers:[{riotId:'V#1',team:'ORDER',level:9,rawChampionName:'game_character_displayname_'+me,items:[]}]});"
+          " for (let t = 1; t <= 60; t++) liveGame(mk(t, 'Viego', [3,1,1,1]), t, [], null);"
+          " const a = liveGame(mk(61, 'Malphite', [0,0,0,0]), 61, [], null);"
+          " const b = liveGame(mk(62, 'Viego', [3,2,1,0]), 62, [], null);"
+          " const c = liveGame(mk(1, 'Ornn', [1,0,0,0]), 1, [], null);"
+          " return [a.champ, a.skills, b.champ, b.skills, c.champ, c.skills]; })()",
+          &e3);
+      CHECK(vg && *vg == R"(["Viego",[3,1,1,1],"Viego",[3,2,1,1],"Ornn",[1,0,0,0]])");
+      if (vg) std::fprintf(stderr, "%s\n", vg->c_str());
+    }
     // the re-plan key ignores the clock, gold and score
     auto k1 = host.eval_json("liveKey(live)", &err);
     CHECK(host.eval_json("(live.activePlayer.currentGold = 2000, live.allPlayers[0].scores.kills = 9, 0)", &err));
@@ -97,6 +114,36 @@ int main() {
     if (f1) std::fprintf(stderr, "%s\n", f1->c_str());
     auto f2 = host.eval_json("liveFlags(liveGame(live,3,[],null), pl, rec, 3).length", &err);
     CHECK(f2 && *f2 == "0");
+    // a component or starter off the path is its own kind (2026-12-07: 17 of 29 misses were parts), and every flag
+    // carries the augments taken so far
+    CHECK(host.eval_json("(live.allPlayers[0].items.push({slot:0,itemID:1001}), 0)", &err));
+    auto fc = host.eval_json("liveFlags(liveGame(live,3.5,[],null), pl, rec, 3.5, [1022, 3131]).map((f) => f.what + ':' + f.seen + ':' + f.augments.join('/'))", &err);
+    CHECK(fc && *fc == R"(["component_not_in_path:1001:1022/3131"])");
+    if (fc) std::fprintf(stderr, "%s\n", fc->c_str());
+    // a quest reward (Wooglet's Witchcap 228002, granted by its augment) is never a miss, augments read or not
+    CHECK(host.eval_json("(live.allPlayers[0].items.push({slot:5,itemID:228002}), 0)", &err));
+    auto fq = host.eval_json("liveFlags(liveGame(live,3.7,[],null), pl, rec, 3.7, []).length", &err);
+    CHECK(fq && *fq == "0");
+    CHECK(host.eval_json("(live.allPlayers[0].items.pop(), 0)", &err));
+    // an item the data knows only in a Mayhem form (Diadem of Songs 322530, Muramana 223042) is that item in any form the
+    // game reports it in, never an unseen "2530" or "3042"
+    CHECK(host.eval_json("(rec[322530] = ['Diadem of Songs', 2500, []], live.allPlayers[0].items.push({slot:5,itemID:322530}), 0)", &err));
+    auto fd = host.eval_json("liveFlags(liveGame(live,3.8,[],null), pl, rec, 3.8, []).map((f) => f.what + ':' + f.seen)", &err);
+    CHECK(fd && *fd == R"(["item_not_in_path:2530"])");
+    if (fd) std::fprintf(stderr, "%s\n", fd->c_str());
+    CHECK(host.eval_json("(live.allPlayers[0].items.pop(), delete rec[322530], 0)", &err));
+    CHECK(host.eval_json("(rec[223042] = ['Muramana', 2900, []], live.allPlayers[0].items.push({slot:5,itemID:3042}), 0)", &err));
+    auto fm = host.eval_json("liveFlags(liveGame(live,3.9,[],null), pl, rec, 3.9, []).map((f) => f.kind + ':' + f.seen)", &err);
+    CHECK(fm && *fm == R"(["prediction_miss:3042"])");
+    if (fm) std::fprintf(stderr, "%s\n", fm->c_str());
+    CHECK(host.eval_json("(live.allPlayers[0].items.pop(), delete rec[223042], 0)", &err));
+    // the trinket slot (Mayhem's Poro-Snax, 220013) is never flagged, mine or an enemy's; a Mayhem copy of a known item
+    // (223031) is that item; an id whose base isn't an item is flagged whole, not as its last four digits
+    CHECK(host.eval_json("(live.allPlayers[0].items.push({slot:6,itemID:220013},{slot:5,itemID:223031},{slot:1,itemID:229999}),"
+                         " live.allPlayers[2].items.push({slot:6,itemID:220013}), 0)", &err));
+    auto f3 = host.eval_json("liveFlags(liveGame(live,4,[],null), pl, rec, 4).map((f) => f.kind + ':' + f.what + ':' + f.seen)", &err);
+    CHECK(f3 && *f3 == R"(["new_situation:unseen_item:229999"])");
+    if (f3) std::fprintf(stderr, "%s\n", f3->c_str());
   }
 
   {

@@ -67,5 +67,17 @@
  "Patch {patch}": "Patch {patch}",
  "{n} champions, miss {mae} pts against {base}, {in95}% in range": "{n} campioni, abatere {mae} pct. față de {base}, {in95}% în interval",
  "All patches": "Toate patch-urile",
- "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "Patch {patch}: prognoza pentru 1 campion este salvată. Rezultatul vine după o săptămână de meciuri (ziua {day} din {of})."
+ "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "Patch {patch}: prognoza pentru 1 campion este salvată. Rezultatul vine după o săptămână de meciuri (ziua {day} din {of}).",
+ "Niche:": "Nișă:",
+ "Main": "Principal",
+ "Default build": "Build implicit",
+ "projected to beat the default": "se estimează că îl va depăși pe cel implicit",
+ "gains on the default": "câștigă teren față de cel implicit",
+ "loses ground to the default": "pierde teren față de cel implicit",
+ "Next patch's builds": "Buildurile din patchul următor",
+ "projected": "estimare",
+ "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.": "Buildurile fiecărui campion, așa cum le arată pagina lui, rulate din nou în simulator cu cifrele serverului de test. Cifra este schimbarea buildului implicit în luptele de echipă; rândurile spun ce builduri se mișcă unele față de altele.",
+ "No champion's builds move by more than 1% on the test server's numbers.": "Niciun build de campion nu se mișcă cu peste 1% cu cifrele serverului de test.",
+ "1 more champion is reached by a change, but its builds move by less than 1%.": "O schimbare mai atinge 1 campion, dar buildurile lui se mișcă sub 1%.",
+ "{n} more champions are reached by a change, but their builds move by less than 1%.": "O schimbare mai atinge {n} campioni, dar buildurile lor se mișcă sub 1%."
 }

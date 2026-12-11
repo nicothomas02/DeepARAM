@@ -120,6 +120,173 @@ def champ_job(name):
     return r
 
 
+# The site's own builds on PBE numbers (Nico 2026-12-01: "re-run default builds with the simulator on PBE data so the PBE
+# tab shows which builds change next patch"). Each champion page build tab (web/scripts/dump-site-builds.ts: boots, core,
+# the two after it) is simulated as build_verdicts.py compares builds: six items, 5-enemy fights at level 17, the role
+# score over UT_SEEDS seeds (role weights web/src/data/item-purpose.json; enchanter builds as support, tank as tank),
+# live and PBE numbers on the same seeds, so a build nothing touches scores exactly 0.
+SITE_TRIALS = "300"
+SITE_SEEDS = [7, 8, 9, 10]
+SITE_LEVEL = 17
+MIN_AUG_PICKS = 200  # an augment case needs this many of the champion's live-patch picks (build_verdicts.py pools)
+
+
+# The role whose weights score a damage tab's own change when the champion's role is support or tank.
+DAMAGE_ROLE = {"crit": "marksman", "onhit": "marksman", "lethality": "assassin", "ap": "mage", "fighter": "fighter"}
+
+
+def own_role(style, role):
+    """The role that scores a tab's own change: a damage tab (crit, on-hit, lethality, AP, fighter) on a support or tank
+    champion takes its damage role, since the support weights count damage against a build."""
+    return DAMAGE_ROLE[style] if role in ("support", "tank") and style in DAMAGE_ROLE else role
+
+
+def site_summary(task):
+    """task = (champion, item keys, augment key or None, game data or None, seed) -> (task, simulator summary)."""
+    champ, items, aug, game_data, seed = task
+    cmd = [SIM, "--champ", champ, "--items", ",".join(items), "--trials", SITE_TRIALS, "--seed", str(seed), "--json",
+           "--set", f"level={SITE_LEVEL},enemy_level={SITE_LEVEL},team_size=5"]
+    if aug:
+        cmd += ["--augs", aug]
+    if game_data:
+        cmd += ["--game-data", game_data]
+    out = subprocess.run(cmd, capture_output=True, text=True, cwd=SIMDIR)
+    try:
+        return task, json.loads(out.stdout)["builds"][0]["summary"]
+    except (ValueError, KeyError, IndexError):
+        return task, None
+
+
+def mean_se(v):
+    m = sum(v) / len(v)
+    se = (sum((x - m) ** 2 for x in v) / (len(v) - 1)) ** 0.5 / len(v) ** 0.5 if len(v) > 1 else 0.0
+    return m, se
+
+
+def site_case(champ, builds, aug, runs, score, need):
+    """One champion (and augment) case from its simulated runs: each build's change on PBE numbers, and each other
+    tab's lead over the default tab on live and on PBE numbers. A change counts when it clears need(se) (1%, or twice
+    the seed noise): the smallest gap at which the simulator orders items the way real games do (upgrade_timing.py)."""
+    out = []
+    d = builds[0]
+    for b in builds:
+        lv = [runs.get((b["i"], aug, "live", s)) for s in SITE_SEEDS]
+        pv = [runs.get((b["i"], aug, "pbe", s)) for s in SITE_SEEDS]
+        if not all(lv) or not all(pv):
+            out.append({**b["out"], "error": "simulator run failed"})
+            continue
+        ch, se = mean_se([score(a, p, b["own_role"]) for a, p in zip(lv, pv)])
+        row = {**b["out"], "change_pct": round(ch, 2), "change_se": round(se, 2), "change_counts": abs(ch) > need(se)}
+        if b is not d:
+            dl = [runs.get((d["i"], aug, "live", s)) for s in SITE_SEEDS]
+            dp = [runs.get((d["i"], aug, "pbe", s)) for s in SITE_SEEDS]
+            if all(dl) and all(dp):
+                ll, lse = mean_se([score(a, p, b["role"]) for a, p in zip(dl, lv)])
+                pl, pse = mean_se([score(a, p, b["role"]) for a, p in zip(dp, pv)])
+                sh, sse = mean_se([score(a2, p2, b["role"]) - score(a1, p1, b["role"])
+                                   for a1, p1, a2, p2 in zip(dl, lv, dp, pv)])
+                verdict = lambda m, e: "this" if m > need(e) else "default" if m < -need(e) else "close"  # noqa: E731
+                row["vs_default"] = {"live": round(ll, 1), "pbe": round(pl, 1), "shift": round(sh, 2), "shift_se": round(sse, 2),
+                                     # a damage tab on a support or tank champion shares no yardstick with the
+                                     # default (Senna's crit tab "gained" on her enchanter default after the Big Shot nerf)
+                                     "shift_counts": abs(sh) > need(sse) and b["own_role"] == b["role"],
+                                     "live_winner": verdict(ll, lse), "pbe_winner": verdict(pl, pse)}
+        out.append(row)
+    return out
+
+
+def site_builds(path, champs_l, changed_items, changed_aug_keys, augs_l, augs_p, pools_l, pools_p, own, everyone, procs):
+    """Every touched champion's site builds on live and PBE numbers (module note above SITE_TRIALS). Touched: its own
+    numbers changed, an item in one of its build tabs changed, or a changed augment it takes (MIN_AUG_PICKS+ picks on
+    the live patch) has a simulator effect; that augment's case runs every tab holding it."""
+    sys.path.insert(0, os.path.join(ROOT, "research", "build-verdicts"))
+    import build_verdicts as bv  # its role score and build roles, so the PBE tab and the locked verdicts score alike
+    lst = json.loads(subprocess.run([SIM, "--list", "--json"], capture_output=True, text=True, cwd=SIMDIR).stdout)
+    key = {i["id"]: i["key"] for i in lst["items"] if i.get("modeled")}
+    sim_id = {c["id"].lower(): c["id"] for c in champs_l["champions"]}
+    crole = {c["id"].lower(): c.get("role") for c in champs_l["champions"]}
+    site = json.load(open(path, encoding="utf-8"))["champions"]
+    patches = sorted((p for p in os.listdir(os.path.join(ROOT, "data", "aramhex", "patches")) if p[0].isdigit()),
+                     key=lambda p: [int(x) for x in p.split(".")])
+    picks_file = os.path.join(ROOT, "data", "aramhex", "patches", patches[-1], "augments.json")
+    picks = json.load(open(picks_file)) if os.path.exists(picks_file) else {}
+    aug_id = {k: (augs_p.get(k) or augs_l.get(k))["id"] for k in changed_aug_keys}
+    todo, cases = [], []
+    for alias, c in sorted(site.items()):
+        champ = sim_id.get(alias.lower())
+        if not champ:
+            continue
+        builds = []
+        for i, b in enumerate(c["builds"]):
+            items = [key.get(x) or key.get(x % 10000) for x in b["items"]]
+            if len(b["items"]) < 5 or not all(items):
+                continue
+            role = (bv.STYLE_ROLE.get(b["style"]) or bv.STYLE_ROLE.get(c["builds"][0]["style"]) or crole.get(alias.lower()) or "")
+            # A tab's own change is scored by its own kind of build: a crit or AP tab on a tank or enchanter champion
+            # is a damage build, and the support weights (which count damage against a build, Senna's crit tab with
+            # the Big Shot nerf read +4.6%) would turn its losses into gains. Tab against default keeps one shared role.
+            builds.append({"i": i, "keys": items, "role": role, "own_role": own_role(b["style"], role),
+                           "out": {"style": b["style"], "default": b["default"], "niche": b["niche"], "items": b["items"]}})
+        if not builds or not builds[0]["out"]["default"]:
+            continue
+        cid = str(c.get("id"))
+        champ_picks = {}
+        for t, v in (picks.get(cid) or {}).items():
+            k = bv.key_of(int(t)) if t.isdigit() else None
+            if k:
+                champ_picks[k] = champ_picks.get(k, 0) + v[0]
+        in_pool = set(pools_l.get(cid, [])) | set(pools_p.get(cid, []))
+        augs = [a for a in sorted(changed_aug_keys) if a in in_pool and champ_picks.get(a, 0) >= MIN_AUG_PICKS]
+        hit = champ in own or any(set(b["keys"]) & changed_items for b in builds)
+        if everyone or hit:
+            cases.append((alias, c, champ, builds, None))
+        cases += [(alias, c, champ, builds, a) for a in augs]
+    for alias, c, champ, builds, aug in cases:
+        for b in builds:
+            for side, gd in (("live", LIVE_ARG), ("pbe", PBE_ARG)):
+                todo += [((champ, tuple(b["keys"]), aug, gd, s), (alias, b["i"], aug, side, s)) for s in SITE_SEEDS]
+    print(f"pbe_preview: site builds: {len(cases)} cases ({len({c[0] for c in cases})} champions), {len(todo)} runs", flush=True)
+    runs = {}
+    with Pool(procs) as pool:
+        for (task, s), tag in zip(pool.imap(site_summary, [t for t, _ in todo], chunksize=8), (g for _, g in todo)):
+            runs[tag] = s
+    out = []
+    for alias, c, champ, builds, aug in cases:
+        mine = {k[1:]: v for k, v in runs.items() if k[0] == alias}
+        rows = site_case(champ, builds, aug, mine, bv.score, lambda se: max(FLOOR_PCT, 2 * (se or 0)))
+        d = rows[0]
+        moved = [r for r in rows if r.get("change_counts") or (r.get("vs_default") or {}).get("shift_counts")]
+        overtakes = [r["style"] for r in rows[1:] if (r.get("vs_default") or {}).get("pbe_winner") == "this"
+                     and r["vs_default"]["live_winner"] != "this"]
+        falls = [r["style"] for r in rows[1:] if (r.get("vs_default") or {}).get("live_winner") == "this"
+                 and r["vs_default"]["pbe_winner"] != "this"]
+        out.append({"champion": alias, "name": c.get("name") or alias, "id": c.get("id"),
+                    "augment": {"key": aug, "id": aug_id[aug], "name": (augs_p.get(aug) or augs_l.get(aug))["name"]} if aug else None,
+                    "builds": rows, "default_change_pct": d.get("change_pct"), "moves": bool(moved),
+                    "overtakes_default": overtakes, "falls_behind_default": falls})
+    return out
+
+
+# A whole build's change counts from 1% (upgrade_timing.FLOOR: under it the simulator orders items no better than a coin
+# flip against real games) or twice its seed noise.
+FLOOR_PCT = 1.0
+
+
+def dump_site_builds():
+    """The champion pages' build tabs (web/scripts/dump-site-builds.ts) in a temp file, or None without web/node_modules."""
+    web = os.path.join(ROOT, "web")
+    if not os.path.isdir(os.path.join(web, "node_modules")):
+        return None
+    import tempfile
+    path = os.path.join(tempfile.mkdtemp(prefix="pbe-preview-"), "site-builds.json")
+    r = subprocess.run(["npx", "vite-node", "--config", "vitest.config.ts", "scripts/dump-site-builds.ts", path], cwd=web,
+                       capture_output=True, text=True)
+    if r.returncode != 0 or not os.path.exists(path):
+        print("pbe_preview: dump-site-builds failed:", (r.stderr or r.stdout)[-2000:], flush=True)
+        return None
+    return path
+
+
 def pen_job(args):
     """One breakpoint row on live and on PBE numbers, in the same run (the saved live file can be older than today's
     builds data, so it is no fair control)."""
@@ -271,6 +438,18 @@ def main():
         builds.append(r)
         print(f"  [{i}/{len(run)}] {n}: change alone {r.get('change_alone_pct')}%, best build changes: {r.get('best_build_changes')}", flush=True)
 
+    # 2b. The site's own build tabs on PBE numbers: which of the builds the champion pages show move next patch
+    site_path = opt("--site-builds", None) or dump_site_builds()
+    # Both sides modeled: an augment the simulator models on one side only is a simulator change, not a game change
+    # (the live file got a newer effect the PBE build hasn't picked up yet), so it never reaches the PBE tab.
+    changed_aug_keys = {c["key"] for c in aug_changes
+                        if c["kind"] == "changed" and modeled(augs_l[c["key"]]) and modeled(augs_p[c["key"]])}
+    own_ids = {c["id"] for c in champs_l["champions"] if c["name"] in {x["champion"] for x in champ_changes}}
+    site = (site_builds(site_path, champs_l, changed_items, changed_aug_keys, augs_l, augs_p, pools_l, pools_p, own_ids,
+                        "--all" in argv, procs) if site_path else None)
+    if site is None:
+        print("pbe_preview: no site builds (npm ci in web/, or --site-builds FILE): skipping the site builds step", flush=True)
+
     # 3. Pen and shred breakpoints (engine penSecond) for the rows a change touches
     src = json.load(open(os.path.join(ROOT, "research", "item-timing", "pen_breakpoints.json")))
     state = {int(k): v for k, v in src["state"].items()}
@@ -345,13 +524,14 @@ def main():
 
     result = {
         "_about": "PBE build preview (simulator/tools/pbe_preview.py): the PBE patch's numbers run through the simulator and "
-                  "checked against the build engine's data before patch day. Estimated; the PBE can still change. Not read "
-                  "by live tabs or apps.",
+                  "checked against the build engine's data before patch day. Estimated; the PBE can still change. Only the PBE "
+                  "tab reads it (site_builds: the \"Next patch's builds\" card); live tabs and apps don't.",
         "built": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "versions": versions,
         "changes": {"items": item_changes, "champions": champ_changes, "augments": aug_changes,
                     "pools": [{"augment": k, **v} for k, v in sorted(pool_moves.items())]},
-        "builds": builds, "pen_breakpoints": pen, "fresh_start": fresh, "flags": flags, "checked_ok": ok,
+        "builds": builds, "site_builds": site, "pen_breakpoints": pen, "fresh_start": fresh, "flags": flags, "checked_ok": ok,
         "summary": {"best_builds_change": [b["champion"] for b in builds if b.get("best_build_changes")],
+                    "site_builds_move": sorted({c["champion"] for c in site or [] if c["moves"]}),
                     "pen_breakpoints_change": [f"{r['champion']}:{r['pen']}" for r in pen if r["engine_changes"]],
                     "flags": len(flags)},
     }
@@ -367,7 +547,7 @@ def markdown(r):
     v = r["versions"]
     L = [f"# PBE build preview: {v['live']} -> {v['pbe']}", "",
          f"Built {r['built']} by `simulator/tools/pbe_preview.py`. Estimated: the PBE can still change, and server-side "
-         "Mayhem modifiers only arrive with the patch notes. Nothing on live tabs or apps reads this.", ""]
+         "Mayhem modifiers only arrive with the patch notes. Only the PBE tab reads this (its \"Next patch's builds\" card); live tabs and apps don't.", ""]
     c = r["changes"]
     L += ["## What the simulator sees change", ""]
     for x in c["champions"]:
@@ -392,6 +572,26 @@ def markdown(r):
                      f"{', '.join(b['live']['items'])} | {', '.join(b['pbe']['items'])} |")
     else:
         L.append("No champion is touched by a change the simulator can model.")
+    L += ["", "## The site's builds on PBE numbers (the PBE tab's \"Next patch's builds\")", ""]
+    if r.get("site_builds") is None:
+        L.append("Not run: no site builds (npm ci in web/, or --site-builds FILE).")
+    elif not r["site_builds"]:
+        L.append("No champion's build tabs are reached by a change the simulator can model.")
+    else:
+        L += ["Each champion page build tab (boots, core, the two after it), six items, 5-enemy fights at level 17, role "
+              f"score over seeds {', '.join(map(str, SITE_SEEDS))}; a change counts past 1% and twice its seed noise.", "",
+              "| Champion | Augment | Build | Change on PBE | Vs default live | Vs default PBE | Shift | Counts |",
+              "|---|---|---|---|---|---|---|---|"]
+        for c in sorted(r["site_builds"], key=lambda c: (not c["moves"], c["champion"], c["augment"] is not None)):
+            for b in c["builds"]:
+                if "error" in b:
+                    L.append(f"| {c['name']} | {(c['augment'] or {}).get('name', '')} | {b['style']} | {b['error']} | | | | |")
+                    continue
+                v = b.get("vs_default") or {}
+                L.append(f"| {c['name']} | {(c['augment'] or {}).get('name', '')} | {b['style'] or 'main'}{' (default)' if b['default'] else ''} | "
+                         f"{b['change_pct']:+.2f}% | {v.get('live', '')} | {v.get('pbe', '')} | "
+                         f"{'' if not v else format(v['shift'], '+.2f')} | "
+                         f"{'yes' if b.get('change_counts') or v.get('shift_counts') else 'no'} |")
     L += ["", "## Pen and shred breakpoints (engine penSecond)", ""]
     if r["pen_breakpoints"]:
         L += ["Clear breakpoints (slot, from which enemy resist the item beats the planned one), live and PBE numbers "

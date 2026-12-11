@@ -82,7 +82,11 @@ export const viewport: Viewport = {
 // Phones and tablets on iOS or Android get the mobile layout (bottom tab bar, compact header).
 // Desktop browsers keep the regular layout at any window size. iPadOS reports itself as a Mac,
 // so a Mac with a touch screen counts as iOS. Runs before paint so the layout doesn't jump.
-const DEVICE_SCRIPT = `try{var u=navigator.userAgent;if(/iPhone|iPad|iPod|Android/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))document.documentElement.dataset.device="mobile"}catch(e){}`;
+const DEVICE_SCRIPT = `try{var u=navigator.userAgent;if(/iPhone|iPad|iPod|Android/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))document.documentElement.dataset.device="mobile"}catch(e){}` +
+  // Inside the desktop app: its page script also keeps the platform in this origin's storage, which only the app's own
+  // web view has, so the site marks itself as the app before it draws even if the script runs late (Nico 2026-12-06:
+  // the app still showed "Get the app").
+  `try{var a=localStorage.getItem("deeparam-app");if(a==="windows"||a==="linux")document.documentElement.dataset.app=a}catch(e){}`;
 
 // The header's Light / Dark choice, applied before paint so the page doesn't flash the other theme.
 // New visitors start in dark mode; "system" follows the device.

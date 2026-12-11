@@ -23,6 +23,7 @@ import json, math, os, random, statistics as st, subprocess, sys, tempfile, conc
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from real_builds import R, load as load_ids, real_build, spearman
+import reproducibility
 
 TARGET_CHAMPS = json.load(open(f"{R}/simulator/data/champions.json"))["champions"]
 REAL = {c["champion_id"]: c for c in json.load(open(f"{R}/data/cn/champions.json"))["champions"]}
@@ -220,7 +221,10 @@ def calibration_point(date):
             "clear_pairs": h["clear_pairs"], "rank_agreement": h["rank_agreement"],
             "calibration_slope": h["calibration_slope"], "error_points": h["error_points"],
             "site_score_direction_agreement": s["direction_agreement"],
-            "augment": {k: a.get(k) for k in ("direction_agreement", "direction_ci95", "clear_pairs", "calibration_slope")}}
+            "augment": {k: a.get(k) for k in ("direction_agreement", "direction_ci95", "clear_pairs", "calibration_slope")},
+            # the most any predictor could score: how often real win rates order the same kind of pairs the same way
+            # in an independent sample (tools/reproducibility.py, Nico 2026-12-05)
+            "reachable": reproducibility.ceiling()}
 
 
 # When the simulator is ready to lean on for build choices it makes alone (the overlay's augment advisor first;
@@ -282,6 +286,15 @@ def option_list(rep):
 OPTION_ROWS = 5
 
 
+def build_gap_list(rep):
+    """Champions whose simulator-only pick (item or 3-item core) real games clearly rate below the data-only pick,
+    worst first, with the overall counts (calibration.json build_gaps, written the same day; Nico 2026-12-10)."""
+    p = os.path.join(R, "simulator", "analysis", "calibration.json")
+    cal = json.load(open(p)) if os.path.exists(p) else {}
+    bg = cal.get("build_gaps") if cal.get("date") == rep["date"] else None
+    return {"summary": bg["summary"], "rows": bg["rows"][:OPTION_ROWS]} if bg else {}
+
+
 def main():
     mode = sys.argv[1]
     if mode == "history":
@@ -305,7 +318,8 @@ def main():
         pt = weekly_point(rep)
         wh["points"] = [p for p in wh["points"] if p["date"] != pt["date"]] + [pt]  # a rerun the same day replaces it
         wh["points"].sort(key=lambda p: p["date"])
-        wh["disagreements"] = {"date": rep["date"], "rows": disagreement_list(rep), "options": option_list(rep)}
+        wh["disagreements"] = {"date": rep["date"], "rows": disagreement_list(rep), "options": option_list(rep),
+                             "builds": build_gap_list(rep)}
         wh["ready"] = readiness(wh["points"])
         wh["note"] = ("Weekly accuracy of the simulator against real games (tools/validation.py weekly): each point scores "
                       "that week's simulator with that week's real builds and damage shares (101.qq.com), so a move can "

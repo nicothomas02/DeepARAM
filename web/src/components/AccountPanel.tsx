@@ -131,6 +131,9 @@ export default function AccountPanel({ children }: { children?: React.ReactNode 
     const a = await fetch("/api/account", { cache: "no-store" }).then((r) => r.json()).catch(() => null);
     setProviders(Array.isArray(a?.providers) ? a.providers : []);
     setAccount(a?.signedIn ? a : null);
+    // The page title follows (AccountTitle): "My Stats" signed in, "Sign in" signed out (2026-12-05 site sweep).
+    (window as { deeparamSignedIn?: boolean }).deeparamSignedIn = Boolean(a?.signedIn);
+    window.dispatchEvent(new Event(SIGNED_IN_EVENT));
   }, []);
 
   useEffect(() => {
@@ -312,40 +315,7 @@ function greetName(account: Account) {
   return account.name ?? account.email?.split("@")[0] ?? account.riot?.name.split("#")[0] ?? null;
 }
 
-// The page's sections in order. My Stats, Kitchen builds and Messages come from other components (passed in as
-// children), so their links only show once those sections are on the page.
-const SECTIONS = [
-  { id: "riot", label: "Riot account" },
-  { id: "my-stats", label: "My Stats" },
-  { id: "kitchen", label: "Kitchen builds" },
-  { id: "messages", label: "Messages" },
-  { id: "settings", label: "Profile, sign-in and security" },
-];
-
-function SectionNav() {
-  const t = useT("account");
-  const [present, setPresent] = useState<string[]>([]);
-  useEffect(() => {
-    const look = () => {
-      const ids = SECTIONS.filter((x) => document.getElementById(x.id)).map((x) => x.id);
-      setPresent((old) => (old.join() === ids.join() ? old : ids));
-    };
-    look();
-    const watch = new MutationObserver(look);
-    watch.observe(document.querySelector("main") ?? document.body, { childList: true, subtree: true });
-    return () => watch.disconnect();
-  }, []);
-  if (present.length < 2) return null;
-  return (
-    <nav className="acct-nav" aria-label={t("Jump to")}>
-      {SECTIONS.filter((x) => present.includes(x.id)).map((x) => (
-        <a key={x.id} href={`#${x.id}`}>
-          {t(x.label)}
-        </a>
-      ))}
-    </nav>
-  );
-}
+const SETTINGS_HASHES = ["#settings", "#riot", "#profile", "#security", "#delete"];
 
 function Manage({ account, refresh, children }: { account: Account; refresh: () => Promise<void>; children?: React.ReactNode }) {
   const t = useT("account");
@@ -356,11 +326,14 @@ function Manage({ account, refresh, children }: { account: Account; refresh: () 
   };
   const name = greetName(account);
   const showSignIns = account.providers.length > 0 || account.logins.length > 0;
-  // Folded settings open when the address points into them (#profile, #security, #delete) or a todo link is followed.
+  // The page is your stats (Nico 2026-12-10: "primarily focused on this instead of things like riot account and
+  // settings"): the Riot account, profile, sign-in, security and deleting the account sit behind the Profile settings
+  // button on the welcome card. They open when the address points into them (#riot, #profile, #security, #delete) or a
+  // todo link is followed.
   const [openSettings, setOpenSettings] = useState(false);
   useEffect(() => {
     const check = () => {
-      if (["#settings", "#profile", "#security", "#delete"].includes(location.hash)) {
+      if (SETTINGS_HASHES.includes(location.hash)) {
         setOpenSettings(true);
         requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
       }
@@ -369,6 +342,15 @@ function Manage({ account, refresh, children }: { account: Account; refresh: () 
     addEventListener("hashchange", check);
     return () => removeEventListener("hashchange", check);
   }, []);
+  const toggle = () => {
+    setOpenSettings((o) => !o);
+    // Closing leaves a settings address behind; drop it so following the same link opens them again.
+    if (SETTINGS_HASHES.includes(location.hash)) history.replaceState(history.state, "", location.pathname + location.search);
+  };
+  const todos = [
+    !account.riot && { href: "#riot", text: t("Connect your Riot account") },
+    !account.name && { href: "#profile", text: t("Add a display name and icon") },
+  ].filter((x): x is { href: string; text: string } => !!x);
 
   return (
     <div className="acct-page">
@@ -388,66 +370,76 @@ function Manage({ account, refresh, children }: { account: Account; refresh: () 
         )}
         <div className="acct-welcome-text">
           <h2>{name ? t("Welcome, {name}!", { name }) : t("Welcome!")}</h2>
-          {account.email && <p className="acct-hint">{account.email}</p>}
-          <ul className="acct-status">
-            <li className={account.riot ? "ok" : "todo"}>
-              {account.riot ? (
-                t("Riot account: {name}", { name: account.riot.name })
-              ) : (
-                <a href="#riot">{t("Connect your Riot account")}</a>
-              )}
-            </li>
-            {!account.name && (
-              <li className="todo">
-                <a href="#profile">{t("Add a display name and icon")}</a>
-              </li>
-            )}
-          </ul>
+          {account.riot && (
+            <p className="acct-hint acct-riot-id" title={t("Riot account")}>
+              {account.riot.name}
+            </p>
+          )}
+          {todos.length > 0 && (
+            <ul className="acct-status">
+              {todos.map((x) => (
+                <li key={x.href} className="todo">
+                  <a href={x.href}>{x.text}</a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
-        <button type="button" className="btn ghost" onClick={signOut}>
-          {t("Sign out")}
+        <button
+          type="button"
+          className={`btn ghost acct-gear${openSettings ? " on" : ""}`}
+          aria-expanded={openSettings}
+          aria-controls="settings"
+          aria-label={t("Profile settings")}
+          title={t("Profile settings")}
+          onClick={toggle}
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
         </button>
       </section>
+
+      {openSettings && (
+        <div id="settings" className="acct-settings-panel" role="region" aria-label={t("Profile settings")}>
+          <section id="riot" className="acct-group">
+            <h3 className="acct-sub">{t("Riot account")}</h3>
+            <div className="acct-grid">
+              <RiotCard account={account} refresh={refresh} />
+            </div>
+          </section>
+
+          <section id="profile" className="acct-group">
+            <h3 className="acct-sub">{t("Profile")}</h3>
+            <div className="acct-grid">
+              <ProfileCard account={account} refresh={refresh} />
+            </div>
+          </section>
+
+          <section id="security" className="acct-group">
+            <h3 className="acct-sub">{t("Sign-in and security")}</h3>
+            <div className="acct-grid">
+              <PasskeyCard account={account} refresh={refresh} />
+              {showSignIns && <ProvidersCard account={account} refresh={refresh} />}
+              <EmailCard account={account} refresh={refresh} />
+              <PasswordCard account={account} />
+            </div>
+          </section>
+
+          <section id="delete" className="acct-group">
+            <DeleteCard account={account} refresh={refresh} />
+          </section>
+
+          <button type="button" className="btn ghost acct-signout" onClick={signOut}>
+            {t("Sign out")}
+          </button>
+        </div>
+      )}
 
       {/* Stats first (Nico 2026-12-04: "one page that just shows my stats... make stats the focus"), then the rest. */}
       {children}
 
-      <SectionNav />
-
-      <section id="riot" className="acct-group">
-        <h2>{t("Riot account")}</h2>
-        <div className="acct-grid">
-          <RiotCard account={account} refresh={refresh} />
-        </div>
-      </section>
-
-      {/* Profile, sign-in and deleting the account are set once and rarely changed, so they sit folded under one
-          heading (Nico 2026-11-30: less clutter). Opens on its own when a link points into it. */}
-      <details id="settings" className="acct-group acct-settings" open={openSettings} onToggle={(e) => setOpenSettings((e.target as HTMLDetailsElement).open)}>
-        <summary>
-          <h2>{t("Profile, sign-in and security")}</h2>
-        </summary>
-        <section id="profile" className="acct-group">
-          <h3 className="acct-sub">{t("Profile")}</h3>
-          <div className="acct-grid">
-            <ProfileCard account={account} refresh={refresh} />
-          </div>
-        </section>
-
-        <section id="security" className="acct-group">
-          <h3 className="acct-sub">{t("Sign-in and security")}</h3>
-          <div className="acct-grid">
-            <PasskeyCard account={account} refresh={refresh} />
-            {showSignIns && <ProvidersCard account={account} refresh={refresh} />}
-            <EmailCard account={account} refresh={refresh} />
-            <PasswordCard account={account} />
-          </div>
-        </section>
-
-        <section id="delete" className="acct-group">
-          <DeleteCard account={account} refresh={refresh} />
-        </section>
-      </details>
     </div>
   );
 }
@@ -798,4 +790,19 @@ function DeleteCard({ account, refresh }: { account: Account; refresh: () => Pro
       </details>
     </section>
   );
+}
+
+const SIGNED_IN_EVENT = "deeparam-signed-in";
+
+/** The account page's title: "My Stats" once signed in, "Sign in" while signed out (it read My Stats for both). */
+export function AccountTitle() {
+  const t = useT("account");
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
+  useEffect(() => {
+    const read = () => setSignedIn((window as { deeparamSignedIn?: boolean }).deeparamSignedIn ?? null);
+    read();
+    window.addEventListener(SIGNED_IN_EVENT, read);
+    return () => window.removeEventListener(SIGNED_IN_EVENT, read);
+  }, []);
+  return <>{signedIn === false ? t("Sign in") : t("My Stats")}</>;
 }

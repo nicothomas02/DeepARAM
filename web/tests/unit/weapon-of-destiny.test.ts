@@ -1,5 +1,7 @@
 // Weapon of Destiny tab: every ranked item is a Legendary item with a page, its per-takedown stats add up to the
 // augment's 200 gold, and the tiers follow the DeepScore from real games with the augment (AramHex, 2026-11-23).
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import championIds from "@/data/champion-ids.json";
 import { itemPages } from "@/lib/item-pages";
@@ -51,7 +53,7 @@ describe("Weapon of Destiny ranking", () => {
     // AramHex 16.23 sends no holder wins in its destiny table; with a zero baseline the list ranked raw win rate
     // (Yun Tal first at 59%, a marksman item on champions that win more anyway). The baseline now comes from the
     // champion's own augment row, so the order must not simply follow raw win rate.
-    const real = JSON.parse(require("node:fs").readFileSync(require("node:path").join(process.cwd(), "..", "data/aramhex/patches/16.23/destiny.json"), "utf8")) as Record<string, { items: Record<string, [number, number]> }>;
+    const real = JSON.parse(readFileSync(join(process.cwd(), "..", "data/aramhex/patches/16.23/destiny.json"), "utf8")) as Record<string, { items: Record<string, [number, number]> }>;
     const raw = new Map<number, [number, number]>();
     for (const c of Object.values(real)) for (const [id, [n, k]] of Object.entries(c.items)) {
       const t = raw.get(Number(id)) ?? [0, 0];
@@ -92,6 +94,28 @@ describe("Weapon of Destiny by champion", () => {
       } else expect(r.estimated, r.champion).toBe(true);
     }
     expect(rows.filter((r) => r.real).length).toBeGreaterThan(140);
+  });
+
+  it("picks the best by DeepScore, not the most made, among items with enough games (Nico 2026-12-06)", () => {
+    let notMostMade = 0;
+    for (const r of rows) {
+      if (!r.real) {
+        expect(r.options, r.champion).toEqual([]);
+        continue;
+      }
+      const [first] = r.options;
+      expect(first.item.id, r.champion).toBe(r.real.item.id);
+      expect(first.score, r.champion).toBe(r.real.score);
+      expect(first.lead, r.champion).toBe(true);
+      // leaders first, each group by DeepScore; a low-sample item never ranks above one that may lead
+      const lead = r.options.filter((o) => o.lead);
+      expect(r.options.slice(0, lead.length), r.champion).toEqual(lead);
+      for (let k = 1; k < lead.length; k++) expect(lead[k].score, r.champion).toBeLessThanOrEqual(lead[k - 1].score);
+      if (r.options.some((o) => o.games > first.games)) notMostMade++;
+      expect(r.options.reduce((t, o) => t + o.share, 0), r.champion).toBeCloseTo(1, 5);
+    }
+    // some champions' best item is not their most made one
+    expect(notMostMade).toBeGreaterThan(0);
   });
 
   it("switches against other enemy teams only to items players also make their Weapon, each a Legendary with a page", () => {

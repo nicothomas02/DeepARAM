@@ -3,7 +3,7 @@ name: Simulator accuracy
 # Weekly check of the simulator against real games (Nico 2026-11-30: watch drift as fixes land). Runs every
 # champion's most-played real build and compares it with real damage shares (simulator/tools/validation.py weekly):
 # rank agreement, the role-adjusted fit and its error in points of team damage share, and damage taken. Writes
-# simulator/analysis/validation.json (the Simulator page's Accuracy tab) and adds a point to
+# simulator/analysis/validation.json (Methodology > Research, the "Does the Simulator match real games?" study) and adds a point to
 # simulator/analysis/accuracy-weekly.json (the owner's section on /account). Public data only (101.qq.com builds and
 # shares in data/cn); the private match archive check stays off GitHub's machines. Before that, refits the shared
 # calibration from simulator gaps to real win-rate gaps (simulator/tools/calibration.py, public AramHex data) and records
@@ -49,6 +49,12 @@ jobs:
         run: make -C simulator -j 4 mayhem_sim
       - name: Refit and grade the win-rate calibration
         run: python3 simulator/tools/calibration.py --trials 400
+      - name: Pick Practice Tool drills
+        # Nico 2026-12-10 (idea 5): the items the refit calibration gets most wrong that the Practice Tool can test,
+        # with the stat sheets the simulator expects; the owner's desktop app shows them between games and checks his
+        # readings (simulator/tools/practice_drills.py). Report only: a failure leaves last week's drills.
+        continue-on-error: true
+        run: python3 simulator/tools/practice_drills.py build
       - name: Score the simulator against real games
         run: |
           python3 simulator/tools/validation.py weekly simulator/mayhem_sim simulator/analysis/validation.json \
@@ -56,12 +62,13 @@ jobs:
           python3 - >> "$GITHUB_STEP_SUMMARY" <<'EOF'
           import json
           pts = json.load(open("simulator/analysis/accuracy-weekly.json"))["points"]
-          print("| Date | Commit | Patch | Rank agreement | Role-adjusted | Share error (pts) | Damage taken | Win-gap direction (held out) | Site score |")
-          print("|---|---|---|---|---|---|---|---|---|")
+          print("| Date | Commit | Patch | Rank agreement | Role-adjusted | Share error (pts) | Damage taken | Win-gap direction (held out) | Site score | Reachable (real vs itself) |")
+          print("|---|---|---|---|---|---|---|---|---|---|")
           for p in pts[-8:][::-1]:
               w = p.get("win_gap") or {}
               print(f"| {p['date']} | {p['commit']} | {p['patch']} | {p['spearman']} | {p['role_adjusted']} | {p['mae_points']} | {p['taken']} "
-                    f"| {w.get('direction_agreement', '–')} | {w.get('site_score_direction_agreement', '–')} |")
+                    f"| {w.get('direction_agreement', '–')} | {w.get('site_score_direction_agreement', '–')} "
+                    f"| {(w.get('reachable') or {}).get('direction_agreement', '–')} |")
           EOF
       - name: Known League bugs still live (wiki), and new bug notes to review
         # Report only: a reproduced bug whose wiki note is gone may be fixed; drop its reproduction by hand.
@@ -70,7 +77,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add simulator/analysis/validation.json simulator/analysis/accuracy-weekly.json simulator/analysis/calibration.json
+          git add simulator/analysis/validation.json simulator/analysis/accuracy-weekly.json simulator/analysis/calibration.json simulator/analysis/practice-drills.json
           if git diff --cached --quiet; then
             echo "No change."
             exit 0

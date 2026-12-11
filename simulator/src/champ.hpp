@@ -6,10 +6,19 @@
 #include <algorithm>
 #include <array>
 #include <cstdint>
+#include <functional>
 #include <map>
 #include <string>
 #include <string_view>
 #include <vector>
+
+// Native builds and the threaded browser build (mayhem_sim_mt.js, Emscripten -pthread) play fights on several threads;
+// the plain browser build plays them one after another. Results are the same either way.
+#if !defined(__EMSCRIPTEN__) || defined(__EMSCRIPTEN_PTHREADS__)
+#define MAYHEM_THREADS 1
+#else
+#define MAYHEM_THREADS 0
+#endif
 
 #include "json.hpp"
 #include "sim.hpp"
@@ -38,6 +47,7 @@ struct Hit {
     // Q recast), plus this much per champion level, capped at all of it.
     double trueShare = 0, trueSharePerLevel = 0;
     std::string calc;
+    std::string whileSlots;  // lands only while one of these slots' casts lasts (Zed's shadow shuriken: W or R)
     Bag scaling;          // const, ap, bonus_ad, bonus_hp, bonus_armor, bonus_mr, as, crit, lethality
     Bag stackAdds;        // the part of scaling that is permanent stacks assumed at level 18 (Nasus Q): Stackosaurus Rex
 };
@@ -98,6 +108,13 @@ struct Ability {
     double lock = 0;            // seconds a channel keeps the caster busy after it fires
     double castFromAttack = 0;  // > 0: the cast time is this share of the attack wind-up
     bool attackReset = false;   // the next attack can start as soon as it's cast
+    bool attackBuffDuration = false;  // the game's Trait_AttackBuff_Duration: attacks empowered for a while (Pin Cushion)
+    double noCritFlat = 0;            // flat damage per cast its crits don't multiply (Yasuo's Q: only the AD part crits)
+    bool needsAirborne = false;       // cast only on an airborne (knocked-up) target (Yasuo's Last Breath)
+    double needsHit = 0;              // > 0: hits only enemies you damaged within this many seconds (Kennen's W on Mark of the Storm)
+    int ccEvery = 1;                  // its crowd control only on every this many casts (Yasuo's and Yone's third Q)
+    int castEveryAttacks = 0;         // > 0: every this many basic attacks one is this ability's cast (Zeri Q woven with passive attacks)
+    bool nailOnly = false;            // kept only for Pin Cushion (no other modelled effect): never cast without it
     // Crowd control it puts on enemies it hits: stun, root, knockup, slow... ("" for none).
     std::string cc;
     double ccDuration = 0, ccSlow = 0;
@@ -115,6 +132,7 @@ struct Ability {
     bool healOnHit = false;
     Bag healOver;
     double healOverDuration = 0;
+    double healDuration = 0;  // heal_duration: the flat heal is restored over these seconds (Soraka Q, Janna R; 5v5 only)
     bool healWhenHurt = false;  // a heal-only cast held until you are missing at least what it restores
     Area area = Area::Single;
     Geometry geo;
@@ -135,6 +153,8 @@ struct Ability {
     // after the last cast or when the window runs out.
     double recastGap = 0, recastWindow = 0;
     int afterAttacks = 0; // > 0: cast only once this many attacks have hit the target since its last cast (stacks to build: Twitch E)
+    std::string perStackCalc;
+    int perStackCashout = 0;  // per-stack ability: also cast at this many stacks without a kill (0: only when it kills)  // this hit counts once per stack beyond the first: the attacks on the target since the last cast (Kalista's Rend spears)
     double ramp = 0;    // on-hit passives: each proc on the same target adds a stack that multiplies the damage,
                         // lost after this many seconds without a hit (Bel'Veth R)
     bool noHaste = false;
@@ -165,10 +185,15 @@ struct Ability {
     // Counted in Result::allyGain only; allies aren't simulated.
     Bag allyBuffAd, allyBuffAp, allyBuffAs, allyBuffAh, allyBuffOnhit, allyBuffAmp;
     double allyBuffDuration = 0, allyBuffAllies = 1, allyBuffAttacks = 0;
+    // Cast on a unit (the game's targeter is none or Target): its area follows that enemy, who can't sidestep it
+    // (Brand E and R, Vayne E, Tristana R, Lee Sin R, Vi R...); others in the area still can.
+    bool unitTargeted = false;
     bool canCrit = false;  // the ability crits like an attack (Gangplank Q): expected crit factor on its hits
     double critPartial = 0;  // its hits deal this much more when the attack crits (Garen Q: ~6.5%, a known League bug)
     double invuln = 0;
     double refund = 0;
+    std::string resets;         // slots whose cooldown a cast refreshes (Qiyana W: Q; its ability text)
+    bool resetsOnHit = false;   // only when the cast hits (Bel'Veth W)
     double critRefund = 0;      // seconds off its cooldown whenever an attack crits (Tryndamere E)
     double attackCdr = 0;       // seconds off its cooldown whenever an attack lands (Senna Q, Kai'Sa E)
     double readyDelay = 0;      // seconds before its cooldown starts, untouched by haste and refunds (TF W's card cycling)
@@ -244,6 +269,17 @@ struct Ability {
     // hit that lands keeps it going for at least petSustain more seconds.
     double petAround = 0, petSustain = 0;
     Bag petHeal;
+    // Summons that come in numbers: each summon attack is petCount attacks, at most petCountMax of them (0: no cap).
+    // petPerOtherCast adds that many for each other ability cast since this one's last cast (Malzahar's Zz'Rot
+    // stacks); petAfterCasts N brings them only on every (N+1)th cast (Last Rites raises a grave a cast, three
+    // wake the Mist Walkers); petStack makes a new cast join the summons still up (to the cap) instead of
+    // replacing them; petFeedSlot/petFeedCount: this cast also brings petFeedCount of that slot's summons (the
+    // Maiden comes with Mist Walkers). petHp: with health, the summons fall once the enemies' damage on them
+    // (rules pet_hit_share of the damage you take each second) uses it up; without, they last their duration.
+    int petCount = 1, petCountMax = 0, petPerOtherCast = 0, petAfterCasts = 0, petFeedCount = 0;
+    bool petStack = false;
+    char petFeedSlot = 0;
+    Bag petHp;
     std::vector<Hit> hits;
     Veil veil;  // its untargetability, stasis, invulnerability or stealth (data/targetability.json)
     // Versions of this ability the kit swaps in mid-fight: Hwei's three spells per slot, Aphelios' weapons.
@@ -256,6 +292,9 @@ struct Passive {
     int every = 1;          // every Nth attack / ability hit / either
     double cooldown = 0;    // seconds between procs (per enemy when perTarget)
     bool perTarget = false;
+    bool needsStunned = false;  // only against a stunned enemy, once per stun, no cooldown (Sejuani's Icebreaker on Frozen)
+    int legs = 0;           // > 0: that many fixed arcs around you, each with its own cooldown; the arc the target stands in
+                            // fires (Urgot's six legs never turn, wiki)
     int charges = 1, maxCharges = 1;  // AfterAbility: empowered attacks per cast, and how many can be stored
     bool aoe = false;       // also hits enemies near the target
     double lineLength = 0, lineWidth = 0, lineAngle = 0;  // > 0: instead hits enemies in a wave from you through the target (Kayle's Aflame)
@@ -265,6 +304,11 @@ struct Passive {
     double basicCdr = 0;    // seconds off the current cooldowns of Q, W and E whenever it procs (Taric)
     bool needsHit = false;  // AfterAbility: only casts that hit an enemy charge it (Lux marks the enemies she hits)
     bool onHitEffect = false;  // applies again with extra on-hit applications (data/onhit_effects.json `again`, slot I)
+    double onHitEff = 0;    // > 0: a strike of its own that applies on-hit effects at this effectiveness (Double Strike)
+    bool crits = false;     // rolls its own critical strike like an attack (Akshan's and Lucian's second shot)
+    double chargedAs = 0;   // AfterAbility: bonus attack speed while at least one charge is held (Sylas)
+    double chargeDuration = 0;  // AfterAbility: > 0: unused charges expire this long after the last cast
+    double aoeRadius = 350;     // aoeHits: how far from the target the other enemies are hit
     // Known League bugs (wiki, live 26.23; data/known_bugs.json): the passive's hit crits on its target at this
     // multiplier instead of the usual one (Sylas' Petricite Burst: 175% rather than 200%, items' crit damage on
     // top), and its empowered attack applies on-hit effects to the target this many extra times (Galio's
@@ -274,6 +318,7 @@ struct Passive {
     bool ownInstance = false;  // on an attack, a damage instance of its own: Black Cleaver's Carve stacks again in the
                                // same frame (Qiyana's Royal Privilege: a bug; Senna's Relic Cannon; League wiki)
     std::vector<Hit> hits;
+    std::vector<Hit> aoeHits;   // > 0 hits: what the other enemies near the target take instead (Sylas' Petricite Burst)
 };
 
 struct ChampionKit {
@@ -281,9 +326,12 @@ struct ChampionKit {
     int championId = 0;
     bool ranged = false;
     double hp = 600, hpG = 100, armor = 30, armorG = 4.5, mr = 32, mrG = 2;
+    double hpRegen = 1.0, hpRegenG = 0;  // health regeneration per second at level 1, and its growth
     double ad = 60, adG = 3.5, as = 0.65, asG = 0.02, asRatio = 0.65;
     double damageDealt = 1, damageTaken = 1, mayhemAh = 0, mayhemAs = 0;
     double mayhemHealing = 1, mayhemShielding = 1, mayhemTenacity = 0;  // Mayhem balance: heal and shield power, tenacity
+    double takedownsPm = 0;  // takedowns (kills + assists) per minute in real games (takedowns_pm)
+    double markShare = 0;  // share of its players who take Mark (summoners.mark: AramHex's summoner-pair games, live patch)
     bool hasCn = false;
     double cnDamageShare = 0.2, cnTakenShare = 0.2, cnWeight = 0, cnWinRate = 0.5;
     double attackRange = 125, moveSpeed = 335;
@@ -328,10 +376,15 @@ struct Effect {
     // Augments that lift a group's limit for some of its items (Ultra Hydra: Tiamat, Profane, Ravenous and Titanic
     // Hydra together); each item keeps its own passives and actives, as the wiki notes.
     std::vector<std::string> liftsItems;
+    // A Tear item's transform at full Mana Charge (Manamune -> Muramana): a fight at or past the minute its timed
+    // stacks fill uses this item instead.
+    std::string transformsInto;
     int id = 0;
     double cost = 0;
     std::vector<std::string> roles;
     Bag stats, effects;
+    // Weapon of Destiny: what one takedown adds to this item when it is the Weapon (data/estimates/weapon_of_destiny.json).
+    Bag destiny;
 };
 
 struct Rules {
@@ -340,7 +393,10 @@ struct Rules {
     // 1 in mayhem_rules.json from real games' stats; 0 converts first).
     double ampBeforeConvert = 0;
     double grievous = 0.4;  // healing cut by Grievous Wounds
+    double petHitShare = 0;  // share of the damage you take that lands on each of your summons with health (pet_hit_share)
     double abyssManaRegen = 0.001;  // Howling Abyss aura: share of maximum mana restored per second
+    double summonerHaste = 70;  // Mayhem aura (Mayhemic Magic): summoner spell haste for every champion (Mark's cooldown)
+    double resourceRegenBonus = 0.1;  // Mayhem: bonus mana and energy regeneration (Kiwi_Balance ManaRegenBonus/EnergyRegenBonus)
     // Mayhem stats every champion gets: base health growing from 20 at level 1 to these at 18, and bonus
     // armor and magic resist (melee only for now).
     double mayhemHpMelee = 600, mayhemHpRanged = 400, mayhemResistMelee = 15, mayhemResistRanged = 0;
@@ -355,6 +411,38 @@ struct Rules {
     // Combo Breaker (Mayhem): each separate immobilize grants comboTenacity more tenacity (stacking) for
     // comboDuration seconds, refreshed by the next one.
     double comboTenacity = 0.2, comboDuration = 3.25;
+    // Combo Breaker's break-free: held immobilized comboCleanseHeld of the last comboCleanseWindow seconds cleanses all
+    // crowd control and makes the champion immune to it for comboCleanseImmune seconds (0 held: off).
+    double comboCleanseHeld = 5, comboCleanseWindow = 7, comboCleanseImmune = 3;
+    // When a new immobilize [from, until] would be cut by the break-free, given the immobilized spans so far (the new
+    // one is added; spans are kept merged): until if never. Checked every 0.05 s. A break-free clears the spans over
+    // the immunity that follows it.
+    double comboCleanseAt(std::vector<std::pair<double, double>>& held, double from, double until) const {
+        if (comboCleanseHeld <= 0 || until <= from) return until;
+        held.push_back({from, until});
+        std::sort(held.begin(), held.end());
+        std::vector<std::pair<double, double>> merged;
+        for (const auto& sp : held) {
+            if (sp.second < from - comboCleanseWindow) continue;
+            if (!merged.empty() && sp.first <= merged.back().second) merged.back().second = std::max(merged.back().second, sp.second);
+            else merged.push_back(sp);
+        }
+        held.swap(merged);
+        for (double x = from; x < until + 1e-9; x += 0.05) {
+            double in = 0;
+            for (const auto& [a, b] : held) in += std::max(0.0, std::min(b, x) - std::max(a, x - comboCleanseWindow));
+            if (in < comboCleanseHeld - 1e-9) continue;
+            const double free = x + comboCleanseImmune;
+            std::vector<std::pair<double, double>> kept;
+            for (const auto& [a, b] : held) {
+                if (a < x) kept.push_back({a, std::min(b, x)});
+                if (b > free) kept.push_back({std::max(a, free), b});
+            }
+            held.swap(kept);
+            return x;
+        }
+        return until;
+    }
     // On Fire! (an optional fight setting): bonus attack and move speed, less healing, more damage taken.
     double fireAs = 0.2, fireMs = 0.2, fireHeal = 0.25, fireTakenMelee = 1.25, fireTakenRanged = 1.35;
     double longRange(double dist) const {
@@ -363,8 +451,14 @@ struct Rules {
     }
     double extraHitWeight = 0.5;
     double castMin = 0.0, castMax = 1.5, minCooldown = 0.75, dotDuration = 3.0, dotTick = 1.0, spellbladeWindow = 10.0;
+    // ASSUMPTION (Nico 2026-12-04): an ability's on-hit through Ethereal Weapon sets off an armed Spellblade (model
+    // ethereal_spellblade, 1 on); Spellblade then arms as such a cast starts. 0: only attacks do.
+    double etherealSpellblade = 0;
     // Positions: whether a skillshot lands comes from where everyone stands and moves.
     double dodgeChance = 0.5;   // chance an enemy sees a skillshot coming and sidesteps
+    // Share of real Mayhem fights a cooldown of this many seconds (after haste) is back for at the fight's start
+    // (model fight_ready_by_cooldown, research/fight-sizes/fight_gaps.py), sorted by cooldown.
+    std::vector<std::pair<double, double>> readyByCooldown;
     double reactionTime = 0.25; // seconds before a dodging enemy starts moving
     double aimLead = 0.5;       // how far ahead of a moving target skillshots are aimed (0-1)
     double hitbox = 65;         // champion radius, game units
@@ -377,6 +471,9 @@ struct Rules {
     // otherwise does (archive_check.py: real physical share vs simulated attack share).
     double casterAttackRate = 1.0;
     double rangedAttackRate = 1.0;  // the same for every other ranged champion (marksmen)
+    // Seconds a ranged attacker (not a caster) loses per attack to kiting (Nico 2026-12-06: move-command misclicks and
+    // wrong targets add up faster at high attack speed), so its attack uptime falls as attack speed rises (0: none).
+    double rangedAttackGap = 0;
     double focusRamp = 0;     // seconds over which the enemies' damage on you builds up to full
     double deathBlastLife = 0;  // damage dealt on death counts in full only after a life this long
     bool focusFromContact = false;  // the ramp starts when an enemy first has you in reach
@@ -398,10 +495,20 @@ struct Rules {
     // maximum, stasisReact seconds later on average (0.5-1.5x); a hit that kills before then kills. Simple mode
     // keeps the perfect Stasis on the exact killing hit.
     double stasisHp = 0.3, stasisReact = 0.35;
+    // Realistic only. Enemy skillshots miss a fast target more often (Nico 2026-12-05: faster champions are harder to
+    // track and hit): each lands enemyHitChance x (1 - enemyHitMsSlope x (your move speed - enemyHitMsRef) / enemyHitMsRef),
+    // kept within 5-100%. 0 = every target as easy to hit, whatever its speed.
+    double enemyHitMsRef = 400, enemyHitMsSlope = 0;
+    // Realistic only. An enemy seen under fleeHp of its maximum Health breaks off and walks away from you, reactionTime
+    // after it drops that low (Nico 2026-12-05: a kill inside RISE's 3 s isn't a given; low enemies run). 0 = never.
+    double fleeHp = 0;
     // Enemies cast their own abilities: their damage partly arrives as those abilities' hits (on
     // their cooldowns, in their range), and their crowd control is their own (rate kept to real games).
     double enemyAbilities = 1;
     double enemyHitChance = 0.7;   // chance an enemy skillshot lands on you (targeted ones always do)
+    // > 0: that chance is for a champion moving this fast; faster ones sidestep more of a skillshot's misses, slower or
+    // crowd-controlled ones fewer (the room they can cover before it lands against what they must clear).
+    double enemyDodgeMsRef = 0;
     double enemyAbilityHaste = 60; // enemies' ability haste on top of their Mayhem bonus
     double enemyAbilityShare = 0.65, enemyAbilityShareMarksman = 0.35;  // share of damage from abilities
     // A typical ally, to size the damage your buffs give allies (Result::allyGain): its damage per second and
@@ -409,6 +516,9 @@ struct Rules {
     // every champion's real build weighted by how often it is played (tools/ally_reference.py), the share of
     // magic damage that gets through a typical enemy's Magic Resist, and how many allies fight next to you
     // (allies aren't simulated). All zero: no ally gain.
+    // Mark (the Howling Abyss summoner spell, model key mark): a line skillshot dealing flat + per_level x level true
+    // damage to the first enemy hit, on its cooldown. All zero: off.
+    struct MarkSpell { double cd = 0, range = 0, width = 0, speed = 0, flat = 0, perLevel = 0; } mark;
     struct AllyRef {
         double dps = 0, perAd = 0, perAp = 0, perAs = 0, perAh = 0, perOnhit = 0, magicThrough = 0, nearby = 0;
     } ally;
@@ -429,9 +539,43 @@ struct Rules {
     // second over its Health left) instead of spreading by who soaks damage in real games; access stays from the soak
     // shares (weight = soak^(1-focus) x value^focus).
     double teamFocus = 0;  // teamCareCc: the crowd-control part alone (-1: same as teamCare)
+    // teamEngine (model key team_engine, or mayhem_sim --team5): 1 plays team fights with the true 5v5 engine
+    // (runTeam5: every champion's kit acting on the real other team); 0 the older runTeam. team5Cap: seconds a 5v5
+    // fight can last before it ends with both teams standing.
+    // team5Spread: how spread out each team starts (game units: along the lane 0.6x, across it 1x).
+    // team5FleeHp: below this share of its Health a champion runs from the fight (0: nobody runs); a team that is all
+    // down or running has lost the fight.
+    // team5Gap: champions keep this far from their teammates as they move (0: no spacing).
+    // Defaults: the best of 14 settings on a quarter of the archive (crc32(game) % 4 == 0, 310 games; README "True 5v5").
+    // team5AttackRates (model key team5_attack_rates, {champion id: rate}): in the true 5v5, these champions use this
+    // share of their attack windows instead of their kit attack_rate or class rate (fitted in the 5v5 frame,
+    // research/deep-review/sim-vs-real/fit_rates.py --sim-args=--team5 --split-half). The older mode never reads it.
+    std::map<std::string, double, std::less<>> team5AttackRates;
+    double teamEngine = 0, team5Cap = 15, team5Spread = 800, team5FleeHp = 0.25, team5Gap = 500;
     // The game minute a typical Mayhem player reaches each level (index 0 = level 1; real games, archive median),
     // for items whose stacks come with time (Rod of Ages). Empty: those stacks are full.
     std::vector<double> levelMinutes;
+    // Backing off (Nico 2026-12-06: a 5v5 ends in an ace or with one side backing off, depending on the fight). At each
+    // death, each team not already backing off backs off with chance 1 / (1 + exp(-x)), x = team5BackOffBase +
+    // team5BackOffDown x (champions it is down: standing, not dead or running, on the other team minus its own) +
+    // team5BackOffHealth x (the other team's average share of Health left minus its own, standing champions). Backing
+    // off, each of its champions runs after a reaction and the fight is over for it. team5BackOff false: nobody backs off
+    // (only team5FleeHp). team5ToAce (model key team5_to_ace; 1 your side, 2 the other side, 3 both): that side never
+    // backs off or runs, fighting to the ace (off by default).
+    bool team5BackOff = false;
+    double team5BackOffBase = 0, team5BackOffDown = 0, team5BackOffHealth = 0;
+    int team5ToAce = 0;
+    // team5Pace (model key team5_pace, 0.1-1): in the true 5v5, damage champions take from each other and the heals and
+    // shields they get are multiplied by this, so fights last 1 / team5Pace times as long with the same balance of
+    // damage, healing and shields (real fights lose time to misses, dodges and repositioning; Nico 2026-12-06: fights
+    // end earlier than real games). 1: off.
+    double team5Pace = 1;
+    // Poke phase (Nico 2026-12-06: many fights start as pokes and trades that escalate, not an instant teamfight). A 5v5
+    // starts with both teams holding at team5PokeRange or more, casting only abilities that reach that far (no
+    // ultimates, dashes or blinks). It turns into the all-in at a time drawn per fight (exponential, mean team5PokeMean
+    // seconds), or once any champion is seen under team5PokeHp of its Health (a pick to go on), or at the first death.
+    // team5PokeMean 0: no poke phase.
+    double team5PokeMean = 0, team5PokeRange = 750, team5PokeHp = 0.6;
     double minuteAt(int level) const {
         if (levelMinutes.empty()) return 1e9;
         return levelMinutes[static_cast<size_t>(std::clamp(level, 1, static_cast<int>(levelMinutes.size())) - 1)];
@@ -535,7 +679,10 @@ struct Result {
     double duration = 0, totalDamage = 0, primaryDamage = 0, timeAlive = 0, damageTaken = 0, shielded = 0;
     double mitigated = 0;  // damage your Armor, Magic Resist, shields and damage reduction kept off your Health
     double healed = 0;     // Health you restored to yourself
-    double healShieldOut = 0;  // heals and shields your abilities and items produce, before overhealing or unused shield (for you or allies)
+    double healShieldOut = 0;  // heals and shields your abilities and items produce (for you or allies): in full, before overhealing or unused
+                               // shield (an upper bound), except in a 5v5 (team engine), where only the Health filled and damage stopped count
+    double careAllies = 0;     // the part of healShieldOut that went to teammates, not you: in a 5v5 what landed on them,
+                               // otherwise every heal and shield you put on an ally in full (an upper bound, no real teammates)
     double ccDealt = 0;    // seconds of crowd control you put on enemies (overlaps on one enemy count once)
     double ccHard = 0;     // the same, weighted by strength: a stun 1, a root 0.75, a silence 0.5, a slow its amount
     double exposure = 0;  // share of the enemies' damage that could reach you, averaged over the fight
@@ -545,6 +692,10 @@ struct Result {
     double firstHit = -1; // when you first deal damage
     double inShort = 0, inLong = 0;  // damage dealt in the kShortFight and kLongFight seconds from then
     int kills = 0;
+    int assists = 0;  // enemies your allies finished within 3 s of your hit (ally_damage); in the true 5v5, real assists
+    // The true 5v5 only (README.md "True 5v5"): heals and shields you gave teammates (after Mayhem's and the Howling
+    // Abyss's modifiers), and the Health you had left when the fight ended.
+    double healAllies = 0, shieldAllies = 0, hpLeft = 0;
     bool died = false;
     std::array<double, SrcCount> bySource{};
     std::array<double, 3> byType{};  // physical, magic, true (DamageType order)
@@ -612,6 +763,7 @@ struct Summary {
     // Per fight, on average: Health lost, damage mitigated, Health restored, seconds of crowd control dealt.
     double damageTaken = 0, damageMitigated = 0, healing = 0, ccSeconds = 0, shielding = 0;
     double healShieldOut = 0;  // per fight, Result::healShieldOut
+    double healShieldAllies = 0;  // per fight, Result::careAllies
     double ccHardSeconds = 0;  // crowd control seconds weighted by strength (Result::ccHard)
     double allyAmp = 0;        // Result::allyAmp, averaged over fights
     double allyGain = 0;       // Result::allyGain, per fight
@@ -674,11 +826,33 @@ struct TeamResult {
     double fightLength = 0;           // median seconds until one team is down
     double winRate = 0;               // fights your team wins (a fight still going at 120 s counts half)
     std::vector<TeamEvent> timeline;  // who goes down when, in a median-length fight
+    // runTeam5 with a trace: the traced fight's trial, winner (0 yours, 1 theirs, -1 both standing), length, deaths.
+    uint64_t traceTrial = 0;
+    int traceWinner = -1;
+    double traceLength = 0;
+    std::vector<TeamEvent> traceTimeline;
+    std::array<double, 2> traceHpLeft{};  // each side's Health left at the end, as a share of its maximum
 };
 // The enemy team when none is given: the five most likely enemies that aren't on your team,
 // each with its most popular build.
 std::vector<TeamPick> defaultEnemyTeam(const Library& lib, const std::vector<TeamPick>& allies);
-TeamResult runTeam(const Library& lib, const std::vector<TeamPick>& allies, const std::vector<TeamPick>& enemies, int trials);
+// threads: fights played at once (native builds; the browser build plays them one by one). Any number gives the same
+// result, byte for byte.
+TeamResult runTeam(const Library& lib, const std::vector<TeamPick>& allies, const std::vector<TeamPick>& enemies, int trials,
+                   int threads = 1);
+// The true 5v5 (README.md "True 5v5"): all ten champions play one fight together, each with its whole kit, items
+// and augments; damage, crowd control, heals, shields, buffs, kills and assists go between them. Same result shape as
+// runTeam (share: of its team's damage over all trials). trace: also records one fight (traceTrial, or -1 for the
+// median-length one) per champion, each from its own view (TraceEvent::target = the other team's index).
+TeamResult runTeam5(const Library& lib, const std::vector<TeamPick>& allies, const std::vector<TeamPick>& enemies, int trials,
+                    std::array<std::vector<FightTrace>, 2>* trace = nullptr, uint64_t traceTrial = static_cast<uint64_t>(-1),
+                    int threads = 1);
+// Runs fn(0) .. fn(n - 1), split over up to `threads` threads (one by one in the browser build). fn must only write its
+// own slot of any shared output, so the order the calls run in can't change a result.
+void parallelFor(int n, int threads, const std::function<void(int)>& fn);
+// runTrials(lib, champ, build, sc, 0, n) split over threads: the same results in the same order.
+std::vector<Result> runTrialsOn(const Library& lib, const ChampionKit& champ, const Build& build, const Scenario& sc, int n,
+                                int threads);
 
 // The command line (champ_main.cpp): mayhem_sim's main, also run by the C interface (mayhem_capi.h).
 int cliMain(int argc, char** argv);

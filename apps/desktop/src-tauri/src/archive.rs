@@ -7,6 +7,7 @@
 // "curves" added, as importer/mayhem_import.py saved it) and archive/timelines/<gameId>.json.gz (the full timeline).
 // The owner app's own offer log goes to archive/owner-app/offers.jsonl (its own format, so the old app's
 // archive/offers.jsonl is left alone).
+// The Practice Tool drills' readings (practice.rs) go to archive/owner-app/practice-readings.jsonl.
 //
 // Runs while League isn't in a game. Uses the GitHub CLI's sign-in on this PC (`gh auth token`) and git, both hidden,
 // with the token passed per command (nothing stored). A blob-less, sparse clone: only new files are sent.
@@ -30,6 +31,19 @@ const EVERY: Duration = Duration::from_secs(15 * 60);
 const TICK: Duration = Duration::from_secs(60);
 /// The newest matches looked at each time (enough to cover the gap since the old app stopped, 2026-11-27).
 const RECENT: usize = 100;
+/// Games from this time on (ms) had their timelines saved by this app from the client, whose timelines carry only
+/// kills and buildings, no item purchases (24 games 11-29 to 12-04 found by the weekly estimates on 2026-12-05). The
+/// old app took them from Riot's match-history service, which has every event. Older games' files are already full.
+const CLIENT_TIMELINES_SINCE: i64 = 1_795_737_600_000; // 2026-11-27 00:00 UTC
+/// Tries at a full timeline for an already-saved game before leaving it as it is.
+const FULL_TRIES: u64 = 3;
+/// Riot's match-history service, sharded by geography (importer/mayhem_import.py SGP_HOSTS).
+const SGP_HOSTS: [&str; 4] = [
+    "https://usw2-red.pp.sgp.pvp.net",
+    "https://euc1-red.pp.sgp.pvp.net",
+    "https://apne1-red.pp.sgp.pvp.net",
+    "https://apse1-red.pp.sgp.pvp.net",
+];
 
 /// Sends new games right after each game, and every 15 minutes otherwise. Before 2026-12-03 it only looked every 15
 /// minutes, and only did anything when that moment found the client idle: back-to-back games and closing the client
@@ -45,7 +59,7 @@ pub fn watch(app: AppHandle) {
             if crate::owner_pc(app.clone()) {
                 if crate::procs::running("League of Legends.exe") {
                     pending = true; // in a game: nothing else, not even a client call
-                } else if pending || last.map_or(true, |t| t.elapsed() >= EVERY) {
+                } else if pending || last.is_none_or(|t| t.elapsed() >= EVERY) {
                     last = Some(std::time::Instant::now());
                     match sync(&app) {
                         Ok(ran) => pending = pending && !ran,
@@ -102,11 +116,81 @@ pub(crate) fn compact_curves(timeline: &Value) -> Value {
     Value::Object(curves)
 }
 
-/// The recording files sent per game: small text logs only (no pictures, no mouse log). screens.jsonl is what the
-/// companion was told, for the after-game screen review (apps/desktop/tools/ui-review.mjs) on GitHub. shadow.jsonl
-/// is the native overlay's own line for the game (written at the game's end, #1018), for its shadow-game gate.
-const LOG_FILES: [&str; 4] = ["offers.jsonl", "shown.jsonl", "screens.jsonl", SHADOW];
+/// Whether a timeline has the item purchases the weekly estimates read (the client's own timelines don't).
+pub(crate) fn has_purchases(timeline: &Value) -> bool {
+    timeline["frames"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .any(|f| f["events"].as_array().into_iter().flatten().any(|e| e["type"].as_str() == Some("ITEM_PURCHASED")))
+}
+
+/// The match-history host to try first for the client's region, then the others (find_sgp_host).
+fn sgp_hosts(region: &str) -> Vec<&'static str> {
+    let first = match region.to_ascii_uppercase().as_str() {
+        "NA" | "BR" | "LAN" | "LAS" | "LA1" | "LA2" => Some(0),
+        "EUW" | "EUNE" | "EUN" | "TR" | "RU" | "ME" => Some(1),
+        "KR" | "JP" => Some(2),
+        "OCE" | "OC1" | "PH" | "SG" | "TH" | "TW" | "VN" => Some(3),
+        _ => None,
+    };
+    let mut hosts: Vec<&str> = first.map(|i| SGP_HOSTS[i]).into_iter().collect();
+    hosts.extend(SGP_HOSTS.iter().filter(|h| Some(**h) != first.map(|i| SGP_HOSTS[i])));
+    hosts
+}
+
+/// Full timelines (every event) from Riot's match-history service, signed in with the client's own session, as the
+/// old app's importer did (sgp_timeline). The host that answers is kept for the rest of the pass.
+struct FullTimelines {
+    token: Option<String>,
+    hosts: Vec<&'static str>,
+    agent: ureq::Agent,
+}
+
+impl FullTimelines {
+    fn new(lcu: &crate::sharing::Lcu) -> Self {
+        let token = lcu
+            .get("/lol-rso-auth/v1/authorization/access-token")
+            .ok()
+            .and_then(|v| v.as_str().map(str::to_string).or_else(|| v["token"].as_str().map(str::to_string)))
+            .or_else(|| lcu.get("/lol-league-session/v1/league-session-token").ok()?.as_str().map(str::to_string))
+            .filter(|t| !t.is_empty());
+        let region = lcu.get("/riotclient/region-locale").ok().and_then(|v| v["region"].as_str().map(str::to_string));
+        let agent = ureq::Agent::config_builder().timeout_global(Some(Duration::from_secs(30))).build().into();
+        FullTimelines { token, hosts: sgp_hosts(region.as_deref().unwrap_or("")), agent }
+    }
+
+    /// The timeline of game `id` on `platform` (e.g. NA1), only if it has its purchases.
+    fn get(&mut self, platform: &str, id: u64) -> Option<Value> {
+        let token = self.token.clone()?;
+        let platform = if platform.is_empty() { "NA1" } else { platform };
+        for (n, host) in self.hosts.clone().into_iter().enumerate() {
+            let url = format!("{host}/match-history-query/v1/products/lol/{platform}_{id}/DETAILS");
+            let Ok(mut res) = self.agent.get(&url).header("Authorization", &format!("Bearer {token}")).call() else {
+                continue;
+            };
+            let Ok(body) = res.body_mut().read_json::<Value>() else { continue };
+            if n > 0 {
+                self.hosts.rotate_left(n); // this one answered: ask it first from now on
+            }
+            let t = body["json"].clone();
+            return has_purchases(&t).then_some(t);
+        }
+        None
+    }
+}
+
+/// The recording files sent per game: small text logs only (no pictures). screens.jsonl is what the companion was
+/// told, for the after-game screen review (apps/desktop/tools/ui-review.mjs) on GitHub. shadow.jsonl is the native
+/// overlay's own line for the game (written at the game's end, #1018), for its shadow-game gate. inputs.jsonl is the
+/// tracker's raw input (reads, clicks in the game window, HUD checks), so a missed or wrong augment pick can be
+/// replayed through crates/augtrack (examples/trace.rs) from the private archive (2026-12-10: 49 games had to be
+/// fetched from the PC by hand). It holds OCR lines too, so it goes to the private archive only, like the rest.
+const LOG_FILES: [&str; 5] = ["offers.jsonl", "shown.jsonl", "screens.jsonl", SHADOW, "inputs.jsonl"];
 const SHADOW: &str = "shadow.jsonl";
+/// The native overlay's readers' own logs for the game (readers, HUD, clicks, flags, reads), filed and sent with
+/// shadow.jsonl so a misread can be traced from the upload (Kalista 2026-12-06).
+const SHADOW_READERS: &str = "shadow-readers.jsonl";
 
 fn gz(v: &Value) -> Vec<u8> {
     gzip(v.to_string().as_bytes())
@@ -211,7 +295,13 @@ fn sync(app: &AppHandle) -> Result<bool, String> {
     let sent: Value =
         fs::read_to_string(&sent_path).ok().and_then(|s| serde_json::from_str(&s).ok()).unwrap_or(json!({}));
     let has = |k: &str, id: u64| sent[k].as_array().is_some_and(|a| a.iter().any(|v| v.as_u64() == Some(id)));
+    // a saved timeline still waiting for its full version (tl_full: checked or already full)
+    let full_tries = |id: u64| sent["tl_tries"][id.to_string()].as_u64().unwrap_or(0);
+    let wants_full = |id: u64| !has("tl_full", id) && full_tries(id) < FULL_TRIES;
     let offers_len = fs::metadata(&offers).map(|m| m.len()).unwrap_or(0);
+    // the Practice Tool drills' readings (practice.rs), for practice_drills.py grade on the archive
+    let practice = base.join("practice").join("readings.jsonl");
+    let practice_len = fs::metadata(&practice).map(|m| m.len()).unwrap_or(0);
     // the app's own recording of each game (offers/<gameId>/: the cards it read, what it showed), so the checks on
     // GitHub see the live app's misses (unread rounds, picks never marked) after every game (2026-12-03)
     // the game that just ended is still in offers/ itself until the next champion select files it (phone.rs), so
@@ -236,11 +326,15 @@ fn sync(app: &AppHandle) -> Result<bool, String> {
         .filter(|&id| {
             !has("games", id)
                 || !has("timelines", id)
+                || wants_full(id)
                 || (has_logs(id) && !has("logs", id))
                 || (has_shadow(id) && !has("shadow", id))
         })
         .collect();
-    if todo.is_empty() && offers_len == sent["offers_len"].as_u64().unwrap_or(0) {
+    if todo.is_empty()
+        && offers_len == sent["offers_len"].as_u64().unwrap_or(0)
+        && practice_len == sent["practice_len"].as_u64().unwrap_or(0)
+    {
         return Ok(true);
     }
     let Some(token) = gh_token() else { return Err("no GitHub sign-in (gh auth token)".into()) };
@@ -261,6 +355,10 @@ fn sync(app: &AppHandle) -> Result<bool, String> {
         let mut now_tls: Vec<u64> = Vec::new();
         let mut now_logs: Vec<u64> = Vec::new();
         let mut now_shadow: Vec<u64> = Vec::new();
+        let mut now_full: Vec<u64> = Vec::new();
+        let mut tries_now = sent["tl_tries"].clone();
+        let mut repaired = 0;
+        let mut full = FullTimelines::new(&lcu);
         for &id in &ids {
             if has("shadow", id) {
                 now_shadow.push(id);
@@ -270,12 +368,17 @@ fn sync(app: &AppHandle) -> Result<bool, String> {
                     write(&git.dir.join(&p), &gzip(&bytes))?;
                     paths.push(p);
                     now_shadow.push(id);
+                    if let Ok(bytes) = fs::read(logs_of(id).join(SHADOW_READERS)) {
+                        let p = format!("archive/owner-app/games/{id}/{SHADOW_READERS}.gz");
+                        write(&git.dir.join(&p), &gzip(&bytes))?;
+                        paths.push(p);
+                    }
                 }
             }
             if has("logs", id) {
                 now_logs.push(id);
             } else if has_logs(id) {
-                for f in LOG_FILES {
+                for f in LOG_FILES.iter().copied().chain([SHADOW_READERS]) {
                     if let Ok(bytes) = fs::read(logs_of(id).join(f)) {
                         let p = format!("archive/owner-app/games/{id}/{f}.gz");
                         write(&git.dir.join(&p), &gzip(&bytes))?;
@@ -290,23 +393,40 @@ fn sync(app: &AppHandle) -> Result<bool, String> {
             let gname = format!("{id}.json.gz");
             let in_games = games.contains(&gname);
             let in_tls = timelines.contains(&gname);
-            if in_games && in_tls {
+            let repair = in_tls && wants_full(id);
+            if in_games && in_tls && !repair {
                 now_games.push(id);
                 now_tls.push(id);
                 continue;
             }
-            let timeline = if in_tls {
+            let Some(mut game) =
+                lcu.get(&format!("/lol-match-history/v1/games/{id}")).ok().filter(|g| g["gameId"].as_u64() == Some(id))
+            else {
+                if in_games && in_tls {
+                    now_games.push(id);
+                    now_tls.push(id);
+                }
+                continue;
+            };
+            let old = game["gameCreation"].as_i64().is_some_and(|c| c < CLIENT_TIMELINES_SINCE);
+            // the full timeline first (the client's lacks item purchases), the client's only for a game with none yet
+            let timeline = if repair && old {
+                now_full.push(id); // saved by the old app from the match-history service: already full
                 None
             } else {
-                lcu.get(&format!("/lol-match-history/v1/game-timelines/{id}"))
-                    .ok()
-                    .filter(|t| t["frames"].as_array().is_some_and(|f| !f.is_empty()))
+                full.get(game["platformId"].as_str().unwrap_or(""), id).or_else(|| {
+                    (!in_tls)
+                        .then(|| lcu.get(&format!("/lol-match-history/v1/game-timelines/{id}")).ok())
+                        .flatten()
+                        .filter(|t| t["frames"].as_array().is_some_and(|f| !f.is_empty()))
+                })
             };
+            match &timeline {
+                Some(t) if has_purchases(t) => now_full.push(id),
+                _ if repair && !old => tries_now[id.to_string()] = json!(full_tries(id) + 1),
+                _ => {}
+            }
             if !in_games {
-                let Ok(mut game) = lcu.get(&format!("/lol-match-history/v1/games/{id}")) else { continue };
-                if game["gameId"].as_u64() != Some(id) {
-                    continue;
-                }
                 if let Some(t) = &timeline {
                     game["killMap"] = compact_kills(t);
                     game["curves"] = compact_curves(t);
@@ -317,7 +437,14 @@ fn sync(app: &AppHandle) -> Result<bool, String> {
                 ng += 1;
             }
             now_games.push(id);
-            if in_tls {
+            if let Some(t) = timeline.as_ref().filter(|t| in_tls && repair && has_purchases(t)) {
+                // the saved one came from the client: the full one replaces it
+                let p = format!("archive/timelines/{gname}");
+                write(&git.dir.join(&p), &gz(t))?;
+                paths.push(p);
+                repaired += 1;
+                now_tls.push(id);
+            } else if in_tls {
                 now_tls.push(id);
             } else if let Some(t) = &timeline {
                 let p = format!("archive/timelines/{gname}");
@@ -333,6 +460,12 @@ fn sync(app: &AppHandle) -> Result<bool, String> {
             write(&git.dir.join(&p), &bytes)?;
             paths.push(p);
         }
+        if practice_len > 0 {
+            let p = "archive/owner-app/practice-readings.jsonl".to_string();
+            let bytes = fs::read(&practice).map_err(|e| e.to_string())?;
+            write(&git.dir.join(&p), &bytes)?;
+            paths.push(p);
+        }
         let mut add = vec!["add", "--sparse", "--"];
         add.extend(paths.iter().map(String::as_str));
         if !paths.is_empty() {
@@ -340,9 +473,10 @@ fn sync(app: &AppHandle) -> Result<bool, String> {
         }
         let staged = git.git(&["diff", "--cached", "--name-only"])?;
         if !staged.trim().is_empty() {
-            git.git(&["commit", "-m", &format!("Archive: {ng} new games, {nt} timelines (owner app)")])?;
+            let fixed = if repaired > 0 { format!(", {repaired} timelines made full") } else { String::new() };
+            git.git(&["commit", "-m", &format!("Archive: {ng} new games, {nt} timelines{fixed} (owner app)")])?;
             match git.git(&["push", "origin", "HEAD:main"]) {
-                Ok(_) => log(app, &format!("archive: pushed {ng} games, {nt} timelines")),
+                Ok(_) => log(app, &format!("archive: pushed {ng} games, {nt} timelines{fixed}")),
                 Err(e) if tries < 2 => {
                     // someone pushed meanwhile: start again from the new main
                     tries += 1;
@@ -358,6 +492,13 @@ fn sync(app: &AppHandle) -> Result<bool, String> {
         s["logs"] = json!(now_logs);
         s["shadow"] = json!(now_shadow);
         s["offers_len"] = json!(offers_len);
+        s["practice_len"] = json!(practice_len);
+        let mut tl_full: Vec<u64> =
+            sent["tl_full"].as_array().into_iter().flatten().filter_map(Value::as_u64).chain(now_full).collect();
+        tl_full.sort_unstable();
+        tl_full.dedup();
+        s["tl_full"] = json!(tl_full);
+        s["tl_tries"] = tries_now;
         let _ = fs::write(&sent_path, s.to_string());
         return Ok(true);
     }
@@ -391,5 +532,24 @@ mod tests {
         let mut s = String::new();
         std::io::Read::read_to_string(&mut d, &mut s).unwrap();
         assert_eq!(s, r#"{"a":1}"#);
+    }
+
+    #[test]
+    fn only_timelines_with_purchases_count_as_full() {
+        // what the client served for the owner app's games 11-29 to 12-04: kills and buildings only
+        let thin = json!({"frames": [{"events": [{"type": "CHAMPION_KILL"}, {"type": "BUILDING_KILL"}]}]});
+        let whole =
+            json!({"frames": [{"events": [{"type": "CHAMPION_KILL"}]}, {"events": [{"type": "ITEM_PURCHASED"}]}]});
+        assert!(!has_purchases(&thin));
+        assert!(has_purchases(&whole));
+        assert!(!has_purchases(&json!({})));
+    }
+
+    #[test]
+    fn match_history_host_follows_the_region_then_the_rest() {
+        assert_eq!(sgp_hosts("NA"), SGP_HOSTS.to_vec());
+        assert_eq!(sgp_hosts("euw")[0], SGP_HOSTS[1]);
+        assert_eq!(sgp_hosts("EUW").len(), 4);
+        assert_eq!(sgp_hosts(""), SGP_HOSTS.to_vec());
     }
 }

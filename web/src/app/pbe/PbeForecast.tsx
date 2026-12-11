@@ -29,7 +29,7 @@ export default function PbeForecast({ forecast }: { forecast: ReturnType<typeof 
       </p>
       <div className="rank plain recap-movers">
         {entries.map((e) => (
-          <RowLink key={e.name} href={e.alias ? `/champions/${e.alias}` : "#tracker"}>
+          <RowLink key={e.name} href={e.alias ? `/champions/${e.alias}` : "#tracker"} title={`${signed(e.range_pts[0])} … ${signed(e.range_pts[1])}`}>
             {e.alias ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img className="icon" src={`/icons/champions/${e.alias}.webp`} alt="" width={24} height={24} loading="lazy" />
@@ -48,7 +48,7 @@ export default function PbeForecast({ forecast }: { forecast: ReturnType<typeof 
             <span className={`rank-v ${e.predicted_pts > 0.5 ? "delta-up" : e.predicted_pts < -0.5 ? "delta-down" : ""}`}>
               {signed(e.predicted_pts)} <T ns="pbe">pts</T>
             </span>
-            <span className="rank-v muted">
+            <span className="rank-v muted pbe-range">
               {signed(e.range_pts[0])} … {signed(e.range_pts[1])}
             </span>
           </RowLink>

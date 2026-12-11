@@ -40,7 +40,9 @@ const live = () => new Map(augmentPages().map((p) => [String(p.id), p]));
 
 function Aug({ a, info }: { a: AugRef; info?: { tier: string; winRate: number } }) {
   const tier = a.tier || info?.tier;
-  const effect = info ? (EFFECT[a.id] ?? "") : undefined;
+  // Every row reads the same: name, rarity pill, and the official effect when there is one (augments that have since
+  // left the pool keep their rarity from the patch history; round 3 sweep, 2026-12-07).
+  const effect = info ? (EFFECT[a.id] ?? "") : "";
   const body = (
     <>
       {a.icon ? (
@@ -49,8 +51,7 @@ function Aug({ a, info }: { a: AugRef; info?: { tier: string; winRate: number } 
       ) : (
         <span className="icon" aria-hidden="true" />
       )}
-      {effect !== undefined ? (
-        <span className="recap-what">
+      <span className="recap-what">
           <span className="recap-title">
             <span className="rank-name">
               <Name kind="augments" id={a.id}>
@@ -69,18 +70,6 @@ function Aug({ a, info }: { a: AugRef; info?: { tier: string; winRate: number } 
             </Description>
           )}
         </span>
-      ) : (
-        <span className="rank-name">
-          <Name kind="augments" id={a.id}>
-            {a.name}
-          </Name>
-        </span>
-      )}
-      {tier && effect === undefined && (
-        <span className={`chip tier-${tier}`}>
-          <T ns="patches">{tier[0].toUpperCase() + tier.slice(1)}</T>
-        </span>
-      )}
       {info && SHOW_AUGMENT_WIN_RATES && (
         <span className={`rank-v ${info.winRate >= 0.52 ? "wr-good" : ""}`}>
           {pct(info.winRate)}
@@ -285,14 +274,20 @@ export default async function PatchPage({ params }: { params: Promise<{ patch: s
               <h2>
                 <T ns="patches">Augments added</T>
               </h2>
-              <span className="card-note">
-                <T ns="patches">win rate so far</T>
-              </span>
+              {/* Public viewers get no augment win rates, so no header for them (2026-12-05 site sweep). */}
+              {SHOW_AUGMENT_WIN_RATES && (
+                <span className="card-note">
+                  <T ns="patches">win rate so far</T>
+                </span>
+              )}
             </div>
             <div className="rank plain recap-list recap-added">
-              {r.added.map((a) => (
-                <Aug key={a.id} a={a} info={pages.get(a.id)} />
-              ))}
+              {/* An added augment with no icon left anywhere (it has since left the pool) is hidden rather than shown half empty. */}
+              {r.added
+                .filter((a) => a.icon)
+                .map((a) => (
+                  <Aug key={a.id} a={a} info={pages.get(a.id)} />
+                ))}
             </div>
           </section>
         )}

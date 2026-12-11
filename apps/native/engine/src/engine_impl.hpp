@@ -56,6 +56,7 @@ inline const NumSet STAT_BONUS_IDS{6032};
 inline const NumSet TEAR_ITEMS{3003, 3004, 3119, 2526};
 inline const NumSet CONSUMABLES{2003, 2031, 2033, 2055, 2138, 2139, 2140, 2150, 2151, 2152, 3340, 3363, 3364, 2010, 2001};
 inline constexpr double ADAPT = 1205;
+inline constexpr double NO_MANA_NO_PROBLEM = 3059;
 inline constexpr double TEAR_OF_THE_GODDESS = 3070;
 
 /** keyIn: the key of `obj` equal to `champ` ignoring case; undefined (nullopt) when obj or champ is missing/empty. */
@@ -72,6 +73,8 @@ double owned_id(double id);
 bool bp_finished(double id);
 /** SUSTAIN_ITEMS.has(id). */
 bool is_sustain_item(double id);
+/** CC_ITEMS.has(id). */
+bool is_cc_item(double id);
 /** ICON_ID[n] or undefined. */
 std::optional<double> icon_id(double n);
 const NumMap<double>& TRANSFORMED_FROM();
@@ -137,10 +140,13 @@ inline const std::array<std::pair<const char*, double>, 3> EMPOWERS{{{"Q", 3170}
 
 Val enemy_magic(const Val& k, const Val& enemies);  // number or null
 /** triggers(): Record<string, string>. */
-Val triggers(const Val& k, const Val& fit, const Val& enemies);
+Val triggers(const Val& k, const Val& fit, const Val& enemies, const Val& allies = Val());
+/** healerCount(enemies) and allyAntiHeal(allies) (kitHealers, counterInCore, partPick). */
+double healer_count(const Val& enemies);
+bool ally_anti_heal(const Val& allies);
 /** situational(): LitItem[]. `skip` is plan()'s OwnedItems. */
 Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemies, const Ids& taken, const ItemSet& skip,
-                const AugName& aug_name = nullptr, const NumSet* style_items = nullptr);
+                const AugName& aug_name = nullptr, const NumSet* style_items = nullptr, const Val& allies = Val());
 /** deadKinds(): item kind -> rule, in JS Map order. */
 StrMap<std::string> dead_kinds(const Ids& taken);
 Val pair_fits(const Val& p, const Val& type_share);  // true, false or null
@@ -149,6 +155,10 @@ double PAIR_MIN_RATE();
 /** pairOfKind(): the pair with its kind's rate and base, or `p` itself. */
 Val pair_of_kind(const Val& p, const Val& type_share);
 std::string augment_item_why(const Val& p);
+/** masterworkPick(): the owned legendary a Masterwork-style upgrade should go on (masterworkValue), or the path's pick. */
+std::optional<double> masterwork_pick(const std::string& champ, const Ids& eligible, std::optional<double> by_path);
+/** masterworkOrder(): Ornn's teammates to forge for, [{champ, item, gain}] or null. */
+Val masterwork_order(const Val& game, const Val& k);
 /** slotCue(): {item, why, estimated} or null. `destiny` is a number or null. */
 Val slot_cue(const Val& game, const Ids& taken, const Val& path, const Val& destiny, const Val& k, const AugName& aug_name);
 
@@ -217,6 +227,9 @@ const Val& AUGMENT_ITEMS();      // augment-items.json .pairs filtered to holder
 const Val& LEAN_IN();            // augment-lean-in.json .pairs
 const Val& UPGRADE_TIMING();     // upgrade-timing.json .augments
 const Val& CONVERTER_TIMING();   // converter-timing.json .augments
+const Val& CONVERTER_FLIPS();    // converter-flips.json .augments
+/** converterSimFlip (TS converterFlipOk): false where the simulator scores the converter's switch to this style clearly worse. */
+bool converter_flip_ok(double a, const std::string& champ, const std::string& st);
 const Val& AUGMENT_OPENS();      // augment-opens.json .augments
 const Val& GRIT_STACKS();        // grit-stacks.json .champions
 const Val& CONVERTERS();         // augment-converters.json .pairs
@@ -252,7 +265,7 @@ Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::stri
                const ItemRules& rules, const Val& forced = nullptr, const Val& base_style = nullptr, const Val& bought = Val());
 /** laterPicks(): [{slot, it, alts}] or null. */
 Val later_picks(const Val& champ, const ItemSet& owned, const ItemRules& rules);
-Val buy_now(const Val& k, double next_id, const ItemSet& owned, double gold);
+Val buy_now(const Val& k, double next_id, const ItemSet& owned, double gold, const std::string& champ = "", bool anti_heal = false);
 std::string skill_up(const Val& order, const Val& pts, double level, const Ids& taken, const std::string& champ, double e_cap = 5,
                      const Val& split = Val(), const Val& ranks = Val());
 Val why_best(double id, const std::string& champ, const std::string& name, const Ids& taken, const Val& why, const Val& profiles = Val(),

@@ -1,121 +1,82 @@
 # PBE build preview: 16.23 -> 16.24
 
-Built 2026-12-05T01:04:06Z by `simulator/tools/pbe_preview.py`. Estimated: the PBE can still change, and server-side Mayhem modifiers only arrive with the patch notes. Nothing on live tabs or apps reads this.
+Built 2026-12-10T22:39:14Z by `simulator/tools/pbe_preview.py`. Estimated: the PBE can still change, and server-side Mayhem modifiers only arrive with the patch notes. Only the PBE tab reads this (its "Next patch's builds" card); live tabs and apps don't.
 
 ## What the simulator sees change
 
 - Champion Akshan (changed)
-  - `abilities[0].hits[0].scaling.bonus_ad: 1.4 -> 1.6`
   - `abilities[2].hits[0].scaling.const: 65.75 -> 73.75`
-- Champion Alistar (changed)
-  - `abilities[2].hits[0].over: 5.0 -> null`
-- Champion Brand (changed)
-  - `passives[0].hits[0].over: 4.0 -> null`
 - Champion Briar (changed)
   - `abilities[0].hits[0].scaling.bonus_ad: 0.8 -> 0.6`
+  - `abilities[2].heal_duration: 1.0 -> null`
   - `abilities[2].hits[1].scaling.bonus_ad: 2.4 -> 2.0`
   - `abilities[2].hits[1].scaling.const: 440.0 -> 380.0`
-- Champion Cassiopeia (changed)
-  - `abilities[0].hits[0].over: 3.0 -> null`
-- Champion Corki (changed)
-  - `abilities[1].hits[0].over: 2.5 -> null`
-  - `abilities[2].hits[0].over: 4.0 -> null`
 - Champion Darius (changed)
-  - `passives[0].hits[0].over: 5.0 -> null`
   - `passives[0].hits[0].scaling.bonus_ad: 0.3 -> 0.25`
 - Champion Ekko (changed)
   - `resource.pool_per_level: 70.0 -> 60.0`
-- Champion Fiddlesticks (changed)
-  - `abilities[3].hits[0].over: 5.0 -> null`
-- Champion Galio (changed)
-  - `abilities[0].hits[1].over: 2.0 -> null`
-- Champion Gangplank (changed)
-  - `passives[0].hits[0].over: 2.5 -> null`
-- Champion Garen (changed)
-  - `abilities[2].hits[0].over: 6.0 -> null`
-- Champion Hecarim (changed)
-  - `abilities[1].hits[0].over: 4.0 -> null`
+  - `stats.hp_regen: 1.8 -> 1.6`
 - Champion Ivern (changed)
   - `abilities[0].hits[0].scaling.ap: 0.7 -> 0.8`
   - `abilities[1].shield.scaling.ap: 0.5 -> 0.6`
   - `abilities[1].shield.scaling.const: 235.0 -> 215.0`
-- Champion Jayce (changed)
-  - `abilities[1].hits[0].over: 4.0 -> null`
+- Champion Janna (changed)
+  - `abilities[3].heal_duration: 3.0 -> null`
 - Champion Kai'Sa (changed)
   - `abilities[0].hits[0].scaling.ap: 0.45 -> 0.3375`
   - `abilities[0].hits[0].scaling.const: 225.0 -> 213.75`
+- Champion Kalista (changed)
+  - `abilities[1].after_attacks: 1 -> 4`
+  - `abilities[1].hits[1].scaling.ap: 0.5 -> 3.0`
+  - `abilities[1].hits[1].scaling.bonus_ad: 0.5 -> 3.0`
+  - `abilities[1].hits[1].scaling.const: 103.875 -> 623.25`
+  - `abilities[1].per_stack_calc: AdditionalDamage -> null`
+  - `abilities[1].per_stack_cashout: 1 -> null`
+  - `kit.effects.attack_rate: 0.57 -> 0.45`
+- Champion Karma (changed)
+  - `abilities[2].ally: true -> null`
 - Champion Leona (changed)
   - `stats.armor: 43.0 -> 38.0`
-- Champion Lillia (changed)
-  - `passives[0].hits[0].over: 3.0 -> null`
-- Champion Malzahar (changed)
-  - `abilities[2].hits[0].over: 4.0 -> null`
-  - `abilities[3].hits[0].over: 2.5 -> null`
-  - `abilities[3].hits[1].over: 5.0 -> null`
-- Champion Maokai (changed)
-  - `abilities[2].hits[1].over: 2.0 -> null`
 - Champion Master Yi (changed)
-  - `kit: {"effects": {"attack_rate": 0.79}} -> null`
-- Champion Naafiri (changed)
-  - `abilities[0].hits[1].over: 5.0 -> null`
-- Champion Nasus (changed)
-  - `abilities[2].hits[1].over: 5.0 -> null`
-- Champion Nautilus (changed)
-  - `abilities[1].hits[0].over: 2.0 -> null`
+  - `abilities[1].heal_duration: 4.0 -> null`
+- Champion Milio (changed)
+  - `abilities[1].heal_duration: 6.0 -> null`
 - Champion Neeko (changed)
   - `abilities[1].hits[0].scaling.bonus_ad: null -> 0.3`
   - `abilities[2].cc.duration: 2.25 -> 2.35`
   - `stats.attack_speed_ratio: 0.67 -> 0.7`
-- Champion Nilah (changed)
-  - `abilities[3].hits[0].over: 1.0 -> null`
 - Champion Nocturne (changed)
-  - `abilities[2].hits[0].over: 2.0 -> null`
   - `passives[0].hits[0].scaling.const: 127.44 -> 135.6`
   - `stats.ad_per_level: 2.6 -> 3.0`
   - `stats.armor_per_level: 4.2 -> 4.6`
   - `stats.mr_per_level: 1.55 -> 2.05`
-- Champion Ornn (changed)
-  - `abilities[1].hits[0].over: 0.75 -> null`
-- Champion Rell (changed)
-  - `abilities[2].hits[0].over: 2.0 -> null`
 - Champion Rumble (changed)
-  - `abilities[0].hits[0].over: 3.0 -> null`
-  - `abilities[0].hits[1].over: 3.0 -> null`
   - `abilities[3].hits[0].scaling.ap: 0.4 -> 0.48`
 - Champion Ryze (changed)
   - `abilities[0].hits[0].scaling.ap: 1.1 -> 1.2`
   - `abilities[2].hits[0].scaling.ap: 0.5 -> 0.6`
+- Champion Sejuani (changed)
+  - `passives[0].cooldown: 0.0 -> 12.0`
+  - `passives[0].needs_stunned: true -> null`
+  - `passives[0].per_target: false -> true`
+  - `passives[0].trigger: hit -> attack`
 - Champion Shaco (changed)
-  - `abilities[1].duration: 2.0 -> 1.5`
-  - `abilities[1].hits[0].scaling.ap: 0.12 -> 0.1`
-  - `abilities[1].hits[1].scaling.ap: 0.54 -> 0.45`
-- Champion Skarner (changed)
-  - `passives[0].hits[0].over: 4.0 -> null`
-- Champion Smolder (changed)
-  - `abilities[0].hits[1].over: 3.0 -> null`
+  - `abilities[1].hits[0].scaling.ap: 0.108 -> 0.09`
+- Champion Soraka (changed)
+  - `abilities[0].heal_duration: 2.5 -> null`
 - Champion Talon (changed)
-  - `passives[0].hits[0].over: 2.0 -> null`
-- Champion Teemo (changed)
-  - `abilities[2].hits[1].over: 4.0 -> null`
-  - `abilities[3].hits[0].over: 4.0 -> null`
-- Champion Twitch (changed)
-  - `kit.effects.attack_rate: 0.49 -> 0.6`
-- Champion Udyr (changed)
-  - `abilities[3].hits[2].over: 4.0 -> null`
+  - `passives[0].cooldown: 0.0 -> 6.0`
+  - `passives[0].per_target: false -> true`
+- Champion Urgot (changed)
+  - `passives[0].hits[0].scaling.bonus_ad: 1.0 -> 1.5`
+  - `passives[0].hits[0].scaling.const: 131.0 -> 196.5`
+  - `passives[0].hits[1].scaling.const: 0.06 -> 0.09`
+  - `passives[0].legs: 6 -> null`
 - Champion Vayne (changed)
   - `abilities[0].hits[0].scaling.bonus_ad: 1.15 -> 1.25`
   - `abilities[0].hits[0].scaling.const: 114.9425 -> 124.9375`
-  - `kit: {"effects": {"attack_rate": 0.65}} -> null`
-- Champion Vel'Koz (changed)
-  - `abilities[3].hits[0].over: 2.5 -> null`
-- Champion Wukong (changed)
-  - `abilities[3].hits[0].over: 2.0 -> null`
-  - `abilities[3].hits[1].over: 2.0 -> null`
 - Champion Xayah (changed)
-  - `kit.effects.attack_rate: 0.89 -> 0.65`
   - `stats.ad_per_level: 3.5 -> 3.0`
-- Champion Yunara (changed)
-  - `kit.effects.attack_rate: 0.44 -> 0.5`
 - Champion Ziggs (changed)
   - `abilities[1].hits[0].scaling.const: 210.0 -> 250.0`
   - `resource.pool: 480.0 -> 420.0`
@@ -140,51 +101,534 @@ Built 2026-12-05T01:04:06Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 
 | Champion | Change alone (same build) | Best build changes | Live best | PBE best |
 |---|---|---|---|---|
-| Akshan | +0.68% DPS | no | berserkers, botrk, collector, infinity_edge, lord_dominiks, yuntal | berserkers, botrk, collector, infinity_edge, lord_dominiks, yuntal |
-| Alistar | +0.01% DPS | no | sorcerers, lich_bane, nashors, rabadons, shadowflame, void_staff | sorcerers, lich_bane, nashors, rabadons, shadowflame, void_staff |
-| Brand | -0.05% DPS | no | sorcerers, archangels, blackfire, rabadons, shadowflame, void_staff | sorcerers, archangels, blackfire, rabadons, shadowflame, void_staff |
-| Briar | -0.61% DPS | yes | berserkers, botrk, hubris, navori, rageblade, seryldas | berserkers, botrk, collector, navori, rageblade, seryldas |
-| Cassiopeia | +0.00% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
-| Corki | +0.01% DPS | no | berserkers, botrk, collector, infinity_edge, lord_dominiks, yuntal | berserkers, botrk, collector, infinity_edge, lord_dominiks, yuntal |
-| Darius | -0.21% DPS | no | berserkers, botrk, collector, hubris, profane_hydra, seryldas | berserkers, axiom_arc, botrk, collector, hubris, seryldas |
-| Ekko | -0.47% DPS | no | sorcerers, blackfire, liandrys, lich_bane, rabadons, void_staff | sorcerers, blackfire, liandrys, lich_bane, rabadons, void_staff |
-| Fiddlesticks | +0.00% DPS | no | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff |
-| Galio | -0.05% DPS | no | sorcerers, blackfire, ludens, rabadons, shadowflame, void_staff | sorcerers, blackfire, ludens, rabadons, shadowflame, void_staff |
-| Gangplank | -0.01% DPS | no | berserkers, botrk, collector, essence_reaver, profane_hydra, seryldas | berserkers, botrk, collector, essence_reaver, profane_hydra, seryldas |
-| Garen | -0.06% DPS | no | berserkers, axiom_arc, botrk, collector, hubris, seryldas | berserkers, botrk, essence_reaver, hubris, navori, seryldas |
-| Hecarim | +0.01% DPS | no | berserkers, botrk, collector, essence_reaver, kraken, seryldas | berserkers, botrk, collector, essence_reaver, kraken, seryldas |
-| Ivern | +0.66% DPS | no | sorcerers, blackfire, liandrys, lich_bane, rabadons, void_staff | sorcerers, blackfire, liandrys, lich_bane, rabadons, void_staff |
-| Jayce | +0.00% DPS | no | berserkers, botrk, collector, essence_reaver, navori, seryldas | berserkers, botrk, collector, essence_reaver, navori, seryldas |
-| Jhin | -4.98% DPS | no | berserkers, collector, infinity_edge, lord_dominiks, umbral_glaive, yuntal | berserkers, collector, hubris, infinity_edge, lord_dominiks, umbral_glaive |
-| Kai'Sa | +0.00% DPS | no | berserkers, botrk, lord_dominiks, phantom_dancer, rageblade, yuntal | berserkers, botrk, lord_dominiks, phantom_dancer, rageblade, yuntal |
-| Leona | +0.00% DPS | no | sorcerers, lich_bane, nashors, rabadons, shadowflame, void_staff | sorcerers, lich_bane, nashors, rabadons, shadowflame, void_staff |
-| Lillia | -0.05% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
-| Malzahar | +0.00% DPS | no | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff |
-| Maokai | -0.01% DPS | no | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff |
-| Master Yi | +7.95% DPS | no | berserkers, botrk, collector, kraken, rageblade, seryldas | berserkers, botrk, kraken, rageblade, terminus, wits_end |
-| Naafiri | +0.03% DPS | no | berserkers, collector, hubris, infinity_edge, lord_dominiks, yuntal | berserkers, collector, hubris, infinity_edge, lord_dominiks, yuntal |
-| Nasus | +0.00% DPS | no | berserkers, botrk, collector, kraken, navori, seryldas | berserkers, botrk, collector, kraken, navori, seryldas |
-| Nautilus | -0.10% DPS | no | sorcerers, blackfire, liandrys, lich_bane, rabadons, void_staff | sorcerers, blackfire, liandrys, lich_bane, rabadons, void_staff |
-| Neeko | +0.37% DPS | yes | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, nashors, rabadons, void_staff |
-| Nilah | +0.02% DPS | no | berserkers, botrk, collector, kraken, navori, rageblade | berserkers, botrk, collector, kraken, navori, rageblade |
-| Nocturne | +0.40% DPS | no | berserkers, botrk, collector, kraken, rageblade, terminus | berserkers, botrk, collector, kraken, rageblade, terminus |
-| Ornn | +0.00% DPS | no | swiftness, black_cleaver, eclipse, ravenous, shojin, trinity | swiftness, black_cleaver, eclipse, ravenous, shojin, trinity |
-| Rell | +0.00% DPS | no | sorcerers, nashors, rabadons, rageblade, shadowflame, void_staff | sorcerers, nashors, rabadons, rageblade, shadowflame, void_staff |
-| Rumble | +0.21% DPS | no | sorcerers, blackfire, liandrys, nashors, shadowflame, void_staff | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff |
-| Ryze | +3.36% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
-| Shaco | +0.01% DPS | no | berserkers, collector, infinity_edge, lord_dominiks, profane_hydra, yuntal | berserkers, collector, infinity_edge, lord_dominiks, profane_hydra, yuntal |
-| Skarner | +0.00% DPS | no | ionian, black_cleaver, blackfire, eclipse, liandrys, shojin | ionian, black_cleaver, blackfire, eclipse, liandrys, shojin |
-| Smolder | +0.01% DPS | no | berserkers, axiom_arc, collector, essence_reaver, infinity_edge, lord_dominiks | berserkers, axiom_arc, collector, essence_reaver, infinity_edge, lord_dominiks |
-| Talon | +0.01% DPS | no | berserkers, collector, hubris, infinity_edge, lord_dominiks, yuntal | berserkers, collector, hubris, infinity_edge, lord_dominiks, yuntal |
-| Teemo | -0.02% DPS | no | berserkers, botrk, dusk_and_dawn, kraken, rageblade, terminus | berserkers, botrk, dusk_and_dawn, kraken, rageblade, terminus |
-| Twitch | +8.48% DPS | no | berserkers, botrk, collector, infinity_edge, lord_dominiks, yuntal | berserkers, botrk, hexoptics, infinity_edge, lord_dominiks, yuntal |
-| Udyr | -0.02% DPS | no | berserkers, botrk, collector, navori, rageblade, seryldas | berserkers, botrk, collector, navori, rageblade, seryldas |
-| Vayne | +18.31% DPS | no | berserkers, botrk, infinity_edge, lord_dominiks, rageblade, yuntal | berserkers, botrk, collector, lord_dominiks, rageblade, yuntal |
-| Vel'Koz | +0.00% DPS | no | sorcerers, blackfire, liandrys, lich_bane, rabadons, void_staff | sorcerers, blackfire, liandrys, lich_bane, rabadons, void_staff |
-| Wukong | +0.01% DPS | no | berserkers, botrk, kraken, navori, rageblade, terminus | berserkers, botrk, collector, navori, rageblade, seryldas |
-| Xayah | -9.17% DPS | no | ionian, botrk, collector, infinity_edge, lord_dominiks, yuntal | berserkers, botrk, collector, infinity_edge, lord_dominiks, yuntal |
-| Yunara | +5.77% DPS | no | berserkers, botrk, infinity_edge, lord_dominiks, rageblade, yuntal | berserkers, botrk, infinity_edge, lord_dominiks, rageblade, yuntal |
-| Ziggs | +3.28% DPS | no | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff |
+| Akshan | +0.10% DPS | no | berserkers, botrk, collector, essence_reaver, infinity_edge, lord_dominiks | berserkers, botrk, collector, essence_reaver, infinity_edge, lord_dominiks |
+| Ashe | +0.00% DPS | no | berserkers, botrk, collector, hexoptics, infinity_edge, lord_dominiks | berserkers, botrk, collector, hexoptics, infinity_edge, lord_dominiks |
+| Briar | -1.13% DPS | yes | swiftness, botrk, endless_hunger, hubris, seryldas, umbral_glaive | sorcerers, axiom_arc, botrk, hubris, seryldas, umbral_glaive |
+| Darius | -0.43% DPS | no | berserkers, botrk, collector, eclipse, profane_hydra, seryldas | berserkers, botrk, collector, eclipse, profane_hydra, seryldas |
+| Ekko | -1.27% DPS | no | sorcerers, blackfire, liandrys, ludens, shadowflame, void_staff | sorcerers, blackfire, liandrys, ludens, shadowflame, void_staff |
+| Ivern | +0.69% DPS | no | sorcerers, blackfire, liandrys, lich_bane, rabadons, void_staff | sorcerers, blackfire, liandrys, lich_bane, rabadons, void_staff |
+| Janna | +0.01% DPS | no | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff |
+| Jhin | -4.35% DPS | no | berserkers, collector, hubris, infinity_edge, lord_dominiks, yuntal | berserkers, collector, essence_reaver, hubris, infinity_edge, lord_dominiks |
+| Kai'Sa | -0.26% DPS | no | berserkers, botrk, lord_dominiks, phantom_dancer, rageblade, yuntal | berserkers, botrk, lord_dominiks, phantom_dancer, rageblade, yuntal |
+| Kalista | -8.93% DPS | yes | berserkers, collector, infinity_edge, kraken, lord_dominiks, yuntal | berserkers, botrk, collector, infinity_edge, lord_dominiks, yuntal |
+| Karma | +0.02% DPS | no | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff |
+| Kindred | +0.00% DPS | no | berserkers, botrk, hexoptics, infinity_edge, lord_dominiks, yuntal | berserkers, botrk, hexoptics, infinity_edge, lord_dominiks, yuntal |
+| Leona | +0.10% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff |
+| Master Yi | +0.03% DPS | no | berserkers, botrk, collector, kraken, rageblade, seryldas | berserkers, botrk, collector, kraken, rageblade, seryldas |
+| Milio | -0.02% DPS | no | sorcerers, blackfire, liandrys, lich_bane, nashors, void_staff | sorcerers, blackfire, liandrys, lich_bane, nashors, void_staff |
+| Neeko | -0.02% DPS | no | sorcerers, blackfire, liandrys, lich_bane, shadowflame, void_staff | sorcerers, blackfire, liandrys, ludens, shadowflame, void_staff |
+| Nocturne | +0.58% DPS | no | berserkers, axiom_arc, botrk, collector, kraken, seryldas | berserkers, axiom_arc, botrk, collector, kraken, seryldas |
+| Rumble | -0.01% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
+| Ryze | +2.36% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
+| Sejuani | -8.91% DPS | yes | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff | sorcerers, blackfire, cryptbloom, liandrys, shadowflame, stormsurge |
+| Shaco | -0.16% DPS | no | sorcerers, blackfire, eclipse, liandrys, lord_dominiks, manamune | sorcerers, blackfire, eclipse, liandrys, lord_dominiks, manamune |
+| Smolder | -5.34% DPS | no | berserkers, essence_reaver, hubris, infinity_edge, lord_dominiks, umbral_glaive | berserkers, essence_reaver, hubris, infinity_edge, lord_dominiks, umbral_glaive |
+| Soraka | +0.01% DPS | no | sorcerers, archangels, blackfire, liandrys, shadowflame, void_staff | sorcerers, archangels, blackfire, liandrys, shadowflame, void_staff |
+| Talon | -0.59% DPS | no | berserkers, axiom_arc, hubris, lord_dominiks, manamune, profane_hydra | berserkers, axiom_arc, hubris, lord_dominiks, manamune, profane_hydra |
+| Urgot | +4.82% DPS | no | berserkers, botrk, collector, hubris, kraken, seryldas | berserkers, botrk, collector, kraken, profane_hydra, seryldas |
+| Vayne | -0.08% DPS | no | berserkers, botrk, lord_dominiks, rageblade, stormrazor, yuntal | berserkers, botrk, lord_dominiks, rageblade, stormrazor, yuntal |
+| Xayah | -1.07% DPS | no | berserkers, essence_reaver, infinity_edge, lord_dominiks, umbral_glaive, yuntal | berserkers, essence_reaver, infinity_edge, lord_dominiks, umbral_glaive, yuntal |
+| Ziggs | +0.64% DPS | yes | sorcerers, archangels, blackfire, liandrys, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
+
+## The site's builds on PBE numbers (the PBE tab's "Next patch's builds")
+
+Each champion page build tab (boots, core, the two after it), six items, 5-enemy fights at level 17, role score over seeds 7, 8, 9, 10; a change counts past 1% and twice its seed noise.
+
+| Champion | Augment | Build | Change on PBE | Vs default live | Vs default PBE | Shift | Counts |
+|---|---|---|---|---|---|---|---|
+| Aatrox | Titan's Resolve | lethality (default) | -1.57% |  |  |  | yes |
+| Aatrox | Titan's Resolve | fighter | +0.53% | -2.9 | -0.8 | +2.10 | yes |
+| Aatrox | Titan's Resolve | tank | +0.51% | 23.9 | 26.0 | +2.09 | yes |
+| Aatrox | Titan's Resolve | crit | -0.87% | 11.6 | 12.3 | +0.76 | no |
+| Akshan | Big Shot | crit (default) | -6.54% |  |  |  | yes |
+| Akshan | Big Shot | ap | -5.38% | -38.6 | -37.9 | +0.77 | yes |
+| Akshan | Hands off the Talent | crit (default) | +1.99% |  |  |  | yes |
+| Akshan | Hands off the Talent | ap | +0.91% | -38.5 | -39.1 | -0.64 | no |
+| Aphelios | Big Shot | main (default) | -9.64% |  |  |  | yes |
+| Ashe | Big Shot | ap (default) | -1.76% |  |  |  | yes |
+| Ashe | Big Shot | crit | -7.04% | 352.4 | 328.1 | -24.31 | yes |
+| Ashe | Big Shot | fighter | -8.64% | 55.7 | 44.8 | -10.91 | yes |
+| Ashe | Hands off the Talent | ap (default) | +1.03% |  |  |  | yes |
+| Ashe | Hands off the Talent | crit | +0.93% | 273.7 | 273.3 | -0.35 | no |
+| Ashe | Hands off the Talent | fighter | +0.92% | 42.7 | 42.6 | -0.18 | no |
+| Briar |  | lethality (default) | -0.38% |  |  |  | no |
+| Briar |  | crit | -0.54% | 27.4 | 27.2 | -0.17 | no |
+| Briar |  | fighter | -2.28% | -5.3 | -7.1 | -1.82 | no |
+| Briar |  | tank | +0.07% | 12.3 | 10.8 | -1.52 | yes |
+| Briar | Big Shot | lethality (default) | -11.03% |  |  |  | yes |
+| Briar | Big Shot | crit | -9.98% | 21.4 | 22.8 | +1.43 | yes |
+| Briar | Big Shot | fighter | -8.95% | -7.3 | -5.1 | +2.17 | yes |
+| Briar | Big Shot | tank | +0.81% | 10.6 | 10.4 | -0.16 | no |
+| Briar | Titan's Resolve | lethality (default) | -1.52% |  |  |  | no |
+| Briar | Titan's Resolve | crit | -2.90% | 29.8 | 28.0 | -1.82 | yes |
+| Briar | Titan's Resolve | fighter | -2.52% | -5.5 | -6.5 | -0.91 | yes |
+| Briar | Titan's Resolve | tank | -0.02% | 13.3 | 11.9 | -1.36 | no |
+| Caitlyn | Big Shot | main (default) | -6.65% |  |  |  | yes |
+| Corki | Big Shot | crit (default) | -8.98% |  |  |  | yes |
+| Corki | Big Shot | lethality | -6.42% | -35.1 | -33.2 | +1.84 | yes |
+| Corki | Big Shot | fighter | -9.83% | -21.8 | -22.6 | -0.75 | yes |
+| Darius | Titan's Resolve | tank (default) | +0.43% |  |  |  | no |
+| Darius | Titan's Resolve | lethality | -1.07% | -6.5 | -6.9 | -0.42 | yes |
+| Darius | Titan's Resolve | fighter | -1.56% | -8.0 | -9.0 | -1.00 | yes |
+| Darius | Titan's Resolve | crit | -0.83% | -24.2 | -24.4 | -0.23 | no |
+| Draven | Big Shot | main (default) | -8.59% |  |  |  | yes |
+| Draven | Hands off the Talent | main (default) | +1.39% |  |  |  | yes |
+| Ezreal | Big Shot | ap (default) | -1.49% |  |  |  | yes |
+| Ezreal | Big Shot | fighter | -6.11% | 55.8 | 48.5 | -7.33 | yes |
+| Ezreal | Big Shot | crit | -6.29% | 48.8 | 41.5 | -7.25 | yes |
+| Ezreal | Hands off the Talent | ap (default) | +0.90% |  |  |  | no |
+| Ezreal | Hands off the Talent | fighter | +1.16% | 45.8 | 46.1 | +0.37 | no |
+| Ezreal | Hands off the Talent | crit | +1.48% | 31.8 | 32.6 | +0.75 | yes |
+| Fiora | Titan's Resolve | fighter (default) | -1.58% |  |  |  | yes |
+| Fiora | Titan's Resolve | ap | -2.33% | -16.4 | -17.0 | -0.65 | yes |
+| Fiora | Titan's Resolve | tank | -0.03% | -18.3 | -18.1 | +0.18 | no |
+| Fizz | Titan's Resolve | ap (default) | +0.02% |  |  |  | no |
+| Fizz | Titan's Resolve | tank | -0.43% | 1.1 | -0.1 | -1.13 | yes |
+| Gangplank | Big Shot | crit (default) | -6.09% |  |  |  | yes |
+| Gangplank | Big Shot | ap | -0.06% | -52.4 | -49.4 | +3.08 | yes |
+| Garen | Big Shot | crit (default) | -4.10% |  |  |  | yes |
+| Garen | Big Shot | lethality | -5.63% | -16.7 | -18.0 | -1.32 | yes |
+| Garen | Big Shot | onhit | -4.27% | -29.0 | -29.1 | -0.11 | yes |
+| Garen | Big Shot | fighter | -7.20% | -0.7 | -3.9 | -3.23 | yes |
+| Garen | Big Shot | tank | +0.01% | -14.3 | -14.2 | +0.16 | no |
+| Graves | Big Shot | crit (default) | -7.10% |  |  |  | yes |
+| Graves | Big Shot | fighter | -7.73% | -42.5 | -42.8 | -0.37 | yes |
+| Graves | Big Shot | ap | -1.02% | -63.8 | -61.4 | +2.38 | yes |
+| Graves | Hands off the Talent | crit (default) | +1.46% |  |  |  | yes |
+| Graves | Hands off the Talent | fighter | +1.47% | -39.6 | -39.6 | +0.02 | yes |
+| Graves | Hands off the Talent | ap | +0.02% | -55.1 | -55.7 | -0.63 | no |
+| Jax | Titan's Resolve | onhit (default) | -1.20% |  |  |  | yes |
+| Jax | Titan's Resolve | ap | -0.22% | -33.5 | -32.8 | +0.67 | no |
+| Jax | Titan's Resolve | fighter | +0.43% | -1.2 | 0.5 | +1.65 | yes |
+| Jax | Titan's Resolve | tank | -0.04% | -2.3 | -2.1 | +0.21 | no |
+| Jayce | Big Shot | lethality (default) | -7.38% |  |  |  | yes |
+| Jayce | Big Shot | crit | -6.57% | 31.8 | 32.9 | +1.18 | yes |
+| Jhin | Big Shot | crit (default) | -6.29% |  |  |  | yes |
+| Jhin | Big Shot | lethality | -5.22% | -33.1 | -32.3 | +0.82 | yes |
+| Jhin | Hands off the Talent | crit (default) | +1.13% |  |  |  | yes |
+| Jhin | Hands off the Talent | lethality | +0.70% | -25.9 | -26.2 | -0.30 | no |
+| Jinx | Big Shot | main (default) | -6.71% |  |  |  | yes |
+| K'Sante | Titan's Resolve | tank (default) | +1.08% |  |  |  | yes |
+| K'Sante | Titan's Resolve | enchanter | -0.12% | 17.7 | 17.6 | -0.11 | no |
+| Kai'Sa | Hands off the Talent | ap (default) | -1.02% |  |  |  | no |
+| Kai'Sa | Hands off the Talent | onhit | +0.47% | 76.0 | 78.6 | +2.67 | yes |
+| Kalista |  | onhit (default) | -14.30% |  |  |  | yes |
+| Kalista |  | lethality | -20.69% | -48.5 | -52.3 | -3.84 | yes |
+| Kalista | Hands off the Talent | onhit (default) | -14.24% |  |  |  | yes |
+| Kalista | Hands off the Talent | lethality | -18.92% | -46.8 | -49.7 | -2.90 | yes |
+| Karma |  | ap (default) | +0.02% |  |  |  | no |
+| Karma |  | enchanter | -7.01% | 26.9 | 16.0 | -10.90 | yes |
+| Karma | Titan's Resolve | ap (default) | -0.35% |  |  |  | no |
+| Karma | Titan's Resolve | enchanter | -7.14% | 27.1 | 15.8 | -11.34 | yes |
+| Katarina | Titan's Resolve | onhit (default) | +0.74% |  |  |  | no |
+| Katarina | Titan's Resolve | lethality | -0.26% | -15.3 | -16.1 | -0.79 | no |
+| Katarina | Titan's Resolve | ap | -1.77% | -14.0 | -16.1 | -2.08 | yes |
+| Kha'Zix | Titan's Resolve | lethality (default) | -1.29% |  |  |  | no |
+| Kha'Zix | Titan's Resolve | crit | -1.13% | 17.1 | 17.3 | +0.20 | yes |
+| Kindred | Big Shot | crit (default) | -6.34% |  |  |  | yes |
+| Kindred | Big Shot | lethality | -6.72% | -31.3 | -31.5 | -0.25 | yes |
+| Kindred | Hands off the Talent | crit (default) | +1.85% |  |  |  | yes |
+| Kindred | Hands off the Talent | lethality | +1.33% | -33.8 | -34.1 | -0.34 | yes |
+| Lucian | Big Shot | crit (default) | -5.84% |  |  |  | yes |
+| Lucian | Big Shot | ap | +0.01% | -55.0 | -52.3 | +2.78 | yes |
+| Master Yi | Big Shot | crit (default) | -9.33% |  |  |  | yes |
+| Master Yi | Big Shot | lethality | -8.27% | -20.1 | -19.1 | +1.01 | yes |
+| Master Yi | Titan's Resolve | crit (default) | -1.71% |  |  |  | yes |
+| Master Yi | Titan's Resolve | lethality | -0.12% | -15.6 | -14.2 | +1.37 | yes |
+| Miss Fortune | Big Shot | ap (default) | +0.02% |  |  |  | no |
+| Miss Fortune | Big Shot | crit | -7.21% | 32.6 | 22.9 | -9.61 | yes |
+| Miss Fortune | Big Shot | lethality | -4.69% | -15.8 | -19.8 | -3.97 | yes |
+| Miss Fortune | Hands off the Talent | ap (default) | +0.03% |  |  |  | no |
+| Miss Fortune | Hands off the Talent | crit | +0.91% | 11.8 | 12.8 | +1.01 | yes |
+| Miss Fortune | Hands off the Talent | lethality | +0.87% | -21.6 | -20.9 | +0.68 | no |
+| Wukong | Titan's Resolve | lethality (default) | -1.34% |  |  |  | no |
+| Wukong | Titan's Resolve | crit | -1.15% | 1.0 | 1.2 | +0.23 | yes |
+| Wukong | Titan's Resolve | fighter | -0.67% | -25.7 | -25.1 | +0.54 | no |
+| Wukong | Titan's Resolve | tank | -0.01% | -16.9 | -16.9 | +0.03 | no |
+| Nilah | Big Shot | crit (default) | -8.12% |  |  |  | yes |
+| Nilah | Big Shot | lethality | -7.88% | -30.4 | -30.2 | +0.19 | yes |
+| Nilah | Titan's Resolve | crit (default) | -2.36% |  |  |  | yes |
+| Nilah | Titan's Resolve | lethality | -0.58% | -22.6 | -21.2 | +1.42 | yes |
+| Nocturne |  | lethality (default) | +2.54% |  |  |  | yes |
+| Nocturne |  | crit | +3.15% | -1.5 | -0.9 | +0.59 | yes |
+| Nocturne | Big Shot | lethality (default) | -4.72% |  |  |  | yes |
+| Nocturne | Big Shot | crit | -2.94% | 0.9 | 2.8 | +1.91 | yes |
+| Nocturne | Titan's Resolve | lethality (default) | +1.97% |  |  |  | yes |
+| Nocturne | Titan's Resolve | crit | +1.45% | -1.2 | -1.7 | -0.51 | yes |
+| Olaf | Titan's Resolve | fighter (default) | -1.12% |  |  |  | yes |
+| Olaf | Titan's Resolve | lethality | -0.31% | 6.5 | 7.3 | +0.83 | no |
+| Olaf | Titan's Resolve | crit | -1.24% | 19.0 | 18.7 | -0.24 | no |
+| Quinn | Big Shot | main (default) | -8.40% |  |  |  | yes |
+| Quinn | Hands off the Talent | main (default) | +1.96% |  |  |  | yes |
+| Rengar | Big Shot | crit (default) | -6.02% |  |  |  | yes |
+| Rengar | Big Shot | tank | +0.07% | -14.1 | -15.5 | -1.45 | yes |
+| Rengar | Big Shot | ap | +0.02% | -60.5 | -57.9 | +2.55 | yes |
+| Rengar | Titan's Resolve | crit (default) | -1.19% |  |  |  | yes |
+| Rengar | Titan's Resolve | tank | -0.10% | -3.1 | -2.3 | +0.80 | no |
+| Rengar | Titan's Resolve | ap | -0.14% | -57.1 | -56.6 | +0.46 | no |
+| Rumble |  | main (default) | +1.97% |  |  |  | yes |
+| Samira | Big Shot | crit (default) | -6.70% |  |  |  | yes |
+| Samira | Big Shot | lethality | -6.14% | -13.6 | -13.1 | +0.52 | yes |
+| Sejuani |  | tank (default) | +0.49% |  |  |  | no |
+| Sejuani |  | enchanter | +11.40% | 7.3 | 9.8 | +2.45 | yes |
+| Sejuani | Titan's Resolve | tank (default) | +0.74% |  |  |  | no |
+| Sejuani | Titan's Resolve | enchanter | +10.61% | 7.1 | 9.3 | +2.15 | yes |
+| Senna | Big Shot | enchanter (default) | +0.58% |  |  |  | no |
+| Senna | Big Shot | crit | -6.21% | -199.6 | -186.6 | +12.92 | yes |
+| Senna | Big Shot | ap | -1.42% | -47.1 | -46.2 | +0.92 | yes |
+| Senna | Big Shot | lethality | -6.94% | -45.9 | -43.7 | +2.13 | yes |
+| Senna | Hands off the Talent | enchanter (default) | -0.16% |  |  |  | no |
+| Senna | Hands off the Talent | crit | +1.00% | -89.1 | -121.7 | -32.62 | no |
+| Senna | Hands off the Talent | ap | +0.12% | -45.9 | -45.9 | -0.07 | no |
+| Senna | Hands off the Talent | lethality | +1.42% | -40.5 | -41.0 | -0.51 | yes |
+| Shaco |  | crit (default) | -0.03% |  |  |  | no |
+| Shaco |  | ap | -1.98% | -2.4 | -4.3 | -1.92 | yes |
+| Shaco |  | lethality | +0.04% | -15.7 | -15.6 | +0.06 | no |
+| Shaco | Big Shot | crit (default) | -6.93% |  |  |  | yes |
+| Shaco | Big Shot | ap | -2.99% | -8.2 | -4.3 | +3.92 | yes |
+| Shaco | Big Shot | lethality | -7.18% | -20.5 | -20.7 | -0.18 | yes |
+| Shaco | Titan's Resolve | crit (default) | -0.13% |  |  |  | no |
+| Shaco | Titan's Resolve | ap | -1.93% | -11.5 | -13.1 | -1.58 | yes |
+| Shaco | Titan's Resolve | lethality | -1.02% | -17.3 | -18.0 | -0.73 | yes |
+| Sivir | Big Shot | crit (default) | -7.92% |  |  |  | yes |
+| Sivir | Big Shot | fighter | -11.28% | -57.3 | -58.9 | -1.58 | yes |
+| Sivir | Hands off the Talent | crit (default) | +1.60% |  |  |  | yes |
+| Sivir | Hands off the Talent | fighter | +2.65% | -57.6 | -57.1 | +0.44 | yes |
+| Smolder | Big Shot | crit (default) | -8.21% |  |  |  | yes |
+| Smolder | Big Shot | lethality | -7.55% | -1.9 | -1.2 | +0.72 | yes |
+| Smolder | Big Shot | fighter | -11.10% | 14.9 | 11.3 | -3.60 | yes |
+| Smolder | Hands off the Talent | crit (default) | +0.29% |  |  |  | no |
+| Smolder | Hands off the Talent | lethality | +0.56% | -0.9 | -0.7 | +0.26 | no |
+| Smolder | Hands off the Talent | fighter | +1.57% | 10.7 | 12.2 | +1.42 | yes |
+| Talon |  | main (default) | -1.34% |  |  |  | yes |
+| Tristana | Big Shot | crit (default) | -6.34% |  |  |  | yes |
+| Tristana | Big Shot | lethality | -7.28% | -42.7 | -43.3 | -0.58 | yes |
+| Tristana | Hands off the Talent | crit (default) | +0.21% |  |  |  | no |
+| Tristana | Hands off the Talent | lethality | +1.21% | -44.8 | -44.2 | +0.56 | yes |
+| Trundle | Titan's Resolve | fighter (default) | -0.22% |  |  |  | no |
+| Trundle | Titan's Resolve | ap | +0.00% | -61.6 | -61.5 | +0.09 | no |
+| Trundle | Titan's Resolve | tank | -0.00% | -14.2 | -14.1 | +0.04 | no |
+| Trundle | Titan's Resolve | lethality | +0.01% | -52.5 | -52.3 | +0.11 | no |
+| Trundle | Titan's Resolve | crit | -1.32% | -4.7 | -5.8 | -1.07 | yes |
+| Trundle | Titan's Resolve | enchanter | -0.01% | 0.3 | 0.2 | -0.05 | no |
+| Tryndamere | Big Shot | crit (default) | -7.69% |  |  |  | yes |
+| Tryndamere | Big Shot | lethality | -7.32% | -24.3 | -23.9 | +0.30 | yes |
+| Tryndamere | Titan's Resolve | crit (default) | -0.82% |  |  |  | no |
+| Tryndamere | Titan's Resolve | lethality | -1.12% | -27.7 | -27.9 | -0.22 | yes |
+| Twitch | Big Shot | crit (default) | -5.77% |  |  |  | yes |
+| Twitch | Big Shot | lethality | -7.24% | -71.9 | -72.4 | -0.43 | yes |
+| Twitch | Big Shot | ap | -0.01% | -68.3 | -66.3 | +1.94 | yes |
+| Twitch | Hands off the Talent | crit (default) | +1.34% |  |  |  | no |
+| Twitch | Hands off the Talent | lethality | +2.91% | -67.3 | -66.8 | +0.52 | yes |
+| Twitch | Hands off the Talent | ap | +0.24% | -56.5 | -56.9 | -0.45 | no |
+| Udyr | Titan's Resolve | ap (default) | +0.02% |  |  |  | no |
+| Udyr | Titan's Resolve | fighter | -0.15% | 2.0 | 1.8 | -0.22 | no |
+| Udyr | Titan's Resolve | crit | -1.52% | 11.6 | 9.9 | -1.71 | yes |
+| Udyr | Titan's Resolve | tank | -0.45% | 112.8 | 110.8 | -2.04 | yes |
+| Urgot |  | fighter (default) | +4.81% |  |  |  | yes |
+| Urgot |  | tank | -0.22% | -4.2 | -3.9 | +0.32 | no |
+| Urgot | Hands off the Talent | fighter (default) | +5.81% |  |  |  | yes |
+| Urgot | Hands off the Talent | tank | -0.30% | -4.1 | -4.2 | -0.02 | no |
+| Urgot | Titan's Resolve | fighter (default) | +4.33% |  |  |  | yes |
+| Urgot | Titan's Resolve | tank | -0.38% | -3.5 | -3.4 | +0.15 | no |
+| Varus | Big Shot | crit (default) | -6.95% |  |  |  | yes |
+| Varus | Big Shot | onhit | -2.80% | -35.4 | -32.5 | +2.91 | yes |
+| Varus | Big Shot | ap | -0.27% | -56.9 | -53.7 | +3.11 | yes |
+| Varus | Big Shot | lethality | -5.76% | -45.3 | -44.6 | +0.70 | yes |
+| Varus | Hands off the Talent | crit (default) | +1.48% |  |  |  | yes |
+| Varus | Hands off the Talent | onhit | +1.47% | -14.8 | -14.8 | -0.01 | no |
+| Varus | Hands off the Talent | ap | +0.17% | -52.3 | -52.9 | -0.61 | no |
+| Varus | Hands off the Talent | lethality | +0.82% | -49.4 | -49.7 | -0.32 | no |
+| Vayne |  | onhit (default) | +1.04% |  |  |  | no |
+| Vayne |  | crit | +0.68% | 0.9 | 0.6 | -0.33 | no |
+| Vayne |  | lethality | +1.82% | -46.4 | -45.9 | +0.42 | yes |
+| Vayne |  | ap | +1.14% | -1.3 | -1.2 | +0.07 | no |
+| Vayne | Big Shot | onhit (default) | -1.38% |  |  |  | yes |
+| Vayne | Big Shot | crit | -6.01% | 58.4 | 51.0 | -7.42 | yes |
+| Vayne | Big Shot | lethality | -4.76% | -23.8 | -26.4 | -2.60 | yes |
+| Vayne | Big Shot | ap | -1.41% | 13.8 | 13.8 | -0.00 | no |
+| Vayne | Hands off the Talent | onhit (default) | -0.06% |  |  |  | no |
+| Vayne | Hands off the Talent | crit | -0.64% | 3.7 | 3.1 | -0.62 | no |
+| Vayne | Hands off the Talent | lethality | +2.54% | -44.3 | -42.9 | +1.45 | yes |
+| Vayne | Hands off the Talent | ap | +2.00% | 1.8 | 3.9 | +2.10 | yes |
+| Vi | Big Shot | crit (default) | -8.78% |  |  |  | yes |
+| Vi | Big Shot | lethality | -8.11% | -25.6 | -25.0 | +0.58 | yes |
+| Vi | Big Shot | ap | -6.55% | -37.6 | -36.0 | +1.55 | yes |
+| Vi | Big Shot | onhit | -4.42% | -36.6 | -33.5 | +3.07 | yes |
+| Vi | Big Shot | tank | -0.03% | -4.3 | -7.0 | -2.62 | yes |
+| Vi | Titan's Resolve | crit (default) | -1.47% |  |  |  | yes |
+| Vi | Titan's Resolve | lethality | -1.18% | -30.9 | -30.6 | +0.24 | yes |
+| Vi | Titan's Resolve | ap | -0.65% | -37.2 | -36.7 | +0.54 | no |
+| Vi | Titan's Resolve | onhit | -0.47% | -22.3 | -21.5 | +0.82 | no |
+| Vi | Titan's Resolve | tank | -0.01% | -5.5 | -5.0 | +0.52 | no |
+| Viego | Big Shot | crit (default) | -7.50% |  |  |  | yes |
+| Viego | Big Shot | lethality | -6.93% | -3.8 | -3.2 | +0.62 | yes |
+| Viego | Big Shot | fighter | -6.76% | -20.3 | -19.6 | +0.68 | yes |
+| Xayah |  | crit (default) | -1.47% |  |  |  | yes |
+| Xayah |  | lethality | -1.28% | -33.3 | -33.2 | +0.12 | yes |
+| Xayah |  | fighter | -2.49% | -54.5 | -55.0 | -0.48 | yes |
+| Xayah | Big Shot | crit (default) | -8.94% |  |  |  | yes |
+| Xayah | Big Shot | lethality | -6.59% | -34.4 | -32.7 | +1.75 | yes |
+| Xayah | Big Shot | fighter | -9.80% | -55.5 | -55.9 | -0.42 | yes |
+| Yunara | Big Shot | crit (default) | -7.21% |  |  |  | yes |
+| Yunara | Big Shot | onhit-124011 | -5.77% | -45.5 | -44.6 | +0.86 | yes |
+| Yunara | Big Shot | ap | -0.59% | -61.8 | -59.1 | +2.74 | yes |
+| Yunara | Hands off the Talent | crit (default) | +1.07% |  |  |  | yes |
+| Yunara | Hands off the Talent | onhit-124011 | +0.58% | -43.0 | -43.3 | -0.27 | no |
+| Yunara | Hands off the Talent | ap | +0.27% | -60.3 | -60.6 | -0.32 | no |
+| Zeri | Big Shot | crit (default) | -10.01% |  |  |  | yes |
+| Zeri | Big Shot | fighter | -6.75% | -66.0 | -64.8 | +1.24 | yes |
+| Zeri | Big Shot | ap | -0.06% | -64.3 | -60.3 | +3.95 | yes |
+| Zeri | Hands off the Talent | crit (default) | -0.32% |  |  |  | no |
+| Zeri | Hands off the Talent | fighter | +2.51% | -57.2 | -56.0 | +1.21 | yes |
+| Zeri | Hands off the Talent | ap | +0.01% | -55.5 | -55.3 | +0.14 | no |
+| Ahri | Hands off the Talent | main (default) | +0.02% |  |  |  | no |
+| Akali | Titan's Resolve | ap (default) | -0.54% |  |  |  | no |
+| Akali | Titan's Resolve | tank | -0.13% | 4.9 | 4.3 | -0.66 | no |
+| Akshan |  | crit (default) | +0.10% |  |  |  | no |
+| Akshan |  | ap | +0.05% | -40.2 | -40.2 | -0.02 | no |
+| Alistar | Titan's Resolve | tank (default) | -0.21% |  |  |  | no |
+| Alistar | Titan's Resolve | ap | -0.01% | -16.6 | -16.4 | +0.23 | no |
+| Alistar | Titan's Resolve | enchanter | +0.36% | 33.2 | 33.0 | -0.16 | no |
+| Ambessa | Titan's Resolve | main (default) | +1.86% |  |  |  | no |
+| Amumu | Titan's Resolve | tank (default) | +0.05% |  |  |  | no |
+| Amumu | Titan's Resolve | ap | +0.04% | -7.7 | -7.7 | -0.03 | no |
+| Amumu | Titan's Resolve | enchanter | +0.69% | 23.4 | 23.7 | +0.27 | no |
+| Amumu | Titan's Resolve | fighter | -0.46% | 9.1 | 9.1 | +0.01 | no |
+| Aphelios | Hands off the Talent | main (default) | +0.91% |  |  |  | no |
+| Aurora | Hands off the Talent | main (default) | +0.02% |  |  |  | no |
+| Azir | Hands off the Talent | main (default) | -0.00% |  |  |  | no |
+| Bard | Hands off the Talent | ap (default) | -0.00% |  |  |  | no |
+| Bard | Hands off the Talent | onhit | +0.00% | -16.2 | -16.2 | +0.02 | no |
+| Bard | Hands off the Talent | enchanter | -0.01% | 25.9 | 25.9 | -0.00 | no |
+| Bard | Titan's Resolve | ap (default) | -0.00% |  |  |  | no |
+| Bard | Titan's Resolve | onhit | +0.12% | -16.8 | -16.8 | -0.05 | no |
+| Bard | Titan's Resolve | enchanter | +0.27% | 26.3 | 26.3 | +0.01 | no |
+| Bel'Veth | Titan's Resolve | onhit (default) | -0.57% |  |  |  | no |
+| Bel'Veth | Titan's Resolve | crit | -0.74% | 25.3 | 25.1 | -0.21 | no |
+| Bel'Veth | Titan's Resolve | ap | -0.02% | -45.6 | -45.3 | +0.30 | no |
+| Blitzcrank | Titan's Resolve | ap (default) | -0.07% |  |  |  | no |
+| Blitzcrank | Titan's Resolve | tank | -0.00% | -48.7 | -48.7 | -0.02 | no |
+| Blitzcrank | Titan's Resolve | enchanter | +0.52% | 3.7 | 3.9 | +0.21 | no |
+| Blitzcrank | Titan's Resolve | crit | -0.07% | 1.7 | 1.9 | +0.16 | no |
+| Braum | Titan's Resolve | tank (default) | +0.01% |  |  |  | no |
+| Braum | Titan's Resolve | enchanter | +0.04% | 36.8 | 36.9 | +0.03 | no |
+| Caitlyn | Hands off the Talent | main (default) | +0.91% |  |  |  | no |
+| Camille | Titan's Resolve | fighter (default) | -0.16% |  |  |  | no |
+| Camille | Titan's Resolve | tank | -0.01% | -18.9 | -18.9 | -0.06 | no |
+| Cassiopeia | Titan's Resolve | main (default) | -0.45% |  |  |  | no |
+| Cho'Gath | Titan's Resolve | tank (default) | -0.20% |  |  |  | no |
+| Cho'Gath | Titan's Resolve | enchanter | -0.02% | 8.5 | 7.8 | -0.69 | no |
+| Cho'Gath | Titan's Resolve | ap | -0.04% | -9.1 | -9.0 | +0.06 | no |
+| Corki | Hands off the Talent | crit (default) | +2.09% |  |  |  | no |
+| Corki | Hands off the Talent | lethality | +0.57% | -30.4 | -31.4 | -1.04 | no |
+| Corki | Hands off the Talent | fighter | +0.79% | -19.9 | -20.9 | -0.97 | no |
+| Darius |  | tank (default) | +0.11% |  |  |  | no |
+| Darius |  | lethality | -0.64% | -6.7 | -6.9 | -0.23 | no |
+| Darius |  | fighter | +0.77% | -10.8 | -9.8 | +0.96 | no |
+| Darius |  | crit | -0.75% | -24.2 | -24.3 | -0.08 | no |
+| Diana | Titan's Resolve | ap (default) | +0.00% |  |  |  | no |
+| Diana | Titan's Resolve | tank | +0.08% | -15.8 | -15.6 | +0.17 | no |
+| Diana | Titan's Resolve | fighter | -0.47% | -13.9 | -14.3 | -0.40 | no |
+| Dr. Mundo | Titan's Resolve | tank (default) | -0.30% |  |  |  | no |
+| Dr. Mundo | Titan's Resolve | enchanter | -0.29% | 4.6 | 4.3 | -0.33 | no |
+| Ekko |  | main (default) | -0.39% |  |  |  | no |
+| Ekko | Titan's Resolve | main (default) | -0.94% |  |  |  | no |
+| Elise | Titan's Resolve | main (default) | -0.49% |  |  |  | no |
+| Fiddlesticks | Titan's Resolve | main (default) | +0.30% |  |  |  | no |
+| Galio | Titan's Resolve | tank (default) | -0.03% |  |  |  | no |
+| Galio | Titan's Resolve | enchanter | +0.50% | 5.1 | 5.4 | +0.23 | no |
+| Galio | Titan's Resolve | fighter | -0.30% | 2.5 | 2.6 | +0.06 | no |
+| Galio | Titan's Resolve | ap | -0.06% | -11.1 | -11.0 | +0.07 | no |
+| Garen | Titan's Resolve | crit (default) | -0.26% |  |  |  | no |
+| Garen | Titan's Resolve | lethality | -0.72% | -18.4 | -18.8 | -0.37 | no |
+| Garen | Titan's Resolve | onhit | +0.14% | -24.7 | -24.4 | +0.30 | no |
+| Garen | Titan's Resolve | fighter | -0.35% | -3.1 | -3.2 | -0.10 | no |
+| Garen | Titan's Resolve | tank | -0.04% | -11.5 | -11.5 | +0.01 | no |
+| Gnar | Titan's Resolve | fighter (default) | -0.41% |  |  |  | no |
+| Gnar | Titan's Resolve | tank | +0.15% | 49.4 | 50.0 | +0.65 | no |
+| Gnar | Titan's Resolve | ap | -0.67% | -8.3 | -8.5 | -0.22 | no |
+| Gragas | Titan's Resolve | ap (default) | -0.51% |  |  |  | no |
+| Gragas | Titan's Resolve | enchanter | +0.42% | 18.5 | 18.6 | +0.10 | no |
+| Gragas | Titan's Resolve | tank | +0.28% | 25.2 | 25.8 | +0.57 | no |
+| Graves | Titan's Resolve | crit (default) | -0.90% |  |  |  | no |
+| Graves | Titan's Resolve | fighter | -0.34% | -41.3 | -41.0 | +0.33 | no |
+| Graves | Titan's Resolve | ap | +0.05% | -62.1 | -61.7 | +0.36 | no |
+| Gwen | Titan's Resolve | main (default) | -0.64% |  |  |  | no |
+| Hecarim | Titan's Resolve | fighter (default) | -1.41% |  |  |  | no |
+| Hecarim | Titan's Resolve | ap | simulator run failed | | | | |
+| Hecarim | Titan's Resolve | tank | -0.34% | -61.9 | -61.7 | +0.15 | no |
+| Illaoi | Titan's Resolve | tank (default) | +0.10% |  |  |  | no |
+| Illaoi | Titan's Resolve | lethality | -0.03% | 23.8 | 24.0 | +0.15 | no |
+| Illaoi | Titan's Resolve | fighter | +0.52% | 31.3 | 31.8 | +0.51 | no |
+| Irelia | Titan's Resolve | fighter (default) | +1.36% |  |  |  | no |
+| Irelia | Titan's Resolve | onhit | +0.04% | -10.4 | -11.6 | -1.18 | no |
+| Irelia | Titan's Resolve | tank | +0.17% | -0.8 | -0.9 | -0.08 | no |
+| Irelia | Titan's Resolve | ap | -0.05% | -55.0 | -55.6 | -0.62 | no |
+| Ivern |  | main (default) | -0.12% |  |  |  | no |
+| Ivern | Hands off the Talent | main (default) | -0.02% |  |  |  | no |
+| Janna |  | enchanter (default) | -0.01% |  |  |  | no |
+| Janna |  | ap | -0.01% | -16.3 | -16.2 | +0.02 | no |
+| Jarvan IV | Titan's Resolve | crit (default) | +0.42% |  |  |  | no |
+| Jarvan IV | Titan's Resolve | lethality | -0.14% | -20.8 | -21.2 | -0.44 | no |
+| Jarvan IV | Titan's Resolve | enchanter | +0.16% | 22.1 | 22.6 | +0.54 | no |
+| Jarvan IV | Titan's Resolve | tank | +0.21% | -23.2 | -23.5 | -0.32 | no |
+| Jarvan IV | Titan's Resolve | ap | +0.07% | -51.5 | -51.6 | -0.17 | no |
+| Jinx | Hands off the Talent | main (default) | +0.04% |  |  |  | no |
+| K'Sante |  | tank (default) | +0.54% |  |  |  | no |
+| K'Sante |  | enchanter | -0.09% | 17.9 | 17.9 | +0.01 | no |
+| Kai'Sa |  | ap (default) | -1.57% |  |  |  | no |
+| Kai'Sa |  | onhit | -0.55% | 83.5 | 85.4 | +1.92 | no |
+| Kassadin | Titan's Resolve |  | simulator run failed | | | | |
+| Kayn | Titan's Resolve | main (default) | -1.18% |  |  |  | no |
+| Kennen | Hands off the Talent | main (default) | +0.00% |  |  |  | no |
+| Kled | Titan's Resolve | fighter (default) | -0.73% |  |  |  | no |
+| Kled | Titan's Resolve | tank | +0.05% | 7.0 | 7.4 | +0.36 | no |
+| Kog'Maw | Hands off the Talent | onhit (default) | +0.21% |  |  |  | no |
+| Kog'Maw | Hands off the Talent | ap | -0.18% | 11.0 | 10.6 | -0.42 | no |
+| Lee Sin | Titan's Resolve | lethality (default) | -0.68% |  |  |  | no |
+| Lee Sin | Titan's Resolve | enchanter | +0.24% | 23.3 | 23.5 | +0.15 | no |
+| Leona |  | tank (default) | +0.14% |  |  |  | no |
+| Leona |  | enchanter | +0.21% | 18.6 | 18.6 | +0.06 | no |
+| Leona | Titan's Resolve | tank (default) | +0.08% |  |  |  | no |
+| Leona | Titan's Resolve | enchanter | +0.43% | 18.9 | 19.0 | +0.07 | no |
+| Lillia | Titan's Resolve | main (default) | -0.63% |  |  |  | no |
+| Lissandra | Titan's Resolve | main (default) | -0.28% |  |  |  | no |
+| Locke | Titan's Resolve | main (default) | -0.14% |  |  |  | no |
+| Lucian | Hands off the Talent | crit (default) | +0.02% |  |  |  | no |
+| Lucian | Hands off the Talent | ap | -0.06% | -46.3 | -46.3 | -0.04 | no |
+| Lulu | Hands off the Talent | main (default) | -0.02% |  |  |  | no |
+| Malphite | Titan's Resolve | ap (default) | -0.16% |  |  |  | no |
+| Malphite | Titan's Resolve | tank | +0.09% | -52.0 | -52.0 | +0.02 | no |
+| Malphite | Titan's Resolve | enchanter | +0.34% | 7.0 | 7.2 | +0.23 | no |
+| Maokai | Titan's Resolve | tank (default) | +0.13% |  |  |  | no |
+| Maokai | Titan's Resolve | ap | -0.26% | -8.0 | -8.1 | -0.11 | no |
+| Master Yi |  | crit (default) | +0.00% |  |  |  | no |
+| Master Yi |  | lethality | +0.02% | -11.4 | -11.3 | +0.01 | no |
+| Mel | Hands off the Talent | main (default) | +0.01% |  |  |  | no |
+| Milio |  | enchanter (default) | +0.01% |  |  |  | no |
+| Milio |  | ap | +0.00% | -48.4 | -48.5 | -0.04 | no |
+| Mordekaiser | Titan's Resolve | tank (default) | -0.04% |  |  |  | no |
+| Mordekaiser | Titan's Resolve | ap | -0.26% | -10.1 | -10.3 | -0.28 | no |
+| Naafiri | Titan's Resolve | lethality (default) | -0.17% |  |  |  | no |
+| Naafiri | Titan's Resolve | crit | -0.21% | 29.9 | 29.8 | -0.06 | no |
+| Nasus | Titan's Resolve | tank (default) | -0.10% |  |  |  | no |
+| Nasus | Titan's Resolve | ap | -0.07% | 14.3 | 14.4 | +0.06 | no |
+| Nasus | Titan's Resolve | lethality | -0.66% | 9.6 | 9.1 | -0.44 | no |
+| Nasus | Titan's Resolve | enchanter | +0.07% | 5.4 | 4.9 | -0.52 | no |
+| Nasus | Titan's Resolve | fighter | +0.25% | 113.9 | 115.5 | +1.56 | no |
+| Nautilus | Titan's Resolve | tank (default) | +0.12% |  |  |  | no |
+| Nautilus | Titan's Resolve | enchanter | +0.14% | 10.0 | 9.9 | -0.09 | no |
+| Nautilus | Titan's Resolve | ap | -0.28% | -10.9 | -11.2 | -0.22 | no |
+| Neeko |  | main (default) | +0.82% |  |  |  | no |
+| Neeko | Hands off the Talent | main (default) | +0.62% |  |  |  | no |
+| Nidalee | Titan's Resolve | main (default) | -0.85% |  |  |  | no |
+| Nunu & Willump | Titan's Resolve | ap (default) | +0.14% |  |  |  | no |
+| Nunu & Willump | Titan's Resolve | tank | +0.03% | 26.1 | 26.2 | +0.08 | no |
+| Orianna | Hands off the Talent | ap (default) | +0.02% |  |  |  | no |
+| Orianna | Hands off the Talent | enchanter | +0.00% | 33.5 | 33.6 | +0.02 | no |
+| Ornn | Titan's Resolve | fighter (default) | -0.47% |  |  |  | no |
+| Ornn | Titan's Resolve | tank | +0.00% | -2.6 | -2.7 | -0.04 | no |
+| Pantheon | Titan's Resolve | lethality (default) | +0.10% |  |  |  | no |
+| Pantheon | Titan's Resolve | crit | -0.46% | -2.1 | -2.6 | -0.55 | no |
+| Poppy | Titan's Resolve | tank (default) | -0.20% |  |  |  | no |
+| Poppy | Titan's Resolve | enchanter | +0.11% | 9.2 | 9.0 | -0.20 | no |
+| Poppy | Titan's Resolve | fighter | -0.95% | 284.4 | 279.0 | -5.46 | no |
+| Poppy | Titan's Resolve | lethality | -0.08% | 2.4 | 2.7 | +0.28 | no |
+| Pyke | Titan's Resolve | main (default) | +0.33% |  |  |  | no |
+| Qiyana | Titan's Resolve | lethality (default) | -0.86% |  |  |  | no |
+| Qiyana | Titan's Resolve | ap | +0.10% | -50.0 | -49.5 | +0.49 | no |
+| Qiyana | Titan's Resolve | crit | -0.49% | 9.6 | 10.0 | +0.41 | no |
+| Rakan | Titan's Resolve | tank (default) | -0.31% |  |  |  | no |
+| Rakan | Titan's Resolve | ap | -0.02% | 18.6 | 19.2 | +0.61 | no |
+| Rakan | Titan's Resolve | enchanter | +0.16% | 17.2 | 17.3 | +0.07 | no |
+| Rammus | Titan's Resolve | tank (default) | +0.12% |  |  |  | no |
+| Rammus | Titan's Resolve | enchanter | +0.10% | 18.3 | 18.4 | +0.14 | no |
+| Rek'Sai | Titan's Resolve | tank (default) | -0.23% |  |  |  | no |
+| Rek'Sai | Titan's Resolve | fighter | +0.66% | 185.6 | 191.3 | +5.69 | no |
+| Rell | Titan's Resolve | main (default) | -0.05% |  |  |  | no |
+| Renata Glasc | Hands off the Talent | enchanter (default) | +0.00% |  |  |  | no |
+| Renata Glasc | Hands off the Talent | tank | +0.07% | -45.5 | -45.4 | +0.09 | no |
+| Renekton | Titan's Resolve | fighter (default) | -0.21% |  |  |  | no |
+| Renekton | Titan's Resolve | lethality | +0.03% | 5.6 | 5.9 | +0.26 | no |
+| Renekton | Titan's Resolve | onhit | -0.55% | -1.1 | -1.4 | -0.31 | no |
+| Renekton | Titan's Resolve | tank | -0.07% | 1.7 | 1.6 | -0.03 | no |
+| Riven | Titan's Resolve | lethality (default) | -0.45% |  |  |  | no |
+| Riven | Titan's Resolve | fighter | +0.44% | -2.7 | -1.9 | +0.81 | no |
+| Rumble | Titan's Resolve | main (default) | +1.40% |  |  |  | no |
+| Ryze |  |  | simulator run failed | | | | |
+| Samira | Hands off the Talent | crit (default) | +0.68% |  |  |  | no |
+| Samira | Hands off the Talent | lethality | +0.95% | -10.4 | -10.1 | +0.23 | no |
+| Sett | Titan's Resolve | tank (default) | +0.29% |  |  |  | no |
+| Sett | Titan's Resolve | lethality | -0.02% | -5.8 | -6.1 | -0.35 | no |
+| Shen | Titan's Resolve | tank (default) | +0.04% |  |  |  | no |
+| Shen | Titan's Resolve | enchanter | +0.61% | 10.3 | 10.4 | +0.10 | no |
+| Shyvana | Titan's Resolve | tank (default) | -0.42% |  |  |  | no |
+| Shyvana | Titan's Resolve | ap | -0.55% | -11.6 | -11.6 | -0.06 | no |
+| Shyvana | Titan's Resolve | fighter | +0.38% | -8.1 | -7.6 | +0.50 | no |
+| Singed | Titan's Resolve | ap (default) | -0.30% |  |  |  | no |
+| Singed | Titan's Resolve | tank | -0.05% | 8.3 | 8.5 | +0.16 | no |
+| Singed | Titan's Resolve | enchanter | +0.58% | 34.5 | 34.4 | -0.01 | no |
+| Sion | Titan's Resolve | tank (default) | -0.24% |  |  |  | no |
+| Sion | Titan's Resolve | enchanter | -0.11% | 8.1 | 7.9 | -0.22 | no |
+| Sion | Titan's Resolve | lethality | -0.71% | -14.7 | -15.4 | -0.75 | no |
+| Sion | Titan's Resolve | crit | -0.31% | -19.7 | -20.5 | -0.74 | no |
+| Skarner | Titan's Resolve | tank (default) | +0.06% |  |  |  | no |
+| Skarner | Titan's Resolve | enchanter | +0.07% | 3.5 | 3.6 | +0.08 | no |
+| Soraka |  | main (default) | +0.01% |  |  |  | no |
+| Swain | Titan's Resolve | tank (default) | +0.01% |  |  |  | no |
+| Swain | Titan's Resolve | ap | +0.29% | 97.2 | 98.6 | +1.36 | no |
+| Sylas | Titan's Resolve | ap (default) | -0.15% |  |  |  | no |
+| Sylas | Titan's Resolve | fighter | -0.22% | 889.7 | 867.4 | -22.29 | no |
+| Sylas | Titan's Resolve | crit | -0.25% | 1167.0 | 1136.2 | -30.83 | no |
+| Tahm Kench | Titan's Resolve | tank (default) | +0.46% |  |  |  | no |
+| Tahm Kench | Titan's Resolve | ap | +0.06% | -16.7 | -16.9 | -0.22 | no |
+| Taric | Titan's Resolve | main (default) | -0.01% |  |  |  | no |
+| Teemo | Hands off the Talent | ap (default) | -0.01% |  |  |  | no |
+| Teemo | Hands off the Talent | onhit | +0.05% | -12.7 | -12.6 | +0.05 | no |
+| Thresh | Hands off the Talent | tank (default) | -0.00% |  |  |  | no |
+| Thresh | Hands off the Talent | enchanter | +0.01% | 57.7 | 57.7 | +0.00 | no |
+| Thresh | Hands off the Talent | ap | -0.00% | -3.1 | -3.1 | +0.02 | no |
+| Thresh | Hands off the Talent | crit | +0.69% | -7.4 | -7.4 | -0.04 | no |
+| Thresh | Titan's Resolve | tank (default) | +0.05% |  |  |  | no |
+| Thresh | Titan's Resolve | enchanter | +0.10% | 57.5 | 57.5 | +0.05 | no |
+| Thresh | Titan's Resolve | ap | -0.13% | -3.5 | -3.4 | +0.06 | no |
+| Thresh | Titan's Resolve | crit | -0.51% | -8.1 | -8.0 | +0.01 | no |
+| Twisted Fate | Hands off the Talent | ap (default) | -0.01% |  |  |  | no |
+| Twisted Fate | Hands off the Talent | crit | +0.06% | -11.8 | -11.7 | +0.07 | no |
+| Twisted Fate | Hands off the Talent | onhit | +0.35% | -5.7 | -5.3 | +0.31 | no |
+| Viego | Titan's Resolve | crit (default) | -0.30% |  |  |  | no |
+| Viego | Titan's Resolve | lethality | +1.02% | 6.4 | 7.8 | +1.38 | no |
+| Viego | Titan's Resolve | fighter | -1.55% | -16.3 | -17.3 | -0.99 | no |
+| Vladimir | Titan's Resolve | tank (default) | -0.11% |  |  |  | no |
+| Vladimir | Titan's Resolve | ap | -0.10% | -7.7 | -7.5 | +0.15 | no |
+| Volibear | Titan's Resolve | onhit (default) | -0.36% |  |  |  | no |
+| Volibear | Titan's Resolve | tank | -0.27% | -6.0 | -6.2 | -0.16 | no |
+| Volibear | Titan's Resolve | fighter | -0.64% | 10.2 | 9.9 | -0.29 | no |
+| Volibear | Titan's Resolve | ap | -0.57% | 7.2 | 7.0 | -0.20 | no |
+| Warwick | Titan's Resolve | onhit (default) | -0.09% |  |  |  | no |
+| Warwick | Titan's Resolve | ap | +0.32% | -17.4 | -17.1 | +0.30 | no |
+| Warwick | Titan's Resolve | fighter | +0.04% | 12.0 | 12.0 | +0.09 | no |
+| Warwick | Titan's Resolve | tank | -0.01% | -5.1 | -5.0 | +0.09 | no |
+| Xayah | Hands off the Talent | crit (default) | -0.27% |  |  |  | no |
+| Xayah | Hands off the Talent | lethality | -0.33% | -32.7 | -32.7 | -0.04 | no |
+| Xayah | Hands off the Talent | fighter | +0.21% | -53.8 | -53.6 | +0.22 | no |
+| Xin Zhao | Titan's Resolve | onhit (default) | -0.97% |  |  |  | no |
+| Xin Zhao | Titan's Resolve | ap | -0.48% | -22.1 | -21.8 | +0.39 | no |
+| Xin Zhao | Titan's Resolve | fighter | -0.96% | 0.7 | 0.7 | +0.01 | no |
+| Yasuo | Titan's Resolve | main (default) | -0.90% |  |  |  | no |
+| Yone | Titan's Resolve | main (default) | +0.86% |  |  |  | no |
+| Yorick |  | tank (default) | +0.53% |  |  |  | no |
+| Yorick |  | fighter | -0.01% | -1.5 | -2.0 | -0.48 | no |
+| Yorick | Titan's Resolve | tank (default) | -0.26% |  |  |  | no |
+| Yorick | Titan's Resolve | fighter | -0.30% | -2.2 | -2.1 | +0.13 | no |
+| Zaahen | Titan's Resolve | lethality (default) | +1.21% |  |  |  | no |
+| Zaahen | Titan's Resolve | fighter | -0.89% | 0.6 | -1.5 | -2.05 | no |
+| Zac | Titan's Resolve | tank (default) | +0.26% |  |  |  | no |
+| Zac | Titan's Resolve | enchanter | -0.63% | 14.6 | 14.2 | -0.40 | no |
+| Zed | Titan's Resolve | lethality (default) | -0.69% |  |  |  | no |
+| Zed | Titan's Resolve | crit | +0.13% | 12.9 | 13.7 | +0.83 | no |
+| Ziggs |  | main (default) | +0.76% |  |  |  | no |
 
 ## Pen and shred breakpoints (engine penSecond)
 
@@ -192,162 +636,97 @@ Clear breakpoints (slot, from which enemy resist the item beats the planned one)
 
 | Champion | Item | Clear slots live | Clear slots PBE | Engine changes |
 |---|---|---|---|---|
-| Akshan | Mortal Reminder | 1st past 90, 2nd past 170 | 1st past 90, 2nd past 170 | no |
-| Akshan | Terminus | 1st past 40, 2nd past 120 | 1st past 40, 2nd past 130 | yes |
-| Akshan | Serylda's Grudge | 1st past 80, 2nd past 130 | 1st past 80, 2nd past 130 | no |
-| Alistar | Void Staff | 4th past 80 | 4th past 80 | no |
-| Alistar | Cryptbloom | none | none | no |
-| Brand | Void Staff | none | none | no |
-| Brand | Cryptbloom | none | none | no |
-| Brand | Bloodletter's Curse | none | none | no |
+| Akshan | Mortal Reminder | 1st past 90, 2nd past 220 | 1st past 90, 2nd past 220 | no |
+| Akshan | Terminus | 1st past 30, 2nd past 100 | 1st past 30, 2nd past 100 | no |
+| Akshan | Serylda's Grudge | 1st past 110, 2nd past 230 | 1st past 110, 2nd past 230 | no |
 | Briar | Mortal Reminder | 1st past 160, 2nd past 90, 5th past 120 | 1st past 150, 2nd past 80, 5th past 120 | yes |
 | Briar | Lord Dominik's Regards | 1st past 120, 2nd past 60 | 1st past 120, 2nd past 60 | no |
 | Briar | Black Cleaver | 1st past 60, 4th past 110, 5th past 210 | 1st past 50, 4th past 100, 5th past 220 | yes |
+| Briar | Terminus | 1st past 50 | 1st past 40 | yes |
 | Briar | Serylda's Grudge | 1st past 80, 4th past 100 | 1st past 80, 4th past 100 | no |
-| Cassiopeia | Void Staff | 2nd past 90 | 2nd past 90 | no |
-| Cassiopeia | Cryptbloom | none | none | no |
-| Cassiopeia | Bloodletter's Curse | 5th past 130 | 5th past 130 | no |
-| Corki | Mortal Reminder | none | none | no |
-| Corki | Black Cleaver | none | none | no |
-| Corki | Terminus | 2nd past 110 | 2nd past 110 | no |
-| Corki | Serylda's Grudge | 1st past 160, 2nd past 140 | 1st past 160, 2nd past 140 | no |
-| Darius | Mortal Reminder | 1st past 140, 2nd past 110, 3rd past 180 | 1st past 140, 2nd past 110, 3rd past 180 | no |
-| Darius | Lord Dominik's Regards | 1st past 120, 2nd past 80, 3rd past 90 | 1st past 120, 2nd past 80, 3rd past 90 | no |
-| Darius | Black Cleaver | 2nd past 100, 3rd past 170 | 2nd past 100, 3rd past 170 | no |
-| Darius | Serylda's Grudge | 1st past 130, 2nd past 70, 3rd past 120 | 1st past 130, 2nd past 70, 3rd past 120 | no |
+| Darius | Mortal Reminder | 1st past 160, 2nd past 110, 3rd past 180 | 1st past 160, 2nd past 110, 3rd past 180 | no |
+| Darius | Lord Dominik's Regards | 1st past 130, 2nd past 80, 3rd past 90 | 1st past 130, 2nd past 80, 3rd past 90 | no |
+| Darius | Black Cleaver | 1st past 200, 2nd past 100, 3rd past 170 | 1st past 200, 2nd past 100, 3rd past 170 | no |
+| Darius | Serylda's Grudge | 1st past 140, 2nd past 70, 3rd past 120 | 1st past 140, 2nd past 70, 3rd past 120 | no |
+| Ekko | Lord Dominik's Regards | none | none | no |
 | Ekko | Void Staff | 2nd past 70, 3rd past 70 | 2nd past 70, 3rd past 70 | no |
-| Ekko | Cryptbloom | 1st past 80, 2nd past 120, 3rd past 90 | 1st past 80, 2nd past 120, 3rd past 90 | no |
+| Ekko | Cryptbloom | 1st past 90, 2nd past 120, 3rd past 90 | 1st past 90, 2nd past 120, 3rd past 90 | no |
 | Ekko | Bloodletter's Curse | 3rd past 160, 4th past 70 | 3rd past 160, 4th past 70 | no |
-| Fiddlesticks | Void Staff | 3rd past 70 | 3rd past 70 | no |
-| Fiddlesticks | Cryptbloom | 1st past 50 | 1st past 50 | no |
-| Fiddlesticks | Bloodletter's Curse | 1st past 160 | 1st past 200, 3rd past 90 | yes |
-| Galio | Void Staff | 4th past 80 | 4th past 80 | no |
-| Galio | Cryptbloom | none | none | no |
-| Galio | Bloodletter's Curse | none | none | no |
-| Gangplank | Mortal Reminder | 2nd past 70, 3rd past 220 | 2nd past 70, 3rd past 220 | no |
-| Gangplank | Lord Dominik's Regards | 3rd past 90 | 3rd past 90 | no |
-| Gangplank | Void Staff | none | none | no |
-| Gangplank | Cryptbloom | none | none | no |
-| Gangplank | Serylda's Grudge | 2nd past 90 | 2nd past 90 | no |
-| Gangplank | Bloodletter's Curse | none | none | no |
-| Garen | Mortal Reminder | none | none | no |
-| Garen | Lord Dominik's Regards | 3rd past 130 | 3rd past 130 | no |
-| Garen | Black Cleaver | 3rd past 180 | 3rd past 180 | no |
-| Garen | Serylda's Grudge | 3rd past 130 | 3rd past 130 | no |
-| Hecarim | Mortal Reminder | none | none | no |
-| Hecarim | Lord Dominik's Regards | 2nd past 170 | 2nd past 170 | no |
-| Hecarim | Black Cleaver | 1st past 30 | 1st past 30 | no |
-| Hecarim | Serylda's Grudge | none | none | no |
 | Ivern | Void Staff | none | none | no |
 | Ivern | Cryptbloom | 6th past 150 | 6th past 150 | no |
-| Jayce | Mortal Reminder | 1st past 210, 2nd past 120 | 1st past 210, 2nd past 120 | no |
-| Jayce | Lord Dominik's Regards | 1st past 140, 2nd past 70 | 1st past 140, 2nd past 70 | no |
-| Jayce | Black Cleaver | 1st past 60, 2nd past 60, 6th past 170 | 1st past 60, 2nd past 60, 6th past 170 | no |
-| Jayce | Serylda's Grudge | 1st past 60 | 1st past 60 | no |
+| Janna | Void Staff | 4th past 80 | 4th past 80 | no |
+| Janna | Cryptbloom | 4th past 120, 5th past 80 | 4th past 120, 5th past 80 | no |
+| Janna | Bloodletter's Curse | none | none | no |
+| KSante | Mortal Reminder | none | none | no |
 | KSante | Lord Dominik's Regards | none | none | no |
-| Lillia | Void Staff | 2nd past 60, 5th past 80 | 2nd past 60, 5th past 80 | no |
-| Lillia | Cryptbloom | none | none | no |
-| Lillia | Bloodletter's Curse | 2nd past 100, 3rd past 60 | 2nd past 100, 3rd past 60 | no |
-| Malzahar | Void Staff | 2nd past 60 | 2nd past 60 | no |
-| Malzahar | Cryptbloom | 4th past 80 | 4th past 80 | no |
-| Malzahar | Bloodletter's Curse | 2nd past 90, 4th past 150, 5th past 120 | 2nd past 110, 4th past 150, 5th past 160 | yes |
-| Maokai | Void Staff | 1st past 230, 2nd past 70 | 1st past 230, 2nd past 70 | no |
-| Maokai | Cryptbloom | none | none | no |
-| Maokai | Bloodletter's Curse | 2nd past 140, 3rd past 60 | 2nd past 140, 3rd past 60 | no |
-| Naafiri | Mortal Reminder | 1st past 90, 2nd past 90 | 1st past 90, 2nd past 90 | no |
-| Naafiri | Lord Dominik's Regards | 1st past 80, 2nd past 70 | 1st past 80, 2nd past 70 | no |
-| Naafiri | Black Cleaver | 1st past 130, 2nd past 100 | 1st past 130, 2nd past 100 | no |
-| Naafiri | Serylda's Grudge | 1st past 80, 2nd past 70 | 1st past 80, 2nd past 70 | no |
-| Nasus | Mortal Reminder | none | none | no |
-| Nasus | Lord Dominik's Regards | 4th past 130 | 4th past 130 | no |
-| Nasus | Black Cleaver | none | none | no |
-| Nasus | Void Staff | 2nd past 130 | 2nd past 130 | no |
-| Nasus | Cryptbloom | 2nd past 50 | 2nd past 50 | no |
-| Nasus | Serylda's Grudge | 4th past 160 | 4th past 160 | no |
-| Nasus | Bloodletter's Curse | none | none | no |
-| Nautilus | Void Staff | none | none | no |
-| Nautilus | Cryptbloom | 4th past 190 | 4th past 190 | no |
-| Neeko | Void Staff | 1st past 120, 2nd past 70 | 1st past 120, 2nd past 70 | no |
+| Kalista | Mortal Reminder | 1st past 100 | 2nd past 110 | yes |
+| Kalista | Lord Dominik's Regards | 1st past 70 | none | yes |
+| Kalista | Serylda's Grudge | 1st past 90 | none | yes |
+| Karma | Void Staff | 4th past 150 | 4th past 150 | no |
+| Karma | Cryptbloom | 4th past 100 | 4th past 100 | no |
+| Karma | Bloodletter's Curse | 5th past 130, 6th past 150 | 5th past 130, 6th past 150 | no |
+| Leona | Lord Dominik's Regards | none | none | no |
+| Milio | Void Staff | 4th past 100 | 4th past 100 | no |
+| Milio | Cryptbloom | 4th past 140, 5th past 80, 6th past 160 | 4th past 140, 5th past 80, 6th past 160 | no |
+| Milio | Bloodletter's Curse | none | none | no |
+| Neeko | Lord Dominik's Regards | 4th past 120 | none | yes |
+| Neeko | Void Staff | 1st past 110, 2nd past 70 | 1st past 110, 2nd past 70 | no |
 | Neeko | Cryptbloom | 2nd past 70 | 2nd past 70 | no |
 | Neeko | Terminus | none | none | no |
 | Neeko | Bloodletter's Curse | 2nd past 150, 3rd past 210 | 2nd past 150, 3rd past 210 | no |
-| Nilah | Mortal Reminder | 1st past 120 | 1st past 120 | no |
 | Nocturne | Mortal Reminder | 1st past 60 | 1st past 60 | no |
 | Nocturne | Lord Dominik's Regards | 1st past 50 | 1st past 50 | no |
-| Nocturne | Black Cleaver | 1st past 150, 2nd past 110, 3rd past 120, 5th past 180 | 1st past 150, 2nd past 110, 3rd past 120, 5th past 180 | no |
-| Nocturne | Terminus | none | 1st past 30 | yes |
-| Nocturne | Serylda's Grudge | 1st past 80, 2nd past 70, 3rd past 80 | 1st past 80, 2nd past 70, 3rd past 80 | no |
-| Ornn | Void Staff | none | none | no |
-| Ornn | Cryptbloom | none | none | no |
-| Rell | Void Staff | 4th past 200 | 4th past 200 | no |
+| Nocturne | Black Cleaver | 1st past 140, 2nd past 100, 3rd past 120, 4th past 100, 5th past 190 | 1st past 140, 2nd past 100, 3rd past 120, 4th past 100, 5th past 190 | no |
+| Nocturne | Terminus | none | none | no |
+| Nocturne | Serylda's Grudge | 1st past 90, 2nd past 70, 3rd past 80 | 1st past 80, 2nd past 70, 3rd past 80 | yes |
 | Rumble | Void Staff | 2nd past 60 | 2nd past 60 | no |
-| Rumble | Cryptbloom | 2nd past 50 | 2nd past 50 | no |
-| Rumble | Bloodletter's Curse | 2nd past 150, 3rd past 120 | 2nd past 170, 3rd past 190 | yes |
-| Ryze | Void Staff | 2nd past 80, 3rd past 80 | 2nd past 80, 3rd past 80 | no |
-| Ryze | Cryptbloom | 2nd past 80, 3rd past 60 | 2nd past 80, 3rd past 70 | yes |
-| Ryze | Bloodletter's Curse | 2nd past 160, 3rd past 100, 6th past 100 | 2nd past 170, 3rd past 120, 6th past 100 | yes |
+| Rumble | Cryptbloom | 2nd past 50 | 2nd past 60 | yes |
+| Rumble | Bloodletter's Curse | 2nd past 150, 3rd past 120 | 2nd past 160, 3rd past 120 | yes |
+| Ryze | Void Staff | 2nd past 140, 3rd past 80 | 2nd past 140, 3rd past 80 | no |
+| Ryze | Cryptbloom | 2nd past 170, 3rd past 60 | 2nd past 170, 3rd past 70 | yes |
+| Ryze | Bloodletter's Curse | 3rd past 100, 6th past 100 | 3rd past 120, 6th past 100 | yes |
+| Sejuani | Void Staff | none | none | no |
+| Sejuani | Cryptbloom | none | none | no |
 | Shaco | Mortal Reminder | 4th past 120 | 4th past 120 | no |
 | Shaco | Lord Dominik's Regards | none | none | no |
-| Shaco | Void Staff | 2nd past 180 | 2nd past 190 | yes |
-| Shaco | Cryptbloom | 3rd past 160, 4th past 170 | 3rd past 160, 4th past 170 | no |
-| Shaco | Serylda's Grudge | none | none | no |
-| Shaco | Bloodletter's Curse | none | none | no |
-| Skarner | Mortal Reminder | 5th past 120 | 5th past 120 | no |
-| Skarner | Lord Dominik's Regards | none | none | no |
-| Skarner | Void Staff | none | none | no |
-| Skarner | Cryptbloom | 4th past 90 | 4th past 90 | no |
-| Skarner | Serylda's Grudge | none | none | no |
-| Skarner | Bloodletter's Curse | 4th past 70, 6th past 110 | 4th past 70, 6th past 120 | yes |
-| Smolder | Mortal Reminder | 1st past 200, 2nd past 250 | 1st past 200, 2nd past 250 | no |
-| Smolder | Black Cleaver | 2nd past 170 | 2nd past 170 | no |
-| Smolder | Void Staff | none | none | no |
-| Smolder | Cryptbloom | none | none | no |
-| Smolder | Terminus | 1st past 70, 2nd past 140 | 1st past 70, 2nd past 140 | no |
-| Smolder | Serylda's Grudge | 1st past 110, 2nd past 120 | 1st past 110, 2nd past 120 | no |
-| Talon | Mortal Reminder | 1st past 70 | 1st past 70 | no |
-| Talon | Lord Dominik's Regards | 1st past 60 | 1st past 60 | no |
-| Talon | Black Cleaver | 1st past 200, 2nd past 110, 3rd past 90 | 1st past 200, 2nd past 110, 3rd past 90 | no |
-| Talon | Serylda's Grudge | 1st past 120, 2nd past 80 | 1st past 120, 2nd past 80 | no |
-| Teemo | Void Staff | 2nd past 60, 6th past 130 | 2nd past 60, 6th past 130 | no |
-| Teemo | Cryptbloom | 1st past 40, 6th past 120 | 1st past 40, 6th past 120 | no |
-| Teemo | Terminus | none | none | no |
-| Teemo | Bloodletter's Curse | 1st past 110, 4th past 70 | 1st past 110, 4th past 70 | no |
-| Twitch | Mortal Reminder | 1st past 110 | 1st past 110, 6th past 160 | yes |
-| Twitch | Lord Dominik's Regards | 1st past 90, 3rd past 160 | 1st past 90, 3rd past 160 | no |
-| Twitch | Void Staff | none | none | no |
-| Twitch | Cryptbloom | none | none | no |
-| Twitch | Terminus | 3rd past 120 | 3rd past 150 | yes |
-| Twitch | Serylda's Grudge | 1st past 150, 2nd past 60, 4th past 110 | 1st past 160, 4th past 110 | yes |
-| Twitch | Bloodletter's Curse | none | none | no |
-| Udyr | Mortal Reminder | none | none | no |
-| Udyr | Lord Dominik's Regards | none | none | no |
-| Udyr | Void Staff | 2nd past 80, 3rd past 80, 4th past 240 | 2nd past 80, 3rd past 80, 4th past 240 | no |
-| Udyr | Cryptbloom | 2nd past 100, 4th past 120 | 2nd past 100, 4th past 120 | no |
-| Udyr | Serylda's Grudge | none | none | no |
-| Udyr | Bloodletter's Curse | 2nd past 180, 3rd past 210 | 2nd past 180, 3rd past 210 | no |
-| Vayne | Mortal Reminder | 1st past 80 | 1st past 50 | yes |
-| Vayne | Lord Dominik's Regards | 1st past 70 | 1st past 40 | yes |
-| Xayah | Mortal Reminder | none | 1st past 230, 2nd past 250 | yes |
-| Xayah | Terminus | 1st past 150, 2nd past 180 | 1st past 140, 2nd past 230 | yes |
-| Xayah | Serylda's Grudge | 1st past 80, 2nd past 120 | 1st past 80, 2nd past 110 | yes |
+| Shaco | Void Staff | 2nd past 140 | 2nd past 140 | no |
+| Shaco | Cryptbloom | 3rd past 130, 4th past 120 | 3rd past 130, 4th past 120 | no |
+| Shaco | Serylda's Grudge | 4th past 150 | 4th past 150 | no |
+| Shaco | Bloodletter's Curse | 3rd past 160, 4th past 200 | 3rd past 150, 4th past 190 | yes |
+| Soraka | Void Staff | none | none | no |
+| Soraka | Cryptbloom | none | none | no |
+| Talon | Mortal Reminder | 1st past 110, 2nd past 80 | 1st past 100 | yes |
+| Talon | Lord Dominik's Regards | 1st past 90, 2nd past 70 | 1st past 80 | yes |
+| Talon | Black Cleaver | 1st past 110, 2nd past 100, 3rd past 80 | 1st past 210, 2nd past 110, 3rd past 90 | yes |
+| Talon | Serylda's Grudge | 1st past 80, 2nd past 80 | 1st past 120, 2nd past 80 | yes |
+| Urgot | Mortal Reminder | none | none | no |
+| Urgot | Lord Dominik's Regards | none | none | no |
+| Urgot | Black Cleaver | none | none | no |
+| Urgot | Terminus | none | none | no |
+| Urgot | Serylda's Grudge | none | none | no |
+| Vayne | Mortal Reminder | 1st past 80 | 1st past 80 | no |
+| Vayne | Lord Dominik's Regards | 1st past 70 | 1st past 60 | yes |
+| Vayne | Serylda's Grudge | 1st past 150 | 1st past 150 | no |
+| Xayah | Mortal Reminder | none | none | no |
+| Xayah | Terminus | 1st past 150, 2nd past 180 | 1st past 150, 2nd past 180 | no |
+| Xayah | Serylda's Grudge | 1st past 70, 2nd past 120 | 1st past 70, 2nd past 120 | no |
 | Yorick | Mortal Reminder | none | none | no |
 | Yorick | Lord Dominik's Regards | none | none | no |
 | Yorick | Black Cleaver | none | none | no |
+| Yorick | Void Staff | 5th past 90 | none | yes |
 | Yorick | Serylda's Grudge | none | none | no |
-| Yunara | Mortal Reminder | none | none | no |
-| Yunara | Lord Dominik's Regards | none | none | no |
-| Yunara | Void Staff | 5th past 80 | 5th past 80 | no |
-| Yunara | Terminus | 1st past 240 | 3rd past 240 | yes |
-| Ziggs | Void Staff | 1st past 190, 3rd past 60 | 3rd past 60 | yes |
+| Yorick | Bloodletter's Curse | 5th past 220, 6th past 170 | 6th past 120 | yes |
+| Ziggs | Void Staff | 1st past 200 | none | yes |
 | Ziggs | Cryptbloom | none | none | no |
-| Ziggs | Bloodletter's Curse | 3rd past 80 | 3rd past 80 | no |
+| Ziggs | Bloodletter's Curse | 4th past 80 | 4th past 80 | no |
 
 ## Patch-day flags
 
 - New augment Surge Field: the simulator has no effect for it (No effect in the simulator: its values couldn't be read), so simulated builds ignore it; the engine ranks it from game data only (augment prior on day 1).
-- Item Iceborn Gauntlet (changed) has engine data in web/src/data/augment-item-shift.json, web/src/data/augment-lean-in.json, web/src/data/breakpoints.json, web/src/data/card-slot-swaps.json, web/src/data/core-strictness.json, web/src/data/descriptions.json, web/src/data/fun-builds.json, web/src/data/item-buy-slot.json, web/src/data/item-groups.json, web/src/data/item-keywords.json, web/src/data/item-labels.json, web/src/data/item-limits.json, web/src/data/item-purpose.json, web/src/data/item-sim.json, web/src/lib/engine/build-engine.ts: re-check those rules once live data arrives.
+- Item Iceborn Gauntlet (changed) has engine data in web/src/data/augment-item-shift.json, web/src/data/augment-lean-in.json, web/src/data/breakpoints.json, web/src/data/card-slot-swaps.json, web/src/data/core-strictness.json, web/src/data/descriptions.json, web/src/data/fun-builds.json, web/src/data/item-buy-slot.json, web/src/data/item-drivers.json, web/src/data/item-groups.json, web/src/data/item-keywords.json, web/src/data/item-labels.json, web/src/data/item-limits.json, web/src/data/item-purpose.json, web/src/data/item-sim.json, web/src/data/masterwork-value.json, web/src/data/part-ranks.json, web/src/lib/engine/build-engine.ts: re-check those rules once live data arrives.
 - Item Ultra Hydra (changed) has engine data in web/src/data/descriptions.json, web/src/data/item-groups.json, web/src/data/item-limits.json, web/src/lib/engine/build-engine.ts: re-check those rules once live data arrives.
 - PBE tracker change to champion Kennen is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.
+- PBE tracker change to champion Wukong is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.
 - PBE tracker change to augment Brass Blast is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.
 - PBE tracker change to augment Upgrade Sundered Sky is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.
 - PBE tracker change to augment Take'em Down Down Down is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.

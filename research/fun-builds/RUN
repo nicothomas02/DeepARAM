@@ -1,2 +1,3 @@
-# 2026-11-30 rerun: reference = the usual playstyle with searched items
-all
+# 2026-12-07 rerun after #1124 (AP+tank items count as AP): the 7 champions whose shard hung in the full run.
+# Viego hung because a buff ended after possession swapped its ability (negative attack speed, clock ran backward); fixed on main in #1094.
+Annie,Ezreal,Kaisa,Maokai,Quinn,Sona,Viego

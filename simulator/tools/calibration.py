@@ -53,25 +53,28 @@ R = os.path.dirname(SIM)
 sys.path.insert(0, HERE)
 from real_builds import load, real_build, spearman  # noqa: E402
 
-RESULTS = ["damage", "alive", "taken", "mitigated", "healing", "shielding", "heal_shield_out", "cc", "ally_gain", "move_speed",
-           "style"]
+RESULTS = ["damage", "alive", "taken", "mitigated", "healing", "shielding", "heal_shield_out", "cc", "ally_gain", "move_speed"]
 SUMMARY = {"damage": "damage_per_fight", "alive": "time_alive", "taken": "damage_taken", "mitigated": "damage_mitigated",
            "healing": "healing", "shielding": "shielding", "heal_shield_out": "heal_shield_out", "cc": "cc_seconds",
-           "ally_gain": "ally_gain", "move_speed": "bonus_move_speed", "style": "_build_style"}
+           "ally_gain": "ally_gain", "move_speed": "bonus_move_speed"}
 # Results with ONE coefficient for every role (Nico 2026-12-01, "Yes all" to disagreement question 1: one move-speed
 # value learned from every option that grants it, same for all champions). Fitted on all roles' pairs together, each
 # role keeping its own coefficients for the rest (a weighted ridge of strength SHARED_RIDGE); written into every role's
 # beta, so predict() reads it like any other. Held out 2026-12-03 (3,432 pairs): error 1.566 -> 1.554, direction on
 # clear pairs 63.5% -> 63.9%, rank 0.311 -> 0.320 (research/calibration-tests).
-# "style" is not a simulator result: it is the part of a pair's real gap that comes from WHO takes the option (Nico
+# REMOVED 2026-12-04 (Nico: "any gaps closed with misleading assumptions?"): a "style" input, which was not a
+# simulator result: the part of a pair's real gap that comes from WHO takes the option (Nico
 # 2026-12-03 deviation review: "augment value depends on the build path you're on"; Spell Split's public lift mixes AP
 # and crit Ashe). Per pair, sum over build styles of (share of holders in the style - champion's share) x (style's win
 # rate - champion's), in points: style shares and win rates from AramHex item holders (an item's own holders left out
 # of the win rates it uses), holders' lean from STYLE_AFFINITY (tools/build_style_affinity.py, archive, pooled over
 # champions). One shared coefficient; simulator summaries never carry it, so predict() gives an option's value within
 # the build style it is played in. Held out 2026-12-03 (3,432 pairs): error 1.554 -> 1.490, direction on clear pairs
-# 63.8% -> 65.1%, rank 0.315 -> 0.346 (research/calibration-tests).
-SHARED = ("move_speed", "style")
+# 63.8% -> 65.1%, rank 0.315 -> 0.346. That gain was leakage: the held-out champion's own real build-style win rates
+# went into its graded predictions (45% of the held-out skill, 13.0 vs 7.3; coefficient 2.2 where a pure selection
+# correction would be 1), and as a fit-only control it changed the simulator-only error by 0.005 (1.401 -> 1.396).
+# The style helpers below stay for tools/build_style_affinity.py (research/calibration-tests).
+SHARED = ("move_speed",)
 SHARED_RIDGE = 30.0
 STYLE_AFFINITY = os.path.join(R, "research", "selection-bias", "style-affinity.json")
 STYLES = ("crit", "onhit", "lethality", "ap", "fighter", "tank")
@@ -93,7 +96,9 @@ SIM_BIN = os.path.join(SIM, "mayhem_sim")
 # Added to an item's real gap before fitting when the file is there; keyed by item id (Mayhem copies are 120000 +).
 OFFSETS = os.path.join(R, "research", "selection-bias", "item-situation-offsets-shrunk.json")
 # The clearest of them measured, not shrunk (Nico 2026-12-01: BotRK, Randuin's, Rabadon's and the three anti-heal
-# items); they replace the shrunk value for those items.
+# items); they replace the shrunk value for those items. Rescanned 2026-12-05 with enemy-comp covariates (shield and
+# healing kits and items, assassins, marksmen, tanks, lockdown ults); each clear item also carries "by_champion",
+# its offset measured without that champion's archive games, so a graded champion's own games never set its target.
 CLEAR_OFFSETS = os.path.join(R, "research", "selection-bias", "item-situation-offsets-clear.json")
 
 
@@ -235,12 +240,16 @@ def pairs(trials, extra):
     core_data = [(p, json.load(open(os.path.join(R, "data", "aramhex", "patches", p, "cores.json"))),
                   json.load(open(os.path.join(R, "data", "aramhex", "patches", p, "items.json")))) for p in patches]
     offsets = json.load(open(OFFSETS)) if os.path.exists(OFFSETS) else {}
+    by_champion = {}  # clear offsets measured without the graded champion's own archive games (2026-12-05)
     if os.path.exists(CLEAR_OFFSETS):
-        offsets.update({k: v["offset"] for k, v in json.load(open(CLEAR_OFFSETS))["offsets"].items()})
+        clear = json.load(open(CLEAR_OFFSETS))["offsets"]
+        offsets.update({k: v["offset"] for k, v in clear.items()})
+        by_champion = {k: v["by_champion"] for k, v in clear.items() if v.get("by_champion")}
 
-    def offset(k):
+    def offset(k, champion_id):
         i = items[k]["id"]
-        return offsets.get(str(i), offsets.get(str(i - 120000), 0.0)) / 100.0
+        key = str(i) if str(i) in offsets else str(i - 120000)
+        return by_champion.get(key, {}).get(str(champion_id), offsets.get(key, 0.0)) / 100.0
     jobs = []
     for c in champs:
         rb = real_build(c, by_id, aug_by_id)
@@ -259,7 +268,7 @@ def pairs(trials, extra):
                 if not k or (kind == "item" and items[k].get("slot") != "legendary") or (kind == "augment" and k not in augments):
                     continue
                 p = w / g
-                lift = (p - wr) * g / (g + PRIOR) + (offset(k) if kind == "item" else 0.0)
+                lift = (p - wr) * g / (g + PRIOR) + (offset(k, c["champion_id"]) if kind == "item" else 0.0)
                 cands.append((g, k, lift, math.sqrt(max(p * (1 - p), 1e-6) / g)))
             for g, k, lift, se in sorted(cands, reverse=True)[:PER_CHAMP]:
                 if kind == "item":
@@ -295,12 +304,8 @@ def pairs(trials, extra):
 
 
 def design(rows, clip=None, patch=None):
-    """Per champion: its result scales, and each pair's centred change and centred real lift (points). With `patch`,
-    the "style" input is each pair's build-style part of the real gap (style_offsets); else 0."""
+    """Per champion: its result scales, and each pair's centred change and centred real lift (points)."""
     scales, out = {}, []
-    si = RESULTS.index("style")
-    offs = style_offsets(patch) if patch else {}
-    cid = {c["id"]: c["champion_id"] for c in json.load(open(os.path.join(SIM, "data", "champions.json")))["champions"]}
     by = defaultdict(list)
     for r in rows:
         by[r["champ"]].append(r)
@@ -317,8 +322,6 @@ def design(rows, clip=None, patch=None):
             if len(ks) < (MIN_CORES if kind == "core" else MIN_PAIRS):
                 continue
             xs = [change(r["with"], r["without"], scales[c], clip) for r in ks]
-            for r, x in zip(ks, xs):
-                x[si] = offs.get(cid.get(c), {}).get((kind, r["key"]), 0.0)
             mx = [st.mean(x[i] for x in xs) for i in range(len(RESULTS))]
             my = st.mean(r["lift"] for r in ks)
             for r, x in zip(ks, xs):
@@ -458,6 +461,48 @@ def option_misses(ds, pred):
     return rows[:OPTION_LIST]
 
 
+BUILD_GAP_LIST = 40  # the weekly simulator-only vs data-only list (Nico 2026-12-10); the weekly questions read the top 5
+
+
+def build_gaps(ds, pred):
+    """Simulator-only build vs data-only build, per champion (Nico 2026-12-10: "compare a simulator-only build to
+    data-only ones in background so we can close gaps"). Among the champion's graded options of one kind (items swapped
+    into its most-played build; whole 3-item cores its players build), the simulator's pick is the option the held-out
+    calibration rates highest and the data's pick the one real win rates rate highest. cost = how many win-rate points
+    the simulator's pick gives up by real games (data pick's real gap minus the simulator pick's), clear when over twice
+    their combined standard error; sim_margin = how much the simulator prefers its own pick. Champions are ranked by
+    cost / se, so a clear miss on a well-played champion comes first. Public AramHex data and simulator output only."""
+    by = defaultdict(list)
+    for d, p in zip(ds, pred):
+        if d["kind"] in ("item", "core"):
+            by[(d["champ"], d["kind"])].append((d, p))
+    rows, summary = [], {}
+    for kind in ("item", "core"):
+        n = same = clear = 0
+        cost_sum = 0.0
+        for (c, k), g in sorted(by.items()):
+            if k != kind or len(g) < 3:
+                continue
+            n += 1
+            sd, sp = max(g, key=lambda dp: (dp[1], dp[0]["key"]))
+            rd, rp = max(g, key=lambda dp: (dp[0]["y"], dp[0]["key"]))
+            if sd is rd:
+                same += 1
+                continue
+            cost, se = rd["y"] - sd["y"], math.hypot(rd["se_pts"], sd["se_pts"])
+            cost_sum += cost
+            if cost <= 2 * se:
+                continue
+            clear += 1
+            rows.append({"champion": c, "kind": kind, "games": sd["champ_games"], "sim_pick": sd["key"], "data_pick": rd["key"],
+                         "cost_points": round(cost, 2), "se": round(se, 2), "sim_margin_points": round(sp - rp, 2),
+                         "sim_pick_real": round(sd["y"], 2), "data_pick_real": round(rd["y"], 2)})
+        summary[kind] = {"champions": n, "same_pick": same, "clear_misses": clear,
+                         "mean_cost_points": round(cost_sum / n, 2) if n else None}
+    rows.sort(key=lambda r: (-r["cost_points"] / max(r["se"], 0.1), r["champion"], r["kind"]))
+    return {"summary": summary, "rows": rows[:BUILD_GAP_LIST]}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--trials", type=int, default=400)
@@ -565,6 +610,7 @@ def main():
     out["held_out_by_champion"] = {c: [round(a, 4), round(b, 4), n] for c, (a, b, n) in sorted(hb.items())}
     out["disagreements"] = disagreements(held_ds, held_pred)
     out["option_misses"] = option_misses(held_ds, held_pred)
+    out["build_gaps"] = build_gaps(held_ds + core_ds, held_pred + core_pred)
     if a.pairs_out:  # public AramHex data and simulator output only
         json.dump([{"champ": d["champ"], "role": d["role"], "kind": d["kind"], "key": d["key"], "real": round(d["y"], 3),
                     "pred": round(p, 3), "se": round(d["se_pts"], 3), "games": d["games"], "x": dict(zip(RESULTS, (round(v, 4) for v in d["x"])))}

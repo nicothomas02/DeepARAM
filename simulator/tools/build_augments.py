@@ -80,6 +80,10 @@ class Spell:
             if len(set(v)) != 1:  # only an error if a value source reads it
                 self.varying.add(d["name"])
             self.values[d["name"]] = v[0]
+        # The game hashes names in lower case, so a calculation may spell a DataValue's name in another case
+        # (Biggest Snowball Ever: BADRatio reads bADRatio).
+        for n in list(self.values):
+            self.values.setdefault(n.lower(), self.values[n])
 
     def calc(self, name):
         c = self.sp.get("mSpellCalculations") or {}
@@ -107,6 +111,13 @@ def dv_times(name, factor, why):
         if name not in s.values:
             return None, f"DataValue {name} missing"
         return s.values[name] * factor, f"{name} x {factor:g} ({why})"
+    return f
+
+
+def assumed(value, why):
+    """A value the game files don't give, with the reason it was chosen."""
+    def f(s):
+        return value, f"{value:g} ({why})"
     return f
 
 
@@ -177,8 +188,17 @@ MAPPING = {
     "tank_engine": {"effects.hp_pct": dv_times("MaxHPIncrement", TANK_ENGINE_STACKS, "takedowns assumed")},
     "magic_missile": {
         "effects.missile_count": dv("NumberOfMissiles"),
-        "effects.missile_max_hp": dv("MaxHealthDamagePerMissile"),
+        # Game text: each missile deals MaxHealthDamagePerMissile (0.334%) max Health true damage, rising with the
+        # distance it flew to the tooltip's MaxHealthDamageTooltip (1%, in percent) at MaxRangeThreshold (1000 units).
+        "effects.missile_min_hp": dv("MaxHealthDamagePerMissile"),
+        "effects.missile_max_hp": dv("MaxHealthDamageTooltip", 0.01),
+        "effects.missile_range": dv("MaxRangeThreshold"),
         "effects.missile_cd": dv("Cooldown"),
+        # The 6 s cooldown (wiki "can only trigger once every 6 seconds from the same cast") read as each ability's
+        # own at each enemy: with missiles by distance flown, holders' share is overrated by 0.67 points against 1.01
+        # once per cast and 0.35 for one 6 s cooldown per enemy (past games, 2026-12-06; their true-damage share is
+        # +9.9 points over the same champions without it).
+        "effects.missile_per_cast": lambda spell: (2, "6 s per ability at each enemy (wiki 'from the same cast', read per spell)"),
     },
     "mystic_punch": {"effects.attack_cdr_flat": dv("CooldownRefund"), "effects.attack_cdr_min": dv("MinCDR")},  # seconds per attack; no lower than MinCDR of the full cooldown
     "goliath": {"effects.hp_pct": dv("HealthAmp"), "effects.adaptive_amp_total": dv("AFAmp")},
@@ -201,6 +221,7 @@ MAPPING = {
         "effects.conduit_flat_l18": calc_part_times_dv("BleedDamagePerSecond", "ByCharLevelInterpolationCalculationPart",
                                                        "mEndValue", "BleedDuration"),
         "effects.conduit_duration": dv("BleedDuration"),
+        "effects.conduit_stack": lambda spell: (1, "Burn stacks infinitely, refreshing every stack (wiki)"),
         "effects.conduit_cdr_per_tick": dv("FlatCooldownRefundPerTick"),
     },
     "eureka": {"effects.ah_per_ap": dv("APToHasteConversion")},
@@ -223,11 +244,14 @@ NOTES = {
                "stacks; " + f"{EROSION_STACKS} stacks assumed as the mid-fight average",
     "tank_engine": "{MaxHPIncrement_pct:g}% max Health per takedown, {PercentOfStacksLost_pct:g}% of stacks lost on "
                    "death; " + f"{TANK_ENGINE_STACKS} late-game takedowns assumed",
-    "magic_missile": "Up to {MaxHealthDamageTooltip:g}% max Health true damage in all; the sim assumes full "
-                     "distance traveled",
+    "magic_missile": "{NumberOfMissiles:g} missiles at each enemy hit, each {MaxHealthDamagePerMissile_pct:.3g}% max "
+                     "Health true damage rising to {MaxHealthDamageTooltip:g}% by distance flown (full at "
+                     "{MaxRangeThreshold:g} units; the sim counts the distance between you at the hit), at each enemy an ability "
+                     "hits once per {Cooldown:g} s per ability (the wiki's 'from the same cast' read per spell)",
     "infernal_conduit": "Burn per second is 2-20 by level + 1.2% AP + 2.8% bonus AD for {BleedDuration:g} s, "
-                        "dealt at once per application (the League wiki says 14% bonus AD and 6% AP over the "
-                        "duration; the client's numbers are used)",
+                        "stacking infinitely, each application restarting every stack (wiki), once a second per "
+                        "cast; dealt up front as what each application adds (the League wiki says 14% bonus AD and 6% "
+                        "AP over the duration; the client's numbers are used)",
 }
 
 
@@ -235,7 +259,12 @@ NOTES = {
 
 # GameCalculation stat parts: (mStat, mStatFormula) -> amount key (formula 0 total, 2 bonus).
 STAT_PARTS = {(0, 0): "ap", (0, 2): "ap", (2, 0): "ad", (2, 2): "bonus_ad", (12, 0): "own_hp", (12, 2): "bonus_hp",
-              (1, 2): "bonus_armor", (6, 2): "bonus_mr"}
+              (1, 2): "bonus_armor", (6, 2): "bonus_mr",
+              # 29 lethality (build_champion_pool.STAT, Pyke R); 22 flat magic penetration, inferred: it sits beside
+              # lethality with twice its coefficient in one augment and equal in Totentanz's heal
+              (29, 0): "lethality", (22, 0): "magic_pen",
+              # 34 Heal and Shield Power (Sword of Blossoming Dawn's TotalAS: ASPerHS per point of it)
+              (34, 0): "hsp"}
 
 
 def breakpoints_at(p, level):
@@ -271,7 +300,9 @@ def calc_amounts(spell, name):
                 key = STAT_PARTS.get((p.get("mStat", 0), p.get("mStatFormula", 0)))
                 if key is None:
                     raise ValueError(f"{name}: stat {p.get('mStat', 0)}/{p.get('mStatFormula', 0)} has no amount key")
-                coef = p["mCoefficient"] if "mCoefficient" in p else spell.values[p["mDataValue"]]
+                coef = p["mCoefficient"] if "mCoefficient" in p else spell.values.get(p["mDataValue"], spell.values.get(p["mDataValue"].lower()))
+                if coef is None:
+                    raise KeyError(p["mDataValue"])
                 out[key] = out.get(key, 0) + coef
             else:
                 raise ValueError(f"{name}: part {t} not supported")
@@ -315,6 +346,11 @@ def resolve(spell, group):
             if v.times and v.times not in spell.values:
                 raise ValueError(f"DataValue {v.times} missing")
             out[k] = tidy(m.get("mNumber", 1.0) * (spell.values[v.times] if v.times else 1.0))
+        elif isinstance(v, AE.field):
+            x = spell.sp.get(v.name)
+            if not x:
+                raise ValueError(f"spell field {v.name} missing")
+            out[k] = tidy(x[0])
         elif isinstance(v, AE.lvl):
             amounts = calc_amounts(spell, v.name)
             if v.per:
@@ -420,8 +456,9 @@ def main():
     args = ap.parse_args()
 
     meta = fetch(CONTENT_METADATA, args.cache, "content-metadata.json", True)
-    kiwi = fetch(KIWI_BIN, args.cache, "kiwi.bin.json", args.refresh)
-    names = {a["id"]: a for a in fetch(AUGMENT_LIST, args.cache, "cherry-augments.json", args.refresh)}
+    cache = os.path.join(args.cache, "builds", meta["version"].split("+")[0])  # keyed by the full build: never an older build's files
+    kiwi = fetch(KIWI_BIN, cache, "kiwi.bin.json", args.refresh)
+    names = {a["id"]: a for a in fetch(AUGMENT_LIST, cache, "cherry-augments.json", args.refresh)}
     patch = meta.get("version", "?")
     print(f"{'PBE' if PBE else 'live'} patch {patch}")
 
@@ -474,7 +511,7 @@ def main():
             g, e = k.split(".")
             if e not in (aug.get(g) or {}):
                 raise SystemExit(f"{key}: MAPPING has {k}, which the augment doesn't use")
-        assumed = key in ("erosion", "tank_engine", "poro_stampede")
+        assumed = key in ("erosion", "tank_engine", "poro_stampede", "magic_missile")
         if hand:
             unmapped.append(f"{key}: {', '.join(hand)}")
 

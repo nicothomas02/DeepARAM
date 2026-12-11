@@ -1,5 +1,6 @@
 import "server-only";
 import championNames from "@/data/champion-names.json";
+import { grade, lowerBound } from "./deepscore";
 import { readRepoJson } from "./repo-data";
 
 // The Tier List's Full teams view (?cview=teams): the strongest five-champion teams, projected from each champion's own
@@ -56,4 +57,48 @@ function toRows(teams: Team[] | undefined): TeamRow[] {
       },
     ];
   });
+}
+
+/** One team shape from real games (data/estimates/team_shapes.py): frontliners (0, 1 or 2+), a Marksman or not, a
+ *  Controller or not, and how teams built that way did. Only shapes with the script's MIN_GAMES team-games are listed.
+ *  deepScore/tier/edge: the shape's DeepScore against the other listed shapes (lib/deepscore.ts grade). */
+export type TeamShape = {
+  frontline: number;
+  marksman: boolean;
+  controller: boolean;
+  games: number;
+  winRate: number;
+  range: number;
+  deepScore: number;
+  tier: string;
+  edge: number;
+};
+
+/** Team shapes, best DeepScore first (Nico 2026-12-06: DeepScore is the default order, popularity and win rate stay a
+ *  click away). The score is the site's confidence step (lib/deepscore.ts lowerBound): each shape's win rate pulled
+ *  toward the listed shapes' average with MIN_GAMES pseudo-games, then one typical miss below, so a 138-game shape
+ *  that won 55% no longer outranks a 546-game shape that won 54%. */
+export function teamShapes(): { shapes: TeamShape[]; teams: number; minGames: number } {
+  type File = { teams: number; min_games: number; shapes: { frontline: number; marksman: boolean; controller: boolean; games: number; win_rate: number; range95: number }[] };
+  const file = readRepoJson<File>("data/estimates/team_shapes.json");
+  const raw = file?.shapes ?? [];
+  const total = raw.reduce((a, s) => a + s.games, 0);
+  const mean = total ? raw.reduce((a, s) => a + s.win_rate * s.games, 0) / total : 0.5;
+  const prior = file?.min_games ?? 0;
+  const scores = raw.map((s) => lowerBound(s.win_rate, s.games, mean, prior));
+  const graded = grade(scores);
+  const shapes = raw
+    .map((s, i) => ({
+      frontline: s.frontline,
+      marksman: s.marksman,
+      controller: s.controller,
+      games: s.games,
+      winRate: s.win_rate,
+      range: s.range95,
+      ...graded[i],
+      score: scores[i],
+    }))
+    .sort((a, b) => b.score - a.score)
+    .map(({ score, ...s }) => (void score, s));
+  return { shapes, teams: file?.teams ?? 0, minGames: file?.min_games ?? 0 };
 }

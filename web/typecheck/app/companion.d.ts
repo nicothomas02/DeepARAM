@@ -32,6 +32,8 @@ interface CompLive {
 
 /** showGame: one update during a game (companion.rs live_game). */
 interface CompGame {
+  /** The loading-screen view (companion.rs loading_game): the teams only, before the game's own data answers. */
+  loading?: boolean;
   t: number;
   champ: string;
   level: number;
@@ -41,6 +43,8 @@ interface CompGame {
   enemies?: CompEnemy[];
   allies?: { champ: string; items?: number[]; level: number }[];
   gold?: number;
+  /** Elixirs running now (item ids), for the shop advice. */
+  elixirs?: number[];
   stats?: number[];
   skills?: number[];
   offer?: number[];
@@ -102,6 +106,29 @@ interface CompTrendGame {
   takenShare: number;
   kp: number;
   deathsPer10: number;
+}
+/** practice_drills (owner's PC, apps/desktop/src-tauri/src/practice.rs): Practice Tool drills and their verdicts. */
+interface CompDrillStep {
+  step: string;
+  level: number;
+  items: number[];
+  names?: string[];
+  expect: Record<string, number>;
+}
+interface CompDrill {
+  id: string;
+  champ: string;
+  champName: string;
+  item: { key: string; id: number; name: string };
+  checks: string[];
+  steps: CompDrillStep[];
+  verdict: { read: boolean[]; status?: "match" | "off"; off?: string[]; itemStep?: Record<string, [number, number]>; aloneOff?: string[] };
+}
+interface CompDrills {
+  date: string;
+  level: number;
+  done: CompDrill[];
+  open: CompDrill[];
 }
 interface CompTrends {
   sharing?: boolean;
@@ -345,6 +372,7 @@ interface Window {
   showPick: (args: CompPickArgs) => Promise<void>;
   setExtraPicks: (x: CompExtraPicks | null) => void;
   showGame: (g: CompGame) => void;
+  showLoading: (args: { mine: number; allies?: number[]; enemies?: number[] }) => Promise<void>;
   showOffer: (ids: number[]) => void;
   autoTaken: (id: number) => void;
   hudTaken: (id: number, replaced: number | null) => void;
@@ -354,5 +382,7 @@ interface Window {
   eogPicks: (ids: number[]) => void;
   setResult: (result: string) => void;
   showReview: (args: CompReviewArgs) => void;
+  /** The app noted a Practice Tool reading (practice.rs): the drills redraw. */
+  drillsChanged: () => void;
   whatMattered: (g: CompMatchGame, pid: number) => Promise<void>;
 }

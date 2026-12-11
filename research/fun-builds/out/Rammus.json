@@ -48,33 +48,33 @@
    "off_meta_items": [],
    "item_share": {
     "mercurys": 0,
-    "heartsteel": 0.8389,
-    "thornmail": 0.7901,
-    "warmogs": 0.5556,
-    "jaksho": 0.4699,
-    "unending_despair": 0.392
+    "heartsteel": 0.842,
+    "thornmail": 0.7875,
+    "warmogs": 0.5593,
+    "jaksho": 0.4732,
+    "unending_despair": 0.3921
    },
    "aug_pick": {
-    "goliath": 0.1493,
-    "fortified": 0.1484,
-    "celestial_body": 0.1135,
-    "heavy_hitter": 0.0991
+    "goliath": 0.149,
+    "fortified": 0.1468,
+    "celestial_body": 0.114,
+    "heavy_hitter": 0.1
    },
    "vs_usual_best": {
-    "mean": -52.458785870851926,
-    "p95": -38.84625223842414,
-    "p95_lo": -43.96873938158342,
-    "p95_hi": -38.53354134165367,
-    "p50": -52.57550924841957,
-    "p5": -63.93759825855605,
+    "mean": -58.403149964123195,
+    "p95": -52.21118012422361,
+    "p95_lo": -53.35760010041422,
+    "p95_hi": -51.327789699570815,
+    "p50": -58.69745411486087,
+    "p5": -63.8837963615851,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 3150.47,
-     "armor": 114.26,
-     "mr": 68.36,
-     "phys": 0.6,
-     "cc": 1.87,
+     "hp": 3462.13,
+     "armor": 135.39,
+     "mr": 71.53,
+     "phys": 0.53,
+     "cc": 1.6,
      "size": 3.0
     },
     "all_situations": {
@@ -87,17 +87,17 @@
     }
    },
    "raw": {
-    "dps": 402.25333333333333,
-    "damage": 5304.816666666667,
-    "alive": 13.239166666666668,
-    "healing": 0.0,
+    "dps": 321.9816666666667,
+    "damage": 4821.883333333333,
+    "alive": 15.0555,
+    "healing": 127.58333333333333,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "mitigated": 24054.983333333334
+    "mitigated": 19608.666666666668
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": 17.0
+   "job_loss": 14.7
   },
   "usual_best": {
    "items": [
@@ -109,10 +109,10 @@
     "unending_despair"
    ],
    "augments": [
-    "dive_bomber",
     "final_form",
-    "forged_by_the_master",
-    "cruelty"
+    "dive_bomber",
+    "cruelty",
+    "forged_by_the_master"
    ],
    "anvils": [
     "shard_g_mpen",
@@ -128,10 +128,10 @@
      "Unending Despair"
     ],
     "augments": [
-     "Dive Bomber",
      "Final Form",
-     "Forged By The Master",
-     "Cruelty"
+     "Dive Bomber",
+     "Cruelty",
+     "Forged By The Master"
     ],
     "anvils": [
      "Magic Penetration shard (Gold)",
@@ -141,529 +141,32 @@
    "off_meta_items": [],
    "item_share": {
     "mercurys": 0,
-    "heartsteel": 0.8389,
-    "thornmail": 0.7901,
-    "warmogs": 0.5556,
-    "jaksho": 0.4699,
-    "unending_despair": 0.392
+    "heartsteel": 0.842,
+    "thornmail": 0.7875,
+    "warmogs": 0.5593,
+    "jaksho": 0.4732,
+    "unending_despair": 0.3921
    },
    "aug_pick": {
-    "dive_bomber": 0.0658,
     "final_form": 0.0193,
-    "forged_by_the_master": 0.0294,
-    "cruelty": 0.0298
+    "dive_bomber": 0.0645,
+    "cruelty": 0.0294,
+    "forged_by_the_master": 0.0287
    },
    "vs_usual_best": {
-    "mean": -2.472162665428687,
-    "p95": 10.475825019186512,
-    "p95_lo": 6.312003968253976,
-    "p95_hi": 11.921476859074343,
-    "p50": -4.027486161481198,
-    "p5": -12.289395441030726,
-    "win_share": 0.35,
+    "mean": -13.297708187740415,
+    "p95": -7.340882467786014,
+    "p95_lo": -9.125289740148846,
+    "p95_hi": -5.0240219629375416,
+    "p50": -13.390415031513857,
+    "p5": -19.736842105263165,
+    "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 3150.47,
-     "armor": 114.26,
-     "mr": 68.36,
-     "phys": 0.6,
-     "cc": 1.87,
-     "size": 3.0
-    },
-    "all_situations": {
-     "hp": 4521.25,
-     "armor": 140.18,
-     "mr": 84.46,
-     "phys": 0.51,
-     "cc": 1.85,
-     "size": 3.0
-    }
-   },
-   "raw": {
-    "dps": 831.0699999999999,
-    "damage": 9992.983333333334,
-    "alive": 12.040333333333333,
-    "healing": 276.25,
-    "shielding": 2355.9333333333334,
-    "heal_shield_out": 0.0,
-    "mitigated": 21004.633333333335
-   },
-   "theme": null,
-   "approx_augments": [],
-   "job_loss": 6.9
-  },
-  "style:ap": {
-   "items": [
-    "mercurys",
-    "heartsteel",
-    "zhonyas",
-    "liandrys",
-    "wits_end",
-    "banshees"
-   ],
-   "augments": [
-    "dive_bomber",
-    "forged_by_the_master",
-    "cruelty",
-    "escape_plan"
-   ],
-   "anvils": [
-    "shard_g_mpen",
-    "shard_g_mpen"
-   ],
-   "names": {
-    "items": [
-     "Mercury's Treads",
-     "Heartsteel",
-     "Zhonya's Hourglass",
-     "Liandry's Torment",
-     "Wit's End",
-     "Banshee's Veil"
-    ],
-    "augments": [
-     "Dive Bomber",
-     "Forged By The Master",
-     "Cruelty",
-     "Escape Plan"
-    ],
-    "anvils": [
-     "Magic Penetration shard (Gold)",
-     "Magic Penetration shard (Gold)"
-    ]
-   },
-   "off_meta_items": [
-    "zhonyas",
-    "liandrys",
-    "wits_end",
-    "banshees"
-   ],
-   "item_share": {
-    "mercurys": 0,
-    "heartsteel": 0.8389,
-    "zhonyas": 0.0014,
-    "liandrys": 0.0051,
-    "wits_end": 0.0015,
-    "banshees": 0
-   },
-   "aug_pick": {
-    "dive_bomber": 0.0658,
-    "forged_by_the_master": 0.0294,
-    "cruelty": 0.0298,
-    "escape_plan": 0.0504
-   },
-   "vs_usual_best": {
-    "mean": 7.881831403586446,
-    "p95": 12.450690335305726,
-    "p95_lo": 11.142299243348797,
-    "p95_hi": 13.41034655951785,
-    "p50": 7.264810358657048,
-    "p5": 3.3420079441172312,
-    "win_share": 1.0,
-    "n": 120,
-    "top_situations": {
-     "hp": 3245.8,
-     "armor": 134.38,
-     "mr": 75.5,
-     "phys": 0.67,
-     "cc": 1.6,
-     "size": 3.0
-    },
-    "all_situations": {
-     "hp": 4521.25,
-     "armor": 140.18,
-     "mr": 84.46,
-     "phys": 0.51,
-     "cc": 1.85,
-     "size": 3.0
-    }
-   },
-   "raw": {
-    "dps": 922.5733333333334,
-    "damage": 10267.633333333333,
-    "alive": 11.1235,
-    "healing": 0.0,
-    "shielding": 2138.733333333333,
-    "heal_shield_out": 0.0,
-    "mitigated": 16030.316666666668
-   },
-   "theme": null,
-   "approx_augments": [],
-   "job_loss": -12.7,
-   "verdict": "high-ceiling"
-  },
-  "style:onhit": {
-   "items": [
-    "berserkers",
-    "botrk",
-    "deaths_dance",
-    "wits_end",
-    "terminus",
-    "rageblade"
-   ],
-   "augments": [
-    "cant_touch_this",
-    "escape_plan",
-    "ethereal_weapon",
-    "dive_bomber"
-   ],
-   "anvils": [
-    "shard_g_as",
-    "shard_g_resist"
-   ],
-   "names": {
-    "items": [
-     "Berserker's Greaves",
-     "Blade of The Ruined King",
-     "Death's Dance",
-     "Wit's End",
-     "Terminus",
-     "Guinsoo's Rageblade"
-    ],
-    "augments": [
-     "Can't Touch This",
-     "Escape Plan",
-     "Ethereal Weapon",
-     "Dive Bomber"
-    ],
-    "anvils": [
-     "Attack Speed shard (Gold)",
-     "Unbreakable shard (Gold)"
-    ]
-   },
-   "off_meta_items": [
-    "botrk",
-    "deaths_dance",
-    "wits_end",
-    "terminus",
-    "rageblade"
-   ],
-   "item_share": {
-    "berserkers": 0,
-    "botrk": 0.003,
-    "deaths_dance": 0,
-    "wits_end": 0.0015,
-    "terminus": 0,
-    "rageblade": 0
-   },
-   "aug_pick": {
-    "cant_touch_this": 0.0102,
-    "escape_plan": 0.0504,
-    "ethereal_weapon": 0.0651,
-    "dive_bomber": 0.0658
-   },
-   "vs_usual_best": {
-    "mean": -8.749637669562848,
-    "p95": 0.46226742170345503,
-    "p95_lo": 0.07256016446970381,
-    "p95_hi": 8.62280343277484,
-    "p50": -8.23780624859518,
-    "p5": -20.36635006784261,
-    "win_share": 0.11666666666666667,
-    "n": 120,
-    "top_situations": {
-     "hp": 6707.79,
-     "armor": 167.49,
-     "mr": 99.76,
-     "phys": 0.33,
-     "cc": 1.93,
-     "size": 3.0
-    },
-    "all_situations": {
-     "hp": 4521.25,
-     "armor": 140.18,
-     "mr": 84.46,
-     "phys": 0.51,
-     "cc": 1.85,
-     "size": 3.0
-    }
-   },
-   "raw": {
-    "dps": 781.3533333333332,
-    "damage": 8523.85,
-    "alive": 10.880500000000001,
-    "healing": 451.5,
-    "shielding": 1484.3833333333334,
-    "heal_shield_out": 244.73333333333332,
-    "mitigated": 18348.683333333334
-   },
-   "theme": null,
-   "approx_augments": [],
-   "job_loss": -3.1,
-   "verdict": "close"
-  },
-  "style:crit": {
-   "items": [
-    "plated",
-    "deaths_dance",
-    "lord_dominiks",
-    "shieldbow",
-    "yuntal",
-    "rite_of_ruin"
-   ],
-   "augments": [
-    "cant_touch_this",
-    "dual_wield",
-    "dive_bomber",
-    "jeweled_gauntlet"
-   ],
-   "anvils": [
-    "shard_g_resist",
-    "shard_g_as"
-   ],
-   "names": {
-    "items": [
-     "Plated Steelcaps",
-     "Death's Dance",
-     "Lord Dominik's Regards",
-     "Immortal Shieldbow",
-     "Yun Tal Wildarrows",
-     "Rite of Ruin"
-    ],
-    "augments": [
-     "Can't Touch This",
-     "Dual Wield",
-     "Dive Bomber",
-     "Jeweled Gauntlet"
-    ],
-    "anvils": [
-     "Unbreakable shard (Gold)",
-     "Attack Speed shard (Gold)"
-    ]
-   },
-   "off_meta_items": [
-    "deaths_dance",
-    "lord_dominiks",
-    "shieldbow",
-    "yuntal",
-    "rite_of_ruin"
-   ],
-   "item_share": {
-    "plated": 0,
-    "deaths_dance": 0,
-    "lord_dominiks": 0,
-    "shieldbow": 0,
-    "yuntal": 0,
-    "rite_of_ruin": 0
-   },
-   "aug_pick": {
-    "cant_touch_this": 0.0102,
-    "dual_wield": 0.0022,
-    "dive_bomber": 0.0658,
-    "jeweled_gauntlet": 0.0058
-   },
-   "vs_usual_best": {
-    "mean": -5.6871683507138995,
-    "p95": 1.044212397245059,
-    "p95_lo": 0.4507107361608753,
-    "p95_hi": 2.1328371027769855,
-    "p50": -4.899977523038879,
-    "p5": -14.324817518248189,
-    "win_share": 0.13333333333333333,
-    "n": 120,
-    "top_situations": {
-     "hp": 4108.87,
-     "armor": 150.82,
-     "mr": 87.67,
-     "phys": 0.43,
-     "cc": 1.93,
-     "size": 3.0
-    },
-    "all_situations": {
-     "hp": 4521.25,
-     "armor": 140.18,
-     "mr": 84.46,
-     "phys": 0.51,
-     "cc": 1.85,
-     "size": 3.0
-    }
-   },
-   "raw": {
-    "dps": 805.1433333333333,
-    "damage": 8742.216666666667,
-    "alive": 10.8495,
-    "healing": 231.35,
-    "shielding": 1470.0166666666667,
-    "heal_shield_out": 2183.2833333333333,
-    "mitigated": 17211.366666666665
-   },
-   "theme": null,
-   "approx_augments": [],
-   "job_loss": -7.6,
-   "verdict": "close"
-  },
-  "style:lethality": {
-   "items": [
-    "plated",
-    "botrk",
-    "profane_hydra",
-    "seryldas",
-    "eclipse",
-    "umbral_glaive"
-   ],
-   "augments": [
-    "cant_touch_this",
-    "dive_bomber",
-    "forged_by_the_master",
-    "escape_plan"
-   ],
-   "anvils": [
-    "shard_g_lethality",
-    "shard_g_resist"
-   ],
-   "names": {
-    "items": [
-     "Plated Steelcaps",
-     "Blade of The Ruined King",
-     "Profane Hydra",
-     "Serylda's Grudge",
-     "Eclipse",
-     "Umbral Glaive"
-    ],
-    "augments": [
-     "Can't Touch This",
-     "Dive Bomber",
-     "Forged By The Master",
-     "Escape Plan"
-    ],
-    "anvils": [
-     "Lethality shard (Gold)",
-     "Unbreakable shard (Gold)"
-    ]
-   },
-   "off_meta_items": [
-    "botrk",
-    "profane_hydra",
-    "seryldas",
-    "eclipse",
-    "umbral_glaive"
-   ],
-   "item_share": {
-    "plated": 0,
-    "botrk": 0.003,
-    "profane_hydra": 0,
-    "seryldas": 0,
-    "eclipse": 0,
-    "umbral_glaive": 0
-   },
-   "aug_pick": {
-    "cant_touch_this": 0.0102,
-    "dive_bomber": 0.0658,
-    "forged_by_the_master": 0.0294,
-    "escape_plan": 0.0504
-   },
-   "vs_usual_best": {
-    "mean": 6.975048619389691,
-    "p95": 16.51738110471317,
-    "p95_lo": 13.156982788494865,
-    "p95_hi": 21.574573225516637,
-    "p50": 7.667993444158272,
-    "p5": -5.474635861376198,
-    "win_share": 0.85,
-    "n": 120,
-    "top_situations": {
-     "hp": 6117.89,
-     "armor": 139.08,
-     "mr": 98.76,
-     "phys": 0.33,
-     "cc": 1.6,
-     "size": 3.0
-    },
-    "all_situations": {
-     "hp": 4521.25,
-     "armor": 140.18,
-     "mr": 84.46,
-     "phys": 0.51,
-     "cc": 1.85,
-     "size": 3.0
-    }
-   },
-   "raw": {
-    "dps": 915.5766666666666,
-    "damage": 9146.133333333333,
-    "alive": 9.961833333333335,
-    "healing": 172.01666666666668,
-    "shielding": 1733.2,
-    "heal_shield_out": 0.0,
-    "mitigated": 13847.166666666666
-   },
-   "theme": null,
-   "approx_augments": [],
-   "job_loss": -24.5,
-   "verdict": "high-ceiling, gives up its role job"
-  },
-  "style:fighter": {
-   "items": [
-    "berserkers",
-    "heartsteel",
-    "steraks",
-    "titanic",
-    "deaths_dance",
-    "trinity"
-   ],
-   "augments": [
-    "goliath",
-    "dive_bomber",
-    "cruelty",
-    "forged_by_the_master"
-   ],
-   "anvils": [
-    "shard_g_lethality",
-    "shard_g_lethality"
-   ],
-   "names": {
-    "items": [
-     "Berserker's Greaves",
-     "Heartsteel",
-     "Sterak's Gage",
-     "Titanic Hydra",
-     "Death's Dance",
-     "Trinity Force"
-    ],
-    "augments": [
-     "Goliath",
-     "Dive Bomber",
-     "Cruelty",
-     "Forged By The Master"
-    ],
-    "anvils": [
-     "Lethality shard (Gold)",
-     "Lethality shard (Gold)"
-    ]
-   },
-   "off_meta_items": [
-    "steraks",
-    "titanic",
-    "deaths_dance",
-    "trinity"
-   ],
-   "item_share": {
-    "berserkers": 0,
-    "heartsteel": 0.8389,
-    "steraks": 0,
-    "titanic": 0.0029,
-    "deaths_dance": 0,
-    "trinity": 0
-   },
-   "aug_pick": {
-    "goliath": 0.1493,
-    "dive_bomber": 0.0658,
-    "cruelty": 0.0298,
-    "forged_by_the_master": 0.0294
-   },
-   "vs_usual_best": {
-    "mean": 19.009091990777083,
-    "p95": 30.061494796594125,
-    "p95_lo": 28.309409888357262,
-    "p95_hi": 30.41114509004419,
-    "p50": 18.949424788365544,
-    "p5": 7.159269561011006,
-    "win_share": 1.0,
-    "n": 120,
-    "top_situations": {
-     "hp": 3382.6,
-     "armor": 120.43,
-     "mr": 77.98,
-     "phys": 0.5,
+     "hp": 4407.54,
+     "armor": 151.17,
+     "mr": 77.29,
+     "phys": 0.53,
      "cc": 2.07,
      "size": 3.0
     },
@@ -677,91 +180,1192 @@
     }
    },
    "raw": {
-    "dps": 1014.9933333333333,
-    "damage": 11888.216666666667,
-    "alive": 11.716333333333333,
-    "healing": 338.1166666666667,
-    "shielding": 2446.2,
-    "heal_shield_out": 420.75,
-    "mitigated": 19269.183333333334
+    "dps": 671.8683333333333,
+    "damage": 9024.85,
+    "alive": 13.473166666666666,
+    "healing": 300.73333333333335,
+    "shielding": 2242.016666666667,
+    "heal_shield_out": 0.0,
+    "mitigated": 16439.633333333335
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": 1.4,
-   "verdict": "tech"
+   "job_loss": 2.8
   },
-  "style:tank": {
+  "fun:adapt+big_brain": {
    "items": [
-    "plated",
+    "mercurys",
     "deaths_dance",
-    "heartsteel",
-    "steraks",
+    "rabadons",
+    "jaksho",
     "liandrys",
-    "kaenic"
+    "manamune"
    ],
    "augments": [
-    "dive_bomber",
+    "adapt",
+    "big_brain",
     "cruelty",
-    "forged_by_the_master",
-    "heavy_hitter"
+    "dive_bomber"
    ],
    "anvils": [
-    "shard_g_as",
+    "shard_g_mr",
+    "shard_g_might"
+   ],
+   "names": {
+    "items": [
+     "Mercury's Treads",
+     "Death's Dance",
+     "Rabadon's Deathcap",
+     "Jak'Sho, The Protean",
+     "Liandry's Torment",
+     "Manamune"
+    ],
+    "augments": [
+     "ADAPt",
+     "Big Brain",
+     "Cruelty",
+     "Dive Bomber"
+    ],
+    "anvils": [
+     "Magic Resist shard (Gold)",
+     "Might shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "deaths_dance",
+    "rabadons",
+    "liandrys",
+    "manamune"
+   ],
+   "item_share": {
+    "mercurys": 0,
+    "deaths_dance": 0.0008,
+    "rabadons": 0.0082,
+    "jaksho": 0.4732,
+    "liandrys": 0.0048,
+    "manamune": 0
+   },
+   "aug_pick": {
+    "adapt": 0.0083,
+    "big_brain": 0.0015,
+    "cruelty": 0.0294,
+    "dive_bomber": 0.0645
+   },
+   "vs_usual_best": {
+    "mean": -11.982476938345249,
+    "p95": -2.942178802680906,
+    "p95_lo": -3.5252791368711622,
+    "p95_hi": -1.0969899665551952,
+    "p50": -11.700489853044093,
+    "p5": -24.737896100836377,
+    "win_share": 0.016666666666666666,
+    "n": 120,
+    "top_situations": {
+     "hp": 5618.09,
+     "armor": 155.22,
+     "mr": 85.38,
+     "phys": 0.57,
+     "cc": 2.07,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4521.25,
+     "armor": 140.18,
+     "mr": 84.46,
+     "phys": 0.51,
+     "cc": 1.85,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 680.6566666666666,
+    "damage": 8135.283333333334,
+    "alive": 11.958666666666666,
+    "healing": 74.65,
+    "shielding": 2056.6833333333334,
+    "heal_shield_out": 183.25,
+    "mitigated": 15006.633333333333
+   },
+   "theme": {
+    "without": [
+     "cruelty",
+     "dive_bomber",
+     "cant_touch_this",
+     "forged_by_the_master"
+    ],
+    "adds": 2.7
+   },
+   "approx_augments": [],
+   "job_loss": -9.0,
+   "verdict": "close, theme unused"
+  },
+  "only:adapt|adapt+big_brain": {
+   "items": [
+    "mercurys",
+    "deaths_dance",
+    "rabadons",
+    "jaksho",
+    "liandrys",
+    "manamune"
+   ],
+   "augments": [
+    "adapt",
+    "cruelty",
+    "dive_bomber",
+    "cant_touch_this"
+   ],
+   "anvils": [
+    "shard_g_mr",
+    "shard_g_might"
+   ],
+   "names": {
+    "items": [
+     "Mercury's Treads",
+     "Death's Dance",
+     "Rabadon's Deathcap",
+     "Jak'Sho, The Protean",
+     "Liandry's Torment",
+     "Manamune"
+    ],
+    "augments": [
+     "ADAPt",
+     "Cruelty",
+     "Dive Bomber",
+     "Can't Touch This"
+    ],
+    "anvils": [
+     "Magic Resist shard (Gold)",
+     "Might shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "deaths_dance",
+    "rabadons",
+    "liandrys",
+    "manamune"
+   ],
+   "item_share": {
+    "mercurys": 0,
+    "deaths_dance": 0.0008,
+    "rabadons": 0.0082,
+    "jaksho": 0.4732,
+    "liandrys": 0.0048,
+    "manamune": 0
+   },
+   "aug_pick": {
+    "adapt": 0.0083,
+    "cruelty": 0.0294,
+    "dive_bomber": 0.0645,
+    "cant_touch_this": 0.0104
+   },
+   "vs_usual_best": {
+    "mean": -9.98274524475495,
+    "p95": 0.3745819397993344,
+    "p95_lo": -0.9179339635566386,
+    "p95_hi": 1.7407302575714656,
+    "p50": -9.685094471658505,
+    "p5": -22.19051016767749,
+    "win_share": 0.08333333333333333,
+    "n": 120,
+    "top_situations": {
+     "hp": 5549.51,
+     "armor": 146.42,
+     "mr": 82.99,
+     "phys": 0.57,
+     "cc": 1.6,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4521.25,
+     "armor": 140.18,
+     "mr": 84.46,
+     "phys": 0.51,
+     "cc": 1.85,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 696.1016666666667,
+    "damage": 7885.2,
+    "alive": 11.3345,
+    "healing": 167.31666666666666,
+    "shielding": 0.0,
+    "heal_shield_out": 174.25,
+    "mitigated": 12392.383333333333
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": -15.2
+  },
+  "only:big_brain|adapt+big_brain": {
+   "items": [
+    "mercurys",
+    "deaths_dance",
+    "rabadons",
+    "jaksho",
+    "liandrys",
+    "manamune"
+   ],
+   "augments": [
+    "big_brain",
+    "cruelty",
+    "dive_bomber",
+    "cant_touch_this"
+   ],
+   "anvils": [
+    "shard_g_mr",
+    "shard_g_might"
+   ],
+   "names": {
+    "items": [
+     "Mercury's Treads",
+     "Death's Dance",
+     "Rabadon's Deathcap",
+     "Jak'Sho, The Protean",
+     "Liandry's Torment",
+     "Manamune"
+    ],
+    "augments": [
+     "Big Brain",
+     "Cruelty",
+     "Dive Bomber",
+     "Can't Touch This"
+    ],
+    "anvils": [
+     "Magic Resist shard (Gold)",
+     "Might shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "deaths_dance",
+    "rabadons",
+    "liandrys",
+    "manamune"
+   ],
+   "item_share": {
+    "mercurys": 0,
+    "deaths_dance": 0.0008,
+    "rabadons": 0.0082,
+    "jaksho": 0.4732,
+    "liandrys": 0.0048,
+    "manamune": 0
+   },
+   "aug_pick": {
+    "big_brain": 0.0015,
+    "cruelty": 0.0294,
+    "dive_bomber": 0.0645,
+    "cant_touch_this": 0.0104
+   },
+   "vs_usual_best": {
+    "mean": -27.3461682102466,
+    "p95": -16.976588628762535,
+    "p95_lo": -18.25366955212646,
+    "p95_hi": -16.700917933963556,
+    "p50": -26.782608695652176,
+    "p5": -39.8144844809133,
+    "win_share": 0.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 6228.85,
+     "armor": 160.27,
+     "mr": 93.38,
+     "phys": 0.53,
+     "cc": 1.8,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4521.25,
+     "armor": 140.18,
+     "mr": 84.46,
+     "phys": 0.51,
+     "cc": 1.85,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 561.5783333333333,
+    "damage": 6888.066666666667,
+    "alive": 12.262833333333333,
+    "healing": 305.03333333333336,
+    "shielding": 831.3666666666667,
+    "heal_shield_out": 567.1,
+    "mitigated": 15695.566666666668
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": -6.5
+  },
+  "fun:dont_change_the_channel+ultimate_awakening": {
+   "items": [
+    "mercurys",
+    "deaths_dance",
+    "heartsteel",
+    "jaksho",
+    "liandrys",
+    "blackfire"
+   ],
+   "augments": [
+    "dont_change_the_channel",
+    "ultimate_awakening",
+    "dive_bomber",
+    "forged_by_the_master"
+   ],
+   "anvils": [
+    "shard_g_mpen",
     "shard_g_mpen"
    ],
    "names": {
     "items": [
-     "Plated Steelcaps",
+     "Mercury's Treads",
      "Death's Dance",
      "Heartsteel",
-     "Sterak's Gage",
+     "Jak'Sho, The Protean",
      "Liandry's Torment",
-     "Kaenic Rookern"
+     "Blackfire Torch"
     ],
     "augments": [
+     "Don't Change the Channel",
+     "Ultimate Awakening",
      "Dive Bomber",
-     "Cruelty",
-     "Forged By The Master",
-     "Heavy Hitter"
+     "Forged By The Master"
     ],
     "anvils": [
-     "Attack Speed shard (Gold)",
+     "Magic Penetration shard (Gold)",
      "Magic Penetration shard (Gold)"
     ]
    },
    "off_meta_items": [
     "deaths_dance",
-    "steraks",
-    "liandrys"
+    "liandrys",
+    "blackfire"
    ],
    "item_share": {
-    "plated": 0,
-    "deaths_dance": 0,
-    "heartsteel": 0.8389,
-    "steraks": 0,
-    "liandrys": 0.0051,
-    "kaenic": 0.2225
+    "mercurys": 0,
+    "deaths_dance": 0.0008,
+    "heartsteel": 0.842,
+    "jaksho": 0.4732,
+    "liandrys": 0.0048,
+    "blackfire": 0.0008
    },
    "aug_pick": {
-    "dive_bomber": 0.0658,
-    "cruelty": 0.0298,
-    "forged_by_the_master": 0.0294,
-    "heavy_hitter": 0.0991
+    "dont_change_the_channel": 0.026,
+    "ultimate_awakening": 0.0116,
+    "dive_bomber": 0.0645,
+    "forged_by_the_master": 0.0287
+   },
+   "vs_usual_best": {
+    "mean": -23.673451224594793,
+    "p95": -4.904781476914644,
+    "p95_lo": -13.18281136198105,
+    "p95_hi": -3.941838009769394,
+    "p50": -23.24143899122265,
+    "p5": -41.51254564730827,
+    "win_share": 0.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 6315.67,
+     "armor": 165.9,
+     "mr": 94.4,
+     "phys": 0.3,
+     "cc": 1.87,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4521.25,
+     "armor": 140.18,
+     "mr": 84.46,
+     "phys": 0.51,
+     "cc": 1.85,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 589.7800000000001,
+    "damage": 7938.883333333333,
+    "alive": 13.426666666666668,
+    "healing": 250.21666666666667,
+    "shielding": 2191.4,
+    "heal_shield_out": 4450.75,
+    "mitigated": 16558.816666666666
+   },
+   "theme": {
+    "without": [
+     "dive_bomber",
+     "forged_by_the_master",
+     "final_form",
+     "cruelty"
+    ],
+    "adds": -42.1
+   },
+   "approx_augments": [],
+   "job_loss": 2.4,
+   "verdict": "close, theme unused"
+  },
+  "only:dont_change_the_channel|dont_change_the_channel+ultimate_awakening": {
+   "items": [
+    "mercurys",
+    "deaths_dance",
+    "heartsteel",
+    "jaksho",
+    "liandrys",
+    "blackfire"
+   ],
+   "augments": [
+    "dont_change_the_channel",
+    "dive_bomber",
+    "forged_by_the_master",
+    "cruelty"
+   ],
+   "anvils": [
+    "shard_g_mpen",
+    "shard_g_mpen"
+   ],
+   "names": {
+    "items": [
+     "Mercury's Treads",
+     "Death's Dance",
+     "Heartsteel",
+     "Jak'Sho, The Protean",
+     "Liandry's Torment",
+     "Blackfire Torch"
+    ],
+    "augments": [
+     "Don't Change the Channel",
+     "Dive Bomber",
+     "Forged By The Master",
+     "Cruelty"
+    ],
+    "anvils": [
+     "Magic Penetration shard (Gold)",
+     "Magic Penetration shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "deaths_dance",
+    "liandrys",
+    "blackfire"
+   ],
+   "item_share": {
+    "mercurys": 0,
+    "deaths_dance": 0.0008,
+    "heartsteel": 0.842,
+    "jaksho": 0.4732,
+    "liandrys": 0.0048,
+    "blackfire": 0.0008
+   },
+   "aug_pick": {
+    "dont_change_the_channel": 0.026,
+    "dive_bomber": 0.0645,
+    "forged_by_the_master": 0.0287,
+    "cruelty": 0.0294
+   },
+   "vs_usual_best": {
+    "mean": 15.460948681118806,
+    "p95": 29.622512010981474,
+    "p95_lo": 28.18357378166536,
+    "p95_hi": 32.12567223322955,
+    "p50": 16.61368348306842,
+    "p5": -0.6561842268168916,
+    "win_share": 0.95,
+    "n": 120,
+    "top_situations": {
+     "hp": 5881.98,
+     "armor": 152.58,
+     "mr": 87.08,
+     "phys": 0.57,
+     "cc": 2.07,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4521.25,
+     "armor": 140.18,
+     "mr": 84.46,
+     "phys": 0.51,
+     "cc": 1.85,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 893.765,
+    "damage": 11116.083333333334,
+    "alive": 12.4495,
+    "healing": 373.26666666666665,
+    "shielding": 1146.2333333333333,
+    "heal_shield_out": 2704.016666666667,
+    "mitigated": 13954.416666666666
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": -5.3
+  },
+  "only:ultimate_awakening|dont_change_the_channel+ultimate_awakening": {
+   "items": [
+    "mercurys",
+    "deaths_dance",
+    "heartsteel",
+    "jaksho",
+    "liandrys",
+    "blackfire"
+   ],
+   "augments": [
+    "ultimate_awakening",
+    "dive_bomber",
+    "forged_by_the_master",
+    "final_form"
+   ],
+   "anvils": [
+    "shard_g_mpen",
+    "shard_g_mpen"
+   ],
+   "names": {
+    "items": [
+     "Mercury's Treads",
+     "Death's Dance",
+     "Heartsteel",
+     "Jak'Sho, The Protean",
+     "Liandry's Torment",
+     "Blackfire Torch"
+    ],
+    "augments": [
+     "Ultimate Awakening",
+     "Dive Bomber",
+     "Forged By The Master",
+     "Final Form"
+    ],
+    "anvils": [
+     "Magic Penetration shard (Gold)",
+     "Magic Penetration shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "deaths_dance",
+    "liandrys",
+    "blackfire"
+   ],
+   "item_share": {
+    "mercurys": 0,
+    "deaths_dance": 0.0008,
+    "heartsteel": 0.842,
+    "jaksho": 0.4732,
+    "liandrys": 0.0048,
+    "blackfire": 0.0008
+   },
+   "aug_pick": {
+    "ultimate_awakening": 0.0116,
+    "dive_bomber": 0.0645,
+    "forged_by_the_master": 0.0287,
+    "final_form": 0.0193
+   },
+   "vs_usual_best": {
+    "mean": -21.835208560973843,
+    "p95": -2.0447574690446446,
+    "p95_lo": -10.900704054382127,
+    "p95_hi": -0.4384162214001841,
+    "p50": -21.816818692990115,
+    "p5": -40.29921074331487,
+    "win_share": 0.016666666666666666,
+    "n": 120,
+    "top_situations": {
+     "hp": 6459.18,
+     "armor": 164.53,
+     "mr": 94.15,
+     "phys": 0.4,
+     "cc": 2.0,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4521.25,
+     "armor": 140.18,
+     "mr": 84.46,
+     "phys": 0.51,
+     "cc": 1.85,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 603.8033333333333,
+    "damage": 7745.6,
+    "alive": 12.796,
+    "healing": 426.3666666666667,
+    "shielding": 1716.9166666666667,
+    "heal_shield_out": 300.8666666666667,
+    "mitigated": 15265.016666666666
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": -2.4
+  },
+  "style:ap": {
+   "items": [
+    "mercurys",
+    "deaths_dance",
+    "liandrys",
+    "blackfire",
+    "riftmaker",
+    "ludens"
+   ],
+   "augments": [
+    "cant_touch_this",
+    "escape_plan",
+    "dive_bomber",
+    "forged_by_the_master"
+   ],
+   "anvils": [
+    "shard_g_resist",
+    "shard_g_resist"
+   ],
+   "names": {
+    "items": [
+     "Mercury's Treads",
+     "Death's Dance",
+     "Liandry's Torment",
+     "Blackfire Torch",
+     "Riftmaker",
+     "Luden's Echo"
+    ],
+    "augments": [
+     "Can't Touch This",
+     "Escape Plan",
+     "Dive Bomber",
+     "Forged By The Master"
+    ],
+    "anvils": [
+     "Unbreakable shard (Gold)",
+     "Unbreakable shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "deaths_dance",
+    "liandrys",
+    "blackfire",
+    "riftmaker",
+    "ludens"
+   ],
+   "item_share": {
+    "mercurys": 0,
+    "deaths_dance": 0.0008,
+    "liandrys": 0.0048,
+    "blackfire": 0.0008,
+    "riftmaker": 0.0108,
+    "ludens": 0.004
+   },
+   "aug_pick": {
+    "cant_touch_this": 0.0104,
+    "escape_plan": 0.05,
+    "dive_bomber": 0.0645,
+    "forged_by_the_master": 0.0287
+   },
+   "vs_usual_best": {
+    "mean": -17.737024102714045,
+    "p95": 2.5418060200668835,
+    "p95_lo": -5.2481203007518795,
+    "p95_hi": 7.672283874503361,
+    "p50": -16.60279391766596,
+    "p5": -37.75889537971323,
+    "win_share": 0.06666666666666667,
+    "n": 120,
+    "top_situations": {
+     "hp": 6852.79,
+     "armor": 166.44,
+     "mr": 100.42,
+     "phys": 0.33,
+     "cc": 1.73,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4521.25,
+     "armor": 140.18,
+     "mr": 84.46,
+     "phys": 0.51,
+     "cc": 1.85,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 635.3533333333332,
+    "damage": 8194.566666666668,
+    "alive": 12.882666666666667,
+    "healing": 721.7333333333333,
+    "shielding": 1624.4666666666667,
+    "heal_shield_out": 349.8,
+    "mitigated": 16808.333333333332
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": -1.6,
+   "verdict": "close"
+  },
+  "style:onhit": {
+   "items": [
+    "berserkers",
+    "deaths_dance",
+    "botrk",
+    "wits_end",
+    "terminus",
+    "rageblade"
+   ],
+   "augments": [
+    "cant_touch_this",
+    "scopiest_weapons",
+    "goliath",
+    "dual_wield"
+   ],
+   "anvils": [
+    "shard_g_resist",
+    "shard_g_crit"
+   ],
+   "names": {
+    "items": [
+     "Berserker's Greaves",
+     "Death's Dance",
+     "Blade of The Ruined King",
+     "Wit's End",
+     "Terminus",
+     "Guinsoo's Rageblade"
+    ],
+    "augments": [
+     "Can't Touch This",
+     "Scopiest Weapons",
+     "Goliath",
+     "Dual Wield"
+    ],
+    "anvils": [
+     "Unbreakable shard (Gold)",
+     "Critical shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "deaths_dance",
+    "botrk",
+    "wits_end",
+    "terminus",
+    "rageblade"
+   ],
+   "item_share": {
+    "berserkers": 0,
+    "deaths_dance": 0.0008,
+    "botrk": 0.0028,
+    "wits_end": 0.0015,
+    "terminus": 0.0007,
+    "rageblade": 0.0005
+   },
+   "aug_pick": {
+    "cant_touch_this": 0.0104,
+    "scopiest_weapons": 0.006,
+    "goliath": 0.149,
+    "dual_wield": 0.0022
+   },
+   "vs_usual_best": {
+    "mean": 1.460179631693109,
+    "p95": 23.782051282051285,
+    "p95_lo": 20.170582073918908,
+    "p95_hi": 27.696009057458237,
+    "p50": -0.13901175281181288,
+    "p5": -17.3716864072194,
+    "win_share": 0.5,
+    "n": 120,
+    "top_situations": {
+     "hp": 6316.97,
+     "armor": 151.22,
+     "mr": 89.79,
+     "phys": 0.47,
+     "cc": 1.67,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4521.25,
+     "armor": 140.18,
+     "mr": 84.46,
+     "phys": 0.51,
+     "cc": 1.85,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 782.87,
+    "damage": 9607.183333333332,
+    "alive": 12.272833333333333,
+    "healing": 1146.9666666666667,
+    "shielding": 0.0,
+    "heal_shield_out": 970.7166666666667,
+    "mitigated": 13536.75
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": -7.5,
+   "verdict": "high-ceiling"
+  },
+  "style:crit": {
+   "items": [
+    "berserkers",
+    "deaths_dance",
+    "phantom_dancer",
+    "lord_dominiks",
+    "yuntal",
+    "infinity_edge"
+   ],
+   "augments": [
+    "cant_touch_this",
+    "scopiest_weapons",
+    "dual_wield",
+    "goliath"
+   ],
+   "anvils": [
+    "shard_g_resist",
+    "shard_g_ad"
+   ],
+   "names": {
+    "items": [
+     "Berserker's Greaves",
+     "Death's Dance",
+     "Phantom Dancer",
+     "Lord Dominik's Regards",
+     "Yun Tal Wildarrows",
+     "Infinity Edge"
+    ],
+    "augments": [
+     "Can't Touch This",
+     "Scopiest Weapons",
+     "Dual Wield",
+     "Goliath"
+    ],
+    "anvils": [
+     "Unbreakable shard (Gold)",
+     "Attack Damage shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "deaths_dance",
+    "phantom_dancer",
+    "lord_dominiks",
+    "yuntal",
+    "infinity_edge"
+   ],
+   "item_share": {
+    "berserkers": 0,
+    "deaths_dance": 0.0008,
+    "phantom_dancer": 0.0003,
+    "lord_dominiks": 0.0011,
+    "yuntal": 0,
+    "infinity_edge": 0.0005
+   },
+   "aug_pick": {
+    "cant_touch_this": 0.0104,
+    "scopiest_weapons": 0.006,
+    "dual_wield": 0.0022,
+    "goliath": 0.149
+   },
+   "vs_usual_best": {
+    "mean": 31.06079707063502,
+    "p95": 50.03846153846154,
+    "p95_lo": 44.29473173100269,
+    "p95_hi": 61.85855263157896,
+    "p50": 31.7454757734968,
+    "p5": 11.803510425256224,
+    "win_share": 1.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 3989.6,
+     "armor": 153.44,
+     "mr": 91.58,
+     "phys": 0.5,
+     "cc": 1.8,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4521.25,
+     "armor": 140.18,
+     "mr": 84.46,
+     "phys": 0.51,
+     "cc": 1.85,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 1011.8449999999999,
+    "damage": 12044.233333333334,
+    "alive": 11.912833333333333,
+    "healing": 1110.45,
+    "shielding": 0.0,
+    "heal_shield_out": 1689.7166666666667,
+    "mitigated": 12165.35
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": -12.7,
+   "verdict": "tech"
+  },
+  "style:lethality": {
+   "items": [
+    "mercurys",
+    "deaths_dance",
+    "collector",
+    "profane_hydra",
+    "axiom_arc",
+    "seryldas"
+   ],
+   "augments": [
+    "cant_touch_this",
+    "scopiest_weapons",
+    "goliath",
+    "dual_wield"
+   ],
+   "anvils": [
+    "shard_g_lethality",
+    "shard_g_crit"
+   ],
+   "names": {
+    "items": [
+     "Mercury's Treads",
+     "Death's Dance",
+     "The Collector",
+     "Profane Hydra",
+     "Axiom Arc",
+     "Serylda's Grudge"
+    ],
+    "augments": [
+     "Can't Touch This",
+     "Scopiest Weapons",
+     "Goliath",
+     "Dual Wield"
+    ],
+    "anvils": [
+     "Lethality shard (Gold)",
+     "Critical shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "deaths_dance",
+    "collector",
+    "profane_hydra",
+    "axiom_arc",
+    "seryldas"
+   ],
+   "item_share": {
+    "mercurys": 0,
+    "deaths_dance": 0.0008,
+    "collector": 0.0004,
+    "profane_hydra": 0,
+    "axiom_arc": 0,
+    "seryldas": 0
+   },
+   "aug_pick": {
+    "cant_touch_this": 0.0104,
+    "scopiest_weapons": 0.006,
+    "goliath": 0.149,
+    "dual_wield": 0.0022
+   },
+   "vs_usual_best": {
+    "mean": -3.115816626695772,
+    "p95": 7.456084923543527,
+    "p95_lo": 5.431692353733353,
+    "p95_hi": 8.619091751621877,
+    "p50": -2.4365482233502544,
+    "p5": -15.563234277816173,
+    "win_share": 0.35,
+    "n": 120,
+    "top_situations": {
+     "hp": 4435.09,
+     "armor": 147.8,
+     "mr": 93.13,
+     "phys": 0.7,
+     "cc": 2.0,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4521.25,
+     "armor": 140.18,
+     "mr": 84.46,
+     "phys": 0.51,
+     "cc": 1.85,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 750.215,
+    "damage": 9155.383333333333,
+    "alive": 12.205666666666668,
+    "healing": 1096.5,
+    "shielding": 0.0,
+    "heal_shield_out": 1625.2833333333333,
+    "mitigated": 12544.766666666666
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": -10.8,
+   "verdict": "close"
+  },
+  "style:fighter": {
+   "items": [
+    "berserkers",
+    "heartsteel",
+    "deaths_dance",
+    "titanic",
+    "sundered_sky",
+    "steraks"
+   ],
+   "augments": [
+    "scopiest_weapons",
+    "dual_wield",
+    "dive_bomber",
+    "forged_by_the_master"
+   ],
+   "anvils": [
+    "shard_g_resist",
+    "shard_g_lethality"
+   ],
+   "names": {
+    "items": [
+     "Berserker's Greaves",
+     "Heartsteel",
+     "Death's Dance",
+     "Titanic Hydra",
+     "Sundered Sky",
+     "Sterak's Gage"
+    ],
+    "augments": [
+     "Scopiest Weapons",
+     "Dual Wield",
+     "Dive Bomber",
+     "Forged By The Master"
+    ],
+    "anvils": [
+     "Unbreakable shard (Gold)",
+     "Lethality shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "deaths_dance",
+    "titanic",
+    "sundered_sky",
+    "steraks"
+   ],
+   "item_share": {
+    "berserkers": 0,
+    "heartsteel": 0.842,
+    "deaths_dance": 0.0008,
+    "titanic": 0.0029,
+    "sundered_sky": 0,
+    "steraks": 0.0004
+   },
+   "aug_pick": {
+    "scopiest_weapons": 0.006,
+    "dual_wield": 0.0022,
+    "dive_bomber": 0.0645,
+    "forged_by_the_master": 0.0287
+   },
+   "vs_usual_best": {
+    "mean": -1.6119688308739282,
+    "p95": 4.372274500803308,
+    "p95_lo": 3.008542775783085,
+    "p95_hi": 4.511106022441025,
+    "p50": -1.8659295093296446,
+    "p5": -6.987681970884651,
+    "win_share": 0.31666666666666665,
+    "n": 120,
+    "top_situations": {
+     "hp": 3067.4,
+     "armor": 109.63,
+     "mr": 67.31,
+     "phys": 0.6,
+     "cc": 2.0,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4521.25,
+     "armor": 140.18,
+     "mr": 84.46,
+     "phys": 0.51,
+     "cc": 1.85,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 763.1266666666667,
+    "damage": 10127.85,
+    "alive": 13.277333333333333,
+    "healing": 1425.85,
+    "shielding": 1326.7333333333333,
+    "heal_shield_out": 1156.7166666666667,
+    "mitigated": 14125.55
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": 0.8,
+   "verdict": "close"
+  },
+  "style:tank": {
+   "items": [
+    "mercurys",
+    "deaths_dance",
+    "heartsteel",
+    "steraks",
+    "titanic",
+    "unending_despair"
+   ],
+   "augments": [
+    "scopiest_weapons",
+    "dive_bomber",
+    "forged_by_the_master",
+    "cruelty"
+   ],
+   "anvils": [
+    "shard_g_as",
+    "shard_g_lethality"
+   ],
+   "names": {
+    "items": [
+     "Mercury's Treads",
+     "Death's Dance",
+     "Heartsteel",
+     "Sterak's Gage",
+     "Titanic Hydra",
+     "Unending Despair"
+    ],
+    "augments": [
+     "Scopiest Weapons",
+     "Dive Bomber",
+     "Forged By The Master",
+     "Cruelty"
+    ],
+    "anvils": [
+     "Attack Speed shard (Gold)",
+     "Lethality shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "deaths_dance",
+    "steraks",
+    "titanic"
+   ],
+   "item_share": {
+    "mercurys": 0,
+    "deaths_dance": 0.0008,
+    "heartsteel": 0.842,
+    "steraks": 0.0004,
+    "titanic": 0.0029,
+    "unending_despair": 0.3921
+   },
+   "aug_pick": {
+    "scopiest_weapons": 0.006,
+    "dive_bomber": 0.0645,
+    "forged_by_the_master": 0.0287,
+    "cruelty": 0.0294
    },
    "vs_usual_best": null,
    "raw": {
-    "dps": 854.8783333333333,
-    "damage": 9461.533333333333,
-    "alive": 11.062833333333334,
-    "healing": 130.36666666666667,
-    "shielding": 1693.35,
-    "heal_shield_out": 167.73333333333332,
-    "mitigated": 18381.016666666666
+    "dps": 775.0433333333333,
+    "damage": 10135.733333333334,
+    "alive": 13.108833333333333,
+    "healing": 1024.1,
+    "shielding": 1332.9333333333334,
+    "heal_shield_out": 1200.9,
+    "mitigated": 13702.15
    },
    "theme": null,
    "approx_augments": [],
    "job_loss": null
   }
  },
- "noise_floor_p95": 11.06809382828513
+ "noise_floor_p95": 6.397600899662637
 }

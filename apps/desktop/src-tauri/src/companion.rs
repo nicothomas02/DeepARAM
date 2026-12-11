@@ -45,6 +45,8 @@ const LIVE: &str = "https://127.0.0.1:2999/liveclientdata/allgamedata";
 const PLAYERS: &str = "https://127.0.0.1:2999/liveclientdata/playerlist";
 /// How often the client is looked at during a game: the scoreboard check in live_game keeps changes within a second.
 const POLL_IN_GAME: Duration = Duration::from_secs(1);
+/// How many polls of the end-of-game screen (POLL apart, about 30 s) ask for its stats before giving up.
+const EOG_TRIES: u8 = 10;
 #[cfg(windows)]
 const LOCKFILES: &[&str] = &[r"C:\Riot Games\League of Legends\lockfile", r"D:\Riot Games\League of Legends\lockfile"];
 #[cfg(not(windows))]
@@ -69,6 +71,76 @@ pub struct State {
     /// Champions this player can play (owned or in the free rotation), read once per champion select: only those can
     /// be taken from the bench or come from a reroll.
     playable: Option<Vec<i64>>,
+    /// Each player's champion held steady for the game, and your skill points (Steady).
+    steady: Steady,
+    /// The game's data has been read this game: the loading-screen view (loading_game) stops.
+    live_seen: bool,
+    /// The last loading-screen teams sent, so the view is only redrawn when they change.
+    loading_sent: String,
+    /// End-of-game stats not read yet: the client can answer the first ask on its end-of-game screen with nothing
+    /// (Qiyana 2026-12-07, game 5693644491: no eog.json), so it's asked again on later polls of that screen.
+    eog_tries: u8,
+}
+
+/// Each player's champion, steady for the whole game (unusual kits audit 2026-12-05): Live Client Data reports a
+/// possessing Viego as the champion he took, so a raw read would switch your build (and reset the augment tracker)
+/// or count an enemy Viego as a second copy of his victim. The name seen on the most game-clock ticks wins, so a short
+/// possession never outvotes the rest of the game. Skill points stay at their highest seen and don't move while you're
+/// possessing (Viego's borrowed abilities, Sylas's stolen R). A clock that runs back past 30 s is a new game.
+/// Same rule as the native overlay (apps/native/core/live_game.js).
+#[derive(Default)]
+pub struct Steady {
+    t: f64,
+    names: HashMap<String, HashMap<String, u32>>,
+    skills: Option<Vec<u64>>,
+}
+
+impl Steady {
+    /// Counts this tick's champion names once per game-clock value.
+    pub fn tick(&mut self, t: f64, players: &[Value]) {
+        if t == self.t {
+            return;
+        }
+        if t + 30.0 < self.t {
+            *self = Steady::default();
+        }
+        self.t = t;
+        for p in players {
+            let key = player_key(p);
+            let name = p.get("rawChampionName").and_then(Value::as_str).and_then(champion_alias);
+            if let Some(name) = name.filter(|_| !key.is_empty()) {
+                *self.names.entry(key).or_default().entry(name.to_owned()).or_default() += 1;
+            }
+        }
+    }
+    /// The player's champion: the name seen most this game (a tie goes to the alphabetically first), else the raw one.
+    pub fn champ(&self, p: &Value) -> String {
+        let raw =
+            p.get("rawChampionName").and_then(Value::as_str).and_then(champion_alias).unwrap_or_default().to_owned();
+        self.names
+            .get(&player_key(p))
+            .and_then(|m| m.iter().max_by(|a, b| a.1.cmp(b.1).then_with(|| b.0.cmp(a.0))).map(|(n, _)| n.clone()))
+            .unwrap_or(raw)
+    }
+    /// Skill points that never go down in a game, held while possessing.
+    pub fn skills(&mut self, now: Vec<u64>, possessed: bool) -> Vec<u64> {
+        let out = match &self.skills {
+            Some(last) if possessed => last.clone(),
+            Some(last) => now.iter().enumerate().map(|(i, v)| (*v).max(last.get(i).copied().unwrap_or(0))).collect(),
+            None => now,
+        };
+        self.skills = Some(out.clone());
+        out
+    }
+}
+
+fn player_key(p: &Value) -> String {
+    p.get("riotId")
+        .and_then(Value::as_str)
+        .filter(|s| !s.is_empty())
+        .or_else(|| p.get("summonerName").and_then(Value::as_str))
+        .unwrap_or_default()
+        .to_owned()
 }
 
 /// "Win" or "Lose" from the client's end-of-game stats (/lol-end-of-game/v1/eog-stats-block).
@@ -289,8 +361,15 @@ fn send(app: &AppHandle, script: String) {
         .build();
     if let Ok(win) = built {
         // One DeepARAM window at a time: the companion takes over from the main window, which stays in the tray.
+        // Closed rather than hidden where a tray keeps DeepARAM running: a hidden page still holds its own WebView2
+        // renderer (NicoPC 12-10: 425 MB private for the app's 6 WebView2 processes at idle). Opening DeepARAM
+        // again builds it anew.
         if let Some(main) = app.get_webview_window("main") {
-            let _ = main.hide();
+            if crate::can_free_main() {
+                let _ = main.destroy();
+            } else {
+                let _ = main.hide();
+            }
         }
         // Straight to the second monitor, from champion select on, so it's never in front of League.
         if second_screen_on(app) {
@@ -451,16 +530,58 @@ pub fn sample_from(t: f64, team: &str, players: &[Value], events: &[Value], fit:
         s.comp += k * (fit.get(alias).copied().unwrap_or(0.5) - 0.5);
     }
     for e in events {
-        let structure = match e.get("EventName").and_then(Value::as_str) {
-            Some("TurretKilled") => e.get("TurretKilled"),
-            Some("InhibKilled") => e.get("InhibKilled"),
-            _ => None,
-        };
-        if let Some(owner) = structure.and_then(Value::as_str).and_then(review::structure_owner) {
-            s.towers += if owner == team { -1.0 } else { 1.0 };
+        if let Some(by) = structure_destroyer(e, players) {
+            s.towers += if by == team { 1.0 } else { -1.0 };
         }
     }
     s
+}
+
+/// The team that destroyed a turret or inhibitor in a /eventdata event, or None for any other event. The
+/// structure's name says whose it was ("Turret_T1_..." is ORDER's); when it doesn't, the killer does: a champion's
+/// team from /playerlist, or a minion's or turret's own team tag ("Minion_T100...", "Turret_T2_..."). Until
+/// 2026-12-10 only the name was read, and the app's live chance replayed against the archive's timelines matched
+/// best with structures left out entirely (63 games, thread "Replace hand rules"), so Mayhem's events evidently
+/// don't carry names in that form; the owner log now records the raw events to confirm (ingame.rs).
+pub fn structure_destroyer<'a>(e: &Value, players: &'a [Value]) -> Option<&'a str> {
+    let structure = match e.get("EventName").and_then(Value::as_str) {
+        Some("TurretKilled") => e.get("TurretKilled"),
+        Some("InhibKilled") => e.get("InhibKilled"),
+        _ => return None,
+    }
+    .and_then(Value::as_str)
+    .unwrap_or_default();
+    let other = |team: &str| if team == "ORDER" { "CHAOS" } else { "ORDER" };
+    let team_of = |name: &str| -> Option<&'static str> {
+        let n = name.to_ascii_uppercase();
+        if n.contains("T100") || n.contains("_T1_") || n.ends_with("_T1") || n.contains("ORDER") {
+            Some("ORDER")
+        } else if n.contains("T200") || n.contains("_T2_") || n.ends_with("_T2") || n.contains("CHAOS") {
+            Some("CHAOS")
+        } else {
+            None
+        }
+    };
+    // a team string from /playerlist, borrowed from it so the answer lives as long as the players
+    let pick = |t: &str| players.iter().filter_map(|p| p.get("team").and_then(Value::as_str)).find(|x| *x == t);
+    if let Some(owner) = review::structure_owner(structure).or_else(|| team_of(structure)) {
+        return pick(other(owner));
+    }
+    let killer = e.get("KillerName").and_then(Value::as_str).unwrap_or_default();
+    if killer.is_empty() {
+        return None;
+    }
+    let field = |p: &Value, k: &str| p.get(k).and_then(Value::as_str).unwrap_or_default().to_owned();
+    let champ = players.iter().find(|p| {
+        ["riotIdGameName", "summonerName", "championName", "riotId"].iter().any(|k| {
+            let v = field(p, k);
+            !v.is_empty() && (v == killer || v.split('#').next() == Some(killer))
+        })
+    });
+    match champ {
+        Some(p) => p.get("team").and_then(Value::as_str),
+        None => team_of(killer).and_then(pick),
+    }
 }
 
 /// Champion ids from /lol-champions/v1/owned-champions-minimal that the player can take: owned or free to play.
@@ -564,7 +685,15 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
         s.live_sig = row_sig(row);
     }
     let team = row.get("team").and_then(Value::as_str).unwrap_or_default().to_owned();
-    let champ = row.get("rawChampionName").and_then(Value::as_str).and_then(champion_alias).unwrap_or_default();
+    let steady = {
+        let s = app.state::<Shared>();
+        let mut s = s.lock().unwrap();
+        s.steady.tick(t, &players);
+        // a snapshot of the names (cheap: ten players), so the rest of the read needs no lock
+        Steady { t: s.steady.t, names: s.steady.names.clone(), skills: None }
+    };
+    let raw_champ = row.get("rawChampionName").and_then(Value::as_str).and_then(champion_alias).unwrap_or_default();
+    let champ = steady.champ(row);
     // In inventory slot order: Weapon of Destiny, King Me and Ornn's Masterwork upgrade the first Legendary in slots 1-6.
     let items_of = |p: &Value| -> Vec<i64> {
         let mut rows: Vec<(i64, i64)> = p
@@ -586,10 +715,7 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
     let enemies: Vec<Value> = players
         .iter()
         .filter(|p| p.get("team").and_then(Value::as_str).is_some_and(|x| x != team))
-        .map(|p| {
-            let champ = p.get("rawChampionName").and_then(Value::as_str).and_then(champion_alias).unwrap_or_default();
-            json!({ "champ": champ, "items": items_of(p), "level": p.get("level").and_then(Value::as_u64).unwrap_or(0) })
-        })
+        .map(|p| json!({ "champ": steady.champ(p), "items": items_of(p), "level": p.get("level").and_then(Value::as_u64).unwrap_or(0) }))
         .collect();
     // Teammates' champions, items and levels: Ornn's Masterwork upgrades (the slot-1 cue), and an ally's anti-heal
     // counting toward yours (the engine ignores items where it doesn't use them).
@@ -599,10 +725,7 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
             p.get("team").and_then(Value::as_str).is_some_and(|x| x == team)
                 && !std::ptr::eq(*p as *const Value, row as *const Value)
         })
-        .map(|p| {
-            let champ = p.get("rawChampionName").and_then(Value::as_str).and_then(champion_alias).unwrap_or_default();
-            json!({ "champ": champ, "items": items_of(p), "level": p.get("level").and_then(Value::as_u64).unwrap_or(0) })
-        })
+        .map(|p| json!({ "champ": steady.champ(p), "items": items_of(p), "level": p.get("level").and_then(Value::as_u64).unwrap_or(0) }))
         .collect();
     let skills: Vec<u64> = ["Q", "W", "E", "R"]
         .iter()
@@ -612,6 +735,7 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
                 .unwrap_or(0)
         })
         .collect();
+    let skills = app.state::<Shared>().lock().unwrap().steady.skills(skills, raw_champ != champ);
     let stats: Vec<f64> = ["critChance", "attackSpeed", "abilityHaste"]
         .iter()
         .map(|k| data.get("activePlayer").and_then(|p| p.get("championStats")?.get(*k)?.as_f64()).unwrap_or(0.0))
@@ -631,6 +755,8 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
         "enemies": enemies,
         "allies": allies,
         "gold": data.get("activePlayer").and_then(|p| p.get("currentGold")?.as_f64()).unwrap_or(0.0),
+        // Elixirs running now (item ids, from the gold and stat jumps: ingame.rs), so the shop advice skips them.
+        "elixirs": app.state::<ingame::Shared>().lock().unwrap().elixirs_on(),
         // For the stat-cap guard: crit chance, attack speed and ability haste as the game reports them.
         "stats": stats,
         // Points in Q, W, E and R, for the skill-up note.
@@ -648,6 +774,7 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
             .and_then(|_| app.state::<ingame::Shared>().lock().unwrap().live_call())
             .map_or(Value::Null, |(win, ff)| json!({"win": win, "surrender": ff})),
     });
+    app.state::<Shared>().lock().unwrap().live_seen = true;
     send(app, format!("window.showGame({game})"));
     let place = {
         let state = app.state::<Shared>();
@@ -657,6 +784,55 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
     if place && second_screen_on(app) {
         to_second_screen(app);
     }
+}
+
+/// The loading screen (Nico 2026-12-06: "See if build can already adjust based on enemy loading screen"): the game's
+/// own data (Live Client Data) only answers once the game has loaded, but the client knows both teams from the start
+/// (/lol-gameflow/v1/session gameData.teamOne/teamTwo, championId per player). Until the first in-game read, the view
+/// shows your build already planned against the enemy team, so it can be read during the loading screen.
+fn loading_game(app: &AppHandle, c: &Client) {
+    let Some(session) = c.get("/lol-gameflow/v1/session") else { return };
+    let Some(puuid) =
+        c.get("/lol-summoner/v1/current-summoner").and_then(|v| v.get("puuid")?.as_str().map(str::to_owned))
+    else {
+        return;
+    };
+    let Some(teams) = loading_teams(&session, &puuid) else { return };
+    let js = format!("window.showLoading && window.showLoading({teams})");
+    {
+        let state = app.state::<Shared>();
+        let mut s = state.lock().unwrap();
+        if s.loading_sent == js {
+            return;
+        }
+        s.loading_sent = js.clone();
+    }
+    send(app, js);
+}
+
+/// Your champion, your teammates' and the enemies' (champion ids), from the client's game session.
+fn loading_teams(session: &Value, puuid: &str) -> Option<Value> {
+    let side = |k: &str| -> Vec<Value> {
+        session.get("gameData").and_then(|g| g.get(k)).and_then(Value::as_array).cloned().unwrap_or_default()
+    };
+    let (one, two) = (side("teamOne"), side("teamTwo"));
+    let has_me = |t: &[Value]| t.iter().any(|p| p.get("puuid").and_then(Value::as_str) == Some(puuid));
+    let (mine, theirs) = if has_me(&one) {
+        (one, two)
+    } else if has_me(&two) {
+        (two, one)
+    } else {
+        return None;
+    };
+    let id = |p: &Value| p.get("championId").and_then(Value::as_i64).filter(|i| *i > 0);
+    let me = mine.iter().find(|p| p.get("puuid").and_then(Value::as_str) == Some(puuid)).and_then(id)?;
+    let allies: Vec<i64> =
+        mine.iter().filter(|p| p.get("puuid").and_then(Value::as_str) != Some(puuid)).filter_map(id).collect();
+    let enemies: Vec<i64> = theirs.iter().filter_map(id).collect();
+    if enemies.is_empty() {
+        return None;
+    }
+    Some(json!({ "mine": me, "allies": allies, "enemies": enemies }))
 }
 
 /// What on a scoreboard row changes the in-game view: items (by slot), level, death, kills/deaths/assists.
@@ -712,7 +888,9 @@ pub fn watch(app: AppHandle) {
             {
                 let state = app.state::<Shared>();
                 let mut s = state.lock().unwrap();
-                if s.phase != phase {
+                // the end-of-game stats are asked for again (a few times) while the end-of-game screen is up
+                let eog_retry = phase == "EndOfGame" && s.phase == phase && s.eog_tries > 0;
+                if s.phase != phase || eog_retry {
                     // The game ended but no review is coming yet (it needs the overlay, and games of 5 minutes or
                     // more): don't leave the in-game panel up as if the game were still on.
                     let ended = s.phase == "InProgress"
@@ -742,13 +920,24 @@ pub fn watch(app: AppHandle) {
                         s = state.lock().unwrap();
                     }
                     if phase == "InProgress" {
+                        s.live_seen = false;
+                        s.loading_sent.clear();
                         s.last_live = None;
                         s.placed = false;
                         s.result = None;
                     }
-                    if phase == "EndOfGame" && mayhem {
+                    if phase != "EndOfGame" {
+                        s.eog_tries = 0;
+                    } else if !eog_retry && mayhem {
+                        s.eog_tries = EOG_TRIES;
+                    }
+                    if phase == "EndOfGame" && s.eog_tries > 0 {
+                        s.eog_tries -= 1;
                         drop(s);
                         let block = c.get("/lol-end-of-game/v1/eog-stats-block");
+                        if block.is_some() {
+                            app.state::<Shared>().lock().unwrap().eog_tries = 0;
+                        }
                         if let Some(b) = block.as_ref() {
                             crate::phone::game_ended(&app, b);
                         }
@@ -760,6 +949,7 @@ pub fn watch(app: AppHandle) {
                             what_mattered(&app, c.clone(), id);
                         }
                         let picks = block.as_ref().map(eog_augments).unwrap_or_default();
+                        crate::ingame::record_final(&app, &picks);
                         if !picks.is_empty() {
                             let js = format!("window.eogPicks && window.eogPicks({})", json!(picks));
                             crate::phone::push(&js);
@@ -784,7 +974,12 @@ pub fn watch(app: AppHandle) {
             let dismissed = app.state::<Shared>().lock().unwrap().dismissed;
             match phase.as_str() {
                 "ChampSelect" if mayhem && !dismissed => champ_select(&app, c),
-                "InProgress" if mayhem && !dismissed => live_game(&app, &game_agent),
+                "InProgress" if mayhem && !dismissed => {
+                    live_game(&app, &game_agent);
+                    if !app.state::<Shared>().lock().unwrap().live_seen {
+                        loading_game(&app, c);
+                    }
+                }
                 _ => {}
             }
             thread::sleep(if phase == "InProgress" && mayhem { POLL_IN_GAME } else { POLL });
@@ -794,6 +989,47 @@ pub fn watch(app: AppHandle) {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn loading_screen_teams_from_the_client_session() {
+        let p = |id: i64, puuid: &str| json!({ "championId": id, "puuid": puuid });
+        let session = json!({ "gameData": {
+            "teamOne": [p(43, "a"), p(147, "b")],
+            "teamTwo": [p(126, "me"), p(3, "c"), p(0, "d")],
+        }});
+        let t = super::loading_teams(&session, "me").unwrap();
+        assert_eq!(t, json!({ "mine": 126, "allies": [3], "enemies": [43, 147] }));
+        assert!(super::loading_teams(&session, "nobody").is_none());
+        assert!(super::loading_teams(&json!({}), "me").is_none());
+    }
+
+    #[test]
+    fn viego_stays_viego_while_possessing() {
+        let tick = |me: &str, foe: &str| {
+            vec![
+                json!({"riotId": "Me#1", "rawChampionName": format!("game_character_displayname_{me}")}),
+                json!({"riotId": "Foe#1", "rawChampionName": format!("game_character_displayname_{foe}")}),
+            ]
+        };
+        let mut st = Steady::default();
+        for t in 1..=60 {
+            st.tick(t as f64, &tick("Viego", "Sylas"));
+        }
+        assert_eq!(st.skills(vec![3, 1, 1, 1], false), vec![3, 1, 1, 1]);
+        for t in 61..=70 {
+            st.tick(t as f64, &tick("Malphite", "Sylas"));
+        }
+        let now = tick("Malphite", "Sylas");
+        assert_eq!(st.champ(&now[0]), "Viego");
+        assert_eq!(st.champ(&now[1]), "Sylas");
+        // possessing: the borrowed abilities' levels don't count; back as Viego, levels never drop (Sylas's stolen R)
+        assert_eq!(st.skills(vec![0, 0, 0, 0], true), vec![3, 1, 1, 1]);
+        assert_eq!(st.skills(vec![3, 2, 1, 0], false), vec![3, 2, 1, 1]);
+        // a new game (clock back to the start) forgets it all
+        st.tick(2.0, &tick("Ornn", "Jinx"));
+        assert_eq!(st.champ(&tick("Ornn", "Jinx")[0]), "Ornn");
+        assert_eq!(st.skills(vec![1, 0, 0, 0], false), vec![1, 0, 0, 0]);
+    }
+
     #[test]
     fn scoreboard_change_is_seen_but_gold_and_time_are_not() {
         let row = |item: i64, level: u64, dead: bool, kills: u64| {
@@ -838,6 +1074,44 @@ mod tests {
         let s = sample_from(600.0, "ORDER", &players, &events, &fit);
         assert_eq!((s.kills, s.levels, s.towers), (3.0, 2.0, 1.0));
         assert!((s.comp - 0.03).abs() < 1e-9);
+    }
+
+    #[test]
+    fn structures_count_from_the_name_or_the_killer() {
+        let players = vec![
+            json!({"team": "ORDER", "riotIdGameName": "Me", "riotId": "Me#NA1", "championName": "Lux"}),
+            json!({"team": "CHAOS", "riotIdGameName": "Them", "riotId": "Them#EUW", "championName": "Jinx"}),
+        ];
+        let ev =
+            |name: &str, killer: &str| json!({"EventName": "TurretKilled", "TurretKilled": name, "KillerName": killer});
+        // by the structure's name
+        assert_eq!(structure_destroyer(&ev("Turret_T2_L_03_A", "Them"), &players), Some("ORDER"));
+        assert_eq!(
+            structure_destroyer(&json!({"EventName": "InhibKilled", "InhibKilled": "Barracks_T1_C1"}), &players),
+            Some("CHAOS")
+        );
+        // a name without a team tag: by the killer, a champion or a minion
+        assert_eq!(structure_destroyer(&ev("Turret_A_01", "Them"), &players), Some("CHAOS"));
+        assert_eq!(structure_destroyer(&ev("Turret_A_01", "Me#NA1"), &players), Some("ORDER"));
+        assert_eq!(structure_destroyer(&ev("Turret_A_01", "Minion_T200L0S12N0034"), &players), Some("CHAOS"));
+        assert_eq!(structure_destroyer(&ev("Turret_A_01", "SRU_Unknown"), &players), None);
+        assert_eq!(structure_destroyer(&json!({"EventName": "ChampionKill", "KillerName": "Me"}), &players), None);
+        let s = sample_from(
+            600.0,
+            "ORDER",
+            &players,
+            &[ev("Turret_A_01", "Them"), ev("Turret_B_02", "Me")],
+            &HashMap::new(),
+        );
+        assert_eq!(s.towers, 0.0);
+        let s = sample_from(
+            600.0,
+            "CHAOS",
+            &players,
+            &[ev("Turret_A_01", "Them"), ev("Turret_T1_C_05_A", "Me")],
+            &HashMap::new(),
+        );
+        assert_eq!(s.towers, 2.0);
     }
 
     #[test]

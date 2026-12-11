@@ -1,7 +1,11 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import DataTable, { type Column, type Row } from "@/components/DataTable";
-import { T, useNames } from "@/components/I18n";
+import { T, useNames, useT } from "@/components/I18n";
+import SubTabs from "@/components/SubTabs";
+import { buzz } from "@/lib/haptics";
+import { setParams } from "@/lib/url-state";
 
 export type Piece = {
   id: number;
@@ -9,13 +13,20 @@ export type Piece = {
   icon: string;
   href: string | null;
 };
+/** How a peak build was found: its players' most common build is already the best ("popular"), the search for this
+ *  stat found it ("search"), or the search for another stat did ("other"). */
+export type PeakFrom = "popular" | "search" | "other";
+export type Peak = { v: number; from: PeakFrom; items: Piece[]; augments: Piece[] };
 export type LeaderRow = {
   champion: string;
   role: string;
   stats: Record<string, number>;
   items: Piece[];
   augments: Piece[];
+  /** Per stat with a search: the champion's peak build and its number (simulator/tools/build_sim_leaderboards.py). */
+  peak: Record<string, Peak>;
 };
+export type LeaderStat = { key: string; tab: string; label: string; peak: boolean };
 export type LeaderChecks = {
   dps: {
     rho: number;
@@ -43,31 +54,53 @@ export function SimLeaderNotes({ checks, patch }: { checks: LeaderChecks; patch:
     .sort((a, b) => Math.abs(b[1].bias) - Math.abs(a[1].bias));
   return (
     <div className="subtab-note sim-boards-note">
+      {/* One line above the table (2026-12-05 site sweep: three paragraphs sat above it); the method, the checks against
+          real games and what is still not fair fold into How it works. */}
       <p>
-        <T ns="sim-analysis">
-          {
-            "Every champion fights with the build its players use most: their most-played items and four most-picked augments. Fights are Mayhem teamfights against enemy teams drawn by how often each champion is picked, so hitting several enemies, range and being fought back all count. Sort by any column."
-          }
-        </T>
-      </p>
-      <p>
-        <T
-          ns="sim-analysis"
-          v={{
-            d: checks.dps.rho.toFixed(2),
-            t: checks.damage_taken.rho.toFixed(2),
-            m: checks.damage_mitigated.rho.toFixed(2),
-          }}
-        >
-          {
-            "Checked against real games (rank correlation, 1 = same order): damage {d} with real damage share, damage taken {t} and damage mitigated {m} with real share of damage taken. Healing, shielding and crowd control have no real number to check against."
-          }
-        </T>
+        <T ns="sim-analysis">{"Peak: each champion's best build the Simulator found for the stat. Most common: its players' most-used build. Both fight the same Mayhem teamfights."}</T>{" "}
+        {patch && (
+          <T ns="sim-analysis" v={{ patch }}>
+            {"Builds from patch {patch}."}
+          </T>
+        )}
       </p>
       <details>
         <summary>
-          <T ns="sim-analysis">{"What is still not fair"}</T>
+          <T ns="sim-analysis">{"How it works"}</T>
         </summary>
+        <p>
+          <T ns="sim-analysis">
+            {
+              "Every champion fights with the build its players use most: their most-played items and four most-picked augments. Fights are Mayhem teamfights against enemy teams drawn by how often each champion is picked, so hitting several enemies, range and being fought back all count. Sort by any column."
+            }
+          </T>
+        </p>
+        <p>
+          <T ns="sim-analysis">
+            {
+              "Peak: the Simulator searches each champion's items and its live Mayhem augments for the build that scores highest on that stat, then fights it on the same fights as the most common build. Gap is how much the peak adds over the most common build: sort by it to find champions whose players leave the most on the table. Peak builds are the Simulator's picks, not tested in real games, and they lean on what the model gets wrong more than real builds do, so the checks against real games use the most common builds. Heals and shields for allies has no search yet, so it shows the most common build only."
+            }
+          </T>
+        </p>
+        <p>
+          <T
+            ns="sim-analysis"
+            v={{
+              d: checks.dps.rho.toFixed(2),
+              t: checks.damage_taken.rho.toFixed(2),
+              m: checks.damage_mitigated.rho.toFixed(2),
+            }}
+          >
+            {
+              "Checked against real games (rank correlation, 1 = same order): damage {d} with real damage share, damage taken {t} and damage mitigated {m} with real share of damage taken. Healing, shielding and crowd control have no real number to check against."
+            }
+          </T>
+        </p>
+        <p>
+          <strong>
+            <T ns="sim-analysis">{"What is still not fair"}</T>
+          </strong>
+        </p>
         <ul>
           {leaning.map(([role, v]) => (
             <li key={role}>
@@ -89,14 +122,118 @@ export function SimLeaderNotes({ checks, patch }: { checks: LeaderChecks; patch:
           </li>
         </ul>
       </details>
-      {patch && (
-        <p className="card-note">
-          <T ns="sim-analysis" v={{ patch }}>
-            {"Builds from patch {patch}."}
-          </T>
-        </p>
-      )}
     </div>
+  );
+}
+
+const pieces = (name: ReturnType<typeof useNames>, ps: Piece[], kind: "items" | "augments") => ({
+  names: ps.map((p) => name(kind, p.id, p.name)).join("|"),
+  icons: ps.map((p) => p.icon).join("|"),
+  hrefs: ps.map((p) => p.href ?? "").join("|"),
+});
+
+/** One stat's peak board: each champion's peak build and number, its most common build's number on the same fights,
+ *  and the gap between them (sortable, Nico 2026-12-06: "allowing champs to be sorted by greatest difference"). */
+export function SimPeakTable({ rows, stat, urlTab }: { rows: LeaderRow[]; stat: LeaderStat; urlTab: string }) {
+  const name = useNames();
+  const sec = stat.key === "cc_seconds";
+  const table: Row[] = rows.flatMap((r) => {
+    const p = r.peak[stat.key];
+    if (!p) return [];
+    const common = r.stats[stat.key] ?? 0;
+    const it = pieces(name, p.items, "items");
+    const au = pieces(name, p.augments, "augments");
+    return [
+      {
+        name: r.champion,
+        role: r.role,
+        sim: p.from === "popular" ? "simulated" : "projected",
+        peak: p.v,
+        common,
+        gap: p.v - common,
+        // A share of nothing has no size: those rows sort last by Gap %.
+        gap_pct: common > 0 ? (p.v - common) / common : null,
+        items: it.names,
+        item_icons: it.icons,
+        item_hrefs: it.hrefs,
+        augments: au.names,
+        aug_icons: au.icons,
+        aug_hrefs: au.hrefs,
+      },
+    ];
+  });
+  const num = sec ? "sec" : "int";
+  return (
+    <DataTable
+      columns={[
+        { key: "name", label: "Champion", format: "champion", simKey: "sim" },
+        { key: "role", label: "Role", format: "text", phone: "hide" },
+        { key: "peak", label: "Peak", format: num, hint: "The best build the Simulator found for this stat, from the champion's live Mayhem augments." },
+        { key: "common", label: "Most common", format: num, phone: "hide", hint: "Its players' most-used build, on the same fights." },
+        { key: "gap", label: "Gap", format: num, hint: "How much the peak build adds over the most common one." },
+        { key: "gap_pct", label: "Gap %", format: "pct", phone: "hide", hint: "The gap as a share of the most common build's number." },
+        { key: "items", label: "Items", format: "items", iconKey: "item_icons", hrefKey: "item_hrefs", sortable: false, phone: "hide" },
+        { key: "augments", label: "Augments", format: "items", iconKey: "aug_icons", hrefKey: "aug_hrefs", sortable: false, phone: "hide" },
+      ]}
+      rows={table}
+      initialSort={{ key: "peak", desc: true }}
+      searchKey="name"
+      searchLabel="Find a champion"
+      urlTab={urlTab}
+    />
+  );
+}
+
+type View = "peak" | "common";
+
+/** The leaderboards: Peak (default) or Most common, then a tab per stat. The view sits in ?builds=common so a link
+ *  opens it; the stat tab in ?tab=. */
+export function SimBoards({ rows, stats }: { rows: LeaderRow[]; stats: LeaderStat[] }) {
+  const t = useT("tables");
+  const [view, setView] = useState<View>("peak");
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get("builds") === "common") setView("common");
+  }, []);
+  const pick = (v: View) => {
+    if (v === view) return;
+    buzz("step");
+    setView(v);
+    // Sort and search belong to the view they were set on; a stat without a peak opens Damage.
+    const tab = new URLSearchParams(location.search).get("tab");
+    const keep = v === "common" || stats.some((s) => s.peak && s.tab === tab);
+    setParams({ builds: v === "common" ? "common" : null, sort: null, q: null, ...(keep ? {} : { tab: null }) });
+    if (!keep) dispatchEvent(new Event("deeparam-tab-url"));
+  };
+  const shown = view === "peak" ? stats.filter((s) => s.peak) : stats;
+  return (
+    <>
+      <div className="seg sim-boards-view" role="group" aria-label={t("Builds")}>
+        {(
+          [
+            ["peak", "Peak"],
+            ["common", "Most common"],
+          ] as [View, string][]
+        ).map(([v, label]) => (
+          <button key={v} type="button" aria-pressed={view === v} onClick={() => pick(v)}>
+            {t(label)}
+          </button>
+        ))}
+      </div>
+      <SubTabs
+        key={view}
+        ns="tables"
+        tabs={shown.map((s, i) => ({
+          id: s.tab,
+          label: s.label,
+          content:
+            view === "peak" ? (
+              <SimPeakTable rows={rows} stat={s} urlTab={i === 0 ? "" : s.tab} />
+            ) : (
+              <SimLeaderTable rows={rows} sort={s.key} urlTab={i === 0 ? "" : s.tab} />
+            ),
+        }))}
+      />
+    </>
   );
 }
 
@@ -104,11 +241,7 @@ export function SimLeaderNotes({ checks, patch }: { checks: LeaderChecks; patch:
  *  one sortable column per stat, first sorted by `sort`. */
 export function SimLeaderTable({ rows, sort, urlTab }: { rows: LeaderRow[]; sort: string; urlTab: string }) {
   const name = useNames();
-  const set = (ps: Piece[], kind: "items" | "augments") => ({
-    names: ps.map((p) => name(kind, p.id, p.name)).join("|"),
-    icons: ps.map((p) => p.icon).join("|"),
-    hrefs: ps.map((p) => p.href ?? "").join("|"),
-  });
+  const set = (ps: Piece[], kind: "items" | "augments") => pieces(name, ps, kind);
   const table: Row[] = rows.map((r) => {
     const it = set(r.items, "items");
     const au = set(r.augments, "augments");

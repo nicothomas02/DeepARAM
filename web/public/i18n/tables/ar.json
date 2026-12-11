@@ -202,5 +202,16 @@
  "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "أسلوب البناء الموصى به لهذا البطل، مع AP أو AD عندما لا يوضح الأسلوب نوع الضرر الذي يسببه غالبًا.",
  "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "تختلف نتائج بناءات هذا البطل كثيرًا لدرجة أن لكل منها صفًا خاصًا. التقدير مبني على الأدوات التي يكملها لاعبو كل بناء.",
  "Share of games with this champion (or build). Amber: fewer than 10,000 games behind it, so its win rate could be off by about 1 point.": "نسبة المباريات مع هذا البطل (أو البناء). الكهرماني: أقل من 10,000 مباراة، لذا قد تنحرف نسبة الفوز بنحو نقطة واحدة.",
- "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "أقل من 10,000 مباراة خلف هذا الصف، لذا قد تنحرف نسبة الفوز بنحو نقطة واحدة."
+ "Fewer than 10,000 games behind this row, so its win rate could be off by about 1 point.": "أقل من 10,000 مباراة خلف هذا الصف، لذا قد تنحرف نسبة الفوز بنحو نقطة واحدة.",
+ "Peak": "الذروة",
+ "Most common": "الأكثر شيوعًا",
+ "Gap": "الفارق",
+ "Gap %": "الفارق %",
+ "The best build the Simulator found for this stat, from the champion's live Mayhem augments.": "أفضل بناء وجده المحاكي لهذه الإحصائية، من تعزيزات Mayhem الحالية للبطل.",
+ "Its players' most-used build, on the same fights.": "البناء الأكثر استخدامًا لدى لاعبيه، في المعارك نفسها.",
+ "How much the peak build adds over the most common one.": "مقدار ما يضيفه بناء الذروة على البناء الأكثر شيوعًا.",
+ "The gap as a share of the most common build's number.": "الفارق كنسبة من رقم البناء الأكثر شيوعًا.",
+ "Builds": "البنيات",
+ "DeepScore rates a pick from 0 to 100 against the rest of its own list: 50 is that list's average, and the letter is its tier (S 70+, A 59+, B 44+, C 32+, D below). Team shapes are compared with each other by how often teams built that way won, and shapes with few games are trusted less.": "يقيّم DeepScore الاختيار من 0 إلى 100 مقارنةً ببقية قائمته: 50 هو متوسط تلك القائمة، والحرف هو مستواه (S 70+، A 59+، B 44+، C 32+، D أقل). تُقارَن أشكال الفرق ببعضها حسب عدد مرات فوز الفرق المبنية بهذه الطريقة، ويُوثَق بالأشكال ذات المباريات القليلة بدرجة أقل.",
+ "DeepScore rates a pick from 0 to 100 against the rest of its own list: 50 is that list's average, and the letter is its tier (S 70+, A 59+, B 44+, C 32+, D below). Here the list is your own picks: it starts from your win rate with each and trusts the ones you've played less.": "يقيّم DeepScore الاختيار من 0 إلى 100 مقارنةً ببقية قائمته: 50 هو متوسط تلك القائمة، والحرف هو مستواه (S 70+، A 59+، B 44+، C 32+، D أقل). هنا القائمة هي اختياراتك أنت: يبدأ من نسبة فوزك بكل منها ويثق أقل بما لعبته مرات أقل."
 }

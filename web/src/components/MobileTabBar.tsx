@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import RowLink from "@/components/RowLink";
 import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useState } from "react";
 import { useT } from "./I18n";
@@ -103,11 +104,13 @@ export default function MobileTabBar({ tabs }: { tabs: Tab[] }) {
         ))}
       </div>
       <nav className="tabbar" aria-label={tr("Sections")} data-hidden={hidden && !open ? "" : undefined}>
+        {/* RowLink: a tab gets its page ready when touched, not on every page view (the Tier List alone was ~105 kB
+            fetched on each phone visit, 2026-12-05). */}
         {primary.map((t) => (
-          <Link key={t.href} href={t.href} data-accent={ACCENT[t.href]} aria-current={isActive(t.href) ? "page" : undefined}>
+          <RowLink key={t.href} href={t.href} data-accent={ACCENT[t.href]} aria-current={isActive(t.href) ? "page" : undefined}>
             <Icon name={t.href} />
             <span>{tr(SHORT[t.href] ?? t.label)}</span>
-          </Link>
+          </RowLink>
         ))}
         <button
           type="button"

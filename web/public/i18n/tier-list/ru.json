@@ -122,5 +122,15 @@
  "Draw Your Sword makes a ranged champion count as melee.": "«Меч к бою» делает чемпиона дальнего боя чемпионом ближнего боя.",
  "Fun builds": "Весёлые сборки",
  "Amber": "Янтарный",
- "pick rate: fewer than 10,000 games behind the row, so its win rate could be off by about 1 point.": "процент выбора: за строкой меньше 10 000 игр, поэтому процент побед может отличаться примерно на 1 пункт."
+ "pick rate: fewer than 10,000 games behind the row, so its win rate could be off by about 1 point.": "процент выбора: за строкой меньше 10 000 игр, поэтому процент побед может отличаться примерно на 1 пункт.",
+ "{n} games": "Игр: {n}",
+ "Team shapes": "Составы команд",
+ "None: {tag}": "Нет: {tag}",
+ "Frontline": "Передняя линия",
+ "Frontline ×1": "Передняя линия ×1",
+ "Frontline ×2+": "Передняя линия ×2+",
+ "Teams like this won {p}%": "Такие команды выиграли {p}%",
+ "Teams like this won {p}% (± {r} points, 95% range) of {n} games": "Такие команды выиграли {p}% (± {r} п., диапазон 95%) из {n} игр",
+ "From {n} whole teams in real games. Teams built like this won this often; that doesn't mean the shape is why. Shapes with fewer than {min} games are left out.": "По {n} полным командам в реальных играх. Команды такого состава выигрывали с такой частотой; это не значит, что дело в составе. Составы с менее чем {min} играми не показаны.",
+ "Each augment's DeepScore compares it with the others of its rarity.": "DeepScore каждого усиления сравнивает его с другими той же редкости."
 }

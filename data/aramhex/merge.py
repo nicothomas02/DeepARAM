@@ -5,7 +5,8 @@ Nico, 2026-11-21: base the site's data on AramHex; 101 only fills what AramHex d
 steps (fetch_cn.py, builds.py, history.py, data/stats/games.py, data/fill/build_estimates.py) and after fetch.py.
 It is idempotent: running it twice changes nothing.
 
-What it replaces, for every patch AramHex has (the live one only when AramHex already has it):
+What it replaces, for every patch AramHex has (the live one only when AramHex already has it; before that, a new patch's
+first days carry AramHex's latest patch over: carry_patch, Nico 2026-12-10):
   data/cn/history/by_patch.csv + .json   champion win rate and pick rate (101 keeps its rank, damage share, KP, time dead)
   data/stats/games.json                   real matches per patch (estimated: false)
 And on the live patch:
@@ -147,6 +148,14 @@ def stale_days(live):
 
 
 STALE_DAYS = 2
+
+
+def carry_patch(live):
+    """AramHex's latest patch before the live one, with its champion tables (None when it has none)."""
+    if not live:
+        return None
+    earlier = [p for p in ah.patches() if vkey(p) < vkey(live) and ah.has(p, "heroes")]
+    return max(earlier, key=vkey) if earlier else None
 
 
 def vkey(p):
@@ -451,7 +460,7 @@ def merge_builds(check, live):
         it = b.setdefault("items", {})
         if it.get("starting"):
             pool_starts(it["starting"], g_all, cid, starts_hist)
-            by_aug = mark_augment_starts(it["starting"], {r["id"]: r for r in (b.get("augments") or {}).get("all", [])}, a_starts)
+            by_aug = mark_augment_starts(it["starting"], {r["id"]: r for r in (b.get("augments") or {}).get("all", []) if "games" in r}, a_starts)
             it.pop("augment_starts", None)
             if by_aug:
                 b["augment_starts"] = by_aug
@@ -614,6 +623,19 @@ def main():
         nb = merge_builds(a.check, live)
         merge_spells(a.check, live)
         print(f"live patch {live}: AramHex builds for {nb} champions")
+    elif (prev := carry_patch(live)):
+        # A new patch's first days, before AramHex publishes it: the snapshot is a whole patch behind, so it is handled
+        # like a stale one (champion win and pick rates stay on 101's current numbers) and the augment, item, boots,
+        # core and spell tables carry over from AramHex's latest patch, marked by aramhex_patch. Keeping 101's
+        # first-day tables instead cut the lists to 101's top rows (16.24 day one: Malphite's items 97 -> 9) and moved
+        # 33 build tests (2026-12-10). Augments new on the live patch (16.24: King Me, Surge Field) join the lists when
+        # AramHex publishes it: a row without real games would turn real-games DeepScore off for the whole champion.
+        print(f"live patch {live}: AramHex doesn't have it yet, its tables carry over from {prev} "
+              f"(champion win/pick rates stay on 101)")
+        merge_live_augments(a.check, prev)
+        nb = merge_builds(a.check, prev)
+        merge_spells(a.check, prev)
+        print(f"live patch {live}: AramHex {prev} builds for {nb} champions")
     else:
         nf = merge_first_days(a.check, live)
         print(f"live patch {live}: AramHex doesn't have it yet, the live tables stay on 101 "

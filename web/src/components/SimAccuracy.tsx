@@ -20,6 +20,9 @@ export type AccuracyPoint = {
     clear_pairs: number;
     error_points: number;
     site_score_direction_agreement: number | null;
+    // How often real win rates order the same pairs the same way in an independent sample (earlier patches): the most
+    // any predictor could score (simulator/tools/reproducibility.py, Nico 2026-12-05).
+    reachable?: { direction_agreement: number | null; clear_pairs: number } | null;
   } | null;
 };
 
@@ -178,7 +181,7 @@ export default function SimAccuracy({ points, disagreements, ready }: { points: 
         <h2><T ns="account">Simulator accuracy</T></h2>
         <p className="acct-hint">
           <T ns="account">
-            {"Each week the simulator plays every champion's most-played real build and is compared with real games. Rank agreement: how close the simulated damage order is to the real damage share order (1 = the same). Share error: the role-adjusted fit's average miss, in points of team damage share. Win-gap calls: on pairs of a champion's own items or augments whose real win-rate gap is clear, how often the simulator (through the shared calibration, on champions it was not fitted on) picks the better one; the current site score is in brackets. A move can come from a simulator change or from new real data."}
+            {"Each week the simulator plays every champion's most-played real build and is compared with real games. Rank agreement: how close the simulated damage order is to the real damage share order (1 = the same). Share error: the role-adjusted fit's average miss, in points of team damage share. Win-gap calls: on pairs of a champion's own items or augments whose real win-rate gap is clear, how often the simulator (through the shared calibration, on champions it was not fitted on) picks the better one; the current site score is in brackets, and after 'of' the most any predictor could reach (how often real win rates agree with themselves in earlier patches). A move can come from a simulator change or from new real data."}
           </T>
         </p>
         <div className="research-table-wrap">
@@ -209,6 +212,7 @@ export default function SimAccuracy({ points, disagreements, ready }: { points: 
                       {p.win_gap?.direction_agreement == null ? "–" : `${Math.round(100 * p.win_gap.direction_agreement)}%`}
                       <Delta now={p.win_gap?.direction_agreement ?? null} before={prev?.win_gap?.direction_agreement} />
                       {p.win_gap?.site_score_direction_agreement != null && <small> ({Math.round(100 * p.win_gap.site_score_direction_agreement)}%)</small>}
+                      {p.win_gap?.reachable?.direction_agreement != null && <small> <T ns="account">of</T> {Math.round(100 * p.win_gap.reachable.direction_agreement)}%</small>}
                     </td>
                   </tr>
                 );

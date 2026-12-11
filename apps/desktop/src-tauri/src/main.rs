@@ -1,6 +1,8 @@
 // DeepARAM for desktop: the live site in a native window, with a tray menu and patch notifications.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod anvil;
+mod anvilbar;
 #[cfg(feature = "owner")]
 mod archive;
 mod augscan;
@@ -10,16 +12,19 @@ mod hud;
 mod ingame;
 #[cfg(feature = "owner")]
 mod phone;
+#[cfg(feature = "owner")]
+mod practice;
 mod procs;
 // Public build: empty stand-ins, so the owner-only code above isn't compiled in.
 #[cfg(not(feature = "owner"))]
 mod owner_off;
 #[cfg(not(feature = "owner"))]
-pub(crate) use owner_off::{archive, phone, replay};
+pub(crate) use owner_off::{archive, phone, practice, replay};
 #[cfg(feature = "owner")]
 mod replay;
 mod review;
 mod sharing;
+mod tooltip;
 mod updater;
 
 use std::{fs, path::PathBuf, sync::Mutex, thread, time::Duration};
@@ -49,6 +54,9 @@ const PAGE_SCRIPT: &str = r#"
   if (!/(^|\.)deeparam\.com$/.test(location.hostname)) return;
   // set before the page draws, so site-only parts (Get the app) never flash in the app; the script can run before
   // <html> exists, so it waits for it (and sets it again once the page is ready, below)
+  try { localStorage.setItem("deeparam-app", "DESKTOP_PLATFORM"); } catch {}
+  // the download page is the website's: the app goes home instead
+  if (/^\/download(\/|$)/.test(location.pathname)) { location.replace("/"); return; }
   const markApp = () => { if (document.documentElement) document.documentElement.dataset.app = "DESKTOP_PLATFORM"; return !!document.documentElement; };
   if (!markApp()) new MutationObserver((_, o) => { if (markApp()) o.disconnect(); }).observe(document, { childList: true });
   const SECTIONS = ["/", "/tier-list", "/simulator", "/patches", "/pbe", "/champions", "/kitchen"];
@@ -100,8 +108,13 @@ const PAGE_SCRIPT: &str = r#"
       });
     }
   });
+  // React can redraw <html> (a page that didn't match its server copy), which drops the mark: put it back
+  new MutationObserver(() => { if (document.documentElement && !document.documentElement.dataset.app) markApp(); })
+    .observe(document, { childList: true });
   ready(() => {
-    document.documentElement.dataset.app = "DESKTOP_PLATFORM";
+    markApp();
+    new MutationObserver(() => { if (!document.documentElement.dataset.app) markApp(); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-app"] });
     const bar = pill("You're offline. Pages you've already opened still work.");
     const sync = () => navigator.onLine ? bar.remove() : document.body.appendChild(bar);
     addEventListener("online", sync);
@@ -335,8 +348,18 @@ fn main_window(app: &AppHandle) -> Option<WebviewWindow> {
     app.get_webview_window("main")
 }
 
+/// The main window, built again (hidden) if the companion let it go for the game.
+fn main_or_new(app: &AppHandle) -> Option<WebviewWindow> {
+    main_window(app).or_else(|| build_window(app, true).ok())
+}
+
+/// Whether the companion may close the main window instead of hiding it: only with a tray to keep DeepARAM running.
+pub(crate) fn can_free_main() -> bool {
+    has_tray()
+}
+
 fn show(app: &AppHandle) {
-    if let Some(win) = main_window(app) {
+    if let Some(win) = main_or_new(app) {
         let _ = win.unminimize();
         let _ = win.show();
         let _ = win.set_focus();
@@ -371,7 +394,7 @@ fn show_one(app: &AppHandle) {
 }
 
 fn go(app: &AppHandle, path: &str) {
-    if let (Some(win), Ok(url)) = (main_window(app), Url::parse(&format!("{SITE}{path}"))) {
+    if let (Some(win), Ok(url)) = (main_or_new(app), Url::parse(&format!("{SITE}{path}"))) {
         let _ = win.navigate(url);
     }
     show(app);
@@ -687,6 +710,7 @@ fn main() {
             replay::replay_history,
             replay::replay_history_part,
             phone::companion_prefs,
+            practice::practice_drills,
             sharing::offers_choice
         ])
         // Must come first: a second launch focuses the running app instead of opening another.
@@ -716,6 +740,8 @@ fn main() {
             let hidden = std::env::args().any(|a| a == HIDDEN_ARG);
             build_window(&handle, hidden)?;
             build_tray(&handle)?;
+            // the background screen reader starts with the app, not from a startup shortcut of its own
+            procs::start_reader();
             ingame::watch(handle.clone());
             companion::watch(handle.clone());
             sharing::watch(handle.clone());
@@ -760,8 +786,17 @@ fn main() {
                 }
             }
         })
-        .run(tauri::generate_context!())
-        .expect("failed to start DeepARAM");
+        .build(tauri::generate_context!())
+        .expect("failed to start DeepARAM")
+        .run(|_, event| {
+            // The companion closes the main window for the game (its page costs ~100 MB hidden); with no window left
+            // after the game, DeepARAM stays in the tray. Quit from the tray (an exit with a code) still quits.
+            if let tauri::RunEvent::ExitRequested { code: None, api, .. } = event {
+                if has_tray() {
+                    api.prevent_exit();
+                }
+            }
+        });
 }
 
 #[cfg(test)]

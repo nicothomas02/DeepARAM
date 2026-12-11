@@ -46,9 +46,10 @@
     <section>
       <div class="row-head">
         <h2>Items</h2>
-        <span class="muted small">Click a slot to empty it</span>
+        <span class="muted small mouse-only">Click a slot to empty it</span><span class="muted small touch-only">Tap a slot to empty it</span>
       </div>
       <div id="item-slots" class="slots"></div>
+      <input type="search" class="picker-search" data-for="item-picker" placeholder="Find an item" aria-label="Find an item">
       <div id="item-picker" class="picker"></div>
     </section>
 
@@ -58,6 +59,7 @@
         <span class="muted small">Up to 4</span>
       </div>
       <div id="aug-slots" class="slots"></div>
+      <input type="search" class="picker-search" data-for="aug-picker" placeholder="Find an augment" aria-label="Find an augment">
       <div id="aug-picker" class="picker"></div>
     </section>
 
@@ -90,6 +92,7 @@
   </main>
 
   <script src="../i18n.js"></script>
+  <script src="../picker.js"></script>
   <script src="data.js"></script>
   <script src="calc.js"></script>
   <script src="app.js"></script>

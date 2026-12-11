@@ -94,7 +94,10 @@ main { padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap:
 .hero { width: 100%; border-radius: var(--r); display: block; aspect-ratio: 900 / 323; object-fit: cover; background: #1b1630; }
 .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
 .grid.tight { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
-.facts { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+/* Two or three tiles a row even on a folded phone (2026-12-05: at 150px they stacked into one 650px column). */
+.facts { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+/* Timeline dates stay on one line ("2025-10", not "2025-|10"). */
+#story .chip { white-space: nowrap; flex: none; }
 .fact .value { font: 600 1.6rem/1.1 var(--display); letter-spacing: -0.02em; display: block; margin-top: 0.25rem; }
 .row { display: flex; gap: 0.8rem; align-items: center; }
 .icon { width: 44px; height: 44px; border-radius: 10px; background: #14161c; flex: none; object-fit: cover; }
@@ -192,3 +195,24 @@ tbody tr:hover, .build-row:hover, .aug-row:hover, .ability:hover { background: v
 @media (pointer: coarse) { input, select, textarea { font-size: max(16px, 1em); } }
 .segmented::-webkit-scrollbar { display: none; }
 .nav > * { min-width: 0; }
+
+/* The tab row on phones fades at the edge that has more tabs, so a cut-off tab ("Augment s") reads as "scroll for
+   more", like the site's own tab rows (round 3 sweep, 2026-12-07). Scroll-driven: no fade when the row fits or the
+   browser can't. */
+@property --fade-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fade-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes seg-fade {
+  from { --fade-l: 0px; --fade-r: 28px; }
+  8% { --fade-l: 28px; }
+  92% { --fade-r: 28px; }
+  to { --fade-l: 28px; --fade-r: 0px; }
+}
+@supports (animation-timeline: scroll()) {
+  @media (max-width: 700px) {
+    .segmented {
+      mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
+      animation: seg-fade linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+}

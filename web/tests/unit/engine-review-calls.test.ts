@@ -139,14 +139,22 @@ describe("Double Tap's item only where the simulator says it pays (converterTimi
     }
   }, 300_000);
 
-  it("where it pays, the item waits for the slot the simulator gives (Jhin: Blade of the Ruined King from his 4th item)", async () => {
+  it("where it pays, the item waits for the slot the simulator gives (Blade of the Ruined King from a later slot)", async () => {
     const { k } = await get();
     const botrk = item(k, "Blade of The Ruined King");
-    const row = E.CONVERTER_TIMING["2010"].jhin[String(botrk)];
-    expect(row.slot).toBe(4);
-    const { out } = await path("Jhin", ["Double Tap"]);
-    // bought from that slot on, never before it
-    expect(legs(out, k).indexOf(botrk)).toBeGreaterThanOrEqual(row.slot! - 1);
+    // every champion whose row clears the bar from a later slot (the 2026-12-06 rerun: Urgot from his 4th item, Gnar
+    // from his 2nd; Jhin's moved to his 1st when Tear items began stacking Mana Charge)
+    const late = Object.entries(E.CONVERTER_TIMING["2010"]).filter(([, rows]) => {
+      const r = rows[String(botrk)];
+      return r?.slot != null && r.slot >= 2 && r.gain !== null && r.gain >= E.simGainBar(r.se);
+    });
+    expect(late.length).toBeGreaterThan(0);
+    for (const [ck, rows] of late) {
+      const { out } = await path(ck[0].toUpperCase() + ck.slice(1), ["Double Tap"]);
+      const at = legs(out, k).indexOf(botrk);
+      // bought from that slot on, never before it
+      if (at >= 0) expect(at, ck).toBeGreaterThanOrEqual(rows[String(botrk)].slot! - 1);
+    }
   }, 120_000);
 
   it("no Runaan's on Ezreal or Miss Fortune: the simulator's kit is short of their real damage, so its gain doesn't count (simKitShort, Nico 2026-11-29)", async () => {
@@ -160,11 +168,13 @@ describe("Double Tap's item only where the simulator says it pays (converterTimi
     expect(E.SIM_KIT_SHORT.has("ashe")).toBe(false);
   }, 120_000);
 
-  it("simKitShort is a switch: off, Ezreal gets Runaan's 2nd again", async () => {
+  it("simKitShort is a switch: off, Ezreal gets Runaan's again from the simulator's slot", async () => {
     const { k } = await get();
+    const runaan = item(k, "Runaan's Hurricane");
+    const row = E.CONVERTER_TIMING["2010"].ezreal[String(runaan)];
     // pairFdr off too: Double Tap's holders buy Runaan's earlier at early z 2.3, under the false-discovery bar
     E.RULES.simKitShort.on = false; E.RULES.pairFdr.on = false;
-    try { expect(legs((await path("Ezreal", ["Double Tap"])).out, k).indexOf(item(k, "Runaan's Hurricane"))).toBe(1); } finally { E.RULES.simKitShort.on = true; E.RULES.pairFdr.on = true; }
+    try { expect(legs((await path("Ezreal", ["Double Tap"])).out, k).indexOf(runaan)).toBe(row.slot! - 1); } finally { E.RULES.simKitShort.on = true; E.RULES.pairFdr.on = true; }
   }, 120_000);
 
   it("every listed item the table says doesn't pay stays out of the path on every champion", async () => {
@@ -247,13 +257,25 @@ describe("near-tied cards: the tie-break picks Take, synergy you hold first (tie
   });
 
   it("is a switch: off, Take stays the highest score and potential breaks the tie", () => {
-    E.RULES.tieBreakTake.on = false;
+    E.RULES.tieBreakTake.on = false; E.RULES.tieHeldOnly.on = false;
     try {
       expect(E.rerollAdvice(picks, ranked, offered, [900], { champ: "Ashe" })!.tie).toBeUndefined();
       expect(E.tieBreak(picks, "Ashe", [200, 201], ranked)?.id).toBe(200);
     } finally {
-      E.RULES.tieBreakTake.on = true;
+      E.RULES.tieBreakTake.on = true; E.RULES.tieHeldOnly.on = true;
     }
+  });
+
+  // tieHeldOnly (Nico 2026-12-07, Kalista: Take on Kill Secured 59 over Veil of Warding 62 and Deft 60 by combo potential)
+  it("only a held pair moves Take: more combo potential alone leaves it on the higher score (tieHeldOnly)", () => {
+    const none = E.rankAugments(picks, "Ashe", []);
+    const off = [200, 201, 207].map((id) => none.find((a) => a.id === id)!);
+    expect(none.find((a) => a.id === 200)!.potential).toBeGreaterThan(0.05);
+    expect(E.tieBreak(picks, "Ashe", [201, 200], none)).toBeNull();
+    const rr = E.rerollAdvice(picks, none, off, [], { champ: "Ashe" })!;
+    expect(rr.best).toBe(off.reduce((a, b) => (b.score > a.score ? b : a)).id);
+    expect(rr.tie).toBeUndefined();
+    expect(rr.cards?.[rr.best]).toBe("take");
   });
 });
 
@@ -326,6 +348,14 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
     // item decision the open was tested at
     const annie = ((await feed(overlayGET)) as { champions: OverlayChamp[] }).champions.find((c) => c.id === "Annie")!;
     const cardLiandrys = (annie.full ?? []).some((x) => E.itemId(x.icon) % 100000 === 6653);
+    // since 16.24's first day her core itself has Liandry's (Malignance, Sorcerer's Shoes, Liandry's, Shadowflame):
+    // there the augment's Rite of Ruin takes its place
+    const coreLiandrys = (annie.items ?? []).some((x) => E.itemId(x.icon) % 100000 === 6653);
+    if (coreLiandrys) {
+      expect(names).not.toContain("Liandry's Torment");
+      expect(out.why[at] ?? "").toContain("Jeweled Gauntlet:");
+      return;
+    }
     // with the augment a Liandry's never stays on the path as her 2nd item; when Rite of Ruin is on it, it is her card's own item
     if (cardLiandrys) expect(names.indexOf("Liandry's Torment")).toBeGreaterThan(1);
     else expect(names).not.toContain("Liandry's Torment");
@@ -352,8 +382,9 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
 
   it("every entry is an item the champion's players don't build, at a 2nd-5th item decision", () => {
     for (const champs of Object.values(E.AUGMENT_OPENS)) for (const o of Object.values(champs)) {
-      // 2nd-4th from opens_rule.py; one slot later each time an item the path buys anyway beats it (recheck_opens.py)
-      expect([2, 3, 4, 5]).toContain(o.slot);
+      // 2nd-4th from opens_rule.py; one slot later each time an item the path buys anyway beats it (recheck_opens.py);
+      // Nico's own calls may sit in the 6th (Enchanting Butterflies: Yuumi's Mikael's for Shurelya's, 2026-12-07)
+      expect((o as { nico?: boolean }).nico ? [2, 3, 4, 5, 6] : [2, 3, 4, 5]).toContain(o.slot);
       // simNoise: past the 1% floor (and twice its seed noise, checked in recheck_opens.py)
       expect(o.gain).toBeGreaterThanOrEqual(E.SIM_GAIN_FLOOR);
     }
@@ -448,12 +479,13 @@ describe("a thin card doesn't win a near-tie on 'fewer players' alone (thinTie, 
   });
   it("a gap inside the band at the best card's precision still goes to the rarer card", () => {
     const p = mk(0.055), ranked = E.rankAugments(p, "Ashe", []);
-    expect(E.tieBreak(p, "Ashe", [300, 301], ranked)).toEqual({ id: 301, why: "fewer players take it" });
+    E.RULES.tieHeldOnly.on = false;
+    try { expect(E.tieBreak(p, "Ashe", [300, 301], ranked)).toEqual({ id: 301, why: "fewer players take it" }); } finally { E.RULES.tieHeldOnly.on = true; }
   });
   it("is a switch", () => {
     const p = mk(0.04), ranked = E.rankAugments(p, "Ashe", []);
-    E.RULES.thinTie.on = false;
-    try { expect(E.tieBreak(p, "Ashe", [300, 301], ranked)?.id).toBe(301); } finally { E.RULES.thinTie.on = true; }
+    E.RULES.thinTie.on = false; E.RULES.tieHeldOnly.on = false;
+    try { expect(E.tieBreak(p, "Ashe", [300, 301], ranked)?.id).toBe(301); } finally { E.RULES.thinTie.on = true; E.RULES.tieHeldOnly.on = true; }
   });
 });
 

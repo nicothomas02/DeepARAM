@@ -57,14 +57,16 @@ NAME.update({k: v["name"] for k, v in SHARDS.items()})
 
 
 def item_styles(ro):
-    """As web/src/lib/champion-page.ts buildStyles(): an item's damage styles, plus tank and enchanter."""
+    """As web/src/lib/champion-page.ts labelStyles(): an item's damage styles, plus tank and enchanter. An AP item with
+    some health (ap_tank: Liandry's, Riftmaker, Rylai's, Bloodletter's) is AP, not tank (Nico 2026-12-06: Yunara's
+    tank playstyle held one tank item, Titanic Hydra; the rest were AP)."""
     r, out = set(ro or []), []
     if "crit" in r: out.append("crit")
     if r & {"onhit", "ap_onhit"}: out.append("onhit")
     if "lethality" in r: out.append("lethality")
     if r & {"ap", "ap_onhit", "ap_tank"}: out.append("ap")
     if r & {"ad", "ability_ad", "bruiser"} and not r & {"crit", "lethality", "onhit"}: out.append("fighter")
-    if r & {"tank", "ap_tank"}: out.append("tank")
+    if "tank" in r: out.append("tank")
     if "support" in r: out.append("enchanter")
     return out
 
@@ -181,10 +183,10 @@ class Champ:
     def ref(self, items, augs, extra=()):
         return self.R.many(self.search_jobs(items, augs, extra))
 
-    def fill_augs(self, items, fixed, ref, extra=()):
+    def fill_augs(self, items, fixed, ref, extra=(), exclude=()):
         augs = list(fixed)
         while len(augs) < 4:
-            cands = [a for a in self.pool if a not in augs]
+            cands = [a for a in self.pool if a not in augs and a not in exclude]
             sc = self.search_score([(items, augs + [a], extra) for a in cands], ref)
             best = max((s, a) for s, a in zip(sc, cands) if s is not None)
             augs.append(best[1])
@@ -327,6 +329,7 @@ def main():
     ap.add_argument("--styles", default="", help="comma list of build styles (ap, onhit, crit, lethality, fighter, tank, enchanter): each gets its best style-locked build")
     ap.add_argument("--items-only", action="store_true", help="also the unconstrained off-meta item search")
     ap.add_argument("--no-screen", action="store_true", help="no automatic theme screen when --themes is empty")
+    ap.add_argument("--theme-common", type=int, default=MAX_COMMON, help="commonly built items a theme build may keep (5: any; combo playstyles)")
     ap.add_argument("--auto", type=int, default=3, help="best screened single themes to keep")
     ap.add_argument("--out", default=os.path.join(ROOT, "research/fun-builds/out"))
     ap.add_argument("--procs", type=int, default=os.cpu_count() or 4)
@@ -348,12 +351,17 @@ def main():
         themes = [[x] for x in top] + [[top[i], top[j]] for i in range(len(top)) for j in range(i + 1, len(top))]
     if a.items_only: themes.append([])  # no theme: off-meta items only (the simulator's raw favourite; see README)
     for th in themes:
-        items = C.item_search(th, ref)
+        items = C.item_search(th, ref, max_common=a.theme_common)
         augs, anv = C.perfect(items, th, ref)
-        items = C.item_search(augs, ref)  # re-search items with the full augment set
+        items = C.item_search(augs, ref, max_common=a.theme_common)  # re-search items with the full augment set
         anv = C.fill_anvils(items, augs, ref)
         label = "+".join(th) or "items-only"
         builds[f"fun:{label}"] = (items, augs, anv)
+        if len(th) == 2:
+            # Risk of a combo: the same items when only one of the pair shows up (the other slot gets the best fill).
+            for keep in th:
+                part = C.fill_augs(items, [x for x in augs if x not in th or x == keep], ref, exclude=th)
+                builds[f"only:{keep}|{label}"] = (items, part, anv)
         print(f"  {label}: {items} {augs} {anv}", file=sys.stderr, flush=True)
     for st in [x for x in a.styles.split(",") if x]:
         items = C.item_search([], ref, max_common=5, style=st)          # augment-free style core
@@ -381,6 +389,7 @@ def main():
     # what each fun build's theme augments add: the same items with them swapped for the usual build's best fill
     theme_adds = {}
     for name, (items, augs, anv) in builds.items():
+        if name.startswith("only:"): continue
         th = [x for x in augs if x in (name.split(":", 1)[1].split("+") if ":" in name else [])]
         if not th: continue
         base_augs = [x for x in augs if x not in th]

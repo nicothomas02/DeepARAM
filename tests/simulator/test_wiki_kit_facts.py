@@ -303,11 +303,12 @@ def test_wall_stuns_need_a_wall_behind(run_sim, tmp_path):
 
 def test_next_attacks_buff_ends_after_its_attacks(run_sim, tmp_path):
     """Bladework's attack speed is for Fiora's next two attacks: those two attack timers are short, the third is back
-    to normal (each attack's timer is set with the attack speed it starts with, as in League)."""
+    to normal (each attack's timer is set with the attack speed it starts with, as in League). On the training dummy,
+    so a target running away (flee_hp) doesn't stretch the gaps."""
     import json
     trace = tmp_path / "fiora.json"
-    run_sim("mayhem_sim", ["--champ", "Fiora", "--items", "botrk,atmas", "--set", "team_size=1", "--trials", "1",
-                           "--seed", "2", "--trace", trace], check=True)
+    run_sim("mayhem_sim", ["--champ", "Fiora", "--items", "botrk,atmas", "--set", "team_size=1,ally_damage=0,fixed_target=1",
+                           "--trials", "1", "--seed", "2", "--trace", trace], check=True)
     ev = json.loads(trace.read_text())["events"]
     attacks = [e["t"] for e in ev if e["k"] == "attack"]
     e_cast = next(e["t"] for e in ev if e["k"] == "cast" and e.get("s") == "E")

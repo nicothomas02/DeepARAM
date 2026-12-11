@@ -272,7 +272,8 @@
    "hit_mults": {
     "ActiveDamageThatCanCrit": 0.1
    },
-   "why": "Burst Fire replaces her attacks: the attack already counts, Q only adds its small extra over an attack",
+   "cast_every_attacks": 2,
+   "why": "Burst Fire replaces her attacks: the attack already counts, Q only adds its small extra over an attack; every other attack is a Q cast with her passive attacks woven between, and the cast arms cast-armed augments for the next attack (Nico in game 2026-12-04: The Boom and the Bass goes off on Q for the passive attacks woven between)",
    "crits": true
   },
   "W": {
@@ -306,7 +307,13 @@
    "as_cd_max": 0.6667,
    "can_crit": true,
    "applies_onhit": true,
-   "why": "Steel Tempest: cooldown 4 s cut 1% per 1.67% bonus attack speed, to 67% at 111.1% (bin Yone's QAttackSpeedCD 0.6 / 0.667), not by ability haste; its AD part can crit and it applies on-hit (League wiki)"
+   "why": "Steel Tempest: cooldown 4 s cut 1% per 1.67% bonus attack speed, to 67% at 111.1% (bin Yone's QAttackSpeedCD 0.6 / 0.667), not by ability haste; its AD part can crit and it applies on-hit (League wiki); only the third cast (Q3, the tornado: YasuoQ3Wrapper) knocks up, so its knock-up comes every third cast (cc_every); a crit multiplies only the AD part, not BaseDamage (TotalDamageCrit = BaseDamage + AD x crit damage)",
+   "cc_every": 3,
+   "no_crit": "BaseDamage"
+  },
+  "R": {
+   "needs_airborne": true,
+   "why": "Last Breath can only be cast on an airborne enemy (League wiki; RCastSearchRadius looks for knocked-up targets): here the target must be knocked up by his own Q3 (allies' knock-ups aren't tracked)"
   }
  },
  "Jinx": {
@@ -445,10 +452,16 @@
   },
   "R": {
    "lock": 3,
-   "why": "Requiem channels for 3 seconds; Requiem hits every living enemy champion regardless of distance; about 4 of 5 are alive when it lands",
    "hit_mults": {
     "TotalDamage": 4
-   }
+   },
+   "geometry": {
+    "shape": "single",
+    "range": 50000,
+    "radius": 0,
+    "on_self": false
+   },
+   "why": "Requiem channels for 3 seconds; Requiem hits every living enemy champion regardless of distance; about 4 of 5 are alive when it lands. Counted as one hit on the main target worth 4 (hit_mults), not also as an area around Karthus, which hit each enemy within 1000 for all 4"
   },
   "E": {
    "geometry": {
@@ -896,7 +909,56 @@
   "W": {
    "attack_reset": false,
    "cast_time": 0,
-   "why": "Hammer W (Lightning Field) is an instant damage aura; the attack reset belongs to cannon W (Hyper Charge)"
+   "why": "Hammer W (Lightning Field) is an instant damage aura; the attack reset belongs to cannon W (Hyper Charge); Cannon Form swaps in Hyper Charge (the variant) while Jayce is in Cannon Form (kit_passives form_swap)",
+   "variants": [
+    {
+     "spell": "Characters/Jayce/Spells/JayceHyperChargeAbility/JayceHyperCharge",
+     "hits": [],
+     "attack_reset": true,
+     "cast_time": 0,
+     "buff": {
+      "duration": "Duration",
+      "as": 3.6,
+      "attacks": 3,
+      "attack_mult": 1.1
+     },
+     "why": "Cannon Form Hyper Charge (JayceHyperCharge): the next 3 attacks (NumAttacks) at +360% attack speed (PercentIncreasedAS, so the cap) for up to 3.6 s, each 110% of AD at rank 6 (DamagePerc); resets the attack"
+    }
+   ]
+  },
+  "Q": {
+   "variants": [
+    {
+     "spell": "Characters/Jayce/Spells/JayceShockBlastAbility/JayceShockBlast",
+     "hits": [
+      {
+       "type": "physical",
+       "calc": "Damage",
+       "scaling": {
+        "const": 342.0,
+        "bonus_ad": 1.56
+       },
+       "target": "flat"
+      }
+     ],
+     "why": "Cannon Form Shock Blast (JayceShockBlast): 285 + 130% bonus AD physical at rank 6 (his basic abilities have six) (BaseDamage, ADRatio); through Acceleration Gate it deals 40% more (EmpowerMultiplier 1.4), and the gate (16 s, JayceAccelerationGate cooldown) is up for every other Shock Blast (8 s), so x1.2 on each"
+    }
+   ],
+   "why": "Cannon Form swaps in Shock Blast (the variant) while Jayce is in Cannon Form (kit_passives form_swap)"
+  },
+  "E": {
+   "variants": [
+    {
+     "spell": "Characters/Jayce/Spells/JayceAccelerationGateAbility/JayceAccelerationGate",
+     "hits": [],
+     "buff": {
+      "duration": "HasteDuration",
+      "ms_pct": "MovementSpeed"
+     },
+     "why": "Cannon Form Acceleration Gate (JayceAccelerationGate): 60% move speed for 3 s at rank 6 (MovementSpeed, HasteDuration); its Shock Blast boost is on the Shock Blast variant"
+    }
+   ],
+   "why": "Cannon Form swaps in Acceleration Gate (the variant) while Jayce is in Cannon Form (kit_passives form_swap)"
   }
  },
  "Kassadin": {
@@ -1165,7 +1227,29 @@
  "Yorick": {
   "Q": {
    "attack_reset": true,
-   "why": "resets the basic attack timer; Last Rites heals 8% of missing Health at rank 5 in Mayhem (spell value MissingHealthRatio, Kiwi override) plus 8 to 68 by level (League wiki; the flat part is left out)"
+   "why": "resets the basic attack timer; Last Rites heals 8% of missing Health at rank 5 in Mayhem (spell value MissingHealthRatio, Kiwi override) plus 8 to 68 by level (League wiki; the flat part is left out); Shepherd of Souls: each Last Rites on a champion raises a grave, and the cast after three wakes them as Mist Walkers (up to 4, until Yorick dies): 100 + 20% bonus AD physical at level 18 (League wiki 15-100 by level; game data GhoulADRatio 0.2), 0.9 attacks a second (0.5 base + 80% bonus attack speed at 18), 300 + 15% bonus Health (GhoulHealthRatio). Graves from nearby deaths (every 5 in ARAM) are left out",
+   "pet": {
+    "duration": 600,
+    "attack_speed": 0.9,
+    "count": 3,
+    "count_max": 4,
+    "after_casts": 3,
+    "stack": true,
+    "hits": [
+     {
+      "type": "physical",
+      "calc": "GhoulAttack",
+      "scaling": {
+       "const": 100.0,
+       "bonus_ad": 0.2
+      }
+     }
+    ],
+    "hp": {
+     "const": 300.0,
+     "bonus_hp": 0.15
+    }
+   }
   },
   "W": {
    "heal": null,
@@ -1173,7 +1257,38 @@
   },
   "R": {
    "heal": null,
-   "why": "no self-heal: those numbers are the Maiden's, not a heal"
+   "why": "no self-heal: those numbers are the Maiden's, not a heal; Eulogy of the Isles: the Maiden fights until she or Yorick falls: 100 + 30% bonus AD magic per attack at rank 3 (RBigGhoulBonusAD, MaidenADRatio), one attack a second (her attack time 1.0 s in her character data), each marking the target for 3% max Health magic damage on Yorick's next hit (RMarkDamagePercent); 3150 + 60% bonus Health (MaidenHealthRatio). She comes with 4 Mist Walkers at rank 3 (RGhoulNumbers), joining Shepherd of Souls' (still at most 4)",
+   "hits": [],
+   "pet": {
+    "duration": 600,
+    "attack_speed": 1.0,
+    "feeds": {
+     "slot": "Q",
+     "count": 4
+    },
+    "hits": [
+     {
+      "type": "magic",
+      "calc": "YorickBigGhoulDamage",
+      "scaling": {
+       "const": 100.0,
+       "bonus_ad": 0.3
+      }
+     },
+     {
+      "type": "magic",
+      "calc": "RMarkDamagePercent",
+      "scaling": {
+       "const": 0.03
+      },
+      "target": "target_max_hp"
+     }
+    ],
+    "hp": {
+     "const": 3150.0,
+     "bonus_hp": 0.6
+    }
+   }
   },
   "E": {
    "debuff": {
@@ -1284,6 +1399,31 @@
   "R": {
    "lock": 2.5,
    "why": "Nether Grasp channels for 2.5 seconds"
+  },
+  "W": {
+   "hits": [],
+   "pet": {
+    "duration": 10,
+    "attack_speed": 0.891,
+    "count": 1,
+    "per_other_cast": 1,
+    "count_max": 3,
+    "hits": [
+     {
+      "type": "magic",
+      "calc": "VoidlingBonusDamageTooltip",
+      "scaling": {
+       "const": 84.5,
+       "bonus_ad": 0.4,
+       "ap": 0.2
+      }
+     }
+    ],
+    "hp": {
+     "const": 201.0
+    }
+   },
+   "why": "Void Swarm: one Voidling, plus one for each other ability cast since the last Void Swarm (Zz'Rot stacks, at most 2), each attacking 0.891 times a second for 10 s at rank 5 (VoidlingDuration) for 84.5 + 40% bonus AD + 20% AP magic per attack at level 18 (VoidlingBonusDamageTooltip is one attack, not the cast; League wiki); 201 Health at 18"
   }
  },
  "Fiddlesticks": {
@@ -1714,13 +1854,19 @@
     "MaxDamagePerStrikeTooltip": 0
    },
    "lock": 1.5,
-   "why": "Royal Maelstrom is a 1.5s channel of about 8 strikes; the max-per-strike number is the low-health variant; each strike deals 1% more per 1% of the target's missing Health; Royal Maelstrom: 60% damage reduction (ARAM value of DRPercent) during the 1.5 s channel (TotalDuration); its 40% life steal is left as it was",
    "missing_amp": 1.0,
    "crits": true,
    "buff": {
     "duration": "TotalDuration",
     "damage_reduction": "DRPercent"
-   }
+   },
+   "geometry": {
+    "shape": "single",
+    "range": 500,
+    "radius": 0,
+    "on_self": false
+   },
+   "why": "Royal Maelstrom is a 1.5s channel of about 8 strikes; the max-per-strike number is the low-health variant; each strike deals 1% more per 1% of the target's missing Health; Royal Maelstrom: 60% damage reduction (ARAM value of DRPercent) during the 1.5 s channel (TotalDuration); its 40% life steal is left as it was; every strike goes to one enemy (the lowest-health one in its 500 radius), so the strikes land on one target, not on every enemy around her"
   },
   "R": {
    "cooldown": 60,
@@ -2053,9 +2199,13 @@
       "type": "magic"
      }
     ],
-    "model": "daisy"
+    "model": "daisy",
+    "hp": {
+     "const": 4400.0,
+     "ap": 0.5
+    }
    },
-   "why": "Daisy fights for 45 s: attacks for 130 (+15% AP) at 1.2 attacks a second (rank 3), and after 2 attacks on one champion her next one (3 s cooldown) slams for the shockwave and a 1 s knock-up",
+   "why": "Daisy fights for 45 s: attacks for 130 (+15% AP) at 1.2 attacks a second (rank 3), and after 2 attacks on one champion her next one (3 s cooldown) slams for the shockwave and a 1 s knock-up; 4400 (+50% AP) Health at level 18 (TotalDaisyHP: 1000, +50 a level from 7, +400 a level from 11), worn down like other summons",
    "cc": null
   }
  },
@@ -2081,11 +2231,10 @@
    "why": "Soul-Marked %HP damage needs an Oathsworn ally hitting the same target; nothing in a 1v1"
   },
   "E": {
-   "hit_mults": {
-    "AdditionalDamage": 6
-   },
-   "why": "Rend adds AdditionalDamage per extra spear (several per cycle at her attack speed); 6 at the 0.5 secondary weight is about 3 extra spears, conservative; Rend needs spears in the target (1 per attack): the counted 1 + ~3 extra spears means 4 attacks on the target since the last Rend; Rend only hurts enemies holding spears, which her attacks put in her target, so it hits that one target (Rend range 1100).",
-   "after_attacks": 4,
+   "per_stack_calc": "AdditionalDamage",
+   "after_attacks": 1,
+   "per_stack_cashout": 1,
+   "why": "Rend: the first spear's damage plus AdditionalDamage for each spear beyond it; a spear is each attack on the target since the last Rend (wiki: attacks on-hit and Pierce lodge one, lasting 4 s and refreshed by each hit), so it grows with attack speed. Cast once it would kill the target, else off cooldown with a spear in it (per_stack_cashout 1; ASSUMPTION: how many spears players wait for has no data, and with the fitted attack rate few spears build anyway; revisit after the attack-rate refit). Rend only hurts enemies holding spears, which her attacks put in her target, so it hits that one target (Rend range 1100). Not modeled: the 4 s spear expiry (she keeps attacking in a fight), spears from Runaan's bolts on other targets and from Guinsoo's phantom hit (wiki: on-hit applies a spear, unverified for the phantom hit), the kill reset.",
    "geometry": {
     "shape": "single",
     "range": 1100,
@@ -2151,7 +2300,8 @@
     },
     "duration": 2.5
    },
-   "why": "Inspire shields an ally or Karma for 280 (+60% AP) for 2.5 s at rank 5 (spell values BaseShield 280, ShieldRatio 0.6, ShieldDuration 2.5; League wiki); the parser found no shield. The R-empowered version (Defiance) belongs to another mantra cast"
+   "ally": true,
+   "why": "Inspire shields an ally or Karma for 280 (+60% AP) for 2.5 s at rank 5 (spell values BaseShield 280, ShieldRatio 0.6, ShieldDuration 2.5; League wiki); the parser found no shield. The R-empowered version (Defiance) belongs to another mantra cast. Inspire can target an ally (wiki), so it carries ally like the parser's ally-text abilities"
   }
  },
  "Kennen": {
@@ -2183,7 +2333,8 @@
      "alt": false
     }
    ],
-   "why": "Electrical Surge's cast deals only the active blast; the every-5th-attack bonus is its passive (passives.json), not part of the cast"
+   "why": "Electrical Surge's cast deals only the active blast; the every-5th-attack bonus is its passive (passives.json), not part of the cast; the active only strikes enemies carrying Mark of the Storm, which lasts 6 s (KennenPassive MarkDuration) and comes from his ability hits and every fifth attack; modelled as enemies he damaged in the last 6 s (assumption: his other attacks count too)",
+   "needs_hit": 6
   },
   "E": {
    "buff": {
@@ -2394,6 +2545,16 @@
     "duration": 5,
     "ad": 55
    }
+  },
+  "R": {
+   "geometry": {
+    "shape": "single",
+    "range": 4000,
+    "radius": 0,
+    "on_self": false
+   },
+   "area": "single",
+   "why": "Paranoia's damage is the recast (NocturneParanoia2), a dash onto one champion within 4000 (rank 3), not the 1500 darkness radius around Nocturne"
   }
  },
  "Olaf": {
@@ -2649,13 +2810,16 @@
  },
  "Shaco": {
   "W": {
-   "alt_calcs": [
-    "AoEDamage"
+   "hits": [
+    {
+     "calc": "STDamage",
+     "type": "magic",
+     "mult": 0.6,
+     "per_second": true
+    }
    ],
-   "hit_mults": {
-    "STDamage": 3
-   },
-   "why": "Box fires repeatedly at a lone target with the single-target number; AoE number is the multi-target variant"
+   "duration": 5,
+   "why": "Once set off the box fires at its target for 5 seconds (game text), so its damage (3 single-target volleys of STDamage, as before) lands over 5 s: each shot is ability damage, so item burns (Liandry's, Blackfire) keep burning while it fires (Nico in game 2026-12-04: boxes apply burns); the AoE number is the multi-target variant"
   },
   "Q": {
    "crits": true,
@@ -2719,13 +2883,16 @@
     "DamagePerHit": 6
    },
    "geometry": {
-    "radius": 500
+    "shape": "single",
+    "range": 500,
+    "radius": 0,
+    "on_self": false
    },
-   "why": "Flap fires ~6 shots at the lowest-health nearby enemy; Flap: 75% move speed while flying, 1.25 s (MoveSpeed, Duration)",
    "buff": {
     "duration": "Duration",
     "ms_pct": "MoveSpeed"
-   }
+   },
+   "why": "Flap fires ~6 shots at the lowest-health enemy within 500, so they land on one target, not on every enemy around him; Flap: 75% move speed while flying, 1.25 s (MoveSpeed, Duration)"
   },
   "R": {
    "why": "MMOOOMMMM!'s wave starts 600 units behind Smolder (MomDistBehindOffset) and heals him as it passes (League wiki), so the parsed heal stays"
@@ -3105,7 +3272,9 @@
    "as_cd_max": 0.6667,
    "can_crit": true,
    "applies_onhit": true,
-   "why": "Mortal Steel's single strike is listed twice and counted twice; Mortal Steel: cooldown 4 s cut 1% per 1.67% bonus attack speed, to 67% at 111.1% (bin QAttackSpeedCDPercent/Max 0.6 / 0.667), not by ability haste; its AD part can crit and it applies on-hit (League wiki)"
+   "why": "Mortal Steel's single strike is listed twice and counted twice; Mortal Steel: cooldown 4 s cut 1% per 1.67% bonus attack speed, to 67% at 111.1% (bin QAttackSpeedCDPercent/Max 0.6 / 0.667), not by ability haste; its AD part can crit and it applies on-hit (League wiki); Mortal Steel knocks up only on its third cast (the dash, YoneQ3), so every third cast (cc_every); a crit multiplies only the AD part, not BaseDamage (TotalDamageCrit = BaseDamage + AD x crit damage)",
+   "cc_every": 3,
+   "no_crit": "BaseDamage"
   },
   "E": {
    "geometry": {
@@ -3161,11 +3330,14 @@
    "geometry": {
     "speed": 1700
    },
-   "why": "Razor Shuriken missile speed is 1700, not 902; Living Shadow (W, 5.25s, cooldown cut 3s per E hit) and the Death Mark shadow mimic Razor Shuriken: about one shadow shuriken per cast lands on the target for the 60% damage, counted fully; Living Shadow's passive gives back 50 energy (rank 5) when Zed and a shadow hit the same target with it",
+   "why": "Razor Shuriken missile speed is 1700, not 902; Living Shadow (W, 5.25 s) and the Death Mark shadow (R, 7.5 s) mimic Razor Shuriken: while a shadow is out, its shuriken lands on the target too for 60% (PassThroughDamage, the reduced damage of a second shuriken), so that hit counts only while W's or R's shadow lasts (hit_while); Living Shadow's passive gives back 50 energy (rank 5) when Zed and a shadow hit the same target with it",
    "hit_mults": {
-    "PassThroughDamage": 2
+    "PassThroughDamage": 1
    },
-   "refund": 50
+   "refund": 50,
+   "hit_while": {
+    "PassThroughDamage": "WR"
+   }
   },
   "W": {
    "geometry": {
@@ -3921,6 +4093,92 @@
     "ms_pct": "MoveSpeed"
    },
    "why": "Scrap Shield: 30% move speed for 1 s (MoveSpeed, MoveSpeedDuration); the Danger Zone 45% needs heat, not modeled"
+  }
+ },
+ "Elise": {
+  "Q": {
+   "variants": [
+    {
+     "spell": "Characters/Elise/Spells/EliseSpiderQAbility/EliseSpiderQCast",
+     "cost": 0,
+     "hits": [
+      {
+       "type": "magic",
+       "calc": "BaseDamage",
+       "scaling": {
+        "const": 170.0
+       },
+       "target": "flat"
+      },
+      {
+       "type": "magic",
+       "calc": "MissingHPDamage",
+       "scaling": {
+        "const": 0.08,
+        "ap": 0.0003
+       },
+       "target": "target_missing_hp"
+      }
+     ],
+     "why": "Spider Form Venomous Bite (EliseSpiderQCast): leaps to the target for 170 at rank 5 (BaseDamage) + 8% (+3% per 100 AP) of its missing Health (TargetMissingHPDamage, APRatio) magic damage"
+    }
+   ],
+   "why": "Spider Form swaps in Venomous Bite (the variant) while Elise is a spider (kit_passives form_swap)"
+  },
+  "W": {
+   "variants": [
+    {
+     "spell": "Characters/Elise/Spells/EliseSpiderWAbility/EliseSpiderW",
+     "cost": 0,
+     "hits": [],
+     "buff": {
+      "duration": "BuffDuration",
+      "as": 1.3
+     },
+     "why": "Spider Form Skittering Frenzy (EliseSpiderW): 130% attack speed for 3 s at rank 5 (ActiveAttackSpeed, BuffDuration); its passive attack speed is the spiderlings' (on R's pet)"
+    }
+   ],
+   "why": "Spider Form swaps in Skittering Frenzy (the variant) while Elise is a spider (kit_passives form_swap)"
+  },
+  "E": {
+   "variants": [
+    {
+     "spell": "Characters/Elise/Spells/EliseSpiderEAbility/EliseSpiderEInitial",
+     "cost": 0,
+     "hits": [],
+     "why": "Spider Form Rappel (EliseSpiderEInitial): no damage; its untargetable dodge is left out"
+    }
+   ],
+   "why": "Spider Form swaps in Rappel (the variant) while Elise is a spider, so Cocoon is cast only in Human Form, on its own cooldown (kit_passives form_swap)"
+  },
+  "R": {
+   "pet": {
+    "duration": 600,
+    "attack_speed": 0.83,
+    "count": 5,
+    "hits": [
+     {
+      "type": "magic",
+      "calc": "SpiderlingTotalDamage",
+      "scaling": {
+       "const": 40.0,
+       "ap": 0.15
+      }
+     }
+    ],
+    "hp": {
+     "const": 385.0
+    }
+   },
+   "why": "Spider Form: 5 spiderlings at R rank 4 (BaseSpiderlingsStored) fight while Elise is a spider and go back when she turns human: 40 + 15% AP magic per attack (SpiderlingTotalDamage), 0.83 attacks a second (EliseSpiderling attack speed 0.665 with Skittering Frenzy's passive 25%, PassiveAttackSpeed rank 5; the active's burst left out), 385 Health at level 18 (EliseSpiderling base 80 + ElisePassive's level table 305). They come back at full strength each time she turns spider (the game restocks them from Human Form hits)"
+  }
+ },
+ "Mel": {
+  "Q": {
+   "calcs": [
+    "TotalDamageTT"
+   ],
+   "why": "Radiant Volley fires 10 missiles (Count) that explode around the target's spot: the first hit on an enemy deals InitialDamage, each later one 26 + 9% AP, up to TotalDamageTT; the simulator counted only the first. Assumption: all 10 land on the main target (the tooltip maximum); the volley's dodge roll still applies to the whole cast"
   }
  }
 }

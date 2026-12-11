@@ -264,5 +264,11 @@
  "Support DeepARAM": "สนับสนุน DeepARAM",
  "Get the app": "ดาวน์โหลดแอป",
  "Desktop app": "แอปเดสก์ท็อป",
- "Next patch's Mayhem changes.": "การเปลี่ยนแปลง ARAM: Mayhem ในแพตช์ถัดไป"
+ "Next patch's Mayhem changes.": "การเปลี่ยนแปลง ARAM: Mayhem ในแพตช์ถัดไป",
+ "Mayhem teamfights with each champion's best build the Simulator found": "การต่อสู้แบบทีมของ Mayhem ด้วยบิลด์ที่ดีที่สุดที่ตัวจำลองหาได้สำหรับแชมเปี้ยนแต่ละตัว",
+ "Offline": "ออฟไลน์",
+ "You're offline.": "คุณออฟไลน์อยู่",
+ "This page isn't saved on this device. These pages you opened recently still work without a connection.": "หน้านี้ไม่ได้บันทึกไว้ในอุปกรณ์นี้ หน้าที่คุณเปิดล่าสุดเหล่านี้ยังใช้ได้โดยไม่ต้องเชื่อมต่อ",
+ "Saved on this device": "บันทึกไว้ในอุปกรณ์นี้",
+ "Nothing saved yet. Pages you open while online are kept here.": "ยังไม่มีหน้าที่บันทึกไว้ หน้าที่คุณเปิดขณะออนไลน์จะถูกเก็บไว้ที่นี่"
 }

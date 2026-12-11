@@ -1,13 +1,13 @@
 {
  "estimated": true,
  "about": "Share of damage to champions by type, from archived games (all ten players), pooled over patches. depends_on_build: the split varies widely game to game; by_build: the split per build style (first three completed items) with enough games.",
- "games": 1241,
+ "games": 1265,
  "champions": {
   "1": {
-   "physical": 0.032,
+   "physical": 0.033,
    "magic": 0.895,
-   "true": 0.074,
-   "games": 53,
+   "true": 0.072,
+   "games": 54,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -34,10 +34,10 @@
    }
   },
   "3": {
-   "physical": 0.132,
-   "magic": 0.811,
+   "physical": 0.137,
+   "magic": 0.805,
    "true": 0.058,
-   "games": 91,
+   "games": 94,
    "depends_on_build": false,
    "by_build": {
     "tank": {
@@ -55,10 +55,10 @@
    }
   },
   "4": {
-   "physical": 0.121,
-   "magic": 0.825,
+   "physical": 0.12,
+   "magic": 0.827,
    "true": 0.053,
-   "games": 100,
+   "games": 102,
    "depends_on_build": true,
    "by_build": {
     "ap": {
@@ -118,10 +118,10 @@
    }
   },
   "7": {
-   "physical": 0.041,
-   "magic": 0.897,
-   "true": 0.063,
-   "games": 54,
+   "physical": 0.04,
+   "magic": 0.899,
+   "true": 0.061,
+   "games": 55,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -134,9 +134,9 @@
   },
   "8": {
    "physical": 0.035,
-   "magic": 0.929,
-   "true": 0.036,
-   "games": 65,
+   "magic": 0.928,
+   "true": 0.037,
+   "games": 67,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -149,9 +149,9 @@
   },
   "9": {
    "physical": 0.015,
-   "magic": 0.916,
-   "true": 0.069,
-   "games": 51,
+   "magic": 0.915,
+   "true": 0.07,
+   "games": 53,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -163,10 +163,10 @@
    }
   },
   "10": {
-   "physical": 0.347,
-   "magic": 0.625,
+   "physical": 0.344,
+   "magic": 0.628,
    "true": 0.028,
-   "games": 79,
+   "games": 81,
    "depends_on_build": false,
    "by_build": {
     "onhit": {
@@ -184,10 +184,10 @@
    }
   },
   "11": {
-   "physical": 0.716,
-   "magic": 0.033,
-   "true": 0.251,
-   "games": 48,
+   "physical": 0.717,
+   "magic": 0.034,
+   "true": 0.249,
+   "games": 50,
    "depends_on_build": false,
    "by_build": {
     "crit": {
@@ -205,10 +205,10 @@
    }
   },
   "12": {
-   "physical": 0.273,
-   "magic": 0.652,
-   "true": 0.075,
-   "games": 64,
+   "physical": 0.278,
+   "magic": 0.648,
+   "true": 0.074,
+   "games": 66,
    "depends_on_build": false,
    "by_build": {
     "tank": {
@@ -221,9 +221,9 @@
   },
   "13": {
    "physical": 0.026,
-   "magic": 0.935,
-   "true": 0.039,
-   "games": 73,
+   "magic": 0.936,
+   "true": 0.038,
+   "games": 75,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -235,10 +235,10 @@
    }
   },
   "14": {
-   "physical": 0.634,
-   "magic": 0.279,
+   "physical": 0.636,
+   "magic": 0.277,
    "true": 0.087,
-   "games": 81,
+   "games": 83,
    "depends_on_build": true,
    "by_build": {
     "tank": {
@@ -251,9 +251,9 @@
   },
   "15": {
    "physical": 0.899,
-   "magic": 0.086,
-   "true": 0.016,
-   "games": 101,
+   "magic": 0.085,
+   "true": 0.015,
+   "games": 102,
    "depends_on_build": false,
    "by_build": {
     "crit": {
@@ -266,9 +266,9 @@
   },
   "16": {
    "physical": 0.05,
-   "magic": 0.824,
-   "true": 0.126,
-   "games": 91,
+   "magic": 0.823,
+   "true": 0.127,
+   "games": 92,
    "depends_on_build": false,
    "by_build": {
     "enchanter": {
@@ -280,10 +280,10 @@
    }
   },
   "17": {
-   "physical": 0.094,
-   "magic": 0.834,
+   "physical": 0.093,
+   "magic": 0.835,
    "true": 0.072,
-   "games": 81,
+   "games": 82,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -304,7 +304,7 @@
    "physical": 0.874,
    "magic": 0.098,
    "true": 0.028,
-   "games": 89,
+   "games": 90,
    "depends_on_build": false,
    "by_build": {
     "crit": {
@@ -331,10 +331,10 @@
    }
   },
   "20": {
-   "physical": 0.095,
-   "magic": 0.831,
-   "true": 0.074,
-   "games": 50,
+   "physical": 0.093,
+   "magic": 0.833,
+   "true": 0.073,
+   "games": 51,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -382,7 +382,7 @@
    "physical": 0.764,
    "magic": 0.209,
    "true": 0.027,
-   "games": 151,
+   "games": 153,
    "depends_on_build": true,
    "by_build": {
     "crit": {
@@ -406,10 +406,10 @@
    }
   },
   "23": {
-   "physical": 0.92,
-   "magic": 0.034,
-   "true": 0.046,
-   "games": 37,
+   "physical": 0.917,
+   "magic": 0.033,
+   "true": 0.049,
+   "games": 39,
    "depends_on_build": false,
    "by_build": {
     "crit": {
@@ -442,10 +442,10 @@
    }
   },
   "25": {
-   "physical": 0.025,
-   "magic": 0.917,
+   "physical": 0.026,
+   "magic": 0.916,
    "true": 0.058,
-   "games": 122,
+   "games": 124,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -457,10 +457,10 @@
    }
   },
   "26": {
-   "physical": 0.044,
-   "magic": 0.886,
-   "true": 0.07,
-   "games": 55,
+   "physical": 0.045,
+   "magic": 0.89,
+   "true": 0.065,
+   "games": 58,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -472,10 +472,10 @@
    }
   },
   "27": {
-   "physical": 0.069,
-   "magic": 0.856,
-   "true": 0.075,
-   "games": 104,
+   "physical": 0.068,
+   "magic": 0.858,
+   "true": 0.074,
+   "games": 106,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -508,10 +508,10 @@
    }
   },
   "29": {
-   "physical": 0.754,
-   "magic": 0.085,
-   "true": 0.161,
-   "games": 96,
+   "physical": 0.755,
+   "magic": 0.086,
+   "true": 0.159,
+   "games": 98,
    "depends_on_build": true,
    "by_build": {
     "crit": {
@@ -530,9 +530,9 @@
   },
   "30": {
    "physical": 0.005,
-   "magic": 0.898,
+   "magic": 0.899,
    "true": 0.097,
-   "games": 95,
+   "games": 99,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -544,10 +544,10 @@
    }
   },
   "31": {
-   "physical": 0.212,
-   "magic": 0.554,
-   "true": 0.234,
-   "games": 86,
+   "physical": 0.215,
+   "magic": 0.552,
+   "true": 0.233,
+   "games": 89,
    "depends_on_build": false,
    "by_build": {
     "tank": {
@@ -565,10 +565,10 @@
    }
   },
   "32": {
-   "physical": 0.117,
-   "magic": 0.725,
-   "true": 0.159,
-   "games": 62,
+   "physical": 0.116,
+   "magic": 0.723,
+   "true": 0.161,
+   "games": 63,
    "depends_on_build": false,
    "by_build": {
     "tank": {
@@ -586,10 +586,10 @@
    }
   },
   "33": {
-   "physical": 0.378,
-   "magic": 0.531,
-   "true": 0.09,
-   "games": 31,
+   "physical": 0.383,
+   "magic": 0.528,
+   "true": 0.089,
+   "games": 32,
    "depends_on_build": false,
    "by_build": {
     "tank": {
@@ -602,9 +602,9 @@
   },
   "34": {
    "physical": 0.032,
-   "magic": 0.891,
-   "true": 0.077,
-   "games": 37,
+   "magic": 0.894,
+   "true": 0.075,
+   "games": 38,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -616,10 +616,10 @@
    }
   },
   "35": {
-   "physical": 0.405,
-   "magic": 0.5,
+   "physical": 0.407,
+   "magic": 0.499,
    "true": 0.094,
-   "games": 137,
+   "games": 138,
    "depends_on_build": true,
    "by_build": {
     "ap": {
@@ -643,10 +643,10 @@
    }
   },
   "36": {
-   "physical": 0.5,
-   "magic": 0.44,
+   "physical": 0.496,
+   "magic": 0.445,
    "true": 0.06,
-   "games": 91,
+   "games": 94,
    "depends_on_build": false,
    "by_build": {
     "tank": {
@@ -658,10 +658,10 @@
    }
   },
   "37": {
-   "physical": 0.153,
-   "magic": 0.764,
+   "physical": 0.151,
+   "magic": 0.766,
    "true": 0.083,
-   "games": 86,
+   "games": 87,
    "depends_on_build": false,
    "by_build": {
     "enchanter": {
@@ -674,9 +674,9 @@
   },
   "38": {
    "physical": 0.104,
-   "magic": 0.838,
-   "true": 0.058,
-   "games": 44,
+   "magic": 0.839,
+   "true": 0.057,
+   "games": 45,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -709,10 +709,10 @@
    }
   },
   "40": {
-   "physical": 0.102,
-   "magic": 0.794,
-   "true": 0.105,
-   "games": 73,
+   "physical": 0.101,
+   "magic": 0.793,
+   "true": 0.106,
+   "games": 74,
    "depends_on_build": false,
    "by_build": {
     "enchanter": {
@@ -724,10 +724,10 @@
    }
   },
   "41": {
-   "physical": 0.715,
-   "magic": 0.147,
-   "true": 0.138,
-   "games": 88,
+   "physical": 0.709,
+   "magic": 0.151,
+   "true": 0.14,
+   "games": 90,
    "depends_on_build": true,
    "by_build": {
     "crit": {
@@ -745,10 +745,10 @@
    }
   },
   "42": {
-   "physical": 0.651,
-   "magic": 0.181,
-   "true": 0.168,
-   "games": 60,
+   "physical": 0.653,
+   "magic": 0.177,
+   "true": 0.171,
+   "games": 62,
    "depends_on_build": false,
    "by_build": {
     "crit": {
@@ -767,9 +767,9 @@
   },
   "43": {
    "physical": 0.058,
-   "magic": 0.863,
-   "true": 0.079,
-   "games": 79,
+   "magic": 0.864,
+   "true": 0.078,
+   "games": 82,
    "depends_on_build": false,
    "by_build": {
     "enchanter": {
@@ -787,10 +787,10 @@
    }
   },
   "44": {
-   "physical": 0.373,
-   "magic": 0.532,
-   "true": 0.095,
-   "games": 26,
+   "physical": 0.372,
+   "magic": 0.534,
+   "true": 0.094,
+   "games": 27,
    "depends_on_build": false,
    "by_build": {
     "tank": {
@@ -817,10 +817,10 @@
    }
   },
   "48": {
-   "physical": 0.588,
-   "magic": 0.348,
-   "true": 0.064,
-   "games": 70,
+   "physical": 0.59,
+   "magic": 0.347,
+   "true": 0.063,
+   "games": 71,
    "depends_on_build": true,
    "by_build": {
     "tank": {
@@ -844,10 +844,10 @@
    }
   },
   "50": {
-   "physical": 0.069,
+   "physical": 0.07,
    "magic": 0.862,
-   "true": 0.069,
-   "games": 91,
+   "true": 0.068,
+   "games": 93,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -880,11 +880,11 @@
    }
   },
   "53": {
-   "physical": 0.283,
-   "magic": 0.659,
+   "physical": 0.281,
+   "magic": 0.661,
    "true": 0.058,
-   "games": 106,
-   "depends_on_build": false,
+   "games": 108,
+   "depends_on_build": true,
    "by_build": {
     "tank": {
      "physical": 0.347,
@@ -902,9 +902,9 @@
   },
   "54": {
    "physical": 0.272,
-   "magic": 0.64,
-   "true": 0.089,
-   "games": 126,
+   "magic": 0.639,
+   "true": 0.088,
+   "games": 128,
    "depends_on_build": true,
    "by_build": {
     "ap": {
@@ -922,10 +922,10 @@
    }
   },
   "55": {
-   "physical": 0.451,
-   "magic": 0.479,
+   "physical": 0.456,
+   "magic": 0.474,
    "true": 0.07,
-   "games": 116,
+   "games": 121,
    "depends_on_build": true,
    "by_build": {
     "onhit": {
@@ -958,10 +958,10 @@
    }
   },
   "57": {
-   "physical": 0.181,
+   "physical": 0.182,
    "magic": 0.738,
-   "true": 0.081,
-   "games": 73,
+   "true": 0.08,
+   "games": 75,
    "depends_on_build": false,
    "by_build": {
     "tank": {
@@ -973,10 +973,10 @@
    }
   },
   "58": {
-   "physical": 0.777,
-   "magic": 0.16,
+   "physical": 0.778,
+   "magic": 0.159,
    "true": 0.063,
-   "games": 45,
+   "games": 46,
    "depends_on_build": false,
    "by_build": {
     "fighter": {
@@ -988,10 +988,10 @@
    }
   },
   "59": {
-   "physical": 0.8,
-   "magic": 0.135,
+   "physical": 0.79,
+   "magic": 0.145,
    "true": 0.065,
-   "games": 75,
+   "games": 77,
    "depends_on_build": false,
    "by_build": {
     "lethality": {
@@ -1015,10 +1015,10 @@
    }
   },
   "60": {
-   "physical": 0.056,
-   "magic": 0.886,
+   "physical": 0.055,
+   "magic": 0.887,
    "true": 0.058,
-   "games": 57,
+   "games": 58,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -1031,9 +1031,9 @@
   },
   "61": {
    "physical": 0.033,
-   "magic": 0.911,
-   "true": 0.055,
-   "games": 86,
+   "magic": 0.914,
+   "true": 0.053,
+   "games": 88,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -1061,9 +1061,9 @@
   },
   "63": {
    "physical": 0.022,
-   "magic": 0.897,
-   "true": 0.081,
-   "games": 112,
+   "magic": 0.896,
+   "true": 0.082,
+   "games": 116,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -1076,9 +1076,9 @@
   },
   "64": {
    "physical": 0.757,
-   "magic": 0.186,
-   "true": 0.056,
-   "games": 80,
+   "magic": 0.188,
+   "true": 0.055,
+   "games": 81,
    "depends_on_build": false,
    "by_build": {
     "fighter": {
@@ -1096,10 +1096,10 @@
    }
   },
   "67": {
-   "physical": 0.581,
-   "magic": 0.078,
-   "true": 0.341,
-   "games": 107,
+   "physical": 0.586,
+   "magic": 0.076,
+   "true": 0.338,
+   "games": 110,
    "depends_on_build": false,
    "by_build": {
     "onhit": {
@@ -1147,10 +1147,10 @@
    }
   },
   "72": {
-   "physical": 0.577,
-   "magic": 0.34,
-   "true": 0.083,
-   "games": 25,
+   "physical": 0.59,
+   "magic": 0.331,
+   "true": 0.079,
+   "games": 27,
    "depends_on_build": false,
    "by_build": {
     "tank": {
@@ -1163,9 +1163,9 @@
   },
   "74": {
    "physical": 0.018,
-   "magic": 0.911,
-   "true": 0.071,
-   "games": 61,
+   "magic": 0.913,
+   "true": 0.07,
+   "games": 62,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -1177,10 +1177,10 @@
    }
   },
   "75": {
-   "physical": 0.438,
-   "magic": 0.519,
-   "true": 0.043,
-   "games": 59,
+   "physical": 0.423,
+   "magic": 0.533,
+   "true": 0.044,
+   "games": 61,
    "depends_on_build": true,
    "by_build": {
     "tank": {
@@ -1207,7 +1207,7 @@
    "physical": 0.041,
    "magic": 0.894,
    "true": 0.065,
-   "games": 84,
+   "games": 85,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -1234,10 +1234,10 @@
    }
   },
   "78": {
-   "physical": 0.724,
-   "magic": 0.188,
-   "true": 0.088,
-   "games": 54,
+   "physical": 0.72,
+   "magic": 0.193,
+   "true": 0.087,
+   "games": 55,
    "depends_on_build": false,
    "by_build": {
     "tank": {
@@ -1249,10 +1249,10 @@
    }
   },
   "79": {
-   "physical": 0.112,
-   "magic": 0.807,
-   "true": 0.081,
-   "games": 61,
+   "physical": 0.11,
+   "magic": 0.811,
+   "true": 0.08,
+   "games": 62,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -1271,9 +1271,9 @@
   },
   "80": {
    "physical": 0.899,
-   "magic": 0.049,
+   "magic": 0.05,
    "true": 0.051,
-   "games": 63,
+   "games": 64,
    "depends_on_build": false,
    "by_build": {
     "fighter": {
@@ -1285,10 +1285,10 @@
    }
   },
   "81": {
-   "physical": 0.604,
-   "magic": 0.357,
+   "physical": 0.601,
+   "magic": 0.361,
    "true": 0.039,
-   "games": 128,
+   "games": 130,
    "depends_on_build": false,
    "by_build": {
     "fighter": {
@@ -1312,10 +1312,10 @@
    }
   },
   "82": {
-   "physical": 0.144,
+   "physical": 0.142,
    "magic": 0.821,
-   "true": 0.035,
-   "games": 62,
+   "true": 0.036,
+   "games": 64,
    "depends_on_build": false,
    "by_build": {
     "tank": {
@@ -1333,10 +1333,10 @@
    }
   },
   "83": {
-   "physical": 0.666,
+   "physical": 0.665,
    "magic": 0.283,
    "true": 0.052,
-   "games": 23,
+   "games": 24,
    "depends_on_build": false,
    "by_build": {
     "tank": {
@@ -1348,10 +1348,10 @@
    }
   },
   "84": {
-   "physical": 0.104,
-   "magic": 0.828,
+   "physical": 0.103,
+   "magic": 0.829,
    "true": 0.068,
-   "games": 69,
+   "games": 71,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -1369,10 +1369,10 @@
    }
   },
   "85": {
-   "physical": 0.054,
-   "magic": 0.882,
-   "true": 0.064,
-   "games": 34,
+   "physical": 0.099,
+   "magic": 0.841,
+   "true": 0.06,
+   "games": 35,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -1384,10 +1384,10 @@
    }
   },
   "86": {
-   "physical": 0.711,
-   "magic": 0.069,
-   "true": 0.22,
-   "games": 69,
+   "physical": 0.71,
+   "magic": 0.067,
+   "true": 0.223,
+   "games": 71,
    "depends_on_build": false,
    "by_build": {
     "crit": {
@@ -1411,10 +1411,10 @@
    }
   },
   "89": {
-   "physical": 0.331,
-   "magic": 0.599,
-   "true": 0.071,
-   "games": 70,
+   "physical": 0.327,
+   "magic": 0.604,
+   "true": 0.07,
+   "games": 72,
    "depends_on_build": false,
    "by_build": {
     "tank": {
@@ -1427,9 +1427,9 @@
   },
   "90": {
    "physical": 0.021,
-   "magic": 0.918,
-   "true": 0.061,
-   "games": 76,
+   "magic": 0.919,
+   "true": 0.059,
+   "games": 79,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -1441,10 +1441,10 @@
    }
   },
   "91": {
-   "physical": 0.887,
-   "magic": 0.009,
-   "true": 0.104,
-   "games": 41,
+   "physical": 0.884,
+   "magic": 0.013,
+   "true": 0.103,
+   "games": 42,
    "depends_on_build": false,
    "by_build": {
     "lethality": {
@@ -1456,10 +1456,10 @@
    }
   },
   "92": {
-   "physical": 0.899,
-   "magic": 0.029,
-   "true": 0.072,
-   "games": 58,
+   "physical": 0.897,
+   "magic": 0.032,
+   "true": 0.071,
+   "games": 60,
    "depends_on_build": false,
    "by_build": {
     "lethality": {
@@ -1477,10 +1477,10 @@
    }
   },
   "96": {
-   "physical": 0.311,
+   "physical": 0.31,
    "magic": 0.548,
    "true": 0.142,
-   "games": 62,
+   "games": 65,
    "depends_on_build": true,
    "by_build": {
     "onhit": {
@@ -1515,8 +1515,8 @@
   "99": {
    "physical": 0.038,
    "magic": 0.901,
-   "true": 0.062,
-   "games": 106,
+   "true": 0.061,
+   "games": 107,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -1529,9 +1529,9 @@
   },
   "101": {
    "physical": 0.016,
-   "magic": 0.932,
-   "true": 0.052,
-   "games": 81,
+   "magic": 0.933,
+   "true": 0.051,
+   "games": 83,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -1543,10 +1543,10 @@
    }
   },
   "102": {
-   "physical": 0.347,
-   "magic": 0.557,
+   "physical": 0.348,
+   "magic": 0.556,
    "true": 0.096,
-   "games": 64,
+   "games": 65,
    "depends_on_build": true,
    "by_build": {
     "fighter": {
@@ -1571,9 +1571,9 @@
   },
   "103": {
    "physical": 0.032,
-   "magic": 0.663,
+   "magic": 0.662,
    "true": 0.305,
-   "games": 121,
+   "games": 124,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -1586,9 +1586,9 @@
   },
   "104": {
    "physical": 0.87,
-   "magic": 0.079,
+   "magic": 0.078,
    "true": 0.051,
-   "games": 79,
+   "games": 80,
    "depends_on_build": false,
    "by_build": {
     "crit": {
@@ -1600,10 +1600,10 @@
    }
   },
   "105": {
-   "physical": 0.173,
-   "magic": 0.779,
-   "true": 0.048,
-   "games": 72,
+   "physical": 0.168,
+   "magic": 0.785,
+   "true": 0.047,
+   "games": 75,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -1621,10 +1621,10 @@
    }
   },
   "106": {
-   "physical": 0.44,
-   "magic": 0.517,
+   "physical": 0.432,
+   "magic": 0.525,
    "true": 0.043,
-   "games": 62,
+   "games": 65,
    "depends_on_build": false,
    "by_build": {
     "tank": {
@@ -1648,10 +1648,10 @@
    }
   },
   "107": {
-   "physical": 0.77,
-   "magic": 0.149,
+   "physical": 0.772,
+   "magic": 0.148,
    "true": 0.08,
-   "games": 80,
+   "games": 81,
    "depends_on_build": true,
    "by_build": {
     "lethality": {
@@ -1669,10 +1669,10 @@
    }
   },
   "110": {
-   "physical": 0.654,
-   "magic": 0.311,
-   "true": 0.035,
-   "games": 103,
+   "physical": 0.655,
+   "magic": 0.308,
+   "true": 0.037,
+   "games": 108,
    "depends_on_build": true,
    "by_build": {
     "onhit": {
@@ -1753,10 +1753,10 @@
    }
   },
   "114": {
-   "physical": 0.547,
-   "magic": 0.068,
-   "true": 0.385,
-   "games": 40,
+   "physical": 0.552,
+   "magic": 0.064,
+   "true": 0.383,
+   "games": 42,
    "depends_on_build": false,
    "by_build": {
     "fighter": {
@@ -1769,9 +1769,9 @@
   },
   "115": {
    "physical": 0.025,
-   "magic": 0.929,
-   "true": 0.046,
-   "games": 71,
+   "magic": 0.928,
+   "true": 0.047,
+   "games": 74,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -1783,10 +1783,10 @@
    }
   },
   "117": {
-   "physical": 0.176,
-   "magic": 0.727,
-   "true": 0.097,
-   "games": 56,
+   "physical": 0.187,
+   "magic": 0.72,
+   "true": 0.093,
+   "games": 57,
    "depends_on_build": false,
    "by_build": {
     "enchanter": {
@@ -1813,10 +1813,10 @@
    }
   },
   "120": {
-   "physical": 0.794,
-   "magic": 0.158,
-   "true": 0.048,
-   "games": 68,
+   "physical": 0.787,
+   "magic": 0.164,
+   "true": 0.049,
+   "games": 71,
    "depends_on_build": false,
    "by_build": {
     "fighter": {
@@ -1828,10 +1828,10 @@
    }
   },
   "121": {
-   "physical": 0.879,
+   "physical": 0.88,
    "magic": 0.062,
-   "true": 0.059,
-   "games": 61,
+   "true": 0.058,
+   "games": 62,
    "depends_on_build": false,
    "by_build": {
     "lethality": {
@@ -1855,10 +1855,10 @@
    }
   },
   "122": {
-   "physical": 0.77,
-   "magic": 0.03,
+   "physical": 0.767,
+   "magic": 0.033,
    "true": 0.2,
-   "games": 69,
+   "games": 71,
    "depends_on_build": false,
    "by_build": {
     "fighter": {
@@ -1870,10 +1870,10 @@
    }
   },
   "126": {
-   "physical": 0.784,
+   "physical": 0.785,
    "magic": 0.164,
-   "true": 0.052,
-   "games": 112,
+   "true": 0.051,
+   "games": 114,
    "depends_on_build": false,
    "by_build": {
     "fighter": {
@@ -1900,7 +1900,7 @@
    "physical": 0.026,
    "magic": 0.919,
    "true": 0.055,
-   "games": 51,
+   "games": 52,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -1942,10 +1942,10 @@
    }
   },
   "134": {
-   "physical": 0.021,
-   "magic": 0.88,
-   "true": 0.1,
-   "games": 105,
+   "physical": 0.02,
+   "magic": 0.881,
+   "true": 0.098,
+   "games": 107,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -1960,7 +1960,7 @@
    "physical": 0.007,
    "magic": 0.909,
    "true": 0.084,
-   "games": 119,
+   "games": 120,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -1972,10 +1972,10 @@
    }
   },
   "141": {
-   "physical": 0.899,
-   "magic": 0.05,
+   "physical": 0.896,
+   "magic": 0.053,
    "true": 0.051,
-   "games": 53,
+   "games": 54,
    "depends_on_build": false,
    "by_build": {
     "fighter": {
@@ -2023,10 +2023,10 @@
    }
   },
   "145": {
-   "physical": 0.385,
-   "magic": 0.592,
-   "true": 0.023,
-   "games": 136,
+   "physical": 0.384,
+   "magic": 0.593,
+   "true": 0.024,
+   "games": 138,
    "depends_on_build": true,
    "by_build": {
     "onhit": {
@@ -2053,7 +2053,7 @@
    "physical": 0.051,
    "magic": 0.882,
    "true": 0.067,
-   "games": 92,
+   "games": 94,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -2071,10 +2071,10 @@
    }
   },
   "150": {
-   "physical": 0.701,
-   "magic": 0.224,
-   "true": 0.076,
-   "games": 53,
+   "physical": 0.703,
+   "magic": 0.223,
+   "true": 0.074,
+   "games": 54,
    "depends_on_build": false,
    "by_build": {
     "fighter": {
@@ -2107,10 +2107,10 @@
    }
   },
   "157": {
-   "physical": 0.831,
+   "physical": 0.832,
    "magic": 0.108,
-   "true": 0.061,
-   "games": 84,
+   "true": 0.06,
+   "games": 86,
    "depends_on_build": false,
    "by_build": {
     "crit": {
@@ -2123,9 +2123,9 @@
   },
   "161": {
    "physical": 0.012,
-   "magic": 0.721,
-   "true": 0.268,
-   "games": 67,
+   "magic": 0.722,
+   "true": 0.267,
+   "games": 69,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -2167,10 +2167,10 @@
    }
   },
   "166": {
-   "physical": 0.778,
-   "magic": 0.179,
+   "physical": 0.779,
+   "magic": 0.178,
    "true": 0.043,
-   "games": 75,
+   "games": 77,
    "depends_on_build": false,
    "by_build": {
     "crit": {
@@ -2188,10 +2188,10 @@
    }
   },
   "200": {
-   "physical": 0.513,
-   "magic": 0.221,
-   "true": 0.266,
-   "games": 49,
+   "physical": 0.508,
+   "magic": 0.228,
+   "true": 0.264,
+   "games": 51,
    "depends_on_build": true,
    "by_build": {
     "onhit": {
@@ -2218,10 +2218,10 @@
    }
   },
   "202": {
-   "physical": 0.898,
-   "magic": 0.07,
-   "true": 0.032,
-   "games": 138,
+   "physical": 0.892,
+   "magic": 0.074,
+   "true": 0.033,
+   "games": 142,
    "depends_on_build": false,
    "by_build": {
     "crit": {
@@ -2248,10 +2248,10 @@
    }
   },
   "221": {
-   "physical": 0.709,
-   "magic": 0.262,
-   "true": 0.029,
-   "games": 98,
+   "physical": 0.706,
+   "magic": 0.264,
+   "true": 0.03,
+   "games": 101,
    "depends_on_build": false,
    "by_build": {
     "crit": {
@@ -2314,10 +2314,10 @@
    }
   },
   "234": {
-   "physical": 0.797,
-   "magic": 0.138,
-   "true": 0.065,
-   "games": 56,
+   "physical": 0.803,
+   "magic": 0.134,
+   "true": 0.064,
+   "games": 58,
    "depends_on_build": false,
    "by_build": {
     "crit": {
@@ -2341,10 +2341,10 @@
    }
   },
   "235": {
-   "physical": 0.887,
-   "magic": 0.083,
+   "physical": 0.886,
+   "magic": 0.084,
    "true": 0.03,
-   "games": 143,
+   "games": 146,
    "depends_on_build": false,
    "by_build": {
     "crit": {
@@ -2362,10 +2362,10 @@
    }
   },
   "236": {
-   "physical": 0.822,
-   "magic": 0.146,
+   "physical": 0.812,
+   "magic": 0.156,
    "true": 0.032,
-   "games": 115,
+   "games": 118,
    "depends_on_build": false,
    "by_build": {
     "crit": {
@@ -2377,10 +2377,10 @@
    }
   },
   "238": {
-   "physical": 0.868,
-   "magic": 0.059,
-   "true": 0.073,
-   "games": 79,
+   "physical": 0.866,
+   "magic": 0.062,
+   "true": 0.071,
+   "games": 82,
    "depends_on_build": false,
    "by_build": {
     "lethality": {
@@ -2408,9 +2408,9 @@
   },
   "246": {
    "physical": 0.825,
-   "magic": 0.11,
+   "magic": 0.111,
    "true": 0.064,
-   "games": 93,
+   "games": 96,
    "depends_on_build": false,
    "by_build": {
     "lethality": {
@@ -2465,9 +2465,9 @@
   },
   "267": {
    "physical": 0.071,
-   "magic": 0.839,
+   "magic": 0.84,
    "true": 0.09,
-   "games": 112,
+   "games": 114,
    "depends_on_build": false,
    "by_build": {
     "enchanter": {
@@ -2501,9 +2501,9 @@
   },
   "350": {
    "physical": 0.014,
-   "magic": 0.809,
-   "true": 0.177,
-   "games": 76,
+   "magic": 0.81,
+   "true": 0.176,
+   "games": 79,
    "depends_on_build": false,
    "by_build": {
     "enchanter": {
@@ -2521,10 +2521,10 @@
    }
   },
   "360": {
-   "physical": 0.811,
-   "magic": 0.115,
+   "physical": 0.809,
+   "magic": 0.117,
    "true": 0.075,
-   "games": 68,
+   "games": 69,
    "depends_on_build": false,
    "by_build": {
     "crit": {
@@ -2536,10 +2536,10 @@
    }
   },
   "412": {
-   "physical": 0.251,
-   "magic": 0.664,
-   "true": 0.085,
-   "games": 113,
+   "physical": 0.25,
+   "magic": 0.666,
+   "true": 0.084,
+   "games": 114,
    "depends_on_build": false,
    "by_build": {
     "tank": {
@@ -2572,10 +2572,10 @@
    }
   },
   "421": {
-   "physical": 0.606,
-   "magic": 0.162,
-   "true": 0.232,
-   "games": 21,
+   "physical": 0.593,
+   "magic": 0.168,
+   "true": 0.239,
+   "games": 22,
    "depends_on_build": false,
    "by_build": {
     "fighter": {
@@ -2587,10 +2587,10 @@
    }
   },
   "427": {
-   "physical": 0.278,
-   "magic": 0.615,
-   "true": 0.108,
-   "games": 26,
+   "physical": 0.284,
+   "magic": 0.608,
+   "true": 0.109,
+   "games": 27,
    "depends_on_build": false,
    "by_build": {
     "enchanter": {
@@ -2602,10 +2602,10 @@
    }
   },
   "429": {
-   "physical": 0.792,
-   "magic": 0.181,
-   "true": 0.028,
-   "games": 53,
+   "physical": 0.781,
+   "magic": 0.192,
+   "true": 0.027,
+   "games": 56,
    "depends_on_build": false,
    "by_build": {
     "onhit": {
@@ -2617,10 +2617,10 @@
    }
   },
   "432": {
-   "physical": 0.251,
-   "magic": 0.707,
-   "true": 0.042,
-   "games": 45,
+   "physical": 0.249,
+   "magic": 0.71,
+   "true": 0.041,
+   "games": 46,
    "depends_on_build": true,
    "by_build": {
     "ap": {
@@ -2659,10 +2659,10 @@
    }
   },
   "498": {
-   "physical": 0.92,
+   "physical": 0.921,
    "magic": 0.052,
    "true": 0.027,
-   "games": 98,
+   "games": 99,
    "depends_on_build": false,
    "by_build": {
     "crit": {
@@ -2689,10 +2689,10 @@
    }
   },
   "517": {
-   "physical": 0.139,
-   "magic": 0.801,
-   "true": 0.06,
-   "games": 80,
+   "physical": 0.137,
+   "magic": 0.804,
+   "true": 0.059,
+   "games": 83,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -2704,10 +2704,10 @@
    }
   },
   "518": {
-   "physical": 0.058,
-   "magic": 0.885,
+   "physical": 0.057,
+   "magic": 0.887,
    "true": 0.057,
-   "games": 53,
+   "games": 54,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -2734,10 +2734,10 @@
    }
   },
   "526": {
-   "physical": 0.323,
-   "magic": 0.598,
-   "true": 0.08,
-   "games": 58,
+   "physical": 0.322,
+   "magic": 0.6,
+   "true": 0.079,
+   "games": 59,
    "depends_on_build": false,
    "by_build": {
     "tank": {
@@ -2752,7 +2752,7 @@
    "physical": 0.83,
    "magic": 0.017,
    "true": 0.153,
-   "games": 92,
+   "games": 94,
    "depends_on_build": false,
    "by_build": {
     "lethality": {
@@ -2779,10 +2779,10 @@
    }
   },
   "777": {
-   "physical": 0.705,
-   "magic": 0.171,
+   "physical": 0.703,
+   "magic": 0.173,
    "true": 0.124,
-   "games": 64,
+   "games": 66,
    "depends_on_build": false,
    "by_build": {
     "crit": {
@@ -2794,10 +2794,10 @@
    }
   },
   "799": {
-   "physical": 0.932,
-   "magic": 0.038,
-   "true": 0.031,
-   "games": 25,
+   "physical": 0.922,
+   "magic": 0.046,
+   "true": 0.032,
+   "games": 26,
    "depends_on_build": false,
    "by_build": {
     "fighter": {
@@ -2809,10 +2809,10 @@
    }
   },
   "800": {
-   "physical": 0.037,
-   "magic": 0.916,
+   "physical": 0.036,
+   "magic": 0.917,
    "true": 0.047,
-   "games": 104,
+   "games": 106,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -2827,7 +2827,7 @@
    "physical": 0.604,
    "magic": 0.376,
    "true": 0.02,
-   "games": 146,
+   "games": 147,
    "depends_on_build": false,
    "by_build": {
     "crit": {
@@ -2840,9 +2840,9 @@
   },
   "805": {
    "physical": 0.064,
-   "magic": 0.854,
-   "true": 0.082,
-   "games": 66,
+   "magic": 0.855,
+   "true": 0.081,
+   "games": 68,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -2854,10 +2854,10 @@
    }
   },
   "875": {
-   "physical": 0.655,
+   "physical": 0.656,
    "magic": 0.051,
-   "true": 0.294,
-   "games": 107,
+   "true": 0.293,
+   "games": 109,
    "depends_on_build": false,
    "by_build": {
     "tank": {
@@ -2878,7 +2878,7 @@
    "physical": 0.016,
    "magic": 0.786,
    "true": 0.198,
-   "games": 105,
+   "games": 108,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -2893,7 +2893,7 @@
    "physical": 0.131,
    "magic": 0.736,
    "true": 0.133,
-   "games": 87,
+   "games": 89,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -2920,10 +2920,10 @@
    }
   },
   "893": {
-   "physical": 0.035,
-   "magic": 0.924,
-   "true": 0.041,
-   "games": 123,
+   "physical": 0.034,
+   "magic": 0.925,
+   "true": 0.04,
+   "games": 127,
    "depends_on_build": false,
    "by_build": {
     "ap": {
@@ -2937,8 +2937,8 @@
   "895": {
    "physical": 0.937,
    "magic": 0.013,
-   "true": 0.049,
-   "games": 31,
+   "true": 0.05,
+   "games": 32,
    "depends_on_build": false,
    "by_build": {
     "crit": {
@@ -2950,10 +2950,10 @@
    }
   },
   "897": {
-   "physical": 0.773,
-   "magic": 0.117,
-   "true": 0.11,
-   "games": 27,
+   "physical": 0.768,
+   "magic": 0.125,
+   "true": 0.107,
+   "games": 28,
    "depends_on_build": false,
    "by_build": {
     "tank": {
@@ -2966,9 +2966,9 @@
   },
   "901": {
    "physical": 0.772,
-   "magic": 0.123,
+   "magic": 0.124,
    "true": 0.104,
-   "games": 110,
+   "games": 111,
    "depends_on_build": false,
    "by_build": {
     "crit": {
@@ -2987,9 +2987,9 @@
   },
   "902": {
    "physical": 0.077,
-   "magic": 0.846,
-   "true": 0.077,
-   "games": 61,
+   "magic": 0.84,
+   "true": 0.083,
+   "games": 62,
    "depends_on_build": false,
    "by_build": {
     "enchanter": {
@@ -3022,10 +3022,10 @@
    }
   },
   "910": {
-   "physical": 0.026,
-   "magic": 0.909,
+   "physical": 0.025,
+   "magic": 0.908,
    "true": 0.066,
-   "games": 56,
+   "games": 57,
    "depends_on_build": false,
    "by_build": {
     "ap": {

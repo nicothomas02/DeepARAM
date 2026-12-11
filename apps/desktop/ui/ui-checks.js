@@ -59,6 +59,9 @@
       if (!visible(el) || el.closest("script, style, template, noscript")) continue;
       const own = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(" ").trim();
       const m = own && JUNK.exec(own);
+      // A name split into one element per word (the site's .w spans) leaves "Infinity" of "Infinity Edge" alone in
+      // its element: a bare word only counts when the words around it (the parent's text) still read as junk.
+      if (m && own === m[0].trim() && el.parentElement && !JUNK.test(text(el.parentElement))) continue;
       if (m) add("junk-text", "error", `Shows "${m[0].trim()}" in "${own.slice(0, 80)}"`, el);
     }
 
@@ -84,13 +87,18 @@
       if (!visible(el)) continue;
       const h = /** @type {HTMLElement} */ (el), st = getComputedStyle(h);
       if (st.textOverflow === "ellipsis" || st.overflowX === "visible" && st.overflow === "visible") continue;
+      // Screen-reader-only labels (1 px boxes, clipped on purpose) aren't seen, so they can't be cut off.
+      if (h.clientWidth <= 2 || h.clientHeight <= 2 || /rect\(0/.test(st.clip) || st.clipPath === "inset(50%)") continue;
       if (h.scrollWidth > h.clientWidth + 2 && h.clientWidth > 0) add("text-cut", "warn", `"${text(h).slice(0, 60)}" doesn't fit its box`, el);
     }
 
     // 5. The same words twice in a row inside one label ("Take Take", "Reroll Reroll").
     for (const el of doc.body.querySelectorAll(".badge, .cue, .tag, .chip, button, h2")) {
       if (!visible(el)) continue;
-      const m = /\b(\w{3,})\s+\1\b/i.exec(text(el));
+      // Line by line, so two names on their own lines ("Double Tap" over "Tap Dancer") aren't read as one label;
+      // a word said three times running is a name on purpose ("Take'em Down Down Down").
+      const lines = (/** @type {HTMLElement} */ (el).innerText ?? el.textContent ?? "").split("\n");
+      const m = lines.map((l) => /\b(\w{3,})\s+\1\b/i.exec(l)).find((x) => x && !new RegExp(`\\b${x[1]}\\s+${x[1]}\\s+${x[1]}\\b`, "i").test(x.input));
       if (m) add("doubled-word", "warn", `"${text(el).slice(0, 60)}" repeats "${m[1]}"`, el);
     }
 
@@ -165,6 +173,37 @@
       const st = getComputedStyle(el);
       if (/scroll/.test(st.overflowY) && el.scrollHeight <= el.clientHeight && el.clientHeight > 40 && visible(el))
         add("needless-scroll", "flag", "A box always shows a scroll bar (overflow: scroll) though its content fits", el);
+    }
+
+    // 10. Fresh-eyes pass 2026-12-05 (Nico 2026-12-03: over-flag). Each is a "warn" or "flag": none can fail a test.
+    // A champion's internal id instead of its name ("Belveth", "Monkey King": Aurora's champion select 2026-12-04).
+    const RAW_CHAMP = /\b(Belveth|Chogath|Kaisa|Khazix|KSante|KogMaw|RekSai|Velkoz|Monkey ?King|Dr ?Mundo|FiddleSticks|Leblanc)\b/;
+    for (const el of leaves) {
+      const own = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(" ");
+      const m = RAW_CHAMP.exec(own);
+      if (m) add("champion-id-shown", "warn", `Shows the champion id "${m[1]}" instead of its name`, el);
+    }
+    // The dead-shop box with nothing in it: its item pictures all failed and were dropped (Janna 8:09 2026-12-04).
+    for (const el of doc.querySelectorAll(".deadshop")) if (visible(el) && !hasPicture(el) && !text(el)) add("empty-dead-shop", "warn", "The green buy-now box is empty: no item to buy shows", el);
+    // "Buy" or "Sell" with no item after it (Janna 0:05 2026-12-04: the item's picture didn't load).
+    for (const el of doc.querySelectorAll("#items .cue, #quick .cue")) if (visible(el) && /^(Buy|Sell)$/i.test(text(el)) && !hasPicture(el)) add("action-without-item", "warn", `"${text(el)}" with no item after it`, el);
+    // "Pick now" over no cards: right after a pick (Aurora 0:23), or with every augment taken (Janna 18:50, level 18).
+    const augHead = doc.getElementById("augHead");
+    if (augHead && visible(augHead) && /^(Pick now|Augment offer)$/i.test(text(augHead)) && ![...doc.querySelectorAll("#augs .offer .card")].some(visible))
+      add("pick-now-empty", "warn", `The heading says "${text(augHead)}" but no augment card is on screen`, augHead);
+    // A word split across two lines ("Stormsurg / e" in the champion page's Full build, 2026-12-05).
+    let wordsSeen = 0;
+    for (const el of leaves) {
+      if (wordsSeen > 3000) break;
+      for (const n of el.childNodes) {
+        if (n.nodeType !== 3) continue;
+        const s = n.textContent ?? "", re = /[^\s\-–—/]{5,}/g;
+        for (let m; (m = re.exec(s)) && wordsSeen++ <= 3000;) {
+          const r = doc.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+          const lines = new Set([...r.getClientRects()].filter((b) => b.width > 1).map((b) => Math.round(b.top)));
+          if (lines.size > 1) { add("word-broken", "flag", `"${m[0]}" is split across two lines`, el); break; }
+        }
+      }
     }
 
     // 7. Augment offer: one clear call per card, and the line under the cards agrees with the cards.

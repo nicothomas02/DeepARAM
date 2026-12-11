@@ -137,6 +137,7 @@ class Tracker {
   };
 
   std::optional<size_t> card_at(double x, double y_rel) const;
+  bool unread_slot(double x, double y_rel) const;
   void accept(double now, Ids ids);
   void gone(double now, std::optional<std::pair<double, double>> cursor);
   bool count_close(const Ids& cards);
@@ -155,14 +156,20 @@ class Tracker {
   bool dead_ = false;
   bool was_dead_ = false;
   double alive_at_;
+  // when the player was first reported dead in their latest death
+  double died_at_;
   double game_time_ = 0;
   uint32_t misses_ = 0;
+  // when the screen up now first read gone; empty while it reads whole
+  std::optional<double> gone_at_;
   double seen_at_;
   std::optional<Ids> prev_raw_;
   std::optional<Closed> closed_;
   std::optional<int64_t> close_marked_;
   double replaced_at_;
   std::optional<Click> last_click_;
+  // a pick-zone click on a card place with no card read there: the screen's cards then, and when
+  std::optional<std::pair<Ids, double>> unread_click_;
   std::vector<CardClick> card_clicks_;
   std::vector<Early> early_clicks_;
   double low_at_;
@@ -172,6 +179,8 @@ class Tracker {
   std::vector<Col> col_seen_;
   std::vector<double> layout_;
   std::vector<double> last_xs_;
+  // distance between two neighbouring cards, from the last whole row read (0: none yet)
+  double spacing_ = 0;
   double burst_until_ = 0;
   bool started_ = false;
   double now_ = 0;
