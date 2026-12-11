@@ -751,6 +751,8 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.critOverflowAf = ruleValue(r, "crit_overflow_adaptive_per_percent", 0.75);
     lib.rules.asCap = ruleValue(r, "attack_speed_cap", 5.0);
     lib.rules.ampBeforeConvert = ruleValue(r, "ap_amp_before_conversion", 0.0);
+    lib.rules.convertStacks = ruleValue(r, "convert_stacks", 0.0);
+    lib.rules.energizeAbilityOnhit = ruleValue(r, "energize_ability_onhit", 0.0);
     lib.rules.mayhemHpMelee = ruleValue(r, "mayhem_health_melee", 600);
     lib.rules.mayhemHpRanged = ruleValue(r, "mayhem_health_ranged", 400);
     lib.rules.mayhemResistMelee = ruleValue(r, "mayhem_resists_melee", 15);
@@ -5067,6 +5069,9 @@ private:
             if ((first || a.onHitEachTarget) && a.appliesOnHit && e->alive) {  // Bel'Veth Q, Ezreal Q: the first target
                 if (first && spellbladeArmed_ && t_ - spellbladeArmedAt_ <= rules_.spellbladeWindow) procSpellblade(e);
                 if (!e->alive) { first = false; continue; }
+                // Energized items (Statikk Shiv, Stormrazor...): an ability that applies on-hit effects generates
+                // 6 Energize stacks per hit, like an attack without Electroshock's bonus (League wiki, Statikk Shiv).
+                if (!energized_.empty() && rules_.energizeAbilityOnhit > 0) energize_ = std::min(100.0, energize_ + 6.0);
                 onHitSkip_ = &a.onHitSkip;
                 onHitAgain(e, a.onHitEff);
                 for (int r = 0; r < a.onHitRepeat && e->alive; ++r) onHitAgain(e, a.onHitRepeatEff);  // Master Yi Q's later marks
@@ -6353,7 +6358,21 @@ private:
             if (s.n >= get(f, s.p + "max")) continue;
             ++s.n;
             double ap = get(f, s.p + "ap"), ad = get(f, s.p + "ad") + (s.n == 1 ? get(f, s.p + "first_ad") : 0.0);
-            const double as = get(f, s.p + "as"), ms = get(f, s.p + "ms");
+            double as = get(f, s.p + "as");
+            const double ms = get(f, s.p + "ms");
+            if (rules_.convertStacks > 0) {
+                // The game converts and amplifies every AD and AP you hold, stacks too (Nico 2026-12-07: Master of
+                // Duality's AD from abilities becomes AP with ADAPt, its AP from attacks AD with escAPADe; Rabadon's
+                // grows its AP). Same order as the build's own stats above: convert, then amplify.
+                if (FX("ap_to_ad") > 0) {
+                    ad += ap * (rules_.ampBeforeConvert > 0 ? 1.0 + FX("ap_amp") : 1.0) * FX("ap_to_ad");
+                    ap = 0;
+                }
+                if (FX("ad_to_ap") > 0) { ap += ad * FX("ad_to_ap"); ad = 0; }
+                if (FX("ad_to_as") > 0) { as += FX("ad_to_as") * ad; ad = 0; }  // Tickle Monster
+                ap *= 1.0 + FX("ap_amp");
+                ad *= (1.0 + FX("ad_pct")) * (1.0 + FX("bonus_ad_pct"));
+            }
             // Crit from stacks (Rite of Ruin) is doubled by Yasuo's and Yone's passives like any crit, and past
             // 100% it becomes Adaptive Force (the Mayhem rule above); the stack keeps both so they expire together.
             const double rawCrit = get(f, s.p + "crit") * (1.0 + FX("crit_chance_mult"));
