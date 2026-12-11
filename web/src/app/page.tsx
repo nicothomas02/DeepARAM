@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import AugmentCounts from "@/components/AugmentCounts";
 import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
 import { OwnerChefWinRate } from "@/components/OwnerWinRate";

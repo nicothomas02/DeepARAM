@@ -606,3 +606,22 @@ test.describe("header search on a touch phone", () => {
     await expect(palette).toHaveCount(0);
   });
 });
+
+// 2026-12-11: links loaded their pages as soon as they were in view, and each load ran the Cloudflare Worker, so a
+// page view cost 8 to 30 Worker requests and the free plan's 100,000 a day ran out. Links load on hover instead.
+test("links in view don't load their pages until pointed at", async ({ page }) => {
+  const prefetches: string[] = [];
+  page.on("request", (r) => {
+    const h = r.headers();
+    if (new URL(r.url()).origin === new URL(page.url() || r.url()).origin && (h["next-router-prefetch"] || h["next-router-segment-prefetch"])) prefetches.push(r.url());
+  });
+  await page.goto("/");
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 700) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 100));
+    }
+  });
+  await page.waitForTimeout(2_000);
+  expect(prefetches, "prefetches without hover").toEqual([]);
+});
