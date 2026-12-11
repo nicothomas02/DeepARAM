@@ -620,7 +620,10 @@ fn resume(app: &AppHandle, game_time: f64) {
         s.track = r.track;
         s.headliner.lines(r.headliners.iter().map(String::as_str));
         let now = clock(&s);
-        input_log(app, serde_json::json!({"now": now, "resumed": [game_time, picked], "app": app.package_info().version.to_string()}));
+        input_log(
+            app,
+            serde_json::json!({"now": now, "resumed": [game_time, picked], "app": app.package_info().version.to_string()}),
+        );
     }
     for id in picked {
         companion::auto_taken(app, id);
@@ -1114,15 +1117,24 @@ pub fn watch(app: AppHandle) {
     thread::spawn(move || {
         let agent = local_agent();
         let mut last_check: Option<Instant> = None;
+        // in the Practice Tool the owner's sessions read a buy within a couple of seconds (practice.rs)
+        let mut practicing = false;
         loop {
             let in_game = app.state::<Shared>().lock().unwrap().in_game;
-            let every = if in_game { CHECK_IN_GAME } else { CHECK_EVERY };
+            let every = if in_game {
+                CHECK_IN_GAME
+            } else if practicing {
+                crate::practice::PRACTICE_EVERY
+            } else {
+                CHECK_EVERY
+            };
             if last_check.is_none_or(|at| at.elapsed() >= every) {
                 last_check = Some(Instant::now());
                 let stats = if enabled(&app) { live(&agent, "/gamestats") } else { None };
                 let mode = stats.as_ref().and_then(|s| s.get("gameMode")?.as_str());
                 let mayhem = mode == Some(MAYHEM_MODE);
                 let game_time = stats.as_ref().and_then(|s| s.get("gameTime")?.as_f64()).unwrap_or(0.0);
+                practicing = mode == Some(crate::practice::PRACTICE_MODE);
                 if mayhem && !in_game {
                     start(&app, &agent, game_time);
                 } else if mayhem {
@@ -1150,7 +1162,7 @@ pub fn watch(app: AppHandle) {
                 };
                 thread::sleep(Duration::from_secs_f64(nap));
             } else {
-                thread::sleep(if in_game { CHECK_IN_GAME } else { CHECK_EVERY });
+                thread::sleep(if in_game { CHECK_IN_GAME } else { every.min(CHECK_EVERY) });
             }
         }
     });
