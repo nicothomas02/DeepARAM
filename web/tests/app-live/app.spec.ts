@@ -101,7 +101,7 @@ async function look(page: Page, bad: string[], at: string, shot = true) {
 async function deadButtons(page: Page, at: string, max = 40) {
   // Already chosen (a selected tab, a pressed toggle) and tip buttons (their tip shows on hover or focus, in CSS) are
   // skipped: pressing them is meant to change nothing.
-  const sel = "button:visible:not([disabled]):not([aria-pressed=true]):not([aria-selected=true]):not([aria-current]):not([data-tip]):not(.tip-btn), summary:visible, [role=button]:visible:not([data-tip])";
+  const sel = "button:visible:not([disabled]):not([aria-pressed=true]):not([aria-selected=true]):not([aria-current]):not([aria-checked=true]):not([data-tip]):not(.tip-btn), summary:visible, [role=button]:visible:not([data-tip])";
   const start = page.url();
   const fresh = async () => {
     await page.goto(start, { waitUntil: "load" });
@@ -121,6 +121,8 @@ async function deadButtons(page: Page, at: string, max = 40) {
       const label = ((await el.evaluate((e) => (e.getAttribute("aria-label") || (e as HTMLElement).innerText || e.getAttribute("title") || e.id || e.className).toString())) || "").replace(/\s+/g, " ").trim().slice(0, 40);
       // never press anything that could change an account (the check runs signed out, but to be safe)
       if (/delete|sign ?out|log ?out|remove|reset/i.test(label)) continue;
+      // a form's send button with its required boxes empty only shows the browser's own "fill this in" bubble
+      if (await el.evaluate((e) => !!(e as HTMLButtonElement).form && !(e as HTMLButtonElement).form!.checkValidity())) continue;
       await page.evaluate(() => {
         const w = window as unknown as { __changes: number; __mo?: MutationObserver };
         w.__changes = 0;
