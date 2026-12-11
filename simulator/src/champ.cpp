@@ -2484,6 +2484,7 @@ private:
         attached_ = get(ch_.kitEffects, "attached") > 0;
         grit_.clear();
         daggers_.clear();
+        crimsonUntil_.clear();
         casterKit_ = ch_.ranged && std::none_of(ch_.abilities.begin(), ch_.abilities.end(), [](const Ability& ab) {
             return std::any_of(ab.hits.begin(), ab.hits.end(), [](const Hit& h) { return h.type == DamageType::Physical; });
         });
@@ -4368,6 +4369,32 @@ private:
     // its cooldown starts when it is cast, so they apply once that is set (Nico in game 2026-12-11: Hecarim Q nonstop).
     int castingIdx_ = -1;
     std::vector<std::array<double, 3>> selfCuts_;
+    std::map<int, double> crimsonUntil_;  // CRIMSON COBALT: enemy uid -> when its mark ends
+    // CRIMSON COBALT: the upgraded ability marks the enemies it damages; your next on-hit on a marked enemy (a basic
+    // attack, or an ability through Ethereal Weapon) consumes it for bonus magic damage and cuts the upgraded ability's
+    // current cooldown by crimson_refund of its total (wiki). ASSUMPTION: the hit that marks doesn't consume its own mark.
+    void crimsonMark(Enemy* e) {
+        for (const auto& bd : bound_)
+            if (bd.idx == curIdx_ && curIdx_ != static_cast<size_t>(-1) && get(*bd.fx, "crimson_refund") > 0 && e->alive)
+                crimsonUntil_[e->uid] = t_ + get(*bd.fx, "crimson_mark", 4);
+    }
+    void crimsonConsume(Enemy* e) {
+        if (crimsonUntil_.empty() || !e->alive) return;
+        auto it = crimsonUntil_.find(e->uid);
+        if (it == crimsonUntil_.end()) return;
+        const bool live = it->second >= t_;
+        crimsonUntil_.erase(it);
+        if (!live) return;
+        for (const auto& bd : bound_) {
+            const Bag& f = *bd.fx;
+            if (get(f, "crimson_refund") <= 0) continue;
+            deal(e, amountOf(f, "crimson_", e), DamageType::Magic, SrcItems);
+            if (bd.idx >= ch_.abilities.size()) continue;
+            const double cut = get(f, "crimson_refund") * cooldownOf(ch_.abilities[bd.idx]);
+            if (static_cast<int>(bd.idx) == castingIdx_) selfCuts_.push_back({cut, 0.0, 0.0});
+            else if (readyAt_[bd.idx] > t_ && readyAt_[bd.idx] < 1e17) readyAt_[bd.idx] = std::max(t_, readyAt_[bd.idx] - cut);
+        }
+    }
     bool castingR_ = false, riseCast_ = false;  // the ultimate is being cast; that cast is a RISE recast
     double ccLeft_ = 0;  // share of a stopped enemy's damage that still lands (the champions it stands in for)
 
@@ -5354,6 +5381,7 @@ private:
             inCastHits_ = true;
             onAbilityDamage(e, first);
             inCastHits_ = false;
+            if (!a.hits.empty()) crimsonMark(e);
             itemProcScale_ = 1.0;
             if (!a.hits.empty() && e->alive) {
                 eclipseHit(e, instance);
@@ -5944,6 +5972,7 @@ private:
         onhitProcs(e, true);
         if (e->alive) passivesOn(e, true);
         reduceCooldowns(FX("attack_cdr_flat"), FX("attack_cdr_pct"), false, FX("attack_cdr_min"));
+        crimsonConsume(e);
     }
 
     // Attack-speed buffs set off by attacking (item passives).
@@ -6149,6 +6178,7 @@ private:
         // Mystic Punch: basic attacks on-hit take seconds off your cooldowns (Ethereal's ability on-hits too, Nico
         // 2026-11-20, data/cook-builds/MECHANICS.md).
         if (FX("attack_cdr_flat") > 0) reduceCooldowns(FX("attack_cdr_flat"), 0.0, false, FX("attack_cdr_min"));
+        if (from) crimsonConsume(e);  // an ability's on-hit (Ethereal Weapon); a basic attack's repeats don't consume again
         if (e->alive) onhitProcs(e, false, true, eff, primary);
         if (e->alive) passivesOn(e, true, true, eff, primary);
     }
