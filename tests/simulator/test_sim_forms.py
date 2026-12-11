@@ -79,7 +79,7 @@ def test_two_form_ranged_rule_in_data():
     assert champs["Jayce"]["kit"]["effects"]["form_attack_range"] == 500
 
 
-def _jayce_without(run_sim, tmp_path, key):
+def _jayce_without(run_sim, tmp_path, key, build=None):
     data = tmp_path
     for name in ("items", "augments", "augment_pools"):
         (data / f"{name}.json").symlink_to(DATA_DIR / f"{name}.json")
@@ -88,22 +88,27 @@ def _jayce_without(run_sim, tmp_path, key):
         if c["id"] == "Jayce":
             c["kit"]["effects"].pop(key)
     (data / "champions.json").write_text(json.dumps(champs))
-    return _jayce(run_sim, ["--game-data", str(data)])
+    return _jayce(run_sim, ["--game-data", str(data)], build)
 
 
-def _jayce(run_sim, extra):
-    # One enemy at a time (team_size=1): with several, enemies are in melee reach often enough that Cannon Form's
-    # range no longer shows in his attack share, which is what these checks are about.
-    out = run_sim("mayhem_sim", extra + ["--champ", "Jayce", "--trials", "100", "--seed", "7", "--json",
-                                         "--set", "team_size=1"], check=True)
-    return json.loads(out.stdout)["builds"][0]["summary"]
+def _jayce(run_sim, extra, build=None):
+    """Jayce's first build: the build search's (build None) or the given one. Returns (summary, build).
+    One enemy at a time (team_size=1): with several, enemies are in melee reach often enough that Cannon Form's
+    range no longer shows in his attack share, which is what these checks are about."""
+    fixed = ["--items", ",".join(build["items"]), "--augs", ",".join(build["augments"])] if build else []
+    out = run_sim("mayhem_sim", extra + fixed + ["--champ", "Jayce", "--trials", "100", "--seed", "7", "--json",
+                                                 "--set", "team_size=1"], check=True)
+    b = json.loads(out.stdout)["builds"][0]
+    return b["summary"], b["build"]
 
 
 def test_jayce_cannon_range_and_hammer_on_engage(run_sim, tmp_path):
     """Cannon Form attacks from range, so his attacks land more than with melee range in both forms; and under the
-    form rule he still takes Hammer when engaged (its magic damage stays a real share)."""
-    rule = _jayce(run_sim, [])
-    melee_cannon = _jayce_without(run_sim, tmp_path, "form_attack_range")
+    form rule he still takes Hammer when engaged (its magic damage stays a real share). Both runs fight with the same
+    build, the form rule's pick: comparing each run's own pick measured the build search, not the range (16.24 put
+    Surge Field in his pool and the melee-range search found a stronger build of its own, 2026-12-11)."""
+    rule, build = _jayce(run_sim, [])
+    melee_cannon, _ = _jayce_without(run_sim, tmp_path, "form_attack_range", build)
     assert rule["share_by_source"]["Basic attacks"] > melee_cannon["share_by_source"]["Basic attacks"] + 0.05
     assert rule["damage_per_fight"] > melee_cannon["damage_per_fight"]
     assert rule["share_by_type"]["magic"] > 0.05

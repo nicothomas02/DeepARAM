@@ -47,9 +47,11 @@ import BUY_SLOT_DATA from "../../data/item-buy-slot.json";
 const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 import realLeadData from "../../data/item-real-lead.json";
+import rolePairsData from "../../data/role-pairs.json";
+import enemyAnswersData from "../../data/enemy-answers.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.103";
+export const ENGINE_VERSION = "1.4.104";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -77,6 +79,8 @@ export type Rule = { source: RuleSource; on: boolean; why: string };
 export const RULES: Record<string, Rule> = {
   // Backed by data or the game's own rules: on.
   itemLimits: { source: "game data", on: true, why: "The game's own-only-one groups; never broken in 1,730 public full builds or 1,245 archived games. Immolate and Hydras only with the augment that lifts them (Icathia's Fall, Ultra Hydra: their own text; archive 84/88 and 77/86 holders own them all, 3 + 3 of 12,440 other players ever held two)." },
+  enemyAnswers: { source: "data", on: true, why: "A rare item whose real-game buyers face one kind of enemy team is a real swap for its card item when this game's enemies are that team (Nico 2026-12-11: rare high-win-rate items that pay off vs one kind of enemy go in game, not on the card). Per champion: web/src/data/enemy-answers.json, from research/rare-items/circumstances.py (same-role owner-archive buyers vs each champion's own players: enemy magic damage share z 3+ and +3 pts -> Vs magic damage, enemy marksmen z 3+ -> Vs auto attacks, enemy tanks z 3+ -> Vs high health), real games clearly ahead of the card item overall (1 pt + 2 SE) and the simulator not against it vs that team (+0.5 calibrated pts or more vs five mages, marksmen or tanks; research/rare-items/cond_sim.py). 33 answers on 27 champions, e.g. Kai'Sa Banshee's Veil for Horizon Focus vs magic (simulator +2.2), Quinn Randuin's Omen for Rapid Firecannon vs marksmen (+5.8), Trundle Lord Dominik's for Spirit Visage vs tanks (+4.1). No per-champion picks (Nico: his notes are observations to test). dataVeto still stops a swap the champion's own real games clearly disfavour. The swap takes the card item's place." },
+  rolePairs: { source: "data", on: true, why: "Two items one champion's players treat as either-or don't share a path (Nico 2026-12-10: 'items that are typically bought at certain slot or is mutually exclusive with another ... like stormrazor or yuntal on Zeri first, or Ahri starting blackfire or luden'; card 2026-12-10, 'Block unless clearly better'). Pairs: web/src/data/role-pairs.json (research/role-subs/flag.py: same stat kind, median buy slots within one, and built together by a champion's players under 35% as often as chance, pooled within champion over the archive's 12,490 players: 41 pairs, e.g. Mortal Reminder / Lord Dominik's 9 vs 124 expected, Moonstone / Luden's 16 vs 54) plus the role substitutes (item-substitutes.json, Blackfire / Luden's). A champion whose own players combine a pair (2+ holders, 80%+ of chance) is exempt, and so is an item a held augment quests for or upgrades (Wooglet's Witchcap's Rabadon's). With one item of a pair owned or earlier in the path, the later unbought one gives way to that slot's next option that fits (its slot row's alternatives, then the champion's later items), unless the champion's real games clearly favour it over that option (scoreBeats with dataVeto's margin: more than DATA_VETO_MARGIN points plus twice the combined standard error; the leads are over all the champion's games, not games that already hold the pair's other item, and with AramHex's sample sizes a 0.1-point gap already clears two standard errors, so the margin keeps small leads from undoing the pair rule). Replay of 56,730 archived moments on engine 1.4.99: 4.0% of paths held a pair; site cards Kayle (Guinsoo's + Shadowflame), Nunu and Rumble (Riftmaker + Stormsurge)." },
   substitutes: { source: "data", on: true, why: "Pairs rarely built together in 101's full builds, confirmed in the archive (data/item-substitutes.json)." },
   seenAugments: { source: "game data", on: true, why: "Wiki: an augment shown once is never offered again that game." },
   rerollOnce: { source: "game data", on: true, why: "Wiki: each card can be rerolled once." },
@@ -180,6 +184,7 @@ export const RULES: Record<string, Rule> = {
   weakBestNow: { source: "assumption", on: true, why: "rerollOrder holds the best card's reroll until the other cards have used theirs, so on a weak screen the best card shows Take first and Reroll only at the end. When the best card sits below this champion's average draw at its tier by the minimum gain (rerollMinGain) after its burn (rerollBurn), it says Reroll at once: judged by the score gap to the pool, not by rank. Not on the last screen. Replay of Nico's 38 games (Dec 7-10, 132 screens): the app called the weak best card's reroll at the end on 14 of 18 screens under 50 DeepScore; Nico took a weak best card before rerolling the others once. Nico approved 2026-12-10 ('gamble the best card sooner', 'value each augment's score rather than ranking'). Estimated." },
   rerollAll: { source: "game data", on: true, why: "Every card you won't take gets Reroll: each card can be rerolled once (wiki) and you keep the best card either way, so a reroll of any other card can only help this screen (expected best of the screen never drops; rerollBurn charges what the drawn card burns from later screens). The best card gets Reroll only when the average reroll at its rarity beats it by the minimum gain, else Take. Nico 2026-11-27: use all rerolls possible unless rerolling a good augment is estimated to be worse." },
   pairCritFit: { source: "data", on: true, why: "A crit item from a measured augment -> item pattern (augmentItems: Jeweled Gauntlet -> Infinity Edge) needs the crit style among the champion's own buys (critShare at least 3%, kitFit's crit bar), unless ADAPt turns its AD into AP. The patterns are pooled over all champions of a damage kind: 50% of 'mixed' Jeweled Gauntlet holders build Infinity Edge, which put it in the path of 20 champions whose players almost never buy crit (Braum, Leona, Thresh, Taric, Lulu, Shen, Poppy...); in the archive 2 of 19 Gauntlet holders on those champions built it (59% on champions with 10%+ crit buys). 2026-12-07, Nico's Jeweled Gauntlet question." },
+  augmentRealGate: { source: "data", on: true, why: "Real games decide an augment's item adds, not how holders build (Nico 2026-12-10: 'For augment adds make sure data/sim back up instead of most popular'; card 2026-12-10, 'Real-games gate'). With the champion's own real lead per item (item-real-lead.json, as dataVeto; the archive's augment x item win shifts don't replicate between halves of the games, research/rule-audit/aug_win_shift.py, so the champion's lead is the real evidence until the simulator's augment shift joins it): (1) an item an augment's holders buy earlier (augmentShift) or rush (augmentRush, not the simulator's rush) gives way at Next when the item it moved behind leads it by more than twice their combined standard error; (2) an item a lean-in augment adds takes its core place without the holders' early bar (augmentItemsEarly) when it leads the planned next item that way; (3) kitFit's own-builds and damage-type lists give way to the real lead where the item has one (300+ games on the champion): not clearly below the champion's average item passes, clearly below fails; mana, Tear and ranged-only facts stay. Exempt: a build an augment switched to another style (Wooglet's Shen as an enchanter: the champion's real leads are mostly its usual style's games), converter style switches (converterItems, converterTiming: converterRealFlip has its own real check), an augment's confirmed pair item (Steel Your Heart -> Heartsteel), Upgrade augments, quests, Weapon of Destiny and items with no real row (Mayhem-only, augment-unlocked). Replay of 37,596 archived moments (research/rule-audit/aug_real_gate.py): players who bought the gate's pick won +11.7 +- 4.8 pts more than those who bought augmentItemsEarly's, +11.0 +- 8.8 vs augmentShift's, +10.6 +- 12 vs kitFit's." },
   dataVeto: { source: "data", on: true, why: "Real data first (Nico 2026-12-10: 'prioritize data until the simulator's gap closes more'). A counter or kit swap (not an augment's: those hang on the augment held, which the champion's overall win rates can't see) gives way when the champion's own real games clearly favour the planned item it would replace: its real win lead (AramHex, shrunk by games, plus the item's measured selection offset, because counters are bought into harder games; web/src/data/item-real-lead.json from research/calibration/real_lead.py) beats the swap's by more than DATA_VETO_MARGIN points plus twice their combined standard error. Items under 300 games on the champion have no say (the swap stands). Nico's Katarina game 2026-12-08: 'Vs high health' put Lord Dominik's (-5.0 on Katarina) in Terminus's place (+2.3)." },
   swapsInPath: { source: "data", on: true, why: "A swap goes into the path itself, so Next and the parts to buy follow it: the item it clashes or substitutes with (or the last open one) drops out, and the swap takes the legendary slot its buyers usually buy it in (median slot, all champions, 30+ buyers in the archive's purchase timelines, all ten players), the items between it and the dropped one shifting a place. Already past that slot, it is the next buy. Nico asked for it 2026-11-28 (replace in the path, or push the rest back, whichever the reason supports)." },
   swapOwnAugment: { source: "data", on: true, why: "swapKeepsPulled keeps an open item another augment you took calls for; the swap's own augment calling for it counts only when that item is a confirmed pair of the augment (data/augment-items.json) that more holders follow than the swap, or an augment's weaker item blocks its strongest one. Practice game self-play 2026-11-30: Leona, Shen and Rell with Armored Impact kept Jak'Sho (one of Armored Impact's lean-in items) and Thornmail (its confirmed pair, 64% of holders vs 30%) stayed an option in 129 of 319 moments; Nico 2026-11-29: \"Armored impact makes sense with thornmail\"." },
@@ -1216,6 +1221,13 @@ export const PROVEN: { when: string; items: number[] | "armor"; trigger: string 
  *  by their shop text, they answer a high-health team (hpCounters). */
 const HP_ITEMS = new Set([3153, 3036, 6653]);
 
+/** enemyAnswers: the champion's rare items that answer one kind of enemy team, [item, situation, card item it replaces]
+ *  (enemy-answers.json, rule text). */
+const ENEMY_ANSWERS = enemyAnswersData as unknown as { champions: Record<string, [number, string, number][]> };
+export function enemyAnswers(champ: string | undefined): [number, string, number][] {
+  return RULES.enemyAnswers.on && champ ? ENEMY_ANSWERS.champions[champKey(champ)] ?? [] : [];
+}
+
 /** Each situation's reason in this game, or "" when it doesn't hold. */
 export function triggers(k: Kinds, fit: Fit | null, enemies: Enemy[], allies?: { items?: number[]; antiHealSoon?: number }[]): Record<string, string> {
   const list = enemies.filter((e) => e.champ);
@@ -1270,7 +1282,7 @@ export function triggers(k: Kinds, fit: Fit | null, enemies: Enemy[], allies?: {
   };
 }
 
-export type LitItem = Situational & { why: string; aug?: boolean; proven?: boolean; kit?: boolean };
+export type LitItem = Situational & { why: string; aug?: boolean; proven?: boolean; kit?: boolean; answer?: boolean };
 /** Knight's Vow: you heal 12% of the damage your Worthy ally deals to champions (vowPartner). */
 const KNIGHTS_VOW = 3109;
 const VOW_OWNERS = new Set(["Warden", "Vanguard", "Juggernaut", "Enchanter", "Catcher"]);
@@ -1381,6 +1393,11 @@ export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit 
     const id = (champ?.bought ?? []).map(([i]) => i).find((i) => hpProven.includes(i) && k.recipes[i] && pure(i) === type && !inCore.has(i) && !skip.has(i));
     if (id) extra.push({ name: k.recipes[id][0], icon: `${prefix}${220000 + id}.png`, when: "Vs high health" });
   }
+  // enemyAnswers: the champion's own rare answer to this game's enemy team joins the options (rule text)
+  const answers = enemyAnswers(champ?.id);
+  for (const [id, when] of answers)
+    if (t[when] && k.recipes[id] && !skip.has(id) && ![...own, ...extra].some((it) => plain(it) && itemId(it.icon) === id))
+      extra.push({ name: k.recipes[id][0], icon: `${prefix}${220000 + id}.png`, when });
   const list = [...own, ...extra].filter((it) => !skip.has(itemId(it.icon)));
   if (!list.length) return [];
   const has = new Set(taken.map(Number));
@@ -1400,7 +1417,10 @@ export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit 
     const reaver = !cc && RULES.shieldReaver.on && it.when === "Vs shields" && !!t["Vs shields"];
     // kitHealers: the champion's own anti-heal item against 2+ healers is a real swap
     const wounds = !cc && !reaver && RULES.kitHealers.on && it.when === "Vs healing" && !!t["Vs healing"];
-    const kit = cc || reaver || wounds;
+    // enemyAnswers: the champion's rare answer to this game's enemy team is a real swap
+    const answer = !cc && !reaver && !wounds ? answers.find(([i, w]) => i === id && !!t[w]) : undefined;
+    if (answer) why = t[answer[1]];
+    const kit = cc || reaver || wounds || !!answer;
     if (RULES.provenCounters.on) {
       for (const p of PROVEN) {
         const fitsItem = p.items === "armor" ? armor(id) : p.items.includes(id);
@@ -1408,7 +1428,7 @@ export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit 
         if (p.when === it.when || p.items === "armor") { why = t[p.when]; proven = true; }
       }
     }
-    return { ...it, why, proven, kit };
+    return { ...it, why, proven, kit, ...(answer ? { answer: true } : {}) };
   });
   // Best item first in each group (Nico 2026-11-24: "sort by best at top"); entries without a DeepScore keep their place
   // after the scored ones.
@@ -2167,15 +2187,31 @@ export function itemScore(champ: string, id: number): ItemScore | null {
   const r = row?.[String(ownedId(id))];
   return r ? { score: r[0], se: r[1] } : null;
 }
-/** True when `a` clearly beats `b` on itemScore: by more than DATA_VETO_MARGIN plus twice their combined error. */
-export function scoreBeats(champ: string, a: number, b: number): boolean {
+/** True when `a` clearly beats `b` on itemScore: by more than `margin` (default DATA_VETO_MARGIN) plus twice their combined error. */
+export function scoreBeats(champ: string, a: number, b: number, margin = DATA_VETO_MARGIN): boolean {
   const x = itemScore(champ, a), y = itemScore(champ, b);
   if (!x || !y) return false;
-  return x.score - y.score > DATA_VETO_MARGIN + 2 * Math.sqrt(x.se * x.se + y.se * y.se);
+  return x.score - y.score > margin + 2 * Math.sqrt(x.se * x.se + y.se * y.se);
+}
+/** rolePairs: items `a` and `b` fill one role for this champion (role-pairs.json + the role substitutes), unless its
+ *  own players combine them (rule text). */
+const ROLE_PAIRS = rolePairsData as unknown as { pairs: number[][]; exempt: Record<string, number[][]> };
+const pairKey = (a: number, b: number) => `${Math.min(base(a), base(b))}-${Math.max(base(a), base(b))}`;
+const ROLE_SET = new Set(ROLE_PAIRS.pairs.map(([a, b]) => pairKey(a, b)));
+export function rolePair(champ: string, a: number, b: number, subs: number[][] = []): boolean {
+  if (!RULES.rolePairs.on || base(a) === base(b)) return false;
+  const key = pairKey(a, b);
+  if (!ROLE_SET.has(key) && !subs.some(([x, y]) => pairKey(x, y) === key)) return false;
+  return !(ROLE_PAIRS.exempt[champKey(champ)] ?? []).some(([x, y]) => pairKey(x, y) === key);
 }
 /** dataVeto: true when the champion's own real games clearly favour `planned` over the swap `id` (rule text). */
 export function dataVeto(champ: string, id: number, planned: number): boolean {
   return RULES.dataVeto.on && scoreBeats(champ, planned, id);
+}
+
+/** augmentRealGate: true when the champion's real games clearly favour item `a` over `b` (scoreBeats, no extra margin). */
+export function realClearlyBetter(champ: string, a: number, b: number): boolean {
+  return RULES.augmentRealGate.on && scoreBeats(champ, a, b, 0);
 }
 
 /** Which enemy resist each penetration or shred item answers (pen-breakpoints.json). */
@@ -2809,7 +2845,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   // Torch by 10% of Rumble's (AramHex 16.22 + 16.23), but nothing shows that No Mana, No Problem's conversion works
   // without a mana bar, so Rod of Ages stays out for Katarina or Zac.
   const needsMana = (i: number) => (k?.recipes[ownedId(i)]?.[2] ?? []).includes(TEAR_OF_THE_GODDESS);
-  const kitFit = (i: number) => {
+  const kitFit = (i: number, realOk = true) => {
     if (!RULES.kitFit.on || !k) return true;
     const t = k.items[String(i)] ?? [];
     if (noMana && needsMana(i)) return false;
@@ -2818,6 +2854,12 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     // an item whose headline works only on ranged attacks (Runaan's bolts) is wasted on a melee champion (replay
     // 2026-11-28: Double Tap put Runaan's in Gangplank's, Briar's and Master Yi's core)
     if (melee && t.includes("ranged")) return false;
+    // augmentRealGate (3): where the champion's real games have a row for the item, they decide (rule text)
+    // (not with a converter held: ADAPt, EscAPADe change what the item does, which the champion's own leads can't see;
+    // nor for an augment's confirmed pair item, Steel Your Heart -> Heartsteel 99% of holders: the augment is the reason
+    // it's bought, and the champion's overall games, mostly without the augment, can't see it)
+    const pairBacked = AUGMENT_ITEMS.some((x) => x.rate >= KIT_PAIR_RATE && x.rate - x.base >= KIT_PAIR_LIFT && taken.includes(x.augment) && ownedId(x.item) === ownedId(i));
+    if (RULES.augmentRealGate.on && realOk && !pairBacked && !picked.style && !taken.some((a) => TO_AP.has(a) || TO_AD.has(a) || CONVERTERS[String(a)])) { const r = itemScore(game.champ, i); if (r) return r.score + 2 * r.se >= 0; }
     // a crit item needs the crit style among the champion's own buys (critShare: crit items over all its legendary
     // buys, else styleShare) or a crit augment: a tank's AD share (Bloodmail, Bandlepipes) let Critical Missile rush
     // Infinity Edge on Braum, Rammus and Taric (out-of-pool sweep 2026-11-28; styleShare's styled-only denominator is a
@@ -2918,6 +2960,8 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     const mainStyle = [...(champ0?.builds ?? [])].sort((x, y) => y.share - x.share)[0]?.style;
     const tankBuild = RULES.tankConverter.on && (mainStyle === "tank" || !build.slice(0, coreLen).some((it) => pure(itemId(it.icon))));
     const tankSkip = (i: number) => tankBuild && !!pure(i) && !ownIds.has(ownedId(i));
+    // augmentRealGate (2): the planned next legendary, before any augment add
+    const baseNext = build.map((it) => itemId(it.icon)).find((i) => !owned.has(i) && !owned.has(ownedId(i)) && !bootIds.has(i) && (k.recipes[String(i)]?.[1] ?? 0) >= 2000);
     for (const a of taken) {
       const cv = (RULES.converterItems.on ? CONVERTERS[String(a)] : undefined) ?? lean(a);
       if (!cv?.on || (cv.champs === "ap" && !magic) || (cv.champs === "ad" && magic)) continue;
@@ -2931,6 +2975,8 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
         const v = (AUGMENT_SHIFT[String(a)] ?? AUGMENT_SHIFT[String(a + 1000)] ?? {})[String(i)];
         if (!!v && rushPass(a, i, v)) return true;
         if (RULES.simConverterSlot.on && SIM_SLOT_AUGMENTS.has(a) && typeof convPays(a, i) === "number") { applied("simConverterSlot"); return true; }
+        // augmentRealGate (2): a lean-in augment's item that clearly leads the planned next item in real games (rule text)
+        if (!CONVERTERS[String(a)] && baseNext !== undefined && !picked.style && realClearlyBetter(game.champ, i, baseNext)) { applied("augmentRealGate"); return true; }
         return false;
       };
       // converterTiming: only an item the simulator says the augment re-prices on this champion (no row: as before)
@@ -3126,7 +3172,11 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     // skipped for something else (later in the path or off it) and moves behind the rest. Boots are skipped once you've
     // bought past their place without starting them (plain Boots owned means you're building them).
     // a first-buy item bought before the path's first item doesn't pass it over (firstBuys: Hubris then The Collector)
-    const n = fin.filter((i) => !(RULES.firstBuys.on && FIRST_BUYS.has(i))).length;
+    // ... nor does the Weapon of Destiny item with the augment held: destinyFirst made it the path's first legendary,
+    // so buying it follows the path (Nico 2026-12-11, Akshan: Blade of the Ruined King as the Weapon pushed Yun Tal last
+    // and Infinity Edge up with no crit yet)
+    const destinyId = RULES.destinyFirst.on && taken.includes(WEAPON_OF_DESTINY) && champ?.destiny ? itemId(champ.destiny.icon) : null;
+    const n = fin.filter((i) => !(RULES.firstBuys.on && FIRST_BUYS.has(i)) && i !== destinyId).length;
     const nonBoot = build.filter((it) => !bootIds.has(itemId(it.icon)));
     const bootsAt = build.findIndex((it) => bootIds.has(itemId(it.icon)));
     const beforeBoots = bootsAt < 0 ? 0 : build.slice(0, bootsAt).filter((it) => !bootIds.has(itemId(it.icon))).length;
@@ -3153,6 +3203,8 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     timing.push({ item: next[idx], because });
     next = [next[idx], ...next.filter((_, i) => i !== idx)];
   };
+  // augmentRealGate (1): Next before any augment-aware timing
+  const nextBase0: Named | undefined = next[0];
   // Augment-aware timing: Weapon of Destiny makes the first legendary its weapon, so the champion's best Weapon item
   // (AramHex real games) goes first. "Upgrade X" moving X up is off until tested (RULES.upgradeNext).
   if (RULES.destinyFirst.on && taken.includes(WEAPON_OF_DESTINY) && !finished && champ?.destiny) {
@@ -3202,6 +3254,19 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     });
     if (sorted.some((it, i) => it !== rest0[i])) applied("augmentShift");
     next = [...fixed, ...sorted];
+  }
+  // augmentRealGate (1): an item the holders' pull (augmentShift) or rush (augmentRush, not the simulator's) moved to Next
+  // gives way to the item it moved ahead of when real games clearly favour that one (rule text)
+  if (RULES.augmentRealGate.on && next.length > 1 && nextBase0 && next[0] !== nextBase0) {
+    const moved = next[0];
+    const byPull = softTimed.has(moved) || rushed.some((r) => !r.sim && !UPGRADES[r.by] && itemId(r.item.icon) === itemId(moved.icon));
+    const idx = next.indexOf(nextBase0);
+    if (byPull && idx > 0 && !picked.style && realClearlyBetter(game.champ, itemId(nextBase0.icon), itemId(moved.icon))) {
+      next = [nextBase0, ...next.filter((_, i) => i !== idx)];
+      const t = timing.findIndex((x) => x.item === moved);
+      if (t >= 0) timing.splice(t, 1);
+      applied("augmentRealGate");
+    }
   }
   for (const [it, at] of convSlot) {
     const moved = placeAfter(next, it, at - 1 - finished, (x) => !bootIds.has(itemId(x.icon)));
@@ -3335,6 +3400,35 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       next = path.filter((it) => !isOwned(it)).sort((x, y) => at(x) - at(y) || path.indexOf(x) - path.indexOf(y)).slice(0, 2);
     }
   }
+  // Same-role pairs (rolePairs, rule text): the later unbought item of a pair gives way to its slot's next option
+  if (RULES.rolePairs.on && k) {
+    const subs = RULES.substitutes.on ? (k.substitutes ?? []) : [];
+    const pairs = (a: Named, b: Named) => rolePair(game.champ, ownedId(itemId(a.icon)), ownedId(itemId(b.icon)), subs);
+    const legendOk = (x: Named) => !!x?.icon && (k.recipes[itemId(x.icon)]?.[1] ?? 0) >= 2000 && !bootIds.has(itemId(x.icon));
+    let changed = false;
+    for (let j = 0; j < path.length; j++) {
+      const it = path[j];
+      if (isOwned(it) || !legendOk(it)) continue;
+      // an item a held augment quests for or upgrades stays (the augment is why it's there)
+      const id0 = ownedId(itemId(it.icon));
+      if (taken.some((a) => !!QUEST_ITEMS[a]?.includes(id0) || QUEST_REWARDS[a] === id0 || !!UPGRADES[a]?.includes(id0))) continue;
+      if (!path.some((x, n) => n !== j && (n < j || isOwned(x)) && pairs(x, it))) continue;
+      const row = (slotRows ?? []).find((r) => itemId(r.it.icon) === itemId(it.icon));
+      const cands = [...(row?.alts ?? []), ...(slotRows ?? []).flatMap((r) => [r.it, ...r.alts]), ...(champ?.rest ?? []), ...(champ?.full ?? []), ...(champ?.later ?? [])];
+      const fill = cands.find((x) => legendOk(x) && !isOwned(x) && !path.some((p) => ownedId(itemId(p.icon)) === ownedId(itemId(x.icon)))
+        && !path.some((p, n) => n !== j && (rules.clash(itemId(p.icon), itemId(x.icon)) || pairs(p, x))));
+      if (!fill || scoreBeats(game.champ, ownedId(itemId(it.icon)), ownedId(itemId(fill.icon)))) continue;
+      path[j] = fill;
+      changed = true;
+      applied("rolePairs");
+    }
+    if (changed) {
+      coreItems = path.slice(0, coreItems.length);
+      rest = path.slice(coreItems.length);
+      const at = (it: Named) => order.get(itemId(it.icon)) ?? Infinity;
+      next = path.filter((it) => !isOwned(it)).sort((x, y) => at(x) - at(y) || path.indexOf(x) - path.indexOf(y)).slice(0, 2);
+    }
+  }
   // First buys (firstBuys): an item players buy as their first legendary 80%+ of the time is Next while you have no
   // legendary yet (archive buy order, data/estimates/item_slots.json: Heartsteel 93%, Yun Tal 84%, Rod of Ages 83%,
   // Hubris 82%, Luden's 81%), not after the core when a card's later slot holds it (Nico 2026-11-27, Briar's Hubris).
@@ -3420,6 +3514,10 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     const unbought = path.filter((p) => !isOwned(p) && !taken0.has(p));
     const clash = unbought.find((p) => rules.clash(itemId(p.icon), id)) ?? path.find((p) => rules.clash(itemId(p.icon), id));
     if (clash) return clash;
+    // enemyAnswers: a rare answer takes the place of the card item it was measured against
+    const ans = aug ? undefined : enemyAnswers(game.champ).find(([i]) => i === id);
+    const card = ans ? unbought.find((p) => itemId(p.icon) === ans[2]) : undefined;
+    if (card) { applied("enemyAnswers"); return card; }
     // boots for the plain Boots you hold (tier 1, a part of every boots, so no clash): they're what the swap upgrades,
     // not the last open legendary (archive check 2026-12-01: Mercury's Treads took Rylai's place next to held Boots
     // in 52 moments, so the path held two boots)
@@ -3511,7 +3609,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       if (r) claimed.add(r);
       swaps.push({ item: it, replaces: r, at: r ? rest.indexOf(r) : -1, why: it.why, kind: it.aug ? "augment" : it.proven ? "proven" : "kit", label: situationLabel(it.when) });
       if (it.proven) applied("provenCounters");
-      if (it.kit && !it.proven) applied(id === KNIGHTS_VOW ? "vowPartner" : it.when === "Vs shields" ? "shieldReaver" : it.when === "Vs healing" && !CC_ITEMS.has(id) ? "kitHealers" : "ccCounters");
+      if (it.kit && !it.proven) applied(id === KNIGHTS_VOW ? "vowPartner" : (it as LitItem).answer ? "enemyAnswers" : it.when === "Vs shields" ? "shieldReaver" : it.when === "Vs healing" && !CC_ITEMS.has(id) ? "kitHealers" : "ccCounters");
     } else if (pointers.length < 1 && !swaps.some((x) => x.label === situationLabel(it.when))) {
       // an option: a lit item without a tested swap. Not when a swap already answers the same situation (Nico
       // 2026-11-27: items under the path must say why they're there, or go).

@@ -75,7 +75,8 @@
   .rank ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .rank .rk { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; opacity: .85; } .rank .ii { width: 28px; height: 28px; }
   .rank .rk .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .rank .rk .nm:has(.wl) { display: flex; flex-direction: column; } .rank .rk .nmt { overflow: hidden; text-overflow: ellipsis; }
+  .rank .rk .nm:has(.wl), .rank .rk .nm:has(.parts) { display: flex; flex-direction: column; } .rank .rk .nmt { overflow: hidden; text-overflow: ellipsis; }
+  .rank .rk .parts { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 500; color: var(--green, #5fc47a); white-space: nowrap; overflow: hidden; } .rank .rk .parts .ip { width: 20px; height: 20px; border-radius: 3px; } .rank .rk .parts.later { color: var(--muted); }
   .rank .rk .wl { font-weight: 400; } .rank .rk .wl span { overflow: hidden; text-overflow: ellipsis; }
   .rank .tg { font-style: normal; font-size: 12px; font-weight: 700; color: var(--good); padding: 1px 8px; border-radius: 999px; background: rgb(76 201 139 / .12); }
   .rank .ds { min-width: 2.2em; text-align: right; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; } .rank .ds:not([class*="t-"]) { color: var(--muted); }
@@ -847,6 +848,17 @@
   // Pentakill's empowerments come as augment ids the ranking data doesn't name (Nico 2026-11-24: not "#3172").
   /** @type {Record<number, string>} */
   const PENTA = { 3170: "HEAVY · Q", 3171: "POWER · W", 3172: "THRASH · E", 3173: "DOOM · R", 3176: "Pentakill" };
+  // Every augment's name, for cards with no stats yet (King Me, 2026-12-11): shown by name, unscored.
+  /** @type {Record<string, string>} */
+  let allNames = {};
+  fetch(`${SITE}/data/game-names.json`).then((r) => r.json()).then((j) => { allNames = j?.augments ?? {}; }).catch(() => {});
+  const EMPOWER_IDS = [3170, 3171, 3172, 3173];
+  const SLOT_ORDER = ["Q", "W", "E", "R"];
+  /** This champion's Empower picks from the overlay feed (app/data/overlay.json pentakill), or null. */
+  const empowerRow = async () => {
+    const b = await loadBuilds();
+    return game ? /** @type {any} */ (b?.champions?.find((c) => c.id.toLowerCase() === /** @type {CompGame} */ (game).champ.toLowerCase()))?.pentakill ?? null : null;
+  };
 
   // DeepScore tier, as on the site: 50 is average, S from 70, A 59, B 44, C 32, D below.
   /** @param {number} x */
@@ -1012,7 +1024,7 @@
     const d = d0;
     const taken = getTaken(game);
     /** @param {number} id */
-    const name = (id) => d.augments[id]?.[0] ?? PENTA[id] ?? `#${id}`;
+    const name = (id) => d.augments[id]?.[0] ?? PENTA[id] ?? allNames[id] ?? `#${id}`;
     const tier = offer.length ? d.augments[offer[0]]?.[1] : undefined;
     const ranked = rankAugments(d, ck, taken, tier);
     const kit = await loadKit();
@@ -1097,7 +1109,24 @@
     const d = d0;
     const taken = getTaken(game);
     /** @param {number} id */
-    const name = (id) => d.augments[id]?.[0] ?? PENTA[id] ?? `#${id}`;
+    const name = (id) => d.augments[id]?.[0] ?? PENTA[id] ?? allNames[id] ?? `#${id}`;
+    // Pentakill's Empower cards on offer (Nico 2026-12-11: the app hadn't ranked them): best first by the Pentakill
+    // tab's DeepScore for this champion (real Pentakill games, AramHex), the start list before level 18 and the level 18
+    // list (the ultimate allowed) after; an ability already Empowered is left out. Highlight only.
+    const empOffer = offer.filter((id) => EMPOWER_IDS.includes(id) && !taken.includes(id));
+    if (empOffer.length >= 2) {
+      const pk = /** @type {any} */ (await empowerRow());
+      const lvl18 = (game.level ?? 1) >= 18;
+      /** @type {{ slot: string, score: number }[]} */
+      const opts = (lvl18 ? pk?.level18 : pk?.start) ?? [];
+      const rows = empOffer.map((id) => ({ id, o: opts.find((x) => EMPOWER_IDS[SLOT_ORDER.indexOf(x.slot)] === id) }))
+        .sort((a, b) => (b.o?.score ?? -1) - (a.o?.score ?? -1));
+      if (rows.length) appCall = rows[0].id;
+      // Drawn as the offer's cards (same look as every other round, and what the app check counts), best first.
+      const why = `Empower picks best first: DeepScore from real Pentakill games on this champion (${lvl18 ? "level 18 pick, the ultimate allowed" : "start pick"}). Correlated, not causal.`;
+      box.innerHTML = `<div class="offer"><div class="cue gold" title="${esc(why)}">Empower, best first</div>${rows.map((r, j) => `<div class="row aug card${j ? "" : " best"}" title="${esc(why)}">${augIcon(r.id)}<div><div class="name">${esc(PENTA[r.id] ?? "Empower")}</div>${j ? "" : `<span class="badge green">${ico("check")} Take</span>`}</div>${r.o ? `<div class="num big ${tierCls(r.o.score)}">${r.o.score}</div>` : `<div class="num big" title="Too few Pentakill games with it">–</div>`}</div>`).join("")}</div>`;
+      return;
+    }
     const tier = offer.length ? d.augments[offer[0]]?.[1] : undefined;
     const ranked = rankAugments(d, ck, taken, tier);
     // An offer on screen: its augments side by side in ranking order (highlighted, never picked for you). The rest of
@@ -1667,6 +1696,23 @@
         .replace(/^Core: the most played build here with the best DeepScore\.?\s*/, "Core of the best-scoring common build. ")
         .replace(/^(\w+) item: players usually buy it \w+\.?\s*/, "Players usually buy it $1. ").trim().replace(/\.$/, "");
     };
+    // The parts toward the top item, in the engine's own order (buyNow, partPick: simulator rank by champion), shown
+    // alive too (Nico 2026-12-11: "App isn't showing which components it recommends like oblivion orb or Tiamat"; "Show
+    // components affordable"). What your gold buys now, in green; else the first parts to save for, dimmed.
+    const partsFor = (/** @type {number} */ id) => {
+      const r = k?.recipes?.[id];
+      if (!k || !r || !(r[2] ?? []).length || !E.buyNow) return "";
+      const g = /** @type {CompGame} */ (game), gold = g.gold ?? 0;
+      const have = (r[2] ?? []).filter((c) => owned.has(c)).reduce((t, c) => t + (k.recipes[c]?.[1] ?? 0), 0);
+      const now = E.buyNow(k, id, owned, gold, g.champ);
+      if (now?.whole) return `<span class="parts" title="${esc(`Your ${Math.round(gold)} gold buys ${now.name} now`)}">${ico("up")}<span>Buy it now</span></span>`;
+      const b = now ?? E.buyNow(k, id, owned, r[1] - have - 1, g.champ);
+      if (!b || b.whole) return "";
+      const ps = [b, ...(b.also ? [b.also] : [])];
+      const pic = (/** @type {number} */ i) => exactIcon(i) ? `<img class="ip" src="${exactIcon(i)}" alt="" data-drop>` : "";
+      const why = now ? `Your ${Math.round(gold)} gold buys ${ps.map((x) => x.name).join(" and ")} now` : `Parts first, when you have the gold: ${ps.map((x) => `${x.name} (${x.cost} gold)`).join(", then ")}`;
+      return `<span class="parts${now ? "" : " later"}" title="${esc(why)}">${now ? ico("up") : ""}${ps.map((x) => `${pic(x.id)}<span>${esc(x.name)}</span>`).join("")}${now ? "" : `<span class="sm">${ps[0].cost ?? ""}g</span>`}</span>`;
+    };
     const rankLine = (/** @type {CompNamed} */ x, /** @type {number} */ j) => {
       const id = itemId(x.icon ?? "") % 10000;
       const planned = id === plannedId;
@@ -1676,7 +1722,7 @@
       // nothing tested to say: the top option is there for its DeepScore, the number the list ranks by
       const w = itemWhy(x) || (j === 0 && sc ? `Best DeepScore ${sc.how}` : "");
       const dsHtml = typeof ds === "number" ? `<span class="ds ${tierCls(ds)}" title="${esc(`DeepScore ${ds}, tier ${deepTier(ds)}: ${sc?.how} on ${champ?.name ?? "this champion"} (50 is average). The list is ranked by this number.`)}">${ds}</span>` : `<span class="ds" title="No DeepScore yet: too few games with this item on this champion">–</span>`;
-      return `<li class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${x.name}${w ? `: ${w}` : t?.why ? `: ${t.why}` : ""}${typeof ds === "number" ? `\nDeepScore ${ds} (${deepTier(ds)}), ${sc?.how}` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop><span class="nm">${j === 0 && w ? `<span class="nmt">${esc(x.name)}</span>${whyLine(w)}` : esc(x.name)}</span>${t ? `<em class="tg${planned ? " pl" : ""}">${esc(t.tag)}</em>` : ""}${dsHtml}</li>`;
+      return `<li class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${x.name}${w ? `: ${w}` : t?.why ? `: ${t.why}` : ""}${typeof ds === "number" ? `\nDeepScore ${ds} (${deepTier(ds)}), ${sc?.how}` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop><span class="nm">${j === 0 && w ? `<span class="nmt">${esc(x.name)}</span>${whyLine(w)}${partsFor(id)}` : j === 0 && partsFor(id) ? `<span class="nmt">${esc(x.name)}</span>${partsFor(id)}` : esc(x.name)}</span>${t ? `<em class="tg${planned ? " pl" : ""}">${esc(t.tag)}</em>` : ""}${dsHtml}</li>`;
     };
     // Weapon of Destiny taken (Nico 2026-12-11: "Want to see list of best weapon of destiny options in order when
     // augment is taken"): its item options best first, scored as the engine picks them (destinyEnemy: simulated gain
@@ -1707,6 +1753,19 @@
       // slotFirst: Weapon of Destiny, King Me and Ornn upgrade the first Legendary in slots 1-6.
       // masterworkOrder (Ornn, levels 13-17): teammates in the order to forge their Masterwork for (projected)
       p.masterworkOrder?.length ? `<div class="cue blue" title="${esc(`Masterwork order: ${p.masterworkOrder.map((r) => `${r.champ} (${r.item.name})`).join(" > ")}. Biggest simulated gain from +1,000 gold of the slot-1 item's stats first (projected).`)}">${ico("up")} ${p.masterworkOrder.map((r) => `<img class="ii" src="${SITE}/icons/champions/${esc(r.champ)}.webp" alt="" data-drop><img class="ii" src="${src(r.item.icon ?? "")}" alt="" data-drop>`).join(" › ")}</div>` : "",
+      // Pentakill heads-up (Nico 2026-12-11): the second Empower opens at level 18 (the ultimate allowed); from level 16
+      // the best one you don't hold yet, so the pick is ready when the cards come.
+      (() => {
+        const pk = /** @type {any} */ (champ)?.pentakill;
+        const lv = game.level ?? 1;
+        if (game.headliner !== "Pentakill" || !pk || lv < 16 || lv >= 18) return "";
+        const held = getTaken(game).filter((id) => EMPOWER_IDS.includes(id));
+        if (held.length >= 2) return "";
+        const best = (pk.level18 ?? []).find((/** @type {{ slot: string }} */ o) => !held.includes(EMPOWER_IDS[SLOT_ORDER.indexOf(o.slot)]));
+        if (!best) return "";
+        const id = EMPOWER_IDS[SLOT_ORDER.indexOf(best.slot)];
+        return `<div class="cue blue" title="${esc(`Pentakill: your second Empower comes at level 18. Best for ${champ?.name ?? "this champion"} from real Pentakill games: ${PENTA[id]} (DeepScore ${best.score}).`)}">${ico("up")} At 18: <span class="key inl">${esc(PENTA[id] ?? best.slot)}</span></div>`;
+      })(),
       p.slotCue ? `<div class="cue blue" title="${esc(`${p.slotCue.why}${p.slotCue.estimated ? " (estimated pick)" : ""}`)}">${p.slotCue.item.icon ? `<img class="ii" src="${src(p.slotCue.item.icon)}" alt="" data-drop>` : ""} → slot 1</div>` : "",
     ].filter(Boolean);
     // One top action, then at most two cues ranked by importance, the rest on hover (Nico 2026-12-06, "Both" on
@@ -2014,7 +2073,7 @@
   async function showCard(img, kind, id, x, y) {
     const [pv, pk, kd] = await Promise.all([loadPrevs(), loadPicks(), loadKinds()]);
     if (hvEl !== img) return;
-    const name = kind === "items" ? kd?.recipes?.[id]?.[0] : pk?.augments?.[id]?.[0] ?? PENTA[id];
+    const name = kind === "items" ? kd?.recipes?.[id]?.[0] : pk?.augments?.[id]?.[0] ?? PENTA[id] ?? allNames[id];
     if (!name) return;
     // The site's hover data (previews.json): gold, stats and who builds it (items) or who it suits (augments), and the
     // official description. Never a win or pick rate.
