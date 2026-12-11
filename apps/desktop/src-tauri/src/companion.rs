@@ -852,7 +852,8 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
 
 /// Your skin's name and the other nine players' (Live Client Data /playerlist skinName; empty for a default skin).
 fn skins_of(players: &[Value], row: &Value) -> Value {
-    let name = |p: &Value| p.get("skinName").and_then(Value::as_str).filter(|n| *n != "default").unwrap_or("").to_string();
+    let name =
+        |p: &Value| p.get("skinName").and_then(Value::as_str).filter(|n| *n != "default").unwrap_or("").to_string();
     let others: Vec<String> = players
         .iter()
         .filter(|p| !std::ptr::eq(*p as *const Value, row as *const Value))
