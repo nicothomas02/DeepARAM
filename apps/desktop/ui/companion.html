@@ -2019,7 +2019,7 @@
   window.showOver = () => {
     viewNow = "over";
     game = null;
-    takenNow = null; planSkills = null; planSkillsKey = ""; slotNamed = {};
+    takenNow = null; planSkills = null; planSkillsKey = ""; slotNamed = {}; bestOpen = true;
     resetTrack();
     offer = [];
     closedAt = null;
@@ -2049,7 +2049,7 @@
   window.showReview = ({ points, turns, ffFrom, result }) => {
     viewNow = "over";
     game = null;
-    takenNow = null; planSkills = null; planSkillsKey = ""; slotNamed = {};
+    takenNow = null; planSkills = null; planSkillsKey = ""; slotNamed = {}; bestOpen = true;
     // A section shows only when it has something in it (PC app 1.26.24): no chart, no surrender call, without a trace.
     const traced = (points ?? []).length >= 2;
     turns = turns ?? [];
