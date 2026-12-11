@@ -738,7 +738,6 @@ const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
         {"stacks_from_cs", "1: kill stacks (Nasus Q, Sion's Health) at the fight's game minute from the minions each champion kills a minute in real games; 0: the level-based estimate"},
         {"minion_hop_in_reach", "5v5 minion waves: 1 lets a dash refunded on a kill (Irelia's Q) take a minion it kills while its target is already in reach"},
         {"poke_mean", "outside the 5v5: each enemy that steps in alone opens with a poke phase of this many seconds on average (both hold at poke range, no ultimates); 0: off"},
-        {"gap_sustain", "outside the 5v5: between fights (no enemy left standing) life steal and omnivamp heal you for this share of your damage to champions since the last gap, dealt again to minions and in pokes; 0: off"},
         {"aim_most", "1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie), as players line up two; 0: always at the focused enemy"},
         {"realistic", "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands"},
     };
@@ -749,7 +748,7 @@ static bool isModelKey(const std::string& k) {
     return k == "dodge_chance" || k == "reaction_time" || k == "aim_lead" || k == "combo_order" || k == "realistic" ||
            k == "stasis_hp" || k == "stasis_react" || k == "team5_minions" || k == "minion_fill_lo" || k == "minion_attack_gap" ||
            k == "minion_hop_in_reach" || k == "stacks_from_cs" || k == "poke_mean" ||
-           k == "aim_most" || k == "gap_sustain";
+           k == "aim_most";
 }
 
 Library Library::load(const std::string& rulesPath, const Settings& settings, const std::string& gameDir) {
@@ -842,7 +841,6 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.team5PokeHp = std::clamp(m["team5_poke_hp"].asNumber(lib.rules.team5PokeHp), 0.0, 1.0);
     lib.rules.soloPokeMean = std::clamp(m["poke_mean"].asNumber(lib.rules.soloPokeMean), 0.0, 60.0);
     lib.rules.aimMost = m["aim_most"].asNumber(lib.rules.aimMost) > 0 ? 1.0 : 0.0;
-    lib.rules.gapSustain = std::clamp(m["gap_sustain"].asNumber(lib.rules.gapSustain), 0.0, 5.0);
     lib.rules.team5Pace = std::clamp(m["team5_pace"].asNumber(lib.rules.team5Pace), 0.1, 1.0);
     lib.rules.team5ToAce = static_cast<int>(std::clamp(m["team5_to_ace"].asNumber(0.0), 0.0, 3.0));
     if (const auto& r5 = m["team5_attack_rates"]; r5.isObject())
@@ -913,7 +911,6 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     if (auto it = settings.find("minion_attack_gap"); it != settings.end()) lib.rules.minionAttackGap = std::clamp(it->second, 0.0, 5000.0);
     if (auto it = settings.find("poke_mean"); it != settings.end()) lib.rules.soloPokeMean = std::clamp(it->second, 0.0, 60.0);
     if (auto it = settings.find("aim_most"); it != settings.end()) lib.rules.aimMost = it->second > 0 ? 1.0 : 0.0;
-    if (auto it = settings.find("gap_sustain"); it != settings.end()) lib.rules.gapSustain = std::clamp(it->second, 0.0, 5.0);
     if (lib.rules.realistic < 0.5) {  // simple calculation: nothing dodged, nothing missed, every attack window used
         lib.rules.dodgeChance = 0;
         lib.rules.enemyHitChance = 1;
@@ -2672,10 +2669,7 @@ private:
     double kitCcChance_ = -1;                // the chance each enemy ability's crowd control lands (-1: as cast)
     Rng respawnRng_{1, 4};
     Rng pokeRng_{1, 7};
-    mutable double pokeUntil_ = -1;
-    // Model gap_sustain: your damage to champions since the last gap between fights, all of it, from attacks (life
-    // steal) and physical (physical vamp).
-    double gapDmg_ = 0, gapDmgAttack_ = 0, gapDmgPhys_ = 0;  // outside the 5v5: the poke phase with the enemy in front lasts until then (-1: none)
+    mutable double pokeUntil_ = -1;  // outside the 5v5: the poke phase with the enemy in front lasts until then (-1: none)
     bool soloPokeOn() const { return !tf_ && rules_.soloPokeMean > 0 && rules_.realistic >= 0.5 && !sc_.fixedTarget; }
     void startPoke(double now) {
         double u = pokeRng_.uniform();
@@ -3795,18 +3789,6 @@ private:
         }
     }
 
-    // Model gap_sustain (Nico 2026-12-11, Guardian's Hammer on Zeri: sustain over the game): between fights, with no
-    // enemy left standing, the champion clears minions and trades pokes; its life steal (attacks), physical vamp and
-    // omnivamp heal it for that damage, taken as gap_sustain x its damage to champions since the last gap (real games:
-    // about half of all damage goes to minions and monsters). Only the vamp it has when the gap starts.
-    void gapHeal(double now) {
-        const double saved = t_;
-        t_ = now;
-        const double vamp = lifesteal_ * gapDmgAttack_ + FX("physical_vamp") * gapDmgPhys_ + (omnivamp_ + buffVamp_) * gapDmg_;
-        if (vamp > 0) heal(rules_.gapSustain * vamp * vampStat(), true);
-        gapDmg_ = gapDmgAttack_ = gapDmgPhys_ = 0;
-        t_ = saved;
-    }
     void respawn(Enemy& e, double now) {
         const EnemyProfile* next = nextEnemy(e.profile);
         if (next != e.profile && rules_.enemyAbilities > 0) addEnemyKit(next);
@@ -3822,11 +3804,6 @@ private:
         e.home = {me_.x + std::min(sc_.startDistance, std::max(e.reach, 550.0) + 250.0), std::clamp(moveRng_.normal(0, sc_.enemySpread), -rules_.laneHalfWidth,
                                                          rules_.laneHalfWidth)};
         e.pos = e.home;
-        if (rules_.gapSustain > 0 && !tf_ && !sc_.fixedTarget) {
-            bool others = false;
-            for (const auto& o : enemies_) others = others || (&o != &e && o.alive);
-            if (!others) gapHeal(now);
-        }
         if (soloPokeOn()) {  // it steps in alone: the next fight opens with pokes too (Rules::soloPokeMean)
             bool others = false;
             for (const auto& o : enemies_) others = others || (&o != &e && o.alive);
@@ -4648,11 +4625,6 @@ private:
             ichor(heal(dmg * ls * vampStat(), true));
         } else {
             heal(dmg * vamp * vampStat(), true);
-        }
-        if (rules_.gapSustain > 0 && !tf_) {
-            gapDmg_ += dmg;
-            if (physicalAttack) gapDmgAttack_ += dmg;
-            if (type == DamageType::Physical) gapDmgPhys_ += dmg;
         }
         target->hp -= dmg;
         // Elixir of Sorcery: damaging a champion also deals tag_true true damage, once per tag_true_cd seconds per

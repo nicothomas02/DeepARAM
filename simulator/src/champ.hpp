@@ -618,10 +618,6 @@ struct Rules {
     // 1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie),
     // as players line up two or three; 0: always at the focused enemy. Model key aim_most.
     double aimMost = 0;
-    // Outside the 5v5: between fights (no enemy left standing) life steal, physical vamp and omnivamp heal you for this
-    // share of your damage to champions since the last gap, dealt again to minions and in pokes. Model key gap_sustain;
-    // 0: off.
-    double gapSustain = 0;
     double minuteAt(int level) const {
         if (levelMinutes.empty()) return 1e9;
         return levelMinutes[static_cast<size_t>(std::clamp(level, 1, static_cast<int>(levelMinutes.size())) - 1)];

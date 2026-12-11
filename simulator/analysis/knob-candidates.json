@@ -16,12 +16,6 @@
     {"id": "three-enemies-half-damage", "set": ["team_size=3", "enemy_damage_scale=0.5"], "since": "2026-12-11",
      "why": "until_death_damage_scale 5.2 was tuned for one enemy; three enemies at that scale cut a champion's life from about 27-34 s to 11-12 s (Jinx, Malphite, Veigar). Half the enemy damage gives 15-17 s."},
     {"id": "three-enemies-third-damage", "set": ["team_size=3", "enemy_damage_scale=0.35"], "since": "2026-12-11",
-     "why": "As above with about a third of the enemy damage (each of three enemies hitting like a third of one): 18-20 s lives."},
-    {"id": "gap-sustain-1", "set": ["gap_sustain=1"], "since": "2026-12-11",
-     "why": "Nico 2026-12-11 (Guardian's Hammer on Zeri): life steal and omnivamp heal between fights from minions and pokes, as much damage again as dealt to champions (real games: about half of all damage goes to minions and monsters)."},
-    {"id": "gap-sustain-half", "set": ["gap_sustain=0.5"], "since": "2026-12-11",
-     "why": "As gap-sustain-1 with half the damage between fights."},
-    {"id": "gap-sustain-1-three-enemies", "set": ["gap_sustain=1", "team_size=3"], "since": "2026-12-11",
-     "why": "gap-sustain-1 with the 3-enemy fight (PR #1234, waiting on Nico's re-pin)."}
+     "why": "As above with about a third of the enemy damage (each of three enemies hitting like a third of one): 18-20 s lives."}
   ]
 }
