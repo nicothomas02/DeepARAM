@@ -324,6 +324,11 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ab.perStackCalc = a["per_stack_calc"].asString("");
         ab.perStackCashout = static_cast<int>(a["per_stack_cashout"].asNumber(0));
         ab.toggle = a["toggle"].asBool(false);
+        ab.once = a["once"].asBool(false);
+        ab.marks = std::max(1, static_cast<int>(a["marks"].asNumber(1)));
+        ab.uptime = std::max(0.0, a["uptime"].asNumber(0));
+        ab.lockCasts = a["lock_casts"].asBool(false);
+        ab.takedownCast = a["takedown_cast"].asBool(false);
         if (a["placed"].isObject()) {
             const json::Value& pl = a["placed"];
             ab.placed = true;
@@ -1324,6 +1329,7 @@ struct Enemy {
     double physMult = 1, magicMult = 1, trueMult = 1;
     bool alive = true;
     double respawnAt = 0, burnUntil = -1, conduitAt = -1, conduitUntil = -1, heartsteelAt = 0;
+    int storm = 0; double stormAt = -1e9, stormStunAt = -1e9;  // Mark of the Storm marks on it, last mark, last stun from it
     int conduitN = 0, conduitCast = -1;  // Infernal Conduit: Burn stacks and the cast that last applied one
     double killStore = 0;  // It's Killing Time: damage stored on this enemy, detonated as true when the mark ends
     double frozenUsed = -2;  // Sejuani's Icebreaker: the stun (by its end time) whose Frozen mark was consumed
@@ -1599,6 +1605,9 @@ private:
     std::array<double, 4> castAt_{{-1e9, -1e9, -1e9, -1e9}};  // when Q, W, E and R were last cast
     size_t pressCast_ = static_cast<size_t>(-1);  // an ability pressed for low Health whose hit is still to land
     double msDiffAmp_ = 0, hsp_ = 1, hspStat_ = 0, healAmp_ = 1, cdr_ = 0, incomingMult_ = 1, shrink_ = 0, rWindowAmp_ = 0, openAmp_ = 0, openFor_ = 0, zoneAmp_ = 0, zoneFor_ = 0;
+    double takedownCastReady_ = 0;  // Ability::takedownCast
+    int pyroStacks_ = 0;            // Pyromania stacks (cast_cc_every)
+    double doomReady_ = 0;          // Doom (cast_cc_cd): when the next cast's fear is up
     double rInvulnReady_ = 0, rBuffReady_ = 0, rRefreshReady_ = 0, rAwakenReady_ = 0, rWindowReady_ = 0, rCcReady_ = 0;
     double rUnstopReady_ = 0, rReductionReady_ = 0, rVampUntil_ = -1, takedownVampUntil_ = -1, rBasicAhUntil_ = -1, rWindowUntil_ = -1;
     double reductionUntil_ = -1, firstHitAt_ = -1, lowHealReady_ = 0, nextInvuln_ = 1e18, reviveFrac_ = 0;
@@ -1776,6 +1785,8 @@ private:
     double danceReady_ = 0;  // Totentanz: when A Dance with Death is back
     double growHp_ = 0, growUntil_ = -1;  // Growth Spurt's max Health and when it ends
     bool danceOn_ = false;
+    bool deathActing_ = false;
+    double attackLockUntil_ = -1;  // Ability::lockCasts: no attacks until then  // in a death passive's borrowed time (Karthus, Kog'Maw, Sion)
 
     static double levelScale(int level) { return statGrowth(level); }
 
@@ -1797,6 +1808,11 @@ private:
                 const std::string base = k.substr(0, n - 4);
                 const double v1 = get(b, base + "_l1");
                 out[base] += v1 + (v - v1) * lv;
+            } else if (const size_t lv = k.rfind("_lv"); lv != std::string::npos && lv + 3 < n &&
+                       k.find_first_not_of("0123456789", lv + 3) == std::string::npos) {
+                // A step the game adds at a champion level (its ByCharLevelBreakpoints): "x_lv6" joins "x" from level 6.
+                if (sc_.level >= std::stoi(k.substr(lv + 3))) out[k.substr(0, lv)] += v;
+                else out[k.substr(0, lv)] += 0.0;
             } else if (n > 4 && k.compare(n - 4, 4, "_b18") == 0) {
                 // Item values that hold until level 8, then grow by the same step each level 9-18 (Kraken
                 // Slayer, Immortal Shieldbow: the bin's ByCharLevelBreakpoints at level 9).
@@ -1950,6 +1966,8 @@ private:
             hasDash_ |= a.geo.move != Move::None;
             hasImmobilize_ |= immobilizes(a);
         }
+        // Kit crowd control that rides on casts (Pyromania, Doom, Mark of the Storm) counts too.
+        for (const char* k : {"cast_cc_every", "cast_cc_cd", "mark_stun"}) hasImmobilize_ |= get(ch_.kitEffects, k) > 0;
         double bestBlade = -1;
         // Melee or ranged for the "__ranged" values: Draw Your Sword makes you melee, Kayle's kit ranged from level 6.
         bool rangedFor = ch_.ranged;
@@ -2819,6 +2837,7 @@ private:
         else veilMe(a.veil, from);
         if (!a.veil.acts) cc_.push_back({now, from + a.veil.duration});  // in stasis you can't act
         if (a.veil.use == Veil::Use::Low && !a.hits.empty()) pressCast_ = i;
+        else if (a.slot == 'R') ultEvent(now);
         if (trace_) {
             TraceEvent ev;
             ev.t = now; ev.kind = "cast"; ev.slot = a.slot; ev.text = "self"; ev.x = me_.x; ev.y = me_.y;
@@ -3169,9 +3188,21 @@ private:
                 if (!e.alive && now >= e.respawnAt) respawn(e, now);
             if (dieAt_ >= 0 && now >= dieAt_) {  // the borrowed time is up
                 dieAt_ = -1;
-                posClock_ = now;
-                die(now);
-                return true;
+                danceOn_ = false;
+                if (deathActing_) {  // the death passive's time is over: its attack speed and on-hits go
+                    deathActing_ = false;
+                    asCap_ = std::max(rules_.asCap, FX("as_cap"));
+                    if (FX("as_fixed") > 0) asCap_ = FX("as_fixed");
+                    if (ch_.deathAs > 0) { tempAs_ -= 100; updateAs(); }
+                    deathOnhit_ = 0;
+                    if (!ch_.deathAbilities) readyAt_.assign(readyAt_.size(), now);
+                }
+                // A death passive after Totentanz runs out, or Hellbent's revive after a death passive's time.
+                if (!kitCheatDeath(now) && !reviveCheat(now)) {
+                    posClock_ = now;
+                    die(now);
+                    return true;
+                }
             }
             if (growUntil_ >= 0 && now >= growUntil_) endGrow();
             if (reviveAt_ >= 0 && now >= reviveAt_) {
@@ -4011,6 +4042,39 @@ private:
         }
         return at;
     }
+    // Crowd control you land, from an ability or a kit passive riding on one: applied, then the immobilize event
+    // (Cruelty, Courage of the Colossus, Impassable, Soul Eater, Imperial Mandate) when it holds the enemy in place.
+    void landCc(Enemy* e, const std::string& cc, double dur, double slow) {
+        applyCc(*e, cc, dur, slow);
+        if (cc.empty() || cc == "slow" || cc == "silence") return;
+        trigger(OnImmobilize, e);
+        if (FX("immob_vuln") > 0) {  // Imperial Mandate's Command: 7% Vulnerable for 4 s
+            const double vdur = FX("immob_vuln_duration");
+            // Your allies' damage on it too, spread over the enemies standing like your resist cuts.
+            int standing = 0;
+            for (const auto& o : enemies_) standing += o.alive ? 1 : 0;
+            const double was = std::max(t_, e->vulnUntil), added = t_ + vdur - was;
+            if (added > 0 && standing > 0)
+                res_.allyGain += rules_.ally.nearby * rules_.ally.dps * FX("immob_vuln") * added / standing;
+            e->vulnUntil = t_ + vdur;
+            e->vulnAmp = FX("immob_vuln");
+        }
+    }
+    // Mark of the Storm: marks on one enemy (6 s each); mark_stun_marks of them stun it for mark_stun seconds, or
+    // mark_stun_again within mark_window of its last such stun. True when it stunned.
+    bool markStorm(Enemy* e, int marks) {
+        if (t_ - e->stormAt > FX("mark_window")) e->storm = 0;
+        e->stormAt = t_;
+        bool stunned = false;
+        const int need = std::max(1, static_cast<int>(FX("mark_stun_marks")));
+        for (e->storm += marks; e->storm >= need && e->alive; e->storm -= need) {
+            const bool again = t_ - e->stormStunAt < FX("mark_window");
+            e->stormStunAt = t_;
+            landCc(e, "stun", again ? FX("mark_stun_again") : FX("mark_stun"), 0.0);
+            stunned = true;
+        }
+        return stunned;
+    }
     void applyCc(Enemy& e, const Ability& a) { applyCc(e, a.cc, a.ccDuration, a.ccSlow); }
     void applyCc(Enemy& e, const std::string& cc, double dur, double slow) {
         if (tf_ && !cc.empty()) teamCc(e, cc, dur, slow);
@@ -4173,6 +4237,12 @@ private:
             if (get(b.second->buffStats, "until_kill") > 0) b.first = std::min(b.first, t_);
         kitOnKill(*target);
         if (takedowns > 0) takedownCooldowns();
+        if (takedowns > 0)
+            for (const Ability& a : ch_.abilities)
+                if (a.takedownCast && t_ >= takedownCastReady_) {
+                    takedownCastReady_ = t_ + cooldownOf(a);
+                    if (a.slot == 'R') ultEvent(t_);
+                }
         essenceReset();
         // RISE: killing a champion with the ultimate itself (its killing blow; game text "use it to kill") gives the
         // ultimate a recast for 5 s (up to 2 from one cast), each recast 25% stronger than the cast before. The recast
@@ -4912,6 +4982,20 @@ private:
         if (nailSlot_ >= 0 && &a == &ch_.abilities[static_cast<size_t>(nailSlot_)])  // Pin Cushion: the window opens (a recast extends it)
             nailUntil_ = std::max(nailUntil_, t_ + (a.buffDuration > 0 ? a.buffDuration : a.duration));
         if (a.invuln > 0) invulnUntil_ = std::max(invulnUntil_, t_ + a.invuln);  // Pantheon E: blocks the damage in front
+        // Kit crowd control riding on casts (kit_passives.json, values from the game files). Pyromania (Annie): every
+        // cast adds a stack; at cast_cc_every stacks the next cast that hits stuns. Doom (Vex): the first cast that
+        // hits once cast_cc_cd is up fears. Mark of the Storm (Kennen): each ability hit marks (Ability::marks).
+        std::string kitCcType;
+        double kitCcDur = 0;
+        bool kitCcLanded = false;
+        const bool lands = !targets.empty() && !a.hits.empty();
+        if (FX("cast_cc_every") > 0) {
+            if (lands && pyroStacks_ >= static_cast<int>(FX("cast_cc_every"))) { kitCcDur = FX("cast_stun"); pyroStacks_ = 0; }
+            else pyroStacks_ = std::min(pyroStacks_ + 1, static_cast<int>(FX("cast_cc_every")));
+        }
+        if (FX("cast_cc_cd") > 0 && lands && t_ >= doomReady_) { kitCcDur = FX("cast_fear"); doomReady_ = t_ + FX("cast_cc_cd"); }
+        if (kitCcDur > 0) { kitCcType = FX("cast_stun") > 0 ? "stun" : "fear"; kitCcLanded = true; }
+        const int stormMarks = FX("mark_stun") > 0 && !a.hits.empty() ? a.marks : 0;
         const size_t ownHits = shot.hits.size();
         for (size_t ti = 0; ti < targets.size(); ++ti) {
             Enemy* e = targets[ti].first;
@@ -5013,23 +5097,9 @@ private:
             }
             if (!walled && !a.elseCc.empty() && ccNow && e->alive) applyCc(*e, a.elseCc, a.elseCcDuration, a.elseCcSlow);
             if (a.veil.onHit && e->alive) veilEnemy(*e, a.veil, t_);  // Poppy R: untargetable while it flies
-            if (walled && !a.cc.empty() && ccNow && e->alive) {
-                applyCc(*e, a);
-                if (immobilizes(a)) {
-                    trigger(OnImmobilize, e);
-                    if (FX("immob_vuln") > 0) {  // Imperial Mandate's Command: 7% Vulnerable for 4 s
-                        const double dur = FX("immob_vuln_duration");
-                        // Your allies' damage on it too, spread over the enemies standing like your resist cuts.
-                        int standing = 0;
-                        for (const auto& o : enemies_) standing += o.alive ? 1 : 0;
-                        const double was = std::max(t_, e->vulnUntil), added = t_ + dur - was;
-                        if (added > 0 && standing > 0)
-                            res_.allyGain += rules_.ally.nearby * rules_.ally.dps * FX("immob_vuln") * added / standing;
-                        e->vulnUntil = t_ + dur;
-                        e->vulnAmp = FX("immob_vuln");
-                    }
-                }
-            }
+            if (walled && !a.cc.empty() && ccNow && e->alive) landCc(e, a.cc, a.ccDuration, a.ccSlow);
+            if (kitCcDur > 0 && e->alive) landCc(e, kitCcType, kitCcDur, 0.0);  // Pyromania, Doom
+            if (stormMarks > 0 && e->alive && markStorm(e, stormMarks)) kitCcLanded = true;  // Mark of the Storm
             // Death Lotus (live bug, League wiki): its on-attack modifier also cuts the item effects its damage sets
             // off (Luden's, Liandry's, Blackfire, Alternator), to the daggers' on-hit effectiveness.
             itemProcScale_ = a.procModifierBug && a.appliesOnHit ? a.onHitEff : 1.0;
@@ -5085,7 +5155,7 @@ private:
             for (size_t j = 0; j < ch_.abilities.size(); ++j)
                 if (a.resets.find(ch_.abilities[j].slot) != std::string::npos && readyAt_[j] < 1e17 && readyAt_[j] > t_)
                     readyAt_[j] = t_;
-        if (!targets.empty() && immobilizes(a) && ccNow && (a.wallReach <= 0 || wallAny)) stackEvent(OnImmobilize);
+        if (!targets.empty() && ((immobilizes(a) && ccNow && (a.wallReach <= 0 || wallAny)) || kitCcLanded)) stackEvent(OnImmobilize);
         // Echo Cast: a copy of the ability goes off again.
         if (recast > 0)
             for (auto& [e, w] : targets)
@@ -5370,7 +5440,15 @@ private:
     }
     // Lethal damage at time `at`: true if a passive or the ultimate keeps the champion going.
     bool cheatDeath(double at) {
+        // Totentanz first: a summoner spell pressed before the blow lands. Then the kit's own death passive (Karthus,
+        // Sion, Kog'Maw), then Hellbent's revive; a kit that keeps acting after death gets the revive when that time
+        // runs out (advance), so the two don't cancel each other out. ASSUMPTION: the order of a revive and a death
+        // passive (the League wiki isn't read here); either order gives each its one use.
+        if (danceCheat(at)) return true;
         if (kitCheatDeath(at)) return true;
+        return reviveCheat(at);
+    }
+    bool danceCheat(double at) {
         // Totentanz (A Dance with Death, summoner spell): Unkillable at dance_min_hp for dance_duration; a takedown in
         // that time heals and ends it (onKill), otherwise you die when it runs out. ASSUMPTION: cast on the hit that
         // would kill (like Hellbent's revive), when it is back (dance_cd, ready at the fight's start as often as
@@ -5383,6 +5461,9 @@ private:
             recordSelf(at, "defy");
             return true;
         }
+        return false;
+    }
+    bool reviveCheat(double at) {
         // Hellbent: revive once, a few seconds later, with a share of max Health.
         if (augReviveUsed_ || FX("revive_frac") <= 0) return false;
         augReviveUsed_ = augRevive_ = true;
@@ -5404,6 +5485,7 @@ private:
         }
         if (!rng_.chance(ch_.deathChance)) return false;
         if (ch_.deathAct > 0) {  // keeps fighting, then dies
+            deathActing_ = true;
             invulnUntil_ = dieAt_ = at + ch_.deathAct;
             myHp_ = 1;
             if (ch_.deathAs > 0) { asCap_ = ch_.deathAs; tempAs_ += 100; updateAs(); }  // pinned to the cap
@@ -5753,7 +5835,10 @@ private:
                 stacks = r.first;
             }
             const double spin = a->spinning ? 1 + get(fx_, a->slot == 'R' ? "spin_amp_r" : "spin_amp") : 1;  // Spin To Win
-            for (const auto& h : a->hits) dealHit(e, hitRaw(h, *e) * abilityAmp_ * stacks * spin * eff, h, src);
+            // An on-hit buff cast every cooldown for `uptime` seconds (Kog'Maw W) is up that share of the time, so
+            // its slot's ability haste (Bread and Jam) raises it.
+            const double up = a->uptime > 0 ? std::min(1.0, a->uptime / std::max(0.25, cooldownOf(*a))) : 1.0;
+            for (const auto& h : a->hits) dealHit(e, hitRaw(h, *e) * abilityAmp_ * stacks * spin * eff * up, h, src);
         }
     }
 
@@ -6084,6 +6169,7 @@ private:
                 spend(a.cost, now);
             }
             p.on = true; p.at = P().pos; p.since = now; p.lastIn = now;
+            if (a.slot == 'R') ultEvent(now);
         }
         at = p.at;
         return true;
@@ -6650,6 +6736,17 @@ private:
         for (auto& [a, b] : cc_)
             if (a >= from && a < until) a = std::min(b, until);
         cc_.erase(std::remove_if(cc_.begin(), cc_.end(), [](const auto& c) { return c.first >= c.second; }), cc_.end());
+    }
+
+    // The ultimate cast as an event at `now`, for ultimates cast outside castAbility: a held one pressed for low
+    // Health with no hit of its own (Taric R) or self-cast (Lissandra R), a placed toggle switching on (Anivia R),
+    // an active that needs a takedown (Bel'Veth R). Augments and items that act on casting R see it.
+    void ultEvent(double now) {
+        const double keep = t_;
+        t_ = now;
+        onUltimate({});
+        itemUltimate();
+        t_ = keep;
     }
 
     // Augments that act when you cast your ultimate.
@@ -7644,6 +7741,7 @@ bool Fight::step() {
                 if (rechargeAt_[i] >= 1e17) rechargeAt_[i] = t_ + every;
                 readyAt_[i] = charges_[i] > 0 ? t_ + std::max(a.ammoGap, 0.25) : rechargeAt_[i];
             }
+            if (a.once) readyAt_[i] = 1e18;
             if (isChain(a) && ++chainCast_[i] < a.casts) {  // the next cast of the chain is up after the gap
                 readyAt_[i] = t_ + a.recastGap;
                 chainUntil_[i] = t_ + a.recastWindow;
@@ -7658,13 +7756,15 @@ bool Fight::step() {
             kitAfterCast(i);
             if (a.veil.on() && !a.veil.castStart) veilFromCast(i, castStart, t_);
             // A channel's lock, or a state you can't act in (Vladimir's pool, Master Yi mid-strike), holds you.
-            const double lockEnd = std::max(a.lock > 0 ? t_ + a.lock : t_, veilLockUntil_);
+            const double lockEnd = std::max(a.lock > 0 && !a.lockCasts ? t_ + a.lock : t_, veilLockUntil_);
+            if (a.lockCasts && a.lock > 0) attackLockUntil_ = std::max(attackLockUntil_, t_ + a.lock);
             if (lockEnd > t_ + 1e-9) {
                 busyUntil_ = onTick(lockEnd);
                 t_ = std::min(busyUntil_, duration_);
                 if (advance(t_)) break;
             }
             nextAttack_ = a.attackReset ? t_ : std::max(nextAttack_, t_);
+            nextAttack_ = std::max(nextAttack_, attackLockUntil_);  // lock_casts: attacks wait out the charge
             cast = true;
             break;
         }

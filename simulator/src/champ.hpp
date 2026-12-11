@@ -142,6 +142,11 @@ struct Ability {
     Geometry geo;
     bool aura = false;  // per-second damage on a toggle or very short cooldown: always on
     bool toggle = false; // switched on while enemies are in reach (Singed Q, Karthus E, Amumu W)
+    double uptime = 0;   // an on-hit buff lasting this long each cooldown (Kog'Maw W, 8 s): its hits count for that share
+    bool lockCasts = false;  // its lock holds your attacks only: other abilities can be cast meanwhile (Vladimir E's charge)
+    int marks = 1;       // Mark of the Storm marks one cast puts on each enemy hit (Kennen R: 6 bolts)
+    bool once = false;   // cast once a fight (Quinn R: flown in out of combat before the fight)
+    bool takedownCast = false;  // its active needs a takedown first (Bel'Veth R's Void Coral): cast as the takedown happens
     // A placed toggle (Anivia R): the area stays where it was put, deals placedForming of its damage while it
     // forms (placedForm seconds) and placedFormed after; it ends when no enemy has been in it for a second, you
     // are hard crowd controlled, walk beyond placedTether, or can't pay placedDrain mana a second, and its
