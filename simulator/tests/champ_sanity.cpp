@@ -135,7 +135,7 @@ int main(int argc, char** argv) {
         CHECK(summarize(runTrials(lib, *karthus, cap, ksc, 0, 300)).meanTimeAlive >
                   summarize(runTrials(lib, mortal, cap, ksc, 0, 300)).meanTimeAlive + 5,
               "Karthus fights on after dying");
-        CHECK(sc.teamSize == 1, "one enemy by default");
+        CHECK(sc.teamSize == 3, "three enemies by default");
         // Enemies come with their most popular build; a listed build replaces it, and listed
         // stats replace what the build gives.
         bool built = true;
@@ -183,25 +183,27 @@ int main(int argc, char** argv) {
               "skillshots land less when enemies dodge more");
 
         const ChampionKit* garen = lib.find("Garen");
-        const FightTrace gt = traceFight(lib, *garen, Build{{"trinity"}, {}}, lib.scenarioFor(*garen), 3);
         bool onLane = true, melee = true;
         int attacks = 0;
-        std::vector<double> last;  // latest positions
-        int focus = -1;
-        for (const auto& e : gt.events) {
-            if (e.kind == "pos") {
-                last = e.pos;
-                for (size_t i = 0; i + 2 < e.pos.size(); i += 3) onLane &= std::fabs(e.pos[i + 2]) <= 551;
-            }
-            if (e.kind == "focus") focus = e.target;
-            if (e.kind == "attack" && last.size() >= 3) {
-                ++attacks;
-                for (size_t i = 3; i + 2 < last.size(); i += 3)
-                    if (static_cast<int>(last[i]) == e.target)
-                        melee &= std::hypot(last[i + 1] - last[1], last[i + 2] - last[2]) <= garen->attackRange + 130 + 80;
+        // Several fights: against three enemies a lone one-item Garen is often kited down before he reaches
+        // anyone, and the enemy he swings at can die mid-swing (that attack is lost, never moved to the next
+        // enemy he focuses, however far away).
+        for (int seed = 1; seed <= 8; ++seed) {
+            const FightTrace gt = traceFight(lib, *garen, Build{{"trinity"}, {}}, lib.scenarioFor(*garen), seed);
+            std::vector<double> last;  // latest positions
+            for (const auto& e : gt.events) {
+                if (e.kind == "pos") {
+                    last = e.pos;
+                    for (size_t i = 0; i + 2 < e.pos.size(); i += 3) onLane &= std::fabs(e.pos[i + 2]) <= 551;
+                }
+                if (e.kind == "attack" && last.size() >= 3) {
+                    ++attacks;
+                    for (size_t i = 3; i + 2 < last.size(); i += 3)
+                        if (static_cast<int>(last[i]) == e.target)
+                            melee &= std::hypot(last[i + 1] - last[1], last[i + 2] - last[2]) <= garen->attackRange + 130 + 80;
+                }
             }
         }
-        (void)focus;
         CHECK(onLane, "everyone stays on the lane");
         CHECK(attacks > 0 && melee, "a melee champion attacks only from melee range");
 
