@@ -520,8 +520,14 @@ def main():
     large = {re.sub(r"_small\.png$", "_large.png", u) for u in cd_urls if re.search(r"/augments/icons/[^/]+_small\.png$", u, re.I)}
     fetch_all(large - cd_urls, args.refresh, "augment large icons (Arena ones have none)")
     prune_swapped(swap, replay_files, set(used.values()))
-    for old in os.listdir(os.path.join(OUT, "dd")):  # keep only the live patch's copies (img/ isn't versioned)
-        if old not in (ver, "img"):
+    # Keep the live patch's copies and the patch before it (img/ isn't versioned): an app or tab opened before the
+    # switch still holds the old links, and deleting them broke every item and spell picture in the open app on
+    # 16.24 day one (Nico 2026-12-11). Older ones go.
+    def vkey(v):
+        return [int(x) if x.isdigit() else 0 for x in v.split(".")]
+    olds = sorted((d for d in os.listdir(os.path.join(OUT, "dd")) if d not in (ver, "img") and vkey(d) < vkey(ver)), key=vkey)
+    for old in os.listdir(os.path.join(OUT, "dd")):
+        if old not in (ver, "img") and old not in olds[-1:]:
             shutil.rmtree(os.path.join(OUT, "dd", old))
     fetch_fonts()
     fetch_three()

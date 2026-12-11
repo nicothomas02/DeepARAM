@@ -889,27 +889,9 @@ interface SimPanelPick {
   augs: string[];
 }
 
-/** A simulated build offered to The Kitchen. */
-interface SimKitchenBuild {
-  champion: string;
-  items: string[];
-  augments: string[];
-  sim: { mode: string; mean_dps: number; survival_rate: number; time_alive: number };
-}
-
 /** /data/sim-builds.json: the champion page's recommended build, by item and augment number. */
 interface SimRecBuilds {
   champions: Record<string, { items: number[]; augments: number[] }>;
-}
-
-/** The site's bot check (Cloudflare Turnstile). */
-interface SimTurnstile {
-  render(el: HTMLElement, opts: { sitekey: string; appearance: string; callback: (token: string) => void; "error-callback": () => void }): string;
-  remove(id: string): void;
-}
-
-interface Window {
-  turnstile?: SimTurnstile;
 }
 
 /** The panel's elements by id; the null ones are added by the panel itself or only on some pages. */
@@ -938,14 +920,5 @@ interface SimPanelElements {
   advBtn: HTMLButtonElement;
   advApply: HTMLButtonElement;
   advCancel: HTMLButtonElement;
-  submitBox: HTMLDivElement;
-  submitCheck: HTMLDivElement | null;
-  kitchenBtn: HTMLButtonElement;
-  kitchenForm: HTMLFormElement;
-  kitchenNote: HTMLSpanElement;
-  kitchenTitle: HTMLInputElement;
-  kitchenDesc: HTMLTextAreaElement;
-  kitchenSend: HTMLButtonElement;
-  kitchenCancel: HTMLButtonElement;
   alts: HTMLDivElement;
 }

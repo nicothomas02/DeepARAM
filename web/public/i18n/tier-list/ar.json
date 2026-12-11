@@ -132,5 +132,7 @@
  "Teams like this won {p}%": "فازت الفرق المشابهة بنسبة {p}%",
  "Teams like this won {p}% (± {r} points, 95% range) of {n} games": "فازت الفرق المشابهة بنسبة {p}% (± {r} نقطة، نطاق 95%) من {n} مباراة",
  "From {n} whole teams in real games. Teams built like this won this often; that doesn't mean the shape is why. Shapes with fewer than {min} games are left out.": "من {n} فريقًا كاملًا في مباريات حقيقية. فازت الفرق المبنية بهذا الشكل بهذه النسبة؛ وهذا لا يعني أن الشكل هو السبب. تُستبعد الأشكال التي لديها أقل من {min} مباراة.",
- "Each augment's DeepScore compares it with the others of its rarity.": "تقارن DeepScore كل معزز بغيره من نفس الندرة."
+ "Each augment's DeepScore compares it with the others of its rarity.": "تقارن DeepScore كل معزز بغيره من نفس الندرة.",
+ "Augment items": "عناصر التعزيزات",
+ "More": "المزيد"
 }

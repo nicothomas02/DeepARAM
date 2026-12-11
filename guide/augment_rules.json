@@ -1,5 +1,5 @@
 {
- "patch": "16.23.8418428",
+ "patch": "16.24.8469498",
  "levels": [
   3,
   7,
@@ -20,9 +20,9 @@
    "withRerolls": 0.0638
   },
   "Prismatic": {
-   "pool": 71,
-   "offer": 0.0423,
-   "withRerolls": 0.0845
+   "pool": 72,
+   "offer": 0.0417,
+   "withRerolls": 0.0833
   }
  },
  "tiers": {
@@ -211,6 +211,7 @@
   "2131": "Silver",
   "2132": "Gold",
   "2133": "Gold",
+  "2134": "Prismatic",
   "2135": "Prismatic",
   "2136": "Silver",
   "2138": "Silver",
@@ -349,7 +350,7 @@
    "id": 773077,
    "name": "Tiamat",
    "how": "free",
-   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3077_tiamat.project_jade.png",
+   "icon": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3077_tiamat.png",
    "augmentId": 2141,
    "augment": "Ultra Hydra",
    "augmentTier": "Prismatic"

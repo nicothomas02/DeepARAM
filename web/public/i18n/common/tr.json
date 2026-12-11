@@ -213,7 +213,7 @@
  "See all champions →": "Tüm şampiyonları gör →",
  "{ds} DeepScore · {wr} win · {pr} pick": "{ds} DeepScore · {wr} galibiyet · {pr} seçilme",
  "This page doesn't exist.": "Bu sayfa yok.",
- "It may have moved, or the link has a typo. Search with / or ⌘K, or try one of these.": "Taşınmış olabilir ya da bağlantıda yazım hatası var. / veya ⌘K ile ara ya da bunlardan birini dene.",
+ "It may have moved, or the link has a typo. Search with / or {key}, or try one of these.": "Taşınmış olabilir ya da bağlantıda yazım hatası var. / veya {key} ile ara ya da bunlardan birini dene.",
  "Did you mean": "Bunu mu demek istedin",
  "Stats over": "İstatistik aralığı",
  "Last patch": "Önceki yama",

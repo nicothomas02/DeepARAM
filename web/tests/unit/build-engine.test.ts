@@ -79,7 +79,7 @@ import {
   minutesLeft,
   consumablePick,
   CONVERTER_TIMING,
-  CONVERTER_FLIPS, CONVERTER_REAL, AUGMENT_OPENS } from "@/lib/engine/build-engine";
+  CONVERTER_FLIPS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 
 const icon = (id: number) => `/icons/items/${220000 + id}.png`;
@@ -152,20 +152,27 @@ describe("build engine", () => {
   });
 
   it("2+ enemies whose kit heals a lot make the anti-heal item a swap unless an ally applies it often (kitHealers)", () => {
-    const k2 = { ...kinds, recipes: { ...kinds.recipes, "3165": ["Morellonomicon", 2850, []] } } as Kinds;
-    const c = { ...champ, situational: [item(3165, { when: "Vs healing" })] };
-    const swaps = (allies: { champ: string; items: number[] }[] = []) =>
-      plan({ champ: c, kinds: k2, picks, fit, game: game(["Sylas", "Illaoi", "Ziggs"], { allies }), taken: [] });
-    // Nico 2026-12-06: Sylas W and Illaoi heal a lot with no healing augment or item
-    const p = swaps();
-    expect(p.swaps.map((s) => [itemId(s.item.icon), s.kind])).toEqual([[3165, "kit"]]);
-    expect(p.rules).toContain("kitHealers");
-    expect(healerCount(game(["Sylas", "Illaoi", "Ziggs"]).enemies)).toBe(2);
-    // an ally's Thornmail wounds only attackers, so it doesn't cover the team; Mortal Reminder does
-    expect(swaps([{ champ: "Rammus", items: [3075] }]).swaps.map((s) => itemId(s.item.icon))).toEqual([3165]);
-    expect(swaps([{ champ: "Jinx", items: [3033] }]).swaps).toEqual([]);
-    // one healer isn't enough
-    expect(plan({ champ: c, kinds: k2, picks, fit, game: game(["Sylas", "Ziggs", "Lux"]), taken: [] }).swaps).toEqual([]);
+    // the counter rule itself, on a test champion: the real-data veto is tested on its own (dataVeto)
+    RULES.dataVeto.on = false;
+    try {
+      const k2 = { ...kinds, recipes: { ...kinds.recipes, "3165": ["Morellonomicon", 2850, []] } } as Kinds;
+      const c = { ...champ, situational: [item(3165, { when: "Vs healing" })] };
+      const swaps = (allies: { champ: string; items: number[]; antiHealSoon?: number }[] = []) =>
+        plan({ champ: c, kinds: k2, picks, fit, game: game(["Sylas", "Illaoi", "Ziggs"], { allies }), taken: [] });
+      // Nico 2026-12-06: Sylas W and Illaoi heal a lot with no healing augment or item
+      const p = swaps();
+      expect(p.swaps.map((s) => [itemId(s.item.icon), s.kind])).toEqual([[3165, "kit"]]);
+      expect(p.rules).toContain("kitHealers");
+      expect(healerCount(game(["Sylas", "Illaoi", "Ziggs"]).enemies)).toBe(2);
+      // an ally's Thornmail wounds only attackers, so it doesn't cover the team; Mortal Reminder does
+      expect(swaps([{ champ: "Rammus", items: [3075] }]).swaps.map((s) => itemId(s.item.icon))).toEqual([3165]);
+      expect(swaps([{ champ: "Jinx", items: [3033] }]).swaps).toEqual([]);
+      // duoCover: a regular teammate who usually brings anti-heal on their champion counts before they buy it
+      expect(swaps([{ champ: "Lillia", items: [], antiHealSoon: 0.75 }]).swaps).toEqual([]);
+      expect(swaps([{ champ: "Lillia", items: [], antiHealSoon: 0.3 }]).swaps.map((s) => itemId(s.item.icon))).toEqual([3165]);
+      // one healer isn't enough
+      expect(plan({ champ: c, kinds: k2, picks, fit, game: game(["Sylas", "Ziggs", "Lux"]), taken: [] }).swaps).toEqual([]);
+    } finally { RULES.dataVeto.on = true; }
   });
 
   it("a resist-multiplying augment puts the swap of that resist first (resistAugmentSwaps)", () => {
@@ -557,7 +564,10 @@ describe("build engine", () => {
     const ad = run([1205]);
     expect(ad.rules).toContain("simConverterSlot");
     expect(core([1205])).toContain(3004);
-    expect(ad.path.filter((x) => !(k.boots ?? []).includes(itemId(x.icon)!)).findIndex((x) => itemId(x.icon) === 3004) + 1).toBe(CONVERTER_TIMING["1205"].orianna["3004"].slot);
+    // the simulator's slot, counted after a Rod of Ages that firstBuys puts first (since 2026-12-11 Orianna's card opens
+    // with Rod of Ages, a card slot swap over Luden's Echo: Nico's card "Swap when real + sim agree")
+    const adLegs = ad.path.filter((x) => !(k.boots ?? []).includes(itemId(x.icon)!)).map((x) => itemId(x.icon) % 10000);
+    expect(adLegs.indexOf(3004) + 1).toBe(CONVERTER_TIMING["1205"].orianna["3004"].slot! + (adLegs[0] === 6657 ? 1 : 0));
     RULES.simConverterSlot.on = false;
     try {
       // without it, the holders-build-it-earlier check keeps both out (augmentItemsEarly, Nico 2026-11-28)
@@ -566,11 +576,13 @@ describe("build engine", () => {
     } finally { RULES.simConverterSlot.on = true; }
     // No Mana, No Problem follows the simulator too (Nico 2026-12-06): Orianna's Rod of Ages pays from the 1st item, so
     // it goes first; without the rule her holders' early check keeps it out
+    // (since 2026-12-11 Rod of Ages opens Orianna's own card, a card slot swap: then no augment rule needs to bring it)
     const legs = (taken: number[]) => run(taken).path.map((x) => itemId(x.icon)!).filter((i) => !(k.boots ?? []).includes(i));
-    expect(run([3059]).rules).toContain("simConverterSlot");
-    expect(legs([3059]).indexOf(6657) + 1).toBe(CONVERTER_TIMING["3059"].orianna["6657"].slot);
+    const rodOnCard = [...(ori.items ?? []), ...(ori.full ?? [])].some((x) => itemId(x.icon) % 10000 === 6657);
+    if (!rodOnCard) expect(run([3059]).rules).toContain("simConverterSlot");
+    expect(legs([3059]).findIndex((i) => i % 10000 === 6657) + 1).toBe(CONVERTER_TIMING["3059"].orianna["6657"].slot);
     RULES.simConverterSlot.on = false;
-    try { expect(legs([3059])).not.toContain(6657); } finally { RULES.simConverterSlot.on = true; }
+    try { if (!rodOnCard) expect(legs([3059])).not.toContain(6657); } finally { RULES.simConverterSlot.on = true; }
     // converterSimFlip (Nico 2026-12-06, 'Only when sim says it's not worse'): escAPADe alone no longer switches Vi to
     // AP where the simulator, both holding it, scores that switch clearly worse; Diana's AD switch with ADAPt (sim +19.6)
     // stays. With the rule off, Vi switches as before.
@@ -666,9 +678,10 @@ describe("build engine", () => {
     // Mikael's Blessing beat the app's 6th item, Shurelya's Battlesong
     const ids = (c: string, taken: number[]) => plan({ champ: champs.find((x) => x.id === c)!, kinds: k, picks: p0, fit: null,
       game: { champ: c, items: [], level: 9, gold: 0, t: 500, dead: false }, taken }).path.map((x) => itemId(x.icon) % 10000);
-    // since the 12-08 stats Yuumi's own path already ends in Mikael's with no Shurelya's
+    // since the 12-08 stats Yuumi's own path already ends in a heal and shield power item with no Shurelya's (Mikael's
+    // Blessing, then since 2026-12-11 Echoes of Helia: a card slot swap, Nico's card "Swap when real + sim agree")
     expect(ids("Yuumi", [3163])).not.toContain(2065);
-    expect(ids("Yuumi", [3163])).toContain(3222);
+    expect(ids("Yuumi", [3163]).some((i) => i === 3222 || i === 6620)).toBe(true);
     // Each opening is tied to the utility item it beat on the path it was tested on (vs). Where that item is on the
     // champion's path today it gives way to the heal and shield power item, in its slot, and the path keeps six items;
     // where today's path no longer plans it the opening changes nothing. (16.24's first day: Renata's 5th item became
@@ -1208,18 +1221,33 @@ describe("build engine", () => {
     expect(ids(p.path)).toEqual([3006, 3031, 3046, 3036, 3094, 6333]);
   });
 
+  it("a counter swap gives way where the champion's own real games clearly favour the item it replaces (dataVeto, Nico 2026-12-10)", () => {
+    // Katarina (AramHex 16.23): Lord Dominik's -5.0 +- 0.2 vs Terminus +2.3 +- 0.03 (item-real-lead.json)
+    expect(dataVeto("Katarina", 3036, 3302)).toBe(true);
+    expect(dataVeto("Katarina", 3302, 3036)).toBe(false);
+    // an item without 300+ games on the champion, or a champion without data, has no say
+    expect(dataVeto("Katarina", 999999, 3302)).toBe(false);
+    expect(dataVeto("No Such Champion", 3036, 3302)).toBe(false);
+    RULES.dataVeto.on = false;
+    try { expect(dataVeto("Katarina", 3036, 3302)).toBe(false); } finally { RULES.dataVeto.on = true; }
+  });
+
   it("caps the path at six items with boots, like the site's card", () => {
     const c = { ...champ, items: [item(3006), item(3031), item(3046), item(3065)] };
     expect(plan({ champ: c, kinds, picks, fit, game: game([]), taken: [] }).path).toHaveLength(6);
   });
 
   it("an enemy Big Brain or Don't Change the Channel lights the champion's own Vs shields items (shieldAugments)", () => {
-    expect(triggers(kinds, fit, [{ champ: "Lux", items: [], augments: [1180] }])["Vs shields"]).toMatch(/Big Brain/);
-    expect(triggers(kinds, fit, [{ champ: "AurelionSol", items: [], augments: [2131] }, { champ: "Annie", items: [], augments: [1180] }])["Vs shields"]).toMatch(/Big Brain and Don't Change the Channel|Don't Change the Channel and Big Brain/);
-    expect(triggers(kinds, fit, [{ champ: "Lux", items: [], augments: [1022] }])["Vs shields"]).toBeUndefined();
-    const c = { ...champ, situational: [...champ.situational!, item(6695, { when: "Vs shields" })] };
-    const p = plan({ champ: c, kinds, picks, fit, game: { ...game(["Lux"]), enemies: [{ champ: "Lux", items: [], augments: [1180] }] }, taken: [] });
-    expect([...p.pointers.map((x) => ({ id: itemId(x.item.icon), why: x.why })), ...p.swaps.map((x) => ({ id: itemId(x.item.icon), why: x.why }))].some((x) => x.id === 6695 && /Shield Reaver/.test(x.why)), JSON.stringify(p.pointers)).toBe(true);
+    // the counter rule itself, on a test champion: the real-data veto is tested on its own (dataVeto)
+    RULES.dataVeto.on = false;
+    try {
+      expect(triggers(kinds, fit, [{ champ: "Lux", items: [], augments: [1180] }])["Vs shields"]).toMatch(/Big Brain/);
+      expect(triggers(kinds, fit, [{ champ: "AurelionSol", items: [], augments: [2131] }, { champ: "Annie", items: [], augments: [1180] }])["Vs shields"]).toMatch(/Big Brain and Don't Change the Channel|Don't Change the Channel and Big Brain/);
+      expect(triggers(kinds, fit, [{ champ: "Lux", items: [], augments: [1022] }])["Vs shields"]).toBeUndefined();
+      const c = { ...champ, situational: [...champ.situational!, item(6695, { when: "Vs shields" })] };
+      const p = plan({ champ: c, kinds, picks, fit, game: { ...game(["Lux"]), enemies: [{ champ: "Lux", items: [], augments: [1180] }] }, taken: [] });
+      expect([...p.pointers.map((x) => ({ id: itemId(x.item.icon), why: x.why })), ...p.swaps.map((x) => ({ id: itemId(x.item.icon), why: x.why }))].some((x) => x.id === 6695 && /Shield Reaver/.test(x.why)), JSON.stringify(p.pointers)).toBe(true);
+    } finally { RULES.dataVeto.on = true; }
   });
 
   it("Don't Change the Channel lights Vs shields only on champions with a strong channel shield (dctcStrength, Nico 2026-12-06)", () => {
@@ -1235,19 +1263,23 @@ describe("build engine", () => {
   });
 
   it("against shields, the champion's own anti-shield item is a real swap, even when winning (shieldReaver, Nico 2026-12-05)", () => {
-    const c = { ...champ, situational: [...champ.situational!, item(6695, { when: "Vs shields" })] };
-    const swaps = (g: Parameters<typeof plan>[0]["game"]) => plan({ champ: c, kinds, picks, fit, game: g, taken: [] }).swaps.map((x) => [itemId(x.item.icon), x.kind]);
-    // an enemy Big Brain
-    expect(swaps({ ...game(["Lux"]), enemies: [{ champ: "Lux", items: [], augments: [1180] }] })).toContainEqual([6695, "kit"]);
-    // two enemies with shield items
-    const shielding = [{ champ: "Garen", items: [6617] }, { champ: "Darius", items: [3190] }];
-    expect(swaps({ ...game(["Garen", "Darius"]), enemies: shielding })).toContainEqual([6695, "kit"]);
-    expect(triggers(kinds, fit, shielding)["Vs shields"]).toMatch(/2 enemies shield/);
-    // La Ilusion's candles
-    expect(swaps(game([], { headliner: "La Ilusion" }))).toContainEqual([6695, "kit"]);
-    expect(plan({ champ: c, kinds, picks, fit, game: game([], { headliner: "La Ilusion" }), taken: [] }).rules).toContain("shieldReaver");
-    // one shielder alone doesn't
-    expect(swaps({ ...game(["Garen"]), enemies: [shielding[0]] })).toEqual([]);
+    // the counter rule itself, on a test champion: the real-data veto is tested on its own (dataVeto)
+    RULES.dataVeto.on = false;
+    try {
+      const c = { ...champ, situational: [...champ.situational!, item(6695, { when: "Vs shields" })] };
+      const swaps = (g: Parameters<typeof plan>[0]["game"]) => plan({ champ: c, kinds, picks, fit, game: g, taken: [] }).swaps.map((x) => [itemId(x.item.icon), x.kind]);
+      // an enemy Big Brain
+      expect(swaps({ ...game(["Lux"]), enemies: [{ champ: "Lux", items: [], augments: [1180] }] })).toContainEqual([6695, "kit"]);
+      // two enemies with shield items
+      const shielding = [{ champ: "Garen", items: [6617] }, { champ: "Darius", items: [3190] }];
+      expect(swaps({ ...game(["Garen", "Darius"]), enemies: shielding })).toContainEqual([6695, "kit"]);
+      expect(triggers(kinds, fit, shielding)["Vs shields"]).toMatch(/2 enemies shield/);
+      // La Ilusion's candles
+      expect(swaps(game([], { headliner: "La Ilusion" }))).toContainEqual([6695, "kit"]);
+      expect(plan({ champ: c, kinds, picks, fit, game: game([], { headliner: "La Ilusion" }), taken: [] }).rules).toContain("shieldReaver");
+      // one shielder alone doesn't
+      expect(swaps({ ...game(["Garen"]), enemies: [shielding[0]] })).toEqual([]);
+    } finally { RULES.dataVeto.on = true; }
   });
 
   it("reads the enemy damage lean from the champions, not their items; haste is math only", () => {

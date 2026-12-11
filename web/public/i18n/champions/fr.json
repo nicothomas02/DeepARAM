@@ -508,7 +508,7 @@
  "{1}'s slow widens the move speed gap {2} turns into damage.": "Le ralentissement de {1} creuse l'écart de vitesse que {2} transforme en dégâts.",
  "{1}'s stronger heals and shields feed {2}, which scales with them.": "Les soins et boucliers renforcés de {1} alimentent {2}, qui évolue avec eux.",
  "{1}'s summoner spell haste brings {2}'s summoner spell back sooner.": "L'accélération des sorts d'invocateur de {1} ramène plus vite le sort d'invocateur de {2}.",
- "Combo": "Combo",
+ "Hybrid": "Hybride",
  "Only": "Seulement",
  "Built around": "Construit autour de",
  "Average with only this augment of the pair": "Moyenne avec seulement cet augment de la paire",
@@ -543,5 +543,9 @@
  "Allied mages": "Mages alliés",
  "{n}×+ as likely": "{n}×+ plus probable",
  "New augment: no games with it on this champion yet, so its DeepScore is projected.": "Nouvel augment : aucune partie avec lui sur ce champion pour l'instant, son DeepScore est donc projeté.",
- "New augment: no games with it on this champion yet, and no projection.": "Nouvel augment : aucune partie avec lui sur ce champion pour l'instant, et pas encore de projection."
+ "New augment: no games with it on this champion yet, and no projection.": "Nouvel augment : aucune partie avec lui sur ce champion pour l'instant, et pas encore de projection.",
+ "Relies on both augments": "Repose sur les deux augments",
+ "Relies on one of these augments": "Repose sur l'un de ces augments",
+ "Item options by slot": "Options d'objets par emplacement",
+ "Few games: the buying order comes from {n} buys of this slot.": "Peu de parties : l'ordre d'achat vient de {n} achats à cet emplacement."
 }

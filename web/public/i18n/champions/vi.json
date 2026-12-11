@@ -453,7 +453,7 @@
  "Best matchups: the 5% of enemy teams that suit the build most.": "Kèo tốt nhất: 5% đội đối thủ hợp với lối lên đồ nhất.",
  "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "Các đòn thêm của {1} áp dụng hiệu ứng trên đòn đánh, nên {2} kích hoạt thường xuyên hơn.",
  "{1}'s Move Speed feeds {2}'s bonus.": "Tốc độ di chuyển từ {1} tăng phần thưởng của {2}.",
- "Combo": "Combo",
+ "Hybrid": "Lai",
  "Only": "Chỉ",
  "Built around": "Xoay quanh",
  "Average with only this augment of the pair": "Trung bình khi chỉ có lõi này của cặp",
@@ -488,5 +488,9 @@
  "Allied mages": "Pháp sư đồng minh",
  "{n}×+ as likely": "Khả năng cao gấp {n}×+",
  "New augment: no games with it on this champion yet, so its DeepScore is projected.": "Lõi nâng cấp mới: chưa có trận nào dùng nó với tướng này, nên DeepScore của nó là ước tính.",
- "New augment: no games with it on this champion yet, and no projection.": "Lõi nâng cấp mới: chưa có trận nào dùng nó với tướng này và chưa có ước tính."
+ "New augment: no games with it on this champion yet, and no projection.": "Lõi nâng cấp mới: chưa có trận nào dùng nó với tướng này và chưa có ước tính.",
+ "Relies on both augments": "Cần cả hai Lõi Nâng Cấp",
+ "Relies on one of these augments": "Cần một trong các Lõi Nâng Cấp này",
+ "Item options by slot": "Lựa chọn trang bị theo thứ tự",
+ "Few games: the buying order comes from {n} buys of this slot.": "Ít trận: thứ tự mua lấy từ {n} lượt mua ở vị trí này."
 }

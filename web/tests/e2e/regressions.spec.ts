@@ -307,8 +307,9 @@ test("Home tier card: the first tap selects a champion, the second opens it", as
 
 // 2026-12-05 (Nico: build tabs): each tab reads its style, DeepScore ring and share of games; the other tabs' situational
 // items fold under "From other styles", and a tap on one opens its tab. 2026-12-06 ("Show single best option for each
-// champ build style"): one build per tab, no DeepBuild | Popular toggle and no Items 4 to 6 alternatives; an old
-// ?build=popular link opens the champion's own build's tab.
+// champ build style"): one build per tab and no Items 4 to 6 alternatives. 2026-12-11 ("toggle between recommended and
+// popular for each build tab"): a tab whose DeepBuild isn't what players build has a DeepBuild | Popular toggle (DeepBuild
+// first), and an old ?build=popular link opens the champion's own build's tab on Popular.
 test("champion build tabs: one build per tab and From other styles", async ({ page }) => {
   await page.goto("/champions/Gnar");
   const tabs = page.locator(".cp-style-tablist [role=tab]");
@@ -316,10 +317,9 @@ test("champion build tabs: one build per tab and From other styles", async ({ pa
   await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
   await expect(tabs.first().locator(".deepscore")).toBeVisible();
   const panel = page.locator("[role=tabpanel]:visible");
-  await expect(panel.locator(".cp-path-toggle")).toHaveCount(0);
   await expect(page.locator(".cp-slot-pick")).toHaveCount(0);
-  await expect(panel.locator(".cp-buy-order")).toHaveCount(1);
-  const other = panel.locator(".cp-sit-other");
+  await expect(panel.locator(".cp-buy-order:visible")).toHaveCount(1);
+  const other = panel.locator(".cp-sit-other:visible");
   await other.locator("summary").click();
   const tile = other.locator("[data-goto-build]").first();
   const key = await tile.getAttribute("data-goto-build");
@@ -328,6 +328,43 @@ test("champion build tabs: one build per tab and From other styles", async ({ pa
 
   await page.goto("/champions/Gnar?build=popular");
   await expect(page.locator(".cp-style-tablist [role=tab][aria-selected=true]")).toHaveCount(1);
+});
+
+test("champion build tabs: DeepBuild | Popular toggle where the paths differ", async ({ page }) => {
+  await page.goto("/champions/Thresh");
+  const toggle = page.locator("[role=tabpanel]:visible > .cp-path-toggle");
+  await expect(toggle).toHaveCount(1);
+  const deep = toggle.getByRole("button", { name: "DeepBuild" });
+  const popular = toggle.getByRole("button", { name: "Popular" });
+  await expect(deep).toHaveAttribute("aria-pressed", "true");
+  const path = () => page.locator("[role=tabpanel]:visible .cp-buy-order:visible img").evaluateAll((els) => els.map((e) => e.getAttribute("src")).join());
+  const deepPath = await path();
+  await popular.click();
+  await expect(popular).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(path).not.toEqual(deepPath);
+  await expect(page).toHaveURL(/build=popular/);
+  await page.goto("/champions/Thresh?build=popular");
+  await expect(page.locator("[role=tabpanel]:visible > .cp-path-toggle").getByRole("button", { name: "Popular" })).toHaveAttribute("aria-pressed", "true");
+});
+
+// 2026-12-11 (Nico: "display items by order picked ... view first item options by popularity and recommended"): the
+// Full build's slot picker lists a slot's options, DeepScore first, Most popular on the switch, the path's own item
+// marked; All closes it.
+test("champion full build: item options by buying slot", async ({ page }) => {
+  await page.goto("/champions/Ahri");
+  const panel = page.locator("[role=tabpanel]:visible");
+  const seg = panel.locator(".cp-slot-seg:visible").first();
+  await expect(seg.getByRole("button", { name: "All" })).toHaveAttribute("aria-pressed", "true");
+  await seg.getByRole("button", { name: "1st item" }).click();
+  const open = panel.locator(".cp-slot-open:visible");
+  await expect(open.locator(".cp-path:not([hidden]) li").first()).toBeVisible();
+  await expect(open.locator(".cp-path:not([hidden]) li.cp-slot-pick")).toHaveCount(1);
+  const deep = await open.locator(".cp-path:not([hidden]) li").allInnerTexts();
+  await open.getByRole("button", { name: "Most popular" }).click();
+  await expect.poll(() => open.locator(".cp-path:not([hidden]) li").allInnerTexts()).not.toEqual(deep);
+  await seg.getByRole("button", { name: "All" }).click();
+  await expect(panel.locator(".cp-slot-open:visible")).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
 // Nico 2026-12-05: AP Zeri's Full build broke "Shadowfla|me" in the middle of the word: names wrap only between words.
@@ -339,7 +376,7 @@ test("champion build tabs: one path per tab, names wrap between words", async ({
   for (let i = 0; i < (await tabs.count()); i++) {
     await tabs.nth(i).click();
     const side = page.locator("[role=tabpanel]:visible");
-    await expect(side.locator(".cp-buy-order")).toHaveCount(1);
+    await expect(side.locator(".cp-buy-order:visible")).toHaveCount(1);
     // a word is one box that never splits: one line tall
     const tall = await side.locator(".cp-buy-order .name-words .w").evaluateAll((els) => els.filter((e) => e.getClientRects().length > 1 || e.getBoundingClientRect().height > parseFloat(getComputedStyle(e).lineHeight) * 1.5 + 1).length);
     expect(tall).toBe(0);

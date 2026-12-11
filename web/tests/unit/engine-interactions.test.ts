@@ -257,7 +257,8 @@ describe("armor vs marksmen (armorVsMarksmen)", () => {
       if (!lists.some(armor)) continue;
       const out = plan({ champ: c, kinds: k, picks, fit, game: { champ: c.id, items: [], level: 8, t: 480, gold: 0, enemies }, taken: [] });
       const ids = [...out.path.map((x) => itemId(x.icon)), ...out.swaps.map((s) => itemId(s.item.icon))];
-      if (out.swaps.length < 2) expect(ids.some(armor), `${c.id} path ${out.path.map((x) => itemId(x.icon))} swaps ${out.swaps.map((s) => itemId(s.item.icon))}`).toBe(true);
+      // unless the champion's own real games clearly favour what the armor item would replace (dataVeto, 2026-12-10)
+      if (out.swaps.length < 2 && !out.rules.includes("dataVeto")) expect(ids.some(armor), `${c.id} path ${out.path.map((x) => itemId(x.icon))} swaps ${out.swaps.map((s) => itemId(s.item.icon))}`).toBe(true);
       seen++;
     }
     expect(seen).toBeGreaterThan(50);

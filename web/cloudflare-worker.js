@@ -34,8 +34,40 @@ async function askForUptimeCheck(env, cron) {
   if (res.status !== 204) console.error(`uptime: GitHub answered ${res.status} ${(await res.text()).slice(0, 200)}`);
 }
 
+// Old patch art (Nico's app thread, 2026-12-11): after a patch switch the previous /assets/dd/<version>/ folder is
+// gone, so images a page or the desktop app cached mid-game 404'd. Static files are served before this Worker runs,
+// so a request only reaches here when that file is missing: then serve the same path from the current version's
+// folder (art and data keep their names across patches). Nothing is copied; every other path goes to OpenNext.
+const OLD_DD = /^\/assets\/dd\/([^/]+)\/(.+)$/;
+let currentDd = null;
+
+async function ddVersion(env, url) {
+  if (currentDd) return currentDd;
+  const res = await env.ASSETS.fetch(new URL("/assets/manifest.json", url));
+  if (!res.ok) return null;
+  currentDd = (await res.json()).ddragon_version ?? null;
+  return currentDd;
+}
+
+async function oldPatchAsset(request, env) {
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+  const url = new URL(request.url);
+  const m = OLD_DD.exec(url.pathname);
+  if (!m || !env.ASSETS) return null;
+  const version = await ddVersion(env, url).catch(() => null);
+  if (!version || version === m[1]) return null;
+  const res = await env.ASSETS.fetch(new URL(`/assets/dd/${version}/${m[2]}`, url), { method: request.method });
+  if (!res.ok) return null;
+  const out = new Response(res.body, res);
+  // Short cache: the old address should follow the next patch too, not pin today's file for a year.
+  out.headers.set("Cache-Control", "public, max-age=86400");
+  return out;
+}
+
 const worker = {
-  fetch: openNext.fetch,
+  async fetch(request, env, ctx) {
+    return (await oldPatchAsset(request, env)) ?? openNext.fetch(request, env, ctx);
+  },
   async scheduled(controller, env, ctx) {
     ctx.waitUntil(askForUptimeCheck(env, controller.cron));
   },

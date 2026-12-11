@@ -9,6 +9,7 @@ FetchContent_MakeAvailable(imgui)
 add_executable(deeparam-overlay WIN32
   main.cpp
   ../dpi.manifest
+  ${DEEPARAM_ICON_RC}
   ${imgui_SOURCE_DIR}/imgui.cpp
   ${imgui_SOURCE_DIR}/imgui_draw.cpp
   ${imgui_SOURCE_DIR}/imgui_tables.cpp

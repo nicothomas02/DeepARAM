@@ -294,7 +294,23 @@ interface CompRankedPick {
   score: number;
   parts: CompPart[];
   rec: (CompRec & { nudge: number }) | null;
+  /** The owner's own games on this champion (DeepARAM-PC reviews/my-champions.json), when the app has the file. */
+  me?: CompMyChamp | null;
   trade?: boolean;
+}
+/** One champion in the owner's "your champions" file: games, wins, edge over the field (pts), lift 0..1. */
+interface CompMyChamp {
+  n: number;
+  w: number;
+  edge: number;
+  lift: number;
+  last?: string;
+}
+interface CompMyChamps {
+  updated: string;
+  games: number;
+  maxLiftPts?: number;
+  champions: Record<string, CompMyChamp>;
 }
 
 /** A card on offer in the owner's ranking: ranked, or (when the ranking lacks it) unscored. */

@@ -132,5 +132,7 @@
  "Teams like this won {p}%": "Les équipes comme celle-ci ont gagné {p} %",
  "Teams like this won {p}% (± {r} points, 95% range) of {n} games": "Les équipes comme celle-ci ont gagné {p} % (± {r} points, plage à 95 %) de {n} parties",
  "From {n} whole teams in real games. Teams built like this won this often; that doesn't mean the shape is why. Shapes with fewer than {min} games are left out.": "D'après {n} équipes complètes en parties réelles. Les équipes construites ainsi ont gagné aussi souvent ; cela ne veut pas dire que le profil en est la cause. Les profils de moins de {min} parties sont écartés.",
- "Each augment's DeepScore compares it with the others of its rarity.": "Le DeepScore de chaque augment le compare aux autres de sa rareté."
+ "Each augment's DeepScore compares it with the others of its rarity.": "Le DeepScore de chaque augment le compare aux autres de sa rareté.",
+ "Augment items": "Objets d'augments",
+ "More": "Plus"
 }

@@ -73,6 +73,9 @@ serves to fill gaps.
 
 ### Sync button
 
+The DeepARAM desktop app does all of this by itself now: it keeps the archive and answers My Stats at the same
+address (`apps/desktop/src-tauri/src/stats.rs`), so the steps below are only for running without the app.
+
 To keep the dashboard current without running the import by hand, start League,
 then double-click `importer/Open Mayhem Stats.command`, or run:
 

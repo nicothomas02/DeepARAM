@@ -477,7 +477,8 @@
 @media (min-width: 561px) {
   #mates .cp-th,
   #mates .cp-row {
-    grid-template-columns: 2.6rem minmax(0, 10rem) 6.6rem 5.4rem;
+    /* Room for a long name and its "No hard CC" tag on one line ("Bel'…" beside a three-line tag, 2026-12-11). */
+    grid-template-columns: 2.6rem minmax(0, 17rem) 6.6rem 5.4rem;
     justify-content: start;
   }
 }
@@ -627,9 +628,11 @@ a.cp-what:hover .cp-name,
 }
 /* Build tags: quieter than the rarity, and dropped on phones where the row is tight. */
 .cp-pill.cp-tag {
+  flex: none;
   border-color: var(--line);
   color: var(--muted);
   font-weight: 600;
+  white-space: nowrap;
 }
 @media (max-width: 640px) {
   .cp-pill.cp-tag {
@@ -1039,7 +1042,8 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   font-size: 0.875rem;
   line-height: 1.2;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  /* A third line for long names in narrow tiles ("Sword of Blossoming Dawn" lost "Dawn" at 373 and 750px). */
+  -webkit-line-clamp: 3;
 }
 .cp-tile .cp-cell {
   align-items: center;
@@ -2302,6 +2306,39 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
   gap: 0.5rem 0.75rem;
 }
+/* The Full build's slot picker (SlotPicker.tsx): All | 1 to 6, then the open slot's options under a DeepScore | Most
+   popular switch. */
+.cp-slot-picker {
+  margin-top: 0.6rem;
+}
+.cp-seg.cp-slot-seg button {
+  min-width: 2.2rem;
+  padding: 0.3rem 0.65rem;
+}
+.cp-slot-open {
+  margin-top: 0.55rem;
+}
+.cp-slot-open h5 {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.4rem;
+  color: var(--muted);
+  font-size: 14px;
+}
+.cp-slot-open .cp-choice-toggle {
+  margin-bottom: 0.45rem;
+}
+/* Two options a row on a folded phone. */
+@media (max-width: 560px) {
+  .cp-game .cp-slot-open .cp-slot-opts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .cp-game .cp-slot-open .cp-slot-opts li {
+    padding: 0.3rem 0.35rem;
+  }
+}
 .cp-game .cp-slot-opts li {
   display: grid;
   gap: 0.15rem;
@@ -2554,6 +2591,61 @@ button.cp-avoid-tag {
   color: var(--accent, #e6c24a);
   border-color: color-mix(in srgb, var(--accent, #e6c24a) 50%, transparent);
 }
+/* "!" before a tab whose style relies on certain augments (StyleTabs NeedsMark, Nico 2026-12-07): the augments open
+   under the tab row on hover, focus or tap. */
+.cp-style-tablist .cp-needs {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0 -0.35rem 0 0.4rem;
+  padding: 0;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: 700 0.75rem/1 var(--font-sans), system-ui, sans-serif;
+  cursor: help;
+}
+.cp-style-tablist .cp-needs:focus:not(:focus-visible) {
+  outline: none;
+}
+.cp-needs-tip {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 6;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--fg);
+  box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6);
+  font: 400 0.8125rem/1.45 var(--font-sans), system-ui, sans-serif;
+  text-align: left;
+}
+.cp-needs:hover + .cp-needs-tip,
+.cp-needs:focus + .cp-needs-tip {
+  display: flex;
+}
+.cp-needs-tip > b {
+  flex-basis: 100%;
+  font-weight: 600;
+}
+.cp-needs-aug {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.cp-needs-aug img {
+  border-radius: 50%;
+}
 /* A single build: no tab row, the toggle alone. */
 .cp-style-tabs:has(> .cp-style-tablist > .cp-tab:only-child) > .cp-style-tablist {
   display: none;
@@ -2735,6 +2827,28 @@ button.cp-avoid-tag {
 }
 .cp-aug-compact .cp-text .cp-name {
   flex: 0 1 auto;
+}
+/* Narrow screens (a folded phone, 373px): the name keeps its longest word whole (it read "Overload…", "Minionman…")
+   and takes the rest of the line, its link and (i) marks at the line's end; they drop under the name (still at the end, in line with the other rows'
+   marks) only when the longest word leaves them no room. A word wider than the whole row still ends with "…" (max-width caps the name's
+   minimum width). */
+@media (max-width: 560px) {
+  .cp-aug-compact .cp-text {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 0.1rem;
+  }
+  .cp-aug-compact .cp-text .cp-name {
+    flex: 1 1 0;
+    min-width: auto;
+    max-width: 100%;
+  }
+}
+.cp-aug-marks {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.35rem;
 }
 .cp-more-btn,
 .cp-pair-mark {
@@ -3206,6 +3320,11 @@ button.cp-avoid-tag {
   }
 }
 @media (max-width: 560px) {
+  /* Item names under the full build's icons get a third line, so "Lord Dominik's Regards" shows whole in the narrow
+     slots. */
+  .cp-game .cp-named > small {
+    -webkit-line-clamp: 3;
+  }
   /* Teammates: the boost column fits "+1.3 pts", so names like Mordekaiser fit on one line. */
   #mates .cp-th,
   #mates .cp-row {

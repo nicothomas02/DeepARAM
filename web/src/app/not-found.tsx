@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { T } from "@/components/I18n";
-import NotFoundSuggestions from "@/components/NotFoundSuggestions";
+import NotFoundSuggestions, { NotFoundHint } from "@/components/NotFoundSuggestions";
 import type { Metadata } from "next";
 
 // The browser tab said the home page's title on every missing page; say what happened instead.
@@ -15,7 +15,7 @@ export default function NotFound() {
           <T>{"This page doesn't exist."}</T>
         </h1>
         <p className="lede">
-          <T>It may have moved, or the link has a typo. Search with / or ⌘K, or try one of these.</T>
+          <NotFoundHint />
         </p>
       </section>
       <NotFoundSuggestions />
