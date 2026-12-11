@@ -8,6 +8,10 @@
     {"id": "poke-6-three-enemies", "set": ["poke_mean=6", "team_size=3"], "since": "2026-12-11",
      "why": "Both together: the full-game frame step by step."},
     {"id": "poke-15", "set": ["poke_mean=15"], "since": "2026-12-11",
-     "why": "A longer siege before each all-in (real first damage to first kill is about 13 s)."}
+     "why": "A longer siege before each all-in (real first damage to first kill is about 13 s)."},
+    {"id": "aim-most", "set": ["aim_most=1"], "since": "2026-12-11",
+     "why": "Line and area skillshots aim where they hit the most enemies, as players line up two (Ahri's Q return is 30.8% of her real damage vs 16% in the sim; piercing lines hit under one champion per cast in 5v5 replays)."},
+    {"id": "aim-most-three-enemies", "set": ["aim_most=1", "team_size=3"], "since": "2026-12-11",
+     "why": "aim_most only matters with more than one enemy, so it is tried with the 3-enemy fight too."}
   ]
 }

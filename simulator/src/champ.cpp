@@ -713,6 +713,7 @@ const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
         {"stacks_from_cs", "1: kill stacks (Nasus Q, Sion's Health) at the fight's game minute from the minions each champion kills a minute in real games; 0: the level-based estimate"},
         {"minion_hop_in_reach", "5v5 minion waves: 1 lets a dash refunded on a kill (Irelia's Q) take a minion it kills while its target is already in reach"},
         {"poke_mean", "outside the 5v5: each enemy that steps in alone opens with a poke phase of this many seconds on average (both hold at poke range, no ultimates); 0: off"},
+        {"aim_most", "1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie), as players line up two; 0: always at the focused enemy"},
         {"realistic", "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands"},
     };
     return keys;
@@ -721,7 +722,8 @@ const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
 static bool isModelKey(const std::string& k) {
     return k == "dodge_chance" || k == "reaction_time" || k == "aim_lead" || k == "combo_order" || k == "realistic" ||
            k == "stasis_hp" || k == "stasis_react" || k == "team5_minions" || k == "minion_fill_lo" || k == "minion_attack_gap" ||
-           k == "minion_hop_in_reach" || k == "stacks_from_cs" || k == "poke_mean";
+           k == "minion_hop_in_reach" || k == "stacks_from_cs" || k == "poke_mean" ||
+           k == "aim_most";
 }
 
 Library Library::load(const std::string& rulesPath, const Settings& settings, const std::string& gameDir) {
@@ -811,6 +813,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.team5PokeRange = std::clamp(m["team5_poke_range"].asNumber(lib.rules.team5PokeRange), 300.0, 2500.0);
     lib.rules.team5PokeHp = std::clamp(m["team5_poke_hp"].asNumber(lib.rules.team5PokeHp), 0.0, 1.0);
     lib.rules.soloPokeMean = std::clamp(m["poke_mean"].asNumber(lib.rules.soloPokeMean), 0.0, 60.0);
+    lib.rules.aimMost = m["aim_most"].asNumber(lib.rules.aimMost) > 0 ? 1.0 : 0.0;
     lib.rules.team5Pace = std::clamp(m["team5_pace"].asNumber(lib.rules.team5Pace), 0.1, 1.0);
     lib.rules.team5ToAce = static_cast<int>(std::clamp(m["team5_to_ace"].asNumber(0.0), 0.0, 3.0));
     if (const auto& r5 = m["team5_attack_rates"]; r5.isObject())
@@ -880,6 +883,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     setRule("stacks_from_cs", lib.rules.stacksFromCs);
     if (auto it = settings.find("minion_attack_gap"); it != settings.end()) lib.rules.minionAttackGap = std::clamp(it->second, 0.0, 5000.0);
     if (auto it = settings.find("poke_mean"); it != settings.end()) lib.rules.soloPokeMean = std::clamp(it->second, 0.0, 60.0);
+    if (auto it = settings.find("aim_most"); it != settings.end()) lib.rules.aimMost = it->second > 0 ? 1.0 : 0.0;
     if (lib.rules.realistic < 0.5) {  // simple calculation: nothing dodged, nothing missed, every attack window used
         lib.rules.dodgeChance = 0;
         lib.rules.enemyHitChance = 1;
@@ -4573,9 +4577,28 @@ private:
             for (Enemy* e : s.hits) s.primaryHit |= e == tgt;
             return s;
         }
-        double flight = g.speed > 0 ? distTo(*tgt) / g.speed : 0.0;
+        // Model aim_most: a skillshot goes toward whichever enemy's spot hits the most enemies (the focused one on a
+        // tie), as players line up two or three; off, always toward the focused enemy. Counting draws no random numbers.
+        const Enemy* aimAt = tgt;
+        if (rules_.aimMost > 0 && !a.unitTargeted && (g.shape == Shape::Line || g.shape == Shape::Circle) &&
+            enemies_.size() > 1) {
+            int best = -1;
+            for (const auto& c : enemies_) {
+                if (!canHit(c, t_)) continue;
+                const double fl = g.speed > 0 ? len(c.pos - me_) / g.speed : 0.0;
+                const Vec ld = c.pos + c.vel * (fl * rules_.aimLead);
+                const Vec dr = unit(ld - me_);
+                Vec ctr = ld;
+                if (g.shape == Shape::Circle && len(ctr - me_) > g.range) ctr = me_ + dr * g.range;
+                int n = 0;
+                for (const auto& e : enemies_)
+                    if (canHit(e, t_) && inside(g, e.pos + e.vel * fl, me_, dr, ctr)) ++n;
+                if (n > best || (n == best && &c == tgt)) { best = n; aimAt = &c; }
+            }
+        }
+        double flight = g.speed > 0 ? len(aimAt->pos - me_) / g.speed : 0.0;
         // A unit-targeted cast follows its target, so its area lands where the target is when it arrives.
-        const Vec lead = tgt->pos + tgt->vel * (flight * (a.unitTargeted ? 1.0 : rules_.aimLead));
+        const Vec lead = aimAt->pos + aimAt->vel * (flight * (a.unitTargeted ? 1.0 : rules_.aimLead));
         const Vec dir = unit(lead - me_);
         Vec center = lead;
         if (g.shape == Shape::Circle) {

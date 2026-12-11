@@ -595,6 +595,9 @@ struct Rules {
     // mean soloPokeMean seconds), or once you or it is under team5PokeHp of its Health. Realistic mode only, never
     // against a fight dummy. Model key poke_mean; 0: off.
     double soloPokeMean = 0;
+    // 1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie),
+    // as players line up two or three; 0: always at the focused enemy. Model key aim_most.
+    double aimMost = 0;
     double minuteAt(int level) const {
         if (levelMinutes.empty()) return 1e9;
         return levelMinutes[static_cast<size_t>(std::clamp(level, 1, static_cast<int>(levelMinutes.size())) - 1)];
