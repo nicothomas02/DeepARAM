@@ -5358,6 +5358,24 @@ a.app-stats-hl:hover { border-color: var(--accent); }
 .app-stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.5rem; }
 .app-stats-grid .app-stats-hl > b { font: 600 1.25rem/1.2 var(--mono); font-variant-numeric: tabular-nums; }
 .app-stats-record { border-left: 3px solid var(--line); }
+/* My Stats folds (Nico 2026-12-11: "have each card take up less space by default (have some expand)"): secondary
+   sections sit as small icon tiles, several to a row; an open one takes the whole row and its own heading shows, with
+   the tile's toggle moved to the corner. */
+.app-stats-folds { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); grid-auto-flow: row dense; gap: 0.5rem; margin-top: 1.25rem; align-items: start; }
+.app-stats-fold { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: var(--depth); }
+.app-stats-fold > summary { display: flex; align-items: center; gap: 0.55rem; padding: 0.65rem 0.85rem; cursor: pointer; list-style: none; border-radius: 12px; }
+.app-stats-fold > summary::-webkit-details-marker { display: none; }
+.app-stats-fold > summary:hover { border-color: var(--accent); background: var(--raised); }
+.app-stats-fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.app-stats-fold-icon { font-size: 1.15rem; line-height: 1; }
+.app-stats-fold-title { font-weight: 600; }
+.app-stats-fold > summary::after { content: "+"; margin-left: auto; padding-left: 0.4rem; color: var(--muted); font-weight: 600; }
+.app-stats-fold[open] { grid-column: 1 / -1; padding: 0 1rem 1rem; }
+.app-stats-fold[open] > summary { position: absolute; top: 0.45rem; right: 0.45rem; z-index: 1; padding: 0.3rem 0.55rem; }
+.app-stats-fold[open] > summary > :not(.app-stats-fold-icon) { display: none; }
+.app-stats-fold[open] > summary::after { content: "\2212"; margin-left: 0; padding-left: 0; }
+.app-stats-fold[open] > .app-stats-head:first-of-type { margin-top: 0.85rem; padding-right: 3rem; }
+@media (pointer: coarse) { .app-stats-fold > summary { padding: 0.8rem 0.9rem; } }
 .app-stats-record.win { border-left-color: var(--good); }
 .app-stats-record.loss { border-left-color: var(--bad); }
 .app-stats-record-game { display: flex; align-items: center; gap: 0.35rem; }
@@ -7654,6 +7672,11 @@ html[data-view="detailed"] .wr-ci {
 .patch-mark { margin-left: 0.4rem; padding: 0 0.35rem; border-radius: 4px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; vertical-align: middle; }
 .patch-mark-buff { color: var(--good, #3fb37f); border: 1px solid currentColor; }
 .patch-mark-nerf { color: var(--bad, #e0605b); border: 1px solid currentColor; }
+/* DeepScore trend after a champion's name (My Stats): a small dashed chip with an arrow and a hover, not a coloured
+   number, so it never reads as a win-rate change. */
+.score-trend { display: inline-block; margin-left: 0.35rem; padding: 0 0.3rem; border: 1px dashed currentColor; border-radius: 6px; font-size: 0.78rem; font-weight: 700; line-height: 1.35; vertical-align: middle; cursor: help; }
+.score-trend-up { color: var(--good, #3fb37f); }
+.score-trend-down { color: var(--bad, #e0605b); }
 /* Tier List build rows (lib/tiers.ts SPLIT_GAP): the build's name after the champion's. */
 /* What follows a champion's name in a table (DataTable NameMarks): style, badges and patch mark on one wrapping line. */
 .name-marks { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; margin-left: 0.4rem; vertical-align: middle; }
