@@ -10,7 +10,8 @@ import { championTagData, championTags } from "./champion-tags";
 
 // The Duos tab: every pair of teammates the live stats list. Each champion lists its 50 most played-with
 // teammates (data/cn/champions.json best_partners), so the pairs cover strong and weak champions alike,
-// about 7,000 in all. The champion and pair win rates come from the same snapshot, so they compare fairly.
+// about 7,000 in all. The champion and pair win rates come from the same snapshot, so they compare fairly. Each pair's
+// synergy pools earlier patches in where it didn't change ("{live}+", poolSynergy below).
 //
 // delta: the pair's synergy, how much more it wins than the two champions' own win rates predict
 // (lib/synergy.ts); the pair's raw win rate isn't shown, it mostly echoes the two champions' own. pick_rate: how often the first champion has the second as a teammate.
@@ -34,7 +35,8 @@ const ALIAS = Object.fromEntries(Object.entries(championIds as Record<string, nu
 
 export const hasDuos = () => Boolean(readRepoJson<Champs>("data/cn/champions.json")?.champions.some((c) => c.best_partners?.length));
 
-/** games: the pair's estimated games together on the live patch (lib/sample.ts), for its range and low-sample tag. */
+/** games: the pair's estimated games together (lib/sample.ts), the live patch's plus what pooled earlier patches are
+ *  worth (poolSynergy), for its range and low-sample tag. */
 export type DuoRow = {
   a: string;
   b: string;
@@ -50,6 +52,8 @@ export type DuoRow = {
   why: string;
   /** Earlier patches whose saved snapshot measured the pair (holdsOn), for the "Held on" note. */
   held: number;
+  /** Patches pooled into its boost ("{live}+", poolSynergy): 1 is the live patch alone. */
+  patches: number;
 };
 export type ArchetypeRow = { a: string; b: string; delta: number; duos: number };
 
@@ -67,6 +71,11 @@ function adjust(deltas: number[], games: number[]) {
 export type Mate = { id: string; synergy: number; pickRate: number; noCC: boolean; games: number | null };
 
 let cache: { rows: DuoRow[]; games: number[]; measured: number[]; rates: Map<string, number> } | null = null;
+/** Each pair's measured synergy before the popularity shrink, pooled with earlier patches ("{live}+"), by pair name. */
+export const duoMeasured = (): Map<string, number> => {
+  const { rows, measured } = build();
+  return new Map(rows.map((r, i) => [r.pair, measured[i]]));
+};
 export const duoRows = (): DuoRow[] => build().rows;
 
 /** A champion's teammates from the Duos list, best Win rate boost first, with how often it has each as a teammate (champion pages). */
@@ -97,7 +106,48 @@ export function duoVersion() {
 // same sign on most of the last HELD_PATCHES ended patches that measured it (a pair no earlier patch measured is kept).
 // Patch-to-patch synergies correlate ~0.92, so few pairs drop; those that do were one-patch flukes.
 const HELD_PATCHES = 3;
-type PartnerFile = { patch: string; pairs: Record<string, number> };
+type PartnerFile = { patch: string; pairs: Record<string, number>; games?: Record<string, number> };
+
+// "{live}+" (Nico 2026-12-11: "Want most things to use patch+ system that uses multiple patches wherever possible";
+// Duos had dropped to a new patch's first day alone). Each pair's measured synergy is pooled with its synergy on up to
+// POOL_DEPTH earlier patches, the method of data/aramhex/common.py pool that the champion pages' builds use: each patch
+// weighted by its games (precision) x POOL_DECAY per patch back, an earlier patch whose synergy differs from the live
+// one's by more than POOL_GATE standard errors (a buff, nerf or rework) ends the chain, and so does a patch that didn't
+// list the pair. Backtest on the saved partner snapshots (16.22 and 16.23's first days scored against each patch's
+// final synergy, pairs with 20k+ final games): RMS error 0.26 vs 0.49 pts live only on 16.23 day 1, 0.21 vs 0.28 day 3,
+// 0.22 vs 0.37 on 16.22 day 2; drift weights (as augments use) did worse than the decay here.
+export const POOL_DEPTH = 2;
+export const POOL_DECAY = 0.5;
+export const POOL_GATE = 4;
+/** A pair's synergy pooled with earlier patches (newest first), its effective games and how many patches it used. */
+export function poolSynergy(x0: number, g0: number, earlier: { x: number; g: number }[]): { x: number; games: number; patches: number } {
+  const v0 = 0.25 / Math.max(1, g0);
+  const ws = [1 / v0];
+  const xs = [x0];
+  const vs = [v0];
+  for (const [i, e] of earlier.slice(0, POOL_DEPTH).entries()) {
+    const v = 0.25 / Math.max(1, e.g);
+    if (Math.abs(e.x - x0) > POOL_GATE * Math.sqrt(v + v0)) break;
+    ws.push(POOL_DECAY ** (i + 1) / v);
+    xs.push(e.x);
+    vs.push(v);
+  }
+  const W = ws.reduce((a, b) => a + b, 0);
+  const x = ws.reduce((a, w, i) => a + w * xs[i], 0) / W;
+  const variance = ws.reduce((a, w, i) => a + w * w * vs[i], 0) / W / W;
+  return { x, games: Math.max(g0, 0.25 / variance), patches: xs.length };
+}
+/** The pair's earlier patches, newest first, up to the first that didn't list it or saved no games. */
+function earlierOf(files: PartnerFile[], key: string): { x: number; g: number }[] {
+  const out: { x: number; g: number }[] = [];
+  for (const f of files) {
+    const x = f.pairs[key];
+    const g = f.games?.[key];
+    if (x === undefined || !g) break;
+    out.push({ x, g });
+  }
+  return out;
+}
 function earlierSynergies(live: string | null): PartnerFile[] {
   let files: string[] = [];
   try {
@@ -184,6 +234,8 @@ function build() {
   const solo = new Map(champs.map((c) => [c.champion_id, c]));
   const soloRate = duoSoloRate;
   const earlier = earlierSynergies(livePatch());
+  // Only POOL_DEPTH ended patches pool in, newest first (earlierSynergies sorts them so).
+  const poolFrom = earlier.slice(0, POOL_DEPTH);
   // Roles per champion, as the duo list writes them ("mage,support" becomes "mage/support").
   const roles = new Map<number, string>();
   for (const d of readRepoJson<Duos>("data/cn/duos.json")?.duos ?? [])
@@ -207,7 +259,11 @@ function build() {
       seen.add(key);
       const [first, second] = damage(p.champion_id) > damage(c.champion_id) ? [p.champion_id, c.champion_id] : [c.champion_id, p.champion_id];
       const [x, y] = [ALIAS[first], ALIAS[second]];
-      const measured = synergy(p.win_rate, soloRate(c.champion_id), soloRate(p.champion_id));
+      const live = synergy(p.win_rate, soloRate(c.champion_id), soloRate(p.champion_id));
+      const liveGames = (solo.get(first)?.pick_rate ?? 0) * withMate(first, second) * (matches ?? 0);
+      // With no match count the live patch's games are unknown, so nothing is pooled.
+      const pooled = matches ? poolSynergy(live, liveGames, earlierOf(poolFrom, key)) : { x: live, games: liveGames, patches: 1 };
+      const measured = pooled.x;
       const held = holdsOn(earlier, c.champion_id, p.champion_id, measured);
       if (held && !held.ok) continue;
       out.push({
@@ -220,12 +276,14 @@ function build() {
         roles: [roles.get(first), roles.get(second)].filter(Boolean).join(" + "),
         // Marked when neither champion can lock an enemy down (lib/cc.ts).
         noCC: pairLacksHardCC(x, y) ? "No hard CC" : "",
-        games: matches ? Math.round((solo.get(first)?.pick_rate ?? 0) * withMate(first, second) * matches) : null,
+        games: matches ? Math.round(pooled.games) : null,
         // A pair whose own boost isn't above zero on this patch gets no "why it works" line.
         why: measured > 0 ? duoWhy(x, y) : "",
         held: held?.n ?? 0,
+        patches: pooled.patches,
       });
-      weight.push((solo.get(first)?.pick_rate ?? 0) * withMate(first, second));
+      // The shrink's sample: pooled games where earlier patches pooled in (as the card's gamesOf), else the live share.
+      weight.push(matches ? pooled.games : (solo.get(first)?.pick_rate ?? 0) * withMate(first, second));
       rates.set(`${x} ${y}`, withMate(first, second)).set(`${y} ${x}`, withMate(second, first));
     }
   }

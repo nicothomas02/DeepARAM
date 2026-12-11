@@ -1,7 +1,7 @@
 import "server-only";
 import championIds from "@/data/champion-ids.json";
 import { windowJson } from "./champion-page";
-import { aramhexLatest, byDeepScore, mayLead, shrunkLifts } from "./aramhex-real";
+import { aramhexHistory, byDeepScore, mayLead, pooledRows, shrunkLifts } from "./aramhex-real";
 import { grade, gradeAgainst } from "./deepscore";
 
 // Pentakill tab (/tier-list?tab=pentakill): which ability each champion should Empower in a Pentakill game, one
@@ -71,8 +71,13 @@ export function pentakillForOverlay(champion: string) {
 }
 
 function read(): PentakillRow[] {
-  const data = aramhexLatest<Record<string, Record<string, [number, number]>>>("augments");
-  if (!data) return [];
+  // "{live}+": each champion's Empower rows pooled with earlier patches where they didn't change (lib/aramhex-real.ts
+  // poolTables), so a new patch's first days don't stand alone (Nico 2026-12-11: patch+ wherever possible).
+  const hist = aramhexHistory<Record<string, Record<string, [number, number]>>>("augments").map((h) => h.table);
+  if (!hist.length) return [];
+  const empowers = (t: Record<string, [number, number]> | undefined) =>
+    Object.fromEntries(Object.values(SLOTS).flatMap((id) => (t?.[id] ? [[id, t[id]] as const] : [])));
+  const data = Object.fromEntries(Object.keys(hist[0]).map((key) => [key, pooledRows(hist.map((t) => empowers(t[key])))]));
   const byKey = new Map(Object.entries(championIds).map(([alias, key]) => [String(key), alias]));
   const client = windowJson<{ champions: { alias: string; abilities?: Ability[] }[] }>("champions/data.js");
   const abilities = new Map((client?.champions ?? []).map((c) => [c.alias, new Map((c.abilities ?? []).map((a) => [a.slot, a]))]));

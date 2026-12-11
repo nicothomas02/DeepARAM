@@ -8,7 +8,21 @@ import { readRepoJson } from "./repo-data";
 // re-centre the rarity on 50%. What's left is how far each augment sits above or below what its
 // popularity alone predicts.
 
-export type RawAugment = { augment_id: number; win_rate: number; pick_rate: number; tier?: string; win_rank?: number; win_rank_change?: number };
+export type RawAugment = {
+  augment_id: number;
+  win_rate: number;
+  pick_rate: number;
+  tier?: string;
+  win_rank?: number;
+  win_rank_change?: number;
+  /** The win rate with earlier patches pooled in where nothing changed (data/aramhex/merge.py, "{live}+"). */
+  pooled?: { win_rate: number; games: number; patches: number };
+};
+
+/** "{live}+" (Nico 2026-12-11: patch+ wherever possible): an augment's win rate with earlier patches pooled in where
+ *  its lead didn't change (data/aramhex/merge.py pooled_augment_totals, the champion pages' augment method), so the
+ *  Augments list doesn't drop to a new patch's first days alone. Pick rate stays the live patch's. */
+export const pooledWinRates = <T extends RawAugment>(rows: T[]): T[] => rows.map((r) => (r.pooled ? { ...r, win_rate: r.pooled.win_rate } : r));
 
 /** Raw augment rows with `win_rate` replaced by the fair win rate, and `win_rank` re-ranked on it. The
  * source's `win_rank_change` compares raw ranks, so it is dropped. */
@@ -36,9 +50,9 @@ export function fairAugments<T extends RawAugment>(rows: T[]): T[] {
 }
 
 let cache: RawAugment[] | null = null;
-/** data/cn/augments.json's augments with fair win rates. */
+/** data/cn/augments.json's augments with fair win rates, pooled with earlier patches where nothing changed. */
 export function augmentRows<T extends RawAugment = RawAugment>(): T[] {
-  cache ??= fairAugments(readRepoJson<{ augments: RawAugment[] }>("data/cn/augments.json")?.augments ?? []);
+  cache ??= fairAugments(pooledWinRates(readRepoJson<{ augments: RawAugment[] }>("data/cn/augments.json")?.augments ?? []));
   return cache as T[];
 }
 

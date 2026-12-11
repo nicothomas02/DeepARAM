@@ -215,15 +215,36 @@ def merge_live_champions(check, live):
                     f.write(out.getvalue())
 
 
-def merge_live_augments(check, live):
-    A = ah.load(live, "augments") or {}
-    n = ah.matches(live)
+def augment_totals(patch):
+    """{augment id (str): [games, wins]} over every champion for one AramHex patch."""
     tot = {}
-    for v in A.values():
+    for v in (ah.load(patch, "augments") or {}).values():
         for a, (g, w) in v.items():
             t = tot.setdefault(a, [0, 0])
             t[0] += g
             t[1] += w
+    return tot
+
+
+def pooled_augment_totals(live, tot):
+    """Each augment's win rate over every champion with earlier patches pooled in where nothing changed: the "{live}+"
+    method the champion pages' augments use (common.pool with drift, augments the Mayhem notes changed drifting
+    faster), so the Augments list and augment pages don't drop to a new patch's first days alone (Nico 2026-12-11:
+    "Want most things to use patch+ system"). Patches whose augment table AramHex carried over are skipped."""
+    hist = [tot]
+    for p in ah.earlier(live, n=len(ah.patches())):
+        if "augments" in ah.carried(p) or not ah.has(p, "augments"):
+            continue
+        hist.append(augment_totals(p))
+        if len(hist) > ah.POOL_DEPTH:
+            break
+    return ah.pool(hist, drift=ah.POOL_DRIFT, changed=ah.changed_by_age(live))
+
+
+def merge_live_augments(check, live):
+    n = ah.matches(live)
+    tot = augment_totals(live)
+    pooled = pooled_augment_totals(live, tot)
     path = os.path.join(CN, "augments.json")
     d = read_json(path)
     for r in d["augments"]:
@@ -233,6 +254,10 @@ def merge_live_augments(check, live):
             # Games with the augment per match (all ten players), the scale the 101 table used.
             r["pick_rate"] = round(t[0] / n, 4)
             r["games"] = t[0]
+        r.pop("pooled", None)
+        pw, pg, pn = pooled.get(str(r["augment_id"]), (None, 0, 1))
+        if t and t[0] >= MIN_AUG_GAMES and pn > 1:
+            r["pooled"] = {"win_rate": pw, "games": pg, "patches": pn}
     for key in ("win_rate", "pick_rate"):
         order = sorted(d["augments"], key=lambda r: -r[key])
         for i, r in enumerate(order, 1):
