@@ -304,8 +304,9 @@ describe("card slot swaps", () => {
     expect(slotSwaps([row(3071), row(3053)], [row(6699)], 92).map((r) => r.items[0])).toEqual([6699, 3053]);
     // Irelia: Wit's End answers magic damage, so the old Ravenous Hydra swap stays (Nico 2026-12-11)
     expect(slotSwaps([row(3091), row(3053)], [row(3074)], 39).map((r) => r.items[0])).toEqual([3074, 3053]);
-    // Xayah: Endless Hunger for Bloodthirster (real + simulator, and its buyers don't lean on an augment or enemy team)
-    expect(slotSwaps([row(3072), row(3053)], [row(2517)], 498).map((r) => r.items[0])).toEqual([2517, 3053]);
+    // Xayah keeps Bloodthirster: Endless Hunger (1.5% of her games) is under the 2% swap floor (Nico's card 2026-12-11,
+    // "Raise the card swap minimum pick rate from 0.5% to 2%?"), though real games and the simulator put it ahead
+    expect(slotSwaps([row(3072), row(3053)], [row(2517)], 498).map((r) => r.items[0])).toEqual([3072, 3053]);
     // on the live card: Black Cleaver never stays a pick while Voltaic Cyclosword is one of the card's options
     const c = championPage("Riven")!.core[0] as { full?: { items: number[] }[]; later?: { items: number[] }[] };
     const full = c.full?.map((r) => r.items[0] % 10000) ?? [];
