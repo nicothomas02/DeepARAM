@@ -82,6 +82,7 @@ import {
   CONVERTER_TIMING,
   CONVERTER_FLIPS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair, enemyAnswers } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
+import buySlot from "@/data/item-buy-slot.json";
 
 const icon = (id: number) => `/icons/items/${220000 + id}.png`;
 const item = (id: number, extra: object = {}) => ({ name: `#${id}`, icon: icon(id), ...extra });
@@ -279,6 +280,23 @@ describe("build engine", () => {
     // already holding the first two legendaries: it's the next buy
     const later = plan({ champ, kinds, picks, fit, game: { ...game(["Lux", "Brand", "Annie"]), items: [3031, 3046, 3036] }, taken: [] });
     expect(ids(later.next)[0]).toBe(3065);
+  });
+
+  it("places a swap at the champion's own median slot when its own players bought it 30+ times (swapsInPath)", () => {
+    // item-buy-slot.json champions: only where the champion's own median differs from all champions' (1st-6th)
+    for (const [c, row] of Object.entries(buySlot.champions)) for (const [i, s] of Object.entries(row)) {
+      expect(s >= 1 && s <= 6, `${c} ${i}`).toBe(true);
+      expect(s, `${c} ${i}`).not.toBe((buySlot.items as Record<string, number>)[i]);
+    }
+    const own = buySlot.champions as Record<string, Record<string, number>>;
+    const saved = own.ashe;
+    RULES.enemyAnswers.on = false;
+    own.ashe = { "3065": 4 };
+    let p: ReturnType<typeof plan>;
+    try { p = plan({ champ, kinds, picks, fit, game: game(["Lux", "Brand", "Annie"]), taken: [] }); }
+    finally { RULES.enemyAnswers.on = true; if (saved) own.ashe = saved; else delete own.ashe; }
+    // Ashe's own players' 4th legendary, not all champions' 3rd
+    expect(ids(p.path)).toEqual([3006, 3031, 3046, 3036, 3065, 3094]);
   });
 
   it("replaces the item a counter can't be owned with, not the last slot", () => {

@@ -121,24 +121,41 @@ BUY_SLOT_OUT = os.path.join(ROOT, "web", "src", "data", "item-buy-slot.json")
 BUY_SLOT_MIN = 30
 
 
+def median_slot(c):
+    n, run = sum(c), 0
+    for s, x in enumerate(c):
+        run += x
+        if run * 2 >= n:
+            return s + 1
+    return None
+
+
+def champ_keys():
+    """Riot champion id -> the engine's champion key (Data Dragon id, lowercase letters only: monkeyking)."""
+    with open(os.path.join(ROOT, "champions", "tags.json"), encoding="utf-8") as f:
+        tags = json.load(f)["champions"]
+    return {str(v["id"]): "".join(ch for ch in k.lower() if "a" <= ch <= "z") for k, v in tags.items()}
+
+
 def write_buy_slot(slots):
-    """The legendary slot buyers usually take each item in (median, all champions, 30+ buyers): where the build
-    engine places a swap in the path (swapsInPath). Small enough for the apps' engine bundle."""
-    med = {}
-    for i, c in slots["all"].items():
-        n = sum(c)
-        if n < BUY_SLOT_MIN:
-            continue
-        run = 0
-        for s, x in enumerate(c):
-            run += x
-            if run * 2 >= n:
-                med[i] = s + 1
-                break
+    """The legendary slot buyers usually take each item in (median, 30+ buyers): where the build engine places a swap
+    in the path (swapsInPath). The champion's own median where its own players bought the item 30+ times (listed only
+    where it differs from all champions'), else all champions'. Leave-one-out on the archive (Nico 2026-12-11: no
+    class or all-champion generalizations where the champion's own data is enough): the own median misses a buyer's
+    real slot by 0.647 slots on average vs 0.713 for the all-champion median (494 champion-item pairs, 24,802 buys).
+    Small enough for the apps' engine bundle."""
+    med = {i: median_slot(c) for i, c in slots["all"].items() if sum(c) >= BUY_SLOT_MIN}
+    keys = champ_keys()
+    own = {}
+    for ch, items in slots["champions"].items():
+        row = {i: median_slot(c) for i, c in items.items() if sum(c) >= BUY_SLOT_MIN and i in med and median_slot(c) != med[i]}
+        if row and ch in keys:
+            own[keys[ch]] = row
     with open(BUY_SLOT_OUT, "w", encoding="utf-8") as f:
         json.dump({"_about": "Median legendary slot (1st to 6th) buyers first buy each item in, all champions, items with "
                              f"{BUY_SLOT_MIN}+ buyers (from data/estimates/item_slots.json: " + slots["_about"].split(": counts from ")[-1].split(". Legendary")[0]
-                             + "). Read by the build engine to place a swap in the path (swapsInPath).", "items": med}, f, separators=(",", ":"))
+                             + "). champions: a champion's own median where its own players bought the item 30+ times and it differs. Read by "
+                             "the build engine to place a swap in the path (swapsInPath).", "items": med, "champions": own}, f, separators=(",", ":"))
 
 
 if __name__ == "__main__":

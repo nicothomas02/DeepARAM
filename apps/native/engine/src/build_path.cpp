@@ -2049,4 +2049,9 @@ const Val& BUY_SLOT() {
   return v;
 }
 
+const Val& BUY_SLOT_OWN() {
+  static const Val v = data("item-buy-slot").get("champions");
+  return v;
+}
+
 }  // namespace deeparam::eng

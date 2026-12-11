@@ -2790,7 +2790,8 @@ void PlanRun::swaps_in_path() {
       used.erase("penSecond");
       penWhy = "";
     }
-    const Val slot = BUY_SLOT().get(owned_id(id));
+    const Val own = BUY_SLOT_OWN().get(gkey).get(owned_id(id));
+    const Val slot = own.is_undef() ? BUY_SLOT().get(owned_id(id)) : own;
     double at = r;
     if (slot.truthy()) {
       std::vector<double> legs;
