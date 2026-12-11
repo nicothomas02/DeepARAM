@@ -1,6 +1,6 @@
 # PBE build preview: 16.23 -> 16.24
 
-Built 2026-12-10T22:39:14Z by `simulator/tools/pbe_preview.py`. Estimated: the PBE can still change, and server-side Mayhem modifiers only arrive with the patch notes. Only the PBE tab reads this (its "Next patch's builds" card); live tabs and apps don't.
+Built 2026-12-11T00:30:06Z by `simulator/tools/pbe_preview.py`. Estimated: the PBE can still change, and server-side Mayhem modifiers only arrive with the patch notes. Only the PBE tab reads this (its "Next patch's builds" card); live tabs and apps don't.
 
 ## What the simulator sees change
 
@@ -90,7 +90,7 @@ Built 2026-12-10T22:39:14Z by `simulator/tools/pbe_preview.py`. Estimated: the P
   - `effects.bonus_ad_pct: 0.25 -> 0.1`
 - Augment Hands off the Talent (changed)
   - `effects.trig_bonus_ad: 0.15 -> 0.22`
-- Augment Surge Field (new, no simulator effect)
+- Augment Surge Field (new)
 - Augment Titan's Resolve (changed)
   - `effects.stack_af_l1: 3.57143 -> 3.125`
   - `effects.stack_af_l18: 10.7143 -> 9.375`
@@ -120,7 +120,7 @@ Built 2026-12-10T22:39:14Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 | Nocturne | +0.58% DPS | no | berserkers, axiom_arc, botrk, collector, kraken, seryldas | berserkers, axiom_arc, botrk, collector, kraken, seryldas |
 | Rumble | -0.01% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
 | Ryze | +2.36% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
-| Sejuani | -8.91% DPS | yes | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff | sorcerers, blackfire, cryptbloom, liandrys, shadowflame, stormsurge |
+| Sejuani | -8.91% DPS | yes | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff |
 | Shaco | -0.16% DPS | no | sorcerers, blackfire, eclipse, liandrys, lord_dominiks, manamune | sorcerers, blackfire, eclipse, liandrys, lord_dominiks, manamune |
 | Smolder | -5.34% DPS | no | berserkers, essence_reaver, hubris, infinity_edge, lord_dominiks, umbral_glaive | berserkers, essence_reaver, hubris, infinity_edge, lord_dominiks, umbral_glaive |
 | Soraka | +0.01% DPS | no | sorcerers, archangels, blackfire, liandrys, shadowflame, void_staff | sorcerers, archangels, blackfire, liandrys, shadowflame, void_staff |
@@ -722,7 +722,6 @@ Clear breakpoints (slot, from which enemy resist the item beats the planned one)
 
 ## Patch-day flags
 
-- New augment Surge Field: the simulator has no effect for it (No effect in the simulator: its values couldn't be read), so simulated builds ignore it; the engine ranks it from game data only (augment prior on day 1).
 - Item Iceborn Gauntlet (changed) has engine data in web/src/data/augment-item-shift.json, web/src/data/augment-lean-in.json, web/src/data/breakpoints.json, web/src/data/card-slot-swaps.json, web/src/data/core-strictness.json, web/src/data/descriptions.json, web/src/data/fun-builds.json, web/src/data/item-buy-slot.json, web/src/data/item-drivers.json, web/src/data/item-groups.json, web/src/data/item-keywords.json, web/src/data/item-labels.json, web/src/data/item-limits.json, web/src/data/item-purpose.json, web/src/data/item-sim.json, web/src/data/masterwork-value.json, web/src/data/part-ranks.json, web/src/lib/engine/build-engine.ts: re-check those rules once live data arrives.
 - Item Ultra Hydra (changed) has engine data in web/src/data/descriptions.json, web/src/data/item-groups.json, web/src/data/item-limits.json, web/src/lib/engine/build-engine.ts: re-check those rules once live data arrives.
 - PBE tracker change to champion Kennen is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.

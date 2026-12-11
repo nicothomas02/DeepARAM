@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { championPage, labelFits } from "@/lib/champion-page";
-import { styleRoles } from "@/lib/items";
+import { championPage, labelFits, labelStyles, pathStyle } from "@/lib/champion-page";
+import { labelRoles, styleRoles } from "@/lib/items";
 import { pageTabPaths, tabLabelMismatches } from "@/lib/tab-labels";
 import ids from "@/data/champion-ids.json";
 
@@ -18,6 +18,40 @@ describe("build tab names match their builds", () => {
     });
     expect(bad).toEqual([]);
     expect(aliases.length).toBeGreaterThanOrEqual(173);
+  });
+
+  it("no two tabs on a page share a key (a ?build= link opens one tab)", () => {
+    const bad = aliases.flatMap((a) => {
+      const p = championPage(a);
+      const keys = p ? pageTabPaths(a, p).map((t) => t.key) : [];
+      return keys.filter((k, i) => keys.indexOf(k) !== i).map((k) => `${a} ${k}`);
+    });
+    expect(bad).toEqual([]);
+  });
+
+  // Nico 2026-12-07: an "AP" Yasuo tab whose only AP item was Riftmaker. Items count toward a damage style by their
+  // stats: AP only when ability power is at least half the item's damage stats, lethality only with lethality or armor
+  // penetration.
+  it("items count toward AP and lethality by their stats", () => {
+    const ap = (id: number) => labelStyles(labelRoles(id)).includes("ap");
+    expect(ap(3091)).toBe(false); // Wit's End: no ability power
+    expect(ap(3124)).toBe(false); // Guinsoo's Rageblade: mostly attack damage and speed
+    expect(labelStyles(labelRoles(3124))).toContain("onhit");
+    expect(ap(3115) && ap(2510) && ap(4633) && ap(3146)).toBe(true); // Nashor's, Dusk and Dawn, Riftmaker, Gunblade
+    const leth = (id: number) => labelStyles(labelRoles(id)).includes("lethality");
+    expect(leth(2517) || leth(6692)).toBe(false); // Endless Hunger, Eclipse
+    expect(leth(6696) && leth(6694) && leth(126697)).toBe(true); // Axiom Arc, Serylda's, Hubris
+    // Yasuo's old projected AP path reads as on-hit
+    const yasuo = [3153, 123430, 4633, 3091, 3124];
+    expect(labelFits("ap", yasuo, labelRoles)).toBe(false);
+    expect(labelFits("onhit", yasuo, labelRoles)).toBe(true);
+    // AP Vayne (Dusk and Dawn, Nashor's, Gunblade, Wit's End, Guinsoo's) stays AP
+    expect(pathStyle([2510, 3115, 3146, 3091, 3124], labelRoles, "ap")).toBe("ap");
+  });
+
+  it("no AP tab of Yasuo's is on-hit items", () => {
+    const p = championPage("Yasuo")!;
+    for (const t of pageTabPaths("Yasuo", p).filter((x) => x.style === "ap")) expect(labelFits("ap", t.items, labelRoles)).toBe(true);
   });
 
   it("Yunara has no Tank tab without tank items", () => {
