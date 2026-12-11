@@ -138,11 +138,17 @@ def features(p, champ_info, items_data, aug_data, aug_by_id, real):
     for k in p["items"]:
         f.append((f"item:{k}", "held"))
         fx |= {(e, f"item:{k}") for e in (items_data.get(k, {}).get("effects") or {})}
+    held = []
     for a in real[p["key"]]["augs"]:
         ak = aug_by_id.get(a)
         if ak:
+            held.append(ak)
             f.append((f"augment:{ak}", "held"))
             fx |= {(e, f"augment:{ak}") for e in (aug_data.get(ak, {}).get("effects") or {})}
+    # Augment pairs (Nico 2026-12-11, synergies such as Vulnerability + Big Shot): what the two together miss beyond
+    # what each misses alone, against other players of the same champion.
+    held = sorted(set(held))
+    f += [(f"pair:{a}+{b}", "pair") for i, a in enumerate(held) for b in held[i + 1:]]
     return f, fx
 
 
@@ -174,6 +180,16 @@ def analyse(players, champ_info, items_data, aug_data, aug_by_id, real, seed=1):
             if v is not None:
                 by_c[p["c"]].append(v)
         cmean = {c: sum(v) / len(v) for c, v in by_c.items() if len(v) >= 3}
+        # Each augment's own miss (vs the same champion), so a pair is judged on what it misses beyond its two parts.
+        single_s, single_n = defaultdict(float), defaultdict(int)
+        for p, v, fl in zip(players, vals, feats):
+            if v is None or p["c"] not in cmean:
+                continue
+            for name, kind in fl:
+                if name.startswith("augment:"):
+                    single_s[name] += v - cmean[p["c"]]
+                    single_n[name] += 1
+        single = {k: single_s[k] / single_n[k] for k in single_s}
         S = defaultdict(lambda: np.zeros(len(games)))
         N = defaultdict(lambda: np.zeros(len(games)))
         for p, v, fl in zip(players, vals, feats):
@@ -181,10 +197,13 @@ def analyse(players, champ_info, items_data, aug_data, aug_by_id, real, seed=1):
                 continue
             g = gi[p["key"][0]]
             for name, kind in fl:
-                if kind == "held":
+                if kind in ("held", "pair"):
                     if p["c"] not in cmean:
                         continue
                     x = v - cmean[p["c"]]
+                    if kind == "pair":
+                        a, b = name.split(":", 1)[1].split("+")
+                        x -= single.get(f"augment:{a}", 0.0) + single.get(f"augment:{b}", 0.0)
                 else:
                     x = v
                 S[name][g] += x
@@ -218,9 +237,12 @@ def analyse(players, champ_info, items_data, aug_data, aug_by_id, real, seed=1):
 def describe(stat, r):
     who = r["feature"].split(":", 1)
     kind = {"spell": "players taking ", "champion": "", "build": "builds with 2+ items of kind ", "item": "holders of ", "augment": "holders of ",
-            "fx": "every item/augment with sim effect "}[who[0]]
+            "fx": "every item/augment with sim effect ",
+            "pair": "holders of both "}[who[0]]
     side = "more" if r["effect"] > 0 else "less"
-    vs = " than the sim gives them (vs other players of the same champions)" if who[0] in ("item", "augment", "fx", "spell", "build") else " than the sim gives them"
+    vs = " than the sim gives them (vs other players of the same champions)" if who[0] in ("item", "augment", "fx", "spell", "build") else (
+        " than the sim gives them beyond each augment alone (vs the same champions)" if who[0] == "pair" else "")
+    vs = vs or " than the sim gives them"
     return (f"{kind}{who[1]}: real {PLAIN[stat]} share {abs(r['effect']):.1f} pts {side}{vs}; "
             f"{r['players']} players, {r['champions']} champions, z {r['z']}, halves {r['halves'][0]:+.1f}/{r['halves'][1]:+.1f}")
 
@@ -278,6 +300,7 @@ def main():
                  f"**New this run: {sum(1 for _, r in flat if r['new'])}** of {len(flat)} suspects.", ""]
         sections = (("Mechanics (an effect shared by several items/augments)", ("fx",)),
                     ("Items, augments and summoner spells", ("item", "augment", "spell")),
+                    ("Augment pairs (beyond each augment alone)", ("pair",)),
                     ("Champion kits", ("champion",)),
                     ("Build styles (2+ items of one kind, vs the same champion)", ("build",)))
         for title, kinds in sections:
