@@ -1,9 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 import { teamFitData } from "@/lib/team-fit";
-import { applierEnds, bestApplier, SERPENTS_FANG, type TeamFitData } from "@/lib/team-fit-score";
+import { SERPENTS_FANG } from "@/lib/team-fit-score";
+import { buildWho } from "@/lib/build-who";
 
-// Best pick's "Who should build anti-heal and Serpent's Fang" (components/TeamFit.tsx, research/antiheal).
+// Who should build anti-heal and Serpent's Fang (research/antiheal): the desktop app's team-fit.json and the Tier
+// List's Anti-heal & anti-shield tables (components/BuildWho.tsx, lib/build-who.ts).
 describe("build-who", () => {
   const d = teamFitData();
   const bw = d.buildWho!;
@@ -26,13 +28,22 @@ describe("build-who", () => {
     for (const a of Object.keys(bw.fang)) expect(bw.antiheal[a]).toBeDefined();
     expect(Object.keys(bw.fang).length).toBeLessThan(Object.keys(bw.antiheal).length);
   });
-  it("picks the teammate with the highest score, skipping unscored ones", () => {
-    const t: TeamFitData = { patch: null, champions: {}, pairs: {}, archetypes: {},
-      buildWho: { antiheal: { A: 10, B: 80, C: 50 }, item: {}, fang: { C: 90 }, items: {} } };
-    expect(bestApplier(t, ["A", "B", "C"], "antiheal")).toBe("B");
-    expect(bestApplier(t, ["A", "B", "C"], "fang")).toBe("C");
-    expect(bestApplier(t, ["A", "B"], "fang")).toBeNull();
-    expect(bestApplier(t, [], "antiheal")).toBeNull();
-    expect(applierEnds(t, "antiheal", 2)).toEqual({ top: ["B", "C"], bottom: ["A", "C"] });
+  it("lists every scored champion, best score first, with an anti-heal item its players finish", () => {
+    const w = buildWho();
+    expect(w.antiheal.length).toBe(Object.keys(bw.antiheal).length);
+    expect(w.fang.length).toBe(Object.keys(bw.fang).length);
+    for (const list of [w.antiheal, w.fang])
+      for (let i = 1; i < list.length; i++) expect(list[i - 1].score).toBeGreaterThanOrEqual(list[i].score);
+    const withItem = w.antiheal.filter((r) => r.item !== null);
+    expect(withItem.length).toBeGreaterThan(w.antiheal.length * 0.9);
+    for (const r of withItem) {
+      expect(w.items[r.item!]?.name, r.champion).toBeTruthy();
+      expect(r.buy, r.champion).toBeGreaterThan(0);
+      if (r.part !== null) expect(w.items[r.part]?.name).toBeTruthy();
+    }
+    // Thornmail's cheap part is Bramble Vest, Mortal Reminder's Executioner's Calling.
+    expect(w.antiheal.find((r) => r.item === 3075)?.part).toBe(3076);
+    expect(w.antiheal.find((r) => r.item === 3033)?.part).toBe(3123);
+    expect(w.items[SERPENTS_FANG]).toBeDefined();
   });
 });
