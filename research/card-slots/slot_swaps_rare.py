@@ -23,7 +23,8 @@ SIM_ITEMS = {v["id"] % 10000: v for v in json.load(open("simulator/data/items.js
 roles = lambda i: set((SIM_ITEMS.get(i % 10000) or {}).get("roles") or [])
 EFFECTS = json.load(open("simulator/data/item_effects.json"))["items"]
 UNSTACKED = {int(k) % 10000 for k, v in EFFECTS.items() if isinstance(v, dict) and re.search(r"stacks aren't counted|earlier fights aren't", v.get("note", ""))}
-DD = json.load(open("web/public/assets/dd/16.23.1/data/en_US/item.json"))["data"]
+import glob
+DD = json.load(open(sorted(glob.glob("web/public/assets/dd/*/data/en_US/item.json"))[-1]))["data"]
 def dmg(i):
     st = DD.get(str(i % 10000), {}).get("stats", {})
     return {k for k, f in (("ap", "FlatMagicDamageMod"), ("ad", "FlatPhysicalDamageMod")) if f in st}
