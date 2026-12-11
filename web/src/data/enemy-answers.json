@@ -1,5 +1,5 @@
 {
-"about": "enemyAnswers (Nico 2026-12-11: rare items that pay off vs one kind of enemy team go in game, not on the card; Irelia 'ravenous to wits end should probably be against magic damage'). Per champion: [item, situation, card item it takes the place of]. From research/rare-items/circumstances.py (its buyers face that enemy: magic share z 3+ and +3 pts, marksmen or tanks z 3+, same-role owner-archive players vs each champion's own), real games clearly ahead of the card item overall (rare-items, 1 pt + 2 SE) and the simulator not against it vs that team (+0.5 calibrated pts or more vs five mages / marksmen / tanks; research/rare-items/cond_sim.py). Irelia's Wit's End is Nico's call (simulator -1.2).",
+"about": "enemyAnswers (Nico 2026-12-11: rare items that pay off vs one kind of enemy team go in game, not on the card; Irelia 'ravenous to wits end should probably be against magic damage'). Per champion: [item, situation, card item it takes the place of]. From research/rare-items/circumstances.py (its buyers face that enemy: magic share z 3+ and +3 pts, marksmen or tanks z 3+, same-role owner-archive players vs each champion's own), real games clearly ahead of the card item overall (rare-items, 1 pt + 2 SE) and the simulator not against it vs that team (+0.5 calibrated pts or more vs five mages / marksmen / tanks; research/rare-items/cond_sim.py).",
 "champions": {
 "aatrox": [
 [
@@ -84,13 +84,6 @@
 3071,
 "Vs high health",
 6665
-]
-],
-"irelia": [
-[
-3091,
-"Vs magic damage",
-3074
 ]
 ],
 "kaisa": [

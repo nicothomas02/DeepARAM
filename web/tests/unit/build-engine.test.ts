@@ -79,7 +79,7 @@ import {
   minutesLeft,
   consumablePick,
   CONVERTER_TIMING,
-  CONVERTER_FLIPS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair } from "@/lib/engine/build-engine";
+  CONVERTER_FLIPS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair, enemyAnswers } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 
 const icon = (id: number) => `/icons/items/${220000 + id}.png`;
@@ -157,6 +157,8 @@ describe("build engine", () => {
     try {
       const k2 = { ...kinds, recipes: { ...kinds.recipes, "3165": ["Morellonomicon", 2850, []] } } as Kinds;
       const c = { ...champ, situational: [item(3165, { when: "Vs healing" })] };
+      // (the fixture borrows Ashe's name, whose real enemyAnswers would add Wit's End vs magic: off here)
+      RULES.enemyAnswers.on = false;
       const swaps = (allies: { champ: string; items: number[] }[] = []) =>
         plan({ champ: c, kinds: k2, picks, fit, game: game(["Sylas", "Illaoi", "Ziggs"], { allies }), taken: [] });
       // Nico 2026-12-06: Sylas W and Illaoi heal a lot with no healing augment or item
@@ -169,7 +171,7 @@ describe("build engine", () => {
       expect(swaps([{ champ: "Jinx", items: [3033] }]).swaps).toEqual([]);
       // one healer isn't enough
       expect(plan({ champ: c, kinds: k2, picks, fit, game: game(["Sylas", "Ziggs", "Lux"]), taken: [] }).swaps).toEqual([]);
-    } finally { RULES.dataVeto.on = true; }
+    } finally { RULES.dataVeto.on = true; RULES.enemyAnswers.on = true; }
   });
 
   it("a resist-multiplying augment puts the swap of that resist first (resistAugmentSwaps)", () => {
@@ -233,8 +235,23 @@ describe("build engine", () => {
     expect(p.swaps).toEqual([]);
   });
 
+  it("swaps the champion's rare answer for the card item it was measured against vs that enemy team (enemyAnswers)", () => {
+    // enemy-answers.json: Ashe [3091 Wit's End, "Vs magic damage", 4628 Horizon Focus] (circumstances.py + cond_sim.py)
+    expect(enemyAnswers("Ashe").some(([i, w, c]) => i === 3091 && w === "Vs magic damage" && c === 4628)).toBe(true);
+    const c = { ...champ, laterSlots: [{ slot: 4, items: [item(3036)] }, { slot: 5, items: [item(4628)] }, { slot: 6, items: [item(6333)] }] };
+    const k2 = { ...kinds, recipes: { ...kinds.recipes, "4628": ["Horizon Focus", 2750, []] } } as Kinds;
+    const p = plan({ champ: c, kinds: k2, picks, fit, game: game(["Lux", "Brand", "Annie"]), taken: [] });
+    expect(p.swaps.map((s) => [itemId(s.item.icon), s.kind, itemId(s.replaces?.icon)])).toContainEqual([3091, "kit", 4628]);
+    expect(p.rules).toContain("enemyAnswers");
+    // not without the enemy team it answers
+    expect(plan({ champ: c, kinds: k2, picks, fit, game: game(["Garen", "Darius"]), taken: [] }).swaps.map((s) => itemId(s.item.icon))).not.toContain(3091);
+  });
+
   it("swaps in a proven counter for the last open slot vs a magic-heavy team", () => {
-    const p = plan({ champ, kinds, picks, fit, game: game(["Lux", "Brand", "Annie"]), taken: [] });
+    // (the fixture borrows Ashe's name, whose real enemyAnswers would add Wit's End: off here, tested below)
+    RULES.enemyAnswers.on = false;
+    let p: ReturnType<typeof plan>;
+    try { p = plan({ champ, kinds, picks, fit, game: game(["Lux", "Brand", "Annie"]), taken: [] }); } finally { RULES.enemyAnswers.on = true; }
     expect(p.swaps.map((s) => [itemId(s.item.icon), s.kind, itemId(s.replaces?.icon)])).toEqual([[3065, "proven", 6333]]);
     // swapsInPath: it goes into the path itself, as the 3rd legendary (its buyers' median slot), the rest moving back
     expect(ids(p.path)).toEqual([3006, 3031, 3046, 3065, 3036, 3094]);
