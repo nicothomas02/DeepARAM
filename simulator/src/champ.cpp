@@ -4552,9 +4552,11 @@ private:
         if (firstHitAt_ < 0) firstHitAt_ = t_;
         if (src == SrcItems) {
             raw *= itemAmp_;  // Forged By The Master
-            // Vulnerability: an item effect can crit once per SpellIDCD seconds (expected crit).
+            // Vulnerability: an item effect can crit once per SpellIDCD seconds (expected crit), for CritDamage
+            // (145%) plus your bonus crit damage (wiki Module:MayhemAugmentData: "145% + bonus critical strike damage",
+            // so Big Shot, Infinity Edge raise it).
             if (itemCrit_ > 0 && itemFx != FxNone && t_ >= vulnReady_[static_cast<size_t>(itemFx)]) {
-                raw *= 1.0 + crit_ * (itemCrit_ - 1.0);
+                raw *= 1.0 + std::min(1.0, crit_) * (itemCrit_ + critDamage_ - 1.0);
                 vulnReady_[static_cast<size_t>(itemFx)] = t_ + vulnCd_;
             }
         }
@@ -5262,7 +5264,7 @@ private:
                     // Vulnerability: damage over time can crit, once per 5 s per effect (expected crit), unless the
                     // ability can already crit (wiki notes). Like item burns, the lumped DoT is what crits.
                     if (itemCrit_ > 0 && !a.crits && !a.canCrit && t_ >= vulnDotReady_[&a]) {
-                        raw *= 1.0 + crit_ * (itemCrit_ - 1.0);
+                        raw *= 1.0 + std::min(1.0, crit_) * (itemCrit_ + critDamage_ - 1.0);  // 145% + bonus crit damage
                         vulnDotReady_[&a] = t_ + vulnCd_;
                     }
                 }
