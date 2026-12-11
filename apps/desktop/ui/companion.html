@@ -2619,10 +2619,13 @@
     const prefix = (champ?.items?.[0]?.icon ?? "").replace(/\d+\.png$/, "");
     /** @param {string} u */
     const src = (u) => (u.startsWith("http") ? u : SITE + u);
-    const items = g.items.filter((i) => (k?.recipes[i % 10000]?.[1] ?? 0) >= 1000);
+    // Free upgrades the shop never sells (Diadem of Songs, Lux 2026-12-11) count too: they come from k.upgrades.
+    /** @param {number} i @returns {[string, number] | undefined} */
+    const itemOf = (i) => { const r = k?.recipes[i % 10000]; return r ? [r[0], r[1]] : /** @type {{ upgrades?: Record<number, [string, number]> } | null} */ (k)?.upgrades?.[i % 10000]; };
+    const items = g.items.filter((i) => (itemOf(i)?.[1] ?? 0) >= 1000);
     { const ic = /** @type {{ icons?: Record<string, string> } | null} */ (k)?.icons; if (ic) itemIcons = ic; }
     const itemRow = (prefix || Object.keys(itemIcons).length) && items.length
-      ? `<div class="bigs">${items.map((i) => `<span class="bi"><img src="${exactIcon(i) || src(prefix + (i < 10000 ? 220000 + i : i) + ".png")}" data-alt="${exactIcon(i) ? "" : src(prefix + (i % 10000) + ".png")}" alt="" title="${esc(k?.recipes[i % 10000]?.[0] ?? `#${i}`)}" data-drop><em>${esc(k?.recipes[i % 10000]?.[0] ?? "")}</em></span>`).join("")}</div>`
+      ? `<div class="bigs">${items.map((i) => `<span class="bi"><img src="${exactIcon(i) || src(prefix + (i < 10000 ? 220000 + i : i) + ".png")}" data-alt="${exactIcon(i) ? "" : src(prefix + (i % 10000) + ".png")}" alt="" title="${esc(itemOf(i)?.[0] ?? `#${i}`)}" data-drop><em>${esc(itemOf(i)?.[0] ?? "")}</em></span>`).join("")}</div>`
       : "";
     const augs = g.taken.length
       ? `<div class="bigs">${g.taken.map((id) => `<span class="bi"><span class="big aug" data-r="${p?.augments?.[id]?.[1] ?? ""}" title="${esc(p?.augments?.[id]?.[0] ?? `#${id}`)}">${augIcon(id)}</span><em>${esc(p?.augments?.[id]?.[0] ?? "")}</em></span>`).join("")}</div>`
