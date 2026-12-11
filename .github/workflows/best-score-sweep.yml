@@ -1,0 +1,46 @@
+name: Best-score item sweep
+
+# Best-score item picks for held augments (Nico 2026-12-07: "is there a way we can have less played items that are best
+# score automatically considered rather than having to manually review each case"). research/augment-interactions/
+# best_score.py: every item an augment's holders lean toward (augment-item-shift.json, build shift z >= 3), on every
+# champion with the augment in its Mayhem pool, at every legendary slot of the engine's own no-augment path
+# (best-score/paths.json), 5v5 team frame (aug_swaps.py: screen, then the top 2 per champion with and without the
+# augment). Research only: rows come back as artifacts; nothing in the engine reads them. By hand only.
+on:
+  workflow_dispatch:
+    inputs:
+      trials:
+        description: "confirm trials per seed"
+        default: "600"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: best-score-sweep
+  cancel-in-progress: false
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Simulator
+        run: make -C simulator mayhem_sim
+      - name: Sweep shard
+        run: |
+          python3 research/augment-interactions/best_score.py sweep --paths research/augment-interactions/best-score/paths.json \
+            --shard "${{ matrix.k }}" --of 20 --trials "${{ inputs.trials }}" --out "shard-${{ matrix.k }}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: best-score-shard-${{ matrix.k }}
+          path: shard-${{ matrix.k }}
+          retention-days: 30

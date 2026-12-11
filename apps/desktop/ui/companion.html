@@ -32,6 +32,9 @@
   .row img, .mates img { width: 36px; height: 36px; border-radius: 8px; background: var(--raised); }
   .name { font-weight: 600; }
   .why { color: var(--muted); font-size: 12px; }
+  /* Best augments: moved vs the champion's default order (Nico 2026-12-07), and the 10-a-page pager */
+  .mv { font-size: 11px; font-weight: 800; margin-left: 4px; } .mv.up { color: var(--good); } .mv.down { color: var(--bad); }
+  .pager { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; } .pager button[disabled] { opacity: .35; }
   .num { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; text-align: right; }
   .mates { display: flex; gap: 6px; }
   .mates img { width: 28px; height: 28px; }
@@ -54,7 +57,7 @@
   .badge { display: inline-block; margin-top: 4px; padding: 3px 10px; border-radius: 8px; font-size: 16px; font-weight: 800; }
   .badge.green { color: #07130d; background: var(--good); } .badge.blue { color: #04131d; background: var(--accent); }
   .num.big { font-size: 22px; font-weight: 800; } .num.green { color: var(--good); } .num.gold { color: var(--gold); } .num.red { color: var(--bad); }
-  .num.t-s { color: #e0573f; } .num.t-a { color: #f0913a; } .num.t-b { color: #e6c24a; } .num.t-c { color: #7fb6e8; } .num.t-d { color: #8b93a3; }
+  .num.t-s, .ds.t-s { color: #e0573f; } .num.t-a, .ds.t-a { color: #f0913a; } .num.t-b, .ds.t-b { color: #e6c24a; } .num.t-c, .ds.t-c { color: #7fb6e8; } .num.t-d, .ds.t-d { color: #8b93a3; }
   .row.card { padding: 10px 12px; }
   .tag { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
   /* Champion select: who has each ranked champion (Nico 2026-12-04: "which champs are already selected") */
@@ -75,12 +78,13 @@
   .rank .rk .nm:has(.wl) { display: flex; flex-direction: column; } .rank .rk .nmt { overflow: hidden; text-overflow: ellipsis; }
   .rank .rk .wl { font-weight: 400; } .rank .rk .wl span { overflow: hidden; text-overflow: ellipsis; }
   .rank .tg { font-style: normal; font-size: 12px; font-weight: 700; color: var(--good); padding: 1px 8px; border-radius: 999px; background: rgb(76 201 139 / .12); }
+  .rank .ds { min-width: 2.2em; text-align: right; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; } .rank .ds:not([class*="t-"]) { color: var(--muted); }
   .rank .tg.pl { color: var(--gold); background: rgb(224 180 92 / .12); }
   .rank .rk.top { opacity: 1; color: var(--gold); font-weight: 700; } .rank b { font-size: .8em; min-width: 1.2em; text-align: center; border-radius: 50%; background: var(--raised, #1a2028); }
   .cue.gold { color: var(--gold); } .cue.blue { color: var(--accent); } .cue.green { color: var(--good); } .cue.red { color: var(--bad); }
   .cue.sm { font-size: 13px; margin-top: 2px; }
-  /* The one-line "why" (Nico 2026-12-10, idea 4): on the card that says Take and the next item only, from the score's
-     own parts; every other card and item has it as the first line of its hover. */
+  /* The one-line "why" (Nico 2026-12-10, idea 4): on the card that says Take and the top next item only, from the
+     score's own parts; every other card and item has it as the first line of its hover. */
   .wl { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .wl .i { width: 12px; height: 12px; flex: none; } .wl span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .cue .key.inl { font-size: 17px; min-width: 28px; height: 28px; border-radius: 8px; }
@@ -276,10 +280,11 @@
   [hidden] { display: none !important; }
   #bestBox { margin-top: 14px; } #augFind { width: 100%; box-sizing: border-box; margin: 6px 0 8px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line, #333); background: transparent; color: inherit; font: inherit; }
   #bestRows .row.offered { outline: 2px solid var(--accent); border-radius: 10px; }
+  .drill img:not(.ii) { width: 20px; height: 20px; border-radius: 50%; vertical-align: middle; } .drill .chips { margin-top: 6px; } .drill .ii { vertical-align: middle; }
 </style>
 </head>
 <body class="idle">
-<main id="view"><div class="brand"><img src="icon.png" alt=""><b>DeepARAM</b></div><p class="note">Opens by itself in Mayhem champion select, follows the game on your second monitor, and shows a review after it.</p><div id="idle-site"></div></main>
+<main id="view"><div class="brand"><img src="icon.png" alt=""><b>DeepARAM</b></div><p class="note">Opens by itself in Mayhem champion select, follows the game on your second monitor, and shows a review after it.</p><div id="idle-site"></div><div id="drills"></div></main>
 <script src="engine.js"></script>
 <script>
   // The app calls showPick({allies, mine, bench}) in champion select (champion ids), showGame({t, champ, level, dead,
@@ -800,7 +805,10 @@
   // The last full reading of the screen up now (or just closed by a reroll's flip); cleared when a card is taken.
   /** @type {number[]} */
   let lastScreen = [];
-  let bestOpen = false;
+  // open by default (Nico 2026-12-07: "display like site with 10 per subpage and open by default")
+  let bestOpen = true;
+  const BEST_PAGE = 10;
+  let bestPage = 0, bestOfferKey = "";
   document.addEventListener("toggle", (e) => { if (/** @type {HTMLDetailsElement} */ (e.target).matches?.("details.best")) bestOpen = /** @type {HTMLDetailsElement} */ (e.target).open; }, true);
   // K/DA's extra screen, from the app's tracker (engine #849): the screen up is the extra one, and extra picks taken.
   // Sent under K/DA only; otherwise nothing is passed and the ranking is as before.
@@ -1053,6 +1061,25 @@
     const evenIds = ties.length ? [offered[0].id, ...ties] : [];
     const evenSet = new Set(evenIds.length >= 2 && offered.some((a, i) => evenIds.includes(a.id) && takes(a, i)) ? evenIds : []);
     const evenTop = Math.max(-1, ...offered.filter((a) => evenSet.has(a.id) && typeof a.score === "number").map((a) => gameDeep(d, ck, /** @type {number} */ (a.score) / 100)));
+    // The tiebreaker, on hover of each near-even card (Nico 2026-12-07: "when options are about even, still like to see
+    // if app can explain tiebreaker when hovering"): which card gets Take and why, and what was left out of it.
+    const tieWhy = (() => {
+      if (evenSet.size < 2) return "";
+      const grp = offered.filter((a) => evenSet.has(a.id));
+      const gdOf = (/** @type {CompOffered} */ a) => (typeof a.score === "number" ? gameDeep(d, ck, a.score / 100) : -1);
+      const tk = offered.find((a, i) => evenSet.has(a.id) && takes(a, i));
+      if (!tk) return "";
+      const top = grp.reduce((x, y) => (gdOf(y) > gdOf(x) ? y : x));
+      const why = tb && tb.id === tk.id ? `${tb.why}${tk.mate !== null ? ` (${name(tk.mate)})` : ""}`
+        : tk.id === top.id ? (grp.every((a) => gdOf(a) === gdOf(tk)) ? `a slightly higher score in this game (all round to ${gdOf(tk)})` : "the higher DeepScore in this game")
+        : advice.cards ? "the reroll plan below the cards keeps it" : "the tie-break rule";
+      const lines = [`About even: ${grp.map((a) => `${name(a.id)} ${gdOf(a)}`).join(", ")}. The gap is within noise, so the data can't tell them apart.`, `Tiebreaker: Take ${name(tk.id)}, ${why}.`];
+      // what else differs, and that it didn't decide (Nico 2026-12-07 card: "Higher score, unless held pair")
+      const pot = grp.filter((a) => a.id !== tk.id && a.combo !== null && a.potential >= 0.3 && a.potential > tk.potential + 0.05);
+      for (const a of pot) lines.push(`${name(a.id)} has more combo potential with ${name(/** @type {number} */ (a.combo))} (+${a.potential.toFixed(1)}), but that needs a later offer, so it doesn't decide.`);
+      if (!pot.length) lines.push("Combo potential, team fit and how often players take it don't decide a tie; only a pair with an augment you hold does.");
+      return lines.join("\n");
+    })();
     // Why the app scores a card where it does (Nico 2026-12-10, idea 4: "a one-line why on each recommendation"), from
     // the score's own parts (engine rankAugments): the champion's real games, pairs with augments you hold, combo odds
     // with a later offer, the random draw; the two biggest, in points. No new numbers, only the ones it ranked by.
@@ -1066,10 +1093,10 @@
       // the champion's own part: the whole score less the pairs, combo odds and draw (thin(): no real games = projected)
       const base = (typeof a.score === "number" ? a.score : 0) - (a.potential ?? 0) - held - draw;
       const projected = thin(a.id)?.[0] === "Projected";
-      if (typeof a.score === "number" && Math.abs(base) >= 0.1) parts.push({ v: Math.abs(base), t: `${base > 0 ? "+" : ""}${base.toFixed(1)} pts on ${champName} ${projected ? "(projected)" : "in real games"}` });
-      if (held >= 0.1 && a.mate !== null) parts.push({ v: held, t: `+${held.toFixed(1)} pts with ${name(a.mate)}` });
-      if (a.potential >= 0.1 && a.combo !== null) parts.push({ v: a.potential, t: `+${a.potential.toFixed(1)} if ${name(a.combo)} comes later` });
-      if (Math.abs(draw) >= 0.1) parts.push({ v: Math.abs(draw), t: `${draw > 0 ? "+" : ""}${draw.toFixed(1)} for what's left to draw` });
+      if (typeof a.score === "number" && Math.abs(base) >= 0.1) parts.push({ v: Math.abs(base), t: `${base > 0 ? "+" : ""}${base.toFixed(1)} pts on ${champName} (${projected ? "projected" : "real games"})` });
+      if (held >= 0.3 && a.mate !== null) parts.push({ v: held, t: `+${held.toFixed(1)} pts with ${name(a.mate)}` });
+      if (a.potential >= 0.3 && a.combo !== null) parts.push({ v: a.potential, t: `+${a.potential.toFixed(1)} if ${name(a.combo)} comes later` });
+      if (Math.abs(draw) >= 0.3) parts.push({ v: Math.abs(draw), t: `${draw > 0 ? "+" : ""}${draw.toFixed(1)} for what's left to draw` });
       return parts.sort((x, y) => y.v - x.v).slice(0, 2).map((x) => x.t).join(" · ");
     };
     // On the offer, each card: a big badge (Take, or ≈ Take for a near tie; Reroll) and its DeepScore in this game.
@@ -1078,7 +1105,7 @@
       const [tag, tone, why] = reason(a);
       const pick = tb && tb.id === a.id ? `Can't decide? This one: ${tb.why}` : "";
       const aw = augWhy(a);
-      const hover = [aw && `Why: ${aw}`, why, pick, whatItDoes("augments", Number(a.id))].filter(Boolean).join("\n");
+      const hover = [aw && `Why: ${aw}`, why, evenSet.has(a.id) ? tieWhy : pick, whatItDoes("augments", Number(a.id))].filter(Boolean).join("\n");
       // One clear call per card (Nico 2026-12-03: the reroll UI must say what to do): with the engine's per-card
       // advice, the card to take says Take and every card worth rerolling says Reroll, near ties included.
       const per = advice.cards?.[a.id];
@@ -1097,7 +1124,7 @@
       <div class="row aug card${take ? " best" : ""}" data-r="${d.augments[a.id]?.[1] ?? ""}"${hover ? ` title="${esc(hover)}"` : ""}>
         ${augIcon(a.id)}
         <div><div class="name">${esc(name(a.id))}${pick ? ` ${ico("star")}` : ""}</div>${used}${tag ? `<div class="cue sm ${tone}">${tag}</div>` : ""}${badge}${take ? whyLine(aw) : ""}</div>
-        <div class="num big${even ? " even" : ""} ${gd >= 0 ? tierCls(even ? evenTop : gd) : ""}" title="${even ? `About even with the other ≈ card${evenSet.size > 2 ? "s" : ""} (within noise). ` : ""}DeepScore in this game${even ? `: ${gd}` : ""}: this champion's DeepScore with synergy, combo odds and the headliner counted">${even ? "≈" : gd >= 0 ? gd : ""}</div>
+        <div class="num big${even ? " even" : ""} ${gd >= 0 ? tierCls(even ? evenTop : gd) : ""}" title="${esc(even ? `${tieWhy}\nDeepScore in this game: ${gd}` : "DeepScore in this game: this champion's DeepScore with synergy, combo odds and the headliner counted")}">${even ? "≈" : gd >= 0 ? gd : ""}</div>
       </div>`;
     };
     /** @param {CompRanked} a @param {boolean} best */
@@ -1137,7 +1164,21 @@
         fbox.innerHTML = `<div class="filters">${RAR.map(([v, l]) => `<button class="chip f${bestRarity === v ? " on" : ""}" data-rar="${v}"${v === "auto" ? ' title="The rarity of the cards on screen"' : ""}>${l}</button>`).join("")}</div>
           <div class="filters"><button class="chip f${bestRound === 0 ? " on" : ""}" data-round="0">Every round</button>${rounds.map(([n, l, lv]) => `<button class="chip f${bestRound === n ? " on" : ""}" data-round="${n}" title="Cards offered in round ${n} (level ${lv}) this game${roundCards[Number(n) - 1]?.size ? "" : ": none read yet"}">${l}</button>`).join("")}</div>`;
       }
-      rows.innerHTML = shown.map((a, i) => row(a, onOffer.includes(a.id)).replace('<div class="row aug', `<div data-n="${esc(name(a.id).toLowerCase())}" class="row aug${onOffer.includes(a.id) ? " offered" : seen.has(a.id) ? " fade" : ""}`).replace(/(<div class="name">)/, `$1<span class="why">#${i + 1}</span> `)).join("");
+      // Moved vs the default (Nico 2026-12-07): the champion's own order (its DeepScore, before this game's build,
+      // augments and team) against this game's order; 2+ places up or down shows an arrow, the places on hover.
+      const baseIdx = new Map([...shown].sort((x, y) => (y.deep ?? -1) - (x.deep ?? -1)).map((a, j) => [a.id, j]));
+      /** @param {CompRanked} a @param {number} i */
+      const moved = (a, i) => {
+        const dlt = (baseIdx.get(a.id) ?? i) - i;
+        if (a.deep < 0 || Math.abs(dlt) < 2) return "";
+        // stronger colour for a bigger move (Nico 2026-12-07): 2 places faint, 10 or more full
+        const k = Math.min(1, 0.45 + 0.55 * (Math.abs(dlt) - 2) / 8);
+        return `<span class="mv ${dlt > 0 ? "up" : "down"}" data-style="opacity:${k.toFixed(2)}" title="${dlt > 0 ? "Up" : "Down"} ${Math.abs(dlt)} places from this champion's default order (#${(baseIdx.get(a.id) ?? i) + 1}): your augments, build and team moved it">${dlt > 0 ? "▲" : "▼"}${Math.abs(dlt)}</span>`;
+      };
+      rows.innerHTML = shown.map((a, i) => row(a, onOffer.includes(a.id)).replace('<div class="row aug', `<div data-n="${esc(name(a.id).toLowerCase())}" class="row aug${onOffer.includes(a.id) ? " offered" : seen.has(a.id) ? " fade" : ""}`).replace(/(<div class="name">)/, `$1<span class="why">#${i + 1}</span>${moved(a, i)} `)).join("");
+      // a new offer: open the page with the best card on offer
+      const ok = onOffer.join();
+      if (ok !== bestOfferKey) { bestOfferKey = ok; const at = shown.findIndex((a) => onOffer.includes(a.id)); if (at >= 0 && !augQuery) bestPage = Math.floor(at / BEST_PAGE); }
       filterBest();
     }
   }
@@ -1146,7 +1187,14 @@
   function filterBest() {
     const q = augQuery.trim().toLowerCase();
     // Each row carries data-n (its name, set as the rows are drawn).
-    document.querySelectorAll("#bestRows .row").forEach((r) => { const el = /** @type {HTMLElement} */ (r); el.hidden = !!q && !/** @type {string} */ (el.dataset.n).includes(q); });
+    // 10 a page, as on the site (Nico 2026-12-07); the search runs over every page
+    const match = [...document.querySelectorAll("#bestRows .row")].filter((r) => { const el = /** @type {HTMLElement} */ (r); return !q || /** @type {string} */ (el.dataset.n).includes(q); });
+    const pages = Math.max(1, Math.ceil(match.length / BEST_PAGE));
+    bestPage = Math.min(bestPage, pages - 1);
+    document.querySelectorAll("#bestRows .row").forEach((r) => { /** @type {HTMLElement} */ (r).hidden = true; });
+    match.slice(bestPage * BEST_PAGE, (bestPage + 1) * BEST_PAGE).forEach((r) => { /** @type {HTMLElement} */ (r).hidden = false; });
+    const pager = document.getElementById("bestPager");
+    if (pager) pager.innerHTML = pages < 2 ? "" : `<button class="chip f" data-pg="${Math.max(0, bestPage - 1)}"${bestPage === 0 ? " disabled" : ""} title="Previous page">‹</button>${Array.from({ length: pages }, (_, i) => `<button class="chip f${i === bestPage ? " on" : ""}" data-pg="${i}">${i + 1}</button>`).join("")}<button class="chip f" data-pg="${Math.min(pages - 1, bestPage + 1)}"${bestPage === pages - 1 ? " disabled" : ""} title="Next page">›</button>`;
   }
 
   /** @param {CompKinds} k @param {CompEnemy[]} enemies */
@@ -1429,11 +1477,12 @@
       const open = !!logBox.querySelector("details[open]");
       logBox.innerHTML = changes.length ? `<details class="chlog"${open ? " open" : ""}><summary>What changed in your build (${changes.length})</summary>${changes.map((c) => `<div class="cl"><span class="why">${clock(c.t)}</span> ${itemImg(c.to)}${c.from != null ? ` ${ico("swap")} ${itemImg(c.from, "ii fade")}` : ""}<span><b>${esc(c.slot)}: ${esc(c.toName)}</b>${c.fromName ? ` instead of ${esc(c.fromName)}` : ""}<br><span class="why">${esc(c.why)}</span></span></div>`).join("")}</details>` : "";
     }
-    // Every option for the next item, most recommended first (Nico 2026-12-07: "all options for next item in order of
-    // most recommended first"; 2026-12-06 "options without priority ranked"), under the full projected path:
-    //   1. the engine's next item; 2. its own ranked alternatives (engine nextAlts); 3. items this game calls for
-    //   (lit situational options); 4. the champion's other later items, in the site's order (overlay later).
-    // Never one you own, one already on the path, boots once you have boots, or one that clashes with what you own.
+    // Every option for the next item, under the full projected path. The options: 1. the engine's next item; 2. its
+    // own ranked alternatives (engine nextAlts); 3. items this game calls for (lit situational options and passed
+    // breakpoints); 4. the champion's other later items (overlay later). Never one you own, one already on the path,
+    // boots once you have boots, or one that clashes with what you own. Then ranked by score, not the site's order
+    // (Nico 2026-12-10: "Would prefer score order. Jumping around is indicative of adapting to game conditions"):
+    // slotScore below.
     const ruleSet = E.itemRules ? E.itemRules(k, getTaken(game)) : null;
     const pathIds = new Set(p.path.map((x) => itemId(x.icon ?? "") % 10000));
     /** @type {CompNamed[]} */
@@ -1457,31 +1506,70 @@
       // on a few games would otherwise jump ahead (Infinity Edge on AP Akali in the preview)
       for (const x of champRow?.later ?? []) addOpt(x);
     }
+    // Each option's DeepScore for the slot you're buying, given the legendaries you own (research/rule-audit/
+    // next_variants.py: on 37,600 archived moments, following this order's first item is worth 1.8 win points vs 0.9
+    // for the site's order; plain item DeepScore only 0.4, as it favours items players buy late in games they win):
+    //   - 1st to 3rd legendary: the best of the champion's cores that holds this item and everything you own;
+    //   - 4th to 6th: its row for that slot after the main core, once you own the main core;
+    //   - else the item's own DeepScore on the champion. No score: last, in today's order.
+    // The build's planned item keeps its Planned tag wherever it lands.
+    /** @type {Record<string, number>} */
+    const itemDs = /** @type {any} */ (champ)?.itemScores ?? {};
+    /** @type {[number[], number][]} */
+    const coreDs = /** @type {any} */ (champ)?.coreScores ?? [];
+    const ownedLeg = [...owned].filter((i) => !bootIds.has(i) && (k?.recipes?.[i]?.[1] ?? 0) >= 2000);
+    const mainCore = (/** @type {any} */ (champ)?.items ?? []).map((/** @type {CompNamed} */ x) => itemId(x.icon ?? "") % 10000).filter((/** @type {number} */ i) => !bootIds.has(i));
+    /** @param {number} id @returns {{ score: number, how: string } | null} */
+    const slotScore = (id) => {
+      const slot = ownedLeg.length + 1;
+      if (slot <= 3) {
+        const fits = coreDs.filter(([items]) => items.includes(id) && ownedLeg.every((o) => items.includes(o)));
+        if (fits.length) return { score: Math.max(...fits.map(([, d]) => d)), how: `best core with it${ownedLeg.length ? " and what you own" : ""}` };
+      } else if (mainCore.length && mainCore.every((/** @type {number} */ i) => owned.has(i))) {
+        const row = (/** @type {any} */ (champ)?.laterSlots ?? []).find((/** @type {{ slot: number }} */ s) => s.slot === slot);
+        const hit = row?.items?.find((/** @type {CompNamed & { deepScore?: number | null }} */ x) => itemId(x.icon ?? "") % 10000 === id);
+        if (typeof hit?.deepScore === "number") return { score: Math.round(hit.deepScore), how: `as item ${slot} after the core` };
+      }
+      return typeof itemDs[id] === "number" ? { score: itemDs[id], how: "the item on this champion" } : null;
+    };
+    const plannedId = p.next[0]?.icon ? itemId(p.next[0].icon) % 10000 : -1;
+    const scoreOf = new Map(nextRanked.map((x) => [itemId(x.icon ?? "") % 10000, slotScore(itemId(x.icon ?? "") % 10000)]));
+    const byScore = nextRanked.map((x, j) => ({ x, j, s: scoreOf.get(itemId(x.icon ?? "") % 10000)?.score ?? -Infinity }));
+    byScore.sort((a, b) => b.s - a.s || a.j - b.j);
+    nextRanked.splice(0, nextRanked.length, ...byScore.map((r) => r.x));
     // Why each option is there, as a short tag: "Planned" for the build's next item, the situation for a lit
     // situational item or a passed breakpoint ("Vs armor"), nothing for the champion's usual later items.
     /** @type {Map<number, { tag: string, why: string }>} */
     const tags = new Map();
     for (const x of p.pointers ?? []) if (x.item?.icon) tags.set(itemId(x.item.icon) % 10000, { tag: x.label || "This game", why: String(x.why ?? "") });
     for (const b of p.breakpoints ?? []) if (b.passed && b.kind === "item") tags.set(b.id % 10000, { tag: vsLabel(b), why: `${b.why} (estimated, simulator math)` });
+    // Each option's score (slotScore) in its tier colour as on the site (Nico 2026-12-07: "show DeepScore for each item
+    // in rankings"); the list is in this order.
     // Why each option (Nico 2026-12-10, idea 4): the situation that lit it, else the engine's tested "why it's best" line
     // (whyBest: an augment you took, most players build it, kit match, what it does), else the path's own reason for
-    // the planned item. Shown under the first option, on hover for the rest.
+    // the planned item, said shorter. Shown under the top option, on hover for the rest.
     const pathWhy = new Map(shown.map(({ it, why }) => [itemId(it.icon ?? "") % 10000, why]));
-    const itemWhy = (/** @type {CompNamed} */ x, /** @type {number} */ j) => {
-      const id = itemId(x.icon ?? "");
-      const lit = tags.get(id % 10000)?.why;
+    const itemWhy = (/** @type {CompNamed} */ x) => {
+      const full = itemId(x.icon ?? "");
+      const lit = tags.get(full % 10000)?.why;
       if (lit) return lit;
-      const wb = E.whyBest ? E.whyBest(id, /** @type {CompGame} */ (game).champ, x.name, getTaken(/** @type {CompGame} */ (game)), whyData, mechData, /** @type {any} */ (champ)?.typeShare) : null;
-      return wb?.text ?? (j === 0 ? pathWhy.get(id % 10000) ?? "" : "");
+      const wb = E.whyBest ? E.whyBest(full, /** @type {CompGame} */ (game).champ, x.name, getTaken(/** @type {CompGame} */ (game)), whyData, mechData, /** @type {any} */ (champ)?.typeShare) : null;
+      return String(wb?.text ?? pathWhy.get(full % 10000) ?? "").split("\n")[0]
+        .replace(/^Core: the most played build here with the best DeepScore\.?\s*/, "Core of the best-scoring common build. ")
+        .replace(/^(\w+) item: players usually buy it \w+\.?\s*/, "Players usually buy it $1. ").trim().replace(/\.$/, "");
     };
     const rankLine = (/** @type {CompNamed} */ x, /** @type {number} */ j) => {
-      const t = j === 0 ? { tag: "Planned", why: "The build's next item" } : tags.get(itemId(x.icon ?? "") % 10000);
-      // the engine's slot reasons, said shorter for one line (the full text stays on the path tile's hover)
-      const w = String(itemWhy(x, j) ?? "").split("\n")[0].replace(/^Core: the most played build here with the best DeepScore\.?\s*/, "Core of the best-scoring common build. ")
-        .replace(/^(\w+) item: players usually buy it \w+\.?\s*/, "Players usually buy it $1. ").trim().replace(/\.$/, "");
-      return `<li class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${x.name}${w ? `: ${w}` : t?.why ? `: ${t.why}` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop><span class="nm">${j === 0 && w ? `<span class="nmt">${esc(x.name)}</span>${whyLine(w)}` : esc(x.name)}</span>${t ? `<em class="tg${j ? "" : " pl"}">${esc(t.tag)}</em>` : ""}</li>`;
+      const id = itemId(x.icon ?? "") % 10000;
+      const planned = id === plannedId;
+      const t = planned ? { tag: "Planned", why: "The build's next item" } : tags.get(id);
+      const sc = scoreOf.get(id);
+      const ds = sc?.score;
+      // nothing tested to say: the top option is there for its DeepScore, the number the list ranks by
+      const w = itemWhy(x) || (j === 0 && sc ? `Best DeepScore ${sc.how}` : "");
+      const dsHtml = typeof ds === "number" ? `<span class="ds ${tierCls(ds)}" title="${esc(`DeepScore ${ds}, tier ${deepTier(ds)}: ${sc?.how} on ${champ?.name ?? "this champion"} (50 is average). The list is ranked by this number.`)}">${ds}</span>` : `<span class="ds" title="No DeepScore yet: too few games with this item on this champion">–</span>`;
+      return `<li class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${x.name}${w ? `: ${w}` : t?.why ? `: ${t.why}` : ""}${typeof ds === "number" ? `\nDeepScore ${ds} (${deepTier(ds)}), ${sc?.how}` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop><span class="nm">${j === 0 && w ? `<span class="nmt">${esc(x.name)}</span>${whyLine(w)}` : esc(x.name)}</span>${t ? `<em class="tg${planned ? " pl" : ""}">${esc(t.tag)}</em>` : ""}${dsHtml}</li>`;
     };
-    const nextRow = nextRanked.length >= 2 ? `<div class="rank"><div class="rankh" title="Every item you could buy next, best first. 1 is the build's plan; a tag says what this game calls for.">Next item, best first</div><ol>${nextRanked.map(rankLine).join("")}</ol></div>` : "";
+    const nextRow = nextRanked.length >= 2 ? `<div class="rank"><div class="rankh" title="Every item you could buy next, best DeepScore first for the slot you're on, given what you own. Planned marks the build's next item; a tag says what this game calls for.">Next item, best first</div><ol>${nextRanked.map(rankLine).join("")}</ol></div>` : "";
     logShown("ranked", { next: nextRanked.map((x) => itemId(x.icon ?? "")), taken: getTaken(game) });
     // the cues under the path, most important first (rankCues shows two)
     const cues = [
@@ -1580,13 +1668,20 @@
         ${!OWNER ? "" : `<details class="best" id="bestBox"${bestOpen ? " open" : ""}><summary><h2 id="bestHead">Best augments</h2></summary>
         <div id="bestFilters"></div>
         <input id="augFind" type="search" placeholder="Find an augment" autocomplete="off" spellcheck="false">
-        <div id="bestRows"></div></details>`}`);
-      document.getElementById("augFind")?.addEventListener("input", (e) => { augQuery = /** @type {HTMLInputElement} */ (e.target).value; filterBest(); });
+        <div id="bestRows"></div><div id="bestPager" class="pager"></div></details>`}`);
+      document.getElementById("augFind")?.addEventListener("input", (e) => { augQuery = /** @type {HTMLInputElement} */ (e.target).value; bestPage = 0; filterBest(); });
+      document.getElementById("bestPager")?.addEventListener("click", (e) => {
+        const b = /** @type {HTMLElement | null} */ (/** @type {HTMLElement} */ (e.target).closest("button"));
+        if (!b?.dataset.pg) return;
+        bestPage = Number(b.dataset.pg) || 0;
+        filterBest();
+      });
       document.getElementById("bestFilters")?.addEventListener("click", (e) => {
         const b = /** @type {HTMLElement | null} */ (/** @type {HTMLElement} */ (e.target).closest("button"));
         if (!b) return;
         if (b.dataset.rar) bestRarity = b.dataset.rar;
         if (b.dataset.round !== undefined) bestRound = Number(b.dataset.round) || 0;
+        bestPage = 0;
         renderAugments();
       });
       renderQuick();
@@ -1914,9 +2009,11 @@
       ${traced ? `<h2>Surrender</h2>${ff}` : ""}
       <div id="trends"></div>
       <div id="invite"></div>
+      <div id="drills"></div>
       ${siteRow(lastChamp)}`);
     reviewPoints = points ?? [];
     renderRecap().finally(renderTrends);
+    renderDrills();
     renderMattered();
     if (result === "Win") inviteToShare();
   };
@@ -2115,6 +2212,36 @@
     lastFollow = null;
     return log;
   }
+  // Practice Tool drills (owner's PC, src-tauri/src/practice.rs; Nico 2026-12-10): the items the simulator gets most
+  // wrong that the Practice Tool can test. Between games only (the idle screen and under the review): each open drill
+  // is three readings at level 18 (alone, the usual items, then with the drill's item), ticked as the app reads them;
+  // a finished one shows whether the game's stat sheet matched the simulator's for the item.
+  /** @type {Record<string, string>} */
+  const STAT_LBL = { attackDamage: "AD", abilityPower: "AP", attackSpeed: "AS", critChance: "Crit", critDamage: "Crit dmg", maxHealth: "HP", armor: "Armor", magicResist: "MR", abilityHaste: "Haste", physicalLethality: "Lethality", lifeSteal: "Life steal", omnivamp: "Omnivamp", moveSpeed: "MS", resourceMax: "Mana" };
+  /** @param {string} s @param {number} v */
+  const statNum = (s, v) => (["critChance", "lifeSteal", "omnivamp"].includes(s) ? `${v >= 0 ? "+" : "−"}${Math.abs(v * 100).toFixed(1)}%` : `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(Math.abs(v) < 10 ? 2 : 0)}`);
+  async function renderDrills() {
+    const box = document.getElementById("drills");
+    if (!box || !TAURI) return;
+    const d = /** @type {CompDrills | null} */ (await TAURI.invoke("practice_drills").catch(() => null));
+    if (!d || (!d.open.length && !d.done.length)) { box.innerHTML = ""; return; }
+    // the item icons come with the damage types file (loaded in a game; between games, here)
+    if (!Object.keys(itemIcons).length) { const ic = /** @type {{ icons?: Record<string, string> } | null} */ (await loadKinds())?.icons; if (ic) itemIcons = ic; }
+    const how = `Practice Tool: play the champion, level up to ${d.level}, then hold each set of items for a few seconds (sell the rest; trinket and potions don't matter). The app reads the game's own stats.`;
+    /** @param {CompDrillStep} st @param {boolean} read @param {number | null} item */
+    const stepChip = (st, read, item) => `<span class="chip${read ? " on" : ""}" title="${esc(st.names?.length ? st.names.join(" + ") : "No items")}">${read ? ico("check") : ""}${st.items.length ? st.items.map((i) => itemImg(i, i === item ? "ii" : "ii fade")).join("") : esc(`Lv ${st.level}`)}</span>`;
+    const open = d.open.map((x) => `<div class="box drill" title="${esc(how)}"><span class="lbl">${icon(x.champ)} ${esc(x.champName)} ${ico("plus")} ${itemImg(x.item.id)} ${esc(x.item.name)}</span>
+        <div class="chips">${x.steps.map((st, n) => stepChip(st, !!x.verdict.read?.[n], x.item.id)).join("")}</div></div>`).join("");
+    const done = d.done.map((x) => {
+      const steps = Object.entries(x.verdict.itemStep ?? {});
+      const tip = steps.map(([s, [g, m]]) => `${STAT_LBL[s] ?? s}: game ${statNum(s, g)}, simulator ${statNum(s, m)}`).join("\n");
+      const ok = x.verdict.status === "match";
+      return `<div class="box drill ${ok ? "" : "yes"}" title="${esc(tip)}">${icon(x.champ)} ${itemImg(x.item.id)} ${ok ? `${ico("check")} Stats match` : `${ico("warn")} Simulator off: ${esc((x.verdict.off ?? []).map((s) => STAT_LBL[s] ?? s).join(", "))}`}</div>`;
+    }).join("");
+    box.innerHTML = `<h2 title="${esc(how)}">Practice Tool drills</h2>${done}${open}`;
+  }
+  window.drillsChanged = () => { if (viewNow === "idle" || viewNow === "over") renderDrills(); };
+  renderDrills();
   async function renderTrends() {
     const box = document.getElementById("trends");
     if (!box || !TAURI) return;

@@ -102,9 +102,10 @@ fn an_earlier_rounds_pick_is_never_replaced() {
 fn an_empty_slot_fills_before_a_back_to_back_rounds_pick_is_replaced() {
     // Yuumi 2026-12-07 (game 5693608525): two rounds at level 15 within 90 s; the first was marked, the second missed.
     // The HUD then shows 2 filled slots past the earlier picks: the new icon is the second round's pick.
+    // three rounds closed (the second level 15 round too), two picks known
     let mut t = Tracker::new();
     round(&mut t);
-    t.restore(vec![3051, JEWELED], 2);
+    t.restore(vec![3051, JEWELED], 3);
     t.events.clear();
     t.hud(3, BASICS);
     assert_eq!(t.picked, vec![3051, JEWELED, BASICS]);
@@ -113,6 +114,38 @@ fn an_empty_slot_fills_before_a_back_to_back_rounds_pick_is_replaced() {
         vec![Event::Hud {
             pick: BASICS,
             replaced: None
+        }]
+    );
+}
+
+#[test]
+fn a_short_slot_count_reads_an_older_slot_and_changes_nothing() {
+    // Ashe 2026-12-09 (game 5695011815, round 3): the HUD showed 1 filled slot with 3 picks known, so the "newest"
+    // icon was round 1's Scopier Weapons, which matched this round's Scopiest Weapons and replaced the right Dual Wield
+    let mut t = Tracker::new();
+    round(&mut t);
+    t.restore(vec![3051, 3085, JEWELED], 3);
+    t.events.clear();
+    t.hud(1, BASICS);
+    assert_eq!(t.picked, vec![3051, 3085, JEWELED]);
+    assert!(t.events.is_empty());
+}
+
+#[test]
+fn a_band_slot_is_no_missed_round() {
+    // Katarina 2026-12-09 (game 5695097897, round 1): K/DA's band augment fills a HUD slot too, so 2 slots with 1
+    // round closed is no missed pick; the icon is round 1's own pick and replaces the wrong click mark
+    let mut t = Tracker::new();
+    round(&mut t);
+    t.restore(vec![JEWELED], 1);
+    t.events.clear();
+    t.hud(2, BASICS);
+    assert_eq!(t.picked, vec![BASICS]);
+    assert_eq!(
+        t.events,
+        vec![Event::Hud {
+            pick: BASICS,
+            replaced: Some(JEWELED)
         }]
     );
 }

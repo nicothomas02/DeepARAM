@@ -453,7 +453,7 @@
  "Best matchups: the 5% of enemy teams that suit the build most.": "Лучшие матчапы: 5% вражеских команд, против которых сборка сильнее всего.",
  "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "Дополнительные удары {1} применяют эффекты при попадании, так что {2} срабатывает чаще.",
  "{1}'s Move Speed feeds {2}'s bonus.": "Скорость передвижения от {1} усиливает бонус {2}.",
- "Combo": "Комбо",
+ "Hybrid": "Гибрид",
  "Only": "Только",
  "Built around": "Строится вокруг",
  "Average with only this augment of the pair": "В среднем только с этим усилением из пары",
@@ -486,5 +486,9 @@
  "Allied tanks": "Союзные танки",
  "Allied supports": "Союзные саппорты",
  "Allied mages": "Союзные маги",
- "{n}×+ as likely": "в {n}×+ вероятнее"
+ "{n}×+ as likely": "в {n}×+ вероятнее",
+ "New augment: no games with it on this champion yet, so its DeepScore is projected.": "Новое усиление: с ним на этом чемпионе ещё нет игр, поэтому его DeepScore прогнозный.",
+ "New augment: no games with it on this champion yet, and no projection.": "Новое усиление: с ним на этом чемпионе ещё нет игр и нет прогноза.",
+ "Relies on both augments": "Требует обеих аугментаций",
+ "Relies on one of these augments": "Требует одной из этих аугментаций"
 }

@@ -1,0 +1,52 @@
+name: Freshness
+
+# Staleness alarm (Nico 2026-12-10, thread "Find what's silently broken"): failures that nobody saw for days
+# (uptime red since 12-06, Quality history since 12-07, the site's assets a patch behind, match sync since 11-27).
+# tools/ci/freshness.py checks when each watched job last really succeeded and keeps ONE "Stale or failing
+# automation" issue up to date: it opens when something is wrong (GitHub emails Nico), comments only on a new
+# problem, and closes itself when all is fresh. No Claude session involved, so it keeps working at usage limits.
+# Triggers: every push to main and every finished watched workflow (hourly via Mayhem stats), the Worker's
+# uptime dispatch, and a slow schedule as a backup. Public repo, so these runs are free.
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Tests", "Deploy watch", "Uptime", "Mayhem stats", "Patch day", "Practice game self-play",
+                "Fight simulator check", "Simulator accuracy", "Patch-day rehearsal", "Tests after data pushes"]
+    types: [completed]
+    branches: [main]
+  repository_dispatch:
+    types: [uptime]
+  schedule:
+    - cron: "47 */6 * * *"
+  workflow_dispatch:
+
+# one run at a time and the newest waiting one after it: cancelling the running one let busy afternoons (a finished
+# job every minute) cancel every run before it reached the issue (2026-12-10)
+concurrency:
+  group: freshness
+  cancel-in-progress: false
+
+permissions:
+  actions: read
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          sparse-checkout: |
+            tools/ci
+            web/public/assets/manifest.json
+            data/cn/history/patches.csv
+          sparse-checkout-cone-mode: false
+      - name: Check every watched job and the live patch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 tools/ci/freshness.py

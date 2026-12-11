@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { ACCOUNT_EVENT, signedIn } from "@/lib/account-sync";
 import Link from "next/link";
 import { useT } from "./I18n";
@@ -166,7 +166,12 @@ export default function MyStatsSection() {
       ) : (
         <>
           {/* The games the app saved to this account, summed up (Nico 2026-11-30: the account page shows the app's info). */}
-          {inside && <AppStats />}
+          {inside && (
+            // AppStats reads ?champ= (one champion's own games).
+            <Suspense fallback={null}>
+              <AppStats />
+            </Suspense>
+          )}
           {/* The owner's "App vs you" scorecard (Nico 2026-12-10): his picks against the app's advice. */}
           <SignedInOnly owner>
             <AdviceScorecard />

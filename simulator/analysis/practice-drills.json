@@ -1,0 +1,1242 @@
+{
+ "version": 1,
+ "date": "2026-12-10",
+ "patch": "16.23",
+ "level": 18,
+ "tolerance": {
+  "attackDamage": [
+   "rel",
+   0.02
+  ],
+  "abilityPower": [
+   "rel",
+   0.02
+  ],
+  "attackSpeed": [
+   "rel",
+   0.02
+  ],
+  "critChance": [
+   "abs",
+   0.01
+  ],
+  "critDamage": [
+   "rel",
+   0.02
+  ],
+  "maxHealth": [
+   "rel",
+   0.02
+  ],
+  "armor": [
+   "rel",
+   0.02
+  ],
+  "magicResist": [
+   "rel",
+   0.02
+  ],
+  "abilityHaste": [
+   "abs",
+   1.0
+  ],
+  "physicalLethality": [
+   "abs",
+   1.0
+  ],
+  "lifeSteal": [
+   "abs",
+   0.01
+  ],
+  "omnivamp": [
+   "abs",
+   0.01
+  ],
+  "moveSpeed": [
+   "rel",
+   0.02
+  ],
+  "resourceMax": [
+   "rel",
+   0.02
+  ]
+ },
+ "note": "Practice Tool drills (simulator/tools/practice_drills.py): items where the simulator and real games disagree most that the Practice Tool can test. Each drill: three readings at level 18 (alone, the champion's usual items, then with the drill's item); expect = the simulator's stat sheet under Practice Tool rules. The item's step (third minus second) settles it.",
+ "drills": [
+  {
+   "id": "ornn-malignance",
+   "champ": "Ornn",
+   "champName": "Ornn",
+   "item": {
+    "key": "malignance",
+    "id": 3118,
+    "name": "Malignance"
+   },
+   "rank": 1,
+   "checks": [
+    "abilityPower",
+    "abilityHaste",
+    "resourceMax"
+   ],
+   "steps": [
+    {
+     "step": "alone",
+     "level": 18,
+     "items": [],
+     "expect": {
+      "attackDamage": 128.5,
+      "abilityPower": 0.0,
+      "attackSpeed": 0.8375,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 2513.0,
+      "armor": 121.4,
+      "magicResist": 66.85,
+      "abilityHaste": 0.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 335.0,
+      "resourceMax": 1446.0
+     }
+    },
+    {
+     "step": "context",
+     "level": 18,
+     "items": [
+      3083,
+      3075
+     ],
+     "names": [
+      "Warmog's Armor",
+      "Thornmail"
+     ],
+     "expect": {
+      "attackDamage": 128.5,
+      "abilityPower": 0.0,
+      "attackSpeed": 0.8375,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 3801.0,
+      "armor": 196.4,
+      "magicResist": 66.85,
+      "abilityHaste": 0.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 335.0,
+      "resourceMax": 1446.0
+     }
+    },
+    {
+     "step": "with item",
+     "level": 18,
+     "items": [
+      3083,
+      3075,
+      3118
+     ],
+     "names": [
+      "Warmog's Armor",
+      "Thornmail",
+      "Malignance"
+     ],
+     "expect": {
+      "attackDamage": 128.5,
+      "abilityPower": 90.0,
+      "attackSpeed": 0.8375,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 3801.0,
+      "armor": 196.4,
+      "magicResist": 66.85,
+      "abilityHaste": 15.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 335.0,
+      "resourceMax": 2046.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "karma-moonstone",
+   "champ": "Karma",
+   "champName": "Karma",
+   "item": {
+    "key": "moonstone",
+    "id": 6617,
+    "name": "Moonstone Renewer"
+   },
+   "rank": 2,
+   "checks": [
+    "abilityPower",
+    "maxHealth",
+    "abilityHaste"
+   ],
+   "steps": [
+    {
+     "step": "alone",
+     "level": 18,
+     "items": [],
+     "expect": {
+      "attackDamage": 100.0,
+      "abilityPower": 0.0,
+      "attackSpeed": 0.8694,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 2483.0,
+      "armor": 113.0,
+      "magicResist": 52.1,
+      "abilityHaste": 0.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 335.0,
+      "resourceMax": 1054.0
+     }
+    },
+    {
+     "step": "context",
+     "level": 18,
+     "items": [
+      3118,
+      4645
+     ],
+     "names": [
+      "Malignance",
+      "Shadowflame"
+     ],
+     "expect": {
+      "attackDamage": 100.0,
+      "abilityPower": 200.0,
+      "attackSpeed": 0.8694,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 2483.0,
+      "armor": 113.0,
+      "magicResist": 52.1,
+      "abilityHaste": 15.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 335.0,
+      "resourceMax": 1654.0
+     }
+    },
+    {
+     "step": "with item",
+     "level": 18,
+     "items": [
+      3118,
+      4645,
+      6617
+     ],
+     "names": [
+      "Malignance",
+      "Shadowflame",
+      "Moonstone Renewer"
+     ],
+     "expect": {
+      "attackDamage": 100.0,
+      "abilityPower": 225.0,
+      "attackSpeed": 0.8694,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 2683.0,
+      "armor": 113.0,
+      "magicResist": 52.1,
+      "abilityHaste": 35.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 335.0,
+      "resourceMax": 1654.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "sona-ludens",
+   "champ": "Sona",
+   "champName": "Sona",
+   "item": {
+    "key": "ludens",
+    "id": 6655,
+    "name": "Luden's Echo"
+   },
+   "rank": 3,
+   "checks": [
+    "abilityPower",
+    "abilityHaste",
+    "resourceMax"
+   ],
+   "steps": [
+    {
+     "step": "alone",
+     "level": 18,
+     "items": [],
+     "expect": {
+      "attackDamage": 100.0,
+      "abilityPower": 0.0,
+      "attackSpeed": 0.8958,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 2097.0,
+      "armor": 97.4,
+      "magicResist": 52.1,
+      "abilityHaste": 0.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 325.0,
+      "resourceMax": 1105.0
+     }
+    },
+    {
+     "step": "context",
+     "level": 18,
+     "items": [
+      6617,
+      6621
+     ],
+     "names": [
+      "Moonstone Renewer",
+      "Dawncore"
+     ],
+     "expect": {
+      "attackDamage": 100.0,
+      "abilityPower": 103.75,
+      "attackSpeed": 0.8958,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 2297.0,
+      "armor": 97.4,
+      "magicResist": 52.1,
+      "abilityHaste": 20.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 325.0,
+      "resourceMax": 1105.0
+     }
+    },
+    {
+     "step": "with item",
+     "level": 18,
+     "items": [
+      6617,
+      6621,
+      6655
+     ],
+     "names": [
+      "Moonstone Renewer",
+      "Dawncore",
+      "Luden's Echo"
+     ],
+     "expect": {
+      "attackDamage": 100.0,
+      "abilityPower": 203.75,
+      "attackSpeed": 0.8958,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 2297.0,
+      "armor": 97.4,
+      "magicResist": 52.1,
+      "abilityHaste": 30.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 325.0,
+      "resourceMax": 1705.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "janna-flowing_water",
+   "champ": "Janna",
+   "champName": "Janna",
+   "item": {
+    "key": "flowing_water",
+    "id": 6616,
+    "name": "Staff of Flowing Water"
+   },
+   "rank": 4,
+   "checks": [
+    "abilityPower",
+    "abilityHaste"
+   ],
+   "steps": [
+    {
+     "step": "alone",
+     "level": 18,
+     "items": [],
+     "expect": {
+      "attackDamage": 89.5,
+      "abilityPower": 0.0,
+      "attackSpeed": 0.9437,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 2100.0,
+      "armor": 104.5,
+      "magicResist": 52.1,
+      "abilityHaste": 0.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 357.5,
+      "resourceMax": 1210.0
+     }
+    },
+    {
+     "step": "context",
+     "level": 18,
+     "items": [
+      6617,
+      3504
+     ],
+     "names": [
+      "Moonstone Renewer",
+      "Ardent Censer"
+     ],
+     "expect": {
+      "attackDamage": 89.5,
+      "abilityPower": 70.0,
+      "attackSpeed": 0.9437,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 2300.0,
+      "armor": 104.5,
+      "magicResist": 52.1,
+      "abilityHaste": 20.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 370.5,
+      "resourceMax": 1210.0
+     }
+    },
+    {
+     "step": "with item",
+     "level": 18,
+     "items": [
+      6617,
+      3504,
+      6616
+     ],
+     "names": [
+      "Moonstone Renewer",
+      "Ardent Censer",
+      "Staff of Flowing Water"
+     ],
+     "expect": {
+      "attackDamage": 89.5,
+      "abilityPower": 105.0,
+      "attackSpeed": 0.9437,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 2300.0,
+      "armor": 104.5,
+      "magicResist": 52.1,
+      "abilityHaste": 30.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 370.5,
+      "resourceMax": 1210.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "pyke-deaths_dance",
+   "champ": "Pyke",
+   "champName": "Pyke",
+   "item": {
+    "key": "deaths_dance",
+    "id": 6333,
+    "name": "Death's Dance"
+   },
+   "rank": 5,
+   "checks": [
+    "attackDamage",
+    "armor",
+    "abilityHaste"
+   ],
+   "steps": [
+    {
+     "step": "alone",
+     "level": 18,
+     "items": [],
+     "expect": {
+      "attackDamage": 96.0,
+      "abilityPower": 0.0,
+      "attackSpeed": 0.9505,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 2540.0,
+      "armor": 116.9,
+      "magicResist": 66.85,
+      "abilityHaste": 0.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 330.0,
+      "resourceMax": 1265.0
+     }
+    },
+    {
+     "step": "context",
+     "level": 18,
+     "items": [
+      6696,
+      6676
+     ],
+     "names": [
+      "Axiom Arc",
+      "The Collector"
+     ],
+     "expect": {
+      "attackDamage": 201.0,
+      "abilityPower": 0.0,
+      "attackSpeed": 0.9505,
+      "critChance": 0.25,
+      "critDamage": 175.0,
+      "maxHealth": 2540.0,
+      "armor": 116.9,
+      "magicResist": 66.85,
+      "abilityHaste": 20.0,
+      "physicalLethality": 28.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 330.0,
+      "resourceMax": 1265.0
+     }
+    },
+    {
+     "step": "with item",
+     "level": 18,
+     "items": [
+      6696,
+      6676,
+      6333
+     ],
+     "names": [
+      "Axiom Arc",
+      "The Collector",
+      "Death's Dance"
+     ],
+     "expect": {
+      "attackDamage": 261.0,
+      "abilityPower": 0.0,
+      "attackSpeed": 0.9505,
+      "critChance": 0.25,
+      "critDamage": 175.0,
+      "maxHealth": 2540.0,
+      "armor": 166.9,
+      "magicResist": 66.85,
+      "abilityHaste": 35.0,
+      "physicalLethality": 28.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 330.0,
+      "resourceMax": 1265.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "lucian-endless_hunger",
+   "champ": "Lucian",
+   "champName": "Lucian",
+   "item": {
+    "key": "endless_hunger",
+    "id": 2517,
+    "name": "Endless Hunger"
+   },
+   "rank": 6,
+   "checks": [
+    "attackDamage",
+    "abilityHaste",
+    "omnivamp"
+   ],
+   "steps": [
+    {
+     "step": "alone",
+     "level": 18,
+     "items": [],
+     "expect": {
+      "attackDamage": 109.3,
+      "abilityPower": 0.0,
+      "attackSpeed": 0.9092,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 2341.0,
+      "armor": 99.4,
+      "magicResist": 51.7,
+      "abilityHaste": 10.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 335.0,
+      "resourceMax": 1051.0
+     }
+    },
+    {
+     "step": "context",
+     "level": 18,
+     "items": [
+      3031,
+      6676
+     ],
+     "names": [
+      "Infinity Edge",
+      "The Collector"
+     ],
+     "expect": {
+      "attackDamage": 234.3,
+      "abilityPower": 0.0,
+      "attackSpeed": 0.9092,
+      "critChance": 0.5,
+      "critDamage": 205.0,
+      "maxHealth": 2341.0,
+      "armor": 99.4,
+      "magicResist": 51.7,
+      "abilityHaste": 10.0,
+      "physicalLethality": 10.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 335.0,
+      "resourceMax": 1051.0
+     }
+    },
+    {
+     "step": "with item",
+     "level": 18,
+     "items": [
+      3031,
+      6676,
+      2517
+     ],
+     "names": [
+      "Infinity Edge",
+      "The Collector",
+      "Endless Hunger"
+     ],
+     "expect": {
+      "attackDamage": 299.3,
+      "abilityPower": 0.0,
+      "attackSpeed": 0.9092,
+      "critChance": 0.5,
+      "critDamage": 205.0,
+      "maxHealth": 2341.0,
+      "armor": 99.4,
+      "magicResist": 51.7,
+      "abilityHaste": 34.0,
+      "physicalLethality": 10.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.05,
+      "moveSpeed": 335.0,
+      "resourceMax": 1051.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "alistar-shadowflame",
+   "champ": "Alistar",
+   "champName": "Alistar",
+   "item": {
+    "key": "shadowflame",
+    "id": 4645,
+    "name": "Shadowflame"
+   },
+   "rank": 7,
+   "checks": [
+    "abilityPower"
+   ],
+   "steps": [
+    {
+     "step": "alone",
+     "level": 18,
+     "items": [],
+     "expect": {
+      "attackDamage": 125.75,
+      "abilityPower": 0.0,
+      "attackSpeed": 0.8508,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 2725.0,
+      "armor": 119.9,
+      "magicResist": 66.85,
+      "abilityHaste": 0.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 335.0,
+      "resourceMax": 1030.0
+     }
+    },
+    {
+     "step": "context",
+     "level": 18,
+     "items": [
+      3083,
+      3075
+     ],
+     "names": [
+      "Warmog's Armor",
+      "Thornmail"
+     ],
+     "expect": {
+      "attackDamage": 125.75,
+      "abilityPower": 0.0,
+      "attackSpeed": 0.8508,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 4013.0,
+      "armor": 194.9,
+      "magicResist": 66.85,
+      "abilityHaste": 0.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 335.0,
+      "resourceMax": 1030.0
+     }
+    },
+    {
+     "step": "with item",
+     "level": 18,
+     "items": [
+      3083,
+      3075,
+      4645
+     ],
+     "names": [
+      "Warmog's Armor",
+      "Thornmail",
+      "Shadowflame"
+     ],
+     "expect": {
+      "attackDamage": 125.75,
+      "abilityPower": 110.0,
+      "attackSpeed": 0.8508,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 4013.0,
+      "armor": 194.9,
+      "magicResist": 66.85,
+      "abilityHaste": 0.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 335.0,
+      "resourceMax": 1030.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "aatrox-overlords_bloodmail",
+   "champ": "Aatrox",
+   "champName": "Aatrox",
+   "item": {
+    "key": "overlords_bloodmail",
+    "id": 2501,
+    "name": "Overlord's Bloodmail"
+   },
+   "rank": 8,
+   "checks": [
+    "attackDamage",
+    "maxHealth",
+    "abilityHaste",
+    "omnivamp"
+   ],
+   "steps": [
+    {
+     "step": "alone",
+     "level": 18,
+     "items": [],
+     "expect": {
+      "attackDamage": 145.0,
+      "abilityPower": 0.0,
+      "attackSpeed": 0.9277,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 2588.0,
+      "armor": 119.6,
+      "magicResist": 66.85,
+      "abilityHaste": 0.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.16,
+      "moveSpeed": 345.0,
+      "resourceMax": 0.0
+     }
+    },
+    {
+     "step": "context",
+     "level": 18,
+     "items": [
+      6333,
+      2517
+     ],
+     "names": [
+      "Death's Dance",
+      "Endless Hunger"
+     ],
+     "expect": {
+      "attackDamage": 270.0,
+      "abilityPower": 0.0,
+      "attackSpeed": 0.9277,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 2588.0,
+      "armor": 169.6,
+      "magicResist": 66.85,
+      "abilityHaste": 36.25,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.21,
+      "moveSpeed": 345.0,
+      "resourceMax": 0.0
+     }
+    },
+    {
+     "step": "with item",
+     "level": 18,
+     "items": [
+      6333,
+      2517,
+      2501
+     ],
+     "names": [
+      "Death's Dance",
+      "Endless Hunger",
+      "Overlord's Bloodmail"
+     ],
+     "expect": {
+      "attackDamage": 323.75,
+      "abilityPower": 0.0,
+      "attackSpeed": 0.9277,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 3138.0,
+      "armor": 169.6,
+      "magicResist": 66.85,
+      "abilityHaste": 43.24,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.2815,
+      "moveSpeed": 345.0,
+      "resourceMax": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "xinzhao-botrk",
+   "champ": "XinZhao",
+   "champName": "Xin Zhao",
+   "item": {
+    "key": "botrk",
+    "id": 3153,
+    "name": "Blade of The Ruined King"
+   },
+   "rank": 9,
+   "checks": [
+    "attackDamage",
+    "lifeSteal"
+   ],
+   "steps": [
+    {
+     "step": "alone",
+     "level": 18,
+     "items": [],
+     "expect": {
+      "attackDamage": 114.0,
+      "abilityPower": 0.0,
+      "attackSpeed": 1.0288,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 2422.0,
+      "armor": 109.8,
+      "magicResist": 66.85,
+      "abilityHaste": 0.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 345.0,
+      "resourceMax": 1209.0
+     }
+    },
+    {
+     "step": "context",
+     "level": 18,
+     "items": [
+      2510,
+      6333
+     ],
+     "names": [
+      "Dusk and Dawn",
+      "Death's Dance"
+     ],
+     "expect": {
+      "attackDamage": 174.0,
+      "abilityPower": 60.0,
+      "attackSpeed": 1.1578,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 2722.0,
+      "armor": 159.8,
+      "magicResist": 66.85,
+      "abilityHaste": 35.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 345.0,
+      "resourceMax": 1209.0
+     }
+    },
+    {
+     "step": "with item",
+     "level": 18,
+     "items": [
+      2510,
+      6333,
+      3153
+     ],
+     "names": [
+      "Dusk and Dawn",
+      "Death's Dance",
+      "Blade of The Ruined King"
+     ],
+     "expect": {
+      "attackDamage": 214.0,
+      "abilityPower": 60.0,
+      "attackSpeed": 1.319,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 2722.0,
+      "armor": 159.8,
+      "magicResist": 66.85,
+      "abilityHaste": 35.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.1,
+      "omnivamp": 0.0,
+      "moveSpeed": 345.0,
+      "resourceMax": 1209.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "gnar-warmogs",
+   "champ": "Gnar",
+   "champName": "Gnar",
+   "item": {
+    "key": "warmogs",
+    "id": 3083,
+    "name": "Warmog's Armor"
+   },
+   "rank": 10,
+   "checks": [
+    "maxHealth"
+   ],
+   "steps": [
+    {
+     "step": "alone",
+     "level": 18,
+     "items": [],
+     "expect": {
+      "attackDamage": 114.4,
+      "abilityPower": 0.0,
+      "attackSpeed": 1.2941,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 1883.0,
+      "armor": 94.9,
+      "magicResist": 52.1,
+      "abilityHaste": 0.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 335.0,
+      "resourceMax": 0.0
+     }
+    },
+    {
+     "step": "context",
+     "level": 18,
+     "items": [
+      3078,
+      3153
+     ],
+     "names": [
+      "Trinity Force",
+      "Blade of The Ruined King"
+     ],
+     "expect": {
+      "attackDamage": 190.4,
+      "abilityPower": 0.0,
+      "attackSpeed": 1.6464,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 2216.0,
+      "armor": 94.9,
+      "magicResist": 52.1,
+      "abilityHaste": 15.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.1,
+      "omnivamp": 0.0,
+      "moveSpeed": 335.0,
+      "resourceMax": 0.0
+     }
+    },
+    {
+     "step": "with item",
+     "level": 18,
+     "items": [
+      3078,
+      3153,
+      3083
+     ],
+     "names": [
+      "Trinity Force",
+      "Blade of The Ruined King",
+      "Warmog's Armor"
+     ],
+     "expect": {
+      "attackDamage": 190.4,
+      "abilityPower": 0.0,
+      "attackSpeed": 1.6464,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 3376.0,
+      "armor": 94.9,
+      "magicResist": 52.1,
+      "abilityHaste": 15.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.1,
+      "omnivamp": 0.0,
+      "moveSpeed": 335.0,
+      "resourceMax": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "jhin-axiom_arc",
+   "champ": "Jhin",
+   "champName": "Jhin",
+   "item": {
+    "key": "axiom_arc",
+    "id": 6696,
+    "name": "Axiom Arc"
+   },
+   "rank": 11,
+   "checks": [
+    "attackDamage",
+    "abilityHaste",
+    "physicalLethality"
+   ],
+   "steps": [
+    {
+     "step": "alone",
+     "level": 18,
+     "items": [],
+     "expect": {
+      "attackDamage": 195.55,
+      "abilityPower": 0.0,
+      "attackSpeed": 0.625,
+      "critChance": 0.0,
+      "critDamage": 147.0,
+      "maxHealth": 2474.0,
+      "armor": 103.9,
+      "magicResist": 51.7,
+      "abilityHaste": 0.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 330.0,
+      "resourceMax": 1150.0
+     }
+    },
+    {
+     "step": "context",
+     "level": 18,
+     "items": [
+      6676,
+      3031
+     ],
+     "names": [
+      "The Collector",
+      "Infinity Edge"
+     ],
+     "expect": {
+      "attackDamage": 421.19,
+      "abilityPower": 0.0,
+      "attackSpeed": 0.625,
+      "critChance": 0.5,
+      "critDamage": 177.0,
+      "maxHealth": 2474.0,
+      "armor": 103.9,
+      "magicResist": 51.7,
+      "abilityHaste": 0.0,
+      "physicalLethality": 10.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 330.0,
+      "resourceMax": 1150.0
+     }
+    },
+    {
+     "step": "with item",
+     "level": 18,
+     "items": [
+      6676,
+      3031,
+      6696
+     ],
+     "names": [
+      "The Collector",
+      "Infinity Edge",
+      "Axiom Arc"
+     ],
+     "expect": {
+      "attackDamage": 510.02,
+      "abilityPower": 0.0,
+      "attackSpeed": 0.625,
+      "critChance": 0.5,
+      "critDamage": 177.0,
+      "maxHealth": 2474.0,
+      "armor": 103.9,
+      "magicResist": 51.7,
+      "abilityHaste": 20.0,
+      "physicalLethality": 28.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 330.0,
+      "resourceMax": 1150.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "bard-rabadons",
+   "champ": "Bard",
+   "champName": "Bard",
+   "item": {
+    "key": "rabadons",
+    "id": 3089,
+    "name": "Rabadon's Deathcap"
+   },
+   "rank": 12,
+   "checks": [
+    "abilityPower"
+   ],
+   "steps": [
+    {
+     "step": "alone",
+     "level": 18,
+     "items": [],
+     "expect": {
+      "attackDamage": 103.0,
+      "abilityPower": 0.0,
+      "attackSpeed": 0.8817,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 2381.0,
+      "armor": 111.9,
+      "magicResist": 52.1,
+      "abilityHaste": 0.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 335.0,
+      "resourceMax": 1200.0
+     }
+    },
+    {
+     "step": "context",
+     "level": 18,
+     "items": [
+      3115,
+      3100
+     ],
+     "names": [
+      "Nashor's Tooth",
+      "Lich Bane"
+     ],
+     "expect": {
+      "attackDamage": 103.0,
+      "abilityPower": 180.0,
+      "attackSpeed": 1.2107,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 2381.0,
+      "armor": 111.9,
+      "magicResist": 52.1,
+      "abilityHaste": 25.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 355.1,
+      "resourceMax": 1200.0
+     }
+    },
+    {
+     "step": "with item",
+     "level": 18,
+     "items": [
+      3115,
+      3100,
+      3089
+     ],
+     "names": [
+      "Nashor's Tooth",
+      "Lich Bane",
+      "Rabadon's Deathcap"
+     ],
+     "expect": {
+      "attackDamage": 103.0,
+      "abilityPower": 403.0,
+      "attackSpeed": 1.2107,
+      "critChance": 0.0,
+      "critDamage": 175.0,
+      "maxHealth": 2381.0,
+      "armor": 111.9,
+      "magicResist": 52.1,
+      "abilityHaste": 25.0,
+      "physicalLethality": 0.0,
+      "lifeSteal": 0.0,
+      "omnivamp": 0.0,
+      "moveSpeed": 355.1,
+      "resourceMax": 1200.0
+     }
+    }
+   ]
+  }
+ ],
+ "skipped": [
+  {
+   "item": "heartsteel",
+   "why": "Mayhem plays a different hp (1300 vs 900 on Summoner's Rift)"
+  },
+  {
+   "item": "blackfire",
+   "why": "its stats grow with stacks or charges"
+  },
+  {
+   "item": "blossoming_dawn",
+   "why": "not sold on Summoner's Rift"
+  },
+  {
+   "item": "unending_despair",
+   "why": "its stats grow with stacks or charges"
+  }
+ ]
+}
