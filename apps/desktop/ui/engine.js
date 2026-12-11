@@ -35378,7 +35378,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.101";
+  var ENGINE_VERSION = "1.4.102";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -37926,6 +37926,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         if (r < 0) continue;
         const item = { name: s.item.name, icon: s.item.icon };
         path.splice(r, 1);
+        if (penWhy && ownedId(itemId(s.replaces.icon)) === penNow?.id) {
+          used.delete("penSecond");
+          penWhy = "";
+        }
         const slot = BUY_SLOT[String(ownedId(id))];
         let at = r;
         if (slot) {
@@ -38111,14 +38115,16 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           applied("sellMismatch");
         }
         const j = path.findIndex((it) => ownedId(itemId(it.icon)) === off[0]);
+        let skip = j;
         if (j >= 0) {
           const row = (slotRows ?? []).find((r) => ownedId(itemId(r.it.icon)) === off[0]);
           const was = displaced.get(off[0]);
-          const free = (x) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && !path.some((it, n) => n !== j && rules.clash(itemId(it.icon), itemId(x.icon)));
+          const free = (x) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && !path.some((it, n) => n !== skip && rules.clash(itemId(it.icon), itemId(x.icon)));
           const back = (was && free(was) ? was : void 0) ?? row?.alts.find((x) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && ownedId(itemId(x.icon)) !== off[0] && !path.some((it, n) => n !== j && rules.clash(itemId(it.icon), itemId(x.icon))));
           if (back) path[j] = back;
           else {
             path.splice(j, 1);
+            skip = -1;
             const later = [...(slotRows ?? []).flatMap((r) => [r.it, ...r.alts]), ...champ?.rest ?? [], ...champ?.full ?? []];
             const fill = later.find((x) => free(x) && !isOwned(x) && !bootIds.has(itemId(x.icon)) && ownedId(itemId(x.icon)) !== off[0] && pure(itemId(x.icon)) !== pure(off[0]));
             if (fill && path.length < 6) path.push(fill);
