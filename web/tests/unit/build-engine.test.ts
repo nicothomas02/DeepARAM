@@ -57,6 +57,7 @@ import {
   TIER_ODDS,
   triggers,
   healerCount,
+  attackerCount,
   type Fit,
   type Kinds,
   type OverlayChamp,
@@ -141,7 +142,15 @@ describe("build engine", () => {
     expect(Object.keys(triggers(kinds, fit, game(["Lux", "Brand", "Annie"]).enemies))).toEqual(["Vs magic damage", "Vs auto attacks", "Vs heavy crowd control", "Vs high health"]);
   });
 
-  it("3+ enemies built to lock you down make a tenacity or cleanse item a swap (ccCounters)", () => {
+  it("counts enemies who fight with auto attacks by what they built, the Marksman class only before their first legendary (attackerCount)", () => {
+    const arch = (c: string) => (fit.champions[c]?.[1] ?? []) as string[];
+    // Nico 2026-12-11 (no class generalizations): a crit-built fighter counts, an AP-built marksman doesn't
+    expect(attackerCount([{ champ: "Garen", items: [3031, 3046] }, { champ: "Jinx", items: [3003] }], kinds, arch)).toBe(1);
+    expect(attackerCount([{ champ: "Jinx", items: [] }, { champ: "Ashe", items: [] }], kinds, arch)).toBe(2);
+    expect(triggers(kinds, fit, [{ champ: "Garen", items: [3031, 3046] }, { champ: "Lux", items: [3046, 3094] }])["Vs auto attacks"]).toBe("2 enemies fight with auto attacks.");
+  });
+
+  it("3+ enemies who crowd-control a lot make a tenacity or cleanse item a swap (ccCounters)", () => {
     const f: Fit = { champions: { ...fit.champions, Leona: [0, ["Vanguard"]], Nautilus: [0, ["Vanguard"]], Blitzcrank: [0, ["Catcher"]] } };
     const c = { ...champ, situational: [...champ.situational!, item(3140, { when: "Vs healing" })] };
     const cc = plan({ champ: c, kinds, picks, fit: f, game: game(["Leona", "Nautilus", "Blitzcrank"]), taken: [] });
@@ -149,6 +158,13 @@ describe("build engine", () => {
     expect(cc.rules).toContain("ccCounters");
     // two catchers aren't heavy crowd control
     expect(plan({ champ: c, kinds, picks, fit: f, game: game(["Leona", "Nautilus", "Jinx"]), taken: [] }).swaps).toEqual([]);
+    // who counts is measured CC (cc-profile.json), not Riot's class (Nico 2026-12-11): three Vanguards whose real CC per
+    // minute is low don't light it, three high-CC mages and a catcher do; a champion without archive games counts by class
+    const f2: Fit = { champions: { ...f.champions, Malphite: [0, ["Vanguard"]], Sejuani: [0, ["Vanguard"]], Ornn: [0, ["Vanguard"]], NewChamp: [0, ["Catcher"]] } };
+    const swaps = (e: string[]) => plan({ champ: c, kinds, picks, fit: f2, game: game(e), taken: [] }).swaps.map((s) => itemId(s.item.icon));
+    expect(swaps(["Malphite", "Sejuani", "Ornn"])).not.toContain(3140);
+    expect(swaps(["Lux", "Morgana", "Nautilus"])).toContain(3140);
+    expect(swaps(["NewChamp", "Leona", "Nautilus"])).toContain(3140);
   });
 
   it("2+ enemies whose kit heals a lot make the anti-heal item a swap unless an ally applies it often (kitHealers)", () => {
@@ -859,12 +875,21 @@ describe("build engine", () => {
     const f: Fit = { champions: { ...fit.champions, Braum: [0, ["Warden"]], Leona: [0, ["Vanguard"]], Ornn: [0, ["Vanguard"]], Vayne: [0, ["Marksman"]] } };
     // shares of team damage (real games): the pick is by damage dealt, not a list of champions
     const k2 = { ...kinds, recipes: { ...kinds.recipes, "3109": ["Knight's Vow", 2300, []] }, dealt: { Lux: 0.24, Vayne: 0.27, Brand: 0.19, Janna: 0.08 } } as Kinds;
-    const vow = (allies: string[], enemies: string[]) =>
-      plan({ champ: { ...champ, id: "Braum" }, kinds: k2, picks, fit: f, game: { ...game(enemies), champ: "Braum", allies: allies.map((c) => ({ champ: c, level: 10 })) }, taken: [] }).swaps.filter((s) => itemId(s.item.icon) === 3109);
+    // Braum on a tank path (magic resist and armor legendaries): a frontliner by what he builds, not his class
+    const tank = { ...champ, id: "Braum", items: [item(3006), item(3065), item(3075)], laterSlots: [] };
+    const vow = (allies: string[], enemies: string[], me = tank, enemyItems: Record<string, number[]> = {}) => {
+      const g = game(enemies);
+      return plan({ champ: me, kinds: k2, picks, fit: f, game: { ...g, enemies: g.enemies?.map((e) => ({ ...e, items: enemyItems[e.champ] ?? e.items })), champ: "Braum", allies: allies.map((c) => ({ champ: c, level: 10 })) }, taken: [] }).swaps.filter((s) => itemId(s.item.icon) === 3109);
+    };
     expect(vow(["Lux", "Vayne"], ["Leona", "Ornn"])).toEqual([expect.objectContaining({ kind: "kit", why: expect.stringContaining("Vayne") })]);
     expect(vow(["Janna", "Lux"], ["Leona", "Ornn"])).toEqual([expect.objectContaining({ why: expect.stringContaining("Lux") })]);
     expect(vow(["Lux", "Vayne"], ["Leona", "Lux"])).toEqual([]); // one frontliner
     expect(vow(["Janna", "Brand"], ["Leona", "Ornn"])).toEqual([]); // no ally above an even fifth of the damage
+    // Nico 2026-12-11 (no class generalizations): a crit Braum isn't a frontliner, and an enemy Leona who built damage
+    // isn't one either; enemies with no legendary yet still count by class
+    expect(vow(["Lux", "Vayne"], ["Leona", "Ornn"], { ...champ, id: "Braum" })).toEqual([]);
+    expect(vow(["Lux", "Vayne"], ["Leona", "Ornn"], tank, { Leona: [3031, 3046] })).toEqual([]);
+    expect(vow(["Lux", "Vayne"], ["Leona", "Ornn"], tank, { Leona: [3075] })).toHaveLength(1);
   });
 
   it("a crit item past 100% gives way only where the swap gains, even beyond its own slot's options (critCapAhead + critOvercapWorth: Jinx, Sivir, Yunara)", async () => {

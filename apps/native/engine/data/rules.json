@@ -37,7 +37,7 @@
  "provenCounters": {
   "source": "data",
   "on": true,
-  "why": "Mechanism tests: MR items, Kaenic, Spirit Visage, Mercury's vs magic-heavy teams (the effect is clearly larger from 60-65% magic up, so 65% holds); armor vs 2+ marksmen."
+  "why": "Mechanism tests: MR items, Kaenic, Spirit Visage, Mercury's vs magic-heavy teams (the effect is clearly larger from 60-65% magic up, so 65% holds); armor vs 2+ enemies who fight with auto attacks, counted by what they built (attackerCount: mostly attack-speed or crit legendaries, the Marksman class only before their first; Nico 2026-12-11, no class generalizations; armor works as well on those teams: research/generalizations/armor_vs_attackers.py)."
  },
  "bootsTradeoff": {
   "source": "assumption",
@@ -447,12 +447,12 @@
  "ccCounters": {
   "source": "kit rule",
   "on": true,
-  "why": "3+ enemies built to lock you down (Catcher/Vanguard) light up tenacity and cleanse items (Mercury's Treads, Quicksilver Sash, Mercurial Scimitar, Silvermere Dawn) as a swap. Nico 2026-11-20: Mayhem has more CC than SR; 2026-11-24 approved enemy-aware swaps when damage mix or CC clearly calls for it. Untestable so far (match data has no CC-received stat; 3+ engage -> QSS had 5 buyers), so estimated."
+  "why": "3+ enemies whose champion crowd-controls a lot light up tenacity and cleanse items (Mercury's Treads, Quicksilver Sash, Mercurial Scimitar, Silvermere Dawn) as a swap. Nico 2026-11-20: Mayhem has more CC than SR; 2026-11-24 approved enemy-aware swaps when damage mix or CC clearly calls for it. Untestable so far (match data has no CC-received stat; 3+ engage -> QSS had 5 buyers), so estimated. Who counts is measured, not Riot's class (Nico 2026-12-11: 'make sure generalizations aren't being made like champ classes'): the champion's median seconds of CC on enemy champions per minute in the owner archive (timeCCingOthers) in the top fifth of champions (2.68+, web/src/data/cc-profile.json); a champion with too few archive games counts by class (Catcher/Vanguard) until it has them. Archive team-games (research/generalizations/class_triggers.py): 3+ such enemies fire in 4.4% of games and those teams deal +5.3 s/min more CC than the rest, against 1.8% and +3.5 for the class count."
  },
  "vowPartner": {
   "source": "kit rule",
   "on": true,
-  "why": "Knight's Vow heals its owner for 12% of the damage the pledged (Worthy) ally deals to champions (item text, Data Dragon 16.23), so on a frontliner or enchanter, with 2+ enemy frontliners (Warden/Vanguard/Juggernaut) and an ally who deals more than a fifth of a team's damage on average (101.qq.com Mayhem stats), it lights up as a swap: pledge to the ally who deals the most (Nico 2026-11-30: no champion lists; this replaced a hand list of max-health kits with a marksman fallback). Archive, within champion: each enemy frontliner adds +1.1 +- 0.3 pts of team damage share for max-health kits and +0.7 +- 0.2 for marksmen (assassins -0.8, artillery -0.7), so the heal grows with exactly that matchup. The heal itself isn't measured (estimated). Nico 2026-11-24 asked for unconventional mechanism ideas; his example (Knight's Vow on the max-health champion itself) doesn't work: the item heals its owner from the ally's damage, not the damage dealer."
+  "why": "Knight's Vow heals its owner for 12% of the damage the pledged (Worthy) ally deals to champions (item text, Data Dragon 16.23), so on a frontliner or enchanter, with 2+ enemy frontliners and an ally who deals more than a fifth of a team's damage on average (101.qq.com Mayhem stats), it lights up as a swap: pledge to the ally who deals the most (Nico 2026-11-30: no champion lists; this replaced a hand list of max-health kits with a marksman fallback). Archive, within champion: each enemy frontliner adds +1.1 +- 0.3 pts of team damage share for max-health kits and +0.7 +- 0.2 for marksmen (assassins -0.8, artillery -0.7), so the heal grows with exactly that matchup. The heal itself isn't measured (estimated). Nico 2026-11-24 asked for unconventional mechanism ideas; his example (Knight's Vow on the max-health champion itself) doesn't work: the item heals its owner from the ally's damage, not the damage dealer. Frontliners and the owner are judged by what they built (Nico 2026-12-11: no class generalizations): at least half of their finished legendaries carry no damage stat (defensiveBuild); the owner also counts with 2+ heal-and-shield items on the path; before a first legendary, the class (Warden/Vanguard/Juggernaut; owner also Enchanter/Catcher) stands in. The same item split re-measured on the archive leaves the frontline-dependent augment blocks unchanged (data/estimates/augment_lean_in.py)."
  },
  "headlinerItems": {
   "source": "kit rule",

@@ -42,6 +42,7 @@ import bootsTradeoffData from "../../data/boots-tradeoff.json";
 import partRanksData from "../../data/part-ranks.json";
 import elixirValuesData from "../../data/elixir-values.json";
 import healProfileData from "../../data/heal-profile.json";
+import ccProfileData from "../../data/cc-profile.json";
 import dctcStrengthData from "../../data/dctc-strength.json";
 import BUY_SLOT_DATA from "../../data/item-buy-slot.json";
 const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
@@ -85,7 +86,7 @@ export const RULES: Record<string, Rule> = {
   seenAugments: { source: "game data", on: true, why: "Wiki: an augment shown once is never offered again that game." },
   rerollOnce: { source: "game data", on: true, why: "Wiki: each card can be rerolled once." },
   hpCounters: { source: "data", on: true, why: "Lord Dominik's Regards and Liandry's Torment are real swaps against a high-health enemy team (\"Vs high health\": the team's health from champions, levels and held items at least the breakpoints cut over a typical team's, 1.097); Blade of the Ruined King lights as an option only. Mechanism test on the archive (research/counter-items/hp_counter_test.py, 1,240 games, all ten players): the buyer's share of the team's takedowns in the 5 minutes after the purchase, minus matched buyers of something else, against teams over the cut vs under a typical team: Lord Dominik's +5.4 pts [+1.7, +9.1], Liandry's +2.7 [+0.5, +5.1], placebos (the 5 minutes before) +1.5 and +0.4, Infinity Edge as a control +0.4 [-1.9, +2.9]. Blade of the Ruined King +2.1 [-1.0, +5.1] is not clear, though players buy it when the enemy has more health (within each slot z +1.3 to +2.7, pooled +4.3). Nico 2026-12-04: Zeri 'BT usually, BotRK when enemy max health justifies it'. A champion with no %-health item filed as situational gets its own players' most bought proven one (Liandry's or Lord Dominik's, 1,000+ games), as armorVsMarksmen does: Nico's Lux game 2026-12-06 (4 tanky enemies, health 23-37% over a typical team all game) never offered Liandry's, which is in 185k Lux games; simulator against that team: Liandry's in Blackfire's slot +28% damage per fight (+7.5% against usual enemies)." },
-  provenCounters: { source: "data", on: true, why: "Mechanism tests: MR items, Kaenic, Spirit Visage, Mercury's vs magic-heavy teams (the effect is clearly larger from 60-65% magic up, so 65% holds); armor vs 2+ marksmen." },
+  provenCounters: { source: "data", on: true, why: "Mechanism tests: MR items, Kaenic, Spirit Visage, Mercury's vs magic-heavy teams (the effect is clearly larger from 60-65% magic up, so 65% holds); armor vs 2+ enemies who fight with auto attacks, counted by what they built (attackerCount: mostly attack-speed or crit legendaries, the Marksman class only before their first; Nico 2026-12-11, no class generalizations; armor works as well on those teams: research/generalizations/armor_vs_attackers.py)." },
   bootsTradeoff: { source: "assumption", on: true, why: "Mercury's Treads and Plated Steelcaps are proven counters (they cut the damage taken of their type), but that says nothing about the boots they replace. Where the simulator has the champion losing 1%+ damage per fight when they replace its own boots even against a whole team of the damage type they answer (five mages, five marksmen; research/counter-items/boots_tradeoff.py, level 11, its first two legendaries), they stay an option under the path, not a swap (Nico 2026-12-04: 'merc treads or steel caps ... on champs that poke or deal damage. Not sure if damage/omnivamp tradeoff is worth it'). 114 champions measured: every Sorcerer's Shoes champion but one loses (median -5.4% with Mercury's, -3.3% with Steelcaps: Xerath, Ziggs, Viktor...), while Gluttonous Greaves, Swiftness and Ionian champions mostly gain (fighters +4.9% with Mercury's). 1% is the gap at which the simulator orders a champion's items as real games do (upgrade_timing FLOOR). Nico approved simulator breakpoints for item choices 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine'). Estimated." },
   mercuryVsMagic: { source: "data", on: true, why: "Mercury's Treads is a Vs magic damage option for every champion whose build has boots (it passed the mechanism test, -5 +- 2 pts magic share, but no champion listed it, so the proven swap never fired; real replay 2026-11-28). Takes the boots' place; never when other boots are owned." },
   armorVsMarksmen: { source: "data", on: true, why: "Vs 2+ marksmen, a champion with no armor item filed as situational gets its own players' first armor legendary from its build lists (armor passed the mechanism test vs 2+ marksmen, any armor item; real replay 2026-11-28: 610 lit moments had one in those lists, unoffered)." },
@@ -167,8 +168,8 @@ export const RULES: Record<string, Rule> = {
   converterLater: { source: "data", on: true, why: "A converter's item that its holders build far more (build pull past the pairFdr build bar) but not earlier (early pull under the early bar) joins the path right after the core instead of in it: only on AP champions (Nico's question was for them; Blade of the Ruined King on AD champions keeps the early test and converterTiming) and only for on-hit converters (Ethereal Weapon, Double Tap; Juiced's Manamune, No Mana, No Problem's Archangel's and Big Shot's Infinity Edge keep the early test, since Nico's call was about Lich Bane), only an item of the champion's own damage type (not one a conversion makes fit, so ADAPt's Manamune stays off mages), with kitFit and tankConverter, and only where the simulator has no converterTiming row (its slot decides there). Lean-in augments (Lich Brain -> Riftmaker) keep the early test (Nico 2026-11-28: no item enters the path unless it improves the build at that point). Ethereal Weapon -> Lich Bane: build z 15.9, early z 2.6 (bar 2.9), so AP champions such as Lux, Hwei and Zilean take it after the core. Nico 2026-11-29: 'For AP, lich bane', then chose 'After the core'." },
   kitFit: { source: "data", on: true, why: "An item an augment adds (augmentRush, converterItems, leanIn, augment swaps) must fit the champion: one its own builds list (any style, later slots), or of a damage type its players build (typeShare at least TYPE_MIN; with ADAPt or EscAPADe, which convert one type into the other, either type). An item with no damage type (tank, support) only from its own builds or a confirmed pair most holders follow and the augment moves by 20+ pts (augment-items, rate 50%+: Steel Your Heart -> Heartsteel); a typed item from such a pair still needs its type (Dual Wield -> Blade of the Ruined King stays off Orianna, 0.6% AD), and never a Tear item (built from Tear of the Goddess, stacks with mana spent) on a champion without mana (even one its builds list), a crit item only for a champion whose players build crit (critShare at least TYPE_MIN) or with a crit augment (or, for a crit item that applies on-hit, Runaan's bolts, one whose players build on-hit: Nico 2026-11-29), and another mana item only when its own builds list it (Malignance: 40% of Kennen's and 34% of Rumble's builds). Nico 2026-11-28: items must fit the kit. Replay of every archived moment (2026-11-28): Rejuvenation put Unending Despair on Jinx (AD holders build it no more than other AD players: 1 of 35 vs 93 of 5,233), Ravenous Bind put Spirit Visage on Zilean and Brand (206), No Mana, No Problem and ADAPt put Tear items on Katarina, Zac and Rumble. Never a ranged-only item (shop text 'Ranged attacks...': Runaan's Hurricane) on a melee champion (Data Dragon base attack range 325 or less) unless its own builds list it (replay 2026-11-28: Double Tap -> Runaan's on Gangplank, Briar, Master Yi)." },
   leanIn: { source: "kit rule", on: true, why: "Augments whose own number grows with a stat (Lich Brain: AP from bonus health; Armored Impact, Porcupine, Courage of the Colossus, Ravenous Bind, Rejuvenation, Sap Magic) put the item their holders build most that gives that stat into the core, preferring one that also gives the champion's damage type (Lich Brain on a mage: Riftmaker). Pairs where archive players following an augment's pull did clearly worse (damage share or win below zero by 3 SE: tested only on champions that normally build the item, so it isn't forcing it on champions that can't use it: Dual Wield -> Blade of the Ruined King, Magic Missile -> Shadowflame; a loss on win rate alone needs 20+ matched holders, which cleared Critical Healing -> Moonstone) lose the augment's push, only vs 0-1 enemy frontliners where the loss isn't seen vs 2+ (BotRK is best vs high health, Nico 2026-11-24); the item stays wherever the champion's own build has it. Nico 2026-11-24 (kit rules on unless data contradicts); data/estimates/augment_lean_in.py, 645 pair tests: only All For You -> Moonstone Renewer passes 3 SE as a measured gain." },
-  ccCounters: { source: "kit rule", on: true, why: "3+ enemies built to lock you down (Catcher/Vanguard) light up tenacity and cleanse items (Mercury's Treads, Quicksilver Sash, Mercurial Scimitar, Silvermere Dawn) as a swap. Nico 2026-11-20: Mayhem has more CC than SR; 2026-11-24 approved enemy-aware swaps when damage mix or CC clearly calls for it. Untestable so far (match data has no CC-received stat; 3+ engage -> QSS had 5 buyers), so estimated." },
-  vowPartner: { source: "kit rule", on: true, why: "Knight's Vow heals its owner for 12% of the damage the pledged (Worthy) ally deals to champions (item text, Data Dragon 16.23), so on a frontliner or enchanter, with 2+ enemy frontliners (Warden/Vanguard/Juggernaut) and an ally who deals more than a fifth of a team's damage on average (101.qq.com Mayhem stats), it lights up as a swap: pledge to the ally who deals the most (Nico 2026-11-30: no champion lists; this replaced a hand list of max-health kits with a marksman fallback). Archive, within champion: each enemy frontliner adds +1.1 +- 0.3 pts of team damage share for max-health kits and +0.7 +- 0.2 for marksmen (assassins -0.8, artillery -0.7), so the heal grows with exactly that matchup. The heal itself isn't measured (estimated). Nico 2026-11-24 asked for unconventional mechanism ideas; his example (Knight's Vow on the max-health champion itself) doesn't work: the item heals its owner from the ally's damage, not the damage dealer." },
+  ccCounters: { source: "kit rule", on: true, why: "3+ enemies whose champion crowd-controls a lot light up tenacity and cleanse items (Mercury's Treads, Quicksilver Sash, Mercurial Scimitar, Silvermere Dawn) as a swap. Nico 2026-11-20: Mayhem has more CC than SR; 2026-11-24 approved enemy-aware swaps when damage mix or CC clearly calls for it. Untestable so far (match data has no CC-received stat; 3+ engage -> QSS had 5 buyers), so estimated. Who counts is measured, not Riot's class (Nico 2026-12-11: 'make sure generalizations aren't being made like champ classes'): the champion's median seconds of CC on enemy champions per minute in the owner archive (timeCCingOthers) in the top fifth of champions (2.68+, web/src/data/cc-profile.json); a champion with too few archive games counts by class (Catcher/Vanguard) until it has them. Archive team-games (research/generalizations/class_triggers.py): 3+ such enemies fire in 4.4% of games and those teams deal +5.3 s/min more CC than the rest, against 1.8% and +3.5 for the class count." },
+  vowPartner: { source: "kit rule", on: true, why: "Knight's Vow heals its owner for 12% of the damage the pledged (Worthy) ally deals to champions (item text, Data Dragon 16.23), so on a frontliner or enchanter, with 2+ enemy frontliners and an ally who deals more than a fifth of a team's damage on average (101.qq.com Mayhem stats), it lights up as a swap: pledge to the ally who deals the most (Nico 2026-11-30: no champion lists; this replaced a hand list of max-health kits with a marksman fallback). Archive, within champion: each enemy frontliner adds +1.1 +- 0.3 pts of team damage share for max-health kits and +0.7 +- 0.2 for marksmen (assassins -0.8, artillery -0.7), so the heal grows with exactly that matchup. The heal itself isn't measured (estimated). Nico 2026-11-24 asked for unconventional mechanism ideas; his example (Knight's Vow on the max-health champion itself) doesn't work: the item heals its owner from the ally's damage, not the damage dealer. Frontliners and the owner are judged by what they built (Nico 2026-12-11: no class generalizations): at least half of their finished legendaries carry no damage stat (defensiveBuild); the owner also counts with 2+ heal-and-shield items on the path; before a first legendary, the class (Warden/Vanguard/Juggernaut; owner also Enchanter/Catcher) stands in. The same item split re-measured on the archive leaves the frontline-dependent augment blocks unchanged (data/estimates/augment_lean_in.py)." },
   headlinerItems: { source: "kit rule", on: true, why: "La Ilusion (a dying ally drops a candle that shields whoever picks it up) lights the champion's own 'Vs shields' item; Cafe Cuties (health relics heal 20% more missing health) lights its 'Vs healing' item. Pointers only (hover), never a swap: anti-heal and anti-shield items showed no clear effect in normal games, and these headliners leave no trace in match data to test (research/headliners). Nico's ideas 2026-11-24; estimated, used once the app knows the headliner." },
   mustCore: { source: "data", on: true, why: "A core item most of the champion's players still hold at game end (50%+, AramHex 16.22-16.23, the same bar as 'built by most players') is a must-have: augment rushes, converters and lean-in items take a flexible core place instead, or go right after the core when every core item is a must-have (Aphelios: Collector, Infinity Edge, LDR; Irelia: Blade of the Ruined King and Death's Dance). Nico 2026-11-25: some champions need one item, others a demanding core. Hold rates are behavior, not proof of value." },
   breakpoints: { source: "kit rule", on: true, why: "Penetration and %-health items (Lord Dominik's, Mortal Reminder, Serylda's, Black Cleaver, Void Staff, Cryptbloom; Blade of the Ruined King, Liandry's) light up when this game's enemies are unusually tanky: their armor, magic resist or health (champion base stats at their level plus their items, Data Dragon) is above a typical team's with the same item counts by more than the archive's mean + 1 SD at game end (about the top 16% of games: armor x1.17, MR x1.20, health x1.10). Only items the champion's data lists and the damage type fits. Augments (Thread the Needle, Firebrand) are NOT lit: Nico 2026-11-25, only once data and simulations show a clear edge over the other augments on offer (Firebrand's archive lift vs high-health teams was +1.4 +/- 0.8 pts, not significant). Plain resist/health math (simulator rule: simple calculations only), never changes rankings. Nico 2026-11-25 asked for it; estimated (enemy stat augments aren't seen)." },
@@ -1178,6 +1179,47 @@ export const REACTIVE_ANTI_HEAL = new Set([3076, 3075]);
 export const SUSTAIN_ITEMS = new Set([3072, 3153, 3074, 4633, 3146, 6610, 6673, 3065, 3083]);
 /** kitHealers: champions whose kit heals a lot (median healing per minute at or above the profile's cut). */
 const HEAL_PROFILE = healProfileData as { cut: number; champions: Record<string, number> };
+/** ccCounters: champions whose kit crowd-controls a lot (median seconds of CC on enemy champions per minute at or above
+ *  the profile's cut, owner archive; research/generalizations/cc_profile.py). Not Riot's class (Nico 2026-12-11). */
+const CC_PROFILE = ccProfileData as { cut: number; champions: Record<string, number> };
+/** Enemies whose champion CCs a lot (CC_PROFILE); a champion the archive has too few games of counts by its class
+ *  (Catcher/Vanguard) until it has them. */
+export function ccCount(enemies: { champ: string }[], arch: (c: string) => string[]): number {
+  return enemies.filter((e) => {
+    const v = CC_PROFILE.champions[keyIn(CC_PROFILE.champions, e.champ) ?? ""];
+    return v === undefined ? arch(e.champ).some((a) => CATCH.has(a)) : v >= CC_PROFILE.cut;
+  }).length;
+}
+const DAMAGE_KINDS = new Set(["ad", "ap", "as", "crit"]);
+/** Whether these items make a defensive build (Nico 2026-12-11: judge by what was built, not Riot's class): at least half
+ *  of the finished legendaries carry no damage stat (health, armor, magic resist or utility only). Null with no
+ *  finished legendary yet. */
+export function defensiveBuild(items: number[], k: Kinds): boolean | null {
+  const legs = items.map((i) => ownedId(i)).filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !k.boots.includes(base(i)));
+  if (!legs.length) return null;
+  return legs.filter((i) => !(k.items[String(base(i))] ?? []).some((t) => DAMAGE_KINDS.has(t))).length * 2 >= legs.length;
+}
+/** Enemies who fight with auto attacks, by what they built (Nico 2026-12-11: no class generalizations): more than half
+ *  of their finished legendaries give attack speed or crit; with no finished legendary yet, the class (Marksman)
+ *  stands in. Armor cut the buyer's physical share of damage taken as much against teams counted this way as against
+ *  2+ Marksman-class enemies (-5.8 +- 0.4 vs -5.7 +- 0.5 pts; -5.2 +- 0.6 on the teams only this count catches),
+ *  research/generalizations/armor_vs_attackers.py. */
+export function attackerCount(enemies: { champ: string; items?: number[] }[], k: Kinds | null | undefined, arch: (c: string) => string[]): number {
+  return enemies.filter((e) => {
+    const legs = k ? (e.items ?? []).map((i) => ownedId(i)).filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !k.boots.includes(base(i))) : [];
+    if (!legs.length) return arch(e.champ).includes("Marksman");
+    return legs.filter((i) => (k!.items[String(base(i))] ?? []).some((t) => t === "as" || t === "crit")).length * 2 > legs.length;
+  }).length;
+}
+/** Enemy frontliners by what they built (defensiveBuild); an enemy with no finished legendary yet counts by class
+ *  (Warden/Vanguard/Juggernaut). research/generalizations: the same split re-measured on the archive left the
+ *  frontline-dependent augment blocks (augment-lean-in.json) unchanged. */
+export function frontCount(enemies: { champ: string; items?: number[] }[], k: Kinds | null | undefined, arch: (c: string) => string[]): number {
+  return enemies.filter((e) => {
+    const d = k ? defensiveBuild(e.items ?? [], k) : null;
+    return d === null ? arch(e.champ).some((a) => TANKY.has(a)) : d;
+  }).length;
+}
 /** Enemies who heal a lot: a sustain item, or (kitHealers) a champion that heals a lot by itself. */
 export function healerCount(enemies: { champ: string; items: number[] }[]): number {
   const kit = (c: string) => RULES.kitHealers.on && (HEAL_PROFILE.champions[keyIn(HEAL_PROFILE.champions, c) ?? ""] ?? 0) >= HEAL_PROFILE.cut;
@@ -1241,7 +1283,8 @@ export function triggers(k: Kinds, fit: Fit | null, enemies: Enemy[], allies?: {
   // 2026-11-30); kitHealers adds champions that heal a lot, measured from the archive (heal-profile.json)
   const healers = list.filter((e) => owns(e, SUSTAIN_ITEMS)).length;
   const shielders = list.filter((e) => arch(e).includes("Enchanter") || owns(e, SHIELD_ITEMS)).length;
-  const marksmen = list.filter((e) => arch(e).includes("Marksman")).length;
+  const marksmen = attackerCount(list, k, (c) => arch({ champ: c, items: [] } as Enemy));
+  const cc = ccCount(list, (c) => arch({ champ: c, items: [] } as Enemy));
   const magic = enemyMagic(k, list);
   const pct = (p: number) => `${Math.round(p * 100)}%`;
   const n = (x: number, what: string) => `${x} ${x === 1 ? "enemy" : "enemies"} ${what}.`;
@@ -1258,9 +1301,10 @@ export function triggers(k: Kinds, fit: Fit | null, enemies: Enemy[], allies?: {
   const hpWhy = hpSt && hpVal >= hpCut ? `Enemy health about ${hpVal} (tanky from ${hpCut}).` : "";
   const proven: Record<string, string> = {
     "Vs magic damage": magic !== null && magic >= 0.65 ? `Enemy damage is about ${pct(magic)} magic.` : "",
-    // Armor cut the share of physical damage taken vs 2+ marksmen (-7 ± 3 pts, placebo -2 ± 1).
-    "Vs auto attacks": marksmen >= 2 ? n(marksmen, "are marksmen") : "",
-    "Vs heavy crowd control": RULES.ccCounters.on && count(CATCH) >= 3 ? n(count(CATCH), "lock you down") : "",
+    // Armor cut the share of physical damage taken vs 2+ marksmen (-7 ± 3 pts, placebo -2 ± 1), and as much vs 2+ enemies
+    // counted by their attack-speed/crit builds (attackerCount, 2026-12-11).
+    "Vs auto attacks": marksmen >= 2 ? n(marksmen, "fight with auto attacks") : "",
+    "Vs heavy crowd control": RULES.ccCounters.on && cc >= 3 ? n(cc, "lock you down") : "",
     ...(shieldAug ? { "Vs shields": shieldAug } : {}),
     // shieldReaver: 2+ enemies who shield light it too (the count alone stays dormant under countTriggers)
     ...(!shieldAug && RULES.shieldReaver.on && shielders >= 2 ? { "Vs shields": n(shielders, "shield themselves or allies") } : {}),
@@ -1278,7 +1322,7 @@ export function triggers(k: Kinds, fit: Fit | null, enemies: Enemy[], allies?: {
     "Vs mixed damage": magic !== null && magic > 0.4 && magic < 0.6 ? "Enemy damage is mixed." : "",
     "Vs crit carries": crit >= 1 ? n(crit, "build crit") : "",
     "Vs shields": shieldAug || (shielders >= 2 ? n(shielders, "shield themselves or allies") : ""),
-    "Vs heavy crowd control": count(CATCH) >= 3 ? n(count(CATCH), "lock you down") : "",
+    "Vs heavy crowd control": cc >= 3 ? n(cc, "lock you down") : "",
   };
 }
 
@@ -2511,7 +2555,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   const applied = (r: string) => used.add(r);
   // Weapon of Destiny's item for this game's enemy team (destinyEnemy), before anything reads champ.destiny
   const champ0 = destinyFor(champIn, game, taken, k, applied);
-  shiftTableFor((game.enemies ?? []).filter((e) => (fit?.champions?.[keyIn(fit.champions, e.champ) ?? ""]?.[1] ?? []).some((a) => TANKY.has(a))).length);
+  shiftTableFor(frontCount(game.enemies ?? [], k, (c) => fit?.champions?.[keyIn(fit.champions, c) ?? ""]?.[1] ?? []));
   const alt = lucky && !game.items.some((i) => (k?.recipes[ownedId(i)]?.[1] ?? 0) >= 2000) ? luckyBuild(champ0) : null;
   if (alt) applied("luckyTilt");
   const champ1: OverlayChamp | undefined = alt && champ0 ? { ...champ0, ...alt, id: champ0.id, builds: champ0.builds, destiny: champ0.destiny } : champ0;
@@ -3493,8 +3537,13 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   // Knight's Vow (vowPartner): a frontliner or enchanter heals off an ally who shreds the enemy's frontline
   if (RULES.vowPartner.on && k?.recipes[KNIGHTS_VOW] && !inPath.has(KNIGHTS_VOW) && !owned.has(KNIGHTS_VOW)) {
     const arch = (c: string) => fit?.champions?.[keyIn(fit.champions, c) ?? ""]?.[1] ?? [];
-    const front = (game.enemies ?? []).filter((e) => arch(e.champ).some((a) => TANKY.has(a))).length;
-    const allies = arch(game.champ).some((a) => VOW_OWNERS.has(a)) && front >= 2 ? game.allies ?? [] : [];
+    const front = frontCount(game.enemies ?? [], k, arch);
+    // the owner by their own build: a defensive path, or a heal-and-shield one (2+ SHIELD_ITEMS); class only before
+    // the path has a legendary (Nico 2026-12-11)
+    const pathIds = path.map((it) => itemId(it.icon)).filter((i): i is number => i !== null);
+    const mine = defensiveBuild(pathIds, k);
+    const owner = mine === null ? arch(game.champ).some((a) => VOW_OWNERS.has(a)) : mine || pathIds.filter((i) => SHIELD_ITEMS.has(base(i))).length >= 2;
+    const allies = owner && front >= 2 ? game.allies ?? [] : [];
     // the ally who deals the most of a team's damage on average (real games), if more than an even fifth: the heal is
     // 12% of their damage. Replaced a hand list of max-health kits and a marksman fallback (Nico 2026-11-30).
     const dealt = (c: string) => k.dealt?.[keyIn(k.dealt, c) ?? ""] ?? 0;
@@ -3630,8 +3679,8 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     if (!RULES.counterInCore.on || !k) return "";
     const foes = (game.enemies ?? []).filter((e) => e.champ);
     const arch = (c: string) => fit?.champions?.[keyIn(fit.champions, c) ?? ""]?.[1] ?? [];
-    const marksmen = foes.filter((e) => arch(e.champ).includes("Marksman")).length;
-    if ((k.items[String(id)] ?? []).includes("armor") && marksmen >= 2) return `${marksmen} enemies are marksmen, so its armor counts now.`;
+    const marksmen = attackerCount(foes, k, arch);
+    if ((k.items[String(id)] ?? []).includes("armor") && marksmen >= 2) return `${marksmen} enemies fight with auto attacks, so its armor counts now.`;
     const healers = healerCount(foes);
     // an ally's Thornmail or Bramble Vest wounds only enemies who attack its holder (item text), so it doesn't cover
     // the team (Nico 2026-12-04: anti-heal is still worth it when the ally can't apply theirs often)
