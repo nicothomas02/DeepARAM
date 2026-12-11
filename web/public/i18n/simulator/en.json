@@ -180,6 +180,7 @@
  "Optimizing for damage: Optimize looks for the build with the most damage per second.": "Optimizing for damage: Optimize looks for the build with the most damage per second.",
  "Optimizing for {mode}: Simulate shows it per fight, and Optimize looks for the build with the most per fight.": "Optimizing for {mode}: Simulate shows it per fight, and Optimize looks for the build with the most per fight.",
  "Other strong builds (click to load into the build slots)": "Other strong builds (click to load into the build slots)",
+ "Outside the 5v5: each enemy that steps in alone opens with a poke phase of this many seconds on average (both hold at poke range, no ultimates); 0: off": "Outside the 5v5: each enemy that steps in alone opens with a poke phase of this many seconds on average (both hold at poke range, no ultimates); 0: off",
  "PBE": "PBE",
  "PBE (test server)": "PBE (test server)",
  "PBE patch: simulations now use the test server's numbers. The replay above changes when you simulate.": "PBE patch: simulations now use the test server's numbers. The replay above changes when you simulate.",
