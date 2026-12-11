@@ -43,6 +43,8 @@ namespace {
 
 constexpr const char* MAYHEM_MODE = "KIWI";
 constexpr int64_t ANVIL_ITEM = 6032;
+// slowReadPause: how long one slow frame read pauses captures (none while cards are up)
+constexpr double SLOW_PAUSE_S = 5.0;
 constexpr double HEARTBEAT_READ = 10.0;  // one read every 10 s in game, so an unexpected screen is still caught
 constexpr double CLICK_EVERY = 0.040;
 constexpr int VK_TAB_ = 0x09;
@@ -460,9 +462,11 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
     // the work of a read, without one-off setup and idle waits (logged on their own), also when the read failed
     double work = took - pic->waited;
     if (work > 0.050) {
-      // slowReadPause (2026-12-07): one slow read pauses captures for 60 s; the third within 5 minutes sends the
-      // readers to logging only for the rest of the game. Before, the first one did (12 of 14 games quiet, most in
-      // their first seconds, from one 69-157 ms read), so they missed every round after it.
+      // slowReadPause (2026-12-07): a slow read pauses captures; the third within 5 minutes sends the readers to
+      // logging only for the rest of the game. Before, the first one did (12 of 14 games quiet, most in their first
+      // seconds, from one 69-157 ms read). 2026-12-11: 5 s, not 60, and no pause while cards are up: the 60 s pause cost
+      // a whole round in 9 of 14 games (Leona 5696540167 R1, Taliyah 5696531013 R2), from one 79-142 ms capture whose
+      // next read took 3-5 ms. A slow read on a card screen still counts toward the 3.
       std::lock_guard<std::mutex> g(m);
       const double now = clock();
       slow_at.erase(std::remove_if(slow_at.begin(), slow_at.end(), [&](double x) { return now - x > 300.0; }), slow_at.end());
@@ -471,8 +475,9 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
       if (slow_at.size() >= 3) {
         go_quiet(now, why + ", 3 within 5 minutes");
       } else {
-        paused_until = now + 60.0;
-        emit(ReaderEvent::Kind::Health, now, "{\"t\":" + num(now) + ",\"pause\":" + json::quote(why) + ",\"for_s\":60}");
+        const double for_s = track.offer.empty() ? SLOW_PAUSE_S : 0.0;
+        paused_until = now + for_s;
+        emit(ReaderEvent::Kind::Health, now, "{\"t\":" + num(now) + ",\"pause\":" + json::quote(why) + ",\"for_s\":" + num(for_s) + "}");
       }
     }
     if (!ok) {

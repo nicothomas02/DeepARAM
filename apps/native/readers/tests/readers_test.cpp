@@ -214,7 +214,8 @@ int main() {
       if (e.kind == ReaderEvent::Kind::Offer) offered = true;
     CHECK(offered);
     CHECK(!quiet());
-    // slowReadPause: a slow read pauses captures for 60 s, not the game; the third within 5 minutes goes quiet
+    // slowReadPause: a slow read pauses captures for 5 s (none while cards are up), not the game; the third within 5
+    // minutes goes quiet
     auto paused = [&] {
       int n = 0;
       for (auto& e : got)
@@ -227,7 +228,7 @@ int main() {
     CHECK(!quiet());
     CHECK(paused() == 1);
     for (int k = 0; k < 2; ++k) {
-      q.clock += 61;
+      q.clock += 6;
       rq.on_live(live(5, 3, true));
       rq.scan_now();
     }
