@@ -1,6 +1,7 @@
 import "server-only";
 import championIds from "@/data/champion-ids.json";
 import { official } from "./dd-swap";
+import { aramhexPatch } from "./aramhex-real";
 import { livePatch } from "./highlights";
 import { readRepoJson } from "./repo-data";
 import type { Rated } from "./champion-page";
@@ -36,7 +37,9 @@ function data(): FillFile | null {
   if (cached === undefined) {
     const on = readRepoJson<{ enabled?: boolean }>("data/fill/config.json")?.enabled === true;
     const file = on ? readRepoJson<FillFile>("data/fill/spells_games.json") : null;
-    cached = file && file.patch === livePatch() ? file : null;
+    // Patch day (data/aramhex/merge.py carry_patch, Nico 2026-12-10): until AramHex publishes the new patch, its
+    // latest patch's spell table stands, as the other carried tables do (16.24 day one showed no spells anywhere).
+    cached = file && (file.patch === livePatch() || file.patch === aramhexPatch()) ? file : null;
   }
   return cached;
 }
