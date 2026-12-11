@@ -1,0 +1,6 @@
+26817 legendary buys; effect = armor minus other buys, pts of physical share taken (SE, armor buys)
+  class: 2+ Marksman                                   lit 25.9%  armor effect (-5.7, 0.5, 836)
+  built: 2+ attack-item enemies (class before items)   lit 35.5%  armor effect (-5.8, 0.4, 1185)
+  built only (class says no)                           lit 17.9%  armor effect (-5.2, 0.6, 576)
+  class only (built says no)                           lit  8.3%  armor effect (-4.2, 0.9, 227)
+  neither                                              lit 56.2%  armor effect (-5.4, 0.4, 1617)

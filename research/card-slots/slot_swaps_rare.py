@@ -1,7 +1,7 @@
 """Card slot swaps, step 4 (Nico 2026-12-11 card "Swap when real + sim agree"): rarer same-slot items that clearly win.
 
 Adds to web/src/data/card-slot-swaps.json, for card items that have no swap yet, the best replacement from
-research/rare-items (rare-items-all-judged.json): 1,000+ games and 0.5%+ of the champion's games; real games clearly
+research/rare-items (rare-items-all-judged.json): 1,000+ games and 2%+ of the champion's games (0.5% until Nico's 2026-12-11 card); real games clearly
 ahead of the card item bought within one slot of it (item-real-lead, selection offsets included: gap > 1 pt + 2 SE);
 the shared calibration's simulator prediction for the card build with the swap +0.5 pts or more; and its buyers not
 augment-led (under 40% of the same role's archive buyers hold an augment that makes players build it 2x+ more).
@@ -88,6 +88,9 @@ for alias, v in judged.items():
     best = {}
     for r in v["rare"]:
         if not (r["clear"] and r["sim"] is not None and r["sim"] >= 0.5 and not aug_led(role, r["id"])): continue
+        # Nico 2026-12-11 card "Raise the card swap minimum pick rate from 0.5% to 2%?" (min_pick_sweep.py: replacements
+        # under 2% lost to the card item in archive games the swaps never saw)
+        if r["pick"] < 2: continue
         ok, r["free_gap"] = free_clear(cid, r)
         if not ok: not_free.append((alias, r["replaces"], r["item"], r["gap"], r["free_gap"])); continue
         f = r["rep_id"]

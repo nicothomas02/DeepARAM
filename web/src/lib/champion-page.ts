@@ -17,7 +17,8 @@ import { woundsFit, type Situation } from "./situations";
 import { championTraits } from "./why-best";
 import { buyingOrder, restOfBuild, rushParts, startFirst, starterFits, styleCores, tiedWith, upgradeSwaps } from "./build-plan";
 import { augmentSwaps, type AugmentSwap } from "./augment-swaps";
-import { mustHave, STACKING, TO_AD, TO_AP, TYPE_MIN } from "./engine/build-engine";
+import { mustHave, rolePair, scoreBeats, STACKING, TO_AD, TO_AP, TYPE_MIN } from "./engine/build-engine";
+import itemSubstitutes from "@/data/item-substitutes.json";
 import { damageTypes } from "./damage-types";
 
 import { orderedCores } from "./champion-history";
@@ -500,6 +501,33 @@ export function coreSwaps(items: number[], champId: number, idOf: (base: number)
   return out;
 }
 
+/**
+ * rolePairs on the card (Nico's card 2026-12-10, "Block unless clearly better"; rule text in the build engine): a 4th-6th
+ * pick that fills the same role as a core item or an earlier pick gives way to the first pool row that fits, unless
+ * the champion's real games clearly favour it over that row. The app's engine applies the same rule to its path.
+ */
+export function rolePairPicks<T extends ItemRow>(alias: string, picks: T[], pool: T[], core: number[] = [], slots?: { items: T[] }[]): T[] {
+  const subs = (itemSubstitutes as { pairs: number[][] }).pairs;
+  const base = (i: number) => i % 10000;
+  const out = [...picks];
+  out.forEach((r, i) => {
+    const before = [...core, ...out.slice(0, i).map((p) => p.items[0])];
+    if (!before.some((o) => rolePair(alias, o, r.items[0], subs))) return;
+    const others = [...core, ...out.filter((_, j) => j !== i).map((p) => p.items[0])];
+    // the same order the engine's rolePairs tries (its slot's next options, then every slot's, then the rest), so the
+    // site card and the app's path give way to the same item
+    // (the engine's later slots pair the card's n-th pick with the n-th slot: lib/engine laterPicks)
+    const own = slots?.[i];
+    const slotAlts = (own?.items ?? []).filter((x) => base(x.items[0]) !== base(r.items[0]) && !core.some((c) => base(c) === base(x.items[0])) && clashWith(x.items[0], core) === undefined).slice(0, 2);
+    const cands = [...slotAlts, ...(slots ?? []).flatMap((sl) => sl.items), ...pool];
+    const alt = cands.find((x) => !others.some((o) => base(o) === base(x.items[0])) && base(x.items[0]) !== base(r.items[0])
+      && clashWith(x.items[0], others) === undefined && !others.some((o) => rolePair(alias, o, x.items[0], subs)));
+    if (!alt || scoreBeats(alias, base(r.items[0]), base(alt.items[0]))) return;
+    out[i] = alt;
+  });
+  return out;
+}
+
 type TabSimRow = { verdict: "ship" | "projected"; gain: number; lo: number; swaps: [number, number][]; extra?: number[] };
 const TAB_SIM = (styleTabSimData as unknown as { champions: Record<string, Record<string, TabSimRow>> }).champions;
 export type StyleTabSim = {
@@ -881,11 +909,11 @@ export function championPage(alias: string): ChampionPage | null {
     const slotsLate = bySlot?.map((x) => ({ ...x, items: x.items.filter((r) => !grows(r)) }));
     const lateFits = (i: number) => fits(i) && !grows({ items: [i], winRate: 0, pickRate: 0, lift: 0 });
     // A swap's replacement was vetted offline (card-slot-swaps.json: real games clearly ahead in that slot and the
-    // simulator agreeing), so it needs only the own-players bar (OWN_ITEM_SHARE), not the Recommended floor (Nico's card
-    // 2026-12-11, "Swap when real + sim agree": rarer same-slot items that clearly win take the card item's place).
+    // simulator agreeing) and needs the Recommended floor too (Nico's card 2026-12-11, "Raise the card swap minimum pick
+    // rate from 0.5% to 2%?": in archive games the swaps never saw, replacements under 2% lost to the card item).
     const swapPool = afterCore(row, single, full).filter((r) => !away.has(r.items[0] % 10000) && critOk(r.items[0]) && !grows(r)
-      && (single.find((s) => s.items[0] === r.items[0])?.pickRate ?? 0) >= OWN_ITEM_SHARE);
-    const picks = slotSwaps(realFullPicks(row, full, single, slotsLate ?? undefined, isBoots, 6, lateFits, need) ?? fullPicks(row, slotsLate ?? undefined, later.filter((r) => !grows(r))), swapPool, id, buildOrder(row));
+      && (single.find((s) => s.items[0] === r.items[0])?.pickRate ?? 0) >= RECOMMENDED_MIN_PICK);
+    const picks = rolePairPicks(alias, slotSwaps(realFullPicks(row, full, single, slotsLate ?? undefined, isBoots, 6, lateFits, need) ?? fullPicks(row, slotsLate ?? undefined, later.filter((r) => !grows(r))), swapPool, id, buildOrder(row)), pool.filter((r) => !grows(r)), buildOrder(row), slotsLate ?? undefined);
     // Never two items of one game limit group (lib/item-limits.ts), against the core or an earlier pick.
     const kept = withoutClashes(picks.map((r) => r.items[0]), buildOrder(row));
     // past the cap: items that clearly beat the champion's average are still options (not part of the six above)
@@ -983,7 +1011,10 @@ export function championPage(alias: string): ChampionPage | null {
     const later = (real.later ?? []).filter(fitsSwap);
     const slots = real.slots?.map((x) => ({ ...x, items: x.items.filter(fitsSwap) }));
     popular = real;
-    return { ...real, items, rest: restOfBuild(items, c0.boots, full, isBoots), later, ...(slots ? { slots } : {}) };
+    // rolePairs against the swapped core too: a swap can bring in a core item that fills a pick's role (Jhin's Endless
+    // Hunger core swap with an Edge of Night pick; the app's engine checks the whole path the same way)
+    const fullPaired = real.full ? rolePairPicks(alias, real.full, later, items) : real.full;
+    return { ...real, items, rest: restOfBuild(items, c0.boots, full, isBoots), later, ...(slots ? { slots } : {}), ...(fullPaired ? { full: fullPaired } : {}) };
   });
   // Recommended (Nico 2026-12-04: "balance play rate with win rate, so if Collector is popular but not good show
   // alternatives like Yun Tal first"; "default page should be deep recommended"): the champion page's card leads with

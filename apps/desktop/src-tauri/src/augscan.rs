@@ -22,8 +22,12 @@ pub struct Line {
 }
 
 /// Augment names for matching, from /data/augment-picks.json ("augments": {id: [name, rarity]}).
+/// Pentakill's Empower cards (client ids 3170-3173) aren't in that list: their titles are the band words alone
+/// (NicoPC captures 2026-12-11, saved as unread "partial" screens at levels 3 and 18).
+const EMPOWER_CARDS: [(i64, &str); 4] = [(3170, "heavy"), (3171, "power"), (3172, "thrash"), (3173, "doom")];
+
 pub fn names_from(picks: &Value) -> Vec<(i64, String)> {
-    picks
+    let mut names: Vec<(i64, String)> = picks
         .get("augments")
         .and_then(Value::as_object)
         .map(|o| {
@@ -32,7 +36,31 @@ pub fn names_from(picks: &Value) -> Vec<(i64, String)> {
                 .filter(|(_, n): &(i64, String)| n.len() >= 3)
                 .collect()
         })
-        .unwrap_or_default()
+        .unwrap_or_default();
+    if !names.is_empty() {
+        for (id, n) in EMPOWER_CARDS {
+            if !names.iter().any(|(i, _)| *i == id) {
+                names.push((id, n.to_string()));
+            }
+        }
+    }
+    names
+}
+
+/// Every other Mayhem augment's name (deeparam.com/data/game-names.json), so a card with no stats yet is still read as a
+/// card (NicoPC 2026-12-11, Akali 5696533409: King Me, 1337, was read but never matched, so round 3 had two cards).
+/// Mayhem ids only (1000 and up), and never a name the scored list already has.
+pub fn add_unscored(names: &mut Vec<(i64, String)>, all: &Value) {
+    let Some(o) = all.get("augments").and_then(Value::as_object) else { return };
+    let mut extra: Vec<(i64, String)> = o
+        .iter()
+        .filter_map(|(id, v)| Some((id.parse::<i64>().ok()?, norm(v.as_str()?))))
+        .filter(|(id, n)| *id >= 1000 && n.len() >= 3 && n.chars().any(char::is_alphabetic))
+        .filter(|(id, n)| !names.iter().any(|(i, m)| i == id || m == n))
+        .collect();
+    extra.sort();
+    extra.dedup_by(|a, b| a.1 == b.1);
+    names.extend(extra);
 }
 
 /// Lower case letters and digits only, so "Can't Touch This" and an OCR'd "Can’t Touch This" compare equal.
@@ -847,6 +875,13 @@ mod tests {
     }
 
     #[test]
+    fn pentakill_empower_cards_read_as_their_ids() {
+        // NicoPC 2026-12-11: Empower screens at levels 3 and 18 were saved unread ("partial")
+        let lines = [line("HEAVY", 600.0, 450.0), line("POWER", 900.0, 450.0), line("THRASH", 1200.0, 450.0)];
+        assert_eq!(match_offer(&lines, &names()), vec![3170, 3171, 3172]);
+    }
+
+    #[test]
     fn a_heartsteel_sticker_line_goes_to_its_card() {
         // NicoPC 2026-12-11 (game 5695235303): "Sett: 30 Health per Level" under Mystic Punch, the third card
         let cards = [(1011, 590.0), (1022, 990.0), (1101, 1390.0)];
@@ -854,6 +889,20 @@ mod tests {
             [line("Sett: 30 Health per Level", 1300.0, 700.0), line("QUEST: Possess Sunfire Aegis", 500.0, 680.0)];
         assert_eq!(stickers(&lines, &cards), vec![(1101, "Sett")]);
         assert!(stickers(&[line("Settle: nothing", 1300.0, 700.0)], &cards).is_empty());
+    }
+
+    #[test]
+    fn augments_with_no_stats_still_read_as_cards() {
+        // NicoPC 2026-12-11 (Akali 5696533409): King Me was on screen, read right, and left out of the offer
+        let mut n = names();
+        let all = serde_json::json!({"augments": {"1337": "King Me", "37": "King Me", "9": "Buff Buddies", "1100": "Ethereal Weapon", "1424": "???"}});
+        add_unscored(&mut n, &all);
+        assert!(n.contains(&(1337, "kingme".into())));
+        assert!(!n.iter().any(|(i, _)| *i == 9 || *i == 37 || *i == 1424));
+        assert_eq!(n.iter().filter(|(_, m)| m == "etherealweapon").count(), 1);
+        let lines =
+            [line("King Me", 550.0, 484.0), line("Ethereal Weapon", 960.0, 484.0), line("Mystic Punch", 1370.0, 484.0)];
+        assert_eq!(match_offer(&lines, &n), vec![1337, 1100, 1101]);
     }
 
     fn line(text: &str, x: f64, y: f64) -> Line {

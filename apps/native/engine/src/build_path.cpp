@@ -125,6 +125,89 @@ const char* measured_switch(double id) { return id == 1029 ? "onhit" : nullptr; 
 bool is_sustain_item(double id) { return SUSTAIN_ITEMS.has(id); }
 /** CC_ITEMS.has(id) (which rule a kit swap credits, plan.cpp). */
 bool is_cc_item(double id) { return CC_ITEMS.has(id); }
+bool is_shield_item(double id) { return SHIELD_ITEMS.has(id); }
+
+/** TS defensiveBuild: -1 with no finished legendary, else 1 when at least half of them carry no damage kind. */
+int defensive_build(const std::vector<double>& items, const Val& k) {
+  NumSet boots;
+  for (const auto& b : arr_or_empty(k.get("boots")).items()) boots.add(b.num());
+  double legs = 0, def = 0;
+  for (double x : items) {
+    const double i = owned_id(x);
+    if (js::coalesce(k.get("recipes").get(i).get(1), Val(0)).num() < 2000 || boots.has(base(i))) continue;
+    legs++;
+    bool dmg = false;
+    for (const auto& t : tags_of(k, base(i)).items())
+      if (t.is_str() && (t.str() == "ad" || t.str() == "ap" || t.str() == "as" || t.str() == "crit")) { dmg = true; break; }
+    if (!dmg) def++;
+  }
+  if (legs == 0) return -1;
+  return def * 2 >= legs ? 1 : 0;
+}
+
+/** TS attackerCount: enemies whose finished legendaries are mostly attack speed or crit; class (Marksman) before one. */
+double attacker_count(const Val& enemies, const Val& k, const Val& fit) {
+  const Val champs = fit.truthy() ? fit.get("champions") : Val();
+  NumSet boots;
+  if (k.truthy()) for (const auto& b : arr_or_empty(k.get("boots")).items()) boots.add(b.num());
+  double n = 0;
+  for (const auto& e : enemies.items()) {
+    double legs = 0, atk = 0;
+    if (k.truthy())
+      for (const auto& x : arr_or_empty(e.get("items")).items()) {
+        const double i = owned_id(x.num());
+        if (js::coalesce(k.get("recipes").get(i).get(1), Val(0)).num() < 2000 || boots.has(base(i))) continue;
+        legs++;
+        for (const auto& t : tags_of(k, base(i)).items())
+          if (t.is_str() && (t.str() == "as" || t.str() == "crit")) { atk++; break; }
+      }
+    bool hit;
+    if (legs == 0) {
+      hit = false;
+      if (champs.truthy())
+        for (const auto& a : arr_or_empty(champs.get(key_in_or(champs, js::to_string(e.get("champ")))).get(1)).items())
+          if (a.is_str() && a.str() == "Marksman") { hit = true; break; }
+    } else hit = atk * 2 > legs;
+    if (hit) n++;
+  }
+  return n;
+}
+
+/** TS frontCount: enemy frontliners by what they built; class (Warden/Vanguard/Juggernaut) before a legendary. */
+double front_count(const Val& enemies, const Val& k, const Val& fit) {
+  const Val champs = fit.get("champions");
+  double n = 0;
+  for (const auto& e : enemies.items()) {
+    std::vector<double> its;
+    for (const auto& i : arr_or_empty(e.get("items")).items()) its.push_back(i.num());
+    const int d = k.truthy() ? defensive_build(its, k) : -1;
+    bool hit = d == 1;
+    if (d == -1)
+      for (const auto& a : arr_or_empty(champs.get(key_in_or(champs, js::to_string(e.get("champ")))).get(1)).items())
+        if (a.is_str() && TANKY.has(a.str())) { hit = true; break; }
+    if (hit) n++;
+  }
+  return n;
+}
+
+/** TS ccCount: enemies whose champion is at or above cc-profile.json's cut; one missing from it counts by class
+ *  (Catcher/Vanguard). */
+template <class Arch>
+double cc_count(const Val& enemies, Arch arch) {
+  const Val& cp = data("cc-profile");
+  const Val champs = cp.get("champions");
+  const double cut = cp.get("cut").num();
+  double n = 0;
+  for (const auto& e : enemies.items()) {
+    const std::string c = js::to_string(e.get("champ"));
+    const Val v = champs.get(key_in_or(champs, c));
+    bool hit = false;
+    if (v.is_undef()) { for (const auto& a : arch(e).items()) if (a.is_str() && CATCH.has(a.str())) { hit = true; break; } }
+    else hit = v.num() >= cut;
+    if (hit) n++;
+  }
+  return n;
+}
 
 /** TS healerCount: enemies with a sustain item, or (kitHealers) a champion at or above heal-profile.json's cut. */
 double healer_count(const Val& enemies) {
@@ -210,6 +293,7 @@ Val triggers(const Val& k, const Val& fit, const Val& enemies, const Val& allies
   };
   auto arch_has = [&](const Val& e, std::string_view s) { return has_str(arch(e), s); };
   double tanky = 0, crit = 0, healers = 0, shielders = 0, marksmen = 0;
+  const double cc = cc_count(Val(list), arch);
   for (const auto& e : list) {
     bool t = false;
     for (const auto& a : arch(e).items()) if (a.is_str() && TANKY.has(a.str())) { t = true; break; }
@@ -229,7 +313,7 @@ Val triggers(const Val& k, const Val& fit, const Val& enemies, const Val& allies
   // 2026-11-30); kitHealers adds champions that heal a lot, measured from the archive (heal-profile.json)
   for (const auto& e : list) if (owns(e, SUSTAIN_ITEMS)) healers += 1;
   for (const auto& e : list) if (arch_has(e, "Enchanter") || owns(e, SHIELD_ITEMS)) shielders += 1;
-  for (const auto& e : list) if (arch_has(e, "Marksman")) marksmen += 1;
+  marksmen = attacker_count(Val(list), k, fit);
   const Val magic_v = enemy_magic(k, Val(list));
   const bool has_magic = !magic_v.is_null();
   const double magic = has_magic ? magic_v.num() : 0;
@@ -250,9 +334,10 @@ Val triggers(const Val& k, const Val& fit, const Val& enemies, const Val& allies
   const std::string shield_aug = big.size() ? "Enemy " + js::join(big, " and ") + ": Shield Reaver cuts the shield." : "";
   Val proven = Val::obj({
       {"Vs magic damage", has_magic && magic >= 0.65 ? "Enemy damage is about " + pct(magic) + " magic." : ""},
-      // Armor cut the share of physical damage taken vs 2+ marksmen (-7 ± 3 pts, placebo -2 ± 1).
-      {"Vs auto attacks", marksmen >= 2 ? n(marksmen, "are marksmen") : ""},
-      {"Vs heavy crowd control", rule("ccCounters") && count(CATCH) >= 3 ? n(count(CATCH), "lock you down") : ""},
+      // Armor cut the share of physical damage taken vs 2+ marksmen (-7 ± 3 pts, placebo -2 ± 1), and as much vs 2+ enemies
+      // counted by their attack-speed/crit builds (attackerCount, 2026-12-11).
+      {"Vs auto attacks", marksmen >= 2 ? n(marksmen, "fight with auto attacks") : ""},
+      {"Vs heavy crowd control", rule("ccCounters") && cc >= 3 ? n(cc, "lock you down") : ""},
   });
   if (!shield_aug.empty()) proven.set("Vs shields", shield_aug);
   // shieldReaver: 2+ enemies who shield light it too (the count alone stays dormant under countTriggers)
@@ -283,7 +368,7 @@ Val triggers(const Val& k, const Val& fit, const Val& enemies, const Val& allies
   out.set("Vs mixed damage", has_magic && magic > 0.4 && magic < 0.6 ? "Enemy damage is mixed." : "");
   out.set("Vs crit carries", crit >= 1 ? n(crit, "build crit") : "");
   out.set("Vs shields", !shield_aug.empty() ? shield_aug : (shielders >= 2 ? n(shielders, "shield themselves or allies") : ""));
-  out.set("Vs heavy crowd control", count(CATCH) >= 3 ? n(count(CATCH), "lock you down") : "");
+  out.set("Vs heavy crowd control", cc >= 3 ? n(cc, "lock you down") : "");
   return out;
 }
 
@@ -476,6 +561,15 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
         }
     }
   }
+  // enemyAnswers: the champion's own rare answer to this game's enemy team joins the options (TS rule text)
+  const Val answers = arr_or_empty(rule("enemyAnswers") ? data("enemy-answers").get("champions").get(champ_key(js::to_string(js::coalesce(champ.get("id"), Val(""))))) : Val());
+  for (const auto& a : answers.items()) {
+    const double id = a.get(0).num();
+    if (!t.get(js::to_string(a.get(1))).truthy() || !recipes.get(id).truthy() || skip.has(id)) continue;
+    bool known = false;
+    for (const auto& it : own_extra()) if (plain(it) && item_id(it.get("icon")) == id) { known = true; break; }
+    if (!known) extra.push_back(Val::obj({{"name", recipes.get(id).get(0)}, {"icon", prefix + js::num_str(220000 + id) + ".png"}, {"when", a.get(1)}}));
+  }
   js::Arr list;
   for (const auto& it : own_extra()) if (!skip.has(item_id(it.get("icon")))) list.push_back(it);
   if (list.empty()) return Val::arr();
@@ -510,7 +604,12 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
     const bool reaver = !cc && rule("shieldReaver") && js::strict_eq(it.get("when"), Val("Vs shields")) && t.get("Vs shields").truthy();
     // kitHealers: the champion's own anti-heal item against 2+ healers is a real swap
     const bool wounds = !cc && !reaver && rule("kitHealers") && js::strict_eq(it.get("when"), Val("Vs healing")) && t.get("Vs healing").truthy();
-    const bool kit = cc || reaver || wounds;
+    // enemyAnswers: the champion's rare answer to this game's enemy team is a real swap
+    Val answer;
+    if (!cc && !reaver && !wounds)
+      for (const auto& a : answers.items()) if (a.get(0).num() == id && t.get(js::to_string(a.get(1))).truthy()) { answer = a; break; }
+    if (answer.truthy()) why = t.get(js::to_string(answer.get(1)));
+    const bool kit = cc || reaver || wounds || answer.truthy();
     if (rule("provenCounters")) {
       for (const auto& p : PROVEN()) {
         const bool fits_item = p.armor ? armor(id) : includes(p.items, id);
@@ -522,6 +621,7 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
     o.set("why", why);
     o.set("proven", proven);
     o.set("kit", kit);
+    if (answer.truthy()) o.set("answer", true);
     out.push_back(o);
   }
   // Best item first in each group; entries without a DeepScore keep their place after the scored ones.

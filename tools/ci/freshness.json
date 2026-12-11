@@ -12,7 +12,8 @@
     {"file": "fight-sim-check.yml", "name": "Fight simulator check (nightly)", "max_hours": 54},
     {"file": "simulator-accuracy.yml", "name": "Simulator accuracy (weekly)", "max_hours": 200},
     {"file": "patch-rehearsal.yml", "name": "Patch-day rehearsal (weekly)", "max_hours": 200},
-    {"file": "patch-day.yml", "name": "Patch day", "latest_must_pass": true, "grace_hours": 12}
+    {"file": "patch-day.yml", "name": "Patch day", "latest_must_pass": true, "grace_hours": 12},
+    {"file": "app-live-check.yml", "name": "App check (app screens and buttons on the live site)", "branch": "main", "max_hours": 30, "latest_must_pass": true, "grace_hours": 6}
   ],
   "checks": ["live_patch", "app_data"]
 }

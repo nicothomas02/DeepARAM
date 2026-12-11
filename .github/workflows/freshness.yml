@@ -12,7 +12,7 @@ on:
     branches: [main]
   workflow_run:
     workflows: ["Tests", "Deploy watch", "Uptime", "Mayhem stats", "Patch day", "Practice game self-play",
-                "Fight simulator check", "Simulator accuracy", "Patch-day rehearsal", "Tests after data pushes"]
+                "Fight simulator check", "Simulator accuracy", "Patch-day rehearsal", "Tests after data pushes", "App check"]
     types: [completed]
     branches: [main]
   repository_dispatch:
