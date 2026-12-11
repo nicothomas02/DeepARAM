@@ -127,10 +127,3 @@ def test_rod_of_ages_stacks_with_game_time(run_sim):
     assert ap[6] == pytest.approx(45)          # minute 4: no stacks yet
     assert ap[9] == pytest.approx(45 + 3 * 4)  # minute 7: 3 minutes held = 4 stacks
     assert ap[13] == pytest.approx(45 + 30) and ap[18] == pytest.approx(45 + 30)  # full at 10
-
-
-def test_ryze_arcane_mastery_mana_from_ap(run_json):
-    # Arcane Mastery (wiki): maximum mana +10% per 100 AP. Sorcerer's + Rabadon's: 169 AP, 1490 mana -> 1490 x 1.169.
-    plain = run_json("mayhem_sim", ["--champ", "Ryze", "--items", "sorcerers", "--sheet"])["sheet"]
-    deathcap = run_json("mayhem_sim", ["--champ", "Ryze", "--items", "sorcerers,rabadons", "--sheet"])["sheet"]
-    assert abs(deathcap["resourceMax"] - plain["resourceMax"] * (1 + 0.001 * deathcap["abilityPower"])) < 2

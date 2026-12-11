@@ -2158,20 +2158,6 @@ private:
             }
             manaRegen_ = (ch_.manaRegen + ch_.manaRegenG * g) * (1.0 + get(stats, "mana_regen") + rules_.resourceRegenBonus) +
                          rules_.abyssManaRegen * maxMana_;
-            // Ryze's Arcane Mastery (wiki): maximum mana +max_mana_per_ap per AP (10% per 100 AP), counted as bonus mana.
-            // It feeds Awe (Archangel's/Seraph's bonus mana as AP) and back, so the pair is run to its fixed point.
-            // Riftmaker's health-to-AP and Winter's mana-to-health loops are not followed.
-            if (FX("max_mana_per_ap") > 0) {
-                const double m0 = maxMana_, ap0 = ap_;
-                double extra = 0, apAdd = 0;
-                for (int it = 0; it < 30; ++it) {
-                    extra = m0 * FX("max_mana_per_ap") * (ap0 + apAdd);
-                    apAdd = FX("mana_to_ap") > 0 ? 0.0 : FX("awe_ap_bonus_mana") * extra * (1.0 + FX("ap_amp"));
-                }
-                maxMana_ += extra;
-                ap_ += apAdd;
-                manaRegen_ += rules_.abyssManaRegen * extra;
-            }
             bonusMana_ = std::max(0.0, maxMana_ - (ch_.mana + ch_.manaG * g));
         } else if (ch_.resource == 2) {
             maxMana_ = ch_.mana;
