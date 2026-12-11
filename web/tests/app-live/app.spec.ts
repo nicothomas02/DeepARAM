@@ -20,6 +20,8 @@ import { join } from "node:path";
 const UI = join(__dirname, "../../../apps/desktop/ui");
 const APP = "http://app.test";
 const LIVE = (process.env.LIVE_SITE ?? "https://deeparam.nico-ac-thomas.workers.dev").replace(/\/+$/, "");
+// the bot check (Turnstile) only accepts deeparam.com itself: on the workers.dev mirror it always errors
+const ON_MAIN_HOST = /^(www\.)?deeparam\.com$/.test(new URL(LIVE).hostname);
 
 type W = Record<string, (...a: unknown[]) => unknown> & { __deepNow: Record<string, { path?: number[]; next?: number }> };
 type Finding = { rule: string; level: string; text: string; where?: string };
@@ -254,8 +256,7 @@ test.describe("the desktop app on the live site", () => {
       });
       await page.setViewportSize({ width: 1360, height: 860 });
       const bad: string[] = [];
-      // the bot check only accepts deeparam.com: on the workers.dev mirror it always errors
-      page.on("pageerror", (e) => { if (!(/Turnstile/.test(e.message) && !LIVE.includes("deeparam.com"))) bad.push(`script error: ${e.message}`); });
+      page.on("pageerror", (e) => { if (ON_MAIN_HOST || !/Turnstile/.test(e.message)) bad.push(`script error: ${e.message}`); });
       const onRes = (r: import("@playwright/test").Response) => { if (r.status() >= 400 && r.request().resourceType() === "image") bad.push(`picture ${r.status()}: ${new URL(r.url()).pathname}`); };
       page.on("response", onRes);
       await page.goto(LIVE + path, { waitUntil: "load" });
