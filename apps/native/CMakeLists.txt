@@ -105,6 +105,10 @@ add_test(NAME sim_review COMMAND sim_review_test)
 add_subdirectory(readers)
 
 if(WIN32)
+  # The app logo (transparent background, Nico 2026-12-09) on both exes: Explorer, the taskbar, Alt+Tab and
+  # Task Manager. Same .ico as the Tauri app (apps/desktop/src-tauri/icons, made from apps/desktop/app-icon.png).
+  set(DEEPARAM_ICON_RC ${CMAKE_CURRENT_BINARY_DIR}/deeparam-icon.rc)
+  file(WRITE ${DEEPARAM_ICON_RC} "1 ICON \"${CMAKE_CURRENT_SOURCE_DIR}/../desktop/src-tauri/icons/icon.ico\"\n")
   add_subdirectory(overlay)
   add_subdirectory(app)
 endif()
