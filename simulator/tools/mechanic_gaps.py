@@ -46,6 +46,8 @@ from real_builds import load  # noqa: E402
 
 MIN_N, MIN_CHAMPS, MIN_SOURCES, Z, BOOT = 12, 4, 2, 3.0, 300
 STATS = ("damage", "magic", "true", "taken", "mitigated", "healing", "cc", "deaths")
+SPELLS = {1: "Cleanse", 3: "Exhaust", 4: "Flash", 6: "Ghost", 7: "Heal", 13: "Clarity", 14: "Ignite", 21: "Barrier",
+          32: "Mark", 2201: "Flee", 2202: "Flash"}
 PLAIN = {"damage": "damage to champions", "magic": "magic share of own damage", "true": "true share of own damage",
          "taken": "damage taken", "mitigated": "damage mitigated", "healing": "healing", "cc": "crowd control time",
          "deaths": "deaths"}
@@ -82,7 +84,8 @@ def to_exports(games):
             real[(gid, cid)] = {"side": p["teamId"], "taken": s.get("totalDamageTaken") or 0,
                                 "mitigated": s.get("damageSelfMitigated") or 0, "healing": s.get("totalHeal") or 0,
                                 "cc": s.get("timeCCingOthers") or 0, "deaths": s.get("deaths") or 0,
-                                "augs": [s[f"playerAugment{i}"] for i in range(1, 7) if s.get(f"playerAugment{i}")]}
+                                "augs": [s[f"playerAugment{i}"] for i in range(1, 7) if s.get(f"playerAugment{i}")],
+                                "spells": [x for x in (p.get("spell1Id"), p.get("spell2Id")) if x]}
     return players, damage, real
 
 
@@ -124,6 +127,8 @@ def features(p, champ_info, items_data, aug_data, aug_by_id, real):
     f.append(("range:ranged" if info.get("ranged") else "range:melee", "kit"))
     for t in info.get("tags") or []:
         f.append((f"tag:{t}", "kit"))
+    for sp in real[p["key"]].get("spells") or []:  # summoner spells: the simulator models Mark only
+        f.append((f"spell:{SPELLS.get(sp, sp)}", "held"))
     fx = set()
     for k in p["items"]:
         f.append((f"item:{k}", "held"))
@@ -207,10 +212,10 @@ def analyse(players, champ_info, items_data, aug_data, aug_by_id, real, seed=1):
 
 def describe(stat, r):
     who = r["feature"].split(":", 1)
-    kind = {"champion": "", "role": "role ", "range": "", "tag": "class ", "item": "holders of ", "augment": "holders of ",
+    kind = {"spell": "players taking ", "champion": "", "role": "role ", "range": "", "tag": "class ", "item": "holders of ", "augment": "holders of ",
             "fx": "every item/augment with sim effect "}[who[0]]
     side = "more" if r["effect"] > 0 else "less"
-    vs = " than the sim gives them (vs other players of the same champions)" if who[0] in ("item", "augment", "fx") else " than the sim gives them"
+    vs = " than the sim gives them (vs other players of the same champions)" if who[0] in ("item", "augment", "fx", "spell") else " than the sim gives them"
     return (f"{kind}{who[1]}: real {PLAIN[stat]} share {abs(r['effect']):.1f} pts {side}{vs}; "
             f"{r['players']} players, {r['champions']} champions, z {r['z']}, halves {r['halves'][0]:+.1f}/{r['halves'][1]:+.1f}")
 
@@ -267,7 +272,7 @@ def main():
                  + ", ".join(f"{PLAIN[k]} {v:+.1f}" for k, v in base.items()), "",
                  f"**New this run: {sum(1 for _, r in flat if r['new'])}** of {len(flat)} suspects.", ""]
         sections = (("Mechanics (an effect shared by several items/augments)", ("fx",)),
-                    ("Items and augments", ("item", "augment")),
+                    ("Items, augments and summoner spells", ("item", "augment", "spell")),
                     ("Champion kits", ("champion",)),
                     ("Classes", ("role", "range", "tag")))
         for title, kinds in sections:
