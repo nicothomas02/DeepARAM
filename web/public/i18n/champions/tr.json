@@ -453,7 +453,7 @@
  "Best matchups: the 5% of enemy teams that suit the build most.": "En iyi eşleşmeler: dizilime en çok uyan %5'lik rakip takımlar.",
  "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "{1} ek vuruşlarıyla isabet etkilerini uygular, yani {2} daha sık tetiklenir.",
  "{1}'s Move Speed feeds {2}'s bonus.": "{1} hareket hızıyla {2} bonusunu besler.",
- "Combo": "Kombo",
+ "Hybrid": "Hibrit",
  "Only": "Sadece",
  "Built around": "Şunun etrafında",
  "Average with only this augment of the pair": "Çiftten yalnızca bu güçlendirmeyle ortalama",
@@ -488,5 +488,9 @@
  "Allied mages": "Müttefik büyücüler",
  "{n}×+ as likely": "{n}×+ daha olası",
  "New augment: no games with it on this champion yet, so its DeepScore is projected.": "Yeni güçlendirme: bu şampiyonla henüz oyunu yok, bu yüzden DeepScore'u tahminidir.",
- "New augment: no games with it on this champion yet, and no projection.": "Yeni güçlendirme: bu şampiyonla henüz oyunu yok ve tahmini de yok."
+ "New augment: no games with it on this champion yet, and no projection.": "Yeni güçlendirme: bu şampiyonla henüz oyunu yok ve tahmini de yok.",
+ "Relies on both augments": "İki güçlendirmeye de dayanır",
+ "Relies on one of these augments": "Bu güçlendirmelerden birine dayanır",
+ "Item options by slot": "Sıraya göre eşya seçenekleri",
+ "Few games: the buying order comes from {n} buys of this slot.": "Az oyun: satın alma sırası bu sıradaki {n} satın almadan geliyor."
 }

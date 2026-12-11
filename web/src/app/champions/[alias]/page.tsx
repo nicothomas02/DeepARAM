@@ -66,13 +66,18 @@ import {
   Row,
   signed,
   SkillCells,
+  SlotChip,
   tone,
 } from "@/components/champion/Ranked";
+import SlotPicker from "@/components/champion/SlotPicker";
+import { slotOptions } from "@/lib/slot-options";
+import type { SlotCounts } from "@/lib/card-score";
+import { readRepoJson } from "@/lib/repo-data";
 import ShowMore from "@/components/champion/ShowMore";
 import { LazyItems, LazyMates } from "@/components/champion/LazyLists";
 import { MATES_FIRST } from "@/lib/champion-lists";
 import SimTag from "@/components/champion/SimTag";
-import { championPlaystyles, CUE_LABEL, signedPct, VERDICT_LABEL, type FunStyle } from "@/lib/fun-builds";
+import { CUE_LABEL, signedPct, VERDICT_LABEL, type FunStyle } from "@/lib/fun-builds";
 import Quests from "@/components/champion/Quests";
 import AugmentTable from "@/components/champion/AugmentTable";
 import SectionRail from "@/components/champion/SectionRail";
@@ -87,7 +92,7 @@ import {
   fillSpells,
   type SpellRow,
 } from "@/lib/fill";
-import { itemRecipe, itemTier, rewardItems } from "@/lib/items";
+import { itemClasses, itemRecipe, itemTier, rewardItems } from "@/lib/items";
 import { championAugmentStages, championEstimates } from "@/lib/estimates";
 import { augmentTiers } from "@/lib/augment-tiers";
 import { augmentScores, byScore, offeredAlone, rankedAugments } from "@/lib/champion-augments";
@@ -117,6 +122,8 @@ import { damageTypes } from "@/lib/damage-types";
 import { augmentSynergy } from "@/lib/augment-synergy";
 import { DRIVER_LABEL, itemDrivers, rareWinner, timesPart, type Driver } from "@/lib/item-drivers";
 import DriverIcon from "@/components/champion/DriverIcon";
+import { projectedTabs } from "@/lib/tab-labels";
+import { nicheNeeds, projectedNeeds, type TabNeeds } from "@/lib/tab-augments";
 
 const AUG_NAMES = augmentNames as Record<string, string>;
 /** A situational pick from another build tab, for the card's folded "From other styles" row. */
@@ -373,6 +380,9 @@ export default async function ChampionPage({
   if (!c || !p) notFound();
   const all = champList();
   const info = p.itemInfo;
+  // Purchase order per legendary slot (data/estimates/item_slots.json), for the Full build's slot picker.
+  const slotCounts = readRepoJson<{ champions: Record<string, SlotCounts> }>("data/estimates/item_slots.json")?.champions[String((championIds as Record<string, number>)[alias] ?? -1)];
+  const slotRows = new Map(p.items.map((r) => [r.items[0], r] as const));
   // An item's icon alone, for the icon-only tiles (the situational grid); the tile's tip names it.
   const itemImg = (id: number) => (info[id]?.icon ? <img className="cp-icon" src={info[id].icon} alt="" width={36} height={36} loading="lazy" /> : null);
   // Why players buy a situational item (lib/item-drivers.ts, Nico 2026-12-06): the held augments (from this
@@ -502,6 +512,31 @@ export default async function ChampionPage({
           pathList
         )}
         </div>
+        {/* Items by buying slot (Nico 2026-12-11): All is the path above; a slot lists what players buy there, by
+            DeepScore or by how many buy it there (lib/slot-options.ts). */}
+        <SlotPicker
+          slots={slotOptions(
+            [...new Set([...(lead !== undefined ? [lead] : []), ...cardBuyOrder(buildOrder(core), (i) => i === core.boots), ...(core.full ?? []).map((r) => r.items[0])])].filter((i) => i !== core.boots && itemTier(i) !== "boots"),
+            p.items,
+            slotCounts,
+            itemClasses,
+          ).map((v) => {
+            const list = (l: typeof v.deep) => (
+              <ol className="cp-slot-opts">
+                {l.map((o) => {
+                  const r = slotRows.get(o.id) ?? { items: [o.id], winRate: NaN, pickRate: NaN, lift: 0 };
+                  return <SlotChip key={o.id} r={r} info={info} inBuild={o.inPath} />;
+                })}
+              </ol>
+            );
+            return {
+              slot: v.slot,
+              deep: list(v.deep),
+              popular: list(v.popular),
+              mark: v.thin ? <Mark kind="estimated" parts={[{ t: "Estimated", ns: "common" }, { t: "Few games: the buying order comes from {n} buys of this slot.", v: { n: v.buys } }]} /> : undefined,
+            };
+          })}
+        />
         <BuildWhy
           why={buildWhy(c.alias, cardBuyOrder([...buildOrder(core), ...(core.full ?? []).map((r) => r.items[0])], (i) => i === core.boots).filter((i) => i !== core.boots))}
           champion={c.name}
@@ -762,7 +797,7 @@ export default async function ChampionPage({
     ).flatMap((k) => (radar.get(k) ? [radar.get(k)!] : []));
   };
   const perf = perfOf(c.radar);
-  // The chance a game offers both augments of a pair (lib/pair-odds.ts), for Augment synergies and the Combo tabs.
+  // The chance a game offers both augments of a pair (lib/pair-odds.ts), for Augment synergies and the Hybrid tabs.
   const pairOdds = championPairOdds(c.alias);
   // A row holding an item only an augment hands out is tagged. (The Adjusted / Raw switch left 2026-11-24: no list held
   // such a row, and its expected win rates moved rows with thousands of games; the lists show the real numbers.)
@@ -904,10 +939,12 @@ export default async function ChampionPage({
   const mainScore = champScore(rec?.style ?? p.builds.find((b) => b.main)?.style ?? p.popularStyle);
   const popularOf = (x: ItemRow) => (rec && p.popular && x === p.core[0] ? p.popular : x);
   const multi = p.builds.length > 1;
+  // Two cores that buy the same items in the same order (the DeepBuild | Popular toggle shows only where they differ).
+  const samePath = (a: ItemRow, b: ItemRow) => pathOf(a).map((x) => x.id).join() === pathOf(b).map((x) => x.id).join();
   // A path of item ids laid onto its core row: lib/style-path.ts swapPath.
   type PathPlan = { core: ItemRow; situ: typeof p.situational; rush: number[]; swaps: typeof p.augmentSwaps; start: ItemRow | null; tab: number | null; sim?: number; projected?: boolean };
   // `main`: the tab the card opens on (Recommended's, else the first); `rec`: it holds the Recommended path.
-  type TabSpec = { key: string; label: string; style: string | null; score?: number; share?: number; marks: NonNullable<BuildTab["marks"]>; skill: typeof bestSkill; ownSkill: boolean; main: boolean; rec?: boolean; variant?: number; deep: PathPlan; popular: PathPlan | null; projected?: boolean; build: (typeof p.builds)[number] | null; unlocks?: { augment: number; sim: number }[] };
+  type TabSpec = { key: string; label: string; style: string | null; score?: number; share?: number; marks: NonNullable<BuildTab["marks"]>; skill: typeof bestSkill; ownSkill: boolean; main: boolean; rec?: boolean; variant?: number; deep: PathPlan; popular: PathPlan | null; projected?: boolean; build: (typeof p.builds)[number] | null; unlocks?: { augment: number; sim: number }[]; needs?: TabNeeds | null };
   const tabStyles = buildTabStyles(p);
   // A played variant's hover (data/estimates/played_variants.json): why it works, the simulator's numbers against the
   // same item on the usual build, and the item's real games on the champion in any build (not this exact path).
@@ -976,10 +1013,14 @@ export default async function ChampionPage({
           main: home,
           rec: isMain,
           deep,
-          // one build per tab (Nico 2026-12-06): its DeepBuild only, no Popular or Projected alternative
-          popular: null,
+          // DeepBuild | Popular (Nico 2026-12-11: "toggle between recommended and popular for each build tab"): where the
+          // tab's DeepBuild isn't what players build (the Recommended path, or the simulator's where real games agree),
+          // Popular shows the players' own path. Where both are the same path there's nothing to switch.
+          popular: (isMain || ship) && !samePath(deep.core, plain.core) ? plain : null,
           build: b,
           unlocks: b.niche ? unlocksFor(c.alias, b.style, b.triggers ?? []) : undefined,
+          // "!" on a tab whose style relies on certain augments (Nico 2026-12-07; lib/tab-augments.ts)
+          needs: b.niche && !isMain ? nicheNeeds(c.alias, style, b.style, b.triggers ?? []) : null,
         };
       })
     : bestCore
@@ -995,7 +1036,7 @@ export default async function ChampionPage({
             deep: rec
               ? { core: rec.core, situ: rec.situational, rush: rec.rush, swaps: rec.augmentSwaps, start: rec.start ?? bestStart, tab: null }
               : { core: popularOf(bestCore), situ: p.situational, rush: p.rush, swaps: p.augmentSwaps, start: bestStart, tab: null },
-            popular: null,
+            popular: rec && !samePath(rec.core, popularOf(bestCore)) ? { core: popularOf(bestCore), situ: p.situational, rush: p.rush, swaps: p.augmentSwaps, start: bestStart, tab: null } : null,
             build: null,
           },
         ]
@@ -1021,7 +1062,7 @@ export default async function ChampionPage({
   // A single build (no style of its own on the tab) stands for the style players build.
   const soleStyle = specs.length === 1 && !specs[0].style ? (rec?.style ?? p.popularStyle ?? null) : null;
   const covered = new Set<string>([...specs.flatMap((s) => (s.style ? [s.style] : [])), ...(soleStyle ? [soleStyle] : [])]);
-  const funTabs = specs.length ? championPlaystyles(c.alias).filter((f) => !covered.has(f.style)) : [];
+  const funTabs = specs.length ? projectedTabs(c.alias, covered, new Set(specs.map((s) => s.key))) : [];
   // The single build gets a name and its marks once projected tabs sit beside it.
   if (funTabs.length && specs.length === 1 && !specs[0].style) {
     const style = soleStyle;
@@ -1089,7 +1130,7 @@ export default async function ChampionPage({
           </div>
         </div>
         {f.combo && f.synergy != null && (
-          // Combo playstyle (research/augment-pairs): the pair it is built around, what the pair adds beyond the two
+          // Hybrid playstyle (research/augment-pairs): the pair it is built around, what the pair adds beyond the two
           // alone (simulated, scaled to what real games show), how often a game offers both, and the build with only one.
           <div className="cp-mini cp-fun-nums cp-fun-combo">
             <small>
@@ -1151,13 +1192,19 @@ export default async function ChampionPage({
     score: s.score,
     share: s.share,
     marks: s.marks,
+    needs: s.needs ?? undefined,
     panel: cardTiles(s.skill, planOf(s, s.deep), { ownSkill: s.ownSkill }),
+    // ?build=popular (the old Most popular tab) opens the card's own tab on Popular
+    popular: s.popular ? { key: s.main ? "popular" : undefined, panel: cardTiles(s.skill, planOf(s, s.popular), { ownSkill: s.ownSkill }) } : undefined,
   }));
   for (const f of funTabs)
     buildTabs.push({
       key: f.key,
-      label: f.combo ? "Combo" : (ARCH_LABEL[f.style] ?? f.style),
+      // the old "Combo" tab's links (?build=combo-<ids>) open its Hybrid tab
+      keys: f.combo ? [`combo-${f.combo.map((a) => a.id).join("-")}`] : undefined,
+      label: f.combo ? "Hybrid" : (ARCH_LABEL[f.style] ?? f.style),
       style: f.combo ? undefined : f.style,
+      needs: projectedNeeds(c.alias, f.style, f.augments.map((a) => a.id), f.combo?.map((a) => a.id)) ?? undefined,
       score: funScores[f.key],
       projected: true,
       marks: [

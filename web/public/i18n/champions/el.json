@@ -453,7 +453,7 @@
  "Best matchups: the 5% of enemy teams that suit the build most.": "Καλύτερες αναμετρήσεις: το 5% των αντίπαλων ομάδων που ταιριάζουν περισσότερο στο build.",
  "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "Τα επιπλέον χτυπήματα του {1} εφαρμόζουν τα εφέ κατά το χτύπημα, οπότε το {2} ενεργοποιείται πιο συχνά.",
  "{1}'s Move Speed feeds {2}'s bonus.": "Η ταχύτητα κίνησης του {1} τροφοδοτεί το μπόνους του {2}.",
- "Combo": "Συνδυασμός",
+ "Hybrid": "Υβριδικό",
  "Only": "Μόνο",
  "Built around": "Χτισμένο γύρω από",
  "Average with only this augment of the pair": "Μέσος όρος μόνο με αυτό το augment του ζεύγους",
@@ -488,5 +488,9 @@
  "Allied mages": "Σύμμαχοι μάγοι",
  "{n}×+ as likely": "{n}×+ πιο πιθανό",
  "New augment: no games with it on this champion yet, so its DeepScore is projected.": "Νέα ενίσχυση: δεν υπάρχουν ακόμη παιχνίδια με αυτή σε αυτόν τον champion, οπότε το DeepScore της είναι προβλεπόμενο.",
- "New augment: no games with it on this champion yet, and no projection.": "Νέα ενίσχυση: δεν υπάρχουν ακόμη παιχνίδια με αυτή σε αυτόν τον champion και καμία πρόβλεψη."
+ "New augment: no games with it on this champion yet, and no projection.": "Νέα ενίσχυση: δεν υπάρχουν ακόμη παιχνίδια με αυτή σε αυτόν τον champion και καμία πρόβλεψη.",
+ "Relies on both augments": "Βασίζεται και στις δύο βελτιώσεις",
+ "Relies on one of these augments": "Βασίζεται σε μία από αυτές τις βελτιώσεις",
+ "Item options by slot": "Επιλογές αντικειμένων ανά θέση",
+ "Few games: the buying order comes from {n} buys of this slot.": "Λίγα παιχνίδια: η σειρά αγοράς προέρχεται από {n} αγορές σε αυτή τη θέση."
 }

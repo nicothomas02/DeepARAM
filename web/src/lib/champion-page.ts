@@ -27,7 +27,7 @@ import {
   itemParts,
   itemRecipe,
   itemRoles,
-  styleRoles,
+  labelRoles,
   itemDescription,
   itemSituation,
   itemTier,
@@ -450,6 +450,11 @@ export function pathStyle(items: number[], rolesOf: (id: number) => string[], pr
   // Kayle's on-hit path (Nashor's, Rageblade, Dusk and Dawn) and AP Vayne's (Dusk and Dawn, Nashor's, Gunblade) tie.
   const rank = (x: string) => (x === prefer ? -1 : PATH_STYLE_ORDER.indexOf(x));
   const best = [...n].filter(([, k]) => k >= 2).sort((x, y) => y[1] - x[1] || rank(x[0]) - rank(y[0]))[0];
+  // Every AP on-hit item (Nashor's, Dusk and Dawn, Gunblade) is on-hit too, so on-hit outnumbers AP on any AP on-hit
+  // path; AP is what sets such a path apart, so it is named AP while AP fits it (AP Vayne, Kayle). Only items whose
+  // damage stats are mostly ability power count toward AP (labelRoles), so an on-hit path with Wit's End and Guinsoo's
+  // stays on-hit.
+  if (best?.[0] === "onhit" && labelFits("ap", items, rolesOf)) return "ap";
   return best ? best[0] : null;
 }
 
@@ -875,7 +880,12 @@ export function championPage(alias: string): ChampionPage | null {
     const grows = (r: ItemRow) => STACKING.has(r.items[0] % 10000) && !need.includes(r.items[0]);
     const slotsLate = bySlot?.map((x) => ({ ...x, items: x.items.filter((r) => !grows(r)) }));
     const lateFits = (i: number) => fits(i) && !grows({ items: [i], winRate: 0, pickRate: 0, lift: 0 });
-    const picks = slotSwaps(realFullPicks(row, full, single, slotsLate ?? undefined, isBoots, 6, lateFits, need) ?? fullPicks(row, slotsLate ?? undefined, later.filter((r) => !grows(r))), pool.filter((r) => !grows(r)), id, buildOrder(row));
+    // A swap's replacement was vetted offline (card-slot-swaps.json: real games clearly ahead in that slot and the
+    // simulator agreeing), so it needs only the own-players bar (OWN_ITEM_SHARE), not the Recommended floor (Nico's card
+    // 2026-12-11, "Swap when real + sim agree": rarer same-slot items that clearly win take the card item's place).
+    const swapPool = afterCore(row, single, full).filter((r) => !away.has(r.items[0] % 10000) && critOk(r.items[0]) && !grows(r)
+      && (single.find((s) => s.items[0] === r.items[0])?.pickRate ?? 0) >= OWN_ITEM_SHARE);
+    const picks = slotSwaps(realFullPicks(row, full, single, slotsLate ?? undefined, isBoots, 6, lateFits, need) ?? fullPicks(row, slotsLate ?? undefined, later.filter((r) => !grows(r))), swapPool, id, buildOrder(row));
     // Never two items of one game limit group (lib/item-limits.ts), against the core or an earlier pick.
     const kept = withoutClashes(picks.map((r) => r.items[0]), buildOrder(row));
     // past the cap: items that clearly beat the champion's average are still options (not part of the six above)
@@ -1110,7 +1120,7 @@ export function championPage(alias: string): ChampionPage | null {
             : {};
           if (a === mainArch)
             return { style: a.style, share: buyShare(a), games: a.games, winRate: a.win_rate, deepScore: sc.deepScore ?? 50, main: true,
-              core: core[0], itemStyle: pathStyle(tabPath(core[0]), styleRoles, a.style), start: cardStart, situational: situationalItems(core[0], single, full, traits), augmentSwaps: swapsFor(core[0]), rush: rushParts(core[0].items[0], itemRecipe), augments: augs, skills: skillsFor(a.style) };
+              core: core[0], itemStyle: pathStyle(tabPath(core[0]), labelRoles, a.style), start: cardStart, situational: situationalItems(core[0], single, full, traits), augmentSwaps: swapsFor(core[0]), rush: rushParts(core[0].items[0], itemRecipe), augments: augs, skills: skillsFor(a.style) };
           // A style's items in the form you buy (Karma's enchanter core listed Diadem of Songs, which only Whispering Circlet
           // turns into; the main core already reads the bought form, card-score boughtForm).
           const coreIds = [...new Set((a.core ?? []).map(bought))];
@@ -1150,7 +1160,7 @@ export function championPage(alias: string): ChampionPage | null {
             core: c, itemStyle: null as string | null, start, situational: situationalItems(c, single, full, traits), augmentSwaps: swapsFor(c), rush: rushParts(c.items[0], itemRecipe), augments: augs, skills: skillsFor(a.base ?? a.style) };
         });
   // A style tab is named by the path it opens on (its DeepBuild: the simulator's path where real games agree).
-  for (const b of builds) if (!b.main) b.itemStyle = pathStyle(tabPath(tabDeepCore(alias, b)), styleRoles, b.base ?? b.style);
+  for (const b of builds) if (!b.main) b.itemStyle = pathStyle(tabPath(tabDeepCore(alias, b)), labelRoles, b.base ?? b.style);
   // AP Ashe follows AramHex's Archmage guide (Nico 2026-11-24): the haste route, from her AP build's own items.
   const apArch = id === ASHE ? archetypes.find((a) => a.style === "ap") : undefined;
   if (apArch) {
@@ -1226,13 +1236,13 @@ export function championPage(alias: string): ChampionPage | null {
     get recommended() {
       const r = recommendedOf();
       const value = r
-        ? { core: r, start: cardStarts.find(fits(r)) ?? null, situational: situationalItems(r, single, full, traits), rush: rushParts(r.items[0], itemRecipe), augmentSwaps: swapsFor(r), style: pathStyle(tabPath(r), styleRoles) }
+        ? { core: r, start: cardStarts.find(fits(r)) ?? null, situational: situationalItems(r, single, full, traits), rush: rushParts(r.items[0], itemRecipe), augmentSwaps: swapsFor(r), style: pathStyle(tabPath(r), labelRoles) }
         : null;
       Object.defineProperty(this, "recommended", { value, enumerable: true });
       return value;
     },
-    coreStyle: core[0] ? pathStyle(tabPath(core[0]), styleRoles) : null,
-    popularStyle: (popular ?? core[0]) ? pathStyle(tabPath(popular ?? core[0]), styleRoles) : null,
+    coreStyle: core[0] ? pathStyle(tabPath(core[0]), labelRoles) : null,
+    popularStyle: (popular ?? core[0]) ? pathStyle(tabPath(popular ?? core[0]), labelRoles) : null,
     swaps: upgradeSwaps(
       [...augments].sort((x, y) => y.pickRate - x.pickRate),
       [...(core[0]?.items ?? []), ...(core[0] ? sameStyle(single.filter((r) => r.tier === "legendary"), core[0].items, itemClasses) : []).map((r) => r.items[0])]

@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { foldName } from "@/lib/fold";
 import { closestPages } from "@/lib/search-rank";
-import { useNames, useT } from "./I18n";
-import type { SearchItem } from "./SearchPalette";
+import { T, useNames, useT } from "./I18n";
+import { useSearchKey, type SearchItem } from "./SearchPalette";
 
 // On the not-found page: the champions, augments and items whose names come closest to the last part of the
 // address, so a typo like /champions/ahrii or /items/infinty-edge is one tap from the right page.
@@ -44,4 +44,9 @@ export default function NotFoundSuggestions() {
       </ul>
     </div>
   );
+}
+
+/** The missing page's hint, with the search key as this keyboard labels it. */
+export function NotFoundHint() {
+  return <T v={{ key: useSearchKey() }}>{"It may have moved, or the link has a typo. Search with / or {key}, or try one of these."}</T>;
 }

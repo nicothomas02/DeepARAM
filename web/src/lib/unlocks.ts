@@ -23,3 +23,13 @@ export function unlocksFor(alias: string, style: string, triggers: number[]): { 
     })
     .sort((a, b) => b.sim - a.sim);
 }
+
+/** Whether the simulator has a niche or played style behind the champion's main build with no augment
+ *  (data/estimates/niche_sim.json `by["0"]`, else its `sim`); false when the style isn't projected. */
+export function behindAlone(alias: string, style: string): boolean {
+  cache ??= readRepoJson<NicheSim>("data/estimates/niche_sim.json")?.champions ?? {};
+  const row = cache[String((championIds as Record<string, number>)[alias])]?.[style];
+  if (!row) return false;
+  const alone = row.by["0"];
+  return (typeof alone === "number" ? alone : row.sim) < 0;
+}

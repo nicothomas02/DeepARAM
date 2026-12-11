@@ -1,6 +1,6 @@
 {
  "meta": {
-  "game_version": "16.23",
+  "game_version": "16.24",
   "notes": [
    "stats: the game's item bin on this patch (verified). effects: data/item_effects.json (passives; approx unless confidence says otherwise), with values the item bin holds (Mayhem's own override over base; regular ARAM's overrides don't apply) read from it."
   ]
@@ -2348,7 +2348,7 @@
    "stats": {
     "hp": 300,
     "armor": 50,
-    "ah": 15
+    "ah": 20
    },
    "effects": {
     "spellblade_base_ad": 1.5,
@@ -4066,9 +4066,9 @@
     "trig_on": 1,
     "trig_cd": 10,
     "trig_ad": 1.6,
-    "trig_own_hp": 0.06,
+    "trig_own_hp": 0.04,
     "trig_splash_ad": 1.6,
-    "trig_splash_own_hp": 0.1,
+    "trig_splash_own_hp": 0.07,
     "trig_radius": 450,
     "trig_type": 0,
     "trig_ranged": 0.5

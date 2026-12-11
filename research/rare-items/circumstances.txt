@@ -1,0 +1,591 @@
+zeri         Endless Hunger (51 Marksman holders; this champ 6, 2 wins) vs Bloodthirster (705; this champ 47, 25 wins) [top15]
+    augment Blunt Force: 10 holders vs 3.4 expected (x2.9, z 3.6)
+    augment Bouncing Bees: 3 holders vs 0.5 expected (x5.8, z 3.5)
+    augment Big Shot: 4 holders vs 0.9 expected (x4.6, z 3.3)
+    augment Soul Siphon: 11 holders vs 4.7 expected (x2.4, z 2.9)
+    augment Shrink Engine: 5 holders vs 1.6 expected (x3.0, z 2.6)
+zeri         Hexoptics C44 (161 Marksman holders; this champ 8, 3 wins) vs Yun Tal Wildarrows (455; this champ 45, 24 wins) [top15]
+    holders differ: enemy tanks -0.26 (z -3.3)
+    holders differ: game min +1.92 (z +4.5)
+    holders differ: buy slot +1.68 (z +12.3)
+zeri         Mercurial Scimitar (57 Marksman holders; this champ 9, 3 wins) vs Bloodthirster (705; this champ 47, 25 wins) [top15]
+    holders differ: buy slot +0.55 (z +4.3)
+    augment Leg Day: 3 holders vs 0.7 expected (x4.5, z 2.9)
+yunara       Hexoptics C44 (161 Marksman holders; this champ 6, 4 wins) vs Yun Tal Wildarrows (455; this champ 50, 28 wins) [top15]
+    holders differ: enemy tanks -0.26 (z -3.3)
+    holders differ: game min +1.92 (z +4.5)
+    holders differ: buy slot +1.68 (z +12.3)
+yunara       Terminus (235 Marksman holders; this champ 27, 14 wins) vs Lord Dominik's Regards (725; this champ 29, 17 wins) [top15]
+    holders differ: buy slot +0.42 (z +5.2)
+    win lead depends on enemy tanks: high minus low -15.7 +- 7.6 pts vs card item
+    augment 3176: 14 holders vs 7.1 expected (x2.0, z 2.6)
+    augment Vulnerability: 14 holders vs 7.2 expected (x1.9, z 2.5)
+yunara       Statikk Shiv (177 Marksman holders; this champ 9, 2 wins) vs Lord Dominik's Regards (725; this champ 29, 17 wins) [top15]
+    holders differ: enemy tanks -0.29 (z -4.3)
+    holders differ: buy slot -1.43 (z -11.8)
+    holders differ: team gold lead k -0.63 (z -3.3)
+gwen         Statikk Shiv (67 Fighter holders; this champ 0, 0 wins) vs Nashor's Tooth (132; this champ 74, 47 wins) [top15]
+    holders differ: buy slot -0.67 (z -3.9)
+    win lead depends on enemy tanks: high minus low +42.4 +- 14.9 pts vs card item
+    augment Tickle Monster: 3 holders vs 0.6 expected (x5.2, z 3.2)
+    augment Heavy Is The Crown: 5 holders vs 1.5 expected (x3.4, z 2.9)
+    augment Ethereal Weapon: 12 holders vs 5.7 expected (x2.1, z 2.6)
+aurora       Lich Bane (171 Mage holders; this champ 13, 3 wins) vs Shadowflame (1256; this champ 98, 49 wins) [top15]
+    holders differ: buy slot -0.44 (z -4.4)
+    augment Ethereal Weapon: 58 holders vs 10.8 expected (x5.4, z 14.3)
+    augment Upgrade Sheen: 17 holders vs 5.1 expected (x3.3, z 5.2)
+    augment The Boom and the Bass: 10 holders vs 3.7 expected (x2.7, z 3.3)
+    augment Purist - Caster: 13 holders vs 5.5 expected (x2.4, z 3.2)
+    augment Spell Split: 3 holders vs 0.7 expected (x4.5, z 2.8)
+aurora       Rite Of Ruin (73 Mage holders; this champ 4, 1 wins) vs Shadowflame (1256; this champ 98, 49 wins) [top15]
+    augment Jeweled Gauntlet: 30 holders vs 4.8 expected (x6.2, z 11.4)
+    augment Twin Fire: 14 holders vs 3.0 expected (x4.7, z 6.4)
+    augment Critical Healing: 7 holders vs 0.9 expected (x7.5, z 6.3)
+aurora       Archangel's Staff (34 Mage holders; this champ 2, 1 wins) vs Shadowflame (1256; this champ 98, 49 wins) [top15]
+    holders differ: buy slot +1.52 (z +7.0)
+    augment Overflow: 13 holders vs 1.5 expected (x8.7, z 9.4)
+    augment Urf's Champion: 3 holders vs 0.3 expected (x10.5, z 3.8)
+    augment HEAVY: 3 holders vs 0.6 expected (x5.0, z 3.1)
+    augment Pursuit of Haste: 4 holders vs 1.1 expected (x3.5, z 2.7)
+aurora       Cosmic Drive (101 Mage holders; this champ 2, 0 wins) vs Shadowflame (1256; this champ 98, 49 wins) [top15]
+    augment Courage of the Colossus: 3 holders vs 0.6 expected (x5.4, z 3.3)
+    augment Witchful Thinking: 17 holders vs 8.5 expected (x2.0, z 2.9)
+    augment Stats on Stats!: 3 holders vs 0.6 expected (x4.6, z 2.9)
+    augment Cheating: 3 holders vs 0.7 expected (x4.0, z 2.6)
+aurora       Hextech Gunblade (41 Mage holders; this champ 6, 4 wins) vs Shadowflame (1256; this champ 98, 49 wins) [top15]
+    win lead depends on enemy magic share: high minus low -32.3 +- 15.2 pts vs card item
+    augment ADAPt: 25 holders vs 3.1 expected (x8.0, z 12.4)
+    augment Marksmage: 7 holders vs 2.3 expected (x3.1, z 3.1)
+    augment Vampirism: 3 holders vs 0.7 expected (x4.3, z 2.7)
+aurora       Banshee's Veil (102 Mage holders; this champ 12, 8 wins) vs Void Staff (592; this champ 32, 15 wins) [top15]
+    holders differ: enemy magic share +0.06 (z +3.6)
+    holders differ: enemy tanks -0.27 (z -3.0)
+    augment Wooglet's Witchcap: 14 holders vs 6.5 expected (x2.2, z 3.0)
+    augment Stats on Stats!: 4 holders vs 1.1 expected (x3.5, z 2.7)
+katarina     Stridebreaker (5 Assassin holders; this champ 4, 3 wins) vs Kraken Slayer (91; this champ 89, 48 wins) [top15]
+katarina     Ravenous Hydra (13 Assassin holders; this champ 4, 0 wins) vs Kraken Slayer (91; this champ 89, 48 wins) [top15]
+    augment Upgrade Ravenous Hydra: 5 holders vs 0.3 expected (x16.9, z 6.7)
+katarina     Statikk Shiv (14 Assassin holders; this champ 9, 8 wins) vs Blade of The Ruined King (100; this champ 86, 46 wins) [top15]
+qiyana       Rod of Ages (66 Assassin holders; this champ 5, 4 wins) vs Hubris (395; this champ 85, 46 wins) [top15]
+    augment Overloaded: 4 holders vs 1.0 expected (x4.0, z 3.0)
+    augment No Mana, No Problem: 4 holders vs 1.2 expected (x3.4, z 2.6)
+qiyana       Maw of Malmortius (16 Assassin holders; this champ 1, 1 wins) vs Serylda's Grudge (138; this champ 39, 19 wins) [top15]
+    holders differ: enemy magic share +0.11 (z +3.2)
+    holders differ: buy slot +1.00 (z +3.2)
+    win lead depends on enemy marksmen: high minus low +65.8 +- 24.4 pts vs card item
+    win lead depends on game min: high minus low -52.0 +- 24.6 pts vs card item
+qiyana       Youmuu's Ghostblade (47 Assassin holders; this champ 5, 2 wins) vs Serylda's Grudge (138; this champ 39, 19 wins) [top15]
+    win lead depends on ally magic share: high minus low -35.7 +- 16.4 pts vs card item
+    augment Wind Beneath Blade: 5 holders vs 1.4 expected (x3.5, z 3.0)
+qiyana       Spear of Shojin (13 Assassin holders; this champ 5, 4 wins) vs Serylda's Grudge (138; this champ 39, 19 wins) [top15]
+    win lead depends on enemy magic share: high minus low -57.2 +- 27.1 pts vs card item
+    win lead depends on ally magic share: high minus low -60.8 +- 25.0 pts vs card item
+    augment ADAPt: 3 holders vs 0.3 expected (x11.2, z 3.9)
+    augment Overloaded: 3 holders vs 0.8 expected (x3.9, z 2.5)
+irelia       Maw of Malmortius (66 Fighter holders; this champ 3, 1 wins) vs Sterak's Gage (283; this champ 9, 5 wins) [top15]
+    holders differ: enemy magic share +0.11 (z +5.9)
+    holders differ: enemy marksmen -0.40 (z -3.7)
+    augment Get Jinxed: 3 holders vs 0.5 expected (x6.0, z 3.5)
+    augment Twice Thrice: 3 holders vs 0.7 expected (x4.1, z 2.6)
+irelia       Terminus (28 Fighter holders; this champ 4, 1 wins) vs Sterak's Gage (283; this champ 9, 5 wins) [top15]
+    win lead depends on enemy tanks: high minus low +40.6 +- 18.3 pts vs card item
+    augment BEES!!!: 3 holders vs 0.4 expected (x7.2, z 3.7)
+    augment Leg Day: 3 holders vs 0.4 expected (x7.1, z 3.6)
+    augment Dual Wield: 5 holders vs 1.6 expected (x3.2, z 2.8)
+    augment 3176: 4 holders vs 1.2 expected (x3.4, z 2.6)
+xayah        Death's Dance (56 Marksman holders; this champ 4, 4 wins) vs Navori Flickerblade (246; this champ 69, 36 wins) [top15]
+    holders differ: game min +3.30 (z +4.7)
+    holders differ: buy slot +1.91 (z +13.8)
+    augment Draw Your Sword: 37 holders vs 8.5 expected (x4.4, z 9.8)
+    augment escAPADe: 7 holders vs 2.5 expected (x2.8, z 2.9)
+    augment Tank It Or Leave It: 12 holders vs 5.3 expected (x2.3, z 2.9)
+    augment Upgrade Collector: 11 holders vs 4.9 expected (x2.2, z 2.8)
+xayah        Endless Hunger (51 Marksman holders; this champ 3, 1 wins) vs Bloodthirster (705; this champ 51, 29 wins) [top15]
+    augment Blunt Force: 10 holders vs 3.4 expected (x2.9, z 3.6)
+    augment Bouncing Bees: 3 holders vs 0.5 expected (x5.8, z 3.5)
+    augment Big Shot: 4 holders vs 0.9 expected (x4.6, z 3.3)
+    augment Soul Siphon: 11 holders vs 4.7 expected (x2.4, z 2.9)
+    augment Shrink Engine: 5 holders vs 1.6 expected (x3.0, z 2.6)
+xayah        Hexoptics C44 (161 Marksman holders; this champ 4, 4 wins) vs Navori Flickerblade (246; this champ 69, 36 wins) [top15]
+xayah        Hubris (209 Marksman holders; this champ 4, 2 wins) vs Yun Tal Wildarrows (455; this champ 40, 23 wins) [top15]
+    holders differ: game min +1.60 (z +4.5)
+    holders differ: buy slot +0.53 (z +5.4)
+    holders differ: team gold lead k +0.47 (z +3.7)
+    augment Upgrade Hubris: 26 holders vs 5.2 expected (x5.0, z 9.1)
+    augment Ultimate Revolution: 10 holders vs 3.9 expected (x2.5, z 3.1)
+    augment Jeweled Bracelet: 10 holders vs 4.0 expected (x2.5, z 3.0)
+    augment Pursuit of Haste: 8 holders vs 3.1 expected (x2.6, z 2.8)
+    augment Recoil: 3 holders vs 0.8 expected (x4.0, z 2.6)
+nami         Rite Of Ruin (48 Support holders; this champ 10, 6 wins) vs Moonstone Renewer (560; this champ 86, 52 wins) [top15]
+    holders differ: buy slot +1.72 (z +7.3)
+    win lead depends on enemy magic share: high minus low +38.5 +- 13.1 pts vs card item
+    win lead depends on game min: high minus low +29.6 +- 14.2 pts vs card item
+    augment Critical Healing: 28 holders vs 6.0 expected (x4.6, z 9.0)
+    augment Twin Fire: 3 holders vs 0.4 expected (x6.9, z 3.6)
+    augment Jeweled Gauntlet: 4 holders vs 1.0 expected (x4.0, z 3.0)
+    augment Holy Fire: 5 holders vs 1.7 expected (x3.0, z 2.6)
+nami         Echoes of Helia (159 Support holders; this champ 23, 13 wins) vs Moonstone Renewer (560; this champ 86, 52 wins) [top15]
+    holders differ: buy slot +1.52 (z +12.9)
+    augment Spiritual Purification: 12 holders vs 4.6 expected (x2.6, z 3.5)
+    augment Holy Fire: 11 holders vs 4.5 expected (x2.5, z 3.1)
+    augment Orbital Laser: 3 holders vs 0.7 expected (x4.2, z 2.7)
+nami         Sword of Blossoming Dawn (146 Support holders; this champ 9, 2 wins) vs Moonstone Renewer (560; this champ 86, 52 wins) [top15]
+    holders differ: buy slot +0.69 (z +5.1)
+    augment Upgrade Sword of Blossoming Dawn: 26 holders vs 5.5 expected (x4.7, z 8.7)
+    augment Ethereal Weapon: 19 holders vs 6.8 expected (x2.8, z 4.7)
+    augment Sonic Boom: 35 holders vs 19.1 expected (x1.8, z 3.6)
+    augment Mercy's Strike: 28 holders vs 16.8 expected (x1.7, z 2.7)
+syndra       Rite Of Ruin (73 Mage holders; this champ 3, 3 wins) vs Shadowflame (1256; this champ 75, 30 wins) [top15]
+    augment Jeweled Gauntlet: 30 holders vs 4.8 expected (x6.2, z 11.4)
+    augment Twin Fire: 14 holders vs 3.0 expected (x4.7, z 6.4)
+    augment Critical Healing: 7 holders vs 0.9 expected (x7.5, z 6.3)
+syndra       Banshee's Veil (102 Mage holders; this champ 6, 5 wins) vs Void Staff (592; this champ 36, 16 wins) [top15]
+    holders differ: enemy magic share +0.06 (z +3.6)
+    holders differ: enemy tanks -0.27 (z -3.0)
+    augment Wooglet's Witchcap: 14 holders vs 6.5 expected (x2.2, z 3.0)
+    augment Stats on Stats!: 4 holders vs 1.1 expected (x3.5, z 2.7)
+syndra       Manamune (17 Mage holders; this champ 2, 2 wins) vs Shadowflame (1256; this champ 75, 30 wins) [top15]
+    holders differ: game min -1.72 (z -3.4)
+    win lead depends on enemy magic share: high minus low +60.1 +- 18.3 pts vs card item
+    augment ADAPt: 14 holders vs 1.4 expected (x9.9, z 10.6)
+    augment Ethereal Weapon: 4 holders vs 1.0 expected (x3.9, z 2.9)
+syndra       Archangel's Staff (34 Mage holders; this champ 2, 1 wins) vs Shadowflame (1256; this champ 75, 30 wins) [top15]
+    holders differ: buy slot +1.52 (z +7.0)
+    augment Overflow: 13 holders vs 1.5 expected (x8.7, z 9.4)
+    augment Urf's Champion: 3 holders vs 0.3 expected (x10.5, z 3.8)
+    augment HEAVY: 3 holders vs 0.6 expected (x5.0, z 3.1)
+    augment Pursuit of Haste: 4 holders vs 1.1 expected (x3.5, z 2.7)
+ahri         Rite Of Ruin (73 Mage holders; this champ 4, 2 wins) vs Stormsurge (493; this champ 39, 21 wins) [top15]
+    augment Jeweled Gauntlet: 30 holders vs 4.8 expected (x6.2, z 11.4)
+    augment Twin Fire: 14 holders vs 3.0 expected (x4.7, z 6.4)
+    augment Critical Healing: 7 holders vs 0.9 expected (x7.5, z 6.3)
+ahri         Archangel's Staff (34 Mage holders; this champ 1, 0 wins) vs Stormsurge (493; this champ 39, 21 wins) [top15]
+    holders differ: buy slot +1.50 (z +6.7)
+    augment Overflow: 13 holders vs 1.5 expected (x8.7, z 9.4)
+    augment Urf's Champion: 3 holders vs 0.3 expected (x10.5, z 3.8)
+    augment HEAVY: 3 holders vs 0.6 expected (x5.0, z 3.1)
+    augment Pursuit of Haste: 4 holders vs 1.1 expected (x3.5, z 2.7)
+ahri         Manamune (17 Mage holders; this champ 3, 1 wins) vs Stormsurge (493; this champ 39, 21 wins) [top15]
+    win lead depends on enemy magic share: high minus low +64.9 +- 18.7 pts vs card item
+    augment ADAPt: 14 holders vs 1.4 expected (x9.9, z 10.6)
+    augment Ethereal Weapon: 4 holders vs 1.0 expected (x3.9, z 2.9)
+ahri         Cosmic Drive (101 Mage holders; this champ 3, 1 wins) vs Void Staff (592; this champ 27, 15 wins) [top15]
+    holders differ: buy slot -1.11 (z -7.7)
+    augment Courage of the Colossus: 3 holders vs 0.6 expected (x5.4, z 3.3)
+    augment Witchful Thinking: 17 holders vs 8.5 expected (x2.0, z 2.9)
+    augment Stats on Stats!: 3 holders vs 0.6 expected (x4.6, z 2.9)
+    augment Cheating: 3 holders vs 0.7 expected (x4.0, z 2.6)
+riven        Serylda's Grudge (106 Fighter holders; this champ 17, 9 wins) vs Black Cleaver (192; this champ 4, 2 wins) [top15]
+    holders differ: buy slot +0.72 (z +5.3)
+    win lead depends on game min: high minus low +26.6 +- 12.0 pts vs card item
+    augment Upgrade Hubris: 9 holders vs 2.8 expected (x3.2, z 3.7)
+    augment Impassable: 3 holders vs 0.4 expected (x8.2, z 3.7)
+    augment Thread the Needle: 16 holders vs 7.5 expected (x2.1, z 3.1)
+    augment Omni Soul: 3 holders vs 0.7 expected (x4.3, z 2.8)
+    augment Holy Snowball: 3 holders vs 0.7 expected (x4.3, z 2.8)
+riven        Mortal Reminder (101 Fighter holders; this champ 0, 0 wins) vs Black Cleaver (192; this champ 4, 2 wins) [top15]
+    holders differ: enemy tanks -0.31 (z -3.1)
+    holders differ: buy slot +1.11 (z +7.3)
+    augment HEAVY: 6 holders vs 2.0 expected (x2.9, z 2.8)
+riven        Voltaic Cyclosword (89 Fighter holders; this champ 13, 5 wins) vs Black Cleaver (192; this champ 4, 2 wins) [top15]
+    augment Tooth Fairy: 13 holders vs 3.4 expected (x3.8, z 5.2)
+    augment Forged By The Master: 6 holders vs 1.4 expected (x4.4, z 4.0)
+    augment Double Tap: 3 holders vs 0.5 expected (x5.6, z 3.4)
+    augment Nature is Healing: 5 holders vs 1.3 expected (x3.7, z 3.1)
+    augment Purist - Caster: 7 holders vs 2.3 expected (x3.0, z 3.1)
+riven        Profane Hydra (27 Fighter holders; this champ 1, 1 wins) vs Black Cleaver (192; this champ 4, 2 wins) [top15]
+    holders differ: enemy tanks -0.55 (z -3.2)
+    augment Holy Snowball: 3 holders vs 0.6 expected (x4.9, z 3.0)
+riven        Lord Dominik's Regards (151 Fighter holders; this champ 0, 0 wins) vs Black Cleaver (192; this champ 4, 2 wins) [top15]
+    holders differ: buy slot +0.69 (z +5.4)
+    augment Clown College: 12 holders vs 4.5 expected (x2.7, z 3.5)
+    augment Critical Rhythm: 8 holders vs 2.8 expected (x2.9, z 3.2)
+    augment High Roller: 6 holders vs 1.8 expected (x3.4, z 3.2)
+    augment Blunt Force: 26 holders vs 14.4 expected (x1.8, z 3.1)
+    augment Jeweled Gauntlet: 24 holders vs 12.8 expected (x1.9, z 3.1)
+riven        Axiom Arc (152 Fighter holders; this champ 32, 16 wins) vs Hubris (466; this champ 17, 7 wins) [top15]
+    holders differ: buy slot +1.51 (z +12.7)
+    augment Forged By The Master: 6 holders vs 2.1 expected (x2.9, z 2.7)
+riven        Spirit Visage (390 Fighter holders; this champ 0, 0 wins) vs Black Cleaver (192; this champ 4, 2 wins) [top15]
+    holders differ: enemy magic share +0.05 (z +3.8)
+    holders differ: enemy tanks -0.27 (z -3.4)
+    holders differ: buy slot +0.66 (z +5.7)
+    win lead depends on ally magic share: high minus low -18.4 +- 8.8 pts vs card item
+    augment Goliath: 41 holders vs 24.0 expected (x1.7, z 3.5)
+    augment Rejuvenation: 15 holders vs 7.0 expected (x2.1, z 3.0)
+    augment Slime Time: 3 holders vs 0.7 expected (x4.0, z 2.6)
+soraka       Rite Of Ruin (48 Support holders; this champ 15, 8 wins) vs Whispering Circlet (17; this champ 2, 2 wins) [top15]
+    win lead depends on enemy magic share: high minus low +86.9 +- 25.3 pts vs card item
+    win lead depends on game min: high minus low -51.8 +- 17.3 pts vs card item
+    augment Critical Healing: 28 holders vs 6.0 expected (x4.6, z 9.0)
+    augment Twin Fire: 3 holders vs 0.4 expected (x6.9, z 3.6)
+    augment Jeweled Gauntlet: 4 holders vs 1.0 expected (x4.0, z 3.0)
+    augment Holy Fire: 5 holders vs 1.7 expected (x3.0, z 2.6)
+soraka       Sword of Blossoming Dawn (146 Support holders; this champ 4, 2 wins) vs Whispering Circlet (17; this champ 2, 2 wins) [top15]
+    holders differ: buy slot -1.40 (z -4.4)
+    win lead depends on game min: high minus low -68.6 +- 13.6 pts vs card item
+    augment Upgrade Sword of Blossoming Dawn: 26 holders vs 5.5 expected (x4.7, z 8.7)
+    augment Ethereal Weapon: 19 holders vs 6.8 expected (x2.8, z 4.7)
+    augment Sonic Boom: 35 holders vs 19.1 expected (x1.8, z 3.6)
+    augment Mercy's Strike: 28 holders vs 16.8 expected (x1.7, z 2.7)
+janna        Sword of Blossoming Dawn (146 Support holders; this champ 16, 8 wins) vs Ardent Censer (283; this champ 37, 23 wins) [top15]
+    holders differ: buy slot -0.92 (z -6.3)
+    win lead depends on ally magic share: high minus low -21.9 +- 10.0 pts vs card item
+    augment Upgrade Sword of Blossoming Dawn: 26 holders vs 5.5 expected (x4.7, z 8.7)
+    augment Ethereal Weapon: 19 holders vs 6.8 expected (x2.8, z 4.7)
+    augment Sonic Boom: 35 holders vs 19.1 expected (x1.8, z 3.6)
+    augment Mercy's Strike: 28 holders vs 16.8 expected (x1.7, z 2.7)
+kaisa        Banshee's Veil (7 Marksman holders; this champ 1, 0 wins) vs Horizon Focus (33; this champ 13, 4 wins) [top15]
+kaisa        Stormsurge (30 Marksman holders; this champ 11, 6 wins) vs Horizon Focus (33; this champ 13, 4 wins) [top15]
+    augment Upgrade Stormsurge: 8 holders vs 0.6 expected (x13.8, z 9.8)
+    augment Infinite Recursion: 5 holders vs 0.9 expected (x5.4, z 4.2)
+    augment It's Killing Time: 4 holders vs 0.7 expected (x5.8, z 4.0)
+    augment From Beginning To End: 5 holders vs 1.0 expected (x4.8, z 3.9)
+    augment Eureka: 5 holders vs 1.1 expected (x4.5, z 3.7)
+annie        Archangel's Staff (34 Mage holders; this champ 1, 0 wins) vs Shadowflame (1256; this champ 27, 15 wins) [card swap]
+    holders differ: buy slot +1.52 (z +7.0)
+    augment Overflow: 13 holders vs 1.5 expected (x8.7, z 9.4)
+    augment Urf's Champion: 3 holders vs 0.3 expected (x10.5, z 3.8)
+    augment HEAVY: 3 holders vs 0.6 expected (x5.0, z 3.1)
+    augment Pursuit of Haste: 4 holders vs 1.1 expected (x3.5, z 2.7)
+kayle        Riftmaker (5 Marksman holders; this champ 1, 1 wins) vs Guinsoo's Rageblade (334; this champ 45, 26 wins) [card swap]
+    augment Zealot: 3 holders vs 0.3 expected (x10.2, z 3.8)
+graves       Endless Hunger (51 Marksman holders; this champ 3, 1 wins) vs Bloodthirster (705; this champ 44, 24 wins) [card swap]
+    augment Blunt Force: 10 holders vs 3.4 expected (x2.9, z 3.6)
+    augment Bouncing Bees: 3 holders vs 0.5 expected (x5.8, z 3.5)
+    augment Big Shot: 4 holders vs 0.9 expected (x4.6, z 3.3)
+    augment Soul Siphon: 11 holders vs 4.7 expected (x2.4, z 2.9)
+    augment Shrink Engine: 5 holders vs 1.6 expected (x3.0, z 2.6)
+rengar       Youmuu's Ghostblade (47 Assassin holders; this champ 2, 1 wins) vs Infinity Edge (136; this champ 33, 22 wins) [card swap]
+    holders differ: buy slot +0.97 (z +4.1)
+    augment Wind Beneath Blade: 5 holders vs 1.4 expected (x3.5, z 3.0)
+varus        Endless Hunger (51 Marksman holders; this champ 0, 0 wins) vs Runaan's Hurricane (621; this champ 28, 15 wins) [card swap]
+    holders differ: game min +2.53 (z +4.1)
+    holders differ: buy slot +1.75 (z +10.9)
+    augment Blunt Force: 10 holders vs 3.4 expected (x2.9, z 3.6)
+    augment Bouncing Bees: 3 holders vs 0.5 expected (x5.8, z 3.5)
+    augment Big Shot: 4 holders vs 0.9 expected (x4.6, z 3.3)
+    augment Soul Siphon: 11 holders vs 4.7 expected (x2.4, z 2.9)
+    augment Shrink Engine: 5 holders vs 1.6 expected (x3.0, z 2.6)
+varus        Kraken Slayer (338 Marksman holders; this champ 3, 2 wins) vs The Collector (913; this champ 46, 17 wins) [card swap]
+    holders differ: buy slot +1.11 (z +11.2)
+    win lead depends on enemy tanks: high minus low -14.3 +- 6.8 pts vs card item
+    augment Double Tap: 82 holders vs 48.5 expected (x1.7, z 4.8)
+    augment Twice Thrice: 35 holders vs 17.0 expected (x2.1, z 4.4)
+    augment Dual Wield: 86 holders vs 56.1 expected (x1.5, z 4.0)
+    augment Typhoon: 59 holders vs 37.0 expected (x1.6, z 3.6)
+    augment Lightning Strikes: 24 holders vs 13.3 expected (x1.8, z 2.9)
+nautilus     Force of Nature (112 Tank holders; this champ 7, 3 wins) vs Jak'Sho, The Protean (279; this champ 21, 9 wins) [card swap]
+    holders differ: enemy magic share +0.08 (z +5.4)
+    augment Vulnerability: 4 holders vs 0.9 expected (x4.2, z 3.1)
+    augment Steadfaster Presence: 7 holders vs 2.3 expected (x3.1, z 3.1)
+    augment Tank It Or Leave It: 3 holders vs 0.8 expected (x3.9, z 2.5)
+hecarim      Sterak's Gage (283 Fighter holders; this champ 3, 1 wins) vs Spirit Visage (390; this champ 16, 8 wins) [card swap]
+    holders differ: enemy magic share -0.05 (z -4.7)
+    holders differ: enemy marksmen +0.27 (z +4.4)
+quinn        Randuin's Omen (17 Marksman holders; this champ 0, 0 wins) vs Rapid Firecannon (225; this champ 1, 1 wins) [card swap]
+    holders differ: enemy magic share -0.08 (z -3.1)
+    holders differ: buy slot +1.36 (z +4.9)
+    augment Twice Thrice: 4 holders vs 0.8 expected (x5.1, z 3.6)
+kayn         Manamune (10 Fighter holders; this champ 2, 1 wins) vs The Collector (390; this champ 11, 7 wins) [card swap]
+    holders differ: buy slot +2.20 (z +4.9)
+    augment Ethereal Weapon: 4 holders vs 0.5 expected (x8.4, z 5.0)
+seraphine    Lich Bane (32 Support holders; this champ 4, 3 wins) vs Shadowflame (129; this champ 31, 15 wins) [card swap]
+    holders differ: buy slot -1.21 (z -4.7)
+    win lead depends on enemy marksmen: high minus low +49.3 +- 17.1 pts vs card item
+    augment Ethereal Weapon: 12 holders vs 2.5 expected (x4.9, z 6.1)
+    augment Marksmage: 6 holders vs 2.2 expected (x2.7, z 2.6)
+    augment Mercy's Strike: 8 holders vs 3.3 expected (x2.4, z 2.6)
+gnar         Sterak's Gage (283 Fighter holders; this champ 22, 5 wins) vs Wit's End (142; this champ 16, 6 wins) [card swap]
+    holders differ: enemy magic share -0.05 (z -3.1)
+taliyah      Cosmic Drive (101 Mage holders; this champ 1, 1 wins) vs Zhonya's Hourglass (415; this champ 7, 2 wins) [card swap]
+    augment Courage of the Colossus: 3 holders vs 0.6 expected (x5.4, z 3.3)
+    augment Witchful Thinking: 17 holders vs 8.5 expected (x2.0, z 2.9)
+    augment Stats on Stats!: 3 holders vs 0.6 expected (x4.6, z 2.9)
+    augment Cheating: 3 holders vs 0.7 expected (x4.0, z 2.6)
+akshan       Endless Hunger (51 Marksman holders; this champ 1, 0 wins) vs Lord Dominik's Regards (725; this champ 27, 15 wins) [card swap]
+    holders differ: buy slot +0.74 (z +4.7)
+    augment Blunt Force: 10 holders vs 3.4 expected (x2.9, z 3.6)
+    augment Bouncing Bees: 3 holders vs 0.5 expected (x5.8, z 3.5)
+    augment Big Shot: 4 holders vs 0.9 expected (x4.6, z 3.3)
+    augment Soul Siphon: 11 holders vs 4.7 expected (x2.4, z 2.9)
+    augment Shrink Engine: 5 holders vs 1.6 expected (x3.0, z 2.6)
+tristana     Kaenic Rookern (14 Marksman holders; this champ 0, 0 wins) vs Navori Flickerblade (246; this champ 48, 17 wins) [card swap]
+    holders differ: game min +2.78 (z +3.6)
+    holders differ: buy slot +2.40 (z +10.3)
+    win lead depends on enemy marksmen: high minus low -57.3 +- 17.1 pts vs card item
+warwick      Manamune (10 Fighter holders; this champ 0, 0 wins) vs Heartsteel (579; this champ 15, 4 wins) [card swap]
+    holders differ: buy slot +3.08 (z +7.0)
+    augment Ethereal Weapon: 4 holders vs 0.5 expected (x8.4, z 5.0)
+warwick      Overlord's Bloodmail (258 Fighter holders; this champ 4, 1 wins) vs Thornmail (215; this champ 9, 3 wins) [card swap]
+    holders differ: enemy magic share +0.04 (z +3.1)
+    holders differ: game min -1.51 (z -3.8)
+    holders differ: buy slot -0.97 (z -8.9)
+    augment Steel Your Heart: 57 holders vs 33.0 expected (x1.7, z 4.2)
+    augment ADAPt: 6 holders vs 1.6 expected (x3.8, z 3.5)
+    augment Heavy Hitter: 60 holders vs 38.7 expected (x1.6, z 3.4)
+    augment Tank Engine: 58 holders vs 37.9 expected (x1.5, z 3.3)
+    augment Goliath: 38 holders vs 23.9 expected (x1.6, z 2.9)
+olaf         Lord Dominik's Regards (151 Fighter holders; this champ 1, 0 wins) vs Spirit Visage (390; this champ 5, 2 wins) [card swap]
+    holders differ: game min -1.49 (z -3.5)
+    win lead depends on ally magic share: high minus low +28.1 +- 9.5 pts vs card item
+    augment Clown College: 12 holders vs 4.5 expected (x2.7, z 3.5)
+    augment Critical Rhythm: 8 holders vs 2.8 expected (x2.9, z 3.2)
+    augment High Roller: 6 holders vs 1.8 expected (x3.4, z 3.2)
+    augment Blunt Force: 26 holders vs 14.4 expected (x1.8, z 3.1)
+    augment Jeweled Gauntlet: 24 holders vs 12.8 expected (x1.9, z 3.1)
+nunu         Lich Bane (11 Tank holders; this champ 0, 0 wins) vs Luden's Echo (86; this champ 28, 16 wins) [card swap]
+    augment Ethereal Weapon: 4 holders vs 0.4 expected (x9.7, z 5.1)
+    augment Wooglet's Witchcap: 3 holders vs 0.3 expected (x9.3, z 3.8)
+nunu         Cosmic Drive (16 Tank holders; this champ 2, 1 wins) vs Rabadon's Deathcap (160; this champ 29, 16 wins) [card swap]
+    holders differ: enemy tanks -0.58 (z -3.2)
+    augment One Hit Wonder: 4 holders vs 0.2 expected (x18.6, z 5.4)
+braum        Hollow Radiance (266 Tank holders; this champ 6, 5 wins) vs Kaenic Rookern (273; this champ 18, 13 wins) [card swap]
+    holders differ: enemy magic share -0.04 (z -3.4)
+    holders differ: buy slot -0.63 (z -6.6)
+    augment Upgrade Immolate: 49 holders vs 22.9 expected (x2.1, z 5.5)
+    augment Dropkick: 36 holders vs 23.3 expected (x1.5, z 2.6)
+    augment Can't Touch This: 3 holders vs 0.7 expected (x4.1, z 2.6)
+jhin         Endless Hunger (51 Marksman holders; this champ 1, 1 wins) vs Lord Dominik's Regards (725; this champ 60, 37 wins) [card swap]
+    holders differ: buy slot +0.74 (z +4.7)
+    augment Blunt Force: 10 holders vs 3.4 expected (x2.9, z 3.6)
+    augment Bouncing Bees: 3 holders vs 0.5 expected (x5.8, z 3.5)
+    augment Big Shot: 4 holders vs 0.9 expected (x4.6, z 3.3)
+    augment Soul Siphon: 11 holders vs 4.7 expected (x2.4, z 2.9)
+    augment Shrink Engine: 5 holders vs 1.6 expected (x3.0, z 2.6)
+kindred      Kaenic Rookern (14 Marksman holders; this champ 1, 0 wins) vs Infinity Edge (1795; this champ 40, 16 wins) [card swap]
+    holders differ: buy slot +2.61 (z +11.7)
+    win lead depends on enemy marksmen: high minus low -63.2 +- 15.9 pts vs card item
+missfortune  Cosmic Drive (5 Marksman holders; this champ 0, 0 wins) vs Void Staff (54; this champ 4, 2 wins) [card swap]
+    holders differ: ally magic share -0.17 (z -3.3)
+    holders differ: buy slot -2.03 (z -3.3)
+ashe         Randuin's Omen (17 Marksman holders; this champ 0, 0 wins) vs Horizon Focus (33; this champ 5, 3 wins) [card swap]
+    augment Twice Thrice: 4 holders vs 0.8 expected (x5.1, z 3.6)
+ashe         Dusk and Dawn (137 Marksman holders; this champ 0, 0 wins) vs Imperial Mandate (24; this champ 23, 11 wins) [card swap]
+    augment Upgrade Sheen: 23 holders vs 10.2 expected (x2.3, z 4.0)
+    augment Ethereal Weapon: 30 holders vs 15.6 expected (x1.9, z 3.7)
+    augment Marksmage: 35 holders vs 19.2 expected (x1.8, z 3.6)
+tryndamere   Axiom Arc (152 Fighter holders; this champ 0, 0 wins) vs The Collector (390; this champ 4, 3 wins) [card swap]
+    holders differ: buy slot +0.83 (z +6.6)
+    augment Forged By The Master: 6 holders vs 2.1 expected (x2.9, z 2.7)
+tryndamere   Endless Hunger (290 Fighter holders; this champ 1, 1 wins) vs Infinity Edge (464; this champ 30, 16 wins) [card swap]
+    holders differ: buy slot +0.72 (z +7.6)
+    augment Weapon of Destiny: 20 holders vs 6.4 expected (x3.1, z 5.4)
+    augment BEES!!!: 12 holders vs 4.3 expected (x2.8, z 3.8)
+    augment 3176: 19 holders vs 8.9 expected (x2.1, z 3.4)
+    augment HEAVY: 17 holders vs 7.8 expected (x2.2, z 3.3)
+    augment Escape Plan: 20 holders vs 10.7 expected (x1.9, z 2.8)
+lucian       Phantom Dancer (115 Marksman holders; this champ 2, 1 wins) vs Infinity Edge (1795; this champ 105, 60 wins) [card swap]
+    holders differ: buy slot +1.00 (z +7.1)
+    augment Big Shot: 10 holders vs 2.7 expected (x3.6, z 4.4)
+zed          Youmuu's Ghostblade (47 Assassin holders; this champ 3, 3 wins) vs Voltaic Cyclosword (187; this champ 27, 19 wins) [card swap]
+    holders differ: buy slot +1.11 (z +4.9)
+    win lead depends on ally magic share: high minus low -35.5 +- 15.8 pts vs card item
+    augment Wind Beneath Blade: 5 holders vs 1.4 expected (x3.5, z 3.0)
+kled         Axiom Arc (152 Fighter holders; this champ 0, 0 wins) vs Black Cleaver (192; this champ 2, 1 wins) [card swap]
+    holders differ: enemy tanks -0.33 (z -3.3)
+    holders differ: enemy marksmen +0.30 (z +3.3)
+    win lead depends on ally magic share: high minus low -23.0 +- 10.8 pts vs card item
+    augment Forged By The Master: 6 holders vs 2.1 expected (x2.9, z 2.7)
+azir         Archangel's Staff (34 Mage holders; this champ 1, 0 wins) vs Rylai's Crystal Scepter (494; this champ 12, 8 wins) [card swap]
+    holders differ: buy slot +1.75 (z +7.9)
+    augment Overflow: 13 holders vs 1.5 expected (x8.7, z 9.4)
+    augment Urf's Champion: 3 holders vs 0.3 expected (x10.5, z 3.8)
+    augment HEAVY: 3 holders vs 0.6 expected (x5.0, z 3.1)
+    augment Pursuit of Haste: 4 holders vs 1.1 expected (x3.5, z 2.7)
+singed       Blackfire Torch (22 Tank holders; this champ 10, 6 wins) vs Rod of Ages (92; this champ 71, 39 wins) [card swap]
+    holders differ: buy slot +1.24 (z +4.2)
+    win lead depends on ally magic share: high minus low +54.4 +- 20.0 pts vs card item
+    augment With Haste: 3 holders vs 0.3 expected (x11.7, z 3.9)
+    augment Upgrade Zhonya's: 3 holders vs 0.5 expected (x6.3, z 3.6)
+    augment Infernal Conduit: 5 holders vs 1.4 expected (x3.6, z 3.1)
+evelynn      Banshee's Veil (36 Assassin holders; this champ 10, 6 wins) vs Shadowflame (418; this champ 31, 17 wins) [card swap]
+    holders differ: game min +2.77 (z +3.7)
+    holders differ: buy slot +1.98 (z +11.0)
+    win lead depends on enemy magic share: high minus low -42.0 +- 17.7 pts vs card item
+twitch       Experimental Hexplate (26 Marksman holders; this champ 0, 0 wins) vs Runaan's Hurricane (621; this champ 61, 29 wins) [card swap]
+    holders differ: buy slot +1.30 (z +5.0)
+    augment Dashing: 3 holders vs 0.3 expected (x9.7, z 3.8)
+galio        Force of Nature (112 Tank holders; this champ 4, 2 wins) vs Jak'Sho, The Protean (279; this champ 15, 7 wins) [card swap]
+    holders differ: enemy magic share +0.08 (z +5.4)
+    augment Vulnerability: 4 holders vs 0.9 expected (x4.2, z 3.1)
+    augment Steadfaster Presence: 7 holders vs 2.3 expected (x3.1, z 3.1)
+    augment Tank It Or Leave It: 3 holders vs 0.8 expected (x3.9, z 2.5)
+chogath      Force of Nature (112 Tank holders; this champ 7, 2 wins) vs Kaenic Rookern (273; this champ 22, 7 wins) [card swap]
+    holders differ: buy slot +0.52 (z +4.0)
+    augment Vulnerability: 4 holders vs 0.9 expected (x4.2, z 3.1)
+    augment Steadfaster Presence: 7 holders vs 2.3 expected (x3.1, z 3.1)
+    augment Tank It Or Leave It: 3 holders vs 0.8 expected (x3.9, z 2.5)
+rammus       Force of Nature (112 Tank holders; this champ 8, 4 wins) vs Warmog's Armor (559; this champ 10, 5 wins) [card swap]
+    holders differ: enemy magic share +0.09 (z +5.8)
+    holders differ: enemy marksmen -0.26 (z -3.0)
+    holders differ: buy slot +0.91 (z +7.4)
+    augment Vulnerability: 4 holders vs 0.9 expected (x4.2, z 3.1)
+    augment Steadfaster Presence: 7 holders vs 2.3 expected (x3.1, z 3.1)
+    augment Tank It Or Leave It: 3 holders vs 0.8 expected (x3.9, z 2.5)
+shaco        Phantom Dancer (4 Assassin holders; this champ 2, 1 wins) vs The Collector (255; this champ 70, 35 wins) [card swap]
+    holders differ: buy slot +3.00 (z +4.7)
+yuumi        Echoes of Helia (159 Support holders; this champ 13, 6 wins) vs Mikael's Blessing (77; this champ 30, 19 wins) [card swap]
+    win lead depends on game min: high minus low -39.1 +- 13.6 pts vs card item
+    augment Spiritual Purification: 12 holders vs 4.6 expected (x2.6, z 3.5)
+    augment Holy Fire: 11 holders vs 4.5 expected (x2.5, z 3.1)
+    augment Orbital Laser: 3 holders vs 0.7 expected (x4.2, z 2.7)
+drmundo      Force of Nature (112 Tank holders; this champ 2, 1 wins) vs Jak'Sho, The Protean (279; this champ 5, 4 wins) [card swap]
+    holders differ: enemy magic share +0.08 (z +5.4)
+    augment Vulnerability: 4 holders vs 0.9 expected (x4.2, z 3.1)
+    augment Steadfaster Presence: 7 holders vs 2.3 expected (x3.1, z 3.1)
+    augment Tank It Or Leave It: 3 holders vs 0.8 expected (x3.9, z 2.5)
+sona         Sword of Blossoming Dawn (146 Support holders; this champ 19, 10 wins) vs Moonstone Renewer (560; this champ 77, 44 wins) [card swap]
+    holders differ: buy slot +0.69 (z +5.1)
+    augment Upgrade Sword of Blossoming Dawn: 26 holders vs 5.5 expected (x4.7, z 8.7)
+    augment Ethereal Weapon: 19 holders vs 6.8 expected (x2.8, z 4.7)
+    augment Sonic Boom: 35 holders vs 19.1 expected (x1.8, z 3.6)
+    augment Mercy's Strike: 28 holders vs 16.8 expected (x1.7, z 2.7)
+gangplank    Death's Dance (785 Fighter holders; this champ 1, 0 wins) vs Infinity Edge (464; this champ 72, 31 wins) [card swap]
+    holders differ: game min +1.22 (z +4.6)
+    holders differ: buy slot +0.70 (z +10.9)
+    augment Upgrade Death's Dance: 74 holders vs 31.7 expected (x2.3, z 7.5)
+    augment Still Here: 38 holders vs 22.7 expected (x1.7, z 3.2)
+    augment Escape Plan: 46 holders vs 30.6 expected (x1.5, z 2.8)
+    augment Weapon of Destiny: 26 holders vs 15.3 expected (x1.7, z 2.7)
+thresh       Randuin's Omen (18 Support holders; this champ 14, 4 wins) vs Jak'Sho, The Protean (56; this champ 28, 8 wins) [card swap]
+    augment Ravenous Bind: 3 holders vs 0.4 expected (x8.2, z 3.7)
+illaoi       Sterak's Gage (283 Fighter holders; this champ 10, 4 wins) vs Jak'Sho, The Protean (118; this champ 0, 0 wins) [card swap]
+    holders differ: buy slot -0.61 (z -4.8)
+    win lead depends on enemy tanks: high minus low -38.6 +- 10.9 pts vs card item
+reksai       Force of Nature (63 Fighter holders; this champ 0, 0 wins) vs Thornmail (215; this champ 5, 3 wins) [card swap]
+    holders differ: enemy magic share +0.14 (z +7.8)
+    holders differ: enemy marksmen -0.35 (z -3.1)
+    win lead depends on enemy magic share: high minus low +28.5 +- 13.6 pts vs card item
+    augment Dawnbringer's Resolve: 10 holders vs 3.0 expected (x3.3, z 4.0)
+    augment It's Critical: 4 holders vs 0.8 expected (x5.2, z 3.7)
+karma        Archangel's Staff (34 Mage holders; this champ 2, 2 wins) vs Shadowflame (1256; this champ 16, 7 wins) [card swap]
+    holders differ: buy slot +1.52 (z +7.0)
+    augment Overflow: 13 holders vs 1.5 expected (x8.7, z 9.4)
+    augment Urf's Champion: 3 holders vs 0.3 expected (x10.5, z 3.8)
+    augment HEAVY: 3 holders vs 0.6 expected (x5.0, z 3.1)
+    augment Pursuit of Haste: 4 holders vs 1.1 expected (x3.5, z 2.7)
+taric        Randuin's Omen (18 Support holders; this champ 1, 1 wins) vs Jak'Sho, The Protean (56; this champ 3, 1 wins) [card swap]
+    augment Ravenous Bind: 3 holders vs 0.4 expected (x8.2, z 3.7)
+trundle      Lord Dominik's Regards (151 Fighter holders; this champ 0, 0 wins) vs Spirit Visage (390; this champ 21, 9 wins) [card swap]
+    holders differ: game min -1.49 (z -3.5)
+    win lead depends on ally magic share: high minus low +28.1 +- 9.5 pts vs card item
+    augment Clown College: 12 holders vs 4.5 expected (x2.7, z 3.5)
+    augment Critical Rhythm: 8 holders vs 2.8 expected (x2.9, z 3.2)
+    augment High Roller: 6 holders vs 1.8 expected (x3.4, z 3.2)
+    augment Blunt Force: 26 holders vs 14.4 expected (x1.8, z 3.1)
+    augment Jeweled Gauntlet: 24 holders vs 12.8 expected (x1.9, z 3.1)
+caitlyn      Randuin's Omen (17 Marksman holders; this champ 0, 0 wins) vs Rapid Firecannon (225; this champ 45, 21 wins) [card swap]
+    holders differ: enemy magic share -0.08 (z -3.1)
+    holders differ: buy slot +1.36 (z +4.9)
+    augment Twice Thrice: 4 holders vs 0.8 expected (x5.1, z 3.6)
+aphelios     Phantom Dancer (115 Marksman holders; this champ 3, 2 wins) vs Runaan's Hurricane (621; this champ 22, 11 wins) [card swap]
+    holders differ: buy slot +0.89 (z +6.0)
+    augment Big Shot: 10 holders vs 2.7 expected (x3.6, z 4.4)
+blitzcrank   Lich Bane (11 Tank holders; this champ 5, 3 wins) vs Shadowflame (151; this champ 28, 15 wins) [card swap]
+    augment Ethereal Weapon: 4 holders vs 0.4 expected (x9.7, z 5.1)
+    augment Wooglet's Witchcap: 3 holders vs 0.3 expected (x9.3, z 3.8)
+blitzcrank   Cosmic Drive (16 Tank holders; this champ 1, 1 wins) vs Void Staff (64; this champ 12, 4 wins) [card swap]
+    holders differ: enemy tanks -0.77 (z -3.7)
+    augment One Hit Wonder: 4 holders vs 0.2 expected (x18.6, z 5.4)
+malphite     Riftmaker (117 Tank holders; this champ 0, 0 wins) vs Rabadon's Deathcap (160; this champ 59, 21 wins) [card swap]
+    augment Slap Around: 16 holders vs 7.8 expected (x2.1, z 3.0)
+    augment HEAVY: 8 holders vs 2.9 expected (x2.8, z 3.0)
+malphite     Winter's Approach (15 Tank holders; this champ 0, 0 wins) vs Void Staff (64; this champ 28, 13 wins) [card swap]
+    holders differ: game min -4.25 (z -4.2)
+    holders differ: buy slot -0.97 (z -3.6)
+    win lead depends on enemy magic share: high minus low -57.7 +- 24.3 pts vs card item
+    win lead depends on ally magic share: high minus low +78.1 +- 24.0 pts vs card item
+    augment Overflow: 6 holders vs 0.7 expected (x8.4, z 6.2)
+nocturne     Fiendhunter Bolts (27 Fighter holders; this champ 0, 0 wins) vs The Collector (390; this champ 22, 8 wins) [card swap]
+    holders differ: buy slot +1.15 (z +3.9)
+    win lead depends on ally magic share: high minus low -58.2 +- 16.5 pts vs card item
+    win lead depends on game min: high minus low -41.1 +- 18.4 pts vs card item
+maokai       Force of Nature (112 Tank holders; this champ 1, 1 wins) vs Jak'Sho, The Protean (279; this champ 8, 4 wins) [card swap]
+    holders differ: enemy magic share +0.08 (z +5.4)
+    augment Vulnerability: 4 holders vs 0.9 expected (x4.2, z 3.1)
+    augment Steadfaster Presence: 7 holders vs 2.3 expected (x3.1, z 3.1)
+    augment Tank It Or Leave It: 3 holders vs 0.8 expected (x3.9, z 2.5)
+renekton     Axiom Arc (152 Fighter holders; this champ 0, 0 wins) vs Sundered Sky (615; this champ 23, 16 wins) [card swap]
+    holders differ: buy slot +0.89 (z +7.4)
+    augment Forged By The Master: 6 holders vs 2.1 expected (x2.9, z 2.7)
+jarvaniv     Youmuu's Ghostblade (28 Fighter holders; this champ 0, 0 wins) vs Infinity Edge (464; this champ 4, 2 wins) [card swap]
+    win lead depends on game min: high minus low +54.0 +- 17.5 pts vs card item
+    augment Wind Beneath Blade: 3 holders vs 0.6 expected (x5.3, z 3.2)
+    augment Nightstalking: 5 holders vs 1.3 expected (x3.8, z 3.2)
+    augment Upgrade Hubris: 3 holders vs 0.7 expected (x4.1, z 2.6)
+orianna      Cryptbloom (80 Mage holders; this champ 3, 2 wins) vs Zhonya's Hourglass (415; this champ 12, 6 wins) [card swap]
+    holders differ: buy slot +0.82 (z +5.9)
+    augment The Boom and the Bass: 4 holders vs 0.8 expected (x5.1, z 3.6)
+    augment Blue Barrier: 4 holders vs 0.9 expected (x4.3, z 3.2)
+    augment Pandora's Box: 3 holders vs 0.6 expected (x5.0, z 3.1)
+orianna      Rod of Ages (405 Mage holders; this champ 5, 1 wins) vs Luden's Echo (924; this champ 54, 30 wins) [card swap]
+    augment No Mana, No Problem: 12 holders vs 3.7 expected (x3.2, z 4.3)
+vayne        Kaenic Rookern (14 Marksman holders; this champ 1, 0 wins) vs Wit's End (163; this champ 35, 21 wins) [card swap]
+    holders differ: buy slot +1.11 (z +4.7)
+    win lead depends on enemy marksmen: high minus low -65.3 +- 17.8 pts vs card item
+vayne        Trinity Force (136 Marksman holders; this champ 4, 3 wins) vs Guinsoo's Rageblade (334; this champ 58, 33 wins) [card swap]
+    holders differ: buy slot -1.33 (z -12.6)
+    win lead depends on game min: high minus low +32.4 +- 10.7 pts vs card item
+vex          Archangel's Staff (34 Mage holders; this champ 1, 0 wins) vs Void Staff (592; this champ 15, 5 wins) [card swap]
+    augment Overflow: 13 holders vs 1.5 expected (x8.7, z 9.4)
+    augment Urf's Champion: 3 holders vs 0.3 expected (x10.5, z 3.8)
+    augment HEAVY: 3 holders vs 0.6 expected (x5.0, z 3.1)
+    augment Pursuit of Haste: 4 holders vs 1.1 expected (x3.5, z 2.7)
+nasus        Death's Dance (785 Fighter holders; this champ 3, 3 wins) vs Jak'Sho, The Protean (118; this champ 5, 2 wins) [card swap]
+    holders differ: game min -1.31 (z -3.0)
+    holders differ: buy slot -0.95 (z -8.1)
+    win lead depends on enemy tanks: high minus low -37.2 +- 9.8 pts vs card item
+    augment Upgrade Death's Dance: 74 holders vs 31.7 expected (x2.3, z 7.5)
+    augment Still Here: 38 holders vs 22.7 expected (x1.7, z 3.2)
+    augment Escape Plan: 46 holders vs 30.6 expected (x1.5, z 2.8)
+    augment Weapon of Destiny: 26 holders vs 15.3 expected (x1.7, z 2.7)
+vladimir     Stormsurge (493 Mage holders; this champ 9, 5 wins) vs Spirit Visage (106; this champ 20, 13 wins) [card swap]
+    holders differ: game min -1.35 (z -3.5)
+    holders differ: buy slot -0.46 (z -3.8)
+    win lead depends on ally magic share: high minus low -24.5 +- 10.6 pts vs card item
+    augment Upgrade Stormsurge: 66 holders vs 15.4 expected (x4.3, z 12.9)
+    augment Weapon of Destiny: 20 holders vs 8.8 expected (x2.3, z 3.8)
+    augment Jeweled Gauntlet: 50 holders vs 33.2 expected (x1.5, z 2.9)
+    augment Donation: 19 holders vs 10.2 expected (x1.9, z 2.8)
+    augment Ultimate Revolution: 22 holders vs 12.5 expected (x1.8, z 2.7)
+locke        Banshee's Veil (36 Assassin holders; this champ 5, 3 wins) vs Void Staff (162; this champ 28, 11 wins) [card swap]
+    win lead depends on enemy magic share: high minus low -44.6 +- 18.7 pts vs card item
+ezreal       Rite Of Ruin (10 Marksman holders; this champ 0, 0 wins) vs Rabadon's Deathcap (208; this champ 11, 8 wins) [card swap]
+    augment Jeweled Gauntlet: 4 holders vs 0.7 expected (x5.5, z 3.8)
+mordekaiser  Force of Nature (63 Fighter holders; this champ 0, 0 wins) vs Unending Despair (97; this champ 6, 2 wins) [card swap]
+    holders differ: enemy magic share +0.12 (z +5.6)
+    holders differ: game min +2.44 (z +3.2)
+    holders differ: buy slot +0.96 (z +5.3)
+    win lead depends on enemy magic share: high minus low +40.2 +- 15.5 pts vs card item
+    augment Dawnbringer's Resolve: 10 holders vs 3.0 expected (x3.3, z 4.0)
+    augment It's Critical: 4 holders vs 0.8 expected (x5.2, z 3.7)
+ksante       Force of Nature (112 Tank holders; this champ 3, 2 wins) vs Kaenic Rookern (273; this champ 10, 5 wins) [card swap]
+    holders differ: buy slot +0.52 (z +4.0)
+    augment Vulnerability: 4 holders vs 0.9 expected (x4.2, z 3.1)
+    augment Steadfaster Presence: 7 holders vs 2.3 expected (x3.1, z 3.1)
+    augment Tank It Or Leave It: 3 holders vs 0.8 expected (x3.9, z 2.5)
+fiddlesticks Stormsurge (493 Mage holders; this champ 4, 2 wins) vs Zhonya's Hourglass (415; this champ 22, 8 wins) [card swap]
+    holders differ: game min -1.23 (z -4.2)
+    holders differ: buy slot -0.49 (z -5.9)
+    augment Upgrade Stormsurge: 66 holders vs 15.4 expected (x4.3, z 12.9)
+    augment Weapon of Destiny: 20 holders vs 8.8 expected (x2.3, z 3.8)
+    augment Jeweled Gauntlet: 50 holders vs 33.2 expected (x1.5, z 2.9)
+    augment Donation: 19 holders vs 10.2 expected (x1.9, z 2.8)
+    augment Ultimate Revolution: 22 holders vs 12.5 expected (x1.8, z 2.7)
+malzahar     Stormsurge (493 Mage holders; this champ 3, 2 wins) vs Rabadon's Deathcap (1554; this champ 35, 18 wins) [card swap]
+    holders differ: buy slot -0.43 (z -6.6)
+    augment Upgrade Stormsurge: 66 holders vs 15.4 expected (x4.3, z 12.9)
+    augment Weapon of Destiny: 20 holders vs 8.8 expected (x2.3, z 3.8)
+    augment Jeweled Gauntlet: 50 holders vs 33.2 expected (x1.5, z 2.9)
+    augment Donation: 19 holders vs 10.2 expected (x1.9, z 2.8)
+    augment Ultimate Revolution: 22 holders vs 12.5 expected (x1.8, z 2.7)
+smolder      Randuin's Omen (17 Marksman holders; this champ 1, 0 wins) vs Rapid Firecannon (225; this champ 38, 16 wins) [card swap]
+    holders differ: enemy magic share -0.08 (z -3.1)
+    holders differ: buy slot +1.36 (z +4.9)
+    augment Twice Thrice: 4 holders vs 0.8 expected (x5.1, z 3.6)
+naafiri      Manamune (6 Assassin holders; this champ 0, 0 wins) vs The Collector (255; this champ 16, 3 wins) [card swap]
+    holders differ: buy slot +1.91 (z +4.0)
+kogmaw       Phantom Dancer (115 Marksman holders; this champ 0, 0 wins) vs Kraken Slayer (338; this champ 13, 9 wins) [card swap]
+    holders differ: buy slot +0.70 (z +4.2)
+    augment Big Shot: 10 holders vs 2.7 expected (x3.6, z 4.4)

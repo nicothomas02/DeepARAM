@@ -42,7 +42,7 @@ export type Icon = { id: number; name: string; icon: string | null };
 export type FunStyle = Omit<RawStyle, "items" | "augments" | "verdict" | "combo"> & { verdict: Verdict; items: Icon[]; augments: Icon[]; label: string; key: string; combo?: Icon[] };
 export type FunChampion = { alias: string; name: string; role: string; styles: FunStyle[] };
 
-export const STYLE_LABEL: Record<string, string> = { ap: "AP", onhit: "On-hit", crit: "Crit", lethality: "Lethality", fighter: "Bruiser", tank: "Tank", combo: "Combo" };
+export const STYLE_LABEL: Record<string, string> = { ap: "AP", onhit: "On-hit", crit: "Crit", lethality: "Lethality", fighter: "Bruiser", tank: "Tank", combo: "Hybrid" };
 export const CUE_LABEL: Record<string, string> = {
   tanky: "tanky teams",
   squishy: "squishy teams",
@@ -63,7 +63,8 @@ function shape(s: RawStyle): FunStyle {
     ...s,
     verdict: s.verdict as Verdict,
     label: STYLE_LABEL[s.style] ?? s.style,
-    key: combo ? `combo-${s.combo!.join("-")}` : s.style,
+    // an augment-pair playstyle's tab is "Hybrid" (Nico 2026-12-07, was "Combo"); its old ?build=combo-… key still opens it
+    key: combo ? `hybrid-${s.combo!.join("-")}` : s.style,
     items: s.items.map(itemIcon),
     augments: s.augments.map(augIcon),
     combo,

@@ -22,7 +22,7 @@
     "date": "2026-11-05",
     "lang": "en",
     "question": "Please add an overlay.",
-    "answer": "Thanks for the idea! An in-game overlay with builds and augment picks is on our list for the desktop app. We'll post here when there's news."
+    "answer": "Thanks for the idea! We've decided not to build an in-game overlay. The desktop app shows its build and augment tips in its own window instead, so you can keep it beside the game."
   },
   {
     "id": "eaa638c7-7b22-42dc-8e6c-ab70e888ac40",

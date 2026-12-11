@@ -31,8 +31,6 @@ function ruleFor(req: NextRequest): Rule | null {
     // Saving Favorites and settings happens as you click; the rest is signing in and account changes.
     return req.method === "PUT" ? SHARE : SIGNIN;
   }
-  // The Kitchen's community list and your own submissions are free to read; sending or removing one counts.
-  if (path.startsWith("/api/kitchen")) return req.method === "GET" ? null : WRITE;
   if (req.method === "POST") return WRITE;
   return null;
 }
@@ -82,4 +80,4 @@ export async function middleware(req: NextRequest) {
   );
 }
 
-export const config = { matcher: ["/api/log", "/api/profile", "/api/games", "/api/history", "/api/account", "/api/account/:path*", "/api/kitchen/:path*", "/api/contact", "/champions/:alias", "/items/:slug", "/augments/:slug"] };
+export const config = { matcher: ["/api/log", "/api/profile", "/api/games", "/api/history", "/api/account", "/api/account/:path*", "/api/contact", "/champions/:alias", "/items/:slug", "/augments/:slug"] };
