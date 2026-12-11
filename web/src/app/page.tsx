@@ -307,7 +307,7 @@ export default function Home() {
               <h2>
                 <T>Most simulated damage</T>
               </h2>
-              <Link href="/simulator/leaderboards">
+              <Link href="/simulator?tab=leaderboards">
                 <T ns="tables">Full leaderboard →</T>
               </Link>
             </div>
