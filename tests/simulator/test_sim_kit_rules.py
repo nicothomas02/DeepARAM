@@ -4,6 +4,8 @@ Yasuo's Steel Tempest and Yone's Mortal Steel knock up only on their third cast 
 Yasuo's Last Breath needs an airborne target (needs_airborne), and their Q crits spare BaseDamage (no_crit_flat)."""
 from __future__ import annotations
 
+import json
+
 from sim_paths import DATA_DIR, load_json
 
 
@@ -87,3 +89,27 @@ def test_ksante_mark_deals_max_health_damage():
     c = next(c for c in load_json(DATA_DIR / "champions.json")["champions"] if c["id"] == "KSante")
     hits = c["passives"][0]["hits"]
     assert any(h["target"] == "target_max_hp" and h["scaling"]["const"] == 0.02 for h in hits)
+
+
+def test_smolder_dragon_practice_stacks(run_sim):
+    """Dragon Practice (client text 16.24): Q, W's explosion and E's shots deal magic damage per stack on top
+    (QDamagePerStack 0.25, WDamagePerStack 0.55, EDamagePerStack 0.08 a shot), and Q burns for true damage only from
+    225 stacks (StackTier3). Stacks come from the fight's game minute (kit ability_stacks_pm, fitted on his archived
+    games), so magic grows with level and the burn needs more stacks than 18 minutes give, unless Stackosaurus Rex adds them."""
+    c = next(c for c in load_json(DATA_DIR / "champions.json")["champions"] if c["id"] == "Smolder")
+    q = _q("Smolder")
+    burn = next(h for h in q["hits"] if h["calc"] == "Tier3_Burn")
+    assert burn["min_stacks"] == 225 and burn["per_stack"]["const"] == 5e-05
+    assert any(h["type"] == "magic" and h["per_stack"]["const"] == 0.25 for h in q["hits"])
+    assert c["kit"]["effects"]["ability_stacks_pm"] > 0
+
+    def types(level, augs=""):
+        args = ["--champ", "Smolder", "--items", "infinity_edge", "--trials", 100, "--seed", 7, "--json", "--set", f"level={level}"]
+        if augs:
+            args += ["--augs", augs]
+        return json.loads(run_sim("mayhem_sim", args, check=True).stdout)["builds"][0]["summary"]["share_by_type"]
+
+    early, late = types(8), types(18)
+    assert 0 < early["magic"] < late["magic"]
+    assert late["true"] < 0.02
+    assert types(18, "stackosaurus_rex")["true"] > 0.1
