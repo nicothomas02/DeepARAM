@@ -187,7 +187,15 @@ fn input_log(app: &AppHandle, line: serde_json::Value) {
     }
     let dir = base.join("offers");
     let _ = std::fs::create_dir_all(&dir);
-    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join("inputs.jsonl")) {
+    let path = dir.join("inputs.jsonl");
+    // a new game's log opens with the app version that played it, for the per-release read accuracy (after-game
+    // read_accuracy.py, Nico 2026-12-11); a restart mid-game adds its own on the resumed line
+    let first = !path.exists();
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(&path) {
+        if first {
+            let v = serde_json::json!({"now": line["now"], "app": app.package_info().version.to_string()});
+            let _ = crate::append_line(&mut f, &v.to_string());
+        }
         let _ = crate::append_line(&mut f, &line.to_string());
     }
 }
@@ -612,7 +620,7 @@ fn resume(app: &AppHandle, game_time: f64) {
         s.track = r.track;
         s.headliner.lines(r.headliners.iter().map(String::as_str));
         let now = clock(&s);
-        input_log(app, serde_json::json!({"now": now, "resumed": [game_time, picked]}));
+        input_log(app, serde_json::json!({"now": now, "resumed": [game_time, picked], "app": app.package_info().version.to_string()}));
     }
     for id in picked {
         companion::auto_taken(app, id);

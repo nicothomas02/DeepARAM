@@ -2468,7 +2468,7 @@
    "games": 314723,
    "pooled": {
     "win_rate": 0.4932,
-    "games": 329694,
+    "games": 325440,
     "patches": 3
    }
   },
@@ -5048,7 +5048,7 @@
    "games": 1261759,
    "pooled": {
     "win_rate": 0.4849,
-    "games": 1271743,
+    "games": 1263237,
     "patches": 2
    }
   },
@@ -5220,7 +5220,7 @@
    "games": 301310,
    "pooled": {
     "win_rate": 0.4556,
-    "games": 316161,
+    "games": 303510,
     "patches": 3
    }
   },

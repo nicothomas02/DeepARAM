@@ -25,6 +25,9 @@ export type DamageTypes = {
   boots: number[];
   /** item id (last four digits) -> [name, total cost, the components it's built from (ids)], for "buy now" */
   recipes: Record<string, [string, number, number[]]>;
+  /** Items the shop never sells but you can end up holding (a free upgrade such as Diadem of Songs, Ornn's
+   *  Masterworks): item id (last four digits) -> [name, value in gold], so the after-game build lists them too. */
+  upgrades?: Record<string, [string, number]>;
   /** The game's "own only one" groups (item ids, last four digits) the build engine enforces (lib/item-limits.ts). */
   limits: number[][];
   /** Groups the shop enforces unless you took an augment that lifts them for `lift` (Icathia's Fall: Sunfire Aegis and
@@ -108,6 +111,7 @@ export function damageTypes(): DamageTypes {
     items: {},
     boots: [],
     recipes: {},
+    upgrades: {},
     limits: (limits as { group: string; items: number[] }[])
       .filter((g) => !LIFTED_BY[g.group])
       .map((g) => [...new Set(g.items.map((i) => (i >= 100000 ? i % 10000 : i)))]),
@@ -178,6 +182,8 @@ export function damageTypes(): DamageTypes {
         it.gold.total,
         (it.from ?? []).map(short),
       ];
+    else if (it.maps?.["12"] && it.gold && !it.gold.purchasable && it.gold.total >= 1000 && !out.upgrades![short(id)])
+      out.upgrades![short(id)] = [it.name ?? "", it.gold.total];
     // Finished items and boots only: components say little about what a champion is building.
     const boots = it.tags?.includes("Boots") ?? false;
     if (boots && !out.boots.includes(Number(id) % 10000))

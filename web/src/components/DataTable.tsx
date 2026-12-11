@@ -59,6 +59,10 @@ export type Column = {
   estKey?: string;
   /** For "champion" columns: the row key holding its build badges, comma-separated ("tech", "low"; lib/build-badges.ts). */
   badgeKey?: string;
+  /** For "champion" columns: the row key holding a score trend ("up" or "down"), shown as an arrow after the name, and
+   *  the row key holding its hover text. Its own outlined look, so it never reads as a win-rate change. */
+  trendKey?: string;
+  trendTipKey?: string;
   /** For "champion" columns: the row key holding how a Simulator build was found, shown as a marker icon after the name:
    *  "projected" (the Simulator's own best build) or "simulated" (players' own build, simulated). */
   simKey?: string;
@@ -314,7 +318,9 @@ function NameMarks({ row: r, col: c }: { row: Row; col: Column }) {
   const badges = c.badgeKey && r[c.badgeKey] ? String(r[c.badgeKey]) : null;
   const mark = c.markKey && (r[c.markKey] === "buff" || r[c.markKey] === "nerf") ? String(r[c.markKey]) : null;
   const sim = c.simKey && (r[c.simKey] === "projected" || r[c.simKey] === "simulated") ? String(r[c.simKey]) : null;
-  if (!style && !dmg && !badges && !mark && !sim) return null;
+  const trend = c.trendKey && (r[c.trendKey] === "up" || r[c.trendKey] === "down") ? String(r[c.trendKey]) : null;
+  const trendTip = trend && c.trendTipKey && r[c.trendTipKey] ? String(r[c.trendTipKey]) : undefined;
+  if (!style && !dmg && !badges && !mark && !sim && !trend) return null;
   return (
     <span className="name-marks">
       {(style || dmg) && (
@@ -335,6 +341,11 @@ function NameMarks({ row: r, col: c }: { row: Row; col: Column }) {
         </small>
       )}
       {sim && <Mark kind={sim === "projected" ? "estimated" : "sim"} parts={SIM_MARK[sim]} />}
+      {trend && (
+        <small className={`score-trend score-trend-${trend}`} title={trendTip} aria-label={trendTip} role="img">
+          {trend === "up" ? "↗" : "↘"}
+        </small>
+      )}
     </span>
   );
 }
