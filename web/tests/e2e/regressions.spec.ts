@@ -305,12 +305,12 @@ test("Home tier card: the first tap selects a champion, the second opens it", as
   await expect(page).toHaveURL(new RegExp(`${href}$`));
 });
 
-// 2026-12-05 (Nico: build tabs): each tab reads its style, DeepScore ring and share of games; the other tabs' situational
-// items fold under "From other styles", and a tap on one opens its tab. 2026-12-06 ("Show single best option for each
+// 2026-12-05 (Nico: build tabs): each tab reads its style, DeepScore ring and share of games. 2026-12-11 ("remove
+// situational items"): no Situational items box (nor its "From other styles" fold) on any tab. 2026-12-06 ("Show single best option for each
 // champ build style"): one build per tab and no Items 4 to 6 alternatives. 2026-12-11 ("toggle between recommended and
 // popular for each build tab"): a tab whose DeepBuild isn't what players build has a DeepBuild | Popular toggle (DeepBuild
 // first), and an old ?build=popular link opens the champion's own build's tab on Popular.
-test("champion build tabs: one build per tab and From other styles", async ({ page }) => {
+test("champion build tabs: one build per tab, no Situational items", async ({ page }) => {
   await page.goto("/champions/Gnar");
   const tabs = page.locator(".cp-style-tablist [role=tab]");
   expect(await tabs.count()).toBeGreaterThan(1);
@@ -319,12 +319,7 @@ test("champion build tabs: one build per tab and From other styles", async ({ pa
   const panel = page.locator("[role=tabpanel]:visible");
   await expect(page.locator(".cp-slot-pick")).toHaveCount(0);
   await expect(panel.locator(".cp-buy-order:visible")).toHaveCount(1);
-  const other = panel.locator(".cp-sit-other:visible");
-  await other.locator("summary").click();
-  const tile = other.locator("[data-goto-build]").first();
-  const key = await tile.getAttribute("data-goto-build");
-  await tile.click();
-  await expect(page.locator(`#build-tab-${key}`)).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator(".cp-best-sit, .cp-sit-other")).toHaveCount(0);
 
   await page.goto("/champions/Gnar?build=popular");
   await expect(page.locator(".cp-style-tablist [role=tab][aria-selected=true]")).toHaveCount(1);
@@ -421,23 +416,27 @@ test("champion build tabs: every tab in the bar, highest DeepScore first, projec
   await expect(page.locator("#tab-fun-builds")).toHaveCount(0);
 });
 
-// Nico 2026-12-06: a situational item that wins a lot but few buy shows why players buy it: the top driver's icon
-// on the tile (Kled's Sunfire Aegis: Icathia's Fall), named on hover, as a correlation (lib/item-drivers.ts).
-test("situational items: a rarely bought winner carries its top driver, named on hover", async ({ page }) => {
-  await page.goto("/champions/Kled");
-  const tile = page.locator("[role=tabpanel]:visible .cp-sit-grid .cp-sit-tile").filter({ has: page.locator(".cp-driver-badge") }).first();
-  await expect(tile).toBeVisible();
-  await expect(tile).toHaveAttribute("title", /Bought more with · .+× as likely.*Correlation, not cause/);
-  const badge = tile.locator(".cp-driver-badge");
-  const [t, b] = [await tile.boundingBox(), await badge.boundingBox()];
-  // on the tile's top-left corner, apart from an augment swap's bottom-right badge
-  expect(b!.y).toBeLessThan(t!.y + t!.height / 2);
-  expect(b!.x).toBeLessThan(t!.x + t!.width / 2);
-  // with a mouse the item card covers the tip, so the card carries the same line
-  if (test.info().project.name === "desktop") {
-    await tile.locator("img.cp-icon").hover();
-    await expect(page.locator(".hover-card .hover-card-note")).toHaveText(/Bought more with · .+× as likely.*Correlation, not cause/);
-  }
+// Nico 2026-12-11 ("remove situational items, maybe incorporate augment icon hover on all items section for ones to
+// note"): an All items tile whose item an augment calls for carries that augment's icon in its corner, and one an enemy
+// lineup calls for a glyph; each names its reason on hover, focus or tap. And the summoner spell pair opens the card's
+// build row ("summoner spells visible at top where card is"), not the header's glance row.
+test("champion page: augment and situation notes on All items, spells in the card", async ({ page }) => {
+  await page.goto("/champions/Garen");
+  await expect(page.locator("[role=tabpanel]:visible .cp-spell-box .cp-spell-tip")).toHaveCount(2);
+  await expect(page.locator("[role=tabpanel]:visible .cp-spell-box .cp-spell-tip").first()).toHaveAttribute("aria-label", /\w/);
+  await expect(page.locator(".cp-glance .cp-spell-tip")).toHaveCount(0);
+  // an old #situational link opens the All items fold
+  await page.goto("/champions/Garen#situational");
+  await page.locator("#all-items").scrollIntoViewIfNeeded();
+  await expect(page.locator("#all-items")).toBeVisible();
+  const aug = page.locator(".cp-tile .cp-tile-note:not(.cp-tile-note-sit)").first();
+  await expect(aug).toBeVisible({ timeout: 15_000 });
+  await expect(aug.locator("img")).toHaveAttribute("src", /\/icons\/augments\/\d+\.webp$/);
+  await expect(aug).toHaveAttribute("aria-label", /\w+ · \w/);
+  await aug.click();
+  await expect(aug).toBeFocused();
+  const sit = page.locator(".cp-tile .cp-tile-note-sit").first();
+  await expect(sit).toHaveAttribute("aria-label", /^Vs /);
 });
 
 // Nico 2026-12-06: DeepScore is the default order, popularity and win rate a click away. Team shapes used to open in
@@ -458,33 +457,22 @@ test("team shapes open on DeepScore and can switch to most played or win rate", 
   expect([...n].sort((a, b) => b - a)).toEqual(n);
 });
 
-// Nico 2026-12-06: "Situational items repeated twice" and "Builds by style (at bottom) is repetitive". Each build tab's
-// situational icons name each item once (an augment swap and a situation could pick the same one), the page has one
-// situational list per tab and no section twice, and the crit sell tile shows the crit icon, not an item.
-test("champion pages: no item list or section twice, each situational item once", async ({ page }) => {
+// Nico 2026-12-06: "Situational items repeated twice" and "Builds by style (at bottom) is repetitive": no section twice.
+// 2026-12-11: the Situational items box left the card for notes on All items.
+test("champion pages: no item list or section twice, no Situational items", async ({ page }) => {
   for (const alias of ["Zeri", "Jinx", "Amumu", "Ahri", "Yunara"]) {
     await page.goto(`/champions/${alias}`);
     await expect(page.getByRole("heading", { name: "Builds by style" })).toHaveCount(0);
     const titles = await page.locator("main h2, main h3").evaluateAll((els) => els.map((e) => e.textContent?.replace(/\s*\d+$/, "").trim()));
     expect(titles.filter((t, i) => titles.indexOf(t) !== i), alias).toEqual([]);
     await expect(page.locator("main h3", { hasText: /^Situational items/ })).toHaveCount(0);
-    const fold = page.locator(".cp-style-tablist .cp-tab-more > button");
-    if (await fold.count()) await fold.click();
-    const tabs = page.locator(".cp-style-tablist [role=tab]");
-    for (let i = 0; i < (await tabs.count()); i++) {
-      await tabs.nth(i).click();
-      const panel = page.locator("[role=tabpanel]:visible");
-      expect(await panel.locator(".cp-best-sit:visible").count(), alias).toBeLessThanOrEqual(1);
-      const ids = await panel
-        .locator(".cp-best-sit:visible > .cp-sit-grid .cp-sit-tile img.cp-icon")
-        .evaluateAll((els) => els.map((e) => Number((e.getAttribute("src") ?? "").match(/(\d+)\.\w+$/)?.[1] ?? 0) % 10000).filter(Boolean));
-      expect(ids.filter((id, k) => ids.indexOf(id) !== k), `${alias} tab ${i}`).toEqual([]);
-    }
+    await expect(page.locator(".cp-best-sit")).toHaveCount(0);
   }
 });
 
-// Nico 2026-12-06: Augment synergies sit right under the augment list, and each pair shows how often a game offers both
-// (lib/pair-odds.ts), with the reason on hover or tap.
+// Nico 2026-12-06: Augment synergies sit under the augment list, and each pair shows how often a game offers both
+// (lib/pair-odds.ts), with the reason on hover or tap. 2026-12-11: Special augment choices sit right under the augments,
+// before the synergies.
 test("champion page: augment synergies under the augment list, with the chance both are offered", async ({ page }) => {
   await page.goto("/champions/Zeri");
   const combos = page.locator("#combos");
@@ -495,7 +483,10 @@ test("champion page: augment synergies under the augment list, with the chance b
   await expect(odds.first()).toHaveAttribute("aria-label", /Both offered in one game/);
   const y = async (sel: string) => (await page.locator(sel).first().boundingBox())?.y ?? Infinity;
   expect(await y("#augments")).toBeLessThan(await y("#combos"));
-  if (await page.locator("#headliners").count()) expect(await y("#combos")).toBeLessThan(await y("#headliners"));
+  if (await page.locator("#headliners").count()) {
+    expect(await y("#augments")).toBeLessThan(await y("#headliners"));
+    expect(await y("#headliners")).toBeLessThan(await y("#combos"));
+  }
 });
 
 // 2026-12-06 (Nico: "For wod and pentakill choices make sure they show best option using DeepScore rather than most

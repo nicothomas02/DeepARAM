@@ -6,6 +6,7 @@ import RowLink from "@/components/RowLink";
 import WinRate, { Sampled } from "@/components/WinRate";
 import DeepScore from "@/components/DeepScore";
 import FewPlayers from "@/components/champion/FewPlayers";
+import ItemNotes from "@/components/champion/ItemNotes";
 import { Cell, ItemIcon, ItemName, pct, Row, signed, tone } from "@/components/champion/Ranked";
 import type { ChampionLists } from "@/lib/champion-lists";
 import type { ItemTier } from "@/lib/items";
@@ -141,7 +142,8 @@ export function LazyItems({ alias, help, earlierHelp }: { alias: string; help: s
                 <div key={r.id} className="cp-tile" role="listitem">
                   <ItemIcon id={r.id} info={data.info} />
                   <ItemName id={r.id} info={data.info} />
-                  {r.few && <FewPlayers augment={r.few.augment} build={r.few.build} situation={r.few.situation} />}
+                  {r.notes && <ItemNotes notes={r.notes} item={{ id: r.id, name: data.info[r.id]?.name ?? "" }} />}
+                  {r.few && <FewPlayers augment={r.few.augment} build={r.few.build} />}
                   {r.deepScore !== undefined && <DeepScore value={r.deepScore} edge={r.deepEdge} help={help} />}
                   <Cell value={signed(r.lift)} label="Win rate boost" tone={tone(r.lift)} />
                   <Cell value={<WinRate p={r.winRate} n={r.games} />} label="Win rate" />

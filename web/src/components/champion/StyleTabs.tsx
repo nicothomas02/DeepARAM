@@ -15,7 +15,7 @@ import { STYLE_ICON } from "@/lib/build-labels";
 // simulator's path is only projected (real games too few to test it), the toggle reads DeepBuild | Projected instead.
 // `param`: a link's ?<param>=<tab key> opens that tab (the Tier List's build rows link ?build=ap); a tab's `keys` open it
 // too, and its popular key opens it on Popular (the old Recommended / Most popular tabs' ?build=recommended|popular).
-// Elements inside a panel with data-goto-build="<key>" switch to that tab (the "From other styles" situational items).
+// Elements inside a panel with data-goto-build="<key>" switch to that tab (TipButton goto).
 export type BuildTab = {
   key: string;
   keys?: string[];

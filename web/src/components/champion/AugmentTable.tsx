@@ -258,8 +258,6 @@ export default function AugmentTable({
   const hasPicks = rows.some((r) => r.stages);
   // Why an augment ranks where it does (visitor feedback 2026-11-06): what it does, then how much it moves this
   // champion's win rate, in plain words. The biggest boost on the champion says so.
-  const champ = champion ? names("champions", champion, champion.replace(/([a-z])([A-Z])/g, "$1 $2")) : "";
-  const topLift = Math.max(...rows.map((r) => r.lift ?? -Infinity));
   const augName = (id: number) => {
     const r = byId.get(id);
     return r ? names("augments", id, r.name) : String(id);
@@ -282,12 +280,6 @@ export default function AugmentTable({
       // The reason translates as a template with the augments' names in the page's language.
       const w = p.why ? synergyWhyTemplate(p.why, [[byId.get(a.id)?.name ?? "", a.id], [byId.get(p.with)?.name ?? "", p.with]]) : null;
       parts.push(w ? `${line} ${t(w.key, Object.fromEntries(w.ids.map((id, i) => [String(i + 1), augName(id)])))}` : line);
-    }
-    const n = Math.abs((a.lift ?? 0) * 100).toFixed(1);
-    if (champ && a.lift !== undefined) {
-      if (a.lift === topLift && a.lift >= 0.005) parts.push(t("The biggest win rate boost of any augment on {champ}: +{n} pts.", { champ, n }));
-      else if (a.lift >= 0.005) parts.push(t("Raises {champ}'s win rate by {n} pts.", { champ, n }));
-      else if (a.lift <= -0.005) parts.push(t("Lowers {champ}'s win rate by {n} pts.", { champ, n }));
     }
     return parts.filter(Boolean).join(" ");
   };
