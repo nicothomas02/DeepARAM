@@ -11,7 +11,8 @@ their team (a game is longer than a fight, so only shares compare):
   cc        time crowd-controlling others  deaths        deaths (sim: chance to die in the fight)
 For each player and stat, residual = real share - simulated share (points). A mechanic the simulator misses shows up
 as a residual that keeps the same sign for everything that has it, so residuals are grouped by:
-  champion / role / range / kit tags   mean residual of its players (a kit gap);
+  champion                             mean residual of its players (a kit gap);
+  build:<style>                        2+ items of one kind (on-hit, lethality...), against the same champion;
   item / augment                       mean residual of holders against other players of the same champion;
   fx:<effect>                          the same over every item and augment carrying that simulator effect key
                                        (a whole mechanic: on-hit, burn, spellblade, shields...).
@@ -121,12 +122,14 @@ def shares(rows, real):
 def features(p, champ_info, items_data, aug_data, aug_by_id, real):
     """(feature, kind) pairs for one player. kind: 'kit' (raw residual) or 'held' (against the same champion)."""
     f = [(f"champion:{p['c']}", "kit")]
-    info = champ_info.get(p["c"], {})
-    if info.get("role"):
-        f.append((f"role:{info['role']}", "kit"))
-    f.append(("range:ranged" if info.get("ranged") else "range:melee", "kit"))
-    for t in info.get("tags") or []:
-        f.append((f"tag:{t}", "kit"))
+    # No champion-class groups (Nico 2026-12-11: builds, items and augments change how a champion plays, so a class
+    # says little). Build styles instead: an item role (on-hit, lethality, enchanter...) on 2+ of the player's
+    # items, judged against other players of the same champion.
+    roles = defaultdict(int)
+    for k in p["items"]:
+        for r in items_data.get(k, {}).get("roles") or []:
+            roles[r] += 1
+    f += [(f"build:{r}", "held") for r, n in roles.items() if n >= 2]
     for sp in real[p["key"]].get("spells") or []:  # summoner spells: the simulator models Mark only
         f.append((f"spell:{SPELLS.get(sp, sp)}", "held"))
     fx = set()
@@ -212,10 +215,10 @@ def analyse(players, champ_info, items_data, aug_data, aug_by_id, real, seed=1):
 
 def describe(stat, r):
     who = r["feature"].split(":", 1)
-    kind = {"spell": "players taking ", "champion": "", "role": "role ", "range": "", "tag": "class ", "item": "holders of ", "augment": "holders of ",
+    kind = {"spell": "players taking ", "champion": "", "build": "builds with 2+ items of kind ", "item": "holders of ", "augment": "holders of ",
             "fx": "every item/augment with sim effect "}[who[0]]
     side = "more" if r["effect"] > 0 else "less"
-    vs = " than the sim gives them (vs other players of the same champions)" if who[0] in ("item", "augment", "fx", "spell") else " than the sim gives them"
+    vs = " than the sim gives them (vs other players of the same champions)" if who[0] in ("item", "augment", "fx", "spell", "build") else " than the sim gives them"
     return (f"{kind}{who[1]}: real {PLAIN[stat]} share {abs(r['effect']):.1f} pts {side}{vs}; "
             f"{r['players']} players, {r['champions']} champions, z {r['z']}, halves {r['halves'][0]:+.1f}/{r['halves'][1]:+.1f}")
 
@@ -274,7 +277,7 @@ def main():
         sections = (("Mechanics (an effect shared by several items/augments)", ("fx",)),
                     ("Items, augments and summoner spells", ("item", "augment", "spell")),
                     ("Champion kits", ("champion",)),
-                    ("Classes", ("role", "range", "tag")))
+                    ("Build styles (2+ items of one kind, vs the same champion)", ("build",)))
         for title, kinds in sections:
             part = [(st_, r) for st_, r in flat if r["feature"].split(":", 1)[0] in kinds]
             part.sort(key=lambda x: (not x[1]["new"], -abs(x[1]["z"]) * min(1.0, abs(x[1]["effect"]) / 2)))
