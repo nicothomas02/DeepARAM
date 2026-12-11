@@ -2655,6 +2655,12 @@ void PlanRun::swaps_in_path() {
     if (r < 0) continue;
     const Val item = Val::obj({{"name", s.get("item").get("name")}, {"icon", s.get("item").get("icon")}});
     splice(path, r, 1);
+    // a swap that takes out the pen item penSecond placed ends that rule (an item that refills the slot later, like
+    // sellMismatch's, is not its placement)
+    if (!penWhy.empty() && num_eq(penNow.get("id"), owned_id(iid(rep)))) {
+      used.erase("penSecond");
+      penWhy = "";
+    }
     const Val slot = BUY_SLOT().get(owned_id(id));
     double at = r;
     if (slot.truthy()) {
@@ -3121,6 +3127,7 @@ void PlanRun::sell_mismatch() {
   if (back.truthy()) path[static_cast<size_t>(j)] = back;
   else {
     splice(path, j, 1);
+    j = -1;  // the sold item left the path: every item left counts in free() (archive 2026-12-10, Morgana)
     // nothing held its place: the champion's next listed item of the build's type fills the last slot
     Arr later;
     for (const Val& r : each(slotRows)) {
