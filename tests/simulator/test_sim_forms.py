@@ -92,7 +92,10 @@ def _jayce_without(run_sim, tmp_path, key):
 
 
 def _jayce(run_sim, extra):
-    out = run_sim("mayhem_sim", extra + ["--champ", "Jayce", "--trials", "100", "--seed", "7", "--json"], check=True)
+    # One enemy at a time (team_size=1): with several, enemies are in melee reach often enough that Cannon Form's
+    # range no longer shows in his attack share, which is what these checks are about.
+    out = run_sim("mayhem_sim", extra + ["--champ", "Jayce", "--trials", "100", "--seed", "7", "--json",
+                                         "--set", "team_size=1"], check=True)
     return json.loads(out.stdout)["builds"][0]["summary"]
 
 
