@@ -15,7 +15,7 @@ nm = lambda i: dd.get(str(i % 100000 if i > 200000 else i), {}).get('name', str(
 def stat(cid, i):
     r = IT[cid]['items'].get(str(i)) or IT[cid]['items'].get(str(i % 10000))
     if not r: return None
-    g, w = r; a = (AF.get(cid, {}).get('hold', {}).get(str(i)) or [0, 0])[1]
+    g, w = r; sh, a = (AF.get(cid, {}).get("hold", {}).get(str(i)) or [0, 0]); a = a * MODE(sh)
     p = w / g
     return dict(free=100 * p - a, se=100 * math.sqrt(p * (1 - p) / g), pick=g / H[cid][0], g=g)
 def slot(alias, i, pos):
@@ -30,6 +30,8 @@ for x in d:
     dflt = x['rec']['style'] if x['rec'] else x['mainStyle']
     for b in x['builds']:
         if not b['niche'] or b['style'] == dflt: continue
+        sls = [slot(x['a'], i, k) for k, i in enumerate(b['core'])]
+        if sum(sls) / len(sls) > 3: continue  # late items of another build (Zeri), not a style
         diffs = []; ses = []; picks = []
         for k, i in enumerate(b['core']):
             s = stat(cid, i)

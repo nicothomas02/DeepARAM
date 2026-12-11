@@ -430,6 +430,11 @@ describe("a well-played style whose items clearly win more takes the default (st
     expect(p.builds[0].style).toBe("ap");
     expect(p.builds.some((b) => b.contends)).toBe(false);
   });
+  it("a style whose items its players buy late isn't a style to open with (Zeri: Bloodthirster and Mercurial come 5th in her crit builds)", () => {
+    const p = championPage("Zeri")!;
+    expect(p.builds.some((b) => b.contends)).toBe(false);
+    expect(p.builds[0].style).toBe("crit");
+  });
   it("on every champion, at most one style contends, with 5%+ of games and core items each 2%+ of games", () => {
     let n = 0;
     for (const alias of Object.keys(championIds)) {

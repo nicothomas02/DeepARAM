@@ -1139,11 +1139,15 @@ export function championPage(alias: string): ChampionPage | null {
     const lead = (a: Archetype) => {
       const ds: number[] = [];
       let v = 0;
+      const slots = (a.core ?? []).map((i0, k) => { const i = bought(i0) % 10000; return ownSlots[String(i)] ?? BUY_SLOT.items[String(i)] ?? k + 1; });
+      // A style is a build its players open with: core items bought 4th or later on average are another build's late
+      // items (Nico 2026-12-11, Zeri: Bloodthirster and Mercurial come 5th in her crit builds), which card slot swaps judge.
+      if (slots.reduce((x, y) => x + y, 0) / Math.max(1, slots.length) > 3) return null;
       for (const [k, i0] of (a.core ?? []).entries()) {
         const i = bought(i0);
         const s = freeOf(i);
         if (!s || s.pick < RECOMMENDED_MIN_PICK) return null;
-        const slot = ownSlots[String(i % 10000)] ?? BUY_SLOT.items[String(i % 10000)] ?? k + 1;
+        const slot = slots[k];
         const j = path[Math.min(path.length, slot) - 1];
         const t = boughtForm(j) === boughtForm(i) ? null : freeOf(j);
         if (!t) continue;
