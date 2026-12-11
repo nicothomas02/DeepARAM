@@ -103,10 +103,7 @@ export default function SearchPalette({ pages }: { pages: SearchItem[] }) {
     load();
   }, [open, load]);
 
-  // The key hint matches the keyboard: ⌘K on a Mac, Ctrl K elsewhere (the Windows app showed ⌘K, NicoPC 2026-12-04).
-  // Set after the first render, so the server's page and the browser's first render agree.
-  const [mac, setMac] = useState(true);
-  useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)), []);
+  const searchKey = useSearchKey();
 
   let group = "";
   return (
@@ -117,7 +114,7 @@ export default function SearchPalette({ pages }: { pages: SearchItem[] }) {
           <path d="m20 20-4-4" />
         </svg>
         <span className="search-label">{t("Search")}</span>
-        <kbd>{mac ? "⌘K" : "Ctrl K"}</kbd>
+        <kbd>{searchKey}</kbd>
       </button>
       {open && (
         <div className="palette-bg" onMouseDown={(e) => e.target === e.currentTarget && setOpen(false)}>
@@ -169,4 +166,12 @@ export default function SearchPalette({ pages }: { pages: SearchItem[] }) {
       )}
     </>
   );
+}
+
+/** The search key as the keyboard labels it: ⌘K on a Mac, Ctrl K elsewhere (the Windows app showed ⌘K, NicoPC
+ *  2026-12-04). Set after the first render, so the server's page and the browser's first render agree. */
+export function useSearchKey() {
+  const [mac, setMac] = useState(true);
+  useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)), []);
+  return mac ? "⌘K" : "Ctrl K";
 }

@@ -24,7 +24,7 @@
  "Sign out": "Cerrar sesión",
  "Profile": "Perfil",
  "Display name": "Nombre visible",
- "Your name and icon show on your account page. Your name also appears on builds you share in The Kitchen.": "Tu nombre y tu icono aparecen en la página de tu cuenta. Tu nombre también aparece en las builds que compartes en La Cocina.",
+ "Your name and icon show on your account page.": "Tu nombre y tu icono aparecen en la página de tu cuenta.",
  "Choose an icon": "Elige un icono",
  "Search champions": "Buscar campeones",
  "Icon": "Icono",
@@ -103,7 +103,6 @@
  "Add a display name and icon": "Añade un nombre y un icono",
  "Settings sync to every browser you sign in on": "Tus ajustes se sincronizan en cada navegador donde inicies sesión",
  "Jump to": "Ir a",
- "Kitchen builds": "Builds para La Cocina",
  "Sign-in and security": "Inicio de sesión y seguridad",
  "Name and icon": "Nombre e icono",
  "Messages": "Mensajes",
@@ -118,13 +117,12 @@
  "What an account gets you": "Lo que te da una cuenta",
  "Your own Mayhem stats": "Tus propias estadísticas de Mayhem",
  "Connect Mayhem Stats on the computer where you play to see your win rate, champions, augments and recent games here.": "Conecta Mayhem Stats en el ordenador donde juegas para ver aquí tu tasa de victorias, campeones, aumentos y partidas recientes.",
- "Builds in The Kitchen": "Builds en La Cocina",
- "Send builds from the Simulator. Approved ones show in The Kitchen with your display name.": "Envía builds desde el Simulador. Las aprobadas aparecen en La Cocina con tu nombre visible.",
  "Settings on every device": "Tus ajustes en todos los dispositivos",
  "Your settings, like motion, sound and page detail, follow you to every browser you sign in on.": "Tus ajustes, como movimiento, sonido y detalle de página, te siguen a cada navegador donde inicies sesión.",
  "Your name and icon": "Tu nombre e icono",
  "Pick a display name and a champion icon for your account.": "Elige un nombre visible y un icono de campeón para tu cuenta.",
  "Free, and you never need your Riot password.": "Gratis, y nunca necesitas tu contraseña de Riot.",
  "Profile, sign-in and security": "Perfil, inicio de sesión y seguridad",
- "Owner tools: messages, Simulator accuracy and site text →": "Herramientas del propietario: mensajes, precisión del simulador y textos del sitio →"
+ "Owner tools: messages, Simulator accuracy and site text →": "Herramientas del propietario: mensajes, precisión del simulador y textos del sitio →",
+ "Profile settings": "Ajustes del perfil"
 }

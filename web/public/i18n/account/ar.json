@@ -24,7 +24,7 @@
  "Sign out": "تسجيل الخروج",
  "Profile": "الملف الشخصي",
  "Display name": "الاسم المعروض",
- "Your name and icon show on your account page. Your name also appears on builds you share in The Kitchen.": "يظهر اسمك وأيقونتك في صفحة حسابك. ويظهر اسمك أيضًا على البنيات التي تشاركها في المطبخ.",
+ "Your name and icon show on your account page.": "يظهر اسمك وأيقونتك في صفحة حسابك.",
  "Choose an icon": "اختر أيقونة",
  "Search champions": "ابحث عن الأبطال",
  "Icon": "الأيقونة",
@@ -103,7 +103,6 @@
  "Add a display name and icon": "أضف اسمًا وأيقونة",
  "Settings sync to every browser you sign in on": "تتزامن إعداداتك مع كل متصفح تسجّل الدخول منه",
  "Jump to": "انتقل إلى",
- "Kitchen builds": "بناياتك في المطبخ",
  "Sign-in and security": "تسجيل الدخول والأمان",
  "Name and icon": "الاسم والأيقونة",
  "Messages": "الرسائل",
@@ -118,13 +117,12 @@
  "What an account gets you": "ما الذي يمنحك إياه الحساب",
  "Your own Mayhem stats": "إحصائيات Mayhem الخاصة بك",
  "Connect Mayhem Stats on the computer where you play to see your win rate, champions, augments and recent games here.": "اربط Mayhem Stats على الكمبيوتر الذي تلعب عليه لترى هنا نسبة فوزك وأبطالك وتعزيزاتك وآخر مبارياتك.",
- "Builds in The Kitchen": "بنايات في المطبخ",
- "Send builds from the Simulator. Approved ones show in The Kitchen with your display name.": "أرسل بنايات من المحاكي. تظهر المقبولة منها في المطبخ باسمك المعروض.",
  "Settings on every device": "إعداداتك على كل جهاز",
  "Your settings, like motion, sound and page detail, follow you to every browser you sign in on.": "إعداداتك، مثل الحركة والصوت وتفاصيل الصفحة، تتبعك إلى كل متصفح تسجّل الدخول منه.",
  "Your name and icon": "اسمك وأيقونتك",
  "Pick a display name and a champion icon for your account.": "اختر اسمًا معروضًا وأيقونة بطل لحسابك.",
  "Free, and you never need your Riot password.": "مجاني، ولن تحتاج أبدًا إلى كلمة مرور Riot.",
  "Profile, sign-in and security": "الملف الشخصي وتسجيل الدخول والأمان",
- "Owner tools: messages, Simulator accuracy and site text →": "أدوات المالك: الرسائل ودقة المحاكي ونصوص الموقع ←"
+ "Owner tools: messages, Simulator accuracy and site text →": "أدوات المالك: الرسائل ودقة المحاكي ونصوص الموقع ←",
+ "Profile settings": "إعدادات الملف الشخصي"
 }

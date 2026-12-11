@@ -508,7 +508,7 @@
  "{1}'s slow widens the move speed gap {2} turns into damage.": "{1}のスローで、{2}がダメージに変える移動速度差が広がります。",
  "{1}'s stronger heals and shields feed {2}, which scales with them.": "{1}の強化された回復とシールドが{2}を強化します（それらで伸びる）。",
  "{1}'s summoner spell haste brings {2}'s summoner spell back sooner.": "{1}のサモナースペルヘイストで{2}のサモナースペルが早く戻ります。",
- "Combo": "コンボ",
+ "Hybrid": "ハイブリッド",
  "Only": "片方のみ",
  "Built around": "軸",
  "Average with only this augment of the pair": "ペアのうちこのオーグメントだけの平均",
@@ -543,5 +543,7 @@
  "Allied mages": "味方のメイジ",
  "{n}×+ as likely": "{n}倍以上の確率",
  "New augment: no games with it on this champion yet, so its DeepScore is projected.": "新しいオーグメント：このチャンピオンではまだ試合がないため、DeepScoreは予測値です。",
- "New augment: no games with it on this champion yet, and no projection.": "新しいオーグメント：このチャンピオンではまだ試合がなく、予測値もありません。"
+ "New augment: no games with it on this champion yet, and no projection.": "新しいオーグメント：このチャンピオンではまだ試合がなく、予測値もありません。",
+ "Relies on both augments": "両方のオーグメントが必要",
+ "Relies on one of these augments": "いずれかのオーグメントが必要"
 }

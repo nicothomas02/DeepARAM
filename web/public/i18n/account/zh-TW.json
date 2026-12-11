@@ -24,7 +24,7 @@
  "Sign out": "登出",
  "Profile": "個人檔案",
  "Display name": "顯示名稱",
- "Your name and icon show on your account page. Your name also appears on builds you share in The Kitchen.": "你的名稱和圖示會顯示在帳號頁面上。你的名稱也會顯示在你於廚房分享的出裝上。",
+ "Your name and icon show on your account page.": "你的名稱和圖示會顯示在帳號頁面上。",
  "Choose an icon": "選擇圖示",
  "Search champions": "搜尋英雄",
  "Icon": "圖示",
@@ -103,7 +103,6 @@
  "Add a display name and icon": "新增暱稱和頭像",
  "Settings sync to every browser you sign in on": "設定會同步到你登入的每個瀏覽器",
  "Jump to": "跳到",
- "Kitchen builds": "廚房出裝",
  "Sign-in and security": "登入與安全",
  "Name and icon": "暱稱和頭像",
  "Messages": "留言",
@@ -118,13 +117,12 @@
  "What an account gets you": "帳號能給你什麼",
  "Your own Mayhem stats": "你自己的 Mayhem 數據",
  "Connect Mayhem Stats on the computer where you play to see your win rate, champions, augments and recent games here.": "在你玩遊戲的電腦上連結 Mayhem Stats，就能在這裡看到你的勝率、英雄、強化和最近對戰。",
- "Builds in The Kitchen": "在廚房分享出裝",
- "Send builds from the Simulator. Approved ones show in The Kitchen with your display name.": "從模擬器送出出裝。通過審核的出裝會以你的暱稱顯示在廚房裡。",
  "Settings on every device": "每台裝置都用同樣的設定",
  "Your settings, like motion, sound and page detail, follow you to every browser you sign in on.": "你的設定（如動畫、聲音和頁面詳細程度）會同步到你登入的每個瀏覽器。",
  "Your name and icon": "你的暱稱和頭像",
  "Pick a display name and a champion icon for your account.": "為你的帳號選擇一個暱稱和英雄頭像。",
  "Free, and you never need your Riot password.": "免費，而且永遠不需要你的 Riot 密碼。",
  "Profile, sign-in and security": "個人檔案、登入與安全性",
- "Owner tools: messages, Simulator accuracy and site text →": "站長工具：留言、模擬器準確度和網站文字 →"
+ "Owner tools: messages, Simulator accuracy and site text →": "站長工具：留言、模擬器準確度和網站文字 →",
+ "Profile settings": "個人檔案設定"
 }

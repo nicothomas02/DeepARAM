@@ -107,6 +107,29 @@ interface CompTrendGame {
   kp: number;
   deathsPer10: number;
 }
+/** practice_drills (owner's PC, apps/desktop/src-tauri/src/practice.rs): Practice Tool drills and their verdicts. */
+interface CompDrillStep {
+  step: string;
+  level: number;
+  items: number[];
+  names?: string[];
+  expect: Record<string, number>;
+}
+interface CompDrill {
+  id: string;
+  champ: string;
+  champName: string;
+  item: { key: string; id: number; name: string };
+  checks: string[];
+  steps: CompDrillStep[];
+  verdict: { read: boolean[]; status?: "match" | "off"; off?: string[]; itemStep?: Record<string, [number, number]>; aloneOff?: string[] };
+}
+interface CompDrills {
+  date: string;
+  level: number;
+  done: CompDrill[];
+  open: CompDrill[];
+}
 interface CompTrends {
   sharing?: boolean;
   seat?: boolean;
@@ -271,7 +294,23 @@ interface CompRankedPick {
   score: number;
   parts: CompPart[];
   rec: (CompRec & { nudge: number }) | null;
+  /** The owner's own games on this champion (DeepARAM-PC reviews/my-champions.json), when the app has the file. */
+  me?: CompMyChamp | null;
   trade?: boolean;
+}
+/** One champion in the owner's "your champions" file: games, wins, edge over the field (pts), lift 0..1. */
+interface CompMyChamp {
+  n: number;
+  w: number;
+  edge: number;
+  lift: number;
+  last?: string;
+}
+interface CompMyChamps {
+  updated: string;
+  games: number;
+  maxLiftPts?: number;
+  champions: Record<string, CompMyChamp>;
 }
 
 /** A card on offer in the owner's ranking: ranked, or (when the ranking lacks it) unscored. */
@@ -359,5 +398,7 @@ interface Window {
   eogPicks: (ids: number[]) => void;
   setResult: (result: string) => void;
   showReview: (args: CompReviewArgs) => void;
+  /** The app noted a Practice Tool reading (practice.rs): the drills redraw. */
+  drillsChanged: () => void;
   whatMattered: (g: CompMatchGame, pid: number) => Promise<void>;
 }

@@ -1,9 +1,13 @@
-//! The public build's stand-ins for the owner-only modules (archive.rs, phone.rs, replay.rs), so their code isn't in
+//! The public build's stand-ins for the owner-only modules (archive.rs, phone.rs, practice.rs, replay.rs), so their code isn't in
 //! the public app at all (cargo feature "owner" off; research/public-vs-owner-app-features-2026-11-29.md). Each does
 //! nothing, and the replay window's commands answer as if there were no saved games.
 
 pub mod archive {
     pub fn watch(_app: tauri::AppHandle) {}
+    #[tauri::command]
+    pub fn my_champions(_app: tauri::AppHandle) -> serde_json::Value {
+        serde_json::Value::Null
+    }
 }
 
 pub mod phone {
@@ -17,6 +21,17 @@ pub mod phone {
     pub fn file_last_game(_app: &AppHandle) {}
     #[tauri::command]
     pub fn companion_prefs(_prefs: Value) {}
+}
+
+pub mod practice {
+    use serde_json::Value;
+    use tauri::AppHandle;
+    pub(crate) const PRACTICE_MODE: &str = "PRACTICETOOL";
+    pub fn tick(_app: &AppHandle, _agent: &ureq::Agent) {}
+    #[tauri::command]
+    pub fn practice_drills(_app: AppHandle) -> Value {
+        Value::Null
+    }
 }
 
 pub mod replay {

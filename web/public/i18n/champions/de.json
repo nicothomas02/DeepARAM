@@ -508,7 +508,7 @@
  "{1}'s slow widens the move speed gap {2} turns into damage.": "Die Verlangsamung von {1} vergrößert den Lauftempo-Abstand, den {2} in Schaden umwandelt.",
  "{1}'s stronger heals and shields feed {2}, which scales with them.": "Die stärkeren Heilungen und Schilde von {1} verstärken {2}, das damit skaliert.",
  "{1}'s summoner spell haste brings {2}'s summoner spell back sooner.": "Die Beschwörerzauber-Beschleunigung von {1} bringt den Beschwörerzauber von {2} schneller zurück.",
- "Combo": "Kombo",
+ "Hybrid": "Hybrid",
  "Only": "Nur",
  "Built around": "Aufgebaut um",
  "Average with only this augment of the pair": "Durchschnitt nur mit diesem Augment des Paars",
@@ -543,5 +543,7 @@
  "Allied mages": "Verbündete Magier",
  "{n}×+ as likely": "{n}×+ so wahrscheinlich",
  "New augment: no games with it on this champion yet, so its DeepScore is projected.": "Neue Verstärkung: noch keine Spiele damit auf diesem Champion, daher ist ihr DeepScore hochgerechnet.",
- "New augment: no games with it on this champion yet, and no projection.": "Neue Verstärkung: noch keine Spiele damit auf diesem Champion und noch keine Hochrechnung."
+ "New augment: no games with it on this champion yet, and no projection.": "Neue Verstärkung: noch keine Spiele damit auf diesem Champion und noch keine Hochrechnung.",
+ "Relies on both augments": "Braucht beide Augments",
+ "Relies on one of these augments": "Braucht eines dieser Augments"
 }

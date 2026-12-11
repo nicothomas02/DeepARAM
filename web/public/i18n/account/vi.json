@@ -24,7 +24,7 @@
  "Sign out": "Đăng xuất",
  "Profile": "Hồ sơ",
  "Display name": "Tên hiển thị",
- "Your name and icon show on your account page. Your name also appears on builds you share in The Kitchen.": "Tên và biểu tượng của bạn hiển thị trên trang tài khoản. Tên của bạn cũng xuất hiện trên các build bạn chia sẻ trong Nhà Bếp.",
+ "Your name and icon show on your account page.": "Tên và biểu tượng của bạn hiển thị trên trang tài khoản.",
  "Choose an icon": "Chọn biểu tượng",
  "Search champions": "Tìm tướng",
  "Icon": "Biểu tượng",
@@ -103,7 +103,6 @@
  "Add a display name and icon": "Thêm tên hiển thị và biểu tượng",
  "Settings sync to every browser you sign in on": "Cài đặt được đồng bộ trên mọi trình duyệt bạn đăng nhập",
  "Jump to": "Đi tới",
- "Kitchen builds": "Build Nhà Bếp",
  "Sign-in and security": "Đăng nhập và bảo mật",
  "Name and icon": "Tên và biểu tượng",
  "Messages": "Tin nhắn",
@@ -118,13 +117,12 @@
  "What an account gets you": "Tài khoản mang lại gì cho bạn",
  "Your own Mayhem stats": "Thống kê Mayhem của riêng bạn",
  "Connect Mayhem Stats on the computer where you play to see your win rate, champions, augments and recent games here.": "Liên kết Mayhem Stats trên máy tính bạn dùng để chơi để xem tỉ lệ thắng, tướng, lõi nâng cấp và các trận gần đây của bạn tại đây.",
- "Builds in The Kitchen": "Build trong Nhà Bếp",
- "Send builds from the Simulator. Approved ones show in The Kitchen with your display name.": "Gửi build từ Mô phỏng. Build được duyệt sẽ hiện trong Nhà Bếp kèm tên hiển thị của bạn.",
  "Settings on every device": "Cài đặt trên mọi thiết bị",
  "Your settings, like motion, sound and page detail, follow you to every browser you sign in on.": "Cài đặt của bạn, như chuyển động, âm thanh và mức chi tiết trang, đi theo bạn đến mọi trình duyệt bạn đăng nhập.",
  "Your name and icon": "Tên và biểu tượng của bạn",
  "Pick a display name and a champion icon for your account.": "Chọn tên hiển thị và biểu tượng tướng cho tài khoản của bạn.",
  "Free, and you never need your Riot password.": "Miễn phí, và bạn không bao giờ cần mật khẩu Riot.",
  "Profile, sign-in and security": "Hồ sơ, đăng nhập và bảo mật",
- "Owner tools: messages, Simulator accuracy and site text →": "Công cụ chủ sở hữu: tin nhắn, độ chính xác của Simulator và văn bản trang →"
+ "Owner tools: messages, Simulator accuracy and site text →": "Công cụ chủ sở hữu: tin nhắn, độ chính xác của Simulator và văn bản trang →",
+ "Profile settings": "Cài đặt hồ sơ"
 }

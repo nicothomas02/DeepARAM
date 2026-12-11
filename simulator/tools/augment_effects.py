@@ -65,7 +65,7 @@ MOUNTAIN_SOUL = {"start_shield_flat": 180, "start_shield_bonus_ad": 0.16, "start
 PER_SPELL = "(SpellIDCD read as per ability: the wiki says per cast instance, past games fit per ability better)"
 
 SPEC = {
-    1001: {"note": "Juggernauting stacks from dealing damage, Stacks_Max (7) per level up to MaxLevel (2): Adaptive "
+    1001: {"note": "Juggernauting stacks from dealing damage, Stacks_Max per level (7 until 26.23, 8 from 26.24) up to MaxLevel (2): Adaptive "
                    "Force builds up during the fight, one level's share per stack; its Armor and Magic Resist at the "
                    "full 2 levels",
            "effects": {"stack_on": HIT, "stack_max": dv("Stacks_Max", times="MaxLevel"),
@@ -353,8 +353,11 @@ SPEC = {
     2127: {"effects": {"item_damage_amp": lvl("Calc_Damage_Amp")}},
     2131: {"effects": {"trig_on": CHANNEL, "trig_shield_": calc("Calc_Shield")}},
     2132: {"stats": {"omnivamp": 0.1}, "effects": {"omnivamp_per_ap": 0.00035}},
-    2134: {"effects": {"r_window": dv("Buff_Duration"), "r_window_amp": dv("MissileDamagePercent")},
-           "note": "the zone's missiles as 20% more damage for its duration; its haste isn't modeled"},
+    2134: {"effects": {"zone_duration": dv("Buff_Duration"), "zone_amp": lvl("{2a606923}"),
+                       "zone_basic_ah": dv("ZoneAbilityHaste")},
+           "note": "a summoner spell cast as the fight opens, its cooldown starting when the zone ends, so once per "
+                   "fight; you stay in the zone its whole duration; its missiles (30% of damage dealt, the spell's "
+                   "unnamed calculation, as magic damage) as 30% more of your own damage; its Move Speed isn't modeled"},
     2135: {"effects": {"nail_dmg": lvl("DamagePerStack"), "nail_ms": dv("MSPerStack"), "nail_ms_duration": 3},
            "note": "Nails from attacks during the ability the game tags Trait_AttackBuff_Duration (the champions it is offered on all have one), over that ability's buff or effect duration; with two tagged the later in Q, W, E, R order (the ultimate when tagged: Zeri R, Nico in game; Nilah Q+W and Warwick W+E unverified); the move speed lasts 3 s (tooltip); the spell's ASPerStack value, not in the tooltip, is left out"},
     2136: {"spell_bind": "any", "effects": {"spell_amp": 0.15}, "note": "about 3 Friendship stacks assumed"},

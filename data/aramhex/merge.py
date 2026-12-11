@@ -398,7 +398,7 @@ def pool_starts(rows, g_all, cid, hist):
             r["pooled"] = {"win_rate": p[0], "games": p[1], "patches": p[2]}
 
 
-def merge_builds(check, live):
+def merge_builds(check, live, carry=False):
     heroes = ah.load(live, "heroes") or {}
     A = ah.load(live, "augments") or {}
     info = ah.load(live, "augment_info") or {}
@@ -450,8 +450,18 @@ def merge_builds(check, live):
             if pn > 1:
                 r["pooled"] = {"win_rate": pw, "games": pg, "patches": pn}
             rows.append((info.get(a), r))
+        if rows and carry:
+            # Carry-over days: augments new on the live patch (AramHex has never seen them, 16.24: King Me, Surge Field)
+            # keep 101's game-less rows after the carried ones, in 101's rarity. The site gives them a Projected
+            # DeepScore (card-score.ts projectedLead) and ranks the real rows on games alone (#1197).
+            old = b.get("augments") or {}
+            tier = {r["id"]: k for k in RARITY for r in old.get(k, [])}
+            known = {int(a) for a in info} | {int(a) for v in A.values() for a in v}
+            have = {r["id"] for _, r in rows}
+            new = [r for r in old.get("all", []) if "games" not in r and r["id"] not in have and r["id"] not in known]
+            rows += [(tier.get(r["id"]), r) for r in new]
         if rows:
-            rows.sort(key=lambda x: -x[1]["games"])
+            rows.sort(key=lambda x: -x[1].get("games", -1))
             augs = {"all": [r for _, r in rows]}
             for k in RARITY:
                 augs[k] = [r for t, r in rows if t == k]
@@ -628,12 +638,12 @@ def main():
         # like a stale one (champion win and pick rates stay on 101's current numbers) and the augment, item, boots,
         # core and spell tables carry over from AramHex's latest patch, marked by aramhex_patch. Keeping 101's
         # first-day tables instead cut the lists to 101's top rows (16.24 day one: Malphite's items 97 -> 9) and moved
-        # 33 build tests (2026-12-10). Augments new on the live patch (16.24: King Me, Surge Field) join the lists when
-        # AramHex publishes it: a row without real games would turn real-games DeepScore off for the whole champion.
+        # 33 build tests (2026-12-10). Augments new on the live patch (16.24: King Me, Surge Field) keep 101's game-less
+        # rows (merge_builds carry), which the site scores as Projected.
         print(f"live patch {live}: AramHex doesn't have it yet, its tables carry over from {prev} "
               f"(champion win/pick rates stay on 101)")
         merge_live_augments(a.check, prev)
-        nb = merge_builds(a.check, prev)
+        nb = merge_builds(a.check, prev, carry=True)
         merge_spells(a.check, prev)
         print(f"live patch {live}: AramHex {prev} builds for {nb} champions")
     else:

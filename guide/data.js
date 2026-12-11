@@ -1,5 +1,5 @@
 window.GUIDE_DATA = {
- "patch": "16.23.8418428",
+ "patch": "16.24.8469498",
  "hero": "/assets/cd/latest/plugins/rcp-be-lol-game-data/global/default/assets/leagueclient/gamemodeassets/kiwi/kiwi-tutorial-set2.png",
  "queues": [
   {
@@ -42,7 +42,7 @@ window.GUIDE_DATA = {
  "augmentCounts": {
   "Silver": 71,
   "Gold": 94,
-  "Prismatic": 71
+  "Prismatic": 72
  },
  "maps": [
   {
@@ -2125,7 +2125,7 @@ window.GUIDE_DATA = {
   }
  ],
  "augmentRules": {
-  "patch": "16.23.8418428",
+  "patch": "16.24.8469498",
   "levels": [
    3,
    7,
@@ -2146,9 +2146,9 @@ window.GUIDE_DATA = {
     "withRerolls": 0.0638
    },
    "Prismatic": {
-    "pool": 71,
-    "offer": 0.0423,
-    "withRerolls": 0.0845
+    "pool": 72,
+    "offer": 0.0417,
+    "withRerolls": 0.0833
    }
   },
   "grantedItems": [
@@ -2237,7 +2237,7 @@ window.GUIDE_DATA = {
     "id": 773077,
     "name": "Tiamat",
     "how": "free",
-    "icon": "/assets/cd/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3077_tiamat.project_jade.png",
+    "icon": "/assets/cd/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3077_tiamat.png",
     "augmentId": 2141,
     "augment": "Ultra Hydra",
     "augmentTier": "Prismatic"

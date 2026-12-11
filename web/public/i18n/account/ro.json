@@ -24,7 +24,7 @@
  "Sign out": "Deconectează-te",
  "Profile": "Profil",
  "Display name": "Nume afișat",
- "Your name and icon show on your account page. Your name also appears on builds you share in The Kitchen.": "Numele și iconița apar pe pagina contului. Numele apare și pe build-urile pe care le distribui în Bucătărie.",
+ "Your name and icon show on your account page.": "Numele și iconița apar pe pagina contului.",
  "Choose an icon": "Alege o iconiță",
  "Search champions": "Caută campioni",
  "Icon": "Iconiță",
@@ -103,7 +103,6 @@
  "Add a display name and icon": "Adaugă un nume și o pictogramă",
  "Settings sync to every browser you sign in on": "Setările se sincronizează în fiecare browser în care te conectezi",
  "Jump to": "Sari la",
- "Kitchen builds": "Builduri pentru Bucătărie",
  "Sign-in and security": "Conectare și securitate",
  "Name and icon": "Nume și pictogramă",
  "Messages": "Mesaje",
@@ -118,13 +117,12 @@
  "What an account gets you": "Ce îți oferă un cont",
  "Your own Mayhem stats": "Propriile tale statistici Mayhem",
  "Connect Mayhem Stats on the computer where you play to see your win rate, champions, augments and recent games here.": "Conectează Mayhem Stats pe computerul pe care joci ca să vezi aici rata de victorii, campionii, augmentele și meciurile recente.",
- "Builds in The Kitchen": "Builduri în Bucătărie",
- "Send builds from the Simulator. Approved ones show in The Kitchen with your display name.": "Trimite builduri din Simulator. Cele aprobate apar în Bucătărie cu numele tău afișat.",
  "Settings on every device": "Setări pe orice dispozitiv",
  "Your settings, like motion, sound and page detail, follow you to every browser you sign in on.": "Setările tale, precum mișcarea, sunetul și detaliul paginii, te urmează în fiecare browser în care te conectezi.",
  "Your name and icon": "Numele și pictograma ta",
  "Pick a display name and a champion icon for your account.": "Alege un nume afișat și o pictogramă de campion pentru contul tău.",
  "Free, and you never need your Riot password.": "Gratuit, și nu ai nevoie niciodată de parola Riot.",
  "Profile, sign-in and security": "Profil, autentificare și securitate",
- "Owner tools: messages, Simulator accuracy and site text →": "Instrumente proprietar: mesaje, precizia simulatorului și textele site-ului →"
+ "Owner tools: messages, Simulator accuracy and site text →": "Instrumente proprietar: mesaje, precizia simulatorului și textele site-ului →",
+ "Profile settings": "Setări profil"
 }

@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect } from "react";
-import { isStaleChunk, reloadOnce } from "@/lib/recover";
+import { recoverOrReport } from "@/lib/recover";
 
 // Last resort when the site shell itself fails: reload once for a stale version, else offer a reload.
 export default function GlobalError({ error }: { error: Error & { digest?: string } }) {
   useEffect(() => {
     console.error(error);
-    if (isStaleChunk(error)) reloadOnce();
+    void recoverOrReport(error, () => {});
   }, [error]);
   return (
     <html lang="en">
