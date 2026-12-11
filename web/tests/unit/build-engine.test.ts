@@ -80,7 +80,7 @@ import {
   minutesLeft,
   consumablePick,
   CONVERTER_TIMING,
-  CONVERTER_FLIPS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair, enemyAnswers } from "@/lib/engine/build-engine";
+  CONVERTER_FLIPS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair, enemyAnswers, shieldCount } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 import buySlot from "@/data/item-buy-slot.json";
 
@@ -140,7 +140,8 @@ describe("build engine", () => {
       expect(RULES[r].on, r).toBe(false);
     for (const [name, r] of Object.entries(RULES)) if (r.on && r.source === "assumption") expect(r.why, name).toMatch(/Nico (decides|approved)/);
     // only the triggers that passed a test
-    expect(Object.keys(triggers(kinds, fit, game(["Lux", "Brand", "Annie"]).enemies))).toEqual(["Vs magic damage", "Vs auto attacks", "Vs heavy crowd control", "Vs high health"]);
+    // (Lux W and Annie E shield a lot by the simulator's measure: "Vs shields" is shieldReaver's, a rule Nico approved)
+    expect(Object.keys(triggers(kinds, fit, game(["Lux", "Brand", "Annie"]).enemies))).toEqual(["Vs magic damage", "Vs auto attacks", "Vs heavy crowd control", "Vs shields", "Vs high health"]);
   });
 
   it("counts enemies who fight with auto attacks by what they built, the Marksman class only before their first legendary (attackerCount)", () => {
@@ -149,6 +150,19 @@ describe("build engine", () => {
     expect(attackerCount([{ champ: "Garen", items: [3031, 3046] }, { champ: "Jinx", items: [3003] }], kinds, arch)).toBe(1);
     expect(attackerCount([{ champ: "Jinx", items: [] }, { champ: "Ashe", items: [] }], kinds, arch)).toBe(2);
     expect(triggers(kinds, fit, [{ champ: "Garen", items: [3031, 3046] }, { champ: "Lux", items: [3046, 3094] }])["Vs auto attacks"]).toBe("2 enemies fight with auto attacks.");
+  });
+
+  it("counts shielders by measured shielding, not Riot's Enchanter class (shieldCount, Nico 2026-12-11)", () => {
+    const ench = (c: string) => (["Soraka", "Nami", "Lulu", "Janna", "NewChamp"].includes(c) ? ["Enchanter"] : []);
+    const none = () => false;
+    const one = (c: string) => shieldCount([{ champ: c, items: [] }], ench, none);
+    // Soraka and Nami heal, they don't shield; K'Sante, Riven and Sett shield a lot without the class
+    expect([one("Soraka"), one("Nami")]).toEqual([0, 0]);
+    expect([one("KSante"), one("Riven"), one("Sett"), one("Janna")]).toEqual([1, 1, 1, 1]);
+    // a kit shield the simulator doesn't produce yet (Lulu E) and an unmeasured champion fall back to the class
+    expect([one("Lulu"), one("NewChamp"), one("Shen")]).toEqual([1, 1, 0]);
+    // a shield item counts whoever owns it
+    expect(shieldCount([{ champ: "Soraka", items: [1] }], ench, (e) => e.items.length > 0)).toBe(1);
   });
 
   it("3+ enemies who crowd-control a lot make a tenacity or cleanse item a swap (ccCounters)", () => {
