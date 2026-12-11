@@ -1005,7 +1005,10 @@ export function championPage(alias: string): ChampionPage | null {
     const later = (real.later ?? []).filter(fitsSwap);
     const slots = real.slots?.map((x) => ({ ...x, items: x.items.filter(fitsSwap) }));
     popular = real;
-    return { ...real, items, rest: restOfBuild(items, c0.boots, full, isBoots), later, ...(slots ? { slots } : {}) };
+    // rolePairs against the swapped core too: a swap can bring in a core item that fills a pick's role (Jhin's Endless
+    // Hunger core swap with an Edge of Night pick; the app's engine checks the whole path the same way)
+    const fullPaired = real.full ? rolePairPicks(alias, real.full, later, items) : real.full;
+    return { ...real, items, rest: restOfBuild(items, c0.boots, full, isBoots), later, ...(slots ? { slots } : {}), ...(fullPaired ? { full: fullPaired } : {}) };
   });
   // Recommended (Nico 2026-12-04: "balance play rate with win rate, so if Collector is popular but not good show
   // alternatives like Yun Tal first"; "default page should be deep recommended"): the champion page's card leads with
