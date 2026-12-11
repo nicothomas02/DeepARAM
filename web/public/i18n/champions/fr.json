@@ -540,5 +540,11 @@
  "Few games: the buying order comes from {n} buys of this slot.": "Peu de parties : l'ordre d'achat vient de {n} achats à cet emplacement.",
  "Other": "Autres",
  "See more builds: {n}": "Voir plus de builds : {n}",
- "Few games": "Peu de parties"
+ "Few games": "Peu de parties",
+ "No augments": "Sans augments",
+ "Any augments": "Tous augments",
+ "Augments in the numbers": "Augments dans les chiffres",
+ "Leaves out players an augment led to the item, as the DeepScores do.": "Écarte les joueurs qu'un augment a menés à l'objet, comme le font les DeepScores.",
+ "Every player, augments or not. Icons mark the augments that lead players to an item.": "Tous les joueurs, augments ou non. Les icônes marquent les augments qui mènent à un objet.",
+ "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "Mène les joueurs à cet objet : {pct} de ses acheteurs ont pris un tel augment. Sans augments les écarte."
 }

@@ -485,5 +485,11 @@
  "Few games: the buying order comes from {n} buys of this slot.": "Мало игр: порядок покупки основан на {n} покупках в этой позиции.",
  "Other": "Другие",
  "See more builds: {n}": "Показать другие сборки: {n}",
- "Few games": "Мало игр"
+ "Few games": "Мало игр",
+ "No augments": "Без аугментов",
+ "Any augments": "Любые аугменты",
+ "Augments in the numbers": "Аугменты в цифрах",
+ "Leaves out players an augment led to the item, as the DeepScores do.": "Не учитывает игроков, которых к предмету привёл аугмент, как и DeepScore.",
+ "Every player, augments or not. Icons mark the augments that lead players to an item.": "Все игроки, с аугментами или без. Значки отмечают аугменты, ведущие к предмету.",
+ "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "Ведёт игроков к этому предмету: {pct} покупателей взяли такой аугмент. «Без аугментов» их не учитывает."
 }

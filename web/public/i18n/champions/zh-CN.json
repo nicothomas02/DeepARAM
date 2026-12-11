@@ -540,5 +540,11 @@
  "Few games: the buying order comes from {n} buys of this slot.": "场次较少：购买顺序来自该位置的 {n} 次购买。",
  "Other": "其他",
  "See more builds: {n}": "查看更多出装：{n}",
- "Few games": "场次少"
+ "Few games": "场次少",
+ "No augments": "不含强化符文",
+ "Any augments": "含强化符文",
+ "Augments in the numbers": "数据是否计入强化符文",
+ "Leaves out players an augment led to the item, as the DeepScores do.": "与 DeepScore 一致，不计因强化符文而购买该装备的玩家。",
+ "Every player, augments or not. Icons mark the augments that lead players to an item.": "所有玩家，无论是否有强化符文。图标标出会让玩家购买该装备的强化符文。",
+ "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "会让玩家购买此装备：{pct} 的购买者拿了这类强化符文。“不含强化符文”不计这些玩家。"
 }

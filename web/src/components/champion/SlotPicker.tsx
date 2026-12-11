@@ -12,23 +12,33 @@ const SLOT_NAMES = ["1st item", "2nd item", "3rd item", "4th item", "5th item", 
 // (lib/slot-options.ts); this only picks which one shows.
 // All items (Nico 2026-12-11) uses the same picker: `all` is what All shows (every item by tier), a slot the items
 // players buy there, ranked against each other.
-export default function SlotPicker({ slots, all }: { slots: { slot: number; deep: ReactNode; popular: ReactNode; mark?: ReactNode }[]; all?: ReactNode }) {
+// `allBar`: a control for the All view, beside the slot buttons while All is open (All items' No augments | Any augments).
+export default function SlotPicker({ slots, all, allBar }: { slots: { slot: number; deep: ReactNode; popular: ReactNode; mark?: ReactNode }[]; all?: ReactNode; allBar?: ReactNode }) {
   const [on, setOn] = useState(0);
   const t = useT("items");
   const tc = useT("champions");
-  if (!slots.length) return all ? <>{all}</> : null;
+  if (!slots.length)
+    return all ? (
+      <div className="cp-slot-picker">
+        {allBar && <div className="cp-slot-bar">{allBar}</div>}
+        {all}
+      </div>
+    ) : null;
   const open = slots.find((s) => s.slot === on);
   return (
     <div className="cp-slot-picker">
-      <div className="cp-seg cp-slot-seg" role="group" aria-label={tc("Item options by slot")}>
-        <button type="button" aria-pressed={on === 0} onClick={() => setOn(0)}>
-          {tc("All")}
-        </button>
-        {slots.map((s) => (
-          <button key={s.slot} type="button" aria-pressed={on === s.slot} aria-label={t(SLOT_NAMES[s.slot - 1])} title={t(SLOT_NAMES[s.slot - 1])} onClick={() => setOn(on === s.slot ? 0 : s.slot)}>
-            {s.slot}
+      <div className="cp-slot-bar">
+        <div className="cp-seg cp-slot-seg" role="group" aria-label={tc("Item options by slot")}>
+          <button type="button" aria-pressed={on === 0} onClick={() => setOn(0)}>
+            {tc("All")}
           </button>
-        ))}
+          {slots.map((s) => (
+            <button key={s.slot} type="button" aria-pressed={on === s.slot} aria-label={t(SLOT_NAMES[s.slot - 1])} title={t(SLOT_NAMES[s.slot - 1])} onClick={() => setOn(on === s.slot ? 0 : s.slot)}>
+              {s.slot}
+            </button>
+          ))}
+        </div>
+        {!open && allBar}
       </div>
       {!open && all}
       {open && (

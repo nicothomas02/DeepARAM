@@ -485,5 +485,11 @@
  "Few games: the buying order comes from {n} buys of this slot.": "Az oyun: satın alma sırası bu sıradaki {n} satın almadan geliyor.",
  "Other": "Diğer",
  "See more builds: {n}": "Daha fazla dizilim gör: {n}",
- "Few games": "Az oyun"
+ "Few games": "Az oyun",
+ "No augments": "Güçlendirmesiz",
+ "Any augments": "Tüm güçlendirmeler",
+ "Augments in the numbers": "Sayılardaki güçlendirmeler",
+ "Leaves out players an augment led to the item, as the DeepScores do.": "DeepScore'ların yaptığı gibi, bir güçlendirmenin bu eşyaya yönelttiği oyuncuları dışarıda bırakır.",
+ "Every player, augments or not. Icons mark the augments that lead players to an item.": "Güçlendirmeli ya da değil, tüm oyuncular. Simgeler oyuncuları bir eşyaya yönelten güçlendirmeleri gösterir.",
+ "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "Oyuncuları bu eşyaya yöneltir: alıcıların {pct} kadarı böyle bir güçlendirme aldı. Güçlendirmesiz görünüm onları dışarıda bırakır."
 }

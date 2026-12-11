@@ -485,5 +485,11 @@
  "Few games: the buying order comes from {n} buys of this slot.": "ألعاب قليلة: ترتيب الشراء مأخوذ من {n} عملية شراء في هذا الترتيب.",
  "Other": "أخرى",
  "See more builds: {n}": "عرض المزيد من البنيات: {n}",
- "Few games": "مباريات قليلة"
+ "Few games": "مباريات قليلة",
+ "No augments": "بدون معززات",
+ "Any augments": "أي معززات",
+ "Augments in the numbers": "المعززات في الأرقام",
+ "Leaves out players an augment led to the item, as the DeepScores do.": "يستبعد اللاعبين الذين قادهم معزز إلى هذا العنصر، كما تفعل DeepScore.",
+ "Every player, augments or not. Icons mark the augments that lead players to an item.": "كل اللاعبين، بمعززات أو بدونها. تشير الأيقونات إلى المعززات التي تقود اللاعبين إلى عنصر.",
+ "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "يقود اللاعبين إلى هذا العنصر: {pct} من مشتريه أخذوا معززًا يفعل ذلك. خيار «بدون معززات» يستبعدهم."
 }

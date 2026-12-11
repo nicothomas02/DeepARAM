@@ -485,5 +485,11 @@
  "Few games: the buying order comes from {n} buys of this slot.": "Kevés meccs: a vásárlási sorrend {n} vásárlásból származik ezen a helyen.",
  "Other": "Egyéb",
  "See more builds: {n}": "További buildek: {n}",
- "Few games": "Kevés meccs"
+ "Few games": "Kevés meccs",
+ "No augments": "Augmentek nélkül",
+ "Any augments": "Bármilyen augment",
+ "Augments in the numbers": "Augmentek a számokban",
+ "Leaves out players an augment led to the item, as the DeepScores do.": "Kihagyja azokat a játékosokat, akiket egy augment vitt a tárgyhoz, ahogy a DeepScore-ok is.",
+ "Every player, augments or not. Icons mark the augments that lead players to an item.": "Minden játékos, augmenttel vagy anélkül. Az ikonok jelölik a tárgyhoz vezető augmenteket.",
+ "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "A tárgyhoz vezeti a játékosokat: vásárlóinak {pct}-a vett fel ilyen augmentet. Az Augmentek nélkül kihagyja őket."
 }

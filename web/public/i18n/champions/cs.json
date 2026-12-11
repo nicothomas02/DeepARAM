@@ -485,5 +485,11 @@
  "Few games: the buying order comes from {n} buys of this slot.": "Málo her: pořadí nákupu vychází z {n} nákupů v tomto pořadí.",
  "Other": "Ostatní",
  "See more builds: {n}": "Zobrazit další buildy: {n}",
- "Few games": "Málo her"
+ "Few games": "Málo her",
+ "No augments": "Bez augmentů",
+ "Any augments": "Jakékoli augmenty",
+ "Augments in the numbers": "Augmenty v číslech",
+ "Leaves out players an augment led to the item, as the DeepScores do.": "Vynechává hráče, které k předmětu dovedl augment, stejně jako DeepScore.",
+ "Every player, augments or not. Icons mark the augments that lead players to an item.": "Všichni hráči, s augmenty i bez. Ikony značí augmenty, které hráče k předmětu vedou.",
+ "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "Vede hráče k tomuto předmětu: {pct} kupujících vzalo augment, který to dělá. Bez augmentů je vynechává."
 }
