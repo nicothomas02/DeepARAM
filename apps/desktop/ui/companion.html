@@ -764,14 +764,29 @@
   }
   // Pandora's Box turns every augment you hold into a random Prismatic: the ones taken before it are gone, so plans
   // and rankings go by what is still held (Lulu 2026-12-07, game 5693736871: First-Aid Kit became Mystic Punch or
-  // Multishot, and the build kept planning for First-Aid Kit all game). The new ones aren't read yet.
+  // Multishot, and the build kept planning for First-Aid Kit all game). The new ones are named by hovering your HUD
+  // augments while dead or holding Tab (heldSlot, Nico 2026-12-11); Transmute's random augment the same way.
   const SWAPS_ALL = new Set([12317, 317]);
+  const DRAWS = new Set([1237, 237, 1238, 238, 1243, 243]);
+  /** HUD slot (pick order) -> the augment a tooltip read there named, this game. @type {Record<number, number>} */
+  let slotNamed = {};
   /** @param {number[]} ids */
   function held(ids) {
     let k = -1;
     ids.forEach((id, i) => { if (SWAPS_ALL.has(id)) k = i; });
-    return k < 0 ? ids : ids.slice(k);
+    // slots up to Pandora's Box hold what a hover named (or nothing known); Transmute's slot its named augment
+    const out = ids.flatMap((id, i) => (slotNamed[i] && (i <= k || DRAWS.has(id)) ? [slotNamed[i]] : i < k ? [] : [id]));
+    // Transmute: Chaos's second augment (or any slot past the picks) shows up as an extra slot
+    for (const [i, id] of Object.entries(slotNamed)) if (Number(i) >= ids.length && !out.includes(id)) out.push(id);
+    return out;
   }
+  // A tooltip read on HUD slot `slot` named its augment (ingame.rs, once a random-draw augment is held).
+  window.heldSlot = (slot, id) => {
+    if (!game || slotNamed[slot] === id) return;
+    slotNamed = { ...slotNamed, [slot]: id };
+    renderAugments();
+    renderItems();
+  };
   /** @param {CompGame} g @param {number[]} ids */
   function setTaken(g, ids) {
     const had = getTaken(g);
@@ -2075,7 +2090,7 @@
     viewNow = "over";
     game = null;
     stickersOn = {}; stickerPts = {};
-    takenNow = null; planSkills = null; planSkillsKey = "";
+    takenNow = null; planSkills = null; planSkillsKey = ""; slotNamed = {}; bestOpen = true;
     resetTrack();
     offer = [];
     closedAt = null;
@@ -2105,7 +2120,7 @@
   window.showReview = ({ points, turns, ffFrom, result }) => {
     viewNow = "over";
     game = null;
-    takenNow = null; planSkills = null; planSkillsKey = "";
+    takenNow = null; planSkills = null; planSkillsKey = ""; slotNamed = {}; bestOpen = true;
     // A section shows only when it has something in it (PC app 1.26.24): no chart, no surrender call, without a trace.
     const traced = (points ?? []).length >= 2;
     turns = turns ?? [];

@@ -466,6 +466,16 @@ pub fn hud_taken(app: &AppHandle, id: i64, replaced: Option<i64>) {
     }
 }
 
+/// A tooltip read with the pointer on HUD slot `slot` named its augment: after Pandora's Box or Transmute the slot holds
+/// a random augment the card screen never showed, and the item plan should go by it.
+pub fn held_slot(app: &AppHandle, slot: usize, id: i64) {
+    let js = format!("window.heldSlot && window.heldSlot({slot}, {id})");
+    crate::phone::push(&js);
+    if let Some(win) = app.get_webview_window(LABEL) {
+        let _ = win.eval(js);
+    }
+}
+
 /// Which monitor the window goes full screen on: one that doesn't hold the game (or, without a game window to
 /// go by, isn't the main monitor, where League runs). None with a single monitor. Monitors are (x, y, w, h).
 pub fn other_monitor(monitors: &[(i32, i32, u32, u32)], game: Option<(i32, i32)>, primary: usize) -> Option<usize> {
