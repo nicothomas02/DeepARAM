@@ -22,8 +22,16 @@ Flags:
   odd_one      a champion's change from an augment or item is over Z_ODD standard deviations away from what
                the same augment or item does for every other champion (a champion-specific interaction to check);
   no_op        an augment with modeled effects that changes nothing for any champion it was tried on
-               (item upgrades are left out: they need their item).
-Fights are five against five (team_size=5) unless --set team_size=N says otherwise.
+               (item upgrades are tried with their item in the build);
+  dead_here    an augment that changes nothing at all for one champion (every number of the summary the same, same
+               seed) in a fight size where it changes something for others: a condition that never comes true for that
+               champion (a range, a damage type, an ability kind, a trigger the kit never sets off). Ranked by how often
+               the champion takes it;
+  no_ability_onhit  an on-hit or next-attack effect (its keys say on-hit, a cooldown cut per hit, a mark consumed by
+               on-hit) that Ethereal Weapon's ability on-hits add nothing to on any champion (--pairs): the effect
+               ignores on-hits from abilities.
+Fights are five against five (team_size=5) unless --set team_size=N says otherwise; --sizes 1,3,5 runs the augment
+checks (no_op, dead_here) at each fight size instead, since an effect can be live in one and dead in another.
 The report lists every flag with its champion, build and numbers. It holds simulator output only.
 
     python3 simulator/tools/build_sweep.py --sweep [--cases FILE] [--trials 150] --out sweep.json
@@ -44,6 +52,19 @@ sys.path.insert(0, HERE)
 from real_builds import load, real_build  # noqa: E402
 
 OUTLIER_UP, OUTLIER_DOWN, Z_ODD, MIN_PEERS = 2.5, 0.4, 5.0, 20
+
+
+# Effect keys that make an augment an on-hit or next-attack effect, which an ability's on-hit (Ethereal Weapon) should
+# also set off (--pairs).
+ONHIT_KEYS = ("trig_onhit_aug", "attack_cdr_flat", "crimson_refund", "onhit_", "spellblade")
+SUMMARY_KEYS = ("mean_dps", "damage_per_fight", "damage_taken", "damage_mitigated", "healing", "shielding",
+                "heal_shield_out", "heal_shield_allies", "cc_seconds", "time_alive", "bonus_move_speed",
+                "kills_per_minute", "ally_amp", "ally_gain")
+
+
+def same(a, b):
+    """Every number of two summaries is the same (same seed: the same fights)."""
+    return all(a.get(k) == b.get(k) for k in SUMMARY_KEYS)
 
 
 def run(args):
@@ -74,6 +95,10 @@ def bad_numbers(s, path=""):
     return out
 
 
+def size_note(f):
+    return f" ({f['size']} enemies)" if f.get("size") else ""
+
+
 def markdown(report, per_flag=15):
     """A short summary: counts, then the first few of each flag, largest effects first."""
     out = [f"## Build interactions\n\n{report['runs']:,} simulated builds ({report['trials']} fights each)."]
@@ -83,17 +108,28 @@ def markdown(report, per_flag=15):
         return "\n\n".join(out + ["Nothing flagged."]) + "\n"
     out.append(" · ".join(f"{k} {v}" for k, v in report["flag_counts"].items()))
     by = defaultdict(list)
+    grouped = defaultdict(list)  # dead_here by augment and fight size: the champions it is dead for
     for f in report["flags"]:
-        by[f["flag"]].append(f)
+        if f["flag"] == "dead_here":
+            grouped[(f["what"], f.get("size"))].append(f)
+        else:
+            by[f["flag"]].append(f)
+    for (what, size), fs in grouped.items():
+        by["dead_here"].append({"flag": "dead_here", "what": what, "size": size, "champion": ", ".join(sorted(f["champion"] for f in fs)[:8]) +
+                                (f" +{len(fs) - 8}" if len(fs) > 8 else ""), "n": len(fs), "live_on": fs[0]["live_on"]})
     for flag, fs in sorted(by.items()):
-        fs.sort(key=lambda f: -abs(math.log(max(f.get("ratio", 1), 1e-6))))
+        fs.sort(key=lambda f: (-f.get("n", 0), -abs(math.log(max(f.get("ratio", 1), 1e-6)))))
         rows = []
         for f in fs[:per_flag]:
             what = f.get("what") or ""
             if flag in ("odd_one",):
                 rows.append(f"| {f['champion']} | {f['kind']} {what} | x{f['ratio']} (others x{f['typical']}, z {f['z']}) |")
             elif flag == "no_op":
-                rows.append(f"| | augment {what} | no change on {f['champions']} champions |")
+                rows.append(f"| | augment {what} | no change on {f['champions']} champions{size_note(f)} |")
+            elif flag == "dead_here":
+                rows.append(f"| {f['champion']} | augment {what} | no change at all on {f['n']}{size_note(f)}; live on {f['live_on']} others |")
+            elif flag == "no_ability_onhit":
+                rows.append(f"| | augment {what} | Ethereal's ability on-hits add nothing on {f['champions']} champions |")
             else:
                 note = f.get("error") or (f"x{f['ratio']}" if "ratio" in f else ", ".join(f.get("values", [])))
                 rows.append(f"| {f.get('champion', '')} | {f.get('kind', '')} {what} | {note} |")
@@ -111,6 +147,8 @@ def main():
     ap.add_argument("--set", action="append", default=[], help="key=value passed to the simulator")
     ap.add_argument("--out", required=True)
     ap.add_argument("--md", help="also write a short Markdown summary here (run page, findings issue)")
+    ap.add_argument("--sizes", help="comma-separated fight sizes (team_size) for the augment checks, e.g. 1,3,5")
+    ap.add_argument("--pairs", action="store_true", help="also try each on-hit augment with Ethereal Weapon")
     a = ap.parse_args()
     # Five-against-five fights by default (ARAM): one enemy hides every effect that reaches a second one (Typhoon).
     sets = a.set if any(kv.startswith("team_size=") for kv in a.set) else a.set + ["team_size=5"]
@@ -136,9 +174,13 @@ def main():
 
     jobs, meta = [], []
 
-    def add(kind, c, its, ags, what=None):
-        jobs.append((c["id"], its, ags, a.trials, extra))
-        meta.append({"kind": kind, "champion": c["id"], "items": its, "augments": ags, "what": what})
+    def add(kind, c, its, ags, what=None, size=None):
+        ex = extra if size is None else [x for x in extra] + ["--set", f"team_size={size}"]
+        jobs.append((c["id"], its, ags, a.trials, ex))
+        meta.append({"kind": kind, "champion": c["id"], "items": its, "augments": ags, "what": what, "size": size})
+
+    sizes = [int(x) for x in a.sizes.split(",")] if a.sizes else [None]
+    onhit = {k for k in modeled if any(any(h in e for h in ONHIT_KEYS) for e in (augs[k].get("effects") or {}))}
 
     skipped = defaultdict(int)
     if a.sweep:
@@ -153,11 +195,29 @@ def main():
             # augment or item adds, not that minus what the one it replaced was worth.
             ags3 = ags[:3] if len(ags) >= 4 else ags
             its5 = its[:-1] if len(its) >= 6 else its
-            add("ref_augment", c, its, ags3)
             add("ref_item", c, its5, ags)
             pool = [x for x in pools.get(str(c["champion_id"]), []) if x in modeled and x not in ags3]
-            for x in pool:
-                add("augment", c, its, ags3 + [x], x)
+            for size in sizes:
+                add("ref_augment", c, its, ags3, size=size)
+                for x in pool:
+                    need = augs[x].get("requires_item")
+                    # An item upgrade needs its item: in the last slot when the build lacks it (the reference too).
+                    if need and need not in its:
+                        its_x = its5 + [need]
+                        add("ref_needs", c, its_x, ags3, need, size=size)
+                        add("augment", c, its_x, ags3 + [x], x, size=size)
+                    else:
+                        add("augment", c, its, ags3 + [x], x, size=size)
+            if a.pairs and "ethereal_weapon" in modeled:
+                e = ["ethereal_weapon"] if "ethereal_weapon" not in ags3 else []
+                if e:
+                    base3 = ags3[:2] if len(ags3) >= 3 else ags3  # room for the pair in four slots
+                    add("pair_ref", c, its, base3)
+                    add("pair_e", c, its, base3 + e)
+                    for x in pool:
+                        if x in onhit and not augs[x].get("requires_item"):
+                            add("pair_x", c, its, base3 + [x], x)
+                            add("pair_xe", c, its, base3 + [x] + e, x)
             for x in legendaries:
                 if x in its5:
                     continue
@@ -197,26 +257,39 @@ def main():
             flags.append({"flag": "bad_number", **m, "values": bad[:5]})
         if not s.get("mean_dps"):
             flags.append({"flag": "no_damage", **m})
-        if m["kind"].startswith("ref_"):
-            base[(m["kind"][4:], m["champion"])] = s.get("mean_dps") or 0
+        if m["kind"] in ("ref_augment", "ref_item"):
+            base[(m["kind"][4:], m["champion"], m["size"])] = s
+        if m["kind"] == "ref_needs":
+            base[("needs", m["champion"], m["size"], m["what"])] = s
     # Changes against each champion's base build.
-    change = defaultdict(dict)  # (kind, what) -> champion -> ratio
+    change = defaultdict(dict)  # (kind, what, size) -> champion -> ratio
+    dead = defaultdict(list)    # (what, size) -> champions it changes nothing for
     for m, r in zip(meta, results):
-        ref = base.get((m["kind"], m["champion"]))
-        if m["kind"] not in ("augment", "item") or "error" in r or not ref:
+        if m["kind"] not in ("augment", "item") or "error" in r:
             continue
-        ratio = (r["summary"].get("mean_dps") or 0) / ref
-        change[(m["kind"], m["what"])][m["champion"]] = ratio
+        need = augs.get(m["what"], {}).get("requires_item") if m["kind"] == "augment" else None
+        refs = base.get(("needs", m["champion"], m["size"], need)) if need and need in m["items"] and \
+            ("needs", m["champion"], m["size"], need) in base else base.get((m["kind"], m["champion"], m["size"]))
+        if not refs or not refs.get("mean_dps"):
+            continue
+        if m["kind"] == "augment" and same(r["summary"], refs):
+            dead[(m["what"], m["size"])].append(m["champion"])
+        ratio = (r["summary"].get("mean_dps") or 0) / refs["mean_dps"]
+        change[(m["kind"], m["what"], m["size"])][m["champion"]] = ratio
         if ratio > OUTLIER_UP:
             flags.append({"flag": "outlier_up", **m, "ratio": round(ratio, 2)})
         elif ratio < OUTLIER_DOWN:
             flags.append({"flag": "outlier_down", **m, "ratio": round(ratio, 2)})
-    for (kind, what), per in change.items():
+    for (kind, what, size), per in change.items():
         vals = list(per.values())
-        # Item upgrades (upgrade_sheen...) do nothing without their item, which most builds don't hold.
-        if kind == "augment" and vals and all(abs(v - 1) < 1e-9 for v in vals) and not what.startswith("upgrade_"):
-            flags.append({"flag": "no_op", "kind": kind, "what": what, "champions": len(vals)})
+        gone = dead.get((what, size), [])
+        if kind == "augment" and vals and len(gone) == len(vals):
+            flags.append({"flag": "no_op", "kind": kind, "what": what, "champions": len(vals), "size": size})
             continue
+        if kind == "augment":
+            for ch in gone:
+                flags.append({"flag": "dead_here", "kind": kind, "what": what, "champion": ch, "size": size,
+                              "live_on": len(vals) - len(gone)})
         if len(vals) < MIN_PEERS:
             continue
         logs = [math.log(max(v, 1e-6)) for v in vals]
@@ -228,6 +301,24 @@ def main():
             if abs(z) > Z_ODD:
                 flags.append({"flag": "odd_one", "kind": kind, "what": what, "champion": ch, "ratio": round(v, 3),
                               "typical": round(math.exp(mu), 3), "z": round(z, 1)})
+    # Pairs: Ethereal Weapon's ability on-hits should add to an on-hit augment's effect on some champion.
+    if a.pairs:
+        got = defaultdict(dict)
+        for m, r in zip(meta, results):
+            if m["kind"].startswith("pair_") and "error" not in r:
+                got[m["champion"]][(m["kind"], m["what"])] = r["summary"].get("damage_per_fight") or 0
+        syn = defaultdict(list)
+        for ch, g in got.items():
+            r0, e = g.get(("pair_ref", None)), g.get(("pair_e", None))
+            if r0 is None or e is None:
+                continue
+            for (kind, what), v in g.items():
+                if kind == "pair_x" and ("pair_xe", what) in g:
+                    syn[what].append(g[("pair_xe", what)] - v - e + r0)
+        for what, ss in syn.items():
+            # A few points of damage a fight either way is the paired fights drifting apart, not the augment.
+            if ss and max(abs(x) for x in ss) < 1.0:
+                flags.append({"flag": "no_ability_onhit", "kind": "augment", "what": what, "champions": len(ss)})
     counts = defaultdict(int)
     for f in flags:
         counts[f["flag"]] += 1
