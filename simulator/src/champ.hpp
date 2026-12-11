@@ -404,6 +404,8 @@ struct Rules {
     // 1: % Ability Power boosts (Rabadon's) apply before escAPADe turns AP into AD (rule ap_amp_before_conversion,
     // 1 in mayhem_rules.json from real games' stats; 0 converts first).
     double ampBeforeConvert = 0;
+    double convertStacks = 0;  // stack AD/AP go through converters and amplifiers (rule convert_stacks)
+    double energizeAbilityOnhit = 0;  // abilities that apply on-hit add 6 Energize stacks (Statikk Shiv)
     double grievous = 0.4;  // healing cut by Grievous Wounds
     double petHitShare = 0;  // share of the damage you take that lands on each of your summons with health (pet_hit_share)
     double abyssManaRegen = 0.001;  // Howling Abyss aura: share of maximum mana restored per second
@@ -588,6 +590,16 @@ struct Rules {
     // seconds), or once any champion is seen under team5PokeHp of its Health (a pick to go on), or at the first death.
     // team5PokeMean 0: no poke phase.
     double team5PokeMean = 0, team5PokeRange = 750, team5PokeHp = 0.6;
+    // The same poke phase outside the 5v5 (Nico 2026-12-11: poke and siege between fights). Each time a new enemy
+    // steps in with no other enemy left standing (the first at the engage, each replacement after a kill), you and it
+    // hold at team5PokeRange, you cast only what reaches that far (no ultimates, dashes or blinks), it casts what
+    // reaches you (no ultimate) and its attacks wait. It turns into the all-in at a time drawn per enemy (exponential,
+    // mean soloPokeMean seconds), or once you or it is under team5PokeHp of its Health. Realistic mode only, never
+    // against a fight dummy. Model key poke_mean; 0: off.
+    double soloPokeMean = 0;
+    // 1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie),
+    // as players line up two or three; 0: always at the focused enemy. Model key aim_most.
+    double aimMost = 0;
     double minuteAt(int level) const {
         if (levelMinutes.empty()) return 1e9;
         return levelMinutes[static_cast<size_t>(std::clamp(level, 1, static_cast<int>(levelMinutes.size())) - 1)];

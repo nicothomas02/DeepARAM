@@ -1,0 +1,89 @@
+name: App check
+
+# The desktop app's screens against the LIVE site, plus static checks on the app (Nico 2026-12-11: "See if you can
+# automatically find all issues like this before I have to point it out"). Freshness's app_data check (#1223) reads
+# the app's data files; this one draws what the app draws and presses what it shows:
+#   - static (tools/ci/app_contract.py): every call My Stats makes to the app's local server is one the app answers,
+#     every id the app's pages look up exists, the icons stay transparent at every size;
+#   - live (web/tests/app-live): every champion's in-game screen (six-item path, two spells, pictures), champion
+#     select, loading screen, headliner rounds (Pentakill, HEARTSTEEL, K/DA, Superfans), the after-game review, and
+#     the site's main pages in the app's window, with every button pressed once (one that changes nothing is listed).
+# Runs after each deploy check, daily, by hand, and on PRs that touch the app's pages. A red run on main shows in the
+# "Stale or failing automation" issue (tools/ci/freshness.json); the run's summary lists each finding.
+# Needs no Claude session and nothing on Nico's PC. The real app on the PC (WebView2, tray, icon) is checked there.
+on:
+  workflow_run:
+    workflows: ["Deploy watch"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: "23 14 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - apps/desktop/ui/**
+      - apps/desktop/src-tauri/src/stats.rs
+      - apps/desktop/src-tauri/icons/**
+      - dashboard/**
+      - web/tests/app-live/**
+      - web/playwright.app.config.ts
+      - tools/ci/app_contract.py
+      - .github/workflows/app-live-check.yml
+
+concurrency:
+  group: app-live-check-${{ github.event.pull_request.number || 'main' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  LIVE_SITE: https://deeparam.nico-ac-thomas.workers.dev
+
+jobs:
+  static:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install --quiet pillow
+      - name: App contract and icons
+        run: python3 tools/ci/app_contract.py
+
+  live:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Install the test browser
+        run: npx playwright install --with-deps chromium || npx playwright install chromium
+      - name: Check the app's screens on the live site
+        run: npx playwright test -c playwright.app.config.ts --trace off
+      - name: List what it found
+        if: always()
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import glob, json
+          found = sorted({f for p in glob.glob("test-results/app-live-*.json") for f in json.load(open(p))})
+          print(f"### App check: {len(found)} finding(s)\n")
+          for f in found:
+              print(f"- {f}")
+          EOF
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: app-check-${{ github.run_id }}
+          path: web/test-results/
+          retention-days: 7
+          if-no-files-found: ignore

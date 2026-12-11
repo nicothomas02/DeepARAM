@@ -25,6 +25,19 @@ import { AUGMENT_DEEPSCORE_HELP } from "@/lib/deepscore";
 import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
 import { OwnerAugmentWinRate } from "@/components/OwnerWinRate";
 import { KING_ME, TRANSMUTE, WEAPON_OF_DESTINY } from "@/lib/engine/build-engine";
+import { augmentItemList } from "@/lib/augment-item-tiers";
+import { ProjectedMark, RIGHT_ITEMS_WHY } from "@/components/AugmentItems";
+import DeepScore from "@/components/DeepScore";
+import { itemPages } from "@/lib/item-pages";
+
+// The right-items value's items (lib/augment-tiers.ts rightItems), those with a page and an icon.
+function rightItemIcons(ids: number[]) {
+  const pages = new Map(itemPages().map((p) => [p.id >= 100000 ? p.id % 10000 : p.id, p]));
+  return ids.flatMap((id) => {
+    const p = pages.get(id);
+    return p?.slug && p.icon ? [{ id: p.id, slug: p.slug, name: p.name, icon: p.icon }] : [];
+  });
+}
 
 // One page per augment, so each can be found in search (lib/augments.ts).
 
@@ -67,7 +80,10 @@ export default async function AugmentPage({ params }: { params: Promise<{ slug: 
   const patch = livePatch() && patchName(livePatch());
   const offer = odds(a.tier);
   const stages = augmentStages(a.id);
-  const synergies = publicSynergies(augmentSynergies(a.id));
+  // Items it makes better (simulated, lib/augment-item-tiers.ts) replace the Synergies "Items" tab, which only listed
+  // what its champions usually build with or without it.
+  const betterItems = augmentItemList(a.id);
+  const synergies = publicSynergies(augmentSynergies(a.id)).filter((t) => !(betterItems && t.id === "items"));
   const rarity = rarityOdds(a.tier);
   const score = augmentTiers().find((x) => x.id === a.id);
   // The live patch keeps the page's own numbers; other ranges come from saved patches.
@@ -160,6 +176,25 @@ export default async function AugmentPage({ params }: { params: Promise<{ slug: 
                           </b>
                           <span>
                             <T ns="augments">DeepScore</T>
+                          </span>
+                        </div>
+                      )}
+                      {score?.rightItems && (
+                        // Projected (lib/augment-tiers.ts rightItems): its score with the items it works with, for
+                        // augments whose holders mostly miss them (Nico 2026-12-06).
+                        <div className="aug-right-items">
+                          <b>
+                            <DeepScore value={score.rightItems.deepScore} help={AUGMENT_DEEPSCORE_HELP} />
+                            <ProjectedMark why={RIGHT_ITEMS_WHY} />
+                          </b>
+                          <span>
+                            <T ns="augment-items">with the right items</T>{" "}
+                            {rightItemIcons(score.rightItems.items).map((i) => (
+                              <Link key={i.id} href={`/items/${i.slug}`} title={i.name} className="aug-right-item">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src={i.icon} alt={i.name} width={18} height={18} loading="lazy" />
+                              </Link>
+                            ))}
                           </span>
                         </div>
                       )}
@@ -275,6 +310,51 @@ export default async function AugmentPage({ params }: { params: Promise<{ slug: 
               <EstMark />
             </div>
             <Synergies tabs={synergies} few={fewGames()} subject={{ kind: "augments", id: a.id, name: a.name }} />
+          </section>
+        )}
+        {betterItems && (
+          <section className={`card ${a.pickers.length > 0 && synergies.length === 0 ? "span-6" : "span-all"}`} data-accent="sim" id="items">
+            <div className="card-head">
+              <h2>
+                <T ns="augment-items">Items it makes better</T>
+              </h2>
+              <span className="card-note">
+                <T ns="augment-items">Simulated</T>
+              </span>
+            </div>
+            <div className="rank plain">
+              {[...betterItems.items]
+                .sort((x, y) => y.rank - x.rank)
+                .slice(0, 6)
+                .map((i) => {
+                  const body = (
+                    <>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img className="icon" src={i.icon} alt="" width={24} height={24} loading="lazy" />
+                      <span className="rank-name">
+                        <Name kind="items" id={i.id}>
+                          {i.name}
+                        </Name>
+                      </span>
+                      {i.projected && <ProjectedMark />}
+                      <span className={`chip tier-${i.tier.toLowerCase()}`}>{i.tier}</span>
+                    </>
+                  );
+                  return i.slug ? (
+                    <RowLink key={i.id} href={`/items/${i.slug}`}>
+                      {body}
+                    </RowLink>
+                  ) : (
+                    <div key={i.id}>{body}</div>
+                  );
+                })}
+            </div>
+            <p className="table-note">
+              <T ns="augment-items">What this augment adds to each item, simulated for the champions who take it.</T>{" "}
+              <Link className="inline-link" href={`/tier-list?tab=augment-items&aug=${betterItems.slug}`}>
+                <T ns="augment-items">Every item ranked →</T>
+              </Link>
+            </p>
           </section>
         )}
         {/* The Synergies table's Champions list already has these champions and numbers (2026-12-05 site sweep), so

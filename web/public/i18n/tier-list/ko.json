@@ -132,5 +132,7 @@
  "Teams like this won {p}%": "이런 팀의 승률 {p}%",
  "Teams like this won {p}% (± {r} points, 95% range) of {n} games": "이런 팀은 {n}게임에서 {p}% 승리 (± {r}포인트, 95% 범위)",
  "From {n} whole teams in real games. Teams built like this won this often; that doesn't mean the shape is why. Shapes with fewer than {min} games are left out.": "실제 게임의 팀 {n}개 기준. 이렇게 구성된 팀이 이만큼 이겼지만, 구성 때문이라는 뜻은 아닙니다. {min}게임 미만인 구성은 제외했습니다.",
- "Each augment's DeepScore compares it with the others of its rarity.": "각 증강의 DeepScore는 같은 등급의 다른 증강과 비교한 값입니다."
+ "Each augment's DeepScore compares it with the others of its rarity.": "각 증강의 DeepScore는 같은 등급의 다른 증강과 비교한 값입니다.",
+ "Augment items": "증강 아이템",
+ "More": "더 보기"
 }

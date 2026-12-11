@@ -9,7 +9,7 @@
 "gap": 2.6,
 "se": 0.4,
 "vetoed": false,
-"sim_team": -0.2,
+"sim_team": -0.1,
 "sim_usual": -0.5
 },
 {
@@ -35,8 +35,8 @@
 "gap": 1.0,
 "se": 0.3,
 "vetoed": false,
-"sim_team": 6.3,
-"sim_usual": 2.8
+"sim_team": 5.7,
+"sim_usual": 3.3
 },
 {
 "champ": "kayle",
@@ -61,8 +61,8 @@
 "gap": -0.9,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 2.4,
-"sim_usual": 0.8
+"sim_team": 2.8,
+"sim_usual": 0.7
 },
 {
 "champ": "kayle",
@@ -74,8 +74,8 @@
 "gap": 1.4,
 "se": 0.3,
 "vetoed": false,
-"sim_team": 1.3,
-"sim_usual": -0.2
+"sim_team": 0.7,
+"sim_usual": 0.1
 },
 {
 "champ": "kayle",
@@ -100,8 +100,8 @@
 "gap": -0.5,
 "se": 0.1,
 "vetoed": false,
-"sim_team": -0.5,
-"sim_usual": 0.2
+"sim_team": -0.0,
+"sim_usual": 0.3
 },
 {
 "champ": "kayle",
@@ -152,7 +152,7 @@
 "gap": 0.1,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 1.3,
+"sim_team": 1.2,
 "sim_usual": 1.0
 },
 {
@@ -204,8 +204,8 @@
 "gap": -1.2,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 0.8,
-"sim_usual": -1.1
+"sim_team": 0.7,
+"sim_usual": -0.8
 },
 {
 "champ": "shyvana",
@@ -231,7 +231,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": -0.2,
-"sim_usual": -0.6
+"sim_usual": -0.7
 },
 {
 "champ": "ahri",
@@ -257,7 +257,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 1.1,
-"sim_usual": -0.1
+"sim_usual": 0.0
 },
 {
 "champ": "graves",
@@ -322,7 +322,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.6,
-"sim_usual": -0.3
+"sim_usual": -0.4
 },
 {
 "champ": "fizz",
@@ -335,7 +335,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 0.6,
-"sim_usual": 0.2
+"sim_usual": 0.3
 },
 {
 "champ": "fizz",
@@ -412,7 +412,7 @@
 "gap": -0.9,
 "se": 0.1,
 "vetoed": false,
-"sim_team": -1.7,
+"sim_team": -1.6,
 "sim_usual": -1.3
 },
 {
@@ -530,7 +530,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 5.0,
-"sim_usual": 5.2
+"sim_usual": 5.0
 },
 {
 "champ": "varus",
@@ -556,7 +556,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.5,
-"sim_usual": 0.9
+"sim_usual": 1.1
 },
 {
 "champ": "varus",
@@ -568,8 +568,8 @@
 "gap": 1.2,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 4.2,
-"sim_usual": 5.1
+"sim_team": 4.3,
+"sim_usual": 4.9
 },
 {
 "champ": "nautilus",
@@ -647,7 +647,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -1.1,
-"sim_usual": -1.2
+"sim_usual": -1.3
 },
 {
 "champ": "viktor",
@@ -660,7 +660,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": -0.6,
-"sim_usual": -0.6
+"sim_usual": -0.7
 },
 {
 "champ": "viktor",
@@ -698,7 +698,7 @@
 "gap": -0.9,
 "se": 0.2,
 "vetoed": false,
-"sim_team": -0.1,
+"sim_team": -0.0,
 "sim_usual": 0.2
 },
 {
@@ -711,7 +711,7 @@
 "gap": 1.9,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 0.2,
+"sim_team": 0.3,
 "sim_usual": 0.2
 },
 {
@@ -738,7 +738,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.4,
-"sim_usual": 0.4
+"sim_usual": 0.5
 },
 {
 "champ": "fiora",
@@ -750,8 +750,8 @@
 "gap": -1.3,
 "se": 0.2,
 "vetoed": false,
-"sim_team": -0.2,
-"sim_usual": -0.4
+"sim_team": -0.3,
+"sim_usual": -0.3
 },
 {
 "champ": "fiora",
@@ -776,8 +776,8 @@
 "gap": 0.6,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 0.9,
-"sim_usual": 1.2
+"sim_team": 1.0,
+"sim_usual": 1.4
 },
 {
 "champ": "fiora",
@@ -802,8 +802,8 @@
 "gap": -0.0,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 1.5,
-"sim_usual": 0.5
+"sim_team": 1.4,
+"sim_usual": 0.8
 },
 {
 "champ": "fiora",
@@ -816,7 +816,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": -0.4,
-"sim_usual": -0.7
+"sim_usual": -0.5
 },
 {
 "champ": "ziggs",
@@ -841,7 +841,7 @@
 "gap": -0.9,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 0.3,
+"sim_team": 0.4,
 "sim_usual": 0.3
 },
 {
@@ -946,7 +946,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.9,
-"sim_usual": 0.4
+"sim_usual": 0.3
 },
 {
 "champ": "alistar",
@@ -1050,7 +1050,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 1.3,
-"sim_usual": 1.0
+"sim_usual": 0.9
 },
 {
 "champ": "hecarim",
@@ -1076,7 +1076,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.7,
-"sim_usual": -0.4
+"sim_usual": 0.1
 },
 {
 "champ": "darius",
@@ -1140,7 +1140,7 @@
 "gap": -0.3,
 "se": 0.3,
 "vetoed": false,
-"sim_team": -0.2,
+"sim_team": -0.3,
 "sim_usual": -0.2
 },
 {
@@ -1166,8 +1166,8 @@
 "gap": -0.4,
 "se": 0.0,
 "vetoed": false,
-"sim_team": 0.7,
-"sim_usual": 0.7
+"sim_team": 0.8,
+"sim_usual": 0.8
 },
 {
 "champ": "jayce",
@@ -1193,7 +1193,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": -0.6,
-"sim_usual": -0.6
+"sim_usual": -0.8
 },
 {
 "champ": "lissandra",
@@ -1206,7 +1206,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.6,
-"sim_usual": -0.8
+"sim_usual": -0.6
 },
 {
 "champ": "lissandra",
@@ -1218,7 +1218,7 @@
 "gap": 0.6,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 1.9,
+"sim_team": 1.8,
 "sim_usual": 1.1
 },
 {
@@ -1283,7 +1283,7 @@
 "gap": 3.6,
 "se": 0.2,
 "vetoed": false,
-"sim_team": -0.6,
+"sim_team": -0.5,
 "sim_usual": -0.7
 },
 {
@@ -1297,7 +1297,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.8,
-"sim_usual": -1.1
+"sim_usual": -1.0
 },
 {
 "champ": "diana",
@@ -1322,7 +1322,7 @@
 "gap": 3.9,
 "se": 0.2,
 "vetoed": false,
-"sim_team": -2.5,
+"sim_team": -2.4,
 "sim_usual": -2.4
 },
 {
@@ -1336,7 +1336,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": -0.3,
-"sim_usual": -0.7
+"sim_usual": -0.6
 },
 {
 "champ": "diana",
@@ -1348,7 +1348,7 @@
 "gap": 6.7,
 "se": 0.3,
 "vetoed": false,
-"sim_team": -0.1,
+"sim_team": -0.0,
 "sim_usual": -0.4
 },
 {
@@ -1362,7 +1362,7 @@
 "se": 0.5,
 "vetoed": false,
 "sim_team": 3.0,
-"sim_usual": 1.1
+"sim_usual": 1.3
 },
 {
 "champ": "quinn",
@@ -1375,7 +1375,7 @@
 "se": 0.4,
 "vetoed": false,
 "sim_team": 0.6,
-"sim_usual": -0.3
+"sim_usual": -0.4
 },
 {
 "champ": "quinn",
@@ -1388,7 +1388,7 @@
 "se": 0.4,
 "vetoed": false,
 "sim_team": 5.8,
-"sim_usual": 1.6
+"sim_usual": 1.7
 },
 {
 "champ": "quinn",
@@ -1401,7 +1401,7 @@
 "se": 0.5,
 "vetoed": false,
 "sim_team": 0.4,
-"sim_usual": -0.6
+"sim_usual": -0.5
 },
 {
 "champ": "syndra",
@@ -1426,7 +1426,7 @@
 "gap": -0.2,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 0.8,
+"sim_team": 0.7,
 "sim_usual": 0.6
 },
 {
@@ -1466,7 +1466,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": -0.2,
-"sim_usual": -0.6
+"sim_usual": -0.7
 },
 {
 "champ": "aurelionsol",
@@ -1517,7 +1517,7 @@
 "gap": -0.8,
 "se": 0.3,
 "vetoed": false,
-"sim_team": -0.3,
+"sim_team": -0.4,
 "sim_usual": -0.3
 },
 {
@@ -1595,8 +1595,8 @@
 "gap": 0.2,
 "se": 0.2,
 "vetoed": false,
-"sim_team": -0.6,
-"sim_usual": -0.4
+"sim_team": -0.7,
+"sim_usual": -0.5
 },
 {
 "champ": "zoe",
@@ -1621,7 +1621,7 @@
 "gap": -0.2,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 0.2,
+"sim_team": 0.1,
 "sim_usual": 0.2
 },
 {
@@ -1634,8 +1634,8 @@
 "gap": -0.9,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 1.3,
-"sim_usual": 0.5
+"sim_team": 1.2,
+"sim_usual": 0.6
 },
 {
 "champ": "zyra",
@@ -1673,8 +1673,8 @@
 "gap": 1.6,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 2.2,
-"sim_usual": 1.1
+"sim_team": 2.3,
+"sim_usual": 0.7
 },
 {
 "champ": "seraphine",
@@ -1687,7 +1687,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.5,
-"sim_usual": -0.8
+"sim_usual": -0.7
 },
 {
 "champ": "sivir",
@@ -1700,7 +1700,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": 6.1,
-"sim_usual": 3.5
+"sim_usual": 3.2
 },
 {
 "champ": "sivir",
@@ -1725,8 +1725,8 @@
 "gap": -0.1,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 5.7,
-"sim_usual": 3.3
+"sim_team": 5.8,
+"sim_usual": 3.6
 },
 {
 "champ": "sivir",
@@ -1738,8 +1738,8 @@
 "gap": -0.4,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 0.7,
-"sim_usual": 0.3
+"sim_team": 0.6,
+"sim_usual": 0.1
 },
 {
 "champ": "sivir",
@@ -1765,7 +1765,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": -1.2,
-"sim_usual": -0.5
+"sim_usual": -0.8
 },
 {
 "champ": "gnar",
@@ -1791,7 +1791,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.6,
-"sim_usual": -0.7
+"sim_usual": -0.9
 },
 {
 "champ": "gnar",
@@ -1804,7 +1804,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": -1.6,
-"sim_usual": -1.1
+"sim_usual": -0.9
 },
 {
 "champ": "gnar",
@@ -1842,8 +1842,8 @@
 "gap": 0.2,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 0.3,
-"sim_usual": 0.3
+"sim_team": 0.4,
+"sim_usual": 0.2
 },
 {
 "champ": "zac",
@@ -1855,7 +1855,7 @@
 "gap": 1.3,
 "se": 0.3,
 "vetoed": false,
-"sim_team": 0.5,
+"sim_team": 0.6,
 "sim_usual": 0.5
 },
 {
@@ -1986,7 +1986,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.3,
-"sim_usual": -0.3
+"sim_usual": -0.4
 },
 {
 "champ": "velkoz",
@@ -1999,7 +1999,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": -0.0,
-"sim_usual": -0.1
+"sim_usual": -0.3
 },
 {
 "champ": "taliyah",
@@ -2024,8 +2024,8 @@
 "gap": 1.1,
 "se": 0.4,
 "vetoed": false,
-"sim_team": -1.9,
-"sim_usual": -1.4
+"sim_team": -2.0,
+"sim_usual": -1.0
 },
 {
 "champ": "camille",
@@ -2051,7 +2051,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": -1.5,
-"sim_usual": -1.3
+"sim_usual": -1.0
 },
 {
 "champ": "camille",
@@ -2064,7 +2064,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -1.4,
-"sim_usual": -1.6
+"sim_usual": -1.3
 },
 {
 "champ": "camille",
@@ -2090,7 +2090,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.2,
-"sim_usual": 0.3
+"sim_usual": 0.2
 },
 {
 "champ": "akshan",
@@ -2116,7 +2116,7 @@
 "se": 0.4,
 "vetoed": false,
 "sim_team": 6.4,
-"sim_usual": 4.5
+"sim_usual": 4.3
 },
 {
 "champ": "akshan",
@@ -2129,7 +2129,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": -0.8,
-"sim_usual": -0.9
+"sim_usual": -0.7
 },
 {
 "champ": "teemo",
@@ -2142,7 +2142,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 2.1,
-"sim_usual": 0.6
+"sim_usual": 0.1
 },
 {
 "champ": "tristana",
@@ -2155,7 +2155,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 5.5,
-"sim_usual": 3.6
+"sim_usual": 3.7
 },
 {
 "champ": "tristana",
@@ -2168,7 +2168,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 1.4,
-"sim_usual": 0.0
+"sim_usual": -0.2
 },
 {
 "champ": "tristana",
@@ -2180,8 +2180,8 @@
 "gap": 0.6,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 5.8,
-"sim_usual": 3.7
+"sim_team": 5.9,
+"sim_usual": 3.4
 },
 {
 "champ": "tristana",
@@ -2194,7 +2194,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -1.0,
-"sim_usual": -1.0
+"sim_usual": -1.4
 },
 {
 "champ": "warwick",
@@ -2207,7 +2207,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": -0.9,
-"sim_usual": -0.4
+"sim_usual": -0.2
 },
 {
 "champ": "warwick",
@@ -2219,8 +2219,8 @@
 "gap": -1.6,
 "se": 0.4,
 "vetoed": false,
-"sim_team": 1.4,
-"sim_usual": 1.2
+"sim_team": 1.2,
+"sim_usual": 1.1
 },
 {
 "champ": "warwick",
@@ -2246,7 +2246,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -2.0,
-"sim_usual": -1.0
+"sim_usual": -0.9
 },
 {
 "champ": "warwick",
@@ -2258,8 +2258,8 @@
 "gap": 4.2,
 "se": 0.4,
 "vetoed": false,
-"sim_team": -0.5,
-"sim_usual": -0.2
+"sim_team": -0.6,
+"sim_usual": -0.1
 },
 {
 "champ": "olaf",
@@ -2285,7 +2285,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 3.0,
-"sim_usual": 1.0
+"sim_usual": 1.3
 },
 {
 "champ": "olaf",
@@ -2298,7 +2298,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": -0.1,
-"sim_usual": -0.9
+"sim_usual": -0.8
 },
 {
 "champ": "olaf",
@@ -2323,7 +2323,7 @@
 "gap": -0.7,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 0.2,
+"sim_team": 0.1,
 "sim_usual": -0.9
 },
 {
@@ -2336,8 +2336,8 @@
 "gap": 1.1,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 1.7,
-"sim_usual": 0.3
+"sim_team": 1.6,
+"sim_usual": 0.2
 },
 {
 "champ": "olaf",
@@ -2350,7 +2350,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.8,
-"sim_usual": -1.0
+"sim_usual": -0.9
 },
 {
 "champ": "olaf",
@@ -2363,7 +2363,7 @@
 "se": 0.4,
 "vetoed": false,
 "sim_team": 1.0,
-"sim_usual": -0.0
+"sim_usual": -0.1
 },
 {
 "champ": "nunu",
@@ -2375,8 +2375,8 @@
 "gap": 5.4,
 "se": 0.2,
 "vetoed": false,
-"sim_team": -0.5,
-"sim_usual": -0.6
+"sim_team": -0.4,
+"sim_usual": -0.7
 },
 {
 "champ": "nunu",
@@ -2402,7 +2402,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.1,
-"sim_usual": -0.4
+"sim_usual": -0.2
 },
 {
 "champ": "nunu",
@@ -2414,7 +2414,7 @@
 "gap": 0.1,
 "se": 0.4,
 "vetoed": false,
-"sim_team": 0.2,
+"sim_team": 0.3,
 "sim_usual": -0.3
 },
 {
@@ -2427,8 +2427,8 @@
 "gap": 3.0,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 1.2,
-"sim_usual": 0.4
+"sim_team": 1.3,
+"sim_usual": 0.5
 },
 {
 "champ": "nunu",
@@ -2441,7 +2441,7 @@
 "se": 0.4,
 "vetoed": false,
 "sim_team": 0.7,
-"sim_usual": 0.2
+"sim_usual": 0.3
 },
 {
 "champ": "nunu",
@@ -2467,7 +2467,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -1.4,
-"sim_usual": -1.4
+"sim_usual": -1.3
 },
 {
 "champ": "belveth",
@@ -2493,7 +2493,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": -1.2,
-"sim_usual": -1.6
+"sim_usual": -1.4
 },
 {
 "champ": "belveth",
@@ -2506,7 +2506,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": -2.6,
-"sim_usual": -2.4
+"sim_usual": -2.3
 },
 {
 "champ": "belveth",
@@ -2519,7 +2519,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": -0.9,
-"sim_usual": -2.4
+"sim_usual": -2.0
 },
 {
 "champ": "belveth",
@@ -2532,7 +2532,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": -0.8,
-"sim_usual": -1.0
+"sim_usual": -0.7
 },
 {
 "champ": "braum",
@@ -2545,7 +2545,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 0.2,
-"sim_usual": 0.1
+"sim_usual": 0.2
 },
 {
 "champ": "braum",
@@ -2610,7 +2610,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": 4.2,
-"sim_usual": 2.4
+"sim_usual": 2.7
 },
 {
 "champ": "kindred",
@@ -2623,7 +2623,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 0.8,
-"sim_usual": -0.3
+"sim_usual": -0.4
 },
 {
 "champ": "kindred",
@@ -2636,7 +2636,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": 5.6,
-"sim_usual": 2.6
+"sim_usual": 2.4
 },
 {
 "champ": "kindred",
@@ -2648,7 +2648,7 @@
 "gap": -0.2,
 "se": 0.1,
 "vetoed": false,
-"sim_team": -1.4,
+"sim_team": -1.5,
 "sim_usual": 0.7
 },
 {
@@ -2662,7 +2662,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": -1.6,
-"sim_usual": -1.1
+"sim_usual": -0.9
 },
 {
 "champ": "missfortune",
@@ -2675,7 +2675,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 2.2,
-"sim_usual": 0.6
+"sim_usual": 0.2
 },
 {
 "champ": "ashe",
@@ -2688,7 +2688,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 2.4,
-"sim_usual": 1.9
+"sim_usual": 2.3
 },
 {
 "champ": "ashe",
@@ -2714,7 +2714,7 @@
 "se": 0.4,
 "vetoed": false,
 "sim_team": 5.2,
-"sim_usual": 1.9
+"sim_usual": 2.0
 },
 {
 "champ": "zeri",
@@ -2727,7 +2727,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": 5.0,
-"sim_usual": 2.7
+"sim_usual": 2.6
 },
 {
 "champ": "zeri",
@@ -2739,7 +2739,7 @@
 "gap": 0.1,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 1.9,
+"sim_team": 1.6,
 "sim_usual": -0.0
 },
 {
@@ -2753,7 +2753,7 @@
 "se": 0.4,
 "vetoed": false,
 "sim_team": -2.1,
-"sim_usual": -1.5
+"sim_usual": -1.3
 },
 {
 "champ": "jinx",
@@ -2766,7 +2766,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 1.9,
-"sim_usual": 0.4
+"sim_usual": 0.1
 },
 {
 "champ": "jinx",
@@ -2778,8 +2778,8 @@
 "gap": 0.5,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 5.7,
-"sim_usual": 4.4
+"sim_team": 5.8,
+"sim_usual": 4.2
 },
 {
 "champ": "jinx",
@@ -2791,8 +2791,8 @@
 "gap": 0.8,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 1.8,
-"sim_usual": 0.2
+"sim_team": 1.5,
+"sim_usual": -0.1
 },
 {
 "champ": "jinx",
@@ -2805,7 +2805,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -1.7,
-"sim_usual": -0.8
+"sim_usual": -1.0
 },
 {
 "champ": "tahmkench",
@@ -2934,8 +2934,8 @@
 "gap": -0.1,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 1.0,
-"sim_usual": -0.5
+"sim_team": 0.9,
+"sim_usual": -0.3
 },
 {
 "champ": "briar",
@@ -2947,8 +2947,8 @@
 "gap": -0.4,
 "se": 0.5,
 "vetoed": false,
-"sim_team": -1.2,
-"sim_usual": -1.5
+"sim_team": -1.1,
+"sim_usual": -1.3
 },
 {
 "champ": "briar",
@@ -2961,7 +2961,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.5,
-"sim_usual": 0.0
+"sim_usual": 0.1
 },
 {
 "champ": "briar",
@@ -2973,8 +2973,8 @@
 "gap": 0.2,
 "se": 0.1,
 "vetoed": false,
-"sim_team": -1.0,
-"sim_usual": -1.3
+"sim_team": -0.9,
+"sim_usual": -1.1
 },
 {
 "champ": "briar",
@@ -3000,7 +3000,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": -1.7,
-"sim_usual": -1.8
+"sim_usual": -1.7
 },
 {
 "champ": "briar",
@@ -3013,7 +3013,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.6,
-"sim_usual": -0.3
+"sim_usual": -0.2
 },
 {
 "champ": "viego",
@@ -3026,7 +3026,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": 0.1,
-"sim_usual": 0.3
+"sim_usual": -0.2
 },
 {
 "champ": "viego",
@@ -3064,8 +3064,8 @@
 "gap": -0.1,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 1.2,
-"sim_usual": 0.4
+"sim_team": 1.0,
+"sim_usual": -0.2
 },
 {
 "champ": "viego",
@@ -3078,7 +3078,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 0.2,
-"sim_usual": -0.4
+"sim_usual": -0.8
 },
 {
 "champ": "senna",
@@ -3117,7 +3117,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 5.8,
-"sim_usual": 2.9
+"sim_usual": 2.7
 },
 {
 "champ": "lucian",
@@ -3168,8 +3168,8 @@
 "gap": -0.1,
 "se": 0.4,
 "vetoed": false,
-"sim_team": 2.3,
-"sim_usual": 2.3
+"sim_team": 2.4,
+"sim_usual": 1.7
 },
 {
 "champ": "jax",
@@ -3182,7 +3182,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -1.1,
-"sim_usual": -2.1
+"sim_usual": -1.7
 },
 {
 "champ": "jax",
@@ -3234,7 +3234,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": -0.4,
-"sim_usual": -0.4
+"sim_usual": -0.3
 },
 {
 "champ": "jax",
@@ -3247,7 +3247,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.7,
-"sim_usual": -1.8
+"sim_usual": -1.4
 },
 {
 "champ": "kled",
@@ -3260,7 +3260,7 @@
 "se": 0.4,
 "vetoed": false,
 "sim_team": 0.7,
-"sim_usual": 1.5
+"sim_usual": 1.6
 },
 {
 "champ": "kled",
@@ -3273,7 +3273,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": 1.4,
-"sim_usual": 1.3
+"sim_usual": 1.5
 },
 {
 "champ": "kled",
@@ -3286,7 +3286,7 @@
 "se": 0.4,
 "vetoed": false,
 "sim_team": -0.5,
-"sim_usual": 0.3
+"sim_usual": 0.5
 },
 {
 "champ": "kled",
@@ -3298,8 +3298,8 @@
 "gap": -0.1,
 "se": 0.3,
 "vetoed": false,
-"sim_team": -1.6,
-"sim_usual": -0.0
+"sim_team": -1.7,
+"sim_usual": 0.1
 },
 {
 "champ": "kled",
@@ -3312,7 +3312,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": 1.1,
-"sim_usual": 0.8
+"sim_usual": 1.0
 },
 {
 "champ": "kled",
@@ -3325,7 +3325,7 @@
 "se": 0.7,
 "vetoed": false,
 "sim_team": 0.7,
-"sim_usual": -0.1
+"sim_usual": -0.0
 },
 {
 "champ": "kled",
@@ -3338,7 +3338,7 @@
 "se": 0.5,
 "vetoed": false,
 "sim_team": -0.3,
-"sim_usual": 0.7
+"sim_usual": 0.9
 },
 {
 "champ": "ekko",
@@ -3376,8 +3376,8 @@
 "gap": 2.9,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 1.2,
-"sim_usual": -0.3
+"sim_team": 1.3,
+"sim_usual": -0.6
 },
 {
 "champ": "morgana",
@@ -3390,7 +3390,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.9,
-"sim_usual": -1.2
+"sim_usual": -1.1
 },
 {
 "champ": "vi",
@@ -3403,7 +3403,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": -0.9,
-"sim_usual": -0.6
+"sim_usual": -0.8
 },
 {
 "champ": "vi",
@@ -3416,7 +3416,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.6,
-"sim_usual": -0.5
+"sim_usual": -0.7
 },
 {
 "champ": "vi",
@@ -3441,8 +3441,8 @@
 "gap": 0.8,
 "se": 0.2,
 "vetoed": false,
-"sim_team": -2.2,
-"sim_usual": -1.2
+"sim_team": -2.1,
+"sim_usual": -1.5
 },
 {
 "champ": "vi",
@@ -3454,7 +3454,7 @@
 "gap": 0.2,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 1.0,
+"sim_team": 0.9,
 "sim_usual": 0.2
 },
 {
@@ -3468,7 +3468,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.6,
-"sim_usual": -1.0
+"sim_usual": -1.2
 },
 {
 "champ": "zilean",
@@ -3481,7 +3481,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.4,
-"sim_usual": -0.6
+"sim_usual": -0.4
 },
 {
 "champ": "zilean",
@@ -3494,7 +3494,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": -1.4,
-"sim_usual": -1.2
+"sim_usual": -0.9
 },
 {
 "champ": "zilean",
@@ -3507,7 +3507,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": -1.6,
-"sim_usual": -1.9
+"sim_usual": -1.7
 },
 {
 "champ": "aatrox",
@@ -3519,8 +3519,8 @@
 "gap": 0.3,
 "se": 0.2,
 "vetoed": false,
-"sim_team": -0.2,
-"sim_usual": -0.1
+"sim_team": -0.1,
+"sim_usual": 0.1
 },
 {
 "champ": "aatrox",
@@ -3532,8 +3532,8 @@
 "gap": 2.1,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 2.4,
-"sim_usual": 2.0
+"sim_team": 2.3,
+"sim_usual": 2.3
 },
 {
 "champ": "aatrox",
@@ -3545,8 +3545,8 @@
 "gap": -0.2,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 1.2,
-"sim_usual": -0.0
+"sim_team": 1.1,
+"sim_usual": 0.1
 },
 {
 "champ": "aatrox",
@@ -3558,8 +3558,8 @@
 "gap": -0.3,
 "se": 0.2,
 "vetoed": false,
-"sim_team": -0.2,
-"sim_usual": -0.5
+"sim_team": -0.3,
+"sim_usual": -0.3
 },
 {
 "champ": "aatrox",
@@ -3572,7 +3572,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 1.3,
-"sim_usual": -0.0
+"sim_usual": 0.4
 },
 {
 "champ": "nami",
@@ -3624,7 +3624,7 @@
 "se": 0.4,
 "vetoed": false,
 "sim_team": 1.5,
-"sim_usual": 0.6
+"sim_usual": 0.5
 },
 {
 "champ": "azir",
@@ -3663,7 +3663,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.2,
-"sim_usual": 0.2
+"sim_usual": 0.1
 },
 {
 "champ": "singed",
@@ -3754,7 +3754,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": 0.5,
-"sim_usual": 0.5
+"sim_usual": 0.4
 },
 {
 "champ": "evelynn",
@@ -3766,8 +3766,8 @@
 "gap": 1.5,
 "se": 0.5,
 "vetoed": false,
-"sim_team": 0.3,
-"sim_usual": 0.3
+"sim_team": 0.2,
+"sim_usual": 0.1
 },
 {
 "champ": "twitch",
@@ -3779,8 +3779,8 @@
 "gap": 0.3,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 1.8,
-"sim_usual": 0.8
+"sim_team": 1.7,
+"sim_usual": 0.9
 },
 {
 "champ": "twitch",
@@ -3792,8 +3792,8 @@
 "gap": 0.4,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 4.6,
-"sim_usual": 1.4
+"sim_team": 4.3,
+"sim_usual": 0.9
 },
 {
 "champ": "twitch",
@@ -3857,7 +3857,7 @@
 "gap": 3.6,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 0.4,
+"sim_team": 0.5,
 "sim_usual": 0.7
 },
 {
@@ -3897,7 +3897,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.5,
-"sim_usual": 0.6
+"sim_usual": 0.5
 },
 {
 "champ": "chogath",
@@ -3923,7 +3923,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": -0.2,
-"sim_usual": -0.5
+"sim_usual": -0.4
 },
 {
 "champ": "amumu",
@@ -3936,7 +3936,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -1.4,
-"sim_usual": -1.1
+"sim_usual": -0.9
 },
 {
 "champ": "amumu",
@@ -3949,7 +3949,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": -0.1,
-"sim_usual": -0.6
+"sim_usual": -0.5
 },
 {
 "champ": "amumu",
@@ -3962,7 +3962,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.8,
-"sim_usual": -0.4
+"sim_usual": -0.3
 },
 {
 "champ": "amumu",
@@ -4000,7 +4000,7 @@
 "gap": -0.4,
 "se": 0.3,
 "vetoed": false,
-"sim_team": -0.4,
+"sim_team": -0.3,
 "sim_usual": 0.0
 },
 {
@@ -4052,8 +4052,8 @@
 "gap": 2.8,
 "se": 0.4,
 "vetoed": false,
-"sim_team": 0.1,
-"sim_usual": -0.5
+"sim_team": 0.0,
+"sim_usual": -0.3
 },
 {
 "champ": "anivia",
@@ -4078,8 +4078,8 @@
 "gap": -1.0,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 0.9,
-"sim_usual": 0.2
+"sim_team": 1.0,
+"sim_usual": 0.3
 },
 {
 "champ": "anivia",
@@ -4091,7 +4091,7 @@
 "gap": 3.4,
 "se": 0.4,
 "vetoed": false,
-"sim_team": 0.1,
+"sim_team": -0.0,
 "sim_usual": -0.6
 },
 {
@@ -4143,8 +4143,8 @@
 "gap": 0.8,
 "se": 0.1,
 "vetoed": false,
-"sim_team": -1.1,
-"sim_usual": -0.5
+"sim_team": -1.0,
+"sim_usual": -0.6
 },
 {
 "champ": "drmundo",
@@ -4169,8 +4169,8 @@
 "gap": 2.8,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 2.0,
-"sim_usual": 2.1
+"sim_team": 2.1,
+"sim_usual": 2.0
 },
 {
 "champ": "drmundo",
@@ -4182,7 +4182,7 @@
 "gap": 0.5,
 "se": 0.1,
 "vetoed": false,
-"sim_team": -0.7,
+"sim_team": -0.6,
 "sim_usual": -0.1
 },
 {
@@ -4196,7 +4196,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": 0.3,
-"sim_usual": -0.7
+"sim_usual": -0.8
 },
 {
 "champ": "samira",
@@ -4209,7 +4209,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 0.9,
-"sim_usual": -0.0
+"sim_usual": -0.1
 },
 {
 "champ": "samira",
@@ -4222,7 +4222,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -1.5,
-"sim_usual": -1.7
+"sim_usual": -1.4
 },
 {
 "champ": "samira",
@@ -4339,7 +4339,7 @@
 "se": 0.4,
 "vetoed": false,
 "sim_team": -1.6,
-"sim_usual": -1.0
+"sim_usual": -0.9
 },
 {
 "champ": "irelia",
@@ -4378,7 +4378,7 @@
 "se": 0.5,
 "vetoed": false,
 "sim_team": -0.4,
-"sim_usual": 0.1
+"sim_usual": 0.3
 },
 {
 "champ": "irelia",
@@ -4391,7 +4391,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -1.2,
-"sim_usual": -1.2
+"sim_usual": -1.0
 },
 {
 "champ": "irelia",
@@ -4404,7 +4404,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -1.2,
-"sim_usual": -1.2
+"sim_usual": -1.0
 },
 {
 "champ": "irelia",
@@ -4417,7 +4417,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": -0.2,
-"sim_usual": -0.1
+"sim_usual": -0.0
 },
 {
 "champ": "irelia",
@@ -4430,7 +4430,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": -0.6,
-"sim_usual": -1.0
+"sim_usual": -0.8
 },
 {
 "champ": "twistedfate",
@@ -4508,7 +4508,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.0,
-"sim_usual": 0.8
+"sim_usual": 0.7
 },
 {
 "champ": "thresh",
@@ -4534,7 +4534,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.6,
-"sim_usual": 1.1
+"sim_usual": 1.0
 },
 {
 "champ": "thresh",
@@ -4547,7 +4547,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.2,
-"sim_usual": 0.6
+"sim_usual": 0.5
 },
 {
 "champ": "corki",
@@ -4559,8 +4559,8 @@
 "gap": 0.7,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 2.8,
-"sim_usual": 0.4
+"sim_team": 2.7,
+"sim_usual": 0.6
 },
 {
 "champ": "corki",
@@ -4612,7 +4612,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.0,
-"sim_usual": 0.1
+"sim_usual": -0.0
 },
 {
 "champ": "illaoi",
@@ -4625,7 +4625,7 @@
 "se": 0.4,
 "vetoed": false,
 "sim_team": 1.9,
-"sim_usual": 1.2
+"sim_usual": 1.1
 },
 {
 "champ": "illaoi",
@@ -4638,7 +4638,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.0,
-"sim_usual": 0.0
+"sim_usual": -0.0
 },
 {
 "champ": "illaoi",
@@ -4651,7 +4651,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 1.3,
-"sim_usual": 0.5
+"sim_usual": 0.4
 },
 {
 "champ": "illaoi",
@@ -4664,7 +4664,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.4,
-"sim_usual": -0.4
+"sim_usual": -0.5
 },
 {
 "champ": "illaoi",
@@ -4690,7 +4690,7 @@
 "se": 0.4,
 "vetoed": false,
 "sim_team": -0.4,
-"sim_usual": -0.0
+"sim_usual": 0.0
 },
 {
 "champ": "reksai",
@@ -4716,7 +4716,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.4,
-"sim_usual": -0.1
+"sim_usual": -0.0
 },
 {
 "champ": "reksai",
@@ -4728,8 +4728,8 @@
 "gap": -0.4,
 "se": 0.6,
 "vetoed": false,
-"sim_team": 1.0,
-"sim_usual": 0.2
+"sim_team": 0.9,
+"sim_usual": 0.3
 },
 {
 "champ": "reksai",
@@ -4741,7 +4741,7 @@
 "gap": 4.9,
 "se": 0.3,
 "vetoed": false,
-"sim_team": -2.3,
+"sim_team": -2.1,
 "sim_usual": -1.0
 },
 {
@@ -4833,7 +4833,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": 4.1,
-"sim_usual": 2.4
+"sim_usual": 2.7
 },
 {
 "champ": "kalista",
@@ -4859,7 +4859,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 5.3,
-"sim_usual": 2.5
+"sim_usual": 2.6
 },
 {
 "champ": "karma",
@@ -4898,7 +4898,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": -0.3,
-"sim_usual": -0.4
+"sim_usual": -0.3
 },
 {
 "champ": "karma",
@@ -4936,8 +4936,8 @@
 "gap": -0.4,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 1.5,
-"sim_usual": 1.2
+"sim_team": 1.3,
+"sim_usual": 1.4
 },
 {
 "champ": "bard",
@@ -4963,7 +4963,7 @@
 "se": 0.6,
 "vetoed": false,
 "sim_team": -0.5,
-"sim_usual": -0.6
+"sim_usual": -0.7
 },
 {
 "champ": "bard",
@@ -4976,7 +4976,7 @@
 "se": 0.4,
 "vetoed": false,
 "sim_team": -1.7,
-"sim_usual": -2.9
+"sim_usual": -2.8
 },
 {
 "champ": "taric",
@@ -4989,7 +4989,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": 0.0,
-"sim_usual": 0.4
+"sim_usual": 0.5
 },
 {
 "champ": "taric",
@@ -5002,7 +5002,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 0.2,
-"sim_usual": 0.5
+"sim_usual": 0.7
 },
 {
 "champ": "taric",
@@ -5015,7 +5015,7 @@
 "se": 0.4,
 "vetoed": false,
 "sim_team": 1.3,
-"sim_usual": 1.7
+"sim_usual": 1.8
 },
 {
 "champ": "taric",
@@ -5041,7 +5041,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.4,
-"sim_usual": -0.9
+"sim_usual": -1.0
 },
 {
 "champ": "veigar",
@@ -5054,7 +5054,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": -0.2,
-"sim_usual": -0.6
+"sim_usual": -0.7
 },
 {
 "champ": "veigar",
@@ -5066,7 +5066,7 @@
 "gap": 1.4,
 "se": 0.2,
 "vetoed": false,
-"sim_team": -0.4,
+"sim_team": -0.3,
 "sim_usual": -1.0
 },
 {
@@ -5080,7 +5080,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": -0.3,
-"sim_usual": -0.6
+"sim_usual": -0.8
 },
 {
 "champ": "veigar",
@@ -5106,7 +5106,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": -0.1,
-"sim_usual": -0.2
+"sim_usual": -0.3
 },
 {
 "champ": "trundle",
@@ -5119,7 +5119,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 4.1,
-"sim_usual": 1.6
+"sim_usual": 2.2
 },
 {
 "champ": "trundle",
@@ -5144,8 +5144,8 @@
 "gap": 0.8,
 "se": 0.1,
 "vetoed": false,
-"sim_team": -0.5,
-"sim_usual": -1.2
+"sim_team": -0.6,
+"sim_usual": -1.4
 },
 {
 "champ": "trundle",
@@ -5171,7 +5171,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": -0.3,
-"sim_usual": 0.1
+"sim_usual": -0.1
 },
 {
 "champ": "rakan",
@@ -5196,7 +5196,7 @@
 "gap": 2.0,
 "se": 0.3,
 "vetoed": false,
-"sim_team": -0.2,
+"sim_team": -0.1,
 "sim_usual": 0.1
 },
 {
@@ -5210,7 +5210,7 @@
 "se": 0.5,
 "vetoed": false,
 "sim_team": -0.3,
-"sim_usual": 0.1
+"sim_usual": -0.0
 },
 {
 "champ": "rakan",
@@ -5236,7 +5236,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 5.4,
-"sim_usual": 3.0
+"sim_usual": 3.3
 },
 {
 "champ": "xayah",
@@ -5261,8 +5261,8 @@
 "gap": -0.8,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 5.7,
-"sim_usual": 3.9
+"sim_team": 5.8,
+"sim_usual": 3.6
 },
 {
 "champ": "xayah",
@@ -5275,7 +5275,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.1,
-"sim_usual": 0.1
+"sim_usual": 0.4
 },
 {
 "champ": "xayah",
@@ -5456,7 +5456,7 @@
 "gap": 0.7,
 "se": 0.0,
 "vetoed": false,
-"sim_team": 0.5,
+"sim_team": 0.7,
 "sim_usual": 0.7
 },
 {
@@ -5482,8 +5482,8 @@
 "gap": 2.9,
 "se": 0.2,
 "vetoed": false,
-"sim_team": -0.2,
-"sim_usual": 0.1
+"sim_team": -0.1,
+"sim_usual": 0.0
 },
 {
 "champ": "caitlyn",
@@ -5496,7 +5496,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 6.1,
-"sim_usual": 5.0
+"sim_usual": 4.5
 },
 {
 "champ": "caitlyn",
@@ -5508,8 +5508,8 @@
 "gap": 1.4,
 "se": 0.0,
 "vetoed": false,
-"sim_team": 2.2,
-"sim_usual": 1.9
+"sim_team": 2.1,
+"sim_usual": 1.6
 },
 {
 "champ": "ornn",
@@ -5535,7 +5535,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.2,
-"sim_usual": -0.1
+"sim_usual": -0.2
 },
 {
 "champ": "ornn",
@@ -5574,7 +5574,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.0,
-"sim_usual": 0.2
+"sim_usual": 0.1
 },
 {
 "champ": "sylas",
@@ -5600,7 +5600,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 0.6,
-"sim_usual": 0.5
+"sim_usual": 0.3
 },
 {
 "champ": "sylas",
@@ -5613,7 +5613,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.1,
-"sim_usual": -1.0
+"sim_usual": -1.2
 },
 {
 "champ": "sylas",
@@ -5626,7 +5626,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": -1.0,
-"sim_usual": -2.0
+"sim_usual": -1.9
 },
 {
 "champ": "sylas",
@@ -5678,7 +5678,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.5,
-"sim_usual": 0.3
+"sim_usual": 0.2
 },
 {
 "champ": "aphelios",
@@ -5703,7 +5703,7 @@
 "gap": 0.4,
 "se": 0.3,
 "vetoed": false,
-"sim_team": 5.7,
+"sim_team": 5.8,
 "sim_usual": 2.4
 },
 {
@@ -5716,8 +5716,8 @@
 "gap": 0.0,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 0.5,
-"sim_usual": -1.0
+"sim_team": 0.4,
+"sim_usual": -0.7
 },
 {
 "champ": "aphelios",
@@ -5730,7 +5730,7 @@
 "se": 0.4,
 "vetoed": false,
 "sim_team": -0.4,
-"sim_usual": -0.4
+"sim_usual": -0.3
 },
 {
 "champ": "rell",
@@ -5808,7 +5808,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": -0.5,
-"sim_usual": -0.2
+"sim_usual": -0.1
 },
 {
 "champ": "blitzcrank",
@@ -5860,7 +5860,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.2,
-"sim_usual": -0.0
+"sim_usual": 0.0
 },
 {
 "champ": "blitzcrank",
@@ -5873,7 +5873,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 0.1,
-"sim_usual": 0.2
+"sim_usual": 0.1
 },
 {
 "champ": "blitzcrank",
@@ -5885,7 +5885,7 @@
 "gap": 0.1,
 "se": 0.1,
 "vetoed": false,
-"sim_team": -0.3,
+"sim_team": -0.2,
 "sim_usual": 0.2
 },
 {
@@ -5912,7 +5912,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": -0.6,
-"sim_usual": -0.6
+"sim_usual": -0.7
 },
 {
 "champ": "malphite",
@@ -5924,8 +5924,8 @@
 "gap": 1.8,
 "se": 0.2,
 "vetoed": false,
-"sim_team": -0.2,
-"sim_usual": -0.4
+"sim_team": -0.3,
+"sim_usual": -0.5
 },
 {
 "champ": "malphite",
@@ -5938,7 +5938,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.8,
-"sim_usual": -0.7
+"sim_usual": -0.8
 },
 {
 "champ": "malphite",
@@ -5951,7 +5951,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.5,
-"sim_usual": -0.2
+"sim_usual": -0.4
 },
 {
 "champ": "malphite",
@@ -5963,7 +5963,7 @@
 "gap": 0.2,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 0.4,
+"sim_team": 0.5,
 "sim_usual": 0.2
 },
 {
@@ -5977,7 +5977,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": -0.5,
-"sim_usual": -0.2
+"sim_usual": -0.3
 },
 {
 "champ": "katarina",
@@ -5990,7 +5990,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.7,
-"sim_usual": 0.4
+"sim_usual": 0.6
 },
 {
 "champ": "katarina",
@@ -6016,7 +6016,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": -1.5,
-"sim_usual": -0.5
+"sim_usual": -0.6
 },
 {
 "champ": "nocturne",
@@ -6041,8 +6041,8 @@
 "gap": 0.3,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 2.0,
-"sim_usual": 0.7
+"sim_team": 1.9,
+"sim_usual": 0.6
 },
 {
 "champ": "nocturne",
@@ -6068,7 +6068,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.2,
-"sim_usual": 0.0
+"sim_usual": 0.1
 },
 {
 "champ": "maokai",
@@ -6081,7 +6081,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 0.0,
-"sim_usual": 0.2
+"sim_usual": 0.1
 },
 {
 "champ": "maokai",
@@ -6133,7 +6133,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 0.0,
-"sim_usual": 0.1
+"sim_usual": -0.4
 },
 {
 "champ": "renekton",
@@ -6159,7 +6159,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": -1.2,
-"sim_usual": -1.3
+"sim_usual": -1.8
 },
 {
 "champ": "renekton",
@@ -6184,8 +6184,8 @@
 "gap": -0.6,
 "se": 0.2,
 "vetoed": false,
-"sim_team": -2.0,
-"sim_usual": -2.0
+"sim_team": -2.1,
+"sim_usual": -2.4
 },
 {
 "champ": "renekton",
@@ -6197,8 +6197,8 @@
 "gap": 0.1,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 2.0,
-"sim_usual": 0.9
+"sim_team": 1.9,
+"sim_usual": 0.8
 },
 {
 "champ": "renekton",
@@ -6211,7 +6211,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": 1.7,
-"sim_usual": 1.7
+"sim_usual": 1.2
 },
 {
 "champ": "renekton",
@@ -6224,7 +6224,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": -0.7,
-"sim_usual": -0.9
+"sim_usual": -1.3
 },
 {
 "champ": "jarvaniv",
@@ -6237,7 +6237,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": -0.4,
-"sim_usual": -0.8
+"sim_usual": -0.7
 },
 {
 "champ": "jarvaniv",
@@ -6250,7 +6250,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": -0.7,
-"sim_usual": -1.1
+"sim_usual": -1.2
 },
 {
 "champ": "jarvaniv",
@@ -6276,7 +6276,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": -2.4,
-"sim_usual": -2.0
+"sim_usual": -1.9
 },
 {
 "champ": "jarvaniv",
@@ -6302,7 +6302,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.3,
-"sim_usual": -0.7
+"sim_usual": -0.6
 },
 {
 "champ": "jarvaniv",
@@ -6328,7 +6328,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": -0.0,
-"sim_usual": -0.1
+"sim_usual": -0.2
 },
 {
 "champ": "urgot",
@@ -6354,7 +6354,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.5,
-"sim_usual": -0.3
+"sim_usual": -0.2
 },
 {
 "champ": "urgot",
@@ -6380,7 +6380,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.8,
-"sim_usual": -0.2
+"sim_usual": -0.4
 },
 {
 "champ": "urgot",
@@ -6419,7 +6419,7 @@
 "se": 0.6,
 "vetoed": false,
 "sim_team": 0.5,
-"sim_usual": 0.7
+"sim_usual": 0.6
 },
 {
 "champ": "elise",
@@ -6458,7 +6458,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.4,
-"sim_usual": 0.5
+"sim_usual": 0.7
 },
 {
 "champ": "orianna",
@@ -6471,7 +6471,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.6,
-"sim_usual": 0.6
+"sim_usual": 0.7
 },
 {
 "champ": "monkeyking",
@@ -6692,7 +6692,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 4.6,
-"sim_usual": 2.8
+"sim_usual": 2.5
 },
 {
 "champ": "vayne",
@@ -6717,8 +6717,8 @@
 "gap": 1.9,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 1.9,
-"sim_usual": 1.8
+"sim_team": 1.8,
+"sim_usual": 1.6
 },
 {
 "champ": "vayne",
@@ -6731,7 +6731,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 3.1,
-"sim_usual": -0.3
+"sim_usual": -0.2
 },
 {
 "champ": "vayne",
@@ -6744,7 +6744,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 0.8,
-"sim_usual": 0.1
+"sim_usual": -0.2
 },
 {
 "champ": "rumble",
@@ -6783,7 +6783,7 @@
 "se": 0.4,
 "vetoed": false,
 "sim_team": -0.6,
-"sim_usual": -0.8
+"sim_usual": -0.7
 },
 {
 "champ": "cassiopeia",
@@ -6795,8 +6795,8 @@
 "gap": -1.0,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 0.1,
-"sim_usual": -0.2
+"sim_team": -0.0,
+"sim_usual": -0.3
 },
 {
 "champ": "cassiopeia",
@@ -6808,8 +6808,8 @@
 "gap": -0.3,
 "se": 0.4,
 "vetoed": false,
-"sim_team": -0.8,
-"sim_usual": -1.2
+"sim_team": -0.7,
+"sim_usual": -1.3
 },
 {
 "champ": "leblanc",
@@ -6835,7 +6835,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.3,
-"sim_usual": -0.4
+"sim_usual": -0.3
 },
 {
 "champ": "vex",
@@ -6848,7 +6848,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.2,
-"sim_usual": -0.4
+"sim_usual": -0.5
 },
 {
 "champ": "vex",
@@ -6861,7 +6861,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.4,
-"sim_usual": -0.1
+"sim_usual": -0.3
 },
 {
 "champ": "skarner",
@@ -6900,7 +6900,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.3,
-"sim_usual": 0.1
+"sim_usual": 0.2
 },
 {
 "champ": "skarner",
@@ -6926,7 +6926,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.4,
-"sim_usual": -0.3
+"sim_usual": -0.4
 },
 {
 "champ": "heimerdinger",
@@ -6977,7 +6977,7 @@
 "gap": 1.3,
 "se": 0.1,
 "vetoed": false,
-"sim_team": -1.3,
+"sim_team": -1.2,
 "sim_usual": -0.2
 },
 {
@@ -6991,7 +6991,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 0.2,
-"sim_usual": 0.4
+"sim_usual": 0.2
 },
 {
 "champ": "udyr",
@@ -7017,7 +7017,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": -1.4,
-"sim_usual": -1.0
+"sim_usual": -1.1
 },
 {
 "champ": "udyr",
@@ -7030,7 +7030,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -1.4,
-"sim_usual": -2.3
+"sim_usual": -2.4
 },
 {
 "champ": "yone",
@@ -7055,8 +7055,8 @@
 "gap": 4.2,
 "se": 0.1,
 "vetoed": false,
-"sim_team": -1.0,
-"sim_usual": -0.9
+"sim_team": -0.9,
+"sim_usual": -1.3
 },
 {
 "champ": "yone",
@@ -7120,7 +7120,7 @@
 "gap": 0.1,
 "se": 0.3,
 "vetoed": false,
-"sim_team": -0.0,
+"sim_team": -0.1,
 "sim_usual": -0.2
 },
 {
@@ -7147,7 +7147,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": 0.2,
-"sim_usual": 0.2
+"sim_usual": 0.1
 },
 {
 "champ": "gragas",
@@ -7186,7 +7186,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": -0.9,
-"sim_usual": -0.7
+"sim_usual": -0.8
 },
 {
 "champ": "gragas",
@@ -7199,7 +7199,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -2.7,
-"sim_usual": -1.9
+"sim_usual": -2.1
 },
 {
 "champ": "gragas",
@@ -7237,7 +7237,7 @@
 "gap": 5.8,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 0.5,
+"sim_team": 0.7,
 "sim_usual": 0.8
 },
 {
@@ -7251,7 +7251,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.6,
-"sim_usual": -0.8
+"sim_usual": -0.7
 },
 {
 "champ": "ambessa",
@@ -7264,7 +7264,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -1.9,
-"sim_usual": -1.7
+"sim_usual": -1.6
 },
 {
 "champ": "ambessa",
@@ -7329,7 +7329,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.6,
-"sim_usual": 0.0
+"sim_usual": 0.1
 },
 {
 "champ": "pantheon",
@@ -7341,7 +7341,7 @@
 "gap": 1.0,
 "se": 0.2,
 "vetoed": false,
-"sim_team": -1.0,
+"sim_team": -1.1,
 "sim_usual": -0.9
 },
 {
@@ -7354,8 +7354,8 @@
 "gap": 2.5,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 0.7,
-"sim_usual": 0.8
+"sim_team": 0.6,
+"sim_usual": 0.7
 },
 {
 "champ": "pantheon",
@@ -7381,7 +7381,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -2.0,
-"sim_usual": -1.6
+"sim_usual": -1.5
 },
 {
 "champ": "pantheon",
@@ -7393,8 +7393,8 @@
 "gap": 1.1,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 0.6,
-"sim_usual": 0.1
+"sim_team": 0.5,
+"sim_usual": 0.4
 },
 {
 "champ": "pantheon",
@@ -7406,7 +7406,7 @@
 "gap": 1.8,
 "se": 0.1,
 "vetoed": false,
-"sim_team": -0.3,
+"sim_team": -0.4,
 "sim_usual": -0.2
 },
 {
@@ -7420,7 +7420,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": 1.0,
-"sim_usual": 0.7
+"sim_usual": 0.8
 },
 {
 "champ": "mel",
@@ -7445,8 +7445,8 @@
 "gap": -0.5,
 "se": 0.0,
 "vetoed": false,
-"sim_team": 0.2,
-"sim_usual": 0.2
+"sim_team": 0.1,
+"sim_usual": 0.1
 },
 {
 "champ": "yunara",
@@ -7458,7 +7458,7 @@
 "gap": 1.7,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 5.7,
+"sim_team": 5.6,
 "sim_usual": 2.7
 },
 {
@@ -7472,7 +7472,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 1.7,
-"sim_usual": 0.1
+"sim_usual": -0.0
 },
 {
 "champ": "yunara",
@@ -7485,7 +7485,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 5.6,
-"sim_usual": 2.7
+"sim_usual": 3.0
 },
 {
 "champ": "yunara",
@@ -7497,7 +7497,7 @@
 "gap": 1.3,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 1.7,
+"sim_team": 1.6,
 "sim_usual": 0.2
 },
 {
@@ -7511,7 +7511,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": -1.1,
-"sim_usual": -1.0
+"sim_usual": -0.9
 },
 {
 "champ": "locke",
@@ -7524,7 +7524,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 0.6,
-"sim_usual": 0.5
+"sim_usual": 0.4
 },
 {
 "champ": "locke",
@@ -7550,7 +7550,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.2,
-"sim_usual": 0.2
+"sim_usual": 0.3
 },
 {
 "champ": "ezreal",
@@ -7562,7 +7562,7 @@
 "gap": 0.1,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 0.6,
+"sim_team": 0.5,
 "sim_usual": 0.6
 },
 {
@@ -7576,7 +7576,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 3.1,
-"sim_usual": 1.6
+"sim_usual": 1.7
 },
 {
 "champ": "mordekaiser",
@@ -7589,7 +7589,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.4,
-"sim_usual": 0.1
+"sim_usual": 0.2
 },
 {
 "champ": "mordekaiser",
@@ -7614,8 +7614,8 @@
 "gap": 1.8,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 0.5,
-"sim_usual": 0.3
+"sim_team": 0.4,
+"sim_usual": 0.2
 },
 {
 "champ": "mordekaiser",
@@ -7628,7 +7628,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.1,
-"sim_usual": 0.0
+"sim_usual": -0.3
 },
 {
 "champ": "mordekaiser",
@@ -7640,8 +7640,8 @@
 "gap": 2.3,
 "se": 0.3,
 "vetoed": false,
-"sim_team": -0.1,
-"sim_usual": 0.0
+"sim_team": -0.2,
+"sim_usual": -0.1
 },
 {
 "champ": "yorick",
@@ -7654,7 +7654,7 @@
 "se": 0.6,
 "vetoed": false,
 "sim_team": -0.2,
-"sim_usual": -0.1
+"sim_usual": 0.0
 },
 {
 "champ": "yorick",
@@ -7680,7 +7680,7 @@
 "se": 0.5,
 "vetoed": false,
 "sim_team": -0.1,
-"sim_usual": -0.2
+"sim_usual": -0.0
 },
 {
 "champ": "yorick",
@@ -7693,7 +7693,7 @@
 "se": 0.8,
 "vetoed": false,
 "sim_team": -0.3,
-"sim_usual": -0.8
+"sim_usual": -0.9
 },
 {
 "champ": "yorick",
@@ -7706,7 +7706,7 @@
 "se": 0.6,
 "vetoed": false,
 "sim_team": -0.0,
-"sim_usual": -0.4
+"sim_usual": -0.3
 },
 {
 "champ": "yorick",
@@ -7719,7 +7719,7 @@
 "se": 0.7,
 "vetoed": false,
 "sim_team": 0.5,
-"sim_usual": 0.2
+"sim_usual": 0.3
 },
 {
 "champ": "yorick",
@@ -7744,8 +7744,8 @@
 "gap": 0.5,
 "se": 0.2,
 "vetoed": false,
-"sim_team": -0.1,
-"sim_usual": 0.8
+"sim_team": -0.2,
+"sim_usual": 0.7
 },
 {
 "champ": "akali",
@@ -7796,7 +7796,7 @@
 "gap": 0.4,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 0.2,
+"sim_team": 0.1,
 "sim_usual": -0.0
 },
 {
@@ -7914,7 +7914,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": -0.4,
-"sim_usual": -0.8
+"sim_usual": -0.9
 },
 {
 "champ": "sett",
@@ -8018,7 +8018,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": -0.3,
-"sim_usual": -0.2
+"sim_usual": -0.4
 },
 {
 "champ": "gwen",
@@ -8031,7 +8031,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": -1.2,
-"sim_usual": -1.0
+"sim_usual": -0.9
 },
 {
 "champ": "gwen",
@@ -8070,7 +8070,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": -0.1,
-"sim_usual": 0.0
+"sim_usual": -0.0
 },
 {
 "champ": "renata",
@@ -8122,7 +8122,7 @@
 "se": 0.5,
 "vetoed": false,
 "sim_team": -1.1,
-"sim_usual": -1.6
+"sim_usual": -1.8
 },
 {
 "champ": "leona",
@@ -8134,8 +8134,8 @@
 "gap": 1.8,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 0.2,
-"sim_usual": 0.2
+"sim_team": 0.1,
+"sim_usual": 0.1
 },
 {
 "champ": "leona",
@@ -8148,7 +8148,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.0,
-"sim_usual": 0.2
+"sim_usual": 0.1
 },
 {
 "champ": "leona",
@@ -8212,8 +8212,8 @@
 "gap": -0.8,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 0.0,
-"sim_usual": -0.2
+"sim_team": -0.0,
+"sim_usual": -0.3
 },
 {
 "champ": "nilah",
@@ -8239,7 +8239,7 @@
 "se": 0.7,
 "vetoed": false,
 "sim_team": -3.4,
-"sim_usual": -3.6
+"sim_usual": -3.2
 },
 {
 "champ": "nilah",
@@ -8277,8 +8277,8 @@
 "gap": -0.9,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 1.1,
-"sim_usual": -1.0
+"sim_team": 1.2,
+"sim_usual": -0.3
 },
 {
 "champ": "nilah",
@@ -8290,8 +8290,8 @@
 "gap": 1.9,
 "se": 0.7,
 "vetoed": false,
-"sim_team": -0.2,
-"sim_usual": -0.4
+"sim_team": -0.3,
+"sim_usual": -0.6
 },
 {
 "champ": "ksante",
@@ -8316,8 +8316,8 @@
 "gap": 0.4,
 "se": 0.3,
 "vetoed": false,
-"sim_team": -0.6,
-"sim_usual": -0.1
+"sim_team": -0.5,
+"sim_usual": -0.0
 },
 {
 "champ": "ksante",
@@ -8329,7 +8329,7 @@
 "gap": 1.6,
 "se": 0.1,
 "vetoed": false,
-"sim_team": -0.1,
+"sim_team": -0.0,
 "sim_usual": 0.3
 },
 {
@@ -8355,8 +8355,8 @@
 "gap": -1.1,
 "se": 0.4,
 "vetoed": false,
-"sim_team": -0.5,
-"sim_usual": -0.1
+"sim_team": -0.6,
+"sim_usual": -0.0
 },
 {
 "champ": "fiddlesticks",
@@ -8382,7 +8382,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.9,
-"sim_usual": 0.5
+"sim_usual": 0.3
 },
 {
 "champ": "fiddlesticks",
@@ -8395,7 +8395,7 @@
 "se": 0.4,
 "vetoed": false,
 "sim_team": 0.3,
-"sim_usual": 0.0
+"sim_usual": -0.1
 },
 {
 "champ": "malzahar",
@@ -8421,7 +8421,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 6.3,
-"sim_usual": 4.5
+"sim_usual": 4.2
 },
 {
 "champ": "smolder",
@@ -8434,7 +8434,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 6.5,
-"sim_usual": 4.9
+"sim_usual": 4.0
 },
 {
 "champ": "smolder",
@@ -8446,7 +8446,7 @@
 "gap": 0.4,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 1.6,
+"sim_team": 1.3,
 "sim_usual": 0.8
 },
 {
@@ -8459,8 +8459,8 @@
 "gap": 1.5,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 2.5,
-"sim_usual": 0.4
+"sim_team": 2.6,
+"sim_usual": -0.2
 },
 {
 "champ": "milio",
@@ -8525,7 +8525,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 1.4,
-"sim_usual": 0.8
+"sim_usual": 0.7
 },
 {
 "champ": "zaahen",
@@ -8550,8 +8550,8 @@
 "gap": -1.2,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 0.4,
-"sim_usual": 0.2
+"sim_team": 0.3,
+"sim_usual": 0.3
 },
 {
 "champ": "zaahen",
@@ -8590,7 +8590,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.3,
-"sim_usual": -0.0
+"sim_usual": 0.1
 },
 {
 "champ": "zaahen",
@@ -8602,8 +8602,8 @@
 "gap": -0.1,
 "se": 0.3,
 "vetoed": false,
-"sim_team": 0.0,
-"sim_usual": 0.1
+"sim_team": -0.0,
+"sim_usual": 0.0
 },
 {
 "champ": "talon",
@@ -8615,8 +8615,8 @@
 "gap": 0.2,
 "se": 0.3,
 "vetoed": false,
-"sim_team": 0.1,
-"sim_usual": -0.0
+"sim_team": 0.2,
+"sim_usual": -0.1
 },
 {
 "champ": "hwei",
@@ -8628,8 +8628,8 @@
 "gap": 0.3,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 1.5,
-"sim_usual": -2.9
+"sim_team": 1.6,
+"sim_usual": -2.6
 },
 {
 "champ": "riven",
@@ -8642,7 +8642,7 @@
 "se": 0.3,
 "vetoed": false,
 "sim_team": -0.6,
-"sim_usual": 0.4
+"sim_usual": 0.3
 },
 {
 "champ": "riven",
@@ -8668,7 +8668,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.6,
-"sim_usual": 0.6
+"sim_usual": 0.4
 },
 {
 "champ": "riven",
@@ -8693,7 +8693,7 @@
 "gap": 0.4,
 "se": 0.2,
 "vetoed": false,
-"sim_team": -0.0,
+"sim_team": -0.1,
 "sim_usual": -0.5
 },
 {
@@ -8707,7 +8707,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 0.1,
-"sim_usual": 0.2
+"sim_usual": -0.1
 },
 {
 "champ": "naafiri",
@@ -8720,7 +8720,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": -0.1,
-"sim_usual": -2.8
+"sim_usual": -2.6
 },
 {
 "champ": "kogmaw",
@@ -8732,8 +8732,8 @@
 "gap": -0.1,
 "se": 0.3,
 "vetoed": false,
-"sim_team": 4.6,
-"sim_usual": 0.8
+"sim_team": 4.5,
+"sim_usual": 0.6
 },
 {
 "champ": "kogmaw",
@@ -8758,8 +8758,8 @@
 "gap": -0.6,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 0.1,
-"sim_usual": -0.2
+"sim_team": -0.0,
+"sim_usual": -0.3
 },
 {
 "champ": "kogmaw",
@@ -8772,7 +8772,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 1.1,
-"sim_usual": -0.5
+"sim_usual": -0.6
 },
 {
 "champ": "kogmaw",
@@ -8798,7 +8798,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.2,
-"sim_usual": 0.1
+"sim_usual": 0.0
 },
 {
 "champ": "shen",
@@ -8824,7 +8824,7 @@
 "se": 0.1,
 "vetoed": false,
 "sim_team": 0.0,
-"sim_usual": 0.2
+"sim_usual": 0.1
 },
 {
 "champ": "shen",
@@ -8837,7 +8837,7 @@
 "se": 0.2,
 "vetoed": false,
 "sim_team": 0.8,
-"sim_usual": 0.8
+"sim_usual": 0.7
 },
 {
 "champ": "shen",
@@ -8862,8 +8862,8 @@
 "gap": 0.5,
 "se": 0.2,
 "vetoed": false,
-"sim_team": 0.0,
-"sim_usual": -0.1
+"sim_team": -0.0,
+"sim_usual": -0.3
 },
 {
 "champ": "lux",
@@ -8888,7 +8888,7 @@
 "gap": 1.9,
 "se": 0.1,
 "vetoed": false,
-"sim_team": 0.9,
-"sim_usual": 0.9
+"sim_team": 0.8,
+"sim_usual": 0.8
 }
 ]

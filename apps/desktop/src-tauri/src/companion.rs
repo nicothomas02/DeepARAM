@@ -419,6 +419,16 @@ pub fn flash_key(app: &AppHandle, key: &str) {
     }
 }
 
+/// HEARTSTEEL stickers on the cards on offer ({augment id: band member}): the ranking adds each sticker's value.
+pub fn show_stickers(app: &AppHandle, stickers: &[(i64, &str)]) {
+    let map: serde_json::Map<String, Value> = stickers.iter().map(|(id, m)| (id.to_string(), json!(m))).collect();
+    let js = format!("window.showStickers && window.showStickers({})", Value::Object(map));
+    crate::phone::push(&js);
+    if let Some(win) = app.get_webview_window(LABEL) {
+        let _ = win.eval(js);
+    }
+}
+
 /// The augments on offer changed (read off the screen by the in-game watcher): shown right away.
 pub fn show_offer(app: &AppHandle, offer: &[i64]) {
     let js = format!("window.showOffer && window.showOffer({})", json!(offer));
@@ -450,6 +460,16 @@ pub fn auto_taken(app: &AppHandle, id: i64) {
 /// A pick marked from the HUD's augment icons (ingame.rs, hud.rs), in place of `replaced` when that was marked wrongly.
 pub fn hud_taken(app: &AppHandle, id: i64, replaced: Option<i64>) {
     let js = format!("window.hudTaken && window.hudTaken({id}, {})", replaced.map_or("null".into(), |r| r.to_string()));
+    crate::phone::push(&js);
+    if let Some(win) = app.get_webview_window(LABEL) {
+        let _ = win.eval(js);
+    }
+}
+
+/// A tooltip read with the pointer on HUD slot `slot` named its augment: after Pandora's Box or Transmute the slot holds
+/// a random augment the card screen never showed, and the item plan should go by it.
+pub fn held_slot(app: &AppHandle, slot: usize, id: i64) {
+    let js = format!("window.heldSlot && window.heldSlot({slot}, {id})");
     crate::phone::push(&js);
     if let Some(win) = app.get_webview_window(LABEL) {
         let _ = win.eval(js);

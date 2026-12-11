@@ -319,9 +319,13 @@
  "vs {n} champions": "przeciw {n} bohaterom",
  "Show all": "Pokaż wszystko",
  "Show less": "Pokaż mniej",
+ "Simulate the fight": "Symuluj walkę",
+ "1: lifelines (Sterak's, Maw, Shieldbow...) are up at a fight's start as often as their cooldown (after item haste) is back in real games; 0: every fight": "1: ratunkowe tarcze (Sterak's, Maw, Shieldbow...) są gotowe na początku walki tak często, jak ich czas odnowienia (po przyspieszeniu przedmiotów) wraca w prawdziwych grach; 0: w każdej walce",
  "1: the true 5v5 fight has Mayhem's lane minion waves in it (they block skillshots, give life steal and kills); 0: no minions": "1: prawdziwa walka 5v5 ma fale stworów Mayhem (blokują umiejętności liniowe, dają kradzież życia i zabójstwa); 0: bez stworów",
  "5v5 minion waves: the share of each wave still standing when the fight starts is drawn between this and 1": "Fale stworów 5v5: część każdej fali, która stoi na początku walki, jest losowana między tą wartością a 1",
  "5v5 minion waves: a champion hits a minion in reach only while its champion target is this far past its attack reach": "Fale stworów 5v5: bohater bije stwora w zasięgu tylko, gdy jego cel-bohater jest tak daleko poza zasięgiem ataku",
  "5v5 minion waves: 1 lets a dash refunded on a kill (Irelia's Q) take a minion it kills while its target is already in reach": "Fale stworów 5v5: 1 pozwala doskokowi zwracanemu przy zabójstwie (Q Irelii) wziąć stwora, którego zabija, gdy cel jest już w zasięgu",
- "1: kill stacks (Nasus Q, Sion's Health) at the fight's game minute from the minions each champion kills a minute in real games; 0: the level-based estimate": "1: ładunki za zabójstwa (Q Nasusa, zdrowie Siona) w minucie gry walki, z liczby stworów zabijanych na minutę przez bohatera w prawdziwych grach; 0: szacunek według poziomu"
+ "1: kill stacks (Nasus Q, Sion's Health) at the fight's game minute from the minions each champion kills a minute in real games; 0: the level-based estimate": "1: ładunki za zabójstwa (Q Nasusa, zdrowie Siona) w minucie gry walki, z liczby stworów zabijanych na minutę przez bohatera w prawdziwych grach; 0: szacunek według poziomu",
+ "1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie), as players line up two; 0: always at the focused enemy": "1: umiejętności liniowe i obszarowe celują w pozycję wroga, która trafi najwięcej wrogów (przy remisie w cel), jak gracze ustawiają dwóch w linii; 0: zawsze w cel",
+ "Outside the 5v5: each enemy that steps in alone opens with a poke phase of this many seconds on average (both hold at poke range, no ultimates); 0: off": "Poza 5v5: każdy wróg wchodzący sam zaczyna od fazy nękania trwającej średnio tyle sekund (obaj trzymają dystans nękania, bez superumiejętności); 0: wył."
 }

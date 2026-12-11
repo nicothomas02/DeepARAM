@@ -2060,13 +2060,14 @@ shareBox.addEventListener("change", async () => {
 });
 
 async function setupShare() {
-  if (!helperOnline || state.sample || !(state.games || []).length) return;
+  // the app's stats server has no share endpoint: sharing is the tray's switch there, so don't ask
+  if (IN_APP || !helperOnline || state.sample || !(state.games || []).length) return;
   // In the app, sharing is the tray's switch ("Share match data"), so the card shows only where the helper has it.
   try {
     const st = await shareCall();
     $("share-card").hidden = false;
     showShare(st);
-  } catch (e) { if (!IN_APP) $("share-card").hidden = false; }
+  } catch (e) { $("share-card").hidden = false; }
 }
 
 // ---------- games saved to the account ----------
@@ -2278,7 +2279,8 @@ function renderLive() {
 }
 
 async function setupLive() {
-  if (!helperOnline || state.sample) return;
+  // the app doesn't record live snapshots (that was the old helper's), so there's nothing to ask it for
+  if (IN_APP || !helperOnline || state.sample) return;
   try {
     const res = await fetch(HELPER + "api/live", { cache: "no-store" });
     if (!res.ok) return;

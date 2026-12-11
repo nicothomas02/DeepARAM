@@ -214,6 +214,28 @@
    "mode": "normal",
    "patch": "16.23",
    "seq": 25
+  },
+  "patches/16.24/normal": {
+   "bands": false,
+   "files": [
+    "augments.json",
+    "core_builds.json",
+    "equipment_heroes.json",
+    "equipment_recommendation_heroes.json",
+    "hero_augment_items.json",
+    "hero_augments.json",
+    "hero_item_holdings.json",
+    "hero_item_recommendations.json",
+    "hero_items.json",
+    "hero_items_raw.json",
+    "hero_spells.json",
+    "heroes.json",
+    "item_metadata.json",
+    "meta.json"
+   ],
+   "mode": "normal",
+   "patch": "16.24",
+   "seq": 26
   }
  },
  "fields": {
@@ -248,8 +270,8 @@
    "wins"
   ]
  },
- "latest_seq": 25,
- "latest_snapshot": "2026-12-08T08:00:00+08:00",
+ "latest_seq": 26,
+ "latest_snapshot": "2026-12-11T09:00:00+08:00",
  "license_sha256": "41003d4a74749c0220e33dd415042164b5a1093ed401f36277234f772d22d3d0",
  "schema_version": 1
 }
