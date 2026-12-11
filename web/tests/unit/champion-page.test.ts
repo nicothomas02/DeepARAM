@@ -7,6 +7,7 @@ import { itemSituation, itemTier } from "@/lib/items";
 import { championAugmentStages } from "@/lib/estimates";
 import { canLead, MIN_FOLLOWING } from "@/lib/card-score";
 import coreStrictness from "@/data/core-strictness.json";
+import { readRepoJson } from "@/lib/repo-data";
 
 // Champion page builds: the core shows its boots where they're bought, then the 4th, 5th and 6th item options.
 describe("champion page core build", () => {
@@ -73,6 +74,25 @@ describe("champion augment pick order estimate", () => {
 
 // Starters, core builds, later items and rated spell pairs all rank by DeepScore, so a rare high win rate
 // doesn't outrank a common, slightly lower one.
+/** A champion's cores are AramHex's real buying orders (games on every row), and the page says they are from earlier
+ *  games exactly when AramHex carried an earlier patch's cores over to the live one (merge.py core_patch), naming a
+ *  patch whose cores are its own. */
+function expectRealCores(alias: string, p: NonNullable<ReturnType<typeof championPage>>) {
+  const cid = (championIds as Record<string, number>)[alias];
+  const raw = readRepoJson<{ aramhex_patch?: string; core_patch?: string; sources?: Record<string, string> }>(`data/cn/builds/${cid}.json`)!;
+  expect(raw.sources?.["items.core"], alias).toBe("aramhex");
+  expect(p.coreFromEarlier, alias).toBe(!!raw.core_patch);
+  if (raw.core_patch) {
+    const meta = readRepoJson<{ carried_from_earlier_patch?: string[] }>(`data/aramhex/patches/${raw.core_patch}/meta.json`);
+    expect(meta?.carried_from_earlier_patch ?? [], alias).not.toContain("cores");
+    const v = (x: string) => x.split(".").map(Number);
+    const [a, b] = [v(raw.core_patch), v(raw.aramhex_patch!)];
+    expect(a[0] < b[0] || (a[0] === b[0] && a[1] < b[1]), `${alias}: core_patch before the live AramHex patch`).toBe(true);
+  }
+  expect(p.core.length, alias).toBeGreaterThan(0);
+  expect(p.core.every((r) => (r.games ?? 0) > 0), alias).toBe(true);
+}
+
 describe("DeepScore ranking of build lists", () => {
   it("puts a common solid pick above a rare lucky one", () => {
     const ranked = scoreRows([
@@ -130,20 +150,19 @@ describe("DeepScore ranking of build lists", () => {
       const c = championPage(alias)?.core[0];
       expect(c?.items.map((i) => i % 10000).filter((i) => i === 3040 || i === 3042) ?? []).toEqual([]);
     }
-    // Since 2026-12-02 the live patch carries AramHex's own buying orders, so the cores are today's real ones, not ones
-    // from earlier games (that fallback is only for cores rebuilt from six-item builds).
+    // Since 2026-12-02 the cores are AramHex's real buying orders: the live patch's own, or, when AramHex carries an
+    // earlier patch's cores over (16.24 seq 26 reuses 16.23's), that patch's own, marked as from earlier games.
     const p = championPage("Kassadin")!;
-    expect(p.coreFromEarlier).toBe(false);
-    expect(p.core.every((r) => (r.games ?? 0) > 0)).toBe(true);
+    expectRealCores("Kassadin", p);
     // Kassadin's best real build holding his must-haves (Rod of Ages, Malignance) has no Tear item
     expect(p.core[0].items.map((i) => i % 10000)).toEqual(expect.arrayContaining([6657]));
-    expect(championPage("Annie")!.coreFromEarlier).toBe(false);
+    expectRealCores("Annie", championPage("Annie")!);
   });
 
   it("keeps the item bought first that six-item builds rank low (Yunara: Yun Tal first, Nico 2026-11-21)", () => {
     const p = championPage("Yunara")!;
-    // today's real orders (the live patch's own since 2026-12-02), not cores from earlier games
-    expect(p.coreFromEarlier).toBe(false);
+    // real orders (AramHex's newest own cores since 2026-12-02), flagged from earlier games only when carried over
+    expectRealCores("Yunara", p);
     // Since 2026-11-28 the cores are AramHex's real buying orders (newest patch with its own), so a Yun Tal-first core
     // keeps Yun Tal first; DeepScore picks between real orders (Kraken Slayer first is one too).
     expect(p.core.some((r) => r.items[0] % 10000 === 3032)).toBe(true);
