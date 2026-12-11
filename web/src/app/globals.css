@@ -2862,32 +2862,6 @@ html[data-motion="reduce"] *::after {
   font-weight: 600;
 }
 
-/* The in-page tabs' More list (components/SubTabs.tsx) reuses the header menu's card. */
-.subtab-list .subtab-more {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-}
-
-.subtab-list .subtab-more[aria-expanded="true"] svg {
-  transform: rotate(180deg);
-}
-
-.subtab-menu button {
-  padding: 0.55rem 0.7rem;
-  border: 0;
-  border-radius: calc(var(--r) - 4px);
-  background: none;
-  color: var(--fg);
-  text-align: start;
-  cursor: pointer;
-}
-
-.subtab-menu button:hover,
-.subtab-menu button[aria-current="page"] {
-  background: var(--raised);
-}
-
 .nav-menu span {
   color: var(--muted);
   font-size: 0.875rem;
@@ -7227,95 +7201,6 @@ html[data-view="detailed"] .wr-ci {
   color: var(--muted);
 }
 
-/* Best pick (Tier List > Champions > Best pick, components/TeamFit.tsx). */
-.team-fit .tf-h {
-  margin: 1rem 0 0.4rem;
-  font-size: 1rem;
-}
-.tf-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  align-items: center;
-}
-.tf-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.25rem 0.6rem 0.25rem 0.3rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--fg);
-  font: inherit;
-  cursor: pointer;
-}
-.tf-chip img {
-  border-radius: 50%;
-}
-.tf-chip:hover {
-  border-color: var(--accent);
-}
-.tf-input {
-  min-width: 18rem;
-  max-width: 100%;
-  padding: 0.4rem 0.6rem;
-  border: 1px solid var(--line);
-  border-radius: 0.5rem;
-  background: var(--surface);
-  color: var(--fg);
-  font: inherit;
-}
-.tf-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.4rem;
-}
-.tf-row {
-  display: grid;
-  grid-template-columns: minmax(9rem, 14rem) 1fr auto;
-  gap: 0.75rem;
-  align-items: center;
-  padding: 0.4rem 0.6rem;
-  border: 1px solid var(--line);
-  border-radius: 0.6rem;
-  background: var(--surface);
-}
-.tf-champ {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 600;
-}
-.tf-champ img {
-  border-radius: 0.4rem;
-}
-.tf-why {
-  color: var(--muted);
-}
-.tf-nums {
-  display: inline-flex;
-  gap: 0.75rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-  white-space: nowrap;
-}
-@media (max-width: 600px) {
-  .tf-row {
-    grid-template-columns: 1fr auto;
-  }
-  .tf-why {
-    grid-column: 1 / -1;
-    order: 3;
-  }
-  .tf-input {
-    min-width: 0;
-    width: 100%;
-  }
-}
-
 /* Tier List > Champions > Full teams (components/FullTeams.tsx): one row per projected team, the five champions, then
    how much of the team's strength comes from the champions themselves (bar) versus pair synergy. */
 .ft-list {
@@ -7431,11 +7316,6 @@ html[data-view="detailed"] .wr-ci {
 .ft-lists {
   display: inline-flex;
   margin-bottom: 0.4rem;
-}
-.ft-list-note {
-  margin: 0 0 0.6rem;
-  font-size: 13px;
-  color: var(--muted);
 }
 /* Full teams > Team shapes (FullTeams.tsx TeamShapes): the shape's tag chips, then how teams like it did. */
 .ft-row.ts-row {
@@ -7719,52 +7599,29 @@ html[data-view="detailed"] .wr-ci {
 }
 .build-mark { margin-left: 0.4rem; padding: 0 0.35rem; border-radius: 4px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; vertical-align: middle; color: var(--muted, #9aa3b2); border: 1px solid currentColor; }
 
-/* Best pick > Who should build anti-heal and Serpent's Fang (components/TeamFit.tsx BuildWho). */
-.build-who {
-  margin-top: 1.25rem;
+/* Tier List > Champions > Anti-heal & anti-shield (components/BuildWho.tsx): two tables, each under its items. */
+.build-who .bw-h {
+  margin: 1rem 0 0.4rem;
+  font-size: 1rem;
 }
-.bw-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-  gap: 0.75rem;
-}
-.bw-card {
-  padding: 0.6rem 0.75rem;
-  border: 1px solid var(--line);
-  border-radius: 0.6rem;
-  background: var(--surface);
-}
-.bw-h {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0 0 0.5rem;
-  font-size: 0.95rem;
-}
-.bw-item {
-  border-radius: 0.3rem;
-}
-.bw-best,
-.bw-row {
+.bw-items {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
-  margin: 0.35rem 0;
+  gap: 0.4rem 0.75rem;
+  margin: 0 0 0.6rem;
 }
-.bw-label {
-  min-width: 5.5rem;
-  color: var(--muted);
-  font-size: 0.85rem;
+.bw-items .patch-note {
+  margin: 0;
 }
-.bw-icons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
+.bw-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.875rem;
 }
-.bw-champ img {
-  display: block;
-  border-radius: 0.3rem;
+.bw-tag img {
+  border-radius: 0.25rem;
 }
 
 /* Build badges (components/BuildBadges.tsx): Less played and Few games, after a champion's name or on a style tab. */
@@ -8156,6 +8013,7 @@ html[data-touch-tip] [data-tip]::after {
 .ai-order .tip-btn:focus::after {
   left: 0;
   right: auto;
+}
 
 /* An explainer folded behind "(i) How it works" (components/InfoFold.tsx). */
 .info-fold {
@@ -8349,6 +8207,7 @@ b.adv-close { color: var(--muted); }
 @media (max-width: 520px) {
   .adv-key, .adv-row { grid-template-columns: 5.5rem 3.5rem 1fr; }
   .adv-key > :last-child, .adv-tally { display: none; }
+}
 /* Windows contrast themes (forced colours): the system paints every background the same, so a picked tab,
    toggle or page link would look like the rest. Ring it in the system's highlight colour instead (an outline,
    since the system keeps a button's own face over any background set here). */

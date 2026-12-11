@@ -174,18 +174,25 @@ test("a link to the Tier List's last tab shows that tab in the tab row", async (
     .toBe(true);
 });
 
-test("the Tier List's smaller tabs open from its More list, which then names the open tab", async ({ page }) => {
-  // Nico 2026-11-30: small tabs under a More menu; Augment items stays in the row.
+test("the Tier List keeps every tab in the row, Headliners included, with no More list", async ({ page }) => {
+  // Nico 2026-12-11: remove the More subtab so Headliners is always visible with the others.
   await page.goto("/tier-list");
-  await expect(page.getByRole("tab", { name: "Augment items" })).toBeVisible();
-  const more = page.locator("#tab-more");
-  await expect(more).toHaveText(/More/);
-  await more.click();
-  await page.locator(".subtab-menu").getByRole("button", { name: "Headliners" }).click();
+  await expect(page.locator("#tab-more")).toHaveCount(0);
+  const tab = page.getByRole("tab", { name: "Headliners" });
+  await tab.scrollIntoViewIfNeeded();
+  await tab.click();
   await expect(page).toHaveURL(/tab=headliners/);
-  await expect(more).toHaveAttribute("aria-selected", "true");
-  await expect(more).toHaveText(/Headliners/);
+  await expect(tab).toHaveAttribute("aria-selected", "true");
   await expect(page.locator("#panel-headliners")).toBeVisible();
+  // The row scrolls sideways on phones; the page itself never does.
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test("Anti-heal & anti-shield lists every scored champion in two tables, old ?cview=team links included", async ({ page }) => {
+  await page.goto("/tier-list?cview=team");
+  const view = page.locator("#build-who");
+  await expect(view.locator(".data-table")).toHaveCount(2);
+  await expect(view.locator(".data-table").first().locator("tbody tr").first()).toBeVisible();
 });
 
 test("Augment items opens on Apex Inventor and switches augment from its picker", async ({ page }) => {

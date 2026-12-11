@@ -6,6 +6,7 @@ import { archetypeRows, archetypes, duoRows } from "./duos";
 import { liveTiers, livePatch } from "./highlights";
 import { patchName } from "./patch-name";
 import { item } from "./items";
+import { antihealItems } from "./build-who";
 import { readRepoCsv } from "./repo-data";
 import { pairBoost, pairKey, SERPENTS_FANG, type TeamFitData } from "./team-fit-score";
 
@@ -70,12 +71,14 @@ function pairMean(d: TeamFitData, tiers: { id: string; pickRate: number }[]) {
 /** Anti-heal and Serpent's Fang appliers (research/antiheal/export_site.py), with the items' names and icons. */
 function buildWho(): NonNullable<TeamFitData["buildWho"]> {
   const d = buildWhoData as { antiheal: Record<string, number>; item: Record<string, number>; fang: Record<string, number> };
+  // The item each champion's own players do best with on the live patch (lib/build-who.ts), else the research file's.
+  const best = { ...d.item, ...antihealItems() };
   const items: NonNullable<TeamFitData["buildWho"]>["items"] = {};
-  for (const id of [...new Set([...Object.values(d.item), SERPENTS_FANG])]) {
+  for (const id of [...new Set([...Object.values(best), SERPENTS_FANG])]) {
     const it = item(id);
     if (it) items[id] = { name: it.name, icon: it.icon };
   }
-  return { antiheal: d.antiheal, item: d.item, fang: d.fang, items };
+  return { antiheal: d.antiheal, item: best, fang: d.fang, items };
 }
 /** Changes whenever the data does, so browsers never pair a new page with an old cached copy. */
 export function teamFitVersion() {
