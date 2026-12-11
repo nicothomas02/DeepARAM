@@ -880,7 +880,12 @@ export function championPage(alias: string): ChampionPage | null {
     const grows = (r: ItemRow) => STACKING.has(r.items[0] % 10000) && !need.includes(r.items[0]);
     const slotsLate = bySlot?.map((x) => ({ ...x, items: x.items.filter((r) => !grows(r)) }));
     const lateFits = (i: number) => fits(i) && !grows({ items: [i], winRate: 0, pickRate: 0, lift: 0 });
-    const picks = slotSwaps(realFullPicks(row, full, single, slotsLate ?? undefined, isBoots, 6, lateFits, need) ?? fullPicks(row, slotsLate ?? undefined, later.filter((r) => !grows(r))), pool.filter((r) => !grows(r)), id, buildOrder(row));
+    // A swap's replacement was vetted offline (card-slot-swaps.json: real games clearly ahead in that slot and the
+    // simulator agreeing), so it needs only the own-players bar (OWN_ITEM_SHARE), not the Recommended floor (Nico's card
+    // 2026-12-11, "Swap when real + sim agree": rarer same-slot items that clearly win take the card item's place).
+    const swapPool = afterCore(row, single, full).filter((r) => !away.has(r.items[0] % 10000) && critOk(r.items[0]) && !grows(r)
+      && (single.find((s) => s.items[0] === r.items[0])?.pickRate ?? 0) >= OWN_ITEM_SHARE);
+    const picks = slotSwaps(realFullPicks(row, full, single, slotsLate ?? undefined, isBoots, 6, lateFits, need) ?? fullPicks(row, slotsLate ?? undefined, later.filter((r) => !grows(r))), swapPool, id, buildOrder(row));
     // Never two items of one game limit group (lib/item-limits.ts), against the core or an earlier pick.
     const kept = withoutClashes(picks.map((r) => r.items[0]), buildOrder(row));
     // past the cap: items that clearly beat the champion's average are still options (not part of the six above)

@@ -564,7 +564,10 @@ describe("build engine", () => {
     const ad = run([1205]);
     expect(ad.rules).toContain("simConverterSlot");
     expect(core([1205])).toContain(3004);
-    expect(ad.path.filter((x) => !(k.boots ?? []).includes(itemId(x.icon)!)).findIndex((x) => itemId(x.icon) === 3004) + 1).toBe(CONVERTER_TIMING["1205"].orianna["3004"].slot);
+    // the simulator's slot, counted after a Rod of Ages that firstBuys puts first (since 2026-12-11 Orianna's card opens
+    // with Rod of Ages, a card slot swap over Luden's Echo: Nico's card "Swap when real + sim agree")
+    const adLegs = ad.path.filter((x) => !(k.boots ?? []).includes(itemId(x.icon)!)).map((x) => itemId(x.icon) % 10000);
+    expect(adLegs.indexOf(3004) + 1).toBe(CONVERTER_TIMING["1205"].orianna["3004"].slot! + (adLegs[0] === 6657 ? 1 : 0));
     RULES.simConverterSlot.on = false;
     try {
       // without it, the holders-build-it-earlier check keeps both out (augmentItemsEarly, Nico 2026-11-28)
@@ -573,11 +576,13 @@ describe("build engine", () => {
     } finally { RULES.simConverterSlot.on = true; }
     // No Mana, No Problem follows the simulator too (Nico 2026-12-06): Orianna's Rod of Ages pays from the 1st item, so
     // it goes first; without the rule her holders' early check keeps it out
+    // (since 2026-12-11 Rod of Ages opens Orianna's own card, a card slot swap: then no augment rule needs to bring it)
     const legs = (taken: number[]) => run(taken).path.map((x) => itemId(x.icon)!).filter((i) => !(k.boots ?? []).includes(i));
-    expect(run([3059]).rules).toContain("simConverterSlot");
-    expect(legs([3059]).indexOf(6657) + 1).toBe(CONVERTER_TIMING["3059"].orianna["6657"].slot);
+    const rodOnCard = [...(ori.items ?? []), ...(ori.full ?? [])].some((x) => itemId(x.icon) % 10000 === 6657);
+    if (!rodOnCard) expect(run([3059]).rules).toContain("simConverterSlot");
+    expect(legs([3059]).findIndex((i) => i % 10000 === 6657) + 1).toBe(CONVERTER_TIMING["3059"].orianna["6657"].slot);
     RULES.simConverterSlot.on = false;
-    try { expect(legs([3059])).not.toContain(6657); } finally { RULES.simConverterSlot.on = true; }
+    try { if (!rodOnCard) expect(legs([3059])).not.toContain(6657); } finally { RULES.simConverterSlot.on = true; }
     // converterSimFlip (Nico 2026-12-06, 'Only when sim says it's not worse'): escAPADe alone no longer switches Vi to
     // AP where the simulator, both holding it, scores that switch clearly worse; Diana's AD switch with ADAPt (sim +19.6)
     // stays. With the rule off, Vi switches as before.
@@ -673,9 +678,10 @@ describe("build engine", () => {
     // Mikael's Blessing beat the app's 6th item, Shurelya's Battlesong
     const ids = (c: string, taken: number[]) => plan({ champ: champs.find((x) => x.id === c)!, kinds: k, picks: p0, fit: null,
       game: { champ: c, items: [], level: 9, gold: 0, t: 500, dead: false }, taken }).path.map((x) => itemId(x.icon) % 10000);
-    // since the 12-08 stats Yuumi's own path already ends in Mikael's with no Shurelya's
+    // since the 12-08 stats Yuumi's own path already ends in a heal and shield power item with no Shurelya's (Mikael's
+    // Blessing, then since 2026-12-11 Echoes of Helia: a card slot swap, Nico's card "Swap when real + sim agree")
     expect(ids("Yuumi", [3163])).not.toContain(2065);
-    expect(ids("Yuumi", [3163])).toContain(3222);
+    expect(ids("Yuumi", [3163]).some((i) => i === 3222 || i === 6620)).toBe(true);
     // Each opening is tied to the utility item it beat on the path it was tested on (vs). Where that item is on the
     // champion's path today it gives way to the heal and shield power item, in its slot, and the path keeps six items;
     // where today's path no longer plans it the opening changes nothing. (16.24's first day: Renata's 5th item became

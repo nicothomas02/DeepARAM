@@ -78,12 +78,12 @@
    "win_rate": 0.5575,
    "build": {
     "items": [
+     "hubris",
      "endless_hunger",
+     "gluttonous",
      "spirit_visage",
-     "mercurys",
      "shojin",
-     "deaths_dance",
-     "manamune"
+     "deaths_dance"
     ],
     "augments": [
      "ethereal_weapon",
@@ -112,17 +112,17 @@
    "build": {
     "items": [
      "blackfire",
-     "sorcerers",
      "rabadons",
      "rylais",
+     "void_staff",
      "shadowflame",
      "liandrys"
     ],
     "augments": [
      "warlock_juicebox",
      "dont_change_the_channel",
-     "infernal_conduit",
-     "phenomenal_evil"
+     "ice_cold",
+     "infernal_conduit"
     ]
    }
   },
@@ -154,8 +154,8 @@
     "augments": [
      "echo_cast",
      "recoil",
-     "skilled_sniper",
-     "back_to_basics"
+     "back_to_basics",
+     "skilled_sniper"
     ]
    }
   },
@@ -178,9 +178,9 @@
    "build": {
     "items": [
      "blackfire",
-     "sorcerers",
      "rabadons",
      "malignance",
+     "void_staff",
      "shadowflame",
      "liandrys"
     ],
@@ -188,7 +188,7 @@
      "shrink_engine",
      "recursion",
      "ethereal_weapon",
-     "purist_caster"
+     "archmage"
     ]
    }
   },
@@ -210,18 +210,18 @@
    "win_rate": 0.5735,
    "build": {
     "items": [
+     "rite_of_ruin",
      "berserkers",
      "infinity_edge",
      "yuntal",
      "botrk",
-     "deaths_dance",
-     "bloodthirster"
+     "deaths_dance"
     ],
     "augments": [
      "the_boom_and_the_bass",
      "soul_siphon",
      "still_here",
-     "upgrade_infinity_edge"
+     "mystic_punch"
     ]
    }
   },
@@ -254,7 +254,7 @@
      "jeweled_bracelet",
      "upgrade_infinity_edge",
      "big_shot",
-     "scopier_weapons"
+     "blunt_force"
     ]
    }
   },
@@ -281,7 +281,7 @@
      "thornmail",
      "warmogs",
      "heartsteel",
-     "mercurys"
+     "jaksho"
     ],
     "augments": [
      "tank_engine",
@@ -386,7 +386,7 @@
      "infernal_conduit",
      "warlock_juicebox",
      "shrink_engine",
-     "recursion"
+     "bees"
     ]
    }
   },
@@ -419,7 +419,7 @@
      "mystic_punch",
      "still_here",
      "ethereal_weapon",
-     "pursuit_of_haste"
+     "dashing"
     ]
    }
   },
@@ -441,18 +441,18 @@
    "win_rate": 0.5605,
    "build": {
     "items": [
+     "rite_of_ruin",
      "berserkers",
      "infinity_edge",
      "yuntal",
      "botrk",
-     "deaths_dance",
-     "bloodthirster"
+     "deaths_dance"
     ],
     "augments": [
      "soul_siphon",
      "still_here",
      "the_boom_and_the_bass",
-     "upgrade_infinity_edge"
+     "mystic_punch"
     ]
    }
   },
@@ -474,18 +474,18 @@
    "win_rate": 0.519,
    "build": {
     "items": [
+     "hubris",
      "gluttonous",
      "infinity_edge",
      "lord_dominiks",
      "bloodthirster",
-     "collector",
-     "shieldbow"
+     "collector"
     ],
     "augments": [
      "jeweled_bracelet",
      "upgrade_infinity_edge",
-     "soul_siphon",
-     "draw_your_sword"
+     "draw_your_sword",
+     "soul_siphon"
     ]
    }
   },
@@ -515,8 +515,8 @@
      "jaksho"
     ],
     "augments": [
-     "bonk",
      "dual_wield",
+     "bonk",
      "scopier_weapons",
      "still_here"
     ]
@@ -540,12 +540,12 @@
    "win_rate": 0.5221,
    "build": {
     "items": [
-     "archangels",
-     "gluttonous",
+     "warmogs",
+     "heartsteel",
      "rabadons",
+     "fimbulwinter",
      "riftmaker",
-     "rod_of_ages",
-     "void_staff"
+     "rod_of_ages"
     ],
     "augments": [
      "overflow",
@@ -615,8 +615,8 @@
     ],
     "augments": [
      "tank_engine",
-     "heavy_hitter",
      "goliath",
+     "heavy_hitter",
      "blunt_force"
     ]
    }
@@ -650,7 +650,7 @@
      "still_here",
      "ethereal_weapon",
      "the_boom_and_the_bass",
-     "takeem_down_down_down"
+     "master_of_duality"
     ]
    }
   },
@@ -672,17 +672,17 @@
    "win_rate": 0.5407,
    "build": {
     "items": [
+     "hubris",
      "endless_hunger",
      "gluttonous",
      "lord_dominiks",
      "deaths_dance",
-     "axiom_arc",
-     "collector"
+     "axiom_arc"
     ],
     "augments": [
      "spin_to_win",
-     "recursion",
      "dashing",
+     "tooth_fairy",
      "jeweled_bracelet"
     ]
    }
@@ -705,17 +705,17 @@
    "win_rate": 0.5098,
    "build": {
     "items": [
+     "gluttonous",
      "infinity_edge",
      "lord_dominiks",
      "rapid_firecannon",
-     "ionian",
      "shojin",
      "essence_reaver"
     ],
     "augments": [
      "vulnerability",
-     "upgrade_infinity_edge",
      "jeweled_gauntlet",
+     "upgrade_infinity_edge",
      "big_shot"
     ]
    }
@@ -748,8 +748,8 @@
     "augments": [
      "jeweled_bracelet",
      "vulnerability",
-     "upgrade_infinity_edge",
-     "big_shot"
+     "big_shot",
+     "upgrade_infinity_edge"
     ]
    }
   },
@@ -772,7 +772,7 @@
    "build": {
     "items": [
      "dusk_and_dawn",
-     "berserkers",
+     "gluttonous",
      "rabadons",
      "nashors",
      "void_staff",
@@ -782,7 +782,7 @@
      "marksmage",
      "scopier_weapons",
      "zealot",
-     "warlock_juicebox"
+     "master_of_duality"
     ]
    }
   },
@@ -813,8 +813,8 @@
     ],
     "augments": [
      "upgrade_infinity_edge",
+     "jeweled_bracelet",
      "scopier_weapons",
-     "critical_rhythm",
      "dual_wield"
     ]
    }
@@ -881,7 +881,7 @@
      "shrink_engine",
      "skilled_sniper",
      "eureka",
-     "bees"
+     "recursion"
     ]
    }
   },
@@ -914,7 +914,7 @@
      "ethereal_weapon",
      "infernal_conduit",
      "tank_engine",
-     "warlock_juicebox"
+     "steadfaster_presence"
     ]
    }
   },
@@ -969,18 +969,18 @@
    "win_rate": 0.5035,
    "build": {
     "items": [
+     "unending_despair",
      "spirit_visage",
+     "warmogs",
+     "heartsteel",
      "mercurys",
-     "rylais",
-     "riftmaker",
-     "liandrys",
-     "rod_of_ages"
+     "riftmaker"
     ],
     "augments": [
      "tank_engine",
-     "warlock_juicebox",
      "circle_of_death",
-     "steel_your_heart"
+     "warlock_juicebox",
+     "goliath"
     ]
    }
   },
@@ -1011,8 +1011,8 @@
     ],
     "augments": [
      "jeweled_bracelet",
-     "vulnerability",
      "big_shot",
+     "vulnerability",
      "upgrade_infinity_edge"
     ]
    }
@@ -1040,13 +1040,13 @@
      "warmogs",
      "heartsteel",
      "mercurys",
-     "hollow_radiance"
+     "jaksho"
     ],
     "augments": [
      "tank_engine",
      "goliath",
-     "armored_impact",
-     "heavy_hitter"
+     "steadfaster_presence",
+     "armored_impact"
     ]
    }
   },
@@ -1101,17 +1101,17 @@
    "win_rate": 0.4932,
    "build": {
     "items": [
+     "overlords_bloodmail",
      "unending_despair",
      "spirit_visage",
-     "thornmail",
      "warmogs",
      "heartsteel",
      "mercurys"
     ],
     "augments": [
      "tank_engine",
-     "heavy_hitter",
      "goliath",
+     "heavy_hitter",
      "steel_your_heart"
     ]
    }
@@ -1177,7 +1177,7 @@
     "augments": [
      "infernal_conduit",
      "shrink_engine",
-     "bees",
+     "eureka",
      "warlock_juicebox"
     ]
    }
@@ -1241,10 +1241,10 @@
      "liandrys"
     ],
     "augments": [
+     "arcane_axiom",
      "eureka",
      "recursion",
-     "shrink_engine",
-     "ultimate_revolution"
+     "ultimate_recursion"
     ]
    }
   },
@@ -1275,8 +1275,8 @@
     ],
     "augments": [
      "ethereal_weapon",
-     "warlock_juicebox",
      "upgrade_stormsurge",
+     "warlock_juicebox",
      "eureka"
     ]
    }
@@ -1310,7 +1310,7 @@
      "eureka",
      "warlock_juicebox",
      "jeweled_gauntlet",
-     "bees"
+     "upgrade_stormsurge"
     ]
    }
   },
@@ -1343,7 +1343,7 @@
      "eureka",
      "shrink_engine",
      "warlock_juicebox",
-     "phenomenal_evil"
+     "recursion"
     ]
    }
   },
@@ -1374,9 +1374,9 @@
     ],
     "augments": [
      "jeweled_bracelet",
+     "draw_your_sword",
      "upgrade_infinity_edge",
-     "vulnerability",
-     "draw_your_sword"
+     "vulnerability"
     ]
    }
   },
@@ -1407,9 +1407,9 @@
     ],
     "augments": [
      "tank_engine",
+     "steadfaster_presence",
      "armored_impact",
-     "steel_your_heart",
-     "celestial_body"
+     "steel_your_heart"
     ]
    }
   },
@@ -1431,8 +1431,8 @@
    "win_rate": 0.5647,
    "build": {
     "items": [
+     "gluttonous",
      "wits_end",
-     "mercurys",
      "botrk",
      "terminus",
      "deaths_dance",
@@ -1442,7 +1442,7 @@
      "still_here",
      "takeem_down_down_down",
      "dual_wield",
-     "scopier_weapons"
+     "weapon_of_destiny"
     ]
    }
   },
@@ -1464,18 +1464,18 @@
    "win_rate": 0.4955,
    "build": {
     "items": [
+     "hubris",
      "ionian",
      "collector",
      "seryldas",
      "axiom_arc",
-     "voltaic",
-     "hubris"
+     "voltaic"
     ],
     "augments": [
      "jeweled_bracelet",
      "blunt_force",
      "jeweled_gauntlet",
-     "recursion"
+     "tooth_fairy"
     ]
    }
   },
@@ -1507,8 +1507,8 @@
     "augments": [
      "tank_engine",
      "recursion",
-     "armored_impact",
-     "shrink_engine"
+     "goliath",
+     "armored_impact"
     ]
    }
   },
@@ -1539,9 +1539,9 @@
     ],
     "augments": [
      "upgrade_infinity_edge",
-     "soul_siphon",
      "dual_wield",
-     "scopier_weapons"
+     "scopier_weapons",
+     "soul_siphon"
     ]
    }
   },
@@ -1572,9 +1572,9 @@
     ],
     "augments": [
      "tank_engine",
-     "armored_impact",
+     "steadfaster_presence",
      "goliath",
-     "steel_your_heart"
+     "armored_impact"
     ]
    }
   },
@@ -1604,10 +1604,10 @@
      "ludens"
     ],
     "augments": [
-     "warlock_juicebox",
      "eureka",
-     "recursion",
-     "upgrade_stormsurge"
+     "warlock_juicebox",
+     "upgrade_stormsurge",
+     "recursion"
     ]
    }
   },
@@ -1630,17 +1630,17 @@
    "build": {
     "items": [
      "unending_despair",
-     "kaenic",
      "thornmail",
      "warmogs",
      "heartsteel",
-     "mercurys"
+     "randuins",
+     "jaksho"
     ],
     "augments": [
      "tank_engine",
      "armored_impact",
      "steel_your_heart",
-     "heavy_hitter"
+     "steadfaster_presence"
     ]
    }
   },
@@ -1673,7 +1673,7 @@
      "warlock_juicebox",
      "marksmage",
      "ethereal_weapon",
-     "takeem_down_down_down"
+     "the_boom_and_the_bass"
     ]
    }
   },
@@ -1763,16 +1763,16 @@
     "items": [
      "berserkers",
      "infinity_edge",
+     "lord_dominiks",
      "phantom_dancer",
-     "heartsteel",
      "botrk",
      "navori"
     ],
     "augments": [
      "still_here",
      "scopier_weapons",
-     "upgrade_infinity_edge",
-     "soul_siphon"
+     "soul_siphon",
+     "upgrade_infinity_edge"
     ]
    }
   },
@@ -1804,8 +1804,8 @@
     "augments": [
      "eureka",
      "upgrade_stormsurge",
-     "recursion",
-     "shrink_engine"
+     "jeweled_gauntlet",
+     "recursion"
     ]
    }
   },
@@ -1836,9 +1836,9 @@
     ],
     "augments": [
      "dashing",
+     "upgrade_stormsurge",
      "recursion",
-     "marksmage",
-     "upgrade_stormsurge"
+     "eureka"
     ]
    }
   },
@@ -1893,18 +1893,18 @@
    "win_rate": 0.5263,
    "build": {
     "items": [
+     "hubris",
      "endless_hunger",
      "mercurys",
      "shojin",
      "deaths_dance",
-     "eclipse",
-     "black_cleaver"
+     "eclipse"
     ],
     "augments": [
      "the_boom_and_the_bass",
-     "outlaws_grit",
+     "tooth_fairy",
      "back_to_basics",
-     "blunt_force"
+     "weapon_of_destiny"
     ]
    }
   },
@@ -1936,8 +1936,8 @@
     "augments": [
      "still_here",
      "bonk",
-     "the_boom_and_the_bass",
-     "mystic_punch"
+     "mystic_punch",
+     "the_boom_and_the_bass"
     ]
    }
   },
@@ -1968,8 +1968,8 @@
     ],
     "augments": [
      "upgrade_infinity_edge",
-     "vulnerability",
      "dual_wield",
+     "vulnerability",
      "deft"
     ]
    }
@@ -2003,7 +2003,7 @@
      "tank_engine",
      "armored_impact",
      "heavy_hitter",
-     "steel_your_heart"
+     "steadfaster_presence"
     ]
    }
   },
@@ -2058,18 +2058,18 @@
    "win_rate": 0.5112,
    "build": {
     "items": [
+     "endless_hunger",
+     "gluttonous",
      "infinity_edge",
      "lord_dominiks",
-     "mercurys",
      "deaths_dance",
-     "shieldbow",
      "collector"
     ],
     "augments": [
      "upgrade_infinity_edge",
      "soul_siphon",
-     "still_here",
-     "the_boom_and_the_bass"
+     "the_boom_and_the_bass",
+     "still_here"
     ]
    }
   },
@@ -2133,9 +2133,9 @@
     ],
     "augments": [
      "warlock_juicebox",
-     "bees",
      "infernal_conduit",
-     "jeweled_gauntlet"
+     "bees",
+     "upgrade_stormsurge"
     ]
    }
   },
@@ -2167,8 +2167,8 @@
     "augments": [
      "armored_impact",
      "tank_engine",
-     "steel_your_heart",
-     "heavy_hitter"
+     "steadfaster_presence",
+     "goliath"
     ]
    }
   },
@@ -2190,18 +2190,18 @@
    "win_rate": 0.4941,
    "build": {
     "items": [
-     "berserkers",
+     "hubris",
+     "endless_hunger",
      "infinity_edge",
      "lord_dominiks",
-     "bloodthirster",
      "collector",
-     "rapid_firecannon"
+     "axiom_arc"
     ],
     "augments": [
      "jeweled_bracelet",
-     "upgrade_infinity_edge",
      "big_shot",
-     "soul_siphon"
+     "upgrade_infinity_edge",
+     "spin_to_win"
     ]
    }
   },
@@ -2233,8 +2233,8 @@
     "augments": [
      "jeweled_bracelet",
      "jeweled_gauntlet",
-     "bees",
-     "shrink_engine"
+     "shrink_engine",
+     "bees"
     ]
    }
   },
@@ -2264,10 +2264,10 @@
      "liandrys"
     ],
     "augments": [
-     "armored_impact",
-     "tank_engine",
      "goliath",
-     "the_boom_and_the_bass"
+     "tank_engine",
+     "the_boom_and_the_bass",
+     "armored_impact"
     ]
    }
   },
@@ -2289,18 +2289,18 @@
    "win_rate": 0.5234,
    "build": {
     "items": [
+     "diadem_of_songs",
      "ionian",
      "ardent_censer",
      "flowing_water",
      "moonstone",
-     "dawncore",
-     "redemption"
+     "dawncore"
     ],
     "augments": [
+     "enchanting_butterflies",
      "first_aid_kit",
-     "shrink_engine",
-     "protein_shake",
-     "critical_healing"
+     "mercys_strike",
+     "shrink_engine"
     ]
    }
   },
@@ -2322,18 +2322,18 @@
    "win_rate": 0.5264,
    "build": {
     "items": [
+     "hubris",
      "endless_hunger",
      "infinity_edge",
      "lord_dominiks",
      "deaths_dance",
-     "collector",
-     "mercurys"
+     "collector"
     ],
     "augments": [
      "still_here",
+     "mystic_punch",
      "bonk",
-     "the_boom_and_the_bass",
-     "mystic_punch"
+     "the_boom_and_the_bass"
     ]
    }
   },
@@ -2355,12 +2355,12 @@
    "win_rate": 0.4851,
    "build": {
     "items": [
-     "sorcerers",
-     "rabadons",
-     "lich_bane",
+     "rite_of_ruin",
+     "endless_hunger",
+     "infinity_edge",
      "void_staff",
-     "shadowflame",
-     "stormsurge"
+     "essence_reaver",
+     "deaths_dance"
     ],
     "augments": [
      "marksmage",
@@ -2421,18 +2421,18 @@
    "win_rate": 0.4685,
    "build": {
     "items": [
+     "hubris",
      "gluttonous",
      "infinity_edge",
      "lord_dominiks",
      "collector",
-     "voltaic",
-     "blackfire"
+     "voltaic"
     ],
     "augments": [
      "shrink_engine",
-     "recursion",
      "clown_college",
-     "upgrade_infinity_edge"
+     "recursion",
+     "the_boom_and_the_bass"
     ]
    }
   },
@@ -2463,9 +2463,9 @@
     ],
     "augments": [
      "armored_impact",
-     "recursion",
-     "upgrade_stormsurge",
-     "ultimate_revolution"
+     "ultimate_recursion",
+     "arcane_axiom",
+     "upgrade_stormsurge"
     ]
    }
   },
@@ -2498,7 +2498,7 @@
      "eureka",
      "jeweled_gauntlet",
      "shrink_engine",
-     "skilled_sniper"
+     "bees"
     ]
    }
   },
@@ -2522,16 +2522,16 @@
     "items": [
      "blackfire",
      "sorcerers",
+     "rabadons",
      "rylais",
-     "morellonomicon",
      "shadowflame",
      "liandrys"
     ],
     "augments": [
      "infernal_conduit",
      "shrink_engine",
-     "eureka",
-     "magic_missile"
+     "ice_cold",
+     "eureka"
     ]
    }
   },
@@ -2564,7 +2564,7 @@
      "ethereal_weapon",
      "bees",
      "eureka",
-     "jeweled_gauntlet"
+     "back_to_basics"
     ]
    }
   },
@@ -2590,7 +2590,7 @@
      "rabadons",
      "void_staff",
      "shadowflame",
-     "liandrys",
+     "stormsurge",
      "ludens"
     ],
     "augments": [
@@ -2629,8 +2629,8 @@
     "augments": [
      "tank_engine",
      "goliath",
-     "steel_your_heart",
-     "heavy_hitter"
+     "rise",
+     "steel_your_heart"
     ]
    }
   },
@@ -2662,8 +2662,8 @@
     "augments": [
      "still_here",
      "the_boom_and_the_bass",
-     "blunt_force",
-     "scopier_weapons"
+     "upgrade_deaths_dance",
+     "blunt_force"
     ]
    }
   },
@@ -2693,8 +2693,8 @@
      "liandrys"
     ],
     "augments": [
-     "ethereal_weapon",
      "upgrade_stormsurge",
+     "ethereal_weapon",
      "its_killing_time",
      "jeweled_gauntlet"
     ]
@@ -2728,8 +2728,8 @@
     "augments": [
      "shrink_engine",
      "recursion",
-     "bees",
-     "archmage"
+     "arcane_axiom",
+     "ultimate_recursion"
     ]
    }
   },
@@ -2752,16 +2752,16 @@
    "build": {
     "items": [
      "blackfire",
-     "sorcerers",
      "rabadons",
      "rylais",
      "zhonyas",
+     "shadowflame",
      "liandrys"
     ],
     "augments": [
      "infernal_conduit",
      "eureka",
-     "shrink_engine",
+     "ice_cold",
      "bees"
     ]
    }
@@ -2793,9 +2793,9 @@
     ],
     "augments": [
      "tank_engine",
-     "spin_to_win",
-     "armored_impact",
-     "goliath"
+     "endless_decimation",
+     "goliath",
+     "spin_to_win"
     ]
    }
   },
@@ -2817,18 +2817,18 @@
    "win_rate": 0.4918,
    "build": {
     "items": [
-     "mercurys",
+     "hubris",
+     "endless_hunger",
+     "infinity_edge",
+     "lord_dominiks",
      "deaths_dance",
-     "sundered_sky",
-     "collector",
-     "eclipse",
-     "lord_dominiks"
+     "collector"
     ],
     "augments": [
-     "blunt_force",
      "back_to_basics",
-     "the_boom_and_the_bass",
-     "recursion"
+     "blunt_force",
+     "upgrade_deaths_dance",
+     "jeweled_gauntlet"
     ]
    }
   },
@@ -2850,18 +2850,18 @@
    "win_rate": 0.5233,
    "build": {
     "items": [
+     "diadem_of_songs",
      "redemption",
      "ionian",
      "ardent_censer",
-     "imperial_mandate",
      "moonstone",
      "dawncore"
     ],
     "augments": [
+     "enchanting_butterflies",
      "shrink_engine",
      "first_aid_kit",
-     "recursion",
-     "bolstered"
+     "recursion"
     ]
    }
   },
@@ -2883,18 +2883,18 @@
    "win_rate": 0.4681,
    "build": {
     "items": [
+     "hubris",
+     "endless_hunger",
      "infinity_edge",
      "lord_dominiks",
-     "deaths_dance",
      "collector",
-     "axiom_arc",
-     "mercurys"
+     "axiom_arc"
     ],
     "augments": [
      "jeweled_bracelet",
      "blunt_force",
      "clown_college",
-     "tank_engine"
+     "arcane_axiom"
     ]
    }
   },
@@ -2924,10 +2924,10 @@
      "ludens"
     ],
     "augments": [
-     "shrink_engine",
      "eureka",
-     "skilled_sniper",
-     "recursion"
+     "shrink_engine",
+     "recursion",
+     "upgrade_stormsurge"
     ]
    }
   },
@@ -2949,12 +2949,12 @@
    "win_rate": 0.4961,
    "build": {
     "items": [
-     "ionian",
+     "hubris",
+     "endless_hunger",
+     "infinity_edge",
+     "lord_dominiks",
      "collector",
-     "seryldas",
-     "axiom_arc",
-     "voltaic",
-     "hubris"
+     "axiom_arc"
     ],
     "augments": [
      "jeweled_bracelet",
@@ -2992,7 +2992,7 @@
     "augments": [
      "tank_engine",
      "armored_impact",
-     "steel_your_heart",
+     "steadfaster_presence",
      "goliath"
     ]
    }
@@ -3024,8 +3024,8 @@
     ],
     "augments": [
      "tank_engine",
+     "steadfaster_presence",
      "armored_impact",
-     "steel_your_heart",
      "goliath"
     ]
    }
@@ -3048,18 +3048,18 @@
    "win_rate": 0.5134,
    "build": {
     "items": [
+     "diadem_of_songs",
      "mikaels",
      "ardent_censer",
      "flowing_water",
      "moonstone",
-     "dawncore",
-     "ionian"
+     "dawncore"
     ],
     "augments": [
+     "enchanting_butterflies",
      "first_aid_kit",
      "shrink_engine",
-     "bolstered",
-     "divine_intervention"
+     "bolstered"
     ]
    }
   },
@@ -3092,7 +3092,7 @@
      "ethereal_weapon",
      "still_here",
      "mystic_punch",
-     "bees"
+     "tank_engine"
     ]
    }
   },
@@ -3114,18 +3114,18 @@
    "win_rate": 0.4636,
    "build": {
     "items": [
-     "ionian",
+     "hubris",
+     "endless_hunger",
+     "infinity_edge",
+     "lord_dominiks",
      "collector",
-     "eclipse",
-     "seryldas",
-     "voltaic",
-     "infinity_edge"
+     "voltaic"
     ],
     "augments": [
-     "skilled_sniper",
      "jeweled_gauntlet",
-     "blunt_force",
-     "recursion"
+     "skilled_sniper",
+     "one_hit_wonder",
+     "blunt_force"
     ]
    }
   },
@@ -3148,17 +3148,17 @@
    "build": {
     "items": [
      "unending_despair",
-     "kaenic",
      "thornmail",
      "warmogs",
      "heartsteel",
-     "mercurys"
+     "mercurys",
+     "jaksho"
     ],
     "augments": [
      "armored_impact",
      "tank_engine",
-     "goliath",
-     "heavy_hitter"
+     "steadfaster_presence",
+     "goliath"
     ]
    }
   },
@@ -3213,18 +3213,18 @@
    "win_rate": 0.4826,
    "build": {
     "items": [
+     "hubris",
+     "endless_hunger",
      "infinity_edge",
      "lord_dominiks",
-     "collector",
-     "profane_hydra",
-     "voltaic",
-     "gluttonous"
+     "deaths_dance",
+     "collector"
     ],
     "augments": [
-     "upgrade_infinity_edge",
      "the_boom_and_the_bass",
      "big_shot",
-     "blunt_force"
+     "blunt_force",
+     "upgrade_infinity_edge"
     ]
    }
   },
@@ -3256,8 +3256,8 @@
     "augments": [
      "armored_impact",
      "tank_engine",
-     "steel_your_heart",
-     "goliath"
+     "goliath",
+     "steadfaster_presence"
     ]
    }
   },
@@ -3289,8 +3289,8 @@
     "augments": [
      "upgrade_infinity_edge",
      "soul_siphon",
-     "scopier_weapons",
-     "dual_wield"
+     "dual_wield",
+     "scopier_weapons"
     ]
    }
   },
@@ -3313,16 +3313,16 @@
    "build": {
     "items": [
      "berserkers",
+     "infinity_edge",
+     "lord_dominiks",
      "runaans",
-     "wits_end",
-     "rageblade",
      "botrk",
-     "terminus"
+     "collector"
     ],
     "augments": [
+     "jeweled_gauntlet",
      "bees",
      "skilled_sniper",
-     "jeweled_gauntlet",
      "blunt_force"
     ]
    }
@@ -3345,18 +3345,18 @@
    "win_rate": 0.477,
    "build": {
     "items": [
-     "sorcerers",
+     "spirit_visage",
+     "warmogs",
+     "heartsteel",
      "rabadons",
-     "void_staff",
      "cosmic_drive",
-     "riftmaker",
-     "shadowflame"
+     "riftmaker"
     ],
     "augments": [
      "tank_engine",
      "eureka",
      "warlock_juicebox",
-     "adapt"
+     "recursion"
     ]
    }
   },
@@ -3388,8 +3388,8 @@
     "augments": [
      "eureka",
      "shrink_engine",
-     "magic_missile",
-     "bees"
+     "bees",
+     "magic_missile"
     ]
    }
   },
@@ -3411,18 +3411,18 @@
    "win_rate": 0.4879,
    "build": {
     "items": [
+     "hubris",
      "endless_hunger",
      "infinity_edge",
      "lord_dominiks",
      "deaths_dance",
-     "collector",
-     "mercurys"
+     "collector"
     ],
     "augments": [
      "bonk",
      "the_boom_and_the_bass",
      "blunt_force",
-     "still_here"
+     "upgrade_deaths_dance"
     ]
    }
   },
@@ -3454,8 +3454,8 @@
     "augments": [
      "bees",
      "scopier_weapons",
-     "ethereal_weapon",
-     "dual_wield"
+     "dual_wield",
+     "tickle_monster"
     ]
    }
   },
@@ -3477,18 +3477,18 @@
    "win_rate": 0.495,
    "build": {
     "items": [
-     "spirit_visage",
-     "warmogs",
+     "diadem_of_songs",
      "redemption",
-     "ionian",
+     "ardent_censer",
+     "flowing_water",
      "moonstone",
      "dawncore"
     ],
     "augments": [
+     "enchanting_butterflies",
      "first_aid_kit",
      "rejuvenation",
-     "protein_shake",
-     "tank_engine"
+     "protein_shake"
     ]
    }
   },
@@ -3510,18 +3510,18 @@
    "win_rate": 0.4725,
    "build": {
     "items": [
+     "hubris",
      "ionian",
      "edge_of_night",
      "collector",
      "seryldas",
-     "voltaic",
-     "endless_hunger"
+     "voltaic"
     ],
     "augments": [
+     "tooth_fairy",
      "blunt_force",
-     "jeweled_gauntlet",
-     "clown_college",
-     "recursion"
+     "weapon_of_destiny",
+     "jeweled_gauntlet"
     ]
    }
   },
@@ -3543,10 +3543,10 @@
    "win_rate": 0.5012,
    "build": {
     "items": [
-     "sorcerers",
      "rabadons",
      "lich_bane",
      "malignance",
+     "void_staff",
      "shadowflame",
      "rod_of_ages"
     ],
@@ -3585,9 +3585,9 @@
     ],
     "augments": [
      "tank_engine",
-     "armored_impact",
      "goliath",
-     "heavy_hitter"
+     "steadfaster_presence",
+     "armored_impact"
     ]
    }
   },
@@ -3619,8 +3619,8 @@
     "augments": [
      "recursion",
      "tank_engine",
-     "armored_impact",
-     "spell_split"
+     "spell_split",
+     "armored_impact"
     ]
    }
   },
@@ -3653,7 +3653,7 @@
      "upgrade_stormsurge",
      "skilled_sniper",
      "bees",
-     "shrink_engine"
+     "spell_split"
     ]
    }
   },
@@ -3717,9 +3717,9 @@
     ],
     "augments": [
      "upgrade_stormsurge",
-     "recursion",
      "eureka",
-     "bees"
+     "recursion",
+     "jeweled_gauntlet"
     ]
    }
   },
@@ -3745,13 +3745,13 @@
      "infinity_edge",
      "lord_dominiks",
      "phantom_dancer",
-     "stridebreaker",
-     "collector"
+     "deaths_dance",
+     "stridebreaker"
     ],
     "augments": [
      "spin_to_win",
-     "bonk",
      "vulnerability",
+     "bonk",
      "upgrade_infinity_edge"
     ]
    }
@@ -3810,15 +3810,15 @@
      "sorcerers",
      "rabadons",
      "malignance",
+     "void_staff",
      "zhonyas",
-     "shadowflame",
-     "liandrys"
+     "shadowflame"
     ],
     "augments": [
      "warlock_juicebox",
      "its_killing_time",
      "upgrade_stormsurge",
-     "recursion"
+     "arcane_axiom"
     ]
    }
   },
@@ -3849,8 +3849,8 @@
     ],
     "augments": [
      "still_here",
-     "scopier_weapons",
      "dual_wield",
+     "scopier_weapons",
      "tap_dancer"
     ]
    }
@@ -3873,18 +3873,18 @@
    "win_rate": 0.5102,
    "build": {
     "items": [
-     "ionian",
-     "ardent_censer",
-     "flowing_water",
-     "moonstone",
-     "dawncore",
-     "rabadons"
+     "sorcerers",
+     "rabadons",
+     "void_staff",
+     "shadowflame",
+     "stormsurge",
+     "ludens"
     ],
     "augments": [
+     "enchanting_butterflies",
      "shrink_engine",
      "first_aid_kit",
-     "recursion",
-     "purist_caster"
+     "recursion"
     ]
    }
   },
@@ -3910,14 +3910,14 @@
      "redemption",
      "malignance",
      "ionian",
-     "imperial_mandate",
-     "locket"
+     "locket",
+     "imperial_mandate"
     ],
     "augments": [
+     "enchanting_butterflies",
+     "ultimate_recursion",
      "recursion",
-     "shrink_engine",
-     "ultimate_revolution",
-     "archmage"
+     "shrink_engine"
     ]
    }
   },
@@ -3940,16 +3940,16 @@
    "build": {
     "items": [
      "overlords_bloodmail",
+     "unending_despair",
      "spirit_visage",
+     "thornmail",
      "warmogs",
-     "heartsteel",
-     "mercurys",
-     "sundered_sky"
+     "heartsteel"
     ],
     "augments": [
      "tank_engine",
-     "heavy_hitter",
      "goliath",
+     "heavy_hitter",
      "steel_your_heart"
     ]
    }
@@ -3982,8 +3982,8 @@
     "augments": [
      "tank_engine",
      "armored_impact",
-     "steel_your_heart",
-     "heavy_hitter"
+     "goliath",
+     "steadfaster_presence"
     ]
    }
   },
@@ -4005,18 +4005,18 @@
    "win_rate": 0.4844,
    "build": {
     "items": [
+     "hubris",
+     "endless_hunger",
      "infinity_edge",
      "lord_dominiks",
-     "hexplate",
      "collector",
-     "axiom_arc",
-     "mercurys"
+     "axiom_arc"
     ],
     "augments": [
      "jeweled_bracelet",
      "still_here",
-     "blunt_force",
-     "clown_college"
+     "arcane_axiom",
+     "blunt_force"
     ]
    }
   },
@@ -4040,16 +4040,16 @@
     "items": [
      "sorcerers",
      "rabadons",
-     "malignance",
      "void_staff",
      "shadowflame",
-     "stormsurge"
+     "stormsurge",
+     "ludens"
     ],
     "augments": [
+     "enchanting_butterflies",
      "shrink_engine",
      "recursion",
-     "eureka",
-     "bees"
+     "eureka"
     ]
    }
   },
@@ -4071,18 +4071,18 @@
    "win_rate": 0.4439,
    "build": {
     "items": [
-     "black_cleaver",
-     "mercurys",
+     "hubris",
+     "endless_hunger",
+     "infinity_edge",
+     "lord_dominiks",
      "deaths_dance",
-     "collector",
-     "eclipse",
-     "sundered_sky"
+     "collector"
     ],
     "augments": [
      "blunt_force",
      "jeweled_gauntlet",
-     "the_boom_and_the_bass",
-     "clown_college"
+     "upgrade_deaths_dance",
+     "weapon_of_destiny"
     ]
    }
   },
@@ -4113,9 +4113,9 @@
     ],
     "augments": [
      "eureka",
-     "bees",
-     "warlock_juicebox",
-     "upgrade_stormsurge"
+     "upgrade_stormsurge",
+     "jeweled_gauntlet",
+     "bees"
     ]
    }
   },
@@ -4137,18 +4137,18 @@
    "win_rate": 0.4586,
    "build": {
     "items": [
+     "hubris",
      "endless_hunger",
      "spirit_visage",
      "mercurys",
      "shojin",
-     "deaths_dance",
-     "sundered_sky"
+     "deaths_dance"
     ],
     "augments": [
      "ravenous_bind",
+     "upgrade_deaths_dance",
      "blunt_force",
-     "goredrink",
-     "sap_magic"
+     "weapon_of_destiny"
     ]
    }
   },
@@ -4170,18 +4170,18 @@
    "win_rate": 0.466,
    "build": {
     "items": [
+     "hubris",
      "youmuus",
      "edge_of_night",
      "collector",
      "seryldas",
-     "axiom_arc",
-     "ionian"
+     "axiom_arc"
     ],
     "augments": [
      "shrink_engine",
-     "recursion",
-     "blunt_force",
-     "dashing"
+     "weapon_of_destiny",
+     "tooth_fairy",
+     "recursion"
     ]
    }
   },
@@ -4212,9 +4212,9 @@
     ],
     "augments": [
      "soul_siphon",
-     "upgrade_infinity_edge",
      "still_here",
-     "critical_rhythm"
+     "upgrade_infinity_edge",
+     "jeweled_bracelet"
     ]
    }
   },
@@ -4245,9 +4245,9 @@
     ],
     "augments": [
      "upgrade_stormsurge",
-     "recursion",
+     "ultimate_recursion",
      "eureka",
-     "bees"
+     "recursion"
     ]
    }
   },
@@ -4269,18 +4269,18 @@
    "win_rate": 0.4918,
    "build": {
     "items": [
+     "diadem_of_songs",
      "ionian",
      "ardent_censer",
-     "imperial_mandate",
+     "flowing_water",
      "moonstone",
-     "dawncore",
-     "flowing_water"
+     "dawncore"
     ],
     "augments": [
+     "enchanting_butterflies",
      "first_aid_kit",
      "shrink_engine",
-     "recursion",
-     "critical_healing"
+     "recursion"
     ]
    }
   },
@@ -4302,18 +4302,18 @@
    "win_rate": 0.4991,
    "build": {
     "items": [
+     "diadem_of_songs",
      "ionian",
      "ardent_censer",
      "flowing_water",
      "moonstone",
-     "dawncore",
-     "redemption"
+     "dawncore"
     ],
     "augments": [
+     "enchanting_butterflies",
      "shrink_engine",
      "first_aid_kit",
-     "bolstered",
-     "recursion"
+     "bolstered"
     ]
    }
   },
@@ -4343,10 +4343,10 @@
      "collector"
     ],
     "augments": [
-     "upgrade_infinity_edge",
      "scopier_weapons",
+     "upgrade_infinity_edge",
      "still_here",
-     "soul_siphon"
+     "dual_wield"
     ]
    }
   },
@@ -4410,9 +4410,9 @@
     ],
     "augments": [
      "tank_engine",
+     "goliath",
      "heavy_hitter",
-     "steel_your_heart",
-     "goliath"
+     "steel_your_heart"
     ]
    }
   },
@@ -4442,10 +4442,10 @@
      "ludens"
     ],
     "augments": [
-     "eureka",
      "upgrade_stormsurge",
-     "recursion",
-     "jeweled_gauntlet"
+     "eureka",
+     "jeweled_gauntlet",
+     "recursion"
     ]
    }
   },
@@ -4470,15 +4470,15 @@
      "unending_despair",
      "spirit_visage",
      "thornmail",
+     "warmogs",
      "heartsteel",
-     "mercurys",
-     "warmogs"
+     "fimbulwinter"
     ],
     "augments": [
-     "armored_impact",
      "tank_engine",
-     "steel_your_heart",
-     "heavy_hitter"
+     "armored_impact",
+     "steadfaster_presence",
+     "enchanting_butterflies"
     ]
    }
   },
@@ -4500,18 +4500,18 @@
    "win_rate": 0.489,
    "build": {
     "items": [
+     "diadem_of_songs",
      "ionian",
      "ardent_censer",
      "flowing_water",
      "moonstone",
-     "dawncore",
-     "redemption"
+     "dawncore"
     ],
     "augments": [
+     "enchanting_butterflies",
      "first_aid_kit",
      "shrink_engine",
-     "bolstered",
-     "recursion"
+     "bolstered"
     ]
    }
   },
@@ -4533,18 +4533,18 @@
    "win_rate": 0.4705,
    "build": {
     "items": [
-     "steraks",
-     "black_cleaver",
-     "trinity",
-     "wits_end",
-     "mercurys",
-     "deaths_dance"
+     "dusk_and_dawn",
+     "rabadons",
+     "nashors",
+     "void_staff",
+     "shadowflame",
+     "stormsurge"
     ],
     "augments": [
      "tank_engine",
+     "goliath",
      "heavy_hitter",
-     "armored_impact",
-     "still_here"
+     "armored_impact"
     ]
    }
   },
@@ -4577,7 +4577,7 @@
      "tank_engine",
      "heavy_hitter",
      "steel_your_heart",
-     "still_here"
+     "steadfaster_presence"
     ]
    }
   },
@@ -4609,8 +4609,8 @@
     "augments": [
      "upgrade_infinity_edge",
      "soul_siphon",
-     "critical_rhythm",
-     "vulnerability"
+     "dual_wield",
+     "critical_rhythm"
     ]
    }
   },
@@ -4674,8 +4674,8 @@
     ],
     "augments": [
      "back_to_basics",
-     "warlock_juicebox",
      "eureka",
+     "warlock_juicebox",
      "jeweled_gauntlet"
     ]
    }
@@ -4698,18 +4698,18 @@
    "win_rate": 0.4683,
    "build": {
     "items": [
-     "ionian",
+     "hubris",
+     "edge_of_night",
      "collector",
      "seryldas",
      "axiom_arc",
-     "voltaic",
-     "edge_of_night"
+     "voltaic"
     ],
     "augments": [
      "overloaded",
-     "jeweled_bracelet",
-     "blunt_force",
-     "recursion"
+     "one_hit_wonder",
+     "tooth_fairy",
+     "blunt_force"
     ]
    }
   },
@@ -4731,18 +4731,18 @@
    "win_rate": 0.4782,
    "build": {
     "items": [
-     "berserkers",
+     "gluttonous",
      "infinity_edge",
      "yuntal",
      "lord_dominiks",
-     "bloodthirster",
-     "runaans"
+     "runaans",
+     "botrk"
     ],
     "augments": [
      "upgrade_infinity_edge",
      "soul_siphon",
      "still_here",
-     "vulnerability"
+     "the_boom_and_the_bass"
     ]
    }
   },
@@ -4765,17 +4765,17 @@
    "build": {
     "items": [
      "unending_despair",
-     "kaenic",
+     "spirit_visage",
      "thornmail",
      "warmogs",
      "heartsteel",
-     "mercurys"
+     "jaksho"
     ],
     "augments": [
      "tank_engine",
      "armored_impact",
      "goliath",
-     "heavy_hitter"
+     "steadfaster_presence"
     ]
    }
   },
@@ -4800,15 +4800,15 @@
      "berserkers",
      "infinity_edge",
      "lord_dominiks",
+     "rapid_firecannon",
      "botrk",
-     "kraken",
      "collector"
     ],
     "augments": [
      "jeweled_bracelet",
      "upgrade_infinity_edge",
-     "vulnerability",
-     "big_shot"
+     "big_shot",
+     "vulnerability"
     ]
    }
   },
@@ -4840,7 +4840,7 @@
     "augments": [
      "upgrade_stormsurge",
      "jeweled_gauntlet",
-     "bees",
+     "biggest_snowball_ever",
      "eureka"
     ]
    }
@@ -4863,18 +4863,18 @@
    "win_rate": 0.4638,
    "build": {
     "items": [
+     "hubris",
      "endless_hunger",
      "black_cleaver",
      "mercurys",
      "shojin",
-     "deaths_dance",
-     "eclipse"
+     "deaths_dance"
     ],
     "augments": [
      "the_boom_and_the_bass",
      "dashing",
      "recursion",
-     "outlaws_grit"
+     "upgrade_deaths_dance"
     ]
    }
   },
@@ -4897,7 +4897,7 @@
    "build": {
     "items": [
      "overlords_bloodmail",
-     "warmogs",
+     "black_cleaver",
      "heartsteel",
      "mercurys",
      "titanic",
@@ -4907,7 +4907,7 @@
      "still_here",
      "tank_engine",
      "heavy_hitter",
-     "blunt_force"
+     "goliath"
     ]
    }
   },
@@ -4939,7 +4939,7 @@
     "augments": [
      "still_here",
      "the_boom_and_the_bass",
-     "siphon",
+     "circle_of_death",
      "mystic_punch"
     ]
    }
@@ -4962,12 +4962,12 @@
    "win_rate": 0.4562,
    "build": {
     "items": [
+     "hubris",
      "endless_hunger",
      "infinity_edge",
      "lord_dominiks",
      "deaths_dance",
-     "collector",
-     "mercurys"
+     "collector"
     ],
     "augments": [
      "the_boom_and_the_bass",
@@ -5005,8 +5005,8 @@
     "augments": [
      "upgrade_stormsurge",
      "ravenous_bind",
-     "tank_engine",
-     "jeweled_gauntlet"
+     "jeweled_gauntlet",
+     "tank_engine"
     ]
    }
   },
@@ -5039,7 +5039,7 @@
      "upgrade_stormsurge",
      "warlock_juicebox",
      "jeweled_gauntlet",
-     "adapt"
+     "tooth_fairy"
     ]
    }
   },
@@ -5102,10 +5102,10 @@
      "liandrys"
     ],
     "augments": [
+     "ice_cold",
      "fey_magic",
-     "warlock_juicebox",
      "bees",
-     "magic_missile"
+     "warlock_juicebox"
     ]
    }
   },
@@ -5135,10 +5135,10 @@
      "ludens"
     ],
     "augments": [
-     "recursion",
      "upgrade_stormsurge",
+     "recursion",
      "bees",
-     "eureka"
+     "ultimate_recursion"
     ]
    }
   },
@@ -5160,18 +5160,18 @@
    "win_rate": 0.4425,
    "build": {
     "items": [
+     "hubris",
      "deaths_dance",
      "collector",
      "seryldas",
      "axiom_arc",
-     "voltaic",
-     "gluttonous"
+     "voltaic"
     ],
     "augments": [
      "jeweled_bracelet",
      "blunt_force",
      "jeweled_gauntlet",
-     "upgrade_collector"
+     "tooth_fairy"
     ]
    }
   },
@@ -5204,7 +5204,7 @@
      "upgrade_stormsurge",
      "recursion",
      "eureka",
-     "warlock_juicebox"
+     "ultimate_recursion"
     ]
    }
   },
@@ -5237,7 +5237,7 @@
      "upgrade_stormsurge",
      "warlock_juicebox",
      "jeweled_gauntlet",
-     "marksmage"
+     "eureka"
     ]
    }
   },
@@ -5262,7 +5262,7 @@
      "sorcerers",
      "rabadons",
      "rylais",
-     "riftmaker",
+     "morellonomicon",
      "liandrys",
      "rod_of_ages"
     ],
@@ -5300,8 +5300,8 @@
      "jaksho"
     ],
     "augments": [
-     "still_here",
      "the_boom_and_the_bass",
+     "still_here",
      "mystic_punch",
      "ethereal_weapon"
     ]
@@ -5335,8 +5335,8 @@
     "augments": [
      "upgrade_stormsurge",
      "warlock_juicebox",
-     "the_boom_and_the_bass",
-     "jeweled_gauntlet"
+     "jeweled_gauntlet",
+     "the_boom_and_the_bass"
     ]
    }
   },
@@ -5363,12 +5363,12 @@
      "thornmail",
      "warmogs",
      "heartsteel",
-     "mercurys"
+     "jaksho"
     ],
     "augments": [
      "tank_engine",
-     "steel_your_heart",
-     "armored_impact",
+     "circle_of_death",
+     "steadfaster_presence",
      "goliath"
     ]
    }
@@ -5401,8 +5401,8 @@
     "augments": [
      "still_here",
      "final_form",
-     "the_boom_and_the_bass",
-     "goredrink"
+     "upgrade_deaths_dance",
+     "the_boom_and_the_bass"
     ]
    }
   },
@@ -5429,13 +5429,13 @@
      "warmogs",
      "heartsteel",
      "mercurys",
-     "locket"
+     "jaksho"
     ],
     "augments": [
      "tank_engine",
-     "armored_impact",
+     "steadfaster_presence",
      "ravenous_bind",
-     "celestial_body"
+     "armored_impact"
     ]
    }
   },
@@ -5465,8 +5465,8 @@
      "stormsurge"
     ],
     "augments": [
-     "warlock_juicebox",
      "upgrade_stormsurge",
+     "warlock_juicebox",
      "the_boom_and_the_bass",
      "jeweled_gauntlet"
     ]
@@ -5490,18 +5490,18 @@
    "win_rate": 0.4485,
    "build": {
     "items": [
+     "hubris",
+     "endless_hunger",
      "spirit_visage",
      "mercurys",
      "shojin",
-     "deaths_dance",
-     "sundered_sky",
-     "eclipse"
+     "deaths_dance"
     ],
     "augments": [
-     "spin_to_win",
      "crimson_cobalt",
-     "still_here",
-     "stay_resolute"
+     "spin_to_win",
+     "upgrade_deaths_dance",
+     "ethereal_weapon"
     ]
    }
   },
@@ -5532,9 +5532,9 @@
     ],
     "augments": [
      "upgrade_stormsurge",
+     "arcane_axiom",
      "its_killing_time",
-     "recursion",
-     "fey_magic"
+     "ultimate_recursion"
     ]
    }
   },
@@ -5556,18 +5556,18 @@
    "win_rate": 0.4622,
    "build": {
     "items": [
-     "steraks",
+     "endless_hunger",
      "ravenous",
      "trinity",
      "mercurys",
-     "deaths_dance",
-     "sundered_sky"
+     "shojin",
+     "deaths_dance"
     ],
     "augments": [
      "the_boom_and_the_bass",
      "upgrade_sheen",
      "still_here",
-     "blunt_force"
+     "upgrade_deaths_dance"
     ]
    }
   },
@@ -5590,17 +5590,17 @@
    "build": {
     "items": [
      "unending_despair",
-     "kaenic",
      "thornmail",
      "warmogs",
      "heartsteel",
-     "mercurys"
+     "mercurys",
+     "jaksho"
     ],
     "augments": [
      "tank_engine",
+     "steadfaster_presence",
      "armored_impact",
-     "steel_your_heart",
-     "celestial_body"
+     "goliath"
     ]
    }
   },
@@ -5623,16 +5623,16 @@
    "build": {
     "items": [
      "unending_despair",
-     "sunfire",
      "thornmail",
      "warmogs",
      "heartsteel",
+     "randuins",
      "jaksho"
     ],
     "augments": [
      "armored_impact",
      "tank_engine",
-     "steel_your_heart",
+     "steadfaster_presence",
      "goliath"
     ]
    }
@@ -5656,10 +5656,10 @@
    "build": {
     "items": [
      "sorcerers",
-     "statikk",
-     "rapid_firecannon",
+     "rabadons",
      "lich_bane",
      "nashors",
+     "shadowflame",
      "ludens"
     ],
     "augments": [
@@ -5697,9 +5697,9 @@
     ],
     "augments": [
      "armored_impact",
+     "steadfaster_presence",
      "tank_engine",
-     "heavy_hitter",
-     "steel_your_heart"
+     "goliath"
     ]
    }
   },
@@ -5730,9 +5730,9 @@
     ],
     "augments": [
      "tank_engine",
-     "heavy_hitter",
      "goliath",
-     "siphon"
+     "heavy_hitter",
+     "ethereal_weapon"
     ]
    }
   },

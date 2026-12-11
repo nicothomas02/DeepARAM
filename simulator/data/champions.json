@@ -1,9 +1,9 @@
 {
  "meta": {
-  "built_at": "2026-12-07T19:01:00+00:00",
-  "game_version": "16.23",
+  "built_at": "2026-12-11T05:12:49+00:00",
+  "game_version": "16.24",
   "cdragon": "latest",
-  "mayhem_balance_patch": "wiki read 2026-11-18",
+  "mayhem_balance_patch": "wiki read 2026-12-11",
   "mark_share_patch": "16.23",
   "level": 18,
   "ranks": {
@@ -59,7 +59,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9431
+    "mark": 0.9436
    },
    "takedowns_pm": 1.766,
    "resource": {
@@ -298,7 +298,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.4844
+    "mark": 0.4812
    },
    "takedowns_pm": 1.912,
    "resource": {
@@ -538,7 +538,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.9433
+    "mark": 0.9437
    },
    "takedowns_pm": 1.748,
    "resource": {
@@ -807,7 +807,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3597
+    "mark": 0.3642
    },
    "takedowns_pm": 1.805,
    "resource": {
@@ -915,7 +915,7 @@
        "type": "physical",
        "calc": "DamageToDeal",
        "scaling": {
-        "const": 65.75,
+        "const": 73.75,
         "bonus_ad": 0.25
        },
        "target": "flat",
@@ -1308,7 +1308,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9688
+    "mark": 0.9692
    },
    "takedowns_pm": 1.932,
    "resource": {
@@ -1615,7 +1615,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9335
+    "mark": 0.9366
    },
    "takedowns_pm": 1.928,
    "resource": {
@@ -1851,7 +1851,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.319
+    "mark": 0.3196
    },
    "takedowns_pm": 1.849,
    "resource": {
@@ -2103,7 +2103,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.7876
+    "mark": 0.7884
    },
    "takedowns_pm": 2.095,
    "resource": {
@@ -2335,7 +2335,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2386
+    "mark": 0.2385
    },
    "takedowns_pm": 1.846,
    "resource": {
@@ -2741,7 +2741,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2611
+    "mark": 0.2618
    },
    "takedowns_pm": 1.85,
    "resource": {
@@ -2962,7 +2962,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2955
+    "mark": 0.2947
    },
    "takedowns_pm": 2.032,
    "resource": {
@@ -3208,7 +3208,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.6399
+    "mark": 0.6361
    },
    "takedowns_pm": 1.942,
    "resource": {
@@ -3460,7 +3460,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.6029
+    "mark": 0.5952
    },
    "takedowns_pm": 1.921,
    "resource": {
@@ -3709,7 +3709,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3515
+    "mark": 0.3527
    },
    "takedowns_pm": 1.952,
    "resource": {
@@ -3934,7 +3934,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.948
+    "mark": 0.9482
    },
    "takedowns_pm": 1.808,
    "resource": {
@@ -4189,7 +4189,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8906
+    "mark": 0.8905
    },
    "takedowns_pm": 1.794,
    "resource": {
@@ -4422,7 +4422,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.4127
+    "mark": 0.4134
    },
    "takedowns_pm": 1.957,
    "resource": {
@@ -4700,7 +4700,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8983
+    "mark": 0.901
    },
    "takedowns_pm": 2.265,
    "resource": {
@@ -4931,7 +4931,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9537
+    "mark": 0.9536
    },
    "takedowns_pm": 1.922,
    "resource": {
@@ -4976,7 +4976,7 @@
        "scaling": {
         "const": 160.0,
         "ap": 0.6,
-        "bonus_ad": 0.8
+        "bonus_ad": 0.6
        },
        "target": "flat",
        "per_second": false,
@@ -5116,8 +5116,8 @@
        "type": "magic",
        "calc": "WallHitDamage",
        "scaling": {
-        "const": 440.0,
-        "bonus_ad": 2.4,
+        "const": 380.0,
+        "bonus_ad": 2.0,
         "ap": 2.4
        },
        "target": "flat",
@@ -5265,7 +5265,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2783
+    "mark": 0.2788
    },
    "takedowns_pm": 1.859,
    "resource": {
@@ -5527,7 +5527,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.951
+    "mark": 0.9502
    },
    "takedowns_pm": 1.881,
    "resource": {
@@ -5777,7 +5777,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3135
+    "mark": 0.3155
    },
    "takedowns_pm": 1.879,
    "resource": {
@@ -6013,7 +6013,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9308
+    "mark": 0.9295
    },
    "takedowns_pm": 1.78,
    "resource": {
@@ -6258,7 +6258,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.4876
+    "mark": 0.4851
    },
    "takedowns_pm": 2.026,
    "resource": {
@@ -6516,7 +6516,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8562
+    "mark": 0.8559
    },
    "takedowns_pm": 1.808,
    "resource": {
@@ -6726,7 +6726,7 @@
        "calc": "BleedDamagePerStack",
        "scaling": {
         "const": 30.0,
-        "bonus_ad": 0.3
+        "bonus_ad": 0.25
        },
        "target": "flat",
        "per_second": false,
@@ -6784,7 +6784,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9439
+    "mark": 0.9468
    },
    "takedowns_pm": 1.924,
    "resource": {
@@ -7069,7 +7069,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9315
+    "mark": 0.9331
    },
    "takedowns_pm": 1.805,
    "resource": {
@@ -7304,7 +7304,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3414
+    "mark": 0.3435
    },
    "takedowns_pm": 1.802,
    "resource": {
@@ -7494,7 +7494,7 @@
    "stats": {
     "hp": 655.0,
     "hp_per_level": 99.0,
-    "hp_regen": 1.8,
+    "hp_regen": 1.6,
     "hp_regen_per_level": 0.18,
     "armor": 32.0,
     "armor_per_level": 4.2,
@@ -7521,13 +7521,13 @@
     "tenacity": 0.1
    },
    "summoners": {
-    "mark": 0.947
+    "mark": 0.9477
    },
    "takedowns_pm": 2.017,
    "resource": {
     "kind": "mana",
     "pool": 280.0,
-    "pool_per_level": 70.0,
+    "pool_per_level": 60.0,
     "regen": 1.4,
     "regen_per_level": 0.16
    },
@@ -7790,7 +7790,7 @@
     "tenacity": 0.1
    },
    "summoners": {
-    "mark": 0.8534
+    "mark": 0.8539
    },
    "takedowns_pm": 1.781,
    "resource": {
@@ -8124,7 +8124,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.8898
+    "mark": 0.8936
    },
    "takedowns_pm": 1.771,
    "resource": {
@@ -8399,7 +8399,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.333
+    "mark": 0.3359
    },
    "takedowns_pm": 1.863,
    "resource": {
@@ -8618,7 +8618,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.897
+    "mark": 0.8968
    },
    "takedowns_pm": 1.784,
    "resource": {
@@ -8863,7 +8863,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9387
+    "mark": 0.9401
    },
    "takedowns_pm": 1.746,
    "resource": {
@@ -9097,7 +9097,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9511
+    "mark": 0.9509
    },
    "takedowns_pm": 1.845,
    "resource": {
@@ -9376,7 +9376,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9446
+    "mark": 0.9451
    },
    "takedowns_pm": 2.083,
    "resource": {
@@ -9679,7 +9679,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8538
+    "mark": 0.8544
    },
    "takedowns_pm": 1.91,
    "resource": {
@@ -9944,7 +9944,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9291
+    "mark": 0.9296
    },
    "takedowns_pm": 1.695,
    "resource": {
@@ -10440,7 +10440,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9344
+    "mark": 0.9379
    },
    "takedowns_pm": 1.808,
    "resource": {
@@ -10916,7 +10916,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8777
+    "mark": 0.8798
    },
    "takedowns_pm": 1.868,
    "resource": {
@@ -11186,7 +11186,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.806
+    "mark": 0.8039
    },
    "takedowns_pm": 2.1,
    "resource": {
@@ -11434,7 +11434,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3445
+    "mark": 0.3452
    },
    "takedowns_pm": 1.884,
    "resource": {
@@ -11722,7 +11722,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.259
+    "mark": 0.2603
    },
    "takedowns_pm": 2.433,
    "resource": {
@@ -12399,7 +12399,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.93
+    "mark": 0.9324
    },
    "takedowns_pm": 1.761,
    "resource": {
@@ -12914,7 +12914,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.4161
+    "mark": 0.4214
    },
    "takedowns_pm": 2.08,
    "resource": {
@@ -12962,7 +12962,7 @@
        "calc": "TotalDamage",
        "scaling": {
         "const": 260.0,
-        "ap": 0.7
+        "ap": 0.8
        },
        "target": "flat",
        "per_second": false,
@@ -12985,8 +12985,8 @@
      },
      "shield": {
       "scaling": {
-       "const": 235.0,
-       "ap": 0.5
+       "const": 215.0,
+       "ap": 0.6
       },
       "duration": 2.5
      },
@@ -13154,7 +13154,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3061
+    "mark": 0.3068
    },
    "takedowns_pm": 2.306,
    "resource": {
@@ -13384,7 +13384,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9572
+    "mark": 0.9573
    },
    "takedowns_pm": 2.402,
    "resource": {
@@ -13634,7 +13634,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9492
+    "mark": 0.9489
    },
    "takedowns_pm": 1.79,
    "resource": {
@@ -13914,7 +13914,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8584
+    "mark": 0.8605
    },
    "takedowns_pm": 2.073,
    "resource": {
@@ -14513,7 +14513,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.24
+    "mark": 0.2408
    },
    "takedowns_pm": 1.972,
    "resource": {
@@ -14710,7 +14710,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9433
+    "mark": 0.9437
    },
    "takedowns_pm": 1.909,
    "resource": {
@@ -15002,7 +15002,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3042
+    "mark": 0.3057
    },
    "takedowns_pm": 1.806,
    "resource": {
@@ -15046,9 +15046,9 @@
        "type": "physical",
        "calc": "TotalIndividualMissileDamage",
        "scaling": {
-        "const": 225.0,
+        "const": 213.75,
         "bonus_ad": 1.4625,
-        "ap": 0.45
+        "ap": 0.3375
        },
        "target": "flat",
        "per_second": false,
@@ -15255,7 +15255,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2587
+    "mark": 0.2602
    },
    "takedowns_pm": 1.886,
    "resource": {
@@ -15445,7 +15445,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3098
+    "mark": 0.3102
    },
    "takedowns_pm": 2.066,
    "resource": {
@@ -15696,7 +15696,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9293
+    "mark": 0.9261
    },
    "takedowns_pm": 2.193,
    "resource": {
@@ -15924,7 +15924,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8994
+    "mark": 0.8997
    },
    "takedowns_pm": 1.887,
    "resource": {
@@ -16171,7 +16171,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.9546
+    "mark": 0.955
    },
    "takedowns_pm": 1.899,
    "resource": {
@@ -16444,7 +16444,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2921
+    "mark": 0.2925
    },
    "takedowns_pm": 2.11,
    "resource": {
@@ -16739,7 +16739,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.9615
+    "mark": 0.9632
    },
    "takedowns_pm": 1.749,
    "resource": {
@@ -16990,7 +16990,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9399
+    "mark": 0.9394
    },
    "takedowns_pm": 1.674,
    "resource": {
@@ -17235,7 +17235,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.9232
+    "mark": 0.9246
    },
    "takedowns_pm": 1.834,
    "resource": {
@@ -17477,7 +17477,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3328
+    "mark": 0.3331
    },
    "takedowns_pm": 1.738,
    "resource": {
@@ -17724,7 +17724,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9396
+    "mark": 0.9318
    },
    "takedowns_pm": 1.873,
    "resource": {
@@ -17965,7 +17965,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.273
+    "mark": 0.2732
    },
    "takedowns_pm": 2.072,
    "resource": {
@@ -18224,7 +18224,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.6585
+    "mark": 0.6559
    },
    "takedowns_pm": 1.889,
    "resource": {
@@ -18503,7 +18503,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9528
+    "mark": 0.9532
    },
    "takedowns_pm": 2.068,
    "resource": {
@@ -18733,7 +18733,7 @@
     "hp_per_level": 101.0,
     "hp_regen": 1.7,
     "hp_regen_per_level": 0.17,
-    "armor": 43.0,
+    "armor": 38.0,
     "armor_per_level": 4.8,
     "mr": 32.0,
     "mr_per_level": 2.05,
@@ -18758,7 +18758,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9428
+    "mark": 0.9403
    },
    "takedowns_pm": 1.958,
    "resource": {
@@ -18987,7 +18987,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.7406
+    "mark": 0.7418
    },
    "takedowns_pm": 1.818,
    "resource": {
@@ -19257,7 +19257,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9224
+    "mark": 0.9155
    },
    "takedowns_pm": 2.127,
    "resource": {
@@ -19477,7 +19477,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.8925
+    "mark": 0.8948
    },
    "takedowns_pm": 1.857,
    "resource": {
@@ -19747,7 +19747,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.3226
+    "mark": 0.3244
    },
    "takedowns_pm": 1.988,
    "resource": {
@@ -19985,7 +19985,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2747
+    "mark": 0.2755
    },
    "takedowns_pm": 2.244,
    "resource": {
@@ -20229,7 +20229,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3303
+    "mark": 0.3299
    },
    "takedowns_pm": 2.161,
    "resource": {
@@ -20468,7 +20468,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9256
+    "mark": 0.9259
    },
    "takedowns_pm": 1.876,
    "resource": {
@@ -20712,7 +20712,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2995
+    "mark": 0.3003
    },
    "takedowns_pm": 1.831,
    "resource": {
@@ -20954,7 +20954,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.888
+    "mark": 0.8862
    },
    "takedowns_pm": 2.105,
    "resource": {
@@ -21208,7 +21208,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9294
+    "mark": 0.9297
    },
    "takedowns_pm": 1.8,
    "resource": {
@@ -21480,7 +21480,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.327
+    "mark": 0.326
    },
    "takedowns_pm": 1.995,
    "resource": {
@@ -21723,7 +21723,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.311
+    "mark": 0.3142
    },
    "takedowns_pm": 2.376,
    "resource": {
@@ -21949,7 +21949,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2586
+    "mark": 0.2597
    },
    "takedowns_pm": 1.971,
    "resource": {
@@ -22238,7 +22238,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.927
+    "mark": 0.93
    },
    "takedowns_pm": 1.896,
    "resource": {
@@ -22500,7 +22500,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.4695
+    "mark": 0.4694
    },
    "takedowns_pm": 2.198,
    "resource": {
@@ -22743,7 +22743,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9432
+    "mark": 0.9424
    },
    "takedowns_pm": 1.8,
    "resource": {
@@ -23066,7 +23066,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2873
+    "mark": 0.2943
    },
    "takedowns_pm": 2.42,
    "resource": {
@@ -23294,7 +23294,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8206
+    "mark": 0.8196
    },
    "takedowns_pm": 1.92,
    "resource": {
@@ -23528,7 +23528,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9384
+    "mark": 0.9386
    },
    "takedowns_pm": 2.0,
    "resource": {
@@ -23780,7 +23780,7 @@
     "ad_per_level": 2.5,
     "attack_speed": 0.625,
     "attack_speed_per_level": 0.035,
-    "attack_speed_ratio": 0.67,
+    "attack_speed_ratio": 0.7,
     "attack_range": 550.0,
     "attack_windup": 0.2,
     "attack_windup_mod": 1.0,
@@ -23797,7 +23797,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8786
+    "mark": 0.8817
    },
    "takedowns_pm": 1.769,
    "resource": {
@@ -23886,7 +23886,8 @@
        "calc": "PassiveBonusDamageCalc",
        "scaling": {
         "const": 170.0,
-        "ap": 0.6
+        "ap": 0.6,
+        "bonus_ad": 0.3
        },
        "target": "flat",
        "per_second": false,
@@ -23908,7 +23909,7 @@
      "cast_time": 0.25,
      "cc": {
       "type": "root",
-      "duration": 2.25
+      "duration": 2.35
      },
      "cost": 80.0,
      "targeting": "Direction",
@@ -24027,7 +24028,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.6633
+    "mark": 0.664
    },
    "takedowns_pm": 1.955,
    "resource": {
@@ -24274,7 +24275,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.7998
+    "mark": 0.8082
    },
    "takedowns_pm": 2.022,
    "resource": {
@@ -24491,11 +24492,11 @@
     "hp_regen": 1.4,
     "hp_regen_per_level": 0.15,
     "armor": 36.0,
-    "armor_per_level": 4.2,
+    "armor_per_level": 4.6,
     "mr": 32.0,
-    "mr_per_level": 1.55,
+    "mr_per_level": 2.05,
     "ad": 62.0,
-    "ad_per_level": 2.6,
+    "ad_per_level": 3.0,
     "attack_speed": 0.721,
     "attack_speed_per_level": 0.027000000000000003,
     "attack_speed_ratio": 0.721,
@@ -24515,7 +24516,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9307
+    "mark": 0.929
    },
    "takedowns_pm": 1.67,
    "resource": {
@@ -24705,7 +24706,7 @@
        "type": "physical",
        "calc": "TotalDamageNoCrit",
        "scaling": {
-        "const": 127.44,
+        "const": 135.6,
         "bonus_ad": 1.2
        },
        "target": "flat",
@@ -24763,7 +24764,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.8166
+    "mark": 0.8159
    },
    "takedowns_pm": 2.218,
    "resource": {
@@ -25028,7 +25029,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8494
+    "mark": 0.8504
    },
    "takedowns_pm": 1.856,
    "resource": {
@@ -25255,7 +25256,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3003
+    "mark": 0.3026
    },
    "takedowns_pm": 2.266,
    "resource": {
@@ -25526,7 +25527,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9405
+    "mark": 0.9372
    },
    "takedowns_pm": 1.78,
    "resource": {
@@ -25770,7 +25771,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9577
+    "mark": 0.9579
    },
    "takedowns_pm": 1.864,
    "resource": {
@@ -26059,7 +26060,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9473
+    "mark": 0.9484
    },
    "takedowns_pm": 1.853,
    "resource": {
@@ -26387,7 +26388,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.9091
+    "mark": 0.91
    },
    "takedowns_pm": 1.744,
    "resource": {
@@ -26614,7 +26615,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.9557
+    "mark": 0.9561
    },
    "takedowns_pm": 1.851,
    "resource": {
@@ -26894,7 +26895,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.417
+    "mark": 0.4179
    },
    "takedowns_pm": 1.872,
    "resource": {
@@ -27083,7 +27084,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9167
+    "mark": 0.9171
    },
    "takedowns_pm": 2.127,
    "resource": {
@@ -27277,7 +27278,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9126
+    "mark": 0.9136
    },
    "takedowns_pm": 1.874,
    "resource": {
@@ -27495,7 +27496,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9244
+    "mark": 0.9218
    },
    "takedowns_pm": 1.875,
    "resource": {
@@ -27710,7 +27711,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9573
+    "mark": 0.9572
    },
    "takedowns_pm": 2.235,
    "resource": {
@@ -27938,7 +27939,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.408
+    "mark": 0.409
    },
    "takedowns_pm": 2.105,
    "resource": {
@@ -28203,7 +28204,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9444
+    "mark": 0.9433
    },
    "takedowns_pm": 1.869,
    "resource": {
@@ -28460,7 +28461,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.9203
+    "mark": 0.9208
    },
    "takedowns_pm": 1.697,
    "resource": {
@@ -28723,7 +28724,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9541
+    "mark": 0.9524
    },
    "takedowns_pm": 1.846,
    "resource": {
@@ -29004,7 +29005,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8951
+    "mark": 0.8945
    },
    "takedowns_pm": 1.979,
    "resource": {
@@ -29204,7 +29205,7 @@
        "calc": "DamagePerSecond",
        "scaling": {
         "const": 280.0,
-        "ap": 0.4
+        "ap": 0.48
        },
        "target": "flat",
        "per_second": true,
@@ -29259,7 +29260,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3917
+    "mark": 0.3929
    },
    "takedowns_pm": 1.91,
    "resource": {
@@ -29303,7 +29304,7 @@
        "calc": "QDamageCalc",
        "scaling": {
         "const": 310.0,
-        "ap": 1.1,
+        "ap": 1.2,
         "bonus_mana": 0.04
        },
        "target": "flat",
@@ -29381,7 +29382,7 @@
        "calc": "EDamageCalc",
        "scaling": {
         "const": 180.0,
-        "ap": 0.5,
+        "ap": 0.6,
         "bonus_mana": 0.02
        },
        "target": "flat",
@@ -29460,7 +29461,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8924
+    "mark": 0.8925
    },
    "takedowns_pm": 1.922,
    "resource": {
@@ -29724,7 +29725,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9347
+    "mark": 0.9353
    },
    "takedowns_pm": 1.895,
    "resource": {
@@ -30002,7 +30003,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2469
+    "mark": 0.2474
    },
    "takedowns_pm": 2.318,
    "resource": {
@@ -30293,7 +30294,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2918
+    "mark": 0.2937
    },
    "takedowns_pm": 2.535,
    "resource": {
@@ -30527,7 +30528,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9654
+    "mark": 0.9656
    },
    "takedowns_pm": 1.831,
    "resource": {
@@ -30805,7 +30806,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8274
+    "mark": 0.827
    },
    "takedowns_pm": 1.864,
    "resource": {
@@ -30895,7 +30896,7 @@
        "type": "magic",
        "scaling": {
         "const": 51.0,
-        "ap": 0.108
+        "ap": 0.09
        },
        "target": "flat",
        "per_second": true,
@@ -31094,7 +31095,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.949
+    "mark": 0.9509
    },
    "takedowns_pm": 2.246,
    "resource": {
@@ -31298,7 +31299,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9044
+    "mark": 0.9079
    },
    "takedowns_pm": 1.85,
    "resource": {
@@ -31617,7 +31618,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8497
+    "mark": 0.8499
    },
    "takedowns_pm": 2.055,
    "resource": {
@@ -31835,7 +31836,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9445
+    "mark": 0.945
    },
    "takedowns_pm": 1.959,
    "resource": {
@@ -32097,7 +32098,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.259
+    "mark": 0.2626
    },
    "takedowns_pm": 2.169,
    "resource": {
@@ -32295,7 +32296,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9308
+    "mark": 0.932
    },
    "takedowns_pm": 2.007,
    "resource": {
@@ -32594,7 +32595,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2642
+    "mark": 0.2635
    },
    "takedowns_pm": 2.024,
    "resource": {
@@ -32878,7 +32879,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2843
+    "mark": 0.2833
    },
    "takedowns_pm": 2.544,
    "resource": {
@@ -33152,7 +33153,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2487
+    "mark": 0.2502
    },
    "takedowns_pm": 2.388,
    "resource": {
@@ -33382,7 +33383,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8674
+    "mark": 0.8679
    },
    "takedowns_pm": 1.979,
    "resource": {
@@ -33664,7 +33665,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.95
+    "mark": 0.9507
    },
    "takedowns_pm": 1.925,
    "resource": {
@@ -33944,7 +33945,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2486
+    "mark": 0.2467
    },
    "takedowns_pm": 1.859,
    "resource": {
@@ -34191,7 +34192,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9501
+    "mark": 0.9511
    },
    "takedowns_pm": 1.887,
    "resource": {
@@ -34457,7 +34458,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3033
+    "mark": 0.3041
    },
    "takedowns_pm": 1.988,
    "resource": {
@@ -34671,7 +34672,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.9648
+    "mark": 0.9651
    },
    "takedowns_pm": 1.922,
    "resource": {
@@ -34954,7 +34955,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8971
+    "mark": 0.8997
    },
    "takedowns_pm": 2.431,
    "resource": {
@@ -35180,7 +35181,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3514
+    "mark": 0.3517
    },
    "takedowns_pm": 1.853,
    "resource": {
@@ -35410,7 +35411,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9213
+    "mark": 0.9245
    },
    "takedowns_pm": 2.168,
    "resource": {
@@ -35680,7 +35681,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3169
+    "mark": 0.3173
    },
    "takedowns_pm": 1.754,
    "resource": {
@@ -35919,7 +35920,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.789
+    "mark": 0.7895
    },
    "takedowns_pm": 2.083,
    "resource": {
@@ -36151,7 +36152,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8879
+    "mark": 0.8888
    },
    "takedowns_pm": 1.803,
    "resource": {
@@ -36343,7 +36344,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2677
+    "mark": 0.2668
    },
    "takedowns_pm": 1.877,
    "resource": {
@@ -36584,7 +36585,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2447
+    "mark": 0.2467
    },
    "takedowns_pm": 2.002,
    "resource": {
@@ -36845,7 +36846,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9727
+    "mark": 0.9729
    },
    "takedowns_pm": 1.894,
    "resource": {
@@ -37120,7 +37121,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8975
+    "mark": 0.8987
    },
    "takedowns_pm": 1.715,
    "resource": {
@@ -37389,7 +37390,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2678
+    "mark": 0.2714
    },
    "takedowns_pm": 1.905,
    "resource": {
@@ -37657,7 +37658,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2272
+    "mark": 0.2276
    },
    "takedowns_pm": 1.722,
    "resource": {
@@ -37701,8 +37702,8 @@
        "type": "physical",
        "calc": "ADRatioBonus",
        "scaling": {
-        "const": 114.9425,
-        "bonus_ad": 1.15,
+        "const": 124.9375,
+        "bonus_ad": 1.25,
         "ap": 0.5
        },
        "target": "flat",
@@ -37903,7 +37904,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3503
+    "mark": 0.3511
    },
    "takedowns_pm": 1.826,
    "resource": {
@@ -38113,7 +38114,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.314
+    "mark": 0.3145
    },
    "takedowns_pm": 1.929,
    "resource": {
@@ -38373,7 +38374,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.7097
+    "mark": 0.7123
    },
    "takedowns_pm": 2.04,
    "resource": {
@@ -38602,7 +38603,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9388
+    "mark": 0.941
    },
    "takedowns_pm": 1.771,
    "resource": {
@@ -38826,7 +38827,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9581
+    "mark": 0.9584
    },
    "takedowns_pm": 1.693,
    "resource": {
@@ -39111,7 +39112,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2248
+    "mark": 0.2246
    },
    "takedowns_pm": 2.116,
    "resource": {
@@ -39351,7 +39352,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.7425
+    "mark": 0.7444
    },
    "takedowns_pm": 1.829,
    "resource": {
@@ -39912,7 +39913,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.93
+    "mark": 0.9311
    },
    "takedowns_pm": 1.788,
    "resource": {
@@ -40160,7 +40161,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9502
+    "mark": 0.9503
    },
    "takedowns_pm": 1.911,
    "resource": {
@@ -40374,7 +40375,7 @@
     "mr": 33.0,
     "mr_per_level": 1.1,
     "ad": 60.0,
-    "ad_per_level": 3.5,
+    "ad_per_level": 3.0,
     "attack_speed": 0.658,
     "attack_speed_per_level": 0.039,
     "attack_speed_ratio": 0.658,
@@ -40394,7 +40395,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2414
+    "mark": 0.242
    },
    "takedowns_pm": 1.94,
    "resource": {
@@ -40632,7 +40633,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2769
+    "mark": 0.2774
    },
    "takedowns_pm": 1.99,
    "resource": {
@@ -40880,7 +40881,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9477
+    "mark": 0.9482
    },
    "takedowns_pm": 1.846,
    "resource": {
@@ -41168,7 +41169,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9312
+    "mark": 0.9314
    },
    "takedowns_pm": 1.74,
    "resource": {
@@ -41403,7 +41404,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.954
+    "mark": 0.9542
    },
    "takedowns_pm": 1.763,
    "resource": {
@@ -41685,7 +41686,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8773
+    "mark": 0.8755
    },
    "takedowns_pm": 1.788,
    "resource": {
@@ -41963,7 +41964,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2253
+    "mark": 0.2265
    },
    "takedowns_pm": 2.008,
    "resource": {
@@ -42254,7 +42255,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2153
+    "mark": 0.217
    },
    "takedowns_pm": 2.398,
    "resource": {
@@ -42479,7 +42480,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9528
+    "mark": 0.9556
    },
    "takedowns_pm": 1.812,
    "resource": {
@@ -42777,7 +42778,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9349
+    "mark": 0.9346
    },
    "takedowns_pm": 1.833,
    "resource": {
@@ -43037,7 +43038,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.9483
+    "mark": 0.9488
    },
    "takedowns_pm": 1.816,
    "resource": {
@@ -43285,7 +43286,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2787
+    "mark": 0.2801
    },
    "takedowns_pm": 1.98,
    "resource": {
@@ -43551,13 +43552,13 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2913
+    "mark": 0.2967
    },
    "takedowns_pm": 1.96,
    "resource": {
     "kind": "mana",
-    "pool": 480.0,
-    "pool_per_level": 23.5,
+    "pool": 420.0,
+    "pool_per_level": 40.0,
     "regen": 1.6,
     "regen_per_level": 0.16
    },
@@ -43635,7 +43636,7 @@
        "type": "magic",
        "calc": "TotalDamage",
        "scaling": {
-        "const": 210.0,
+        "const": 250.0,
         "ap": 0.5
        },
        "target": "flat",
@@ -43810,7 +43811,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2887
+    "mark": 0.2892
    },
    "takedowns_pm": 1.997,
    "resource": {
@@ -44000,7 +44001,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.603
+    "mark": 0.6042
    },
    "takedowns_pm": 1.898,
    "resource": {
@@ -44243,7 +44244,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3245
+    "mark": 0.3247
    },
    "takedowns_pm": 1.864,
    "resource": {
