@@ -461,8 +461,12 @@ SPEC = {
            "note": "the next attack within 10 s of an ability cast is empowered, with no cooldown (the game file names "
                    "that 10 s window Cooldown; wiki and client text: 'your next basic attack within 10 seconds'); the "
                    "area grows 0.5% per armor (game files AOEScalePercentPerArmor, read as its radius)"},
-    3088: {"spell_bind": "any", "effects": {"trig_on": ATTACK, "trig_cd": 5, "trig_type": MAGIC, "trig_": calc("Calc_Damage")},
-           "note": "a marked enemy attacked about every 5 s; the cooldown refund isn't modeled"},
+    3088: {"spell_bind": "any", "effects": {"crimson_mark": dv("Debuff_Duration"), "crimson_refund": lvl("{8a7e6cfb}"),  # Calc_Cooldown_Refund (hashed name)
+                                            "crimson_": calc("Calc_Damage")},
+           "note": "the upgraded ability marks enemies it damages; your next basic attack on-hit on a marked enemy (or an "
+                   "ability's on-hit through Ethereal Weapon, Nico in game) consumes it for its damage and cuts the upgraded "
+                   "ability's current cooldown by that share of its total (wiki); the hit that marks doesn't consume its own "
+                   "mark (assumed)"},
     3036: {"stats": {"mana": 250},
            "effects": {"trig_on": ABILITY, "trig_every": 2, "trig_per_target": 1, "trig_cd": dv("ManaGainCD"),
                        "trig_type": MAGIC, "trig_max_mana": 0.1},
