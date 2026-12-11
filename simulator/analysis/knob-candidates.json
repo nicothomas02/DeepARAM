@@ -12,6 +12,10 @@
     {"id": "aim-most", "set": ["aim_most=1"], "since": "2026-12-11",
      "why": "Line and area skillshots aim where they hit the most enemies, as players line up two (Ahri's Q return is 30.8% of her real damage vs 16% in the sim; piercing lines hit under one champion per cast in 5v5 replays)."},
     {"id": "aim-most-three-enemies", "set": ["aim_most=1", "team_size=3"], "since": "2026-12-11",
-     "why": "aim_most only matters with more than one enemy, so it is tried with the 3-enemy fight too."}
+     "why": "aim_most only matters with more than one enemy, so it is tried with the 3-enemy fight too."},
+    {"id": "three-enemies-half-damage", "set": ["team_size=3", "enemy_damage_scale=0.5"], "since": "2026-12-11",
+     "why": "until_death_damage_scale 5.2 was tuned for one enemy; three enemies at that scale cut a champion's life from about 27-34 s to 11-12 s (Jinx, Malphite, Veigar). Half the enemy damage gives 15-17 s."},
+    {"id": "three-enemies-third-damage", "set": ["team_size=3", "enemy_damage_scale=0.35"], "since": "2026-12-11",
+     "why": "As above with about a third of the enemy damage (each of three enemies hitting like a third of one): 18-20 s lives."}
   ]
 }
