@@ -34,6 +34,8 @@ export type ItemRow = Rated & {
   augment?: number;
   /** Starting items: a boot start from the archived lobbies (data/estimates/boot_starts.json), not from the stats feed. */
   estimated?: boolean;
+  /** Starting items: a start missing from this patch's list, with the numbers of the earlier patch it is from. */
+  earlier?: string;
   /** The share of the row's players an augment made buy it, and the win-rate points they carry (estimated,
    *  data/estimates/augment_free.py). DeepScore ranks the row without them; its shown numbers stay the real ones. */
   augmentFree?: { share: number; points: number };

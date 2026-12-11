@@ -292,16 +292,24 @@ def pooled_table(live, name, cid, key=None, drift=None):
     return ah.pool(hist, drift=drift) if hist else {}
 
 
+class StartHistory(list):
+    """start_history's tables, plus each table's patch and its rows' item lists and pick rates (`rows`: per table,
+    {cid: {key: (ids, pick rate)}}), for the starts that left 101's top list (pool_starts)."""
+    def __init__(self):
+        super().__init__()
+        self.patches, self.rows = [], []
+
+
 def start_history(live):
     """Each earlier patch's starting items per champion from the saved 101 snapshots (data/cn/history/builds), as
     {cid: {key: [games, wins]}} with games = the champion's AramHex games that patch x the start's pick rate."""
-    out = []
+    out = StartHistory()
     for p in ah.earlier(live):
         path = os.path.join(HIST, "builds", p + ".json")
         heroes = ah.load(p, "heroes") or {}
         if not os.path.exists(path) or not heroes:
             break
-        t = {}
+        t, meta = {}, {}
         for cid, c in read_json(path).get("champions", {}).items():
             g_all = (heroes.get(cid) or [0])[0]
             rows = {}
@@ -309,8 +317,11 @@ def start_history(live):
                 g = int(round(g_all * pick))
                 if g > 0 and wr is not None:
                     rows[start_key(ids)] = [g, int(round(g * wr))]
+                    meta.setdefault(cid, {})[start_key(ids)] = (ids, pick)
             t[cid] = rows
         out.append(t)
+        out.patches.append(p)
+        out.rows.append(meta)
     return out
 
 
@@ -415,6 +426,7 @@ def pool_starts(rows, g_all, cid, hist):
     """Starting items with real games (g_all x pick rate) and, where earlier patches agree, pooled like the other
     lists (common.pool), so a rarely bought start with a steady lead keeps it under the bound rule (Nico 2026-11-24:
     unify the rule while keeping rare starters; analysis/scoring/starters_pool.py)."""
+    rows[:] = [r for r in rows if not r.get("earlier")]
     live = {}
     for r in rows:
         g = int(round(g_all * r["pick_rate"]))
@@ -429,6 +441,20 @@ def pool_starts(rows, g_all, cid, hist):
         p = pooled.get(start_key(r["items"]))
         if p and p[2] > 1:
             r["pooled"] = {"win_rate": p[0], "games": p[1], "patches": p[2]}
+    # Starts that left 101's top list (it lists about five per champion and patch; Nico 2026-12-11, Zeri: "bf sword is
+    # only basic item with data for her. Can we add more?"): the newest earlier patch's row, its lead over that
+    # patch's listed starts moved onto this patch's, marked `earlier` (the page lists them, never as the default).
+    mean = lambda t: sum(w for _, w in t.values()) / max(1, sum(g for g, _ in t.values()))
+    now = mean(live)
+    for age, t in enumerate(hist):
+        old = t.get(cid) or {}
+        meta = (getattr(hist, "rows", None) or [{}] * len(hist))[age].get(cid, {})
+        for k, (g, w) in old.items():
+            if k in live or k not in meta or any(start_key(r["items"]) == k for r in rows):
+                continue
+            ids, pick = meta[k]
+            rows.append({"items": ids, "pick_rate": pick, "win_rate": round(now + w / g - mean(old), 4), "games": g,
+                         "earlier": hist.patches[age]})
 
 
 def merge_builds(check, live, carry=False):
@@ -508,7 +534,7 @@ def merge_builds(check, live, carry=False):
         it = b.setdefault("items", {})
         if it.get("starting"):
             pool_starts(it["starting"], g_all, cid, starts_hist)
-            by_aug = mark_augment_starts(it["starting"], {r["id"]: r for r in (b.get("augments") or {}).get("all", []) if "games" in r}, a_starts)
+            by_aug = mark_augment_starts([r for r in it["starting"] if not r.get("earlier")], {r["id"]: r for r in (b.get("augments") or {}).get("all", []) if "games" in r}, a_starts)
             it.pop("augment_starts", None)
             if by_aug:
                 b["augment_starts"] = by_aug
@@ -596,7 +622,7 @@ def merge_first_days(check, live):
             continue
         pool_starts(it["starting"], g_all, cid, starts_hist)
         augs = {r["id"]: {"games": int(round(g_all * (r.get("pick_rate") or 0)))} for r in (b.get("augments") or {}).get("all", [])}
-        by_aug = mark_augment_starts(it["starting"], augs, a_starts)
+        by_aug = mark_augment_starts([r for r in it["starting"] if not r.get("earlier")], augs, a_starts)
         it.pop("augment_starts", None)
         if by_aug:
             b["augment_starts"] = by_aug
