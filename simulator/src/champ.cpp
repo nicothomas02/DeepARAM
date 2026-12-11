@@ -684,6 +684,7 @@ const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
         {"enemy_spread", "how spread out the enemy team stands, game units"},
         {"r_ready_chance", "chance your ultimate is up when the fight starts"},
         {"ready_from_cooldown", "1: item actives and item and augment cooldowns are up at a fight's start as often as in real games (by cooldown length); 0: always"},
+        {"lifeline_ready_from_cooldown", "1: lifelines (Sterak's, Maw, Shieldbow...) are up at a fight's start as often as their cooldown (after item haste) is back in real games; 0: every fight"},
         {"r_ready_from_cooldown", "1: your ultimate is up at a fight's start as often as in real games (by its cooldown, at most r_ready_chance); 0: r_ready_chance of the time"},
         {"mark", "Mark (summoner spell): taken by this share of the champion's players who take it in real games, thrown on its cooldown for true damage"},
         {"ally_damage", "allies' damage on the enemies in your fight (share of the reference allies', ally_reference); an enemy they finish within 3 s of your hit is your takedown (assist)"},
@@ -1307,6 +1308,7 @@ Scenario Library::scenarioFor(const ChampionKit& c) const {
     set("r_ready_chance", sc.rReadyChance);
     set("ready_from_cooldown", sc.readyFromCooldown);
     set("r_ready_from_cooldown", sc.rReadyFromCooldown);
+    set("lifeline_ready_from_cooldown", sc.lifelineReadyFromCooldown);
     set("ally_damage", sc.allyDamage);
     set("mark", sc.mark);
     set("retarget_delay", sc.retargetDelay);
@@ -1491,6 +1493,7 @@ struct Proc {
     const Bag* fx = nullptr;
     double readyAt = 0;
     int counter = 0;
+    bool item = false;  // an item's (Item Haste shortens its cooldown)
 };
 
 constexpr double kDanceTail = 4.0;  // seconds the replay keeps going after the fight-ending death
@@ -1620,10 +1623,13 @@ private:
     // armedAt: when an ability cast armed it (trig_cast_window); firedAt: when it last went off (an on-hit
     // empowered attack's bolts share it, trig_onhit_empower). charges: when each stored charge runs out
     // (trig_charges_max: casts store charges, each firing spends one).
-    struct Trig { const Bag* fx = nullptr; double readyAt = 0, taken = 0, armedAt = -1, firedAt = -1; int counter = 0, healCast = -1; std::map<int, double> perTarget; std::map<std::pair<int, int>, double> perCast; std::map<int, std::pair<int, double>> burn; std::vector<double> charges; };
+    struct Trig { const Bag* fx = nullptr; double readyAt = 0, taken = 0, armedAt = -1, firedAt = -1; int counter = 0, healCast = -1; std::map<int, double> perTarget; std::map<std::pair<int, int>, double> perCast; std::map<int, std::pair<int, double>> burn; std::vector<double> charges; bool item = false; };
     bool boltEmpower_ = false;
     int attackCastN_ = 0;  // basic attacks so far, for an ability cast every few attacks (castEveryAttacks)  // applying an on-hit empowered attack's effect to that attack's bolts: no gates
     std::vector<Trig> trigs_;
+    // Item Haste (Apex Inventor) shortens every item cooldown, passives as well as actives (wiki: Haste#Item haste and its
+    // item cooldown table: Spellblade, hydras, Eclipse, Unending Despair, Heartsteel, Luden's, spell shields...).
+    double itemCd(double cd) const { return cd * 100.0 / (100.0 + get(fx_, "item_haste")); }
     std::map<const Bag*, std::array<double, 2>> msBursts_;  // per effect {ends at, move speed}: short move speed from spent charges
     // Stacking buffs ("stack_" and "stack2_" keys): stats per stack, all lost when the stacks expire.
     struct Stack { const Bag* fx = nullptr; std::string p; int n = 0; double expire = -1, readyAt = 0, ap = 0, ad = 0, as = 0, ms = 0, crit = 0, armor = 0, mr = 0;
@@ -1718,6 +1724,7 @@ private:
     std::vector<ShieldUp> shields_;
     std::vector<const Bag*> lifelines_;
     bool lifelineUsed_ = false, flowUsed_ = false;
+    double lifelineReadyAt_ = 0;  // lifeline_ready_from_cooldown: when the lifeline is back in this fight
     double magicShare_ = 0.5;
     // Item passives (README.md, item effect keys; values from the item bin and the League wiki).
     std::vector<const Bag*> rampBags_;     // damage that ramps up over the first seconds in combat (Riftmaker, Liandry's)
@@ -1952,15 +1959,21 @@ private:
 
     // Stacks an item gains with time (timed_every seconds each, up to timed_max) between the game minute it starts
     // stacking (timed_from_minute, real games) and the minute a typical player reaches this fight's level.
+    // A Mana Charge (timed_hasted) is an item cooldown, so item haste speeds it up (the wiki's item haste table: 8 s).
     double timedStacks(const Bag& f) const {
         if (get(f, "timed_max") <= 0 || get(f, "timed_every") <= 0) return 0;
-        return std::clamp(std::floor((rules_.minuteAt(sc_.level) - get(f, "timed_from_minute")) * 60.0 / get(f, "timed_every") + 1e-9),
+        const double every = get(f, "timed_every") * (get(f, "timed_hasted") > 0 ? 100.0 / (100.0 + buildItemHaste_) : 1.0);
+        return std::clamp(std::floor((rules_.minuteAt(sc_.level) - get(f, "timed_from_minute")) * 60.0 / every + 1e-9),
                           0.0, get(f, "timed_max"));
     }
+    double buildItemHaste_ = 0;  // the build's item haste, known before its effects are added up (timedStacks)
 
     void setupBuild(const Build& b) {
         Bag stats;
         std::vector<const Effect*> effects;
+        buildItemHaste_ = 0;
+        for (const auto& id : b.items) buildItemHaste_ += get(lib_.items.at(id).effects, "item_haste");
+        for (const auto& id : b.augments) buildItemHaste_ += get(lib_.augments.at(id).effects, "item_haste");
         for (const auto& id : b.items) {
             const Effect* e = &lib_.items.at(id);
             // A Tear item whose Mana Charge is full by this fight's minute has transformed (Manamune -> Muramana).
@@ -2070,8 +2083,8 @@ private:
                 const double power = get(f, "spellblade_base_ad") * 3 + get(f, "spellblade_ap") * 3;
                 if (power > bestBlade) { bestBlade = power; spellblade_ = &f; }
             }
-            if (get(f, "proc_cd") > 0) abilityProcs_.push_back({&f});
-            if (get(f, "active_cd") > 0) actives_.push_back({&f});
+            if (get(f, "proc_cd") > 0) abilityProcs_.push_back({&f, 0, 0, isItem});
+            if (get(f, "active_cd") > 0) actives_.push_back({&f, 0, 0, isItem});
             if (get(f, "missile_cd") > 0) { hasMissile_ = true; missile_.fx = &f; }
             if (get(f, "kraken_every") > 0) { hasKraken_ = true; kraken_.fx = &f; }
             if (get(f, "storm_every") > 0) { hasStorm_ = true; storm_.fx = &f; }
@@ -2081,6 +2094,7 @@ private:
             if (get(f, "trig_on") > 0) {
                 Trig tr;
                 tr.fx = &f;
+                tr.item = isItem;
                 tr.readyAt = get(f, "trig_first");
                 trigs_.push_back(std::move(tr));
             }
@@ -2110,6 +2124,18 @@ private:
             stats["ap"] += n * get(f, "timed_ap");
             itemHp_ += n * get(f, "timed_hp");
         }
+        // Heartsteel's stacks (heartsteel_stack_hp: the share of its Health that stands in for the stacks a game gives):
+        // a stack per enemy each time its per-target cooldown is back. With item haste it is back for more fights
+        // (ready_from_cooldown's real fight gaps), so more stacks. ASSUMPTION: stacks grow with the share of fights it
+        // is back for; engaging more often to stack it isn't modeled.
+        if (sc_.readyFromCooldown > 0)
+            for (const Bag& f : bags_) {
+                const double cd = get(f, "heartsteel_cd"), stackHp = get(f, "heartsteel_stack_hp");
+                if (cd <= 0 || stackHp <= 0 || FX("item_haste") <= 0) continue;
+                const double extra = stackHp * (readyShare(itemCd(cd)) / std::max(1e-9, readyShare(cd)) - 1.0);
+                stats["hp"] += extra;
+                itemHp_ += extra;
+            }
         overhealCap_ = FX("overheal_shield");
         // Mad Scientist: each life rolls one of two forms, half the time each (its own draw, so other fights don't shift).
         if (FX("mad_scientist") > 0) {
@@ -2933,7 +2959,7 @@ private:
                 if (unseen && !unseenFresh && !c.aroundSelf && !c.targeted && len(me_ - lastSeen_) > c.area + rules_.hitbox) continue;
                 // Veil of Warding: a spell shield blocks one enemy ability every so often.
                 if (FX("spell_shield_cd") > 0 && now >= spellShieldAt_) {
-                    spellShieldAt_ = now + FX("spell_shield_cd");
+                    spellShieldAt_ = now + itemCd(FX("spell_shield_cd"));
                     continue;
                 }
                 double dmg = incomingDps_ * e.damageWeight * c.burst * acting * (now < e.shrinkUntil ? 1.0 - shrink_ : 1.0) * focus(now) * surge(now);
@@ -3325,7 +3351,7 @@ private:
             if (!resistBoosted_ && FX("resist_boost") > 0 && now >= engageAt_ + FXOR("resist_boost_after", 5)) boostResists();
             // Banshee's Veil / Edge of Night: champion damage restarts a used spell shield's timer.
             if ((dps > 0 || burst > 0) && FX("spell_shield_reset") > 0 && now < spellShieldAt_)
-                spellShieldAt_ = std::max(spellShieldAt_, now + FX("spell_shield_cd"));
+                spellShieldAt_ = std::max(spellShieldAt_, now + itemCd(FX("spell_shield_cd")));
             // Death's Dance: part of the damage taken is stored and comes in evenly over a few seconds.
             double bleed = 0;
             for (const auto& [end, rate] : delayed_) bleed += rate * std::clamp(end - (now - dt), 0.0, dt);
@@ -3839,7 +3865,7 @@ private:
         recordSelf(t_);
     }
     void lifeline(double now) {
-        if (lifelineUsed_ || lifelines_.empty()) return;
+        if (lifelineUsed_ || lifelines_.empty() || now < lifelineReadyAt_) return;
         double best = 0, dur = 0;
         for (const Bag* f : lifelines_) {
             if (myHp_ >= get(*f, "lifeline_threshold") * maxHp_) continue;
@@ -4701,7 +4727,7 @@ private:
         if (!first) return;
         for (auto& p : abilityProcs_) {
             if (t_ < p.readyAt || !e->alive) continue;
-            p.readyAt = t_ + get(*p.fx, "proc_cd");
+            p.readyAt = t_ + (p.item ? itemCd(get(*p.fx, "proc_cd")) : get(*p.fx, "proc_cd"));
             const double dmg = (get(*p.fx, "proc_flat") + get(*p.fx, "proc_ap") * ap_) * itemProcScale_;
             const int extra = static_cast<int>(get(*p.fx, "proc_targets", 1)) - 1;
             std::vector<Enemy*> others;
@@ -5434,7 +5460,7 @@ private:
         if (FX("sky_cd") > 0 && t_ >= e->skyAt) {
             sky = true;
             // Upgrade Sundered Sky shortens the per-target cooldown (sky_cd_cut: 10 s -> 5 s).
-            e->skyAt = t_ + std::max(0.5, FX("sky_cd") - FX("sky_cd_cut"));
+            e->skyAt = t_ + itemCd(std::max(0.5, FX("sky_cd") - FX("sky_cd_cut")));
             if (!crit) { crit = true; hitMult = 1.0 + FX("sky_crit") * (critMult - 1.0); }
         }
         if (barrageLeft_ > 0 && t_ <= barrageUntil_) {
@@ -5542,7 +5568,7 @@ private:
         }
         // Heartsteel: a charged attack per target, on its own per-target cooldown.
         if (FX("heartsteel_cd") > 0 && t_ >= e->heartsteelAt && e->alive) {
-            e->heartsteelAt = t_ + FX("heartsteel_cd");
+            e->heartsteelAt = t_ + itemCd(FX("heartsteel_cd"));
             deal(e, FX("heartsteel_flat") + FX("heartsteel_own_hp") * maxHp_, DamageType::Physical, SrcItems, false, FxHeartsteel);
         }
 
@@ -5604,7 +5630,7 @@ private:
             if (t_ >= flurryReady_) {
                 if (flurryUntil_ < t_) tempAs_ += FX("flurry_as");
                 flurryUntil_ = t_ + FX("flurry_duration");
-                flurryReady_ = t_ + FX("flurry_cd");
+                flurryReady_ = t_ + itemCd(FX("flurry_cd"));
             } else {
                 flurryReady_ -= crit ? FX("flurry_cdr_crit") : FX("flurry_cdr_hit");
             }
@@ -5629,13 +5655,13 @@ private:
     // Item passives on casting your ultimate: Experimental Hexplate's Overdrive, Fiendhunter Bolts' Opening Barrage.
     void itemUltimate() {
         if (FX("overdrive_as") > 0 && t_ >= overdriveReady_) {
-            overdriveReady_ = t_ + FX("overdrive_cd");
+            overdriveReady_ = t_ + itemCd(FX("overdrive_cd"));
             if (overdriveUntil_ < t_) tempAs_ += FX("overdrive_as");
             overdriveUntil_ = t_ + FX("overdrive_duration");
             updateAs();
         }
         if (FX("barrage_attacks") > 0 && t_ >= barrageReady_) {
-            barrageReady_ = t_ + FX("barrage_cd");
+            barrageReady_ = t_ + itemCd(FX("barrage_cd"));
             if (barrageLeft_ > 0) endBarrage();
             barrageLeft_ = static_cast<int>(FX("barrage_attacks"));
             barrageUntil_ = t_ + FXOR("barrage_duration", 8);
@@ -5650,7 +5676,7 @@ private:
         if (!hasEclipse_ || !e->alive || t_ < eclipse_.readyAt) return;
         const Bag& f = *eclipse_.fx;
         if (e->eclipseHitAt >= 0 && t_ - e->eclipseHitAt <= get(f, "maxhp_proc_window", 2) && instance != e->eclipseCast) {
-            eclipse_.readyAt = t_ + get(f, "maxhp_proc_cd");
+            eclipse_.readyAt = t_ + itemCd(get(f, "maxhp_proc_cd"));
             e->eclipseHitAt = -1;
             deal(e, get(f, "maxhp_proc") * e->maxHp, DamageType::Physical, SrcItems, false, FxEclipse);
             addShield((get(f, "proc_shield_flat") + get(f, "proc_shield_bonus_ad") * bonusAd_) *
@@ -5763,7 +5789,7 @@ private:
         const double bladeHeal = get(f, "spellblade_heal_ap") * ap_ + get(f, "spellblade_heal_bonus_hp") * bonusHp_;
         if (bladeHeal > 0) heal(bladeHeal * hsp_);
         spellbladeArmed_ = false;
-        spellbladeReady_ = t_ + get(f, "spellblade_cd");
+        spellbladeReady_ = t_ + itemCd(get(f, "spellblade_cd"));
         if (get(f, "spellblade_onhit") > 0) onHitAgain(e, get(f, "spellblade_onhit"));
     }
     void onHitAgain(Enemy* e, double eff, const Trig* from = nullptr) {
@@ -5930,10 +5956,14 @@ private:
         if (until <= auraClock_) return;
         const double dt = until - auraClock_;
         auraClock_ = until;
-        // Unending Despair: drains bonus Health from everyone in range on a short cooldown.
-        if (FX("drain_cd") > 0)
+        // Unending Despair: drains bonus Health from everyone in range on a short cooldown, and heals you for a
+        // multiple of what it drained (item bin HealMultiplier, 250%).
+        if (FX("drain_cd") > 0) {
+            double drained = 0;
             for (Enemy* e : near(me_, FX("drain_range")))
-                deal(e, FX("drain_bonus_hp") * bonusHp_ / FX("drain_cd") * dt, DamageType::Magic, SrcItems, false, FxDrain);
+                drained += deal(e, FX("drain_bonus_hp") * bonusHp_ / itemCd(FX("drain_cd")) * dt, DamageType::Magic, SrcItems, false, FxDrain);
+            if (drained > 0 && FX("drain_heal") > 0) heal(drained * FX("drain_heal"));
+        }
         tickPet(until);
         if (auraDps_ <= 0 && auraHits_.empty()) return;
         // Auras burn whoever stands close: item auras (Sunfire) reach 325, ability
@@ -6176,7 +6206,7 @@ private:
                 if (msToAs_ > 0) updateAs();
             }
         }
-        ready = t_ + get(f, "trig_cd");
+        ready = t_ + (tr.item ? itemCd(get(f, "trig_cd")) : get(f, "trig_cd"));
         tr.armedAt = -1;
         tr.firedAt = t_;
         return fireTrigEffect(tr, e, scale, shieldFor);
@@ -6265,7 +6295,7 @@ private:
             careShield(shield, std::max(shieldFor, get(f, "trig_shield_duration")), 'I', refresh);
         }
         if (inner > 0 && get(f, "trig_cd_cut_per_outer") > 0 && !boltEmpower_)  // each enemy on the outer edge shortens the cooldown
-            (e && get(f, "trig_per_target") > 0 ? tr.perTarget[e->uid] : tr.readyAt) = t_ + std::max(get(f, "trig_cd_min"), get(f, "trig_cd") * (1.0 - get(f, "trig_cd_cut_per_outer") * outer));
+            (e && get(f, "trig_per_target") > 0 ? tr.perTarget[e->uid] : tr.readyAt) = t_ + (tr.item ? itemCd(1.0) : 1.0) * std::max(get(f, "trig_cd_min"), get(f, "trig_cd") * (1.0 - get(f, "trig_cd_cut_per_outer") * outer));
         const double missingHeal = get(f, "trig_heal_missing") * (maxHp_ - myHp_) * (inner > 0 ? outer : 1);
         const double heal_ = (amountOf(f, "trig_heal_", nullptr) + missingHeal) * scale * hsp_ +
                              get(f, "trig_heal_dealt") * dealt * hsp_;  // Quantum Computing: a share of the damage it dealt
@@ -7268,9 +7298,10 @@ private:
         if (sc_.readyFromCooldown <= 0) return;
         const double itemHaste = 100.0 / (100.0 + FX("item_haste"));
         for (auto& p : actives_) p.readyAt = std::max(p.readyAt, startWait(get(*p.fx, "active_cd") * itemHaste));
-        for (auto& p : abilityProcs_) p.readyAt = std::max(p.readyAt, startWait(get(*p.fx, "proc_cd")));
-        for (auto& tr : trigs_) tr.readyAt = std::max(tr.readyAt, startWait(get(*tr.fx, "trig_cd")));
-        spellShieldAt_ = std::max(spellShieldAt_, startWait(FX("spell_shield_cd")));
+        // Item haste shortens item cooldowns between fights too, so they are back for more fights (Apex Inventor).
+        for (auto& p : abilityProcs_) p.readyAt = std::max(p.readyAt, startWait(p.item ? itemCd(get(*p.fx, "proc_cd")) : get(*p.fx, "proc_cd")));
+        for (auto& tr : trigs_) tr.readyAt = std::max(tr.readyAt, startWait(tr.item ? itemCd(get(*tr.fx, "trig_cd")) : get(*tr.fx, "trig_cd")));
+        spellShieldAt_ = std::max(spellShieldAt_, startWait(itemCd(FX("spell_shield_cd"))));
         danceReady_ = std::max(danceReady_, startWait(FX("dance_cd")));
         // Zhonya's Stasis: its 120 s cooldown (item haste counts) leaves it down in many fights (it was used in an earlier one).
         stasisReadyAt_ = std::max(stasisReadyAt_, startWait(FX("stasis_cd") * itemHaste));
@@ -7278,9 +7309,17 @@ private:
             Rng r(targetSeed_, 11);
             markReady_ = r.uniform() < readyShare(markCd()) ? 0.0 : r.uniform() * markCd();
         }
-        flurryReady_ = std::max(flurryReady_, startWait(FX("flurry_cd")));
-        overdriveReady_ = std::max(overdriveReady_, startWait(FX("overdrive_cd")));
-        barrageReady_ = std::max(barrageReady_, startWait(FX("barrage_cd")));
+        flurryReady_ = std::max(flurryReady_, startWait(itemCd(FX("flurry_cd"))));
+        overdriveReady_ = std::max(overdriveReady_, startWait(itemCd(FX("overdrive_cd"))));
+        barrageReady_ = std::max(barrageReady_, startWait(itemCd(FX("barrage_cd"))));
+        // Lifelines (lifeline_ready_from_cooldown, off by default): drawn last, so the draws above stay as they were.
+        // Lifelines share one cooldown (the shortest held). Zhonya's is above (main's ready_from_cooldown).
+        if (sc_.lifelineReadyFromCooldown > 0) {
+            double cd = 0;
+            for (const Bag* f : lifelines_)
+                if (get(*f, "lifeline_cd") > 0) cd = cd > 0 ? std::min(cd, get(*f, "lifeline_cd")) : get(*f, "lifeline_cd");
+            if (cd > 0) lifelineReadyAt_ = startWait(itemCd(cd));
+        }
     }
     void afterCast(size_t i) {
         const Ability& a = ch_.abilities[i];

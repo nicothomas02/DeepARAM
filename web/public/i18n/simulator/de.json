@@ -319,6 +319,8 @@
  "vs {n} champions": "gegen {n} Champions",
  "Show all": "Alle zeigen",
  "Show less": "Weniger zeigen",
+ "Simulate the fight": "Kampf simulieren",
+ "1: lifelines (Sterak's, Maw, Shieldbow...) are up at a fight's start as often as their cooldown (after item haste) is back in real games; 0: every fight": "1: Lebensretter (Sterak's, Maw, Shieldbow...) sind zu Kampfbeginn so oft bereit, wie ihre Abklingzeit (nach Gegenstandstempo) in echten Spielen zurück ist; 0: in jedem Kampf",
  "1: the true 5v5 fight has Mayhem's lane minion waves in it (they block skillshots, give life steal and kills); 0: no minions": "1: Der echte 5v5-Kampf hat Mayhems Vasallenwellen (sie blocken Skillshots, geben Lebensraub und Kills); 0: keine Vasallen",
  "5v5 minion waves: the share of each wave still standing when the fight starts is drawn between this and 1": "5v5-Vasallenwellen: Der Anteil jeder Welle, der zu Kampfbeginn noch steht, wird zwischen diesem Wert und 1 gezogen",
  "5v5 minion waves: a champion hits a minion in reach only while its champion target is this far past its attack reach": "5v5-Vasallenwellen: Ein Champion schlägt einen Vasallen in Reichweite nur, solange sein Champion-Ziel so weit außerhalb seiner Angriffsreichweite ist",

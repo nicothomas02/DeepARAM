@@ -319,6 +319,8 @@
  "vs {n} champions": "{n} şampiyona karşı",
  "Show all": "Tümünü göster",
  "Show less": "Daha az göster",
+ "Simulate the fight": "Savaşı simüle et",
+ "1: lifelines (Sterak's, Maw, Shieldbow...) are up at a fight's start as often as their cooldown (after item haste) is back in real games; 0: every fight": "1: can kurtaran eşyalar (Sterak's, Maw, Shieldbow...), bekleme süreleri (eşya hızlandırması sonrası) gerçek oyunlarda ne sıklıkla dönüyorsa çatışma başında o sıklıkla hazırdır; 0: her çatışmada",
  "1: the true 5v5 fight has Mayhem's lane minion waves in it (they block skillshots, give life steal and kills); 0: no minions": "1: gerçek 5v5 dövüşte Mayhem'in minyon dalgaları vardır (beceri atışlarını engeller, can çalma ve öldürme verir); 0: minyon yok",
  "5v5 minion waves: the share of each wave still standing when the fight starts is drawn between this and 1": "5v5 minyon dalgaları: dövüş başında ayakta kalan her dalganın payı bu değer ile 1 arasında seçilir",
  "5v5 minion waves: a champion hits a minion in reach only while its champion target is this far past its attack reach": "5v5 minyon dalgaları: şampiyon menzildeki minyona yalnızca şampiyon hedefi saldırı menzilinin bu kadar ötesindeyken vurur",

@@ -132,5 +132,7 @@
  "Teams like this won {p}%": "Böyle takımlar %{p} kazandı",
  "Teams like this won {p}% (± {r} points, 95% range) of {n} games": "Böyle takımlar {n} oyunun %{p} kadarını kazandı (± {r} puan, %95 aralık)",
  "From {n} whole teams in real games. Teams built like this won this often; that doesn't mean the shape is why. Shapes with fewer than {min} games are left out.": "Gerçek oyunlardaki {n} tam takımdan. Böyle kurulan takımlar bu sıklıkla kazandı; bu, sebebin yapı olduğu anlamına gelmez. {min} oyundan az olan yapılar gösterilmez.",
- "Each augment's DeepScore compares it with the others of its rarity.": "Her güçlendirmenin DeepScore'u onu aynı nadirlikteki diğerleriyle karşılaştırır."
+ "Each augment's DeepScore compares it with the others of its rarity.": "Her güçlendirmenin DeepScore'u onu aynı nadirlikteki diğerleriyle karşılaştırır.",
+ "Augment items": "Güçlendirme eşyaları",
+ "More": "Daha Fazla"
 }

@@ -319,6 +319,8 @@
  "vs {n} champions": "przeciw {n} bohaterom",
  "Show all": "Pokaż wszystko",
  "Show less": "Pokaż mniej",
+ "Simulate the fight": "Symuluj walkę",
+ "1: lifelines (Sterak's, Maw, Shieldbow...) are up at a fight's start as often as their cooldown (after item haste) is back in real games; 0: every fight": "1: ratunkowe tarcze (Sterak's, Maw, Shieldbow...) są gotowe na początku walki tak często, jak ich czas odnowienia (po przyspieszeniu przedmiotów) wraca w prawdziwych grach; 0: w każdej walce",
  "1: the true 5v5 fight has Mayhem's lane minion waves in it (they block skillshots, give life steal and kills); 0: no minions": "1: prawdziwa walka 5v5 ma fale stworów Mayhem (blokują umiejętności liniowe, dają kradzież życia i zabójstwa); 0: bez stworów",
  "5v5 minion waves: the share of each wave still standing when the fight starts is drawn between this and 1": "Fale stworów 5v5: część każdej fali, która stoi na początku walki, jest losowana między tą wartością a 1",
  "5v5 minion waves: a champion hits a minion in reach only while its champion target is this far past its attack reach": "Fale stworów 5v5: bohater bije stwora w zasięgu tylko, gdy jego cel-bohater jest tak daleko poza zasięgiem ataku",
