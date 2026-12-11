@@ -7659,6 +7659,7 @@ bool Fight::step() {
             if (!tr.charges.empty() && tr.charges.back() >= t_) chargeAs += get(*tr.fx, "trig_charge_as");
         if (chargeAs > 0) { tempAs_ += chargeAs; updateAs(); }
         const double start = t_, wu = ticked(t_, windupTime());
+        const int attackUid = P().uid;  // the attack is aimed at this enemy, not whoever is focused when it lands
         if (stealthVeil_ && stealthVeil_->breaksAtStart) breakStealth(t_);  // attacking breaks stealth (wiki: at the
         busyUntil_ = t_ + wu;                                                // wind-up's start or end, per ability)
         t_ += wu;
@@ -7668,7 +7669,8 @@ bool Fight::step() {
         // The attack windows a ranged champion spends repositioning, and a caster at spell range, instead.
         if (attackRate_ < 1.0) nextAttack_ += (1.0 / attackRate_ - 1.0) / attackSpeed_;
         if (rangedGap_ > 0) nextAttack_ += rangedGap_;
-        if (!hasPrimary() || !canTarget(P(), t_)) return true;  // the target fell, or went untargetable, during the wind-up
+        // The target fell (another enemy is focused now), or went untargetable, during the wind-up: the attack is lost.
+        if (!hasPrimary() || P().uid != attackUid || !canTarget(P(), t_)) return true;
         if (stealthVeil_ && !stealthVeil_->breaksAtStart) breakStealth(t_);
         basicAttack(wu);
         // A teammate's on-hit buff or empowered attacks (5v5: Ardent Censer, Nami E).
