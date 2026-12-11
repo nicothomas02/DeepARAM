@@ -294,11 +294,12 @@ describe("augment rushes only to items the champion's own players build (ownAugm
 
   it("is a switch", async () => {
     // pairFdr off too: Double Time -> Tear's early pull (z 2.5) no longer passes the false-discovery bar on its own
-    E.RULES.ownAugmentRush.on = false; E.RULES.pairFdr.on = false;
+    // (the real-games gate, which can undo a rush its own way, is tested on its own: augmentRealGate)
+    E.RULES.ownAugmentRush.on = false; E.RULES.pairFdr.on = false; E.RULES.augmentRealGate.on = false;
     try {
       expect((await path("Ornn", ["Double Time"])).out.why.join(" ")).toContain("Double Time: players who take it rush this");
     } finally {
-      E.RULES.ownAugmentRush.on = true; E.RULES.pairFdr.on = true;
+      E.RULES.ownAugmentRush.on = true; E.RULES.pairFdr.on = true; E.RULES.augmentRealGate.on = true;
     }
   }, 120_000);
 });

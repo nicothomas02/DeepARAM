@@ -29,7 +29,7 @@ IDS = json.load(open("web/src/data/champion-ids.json"))
 MIN_PICK = 0.02
 # Nico 2026-12-05 ("Maybe move floor lower", Leona's Abyssal Mask at 1.0%, +2.6 +/- 1.1 over Sunfire): 1% to 2% picks
 # qualify too when their real lead is beyond noise (lower bound above zero, z >= 1.96); the simulator gates still apply.
-LOW_PICK = 0.01
+LOW_PICK = 0.02  # Nico 2026-12-11 card: 2% floor for every swap (min_pick_sweep.py); was 0.01 (2026-12-05)
 def pick(champ, i):
     try:
         rows = json.load(open(f"data/cn/builds/{IDS[champ]}.json"))["items"].get("other") or []

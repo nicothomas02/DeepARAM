@@ -331,8 +331,16 @@ test("champion build tabs: one build per tab and From other styles", async ({ pa
 });
 
 test("champion build tabs: DeepBuild | Popular toggle where the paths differ", async ({ page }) => {
-  await page.goto("/champions/Thresh");
+  // the first of a few champions whose card core has a play-rate swap on today's data (Thresh's Abyssal Mask left the
+  // card with the 2% swap floor, Nico's card 2026-12-11), so the test follows the data instead of one champion
   const toggle = page.locator("[role=tabpanel]:visible > .cp-path-toggle");
+  let champ = "";
+  for (const c of ["Jinx", "Caitlyn", "Jhin", "Sivir", "Tristana"]) {
+    await page.goto(`/champions/${c}`);
+    await expect(page.locator("[role=tabpanel]:visible").first()).toBeVisible();
+    if ((await toggle.count()) === 1) { champ = c; break; }
+  }
+  expect(champ, "a champion with a DeepBuild | Popular toggle").not.toBe("");
   await expect(toggle).toHaveCount(1);
   const deep = toggle.getByRole("button", { name: "DeepBuild" });
   const popular = toggle.getByRole("button", { name: "Popular" });
@@ -343,7 +351,7 @@ test("champion build tabs: DeepBuild | Popular toggle where the paths differ", a
   await expect(popular).toHaveAttribute("aria-pressed", "true");
   await expect.poll(path).not.toEqual(deepPath);
   await expect(page).toHaveURL(/build=popular/);
-  await page.goto("/champions/Thresh?build=popular");
+  await page.goto(`/champions/${champ}?build=popular`);
   await expect(page.locator("[role=tabpanel]:visible > .cp-path-toggle").getByRole("button", { name: "Popular" })).toHaveAttribute("aria-pressed", "true");
 });
 
