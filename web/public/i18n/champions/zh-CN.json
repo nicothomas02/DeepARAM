@@ -508,7 +508,7 @@
  "{1}'s slow widens the move speed gap {2} turns into damage.": "{1}的减速拉大{2}转化为伤害的移速差。",
  "{1}'s stronger heals and shields feed {2}, which scales with them.": "{1}更强的治疗和护盾强化{2}，后者随之成长。",
  "{1}'s summoner spell haste brings {2}'s summoner spell back sooner.": "{1}的召唤师技能急速让{2}的召唤师技能更快冷却完毕。",
- "Combo": "组合",
+ "Hybrid": "混合",
  "Only": "仅",
  "Built around": "核心",
  "Average with only this augment of the pair": "只有这对中的这个强化时的平均",
@@ -541,5 +541,9 @@
  "Allied tanks": "友方坦克",
  "Allied supports": "友方辅助",
  "Allied mages": "友方法师",
- "{n}×+ as likely": "可能性为 {n}×+"
+ "{n}×+ as likely": "可能性为 {n}×+",
+ "New augment: no games with it on this champion yet, so its DeepScore is projected.": "新海克斯强化：该英雄尚无使用它的对局，因此其 DeepScore 为预测值。",
+ "New augment: no games with it on this champion yet, and no projection.": "新海克斯强化：该英雄尚无使用它的对局，也暂无预测值。",
+ "Relies on both augments": "需要同时拥有两个强化符文",
+ "Relies on one of these augments": "需要以下任一强化符文"
 }

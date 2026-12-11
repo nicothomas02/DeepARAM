@@ -121,7 +121,10 @@ describe("augment cross-champion prior", () => {
     expect(mu("a", 1)).toBeGreaterThan(0.02);
     expect(mu("a", 1)).toBeLessThan(0.03);
     expect(mu("b", 1)).toBeGreaterThan(mu("a", 1));
-    expect(mu("c", 1)).toBe(0);
+    // A champion with no games for it (a patch's new augment there) leans on every champion that has them.
+    expect(mu("c", 1)).toBeGreaterThan(mu("a", 1));
+    expect(mu("c", 1)).toBeLessThan(mu("b", 1));
+    expect(mu("c", 9)).toBe(0);
   });
   it("reduces to the shrunk lead with no prior and no penalty", () => {
     const list = [row(1, 0.55, 2000), row(2, 0.5, 2000), row(3, 0.47, 2000)];

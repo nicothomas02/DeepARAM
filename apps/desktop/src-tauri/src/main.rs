@@ -12,12 +12,14 @@ mod hud;
 mod ingame;
 #[cfg(feature = "owner")]
 mod phone;
+#[cfg(feature = "owner")]
+mod practice;
 mod procs;
 // Public build: empty stand-ins, so the owner-only code above isn't compiled in.
 #[cfg(not(feature = "owner"))]
 mod owner_off;
 #[cfg(not(feature = "owner"))]
-pub(crate) use owner_off::{archive, phone, replay};
+pub(crate) use owner_off::{archive, phone, practice, replay};
 #[cfg(feature = "owner")]
 mod replay;
 mod review;
@@ -346,8 +348,18 @@ fn main_window(app: &AppHandle) -> Option<WebviewWindow> {
     app.get_webview_window("main")
 }
 
+/// The main window, built again (hidden) if the companion let it go for the game.
+fn main_or_new(app: &AppHandle) -> Option<WebviewWindow> {
+    main_window(app).or_else(|| build_window(app, true).ok())
+}
+
+/// Whether the companion may close the main window instead of hiding it: only with a tray to keep DeepARAM running.
+pub(crate) fn can_free_main() -> bool {
+    has_tray()
+}
+
 fn show(app: &AppHandle) {
-    if let Some(win) = main_window(app) {
+    if let Some(win) = main_or_new(app) {
         let _ = win.unminimize();
         let _ = win.show();
         let _ = win.set_focus();
@@ -382,7 +394,7 @@ fn show_one(app: &AppHandle) {
 }
 
 fn go(app: &AppHandle, path: &str) {
-    if let (Some(win), Ok(url)) = (main_window(app), Url::parse(&format!("{SITE}{path}"))) {
+    if let (Some(win), Ok(url)) = (main_or_new(app), Url::parse(&format!("{SITE}{path}"))) {
         let _ = win.navigate(url);
     }
     show(app);
@@ -698,6 +710,7 @@ fn main() {
             replay::replay_history,
             replay::replay_history_part,
             phone::companion_prefs,
+            practice::practice_drills,
             sharing::offers_choice
         ])
         // Must come first: a second launch focuses the running app instead of opening another.
@@ -727,6 +740,8 @@ fn main() {
             let hidden = std::env::args().any(|a| a == HIDDEN_ARG);
             build_window(&handle, hidden)?;
             build_tray(&handle)?;
+            // the background screen reader starts with the app, not from a startup shortcut of its own
+            procs::start_reader();
             ingame::watch(handle.clone());
             companion::watch(handle.clone());
             sharing::watch(handle.clone());
@@ -771,8 +786,17 @@ fn main() {
                 }
             }
         })
-        .run(tauri::generate_context!())
-        .expect("failed to start DeepARAM");
+        .build(tauri::generate_context!())
+        .expect("failed to start DeepARAM")
+        .run(|_, event| {
+            // The companion closes the main window for the game (its page costs ~100 MB hidden); with no window left
+            // after the game, DeepARAM stays in the tray. Quit from the tray (an exit with a code) still quits.
+            if let tauri::RunEvent::ExitRequested { code: None, api, .. } = event {
+                if has_tray() {
+                    api.prevent_exit();
+                }
+            }
+        });
 }
 
 #[cfg(test)]

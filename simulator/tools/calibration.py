@@ -461,6 +461,48 @@ def option_misses(ds, pred):
     return rows[:OPTION_LIST]
 
 
+BUILD_GAP_LIST = 40  # the weekly simulator-only vs data-only list (Nico 2026-12-10); the weekly questions read the top 5
+
+
+def build_gaps(ds, pred):
+    """Simulator-only build vs data-only build, per champion (Nico 2026-12-10: "compare a simulator-only build to
+    data-only ones in background so we can close gaps"). Among the champion's graded options of one kind (items swapped
+    into its most-played build; whole 3-item cores its players build), the simulator's pick is the option the held-out
+    calibration rates highest and the data's pick the one real win rates rate highest. cost = how many win-rate points
+    the simulator's pick gives up by real games (data pick's real gap minus the simulator pick's), clear when over twice
+    their combined standard error; sim_margin = how much the simulator prefers its own pick. Champions are ranked by
+    cost / se, so a clear miss on a well-played champion comes first. Public AramHex data and simulator output only."""
+    by = defaultdict(list)
+    for d, p in zip(ds, pred):
+        if d["kind"] in ("item", "core"):
+            by[(d["champ"], d["kind"])].append((d, p))
+    rows, summary = [], {}
+    for kind in ("item", "core"):
+        n = same = clear = 0
+        cost_sum = 0.0
+        for (c, k), g in sorted(by.items()):
+            if k != kind or len(g) < 3:
+                continue
+            n += 1
+            sd, sp = max(g, key=lambda dp: (dp[1], dp[0]["key"]))
+            rd, rp = max(g, key=lambda dp: (dp[0]["y"], dp[0]["key"]))
+            if sd is rd:
+                same += 1
+                continue
+            cost, se = rd["y"] - sd["y"], math.hypot(rd["se_pts"], sd["se_pts"])
+            cost_sum += cost
+            if cost <= 2 * se:
+                continue
+            clear += 1
+            rows.append({"champion": c, "kind": kind, "games": sd["champ_games"], "sim_pick": sd["key"], "data_pick": rd["key"],
+                         "cost_points": round(cost, 2), "se": round(se, 2), "sim_margin_points": round(sp - rp, 2),
+                         "sim_pick_real": round(sd["y"], 2), "data_pick_real": round(rd["y"], 2)})
+        summary[kind] = {"champions": n, "same_pick": same, "clear_misses": clear,
+                         "mean_cost_points": round(cost_sum / n, 2) if n else None}
+    rows.sort(key=lambda r: (-r["cost_points"] / max(r["se"], 0.1), r["champion"], r["kind"]))
+    return {"summary": summary, "rows": rows[:BUILD_GAP_LIST]}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--trials", type=int, default=400)
@@ -568,6 +610,7 @@ def main():
     out["held_out_by_champion"] = {c: [round(a, 4), round(b, 4), n] for c, (a, b, n) in sorted(hb.items())}
     out["disagreements"] = disagreements(held_ds, held_pred)
     out["option_misses"] = option_misses(held_ds, held_pred)
+    out["build_gaps"] = build_gaps(held_ds + core_ds, held_pred + core_pred)
     if a.pairs_out:  # public AramHex data and simulator output only
         json.dump([{"champ": d["champ"], "role": d["role"], "kind": d["kind"], "key": d["key"], "real": round(d["y"], 3),
                     "pred": round(p, 3), "se": round(d["se_pts"], 3), "games": d["games"], "x": dict(zip(RESULTS, (round(v, 4) for v in d["x"])))}

@@ -286,6 +286,15 @@ def option_list(rep):
 OPTION_ROWS = 5
 
 
+def build_gap_list(rep):
+    """Champions whose simulator-only pick (item or 3-item core) real games clearly rate below the data-only pick,
+    worst first, with the overall counts (calibration.json build_gaps, written the same day; Nico 2026-12-10)."""
+    p = os.path.join(R, "simulator", "analysis", "calibration.json")
+    cal = json.load(open(p)) if os.path.exists(p) else {}
+    bg = cal.get("build_gaps") if cal.get("date") == rep["date"] else None
+    return {"summary": bg["summary"], "rows": bg["rows"][:OPTION_ROWS]} if bg else {}
+
+
 def main():
     mode = sys.argv[1]
     if mode == "history":
@@ -309,7 +318,8 @@ def main():
         pt = weekly_point(rep)
         wh["points"] = [p for p in wh["points"] if p["date"] != pt["date"]] + [pt]  # a rerun the same day replaces it
         wh["points"].sort(key=lambda p: p["date"])
-        wh["disagreements"] = {"date": rep["date"], "rows": disagreement_list(rep), "options": option_list(rep)}
+        wh["disagreements"] = {"date": rep["date"], "rows": disagreement_list(rep), "options": option_list(rep),
+                             "builds": build_gap_list(rep)}
         wh["ready"] = readiness(wh["points"])
         wh["note"] = ("Weekly accuracy of the simulator against real games (tools/validation.py weekly): each point scores "
                       "that week's simulator with that week's real builds and damage shares (101.qq.com), so a move can "

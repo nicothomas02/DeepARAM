@@ -393,6 +393,7 @@ struct Rules {
     // 1 in mayhem_rules.json from real games' stats; 0 converts first).
     double ampBeforeConvert = 0;
     double convertStacks = 0;  // stack AD/AP go through converters and amplifiers (rule convert_stacks)
+    double energizeAbilityOnhit = 0;  // abilities that apply on-hit add 6 Energize stacks (Statikk Shiv)
     double grievous = 0.4;  // healing cut by Grievous Wounds
     double petHitShare = 0;  // share of the damage you take that lands on each of your summons with health (pet_hit_share)
     double abyssManaRegen = 0.001;  // Howling Abyss aura: share of maximum mana restored per second

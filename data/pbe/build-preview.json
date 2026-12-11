@@ -1,6 +1,6 @@
 {
  "_about": "PBE build preview (simulator/tools/pbe_preview.py): the PBE patch's numbers run through the simulator and checked against the build engine's data before patch day. Estimated; the PBE can still change. Only the PBE tab reads it (site_builds: the \"Next patch's builds\" card); live tabs and apps don't.",
- "built": "2026-12-10T18:21:03Z",
+ "built": "2026-12-11T00:30:06Z",
  "versions": {
   "live": "16.23",
   "pbe": "16.24"
@@ -252,8 +252,8 @@
     "id": 2134,
     "name": "Surge Field",
     "kind": "new",
-    "modeled": false,
-    "note": "No effect in the simulator: its values couldn't be read"
+    "modeled": true,
+    "note": "A summoner spell cast as the fight opens, its cooldown starting when the zone ends, so once per fight; you stay in the zone its whole duration; its missiles (30% of damage dealt, the spell's unnamed calculation, as magic damage) as 30% more of your own damage; its Move Speed isn't modeled"
    },
    {
     "key": "titans_resolve",
@@ -811,13 +811,13 @@
      "void_staff"
     ],
     "augments": [
-     "ultimate_awakening",
-     "the_boom_and_the_bass",
-     "takeem_down_down_down",
+     "surge_field",
+     "cruelty",
+     "dashing",
      "forged_by_the_master"
     ],
-    "dps": 769.1,
-    "ci95": 11.4
+    "dps": 746.7,
+    "ci95": 11.2
    },
    "same_build_pbe_dps": 781.6,
    "change_alone_pct": 0.1,
@@ -1099,19 +1099,19 @@
     "items": [
      "sorcerers",
      "blackfire",
-     "cryptbloom",
      "liandrys",
      "shadowflame",
-     "stormsurge"
+     "stormsurge",
+     "void_staff"
     ],
     "augments": [
-     "en_passant",
+     "surge_field",
      "giant_slayer",
-     "forged_by_the_master",
-     "slime_time"
+     "slime_time",
+     "forged_by_the_master"
     ],
-    "dps": 909.1,
-    "ci95": 8.3
+    "dps": 876.7,
+    "ci95": 9.7
    },
    "same_build_pbe_dps": 853.4,
    "change_alone_pct": -8.91,
@@ -1442,12 +1442,12 @@
     ],
     "augments": [
      "glass_cannon",
-     "back_to_basics",
-     "weapon_of_destiny",
-     "from_downtown"
+     "surge_field",
+     "from_downtown",
+     "forged_by_the_master"
     ],
-    "dps": 750.4,
-    "ci95": 4.1
+    "dps": 773.1,
+    "ci95": 8.6
    },
    "same_build_pbe_dps": 734.6,
    "change_alone_pct": 0.64,
@@ -1582,14 +1582,14 @@
       3100,
       3089,
       4645,
-      3135
+      4646
      ],
-     "change_pct": 0.08,
-     "change_se": 0.05,
+     "change_pct": 0.02,
+     "change_se": 0.01,
      "change_counts": false
     }
    ],
-   "default_change_pct": 0.08,
+   "default_change_pct": 0.02,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -1666,8 +1666,8 @@
       3032,
       3031,
       3036,
-      3153,
-      6676
+      6676,
+      3153
      ],
      "change_pct": 0.1,
      "change_se": 0.23,
@@ -1679,9 +1679,9 @@
      "niche": true,
      "items": [
       3006,
+      6676,
       2510,
       4645,
-      6676,
       3031,
       3036
      ],
@@ -1723,8 +1723,8 @@
       3032,
       3031,
       3036,
-      3153,
-      6676
+      6676,
+      3153
      ],
      "change_pct": -6.54,
      "change_se": 0.59,
@@ -1736,9 +1736,9 @@
      "niche": true,
      "items": [
       3006,
+      6676,
       2510,
       4645,
-      6676,
       3031,
       3036
      ],
@@ -1780,8 +1780,8 @@
       3032,
       3031,
       3036,
-      3153,
-      6676
+      6676,
+      3153
      ],
      "change_pct": 1.99,
      "change_se": 0.69,
@@ -1793,9 +1793,9 @@
      "niche": true,
      "items": [
       3006,
+      6676,
       2510,
       4645,
-      6676,
       3031,
       3036
      ],
@@ -1952,10 +1952,10 @@
       3083,
       2502,
       3075,
-      3068
+      6665
      ],
-     "change_pct": -0.04,
-     "change_se": 0.07,
+     "change_pct": 0.05,
+     "change_se": 0.17,
      "change_counts": false
     },
     {
@@ -1974,10 +1974,10 @@
      "change_se": 0.12,
      "change_counts": false,
      "vs_default": {
-      "live": -8.6,
-      "pbe": -8.5,
-      "shift": 0.04,
-      "shift_se": 0.11,
+      "live": -7.7,
+      "pbe": -7.7,
+      "shift": -0.03,
+      "shift_se": 0.17,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
@@ -1999,10 +1999,10 @@
      "change_se": 0.15,
      "change_counts": false,
      "vs_default": {
-      "live": 23.8,
-      "pbe": 23.9,
-      "shift": 0.12,
-      "shift_se": 0.28,
+      "live": 23.4,
+      "pbe": 23.7,
+      "shift": 0.27,
+      "shift_se": 0.17,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
@@ -2024,17 +2024,17 @@
      "change_se": 0.48,
      "change_counts": false,
      "vs_default": {
-      "live": 4.8,
-      "pbe": 4.9,
-      "shift": 0.1,
-      "shift_se": 0.07,
+      "live": 9.1,
+      "pbe": 9.1,
+      "shift": 0.01,
+      "shift_se": 0.21,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": -0.04,
+   "default_change_pct": 0.05,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -2513,12 +2513,12 @@
       3008,
       6672,
       3153,
-      3124,
+      3091,
       6333,
-      3091
+      3302
      ],
-     "change_pct": -1.45,
-     "change_se": 1.83,
+     "change_pct": -0.57,
+     "change_se": 0.44,
      "change_counts": false
     },
     {
@@ -2537,10 +2537,10 @@
      "change_se": 0.41,
      "change_counts": false,
      "vs_default": {
-      "live": 18.2,
-      "pbe": 19.1,
-      "shift": 0.9,
-      "shift_se": 2.03,
+      "live": 25.3,
+      "pbe": 25.1,
+      "shift": -0.21,
+      "shift_se": 0.66,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
@@ -2562,17 +2562,17 @@
      "change_se": 0.4,
      "change_counts": false,
      "vs_default": {
-      "live": -48.7,
-      "pbe": -47.9,
-      "shift": 0.8,
-      "shift_se": 0.86,
+      "live": -45.6,
+      "pbe": -45.3,
+      "shift": 0.3,
+      "shift_se": 0.34,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
      }
     }
    ],
-   "default_change_pct": -1.45,
+   "default_change_pct": -0.57,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -2593,14 +2593,14 @@
      "niche": false,
      "items": [
       3158,
-      4646,
-      6655,
+      3118,
       4645,
       3089,
-      3118
+      4646,
+      3135
      ],
-     "change_pct": 0.03,
-     "change_se": 0.11,
+     "change_pct": -0.07,
+     "change_se": 0.06,
      "change_counts": false
     },
     {
@@ -2619,10 +2619,10 @@
      "change_se": 0.06,
      "change_counts": false,
      "vs_default": {
-      "live": -51.7,
-      "pbe": -51.8,
-      "shift": -0.05,
-      "shift_se": 0.16,
+      "live": -48.7,
+      "pbe": -48.7,
+      "shift": -0.02,
+      "shift_se": 0.17,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
@@ -2644,12 +2644,12 @@
      "change_se": 0.21,
      "change_counts": false,
      "vs_default": {
-      "live": 0.7,
-      "pbe": 1.1,
-      "shift": 0.34,
-      "shift_se": 0.12,
+      "live": 3.7,
+      "pbe": 3.9,
+      "shift": 0.21,
+      "shift_se": 0.08,
       "shift_counts": false,
-      "live_winner": "close",
+      "live_winner": "this",
       "pbe_winner": "this"
      }
     },
@@ -2669,21 +2669,19 @@
      "change_se": 0.29,
      "change_counts": false,
      "vs_default": {
-      "live": -0.8,
-      "pbe": -0.7,
-      "shift": 0.15,
-      "shift_se": 0.07,
+      "live": 1.7,
+      "pbe": 1.9,
+      "shift": 0.16,
+      "shift_se": 0.08,
       "shift_counts": false,
-      "live_winner": "close",
-      "pbe_winner": "close"
+      "live_winner": "this",
+      "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": 0.03,
+   "default_change_pct": -0.07,
    "moves": false,
-   "overtakes_default": [
-    "enchanter"
-   ],
+   "overtakes_default": [],
    "falls_behind_default": []
   },
   {
@@ -2759,10 +2757,10 @@
       6333,
       2517,
       6676,
-      3036
+      3031
      ],
-     "change_pct": -1.42,
-     "change_se": 1.21,
+     "change_pct": -0.38,
+     "change_se": 1.13,
      "change_counts": false
     },
     {
@@ -2781,10 +2779,10 @@
      "change_se": 0.61,
      "change_counts": false,
      "vs_default": {
-      "live": 8.1,
-      "pbe": 9.1,
-      "shift": 0.96,
-      "shift_se": 0.82,
+      "live": 27.4,
+      "pbe": 27.2,
+      "shift": -0.17,
+      "shift_se": 1.33,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
@@ -2806,10 +2804,10 @@
      "change_se": 1.22,
      "change_counts": false,
      "vs_default": {
-      "live": -19.6,
-      "pbe": -20.4,
-      "shift": -0.76,
-      "shift_se": 1.36,
+      "live": -5.3,
+      "pbe": -7.1,
+      "shift": -1.82,
+      "shift_se": 1.89,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
@@ -2831,18 +2829,18 @@
      "change_se": 0.69,
      "change_counts": false,
      "vs_default": {
-      "live": 11.2,
-      "pbe": 10.2,
-      "shift": -0.96,
-      "shift_se": 0.79,
-      "shift_counts": false,
+      "live": 12.3,
+      "pbe": 10.8,
+      "shift": -1.52,
+      "shift_se": 0.71,
+      "shift_counts": true,
       "live_winner": "this",
       "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": -1.42,
-   "moves": false,
+   "default_change_pct": -0.38,
+   "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
   },
@@ -2866,10 +2864,10 @@
       6333,
       2517,
       6676,
-      3036
+      3031
      ],
-     "change_pct": -10.43,
-     "change_se": 0.77,
+     "change_pct": -11.03,
+     "change_se": 0.86,
      "change_counts": true
     },
     {
@@ -2888,12 +2886,12 @@
      "change_se": 0.93,
      "change_counts": true,
      "vs_default": {
-      "live": 3.1,
-      "pbe": 3.5,
-      "shift": 0.49,
-      "shift_se": 0.62,
+      "live": 21.4,
+      "pbe": 22.8,
+      "shift": 1.43,
+      "shift_se": 1.19,
       "shift_counts": false,
-      "live_winner": "close",
+      "live_winner": "this",
       "pbe_winner": "this"
      }
     },
@@ -2913,10 +2911,10 @@
      "change_se": 1.07,
      "change_counts": true,
      "vs_default": {
-      "live": -21.2,
-      "pbe": -20.0,
-      "shift": 1.27,
-      "shift_se": 0.93,
+      "live": -7.3,
+      "pbe": -5.1,
+      "shift": 2.17,
+      "shift_se": 1.56,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
@@ -2938,21 +2936,19 @@
      "change_se": 0.19,
      "change_counts": false,
      "vs_default": {
-      "live": 8.8,
-      "pbe": 9.5,
-      "shift": 0.69,
-      "shift_se": 0.8,
+      "live": 10.6,
+      "pbe": 10.4,
+      "shift": -0.16,
+      "shift_se": 0.75,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": -10.43,
+   "default_change_pct": -11.03,
    "moves": true,
-   "overtakes_default": [
-    "crit"
-   ],
+   "overtakes_default": [],
    "falls_behind_default": []
   },
   {
@@ -2975,10 +2971,10 @@
       6333,
       2517,
       6676,
-      3036
+      3031
      ],
-     "change_pct": -3.23,
-     "change_se": 1.63,
+     "change_pct": -1.52,
+     "change_se": 1.2,
      "change_counts": false
     },
     {
@@ -2997,10 +2993,10 @@
      "change_se": 0.95,
      "change_counts": true,
      "vs_default": {
-      "live": 9.6,
-      "pbe": 10.0,
-      "shift": 0.35,
-      "shift_se": 2.14,
+      "live": 29.8,
+      "pbe": 28.0,
+      "shift": -1.82,
+      "shift_se": 1.38,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
@@ -3022,10 +3018,10 @@
      "change_se": 0.8,
      "change_counts": true,
      "vs_default": {
-      "live": -20.2,
-      "pbe": -19.7,
-      "shift": 0.58,
-      "shift_se": 0.87,
+      "live": -5.5,
+      "pbe": -6.5,
+      "shift": -0.91,
+      "shift_se": 1.33,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
@@ -3047,17 +3043,17 @@
      "change_se": 0.25,
      "change_counts": false,
      "vs_default": {
-      "live": 12.6,
-      "pbe": 12.2,
-      "shift": -0.33,
-      "shift_se": 1.32,
+      "live": 13.3,
+      "pbe": 11.9,
+      "shift": -1.36,
+      "shift_se": 1.18,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": -3.23,
+   "default_change_pct": -1.52,
    "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -3081,8 +3077,8 @@
       3032,
       3031,
       3036,
-      6676,
-      3153
+      3153,
+      6676
      ],
      "change_pct": -6.65,
      "change_se": 1.3,
@@ -3113,8 +3109,8 @@
       3032,
       3031,
       3036,
-      6676,
-      3153
+      3153,
+      6676
      ],
      "change_pct": 0.91,
      "change_se": 0.54,
@@ -3773,10 +3769,10 @@
       3083,
       3065,
       2502,
-      3075
+      2501
      ],
-     "change_pct": -0.36,
-     "change_se": 0.28,
+     "change_pct": -0.3,
+     "change_se": 0.4,
      "change_counts": false
     },
     {
@@ -3795,17 +3791,17 @@
      "change_se": 0.39,
      "change_counts": false,
      "vs_default": {
-      "live": 5.1,
-      "pbe": 4.6,
-      "shift": -0.51,
-      "shift_se": 0.56,
+      "live": 4.6,
+      "pbe": 4.3,
+      "shift": -0.33,
+      "shift_se": 0.47,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": -0.36,
+   "default_change_pct": -0.3,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -3829,15 +3825,15 @@
       6676,
       3031,
       3036,
-      3072,
-      126697
+      6696,
+      3072
      ],
-     "change_pct": -9.32,
-     "change_se": 1.09,
+     "change_pct": -8.59,
+     "change_se": 1.02,
      "change_counts": true
     }
    ],
-   "default_change_pct": -9.32,
+   "default_change_pct": -8.59,
    "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -3861,16 +3857,16 @@
       6676,
       3031,
       3036,
-      3072,
-      126697
+      6696,
+      3072
      ],
-     "change_pct": 0.8,
-     "change_se": 0.78,
-     "change_counts": false
+     "change_pct": 1.39,
+     "change_se": 0.23,
+     "change_counts": true
     }
    ],
-   "default_change_pct": 0.8,
-   "moves": false,
+   "default_change_pct": 1.39,
+   "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
   },
@@ -3984,13 +3980,13 @@
       3008,
       3100,
       3118,
-      3115,
+      3031,
       3089,
       3135
      ],
-     "change_pct": 0.06,
-     "change_se": 0.09,
-     "change_counts": false
+     "change_pct": -1.49,
+     "change_se": 0.15,
+     "change_counts": true
     },
     {
      "style": "fighter",
@@ -4008,10 +4004,10 @@
      "change_se": 0.64,
      "change_counts": true,
      "vs_default": {
-      "live": 40.5,
-      "pbe": 31.8,
-      "shift": -8.68,
-      "shift_se": 1.02,
+      "live": 55.8,
+      "pbe": 48.5,
+      "shift": -7.33,
+      "shift_se": 0.99,
       "shift_counts": true,
       "live_winner": "this",
       "pbe_winner": "this"
@@ -4033,17 +4029,17 @@
      "change_se": 0.2,
      "change_counts": true,
      "vs_default": {
-      "live": 34.1,
-      "pbe": 25.6,
-      "shift": -8.52,
-      "shift_se": 0.37,
+      "live": 48.8,
+      "pbe": 41.5,
+      "shift": -7.25,
+      "shift_se": 0.48,
       "shift_counts": true,
       "live_winner": "this",
       "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": 0.06,
+   "default_change_pct": -1.49,
    "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -4066,12 +4062,12 @@
       3008,
       3100,
       3118,
-      3115,
+      3031,
       3089,
       3135
      ],
-     "change_pct": -0.01,
-     "change_se": 0.02,
+     "change_pct": 0.9,
+     "change_se": 0.57,
      "change_counts": false
     },
     {
@@ -4090,10 +4086,10 @@
      "change_se": 0.96,
      "change_counts": false,
      "vs_default": {
-      "live": 21.3,
-      "pbe": 22.7,
-      "shift": 1.41,
-      "shift_se": 1.19,
+      "live": 45.8,
+      "pbe": 46.1,
+      "shift": 0.37,
+      "shift_se": 0.99,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
@@ -4115,17 +4111,17 @@
      "change_se": 0.64,
      "change_counts": true,
      "vs_default": {
-      "live": 9.7,
-      "pbe": 11.4,
-      "shift": 1.63,
-      "shift_se": 0.69,
-      "shift_counts": true,
+      "live": 31.8,
+      "pbe": 32.6,
+      "shift": 0.75,
+      "shift_se": 1.16,
+      "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": -0.01,
+   "default_change_pct": 0.9,
    "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -4263,8 +4259,8 @@
       3100,
       4645,
       3089,
-      4646,
-      3135
+      3135,
+      4646
      ],
      "change_pct": 0.02,
      "change_se": 0.14,
@@ -4497,8 +4493,8 @@
      "niche": true,
      "items": [
       3006,
-      6694,
       3142,
+      6694,
       6699,
       3814,
       6631
@@ -4629,8 +4625,8 @@
      "niche": true,
      "items": [
       3006,
-      6694,
       3142,
+      6694,
       6699,
       3814,
       6631
@@ -4827,14 +4823,14 @@
      "niche": false,
      "items": [
       3020,
+      6655,
       4645,
-      3100,
       3089,
       4646,
       3135
      ],
-     "change_pct": -0.21,
-     "change_se": 0.26,
+     "change_pct": -0.51,
+     "change_se": 0.27,
      "change_counts": false
     },
     {
@@ -4853,10 +4849,10 @@
      "change_se": 0.17,
      "change_counts": false,
      "vs_default": {
-      "live": 19.5,
-      "pbe": 19.6,
-      "shift": 0.12,
-      "shift_se": 0.15,
+      "live": 18.5,
+      "pbe": 18.6,
+      "shift": 0.1,
+      "shift_se": 0.12,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
@@ -4878,17 +4874,17 @@
      "change_se": 0.12,
      "change_counts": false,
      "vs_default": {
-      "live": 26.7,
-      "pbe": 26.7,
-      "shift": -0.07,
-      "shift_se": 0.14,
+      "live": 25.2,
+      "pbe": 25.8,
+      "shift": 0.57,
+      "shift_se": 0.49,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": -0.21,
+   "default_change_pct": -0.51,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -4912,8 +4908,8 @@
       6676,
       3031,
       3036,
-      3072,
-      126697
+      126697,
+      3072
      ],
      "change_pct": -7.1,
      "change_se": 0.87,
@@ -4994,8 +4990,8 @@
       6676,
       3031,
       3036,
-      3072,
-      126697
+      126697,
+      3072
      ],
      "change_pct": 1.46,
      "change_se": 0.46,
@@ -5076,8 +5072,8 @@
       6676,
       3031,
       3036,
-      3072,
-      126697
+      126697,
+      3072
      ],
      "change_pct": -0.9,
      "change_se": 0.64,
@@ -5344,10 +5340,10 @@
       2517,
       6333,
       3091,
-      6665
+      3074
      ],
-     "change_pct": 0.08,
-     "change_se": 0.73,
+     "change_pct": 1.36,
+     "change_se": 0.97,
      "change_counts": false
     },
     {
@@ -5366,13 +5362,13 @@
      "change_se": 0.69,
      "change_counts": false,
      "vs_default": {
-      "live": 18.2,
-      "pbe": 18.1,
-      "shift": -0.06,
-      "shift_se": 1.02,
+      "live": -10.4,
+      "pbe": -11.6,
+      "shift": -1.18,
+      "shift_se": 1.03,
       "shift_counts": false,
-      "live_winner": "this",
-      "pbe_winner": "this"
+      "live_winner": "default",
+      "pbe_winner": "default"
      }
     },
     {
@@ -5391,13 +5387,13 @@
      "change_se": 0.29,
      "change_counts": false,
      "vs_default": {
-      "live": 6.9,
-      "pbe": 7.1,
-      "shift": 0.26,
-      "shift_se": 0.7,
+      "live": -0.8,
+      "pbe": -0.9,
+      "shift": -0.08,
+      "shift_se": 0.66,
       "shift_counts": false,
-      "live_winner": "this",
-      "pbe_winner": "this"
+      "live_winner": "close",
+      "pbe_winner": "close"
      }
     },
     {
@@ -5416,17 +5412,17 @@
      "change_se": 0.4,
      "change_counts": false,
      "vs_default": {
-      "live": -40.5,
-      "pbe": -40.6,
-      "shift": -0.03,
-      "shift_se": 0.52,
+      "live": -55.0,
+      "pbe": -55.6,
+      "shift": -0.62,
+      "shift_se": 0.38,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
      }
     }
    ],
-   "default_change_pct": 0.08,
+   "default_change_pct": 1.36,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -5695,8 +5691,8 @@
       2510,
       3153,
       6333,
-      3161,
-      2517
+      2517,
+      3161
      ],
      "change_pct": -1.2,
      "change_se": 0.39,
@@ -5800,13 +5796,13 @@
      "items": [
       3008,
       126697,
-      2517,
+      6699,
       3004,
-      3031,
-      3036
+      6676,
+      3031
      ],
-     "change_pct": -9.72,
-     "change_se": 0.78,
+     "change_pct": -7.38,
+     "change_se": 0.48,
      "change_counts": true
     },
     {
@@ -5825,17 +5821,17 @@
      "change_se": 0.4,
      "change_counts": true,
      "vs_default": {
-      "live": -14.5,
-      "pbe": -11.5,
-      "shift": 3.0,
-      "shift_se": 0.93,
-      "shift_counts": true,
-      "live_winner": "default",
-      "pbe_winner": "default"
+      "live": 31.8,
+      "pbe": 32.9,
+      "shift": 1.18,
+      "shift_se": 1.2,
+      "shift_counts": false,
+      "live_winner": "this",
+      "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": -9.72,
+   "default_change_pct": -7.38,
    "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -6361,13 +6357,13 @@
      "items": [
       3158,
       3118,
-      6655,
       4646,
       3089,
-      4645
+      4645,
+      6655
      ],
-     "change_pct": -0.01,
-     "change_se": 0.0,
+     "change_pct": 0.02,
+     "change_se": 0.02,
      "change_counts": false
     },
     {
@@ -6389,14 +6385,14 @@
       "live": 26.9,
       "pbe": 16.0,
       "shift": -10.9,
-      "shift_se": 0.1,
+      "shift_se": 0.09,
       "shift_counts": true,
       "live_winner": "this",
       "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": -0.01,
+   "default_change_pct": 0.02,
    "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -6418,13 +6414,13 @@
      "items": [
       3158,
       3118,
-      6655,
       4646,
       3089,
-      4645
+      4645,
+      6655
      ],
-     "change_pct": -0.18,
-     "change_se": 0.08,
+     "change_pct": -0.35,
+     "change_se": 0.1,
      "change_counts": false
     },
     {
@@ -6445,15 +6441,15 @@
      "vs_default": {
       "live": 27.1,
       "pbe": 15.8,
-      "shift": -11.29,
-      "shift_se": 0.14,
+      "shift": -11.34,
+      "shift_se": 0.15,
       "shift_counts": true,
       "live_winner": "this",
       "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": -0.18,
+   "default_change_pct": -0.35,
    "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -6477,7 +6473,7 @@
       6657,
       3004,
       3003,
-      3089,
+      3118,
       4645
      ],
      "error": "simulator run failed"
@@ -6621,8 +6617,8 @@
       4646,
       4645,
       3089,
-      3157,
-      3135
+      3135,
+      3157
      ],
      "change_pct": 0.0,
      "change_se": 0.01,
@@ -6651,13 +6647,13 @@
      "items": [
       3008,
       126697,
-      2517,
+      6699,
+      6694,
       6676,
-      6333,
-      3036
+      3814
      ],
-     "change_pct": 0.68,
-     "change_se": 0.48,
+     "change_pct": -1.29,
+     "change_se": 0.78,
      "change_counts": false
     },
     {
@@ -6676,17 +6672,17 @@
      "change_se": 0.17,
      "change_counts": true,
      "vs_default": {
-      "live": -0.4,
-      "pbe": -2.2,
-      "shift": -1.78,
-      "shift_se": 0.62,
-      "shift_counts": true,
-      "live_winner": "close",
-      "pbe_winner": "close"
+      "live": 17.1,
+      "pbe": 17.3,
+      "shift": 0.2,
+      "shift_se": 0.76,
+      "shift_counts": false,
+      "live_winner": "this",
+      "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": 0.68,
+   "default_change_pct": -1.29,
    "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -6820,15 +6816,15 @@
      "default": true,
      "niche": false,
      "items": [
-      3111,
+      3008,
       3084,
       3748,
       2501,
       6333,
       3083
      ],
-     "change_pct": -0.18,
-     "change_se": 0.48,
+     "change_pct": -0.73,
+     "change_se": 0.52,
      "change_counts": false
     },
     {
@@ -6847,17 +6843,17 @@
      "change_se": 0.22,
      "change_counts": false,
      "vs_default": {
-      "live": 28.1,
-      "pbe": 34.5,
-      "shift": 6.38,
-      "shift_se": 6.11,
+      "live": 7.0,
+      "pbe": 7.4,
+      "shift": 0.36,
+      "shift_se": 0.1,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": -0.18,
+   "default_change_pct": -0.73,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -6877,15 +6873,15 @@
      "default": true,
      "niche": false,
      "items": [
-      3006,
+      3008,
       3153,
-      6675,
+      6672,
       3124,
-      3085,
-      3302
+      3302,
+      3085
      ],
-     "change_pct": 0.28,
-     "change_se": 0.32,
+     "change_pct": 0.21,
+     "change_se": 0.77,
      "change_counts": false
     },
     {
@@ -6904,17 +6900,17 @@
      "change_se": 0.04,
      "change_counts": false,
      "vs_default": {
-      "live": 17.8,
-      "pbe": 17.3,
-      "shift": -0.52,
-      "shift_se": 0.39,
+      "live": 11.0,
+      "pbe": 10.6,
+      "shift": -0.42,
+      "shift_se": 0.9,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": 0.28,
+   "default_change_pct": 0.21,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -7315,8 +7311,8 @@
       6617,
       2526,
       3504,
-      3107,
-      6621
+      6621,
+      3107
      ],
      "change_pct": -0.02,
      "change_se": 0.02,
@@ -7421,48 +7417,48 @@
    },
    "builds": [
     {
-     "style": "ap",
-     "default": true,
-     "niche": false,
-     "items": [
-      3020,
-      2503,
-      6653,
-      3089,
-      3118,
-      4645
-     ],
-     "change_pct": -0.27,
-     "change_se": 0.11,
-     "change_counts": false
-    },
-    {
      "style": "tank",
-     "default": false,
+     "default": true,
      "niche": false,
      "items": [
       3111,
       3084,
+      3083,
       2502,
       3065,
-      6653,
-      3083
+      3075
      ],
-     "change_pct": 0.05,
+     "change_pct": 0.13,
      "change_se": 0.04,
+     "change_counts": false
+    },
+    {
+     "style": "ap",
+     "default": false,
+     "niche": false,
+     "items": [
+      3111,
+      2503,
+      3089,
+      3118,
+      6653,
+      4645
+     ],
+     "change_pct": -0.26,
+     "change_se": 0.11,
      "change_counts": false,
      "vs_default": {
-      "live": -15.0,
-      "pbe": -14.9,
-      "shift": 0.14,
-      "shift_se": 0.03,
+      "live": -8.0,
+      "pbe": -8.1,
+      "shift": -0.11,
+      "shift_se": 0.11,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
      }
     }
    ],
-   "default_change_pct": -0.27,
+   "default_change_pct": 0.13,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -7483,10 +7479,10 @@
       3031,
       3036,
       6676,
-      3153
+      6333
      ],
-     "change_pct": 0.02,
-     "change_se": 0.01,
+     "change_pct": 0.0,
+     "change_se": 0.0,
      "change_counts": false
     },
     {
@@ -7505,9 +7501,9 @@
      "change_se": 0.02,
      "change_counts": false,
      "vs_default": {
-      "live": -24.5,
-      "pbe": -24.5,
-      "shift": -0.0,
+      "live": -11.4,
+      "pbe": -11.3,
+      "shift": 0.01,
       "shift_se": 0.02,
       "shift_counts": false,
       "live_winner": "default",
@@ -7515,7 +7511,7 @@
      }
     }
    ],
-   "default_change_pct": 0.02,
+   "default_change_pct": 0.0,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -7540,10 +7536,10 @@
       3031,
       3036,
       6676,
-      3153
+      6333
      ],
-     "change_pct": -6.68,
-     "change_se": 1.05,
+     "change_pct": -9.33,
+     "change_se": 1.59,
      "change_counts": true
     },
     {
@@ -7562,17 +7558,17 @@
      "change_se": 0.36,
      "change_counts": true,
      "vs_default": {
-      "live": -23.4,
-      "pbe": -24.7,
-      "shift": -1.3,
-      "shift_se": 1.12,
+      "live": -20.1,
+      "pbe": -19.1,
+      "shift": 1.01,
+      "shift_se": 1.28,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
      }
     }
    ],
-   "default_change_pct": -6.68,
+   "default_change_pct": -9.33,
    "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -7597,11 +7593,11 @@
       3031,
       3036,
       6676,
-      3153
+      6333
      ],
-     "change_pct": -0.06,
-     "change_se": 0.38,
-     "change_counts": false
+     "change_pct": -1.71,
+     "change_se": 0.61,
+     "change_counts": true
     },
     {
      "style": "lethality",
@@ -7619,18 +7615,18 @@
      "change_se": 0.44,
      "change_counts": false,
      "vs_default": {
-      "live": -24.3,
-      "pbe": -24.4,
-      "shift": -0.04,
-      "shift_se": 0.56,
-      "shift_counts": false,
+      "live": -15.6,
+      "pbe": -14.2,
+      "shift": 1.37,
+      "shift_se": 0.64,
+      "shift_counts": true,
       "live_winner": "default",
       "pbe_winner": "default"
      }
     }
    ],
-   "default_change_pct": -0.06,
-   "moves": false,
+   "default_change_pct": -1.71,
+   "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
   },
@@ -7894,44 +7890,44 @@
    },
    "builds": [
     {
-     "style": "crit",
+     "style": "lethality",
      "default": true,
      "niche": false,
      "items": [
       3008,
       126697,
-      6676,
-      3031,
+      2517,
+      6333,
       3036,
-      6333
+      3031
      ],
-     "change_pct": -1.67,
-     "change_se": 0.92,
+     "change_pct": -1.34,
+     "change_se": 1.36,
      "change_counts": false
     },
     {
-     "style": "lethality",
+     "style": "crit",
      "default": false,
      "niche": false,
      "items": [
       3111,
       126697,
-      2517,
+      3036,
       6333,
       6676,
-      6692
+      3031
      ],
-     "change_pct": -0.49,
+     "change_pct": -1.15,
      "change_se": 0.21,
-     "change_counts": false,
+     "change_counts": true,
      "vs_default": {
-      "live": -26.3,
-      "pbe": -25.4,
-      "shift": 0.91,
-      "shift_se": 0.76,
+      "live": 1.0,
+      "pbe": 1.2,
+      "shift": 0.23,
+      "shift_se": 1.28,
       "shift_counts": false,
-      "live_winner": "default",
-      "pbe_winner": "default"
+      "live_winner": "close",
+      "pbe_winner": "close"
      }
     },
     {
@@ -7950,10 +7946,10 @@
      "change_se": 0.86,
      "change_counts": false,
      "vs_default": {
-      "live": -28.3,
-      "pbe": -27.6,
-      "shift": 0.74,
-      "shift_se": 0.99,
+      "live": -25.7,
+      "pbe": -25.1,
+      "shift": 0.54,
+      "shift_se": 0.95,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
@@ -7975,18 +7971,18 @@
      "change_se": 0.01,
      "change_counts": false,
      "vs_default": {
-      "live": -15.5,
-      "pbe": -15.3,
-      "shift": 0.18,
-      "shift_se": 0.06,
+      "live": -16.9,
+      "pbe": -16.9,
+      "shift": 0.03,
+      "shift_se": 0.29,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
      }
     }
    ],
-   "default_change_pct": -1.67,
-   "moves": false,
+   "default_change_pct": -1.34,
+   "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
   },
@@ -8009,11 +8005,11 @@
       3084,
       4633,
       3065,
-      3116,
-      6653
+      2502,
+      3116
      ],
-     "change_pct": -0.89,
-     "change_se": 0.47,
+     "change_pct": -0.04,
+     "change_se": 0.46,
      "change_counts": false
     },
     {
@@ -8032,17 +8028,17 @@
      "change_se": 0.15,
      "change_counts": false,
      "vs_default": {
-      "live": -9.7,
-      "pbe": -9.2,
-      "shift": 0.45,
-      "shift_se": 0.26,
+      "live": -10.1,
+      "pbe": -10.3,
+      "shift": -0.28,
+      "shift_se": 0.59,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
      }
     }
    ],
-   "default_change_pct": -0.89,
+   "default_change_pct": -0.04,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -8064,14 +8060,14 @@
      "items": [
       3008,
       126697,
-      3036,
       6676,
-      2517,
-      6333
+      6692,
+      6333,
+      6699
      ],
-     "change_pct": -2.06,
-     "change_se": 0.83,
-     "change_counts": true
+     "change_pct": -0.17,
+     "change_se": 0.4,
+     "change_counts": false
     },
     {
      "style": "crit",
@@ -8089,145 +8085,17 @@
      "change_se": 0.22,
      "change_counts": false,
      "vs_default": {
-      "live": 0.2,
-      "pbe": 2.1,
-      "shift": 1.9,
-      "shift_se": 1.02,
-      "shift_counts": false,
-      "live_winner": "close",
-      "pbe_winner": "close"
-     }
-    }
-   ],
-   "default_change_pct": -2.06,
-   "moves": true,
-   "overtakes_default": [],
-   "falls_behind_default": []
-  },
-  {
-   "champion": "Nasus",
-   "name": "Nasus",
-   "id": 75,
-   "augment": null,
-   "builds": [
-    {
-     "style": "tank",
-     "default": true,
-     "niche": false,
-     "items": [
-      3111,
-      6662,
-      3110,
-      3065,
-      3075,
-      3084
-     ],
-     "change_pct": -0.07,
-     "change_se": 0.07,
-     "change_counts": false
-    },
-    {
-     "style": "ap",
-     "default": false,
-     "niche": false,
-     "items": [
-      3111,
-      2503,
-      3089,
-      4645,
-      6653,
-      3116
-     ],
-     "change_pct": 0.06,
-     "change_se": 0.06,
-     "change_counts": false,
-     "vs_default": {
-      "live": 8.8,
-      "pbe": 9.0,
-      "shift": 0.19,
-      "shift_se": 0.16,
-      "shift_counts": false,
-      "live_winner": "this",
-      "pbe_winner": "this"
-     }
-    },
-    {
-     "style": "lethality",
-     "default": false,
-     "niche": true,
-     "items": [
-      3111,
-      6696,
-      6694,
-      3142,
-      6699,
-      3078
-     ],
-     "change_pct": 0.02,
-     "change_se": 0.01,
-     "change_counts": false,
-     "vs_default": {
-      "live": 4.8,
-      "pbe": 4.9,
-      "shift": 0.08,
-      "shift_se": 0.05,
-      "shift_counts": false,
-      "live_winner": "this",
-      "pbe_winner": "this"
-     }
-    },
-    {
-     "style": "enchanter",
-     "default": false,
-     "niche": true,
-     "items": [
-      3111,
-      2524,
-      3050,
-      3078,
-      3110,
-      3065
-     ],
-     "change_pct": 0.01,
-     "change_se": 0.01,
-     "change_counts": false,
-     "vs_default": {
-      "live": 5.2,
-      "pbe": 6.8,
-      "shift": 1.6,
-      "shift_se": 1.07,
-      "shift_counts": false,
-      "live_winner": "this",
-      "pbe_winner": "this"
-     }
-    },
-    {
-     "style": "fighter",
-     "default": false,
-     "niche": true,
-     "items": [
-      3111,
-      3078,
-      6333,
-      6610,
-      2517,
-      2501
-     ],
-     "change_pct": -0.06,
-     "change_se": 0.03,
-     "change_counts": false,
-     "vs_default": {
-      "live": 73.8,
-      "pbe": 73.8,
-      "shift": -0.01,
-      "shift_se": 0.5,
+      "live": 29.9,
+      "pbe": 29.8,
+      "shift": -0.06,
+      "shift_se": 0.6,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": -0.07,
+   "default_change_pct": -0.17,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -8248,14 +8116,14 @@
      "niche": false,
      "items": [
       3111,
-      6662,
+      3078,
       3110,
       3065,
       3075,
-      3084
+      6665
      ],
-     "change_pct": -0.2,
-     "change_se": 0.08,
+     "change_pct": -0.1,
+     "change_se": 0.07,
      "change_counts": false
     },
     {
@@ -8274,10 +8142,10 @@
      "change_se": 0.18,
      "change_counts": false,
      "vs_default": {
-      "live": 7.8,
-      "pbe": 8.0,
-      "shift": 0.15,
-      "shift_se": 0.08,
+      "live": 14.3,
+      "pbe": 14.4,
+      "shift": 0.06,
+      "shift_se": 0.05,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
@@ -8299,10 +8167,10 @@
      "change_se": 0.41,
      "change_counts": false,
      "vs_default": {
-      "live": 3.5,
-      "pbe": 3.6,
-      "shift": 0.12,
-      "shift_se": 0.05,
+      "live": 9.6,
+      "pbe": 9.1,
+      "shift": -0.44,
+      "shift_se": 0.45,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
@@ -8324,10 +8192,10 @@
      "change_se": 0.13,
      "change_counts": false,
      "vs_default": {
-      "live": 4.2,
-      "pbe": 4.2,
-      "shift": 0.05,
-      "shift_se": 0.28,
+      "live": 5.4,
+      "pbe": 4.9,
+      "shift": -0.52,
+      "shift_se": 0.21,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
@@ -8349,17 +8217,17 @@
      "change_se": 0.52,
      "change_counts": false,
      "vs_default": {
-      "live": 82.5,
-      "pbe": 84.3,
-      "shift": 1.84,
-      "shift_se": 0.9,
+      "live": 113.9,
+      "pbe": 115.5,
+      "shift": 1.56,
+      "shift_se": 1.11,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": -0.2,
+   "default_change_pct": -0.1,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -8665,12 +8533,12 @@
      "items": [
       3008,
       126697,
-      6333,
-      6694,
       6676,
-      6696
+      6696,
+      3031,
+      3036
      ],
-     "change_pct": 2.1,
+     "change_pct": 2.54,
      "change_se": 0.4,
      "change_counts": true
     },
@@ -8690,17 +8558,17 @@
      "change_se": 0.45,
      "change_counts": true,
      "vs_default": {
-      "live": 17.3,
-      "pbe": 18.5,
-      "shift": 1.17,
-      "shift_se": 0.94,
+      "live": -1.5,
+      "pbe": -0.9,
+      "shift": 0.59,
+      "shift_se": 0.44,
       "shift_counts": false,
-      "live_winner": "this",
-      "pbe_winner": "this"
+      "live_winner": "default",
+      "pbe_winner": "close"
      }
     }
    ],
-   "default_change_pct": 2.1,
+   "default_change_pct": 2.54,
    "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -8722,13 +8590,13 @@
      "items": [
       3008,
       126697,
-      6333,
-      6694,
       6676,
-      6696
+      6696,
+      3031,
+      3036
      ],
-     "change_pct": -4.12,
-     "change_se": 0.59,
+     "change_pct": -4.72,
+     "change_se": 1.11,
      "change_counts": true
     },
     {
@@ -8747,19 +8615,21 @@
      "change_se": 0.35,
      "change_counts": true,
      "vs_default": {
-      "live": 26.1,
-      "pbe": 27.7,
-      "shift": 1.58,
-      "shift_se": 0.38,
+      "live": 0.9,
+      "pbe": 2.8,
+      "shift": 1.91,
+      "shift_se": 0.9,
       "shift_counts": true,
-      "live_winner": "this",
+      "live_winner": "close",
       "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": -4.12,
+   "default_change_pct": -4.72,
    "moves": true,
-   "overtakes_default": [],
+   "overtakes_default": [
+    "crit"
+   ],
    "falls_behind_default": []
   },
   {
@@ -8779,14 +8649,14 @@
      "items": [
       3008,
       126697,
-      6333,
-      6694,
       6676,
-      6696
+      6696,
+      3031,
+      3036
      ],
-     "change_pct": 0.76,
-     "change_se": 1.06,
-     "change_counts": false
+     "change_pct": 1.97,
+     "change_se": 0.43,
+     "change_counts": true
     },
     {
      "style": "crit",
@@ -8804,17 +8674,17 @@
      "change_se": 0.61,
      "change_counts": true,
      "vs_default": {
-      "live": 16.3,
-      "pbe": 17.1,
-      "shift": 0.8,
-      "shift_se": 0.97,
+      "live": -1.2,
+      "pbe": -1.7,
+      "shift": -0.51,
+      "shift_se": 0.95,
       "shift_counts": false,
-      "live_winner": "this",
-      "pbe_winner": "this"
+      "live_winner": "close",
+      "pbe_winner": "close"
      }
     }
    ],
-   "default_change_pct": 0.76,
+   "default_change_pct": 1.97,
    "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -8908,9 +8778,9 @@
      "niche": true,
      "items": [
       3111,
+      3073,
       3142,
       6696,
-      3073,
       6631,
       6333
      ],
@@ -9146,10 +9016,10 @@
      "items": [
       3047,
       3084,
-      6665,
       2502,
       3083,
-      3075
+      3075,
+      6665
      ],
      "change_pct": -0.2,
      "change_se": 0.07,
@@ -9370,14 +9240,14 @@
       3031,
       3036,
       3153,
-      3072
+      3032
      ],
-     "change_pct": -7.21,
-     "change_se": 1.52,
+     "change_pct": -8.4,
+     "change_se": 1.14,
      "change_counts": true
     }
    ],
-   "default_change_pct": -7.21,
+   "default_change_pct": -8.4,
    "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -9402,14 +9272,14 @@
       3031,
       3036,
       3153,
-      3072
+      3032
      ],
-     "change_pct": 3.04,
-     "change_se": 1.36,
+     "change_pct": 1.96,
+     "change_se": 0.59,
      "change_counts": true
     }
    ],
-   "default_change_pct": 3.04,
+   "default_change_pct": 1.96,
    "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -9429,15 +9299,15 @@
      "default": true,
      "niche": false,
      "items": [
-      3111,
+      3158,
       3084,
       3083,
       2502,
       3075,
-      6665
+      3119
      ],
-     "change_pct": -0.2,
-     "change_se": 0.12,
+     "change_pct": -0.31,
+     "change_se": 0.14,
      "change_counts": false
     },
     {
@@ -9456,10 +9326,10 @@
      "change_se": 0.35,
      "change_counts": false,
      "vs_default": {
-      "live": 18.3,
-      "pbe": 18.8,
-      "shift": 0.44,
-      "shift_se": 0.79,
+      "live": 18.6,
+      "pbe": 19.2,
+      "shift": 0.61,
+      "shift_se": 0.85,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
@@ -9481,17 +9351,17 @@
      "change_se": 0.16,
      "change_counts": false,
      "vs_default": {
-      "live": 36.3,
-      "pbe": 36.6,
-      "shift": 0.37,
-      "shift_se": 0.09,
+      "live": 17.2,
+      "pbe": 17.3,
+      "shift": 0.07,
+      "shift_se": 0.17,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": -0.2,
+   "default_change_pct": -0.31,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -9515,8 +9385,8 @@
       3084,
       3075,
       6665,
-      2502,
-      3083
+      3083,
+      2502
      ],
      "change_pct": 0.12,
      "change_se": 0.06,
@@ -9528,9 +9398,9 @@
      "niche": true,
      "items": [
       3111,
-      3075,
       3109,
       3050,
+      3075,
       3084,
       6665
      ],
@@ -9571,12 +9441,12 @@
       3111,
       3084,
       2502,
+      2501,
       3065,
-      3748,
-      3075
+      3083
      ],
-     "change_pct": 0.41,
-     "change_se": 0.07,
+     "change_pct": -0.23,
+     "change_se": 0.46,
      "change_counts": false
     },
     {
@@ -9595,17 +9465,17 @@
      "change_se": 0.31,
      "change_counts": false,
      "vs_default": {
-      "live": 275.9,
-      "pbe": 278.8,
-      "shift": 2.97,
-      "shift_se": 1.09,
+      "live": 185.6,
+      "pbe": 191.3,
+      "shift": 5.69,
+      "shift_se": 1.98,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": 0.41,
+   "default_change_pct": -0.23,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -9710,41 +9580,41 @@
    },
    "builds": [
     {
-     "style": "lethality",
+     "style": "fighter",
      "default": true,
+     "niche": false,
+     "items": [
+      3111,
+      6610,
+      6692,
+      3161,
+      6333,
+      3053
+     ],
+     "change_pct": -0.21,
+     "change_se": 0.67,
+     "change_counts": false
+    },
+    {
+     "style": "lethality",
+     "default": false,
      "niche": false,
      "items": [
       3111,
       126697,
       2517,
       6333,
-      3161,
-      3065
-     ],
-     "change_pct": -0.1,
-     "change_se": 0.66,
-     "change_counts": false
-    },
-    {
-     "style": "fighter",
-     "default": false,
-     "niche": false,
-     "items": [
-      3111,
       6692,
-      3065,
-      6333,
-      2517,
-      3161
+      6676
      ],
-     "change_pct": 0.6,
-     "change_se": 1.17,
+     "change_pct": 0.03,
+     "change_se": 0.24,
      "change_counts": false,
      "vs_default": {
-      "live": 4.1,
-      "pbe": 4.8,
-      "shift": 0.73,
-      "shift_se": 1.48,
+      "live": 5.6,
+      "pbe": 5.9,
+      "shift": 0.26,
+      "shift_se": 0.94,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
@@ -9766,13 +9636,13 @@
      "change_se": 0.74,
      "change_counts": false,
      "vs_default": {
-      "live": 11.3,
-      "pbe": 10.8,
-      "shift": -0.46,
-      "shift_se": 1.38,
+      "live": -1.1,
+      "pbe": -1.4,
+      "shift": -0.31,
+      "shift_se": 1.19,
       "shift_counts": false,
-      "live_winner": "this",
-      "pbe_winner": "this"
+      "live_winner": "close",
+      "pbe_winner": "close"
      }
     },
     {
@@ -9791,17 +9661,17 @@
      "change_se": 0.05,
      "change_counts": false,
      "vs_default": {
-      "live": 2.9,
-      "pbe": 3.2,
-      "shift": 0.29,
-      "shift_se": 0.29,
+      "live": 1.7,
+      "pbe": 1.6,
+      "shift": -0.03,
+      "shift_se": 0.45,
       "shift_counts": false,
-      "live_winner": "this",
-      "pbe_winner": "this"
+      "live_winner": "close",
+      "pbe_winner": "close"
      }
     }
    ],
-   "default_change_pct": -0.1,
+   "default_change_pct": -0.21,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -10133,10 +10003,10 @@
       3031,
       3036,
       6676,
-      6333
+      3072
      ],
-     "change_pct": -6.87,
-     "change_se": 0.97,
+     "change_pct": -6.7,
+     "change_se": 0.62,
      "change_counts": true
     },
     {
@@ -10155,17 +10025,17 @@
      "change_se": 0.41,
      "change_counts": true,
      "vs_default": {
-      "live": -16.8,
-      "pbe": -16.2,
-      "shift": 0.65,
-      "shift_se": 0.55,
+      "live": -13.6,
+      "pbe": -13.1,
+      "shift": 0.52,
+      "shift_se": 0.24,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
      }
     }
    ],
-   "default_change_pct": -6.87,
+   "default_change_pct": -6.7,
    "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -10190,10 +10060,10 @@
       3031,
       3036,
       6676,
-      6333
+      3072
      ],
-     "change_pct": -0.04,
-     "change_se": 0.93,
+     "change_pct": 0.68,
+     "change_se": 0.34,
      "change_counts": false
     },
     {
@@ -10212,17 +10082,17 @@
      "change_se": 0.37,
      "change_counts": false,
      "vs_default": {
-      "live": -13.6,
-      "pbe": -12.8,
-      "shift": 0.87,
-      "shift_se": 0.76,
+      "live": -10.4,
+      "pbe": -10.1,
+      "shift": 0.23,
+      "shift_se": 0.3,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
      }
     }
    ],
-   "default_change_pct": -0.04,
+   "default_change_pct": 0.68,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -10238,15 +10108,15 @@
      "default": true,
      "niche": false,
      "items": [
-      3047,
+      3111,
       3084,
       3083,
       2502,
       3075,
       6665
      ],
-     "change_pct": 0.88,
-     "change_se": 0.18,
+     "change_pct": 0.49,
+     "change_se": 0.15,
      "change_counts": false
     },
     {
@@ -10265,17 +10135,17 @@
      "change_se": 0.3,
      "change_counts": true,
      "vs_default": {
-      "live": 6.5,
-      "pbe": 9.4,
-      "shift": 2.92,
-      "shift_se": 0.29,
+      "live": 7.3,
+      "pbe": 9.8,
+      "shift": 2.45,
+      "shift_se": 0.27,
       "shift_counts": true,
       "live_winner": "this",
       "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": 0.88,
+   "default_change_pct": 0.49,
    "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -10295,16 +10165,16 @@
      "default": true,
      "niche": false,
      "items": [
-      3047,
+      3111,
       3084,
       3083,
       2502,
       3075,
       6665
      ],
-     "change_pct": 1.11,
-     "change_se": 0.34,
-     "change_counts": true
+     "change_pct": 0.74,
+     "change_se": 0.22,
+     "change_counts": false
     },
     {
      "style": "enchanter",
@@ -10322,17 +10192,17 @@
      "change_se": 0.39,
      "change_counts": true,
      "vs_default": {
-      "live": 6.1,
-      "pbe": 9.1,
-      "shift": 2.97,
-      "shift_se": 0.18,
+      "live": 7.1,
+      "pbe": 9.3,
+      "shift": 2.15,
+      "shift_se": 0.47,
       "shift_counts": true,
       "live_winner": "this",
       "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": 1.11,
+   "default_change_pct": 0.74,
    "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -10357,10 +10227,10 @@
       124011,
       2526,
       3504,
-      6621
+      6617
      ],
-     "change_pct": 0.65,
-     "change_se": 0.03,
+     "change_pct": 0.58,
+     "change_se": 0.05,
      "change_counts": false
     },
     {
@@ -10379,10 +10249,10 @@
      "change_se": 0.23,
      "change_counts": true,
      "vs_default": {
-      "live": -163.9,
-      "pbe": -119.8,
-      "shift": 44.04,
-      "shift_se": 35.01,
+      "live": -199.6,
+      "pbe": -186.6,
+      "shift": 12.92,
+      "shift_se": 0.92,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
@@ -10404,10 +10274,10 @@
      "change_se": 0.13,
      "change_counts": true,
      "vs_default": {
-      "live": -38.0,
-      "pbe": -37.2,
-      "shift": 0.8,
-      "shift_se": 0.12,
+      "live": -47.1,
+      "pbe": -46.2,
+      "shift": 0.92,
+      "shift_se": 0.11,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
@@ -10429,17 +10299,17 @@
      "change_se": 0.39,
      "change_counts": true,
      "vs_default": {
-      "live": -41.2,
-      "pbe": -39.3,
-      "shift": 1.93,
-      "shift_se": 0.15,
+      "live": -45.9,
+      "pbe": -43.7,
+      "shift": 2.13,
+      "shift_se": 0.25,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
      }
     }
    ],
-   "default_change_pct": 0.65,
+   "default_change_pct": 0.58,
    "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -10464,10 +10334,10 @@
       124011,
       2526,
       3504,
-      6621
+      6617
      ],
-     "change_pct": -0.14,
-     "change_se": 0.02,
+     "change_pct": -0.16,
+     "change_se": 0.03,
      "change_counts": false
     },
     {
@@ -10486,10 +10356,10 @@
      "change_se": 0.24,
      "change_counts": false,
      "vs_default": {
-      "live": -86.2,
-      "pbe": -51.7,
-      "shift": 34.54,
-      "shift_se": 35.12,
+      "live": -89.1,
+      "pbe": -121.7,
+      "shift": -32.62,
+      "shift_se": 32.61,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
@@ -10511,10 +10381,10 @@
      "change_se": 0.11,
      "change_counts": false,
      "vs_default": {
-      "live": -36.9,
-      "pbe": -36.9,
-      "shift": -0.09,
-      "shift_se": 0.12,
+      "live": -45.9,
+      "pbe": -45.9,
+      "shift": -0.07,
+      "shift_se": 0.13,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
@@ -10536,17 +10406,17 @@
      "change_se": 0.27,
      "change_counts": true,
      "vs_default": {
-      "live": -36.1,
-      "pbe": -36.6,
-      "shift": -0.56,
-      "shift_se": 0.14,
+      "live": -40.5,
+      "pbe": -41.0,
+      "shift": -0.51,
+      "shift_se": 0.16,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
      }
     }
    ],
-   "default_change_pct": -0.14,
+   "default_change_pct": -0.16,
    "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -10571,10 +10441,10 @@
       2501,
       3083,
       3053,
-      3748
+      2517
      ],
-     "change_pct": -0.06,
-     "change_se": 0.07,
+     "change_pct": 0.29,
+     "change_se": 0.3,
      "change_counts": false
     },
     {
@@ -10593,17 +10463,17 @@
      "change_se": 0.35,
      "change_counts": false,
      "vs_default": {
-      "live": 185.7,
-      "pbe": 185.1,
-      "shift": -0.6,
-      "shift_se": 1.67,
+      "live": -5.8,
+      "pbe": -6.1,
+      "shift": -0.35,
+      "shift_se": 0.07,
       "shift_counts": false,
-      "live_winner": "this",
-      "pbe_winner": "this"
+      "live_winner": "default",
+      "pbe_winner": "default"
      }
     }
    ],
-   "default_change_pct": -0.06,
+   "default_change_pct": 0.29,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -10918,44 +10788,44 @@
    },
    "builds": [
     {
-     "style": "ap",
+     "style": "tank",
      "default": true,
      "niche": false,
      "items": [
       3008,
-      2501,
-      4645,
-      3089,
-      6653,
-      2510
+      3084,
+      2510,
+      4633,
+      6333,
+      6653
      ],
-     "change_pct": -0.27,
-     "change_se": 0.35,
+     "change_pct": -0.42,
+     "change_se": 0.39,
      "change_counts": false
     },
     {
-     "style": "tank",
+     "style": "ap",
      "default": false,
      "niche": false,
      "items": [
       3111,
-      3084,
       2510,
-      4633,
       6653,
-      3083
+      4645,
+      4633,
+      3089
      ],
-     "change_pct": -0.29,
-     "change_se": 0.25,
+     "change_pct": -0.55,
+     "change_se": 0.23,
      "change_counts": false,
      "vs_default": {
-      "live": 5.4,
-      "pbe": 5.1,
-      "shift": -0.31,
-      "shift_se": 0.22,
+      "live": -11.6,
+      "pbe": -11.6,
+      "shift": -0.06,
+      "shift_se": 0.47,
       "shift_counts": false,
-      "live_winner": "close",
-      "pbe_winner": "close"
+      "live_winner": "default",
+      "pbe_winner": "default"
      }
     },
     {
@@ -10974,17 +10844,17 @@
      "change_se": 0.28,
      "change_counts": false,
      "vs_default": {
-      "live": 35.6,
-      "pbe": 36.5,
-      "shift": 0.9,
-      "shift_se": 0.37,
+      "live": -8.1,
+      "pbe": -7.6,
+      "shift": 0.5,
+      "shift_se": 0.39,
       "shift_counts": false,
-      "live_winner": "this",
-      "pbe_winner": "this"
+      "live_winner": "default",
+      "pbe_winner": "default"
      }
     }
    ],
-   "default_change_pct": -0.27,
+   "default_change_pct": -0.42,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -11009,10 +10879,10 @@
       4645,
       6653,
       3116,
-      3742
+      4401
      ],
-     "change_pct": -0.21,
-     "change_se": 0.34,
+     "change_pct": -0.3,
+     "change_se": 0.25,
      "change_counts": false
     },
     {
@@ -11031,10 +10901,10 @@
      "change_se": 0.26,
      "change_counts": false,
      "vs_default": {
-      "live": 9.1,
-      "pbe": 9.1,
-      "shift": 0.03,
-      "shift_se": 0.19,
+      "live": 8.3,
+      "pbe": 8.5,
+      "shift": 0.16,
+      "shift_se": 0.18,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
@@ -11056,17 +10926,17 @@
      "change_se": 0.42,
      "change_counts": false,
      "vs_default": {
-      "live": 34.0,
-      "pbe": 34.1,
-      "shift": 0.08,
-      "shift_se": 0.33,
+      "live": 34.5,
+      "pbe": 34.4,
+      "shift": -0.01,
+      "shift_se": 0.29,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": -0.21,
+   "default_change_pct": -0.3,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -11307,14 +11177,14 @@
      "default": true,
      "niche": false,
      "items": [
-      3047,
+      3111,
       3084,
       3083,
       2502,
       3075,
       6665
      ],
-     "change_pct": 0.08,
+     "change_pct": 0.06,
      "change_se": 0.08,
      "change_counts": false
     },
@@ -11334,9 +11204,9 @@
      "change_se": 0.02,
      "change_counts": false,
      "vs_default": {
-      "live": 3.3,
-      "pbe": 3.4,
-      "shift": 0.15,
+      "live": 3.5,
+      "pbe": 3.6,
+      "shift": 0.08,
       "shift_se": 0.04,
       "shift_counts": false,
       "live_winner": "this",
@@ -11344,7 +11214,7 @@
      }
     }
    ],
-   "default_change_pct": 0.08,
+   "default_change_pct": 0.06,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -11556,15 +11426,15 @@
      "default": true,
      "niche": false,
      "items": [
-      3008,
+      3111,
       3084,
       2502,
       3065,
       4633,
       3083
      ],
-     "change_pct": -0.26,
-     "change_se": 0.1,
+     "change_pct": 0.01,
+     "change_se": 0.16,
      "change_counts": false
     },
     {
@@ -11583,17 +11453,17 @@
      "change_se": 0.18,
      "change_counts": false,
      "vs_default": {
-      "live": 94.5,
-      "pbe": 96.1,
-      "shift": 1.64,
-      "shift_se": 1.3,
+      "live": 97.2,
+      "pbe": 98.6,
+      "shift": 1.36,
+      "shift_se": 1.25,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": -0.26,
+   "default_change_pct": 0.01,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -11609,20 +11479,45 @@
    },
    "builds": [
     {
-     "style": "fighter",
+     "style": "ap",
      "default": true,
      "niche": false,
      "items": [
       3008,
+      3100,
+      4645,
+      3089,
+      4646,
+      3135
+     ],
+     "change_pct": -0.15,
+     "change_se": 0.07,
+     "change_counts": false
+    },
+    {
+     "style": "fighter",
+     "default": false,
+     "niche": false,
+     "items": [
+      3111,
       3508,
       123430,
       6333,
-      3031,
-      3135
+      3004,
+      2517
      ],
-     "change_pct": 0.32,
-     "change_se": 0.59,
-     "change_counts": false
+     "change_pct": -0.22,
+     "change_se": 0.07,
+     "change_counts": false,
+     "vs_default": {
+      "live": 889.7,
+      "pbe": 867.4,
+      "shift": -22.29,
+      "shift_se": 22.67,
+      "shift_counts": false,
+      "live_winner": "this",
+      "pbe_winner": "this"
+     }
     },
     {
      "style": "crit",
@@ -11640,47 +11535,20 @@
      "change_se": 0.14,
      "change_counts": false,
      "vs_default": {
-      "live": 6.9,
-      "pbe": 3.6,
-      "shift": -3.24,
-      "shift_se": 3.37,
+      "live": 1167.0,
+      "pbe": 1136.2,
+      "shift": -30.83,
+      "shift_se": 29.64,
       "shift_counts": false,
       "live_winner": "this",
-      "pbe_winner": "close"
-     }
-    },
-    {
-     "style": "ap",
-     "default": false,
-     "niche": false,
-     "items": [
-      3111,
-      3100,
-      3135,
-      3089,
-      4645,
-      4633
-     ],
-     "change_pct": -0.47,
-     "change_se": 0.21,
-     "change_counts": false,
-     "vs_default": {
-      "live": -13.9,
-      "pbe": -14.9,
-      "shift": -0.97,
-      "shift_se": 0.82,
-      "shift_counts": false,
-      "live_winner": "default",
-      "pbe_winner": "default"
+      "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": 0.32,
+   "default_change_pct": -0.15,
    "moves": false,
    "overtakes_default": [],
-   "falls_behind_default": [
-    "crit"
-   ]
+   "falls_behind_default": []
   },
   {
    "champion": "TahmKench",
@@ -11752,18 +11620,18 @@
      "items": [
       3008,
       126697,
-      6698,
-      6333,
       2517,
-      3036
+      6698,
+      3036,
+      6696
      ],
-     "change_pct": -1.13,
-     "change_se": 0.57,
-     "change_counts": false
+     "change_pct": -1.34,
+     "change_se": 0.53,
+     "change_counts": true
     }
    ],
-   "default_change_pct": -1.13,
-   "moves": false,
+   "default_change_pct": -1.34,
+   "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
   },
@@ -11816,10 +11684,10 @@
      "items": [
       3020,
       2510,
-      2503,
       6653,
       3089,
-      3118
+      3118,
+      4645
      ],
      "change_pct": -0.01,
      "change_se": 0.01,
@@ -11841,10 +11709,10 @@
      "change_se": 0.3,
      "change_counts": false,
      "vs_default": {
-      "live": -17.9,
-      "pbe": -17.8,
+      "live": -12.7,
+      "pbe": -12.6,
       "shift": 0.05,
-      "shift_se": 0.25,
+      "shift_se": 0.26,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
@@ -12085,15 +11953,15 @@
      "default": true,
      "niche": false,
      "items": [
-      3006,
+      3008,
       3032,
+      6675,
       3031,
       3036,
-      3153,
-      6676
+      3153
      ],
-     "change_pct": -6.47,
-     "change_se": 0.91,
+     "change_pct": -6.34,
+     "change_se": 0.42,
      "change_counts": true
     },
     {
@@ -12112,17 +11980,17 @@
      "change_se": 0.22,
      "change_counts": true,
      "vs_default": {
-      "live": -40.1,
-      "pbe": -40.6,
-      "shift": -0.5,
-      "shift_se": 0.71,
+      "live": -42.7,
+      "pbe": -43.3,
+      "shift": -0.58,
+      "shift_se": 0.34,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
      }
     }
    ],
-   "default_change_pct": -6.47,
+   "default_change_pct": -6.34,
    "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -12142,15 +12010,15 @@
      "default": true,
      "niche": false,
      "items": [
-      3006,
+      3008,
       3032,
+      6675,
       3031,
       3036,
-      3153,
-      6676
+      3153
      ],
-     "change_pct": -0.02,
-     "change_se": 0.89,
+     "change_pct": 0.21,
+     "change_se": 0.77,
      "change_counts": false
     },
     {
@@ -12169,17 +12037,17 @@
      "change_se": 0.21,
      "change_counts": true,
      "vs_default": {
-      "live": -41.9,
-      "pbe": -41.2,
-      "shift": 0.7,
-      "shift_se": 0.56,
+      "live": -44.8,
+      "pbe": -44.2,
+      "shift": 0.56,
+      "shift_se": 0.51,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
      }
     }
    ],
-   "default_change_pct": -0.02,
+   "default_change_pct": 0.21,
    "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -12195,44 +12063,44 @@
    },
    "builds": [
     {
-     "style": "ap",
-     "default": true,
-     "niche": false,
-     "items": [
-      3008,
-      4005,
-      2503,
-      6653,
-      4645,
-      3089
-     ],
-     "change_pct": -0.02,
-     "change_se": 0.08,
-     "change_counts": false
-    },
-    {
      "style": "fighter",
-     "default": false,
+     "default": true,
      "niche": false,
      "items": [
       3111,
       3078,
       3153,
       6333,
-      3748,
-      6610
+      3065,
+      3074
      ],
-     "change_pct": 0.33,
-     "change_se": 0.5,
+     "change_pct": -0.22,
+     "change_se": 1.06,
+     "change_counts": false
+    },
+    {
+     "style": "ap",
+     "default": false,
+     "niche": false,
+     "items": [
+      3111,
+      4005,
+      2503,
+      6653,
+      3118,
+      3089
+     ],
+     "change_pct": 0.0,
+     "change_se": 0.0,
      "change_counts": false,
      "vs_default": {
-      "live": 160.1,
-      "pbe": 161.0,
-      "shift": 0.91,
-      "shift_se": 1.52,
+      "live": -61.6,
+      "pbe": -61.5,
+      "shift": 0.09,
+      "shift_se": 0.41,
       "shift_counts": false,
-      "live_winner": "this",
-      "pbe_winner": "this"
+      "live_winner": "default",
+      "pbe_winner": "default"
      }
     },
     {
@@ -12251,10 +12119,10 @@
      "change_se": 0.0,
      "change_counts": false,
      "vs_default": {
-      "live": -27.3,
-      "pbe": -27.3,
-      "shift": -0.0,
-      "shift_se": 0.01,
+      "live": -14.2,
+      "pbe": -14.1,
+      "shift": 0.04,
+      "shift_se": 0.25,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
@@ -12276,13 +12144,13 @@
      "change_se": 0.03,
      "change_counts": false,
      "vs_default": {
-      "live": 22.0,
-      "pbe": 22.0,
-      "shift": 0.03,
-      "shift_se": 0.08,
+      "live": -52.5,
+      "pbe": -52.3,
+      "shift": 0.11,
+      "shift_se": 0.51,
       "shift_counts": false,
-      "live_winner": "this",
-      "pbe_winner": "this"
+      "live_winner": "default",
+      "pbe_winner": "default"
      }
     },
     {
@@ -12301,13 +12169,13 @@
      "change_se": 0.48,
      "change_counts": true,
      "vs_default": {
-      "live": 144.4,
-      "pbe": 141.2,
-      "shift": -3.19,
-      "shift_se": 1.22,
-      "shift_counts": true,
-      "live_winner": "this",
-      "pbe_winner": "this"
+      "live": -4.7,
+      "pbe": -5.8,
+      "shift": -1.07,
+      "shift_se": 1.2,
+      "shift_counts": false,
+      "live_winner": "close",
+      "pbe_winner": "default"
      }
     },
     {
@@ -12326,17 +12194,17 @@
      "change_se": 0.03,
      "change_counts": false,
      "vs_default": {
-      "live": -9.8,
-      "pbe": -9.8,
-      "shift": -0.02,
-      "shift_se": 0.04,
+      "live": 0.3,
+      "pbe": 0.2,
+      "shift": -0.05,
+      "shift_se": 0.2,
       "shift_counts": false,
-      "live_winner": "default",
-      "pbe_winner": "default"
+      "live_winner": "close",
+      "pbe_winner": "close"
      }
     }
    ],
-   "default_change_pct": -0.02,
+   "default_change_pct": -0.22,
    "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -12357,14 +12225,14 @@
      "niche": false,
      "items": [
       3006,
-      3153,
-      6333,
-      3074,
+      6676,
+      6698,
       3031,
-      3046
+      3153,
+      3036
      ],
-     "change_pct": -6.83,
-     "change_se": 0.9,
+     "change_pct": -7.69,
+     "change_se": 0.74,
      "change_counts": true
     },
     {
@@ -12383,17 +12251,17 @@
      "change_se": 0.64,
      "change_counts": true,
      "vs_default": {
-      "live": -2.6,
-      "pbe": -3.1,
-      "shift": -0.48,
-      "shift_se": 1.07,
+      "live": -24.3,
+      "pbe": -23.9,
+      "shift": 0.3,
+      "shift_se": 0.27,
       "shift_counts": false,
       "live_winner": "default",
-      "pbe_winner": "close"
+      "pbe_winner": "default"
      }
     }
    ],
-   "default_change_pct": -6.83,
+   "default_change_pct": -7.69,
    "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -12414,14 +12282,14 @@
      "niche": false,
      "items": [
       3006,
-      3153,
-      6333,
-      3074,
+      6676,
+      6698,
       3031,
-      3046
+      3153,
+      3036
      ],
-     "change_pct": -0.55,
-     "change_se": 0.82,
+     "change_pct": -0.82,
+     "change_se": 0.61,
      "change_counts": false
     },
     {
@@ -12440,17 +12308,17 @@
      "change_se": 0.48,
      "change_counts": true,
      "vs_default": {
-      "live": -20.0,
-      "pbe": -20.4,
-      "shift": -0.47,
-      "shift_se": 0.83,
+      "live": -27.7,
+      "pbe": -27.9,
+      "shift": -0.22,
+      "shift_se": 0.45,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
      }
     }
    ],
-   "default_change_pct": -0.55,
+   "default_change_pct": -0.82,
    "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -12783,8 +12651,8 @@
      "niche": true,
      "items": [
       3008,
-      2502,
       3084,
+      2502,
       3065,
       3083,
       6665
@@ -12991,14 +12859,14 @@
      "niche": false,
      "items": [
       3006,
+      6676,
       3153,
-      3087,
       3032,
       3085,
-      3124
+      3031
      ],
-     "change_pct": -5.52,
-     "change_se": 0.18,
+     "change_pct": -6.95,
+     "change_se": 0.5,
      "change_counts": true
     },
     {
@@ -13017,10 +12885,35 @@
      "change_se": 0.53,
      "change_counts": true,
      "vs_default": {
-      "live": -20.8,
-      "pbe": -18.5,
-      "shift": 2.29,
-      "shift_se": 0.55,
+      "live": -35.4,
+      "pbe": -32.5,
+      "shift": 2.91,
+      "shift_se": 0.65,
+      "shift_counts": true,
+      "live_winner": "default",
+      "pbe_winner": "default"
+     }
+    },
+    {
+     "style": "ap",
+     "default": false,
+     "niche": false,
+     "items": [
+      3008,
+      3089,
+      3115,
+      3135,
+      4645,
+      3124
+     ],
+     "change_pct": -0.27,
+     "change_se": 0.19,
+     "change_counts": false,
+     "vs_default": {
+      "live": -56.9,
+      "pbe": -53.7,
+      "shift": 3.11,
+      "shift_se": 0.35,
       "shift_counts": true,
       "live_winner": "default",
       "pbe_winner": "default"
@@ -13042,42 +12935,17 @@
      "change_se": 0.56,
      "change_counts": true,
      "vs_default": {
-      "live": -33.0,
-      "pbe": -33.1,
-      "shift": -0.17,
-      "shift_se": 0.4,
+      "live": -45.3,
+      "pbe": -44.6,
+      "shift": 0.7,
+      "shift_se": 0.38,
       "shift_counts": false,
-      "live_winner": "default",
-      "pbe_winner": "default"
-     }
-    },
-    {
-     "style": "ap",
-     "default": false,
-     "niche": false,
-     "items": [
-      3008,
-      3089,
-      3115,
-      3135,
-      4645,
-      3124
-     ],
-     "change_pct": -0.27,
-     "change_se": 0.19,
-     "change_counts": false,
-     "vs_default": {
-      "live": -47.1,
-      "pbe": -44.2,
-      "shift": 2.94,
-      "shift_se": 0.19,
-      "shift_counts": true,
       "live_winner": "default",
       "pbe_winner": "default"
      }
     }
    ],
-   "default_change_pct": -5.52,
+   "default_change_pct": -6.95,
    "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -13098,15 +12966,15 @@
      "niche": false,
      "items": [
       3006,
+      6676,
       3153,
-      3087,
       3032,
       3085,
-      3124
+      3031
      ],
-     "change_pct": -0.41,
-     "change_se": 0.48,
-     "change_counts": false
+     "change_pct": 1.48,
+     "change_se": 0.36,
+     "change_counts": true
     },
     {
      "style": "onhit",
@@ -13124,35 +12992,10 @@
      "change_se": 0.97,
      "change_counts": false,
      "vs_default": {
-      "live": -8.1,
-      "pbe": -6.4,
-      "shift": 1.74,
-      "shift_se": 0.81,
-      "shift_counts": true,
-      "live_winner": "default",
-      "pbe_winner": "default"
-     }
-    },
-    {
-     "style": "lethality",
-     "default": false,
-     "niche": false,
-     "items": [
-      3006,
-      126697,
-      3004,
-      6694,
-      6676,
-      3814
-     ],
-     "change_pct": 0.82,
-     "change_se": 0.4,
-     "change_counts": false,
-     "vs_default": {
-      "live": -45.4,
-      "pbe": -44.7,
-      "shift": 0.68,
-      "shift_se": 0.26,
+      "live": -14.8,
+      "pbe": -14.8,
+      "shift": -0.01,
+      "shift_se": 0.64,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
@@ -13174,17 +13017,42 @@
      "change_se": 0.15,
      "change_counts": false,
      "vs_default": {
-      "live": -48.5,
-      "pbe": -48.2,
-      "shift": 0.31,
-      "shift_se": 0.31,
+      "live": -52.3,
+      "pbe": -52.9,
+      "shift": -0.61,
+      "shift_se": 0.11,
+      "shift_counts": false,
+      "live_winner": "default",
+      "pbe_winner": "default"
+     }
+    },
+    {
+     "style": "lethality",
+     "default": false,
+     "niche": false,
+     "items": [
+      3006,
+      126697,
+      3004,
+      6694,
+      6676,
+      3814
+     ],
+     "change_pct": 0.82,
+     "change_se": 0.4,
+     "change_counts": false,
+     "vs_default": {
+      "live": -49.4,
+      "pbe": -49.7,
+      "shift": -0.32,
+      "shift_se": 0.38,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
      }
     }
    ],
-   "default_change_pct": -0.41,
+   "default_change_pct": 1.48,
    "moves": true,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -13590,8 +13458,8 @@
      "niche": true,
      "items": [
       3111,
-      3087,
       3153,
+      3087,
       6672,
       126697,
       6676
@@ -13722,8 +13590,8 @@
      "niche": true,
      "items": [
       3111,
-      3087,
       3153,
+      3087,
       6672,
       126697,
       6676
@@ -13947,48 +13815,48 @@
    },
    "builds": [
     {
-     "style": "ap",
+     "style": "tank",
      "default": true,
      "niche": false,
      "items": [
       3020,
-      4645,
-      3135,
-      3089,
-      4646,
-      4633
-     ],
-     "change_pct": -0.44,
-     "change_se": 0.16,
-     "change_counts": false
-    },
-    {
-     "style": "tank",
-     "default": false,
-     "niche": false,
-     "items": [
-      3158,
       3084,
       3083,
       4633,
       3065,
-      6653
+      3089
      ],
-     "change_pct": -0.18,
-     "change_se": 0.4,
+     "change_pct": -0.11,
+     "change_se": 0.36,
+     "change_counts": false
+    },
+    {
+     "style": "ap",
+     "default": false,
+     "niche": false,
+     "items": [
+      3020,
+      4633,
+      4629,
+      3089,
+      4645,
+      3135
+     ],
+     "change_pct": -0.1,
+     "change_se": 0.14,
      "change_counts": false,
      "vs_default": {
-      "live": 11.4,
-      "pbe": 11.7,
-      "shift": 0.29,
-      "shift_se": 0.78,
+      "live": -7.7,
+      "pbe": -7.5,
+      "shift": 0.15,
+      "shift_se": 0.29,
       "shift_counts": false,
-      "live_winner": "this",
-      "pbe_winner": "this"
+      "live_winner": "default",
+      "pbe_winner": "default"
      }
     }
    ],
-   "default_change_pct": -0.44,
+   "default_change_pct": -0.11,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -14050,9 +13918,9 @@
      "niche": true,
      "items": [
       3006,
+      3087,
       6333,
       3004,
-      3087,
       2510,
       4633
      ],
@@ -14120,10 +13988,10 @@
       3153,
       3065,
       6333,
-      6610
+      3075
      ],
-     "change_pct": 0.2,
-     "change_se": 0.46,
+     "change_pct": -0.09,
+     "change_se": 0.71,
      "change_counts": false
     },
     {
@@ -14142,10 +14010,10 @@
      "change_se": 0.36,
      "change_counts": false,
      "vs_default": {
-      "live": -20.9,
-      "pbe": -20.8,
-      "shift": 0.09,
-      "shift_se": 0.48,
+      "live": -17.4,
+      "pbe": -17.1,
+      "shift": 0.3,
+      "shift_se": 0.69,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
@@ -14167,10 +14035,10 @@
      "change_se": 0.55,
      "change_counts": false,
      "vs_default": {
-      "live": 7.3,
-      "pbe": 7.2,
-      "shift": -0.18,
-      "shift_se": 0.89,
+      "live": 12.0,
+      "pbe": 12.0,
+      "shift": 0.09,
+      "shift_se": 1.36,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
@@ -14192,17 +14060,17 @@
      "change_se": 0.13,
      "change_counts": false,
      "vs_default": {
-      "live": -9.3,
-      "pbe": -9.6,
-      "shift": -0.32,
-      "shift_se": 0.2,
+      "live": -5.1,
+      "pbe": -5.0,
+      "shift": 0.09,
+      "shift_se": 0.54,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
      }
     }
    ],
-   "default_change_pct": 0.2,
+   "default_change_pct": -0.09,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -14623,8 +14491,8 @@
      "niche": true,
      "items": [
       3111,
-      3078,
       6610,
+      3078,
       3161,
       2501,
       3004
@@ -14680,8 +14548,8 @@
      "niche": true,
      "items": [
       3111,
-      3078,
       6610,
+      3078,
       3161,
       2501,
       3004
@@ -17542,7 +17410,6 @@
  ],
  "fresh_start": [],
  "flags": [
-  "New augment Surge Field: the simulator has no effect for it (No effect in the simulator: its values couldn't be read), so simulated builds ignore it; the engine ranks it from game data only (augment prior on day 1).",
   "Item Iceborn Gauntlet (changed) has engine data in web/src/data/augment-item-shift.json, web/src/data/augment-lean-in.json, web/src/data/breakpoints.json, web/src/data/card-slot-swaps.json, web/src/data/core-strictness.json, web/src/data/descriptions.json, web/src/data/fun-builds.json, web/src/data/item-buy-slot.json, web/src/data/item-drivers.json, web/src/data/item-groups.json, web/src/data/item-keywords.json, web/src/data/item-labels.json, web/src/data/item-limits.json, web/src/data/item-purpose.json, web/src/data/item-sim.json, web/src/data/masterwork-value.json, web/src/data/part-ranks.json, web/src/lib/engine/build-engine.ts: re-check those rules once live data arrives.",
   "Item Ultra Hydra (changed) has engine data in web/src/data/descriptions.json, web/src/data/item-groups.json, web/src/data/item-limits.json, web/src/lib/engine/build-engine.ts: re-check those rules once live data arrives.",
   "PBE tracker change to champion Kennen is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
@@ -17592,7 +17459,7 @@
    "Lucian",
    "MasterYi",
    "MissFortune",
-   "Naafiri",
+   "MonkeyKing",
    "Nilah",
    "Nocturne",
    "Olaf",
@@ -17605,6 +17472,7 @@
    "Shaco",
    "Sivir",
    "Smolder",
+   "Talon",
    "Tristana",
    "Trundle",
    "Tryndamere",
@@ -17642,6 +17510,6 @@
    "Yorick:8010",
    "Ziggs:3135"
   ],
-  "flags": 8
+  "flags": 7
  }
 }

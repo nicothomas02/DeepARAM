@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { getParam, setParams } from "@/lib/url-state";
-import { T, useNames } from "@/components/I18n";
+import { T, useNames, useT } from "@/components/I18n";
 import DeepScore from "@/components/DeepScore";
 import TipButton, { Mark, MarkIcon, type TipPart } from "@/components/TipButton";
 import { STYLE_ICON } from "@/lib/build-labels";
@@ -27,6 +27,9 @@ export type BuildTab = {
   /** A played variant's signature item (Yunara's on-hit build around Sword of the Blossoming Dawn): drawn after the name
    *  as "+ [item]". */
   variant?: { id: number; name: string; icon: string | null };
+  /** Augments the tab's style relies on (lib/tab-augments.ts): a "!" before the tab lists them on hover, focus or tap.
+   *  `all`: it needs every one (a Hybrid tab's pair), else any one of them. */
+  needs?: { all: boolean; augments: { id: number; name: string; icon: string }[] };
   /** A projected playstyle: the simulator's best build for a style no player build covers (lib/fun-builds.ts). */
   projected?: boolean;
   panel: ReactNode;
@@ -84,6 +87,7 @@ export default function StyleTabs({ tabs, param, open }: { tabs: BuildTab[]; par
       <div className="cp-style-tablist" role="tablist">
         {tabs.map((t, i) => (
           <div key={t.key} className={`cp-tab${i === on ? " on" : ""}${t.projected ? " projected" : ""}`} data-style={t.style ?? undefined}>
+            {t.needs && t.needs.augments.length > 0 && <NeedsMark needs={t.needs} tab={t.key} />}
             <button type="button" role="tab" id={`build-tab-${t.key}`} aria-selected={i === on} aria-controls={`build-panel-${t.key}`} onClick={() => pick(i)}>
               {t.style && STYLE_ICON[t.style] && (
                 // eslint-disable-next-line @next/next/no-img-element -- a 16px local icon
@@ -152,3 +156,32 @@ function fmtShare(s: number): string {
   const p = s * 100;
   return p < 1 ? "<1%" : p < 10 ? `${p.toFixed(1)}%` : `${Math.round(p)}%`;
 }
+
+// The "!" before a tab whose style relies on certain augments (Nico 2026-12-07: "add an '!' in front of build tabs
+// that rely on specific augment(s) like ap qiyana needing overloaded/escapade"): the augments' icons and names open
+// under the tab row on hover, focus or tap; the aria-label says the same.
+function NeedsMark({ needs, tab }: { needs: NonNullable<BuildTab["needs"]>; tab: string }) {
+  const t = useT("champions");
+  const names = useNames();
+  const lead = t(needs.all ? "Relies on both augments" : "Relies on one of these augments");
+  const list = needs.augments.map((a) => names("augments", a.id, a.name));
+  const id = `build-needs-${tab}`;
+  return (
+    <>
+      <button type="button" className="cp-needs" aria-label={`${lead}: ${list.join(", ")}`} aria-describedby={id}>
+        !
+      </button>
+      <span className="cp-needs-tip" id={id} role="tooltip">
+        <b>{lead}</b>
+        {needs.augments.map((a, i) => (
+          <span key={a.id} className="cp-needs-aug">
+            {/* eslint-disable-next-line @next/next/no-img-element -- a 20px local icon */}
+            <img src={a.icon} alt="" width={20} height={20} loading="lazy" />
+            {list[i]}
+          </span>
+        ))}
+      </span>
+    </>
+  );
+}
+

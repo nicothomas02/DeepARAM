@@ -128,6 +128,15 @@ int main(int argc, char** argv) {
               "ADAPt converts Master of Duality's AD stacks to AP (convert_stacks)");
         CHECK(std::abs(stackDps(lib, modOnly) - stackDps(raw, modOnly)) < 1e-9 * stackDps(raw, modOnly),
               "with no converter or amplifier, stacks are unchanged");
+        // An ability that applies on-hit charges Energized items (energize_ability_onhit): Ezreal's Q fills Statikk Shiv sooner.
+        Library noCharge = lib;
+        noCharge.rules.energizeAbilityOnhit = 0;
+        auto shivDps = [&](const Library& l) {
+            Scenario d = l.scenarioFor(*l.find("Ezreal"));
+            d.fixedTarget = true;
+            return meanDps(l, *l.find("Ezreal"), Build{{"statikk", "trinity"}, {}}, d, 600);
+        };
+        CHECK(shivDps(lib) > shivDps(noCharge), "an ability that applies on-hit charges Statikk Shiv (energize_ability_onhit)");
         Library picked = lib;
         picked.enemyTeam = {"Malphite:hp=6000:armor=300", "Brand"};
         const Scenario psc = picked.scenarioFor(*ahri);
