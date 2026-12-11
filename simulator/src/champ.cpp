@@ -878,6 +878,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.dotTick = m["dot_tick"].asNumber(lib.rules.dotTick);
     lib.rules.spellbladeWindow = m["spellblade_window"].asNumber(lib.rules.spellbladeWindow);
     lib.rules.etherealSpellblade = m["ethereal_spellblade"].asNumber(lib.rules.etherealSpellblade);
+    lib.rules.abilityOnhitEmpowered = m["ability_onhit_empowered"].asNumber(lib.rules.abilityOnhitEmpowered);
     lib.rules.enemyAbilities = m["enemy_abilities"].asNumber(lib.rules.enemyAbilities);
     lib.rules.enemyHitChance = m["enemy_hit_chance"].asNumber(lib.rules.enemyHitChance);
     lib.rules.enemyDodgeMsRef = m["enemy_dodge_ms_ref"].asNumber(lib.rules.enemyDodgeMsRef);
@@ -1862,6 +1863,7 @@ private:
     struct Placed { bool on = false; Vec at; double since = 0, lastIn = 0, readyAt = 0, clock = -1; };
     std::map<const Ability*, Placed> placed_;  // placed toggles (Anivia R): where each stands and since when
     std::vector<const Ability*> onhitAbilities_;
+    bool abilityOnHitCall_ = false;  // an ability is applying its own on-hit effects (onHitAgain from castAbility)
     const Enemy* abilityOnHitOn_ = nullptr;  // the target the ability being cast applied on-hit effects to itself
     double vileDot_ = 0;  // seconds of damage over time the hit being dealt keeps ticking (Vile Decay stacks per tick)
     bool dead_ = false;
@@ -5373,8 +5375,10 @@ private:
                 // 6 Energize stacks per hit, like an attack without Electroshock's bonus (League wiki, Statikk Shiv).
                 if (!energized_.empty() && rules_.energizeAbilityOnhit > 0) energize_ = std::min(100.0, energize_ + 6.0);
                 onHitSkip_ = &a.onHitSkip;
+                abilityOnHitCall_ = true;
                 onHitAgain(e, a.onHitEff);
                 for (int r = 0; r < a.onHitRepeat && e->alive; ++r) onHitAgain(e, a.onHitRepeatEff);  // Master Yi Q's later marks
+                abilityOnHitCall_ = false;
                 onHitSkip_ = nullptr;
                 onhitProcs(e, false);  // the champion's every-hit on-hit abilities, as before
                 // Mystic Punch is an on-hit effect (its text: "On-Hit: reduce the cooldown of your abilities"), so an
@@ -6131,6 +6135,17 @@ private:
         if (from && rules_.etherealSpellblade > 0 && spellbladeArmed_ && static_cast<int>(get(*from->fx, "trig_on")) == OnAbility &&
             t_ - spellbladeArmedAt_ <= rules_.spellbladeWindow)
             procSpellblade(e);
+        if (!e->alive) return;
+        // A stored "next Attack deals ... On-Hit" effect (trig_onhit_empower: The Boom and the Bass, Sap Magic) is used
+        // up by the next on-hit trigger after an ability cast (model ability_onhit_empowered): an ability's own on-hit
+        // application (Akshan E, Ezreal Q) or one through Ethereal Weapon or BEES!!!, at that application's
+        // effectiveness, as Spellblade is (ethereal_spellblade). Nico in game 2026-12-11 ("Boom and the Bass triggers off
+        // abilities with ethereal I think"); the game text says only "your next Attack".
+        if (rules_.abilityOnhitEmpowered > 0 && !boltEmpower_ &&
+            (abilityOnHitCall_ || (from && static_cast<int>(get(*from->fx, "trig_on")) == OnAbility)))
+            for (auto& tr : trigs_)
+                if (&tr != from && get(*tr.fx, "trig_onhit_empower") > 0 && static_cast<int>(get(*tr.fx, "trig_on")) == OnAttack && e->alive)
+                    fireTrig(tr, e, eff);
         if (!e->alive) return;
         applyOnHit(e, eff);
         cleave(e, eff);  // Tiamat, Stridebreaker and Titanic Hydra's Cleave apply again (wiki Phantom Hit record)
