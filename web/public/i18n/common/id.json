@@ -213,7 +213,7 @@
  "See all champions →": "Lihat semua champion →",
  "{ds} DeepScore · {wr} win · {pr} pick": "{ds} DeepScore · {wr} menang · {pr} dipilih",
  "This page doesn't exist.": "Halaman ini tidak ada.",
- "It may have moved, or the link has a typo. Search with / or ⌘K, or try one of these.": "Mungkin sudah dipindahkan, atau ada salah ketik di tautannya. Cari dengan / atau ⌘K, atau coba salah satu ini.",
+ "It may have moved, or the link has a typo. Search with / or {key}, or try one of these.": "Mungkin sudah dipindahkan, atau ada salah ketik di tautannya. Cari dengan / atau {key}, atau coba salah satu ini.",
  "Did you mean": "Maksud kamu",
  "Stats over": "Statistik untuk",
  "Last patch": "Patch sebelumnya",

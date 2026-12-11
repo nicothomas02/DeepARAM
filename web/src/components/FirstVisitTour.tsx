@@ -94,7 +94,7 @@ export default function FirstVisitTour() {
   if (!step || !rect) return null;
   const pad = 8;
   const below = rect.bottom + 200 < innerHeight;
-  const left = Math.min(Math.max(16, rect.left + rect.width / 2 - 160), innerWidth - 336);
+  const left = Math.min(Math.max(16, rect.left + rect.width / 2 - 160), document.documentElement.clientWidth - 336);
   return (
     <div className="tour" role="dialog" aria-modal="true" aria-labelledby="tour-title">
       <div className="tour-hole" style={{ left: rect.left - pad, top: rect.top - pad, width: rect.width + pad * 2, height: rect.height + pad * 2 }} />
