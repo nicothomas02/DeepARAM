@@ -1319,7 +1319,7 @@
     if (champ?.items?.[0]?.icon) iconPrefix = champ.items[0].icon.replace(/\d+\.png$/, "");
     { const ic = /** @type {{ icons?: Record<string, string> } | null} */ (k)?.icons; if (ic) itemIcons = ic; }
     renderFoes(k);
-    const p = E.plan({ champ, kinds: k, picks, fit: fitData, game: /** @type {CompEngineGame} */ (game), taken: held(getTaken(game)), why: whyData, profiles: mechData }); // a null headliner reads as none
+    let p = E.plan({ champ, kinds: k, picks, fit: fitData, game: /** @type {CompEngineGame} */ (game), taken: held(getTaken(game)), why: whyData, profiles: mechData }); // a null headliner reads as none
     // Engine 1.4.3 (site #733): the plan carries the skill order and split of the build it actually follows (a
     // switched build has its own); the Quick bar follows it (as PC 1.26.27). Older engines leave them out.
     const sk = JSON.stringify([p.skills, p.skillSplit]);
@@ -1336,6 +1336,85 @@
     const si = split ? (/** @type {Record<string, number>} */ ({ Q: 0, W: 1, E: 2 })[split.first] ?? -1) : -1;
     const inSplit = si >= 0 && (game.skills ?? [])[si] < /** @type {NonNullable<typeof split>} */ (split).points; // si >= 0 needs a split
     const skillCue = augOrder || inSplit || getTaken(game).some((id) => id === 1004 || id === 4);
+    const owned = new Set(game.items.map((i) => i % 10000));
+    const bootIds = new Set(k?.boots ?? []);
+    // Plain Boots (1001) don't count: with them the path's boots are still the next buy, and counting them faded the
+    // boots tile as owned while the dead-shop box said to buy it, with nothing ringed (Nico's Akali game 2026-12-03,
+    // caught by the after-game screen review).
+    const hasBoots = [...owned].some((i) => bootIds.has(i) && i !== 1001);
+    const ruleSet = E.itemRules ? E.itemRules(k, getTaken(game)) : null;
+    const pathIds = new Set(p.path.map((x) => itemId(x.icon ?? "") % 10000));
+    /** @type {CompNamed[]} */
+    const nextRanked = [];
+    /** @param {CompNamed | null | undefined} x */
+    const addOpt = (x) => {
+      if (!x?.icon || nextRanked.length >= 6) return;
+      const id = itemId(x.icon) % 10000;
+      if (nextRanked.some((o) => itemId(o.icon ?? "") % 10000 === id)) return;
+      if (nextRanked.length && (pathIds.has(id) || owned.has(id) || (hasBoots && bootIds.has(id)))) return;
+      if (nextRanked.length && ruleSet && [...owned].some((o) => ruleSet.clash(o, id))) return;
+      nextRanked.push(x);
+    };
+    if (p.next[0]?.icon) {
+      addOpt(p.next[0]);
+      for (const x of p.nextAlts ?? []) addOpt(x);
+      for (const x of p.pointers ?? []) addOpt(x.item);
+      for (const b of p.breakpoints ?? []) if (b.passed && b.kind === "item" && k?.recipes?.[b.id % 10000]) addOpt({ name: k.recipes[b.id % 10000][0], icon: `${iconPrefix ?? ""}${b.id < 10000 ? 220000 + b.id : b.id}.png` });
+      const champRow = /** @type {any} */ (champ);
+      // in the site's own order for this champion (its later items), not raw DeepScore: a rare item's high score
+      // on a few games would otherwise jump ahead (Infinity Edge on AP Akali in the preview)
+      for (const x of champRow?.later ?? []) addOpt(x);
+    }
+    // Each option's DeepScore for the slot you're buying, given the legendaries you own (research/rule-audit/
+    // next_variants.py: on 37,600 archived moments, following this order's first item is worth 1.8 win points vs 0.9
+    // for the site's order; plain item DeepScore only 0.4, as it favours items players buy late in games they win):
+    //   - 1st to 3rd legendary: the best of the champion's cores that holds this item and everything you own;
+    //   - 4th to 6th: its row for that slot after the main core, once you own the main core;
+    //   - else the item's own DeepScore on the champion. No score: last, in today's order.
+    // The build's planned item keeps its Planned tag wherever it lands.
+    /** @type {Record<string, number>} */
+    const itemDs = /** @type {any} */ (champ)?.itemScores ?? {};
+    /** @type {[number[], number][]} */
+    const coreDs = /** @type {any} */ (champ)?.coreScores ?? [];
+    const ownedLeg = [...owned].filter((i) => !bootIds.has(i) && (k?.recipes?.[i]?.[1] ?? 0) >= 2000);
+    const mainCore = (/** @type {any} */ (champ)?.items ?? []).map((/** @type {CompNamed} */ x) => itemId(x.icon ?? "") % 10000).filter((/** @type {number} */ i) => !bootIds.has(i));
+    /** @param {number} id @returns {{ score: number, how: string } | null} */
+    const slotScore = (id) => {
+      const slot = ownedLeg.length + 1;
+      if (slot <= 3) {
+        const fits = coreDs.filter(([items]) => items.includes(id) && ownedLeg.every((o) => items.includes(o)));
+        if (fits.length) return { score: Math.max(...fits.map(([, d]) => d)), how: `best core with it${ownedLeg.length ? " and what you own" : ""}` };
+      } else if (mainCore.length && mainCore.every((/** @type {number} */ i) => owned.has(i))) {
+        const row = (/** @type {any} */ (champ)?.laterSlots ?? []).find((/** @type {{ slot: number }} */ s) => s.slot === slot);
+        const hit = row?.items?.find((/** @type {CompNamed & { deepScore?: number | null }} */ x) => itemId(x.icon ?? "") % 10000 === id);
+        if (typeof hit?.deepScore === "number") return { score: Math.round(hit.deepScore), how: `as item ${slot} after the core` };
+      }
+      return typeof itemDs[id] === "number" ? { score: itemDs[id], how: "the item on this champion" } : null;
+    };
+    const plannedId = p.next[0]?.icon ? itemId(p.next[0].icon) % 10000 : -1;
+    const scoreOf = new Map(nextRanked.map((x) => [itemId(x.icon ?? "") % 10000, slotScore(itemId(x.icon ?? "") % 10000)]));
+    const byScore = nextRanked.map((x, j) => ({ x, j, s: scoreOf.get(itemId(x.icon ?? "") % 10000)?.score ?? -Infinity }));
+    byScore.sort((a, b) => b.s - a.s || a.j - b.j);
+    nextRanked.splice(0, nextRanked.length, ...byScore.map((r) => r.x));
+    // The list's top leads (Nico 2026-12-11 card "List's top item leads"; Akshan: the arrow sat on Greaves while the
+    // list ranked Infinity Edge first): the arrow, Buy now and the dead-shop box follow the first item of "Next item,
+    // best first". Boots have no DeepScore, so they lead only when the build's own timing calls them: the engine
+    // names them next and you own as many legendaries as the path puts before them.
+    const engineNext = p.next[0];
+    const bootsDue = (() => {
+      if (!engineNext?.icon || !bootIds.has(itemId(engineNext.icon))) return false;
+      const at = p.path.findIndex((x) => bootIds.has(itemId(x.icon ?? "")));
+      const before = at < 0 ? 0 : p.path.slice(0, at).filter((x) => !bootIds.has(itemId(x.icon ?? ""))).length;
+      const legs = [...owned].filter((i) => !bootIds.has(i) && (k?.recipes?.[i]?.[1] ?? 0) >= 2000).length;
+      return legs >= before;
+    })();
+    const leadIt = bootsDue ? engineNext : nextRanked[0];
+    const leadMoved = !!(leadIt?.icon && engineNext?.icon && itemId(leadIt.icon) % 10000 !== itemId(engineNext.icon) % 10000);
+    if (leadMoved) {
+      const lid = itemId(/** @type {string} */ (leadIt.icon)) % 10000;
+      p = { ...p, next: [/** @type {CompNamed} */ (leadIt), ...p.next.filter((x) => itemId(x.icon ?? "") % 10000 !== lid)] };
+    }
+    if (bootsDue) { const j = nextRanked.indexOf(/** @type {CompNamed} */ (engineNext)); if (j > 0) nextRanked.unshift(...nextRanked.splice(j, 1)); }
     // Path and next items carry their icons.
     const nextId0 = p.next[0] ? itemId(/** @type {string} */ (p.next[0].icon)) : -1;
     /** @type {Record<string, string>} */
@@ -1356,19 +1435,16 @@
     }
     /** @param {CompTip} t */
     const tone = (t) => (t.kind === "skill" ? "blue" : "gold");
-    const tip = tipLines.filter((t) => ACT[t.kind] && (t.kind !== "skill" || skillCue)).slice(0, 2).map((t) => `<div class="cue ${tone(t)}" title="${esc(t.text)}">${tipHtml(t)}</div>`).join("");
+    // a buy cue for the engine's own next item would contradict the list's top once that leads (leadMoved)
+    /** @param {CompTip} t */
+    const offLead = (t) => leadMoved && t.kind === "buy" && t.item != null && t.item % 10000 !== itemId(p.next[0]?.icon ?? "") % 10000;
+    const tip = tipLines.filter((t) => !offLead(t) && ACT[t.kind] && (t.kind !== "skill" || skillCue)).slice(0, 2).map((t) => `<div class="cue ${tone(t)}" title="${esc(t.text)}">${tipHtml(t)}</div>`).join("");
     if (!p.path.length) { box.innerHTML = `<p class="note">No build for this champion yet.</p>` + tip; return; }
     // One full six-item path (Nico, 2026-11-23): the core, then the 4th/5th/6th picks, as icons labelled with their
     // slot. A real swap (an augment's item, or a counter that passed its test) takes the slot it replaces, with a
     // dashed gold ring; other lit situational items are options under the path. Owned items fade; next is ringed.
     /** @param {string} u */
     const src = (u) => (u.startsWith("http") ? u : SITE + u);
-    const owned = new Set(game.items.map((i) => i % 10000));
-    const bootIds = new Set(k?.boots ?? []);
-    // Plain Boots (1001) don't count: with them the path's boots are still the next buy, and counting them faded the
-    // boots tile as owned while the dead-shop box said to buy it, with nothing ringed (Nico's Akali game 2026-12-03,
-    // caught by the after-game screen review).
-    const hasBoots = [...owned].some((i) => bootIds.has(i) && i !== 1001);
     const nextId = p.next[0] ? itemId(/** @type {string} */ (p.next[0].icon)) : -1;
     const seenIds = new Set();
     lastNext = nextId;
@@ -1394,7 +1470,7 @@
       };
       const out = /** @type {number[]} */ ([]), left = buy(nextId, game.items.map((i) => i % 10000), game.gold ?? 0, out);
       // the engine's own pick when it names one (partPick: simulator rank, anti-heal first), so the box and the rule agree
-      const eng = game.dead ? p.tips.find((t) => t.kind === "buy" && t.item != null) : undefined;
+      const eng = game.dead && !leadMoved ? p.tips.find((t) => t.kind === "buy" && t.item != null) : undefined;
       if (eng) out.splice(0, out.length, .../** @type {number[]} */ ([eng.item, eng.item2].filter((i) => i != null)));
       if (!out.length) return "";
       /** @param {number} i */
@@ -1527,60 +1603,6 @@
     // boots once you have boots, or one that clashes with what you own. Then ranked by score, not the site's order
     // (Nico 2026-12-10: "Would prefer score order. Jumping around is indicative of adapting to game conditions"):
     // slotScore below.
-    const ruleSet = E.itemRules ? E.itemRules(k, getTaken(game)) : null;
-    const pathIds = new Set(p.path.map((x) => itemId(x.icon ?? "") % 10000));
-    /** @type {CompNamed[]} */
-    const nextRanked = [];
-    /** @param {CompNamed | null | undefined} x */
-    const addOpt = (x) => {
-      if (!x?.icon || nextRanked.length >= 6) return;
-      const id = itemId(x.icon) % 10000;
-      if (nextRanked.some((o) => itemId(o.icon ?? "") % 10000 === id)) return;
-      if (nextRanked.length && (pathIds.has(id) || owned.has(id) || (hasBoots && bootIds.has(id)))) return;
-      if (nextRanked.length && ruleSet && [...owned].some((o) => ruleSet.clash(o, id))) return;
-      nextRanked.push(x);
-    };
-    if (p.next[0]?.icon) {
-      addOpt(p.next[0]);
-      for (const x of p.nextAlts ?? []) addOpt(x);
-      for (const x of p.pointers ?? []) addOpt(x.item);
-      for (const b of p.breakpoints ?? []) if (b.passed && b.kind === "item" && k?.recipes?.[b.id % 10000]) addOpt({ name: k.recipes[b.id % 10000][0], icon: `${iconPrefix ?? ""}${b.id < 10000 ? 220000 + b.id : b.id}.png` });
-      const champRow = /** @type {any} */ (champ);
-      // in the site's own order for this champion (its later items), not raw DeepScore: a rare item's high score
-      // on a few games would otherwise jump ahead (Infinity Edge on AP Akali in the preview)
-      for (const x of champRow?.later ?? []) addOpt(x);
-    }
-    // Each option's DeepScore for the slot you're buying, given the legendaries you own (research/rule-audit/
-    // next_variants.py: on 37,600 archived moments, following this order's first item is worth 1.8 win points vs 0.9
-    // for the site's order; plain item DeepScore only 0.4, as it favours items players buy late in games they win):
-    //   - 1st to 3rd legendary: the best of the champion's cores that holds this item and everything you own;
-    //   - 4th to 6th: its row for that slot after the main core, once you own the main core;
-    //   - else the item's own DeepScore on the champion. No score: last, in today's order.
-    // The build's planned item keeps its Planned tag wherever it lands.
-    /** @type {Record<string, number>} */
-    const itemDs = /** @type {any} */ (champ)?.itemScores ?? {};
-    /** @type {[number[], number][]} */
-    const coreDs = /** @type {any} */ (champ)?.coreScores ?? [];
-    const ownedLeg = [...owned].filter((i) => !bootIds.has(i) && (k?.recipes?.[i]?.[1] ?? 0) >= 2000);
-    const mainCore = (/** @type {any} */ (champ)?.items ?? []).map((/** @type {CompNamed} */ x) => itemId(x.icon ?? "") % 10000).filter((/** @type {number} */ i) => !bootIds.has(i));
-    /** @param {number} id @returns {{ score: number, how: string } | null} */
-    const slotScore = (id) => {
-      const slot = ownedLeg.length + 1;
-      if (slot <= 3) {
-        const fits = coreDs.filter(([items]) => items.includes(id) && ownedLeg.every((o) => items.includes(o)));
-        if (fits.length) return { score: Math.max(...fits.map(([, d]) => d)), how: `best core with it${ownedLeg.length ? " and what you own" : ""}` };
-      } else if (mainCore.length && mainCore.every((/** @type {number} */ i) => owned.has(i))) {
-        const row = (/** @type {any} */ (champ)?.laterSlots ?? []).find((/** @type {{ slot: number }} */ s) => s.slot === slot);
-        const hit = row?.items?.find((/** @type {CompNamed & { deepScore?: number | null }} */ x) => itemId(x.icon ?? "") % 10000 === id);
-        if (typeof hit?.deepScore === "number") return { score: Math.round(hit.deepScore), how: `as item ${slot} after the core` };
-      }
-      return typeof itemDs[id] === "number" ? { score: itemDs[id], how: "the item on this champion" } : null;
-    };
-    const plannedId = p.next[0]?.icon ? itemId(p.next[0].icon) % 10000 : -1;
-    const scoreOf = new Map(nextRanked.map((x) => [itemId(x.icon ?? "") % 10000, slotScore(itemId(x.icon ?? "") % 10000)]));
-    const byScore = nextRanked.map((x, j) => ({ x, j, s: scoreOf.get(itemId(x.icon ?? "") % 10000)?.score ?? -Infinity }));
-    byScore.sort((a, b) => b.s - a.s || a.j - b.j);
-    nextRanked.splice(0, nextRanked.length, ...byScore.map((r) => r.x));
     // Why each option is there, as a short tag: "Planned" for the build's next item, the situation for a lit
     // situational item or a passed breakpoint ("Vs armor"), nothing for the champion's usual later items.
     /** @type {Map<number, { tag: string, why: string }>} */
@@ -1613,6 +1635,25 @@
       const dsHtml = typeof ds === "number" ? `<span class="ds ${tierCls(ds)}" title="${esc(`DeepScore ${ds}, tier ${deepTier(ds)}: ${sc?.how} on ${champ?.name ?? "this champion"} (50 is average). The list is ranked by this number.`)}">${ds}</span>` : `<span class="ds" title="No DeepScore yet: too few games with this item on this champion">–</span>`;
       return `<li class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${x.name}${w ? `: ${w}` : t?.why ? `: ${t.why}` : ""}${typeof ds === "number" ? `\nDeepScore ${ds} (${deepTier(ds)}), ${sc?.how}` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(x.icon ?? "")}" alt="" data-drop><span class="nm">${j === 0 && w ? `<span class="nmt">${esc(x.name)}</span>${whyLine(w)}` : esc(x.name)}</span>${t ? `<em class="tg${planned ? " pl" : ""}">${esc(t.tag)}</em>` : ""}${dsHtml}</li>`;
     };
+    // Weapon of Destiny taken (Nico 2026-12-11: "Want to see list of best weapon of destiny options in order when
+    // augment is taken"): its item options best first, scored as the engine picks them (destinyEnemy: simulated gain
+    // plus the shifts this enemy team is along), the top one marked as the Weapon pick. One item when the champion
+    // has no simulator options. Estimated.
+    const destinyRow = (() => {
+      if (!getTaken(game).includes(E.WEAPON_OF_DESTINY ?? 3081)) return "";
+      const cr = /** @type {any} */ (champ);
+      const sim = cr?.destinySim;
+      /** @type {{ item: CompNamed, v: number | null }[]} */
+      let opts = [];
+      if (sim?.options?.length && E.destinyContext) {
+        const at = /** @type {Record<string, number>} */ (E.destinyContext(/** @type {CompEngineGame} */ (/** @type {unknown} */ (game)), sim.magic, k));
+        opts = sim.options.map((/** @type {{ item: CompNamed, gain: number, shift?: Record<string, number> }} */ o) => ({ item: o.item, v: o.gain + Object.entries(o.shift ?? {}).reduce((t, [sh, d]) => t + (at[sh] ?? 0) * d, 0) }));
+        opts.sort((a, b) => /** @type {number} */ (b.v) - /** @type {number} */ (a.v));
+      } else if (cr?.destiny?.icon) opts = [{ item: cr.destiny, v: null }];
+      if (!opts.length) return "";
+      const line = (/** @type {{ item: CompNamed, v: number | null }} */ o, /** @type {number} */ j) => `<li class="rk${j ? "" : " top"}" title="${esc(`${j + 1}. ${o.item.name}${o.v != null ? `\nSimulated gain ${o.v.toFixed(1)} pts against this enemy team (estimated)` : ""}`)}"><b>${j + 1}</b><img class="ii" src="${src(o.item.icon ?? "")}" alt="" data-drop><span class="nm">${esc(o.item.name)}</span>${j ? "" : `<em class="tg pl">Weapon pick</em>`}${o.v != null ? `<span class="ds">${o.v.toFixed(1)}</span>` : ""}</li>`;
+      return `<div class="rank"><div class="rankh" title="Items Weapon of Destiny can upgrade for you, best first: players' best Weapon items, scored by the simulator against this game's enemy team (estimated).">Weapon of Destiny, best first</div><ol>${opts.slice(0, 6).map(line).join("")}</ol></div>`;
+    })();
     const nextRow = nextRanked.length >= 2 ? `<div class="rank"><div class="rankh" title="Every item you could buy next, best DeepScore first for the slot you're on, given what you own. Planned marks the build's next item; a tag says what this game calls for.">Next item, best first</div><ol>${nextRanked.map(rankLine).join("")}</ol></div>` : "";
     logShown("ranked", { next: nextRanked.map((x) => itemId(x.icon ?? "")), taken: getTaken(game) });
     // the cues under the path, most important first (rankCues shows two)
@@ -1628,7 +1669,7 @@
     // One top action, then at most two cues ranked by importance, the rest on hover (Nico 2026-12-06, "Both" on
     // the overlay overhaul card: the most important thing first, less on screen). Dead: the green Buy now box is the
     // action. Alive: the first action tip, sell before buy before a skill point.
-    const acts = tipLines.filter((t) => ACT[t.kind] && (t.kind !== "skill" || skillCue))
+    const acts = tipLines.filter((t) => !offLead(t) && ACT[t.kind] && (t.kind !== "skill" || skillCue))
       .sort((a, b) => TOP_ORDER.indexOf(a.kind) - TOP_ORDER.indexOf(b.kind));
     const top = deadShop ? null : acts[0] ?? null;
     const doNow = deadShop || (top ? `<div class="do ${tone(top)}" title="${esc(top.text)}">${tipHtml(top)}</div>` : "");
@@ -1639,6 +1680,7 @@
       ${doNow}
       <div class="path">${tiles}</div>
       ${nextRow}
+      ${destinyRow}
       ${rankCues([...cues, ...tipCues])}</div>`;
   }
 
