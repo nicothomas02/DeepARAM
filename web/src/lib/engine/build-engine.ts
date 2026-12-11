@@ -49,7 +49,7 @@ import coreStrictnessData from "../../data/core-strictness.json";
 import realLeadData from "../../data/item-real-lead.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.102";
+export const ENGINE_VERSION = "1.4.103";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -199,6 +199,7 @@ export const RULES: Record<string, Rule> = {
   counterInCore: { source: "assumption", on: true, why: "An item an augment you took calls for, that its holders don't build earlier (augmentItemsEarly would hold it until the core is done), keeps its core place when it also answers this game: an armor item vs 2+ marksmen (the proven armor counter, research/counter-items: -7 +- 3 pts physical share taken), or an anti-heal item vs 2+ enemies who heal a lot (healerCount: a sustain item, or with kitHealers a champion whose kit heals a lot) when no ally already applies anti-heal often (allies' items from the app; unknown counts as none; an ally's Thornmail or Bramble Vest doesn't count, since it wounds only enemies who attack its holder: Nico 2026-12-04, 'if ally has anti-heal, it may still be worth getting if they can't apply it frequently/consistently'). Nico approved 2026-11-30 (flag 34, Armored Impact's Thornmail): 'Wherever makes sense. Consider its armor gain compared to other items and projected healing reduced considering enemy team and whether allies have anti-heal items already.' The anti-heal half is his call: the '2+ healers' count showed no effect in the counter tests (countTriggers), which measured damage taken, not healing. Estimated." },
   dctcStrength: { source: "data", on: true, why: "An enemy's Don't Change the Channel lights 'Vs shields' (shieldAugments) only on champions whose channel shield is strong: 1,000+ shield per fight in the simulator (usual build, five enemies) and AramHex holders not doing worse than the champion's average (Aurelion Sol 1,705 per fight, +4.3 pts on 720k games; Nunu; Rammus). Xerath, Katarina, Vladimir and Sion shield a lot in the simulator but their holders win less, so they no longer light it. Nico 2026-12-06: 'serpents fang also considers don't change the channel along with effectiveness on champ using it (asol extremely powerful with q not ending)'. In 5v5 the simulator has an enemy Aurelion Sol's channel shield worth +4 pts to his team; Serpent's Fang wins back only about +0.6 of them (Zed, Draven; within noise), so it stays a pointer, not a swap. research/augment-interactions/dctc_strength.py -> web/src/data/dctc-strength.json. Estimated." },
   kitHealers: { source: "assumption", on: true, why: "An enemy counts as a healer when they own a sustain item or their champion heals a lot by itself: median healing per minute in the owner archive (Match-v5 totalHeal, allies included) in the top fifth of champions (708+ per minute, 36 of 172: Sylas, Illaoi, Vladimir, Aatrox, Soraka...; research/antiheal/heal_profile.py -> web/src/data/heal-profile.json). With 2+ healers and no ally applying anti-heal often (an ally's Thornmail or Bramble Vest doesn't count, as counterInCore), the champion's own 'Vs healing' item becomes a real swap, and anti-heal parts go first on death (partPick). Nico decides (2026-12-06): 'Morgana build wasn't recommending anti-heal. Even though enemies technically didn't have specific healing augments, Sylas was frequently casting w with high ap to heal and illaoi was too'. The '2+ healers' count showed no effect in the counter tests (countTriggers), which measured damage taken, not healing. Estimated." },
+  duoCover: { source: "data", on: true, why: "A teammate the owner plays with often counts as bringing anti-heal when their own games say they usually do on that champion (allies[].antiHealSoon, 50%+): Grievous Wounds doesn't stack, so a second source adds little, and the 'Vs healing' swap (kitHealers), the anti-heal core place (counterInCore) and the anti-heal part first on death (partPick) give way to it, as they do to an ally's anti-heal already bought. The app reads the chance from the owner's own archive on his PC (apps/desktop/tools/partner_habits.py, never published): champion base rate among everyone else, the teammate's champion-matched offset, then their own games on that champion. Held out (later half of 1,267 games, research/enemy-spikes): the two most frequent partners bring non-reactive anti-heal about 17 pts more often than others on the same champions; log loss 0.67 -> 0.49 and 0.57 -> 0.45; at 50%+ predicted, 67% actually built it (54 games). Nico 2026-12-10 approved duo-aware advice ('pick augments and items that work with your regular duo's champion and build')." },
   countTriggers: { source: "assumption", on: false, why: "'2+ enemies' counts (tanks, burst, crit, healers, enchanters), 3+ Catcher/Vanguard, physical or mixed damage lean. Tested: no effect in the counter tests; stays off." },
   firstBuys: { source: "game data", on: true, why: "Items that grow while you hold them (item text: Heartsteel, Yun Tal, Rod of Ages, Hubris) go first while you have no legendary: each minute held earlier is more value. The archive agrees (82-93% of their buyers make each one their first legendary, item_slots.json). Nico 2026-11-27: Briar's Hubris shown 4th; find the reason, not a per-item list." },
   lateBuys: { source: "game data", on: true, why: "Items with % armor or magic penetration (item text: Void Staff, Cryptbloom, Lord Dominik's, Mortal Reminder, Serylda's, Terminus), and resist shred where the archive agrees it comes late (Bloodletter's; Nico 2026-11-28), wait until two legendaries are finished, unless an augment rule timed them (only \"players who take the augment buy it earlier\" doesn't count: penSecond still times it by the enemy's resists now, Nico 2026-12-04: \"void staff and ldr were recommended early or against teams with little resistances\"): penetration multiplies damage you already deal against resist the enemy has already built. Archive: 1-10% of buyers take them 1st or 2nd, and within a slot players take them earlier when enemies have more resist (z +1.7 to +5.9) and when they have more damage (Void Staff z +3.0, Lord Dominik's +3.4). AramHex cores put them 3rd. Against an unusually tanky team, breakpoints lights them as an option. Nico 2026-11-27: Shaco's Void Staff 2nd; find the reason, not a per-item list." },
@@ -321,7 +322,8 @@ export type GameState = {
   /** Your teammates: champion and level (for Ornn's Masterwork upgrades). */
   /** items: what each ally holds, when the app reads it (Live Client Data lists every player's items); counterInCore
    *  uses it to skip anti-heal an ally already brings. */
-  allies?: { champ: string; level: number; items?: number[] }[];
+  allies?: { champ: string; level: number; items?: number[]; /** Chance (0-1) this teammate brings anti-heal that
+   *  isn't reactive this game, from their own past games with the owner (duoCover; owner app only). */ antiHealSoon?: number }[];
   enemies?: Enemy[];
   level?: number;
   /** Skill points in Q, W, E, R. */
@@ -1176,10 +1178,14 @@ export function healerCount(enemies: { champ: string; items: number[] }[]): numb
   const kit = (c: string) => RULES.kitHealers.on && (HEAL_PROFILE.champions[keyIn(HEAL_PROFILE.champions, c) ?? ""] ?? 0) >= HEAL_PROFILE.cut;
   return enemies.filter((e) => e.champ && (e.items.some((i) => SUSTAIN_ITEMS.has(base(i))) || kit(e.champ))).length;
 }
+/** duoCover: a teammate whose own past games put their chance of bringing anti-heal at this or more counts as bringing it. */
+export const DUO_COVER_LIKELY = 0.5;
 /** An ally already applies anti-heal often: an anti-heal item that isn't reactive (Thornmail and Bramble Vest wound only
- *  enemies who attack their holder: Nico 2026-12-04). Unknown allies count as none. */
-export function allyAntiHeal(allies: { items?: number[] }[] = []): boolean {
-  return allies.some((a) => (a.items ?? []).some((i) => ANTI_HEAL.has(base(i)) && !REACTIVE_ANTI_HEAL.has(base(i))));
+ *  enemies who attack their holder: Nico 2026-12-04), or (duoCover) a regular teammate who usually brings it on their
+ *  champion. Unknown allies count as none. */
+export function allyAntiHeal(allies: { items?: number[]; antiHealSoon?: number }[] = []): boolean {
+  return allies.some((a) => (a.items ?? []).some((i) => ANTI_HEAL.has(base(i)) && !REACTIVE_ANTI_HEAL.has(base(i)))
+    || (RULES.duoCover.on && (a.antiHealSoon ?? 0) >= DUO_COVER_LIKELY));
 }
 /** Enemy augments with a shield big enough to light Shield Reaver items (shieldAugments): Big Brain (300% AP, lasts
  *  until broken, back every 70 s), Don't Change the Channel (a shield every second of channelling) and Escape Plan (a
@@ -1211,7 +1217,7 @@ export const PROVEN: { when: string; items: number[] | "armor"; trigger: string 
 const HP_ITEMS = new Set([3153, 3036, 6653]);
 
 /** Each situation's reason in this game, or "" when it doesn't hold. */
-export function triggers(k: Kinds, fit: Fit | null, enemies: Enemy[], allies?: { items?: number[] }[]): Record<string, string> {
+export function triggers(k: Kinds, fit: Fit | null, enemies: Enemy[], allies?: { items?: number[]; antiHealSoon?: number }[]): Record<string, string> {
   const list = enemies.filter((e) => e.champ);
   const arch = (e: Enemy) => fit?.champions?.[keyIn(fit.champions, e.champ) ?? ""]?.[1] ?? [];
   const count = (set: Set<string>) => list.filter((e) => arch(e).some((a) => set.has(a))).length;
@@ -1287,7 +1293,7 @@ export const RESIST_AUGMENTS: Record<number, string[]> = { 3265: ["armor"], 3264
  * doesn't). Augment-driven entries light up once you take one of their augments and come first. Armor items also
  * answer "Vs auto attacks". `proven` marks the counters that passed the mechanism test.
  */
-export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit | null, enemies: Enemy[], taken: number[], skip: Set<number>, augName: (id: number) => string = (id) => `#${id}`, styleItems?: Set<number>, allies?: { items?: number[] }[]): LitItem[] {
+export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit | null, enemies: Enemy[], taken: number[], skip: Set<number>, augName: (id: number) => string = (id) => `#${id}`, styleItems?: Set<number>, allies?: { items?: number[]; antiHealSoon?: number }[]): LitItem[] {
   const own = champ?.situational ?? [];
   // Measured augment -> item patterns the champion's list doesn't already have.
   const prefix = ([...(champ?.items ?? []), ...own].find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");

@@ -14,5 +14,5 @@
     {"file": "patch-rehearsal.yml", "name": "Patch-day rehearsal (weekly)", "max_hours": 200},
     {"file": "patch-day.yml", "name": "Patch day", "latest_must_pass": true, "grace_hours": 12}
   ],
-  "checks": ["live_patch"]
+  "checks": ["live_patch", "app_data"]
 }

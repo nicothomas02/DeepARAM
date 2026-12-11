@@ -60,6 +60,8 @@ pub struct State {
     clock: Option<Instant>,
     /// The augments on offer right now, left to right (what the companion shows).
     pub offer: Vec<i64>,
+    /// HEARTSTEEL stickers seen on the cards on offer: (augment, band member) (augscan::stickers).
+    pub stickers: Vec<(i64, &'static str)>,
     /// This game's headliner, once the app has seen it (headliner.rs).
     pub headliner: crate::headliner::Detector,
     ticks: u64,
@@ -82,6 +84,8 @@ pub struct State {
     hud_seen: Option<(usize, i64)>,
     /// The last augment tooltip read (tooltip.rs) and the scoreboard cell under the pointer, so each is logged once.
     tip_seen: Option<crate::tooltip::Read>,
+    /// HUD slots named by a tooltip read on them after a random-draw augment (Pandora's Box, Transmute), sent once each.
+    slot_named: [Option<i64>; 6],
     /// Owner recording of the Tab scoreboard's augment cells: when the last was saved (app clock) and how many.
     tab_saved: (f64, u32),
     names: Option<Vec<(i64, String)>>,
@@ -464,6 +468,7 @@ fn start(app: &AppHandle, agent: &ureq::Agent, game_time: f64) -> bool {
         s.elixirs.clear();
         s.hud_seen = None;
         s.tip_seen = None;
+        s.slot_named = [None; 6];
         s.tab_saved = (f64::NEG_INFINITY, 0);
         s.samples.clear();
         s.next_sample = 0.0;
@@ -754,6 +759,10 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
         }
         && app.path().app_data_dir().is_ok_and(|b| crate::owner_dir(&b));
     let tip = if want { read_tip(app) } else { None };
+    // the HUD augment slot under the pointer when a tooltip is up: hovering your own augments names them
+    let tip_slot = tip.as_ref().and(augscan::game_window()).and_then(|(gx, gy, gw, gh)| {
+        augscan::pointer_at().and_then(|(x, y)| crate::hud::slot_at(gw, gh, x - gx, y - gy))
+    });
     let tab = augscan::tab_held() && app.path().app_data_dir().is_ok_and(|b| crate::owner_dir(&b));
     let shown = check.and_then(|cards| Some((augscan::hud_slots()?, cards))).map(|(slots, cards)| {
         let filled = slots.iter().take_while(|v| crate::hud::filled(v)).count();
@@ -859,6 +868,19 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
                 input_log(app, serde_json::json!({"now": now, "tooltip": t.id, "stats": stats, "cell": cell}));
                 record_tip(app, game_time.max(0.0).round() as u64, t, *cell);
             }
+            // Pandora's Box and Transmute hand out random augments no card screen shows: a tooltip on one of your HUD
+            // slots names it (Nico 2026-12-11). Only once one of those is held, and only a slot not named this way yet.
+            if let Some(k) = tip_slot.filter(|_| seen.1.is_none()) {
+                let id = seen.0.id;
+                if s.track.picked.iter().any(|p| RANDOM_DRAW.contains(&(p % 10000)))
+                    && s.slot_named[k] != Some(id)
+                    && !s.track.picked.contains(&id)
+                {
+                    s.slot_named[k] = Some(id);
+                    input_log(app, serde_json::json!({"now": now, "slot_named": [k, id]}));
+                    crate::companion::held_slot(app, k, id);
+                }
+            }
             s.tip_seen = Some(seen);
         }
         if let Some((filled, pick, cards)) = shown {
@@ -881,6 +903,10 @@ fn tick(app: &AppHandle, agent: &ureq::Agent, game_time: f64) {
     }
     sample(app, agent, game_time, &players);
 }
+
+/// Augments that hand out random augments in their HUD slot (Transmute: Gold, Prismatic, Chaos) or swap every held
+/// one (Pandora's Box), short ids (the Mayhem ids are these plus 1000 or 12000).
+const RANDOM_DRAW: [i64; 4] = [237, 238, 243, 317];
 
 /// The augment tooltip on screen, if any, and the Tab scoreboard cell under the pointer.
 fn read_tip(app: &AppHandle) -> Option<crate::tooltip::Read> {
@@ -915,6 +941,7 @@ fn scan(app: &AppHandle) {
     let Some(names) = names(app) else { return };
     let mut partial: Option<Vec<augscan::Line>> = None;
     let mut texts: Option<Vec<String>> = None;
+    let mut seen_stickers: Vec<(i64, &'static str)> = Vec::new();
     let read = augscan::read_screen().map(|lines| {
         texts = Some(lines.iter().map(|l| l.text.clone()).collect());
         // a stray name plus three evenly spaced cards keeps the three (4 only with Maestro's even row)
@@ -922,6 +949,7 @@ fn scan(app: &AppHandle) {
         if cards.len() == 1 || cards.len() == 2 {
             partial = Some(lines.clone());
         }
+        seen_stickers = augscan::stickers(&lines, &cards);
         augtrack::Read {
             ids: cards.iter().map(|c| c.0).collect(),
             xs: cards.iter().map(|c| c.1).collect(),
@@ -953,6 +981,19 @@ fn scan(app: &AppHandle) {
         }
         s.track.read(now, read, cursor);
         s.offer = s.track.offer.clone();
+        // stickers on the cards on offer: new ones join, cards that left the offer drop theirs (Nico 2026-12-11)
+        let offer = s.offer.clone();
+        let mut st: Vec<(i64, &'static str)> =
+            s.stickers.iter().copied().filter(|(id, _)| offer.contains(id)).collect();
+        for (id, m) in seen_stickers {
+            if offer.contains(&id) && !st.iter().any(|(i, _)| *i == id) {
+                st.push((id, m));
+            }
+        }
+        if st != s.stickers {
+            s.stickers = st.clone();
+            companion::show_stickers(app, &st);
+        }
         // a round owed, the shop open (dead) and no offer read: a screen may be up that the reader can't see; pictures
         // keep coming every few seconds (Nico 2026-11-28: "capturing continuous in select"), for the recording
         if partial.is_none() && had && s.track.owed > 0 && s.track.offer.is_empty() && s.dead {

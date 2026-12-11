@@ -318,5 +318,12 @@
  "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Oprit: o echipă se poate retrage înainte să cadă toată. Altfel, acea echipă luptă până cade toată.",
  "vs {n} champions": "contra a {n} campioni",
  "Show all": "Arată tot",
- "Show less": "Arată mai puțin"
+ "Show less": "Arată mai puțin",
+ "Simulate the fight": "Simulează lupta",
+ "1: lifelines (Sterak's, Maw, Shieldbow...) are up at a fight's start as often as their cooldown (after item haste) is back in real games; 0: every fight": "1: salvările (Sterak's, Maw, Shieldbow...) sunt gata la începutul luptei cât de des le revine timpul de reîncărcare (după accelerarea obiectelor) în meciuri reale; 0: în fiecare luptă",
+ "1: the true 5v5 fight has Mayhem's lane minion waves in it (they block skillshots, give life steal and kills); 0: no minions": "1: lupta 5v5 reală are valurile de minioni din Mayhem (blochează abilitățile liniare, dau furt de viață și ucideri); 0: fără minioni",
+ "5v5 minion waves: the share of each wave still standing when the fight starts is drawn between this and 1": "Valuri de minioni 5v5: partea din fiecare val încă în picioare la începutul luptei se alege între această valoare și 1",
+ "5v5 minion waves: a champion hits a minion in reach only while its champion target is this far past its attack reach": "Valuri de minioni 5v5: un campion lovește un minion în rază doar cât timp ținta sa campion e atât de departe dincolo de raza sa de atac",
+ "5v5 minion waves: 1 lets a dash refunded on a kill (Irelia's Q) take a minion it kills while its target is already in reach": "Valuri de minioni 5v5: 1 lasă un salt rambursat la ucidere (Q-ul lui Irelia) să ia un minion pe care îl ucide chiar dacă ținta e deja în rază",
+ "1: kill stacks (Nasus Q, Sion's Health) at the fight's game minute from the minions each champion kills a minute in real games; 0: the level-based estimate": "1: cumulări din ucideri (Q-ul lui Nasus, Viața lui Sion) la minutul de joc al luptei, din minionii uciși pe minut de fiecare campion în jocuri reale; 0: estimarea după nivel"
 }

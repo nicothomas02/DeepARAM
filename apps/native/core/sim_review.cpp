@@ -49,7 +49,7 @@ const std::vector<SimReview::DataFile>& SimReview::data_files() {
   static const std::vector<DataFile> files = {
       {"mayhem_rules", true},  {"champions", true},     {"items", true},  {"augments", true},
       {"augment_pools", true}, {"cn_enemy_pool", true}, {"combos", true}, {"headliners", true},
-      {"onhit_effects", false}, {"targetability", false}};
+      {"onhit_effects", false}, {"targetability", false}, {"minions", false}, {"minion_cs", false}};
   return files;
 }
 

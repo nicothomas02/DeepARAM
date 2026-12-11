@@ -318,5 +318,12 @@
  "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "إيقاف: قد يتراجع الفريق قبل إبادته. وإلا يواصل ذلك الفريق القتال حتى تتم إبادته.",
  "vs {n} champions": "ضد {n} بطلًا",
  "Show all": "عرض الكل",
- "Show less": "عرض أقل"
+ "Show less": "عرض أقل",
+ "Simulate the fight": "حاكِ المعركة",
+ "1: lifelines (Sterak's, Maw, Shieldbow...) are up at a fight's start as often as their cooldown (after item haste) is back in real games; 0: every fight": "1: تكون عناصر شريان الحياة (Sterak's وMaw وShieldbow...) جاهزة عند بدء المعركة بقدر ما تعود فترة تهدئتها (بعد تسريع العناصر) في المباريات الحقيقية؛ 0: في كل معركة",
+ "1: the true 5v5 fight has Mayhem's lane minion waves in it (they block skillshots, give life steal and kills); 0: no minions": "1: معركة 5v5 الحقيقية تضم موجات أتباع Mayhem (تصد المهارات الموجهة وتمنح سرقة الحياة والقتلات)؛ 0: بلا أتباع",
+ "5v5 minion waves: the share of each wave still standing when the fight starts is drawn between this and 1": "موجات الأتباع 5v5: حصة كل موجة الباقية عند بدء المعركة تُسحب بين هذه القيمة و1",
+ "5v5 minion waves: a champion hits a minion in reach only while its champion target is this far past its attack reach": "موجات الأتباع 5v5: يضرب البطل تابعًا في مداه فقط ما دام هدفه البطل أبعد من مدى هجومه بهذا القدر",
+ "5v5 minion waves: 1 lets a dash refunded on a kill (Irelia's Q) take a minion it kills while its target is already in reach": "موجات الأتباع 5v5: القيمة 1 تتيح لاندفاع يُسترد عند القتل (Q إيريليا) أخذ تابع يقتله بينما الهدف في المدى بالفعل",
+ "1: kill stacks (Nasus Q, Sion's Health) at the fight's game minute from the minions each champion kills a minute in real games; 0: the level-based estimate": "1: تراكمات القتل (Q ناسوس، صحة سايون) عند دقيقة المعركة من الأتباع التي يقتلها كل بطل في الدقيقة في مباريات حقيقية؛ 0: التقدير حسب المستوى"
 }

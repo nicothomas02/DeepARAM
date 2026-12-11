@@ -683,7 +683,8 @@ export default function AugmentTable({
                   </NameWords>
                 </span>
                 {compact ? (
-                  <>
+                  // the marks stay together when a long name pushes them onto a line of their own
+                  <span className="cp-aug-marks">
                     {pairMark}
                     <span
                       className="cp-more-btn"
@@ -711,7 +712,7 @@ export default function AugmentTable({
                         <path d="M8 7.2v4M8 4.6v.1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
                       </svg>
                     </span>
-                  </>
+                  </span>
                 ) : (
                   pills
                 )}

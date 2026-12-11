@@ -91,6 +91,75 @@ def check_live_patch():
              f"(Patch day refreshes them; check its latest run)")]
 
 
+WORKER = "https://deeparam.nico-ac-thomas.workers.dev"  # the production Worker's own address (deeparam.com can bot-check runners)
+
+
+def _get(url, timeout=30):
+    req = urllib.request.Request(url, headers={"User-Agent": "deeparam-freshness"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def _status(url):
+    try:
+        req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "deeparam-freshness"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return r.status
+    except urllib.error.HTTPError as e:
+        return e.code
+    except Exception:
+        return 0
+
+
+def check_app_data():
+    """What the desktop app reads from the live site (Nico 2026-12-11, 16.24 day one: the app showed no spells, a
+    2-item build and broken pictures; "how to avoid in future"). Every champion's spells and six-item path in
+    /data/overlay.json, every picture the app's data names answers 200, and the previous patch's pictures still
+    serve (an app opened before a patch switch keeps their links)."""
+    from concurrent.futures import ThreadPoolExecutor
+    out = []
+    ov = json.loads(_get(f"{WORKER}/data/overlay.json", 60))
+    champs = ov.get("champions") or []
+    if len(champs) < 150:
+        return [("app:overlay", f"**App data**: /data/overlay.json lists only {len(champs)} champions")]
+    no_spells = [c["id"] for c in champs if not c.get("spells")]
+    if len(no_spells) > len(champs) * 0.05:
+        out.append(("app:spells", f"**App data**: {len(no_spells)} of {len(champs)} champions have no summoner spells in /data/overlay.json (e.g. {', '.join(no_spells[:3])})"))
+    def path_len(c):
+        seen = []
+        for it in (c.get("items") or []) + (c.get("full") or []):
+            i = (it.get("id") or 0) % 10000
+            if i not in seen:
+                seen.append(i)
+        return len(seen)
+    short = [c["id"] for c in champs if path_len(c) < 6]
+    if len(short) > len(champs) * 0.05:
+        out.append(("app:paths", f"**App data**: {len(short)} of {len(champs)} champions have fewer than 6 items in their app build (e.g. {', '.join(short[:3])})"))
+    icons = set()
+    for c in champs:
+        for key in ("spells", "start", "items", "rest", "full", "later"):
+            for it in c.get(key) or []:
+                if isinstance(it, dict) and it.get("icon"):
+                    icons.add(it["icon"])
+        d = c.get("destiny")
+        if isinstance(d, dict) and d.get("icon"):
+            icons.add(d["icon"])
+    kinds = json.loads(_get(f"{WORKER}/data/damage-types.json", 60))
+    icons |= set((kinds.get("icons") or {}).values())
+    # the previous patch's pictures (web/scripts/fetch_assets.py keeps one older Data Dragon folder)
+    dd = os.path.join(ROOT, "web/public/assets/dd")
+    for ver in (os.listdir(dd) if os.path.isdir(dd) else []):
+        item = os.path.join(dd, ver, "img", "item")
+        if ver != "img" and os.path.isdir(item):
+            icons.add(f"/assets/dd/{ver}/img/item/{sorted(os.listdir(item))[0]}")
+    urls = sorted(u if u.startswith("http") else WORKER + u for u in icons)
+    with ThreadPoolExecutor(16) as ex:
+        bad = [u for u, code in zip(urls, ex.map(_status, urls)) if code != 200]
+    if bad:
+        out.append(("app:icons", f"**App data**: {len(bad)} of {len(urls)} pictures the app's data names don't load (e.g. {bad[0].replace(WORKER, '')})"))
+    return out
+
+
 def sync_issue(repo, cfg, problems, dry):
     label, title = cfg["label"], cfg["title"]
     found = gh(f"/repos/{repo}/issues?state=open&labels={label}&per_page=5")
@@ -141,6 +210,11 @@ def main():
             problems += check_live_patch()
         except Exception as e:
             problems.append(("error:live_patch", f"**Live patch**: could not be checked ({str(e)[:120]})"))
+    if "app_data" in cfg.get("checks", []):
+        try:
+            problems += check_app_data()
+        except Exception as e:
+            problems.append(("error:app_data", f"**App data**: could not be checked ({str(e)[:120]})"))
     for _, t in problems:
         print("-", t)
     print(f"{len(problems)} problem(s)")

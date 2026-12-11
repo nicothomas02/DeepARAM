@@ -490,5 +490,7 @@
  "New augment: no games with it on this champion yet, so its DeepScore is projected.": "Новое усиление: с ним на этом чемпионе ещё нет игр, поэтому его DeepScore прогнозный.",
  "New augment: no games with it on this champion yet, and no projection.": "Новое усиление: с ним на этом чемпионе ещё нет игр и нет прогноза.",
  "Relies on both augments": "Требует обеих аугментаций",
- "Relies on one of these augments": "Требует одной из этих аугментаций"
+ "Relies on one of these augments": "Требует одной из этих аугментаций",
+ "Item options by slot": "Варианты предметов по порядку покупки",
+ "Few games: the buying order comes from {n} buys of this slot.": "Мало игр: порядок покупки основан на {n} покупках в этой позиции."
 }

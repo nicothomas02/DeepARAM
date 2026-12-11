@@ -543,6 +543,9 @@ def parse_spell(slot, spell_obj, strings, base_stats, attack_range=125):
         "duration": round(duration, 3),
         "geometry": parse_geometry(spell, slot, area, attack_range),
         "hits": hits,
+        # Its damage to a minion where the spell sets one apart (calc MinionDamage: Irelia Q, Akali Q, Hecarim Q);
+        # used by the 5v5 minion waves. Other minion modifiers (execute thresholds, penalties) are not read yet.
+        **({"minion_hit": {"scaling": round_lin(ml)}} if hits and (ml := Evaluator(spell, rank, base_stats, set()).calc("MinionDamage")[0]) is not None else {}),
         "mode_overrides": ev.mode_overrides,
         "notes": sorted(notes),
     }
@@ -1255,6 +1258,22 @@ def make_variant(base_ability, spec, bin_data, slot_spell, strings, base, attack
     return v
 
 
+# A line skillshot that ends on the first unit it hits, so a minion in front of a champion takes it (Ezreal Q,
+# Morgana Q, Thresh Q): its text says "the first enemy/unit/target hit", or its missile has DestroyOnHit (Blitzcrank Q,
+# whose text says only "the first enemy hit" too). Not one the text gives to champions only, which flies through
+# minions (Ashe R, Varus R, Ezreal W: "the first champion hit"), nor one that hits all enemies on its line (Braum R,
+# Gwen R, whose recast missile alone has DestroyOnHit).
+FIRST_UNIT_RX = re.compile(r"\b(?:first (?:enemy |unit |target )(?:unit )?(?:hit|struck)|stops on the first (?:enemy|unit))\b", re.I)
+CHAMPION_ONLY_RX = re.compile(r"\bfirst (?:enemy )?champion\b|\b(?:sticks|attaches) to (?:the first |an )?(?:enemy )?champion\b", re.I)
+ALL_HIT_RX = re.compile(r"\ball enemies\b|\benemies (?:hit|in (?:a|the|its) (?:line|path))\b|\ball others hit\b", re.I)
+
+
+def missile_stops(text, destroy_on_hit):
+    if CHAMPION_ONLY_RX.search(text) or ALL_HIT_RX.search(text):
+        return False
+    return bool(FIRST_UNIT_RX.search(text)) or destroy_on_hit
+
+
 def find_spell(bin_data, path):
     if path in bin_data:
         return bin_data[path]
@@ -1431,7 +1450,7 @@ def main():
         if res["kind"] == "mana":
             base["mana"] = level_stat(res["pool"], res["pool_per_level"])
         spell_paths = record.get("spells") or []
-        abilities, notes, spell_objs = [], [], {}
+        abilities, notes, spell_objs, destroy_on_hit, kill_stats = [], [], {}, {}, None
         CUR_RANKS.clear()
         CUR_RANKS.update(level18_ranks({slot: find_spell(bin_data, path) for slot, path in zip("QWER", spell_paths)}))
         if CUR_RANKS:
@@ -1455,6 +1474,29 @@ def main():
             if any("Trait_AttackBuff_Duration" in ((v.get("mSpell") or {}).get("mSpellTags") or [])
                    for k, v in bin_data.items() if isinstance(v, dict) and (k == path or k.startswith(box))):
                 abilities[-1]["attack_buff_duration"] = True
+            # DestroyOnHit: the ability's missile (its own spell or a sibling in its folder, LuxLightBindingAbility/
+            # LuxLightBindingMis, as build_vfx.py reads it) ends on the first unit it hits. Read with the text below.
+            destroy_on_hit[slot] = any(
+                any(isinstance(b, dict) and b.get("__type") == "DestroyOnHit"
+                    for b in (((v.get("mSpell") or {}).get("mMissileSpec") or {}).get("behaviors") or []))
+                for k, v in bin_data.items() if isinstance(v, dict) and (k == path or k.startswith(box)))
+            # Kill stacks the game data names (used by the stacks_from_cs model key, README.md "Minion waves"):
+            # stacks an ability gains per minion and per large minion it kills (Nasus Q BasicStacks/BigStacks), and
+            # Health gained per kill, large kill and champion takedown (Sion W HPPerKill/HPPerLargeKill/HPPerChampKill).
+            # Read through Evaluator, so Mayhem's own mode overrides (Kiwi) apply.
+            vals = {}
+            for k, v in bin_data.items():
+                if isinstance(v, dict) and (k == path or k.startswith(box)) and v.get("mSpell"):
+                    ev = Evaluator(v["mSpell"], rank_for(slot), base, set())
+                    for name in ("BasicStacks", "BigStacks", "HPPerKill", "HPPerLargeKill", "HPPerChampKill"):
+                        lin = ev.calc(name)[0] if name not in vals else None
+                        if lin is not None:
+                            vals[name] = round(lin.const(), 3)
+            if "BasicStacks" in vals and "BigStacks" in vals:
+                abilities[-1]["kill_stacks"] = {"unit": vals["BasicStacks"], "large": vals["BigStacks"]}
+            if "HPPerKill" in vals and "HPPerLargeKill" in vals:
+                kill_stats = {"stat": "hp", "unit": vals["HPPerKill"], "large": vals["HPPerLargeKill"],
+                              "champion": vals.get("HPPerChampKill", vals["HPPerLargeKill"])}
         if any(a["cooldown"] <= 0 for a in abilities):
             # A few abilities keep their cooldown outside the spell record; the client's champion data has it.
             for a, sp in zip(abilities, c["spells"]):
@@ -1503,6 +1545,13 @@ def main():
             move = (anims.get(c["id"], {}).get(a["slot"]) or {}).get("move")
             if move and "move" not in a["geometry"]:
                 a["geometry"]["move"] = move  # "dash" or "blink": the caster travels with the ability
+        for a in abilities:
+            # A dash with no missile of its own (Zeri E) carries the caster, not a skillshot a minion can stop.
+            text = re.sub(r"<[^>]+>", " ", (by_key.get(a["slot"]) or {}).get("dynamicDescription") or "")
+            dho = destroy_on_hit.get(a["slot"], False)
+            dash_only = "move" in a["geometry"] and not a["geometry"]["speed"] and not dho
+            if a["geometry"]["shape"] == "line" and not dash_only and missile_stops(text, dho):
+                a["geometry"]["missile_stops"] = True
 
         passives = parse_passives(bin_data, record, passive_rules.get(c["id"]), strings, base, s["attackrange"], notes)
 
@@ -1573,6 +1622,8 @@ def main():
                 part = "effects" if stat in ("ms", "ms_pct") or stat.endswith("_total_pct") else "stats"
                 kit.setdefault(part, {})[stat] = v
                 a.setdefault("notes", []).append(f"passive {stat} {v} from the tooltip (kit {part})")
+        if kill_stats:  # its stat that grows by kills (Sion's Health), for stacks_from_cs
+            entry["kill_stats"] = kill_stats
         death = overrides.get(c["id"], {}).get("death")
         if death:  # cheating death once a fight (champion_overrides.json)
             entry["death"] = {k: v for k, v in death.items() if k != "why"}
