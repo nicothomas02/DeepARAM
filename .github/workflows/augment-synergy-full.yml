@@ -4,8 +4,16 @@ name: Augment synergy (full pool)
 # augments in the Simulator (data/estimates/augment_synergy.py --full), split over SHARDS runners, merged into
 # data/estimates/augment_synergy_full.json and committed to the branch it ran on. About 15 minutes; the same run on
 # one 4-core machine takes about 10 hours. Start it from the Actions tab on a work branch. Never on main.
+# mode measured: rule bonuses sized by the Simulator where both augments are verified (Nico 2026-12-11), written to
+# data/estimates/augment_synergy.json (the site's file); about 3.5 hours on one 4-core machine.
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "full (every pair, exploration) or measured (rule bonuses, site file)"
+        type: choice
+        options: [full, measured]
+        default: full
 
 permissions:
   contents: write
@@ -34,7 +42,7 @@ jobs:
       - name: Build the Simulator
         run: make -C simulator mayhem_sim
       - name: Simulate this shard's champions
-        run: python3 data/estimates/augment_synergy.py --full --shard ${{ matrix.shard }} --shards $SHARDS --jobs $(nproc)
+        run: python3 data/estimates/augment_synergy.py ${{ inputs.mode == 'full' && '--full' || '' }} --shard ${{ matrix.shard }} --shards $SHARDS --jobs $(nproc)
       - uses: actions/upload-artifact@v7
         with:
           name: synergy-shard-${{ matrix.shard }}
@@ -64,8 +72,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/estimates/augment_synergy_full.json
+          git add data/estimates/augment_synergy*.json
           git diff --cached --quiet && exit 0
-          git commit -m "Augment synergy: full pool, every pair of each champion's modeled augments"
+          git commit -m "Augment synergy: ${{ inputs.mode }} run"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
