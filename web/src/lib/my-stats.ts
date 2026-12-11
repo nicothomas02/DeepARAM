@@ -2,7 +2,7 @@
 // every champion played, and one champion's own games, augments and items. No data imports, so it runs in the browser.
 
 import { grade, gradeAgainst, lowerBound, type Graded } from "./deepscore";
-import { playScore } from "./play-score";
+import { playParts, playScore } from "./play-score";
 import { setOf } from "./sets";
 
 export type MyStats = {
@@ -47,36 +47,49 @@ export function personalScores(picks: { n: number; w: number }[], mean: number):
   return grade(picks.map((p) => lowerBound(p.w / Math.max(1, p.n), p.n, mean, PERSONAL_PRIOR)));
 }
 
-/** Pseudo-games of an average play score added to each champion's games (lib/play-score.ts), so a few good games
- *  don't lift a champion on their own. Weight of the play score next to the win rate: 2 to 1, the mix that held up
- *  best on held-out games (research/personal-score). */
+/** Pseudo-games of an average game added to each champion's play parts (lib/play-score.ts), so a few good games
+ *  don't lift a champion on their own. */
 export const PLAY_PRIOR = 4;
-export const PLAY_WEIGHT = 2;
 
-/** Champion DeepScore from both the win rate (as personalScores) and the average play score: each put on one scale
- *  across the list, then added (play counting PLAY_WEIGHT times). The edge stays the win-rate one. Falls back to personalScores when no game has a play score. */
-export function blendedScores(picks: { n: number; w: number; play: number; pn: number }[], mean: number): Graded[] {
+const zs = (v: number[]) => {
+  const m = v.reduce((a, b) => a + b, 0) / v.length;
+  const sd = Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / v.length) || 1;
+  return v.map((x) => (x - m) / sd);
+};
+/** Several columns put on one scale across the list each, averaged, then put on one scale again. */
+const zMean = (cols: number[][]) => {
+  const zc = cols.map(zs);
+  return zs(zc[0].map((_, i) => zc.reduce((a, c) => a + c[i], 0) / zc.length));
+};
+
+/** Champion DeepScore in balanced thirds (Nico 2026-12-11: "make sure personal champ deepscores aren't
+ *  overweighting anything"): win rate (as personalScores), results (takedowns, fewer deaths) and contribution
+ *  (damage, damage taken, healing, leaning to the champion's usual role), the last two against other players on that
+ *  champion and build (lib/play-score.ts playParts). Every part is put on one scale across the list, so none outweighs
+ *  the others; games played only decide how far each champion is trusted. The edge stays the win-rate one.
+ *  Falls back to personalScores when no game can be compared. research/personal-score/balance_eq.py. */
+export function blendedScores(picks: { n: number; w: number; pn: number; res: number[]; con: number[] }[], mean: number): Graded[] {
   const wins = picks.map((p) => lowerBound(p.w / Math.max(1, p.n), p.n, mean, PERSONAL_PRIOR));
   const base = gradeAgainst(wins, wins);
-  if (!picks.some((p) => p.pn > 0)) return base;
-  const play = picks.map((p) => p.play / (p.pn + PLAY_PRIOR));
-  const z = (v: number[]) => {
-    const m = v.reduce((a, b) => a + b, 0) / v.length;
-    const sd = Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / v.length) || 1;
-    return v.map((x) => (x - m) / sd);
-  };
-  const zw = z(wins), zp = z(play);
-  return grade(zw.map((w, i) => w + PLAY_WEIGHT * zp[i])).map((g, i) => ({ ...g, edge: base[i].edge }));
+  if (picks.length < 2 || !picks.some((p) => p.pn > 0)) return base;
+  const avg = (key: "res" | "con", i: number) => picks.map((p) => p[key][i] / (p.pn + PLAY_PRIOR));
+  const results = zMean([avg("res", 0), avg("res", 1)]);
+  const contribution = zMean([avg("con", 0), avg("con", 1), avg("con", 2)]);
+  const zw = zs(wins);
+  return grade(zw.map((w, i) => w + results[i] + contribution[i])).map((g, i) => ({ ...g, edge: base[i].edge }));
 }
 
-type Tally = { n: number; w: number; k: number; d: number; a: number; dmg: number; secs: number; last: number; play: number; pn: number };
-const empty = (): Tally => ({ n: 0, w: 0, k: 0, d: 0, a: 0, dmg: 0, secs: 0, last: 0, play: 0, pn: 0 });
+type Tally = { n: number; w: number; k: number; d: number; a: number; dmg: number; secs: number; last: number; play: number; pn: number; res: number[]; con: number[] };
+const empty = (): Tally => ({ n: 0, w: 0, k: 0, d: 0, a: 0, dmg: 0, secs: 0, last: 0, play: 0, pn: 0, res: [0, 0], con: [0, 0, 0] });
 function add(t: Tally, { g, p }: Mine) {
   t.n++;
   const ps = playScore(p.championId, p.stats, g.gameDuration);
-  if (ps !== null) {
+  const parts = ps === null ? null : playParts(p.championId, p.stats, g.gameDuration);
+  if (ps !== null && parts) {
     t.play += ps;
     t.pn++;
+    parts.results.forEach((v, i) => (t.res[i] += v));
+    parts.contribution.forEach((v, i) => (t.con[i] += v));
   }
   if (p.stats.win) t.w++;
   t.k += p.stats.kills;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import model from "@/data/personal-play.json";
 import { blendedScores, type MyStats } from "@/lib/my-stats";
-import { buildOf, playScore } from "@/lib/play-score";
+import { buildOf, playParts, playScore } from "@/lib/play-score";
 
 const ap = Object.entries((model as { items: Record<string, string> }).items).filter(([, k]) => k === "ap").map(([id]) => Number(id));
 const stats = (o: Partial<MyStats>): MyStats => ({
@@ -21,17 +21,25 @@ describe("play score (personal DeepScore's in-game stats)", () => {
     expect(playScore(1, stats({}), 200)).toBeNull();
     expect(playScore(1, stats({ totalDamageTaken: undefined }), 1200)).toBeNull();
   });
-  it("blends play into the champion DeepScore but keeps the win-rate edge", () => {
-    const rows = [
-      { n: 20, w: 10, play: 10, pn: 20 },
-      { n: 20, w: 10, play: -10, pn: 20 },
-      { n: 20, w: 12, play: 0, pn: 20 },
-    ];
+  it("splits a game into results and role-leaning contribution against the champion's usual", () => {
+    const good = playParts(1, stats({ kills: 15, assists: 30, deaths: 3 }), 1200)!;
+    const bad = playParts(1, stats({ kills: 2, assists: 8, deaths: 14 }), 1200)!;
+    expect(good.results[0]).toBeGreaterThan(bad.results[0]);
+    expect(good.results[1]).toBeGreaterThan(bad.results[1]);
+    const heals = playParts(1, stats({ totalHeal: 40000 }), 1200)!;
+    expect(heals.contribution[2]).toBeGreaterThan(playParts(1, stats({}), 1200)!.contribution[2]);
+    expect(playParts(1, stats({}), 200)).toBeNull();
+  });
+  it("weighs win rate, results and contribution evenly and keeps the win-rate edge", () => {
+    const row = (w: number, res: number[], con: number[]) => ({ n: 20, w, pn: 20, res, con });
+    const rows = [row(10, [10, 10], [0, 0, 0]), row(10, [0, 0], [0, 0, 0]), row(12, [0, 0], [0, 0, 0]), row(10, [0, 0], [10, 10, 10])];
     const s = blendedScores(rows, 32 / 60);
     expect(s[0].deepScore).toBeGreaterThan(s[1].deepScore);
     expect(s[0].edge).toBe(s[1].edge);
-    // no play scores: same as wins alone
-    const plain = blendedScores(rows.map((r) => ({ ...r, play: 0, pn: 0 })), 32 / 60);
+    // no single huge part runs away: results alone and contribution alone land level when each is the same outlier
+    expect(Math.abs(s[0].deepScore - s[3].deepScore)).toBeLessThan(1);
+    // no comparable games: same as wins alone
+    const plain = blendedScores(rows.map((r) => ({ ...r, pn: 0 })), 32 / 60);
     expect(plain[2].deepScore).toBeGreaterThan(plain[0].deepScore);
   });
 });

@@ -45,8 +45,8 @@ const ptsText = (d: number) => `${d > 0.05 ? "▲ " : d < -0.05 ? "▼ " : ""}${
 
 /** The DeepScore column's hover on this page. */
 export const MY_DEEPSCORE_HELP = `${DEEPSCORE_ONE_LINE} Here the list is your own picks: it starts from your win rate with each and trusts the ones you've played less.`;
-/** The champion list's DeepScore hover: win rate plus play score (lib/play-score.ts, Nico 2026-12-11). */
-export const MY_CHAMP_DEEPSCORE_HELP = `${DEEPSCORE_ONE_LINE} Here the list is your own champions: your win rate with each plus how you played them (Play, counted twice as much), trusting the ones you've played less.`;
+/** The champion list's DeepScore hover: balanced thirds (lib/my-stats.ts blendedScores, Nico 2026-12-11). */
+export const MY_CHAMP_DEEPSCORE_HELP = `${DEEPSCORE_ONE_LINE} Here the list is your own champions, in three even parts: your win rate with each, your takedowns and deaths, and your damage, damage taken and healing (leaning to what that champion usually does), the last two against other players on that champion. Champions you've played less are trusted less.`;
 /** Item tiers My Stats lists, in order, and their labels (lib/items.ts itemTier; consumables and rewards left out). */
 const TIER_LABEL: Record<string, string> = { legendary: "Legendary", boots: "Boots", epic: "Epic", basic: "Basic", starter: "Starter" };
 /** A play-score gap (log-odds) as a win-chance difference from 50%, as a fraction for "pts" columns. */
