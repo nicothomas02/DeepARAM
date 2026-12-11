@@ -319,6 +319,8 @@
  "vs {n} champions": "{n} bajnok ellen",
  "Show all": "Összes mutatása",
  "Show less": "Kevesebb",
+ "Simulate the fight": "Harc szimulálása",
+ "1: lifelines (Sterak's, Maw, Shieldbow...) are up at a fight's start as often as their cooldown (after item haste) is back in real games; 0: every fight": "1: az életmentők (Sterak's, Maw, Shieldbow...) olyan gyakran állnak készen a harc elején, ahogy a töltési idejük (tárgygyorsítás után) valódi meccseken visszatér; 0: minden harcban",
  "1: the true 5v5 fight has Mayhem's lane minion waves in it (they block skillshots, give life steal and kills); 0: no minions": "1: a valódi 5v5 harcban a Mayhem csatlóshullámai is ott vannak (blokkolják a képességlövéseket, életlopást és ölést adnak); 0: nincsenek csatlósok",
  "5v5 minion waves: the share of each wave still standing when the fight starts is drawn between this and 1": "5v5 csatlóshullámok: az egyes hullámok harc elején még álló része ezen érték és 1 között sorsolódik",
  "5v5 minion waves: a champion hits a minion in reach only while its champion target is this far past its attack reach": "5v5 csatlóshullámok: a bajnok csak akkor üt meg egy elérhető csatlóst, ha a bajnok célpontja ennyivel a támadási távolságán túl van",

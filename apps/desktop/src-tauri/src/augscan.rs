@@ -129,6 +129,41 @@ pub fn match_offer_at(lines: &[Line], names: &[(i64, String)]) -> Vec<(i64, f64)
     cards
 }
 
+/// HEARTSTEEL's band members whose sticker can sit on an augment card (engine STICKERS).
+const STICKER_MEMBERS: [(&str, &str); 6] = [
+    ("aphelios", "Aphelios"),
+    ("ezreal", "Ezreal"),
+    ("kayn", "Kayn"),
+    ("ksante", "K'Sante"),
+    ("sett", "Sett"),
+    ("yone", "Yone"),
+];
+
+/// HEARTSTEEL stickers on the cards on offer: a card's last line names the member and the bonus ("Sett: 30 Health per
+/// Level", NicoPC 2026-12-11). Each such line goes to the card whose centre is nearest, within half the card spacing.
+pub fn stickers(lines: &[Line], cards: &[(i64, f64)]) -> Vec<(i64, &'static str)> {
+    let spacing = cards.windows(2).map(|p| (p[1].1 - p[0].1).abs()).fold(f64::MAX, f64::min);
+    let reach = if spacing == f64::MAX { 200.0 } else { spacing / 2.0 };
+    let mut out: Vec<(i64, &'static str)> = Vec::new();
+    for l in lines {
+        let Some((head, _)) = l.text.split_once(':') else { continue };
+        let head = norm(head);
+        let Some((_, member)) = STICKER_MEMBERS.iter().find(|(k, _)| head == *k) else { continue };
+        let cx = l.x + l.w / 2.0;
+        if let Some((id, _)) = cards
+            .iter()
+            .map(|(id, x)| (*id, (x - cx).abs()))
+            .filter(|(_, d)| *d <= reach)
+            .min_by(|a, b| a.1.total_cmp(&b.1))
+        {
+            if !out.iter().any(|(i, _)| *i == id) {
+                out.push((id, member));
+            }
+        }
+    }
+    out
+}
+
 /// Whether cards sit evenly across the screen: the widest gap between neighbours is at most 1.15 times the narrowest.
 pub fn evenly_spaced(cards: &[(i64, f64)]) -> bool {
     let gaps: Vec<f64> = cards.windows(2).map(|p| (p[1].1 - p[0].1).abs()).collect();
@@ -828,6 +863,16 @@ mod tests {
         // NicoPC 2026-12-11: Empower screens at levels 3 and 18 were saved unread ("partial")
         let lines = [line("HEAVY", 600.0, 450.0), line("POWER", 900.0, 450.0), line("THRASH", 1200.0, 450.0)];
         assert_eq!(match_offer(&lines, &names()), vec![3170, 3171, 3172]);
+    }
+
+    #[test]
+    fn a_heartsteel_sticker_line_goes_to_its_card() {
+        // NicoPC 2026-12-11 (game 5695235303): "Sett: 30 Health per Level" under Mystic Punch, the third card
+        let cards = [(1011, 590.0), (1022, 990.0), (1101, 1390.0)];
+        let lines =
+            [line("Sett: 30 Health per Level", 1300.0, 700.0), line("QUEST: Possess Sunfire Aegis", 500.0, 680.0)];
+        assert_eq!(stickers(&lines, &cards), vec![(1101, "Sett")]);
+        assert!(stickers(&[line("Settle: nothing", 1300.0, 700.0)], &cards).is_empty());
     }
 
     fn line(text: &str, x: f64, y: f64) -> Line {
