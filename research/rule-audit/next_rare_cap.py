@@ -1,4 +1,4 @@
-# python3 research/rule-audit/next_rare_cap.py  (inputs: /tmp/inv slot-scores.json + nextb*.jsonl from next_order.ts / slot_scores.ts)
+# python3 research/rule-audit/next_rare_cap.py  (inputs: /tmp/inv slot-scores.json + nextb*.jsonl from next_order.ts / slot_scores.ts). Augment reasons are not in these rows, so held-augment items count as unreasoned here.
 # Next-list replay (archive): slot-aware score order vs the same with rare items (<2% of champion games) capped at the
 # champion's usual-item median unless they are the engine's next item.
 import json,sys,math,statistics as st
@@ -21,7 +21,7 @@ for ch,c in S.items():
 def capped(x,i):
     s=slot_aware(x,i)
     if s is None: return None
-    if s==plain(x,i) and rare(x['champ'],i) and i!=x['next'] and med.get(x['champ']) is not None:
+    if s==plain(x,i) and rare(x['champ'],i) and i!=x['next'] and i not in x.get('lit',[]) and med.get(x['champ']) is not None:
         return min(s,med[x['champ']])
     return s
 out={'states':len(rows)}
@@ -30,7 +30,7 @@ new=[order(x,capped)[0] if x['site'] else None for x in rows]
 out['slot_aware']=fair(base); out['capped']=fair(new)
 pairs=[];differ=0;rare_base=0
 for x,a,t in zip(rows,new,base):
-    if t is not None and rare(x['champ'],t) and t!=x['next']: rare_base+=1
+    if t is not None and rare(x['champ'],t) and t!=x['next'] and t not in x.get('lit',[]): rare_base+=1
     if a is None or a==t: continue
     differ+=1; cell=f'{x["champ"]} {x["k"]}'
     if x['real']==a: pairs.append((cell,'a',x['win']))

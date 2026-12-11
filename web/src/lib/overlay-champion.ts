@@ -54,7 +54,7 @@ export function overlayChampion(
     ...(bought?.length ? { bought } : {}),
     // Each item's DeepScore on this champion, by id: the apps' ranked next-item list shows it (Nico 2026-12-07).
     ...(itemScores && Object.keys(itemScores).length ? { itemScores } : {}),
-    // Its items under 2% of games: the ranked list caps their score at its usual items' median unless planned (2026-12-11).
+    // Its items under 2% of games: the ranked list holds them to its usual items' median unless the game gives a reason (2026-12-11).
     ...(rareItems?.length ? { rareItems } : {}),
     // Its 3-item cores with their DeepScore: the ranked list scores a 2nd or 3rd item by them (Nico 2026-12-10).
     ...(coreScores?.length ? { coreScores } : {}),

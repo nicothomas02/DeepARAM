@@ -125,9 +125,10 @@ export type QuickBuild = {
   /** Every single item's DeepScore on this champion (the champion page's item list), by item id: the apps' ranked
    *  next-item list shows it next to each item (Nico 2026-12-07). */
   itemScores?: Record<number, number>;
-  /** Items under RECOMMENDED_MIN_PICK (2%) of the champion's games: the apps' ranked next-item list doesn't let their
-   *  own score lift them past the champion's usual items unless the build plans them (Nico 2026-12-11: "make sure build
-   *  responsiveness isn't too high or low"; Kaenic Rookern sat first on Katarina and Senna before the core was done). */
+  /** Items under RECOMMENDED_MIN_PICK (2%) of the champion's games: the apps' ranked next-item list lets their own
+   *  score lift them past the champion's usual items only with a reason from the game (planned, a lit situation, a
+   *  passed breakpoint, an augment taken; Nico 2026-12-11: "Ok with rare items topping next list as long as reasoning
+   *  makes sense"). */
   rareItems?: number[];
   /** The champion's 3-item cores (champion-page core) with their DeepScore: [item ids, DeepScore]. The apps' ranked
    *  next-item list scores a 2nd or 3rd item by the best core holding it and what you own (Nico 2026-12-10: "Would
