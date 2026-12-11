@@ -5582,10 +5582,15 @@ private:
         deal(e, scale * itemPhys, DamageType::Physical, SrcItems, true, FxOnHitPhys);
         deal(e, scale * (phys - itemPhys), DamageType::Physical, SrcItems, true);
         if (deathOnhit_ > 0) deal(e, scale * deathOnhit_ * e->maxHp, DamageType::Physical, SrcPassive, true);
-        // Sword of Blossoming Dawn's Peppermint: on-hit, heal the lowest-Health ally near you (allies aren't simulated:
-        // it counts as heal_shield_out after the Howling Abyss cut, and as an ally heal for what ally heals set off).
-        const double pep = amountOf(fx_, "pepper_heal_", nullptr) * hsp_ * rules_.allyHealMult;
-        if (pep > 0) produced(pep, false), allyCare(pep, false, true);
+        // Sword of Blossoming Dawn's Peppermint: on-hit, heal the most wounded allied champion near you (wiki: "the most
+        // wounded and nearest allied champion"). In a 5v5 it heals that teammate (within 800 units, ASSUMPTION: the
+        // item data gives no range); outside one there are no teammates, so it counts as heal_shield_out after the
+        // Howling Abyss cut. Either way it is an ally heal for what ally heals set off.
+        const double pepRaw = amountOf(fx_, "pepper_heal_", nullptr) * hsp_;
+        if (pepRaw > 0) {
+            if (!tf_) produced(pepRaw * rules_.allyHealMult, false), allyCare(pepRaw * rules_.allyHealMult, false, true);
+            else if (teamCare(pepRaw, false, 0, 800.0, true)) allyCare(pepRaw * rules_.allyHealMult, false, true);
+        }
     }
 
     // Pin Cushion: the Nails on one enemy go off (physical damage per Nail) and you gain move speed per Nail for a while.

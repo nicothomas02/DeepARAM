@@ -2551,7 +2551,7 @@
     "hp": 18.75,
     "heal_shield_power": 0.01
    },
-   "note": "Mayhem's copy; Effervescence counted; Peppermint's on-hit ally heal counts as heal_shield_out and as an ally heal (allies aren't simulated)"
+   "note": "Mayhem's copy; Effervescence counted; Peppermint's on-hit heal goes to the most wounded teammate within 800 units in a 5v5 (range ASSUMED, no game value), and counts as heal_shield_out outside one"
   },
   "endless_hunger": {
    "id": 2517,
