@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- small local icons */
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useState } from "react";
 import type { TeamRow, TeamShape } from "@/lib/teams";
 import { tagStyle, type TagInfo } from "@/lib/tag-info";

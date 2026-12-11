@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { notFound } from "next/navigation";
 import championNames from "@/data/champion-names.json";
 import Intro from "@/components/Intro";
