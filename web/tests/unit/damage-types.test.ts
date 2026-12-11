@@ -39,3 +39,13 @@ describe("damage types feed", () => {
     expect(k.champions.Jinx).toBeLessThan(0.2);
   });
 });
+
+describe("upgrades", () => {
+  // Lux 2026-12-11: the after-game build left out Diadem of Songs, a free upgrade the shop never sells.
+  it("lists items you can hold but never buy, and keeps them out of the shop's recipes", async () => {
+    const k = (await GET().json()) as Kinds & { upgrades?: Record<string, [string, number]> };
+    expect(k.upgrades?.["2530"]?.[0]).toBe("Diadem of Songs");
+    expect(k.recipes["2530"]).toBeUndefined();
+    expect(k.upgrades?.["3504"]).toBeUndefined(); // Ardent Censer is sold: it stays a recipe
+  });
+});

@@ -112,8 +112,8 @@ def pool(history, depth=POOL_DEPTH, decay=POOL_DECAY, gate=POOL_GATE, drift=None
     precision is worth (so DeepScore's shrinkage sees the pooled sample).
 
     drift: weigh earlier patches by drift (see POOL_DRIFT) instead of decay. changed: per age, the keys whose patch
-    notes changed between history[age] and the newer patch (changed_by_age); from that age back they drift
-    POOL_DRIFT_CHANGED."""
+    notes changed between history[age] and the newer patch (changed_by_age, changed_for); from that age back they drift
+    POOL_DRIFT_CHANGED (with decay weights: on top of the decay)."""
     now_rows = history[0]
     total = sum(g for g, _ in now_rows.values() if g > 0)
     if not total:
@@ -130,11 +130,16 @@ def pool(history, depth=POOL_DEPTH, decay=POOL_DECAY, gate=POOL_GATE, drift=None
             x, v, _ = t[k]
             if abs(x - x0) > gate * (v + v0) ** 0.5:
                 break
-            if drift is None:
+            hit = hit or bool(changed and age < len(changed) and k in changed[age])
+            if drift is None and hit:
+                # A row the patch touched (patch_notes.json touches) fades like a touched augment under drift
+                # weights, on top of the decay (2026-12-11), instead of pooling at full decay weight.
+                ws.append(decay ** age / (v + age * POOL_DRIFT_CHANGED ** 2))
+                vs.append(v + age * POOL_DRIFT_CHANGED ** 2)
+            elif drift is None:
                 ws.append(decay ** age / v)
                 vs.append(v)
             else:
-                hit = hit or bool(changed and age < len(changed) and k in changed[age])
                 d = POOL_DRIFT_CHANGED if hit else drift
                 ws.append(1 / (v + age * d * d))
                 vs.append(v + age * d * d)
@@ -170,9 +175,36 @@ def notes_changed_augments(patch):
     for i, n in names.items():
         ids.setdefault(_norm(n), set()).add(i)
     out = set()
-    for a in entry.get("augments", []):
-        k = _norm(a["name"])
+    # Augment entries, and "Name: change" system lines (16.24 listed its augment changes there), plus the touches
+    # data/official/touches.py adds (the PBE tracker's augment entries for the cycle).
+    for name in [a["name"] for a in entry.get("augments", [])] + [ln.split(":")[0] for ln in entry.get("systems", [])]:
+        k = _norm(name)
         out |= ids.get(k) or ids.get("the" + k) or set()
+    return out | set((entry.get("touches") or {}).get("augments") or [])
+
+
+def touches(patch):
+    """data/official/patch_notes.json entry["touches"] for `patch` (data/official/touches.py), or {}."""
+    path = os.path.join(ROOT, "data", "official", "patch_notes.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        entry = next((p for p in json.load(f)["patches"] if p.get("gameVersion") == patch), None)
+    return (entry or {}).get("touches") or {}
+
+
+def changed_for(patch, cid, table, n=POOL_DEPTH):
+    """For pool(changed=...) on one champion's table ("augments" or "items"): per age, the keys that patch changed for
+    this champion: changed augments / items, plus the champion's interaction pairs (a bug fix naming the champion and
+    an augment, a kit line naming an item stat: Akshan's on-hit change -> his on-hit items). Index 0 is unused. Kit
+    changes alone don't fade every row (research/decay: resetting kit-touched champions' rows did worse)."""
+    ps = [patch] + earlier(patch, n)
+    out = [set()]
+    for p in ps[:n]:
+        t = touches(p)
+        keys = notes_changed_augments(p) if table == "augments" else set(t.get("items") or [])
+        keys |= {b for a, b in ((t.get("pairs") or {}).get(table) or []) if a == str(cid)}
+        out.append(keys)
     return out
 
 

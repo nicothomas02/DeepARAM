@@ -1456,8 +1456,23 @@
         const hit = row?.items?.find((/** @type {CompNamed & { deepScore?: number | null }} */ x) => itemId(x.icon ?? "") % 10000 === id);
         if (typeof hit?.deepScore === "number") return { score: Math.round(hit.deepScore), how: `as item ${slot} after the core` };
       }
-      return typeof itemDs[id] === "number" ? { score: itemDs[id], how: "the item on this champion" } : null;
+      if (typeof itemDs[id] !== "number") return null;
+      // An item under 2% of the champion's games leads on its own score only with a reason from this game (Nico
+      // 2026-12-11: "Ok with rare items topping next list as long as reasoning makes sense", reasons from builds, not
+      // class): the build plans it, the enemy team's builds or damage call for it (a lit situation), the simulator's
+      // breakpoint passed at their stats, or an augment you took. Else it scores at most the champion's usual items'
+      // median: without a reason a rare item's lead is mostly who buys it (card swaps need 2% for the same reason,
+      // held out -25 +- 11 pts below it).
+      if (rareIds.has(id) && id !== plannedId && !reasoned(id)) return { score: Math.min(itemDs[id], usualMedian), how: "a rare item on this champion with no reason in this game, held to its usual items' middle" };
+      return { score: itemDs[id], how: "the item on this champion" };
     };
+    const rareIds = new Set(/** @type {number[]} */ (/** @type {any} */ (champ)?.rareItems ?? []));
+    const litIds = new Set([...(p.pointers ?? []).flatMap((x) => (x.item?.icon ? [itemId(x.item.icon) % 10000] : [])),
+      ...(p.breakpoints ?? []).flatMap((b) => (b.passed && b.kind === "item" ? [b.id % 10000] : []))]);
+    /** @param {number} id */
+    const reasoned = (id) => litIds.has(id) || (!!E.whyBest && E.whyBest(id, /** @type {CompGame} */ (game).champ, "", getTaken(/** @type {CompGame} */ (game)), whyData, mechData, /** @type {any} */ (champ)?.typeShare)?.kind === "augment");
+    const usualScores = Object.entries(itemDs).filter(([i]) => !rareIds.has(Number(i))).map(([, d]) => d).sort((a, b) => a - b);
+    const usualMedian = usualScores.length ? usualScores[Math.floor(usualScores.length / 2)] : -Infinity;
     const plannedId = p.next[0]?.icon ? itemId(p.next[0].icon) % 10000 : -1;
     const scoreOf = new Map(nextRanked.map((x) => [itemId(x.icon ?? "") % 10000, slotScore(itemId(x.icon ?? "") % 10000)]));
     const byScore = nextRanked.map((x, j) => ({ x, j, s: scoreOf.get(itemId(x.icon ?? "") % 10000)?.score ?? -Infinity }));
@@ -1827,6 +1842,77 @@
     window.showGame({ loading: true, t: 0, champ, level: 1, dead: false, items: [], gold: 0,
       enemies: enemies.filter((id) => byId[id]).map(row), allies: allies.filter((id) => byId[id]).map(row) });
   };
+  // Skin form tip (owner build only, Nico 2026-12-11, for fun): on a skin whose form you choose in game, the form that
+  // best matches this lobby's themes, from every other player's champion and skin name (e.g. lightning: Volibear, Zeri,
+  // Storm Dragon Lee Sin; fire: Brand). Every theme gets the same number of cues so no form is favoured; nothing shows
+  // when no theme matches. DJ Sona follows the headliner stage instead. Form names: Riot's FAQs (Lux elements, Sona
+  // tracks) and EarlyGame (Lux pairs, Miss Fortune forms); which cue means which theme is our own judgment.
+  /** @type {Record<string, [string[], string[]]>} theme: [champion aliases, lowercase, letters only; skin name words] */
+  const SKIN_THEMES = {
+    fire: [["brand", "annie", "shyvana", "smolder", "rumble", "zyra"], ["infernal", "blaze", "flame", "fire", "phoenix", "ember"]],
+    water: [["nami", "fizz", "pyke", "nautilus", "tahmkench", "illaoi"], ["pool party", "ocean", "tide", "sea ", "wave", "coral"]],
+    nature: [["ivern", "maokai", "neeko", "nidalee", "lillia", "zac"], ["elderwood", "forest", "wild", "blossom", "garden", "bloom"]],
+    air: [["janna", "yasuo", "galio", "quinn", "anivia", "azir"], ["wind", "sky", "cloud", "feather", "wing", "breeze"]],
+    storm: [["volibear", "zeri", "kennen", "orianna", "kayle", "xinzhao"], ["storm", "thunder", "lightning", "electro", "volt", "tempest"]],
+    ice: [["lissandra", "sejuani", "ashe", "trundle", "nunu", "braum"], ["frost", "ice", "winter", "snow", "glacia", "freljord"]],
+    magma: [["ornn", "malphite", "taliyah", "skarner", "rammus", "gnar"], ["magma", "lava", "volcan", "molten", "obsidian", "ashen"]],
+    dark: [["thresh", "hecarim", "kalista", "viego", "karthus", "yorick"], ["shadow", "dark", "bloodmoon", "blood moon", "nightmare", "coven"]],
+    mystic: [["ryze", "aurelionsol", "soraka", "zoe", "bard", "taric"], ["star guardian", "cosmic", "arcana", "astral", "celestial", "mythmaker"]],
+  };
+  // Gun Goddess Miss Fortune's four forms: matched on colour scheme, from skin names only.
+  /** @type {Record<string, string[]>} */
+  const MF_THEMES = {
+    "Scarlet Fair": ["scarlet", "crimson", "heart", "valentine", "rose", "red "],
+    "Zero Hour": ["project", "pulsefire", "mecha", "cyber", "odyssey", "dark star"],
+    "Royal Arms": ["prestige", "victorious", "lunar", "royal", "dragonmancer", "golden"],
+    Starswarm: ["star guardian", "cosmic", "space groove", "astro", "galaxy", "stellar"],
+  };
+  // DJ Sona's three tracks (Kinetic: high-energy beats, Concussive: hard-hitting rhythms, Ethereal: atmospheric vibes).
+  /** @type {Record<string, string>} */
+  const SONA_TRACK = { Pentakill: "Concussive", "True Damage": "Concussive", HEARTSTEEL: "Concussive", Superfans: "Kinetic",
+    "K/DA": "Kinetic", Arcade: "Kinetic", "Command Line": "Kinetic", "Space Groove": "Kinetic", Maestro: "Ethereal",
+    "Cafe Cuties": "Ethereal", Debonair: "Ethereal", "La Ilusion": "Ethereal", "The Bee Band": "Ethereal" };
+  // Elementalist Lux: her first element, then the second one that makes the form.
+  /** @type {[string, string, string][]} */
+  const LUX_FORMS = [["Magma", "fire", "nature"], ["Storm", "fire", "air"], ["Mystic", "water", "nature"], ["Ice", "water", "air"],
+    ["Dark", "nature", "air"], ["Dark", "water", "fire"]];
+  /** @param {CompGame} g @returns {{ text: string, why: string } | null} */
+  const skinForm = (g) => {
+    const mine = (g.skins?.mine ?? "").toLowerCase();
+    if (!mine) return null;
+    const names = (g.skins?.others ?? []).map((n) => ` ${n.toLowerCase()} `);
+    const champs = [...(g.allies ?? []), ...(g.enemies ?? [])].map((p) => String(p.champ ?? "").toLowerCase().replace(/[^a-z]/g, ""));
+    /** @param {string[]} words */
+    const skinHits = (words) => names.filter((n) => words.some((w) => n.includes(w)));
+    /** @param {string} theme @returns {string[]} */
+    const hits = (theme) => [...champs.filter((c) => SKIN_THEMES[theme][0].includes(c)), ...skinHits(SKIN_THEMES[theme][1]).map((n) => n.trim())];
+    /** @param {[string, string[]][]} scored the options and what matched each @returns {[string, string[]] | null} */
+    const best = (scored) => {
+      const top = Math.max(...scored.map((x) => x[1].length));
+      const tops = scored.filter((x) => x[1].length === top);
+      return top > 0 && tops.length === 1 ? tops[0] : null; // a tie or nothing: no tip, no favourite
+    };
+    if (mine.includes("elementalist") && mine.includes("lux")) {
+      const h = Object.fromEntries(Object.keys(SKIN_THEMES).map((t) => [t, hits(t)]));
+      /** @type {[string, string[]][]} */
+      const scored = LUX_FORMS.map(([form, a, b]) => {
+        const first = h[a].length >= h[b].length ? a : b;
+        const cap = (/** @type {string} */ x) => x[0].toUpperCase() + x.slice(1);
+        return [`${form} (${cap(first)}, then ${cap(first === a ? b : a)})`, [...new Set([...h[form.toLowerCase()], ...h[a], ...h[b]])]];
+      });
+      const b = best(scored);
+      return b && { text: `Lux: ${b[0]}`, why: b[1].join(", ") };
+    }
+    if (mine.includes("gun goddess")) {
+      const b = best(Object.entries(MF_THEMES).map(([form, words]) => [form, skinHits(words).map((n) => n.trim())]));
+      return b && { text: `Form: ${b[0]}`, why: b[1].join(", ") };
+    }
+    if (mine.startsWith("dj sona")) {
+      const track = SONA_TRACK[g.headliner ?? ""];
+      return track ? { text: `Track: ${track}`, why: `${g.headliner} stage` } : null;
+    }
+    return null;
+  };
   window.showGame = (g) => {
     viewNow = "game";
     // the loading-screen view isn't a game read: nothing in it was bought or picked
@@ -1890,9 +1976,11 @@
     if (!ff) { ff = document.createElement("div"); ff.id = "ff"; document.querySelector(".cols section")?.append(ff); }
     // Owner build only: Riot's rules keep an in-game chance to win and surrender call out of the public app.
     const l = OWNER ? g.live : null;
-    const ffHtml = l ? `<div class="live-mini"><span>Chance to win <b data-style="color:${color(l.win)}">${pct(l.win)}</b></span>
+    const form = OWNER ? skinForm(g) : null;
+    const formHtml = form ? `<div class="live-mini" title="${esc(form.why)}">${esc(form.text)}</div>` : "";
+    const ffHtml = formHtml + (l ? `<div class="live-mini"><span>Chance to win <b data-style="color:${color(l.win)}">${pct(l.win)}</b></span>
         <div class="bar"><span data-style="width:${pct(l.win)};background:${color(l.win)}"></span></div></div>
-      ${l.surrender ? `<div class="box yes" title="A new game is worth more than this one now.">Surrender: yes</div>` : ""}` : "";
+      ${l.surrender ? `<div class="box yes" title="A new game is worth more than this one now.">Surrender: yes</div>` : ""}` : "");
     // Redrawn only when it changes, to keep the window's work small during a game.
     if (ff.lastHtml !== ffHtml) { ff.lastHtml = ffHtml; ff.innerHTML = ffHtml; }
     setAugHead();
@@ -2531,10 +2619,13 @@
     const prefix = (champ?.items?.[0]?.icon ?? "").replace(/\d+\.png$/, "");
     /** @param {string} u */
     const src = (u) => (u.startsWith("http") ? u : SITE + u);
-    const items = g.items.filter((i) => (k?.recipes[i % 10000]?.[1] ?? 0) >= 1000);
+    // Free upgrades the shop never sells (Diadem of Songs, Lux 2026-12-11) count too: they come from k.upgrades.
+    /** @param {number} i @returns {[string, number] | undefined} */
+    const itemOf = (i) => { const r = k?.recipes[i % 10000]; return r ? [r[0], r[1]] : /** @type {{ upgrades?: Record<number, [string, number]> } | null} */ (k)?.upgrades?.[i % 10000]; };
+    const items = g.items.filter((i) => (itemOf(i)?.[1] ?? 0) >= 1000);
     { const ic = /** @type {{ icons?: Record<string, string> } | null} */ (k)?.icons; if (ic) itemIcons = ic; }
     const itemRow = (prefix || Object.keys(itemIcons).length) && items.length
-      ? `<div class="bigs">${items.map((i) => `<span class="bi"><img src="${exactIcon(i) || src(prefix + (i < 10000 ? 220000 + i : i) + ".png")}" data-alt="${exactIcon(i) ? "" : src(prefix + (i % 10000) + ".png")}" alt="" title="${esc(k?.recipes[i % 10000]?.[0] ?? `#${i}`)}" data-drop><em>${esc(k?.recipes[i % 10000]?.[0] ?? "")}</em></span>`).join("")}</div>`
+      ? `<div class="bigs">${items.map((i) => `<span class="bi"><img src="${exactIcon(i) || src(prefix + (i < 10000 ? 220000 + i : i) + ".png")}" data-alt="${exactIcon(i) ? "" : src(prefix + (i % 10000) + ".png")}" alt="" title="${esc(itemOf(i)?.[0] ?? `#${i}`)}" data-drop><em>${esc(itemOf(i)?.[0] ?? "")}</em></span>`).join("")}</div>`
       : "";
     const augs = g.taken.length
       ? `<div class="bigs">${g.taken.map((id) => `<span class="bi"><span class="big aug" data-r="${p?.augments?.[id]?.[1] ?? ""}" title="${esc(p?.augments?.[id]?.[0] ?? `#${id}`)}">${augIcon(id)}</span><em>${esc(p?.augments?.[id]?.[0] ?? "")}</em></span>`).join("")}</div>`
