@@ -15,8 +15,8 @@ import FullTeams from "@/components/FullTeams";
 import Heartsteel from "@/components/Heartsteel";
 import { heartsteel } from "@/lib/heartsteel";
 import { fullTeams, teamShapes } from "@/lib/teams";
-import TeamFit from "@/components/TeamFit";
-import { teamFitVersion } from "@/lib/team-fit";
+import BuildWho from "@/components/BuildWho";
+import { buildWho } from "@/lib/build-who";
 import { questPairs } from "@/components/champion/Quests";
 import { archetypeRows, duoVersion, hasDuos } from "@/lib/duos";
 import { augmentHref, augmentPages } from "@/lib/augments";
@@ -114,7 +114,7 @@ export default function TierListPage() {
       dead: num(r.avg_death_time),
       augs: r.augment_ids ?? "",
     }));
-  const tabs: { id: string; label: string; content: React.ReactNode; lazy?: boolean; aliases?: string[]; more?: boolean }[] = [
+  const tabs: { id: string; label: string; content: React.ReactNode; lazy?: boolean; aliases?: string[] }[] = [
     {
       id: "champions",
       label: "Champions",
@@ -141,8 +141,8 @@ export default function TierListPage() {
             />
           }
           duos={duos ? <DuosTable archetypes={archetypeRows()} tagInfo={championTagData().info} version={duoVersion()} quests={teamQuests()} /> : undefined}
-          teams={teams.data.length ? <FullTeams data={teams.data} frontline={teams.frontline} shapes={teamShapes()} tagInfo={championTagData().info} /> : undefined}
-          team={duos ? <TeamFit version={teamFitVersion()} /> : undefined}
+          teams={teams.data.length ? <FullTeams data={teams.data} shapes={teamShapes()} tagInfo={championTagData().info} /> : undefined}
+          team={buildWho().antiheal.length ? <BuildWho data={buildWho()} /> : undefined}
         />
       ),
     },
@@ -316,7 +316,7 @@ export default function TierListPage() {
     tabs.push({ id: "augment-items", label: "Augment items", lazy: true, content: <AugmentItems lists={augmentItems} /> });
   }
 
-  // The smaller tabs sit in the row's More list (Nico 2026-11-30).
+  // Every tab sits in the row; the More list that held Headliners is gone (Nico 2026-12-11: always visible).
   // Which Legendary item to make the Weapon of Destiny (gold augment), from real games with the augment (AramHex).
   // This tab and Pentakill's were Simulator-made and hidden while it is a fun tool only (lib/sim-policy.ts); since
   // AramHex (2026-11-23) both rank on real games and are back.
@@ -348,7 +348,6 @@ export default function TierListPage() {
       id: "headliners",
       label: "Headliners",
       lazy: true,
-      more: true,
       aliases: headliners.map((h) => h.id),
       content: <HeadlinersPanel views={headliners} />,
     });

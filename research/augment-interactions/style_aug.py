@@ -35,22 +35,37 @@ def merge(paths):
     out, n = {}, 0
     champs = {(c, s) for c, s, _ in W}
     styles = json.load(open(os.path.join(HERE, "style-aug", "styles.json")))["builds"]
+    styled = []
     for alias, rows in styles.items():
         default = rows[0][0]
         base = W.get((alias, default, ""), {})
         for st_ in [r[0] for r in rows[1:]]:
             other = W.get((alias, st_, ""), {})
+            rows_ = []
             for (c, s, a), v in W.items():
                 if c != alias or s != st_ or not a: continue
                 d = W.get((alias, default, a), {})
                 seeds = [x for x in SEEDS if x in v and x in d and x in base and x in other]
                 if len(seeds) < 2: continue
                 diff = [100 * ((v[x] - other[x]) - (d[x] - base[x])) for x in seeds]
-                m, se = st.mean(diff), st.stdev(diff) / len(diff) ** 0.5
-                pts = round(CAP * math.tanh(m * SLOPE / CAP), 2)
-                if abs(m) > 2 * max(se, 0.25) and abs(pts) >= MIN_PTS:
-                    out.setdefault(key(alias), {}).setdefault(st_, {})[str(A[a]["id"])] = pts
-                    n += 1
+                rows_.append((a, st.mean(diff), st.stdev(diff) / len(diff) ** 0.5))
+            if not rows_: continue
+            styled.append(rows_)
+            # Centered on the style's mean over every measured augment: a style that does less damage makes most augments
+            # worth less (enchanter Lux -2.0 sim pts on average), which says nothing about which card to take and would
+            # only push rerolls; the card moves by how this augment fares on the style relative to the others.
+            level = st.mean(m for _, m, _ in rows_)
+            rows_[:] = [(alias, st_, a, m - level, se) for a, m, se in rows_]
+    # Two seeds give an unsteady noise estimate per row, so each row's noise is at least the pooled one (the spread of
+    # per-seed differences over all rows: about 0.44 sim pts for the mean of two seeds on 26.24).
+    pool = st.mean(se * se for rows_ in styled for *_, se in rows_) ** 0.5
+    for rows_ in styled:
+        for alias, st_, a, m, se in rows_:
+            pts = round(CAP * math.tanh(m * SLOPE / CAP), 2)
+            if abs(m) > 2 * max(se, pool, 0.25) and abs(pts) >= MIN_PTS:
+                out.setdefault(key(alias), {}).setdefault(st_, {})[str(A[a]["id"])] = pts
+                n += 1
+    print(f"pooled noise {pool:.2f} sim pts")
     doc = {"about": __doc__.split("\n\n")[0].replace("\n", " ") + " Built by research/augment-interactions/style_aug.py.",
            "slope": SLOPE, "cap": CAP, "seeds": list(SEEDS), "trials": TRIALS, "champions": out}
     path = os.path.join(root, "web", "src", "data", "style-aug-shift.json")

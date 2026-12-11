@@ -80,7 +80,7 @@ import {
   minutesLeft,
   consumablePick,
   CONVERTER_TIMING,
-  CONVERTER_FLIPS, STYLE_AUG_SHIFT, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair, enemyAnswers, shieldCount } from "@/lib/engine/build-engine";
+  CONVERTER_FLIPS, STYLE_AUG_SHIFT, CONVERTER_BEATS, CONVERTER_REAL, AUGMENT_OPENS, dataVeto, itemScore, realClearlyBetter, rolePair, enemyAnswers, shieldCount } from "@/lib/engine/build-engine";
 import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 import buySlot from "@/data/item-buy-slot.json";
 
@@ -779,6 +779,33 @@ describe("build engine", () => {
     // the default style (the champion's first build) adds nothing
     const first = p0.builds?.[alias]?.[0]?.[0];
     if (first) expect(rankAugments(p0, alias, [], { style: first }).every((r) => !r.styled)).toBe(true);
+  }, 60_000);
+
+  it("the simulator tier of converterBeats swaps boots only for its champions (Projected)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    // Nico's card 2026-12-11 "Ship the 5": e.g. Armored Impact (3049) on Leona and Braum, Plated Steelcaps over Mercury's
+    const game = (champ: string) => ({ champ, items: [], level: 9, gold: 500, t: 600, dead: false });
+    const ids = (p: ReturnType<typeof plan>) => p.path.map((x) => itemId(x.icon) % 10000);
+    let checked = 0;
+    for (const row of CONVERTER_BEATS.filter((r) => r.champions)) {
+      expect(row.why).toMatch(/Projected\.$/);
+      for (const id of row.champions!) {
+        const c = champs.find((x) => x.id.toLowerCase().replace(/[^a-z]/g, "") === id);
+        if (!c) continue;
+        if (!ids(plan({ champ: c, kinds: k, picks: p0, fit: null, game: game(c.id), taken: [] })).includes(row.replaces)) continue;
+        checked++;
+        const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game: game(c.id), taken: [row.augment] });
+        expect(ids(p), c.id).toContain(row.by);
+        expect(ids(p), c.id).not.toContain(row.replaces);
+        expect(p.why[ids(p).indexOf(row.by)]).toBe(row.why);
+      }
+      // another champion planning the same boots keeps them
+      const other = champs.find((c) => !row.champions!.includes(c.id.toLowerCase().replace(/[^a-z]/g, ""))
+        && ids(plan({ champ: c, kinds: k, picks: p0, fit: null, game: game(c.id), taken: [] })).includes(row.replaces));
+      if (other) expect(ids(plan({ champ: other, kinds: k, picks: p0, fit: null, game: game(other.id), taken: [row.augment] }))).toContain(row.replaces);
+    }
+    expect(checked).toBeGreaterThan(0);
   }, 60_000);
 
   it("an owned item in an earlier later-slot doesn't skip the full path's pick for good (laterPicks: Morgana's Rabadon's)", async () => {

@@ -15,34 +15,26 @@ import { useNames, useT } from "./I18n";
 
 type Shapes = { shapes: TeamShape[]; teams: number; minGames: number };
 
-export default function FullTeams({ data, frontline, shapes, tagInfo }: { data: TeamRow[]; frontline: TeamRow[]; shapes?: Shapes; tagInfo?: TagInfo }) {
+export default function FullTeams({ data, shapes, tagInfo }: { data: TeamRow[]; shapes?: Shapes; tagInfo?: TagInfo }) {
   const t = useT("tier-list");
   const tc = useT("champions");
   const names = useNames();
   // Lean by default (Nico, 2026-11-24): the top 10, the rest behind a button.
   const [all, setAll] = useState(false);
-  // Two lists (Nico, 2026-11-24): strongest by data alone, or the best that hold a frontline.
-  const [front, setFront] = useState(false);
-  // Team shapes from real games (2026-12-05), the third list: what whole teams built a certain way won.
+  // Two lists: strongest by data alone, or team shapes from real games (2026-12-05): what whole teams built a certain
+  // way won. The With a frontline list was dropped (Nico 2026-12-11): the main list already holds frontliners.
   const [shape, setShape] = useState(false);
   const hasShapes = !!shapes?.shapes.length;
-  const rows = front && frontline.length ? frontline : data;
+  const rows = data;
   const shown = all ? rows : rows.slice(0, 10);
-  const lists = (frontline.length > 0 || hasShapes) && (
+  const lists = hasShapes && (
     <div className="seg ft-lists" role="group" aria-label={t("Full teams")}>
-      <button type="button" aria-pressed={!front && !shape} onClick={() => (setFront(false), setShape(false))}>
+      <button type="button" aria-pressed={!shape} onClick={() => setShape(false)}>
         {t("Strongest by data")}
       </button>
-      {frontline.length > 0 && (
-        <button type="button" aria-pressed={front && !shape} onClick={() => (setFront(true), setShape(false))}>
-          {t("With a frontline")}
-        </button>
-      )}
-      {hasShapes && (
-        <button type="button" aria-pressed={shape} onClick={() => setShape(true)}>
-          {t("Team shapes")}
-        </button>
-      )}
+      <button type="button" aria-pressed={shape} onClick={() => setShape(true)}>
+        {t("Team shapes")}
+      </button>
     </div>
   );
   if (shape && shapes && hasShapes)
@@ -60,13 +52,6 @@ export default function FullTeams({ data, frontline, shapes, tagInfo }: { data: 
         )}
       </p>
       {lists}
-      {frontline.length > 0 && (
-        <p className="ft-list-note">
-          {front
-            ? t("Each team has a Warden, Vanguard or Juggernaut. That's a design rule, not something the data measured.")
-            : t("Ranked only by how the champions and their pairs do.")}
-        </p>
-      )}
       <ol className="ft-list">
         {shown.map((r, i) => {
           const own = Math.round(r.fromChampions * 100);

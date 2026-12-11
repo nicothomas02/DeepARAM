@@ -486,6 +486,7 @@ struct Rules {
     // ASSUMPTION (Nico 2026-12-04): an ability's on-hit through Ethereal Weapon sets off an armed Spellblade (model
     // ethereal_spellblade, 1 on); Spellblade then arms as such a cast starts. 0: only attacks do.
     double etherealSpellblade = 0;
+    double abilityOnhitEmpowered = 0;  // model ability_onhit_empowered (README)
     // Positions: whether a skillshot lands comes from where everyone stands and moves.
     double dodgeChance = 0.5;   // chance an enemy sees a skillshot coming and sidesteps
     // Share of real Mayhem fights a cooldown of this many seconds (after haste) is back for at the fight's start
