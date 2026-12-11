@@ -49,7 +49,7 @@ import coreStrictnessData from "../../data/core-strictness.json";
 import realLeadData from "../../data/item-real-lead.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.101";
+export const ENGINE_VERSION = "1.4.102";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -3544,6 +3544,10 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       if (r < 0) continue;
       const item: Named = { name: s.item.name, icon: s.item.icon };
       path.splice(r, 1);
+      // a swap that takes out the pen item penSecond placed ends that rule: sellMismatch's refill can bring the item
+      // back later, but not as penSecond's placement (archive 2026-12-10: 4 Twisted Fate moments reported penSecond
+      // with no "Enemy ... about" line, Void Staff swapped out for Rabadon's, then back in Rapid Firecannon's place)
+      if (penWhy && ownedId(itemId(s.replaces.icon)) === penNow?.id) { used.delete("penSecond"); penWhy = ""; }
       const slot = (BUY_SLOT as Record<string, number>)[String(ownedId(id))];
       let at = r;
       if (slot) {
@@ -3798,16 +3802,20 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       // wherever it sits (real replay 2026-11-28: Rabadon's kept in the path when the path held it for another reason
       // than ownedOffPath, while the tip said to sell it)
       const j = path.findIndex((it) => ownedId(itemId(it.icon)) === off[0]);
+      // the slot free() skips: the sold item's own, until it leaves the path (then every item left counts, archive
+      // 2026-12-10: after the splice index j held Cryptbloom, so Morgana's fill added Bloodletter's Curse beside it)
+      let skip = j;
       if (j >= 0) {
         const row = (slotRows ?? []).find((r) => ownedId(itemId(r.it.icon)) === off[0]);
         // first the item it took the place of (self-play 2026-11-29: Azir's Rabadon's never came back, so the path
         // showed five items), else that slot's next option
         const was = displaced.get(off[0]);
-        const free = (x: Named) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && !path.some((it, n) => n !== j && rules.clash(itemId(it.icon), itemId(x.icon)));
+        const free = (x: Named) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && !path.some((it, n) => n !== skip && rules.clash(itemId(it.icon), itemId(x.icon)));
         const back = (was && free(was) ? was : undefined) ?? row?.alts.find((x) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && ownedId(itemId(x.icon)) !== off[0] && !path.some((it, n) => n !== j && rules.clash(itemId(it.icon), itemId(x.icon))));
         if (back) path[j] = back;
         else {
           path.splice(j, 1);
+          skip = -1;
           // nothing held its place: the champion's next listed item of the build's type fills the last slot (self-play
           // 2026-11-29: Azir's path showed five items after "Sell Wit's End")
           const later = [...(slotRows ?? []).flatMap((r) => [r.it, ...r.alts]), ...(champ?.rest ?? []), ...(champ?.full ?? [])];

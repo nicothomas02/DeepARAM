@@ -6,8 +6,8 @@ import OpenLink from "@/components/OpenLink";
 
 // A shared build's link: /share/builds?champ=Jinx&items=…&augs=…, with items and augments as simulator keys or
 // game ids. Link previews get the build's card (./image); a visitor goes on to what was shared: with to=sim the
-// build in the Simulator's fight replay, with to=kitchen The Kitchen's community builds (title= names the build),
-// else the champion's page. Old links from the removed Build Editor still work the same way.
+// build in the Simulator's fight replay, else the champion's page (title= names the build). Old links from the removed
+// Build Editor and The Kitchen's removed community builds (to=kitchen) still work the same way.
 
 const NAMES = championNames as Record<string, string>;
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -23,13 +23,11 @@ async function target(searchParams: Props["searchParams"]) {
   const to = one(q.to);
   const title = one(q.title).replace(/\s+/g, " ").trim().slice(0, 60);
   const href =
-    to === "kitchen"
-      ? "/kitchen#community"
-      : to === "sim" && champ && items.length
-        ? `/simulator?tab=replays#${champ}&items=${items.join(",")}&augs=${augs.join(",")}`
-        : champ
-          ? `/champions/${champ}`
-          : "/tier-list";
+    to === "sim" && champ && items.length
+      ? `/simulator?tab=replays#${champ}&items=${items.join(",")}&augs=${augs.join(",")}`
+      : champ
+        ? `/champions/${champ}`
+        : "/tier-list";
   const image = new URLSearchParams({ champ, items: items.join(","), augs: augs.join(","), ...(title ? { title } : {}), ...(to ? { to } : {}) });
   return { champ, name: NAMES[champ], href, items: items.length, title, image: `/share/builds/image?${image}` };
 }
