@@ -43,15 +43,13 @@ describe("rate limits", () => {
     for (let i = 0; i < 80; i++) expect((await middleware(req("7.7.7.7", "/api/games", "GET"))).status).toBe(200);
   });
 
-  it("allows 10 Kitchen sends or removals a minute, but never limits reading the community list", async () => {
-    for (let i = 0; i < 30; i++) expect((await middleware(req("8.8.8.8", "/api/kitchen/community", "GET"))).status).toBe(200);
-    for (let i = 0; i < 9; i++) expect((await middleware(req("8.8.8.8", "/api/kitchen/submissions", "POST"))).status).toBe(200);
-    expect((await middleware(req("8.8.8.8", "/api/kitchen/submissions/abc", "DELETE"))).status).toBe(200);
-    expect((await middleware(req("8.8.8.8", "/api/kitchen/submissions", "POST"))).status).toBe(429);
+  it("leaves the removed Kitchen submission routes unguarded (they no longer exist)", async () => {
+    expect(config.matcher.some((m) => m.startsWith("/api/kitchen"))).toBe(false);
+    expect((await middleware(req("8.8.8.8", "/api/kitchen/submissions", "GET"))).status).toBe(200);
   });
 
   it("guards error reports, sign-in and the write routes", () => {
-    expect(config.matcher).toEqual(expect.arrayContaining(["/api/log", "/api/profile", "/api/games", "/api/account", "/api/account/:path*", "/api/kitchen/:path*", "/api/contact"]));
+    expect(config.matcher).toEqual(expect.arrayContaining(["/api/log", "/api/profile", "/api/games", "/api/account", "/api/account/:path*", "/api/contact"]));
     expect(config.matcher).not.toContain("/api/sim-scores"); // the Simulator leaderboard was removed
   });
 

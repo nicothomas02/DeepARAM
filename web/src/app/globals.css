@@ -5251,7 +5251,9 @@ html[data-motion="reduce"] .acct-gear svg { transition: none; }
 .acct-settings-panel { padding: 0.25rem 0 0.5rem; border-bottom: 1px solid var(--line); scroll-margin-top: 5rem; }
 .acct-settings-panel > .acct-group:first-child .acct-sub { margin-top: 0; }
 .acct-signout { margin-top: 1rem; }
-.acct-group, #my-stats, #kitchen { scroll-margin-top: 5rem; }
+.acct-group, #my-stats { scroll-margin-top: 5rem; }
+/* Buttons under a message on the owner page (components/ContactMessages.tsx). */
+.msg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .acct-group > h2 { margin: 0 0 0.75rem; font-size: 1.25rem; }
 /* The owner's splash, faint behind the welcome card (src/data/profile-banner.json). */
 .acct-welcome.acct-banner { position: relative; isolation: isolate; overflow: hidden; }
@@ -6153,11 +6155,6 @@ html[dir="rtl"] .rank-v {
   }
 }
 
-/* The Kitchen's community builds on /account (components/KitchenSubmissions.tsx). */
-.kitchen-subs { margin-top: 1rem; }
-.acct-list li.kitchen-sub { display: grid; justify-content: stretch; gap: 0.3rem; }
-.kitchen-sub p { margin: 0; }
-.kitchen-sub-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 
 
 /* My Stats on the account page */
