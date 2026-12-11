@@ -453,7 +453,7 @@
  "Best matchups: the 5% of enemy teams that suit the build most.": "Nejlepší souboje: 5 % nepřátelských týmů, které buildu sedí nejvíc.",
  "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "Další zásahy {1} aplikují efekty při zásahu, takže se {2} spouští častěji.",
  "{1}'s Move Speed feeds {2}'s bonus.": "Rychlost pohybu z {1} posiluje bonus {2}.",
- "Combo": "Kombinace",
+ "Hybrid": "Hybrid",
  "Only": "Jen",
  "Built around": "Postaveno na",
  "Average with only this augment of the pair": "Průměr jen s tímto augmentem z dvojice",
@@ -488,5 +488,7 @@
  "Allied mages": "Spojenečtí mágové",
  "{n}×+ as likely": "{n}×+ pravděpodobnější",
  "New augment: no games with it on this champion yet, so its DeepScore is projected.": "Nové vylepšení: s tímto šampionem s ním zatím nejsou žádné hry, takže jeho DeepScore je odhadnuté.",
- "New augment: no games with it on this champion yet, and no projection.": "Nové vylepšení: s tímto šampionem s ním zatím nejsou žádné hry a zatím nemá odhad."
+ "New augment: no games with it on this champion yet, and no projection.": "Nové vylepšení: s tímto šampionem s ním zatím nejsou žádné hry a zatím nemá odhad.",
+ "Relies on both augments": "Vyžaduje oba augmenty",
+ "Relies on one of these augments": "Vyžaduje jeden z těchto augmentů"
 }

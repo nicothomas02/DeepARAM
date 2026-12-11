@@ -453,7 +453,7 @@
  "Best matchups: the 5% of enemy teams that suit the build most.": "Matchup terbaik: 5% tim lawan yang paling cocok untuk build itu.",
  "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "Hit tambahan {1} menerapkan efek on-hit, jadi {2} lebih sering terpicu.",
  "{1}'s Move Speed feeds {2}'s bonus.": "Move Speed dari {1} memperkuat bonus {2}.",
- "Combo": "Kombo",
+ "Hybrid": "Hibrida",
  "Only": "Hanya",
  "Built around": "Dibangun di sekitar",
  "Average with only this augment of the pair": "Rata-rata hanya dengan augment ini dari pasangannya",
@@ -488,5 +488,7 @@
  "Allied mages": "Mage sekutu",
  "{n}×+ as likely": "{n}×+ lebih mungkin",
  "New augment: no games with it on this champion yet, so its DeepScore is projected.": "Augment baru: belum ada game dengannya pada champion ini, jadi DeepScore-nya diproyeksikan.",
- "New augment: no games with it on this champion yet, and no projection.": "Augment baru: belum ada game dengannya pada champion ini, dan belum ada proyeksi."
+ "New augment: no games with it on this champion yet, and no projection.": "Augment baru: belum ada game dengannya pada champion ini, dan belum ada proyeksi.",
+ "Relies on both augments": "Bergantung pada kedua augment",
+ "Relies on one of these augments": "Bergantung pada salah satu augment ini"
 }

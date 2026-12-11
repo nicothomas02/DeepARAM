@@ -7,6 +7,7 @@
 // "curves" added, as importer/mayhem_import.py saved it) and archive/timelines/<gameId>.json.gz (the full timeline).
 // The owner app's own offer log goes to archive/owner-app/offers.jsonl (its own format, so the old app's
 // archive/offers.jsonl is left alone).
+// The Practice Tool drills' readings (practice.rs) go to archive/owner-app/practice-readings.jsonl.
 //
 // Runs while League isn't in a game. Uses the GitHub CLI's sign-in on this PC (`gh auth token`) and git, both hidden,
 // with the token passed per command (nothing stored). A blob-less, sparse clone: only new files are sent.
@@ -21,6 +22,9 @@ use std::time::Duration;
 
 use serde_json::{json, Value};
 use tauri::{AppHandle, Manager};
+
+// Shared with My Stats' archive (stats.rs), which keeps the same per-game kill map and curves.
+use crate::stats::{compact_curves, compact_kills};
 
 const REPO: &str = "https://github.com/nicothomas02/DeepARAM-PC.git";
 const COMMITTER: (&str, &str) = ("nicothomas02", "24816836+nicothomas02@users.noreply.github.com");
@@ -58,7 +62,7 @@ pub fn watch(app: AppHandle) {
             if crate::owner_pc(app.clone()) {
                 if crate::procs::running("League of Legends.exe") {
                     pending = true; // in a game: nothing else, not even a client call
-                } else if pending || last.map_or(true, |t| t.elapsed() >= EVERY) {
+                } else if pending || last.is_none_or(|t| t.elapsed() >= EVERY) {
                     last = Some(std::time::Instant::now());
                     match sync(&app) {
                         Ok(ran) => pending = pending && !ran,
@@ -80,39 +84,6 @@ fn log(app: &AppHandle, msg: &str) {
 
 fn now_secs() -> u64 {
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)
-}
-
-/// Kills as [seconds, x, y, killerId, victimId] (importer/mayhem_import.py compact_kills).
-pub(crate) fn compact_kills(timeline: &Value) -> Value {
-    let mut kills = Vec::new();
-    for frame in timeline["frames"].as_array().into_iter().flatten() {
-        for ev in frame["events"].as_array().into_iter().flatten() {
-            if !ev["type"].as_str().is_some_and(|t| t.eq_ignore_ascii_case("CHAMPION_KILL")) {
-                continue;
-            }
-            let (Some(x), Some(y)) = (ev["position"]["x"].as_i64(), ev["position"]["y"].as_i64()) else { continue };
-            let secs = (ev["timestamp"].as_f64().unwrap_or(0.0) / 1000.0).round() as i64;
-            kills.push(json!([secs, x, y, ev["killerId"].as_i64().unwrap_or(0), ev["victimId"].as_i64().unwrap_or(0)]));
-        }
-    }
-    Value::Array(kills)
-}
-
-/// Each player's [total gold, xp] per frame (compact_curves).
-pub(crate) fn compact_curves(timeline: &Value) -> Value {
-    let mut curves = serde_json::Map::new();
-    for frame in timeline["frames"].as_array().into_iter().flatten() {
-        for (pid, pf) in frame["participantFrames"].as_object().into_iter().flatten() {
-            if !pf.is_object() || pid.is_empty() || !pid.chars().all(|c| c.is_ascii_digit()) {
-                continue;
-            }
-            let entry = curves.entry(pid.clone()).or_insert_with(|| Value::Array(Vec::new()));
-            if let Value::Array(a) = entry {
-                a.push(json!([pf["totalGold"].as_i64().unwrap_or(0), pf["xp"].as_i64().unwrap_or(0)]));
-            }
-        }
-    }
-    Value::Object(curves)
 }
 
 /// Whether a timeline has the item purchases the weekly estimates read (the client's own timelines don't).
@@ -177,6 +148,56 @@ impl FullTimelines {
         }
         None
     }
+}
+
+/// Games per page asked of the match-history service (importer SGP_PAGE_SIZE).
+const SGP_PAGE: usize = 200;
+
+/// The player's last `count` Mayhem game ids from Riot's match-history service, newest first, signed in with the
+/// client's own session (importer walk_ids with SGP_MAYHEM_TAGS): unlike the client's own list, it pages back through
+/// the whole history. None when it can't be asked (no session, no host answers), so the caller falls back to the client.
+pub(crate) fn history_ids(lcu: &crate::sharing::Lcu, count: usize) -> Option<Vec<u64>> {
+    let puuid = lcu.get("/lol-summoner/v1/current-summoner").ok()?["puuid"].as_str()?.to_string();
+    let sgp = FullTimelines::new(lcu);
+    let token = sgp.token.clone()?;
+    let tags = "tag=q_2400&tag=q_2450&tagsQueryType=OR";
+    for host in sgp.hosts.iter() {
+        let mut ids: Vec<u64> = Vec::new();
+        let mut start = 0;
+        let mut ok = true;
+        while start < count {
+            let n = SGP_PAGE.min(count - start);
+            let url = format!(
+                "{host}/match-history-query/v1/products/lol/player/{puuid}?startIndex={start}&count={n}&{tags}"
+            );
+            let Ok(mut res) = sgp.agent.get(&url).header("Authorization", &format!("Bearer {token}")).call() else {
+                ok = false;
+                break;
+            };
+            let Ok(body) = res.body_mut().read_json::<Value>() else {
+                ok = false;
+                break;
+            };
+            let page = match_ids(&body);
+            let got = body.as_array().map_or(0, Vec::len);
+            ids.extend(page);
+            start += got;
+            if got < n {
+                break;
+            }
+        }
+        if ok {
+            ids.sort_unstable_by(|a, b| b.cmp(a));
+            ids.dedup();
+            return Some(ids);
+        }
+    }
+    None
+}
+
+/// Game ids from the service's list ("NA1_5616465966" -> 5616465966).
+fn match_ids(body: &Value) -> Vec<u64> {
+    body.as_array().into_iter().flatten().filter_map(|v| v.as_str()?.rsplit('_').next()?.parse().ok()).collect()
 }
 
 /// The recording files sent per game: small text logs only (no pictures). screens.jsonl is what the companion was
@@ -298,6 +319,9 @@ fn sync(app: &AppHandle) -> Result<bool, String> {
     let full_tries = |id: u64| sent["tl_tries"][id.to_string()].as_u64().unwrap_or(0);
     let wants_full = |id: u64| !has("tl_full", id) && full_tries(id) < FULL_TRIES;
     let offers_len = fs::metadata(&offers).map(|m| m.len()).unwrap_or(0);
+    // the Practice Tool drills' readings (practice.rs), for practice_drills.py grade on the archive
+    let practice = base.join("practice").join("readings.jsonl");
+    let practice_len = fs::metadata(&practice).map(|m| m.len()).unwrap_or(0);
     // the app's own recording of each game (offers/<gameId>/: the cards it read, what it showed), so the checks on
     // GitHub see the live app's misses (unread rounds, picks never marked) after every game (2026-12-03)
     // the game that just ended is still in offers/ itself until the next champion select files it (phone.rs), so
@@ -327,7 +351,10 @@ fn sync(app: &AppHandle) -> Result<bool, String> {
                 || (has_shadow(id) && !has("shadow", id))
         })
         .collect();
-    if todo.is_empty() && offers_len == sent["offers_len"].as_u64().unwrap_or(0) {
+    if todo.is_empty()
+        && offers_len == sent["offers_len"].as_u64().unwrap_or(0)
+        && practice_len == sent["practice_len"].as_u64().unwrap_or(0)
+    {
         return Ok(true);
     }
     let Some(token) = gh_token() else { return Err("no GitHub sign-in (gh auth token)".into()) };
@@ -453,6 +480,12 @@ fn sync(app: &AppHandle) -> Result<bool, String> {
             write(&git.dir.join(&p), &bytes)?;
             paths.push(p);
         }
+        if practice_len > 0 {
+            let p = "archive/owner-app/practice-readings.jsonl".to_string();
+            let bytes = fs::read(&practice).map_err(|e| e.to_string())?;
+            write(&git.dir.join(&p), &bytes)?;
+            paths.push(p);
+        }
         let mut add = vec!["add", "--sparse", "--"];
         add.extend(paths.iter().map(String::as_str));
         if !paths.is_empty() {
@@ -479,6 +512,7 @@ fn sync(app: &AppHandle) -> Result<bool, String> {
         s["logs"] = json!(now_logs);
         s["shadow"] = json!(now_shadow);
         s["offers_len"] = json!(offers_len);
+        s["practice_len"] = json!(practice_len);
         let mut tl_full: Vec<u64> =
             sent["tl_full"].as_array().into_iter().flatten().filter_map(Value::as_u64).chain(now_full).collect();
         tl_full.sort_unstable();
@@ -529,6 +563,12 @@ mod tests {
         assert!(!has_purchases(&thin));
         assert!(has_purchases(&whole));
         assert!(!has_purchases(&json!({})));
+    }
+
+    #[test]
+    fn service_ids_lose_their_platform() {
+        assert_eq!(match_ids(&json!(["NA1_5695877457", "EUW1_12", "junk", 7])), vec![5695877457, 12]);
+        assert!(match_ids(&json!({ "error": "x" })).is_empty());
     }
 
     #[test]

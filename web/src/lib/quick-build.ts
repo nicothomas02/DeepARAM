@@ -122,6 +122,13 @@ export type QuickBuild = {
   critShare?: number;
   /** The champion's own legendaries with 1,000+ games: [item id, games], most bought first (champion-page bought). */
   bought?: [number, number][];
+  /** Every single item's DeepScore on this champion (the champion page's item list), by item id: the apps' ranked
+   *  next-item list shows it next to each item (Nico 2026-12-07). */
+  itemScores?: Record<number, number>;
+  /** The champion's 3-item cores (champion-page core) with their DeepScore: [item ids, DeepScore]. The apps' ranked
+   *  next-item list scores a 2nd or 3rd item by the best core holding it and what you own (Nico 2026-12-10: "Would
+   *  prefer score order"). */
+  coreScores?: [number[], number][];
 };
 
 /** No raw win or pick rates: the quick build feeds the public app's overlay (tests/unit/overlay-data.test.ts). */
@@ -285,6 +292,8 @@ function oneBuild(id: string, name: string, t: ReturnType<typeof liveTiers>[numb
       styleShare: p.styleShare,
       critShare: p.critShare,
       bought: p.bought,
+      itemScores: Object.fromEntries(p.items.flatMap((r) => (r.items.length === 1 && typeof r.deepScore === "number" ? [[r.items[0], Math.round(r.deepScore)]] : []))),
+      coreScores: p.core.flatMap((r): [number[], number][] => (r.items.length === 3 && typeof r.deepScore === "number" ? [[r.items.map((i) => i % 10000), Math.round(r.deepScore)]] : [])),
       ...(arch ? { archmage: arch } : {}),
       ...(AUGMENT_SKILLS[id] ? { augmentSkills: AUGMENT_SKILLS[id] } : {}),
       ...(championSplit(id) ? { skillSplit: championSplit(id)! } : {}),

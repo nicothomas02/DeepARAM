@@ -1,6 +1,6 @@
 {
  "_about": "PBE build preview (simulator/tools/pbe_preview.py): the PBE patch's numbers run through the simulator and checked against the build engine's data before patch day. Estimated; the PBE can still change. Only the PBE tab reads it (site_builds: the \"Next patch's builds\" card); live tabs and apps don't.",
- "built": "2026-12-10T22:39:14Z",
+ "built": "2026-12-11T01:24:07Z",
  "versions": {
   "live": "16.23",
   "pbe": "16.24"
@@ -252,8 +252,8 @@
     "id": 2134,
     "name": "Surge Field",
     "kind": "new",
-    "modeled": false,
-    "note": "No effect in the simulator: its values couldn't be read"
+    "modeled": true,
+    "note": "A summoner spell cast as the fight opens, its cooldown starting when the zone ends, so once per fight; you stay in the zone its whole duration; its missiles (30% of damage dealt, the spell's unnamed calculation, as magic damage) as 30% more of your own damage; its Move Speed isn't modeled"
    },
    {
     "key": "titans_resolve",
@@ -811,13 +811,13 @@
      "void_staff"
     ],
     "augments": [
-     "ultimate_awakening",
-     "the_boom_and_the_bass",
-     "takeem_down_down_down",
+     "surge_field",
+     "cruelty",
+     "dashing",
      "forged_by_the_master"
     ],
-    "dps": 769.1,
-    "ci95": 11.4
+    "dps": 746.7,
+    "ci95": 11.2
    },
    "same_build_pbe_dps": 781.6,
    "change_alone_pct": 0.1,
@@ -1099,19 +1099,19 @@
     "items": [
      "sorcerers",
      "blackfire",
-     "cryptbloom",
      "liandrys",
      "shadowflame",
-     "stormsurge"
+     "stormsurge",
+     "void_staff"
     ],
     "augments": [
-     "en_passant",
+     "surge_field",
      "giant_slayer",
-     "forged_by_the_master",
-     "slime_time"
+     "slime_time",
+     "forged_by_the_master"
     ],
-    "dps": 909.1,
-    "ci95": 8.3
+    "dps": 876.7,
+    "ci95": 9.7
    },
    "same_build_pbe_dps": 853.4,
    "change_alone_pct": -8.91,
@@ -1442,12 +1442,12 @@
     ],
     "augments": [
      "glass_cannon",
-     "back_to_basics",
-     "weapon_of_destiny",
-     "from_downtown"
+     "surge_field",
+     "from_downtown",
+     "forged_by_the_master"
     ],
-    "dps": 750.4,
-    "ci95": 4.1
+    "dps": 773.1,
+    "ci95": 8.6
    },
    "same_build_pbe_dps": 734.6,
    "change_alone_pct": 0.64,
@@ -2347,10 +2347,10 @@
      "niche": false,
      "items": [
       3020,
-      6655,
       3100,
-      3089,
       4645,
+      3089,
+      6655,
       3115
      ],
      "change_pct": -0.0,
@@ -2429,10 +2429,10 @@
      "niche": false,
      "items": [
       3020,
-      6655,
       3100,
-      3089,
       4645,
+      3089,
+      6655,
       3115
      ],
      "change_pct": -0.0,
@@ -13983,15 +13983,15 @@
      "default": true,
      "niche": false,
      "items": [
-      3008,
-      3084,
+      3111,
+      6610,
+      3074,
       3153,
       3065,
-      6333,
-      3075
+      6333
      ],
-     "change_pct": -0.09,
-     "change_se": 0.71,
+     "change_pct": -0.41,
+     "change_se": 0.29,
      "change_counts": false
     },
     {
@@ -14010,10 +14010,10 @@
      "change_se": 0.36,
      "change_counts": false,
      "vs_default": {
-      "live": -17.4,
-      "pbe": -17.1,
-      "shift": 0.3,
-      "shift_se": 0.69,
+      "live": -33.8,
+      "pbe": -33.3,
+      "shift": 0.49,
+      "shift_se": 0.32,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
@@ -14035,13 +14035,13 @@
      "change_se": 0.55,
      "change_counts": false,
      "vs_default": {
-      "live": 12.0,
-      "pbe": 12.0,
-      "shift": 0.09,
-      "shift_se": 1.36,
+      "live": -10.2,
+      "pbe": -9.8,
+      "shift": 0.39,
+      "shift_se": 0.46,
       "shift_counts": false,
-      "live_winner": "this",
-      "pbe_winner": "this"
+      "live_winner": "default",
+      "pbe_winner": "default"
      }
     },
     {
@@ -14060,17 +14060,17 @@
      "change_se": 0.13,
      "change_counts": false,
      "vs_default": {
-      "live": -5.1,
-      "pbe": -5.0,
-      "shift": 0.09,
-      "shift_se": 0.54,
+      "live": -0.9,
+      "pbe": -2.0,
+      "shift": -1.06,
+      "shift_se": 1.09,
       "shift_counts": false,
-      "live_winner": "default",
-      "pbe_winner": "default"
+      "live_winner": "close",
+      "pbe_winner": "close"
      }
     }
    ],
-   "default_change_pct": -0.09,
+   "default_change_pct": -0.41,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -14467,59 +14467,6 @@
    "champion": "Yorick",
    "name": "Yorick",
    "id": 83,
-   "augment": null,
-   "builds": [
-    {
-     "style": "tank",
-     "default": true,
-     "niche": false,
-     "items": [
-      3111,
-      3084,
-      6610,
-      6662,
-      3065,
-      3075
-     ],
-     "change_pct": 0.53,
-     "change_se": 0.5,
-     "change_counts": false
-    },
-    {
-     "style": "fighter",
-     "default": false,
-     "niche": true,
-     "items": [
-      3111,
-      6610,
-      3078,
-      3161,
-      2501,
-      3004
-     ],
-     "change_pct": -0.01,
-     "change_se": 0.02,
-     "change_counts": false,
-     "vs_default": {
-      "live": -1.5,
-      "pbe": -2.0,
-      "shift": -0.48,
-      "shift_se": 0.42,
-      "shift_counts": false,
-      "live_winner": "default",
-      "pbe_winner": "default"
-     }
-    }
-   ],
-   "default_change_pct": 0.53,
-   "moves": false,
-   "overtakes_default": [],
-   "falls_behind_default": []
-  },
-  {
-   "champion": "Yorick",
-   "name": "Yorick",
-   "id": 83,
    "augment": {
     "key": "titans_resolve",
     "id": 1001,
@@ -14533,13 +14480,13 @@
      "items": [
       3111,
       3084,
-      6610,
-      6662,
-      3065,
-      3075
+      3083,
+      2501,
+      2502,
+      3065
      ],
      "change_pct": -0.26,
-     "change_se": 0.37,
+     "change_se": 0.16,
      "change_counts": false
     },
     {
@@ -14558,13 +14505,13 @@
      "change_se": 0.82,
      "change_counts": false,
      "vs_default": {
-      "live": -2.2,
-      "pbe": -2.1,
-      "shift": 0.13,
-      "shift_se": 0.53,
+      "live": 1.7,
+      "pbe": 1.9,
+      "shift": 0.24,
+      "shift_se": 0.39,
       "shift_counts": false,
-      "live_winner": "close",
-      "pbe_winner": "default"
+      "live_winner": "this",
+      "pbe_winner": "this"
      }
     }
    ],
@@ -17410,7 +17357,6 @@
  ],
  "fresh_start": [],
  "flags": [
-  "New augment Surge Field: the simulator has no effect for it (No effect in the simulator: its values couldn't be read), so simulated builds ignore it; the engine ranks it from game data only (augment prior on day 1).",
   "Item Iceborn Gauntlet (changed) has engine data in web/src/data/augment-item-shift.json, web/src/data/augment-lean-in.json, web/src/data/breakpoints.json, web/src/data/card-slot-swaps.json, web/src/data/core-strictness.json, web/src/data/descriptions.json, web/src/data/fun-builds.json, web/src/data/item-buy-slot.json, web/src/data/item-drivers.json, web/src/data/item-groups.json, web/src/data/item-keywords.json, web/src/data/item-labels.json, web/src/data/item-limits.json, web/src/data/item-purpose.json, web/src/data/item-sim.json, web/src/data/masterwork-value.json, web/src/data/part-ranks.json, web/src/lib/engine/build-engine.ts: re-check those rules once live data arrives.",
   "Item Ultra Hydra (changed) has engine data in web/src/data/descriptions.json, web/src/data/item-groups.json, web/src/data/item-limits.json, web/src/lib/engine/build-engine.ts: re-check those rules once live data arrives.",
   "PBE tracker change to champion Kennen is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.",
@@ -17511,6 +17457,6 @@
    "Yorick:8010",
    "Ziggs:3135"
   ],
-  "flags": 8
+  "flags": 7
  }
 }

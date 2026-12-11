@@ -179,3 +179,48 @@ export function styleRoles(id: number): string[] {
   const base = id % 10000;
   return roles!.get(id) ?? roles!.get(120000 + base) ?? [];
 }
+
+/** An item's stats from the simulator's item data (ap, ad, as, crit...), the same lookup as styleRoles. */
+let statsById: Map<number, Record<string, number>> | null = null;
+export function itemStats(id: number): Record<string, number> {
+  statsById ??= new Map(
+    Object.values(readRepoJson<{ items: Record<string, { id?: number; stats?: Record<string, number> }> }>("simulator/data/items.json")?.items ?? {}).flatMap((v) =>
+      v.id ? [[v.id, v.stats ?? {}] as [number, Record<string, number>]] : [],
+    ),
+  );
+  const base = id % 10000;
+  return statsById.get(id) ?? statsById.get(base) ?? statsById.get(120000 + base) ?? {};
+}
+
+// Rough shop gold per point of each damage stat (attack speed and crit as fractions), to weigh an item's damage stats.
+const DAMAGE_GOLD: Record<string, number> = { ap: 20, ad: 35, as: 2500, crit: 4000, lethality: 30 };
+/** The share of an item's damage stats (by gold) that is ability power; null when its stats aren't known. */
+export function apShare(id: number): number | null {
+  const s = itemStats(id);
+  const gold = (k: string) => (s[k] ?? 0) * DAMAGE_GOLD[k];
+  const all = Object.keys(DAMAGE_GOLD).reduce((t, k) => t + gold(k), 0);
+  return all > 0 ? gold("ap") / all : Object.keys(s).length ? 0 : null;
+}
+
+/**
+ * An item's roles for naming a build tab (pathStyle, labelFits): styleRoles, except that an item counts toward a damage
+ * style only when its stats carry it. AP: ability power is at least half its damage stats (Nico 2026-12-07: an "AP"
+ * Yasuo tab whose only AP item was Riftmaker; Wit's End gives no AP, Guinsoo's is mostly attack damage and speed; their
+ * on-hit side stays). Lethality: it gives lethality or armor penetration (Endless Hunger and Eclipse are attack damage
+ * items, so a bruiser path holding them isn't "Lethality").
+ */
+export function labelRoles(id: number): string[] {
+  let ro = styleRoles(id);
+  const s = itemStats(id);
+  const known = Object.keys(s).length > 0;
+  if (ro.some((r) => r === "ap" || r === "ap_onhit" || r === "ap_tank")) {
+    const share = apShare(id);
+    if (share !== null && share < 0.5) ro = ro.filter((r) => r !== "ap" && r !== "ap_tank").map((r) => (r === "ap_onhit" ? "onhit" : r));
+  }
+  if (known && ro.includes("lethality") && !s.lethality && !s.armor_pen) {
+    ro = ro.filter((r) => r !== "lethality");
+    // a lethality-only role with no lethality left reads as the attack damage item it is
+    if (!ro.length && s.ad) ro = ["ad"];
+  }
+  return [...new Set(ro)];
+}

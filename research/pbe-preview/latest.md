@@ -1,6 +1,6 @@
 # PBE build preview: 16.23 -> 16.24
 
-Built 2026-12-10T22:39:14Z by `simulator/tools/pbe_preview.py`. Estimated: the PBE can still change, and server-side Mayhem modifiers only arrive with the patch notes. Only the PBE tab reads this (its "Next patch's builds" card); live tabs and apps don't.
+Built 2026-12-11T01:24:07Z by `simulator/tools/pbe_preview.py`. Estimated: the PBE can still change, and server-side Mayhem modifiers only arrive with the patch notes. Only the PBE tab reads this (its "Next patch's builds" card); live tabs and apps don't.
 
 ## What the simulator sees change
 
@@ -90,7 +90,7 @@ Built 2026-12-10T22:39:14Z by `simulator/tools/pbe_preview.py`. Estimated: the P
   - `effects.bonus_ad_pct: 0.25 -> 0.1`
 - Augment Hands off the Talent (changed)
   - `effects.trig_bonus_ad: 0.15 -> 0.22`
-- Augment Surge Field (new, no simulator effect)
+- Augment Surge Field (new)
 - Augment Titan's Resolve (changed)
   - `effects.stack_af_l1: 3.57143 -> 3.125`
   - `effects.stack_af_l18: 10.7143 -> 9.375`
@@ -120,7 +120,7 @@ Built 2026-12-10T22:39:14Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 | Nocturne | +0.58% DPS | no | berserkers, axiom_arc, botrk, collector, kraken, seryldas | berserkers, axiom_arc, botrk, collector, kraken, seryldas |
 | Rumble | -0.01% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
 | Ryze | +2.36% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
-| Sejuani | -8.91% DPS | yes | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff | sorcerers, blackfire, cryptbloom, liandrys, shadowflame, stormsurge |
+| Sejuani | -8.91% DPS | yes | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff | sorcerers, blackfire, liandrys, shadowflame, stormsurge, void_staff |
 | Shaco | -0.16% DPS | no | sorcerers, blackfire, eclipse, liandrys, lord_dominiks, manamune | sorcerers, blackfire, eclipse, liandrys, lord_dominiks, manamune |
 | Smolder | -5.34% DPS | no | berserkers, essence_reaver, hubris, infinity_edge, lord_dominiks, umbral_glaive | berserkers, essence_reaver, hubris, infinity_edge, lord_dominiks, umbral_glaive |
 | Soraka | +0.01% DPS | no | sorcerers, archangels, blackfire, liandrys, shadowflame, void_staff | sorcerers, archangels, blackfire, liandrys, shadowflame, void_staff |
@@ -606,10 +606,10 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Volibear | Titan's Resolve | tank | -0.27% | -6.0 | -6.2 | -0.16 | no |
 | Volibear | Titan's Resolve | fighter | -0.64% | 10.2 | 9.9 | -0.29 | no |
 | Volibear | Titan's Resolve | ap | -0.57% | 7.2 | 7.0 | -0.20 | no |
-| Warwick | Titan's Resolve | onhit (default) | -0.09% |  |  |  | no |
-| Warwick | Titan's Resolve | ap | +0.32% | -17.4 | -17.1 | +0.30 | no |
-| Warwick | Titan's Resolve | fighter | +0.04% | 12.0 | 12.0 | +0.09 | no |
-| Warwick | Titan's Resolve | tank | -0.01% | -5.1 | -5.0 | +0.09 | no |
+| Warwick | Titan's Resolve | onhit (default) | -0.41% |  |  |  | no |
+| Warwick | Titan's Resolve | ap | +0.32% | -33.8 | -33.3 | +0.49 | no |
+| Warwick | Titan's Resolve | fighter | +0.04% | -10.2 | -9.8 | +0.39 | no |
+| Warwick | Titan's Resolve | tank | -0.01% | -0.9 | -2.0 | -1.06 | no |
 | Xayah | Hands off the Talent | crit (default) | -0.27% |  |  |  | no |
 | Xayah | Hands off the Talent | lethality | -0.33% | -32.7 | -32.7 | -0.04 | no |
 | Xayah | Hands off the Talent | fighter | +0.21% | -53.8 | -53.6 | +0.22 | no |
@@ -618,10 +618,8 @@ Each champion page build tab (boots, core, the two after it), six items, 5-enemy
 | Xin Zhao | Titan's Resolve | fighter | -0.96% | 0.7 | 0.7 | +0.01 | no |
 | Yasuo | Titan's Resolve | main (default) | -0.90% |  |  |  | no |
 | Yone | Titan's Resolve | main (default) | +0.86% |  |  |  | no |
-| Yorick |  | tank (default) | +0.53% |  |  |  | no |
-| Yorick |  | fighter | -0.01% | -1.5 | -2.0 | -0.48 | no |
 | Yorick | Titan's Resolve | tank (default) | -0.26% |  |  |  | no |
-| Yorick | Titan's Resolve | fighter | -0.30% | -2.2 | -2.1 | +0.13 | no |
+| Yorick | Titan's Resolve | fighter | -0.30% | 1.7 | 1.9 | +0.24 | no |
 | Zaahen | Titan's Resolve | lethality (default) | +1.21% |  |  |  | no |
 | Zaahen | Titan's Resolve | fighter | -0.89% | 0.6 | -1.5 | -2.05 | no |
 | Zac | Titan's Resolve | tank (default) | +0.26% |  |  |  | no |
@@ -722,7 +720,6 @@ Clear breakpoints (slot, from which enemy resist the item beats the planned one)
 
 ## Patch-day flags
 
-- New augment Surge Field: the simulator has no effect for it (No effect in the simulator: its values couldn't be read), so simulated builds ignore it; the engine ranks it from game data only (augment prior on day 1).
 - Item Iceborn Gauntlet (changed) has engine data in web/src/data/augment-item-shift.json, web/src/data/augment-lean-in.json, web/src/data/breakpoints.json, web/src/data/card-slot-swaps.json, web/src/data/core-strictness.json, web/src/data/descriptions.json, web/src/data/fun-builds.json, web/src/data/item-buy-slot.json, web/src/data/item-drivers.json, web/src/data/item-groups.json, web/src/data/item-keywords.json, web/src/data/item-labels.json, web/src/data/item-limits.json, web/src/data/item-purpose.json, web/src/data/item-sim.json, web/src/data/masterwork-value.json, web/src/data/part-ranks.json, web/src/lib/engine/build-engine.ts: re-check those rules once live data arrives.
 - Item Ultra Hydra (changed) has engine data in web/src/data/descriptions.json, web/src/data/item-groups.json, web/src/data/item-limits.json, web/src/lib/engine/build-engine.ts: re-check those rules once live data arrives.
 - PBE tracker change to champion Kennen is not in the simulator's PBE numbers (server-side or not modeled): no simulated estimate for it.

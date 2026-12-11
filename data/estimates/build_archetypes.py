@@ -243,8 +243,30 @@ def archetype_augments(b, style, present, aug_tags):
     return augs
 
 
+def carried_patch(patch):
+    """AramHex's patch the build tables carry over from on a new patch's first days (data/aramhex/merge.py carry_patch,
+    builds marked aramhex_patch), else None."""
+    marks = [b.get("aramhex_patch") for b in cm.builds().values()]
+    old = [m for m in marks if m and m != patch]
+    return max(set(old), key=old.count) if marks and len(old) > len(marks) / 2 else None
+
+
 def main():
     patch = cm.live_patch()
+    # A new patch's first days, before AramHex has it: the item tables are its latest patch's, but the feed's cores
+    # (items.core_feed) and champion counts are the new patch's day-one rows, so a rebuild mixes the two (16.24 day one:
+    # Vi's crit build went from 27% to 90% of her buys on 101's few first-day cores and her escAPADe AP niche lost its
+    # trigger; main red 2026-12-10). Like the build tables, the archetypes stay on the carried patch until AramHex
+    # publishes the new one.
+    prev = carried_patch(patch)
+    if prev:
+        try:
+            kept = cm.load(OUT).get("patch")
+        except (OSError, ValueError):
+            kept = None
+        if kept == prev:
+            print(f"live patch {patch}: AramHex doesn't have it yet, archetypes stay on {prev}", file=sys.stderr)
+            return
     games = cm.load(os.path.join(cm.REPO, "data", "stats", "games.json"))["patches"]
     matches = (games.get(patch) or list(games.values())[-1])["matches"]
     stats = cm.champion_stats()
