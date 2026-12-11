@@ -3,6 +3,7 @@
 import type { Named, OverlayChamp } from "@/lib/engine/build-engine";
 import type { QuickBuild } from "@/lib/quick-build";
 import { critSellOrder } from "@/lib/crit-sell";
+import { pentakillForOverlay } from "@/lib/pentakill";
 
 export function overlayChampion(
   { id, name, skills, ranks, spells, spellWhy, start, items, rest, full, later, laterSlots, situational, rush, swaps, augments, builds, archmage, augmentSkills, augmentStarts, richStarts, typeShare, styleShare, critShare, bought, itemScores, coreScores }: QuickBuild,
@@ -60,5 +61,7 @@ export function overlayChampion(
     destiny,
     // The options it weighs against the game's enemy team (engine destinyFor, lib/weapon-of-destiny.ts).
     ...(destinySim ? { destinySim } : {}),
+    // Pentakill's Empower picks (lib/pentakill.ts): the app ranks the Empower cards and flags the level 18 pick.
+    ...(pentakillForOverlay(id) ? { pentakill: pentakillForOverlay(id)! } : {}),
   };
 }
