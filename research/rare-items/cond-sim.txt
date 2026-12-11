@@ -1,0 +1,46 @@
+aatrox       Lord Dominik's Regards   for Spirit Visage              vs tanks         sim usual +2.0  vs that team +2.4 
+ambessa      Lord Dominik's Regards   for Black Cleaver              vs tanks         sim usual +0.8  vs that team +0.5 
+ashe         Lord Dominik's Regards   for Horizon Focus              vs tanks         sim usual +1.1  vs that team +0.8 
+ashe         Randuin's Omen           for Horizon Focus              vs marksmen      sim usual +5.1  vs that team - 
+ashe         Terminus                 for Horizon Focus              vs tanks         sim usual +1.3  vs that team +0.6 
+ashe         Wit's End                for Horizon Focus              vs magic damage  sim usual +1.9  vs that team +2.4 
+azir         Kaenic Rookern           for Rylai's Crystal Scepter    vs magic damage  sim usual +0.6  vs that team +1.5 
+braum        Hollow Radiance          for Kaenic Rookern             vs magic damage  sim usual +0.5  vs that team +0.2 
+caitlyn      Randuin's Omen           for Rapid Firecannon           vs marksmen      sim usual +5.0  vs that team - 
+chogath      Force of Nature          for Kaenic Rookern             vs magic damage  sim usual +0.6  vs that team +0.5 
+drmundo      Force of Nature          for Jak'Sho, The Protean       vs magic damage  sim usual +2.1  vs that team +2.0 
+evelynn      Banshee's Veil           for Shadowflame                vs magic damage  sim usual +0.5  vs that team +0.5 
+galio        Force of Nature          for Jak'Sho, The Protean       vs magic damage  sim usual +0.7  vs that team +0.4 
+gnar         Force of Nature          for Wit's End                  vs magic damage  sim usual +1.2  vs that team +1.0 
+hecarim      Maw of Malmortius        for Spirit Visage              vs magic damage  sim usual +1.0  vs that team +1.3 
+illaoi       Black Cleaver            for Jak'Sho, The Protean       vs tanks         sim usual +0.5  vs that team +1.3 
+kaisa        Banshee's Veil           for Horizon Focus              vs magic damage  sim usual +1.1  vs that team +2.2 
+kindred      Kaenic Rookern           for Infinity Edge              vs magic damage  sim usual +2.7  vs that team +4.9 
+ksante       Force of Nature          for Kaenic Rookern             vs magic damage  sim usual +1.0  vs that team +1.2 
+locke        Banshee's Veil           for Void Staff                 vs magic damage  sim usual +0.5  vs that team +0.6 
+maokai       Force of Nature          for Jak'Sho, The Protean       vs magic damage  sim usual +0.7  vs that team +0.6 
+missfortune  Banshee's Veil           for Void Staff                 vs magic damage  sim usual +0.6  vs that team +2.2 
+mordekaiser  Force of Nature          for Unending Despair           vs magic damage  sim usual +0.5  vs that team +0.3 
+nasus        Lord Dominik's Regards   for Jak'Sho, The Protean       vs tanks         sim usual +2.0  vs that team +3.0 
+nautilus     Force of Nature          for Jak'Sho, The Protean       vs magic damage  sim usual +0.7  vs that team +0.6 
+olaf         Lord Dominik's Regards   for Spirit Visage              vs tanks         sim usual +1.0  vs that team +3.0 
+quinn        Kaenic Rookern           for Rapid Firecannon           vs magic damage  sim usual +1.1  vs that team +3.0 
+quinn        Randuin's Omen           for Rapid Firecannon           vs marksmen      sim usual +1.6  vs that team +5.8 
+rammus       Force of Nature          for Warmog's Armor             vs magic damage  sim usual +1.6  vs that team +1.5 
+reksai       Force of Nature          for Thornmail                  vs magic damage  sim usual +0.6  vs that team +0.3 
+riven        Lord Dominik's Regards   for Black Cleaver              vs tanks         sim usual +1.5  vs that team +1.0 
+riven        Spirit Visage            for Black Cleaver              vs magic damage  sim usual +0.6  vs that team -0.6 
+smolder      Kaenic Rookern           for Rapid Firecannon           vs magic damage  sim usual +4.5  vs that team +6.3 
+smolder      Randuin's Omen           for Rapid Firecannon           vs marksmen      sim usual +4.9  vs that team +6.5 
+taric        Randuin's Omen           for Jak'Sho, The Protean       vs marksmen      sim usual +0.5  vs that team +0.2 
+thresh       Randuin's Omen           for Jak'Sho, The Protean       vs marksmen      sim usual +0.6  vs that team -0.0 
+tristana     Kaenic Rookern           for Navori Flickerblade        vs magic damage  sim usual +3.6  vs that team +5.5 
+trundle      Lord Dominik's Regards   for Spirit Visage              vs tanks         sim usual +1.6  vs that team +4.1 
+vayne        Kaenic Rookern           for Wit's End                  vs magic damage  sim usual +2.8  vs that team +4.6 
+vayne        Spirit Visage            for Wit's End                  vs magic damage  sim usual +1.8  vs that team +1.9 
+diana        Spirit Visage            for Warmog's Armor             vs magic damage  sim usual -0.8  vs that team -0.3 
+illaoi       Spirit Visage            for Unending Despair           vs magic damage  sim usual -0.0  vs that team -0.4 
+irelia       Wit's End                for Ravenous Hydra             vs magic damage  sim usual -1.2  vs that team -1.2 
+poppy        Randuin's Omen           for Sunfire Aegis              vs marksmen      sim usual -0.2  vs that team -0.0 
+rell         Hollow Radiance          for Sunfire Aegis              vs magic damage  sim usual +0.1  vs that team +0.1 
+zed          Maw of Malmortius        for Endless Hunger             vs magic damage  sim usual -0.6  vs that team +0.8 

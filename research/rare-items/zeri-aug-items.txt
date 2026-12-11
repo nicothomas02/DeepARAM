@@ -1,0 +1,10 @@
+Hexplate for BT          no augment   vs usual    -0.2
+Hexplate for BT          final_form   vs usual    +0.0
+Stormrazor for Yun Tal   no augment   vs usual    -0.1
+Stormrazor for Yun Tal   dont_blink   vs usual    -0.2
+Terminus for LDR         no augment   vs usual    -1.5
+Terminus for LDR         double_tap   vs usual    -0.8
+Terminus for LDR         no augment   vs tanks    -2.1
+Hexoptics for Yun Tal    no augment   vs usual    -0.3
+Hexoptics for Yun Tal    no augment   vs tanks    -0.6
+Hexoptics for Yun Tal    no augment   vs squishy  -0.7

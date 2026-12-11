@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { buildOrder, championPage, RECOMMENDED_MIN_PICK, scoreRows } from "@/lib/champion-page";
+import { buildOrder, championPage, OWN_ITEM_SHARE, RECOMMENDED_MIN_PICK, scoreRows } from "@/lib/champion-page";
+import cardSlotSwaps from "@/data/card-slot-swaps.json";
+import championIds from "@/data/champion-ids.json";
 import { champList } from "@/lib/champions";
 import { itemSituation, itemTier } from "@/lib/items";
 import { championAugmentStages } from "@/lib/estimates";
@@ -290,19 +292,25 @@ describe("boot starts (Nico 2026-11-24: allow boots as starting items)", () => {
 });
 
 // Card slot swaps (Nico 2026-12-04): a later option takes a 5th/6th card slot only where real data and the simulator
-// agree (data/card-slot-swaps.json). Irelia's Ravenous Hydra (+4 pts over Wit's End, +15-27% damage in the simulator).
+// agree (data/card-slot-swaps.json). Since 2026-12-11 (Nico's card "Swap when real + sim agree") rarer items count too,
+// and a replacement whose buyers are augment-led doesn't: Irelia's Ravenous Hydra (+4 pts over Wit's End) is half Ultra
+// Hydra and Upgrade Ravenous Hydra holders, so it left her card; Xayah's Endless Hunger (+3.6 pts over Bloodthirster,
+// +1.5 in the calibrated simulator) took Bloodthirster's place.
 describe("card slot swaps", () => {
-  it("puts Ravenous Hydra on Irelia's card in place of Wit's End", async () => {
-    // the listed swap itself (card-slot-swaps.json: Irelia 3091 -> 3074), independent of the daily data
+  it("puts Voltaic Cyclosword on Riven's card in place of Black Cleaver; keeps old swaps whose card item answers an enemy", async () => {
+    // the listed swaps themselves (card-slot-swaps.json), independent of the daily data
     const { slotSwaps } = await import("@/lib/champion-page");
     const row = (i: number) => ({ items: [i], winRate: 0.5, pickRate: 0.1, lift: 0 });
+    expect(slotSwaps([row(3071), row(3053)], [row(6699)], 92).map((r) => r.items[0])).toEqual([6699, 3053]);
+    // Irelia: Wit's End answers magic damage, so the old Ravenous Hydra swap stays (Nico 2026-12-11)
     expect(slotSwaps([row(3091), row(3053)], [row(3074)], 39).map((r) => r.items[0])).toEqual([3074, 3053]);
-    // on the live card: Wit's End never stays a pick while Ravenous Hydra is one of the card's options (the 12-04
-    // stats update moved Irelia's card to a Jak'Sho core whose options no longer list Ravenous Hydra)
-    const c = championPage("Irelia")!.core[0] as { full?: { items: number[] }[]; later?: { items: number[] }[] };
+    // Xayah: Endless Hunger for Bloodthirster (real + simulator, and its buyers don't lean on an augment or enemy team)
+    expect(slotSwaps([row(3072), row(3053)], [row(2517)], 498).map((r) => r.items[0])).toEqual([2517, 3053]);
+    // on the live card: Black Cleaver never stays a pick while Voltaic Cyclosword is one of the card's options
+    const c = championPage("Riven")!.core[0] as { full?: { items: number[] }[]; later?: { items: number[] }[] };
     const full = c.full?.map((r) => r.items[0] % 10000) ?? [];
     const options = [...(c.later ?? []), ...(c.full ?? [])].map((r) => r.items[0] % 10000);
-    if (options.includes(3074)) expect(full).not.toContain(3091);
+    if (options.includes(6699)) expect(full).not.toContain(3071);
   });
   it("leaves a card alone without a listed swap and never doubles an item", async () => {
     const { slotSwaps } = await import("@/lib/champion-page");
@@ -332,9 +340,14 @@ describe("recommended card path (Nico 2026-12-04: popular but not good gives way
     expect(p.recommended!.core.deepScore ?? 0).toBeGreaterThanOrEqual(p.popular?.deepScore ?? 0);
   });
   it("fills its later slots only with items at least 2% of players build (Nico: Mercurial Scimitar is situational)", () => {
+    // ...unless a card slot swap put it there: those were vetted offline (real games clearly ahead in that slot and the
+    // calibrated simulator agreeing) and need only the own-players bar (Nico's card 2026-12-11, "Swap when real + sim
+    // agree": Caitlyn's Randuin's Omen, 0.9%, over Rapid Firecannon)
+    const swaps = (cardSlotSwaps as { champions: Record<string, Record<string, number>> }).champions;
     for (const a of ["Jinx", "Caitlyn", "Ahri", "Tristana"]) {
       const rec = championPage(a)?.recommended;
-      for (const r of rec?.core.full ?? []) expect(r.pickRate, `${a} ${r.items[0]}`).toBeGreaterThanOrEqual(RECOMMENDED_MIN_PICK);
+      const swapped = new Set(Object.values(swaps[String((championIds as Record<string, number>)[a])] ?? {}));
+      for (const r of rec?.core.full ?? []) expect(r.pickRate, `${a} ${r.items[0]}`).toBeGreaterThanOrEqual(swapped.has(r.items[0] % 10000) ? OWN_ITEM_SHARE : RECOMMENDED_MIN_PICK);
     }
   });
 });
