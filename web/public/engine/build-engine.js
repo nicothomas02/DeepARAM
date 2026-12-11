@@ -134,6 +134,7 @@ var DeepEngine = (() => {
     destinyContext: () => destinyContext,
     destinyFor: () => destinyFor,
     elixirValues: () => elixirValues,
+    enemyAnswers: () => enemyAnswers,
     enemyMagic: () => enemyMagic,
     enemyStats: () => enemyStats,
     fillStart: () => fillStart,
@@ -35381,6 +35382,239 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   // src/data/role-pairs.json
   var role_pairs_default = { about: "Same-role item pairs: bought in about the same slot, same stat kind, and built together by a champion's players under 35% as often as chance (archive, all 10 players, pooled within champion; research/role-subs/flag.py). exempt: champions whose own players combine a pair (2+ holders, 80%+ of chance).", pairs: [[2501, 6692], [2501, 6696], [2501, 6698], [2503, 6617], [2510, 3100], [2524, 3083], [3003, 3124], [3003, 4011], [3003, 6621], [3033, 3036], [3071, 6696], [3089, 3107], [3089, 6616], [3089, 6620], [3089, 6621], [3100, 3124], [3107, 4645], [3118, 4011], [3118, 6620], [3124, 4628], [3124, 4645], [3124, 4646], [3124, 6653], [3135, 3137], [3135, 8010], [3161, 6699], [3504, 4645], [3504, 4646], [3504, 6653], [3748, 6696], [4011, 4645], [4011, 6655], [4633, 4646], [4645, 6616], [4645, 6620], [4645, 6621], [4646, 6621], [6610, 6699], [6617, 6653], [6617, 6655], [6620, 6655]], exempt: { kayn: [[3161, 6699]], kled: [[2501, 6692]], seraphine: [[3089, 3107], [3089, 6616]], thresh: [[2524, 3083]], yuumi: [[3089, 6616]] } };
 
+  // src/data/enemy-answers.json
+  var enemy_answers_default = {
+    about: "enemyAnswers (Nico 2026-12-11: rare items that pay off vs one kind of enemy team go in game, not on the card; Irelia 'ravenous to wits end should probably be against magic damage'). Per champion: [item, situation, card item it takes the place of]. From research/rare-items/circumstances.py (its buyers face that enemy: magic share z 3+ and +3 pts, marksmen or tanks z 3+, same-role owner-archive players vs each champion's own), real games clearly ahead of the card item overall (rare-items, 1 pt + 2 SE) and the simulator not against it vs that team (+0.5 calibrated pts or more vs five mages / marksmen / tanks; research/rare-items/cond_sim.py). Irelia's Wit's End is Nico's call (simulator -1.2).",
+    champions: {
+      aatrox: [
+        [
+          3036,
+          "Vs high health",
+          3065
+        ]
+      ],
+      ambessa: [
+        [
+          3036,
+          "Vs high health",
+          3071
+        ]
+      ],
+      ashe: [
+        [
+          3036,
+          "Vs high health",
+          4628
+        ],
+        [
+          3143,
+          "Vs auto attacks",
+          4628
+        ],
+        [
+          3302,
+          "Vs high health",
+          4628
+        ],
+        [
+          3091,
+          "Vs magic damage",
+          4628
+        ]
+      ],
+      azir: [
+        [
+          2504,
+          "Vs magic damage",
+          3116
+        ]
+      ],
+      caitlyn: [
+        [
+          3143,
+          "Vs auto attacks",
+          3094
+        ]
+      ],
+      chogath: [
+        [
+          4401,
+          "Vs magic damage",
+          2504
+        ]
+      ],
+      drmundo: [
+        [
+          4401,
+          "Vs magic damage",
+          6665
+        ]
+      ],
+      gnar: [
+        [
+          4401,
+          "Vs magic damage",
+          3091
+        ]
+      ],
+      hecarim: [
+        [
+          3156,
+          "Vs magic damage",
+          3065
+        ]
+      ],
+      illaoi: [
+        [
+          3071,
+          "Vs high health",
+          6665
+        ]
+      ],
+      irelia: [
+        [
+          3091,
+          "Vs magic damage",
+          3074
+        ]
+      ],
+      kaisa: [
+        [
+          3102,
+          "Vs magic damage",
+          4628
+        ]
+      ],
+      kindred: [
+        [
+          2504,
+          "Vs magic damage",
+          3031
+        ]
+      ],
+      ksante: [
+        [
+          4401,
+          "Vs magic damage",
+          2504
+        ]
+      ],
+      locke: [
+        [
+          3102,
+          "Vs magic damage",
+          3135
+        ]
+      ],
+      maokai: [
+        [
+          4401,
+          "Vs magic damage",
+          6665
+        ]
+      ],
+      missfortune: [
+        [
+          3102,
+          "Vs magic damage",
+          3135
+        ]
+      ],
+      nasus: [
+        [
+          3036,
+          "Vs high health",
+          6665
+        ]
+      ],
+      nautilus: [
+        [
+          4401,
+          "Vs magic damage",
+          6665
+        ]
+      ],
+      olaf: [
+        [
+          3036,
+          "Vs high health",
+          3065
+        ]
+      ],
+      quinn: [
+        [
+          2504,
+          "Vs magic damage",
+          3094
+        ],
+        [
+          3143,
+          "Vs auto attacks",
+          3094
+        ]
+      ],
+      rammus: [
+        [
+          4401,
+          "Vs magic damage",
+          3083
+        ]
+      ],
+      riven: [
+        [
+          3036,
+          "Vs high health",
+          3071
+        ]
+      ],
+      smolder: [
+        [
+          2504,
+          "Vs magic damage",
+          3094
+        ],
+        [
+          3143,
+          "Vs auto attacks",
+          3094
+        ]
+      ],
+      tristana: [
+        [
+          2504,
+          "Vs magic damage",
+          6675
+        ]
+      ],
+      trundle: [
+        [
+          3036,
+          "Vs high health",
+          3065
+        ]
+      ],
+      vayne: [
+        [
+          2504,
+          "Vs magic damage",
+          3091
+        ],
+        [
+          3065,
+          "Vs magic damage",
+          3091
+        ]
+      ],
+      zed: [
+        [
+          3156,
+          "Vs magic damage",
+          2517
+        ]
+      ]
+    }
+  };
+
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
   var ENGINE_VERSION = "1.4.102";
@@ -35395,6 +35629,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var RULES = {
     // Backed by data or the game's own rules: on.
     itemLimits: { source: "game data", on: true, why: "The game's own-only-one groups; never broken in 1,730 public full builds or 1,245 archived games. Immolate and Hydras only with the augment that lifts them (Icathia's Fall, Ultra Hydra: their own text; archive 84/88 and 77/86 holders own them all, 3 + 3 of 12,440 other players ever held two)." },
+    enemyAnswers: { source: "data", on: true, why: "A rare item whose real-game buyers face one kind of enemy team is a real swap for its card item when this game's enemies are that team (Nico 2026-12-11: rare high-win-rate items that pay off vs one kind of enemy go in game, not on the card; 'ravenous to wits end should probably be against magic damage'). Per champion: web/src/data/enemy-answers.json, from research/rare-items/circumstances.py (same-role owner-archive buyers vs each champion's own players: enemy magic damage share z 3+ and +3 pts -> Vs magic damage, enemy marksmen z 3+ -> Vs auto attacks, enemy tanks z 3+ -> Vs high health), real games clearly ahead of the card item overall (1 pt + 2 SE) and the simulator not against it vs that team (+0.5 calibrated pts or more vs five mages, marksmen or tanks; research/rare-items/cond_sim.py). 34 answers on 28 champions, e.g. Kai'Sa Banshee's Veil for Horizon Focus vs magic (simulator +2.2), Quinn Randuin's Omen for Rapid Firecannon vs marksmen (+5.8), Trundle Lord Dominik's for Spirit Visage vs tanks (+4.1). Irelia's Wit's End for Ravenous Hydra is Nico's call (simulator -1.2); dataVeto still stops a swap the champion's own real games clearly disfavour. The swap takes the card item's place." },
     rolePairs: { source: "data", on: true, why: "Two items one champion's players treat as either-or don't share a path (Nico 2026-12-10: 'items that are typically bought at certain slot or is mutually exclusive with another ... like stormrazor or yuntal on Zeri first, or Ahri starting blackfire or luden'; card 2026-12-10, 'Block unless clearly better'). Pairs: web/src/data/role-pairs.json (research/role-subs/flag.py: same stat kind, median buy slots within one, and built together by a champion's players under 35% as often as chance, pooled within champion over the archive's 12,490 players: 41 pairs, e.g. Mortal Reminder / Lord Dominik's 9 vs 124 expected, Moonstone / Luden's 16 vs 54) plus the role substitutes (item-substitutes.json, Blackfire / Luden's). A champion whose own players combine a pair (2+ holders, 80%+ of chance) is exempt, and so is an item a held augment quests for or upgrades (Wooglet's Witchcap's Rabadon's). With one item of a pair owned or earlier in the path, the later unbought one gives way to that slot's next option that fits (its slot row's alternatives, then the champion's later items), unless the champion's real games clearly favour it over that option (scoreBeats with dataVeto's margin: more than DATA_VETO_MARGIN points plus twice the combined standard error; the leads are over all the champion's games, not games that already hold the pair's other item, and with AramHex's sample sizes a 0.1-point gap already clears two standard errors, so the margin keeps small leads from undoing the pair rule). Replay of 56,730 archived moments on engine 1.4.99: 4.0% of paths held a pair; site cards Kayle (Guinsoo's + Shadowflame), Nunu and Rumble (Riftmaker + Stormsurge)." },
     substitutes: { source: "data", on: true, why: "Pairs rarely built together in 101's full builds, confirmed in the archive (data/item-substitutes.json)." },
     seenAugments: { source: "game data", on: true, why: "Wiki: an augment shown once is never offered again that game." },
@@ -36108,6 +36343,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     { when: "Vs high health", items: [3036, 6653], trigger: "health" }
   ];
   var HP_ITEMS = /* @__PURE__ */ new Set([3153, 3036, 6653]);
+  var ENEMY_ANSWERS = enemy_answers_default;
+  function enemyAnswers(champ) {
+    return RULES.enemyAnswers.on && champ ? ENEMY_ANSWERS.champions[champKey(champ)] ?? [] : [];
+  }
   function triggers(k, fit, enemies, allies) {
     const list = enemies.filter((e) => e.champ);
     const arch = (e) => fit?.champions?.[keyIn(fit.champions, e.champ) ?? ""]?.[1] ?? [];
@@ -36228,6 +36467,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const id = (champ?.bought ?? []).map(([i]) => i).find((i) => hpProven.includes(i) && k.recipes[i] && pure(i) === type && !inCore.has(i) && !skip.has(i));
       if (id) extra.push({ name: k.recipes[id][0], icon: `${prefix}${22e4 + id}.png`, when: "Vs high health" });
     }
+    const answers = enemyAnswers(champ?.id);
+    for (const [id, when] of answers)
+      if (t[when] && k.recipes[id] && !skip.has(id) && ![...own, ...extra].some((it) => plain(it) && itemId(it.icon) === id))
+        extra.push({ name: k.recipes[id][0], icon: `${prefix}${22e4 + id}.png`, when });
     const list = [...own, ...extra].filter((it) => !skip.has(itemId(it.icon)));
     if (!list.length) return [];
     const has = new Set(taken.map(Number));
@@ -36243,7 +36486,9 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       if (cc) why = t["Vs heavy crowd control"];
       const reaver = !cc && RULES.shieldReaver.on && it.when === "Vs shields" && !!t["Vs shields"];
       const wounds = !cc && !reaver && RULES.kitHealers.on && it.when === "Vs healing" && !!t["Vs healing"];
-      const kit = cc || reaver || wounds;
+      const answer = !cc && !reaver && !wounds ? answers.find(([i, w]) => i === id && !!t[w]) : void 0;
+      if (answer) why = t[answer[1]];
+      const kit = cc || reaver || wounds || !!answer;
       if (RULES.provenCounters.on) {
         for (const p of PROVEN) {
           const fitsItem = p.items === "armor" ? armor(id) : p.items.includes(id);
@@ -36254,7 +36499,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           }
         }
       }
-      return { ...it, why, proven, kit };
+      return { ...it, why, proven, kit, ...answer ? { answer: true } : {} };
     });
     const best = (list2) => [...list2].sort((x, y) => (y.deepScore ?? -Infinity) - (x.deepScore ?? -Infinity));
     return [...best(out.filter((it) => it.aug && it.why)), ...best(out.filter((it) => !(it.aug && it.why)))];
@@ -37886,6 +38131,12 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const unbought = path.filter((p) => !isOwned(p) && !taken0.has(p));
       const clash = unbought.find((p) => rules.clash(itemId(p.icon), id)) ?? path.find((p) => rules.clash(itemId(p.icon), id));
       if (clash) return clash;
+      const ans = aug ? void 0 : enemyAnswers(game.champ).find(([i]) => i === id);
+      const card = ans ? unbought.find((p) => itemId(p.icon) === ans[2]) : void 0;
+      if (card) {
+        applied("enemyAnswers");
+        return card;
+      }
       if (bootIds.has(id)) {
         const t1 = path.find((p) => TIER1_BOOTS.has(itemId(p.icon)) && !taken0.has(p));
         if (t1) return t1;
@@ -37963,7 +38214,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         if (r) claimed.add(r);
         swaps.push({ item: it, replaces: r, at: r ? rest.indexOf(r) : -1, why: it.why, kind: it.aug ? "augment" : it.proven ? "proven" : "kit", label: situationLabel(it.when) });
         if (it.proven) applied("provenCounters");
-        if (it.kit && !it.proven) applied(id === KNIGHTS_VOW ? "vowPartner" : it.when === "Vs shields" ? "shieldReaver" : it.when === "Vs healing" && !CC_ITEMS.has(id) ? "kitHealers" : "ccCounters");
+        if (it.kit && !it.proven) applied(id === KNIGHTS_VOW ? "vowPartner" : it.answer ? "enemyAnswers" : it.when === "Vs shields" ? "shieldReaver" : it.when === "Vs healing" && !CC_ITEMS.has(id) ? "kitHealers" : "ccCounters");
       } else if (pointers.length < 1 && !swaps.some((x) => x.label === situationLabel(it.when))) {
         pointers.push({ item: it, why: it.why, replaces: target(id, claimed), label: situationLabel(it.when) });
       }

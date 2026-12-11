@@ -1,0 +1,231 @@
+{
+"about": "enemyAnswers (Nico 2026-12-11: rare items that pay off vs one kind of enemy team go in game, not on the card; Irelia 'ravenous to wits end should probably be against magic damage'). Per champion: [item, situation, card item it takes the place of]. From research/rare-items/circumstances.py (its buyers face that enemy: magic share z 3+ and +3 pts, marksmen or tanks z 3+, same-role owner-archive players vs each champion's own), real games clearly ahead of the card item overall (rare-items, 1 pt + 2 SE) and the simulator not against it vs that team (+0.5 calibrated pts or more vs five mages / marksmen / tanks; research/rare-items/cond_sim.py). Irelia's Wit's End is Nico's call (simulator -1.2).",
+"champions": {
+"aatrox": [
+[
+3036,
+"Vs high health",
+3065
+]
+],
+"ambessa": [
+[
+3036,
+"Vs high health",
+3071
+]
+],
+"ashe": [
+[
+3036,
+"Vs high health",
+4628
+],
+[
+3143,
+"Vs auto attacks",
+4628
+],
+[
+3302,
+"Vs high health",
+4628
+],
+[
+3091,
+"Vs magic damage",
+4628
+]
+],
+"azir": [
+[
+2504,
+"Vs magic damage",
+3116
+]
+],
+"caitlyn": [
+[
+3143,
+"Vs auto attacks",
+3094
+]
+],
+"chogath": [
+[
+4401,
+"Vs magic damage",
+2504
+]
+],
+"drmundo": [
+[
+4401,
+"Vs magic damage",
+6665
+]
+],
+"gnar": [
+[
+4401,
+"Vs magic damage",
+3091
+]
+],
+"hecarim": [
+[
+3156,
+"Vs magic damage",
+3065
+]
+],
+"illaoi": [
+[
+3071,
+"Vs high health",
+6665
+]
+],
+"irelia": [
+[
+3091,
+"Vs magic damage",
+3074
+]
+],
+"kaisa": [
+[
+3102,
+"Vs magic damage",
+4628
+]
+],
+"kindred": [
+[
+2504,
+"Vs magic damage",
+3031
+]
+],
+"ksante": [
+[
+4401,
+"Vs magic damage",
+2504
+]
+],
+"locke": [
+[
+3102,
+"Vs magic damage",
+3135
+]
+],
+"maokai": [
+[
+4401,
+"Vs magic damage",
+6665
+]
+],
+"missfortune": [
+[
+3102,
+"Vs magic damage",
+3135
+]
+],
+"nasus": [
+[
+3036,
+"Vs high health",
+6665
+]
+],
+"nautilus": [
+[
+4401,
+"Vs magic damage",
+6665
+]
+],
+"olaf": [
+[
+3036,
+"Vs high health",
+3065
+]
+],
+"quinn": [
+[
+2504,
+"Vs magic damage",
+3094
+],
+[
+3143,
+"Vs auto attacks",
+3094
+]
+],
+"rammus": [
+[
+4401,
+"Vs magic damage",
+3083
+]
+],
+"riven": [
+[
+3036,
+"Vs high health",
+3071
+]
+],
+"smolder": [
+[
+2504,
+"Vs magic damage",
+3094
+],
+[
+3143,
+"Vs auto attacks",
+3094
+]
+],
+"tristana": [
+[
+2504,
+"Vs magic damage",
+6675
+]
+],
+"trundle": [
+[
+3036,
+"Vs high health",
+3065
+]
+],
+"vayne": [
+[
+2504,
+"Vs magic damage",
+3091
+],
+[
+3065,
+"Vs magic damage",
+3091
+]
+],
+"zed": [
+[
+3156,
+"Vs magic damage",
+2517
+]
+]
+}
+}

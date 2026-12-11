@@ -48,6 +48,7 @@ const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 import realLeadData from "../../data/item-real-lead.json";
 import rolePairsData from "../../data/role-pairs.json";
+import enemyAnswersData from "../../data/enemy-answers.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
 export const ENGINE_VERSION = "1.4.102";
@@ -78,6 +79,7 @@ export type Rule = { source: RuleSource; on: boolean; why: string };
 export const RULES: Record<string, Rule> = {
   // Backed by data or the game's own rules: on.
   itemLimits: { source: "game data", on: true, why: "The game's own-only-one groups; never broken in 1,730 public full builds or 1,245 archived games. Immolate and Hydras only with the augment that lifts them (Icathia's Fall, Ultra Hydra: their own text; archive 84/88 and 77/86 holders own them all, 3 + 3 of 12,440 other players ever held two)." },
+  enemyAnswers: { source: "data", on: true, why: "A rare item whose real-game buyers face one kind of enemy team is a real swap for its card item when this game's enemies are that team (Nico 2026-12-11: rare high-win-rate items that pay off vs one kind of enemy go in game, not on the card; 'ravenous to wits end should probably be against magic damage'). Per champion: web/src/data/enemy-answers.json, from research/rare-items/circumstances.py (same-role owner-archive buyers vs each champion's own players: enemy magic damage share z 3+ and +3 pts -> Vs magic damage, enemy marksmen z 3+ -> Vs auto attacks, enemy tanks z 3+ -> Vs high health), real games clearly ahead of the card item overall (1 pt + 2 SE) and the simulator not against it vs that team (+0.5 calibrated pts or more vs five mages, marksmen or tanks; research/rare-items/cond_sim.py). 34 answers on 28 champions, e.g. Kai'Sa Banshee's Veil for Horizon Focus vs magic (simulator +2.2), Quinn Randuin's Omen for Rapid Firecannon vs marksmen (+5.8), Trundle Lord Dominik's for Spirit Visage vs tanks (+4.1). Irelia's Wit's End for Ravenous Hydra is Nico's call (simulator -1.2); dataVeto still stops a swap the champion's own real games clearly disfavour. The swap takes the card item's place." },
   rolePairs: { source: "data", on: true, why: "Two items one champion's players treat as either-or don't share a path (Nico 2026-12-10: 'items that are typically bought at certain slot or is mutually exclusive with another ... like stormrazor or yuntal on Zeri first, or Ahri starting blackfire or luden'; card 2026-12-10, 'Block unless clearly better'). Pairs: web/src/data/role-pairs.json (research/role-subs/flag.py: same stat kind, median buy slots within one, and built together by a champion's players under 35% as often as chance, pooled within champion over the archive's 12,490 players: 41 pairs, e.g. Mortal Reminder / Lord Dominik's 9 vs 124 expected, Moonstone / Luden's 16 vs 54) plus the role substitutes (item-substitutes.json, Blackfire / Luden's). A champion whose own players combine a pair (2+ holders, 80%+ of chance) is exempt, and so is an item a held augment quests for or upgrades (Wooglet's Witchcap's Rabadon's). With one item of a pair owned or earlier in the path, the later unbought one gives way to that slot's next option that fits (its slot row's alternatives, then the champion's later items), unless the champion's real games clearly favour it over that option (scoreBeats with dataVeto's margin: more than DATA_VETO_MARGIN points plus twice the combined standard error; the leads are over all the champion's games, not games that already hold the pair's other item, and with AramHex's sample sizes a 0.1-point gap already clears two standard errors, so the margin keeps small leads from undoing the pair rule). Replay of 56,730 archived moments on engine 1.4.99: 4.0% of paths held a pair; site cards Kayle (Guinsoo's + Shadowflame), Nunu and Rumble (Riftmaker + Stormsurge)." },
   substitutes: { source: "data", on: true, why: "Pairs rarely built together in 101's full builds, confirmed in the archive (data/item-substitutes.json)." },
   seenAugments: { source: "game data", on: true, why: "Wiki: an augment shown once is never offered again that game." },
@@ -1213,6 +1215,13 @@ export const PROVEN: { when: string; items: number[] | "armor"; trigger: string 
  *  by their shop text, they answer a high-health team (hpCounters). */
 const HP_ITEMS = new Set([3153, 3036, 6653]);
 
+/** enemyAnswers: the champion's rare items that answer one kind of enemy team, [item, situation, card item it replaces]
+ *  (enemy-answers.json, rule text). */
+const ENEMY_ANSWERS = enemyAnswersData as unknown as { champions: Record<string, [number, string, number][]> };
+export function enemyAnswers(champ: string | undefined): [number, string, number][] {
+  return RULES.enemyAnswers.on && champ ? ENEMY_ANSWERS.champions[champKey(champ)] ?? [] : [];
+}
+
 /** Each situation's reason in this game, or "" when it doesn't hold. */
 export function triggers(k: Kinds, fit: Fit | null, enemies: Enemy[], allies?: { items?: number[] }[]): Record<string, string> {
   const list = enemies.filter((e) => e.champ);
@@ -1267,7 +1276,7 @@ export function triggers(k: Kinds, fit: Fit | null, enemies: Enemy[], allies?: {
   };
 }
 
-export type LitItem = Situational & { why: string; aug?: boolean; proven?: boolean; kit?: boolean };
+export type LitItem = Situational & { why: string; aug?: boolean; proven?: boolean; kit?: boolean; answer?: boolean };
 /** Knight's Vow: you heal 12% of the damage your Worthy ally deals to champions (vowPartner). */
 const KNIGHTS_VOW = 3109;
 const VOW_OWNERS = new Set(["Warden", "Vanguard", "Juggernaut", "Enchanter", "Catcher"]);
@@ -1378,6 +1387,11 @@ export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit 
     const id = (champ?.bought ?? []).map(([i]) => i).find((i) => hpProven.includes(i) && k.recipes[i] && pure(i) === type && !inCore.has(i) && !skip.has(i));
     if (id) extra.push({ name: k.recipes[id][0], icon: `${prefix}${220000 + id}.png`, when: "Vs high health" });
   }
+  // enemyAnswers: the champion's own rare answer to this game's enemy team joins the options (rule text)
+  const answers = enemyAnswers(champ?.id);
+  for (const [id, when] of answers)
+    if (t[when] && k.recipes[id] && !skip.has(id) && ![...own, ...extra].some((it) => plain(it) && itemId(it.icon) === id))
+      extra.push({ name: k.recipes[id][0], icon: `${prefix}${220000 + id}.png`, when });
   const list = [...own, ...extra].filter((it) => !skip.has(itemId(it.icon)));
   if (!list.length) return [];
   const has = new Set(taken.map(Number));
@@ -1397,7 +1411,10 @@ export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit 
     const reaver = !cc && RULES.shieldReaver.on && it.when === "Vs shields" && !!t["Vs shields"];
     // kitHealers: the champion's own anti-heal item against 2+ healers is a real swap
     const wounds = !cc && !reaver && RULES.kitHealers.on && it.when === "Vs healing" && !!t["Vs healing"];
-    const kit = cc || reaver || wounds;
+    // enemyAnswers: the champion's rare answer to this game's enemy team is a real swap
+    const answer = !cc && !reaver && !wounds ? answers.find(([i, w]) => i === id && !!t[w]) : undefined;
+    if (answer) why = t[answer[1]];
+    const kit = cc || reaver || wounds || !!answer;
     if (RULES.provenCounters.on) {
       for (const p of PROVEN) {
         const fitsItem = p.items === "armor" ? armor(id) : p.items.includes(id);
@@ -1405,7 +1422,7 @@ export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit 
         if (p.when === it.when || p.items === "armor") { why = t[p.when]; proven = true; }
       }
     }
-    return { ...it, why, proven, kit };
+    return { ...it, why, proven, kit, ...(answer ? { answer: true } : {}) };
   });
   // Best item first in each group (Nico 2026-11-24: "sort by best at top"); entries without a DeepScore keep their place
   // after the scored ones.
@@ -3487,6 +3504,10 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     const unbought = path.filter((p) => !isOwned(p) && !taken0.has(p));
     const clash = unbought.find((p) => rules.clash(itemId(p.icon), id)) ?? path.find((p) => rules.clash(itemId(p.icon), id));
     if (clash) return clash;
+    // enemyAnswers: a rare answer takes the place of the card item it was measured against
+    const ans = aug ? undefined : enemyAnswers(game.champ).find(([i]) => i === id);
+    const card = ans ? unbought.find((p) => itemId(p.icon) === ans[2]) : undefined;
+    if (card) { applied("enemyAnswers"); return card; }
     // boots for the plain Boots you hold (tier 1, a part of every boots, so no clash): they're what the swap upgrades,
     // not the last open legendary (archive check 2026-12-01: Mercury's Treads took Rylai's place next to held Boots
     // in 52 moments, so the path held two boots)
@@ -3578,7 +3599,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       if (r) claimed.add(r);
       swaps.push({ item: it, replaces: r, at: r ? rest.indexOf(r) : -1, why: it.why, kind: it.aug ? "augment" : it.proven ? "proven" : "kit", label: situationLabel(it.when) });
       if (it.proven) applied("provenCounters");
-      if (it.kit && !it.proven) applied(id === KNIGHTS_VOW ? "vowPartner" : it.when === "Vs shields" ? "shieldReaver" : it.when === "Vs healing" && !CC_ITEMS.has(id) ? "kitHealers" : "ccCounters");
+      if (it.kit && !it.proven) applied(id === KNIGHTS_VOW ? "vowPartner" : (it as LitItem).answer ? "enemyAnswers" : it.when === "Vs shields" ? "shieldReaver" : it.when === "Vs healing" && !CC_ITEMS.has(id) ? "kitHealers" : "ccCounters");
     } else if (pointers.length < 1 && !swaps.some((x) => x.label === situationLabel(it.when))) {
       // an option: a lit item without a tested swap. Not when a swap already answers the same situation (Nico
       // 2026-11-27: items under the path must say why they're there, or go).

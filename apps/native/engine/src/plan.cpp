@@ -2551,6 +2551,13 @@ Val PlanRun::target(double id, const RefSet& taken0, bool aug, const Ids& by) {
   if (clashP.nullish())
     for (const Val& p : path) if (rules.clash(iid(p), id)) { clashP = p; break; }
   if (clashP.truthy()) return clashP;
+  // enemyAnswers: a rare answer takes the place of the card item it was measured against
+  if (!aug && rule("enemyAnswers"))
+    for (const Val& a : each(data("enemy-answers").get("champions").get(champ_key(gchamp))))
+      if (a.get(0).num() == id) {
+        for (const Val& p : unbought) if (iid(p) == a.get(2).num()) { applied("enemyAnswers"); return p; }
+        break;
+      }
   // boots for the plain Boots you hold (tier 1, a part of every boots, so no clash): they're what the swap upgrades,
   // not the last open legendary (archive check 2026-12-01: Mercury's Treads took Rylai's place next to held Boots)
   if (bootIds.has(id))
@@ -2726,7 +2733,7 @@ void PlanRun::swap_list() {
                                 {"label", Val(situation_label(it.get("when")))}}));
       if (proven) applied("provenCounters");
       if (kit && !proven)
-        applied(id == KNIGHTS_VOW ? "vowPartner" : (it.get("when").is_str() && it.get("when").str() == "Vs shields") ? "shieldReaver" : (it.get("when").is_str() && it.get("when").str() == "Vs healing" && !is_cc_item(id)) ? "kitHealers" : "ccCounters");
+        applied(id == KNIGHTS_VOW ? "vowPartner" : it.get("answer").truthy() ? "enemyAnswers" : (it.get("when").is_str() && it.get("when").str() == "Vs shields") ? "shieldReaver" : (it.get("when").is_str() && it.get("when").str() == "Vs healing" && !is_cc_item(id)) ? "kitHealers" : "ccCounters");
     } else if (pointers.size() < 1) {
       const std::string label = situation_label(it.get("when"));
       bool dup = false;
