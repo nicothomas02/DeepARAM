@@ -6751,8 +6751,8 @@
        "type": "true",
        "calc": "Damage",
        "scaling": {
-        "const": 375.0,
-        "bonus_ad": 0.75
+        "const": 750.0,
+        "bonus_ad": 1.5
        },
        "target": "flat",
        "per_second": false,
@@ -6772,13 +6772,8 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Noxian Guillotine deals +20% per Hemorrhage stack on the target, +100% at 5 (League wiki). Hemorrhage stacks come from his attacks and damaging abilities on the target, 5s each, refreshed by the next; fights start at 0 and the ultimate doesn't use them up. He casts it when it kills or at 5 stacks (was: always double, as if every ult came at 5 stacks)"
-     ],
-     "per_stack_calc": "Damage",
-     "per_stack_share": 0.2,
-     "per_stack_max": 5,
-     "per_stack_from_hits": 5,
-     "per_stack_cashout": 5
+      "hand override: Noxian Guillotine deals double at 5 Hemorrhage stacks (League wiki: +20% per stack); kept at 5 stacks all fight because Noxian Might gives every champion he hits full stacks once one reaches 5. Building the stacks from his own hits on the target (2026-12-11 test) dropped his true damage to 8.8% of his damage vs 17.8% real (13.6% at full stacks), so the archive backs full stacks"
+     ]
     }
    ],
    "passives": [
