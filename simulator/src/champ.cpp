@@ -1497,6 +1497,8 @@ struct Proc {
 };
 
 constexpr double kDanceTail = 4.0;  // seconds the replay keeps going after the fight-ending death
+// The game's crowd control score counts a second of a slow as 1/6 of a stun's (Result::ccScore).
+constexpr double kCcScoreSlow = 1.0 / 6.0;
 
 class TeamFight;
 
@@ -4057,6 +4059,7 @@ private:
             const double cutCc = std::max(0.0, e.ccUntil - at), cutRoot = std::max(0.0, e.rootUntil - at);
             res_.ccDealt -= cutCc + cutRoot;
             res_.ccHard -= cutCc + 0.75 * cutRoot;
+            res_.ccScore -= cutCc + cutRoot;
             e.ccUntil = std::min(e.ccUntil, at); e.rootUntil = std::min(e.rootUntil, at);
             e.airborneUntil = std::min(e.airborneUntil, at); e.slowUntil = std::min(e.slowUntil, at);
             e.ccImmuneUntil = at + rules_.comboCleanseImmune;
@@ -4074,6 +4077,7 @@ private:
         const double added = std::max(0.0, until - std::max(t_, held));
         res_.ccDealt += added;
         res_.ccHard += added * (cc == "slow" ? slowStrength(e, slow) : cc == "root" ? 0.75 : cc == "silence" ? 0.5 : 1.0);
+        res_.ccScore += added * (cc == "slow" ? kCcScoreSlow : 1.0);
         // Only the strongest slow counts while several overlap.
         if (cc == "slow") e.slow = t_ < held ? std::max(e.slow, slow) : slow;
         held = std::max(held, until);
@@ -4097,6 +4101,7 @@ private:
         const double added = std::max(0.0, until - std::max(t_, e.slowUntil));
         res_.ccDealt += added;
         res_.ccHard += added * slowStrength(e, amount);
+        res_.ccScore += added * kCcScoreSlow;
         e.slow = t_ < e.slowUntil ? std::max(e.slow, amount) : amount;
         e.slowUntil = std::max(e.slowUntil, until);
     }
@@ -4111,6 +4116,7 @@ private:
         const double added = std::max(0.0, t_ + duration - std::max(t_, e.rootUntil));
         res_.ccDealt += added;
         res_.ccHard += added * 0.75;
+        res_.ccScore += added;
         e.rootUntil = std::max(e.rootUntil, t_ + duration);
         if (trace_) {
             TraceEvent ev;
@@ -4128,6 +4134,7 @@ private:
         const double added = std::max(0.0, t_ + duration - std::max(t_, e.ccUntil));
         res_.ccDealt += added;
         res_.ccHard += added;
+        res_.ccScore += added;
         e.ccUntil = std::max(e.ccUntil, t_ + duration);
         if (trace_) {
             TraceEvent ev;
@@ -8466,6 +8473,7 @@ Summary summarize(const std::vector<Result>& results) {
         s.healing += r.healed;
         s.ccSeconds += r.ccDealt;
         s.ccHardSeconds += r.ccHard;
+        s.ccScore += r.ccScore;
         s.shielding += r.shielded;
         s.healShieldOut += r.healShieldOut;
         s.healShieldAllies += r.careAllies;
@@ -8512,6 +8520,7 @@ Summary summarize(const std::vector<Result>& results) {
     s.minionDamage /= n, s.minionKills /= n, s.minionHealed /= n, s.minionBlocks /= n;
     s.ccSeconds /= n;
     s.ccHardSeconds /= n;
+    s.ccScore /= n;
     s.shortDps /= n;
     s.longDps /= n;
     if (total > 0)

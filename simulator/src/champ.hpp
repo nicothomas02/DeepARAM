@@ -708,6 +708,9 @@ struct Result {
                                // otherwise every heal and shield you put on an ally in full (an upper bound, no real teammates)
     double ccDealt = 0;    // seconds of crowd control you put on enemies (overlaps on one enemy count once)
     double ccHard = 0;     // the same, weighted by strength: a stun 1, a root 0.75, a silence 0.5, a slow its amount
+    // The game's crowd control score (match data timeCCingOthers): a second of a slow counts 1/6 (kCcScoreSlow), any
+    // other crowd control the simulator deals 1 (League wiki "Crowd Control Score", via Dot Esports 2025-02).
+    double ccScore = 0;
     double exposure = 0;  // share of the enemies' damage that could reach you, averaged over the fight
     double allyAmp = 0;   // how much more damage your allies deal because of your Armor/Magic Resist cuts, averaged over the fight
     double bonusMs = 0;   // bonus move speed (after the soft caps) over the time alive, averaged
@@ -792,6 +795,7 @@ struct Summary {
     double healShieldOut = 0;  // per fight, Result::healShieldOut
     double healShieldAllies = 0;  // per fight, Result::careAllies
     double ccHardSeconds = 0;  // crowd control seconds weighted by strength (Result::ccHard)
+    double ccScore = 0;        // per fight, Result::ccScore (the game's crowd control score)
     double allyAmp = 0;        // Result::allyAmp, averaged over fights
     double allyGain = 0;       // Result::allyGain, per fight
     double bonusMs = 0;        // Result::bonusMs, averaged over fights
