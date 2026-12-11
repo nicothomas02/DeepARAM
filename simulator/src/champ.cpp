@@ -2766,13 +2766,14 @@ private:
         playerRng_ = Rng(targetSeed_, 6);
         readyRng_ = Rng(targetSeed_, 9);
         // Enchanting Butterflies are kept from one fight to the next until 7 have gathered and fire (client text: "After
-        // collecting 7 Butterflies, damaging an enemy champion fires all of them"), so a fight starts with what was
-        // left over: ASSUMPTION, 0 to 6 with even odds (the remainder of a game's gathers), which makes a fight's
-        // volleys its ally heals and shields / 7 on average. Before, every fight started at 0 and an enchanter rarely
-        // gathered 7 in one fight (the augment was worth about 0 in the 5v5 on 9 of 10 enchanters; real +2 to +7).
+        // collecting 7 Butterflies, damaging an enemy champion fires all of them"). Between fights an enchanter keeps
+        // healing and shielding allies (poke, sieges), so a fight starts with all 7 and opens with a volley: ASSUMPTION
+        // (the gathers between fights aren't simulated). Starting at 0 to 6 with even odds (12-10) fired in few 5v5
+        // fights (a 5 s fight gathers 1 to 3); at 0, the augment was worth about 0 in the 5v5 on 9 of 10 enchanters
+        // (real +2 to +7).
         if (FX("butterfly_max") > 0) {
             const int most = static_cast<int>(FX("butterfly_max"));
-            butterflies_ = rules_.realistic >= 0.5 ? std::min(most - 1, static_cast<int>(Rng(targetSeed_, 12).uniform() * most)) : 0;
+            butterflies_ = rules_.realistic >= 0.5 ? most : 0;
         }
         // Mark: taken by its share of the champion's players (scenario mark scales it); off for fight dummies and in
         // the Simple mode.
