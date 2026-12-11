@@ -74,13 +74,18 @@ jobs:
           python3 - >> "$GITHUB_STEP_SUMMARY" <<'EOF'
           import json
           pts = json.load(open("simulator/analysis/accuracy-weekly.json"))["points"]
-          print("| Date | Commit | Patch | Rank agreement | Role-adjusted | Share error (pts) | Damage taken | Win-gap direction (held out) | Site score | Reachable (real vs itself) |")
-          print("|---|---|---|---|---|---|---|---|---|---|")
+          print("| Date | Commit | Patch | Rank agreement | Role-adjusted | Share error (pts) | Damage taken | Win-gap direction (held out) | Site score | Reachable (real vs itself) | Worth (games: items / augments / cores) |")
+          print("|---|---|---|---|---|---|---|---|---|---|---|")
+          def worth(g, k):
+              v = (g or {}).get(k)
+              return f"{v['games']} ({v['ci95'][0]}-{v['ci95'][1]})" if v and v.get("ci95") else (str(v["games"]) if v else "–")
           for p in pts[-8:][::-1]:
               w = p.get("win_gap") or {}
+              gw = w.get("games_worth")
               print(f"| {p['date']} | {p['commit']} | {p['patch']} | {p['spearman']} | {p['role_adjusted']} | {p['mae_points']} | {p['taken']} "
                     f"| {w.get('direction_agreement', '–')} | {w.get('site_score_direction_agreement', '–')} "
-                    f"| {(w.get('reachable') or {}).get('direction_agreement', '–')} |")
+                    f"| {(w.get('reachable') or {}).get('direction_agreement', '–')} "
+                    f"| {worth(gw, 'item')} / {worth(gw, 'augment')} / {worth(gw, 'core')} |")
           EOF
       - name: Known League bugs still live (wiki), and new bug notes to review
         # Report only: a reproduced bug whose wiki note is gone may be fixed; drop its reproduction by hand.
