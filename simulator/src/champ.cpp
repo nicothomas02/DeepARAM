@@ -197,6 +197,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
     k.reviveDelay = d["revive_delay"].asNumber(0.0);
     k.deathChance = d["chance"].asNumber(1.0);
     k.deathNeedsR = d["needs_r"].asBool(false);
+    k.deathNeedsStacks = static_cast<int>(d["needs_stacks"].asNumber(0));
     k.deathAs = d["as"].asNumber(0.0);
     k.deathOnhitMaxHp = d["onhit_max_hp"].asNumber(0.0);
     k.deathAbilities = d["abilities"].asBool(true);
@@ -5368,6 +5369,8 @@ private:
         abilityOnHitOn_ = nullptr;
         if (!targets.empty() && !a.hits.empty()) {
             stackEvent(OnAbility);
+            // stack_per_target: a stack for every champion the ability hit, not one a cast (Zaahen's Determination).
+            for (size_t more = 1; more < targets.size(); ++more) stackEvent(OnAbility, nullptr, false, true);
             if (FX("focus_amp") > 0) {
                 focusN_ = std::min(focusN_ + 1, static_cast<int>(FXOR("focus_max", 4)));
                 focusUntil_ = t_ + FXOR("focus_duration", 6);
@@ -5699,6 +5702,13 @@ private:
     }
     bool kitCheatDeath(double at) {
         if (deathUsed_ || (ch_.deathAct <= 0 && ch_.reviveFrac <= 0)) return false;
+        if (ch_.deathNeedsStacks > 0) {  // not ready: the passive isn't used up, it can still save a later death
+            int n = 0;
+            for (Stack& s : stacks_)  // the kit's own stacks (same trigger and cap as the kit's "stack_" keys)
+                if (s.p == "stack_" && get(*s.fx, "stack_max") == get(ch_.kitEffects, "stack_max") &&
+                    get(*s.fx, "stack_on") == get(ch_.kitEffects, "stack_on")) { expireStack(s); n = std::max(n, s.n); }
+            if (n < ch_.deathNeedsStacks) return false;
+        }
         deathUsed_ = true;
         if (ch_.deathNeedsR) {
             size_t r = ch_.abilities.size();
@@ -6746,10 +6756,11 @@ private:
 
     // only: just the stacks of that augment (an ability's bound augment, on casting it).
     // onHitAgain: on-hit effects applied again: only stacks gained on basic attacks on-hit (stack_onhit_aug).
-    void stackEvent(int kind, const Bag* only = nullptr, bool onHitAgain = false) {
+    void stackEvent(int kind, const Bag* only = nullptr, bool onHitAgain = false, bool perTargetOnly = false) {
         for (auto& s : stacks_) {
             if (only && s.fx != only) continue;
             const Bag& f = *s.fx;
+            if (perTargetOnly && get(f, s.p + "per_target") <= 0) continue;
             const int on = static_cast<int>(get(f, s.p + "on"));
             if (onHitAgain ? get(f, s.p + "onhit_aug") <= 0
                            : on != kind && !(on == OnHit && (kind == OnAttack || kind == OnAbility)) &&

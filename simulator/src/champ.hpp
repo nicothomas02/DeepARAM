@@ -376,8 +376,10 @@ struct ChampionKit {
     std::string combo;  // recommended cast order, e.g. "EQRW" (data/combos.json); empty = by damage
     // Cheating death once a fight (Karthus, Sion, Zilean R, Anivia's egg...): keep acting for
     // deathAct seconds before dying, or go down for reviveDelay seconds and come back with
-    // reviveFrac of max Health. deathNeedsR: only while the ultimate is ready (it's used up).
+    // reviveFrac of max Health. deathNeedsR: only while the ultimate is ready (it's used up). deathNeedsStacks: only while
+    // the kit's own stacks (kit "stack_" keys) are at least that many, as built during this fight (Zaahen at 12).
     double deathAct = 0, reviveFrac = 0, reviveDelay = 0, deathChance = 1;
+    int deathNeedsStacks = 0;
     bool deathNeedsR = false;
     bool reviveUntargetable = false;  // while down to revive it's also untargetable (targetability.json "revives")
     // While acting on after death (Sion's Glory in Death): fixed attack speed, on-hit damage from the

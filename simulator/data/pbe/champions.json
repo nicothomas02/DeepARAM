@@ -42977,6 +42977,7 @@
     },
     "effects": {
      "stack_on": 3,
+     "stack_per_target": 1,
      "stack_max": 12,
      "stack_duration": 5,
      "stack_ad_l1": 1.8,
@@ -42986,7 +42987,7 @@
    "death": {
     "revive_frac": 0.75,
     "revive_delay": 4,
-    "chance": 0.8
+    "needs_stacks": 12
    }
   },
   {

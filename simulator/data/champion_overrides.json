@@ -3709,8 +3709,8 @@
   "death": {
    "revive_frac": 0.75,
    "revive_delay": 4,
-   "chance": 0.8,
-   "why": "Determination: at 12 stacks, lethal damage puts Zaahen in a 4s resurrection restoring 75% of max Health (120s cooldown, so once a fight); at max stacks most of the time"
+   "needs_stacks": 12,
+   "why": "Determination: lethal damage while at maximum (12) stacks puts Zaahen in a 4s resurrection restoring 75% of max Health (120s cooldown, so once a fight; League wiki Cultivation of War). The stacks are built during the fight from his attacks and ability hits, so it saves him only when he has them (was: an assumed 80% chance)"
   },
   "E": {
    "geometry": {
