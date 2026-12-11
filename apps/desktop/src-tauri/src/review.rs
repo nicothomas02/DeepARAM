@@ -12,7 +12,10 @@
 /// x = [1, comp*10, kills/5, towers, levels/5, kills/5*min/10, towers*min/10, levels/5*min/10]
 pub const WEIGHTS: [f64; 8] = [0.0, 0.32, 0.184, 0.465, 0.254, -0.056, -0.019, 0.285];
 /// Minute -> the chance below which a surrender saves time (a new game is worth about 1.4 wins an hour).
-pub const FF_LINE: [(f64, f64); 5] = [(8.0, 0.20), (10.0, 0.16), (12.0, 0.12), (14.0, 0.09), (16.0, 0.055)];
+/// Loosened 1.4x (Nico 2026-12-11 "can be looser"): on 2,634 archived teams, held 60 s, it fires for 14.8% of teams
+/// (was 7.4%), 7.4% of those came back (was 3.6%), saving 5.0 minutes each; the best net of 1.0x-2.0x
+/// (time saved at 1.4 wins an hour minus comebacks given up: +16.6 wins vs +10.6 before; 1.75x and up loses wins).
+pub const FF_LINE: [(f64, f64); 5] = [(8.0, 0.28), (10.0, 0.224), (12.0, 0.168), (14.0, 0.126), (16.0, 0.077)];
 /// Under the line this long before it counts, so one lost fight doesn't.
 pub const FF_HOLD: f64 = 60.0;
 pub const SAMPLE_EVERY: f64 = 15.0;
@@ -159,9 +162,9 @@ mod tests {
     #[test]
     fn surrender_line() {
         assert_eq!(ff_line(5.0), None);
-        assert_eq!(ff_line(8.0), Some(0.20));
-        assert!((ff_line(11.0).unwrap() - 0.14).abs() < 1e-12);
-        assert_eq!(ff_line(30.0), Some(0.055));
+        assert_eq!(ff_line(8.0), Some(0.28));
+        assert!((ff_line(11.0).unwrap() - 0.196).abs() < 1e-12);
+        assert_eq!(ff_line(30.0), Some(0.077));
     }
 
     #[test]

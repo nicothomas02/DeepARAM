@@ -80,7 +80,8 @@ def load():
                 g_kp=sh(s["kills"] + s["assists"], G["k"]), g_dth=sh(s["deaths"], G["d"]),
                 m_dmg=s["totalDamageDealtToChampions"] / (dur / 60) / 1000, m_tank=(s["totalDamageTaken"] + s.get("damageSelfMitigated", 0)) / (dur / 60) / 1000,
                 s_tank=s["totalDamageTaken"] / (dur / 60) / 1000, m_heal=s.get("totalHeal", 0) / (dur / 60) / 1000, m_cc=s.get("timeCCingOthers", 0) / (dur / 60),
-                m_kp=(s["kills"] + s["assists"]) / (dur / 60), m_dth=s["deaths"] / (dur / 60),
+                m_kp=(s["kills"] + s["assists"]) / (dur / 60), m_mit=s.get("damageSelfMitigated", 0) / (dur / 60) / 1000,
+                units=s.get("totalUnitsHealed", 0), m_dth=s["deaths"] / (dur / 60),
                 pub=logit(wr(patch, x["championId"])),
                 comp=sum(logit(wr(patch, a)) for a in allies) - sum(logit(wr(patch, e)) for e in enemies)))
     rows.sort(key=lambda r: (r["t"], r["game"]))

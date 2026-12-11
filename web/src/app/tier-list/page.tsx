@@ -48,6 +48,7 @@ import { matchesByPatch } from "@/lib/sample";
 import { patchName } from "@/lib/patch-name";
 import WeaponOfDestiny from "@/components/WeaponOfDestiny";
 import { bracketData } from "@/lib/brackets";
+import { poolChanged } from "@/lib/pool-change";
 import { destinyByChampion, weaponOfDestiny } from "@/lib/weapon-of-destiny";
 import Pentakill from "@/components/Pentakill";
 import AugmentItems from "@/components/AugmentItems";
@@ -134,6 +135,7 @@ export default function TierListPage() {
               brackets={bracketData()}
               patchDay={patchDay}
               splits={tierSplits(latest.patch)}
+              poolChanged={patches.length > 1 ? poolChanged(patches.at(-2)!.patch, latest.patch) : undefined}
               badges={tierBadges()}
               {...tierStyles()}
             />

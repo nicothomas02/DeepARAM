@@ -179,9 +179,11 @@ export type DestinyChampionRow = {
   options: DestinyOption[];
 };
 
-export type DestinyOption = { item: ItemRef; score: number; games: number; share: number; lead: boolean };
+export type DestinyOption = { item: ItemRef; score: number; games: number; share: number; lead: boolean;
+  /** The earlier patch its games are from, when the newest patch's table doesn't list it (AramHex lists the top few). */
+  patch?: string };
 
-type RealPick = { id: number; games: number; lift: number; followed: number[]; all: { id: number; games: number; lift: number }[] };
+type RealPick = { id: number; games: number; lift: number; followed: number[]; all: { id: number; games: number; lift: number; patch?: string }[] };
 let realCache: Map<string, RealPick> | null = null;
 function realPicks(): Map<string, RealPick> {
   if (realCache) return realCache;
@@ -189,7 +191,7 @@ function realPicks(): Map<string, RealPick> {
   const out = (realCache = new Map<string, RealPick>());
   if (!real) return out;
   const pages = new Map(itemPages().map((p) => [base10k(p.id), p]));
-  const all: { champion: string; id: number; games: number; wins: number; base: number }[] = [];
+  const all: { champion: string; id: number; games: number; wins: number; base: number; patch?: string }[] = [];
   const base = baselines(real, patch);
   for (const [key, c] of Object.entries(real)) {
     const champion = ALIAS.get(key);
@@ -197,16 +199,34 @@ function realPicks(): Map<string, RealPick> {
     if (!champion || !g) continue;
     for (const [id, [n, k]] of Object.entries(c.items)) if (n > 0 && pages.get(Number(id))?.slug) all.push({ champion, id: Number(id), games: n, wins: k, base: w / g });
   }
+  // AramHex lists each champion's top few Weapons per patch (16.22 its top 3, since then mostly its top 1), so a Weapon
+  // only an earlier patch of the pooled ones lists still counts, with that patch's games against that patch's own
+  // baseline, marked with the patch (Nico 2026-12-11: "make sure champs have all their situational wod picks listed",
+  // Lord Dominik's Regards on marksmen was in 16.22's table only).
+  for (const h of aramhexHistory<Destiny>("destiny").slice(1)) {
+    const b0 = baselines(h.table, h.patch);
+    for (const [key, c] of Object.entries(h.table)) {
+      const champion = ALIAS.get(key);
+      const [g, w] = b0.get(key) ?? [0, 0];
+      if (!champion || !g || !base.get(key)) continue;
+      for (const [id, [n, k]] of Object.entries(c.items))
+        if (n > 0 && pages.get(Number(id))?.slug && !all.some((r) => r.champion === champion && r.id === Number(id)))
+          all.push({ champion, id: Number(id), games: n, wins: k, base: w / g, patch: h.patch });
+    }
+  }
   const lifts = shrunkLifts(all);
-  const byChamp = new Map<string, { id: number; games: number; lift: number }[]>();
-  all.forEach((r, k) => byChamp.set(r.champion, [...(byChamp.get(r.champion) ?? []), { id: r.id, games: r.games, lift: lifts[k] }]));
+  const byChamp = new Map<string, { id: number; games: number; lift: number; patch?: string }[]>();
+  all.forEach((r, k) => byChamp.set(r.champion, [...(byChamp.get(r.champion) ?? []), { id: r.id, games: r.games, lift: lifts[k], ...(r.patch && { patch: r.patch }) }]));
   for (const [champion, opts] of byChamp) {
-    const top = Math.max(...opts.map((o) => o.games));
+    // shares compare within a patch's table (their game counts differ by patch)
+    const top = (o: { patch?: string }) => Math.max(...opts.filter((x) => x.patch === o.patch).map((x) => x.games));
     // The best by DeepScore (Nico 2026-12-06: "best option using DeepScore rather than most popular"): the highest
     // shrunk lift among the items that may lead (MIN_GAMES real games, as builds lead, lib/card-score.ts), not only
     // among the ones a quarter of players make their Weapon. Followed (the simulator's switch options) keeps the share.
     const ranked = byDeepScore(opts);
-    out.set(champion, { ...ranked[0], followed: opts.filter((o) => o.games >= MIN_SHARE * top).map((o) => o.id), all: ranked });
+    // the default comes from the newest patch's rows; an earlier patch's Weapon is an option only
+    const pick = ranked.find((o) => !o.patch) ?? ranked[0];
+    out.set(champion, { ...pick, followed: opts.filter((o) => o.games >= MIN_SHARE * top(o)).map((o) => o.id), all: [pick, ...ranked.filter((o) => o !== pick)] });
   }
   return out;
 }
@@ -276,7 +296,7 @@ export function destinyByChampion(): DestinyChampionRow[] {
       const item = itemRef(o.id);
       // Graded on the scale of every champion's pick, so the pick's own score is the one the Tier List shows.
       const score = gradeAgainst([o.lift], lifts)[0].deepScore;
-      return item ? [{ item, score, games: o.games, share: total ? o.games / total : 0, lead: lead(o) }] : [];
+      return item ? [{ item, score, games: o.games, share: total ? o.games / total : 0, lead: lead(o), ...(o.patch && { patch: o.patch }) }] : [];
     });
     const { options: opts, estimated } = hybridOptions(champion);
     if (!opts.length) {

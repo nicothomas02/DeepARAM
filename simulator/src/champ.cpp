@@ -1532,6 +1532,8 @@ struct Proc {
 };
 
 constexpr double kDanceTail = 4.0;  // seconds the replay keeps going after the fight-ending death
+// The game's crowd control score counts a second of a slow as 1/6 of a stun's (Result::ccScore).
+constexpr double kCcScoreSlow = 1.0 / 6.0;
 
 class TeamFight;
 
@@ -1678,6 +1680,7 @@ private:
     bool inMark_ = false, rWindowTrue_ = false, windowPending_ = false;
     double buffVamp_ = 0, buffHealAmp_ = 0, attackMult_ = 1;
     double hotPerSec_ = 0, hotUntil_ = -1;  // a heal over time running (Dr. Mundo R)
+    double lowHealPerSec_ = 0, lowHealUntil_ = -1;  // Dawnbringer's Resolve's heal over low_heal_over seconds
     // 5v5: heals over time on you (Soraka Q, Janna R, Milio W): Health a second, until when, and the teammate slot
     // credited with the Health each tick fills (its heal_shield_out).
     struct Hot { double perSec, until; int giver; };
@@ -1915,8 +1918,16 @@ private:
     // Cheating death (ChampionKit::deathAct / reviveFrac): used once a fight.
     bool deathUsed_ = false;
     double invulnUntil_ = -1, dieAt_ = -1, reviveAt_ = -1, deathOnhit_ = 0;
+    // A window after a death you cheated (a zombie passive, a revive, Totentanz, Hellbent): hits in it don't count as
+    // damage mitigated (the game counts none: real holders' mitigated share runs 15-45 points under a simulator that
+    // counted them, missing-mechanic finder 2026-12-11). An ultimate that keeps you up (Tryndamere, Kindred) still counts.
+    double deadUntil_ = -1;
     int butterflies_ = 0;  // Enchanting Butterflies gathered
     double danceReady_ = 0;  // Totentanz: when A Dance with Death is back
+    // Hellbent: back after revive_cd (drawn at the fight's start like other cooldowns), and only at revive_stacks
+    // stacks: a stack per attack or ability cast that hits a champion, all lost revive_stack_time seconds after the last.
+    double reviveReady_ = 0, hellAt_ = -1e9;
+    int hellN_ = 0, hellCast_ = -1;
     double growHp_ = 0, growUntil_ = -1;  // Growth Spurt's max Health and when it ends
     bool danceOn_ = false;
     bool deathActing_ = false;
@@ -3441,6 +3452,7 @@ private:
             tickAuras(now);
             allyHits(now, dt);
             if (now <= hotUntil_ + 1e-9) careHeal(hotPerSec_ * dt);
+            if (now <= lowHealUntil_ + 1e-9) heal(lowHealPerSec_ * dt);
             if (!hots_.empty()) tickHots(now, dt);
             tickNails(now);
             // Health regeneration, every 0.5 s. Warmog's Heart adds 1.5% max Health a tick (3%/s) with 2,000 bonus Health
@@ -3534,7 +3546,7 @@ private:
                 usePress(instant ? std::min(std::max(0.0, rawTick), myHp_) : 0.0);
                 if (instant) continue;
             }
-            if (incoming <= 0 && now >= stasisUntil_) res_.mitigated += rawTick;  // invulnerable (not untargetable)
+            if (incoming <= 0 && now >= stasisUntil_ && now >= deadUntil_) res_.mitigated += rawTick;  // invulnerable (not untargetable)
             if (incoming > 0) {
                 if (!attached_) lastHurt_ = now;  // attached Yuumi is untargetable: her damage here is her ally's
                 // A passive shield the first champion damage sets off, full when the fight starts (Yasuo's Flow
@@ -3617,7 +3629,7 @@ private:
         const double now = t_;
         bool killed = false;
         if (now < invulnUntil_) {
-            res_.mitigated += raw;
+            if (now >= deadUntil_) res_.mitigated += raw;
         } else {
             Enemy& e = enemies_[from];
             double hit = dmg * takenMult(e, now);  // your damage reduction (Garen W...); its weakening debuff from you
@@ -4231,6 +4243,7 @@ private:
             const double cutCc = std::max(0.0, e.ccUntil - at), cutRoot = std::max(0.0, e.rootUntil - at);
             res_.ccDealt -= cutCc + cutRoot;
             res_.ccHard -= cutCc + 0.75 * cutRoot;
+            res_.ccScore -= cutCc + cutRoot;
             e.ccUntil = std::min(e.ccUntil, at); e.rootUntil = std::min(e.rootUntil, at);
             e.airborneUntil = std::min(e.airborneUntil, at); e.slowUntil = std::min(e.slowUntil, at);
             e.ccImmuneUntil = at + rules_.comboCleanseImmune;
@@ -4281,6 +4294,7 @@ private:
         const double added = std::max(0.0, until - std::max(t_, held));
         res_.ccDealt += added;
         res_.ccHard += added * (cc == "slow" ? slowStrength(e, slow) : cc == "root" ? 0.75 : cc == "silence" ? 0.5 : 1.0);
+        res_.ccScore += added * (cc == "slow" ? kCcScoreSlow : 1.0);
         // Only the strongest slow counts while several overlap.
         if (cc == "slow") e.slow = t_ < held ? std::max(e.slow, slow) : slow;
         held = std::max(held, until);
@@ -4304,6 +4318,7 @@ private:
         const double added = std::max(0.0, until - std::max(t_, e.slowUntil));
         res_.ccDealt += added;
         res_.ccHard += added * slowStrength(e, amount);
+        res_.ccScore += added * kCcScoreSlow;
         e.slow = t_ < e.slowUntil ? std::max(e.slow, amount) : amount;
         e.slowUntil = std::max(e.slowUntil, until);
     }
@@ -4318,6 +4333,7 @@ private:
         const double added = std::max(0.0, t_ + duration - std::max(t_, e.rootUntil));
         res_.ccDealt += added;
         res_.ccHard += added * 0.75;
+        res_.ccScore += added;
         e.rootUntil = std::max(e.rootUntil, t_ + duration);
         if (trace_) {
             TraceEvent ev;
@@ -4335,6 +4351,7 @@ private:
         const double added = std::max(0.0, t_ + duration - std::max(t_, e.ccUntil));
         res_.ccDealt += added;
         res_.ccHard += added;
+        res_.ccScore += added;
         e.ccUntil = std::max(e.ccUntil, t_ + duration);
         if (trace_) {
             TraceEvent ev;
@@ -4371,7 +4388,7 @@ private:
         if (danceOn_ && dieAt_ > t_) {  // Totentanz: the takedown saves you
             danceOn_ = false;
             dieAt_ = -1;
-            invulnUntil_ = t_;
+            invulnUntil_ = deadUntil_ = t_;
             heal(amountOf(fx_, "dance_heal_", nullptr));
         }
         delayed_.clear();  // Death's Dance: a takedown cleanses the damage still stored
@@ -4552,6 +4569,14 @@ private:
             if (!target->alive) return 0.0;
         }
         if (firstHitAt_ < 0) firstHitAt_ = t_;
+        // Hellbent's Revivemaxxing: striking a champion with an attack or an ability adds a stack (one per cast).
+        if (FX("revive_stacks") > 0 && (src == SrcAttack || (src >= SrcQ && src <= SrcR)) &&
+            (src == SrcAttack || castId_ != hellCast_)) {
+            if (src != SrcAttack) hellCast_ = castId_;
+            if (t_ - hellAt_ > FX("revive_stack_time")) hellN_ = 0;
+            hellN_ = std::min(hellN_ + 1, static_cast<int>(FX("revive_stacks")));
+            hellAt_ = t_;
+        }
         if (src == SrcItems) {
             raw *= itemAmp_;  // Forged By The Master
             // Vulnerability: an item effect can crit once per SpellIDCD seconds (expected crit).
@@ -5683,7 +5708,7 @@ private:
             danceReady_ = 1e18;
             danceOn_ = true;
             myHp_ = std::max(1.0, FX("dance_min_hp"));
-            invulnUntil_ = dieAt_ = at + FX("dance_duration");
+            invulnUntil_ = deadUntil_ = dieAt_ = at + FX("dance_duration");
             recordSelf(at, "defy");
             return true;
         }
@@ -5691,10 +5716,12 @@ private:
     }
     bool reviveCheat(double at) {
         // Hellbent: revive once, a few seconds later, with a share of max Health.
-        if (augReviveUsed_ || FX("revive_frac") <= 0) return false;
+        if (augReviveUsed_ || FX("revive_frac") <= 0 || at < reviveReady_) return false;
+        if (FX("revive_stacks") > 0 && (hellN_ < static_cast<int>(FX("revive_stacks")) || at - hellAt_ > FX("revive_stack_time")))
+            return false;
         augReviveUsed_ = augRevive_ = true;
         reviveFrac_ = FX("revive_frac");
-        invulnUntil_ = reviveAt_ = at + FX("revive_delay");
+        invulnUntil_ = deadUntil_ = reviveAt_ = at + FX("revive_delay");
         cc_.push_back({at, reviveAt_});
         recordSelf(at, "defy");
         return true;
@@ -5713,13 +5740,14 @@ private:
         if (ch_.deathAct > 0) {  // keeps fighting, then dies
             deathActing_ = true;
             invulnUntil_ = dieAt_ = at + ch_.deathAct;
+            if (!ch_.deathNeedsR) deadUntil_ = dieAt_;
             myHp_ = 1;
             if (ch_.deathAs > 0) { asCap_ = ch_.deathAs; tempAs_ += 100; updateAs(); }  // pinned to the cap
             deathOnhit_ = ch_.deathOnhitMaxHp;
             if (!ch_.deathAbilities) readyAt_.assign(readyAt_.size(), 1e18);
         } else {  // down (can't act, be hurt or targeted), then back with some Health
             reviveFrac_ = ch_.reviveFrac;
-            invulnUntil_ = reviveAt_ = at + ch_.reviveDelay;
+            invulnUntil_ = deadUntil_ = reviveAt_ = at + ch_.reviveDelay;
             cc_.push_back({at, at + ch_.reviveDelay});
             if (ch_.reviveUntargetable) reviveVeil(at);
         }
@@ -6972,7 +7000,12 @@ private:
         }
         if (FX("low_heal_max_hp") > 0 && myHp_ < FX("low_heal_threshold") * maxHp_ && now >= lowHealReady_) {
             lowHealReady_ = now + FX("low_heal_cd");
-            heal(FX("low_heal_max_hp") * maxHp_);
+            if (FX("low_heal_over") > 0) {  // over its duration: a death cuts it short
+                lowHealPerSec_ = FX("low_heal_max_hp") * maxHp_ / FX("low_heal_over");
+                lowHealUntil_ = now + FX("low_heal_over");
+            } else {
+                heal(FX("low_heal_max_hp") * maxHp_);
+            }
         }
         // Stacks that also build from damage you take (Titan's Resolve: "Dealing and receiving champion damage").
         if (taken > 0) stackEvent(OnTaken);
@@ -7760,6 +7793,8 @@ private:
         for (auto& tr : trigs_) tr.readyAt = std::max(tr.readyAt, startWait(tr.item ? itemCd(get(*tr.fx, "trig_cd")) : get(*tr.fx, "trig_cd")));
         spellShieldAt_ = std::max(spellShieldAt_, startWait(itemCd(FX("spell_shield_cd"))));
         danceReady_ = std::max(danceReady_, startWait(FX("dance_cd")));
+        reviveReady_ = std::max(reviveReady_, startWait(FX("revive_cd")));
+        lowHealReady_ = std::max(lowHealReady_, startWait(FX("low_heal_cd")));
         // Zhonya's Stasis: its 120 s cooldown (item haste counts) leaves it down in many fights (it was used in an earlier one).
         stasisReadyAt_ = std::max(stasisReadyAt_, startWait(FX("stasis_cd") * itemHaste));
         if (hasMark_) {  // its own draws, so the rest of the fight's stay as they were
@@ -8658,7 +8693,7 @@ bool Fight::takeMinionHit(double dmg, double at) {
     const double now = t_;
     bool killed = false;
     if (now < invulnUntil_) {
-        res_.mitigated += dmg;
+        if (now >= deadUntil_) res_.mitigated += dmg;
     } else {
         double hit = dmg * 100.0 / (100.0 + std::max(0.0, armor_));
         hit *= (1.0 - std::clamp(buffDr_, 0.0, 1.0)) * (1.0 - std::clamp(buffPhysDr_, 0.0, 1.0)) * (1.0 - std::clamp(buffDodge_, 0.0, 1.0));
@@ -8941,6 +8976,7 @@ Summary summarize(const std::vector<Result>& results) {
         s.healing += r.healed;
         s.ccSeconds += r.ccDealt;
         s.ccHardSeconds += r.ccHard;
+        s.ccScore += r.ccScore;
         s.shielding += r.shielded;
         s.healShieldOut += r.healShieldOut;
         s.healShieldAllies += r.careAllies;
@@ -8987,6 +9023,7 @@ Summary summarize(const std::vector<Result>& results) {
     s.minionDamage /= n, s.minionKills /= n, s.minionHealed /= n, s.minionBlocks /= n;
     s.ccSeconds /= n;
     s.ccHardSeconds /= n;
+    s.ccScore /= n;
     s.shortDps /= n;
     s.longDps /= n;
     if (total > 0)

@@ -136,6 +136,23 @@ bool Tracker::unread_slot(double x, double y_rel) const {
   return false;
 }
 
+// a title read alone at a click's place in the last 8 s, not on any of this screen's offers nor taken: the card an
+// unread place holds (Katarina 2026-12-10, round 2). The latest such title.
+std::optional<int64_t> Tracker::title_at(double now, double x, const Ids& cards) const {
+  double card = spacing_ > 0.0 ? spacing_ : width_ * 409.0 / 1920.0;
+  for (auto it = col_seen_.rbegin(); it != col_seen_.rend(); ++it) {
+    if (!(std::abs(it->x - x) <= card / 2.0 && now - it->at < 8.0 && it->at <= now)) continue;
+    if (has(cards, it->id) || contains_picked(it->id) || is_band(it->id)) continue;
+    // nor a card rerolled away from this screen (Sylas 2026-12-09, round 3)
+    bool offered = false;
+    for (const auto& [t, ids] : screens_)
+      if (now - t < 60.0 && has(ids, it->id)) offered = true;
+    if (offered) continue;
+    return it->id;
+  }
+  return std::nullopt;
+}
+
 void Tracker::read(double now, const std::optional<Read>& rr, std::optional<std::pair<double, double>> cursor) {
   now_ = now;
   if (!rr) return;
@@ -307,6 +324,9 @@ void Tracker::accept(double now, Ids ids) {
     offer = ids;
     last_click_ = carry_click(std::move(last_click_), card_clicks_, old, ids);
     card_clicks_.clear();
+    // the carried pick is this screen's last card click, so a play click after the screen goes doesn't replace it
+    // (Ahri 2026-12-08, round 3)
+    if (last_click_) card_clicks_.push_back({ids, last_click_->i, false});
     if (old.empty()) {
       // clicks made before the cards were first read (Alistar 2026-11-27)
       std::vector<Early> early;
@@ -353,14 +373,26 @@ void Tracker::gone(double now, std::optional<std::pair<double, double>> cursor) 
     auto click = mark_clicked(off);
     std::optional<int64_t> pick;
     if (click) pick = off[*click];
+    Ids cards = off;
+    std::optional<int64_t> unread;
+    if (unread_card_ && unread_card_->first == off) unread = unread_card_->second;
+    unread_card_.reset();
+    if (!pick && unread) {
+      // the pick was the card at an unread place, its title read alone there before the click
+      if (!contains_picked(*unread)) picked.push_back(*unread);
+      auto_pick_ = *unread;
+      cards.push_back(*unread);
+      pick = unread;
+    }
     close_marked_ = pick;
     Event e;
     e.kind = Event::Kind::Closed;
-    e.cards = off;
+    e.cards = cards;
     e.pick = pick;
+    e.cols = unread.has_value() && !click.has_value();
     events.push_back(e);
     bool extra = count_close(off);
-    closed_ = Closed{off, now, level_, now - low_at_ < LOW_WAIT + 4.0, !click.has_value(), extra};
+    closed_ = Closed{off, now, level_, now - low_at_ < LOW_WAIT + 4.0, !pick.has_value(), extra};
     offer.clear();
     misses_ = 0;
     gone_at_.reset();
@@ -519,10 +551,16 @@ void Tracker::click(double now, double x, double y_rel) {
     // a pick on a card never read: an earlier click on a read card isn't the pick (Aurora 2026-12-07, round 3)
     if (unread_slot(x, y_rel)) {
       last_click_.reset();
-      if (is_pick_zone(y_rel)) unread_click_ = std::make_pair(cards, now);
+      if (is_pick_zone(y_rel)) {
+        unread_click_ = std::make_pair(cards, now);
+        unread_card_.reset();
+        if (auto a = title_at(now, x, cards)) unread_card_ = std::make_pair(cards, *a);
+      }
     }
     return;
   }
+  // a pick click on a read card replaces one on an unread place
+  if (is_pick_zone(y_rel)) unread_card_.reset();
   if (*i >= cards.size()) return;
   bool low = is_low(y_rel);
   if (low) {
