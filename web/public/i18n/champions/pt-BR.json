@@ -453,7 +453,7 @@
  "Best matchups: the 5% of enemy teams that suit the build most.": "Melhores confrontos: os 5% de times inimigos que mais favorecem a build.",
  "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "Os acertos extras de {1} aplicam efeitos ao atingir, então {2} ativa mais vezes.",
  "{1}'s Move Speed feeds {2}'s bonus.": "A velocidade de movimento de {1} alimenta o bônus de {2}.",
- "Combo": "Combo",
+ "Hybrid": "Híbrido",
  "Only": "Só",
  "Built around": "Montado em torno de",
  "Average with only this augment of the pair": "Média só com este aprimoramento do par",
@@ -488,5 +488,7 @@
  "Allied mages": "Magos aliados",
  "{n}×+ as likely": "{n}×+ mais provável",
  "New augment: no games with it on this champion yet, so its DeepScore is projected.": "Aumento novo: ainda não há partidas com ele neste campeão, então o DeepScore dele é projetado.",
- "New augment: no games with it on this champion yet, and no projection.": "Aumento novo: ainda não há partidas com ele neste campeão, nem projeção."
+ "New augment: no games with it on this champion yet, and no projection.": "Aumento novo: ainda não há partidas com ele neste campeão, nem projeção.",
+ "Relies on both augments": "Depende de ambos os aprimoramentos",
+ "Relies on one of these augments": "Depende de um destes aprimoramentos"
 }

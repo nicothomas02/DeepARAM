@@ -453,7 +453,7 @@
  "Best matchups: the 5% of enemy teams that suit the build most.": "Cele mai bune confruntări: cele 5% dintre echipele adverse care se potrivesc cel mai bine build-ului.",
  "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "Loviturile în plus ale {1} aplică efectele la impact, deci {2} se declanșează mai des.",
  "{1}'s Move Speed feeds {2}'s bonus.": "Viteza de mișcare de la {1} alimentează bonusul {2}.",
- "Combo": "Combo",
+ "Hybrid": "Hibrid",
  "Only": "Doar",
  "Built around": "Construit în jurul",
  "Average with only this augment of the pair": "Media doar cu acest augment din pereche",
@@ -488,5 +488,7 @@
  "Allied mages": "Magi aliați",
  "{n}×+ as likely": "de {n}×+ mai probabil",
  "New augment: no games with it on this champion yet, so its DeepScore is projected.": "Augment nou: încă nu există meciuri cu el pe acest campion, deci DeepScore-ul său este estimat.",
- "New augment: no games with it on this champion yet, and no projection.": "Augment nou: încă nu există meciuri cu el pe acest campion și nicio estimare."
+ "New augment: no games with it on this champion yet, and no projection.": "Augment nou: încă nu există meciuri cu el pe acest campion și nicio estimare.",
+ "Relies on both augments": "Depinde de ambele augmentări",
+ "Relies on one of these augments": "Depinde de una dintre aceste augmentări"
 }
