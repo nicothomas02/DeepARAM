@@ -1,0 +1,347 @@
+{
+ "total": 212,
+ "baseline_fail": 1,
+ "rules": [
+  {
+   "rule": "swapLastSlot",
+   "fail": 7,
+   "tests": [
+    "build-engine.test.ts | build engine swaps in a proven counter for the last open slot vs a magic-heavy team",
+    "build-engine.test.ts | build engine an augment never adds an item that doesn't fit the kit (kitFit, 2026-11-28 replay of every archived moment)",
+    "build-engine.test.ts | build engine a high-health team gets the champion's own %-health counter even unfiled, with a slot once all is core (hpCounters, swapCoreFallback: Lux)",
+    "engine-review-calls.test.ts | Armored Impact brings Thornmail on mixed-kind tanks (augment-items false rule) Leona, Gnar, Shen and Braum build Thornmail with it",
+    "engine-review-calls.test.ts | Armored Impact brings Thornmail on mixed-kind tanks (augment-items false rule) Armored Impact's own lean-in item (Jak'Sho) doesn't keep its confirmed pair out (swapOwnAugment)",
+    "engine-review-calls.test.ts | Armored Impact brings Thornmail on mixed-kind tanks (augment-items false rule) ...but the augment's confirmed pair still isn't swapped out for its estimated pull (Taric keeps Thornmail)",
+    "engine-review-calls.test.ts | Armored Impact brings Thornmail on mixed-kind tanks (augment-items false rule) Thornmail joins the core when it answers this game (counterInCore, Nico 2026-11-30 flag 34)"
+   ]
+  },
+  {
+   "rule": "converterItems",
+   "fail": 5,
+   "tests": [
+    "build-engine.test.ts | build engine a converter augment puts the item it re-prices into the core, if the damage type fits (converterItems)",
+    "engine-review-calls.test.ts | Double Tap's item only where the simulator says it pays (converterTiming, Nico 2026-11-29) simKitShort is a switch: off, Ezreal gets Runaan's again from the simulator's slot",
+    "engine-review-calls.test.ts | Double Tap's item only where the simulator says it pays (converterTiming, Nico 2026-11-29) is a switch: off, Xayah rushes Runaan's again",
+    "engine-review-calls.test.ts | Ethereal Weapon's Lich Bane: never on tanks, after the core on AP champions (tankConverter, converterLater) Lux keeps Lich Bane, right after the core",
+    "engine-review-calls.test.ts | Ethereal Weapon's Lich Bane: never on tanks, after the core on AP champions (tankConverter, converterLater) both are switches: tankConverter off, Lich Bane can come back on Braum; converterLater off, Lux has none"
+   ]
+  },
+  {
+   "rule": "augmentOpens",
+   "fail": 4,
+   "tests": [
+    "build-engine.test.ts | build engine an augment opening that names a turned form opens the item you buy (Juiced: Muramana -> Manamune on Akshan)",
+    "build-engine.test.ts | build engine an off-type projected opening needs a converter, or a %-health item vs a high-health team (opensType, hpCounters)",
+    "engine-review-calls.test.ts | items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and Twisted Fate with Infinity Edge) Karma with Critical Healing: Rite of Ruin in place of Ardent Censer (Nico 2026-12-04: 'Rite of ruin on karma was for critical healing')",
+    "engine-review-calls.test.ts | items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and Twisted Fate with Infinity Edge) an opened item already planned later trades places with the item it beats, so none drops out (Nami, Critical Healing)"
+   ]
+  },
+  {
+   "rule": "shieldAugments",
+   "fail": 4,
+   "tests": [
+    "build-engine.test.ts | build engine an enemy Big Brain or Don't Change the Channel lights the champion's own Vs shields items (shieldAugments)",
+    "build-engine.test.ts | build engine Don't Change the Channel lights Vs shields only on champions with a strong channel shield (dctcStrength, Nico 2026-12-06)",
+    "build-engine.test.ts | build engine an enemy Escape Plan lights Vs shields too, and the line counts its holders (shieldAugments, Nico 2026-12-07)",
+    "build-engine.test.ts | build engine against shields, the champion's own anti-shield item is a real swap, even when winning (shieldReaver, Nico 2026-12-05)"
+   ]
+  },
+  {
+   "rule": "critCap",
+   "fail": 3,
+   "tests": [
+    "build-engine.test.ts | build engine a crit item past 100% gives way only where the swap gains, even beyond its own slot's options (critCapAhead + critOvercapWorth: Jinx, Sivir, Yunara)",
+    "build-engine.test.ts | crit cap (critCap) swaps a crit pick for the slot's non-crit one at 100% crit, never for Yasuo",
+    "build-engine.test.ts | crit cap (critCap) looks ahead with Stat Anvil crit as with a crit augment (critCapAhead, anvilCrit)"
+   ]
+  },
+  {
+   "rule": "critCapAhead",
+   "fail": 3,
+   "tests": [
+    "build-engine.test.ts | build engine a crit item past 100% gives way only where the swap gains, even beyond its own slot's options (critCapAhead + critOvercapWorth: Jinx, Sivir, Yunara)",
+    "build-engine.test.ts | crit cap (critCap) swaps a crit pick for the slot's non-crit one at 100% crit, never for Yasuo",
+    "build-engine.test.ts | crit cap (critCap) looks ahead with Stat Anvil crit as with a crit augment (critCapAhead, anvilCrit)"
+   ]
+  },
+  {
+   "rule": "ccCounters",
+   "fail": 2,
+   "tests": [
+    "build-engine.test.ts | build engine 3+ enemies built to lock you down make a tenacity or cleanse item a swap (ccCounters)",
+    "build-engine.test.ts | build engine a resist-multiplying augment puts the swap of that resist first (resistAugmentSwaps)"
+   ]
+  },
+  {
+   "rule": "converterTiming",
+   "fail": 2,
+   "tests": [
+    "build-engine.test.ts | build engine a converter augment puts the item it re-prices into the core, if the damage type fits (converterItems)",
+    "engine-review-calls.test.ts | Double Tap's item only where the simulator says it pays (converterTiming, Nico 2026-11-29) simKitShort is a switch: off, Ezreal gets Runaan's again from the simulator's slot"
+   ]
+  },
+  {
+   "rule": "critOvercapWorth",
+   "fail": 2,
+   "tests": [
+    "build-engine.test.ts | build engine a crit item past 100% gives way only where the swap gains, even beyond its own slot's options (critCapAhead + critOvercapWorth: Jinx, Sivir, Yunara)",
+    "build-engine.test.ts | crit cap (critCap) swaps a crit pick for the slot's non-crit one at 100% crit, never for Yasuo"
+   ]
+  },
+  {
+   "rule": "headlinerItems",
+   "fail": 2,
+   "tests": [
+    "build-engine.test.ts | build engine a headliner that feeds one situation lights that item as a pointer, not a swap (headlinerItems)",
+    "build-engine.test.ts | build engine against shields, the champion's own anti-shield item is a real swap, even when winning (shieldReaver, Nico 2026-12-05)"
+   ]
+  },
+  {
+   "rule": "luckyTilt",
+   "fail": 2,
+   "tests": [
+    "build-engine.test.ts | build engine Feeling lucky lets a rarer pick pass only options it roughly ties",
+    "build-engine.test.ts | build engine Feeling lucky takes the less played build style when it wins about as often"
+   ]
+  },
+  {
+   "rule": "shopTips",
+   "fail": 2,
+   "tests": [
+    "build-engine.test.ts | build engine a full inventory sells a stray part or starter before a finished item (shopTips)",
+    "build-engine.test.ts | build engine a full inventory sells Tear only when no item left to buy is made from it (shopTips)"
+   ]
+  },
+  {
+   "rule": "slotAlways",
+   "fail": 2,
+   "tests": [
+    "build-engine.test.ts | slotFirst Weapon of Destiny on offer: move the champion's best Weapon item to slot 1",
+    "build-engine.test.ts | slotFirst slotAlways: with 2+ Legendaries the cue always names a slot-1 item from what you own; nothing with one"
+   ]
+  },
+  {
+   "rule": "tankConverter",
+   "fail": 2,
+   "tests": [
+    "build-engine.test.ts | build engine a tank build stays tank for an item an augment opens (tankConverter on augmentOpens: Ethereal Weapon on Zac)",
+    "engine-review-calls.test.ts | Ethereal Weapon's Lich Bane: never on tanks, after the core on AP champions (tankConverter, converterLater) Nautilus and Braum get no Lich Bane, Braum keeps Heartsteel"
+   ]
+  },
+  {
+   "rule": "tieBreakTake",
+   "fail": 2,
+   "tests": [
+    "engine-review-calls.test.ts | near-tied cards: the tie-break picks Take, synergy you hold first (tieBreakTake, Nico 2026-11-29) a pair with an augment you hold beats more combo potential",
+    "engine-review-calls.test.ts | near-tied cards: the tie-break picks Take, synergy you hold first (tieBreakTake, Nico 2026-11-29) Take is the tie-break pick and says so"
+   ]
+  },
+  {
+   "rule": "tieHeldOnly",
+   "fail": 2,
+   "tests": [
+    "build-engine.test.ts | build engine breaks a near-tie by combo potential, else the less common pick",
+    "build-engine.test.ts | build engine an augment that works through teammates breaks a near-tie when the team has them (allyAugments)"
+   ]
+  },
+  {
+   "rule": "transmuteDraw",
+   "fail": 2,
+   "tests": [
+    "build-engine.test.ts | transmuteDraw a Transmute is worth more once weak augments of its tier are gone",
+    "build-engine.test.ts | transmuteDraw Pandora's Box gains from weak augments held and loses their synergy"
+   ]
+  },
+  {
+   "rule": "allyAugments",
+   "fail": 1,
+   "tests": [
+    "build-engine.test.ts | build engine an augment that works through teammates breaks a near-tie when the team has them (allyAugments)"
+   ]
+  },
+  {
+   "rule": "archmageRoute",
+   "fail": 1,
+   "tests": [
+    "build-engine.test.ts | build engine AP Ashe with Archmage follows the haste route for the loop augments taken, Hawkshot capped at its rank"
+   ]
+  },
+  {
+   "rule": "augmentSkills",
+   "fail": 1,
+   "tests": [
+    "build-engine.test.ts | build engine switches the skill order once an augment that changes it is taken (Gwen E>Q>W with Ethereal Weapon)"
+   ]
+  },
+  {
+   "rule": "bootsTradeoff",
+   "fail": 1,
+   "tests": [
+    "engine-review-calls.test.ts | Armored Impact brings Thornmail on mixed-kind tanks (augment-items false rule) Mercury's Treads stays an option, not a swap, where it costs the champion damage even vs five mages (bootsTradeoff)"
+   ]
+  },
+  {
+   "rule": "breakpoints",
+   "fail": 1,
+   "tests": [
+    "build-engine.test.ts | build engine lights penetration and %-health picks when the enemy team is unusually tanky (breakpoints)"
+   ]
+  },
+  {
+   "rule": "converterSimFlip",
+   "fail": 1,
+   "tests": [
+    "build-engine.test.ts | build engine a converter augment puts the item it re-prices into the core, if the damage type fits (converterItems)"
+   ]
+  },
+  {
+   "rule": "counterInCore",
+   "fail": 1,
+   "tests": [
+    "engine-review-calls.test.ts | Armored Impact brings Thornmail on mixed-kind tanks (augment-items false rule) Thornmail joins the core when it answers this game (counterInCore, Nico 2026-11-30 flag 34)"
+   ]
+  },
+  {
+   "rule": "goldFill",
+   "fail": 1,
+   "tests": [
+    "build-engine.test.ts | build engine spends extra gold on the first item's parts, or on the item the first augment leads to"
+   ]
+  },
+  {
+   "rule": "gritStacks",
+   "fail": 1,
+   "tests": [
+    "engine-review-calls.test.ts | Outlaw's Grit pairs count by the stacks the kit holds (gritStacks, Nico 2026-11-29) Maokai (one dash, Twisted Advance 10 s) holds 1.5 stacks: his Grit pairs count 0.3 of their points"
+   ]
+  },
+  {
+   "rule": "heartsteelStickers",
+   "fail": 1,
+   "tests": [
+    "build-engine.test.ts | HEARTSTEEL stickers (estimated) adds the sticker's points to that augment's ranking"
+   ]
+  },
+  {
+   "rule": "kitHealers",
+   "fail": 1,
+   "tests": [
+    "build-engine.test.ts | build engine 2+ enemies whose kit heals a lot make the anti-heal item a swap unless an ally applies it often (kitHealers)"
+   ]
+  },
+  {
+   "rule": "leanIn",
+   "fail": 1,
+   "tests": [
+    "build-engine.test.ts | build engine an augment whose number grows with a stat moves its item into the core only when its holders build it earlier (leanIn, augmentItemsEarly)"
+   ]
+  },
+  {
+   "rule": "masterworkOrder",
+   "fail": 1,
+   "tests": [
+    "build-engine.test.ts | slotFirst masterworkOrder: playing Ornn at 13-17, teammates by their slot-1 item's simulated Masterwork gain"
+   ]
+  },
+  {
+   "rule": "penSecond",
+   "fail": 1,
+   "tests": [
+    "build-engine.test.ts | build engine pen or shred takes the slot the simulator favours: earlier vs a tanky team, later vs a squishy one (penSecond)"
+   ]
+  },
+  {
+   "rule": "pentakillBuild",
+   "fail": 1,
+   "tests": [
+    "build-engine.test.ts | build engine a switched build's max-first ability takes the top Pentakill Empower (pentakillBuild)"
+   ]
+  },
+  {
+   "rule": "rerollBurn",
+   "fail": 1,
+   "tests": [
+    "build-engine.test.ts | build engine rerollBurn: a best card far ahead says take now, since each reroll burns a card later rounds could offer (Nico 2026-12-06)"
+   ]
+  },
+  {
+   "rule": "resistAugmentSwaps",
+   "fail": 1,
+   "tests": [
+    "build-engine.test.ts | build engine a resist-multiplying augment puts the swap of that resist first (resistAugmentSwaps)"
+   ]
+  },
+  {
+   "rule": "sealedUlt",
+   "fail": 1,
+   "tests": [
+    "build-engine.test.ts | Back To Basics seals ultimate items (sealedUlt) drops Axiom Arc from core and later slots once Back To Basics is taken, keeps one you own"
+   ]
+  },
+  {
+   "rule": "shieldReaver",
+   "fail": 1,
+   "tests": [
+    "build-engine.test.ts | build engine against shields, the champion's own anti-shield item is a real swap, even when winning (shieldReaver, Nico 2026-12-05)"
+   ]
+  },
+  {
+   "rule": "simConverterSlot",
+   "fail": 1,
+   "tests": [
+    "build-engine.test.ts | build engine a converter augment puts the item it re-prices into the core, if the damage type fits (converterItems)"
+   ]
+  },
+  {
+   "rule": "statSkills",
+   "fail": 1,
+   "tests": [
+    "build-engine.test.ts | build engine statSkills: Aphelios buys lethality, then attack speed, then AD, and the tip names the stat"
+   ]
+  },
+  {
+   "rule": "swapCoreFallback",
+   "fail": 1,
+   "tests": [
+    "build-engine.test.ts | build engine a high-health team gets the champion's own %-health counter even unfiled, with a slot once all is core (hpCounters, swapCoreFallback: Lux)"
+   ]
+  },
+  {
+   "rule": "vowPartner",
+   "fail": 1,
+   "tests": [
+    "build-engine.test.ts | build engine a frontliner pledges Knight's Vow to the ally who deals the most damage, with 2+ enemy frontliners (vowPartner)"
+   ]
+  },
+  {
+   "rule": "hackedWeakest",
+   "fail": 0,
+   "tests": []
+  },
+  {
+   "rule": "masterworkValue",
+   "fail": 0,
+   "tests": []
+  },
+  {
+   "rule": "meleeOnly",
+   "fail": 0,
+   "tests": []
+  },
+  {
+   "rule": "rerollMinGain",
+   "fail": 0,
+   "tests": []
+  },
+  {
+   "rule": "thinTie",
+   "fail": 0,
+   "tests": []
+  },
+  {
+   "rule": "upgradeTiming",
+   "fail": 0,
+   "tests": []
+  }
+ ]
+}

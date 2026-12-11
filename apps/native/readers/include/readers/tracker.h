@@ -168,6 +168,8 @@ class Tracker {
   std::optional<int64_t> close_marked_;
   double replaced_at_;
   std::optional<Click> last_click_;
+  // a pick-zone click on a card place with no card read there: the screen's cards then, and when
+  std::optional<std::pair<Ids, double>> unread_click_;
   std::vector<CardClick> card_clicks_;
   std::vector<Early> early_clicks_;
   double low_at_;
