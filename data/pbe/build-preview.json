@@ -1,6 +1,6 @@
 {
  "_about": "PBE build preview (simulator/tools/pbe_preview.py): the PBE patch's numbers run through the simulator and checked against the build engine's data before patch day. Estimated; the PBE can still change. Only the PBE tab reads it (site_builds: the \"Next patch's builds\" card); live tabs and apps don't.",
- "built": "2026-12-11T10:32:11Z",
+ "built": "2026-12-11T14:50:34Z",
  "versions": {
   "live": "16.24",
   "pbe": "16.24"
@@ -1786,10 +1786,10 @@
      "back_to_basics",
      "glass_cannon",
      "heavy_is_the_crown",
-     "giant_slayer"
+     "surge_field"
     ],
-    "dps": 1002.1,
-    "ci95": 5.1
+    "dps": 996.6,
+    "ci95": 8.5
    },
    "pbe": {
     "items": [
@@ -1804,13 +1804,13 @@
      "back_to_basics",
      "glass_cannon",
      "heavy_is_the_crown",
-     "giant_slayer"
+     "surge_field"
     ],
-    "dps": 1002.1,
-    "ci95": 5.1
+    "dps": 996.3,
+    "ci95": 8.5
    },
-   "same_build_pbe_dps": 1002.1,
-   "change_alone_pct": 0.0,
+   "same_build_pbe_dps": 996.3,
+   "change_alone_pct": -0.03,
    "best_build_changes": false
   },
   {
@@ -2323,40 +2323,40 @@
     "items": [
      "sorcerers",
      "blackfire",
+     "horizon_focus",
      "liandrys",
-     "ludens",
      "shadowflame",
      "void_staff"
     ],
     "augments": [
-     "back_to_basics",
-     "giant_slayer",
+     "surge_field",
      "en_passant",
-     "forged_by_the_master"
+     "forged_by_the_master",
+     "giant_slayer"
     ],
-    "dps": 953.6,
-    "ci95": 4.7
+    "dps": 917.4,
+    "ci95": 9.8
    },
    "pbe": {
     "items": [
      "sorcerers",
      "blackfire",
+     "horizon_focus",
      "liandrys",
-     "ludens",
      "shadowflame",
      "void_staff"
     ],
     "augments": [
-     "back_to_basics",
-     "giant_slayer",
+     "surge_field",
      "en_passant",
-     "forged_by_the_master"
+     "forged_by_the_master",
+     "giant_slayer"
     ],
-    "dps": 953.8,
-    "ci95": 4.7
+    "dps": 917.5,
+    "ci95": 9.7
    },
-   "same_build_pbe_dps": 953.8,
-   "change_alone_pct": 0.02,
+   "same_build_pbe_dps": 917.5,
+   "change_alone_pct": 0.01,
    "best_build_changes": false
   },
   {
@@ -2707,13 +2707,13 @@
      "void_staff"
     ],
     "augments": [
-     "the_boom_and_the_bass",
+     "surge_field",
      "giant_slayer",
-     "third_times_the_harm",
-     "forged_by_the_master"
+     "the_boom_and_the_bass",
+     "third_times_the_harm"
     ],
-    "dps": 724.3,
-    "ci95": 8.1
+    "dps": 703.0,
+    "ci95": 7.5
    },
    "pbe": {
     "items": [
@@ -2725,15 +2725,15 @@
      "void_staff"
     ],
     "augments": [
-     "the_boom_and_the_bass",
+     "surge_field",
      "giant_slayer",
-     "third_times_the_harm",
-     "forged_by_the_master"
+     "the_boom_and_the_bass",
+     "third_times_the_harm"
     ],
-    "dps": 724.3,
-    "ci95": 8.1
+    "dps": 703.0,
+    "ci95": 7.5
    },
-   "same_build_pbe_dps": 724.3,
+   "same_build_pbe_dps": 703.0,
    "change_alone_pct": 0.0,
    "best_build_changes": false
   },
@@ -2993,41 +2993,41 @@
    "champion": "Heimerdinger",
    "live": {
     "items": [
-     "ionian",
+     "sorcerers",
      "blackfire",
      "liandrys",
-     "rabadons",
+     "lich_bane",
      "shadowflame",
      "void_staff"
     ],
     "augments": [
      "glass_cannon",
-     "skilled_sniper",
-     "weapon_of_destiny",
-     "from_downtown"
+     "surge_field",
+     "forged_by_the_master",
+     "giant_slayer"
     ],
-    "dps": 652.4,
-    "ci95": 7.0
+    "dps": 590.5,
+    "ci95": 8.3
    },
    "pbe": {
     "items": [
-     "ionian",
+     "sorcerers",
      "blackfire",
      "liandrys",
-     "rabadons",
+     "lich_bane",
      "shadowflame",
      "void_staff"
     ],
     "augments": [
      "glass_cannon",
-     "skilled_sniper",
-     "weapon_of_destiny",
-     "from_downtown"
+     "surge_field",
+     "forged_by_the_master",
+     "giant_slayer"
     ],
-    "dps": 652.4,
-    "ci95": 7.0
+    "dps": 590.5,
+    "ci95": 8.3
    },
-   "same_build_pbe_dps": 652.4,
+   "same_build_pbe_dps": 590.5,
    "change_alone_pct": 0.0,
    "best_build_changes": false
   },
@@ -3256,10 +3256,10 @@
      "en_passant",
      "weapon_of_destiny",
      "giant_slayer",
-     "shrink_engine"
+     "surge_field"
     ],
-    "dps": 628.0,
-    "ci95": 6.3
+    "dps": 637.5,
+    "ci95": 7.5
    },
    "pbe": {
     "items": [
@@ -3274,12 +3274,12 @@
      "en_passant",
      "weapon_of_destiny",
      "giant_slayer",
-     "shrink_engine"
+     "surge_field"
     ],
-    "dps": 628.0,
-    "ci95": 6.3
+    "dps": 637.5,
+    "ci95": 7.5
    },
-   "same_build_pbe_dps": 628.0,
+   "same_build_pbe_dps": 637.5,
    "change_alone_pct": 0.0,
    "best_build_changes": false
   },
@@ -3338,12 +3338,12 @@
     ],
     "augments": [
      "glass_cannon",
+     "surge_field",
      "giant_slayer",
-     "bouncing_bees",
      "the_boom_and_the_bass"
     ],
-    "dps": 805.3,
-    "ci95": 11.9
+    "dps": 807.0,
+    "ci95": 10.7
    },
    "pbe": {
     "items": [
@@ -3356,15 +3356,15 @@
     ],
     "augments": [
      "glass_cannon",
+     "surge_field",
      "giant_slayer",
-     "bouncing_bees",
      "the_boom_and_the_bass"
     ],
-    "dps": 805.2,
-    "ci95": 11.9
+    "dps": 807.0,
+    "ci95": 10.7
    },
-   "same_build_pbe_dps": 805.2,
-   "change_alone_pct": -0.01,
+   "same_build_pbe_dps": 807.0,
+   "change_alone_pct": 0.0,
    "best_build_changes": false
   },
   {
@@ -3922,16 +3922,16 @@
      "hubris",
      "profane_hydra",
      "seryldas",
-     "umbral_glaive"
+     "voltaic"
     ],
     "augments": [
-     "ultimate_awakening",
+     "surge_field",
      "archmage",
-     "dashing",
-     "weapon_of_destiny"
+     "giant_slayer",
+     "dashing"
     ],
-    "dps": 854.7,
-    "ci95": 11.9
+    "dps": 851.0,
+    "ci95": 12.3
    },
    "pbe": {
     "items": [
@@ -3940,19 +3940,19 @@
      "hubris",
      "profane_hydra",
      "seryldas",
-     "umbral_glaive"
+     "voltaic"
     ],
     "augments": [
-     "ultimate_awakening",
+     "surge_field",
      "archmage",
-     "dashing",
-     "weapon_of_destiny"
+     "giant_slayer",
+     "dashing"
     ],
-    "dps": 854.6,
-    "ci95": 11.9
+    "dps": 851.1,
+    "ci95": 12.3
    },
-   "same_build_pbe_dps": 854.6,
-   "change_alone_pct": -0.01,
+   "same_build_pbe_dps": 851.1,
+   "change_alone_pct": 0.01,
    "best_build_changes": false
   },
   {
@@ -4088,39 +4088,39 @@
      "sorcerers",
      "blackfire",
      "liandrys",
-     "lich_bane",
      "shadowflame",
+     "stormsurge",
      "void_staff"
     ],
     "augments": [
-     "dashing",
-     "the_boom_and_the_bass",
-     "back_to_basics",
-     "forged_by_the_master"
+     "surge_field",
+     "slime_time",
+     "forged_by_the_master",
+     "en_passant"
     ],
-    "dps": 757.3,
-    "ci95": 10.9
+    "dps": 777.2,
+    "ci95": 9.8
    },
    "pbe": {
     "items": [
      "sorcerers",
      "blackfire",
      "liandrys",
-     "lich_bane",
      "shadowflame",
+     "stormsurge",
      "void_staff"
     ],
     "augments": [
-     "dashing",
-     "the_boom_and_the_bass",
-     "back_to_basics",
-     "forged_by_the_master"
+     "surge_field",
+     "slime_time",
+     "forged_by_the_master",
+     "en_passant"
     ],
-    "dps": 757.4,
-    "ci95": 10.9
+    "dps": 776.9,
+    "ci95": 9.8
    },
-   "same_build_pbe_dps": 757.4,
-   "change_alone_pct": 0.01,
+   "same_build_pbe_dps": 776.9,
+   "change_alone_pct": -0.04,
    "best_build_changes": false
   },
   {
@@ -4430,12 +4430,12 @@
     ],
     "augments": [
      "glass_cannon",
-     "forged_by_the_master",
-     "en_passant",
-     "weapon_of_destiny"
+     "surge_field",
+     "giant_slayer",
+     "forged_by_the_master"
     ],
-    "dps": 649.2,
-    "ci95": 5.4
+    "dps": 632.0,
+    "ci95": 10.8
    },
    "pbe": {
     "items": [
@@ -4448,14 +4448,14 @@
     ],
     "augments": [
      "glass_cannon",
-     "forged_by_the_master",
-     "en_passant",
-     "weapon_of_destiny"
+     "surge_field",
+     "giant_slayer",
+     "forged_by_the_master"
     ],
-    "dps": 649.2,
-    "ci95": 5.4
+    "dps": 632.0,
+    "ci95": 10.8
    },
-   "same_build_pbe_dps": 649.2,
+   "same_build_pbe_dps": 632.0,
    "change_alone_pct": 0.0,
    "best_build_changes": false
   },
@@ -4465,40 +4465,40 @@
     "items": [
      "sorcerers",
      "blackfire",
-     "cryptbloom",
      "liandrys",
      "shadowflame",
-     "stormsurge"
+     "stormsurge",
+     "void_staff"
     ],
     "augments": [
-     "slime_time",
-     "forged_by_the_master",
+     "surge_field",
      "en_passant",
-     "giant_slayer"
+     "forged_by_the_master",
+     "slime_time"
     ],
-    "dps": 730.7,
-    "ci95": 6.5
+    "dps": 710.0,
+    "ci95": 8.3
    },
    "pbe": {
     "items": [
      "sorcerers",
      "blackfire",
-     "cryptbloom",
      "liandrys",
      "shadowflame",
-     "stormsurge"
+     "stormsurge",
+     "void_staff"
     ],
     "augments": [
-     "slime_time",
-     "forged_by_the_master",
+     "surge_field",
      "en_passant",
-     "giant_slayer"
+     "forged_by_the_master",
+     "slime_time"
     ],
-    "dps": 730.6,
-    "ci95": 6.5
+    "dps": 710.0,
+    "ci95": 8.3
    },
-   "same_build_pbe_dps": 730.6,
-   "change_alone_pct": -0.01,
+   "same_build_pbe_dps": 710.0,
+   "change_alone_pct": 0.0,
    "best_build_changes": false
   },
   {
@@ -5229,11 +5229,11 @@
     "augments": [
      "overloaded",
      "giant_slayer",
-     "slime_time",
-     "back_to_basics"
+     "surge_field",
+     "slime_time"
     ],
-    "dps": 498.3,
-    "ci95": 10.3
+    "dps": 496.8,
+    "ci95": 10.4
    },
    "pbe": {
     "items": [
@@ -5247,14 +5247,14 @@
     "augments": [
      "overloaded",
      "giant_slayer",
-     "slime_time",
-     "back_to_basics"
+     "surge_field",
+     "slime_time"
     ],
-    "dps": 498.5,
-    "ci95": 10.3
+    "dps": 496.9,
+    "ci95": 10.4
    },
-   "same_build_pbe_dps": 498.5,
-   "change_alone_pct": 0.04,
+   "same_build_pbe_dps": 496.9,
+   "change_alone_pct": 0.02,
    "best_build_changes": false
   },
   {
@@ -5600,38 +5600,38 @@
      "sorcerers",
      "blackfire",
      "liandrys",
+     "lich_bane",
      "shadowflame",
-     "stormsurge",
      "void_staff"
     ],
     "augments": [
      "slime_time",
      "forged_by_the_master",
-     "rite_of_ascension",
-     "giant_slayer"
+     "surge_field",
+     "en_passant"
     ],
-    "dps": 543.8,
-    "ci95": 6.7
+    "dps": 540.6,
+    "ci95": 8.2
    },
    "pbe": {
     "items": [
      "sorcerers",
      "blackfire",
      "liandrys",
+     "lich_bane",
      "shadowflame",
-     "stormsurge",
      "void_staff"
     ],
     "augments": [
      "slime_time",
      "forged_by_the_master",
-     "rite_of_ascension",
-     "giant_slayer"
+     "surge_field",
+     "en_passant"
     ],
-    "dps": 543.8,
-    "ci95": 6.7
+    "dps": 540.6,
+    "ci95": 8.2
    },
-   "same_build_pbe_dps": 543.8,
+   "same_build_pbe_dps": 540.6,
    "change_alone_pct": 0.0,
    "best_build_changes": false
   },
@@ -5941,34 +5941,34 @@
      "void_staff"
     ],
     "augments": [
-     "eureka",
+     "surge_field",
      "giant_slayer",
-     "ominous_pact",
-     "slime_time"
+     "eureka",
+     "ominous_pact"
     ],
-    "dps": 963.0,
-    "ci95": 8.3
+    "dps": 955.4,
+    "ci95": 9.4
    },
    "pbe": {
     "items": [
      "sorcerers",
      "blackfire",
      "liandrys",
-     "riftmaker",
      "shadowflame",
+     "stormsurge",
      "void_staff"
     ],
     "augments": [
-     "en_passant",
+     "surge_field",
      "giant_slayer",
-     "forged_by_the_master",
-     "slime_time"
+     "slime_time",
+     "forged_by_the_master"
     ],
-    "dps": 927.4,
-    "ci95": 8.9
+    "dps": 884.0,
+    "ci95": 10.1
    },
-   "same_build_pbe_dps": 834.8,
-   "change_alone_pct": -13.31,
+   "same_build_pbe_dps": 800.5,
+   "change_alone_pct": -16.21,
    "best_build_changes": true
   },
   {
@@ -6151,13 +6151,13 @@
      "void_staff"
     ],
     "augments": [
-     "slime_time",
-     "forged_by_the_master",
-     "en_passant",
-     "giant_slayer"
+     "surge_field",
+     "back_to_basics",
+     "giant_slayer",
+     "heavy_is_the_crown"
     ],
-    "dps": 870.6,
-    "ci95": 12.6
+    "dps": 943.2,
+    "ci95": 21.6
    },
    "pbe": {
     "items": [
@@ -6169,16 +6169,16 @@
      "void_staff"
     ],
     "augments": [
-     "slime_time",
-     "forged_by_the_master",
-     "en_passant",
-     "giant_slayer"
+     "surge_field",
+     "back_to_basics",
+     "giant_slayer",
+     "heavy_is_the_crown"
     ],
-    "dps": 870.6,
-    "ci95": 12.6
+    "dps": 943.3,
+    "ci95": 21.6
    },
-   "same_build_pbe_dps": 870.6,
-   "change_alone_pct": 0.0,
+   "same_build_pbe_dps": 943.3,
+   "change_alone_pct": 0.01,
    "best_build_changes": false
   },
   {
@@ -6563,42 +6563,42 @@
    "champion": "Sylas",
    "live": {
     "items": [
-     "ionian",
+     "sorcerers",
      "blackfire",
      "liandrys",
-     "rabadons",
      "shadowflame",
+     "stormsurge",
      "void_staff"
     ],
     "augments": [
      "back_to_basics",
-     "eureka",
-     "ominous_pact",
-     "giant_slayer"
+     "surge_field",
+     "giant_slayer",
+     "slime_time"
     ],
-    "dps": 992.2,
-    "ci95": 7.5
+    "dps": 902.0,
+    "ci95": 8.8
    },
    "pbe": {
     "items": [
-     "ionian",
+     "sorcerers",
      "blackfire",
      "liandrys",
-     "rabadons",
      "shadowflame",
+     "stormsurge",
      "void_staff"
     ],
     "augments": [
      "back_to_basics",
-     "eureka",
-     "ominous_pact",
-     "giant_slayer"
+     "surge_field",
+     "giant_slayer",
+     "slime_time"
     ],
-    "dps": 992.1,
-    "ci95": 7.5
+    "dps": 902.0,
+    "ci95": 8.8
    },
-   "same_build_pbe_dps": 992.1,
-   "change_alone_pct": -0.01,
+   "same_build_pbe_dps": 902.0,
+   "change_alone_pct": 0.0,
    "best_build_changes": false
   },
   {
@@ -6783,11 +6783,11 @@
     "augments": [
      "slime_time",
      "forged_by_the_master",
-     "scopiest_weapons",
-     "the_boom_and_the_bass"
+     "surge_field",
+     "giant_slayer"
     ],
-    "dps": 538.0,
-    "ci95": 7.1
+    "dps": 509.2,
+    "ci95": 8.3
    },
    "pbe": {
     "items": [
@@ -6801,14 +6801,14 @@
     "augments": [
      "slime_time",
      "forged_by_the_master",
-     "scopiest_weapons",
-     "the_boom_and_the_bass"
+     "surge_field",
+     "giant_slayer"
     ],
-    "dps": 538.0,
-    "ci95": 7.1
+    "dps": 509.1,
+    "ci95": 8.3
    },
-   "same_build_pbe_dps": 538.0,
-   "change_alone_pct": 0.0,
+   "same_build_pbe_dps": 509.1,
+   "change_alone_pct": -0.02,
    "best_build_changes": false
   },
   {
@@ -6859,40 +6859,40 @@
     "items": [
      "sorcerers",
      "blackfire",
-     "cryptbloom",
      "liandrys",
      "shadowflame",
-     "stormsurge"
+     "stormsurge",
+     "void_staff"
     ],
     "augments": [
      "slime_time",
-     "forged_by_the_master",
-     "draw_your_sword",
-     "glass_cannon"
+     "surge_field",
+     "glass_cannon",
+     "draw_your_sword"
     ],
-    "dps": 678.0,
-    "ci95": 7.3
+    "dps": 718.4,
+    "ci95": 10.0
    },
    "pbe": {
     "items": [
      "sorcerers",
      "blackfire",
-     "cryptbloom",
      "liandrys",
      "shadowflame",
-     "stormsurge"
+     "stormsurge",
+     "void_staff"
     ],
     "augments": [
      "slime_time",
-     "forged_by_the_master",
-     "draw_your_sword",
-     "glass_cannon"
+     "surge_field",
+     "glass_cannon",
+     "draw_your_sword"
     ],
-    "dps": 678.0,
-    "ci95": 7.3
+    "dps": 718.5,
+    "ci95": 10.0
    },
-   "same_build_pbe_dps": 678.0,
-   "change_alone_pct": 0.0,
+   "same_build_pbe_dps": 718.5,
+   "change_alone_pct": 0.01,
    "best_build_changes": false
   },
   {
@@ -7287,11 +7287,11 @@
     "augments": [
      "glass_cannon",
      "giant_slayer",
-     "forged_by_the_master",
-     "en_passant"
+     "surge_field",
+     "forged_by_the_master"
     ],
-    "dps": 706.0,
-    "ci95": 6.4
+    "dps": 671.2,
+    "ci95": 8.4
    },
    "pbe": {
     "items": [
@@ -7305,13 +7305,13 @@
     "augments": [
      "glass_cannon",
      "giant_slayer",
-     "forged_by_the_master",
-     "en_passant"
+     "surge_field",
+     "forged_by_the_master"
     ],
-    "dps": 706.0,
-    "ci95": 6.4
+    "dps": 671.2,
+    "ci95": 8.4
    },
-   "same_build_pbe_dps": 706.0,
+   "same_build_pbe_dps": 671.2,
    "change_alone_pct": 0.0,
    "best_build_changes": false
   },
@@ -7616,38 +7616,38 @@
      "ionian",
      "axiom_arc",
      "botrk",
-     "collector",
      "manamune",
-     "seryldas"
+     "seryldas",
+     "voltaic"
     ],
     "augments": [
      "the_boom_and_the_bass",
-     "dashing",
-     "dual_wield",
-     "third_times_the_harm"
+     "surge_field",
+     "bouncing_bees",
+     "weapon_of_destiny"
     ],
-    "dps": 951.5,
-    "ci95": 9.3
+    "dps": 861.0,
+    "ci95": 9.8
    },
    "pbe": {
     "items": [
      "ionian",
      "axiom_arc",
      "botrk",
-     "collector",
      "manamune",
-     "seryldas"
+     "seryldas",
+     "voltaic"
     ],
     "augments": [
      "the_boom_and_the_bass",
-     "dashing",
-     "dual_wield",
-     "third_times_the_harm"
+     "surge_field",
+     "bouncing_bees",
+     "weapon_of_destiny"
     ],
-    "dps": 951.5,
-    "ci95": 9.3
+    "dps": 861.0,
+    "ci95": 9.8
    },
-   "same_build_pbe_dps": 951.5,
+   "same_build_pbe_dps": 861.0,
    "change_alone_pct": 0.0,
    "best_build_changes": false
   },
@@ -8288,38 +8288,38 @@
      "ionian",
      "blackfire",
      "liandrys",
-     "rabadons",
+     "ludens",
      "shadowflame",
      "void_staff"
     ],
     "augments": [
      "back_to_basics",
      "glass_cannon",
-     "bread_and_butter",
+     "surge_field",
      "giant_slayer"
     ],
-    "dps": 884.9,
-    "ci95": 9.7
+    "dps": 876.6,
+    "ci95": 7.1
    },
    "pbe": {
     "items": [
      "ionian",
      "blackfire",
      "liandrys",
-     "rabadons",
+     "ludens",
      "shadowflame",
      "void_staff"
     ],
     "augments": [
      "back_to_basics",
      "glass_cannon",
-     "bread_and_butter",
+     "surge_field",
      "giant_slayer"
     ],
-    "dps": 884.9,
-    "ci95": 9.7
+    "dps": 876.6,
+    "ci95": 7.1
    },
-   "same_build_pbe_dps": 884.9,
+   "same_build_pbe_dps": 876.6,
    "change_alone_pct": 0.0,
    "best_build_changes": false
   }
@@ -8815,10 +8815,10 @@
      "items": [
       3158,
       3118,
-      2510,
-      6665,
       4005,
-      4628
+      4628,
+      6696,
+      3137
      ],
      "change_pct": 0.0,
      "change_se": 0.0,
@@ -8840,8 +8840,8 @@
      "change_se": 0.0,
      "change_counts": false,
      "vs_default": {
-      "live": 357.4,
-      "pbe": 357.4,
+      "live": 293.1,
+      "pbe": 293.1,
       "shift": 0.02,
       "shift_se": 0.02,
       "shift_counts": false,
@@ -8865,8 +8865,8 @@
      "change_se": 0.0,
      "change_counts": false,
      "vs_default": {
-      "live": 70.0,
-      "pbe": 70.0,
+      "live": 46.1,
+      "pbe": 46.1,
       "shift": 0.0,
       "shift_se": 0.0,
       "shift_counts": false,
@@ -10268,12 +10268,12 @@
      "items": [
       3111,
       3084,
-      8020,
-      2502,
       3083,
-      3075
+      2502,
+      3075,
+      6664
      ],
-     "change_pct": -0.0,
+     "change_pct": 0.0,
      "change_se": 0.0,
      "change_counts": false
     },
@@ -10293,9 +10293,9 @@
      "change_se": 0.0,
      "change_counts": false,
      "vs_default": {
-      "live": 16.8,
-      "pbe": 16.7,
-      "shift": -0.0,
+      "live": 16.4,
+      "pbe": 16.4,
+      "shift": 0.0,
       "shift_se": 0.0,
       "shift_counts": false,
       "live_winner": "this",
@@ -10318,9 +10318,9 @@
      "change_se": 0.0,
      "change_counts": false,
      "vs_default": {
-      "live": -7.8,
-      "pbe": -7.8,
-      "shift": 0.0,
+      "live": -6.8,
+      "pbe": -6.8,
+      "shift": -0.0,
       "shift_se": 0.0,
       "shift_counts": false,
       "live_winner": "default",
@@ -10343,8 +10343,8 @@
      "change_se": 0.0,
      "change_counts": false,
      "vs_default": {
-      "live": -25.0,
-      "pbe": -25.0,
+      "live": -24.4,
+      "pbe": -24.4,
       "shift": -0.0,
       "shift_se": 0.0,
       "shift_counts": false,
@@ -10353,7 +10353,7 @@
      }
     }
    ],
-   "default_change_pct": -0.0,
+   "default_change_pct": 0.0,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -10424,10 +10424,10 @@
      "items": [
       3006,
       6631,
-      3053,
-      3031,
       3046,
-      3036
+      3031,
+      3036,
+      6333
      ],
      "change_pct": 0.0,
      "change_se": 0.0,
@@ -10449,8 +10449,8 @@
      "change_se": 0.0,
      "change_counts": false,
      "vs_default": {
-      "live": -16.6,
-      "pbe": -16.6,
+      "live": -23.6,
+      "pbe": -23.6,
       "shift": 0.0,
       "shift_se": 0.0,
       "shift_counts": false,
@@ -10474,8 +10474,8 @@
      "change_se": 0.0,
      "change_counts": false,
      "vs_default": {
-      "live": -25.2,
-      "pbe": -25.2,
+      "live": -31.5,
+      "pbe": -31.5,
       "shift": 0.0,
       "shift_se": 0.0,
       "shift_counts": false,
@@ -10499,8 +10499,8 @@
      "change_se": 0.0,
      "change_counts": false,
      "vs_default": {
-      "live": -4.6,
-      "pbe": -4.6,
+      "live": -12.5,
+      "pbe": -12.5,
       "shift": 0.0,
       "shift_se": 0.0,
       "shift_counts": false,
@@ -10524,8 +10524,8 @@
      "change_se": 0.0,
      "change_counts": false,
      "vs_default": {
-      "live": 1576.4,
-      "pbe": 1576.4,
+      "live": 63.8,
+      "pbe": 63.8,
       "shift": 0.0,
       "shift_se": 0.0,
       "shift_counts": false,
@@ -10657,14 +10657,14 @@
      "niche": false,
      "items": [
       3008,
-      6694,
+      3161,
       3004,
       6696,
       2517,
-      3161
+      6333
      ],
-     "change_pct": 0.0,
-     "change_se": 0.0,
+     "change_pct": 0.07,
+     "change_se": 0.07,
      "change_counts": false
     },
     {
@@ -10697,17 +10697,17 @@
      "change_se": 0.01,
      "change_counts": false,
      "vs_default": {
-      "live": -74.0,
-      "pbe": -74.0,
-      "shift": 0.01,
-      "shift_se": 0.01,
+      "live": 4.1,
+      "pbe": 4.1,
+      "shift": -0.0,
+      "shift_se": 0.0,
       "shift_counts": false,
-      "live_winner": "default",
-      "pbe_winner": "default"
+      "live_winner": "this",
+      "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": 0.0,
+   "default_change_pct": 0.07,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -11044,9 +11044,9 @@
       3008,
       126697,
       6676,
-      3142,
-      6696,
-      3036
+      3031,
+      3036,
+      6696
      ],
      "change_pct": 0.0,
      "change_se": 0.0,
@@ -11068,8 +11068,8 @@
      "change_se": 0.0,
      "change_counts": false,
      "vs_default": {
-      "live": -16.0,
-      "pbe": -16.0,
+      "live": -19.0,
+      "pbe": -19.0,
       "shift": 0.0,
       "shift_se": 0.0,
       "shift_counts": false,
@@ -11093,8 +11093,8 @@
      "change_se": 0.0,
      "change_counts": false,
      "vs_default": {
-      "live": 18.1,
-      "pbe": 18.1,
+      "live": 19.7,
+      "pbe": 19.7,
       "shift": 0.0,
       "shift_se": 0.0,
       "shift_counts": false,
@@ -11118,8 +11118,8 @@
      "change_se": 0.0,
      "change_counts": false,
      "vs_default": {
-      "live": 23.2,
-      "pbe": 23.2,
+      "live": 20.8,
+      "pbe": 20.8,
       "shift": 0.0,
       "shift_se": 0.0,
       "shift_counts": false,
@@ -11143,8 +11143,8 @@
      "change_se": 0.0,
      "change_counts": false,
      "vs_default": {
-      "live": -44.8,
-      "pbe": -44.8,
+      "live": -46.8,
+      "pbe": -46.8,
       "shift": 0.0,
       "shift_se": 0.0,
       "shift_counts": false,
@@ -11992,7 +11992,7 @@
      "items": [
       3008,
       3153,
-      3046,
+      6672,
       3124,
       3302,
       3085
@@ -12017,8 +12017,8 @@
      "change_se": 0.0,
      "change_counts": false,
      "vs_default": {
-      "live": 10.7,
-      "pbe": 10.7,
+      "live": 9.3,
+      "pbe": 9.3,
       "shift": 0.0,
       "shift_se": 0.0,
       "shift_counts": false,
@@ -12263,13 +12263,13 @@
      "items": [
       3008,
       3032,
-      3046,
-      3036,
       3031,
-      6676
+      3036,
+      6676,
+      6696
      ],
-     "change_pct": -0.0,
-     "change_se": 0.0,
+     "change_pct": 0.01,
+     "change_se": 0.01,
      "change_counts": false
     },
     {
@@ -12288,9 +12288,9 @@
      "change_se": 0.01,
      "change_counts": false,
      "vs_default": {
-      "live": -44.2,
-      "pbe": -44.2,
-      "shift": -0.01,
+      "live": -48.0,
+      "pbe": -48.0,
+      "shift": -0.02,
       "shift_se": 0.01,
       "shift_counts": false,
       "live_winner": "default",
@@ -12298,7 +12298,7 @@
      }
     }
    ],
-   "default_change_pct": -0.0,
+   "default_change_pct": 0.01,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -13186,10 +13186,10 @@
      "items": [
       3047,
       3084,
-      8020,
-      2502,
       3083,
-      3075
+      2502,
+      3075,
+      6665
      ],
      "change_pct": 0.0,
      "change_se": 0.0,
@@ -13211,9 +13211,9 @@
      "change_se": 0.0,
      "change_counts": false,
      "vs_default": {
-      "live": 20.4,
-      "pbe": 20.4,
-      "shift": -0.0,
+      "live": 20.1,
+      "pbe": 20.1,
+      "shift": 0.0,
       "shift_se": 0.0,
       "shift_counts": false,
       "live_winner": "this",
@@ -13236,9 +13236,9 @@
      "change_se": 0.0,
      "change_counts": false,
      "vs_default": {
-      "live": -26.3,
-      "pbe": -26.3,
-      "shift": -0.0,
+      "live": -24.9,
+      "pbe": -24.9,
+      "shift": 0.0,
       "shift_se": 0.0,
       "shift_counts": false,
       "live_winner": "default",
@@ -13427,12 +13427,12 @@
       3020,
       4646,
       4633,
-      4629,
       3089,
-      4645
+      4645,
+      3135
      ],
-     "change_pct": -0.02,
-     "change_se": 0.02,
+     "change_pct": 0.01,
+     "change_se": 0.01,
      "change_counts": false
     },
     {
@@ -13451,17 +13451,17 @@
      "change_se": 0.02,
      "change_counts": false,
      "vs_default": {
-      "live": 44.1,
-      "pbe": 44.0,
-      "shift": -0.04,
-      "shift_se": 0.04,
+      "live": 59.7,
+      "pbe": 59.6,
+      "shift": -0.12,
+      "shift_se": 0.12,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": -0.02,
+   "default_change_pct": 0.01,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -13494,9 +13494,9 @@
      "niche": true,
      "items": [
       3111,
-      3073,
       3142,
       6696,
+      3073,
       6631,
       6333
      ],
@@ -13820,16 +13820,16 @@
       3158,
       126697,
       6696,
-      3179,
+      6699,
       3814,
       6676
      ],
-     "change_pct": 0.01,
-     "change_se": 0.01,
+     "change_pct": 0.0,
+     "change_se": 0.0,
      "change_counts": false
     }
    ],
-   "default_change_pct": 0.01,
+   "default_change_pct": 0.0,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -14164,11 +14164,11 @@
      "niche": false,
      "items": [
       3047,
-      6620,
+      3118,
       4005,
       2526,
-      3118,
-      2065
+      2065,
+      3107
      ],
      "change_pct": 0.0,
      "change_se": 0.0,
@@ -14190,8 +14190,8 @@
      "change_se": 0.01,
      "change_counts": false,
      "vs_default": {
-      "live": -48.6,
-      "pbe": -48.6,
+      "live": -48.1,
+      "pbe": -48.1,
       "shift": -0.01,
       "shift_se": 0.01,
       "shift_counts": false,
@@ -14321,10 +14321,10 @@
      "items": [
       3008,
       126697,
-      3032,
-      3142,
+      6676,
       3031,
-      3036
+      3036,
+      6699
      ],
      "change_pct": 0.0,
      "change_se": 0.0,
@@ -14346,8 +14346,8 @@
      "change_se": 0.01,
      "change_counts": false,
      "vs_default": {
-      "live": 53.9,
-      "pbe": 53.9,
+      "live": 59.2,
+      "pbe": 59.1,
       "shift": -0.03,
       "shift_se": 0.03,
       "shift_counts": false,
@@ -14371,8 +14371,8 @@
      "change_se": 0.0,
      "change_counts": false,
      "vs_default": {
-      "live": -52.7,
-      "pbe": -52.7,
+      "live": -49.6,
+      "pbe": -49.6,
       "shift": 0.0,
       "shift_se": 0.0,
       "shift_counts": false,
@@ -14505,11 +14505,11 @@
      "niche": false,
      "items": [
       3008,
-      3032,
+      6676,
       3031,
       3036,
-      6676,
-      3072
+      3072,
+      6333
      ],
      "change_pct": 0.0,
      "change_se": 0.0,
@@ -14531,8 +14531,8 @@
      "change_se": 0.0,
      "change_counts": false,
      "vs_default": {
-      "live": -9.1,
-      "pbe": -9.1,
+      "live": -9.8,
+      "pbe": -9.8,
       "shift": 0.0,
       "shift_se": 0.0,
       "shift_counts": false,
@@ -14821,10 +14821,10 @@
      "items": [
       3008,
       126697,
-      3046,
+      6676,
       3031,
       3036,
-      6676
+      6699
      ],
      "change_pct": 0.0,
      "change_se": 0.0,
@@ -14846,8 +14846,8 @@
      "change_se": 0.0,
      "change_counts": false,
      "vs_default": {
-      "live": -15.2,
-      "pbe": -15.2,
+      "live": -4.2,
+      "pbe": -4.2,
       "shift": 0.0,
       "shift_se": 0.0,
       "shift_counts": false,
@@ -14871,8 +14871,8 @@
      "change_se": 0.0,
      "change_counts": false,
      "vs_default": {
-      "live": -25.6,
-      "pbe": -25.6,
+      "live": -16.0,
+      "pbe": -16.0,
       "shift": 0.0,
       "shift_se": 0.0,
       "shift_counts": false,
@@ -15800,10 +15800,10 @@
      "items": [
       3047,
       3084,
-      8020,
-      2502,
       3083,
-      6665
+      2502,
+      6665,
+      3075
      ],
      "change_pct": -0.01,
      "change_se": 0.01,
@@ -15825,8 +15825,8 @@
      "change_se": 0.0,
      "change_counts": false,
      "vs_default": {
-      "live": 61.5,
-      "pbe": 61.5,
+      "live": 64.4,
+      "pbe": 64.4,
       "shift": -0.0,
       "shift_se": 0.0,
       "shift_counts": false,
@@ -15850,10 +15850,10 @@
      "change_se": 0.01,
      "change_counts": false,
      "vs_default": {
-      "live": -24.9,
-      "pbe": -24.9,
-      "shift": 0.01,
-      "shift_se": 0.01,
+      "live": -23.0,
+      "pbe": -23.0,
+      "shift": -0.0,
+      "shift_se": 0.0,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
@@ -15875,10 +15875,10 @@
      "change_se": 0.01,
      "change_counts": false,
      "vs_default": {
-      "live": -30.5,
-      "pbe": -30.5,
-      "shift": -0.0,
-      "shift_se": 0.0,
+      "live": -29.3,
+      "pbe": -29.3,
+      "shift": -0.01,
+      "shift_se": 0.01,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
@@ -16240,10 +16240,10 @@
      "items": [
       3008,
       6676,
-      3073,
+      3085,
       3031,
       3153,
-      3085
+      3036
      ],
      "change_pct": 0.0,
      "change_se": 0.0,
@@ -16265,8 +16265,8 @@
      "change_se": 0.0,
      "change_counts": false,
      "vs_default": {
-      "live": -59.3,
-      "pbe": -59.3,
+      "live": -69.0,
+      "pbe": -69.0,
       "shift": 0.0,
       "shift_se": 0.0,
       "shift_counts": false,
@@ -16290,8 +16290,8 @@
      "change_se": 0.0,
      "change_counts": false,
      "vs_default": {
-      "live": -47.7,
-      "pbe": -47.7,
+      "live": -60.1,
+      "pbe": -60.1,
       "shift": 0.0,
       "shift_se": 0.0,
       "shift_counts": false,
@@ -16758,41 +16758,41 @@
    "augment": null,
    "builds": [
     {
-     "style": "crit",
+     "style": "lethality",
      "default": true,
      "niche": false,
      "items": [
       3008,
       126697,
-      3032,
-      3036,
       6676,
-      6333
+      3036,
+      6333,
+      3031
      ],
-     "change_pct": 0.15,
-     "change_se": 0.16,
+     "change_pct": -0.23,
+     "change_se": 0.21,
      "change_counts": false
     },
     {
-     "style": "lethality",
+     "style": "crit",
      "default": false,
      "niche": false,
      "items": [
       3111,
-      126697,
       6676,
       6333,
-      6692,
-      2517
+      3036,
+      3031,
+      3508
      ],
-     "change_pct": 0.02,
+     "change_pct": -0.01,
      "change_se": 0.03,
      "change_counts": false,
      "vs_default": {
-      "live": -28.8,
-      "pbe": -28.9,
-      "shift": -0.09,
-      "shift_se": 0.09,
+      "live": -4.6,
+      "pbe": -4.4,
+      "shift": 0.2,
+      "shift_se": 0.22,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
@@ -16814,10 +16814,10 @@
      "change_se": 0.03,
      "change_counts": false,
      "vs_default": {
-      "live": -34.5,
-      "pbe": -34.6,
-      "shift": -0.1,
-      "shift_se": 0.09,
+      "live": -28.4,
+      "pbe": -28.2,
+      "shift": 0.16,
+      "shift_se": 0.17,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
@@ -16839,10 +16839,10 @@
      "change_se": 0.11,
      "change_counts": false,
      "vs_default": {
-      "live": -18.6,
-      "pbe": -18.6,
-      "shift": -0.03,
-      "shift_se": 0.04,
+      "live": -10.9,
+      "pbe": -10.6,
+      "shift": 0.3,
+      "shift_se": 0.29,
       "shift_counts": false,
       "live_winner": "default",
       "pbe_winner": "default"
@@ -16864,17 +16864,17 @@
      "change_se": 0.05,
      "change_counts": false,
      "vs_default": {
-      "live": 35.4,
-      "pbe": 35.2,
-      "shift": -0.16,
-      "shift_se": 0.18,
+      "live": 38.1,
+      "pbe": 38.2,
+      "shift": 0.13,
+      "shift_se": 0.09,
       "shift_counts": false,
       "live_winner": "this",
       "pbe_winner": "this"
      }
     }
    ],
-   "default_change_pct": 0.15,
+   "default_change_pct": -0.23,
    "moves": false,
    "overtakes_default": [],
    "falls_behind_default": []
@@ -17631,10 +17631,10 @@
      "items": [
       3111,
       3084,
-      8020,
+      3083,
       3065,
       2502,
-      3083
+      3075
      ],
      "change_pct": 0.0,
      "change_se": 0.0,
@@ -17646,9 +17646,9 @@
      "niche": true,
      "items": [
       3111,
+      3084,
       3109,
       3050,
-      3084,
       2502,
       3065
      ],
@@ -17656,8 +17656,8 @@
      "change_se": 0.0,
      "change_counts": false,
      "vs_default": {
-      "live": 22.2,
-      "pbe": 22.2,
+      "live": 15.0,
+      "pbe": 15.0,
       "shift": 0.0,
       "shift_se": 0.0,
       "shift_counts": false,
