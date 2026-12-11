@@ -1204,11 +1204,14 @@
       const draw = typeof /** @type {any} */ (a).draw === "number" ? /** @type {any} */ (a).draw : 0;
       const parts = [];
       // the champion's own part: the whole score less the pairs, combo odds and draw (thin(): no real games = projected)
-      const base = (typeof a.score === "number" ? a.score : 0) - (a.potential ?? 0) - held - draw;
+      // styleAugShift: what your planned build style adds or takes from this augment (simulator, Projected)
+      const styled = typeof /** @type {any} */ (a).styled === "number" ? /** @type {any} */ (a).styled : 0;
+      const base = (typeof a.score === "number" ? a.score : 0) - (a.potential ?? 0) - held - draw - styled;
       const projected = thin(a.id)?.[0] === "Projected";
       if (typeof a.score === "number" && Math.abs(base) >= 0.1) parts.push({ v: Math.abs(base), t: `${base > 0 ? "+" : ""}${base.toFixed(1)} pts on ${champName} (${projected ? "projected" : "real games"})` });
       if (held >= 0.3 && a.mate !== null) parts.push({ v: held, t: `+${held.toFixed(1)} pts with ${name(a.mate)}` });
       if (a.potential >= 0.3 && a.combo !== null) parts.push({ v: a.potential, t: `+${a.potential.toFixed(1)} if ${name(a.combo)} comes later` });
+      if (Math.abs(styled) >= 0.3 && planStyle) parts.push({ v: Math.abs(styled), t: `${styled > 0 ? "+" : ""}${styled.toFixed(1)} on your ${planStyle} build (projected)` });
       if (Math.abs(draw) >= 0.3) parts.push({ v: Math.abs(draw), t: `${draw > 0 ? "+" : ""}${draw.toFixed(1)} for what's left to draw` });
       return parts.sort((x, y) => y.v - x.v).slice(0, 2).map((x) => x.t).join(" · ");
     };
