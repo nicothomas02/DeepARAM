@@ -35,6 +35,12 @@ describe("fill", () => {
     expect(fillSpells("aatrox", 0.5)).toEqual([]);
   });
 
+  // Patch day (Nico 2026-12-11, 16.24): the app's champion select showed no spells while the file was AramHex's
+  // last patch. The carried patch's table stands until AramHex publishes the new one.
+  it.skipIf(!on)("every champion has spell pairs, also while the last patch's table is carried", () => {
+    for (const alias of ["Aatrox", "Ahri", "Yasuo"]) expect(fillSpells(alias, 0.5).length).toBeGreaterThan(0);
+  });
+
   it.each([1, 3, 4, 6, 7, 13, 14, 21, 32])("Mayhem spell %i has a name and a shipped icon", (id) => {
     const s = spell(id);
     expect(s?.name).toBeTruthy();

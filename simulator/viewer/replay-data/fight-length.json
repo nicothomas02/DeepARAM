@@ -465,10 +465,10 @@
    "champion": "Sion",
    "name": "Sion",
    "role": "tank",
-   "dps_short": 697.4,
-   "dps_long": 533.3,
-   "ratio": 0.765,
-   "edge": 0.058
+   "dps_short": 694.9,
+   "dps_long": 530.9,
+   "ratio": 0.764,
+   "edge": 0.057
   },
   {
    "champion": "Azir",
@@ -1146,6 +1146,15 @@
    "edge": -0.055
   },
   {
+   "champion": "Nasus",
+   "name": "Nasus",
+   "role": "fighter",
+   "dps_short": 909.0,
+   "dps_long": 619.9,
+   "ratio": 0.682,
+   "edge": -0.057
+  },
+  {
    "champion": "Nocturne",
    "name": "Nocturne",
    "role": "fighter",
@@ -1252,15 +1261,6 @@
    "dps_long": 435.1,
    "ratio": 0.67,
    "edge": -0.073
-  },
-  {
-   "champion": "Nasus",
-   "name": "Nasus",
-   "role": "fighter",
-   "dps_short": 964.8,
-   "dps_long": 645.8,
-   "ratio": 0.669,
-   "edge": -0.075
   },
   {
    "champion": "Elise",

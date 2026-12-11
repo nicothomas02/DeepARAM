@@ -490,5 +490,7 @@
  "New augment: no games with it on this champion yet, so its DeepScore is projected.": "Yeni güçlendirme: bu şampiyonla henüz oyunu yok, bu yüzden DeepScore'u tahminidir.",
  "New augment: no games with it on this champion yet, and no projection.": "Yeni güçlendirme: bu şampiyonla henüz oyunu yok ve tahmini de yok.",
  "Relies on both augments": "İki güçlendirmeye de dayanır",
- "Relies on one of these augments": "Bu güçlendirmelerden birine dayanır"
+ "Relies on one of these augments": "Bu güçlendirmelerden birine dayanır",
+ "Item options by slot": "Sıraya göre eşya seçenekleri",
+ "Few games: the buying order comes from {n} buys of this slot.": "Az oyun: satın alma sırası bu sıradaki {n} satın almadan geliyor."
 }

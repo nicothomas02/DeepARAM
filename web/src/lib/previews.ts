@@ -3,6 +3,7 @@ import { augmentPages } from "./augments";
 import { SHOW_AUGMENT_WIN_RATES } from "./augment-policy";
 import { liveTiers } from "./highlights";
 import { itemPages } from "./item-pages";
+import { readRepoJson } from "./repo-data";
 import descriptions from "@/data/descriptions.json";
 import augmentNames from "@/data/augment-names.json";
 
@@ -31,6 +32,17 @@ export type Preview = {
 
 export function previews(): Record<string, Preview> {
   const out: Record<string, Preview> = {};
+  // Some augments have no official description in the client's game data (new ones such as From Downtown or Lich
+  // Brain): their card falls back to the English rules text of the mode's augment list (data/wiki), so every augment
+  // icon still says what it does (Nico 2026-12-10: "make sure augments can be viewed on hover").
+  const rules = new Map(Object.entries(readRepoJson<Record<string, string>>("data/wiki/mayhem_augments.json") ?? {}).map(([k, v]) => [k.toLowerCase(), v]));
+  // That text is the full rules, so the card keeps its first sentences (up to about 480 characters).
+  const short = (t?: string) => {
+    if (!t || t.length <= 480) return t;
+    const end = t.slice(0, 480).search(/[.!?](?=\s)(?!.*[.!?]\s)/);
+    return end > 200 ? t.slice(0, end + 1) : `${t.slice(0, 480).replace(/\s+\S*$/, "")}…`;
+  };
+  const augDesc = (id: string, name: string) => DESC.augments[id] ?? (name ? short(rules.get(name.toLowerCase())) : undefined);
   for (const c of liveTiers()) {
     out[`/champions/${c.id}`] = { kind: "champion", name: c.name, icon: `/icons/champions/${c.id}.webp`, tier: c.tier, winRate: c.winRate, pickRate: c.pickRate };
   }
@@ -47,12 +59,13 @@ export function previews(): Record<string, Preview> {
       // Most picked by, not "best on" (that ranks by win rate boost, owner view only, lib/owner-view.ts).
       lines: a.pickers.length ? [`Picked most by ${a.pickers.slice(0, 3).map((b) => b.name).join(", ")}`] : [],
       id: String(a.id),
-      desc: DESC.augments[String(a.id)],
+      desc: augDesc(String(a.id), a.name),
     };
   }
   // Augments with a description but no page of their own (too few games): their icon still shows name and description.
-  for (const [id, desc] of Object.entries(DESC.augments)) {
-    if (seen.has(id) || !AUG_NAMES[id]) continue;
+  for (const id of Object.keys(AUG_NAMES)) {
+    const desc = augDesc(id, AUG_NAMES[id]);
+    if (seen.has(id) || !desc) continue;
     out[`icon:/icons/augments/${id}.webp`] = { kind: "augment", name: AUG_NAMES[id], icon: `/icons/augments/${id}.webp`, id, desc };
   }
   for (const i of itemPages()) {

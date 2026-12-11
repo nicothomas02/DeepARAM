@@ -318,5 +318,10 @@
  "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "Kapalı: bir takım ace yemeden önce geri çekilebilir. Aksi halde o takım ace yiyene kadar savaşır.",
  "vs {n} champions": "{n} şampiyona karşı",
  "Show all": "Tümünü göster",
- "Show less": "Daha az göster"
+ "Show less": "Daha az göster",
+ "1: the true 5v5 fight has Mayhem's lane minion waves in it (they block skillshots, give life steal and kills); 0: no minions": "1: gerçek 5v5 dövüşte Mayhem'in minyon dalgaları vardır (beceri atışlarını engeller, can çalma ve öldürme verir); 0: minyon yok",
+ "5v5 minion waves: the share of each wave still standing when the fight starts is drawn between this and 1": "5v5 minyon dalgaları: dövüş başında ayakta kalan her dalganın payı bu değer ile 1 arasında seçilir",
+ "5v5 minion waves: a champion hits a minion in reach only while its champion target is this far past its attack reach": "5v5 minyon dalgaları: şampiyon menzildeki minyona yalnızca şampiyon hedefi saldırı menzilinin bu kadar ötesindeyken vurur",
+ "5v5 minion waves: 1 lets a dash refunded on a kill (Irelia's Q) take a minion it kills while its target is already in reach": "5v5 minyon dalgaları: 1, öldürünce iade edilen atılmanın (Irelia Q) hedef zaten menzildeyken öldürdüğü bir minyonu almasına izin verir",
+ "1: kill stacks (Nasus Q, Sion's Health) at the fight's game minute from the minions each champion kills a minute in real games; 0: the level-based estimate": "1: öldürme yükleri (Nasus Q, Sion'un Canı) dövüşün oyun dakikasında, her şampiyonun gerçek oyunlarda dakikada öldürdüğü minyonlardan; 0: seviyeye göre tahmin"
 }

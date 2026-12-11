@@ -1,5 +1,5 @@
-# Each champion's most-played real build in the simulator's item and augment names: the first full build
-# with at least four items the simulator models, else the most-picked boots, core and other items; plus the
+# Each champion's most-played real build in the simulator's item and augment names: the full build (at least four
+# items the simulator models) whose items players pick most, else the most-picked boots, core and other items; plus the
 # four most-picked augments it models. Shared by tools/accuracy.py, tools/sensitivity.py and tools/validation.py.
 import json, os
 
@@ -18,10 +18,22 @@ def real_build(c, by_id, aug_by_id, root=R):
     f = f"{root}/data/cn/builds/{c['champion_id']}.json"
     if not os.path.exists(f): return None
     b = json.load(open(f))
-    picks = []
-    for fb in b["items"].get("full_builds", []):
-        ks = [by_id[i] for i in fb["items"] if i in by_id]
-        if len(ks) >= 4: picks = ks; break
+    # Full builds are split over thousands of orders and variants, so each has a percent or two of games and the top
+    # few are often within noise of each other (on 16.24 Ryze's first two tied at 1.28%: the first had Warmog's and
+    # Heartsteel and no Archangel's, an item in 92% of his games). Among the full builds played at least half as often
+    # as the top one, the one whose items players pick most (each item's own pick rate, summed) is the one most games
+    # look like; a clear favourite (Maokai's tank build, 3.6% against 1.5%) stays.
+    rate = {}
+    for grp in ("boots", "core", "other"):
+        for e in b["items"].get(grp, []):
+            if len(e["items"]) == 1: rate.setdefault(e["items"][0], e.get("pick_rate") or 0)
+    full = [([i for i in fb["items"] if i in by_id], fb.get("pick_rate") or 0) for fb in b["items"].get("full_builds", [])]
+    full = [(ids, pr) for ids, pr in full if len(ids) >= 4]
+    top = max((pr for _, pr in full), default=0)
+    picks, best = [], -1.0
+    for ids, pr in full:
+        score = sum(rate.get(i, 0) for i in ids)
+        if pr >= 0.5 * top and score > best + 1e-9: picks, best = [by_id[i] for i in ids], score
     if not picks:
         for grp in ("boots", "core", "other"):
             for e in b["items"].get(grp, []):

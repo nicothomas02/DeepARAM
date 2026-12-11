@@ -490,5 +490,7 @@
  "New augment: no games with it on this champion yet, so its DeepScore is projected.": "Augment nou: încă nu există meciuri cu el pe acest campion, deci DeepScore-ul său este estimat.",
  "New augment: no games with it on this champion yet, and no projection.": "Augment nou: încă nu există meciuri cu el pe acest campion și nicio estimare.",
  "Relies on both augments": "Depinde de ambele augmentări",
- "Relies on one of these augments": "Depinde de una dintre aceste augmentări"
+ "Relies on one of these augments": "Depinde de una dintre aceste augmentări",
+ "Item options by slot": "Opțiuni de obiecte după poziție",
+ "Few games: the buying order comes from {n} buys of this slot.": "Puține meciuri: ordinea de cumpărare vine din {n} cumpărări pe această poziție."
 }

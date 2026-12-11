@@ -10,6 +10,8 @@ import { useDescription, useNames } from "@/components/I18n";
 // live-patch numbers. Mouse and trackpad only; the data loads on the first hover.
 // Hovering any item or augment icon, link or not, shows its card with the official description (Nico 2026-11-25),
 // matched by the icon's address (lib/previews.ts "icon:<src>"); the icon's own title tooltip is held back meanwhile.
+// On touch screens, an item or augment icon inside [data-tap-preview] (the Simulator leaderboards' builds) shows the
+// same card on a first tap, and a second tap on it opens its page (Nico 2026-12-10: augments "viewed on hover").
 
 const SELECTOR = 'a[href^="/champions/"], a[href^="/augments/"], a[href^="/items/"]';
 const DELAY = 350;
@@ -36,6 +38,36 @@ export default function HoverPreview() {
   const pathname = usePathname();
 
   useEffect(() => setShown(null), [pathname]);
+
+  useEffect(() => {
+    if (matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let tapped: Element | null = null;
+    const hide = () => {
+      tapped = null;
+      setShown(null);
+    };
+    const tap = (e: MouseEvent) => {
+      const t = e.target as Element;
+      const img = t.tagName === "IMG" && t.closest("[data-tap-preview]") ? t : null;
+      if (!img || img === tapped) return hide(); // a second tap on the same icon opens its page, if it has one
+      const key = `icon:${img.getAttribute("src")}`;
+      e.preventDefault();
+      tapped = img;
+      load().then((all) => {
+        const p = all[key] ?? all[decodeURI(key)];
+        if (!p || tapped !== img) return;
+        const r = img.getBoundingClientRect();
+        const above = r.bottom + 180 > innerHeight && r.top > 200;
+        setShown({ p, x: Math.min(Math.max(12, r.left), innerWidth - 292), y: above ? r.top - 8 : r.bottom + 8, above });
+      });
+    };
+    addEventListener("click", tap, { capture: true });
+    addEventListener("scroll", hide, { passive: true, capture: true });
+    return () => {
+      removeEventListener("click", tap, { capture: true });
+      removeEventListener("scroll", hide, { capture: true });
+    };
+  }, []);
 
   useEffect(() => {
     if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;

@@ -318,5 +318,10 @@
  "Off: a team may back off before it's aced. Otherwise that team fights on until it's aced.": "ปิด: ทีมอาจถอยก่อนถูกเอซ มิฉะนั้นทีมนั้นจะสู้ต่อจนกว่าจะถูกเอซ",
  "vs {n} champions": "เจอแชมเปี้ยน {n} ตัว",
  "Show all": "แสดงทั้งหมด",
- "Show less": "แสดงน้อยลง"
+ "Show less": "แสดงน้อยลง",
+ "1: the true 5v5 fight has Mayhem's lane minion waves in it (they block skillshots, give life steal and kills); 0: no minions": "1: การต่อสู้ 5v5 จริงมีคลื่นมินเนียนของ Mayhem (บล็อกสกิลช็อต ให้ดูดเลือดและการฆ่า); 0: ไม่มีมินเนียน",
+ "5v5 minion waves: the share of each wave still standing when the fight starts is drawn between this and 1": "คลื่นมินเนียน 5v5: สัดส่วนของแต่ละคลื่นที่ยังอยู่ตอนเริ่มต่อสู้จะสุ่มระหว่างค่านี้กับ 1",
+ "5v5 minion waves: a champion hits a minion in reach only while its champion target is this far past its attack reach": "คลื่นมินเนียน 5v5: แชมเปียนจะตีมินเนียนในระยะก็ต่อเมื่อเป้าหมายแชมเปียนอยู่เลยระยะโจมตีไปเท่านี้",
+ "5v5 minion waves: 1 lets a dash refunded on a kill (Irelia's Q) take a minion it kills while its target is already in reach": "คลื่นมินเนียน 5v5: 1 ให้การพุ่งที่คืนคูลดาวน์เมื่อฆ่า (Q ของ Irelia) เลือกมินเนียนที่ฆ่าได้แม้เป้าหมายอยู่ในระยะแล้ว",
+ "1: kill stacks (Nasus Q, Sion's Health) at the fight's game minute from the minions each champion kills a minute in real games; 0: the level-based estimate": "1: สแต็กจากการฆ่า (Q ของ Nasus, พลังชีวิตของ Sion) ตามนาทีของเกมที่ต่อสู้ จากมินเนียนที่แต่ละแชมเปียนฆ่าต่อนาทีในเกมจริง; 0: ค่าประมาณตามเลเวล"
 }
