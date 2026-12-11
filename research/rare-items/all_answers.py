@@ -20,6 +20,10 @@ import calibration as cal
 dd = json.load(open(sorted(glob.glob(os.path.join(R, 'web/public/assets/dd/*/data/en_US/item.json')))[-1]))['data']
 DDC = json.load(open(sorted(glob.glob(os.path.join(R, 'web/public/assets/dd/*/data/en_US/champion.json')))[-1]))['data']
 TAG = {v['key']: v['tags'][0] for v in DDC.values()}
+# Nico 2026-12-11: buyers pooled by their champion's measured style (circumstances.py writes champion-styles.json beside
+# item-circumstances.json), not Riot's first tag; the tag only where no style file exists
+_SF = os.path.join(os.path.dirname(os.path.abspath(CIRCF)), 'champion-styles.json')
+if os.path.exists(_SF): TAG = json.load(open(_SF))
 name = lambda i: dd.get(str(i), {}).get('name', str(i))
 legend = lambda i: dd.get(str(i), {}).get('gold', {}).get('total', 0) >= 2000 and 'Boots' not in dd.get(str(i), {}).get('tags', [])
 def dmg(i):
