@@ -296,6 +296,17 @@ def test_katarina_death_lotus_daggers_apply_on_hit(run_sim):
     assert items_share("berserkers,nashors,rageblade,wits_end,riftmaker,botrk") > 0.5
 
 
+def test_katarina_tripleshot_q_drops_a_dagger_per_target(run_sim):
+    """Each extra Bouncing Blade from Tripleshot drops its own dagger behind the enemy it hit (Nico in game 2026-12-11:
+    Tripleshot Q lands 3 daggers), so more of her damage comes from picking daggers up (Voracity's slash)."""
+    def passive_share(augs):
+        s = json.loads(run_sim("mayhem_sim", ["--champ", "Katarina", "--items", "nashors,riftmaker,lich_bane", "--augs", augs,
+                                              "--trials", 200, "--seed", 7, "--set", "level=14,team_size=3", "--json"],
+                               check=True).stdout)["builds"][0]["summary"]
+        return s["share_by_source"]["Passive"]
+    assert passive_share("tripleshot") > passive_share("") + 0.005
+
+
 def test_bees_launches_on_ability_hits_only():
     """BEES!!! launches from an ability hit, never an attack (game text "your next Ability hit"; Nico in game 2026-12-05:
     "Attacks don't proc bees")."""
