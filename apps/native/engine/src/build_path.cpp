@@ -1210,7 +1210,7 @@ Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::stri
   Val votes = Val::obj(), because = Val::obj();
   auto add_vote = [&](const std::string& st, double n) { votes.set(st, js::coalesce(votes.get(st), Val(0)).num() + n); };
   // nicheIntent (TS pickBuild): a trigger switches alone only as a type converter or when most holders switch type;
-  // otherwise a second trigger of that style, or an owned item of its core the main build doesn't list.
+  // otherwise a second trigger of that style, or an owned item of its core or later list the main build doesn't list.
   NumSet mainItems;
   if (styles.size() > 0) {
     const Val s0 = styles.get(0);
@@ -1243,8 +1243,10 @@ Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::stri
     if (n >= 2) return true;
     Val found;
     for (const auto& row : styles.items()) if (js::to_string(row.get(0)) == st) { found = row; break; }
-    for (const auto& i : found.get(3).items())
-      if (!mainItems.has(owned_id(i.num())) && owned.has(owned_id(i.num())) && !pulled(owned_id(i.num()))) return true;
+    // its core or its later items (TS: [...f[3], ...f[4]])
+    for (int col : {3, 4})
+      for (const auto& i : found.get(col).items())
+        if (!mainItems.has(owned_id(i.num())) && owned.has(owned_id(i.num())) && !pulled(owned_id(i.num()))) return true;
     return false;
   };
   for (double id : taken) {
