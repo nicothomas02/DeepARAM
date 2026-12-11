@@ -712,6 +712,7 @@ const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
         {"minion_attack_gap", "5v5 minion waves: a champion hits a minion in reach only while its champion target is this far past its attack reach"},
         {"stacks_from_cs", "1: kill stacks (Nasus Q, Sion's Health) at the fight's game minute from the minions each champion kills a minute in real games; 0: the level-based estimate"},
         {"minion_hop_in_reach", "5v5 minion waves: 1 lets a dash refunded on a kill (Irelia's Q) take a minion it kills while its target is already in reach"},
+        {"poke_mean", "outside the 5v5: each enemy that steps in alone opens with a poke phase of this many seconds on average (both hold at poke range, no ultimates); 0: off"},
         {"realistic", "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands"},
     };
     return keys;
@@ -720,7 +721,7 @@ const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
 static bool isModelKey(const std::string& k) {
     return k == "dodge_chance" || k == "reaction_time" || k == "aim_lead" || k == "combo_order" || k == "realistic" ||
            k == "stasis_hp" || k == "stasis_react" || k == "team5_minions" || k == "minion_fill_lo" || k == "minion_attack_gap" ||
-           k == "minion_hop_in_reach" || k == "stacks_from_cs";
+           k == "minion_hop_in_reach" || k == "stacks_from_cs" || k == "poke_mean";
 }
 
 Library Library::load(const std::string& rulesPath, const Settings& settings, const std::string& gameDir) {
@@ -809,6 +810,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.team5PokeMean = std::clamp(m["team5_poke_mean"].asNumber(lib.rules.team5PokeMean), 0.0, 60.0);
     lib.rules.team5PokeRange = std::clamp(m["team5_poke_range"].asNumber(lib.rules.team5PokeRange), 300.0, 2500.0);
     lib.rules.team5PokeHp = std::clamp(m["team5_poke_hp"].asNumber(lib.rules.team5PokeHp), 0.0, 1.0);
+    lib.rules.soloPokeMean = std::clamp(m["poke_mean"].asNumber(lib.rules.soloPokeMean), 0.0, 60.0);
     lib.rules.team5Pace = std::clamp(m["team5_pace"].asNumber(lib.rules.team5Pace), 0.1, 1.0);
     lib.rules.team5ToAce = static_cast<int>(std::clamp(m["team5_to_ace"].asNumber(0.0), 0.0, 3.0));
     if (const auto& r5 = m["team5_attack_rates"]; r5.isObject())
@@ -877,6 +879,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     setRule("minion_hop_in_reach", lib.rules.minionHopInReach);
     setRule("stacks_from_cs", lib.rules.stacksFromCs);
     if (auto it = settings.find("minion_attack_gap"); it != settings.end()) lib.rules.minionAttackGap = std::clamp(it->second, 0.0, 5000.0);
+    if (auto it = settings.find("poke_mean"); it != settings.end()) lib.rules.soloPokeMean = std::clamp(it->second, 0.0, 60.0);
     if (lib.rules.realistic < 0.5) {  // simple calculation: nothing dodged, nothing missed, every attack window used
         lib.rules.dodgeChance = 0;
         lib.rules.enemyHitChance = 1;
@@ -1841,7 +1844,7 @@ private:
     void teamBuff(const char* key, double allies, double dur, double ad, double ap, double as, double ah, double onhit, double amp, int charges);
     void teamDied(double at);
     bool teamBackingOff() const;  // 5v5: your team has backed off (Rules::team5BackOff)
-    bool poking() const;          // 5v5: the fight is still in its poke phase (Rules::team5PokeMean)
+    bool poking() const;          // the fight is still in its poke phase (Rules::team5PokeMean, Rules::soloPokeMean)
     bool teamToAce() const;       // 5v5: your team fights to the ace (Rules::team5ToAce)
     // Minion waves (minions.hpp, README.md "Minion waves"): defined with the 5v5 hooks below.
     bool takeMinionHit(double dmg, double at);
@@ -2549,6 +2552,23 @@ private:
     double teamShare_ = 0, mitigation_ = 0;  // the starting team's damage shares and resists, for later arrivals
     double kitCcChance_ = -1;                // the chance each enemy ability's crowd control lands (-1: as cast)
     Rng respawnRng_{1, 4};
+    Rng pokeRng_{1, 7};
+    mutable double pokeUntil_ = -1;  // outside the 5v5: the poke phase with the enemy in front lasts until then (-1: none)
+    bool soloPokeOn() const { return !tf_ && rules_.soloPokeMean > 0 && rules_.realistic >= 0.5 && !sc_.fixedTarget; }
+    void startPoke(double now) {
+        double u = pokeRng_.uniform();
+        while (u <= 1e-12) u = pokeRng_.uniform();
+        pokeUntil_ = now - rules_.soloPokeMean * detmath::log(u);
+    }
+    // Still poking at time now (outside the 5v5): before pokeUntil_, while you and every enemy standing are above
+    // team5PokeHp of Health; once it ends it stays over until the next enemy steps in alone.
+    bool pokingAt(double now) const {
+        if (pokeUntil_ < 0) return false;
+        if (now >= pokeUntil_ || (maxHp_ > 0 && myHp_ < rules_.team5PokeHp * maxHp_)) { pokeUntil_ = -1; return false; }
+        for (const auto& e : enemies_)
+            if (e.alive && e.maxHp > 0 && e.hp < rules_.team5PokeHp * e.maxHp) { pokeUntil_ = -1; return false; }
+        return true;
+    }
 
     // An enemy's damage after your Armor and MR (less its penetration), scaled by how hard its build hits.
     double throughOf(const EnemyProfile* p) const {
@@ -2615,6 +2635,9 @@ private:
         moveRng_ = Rng(targetSeed_, 2);
         abilityRng_ = Rng(targetSeed_, 3);
         respawnRng_ = Rng(targetSeed_, 4);
+        pokeRng_ = Rng(targetSeed_, 7);
+        pokeUntil_ = -1;
+        if (soloPokeOn()) startPoke(engageAt_);  // the first enemy: the fight opens with pokes
         surgeRng_ = Rng(targetSeed_, 5);
         playerRng_ = Rng(targetSeed_, 6);
         readyRng_ = Rng(targetSeed_, 9);
@@ -2894,6 +2917,7 @@ private:
         if (enemyKits_.empty() || now <= engageAt_) return 0;
         const bool unseen = !meUntargetable(now) && meHidden(now);
         const bool goneFresh = now - untargetFrom_ < rules_.reactionTime;  // with gone, per enemy below
+        const bool poke = pokingAt(now);  // poke phase (outside the 5v5): no ultimates yet
         const bool unseenFresh = unseen && now - stealthFrom_ < rules_.reactionTime;
         double total = 0;
         for (auto& e : enemies_) {
@@ -2910,6 +2934,7 @@ private:
             for (size_t j = 0; j < casts.size(); ++j) {
                 const EnemyCast& c = casts[j];
                 if (now < e.castReady[j] || distTo(e) > c.range + 2 * rules_.hitbox) continue;
+                if (poke && c.slot == 'R') continue;
                 if (now < e.idleUntil) continue;  // its own state keeps it from casting (Vladimir in his pool)
                 if (c.veil && c.burst <= 0 && c.cc.empty()) {  // only its own state: needs no target
                     e.castReady[j] = now + c.cooldown;
@@ -3613,6 +3638,11 @@ private:
         e.home = {me_.x + std::min(sc_.startDistance, std::max(e.reach, 550.0) + 250.0), std::clamp(moveRng_.normal(0, sc_.enemySpread), -rules_.laneHalfWidth,
                                                          rules_.laneHalfWidth)};
         e.pos = e.home;
+        if (soloPokeOn()) {  // it steps in alone: the next fight opens with pokes too (Rules::soloPokeMean)
+            bool others = false;
+            for (const auto& o : enemies_) others = others || (&o != &e && o.alive);
+            if (!others) startPoke(now);
+        }
         if (primary_ < 0 || !enemies_[static_cast<size_t>(primary_)].alive) {
             primary_ = nearestAlive(me_);
             recordFocus();
@@ -3670,8 +3700,10 @@ private:
             } else {
                 const double d = len(toMe);
                 const double want = std::max(e.reach * 0.85, 2 * rules_.hitbox);
+                const double pokeHold = pokingAt(now) ? rules_.team5PokeRange : 0.0;  // poke phase: hold at poke range
                 if (now < engageAt_) v = (e.home - e.pos) * 2.0;  // hold position until the fight starts
                 else if (e.fleeAt >= 0 && now >= e.fleeAt) v = dir * (-e.moveSpeed);
+                else if (pokeHold > 0) v = d < pokeHold - 40 ? dir * (-e.moveSpeed) : d > pokeHold + 40 ? dir * e.moveSpeed : Vec{0, 0};
                 else if (d > want + 25) v = dir * e.moveSpeed;
                 else if (e.reach >= 300 && d < want - 200) v = dir * (-0.45 * e.moveSpeed);  // ranged: back off between attacks
                 v = v + side * (e.strafe * e.moveSpeed);
@@ -8063,7 +8095,7 @@ void Fight::teamBuff(const char* key, double allies, double dur, double ad, doub
 
 void Fight::teamDied(double at) { tf_->died(*this, at); }
 bool Fight::teamBackingOff() const { return tf_->backingOff_[static_cast<size_t>(side_)]; }
-bool Fight::poking() const { return tf_ && tf_->poking(t_); }
+bool Fight::poking() const { return tf_ ? tf_->poking(t_) : pokingAt(t_); }
 bool Fight::teamToAce() const { return (rules_.team5ToAce & (side_ == 0 ? 1 : 2)) != 0; }
 
 // A push away from teammates closer than Rules::team5Gap, stronger the closer they are (at most 1).

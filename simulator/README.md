@@ -213,6 +213,11 @@ Fight-ending options (all off by default; model keys in a rules file):
 - `team5_poke_mean` (s), `team5_poke_range`, `team5_poke_hp`: the fight opens as a poke phase (teams apart, only abilities
   reaching poke range, no ultimates or dashes) until a drawn time, a champion under `team5_poke_hp` of its Health, or the
   first death.
+- `poke_mean` (s, also `--set poke_mean=6`): the same poke phase outside the 5v5 (Nico 2026-12-11: poke and siege between
+  fights). Each enemy that steps in alone (the first at the engage, each replacement after a kill) opens with you and it
+  holding at `team5_poke_range`, casting only what reaches (no ultimates, dashes or blinks; its attacks wait), until a
+  drawn time or either of you is under `team5_poke_hp` of its Health. Realistic mode only; 0 (default): off. Graded every
+  week as a knob trial (tools/knob_trials.py, analysis/knob-candidates.json).
 
 Measured against Nico's archive (2026-12-06, research/fight-flow/fight_flow.py on 1,237 games; 2 replays): real fights
 end in an ace 12.7% of the time; after each kill another follows about 80% of the time; the first kill comes about 13 s
