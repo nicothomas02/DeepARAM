@@ -544,5 +544,11 @@
    "form_attack_range": 500
   },
   "why": "Transform (JayceStanceHtG): R swaps Mercury Hammer and Mercury Cannon, each form with its own Q, W and E on their own cooldowns (the variants in champion_overrides.json); he turns when his form's abilities are down and the other form has one up. Fights open in Cannon Form, poking before the engage (an assumption: the game data doesn't say which form a fight starts in). Cannon Form attacks from 500 (125 + RangedFormRangeIncrease 375, form_attack_range); Transform's next-attack bonuses are left out. Form choice (Nico 2026-12-06): players poke in Cannon Form and take Hammer only when jumped on or to catch an enemy out (one held in crowd control), then go back once the hammer abilities are spent (form_ranged 2: the toggled form is the ranged one). Thresholds are assumptions: jumped on = an enemy within 300 units plus both hitboxes; caught out = the target is held in crowd control or below 35% health."
+ },
+ "Ryze": {
+  "effects": {
+   "max_mana_per_ap": 0.001
+  },
+  "why": "Arcane Mastery: maximum mana +10% per 100 AP, as bonus mana (League wiki Template:Data_Ryze/Arcane_Mastery; the game file's PercentManaIncrease has no value in the spell). Leaderboards check 2026-12-10: without it Ryze's mana items never paid (engine/proposals/leaderboards-1210.md)."
  }
 }

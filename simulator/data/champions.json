@@ -29480,7 +29480,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "max_mana_per_ap": 0.001
+    }
+   }
   },
   {
    "id": "Samira",
