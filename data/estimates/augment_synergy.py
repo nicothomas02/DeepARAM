@@ -15,7 +15,9 @@ The real-game feed has no augment pairs (data/estimates/README.md), so every num
          both, the pair is simulated like any other (the rule adds its "why" line) and the rule's points are a floor,
          since the Simulator can miss part of an interaction (a ceiling for clashing pairs); otherwise the rule's points are used.
 
-Only pairs worth at least MIN_POINTS either way are written. Pairs are symmetric, except rule pairs where pick order
+Default mode (Nico 2026-12-11, card "Shrink verified pairs"): the rule pairs, with every rule bonus whose two augments
+the Simulator models exactly sized by it instead (champion_measured_pairs; capped at the rule, dropped under
+MIN_POINTS); --rules-only writes the rules' flat points as before. Only pairs worth at least MIN_POINTS either way are written. Pairs are symmetric, except rule pairs where pick order
 decides (`a_first` / `b_first`: One Hit Wonder and Purist Caster).
 
 Full pool (--full): every pair of the champion's modeled augments, for "weak alone, strong together" picks. A quick
@@ -25,7 +27,8 @@ also carry each augment's sim value alone (`a_alone`, `b_alone`, points) and its
 (`a_grade`, `b_grade`), and `hidden` when both are in the lower half of the champion's pool. Split across machines
 with --shard i --shards N (GitHub: .github/workflows/augment-synergy-full.yml), then --merge the shard files.
 
-Usage: python3 data/estimates/augment_synergy.py [--only Ahri,Jinx] [--jobs 4]
+Usage: python3 data/estimates/augment_synergy.py [--only Ahri,Jinx] [--jobs 4] [--rules-only]
+       (all champions: about 3.5 hours on 4 cores; run .github/workflows/augment-synergy-full.yml with mode measured)
        python3 data/estimates/augment_synergy.py --full --shard 0 --shards 24
        python3 data/estimates/augment_synergy.py --merge augment_synergy.shard-*.json
 Needs `make -C simulator mayhem_sim`. Shares champion_upgrades.py's sim cache (~/.cache/deeparam-sim/upgrades/), so a
@@ -75,6 +78,62 @@ def champion_rule_pairs(e, ctx):
                 out.append((a, b, float(r["points"]), "rule", r["why"]))
             else:
                 out.append((r["a"], r["b"], (float(r["a_first"]), float(r["b_first"])), "order", r["why"]))
+    return out
+
+
+MEASURE_SEEDS = 3  # measured rule bonuses: mean over this many independent seeds (sd written as `sd`)
+
+
+def verified(k, ctx):
+    """The Simulator models this augment exactly (simulator/data/augments.json confidence "verified")."""
+    return k in ctx["modeled"] and ctx["augs"][k].get("confidence") == "verified"
+
+
+def champion_measured_pairs(e, ctx):
+    """Rule pairs, with each bonus (a rule pair worth points > 0) sized by the Simulator where it models both augments
+    exactly: the champion's most popular real build, pair gain minus the two alone, over MEASURE_SEEDS seeds, in win-rate
+    points through BETA, capped at the rule's points (Nico 2026-12-11 card "Shrink verified pairs": real games can't size pairs yet, 603 of 615
+    rule pairs have too few holders, and where both mechanics are verified the Simulator measures most +1/+2 bonuses at
+    0 to +0.5). The rule's own points stay where either augment is only approximated (`approx`) or the Simulator has no
+    build for the champion (`unmeasured`); clash pairs (points < 0) and pick-order pairs keep the rule.
+    [(key a, key b, points, source, why, extra)]."""
+    rows = champion_rule_pairs(e, ctx)
+    todo = sorted({(a, b) for a, b, p, src, _ in rows if src == "rule" and p > 0 and verified(a, ctx) and verified(b, ctx)})
+    items = cu.legal(e["build"]["items"]) if e.get("build") else []
+    measured = {}
+    if todo and len(items) >= 4:
+        champ, role = e["id"], e["role"]
+        seeds = [cu.SEED + i for i in range(MEASURE_SEEDS)]
+        bases = {s_: cu.sim(champ, items, [], cu.LATE, trials=TRIALS, seed=s_) for s_ in seeds}
+        alone = {}
+
+        def single(k, s_):
+            if (k, s_) not in alone:
+                alone[(k, s_)] = cu.gain(bases[s_], cu.sim(champ, items, [k], cu.LATE, trials=TRIALS, seed=s_), role)
+            return alone[(k, s_)]
+
+        for a, b in todo:
+            pts = []
+            for s_ in seeds:
+                both = cu.gain(bases[s_], cu.sim(champ, items, [a, b], cu.LATE, trials=TRIALS, seed=s_), role)
+                pts.append(100 * cu.synergy_points(ctx["beta"] * (both - single(a, s_) - single(b, s_))))
+            m = sum(pts) / len(pts)
+            sd = (sum((x - m) ** 2 for x in pts) / (len(pts) - 1)) ** 0.5
+            measured[(a, b)] = (round(m, 2), round(sd, 2))
+    out = []
+    for a, b, p, src, why in rows:
+        if (a, b) in measured:
+            # A bonus only shrinks: never above the rule, and under MIN_POINTS it is dropped (with its "why" line).
+            # The Simulator often puts two additive damage boosts below zero (diminishing returns); turning a confirmed
+            # bonus into a penalty was not part of the card, so `sim` keeps the raw value for a later look.
+            m, sd = measured[(a, b)]
+            if min(m, p) >= MIN_POINTS:
+                out.append((a, b, min(m, p), "measured", why, {"rule": p, "sim": m, "sd": sd}))
+        elif src == "rule" and p > 0:
+            exact = verified(a, ctx) and verified(b, ctx)
+            out.append((a, b, p, src, why, {"unmeasured": True} if exact else {"approx": True}))
+        else:
+            out.append((a, b, p, src, why, {}))
     return out
 
 
@@ -200,9 +259,10 @@ def main():
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 2)
     ap.add_argument("--sim", action="store_true", help="also simulate the most picked pairs (exploration only)")
     ap.add_argument("--full", action="store_true", help="simulate every pair of the champion's modeled augments (exploration only)")
+    ap.add_argument("--rules-only", action="store_true", help="every rule pair at its flat points (no Simulator)")
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--shards", type=int, default=1)
-    ap.add_argument("--merge", nargs="+", help="combine --full shard files into augment_synergy.json")
+    ap.add_argument("--merge", nargs="+", help="combine shard files (--full -> augment_synergy_full.json, measured -> augment_synergy.json)")
     args = ap.parse_args()
     if args.merge:
         merged = None
@@ -212,8 +272,8 @@ def main():
                 merged = {**part, "champions": {}}
             merged["champions"].update(part["champions"])
         merged["method"].pop("shard", None)
-        # Exploration only: the site's augment_synergy.json stays rules-only (the Simulator is kept out of rankings).
-        full = OUT.replace(".json", "_full.json")
+        # --full is exploration only (_full.json); measured shards (the default mode) make the site's file.
+        full = OUT.replace(".json", "_full.json") if merged["method"].get("pool") == "full" else OUT
         with open(full, "w", encoding="utf-8") as f:
             json.dump(merged, f, separators=(",", ":"), ensure_ascii=False)
             f.write("\n")
@@ -221,7 +281,7 @@ def main():
         print(f"{len(merged['champions'])} champions, {n} pairs -> {os.path.relpath(full, cm.REPO)}", file=sys.stderr)
         return
 
-    if args.sim or args.full:
+    if not args.rules_only:
         cu.BIN_STAMP = hashlib.sha1(open(cu.SIM_BIN, "rb").read()).hexdigest()[:12]
     enemies = cm.load(os.path.join(cu.SIM, "data", "cn_enemy_pool.json"))["enemies"]
     if args.sim or args.full:
@@ -256,7 +316,9 @@ def main():
                 return champion_pairs_full(e, ctx)
             if args.sim:
                 return [r + ({},) for r in champion_pairs(e, ctx)]
-            return [r + ({},) for r in champion_rule_pairs(e, ctx)]
+            if args.rules_only:
+                return [r + ({},) for r in champion_rule_pairs(e, ctx)]
+            return champion_measured_pairs(e, ctx)
         except RuntimeError as err:
             print("skipped", err, file=sys.stderr)
             return None
@@ -272,6 +334,7 @@ def main():
         "patch": cm.live_patch(), "estimated": True,
         "method": {"trials": TRIALS, "seed": cu.SEED, "beta": ctx["beta"], "min_points": MIN_POINTS, "cap": cu.SYNERGY_CAP,
                    "simulated": bool(args.sim or args.full),
+                   **({} if args.sim or args.full or args.rules_only else {"measured": "rule bonuses where both augments are verified", "seeds": MEASURE_SEEDS}),
                    **({"pool": "full", "screen_trials": SCREEN_TRIALS, "recheck_share": RECHECK_SHARE,
                        "recheck_seeds": RECHECK_SEEDS, "shard": [args.shard, args.shards]} if args.full else
                       {"most_picked": MOST_PICKED, "min_pick": MIN_PICK})},

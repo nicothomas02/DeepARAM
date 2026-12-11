@@ -44,6 +44,8 @@
   "spellblade_window": 10.0,
   "ethereal_spellblade": 1,
   "ethereal_spellblade_note": "VERIFIED by Nico from his games (2026-12-05: 'I know abilities work for ethereal'; first set as an assumption 2026-12-04 from the wiki): an ability's on-hit through Ethereal Weapon sets off an armed Spellblade (Lich Bane, Dusk and Dawn, Sheen line), as the League wiki's Spellblade grants its effect to 'the next on-hit trigger after casting a champion ability' (Ezreal's Mystic Shot is the known case); Spellblade arms as such a cast starts. The game text doesn't say either way. Turning it off fails the accuracy check (25.97 -> 25.89, 2026-12-04). Archive (sim minus real share, before): Lich Bane with Ethereal +0.36 (121 players) vs +0.05 without; Dusk and Dawn with Ethereal -0.97 (134) vs +1.21 without. 0: only attacks set it off.",
+  "ability_onhit_empowered": 1,
+  "ability_onhit_empowered_note": "Nico in game 2026-12-11 ('Boom and the bass triggers off abilities with ethereal I think. Same with bees and things like Akshan e'): a stored 'next Attack deals ... On-Hit' effect (trig_onhit_empower: The Boom and the Bass, Sap Magic) is used up by the next on-hit trigger after an ability cast, as Spellblade is (ethereal_spellblade): an ability's own on-hit application (Akshan E, Ezreal Q) or one through Ethereal Weapon or BEES!!!, at that application's effectiveness. The game text says only 'your next Attack'. 'Next Attack' effects that aren't on-hit (Armored Impact's area, Bouncing Bees' bounce, Crimson Cobalt, Hands Off The Talent's range check) stay attacks only. 0: only attacks use them.",
   "dodge_chance": 0.75,
   "reaction_time": 0.5,
   "flee_hp": 0.4,
