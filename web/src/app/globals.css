@@ -7937,6 +7937,57 @@ html[data-view="detailed"] .wr-ci {
   outline: none;
 }
 
+/* Touch tips (components/TouchTips.tsx, lib/touch-tip.ts): on a touch screen every hover tip above opens in this one
+   bubble instead, placed inside the screen. The CSS tips stay for the mouse; on touch they'd show twice (a tap focuses
+   on Android) and run off a 390px screen, so they're off while a bubble shows and on coarse pointers. */
+.touch-tip {
+  position: fixed;
+  z-index: 75;
+  width: max-content;
+  max-width: min(18rem, calc(100vw - 24px));
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--fg);
+  box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6);
+  font: 400 0.875rem/1.45 var(--font-sans), system-ui, sans-serif;
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: break-word;
+  animation: touch-tip-in 0.14s ease-out both;
+}
+@keyframes touch-tip-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+[data-motion="reduce"] .touch-tip {
+  animation: none;
+}
+html[data-touch-tip] [data-tip]::after {
+  content: none !important;
+}
+.est-mark[data-tt-open] {
+  color: var(--fg);
+  border-color: var(--muted);
+}
+@media (pointer: coarse) {
+  [data-tip]::after {
+    content: none !important;
+  }
+  /* A long press on a control shows its tip; no copy/link menu over it. */
+  [data-tip],
+  [data-tip] * {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
 /* Tap-to-open headings on long reading pages (components/ProseFold.tsx, phones only). */
 .fold-h {
   cursor: pointer;

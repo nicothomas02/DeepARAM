@@ -835,7 +835,9 @@ export default async function ChampionPage({
           </span>
         ))}
         {augTag(r)}
-        {r.estimated && (
+        {r.earlier ? (
+          <EstMark tip={`Not in this patch's top starts: patch ${patchName(r.earlier)} numbers`} />
+        ) : r.estimated && (
           <EstMark tip="From fewer games than the rest of the list" />
         )}
       </Row>

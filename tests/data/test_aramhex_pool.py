@@ -45,6 +45,30 @@ def test_builds_carry_pooled_augments():
         assert 0 < r["pooled"]["win_rate"] < 1
 
 
+def test_augment_list_carries_pooled_win_rates():
+    """The Augments list's win rates pool earlier patches like the champion pages' augments (Nico 2026-12-11: "Want
+    most things to use patch+ system"), so a new patch's first days don't stand alone."""
+    with open(os.path.join(ROOT, "data", "cn", "augments.json")) as f:
+        rows = json.load(f)["augments"]
+    pooled = [r for r in rows if "pooled" in r]
+    assert len(pooled) > len(rows) / 2
+    for r in pooled:
+        assert 2 <= r["pooled"]["patches"] <= ah.POOL_DEPTH + 1
+        assert r["pooled"]["games"] >= r["games"]
+        assert 0 < r["pooled"]["win_rate"] < 1
+
+
+def test_partner_history_saves_pair_games():
+    """Each saved patch of teammate pairs carries the pairs' games, so the Duos list can pool earlier patches weighted
+    by their samples (web/src/lib/duos.ts poolSynergy)."""
+    folder = os.path.join(ROOT, "data", "cn", "history", "partners")
+    for name in sorted(os.listdir(folder)):
+        with open(os.path.join(folder, name)) as f:
+            d = json.load(f)
+        assert set(d["games"]) == set(d["pairs"]), name
+        assert all(g > 0 for g in d["games"].values()), name
+
+
 def test_drift_weights_keep_the_live_patch_in_charge():
     """Drift weights (Nico 2026-11-27): a huge earlier sample counts as a bounded prior, and an augment the Mayhem notes
     changed fades faster than one they didn't."""

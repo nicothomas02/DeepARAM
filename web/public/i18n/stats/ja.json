@@ -485,5 +485,12 @@
  "Its team won": "そのチームが勝利",
  "In your games": "あなたの試合で",
  "Every champion in your games, either team": "あなたの試合の全チャンピオン（両チーム）",
- "All players": "全プレイヤー"
+ "All players": "全プレイヤー",
+ "Play": "プレイ",
+ "Last played": "最終プレイ",
+ "How you played compared with your usual game: takedowns, deaths, damage, damage taken and healing per minute, each against that champion's usual with the same kind of build, weighted by how much it moves wins. Strong or weak teammates sway it less than the win rate.": "いつもの試合と比べたあなたのプレイ：1分あたりのキル関与、デス、ダメージ、被ダメージ、回復を、それぞれそのチャンピオンの同じタイプのビルドの通常値と比べ、勝利への影響で重み付けしたもの。味方の強さ・弱さの影響は勝率より小さくなります。",
+ "pts vs your usual game": "いつもの試合との差（pt）",
+ "Epic": "エピック",
+ "Basic": "ベーシック",
+ "Starter": "スターター"
 }

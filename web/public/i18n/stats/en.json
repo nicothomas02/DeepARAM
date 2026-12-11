@@ -485,5 +485,12 @@
  "Its team won": "Its team won",
  "In your games": "In your games",
  "Every champion in your games, either team": "Every champion in your games, either team",
- "All players": "All players"
+ "All players": "All players",
+ "Play": "Play",
+ "Last played": "Last played",
+ "How you played compared with your usual game: takedowns, deaths, damage, damage taken and healing per minute, each against that champion's usual with the same kind of build, weighted by how much it moves wins. Strong or weak teammates sway it less than the win rate.": "How you played compared with your usual game: takedowns, deaths, damage, damage taken and healing per minute, each against that champion's usual with the same kind of build, weighted by how much it moves wins. Strong or weak teammates sway it less than the win rate.",
+ "pts vs your usual game": "pts vs your usual game",
+ "Epic": "Epic",
+ "Basic": "Basic",
+ "Starter": "Starter"
 }
