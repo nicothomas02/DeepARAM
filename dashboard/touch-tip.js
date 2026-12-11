@@ -14,9 +14,11 @@
   /** @type {Element | null} */
   let current = null;
 
-  /** The nearest tip a tap on `target` reveals: info (opens on a tap) or action (opens on a long press). */
+  /** The nearest tip a tap on `target` reveals: info (opens on a tap) or action (opens on a long press).
+   *  @param {EventTarget | null} target @returns {{ el: Element, text: string, action: boolean } | null} */
   function find(target) {
-    if (!target || !target.closest || target.closest(".touch-tip, #tooltip")) return null;
+    if (!(target instanceof Element)) return null;
+    if (target.closest(".touch-tip, #tooltip")) return null;
     const el = target.closest("[data-tip], [title]");
     if (!el || el === document.body || el === document.documentElement) return null;
     const text = (el.getAttribute("data-tip") || el.getAttribute("title") || "").trim();
@@ -30,7 +32,8 @@
     bubble.hidden = true;
   }
 
-  /** Under the trigger (above when there's no room), centred on it, 12 px inside the screen. */
+  /** Under the trigger (above when there's no room), centred on it, 12 px inside the screen.
+   *  @param {Element} el @param {string} text */
   function show(el, text) {
     if (!bubble.isConnected) document.body.appendChild(bubble);
     window.dashTipClose?.();
@@ -51,6 +54,7 @@
   let press = 0;
   /** @type {Element | null} */
   let pressed = null;
+  /** @type {{ x: number, y: number } | null} */
   let start = null;
   document.addEventListener("pointerdown", (e) => {
     touch = e.pointerType === "touch" || e.pointerType === "pen";
@@ -77,7 +81,7 @@
     touch = false;
     const target = /** @type {Element} */ (e.target);
     // a chart's own tip (app.js) closes on a tap anywhere but its chart
-    if (!target.closest?.("[data-chart-tip]")) window.dashTipClose?.();
+    if (!(target instanceof Element && target.closest("[data-chart-tip]"))) window.dashTipClose?.();
     if (pressed) {
       // a long press showed this control's tip: the click that follows doesn't also press it
       if (pressed.contains(target)) {
