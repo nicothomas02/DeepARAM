@@ -711,6 +711,7 @@ fn main() {
             replay::replay_history_part,
             phone::companion_prefs,
             practice::practice_drills,
+            archive::my_champions,
             sharing::offers_choice
         ])
         // Must come first: a second launch focuses the running app instead of opening another.

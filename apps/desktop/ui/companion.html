@@ -144,7 +144,10 @@
   .aug .num.big { font-size: 17px; white-space: nowrap; } .num.big.even { font-size: 26px; line-height: 1; }
   .plan .keys b { color: var(--accent); }
   .filters { display: flex; gap: 6px; margin-bottom: 8px; }
-  .chip.f, .chip.br { padding: 3px 10px; }
+  .chip.f, .chip.br, .chip.po { padding: 3px 10px; }
+  .chip.po .i { width: 12px; height: 12px; }
+  .pickn .lift { color: var(--gold); margin-left: 4px; white-space: nowrap; } .pickn .lift .i { width: 10px; height: 10px; vertical-align: -1px; }
+  .why .mine { white-space: nowrap; } .why .mine.lift { color: var(--gold); } .why .mine .i { width: 11px; height: 11px; vertical-align: -1px; margin-right: 2px; }
   .chip.on { color: var(--fg); border-color: var(--accent); }
   .aug { padding: 6px 10px; margin-bottom: 4px; }
   .aug img { width: 30px; height: 30px; }
@@ -407,6 +410,27 @@
     myRecAt = Date.now();
     return myRec;
   };
+  // Personal order (Nico 2026-12-11: "weigh champs I play more and perform better on toward top ... toggle option but
+  // default to personal"), owner's PC only: the After game workflow's "your champions" file (DeepARAM-PC
+  // tools/after_game/my_champions.py, fetched by archive.rs) gives each champion a lift from 0 to 1 for how much you
+  // play it and how far you beat the field on it. Personal adds lift x NEAR (1 win-rate point at most) to the Team
+  // number, so it only reorders near-ties; Objective is the Team number alone. The archive test (1,312 games, time
+  // split) found your earlier record on a champion didn't predict later wins, so with this file the old "Your record"
+  // nudge is off in both orders: Personal is a comfort order, not a win claim (research/personal-lean).
+  const NEAR = 0.01;
+  // a lift under a quarter point (a game or two, or about even with the field) gets no star
+  const LIFT_SHOW = 0.0025;
+  let pickOrder = (() => { try { return localStorage.getItem("pickOrder") === "objective" ? "objective" : "personal"; } catch { return "personal"; } })();
+  let myChamps = /** @type {CompMyChamps | null} */ (null), myChampsAt = 0;
+  const loadMyChamps = async () => {
+    if (Date.now() - myChampsAt < 10 * 60e3) return myChamps;
+    myChampsAt = Date.now();
+    const r = /** @type {CompMyChamps | null} */ (await appAsk("my_champions").catch(() => null));
+    myChamps = r?.champions ? r : null;
+    return myChamps;
+  };
+  /** @param {CompRankedPick} p */
+  const liftOf = (p) => (myChamps && pickOrder === "personal" ? NEAR * (p.me?.lift ?? 0) : 0);
   /** @param {CompRec | null | undefined} r */
   const recNudge = (r) => (r && r.n >= REC_MIN ? REC_COEF * ((r.w + 5) / (r.n + 10) - 0.5) : 0);
   /** @param {CompFit} d @param {string[]} allies @param {string[]} options @returns {CompRankedPick[]} */
@@ -418,9 +442,10 @@
       const parts = team.map((ally) => ({ ally, boost: pairBoost(d, id, ally) - /** @type {number} */ (avg.get(ally)) })); // every ally is in avg
       const fitSum = parts.reduce((s, p) => s + p.boost, 0);
       const rec = myRec?.get(/** @type {number} */ (d.ids?.[id])); // no id finds nothing
-      const nudge = recNudge(rec);
+      const me = myChamps?.champions[String(d.ids?.[id])] ?? null;
+      const nudge = myChamps ? 0 : recNudge(rec);
       const strength = strengthOf(d, id) - 0.5 + nudge;
-      return { id, strength, base: strength - nudge, fit: fitSum, score: strength, parts, rec: nudge ? { .../** @type {CompRec} */ (rec), nudge } : null }; // a nudge needs a record
+      return { id, strength, base: strength - nudge, fit: fitSum, score: strength, parts, rec: nudge ? { .../** @type {CompRec} */ (rec), nudge } : null, me }; // a nudge needs a record
     }).sort((a, b) => b.score - a.score);
   }
 
@@ -454,7 +479,7 @@
     const takeable = (id) => !filterOn || can.has(id) || id === mine;
     const options = [mine, ...bench.filter(takeable)].map((id) => byId[id]).filter(Boolean);
     const hidden = bench.filter((id) => !takeable(id)).length + (filterOn ? allies.filter((id) => !can.has(id)).length : 0);
-    await loadRecord();
+    await Promise.all([loadRecord(), loadMyChamps()]);
     const ranked = rank(d, team, [...new Set(options)]);
     // Every champion in the select (Nico 2026-11-24): your teammates' champions too, which you can get by trading.
     // Each one's Team score is its strength plus its fit with the other four (your champion included). ⇄ marks a trade.
@@ -468,12 +493,20 @@
     }
     // Ranked for your team, not alone (Nico 2026-12-07: "In champ select sort options by team strength not
     // individual"): strength plus pair fit, the Team number each row shows; Strength stays as the second number.
-    ranked.sort((x, y) => y.strength + y.fit - (x.strength + x.fit));
+    // Personal (owner, default): plus each champion's lift, at most 1 pt (liftOf).
+    ranked.sort((x, y) => y.strength + y.fit + liftOf(y) - (x.strength + x.fit + liftOf(x)));
+    /** @param {CompRankedPick} p */
+    const meTitle = (p) => {
+      if (!p.me) return "";
+      const m = p.me, l = liftOf(p);
+      return `Your ${m.n} game${m.n === 1 ? "" : "s"} on ${label(p.id)}: ${m.w} won${m.last ? `, last ${m.last}` : ""}. ${m.edge >= 0 ? "+" : ""}${m.edge} pts over what the field would expect from that champion and team (shrunk toward 0 when games are few).` +
+        (l >= LIFT_SHOW ? ` Personal order lifts it ${pts(l)} (1 pt at most), so it only passes champions within a point: a comfort order, since your earlier record didn't predict later wins in a test.` : pickOrder === "personal" ? " No lift: few games, below the field, or a fighter (fighters came out below the field in both halves of your games)." : "");
+    };
     const rows = ranked.map((p, i) => `
       <div class="row${i === 0 && p.id !== mineA ? " best" : ""}${p.trade ? " mate" : ""}">
         ${icon(p.id)}
-        <div><div class="name">${esc(label(p.id))} ${p.id === mineA ? `<span class="tag you" title="Your champion now">Yours</span>` : p.trade ? `<span class="tag mate" title="Already picked by a teammate: yours only by trading">Taken</span>` : `<span class="tag free" title="On the bench: free to take">Bench</span>`}</div><div class="why">${[p.base >= 0.01 ? "Strong this patch" : "", p.rec ? `Your record ${p.rec.w}-${p.rec.n - p.rec.w} (${pts(p.rec.nudge)})` : ""].filter(Boolean).join(" · ")}</div><div class="sbar"><span data-style="width:${Math.max(4, Math.min(100, 50 + p.strength * 1000))}%;background:${p.strength >= 0.01 ? "var(--good)" : p.strength <= -0.01 ? "var(--bad)" : "var(--gold)"}"></span></div></div>
-        <div class="num pickn"><span class="tm" title="For your team (projected): strength ${pts(p.strength)} + fit with ${p.trade ? "the other four" : "your teammates"} ${pts(p.fit)} (pair synergy against an average pick). Ranked on this Team number.${esc(fitTitle(p))}"><small>Team</small> <b class="${tone(p.strength + p.fit)}">${pts(p.strength + p.fit)}</b></span>
+        <div><div class="name">${esc(label(p.id))} ${p.id === mineA ? `<span class="tag you" title="Your champion now">Yours</span>` : p.trade ? `<span class="tag mate" title="Already picked by a teammate: yours only by trading">Taken</span>` : `<span class="tag free" title="On the bench: free to take">Bench</span>`}</div><div class="why">${[p.base >= 0.01 ? "Strong this patch" : "", p.rec ? `Your record ${p.rec.w}-${p.rec.n - p.rec.w} (${pts(p.rec.nudge)})` : "", p.me ? `<span class="mine${liftOf(p) >= LIFT_SHOW ? " lift" : ""}" title="${esc(meTitle(p))}">${liftOf(p) >= LIFT_SHOW ? ico("star") : ""}You ${p.me.w}-${p.me.n - p.me.w}</span>` : ""].filter(Boolean).join(" · ")}</div><div class="sbar"><span data-style="width:${Math.max(4, Math.min(100, 50 + p.strength * 1000))}%;background:${p.strength >= 0.01 ? "var(--good)" : p.strength <= -0.01 ? "var(--bad)" : "var(--gold)"}"></span></div></div>
+        <div class="num pickn"><span class="tm" title="For your team (projected): strength ${pts(p.strength)} + fit with ${p.trade ? "the other four" : "your teammates"} ${pts(p.fit)} (pair synergy against an average pick). Ranked on this Team number.${esc(fitTitle(p))}"><small>Team</small> <b class="${tone(p.strength + p.fit)}">${pts(p.strength + p.fit)}</b>${liftOf(p) >= LIFT_SHOW ? `<small class="lift" title="Personal order: ${pts(liftOf(p))} for a champion you play a lot and do well on (1 pt at most)">${ico("star")}${pts(liftOf(p))}</small>` : ""}</span>
           <span title="Strength this patch${bracket !== "all" ? ` for ${esc(/** @type {string[]} */ (BRACKETS.find(([b]) => b === bracket))[1])} players` : ""}, in win-rate points. A guide, not a promise."><small>Strength</small> ${pts(p.strength)}</span></div>
       </div>`).join("");
     // Champion reroll: a random champion you can play that isn't in this select, so its value for your team is the
@@ -576,6 +609,7 @@
       ${gap ? `<div class="cue gold" title="${esc(gap)}">${ico("warn")} ${esc(gapShort)}</div>` : ""}
       <h2>Your choices, best first</h2>
       ${Object.keys(d.brackets ?? {}).length ? `<div class="filters" title="Skill brackets come from a rating built from game results, not official ranks.${d.bracketPatch && d.bracketPatch !== d.patch ? ` This patch's brackets aren't out yet, so they use patch ${esc(d.bracketPatch)}.` : ""}">${BRACKETS.filter(([b]) => b === "all" || /** @type {Record<string, Record<string, number>>} */ (d.brackets)[b]).map(([b, l]) => `<button class="chip br${b === bracket ? " on" : ""}" data-b="${b}">${l}</button>`).join("")}</div>` : ""}
+      ${myChamps ? `<div class="filters" title="Personal lifts champions you play a lot and beat the field on, by 1 pt at most, so it only reorders near-ties. Objective is the Team number alone."><button class="chip po${pickOrder === "personal" ? " on" : ""}" data-po="personal">${ico("star")} Personal</button><button class="chip po${pickOrder === "objective" ? " on" : ""}" data-po="objective">Objective</button></div>` : ""}
       ${can.size ? `<div class="filters"><button class="chip own${ownedOnly ? " on" : ""}" title="Only champions you own or that are free this week: the bench and trades need one of those">Only champions I can play</button>${filterOn && hidden ? `<span class="why" title="Champions in this select you can't take">${hidden} hidden</span>` : ""}</div>` : ""}
       ${rows || `<p class="note">Waiting for your champion and bench…</p>`}
       ${rollHtml}
@@ -1809,6 +1843,13 @@
     if (own) {
       ownedOnly = !ownedOnly;
       try { localStorage.setItem("ownedOnly", ownedOnly ? "1" : "0"); } catch {}
+      if (lastPick) window.showPick(lastPick);
+      return;
+    }
+    const po = /** @type {HTMLElement | null | undefined} */ (/** @type {Element} */ (e.target).closest?.(".chip.po"));
+    if (po) {
+      pickOrder = po.dataset.po === "objective" ? "objective" : "personal";
+      try { localStorage.setItem("pickOrder", pickOrder); } catch {}
       if (lastPick) window.showPick(lastPick);
       return;
     }
