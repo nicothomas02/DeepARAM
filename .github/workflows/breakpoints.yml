@@ -65,21 +65,37 @@ jobs:
         if: steps.fresh.outputs.run == 'true'
         with:
           node-version: 22
-      - name: Engine bundles and tests
+      - name: Did the breakpoints change?
+        id: changed
         if: steps.fresh.outputs.run == 'true'
-        working-directory: web
         run: |
-          if git diff --quiet -- src/data/pen-breakpoints.json; then echo "Breakpoints unchanged"; exit 0; fi
-          npm ci --no-audit --no-fund
-          node scripts/build-engine.mjs
-          npx vitest run tests/unit
+          if git diff --quiet -- web/src/data/pen-breakpoints.json; then echo "Breakpoints unchanged"; echo "yes=false" >> "$GITHUB_OUTPUT"
+          else echo "yes=true" >> "$GITHUB_OUTPUT"; fi
+      # pen-breakpoints.json is embedded in the C++ engine's WebAssembly (apps/native/engine/CMakeLists.txt ENGINE_DATA),
+      # so the served .wasm must be rebuilt with it, or engine parity fails ("committed WebAssembly stale") and the site's
+      # C++ engine keeps the old breakpoints (2026-12-11: 8ca3ce1f8 pushed bundles without the .wasm).
+      - uses: mymindstorm/setup-emsdk@v16
+        if: steps.changed.outputs.yes == 'true'
+        with:
+          version: 4.0.12
+          actions-cache-folder: emsdk-cache-engine
+      - name: Engine bundles, WebAssembly and tests
+        if: steps.changed.outputs.yes == 'true'
+        run: |
+          (cd web && npm ci --no-audit --no-fund)
+          # publish-wasm rebuilds the .wasm and the TS bundles; gen-rules reads the served bundle and the .wasm embeds
+          # rules.json, so publish again after it (same order as an engine release).
+          bash apps/native/engine/tools/publish-wasm.sh
+          node apps/native/engine/tools/gen-rules.mjs
+          bash apps/native/engine/tools/publish-wasm.sh
+          (cd web && npx vitest run tests/unit)
       - name: Push to main
         if: steps.fresh.outputs.run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           echo "${{ steps.fresh.outputs.live }}" > research/item-timing/patch.txt
-          git add web/src/data/pen-breakpoints.json research/item-timing/pen_breakpoints.json web/public/engine apps/desktop/ui/engine.js research/item-timing/patch.txt
+          git add web/src/data/pen-breakpoints.json research/item-timing/pen_breakpoints.json web/public/engine apps/desktop/ui/engine.js apps/native/engine/data/rules.json research/item-timing/patch.txt
           if git diff --cached --quiet; then
             echo "Nothing changed"
           else
