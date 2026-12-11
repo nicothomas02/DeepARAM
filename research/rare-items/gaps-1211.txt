@@ -1,0 +1,35 @@
+1. Hexoptics scales late: win split by game length (vs Yun Tal, Navori)
+ Hexoptics vs Yun Tal
+  Hexoptics C44 (Marksman) len: above usual 57 win 49% | below 104 win 56% | diff -6.6 +- 8.2
+  Yun Tal Wildarrows (Marksman) len: above usual 83 win 55% | below 372 win 52% | diff +3.8 +- 6.0
+  -> difference in differences -10.5 +- 10.2
+ Hexoptics vs Navori
+  Hexoptics C44 (Marksman) len: above usual 57 win 49% | below 104 win 56% | diff -6.6 +- 8.2
+  Navori Flickerblade (Marksman) len: above usual 65 win 43% | below 181 win 54% | diff -10.5 +- 7.2
+  -> difference in differences +3.9 +- 10.9
+2. Terminus with frequent on-hits (Runaan's / Guinsoo's in the build)
+  Terminus (Marksman) with Runaan's or Guinsoo's: 193 win 50% | without 42 win 55%
+  Lord Dominik's Regards (Marksman) with Runaan's or Guinsoo's: 145 win 61% | without 580 win 53%
+3. Youmuu's on assassins vs Serylda's: enemy tanks
+ Youmuu's vs Serylda's
+  Youmuu's Ghostblade (Assassin) etank: above usual 13 win 46% | below 34 win 59% | diff -12.7 +- 16.2
+  Serylda's Grudge (Assassin) etank: above usual 47 win 51% | below 91 win 51% | diff +0.5 +- 9.0
+  -> difference in differences -13.2 +- 18.5
+  Lord Dominik's Regards (Assassin) etank: above usual 27 win 44% | below 41 win 54% | diff -9.2 +- 12.3
+4. Archangel's vs Stormsurge on mages: augments
+  Stormsurge (Mage) with Upgrade Stormsurge: 66 (13% of holders) win 50% | without 427 win 47%
+  Archangel's Staff (Mage) with Overflow: 13 (38% of holders) win 31% | without 21 win 33%
+  Archangel's Staff (Mage) with No Mana, No Problem: 0 (0% of holders) win nan% | without 34 win 32%
+5. Banshee's: enemy magic share, enemy tanks
+ Banshee's vs Void Staff
+  Banshee's Veil (Mage) emag: above usual 70 win 43% | below 32 win 41% | diff +2.2 +- 10.5
+  Void Staff (Mage) emag: above usual 325 win 51% | below 267 win 45% | diff +6.4 +- 4.1
+  -> difference in differences -4.2 +- 11.3
+  Banshee's Veil (Mage) etank: above usual 30 win 47% | below 72 win 40% | diff +6.4 +- 10.8
+6. Shiv vs BotRK on assassins: augments, enemy tanks
+  Statikk Shiv (Assassin) with Master of Duality or Firebrand: 1 (7% of holders) win 0% | without 13 win 69%
+  Blade of The Ruined King (Assassin) with Master of Duality or Firebrand: 15 (15% of holders) win 60% | without 85 win 47%
+ BotRK vs Kraken
+  Blade of The Ruined King (Assassin/Fighter) etank: above usual 221 win 46% | below 347 win 47% | diff -1.6 +- 4.3
+  Kraken Slayer (Assassin/Fighter) etank: above usual 62 win 53% | below 127 win 53% | diff +0.5 +- 7.7
+  -> difference in differences -2.0 +- 8.8

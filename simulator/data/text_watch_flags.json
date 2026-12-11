@@ -1,5 +1,8 @@
 {
  "_note": "Items, augments and abilities whose in-game text changed since the Simulator's model was written (tools/text_watch.py). status recheck: check the model (item_effects.json, augment_effects.py, champion_overrides.json, onhit_effects.json) against the new text, then --ack it as checked.",
  "flags": [
+  {"kind": "augment", "key": "big_shot", "change": "... Gain @Calc_Bonus_Crit_Damage@ Critical Strike Damage [+, @Calc_Bonus_AD@ bonus Attack Damage ,] ... Gain @Calc_Bonus_Crit_Damage@ Critical Strike Damage and [-@Calc_Bonus_AD@][+@FlatAD@]", "from_patch": "16.23", "patch": "16.24", "status": "recheck"},
+  {"kind": "augment", "key": "slime_time", "change": "... Every [-few][+@Cooldown@] ... of slime from your body, dealing [+@BaseDamage@ plus @PercentDamage@ max Health] ... hit a champion, secrete a blob [-that heals you when walked over.][+nearby. Walking over the blob restores @BlobHeal@ Health to you, while enemies destroy the blob.]", "from_patch": "16.23", "patch": "16.24", "status": "recheck"},
+  {"kind": "item", "key": "iceborn", "change": "... 300 Health 50 Armor [-15][+20]", "from_patch": "16.23", "patch": "16.24", "status": "recheck"}
  ]
 }

@@ -1,5 +1,5 @@
 {
- "read": "2026-11-18",
+ "read": "2026-12-11",
  "pages": {
   "aram": "https://wiki.leagueoflegends.com/en-us/ARAM",
   "mayhem": "https://wiki.leagueoflegends.com/en-us/ARAM:_Mayhem"
@@ -1428,7 +1428,10 @@
    "source": "https://wiki.leagueoflegends.com/en-us/ARAM"
   }
  },
- "patch_notes_overrides": {
-  "Yasuo": "Patch 26.23 notes remove Yasuo's 2.5% Mayhem attack speed bonus; the wiki page hadn't caught up on 2026-11-18."
+ "from_notes": {
+  "patch": "16.24",
+  "applied": [
+   "Yasuo attack_speed 0.0"
+  ]
  }
 }
