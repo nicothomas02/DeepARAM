@@ -1,0 +1,16 @@
+level 3: base long_sword+guardians_blade  damage=393 alive=11 taken=966 healing=7
+   long_sword+guardians_hammer      vs base: damage -2.5% alive +1.1% taken +0.6% healing +71.4%   calibrated -0.0 pts
+   dagger+vampiric_scepter          vs base: damage -17.8% alive -10.4% taken -14.8% healing +57.1%   calibrated -0.1 pts
+   bf_sword                         vs base: damage -5.6% alive -8.4% taken -15.3% healing -14.3%   calibrated -0.1 pts
+level 6: base long_sword+guardians_blade  damage=469 alive=13 taken=1304 healing=11
+   long_sword+guardians_hammer      vs base: damage -3.8% alive -0.1% taken +0.5% healing +63.6%   calibrated +0.0 pts
+   dagger+vampiric_scepter          vs base: damage -17.7% alive -7.8% taken -10.8% healing +54.5%   calibrated -0.2 pts
+   bf_sword                         vs base: damage -5.1% alive -6.0% taken -11.3% healing -9.1%   calibrated -0.2 pts
+level 9: base guardians_blade+yuntal  damage=820 alive=15 taken=1677 healing=17
+   guardians_hammer+yuntal          vs base: damage -1.7% alive +2.0% taken +1.1% healing +105.9%   calibrated -0.1 pts
+   guardians_blade+stormrazor       vs base: damage -2.4% alive +2.0% taken +0.0% healing +0.0%   calibrated -0.1 pts
+   guardians_hammer+stormrazor      vs base: damage -4.0% alive +3.5% taken +1.0% healing +100.0%   calibrated -0.2 pts
+level 11: base guardians_blade+yuntal  damage=920 alive=16 taken=1944 healing=22
+   guardians_hammer+yuntal          vs base: damage -1.6% alive +1.7% taken +1.2% healing +100.0%   calibrated -0.0 pts
+   guardians_blade+stormrazor       vs base: damage -3.5% alive +0.9% taken +0.0% healing +4.5%   calibrated -0.1 pts
+   guardians_hammer+stormrazor      vs base: damage -4.6% alive +2.6% taken +1.2% healing +90.9%   calibrated -0.1 pts

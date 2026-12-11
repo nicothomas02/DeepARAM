@@ -1,0 +1,370 @@
+[
+ {
+  "champ": "aatrox",
+  "item": 3036,
+  "card": 3065,
+  "why": "vs tanks",
+  "usual": 1.9857720173197762,
+  "team": 2.4243219890411223
+ },
+ {
+  "champ": "ambessa",
+  "item": 3036,
+  "card": 3071,
+  "why": "vs tanks",
+  "usual": 0.7982679362086826,
+  "team": 0.5236657198110762
+ },
+ {
+  "champ": "ashe",
+  "item": 3036,
+  "card": 4628,
+  "why": "vs tanks",
+  "usual": 1.0930678575013346,
+  "team": 0.7532252712554305
+ },
+ {
+  "champ": "ashe",
+  "item": 3143,
+  "card": 4628,
+  "why": "vs marksmen",
+  "usual": 5.123362256136727,
+  "team": null
+ },
+ {
+  "champ": "ashe",
+  "item": 3302,
+  "card": 4628,
+  "why": "vs tanks",
+  "usual": 1.2997556157867811,
+  "team": 0.6219959893612673
+ },
+ {
+  "champ": "ashe",
+  "item": 3091,
+  "card": 4628,
+  "why": "vs magic damage",
+  "usual": 1.9180718114250705,
+  "team": 2.3711280025473407
+ },
+ {
+  "champ": "azir",
+  "item": 2504,
+  "card": 3116,
+  "why": "vs magic damage",
+  "usual": 0.6138593987067595,
+  "team": 1.4602680515880249
+ },
+ {
+  "champ": "braum",
+  "item": 6664,
+  "card": 2504,
+  "why": "vs magic damage",
+  "usual": 0.47732389161904226,
+  "team": 0.1645209608386182
+ },
+ {
+  "champ": "caitlyn",
+  "item": 3143,
+  "card": 3094,
+  "why": "vs marksmen",
+  "usual": 5.002215040163589,
+  "team": null
+ },
+ {
+  "champ": "chogath",
+  "item": 4401,
+  "card": 2504,
+  "why": "vs magic damage",
+  "usual": 0.5804165387349824,
+  "team": 0.5107610441660232
+ },
+ {
+  "champ": "drmundo",
+  "item": 4401,
+  "card": 6665,
+  "why": "vs magic damage",
+  "usual": 2.05928753628909,
+  "team": 2.0259956447509833
+ },
+ {
+  "champ": "evelynn",
+  "item": 3102,
+  "card": 4645,
+  "why": "vs magic damage",
+  "usual": 0.5483353412078859,
+  "team": 0.4650237176207123
+ },
+ {
+  "champ": "galio",
+  "item": 4401,
+  "card": 6665,
+  "why": "vs magic damage",
+  "usual": 0.6810518015187162,
+  "team": 0.44124363626002405
+ },
+ {
+  "champ": "gnar",
+  "item": 4401,
+  "card": 3091,
+  "why": "vs magic damage",
+  "usual": 1.1892533498341376,
+  "team": 1.0000755068493554
+ },
+ {
+  "champ": "hecarim",
+  "item": 3156,
+  "card": 3065,
+  "why": "vs magic damage",
+  "usual": 0.9864713243832858,
+  "team": 1.307430679458164
+ },
+ {
+  "champ": "illaoi",
+  "item": 3071,
+  "card": 6665,
+  "why": "vs tanks",
+  "usual": 0.5237371211655999,
+  "team": 1.273273216812249
+ },
+ {
+  "champ": "kaisa",
+  "item": 3102,
+  "card": 4628,
+  "why": "vs magic damage",
+  "usual": 1.1262083869291106,
+  "team": 2.229634240145897
+ },
+ {
+  "champ": "kindred",
+  "item": 2504,
+  "card": 3031,
+  "why": "vs magic damage",
+  "usual": 2.7032323089721877,
+  "team": 4.896246769895372
+ },
+ {
+  "champ": "ksante",
+  "item": 4401,
+  "card": 2504,
+  "why": "vs magic damage",
+  "usual": 1.0394939383103523,
+  "team": 1.1558801599057238
+ },
+ {
+  "champ": "locke",
+  "item": 3102,
+  "card": 3135,
+  "why": "vs magic damage",
+  "usual": 0.4770811689592753,
+  "team": 0.6189813454786337
+ },
+ {
+  "champ": "maokai",
+  "item": 4401,
+  "card": 6665,
+  "why": "vs magic damage",
+  "usual": 0.6679928795181409,
+  "team": 0.6334332383093509
+ },
+ {
+  "champ": "missfortune",
+  "item": 3102,
+  "card": 3135,
+  "why": "vs magic damage",
+  "usual": 0.5778502234915037,
+  "team": 2.15858171465581
+ },
+ {
+  "champ": "mordekaiser",
+  "item": 4401,
+  "card": 2502,
+  "why": "vs magic damage",
+  "usual": 0.5101151632306324,
+  "team": 0.2809257478328366
+ },
+ {
+  "champ": "nasus",
+  "item": 3036,
+  "card": 6665,
+  "why": "vs tanks",
+  "usual": 1.9880386830089865,
+  "team": 3.025441538407355
+ },
+ {
+  "champ": "nautilus",
+  "item": 4401,
+  "card": 6665,
+  "why": "vs magic damage",
+  "usual": 0.6836530086882541,
+  "team": 0.6249682942399516
+ },
+ {
+  "champ": "olaf",
+  "item": 3036,
+  "card": 3065,
+  "why": "vs tanks",
+  "usual": 1.0080976453139212,
+  "team": 3.038058648124682
+ },
+ {
+  "champ": "quinn",
+  "item": 2504,
+  "card": 3094,
+  "why": "vs magic damage",
+  "usual": 1.0503505836411033,
+  "team": 2.956562060437719
+ },
+ {
+  "champ": "quinn",
+  "item": 3143,
+  "card": 3094,
+  "why": "vs marksmen",
+  "usual": 1.5869427697747833,
+  "team": 5.780483375145713
+ },
+ {
+  "champ": "rammus",
+  "item": 4401,
+  "card": 3083,
+  "why": "vs magic damage",
+  "usual": 1.5890073152896524,
+  "team": 1.5039966160105633
+ },
+ {
+  "champ": "reksai",
+  "item": 4401,
+  "card": 3075,
+  "why": "vs magic damage",
+  "usual": 0.6240557045443578,
+  "team": 0.33298496418538254
+ },
+ {
+  "champ": "riven",
+  "item": 3036,
+  "card": 3071,
+  "why": "vs tanks",
+  "usual": 1.5125514527604311,
+  "team": 1.041305700076974
+ },
+ {
+  "champ": "riven",
+  "item": 3065,
+  "card": 3071,
+  "why": "vs magic damage",
+  "usual": 0.5654194324802533,
+  "team": -0.5709989051740039
+ },
+ {
+  "champ": "smolder",
+  "item": 2504,
+  "card": 3094,
+  "why": "vs magic damage",
+  "usual": 4.457784246049696,
+  "team": 6.268974071395959
+ },
+ {
+  "champ": "smolder",
+  "item": 3143,
+  "card": 3094,
+  "why": "vs marksmen",
+  "usual": 4.8702965668092775,
+  "team": 6.455418424977032
+ },
+ {
+  "champ": "taric",
+  "item": 3143,
+  "card": 6665,
+  "why": "vs marksmen",
+  "usual": 0.49738290523622103,
+  "team": 0.22246882383859407
+ },
+ {
+  "champ": "thresh",
+  "item": 3143,
+  "card": 6665,
+  "why": "vs marksmen",
+  "usual": 0.6133941360978912,
+  "team": -0.03202462702760341
+ },
+ {
+  "champ": "tristana",
+  "item": 2504,
+  "card": 6675,
+  "why": "vs magic damage",
+  "usual": 3.6413397383958515,
+  "team": 5.496023296410517
+ },
+ {
+  "champ": "trundle",
+  "item": 3036,
+  "card": 3065,
+  "why": "vs tanks",
+  "usual": 1.6322147450671334,
+  "team": 4.12562956185512
+ },
+ {
+  "champ": "vayne",
+  "item": 2504,
+  "card": 3091,
+  "why": "vs magic damage",
+  "usual": 2.8421293642512415,
+  "team": 4.5565469380331765
+ },
+ {
+  "champ": "vayne",
+  "item": 3065,
+  "card": 3091,
+  "why": "vs magic damage",
+  "usual": 1.8001847207863113,
+  "team": 1.8534965667101135
+ },
+ {
+  "champ": "diana",
+  "item": 3065,
+  "card": 3083,
+  "why": "vs magic damage",
+  "usual": -0.7885243011764647,
+  "team": -0.2632461610084587
+ },
+ {
+  "champ": "illaoi",
+  "item": 3065,
+  "card": 2502,
+  "why": "vs magic damage",
+  "usual": -0.030217453787995414,
+  "team": -0.3884510882472219
+ },
+ {
+  "champ": "irelia",
+  "item": 3091,
+  "card": 3074,
+  "why": "vs magic damage",
+  "usual": -1.173580987346136,
+  "team": -1.17759947247505
+ },
+ {
+  "champ": "poppy",
+  "item": 3143,
+  "card": 3068,
+  "why": "vs marksmen",
+  "usual": -0.20151762080993407,
+  "team": -0.049020182899333554
+ },
+ {
+  "champ": "rell",
+  "item": 6664,
+  "card": 3068,
+  "why": "vs magic damage",
+  "usual": 0.12134829404087663,
+  "team": 0.12899552909751497
+ },
+ {
+  "champ": "zed",
+  "item": 3156,
+  "card": 2517,
+  "why": "vs magic damage",
+  "usual": -0.5991582757582546,
+  "team": 0.8028869953946851
+ }
+]

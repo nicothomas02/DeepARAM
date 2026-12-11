@@ -1,0 +1,9 @@
+Mercurial when enemy Malzahar: 13 of 425 players, expected 2.8 from their champions' usual rate -> 4.61x (z +6.1)
+Mercurial when no enemy Malzahar: 56 of 12985 players, expected 66.2 from their champions' usual rate -> 0.85x (z -1.3)
+Mercurial when enemy suppression ult (Malz/WW/Skarner/Urgot): 14 of 865 players, expected 5.2 from their champions' usual rate -> 2.67x (z +3.8)
+Mercurial when no suppression ult: 55 of 12545 players, expected 63.8 from their champions' usual rate -> 0.86x (z -1.1)
+Mercurial when took Cleanse: 14 of 300 players, expected 10.7 from their champions' usual rate -> 1.31x (z +1.0)
+Mercurial when no Cleanse: 55 of 13110 players, expected 58.3 from their champions' usual rate -> 0.94x (z -0.4)
+Mercurial buyers who took Cleanse: 14 of 69; expected 10.7 from their champions' usual Cleanse rate
+Mercurial buyers facing Malzahar: 13 of 69; any suppression ult: 14
+Zeri: 107 players, 9 Mercurial, 4 QSS, 61 Cleanse, 6 vs Malzahar; Mercurial buyers vs Malzahar 1, with Cleanse 7
