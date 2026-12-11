@@ -455,3 +455,14 @@ describe("a well-played style whose items clearly win more takes the default (st
     expect(n).toBeLessThan(15);
   }, 240_000);
 });
+
+// Nico 2026-12-11: "Why does Irelia build say to go bork last?"
+describe("augment-driven cores", () => {
+  it("keeps the card core when the other core's lead comes from augment-driven players (Irelia's Ravenous Hydra core)", () => {
+    const p = championPage("Irelia")!;
+    const rec = p.recommended?.core ?? p.core[0];
+    const legendaries = buildOrder(rec).filter((i) => itemTier(i) === "legendary");
+    // Blade of the Ruined King: ~78% of her players, bought first by 37 of 49 archived buyers
+    expect(legendaries[0] % 10000).toBe(3153);
+  });
+});
