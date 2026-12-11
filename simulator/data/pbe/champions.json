@@ -31356,15 +31356,15 @@
        "type": "true",
        "calc": "Calc_Dragon_Form_Damage",
        "scaling": {
-        "const": 519.0,
-        "bonus_ad": 3.3,
-        "ap": 0.9
+        "const": 259.5,
+        "bonus_ad": 1.65,
+        "ap": 0.45
        }
       }
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: resets the basic attack timer; Dragon's Descent is up at the start of each fight (Fury builds 1/s out of combat) and Mayhem's 2.5 Fury per hit (x3 in Dragon Form) outpaces the 6.67/s drain, so fights are in Dragon Form: Emberstrike is cast three times per cooldown (claw and tail slam Calc_Damage, then the true-damage bite, x2 to offset the 0.5 secondary weight). Its 1% (+1.1% per 100 bonus AD) max-health on-hit is a passive on every attack (passives.json), not part of the cast; each attack takes 0.5 s off its cooldown (Cooldown_Reduction)"
+      "hand override: resets the basic attack timer; Dragon's Descent is up at the start of each fight (Fury builds 1/s out of combat) and Mayhem's 2.5 Fury per hit (x3 in Dragon Form) outpaces the 6.67/s drain, so fights are in Dragon Form: Emberstrike is cast three times per cooldown (claw and tail slam Calc_Damage, then the true-damage bite, counted at the extra-hit weight like any second number). Its 1% (+1.1% per 100 bonus AD) max-health on-hit is a passive on every attack (passives.json), not part of the cast; each attack takes 0.5 s off its cooldown (Cooldown_Reduction); Missing-mechanic finder 12-11: with the bite doubled (always-on Dragon Form, full weight) her true share of damage was 24.9% vs 9.8% in real games (65 players); at the extra-hit weight 15.5%, without the bite 1.8%. How long Mayhem fights really stay in Dragon Form is not modeled (Fury not tracked)"
      ],
      "attack_reset": true,
      "attack_cdr": 0.5
