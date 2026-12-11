@@ -1122,7 +1122,9 @@
       const rows = empOffer.map((id) => ({ id, o: opts.find((x) => EMPOWER_IDS[SLOT_ORDER.indexOf(x.slot)] === id) }))
         .sort((a, b) => (b.o?.score ?? -1) - (a.o?.score ?? -1));
       if (rows.length) appCall = rows[0].id;
-      box.innerHTML = `<div class="rank"><div class="rankh" title="Empower picks best first: DeepScore from real Pentakill games on this champion (${lvl18 ? "level 18 pick, the ultimate allowed" : "start pick"}). Correlated, not causal.">Empower, best first</div><ol>${rows.map((r, j) => `<li class="rk${j ? "" : " top"}"><b>${j + 1}</b><span class="nm">${esc(PENTA[r.id] ?? String(r.id))}</span>${j ? "" : `<em class="tg pl">Take</em>`}${r.o ? `<span class="ds ${tierCls(r.o.score)}">${r.o.score}</span>` : `<span class="ds" title="Too few Pentakill games with it">–</span>`}</li>`).join("")}</ol></div>`;
+      // Drawn as the offer's cards (same look as every other round, and what the app check counts), best first.
+      const why = `Empower picks best first: DeepScore from real Pentakill games on this champion (${lvl18 ? "level 18 pick, the ultimate allowed" : "start pick"}). Correlated, not causal.`;
+      box.innerHTML = `<div class="offer"><div class="cue gold" title="${esc(why)}">Empower, best first</div>${rows.map((r, j) => `<div class="row aug card${j ? "" : " best"}" title="${esc(why)}">${augIcon(r.id)}<div><div class="name">${esc(PENTA[r.id] ?? "Empower")}</div>${j ? "" : `<span class="badge green">${ico("check")} Take</span>`}</div>${r.o ? `<div class="num big ${tierCls(r.o.score)}">${r.o.score}</div>` : `<div class="num big" title="Too few Pentakill games with it">–</div>`}</div>`).join("")}</div>`;
       return;
     }
     const tier = offer.length ? d.augments[offer[0]]?.[1] : undefined;
