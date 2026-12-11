@@ -1808,6 +1808,7 @@ private:
     static bool isChain(const Ability& a) { return a.casts > 1 && a.recastGap > 0; }
     // Attacks on one target in a row (afterAttacks), and the count each ability last cast at.
     int stackUid_ = -1, stackCount_ = 0;
+    std::optional<DamageType> repeatType_;  // set while a spellblade's repeat on-hit applies (deal uses this type)
     std::vector<std::pair<int, int>> castStack_;
     std::vector<size_t> order_;
     std::vector<std::pair<double, double>> cc_;
@@ -4545,6 +4546,7 @@ private:
     double deal(Enemy* target, double raw, DamageType type, Source src, bool physicalAttack = false, int itemFx = FxNone) {
         if (!target || !target->alive || raw <= 0) return 0.0;
         if (t_ < target->invulnUntil) return 0.0;  // invulnerable or in stasis: no damage of any kind (League wiki)
+        if (repeatType_) type = *repeatType_;  // Dusk and Dawn's repeat on-hit, below
         // Enchanting Butterflies: with all of them gathered, damaging an enemy fires them all at it (the first at
         // full damage, the rest at butterfly_repeat).
         if (butterflies_ > 0 && butterflies_ >= static_cast<int>(FX("butterfly_max"))) {
@@ -6110,7 +6112,11 @@ private:
             // Its repeat on-hit is the attack's on-hit again, so a kit that stacks from basic attacks on-hit on that
             // target counts it too (Nico in game 2026-12-11: Gwen gets a second Snippy stack from it).
             if (e->uid == stackUid_) ++stackCount_;
+            // The wiki (Dusk and Dawn notes): the repeat turns every on-hit effect it applies into the spellblade's own
+            // damage type.
+            repeatType_ = get(f, "spellblade_magic") > 0 ? DamageType::Magic : DamageType::Physical;
             onHitAgain(e, get(f, "spellblade_onhit"));
+            repeatType_.reset();
         }
     }
     void onHitAgain(Enemy* e, double eff, const Trig* from = nullptr) {

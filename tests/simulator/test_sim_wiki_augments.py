@@ -329,3 +329,17 @@ def test_dusk_and_dawn_repeat_onhit_adds_a_snippy_stack(run_sim, tmp_path):
         summary = json.loads(out.stdout)["builds"][0]["summary"]
         share[label] = summary["share_by_source"]["Q"] * summary["damage_per_fight"]
     assert share["with"] > 1.05 * share["without"], share
+
+
+def test_dusk_and_dawn_repeat_onhit_takes_the_spellblade_damage_type(run_sim, tmp_path):
+    """The wiki (Dusk and Dawn notes): the repeat on-hit turns every on-hit effect it applies into the spellblade's
+    damage type, magic. So Blade of the Ruined King's physical on-hit lands at most once per attack."""
+    import json
+    trace = tmp_path / "gwen.json"
+    run_sim("mayhem_sim", ["--champ", "Gwen", "--items", "nashors,dusk_and_dawn,botrk", "--set",
+                           "level=14,team_size=1,enemy_damage_scale=0", "--trials", "1", "--seed", "2", "--trace", trace],
+            check=True)
+    events = json.loads(trace.read_text())["events"]
+    attacks = sum(1 for e in events if e["k"] == "attack")
+    item_physical = sum(1 for e in events if e["k"] == "damage" and e["src"] == 5 and e["x"] == "physical")
+    assert attacks >= 10 and item_physical <= attacks, (attacks, item_physical)
