@@ -828,6 +828,15 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
             .filter(|d| crate::owner_dir(d))
             .and_then(|_| app.state::<ingame::Shared>().lock().unwrap().live_call())
             .map_or(Value::Null, |(win, ff)| json!({"win": win, "surrender": ff})),
+        // Owner build only (Nico 2026-12-11, a fun tip): the skin you play and every other player's skin name, so the
+        // page can suggest a form-changing skin's form (Elementalist Lux, DJ Sona, Gun Goddess Miss Fortune) that
+        // matches the lobby's themes. Names only, never art.
+        "skins": app
+            .path()
+            .app_data_dir()
+            .ok()
+            .filter(|d| crate::owner_dir(d))
+            .map_or(Value::Null, |_| skins_of(&players, row)),
     });
     app.state::<Shared>().lock().unwrap().live_seen = true;
     send(app, format!("window.showGame({game})"));
@@ -839,6 +848,18 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
     if place && second_screen_on(app) {
         to_second_screen(app);
     }
+}
+
+/// Your skin's name and the other nine players' (Live Client Data /playerlist skinName; empty for a default skin).
+fn skins_of(players: &[Value], row: &Value) -> Value {
+    let name = |p: &Value| p.get("skinName").and_then(Value::as_str).filter(|n| *n != "default").unwrap_or("").to_string();
+    let others: Vec<String> = players
+        .iter()
+        .filter(|p| !std::ptr::eq(*p as *const Value, row as *const Value))
+        .map(name)
+        .filter(|n| !n.is_empty())
+        .collect();
+    json!({ "mine": name(row), "others": others })
 }
 
 /// The loading screen (Nico 2026-12-06: "See if build can already adjust based on enemy loading screen"): the game's
@@ -1139,6 +1160,20 @@ mod tests {
         let s = sample_from(600.0, "ORDER", &players, &events, &fit);
         assert_eq!((s.kills, s.levels, s.towers), (3.0, 2.0, 1.0));
         assert!((s.comp - 0.03).abs() < 1e-9);
+    }
+
+    #[test]
+    fn skins_list_yours_and_the_other_named_skins() {
+        let players = vec![
+            json!({"championName": "Lux", "skinName": "Elementalist Lux"}),
+            json!({"championName": "Lee Sin", "skinName": "Storm Dragon Lee Sin"}),
+            json!({"championName": "Brand", "skinName": "default"}),
+            json!({"championName": "Jinx"}),
+        ];
+        assert_eq!(
+            skins_of(&players, &players[0]),
+            json!({"mine": "Elementalist Lux", "others": ["Storm Dragon Lee Sin"]})
+        );
     }
 
     #[test]
