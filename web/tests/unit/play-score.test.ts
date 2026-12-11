@@ -42,4 +42,14 @@ describe("play score (personal DeepScore's in-game stats)", () => {
     const plain = blendedScores(rows.map((r) => ({ ...r, pn: 0 })), 32 / 60);
     expect(plain[2].deepScore).toBeGreaterThan(plain[0].deepScore);
   });
+  it("doesn't let one or two big games put a rarely played champion above a steady one", () => {
+    const avg = { n: 30, w: 16, pn: 30, res: [0, 0], con: [0, 0, 0] };
+    const rows = [
+      { n: 40, w: 22, pn: 40, res: [10, 8], con: [6, 3, 4] }, // steady: a quarter spread better every game
+      { n: 1, w: 1, pn: 1, res: [3, 3], con: [3, 3, 3] }, // one huge game
+      ...Array.from({ length: 6 }, () => avg),
+    ];
+    const s = blendedScores(rows, 0.53);
+    expect(s[0].deepScore).toBeGreaterThan(s[1].deepScore);
+  });
 });

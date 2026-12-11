@@ -47,9 +47,14 @@ export function personalScores(picks: { n: number; w: number }[], mean: number):
   return grade(picks.map((p) => lowerBound(p.w / Math.max(1, p.n), p.n, mean, PERSONAL_PRIOR)));
 }
 
-/** Pseudo-games of an average game added to each champion's play parts (lib/play-score.ts), so a few good games
- *  don't lift a champion on their own. */
-export const PLAY_PRIOR = 4;
+/** Pseudo-games of an average game added to each champion's results and contribution parts (lib/play-score.ts), so
+ *  a few good games don't lift a champion on their own. Each is game-to-game noise over the real spread between the
+ *  player's champions (empirical Bayes, research/personal-score/shrink.py): results settle faster than contribution. */
+export const PLAY_PRIOR = { res: 6, con: 13 } as const;
+/** One game's spread on each part (takedowns, fewer deaths; damage, taken, healing): each average is ranked on the
+ *  low end of its likely range (one spread over the root of games), as the win-rate part is (lib/deepscore.ts
+ *  lowerBound), so champions with few games sit lower instead of riding one or two big games. */
+const PLAY_SPREAD = { res: [0.98, 0.91], con: [1.21, 0.65, 1.27] } as const;
 
 const zs = (v: number[]) => {
   const m = v.reduce((a, b) => a + b, 0) / v.length;
@@ -72,7 +77,8 @@ export function blendedScores(picks: { n: number; w: number; pn: number; res: nu
   const wins = picks.map((p) => lowerBound(p.w / Math.max(1, p.n), p.n, mean, PERSONAL_PRIOR));
   const base = gradeAgainst(wins, wins);
   if (picks.length < 2 || !picks.some((p) => p.pn > 0)) return base;
-  const avg = (key: "res" | "con", i: number) => picks.map((p) => p[key][i] / (p.pn + PLAY_PRIOR));
+  const avg = (key: "res" | "con", i: number) =>
+    picks.map((p) => p[key][i] / (p.pn + PLAY_PRIOR[key]) - PLAY_SPREAD[key][i] / Math.sqrt(p.pn + PLAY_PRIOR[key]));
   const results = zMean([avg("res", 0), avg("res", 1)]);
   const contribution = zMean([avg("con", 0), avg("con", 1), avg("con", 2)]);
   const zw = zs(wins);
