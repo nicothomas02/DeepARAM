@@ -408,8 +408,6 @@
  "Set 1": "Set 1",
  "Set 2": "Set 2",
  "Set 3": "Set 3",
- "{set} recap": "Rekap {set}",
- "All-time recap": "Rekap sepanjang masa",
  "{h} hours played": "{h} jam bermain",
  "{n} kills": "{n} kill",
  "Top teammate": "Rekan setim teratas",
@@ -492,5 +490,7 @@
  "pts vs your usual game": "poin vs permainan biasamu",
  "Epic": "Epik",
  "Basic": "Dasar",
- "Starter": "Awal"
+ "Starter": "Awal",
+ "{set} at a glance": "{set} sekilas",
+ "All time at a glance": "Semua waktu sekilas"
 }

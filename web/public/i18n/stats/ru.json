@@ -408,8 +408,6 @@
  "Set 1": "Сет 1",
  "Set 2": "Сет 2",
  "Set 3": "Сет 3",
- "{set} recap": "Итоги: {set}",
- "All-time recap": "Итоги за всё время",
  "{h} hours played": "{h} ч в игре",
  "{n} kills": "{n} убийств",
  "Top teammate": "Главный союзник",
@@ -492,5 +490,7 @@
  "pts vs your usual game": "п. против вашей обычной игры",
  "Epic": "Эпические",
  "Basic": "Базовые",
- "Starter": "Стартовые"
+ "Starter": "Стартовые",
+ "{set} at a glance": "{set} вкратце",
+ "All time at a glance": "Всё время вкратце"
 }

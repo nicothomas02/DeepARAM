@@ -408,8 +408,6 @@
  "Set 1": "セット1",
  "Set 2": "セット2",
  "Set 3": "セット3",
- "{set} recap": "{set}の振り返り",
- "All-time recap": "全期間の振り返り",
  "{h} hours played": "{h}時間プレイ",
  "{n} kills": "{n}キル",
  "Top teammate": "よく組んだ味方",
@@ -492,5 +490,7 @@
  "pts vs your usual game": "いつもの試合との差（pt）",
  "Epic": "エピック",
  "Basic": "ベーシック",
- "Starter": "スターター"
+ "Starter": "スターター",
+ "{set} at a glance": "{set}をひと目で",
+ "All time at a glance": "全期間をひと目で"
 }

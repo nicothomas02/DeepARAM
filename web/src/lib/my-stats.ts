@@ -457,7 +457,7 @@ export function teamMakeup(games: HistoryGame[], me: string, classOf: (championI
 }
 
 // ---------- set recaps ----------
-// Mayhem Tracker-style season recaps (Nico 2026-12-10): the whole page can show one Mayhem set (lib/sets.ts) or all
+// Per-set recaps (Nico 2026-12-10): the whole page can show one Mayhem set (lib/sets.ts) or all
 // time, and a recap card sums that span up.
 
 /** The set a saved game was played in ("Set 3"), from its client version; null without one. */
@@ -742,7 +742,7 @@ export function mateFun(games: HistoryGame[], me: string, min = 5) {
 
 // ---------- one game ----------
 
-/** One saved game in full (Mayhem Tracker-style breakdown, Nico 2026-12-10): your stats, augments and items, both
+/** One saved game in full (Nico 2026-12-10): your stats, augments and items, both
  *  teams (teammates with their Riot ID and stats; the other team champions only, with kills and deaths counted from
  *  the kill list when there is one) and every kill with its time and place. Null when it isn't one of your games. */
 export function gameDetail(games: HistoryGame[], me: string, id: number) {

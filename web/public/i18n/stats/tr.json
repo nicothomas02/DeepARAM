@@ -408,8 +408,6 @@
  "Set 1": "Set 1",
  "Set 2": "Set 2",
  "Set 3": "Set 3",
- "{set} recap": "{set} özeti",
- "All-time recap": "Tüm zamanlar özeti",
  "{h} hours played": "{h} saat oynandı",
  "{n} kills": "{n} öldürme",
  "Top teammate": "En sık takım arkadaşı",
@@ -492,5 +490,7 @@
  "pts vs your usual game": "puan, olağan oyununa göre",
  "Epic": "Destansı",
  "Basic": "Temel",
- "Starter": "Başlangıç"
+ "Starter": "Başlangıç",
+ "{set} at a glance": "{set} bir bakışta",
+ "All time at a glance": "Tüm zamanlar bir bakışta"
 }

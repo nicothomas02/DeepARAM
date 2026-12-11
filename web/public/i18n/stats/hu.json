@@ -408,8 +408,6 @@
  "Set 1": "Szett 1",
  "Set 2": "Szett 2",
  "Set 3": "Szett 3",
- "{set} recap": "{set} összefoglaló",
- "All-time recap": "Összesített összefoglaló",
  "{h} hours played": "{h} óra játék",
  "{n} kills": "{n} ölés",
  "Top teammate": "Leggyakoribb csapattárs",
@@ -492,5 +490,7 @@
  "pts vs your usual game": "pont a szokásos meccsedhez képest",
  "Epic": "Epikus",
  "Basic": "Alap",
- "Starter": "Kezdő"
+ "Starter": "Kezdő",
+ "{set} at a glance": "{set} egy pillantással",
+ "All time at a glance": "Minden egy pillantással"
 }

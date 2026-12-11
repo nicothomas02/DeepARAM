@@ -408,8 +408,6 @@
  "Set 1": "Set 1",
  "Set 2": "Set 2",
  "Set 3": "Set 3",
- "{set} recap": "{set} recap",
- "All-time recap": "All-time recap",
  "{h} hours played": "{h} hours played",
  "{n} kills": "{n} kills",
  "Top teammate": "Top teammate",
@@ -492,5 +490,7 @@
  "pts vs your usual game": "pts vs your usual game",
  "Epic": "Epic",
  "Basic": "Basic",
- "Starter": "Starter"
+ "Starter": "Starter",
+ "{set} at a glance": "{set} at a glance",
+ "All time at a glance": "All time at a glance"
 }

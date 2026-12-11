@@ -408,8 +408,6 @@
  "Set 1": "เซ็ต 1",
  "Set 2": "เซ็ต 2",
  "Set 3": "เซ็ต 3",
- "{set} recap": "สรุป {set}",
- "All-time recap": "สรุปตลอดกาล",
  "{h} hours played": "เล่นไป {h} ชั่วโมง",
  "{n} kills": "{n} คิล",
  "Top teammate": "เพื่อนร่วมทีมอันดับหนึ่ง",
@@ -492,5 +490,7 @@
  "pts vs your usual game": "แต้มเทียบเกมปกติของคุณ",
  "Epic": "ระดับมหากาพย์",
  "Basic": "พื้นฐาน",
- "Starter": "เริ่มต้น"
+ "Starter": "เริ่มต้น",
+ "{set} at a glance": "{set} แบบสรุป",
+ "All time at a glance": "ทั้งหมดแบบสรุป"
 }

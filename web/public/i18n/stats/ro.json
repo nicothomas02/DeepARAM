@@ -408,8 +408,6 @@
  "Set 1": "Set 1",
  "Set 2": "Set 2",
  "Set 3": "Set 3",
- "{set} recap": "Rezumat {set}",
- "All-time recap": "Rezumat din totdeauna",
  "{h} hours played": "{h} ore jucate",
  "{n} kills": "{n} ucideri",
  "Top teammate": "Coechipier de top",
@@ -492,5 +490,7 @@
  "pts vs your usual game": "pct. față de meciul tău obișnuit",
  "Epic": "Epic",
  "Basic": "De bază",
- "Starter": "De start"
+ "Starter": "De start",
+ "{set} at a glance": "{set} pe scurt",
+ "All time at a glance": "Totul pe scurt"
 }

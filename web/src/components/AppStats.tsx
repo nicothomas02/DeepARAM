@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- small local icons */
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import championIds from "@/data/champion-ids.json";
@@ -118,7 +118,7 @@ function useHref() {
   };
 }
 
-/** All time or one Mayhem set, for every section on the page (Nico 2026-12-10, Mayhem Tracker-style season recaps). */
+/** All time or one Mayhem set, for every section on the page (Nico 2026-12-10, per-set recaps). */
 function ScopeBar({ sets, scope }: { sets: { name: string; n: number }[]; scope: string | null }) {
   const t = useT("stats");
   const router = useRouter();
@@ -141,6 +141,22 @@ function ScopeBar({ sets, scope }: { sets: { name: string; n: number }[]; scope:
         </button>
       ))}
     </div>
+  );
+}
+
+/** A section folded to a small tile (icon + title); opening it shows the section across the row (globals.css
+ *  .app-stats-fold). Open by default with `open`. */
+function Fold({ icon, title, open = false, children }: { icon: string; title: string; open?: boolean; children: ReactNode }) {
+  return (
+    <details className="app-stats-fold" open={open}>
+      <summary>
+        <span className="app-stats-fold-icon" aria-hidden="true">
+          {icon}
+        </span>
+        <span className="app-stats-fold-title">{title}</span>
+      </summary>
+      {children}
+    </details>
   );
 }
 
@@ -191,7 +207,6 @@ function Overview({ h }: { h: History }) {
         )}
       </h3>
       <Form games={s.recent} label={t("Recent games")} />
-      <Calendar h={h} />
       <h3 className="app-stats-head">{t("Champions")}</h3>
       <div className="seg app-stats-scope" role="group" aria-label={t("Champions")}>
         <button type="button" aria-pressed={!wall} onClick={() => setWall(false)}>
@@ -204,23 +219,46 @@ function Overview({ h }: { h: History }) {
       {wall ? (
         <IconWall champions={s.champions} />
       ) : (
-        <DataTable columns={columns} rows={rows} initialSort={{ key: "deepScore", desc: true }} searchKey="champion" searchLabel={t("Find a champion")} />
+        <DataTable columns={columns} rows={rows} initialSort={{ key: "games", desc: true }} pageSize={15} searchKey="champion" searchLabel={t("Find a champion")} />
       )}
-      <Trends h={h} />
-      <Patches h={h} />
-      <Faced h={h} />
-      <AugmentsAll h={h} />
-      <Curve h={h} />
-      <Deaths h={h} />
-      <Fun h={h} />
+      {/* Who you play with, right under your champions (Nico 2026-12-11: "most played with teammates moved up"). */}
       <Allies h={h} />
-      <MateFun h={h} />
-      <Makeup h={h} />
+      {/* Everything else folds to small tiles; a tap opens one across the row (Nico 2026-12-11: "each card take up
+          less space by default (have some expand)"). */}
+      <div className="app-stats-folds">
+        <Fold icon="📅" title={t("Activity")}>
+          <Calendar h={h} />
+        </Fold>
+        <Fold icon="📈" title={t("Win rate")}>
+          <Trends h={h} />
+        </Fold>
+        <Fold icon="🩹" title={t("Form by patch")}>
+          <Patches h={h} />
+        </Fold>
+        <Fold icon="⚔️" title={t("Champions you face")}>
+          <Faced h={h} />
+        </Fold>
+        <Fold icon="✨" title={t("Augments")}>
+          <AugmentsAll h={h} />
+        </Fold>
+        <Fold icon="📚" title={t("Learning curve")}>
+          <Curve h={h} />
+        </Fold>
+        <Fold icon="💀" title={t("How you die")}>
+          <Deaths h={h} />
+        </Fold>
+        <Fold icon="🏆" title={t("Hall of fame")}>
+          <Fun h={h} />
+        </Fold>
+        <Fold icon="🧩" title={t("Team makeup")}>
+          <Makeup h={h} />
+        </Fold>
+      </div>
     </div>
   );
 }
 
-/** The span on screen summed up (all time or one set), Mayhem Tracker-style, with a shareable image (Nico 2026-12-10). */
+/** The span on screen summed up (all time or one set), with a shareable image (Nico 2026-12-10). */
 function Recap({ h }: { h: History }) {
   const t = useT("stats");
   const names = useNames();
@@ -240,7 +278,7 @@ function Recap({ h }: { h: History }) {
   const rate = r.wins / r.games;
   const champ = (id: number) => names("champions", ALIAS[id] ?? "", NAMES[ALIAS[id]] ?? "");
   const augment = r.augment ? (dict?.augments[r.augment.id] ?? null) : null;
-  const title = scope ? t("{set} recap", { set: t(scope) }) : t("All-time recap");
+  const title = scope ? t("{set} at a glance", { set: t(scope) }) : t("All time at a glance");
   const tiles: [string, string, string?][] = [
     [r.games.toLocaleString(), t("Games"), t("{h} hours played", { h: Math.round(r.hours).toLocaleString() })],
     [pct(rate), t("Win rate"), `${r.wins}–${r.games - r.wins}`],
@@ -421,7 +459,7 @@ async function recapImage(d: { title: string; who: string; tiles: [string, strin
 const MAP12 = { minX: -28, minY: -19, maxX: 12849, maxY: 12858 };
 
 /** One game in full (?game=): result, your stats, augments and items, both teams, a kill timeline and kill map, and a
- *  shareable image (Nico 2026-12-10, Mayhem Tracker-style breakdowns). Always from all your games, whatever set is on. */
+ *  shareable image (Nico 2026-12-10). Always from all your games, whatever set is on. */
 function GameView({ h, id }: { h: History; id: number }) {
   const href = useHref();
   const t = useT("stats");
@@ -885,7 +923,7 @@ function Faced({ h }: { h: History }) {
   );
 }
 
-/** Every augment you took across all champions, and pairs you held together (Mayhem Tracker has augment stats). */
+/** Every augment you took across all champions, and pairs you held together. */
 function AugmentsAll({ h }: { h: History }) {
   const t = useT("stats");
   const names = useNames();
@@ -933,7 +971,7 @@ function AugmentsAll({ h }: { h: History }) {
           {t("Augment pairs")}
         </button>
       </div>
-      <DataTable key={view} columns={columns} rows={rows} initialSort={{ key: "deepScore", desc: true }} searchKey={view === "one" ? "augment" : "pair"} searchLabel={t("Find an augment")} />
+      <DataTable key={view} columns={columns} rows={rows} initialSort={{ key: "games", desc: true }} searchKey={view === "one" ? "augment" : "pair"} searchLabel={t("Find an augment")} />
     </>
   );
 }
@@ -1453,7 +1491,8 @@ function Allies({ h }: { h: History }) {
           {t("{n} players met once not shown", { n: a.once.toLocaleString() })}
         </small>
       </h3>
-      <DataTable columns={columns} rows={rows} initialSort={{ key: "games", desc: true }} searchKey="player" searchLabel={t("Find a player")} />
+      <MateFun h={h} />
+      <DataTable columns={columns} rows={rows} initialSort={{ key: "games", desc: true }} pageSize={10} searchKey="player" searchLabel={t("Find a player")} />
     </>
   );
 }
@@ -1538,14 +1577,14 @@ function ChampionView({ h, alias, id }: { h: History; alias: string; id: number 
   const augColumns: Column[] = [
     { key: "augment", label: t("Augment"), format: "augment" },
     { key: "deepScore", label: "DeepScore", format: "deepscore", hint: MY_DEEPSCORE_HELP },
-    { key: "picks", label: t("Picks"), format: "int", phone: "hide" },
+    { key: "picks", label: t("Picks"), format: "int" },
     { key: "winRate", label: t("Win rate"), format: "pct" },
   ];
   const augRows: Row[] = s.augments.map((a) => ({ id: a.id, augment: dict?.augments[a.id] ?? t("Augment {id}", { id: a.id }), deepScore: a.deepScore, edge: a.edge, picks: a.n, winRate: a.w / a.n }));
   const itemColumns: Column[] = [
     { key: "item", label: t("Item"), format: "item" },
     { key: "deepScore", label: "DeepScore", format: "deepscore", hint: MY_DEEPSCORE_HELP },
-    { key: "picks", label: t("Games"), format: "int", phone: "hide" },
+    { key: "picks", label: t("Games"), format: "int" },
     { key: "winRate", label: t("Win rate"), format: "pct" },
   ];
   // Items by tier (Nico 2026-12-11: "so legendaries aren't being compared to epic components"): one tier at a time,
@@ -1635,7 +1674,7 @@ function ChampionView({ h, alias, id }: { h: History; alias: string; id: number 
       {augRows.length > 0 && (
         <>
           <h3 className="app-stats-head">{t("Augments")}</h3>
-          <DataTable columns={augColumns} rows={augRows} initialSort={{ key: "deepScore", desc: true }} />
+          <DataTable columns={augColumns} rows={augRows} initialSort={{ key: "picks", desc: true }} />
         </>
       )}
       {s.items.length > 0 && (
@@ -1652,7 +1691,7 @@ function ChampionView({ h, alias, id }: { h: History; alias: string; id: number 
               ))}
             </div>
           )}
-          <DataTable key={tier} columns={itemColumns} rows={itemRows} initialSort={{ key: "deepScore", desc: true }} />
+          <DataTable key={tier} columns={itemColumns} rows={itemRows} initialSort={{ key: "picks", desc: true }} />
         </>
       )}
       <h3 className="app-stats-head">{t("Games")}</h3>
@@ -1780,20 +1819,20 @@ function AllyView({ h, allyKey }: { h: History; allyKey: string }) {
         {t("Recent games together")} <small className="muted">{`${formWins}–${form.length - formWins}`}</small>
       </h3>
       <Form games={form} label={t("Their champions, newest first")} />
-      <h3 className="app-stats-head">{t("Your champions with them")}</h3>
-      <DataTable columns={champColumns.map((c) => (c.key === "champion" ? { ...c, hrefKey: "open" } : c))} rows={champRows(s.mine, true)} initialSort={{ key: "deepScore", desc: true }} />
       <h3 className="app-stats-head">{t("Their champions")}</h3>
-      <DataTable columns={champColumns} rows={champRows(s.theirs, false)} initialSort={{ key: "deepScore", desc: true }} />
+      <DataTable columns={champColumns} rows={champRows(s.theirs, false)} initialSort={{ key: "games", desc: true }} pageSize={10} />
+      <h3 className="app-stats-head">{t("Your champions with them")}</h3>
+      <DataTable columns={champColumns.map((c) => (c.key === "champion" ? { ...c, hrefKey: "open" } : c))} rows={champRows(s.mine, true)} initialSort={{ key: "games", desc: true }} pageSize={10} />
       {duoRows.length > 1 && (
         <>
           <h3 className="app-stats-head">
             {t("Duos")} <small className="muted">{t("Your champion + theirs")}</small>
           </h3>
-          <DataTable columns={duoColumns} rows={duoRows} initialSort={{ key: "deepScore", desc: true }} />
+          <DataTable columns={duoColumns} rows={duoRows} initialSort={{ key: "games", desc: true }} pageSize={10} />
         </>
       )}
       <h3 className="app-stats-head">{t("Games together")}</h3>
-      <DataTable columns={gameColumns} rows={gameRows} initialSort={{ key: "played", desc: true }} />
+      <DataTable columns={gameColumns} rows={gameRows} initialSort={{ key: "played", desc: true }} pageSize={10} />
     </div>
   );
 }

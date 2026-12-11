@@ -408,8 +408,6 @@
  "Set 1": "Bộ 1",
  "Set 2": "Bộ 2",
  "Set 3": "Bộ 3",
- "{set} recap": "Tổng kết {set}",
- "All-time recap": "Tổng kết toàn thời gian",
  "{h} hours played": "{h} giờ chơi",
  "{n} kills": "{n} mạng hạ gục",
  "Top teammate": "Đồng đội hàng đầu",
@@ -492,5 +490,7 @@
  "pts vs your usual game": "điểm so với trận thông thường của bạn",
  "Epic": "Sử thi",
  "Basic": "Cơ bản",
- "Starter": "Khởi đầu"
+ "Starter": "Khởi đầu",
+ "{set} at a glance": "{set} trong nháy mắt",
+ "All time at a glance": "Mọi lúc trong nháy mắt"
 }

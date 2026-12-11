@@ -408,8 +408,6 @@
  "Set 1": "Zestaw 1",
  "Set 2": "Zestaw 2",
  "Set 3": "Zestaw 3",
- "{set} recap": "Podsumowanie: {set}",
- "All-time recap": "Podsumowanie wszech czasów",
  "{h} hours played": "{h} godz. gry",
  "{n} kills": "{n} zabójstw",
  "Top teammate": "Najczęstszy sojusznik",
@@ -492,5 +490,7 @@
  "pts vs your usual game": "pkt względem twojej typowej gry",
  "Epic": "Epicki",
  "Basic": "Podstawowy",
- "Starter": "Startowy"
+ "Starter": "Startowy",
+ "{set} at a glance": "{set} w skrócie",
+ "All time at a glance": "Całość w skrócie"
 }

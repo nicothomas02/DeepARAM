@@ -408,8 +408,6 @@
  "Set 1": "Sada 1",
  "Set 2": "Sada 2",
  "Set 3": "Sada 3",
- "{set} recap": "Shrnutí: {set}",
- "All-time recap": "Shrnutí za celou dobu",
  "{h} hours played": "{h} hodin hraní",
  "{n} kills": "{n} zabití",
  "Top teammate": "Nejčastější spoluhráč",
@@ -492,5 +490,7 @@
  "pts vs your usual game": "b. oproti tvé běžné hře",
  "Epic": "Epický",
  "Basic": "Základní",
- "Starter": "Startovní"
+ "Starter": "Startovní",
+ "{set} at a glance": "{set} v kostce",
+ "All time at a glance": "Celá historie v kostce"
 }

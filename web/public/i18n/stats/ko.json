@@ -408,8 +408,6 @@
  "Set 1": "세트 1",
  "Set 2": "세트 2",
  "Set 3": "세트 3",
- "{set} recap": "{set} 결산",
- "All-time recap": "전체 기간 결산",
  "{h} hours played": "{h}시간 플레이",
  "{n} kills": "{n}킬",
  "Top teammate": "가장 많이 함께한 팀원",
@@ -492,5 +490,7 @@
  "pts vs your usual game": "평소 게임 대비 포인트",
  "Epic": "서사",
  "Basic": "기본",
- "Starter": "시작"
+ "Starter": "시작",
+ "{set} at a glance": "{set} 한눈에 보기",
+ "All time at a glance": "전체 기간 한눈에 보기"
 }

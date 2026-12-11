@@ -408,8 +408,6 @@
  "Set 1": "المجموعة 1",
  "Set 2": "المجموعة 2",
  "Set 3": "المجموعة 3",
- "{set} recap": "ملخص {set}",
- "All-time recap": "ملخص كل الأوقات",
  "{h} hours played": "{h} ساعة لعب",
  "{n} kills": "{n} قتل",
  "Top teammate": "أكثر زميل",
@@ -492,5 +490,7 @@
  "pts vs your usual game": "نقطة مقابل لعبتك المعتادة",
  "Epic": "ملحمي",
  "Basic": "أساسي",
- "Starter": "بداية"
+ "Starter": "بداية",
+ "{set} at a glance": "{set} في لمحة",
+ "All time at a glance": "كل الأوقات في لمحة"
 }

@@ -408,8 +408,6 @@
  "Set 1": "赛季 1",
  "Set 2": "赛季 2",
  "Set 3": "赛季 3",
- "{set} recap": "{set} 回顾",
- "All-time recap": "全部时间回顾",
  "{h} hours played": "游戏 {h} 小时",
  "{n} kills": "{n} 次击杀",
  "Top teammate": "最常组队的队友",
@@ -492,5 +490,7 @@
  "pts vs your usual game": "与你平常对局相比的分差",
  "Epic": "史诗",
  "Basic": "基础",
- "Starter": "初始"
+ "Starter": "初始",
+ "{set} at a glance": "{set} 一览",
+ "All time at a glance": "全部时间一览"
 }
