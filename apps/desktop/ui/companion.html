@@ -848,6 +848,10 @@
   // Pentakill's empowerments come as augment ids the ranking data doesn't name (Nico 2026-11-24: not "#3172").
   /** @type {Record<number, string>} */
   const PENTA = { 3170: "HEAVY · Q", 3171: "POWER · W", 3172: "THRASH · E", 3173: "DOOM · R", 3176: "Pentakill" };
+  // Every augment's name, for cards with no stats yet (King Me, 2026-12-11): shown by name, unscored.
+  /** @type {Record<string, string>} */
+  let allNames = {};
+  fetch(`${SITE}/data/game-names.json`).then((r) => r.json()).then((j) => { allNames = j?.augments ?? {}; }).catch(() => {});
   const EMPOWER_IDS = [3170, 3171, 3172, 3173];
   const SLOT_ORDER = ["Q", "W", "E", "R"];
   /** This champion's Empower picks from the overlay feed (app/data/overlay.json pentakill), or null. */
@@ -1020,7 +1024,7 @@
     const d = d0;
     const taken = getTaken(game);
     /** @param {number} id */
-    const name = (id) => d.augments[id]?.[0] ?? PENTA[id] ?? `#${id}`;
+    const name = (id) => d.augments[id]?.[0] ?? PENTA[id] ?? allNames[id] ?? `#${id}`;
     const tier = offer.length ? d.augments[offer[0]]?.[1] : undefined;
     const ranked = rankAugments(d, ck, taken, tier);
     const kit = await loadKit();
@@ -1105,7 +1109,7 @@
     const d = d0;
     const taken = getTaken(game);
     /** @param {number} id */
-    const name = (id) => d.augments[id]?.[0] ?? PENTA[id] ?? `#${id}`;
+    const name = (id) => d.augments[id]?.[0] ?? PENTA[id] ?? allNames[id] ?? `#${id}`;
     // Pentakill's Empower cards on offer (Nico 2026-12-11: the app hadn't ranked them): best first by the Pentakill
     // tab's DeepScore for this champion (real Pentakill games, AramHex), the start list before level 18 and the level 18
     // list (the ultimate allowed) after; an ability already Empowered is left out. Highlight only.
@@ -2067,7 +2071,7 @@
   async function showCard(img, kind, id, x, y) {
     const [pv, pk, kd] = await Promise.all([loadPrevs(), loadPicks(), loadKinds()]);
     if (hvEl !== img) return;
-    const name = kind === "items" ? kd?.recipes?.[id]?.[0] : pk?.augments?.[id]?.[0] ?? PENTA[id];
+    const name = kind === "items" ? kd?.recipes?.[id]?.[0] : pk?.augments?.[id]?.[0] ?? PENTA[id] ?? allNames[id];
     if (!name) return;
     // The site's hover data (previews.json): gold, stats and who builds it (items) or who it suits (augments), and the
     // official description. Never a win or pick rate.
