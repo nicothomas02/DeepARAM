@@ -1,5 +1,5 @@
 {
-"about": "Card slot swaps (Nico 2026-12-04 asks; research/card-slots): a later option takes a card item's place (5th/6th items, and a core item where the swapped core is one of the champion's real 3-item cores) with 1,000+ games and 2%+ pick, in two tiers. Clear: real games show it clearly ahead (1+ pt, 3+ standard errors) and the simulator agrees (level 15, card build vs the swapped build: default fight mix damage +1% or more, time alive down at most 2%; full 5v5 fights vs a mixed team, five tanks and five mages: no team below -2% damage). Even (Nico: balance play rate with win rate, so a popular item that isn't better gives way): real games rate it at least as high and the simulator clearly favours it (mix damage +3% or more, time alive down at most 2% in the mix and in every 5v5 team, no team below -2% damage). Enchanter ally-buff items are left out (the simulator doesn't count ally buffs yet). Items whose stacks the simulator undercounts (Mana Charge items, Hubris) are never swapped out. Champions whose role score is support are judged on heal and shield given in place of damage. Keys: champion id -> {card item base id: replacement base id}. Since 2026-12-05: the replacement needs 2%+ of the champion's games, or 1%+ with a real lead beyond noise (z >= 1.96); swaps follow the card's style (heal and shield given only on support cards; no support-only item on an AP or AD card). Since 2026-12-11 (Nico's card 'Swap when real + sim agree', research/card-slots/slot_swaps_rare.py): also rarer items whose real lead over the card item in their buy slot clears 1 pt + 2 SE; replacements whose buyers are augment-led (40%+ of the role's buyers hold an augment that drives the item) are left out, old ones included. Items that pay off only in some games (an augment drives them, or their buyers face a particular enemy team: research/rare-items/circumstances.py) stay in-game options, and every gap must also clear on augment-free games (augment_free.json: Nico, 'keep default build as assuming no augments impacting build'). Since 2026-12-11 (Nico's card 'Raise the card swap minimum pick rate from 0.5% to 2%?'): every replacement needs 2%+ of the champion's games; in owner-archive games the swaps never saw (Nico's own left out), replacements under 2% went 7-23, -25.2 +- 10.8 pts vs the card item, 2%+ swaps +2.9 +- 2.5 (research/card-slots/min_pick_sweep.py). Rarer items stay page options and in-game answers. Since 2026-12-11 (Nico's card 'Data first'): real games decide a rarer swap unless the calibrated simulator is clearly against it (worse than -1 pt; it was +0.5 or more): swaps blocked by the simulator alone did +1.7 +- 3.4 pts vs the card item in owner-archive games, shipped swaps +2.7 +- 2.5 (research/rare-items/high-score-left-out-2026-12-11.md).",
+"about": "Card slot swaps (Nico 2026-12-04 asks; research/card-slots): a later option takes a card item's place (5th/6th items, and a core item where the swapped core is one of the champion's real 3-item cores) with 1,000+ games and 2%+ pick, in two tiers. Clear: real games show it clearly ahead (1+ pt, 3+ standard errors) and the simulator agrees (level 15, card build vs the swapped build: default fight mix damage +1% or more, time alive down at most 2%; full 5v5 fights vs a mixed team, five tanks and five mages: no team below -2% damage). Even (Nico: balance play rate with win rate, so a popular item that isn't better gives way): real games rate it at least as high and the simulator clearly favours it (mix damage +3% or more, time alive down at most 2% in the mix and in every 5v5 team, no team below -2% damage). Enchanter ally-buff items are left out (the simulator doesn't count ally buffs yet). Items whose stacks the simulator undercounts (Mana Charge items, Hubris) are never swapped out. Champions whose role score is support are judged on heal and shield given in place of damage. Keys: champion id -> {card item base id: replacement base id}. Since 2026-12-05: the replacement needs 2%+ of the champion's games, or 1%+ with a real lead beyond noise (z >= 1.96); swaps follow the card's style (heal and shield given only on support cards; no support-only item on an AP or AD card). Since 2026-12-11 (Nico's card 'Swap when real + sim agree', research/card-slots/slot_swaps_rare.py): also rarer items whose real lead over the card item in their buy slot clears 1 pt + 2 SE; replacements whose buyers are augment-led (40%+ of the role's buyers hold an augment that drives the item) are left out, old ones included. Items that pay off only in some games (an augment drives them, or their buyers face a particular enemy team: research/rare-items/circumstances.py) stay in-game options, and every gap must also clear on augment-free games (augment_free.json: Nico, 'keep default build as assuming no augments impacting build'). Since 2026-12-11 (Nico's card 'Raise the card swap minimum pick rate from 0.5% to 2%?'): every replacement needs 2%+ of the champion's games; in owner-archive games the swaps never saw (Nico's own left out), replacements under 2% went 7-23, -25.2 +- 10.8 pts vs the card item, 2%+ swaps +2.9 +- 2.5 (research/card-slots/min_pick_sweep.py). Rarer items stay page options and in-game answers; since Nico's 2026-12-11 question on 1-2% items, a 1-2% replacement may swap when its real lead is 3+ standard errors and 2+ pts on augment-free games (owner archive +3.6 +- 8.7 pts vs the card item; the 1-2% band without that bar -4.3 +- 7.8). Since 2026-12-11 (Nico's card 'Data first'): real games decide a rarer swap unless the calibrated simulator is clearly against it (worse than -1 pt; it was +0.5 or more): swaps blocked by the simulator alone did +1.7 +- 3.4 pts vs the card item in owner-archive games, shipped swaps +2.7 +- 2.5 (research/rare-items/high-score-left-out-2026-12-11.md).",
 "champions": {
 "84": {
 "4646": 3135
@@ -50,7 +50,8 @@
 "3508": 6697
 },
 "131": {
-"3065": 3083
+"3065": 3083,
+"4646": 3119
 },
 "60": {
 "4646": 3135
@@ -87,7 +88,8 @@
 },
 "897": {
 "6662": 6664,
-"2504": 3065
+"2504": 3065,
+"3084": 3119
 },
 "30": {
 "3118": 3135,
@@ -118,7 +120,7 @@
 "236": {
 "6676": 3032,
 "6696": 3814,
-"3031": 2512
+"3031": 3046
 },
 "99": {
 "3118": 2503
@@ -141,8 +143,7 @@
 "3135": 4629
 },
 "950": {
-"6696": 6698,
-"6676": 3161
+"6696": 6698
 },
 "75": {
 "3075": 3161,
@@ -202,7 +203,8 @@
 "4645": 4633
 },
 "147": {
-"3116": 2503
+"3116": 2503,
+"4645": 3100
 },
 "102": {
 "6653": 2501
@@ -217,7 +219,7 @@
 },
 "50": {
 "3065": 3084,
-"3116": 3118
+"3116": 2503
 },
 "134": {
 "6655": 2503
@@ -248,7 +250,8 @@
 "3089": 6653
 },
 "29": {
-"2512": 3072
+"2512": 3072,
+"3085": 2523
 },
 "110": {
 "3124": 3032,
@@ -324,6 +327,9 @@
 "9": {
 "3157": 4646
 },
+"104": {
+"3031": 6699
+},
 "107": {
 "3031": 6696
 },
@@ -332,6 +338,9 @@
 },
 "126": {
 "3814": 3142
+},
+"142": {
+"4628": 3152
 },
 "16": {
 "2526": 4011
@@ -343,11 +352,14 @@
 "4628": 4629,
 "4005": 3115
 },
+"221": {
+"3072": 3139
+},
 "254": {
 "3031": 2501
 },
 "266": {
-"3065": 2501,
+"3065": 6696,
 "6610": 6699
 },
 "3": {
@@ -357,7 +369,8 @@
 "2504": 3119
 },
 "35": {
-"3031": 3508,
+"6676": 3046,
+"3031": 3814,
 "3036": 3142
 },
 "37": {
@@ -376,7 +389,11 @@
 "3065": 2517
 },
 "55": {
+"6672": 6631,
 "3153": 3087
+},
+"72": {
+"6665": 8020
 },
 "777": {
 "3036": 3046
@@ -400,6 +417,9 @@
 "888": {
 "3107": 4011,
 "6620": 6621
+},
+"901": {
+"3094": 3814
 },
 "902": {
 "6617": 4011
