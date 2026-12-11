@@ -1,6 +1,6 @@
 {
 "augments": {
-"1001": "Gain stacks when taking or dealing damage. For every 7 stacks, gain Adaptive Force, Armor, Magic Resist, Size, and Tenacity.",
+"1001": "Gain stacks when taking or dealing damage. For every 8 stacks, gain Adaptive Force, Armor, Magic Resist, Size, and Tenacity.",
 "1002": "Gain 100 Item Haste (equivalent to 50% Item CDR). Item Haste reduces the cooldown of all Item Abilities.",
 "1004": "Gain increased Ability Damage, Healing, Shielding, and Ability Haste, but you cannot use your Ultimate Ability.",
 "1005": "When moving towards allies with low Health, gain Movement Speed. Your Healing and Shielding are greater based on how low your target's Health is.",
@@ -171,6 +171,7 @@
 "2129": "Your your chosen ability deals damage in an area around it.",
 "2131": "Gain a Shield for every second you spend Channeling.",
 "2133": "After healing or shielding your ally with your chosen ability, your next basic attack gains attack range, attack speed and deals bonus max Health magic damage.",
+"2134": "Gain Surge Field Summoner Spell. On cast, spawn a Zone that grants you Movement Speed and Ability Haste.",
 "2135": "Attacks during your chosen ability gouge your target with Nails. Nails accumulate damage, execute, and grant Movement Speed upon expiration.",
 "2136": "Striking enemy champions with your chosen ability forges a bond of Friendship. your chosen ability gains temporarily increased damage based on your level of Friendship.",
 "2138": "This effect can stack.",

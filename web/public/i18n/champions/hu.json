@@ -453,7 +453,7 @@
  "Best matchups: the 5% of enemy teams that suit the build most.": "Legjobb párharcok: az ellenfél csapatainak az az 5%-a, amely a legjobban fekszik a buildnek.",
  "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "A(z) {1} plusz találatai alkalmazzák a találatkori hatásokat, így a(z) {2} gyakrabban aktiválódik.",
  "{1}'s Move Speed feeds {2}'s bonus.": "A(z) {1} mozgási sebessége táplálja a(z) {2} bónuszát.",
- "Combo": "Kombó",
+ "Hybrid": "Hibrid",
  "Only": "Csak",
  "Built around": "Erre épül",
  "Average with only this augment of the pair": "Átlag csak ezzel a kiegészítővel a párból",
@@ -488,5 +488,7 @@
  "Allied mages": "Szövetséges mágusok",
  "{n}×+ as likely": "{n}×+ valószínűbb",
  "New augment: no games with it on this champion yet, so its DeepScore is projected.": "Új fejlesztés: még nincs vele játszott meccs ezen a hősön, ezért a DeepScore-ja becsült.",
- "New augment: no games with it on this champion yet, and no projection.": "Új fejlesztés: még nincs vele játszott meccs ezen a hősön, és becslés sincs rá."
+ "New augment: no games with it on this champion yet, and no projection.": "Új fejlesztés: még nincs vele játszott meccs ezen a hősön, és becslés sincs rá.",
+ "Relies on both augments": "Mindkét bővítésre épül",
+ "Relies on one of these augments": "Ezen bővítések egyikére épül"
 }
