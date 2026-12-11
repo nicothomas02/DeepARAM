@@ -390,6 +390,7 @@ interface Window {
   showGame: (g: CompGame) => void;
   showLoading: (args: { mine: number; allies?: number[]; enemies?: number[] }) => Promise<void>;
   showOffer: (ids: number[]) => void;
+  showStickers: (m: Record<string, string> | null) => void;
   autoTaken: (id: number) => void;
   hudTaken: (id: number, replaced: number | null) => void;
   heldSlot: (slot: number, id: number) => void;

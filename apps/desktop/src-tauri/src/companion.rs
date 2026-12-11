@@ -419,6 +419,16 @@ pub fn flash_key(app: &AppHandle, key: &str) {
     }
 }
 
+/// HEARTSTEEL stickers on the cards on offer ({augment id: band member}): the ranking adds each sticker's value.
+pub fn show_stickers(app: &AppHandle, stickers: &[(i64, &str)]) {
+    let map: serde_json::Map<String, Value> = stickers.iter().map(|(id, m)| (id.to_string(), json!(m))).collect();
+    let js = format!("window.showStickers && window.showStickers({})", Value::Object(map));
+    crate::phone::push(&js);
+    if let Some(win) = app.get_webview_window(LABEL) {
+        let _ = win.eval(js);
+    }
+}
+
 /// The augments on offer changed (read off the screen by the in-game watcher): shown right away.
 pub fn show_offer(app: &AppHandle, offer: &[i64]) {
     let js = format!("window.showOffer && window.showOffer({})", json!(offer));

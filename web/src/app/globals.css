@@ -2541,6 +2541,7 @@ html[data-device="mobile"] .site-header-inner {
 }
 
 /* The skill-bracket picker beside the patch range (components/ChampionTiers.tsx), styled like the patch dropdown. */
+.ai-pick select,
 .patch-bracket select {
   padding: 0.35rem 0.6rem;
   border: 1px solid var(--line);
@@ -2831,6 +2832,32 @@ html[data-motion="reduce"] *::after {
 .nav-menu b {
   font-size: 0.875rem;
   font-weight: 600;
+}
+
+/* The in-page tabs' More list (components/SubTabs.tsx) reuses the header menu's card. */
+.subtab-list .subtab-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.subtab-list .subtab-more[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.subtab-menu button {
+  padding: 0.55rem 0.7rem;
+  border: 0;
+  border-radius: calc(var(--r) - 4px);
+  background: none;
+  color: var(--fg);
+  text-align: start;
+  cursor: pointer;
+}
+
+.subtab-menu button:hover,
+.subtab-menu button[aria-current="page"] {
+  background: var(--raised);
 }
 
 .nav-menu span {
@@ -6149,6 +6176,7 @@ html[dir="rtl"] .rank-v {
   .arch-filter .arch-tag,
   .patch-pick-presets button,
   .patch-pick summary,
+  .ai-pick select,
   .patch-bracket select,
   .data-table.fit > .table-tools > * {
     min-height: 44px;
@@ -7977,6 +8005,55 @@ html[data-view="detailed"] .wr-ci {
   white-space: nowrap;
   vertical-align: top;
 }
+
+/* Augment pages: the Projected "with the right items" score, its mark beside the ring and the items' icons after the
+   label (lib/augment-tiers.ts rightItems). */
+.stat-row .aug-right-items > b {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.stat-row .aug-right-items > span {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+.aug-right-item img {
+  display: block;
+  border-radius: 4px;
+}
+/* Its mark sits near the page's left edge: open the tip rightwards. */
+.aug-right-items .est-mark:hover::after,
+.aug-right-items .est-mark:focus::after {
+  left: 0;
+  right: auto;
+}
+
+/* Augment items: DeepScore | Most popular, the champion pages' pill switch (champion-page.css .cp-path-toggle). */
+.ai-order {
+  display: inline-flex;
+  vertical-align: middle;
+  padding: 0.2rem;
+  border-radius: 999px;
+  background: var(--raised, rgba(127, 127, 127, 0.12));
+}
+.ai-order .tip-btn {
+  min-height: 2rem;
+  padding: 0.25rem 0.9rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font: 600 0.875rem/1 var(--font-sans), system-ui, sans-serif;
+  cursor: pointer;
+}
+.ai-order .tip-btn.on {
+  background: var(--card, var(--surface));
+  color: var(--fg);
+  box-shadow: 0 1px 4px -2px rgb(0 0 0 / 0.5);
+}
+.ai-order .tip-btn:focus::after {
+  left: 0;
+  right: auto;
 
 /* An explainer folded behind "(i) How it works" (components/InfoFold.tsx). */
 .info-fold {
