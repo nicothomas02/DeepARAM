@@ -108,7 +108,11 @@ function read(): PentakillRow[] {
     const [start, second] = ranked;
     const close = second && second.games >= MIN_SHARE * top && lifts.get(start)! - lifts.get(second)! < 2 * Math.sqrt(v(start) + v(second));
     const all18 = byDeepScore(c.opts.filter((o) => o.games > 0).map((o) => ({ o, games: o.games, lift: level18Lift(o) }))).map((x) => x.o);
-    const later = byDeepScore(c.opts.filter((o) => o !== start && o.games > 0).map((o) => ({ o, games: o.games, lift: level18Lift(o) })))[0]?.o ?? second;
+    // The level 18 pick is the first of that list other than the start pick, so the tab and the apps' list agree.
+    // Ranking the others on their own disagreed when no Empower has MIN_GAMES (a patch's first day): only the most
+    // played may lead then, and without the start pick a different one is the most played (16.24 day one,
+    // Fiddlesticks: Q picked, R listed first).
+    const later = all18.find((o) => o !== start) ?? second;
     return { c, start, later, close: close ? second.slot : null, ranked, all18 };
   });
   const startLifts = picks.map((p) => lifts.get(p.start)!);

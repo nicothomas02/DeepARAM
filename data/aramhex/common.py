@@ -38,6 +38,15 @@ def carried(patch):
     return set(m.get("carried_from_earlier_patch") or [])
 
 
+def own_patch(patch, name):
+    """The newest AramHex patch at or before `patch` whose `name` table is its own games, not one carried over from an
+    earlier patch (None when there is none). 16.24 seq 26: items, boots, cores and Destiny are 16.23's."""
+    for p in [patch] + earlier(patch, n=len(patches())):
+        if has(p, name) and name not in carried(p):
+            return p
+    return None
+
+
 def matches(patch):
     m = load(patch, "meta") or {}
     return m.get("matches")
