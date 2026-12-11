@@ -490,5 +490,7 @@
  "New augment: no games with it on this champion yet, so its DeepScore is projected.": "새 증강: 이 챔피언으로 아직 게임 기록이 없어 DeepScore는 예상치입니다.",
  "New augment: no games with it on this champion yet, and no projection.": "새 증강: 이 챔피언으로 아직 게임 기록이 없고 예상치도 없습니다.",
  "Relies on both augments": "두 증강이 모두 필요",
- "Relies on one of these augments": "이 증강 중 하나가 필요"
+ "Relies on one of these augments": "이 증강 중 하나가 필요",
+ "Item options by slot": "구매 순서별 아이템 선택지",
+ "Few games: the buying order comes from {n} buys of this slot.": "게임 수 적음: 이 순서의 구매 {n}건에서 나온 구매 순서입니다."
 }

@@ -545,5 +545,7 @@
  "New augment: no games with it on this champion yet, so its DeepScore is projected.": "新しいオーグメント：このチャンピオンではまだ試合がないため、DeepScoreは予測値です。",
  "New augment: no games with it on this champion yet, and no projection.": "新しいオーグメント：このチャンピオンではまだ試合がなく、予測値もありません。",
  "Relies on both augments": "両方のオーグメントが必要",
- "Relies on one of these augments": "いずれかのオーグメントが必要"
+ "Relies on one of these augments": "いずれかのオーグメントが必要",
+ "Item options by slot": "購入順ごとのアイテム候補",
+ "Few games: the buying order comes from {n} buys of this slot.": "試合数が少ない: この購入順の {n} 件の購入から推定しています。"
 }

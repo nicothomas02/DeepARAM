@@ -490,5 +490,7 @@
  "New augment: no games with it on this champion yet, so its DeepScore is projected.": "Nové vylepšení: s tímto šampionem s ním zatím nejsou žádné hry, takže jeho DeepScore je odhadnuté.",
  "New augment: no games with it on this champion yet, and no projection.": "Nové vylepšení: s tímto šampionem s ním zatím nejsou žádné hry a zatím nemá odhad.",
  "Relies on both augments": "Vyžaduje oba augmenty",
- "Relies on one of these augments": "Vyžaduje jeden z těchto augmentů"
+ "Relies on one of these augments": "Vyžaduje jeden z těchto augmentů",
+ "Item options by slot": "Možnosti předmětů podle pořadí",
+ "Few games: the buying order comes from {n} buys of this slot.": "Málo her: pořadí nákupu vychází z {n} nákupů v tomto pořadí."
 }
