@@ -1503,7 +1503,8 @@
     "trig_on": 8,
     "trig_heal_flat": 100,
     "trig_heal_ap": 0.2,
-    "trig_cd": 60
+    "trig_cd": 60,
+    "trig_heal_allies_radius": 1175
    },
    "confidence": "approx",
    "destiny": {
@@ -1514,7 +1515,7 @@
    "groups": [
     "VoidPen"
    ],
-   "note": "Life from Death heals you only (the ally part isn't counted); the heal is on a kill, assists aren't seen"
+   "note": "Life from Death: a takedown's nova heals you and, in a 5v5, every teammate within 1175 of where the enemy fell (item bin 3137_Heal_Missile: the nova's shown range castRangeDisplayOverride 1175, missiles to 1300 at 700/s, about the wiki's 1.75 s); outside a 5v5 only your own heal counts"
   },
   "shadowflame": {
    "id": 4645,
@@ -2540,6 +2541,7 @@
    "effects": {
     "heal_shield_power": 0.12,
     "as_per_hsp": 1.2,
+    "pepper_range": 25000,
     "pepper_heal_flat_l1": 15,
     "pepper_heal_flat_l18": 45,
     "pepper_heal_bonus_ad": 0.1,
@@ -2552,7 +2554,7 @@
     "hp": 18.75,
     "heal_shield_power": 0.01
    },
-   "note": "Mayhem's copy; Effervescence counted; Peppermint's on-hit ally heal counts as heal_shield_out and as an ally heal (allies aren't simulated)"
+   "note": "Mayhem's copy; Effervescence counted; Peppermint's on-hit heal goes to the most wounded teammate in a 5v5, at any range (item bin 4011_Mis castRange 25000), and counts as heal_shield_out outside one"
   },
   "endless_hunger": {
    "id": 2517,
