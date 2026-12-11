@@ -1,6 +1,6 @@
 {
  "meta": {
-  "game_version": "16.24",
+  "game_version": "17.1",
   "notes": [
    "stats: the game's item bin on this patch (verified). effects: data/item_effects.json (passives; approx unless confidence says otherwise), with values the item bin holds (Mayhem's own override over base; regular ARAM's overrides don't apply) read from it."
   ]
@@ -514,14 +514,14 @@
    "id": 3153,
    "name": "Blade of The Ruined King",
    "slot": "legendary",
-   "cost": 3200,
+   "cost": 3100,
    "roles": [
     "onhit"
    ],
    "stats": {
     "ad": 40,
     "as": 0.25,
-    "lifesteal": 0.1
+    "lifesteal": 0.12
    },
    "effects": {
     "onhit_cur_hp": 0.09,
@@ -620,17 +620,17 @@
    "id": 3091,
    "name": "Wit's End",
    "slot": "legendary",
-   "cost": 2800,
+   "cost": 3000,
    "roles": [
     "onhit",
     "ap_onhit"
    ],
    "stats": {
-    "as": 0.5,
-    "mr": 45
+    "as": 0.35,
+    "hp": 200,
+    "mr": 50
    },
    "effects": {
-    "tenacity": 0.2,
     "onhit_magic": 45
    },
    "confidence": "likely",
@@ -643,12 +643,12 @@
    "id": 3302,
    "name": "Terminus",
    "slot": "legendary",
-   "cost": 3000,
+   "cost": 3200,
    "roles": [
     "onhit"
    ],
    "stats": {
-    "ad": 30,
+    "ad": 35,
     "as": 0.35
    },
    "effects": {
@@ -1257,7 +1257,7 @@
     "lethality"
    ],
    "stats": {
-    "ad": 55,
+    "ad": 60,
     "lethality": 15
    },
    "effects": {
@@ -1665,18 +1665,18 @@
    "id": 4633,
    "name": "Riftmaker",
    "slot": "legendary",
-   "cost": 3100,
+   "cost": 3200,
    "roles": [
     "ap",
     "ap_tank"
    ],
    "stats": {
     "ap": 70,
-    "hp": 350,
-    "ah": 15
+    "hp": 300,
+    "omnivamp": 0.1
    },
    "effects": {
-    "ap_per_bonus_hp": 0.02,
+    "ap_per_bonus_hp": 0.025,
     "ramp_amp_per_s": 0.02,
     "ramp_amp_max": 0.08,
     "ramp_omnivamp": 0.1,
@@ -1698,7 +1698,7 @@
     "ap"
    ],
    "stats": {
-    "ap": 75,
+    "ap": 95,
     "ah": 25
    },
    "effects": {
@@ -2021,7 +2021,7 @@
     "timed_max": 10,
     "timed_hp": 10,
     "timed_mana": 30,
-    "timed_ap": 3,
+    "timed_ap": 4,
     "timed_from_minute": 4.0,
     "eternity_mana_taken": 0.1,
     "eternity_heal_spent": 0.25,
@@ -2741,14 +2741,14 @@
    "id": 3222,
    "name": "Mikael's Blessing",
    "slot": "legendary",
-   "cost": 2300,
+   "cost": 2500,
    "roles": [
     "support"
    ],
    "stats": {
     "hp": 250,
     "ah": 15,
-    "mana_regen": 1
+    "mana_regen": 1.5
    },
    "effects": {
     "heal_shield_power": 0.12,
