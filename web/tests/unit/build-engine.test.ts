@@ -877,7 +877,7 @@ describe("build engine", () => {
     const k2 = { ...kinds, recipes: { ...kinds.recipes, "3109": ["Knight's Vow", 2300, []] }, dealt: { Lux: 0.24, Vayne: 0.27, Brand: 0.19, Janna: 0.08 } } as Kinds;
     // Braum on a tank path (magic resist and armor legendaries): a frontliner by what he builds, not his class
     const tank = { ...champ, id: "Braum", items: [item(3006), item(3065), item(3075)], laterSlots: [] };
-    const vow = (allies: string[], enemies: string[], me = tank, enemyItems: Record<string, number[]> = {}) => {
+    const vow = (allies: string[], enemies: string[], me: Parameters<typeof plan>[0]["champ"] = tank, enemyItems: Record<string, number[]> = {}) => {
       const g = game(enemies);
       return plan({ champ: me, kinds: k2, picks, fit: f, game: { ...g, enemies: g.enemies?.map((e) => ({ ...e, items: enemyItems[e.champ] ?? e.items })), champ: "Braum", allies: allies.map((c) => ({ champ: c, level: 10 })) }, taken: [] }).swaps.filter((s) => itemId(s.item.icon) === 3109);
     };
