@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { devices, expect, test } from "@playwright/test";
 
 // Bugs that were fixed once and must stay fixed.
 
@@ -562,4 +562,47 @@ test("old Simulator Tuning and Accuracy links open their Research study", async 
     await expect(page).toHaveURL(new RegExp(`/methodology\\?tab=research#${study}$`));
     await expect(page.locator(`#${study}`)).toHaveCount(1);
   }
+});
+
+// Nico 2026-12-11: on a phone the header search didn't go away when tapped outside, Escape did nothing once a tap
+// had taken the focus out of the box, and the palette stayed open over the next page after Back.
+test.describe("header search on a touch phone", () => {
+  // iPhone 13 size and touch, in Chromium (the only browser CI installs).
+  const { defaultBrowserType: _browser, ...iphone } = devices["iPhone 13"];
+  void _browser;
+  test.use(iphone);
+
+  test("closes on a tapped result, a tap outside, its close button, Escape and Back", async ({ page }) => {
+    await page.goto("/");
+    const palette = page.locator(".palette-bg");
+    const open = async () => {
+      await page.locator("button.search-btn").tap();
+      await expect(palette).toBeVisible();
+    };
+    // A tap outside the box.
+    await open();
+    const box = (await page.locator(".palette").boundingBox())!;
+    await page.touchscreen.tap(box.x + box.width / 2, Math.min(box.y + box.height + 40, page.viewportSize()!.height - 120));
+    await expect(palette).toHaveCount(0);
+    // Its close button.
+    await open();
+    await page.getByRole("button", { name: "Close" }).tap();
+    await expect(palette).toHaveCount(0);
+    // Escape, with the focus moved out of the search box.
+    await open();
+    await page.locator(".palette-group").first().tap();
+    await page.keyboard.press("Escape");
+    await expect(palette).toHaveCount(0);
+    // A tapped result goes there and closes.
+    await open();
+    await page.locator(".palette input").fill("ahri");
+    await page.locator(".palette button", { hasText: "Ahri" }).first().tap();
+    await expect(page).toHaveURL(/\/champions\/Ahri/, { timeout: 15_000 });
+    await expect(palette).toHaveCount(0);
+    // Back closes it, and it doesn't come back on the page Back opens.
+    await open();
+    await page.goBack();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(palette).toHaveCount(0);
+  });
 });
