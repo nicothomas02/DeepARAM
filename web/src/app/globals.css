@@ -391,6 +391,34 @@ kbd {
   font: 500 0.875rem var(--mono);
 }
 
+/* Close button: touch screens only, beside the search box (a keyboard has Escape). */
+.palette {
+  position: relative;
+}
+
+.palette .palette-close {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: var(--muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .palette .palette-close {
+    display: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .palette input {
+    padding-right: 3.25rem;
+  }
+}
+
 .palette-group {
   padding: 0.6rem 0.75rem 0.25rem;
   color: var(--muted);
