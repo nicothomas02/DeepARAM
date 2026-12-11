@@ -4364,6 +4364,10 @@ private:
     int riseCount_ = 0;                      // recasts granted since the ultimate's last first cast
     const Bag* mercy_ = nullptr;  // Mercy's Strike: armed by the bound cast, spent by the next attack
     Source killSrc_ = SrcItems;  // what dealt the last killing blow (RISE)
+    // The ability being cast, and the cooldown cuts its own hits make (Mystic Punch through Ethereal Weapon's on-hit):
+    // its cooldown starts when it is cast, so they apply once that is set (Nico in game 2026-12-11: Hecarim Q nonstop).
+    int castingIdx_ = -1;
+    std::vector<std::array<double, 3>> selfCuts_;
     bool castingR_ = false, riseCast_ = false;  // the ultimate is being cast; that cast is a RISE recast
     double ccLeft_ = 0;  // share of a stopped enemy's damage that still lands (the champions it stands in for)
 
@@ -5579,6 +5583,7 @@ private:
     void reduceCooldowns(double flat, double pct, bool includeR, double minLeft = 0.0) {
         for (size_t i = 0; i < readyAt_.size(); ++i) {
             if (ch_.abilities[i].slot == 'R' && !includeR) continue;
+            if (static_cast<int>(i) == castingIdx_) { selfCuts_.push_back({flat, pct, minLeft}); continue; }
             if (readyAt_[i] > t_ && readyAt_[i] < 1e17) {
                 const double remaining = readyAt_[i] - t_;
                 const double cut = std::max(0.0, remaining * (1.0 - pct) - flat);
@@ -8012,7 +8017,10 @@ bool Fight::step() {
             castingR_ = a.slot == 'R';
             blinkDagger_ = daggerFor(a);
             if (FX("ad_missing_pct") > 0) updateRetribution();
+            castingIdx_ = static_cast<int>(i);
+            selfCuts_.clear();
             if (primary_ >= 0) castAbility(i, ct);
+            castingIdx_ = -1;
             castingR_ = false;
             castStack_[i] = {stackUid_, stackCount_};  // the stacks it used up
             readyAt_[i] = t_ + cooldownOf(a) / (a.slot == 'R' ? rules_.ultUse : 1.0);
@@ -8037,6 +8045,12 @@ bool Fight::step() {
                 else readyAt_[i] = own;
                 riseCast_ = false;
             }
+            for (const auto& c : selfCuts_)  // its own hits' cuts, now that its cooldown has started
+                if (readyAt_[i] > t_ && readyAt_[i] < 1e17) {
+                    const double remaining = readyAt_[i] - t_;
+                    readyAt_[i] = t_ + std::max(std::max(0.0, remaining * (1.0 - c[1]) - c[0]), std::min(remaining, c[2]));
+                }
+            selfCuts_.clear();
             afterCast(i);
             kitAfterCast(i);
             if (a.veil.on() && !a.veil.castStart) veilFromCast(i, castStart, t_);

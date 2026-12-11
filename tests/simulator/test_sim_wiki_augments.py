@@ -296,6 +296,17 @@ def test_katarina_death_lotus_daggers_apply_on_hit(run_sim):
     assert items_share("berserkers,nashors,rageblade,wits_end,riftmaker,botrk") > 0.5
 
 
+def test_mystic_punch_through_ethereal_cuts_the_casting_ability(run_sim):
+    """An ability's cooldown starts when it is cast, so the Mystic Punch cut from its own hits' on-hit (Ethereal Weapon)
+    shortens that same cooldown (Nico in game 2026-12-11: Hecarim Q nearly nonstop with Mystic Punch + Ethereal).
+    Before, the cut landed before the cooldown was set and was lost."""
+    def dps(augs):
+        return json.loads(run_sim("mayhem_sim", ["--champ", "Hecarim", "--items", "black_cleaver,steraks,dead_mans", "--augs", augs,
+                                                 "--trials", 200, "--seed", 7, "--set", "level=14,team_size=3", "--json"],
+                                  check=True).stdout)["builds"][0]["summary"]["mean_dps"]
+    assert dps("mystic_punch,ethereal_weapon") > dps("mystic_punch") * 1.06
+
+
 def test_bees_launches_on_ability_hits_only():
     """BEES!!! launches from an ability hit, never an attack (game text "your next Ability hit"; Nico in game 2026-12-05:
     "Attacks don't proc bees")."""
