@@ -485,5 +485,12 @@
  "Its team won": "Takımı kazandı",
  "In your games": "Maçlarında",
  "Every champion in your games, either team": "Maçlarındaki her şampiyon, iki takım",
- "All players": "Tüm oyuncular"
+ "All players": "Tüm oyuncular",
+ "Play": "Oyun",
+ "Last played": "Son oynanma",
+ "How you played compared with your usual game: takedowns, deaths, damage, damage taken and healing per minute, each against that champion's usual with the same kind of build, weighted by how much it moves wins. Strong or weak teammates sway it less than the win rate.": "Olağan oyununa göre nasıl oynadığın: dakika başına skor katkısı, ölümler, hasar, alınan hasar ve iyileştirme; her biri o şampiyonun aynı tür kurulumdaki olağan değerine göre, galibiyete etkisine göre ağırlıklandırılır. Güçlü ya da zayıf takım arkadaşları bunu galibiyet oranından daha az etkiler.",
+ "pts vs your usual game": "puan, olağan oyununa göre",
+ "Epic": "Destansı",
+ "Basic": "Temel",
+ "Starter": "Başlangıç"
 }

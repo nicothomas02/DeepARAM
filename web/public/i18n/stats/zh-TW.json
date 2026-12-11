@@ -485,5 +485,12 @@
  "Its team won": "其隊伍獲勝",
  "In your games": "在你的對戰中",
  "Every champion in your games, either team": "你對戰中的所有英雄，雙方隊伍",
- "All players": "所有玩家"
+ "All players": "所有玩家",
+ "Play": "表現",
+ "Last played": "上次遊玩",
+ "How you played compared with your usual game: takedowns, deaths, damage, damage taken and healing per minute, each against that champion's usual with the same kind of build, weighted by how much it moves wins. Strong or weak teammates sway it less than the win rate.": "與你平常對局相比的表現：每分鐘參戰、死亡、傷害、承受傷害和治療，每項都與該英雄同類出裝的平常水準比較，並依對勝負的影響加權。隊友強弱對它的影響小於對勝率的影響。",
+ "pts vs your usual game": "與你平常對局相比的分差",
+ "Epic": "史詩",
+ "Basic": "基礎",
+ "Starter": "起始"
 }

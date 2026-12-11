@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import championIds from "@/data/champion-ids.json";
 import { itemPages } from "@/lib/item-pages";
 import { destinyByChampion, destinyForOverlay, weaponOfDestiny } from "@/lib/weapon-of-destiny";
+import { aramhexHistory, poolTables } from "@/lib/aramhex-real";
 
 describe("Weapon of Destiny ranking", () => {
   const data = weaponOfDestiny()!;
@@ -141,5 +142,30 @@ describe("Weapon of Destiny by champion", () => {
       for (const x of rest) expect(x.gain, r.champion).toBeLessThanOrEqual(first.gain);
     }
     expect(rows.filter((r) => r.shifts.length).every((r) => destinyForOverlay(r.champion).destinySim)).toBe(true);
+  });
+});
+
+// "{live}+" pooling for the AramHex tabs (lib/aramhex-real.ts poolTables, the same as data/aramhex/common.py pool).
+describe("AramHex tables pooled with earlier patches", () => {
+  it("pools a steady row, keeps the newest patch first and drops a row that changed", () => {
+    const now: Record<string, [number, number]> = { a: [1_000, 560], b: [1_000, 440] };
+    const before: Record<string, [number, number]> = { a: [50_000, 27_500], b: [50_000, 22_500] };
+    const p = poolTables([now, before]);
+    expect(p.get("a")!.patches).toBe(2);
+    expect(p.get("a")!.games).toBeGreaterThan(1_000);
+    // b's lead went from -5 to -6 pts on 1,000 games: well inside 4 standard errors, pooled.
+    expect(p.get("b")!.patches).toBe(2);
+    const moved = poolTables([now, { a: [50_000, 20_000], b: [50_000, 30_000] }]);
+    expect(moved.get("a")!.patches).toBe(1);
+    expect(moved.get("a")!.winRate).toBeCloseTo(0.56, 4);
+  });
+
+  it("reads each table from its own patch, newest first, skipping copies AramHex carried over", () => {
+    const h = aramhexHistory<Record<string, unknown>>("destiny");
+    expect(h.length).toBeGreaterThan(0);
+    const meta = (p: string) => JSON.parse(readFileSync(join(process.cwd(), "..", "data", "aramhex", "patches", p, "meta.json"), "utf8"));
+    for (const { patch } of h) expect(meta(patch).carried_from_earlier_patch ?? []).not.toContain("destiny");
+    const order = h.map((x) => x.patch.split(".").map(Number)).map(([a, b]) => a * 100 + b);
+    expect([...order].sort((x, y) => y - x)).toEqual(order);
   });
 });
