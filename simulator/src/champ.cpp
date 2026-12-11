@@ -331,6 +331,8 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ab.afterAttacks = static_cast<int>(a["after_attacks"].asNumber(0));
         ab.perStackCalc = a["per_stack_calc"].asString("");
         ab.perStackCashout = static_cast<int>(a["per_stack_cashout"].asNumber(0));
+        ab.perStackOffset = static_cast<int>(a["per_stack_offset"].asNumber(-1));
+        ab.perStackMax = static_cast<int>(a["per_stack_max"].asNumber(0));
         ab.toggle = a["toggle"].asBool(false);
         ab.once = a["once"].asBool(false);
         ab.marks = std::max(1, static_cast<int>(a["marks"].asNumber(1)));
@@ -5250,7 +5252,7 @@ private:
             for (const auto& h : a.hits) {
                 if (!h.whileSlots.empty() && !slotLasting(h.whileSlots)) continue;
                 double raw = hitRaw(h, *e) * amp * w * byRange * byMissing * solo;
-                if (!a.perStackCalc.empty() && h.calc == a.perStackCalc) raw *= std::max(0, spears - 1);
+                if (!a.perStackCalc.empty() && h.calc == a.perStackCalc) raw *= stackUnits(a, spears);
                 if (h.target == HitTarget::Flat && !h.perSecond) raw *= keepCrit;
                 if (!h.perSecond && a.slot != 'R') raw *= rules_.longRange(from);  // ARAM long-range cut
                 if (h.perSecond) {
@@ -6457,10 +6459,15 @@ private:
         for (const auto& h : a.hits) {
             if (h.perSecond) continue;
             double r = hitRaw(h, e);
-            if (h.calc == a.perStackCalc) r *= std::max(0, stacks - 1);
+            if (h.calc == a.perStackCalc) r *= stackUnits(a, stacks);
             (h.type == DamageType::Physical ? phys : h.type == DamageType::Magic ? magic : tru) += r;
         }
         return phys * physMultOf(e) + magic * magicMultOf(e) + tru;
+    }
+    // How many times a per-stack hit counts with this many stacks (Ability::perStackOffset, perStackMax).
+    static int stackUnits(const Ability& a, int stacks) {
+        const int s = a.perStackMax > 0 ? std::min(stacks, a.perStackMax) : stacks;
+        return std::max(0, s + a.perStackOffset);
     }
     int stacksFor(size_t i) const {  // attacks on the target since ability i was last cast on it
         if (!hasPrimary() || P().uid != stackUid_) return 0;
