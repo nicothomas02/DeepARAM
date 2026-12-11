@@ -8103,6 +8103,76 @@ html[data-view="detailed"] .wr-ci {
 /* A teammate's games together (My Stats ?ally=): their initial in place of a champion icon. */
 .app-stats-champ-head .acct-avatar { width: 56px; height: 56px; flex: none; font-size: 1.6rem; background: var(--accent); box-shadow: none; }
 
+/* "App vs you" on the owner's My Stats (components/AdviceScorecard.tsx): left of centre = the data backs the app,
+   right = it backs you; the shaded band is the 95% noise range. */
+.adv-key,
+.adv-row {
+  display: grid;
+  grid-template-columns: minmax(6rem, 9rem) 4.5rem minmax(8rem, 1fr) 6rem;
+  gap: 0.6rem;
+  align-items: center;
+}
+.adv-key { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.2rem; }
+.adv-axis { display: flex; justify-content: space-between; }
+.adv-row { padding: 0.35rem 0; border-top: 1px solid var(--line); }
+.adv-label { font-weight: 600; }
+.adv-follow { font-variant-numeric: tabular-nums; font-weight: 600; }
+.adv-follow small { display: block; font-weight: 400; font-size: 0.72rem; color: var(--muted); }
+.adv-bar {
+  position: relative;
+  height: 0.9rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgb(var(--accent-rgb) / 0.12), transparent 50%, rgb(var(--good-rgb) / 0.12));
+}
+.adv-bar::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--muted); }
+.adv-band { position: absolute; top: 2px; bottom: 2px; border-radius: 999px; background: rgb(var(--muted-rgb) / 0.3); }
+.adv-dot {
+  position: absolute;
+  top: 50%;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--muted);
+  border: 2px solid var(--surface);
+}
+.adv-app .adv-band { background: rgb(var(--accent-rgb) / 0.35); }
+.adv-app .adv-dot { background: var(--accent); }
+.adv-you .adv-band { background: rgb(var(--good-rgb) / 0.35); }
+.adv-you .adv-dot { background: var(--good); }
+.adv-none { opacity: 0.4; }
+.adv-tally { display: flex; gap: 0.35rem; font-variant-numeric: tabular-nums; }
+.adv-tally b { min-width: 1.5rem; text-align: center; border-radius: var(--r-sm); padding: 0 0.25rem; font-size: 0.8rem; }
+b.adv-you, h4.adv-you, span.adv-you, .adv-gap.adv-you { color: var(--good); }
+b.adv-app, h4.adv-app, span.adv-app, .adv-gap.adv-app { color: var(--accent); }
+b.adv-close { color: var(--muted); }
+.adv-tally b.adv-you { background: rgb(var(--good-rgb) / 0.12); }
+.adv-tally b.adv-app { background: rgb(var(--accent-rgb) / 0.12); }
+.adv-tally b.adv-close { background: rgb(var(--muted-rgb) / 0.1); }
+.adv-results { margin-top: 0.6rem; }
+.adv-trend { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.6rem 0; }
+.adv-week {
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+}
+.adv-week small { color: var(--muted); margin-right: 0.3rem; }
+.adv-week.adv-app { border-color: rgb(var(--accent-rgb) / 0.5); }
+.adv-week.adv-you { border-color: rgb(var(--good-rgb) / 0.5); }
+.adv-calls { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.8rem; margin-top: 0.4rem; }
+.adv-calls h4 { margin: 0 0 0.3rem; font-size: 0.85rem; }
+.adv-calls ul { list-style: none; margin: 0; padding: 0; }
+.adv-call { display: flex; align-items: center; gap: 0.3rem; padding: 0.15rem 0; }
+.adv-call img { border-radius: 6px; }
+.adv-champ { opacity: 0.85; }
+.adv-theirs { opacity: 0.55; }
+.adv-over { color: var(--muted); }
+.adv-gap { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 600; }
+@media (max-width: 520px) {
+  .adv-key, .adv-row { grid-template-columns: 5.5rem 3.5rem 1fr; }
+  .adv-key > :last-child, .adv-tally { display: none; }
 /* Windows contrast themes (forced colours): the system paints every background the same, so a picked tab,
    toggle or page link would look like the rest. Ring it in the system's highlight colour instead (an outline,
    since the system keeps a button's own face over any background set here). */

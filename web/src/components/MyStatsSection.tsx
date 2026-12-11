@@ -5,6 +5,8 @@ import { ACCOUNT_EVENT, signedIn } from "@/lib/account-sync";
 import Link from "next/link";
 import { useT } from "./I18n";
 import AppStats from "./AppStats";
+import AdviceScorecard from "./AdviceScorecard";
+import { SignedInOnly } from "./AccountPanel";
 import Embed from "./Embed";
 
 // My Stats on the account page (/account#my-stats), under the account cards. Signed in, it shows the stats
@@ -168,6 +170,9 @@ export default function MyStatsSection() {
         <h2 className="sr-only">{t("My Stats")}</h2>
         {pair && inside && <ConnectCard pair={pair} onDone={clearPair} />}
         <Embed src="/embed/dashboard/index.html" title={t("My Stats")} minHeight={900} ownTitle />
+        <SignedInOnly owner>
+          <AdviceScorecard />
+        </SignedInOnly>
       </section>
     );
   // On the website: the games the app saved to this account, and where the full stats are (Nico, 2026-11-24: "App has
@@ -188,6 +193,10 @@ export default function MyStatsSection() {
               <AppStats />
             </Suspense>
           )}
+          {/* The owner's "App vs you" scorecard (Nico 2026-12-10): his picks against the app's advice. */}
+          <SignedInOnly owner>
+            <AdviceScorecard />
+          </SignedInOnly>
           <p className="lede get-app">
             {t("Your Mayhem games, win rate and matches are in the DeepARAM desktop app now.")}{" "}
             <Link href="/download">{t("Get the app →")}</Link>
