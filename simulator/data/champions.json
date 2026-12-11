@@ -6751,8 +6751,8 @@
        "type": "true",
        "calc": "Damage",
        "scaling": {
-        "const": 750.0,
-        "bonus_ad": 1.5
+        "const": 375.0,
+        "bonus_ad": 0.75
        },
        "target": "flat",
        "per_second": false,
@@ -6772,8 +6772,13 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Noxian Guillotine deals double at 5 Hemorrhage stacks, the usual state when Darius ults in a duel"
-     ]
+      "hand override: Noxian Guillotine deals +20% per Hemorrhage stack on the target, +100% at 5 (League wiki). Hemorrhage stacks come from his attacks and damaging abilities on the target, 5s each, refreshed by the next; fights start at 0 and the ultimate doesn't use them up. He casts it when it kills or at 5 stacks (was: always double, as if every ult came at 5 stacks)"
+     ],
+     "per_stack_calc": "Damage",
+     "per_stack_share": 0.2,
+     "per_stack_max": 5,
+     "per_stack_from_hits": 5,
+     "per_stack_cashout": 5
     }
    ],
    "passives": [
@@ -11285,7 +11290,7 @@
      "slot": "Q",
      "name": "HecarimRapidSlash",
      "rank": 5,
-     "cooldown": 1.75,
+     "cooldown": 4.0,
      "cast_time": 0.0,
      "cost": 20.0,
      "targeting": "SelfAoe",
@@ -11305,8 +11310,8 @@
        "type": "physical",
        "calc": "Damage",
        "scaling": {
-        "const": 196.2,
-        "bonus_ad": 1.228
+        "const": 180.0,
+        "bonus_ad": 0.9
        },
        "target": "flat",
        "per_second": false,
@@ -11315,7 +11320,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Rampage at its usual 3 stacks (8s, refreshed by every hit): base cooldown 4 - 3 x 0.75 = 1.75s and +9% (+9% per 100 bonus AD) damage, linearised at ~105 bonus AD"
+      "hand override: Rampage: each cast that hits gives a stack (8s, refreshed by the next hit, up to 3); each cuts the base cooldown of 4s by 0.75s and adds 3% (+3% per 100 bonus AD) damage (League wiki). Fights start at 0 stacks (was: always at 3, cooldown 1.75s and +9% linearised at ~105 bonus AD)"
      ],
      "spinning": true,
      "minion_hit": {
@@ -11323,6 +11328,13 @@
        "const": 108.0,
        "bonus_ad": 0.54
       }
+     },
+     "self_stacks": {
+      "max": 3,
+      "duration": 8,
+      "cooldown_cut": 0.75,
+      "damage": 0.03,
+      "damage_bonus_ad": 0.0003
      }
     },
     {

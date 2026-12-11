@@ -170,6 +170,15 @@ struct Ability {
     // Per-stack hit count: the hit counts (stacks, capped at perStackMax when > 0) + perStackOffset times (Kalista's Rend
     // -1: spears beyond the first; Gwen's Snip Snip! +1: one snip plus one per Snippy stack, at most 4).
     int perStackOffset = -1, perStackMax = 0;
+    // perStackShare > 0: the hit is worth 1 + perStackShare x stacks (capped at perStackMax) instead of a count (Darius R:
+    // +20% per Hemorrhage stack). perStackFromHits > 0: the stacks are the target's own, from your attacks and ability
+    // hits on it, each lasting this many seconds and refreshed by the next (Hemorrhage), not used up by the cast.
+    double perStackShare = 0, perStackFromHits = 0;
+    // Self stacks an ability builds when it hits (Hecarim's Rampage): up to selfStackMax, lasting selfStackDuration
+    // (refreshed on hit); each cuts the base cooldown by selfStackCd seconds and adds selfStackDmg (+ selfStackDmgBonusAd
+    // per bonus AD) to its damage. Fights start at 0.
+    int selfStackMax = 0;
+    double selfStackDuration = 0, selfStackCd = 0, selfStackDmg = 0, selfStackDmgBonusAd = 0;
     int perStackCashout = 0;  // per-stack ability: also cast at this many stacks without a kill (0: only when it kills)  // this hit counts once per stack beyond the first: the attacks on the target since the last cast (Kalista's Rend spears)
     double ramp = 0;    // on-hit passives: each proc on the same target adds a stack that multiplies the damage,
                         // lost after this many seconds without a hit (Bel'Veth R)
