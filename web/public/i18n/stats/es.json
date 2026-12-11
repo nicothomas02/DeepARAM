@@ -505,5 +505,7 @@
  "{s} s": "{s} s",
  "Shortest time you took to get three kills in a game": "El menor tiempo que tardaste en conseguir tres asesinatos en una partida",
  "Clutch kills": "Asesinatos de último momento",
- "Share of your kills in won games that came in the last 2 minutes": "Porcentaje de tus asesinatos en partidas ganadas que llegaron en los últimos 2 minutos"
+ "Share of your kills in won games that came in the last 2 minutes": "Porcentaje de tus asesinatos en partidas ganadas que llegaron en los últimos 2 minutos",
+ "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Tendencia de DeepScore: juegas mejor a este campeón en {set} ({n} partidas) que en tus {m} partidas anteriores. No es un cambio en el porcentaje de victorias.",
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Tendencia de DeepScore: juegas peor a este campeón en {set} ({n} partidas) que en tus {m} partidas anteriores. No es un cambio en el porcentaje de victorias."
 }

@@ -505,5 +505,7 @@
  "{s} s": "{s} s",
  "Shortest time you took to get three kills in a game": "Shortest time you took to get three kills in a game",
  "Clutch kills": "Clutch kills",
- "Share of your kills in won games that came in the last 2 minutes": "Share of your kills in won games that came in the last 2 minutes"
+ "Share of your kills in won games that came in the last 2 minutes": "Share of your kills in won games that came in the last 2 minutes",
+ "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.",
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change."
 }

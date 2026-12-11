@@ -505,5 +505,7 @@
  "{s} s": "{s} с",
  "Shortest time you took to get three kills in a game": "Самое короткое время, за которое ты сделал три убийства в игре",
  "Clutch kills": "Убийства на последних минутах",
- "Share of your kills in won games that came in the last 2 minutes": "Доля твоих убийств в выигранных играх, сделанных в последние 2 минуты"
+ "Share of your kills in won games that came in the last 2 minutes": "Доля твоих убийств в выигранных играх, сделанных в последние 2 минуты",
+ "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Тренд DeepScore: в {set} ({n} игр) ты играешь на этом чемпионе лучше, чем в своих {m} играх до этого. Это не изменение процента побед.",
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Тренд DeepScore: в {set} ({n} игр) ты играешь на этом чемпионе хуже, чем в своих {m} играх до этого. Это не изменение процента побед."
 }

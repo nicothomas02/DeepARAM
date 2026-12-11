@@ -505,5 +505,7 @@
  "{s} s": "{s} s",
  "Shortest time you took to get three kills in a game": "Nejkratší čas, za který jsi ve hře získal tři zabití",
  "Clutch kills": "Zabití na poslední chvíli",
- "Share of your kills in won games that came in the last 2 minutes": "Podíl tvých zabití ve vyhraných hrách, která padla v posledních 2 minutách"
+ "Share of your kills in won games that came in the last 2 minutes": "Podíl tvých zabití ve vyhraných hrách, která padla v posledních 2 minutách",
+ "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Trend DeepScore: tohoto šampiona hraješ v {set} ({n} her) lépe než ve svých {m} hrách předtím. Nejde o změnu úspěšnosti.",
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Trend DeepScore: tohoto šampiona hraješ v {set} ({n} her) hůř než ve svých {m} hrách předtím. Nejde o změnu úspěšnosti."
 }

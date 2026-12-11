@@ -505,5 +505,7 @@
  "{s} s": "{s} dtk",
  "Shortest time you took to get three kills in a game": "Waktu tersingkat yang kamu butuhkan untuk mendapat tiga kill dalam satu game",
  "Clutch kills": "Kill penentu",
- "Share of your kills in won games that came in the last 2 minutes": "Porsi kill kamu di game yang dimenangkan yang terjadi di 2 menit terakhir"
+ "Share of your kills in won games that came in the last 2 minutes": "Porsi kill kamu di game yang dimenangkan yang terjadi di 2 menit terakhir",
+ "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Tren DeepScore: kamu memainkan champion ini lebih baik di {set} ({n} game) dibanding {m} game kamu sebelumnya. Bukan perubahan win rate.",
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Tren DeepScore: kamu memainkan champion ini lebih buruk di {set} ({n} game) dibanding {m} game kamu sebelumnya. Bukan perubahan win rate."
 }

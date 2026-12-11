@@ -7672,6 +7672,11 @@ html[data-view="detailed"] .wr-ci {
 .patch-mark { margin-left: 0.4rem; padding: 0 0.35rem; border-radius: 4px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; vertical-align: middle; }
 .patch-mark-buff { color: var(--good, #3fb37f); border: 1px solid currentColor; }
 .patch-mark-nerf { color: var(--bad, #e0605b); border: 1px solid currentColor; }
+/* DeepScore trend after a champion's name (My Stats): a small dashed chip with an arrow and a hover, not a coloured
+   number, so it never reads as a win-rate change. */
+.score-trend { display: inline-block; margin-left: 0.35rem; padding: 0 0.3rem; border: 1px dashed currentColor; border-radius: 6px; font-size: 0.78rem; font-weight: 700; line-height: 1.35; vertical-align: middle; cursor: help; }
+.score-trend-up { color: var(--good, #3fb37f); }
+.score-trend-down { color: var(--bad, #e0605b); }
 /* Tier List build rows (lib/tiers.ts SPLIT_GAP): the build's name after the champion's. */
 /* What follows a champion's name in a table (DataTable NameMarks): style, badges and patch mark on one wrapping line. */
 .name-marks { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; margin-left: 0.4rem; vertical-align: middle; }

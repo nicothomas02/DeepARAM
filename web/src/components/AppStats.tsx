@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import championIds from "@/data/champion-ids.json";
 import championNames from "@/data/champion-names.json";
-import { allies, allyStats, augmentPairs, augmentsTaken, badges, byDay, byMonth, byPatch, lobbyChamps, playstyle, PLAYSTYLE_AXES, champsFaced, championStats, currentStreak, CURVE_LABELS, deathFacts, funFacts, gameDetail, inSet, killSpots, learningCurve, trends, mateFun, recap, records, setsPlayed, summary, teamMakeup, type HistoryGame } from "@/lib/my-stats";
+import { allies, allyStats, augmentPairs, augmentsTaken, badges, byDay, byMonth, byPatch, lobbyChamps, playstyle, PLAYSTYLE_AXES, champsFaced, championStats, currentStreak, scoreTrends, type ScoreTrend, CURVE_LABELS, deathFacts, funFacts, gameDetail, inSet, killSpots, learningCurve, trends, mateFun, recap, records, setsPlayed, summary, teamMakeup, type HistoryGame } from "@/lib/my-stats";
 import { patchName } from "@/lib/patch-name";
 import { setOf } from "@/lib/sets";
 import type { TagInfo } from "@/lib/tag-info";
@@ -46,7 +46,7 @@ const ptsText = (d: number) => `${d > 0.05 ? "▲ " : d < -0.05 ? "▼ " : ""}${
 /** The DeepScore column's hover on this page. */
 export const MY_DEEPSCORE_HELP = `${DEEPSCORE_ONE_LINE} Here the list is your own picks: it starts from your win rate with each and trusts the ones you've played less.`;
 /** The champion list's DeepScore hover: balanced thirds (lib/my-stats.ts blendedScores, Nico 2026-12-11). */
-export const MY_CHAMP_DEEPSCORE_HELP = `${DEEPSCORE_ONE_LINE} Here the list is your own champions, in three even parts: your win rate with each, your takedowns and deaths, and your damage, damage taken and healing (leaning to what that champion usually does), the last two against other players on that champion. Champions you've played less are trusted less.`;
+export const MY_CHAMP_DEEPSCORE_HELP = `${DEEPSCORE_ONE_LINE} Here the list is your own champions, in three even parts: your win rate with each, your takedowns and deaths, and your damage, damage taken and healing (leaning to what that champion usually does), the last two against other players on that champion. Champions you've played less are trusted less. A dashed arrow after a name (↗ ↘) means your DeepScore on that champion rose or fell in the newest set, beyond chance; it is not a win-rate change.`;
 /** Item tiers My Stats lists, in order, and their labels (lib/items.ts itemTier; consumables and rewards left out). */
 const TIER_LABEL: Record<string, string> = { legendary: "Legendary", boots: "Boots", epic: "Epic", basic: "Basic", starter: "Starter" };
 /** A play-score gap (log-odds) as a win-chance difference from 50%, as a fraction for "pts" columns. */
@@ -94,7 +94,7 @@ export default function AppStats() {
     ) : ally ? (
       <AllyView h={scoped} allyKey={ally.toLowerCase()} />
     ) : (
-      <Overview h={scoped} />
+      <Overview h={scoped} all={h} />
     );
   return (
     <Scope.Provider value={scope}>
@@ -160,17 +160,34 @@ function Fold({ icon, title, open = false, children }: { icon: string; title: st
   );
 }
 
-function Overview({ h }: { h: History }) {
+/** The trend arrow's cells for one champion's row: none when the table shows an older set than the trend's. */
+function trendCells(x: ScoreTrend | undefined, scope: string | null, t: (k: string, v?: Record<string, string | number>) => string) {
+  if (!x || (scope && scope !== x.set)) return { trend: null, trendTip: null };
+  const v = { set: t(x.set), n: x.recent, m: x.before };
+  return {
+    trend: x.dir,
+    trendTip:
+      x.dir === "up"
+        ? t("DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.", v)
+        : t("DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.", v),
+  };
+}
+
+function Overview({ h, all }: { h: History; all: History }) {
   const href = useHref();
   const t = useT("stats");
   const lang = useLang();
+  const scope = useContext(Scope);
   const s = useMemo(() => summary(h.games, h.puuid, (id) => ALIAS[id]), [h]);
+  // Score trend per champion: newest set against before, from every game (Nico 2026-12-11: arrows next to the name,
+  // never to be confused with a win-rate change). Shown on all time and on the newest set only.
+  const trends = useMemo(() => scoreTrends(all.games, all.puuid), [all]);
   const [wall, setWall] = useState(false);
   if (!s) return null;
   const recentWins = s.recent.filter((g) => g.win).length;
   const streak = currentStreak(h.games, h.puuid);
   const columns: Column[] = [
-    { key: "champion", label: t("Champion"), format: "champion", hrefKey: "open" },
+    { key: "champion", label: t("Champion"), format: "champion", hrefKey: "open", trendKey: "trend", trendTipKey: "trendTip" },
     { key: "deepScore", label: "DeepScore", format: "deepscore", hint: MY_CHAMP_DEEPSCORE_HELP },
     { key: "play", label: t("Play"), format: "pts", hint: t(PLAY_HELP), phone: "hide" },
     { key: "games", label: t("Games"), format: "int" },
@@ -193,6 +210,7 @@ function Overview({ h }: { h: History }) {
       damage: Math.round(c.dmg / c.n),
       lastPlayed: ago(c.last, lang),
       lastTs: c.last,
+      ...trendCells(trends.get(c.id), scope, t),
     }));
   return (
     <div className="app-stats">

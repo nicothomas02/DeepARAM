@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import model from "@/data/personal-play.json";
-import { blendedScores, type MyStats } from "@/lib/my-stats";
+import { blendedScores, scoreTrends, type HistoryGame, type MyStats } from "@/lib/my-stats";
 import { buildOf, playParts, playScore } from "@/lib/play-score";
 
 const ap = Object.entries((model as { items: Record<string, string> }).items).filter(([, k]) => k === "ap").map(([id]) => Number(id));
@@ -51,5 +51,25 @@ describe("play score (personal DeepScore's in-game stats)", () => {
     ];
     const s = blendedScores(rows, 0.53);
     expect(s[0].deepScore).toBeGreaterThan(s[1].deepScore);
+  });
+  it("marks a champion's score trend in the newest set only when it's beyond noise", () => {
+    let id = 0;
+    const game = (championId: number, version: string, o: Partial<MyStats>): HistoryGame =>
+      ({ gameId: ++id, gameCreation: id * 3_600_000, gameDuration: 1200, gameVersion: version, participants: [{ puuid: "me", championId, teamId: 100, stats: stats(o) }] }) as unknown as HistoryGame;
+    const games: HistoryGame[] = [];
+    for (let i = 0; i < 12; i++) {
+      // champion 1: mediocre before, far better this set; champion 2: the same both times
+      games.push(game(1, "16.10.1", { win: i % 3 === 0, kills: 4 + (i % 3), deaths: 9 }));
+      games.push(game(2, "16.10.1", { win: i % 2 === 0, kills: 8 + (i % 3) }));
+    }
+    for (let i = 0; i < 8; i++) {
+      games.push(game(1, "16.22.1", { win: i % 4 !== 0, kills: 15 + (i % 3), deaths: 3 }));
+      games.push(game(2, "16.22.1", { win: i % 2 === 0, kills: 8 + (i % 3) }));
+    }
+    const t = scoreTrends(games, "me");
+    expect(t.get(1)).toMatchObject({ dir: "up", recent: 8, before: 12 });
+    expect(t.has(2)).toBe(false);
+    // too few games on one side: no arrow
+    expect(scoreTrends(games.filter((g) => !(g.participants[0].championId === 1 && g.gameVersion === "16.22.1")).concat(games.filter((g) => g.participants[0].championId === 1 && g.gameVersion === "16.22.1").slice(0, 4)), "me").has(1)).toBe(false);
   });
 });

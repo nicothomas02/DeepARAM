@@ -505,5 +505,7 @@
  "{s} s": "{s} 秒",
  "Shortest time you took to get three kills in a game": "一場中拿到三次擊殺所用的最短時間",
  "Clutch kills": "關鍵時刻擊殺",
- "Share of your kills in won games that came in the last 2 minutes": "獲勝對戰中最後 2 分鐘內的擊殺占你擊殺的比例"
+ "Share of your kills in won games that came in the last 2 minutes": "獲勝對戰中最後 2 分鐘內的擊殺占你擊殺的比例",
+ "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScore 趨勢：你在 {set}（{n} 場）中玩這個英雄比之前的 {m} 場更好。不是勝率變化。",
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScore 趨勢：你在 {set}（{n} 場）中玩這個英雄比之前的 {m} 場更差。不是勝率變化。"
 }

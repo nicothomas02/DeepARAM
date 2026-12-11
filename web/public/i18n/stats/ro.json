@@ -505,5 +505,7 @@
  "{s} s": "{s} s",
  "Shortest time you took to get three kills in a game": "Cel mai scurt timp în care ai obținut trei ucideri într-un meci",
  "Clutch kills": "Ucideri decisive",
- "Share of your kills in won games that came in the last 2 minutes": "Ponderea uciderilor tale din meciurile câștigate care au venit în ultimele 2 minute"
+ "Share of your kills in won games that came in the last 2 minutes": "Ponderea uciderilor tale din meciurile câștigate care au venit în ultimele 2 minute",
+ "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Tendință DeepScore: joci mai bine acest campion în {set} ({n} meciuri) decât în cele {m} meciuri de dinainte. Nu este o schimbare a ratei de victorii.",
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Tendință DeepScore: joci mai slab acest campion în {set} ({n} meciuri) decât în cele {m} meciuri de dinainte. Nu este o schimbare a ratei de victorii."
 }

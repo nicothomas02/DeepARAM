@@ -505,5 +505,7 @@
  "{s} s": "{s} วิ",
  "Shortest time you took to get three kills in a game": "เวลาสั้นที่สุดที่คุณใช้ทำสามคิลในหนึ่งเกม",
  "Clutch kills": "คิลช่วงท้าย",
- "Share of your kills in won games that came in the last 2 minutes": "สัดส่วนคิลของคุณในเกมที่ชนะซึ่งเกิดใน 2 นาทีสุดท้าย"
+ "Share of your kills in won games that came in the last 2 minutes": "สัดส่วนคิลของคุณในเกมที่ชนะซึ่งเกิดใน 2 นาทีสุดท้าย",
+ "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "แนวโน้ม DeepScore: คุณเล่นแชมเปี้ยนนี้ได้ดีขึ้นใน {set} ({n} เกม) เทียบกับ {m} เกมก่อนหน้า ไม่ใช่การเปลี่ยนแปลงอัตราชนะ",
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "แนวโน้ม DeepScore: คุณเล่นแชมเปี้ยนนี้แย่ลงใน {set} ({n} เกม) เทียบกับ {m} เกมก่อนหน้า ไม่ใช่การเปลี่ยนแปลงอัตราชนะ"
 }

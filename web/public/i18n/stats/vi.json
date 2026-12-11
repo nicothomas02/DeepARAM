@@ -505,5 +505,7 @@
  "{s} s": "{s} giây",
  "Shortest time you took to get three kills in a game": "Thời gian ngắn nhất bạn cần để có ba mạng trong một trận",
  "Clutch kills": "Hạ gục phút chót",
- "Share of your kills in won games that came in the last 2 minutes": "Tỉ lệ số mạng trong các trận thắng đến từ 2 phút cuối"
+ "Share of your kills in won games that came in the last 2 minutes": "Tỉ lệ số mạng trong các trận thắng đến từ 2 phút cuối",
+ "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Xu hướng DeepScore: bạn chơi tướng này tốt hơn trong {set} ({n} trận) so với {m} trận trước đó. Không phải thay đổi tỉ lệ thắng.",
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Xu hướng DeepScore: bạn chơi tướng này kém hơn trong {set} ({n} trận) so với {m} trận trước đó. Không phải thay đổi tỉ lệ thắng."
 }

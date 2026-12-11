@@ -505,5 +505,7 @@
  "{s} s": "{s} sn",
  "Shortest time you took to get three kills in a game": "Bir maçta üç leş almanın en kısa süresi",
  "Clutch kills": "Son dakika leşleri",
- "Share of your kills in won games that came in the last 2 minutes": "Kazandığın maçlarda son 2 dakikada aldığın leşlerin payı"
+ "Share of your kills in won games that came in the last 2 minutes": "Kazandığın maçlarda son 2 dakikada aldığın leşlerin payı",
+ "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScore eğilimi: Bu şampiyonu {set} içinde ({n} maç) önceki {m} maçına göre daha iyi oynuyorsun. Kazanma oranı değişimi değildir.",
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScore eğilimi: Bu şampiyonu {set} içinde ({n} maç) önceki {m} maçına göre daha kötü oynuyorsun. Kazanma oranı değişimi değildir."
 }

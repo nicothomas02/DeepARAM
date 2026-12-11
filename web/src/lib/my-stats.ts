@@ -140,6 +140,50 @@ export function summary(games: HistoryGame[], me: string, alias: (id: number) =>
   };
 }
 
+/** Between-champion spread of each part of the balanced champion DeepScore (win rate; results and contribution, each
+ *  the mean of its columns), from research/personal-score/shrink.py: one game's parts weighted like the champion
+ *  score, so a trend moves with the same mix as the score itself. */
+const PART_SPREAD = { win: 0.08, res: 0.26, con: 0.21 } as const;
+/** Fewest games on each side of a trend, and how many standard errors a change needs: 2.5 keeps chance arrows under one
+ *  across the ~30 champions that usually qualify (at 2, about one and a half would be noise). */
+const TREND_MIN = 5;
+const TREND_Z = 2.5;
+
+export type ScoreTrend = { dir: "up" | "down"; set: string; recent: number; before: number };
+
+/** Champion DeepScore trend: each champion's games in the newest set you played against its games before, on the
+ *  balanced score's own mix of win, results and contribution (not win rate alone). Only changes beyond noise for the
+ *  games played (TREND_Z standard errors) get a direction; others are left out. */
+export function scoreTrends(games: HistoryGame[], me: string): Map<number, ScoreTrend> {
+  const out = new Map<number, ScoreTrend>();
+  const list = mine(games, me);
+  const newest = list.reduce<Mine | null>((a, x) => (!a || x.g.gameCreation > a.g.gameCreation ? x : a), null);
+  const set = newest ? setOfGame(newest.g) : null;
+  if (!set) return out;
+  const by = new Map<number, { recent: number[]; before: number[] }>();
+  for (const { g, p } of list) {
+    const parts = playParts(p.championId, p.stats, g.gameDuration);
+    if (!parts) continue;
+    const mean = (v: number[]) => v.reduce((a, b) => a + b, 0) / v.length;
+    const v = ((p.stats.win ? 1 : 0) - 0.5) / PART_SPREAD.win + mean(parts.results) / PART_SPREAD.res + mean(parts.contribution) / PART_SPREAD.con;
+    const c = by.get(p.championId) ?? { recent: [], before: [] };
+    (setOfGame(g) === set ? c.recent : c.before).push(v);
+    by.set(p.championId, c);
+  }
+  const stat = (v: number[]) => {
+    const m = v.reduce((a, b) => a + b, 0) / v.length;
+    return { m, v: v.reduce((a, b) => a + (b - m) ** 2, 0) / (v.length - 1) };
+  };
+  for (const [id, c] of by) {
+    if (c.recent.length < TREND_MIN || c.before.length < TREND_MIN) continue;
+    const r = stat(c.recent);
+    const b = stat(c.before);
+    const se = Math.sqrt(r.v / c.recent.length + b.v / c.before.length);
+    if (Math.abs(r.m - b.m) > TREND_Z * se) out.set(id, { dir: r.m > b.m ? "up" : "down", set, recent: c.recent.length, before: c.before.length });
+  }
+  return out;
+}
+
 const AUGMENT_SLOTS = [1, 2, 3, 4, 5, 6] as const;
 const ITEM_SLOTS = [0, 1, 2, 3, 4, 5, 6] as const;
 

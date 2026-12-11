@@ -505,5 +505,7 @@
  "{s} s": "{s} ث",
  "Shortest time you took to get three kills in a game": "أقصر وقت احتجته لتحقيق ثلاث قتلات في مباراة",
  "Clutch kills": "قتلات حاسمة",
- "Share of your kills in won games that came in the last 2 minutes": "نسبة قتلاتك في المباريات الفائزة التي جاءت في آخر دقيقتين"
+ "Share of your kills in won games that came in the last 2 minutes": "نسبة قتلاتك في المباريات الفائزة التي جاءت في آخر دقيقتين",
+ "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "اتجاه DeepScore: تلعب هذا البطل بشكل أفضل في {set} ({n} مباراة) مقارنة بمبارياتك الـ{m} السابقة. ليس تغيرًا في نسبة الفوز.",
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "اتجاه DeepScore: تلعب هذا البطل بشكل أسوأ في {set} ({n} مباراة) مقارنة بمبارياتك الـ{m} السابقة. ليس تغيرًا في نسبة الفوز."
 }

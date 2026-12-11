@@ -505,5 +505,7 @@
  "{s} s": "{s}秒",
  "Shortest time you took to get three kills in a game": "1試合で3キルを取るまでにかかった最短時間",
  "Clutch kills": "土壇場のキル",
- "Share of your kills in won games that came in the last 2 minutes": "勝った試合で最後の2分間に取ったキルの割合"
+ "Share of your kills in won games that came in the last 2 minutes": "勝った試合で最後の2分間に取ったキルの割合",
+ "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScoreの傾向: {set}（{n}試合）では、それ以前の{m}試合よりこのチャンピオンを上手くプレイしています。勝率の変化ではありません。",
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScoreの傾向: {set}（{n}試合）では、それ以前の{m}試合よりこのチャンピオンのプレイが落ちています。勝率の変化ではありません。"
 }

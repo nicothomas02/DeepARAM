@@ -505,5 +505,7 @@
  "{s} s": "{s}초",
  "Shortest time you took to get three kills in a game": "한 게임에서 세 번 처치하는 데 걸린 가장 짧은 시간",
  "Clutch kills": "막판 처치",
- "Share of your kills in won games that came in the last 2 minutes": "승리한 게임에서 마지막 2분 동안 기록한 처치 비율"
+ "Share of your kills in won games that came in the last 2 minutes": "승리한 게임에서 마지막 2분 동안 기록한 처치 비율",
+ "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScore 추세: {set}({n}게임)에서 이전 {m}게임보다 이 챔피언을 더 잘 플레이하고 있습니다. 승률 변화가 아닙니다.",
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScore 추세: {set}({n}게임)에서 이전 {m}게임보다 이 챔피언을 더 못 플레이하고 있습니다. 승률 변화가 아닙니다."
 }

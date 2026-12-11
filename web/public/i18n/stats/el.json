@@ -505,5 +505,7 @@
  "{s} s": "{s} δ",
  "Shortest time you took to get three kills in a game": "Ο συντομότερος χρόνος που χρειάστηκες για τρεις φόνους σε ένα παιχνίδι",
  "Clutch kills": "Φόνοι της τελευταίας στιγμής",
- "Share of your kills in won games that came in the last 2 minutes": "Ποσοστό των φόνων σου σε νικηφόρα παιχνίδια που έγιναν στα τελευταία 2 λεπτά"
+ "Share of your kills in won games that came in the last 2 minutes": "Ποσοστό των φόνων σου σε νικηφόρα παιχνίδια που έγιναν στα τελευταία 2 λεπτά",
+ "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Τάση DeepScore: παίζεις αυτόν τον champion καλύτερα στο {set} ({n} παιχνίδια) απ' ό,τι στα {m} προηγούμενα παιχνίδια σου. Δεν είναι αλλαγή ποσοστού νικών.",
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "Τάση DeepScore: παίζεις αυτόν τον champion χειρότερα στο {set} ({n} παιχνίδια) απ' ό,τι στα {m} προηγούμενα παιχνίδια σου. Δεν είναι αλλαγή ποσοστού νικών."
 }

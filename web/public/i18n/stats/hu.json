@@ -505,5 +505,7 @@
  "{s} s": "{s} mp",
  "Shortest time you took to get three kills in a game": "A legrövidebb idő, amíg egy meccsen három ölést szereztél",
  "Clutch kills": "Utolsó pillanatos ölések",
- "Share of your kills in won games that came in the last 2 minutes": "A megnyert meccseken szerzett öléseid aránya, amelyek az utolsó 2 percben történtek"
+ "Share of your kills in won games that came in the last 2 minutes": "A megnyert meccseken szerzett öléseid aránya, amelyek az utolsó 2 percben történtek",
+ "DeepScore trend: you play this champion better in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScore-trend: ezt a bajnokot jobban játszod a(z) {set} során ({n} meccs), mint az előző {m} meccseden. Nem a győzelmi arány változása.",
+ "DeepScore trend: you play this champion worse in {set} ({n} games) than in your {m} games before. Not a win rate change.": "DeepScore-trend: ezt a bajnokot gyengébben játszod a(z) {set} során ({n} meccs), mint az előző {m} meccseden. Nem a győzelmi arány változása."
 }
