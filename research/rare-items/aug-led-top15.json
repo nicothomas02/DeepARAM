@@ -1,0 +1,566 @@
+{
+ "2517": {
+  "buyers": 354,
+  "led_share": 0.17,
+  "augs": [
+   [
+    "Weapon of Destiny",
+    25,
+    3.5
+   ],
+   [
+    "Escape Plan",
+    23,
+    2.3
+   ],
+   [
+    "BEES!!!",
+    12,
+    2.6
+   ],
+   [
+    "Bouncing Bees",
+    6,
+    4.4
+   ]
+  ]
+ },
+ "2523": {
+  "buyers": 200,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "3003": {
+  "buyers": 710,
+  "led_share": 0.27,
+  "augs": [
+   [
+    "Overflow",
+    143,
+    2.3
+   ],
+   [
+    "Double Time",
+    23,
+    3.0
+   ],
+   [
+    "No Mana, No Problem",
+    21,
+    4.4
+   ],
+   [
+    "Juiced",
+    17,
+    2.0
+   ]
+  ]
+ },
+ "3004": {
+  "buyers": 608,
+  "led_share": 0.16,
+  "augs": [
+   [
+    "ADAPt",
+    53,
+    7.9
+   ],
+   [
+    "Juiced",
+    26,
+    2.2
+   ],
+   [
+    "Overloaded",
+    22,
+    2.3
+   ]
+  ]
+ },
+ "3031": {
+  "buyers": 2378,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "3033": {
+  "buyers": 457,
+  "led_share": 0.03,
+  "augs": [
+   [
+    "Bread and Cheese",
+    13,
+    2.2
+   ]
+  ]
+ },
+ "3036": {
+  "buyers": 902,
+  "led_share": 0.01,
+  "augs": [
+   [
+    "Hands off the Talent",
+    11,
+    2.2
+   ]
+  ]
+ },
+ "3065": {
+  "buyers": 803,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "3073": {
+  "buyers": 127,
+  "led_share": 0.19,
+  "augs": [
+   [
+    "ADAPt",
+    9,
+    6.3
+   ],
+   [
+    "Slow And Steady",
+    9,
+    8.8
+   ],
+   [
+    "Dashing",
+    7,
+    3.7
+   ],
+   [
+    "Heavy Is The Crown",
+    3,
+    5.0
+   ]
+  ]
+ },
+ "3074": {
+  "buyers": 252,
+  "led_share": 0.56,
+  "augs": [
+   [
+    "Ultra Hydra",
+    82,
+    11.8
+   ],
+   [
+    "Upgrade Ravenous Hydra",
+    60,
+    9.0
+   ],
+   [
+    "Archmage",
+    7,
+    3.0
+   ]
+  ]
+ },
+ "3087": {
+  "buyers": 337,
+  "led_share": 0.01,
+  "augs": [
+   [
+    "ReEnergize",
+    3,
+    4.7
+   ]
+  ]
+ },
+ "3100": {
+  "buyers": 468,
+  "led_share": 0.36,
+  "augs": [
+   [
+    "Ethereal Weapon",
+    121,
+    2.9
+   ],
+   [
+    "Upgrade Sheen",
+    40,
+    2.5
+   ],
+   [
+    "Purist - Caster",
+    30,
+    2.1
+   ]
+  ]
+ },
+ "3102": {
+  "buyers": 170,
+  "led_share": 0.12,
+  "augs": [
+   [
+    "Tooth Fairy",
+    18,
+    2.0
+   ],
+   [
+    "Hide on Bush",
+    5,
+    4.0
+   ]
+  ]
+ },
+ "3135": {
+  "buyers": 855,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "3139": {
+  "buyers": 66,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "3142": {
+  "buyers": 158,
+  "led_share": 0.11,
+  "augs": [
+   [
+    "Wind Beneath Blade",
+    10,
+    2.7
+   ],
+   [
+    "Mighty Shield",
+    4,
+    5.9
+   ],
+   [
+    "Totentanz",
+    3,
+    5.9
+   ]
+  ]
+ },
+ "3146": {
+  "buyers": 226,
+  "led_share": 0.48,
+  "augs": [
+   [
+    "ADAPt",
+    48,
+    4.6
+   ],
+   [
+    "escAPADe",
+    33,
+    4.5
+   ],
+   [
+    "Marksmage",
+    31,
+    2.0
+   ]
+  ]
+ },
+ "3156": {
+  "buyers": 162,
+  "led_share": 0.27,
+  "augs": [
+   [
+    "Critical Missile",
+    27,
+    2.1
+   ],
+   [
+    "Draw Your Sword",
+    16,
+    2.8
+   ],
+   [
+    "Speed Demon",
+    3,
+    5.8
+   ]
+  ]
+ },
+ "3161": {
+  "buyers": 373,
+  "led_share": 0.03,
+  "augs": [
+   [
+    "ADAPt",
+    11,
+    5.0
+   ]
+  ]
+ },
+ "3302": {
+  "buyers": 308,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "3430": {
+  "buyers": 207,
+  "led_share": 0.73,
+  "augs": [
+   [
+    "Jeweled Gauntlet",
+    60,
+    6.1
+   ],
+   [
+    "Critical Healing",
+    38,
+    5.2
+   ],
+   [
+    "Twin Fire",
+    24,
+    4.8
+   ],
+   [
+    "Vulnerability",
+    19,
+    5.4
+   ]
+  ]
+ },
+ "4011": {
+  "buyers": 192,
+  "led_share": 0.4,
+  "augs": [
+   [
+    "Mercy's Strike",
+    35,
+    2.1
+   ],
+   [
+    "Upgrade Sword of Blossoming Dawn",
+    29,
+    5.2
+   ],
+   [
+    "Ethereal Weapon",
+    28,
+    2.8
+   ]
+  ]
+ },
+ "4401": {
+  "buyers": 177,
+  "led_share": 0.14,
+  "augs": [
+   [
+    "Dawnbringer's Resolve",
+    14,
+    2.3
+   ],
+   [
+    "It's Critical",
+    6,
+    3.6
+   ],
+   [
+    "Tank It Or Leave It",
+    6,
+    3.3
+   ]
+  ]
+ },
+ "4629": {
+  "buyers": 184,
+  "led_share": 0.21,
+  "augs": [
+   [
+    "With Haste",
+    26,
+    2.4
+   ],
+   [
+    "Ok Boomerang",
+    8,
+    3.4
+   ],
+   [
+    "One Hit Wonder",
+    8,
+    5.7
+   ]
+  ]
+ },
+ "4633": {
+  "buyers": 546,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "4646": {
+  "buyers": 910,
+  "led_share": 0.14,
+  "augs": [
+   [
+    "Upgrade Stormsurge",
+    108,
+    3.7
+   ],
+   [
+    "Void Rift",
+    10,
+    2.6
+   ],
+   [
+    "Final City Transit",
+    9,
+    2.8
+   ]
+  ]
+ },
+ "6333": {
+  "buyers": 849,
+  "led_share": 0.13,
+  "augs": [
+   [
+    "Upgrade Death's Dance",
+    73,
+    2.5
+   ],
+   [
+    "Draw Your Sword",
+    36,
+    4.5
+   ]
+  ]
+ },
+ "6620": {
+  "buyers": 180,
+  "led_share": 0.14,
+  "augs": [
+   [
+    "Spiritual Purification",
+    14,
+    2.8
+   ],
+   [
+    "Holy Fire",
+    12,
+    2.4
+   ]
+  ]
+ },
+ "6631": {
+  "buyers": 121,
+  "led_share": 0.09,
+  "augs": [
+   [
+    "Slow And Steady",
+    8,
+    3.0
+   ],
+   [
+    "Demon's Dance",
+    3,
+    7.5
+   ]
+  ]
+ },
+ "6657": {
+  "buyers": 604,
+  "led_share": 0.02,
+  "augs": [
+   [
+    "No Mana, No Problem",
+    11,
+    4.0
+   ],
+   [
+    "escAPADe",
+    3,
+    6.2
+   ]
+  ]
+ },
+ "6694": {
+  "buyers": 394,
+  "led_share": 0.05,
+  "augs": [
+   [
+    "It's Critical",
+    19,
+    2.0
+   ]
+  ]
+ },
+ "6696": {
+  "buyers": 504,
+  "led_share": 0.09,
+  "augs": [
+   [
+    "Jeweled Bracelet",
+    21,
+    2.3
+   ],
+   [
+    "ADAPt",
+    13,
+    4.6
+   ],
+   [
+    "Trueshot Prodigy",
+    5,
+    5.1
+   ],
+   [
+    "FireFox",
+    5,
+    4.0
+   ]
+  ]
+ },
+ "6697": {
+  "buyers": 1112,
+  "led_share": 0.1,
+  "augs": [
+   [
+    "Upgrade Hubris",
+    106,
+    2.6
+   ]
+  ]
+ },
+ "6698": {
+  "buyers": 211,
+  "led_share": 0.38,
+  "augs": [
+   [
+    "Ultra Hydra",
+    81,
+    20.1
+   ]
+  ]
+ },
+ "6699": {
+  "buyers": 319,
+  "led_share": 0.03,
+  "augs": [
+   [
+    "Totentanz",
+    6,
+    3.0
+   ],
+   [
+    "ReEnergize",
+    3,
+    12.1
+   ]
+  ]
+ },
+ "8010": {
+  "buyers": 195,
+  "led_share": 0.11,
+  "augs": [
+   [
+    "Shrink Engine",
+    15,
+    2.1
+   ],
+   [
+    "Terrain'd",
+    6,
+    4.8
+   ]
+  ]
+ }
+}

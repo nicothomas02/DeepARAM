@@ -9,6 +9,8 @@ an = an.get('names', an)
 champs_sim = json.load(open(sys.argv[5]))['champions']
 role = {c['champion_id']: c.get('role') for c in champs_sim}; alias_role = {c['id'].lower(): c.get('role') for c in champs_sim}
 items = {(alias_role.get(a), r['id']) for a, v in rare.items() for r in v['rare'] if r['gap'] >= 1 and r['z'] >= 2}
+if len(sys.argv) > 6:  # also the replacements already in card-slot-swaps.json
+    items |= {(role.get(int(c)), int(l)) for c, m in json.load(open(sys.argv[6]))['champions'].items() for l in m.values()}
 buy = lambda r, i: i in {x % 10000 for x in (r.get('items_in_order') or [])}
 by_c = defaultdict(list)
 for r in A: by_c[r['champion_id']].append(r)

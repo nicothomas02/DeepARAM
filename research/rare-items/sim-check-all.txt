@@ -1,0 +1,977 @@
+annie     Rite Of Ruin               for Shadowflame                real gap +3.6 (z 9.0)  sim +1.7
+annie     Bloodletter's Curse        for Shadowflame                real gap +3.2 (z 10.9)  sim -1.0
+annie     Archangel's Staff          for Shadowflame                real gap +3.0 (z 20.6)  sim +1.0
+annie     Manamune                   for Shadowflame                real gap +3.0 (z 9.0)  sim +0.1
+annie     Banshee's Veil             for Shadowflame                real gap +2.2 (z 7.0)  sim -0.5
+annie     Nashor's Tooth             for Shadowflame                real gap +1.5 (z 4.8)  sim -0.9
+annie     Cryptbloom                 for Shadowflame                real gap +1.1 (z 5.1)  sim +0.3
+kayle     Lich Bane                  for Guinsoo's Rageblade        real gap +3.0 (z 22.5)  sim sim error
+kayle     Hextech Gunblade           for Guinsoo's Rageblade        real gap +2.9 (z 23.4)  sim +0.9
+kayle     Manamune                   for Guinsoo's Rageblade        real gap +2.7 (z 12.2)  sim -0.1
+kayle     Riftmaker                  for Guinsoo's Rageblade        real gap +2.3 (z 26.9)  sim +2.3
+kayle     Banshee's Veil             for Shadowflame                real gap +1.2 (z 4.9)  sim -0.2
+kayle     Void Staff                 for Shadowflame                real gap +1.2 (z 12.2)  sim -0.1
+kayle     Zhonya's Hourglass         for Guinsoo's Rageblade        real gap +1.0 (z 7.5)  sim +1.0
+xerath    Rite Of Ruin               for Shadowflame                real gap +1.6 (z 8.8)  sim -0.3
+xerath    Infinity Edge              for Shadowflame                real gap +1.2 (z 5.7)  sim -0.7
+shyvana   Endless Hunger             for Death's Dance              real gap +2.3 (z 11.7)  sim -0.6
+shyvana   Lich Bane                  for Heartsteel                 real gap +1.1 (z 3.9)  sim sim error
+shyvana   Bloodletter's Curse        for Death's Dance              real gap +1.1 (z 4.2)  sim -0.6
+ahri      Rite Of Ruin               for Stormsurge                 real gap +6.5 (z 31.9)  sim -0.3
+ahri      Archangel's Staff          for Stormsurge                 real gap +3.3 (z 36.9)  sim -0.3
+ahri      Manamune                   for Stormsurge                 real gap +2.3 (z 13.2)  sim -0.5
+ahri      Cosmic Drive               for Void Staff                 real gap +2.0 (z 8.6)  sim -0.0
+ahri      Riftmaker                  for Stormsurge                 real gap +1.2 (z 5.4)  sim -0.1
+graves    Voltaic Cyclosword         for Infinity Edge              real gap +3.4 (z 27.9)  sim -0.8
+graves    Endless Hunger             for Bloodthirster              real gap +3.0 (z 44.7)  sim +0.8
+graves    Death's Dance              for Infinity Edge              real gap +2.5 (z 34.3)  sim +2.9
+graves    Hexoptics C44              for Infinity Edge              real gap +2.0 (z 11.7)  sim -0.3
+graves    Edge of Night              for Bloodthirster              real gap +1.1 (z 7.2)  sim -0.0
+fizz      Statikk Shiv               for Lich Bane                  real gap +3.0 (z 21.2)  sim -1.1
+fizz      Rite Of Ruin               for Lich Bane                  real gap +2.8 (z 13.3)  sim -0.3
+fizz      Banshee's Veil             for Rabadon's Deathcap         real gap +1.9 (z 10.5)  sim +0.2
+fizz      Hextech Gunblade           for Lich Bane                  real gap +1.9 (z 12.6)  sim -0.7
+fizz      Dusk and Dawn              for Lich Bane                  real gap +1.1 (z 13.3)  sim -0.3
+volibear  Terminus                   for Void Staff                 real gap +2.5 (z 12.7)  sim -0.5
+volibear  Endless Hunger             for Void Staff                 real gap +2.1 (z 9.8)  sim -0.4
+volibear  Death's Dance              for Rabadon's Deathcap         real gap +1.4 (z 11.6)  sim -0.8
+rengar    Endless Hunger             for Infinity Edge              real gap +4.4 (z 57.8)  sim +1.9
+rengar    Essence Reaver             for Hubris                     real gap +3.9 (z 27.2)  sim +0.3
+rengar    Youmuu's Ghostblade        for Infinity Edge              real gap +3.1 (z 15.3)  sim +1.4
+rengar    Ravenous Hydra             for Hubris                     real gap +2.7 (z 20.2)  sim +0.3
+rengar    Immortal Shieldbow         for Infinity Edge              real gap +2.2 (z 8.7)  sim +1.3
+rengar    Fiendhunter Bolts          for Infinity Edge              real gap +1.6 (z 8.3)  sim +0.3
+rengar    Bloodthirster              for Infinity Edge              real gap +1.5 (z 7.4)  sim +0.8
+rengar    Axiom Arc                  for Infinity Edge              real gap +1.2 (z 14.0)  sim -0.8
+masteryi  Profane Hydra              for Infinity Edge              real gap +2.2 (z 14.5)  sim -0.5
+masteryi  Manamune                   for Infinity Edge              real gap +2.0 (z 11.7)  sim -0.4
+masteryi  Ravenous Hydra             for Infinity Edge              real gap +1.7 (z 8.9)  sim -0.3
+masteryi  Immortal Shieldbow         for Infinity Edge              real gap +1.4 (z 7.7)  sim -0.6
+masteryi  Voltaic Cyclosword         for Infinity Edge              real gap +1.2 (z 7.4)  sim -0.5
+varus     Death's Dance              for Runaan's Hurricane         real gap +8.0 (z 39.2)  sim +6.1
+varus     Voltaic Cyclosword         for Runaan's Hurricane         real gap +2.2 (z 30.5)  sim -0.4
+varus     Endless Hunger             for Runaan's Hurricane         real gap +1.9 (z 19.3)  sim +1.9
+varus     Kraken Slayer              for The Collector              real gap +1.3 (z 10.7)  sim +0.5
+varus     Kaenic Rookern             for Runaan's Hurricane         real gap +1.1 (z 5.4)  sim +5.2
+varus     Dusk and Dawn              for The Collector              real gap +1.1 (z 17.4)  sim +1.3
+varus     Youmuu's Ghostblade        for Runaan's Hurricane         real gap +1.1 (z 12.3)  sim +0.0
+varus     Randuin's Omen             for Runaan's Hurricane         real gap +1.1 (z 6.7)  sim +5.1
+nautilus  Knight's Vow               for Jak'Sho, The Protean       real gap +6.4 (z 27.2)  sim +0.2
+nautilus  Riftmaker                  for Jak'Sho, The Protean       real gap +1.5 (z 11.5)  sim +1.0
+nautilus  Force of Nature            for Jak'Sho, The Protean       real gap +1.4 (z 10.8)  sim +0.7
+nautilus  Hollow Radiance            for Jak'Sho, The Protean       real gap +1.1 (z 11.7)  sim sim error
+viktor    Rite Of Ruin               for Stormsurge                 real gap +3.0 (z 15.1)  sim +0.8
+viktor    Manamune                   for Stormsurge                 real gap +2.3 (z 16.1)  sim -0.9
+viktor    Archangel's Staff          for Stormsurge                 real gap +1.4 (z 15.2)  sim -0.1
+sejuani   Riftmaker                  for Thornmail                  real gap +1.1 (z 5.9)  sim +1.2
+sejuani   Hollow Radiance            for Thornmail                  real gap +1.1 (z 10.7)  sim +0.4
+sejuani   Overlord's Bloodmail       for Thornmail                  real gap +1.0 (z 5.6)  sim +0.2
+fiora     Manamune                   for Spirit Visage              real gap +6.7 (z 33.1)  sim +1.4
+fiora     Essence Reaver             for Trinity Force              real gap +3.2 (z 25.9)  sim +0.4
+fiora     Bloodthirster              for Spirit Visage              real gap +2.8 (z 12.6)  sim +0.8
+fiora     Hubris                     for Trinity Force              real gap +1.9 (z 24.9)  sim +0.3
+ziggs     Rite Of Ruin               for Rabadon's Deathcap         real gap +2.0 (z 9.4)  sim -0.0
+ziggs     Manamune                   for Rabadon's Deathcap         real gap +1.4 (z 9.8)  sim -0.1
+ziggs     Banshee's Veil             for Rabadon's Deathcap         real gap +1.3 (z 8.0)  sim -0.3
+lulu      Knight's Vow               for Dawncore                   real gap +3.1 (z 17.2)  sim -1.8
+lulu      Rite Of Ruin               for Whispering Circlet         real gap +2.4 (z 6.6)  sim +1.5
+lulu      Bandlepipes                for Whispering Circlet         real gap +1.0 (z 2.5)  sim -0.7
+draven    Youmuu's Ghostblade        for Lord Dominik's Regards     real gap +5.7 (z 26.9)  sim -0.9
+draven    Voltaic Cyclosword         for Infinity Edge              real gap +5.6 (z 50.1)  sim -0.5
+draven    Death's Dance              for Infinity Edge              real gap +4.8 (z 33.9)  sim +4.9
+draven    Hexoptics C44              for Infinity Edge              real gap +2.1 (z 22.8)  sim -0.4
+draven    Edge of Night              for Lord Dominik's Regards     real gap +2.1 (z 14.7)  sim -1.1
+alistar   Knight's Vow               for Jak'Sho, The Protean       real gap +7.3 (z 35.4)  sim +0.1
+alistar   Abyssal Mask               for Jak'Sho, The Protean       real gap +4.8 (z 23.3)  sim +0.2
+alistar   Riftmaker                  for Jak'Sho, The Protean       real gap +1.9 (z 18.5)  sim +0.9
+alistar   Hollow Radiance            for Jak'Sho, The Protean       real gap +1.5 (z 14.6)  sim sim error
+hecarim   Essence Reaver             for Manamune                   real gap +6.6 (z 43.6)  sim -0.3
+hecarim   Maw of Malmortius          for Spirit Visage              real gap +3.9 (z 21.2)  sim +1.0
+hecarim   Sterak's Gage              for Spirit Visage              real gap +3.1 (z 16.0)  sim +1.1
+hecarim   Experimental Hexplate      for Spirit Visage              real gap +1.9 (z 9.3)  sim +1.0
+khazix    Maw of Malmortius          for Serylda's Grudge           real gap +2.3 (z 18.2)  sim -0.4
+khazix    Axiom Arc                  for Serylda's Grudge           real gap +2.2 (z 20.4)  sim -1.3
+khazix    Infinity Edge              for Serylda's Grudge           real gap +1.7 (z 21.1)  sim -1.2
+khazix    Profane Hydra              for Serylda's Grudge           real gap +1.4 (z 13.0)  sim -1.1
+jayce     Youmuu's Ghostblade        for Edge of Night              real gap +1.5 (z 15.0)  sim +0.3
+jayce     Death's Dance              for Manamune                   real gap +1.4 (z 17.0)  sim +0.1
+lissandra Imperial Mandate           for Shadowflame                real gap +1.8 (z 8.4)  sim -1.3
+lissandra Archangel's Staff          for Void Staff                 real gap +1.6 (z 9.4)  sim -0.5
+lissandra Banshee's Veil             for Void Staff                 real gap +1.6 (z 7.0)  sim -0.8
+ryze      Rite Of Ruin               for Archangel's Staff          real gap +2.2 (z 14.5)  sim sim error
+ryze      Whispering Circlet         for Rod of Ages                real gap +1.4 (z 10.6)  sim sim error
+diana     Abyssal Mask               for Shadowflame                real gap +6.7 (z 22.1)  sim -0.4
+diana     Spirit Visage              for Stormsurge                 real gap +6.1 (z 50.5)  sim -1.1
+diana     Overlord's Bloodmail       for Stormsurge                 real gap +5.5 (z 28.0)  sim -1.2
+diana     Sunfire Aegis              for Stormsurge                 real gap +5.5 (z 18.7)  sim -1.4
+diana     Force of Nature            for Shadowflame                real gap +5.3 (z 18.7)  sim -0.7
+diana     Hollow Radiance            for Stormsurge                 real gap +4.7 (z 33.7)  sim -1.3
+diana     Winter's Approach          for Stormsurge                 real gap +4.5 (z 24.1)  sim -0.0
+diana     Rite Of Ruin               for Stormsurge                 real gap +4.2 (z 12.6)  sim +1.8
+diana     Jak'Sho, The Protean       for Shadowflame                real gap +4.0 (z 34.2)  sim -1.2
+diana     Randuin's Omen             for Shadowflame                real gap +3.9 (z 26.8)  sim -2.4
+diana     Kaenic Rookern             for Stormsurge                 real gap +3.6 (z 19.3)  sim -0.7
+diana     Rod of Ages                for Stormsurge                 real gap +3.1 (z 15.8)  sim -0.2
+diana     Archangel's Staff          for Stormsurge                 real gap +2.8 (z 13.0)  sim +0.6
+diana     Frozen Heart               for Shadowflame                real gap +2.5 (z 7.8)  sim -0.8
+diana     Banshee's Veil             for Void Staff                 real gap +1.6 (z 5.3)  sim -0.7
+diana     Manamune                   for Stormsurge                 real gap +1.5 (z 4.4)  sim -1.1
+diana     Liandry's Torment          for Stormsurge                 real gap +1.4 (z 6.8)  sim +0.2
+diana     Thornmail                  for Shadowflame                real gap +1.2 (z 9.5)  sim -1.4
+quinn     Endless Hunger             for Rapid Firecannon           real gap +4.5 (z 11.8)  sim +1.1
+quinn     Youmuu's Ghostblade        for Rapid Firecannon           real gap +4.3 (z 10.2)  sim -0.2
+quinn     Death's Dance              for Rapid Firecannon           real gap +4.1 (z 10.0)  sim +3.4
+quinn     Hexoptics C44              for Rapid Firecannon           real gap +4.0 (z 10.2)  sim -0.5
+quinn     Edge of Night              for Rapid Firecannon           real gap +3.7 (z 16.7)  sim -0.6
+quinn     Kaenic Rookern             for Rapid Firecannon           real gap +3.5 (z 8.1)  sim +1.1
+quinn     Randuin's Omen             for Rapid Firecannon           real gap +3.5 (z 9.1)  sim +1.6
+quinn     Phantom Dancer             for Rapid Firecannon           real gap +2.7 (z 10.6)  sim +1.2
+quinn     Immortal Shieldbow         for Rapid Firecannon           real gap +2.4 (z 6.0)  sim -0.7
+quinn     Runaan's Hurricane         for Rapid Firecannon           real gap +2.1 (z 11.0)  sim +0.2
+quinn     Kraken Slayer              for Rapid Firecannon           real gap +1.9 (z 10.7)  sim +0.2
+quinn     Mortal Reminder            for Rapid Firecannon           real gap +1.8 (z 10.2)  sim sim error
+quinn     Wit's End                  for Rapid Firecannon           real gap +1.8 (z 4.6)  sim -0.3
+syndra    Rite Of Ruin               for Shadowflame                real gap +4.7 (z 22.2)  sim -0.1
+syndra    Banshee's Veil             for Void Staff                 real gap +1.9 (z 19.3)  sim -0.5
+syndra    Manamune                   for Shadowflame                real gap +1.8 (z 11.8)  sim -0.3
+syndra    Archangel's Staff          for Shadowflame                real gap +1.6 (z 18.7)  sim -0.1
+syndra    Cosmic Drive               for Void Staff                 real gap +1.1 (z 4.7)  sim +0.1
+syndra    Infinity Edge              for Shadowflame                real gap +1.0 (z 3.8)  sim -0.6
+aurelionsol Spirit Visage              for Rabadon's Deathcap         real gap +1.3 (z 11.4)  sim -0.6
+aurelionsol Warmog's Armor             for Rabadon's Deathcap         real gap +1.1 (z 16.4)  sim -0.3
+aurelionsol Riftmaker                  for Rabadon's Deathcap         real gap +1.0 (z 13.1)  sim +0.2
+sion      Sunfire Aegis              for Overlord's Bloodmail       real gap +2.7 (z 17.1)  sim sim error
+kayn      Spear of Shojin            for The Collector              real gap +3.5 (z 52.2)  sim -0.1
+kayn      Infinity Edge              for The Collector              real gap +3.1 (z 40.7)  sim +0.1
+kayn      Manamune                   for The Collector              real gap +1.5 (z 22.4)  sim +0.7
+kayn      Black Cleaver              for The Collector              real gap +1.3 (z 17.1)  sim sim error
+kayn      Serylda's Grudge           for Death's Dance              real gap +1.1 (z 14.4)  sim sim error
+zoe       Rite Of Ruin               for Horizon Focus              real gap +3.3 (z 9.4)  sim -0.3
+zoe       Hextech Rocketbelt         for Horizon Focus              real gap +2.4 (z 9.1)  sim -0.2
+zyra      Banshee's Veil             for Shadowflame                real gap +1.9 (z 8.9)  sim -0.4
+zyra      Stormsurge                 for Shadowflame                real gap +1.2 (z 4.6)  sim +0.4
+kaisa     Banshee's Veil             for Horizon Focus              real gap +1.8 (z 12.6)  sim +1.1
+kaisa     Stormsurge                 for Horizon Focus              real gap +1.5 (z 30.0)  sim +2.0
+seraphine Staff of Flowing Water     for Shadowflame                real gap +3.4 (z 32.6)  sim +0.1
+seraphine Sword of Blossoming Dawn   for Shadowflame                real gap +3.2 (z 20.9)  sim +1.2
+seraphine Lich Bane                  for Shadowflame                real gap +3.1 (z 21.7)  sim +0.6
+seraphine Rite Of Ruin               for Shadowflame                real gap +3.1 (z 15.3)  sim +1.3
+seraphine Nashor's Tooth             for Shadowflame                real gap +2.9 (z 21.7)  sim +0.1
+seraphine Ardent Censer              for Shadowflame                real gap +2.6 (z 24.9)  sim +0.4
+seraphine Imperial Mandate           for Shadowflame                real gap +2.6 (z 30.4)  sim +0.0
+seraphine Manamune                   for Shadowflame                real gap +2.1 (z 12.9)  sim -0.0
+seraphine Echoes of Helia            for Shadowflame                real gap +2.1 (z 11.5)  sim +0.7
+seraphine Whispering Circlet         for Shadowflame                real gap +1.6 (z 23.9)  sim -0.1
+seraphine Moonstone Renewer          for Shadowflame                real gap +1.6 (z 23.9)  sim +0.4
+seraphine Dawncore                   for Rabadon's Deathcap         real gap +1.5 (z 15.8)  sim +0.0
+seraphine Kaenic Rookern             for Shadowflame                real gap +1.4 (z 6.6)  sim -2.8
+seraphine Mikael's Blessing          for Shadowflame                real gap +1.1 (z 5.2)  sim +0.2
+seraphine Rod of Ages                for Luden's Echo               real gap +1.1 (z 7.7)  sim -0.5
+seraphine Redemption                 for Shadowflame                real gap +1.0 (z 7.5)  sim +1.0
+sivir     Hexoptics C44              for The Collector              real gap +2.8 (z 11.5)  sim +0.1
+sivir     Kaenic Rookern             for The Collector              real gap +1.3 (z 4.6)  sim +3.5
+sivir     Endless Hunger             for Lord Dominik's Regards     real gap +1.1 (z 5.1)  sim -0.0
+gnar      Unending Despair           for Wit's End                  real gap +4.3 (z 32.1)  sim +1.3
+gnar      Randuin's Omen             for Wit's End                  real gap +2.3 (z 23.0)  sim -1.1
+gnar      Titanic Hydra              for Wit's End                  real gap +2.2 (z 12.2)  sim +0.9
+gnar      Force of Nature            for Wit's End                  real gap +2.0 (z 11.7)  sim +1.2
+gnar      Spirit Visage              for Wit's End                  real gap +1.8 (z 9.5)  sim -0.7
+gnar      Sterak's Gage              for Wit's End                  real gap +1.7 (z 17.0)  sim +1.3
+gnar      Kaenic Rookern             for Wit's End                  real gap +1.5 (z 12.9)  sim -0.5
+zac       Force of Nature            for Jak'Sho, The Protean       real gap +1.3 (z 4.2)  sim +0.5
+yasuo     Spirit Visage              for Infinity Edge              real gap +3.9 (z 61.7)  sim -0.9
+soraka    Rite Of Ruin               for Whispering Circlet         real gap +4.5 (z 19.4)  sim -0.4
+soraka    Sword of Blossoming Dawn   for Whispering Circlet         real gap +1.3 (z 10.5)  sim -0.0
+velkoz    Rite Of Ruin               for Stormsurge                 real gap +2.2 (z 8.9)  sim -0.3
+velkoz    Rod of Ages                for Shadowflame                real gap +1.7 (z 8.4)  sim +0.3
+velkoz    Banshee's Veil             for Rabadon's Deathcap         real gap +1.2 (z 9.0)  sim -0.3
+velkoz    Bloodletter's Curse        for Stormsurge                 real gap +1.2 (z 4.3)  sim -0.2
+velkoz    Manamune                   for Stormsurge                 real gap +1.0 (z 5.0)  sim -0.3
+taliyah   Rite Of Ruin               for Zhonya's Hourglass         real gap +5.1 (z 20.2)  sim +0.4
+taliyah   Manamune                   for Zhonya's Hourglass         real gap +2.0 (z 9.3)  sim +0.2
+taliyah   Cosmic Drive               for Zhonya's Hourglass         real gap +1.8 (z 5.0)  sim +0.7
+taliyah   Bloodletter's Curse        for Zhonya's Hourglass         real gap +1.8 (z 6.9)  sim sim error
+taliyah   Infinity Edge              for Zhonya's Hourglass         real gap +1.5 (z 4.2)  sim -0.2
+taliyah   Banshee's Veil             for Void Staff                 real gap +1.5 (z 9.3)  sim -0.5
+taliyah   Horizon Focus              for Zhonya's Hourglass         real gap +1.2 (z 3.3)  sim +0.3
+camille   Maw of Malmortius          for Sterak's Gage              real gap +2.2 (z 12.8)  sim +0.3
+akshan    Voltaic Cyclosword         for Infinity Edge              real gap +4.9 (z 21.9)  sim -0.3
+akshan    Edge of Night              for Lord Dominik's Regards     real gap +3.6 (z 13.2)  sim -0.5
+akshan    Endless Hunger             for Lord Dominik's Regards     real gap +3.1 (z 15.2)  sim +1.0
+akshan    Hexoptics C44              for Infinity Edge              real gap +1.9 (z 8.9)  sim -0.2
+akshan    Bloodthirster              for Lord Dominik's Regards     real gap +1.8 (z 16.7)  sim +0.4
+akshan    Fiendhunter Bolts          for Infinity Edge              real gap +1.7 (z 9.2)  sim -0.0
+akshan    Randuin's Omen             for Lord Dominik's Regards     real gap +1.5 (z 4.8)  sim +4.5
+akshan    Phantom Dancer             for Infinity Edge              real gap +1.3 (z 6.1)  sim +0.7
+akshan    Statikk Shiv               for Yun Tal Wildarrows         real gap +1.2 (z 8.1)  sim -0.0
+akshan    Terminus                   for Lord Dominik's Regards     real gap +1.2 (z 4.9)  sim -0.9
+akshan    Hubris                     for Yun Tal Wildarrows         real gap +1.1 (z 6.4)  sim -0.2
+teemo     Banshee's Veil             for Void Staff                 real gap +1.2 (z 7.3)  sim +0.6
+tristana  Death's Dance              for Navori Flickerblade        real gap +8.0 (z 41.6)  sim +5.7
+tristana  Hexoptics C44              for Navori Flickerblade        real gap +3.5 (z 24.4)  sim -0.7
+tristana  Hubris                     for Navori Flickerblade        real gap +3.2 (z 15.1)  sim -1.0
+tristana  Kaenic Rookern             for Navori Flickerblade        real gap +2.6 (z 12.9)  sim +3.6
+tristana  Runaan's Hurricane         for Navori Flickerblade        real gap +2.0 (z 29.8)  sim -0.3
+tristana  Statikk Shiv               for Navori Flickerblade        real gap +1.3 (z 9.1)  sim -0.6
+tristana  Guinsoo's Rageblade        for Navori Flickerblade        real gap +1.3 (z 7.5)  sim -0.8
+tristana  Kraken Slayer              for Navori Flickerblade        real gap +1.2 (z 17.9)  sim -0.3
+warwick   Terminus                   for Thornmail                  real gap +4.5 (z 23.8)  sim +0.3
+warwick   Statikk Shiv               for Heartsteel                 real gap +4.0 (z 16.2)  sim +0.7
+warwick   Force of Nature            for Thornmail                  real gap +3.5 (z 10.2)  sim -0.2
+warwick   Manamune                   for Heartsteel                 real gap +3.4 (z 14.3)  sim +1.7
+warwick   Titanic Hydra              for Thornmail                  real gap +3.3 (z 22.2)  sim +0.5
+warwick   Overlord's Bloodmail       for Thornmail                  real gap +3.1 (z 17.2)  sim +1.4
+warwick   Endless Hunger             for Thornmail                  real gap +3.0 (z 18.3)  sim +0.9
+warwick   Guinsoo's Rageblade        for Thornmail                  real gap +3.0 (z 11.5)  sim +0.4
+warwick   Experimental Hexplate      for Thornmail                  real gap +2.5 (z 7.5)  sim +0.4
+warwick   Ravenous Hydra             for Heartsteel                 real gap +2.2 (z 15.4)  sim +0.8
+warwick   Kraken Slayer              for Heartsteel                 real gap +2.2 (z 8.9)  sim +0.6
+warwick   Trinity Force              for Heartsteel                 real gap +2.1 (z 6.1)  sim +0.6
+warwick   Stormsurge                 for Thornmail                  real gap +2.1 (z 7.3)  sim +0.1
+warwick   Unending Despair           for Thornmail                  real gap +2.0 (z 12.2)  sim +0.8
+warwick   Randuin's Omen             for Thornmail                  real gap +1.9 (z 10.5)  sim -1.0
+warwick   Sterak's Gage              for Thornmail                  real gap +1.8 (z 4.7)  sim +1.0
+warwick   Wit's End                  for Thornmail                  real gap +1.8 (z 12.1)  sim -0.1
+warwick   Warmog's Armor             for Thornmail                  real gap +1.7 (z 10.4)  sim -0.3
+warwick   Essence Reaver             for Heartsteel                 real gap +1.7 (z 5.1)  sim +0.6
+warwick   Stridebreaker              for Heartsteel                 real gap +1.7 (z 11.9)  sim +0.6
+warwick   Void Staff                 for Thornmail                  real gap +1.6 (z 8.1)  sim -0.1
+warwick   Cryptbloom                 for Thornmail                  real gap +1.5 (z 3.8)  sim +0.1
+warwick   Kaenic Rookern             for Thornmail                  real gap +1.4 (z 4.7)  sim -0.4
+warwick   Archangel's Staff          for Thornmail                  real gap +1.2 (z 3.3)  sim +0.8
+olaf      Fiendhunter Bolts          for Spirit Visage              real gap +3.8 (z 16.9)  sim +0.2
+olaf      Mortal Reminder            for Spirit Visage              real gap +3.0 (z 13.3)  sim +0.1
+olaf      Lord Dominik's Regards     for Spirit Visage              real gap +2.4 (z 11.1)  sim +1.0
+olaf      Force of Nature            for Spirit Visage              real gap +1.6 (z 4.6)  sim -0.0
+olaf      Maw of Malmortius          for Sterak's Gage              real gap +1.5 (z 6.7)  sim -1.0
+olaf      The Collector              for Spirit Visage              real gap +1.3 (z 4.3)  sim +0.2
+olaf      Yun Tal Wildarrows         for Stridebreaker              real gap +1.2 (z 2.8)  sim -0.5
+nunu      Unending Despair           for Stormsurge                 real gap +5.2 (z 43.0)  sim -0.6
+nunu      Sunfire Aegis              for Luden's Echo               real gap +3.8 (z 11.7)  sim -0.1
+nunu      Hollow Radiance            for Stormsurge                 real gap +3.7 (z 14.5)  sim -0.6
+nunu      Rite Of Ruin               for Stormsurge                 real gap +3.4 (z 8.9)  sim -0.9
+nunu      Archangel's Staff          for Stormsurge                 real gap +3.1 (z 13.7)  sim -1.0
+nunu      Overlord's Bloodmail       for Stormsurge                 real gap +2.9 (z 8.0)  sim -0.6
+nunu      Lich Bane                  for Luden's Echo               real gap +2.8 (z 6.9)  sim +0.6
+nunu      Randuin's Omen             for Rabadon's Deathcap         real gap +2.7 (z 16.1)  sim +0.4
+nunu      Force of Nature            for Rabadon's Deathcap         real gap +2.2 (z 6.6)  sim +0.2
+nunu      Cosmic Drive               for Rabadon's Deathcap         real gap +2.2 (z 6.2)  sim +0.6
+nunu      Winter's Approach          for Luden's Echo               real gap +2.0 (z 10.2)  sim -0.1
+nunu      Jak'Sho, The Protean       for Rabadon's Deathcap         real gap +1.9 (z 11.3)  sim -0.3
+nunu      Kaenic Rookern             for Stormsurge                 real gap +1.7 (z 7.2)  sim -1.2
+nunu      Rod of Ages                for Luden's Echo               real gap +1.0 (z 4.1)  sim +0.1
+belveth   Lord Dominik's Regards     for Kraken Slayer              real gap +5.8 (z 67.9)  sim sim error
+belveth   Mortal Reminder            for Kraken Slayer              real gap +4.7 (z 38.0)  sim sim error
+belveth   Overlord's Bloodmail       for Kraken Slayer              real gap +4.4 (z 27.0)  sim -0.5
+belveth   Endless Hunger             for Kraken Slayer              real gap +4.2 (z 49.2)  sim -0.4
+belveth   The Collector              for Kraken Slayer              real gap +3.2 (z 33.7)  sim -0.5
+belveth   Bloodthirster              for Kraken Slayer              real gap +2.9 (z 25.4)  sim -0.1
+belveth   Navori Flickerblade        for Kraken Slayer              real gap +2.7 (z 17.7)  sim -1.1
+belveth   Phantom Dancer             for Kraken Slayer              real gap +2.4 (z 8.5)  sim -0.1
+belveth   Ravenous Hydra             for Kraken Slayer              real gap +2.1 (z 10.4)  sim -0.6
+belveth   Force of Nature            for Kraken Slayer              real gap +1.9 (z 6.7)  sim -1.0
+belveth   Spirit Visage              for Kraken Slayer              real gap +1.5 (z 12.1)  sim -1.6
+belveth   Warmog's Armor             for Kraken Slayer              real gap +1.0 (z 5.8)  sim -1.3
+belveth   Titanic Hydra              for Kraken Slayer              real gap +1.0 (z 8.8)  sim -0.5
+braum     Bandlepipes                for Kaenic Rookern             real gap +7.4 (z 22.4)  sim +0.0
+braum     Knight's Vow               for Kaenic Rookern             real gap +6.9 (z 35.0)  sim +0.2
+braum     Abyssal Mask               for Kaenic Rookern             real gap +4.3 (z 10.1)  sim +0.1
+braum     Locket of the Iron Solari  for Kaenic Rookern             real gap +3.9 (z 14.9)  sim -0.0
+braum     Overlord's Bloodmail       for Kaenic Rookern             real gap +2.8 (z 9.0)  sim +0.4
+braum     Force of Nature            for Kaenic Rookern             real gap +2.7 (z 12.5)  sim +0.4
+braum     Sunfire Aegis              for Kaenic Rookern             real gap +2.3 (z 8.8)  sim +0.3
+braum     Hollow Radiance            for Kaenic Rookern             real gap +1.8 (z 9.1)  sim +0.5
+braum     Frozen Heart               for Kaenic Rookern             real gap +1.5 (z 7.6)  sim +0.1
+jhin      Endless Hunger             for Lord Dominik's Regards     real gap +3.1 (z 37.6)  sim +1.5
+jhin      Manamune                   for Infinity Edge              real gap +2.5 (z 13.8)  sim -0.6
+jhin      Voltaic Cyclosword         for Infinity Edge              real gap +2.1 (z 12.3)  sim -0.8
+jhin      Youmuu's Ghostblade        for Lord Dominik's Regards     real gap +1.1 (z 10.8)  sim -0.9
+kindred   Hexoptics C44              for Yun Tal Wildarrows         real gap +5.4 (z 34.2)  sim -0.0
+kindred   Endless Hunger             for Lord Dominik's Regards     real gap +3.3 (z 10.2)  sim +0.0
+kindred   Death's Dance              for Infinity Edge              real gap +2.8 (z 8.7)  sim +4.5
+kindred   Kaenic Rookern             for Infinity Edge              real gap +1.7 (z 5.4)  sim +2.7
+kindred   Hubris                     for Yun Tal Wildarrows         real gap +1.0 (z 3.4)  sim -0.4
+missfortune Banshee's Veil             for Void Staff                 real gap +2.7 (z 24.1)  sim +0.6
+missfortune Rite Of Ruin               for Rabadon's Deathcap         real gap +2.2 (z 21.6)  sim +1.7
+missfortune Bloodletter's Curse        for Void Staff                 real gap +2.0 (z 25.6)  sim +1.6
+missfortune Cosmic Drive               for Void Staff                 real gap +1.6 (z 15.5)  sim +1.7
+missfortune Stormsurge                 for Rabadon's Deathcap         real gap +1.6 (z 14.3)  sim +0.7
+ashe      Lich Bane                  for Imperial Mandate           real gap +6.8 (z 73.8)  sim +2.6
+ashe      Archangel's Staff          for Imperial Mandate           real gap +5.5 (z 87.0)  sim +0.4
+ashe      Hexoptics C44              for Imperial Mandate           real gap +5.2 (z 34.4)  sim +0.8
+ashe      Randuin's Omen             for Horizon Focus              real gap +4.9 (z 30.4)  sim +5.1
+ashe      Nashor's Tooth             for Imperial Mandate           real gap +4.4 (z 69.6)  sim +1.7
+ashe      Phantom Dancer             for Imperial Mandate           real gap +4.2 (z 50.9)  sim +1.3
+ashe      Lord Dominik's Regards     for Horizon Focus              real gap +3.6 (z 66.9)  sim +1.1
+ashe      Mortal Reminder            for Horizon Focus              real gap +3.5 (z 42.4)  sim +0.7
+ashe      Terminus                   for Horizon Focus              real gap +3.4 (z 46.7)  sim +1.3
+ashe      Cosmic Drive               for Horizon Focus              real gap +2.7 (z 42.7)  sim +2.0
+ashe      Wit's End                  for Horizon Focus              real gap +2.5 (z 27.1)  sim +1.9
+ashe      Kraken Slayer              for Imperial Mandate           real gap +2.5 (z 46.4)  sim +1.6
+ashe      Guinsoo's Rageblade        for Imperial Mandate           real gap +2.4 (z 21.5)  sim +0.8
+ashe      Void Staff                 for Rabadon's Deathcap         real gap +2.4 (z 19.0)  sim -0.0
+ashe      Luden's Echo               for Imperial Mandate           real gap +2.4 (z 23.5)  sim +0.7
+ashe      Jak'Sho, The Protean       for Horizon Focus              real gap +2.3 (z 14.3)  sim +4.7
+ashe      Stormsurge                 for Imperial Mandate           real gap +2.0 (z 27.5)  sim +0.3
+ashe      The Collector              for Imperial Mandate           real gap +2.0 (z 21.7)  sim +0.9
+ashe      Blackfire Torch            for Imperial Mandate           real gap +1.7 (z 31.6)  sim +0.5
+ashe      Dusk and Dawn              for Imperial Mandate           real gap +1.6 (z 9.9)  sim +2.9
+ashe      Statikk Shiv               for Imperial Mandate           real gap +1.3 (z 11.6)  sim +0.9
+ashe      Bloodthirster              for Rabadon's Deathcap         real gap +1.2 (z 13.4)  sim +1.0
+zeri      Endless Hunger             for Bloodthirster              real gap +3.4 (z 7.6)  sim +0.3
+zeri      Hexoptics C44              for Yun Tal Wildarrows         real gap +2.7 (z 7.2)  sim -0.3
+zeri      Mercurial Scimitar         for Bloodthirster              real gap +2.0 (z 7.3)  sim -0.2
+zeri      Experimental Hexplate      for Bloodthirster              real gap +1.0 (z 3.4)  sim -0.2
+jinx      Hexoptics C44              for Yun Tal Wildarrows         real gap +1.6 (z 23.9)  sim -0.6
+jinx      Mercurial Scimitar         for Lord Dominik's Regards     real gap +1.6 (z 7.5)  sim +0.4
+jinx      Statikk Shiv               for Yun Tal Wildarrows         real gap +1.2 (z 7.0)  sim -0.2
+tahmkench Overlord's Bloodmail       for Unending Despair           real gap +4.3 (z 68.0)  sim -0.1
+tahmkench Horizon Focus              for Unending Despair           real gap +3.1 (z 19.2)  sim +0.1
+tryndamere Axiom Arc                  for The Collector              real gap +3.3 (z 30.6)  sim +2.1
+tryndamere Endless Hunger             for Infinity Edge              real gap +1.3 (z 15.2)  sim +1.9
+briar     Overlord's Bloodmail       for Youmuu's Ghostblade        real gap +2.1 (z 2.1)  sim -0.2
+viego     Voltaic Cyclosword         for The Collector              real gap +2.5 (z 12.4)  sim +0.3
+viego     Fiendhunter Bolts          for The Collector              real gap +1.3 (z 5.2)  sim -0.2
+senna     Staff of Flowing Water     for Moonstone Renewer          real gap +2.3 (z 13.5)  sim -1.6
+senna     Echoes of Helia            for Sword of Blossoming Dawn   real gap +1.9 (z 12.0)  sim -2.4
+lucian    Youmuu's Ghostblade        for Lord Dominik's Regards     real gap +9.7 (z 64.1)  sim -1.1
+lucian    Voltaic Cyclosword         for Infinity Edge              real gap +6.4 (z 48.7)  sim -1.0
+lucian    Experimental Hexplate      for Infinity Edge              real gap +6.2 (z 41.0)  sim +0.3
+lucian    Serylda's Grudge           for Lord Dominik's Regards     real gap +5.7 (z 51.0)  sim -1.0
+lucian    Phantom Dancer             for Infinity Edge              real gap +4.3 (z 38.5)  sim +0.8
+lucian    Fiendhunter Bolts          for Infinity Edge              real gap +4.2 (z 66.4)  sim -0.4
+lucian    Death's Dance              for Infinity Edge              real gap +3.3 (z 25.1)  sim +5.2
+lucian    Hubris                     for Infinity Edge              real gap +2.7 (z 42.7)  sim -0.7
+zed       Youmuu's Ghostblade        for Voltaic Cyclosword         real gap +2.4 (z 18.0)  sim +0.8
+zed       Ravenous Hydra             for Hubris                     real gap +1.1 (z 6.1)  sim +0.4
+jax       Riftmaker                  for Blade of The Ruined King   real gap +1.5 (z 18.6)  sim -1.5
+kled      Axiom Arc                  for Black Cleaver              real gap +3.3 (z 8.3)  sim +2.6
+kled      Unending Despair           for Black Cleaver              real gap +2.6 (z 8.8)  sim +0.8
+kled      Hollow Radiance            for Black Cleaver              real gap +2.4 (z 4.0)  sim +0.5
+kled      Voltaic Cyclosword         for Black Cleaver              real gap +1.5 (z 3.9)  sim +0.9
+kled      Infinity Edge              for Black Cleaver              real gap +1.0 (z 3.0)  sim +0.8
+ekko      Blackfire Torch            for Shadowflame                real gap +1.9 (z 13.4)  sim +0.4
+ekko      Rite Of Ruin               for Shadowflame                real gap +1.5 (z 8.8)  sim +1.9
+qiyana    Rod of Ages                for Hubris                     real gap +11.3 (z 40.1)  sim +0.4
+qiyana    Maw of Malmortius          for Serylda's Grudge           real gap +3.2 (z 14.8)  sim -0.3
+qiyana    Youmuu's Ghostblade        for Serylda's Grudge           real gap +2.5 (z 11.6)  sim -1.6
+qiyana    Spear of Shojin            for Serylda's Grudge           real gap +1.8 (z 7.3)  sim -0.3
+qiyana    Mortal Reminder            for Serylda's Grudge           real gap +1.0 (z 8.3)  sim -1.3
+morgana   Imperial Mandate           for Rylai's Crystal Scepter    real gap +1.2 (z 7.9)  sim -0.2
+vi        Overlord's Bloodmail       for Infinity Edge              real gap +3.1 (z 22.3)  sim -0.2
+vi        Trinity Force              for Hubris                     real gap +3.0 (z 12.9)  sim -0.1
+vi        Essence Reaver             for Hubris                     real gap +2.8 (z 15.2)  sim -0.0
+vi        Unending Despair           for Infinity Edge              real gap +2.4 (z 14.3)  sim -0.6
+vi        Profane Hydra              for Infinity Edge              real gap +2.2 (z 10.7)  sim +0.1
+vi        Titanic Hydra              for Infinity Edge              real gap +1.8 (z 8.3)  sim -0.3
+vi        Serylda's Grudge           for Infinity Edge              real gap +1.8 (z 6.8)  sim sim error
+vi        Mortal Reminder            for Infinity Edge              real gap +1.7 (z 12.2)  sim sim error
+vi        Warmog's Armor             for Infinity Edge              real gap +1.6 (z 12.3)  sim -0.4
+vi        Voltaic Cyclosword         for Infinity Edge              real gap +1.4 (z 10.8)  sim -0.1
+zilean    Whispering Circlet         for Stormsurge                 real gap +9.3 (z 44.5)  sim -0.8
+zilean    Winter's Approach          for Stormsurge                 real gap +8.7 (z 74.6)  sim -0.1
+zilean    Frozen Heart               for Stormsurge                 real gap +8.0 (z 35.1)  sim -1.6
+zilean    Manamune                   for Stormsurge                 real gap +6.8 (z 39.8)  sim -0.3
+zilean    Imperial Mandate           for Stormsurge                 real gap +6.5 (z 42.7)  sim -0.3
+zilean    Nashor's Tooth             for Stormsurge                 real gap +5.1 (z 47.1)  sim -0.0
+zilean    Randuin's Omen             for Stormsurge                 real gap +3.8 (z 12.8)  sim -2.4
+zilean    Warmog's Armor             for Stormsurge                 real gap +3.7 (z 20.5)  sim -1.6
+zilean    Banshee's Veil             for Void Staff                 real gap +3.1 (z 16.5)  sim -0.6
+zilean    Kaenic Rookern             for Stormsurge                 real gap +2.6 (z 9.1)  sim -2.9
+aatrox    Axiom Arc                  for Spirit Visage              real gap +6.6 (z 39.4)  sim +0.4
+aatrox    Unending Despair           for Spirit Visage              real gap +5.9 (z 42.4)  sim -0.0
+aatrox    Overlord's Bloodmail       for Spirit Visage              real gap +5.2 (z 60.4)  sim +0.4
+aatrox    Warmog's Armor             for Spirit Visage              real gap +4.9 (z 47.6)  sim -0.1
+aatrox    Serylda's Grudge           for Spirit Visage              real gap +4.5 (z 40.2)  sim -0.1
+aatrox    Voltaic Cyclosword         for Sundered Sky               real gap +4.5 (z 45.7)  sim -0.1
+aatrox    Lord Dominik's Regards     for Spirit Visage              real gap +2.2 (z 21.4)  sim +2.0
+aatrox    Maw of Malmortius          for Spirit Visage              real gap +2.0 (z 16.6)  sim -0.0
+aatrox    Jak'Sho, The Protean       for Spirit Visage              real gap +1.0 (z 6.3)  sim -0.0
+nami      Rite Of Ruin               for Moonstone Renewer          real gap +3.0 (z 8.5)  sim -0.3
+nami      Echoes of Helia            for Moonstone Renewer          real gap +2.5 (z 13.6)  sim +0.5
+nami      Sword of Blossoming Dawn   for Moonstone Renewer          real gap +2.1 (z 13.5)  sim +0.6
+azir      Rite Of Ruin               for Rylai's Crystal Scepter    real gap +7.3 (z 22.4)  sim +2.3
+azir      Stormsurge                 for Rylai's Crystal Scepter    real gap +4.8 (z 12.8)  sim +1.1
+azir      Kaenic Rookern             for Rylai's Crystal Scepter    real gap +2.9 (z 7.3)  sim +0.6
+azir      Manamune                   for Rylai's Crystal Scepter    real gap +2.7 (z 9.4)  sim +0.1
+azir      Bloodletter's Curse        for Rylai's Crystal Scepter    real gap +2.5 (z 6.3)  sim +0.6
+azir      Banshee's Veil             for Shadowflame                real gap +2.3 (z 9.5)  sim -0.5
+azir      Lich Bane                  for Rylai's Crystal Scepter    real gap +2.2 (z 8.0)  sim +1.3
+azir      Hextech Gunblade           for Rylai's Crystal Scepter    real gap +1.9 (z 8.3)  sim +0.4
+azir      Archangel's Staff          for Rylai's Crystal Scepter    real gap +1.7 (z 10.5)  sim +1.3
+azir      Terminus                   for Rylai's Crystal Scepter    real gap +1.5 (z 5.4)  sim -0.2
+azir      Riftmaker                  for Rylai's Crystal Scepter    real gap +1.0 (z 7.0)  sim +1.1
+singed    Bloodletter's Curse        for Dead Man's Plate           real gap +4.1 (z 36.7)  sim +0.2
+singed    Archangel's Staff          for Dead Man's Plate           real gap +2.9 (z 25.9)  sim -0.2
+singed    Blackfire Torch            for Rod of Ages                real gap +1.9 (z 22.2)  sim +0.7
+singed    Rabadon's Deathcap         for Dead Man's Plate           real gap +1.7 (z 18.0)  sim -0.1
+singed    Abyssal Mask               for Dead Man's Plate           real gap +1.0 (z 4.4)  sim +0.1
+evelynn   Rite Of Ruin               for Stormsurge                 real gap +7.0 (z 15.3)  sim +0.6
+evelynn   Infinity Edge              for Stormsurge                 real gap +4.5 (z 7.7)  sim -0.7
+evelynn   Banshee's Veil             for Shadowflame                real gap +4.3 (z 16.7)  sim +0.5
+evelynn   Archangel's Staff          for Stormsurge                 real gap +2.9 (z 7.1)  sim +0.4
+evelynn   Hextech Gunblade           for Stormsurge                 real gap +2.9 (z 6.0)  sim +0.1
+evelynn   Manamune                   for Stormsurge                 real gap +2.3 (z 4.2)  sim -0.3
+evelynn   Zhonya's Hourglass         for Stormsurge                 real gap +1.9 (z 8.5)  sim +0.3
+twitch    Axiom Arc                  for Runaan's Hurricane         real gap +9.1 (z 52.7)  sim -1.0
+twitch    Hexoptics C44              for Runaan's Hurricane         real gap +4.3 (z 28.1)  sim -0.4
+twitch    Experimental Hexplate      for Runaan's Hurricane         real gap +4.1 (z 23.8)  sim +1.1
+twitch    Phantom Dancer             for Runaan's Hurricane         real gap +1.1 (z 6.4)  sim +1.0
+twitch    Terminus                   for Infinity Edge              real gap +1.0 (z 6.5)  sim sim error
+galio     Force of Nature            for Jak'Sho, The Protean       real gap +3.3 (z 20.4)  sim +0.7
+galio     Imperial Mandate           for Hollow Radiance            real gap +2.9 (z 22.3)  sim +0.3
+galio     Archangel's Staff          for Hollow Radiance            real gap +2.8 (z 14.3)  sim +0.5
+galio     Spirit Visage              for Hollow Radiance            real gap +2.1 (z 20.4)  sim -0.1
+galio     Overlord's Bloodmail       for Hollow Radiance            real gap +2.0 (z 11.9)  sim -0.1
+galio     Blackfire Torch            for Hollow Radiance            real gap +1.8 (z 12.9)  sim +0.5
+galio     Rabadon's Deathcap         for Hollow Radiance            real gap +1.4 (z 16.3)  sim +0.4
+galio     Liandry's Torment          for Hollow Radiance            real gap +1.1 (z 11.7)  sim +0.7
+karthus   Infinity Edge              for Rabadon's Deathcap         real gap +3.4 (z 19.9)  sim -0.8
+karthus   Rite Of Ruin               for Rabadon's Deathcap         real gap +3.1 (z 17.1)  sim +0.9
+karthus   Rylai's Crystal Scepter    for Rabadon's Deathcap         real gap +2.3 (z 31.6)  sim -0.5
+chogath   Riftmaker                  for Kaenic Rookern             real gap +3.2 (z 41.0)  sim +0.8
+chogath   Hollow Radiance            for Kaenic Rookern             real gap +3.2 (z 31.1)  sim +0.2
+chogath   Overlord's Bloodmail       for Kaenic Rookern             real gap +2.9 (z 28.2)  sim +0.0
+chogath   Titanic Hydra              for Kaenic Rookern             real gap +2.4 (z 13.5)  sim +0.1
+chogath   Winter's Approach          for Kaenic Rookern             real gap +1.8 (z 20.9)  sim +0.1
+chogath   Force of Nature            for Kaenic Rookern             real gap +1.5 (z 13.4)  sim +0.6
+chogath   Sunfire Aegis              for Heartsteel                 real gap +1.2 (z 7.4)  sim -0.6
+amumu     Riftmaker                  for Sunfire Aegis              real gap +2.1 (z 18.0)  sim +0.9
+rammus    Protoplasm Harness         for Warmog's Armor             real gap +3.1 (z 8.3)  sim -0.4
+rammus    Abyssal Mask               for Warmog's Armor             real gap +2.5 (z 6.0)  sim -0.3
+rammus    Force of Nature            for Warmog's Armor             real gap +2.1 (z 11.6)  sim +1.6
+rammus    Sunfire Aegis              for Heartsteel                 real gap +1.4 (z 9.4)  sim -0.4
+anivia    Randuin's Omen             for Rabadon's Deathcap         real gap +3.7 (z 10.1)  sim -0.6
+anivia    Warmog's Armor             for Rabadon's Deathcap         real gap +3.4 (z 14.3)  sim -0.0
+anivia    Kaenic Rookern             for Rabadon's Deathcap         real gap +3.1 (z 9.0)  sim -0.5
+anivia    Bloodletter's Curse        for Rabadon's Deathcap         real gap +1.8 (z 11.1)  sim +0.2
+anivia    Banshee's Veil             for Rabadon's Deathcap         real gap +1.3 (z 4.0)  sim -0.4
+anivia    Riftmaker                  for Rabadon's Deathcap         real gap +1.3 (z 4.7)  sim +0.6
+shaco     Imperial Mandate           for The Collector              real gap +12.6 (z 152.8)  sim -0.1
+shaco     Nashor's Tooth             for The Collector              real gap +11.4 (z 93.7)  sim -0.1
+shaco     Lich Bane                  for The Collector              real gap +11.0 (z 90.4)  sim +0.3
+shaco     Archangel's Staff          for The Collector              real gap +9.5 (z 72.2)  sim +0.3
+shaco     Malignance                 for The Collector              real gap +9.4 (z 174.6)  sim -0.1
+shaco     Luden's Echo               for The Collector              real gap +8.1 (z 128.1)  sim -0.1
+shaco     Horizon Focus              for The Collector              real gap +7.9 (z 43.6)  sim -0.2
+shaco     Bloodletter's Curse        for Infinity Edge              real gap +7.6 (z 49.7)  sim -0.0
+shaco     Rylai's Crystal Scepter    for The Collector              real gap +7.3 (z 48.2)  sim +0.0
+shaco     Stormsurge                 for The Collector              real gap +6.9 (z 74.8)  sim +0.2
+shaco     Zhonya's Hourglass         for The Collector              real gap +6.4 (z 37.4)  sim +0.5
+shaco     Void Staff                 for Lord Dominik's Regards     real gap +5.3 (z 79.0)  sim -0.5
+shaco     Cryptbloom                 for Lord Dominik's Regards     real gap +5.3 (z 62.0)  sim -0.2
+shaco     Endless Hunger             for Infinity Edge              real gap +5.2 (z 45.6)  sim +1.7
+shaco     Manamune                   for The Collector              real gap +5.1 (z 29.8)  sim +0.2
+shaco     Morellonomicon             for Infinity Edge              real gap +4.0 (z 52.5)  sim -0.0
+shaco     Phantom Dancer             for The Collector              real gap +3.5 (z 26.6)  sim +1.1
+shaco     Edge of Night              for Infinity Edge              real gap +3.0 (z 26.3)  sim +0.3
+shaco     Essence Reaver             for Infinity Edge              real gap +2.6 (z 34.1)  sim +0.2
+shaco     Bloodthirster              for Infinity Edge              real gap +2.5 (z 14.5)  sim +0.4
+shaco     Axiom Arc                  for The Collector              real gap +2.0 (z 13.2)  sim +0.1
+shaco     Youmuu's Ghostblade        for Lord Dominik's Regards     real gap +1.8 (z 23.6)  sim -0.1
+shaco     Yun Tal Wildarrows         for The Collector              real gap +1.1 (z 6.4)  sim +0.1
+shaco     Profane Hydra              for Infinity Edge              real gap +1.0 (z 7.5)  sim +0.1
+yuumi     Sword of Blossoming Dawn   for Mikael's Blessing          real gap +3.8 (z 22.7)  sim -0.1
+yuumi     Echoes of Helia            for Mikael's Blessing          real gap +2.6 (z 17.5)  sim +0.7
+drmundo   Protoplasm Harness         for Jak'Sho, The Protean       real gap +10.7 (z 51.2)  sim +0.8
+drmundo   Endless Hunger             for Jak'Sho, The Protean       real gap +3.5 (z 23.0)  sim +0.6
+drmundo   Force of Nature            for Jak'Sho, The Protean       real gap +2.7 (z 17.7)  sim +2.1
+drmundo   Hollow Radiance            for Jak'Sho, The Protean       real gap +1.1 (z 9.4)  sim +0.6
+samira    Endless Hunger             for Lord Dominik's Regards     real gap +2.2 (z 18.8)  sim -0.7
+samira    Maw of Malmortius          for Bloodthirster              real gap +1.4 (z 7.9)  sim +0.0
+samira    Phantom Dancer             for Infinity Edge              real gap +1.3 (z 5.6)  sim -0.0
+sona      Sword of Blossoming Dawn   for Moonstone Renewer          real gap +3.5 (z 46.0)  sim +1.1
+kassadin  Winter's Approach          for Rod of Ages                real gap +2.1 (z 22.1)  sim sim error
+kassadin  Abyssal Mask               for Rabadon's Deathcap         real gap +1.3 (z 4.9)  sim sim error
+irelia    Maw of Malmortius          for Sterak's Gage              real gap +3.9 (z 14.7)  sim -0.1
+irelia    Terminus                   for Sterak's Gage              real gap +2.9 (z 19.3)  sim -0.5
+irelia    Force of Nature            for Sterak's Gage              real gap +1.2 (z 3.7)  sim -1.0
+twistedfate Rite Of Ruin               for Lich Bane                  real gap +2.4 (z 15.9)  sim -0.7
+twistedfate Archangel's Staff          for Void Staff                 real gap +1.7 (z 29.2)  sim -0.4
+twistedfate Banshee's Veil             for Void Staff                 real gap +1.2 (z 11.5)  sim -0.5
+twistedfate Horizon Focus              for Lich Bane                  real gap +1.1 (z 13.3)  sim -0.8
+janna     Sword of Blossoming Dawn   for Ardent Censer              real gap +2.1 (z 15.1)  sim +0.1
+gangplank Voltaic Cyclosword         for Infinity Edge              real gap +3.4 (z 25.8)  sim -0.9
+gangplank Death's Dance              for Infinity Edge              real gap +1.9 (z 18.6)  sim +1.4
+gangplank Phantom Dancer             for Infinity Edge              real gap +1.6 (z 12.2)  sim +0.2
+thresh    Knight's Vow               for Unending Despair           real gap +5.2 (z 34.0)  sim +0.2
+thresh    Locket of the Iron Solari  for Jak'Sho, The Protean       real gap +4.4 (z 28.3)  sim +1.7
+thresh    Randuin's Omen             for Jak'Sho, The Protean       real gap +1.7 (z 23.6)  sim +0.6
+thresh    Riftmaker                  for Jak'Sho, The Protean       real gap +1.3 (z 9.6)  sim +0.8
+thresh    Force of Nature            for Jak'Sho, The Protean       real gap +1.1 (z 12.3)  sim +1.1
+thresh    Overlord's Bloodmail       for Jak'Sho, The Protean       real gap +1.0 (z 9.3)  sim +0.7
+corki     Death's Dance              for Infinity Edge              real gap +6.6 (z 71.6)  sim +2.1
+corki     Hubris                     for Essence Reaver             real gap +5.7 (z 57.9)  sim -0.2
+corki     Voltaic Cyclosword         for Infinity Edge              real gap +3.5 (z 17.4)  sim -1.0
+corki     Hexoptics C44              for Infinity Edge              real gap +1.2 (z 7.9)  sim -0.5
+corki     Edge of Night              for Infinity Edge              real gap +1.0 (z 5.8)  sim -0.6
+illaoi    Endless Hunger             for Jak'Sho, The Protean       real gap +3.3 (z 21.2)  sim +0.4
+illaoi    Sterak's Gage              for Jak'Sho, The Protean       real gap +2.6 (z 16.7)  sim +0.6
+illaoi    Black Cleaver              for Jak'Sho, The Protean       real gap +2.2 (z 13.5)  sim +0.5
+illaoi    Spear of Shojin            for Jak'Sho, The Protean       real gap +2.0 (z 7.8)  sim +0.6
+illaoi    Axiom Arc                  for Jak'Sho, The Protean       real gap +2.0 (z 5.7)  sim +0.4
+illaoi    Titanic Hydra              for Jak'Sho, The Protean       real gap +1.9 (z 6.1)  sim +0.4
+illaoi    Force of Nature            for Jak'Sho, The Protean       real gap +1.3 (z 5.3)  sim +1.7
+reksai    Mortal Reminder            for Thornmail                  real gap +4.5 (z 11.3)  sim +0.5
+reksai    Randuin's Omen             for Thornmail                  real gap +4.0 (z 14.8)  sim -1.0
+reksai    Hollow Radiance            for Thornmail                  real gap +3.9 (z 8.4)  sim +0.2
+reksai    Force of Nature            for Thornmail                  real gap +3.6 (z 6.7)  sim +0.6
+reksai    Jak'Sho, The Protean       for Thornmail                  real gap +3.2 (z 10.6)  sim -0.0
+reksai    Kaenic Rookern             for Thornmail                  real gap +2.9 (z 7.8)  sim -0.0
+reksai    Sunfire Aegis              for Titanic Hydra              real gap +2.8 (z 4.7)  sim -0.1
+ivern     Rite Of Ruin               for Whispering Circlet         real gap +1.0 (z 2.2)  sim +0.4
+kalista   Randuin's Omen             for Runaan's Hurricane         real gap +1.1 (z 7.6)  sim +2.5
+karma     Knight's Vow               for Shadowflame                real gap +8.7 (z 35.8)  sim -0.3
+karma     Sword of Blossoming Dawn   for Stormsurge                 real gap +8.7 (z 53.9)  sim -0.4
+karma     Mikael's Blessing          for Shadowflame                real gap +6.8 (z 41.2)  sim -0.4
+karma     Locket of the Iron Solari  for Shadowflame                real gap +6.6 (z 34.0)  sim -0.6
+karma     Echoes of Helia            for Stormsurge                 real gap +6.6 (z 33.1)  sim -0.5
+karma     Redemption                 for Shadowflame                real gap +6.3 (z 64.0)  sim +0.5
+karma     Shurelya's Battlesong      for Shadowflame                real gap +6.1 (z 28.5)  sim -0.1
+karma     Rite Of Ruin               for Shadowflame                real gap +6.0 (z 28.1)  sim +0.6
+karma     Jak'Sho, The Protean       for Shadowflame                real gap +4.6 (z 29.6)  sim -0.8
+karma     Frozen Heart               for Shadowflame                real gap +4.4 (z 16.7)  sim -0.4
+karma     Kaenic Rookern             for Shadowflame                real gap +4.0 (z 17.9)  sim -0.1
+karma     Randuin's Omen             for Shadowflame                real gap +3.6 (z 17.7)  sim -0.7
+karma     Lich Bane                  for Stormsurge                 real gap +2.9 (z 10.9)  sim +1.9
+karma     Archangel's Staff          for Shadowflame                real gap +2.5 (z 25.4)  sim +0.7
+karma     Nashor's Tooth             for Stormsurge                 real gap +2.5 (z 10.5)  sim +0.1
+karma     Thornmail                  for Shadowflame                real gap +2.1 (z 7.4)  sim -0.9
+karma     Banshee's Veil             for Shadowflame                real gap +1.9 (z 7.2)  sim -0.4
+karma     Manamune                   for Stormsurge                 real gap +1.7 (z 6.1)  sim -0.2
+karma     Cosmic Drive               for Shadowflame                real gap +1.4 (z 4.9)  sim +0.2
+bard      Sword of Blossoming Dawn   for Nashor's Tooth             real gap +5.3 (z 30.3)  sim +0.6
+bard      Staff of Flowing Water     for Nashor's Tooth             real gap +4.8 (z 14.2)  sim -0.2
+bard      Ardent Censer              for Nashor's Tooth             real gap +4.2 (z 15.1)  sim -0.1
+bard      Dawncore                   for Shadowflame                real gap +3.2 (z 12.1)  sim +0.2
+bard      Whispering Circlet         for Nashor's Tooth             real gap +2.9 (z 12.1)  sim -0.8
+bard      Echoes of Helia            for Nashor's Tooth             real gap +2.9 (z 5.4)  sim +0.4
+bard      Moonstone Renewer          for Luden's Echo               real gap +2.1 (z 8.6)  sim +0.1
+bard      Archangel's Staff          for Nashor's Tooth             real gap +1.0 (z 2.8)  sim -0.5
+taric     Knight's Vow               for Jak'Sho, The Protean       real gap +6.4 (z 21.0)  sim +0.4
+taric     Sword of Blossoming Dawn   for Sunfire Aegis              real gap +5.5 (z 11.8)  sim +0.4
+taric     Staff of Flowing Water     for Jak'Sho, The Protean       real gap +5.4 (z 9.9)  sim +0.7
+taric     Ardent Censer              for Sunfire Aegis              real gap +5.2 (z 9.7)  sim +1.7
+taric     Moonstone Renewer          for Sunfire Aegis              real gap +4.4 (z 9.3)  sim +0.3
+taric     Whispering Circlet         for Sunfire Aegis              real gap +3.4 (z 7.8)  sim sim error
+taric     Dawncore                   for Jak'Sho, The Protean       real gap +3.4 (z 9.4)  sim +0.8
+taric     Locket of the Iron Solari  for Jak'Sho, The Protean       real gap +1.8 (z 5.4)  sim +0.4
+taric     Randuin's Omen             for Jak'Sho, The Protean       real gap +1.5 (z 7.5)  sim +0.5
+veigar    Manamune                   for Stormsurge                 real gap +2.3 (z 15.5)  sim -0.3
+veigar    Cosmic Drive               for Stormsurge                 real gap +1.8 (z 9.6)  sim -0.1
+veigar    Winter's Approach          for Stormsurge                 real gap +1.4 (z 10.8)  sim -0.0
+veigar    Blackfire Torch            for Luden's Echo               real gap +1.2 (z 12.6)  sim +0.2
+veigar    Kaenic Rookern             for Stormsurge                 real gap +1.2 (z 9.2)  sim -0.9
+veigar    Randuin's Omen             for Stormsurge                 real gap +1.2 (z 9.2)  sim -1.0
+veigar    Riftmaker                  for Stormsurge                 real gap +1.1 (z 6.6)  sim -0.0
+veigar    Banshee's Veil             for Void Staff                 real gap +1.0 (z 10.5)  sim -0.6
+trundle   Endless Hunger             for Spirit Visage              real gap +4.5 (z 50.3)  sim +0.9
+trundle   Infinity Edge              for Spirit Visage              real gap +3.5 (z 24.0)  sim +0.7
+trundle   Lord Dominik's Regards     for Spirit Visage              real gap +3.4 (z 21.9)  sim +1.6
+trundle   Navori Flickerblade        for Spirit Visage              real gap +3.1 (z 16.8)  sim +0.5
+trundle   Terminus                   for Spirit Visage              real gap +2.7 (z 15.5)  sim +0.6
+trundle   Mortal Reminder            for Spirit Visage              real gap +2.2 (z 12.6)  sim +1.1
+trundle   Essence Reaver             for Trinity Force              real gap +2.2 (z 11.9)  sim -0.3
+trundle   Bloodletter's Curse        for Spirit Visage              real gap +1.9 (z 17.6)  sim -0.6
+trundle   Wit's End                  for Spirit Visage              real gap +1.7 (z 14.5)  sim +0.1
+trundle   Force of Nature            for Spirit Visage              real gap +1.7 (z 11.0)  sim +0.2
+trundle   Overlord's Bloodmail       for Spirit Visage              real gap +1.6 (z 17.9)  sim +0.7
+trundle   Experimental Hexplate      for Spirit Visage              real gap +1.1 (z 9.4)  sim +0.5
+trundle   Hubris                     for Trinity Force              real gap +1.1 (z 6.3)  sim +0.0
+rakan     Staff of Flowing Water     for Unending Despair           real gap +8.1 (z 16.3)  sim +0.7
+rakan     Bandlepipes                for Unending Despair           real gap +7.5 (z 20.3)  sim +0.2
+rakan     Knight's Vow               for Unending Despair           real gap +6.3 (z 33.5)  sim +0.2
+rakan     Ardent Censer              for Unending Despair           real gap +6.2 (z 16.4)  sim +1.0
+rakan     Sword of Blossoming Dawn   for Heartsteel                 real gap +5.7 (z 10.5)  sim +0.9
+rakan     Dawncore                   for Jak'Sho, The Protean       real gap +5.7 (z 13.7)  sim +1.2
+rakan     Imperial Mandate           for Heartsteel                 real gap +5.3 (z 21.4)  sim +1.1
+rakan     Shurelya's Battlesong      for Unending Despair           real gap +5.1 (z 21.8)  sim +1.1
+rakan     Mikael's Blessing          for Unending Despair           real gap +5.1 (z 10.3)  sim +0.7
+rakan     Abyssal Mask               for Unending Despair           real gap +4.9 (z 12.6)  sim +0.1
+rakan     Whispering Circlet         for Heartsteel                 real gap +4.5 (z 14.3)  sim +0.7
+rakan     Protoplasm Harness         for Unending Despair           real gap +4.1 (z 7.1)  sim -0.0
+rakan     Moonstone Renewer          for Heartsteel                 real gap +4.1 (z 11.5)  sim +0.9
+rakan     Malignance                 for Heartsteel                 real gap +3.9 (z 12.7)  sim +1.0
+rakan     Redemption                 for Unending Despair           real gap +3.6 (z 12.8)  sim +0.8
+rakan     Randuin's Omen             for Unending Despair           real gap +3.4 (z 20.0)  sim -0.1
+rakan     Riftmaker                  for Unending Despair           real gap +2.5 (z 7.6)  sim +0.4
+rakan     Frozen Heart               for Unending Despair           real gap +2.2 (z 7.6)  sim +0.1
+rakan     Force of Nature            for Unending Despair           real gap +1.8 (z 6.2)  sim +0.1
+rakan     Rabadon's Deathcap         for Unending Despair           real gap +1.5 (z 4.5)  sim +0.7
+rakan     Hextech Rocketbelt         for Heartsteel                 real gap +1.5 (z 2.7)  sim +0.6
+rakan     Spirit Visage              for Unending Despair           real gap +1.2 (z 6.7)  sim -0.2
+rakan     Luden's Echo               for Heartsteel                 real gap +1.2 (z 2.6)  sim +1.0
+xayah     Death's Dance              for Navori Flickerblade        real gap +4.8 (z 17.7)  sim +5.2
+xayah     Endless Hunger             for Bloodthirster              real gap +3.6 (z 15.1)  sim +1.5
+xayah     Hexoptics C44              for Navori Flickerblade        real gap +3.2 (z 13.8)  sim -0.5
+xayah     Hubris                     for Yun Tal Wildarrows         real gap +2.4 (z 8.8)  sim -0.6
+swain     Blackfire Torch            for Rylai's Crystal Scepter    real gap +3.7 (z 27.7)  sim +0.2
+swain     Abyssal Mask               for Spirit Visage              real gap +2.4 (z 11.9)  sim +0.1
+swain     Malignance                 for Rylai's Crystal Scepter    real gap +1.2 (z 20.6)  sim +0.1
+swain     Force of Nature            for Spirit Visage              real gap +1.1 (z 8.4)  sim +1.6
+caitlyn   Death's Dance              for Rapid Firecannon           real gap +13.0 (z 97.4)  sim +5.3
+caitlyn   Endless Hunger             for Rapid Firecannon           real gap +3.9 (z 45.6)  sim +2.2
+caitlyn   Voltaic Cyclosword         for Rapid Firecannon           real gap +3.8 (z 36.4)  sim -0.6
+caitlyn   Hubris                     for Rapid Firecannon           real gap +3.7 (z 63.5)  sim -0.1
+caitlyn   Edge of Night              for Rapid Firecannon           real gap +3.6 (z 31.6)  sim +0.7
+caitlyn   Phantom Dancer             for Rapid Firecannon           real gap +2.8 (z 32.8)  sim +1.5
+caitlyn   Randuin's Omen             for Rapid Firecannon           real gap +1.7 (z 10.4)  sim +5.0
+caitlyn   Fiendhunter Bolts          for Rapid Firecannon           real gap +1.6 (z 18.7)  sim +0.4
+caitlyn   Serylda's Grudge           for Rapid Firecannon           real gap +1.5 (z 9.8)  sim sim error
+caitlyn   Mortal Reminder            for Rapid Firecannon           real gap +1.3 (z 22.3)  sim sim error
+caitlyn   Kraken Slayer              for Rapid Firecannon           real gap +1.2 (z 15.8)  sim +0.7
+caitlyn   Runaan's Hurricane         for Rapid Firecannon           real gap +1.1 (z 18.9)  sim +0.5
+ornn      Knight's Vow               for Unending Despair           real gap +6.3 (z 23.9)  sim +0.0
+ornn      Sunfire Aegis              for Heartsteel                 real gap +4.8 (z 31.4)  sim -0.6
+ornn      Winter's Approach          for Heartsteel                 real gap +1.7 (z 11.9)  sim -0.5
+ornn      Hollow Radiance            for Unending Despair           real gap +1.7 (z 17.3)  sim +0.2
+ornn      Force of Nature            for Unending Despair           real gap +1.2 (z 8.2)  sim +0.3
+sylas     Death's Dance              for Stormsurge                 real gap +5.6 (z 59.4)  sim -1.3
+sylas     Rite Of Ruin               for Stormsurge                 real gap +3.8 (z 48.7)  sim -0.0
+sylas     Essence Reaver             for Shadowflame                real gap +3.6 (z 43.7)  sim sim error
+sylas     Endless Hunger             for Stormsurge                 real gap +3.2 (z 23.0)  sim -1.2
+sylas     Archangel's Staff          for Stormsurge                 real gap +1.6 (z 14.3)  sim -0.6
+sylas     Warmog's Armor             for Stormsurge                 real gap +1.6 (z 18.6)  sim -1.6
+sylas     Overlord's Bloodmail       for Stormsurge                 real gap +1.1 (z 7.9)  sim -1.8
+sylas     Infinity Edge              for Stormsurge                 real gap +1.1 (z 11.7)  sim -1.6
+sylas     Winter's Approach          for Stormsurge                 real gap +1.1 (z 7.4)  sim -0.7
+neeko     Imperial Mandate           for Rabadon's Deathcap         real gap +2.7 (z 10.2)  sim -0.2
+neeko     Blackfire Torch            for Malignance                 real gap +1.8 (z 12.9)  sim +0.8
+neeko     Rod of Ages                for Malignance                 real gap +1.6 (z 4.1)  sim +0.4
+neeko     Archangel's Staff          for Rabadon's Deathcap         real gap +1.5 (z 7.6)  sim -0.0
+aphelios  Death's Dance              for Runaan's Hurricane         real gap +9.3 (z 45.1)  sim +4.7
+aphelios  Hubris                     for Runaan's Hurricane         real gap +5.2 (z 25.2)  sim +0.1
+aphelios  Endless Hunger             for Lord Dominik's Regards     real gap +2.2 (z 7.8)  sim -0.4
+aphelios  Hexoptics C44              for Runaan's Hurricane         real gap +2.0 (z 17.9)  sim +0.3
+aphelios  Kaenic Rookern             for Runaan's Hurricane         real gap +1.5 (z 5.9)  sim +1.6
+aphelios  Phantom Dancer             for Runaan's Hurricane         real gap +1.5 (z 9.5)  sim +1.0
+rell      Knight's Vow               for Jak'Sho, The Protean       real gap +5.4 (z 21.8)  sim +0.1
+rell      Bandlepipes                for Jak'Sho, The Protean       real gap +5.2 (z 16.0)  sim -0.0
+rell      Abyssal Mask               for Jak'Sho, The Protean       real gap +3.6 (z 14.0)  sim +0.1
+rell      Riftmaker                  for Jak'Sho, The Protean       real gap +2.1 (z 11.6)  sim +0.7
+rell      Hollow Radiance            for Jak'Sho, The Protean       real gap +1.2 (z 10.3)  sim +0.4
+blitzcrank Bandlepipes                for Shadowflame                real gap +10.0 (z 42.8)  sim -0.2
+blitzcrank Knight's Vow               for Void Staff                 real gap +9.0 (z 50.3)  sim -0.0
+blitzcrank Locket of the Iron Solari  for Void Staff                 real gap +7.6 (z 31.2)  sim -0.3
+blitzcrank Abyssal Mask               for Void Staff                 real gap +4.9 (z 23.8)  sim -0.4
+blitzcrank Randuin's Omen             for Void Staff                 real gap +4.0 (z 35.4)  sim -0.0
+blitzcrank Imperial Mandate           for Shadowflame                real gap +3.9 (z 28.7)  sim -0.4
+blitzcrank Iceborn Gauntlet           for Shadowflame                real gap +3.5 (z 16.4)  sim -0.0
+blitzcrank Force of Nature            for Void Staff                 real gap +3.2 (z 19.8)  sim +0.2
+blitzcrank Frozen Heart               for Shadowflame                real gap +3.1 (z 38.5)  sim -0.3
+blitzcrank Banshee's Veil             for Void Staff                 real gap +2.5 (z 12.1)  sim -0.5
+blitzcrank Rod of Ages                for Stormsurge                 real gap +2.1 (z 14.4)  sim -0.5
+blitzcrank Archangel's Staff          for Shadowflame                real gap +2.0 (z 24.8)  sim -0.0
+blitzcrank Lich Bane                  for Shadowflame                real gap +1.8 (z 18.3)  sim +1.0
+blitzcrank Cosmic Drive               for Void Staff                 real gap +1.8 (z 11.8)  sim +0.6
+blitzcrank Spirit Visage              for Shadowflame                real gap +1.7 (z 17.3)  sim +0.3
+blitzcrank Hextech Rocketbelt         for Shadowflame                real gap +1.7 (z 10.3)  sim +0.1
+blitzcrank Unending Despair           for Void Staff                 real gap +1.6 (z 15.1)  sim -0.2
+blitzcrank Dusk and Dawn              for Shadowflame                real gap +1.5 (z 9.7)  sim +0.6
+blitzcrank Jak'Sho, The Protean       for Void Staff                 real gap +1.2 (z 10.6)  sim -0.5
+blitzcrank Nashor's Tooth             for Shadowflame                real gap +1.1 (z 7.6)  sim +0.2
+blitzcrank Riftmaker                  for Shadowflame                real gap +1.0 (z 6.9)  sim +0.8
+malphite  Randuin's Omen             for Void Staff                 real gap +4.7 (z 47.7)  sim -0.2
+malphite  Iceborn Gauntlet           for Malignance                 real gap +3.2 (z 17.7)  sim sim error
+malphite  Sunfire Aegis              for Malignance                 real gap +3.1 (z 21.9)  sim +0.0
+malphite  Frozen Heart               for Rabadon's Deathcap         real gap +3.1 (z 27.2)  sim -0.2
+malphite  Winter's Approach          for Void Staff                 real gap +2.8 (z 18.0)  sim +0.5
+malphite  Thornmail                  for Void Staff                 real gap +2.5 (z 39.0)  sim -0.4
+malphite  Archangel's Staff          for Rabadon's Deathcap         real gap +1.8 (z 15.8)  sim +0.1
+malphite  Banshee's Veil             for Void Staff                 real gap +1.8 (z 12.4)  sim -0.4
+malphite  Jak'Sho, The Protean       for Void Staff                 real gap +1.7 (z 21.1)  sim -0.4
+malphite  Riftmaker                  for Rabadon's Deathcap         real gap +1.5 (z 12.1)  sim +1.1
+malphite  Hollow Radiance            for Rabadon's Deathcap         real gap +1.3 (z 12.5)  sim +0.3
+malphite  Overlord's Bloodmail       for Rabadon's Deathcap         real gap +1.0 (z 7.5)  sim +0.1
+katarina  Stridebreaker              for Kraken Slayer              real gap +3.3 (z 27.1)  sim +0.1
+katarina  Ravenous Hydra             for Kraken Slayer              real gap +1.7 (z 15.2)  sim -0.1
+katarina  Statikk Shiv               for Blade of The Ruined King   real gap +1.4 (z 15.2)  sim -0.8
+pyke      Endless Hunger             for Edge of Night              real gap +3.1 (z 34.7)  sim +0.6
+pyke      Profane Hydra              for Edge of Night              real gap +2.0 (z 24.8)  sim +1.0
+pyke      Maw of Malmortius          for Edge of Night              real gap +1.3 (z 10.3)  sim -0.5
+nocturne  Death's Dance              for The Collector              real gap +5.2 (z 54.8)  sim +1.2
+nocturne  Ravenous Hydra             for Hubris                     real gap +2.7 (z 16.6)  sim -0.0
+nocturne  Overlord's Bloodmail       for The Collector              real gap +2.4 (z 8.5)  sim -0.5
+nocturne  Warmog's Armor             for The Collector              real gap +2.3 (z 8.5)  sim -0.8
+nocturne  Fiendhunter Bolts          for The Collector              real gap +2.0 (z 13.1)  sim +1.6
+nocturne  Essence Reaver             for Hubris                     real gap +2.0 (z 6.6)  sim -0.0
+nocturne  Stridebreaker              for Hubris                     real gap +1.6 (z 12.0)  sim -0.0
+maokai    Lich Bane                  for Spirit Visage              real gap +2.5 (z 19.8)  sim +0.8
+maokai    Nashor's Tooth             for Spirit Visage              real gap +2.0 (z 18.6)  sim -0.1
+maokai    Force of Nature            for Jak'Sho, The Protean       real gap +1.9 (z 10.5)  sim +0.7
+maokai    Randuin's Omen             for Jak'Sho, The Protean       real gap +1.8 (z 18.0)  sim +0.1
+maokai    Bloodletter's Curse        for Jak'Sho, The Protean       real gap +1.6 (z 14.8)  sim +0.3
+maokai    Stormsurge                 for Jak'Sho, The Protean       real gap +1.5 (z 7.9)  sim +1.1
+maokai    Archangel's Staff          for Jak'Sho, The Protean       real gap +1.4 (z 12.9)  sim +0.4
+maokai    Imperial Mandate           for Spirit Visage              real gap +1.3 (z 18.0)  sim +0.0
+maokai    Riftmaker                  for Jak'Sho, The Protean       real gap +1.3 (z 12.0)  sim +0.8
+renekton  Axiom Arc                  for Sundered Sky               real gap +6.0 (z 32.1)  sim +0.5
+renekton  Profane Hydra              for Sundered Sky               real gap +4.1 (z 17.4)  sim +0.6
+renekton  Experimental Hexplate      for Sundered Sky               real gap +2.8 (z 15.0)  sim -0.1
+renekton  Voltaic Cyclosword         for Sundered Sky               real gap +2.5 (z 10.6)  sim +0.4
+renekton  Overlord's Bloodmail       for Sundered Sky               real gap +2.1 (z 18.8)  sim -0.1
+renekton  Kaenic Rookern             for Sundered Sky               real gap +2.1 (z 11.2)  sim +0.1
+renekton  Ravenous Hydra             for Sundered Sky               real gap +2.1 (z 17.4)  sim +0.3
+renekton  Stridebreaker              for Sundered Sky               real gap +1.9 (z 9.7)  sim +0.0
+renekton  Unending Despair           for Sundered Sky               real gap +1.6 (z 11.5)  sim +0.1
+renekton  Titanic Hydra              for Sundered Sky               real gap +1.3 (z 6.6)  sim -0.1
+renekton  Hollow Radiance            for Sundered Sky               real gap +1.0 (z 3.1)  sim -0.2
+jarvaniv  Youmuu's Ghostblade        for Infinity Edge              real gap +3.2 (z 18.3)  sim +1.5
+jarvaniv  Essence Reaver             for Hubris                     real gap +2.9 (z 15.2)  sim -0.2
+jarvaniv  Overlord's Bloodmail       for The Collector              real gap +2.8 (z 41.7)  sim -0.7
+jarvaniv  Voltaic Cyclosword         for The Collector              real gap +2.8 (z 41.7)  sim -0.2
+jarvaniv  Winter's Approach          for Hubris                     real gap +2.5 (z 13.1)  sim +1.6
+jarvaniv  Sunfire Aegis              for Hubris                     real gap +2.2 (z 10.4)  sim -1.0
+jarvaniv  Hollow Radiance            for The Collector              real gap +2.0 (z 13.1)  sim -1.2
+jarvaniv  Spirit Visage              for The Collector              real gap +1.8 (z 17.2)  sim -1.1
+jarvaniv  Ravenous Hydra             for Hubris                     real gap +1.6 (z 9.3)  sim -0.1
+jarvaniv  Serylda's Grudge           for Infinity Edge              real gap +1.5 (z 12.8)  sim sim error
+jarvaniv  Kaenic Rookern             for The Collector              real gap +1.4 (z 12.3)  sim -0.8
+jarvaniv  Profane Hydra              for Infinity Edge              real gap +1.4 (z 17.4)  sim +0.1
+jarvaniv  Unending Despair           for Infinity Edge              real gap +1.3 (z 18.0)  sim -0.7
+elise     Rite Of Ruin               for Shadowflame                real gap +3.2 (z 6.5)  sim +1.3
+orianna   Rite Of Ruin               for Zhonya's Hourglass         real gap +6.5 (z 25.0)  sim +2.0
+orianna   Manamune                   for Shadowflame                real gap +2.9 (z 15.9)  sim -0.5
+orianna   Banshee's Veil             for Zhonya's Hourglass         real gap +2.8 (z 16.9)  sim +0.1
+orianna   Rod of Ages                for Luden's Echo               real gap +1.7 (z 11.0)  sim +0.6
+orianna   Cryptbloom                 for Zhonya's Hourglass         real gap +1.6 (z 12.3)  sim +0.7
+monkeyking Manamune                   for Hubris                     real gap +2.0 (z 7.9)  sim -0.4
+brand     Warmog's Armor             for Shadowflame                real gap +2.8 (z 14.7)  sim -0.4
+brand     Riftmaker                  for Shadowflame                real gap +2.7 (z 29.3)  sim +0.0
+brand     Rite Of Ruin               for Shadowflame                real gap +2.1 (z 11.0)  sim -0.2
+brand     Spirit Visage              for Shadowflame                real gap +1.9 (z 13.4)  sim -0.6
+brand     Randuin's Omen             for Shadowflame                real gap +1.6 (z 8.4)  sim -0.7
+brand     Archangel's Staff          for Shadowflame                real gap +1.5 (z 27.9)  sim +0.3
+vayne     Endless Hunger             for Jak'Sho, The Protean       real gap +5.4 (z 26.5)  sim -0.9
+vayne     Voltaic Cyclosword         for Wit's End                  real gap +4.3 (z 27.7)  sim -1.1
+vayne     Hexoptics C44              for Wit's End                  real gap +3.8 (z 24.5)  sim -0.8
+vayne     Death's Dance              for Wit's End                  real gap +2.7 (z 14.6)  sim +3.8
+vayne     Force of Nature            for Jak'Sho, The Protean       real gap +2.5 (z 12.3)  sim +0.1
+vayne     Bloodthirster              for Jak'Sho, The Protean       real gap +2.4 (z 29.8)  sim -2.1
+vayne     Kaenic Rookern             for Wit's End                  real gap +2.2 (z 20.4)  sim +2.8
+vayne     Mercurial Scimitar         for Jak'Sho, The Protean       real gap +2.2 (z 15.1)  sim -2.0
+vayne     Spirit Visage              for Wit's End                  real gap +1.9 (z 9.3)  sim +1.8
+vayne     Trinity Force              for Guinsoo's Rageblade        real gap +1.5 (z 9.8)  sim +1.1
+vayne     Randuin's Omen             for Jak'Sho, The Protean       real gap +1.4 (z 19.4)  sim -0.3
+vayne     Dusk and Dawn              for Wit's End                  real gap +1.0 (z 5.2)  sim +0.8
+vayne     Essence Reaver             for Guinsoo's Rageblade        real gap +1.0 (z 14.9)  sim -0.6
+rumble    Rite Of Ruin               for Rabadon's Deathcap         real gap +3.2 (z 17.5)  sim +3.1
+cassiopeia Rite Of Ruin               for Archangel's Staff          real gap +2.4 (z 9.1)  sim +0.4
+cassiopeia Cosmic Drive               for Rabadon's Deathcap         real gap +2.1 (z 5.8)  sim -0.2
+cassiopeia Kaenic Rookern             for Archangel's Staff          real gap +1.2 (z 3.1)  sim -1.2
+cassiopeia Bloodletter's Curse        for Rabadon's Deathcap         real gap +1.1 (z 8.2)  sim -0.5
+cassiopeia Manamune                   for Rod of Ages                real gap +1.0 (z 4.3)  sim sim error
+cassiopeia Warmog's Armor             for Archangel's Staff          real gap +1.0 (z 2.6)  sim -0.9
+leblanc   Rite Of Ruin               for Shadowflame                real gap +4.5 (z 17.2)  sim +1.3
+leblanc   Archangel's Staff          for Shadowflame                real gap +2.1 (z 13.7)  sim +0.4
+leblanc   Hextech Gunblade           for Shadowflame                real gap +1.8 (z 6.9)  sim +0.3
+leblanc   Banshee's Veil             for Void Staff                 real gap +1.6 (z 14.3)  sim +0.3
+leblanc   Lich Bane                  for Shadowflame                real gap +1.2 (z 4.8)  sim +0.5
+vex       Rite Of Ruin               for Stormsurge                 real gap +3.0 (z 8.7)  sim +1.2
+vex       Manamune                   for Stormsurge                 real gap +1.7 (z 5.4)  sim -0.4
+vex       Archangel's Staff          for Void Staff                 real gap +1.6 (z 11.9)  sim +1.0
+vex       Cryptbloom                 for Void Staff                 real gap +1.1 (z 6.4)  sim +0.6
+vex       Rod of Ages                for Stormsurge                 real gap +1.1 (z 3.8)  sim +0.1
+skarner   Knight's Vow               for Jak'Sho, The Protean       real gap +7.5 (z 20.9)  sim +0.3
+skarner   Abyssal Mask               for Jak'Sho, The Protean       real gap +4.2 (z 14.4)  sim +0.3
+skarner   Riftmaker                  for Jak'Sho, The Protean       real gap +2.9 (z 12.9)  sim +1.1
+skarner   Bloodletter's Curse        for Jak'Sho, The Protean       real gap +2.5 (z 7.4)  sim +0.3
+skarner   Dusk and Dawn              for Heartsteel                 real gap +2.0 (z 5.1)  sim +0.0
+skarner   Overlord's Bloodmail       for Jak'Sho, The Protean       real gap +1.1 (z 6.1)  sim +0.2
+skarner   Force of Nature            for Jak'Sho, The Protean       real gap +1.1 (z 5.9)  sim +0.6
+nasus     Endless Hunger             for Jak'Sho, The Protean       real gap +4.6 (z 38.2)  sim +1.3
+nasus     Death's Dance              for Jak'Sho, The Protean       real gap +4.5 (z 37.4)  sim +1.7
+nasus     Dead Man's Plate           for Jak'Sho, The Protean       real gap +3.9 (z 13.7)  sim +1.2
+nasus     Spear of Shojin            for Jak'Sho, The Protean       real gap +3.5 (z 21.0)  sim +1.3
+nasus     Lord Dominik's Regards     for Jak'Sho, The Protean       real gap +3.2 (z 25.1)  sim +2.0
+nasus     Sterak's Gage              for Jak'Sho, The Protean       real gap +2.8 (z 12.3)  sim +1.0
+nasus     Experimental Hexplate      for Jak'Sho, The Protean       real gap +2.7 (z 11.4)  sim +1.3
+nasus     Mortal Reminder            for Jak'Sho, The Protean       real gap +1.9 (z 10.3)  sim +1.6
+nasus     Bloodthirster              for Jak'Sho, The Protean       real gap +1.8 (z 7.0)  sim +1.2
+nasus     Randuin's Omen             for Jak'Sho, The Protean       real gap +1.8 (z 14.1)  sim -0.2
+nasus     Infinity Edge              for Jak'Sho, The Protean       real gap +1.4 (z 11.6)  sim +1.4
+nasus     Manamune                   for Spirit Visage              real gap +1.2 (z 4.9)  sim +1.6
+nidalee   Rite Of Ruin               for Shadowflame                real gap +2.2 (z 10.0)  sim +2.2
+udyr      Death's Dance              for Shadowflame                real gap +3.4 (z 19.7)  sim -0.7
+udyr      Rite Of Ruin               for Shadowflame                real gap +2.8 (z 15.3)  sim +1.2
+udyr      Endless Hunger             for Shadowflame                real gap +2.3 (z 12.6)  sim -0.6
+udyr      Banshee's Veil             for Rabadon's Deathcap         real gap +1.7 (z 6.0)  sim -1.0
+udyr      Archangel's Staff          for Shadowflame                real gap +1.2 (z 5.9)  sim +0.6
+yone      Spirit Visage              for Lord Dominik's Regards     real gap +4.0 (z 40.0)  sim -0.9
+yone      Phantom Dancer             for Lord Dominik's Regards     real gap +2.2 (z 18.9)  sim -0.6
+yone      Endless Hunger             for Lord Dominik's Regards     real gap +1.7 (z 15.7)  sim -0.7
+gragas    Rite Of Ruin               for Stormsurge                 real gap +4.0 (z 15.8)  sim +1.0
+gragas    Manamune                   for Stormsurge                 real gap +1.6 (z 6.9)  sim -1.1
+gragas    Imperial Mandate           for Stormsurge                 real gap +1.6 (z 12.6)  sim -1.0
+gragas    Blackfire Torch            for Shadowflame                real gap +1.4 (z 10.5)  sim -0.4
+gragas    Archangel's Staff          for Stormsurge                 real gap +1.4 (z 11.1)  sim -0.9
+ambessa   Profane Hydra              for Black Cleaver              real gap +6.6 (z 28.9)  sim -0.0
+ambessa   Serylda's Grudge           for Black Cleaver              real gap +6.3 (z 31.3)  sim -0.9
+ambessa   Lord Dominik's Regards     for Black Cleaver              real gap +6.2 (z 51.5)  sim +0.8
+ambessa   Voltaic Cyclosword         for Black Cleaver              real gap +6.2 (z 54.4)  sim -0.1
+ambessa   Mortal Reminder            for Black Cleaver              real gap +4.6 (z 34.2)  sim +0.3
+ambessa   Axiom Arc                  for Black Cleaver              real gap +4.3 (z 35.7)  sim +0.2
+ambessa   Infinity Edge              for Black Cleaver              real gap +4.0 (z 28.1)  sim -0.1
+ambessa   Spirit Visage              for Black Cleaver              real gap +2.6 (z 16.4)  sim -0.8
+ambessa   Ravenous Hydra             for Black Cleaver              real gap +2.6 (z 9.1)  sim -0.0
+ambessa   The Collector              for Black Cleaver              real gap +1.7 (z 13.4)  sim -0.3
+vladimir  Spear of Shojin            for Spirit Visage              real gap +3.9 (z 16.0)  sim +0.3
+vladimir  Stormsurge                 for Spirit Visage              real gap +3.3 (z 40.9)  sim +2.0
+vladimir  Blackfire Torch            for Heartsteel                 real gap +1.8 (z 9.9)  sim -0.2
+vladimir  Zhonya's Hourglass         for Spirit Visage              real gap +1.7 (z 19.0)  sim -0.1
+vladimir  Lich Bane                  for Spirit Visage              real gap +1.5 (z 12.8)  sim +2.1
+pantheon  Profane Hydra              for Black Cleaver              real gap +3.7 (z 25.1)  sim +0.2
+pantheon  Overlord's Bloodmail       for Black Cleaver              real gap +3.5 (z 35.4)  sim -0.2
+pantheon  Serylda's Grudge           for Black Cleaver              real gap +3.5 (z 23.7)  sim -1.0
+pantheon  Titanic Hydra              for Black Cleaver              real gap +3.4 (z 20.5)  sim -0.1
+pantheon  Unending Despair           for Black Cleaver              real gap +2.7 (z 23.7)  sim -0.7
+pantheon  Edge of Night              for Black Cleaver              real gap +2.7 (z 17.2)  sim -0.1
+pantheon  Mortal Reminder            for Black Cleaver              real gap +2.5 (z 21.9)  sim +0.3
+pantheon  Infinity Edge              for Black Cleaver              real gap +2.3 (z 23.2)  sim +0.1
+pantheon  Winter's Approach          for Hubris                     real gap +2.1 (z 8.7)  sim +0.1
+pantheon  Axiom Arc                  for Black Cleaver              real gap +1.9 (z 7.6)  sim -0.2
+pantheon  Maw of Malmortius          for Black Cleaver              real gap +1.8 (z 14.7)  sim -0.2
+pantheon  Spear of Shojin            for Black Cleaver              real gap +1.5 (z 15.2)  sim +0.1
+pantheon  Spirit Visage              for Black Cleaver              real gap +1.4 (z 8.9)  sim -0.8
+pantheon  Force of Nature            for Black Cleaver              real gap +1.4 (z 5.6)  sim +0.7
+pantheon  Hollow Radiance            for Black Cleaver              real gap +1.4 (z 5.8)  sim -0.8
+pantheon  Randuin's Omen             for Black Cleaver              real gap +1.1 (z 7.0)  sim -1.6
+pantheon  Blade of The Ruined King   for Black Cleaver              real gap +1.1 (z 9.6)  sim +0.1
+pantheon  Kaenic Rookern             for Black Cleaver              real gap +1.0 (z 6.4)  sim -0.9
+mel       Rite Of Ruin               for Rabadon's Deathcap         real gap +2.7 (z 12.8)  sim +2.0
+mel       Manamune                   for Rabadon's Deathcap         real gap +1.2 (z 7.4)  sim -0.3
+mel       Rod of Ages                for Liandry's Torment          real gap +1.1 (z 6.0)  sim -0.6
+yunara    Hexoptics C44              for Yun Tal Wildarrows         real gap +2.9 (z 23.4)  sim -0.4
+yunara    Terminus                   for Lord Dominik's Regards     real gap +2.2 (z 24.6)  sim -1.0
+yunara    Statikk Shiv               for Lord Dominik's Regards     real gap +1.3 (z 12.1)  sim -0.7
+locke     Rite Of Ruin               for Shadowflame                real gap +3.3 (z 14.9)  sim +1.1
+locke     Hextech Gunblade           for Shadowflame                real gap +1.9 (z 9.0)  sim +0.4
+locke     Nashor's Tooth             for Shadowflame                real gap +1.8 (z 6.6)  sim +0.1
+locke     Banshee's Veil             for Void Staff                 real gap +1.4 (z 9.4)  sim +0.5
+locke     Archangel's Staff          for Shadowflame                real gap +1.0 (z 4.3)  sim +0.3
+ezreal    Hubris                     for Malignance                 real gap +4.8 (z 46.0)  sim -0.3
+ezreal    Rite Of Ruin               for Rabadon's Deathcap         real gap +1.7 (z 12.7)  sim +4.6
+ezreal    Hexoptics C44              for Rabadon's Deathcap         real gap +1.4 (z 8.6)  sim +0.0
+ezreal    Nashor's Tooth             for Rabadon's Deathcap         real gap +1.4 (z 16.4)  sim +0.2
+ezreal    Lord Dominik's Regards     for Rabadon's Deathcap         real gap +1.0 (z 20.0)  sim +0.2
+ezreal    Hextech Gunblade           for Rabadon's Deathcap         real gap +1.0 (z 8.8)  sim +1.1
+mordekaiser Abyssal Mask               for Unending Despair           real gap +2.1 (z 9.0)  sim +0.4
+mordekaiser Force of Nature            for Unending Despair           real gap +1.6 (z 9.7)  sim +0.5
+yorick    Dusk and Dawn              for Sundered Sky               real gap +2.5 (z 4.5)  sim sim error
+yorick    Unending Despair           for Sundered Sky               real gap +2.4 (z 10.9)  sim -0.1
+yorick    Black Cleaver              for Sundered Sky               real gap +2.0 (z 3.8)  sim -0.9
+yorick    Winter's Approach          for Sundered Sky               real gap +1.9 (z 4.9)  sim -0.2
+yorick    Riftmaker                  for Sundered Sky               real gap +1.7 (z 3.0)  sim +0.2
+yorick    Rylai's Crystal Scepter    for Sundered Sky               real gap +1.5 (z 3.5)  sim -1.6
+yorick    Titanic Hydra              for Sundered Sky               real gap +1.4 (z 3.9)  sim +0.1
+yorick    Liandry's Torment          for Sundered Sky               real gap +1.3 (z 5.9)  sim +0.6
+yorick    Blackfire Torch            for Sundered Sky               real gap +1.2 (z 4.0)  sim -0.3
+yorick    Blade of The Ruined King   for Sundered Sky               real gap +1.0 (z 2.4)  sim +0.1
+akali     Rite Of Ruin               for Shadowflame                real gap +6.1 (z 23.3)  sim +1.0
+akali     Infinity Edge              for Shadowflame                real gap +2.3 (z 9.9)  sim -0.3
+akali     Malignance                 for Hextech Gunblade           real gap +2.3 (z 7.1)  sim -0.4
+akali     Luden's Echo               for Hextech Gunblade           real gap +1.8 (z 5.8)  sim -0.4
+akali     Warmog's Armor             for Shadowflame                real gap +1.4 (z 7.3)  sim +0.2
+kennen    Rite Of Ruin               for Shadowflame                real gap +5.8 (z 16.0)  sim -0.2
+kennen    Blackfire Torch            for Shadowflame                real gap +2.3 (z 6.5)  sim -0.2
+kennen    Axiom Arc                  for Shadowflame                real gap +1.7 (z 4.7)  sim -0.5
+kennen    Cosmic Drive               for Rabadon's Deathcap         real gap +1.2 (z 3.1)  sim +0.0
+garen     Youmuu's Ghostblade        for Infinity Edge              real gap +3.6 (z 18.7)  sim -0.2
+garen     Endless Hunger             for Infinity Edge              real gap +2.8 (z 29.5)  sim +0.2
+garen     Voltaic Cyclosword         for Infinity Edge              real gap +2.8 (z 13.2)  sim -0.7
+garen     Trinity Force              for Stridebreaker              real gap +2.2 (z 9.9)  sim -1.4
+garen     Spear of Shojin            for Infinity Edge              real gap +1.4 (z 6.3)  sim +0.7
+lillia    Archangel's Staff          for Riftmaker                  real gap +1.5 (z 17.6)  sim -0.7
+lillia    Manamune                   for Riftmaker                  real gap +1.4 (z 7.7)  sim -1.0
+gwen      Statikk Shiv               for Nashor's Tooth             real gap +3.4 (z 11.7)  sim -0.0
+gwen      Void Staff                 for Shadowflame                real gap +1.0 (z 11.7)  sim +0.1
+gwen      Bloodletter's Curse        for Riftmaker                  real gap +1.0 (z 3.4)  sim +0.0
+renata    Knight's Vow               for Redemption                 real gap +6.3 (z 26.9)  sim -1.6
+renata    Staff of Flowing Water     for Redemption                 real gap +5.5 (z 34.1)  sim -0.5
+renata    Sword of Blossoming Dawn   for Redemption                 real gap +5.2 (z 29.1)  sim +0.2
+renata    Bandlepipes                for Redemption                 real gap +3.9 (z 12.6)  sim -1.5
+renata    Mikael's Blessing          for Redemption                 real gap +2.9 (z 14.1)  sim -0.7
+renata    Dawncore                   for Echoes of Helia            real gap +2.4 (z 7.6)  sim +0.1
+renata    Randuin's Omen             for Redemption                 real gap +2.0 (z 8.5)  sim -2.6
+renata    Rod of Ages                for Imperial Mandate           real gap +1.7 (z 4.6)  sim -0.8
+renata    Jak'Sho, The Protean       for Redemption                 real gap +1.7 (z 7.6)  sim -2.6
+renata    Lich Bane                  for Redemption                 real gap +1.6 (z 5.9)  sim +0.0
+renata    Kaenic Rookern             for Redemption                 real gap +1.4 (z 5.7)  sim -2.6
+renata    Force of Nature            for Redemption                 real gap +1.2 (z 2.6)  sim -1.6
+leona     Knight's Vow               for Jak'Sho, The Protean       real gap +5.5 (z 19.3)  sim +0.1
+leona     Randuin's Omen             for Jak'Sho, The Protean       real gap +2.0 (z 23.2)  sim +0.3
+leona     Force of Nature            for Jak'Sho, The Protean       real gap +1.2 (z 8.6)  sim +0.7
+leona     Riftmaker                  for Jak'Sho, The Protean       real gap +1.0 (z 3.8)  sim +0.7
+aurora    Lich Bane                  for Shadowflame                real gap +3.3 (z 13.7)  sim +0.6
+aurora    Rite Of Ruin               for Shadowflame                real gap +2.3 (z 11.4)  sim -0.1
+aurora    Archangel's Staff          for Shadowflame                real gap +2.1 (z 18.8)  sim -0.1
+aurora    Cosmic Drive               for Shadowflame                real gap +1.7 (z 6.5)  sim +0.2
+aurora    Hextech Gunblade           for Shadowflame                real gap +1.6 (z 6.4)  sim -0.1
+aurora    Banshee's Veil             for Void Staff                 real gap +1.4 (z 12.0)  sim -0.5
+aurora    Manamune                   for Shadowflame                real gap +1.1 (z 6.4)  sim -0.4
+nilah     Hubris                     for Yun Tal Wildarrows         real gap +3.9 (z 15.3)  sim -0.4
+nilah     Axiom Arc                  for Infinity Edge              real gap +3.8 (z 8.2)  sim -2.2
+nilah     Ravenous Hydra             for Yun Tal Wildarrows         real gap +1.1 (z 3.3)  sim -0.4
+ksante    Winter's Approach          for Heartsteel                 real gap +2.6 (z 11.6)  sim -0.6
+ksante    Force of Nature            for Kaenic Rookern             real gap +2.1 (z 13.8)  sim +1.0
+ksante    Spirit Visage              for Kaenic Rookern             real gap +1.9 (z 14.8)  sim +0.7
+ksante    Sunfire Aegis              for Heartsteel                 real gap +1.7 (z 5.0)  sim sim error
+ksante    Frozen Heart               for Kaenic Rookern             real gap +1.1 (z 4.9)  sim +0.2
+fiddlesticks Stormsurge                 for Zhonya's Hourglass         real gap +2.6 (z 26.4)  sim +1.3
+fiddlesticks Archangel's Staff          for Zhonya's Hourglass         real gap +2.5 (z 12.3)  sim +0.1
+fiddlesticks Banshee's Veil             for Rabadon's Deathcap         real gap +1.5 (z 7.0)  sim -0.3
+fiddlesticks Hextech Rocketbelt         for Zhonya's Hourglass         real gap +1.3 (z 6.1)  sim +0.1
+malzahar  Rite Of Ruin               for Rabadon's Deathcap         real gap +2.6 (z 10.7)  sim -0.1
+malzahar  Stormsurge                 for Rabadon's Deathcap         real gap +1.9 (z 7.2)  sim +0.5
+smolder   Edge of Night              for Rapid Firecannon           real gap +4.7 (z 35.2)  sim +1.5
+smolder   Hexoptics C44              for Rapid Firecannon           real gap +4.4 (z 33.0)  sim +1.0
+smolder   Death's Dance              for Rapid Firecannon           real gap +4.1 (z 23.8)  sim +6.0
+smolder   Phantom Dancer             for Rapid Firecannon           real gap +3.3 (z 21.6)  sim +0.8
+smolder   Kaenic Rookern             for Rapid Firecannon           real gap +2.5 (z 21.9)  sim +4.5
+smolder   Axiom Arc                  for Rapid Firecannon           real gap +2.5 (z 17.5)  sim +1.0
+smolder   Serylda's Grudge           for Rapid Firecannon           real gap +2.4 (z 13.2)  sim sim error
+smolder   Maw of Malmortius          for Lord Dominik's Regards     real gap +1.3 (z 7.2)  sim +0.4
+smolder   Immortal Shieldbow         for Rapid Firecannon           real gap +1.3 (z 7.1)  sim +1.7
+smolder   Randuin's Omen             for Rapid Firecannon           real gap +1.2 (z 12.6)  sim +4.9
+milio     Sword of Blossoming Dawn   for Moonstone Renewer          real gap +1.3 (z 8.7)  sim +0.1
+milio     Knight's Vow               for Ardent Censer              real gap +1.2 (z 5.0)  sim -1.9
+zaahen    Overlord's Bloodmail       for Spear of Shojin            real gap +1.5 (z 12.0)  sim +0.1
+zaahen    Mortal Reminder            for Spear of Shojin            real gap +1.3 (z 8.5)  sim +0.1
+zaahen    Stridebreaker              for Sundered Sky               real gap +1.2 (z 9.9)  sim -0.0
+hwei      Bloodletter's Curse        for Void Staff                 real gap +3.6 (z 25.8)  sim -2.4
+hwei      Rite Of Ruin               for Void Staff                 real gap +2.8 (z 10.6)  sim +2.0
+hwei      Manamune                   for Rabadon's Deathcap         real gap +2.6 (z 17.0)  sim +0.9
+hwei      Horizon Focus              for Void Staff                 real gap +1.7 (z 7.5)  sim -2.3
+riven     Serylda's Grudge           for Black Cleaver              real gap +6.5 (z 24.8)  sim +0.4
+riven     Mortal Reminder            for Black Cleaver              real gap +3.9 (z 24.2)  sim +1.2
+riven     Voltaic Cyclosword         for Black Cleaver              real gap +3.7 (z 15.8)  sim +1.1
+riven     Profane Hydra              for Black Cleaver              real gap +2.9 (z 9.6)  sim +1.2
+riven     Lord Dominik's Regards     for Black Cleaver              real gap +2.8 (z 21.9)  sim +1.5
+riven     Axiom Arc                  for Hubris                     real gap +2.6 (z 22.2)  sim -0.1
+riven     Spirit Visage              for Black Cleaver              real gap +2.1 (z 10.7)  sim +0.6
+riven     Ravenous Hydra             for Black Cleaver              real gap +1.0 (z 7.4)  sim +1.2
+naafiri   Profane Hydra              for The Collector              real gap +4.8 (z 26.0)  sim +0.2
+naafiri   Manamune                   for The Collector              real gap +3.4 (z 15.9)  sim +1.1
+naafiri   Blade of The Ruined King   for The Collector              real gap +3.3 (z 15.4)  sim +0.1
+naafiri   Infinity Edge              for The Collector              real gap +2.7 (z 27.4)  sim +0.1
+naafiri   Spear of Shojin            for The Collector              real gap +2.7 (z 18.5)  sim -0.0
+naafiri   Black Cleaver              for The Collector              real gap +2.2 (z 12.6)  sim +0.2
+kogmaw    Dusk and Dawn              for Kraken Slayer              real gap +2.6 (z 26.0)  sim +1.2
+kogmaw    Stormsurge                 for Kraken Slayer              real gap +2.4 (z 12.0)  sim +0.2
+kogmaw    Statikk Shiv               for Kraken Slayer              real gap +2.2 (z 18.9)  sim -0.2
+kogmaw    Rod of Ages                for Kraken Slayer              real gap +2.0 (z 9.6)  sim +1.4
+kogmaw    Hexoptics C44              for Kraken Slayer              real gap +1.9 (z 6.4)  sim -0.8
+kogmaw    Manamune                   for Kraken Slayer              real gap +1.7 (z 12.7)  sim -0.4
+kogmaw    Phantom Dancer             for Kraken Slayer              real gap +1.7 (z 7.8)  sim +0.5
+kogmaw    Navori Flickerblade        for Kraken Slayer              real gap +1.4 (z 12.0)  sim -0.4
+kogmaw    Banshee's Veil             for Terminus                   real gap +1.2 (z 4.9)  sim -0.5
+kogmaw    Horizon Focus              for Kraken Slayer              real gap +1.0 (z 6.2)  sim -0.8
+shen      Overlord's Bloodmail       for Thornmail                  real gap +2.6 (z 25.3)  sim +0.4
+shen      Riftmaker                  for Thornmail                  real gap +2.1 (z 8.9)  sim +1.0
+shen      Force of Nature            for Thornmail                  real gap +1.1 (z 6.6)  sim +0.8
+lux       Whispering Circlet         for Zhonya's Hourglass         real gap +4.9 (z 21.2)  sim +0.2
+lux       Manamune                   for Zhonya's Hourglass         real gap +3.8 (z 20.7)  sim +0.3
+lux       Rite Of Ruin               for Zhonya's Hourglass         real gap +3.2 (z 12.8)  sim +2.5
+lux       Imperial Mandate           for Zhonya's Hourglass         real gap +3.1 (z 13.4)  sim +0.3
+lux       Lich Bane                  for Zhonya's Hourglass         real gap +2.4 (z 13.1)  sim +1.3
+lux       Nashor's Tooth             for Zhonya's Hourglass         real gap +1.5 (z 9.1)  sim +0.5
