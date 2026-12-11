@@ -207,7 +207,7 @@ export default function Home() {
                 <T>All →</T>
               </Link>
             </div>
-            <div className="rank">
+            <div className="rank tiered">
               {augs.map((a, i) => (
                 <RowLink key={a.id} href={a.href} data-tilt="soft" data-rarity={a.rarity}>
                   <span className="rank-i">{i + 1}</span>

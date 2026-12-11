@@ -139,12 +139,24 @@
   padding: 0;
 }
 
-/* clip, not hidden: hidden would make body a scroll container and stop the header sticking. */
+/* clip, not hidden: hidden would make body a scroll container and stop the header sticking. 100%, not 100vw:
+   with the scrollbar gutter below, 100vw on html took the scrollbar's width off the page a second time. */
 html,
 body {
-  max-width: 100vw;
+  max-width: 100%;
   overflow-x: hidden;
   overflow-x: clip;
+}
+
+/* Scrollbars that always take room (Windows): the page keeps the scrollbar's space even when it is short
+   enough not to scroll, so the layout doesn't shift sideways between pages, and the bars take the theme's
+   colours instead of a light grey bar beside a dark page. layout.tsx marks them before paint. */
+html {
+  scrollbar-gutter: stable;
+}
+html[data-scrollbars="classic"] {
+  scrollbar-color: var(--line) transparent;
+  scrollbar-color: rgb(var(--muted-rgb) / 0.55) transparent;
 }
 
 body {
@@ -575,6 +587,14 @@ h1 {
 
 .rank.links a {
   grid-template-columns: minmax(7rem, auto) minmax(0, 1fr) 1rem;
+}
+
+/* Home's best augments sit in the narrower half of a two-card row. On a laptop at 125-150% Windows scaling
+   (900-1100px wide), the bar-sized tier column left the names two letters a line; the chip only needs its own width. */
+@media (min-width: 901px) {
+  .rank.tiered a {
+    grid-template-columns: 1.4rem 24px minmax(0, 1fr) auto 3.5rem;
+  }
 }
 
 /* Champion and augment icons from the League client (web/scripts/fetch_icons.py). */
@@ -8153,4 +8173,12 @@ b.adv-close { color: var(--muted); }
 @media (max-width: 520px) {
   .adv-key, .adv-row { grid-template-columns: 5.5rem 3.5rem 1fr; }
   .adv-key > :last-child, .adv-tally { display: none; }
+/* Windows contrast themes (forced colours): the system paints every background the same, so a picked tab,
+   toggle or page link would look like the rest. Ring it in the system's highlight colour instead (an outline,
+   since the system keeps a button's own face over any background set here). */
+@media (forced-colors: active) {
+  :is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="page"], [aria-current="true"]) {
+    outline: 2px solid Highlight !important;
+    outline-offset: -2px !important;
+  }
 }

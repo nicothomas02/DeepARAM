@@ -37,6 +37,7 @@ import SkipLink from "@/components/SkipLink";
 import ViewMemory from "@/components/ViewMemory";
 import { VIEW_SCRIPT } from "@/lib/url-state";
 import BackToTop from "@/components/BackToTop";
+import WheelScroll from "@/components/WheelScroll";
 
 // Mona Sans for headlines, text and numbers; next/font serves it from deeparam.com.
 const sans = Mona_Sans({ subsets: ["latin", "latin-ext", "vietnamese"], variable: "--font-sans" });
@@ -86,7 +87,10 @@ const DEVICE_SCRIPT = `try{var u=navigator.userAgent;if(/iPhone|iPad|iPod|Androi
   // Inside the desktop app: its page script also keeps the platform in this origin's storage, which only the app's own
   // web view has, so the site marks itself as the app before it draws even if the script runs late (Nico 2026-12-06:
   // the app still showed "Get the app").
-  `try{var a=localStorage.getItem("deeparam-app");if(a==="windows"||a==="linux")document.documentElement.dataset.app=a}catch(e){}`;
+  `try{var a=localStorage.getItem("deeparam-app");if(a==="windows"||a==="linux")document.documentElement.dataset.app=a}catch(e){}` +
+  // Scrollbars that always take room (Windows, and Linux and Mac when set that way) are marked so globals.css can
+  // give them the theme's colours; overlay scrollbars (phones, a default Mac) are left as they are.
+  `try{var h=document.documentElement,s=document.createElement("div");s.style.cssText="position:absolute;top:-99px;width:50px;height:50px;overflow:scroll";h.appendChild(s);if(s.offsetWidth-s.clientWidth>0&&h.dataset.device!=="mobile")h.dataset.scrollbars="classic";h.removeChild(s)}catch(e){}`;
 
 // The header's Light / Dark choice, applied before paint so the page doesn't flash the other theme.
 // New visitors start in dark mode; "system" follows the device.
@@ -196,6 +200,7 @@ export default function RootLayout({
         <CountUp />
         <KeyboardShortcuts />
         <HeaderScroll />
+        <WheelScroll />
         <FirstVisitTour />
         <UpdateToast />
         <OfflineSupport />

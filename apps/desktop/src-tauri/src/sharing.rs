@@ -452,10 +452,19 @@ pub fn watch(app: AppHandle) {
     });
 }
 
-/// The Mayhem game ids among the player's last `count` games, newest first, read a page at a time and stopping at
-/// the end of their history. None when the first page can't be read (client still starting), so a backfill isn't
-/// marked done early.
+/// The Mayhem game ids among the player's last `count` games, newest first, once each. None when the first page can't
+/// be read (client still starting), so a backfill isn't marked done early.
+/// The owner's build asks Riot's match-history service first (archive::history_ids, signed in with the client's own
+/// session, as the old importer did): the client's own list ignores its page numbers and only ever gives the latest
+/// ~20 games, so asking it for 100 returned the same 20 five times (archive-sent.json, 2026-12-10) and anything older
+/// could never be caught up. The client's list stays the fallback, read until a page brings nothing new (#1189).
 pub(crate) fn recent_mayhem(lcu: &Lcu, count: usize) -> Option<Vec<u64>> {
+    #[cfg(feature = "owner")]
+    if count > PAGE {
+        if let Some(ids) = crate::archive::history_ids(lcu, count) {
+            return Some(ids);
+        }
+    }
     let mut ids = Vec::new();
     let mut seen: Vec<u64> = Vec::new();
     let mut beg = 0;
@@ -545,7 +554,7 @@ pub(crate) fn send_to(lcu: &Lcu, url: &str, mut body: Value) -> Result<Value, ()
 }
 
 /// The game server the site uses for a client region, as the My Stats helper maps it.
-fn platform_for(region: &str) -> Option<&'static str> {
+pub(crate) fn platform_for(region: &str) -> Option<&'static str> {
     Some(match region.to_uppercase().as_str() {
         "NA" | "NA1" => "na1",
         "EUW" | "EUW1" => "euw1",

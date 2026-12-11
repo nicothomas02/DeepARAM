@@ -213,7 +213,7 @@
  "See all champions →": "查看所有英雄 →",
  "{ds} DeepScore · {wr} win · {pr} pick": "{ds} DeepScore · 勝率 {wr} · 選用率 {pr}",
  "This page doesn't exist.": "此頁面不存在。",
- "It may have moved, or the link has a typo. Search with / or ⌘K, or try one of these.": "頁面可能已移動，或連結有拼字錯誤。按 / 或 ⌘K 搜尋，或試試以下頁面。",
+ "It may have moved, or the link has a typo. Search with / or {key}, or try one of these.": "頁面可能已移動，或連結有拼字錯誤。按 / 或 {key} 搜尋，或試試以下頁面。",
  "Did you mean": "你是不是要找",
  "Stats over": "統計範圍",
  "Last patch": "上個版本",

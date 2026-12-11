@@ -762,6 +762,16 @@
     if (mine.length) takenNow = { champ: g.champ, ids: mine };
     return mine;
   }
+  // Pandora's Box turns every augment you hold into a random Prismatic: the ones taken before it are gone, so plans
+  // and rankings go by what is still held (Lulu 2026-12-07, game 5693736871: First-Aid Kit became Mystic Punch or
+  // Multishot, and the build kept planning for First-Aid Kit all game). The new ones aren't read yet.
+  const SWAPS_ALL = new Set([12317, 317]);
+  /** @param {number[]} ids */
+  function held(ids) {
+    let k = -1;
+    ids.forEach((id, i) => { if (SWAPS_ALL.has(id)) k = i; });
+    return k < 0 ? ids : ids.slice(k);
+  }
   /** @param {CompGame} g @param {number[]} ids */
   function setTaken(g, ids) {
     const had = getTaken(g);
@@ -1309,7 +1319,7 @@
     if (champ?.items?.[0]?.icon) iconPrefix = champ.items[0].icon.replace(/\d+\.png$/, "");
     { const ic = /** @type {{ icons?: Record<string, string> } | null} */ (k)?.icons; if (ic) itemIcons = ic; }
     renderFoes(k);
-    const p = E.plan({ champ, kinds: k, picks, fit: fitData, game: /** @type {CompEngineGame} */ (game), taken: getTaken(game), why: whyData, profiles: mechData }); // a null headliner reads as none
+    const p = E.plan({ champ, kinds: k, picks, fit: fitData, game: /** @type {CompEngineGame} */ (game), taken: held(getTaken(game)), why: whyData, profiles: mechData }); // a null headliner reads as none
     // Engine 1.4.3 (site #733): the plan carries the skill order and split of the build it actually follows (a
     // switched build has its own); the Quick bar follows it (as PC 1.26.27). Older engines leave them out.
     const sk = JSON.stringify([p.skills, p.skillSplit]);
