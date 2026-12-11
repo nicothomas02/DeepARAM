@@ -157,7 +157,7 @@ describe("build engine", () => {
     try {
       const k2 = { ...kinds, recipes: { ...kinds.recipes, "3165": ["Morellonomicon", 2850, []] } } as Kinds;
       const c = { ...champ, situational: [item(3165, { when: "Vs healing" })] };
-      const swaps = (allies: { champ: string; items: number[] }[] = []) =>
+      const swaps = (allies: { champ: string; items: number[]; antiHealSoon?: number }[] = []) =>
         plan({ champ: c, kinds: k2, picks, fit, game: game(["Sylas", "Illaoi", "Ziggs"], { allies }), taken: [] });
       // Nico 2026-12-06: Sylas W and Illaoi heal a lot with no healing augment or item
       const p = swaps();
@@ -167,6 +167,9 @@ describe("build engine", () => {
       // an ally's Thornmail wounds only attackers, so it doesn't cover the team; Mortal Reminder does
       expect(swaps([{ champ: "Rammus", items: [3075] }]).swaps.map((s) => itemId(s.item.icon))).toEqual([3165]);
       expect(swaps([{ champ: "Jinx", items: [3033] }]).swaps).toEqual([]);
+      // duoCover: a regular teammate who usually brings anti-heal on their champion counts before they buy it
+      expect(swaps([{ champ: "Lillia", items: [], antiHealSoon: 0.75 }]).swaps).toEqual([]);
+      expect(swaps([{ champ: "Lillia", items: [], antiHealSoon: 0.3 }]).swaps.map((s) => itemId(s.item.icon))).toEqual([3165]);
       // one healer isn't enough
       expect(plan({ champ: c, kinds: k2, picks, fit, game: game(["Sylas", "Ziggs", "Lux"]), taken: [] }).swaps).toEqual([]);
     } finally { RULES.dataVeto.on = true; }

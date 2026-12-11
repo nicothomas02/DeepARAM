@@ -490,5 +490,7 @@
  "New augment: no games with it on this champion yet, so its DeepScore is projected.": "ออคเมนต์ใหม่: ยังไม่มีเกมที่ใช้กับแชมเปี้ยนนี้ DeepScore จึงเป็นค่าคาดการณ์",
  "New augment: no games with it on this champion yet, and no projection.": "ออคเมนต์ใหม่: ยังไม่มีเกมที่ใช้กับแชมเปี้ยนนี้ และยังไม่มีค่าคาดการณ์",
  "Relies on both augments": "ต้องใช้ทั้งสอง Augment",
- "Relies on one of these augments": "ต้องใช้ Augment ใดอันหนึ่งเหล่านี้"
+ "Relies on one of these augments": "ต้องใช้ Augment ใดอันหนึ่งเหล่านี้",
+ "Item options by slot": "ตัวเลือกไอเทมตามลำดับ",
+ "Few games: the buying order comes from {n} buys of this slot.": "เกมน้อย: ลำดับการซื้อมาจากการซื้อ {n} ครั้งในลำดับนี้"
 }
