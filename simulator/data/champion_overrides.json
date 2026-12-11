@@ -1552,8 +1552,10 @@
     "DamagePerBulletWithCrit": 5
    },
    "lock": 1.5,
-   "why": "about five bullets after a full charge",
-   "crits": true
+   "why": "about five bullets after a full charge; since 26.24 each bullet applies on-hit and on-attack effects at 30% (game files: AkshanR gained OnHitRatio 0.3), so the five bullets apply them five times (onhit_repeat 4 after the first)",
+   "crits": true,
+   "onhit_eff": 0.3,
+   "onhit_repeat": 4
   },
   "Q": {
    "hit_mults": {
@@ -1563,7 +1565,8 @@
   },
   "E": {
    "crits": true,
-   "why": "can already critically strike (League wiki), so Jeweled Gauntlet and Bracelet add nothing"
+   "why": "can already critically strike (League wiki), so Jeweled Gauntlet and Bracelet add nothing; its shots apply on-hit effects at 30% (game files 16.24, spell value OnHitRatio; was 25%, OnHitDamageReduction, and data/onhit_effects.json still has the wiki's 25%)",
+   "onhit_eff": 0.3
   }
  },
  "Hwei": {

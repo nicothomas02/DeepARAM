@@ -343,6 +343,15 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ab.spinning = a["spinning"].asBool(false);
         ab.crits = a["crits"].asBool(false);
         ab.appliesOnHit = a["applies_onhit"].asBool(false);
+        // The game files' own on-hit effectiveness (spell value OnHitRatio: Akshan's E and R at 30% since 26.24), and
+        // later strikes of the cast that apply on-hit again (Comeuppance's bullets); these win over the wiki list.
+        if (const double eff = a["onhit_eff"].asNumber(0); eff > 0) {
+            ab.appliesOnHit = true;
+            ab.onHitEff = eff;
+            ab.onHitFromData = true;
+            ab.onHitRepeat = std::max(0, static_cast<int>(a["onhit_repeat"].asNumber(0)));
+            ab.onHitRepeatEff = ab.onHitRepeat > 0 ? eff : 0.0;
+        }
         ab.canCrit = a["can_crit"].asBool(false);
         ab.unitTargeted = a["targeting"].isString() && (a["targeting"].asString().empty() || a["targeting"].asString() == "Target");
         ab.critPartial = std::max(0.0, a["crit_partial"].asNumber(0));
@@ -922,7 +931,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
             for (auto& a : c.abilities) {
                 const std::string slot(1, a.slot);
                 const double eff = oh["applies"][c.id][slot].asNumber(-1);
-                if (eff > 0 && a.onhitEvery == 0) {
+                if (eff > 0 && a.onhitEvery == 0 && !a.onHitFromData) {
                     a.appliesOnHit = true;
                     a.onHitEff = eff;
                     const json::Value& rep = oh["repeats"][c.id][slot];
