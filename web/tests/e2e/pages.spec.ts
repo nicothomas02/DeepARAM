@@ -417,9 +417,14 @@ test("Simulator leaderboards open on each champion's peak build, sort by the gap
   await expect(page).toHaveURL(/sort=gap\.(desc|asc)/);
   // Heals and shields for allies has no search, so only Most common lists it.
   await expect(page.getByRole("tab", { name: "Heals and shields for allies" })).toHaveCount(0);
+  // Best case (Nico 2026-12-10): the searched builds' items and augments mixed, beside Peak.
+  await view.getByRole("button", { name: "Best case" }).click();
+  await expect(page).toHaveURL(/builds=best/);
+  await expect(page.locator('[role="tabpanel"]:visible th', { hasText: "Best case" })).toHaveCount(1);
   await view.getByRole("button", { name: "Most common" }).click();
   await expect(page).toHaveURL(/builds=common/);
   await expect(page.getByRole("tab", { name: "Heals and shields for allies" })).toHaveCount(1);
+  await expect(page.getByRole("tab", { name: "Time alive" })).toHaveCount(1);
   await expect(page.locator('[role="tabpanel"]:visible td .est-mark')).toHaveCount(0);
 });
 

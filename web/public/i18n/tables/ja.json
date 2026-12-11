@@ -213,5 +213,9 @@
  "The gap as a share of the most common build's number.": "差を最も一般的なビルドの数値に対する割合で示したもの。",
  "Builds": "ビルド",
  "DeepScore rates a pick from 0 to 100 against the rest of its own list: 50 is that list's average, and the letter is its tier (S 70+, A 59+, B 44+, C 32+, D below). Team shapes are compared with each other by how often teams built that way won, and shapes with few games are trusted less.": "DeepScore は選択肢を同じリストの他の項目と比べて 0〜100 で評価します。50 がそのリストの平均で、文字はティアです (S 70+、A 59+、B 44+、C 32+、D それ未満)。 チーム構成は、その形で組まれたチームがどれだけ勝ったかで互いに比較され、試合数の少ない構成ほど信頼度が低くなります。",
- "DeepScore rates a pick from 0 to 100 against the rest of its own list: 50 is that list's average, and the letter is its tier (S 70+, A 59+, B 44+, C 32+, D below). Here the list is your own picks: it starts from your win rate with each and trusts the ones you've played less.": "DeepScore は選択肢を同じリストの他の項目と比べて 0〜100 で評価します。50 がそのリストの平均で、文字はティアです (S 70+、A 59+、B 44+、C 32+、D それ未満)。ここでのリストはあなた自身の選択です。それぞれでのあなたの勝率から出発し、プレイ回数の少ないものは信頼度を下げます。"
+ "DeepScore rates a pick from 0 to 100 against the rest of its own list: 50 is that list's average, and the letter is its tier (S 70+, A 59+, B 44+, C 32+, D below). Here the list is your own picks: it starts from your win rate with each and trusts the ones you've played less.": "DeepScore は選択肢を同じリストの他の項目と比べて 0〜100 で評価します。50 がそのリストの平均で、文字はティアです (S 70+、A 59+、B 44+、C 32+、D それ未満)。ここでのリストはあなた自身の選択です。それぞれでのあなたの勝率から出発し、プレイ回数の少ないものは信頼度を下げます。",
+ "Best case": "ベストケース",
+ "The best of every build tried for this stat: the searched builds, their items and augments mixed, and best-in-slot builds.": "このステータスで試したすべてのビルドの中で最良のもの：探索で見つかったビルド、そのアイテムとオーグメントの組み合わせ、そして最適ビルド。",
+ "How much the best case adds over the most common build.": "ベストケースが最も一般的なビルドをどれだけ上回るか。",
+ "Seconds alive in a fight, averaged over the fights.": "1回の戦闘で生存していた秒数（全戦闘の平均）。"
 }
