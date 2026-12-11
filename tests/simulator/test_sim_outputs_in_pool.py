@@ -29,7 +29,8 @@ OUTPUTS = [
     "simulator/viewer/replay-data/leaderboards.json",
     "simulator/viewer/replay-data/best-builds.json",
     "simulator/viewer/replay-data/common-builds.json",
-        "tests/simulator/build_verdicts.json",
+    "tests/simulator/build_verdicts.json",
+    "simulator/data/bis_builds.json",
 ]
 
 

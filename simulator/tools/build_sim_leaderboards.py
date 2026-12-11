@@ -12,6 +12,9 @@ with a lighter screen (SEARCH_RULES) so 173 champions x 5 stats fits a refresh; 
 same fights as the most common build, and a champion's peak for a stat is the best of: the build searched for that
 stat, the builds searched for its other stats, the best damage build and its most common build. So the peak is never
 below the most common build. Heals and shields for allies has no search of its own, so it has no peak.
+Best case (Nico 2026-12-10): the same pick over a wider set, so a stat's best also tries every searched item set with
+every searched augment set (a search for one stat often finds the better items and another the better augments) and
+the best-in-slot builds the augment research found (data/bis_builds.json). Kept as `best` beside `peak`.
 Searched builds are kept in the output (`searched`) and re-used next time, so a refresh only searches champions or
 stats that have none (or whose build left the pool); --research searches everything again.
 
@@ -75,6 +78,10 @@ PEAK_STATS = ["dps"] + list(SEARCH)
 # settings on Garen (taken) and Soraka (healing) at a fifth of the time; 6 halves that again, which 173 champions x 5
 # stats need on a shared machine. The finalists are compared on 300 fights.
 SEARCH_RULES = {"candidate_items": 8, "screen_trials": 6, "finalists": 4, "final_trials": 300}
+# Best-in-slot builds from the augment research (research/augment-interactions/bis.py: four augments and the items for
+# them, searched over augment pairs and their synergies; about 45 minutes a champion, so only some champions have one):
+# {champion: [{"items", "augments"}]}, tried in each champion's best case.
+BIS_FILE = SIM / "data" / "bis_builds.json"
 
 
 def simulate(champ, items, augs, trials, seed):
@@ -170,11 +177,16 @@ def find_peaks(champs, pools, items, prev, cache, research, budget, seed, jobs_n
     return have, left
 
 
-def peak_row(row, searched, best, trials, seed):
+def peak_row(row, searched, best, trials, seed, extra=(), pool=()):
     """The champion's peak for every searched stat (damage and SEARCH): the best of its searched builds, its best damage
     build and its most common build, all re-run on the same fights. Returns (builds, peak): builds[0] is the most common
     build; peak[stat] = {"v": value, "b": index into builds, "from": "popular" (the most common build is best), "search"
-    (the build searched for this stat; for damage the best damage build) or the stat whose search found it}."""
+    (the build searched for this stat; for damage the best damage build) or the stat whose search found it}.
+
+    Best case (Nico 2026-12-10: "try other combination of augments/items like the best case/best in slot 4 augments for
+    each"): best[stat] is the same pick over a wider set: every item set above with every augment set above (a search
+    for one stat often finds the items and another the augments), plus `extra` (best-in-slot builds from the augment
+    research, BIS_FILE). Mixes that win no stat are left out of builds. Returns (builds, peak, best)."""
     key = lambda b: (tuple(b["items"]), tuple(sorted(b.get("augments", []))))
     builds = [{"items": row["items"], "augments": row["augments"]}]
     stats = [{k: row[k] for k in METRICS}]
@@ -193,7 +205,36 @@ def peak_row(row, searched, best, trials, seed):
         i = max(range(len(builds)), key=lambda j: (stats[j][stat], j == 0))
         peak[stat] = {"v": stats[i][stat], "b": i,
                       "from": "popular" if i == 0 else "search" if stat in found.get(i, ()) else found[i][0]}
-    return builds, peak
+
+    # Best case: the searched builds above, their mixes and the extra builds, on the same fights.
+    known = {key(b): i for i, b in enumerate(builds)}
+    cands = []  # (build, stats, from) for builds not in `builds` yet
+    seen = set(known)
+    item_sets = list(dict.fromkeys(tuple(b["items"]) for b in builds))
+    aug_sets = list(dict.fromkeys(tuple(b["augments"]) for b in builds))
+    tries = [({"items": list(e["items"]), "augments": list(e.get("augments", []))}, "bis") for e in extra] + \
+        [({"items": list(i), "augments": list(a)}, "mix") for i in item_sets for a in aug_sets]
+    for b, how in tries:
+        k = key(b)
+        if k in seen or not all(x in pool for x in b["augments"]):
+            continue
+        seen.add(k)
+        cands.append((b, simulate(row["champion"], b["items"], b["augments"], trials, seed), how))
+    best = {}
+    for stat in PEAK_STATS:
+        i = peak[stat]["b"]
+        v, how, pick = stats[i][stat], peak[stat]["from"], None
+        for b, st, h in cands:
+            if st[stat] > v:
+                v, how, pick = st[stat], h, b
+        if pick is not None:
+            k = key(pick)
+            if k not in known:
+                known[k] = len(builds)
+                builds.append(pick)
+            i = known[k]
+        best[stat] = {"v": v, "b": i, "from": how}
+    return builds, peak, best
 
 
 def check(xs, ys, seed=1):
@@ -245,11 +286,14 @@ def main():
         sys.exit(3)
     best = {c["champion"]: c.get("build") for c in json.loads(a.best.read_text())["champions"]} if a.best.exists() else {}
     best = {k: b for k, b in best.items() if legal(b, items, pools.get(k, ()))}
+    bis = json.loads(BIS_FILE.read_text())["builds"] if BIS_FILE.exists() else {}
+    bis = {k: [b for b in v if legal(b, items, pools.get(k, ()))] for k, v in bis.items()}
 
     def both(c):
         row = run(c, by_id, aug_by_id, a.trials, a.seed)
         if row:
-            row["builds"], row["peak"] = peak_row(row, searched.get(c["id"]), best.get(c["id"]), a.trials, a.seed)
+            row["builds"], row["peak"], row["best"] = peak_row(row, searched.get(c["id"]), best.get(c["id"]), a.trials,
+                                                               a.seed, bis.get(c["id"], ()), pools.get(c["id"], ()))
             key = lambda b: (tuple(b["items"]), tuple(sorted(b["augments"])))
             idx = {key(b): i for i, b in enumerate(row["builds"])}
             row["searched"] = {k: idx[key(b)] for k, b in sorted(searched.get(c["id"], {}).items())}
@@ -278,7 +322,8 @@ def main():
     except (OSError, KeyError, IndexError):
         pass
     a.out.write_text(json.dumps({"scenario": "teamfight", "builds": "most_played", "peak": {"search": "quick", "rules": SEARCH_RULES,
-                                 "searched": sorted(SEARCH), "dps": "best-builds.json"}, "trials": a.trials, "seed": a.seed,
+                                 "searched": sorted(SEARCH), "dps": "best-builds.json"},
+                                 "best": {"mixes": True, "bis": sorted(k for k, v in bis.items() if v)}, "trials": a.trials, "seed": a.seed,
                                  "patch": patch, "checks": checks, "champions": rows}, separators=(",", ":")) + "\n")
     print(f"{len(rows)} champions -> {a.out}; damage vs real {checks['dps']['rho']} {checks['dps']['ci95']}, "
           f"taken {checks['damage_taken']['rho']}, mitigated {checks['damage_mitigated']['rho']}")

@@ -327,6 +327,13 @@ def test_leaderboards_cover_every_champion_with_their_real_build():
             assert 0 <= p["b"] < len(r["builds"]) and p["v"] >= r[k], (r["champion"], k)
             assert (p["from"] == "popular") == (p["b"] == 0), (r["champion"], k)
         assert all(0 <= i < len(r["builds"]) for i in r["searched"].values()), r["champion"]
+        # Best case (Nico 2026-12-10): the same pick over the searched builds' mixes and the research's best-in-slot
+        # builds too, so never below the peak.
+        assert set(r["best"]) == set(peak_stats), r["champion"]
+        for k in peak_stats:
+            b = r["best"][k]
+            assert 0 <= b["b"] < len(r["builds"]) and b["v"] >= r["peak"][k]["v"], (r["champion"], k)
+            assert b["from"] in ("popular", "search", "mix", "bis") or b["from"] in peak_stats, (r["champion"], k)
         for b in r["builds"]:
             assert 1 <= len(b["items"]) <= 6 and all(i in its for i in b["items"]) and len(b["augments"]) <= 4, r["champion"]
     assert sum(r["peak"]["dps"]["v"] > r["dps"] for r in rows) > len(rows) // 2
