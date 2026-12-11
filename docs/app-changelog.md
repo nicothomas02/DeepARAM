@@ -6,6 +6,7 @@ with the result. You can also ask Claude in the project to revert it.
 
 | Date | PR | Commit | What changed | Revert notes |
 |---|---|---|---|---|
+| 2026-12-11 | (see PR) | (see PR) | Engine 1.4.111: nicheIntent's second signal also counts an owned item from the niche style's later list, not only its core (Nico's Lux game switches to enchanter at 5 min instead of 11; 0 of 15,984 golden calls change). Same change in TS and C++. | Revert the commit. |
 | 2026-12-11 | (see PR) | (see PR) | Engine 1.4.110: item real leads weight last patch by drift (1 / (noise + age x 0.5^2)) instead of summing two patches' games, and an identical patch table counts once; median row moves 0.1 pts. Data only (item-real-lead.json, embedded in TS and C++). | Revert the commit. |
 | 2026-12-11 | (see PR) | (see PR) | Engine 1.4.109: converterBeats, a general converter check (Nico's card 2026-12-11): a held converter augment swaps in an item it makes strictly better than the one in the path (converter-beats.json, embedded in the WebAssembly). Today: Purist swaps Ionian Boots for Berserker's Greaves. No golden call changes. Same change in TS and C++. | Revert the commit. |
 | 2026-12-11 | (see PR) | (see PR) | Engine 1.4.108: enemy answers rebuilt from builds, not class (Nico 2026-12-11, 'no class generalizations'): enemy tanks and marksmen are judged by their items, and buyers are pooled by measured style (enemy-answers.json, embedded in the WebAssembly). 56 golden calls change, 34 of them paths. Same change in TS and C++. | Revert the commit. |
