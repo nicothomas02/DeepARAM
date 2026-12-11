@@ -81,12 +81,14 @@ def test_icathias_fall_lifts_the_immolate_limit(run_sim):
     assert _clash(run_sim, "Ornn", "hollow_radiance,bamis_cinder", "icathias_fall")  # Bami's isn't lifted
 
 
-def test_titans_resolve_levels_every_seven_stacks():
-    """kiwi.bin: Stacks_Max 7 per level, MaxLevel 2; wiki 'For every 7 stacks of Juggernauting'. Each stack carries
-    a seventh of a level's Adaptive Force (25-75 by level), so 14 stacks give the same top as before, sooner."""
+def test_titans_resolve_levels_every_few_stacks():
+    """kiwi.bin: Stacks_Max per level (7 until 26.23, 8 from 26.24), MaxLevel 2; wiki 'For every 7 stacks of
+    Juggernauting'. Each stack carries one level's share of that level's Adaptive Force (25-75 by level), so the full
+    stacks give the same top as before, sooner."""
     e = AUGS["titans_resolve"]["effects"]
-    assert e["stack_max"] == 14
-    assert e["stack_af_l1"] * 7 == pytest.approx(25, abs=0.01) and e["stack_af_l18"] * 7 == pytest.approx(75, abs=0.01)
+    per = e["stack_max"] / 2
+    assert per in (7, 8)
+    assert e["stack_af_l1"] * per == pytest.approx(25, abs=0.01) and e["stack_af_l18"] * per == pytest.approx(75, abs=0.01)
 
 
 def test_ethereal_weapon_reads_the_mayhem_cooldown_from_the_game_files():
