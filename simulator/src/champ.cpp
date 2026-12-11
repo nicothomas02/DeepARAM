@@ -2689,6 +2689,9 @@ private:
                 // Its own untargetability or stealth, used on its cast as you would (not the held or conditional ones).
                 const bool selfVeil = a.veil.on() && !a.veil.onHit && a.veil.use == Veil::Use::Cast && !a.veil.during && !a.veil.zone;
                 if (a.hits.empty() && !hard && !selfVeil) continue;
+                // A once-a-fight opener (Quinn's Behind Enemy Lines, ability `once`) isn't part of its rotation: the
+                // enemy's ability share is spread over what it casts on cooldown.
+                if (a.once) continue;
                 EnemyCast c;
                 c.slot = a.slot;
                 c.cooldown = std::max(rules_.minCooldown, a.cooldown * 100.0 / (100.0 + haste));
