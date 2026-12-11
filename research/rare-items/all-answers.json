@@ -1,0 +1,669 @@
+{
+"champions": {
+"aatrox": [
+[
+3036,
+"Vs high health",
+3065
+],
+[
+3156,
+"Vs magic damage",
+3065
+]
+],
+"ahri": [
+[
+6653,
+"Vs high health",
+4646
+]
+],
+"akshan": [
+[
+3143,
+"Vs auto attacks",
+3036
+]
+],
+"alistar": [
+[
+3143,
+"Vs auto attacks",
+6665
+]
+],
+"ambessa": [
+[
+3036,
+"Vs high health",
+3071
+],
+[
+3156,
+"Vs magic damage",
+6333
+]
+],
+"aphelios": [
+[
+2504,
+"Vs magic damage",
+3085
+],
+[
+3143,
+"Vs auto attacks",
+3036
+]
+],
+"ashe": [
+[
+3091,
+"Vs magic damage",
+4628
+],
+[
+3143,
+"Vs auto attacks",
+4628
+]
+],
+"azir": [
+[
+2504,
+"Vs magic damage",
+3116
+]
+],
+"braum": [
+[
+3143,
+"Vs auto attacks",
+2504
+]
+],
+"briar": [
+[
+3036,
+"Vs high health",
+2517
+]
+],
+"caitlyn": [
+[
+3143,
+"Vs auto attacks",
+3094
+],
+[
+3153,
+"Vs high health",
+3094
+]
+],
+"chogath": [
+[
+3143,
+"Vs auto attacks",
+2504
+],
+[
+4401,
+"Vs magic damage",
+2504
+]
+],
+"corki": [
+[
+2504,
+"Vs magic damage",
+3031
+],
+[
+3143,
+"Vs auto attacks",
+3031
+]
+],
+"drmundo": [
+[
+4401,
+"Vs magic damage",
+6665
+]
+],
+"evelynn": [
+[
+3102,
+"Vs magic damage",
+4645
+]
+],
+"fiddlesticks": [
+[
+3135,
+"Vs high health",
+3089
+]
+],
+"fiora": [
+[
+3153,
+"Vs high health",
+3065
+]
+],
+"fizz": [
+[
+3102,
+"Vs magic damage",
+3089
+]
+],
+"galio": [
+[
+4401,
+"Vs magic damage",
+6665
+]
+],
+"gnar": [
+[
+4401,
+"Vs magic damage",
+3091
+]
+],
+"hecarim": [
+[
+3156,
+"Vs magic damage",
+3065
+]
+],
+"hwei": [
+[
+3102,
+"Vs magic damage",
+3135
+]
+],
+"illaoi": [
+[
+3036,
+"Vs high health",
+6665
+],
+[
+3071,
+"Vs high health",
+6665
+],
+[
+4401,
+"Vs magic damage",
+6665
+]
+],
+"jinx": [
+[
+3143,
+"Vs auto attacks",
+3036
+],
+[
+3153,
+"Vs high health",
+3036
+]
+],
+"kaisa": [
+[
+3102,
+"Vs magic damage",
+4628
+]
+],
+"kalista": [
+[
+2504,
+"Vs magic damage",
+3085
+],
+[
+3143,
+"Vs auto attacks",
+3085
+]
+],
+"kayle": [
+[
+2504,
+"Vs magic damage",
+3124
+],
+[
+3102,
+"Vs magic damage",
+4645
+]
+],
+"khazix": [
+[
+3156,
+"Vs magic damage",
+6694
+]
+],
+"kindred": [
+[
+2504,
+"Vs magic damage",
+3085
+],
+[
+3143,
+"Vs auto attacks",
+3036
+]
+],
+"kogmaw": [
+[
+3102,
+"Vs magic damage",
+3302
+]
+],
+"leblanc": [
+[
+3102,
+"Vs magic damage",
+3135
+]
+],
+"leona": [
+[
+3143,
+"Vs auto attacks",
+6665
+],
+[
+4401,
+"Vs magic damage",
+6665
+]
+],
+"lissandra": [
+[
+6653,
+"Vs high health",
+3135
+]
+],
+"lux": [
+[
+6653,
+"Vs high health",
+3157
+]
+],
+"malphite": [
+[
+3143,
+"Vs auto attacks",
+3135
+]
+],
+"maokai": [
+[
+4401,
+"Vs magic damage",
+6665
+]
+],
+"missfortune": [
+[
+3102,
+"Vs magic damage",
+3135
+]
+],
+"nasus": [
+[
+3036,
+"Vs high health",
+6665
+]
+],
+"nautilus": [
+[
+4401,
+"Vs magic damage",
+6665
+]
+],
+"nocturne": [
+[
+3153,
+"Vs high health",
+6676
+]
+],
+"nunu": [
+[
+3143,
+"Vs auto attacks",
+3089
+],
+[
+4401,
+"Vs magic damage",
+3089
+]
+],
+"olaf": [
+[
+3036,
+"Vs high health",
+3065
+],
+[
+3153,
+"Vs high health",
+3065
+],
+[
+4401,
+"Vs magic damage",
+3065
+]
+],
+"orianna": [
+[
+6653,
+"Vs high health",
+3157
+]
+],
+"ornn": [
+[
+4401,
+"Vs magic damage",
+2502
+]
+],
+"pantheon": [
+[
+3036,
+"Vs high health",
+3071
+]
+],
+"qiyana": [
+[
+3156,
+"Vs magic damage",
+6694
+]
+],
+"quinn": [
+[
+2504,
+"Vs magic damage",
+3094
+],
+[
+3091,
+"Vs magic damage",
+3094
+],
+[
+3143,
+"Vs auto attacks",
+3094
+]
+],
+"rammus": [
+[
+3143,
+"Vs auto attacks",
+6665
+],
+[
+4401,
+"Vs magic damage",
+6665
+]
+],
+"reksai": [
+[
+3036,
+"Vs high health",
+3075
+]
+],
+"rell": [
+[
+3143,
+"Vs auto attacks",
+6665
+]
+],
+"renekton": [
+[
+3153,
+"Vs high health",
+6610
+]
+],
+"riven": [
+[
+3036,
+"Vs high health",
+3071
+]
+],
+"samira": [
+[
+3065,
+"Vs magic damage",
+3036
+]
+],
+"sejuani": [
+[
+4401,
+"Vs magic damage",
+3075
+]
+],
+"shen": [
+[
+4401,
+"Vs magic damage",
+3075
+]
+],
+"sivir": [
+[
+2504,
+"Vs magic damage",
+6676
+]
+],
+"skarner": [
+[
+4401,
+"Vs magic damage",
+6665
+]
+],
+"smolder": [
+[
+2504,
+"Vs magic damage",
+3094
+],
+[
+3143,
+"Vs auto attacks",
+3094
+],
+[
+3153,
+"Vs high health",
+3094
+],
+[
+3156,
+"Vs magic damage",
+3036
+]
+],
+"swain": [
+[
+4401,
+"Vs magic damage",
+3065
+]
+],
+"teemo": [
+[
+3102,
+"Vs magic damage",
+3135
+]
+],
+"thresh": [
+[
+4401,
+"Vs magic damage",
+6665
+]
+],
+"tristana": [
+[
+2504,
+"Vs magic damage",
+6675
+],
+[
+3143,
+"Vs auto attacks",
+3036
+]
+],
+"trundle": [
+[
+3036,
+"Vs high health",
+3065
+],
+[
+3091,
+"Vs magic damage",
+3065
+],
+[
+4401,
+"Vs magic damage",
+3065
+]
+],
+"twitch": [
+[
+3091,
+"Vs magic damage",
+3031
+],
+[
+3153,
+"Vs high health",
+3031
+]
+],
+"vayne": [
+[
+2504,
+"Vs magic damage",
+3091
+],
+[
+3065,
+"Vs magic damage",
+3091
+],
+[
+3143,
+"Vs auto attacks",
+6665
+],
+[
+4401,
+"Vs magic damage",
+6665
+]
+],
+"vi": [
+[
+3153,
+"Vs high health",
+3031
+]
+],
+"vladimir": [
+[
+6653,
+"Vs high health",
+3084
+]
+],
+"xayah": [
+[
+2504,
+"Vs magic damage",
+6675
+],
+[
+3156,
+"Vs magic damage",
+3036
+]
+],
+"yunara": [
+[
+2504,
+"Vs magic damage",
+3036
+],
+[
+3143,
+"Vs auto attacks",
+3036
+],
+[
+3153,
+"Vs high health",
+3036
+]
+],
+"zeri": [
+[
+2504,
+"Vs magic damage",
+3036
+],
+[
+3143,
+"Vs auto attacks",
+3036
+],
+[
+3153,
+"Vs high health",
+3036
+]
+]
+}
+}

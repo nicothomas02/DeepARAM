@@ -44,7 +44,9 @@ var DeepEngine = (() => {
     CRIT_AUGMENTS: () => CRIT_AUGMENTS,
     CRIT_CONVERTERS: () => CRIT_CONVERTERS,
     CRIT_OVERCAP: () => CRIT_OVERCAP,
+    DATA_VETO_MARGIN: () => DATA_VETO_MARGIN,
     DISABLES: () => DISABLES,
+    DUO_COVER_LIKELY: () => DUO_COVER_LIKELY,
     EMPOWERS: () => EMPOWERS,
     ENGINE_VERSION: () => ENGINE_VERSION,
     FDR_Z_BUILD: () => FDR_Z_BUILD,
@@ -118,6 +120,7 @@ var DeepEngine = (() => {
     WEAPON_OF_DESTINY: () => WEAPON_OF_DESTINY,
     allyAntiHeal: () => allyAntiHeal,
     allyFit: () => allyFit,
+    attackerCount: () => attackerCount,
     augmentConflict: () => augmentConflict,
     augmentItemWhy: () => augmentItemWhy,
     bhBar: () => bhBar,
@@ -125,22 +128,28 @@ var DeepEngine = (() => {
     breakpoints: () => breakpoints,
     buyNow: () => buyNow,
     cardBuyOrder: () => cardBuyOrder,
+    ccCount: () => ccCount,
     classBuild: () => classBuild,
     consumablePick: () => consumablePick,
     converterFlipOk: () => converterFlipOk,
+    dataVeto: () => dataVeto,
     deadKinds: () => deadKinds,
+    defensiveBuild: () => defensiveBuild,
     destinyContext: () => destinyContext,
     destinyFor: () => destinyFor,
     elixirValues: () => elixirValues,
+    enemyAnswers: () => enemyAnswers,
     enemyMagic: () => enemyMagic,
     enemyStats: () => enemyStats,
     fillStart: () => fillStart,
     firstBuyOrder: () => firstBuyOrder,
+    frontCount: () => frontCount,
     headlinerKey: () => headlinerKey,
     healerCount: () => healerCount,
     heldForm: () => heldForm,
     itemId: () => itemId,
     itemRules: () => itemRules,
+    itemScore: () => itemScore,
     keyIn: () => keyIn,
     lateBuyOrder: () => lateBuyOrder,
     laterPicks: () => laterPicks,
@@ -164,11 +173,15 @@ var DeepEngine = (() => {
     picksLeft: () => picksLeft,
     plan: () => plan,
     rankAugments: () => rankAugments,
+    realClearlyBetter: () => realClearlyBetter,
     regularLeft: () => regularLeft,
     rerollAdvice: () => rerollAdvice,
     rerolledBetween: () => rerolledBetween,
+    rolePair: () => rolePair,
     rushBars: () => rushBars,
+    scoreBeats: () => scoreBeats,
     shieldAugment: () => shieldAugment,
+    shieldCount: () => shieldCount,
     shiftOf: () => shiftOf,
     shiftTableFor: () => shiftTableFor,
     simGainBar: () => simGainBar,
@@ -30013,36 +30026,36 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
     champions: {
       aatrox: {
         "3033": [
-          150,
+          70,
           30,
+          60,
           30,
-          50,
           30,
           50
         ],
         "3036": [
-          120,
+          60,
           30,
           30,
-          30,
+          20,
           20,
           20
         ],
         "3071": [
-          40,
-          30,
-          80,
-          40,
-          30,
-          100
-        ],
-        "6694": [
-          50,
-          30,
           60,
+          20,
           40,
+          30,
           30,
           70
+        ],
+        "6694": [
+          70,
+          30,
+          40,
+          30,
+          30,
+          50
         ]
       },
       ahri: {
@@ -30052,51 +30065,83 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           90,
           50,
           50,
-          50
+          70
+        ],
+        "3137": [
+          null,
+          100,
+          null,
+          20,
+          50,
+          60
+        ],
+        "8010": [
+          null,
+          null,
+          null,
+          100,
+          60,
+          90
+        ]
+      },
+      akali: {
+        "3036": [
+          null,
+          null,
+          null,
+          90,
+          20,
+          20
+        ],
+        "3135": [
+          60,
+          70,
+          50,
+          50,
+          50,
+          70
         ],
         "3137": [
           null,
           90,
-          null,
+          70,
           20,
-          50,
-          20
-        ]
-      },
-      akali: {
-        "3135": [
-          70,
-          70,
-          50,
-          50,
-          50,
+          20,
           60
         ],
-        "3137": [
+        "8010": [
           null,
-          110,
-          100,
+          140,
+          180,
           70,
           50,
-          60
+          140
         ]
       },
       akshan: {
         "3033": [
           90,
-          170,
+          220,
           null,
           null,
           null,
           null
         ],
         "3302": [
-          40,
-          130,
+          30,
+          100,
           null,
-          40,
-          90,
-          20
+          null,
+          null,
+          null
+        ],
+        "6694": [
+          110,
+          230,
+          null,
+          null,
+          null,
+          null
         ]
       },
       alistar: {
@@ -30112,8 +30157,16 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          50,
+          60,
           20,
+          20
+        ],
+        "8010": [
+          null,
+          null,
+          null,
+          90,
+          60,
           20
         ]
       },
@@ -30138,8 +30191,8 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           50,
           30,
           30,
+          50,
           40,
-          30,
           20
         ],
         "6694": [
@@ -30154,34 +30207,34 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       amumu: {
         "3135": [
           null,
-          null,
-          null,
-          20,
           70,
-          60
+          70,
+          50,
+          50,
+          50
         ],
         "3137": [
           null,
-          null,
-          null,
+          90,
+          100,
+          60,
           20,
-          80,
-          70
+          40
         ],
         "8010": [
           null,
-          null,
-          null,
-          30,
-          110,
-          80
+          130,
+          160,
+          120,
+          70,
+          50
         ]
       },
       anivia: {
         "3135": [
           null,
-          90,
-          20,
+          120,
+          30,
           30,
           60,
           20
@@ -30199,7 +30252,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           20,
           20,
-          120,
+          130,
           20
         ]
       },
@@ -30207,32 +30260,48 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         "3135": [
           null,
           30,
-          20,
-          80,
+          90,
+          70,
           60,
-          60
+          70
         ],
         "3137": [
           null,
           20,
+          80,
+          60,
           20,
-          20,
-          50,
-          20
+          60
         ],
         "8010": [
           null,
-          40,
+          50,
+          130,
+          130,
           20,
-          110,
-          100,
-          20
+          70
         ]
       },
       aphelios: {
         "3033": [
           100,
           190,
+          null,
+          null,
+          null,
+          null
+        ],
+        "3302": [
+          80,
+          170,
+          null,
+          null,
+          null,
+          null
+        ],
+        "6694": [
+          70,
+          50,
           null,
           null,
           null,
@@ -30256,21 +30325,29 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           30,
           20
         ],
-        "3135": [
+        "3071": [
           null,
+          null,
+          null,
+          140,
+          null,
+          60
+        ],
+        "3135": [
           60,
+          null,
           150,
           60,
           50,
-          130
+          150
         ],
         "3137": [
+          140,
           null,
-          120,
           null,
           80,
           50,
-          190
+          240
         ],
         "3302": [
           null,
@@ -30299,33 +30376,33 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       aurelionsol: {
         "3135": [
-          90,
+          110,
           20,
-          20,
+          30,
           20,
           70,
           70
         ],
         "3137": [
           null,
-          50,
           20,
+          80,
           20,
           110,
-          180
+          170
         ],
         "8010": [
           null,
-          80,
           20,
+          110,
           20,
-          150,
+          130,
           null
         ]
       },
       aurora: {
         "3135": [
-          180,
+          170,
           70,
           60,
           50,
@@ -30338,23 +30415,31 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           60,
           50,
           50,
+          20
+        ],
+        "8010": [
+          null,
+          240,
+          null,
+          90,
+          60,
           20
         ]
       },
       azir: {
         "3135": [
+          80,
           70,
-          20,
           70,
-          60,
+          40,
           20,
           30
         ],
         "3137": [
-          210,
-          30,
-          120,
-          80,
+          240,
+          150,
+          110,
+          40,
           20,
           20
         ],
@@ -30363,92 +30448,156 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           20,
+          20,
+          20
+        ],
+        "8010": [
+          null,
+          200,
+          190,
+          40,
           20,
           20
         ]
       },
       bard: {
-        "3135": [
-          110,
-          80,
-          210,
-          110,
-          70,
-          50
-        ],
-        "3302": [
-          null,
-          null,
-          null,
-          20,
-          40,
-          20
-        ]
-      },
-      belveth: {
         "3033": [
           null,
           null,
-          50,
           null,
           null,
-          null
+          null,
+          40
         ],
         "3036": [
           null,
           null,
+          null,
+          null,
+          70,
+          20
+        ],
+        "3135": [
+          110,
+          80,
+          100,
+          170,
+          70,
+          50
+        ],
+        "3137": [
+          null,
+          160,
+          50,
+          130,
+          70,
+          20
+        ],
+        "3302": [
+          null,
+          null,
+          null,
           20,
           20,
+          20
+        ]
+      },
+      belveth: {
+        "3036": [
+          null,
+          20,
+          20,
+          null,
+          null,
+          null
+        ],
+        "3071": [
+          null,
+          20,
+          null,
+          null,
+          null,
+          null
+        ],
+        "3135": [
+          null,
+          null,
+          null,
+          null,
+          80,
+          null
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          90,
           20,
           null
         ],
         "3302": [
-          90,
+          null,
           20,
-          60,
-          80,
+          20,
+          null,
           null,
           null
         ]
       },
       blitzcrank: {
+        "3036": [
+          null,
+          null,
+          null,
+          null,
+          30,
+          20
+        ],
         "3135": [
           null,
-          null,
-          null,
-          null,
+          70,
           90,
-          80
+          60,
+          120,
+          40
         ],
         "3137": [
           null,
+          20,
+          20,
+          20,
+          40,
+          40
+        ],
+        "8010": [
           null,
+          20,
+          20,
+          20,
           null,
-          null,
-          80,
-          110
+          null
         ]
       },
       brand: {
         "3135": [
+          null,
+          30,
           20,
-          180,
-          20,
-          60,
+          70,
           50,
           50
         ],
         "3137": [
-          20,
           null,
+          20,
           20,
           20,
           40,
           30
         ],
         "8010": [
-          20,
           null,
+          20,
           20,
           50,
           40,
@@ -30457,82 +30606,122 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       briar: {
         "3033": [
-          130,
+          160,
           90,
+          30,
+          70,
           120,
-          40,
-          60,
-          90
-        ],
-        "3036": [
-          100,
-          60,
-          80,
-          20,
-          40,
           50
         ],
-        "3071": [
+        "3036": [
+          120,
+          60,
+          30,
           20,
-          20,
-          90,
           50,
+          40
+        ],
+        "3071": [
+          60,
+          30,
+          70,
+          110,
+          210,
+          100
+        ],
+        "3302": [
+          50,
+          40,
+          30,
+          60,
+          90,
+          90
+        ],
+        "6694": [
+          80,
+          40,
+          40,
           100,
+          90,
           80
         ]
       },
       caitlyn: {
         "3033": [
-          null,
-          210,
+          90,
+          170,
           null,
           null,
           null,
           null
         ],
         "3302": [
-          130,
-          120,
-          null,
+          30,
           90,
-          20,
-          20
+          null,
+          null,
+          null,
+          null
         ],
         "6694": [
+          100,
+          180,
           null,
-          220,
           null,
-          130,
-          110,
-          60
+          null,
+          null
         ]
       },
       camille: {
         "3033": [
-          240,
-          90,
-          20,
+          80,
           20,
           50,
-          20
+          40,
+          20,
+          30
         ],
         "3036": [
-          150,
-          60,
+          70,
+          20,
           20,
           20,
           20,
           20
+        ],
+        "3071": [
+          160,
+          30,
+          50,
+          60,
+          40,
+          90
+        ],
+        "6694": [
+          90,
+          30,
+          40,
+          50,
+          20,
+          90
         ]
       },
       cassiopeia: {
         "3135": [
           null,
-          90,
+          120,
           20,
           20,
           70,
           40
+        ],
+        "3137": [
+          null,
+          null,
+          20,
+          20,
+          60,
+          30
         ],
         "8010": [
           null,
@@ -30540,7 +30729,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           20,
           130,
-          50
+          70
         ]
       },
       chogath: {
@@ -30548,9 +30737,9 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          50,
+          80,
           70,
-          110
+          130
         ],
         "3137": [
           null,
@@ -30558,90 +30747,146 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           20,
           50,
-          80
-        ]
-      },
-      corki: {
-        "6694": [
-          160,
-          140,
-          20,
-          180,
-          60,
-          50
-        ]
-      },
-      darius: {
-        "3033": [
+          90
+        ],
+        "8010": [
           null,
           null,
           null,
           40,
+          60,
+          160
+        ]
+      },
+      corki: {
+        "3071": [
+          null,
+          180,
+          20,
+          null,
+          null,
+          null
+        ],
+        "3135": [
+          null,
+          null,
+          null,
+          20,
+          null,
+          null
+        ],
+        "3302": [
+          20,
           110,
+          20,
+          null,
+          null,
+          null
+        ],
+        "6694": [
+          160,
+          120,
+          20,
+          null,
+          null,
+          null
+        ]
+      },
+      darius: {
+        "3033": [
+          160,
+          110,
+          180,
+          50,
+          70,
           60
         ],
         "3036": [
-          null,
-          null,
-          null,
+          130,
+          80,
+          90,
           20,
-          30,
+          50,
           20
         ],
         "3071": [
-          null,
-          null,
-          null,
-          20,
+          200,
+          100,
+          170,
+          60,
+          90,
+          70
+        ],
+        "6694": [
+          140,
+          70,
           120,
+          60,
+          70,
           70
         ]
       },
       diana: {
         "3135": [
-          null,
-          null,
           50,
+          60,
           70,
           60,
+          70,
           50
         ],
         "3137": [
-          null,
-          null,
-          90,
-          90,
           100,
-          60
+          100,
+          50,
+          50,
+          130,
+          50
+        ],
+        "3302": [
+          null,
+          null,
+          null,
+          20,
+          20,
+          20
+        ],
+        "8010": [
+          170,
+          160,
+          60,
+          60,
+          null,
+          50
         ]
       },
       draven: {
         "3033": [
           110,
-          70,
-          120,
-          40,
-          20,
-          60
-        ],
-        "3036": [
-          90,
-          60,
-          60,
-          20,
-          20,
-          20
+          null,
+          null,
+          null,
+          null,
+          null
         ],
         "6694": [
-          90,
           80,
-          120,
-          40,
-          60,
-          60
+          180,
+          null,
+          null,
+          null,
+          null
         ]
       },
       drmundo: {
+        "3033": [
+          null,
+          null,
+          null,
+          20,
+          230,
+          20
+        ],
         "3036": [
           null,
           null,
@@ -30656,10 +30901,26 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           50,
           null,
-          60
+          20
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          20,
+          80,
+          20
         ]
       },
       ekko: {
+        "3036": [
+          null,
+          null,
+          null,
+          null,
+          20,
+          30
+        ],
         "3135": [
           20,
           70,
@@ -30669,29 +30930,37 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           50
         ],
         "3137": [
-          60,
+          90,
           120,
           90,
+          20,
           50,
-          50,
+          20
+        ],
+        "8010": [
+          null,
+          null,
+          160,
+          70,
+          60,
           20
         ]
       },
       elise: {
         "3135": [
-          null,
-          70,
-          200,
-          70,
           50,
-          60
+          60,
+          60,
+          50,
+          80,
+          50
         ],
         "3137": [
           null,
-          40,
-          null,
-          50,
-          50,
+          100,
+          120,
+          60,
+          90,
           50
         ]
       },
@@ -30700,90 +30969,122 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           80,
           80,
           100,
-          60,
+          50,
           70,
-          70
+          60
+        ],
+        "3137": [
+          180,
+          160,
+          null,
+          20,
+          60,
+          50
         ]
       },
       ezreal: {
         "3033": [
-          40,
-          20,
-          20,
           60,
+          20,
           30,
-          120
+          100,
+          60,
+          null
         ],
         "3036": [
+          50,
+          20,
+          20,
           30,
           20,
-          20,
-          20,
-          20,
-          30
+          null
+        ],
+        "3071": [
+          180,
+          40,
+          40,
+          140,
+          110,
+          null
         ],
         "3135": [
           null,
           null,
           null,
-          90,
-          60,
+          null,
+          70,
           60
         ],
         "3137": [
           null,
           null,
           null,
+          null,
+          60,
+          30
+        ],
+        "3302": [
+          20,
+          20,
+          20,
           50,
-          50,
-          50
+          60,
+          null
         ],
         "6694": [
-          60,
-          30,
-          20,
           80,
-          50,
+          40,
+          30,
+          110,
+          90,
+          null
+        ],
+        "8010": [
+          null,
+          null,
+          null,
+          null,
+          110,
           140
         ]
       },
       fiddlesticks: {
         "3135": [
-          30,
           20,
-          60,
-          60,
           30,
-          20
+          70,
+          50,
+          30,
+          80
         ],
         "3137": [
-          60,
+          50,
           20,
-          70,
-          40,
           20,
-          20
+          30,
+          20,
+          50
         ],
         "8010": [
-          null,
-          20,
+          160,
+          30,
           90,
-          90,
+          40,
           20,
-          20
+          70
         ]
       },
       fiora: {
         "3033": [
-          null,
+          120,
           20,
-          20,
+          30,
           60,
           20,
           40
         ],
         "3036": [
-          null,
+          90,
           20,
           20,
           20,
@@ -30792,28 +31093,68 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         ],
         "3071": [
           null,
-          50,
-          50,
-          230,
+          60,
+          80,
+          null,
+          20,
+          80
+        ],
+        "3302": [
+          20,
+          20,
+          20,
+          30,
+          20,
+          40
+        ],
+        "6694": [
+          240,
+          30,
+          70,
+          120,
           20,
           70
         ]
       },
       fizz: {
+        "3036": [
+          null,
+          null,
+          null,
+          null,
+          20,
+          20
+        ],
         "3135": [
           20,
           70,
-          80,
+          70,
           40,
           50,
           50
         ],
         "3137": [
-          50,
-          180,
-          210,
+          60,
+          230,
+          140,
           40,
           20,
+          20
+        ],
+        "3302": [
+          null,
+          null,
+          null,
+          20,
+          20,
+          20
+        ],
+        "8010": [
+          180,
+          null,
+          null,
+          40,
+          60,
           20
         ]
       },
@@ -30833,19 +31174,27 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           40,
           40
+        ],
+        "8010": [
+          null,
+          null,
+          null,
+          null,
+          60,
+          80
         ]
       },
       gangplank: {
         "3033": [
           null,
           70,
-          220,
+          210,
           50,
           20,
-          20
+          60
         ],
         "3036": [
-          210,
+          null,
           50,
           90,
           20,
@@ -30857,7 +31206,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          60,
+          50,
           null
         ],
         "3137": [
@@ -30870,10 +31219,18 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         ],
         "6694": [
           null,
-          110,
-          null,
+          90,
+          240,
           80,
-          60,
+          20,
+          60
+        ],
+        "8010": [
+          null,
+          null,
+          null,
+          null,
+          20,
           20
         ]
       },
@@ -30884,7 +31241,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           80,
           20,
-          20
+          40
         ],
         "3036": [
           null,
@@ -30897,10 +31254,18 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         "3071": [
           null,
           20,
-          160,
-          80,
+          180,
+          90,
           20,
-          90
+          70
+        ],
+        "3302": [
+          null,
+          20,
+          150,
+          90,
+          20,
+          30
         ],
         "6694": [
           null,
@@ -30908,32 +31273,48 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           130,
           80,
           20,
-          20
+          50
         ]
       },
       gnar: {
+        "3033": [
+          null,
+          null,
+          null,
+          40,
+          210,
+          20
+        ],
         "3036": [
           null,
           null,
           null,
           20,
-          50,
+          40,
           20
         ],
         "3071": [
           null,
           null,
           null,
+          90,
           null,
-          null,
-          30
+          20
         ],
         "3135": [
           null,
           null,
           null,
           null,
-          80,
+          90,
+          null
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          null,
+          100,
           null
         ],
         "3302": [
@@ -30941,13 +31322,13 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           20,
-          70,
+          120,
           20
         ]
       },
       gragas: {
         "3135": [
-          200,
+          170,
           70,
           50,
           50,
@@ -30960,6 +31341,14 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           40,
           20,
           60,
+          50
+        ],
+        "8010": [
+          null,
+          130,
+          130,
+          60,
+          140,
           50
         ]
       },
@@ -30976,41 +31365,57 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           100,
           110,
           null,
-          20,
-          60,
-          110
+          null,
+          null,
+          null
         ]
       },
       gwen: {
         "3135": [
-          80,
-          null,
+          130,
           90,
+          110,
           30,
-          140,
+          null,
+          20
+        ],
+        "3137": [
+          null,
+          120,
+          null,
+          40,
+          null,
+          20
+        ],
+        "3302": [
+          null,
+          null,
+          null,
+          20,
+          20,
           20
         ],
         "8010": [
           null,
           null,
           null,
-          80,
+          90,
           null,
-          40
+          30
         ]
       },
       hecarim: {
         "3033": [
           20,
           null,
-          40,
+          30,
           20,
           50,
           80
         ],
         "3036": [
           20,
-          170,
+          230,
           20,
           20,
           20,
@@ -31021,8 +31426,16 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           40,
           20,
-          80,
+          70,
           30
+        ],
+        "3302": [
+          20,
+          140,
+          40,
+          20,
+          20,
+          20
         ],
         "6694": [
           20,
@@ -31035,27 +31448,27 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       heimerdinger: {
         "3135": [
-          210,
-          40,
-          60,
-          20,
+          220,
           50,
-          20
+          20,
+          60,
+          60,
+          30
         ],
         "3137": [
           null,
           20,
           20,
+          30,
           20,
-          40,
           20
         ],
         "8010": [
           null,
-          40,
-          80,
-          20,
           60,
+          20,
+          120,
+          90,
           20
         ]
       },
@@ -31063,7 +31476,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         "3135": [
           null,
           30,
-          30,
+          40,
           60,
           50,
           40
@@ -31081,11 +31494,19 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           20,
           60,
-          40,
+          50,
           40
         ]
       },
       illaoi: {
+        "3033": [
+          null,
+          null,
+          null,
+          20,
+          140,
+          60
+        ],
         "3036": [
           null,
           null,
@@ -31101,20 +31522,28 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           60,
           60
+        ],
+        "6694": [
+          null,
+          null,
+          null,
+          20,
+          80,
+          70
         ]
       },
       irelia: {
         "3033": [
-          110,
-          110,
+          220,
+          20,
           20,
           20,
           20,
           20
         ],
         "3036": [
-          90,
-          50,
+          110,
+          20,
           20,
           20,
           20,
@@ -31122,18 +31551,26 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         ],
         "3071": [
           null,
-          150,
           20,
           30,
-          20,
-          20
+          40,
+          90,
+          40
         ],
         "3135": [
           null,
           null,
           null,
-          100,
+          110,
           80,
+          40
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          90,
+          130,
           30
         ],
         "3302": [
@@ -31143,6 +31580,32 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           20,
           20
+        ],
+        "6694": [
+          180,
+          30,
+          20,
+          20,
+          60,
+          40
+        ]
+      },
+      ivern: {
+        "3135": [
+          null,
+          null,
+          null,
+          20,
+          20,
+          70
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          20,
+          20,
+          150
         ]
       },
       janna: {
@@ -31150,30 +31613,30 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          90,
-          60,
+          80,
+          70,
           60
         ],
         "3137": [
           null,
           null,
           null,
-          90,
-          70,
-          50
+          120,
+          80,
+          60
         ]
       },
       jarvaniv: {
         "3033": [
-          50,
           80,
+          70,
           20,
           70,
           90,
           20
         ],
         "3036": [
-          40,
+          70,
           20,
           20,
           20,
@@ -31181,20 +31644,78 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20
         ],
         "3071": [
-          180,
-          130,
+          210,
+          120,
           50,
-          150,
-          null,
+          160,
+          250,
           80
         ],
         "3135": [
           null,
           null,
           null,
-          null,
+          20,
           70,
-          80
+          70
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          20,
+          20,
+          20
+        ],
+        "6694": [
+          110,
+          80,
+          50,
+          100,
+          110,
+          70
+        ],
+        "8010": [
+          null,
+          null,
+          null,
+          null,
+          90,
+          220
+        ]
+      },
+      jax: {
+        "3033": [
+          null,
+          null,
+          20,
+          null,
+          null,
+          null
+        ],
+        "3036": [
+          null,
+          null,
+          20,
+          null,
+          null,
+          null
+        ],
+        "3071": [
+          null,
+          null,
+          20,
+          null,
+          null,
+          null
+        ],
+        "3135": [
+          30,
+          null,
+          null,
+          null,
+          20,
+          null
         ],
         "3137": [
           null,
@@ -31204,73 +31725,47 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           50
         ],
-        "6694": [
-          90,
-          80,
-          50,
-          90,
-          130,
-          70
-        ]
-      },
-      jax: {
-        "3033": [
-          220,
-          null,
-          20,
-          60,
-          20,
-          20
-        ],
-        "3036": [
-          150,
-          null,
-          20,
-          40,
-          20,
-          20
-        ],
-        "3135": [
-          null,
-          null,
-          null,
-          20,
-          null,
-          20
-        ],
         "3302": [
+          null,
+          50,
           20,
           null,
-          20,
-          110,
-          20,
-          20
+          null,
+          null
         ]
       },
       jayce: {
         "3033": [
-          210,
-          40,
+          80,
           20,
-          90,
+          50,
+          60,
           20,
-          110
+          80
         ],
         "3036": [
-          140,
-          30,
+          70,
           20,
+          40,
           20,
           20,
           70
         ],
         "3071": [
-          60,
-          30,
-          20,
-          200,
+          160,
           100,
-          null
+          90,
+          100,
+          20,
+          100
+        ],
+        "6694": [
+          100,
+          80,
+          70,
+          70,
+          60,
+          90
         ]
       },
       jhin: {
@@ -31284,11 +31779,11 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         ],
         "6694": [
           60,
-          90,
+          80,
           null,
-          20,
-          110,
-          60
+          null,
+          null,
+          null
         ]
       },
       jinx: {
@@ -31296,7 +31791,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           100,
           20,
           null,
-          180,
+          170,
           70,
           30
         ],
@@ -31304,15 +31799,23 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           80,
           20,
           120,
-          70,
+          60,
           20,
           20
+        ],
+        "3071": [
+          null,
+          20,
+          null,
+          null,
+          70,
+          30
         ],
         "3302": [
           30,
           20,
           180,
-          200,
+          190,
           30,
           20
         ],
@@ -31320,7 +31823,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           130,
           20,
           190,
-          190,
+          180,
           50,
           20
         ]
@@ -31331,31 +31834,31 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           140,
-          30,
-          100
+          80,
+          null
         ],
         "3036": [
           null,
           null,
           null,
-          20,
+          140,
           20,
           20
         ],
         "3135": [
           null,
-          20,
-          90,
-          120,
-          40,
+          80,
+          80,
+          100,
+          60,
           null
         ],
         "3137": [
           null,
-          20,
-          200,
-          160,
-          40,
+          80,
+          80,
+          90,
+          60,
           null
         ],
         "3302": [
@@ -31365,47 +31868,71 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           20,
           20
+        ],
+        "8010": [
+          null,
+          180,
+          90,
+          110,
+          50,
+          null
         ]
       },
       kalista: {
         "3033": [
+          100,
           null,
-          90,
           null,
-          120,
-          20,
-          20
+          null,
+          null,
+          null
         ],
         "3036": [
+          70,
           null,
-          50,
           null,
-          40,
-          20,
-          20
+          null,
+          null,
+          null
+        ],
+        "6694": [
+          90,
+          30,
+          null,
+          null,
+          null,
+          null
         ]
       },
       karma: {
         "3135": [
-          110,
+          null,
+          null,
+          null,
+          150,
           70,
-          50,
-          60,
-          50,
           60
         ],
         "3137": [
           null,
-          80,
+          null,
+          null,
+          100,
           70,
-          80,
-          20,
-          50
+          60
+        ],
+        "8010": [
+          null,
+          null,
+          null,
+          null,
+          130,
+          150
         ]
       },
       karthus: {
         "3135": [
-          150,
+          120,
           20,
           70,
           60,
@@ -31416,53 +31943,43 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           20,
           80,
-          60,
+          80,
           40,
-          20
+          60
         ],
         "8010": [
           null,
-          30,
-          130,
-          130,
+          20,
+          180,
+          160,
           40,
-          70
+          80
         ]
       },
       kassadin: {
         "3135": [
           60,
-          60,
-          80,
           100,
+          130,
+          80,
           70,
-          70
+          80
         ],
         "3137": [
           120,
-          20,
-          70,
+          50,
+          150,
           80,
           70,
           70
-        ]
-      },
-      katarina: {
-        "3036": [
-          null,
-          130,
-          null,
-          20,
-          20,
-          20
         ],
-        "3135": [
+        "8010": [
           null,
+          120,
           null,
-          null,
-          null,
+          200,
           90,
-          80
+          150
         ]
       },
       kayle: {
@@ -31480,7 +31997,15 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           130,
           80,
           30,
-          20
+          30
+        ],
+        "3137": [
+          null,
+          90,
+          null,
+          90,
+          30,
+          30
         ],
         "3302": [
           null,
@@ -31489,55 +32014,87 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           50,
           20
+        ],
+        "8010": [
+          null,
+          130,
+          null,
+          150,
+          50,
+          30
         ]
       },
       kayn: {
         "3033": [
           90,
-          30,
+          100,
           50,
-          70,
+          40,
           50,
           20
         ],
         "3036": [
           80,
-          30,
-          30,
+          80,
+          50,
           20,
           20,
           20
         ],
         "3071": [
-          150,
-          30,
-          60,
-          80,
-          90,
+          130,
+          100,
+          50,
+          40,
+          70,
           70
         ],
         "6694": [
           80,
-          30,
+          80,
+          50,
           40,
-          70,
           60,
-          70
+          60
         ]
       },
       kennen: {
+        "3036": [
+          null,
+          null,
+          null,
+          50,
+          null,
+          20
+        ],
         "3135": [
-          50,
           70,
-          70,
-          50,
           20,
-          50
+          70,
+          50,
+          50,
+          20
         ],
         "3137": [
-          80,
           120,
-          110,
+          70,
+          100,
+          50,
+          50,
+          50
+        ],
+        "3302": [
+          null,
+          null,
+          null,
+          20,
+          20,
+          20
+        ],
+        "8010": [
+          220,
+          130,
+          null,
           50,
           50,
           50
@@ -31546,10 +32103,10 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       khazix: {
         "3033": [
           80,
+          70,
+          40,
           60,
-          20,
-          90,
-          20,
+          60,
           20
         ],
         "3036": [
@@ -31557,7 +32114,23 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           50,
           20,
           20,
-          20,
+          50,
+          20
+        ],
+        "3071": [
+          120,
+          60,
+          40,
+          90,
+          70,
+          20
+        ],
+        "6694": [
+          80,
+          50,
+          40,
+          70,
+          60,
           20
         ]
       },
@@ -31574,12 +32147,28 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           50,
           130,
           null,
-          30,
-          20,
-          130
+          null,
+          null,
+          null
+        ],
+        "6694": [
+          100,
+          null,
+          null,
+          null,
+          null,
+          null
         ]
       },
       kled: {
+        "3033": [
+          null,
+          null,
+          null,
+          20,
+          80,
+          20
+        ],
         "3036": [
           null,
           null,
@@ -31594,47 +32183,65 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           20,
           90,
-          60
+          20
         ]
       },
       kogmaw: {
-        "3033": [
-          null,
-          null,
-          30,
-          null,
-          20,
-          100
-        ],
         "3036": [
-          190,
           null,
-          20,
-          130,
+          null,
+          null,
+          null,
           20,
           20
         ],
         "3135": [
-          null,
-          null,
-          null,
-          90,
-          60,
-          20
+          40,
+          80,
+          70,
+          120,
+          80,
+          40
         ],
         "3137": [
+          70,
+          150,
+          110,
           null,
-          null,
-          null,
-          250,
-          null,
+          100,
           30
         ],
         "3302": [
-          20,
+          null,
+          null,
           null,
           20,
-          60,
+          20,
+          20
+        ],
+        "8010": [
+          null,
+          null,
+          210,
+          null,
+          120,
+          40
+        ]
+      },
+      ksante: {
+        "3033": [
+          null,
+          null,
+          null,
+          20,
+          20,
+          20
+        ],
+        "3036": [
+          null,
+          null,
+          null,
+          20,
           20,
           20
         ]
@@ -31660,61 +32267,71 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       leesin: {
         "3033": [
           80,
+          20,
           30,
-          20,
           50,
-          20,
+          30,
           20
         ],
         "3036": [
           70,
-          30,
+          20,
           20,
           20,
           20,
           20
         ],
         "3071": [
-          140,
-          40,
-          30,
           150,
           40,
-          80
+          30,
+          170,
+          50,
+          90
         ],
         "6694": [
           80,
-          50,
           30,
+          40,
           90,
           40,
           60
         ]
       },
+      leona: {
+        "3036": [
+          null,
+          null,
+          null,
+          null,
+          20,
+          20
+        ]
+      },
       lillia: {
         "3135": [
           null,
+          60,
           50,
           20,
-          20,
           90,
-          40
+          20
         ],
         "3137": [
           null,
-          90,
-          30,
+          40,
           20,
-          100,
+          20,
+          null,
           20
         ],
         "8010": [
           null,
-          210,
+          110,
           60,
           20,
           null,
-          40
+          20
         ]
       },
       lissandra: {
@@ -31728,25 +32345,33 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         ],
         "3137": [
           null,
-          70,
+          90,
           70,
           20,
           40,
           40
+        ],
+        "8010": [
+          null,
+          150,
+          180,
+          40,
+          40,
+          50
         ]
       },
       locke: {
         "3135": [
+          80,
           60,
-          70,
-          90,
-          60,
+          100,
+          50,
           50,
           60
         ],
         "3137": [
           null,
-          120,
+          100,
           60,
           20,
           20,
@@ -31756,7 +32381,15 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       lucian: {
         "3033": [
           80,
-          150,
+          170,
+          null,
+          null,
+          null,
+          null
+        ],
+        "3071": [
+          180,
+          null,
           null,
           null,
           null,
@@ -31766,17 +32399,67 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          180,
+          160,
+          null,
+          null
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          70,
+          190,
+          null
+        ],
+        "3302": [
+          80,
+          160,
+          null,
+          null,
           null,
           null
         ],
         "6694": [
-          70,
-          110,
+          80,
+          130,
           null,
-          100,
-          70,
+          null,
+          null,
+          null
+        ]
+      },
+      lulu: {
+        "3036": [
+          null,
+          null,
+          null,
+          null,
+          30,
           60
+        ],
+        "3135": [
+          null,
+          null,
+          null,
+          70,
+          60,
+          20
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          30,
+          40,
+          20
+        ],
+        "3302": [
+          null,
+          null,
+          null,
+          90,
+          20,
+          20
         ]
       },
       lux: {
@@ -31795,143 +32478,159 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           30,
           20,
           60
+        ],
+        "8010": [
+          null,
+          130,
+          80,
+          40,
+          20,
+          100
         ]
       },
       malphite: {
-        "3135": [
-          null,
-          null,
-          null,
-          40,
-          70,
-          50
-        ],
-        "3137": [
+        "3036": [
           null,
           null,
           null,
           20,
-          60,
+          20,
           40
+        ],
+        "3135": [
+          null,
+          70,
+          60,
+          60,
+          60,
+          50
+        ],
+        "3137": [
+          null,
+          80,
+          70,
+          60,
+          50,
+          20
+        ],
+        "8010": [
+          null,
+          null,
+          null,
+          120,
+          60,
+          20
         ]
       },
       malzahar: {
         "3135": [
           null,
+          30,
           20,
           70,
-          60,
           50,
           30
         ],
         "3137": [
           null,
+          30,
           20,
-          50,
-          80,
-          60,
+          110,
+          90,
+          30
+        ],
+        "3302": [
+          null,
+          null,
+          null,
+          null,
+          20,
           20
         ],
         "8010": [
           null,
+          30,
           20,
-          150,
-          140,
-          180,
+          110,
+          110,
           30
         ]
       },
       maokai: {
         "3135": [
-          null,
-          null,
-          null,
-          100,
-          100,
-          30
+          230,
+          70,
+          40,
+          30,
+          60,
+          60
         ],
         "3137": [
           null,
-          null,
-          null,
-          70,
-          80,
-          20
+          40,
+          20,
+          20,
+          30,
+          30
         ],
         "8010": [
           null,
-          null,
-          null,
-          110,
-          110,
-          20
+          140,
+          60,
+          40,
+          50,
+          40
         ]
       },
       masteryi: {
         "3033": [
-          140,
-          null,
-          220,
-          20,
-          60,
-          20
-        ],
-        "3036": [
-          110,
-          190,
-          90,
-          20,
-          20,
-          20
-        ],
-        "3071": [
-          120,
+          150,
           null,
           null,
-          20,
           null,
-          50
+          null,
+          null
         ],
         "3302": [
           20,
-          60,
-          60,
+          130,
           20,
-          30,
-          20
+          null,
+          null,
+          null
         ],
         "6694": [
-          80,
+          210,
           null,
-          200,
-          20,
-          140,
-          20
+          null,
+          null,
+          null,
+          null
         ]
       },
       mel: {
         "3135": [
-          90,
+          140,
+          70,
+          60,
           70,
           50,
-          110,
-          100,
           50
         ],
         "3137": [
-          250,
+          null,
           20,
           20,
           40,
-          90,
+          50,
           20
         ],
         "8010": [
           null,
           20,
-          30,
-          60,
-          null,
+          40,
+          40,
+          90,
           20
         ]
       },
@@ -31959,39 +32658,55 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           80,
-          150,
-          60
+          140,
+          80
         ],
         "3036": [
           null,
           null,
           null,
           30,
-          50,
+          40,
           20
+        ],
+        "3071": [
+          null,
+          null,
+          null,
+          60,
+          160,
+          110
         ],
         "3135": [
           null,
-          210,
-          80,
+          190,
+          70,
+          60,
           null,
-          20,
-          20
+          30
         ],
         "3137": [
           null,
-          150,
-          80,
+          170,
+          90,
+          30,
           null,
-          20,
           20
+        ],
+        "3302": [
+          null,
+          null,
+          null,
+          30,
+          80,
+          70
         ],
         "6694": [
           null,
           null,
           null,
-          60,
-          120,
+          40,
+          70,
           70
         ],
         "8010": [
@@ -31999,20 +32714,78 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          20,
-          130
+          null,
+          30
         ]
       },
       monkeyking: {
         "3033": [
+          130,
+          40,
+          20,
+          80,
+          60,
+          140
+        ],
+        "3036": [
+          100,
+          40,
+          20,
+          20,
+          50,
+          60
+        ],
+        "3071": [
+          170,
+          30,
+          80,
+          170,
+          80,
+          null
+        ],
+        "3135": [
+          null,
+          null,
+          null,
+          90,
+          80,
+          null
+        ],
+        "3137": [
           null,
           null,
           null,
           20,
-          40,
-          60
+          30,
+          null
         ],
-        "3036": [
+        "6694": [
+          100,
+          40,
+          40,
+          130,
+          70,
+          250
+        ]
+      },
+      mordekaiser: {
+        "3135": [
+          30,
+          20,
+          40,
+          100,
+          50,
+          110
+        ],
+        "3137": [
+          30,
+          20,
+          30,
+          90,
+          70,
+          170
+        ],
+        "3302": [
           null,
           null,
           null,
@@ -32020,86 +32793,52 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           20
         ],
-        "3071": [
-          null,
-          null,
-          null,
-          20,
-          70,
-          160
-        ],
-        "3135": [
-          null,
-          null,
-          null,
-          80,
-          80,
-          null
-        ],
-        "6694": [
-          null,
-          null,
-          null,
-          20,
-          70,
-          100
-        ]
-      },
-      mordekaiser: {
-        "3135": [
-          null,
-          80,
-          null,
-          20,
-          50,
-          60
-        ],
         "8010": [
-          null,
-          null,
-          null,
+          100,
           20,
-          80,
-          80
+          30,
+          130,
+          100,
+          null
         ]
       },
       morgana: {
         "3135": [
           null,
-          40,
-          60,
           20,
+          80,
           50,
+          60,
           30
         ],
         "3137": [
           null,
-          50,
-          50,
           20,
-          40,
+          70,
+          60,
+          70,
           20
         ],
         "8010": [
           null,
-          120,
-          100,
           20,
-          80,
-          20
+          70,
+          70,
+          90,
+          30
         ]
       },
       naafiri: {
         "3033": [
-          80,
-          80,
-          50,
-          70,
+          90,
+          90,
+          40,
+          60,
           20,
           70
         ],
         "3036": [
-          70,
+          80,
           70,
           20,
           20,
@@ -32107,18 +32846,18 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20
         ],
         "3071": [
-          110,
+          130,
+          100,
+          50,
           90,
-          70,
-          80,
           70,
           70
         ],
         "6694": [
           80,
-          80,
-          60,
           70,
+          50,
+          60,
           70,
           70
         ]
@@ -32128,39 +32867,31 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          60,
-          30,
-          30
+          70,
+          null,
+          null
         ],
         "3137": [
           null,
           null,
           null,
           20,
-          20,
-          40
+          null,
+          null
         ]
       },
       nasus: {
-        "3033": [
-          null,
-          null,
-          null,
-          null,
-          null,
-          170
-        ],
         "3036": [
           null,
           null,
           null,
-          120,
-          60,
-          20
+          100,
+          null,
+          null
         ],
         "3135": [
           null,
-          110,
+          120,
           20,
           50,
           30,
@@ -32170,15 +32901,23 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           40,
           20,
-          20,
+          30,
           20,
           20
         ],
+        "6694": [
+          null,
+          null,
+          null,
+          160,
+          null,
+          null
+        ],
         "8010": [
           null,
-          200,
+          230,
           20,
-          30,
+          50,
           20,
           20
         ]
@@ -32191,11 +32930,35 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           70,
           70
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          190,
+          50,
+          40
+        ],
+        "8010": [
+          null,
+          null,
+          null,
+          null,
+          60,
+          70
         ]
       },
       neeko: {
-        "3135": [
+        "3036": [
+          null,
+          null,
+          null,
           120,
+          null,
+          20
+        ],
+        "3135": [
+          110,
           70,
           50,
           40,
@@ -32209,9 +32972,33 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           30,
           20,
           20
+        ],
+        "3302": [
+          null,
+          null,
+          null,
+          20,
+          20,
+          20
+        ],
+        "8010": [
+          null,
+          150,
+          210,
+          40,
+          20,
+          20
         ]
       },
       nidalee: {
+        "3036": [
+          null,
+          null,
+          null,
+          null,
+          20,
+          20
+        ],
         "3135": [
           60,
           70,
@@ -32226,12 +33013,28 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           40,
           20,
           50,
-          50
+          60
+        ],
+        "3302": [
+          null,
+          null,
+          null,
+          null,
+          20,
+          20
+        ],
+        "8010": [
+          null,
+          80,
+          60,
+          20,
+          60,
+          60
         ]
       },
       nilah: {
         "3033": [
-          110,
+          120,
           null,
           null,
           null,
@@ -32243,32 +33046,48 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         "3033": [
           60,
           20,
-          60,
-          70,
           20,
+          70,
+          90,
           20
         ],
         "3036": [
           50,
           20,
-          50,
-          60,
           20,
+          20,
+          80,
+          20
+        ],
+        "3071": [
+          140,
+          100,
+          120,
+          100,
+          190,
+          80
+        ],
+        "3302": [
+          20,
+          20,
+          20,
+          70,
+          80,
           20
         ],
         "6694": [
-          80,
+          90,
           70,
           80,
-          110,
           80,
-          70
+          100,
+          80
         ]
       },
       nunu: {
         "3135": [
           60,
-          60,
+          50,
           70,
           60,
           50,
@@ -32278,7 +33097,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           110,
           70,
           60,
-          60,
+          50,
           50,
           50
         ]
@@ -32288,7 +33107,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           20,
-          90,
+          70,
           null,
           null
         ],
@@ -32307,6 +33126,22 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           220,
           null,
           null
+        ],
+        "3302": [
+          null,
+          null,
+          20,
+          90,
+          null,
+          null
+        ],
+        "6694": [
+          null,
+          null,
+          30,
+          140,
+          null,
+          null
         ]
       },
       orianna: {
@@ -32315,16 +33150,24 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           70,
           60,
           50,
-          50,
+          60,
           60
         ],
         "3137": [
           null,
           70,
-          60,
+          50,
           20,
           50,
           50
+        ],
+        "8010": [
+          null,
+          100,
+          100,
+          20,
+          50,
+          60
         ]
       },
       ornn: {
@@ -32334,7 +33177,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           60,
-          30
+          40
         ],
         "3137": [
           null,
@@ -32343,22 +33186,64 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           50,
           20
+        ],
+        "8010": [
+          null,
+          null,
+          null,
+          60,
+          130,
+          50
         ]
       },
       pantheon: {
         "3033": [
-          null,
-          null,
-          null,
-          110,
+          100,
+          40,
+          40,
+          80,
           50,
-          40
+          20
+        ],
+        "3036": [
+          80,
+          40,
+          30,
+          20,
+          20,
+          20
+        ],
+        "3071": [
+          140,
+          40,
+          40,
+          110,
+          60,
+          20
+        ],
+        "6694": [
+          100,
+          40,
+          40,
+          110,
+          60,
+          70
+        ]
+      },
+      poppy: {
+        "3033": [
+          null,
+          null,
+          null,
+          90,
+          30,
+          20
         ],
         "3036": [
           null,
           null,
           null,
-          60,
+          50,
           20,
           20
         ],
@@ -32366,38 +33251,46 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          60,
-          20,
-          20
+          70,
+          30,
+          30
         ],
         "6694": [
           null,
           null,
           null,
-          80,
-          50,
-          40
+          60,
+          30,
+          30
         ]
       },
       pyke: {
         "3033": [
           90,
-          80,
+          70,
           50,
           60,
           20,
           20
         ],
         "3036": [
-          80,
+          70,
           60,
           20,
           20,
           20,
           20
         ],
-        "6694": [
+        "3071": [
+          130,
+          110,
+          20,
           70,
+          20,
+          20
+        ],
+        "6694": [
+          80,
           70,
           20,
           60,
@@ -32408,11 +33301,11 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       qiyana: {
         "3033": [
           70,
-          70,
+          20,
+          20,
           20,
           70,
-          20,
-          70
+          80
         ],
         "3036": [
           60,
@@ -32420,15 +33313,23 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           20,
           20,
-          20
+          60
+        ],
+        "3071": [
+          130,
+          80,
+          40,
+          80,
+          90,
+          90
         ],
         "6694": [
-          80,
-          70,
+          90,
           60,
-          70,
-          70,
-          70
+          40,
+          80,
+          80,
+          80
         ]
       },
       quinn: {
@@ -32439,99 +33340,233 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null
+        ],
+        "3302": [
+          40,
+          80,
+          null,
+          null,
+          null,
+          null
+        ],
+        "6694": [
+          100,
+          250,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      rakan: {
+        "3135": [
+          null,
+          null,
+          null,
+          70,
+          40,
+          60
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          60,
+          20,
+          90
+        ]
+      },
+      rammus: {
+        "3135": [
+          null,
+          null,
+          null,
+          60,
+          null,
+          70
         ]
       },
       reksai: {
-        "3036": [
-          null,
-          null,
-          null,
-          20,
-          50,
-          20
-        ]
-      },
-      renata: {
-        "3137": [
-          null,
-          20,
-          null,
-          20,
-          70,
-          150
-        ]
-      },
-      renekton: {
         "3033": [
           null,
-          50,
-          20,
-          50,
+          null,
+          null,
           30,
-          60
+          50,
+          20
         ],
         "3036": [
           null,
-          40,
-          20,
+          null,
+          null,
           20,
           20,
           20
         ],
         "3071": [
           null,
-          60,
-          20,
-          30,
+          null,
+          null,
+          40,
           90,
-          70
+          40
+        ],
+        "3135": [
+          null,
+          null,
+          null,
+          null,
+          20,
+          null
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          30,
+          20,
+          null
         ],
         "6694": [
           null,
-          50,
+          null,
+          null,
+          40,
+          90,
+          30
+        ]
+      },
+      rell: {
+        "3135": [
+          null,
+          null,
+          null,
+          200,
+          60,
+          50
+        ]
+      },
+      renata: {
+        "3135": [
+          null,
           20,
+          null,
+          20,
+          50,
+          100
+        ],
+        "3137": [
+          null,
+          20,
+          null,
+          20,
+          80,
+          140
+        ],
+        "8010": [
+          null,
+          40,
+          null,
+          20,
+          180,
+          null
+        ]
+      },
+      renekton: {
+        "3033": [
+          120,
+          30,
+          40,
+          20,
+          40,
+          30
+        ],
+        "3036": [
+          100,
+          30,
+          30,
+          20,
+          20,
+          20
+        ],
+        "3071": [
+          90,
           30,
           50,
-          60
+          30,
+          30,
+          40
+        ],
+        "3302": [
+          60,
+          20,
+          30,
+          20,
+          30,
+          30
+        ],
+        "6694": [
+          70,
+          30,
+          40,
+          30,
+          30,
+          30
         ]
       },
       rengar: {
         "3033": [
-          130,
+          80,
           70,
-          110,
-          20,
-          20,
-          90
+          130,
+          40,
+          70,
+          70
         ],
         "3036": [
-          110,
+          70,
           60,
           70,
           20,
           20,
-          70
+          20
+        ],
+        "3071": [
+          70,
+          90,
+          null,
+          60,
+          90,
+          100
+        ],
+        "3135": [
+          null,
+          null,
+          null,
+          100,
+          null,
+          null
         ],
         "3137": [
           null,
           null,
           null,
           20,
-          null,
-          40
+          150,
+          20
         ],
         "6694": [
           70,
-          40,
-          60,
-          40,
+          90,
+          100,
+          50,
           70,
-          90
+          80
         ]
       },
       riven: {
         "3033": [
-          120,
+          130,
           30,
           30,
           30,
@@ -32539,7 +33574,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           50
         ],
         "3036": [
-          100,
+          110,
           20,
           20,
           20,
@@ -32560,7 +33595,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           30,
           30,
           30,
-          80
+          70
         ]
       },
       rumble: {
@@ -32581,8 +33616,8 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20
         ],
         "8010": [
-          20,
-          140,
+          30,
+          150,
           120,
           40,
           40,
@@ -32592,7 +33627,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       ryze: {
         "3135": [
           null,
-          80,
+          140,
           80,
           30,
           30,
@@ -32600,11 +33635,19 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         ],
         "3137": [
           null,
-          80,
+          170,
           60,
           20,
           20,
           70
+        ],
+        "8010": [
+          null,
+          null,
+          100,
+          20,
+          50,
+          100
         ]
       },
       samira: {
@@ -32615,66 +33658,108 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null
+        ],
+        "6694": [
+          20,
+          40,
+          20,
+          null,
+          null,
+          null
+        ]
+      },
+      sejuani: {
+        "3135": [
+          null,
+          null,
+          null,
+          null,
+          40,
+          60
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          null,
+          20,
+          30
         ]
       },
       senna: {
         "3033": [
-          100,
-          230,
+          70,
           null,
           null,
-          null,
-          null
-        ],
-        "3071": [
-          130,
-          null,
-          null,
+          200,
           60,
-          180,
-          30
+          90
         ],
-        "3302": [
-          30,
+        "3036": [
+          60,
+          null,
+          null,
           80,
-          20,
-          20,
-          60,
+          30,
           20
         ],
-        "6694": [
-          70,
-          120,
+        "3071": [
+          90,
           null,
+          null,
+          null,
+          100,
+          120
+        ],
+        "3135": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          20
+        ],
+        "3302": [
+          20,
+          null,
+          null,
+          80,
+          40,
+          60
+        ],
+        "6694": [
           50,
-          130,
-          30
+          null,
+          null,
+          190,
+          80,
+          100
         ]
       },
       seraphine: {
         "3135": [
           null,
-          60,
           20,
+          100,
           60,
           50,
           40
         ],
         "3137": [
           null,
-          50,
           20,
+          120,
+          60,
           50,
-          50,
-          20
+          40
         ],
         "8010": [
           null,
-          110,
           20,
+          null,
           130,
-          60,
-          30
+          70,
+          40
         ]
       },
       sett: {
@@ -32698,8 +33783,8 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          60,
-          80,
+          70,
+          90,
           20
         ],
         "6694": [
@@ -32713,88 +33798,138 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       shaco: {
         "3033": [
-          80,
-          80,
           null,
-          20,
-          50,
-          20
+          null,
+          null,
+          120,
+          null,
+          50
         ],
         "3036": [
-          60,
-          60,
-          90,
-          20,
-          20,
+          null,
+          null,
+          null,
+          30,
+          80,
           20
         ],
         "3135": [
           null,
-          null,
-          null,
-          null,
-          null,
-          80
+          140,
+          50,
+          60,
+          30,
+          20
         ],
         "3137": [
           null,
           null,
-          null,
-          null,
-          null,
-          160
+          130,
+          120,
+          40,
+          20
         ],
         "6694": [
-          100,
-          140,
-          null,
-          60,
-          80,
-          60
-        ]
-      },
-      shyvana: {
-        "3135": [
           null,
           null,
           null,
-          50,
-          80,
-          null
-        ],
-        "3137": [
+          150,
           null,
-          40,
-          null,
-          20,
-          20,
-          20
+          80
         ],
         "8010": [
           null,
           null,
+          160,
+          200,
+          40,
+          50
+        ]
+      },
+      shen: {
+        "3036": [
+          null,
+          null,
+          null,
           null,
           20,
-          40,
-          40
+          20
+        ]
+      },
+      shyvana: {
+        "3036": [
+          null,
+          null,
+          null,
+          80,
+          null,
+          70
+        ],
+        "3071": [
+          null,
+          null,
+          null,
+          20,
+          null,
+          null
+        ],
+        "3135": [
+          20,
+          110,
+          null,
+          130,
+          60,
+          50
+        ],
+        "3137": [
+          20,
+          20,
+          30,
+          30,
+          30,
+          20
+        ],
+        "3302": [
+          null,
+          null,
+          null,
+          20,
+          20,
+          220
+        ],
+        "8010": [
+          20,
+          50,
+          220,
+          null,
+          null,
+          20
         ]
       },
       singed: {
         "3135": [
           20,
+          50,
           20,
-          70,
           50,
           90,
-          30
+          40
+        ],
+        "3137": [
+          20,
+          50,
+          20,
+          50,
+          140,
+          50
         ],
         "8010": [
           20,
-          20,
           100,
+          20,
           80,
-          150,
-          40
+          160,
+          50
         ]
       },
       sion: {
@@ -32813,30 +33948,96 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           30,
           40,
           20
-        ]
-      },
-      sivir: {
-        "3302": [
-          120,
-          130,
-          250,
+        ],
+        "3071": [
+          null,
+          null,
+          null,
           50,
-          20,
-          20
+          130,
+          160
         ],
         "6694": [
           null,
           null,
           null,
-          160,
+          40,
+          60,
+          70
+        ]
+      },
+      sivir: {
+        "3302": [
+          120,
+          120,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      skarner: {
+        "3033": [
+          null,
+          null,
+          null,
           80,
-          90
+          null,
+          null
+        ],
+        "3036": [
+          null,
+          null,
+          null,
+          40,
+          null,
+          null
+        ],
+        "3071": [
+          null,
+          null,
+          null,
+          30,
+          null,
+          null
+        ],
+        "3135": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          60
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          null,
+          110,
+          30
+        ],
+        "6694": [
+          null,
+          null,
+          null,
+          30,
+          null,
+          null
+        ],
+        "8010": [
+          null,
+          null,
+          null,
+          null,
+          200,
+          20
         ]
       },
       smolder: {
         "3033": [
-          200,
-          250,
+          null,
+          230,
           null,
           null,
           null,
@@ -32844,28 +34045,60 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         ],
         "3071": [
           null,
-          170,
+          null,
           20,
-          30,
+          null,
+          null,
+          null
+        ],
+        "3135": [
+          null,
+          null,
+          null,
+          null,
           20,
-          70
+          null
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          200,
+          20,
+          null
+        ],
+        "3302": [
+          90,
+          130,
+          null,
+          null,
+          null,
+          null
         ],
         "6694": [
+          140,
           110,
-          120,
           20,
-          30,
+          null,
+          null,
+          null
+        ],
+        "8010": [
+          null,
+          null,
+          null,
+          null,
           20,
-          60
+          null
         ]
       },
-      sona: {
+      soraka: {
         "3135": [
           null,
           null,
           null,
           20,
-          90,
+          60,
           null
         ],
         "3137": [
@@ -32873,60 +34106,84 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           20,
-          200,
+          40,
           null
         ]
       },
       swain: {
         "3135": [
-          null,
-          null,
-          null,
-          60,
+          80,
           20,
+          null,
+          80,
+          60,
+          30
+        ],
+        "3137": [
+          210,
+          20,
+          null,
+          30,
+          40,
           20
         ],
         "8010": [
           null,
-          null,
-          null,
-          140,
           20,
+          null,
+          90,
+          60,
           20
         ]
       },
       sylas: {
+        "3033": [
+          null,
+          20,
+          60,
+          null,
+          null,
+          null
+        ],
         "3036": [
           null,
+          20,
+          20,
           null,
-          null,
-          null,
-          120,
+          30,
           20
         ],
         "3135": [
-          40,
-          70,
-          80,
-          80,
-          20,
-          20
-        ],
-        "3137": [
-          80,
-          40,
-          20,
-          20,
-          20,
-          20
-        ],
-        "8010": [
-          150,
+          null,
+          null,
+          null,
           70,
           30,
-          40,
-          20,
+          50
+        ],
+        "3137": [
+          null,
+          60,
+          null,
+          60,
+          30,
           20
+        ],
+        "3302": [
+          90,
+          20,
+          20,
+          null,
+          50,
+          90
+        ],
+        "8010": [
+          null,
+          null,
+          null,
+          80,
+          50,
+          30
         ]
       },
       syndra: {
@@ -32940,10 +34197,18 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         ],
         "3137": [
           null,
+          80,
           70,
+          60,
           50,
-          20,
-          50,
+          20
+        ],
+        "8010": [
+          null,
+          150,
+          180,
+          90,
+          60,
           20
         ]
       },
@@ -32951,96 +34216,112 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         "3135": [
           null,
           null,
-          80,
-          70,
+          240,
+          90,
           50,
           60
         ],
         "3137": [
           null,
           null,
+          null,
           130,
-          100,
           50,
+          60
+        ],
+        "8010": [
+          null,
+          null,
+          null,
+          130,
+          40,
           70
         ]
       },
       taliyah: {
         "3135": [
           null,
-          40,
           70,
-          50,
+          70,
           40,
+          50,
           20
         ],
         "3137": [
           null,
-          30,
+          60,
           70,
-          50,
           30,
+          40,
           20
         ],
         "8010": [
           null,
-          70,
-          110,
-          110,
+          130,
+          190,
           40,
+          90,
           20
         ]
       },
       talon: {
         "3033": [
-          70,
-          20,
+          110,
+          80,
           60,
           70,
           80,
-          20
+          70
         ],
         "3036": [
-          60,
-          20,
+          90,
+          70,
           50,
           20,
           70,
           20
         ],
         "3071": [
-          180,
+          110,
           100,
           80,
           80,
-          90,
-          20
+          80,
+          70
         ],
         "6694": [
-          120,
+          80,
           80,
           60,
           70,
-          90,
-          20
+          80,
+          70
         ]
       },
       teemo: {
+        "3036": [
+          null,
+          null,
+          null,
+          null,
+          150,
+          40
+        ],
         "3135": [
           20,
-          20,
-          60,
+          70,
+          50,
           60,
           50,
           130
         ],
         "3137": [
           40,
-          20,
-          30,
-          50,
           40,
-          120
+          20,
+          20,
+          40,
+          130
         ],
         "3302": [
           null,
@@ -33051,15 +34332,23 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20
         ],
         "8010": [
-          100,
-          40,
-          140,
-          140,
-          90,
+          110,
+          null,
+          30,
+          70,
+          60,
           null
         ]
       },
       thresh: {
+        "3033": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          190
+        ],
         "3036": [
           null,
           null,
@@ -33075,23 +34364,63 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           110,
           50,
           70
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          90,
+          70,
+          80
+        ],
+        "3302": [
+          null,
+          null,
+          null,
+          20,
+          20,
+          70
         ]
       },
       tristana: {
         "3033": [
-          150,
+          null,
+          20,
+          null,
+          70,
+          80,
+          40
+        ],
+        "3036": [
+          null,
+          20,
+          null,
+          30,
+          30,
+          20
+        ],
+        "3135": [
           null,
           null,
           null,
           null,
-          null
+          80,
+          140
         ],
         "3302": [
-          30,
-          80,
+          120,
           20,
-          60,
-          220,
+          250,
+          90,
+          50,
+          20
+        ],
+        "6694": [
+          null,
+          30,
+          null,
+          140,
+          80,
           20
         ]
       },
@@ -33101,116 +34430,140 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          null,
+          120,
           20
         ],
         "3036": [
           null,
           null,
           null,
-          100,
-          110,
+          170,
+          40,
           20
         ],
         "3071": [
           null,
-          null,
-          null,
-          null,
-          200,
-          20
-        ],
-        "3135": [
-          null,
-          null,
-          null,
-          30,
-          20,
-          60
-        ],
-        "3137": [
-          null,
-          null,
-          null,
-          60,
-          null,
-          null
-        ],
-        "3302": [
           null,
           null,
           null,
           180,
-          60,
-          20
-        ]
-      },
-      tryndamere: {
-        "3033": [
-          50,
-          80,
-          200,
-          30,
-          40,
-          50
-        ],
-        "3036": [
-          50,
-          60,
-          100,
-          20,
-          20,
           20
         ],
-        "3071": [
-          100,
-          220,
+        "3135": [
           null,
-          70,
-          30,
-          60
+          null,
+          null,
+          80,
+          20,
+          70
         ],
         "3137": [
           null,
           null,
           null,
-          null,
-          null,
-          50
+          20,
+          20,
+          60
         ],
         "3302": [
+          null,
+          null,
+          null,
+          120,
+          40,
+          20
+        ],
+        "6694": [
+          null,
+          null,
+          null,
+          null,
+          100,
+          20
+        ],
+        "8010": [
+          null,
+          null,
+          null,
+          null,
           20,
+          170
+        ]
+      },
+      tryndamere: {
+        "3033": [
+          80,
+          70,
+          null,
+          150,
+          30,
+          60
+        ],
+        "3036": [
+          70,
           50,
-          140,
-          20,
+          130,
+          50,
           20,
           20
+        ],
+        "3071": [
+          150,
+          null,
+          null,
+          160,
+          30,
+          60
+        ],
+        "3302": [
+          40,
+          30,
+          160,
+          50,
+          20,
+          20
+        ],
+        "6694": [
+          90,
+          110,
+          240,
+          80,
+          30,
+          50
         ]
       },
       twistedfate: {
+        "3033": [
+          null,
+          null,
+          null,
+          20,
+          null,
+          null
+        ],
         "3036": [
           null,
           null,
           null,
           20,
-          30,
-          70
+          20,
+          100
         ],
         "3135": [
           null,
           70,
           60,
-          120,
+          100,
           50,
           70
         ],
         "3137": [
           null,
-          50,
+          60,
           40,
-          90,
+          60,
           20,
-          50
+          60
         ],
         "3302": [
           null,
@@ -33218,33 +34571,49 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           20,
           20,
-          30
+          20
+        ],
+        "8010": [
+          null,
+          120,
+          100,
+          null,
+          20,
+          60
         ]
       },
       twitch: {
         "3033": [
-          120,
-          40,
+          110,
+          20,
           null,
-          80,
+          60,
           30,
-          160
+          120
         ],
         "3036": [
-          100,
-          30,
-          190,
+          90,
+          20,
+          160,
           30,
           20,
-          40
+          30
         ],
         "3302": [
           20,
           20,
           120,
-          40,
+          50,
           30,
-          70
+          60
+        ],
+        "6694": [
+          150,
+          60,
+          null,
+          110,
+          60,
+          80
         ]
       },
       udyr: {
@@ -33252,76 +34621,124 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          80,
-          250,
+          90,
+          null,
           20
         ],
         "3036": [
           null,
           null,
           null,
-          20,
+          30,
           50,
           20
         ],
         "3135": [
-          20,
+          90,
           80,
-          80,
-          200,
+          70,
+          170,
           50,
-          60
+          70
         ],
         "3137": [
-          140,
-          130,
+          null,
+          110,
           40,
           100,
           20,
+          60
+        ],
+        "6694": [
+          null,
+          null,
+          null,
+          50,
+          110,
           50
         ],
         "8010": [
           null,
           180,
-          130,
+          200,
           null,
           20,
-          60
+          70
         ]
       },
       urgot: {
+        "3033": [
+          null,
+          null,
+          null,
+          20,
+          20,
+          70
+        ],
+        "3036": [
+          null,
+          null,
+          null,
+          20,
+          20,
+          20
+        ],
         "3071": [
           null,
           null,
           null,
           20,
           20,
-          90
+          120
+        ],
+        "3302": [
+          null,
+          null,
+          null,
+          20,
+          20,
+          30
+        ],
+        "6694": [
+          null,
+          null,
+          null,
+          20,
+          20,
+          100
         ]
       },
       varus: {
         "3033": [
           80,
-          70,
+          30,
           20,
-          60,
-          40,
-          90
+          null,
+          null,
+          null
         ],
         "3036": [
           70,
-          50,
+          30,
           20,
-          40,
+          null,
+          null,
+          null
+        ],
+        "3071": [
+          150,
+          30,
           20,
-          40
+          null,
+          null,
+          null
         ],
         "3135": [
           null,
           null,
           null,
           null,
-          60,
+          70,
           90
         ],
         "3137": [
@@ -33329,48 +34746,48 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          80,
-          150
+          140,
+          null
         ],
         "3302": [
           40,
           20,
           20,
-          40,
-          30,
-          100
-        ],
-        "6694": [
-          90,
-          70,
-          40,
-          60,
-          40,
-          140
+          null,
+          null,
+          null
         ]
       },
       vayne: {
         "3033": [
-          120,
-          70,
+          80,
+          20,
           null,
-          160,
           null,
-          20
+          null,
+          null
         ],
         "3036": [
-          80,
-          30,
-          null,
-          50,
           70,
-          20
+          20,
+          null,
+          null,
+          null,
+          null
+        ],
+        "6694": [
+          150,
+          20,
+          null,
+          null,
+          null,
+          null
         ]
       },
       veigar: {
         "3135": [
           80,
-          50,
+          70,
           80,
           60,
           40,
@@ -33378,35 +34795,43 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         ],
         "3137": [
           null,
-          20,
-          60,
-          40,
           30,
+          60,
+          50,
+          30,
+          20
+        ],
+        "8010": [
+          null,
+          80,
+          190,
+          90,
+          40,
           20
         ]
       },
       velkoz: {
         "3135": [
           50,
-          40,
-          80,
+          90,
+          70,
           50,
-          40,
+          50,
           50
         ],
         "3137": [
           150,
           20,
-          50,
           40,
-          20,
+          30,
+          40,
           30
         ],
         "8010": [
           null,
-          20,
-          80,
-          50,
+          100,
+          100,
+          40,
           40,
           40
         ]
@@ -33425,101 +34850,151 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           60,
           40,
           20,
-          50,
+          60,
           20
+        ],
+        "8010": [
+          null,
+          100,
+          80,
+          20,
+          60,
+          50
         ]
       },
       vi: {
         "3033": [
           60,
           70,
-          110,
-          20,
-          20,
-          40
-        ],
-        "3036": [
-          50,
-          50,
-          60,
-          20,
-          20,
-          20
+          null,
+          null,
+          null,
+          null
         ],
         "3071": [
           120,
           70,
           null,
-          30,
-          40,
-          40
+          null,
+          null,
+          null
         ],
         "6694": [
           80,
           50,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      viego: {
+        "3033": [
+          90,
+          190,
+          null,
+          null,
+          null,
+          null
+        ],
+        "3071": [
+          40,
+          160,
+          null,
+          null,
+          null,
+          null
+        ],
+        "3302": [
+          20,
+          60,
+          20,
+          null,
+          null,
+          null
+        ],
+        "6694": [
+          40,
           140,
-          40,
-          40,
-          40
+          null,
+          null,
+          null,
+          null
         ]
       },
       viktor: {
         "3135": [
           null,
-          30,
+          70,
           60,
-          50,
           40,
-          50
+          50,
+          60
         ],
         "3137": [
           null,
-          20,
-          90,
+          70,
           60,
           40,
-          50
+          40,
+          60
         ],
         "8010": [
           null,
-          60,
-          160,
-          170,
+          140,
+          210,
           50,
-          100
+          70,
+          170
         ]
       },
       vladimir: {
-        "3135": [
-          70,
-          90,
-          60,
-          70,
-          50,
-          50
-        ],
         "3137": [
-          40,
-          40,
-          40,
           60,
-          40,
-          20
+          50,
+          20,
+          null,
+          null,
+          null
         ],
         "8010": [
-          40,
-          30,
-          40,
-          60,
-          40,
-          20
+          70,
+          50,
+          20,
+          null,
+          null,
+          null
         ]
       },
       volibear: {
+        "3033": [
+          null,
+          null,
+          null,
+          null,
+          90,
+          null
+        ],
+        "3036": [
+          null,
+          null,
+          null,
+          20,
+          20,
+          80
+        ],
+        "3071": [
+          null,
+          null,
+          null,
+          null,
+          20,
+          null
+        ],
         "3135": [
           null,
           null,
-          null,
+          100,
           80,
           90,
           null
@@ -33527,62 +35002,94 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         "3137": [
           null,
           null,
-          80,
+          60,
           110,
-          190,
+          200,
           null
         ],
         "3302": [
-          70,
+          50,
           null,
           null,
           20,
           20,
           90
+        ],
+        "8010": [
+          null,
+          null,
+          null,
+          110,
+          null,
+          null
         ]
       },
       warwick: {
+        "3033": [
+          null,
+          null,
+          null,
+          null,
+          40,
+          null
+        ],
+        "3036": [
+          null,
+          null,
+          null,
+          null,
+          20,
+          20
+        ],
+        "3071": [
+          null,
+          null,
+          null,
+          null,
+          20,
+          20
+        ],
         "3135": [
-          null,
-          null,
-          null,
-          80,
+          50,
+          70,
           60,
-          40
+          null,
+          null,
+          null
+        ],
+        "3137": [
+          100,
+          130,
+          130,
+          null,
+          null,
+          null
         ],
         "3302": [
           null,
-          60,
           null,
-          20,
+          null,
+          30,
           20,
           20
         ]
       },
       xayah: {
-        "3033": [
-          220,
-          null,
-          240,
-          60,
-          50,
-          30
-        ],
-        "3036": [
-          150,
-          null,
-          110,
-          30,
-          20,
-          20
-        ],
         "3302": [
-          140,
-          null,
           150,
-          100,
-          30,
-          20
+          180,
+          null,
+          null,
+          null,
+          null
+        ],
+        "6694": [
+          70,
+          120,
+          null,
+          null,
+          null,
+          null
         ]
       },
       xerath: {
@@ -33601,19 +35108,27 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           50,
           40,
           70
+        ],
+        "8010": [
+          null,
+          170,
+          null,
+          210,
+          60,
+          100
         ]
       },
       xinzhao: {
         "3033": [
-          190,
+          130,
           null,
           20,
           130,
-          40,
-          30
+          70,
+          20
         ],
         "3036": [
-          100,
+          80,
           null,
           20,
           60,
@@ -33625,16 +35140,24 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           20,
           null,
-          40,
-          50
+          70,
+          40
         ],
         "3302": [
-          30,
+          20,
           null,
           20,
           90,
-          20,
+          30,
           20
+        ],
+        "6694": [
+          100,
+          null,
+          30,
+          210,
+          70,
+          30
         ]
       },
       yasuo: {
@@ -33642,25 +35165,49 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           20,
           20,
+          null,
           180,
-          190,
           50
         ],
         "3036": [
           null,
           20,
           20,
-          70,
+          90,
           60,
           20
         ],
-        "3302": [
+        "3071": [
           null,
           20,
+          30,
+          null,
+          250,
+          60
+        ],
+        "3135": [
+          null,
+          null,
+          null,
+          80,
+          80,
+          null
+        ],
+        "3302": [
+          200,
           20,
-          60,
+          20,
+          70,
           110,
           20
+        ],
+        "6694": [
+          null,
+          20,
+          30,
+          190,
+          160,
+          50
         ]
       },
       yone: {
@@ -33669,34 +35216,58 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           20,
           null,
-          190,
+          180,
           20
         ],
         "3036": [
           null,
           20,
           20,
-          90,
-          60,
+          100,
+          50,
+          20
+        ],
+        "3071": [
+          null,
+          20,
+          30,
+          null,
+          200,
           20
         ],
         "3302": [
+          230,
+          20,
+          20,
+          60,
+          140,
+          20
+        ],
+        "6694": [
           null,
           20,
-          20,
-          50,
-          180,
+          30,
+          200,
+          130,
           20
         ]
       },
       yorick: {
-        "6694": [
+        "3135": [
           null,
           null,
           null,
-          50,
-          40,
-          30
+          null,
+          60,
+          60
+        ],
+        "8010": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          120
         ]
       },
       yunara: {
@@ -33705,7 +35276,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           null,
           70,
-          70,
+          110,
           60
         ],
         "3036": [
@@ -33713,16 +35284,32 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           null,
           20,
-          20,
+          30,
           20
         ],
+        "3135": [
+          null,
+          null,
+          null,
+          null,
+          80,
+          50
+        ],
         "3302": [
+          220,
+          20,
+          null,
+          50,
+          70,
+          50
+        ],
+        "6694": [
           null,
           20,
-          240,
-          50,
-          50,
-          50
+          null,
+          110,
+          190,
+          80
         ]
       },
       yuumi: {
@@ -33741,6 +35328,14 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           50,
           20,
           30
+        ],
+        "8010": [
+          null,
+          null,
+          null,
+          null,
+          20,
+          50
         ]
       },
       zaahen: {
@@ -33750,7 +35345,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           50,
           70,
-          70
+          80
         ],
         "3036": [
           110,
@@ -33758,14 +35353,22 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           30,
           40,
-          20
+          40
         ],
         "3071": [
-          110,
+          130,
           30,
           20,
           40,
-          110,
+          130,
+          100
+        ],
+        "6694": [
+          100,
+          40,
+          30,
+          40,
+          90,
           80
         ]
       },
@@ -33774,22 +35377,38 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
+          110,
           70,
+          40
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          80,
           70,
-          50
+          40
+        ],
+        "8010": [
+          null,
+          null,
+          null,
+          null,
+          120,
+          120
         ]
       },
       zed: {
         "3033": [
           100,
-          120,
-          20,
+          110,
+          50,
           70,
           70,
           20
         ],
         "3036": [
-          80,
+          90,
           90,
           20,
           20,
@@ -33797,7 +35416,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20
         ],
         "3071": [
-          70,
+          60,
           90,
           50,
           70,
@@ -33805,9 +35424,9 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20
         ],
         "6694": [
-          70,
+          60,
           80,
-          50,
+          60,
           70,
           80,
           20
@@ -33820,25 +35439,49 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           20,
           20,
-          110
+          70
         ],
         "3036": [
           null,
           20,
-          230,
+          200,
           20,
           20,
-          30
+          20
+        ],
+        "3135": [
+          null,
+          null,
+          null,
+          60,
+          null,
+          140
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          20,
+          20,
+          20
+        ],
+        "3302": [
+          120,
+          20,
+          220,
+          20,
+          20,
+          60
         ]
       },
       ziggs: {
         "3135": [
-          190,
+          200,
           30,
-          70,
           50,
+          60,
           40,
-          40
+          50
         ],
         "3137": [
           null,
@@ -33846,13 +35489,13 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           40,
           20,
-          30
+          40
         ],
         "8010": [
           null,
           20,
-          80,
           50,
+          80,
           40,
           40
         ]
@@ -33862,60 +35505,68 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           150,
           80,
           60,
-          20,
-          70,
-          20
+          30,
+          80,
+          30
         ],
         "3137": [
           null,
           100,
           120,
-          30,
+          40,
           20,
-          20
+          60
+        ],
+        "8010": [
+          null,
+          null,
+          null,
+          null,
+          70,
+          null
         ]
       },
       zoe: {
         "3135": [
-          130,
+          80,
+          70,
           50,
           50,
-          60,
           70,
           60
         ],
         "3137": [
           null,
-          20,
+          70,
           40,
           20,
           60,
-          50
+          60
         ]
       },
       zyra: {
         "3135": [
-          80,
-          20,
           70,
           20,
+          20,
+          60,
           50,
           40
         ],
         "3137": [
-          170,
+          160,
           20,
-          60,
           20,
+          50,
           40,
           20
         ],
         "8010": [
           null,
+          30,
           20,
-          100,
-          20,
-          100,
+          140,
+          140,
           30
         ]
       }
@@ -35192,6 +36843,12 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
   // src/data/heal-profile.json
   var heal_profile_default = { note: "Median healing done per minute (totalHeal, allies included) per champion, owner archive (1295 games of 8+ min, champions with 20+ games); heals a lot at or above cut, the 80th percentile of champions. research/antiheal/heal_profile.py.", cut: 708, champions: { Aatrox: 1170, Ahri: 429, Akali: 346, Akshan: 186, Alistar: 1164, Ambessa: 661, Amumu: 188, Anivia: 306, Annie: 70, Aphelios: 361, Ashe: 165, AurelionSol: 217, Aurora: 382, Azir: 124, Bard: 909, Belveth: 715, Blitzcrank: 173, Brand: 100, Braum: 388, Briar: 1505, Caitlyn: 181, Camille: 561, Cassiopeia: 476, Chogath: 434, Corki: 210, Darius: 725, Diana: 159, DrMundo: 883, Draven: 274, Ekko: 507, Elise: 262, Evelynn: 408, Ezreal: 255, Fiddlesticks: 570, Fiora: 929, Fizz: 97, Galio: 340, Gangplank: 445, Garen: 200, Gnar: 285, Gragas: 689, Graves: 417, Gwen: 793, Hecarim: 968, Heimerdinger: 133, Hwei: 106, Illaoi: 887, Irelia: 595, Ivern: 413, Janna: 1205, JarvanIV: 326, Jax: 399, Jayce: 170, Jhin: 178, Jinx: 182, KSante: 392, Kaisa: 171, Kalista: 315, Karma: 436, Karthus: 44, Kassadin: 349, Katarina: 388, Kayle: 594, Kayn: 646, Kennen: 102, Khazix: 354, Kindred: 708, KogMaw: 177, Leblanc: 159, LeeSin: 512, Leona: 379, Lillia: 544, Lissandra: 207, Locke: 499, Lucian: 217, Lulu: 573, Lux: 122, Malphite: 150, Malzahar: 92, Maokai: 1092, MasterYi: 351, Mel: 171, Milio: 954, MissFortune: 136, MonkeyKing: 430, Mordekaiser: 673, Morgana: 285, Naafiri: 345, Nami: 1305, Nasus: 579, Nautilus: 394, Neeko: 110, Nidalee: 618, Nilah: 488, Nocturne: 240, Nunu: 724, Olaf: 726, Orianna: 147, Ornn: 394, Pantheon: 379, Poppy: 347, Pyke: 577, Qiyana: 197, Quinn: 152, Rakan: 531, Rammus: 324, RekSai: 1291, Rell: 376, Renata: 375, Renekton: 837, Rengar: 395, Riven: 476, Rumble: 167, Ryze: 541, Samira: 441, Sejuani: 332, Senna: 766, Seraphine: 298, Sett: 302, Shaco: 125, Shen: 372, Shyvana: 466, Singed: 495, Sion: 458, Sivir: 294, Skarner: 249, Smolder: 261, Sona: 1654, Soraka: 2750, Swain: 1374, Sylas: 1004, Syndra: 155, TahmKench: 1446, Taliyah: 98, Talon: 205, Taric: 1561, Teemo: 104, Thresh: 289, Tristana: 255, Trundle: 1184, Tryndamere: 741, TwistedFate: 121, Twitch: 182, Udyr: 312, Urgot: 215, Varus: 164, Vayne: 251, Veigar: 126, Velkoz: 101, Vex: 105, Vi: 285, Viego: 610, Viktor: 148, Vladimir: 1913, Volibear: 470, Warwick: 1191, Xayah: 327, Xerath: 97, XinZhao: 1425, Yasuo: 368, Yone: 316, Yorick: 805, Yunara: 392, Yuumi: 721, Zaahen: 978, Zac: 2030, Zed: 181, Zeri: 314, Ziggs: 103, Zilean: 511, Zoe: 118, Zyra: 147 } };
 
+  // src/data/cc-profile.json
+  var cc_profile_default = { note: "Median seconds of crowd control on enemy champions per minute (timeCCingOthers) per champion, owner archive (1342 games of 8+ min, champions with 20+ games); CCs a lot at or above cut, the 80th percentile of champions. research/generalizations/cc_profile.py.", cut: 2.68, champions: { Aatrox: 1.37, Ahri: 1.49, Akali: 0.12, Akshan: 0, Alistar: 4, Ambessa: 0.75, Amumu: 2.78, Anivia: 3.31, Annie: 2.27, Aphelios: 0.81, Ashe: 2.61, AurelionSol: 1.42, Aurora: 0.62, Azir: 0.78, Bard: 3.07, Belveth: 1.3, Blitzcrank: 3.18, Brand: 1.45, Braum: 2.89, Briar: 2.03, Caitlyn: 1.42, Camille: 1.48, Cassiopeia: 2.26, Chogath: 5.38, Corki: 0, Darius: 1.57, Diana: 0.54, DrMundo: 0.86, Draven: 0.59, Ekko: 1.74, Elise: 1.48, Evelynn: 0.69, Ezreal: 0, Fiddlesticks: 3.17, Fiora: 0.6, Fizz: 0.75, Galio: 3.34, Gangplank: 0.69, Garen: 2.05, Gnar: 1.87, Gragas: 2.78, Graves: 1.29, Gwen: 0.37, Hecarim: 1.23, Heimerdinger: 1.8, Hwei: 2.15, Illaoi: 0.19, Irelia: 1.2, Ivern: 3.24, Janna: 3.15, JarvanIV: 2.09, Jax: 1.4, Jayce: 0.66, Jhin: 1.77, Jinx: 1.21, KSante: 2.56, Kaisa: 0, Kalista: 0.54, Karma: 1.58, Karthus: 1.52, Kassadin: 0.41, Katarina: 0.06, Kayle: 0.33, Kayn: 1.16, Kennen: 1.53, Khazix: 0.74, Kindred: 0.17, KogMaw: 0.73, Leblanc: 0.64, LeeSin: 1.18, Leona: 3.42, Lillia: 1.71, Lissandra: 3.85, Locke: 0.83, Lucian: 0, Lulu: 2.68, Lux: 3.78, Malphite: 1.94, Malzahar: 3.94, Maokai: 4.86, MasterYi: 0, Mel: 2.55, Milio: 1.64, MissFortune: 0.81, MonkeyKing: 0.79, Mordekaiser: 1.02, Morgana: 3.74, Naafiri: 0.03, Nami: 2.58, Nasus: 1.07, Nautilus: 5.48, Neeko: 2.85, Nidalee: 0, Nilah: 0.59, Nocturne: 7.53, Nunu: 2.31, Olaf: 0.92, Orianna: 1.74, Ornn: 2.32, Pantheon: 1.61, Poppy: 2.69, Pyke: 2.22, Qiyana: 1.13, Quinn: 1.64, Rakan: 3.18, Rammus: 2.66, RekSai: 2.24, Rell: 2.78, Renata: 1.7, Renekton: 1.19, Rengar: 0.48, Riven: 2.19, Rumble: 1.08, Ryze: 1.43, Samira: 0.08, Sejuani: 1.86, Senna: 1.96, Seraphine: 2.69, Sett: 1.62, Shaco: 1.75, Shen: 2.53, Shyvana: 0.71, Singed: 3.34, Sion: 2.46, Sivir: 0, Skarner: 2.77, Smolder: 0.69, Sona: 1.11, Soraka: 3.56, Swain: 3.24, Sylas: 1.49, Syndra: 3.22, TahmKench: 2.06, Taliyah: 2.84, Talon: 0.29, Taric: 2.2, Teemo: 2.85, Thresh: 2.95, Tristana: 0.21, Trundle: 2.58, Tryndamere: 1.21, TwistedFate: 1.65, Twitch: 0.56, Udyr: 2.4, Urgot: 1.61, Varus: 1.53, Vayne: 0.49, Veigar: 2.03, Velkoz: 2.04, Vex: 2.28, Vi: 1.9, Viego: 1.05, Viktor: 2.3, Vladimir: 0.38, Volibear: 1.62, Warwick: 1.84, Xayah: 0.97, Xerath: 1.82, XinZhao: 1.87, Yasuo: 1.37, Yone: 1.44, Yorick: 0.66, Yunara: 0.49, Yuumi: 1.32, Zaahen: 1.78, Zac: 2.97, Zed: 0.39, Zeri: 0.25, Ziggs: 1.42, Zilean: 1.79, Zoe: 2.05, Zyra: 3.14 } };
+
+  // src/data/shield-profile.json
+  var shield_profile_default = { note: "Shield per fight in the simulator (own shields absorbed + shields put on allies), each champion's most-played build and augments, default Mayhem teamfight, 300 trials; shields a lot at or above cut (80th percentile). simGaps: a shield in the kit (wiki ability tags) the simulator doesn't produce yet: left out, so they count by class (Enchanter). Match data has no shield stat. research/generalizations/shield_profile.py", cut: 817, simGaps: ["Akshan", "Blitzcrank", "Camille", "Lucian", "Lulu", "Malphite", "Poppy", "Rakan", "Shen", "Vi"], champions: { Aatrox: 0, Ahri: 0, Akali: 0, Alistar: 0, Ambessa: 543, Amumu: 0, Anivia: 0, Annie: 1217, Aphelios: 367, Ashe: 0, AurelionSol: 1761, Aurora: 0, Azir: 406, Bard: 0, Belveth: 0, Brand: 0, Braum: 0, Briar: 0, Caitlyn: 0, Cassiopeia: 0, Chogath: 0, Corki: 549, Darius: 0, Diana: 397, DrMundo: 0, Draven: 335, Ekko: 506, Elise: 0, Evelynn: 0, Ezreal: 0, Fiddlesticks: 0, Fiora: 0, Fizz: 0, Galio: 3023, Gangplank: 0, Garen: 45, Gnar: 1163, Gragas: 0, Graves: 360, Gwen: 0, Hecarim: 0, Heimerdinger: 0, Hwei: 35, Illaoi: 0, Irelia: 0, Ivern: 12728, Janna: 3898, JarvanIV: 395, Jax: 0, Jayce: 0, Jhin: 0, Jinx: 0, KSante: 4029, Kaisa: 0, Kalista: 0, Karma: 4975, Karthus: 0, Kassadin: 3234, Katarina: 0, Kayle: 0, Kayn: 0, Kennen: 0, Khazix: 0, Kindred: 0, Kled: 2153, KogMaw: 0, Leblanc: 0, LeeSin: 1434, Leona: 0, Lillia: 0, Lissandra: 0, Locke: 0, Lux: 1061, Malzahar: 0, Maokai: 0, MasterYi: 0, Mel: 1379, Milio: 3697, MissFortune: 0, MonkeyKing: 0, Mordekaiser: 2441, Morgana: 1741, Naafiri: 906, Nami: 0, Nasus: 0, Nautilus: 2891, Neeko: 0, Nidalee: 0, Nilah: 452, Nocturne: 0, Nunu: 301, Olaf: 1469, Orianna: 3771, Ornn: 0, Pantheon: 0, Pyke: 0, Qiyana: 0, Quinn: 0, Rammus: 0, RekSai: 0, Rell: 1322, Renata: 2638, Renekton: 282, Rengar: 0, Riven: 3949, Rumble: 180, Ryze: 1022, Samira: 397, Sejuani: 0, Senna: 143, Seraphine: 96, Sett: 3224, Shaco: 0, Shyvana: 1493, Singed: 0, Sion: 1046, Sivir: 0, Skarner: 1428, Smolder: 0, Sona: 1172, Soraka: 0, Swain: 0, Sylas: 41, Syndra: 0, TahmKench: 1975, Taliyah: 0, Talon: 0, Taric: 1833, Teemo: 0, Thresh: 706, Tristana: 0, Trundle: 0, Tryndamere: 0, TwistedFate: 0, Twitch: 0, Udyr: 429, Urgot: 1986, Varus: 0, Vayne: 0, Veigar: 0, Velkoz: 0, Vex: 498, Viego: 179, Viktor: 693, Vladimir: 0, Volibear: 817, Warwick: 0, Xayah: 0, Xerath: 0, XinZhao: 0, Yasuo: 2153, Yone: 1898, Yorick: 0, Yunara: 0, Yuumi: 2791, Zaahen: 0, Zac: 0, Zed: 0, Zeri: 0, Ziggs: 0, Zilean: 0, Zoe: 0, Zyra: 0 } };
+
   // src/data/dctc-strength.json
   var dctc_strength_default = {
     note: "Don't Change the Channel: simulator shield per fight (usual build, 5 enemies, seeds 7-10) and AramHex win vs the champion's average. strong = 1,000+ shield per fight and real games not leaning against (>= 0 pts). research/augment-interactions/dctc_strength.py",
@@ -35361,7 +37018,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
   };
 
   // src/data/item-buy-slot.json
-  var item_buy_slot_default = { _about: "Median legendary slot (1st to 6th) buyers first buy each item in, all champions, items with 30+ buyers (from data/estimates/item_slots.json: the purchase timelines of all ten players in the owner's archived Mayhem games (1,241 games, 12,410 player rows, 2026-01-18 to 2026-11-27)). Read by the build engine to place a swap in the path (swapsInPath).", items: { "2065": 4, "2501": 3, "2502": 3, "2503": 1, "2504": 3, "2510": 2, "2512": 3, "2517": 4, "2522": 3, "2523": 3, "2524": 3, "2525": 4, "2526": 2, "3003": 3, "3004": 2, "3008": 2, "3031": 3, "3032": 1, "3033": 4, "3036": 4, "3039": 4, "3046": 3, "3053": 4, "3065": 3, "3068": 2, "3071": 3, "3072": 4, "3073": 3, "3074": 2, "3075": 4, "3078": 1, "3083": 3, "3084": 1, "3085": 2, "3087": 1, "3089": 3, "3091": 4, "3094": 3, "3100": 2, "3102": 5, "3107": 4, "3109": 4, "3110": 4, "3115": 2, "3116": 3, "3118": 1, "3119": 2, "3124": 3, "3135": 5, "3137": 5, "3139": 5, "3142": 4, "3143": 4, "3146": 3, "3152": 2, "3153": 3, "3156": 5, "3157": 3, "3161": 3, "3165": 5, "3190": 4, "3222": 4, "3302": 4, "3430": 3, "3504": 3, "3508": 1, "3742": 4, "3748": 3, "3814": 4, "4005": 2, "4011": 2, "4401": 4, "4628": 3, "4629": 4, "4633": 3, "4645": 3, "4646": 3, "6333": 3, "6609": 5, "6610": 2, "6616": 4, "6617": 1, "6620": 3, "6621": 5, "6631": 1, "6653": 2, "6655": 1, "6657": 1, "6662": 2, "6664": 3, "6665": 4, "6672": 2, "6673": 3, "6675": 3, "6676": 2, "6692": 2, "6694": 4, "6695": 4, "6696": 3, "6697": 1, "6698": 3, "6699": 3, "8010": 4, "8020": 4 } };
+  var item_buy_slot_default = { _about: "Median legendary slot (1st to 6th) buyers first buy each item in, all champions, items with 30+ buyers (from data/estimates/item_slots.json: the purchase timelines of all ten players in the owner's archived Mayhem games (1,241 games, 12,410 player rows, 2026-01-18 to 2026-11-27)). champions: a champion's own median where its own players bought the item 30+ times and it differs. Read by the build engine to place a swap in the path (swapsInPath).", items: { "2065": 4, "2501": 3, "2502": 3, "2503": 1, "2504": 3, "2510": 2, "2512": 3, "2517": 4, "2522": 3, "2523": 3, "2524": 3, "2525": 4, "2526": 2, "3003": 3, "3004": 2, "3008": 2, "3031": 3, "3032": 1, "3033": 4, "3036": 4, "3039": 4, "3046": 3, "3053": 4, "3065": 3, "3068": 2, "3071": 3, "3072": 4, "3073": 3, "3074": 2, "3075": 4, "3078": 1, "3083": 3, "3084": 1, "3085": 2, "3087": 1, "3089": 3, "3091": 4, "3094": 3, "3100": 2, "3102": 5, "3107": 4, "3109": 4, "3110": 4, "3115": 2, "3116": 3, "3118": 1, "3119": 2, "3124": 3, "3135": 5, "3137": 5, "3139": 5, "3142": 4, "3143": 4, "3146": 3, "3152": 2, "3153": 3, "3156": 5, "3157": 3, "3161": 3, "3165": 5, "3190": 4, "3222": 4, "3302": 4, "3430": 3, "3504": 3, "3508": 1, "3742": 4, "3748": 3, "3814": 4, "4005": 2, "4011": 2, "4401": 4, "4628": 3, "4629": 4, "4633": 3, "4645": 3, "4646": 3, "6333": 3, "6609": 5, "6610": 2, "6616": 4, "6617": 1, "6620": 3, "6621": 5, "6631": 1, "6653": 2, "6655": 1, "6657": 1, "6662": 2, "6664": 3, "6665": 4, "6672": 2, "6673": 3, "6675": 3, "6676": 2, "6692": 2, "6694": 4, "6695": 4, "6696": 3, "6697": 1, "6698": 3, "6699": 3, "8010": 4, "8020": 4 }, champions: { galio: { "6664": 2 }, twistedfate: { "3089": 4, "3094": 2, "4645": 4 }, leblanc: { "4645": 2, "4646": 2 }, vladimir: { "4629": 2, "4633": 2 }, kayle: { "3115": 1, "3124": 2, "3153": 2 }, masteryi: { "3153": 2, "6676": 1 }, ryze: { "3003": 2, "3089": 4 }, sion: { "2502": 2, "3083": 2 }, sivir: { "3031": 2, "6675": 2 }, soraka: { "6621": 4 }, teemo: { "3089": 4 }, tristana: { "3031": 2, "3153": 4, "6675": 2 }, missfortune: { "3031": 2, "6676": 1 }, ashe: { "3153": 2, "6672": 3 }, morgana: { "3089": 4 }, zilean: { "3003": 2, "3089": 4 }, singed: { "4633": 4 }, twitch: { "3153": 4, "6676": 1 }, karthus: { "2503": 2 }, chogath: { "3083": 2 }, drmundo: { "2501": 4, "3083": 2 }, sona: { "6621": 4 }, kassadin: { "3003": 2, "3118": 3 }, irelia: { "3153": 1 }, janna: { "6621": 4 }, veigar: { "3003": 2 }, trundle: { "4005": 1 }, swain: { "3116": 2, "6653": 3 }, caitlyn: { "2523": 2, "3031": 2, "3036": 3, "6676": 1 }, malphite: { "3075": 3, "4646": 2 }, katarina: { "3124": 4, "3146": 1, "3153": 2, "6672": 1 }, maokai: { "3119": 3 }, elise: { "3089": 2 }, monkeyking: { "6610": 1 }, brand: { "3089": 4, "3165": 4, "4645": 4 }, vayne: { "3031": 2, "3091": 3, "3124": 2, "3153": 1, "3302": 3 }, rumble: { "3089": 4, "6653": 1 }, heimerdinger: { "3089": 4, "3116": 2 }, nidalee: { "4646": 2 }, pantheon: { "6610": 1 }, mordekaiser: { "3116": 2, "4633": 1 }, akali: { "3146": 1, "4645": 2 }, garen: { "3046": 2 }, leona: { "3075": 3 }, malzahar: { "3089": 4 }, riven: { "6696": 1 }, kogmaw: { "3124": 2, "3153": 1 }, shen: { "2502": 2, "6664": 2 }, xerath: { "4645": 2 }, ahri: { "3157": 4 }, graves: { "3031": 2, "6676": 1 }, fizz: { "3089": 4 }, volibear: { "3065": 4 }, varus: { "3124": 2, "6676": 1 }, nautilus: { "2502": 2, "3075": 3, "3083": 4 }, viktor: { "4645": 2 }, fiora: { "3074": 1 }, draven: { "3031": 2, "3036": 3, "6676": 1 }, hecarim: { "3161": 1, "6333": 4 }, darius: { "3053": 3, "6610": 1 }, jayce: { "6694": 3, "6695": 3 }, aurelionsol: { "3089": 4, "3116": 2, "4645": 4, "6653": 3 }, kaisa: { "3089": 4, "3115": 3, "3124": 2, "3153": 4, "6672": 1 }, seraphine: { "3116": 2, "6653": 3 }, zac: { "3065": 2 }, yasuo: { "3031": 2, "3153": 2, "6333": 4 }, velkoz: { "4645": 2 }, taliyah: { "3089": 4 }, akshan: { "3031": 2, "6676": 1 }, belveth: { "3153": 2 }, jhin: { "3031": 2, "3072": 5, "6676": 1 }, kindred: { "3031": 2 }, zeri: { "3072": 5 }, jinx: { "3031": 2, "3153": 4, "6676": 1 }, tahmkench: { "2502": 2, "3083": 2 }, briar: { "6610": 1 }, senna: { "6676": 1 }, lucian: { "6676": 1 }, zed: { "6676": 3, "6696": 2 }, ekko: { "2510": 1 }, qiyana: { "3004": 3 }, aatrox: { "6610": 1 }, nami: { "6621": 4 }, azir: { "3115": 1 }, samira: { "3031": 2, "3036": 3, "6676": 1 }, thresh: { "3083": 2 }, kalista: { "3085": 3, "3124": 2, "3153": 1 }, xayah: { "3031": 2, "6675": 2 }, sylas: { "4633": 2 }, aphelios: { "3031": 2, "6676": 1 }, rell: { "2502": 2 }, pyke: { "6696": 2, "6699": 4 }, yone: { "3031": 2, "3153": 1 }, mel: { "3135": 4 }, yunara: { "3072": 5, "6672": 1 }, locke: { "3100": 1, "4645": 2 }, sett: { "2501": 2 }, lillia: { "3089": 4 }, gwen: { "2510": 1, "3089": 4, "4645": 4 }, zaahen: { "6610": 1 } } };
 
   // src/data/core-strictness.json
   var core_strictness_default = { about: `How demanding each champion's core is (Nico 2026-11-25: "Irelia only wants BotRK, Aphelios has a more demanding
@@ -35369,9 +37026,688 @@ core"). An item is a must-have when most of the champion's players (50%+, the sa
 players" reason) still hold it at game end, on AramHex's 16.22 + 16.23 games (millions per champion). The rest of the
 core is flexible: augments and buys may move or replace it.`, patches: ["16.22", "16.23"], champions: { Annie: { must: [3118, 4645], hold: { "3118": 0.75, "4645": 0.62, "3089": 0.46, "6653": 0.4, "4646": 0.31, "6655": 0.24, "3116": 0.2, "3135": 0.19, "3157": 0.14, "2503": 0.12, "6657": 0.08, "3165": 0.08, "3003": 0.07, "3152": 0.06 } }, Olaf: { must: [3073, 6333, 6631], hold: { "3073": 0.76, "6333": 0.65, "6631": 0.51, "3153": 0.3, "3065": 0.22, "3074": 0.21, "3084": 0.17, "2517": 0.12, "3053": 0.1, "6610": 0.09, "3143": 0.05 } }, Galio: { must: [3084], hold: { "3084": 0.71, "3083": 0.47, "2502": 0.42, "3075": 0.25, "6664": 0.23, "4633": 0.18, "6665": 0.17, "4645": 0.15, "3143": 0.14, "3119": 0.14, "3089": 0.13, "2504": 0.13, "6653": 0.09, "3065": 0.07, "6657": 0.07, "4646": 0.06, "6655": 0.05, "3135": 0.05 } }, TwistedFate: { must: [6655, 4645], hold: { "6655": 0.74, "4645": 0.7, "3089": 0.58, "3100": 0.39, "3135": 0.25, "4646": 0.21, "2503": 0.18, "6653": 0.16, "3094": 0.13, "3003": 0.1, "3157": 0.06, "6657": 0.06 } }, XinZhao: { must: [2510, 3087], hold: { "2510": 0.82, "3087": 0.8, "6333": 0.44, "3065": 0.35, "3084": 0.23, "3153": 0.17, "4633": 0.12, "3115": 0.12, "6610": 0.09, "3089": 0.07 } }, Urgot: { must: [3084], hold: { "3084": 0.84, "3748": 0.58, "3083": 0.4, "2501": 0.33, "3071": 0.26, "6665": 0.24, "3075": 0.22, "2502": 0.19, "2504": 0.12, "6333": 0.12, "3143": 0.07, "3053": 0.07, "3065": 0.07 } }, Leblanc: { must: [4645, 6655, 3089], hold: { "4645": 0.86, "6655": 0.78, "3089": 0.67, "4646": 0.51, "3135": 0.39, "3157": 0.14, "3118": 0.12, "3102": 0.09 } }, Vladimir: { must: [4633, 3089], hold: { "4633": 0.74, "3089": 0.6, "4629": 0.44, "3084": 0.38, "4645": 0.37, "3065": 0.3, "3083": 0.16, "3135": 0.14, "6653": 0.12, "3152": 0.11, "4646": 0.08, "3157": 0.07, "2501": 0.07, "3137": 0.07, "3115": 0.05 } }, Fiddlesticks: { must: [3118, 4645, 6653], hold: { "3118": 0.86, "4645": 0.64, "6653": 0.56, "3157": 0.47, "3089": 0.46, "2503": 0.17, "3116": 0.17, "3135": 0.16, "4646": 0.08, "3165": 0.07, "4633": 0.07, "3065": 0.06 } }, Kayle: { must: [3115], hold: { "3115": 0.67, "3124": 0.56, "3153": 0.45, "2510": 0.41, "3302": 0.3, "3089": 0.28, "4645": 0.22, "3091": 0.17, "3085": 0.15, "6672": 0.13, "3087": 0.13, "4633": 0.06 } }, MasterYi: { must: [6676], hold: { "6676": 0.72, "3153": 0.57, "3031": 0.46, "6333": 0.27, "3036": 0.24, "6675": 0.23, "3124": 0.18, "6697": 0.18, "2517": 0.17, "6672": 0.14, "3091": 0.13, "3073": 0.12, "3508": 0.1, "3302": 0.06 } }, Alistar: { must: [3084], hold: { "3084": 0.73, "3083": 0.52, "2502": 0.44, "3075": 0.25, "3065": 0.22, "3119": 0.19, "6665": 0.17, "4645": 0.14, "2504": 0.13, "3143": 0.13, "3089": 0.12, "4646": 0.1, "6655": 0.09, "6664": 0.07, "4633": 0.06 } }, Ryze: { must: [6657, 3003, 3089], hold: { "6657": 0.95, "3003": 0.91, "3089": 0.59, "3119": 0.43, "2522": 0.3, "4633": 0.22, "3135": 0.17, "3110": 0.16, "4645": 0.13 } }, Sion: { must: [3084], hold: { "3084": 0.88, "3083": 0.59, "2502": 0.58, "3075": 0.31, "2501": 0.26, "6664": 0.2, "3748": 0.2, "6665": 0.18, "3143": 0.12, "2504": 0.12, "6676": 0.08, "3065": 0.07, "3031": 0.07, "6697": 0.05, "3036": 0.05 } }, Sivir: { must: [3031, 6675], hold: { "3031": 0.69, "3032": 0.56, "6675": 0.53, "6676": 0.46, "3036": 0.36, "3153": 0.32, "3033": 0.2, "3072": 0.16, "3087": 0.12, "6672": 0.09, "3085": 0.07, "3508": 0.06, "3046": 0.06 } }, Soraka: { must: [6617, 2526, 3083], hold: { "6617": 0.81, "2526": 0.69, "3083": 0.57, "6621": 0.34, "3504": 0.28, "6657": 0.21, "3065": 0.18, "3107": 0.17, "6616": 0.12, "3119": 0.09, "6620": 0.08, "6665": 0.06 } }, Teemo: { must: [3118, 6653], hold: { "3118": 0.85, "6653": 0.77, "2503": 0.47, "4645": 0.46, "3089": 0.37, "3087": 0.28, "3115": 0.22, "3165": 0.14, "3135": 0.11, "3137": 0.1, "3003": 0.06, "4628": 0.06 } }, Tristana: { must: [3031, 6676], hold: { "3031": 0.71, "6676": 0.58, "6675": 0.48, "3032": 0.46, "3036": 0.42, "3153": 0.39, "3072": 0.18, "3085": 0.12, "3033": 0.12, "6672": 0.12, "3094": 0.07, "3046": 0.05 } }, Warwick: { must: [3153], hold: { "3153": 0.6, "3065": 0.44, "3084": 0.43, "6333": 0.33, "6610": 0.2, "3075": 0.14, "3091": 0.12, "3748": 0.12, "4645": 0.1, "2510": 0.1, "3074": 0.09, "6631": 0.08, "3083": 0.08, "2502": 0.08, "3089": 0.08, "2517": 0.07, "3100": 0.07, "3143": 0.06, "2501": 0.06, "3302": 0.05 } }, Nunu: { must: [4645], hold: { "4645": 0.66, "4646": 0.58, "3089": 0.5, "6655": 0.47, "3135": 0.25, "3084": 0.22, "3065": 0.2, "3083": 0.13, "3118": 0.13, "3102": 0.11, "2502": 0.09, "3075": 0.08, "3157": 0.06, "3152": 0.05 } }, MissFortune: { must: [2503, 6653], hold: { "2503": 0.75, "6653": 0.71, "4645": 0.41, "3089": 0.32, "6676": 0.22, "3031": 0.18, "3116": 0.13, "6696": 0.12, "3165": 0.12, "3036": 0.11, "3003": 0.1, "4628": 0.09, "3135": 0.08, "3137": 0.07, "3072": 0.05 } }, Ashe: { must: [4005, 3118], hold: { "3118": 0.69, "4005": 0.66, "4628": 0.46, "6696": 0.33, "3153": 0.21, "3085": 0.19, "3137": 0.17, "3032": 0.13, "3089": 0.13, "3031": 0.12, "6672": 0.08, "4645": 0.07, "3036": 0.07, "2503": 0.06 } }, Tryndamere: { must: [3031], hold: { "3031": 0.62, "3153": 0.54, "6675": 0.31, "3046": 0.31, "3084": 0.29, "2512": 0.23, "3036": 0.22, "6676": 0.2, "3032": 0.09, "3072": 0.08, "3033": 0.07, "3073": 0.07, "3074": 0.06, "6672": 0.06, "3115": 0.06, "6631": 0.06, "2517": 0.05 } }, Jax: { must: [], hold: { "2510": 0.46, "6333": 0.44, "3078": 0.41, "3153": 0.38, "6610": 0.23, "3084": 0.21, "3146": 0.19, "3091": 0.18, "3161": 0.15, "4633": 0.12, "3157": 0.11, "3115": 0.08, "3065": 0.08, "4645": 0.08, "3089": 0.07, "2517": 0.07 } }, Morgana: { must: [6653, 2503, 3116], hold: { "6653": 0.85, "2503": 0.82, "3116": 0.65, "3089": 0.3, "4645": 0.29, "3157": 0.25, "3165": 0.21, "3003": 0.17, "6655": 0.11, "3135": 0.08, "8010": 0.08 } }, Zilean: { must: [6655, 3003], hold: { "3003": 0.59, "6655": 0.55, "4645": 0.42, "3089": 0.4, "4629": 0.23, "2503": 0.2, "3118": 0.19, "6657": 0.19, "4646": 0.17, "3137": 0.16, "4628": 0.13, "6653": 0.12, "3135": 0.08, "3115": 0.07, "3165": 0.06, "3119": 0.06 } }, Singed: { must: [3116, 6653, 6657], hold: { "3116": 0.79, "6653": 0.72, "6657": 0.57, "4633": 0.27, "3084": 0.25, "3083": 0.22, "4401": 0.18, "3119": 0.18, "3742": 0.15, "6665": 0.12, "3143": 0.09, "3089": 0.06, "2503": 0.06, "4645": 0.06 } }, Evelynn: { must: [4645, 3100, 3089], hold: { "4645": 0.86, "3089": 0.65, "3100": 0.59, "4646": 0.53, "3135": 0.39, "6655": 0.24, "3118": 0.2, "3152": 0.09, "3157": 0.07 } }, Twitch: { must: [3085, 3031], hold: { "3031": 0.61, "3085": 0.61, "6676": 0.54, "3153": 0.41, "3036": 0.35, "2512": 0.34, "3032": 0.25, "4645": 0.12, "3115": 0.12, "3033": 0.11, "3089": 0.1, "3072": 0.07, "6672": 0.06, "2503": 0.05 } }, Karthus: { must: [4645, 3118, 2503, 3089, 6653], hold: { "4645": 0.77, "3118": 0.71, "3089": 0.68, "2503": 0.61, "6653": 0.56, "3135": 0.33, "4628": 0.17, "4646": 0.16, "3137": 0.1, "6696": 0.09, "3003": 0.08, "3115": 0.08, "3165": 0.06, "3100": 0.05 } }, Chogath: { must: [3084, 3083], hold: { "3084": 0.8, "3083": 0.7, "2502": 0.48, "3075": 0.29, "6665": 0.2, "2504": 0.2, "3065": 0.16, "6655": 0.14, "3143": 0.13, "4645": 0.13, "3089": 0.11, "4633": 0.1, "3119": 0.1, "4646": 0.05 } }, Amumu: { must: [3084], hold: { "3084": 0.66, "3083": 0.4, "2502": 0.35, "3118": 0.26, "3075": 0.25, "3068": 0.21, "3119": 0.18, "4645": 0.17, "6665": 0.16, "6653": 0.14, "3089": 0.14, "8020": 0.14, "6664": 0.13, "2504": 0.12, "4646": 0.1, "3143": 0.08, "4633": 0.08, "3065": 0.06 } }, Rammus: { must: [3084, 3075], hold: { "3084": 0.83, "3075": 0.77, "3083": 0.55, "6665": 0.41, "2502": 0.38, "2504": 0.18, "3143": 0.17, "6664": 0.13, "3068": 0.11, "3065": 0.1, "4401": 0.07 } }, Anivia: { must: [6653, 6657, 3003], hold: { "6653": 0.69, "6657": 0.65, "3003": 0.64, "3118": 0.33, "3116": 0.31, "3089": 0.3, "2503": 0.21, "4645": 0.2, "3165": 0.11, "3157": 0.1, "3135": 0.09, "8010": 0.05 } }, Shaco: { must: [], hold: { "6676": 0.48, "3031": 0.4, "6653": 0.4, "2503": 0.38, "6697": 0.34, "4645": 0.31, "6699": 0.3, "3036": 0.26, "3089": 0.25, "3118": 0.11, "3135": 0.09, "6655": 0.09, "3165": 0.06, "3508": 0.05, "3142": 0.05 } }, DrMundo: { must: [3084, 3083], hold: { "3084": 0.96, "3083": 0.85, "3065": 0.5, "2502": 0.48, "2501": 0.28, "3075": 0.25, "3143": 0.14, "6665": 0.12, "2504": 0.07, "3748": 0.06 } }, Sona: { must: [2526, 6617], hold: { "2526": 0.7, "6617": 0.66, "6621": 0.45, "3504": 0.42, "6616": 0.35, "3003": 0.18, "6655": 0.17, "3107": 0.17, "3100": 0.16, "4645": 0.1, "3089": 0.1, "6620": 0.1, "4011": 0.09, "6665": 0.07 } }, Kassadin: { must: [6657, 3003], hold: { "6657": 0.88, "3003": 0.84, "3118": 0.53, "3089": 0.46, "4645": 0.35, "3100": 0.23, "3135": 0.18, "3004": 0.18, "3157": 0.13, "3119": 0.1, "3110": 0.06 } }, Irelia: { must: [3153, 6333], hold: { "3153": 0.78, "6333": 0.7, "3091": 0.28, "3078": 0.26, "6610": 0.25, "2517": 0.22, "6665": 0.18, "3084": 0.17, "3074": 0.14, "3748": 0.11, "3053": 0.09, "3065": 0.07, "3302": 0.06 } }, Janna: { must: [6617], hold: { "6617": 0.58, "2526": 0.54, "3504": 0.38, "4005": 0.36, "6621": 0.3, "6655": 0.27, "3107": 0.21, "3089": 0.14, "6616": 0.13, "4628": 0.13, "6653": 0.12, "4645": 0.12, "3003": 0.11, "3165": 0.08, "2503": 0.06, "4011": 0.05 } }, Gangplank: { must: [3031, 6676], hold: { "3031": 0.63, "6676": 0.61, "3508": 0.48, "3036": 0.39, "3118": 0.33, "6696": 0.32, "6697": 0.15, "3089": 0.15, "4645": 0.15, "4628": 0.12, "6695": 0.08, "6653": 0.08, "3033": 0.08, "2517": 0.08, "3137": 0.07, "2503": 0.06, "3078": 0.05, "3100": 0.05 } }, Corki: { must: [6676, 3031], hold: { "3031": 0.85, "6676": 0.85, "3036": 0.56, "3508": 0.32, "3072": 0.24, "3004": 0.23, "3078": 0.17, "3033": 0.13, "3094": 0.12, "3153": 0.08, "2517": 0.08, "6333": 0.06, "6697": 0.05 } }, Karma: { must: [3118], hold: { "3118": 0.57, "4645": 0.47, "3089": 0.36, "6655": 0.35, "6617": 0.28, "2526": 0.23, "4646": 0.18, "3504": 0.17, "6621": 0.15, "6653": 0.14, "3135": 0.11, "6616": 0.1, "3165": 0.09, "3003": 0.08, "3137": 0.08, "3107": 0.07, "2503": 0.05 } }, Taric: { must: [3084], hold: { "3084": 0.84, "3119": 0.47, "2502": 0.43, "3065": 0.43, "3083": 0.43, "3075": 0.31, "6665": 0.18, "3143": 0.11, "2504": 0.1, "2526": 0.09, "3110": 0.08 } }, Veigar: { must: [3089], hold: { "3089": 0.7, "4645": 0.53, "6657": 0.51, "6655": 0.44, "3003": 0.43, "3135": 0.33, "4646": 0.15, "3083": 0.12, "3157": 0.12, "3118": 0.06, "2503": 0.05, "6653": 0.05 } }, Trundle: { must: [], hold: { "4005": 0.47, "3084": 0.31, "3153": 0.31, "6653": 0.24, "2503": 0.22, "3065": 0.19, "3078": 0.16, "3118": 0.13, "3089": 0.12, "3748": 0.11, "6610": 0.11, "3083": 0.1, "4645": 0.1, "3075": 0.09, "4628": 0.07, "3137": 0.07, "6333": 0.07, "3074": 0.06, "2524": 0.06, "3143": 0.06 } }, Swain: { must: [3084], hold: { "3084": 0.66, "3065": 0.5, "4633": 0.47, "6657": 0.41, "3116": 0.41, "2502": 0.37, "3083": 0.26, "6653": 0.23, "6665": 0.14, "3075": 0.11, "3118": 0.11, "3119": 0.1, "3143": 0.08, "3157": 0.05 } }, Caitlyn: { must: [3031, 6676], hold: { "3031": 0.83, "6676": 0.76, "3036": 0.57, "3032": 0.29, "3094": 0.21, "3153": 0.2, "6696": 0.19, "2523": 0.19, "3072": 0.14, "6697": 0.12, "3033": 0.09, "3085": 0.09 } }, Blitzcrank: { must: [], hold: { "3084": 0.42, "3118": 0.42, "3083": 0.37, "3119": 0.35, "4645": 0.31, "3089": 0.24, "4646": 0.22, "3075": 0.19, "2504": 0.16, "6655": 0.13, "2502": 0.09, "3003": 0.08, "3110": 0.08, "3135": 0.07, "3143": 0.06, "6665": 0.06, "3065": 0.05 } }, Malphite: { must: [3118, 4645], hold: { "3118": 0.68, "4645": 0.62, "3089": 0.48, "4646": 0.43, "3084": 0.28, "6655": 0.21, "3135": 0.2, "3083": 0.16, "2502": 0.16, "3075": 0.12, "3157": 0.07, "2504": 0.07, "6665": 0.06, "3137": 0.05 } }, Katarina: { must: [6672, 3153, 3302], hold: { "6672": 0.84, "3153": 0.81, "3302": 0.69, "3748": 0.36, "6333": 0.24, "3146": 0.14, "3073": 0.13, "4645": 0.12, "3084": 0.11, "3089": 0.06, "3091": 0.06, "2517": 0.05 } }, Nocturne: { must: [6696, 6697, 6676], hold: { "6696": 0.77, "6697": 0.69, "6676": 0.69, "3073": 0.35, "3031": 0.21, "3036": 0.2, "6698": 0.16, "3004": 0.14, "3814": 0.13, "6694": 0.1, "6699": 0.1, "6333": 0.1, "2517": 0.09, "3033": 0.08, "3153": 0.07, "6695": 0.06 } }, Maokai: { must: [], hold: { "6653": 0.5, "2503": 0.44, "3084": 0.43, "3118": 0.31, "2502": 0.27, "3083": 0.27, "3065": 0.22, "3089": 0.19, "4645": 0.18, "3075": 0.15, "3119": 0.12, "4005": 0.09, "6665": 0.08, "3137": 0.08, "4628": 0.07, "3165": 0.07, "8010": 0.05 } }, Renekton: { must: [6333], hold: { "6333": 0.63, "6610": 0.37, "3161": 0.33, "6692": 0.32, "2517": 0.28, "6697": 0.24, "3084": 0.23, "3065": 0.21, "3071": 0.19, "3053": 0.16, "3083": 0.07, "3074": 0.07, "2501": 0.07, "3075": 0.06 } }, JarvanIV: { must: [6697], hold: { "6697": 0.6, "6676": 0.53, "6696": 0.53, "6333": 0.25, "3084": 0.24, "3031": 0.22, "3036": 0.2, "3083": 0.15, "6610": 0.11, "2517": 0.11, "6692": 0.1, "2502": 0.09, "6699": 0.09, "2501": 0.09, "6698": 0.07, "6695": 0.06, "3075": 0.05 } }, Elise: { must: [4645, 6655], hold: { "4645": 0.81, "6655": 0.6, "3089": 0.56, "4646": 0.38, "3100": 0.31, "3135": 0.3, "6653": 0.2, "2503": 0.19, "3157": 0.08, "3115": 0.05 } }, Orianna: { must: [4645, 3089, 6655], hold: { "4645": 0.79, "3089": 0.64, "6655": 0.54, "3135": 0.32, "4646": 0.29, "3118": 0.28, "2503": 0.24, "3157": 0.17, "3003": 0.15, "6653": 0.13, "3165": 0.06, "3137": 0.05 } }, MonkeyKing: { must: [], hold: { "6333": 0.47, "6697": 0.33, "6610": 0.29, "6676": 0.29, "3084": 0.27, "3078": 0.24, "2517": 0.21, "3071": 0.16, "3083": 0.15, "3031": 0.15, "6692": 0.13, "2501": 0.13, "3036": 0.12, "6696": 0.07, "3508": 0.07, "2502": 0.06, "3156": 0.06, "3074": 0.06, "6699": 0.06, "3053": 0.05, "3033": 0.05 } }, Brand: { must: [6653, 2503, 3116], hold: { "6653": 0.9, "2503": 0.82, "3116": 0.62, "4645": 0.43, "3089": 0.3, "3118": 0.22, "3165": 0.16, "8010": 0.14, "3135": 0.12, "3003": 0.1, "3157": 0.1 } }, LeeSin: { must: [6697], hold: { "6697": 0.78, "6333": 0.57, "6676": 0.49, "6692": 0.37, "2517": 0.25, "6610": 0.16, "3071": 0.13, "3036": 0.13, "6696": 0.12, "3074": 0.11, "6699": 0.1, "3031": 0.09, "3156": 0.08, "6695": 0.07, "3084": 0.07, "3033": 0.06 } }, Vayne: { must: [3153], hold: { "3153": 0.69, "3124": 0.44, "3031": 0.35, "6672": 0.31, "3302": 0.27, "2512": 0.22, "6676": 0.2, "3091": 0.2, "6665": 0.16, "3036": 0.12, "3073": 0.11, "3046": 0.11, "3032": 0.09, "3508": 0.07, "3143": 0.07, "3072": 0.06 } }, Rumble: { must: [6653, 4645], hold: { "6653": 0.91, "4645": 0.76, "3089": 0.53, "3118": 0.33, "4633": 0.24, "3135": 0.21, "3157": 0.21, "8010": 0.21, "3116": 0.19, "3165": 0.1, "2503": 0.09, "4646": 0.08 } }, Cassiopeia: { must: [6653, 6657, 3003, 3116], hold: { "6653": 0.75, "6657": 0.68, "3003": 0.65, "3116": 0.57, "3089": 0.3, "2503": 0.22, "4633": 0.18, "4645": 0.16, "3165": 0.15, "3135": 0.1, "8010": 0.07 } }, Skarner: { must: [3084], hold: { "3084": 0.7, "3083": 0.46, "2502": 0.46, "6653": 0.34, "3119": 0.3, "3075": 0.25, "6665": 0.21, "2504": 0.2, "3065": 0.18, "3143": 0.18, "6664": 0.06, "2501": 0.05 } }, Heimerdinger: { must: [6653, 2503, 3116], hold: { "6653": 0.83, "2503": 0.75, "3116": 0.71, "3089": 0.4, "4645": 0.31, "3157": 0.23, "3165": 0.18, "3118": 0.17, "3135": 0.13, "3003": 0.13, "6655": 0.06 } }, Nasus: { must: [], hold: { "3078": 0.33, "3065": 0.33, "2503": 0.28, "3084": 0.28, "6653": 0.28, "3110": 0.19, "3116": 0.18, "6662": 0.16, "3075": 0.15, "4645": 0.12, "3508": 0.11, "3089": 0.11, "6610": 0.1, "3083": 0.1, "4401": 0.09, "6333": 0.09, "3031": 0.08, "2517": 0.08, "3143": 0.08, "6665": 0.07, "3036": 0.07, "6676": 0.06, "2502": 0.05 } }, Nidalee: { must: [6655, 4645, 3089], hold: { "6655": 0.8, "4645": 0.79, "3089": 0.65, "4646": 0.39, "3135": 0.32, "4628": 0.22, "2503": 0.15, "6653": 0.15, "3100": 0.12, "3003": 0.1, "3157": 0.05 } }, Udyr: { must: [4645, 6653], hold: { "4645": 0.69, "6653": 0.63, "3118": 0.51, "3089": 0.49, "3135": 0.26, "4646": 0.21, "2503": 0.15, "6676": 0.14, "3031": 0.12, "6697": 0.12, "3116": 0.12, "3036": 0.09, "2510": 0.07 } }, Poppy: { must: [3084, 2502], hold: { "3084": 0.9, "2502": 0.58, "3083": 0.58, "3075": 0.35, "6665": 0.25, "2504": 0.23, "3119": 0.17, "3065": 0.16, "3143": 0.16, "6664": 0.09, "2501": 0.09 } }, Gragas: { must: [4645], hold: { "4645": 0.63, "3089": 0.47, "6655": 0.45, "4646": 0.32, "3100": 0.25, "3084": 0.23, "3135": 0.18, "3118": 0.18, "2502": 0.13, "3065": 0.12, "3083": 0.12, "6657": 0.12, "3119": 0.09, "3075": 0.06, "3157": 0.05 } }, Pantheon: { must: [6697], hold: { "6697": 0.67, "6676": 0.46, "6333": 0.43, "6692": 0.25, "3084": 0.22, "2517": 0.21, "3036": 0.17, "6699": 0.16, "3083": 0.15, "6610": 0.14, "3161": 0.11, "3031": 0.1, "2501": 0.1, "3071": 0.1, "6695": 0.07, "3153": 0.07, "2502": 0.07, "3033": 0.06 } }, Ezreal: { must: [3004], hold: { "3004": 0.65, "3078": 0.34, "6676": 0.21, "3118": 0.21, "3161": 0.21, "3508": 0.21, "4645": 0.2, "3089": 0.19, "3003": 0.18, "6694": 0.17, "3031": 0.17, "3153": 0.15, "2517": 0.15, "3100": 0.14, "3036": 0.12, "3033": 0.08, "4628": 0.06, "3135": 0.06 } }, Mordekaiser: { must: [4633], hold: { "4633": 0.77, "3116": 0.49, "3084": 0.47, "3065": 0.41, "6653": 0.38, "2502": 0.22, "3075": 0.17, "6665": 0.17, "3073": 0.15, "3083": 0.15, "2510": 0.13, "3115": 0.11, "3143": 0.1, "3089": 0.07, "4645": 0.05 } }, Yorick: { must: [3084], hold: { "3084": 0.64, "3065": 0.34, "6610": 0.32, "6662": 0.3, "3083": 0.25, "3075": 0.22, "3078": 0.17, "3161": 0.12, "2502": 0.11, "6653": 0.1, "2501": 0.09, "6694": 0.07, "3004": 0.06, "3143": 0.06, "6697": 0.05, "6665": 0.05 } }, Akali: { must: [4645], hold: { "4645": 0.84, "3089": 0.57, "3146": 0.54, "4646": 0.4, "3135": 0.28, "3157": 0.28, "3100": 0.26, "3152": 0.19, "4633": 0.15, "3084": 0.1 } }, Kennen: { must: [4645], hold: { "4645": 0.8, "3089": 0.57, "4646": 0.53, "3152": 0.44, "3157": 0.43, "3118": 0.37, "3135": 0.3, "6653": 0.07 } }, Garen: { must: [6631, 3046], hold: { "6631": 0.61, "3046": 0.55, "3031": 0.46, "3084": 0.35, "3083": 0.17, "6676": 0.15, "3036": 0.15, "3033": 0.14, "3071": 0.13, "3075": 0.13, "3065": 0.11, "2502": 0.11, "3742": 0.1, "6333": 0.08, "6697": 0.07, "2501": 0.07, "2517": 0.06, "4401": 0.05 } }, Leona: { must: [3084, 3083, 2502], hold: { "3084": 0.94, "3083": 0.65, "2502": 0.59, "3075": 0.37, "6665": 0.25, "2504": 0.18, "3065": 0.16, "3143": 0.14, "6664": 0.13, "3119": 0.12, "3068": 0.06 } }, Malzahar: { must: [6653, 2503, 3116], hold: { "6653": 0.88, "2503": 0.83, "3116": 0.62, "4645": 0.38, "3089": 0.29, "3165": 0.19, "3118": 0.16, "3003": 0.15, "8010": 0.14, "3135": 0.11, "3157": 0.05 } }, Talon: { must: [6697, 6696, 6676], hold: { "6697": 0.87, "6696": 0.75, "6676": 0.68, "6699": 0.32, "6694": 0.27, "3036": 0.27, "3031": 0.19, "6695": 0.18, "2517": 0.16, "3814": 0.15, "6333": 0.12, "3033": 0.1, "6692": 0.09, "3142": 0.07, "6698": 0.07 } }, Riven: { must: [6697, 6333], hold: { "6333": 0.67, "6697": 0.64, "2517": 0.5, "3161": 0.28, "6692": 0.27, "6610": 0.25, "3071": 0.15, "6676": 0.11, "3036": 0.09, "3084": 0.09, "3074": 0.08, "6696": 0.08, "3031": 0.08, "3156": 0.06 } }, KogMaw: { must: [], hold: { "3153": 0.46, "3124": 0.45, "3085": 0.39, "4645": 0.29, "3302": 0.27, "3003": 0.24, "3089": 0.24, "3118": 0.23, "6653": 0.21, "6672": 0.13, "2503": 0.13, "3091": 0.13, "3115": 0.12, "2510": 0.11, "6655": 0.1, "3135": 0.08, "6675": 0.05 } }, Shen: { must: [3084, 3083, 2502], hold: { "3084": 0.95, "3083": 0.65, "2502": 0.62, "3075": 0.33, "3748": 0.26, "3065": 0.19, "6665": 0.17, "6664": 0.14, "3143": 0.14, "2504": 0.13, "2501": 0.1 } }, Lux: { must: [6655, 4645], hold: { "4645": 0.72, "6655": 0.68, "3089": 0.6, "3118": 0.39, "4646": 0.34, "3135": 0.26, "4628": 0.16, "3003": 0.15, "2503": 0.15, "6653": 0.11, "3157": 0.09, "3165": 0.07 } }, Xerath: { must: [4645, 6655, 3089], hold: { "4645": 0.76, "6655": 0.67, "3089": 0.63, "4628": 0.37, "3135": 0.31, "2503": 0.23, "6653": 0.18, "3118": 0.18, "3003": 0.18, "4646": 0.16, "3157": 0.07, "3165": 0.06 } }, Shyvana: { must: [2510], hold: { "2510": 0.55, "3084": 0.46, "4633": 0.43, "6653": 0.41, "4645": 0.33, "3089": 0.21, "3083": 0.17, "6333": 0.13, "2502": 0.13, "6665": 0.11, "3135": 0.07, "2501": 0.07, "3161": 0.06, "6610": 0.06, "4646": 0.06, "3075": 0.05 } }, Ahri: { must: [4645, 6655, 3089], hold: { "4645": 0.81, "3089": 0.62, "6655": 0.58, "3118": 0.3, "4646": 0.3, "3135": 0.29, "2503": 0.18, "6653": 0.17, "3157": 0.17, "3165": 0.07, "3003": 0.07, "6657": 0.06, "3137": 0.05 } }, Graves: { must: [6676, 3031, 3036], hold: { "6676": 0.94, "3031": 0.85, "3036": 0.65, "6697": 0.44, "3072": 0.33, "6696": 0.15, "6673": 0.1, "3033": 0.1, "6333": 0.08, "2517": 0.08, "6695": 0.05 } }, Fizz: { must: [4645, 3100], hold: { "4645": 0.74, "3100": 0.72, "3089": 0.56, "6655": 0.4, "4646": 0.31, "3135": 0.26, "3157": 0.26, "3084": 0.14, "2502": 0.07, "2510": 0.06, "4633": 0.06, "3083": 0.06 } }, Volibear: { must: [2510, 3087], hold: { "2510": 0.67, "3087": 0.63, "3084": 0.41, "3065": 0.28, "4645": 0.22, "4633": 0.22, "2502": 0.2, "3083": 0.16, "3089": 0.15, "3115": 0.15, "6675": 0.13, "3075": 0.11, "6665": 0.11, "3146": 0.08, "3143": 0.06, "6657": 0.06 } }, Rengar: { must: [6697, 6676], hold: { "6697": 0.82, "6676": 0.8, "3031": 0.57, "3036": 0.5, "6699": 0.39, "6698": 0.16, "6333": 0.11, "2517": 0.1, "6696": 0.09, "3814": 0.07, "6695": 0.07, "3033": 0.06 } }, Varus: { must: [], hold: { "6676": 0.52, "6697": 0.38, "3004": 0.38, "3153": 0.28, "3085": 0.19, "3115": 0.19, "3031": 0.17, "6694": 0.17, "4645": 0.16, "3124": 0.16, "3089": 0.15, "3036": 0.11, "3302": 0.1, "3087": 0.1, "3814": 0.1, "6699": 0.08, "2510": 0.08, "6695": 0.06, "3135": 0.06, "3118": 0.06, "4646": 0.05 } }, Nautilus: { must: [3084, 3083], hold: { "3084": 0.9, "3083": 0.63, "2502": 0.54, "3075": 0.35, "3065": 0.21, "6665": 0.2, "3119": 0.18, "2504": 0.17, "3143": 0.14, "6664": 0.1 } }, Viktor: { must: [4645], hold: { "4645": 0.74, "3089": 0.61, "2503": 0.49, "6655": 0.43, "6653": 0.34, "3135": 0.32, "3100": 0.23, "3157": 0.13, "4646": 0.12, "3003": 0.1, "6657": 0.09, "3165": 0.07, "3118": 0.05 } }, Sejuani: { must: [3084, 3083, 2502], hold: { "3084": 0.92, "3083": 0.72, "2502": 0.58, "3075": 0.38, "2504": 0.23, "6665": 0.23, "3119": 0.18, "3065": 0.16, "3143": 0.15, "6664": 0.13 } }, Fiora: { must: [6333, 3074, 3078], hold: { "3074": 0.75, "6333": 0.7, "3078": 0.52, "2517": 0.36, "3161": 0.23, "6610": 0.15, "3084": 0.12, "3065": 0.1, "6697": 0.09, "3156": 0.07, "3153": 0.07 } }, Ziggs: { must: [6653, 4645, 2503], hold: { "6653": 0.62, "4645": 0.62, "2503": 0.57, "3089": 0.52, "6655": 0.42, "3003": 0.24, "3135": 0.21, "3118": 0.19, "3165": 0.13, "4628": 0.11, "4646": 0.07, "3116": 0.06, "3157": 0.06 } }, Lulu: { must: [6617, 2526, 3504], hold: { "6617": 0.73, "2526": 0.65, "3504": 0.6, "3107": 0.29, "6621": 0.28, "6616": 0.21, "2065": 0.17, "3222": 0.15, "3190": 0.15, "6655": 0.09, "4011": 0.08 } }, Draven: { must: [6676, 3031, 3036], hold: { "6676": 0.91, "3031": 0.87, "3036": 0.64, "6697": 0.37, "3072": 0.33, "6696": 0.24, "3508": 0.15, "3094": 0.12, "3033": 0.08, "3153": 0.07, "3032": 0.06, "2517": 0.06, "3046": 0.05, "2523": 0.05 } }, Hecarim: { must: [3161, 6333, 3004, 2517], hold: { "3161": 0.74, "6333": 0.66, "2517": 0.64, "3004": 0.59, "6697": 0.25, "3065": 0.18, "6692": 0.1, "3084": 0.07, "3071": 0.06 } }, Khazix: { must: [6697, 6676], hold: { "6697": 0.9, "6676": 0.68, "6699": 0.51, "6694": 0.39, "3004": 0.32, "6695": 0.21, "3036": 0.19, "3814": 0.19, "2517": 0.16, "6333": 0.12, "3031": 0.1, "3033": 0.08, "6692": 0.06, "3142": 0.06, "6698": 0.06 } }, Darius: { must: [], hold: { "3084": 0.42, "6333": 0.36, "3065": 0.3, "6631": 0.26, "3053": 0.22, "3083": 0.2, "6610": 0.2, "3078": 0.18, "3742": 0.17, "2501": 0.15, "2502": 0.14, "4401": 0.12, "6676": 0.12, "3031": 0.11, "6697": 0.11, "3075": 0.09, "2517": 0.09, "3071": 0.09, "3161": 0.09, "3143": 0.07, "6665": 0.07, "3036": 0.06 } }, Jayce: { must: [6697, 6676, 3004], hold: { "6697": 0.8, "6676": 0.69, "3004": 0.63, "6694": 0.34, "6699": 0.34, "3036": 0.24, "3031": 0.19, "6695": 0.18, "2517": 0.12, "6692": 0.11, "3814": 0.09, "3033": 0.08, "3161": 0.07 } }, Lissandra: { must: [4645, 3118], hold: { "4645": 0.73, "3118": 0.61, "3157": 0.53, "3089": 0.52, "6655": 0.27, "6653": 0.26, "3135": 0.23, "4646": 0.17, "2503": 0.13, "6657": 0.11, "3165": 0.08, "3137": 0.08 } }, Diana: { must: [], hold: { "4645": 0.5, "3084": 0.46, "3089": 0.34, "4646": 0.32, "4633": 0.3, "2502": 0.29, "2510": 0.26, "3157": 0.19, "3083": 0.15, "3135": 0.14, "3115": 0.13, "3118": 0.11, "6655": 0.09, "3152": 0.08, "3100": 0.08, "3065": 0.07, "6665": 0.06, "3075": 0.05, "6664": 0.05 } }, Quinn: { must: [6676, 3031], hold: { "6676": 0.85, "3031": 0.74, "3036": 0.52, "3153": 0.42, "3032": 0.23, "6699": 0.18, "3072": 0.14, "3087": 0.12, "3033": 0.11, "6672": 0.1, "3094": 0.08, "3085": 0.08 } }, Syndra: { must: [4645, 6655, 3089], hold: { "4645": 0.84, "3089": 0.67, "6655": 0.63, "3135": 0.38, "4646": 0.31, "2503": 0.29, "3157": 0.18, "6653": 0.1, "3003": 0.08, "3118": 0.08, "3102": 0.06, "3137": 0.05, "3165": 0.05 } }, AurelionSol: { must: [3116, 6653], hold: { "3116": 0.9, "6653": 0.75, "6657": 0.47, "2503": 0.43, "4645": 0.34, "3089": 0.31, "3003": 0.29, "8010": 0.18, "3165": 0.1, "3135": 0.1, "3083": 0.07, "3157": 0.06, "3118": 0.06 } }, Kayn: { must: [6697], hold: { "6697": 0.89, "6333": 0.57, "6696": 0.49, "2517": 0.4, "6676": 0.35, "6699": 0.17, "6692": 0.16, "3036": 0.15, "3161": 0.12, "3004": 0.11, "3071": 0.09, "3031": 0.09, "6694": 0.07, "6695": 0.06, "3065": 0.06, "3033": 0.06 } }, Zoe: { must: [6655, 4645, 3089], hold: { "6655": 0.87, "4645": 0.84, "3089": 0.63, "4646": 0.44, "3135": 0.34, "3100": 0.17, "4628": 0.16, "3157": 0.08 } }, Zyra: { must: [6653, 2503, 3116], hold: { "6653": 0.87, "2503": 0.82, "3116": 0.73, "4645": 0.32, "3089": 0.28, "3165": 0.24, "3118": 0.15, "8010": 0.13, "3003": 0.12, "3135": 0.09, "3157": 0.07 } }, Kaisa: { must: [6655, 4645], hold: { "6655": 0.61, "4645": 0.61, "3089": 0.45, "2510": 0.34, "4628": 0.29, "3115": 0.29, "3087": 0.2, "3004": 0.19, "3135": 0.16, "3124": 0.15, "6672": 0.13, "3153": 0.12, "4646": 0.1, "3302": 0.08, "6676": 0.06 } }, Seraphine: { must: [3116], hold: { "3116": 0.56, "6653": 0.51, "4645": 0.44, "2503": 0.43, "3089": 0.36, "3118": 0.34, "6655": 0.28, "3003": 0.18, "3165": 0.15, "3137": 0.08, "2526": 0.08, "3135": 0.08, "6617": 0.07, "4646": 0.06, "3157": 0.05 } }, Gnar: { must: [], hold: { "3084": 0.43, "3078": 0.34, "3153": 0.25, "3083": 0.23, "3091": 0.22, "3071": 0.21, "2510": 0.2, "6333": 0.2, "4645": 0.17, "3115": 0.16, "2501": 0.13, "3089": 0.13, "3053": 0.12, "3143": 0.11, "2504": 0.08, "3075": 0.08, "3135": 0.06, "3087": 0.06, "6665": 0.05 } }, Zac: { must: [3084, 3065], hold: { "3084": 0.84, "3065": 0.61, "2502": 0.53, "3083": 0.52, "3075": 0.26, "6665": 0.17, "3143": 0.16, "4633": 0.15, "6664": 0.09, "4645": 0.07, "2504": 0.07, "6653": 0.07, "3068": 0.06, "3089": 0.06 } }, Yasuo: { must: [3430], hold: { "3430": 0.71, "3153": 0.55, "3031": 0.48, "6333": 0.47, "3032": 0.42, "3046": 0.17, "3072": 0.11, "6665": 0.1, "3091": 0.09, "6673": 0.09, "3084": 0.08, "3065": 0.07, "6672": 0.07, "3036": 0.07, "3033": 0.06 } }, Velkoz: { must: [4645], hold: { "4645": 0.73, "3089": 0.58, "6655": 0.5, "6653": 0.47, "2503": 0.4, "3135": 0.25, "3118": 0.22, "3003": 0.13, "4646": 0.13, "3157": 0.12, "3165": 0.1, "4628": 0.1, "3116": 0.08 } }, Taliyah: { must: [4645, 2503], hold: { "4645": 0.7, "3089": 0.54, "2503": 0.51, "6655": 0.46, "6653": 0.43, "3135": 0.26, "3116": 0.22, "4646": 0.15, "3003": 0.13, "3157": 0.12, "3165": 0.08, "3137": 0.06 } }, Camille: { must: [3078, 6333], hold: { "3078": 0.86, "6333": 0.68, "3074": 0.45, "6610": 0.27, "2517": 0.2, "3161": 0.16, "3053": 0.15, "3084": 0.12, "3156": 0.07, "6697": 0.07, "3065": 0.06, "3748": 0.05 } }, Akshan: { must: [6676, 3031], hold: { "6676": 0.87, "3031": 0.8, "3036": 0.55, "3153": 0.41, "6672": 0.21, "6696": 0.14, "3032": 0.12, "3033": 0.12, "3072": 0.11, "3094": 0.1, "3087": 0.1, "3085": 0.08, "6697": 0.06 } }, Belveth: { must: [3153, 6672], hold: { "3153": 0.67, "6672": 0.59, "6333": 0.47, "3091": 0.21, "3032": 0.18, "3124": 0.16, "3302": 0.16, "3084": 0.15, "3031": 0.13, "3036": 0.09, "6673": 0.09, "2517": 0.08, "6676": 0.08, "6665": 0.07, "3748": 0.05 } }, Braum: { must: [3084, 3083], hold: { "3084": 0.84, "3083": 0.65, "2502": 0.44, "3075": 0.36, "2504": 0.27, "6665": 0.24, "3119": 0.21, "3143": 0.15, "3065": 0.14, "6664": 0.06, "3109": 0.06, "3110": 0.05 } }, Jhin: { must: [6676, 3031], hold: { "6676": 0.89, "3031": 0.85, "3036": 0.6, "3094": 0.4, "6697": 0.28, "3072": 0.2, "6696": 0.17, "3046": 0.1, "3033": 0.1, "2523": 0.09, "3095": 0.07 } }, Kindred: { must: [6676, 3031], hold: { "6676": 0.74, "3031": 0.67, "3153": 0.57, "3036": 0.42, "3085": 0.38, "3032": 0.33, "6672": 0.17, "3033": 0.13, "3072": 0.12, "3094": 0.07 } }, Zeri: { must: [3031, 3085, 3032], hold: { "3031": 0.69, "3085": 0.64, "3032": 0.63, "3036": 0.41, "3087": 0.27, "2512": 0.26, "3153": 0.2, "3072": 0.17, "3033": 0.15, "6676": 0.13 } }, Jinx: { must: [3031, 3085, 6676], hold: { "3031": 0.68, "3085": 0.63, "6676": 0.6, "3036": 0.41, "3032": 0.38, "3153": 0.31, "3072": 0.14, "3033": 0.12, "2523": 0.1, "6672": 0.09, "6696": 0.08, "3094": 0.07, "3046": 0.06 } }, TahmKench: { must: [3084, 3083], hold: { "3084": 0.96, "3083": 0.75, "2502": 0.38, "4633": 0.36, "2510": 0.31, "3065": 0.24, "3075": 0.15, "3089": 0.13, "6665": 0.11, "3143": 0.08, "2504": 0.06, "4645": 0.05, "2501": 0.05 } }, Briar: { must: [6676, 6333], hold: { "6676": 0.66, "6333": 0.63, "6697": 0.5, "2517": 0.42, "3031": 0.31, "3036": 0.26, "3153": 0.14, "3065": 0.13, "6610": 0.13, "3033": 0.1, "3084": 0.1, "6692": 0.07, "3748": 0.06, "3074": 0.06 } }, Viego: { must: [6676, 3031], hold: { "6676": 0.92, "3031": 0.72, "3036": 0.55, "6333": 0.44, "3153": 0.27, "6697": 0.23, "6673": 0.2, "6672": 0.14, "2517": 0.1, "3033": 0.08 } }, Senna: { must: [], hold: { "6676": 0.55, "3031": 0.54, "3087": 0.46, "3153": 0.36, "3094": 0.34, "3036": 0.25, "3085": 0.22, "3004": 0.14, "6672": 0.14, "3033": 0.11, "4011": 0.1, "2523": 0.1, "3072": 0.06, "3071": 0.06 } }, Lucian: { must: [3031, 6676, 3036], hold: { "3031": 0.85, "6676": 0.84, "3036": 0.59, "6696": 0.44, "3508": 0.28, "6675": 0.21, "3153": 0.17, "3072": 0.14, "3033": 0.09, "2517": 0.07, "6697": 0.06 } }, Zed: { must: [6697, 6696], hold: { "6697": 0.89, "6696": 0.74, "6676": 0.58, "6699": 0.5, "6694": 0.28, "2517": 0.21, "3036": 0.21, "6695": 0.18, "6692": 0.14, "3031": 0.13, "3814": 0.12, "6333": 0.12, "3033": 0.08, "6698": 0.05 } }, Kled: { must: [3084], hold: { "3748": 0.63, "3084": 0.61, "2501": 0.41, "6333": 0.26, "6610": 0.21, "3083": 0.2, "3053": 0.16, "3071": 0.12, "3153": 0.1, "6697": 0.09, "6698": 0.09, "2517": 0.08, "6631": 0.07, "3075": 0.07, "3036": 0.06, "6676": 0.06, "2502": 0.06 } }, Ekko: { must: [4645, 2510, 3089], hold: { "4645": 0.88, "2510": 0.76, "3089": 0.69, "3135": 0.38, "4646": 0.29, "6655": 0.25, "3157": 0.19, "3100": 0.18, "3152": 0.09 } }, Qiyana: { must: [6697, 6696], hold: { "6697": 0.89, "6696": 0.59, "6676": 0.49, "6699": 0.48, "6694": 0.29, "3004": 0.23, "3036": 0.19, "6695": 0.18, "2517": 0.17, "6333": 0.12, "3814": 0.12, "6698": 0.09, "3031": 0.08, "3033": 0.07 } }, Vi: { must: [6697, 6676], hold: { "6676": 0.63, "6697": 0.61, "6333": 0.4, "3031": 0.34, "3036": 0.25, "6692": 0.22, "6610": 0.17, "2517": 0.15, "3084": 0.15, "6696": 0.09, "3071": 0.08, "3083": 0.07, "6699": 0.06, "3033": 0.06, "2501": 0.05 } }, Aatrox: { must: [6697, 6333], hold: { "6333": 0.63, "6697": 0.62, "2517": 0.48, "6610": 0.34, "3161": 0.21, "3065": 0.21, "6692": 0.19, "3084": 0.17, "2501": 0.1, "3053": 0.08, "6676": 0.07, "6699": 0.07, "3031": 0.06, "3083": 0.06, "3036": 0.06, "6694": 0.06, "3156": 0.05 } }, Nami: { must: [6617, 2526], hold: { "6617": 0.64, "2526": 0.62, "4005": 0.45, "3504": 0.44, "6621": 0.29, "6616": 0.26, "3118": 0.23, "3107": 0.19, "3003": 0.11, "6655": 0.1, "3089": 0.09, "4645": 0.08, "3165": 0.08, "6653": 0.06 } }, Azir: { must: [3115, 4645], hold: { "3115": 0.96, "4645": 0.61, "3089": 0.47, "6653": 0.41, "3116": 0.25, "3135": 0.23, "2503": 0.16, "3157": 0.16, "6655": 0.14, "2510": 0.12, "4633": 0.05 } }, Yuumi: { must: [6617, 2526], hold: { "6617": 0.78, "2526": 0.7, "3504": 0.57, "6621": 0.42, "3222": 0.33, "6616": 0.27, "3107": 0.25, "6655": 0.12, "3109": 0.09, "3089": 0.09, "2065": 0.07, "4645": 0.07, "3083": 0.06, "3165": 0.06 } }, Samira: { must: [6676, 3031], hold: { "6676": 0.97, "3031": 0.87, "3036": 0.62, "3072": 0.34, "6673": 0.3, "6333": 0.25, "6697": 0.23, "3033": 0.11, "2517": 0.06 } }, Thresh: { must: [3084, 3083], hold: { "3084": 0.84, "3083": 0.64, "2502": 0.42, "3119": 0.29, "3075": 0.27, "2504": 0.25, "6665": 0.23, "3065": 0.14, "3143": 0.13, "4401": 0.08 } }, Illaoi: { must: [3084], hold: { "3084": 0.81, "3065": 0.48, "3083": 0.44, "6610": 0.33, "2501": 0.32, "6333": 0.25, "3075": 0.2, "2502": 0.18, "6662": 0.18, "3143": 0.09, "3053": 0.09, "2504": 0.08, "6665": 0.08, "2517": 0.08, "3071": 0.08 } }, RekSai: { must: [], hold: { "3084": 0.58, "3748": 0.37, "2502": 0.36, "3065": 0.26, "6333": 0.23, "3083": 0.2, "6697": 0.15, "2501": 0.15, "6610": 0.13, "3075": 0.12, "6676": 0.1, "3143": 0.09, "2517": 0.08, "3036": 0.07, "3161": 0.06, "3031": 0.06, "6665": 0.06, "6692": 0.05 } }, Ivern: { must: [6617, 2526], hold: { "6617": 0.68, "2526": 0.59, "3504": 0.41, "6621": 0.29, "3118": 0.28, "6616": 0.23, "3107": 0.22, "4005": 0.18, "3116": 0.16, "6653": 0.1, "4011": 0.09, "3190": 0.09, "3089": 0.06, "2065": 0.05 } }, Kalista: { must: [3153, 3085], hold: { "3153": 0.73, "3085": 0.64, "3124": 0.53, "3302": 0.43, "3087": 0.33, "6665": 0.24, "6676": 0.18, "3091": 0.18, "3031": 0.11, "3072": 0.09, "6672": 0.08, "3036": 0.08 } }, Bard: { must: [], hold: { "3087": 0.49, "3115": 0.43, "6655": 0.4, "3100": 0.4, "3153": 0.24, "3094": 0.23, "3089": 0.2, "3124": 0.19, "4645": 0.17, "6672": 0.1, "4011": 0.08, "3084": 0.07, "3085": 0.06, "4646": 0.05 } }, Rakan: { must: [3084], hold: { "3084": 0.7, "3083": 0.47, "2502": 0.4, "3119": 0.37, "3075": 0.26, "3050": 0.22, "2504": 0.16, "6665": 0.16, "3190": 0.16, "3143": 0.1, "3065": 0.09, "3109": 0.08, "2065": 0.05 } }, Xayah: { must: [3031, 6675, 6676], hold: { "3031": 0.72, "6675": 0.6, "6676": 0.59, "3032": 0.46, "3036": 0.44, "3153": 0.33, "3072": 0.21, "3033": 0.14, "3085": 0.1, "6672": 0.1 } }, Ornn: { must: [3084, 3083], hold: { "3084": 0.83, "3083": 0.71, "2502": 0.46, "3075": 0.31, "6665": 0.28, "2504": 0.2, "3143": 0.16, "3118": 0.13, "6664": 0.11, "3065": 0.11, "4005": 0.09, "4645": 0.07, "4628": 0.05, "3119": 0.05 } }, Sylas: { must: [4633, 4645], hold: { "4645": 0.55, "4633": 0.54, "3089": 0.4, "6657": 0.39, "3100": 0.32, "3084": 0.24, "3065": 0.19, "3157": 0.17, "3152": 0.13, "4646": 0.12, "3135": 0.12, "2502": 0.07, "4629": 0.07, "3430": 0.06, "3083": 0.05, "3146": 0.05 } }, Neeko: { must: [4645], hold: { "4645": 0.73, "3089": 0.51, "6655": 0.5, "3118": 0.49, "3157": 0.35, "4646": 0.34, "3135": 0.2, "3152": 0.18, "6653": 0.12, "3165": 0.08, "2503": 0.07, "3137": 0.06 } }, Aphelios: { must: [6676, 3031], hold: { "6676": 0.82, "3031": 0.8, "3036": 0.55, "3085": 0.41, "3072": 0.27, "3032": 0.2, "3153": 0.2, "3033": 0.13, "2523": 0.09 } }, Rell: { must: [3084, 3083], hold: { "3084": 0.91, "3083": 0.65, "2502": 0.56, "3075": 0.32, "6665": 0.24, "2504": 0.23, "3143": 0.17, "3065": 0.14, "3119": 0.12, "6664": 0.11, "3050": 0.1 } }, Pyke: { must: [6697, 6696], hold: { "6697": 0.88, "6696": 0.83, "6676": 0.41, "6699": 0.38, "3814": 0.35, "3142": 0.27, "6694": 0.24, "6333": 0.19, "6695": 0.11, "6698": 0.1, "2517": 0.07, "3036": 0.06 } }, Vex: { must: [4645, 6655], hold: { "4645": 0.82, "6655": 0.67, "3089": 0.6, "4646": 0.37, "3135": 0.32, "2503": 0.25, "3157": 0.22, "6653": 0.2, "3118": 0.12, "3003": 0.09, "3165": 0.08 } }, Yone: { must: [3032, 3153], hold: { "3032": 0.67, "3153": 0.58, "6333": 0.55, "3031": 0.53, "3430": 0.46, "6673": 0.14, "3091": 0.12, "3072": 0.12, "3036": 0.09, "6665": 0.09, "3033": 0.09, "6672": 0.06 } }, Ambessa: { must: [6697, 6333, 2517], hold: { "6697": 0.8, "6333": 0.74, "2517": 0.65, "6692": 0.33, "3161": 0.33, "6699": 0.12, "6696": 0.1, "3036": 0.1, "3071": 0.09, "6676": 0.07, "3033": 0.07, "6610": 0.06, "3156": 0.06, "3031": 0.06, "6695": 0.05 } }, Mel: { must: [4645, 3089, 6655], hold: { "4645": 0.82, "3089": 0.67, "6655": 0.58, "6653": 0.45, "2503": 0.43, "3135": 0.34, "3003": 0.15, "3157": 0.13, "4646": 0.13, "3165": 0.1 } }, Yunara: { must: [3085, 3031], hold: { "3085": 0.73, "3031": 0.65, "3032": 0.54, "3036": 0.34, "3153": 0.32, "6672": 0.28, "6676": 0.25, "2512": 0.21, "3072": 0.12, "3033": 0.11, "3302": 0.08, "3087": 0.05 } }, Locke: { must: [4645, 3100, 3089], hold: { "4645": 0.91, "3100": 0.82, "3089": 0.69, "4646": 0.44, "3135": 0.39, "3157": 0.25, "6655": 0.14, "2510": 0.07, "3152": 0.06, "3118": 0.05 } }, Sett: { must: [3084, 2501], hold: { "3084": 0.71, "2501": 0.68, "3083": 0.57, "6697": 0.19, "3053": 0.18, "6676": 0.17, "6696": 0.16, "3031": 0.12, "3748": 0.12, "2517": 0.12, "3036": 0.11, "3161": 0.1, "6631": 0.1, "6333": 0.09, "3075": 0.08, "3065": 0.07, "2502": 0.06 } }, Lillia: { must: [6653, 2503], hold: { "6653": 0.9, "2503": 0.87, "4633": 0.42, "3116": 0.42, "3089": 0.34, "4629": 0.2, "4645": 0.17, "8010": 0.12, "3165": 0.1, "3157": 0.08, "6657": 0.07, "3135": 0.05 } }, Gwen: { must: [4633, 2510, 3115], hold: { "3115": 0.78, "2510": 0.78, "4633": 0.77, "4645": 0.5, "3089": 0.35, "3065": 0.17, "3157": 0.08, "3135": 0.07, "3084": 0.06 } }, Renata: { must: [4005, 3118], hold: { "4005": 0.72, "3118": 0.68, "2526": 0.34, "2065": 0.25, "6617": 0.24, "3107": 0.2, "3504": 0.17, "3165": 0.15, "3190": 0.14, "6653": 0.11, "3003": 0.09, "3089": 0.09, "6621": 0.08, "6616": 0.06, "4645": 0.05 } }, Aurora: { must: [4645, 3089, 6655], hold: { "4645": 0.9, "3089": 0.71, "6655": 0.6, "4646": 0.45, "3135": 0.4, "2503": 0.22, "3118": 0.14, "3157": 0.13, "6653": 0.08, "3137": 0.05 } }, Nilah: { must: [6676, 3031], hold: { "6676": 0.87, "3031": 0.82, "3036": 0.53, "6675": 0.28, "3072": 0.27, "3032": 0.24, "6673": 0.17, "3153": 0.17, "3033": 0.11, "6333": 0.1, "6697": 0.06 } }, KSante: { must: [3084], hold: { "3084": 0.8, "6665": 0.57, "6662": 0.54, "2502": 0.42, "3083": 0.29, "3075": 0.28, "2504": 0.24, "3143": 0.2, "3065": 0.14, "4401": 0.08, "6664": 0.06 } }, Smolder: { must: [3508, 3031], hold: { "3508": 0.78, "3031": 0.72, "3036": 0.45, "3161": 0.4, "3094": 0.3, "6676": 0.24, "3004": 0.21, "3033": 0.15, "3072": 0.15, "3078": 0.07, "2517": 0.06, "6653": 0.06 } }, Milio: { must: [], hold: { "6617": 0.51, "2526": 0.46, "6655": 0.41, "3504": 0.36, "4645": 0.29, "6621": 0.27, "3089": 0.24, "6616": 0.18, "3107": 0.16, "4646": 0.15, "6620": 0.11, "6653": 0.1, "3003": 0.07, "3165": 0.07, "2503": 0.06, "3135": 0.05 } }, Zaahen: { must: [6333], hold: { "6333": 0.68, "2517": 0.54, "6697": 0.4, "6610": 0.38, "3161": 0.25, "3084": 0.19, "3065": 0.18, "3078": 0.15, "2501": 0.08, "6631": 0.08, "6676": 0.06, "3074": 0.06, "3036": 0.06, "3031": 0.06, "3053": 0.06, "3083": 0.05 } }, Hwei: { must: [2503, 6653, 4645], hold: { "2503": 0.83, "6653": 0.74, "4645": 0.62, "3089": 0.49, "3135": 0.23, "3003": 0.21, "6655": 0.14, "3165": 0.12, "3116": 0.12, "3137": 0.09, "3157": 0.08, "4646": 0.07, "3118": 0.05 } }, Naafiri: { must: [6697, 6676], hold: { "6697": 0.91, "6676": 0.6, "6699": 0.44, "6696": 0.44, "6333": 0.42, "2517": 0.21, "6694": 0.21, "6692": 0.19, "3036": 0.16, "6695": 0.1, "3031": 0.1, "3033": 0.1, "3814": 0.05 } } } };
 
+  // src/data/item-real-lead.json
+  var item_real_lead_default = { about: "Lead, in win-rate points, AramHex latest two patches pooled (a patch-day sample alone is thin and would flip items back and forth: 2026-12-10, one stats push changed 351 of 687 replayed moments), all brackets: (holders' win rate - the champion's) shrunk toward 0 by games (g / (g + PRIOR), PRIOR 400, as simulator/tools/calibration.py), plus the item's measured selection offset (research/selection-bias: the clear offsets measured without this champion's own archive games where they exist, else the shrunk scan), because counter items are bought into harder games and look worse than they are. se is the unshrunk binomial standard error, in points. Correlated, not causal: holders differ in more than the item. research/calibration/real_lead.py.", champions: { "1": { "2065": [2.9, 1.59], "2501": [-2.8, 0.74], "2502": [-5.4, 0.54], "2503": [3.3, 0.1], "2504": [-1, 0.56], "2510": [0, 0.7], "2522": [-0, 1.06], "2525": [-1.3, 2.15], "2526": [2.8, 0.73], "3003": [2.9, 0.14], "3004": [2.9, 0.33], "3031": [0.3, 0.57], "3050": [-2, 2.19], "3065": [-4.2, 0.58], "3068": [-3.7, 1.81], "3073": [-0.4, 2.62], "3075": [-6.3, 0.79], "3083": [-3.2, 0.26], "3084": [-4.8, 0.2], "3085": [-6.2, 1.76], "3087": [-3, 0.97], "3089": [0.9, 0.05], "3100": [1.7, 0.35], "3102": [2.1, 0.31], "3107": [1.2, 2.3], "3109": [1.6, 2.11], "3110": [-2.7, 1.02], "3115": [1.4, 0.31], "3116": [1.9, 0.08], "3118": [0.5, 0.04], "3119": [-0.8, 0.33], "3124": [-5.2, 2.43], "3135": [-0.2, 0.08], "3137": [1, 0.21], "3143": [-1.7, 0.54], "3146": [1, 0.73], "3152": [-0.7, 0.15], "3153": [-7.3, 1.25], "3157": [-0.8, 0.09], "3161": [1.3, 1], "3165": [-1.2, 0.12], "3222": [0.7, 2.82], "3430": [3.5, 0.4], "3504": [5.2, 1.13], "3742": [-1.3, 2.09], "4005": [1.3, 0.61], "4011": [3.3, 1.89], "4401": [-3.4, 1.02], "4628": [1.3, 0.85], "4629": [2.3, 0.58], "4633": [-1, 0.27], "4645": [-0.1, 0.04], "4646": [-1.4, 0.06], "6333": [-0.7, 2.36], "6616": [5.5, 1.14], "6617": [6.1, 0.91], "6620": [6.2, 1.92], "6621": [3.8, 1.24], "6653": [1.8, 0.05], "6655": [-2, 0.07], "6657": [-0.5, 0.12], "6664": [-4, 1.25], "6665": [-5.2, 0.53], "6676": [-3.7, 1.13], "6695": [-7.1, 0.94], "6696": [-0.2, 0.69], "6697": [-0.6, 2.36], "8010": [3.1, 0.29], "8020": [-0.6, 1.01] }, "10": { "2065": [-0.4, 1.68], "2501": [-2.8, 0.71], "2502": [-4.5, 1.43], "2503": [2.5, 0.71], "2504": [0.7, 0.23], "2510": [2.8, 0.03], "2512": [-3.1, 0.16], "2517": [-0.3, 0.43], "2523": [0.2, 0.29], "2525": [0.2, 1.98], "2526": [2, 0.76], "3003": [4.6, 0.26], "3004": [2.6, 0.22], "3031": [-1.2, 0.1], "3032": [-2.2, 0.12], "3033": [-5.8, 0.2], "3036": [-4.1, 0.16], "3039": [1.2, 1.94], "3046": [-0.1, 0.21], "3050": [-1.3, 1.32], "3053": [-1.1, 2.01], "3065": [0.5, 0.33], "3071": [-4.8, 1.72], "3072": [-2.7, 0.13], "3073": [-3, 0.2], "3074": [-4.2, 0.68], "3075": [-6.6, 0.81], "3078": [-2.8, 1.06], "3083": [-3.6, 0.58], "3084": [-3.5, 0.25], "3085": [0.5, 0.05], "3087": [3, 0.05], "3089": [4.4, 0.04], "3091": [-1.3, 0.05], "3094": [-2.2, 0.25], "3095": [-0.8, 0.65], "3100": [2.9, 0.13], "3102": [4.6, 0.24], "3107": [-0.9, 1.98], "3109": [1.4, 1.81], "3110": [-3.2, 1.09], "3115": [1.5, 0.02], "3116": [0.6, 0.14], "3118": [-0.2, 0.21], "3119": [-2, 1.4], "3124": [-0.1, 0.03], "3135": [4.6, 0.09], "3137": [3.1, 0.34], "3139": [-2.6, 0.38], "3143": [-0.2, 0.18], "3146": [2.8, 0.12], "3152": [2, 1.8], "3153": [-0.3, 0.03], "3156": [-2.3, 0.66], "3157": [0.9, 0.13], "3161": [0.9, 1.63], "3165": [-5.5, 0.25], "3181": [1.1, 1.92], "3190": [-2, 2.63], "3222": [-1.6, 2.09], "3302": [1.1, 0.04], "3430": [5.5, 0.35], "3504": [4.2, 0.72], "3508": [-0.3, 0.66], "3742": [-4.4, 1.32], "3748": [-3.8, 0.51], "3814": [-2.1, 0.77], "4005": [-0.2, 2.45], "4011": [4.4, 0.37], "4401": [0.9, 0.49], "4628": [0.7, 0.89], "4629": [3.5, 0.55], "4633": [2.2, 0.08], "4645": [3.4, 0.04], "4646": [4.9, 0.38], "6333": [-2.3, 0.51], "6609": [-10.9, 0.57], "6616": [5.5, 1.04], "6617": [2.3, 0.63], "6620": [3.2, 1.45], "6621": [4.3, 0.99], "6653": [-2.9, 0.49], "6655": [1.7, 0.5], "6657": [1.7, 0.52], "6662": [-2.9, 1.58], "6665": [-1.9, 0.13], "6672": [-2.1, 0.05], "6673": [-2.4, 0.6], "6675": [0, 0.34], "6676": [-2.1, 0.13], "6694": [-3.3, 0.98], "6695": [-11.2, 0.33], "6696": [-2.1, 0.35], "6697": [-4.1, 0.64], "6698": [-9.6, 1.59], "8010": [2.6, 0.82], "8020": [-1.8, 1.76] }, "101": { "2065": [-4.1, 1.49], "2501": [-3.5, 1.05], "2503": [-0.2, 0.04], "2504": [-4, 0.63], "2510": [-2.1, 0.45], "2512": [-3, 1.75], "2517": [-1.6, 2.06], "2522": [-2.5, 0.71], "2523": [-3.3, 2.46], "2526": [-4.7, 0.6], "3003": [-1.7, 0.05], "3004": [-0.8, 0.13], "3031": [-0.2, 0.21], "3032": [-10.3, 2.51], "3036": [-8.9, 1.3], "3046": [-5.3, 1.68], "3065": [-9.8, 1.34], "3072": [-5, 1.72], "3073": [-2.4, 2.55], "3075": [-6.6, 2.24], "3083": [-7.1, 0.7], "3084": [-10.6, 0.99], "3085": [-13.1, 1.68], "3087": [-2.3, 0.59], "3089": [-1.4, 0.03], "3091": [-6.6, 2.56], "3100": [-2.4, 0.19], "3102": [0.5, 0.13], "3110": [-4.7, 1.52], "3115": [-2.8, 0.16], "3116": [-2.6, 0.17], "3118": [-1, 0.05], "3119": [-4.4, 0.46], "3124": [-11.6, 1.66], "3135": [-2.3, 0.04], "3137": [-1.6, 0.12], "3143": [-0.9, 0.81], "3146": [-1.1, 0.46], "3152": [-2.1, 1.39], "3153": [-9, 0.82], "3157": [-3.5, 0.08], "3161": [-1.8, 0.47], "3165": [-6.1, 0.08], "3302": [-6.9, 2.44], "3430": [0.2, 0.18], "3508": [-5, 2.35], "3742": [-2.7, 2.32], "3814": [-2.8, 2.68], "4005": [-4.7, 0.54], "4401": [-9.4, 1.78], "4628": [-1.1, 0.03], "4629": [-0.1, 0.4], "4633": [-2.6, 0.59], "4645": [-1.4, 0.02], "4646": [-0.2, 0.05], "6333": [-1.5, 1.94], "6621": [-5.7, 2.32], "6653": [-1.3, 0.05], "6655": [0.1, 0.02], "6657": [-2.5, 0.19], "6665": [-9.2, 1.59], "6672": [-11.4, 2.12], "6676": [-4.5, 0.55], "6695": [-10.5, 0.45], "6696": [-0.6, 0.38], "6697": [-2.6, 0.99], "8010": [-4.2, 0.47] }, "102": { "2501": [3, 0.11], "2502": [-0, 0.08], "2503": [0.9, 0.15], "2504": [-3.1, 0.19], "2510": [0.5, 0.04], "2512": [-0.5, 1.28], "2517": [2.5, 0.18], "2522": [-0.5, 1.91], "2525": [-0.6, 0.91], "3003": [-2.4, 0.75], "3004": [-3, 1.58], "3031": [-2.3, 0.37], "3032": [-0.4, 1.28], "3033": [-4.6, 0.62], "3036": [-3.8, 0.56], "3039": [0.3, 0.85], "3046": [-3.8, 1.39], "3050": [1.8, 0.92], "3053": [-0.6, 0.26], "3065": [-0.8, 0.13], "3068": [-1.8, 0.37], "3071": [-3.8, 0.74], "3072": [-3.8, 0.92], "3073": [0.6, 0.34], "3074": [-0.4, 0.47], "3075": [-4.6, 0.12], "3078": [-4.3, 0.17], "3083": [0.2, 0.07], "3084": [0, 0.04], "3087": [0.6, 0.34], "3089": [-0.4, 0.06], "3091": [-1.7, 0.52], "3100": [1.1, 0.28], "3102": [-0.6, 0.43], "3109": [1.2, 1.46], "3110": [-6.9, 0.59], "3115": [0.6, 0.19], "3116": [-0.6, 0.23], "3118": [0.1, 0.3], "3119": [-5, 1.45], "3124": [-0.1, 0.63], "3135": [-0.8, 0.11], "3137": [-0.7, 0.19], "3139": [-4.2, 1.55], "3143": [-2.9, 0.16], "3146": [-0.1, 0.28], "3152": [-2.9, 0.78], "3153": [-1, 0.21], "3156": [-0.4, 0.74], "3157": [-4.7, 0.24], "3161": [0.7, 0.11], "3165": [-6.2, 0.21], "3181": [2.7, 1.14], "3190": [-6.4, 2.56], "3302": [1.2, 0.38], "3430": [3, 0.33], "3508": [-1.7, 1.51], "3742": [-5.6, 0.79], "3748": [1, 0.15], "3814": [-5.7, 2.76], "4005": [-2.6, 1.99], "4401": [-2, 0.27], "4628": [-0.7, 0.18], "4629": [-0.3, 0.28], "4633": [1.5, 0.04], "4645": [-0.4, 0.05], "4646": [-0.6, 0.12], "6333": [0.2, 0.08], "6609": [-7.9, 0.76], "6610": [-2.2, 0.12], "6631": [-1.1, 0.83], "6653": [0.8, 0.05], "6655": [-1.1, 0.18], "6657": [-1, 0.59], "6662": [-2.2, 0.59], "6664": [-1.4, 0.26], "6665": [-1.8, 0.08], "6672": [-0.8, 0.58], "6673": [-0.1, 2.44], "6675": [0.6, 0.59], "6676": [-2.7, 0.49], "6692": [-1.5, 1.27], "6694": [-0.3, 2.01], "6695": [-9.7, 0.51], "6696": [-2.9, 2.64], "6697": [-1.2, 0.48], "6698": [-4, 1.62], "6699": [-2.1, 1.55], "8010": [1.3, 0.25], "8020": [-0.5, 0.53] }, "103": { "2065": [0.1, 1.98], "2501": [-1.2, 0.93], "2502": [-5, 1.24], "2503": [1.8, 0.05], "2504": [-1.9, 0.39], "2510": [-1.7, 0.36], "2512": [-2.7, 2.79], "2517": [-0.8, 1.36], "2522": [0.8, 0.67], "2526": [-2.6, 0.86], "3003": [2, 0.08], "3004": [1, 0.17], "3031": [0.9, 0.31], "3032": [-7.2, 2.29], "3033": [-6.3, 2.52], "3036": [-9.9, 1.4], "3046": [-4.2, 1.99], "3065": [-1.9, 0.51], "3072": [-4.7, 1.74], "3075": [-5.8, 1.31], "3083": [-2.8, 0.46], "3084": [-4.1, 0.45], "3085": [-10.3, 1.18], "3087": [-3.2, 0.59], "3089": [-0.2, 0.03], "3091": [-6.3, 2.12], "3100": [1, 0.15], "3102": [-0.9, 0.09], "3110": [-3.9, 1.02], "3115": [-0.8, 0.19], "3116": [-2.5, 0.17], "3118": [-0.9, 0.04], "3119": [0.6, 0.44], "3124": [-8.9, 1.25], "3135": [-1.5, 0.04], "3137": [-0.7, 0.09], "3143": [-1.7, 0.44], "3146": [0.2, 0.3], "3152": [-2.1, 0.38], "3153": [-9.7, 0.68], "3157": [-2.4, 0.05], "3161": [-0.3, 0.4], "3165": [-4.6, 0.08], "3302": [-6, 1.58], "3430": [5.2, 0.2], "3508": [-2.8, 2.49], "3742": [-4.8, 2.23], "4005": [0.4, 0.53], "4401": [-2.4, 0.95], "4628": [-1.1, 0.28], "4629": [0.5, 0.23], "4633": [-0.1, 0.22], "4645": [-0.8, 0.02], "4646": [-1.3, 0.04], "6333": [-1.9, 1.25], "6653": [-0.4, 0.05], "6655": [-0.3, 0.03], "6657": [0.1, 0.09], "6664": [-5.5, 2.35], "6665": [-1.9, 0.49], "6672": [-8, 1.71], "6676": [-2.8, 0.66], "6695": [-10.6, 0.61], "6696": [-0.2, 0.8], "6697": [-1.9, 1.29], "8010": [0.2, 0.32], "8020": [-2, 0.94] }, "104": { "2501": [-2.7, 0.46], "2502": [-4.6, 0.95], "2503": [-7, 0.98], "2504": [-0.8, 0.19], "2510": [-5, 1.47], "2512": [1.2, 0.15], "2517": [3.9, 0.06], "2523": [2.5, 0.17], "2525": [-0.8, 2.31], "3003": [-4, 1.02], "3004": [-1.5, 0.34], "3031": [0.5, 0.02], "3032": [-1, 0.1], "3033": [-0.7, 0.06], "3036": [1.2, 0.02], "3039": [-3.1, 0.74], "3046": [-0.1, 0.1], "3053": [-0, 0.49], "3065": [-0.6, 0.29], "3068": [-4.3, 2.34], "3071": [-3.3, 0.4], "3072": [0.9, 0.03], "3073": [1.3, 0.4], "3074": [0, 0.52], "3075": [-9.2, 0.73], "3078": [0.4, 0.69], "3083": [-5.2, 0.55], "3084": [-4.9, 0.3], "3085": [-5.1, 0.69], "3087": [-2.6, 0.63], "3089": [-2.8, 0.59], "3091": [-2.7, 0.43], "3094": [-1.8, 0.27], "3095": [1.6, 0.18], "3100": [-6.6, 1.2], "3102": [1, 1.69], "3110": [-5.7, 1.22], "3115": [-5.7, 1.04], "3116": [-6.3, 2.55], "3118": [-1.7, 0.84], "3119": [-4.1, 2.09], "3124": [-4.3, 1.65], "3135": [-6.2, 2.14], "3137": [-8.1, 1.41], "3139": [0.6, 0.16], "3142": [5.1, 0.19], "3143": [-2.1, 0.16], "3146": [4.3, 0.4], "3153": [-3.8, 0.14], "3156": [1, 0.1], "3157": [-4.9, 0.64], "3161": [-1.1, 0.61], "3165": [-4.1, 2.54], "3179": [3.5, 0.58], "3181": [1.3, 1.63], "3302": [-4.9, 1.23], "3430": [1.9, 0.95], "3508": [-0.1, 0.08], "3742": [-4.9, 1.43], "3748": [-3.5, 0.54], "3814": [2, 0.15], "4004": [1.8, 1.78], "4401": [-0.9, 0.48], "4628": [-7.7, 1.07], "4629": [-6.4, 1.67], "4633": [-2.3, 1.78], "4645": [-5.2, 0.7], "4646": [-4.8, 2.05], "6333": [3, 0.07], "6609": [-9.9, 0.26], "6610": [-2.8, 0.55], "6631": [-0.5, 1.94], "6653": [-6.7, 1.03], "6655": [-8.3, 1.12], "6662": [-4.7, 1.81], "6664": [-6.4, 1.96], "6665": [-3.4, 0.24], "6672": [-2.5, 0.5], "6673": [-0.6, 0.06], "6675": [-2.5, 0.31], "6676": [0.3, 0.02], "6692": [-3.9, 0.12], "6694": [3.1, 0.25], "6695": [-3.5, 0.07], "6696": [2.6, 0.04], "6697": [0.5, 0.03], "6698": [1.7, 0.5], "6699": [3.9, 0.12] }, "105": { "2501": [-1.8, 0.17], "2502": [-2.3, 0.07], "2503": [1.1, 0.11], "2504": [-1, 0.23], "2510": [1.6, 0.08], "2512": [-6.2, 1.77], "2517": [-1.6, 0.56], "2522": [-0.3, 0.61], "2525": [0.4, 1.04], "2526": [-0.5, 1.38], "3003": [1.4, 0.1], "3004": [0.3, 0.15], "3031": [-0.3, 0.24], "3032": [-3.6, 2.14], "3033": [-7.4, 1.49], "3036": [-7.4, 0.72], "3039": [-2.6, 1.36], "3046": [-5, 0.95], "3053": [1.4, 1.84], "3065": [-0.9, 0.17], "3068": [-4.3, 0.41], "3071": [-2.9, 2.81], "3072": [-5, 1.35], "3073": [0.4, 2.26], "3074": [-3.4, 2.48], "3075": [-6.6, 0.19], "3078": [-7.7, 0.86], "3083": [-1.8, 0.08], "3084": [-3.4, 0.05], "3087": [3.5, 0.14], "3089": [1.8, 0.02], "3091": [-2.8, 0.66], "3100": [0.5, 0.02], "3102": [3.7, 0.18], "3109": [-2.5, 1.96], "3110": [-3.6, 0.37], "3115": [1.1, 0.08], "3116": [-3.9, 0.67], "3118": [-2.1, 0.11], "3119": [-1.4, 0.16], "3124": [-4, 0.64], "3135": [1.9, 0.04], "3137": [1.4, 0.1], "3139": [-3.4, 1.24], "3143": [-2.1, 0.19], "3146": [2.4, 0.15], "3152": [-0.3, 0.28], "3153": [-7, 0.3], "3156": [-0.8, 2.27], "3157": [1.3, 0.04], "3161": [-0.1, 0.32], "3165": [-6.5, 0.14], "3181": [1.2, 2.57], "3302": [-2.1, 0.66], "3430": [3.3, 0.21], "3508": [-4.8, 0.79], "3742": [-4.6, 1.29], "3748": [-2, 0.48], "4005": [-4.3, 1.17], "4401": [-1.2, 0.38], "4628": [-3.8, 0.37], "4629": [-0.1, 0.17], "4633": [-0.9, 0.07], "4645": [0.8, 0.02], "4646": [0.5, 0.03], "6333": [-0.1, 0.51], "6609": [-6.9, 2], "6610": [-3.8, 1.19], "6653": [-1.3, 0.12], "6655": [-0.6, 0.03], "6657": [0.5, 0.15], "6662": [-3.7, 0.26], "6664": [-3, 0.13], "6665": [-2.6, 0.17], "6672": [-4.3, 1.4], "6675": [-3.8, 0.91], "6676": [-4.1, 0.45], "6692": [-0.5, 1.98], "6695": [-8.9, 0.36], "6696": [0.5, 0.65], "6697": [-2.7, 0.62], "6699": [-3.7, 1.88], "8010": [-0.8, 0.42], "8020": [1.5, 0.39] }, "106": { "2065": [0.1, 2.3], "2501": [0.8, 0.11], "2502": [-2.2, 0.04], "2503": [-5, 0.32], "2504": [-2.1, 0.1], "2510": [1.6, 0.03], "2512": [-4.4, 0.76], "2517": [1.1, 0.19], "2522": [-3, 1.62], "2524": [0.2, 1.11], "2525": [-2.4, 0.63], "2526": [1.3, 1.91], "3003": [0.7, 0.31], "3004": [2.1, 0.33], "3031": [-6.4, 0.34], "3032": [-5, 0.95], "3033": [-9.3, 0.61], "3036": [-9.6, 0.5], "3039": [-3.6, 0.8], "3046": [-1.3, 0.8], "3050": [-1.3, 0.7], "3053": [-1.2, 0.38], "3065": [-0.9, 0.04], "3068": [-2.6, 0.31], "3071": [-4.9, 0.7], "3072": [-7.9, 0.66], "3073": [-2.7, 0.26], "3074": [-4.8, 0.61], "3075": [-5.1, 0.06], "3078": [-4.8, 0.56], "3083": [-1.7, 0.05], "3084": [-1, 0.03], "3087": [2.1, 0.03], "3089": [0.3, 0.05], "3091": [-1.1, 0.24], "3094": [-2.4, 1.65], "3095": [-2.4, 2.05], "3100": [-3, 0.48], "3102": [-2.4, 0.43], "3109": [0.5, 0.88], "3110": [-6.3, 0.24], "3115": [2.1, 0.05], "3116": [-3.1, 0.62], "3118": [-6.5, 0.33], "3119": [2.3, 0.24], "3124": [0.9, 0.23], "3135": [-1, 0.1], "3137": [-3.1, 0.27], "3139": [-3.7, 0.69], "3142": [-4.1, 1.74], "3143": [-1.7, 0.08], "3146": [0.8, 0.07], "3152": [-2, 0.54], "3153": [-4.3, 0.16], "3156": [-1.3, 0.82], "3157": [-4.8, 0.19], "3161": [0.3, 0.34], "3165": [-9.4, 0.33], "3181": [1.9, 0.86], "3190": [-3.3, 2.18], "3302": [1.5, 0.17], "3430": [0.2, 0.33], "3508": [3.3, 0.66], "3742": [-3.7, 0.5], "3748": [-2.2, 0.27], "3814": [-6.5, 1.78], "4005": [-1.2, 1.2], "4011": [2.2, 1.84], "4401": [-0.4, 0.18], "4628": [-6.5, 0.39], "4629": [-1.9, 0.38], "4633": [2.9, 0.04], "4645": [0.4, 0.04], "4646": [-2.1, 0.14], "6333": [1.7, 0.11], "6609": [-12, 0.76], "6610": [-4.3, 0.38], "6631": [-3.4, 0.83], "6653": [-4.4, 0.29], "6655": [-5.9, 0.23], "6657": [0.1, 0.1], "6662": [-4.1, 0.48], "6664": [-3.1, 0.21], "6665": [-2.5, 0.06], "6672": [-2.2, 0.76], "6673": [-3.6, 2.04], "6675": [-0.3, 0.06], "6676": [-6.3, 0.47], "6692": [-5, 1.25], "6694": [-6.5, 1.85], "6695": [-10.8, 0.45], "6696": [-5.1, 0.57], "6697": [-6.4, 0.53], "6698": [-7.4, 1.41], "6699": [-5.7, 1.02], "8010": [-0.2, 0.48], "8020": [-0.9, 0.42] }, "107": { "2501": [-3.1, 0.24], "2502": [-3.8, 0.29], "2503": [-12.9, 0.87], "2504": [0.9, 0.47], "2510": [-9.4, 0.51], "2512": [4.2, 0.19], "2517": [7, 0.07], "2523": [6.6, 0.6], "2525": [-1.1, 0.95], "3003": [-9.5, 1.73], "3031": [2.6, 0.03], "3032": [1.3, 0.21], "3033": [1.7, 0.1], "3036": [3.3, 0.03], "3039": [-2.9, 0.73], "3046": [3, 0.2], "3053": [0.2, 0.58], "3065": [-5.9, 0.19], "3068": [-5.8, 0.92], "3071": [-4.5, 0.51], "3072": [4.1, 0.2], "3073": [2.9, 0.54], "3074": [2.9, 0.13], "3075": [-8, 0.59], "3078": [3.3, 0.5], "3083": [-3.4, 0.24], "3084": [-5.7, 0.15], "3087": [-2.3, 1.11], "3089": [-10.6, 0.23], "3091": [-2.8, 1.04], "3094": [5.7, 0.68], "3095": [5.5, 0.25], "3100": [-11.1, 0.22], "3102": [-5.3, 1.09], "3107": [-1.7, 2.19], "3109": [1.2, 2.15], "3110": [-6.5, 1.32], "3115": [-10.8, 0.33], "3118": [-6.8, 1.74], "3124": [-4.7, 2.51], "3135": [-8.3, 0.39], "3137": [-12.1, 0.25], "3139": [2.1, 0.41], "3142": [5.7, 0.2], "3143": [-1.2, 0.33], "3146": [-1.1, 0.56], "3152": [-7.8, 1.53], "3153": [-1.7, 0.22], "3156": [5.6, 0.3], "3157": [-5.2, 0.6], "3161": [-3.7, 0.4], "3165": [-9.8, 1.2], "3179": [4.2, 0.33], "3181": [4, 1.67], "3222": [-0.7, 2.49], "3302": [-0.5, 2.08], "3430": [-9.2, 0.29], "3508": [4.1, 0.14], "3742": [-2.4, 1.75], "3748": [-3.9, 0.34], "3814": [2.7, 0.09], "4004": [4.4, 0.68], "4005": [-7.8, 2.4], "4011": [-1.5, 1.65], "4401": [0.4, 0.85], "4628": [-13.8, 0.43], "4629": [-12, 0.24], "4633": [-8.4, 0.41], "4645": [-11.8, 0.19], "4646": [-10.5, 0.31], "6333": [6.5, 0.07], "6609": [-8.8, 0.47], "6610": [-3.7, 0.23], "6617": [-5, 2.62], "6621": [-3.1, 2.15], "6631": [-2.6, 1.27], "6653": [-9.4, 0.94], "6655": [-11.1, 0.76], "6657": [-4.8, 2.46], "6662": [-0.9, 1.46], "6664": [-4.5, 0.8], "6665": [-3.8, 0.42], "6672": [0.2, 0.98], "6673": [4.8, 0.25], "6675": [0.1, 0.52], "6676": [0.6, 0.03], "6692": [-0.3, 0.22], "6694": [2.8, 0.25], "6695": [-2.1, 0.09], "6696": [3.8, 0.08], "6697": [0.2, 0.03], "6698": [2.3, 0.06], "6699": [1.6, 0.04], "8010": [-9.8, 1.12], "8020": [-2.6, 1.01] }, "11": { "2501": [-2.2, 0.16], "2502": [-8.5, 0.21], "2503": [-8, 2.36], "2504": [-1.4, 0.19], "2510": [-2.1, 0.32], "2512": [2.2, 0.1], "2517": [3.8, 0.04], "2523": [7, 0.7], "2525": [-11.4, 0.59], "2526": [-7.2, 1.58], "3003": [-7.3, 0.75], "3004": [3.8, 0.17], "3031": [1.8, 0.02], "3032": [2.6, 0.09], "3033": [0.7, 0.08], "3036": [2.9, 0.03], "3039": [-2.6, 0.54], "3046": [0.5, 0.13], "3050": [-2.2, 2.18], "3053": [-0.8, 0.3], "3065": [-9, 0.15], "3068": [-8.6, 0.58], "3071": [0.9, 0.18], "3072": [0.5, 0.13], "3073": [1.1, 0.05], "3074": [3.5, 0.19], "3075": [-9.6, 0.3], "3078": [-1.3, 0.45], "3083": [-5.3, 0.17], "3084": [-5.6, 0.07], "3087": [1.7, 0.24], "3089": [-14.6, 0.4], "3091": [-0.6, 0.05], "3094": [-2.9, 1.1], "3095": [3.9, 0.31], "3100": [-8.6, 1.14], "3102": [-4.9, 1.9], "3107": [-6.4, 2.74], "3109": [-9, 1.42], "3110": [-6, 0.52], "3115": [-5.8, 0.37], "3118": [-7.8, 2.57], "3119": [-3.1, 0.6], "3124": [0.2, 0.04], "3139": [0.3, 0.14], "3142": [4.4, 0.35], "3143": [-3.3, 0.12], "3146": [2.7, 0.64], "3153": [1.2, 0.02], "3156": [2.9, 0.24], "3157": [-6.7, 0.79], "3161": [-0.1, 0.08], "3179": [-1.6, 0.79], "3181": [2, 0.75], "3302": [2.5, 0.07], "3430": [3.4, 0.65], "3508": [3.3, 0.05], "3742": [-7.7, 0.69], "3748": [-0.4, 0.1], "3814": [1.7, 0.23], "4004": [1, 1.97], "4011": [-5.8, 1.32], "4401": [-1.5, 0.32], "4628": [-6.4, 1.77], "4629": [-3.4, 1.18], "4633": [-8.7, 0.57], "4645": [-6.3, 0.97], "6333": [3.3, 0.03], "6609": [-11.1, 0.37], "6610": [-4, 0.48], "6621": [-9.7, 1.78], "6631": [0.1, 0.7], "6653": [-8.5, 2.28], "6655": [-7.9, 2.52], "6657": [-13.5, 0.22], "6662": [-5.7, 1.02], "6664": [-8.9, 0.52], "6665": [-5.9, 0.12], "6672": [1.3, 0.05], "6673": [3.2, 0.18], "6675": [0.1, 0.04], "6676": [0.7, 0.02], "6692": [-2.2, 0.44], "6694": [2.3, 0.27], "6695": [-4.4, 0.11], "6696": [2.5, 0.19], "6697": [0.7, 0.04], "6698": [4, 0.15], "6699": [3, 0.16], "8020": [-6.9, 0.93] }, "110": { "2501": [-1.6, 0.56], "2502": [-2.7, 1.45], "2503": [-1.1, 0.19], "2504": [0.6, 0.2], "2510": [0.4, 0.06], "2512": [-2.8, 0.26], "2517": [1.4, 0.09], "2522": [-3.1, 0.86], "2523": [-0.3, 0.23], "2525": [-2.1, 1.45], "2526": [-1.8, 2.41], "3003": [-1.5, 0.12], "3004": [0.2, 0.03], "3031": [-1.2, 0.04], "3032": [0.5, 0.12], "3033": [-2.4, 0.08], "3036": [-0.1, 0.05], "3039": [-3.2, 1.13], "3046": [-0.4, 0.17], "3053": [0.7, 1.05], "3065": [0.6, 0.37], "3071": [-2.9, 0.67], "3072": [-0.9, 0.11], "3073": [-1.8, 0.52], "3074": [-0.6, 0.75], "3075": [-3.7, 0.7], "3078": [-0.5, 0.95], "3083": [-4.2, 0.47], "3084": [-1.7, 0.34], "3085": [-0.5, 0.04], "3087": [2.3, 0.05], "3089": [-1.8, 0.04], "3091": [-0, 0.08], "3094": [-3.9, 0.26], "3095": [-1.1, 0.43], "3100": [-2.9, 0.17], "3102": [-0.3, 0.17], "3110": [-3, 0.86], "3115": [-1.3, 0.04], "3116": [-4.5, 0.71], "3118": [-3.5, 0.07], "3119": [-1.6, 0.66], "3124": [0.5, 0.04], "3135": [-0.7, 0.07], "3137": [-2.6, 0.17], "3139": [-1, 0.29], "3142": [0.6, 0.08], "3143": [0.6, 0.16], "3146": [0.3, 0.18], "3152": [-2.5, 1.22], "3153": [-0, 0.03], "3156": [-0.6, 0.25], "3157": [-2.7, 0.1], "3161": [-0.4, 0.23], "3165": [-6.5, 0.28], "3179": [1.2, 0.28], "3181": [-0.2, 1.33], "3302": [2.1, 0.05], "3430": [-1.6, 0.29], "3508": [-2.3, 0.29], "3742": [-2.3, 1.02], "3748": [-2.2, 0.54], "3814": [0.5, 0.05], "4004": [-0.5, 1.27], "4005": [-4, 0.25], "4011": [1.1, 1.42], "4401": [1, 0.55], "4628": [-2.2, 0.15], "4629": [-2.4, 0.52], "4633": [-1.6, 0.14], "4645": [-2.1, 0.04], "4646": [-1.8, 0.07], "6333": [7.5, 0.2], "6609": [-8.2, 0.22], "6610": [-3.9, 1.17], "6653": [0.3, 0.2], "6655": [-2.6, 0.12], "6657": [-1.1, 0.55], "6662": [-5, 1.66], "6665": [-0, 0.11], "6672": [0.6, 0.12], "6673": [-2, 0.32], "6675": [-1.9, 0.33], "6676": [-0.7, 0.02], "6692": [-3.5, 0.58], "6694": [-0.6, 0.04], "6695": [-2.7, 0.06], "6696": [-0.4, 0.08], "6697": [-0.4, 0.03], "6698": [2, 0.56], "6699": [1.7, 0.06], "8010": [-2.8, 0.68], "8020": [-2.4, 2.04] }, "111": { "2065": [1.9, 1.97], "2501": [-1.1, 0.14], "2502": [0.4, 0.03], "2503": [-2.9, 0.33], "2504": [-1.4, 0.06], "2510": [-2.6, 0.43], "2517": [-2, 1.18], "2522": [-3.1, 1.94], "2524": [6.7, 0.48], "2525": [2.5, 0.41], "2526": [0, 1.05], "3003": [-1.3, 0.34], "3004": [-1.8, 0.85], "3031": [-5.6, 1], "3033": [-1.6, 2.64], "3036": [-9, 1.36], "3039": [-2.3, 1.05], "3046": [-2.5, 1.95], "3050": [4, 0.49], "3053": [-0.3, 1.23], "3065": [-0.3, 0.05], "3068": [-0.1, 0.12], "3073": [-3.1, 2.4], "3075": [-1.4, 0.04], "3078": [-0.2, 2.73], "3083": [0.6, 0.03], "3084": [0.4, 0.03], "3087": [-5.6, 1.27], "3089": [-3.9, 0.14], "3091": [-1.5, 1.41], "3100": [-3.4, 0.3], "3102": [-2.1, 0.57], "3107": [-1.2, 2.07], "3109": [5.5, 0.23], "3110": [-2, 0.11], "3115": [-2.9, 0.59], "3116": [-3.3, 0.52], "3118": [-4.7, 0.21], "3119": [-0.3, 0.06], "3124": [-3, 2.25], "3135": [-4.4, 0.24], "3137": [-2.5, 0.46], "3143": [0.7, 0.06], "3146": [-4.7, 1.22], "3152": [-4.6, 0.45], "3153": [-10.1, 1.15], "3157": [-3.7, 0.32], "3161": [-3.6, 2.1], "3165": [-5.9, 0.43], "3181": [3, 1.82], "3190": [3.4, 0.5], "3222": [4.9, 1.77], "3430": [-0.6, 0.72], "3742": [-2.8, 0.57], "3748": [-2.7, 0.5], "4005": [-1.8, 0.34], "4401": [0.5, 0.12], "4628": [-5.1, 0.74], "4629": [-2.8, 0.73], "4633": [0.6, 0.12], "4645": [-4.8, 0.13], "4646": [-4.3, 0.18], "6333": [-2.9, 1.37], "6609": [-6.3, 2.29], "6610": [-2.1, 2.14], "6653": [-3.5, 0.21], "6655": [-4.2, 0.18], "6657": [-1.4, 0.27], "6662": [-0.4, 0.46], "6664": [0.2, 0.08], "6665": [-0.9, 0.05], "6675": [-1.5, 2.64], "6676": [-5.1, 1.34], "6695": [-8.2, 1.06], "6696": [-4.1, 1.68], "6697": [-3.7, 2.34], "8010": [-1.2, 0.75], "8020": [2.3, 0.24] }, "112": { "2065": [-0.4, 2.04], "2501": [-3.9, 0.81], "2502": [-2.8, 2.08], "2503": [1.5, 0.03], "2504": [-2.6, 0.4], "2510": [-3.6, 0.31], "2517": [-1.1, 1.4], "2522": [-1.8, 0.81], "2526": [-2.8, 0.9], "3003": [-0.3, 0.07], "3004": [0.6, 0.13], "3031": [-0.9, 0.24], "3036": [-6.7, 1.54], "3046": [-6.6, 2.48], "3065": [-3.7, 0.72], "3072": [-4.6, 1.81], "3075": [-6.4, 1.75], "3083": [-5.4, 0.57], "3084": [-6.7, 0.53], "3085": [-6.7, 2.46], "3087": [-3, 0.69], "3089": [-1.1, 0.03], "3100": [-0.9, 0.05], "3102": [-1, 0.16], "3110": [-5.3, 1.03], "3115": [-2.9, 0.21], "3116": [-4.5, 0.11], "3118": [-3.6, 0.1], "3119": [-2.2, 0.45], "3124": [-7.1, 2.45], "3135": [-1.4, 0.04], "3137": [-1.6, 0.12], "3143": [-4.1, 0.47], "3146": [-0.3, 0.32], "3152": [-0.8, 0.37], "3153": [-7.3, 0.81], "3156": [-0.3, 2.78], "3157": [-4.3, 0.06], "3161": [-1, 0.38], "3165": [-6.4, 0.08], "3302": [-1.7, 2.84], "3430": [1.3, 0.19], "3508": [-2.9, 1.68], "3742": [-3.5, 2.08], "4005": [-3.9, 1.11], "4401": [-3, 0.98], "4628": [-0, 0.31], "4629": [-0.9, 0.27], "4633": [-3, 0.29], "4645": [-1, 0.03], "4646": [-1.7, 0.06], "6333": [-5.2, 1.16], "6653": [-0.3, 0.04], "6655": [-1.2, 0.03], "6657": [-1.9, 0.08], "6662": [-4.7, 1.09], "6665": [-7.5, 0.79], "6676": [-5.2, 0.67], "6695": [-10.9, 0.46], "6696": [-3.7, 0.92], "6697": [-5.3, 1.22], "8010": [-1.4, 0.26], "8020": [-2.8, 1.32] }, "113": { "2501": [0.7, 0.17], "2502": [0.7, 0.04], "2503": [-7.4, 0.67], "2504": [-0.9, 0.07], "2510": [-2.8, 0.53], "2512": [-2.6, 2.52], "2517": [0.1, 1.45], "2524": [6, 0.95], "2525": [1.1, 0.56], "2526": [-0.4, 2.78], "3003": [-2.3, 0.65], "3004": [-4.6, 1.41], "3031": [-5.1, 1.74], "3036": [-8.6, 1.63], "3039": [-1, 1.23], "3050": [1.6, 0.65], "3053": [1.5, 1.58], "3065": [0.3, 0.08], "3068": [0.1, 0.17], "3073": [-3.4, 1.61], "3075": [-0.3, 0.05], "3083": [1.4, 0.04], "3084": [0.5, 0.04], "3087": [-3, 1.64], "3089": [-6.4, 0.26], "3091": [-1.6, 2.23], "3100": [-5.5, 0.79], "3102": [-3.2, 1.21], "3109": [3.8, 0.39], "3110": [-1.4, 0.18], "3115": [-5.2, 0.82], "3116": [-2.4, 0.92], "3118": [-7.6, 0.24], "3119": [-0.7, 0.08], "3135": [-7.7, 0.47], "3137": [-6.6, 0.57], "3143": [1.3, 0.09], "3146": [-2.2, 2.45], "3152": [-7.6, 0.77], "3153": [-5.5, 1.44], "3157": [-5.6, 0.77], "3161": [-4.2, 2.68], "3165": [-6.7, 0.87], "3181": [2.2, 2.5], "3190": [1.2, 1.04], "3430": [-6.1, 1.45], "3742": [-1.3, 0.76], "3748": [-0.1, 0.62], "4005": [-7, 0.38], "4401": [0.5, 0.15], "4628": [-7.6, 0.57], "4629": [-4.2, 0.89], "4633": [0.8, 0.18], "4645": [-8.7, 0.25], "4646": [-7.4, 0.37], "6333": [-0.8, 1.94], "6609": [-3.5, 2.6], "6610": [-0.3, 2.86], "6653": [-7.4, 0.42], "6655": [-7.2, 0.45], "6657": [-3.1, 0.65], "6662": [0.2, 0.55], "6664": [0.8, 0.09], "6665": [-0.6, 0.07], "6676": [-5, 2.17], "6695": [-7.4, 1.71], "6696": [-4.6, 1.19], "8010": [-5.6, 1.53], "8020": [1.5, 0.38] }, "114": { "2501": [-0.7, 0.1], "2502": [-4.7, 0.18], "2504": [-2, 0.2], "2510": [-1.4, 0.42], "2512": [-7.4, 1.1], "2517": [3.9, 0.03], "2525": [-2.3, 1.38], "3003": [1.1, 1.35], "3004": [6, 0.19], "3031": [-6.3, 0.21], "3032": [-7.7, 0.73], "3033": [-3.6, 0.16], "3036": [-3, 0.18], "3039": [-7.4, 0.8], "3046": [-6.8, 0.6], "3050": [-2.3, 2.81], "3053": [-0.6, 0.1], "3065": [-0.7, 0.07], "3068": [-8.4, 0.57], "3071": [-0.1, 0.18], "3072": [2.1, 0.21], "3073": [-2.5, 0.41], "3074": [1.3, 0.03], "3075": [-9.6, 0.24], "3078": [-0.3, 0.03], "3083": [-4.3, 0.12], "3084": [-6, 0.06], "3087": [-1.8, 0.91], "3089": [-3.3, 1.08], "3091": [-2.3, 0.4], "3095": [-5.1, 0.97], "3100": [-5.1, 1.32], "3109": [-1.3, 1.78], "3110": [-5.3, 0.49], "3115": [-6.9, 1.3], "3119": [-0.4, 0.56], "3124": [-5, 1.54], "3139": [1.8, 0.33], "3142": [1.6, 1.05], "3143": [-2.8, 0.12], "3146": [4.6, 0.63], "3153": [-0.4, 0.08], "3156": [1, 0.08], "3157": [-6.7, 1.32], "3161": [1.8, 0.04], "3179": [-3.5, 2.21], "3181": [2.6, 0.64], "3302": [0.6, 0.83], "3430": [5.6, 0.55], "3508": [2.9, 0.12], "3742": [-7.4, 0.81], "3748": [-3.3, 0.16], "3814": [-3.3, 0.8], "4401": [-0.6, 0.27], "4629": [-0.7, 2.37], "4633": [3, 0.63], "4645": [-5.1, 1.04], "6333": [2.4, 0.03], "6609": [-10.4, 0.23], "6610": [-3.4, 0.06], "6631": [-5.9, 0.12], "6657": [2.7, 1.13], "6662": [-3.5, 0.3], "6664": [-7.1, 0.49], "6665": [-3.3, 0.15], "6672": [-4.5, 0.95], "6673": [-5.7, 0.88], "6675": [-6.2, 0.32], "6676": [-5.3, 0.19], "6692": [0, 0.3], "6694": [0.9, 0.48], "6695": [-5.9, 0.2], "6696": [2, 0.5], "6697": [1.6, 0.07], "6698": [-1.9, 0.54], "6699": [0.3, 0.48], "8020": [-5.4, 1.09] }, "115": { "2065": [-3.7, 1.04], "2501": [-4.1, 1.02], "2502": [-6.6, 2.64], "2503": [0.5, 0.03], "2504": [-3.3, 0.52], "2510": [-3.1, 0.32], "2512": [-4.2, 1.31], "2517": [-2.9, 2.05], "2522": [-4.5, 0.75], "2526": [-5.1, 0.49], "3003": [-1.2, 0.04], "3004": [-0.2, 0.14], "3031": [-1.8, 0.29], "3033": [-8.1, 2.46], "3036": [-9.7, 1.53], "3046": [-6.2, 1.42], "3065": [-9.6, 1.08], "3072": [-5.1, 1.78], "3073": [-4.5, 1.95], "3075": [-6.7, 1.81], "3083": [-5, 0.51], "3084": [-7.9, 0.8], "3085": [-14.1, 1.69], "3087": [-3.8, 0.41], "3089": [-1.6, 0.03], "3091": [-5.4, 1.88], "3094": [-6.8, 2.48], "3100": [-1.8, 0.14], "3102": [-0.3, 0.16], "3107": [-3.4, 2.73], "3110": [-4.7, 1.24], "3115": [-3, 0.13], "3116": [-3.7, 0.08], "3118": [-1.6, 0.04], "3119": [-3.6, 0.38], "3124": [-10.5, 1.35], "3135": [-2.4, 0.04], "3137": [-1.6, 0.1], "3143": [-2.7, 0.68], "3146": [-3, 0.51], "3152": [-1.4, 1.13], "3153": [-6.7, 0.62], "3157": [-4.2, 0.08], "3161": [-2.3, 0.45], "3165": [-4, 0.05], "3302": [-4.5, 2.14], "3430": [0.4, 0.21], "3508": [-6.2, 1.65], "3742": [-2.1, 1.93], "3814": [-2.6, 2.77], "4005": [-5, 0.47], "4011": [-2.1, 2.3], "4401": [-9.2, 1.45], "4628": [-1.4, 0.06], "4629": [-1.4, 0.3], "4633": [-3.4, 0.41], "4645": [-1.5, 0.03], "4646": [-0.7, 0.07], "6333": [-1.8, 2], "6616": [-6, 2.09], "6620": [-2.7, 2.54], "6621": [-6.9, 1.74], "6653": [-0.2, 0.03], "6655": [-0.9, 0.03], "6657": [-2.2, 0.16], "6665": [-9.8, 1.25], "6672": [-9.2, 2.29], "6676": [-3.4, 0.54], "6695": [-8.8, 0.43], "6696": [-2.4, 0.46], "6697": [-4.4, 1.11], "8010": [-2.2, 0.2], "8020": [-6.8, 2.24] }, "117": { "2065": [-0.6, 0.09], "2501": [-5.7, 1.49], "2502": [-4.7, 0.55], "2503": [-6.6, 0.29], "2504": [0.1, 0.23], "2510": [-6.6, 0.44], "2512": [-5.7, 1.43], "2522": [-3.9, 1.29], "2523": [-4.8, 2.27], "2524": [2.4, 0.4], "2525": [-2.4, 1.11], "2526": [1.4, 0.04], "3003": [-2, 0.19], "3004": [-3.9, 0.64], "3031": [-10.3, 0.51], "3032": [-11, 0.63], "3033": [-9.3, 0.78], "3036": [-12, 0.63], "3039": [0.7, 2.13], "3046": [-7.1, 0.79], "3050": [0.3, 0.65], "3065": [-2, 0.28], "3068": [-5.6, 1.99], "3072": [-7.9, 0.91], "3073": [-3.3, 2.5], "3075": [-2.4, 0.32], "3083": [-3.3, 0.19], "3084": [-7.6, 0.28], "3085": [-8.3, 0.27], "3087": [-7.3, 0.25], "3089": [-3.6, 0.16], "3091": [-9.6, 0.51], "3094": [-10.1, 0.79], "3095": [-7.4, 1.86], "3100": [-4.6, 0.34], "3102": [-1.6, 0.5], "3107": [-0.7, 0.07], "3109": [5.9, 0.17], "3110": [-0.2, 0.3], "3115": [-7.3, 0.21], "3116": [-7.7, 0.34], "3118": [-3.7, 0.31], "3119": [-3.7, 0.34], "3124": [-10.1, 0.25], "3135": [-6.6, 0.39], "3137": [-3.5, 0.49], "3143": [0.4, 0.22], "3146": [-7.4, 1.07], "3152": [-6.7, 1.55], "3153": [-9.8, 0.2], "3157": [-2.8, 0.32], "3161": [-2.4, 2.7], "3165": [-3.7, 0.18], "3190": [-0.4, 0.09], "3222": [-0.2, 0.09], "3302": [-9.3, 0.39], "3430": [3.8, 0.36], "3504": [1.4, 0.05], "3508": [-6.8, 2.24], "3742": [-2.7, 0.72], "3748": [-6.3, 1.77], "4005": [-2.9, 0.25], "4011": [1.7, 0.12], "4401": [-0, 0.46], "4628": [-4.9, 0.72], "4629": [-2.6, 0.57], "4633": [-6.5, 0.82], "4645": [-7.6, 0.18], "4646": [-6.9, 0.35], "6616": [3.9, 0.07], "6617": [1.5, 0.04], "6620": [1.6, 0.25], "6621": [2.8, 0.06], "6653": [-7.9, 0.27], "6655": [-6.5, 0.12], "6657": [-2.9, 0.36], "6662": [-4.5, 1.33], "6664": [-6.6, 1.23], "6665": [0.6, 0.18], "6672": [-11.2, 0.27], "6673": [-3.1, 2.76], "6675": [-8.1, 0.82], "6676": [-10.8, 0.54], "6695": [-9.2, 1.13], "6696": [-0.7, 2.23], "8010": [-5.7, 1.15], "8020": [-1, 0.78] }, "119": { "2501": [-2.7, 0.78], "2502": [-6, 2.08], "2504": [-1.8, 0.26], "2512": [1.3, 0.11], "2517": [5.5, 0.07], "2523": [2.6, 0.09], "2525": [-5.7, 2.63], "3004": [-0.1, 0.48], "3031": [0.5, 0.02], "3032": [-1.3, 0.08], "3033": [-1.5, 0.07], "3036": [1.2, 0.03], "3039": [-3.1, 1.22], "3046": [-1.3, 0.09], "3053": [-0.1, 1], "3065": [-3, 0.45], "3071": [-5.7, 1.14], "3072": [0.6, 0.04], "3073": [2.5, 0.25], "3074": [-1.7, 0.89], "3075": [-7.8, 1.1], "3078": [2.2, 0.54], "3083": [-5.6, 0.73], "3084": [-6.8, 0.51], "3085": [-5.1, 0.3], "3087": [-2.8, 0.57], "3091": [-4.1, 0.49], "3094": [-2.2, 0.06], "3095": [0.9, 0.24], "3110": [-7.2, 1.6], "3115": [-1.4, 2.2], "3118": [-0.9, 0.88], "3124": [-7.9, 0.73], "3139": [0.1, 0.17], "3142": [6.9, 0.21], "3143": [-2, 0.2], "3153": [-3.7, 0.08], "3156": [1, 0.25], "3157": [-10, 0.65], "3161": [0.9, 0.87], "3179": [6.9, 0.46], "3181": [-3, 2.46], "3302": [-4, 0.85], "3508": [1, 0.05], "3742": [-4.3, 1.59], "3748": [-3.9, 0.93], "3814": [3.3, 0.14], "4004": [0.2, 2.82], "4401": [-3.3, 0.83], "4628": [-2.7, 2.54], "4645": [-7.7, 2.39], "6333": [5.3, 0.14], "6609": [-10, 0.41], "6610": [-3.5, 1.39], "6662": [-6, 2.14], "6665": [-4.9, 0.36], "6672": [-3, 0.34], "6673": [-1.8, 0.13], "6675": [-4.1, 0.48], "6676": [0.4, 0.02], "6692": [-4.5, 1.05], "6694": [4.5, 0.22], "6695": [-2.2, 0.09], "6696": [4.3, 0.04], "6697": [1, 0.03], "6698": [2.4, 0.77], "6699": [6.1, 0.11] }, "12": { "2065": [3.7, 1.01], "2501": [-2.3, 0.18], "2502": [1, 0.04], "2503": [-4.2, 0.23], "2504": [-2.1, 0.07], "2510": [-4.4, 0.28], "2512": [0.1, 2.46], "2517": [-2.4, 0.94], "2522": [-4, 0.72], "2524": [6.2, 0.28], "2525": [2.8, 0.3], "2526": [-0.9, 0.61], "3003": [-2.7, 0.18], "3004": [-4.9, 0.48], "3031": [-6.1, 0.63], "3036": [-9.1, 1.39], "3039": [-3.4, 0.9], "3046": [-1, 1.59], "3050": [5.5, 0.19], "3053": [-1.6, 1.38], "3065": [-0.9, 0.05], "3068": [0.7, 0.14], "3073": [-0.7, 1.22], "3075": [-2.3, 0.05], "3078": [-4, 2.77], "3083": [1, 0.03], "3084": [1, 0.03], "3087": [-4.9, 0.93], "3089": [-4.7, 0.07], "3091": [-3.3, 1.36], "3100": [-4.2, 0.16], "3102": [-3.7, 0.29], "3107": [0.4, 0.95], "3109": [5.6, 0.2], "3110": [-0.8, 0.11], "3115": [-2.1, 0.26], "3116": [-3, 0.48], "3118": [-4.1, 0.31], "3119": [0.5, 0.05], "3135": [-4.9, 0.11], "3137": [-4, 0.17], "3143": [1, 0.06], "3146": [-3.8, 0.56], "3152": [-4.5, 0.13], "3153": [-8.2, 1.26], "3157": [-5.2, 0.17], "3161": [-4.5, 0.86], "3165": [-8.2, 0.3], "3181": [2.5, 1.97], "3190": [3.2, 0.4], "3222": [2.5, 1.11], "3430": [-2.6, 0.38], "3504": [0.2, 1.4], "3742": [-0.5, 0.52], "3748": [-2.8, 0.77], "4005": [-0.6, 0.12], "4011": [-0.1, 0.71], "4401": [-1, 0.11], "4628": [-6.5, 0.48], "4629": [-2.5, 0.17], "4633": [0.2, 0.09], "4645": [-5.7, 0.06], "4646": [-5.3, 0.08], "6333": [-4.6, 1.26], "6610": [-1.8, 2.88], "6616": [-0.7, 1.35], "6617": [-1.3, 0.99], "6620": [1.6, 1.88], "6621": [-2.2, 0.97], "6653": [-4.7, 0.22], "6655": [-5.5, 0.08], "6657": [-2.3, 0.19], "6662": [-1.8, 0.46], "6664": [-0.2, 0.09], "6665": [-1.7, 0.05], "6675": [-2.9, 2.17], "6676": [-9.8, 1.19], "6695": [-11, 0.93], "6696": [-0.5, 1.97], "6697": [-4.6, 2.05], "8010": [-2.2, 0.61], "8020": [3.1, 0.2] }, "120": { "2065": [0.3, 2.17], "2501": [-4.6, 0.12], "2502": [-7.3, 0.13], "2503": [-7.6, 1.29], "2504": [-1.4, 0.2], "2510": [-1.7, 0.36], "2512": [-0.9, 0.61], "2517": [2.4, 0.02], "2522": [1.6, 1.17], "2525": [2.6, 0.82], "2526": [5.9, 0.85], "3003": [3.4, 0.44], "3004": [1.9, 0.02], "3031": [-2, 0.22], "3032": [-3.5, 1.04], "3033": [-0.3, 0.12], "3036": [-0.3, 0.14], "3039": [-4.4, 0.79], "3046": [-0.7, 0.42], "3050": [3.2, 1.06], "3053": [3.8, 0.19], "3065": [0.7, 0.04], "3068": [-8, 0.35], "3071": [2.4, 0.07], "3072": [-1.1, 0.59], "3073": [2.6, 0.2], "3074": [2.4, 0.16], "3075": [-8.1, 0.13], "3078": [-1.2, 0.09], "3083": [-7.8, 0.11], "3084": [-8.5, 0.06], "3087": [-1.5, 1.02], "3089": [-9.3, 0.76], "3091": [-0.6, 0.52], "3095": [-1.2, 1.38], "3100": [-4.3, 0.78], "3109": [0.3, 1.37], "3110": [-1.3, 0.34], "3115": [-4.9, 0.77], "3116": [-5, 1.26], "3118": [-11.2, 0.72], "3119": [0.5, 0.18], "3124": [-4.6, 2.2], "3135": [-9.6, 1.53], "3137": [-4.9, 2.43], "3139": [6.5, 0.3], "3142": [0.8, 0.33], "3143": [-1.5, 0.11], "3146": [2.3, 0.71], "3153": [-0.6, 0.19], "3156": [4.6, 0.18], "3157": [-9.4, 1.25], "3161": [0.7, 0.02], "3165": [-3, 2.26], "3179": [-2, 2.12], "3181": [4.7, 0.97], "3302": [2.5, 0.8], "3430": [7.2, 0.29], "3508": [8.5, 0.15], "3742": [-3.8, 0.35], "3748": [-4.4, 0.43], "3814": [1.7, 0.55], "4004": [-5, 1.92], "4005": [-5.8, 2.07], "4401": [1.1, 0.19], "4629": [-2.6, 1.36], "4633": [-3.4, 0.53], "4645": [-10.9, 0.7], "4646": [-8.9, 1.32], "6333": [2.5, 0.02], "6609": [-8.9, 0.19], "6610": [-3.8, 0.08], "6631": [-1.6, 0.67], "6653": [-9.4, 0.78], "6655": [-8, 1.76], "6657": [10.7, 0.27], "6662": [-3.6, 0.62], "6664": [-8.1, 0.31], "6665": [-0.7, 0.1], "6672": [-1.2, 1.28], "6673": [-2.1, 1.22], "6675": [-5.2, 0.33], "6676": [-3.7, 0.17], "6692": [-1.2, 0.05], "6694": [5.7, 0.15], "6695": [-5.2, 0.14], "6696": [6.9, 0.1], "6697": [0.7, 0.04], "6698": [-3.1, 0.66], "6699": [-0.5, 0.37], "8020": [-5.1, 0.65] }, "121": { "2501": [-3, 0.48], "2502": [-4.2, 0.96], "2503": [-0.4, 1.34], "2504": [2.1, 0.37], "2510": [-1.7, 1.07], "2512": [-2.6, 1.01], "2517": [4.4, 0.05], "2523": [0.2, 2.14], "2525": [-5.4, 2.48], "2526": [-0.7, 2.71], "3003": [0.9, 0.42], "3004": [0.7, 0.04], "3031": [1.6, 0.07], "3032": [-4.2, 1.11], "3033": [0.7, 0.08], "3036": [1.6, 0.05], "3039": [-2.8, 1.37], "3046": [-2.3, 0.82], "3053": [-1.3, 0.6], "3065": [0.3, 0.59], "3071": [-2.8, 0.34], "3072": [-2.7, 0.49], "3073": [-1.2, 1.06], "3074": [-1.3, 0.27], "3075": [-5.5, 1.14], "3078": [0.2, 0.74], "3083": [-3.9, 0.51], "3084": [-6.4, 0.38], "3087": [1.6, 0.75], "3089": [-2.4, 0.68], "3091": [-3, 1.73], "3095": [0.8, 0.84], "3100": [-3.1, 1.17], "3102": [-0.9, 2.14], "3110": [-2.4, 1.34], "3115": [-6.5, 1.24], "3116": [-2.4, 2.02], "3119": [-0.2, 0.38], "3135": [-1.1, 2.3], "3139": [0.5, 0.54], "3142": [2.7, 0.09], "3143": [-0.8, 0.36], "3146": [4.6, 0.5], "3153": [-4.2, 0.35], "3156": [2.2, 0.12], "3157": [-1.8, 0.78], "3161": [-0.3, 0.18], "3165": [-2, 2.82], "3179": [2, 0.21], "3181": [1.8, 1.47], "3302": [0.9, 2.45], "3430": [4.8, 1.28], "3508": [-1.4, 0.35], "3742": [-2.3, 1.73], "3748": [-5, 0.6], "3814": [0.5, 0.05], "4004": [1.7, 0.78], "4401": [1.1, 0.94], "4628": [-2.4, 1.37], "4629": [-1.9, 2.05], "4633": [-1.7, 1.79], "4645": [-3.5, 0.59], "4646": [-2, 1.94], "6333": [6, 0.06], "6609": [-7.8, 0.19], "6610": [-4.5, 0.44], "6631": [-1.5, 1.87], "6653": [-2.9, 0.79], "6655": [-2.3, 1.57], "6657": [0.5, 0.66], "6662": [-0.6, 1.92], "6664": [-4.4, 2.34], "6665": [-3.5, 0.66], "6672": [-1.9, 1.73], "6673": [1.3, 0.49], "6675": [-2.6, 1.53], "6676": [-1.2, 0.03], "6692": [-1.2, 0.09], "6694": [-0.1, 0.04], "6695": [-1.7, 0.05], "6696": [2.1, 0.1], "6697": [-0.1, 0.02], "6698": [1.3, 0.1], "6699": [1.3, 0.03] }, "122": { "2065": [5.5, 1.9], "2501": [2.2, 0.06], "2502": [2, 0.06], "2504": [-0.7, 0.11], "2510": [-4.6, 1.11], "2512": [-3.7, 0.56], "2517": [0.2, 0.07], "2523": [-2, 0.84], "2524": [3.5, 1.28], "2525": [3.8, 0.51], "2526": [2, 2.24], "3004": [0.6, 0.6], "3031": [-3.3, 0.07], "3032": [-5, 0.47], "3033": [-3.3, 0.17], "3036": [-2.9, 0.09], "3039": [-2.3, 0.33], "3046": [-2.6, 0.24], "3050": [-0.1, 1.66], "3053": [-0.1, 0.05], "3065": [0.1, 0.04], "3068": [0.9, 0.28], "3071": [0, 0.07], "3072": [-4, 0.38], "3073": [-0.9, 0.28], "3074": [-4.4, 0.35], "3075": [-3.8, 0.07], "3078": [-1.2, 0.05], "3083": [2.2, 0.05], "3084": [1.9, 0.03], "3087": [-2.8, 1.08], "3089": [-9.3, 2.28], "3091": [-2, 0.54], "3094": [-3.3, 0.56], "3095": [-3.1, 0.24], "3109": [5.5, 0.8], "3110": [-5.2, 0.28], "3119": [1.8, 0.32], "3124": [-3.4, 2.23], "3135": [-1.1, 2.03], "3139": [-2.4, 0.38], "3142": [0.6, 0.15], "3143": [-1.3, 0.08], "3152": [-1.5, 2.65], "3153": [-8.3, 0.37], "3156": [1, 0.22], "3157": [-6.4, 1.16], "3161": [-0.1, 0.08], "3179": [-1.2, 1.12], "3181": [1.4, 0.62], "3190": [-2.8, 1.93], "3302": [-4.7, 1.83], "3430": [0.1, 2.39], "3508": [-3.3, 0.12], "3742": [-1.5, 0.05], "3748": [-0.9, 0.21], "3814": [-3, 0.29], "4004": [-1.3, 1.42], "4401": [-0.3, 0.06], "4633": [1.6, 1.99], "4645": [-4.2, 0.98], "6333": [0.3, 0.04], "6609": [-9.4, 0.27], "6610": [-0.7, 0.05], "6631": [-1.4, 0.04], "6653": [-6.2, 1.99], "6657": [-0.8, 2.26], "6662": [-1, 0.49], "6664": [0.3, 0.21], "6665": [-1.3, 0.08], "6672": [-3.6, 1.38], "6673": [-3.3, 0.29], "6675": [-4.9, 0.69], "6676": [-3.7, 0.06], "6692": [-2.2, 0.51], "6694": [-2.5, 0.47], "6695": [-6.2, 0.2], "6696": [-1.4, 0.29], "6697": [-2.5, 0.07], "6698": [-3.1, 0.5], "6699": [-2, 0.16], "8020": [1.6, 0.52] }, "126": { "2501": [-2.8, 0.29], "2502": [-5.7, 0.44], "2503": [-5.3, 1.21], "2504": [-2.4, 0.3], "2510": [-3.6, 0.94], "2512": [-4.2, 0.52], "2517": [3.5, 0.04], "2522": [-1, 2.01], "2523": [-0.1, 0.19], "2525": [-4.3, 1.66], "2526": [0.1, 1.02], "3003": [0.2, 0.23], "3004": [0.3, 0.02], "3031": [0.2, 0.04], "3032": [-4.8, 0.31], "3033": [-0.9, 0.06], "3036": [0.4, 0.03], "3039": [-3.9, 0.83], "3046": [-3.4, 0.35], "3053": [-1.8, 0.48], "3065": [-5.6, 0.56], "3068": [-6.4, 1.69], "3071": [-3.5, 0.27], "3072": [-2, 0.21], "3073": [-2.7, 1.08], "3074": [-1.7, 0.36], "3075": [-8.3, 0.64], "3078": [-2.5, 0.61], "3083": [-5.7, 0.32], "3084": [-7.1, 0.22], "3085": [-9.7, 0.59], "3087": [-2.5, 0.47], "3089": [-2.7, 0.39], "3091": [-5.5, 0.92], "3094": [-6.6, 0.6], "3095": [-0.8, 0.44], "3100": [-4.1, 0.89], "3102": [-2.1, 1.49], "3109": [1.9, 2.54], "3110": [-3.3, 0.74], "3115": [-5.4, 0.81], "3118": [-6.5, 2.48], "3119": [-1.2, 0.24], "3124": [-9.1, 1.14], "3135": [-7.7, 1.47], "3139": [-3.7, 0.62], "3142": [1.6, 0.08], "3143": [-3.6, 0.27], "3146": [2.7, 0.4], "3153": [-6.5, 0.16], "3156": [-0.9, 0.12], "3157": [-5.6, 0.54], "3161": [-0.6, 0.06], "3165": [-3.3, 2.33], "3179": [3.5, 0.26], "3181": [0.2, 1.09], "3302": [-6, 1.11], "3430": [1, 0.89], "3508": [-0.3, 0.18], "3742": [-5.4, 1.49], "3748": [-5.4, 0.5], "3814": [0.1, 0.06], "4004": [-1.5, 1.26], "4401": [-5.2, 0.75], "4628": [-0.2, 0.5], "4629": [-1.8, 1.95], "4633": [-2.8, 1.19], "4645": [-5.1, 0.47], "4646": [-4.2, 1.24], "6333": [1.7, 0.08], "6609": [-7.8, 0.16], "6610": [-4.6, 0.37], "6631": [-1.6, 2.17], "6653": [-4.4, 0.9], "6655": [-5.4, 0.89], "6657": [-0.8, 0.72], "6662": [-4.6, 1.2], "6664": [-6.9, 1.16], "6665": [-6.4, 0.37], "6672": [-5.9, 0.55], "6673": [-0.6, 0.26], "6675": [-5.4, 0.47], "6676": [-1.1, 0.02], "6692": [-3.3, 0.05], "6694": [-0.5, 0.03], "6695": [-2.2, 0.04], "6696": [0.7, 0.32], "6697": [-0.2, 0.02], "6698": [1.1, 0.24], "6699": [1.4, 0.03] }, "127": { "2065": [1.3, 2.88], "2501": [-2, 0.91], "2502": [-1.2, 0.47], "2503": [1.7, 0.09], "2504": [-0.3, 0.47], "2510": [-1.9, 0.82], "2522": [0.4, 1.1], "2524": [3.7, 2.17], "2525": [1.3, 1.93], "2526": [-1.1, 2], "3003": [0.9, 0.16], "3004": [0.1, 0.35], "3031": [1.8, 0.53], "3036": [-6.1, 1.97], "3050": [1.3, 1.15], "3065": [-0.8, 0.49], "3068": [-1.1, 1.17], "3075": [-3.9, 0.65], "3083": [-0.6, 0.28], "3084": [-2.8, 0.26], "3087": [-3.9, 1.55], "3089": [-0.2, 0.04], "3100": [-1.6, 0.39], "3102": [0.9, 0.22], "3109": [4.5, 1.98], "3110": [-0.3, 0.72], "3115": [-2.1, 0.35], "3116": [-2.9, 0.31], "3118": [-0.3, 0.04], "3119": [-1.1, 0.4], "3135": [-0.7, 0.06], "3137": [-0.6, 0.11], "3143": [-0.8, 0.45], "3146": [1.7, 0.72], "3152": [-0.2, 0.26], "3153": [-6, 1.94], "3157": [-1, 0.04], "3161": [-1, 0.92], "3165": [-4.2, 0.11], "3430": [4.5, 0.39], "3742": [-4.1, 2.49], "4005": [1.5, 0.21], "4401": [-0.5, 0.9], "4628": [-1.3, 0.67], "4629": [-0.6, 0.49], "4633": [-0.3, 0.28], "4645": [-0.3, 0.04], "4646": [-0, 0.07], "6333": [-0.9, 2.35], "6653": [-0.2, 0.06], "6655": [-0.7, 0.06], "6657": [-1.2, 0.1], "6664": [-3.5, 0.77], "6665": [-1.5, 0.42], "6676": [-3.4, 1.14], "6695": [-7.3, 0.77], "6696": [1.2, 0.58], "6697": [-0.5, 2.22], "8010": [-0.7, 0.41], "8020": [0.9, 0.57] }, "13": { "2065": [-0.3, 2.25], "2501": [-8.6, 0.28], "2502": [-12.2, 0.61], "2503": [0.5, 0.17], "2504": [-3.2, 0.16], "2510": [-7.1, 0.29], "2517": [-6, 1.1], "2522": [0.3, 0.03], "2526": [1.8, 0.13], "3003": [0.4, 0.02], "3004": [-1.9, 0.1], "3031": [-4, 0.43], "3036": [-10.8, 2.36], "3039": [-3.1, 1.44], "3046": [-5, 2.31], "3065": [-3.1, 0.12], "3068": [-10.1, 1.53], "3075": [-13.4, 0.42], "3083": [-1.7, 0.15], "3084": [-10.8, 0.18], "3085": [-10.7, 2.01], "3087": [-10, 1.15], "3089": [0.5, 0.02], "3091": [-4.6, 2.42], "3100": [-5.6, 0.33], "3102": [-2.5, 0.24], "3110": [-3.6, 0.04], "3115": [-6.7, 0.29], "3116": [-7.9, 0.34], "3118": [-4.5, 0.57], "3119": [1.9, 0.02], "3124": [-4.7, 2.61], "3135": [-1.5, 0.04], "3137": [-2.9, 0.16], "3139": [-6.7, 1.44], "3143": [-6, 0.14], "3146": [-4.4, 0.24], "3152": [-1.6, 1.02], "3153": [-11.3, 0.81], "3157": [-5.3, 0.1], "3161": [-2.3, 2.68], "3165": [-11.9, 0.12], "3430": [2.6, 0.15], "3742": [-6.2, 1.18], "4005": [-5.3, 0.98], "4401": [-5.2, 0.11], "4628": [-7.4, 1], "4629": [-5.9, 0.07], "4633": [1.5, 0.03], "4645": [-1.7, 0.04], "4646": [-2.1, 0.27], "6333": [-6.7, 1.93], "6621": [-4.9, 1.5], "6653": [-11.5, 0.22], "6655": [-2.3, 0.09], "6657": [0.4, 0.02], "6662": [-10.4, 1.45], "6664": [-9.5, 0.94], "6665": [-6.8, 0.18], "6676": [-7.2, 2.32], "6695": [-18, 0.85], "8010": [-5.1, 0.35], "8020": [-3.7, 0.31] }, "131": { "2501": [3.4, 0.19], "2502": [3.2, 0.05], "2503": [-1.7, 0.31], "2504": [1.5, 0.18], "2510": [0.8, 0.06], "2517": [-0.6, 0.82], "2522": [-1.5, 1.02], "2525": [3.7, 0.89], "2526": [2.5, 1.03], "3003": [0.7, 0.21], "3004": [-0.6, 0.34], "3031": [-0.3, 0.45], "3032": [-2.7, 2.81], "3033": [-6.4, 1.78], "3036": [-9, 1.04], "3039": [1.3, 1.16], "3046": [-2.1, 2.56], "3050": [5, 1.02], "3053": [0.5, 1.67], "3065": [4, 0.11], "3068": [3.4, 0.29], "3072": [-4.3, 1.72], "3073": [1.5, 1.33], "3074": [-5.8, 2.03], "3075": [-0.6, 0.12], "3078": [-1.2, 2.66], "3083": [4.2, 0.08], "3084": [2.4, 0.04], "3087": [1.1, 0.48], "3089": [-0.5, 0.05], "3091": [0.2, 0.53], "3100": [0, 0.11], "3102": [0.7, 0.29], "3109": [5.5, 1.14], "3110": [0.7, 0.32], "3115": [-0.2, 0.09], "3116": [-0.8, 0.59], "3118": [-2.7, 0.09], "3119": [2.4, 0.18], "3124": [-2.6, 0.62], "3135": [-0.9, 0.08], "3137": [-0.8, 0.28], "3139": [-3.8, 2.52], "3143": [2.1, 0.14], "3146": [-1.8, 0.29], "3152": [-3.8, 0.11], "3153": [-5.9, 0.32], "3156": [1.6, 2.88], "3157": [-2.3, 0.07], "3161": [1.4, 0.85], "3165": [-6.8, 0.23], "3181": [-0.6, 2.71], "3302": [-0.8, 0.68], "3430": [2.1, 0.33], "3508": [-4.2, 1.64], "3742": [-3.7, 1.25], "3748": [2.5, 0.49], "4005": [-1.2, 1.06], "4011": [0.5, 2.78], "4401": [3.5, 0.28], "4628": [-2.3, 1.14], "4629": [-0.9, 0.7], "4633": [2.4, 0.05], "4645": [-1.8, 0.04], "4646": [-2.1, 0.05], "6333": [0.1, 0.63], "6609": [-6.3, 2.28], "6610": [0, 1.92], "6653": [-0.7, 0.2], "6655": [-2.1, 0.1], "6657": [1, 0.19], "6662": [1.9, 0.57], "6664": [2.6, 0.13], "6665": [2.2, 0.11], "6672": [-4.1, 1.55], "6675": [-1, 1.09], "6676": [-4.6, 1], "6695": [-10.1, 0.66], "6696": [-1, 0.86], "6697": [-3.2, 1.48], "8010": [1.3, 0.49], "8020": [4.9, 0.3] }, "133": { "2065": [-0.9, 2.58], "2501": [0.7, 1.27], "2502": [0.5, 2.2], "2504": [3.4, 0.41], "2510": [-1.3, 1.46], "2512": [0.4, 0.51], "2517": [4.4, 0.36], "2523": [3.9, 0.37], "3003": [-0.7, 2.73], "3004": [-2, 0.49], "3031": [1.4, 0.05], "3032": [1.2, 0.08], "3033": [1.7, 0.12], "3036": [2.4, 0.05], "3039": [-0.5, 2.05], "3046": [2.6, 0.22], "3053": [1.8, 1.89], "3065": [1.7, 0.77], "3071": [-0.1, 1.38], "3072": [4.3, 0.1], "3073": [0.3, 1.8], "3074": [0.5, 1.38], "3075": [-1.7, 1.43], "3078": [1.4, 0.96], "3083": [-0.6, 0.96], "3084": [-1.2, 0.56], "3085": [2, 0.14], "3087": [-0.4, 0.11], "3089": [-2.5, 1.79], "3091": [1.7, 0.37], "3094": [-0.1, 0.13], "3095": [3.4, 0.36], "3110": [-2.1, 2.12], "3115": [1.1, 1.34], "3119": [-1, 2.62], "3124": [0.8, 0.45], "3139": [2.7, 0.44], "3142": [4.2, 0.4], "3143": [3.4, 0.36], "3146": [2.7, 1.5], "3153": [2.9, 0.06], "3156": [3.1, 0.42], "3157": [-2.5, 1.2], "3161": [-1.6, 1.5], "3179": [0.6, 1.5], "3181": [1.5, 2.59], "3302": [2.6, 0.45], "3508": [0.2, 0.37], "3742": [1, 1.29], "3748": [0.5, 1.19], "3814": [3.6, 0.18], "4004": [1.5, 2.12], "4011": [1.5, 2.74], "4401": [1.3, 1.19], "4645": [-1.3, 2.01], "6333": [4, 0.39], "6609": [-4.7, 0.65], "6610": [-0.1, 2.02], "6653": [-4, 2.22], "6662": [-1.9, 2.25], "6665": [1.1, 0.51], "6672": [1.8, 0.12], "6673": [2.3, 0.38], "6675": [-0.5, 0.39], "6676": [0.3, 0.04], "6692": [-1.3, 1.13], "6694": [1.5, 0.58], "6695": [-2.6, 0.23], "6696": [-3.5, 2.14], "6697": [-0.1, 0.19], "6698": [0.6, 1.13], "6699": [0.7, 0.09] }, "134": { "2065": [0.9, 2.23], "2501": [-3, 1.14], "2503": [0.9, 0.04], "2504": [-1.5, 0.45], "2510": [-2.7, 0.56], "2517": [-3.1, 1.68], "2522": [-0.4, 0.73], "2526": [-2.3, 1.23], "3003": [1, 0.08], "3004": [1.2, 0.15], "3031": [0.4, 0.26], "3036": [-6.5, 1.77], "3046": [-1.5, 2.32], "3065": [-5.2, 1.03], "3072": [-4.3, 2.13], "3075": [-4.1, 2.19], "3083": [-4.5, 0.68], "3084": [-6.9, 1], "3087": [-0.8, 0.97], "3089": [-0.1, 0.03], "3100": [1.3, 0.19], "3102": [1.2, 0.09], "3110": [-2.6, 1.49], "3115": [-0.6, 0.18], "3116": [-5.6, 0.37], "3118": [-3.9, 0.08], "3119": [0.1, 0.55], "3135": [-0.7, 0.04], "3137": [-0.5, 0.09], "3143": [-1.5, 0.57], "3146": [0.8, 0.33], "3152": [-0.5, 0.39], "3153": [-4.3, 1.28], "3157": [-1.8, 0.05], "3161": [0.2, 0.42], "3165": [-5, 0.1], "3430": [4.1, 0.21], "3742": [-1.7, 2.32], "4005": [1.7, 0.43], "4401": [-3.6, 1.33], "4628": [-0.2, 0.24], "4629": [0.4, 0.23], "4633": [-1.9, 0.42], "4645": [-0.6, 0.03], "4646": [-0.8, 0.04], "6333": [-4.1, 1.46], "6653": [-1.1, 0.07], "6655": [-0.2, 0.03], "6657": [0.9, 0.21], "6665": [-8.2, 1.14], "6676": [-5.1, 0.74], "6695": [-9.4, 0.59], "6696": [-2.1, 0.76], "6697": [-4.2, 1.31], "8010": [-1.5, 0.58], "8020": [-2.6, 1.96] }, "136": { "2501": [-2.6, 0.38], "2502": [-1.3, 0.36], "2503": [1.1, 0.02], "2504": [-0.2, 0.09], "2510": [-3, 0.33], "2517": [-1.3, 1.13], "2522": [-1.2, 0.87], "2524": [4, 1.52], "2525": [-0.9, 0.85], "2526": [2.3, 0.53], "3003": [-0.7, 0.03], "3004": [-0.7, 0.15], "3031": [-1.2, 0.33], "3036": [-6.9, 1.8], "3039": [-4.2, 0.82], "3050": [-0.7, 1.88], "3065": [1.2, 0.11], "3068": [-3.9, 1.82], "3072": [-4.7, 2.37], "3075": [-4.6, 0.27], "3083": [1, 0.06], "3084": [-6.5, 0.15], "3085": [-7.6, 2.5], "3087": [-3.2, 0.6], "3089": [-0.1, 0.03], "3100": [-1.9, 0.54], "3102": [0.2, 0.14], "3109": [4.7, 1.68], "3110": [-2.4, 0.21], "3115": [-2.3, 0.41], "3116": [0.1, 0.02], "3118": [-1.5, 0.07], "3119": [-0.5, 0.12], "3135": [0.1, 0.05], "3137": [-0.4, 0.12], "3143": [-0.9, 0.07], "3146": [-0.9, 0.34], "3152": [-2.9, 1.47], "3153": [-4.6, 0.35], "3157": [-3.6, 0.06], "3161": [-1.3, 0.51], "3165": [-2, 0.05], "3181": [1, 2.62], "3190": [0.9, 2.51], "3302": [-3.6, 1.62], "3430": [-0, 0.21], "3742": [-2.3, 0.61], "3748": [-4.5, 1.45], "3814": [-1.1, 2.89], "4005": [-1.6, 0.51], "4011": [-0.1, 1.21], "4401": [0.4, 0.23], "4628": [-0.1, 0.38], "4629": [1.9, 0.38], "4633": [0.9, 0.07], "4645": [-0.4, 0.03], "4646": [0.7, 0.21], "6333": [-3.4, 1.21], "6621": [2, 1.83], "6653": [0.9, 0.02], "6655": [-2.3, 0.26], "6657": [-1.3, 0.02], "6662": [-3.4, 1.78], "6664": [-1.6, 0.11], "6665": [-1.5, 0.07], "6676": [-2.6, 0.71], "6695": [-10.3, 0.37], "6696": [-1.9, 0.63], "6697": [-2.7, 1.42], "8010": [1.8, 0.04], "8020": [-0.3, 0.28] }, "14": { "2501": [1, 0.05], "2502": [1.4, 0.04], "2503": [-5.5, 1.95], "2504": [-0.7, 0.08], "2510": [-2.4, 1.39], "2512": [-3.7, 0.25], "2517": [-3.5, 0.29], "2523": [-4.3, 0.71], "2524": [6.5, 1.42], "2525": [1.9, 0.55], "3004": [-2.2, 1.59], "3031": [-5.4, 0.1], "3032": [-5.6, 0.33], "3033": [-4.7, 0.26], "3036": [-5.2, 0.12], "3039": [-0.6, 0.37], "3046": [-4, 0.16], "3050": [1, 0.99], "3053": [0.5, 0.41], "3065": [0.2, 0.1], "3068": [3.7, 0.15], "3071": [-2.9, 0.76], "3072": [-5.8, 0.65], "3073": [-1.7, 0.37], "3074": [-6.2, 0.53], "3075": [0, 0.05], "3078": [-1.3, 0.52], "3083": [1.2, 0.04], "3084": [1.1, 0.03], "3087": [-3.4, 0.61], "3089": [-7.4, 1.19], "3091": [-1.7, 0.46], "3094": [-5.4, 0.57], "3095": [-4.4, 0.42], "3100": [-1.4, 2.7], "3109": [2.9, 0.46], "3110": [-2.4, 0.24], "3115": [-2.9, 1.49], "3116": [-0.4, 2.85], "3118": [-5.7, 1.52], "3119": [1.1, 0.34], "3124": [-5.1, 0.65], "3135": [-3, 1.74], "3139": [-5.2, 0.81], "3142": [-5.5, 0.14], "3143": [1.5, 0.08], "3146": [-1.9, 2.3], "3153": [-7.3, 0.19], "3156": [-3.3, 1.35], "3157": [-7.6, 2.4], "3161": [-6.7, 1.11], "3165": [-1, 2.76], "3179": [-3.5, 1.18], "3181": [5.7, 0.24], "3190": [-1.7, 1.46], "3302": [-3.6, 1.02], "3508": [-3.9, 0.62], "3742": [-0.2, 0.49], "3748": [0.2, 0.06], "3814": [-4.3, 0.52], "4004": [-4.9, 1.01], "4005": [-4.2, 2.62], "4401": [1.2, 0.16], "4633": [0.2, 0.47], "4645": [-8, 0.74], "4646": [-6.1, 1.84], "6333": [-4.3, 0.45], "6609": [-10, 0.8], "6610": [-3.8, 0.65], "6631": [-3.7, 0.49], "6653": [-9.1, 0.88], "6655": [-8.4, 1.7], "6662": [-0.4, 0.47], "6664": [1.1, 0.06], "6665": [-0.6, 0.06], "6672": [-5.4, 0.48], "6673": [-4.7, 0.9], "6675": [-4, 0.85], "6676": [-6.2, 0.1], "6692": [-4.9, 1.09], "6694": [-2.9, 0.42], "6695": [-8.7, 0.26], "6696": [-4.4, 0.15], "6697": [-7.2, 0.12], "6698": [-5.3, 0.27], "6699": [-5.1, 0.21], "8020": [5.6, 0.32] }, "141": { "2501": [-0.9, 0.23], "2502": [-5.4, 0.41], "2504": [-1.3, 0.26], "2510": [-5.1, 1.6], "2512": [-3.6, 0.75], "2517": [2.5, 0.03], "2525": [-3.4, 1.86], "3004": [-0.2, 0.06], "3031": [1.4, 0.07], "3032": [-4.7, 1.14], "3033": [0.1, 0.08], "3036": [3.5, 0.05], "3039": [-3.7, 0.76], "3046": [-1.5, 0.87], "3053": [0.6, 0.23], "3065": [0, 0.08], "3068": [-7.3, 1.52], "3071": [-0.4, 0.07], "3072": [-4.7, 0.52], "3073": [-1.6, 0.53], "3074": [-2.8, 0.27], "3075": [-5.8, 0.35], "3078": [-4.6, 0.72], "3083": [-4.7, 0.32], "3084": [-5.6, 0.16], "3087": [-5.4, 1.92], "3091": [-5.8, 1.14], "3095": [-1.9, 1.48], "3110": [-5.2, 0.96], "3115": [-5.2, 2.65], "3119": [-2.4, 0.6], "3139": [-3.7, 0.42], "3142": [2, 0.17], "3143": [-3.8, 0.18], "3146": [-1.6, 2.23], "3153": [-6.1, 0.42], "3156": [1.6, 0.15], "3157": [-11.5, 1.47], "3161": [1.8, 0.06], "3179": [-0.4, 0.54], "3181": [1, 1.46], "3302": [-3.9, 2.26], "3430": [3.6, 1.44], "3508": [-2.6, 0.53], "3742": [-4.9, 1.26], "3748": [-5, 0.52], "3814": [-1, 0.1], "4004": [0.6, 1.11], "4401": [-0.9, 0.45], "4645": [-4.6, 1.16], "6333": [1.9, 0.03], "6609": [-9, 0.24], "6610": [-4.7, 0.12], "6631": [-3.2, 0.97], "6662": [-4.2, 1.49], "6664": [-6.7, 1.19], "6665": [-2.5, 0.26], "6672": [-4.5, 2.22], "6673": [0.2, 0.44], "6675": [-3.9, 1.18], "6676": [-1.7, 0.03], "6692": [-2.2, 0.05], "6694": [3, 0.07], "6695": [-2.8, 0.07], "6696": [1.9, 0.03], "6697": [0.1, 0.02], "6698": [-0.8, 0.21], "6699": [0.7, 0.05] }, "142": { "2065": [0.2, 2.65], "2501": [-2.1, 2.07], "2502": [-3.1, 2.66], "2503": [-0.1, 0.18], "2504": [-2.3, 0.83], "2510": [-0.6, 0.58], "2522": [-2.1, 1.33], "2526": [-3.5, 2.19], "3003": [-1.1, 0.18], "3004": [-1.4, 0.29], "3031": [-1.3, 0.39], "3036": [-5.4, 1.73], "3065": [-5.5, 1.77], "3072": [-3.2, 2.72], "3075": [-2.8, 2.62], "3083": [-4.3, 0.95], "3084": [-5.5, 1.07], "3085": [-6.6, 2.08], "3087": [-0.9, 0.88], "3089": [-1.1, 0.04], "3100": [0.8, 0.08], "3102": [-1.2, 0.17], "3110": [-2.1, 2.33], "3115": [-1.8, 0.38], "3116": [-5, 1.09], "3118": [-3.2, 0.55], "3119": [-2.4, 1.18], "3124": [-4.4, 2.01], "3135": [-2, 0.06], "3137": [-0.6, 0.17], "3143": [-0.2, 1.09], "3146": [-0.1, 0.55], "3152": [0.6, 0.25], "3153": [-6.5, 1.25], "3157": [-2.6, 0.12], "3161": [-3.2, 0.87], "3165": [-6, 0.2], "3302": [-3.5, 2.77], "3430": [1.5, 0.34], "4005": [0.4, 0.73], "4401": [-3.8, 2.18], "4628": [-1.8, 0.08], "4629": [0.7, 0.57], "4633": [-3.4, 1], "4645": [-0.8, 0.04], "4646": [-0.8, 0.05], "6333": [-4.4, 2.5], "6653": [-2.7, 0.2], "6655": [0, 0.04], "6657": [0.3, 0.47], "6665": [-6.3, 1.79], "6672": [-4.8, 2.74], "6676": [-3.9, 0.95], "6695": [-7, 1.06], "6697": [-4.8, 1.82], "8010": [-3.2, 1.6] }, "143": { "2065": [1, 1.83], "2501": [-4.8, 1.1], "2502": [-5.4, 1.68], "2503": [0.4, 0.03], "2504": [-2.3, 0.39], "2510": [-2.5, 0.34], "2517": [-2, 2.52], "2522": [-2.4, 1.3], "2524": [0.3, 2.26], "2526": [-2.2, 0.77], "3003": [-0.8, 0.07], "3004": [-1.9, 0.23], "3031": [-3.3, 0.59], "3036": [-8.4, 1.85], "3046": [-2.5, 2.07], "3065": [-4.8, 0.66], "3072": [-3.8, 2.74], "3075": [-6.4, 1.31], "3083": [-1.6, 0.28], "3084": [-6.5, 0.44], "3085": [-9.1, 1.69], "3087": [-3.8, 0.4], "3089": [-1.7, 0.04], "3091": [-3.9, 1.86], "3100": [-1.1, 0.21], "3102": [-0.3, 0.21], "3109": [2.2, 2.34], "3110": [-6.2, 1.12], "3115": [-1.6, 0.16], "3116": [-0.9, 0.03], "3118": [-2.8, 0.06], "3119": [-2.5, 0.42], "3124": [-6.1, 1.45], "3135": [-2.7, 0.08], "3137": [-2.1, 0.11], "3143": [-3.4, 0.49], "3146": [-2.5, 0.61], "3152": [-1.7, 1.47], "3153": [-5.7, 0.31], "3157": [-3.8, 0.08], "3161": [-2.9, 0.67], "3165": [-2.8, 0.05], "3302": [-6.1, 0.98], "3430": [0.2, 0.32], "3508": [-4.5, 2.48], "3742": [-2.5, 1.59], "3748": [-3.5, 1.39], "4005": [-0.7, 0.3], "4011": [-0.7, 0.85], "4401": [-5.6, 1.01], "4628": [-1.7, 0.36], "4629": [1.1, 0.42], "4633": [-1.3, 0.23], "4645": [-2.2, 0.04], "4646": [-1, 0.26], "6333": [-2.1, 2.56], "6617": [-0.8, 2.1], "6620": [1.4, 2.12], "6621": [-3.4, 2.7], "6653": [-0, 0.02], "6655": [-1.8, 0.12], "6657": [-1.7, 0.22], "6664": [-6.5, 2.1], "6665": [-6.1, 0.72], "6672": [-8.8, 1.69], "6675": [-3.4, 2.46], "6676": [-2.3, 0.61], "6695": [-8.9, 0.35], "6696": [-3, 1.14], "6697": [-4.1, 1.81], "8010": [-0.6, 0.06], "8020": [-4.3, 1.3] }, "145": { "2065": [0.9, 2.5], "2501": [-4.5, 1.16], "2503": [-1.2, 0.1], "2504": [-2.4, 0.34], "2510": [3, 0.02], "2512": [-3.8, 0.33], "2517": [-0.8, 0.37], "2522": [-2.4, 0.69], "2523": [-2.6, 0.47], "2526": [-1.4, 1.28], "3003": [-0.1, 0.07], "3004": [-0.8, 0.03], "3031": [-3.9, 0.07], "3032": [-3.8, 0.15], "3033": [-7.4, 0.15], "3036": [-5.3, 0.11], "3046": [-3.2, 0.22], "3065": [-3.3, 0.63], "3071": [-2, 1.72], "3072": [-4.2, 0.18], "3073": [-0.6, 1.84], "3074": [-7.3, 1], "3075": [-7.2, 1.51], "3078": [-3.1, 1.26], "3083": [-7.8, 0.95], "3084": [-6, 0.63], "3085": [-3.2, 0.1], "3087": [0.1, 0.03], "3089": [-0.3, 0.02], "3091": [-4.7, 0.19], "3094": [-7, 0.56], "3095": [-2.3, 0.58], "3100": [-0.8, 0.15], "3102": [1, 0.14], "3110": [-5.4, 1.82], "3115": [-2.2, 0.03], "3116": [-2.6, 0.45], "3118": [-4.3, 0.32], "3119": [-2, 1.15], "3124": [-4.1, 0.04], "3135": [-0, 0.03], "3137": [-1.4, 0.07], "3139": [-3, 0.39], "3142": [-3.7, 1.87], "3143": [-3, 0.29], "3146": [-0.6, 0.14], "3152": [-2, 1.87], "3153": [-4.2, 0.04], "3156": [-3.3, 0.6], "3157": [-3.2, 0.08], "3161": [0.2, 0.42], "3165": [-7.9, 0.16], "3179": [-5, 2.26], "3181": [2.9, 2.48], "3302": [-2.8, 0.05], "3430": [-0.6, 0.19], "3508": [-4, 0.57], "3742": [-2.9, 2.31], "3748": [-6, 1.24], "3814": [-3.2, 0.56], "4005": [-5.5, 0.74], "4011": [2.9, 2.11], "4401": [-3.1, 0.96], "4628": [-0.8, 0.03], "4629": [-3.3, 0.26], "4633": [-3.8, 0.35], "4645": [-0.6, 0.02], "4646": [0.7, 0.04], "6333": [-0.1, 0.45], "6609": [-10.1, 0.61], "6653": [-1.7, 0.13], "6655": [0.7, 0.02], "6657": [-0.7, 0.36], "6665": [-3.3, 0.19], "6672": [-4.7, 0.04], "6673": [-4.8, 0.55], "6675": [-4.5, 0.26], "6676": [-5, 0.06], "6692": [-3.6, 1.81], "6694": [-5.3, 0.95], "6695": [-11.9, 0.2], "6696": [-3.5, 1.17], "6697": [-2.6, 0.31], "6698": [-8.5, 1.16], "6699": [-2, 0.34], "8010": [-3, 0.66] }, "147": { "2065": [-1.7, 0.28], "2501": [-2.3, 0.99], "2502": [-6.2, 0.68], "2503": [0.6, 0.03], "2504": [-1.7, 0.21], "2510": [-2.2, 0.28], "2512": [-3.4, 1.61], "2517": [-0.9, 2.87], "2522": [-2.6, 0.65], "2524": [0.5, 0.48], "2525": [-5.2, 1.6], "2526": [-1.5, 0.06], "3003": [-0.6, 0.04], "3004": [-1, 0.16], "3031": [-5.3, 0.41], "3036": [-12, 1.86], "3039": [0.8, 2.58], "3046": [-1.8, 1.55], "3050": [-0.8, 0.91], "3065": [-3.7, 0.28], "3072": [-2.6, 2.52], "3073": [-1.5, 2.04], "3075": [-2.3, 0.39], "3083": [-3.3, 0.26], "3084": [-6.8, 0.46], "3085": [-9.9, 1.16], "3087": [-3.9, 0.45], "3089": [-2.6, 0.03], "3091": [-2.6, 1.83], "3100": [0, 0.14], "3102": [-2.4, 0.15], "3107": [-2.1, 0.13], "3109": [1, 0.5], "3110": [-1.5, 0.34], "3115": [-0.2, 0.13], "3116": [-0.9, 0.02], "3118": [-1.1, 0.03], "3119": [-2.4, 0.25], "3124": [-7.7, 1.59], "3135": [-4.1, 0.06], "3137": [-2.9, 0.06], "3143": [-1.7, 0.25], "3146": [-2.3, 0.6], "3152": [-0.9, 0.92], "3153": [-7.2, 0.64], "3157": [-4.9, 0.08], "3161": [-1.8, 0.52], "3165": [-4.7, 0.05], "3181": [-1, 2.7], "3190": [-1.2, 0.31], "3222": [-2, 0.21], "3302": [-3.8, 2.27], "3430": [-0, 0.2], "3504": [-0.5, 0.1], "3508": [-1.7, 2.41], "3742": [-3.4, 1], "4005": [-0.5, 0.08], "4011": [0.1, 0.15], "4401": [-2.3, 0.49], "4628": [-2.3, 0.15], "4629": [-0.7, 0.26], "4633": [-2.4, 0.34], "4645": [-3.1, 0.03], "4646": [-3.1, 0.07], "6333": [-3.6, 2.12], "6616": [0.3, 0.1], "6617": [-1.5, 0.06], "6620": [-1, 0.18], "6621": [-1.1, 0.09], "6653": [-1.2, 0.03], "6655": [-1.2, 0.03], "6657": [-0.1, 0.14], "6662": [-1.7, 1.96], "6664": [-5.9, 1.64], "6665": [-2.3, 0.2], "6672": [-7.4, 2.65], "6675": [-3.6, 2.3], "6676": [-4.4, 0.72], "6695": [-10.8, 0.38], "6696": [-2.4, 0.54], "6697": [-2.1, 1.63], "8010": [-2.9, 0.17], "8020": [-3.7, 0.82] }, "15": { "2065": [0.5, 2.48], "2501": [-4.2, 1.03], "2502": [-6.8, 2.02], "2503": [-4, 0.86], "2504": [1.5, 0.28], "2510": [-2.4, 0.96], "2512": [0, 0.24], "2517": [2.6, 0.21], "2523": [3, 0.24], "2525": [-2.2, 2.35], "3003": [-0, 0.89], "3004": [-1.4, 0.13], "3031": [1.4, 0.03], "3032": [0.6, 0.03], "3033": [1.5, 0.06], "3036": [1.5, 0.04], "3039": [-3, 1.67], "3046": [0.5, 0.1], "3053": [-0.9, 1.6], "3065": [-0.4, 0.5], "3071": [-0, 0.47], "3072": [1.7, 0.06], "3073": [2, 0.61], "3074": [-1.5, 0.71], "3075": [-5.3, 0.95], "3078": [0.5, 1.03], "3083": [-7.1, 0.76], "3084": [-6.5, 0.5], "3085": [-1.8, 0.09], "3087": [-1.9, 0.07], "3089": [-4.4, 0.78], "3091": [-1.9, 0.24], "3094": [-2.1, 0.25], "3095": [0.5, 0.4], "3100": [-3.2, 1.36], "3102": [-1.7, 1.87], "3110": [-3.7, 1.16], "3115": [-3.2, 0.54], "3116": [-1.1, 1.12], "3119": [-0.5, 1.99], "3124": [-3.5, 0.23], "3135": [-4.7, 2.12], "3137": [-1.8, 2.51], "3139": [2.3, 0.34], "3142": [-1.1, 0.3], "3143": [0.6, 0.2], "3146": [2, 0.77], "3153": [0.6, 0.04], "3156": [2.9, 0.31], "3157": [-4.1, 0.58], "3161": [-3, 0.45], "3165": [-2.1, 2.15], "3179": [-3.3, 0.88], "3181": [3.8, 1.44], "3302": [-1.7, 0.22], "3430": [2, 1.49], "3504": [-0.9, 2.72], "3508": [0.2, 0.1], "3742": [-3.6, 1.23], "3748": [-4.6, 0.88], "3814": [0.3, 0.23], "4004": [-1.2, 2.1], "4011": [-1.7, 0.86], "4401": [-0, 0.78], "4628": [-6.1, 1.15], "4629": [-3.6, 2.25], "4633": [-1, 2.72], "4645": [-4.7, 0.92], "4646": [-3.1, 2.17], "6333": [3.2, 0.3], "6609": [-4.5, 0.32], "6610": [-1.6, 2.4], "6617": [-1.5, 2.03], "6653": [-2.6, 0.67], "6655": [-3.8, 1.14], "6657": [-2.9, 1.75], "6662": [-4.3, 1.93], "6665": [-2.1, 0.29], "6672": [-0.8, 0.08], "6673": [-0.1, 0.35], "6675": [0.7, 0.03], "6676": [0.2, 0.04], "6692": [-4.6, 1.09], "6694": [-1.2, 0.19], "6695": [-3.2, 0.12], "6696": [0.3, 0.45], "6697": [-1.5, 0.14], "6698": [-1.7, 0.94], "6699": [-1.3, 0.24] }, "150": { "2501": [4.2, 0.08], "2502": [4.3, 0.12], "2503": [-3.2, 0.66], "2504": [1.5, 0.1], "2510": [-3.3, 0.07], "2512": [-0.9, 1.29], "2517": [0.9, 0.17], "2523": [-1, 0.92], "2524": [2.8, 1.74], "2525": [3.2, 0.84], "3031": [-1, 0.22], "3032": [-1.2, 0.29], "3033": [-1.2, 0.3], "3036": [-1.9, 0.22], "3039": [0.9, 0.55], "3046": [-0.1, 0.38], "3050": [-0.2, 1.88], "3053": [1.7, 0.08], "3065": [1.8, 0.18], "3068": [1.2, 0.44], "3071": [0.7, 0.06], "3072": [-1.4, 0.4], "3073": [-0.8, 0.68], "3074": [-2.2, 0.59], "3075": [0.4, 0.1], "3078": [0.2, 0.05], "3083": [4, 0.06], "3084": [2.6, 0.04], "3085": [-1.5, 0.22], "3087": [-2.3, 0.13], "3089": [-4.5, 0.08], "3091": [0, 0.06], "3094": [-2.9, 0.63], "3095": [0.6, 0.81], "3100": [-6, 0.41], "3102": [-3, 0.51], "3109": [5.5, 0.96], "3110": [-1.8, 0.51], "3115": [-4.7, 0.08], "3116": [-3, 1.48], "3118": [-6.3, 1.14], "3119": [-3.3, 2.45], "3124": [-1.5, 0.15], "3135": [-3.3, 0.12], "3137": [-3.3, 0.57], "3139": [-1.2, 0.97], "3142": [-1.1, 1.18], "3143": [2.3, 0.08], "3146": [-3.8, 0.3], "3152": [-5, 1.03], "3153": [0.3, 0.06], "3156": [2.6, 0.42], "3157": [-4.9, 0.32], "3161": [-0.3, 0.41], "3165": [-6.7, 0.61], "3179": [-0.3, 2.51], "3181": [4.1, 0.62], "3190": [-0.8, 2.44], "3302": [0.3, 0.17], "3430": [-4.7, 0.78], "3508": [-2.4, 1.03], "3742": [0.1, 0.71], "3748": [2.2, 0.17], "3814": [-0.4, 0.91], "4005": [-4.8, 1.65], "4011": [-0, 2.26], "4401": [2, 0.16], "4628": [-2.2, 0.39], "4629": [-1.9, 1.1], "4633": [-0.6, 0.23], "4645": [-4.5, 0.07], "4646": [-2.6, 0.14], "6333": [0.9, 0.07], "6609": [-6.8, 0.37], "6610": [0.4, 0.16], "6631": [1, 0.25], "6653": [-1.9, 0.34], "6655": [-3.9, 0.55], "6657": [-1.6, 2.73], "6662": [1.7, 0.6], "6664": [2.1, 0.32], "6665": [0.8, 0.11], "6672": [-0.6, 0.2], "6673": [-0.5, 0.83], "6675": [-1.4, 0.75], "6676": [-1.3, 0.22], "6692": [-1.5, 0.99], "6694": [-0.7, 0.98], "6695": [-6.6, 0.32], "6696": [-1.4, 1.13], "6697": [-3, 0.31], "6698": [-2.7, 1], "6699": [-1.8, 0.51], "8010": [-4, 1.16], "8020": [1.6, 0.68] }, "154": { "2501": [1.4, 0.29], "2502": [2.3, 0.06], "2503": [-5.3, 0.75], "2504": [1.6, 0.16], "2510": [-1, 0.75], "2517": [-2.7, 2.42], "2524": [5.3, 1.68], "2525": [8.6, 0.47], "3003": [-2.3, 1.9], "3031": [-2.4, 1.39], "3036": [-7.5, 2.28], "3039": [-2.4, 1.45], "3050": [2.4, 0.7], "3053": [1.5, 2.3], "3065": [1.5, 0.05], "3068": [0.9, 0.17], "3075": [-0.5, 0.08], "3083": [2.4, 0.06], "3084": [0.7, 0.05], "3087": [-2.7, 2.6], "3089": [-3.2, 0.17], "3100": [-2.9, 0.86], "3102": [0.1, 0.6], "3109": [8.7, 0.62], "3110": [-1.9, 0.47], "3115": [-0.9, 1.36], "3116": [-2.2, 0.62], "3118": [-4.9, 0.41], "3119": [-2.2, 1.32], "3135": [-2.1, 0.26], "3137": [-1.2, 0.6], "3143": [1.9, 0.1], "3146": [-1.9, 1.23], "3152": [-4.7, 0.3], "3153": [-3.2, 2.39], "3157": [-3.2, 0.39], "3161": [0.3, 2.11], "3165": [-3.2, 0.54], "3190": [1.8, 1.83], "3430": [-0.8, 0.82], "3742": [-3.5, 1.36], "3748": [-0.2, 1.28], "4005": [-1.9, 0.68], "4401": [3.1, 0.29], "4628": [-0.6, 1.18], "4629": [-1.7, 0.93], "4633": [2.6, 0.1], "4645": [-5.7, 0.16], "4646": [-5.4, 0.22], "6333": [3.1, 1.94], "6653": [-2.4, 0.16], "6655": [-5.5, 0.38], "6657": [-4.5, 0.83], "6662": [-0.2, 1.18], "6664": [2.2, 0.14], "6665": [1.8, 0.1], "6676": [-4.7, 2.64], "6695": [-5.8, 2.07], "8010": [-0.3, 0.61], "8020": [5.8, 0.33] }, "157": { "2501": [-10.8, 0.18], "2502": [-12.2, 0.2], "2503": [-6.1, 2.82], "2504": [-5.4, 0.14], "2510": [-5.2, 0.41], "2512": [-6.7, 0.32], "2517": [-0.9, 0.09], "2523": [-5.3, 1.43], "2524": [-0.6, 2.66], "2525": [-5.1, 1.04], "3031": [-2.2, 0.02], "3032": [1.2, 0.02], "3033": [-5.8, 0.06], "3036": [-4, 0.06], "3039": [-11.6, 0.42], "3046": [-0.1, 0.04], "3050": [0.5, 1.75], "3053": [-6.2, 0.28], "3065": [1.7, 0.06], "3068": [-13.1, 0.84], "3071": [-10.3, 0.55], "3072": [-4, 0.05], "3073": [-8.3, 0.58], "3074": [-5.1, 0.36], "3075": [-13.9, 0.21], "3078": [-1.6, 0.38], "3083": [-12.5, 0.17], "3084": [-10.8, 0.06], "3087": [-5.5, 0.24], "3089": [-10.5, 0.4], "3091": [-4.4, 0.05], "3094": [-10, 1.61], "3095": [-2.9, 0.4], "3100": [-8.1, 0.46], "3102": [-8.5, 1.73], "3109": [-1.3, 1.97], "3110": [-12.1, 0.53], "3115": [-7.5, 0.39], "3116": [-2.8, 2.03], "3118": [-9.1, 2.59], "3124": [-10.8, 0.49], "3135": [-13.4, 0.8], "3137": [-8.7, 2.79], "3139": [-3.9, 0.16], "3142": [-4.8, 1.25], "3143": [-5.3, 0.08], "3146": [-0.9, 0.42], "3152": [-1.1, 2.06], "3153": [-1.5, 0.02], "3156": [-3, 0.25], "3157": [-7, 0.7], "3161": [-5.4, 0.85], "3165": [-9.1, 2.23], "3179": [-4.2, 2.73], "3181": [-3, 1], "3302": [-3.7, 0.19], "3430": [3.8, 0.02], "3508": [-4.2, 0.96], "3742": [-10.2, 0.67], "3748": [-11.5, 0.32], "3814": [-8.8, 0.7], "4011": [-0.2, 1.52], "4401": [-2.7, 0.2], "4629": [-6.4, 1.68], "4633": [-7.1, 0.69], "4645": [-10.9, 0.35], "4646": [-12.9, 0.72], "6333": [2.3, 0.02], "6609": [-17.5, 0.4], "6610": [-9.7, 0.54], "6631": [-8.3, 0.37], "6653": [-10.5, 1.23], "6655": [-12.9, 1.72], "6662": [-7.7, 0.43], "6664": [-12.6, 0.55], "6665": [-4.4, 0.05], "6672": [-4.8, 0.06], "6673": [-7.4, 0.06], "6675": [-1.7, 0.17], "6676": [-6.3, 0.13], "6692": [-7.1, 1.16], "6694": [-7.3, 0.58], "6695": [-10.4, 0.18], "6696": [-5.7, 0.53], "6697": [-5.6, 0.29], "6698": [-9.3, 0.92], "6699": [-4.7, 0.65], "8020": [-8.3, 1.61] }, "16": { "2065": [-2.8, 0.22], "2501": [-5.1, 0.51], "2502": [-6.4, 0.28], "2503": [-5.7, 0.29], "2504": [-1.2, 0.16], "2510": [-6.8, 0.77], "2512": [-8.1, 1.43], "2522": [-4.5, 1.21], "2524": [-1.7, 0.46], "2525": [-4, 0.36], "2526": [-0, 0.03], "3003": [-3.1, 0.13], "3004": [-2.6, 0.46], "3031": [-10.7, 1.16], "3032": [-10.8, 1.86], "3033": [-4.5, 2.65], "3036": [-14.7, 1.72], "3039": [-2.9, 0.58], "3046": [-9.7, 1.4], "3050": [-1.3, 0.67], "3065": [-4.7, 0.06], "3068": [-9.7, 0.96], "3073": [-5.4, 1.92], "3075": [-4, 0.19], "3083": [-3.5, 0.03], "3084": [-8.6, 0.13], "3085": [-9.6, 0.7], "3087": [-7.7, 0.63], "3089": [-4, 0.13], "3091": [-6.2, 1.74], "3094": [-6.7, 2.14], "3100": [-5.7, 0.45], "3102": [-4.1, 0.5], "3107": [-1.9, 0.06], "3109": [-0.6, 0.2], "3110": [-1.4, 0.21], "3115": [-5.9, 0.36], "3116": [-7.3, 0.24], "3118": [-6.2, 0.38], "3119": [-5.3, 0.09], "3124": [-11.9, 1.04], "3135": [-5.3, 0.43], "3137": [-5.4, 0.5], "3143": [-2.3, 0.13], "3146": [-4.4, 2.28], "3152": [-5.6, 1.8], "3153": [-13.6, 0.83], "3157": [-4.3, 0.31], "3161": [-3.7, 2.66], "3165": [-8.8, 0.19], "3190": [-0.5, 0.16], "3222": [-0.6, 0.12], "3302": [-9.8, 1.87], "3430": [4.5, 0.23], "3504": [0.7, 0.05], "3742": [-4.9, 0.38], "3748": [-7, 2.3], "4005": [-5.9, 0.3], "4011": [1.3, 0.12], "4401": [-1.5, 0.29], "4628": [-8.2, 0.69], "4629": [-4.8, 0.54], "4633": [-4.7, 0.26], "4645": [-7.2, 0.27], "4646": [-4.9, 0.65], "6616": [4.3, 0.07], "6617": [0.1, 0.03], "6620": [-1.4, 0.09], "6621": [1.2, 0.04], "6653": [-7.4, 0.18], "6655": [-5.6, 0.18], "6657": [-2.3, 0.05], "6662": [-5.6, 1.39], "6664": [-8.5, 0.71], "6665": [-0.5, 0.1], "6672": [-14, 1.43], "6675": [-5.6, 2.76], "6676": [-13.5, 1.25], "6695": [-11.9, 1.46], "6696": [-4.2, 1.56], "8010": [-7.4, 1.07], "8020": [-3.7, 0.62] }, "161": { "2065": [-1.4, 1.65], "2501": [-3.3, 1.18], "2502": [-5.4, 2.63], "2503": [0.8, 0.04], "2504": [-3.5, 0.4], "2510": [-3.2, 0.38], "2517": [0.3, 2.37], "2522": [-3.1, 0.84], "2526": [-3.4, 0.8], "3003": [-0.8, 0.07], "3004": [-1, 0.19], "3031": [-3.6, 0.35], "3036": [-7.4, 1.99], "3046": [-2.6, 2.1], "3065": [-7.6, 0.88], "3072": [-2.8, 2.15], "3075": [-4.6, 1.65], "3083": [-3.6, 0.46], "3084": [-7.4, 0.95], "3085": [-8.5, 2.65], "3087": [-3.2, 0.64], "3089": [-1.9, 0.03], "3100": [-1.6, 0.21], "3102": [-0.7, 0.13], "3110": [-6.1, 1.28], "3115": [-2.5, 0.18], "3116": [-3.3, 0.08], "3118": [-1.7, 0.05], "3119": [-2.4, 0.46], "3124": [-4.7, 2.43], "3135": [-3, 0.05], "3137": [-2.3, 0.12], "3143": [-2.7, 0.54], "3146": [-1.7, 0.48], "3152": [-2.6, 0.91], "3153": [-7, 0.93], "3157": [-4, 0.07], "3161": [-2.2, 0.55], "3165": [-4.3, 0.07], "3430": [0.2, 0.24], "3742": [-1.8, 1.69], "3814": [-2.9, 2.82], "4005": [-2.3, 0.72], "4401": [-6.1, 1.17], "4628": [-2.4, 0.07], "4629": [-0.3, 0.36], "4633": [-1.3, 0.36], "4645": [-1.8, 0.03], "4646": [-2, 0.06], "6333": [-4.7, 1.98], "6653": [0, 0.03], "6655": [-0.6, 0.03], "6657": [-0.1, 0.2], "6665": [-8.3, 0.95], "6676": [-3.5, 0.65], "6695": [-10.5, 0.59], "6696": [-2.3, 0.68], "6697": [-3.8, 1.49], "8010": [-0.8, 0.27], "8020": [-4.8, 1.85] }, "163": { "2065": [-0.4, 2.27], "2501": [-3.8, 1.26], "2502": [-5.7, 2.31], "2503": [1.4, 0.04], "2504": [-1.5, 0.43], "2510": [-4.3, 0.52], "2517": [-0.9, 1.85], "2522": [-2.4, 1.02], "2526": [-0.6, 1.33], "3003": [-0.8, 0.08], "3004": [0.1, 0.2], "3031": [-0.4, 0.35], "3036": [-6.5, 1.91], "3046": [2.1, 2.41], "3065": [-4.8, 0.89], "3072": [-4.2, 2.37], "3075": [-5, 1.66], "3083": [-3.9, 0.53], "3084": [-8.2, 0.79], "3087": [-5, 0.85], "3089": [-0.9, 0.04], "3100": [-1.2, 0.28], "3102": [0.5, 0.15], "3110": [-3.4, 1.25], "3115": [-2.6, 0.29], "3116": [-2, 0.06], "3118": [-3.8, 0.4], "3119": [-1.2, 0.54], "3124": [-4.1, 2.63], "3135": [-1, 0.06], "3137": [-0.5, 0.11], "3143": [-1.5, 0.56], "3146": [-0.3, 0.45], "3152": [-0.2, 0.57], "3153": [-6.8, 0.83], "3157": [-1.9, 0.08], "3161": [0, 0.46], "3165": [-3.5, 0.1], "3430": [3.2, 0.24], "3742": [-3.4, 1.97], "4005": [0.1, 0.51], "4401": [-3.8, 1.08], "4628": [-0.7, 0.35], "4629": [-0.1, 0.35], "4633": [-1.1, 0.36], "4645": [-0.9, 0.04], "4646": [-1.9, 0.07], "6333": [-3, 1.66], "6653": [-0.1, 0.05], "6655": [-1.6, 0.04], "6657": [0.7, 0.21], "6664": [-6.2, 2.73], "6665": [-5.3, 0.9], "6676": [-5.4, 0.91], "6695": [-8.8, 0.61], "6696": [-5.2, 1.87], "6697": [-4.5, 1.57], "8010": [-0.1, 0.25], "8020": [-1.8, 1.49] }, "164": { "2501": [0.9, 0.18], "2502": [-1.9, 0.31], "2504": [0.9, 0.24], "2510": [-4.9, 1.33], "2512": [-4.7, 1.26], "2517": [3.1, 0.08], "2523": [2.1, 2.3], "2525": [-2.4, 2.05], "3004": [-0.3, 0.75], "3031": [-2.9, 0.26], "3032": [-3.2, 1.47], "3033": [-1.9, 0.26], "3036": [-2.2, 0.23], "3039": [-3.9, 1.04], "3046": [-3.9, 1.73], "3050": [-3.8, 1.05], "3053": [-0, 0.1], "3065": [-0.8, 0.15], "3068": [-2.5, 0.88], "3071": [-3.7, 0.41], "3072": [0.4, 0.68], "3073": [-3, 0.44], "3074": [2, 0.06], "3075": [-5.5, 0.32], "3078": [0.8, 0.04], "3083": [-1.6, 0.21], "3084": [-4.4, 0.1], "3087": [-1.4, 2.29], "3091": [-1.2, 0.94], "3095": [1.3, 1.22], "3109": [0.3, 1.8], "3110": [-4.4, 0.79], "3119": [-1.7, 1.25], "3124": [-2.2, 2.58], "3139": [1.7, 0.67], "3142": [1.4, 1.28], "3143": [-0.6, 0.19], "3153": [-4.9, 0.31], "3156": [2.2, 0.14], "3157": [-5.9, 1.28], "3161": [1.8, 0.09], "3179": [-1.5, 2.2], "3181": [2.7, 0.91], "3302": [0.9, 1.64], "3508": [-3.9, 0.38], "3742": [-2, 1.26], "3748": [-1.1, 0.16], "3814": [-0.6, 0.79], "4004": [-7.2, 0.65], "4401": [2.4, 0.4], "4645": [-5.1, 1.21], "6333": [2.1, 0.04], "6609": [-8.9, 0.33], "6610": [-2.5, 0.07], "6631": [-2.1, 0.81], "6657": [-5.5, 2.53], "6662": [-1.8, 0.52], "6664": [-2.6, 0.71], "6665": [-1.9, 0.26], "6672": [-3.1, 1.91], "6673": [-3, 1.04], "6675": [-2.6, 2.11], "6676": [-4.3, 0.24], "6692": [-1.3, 0.19], "6694": [-0.1, 0.74], "6695": [-3.7, 0.24], "6696": [-1.6, 0.51], "6697": [-0.2, 0.14], "6698": [-0.6, 0.5], "6699": [0.9, 0.37], "8020": [-1, 1.51] }, "166": { "2501": [-0.9, 1.2], "2504": [3.8, 0.39], "2510": [2.2, 0.87], "2512": [2.6, 0.18], "2517": [5, 0.2], "2523": [2.8, 0.21], "3003": [-0.8, 2.61], "3004": [1.9, 0.51], "3031": [0.9, 0.04], "3032": [0.5, 0.1], "3033": [0.9, 0.1], "3036": [1.9, 0.04], "3039": [-0.2, 1.88], "3046": [2.2, 0.21], "3053": [0.7, 2.26], "3065": [4, 0.82], "3071": [-1.4, 1.14], "3072": [3.7, 0.1], "3073": [5.1, 0.49], "3074": [-0.9, 1.09], "3075": [0.2, 1.53], "3078": [0, 1.45], "3083": [-0.9, 0.99], "3084": [-1.9, 0.64], "3085": [1.7, 0.12], "3087": [1.7, 0.11], "3089": [0.5, 0.97], "3091": [1.3, 0.2], "3094": [0.8, 0.1], "3095": [3.9, 0.4], "3110": [-1.5, 2.15], "3115": [1.2, 0.79], "3118": [-0.1, 1.27], "3124": [1.7, 0.23], "3135": [-1.3, 2.11], "3139": [1.6, 0.46], "3142": [7.4, 0.49], "3143": [3.4, 0.31], "3146": [1.9, 0.98], "3153": [1.9, 0.05], "3156": [4.3, 0.5], "3157": [-3, 0.84], "3161": [2.9, 1.37], "3179": [7.8, 0.79], "3181": [6.1, 1.83], "3302": [3.1, 0.24], "3430": [2.1, 2.57], "3508": [1.8, 0.56], "3742": [-1, 2.46], "3748": [1, 0.7], "3814": [5.5, 0.27], "4011": [2.4, 1.25], "4401": [3.3, 1.24], "4628": [-0.6, 2.25], "4645": [0.8, 1], "4646": [-1.6, 2.67], "6333": [3.4, 0.37], "6609": [-5.2, 0.54], "6610": [-0.2, 2.59], "6617": [1.7, 2.53], "6653": [-1, 1.86], "6665": [1.9, 0.45], "6672": [1.2, 0.07], "6673": [1, 0.22], "6675": [-1, 0.71], "6676": [0.2, 0.04], "6692": [-0.8, 1.32], "6694": [4.4, 0.45], "6695": [-1.8, 0.15], "6696": [4.3, 0.08], "6697": [1.6, 0.14], "6698": [0.7, 1.07], "6699": [5.8, 0.22] }, "17": { "2065": [0.1, 1.24], "2501": [-6.8, 0.89], "2502": [-7.1, 1.39], "2503": [-0.5, 0.02], "2504": [-4.6, 0.41], "2510": [2.6, 0.07], "2512": [-3.7, 0.28], "2517": [-7.9, 0.9], "2522": [-4.3, 0.84], "2523": [-4.2, 1.87], "2524": [0.8, 2.46], "2525": [-3.1, 2.61], "2526": [-0.9, 0.59], "3003": [-1.8, 0.05], "3004": [-2, 0.15], "3031": [-5.9, 0.29], "3032": [-10.8, 0.62], "3033": [-12.9, 0.8], "3036": [-13.8, 0.62], "3046": [-4.3, 0.39], "3050": [-3.6, 1.75], "3065": [-8.5, 0.65], "3072": [-10.8, 0.68], "3073": [-4.1, 0.35], "3074": [-6.3, 1.77], "3075": [-10.8, 1.37], "3083": [-3.9, 0.35], "3084": [-7.1, 0.32], "3085": [-9.2, 0.16], "3087": [2, 0.02], "3089": [-1.1, 0.02], "3091": [-7.2, 0.33], "3094": [-7.9, 0.72], "3095": [-6.6, 1.72], "3100": [-0.6, 0.06], "3102": [0, 0.16], "3107": [-2.4, 2.25], "3109": [8, 0.97], "3110": [-7, 1.16], "3115": [-0.7, 0.03], "3116": [-3.3, 0.06], "3118": [0.3, 0.01], "3119": [-3.8, 0.56], "3124": [-7.7, 0.18], "3135": [-1.2, 0.04], "3137": [-2.5, 0.04], "3139": [-4.4, 1.78], "3143": [-5.9, 0.52], "3146": [-4.2, 0.28], "3152": [-3.6, 1.3], "3153": [-7.7, 0.15], "3156": [-3.9, 2.45], "3157": [-4.2, 0.11], "3161": [-4.9, 0.67], "3165": [-3.4, 0.03], "3181": [2.1, 2.33], "3302": [-6.4, 0.25], "3430": [-1.7, 0.24], "3504": [-2.4, 2.81], "3508": [-3.9, 1.12], "3742": [-7.2, 1.7], "3748": [-6.5, 1.21], "3814": [-2.9, 1.67], "4005": [-4.5, 0.28], "4011": [2.2, 1.29], "4401": [-9.3, 1.05], "4628": [-4.4, 0.05], "4629": [-4.4, 0.09], "4633": [-4, 0.19], "4645": [-1.2, 0.02], "4646": [-0.7, 0.08], "6333": [-7.7, 1.64], "6609": [-7.4, 2.08], "6616": [-2.3, 1.56], "6617": [-2.9, 2.21], "6620": [-3.4, 1.78], "6621": [-3, 1.93], "6653": [0.1, 0.01], "6655": [-2.9, 0.08], "6657": [-1.3, 0.23], "6662": [-4.2, 2.3], "6664": [-8.4, 2.16], "6665": [-9.3, 0.56], "6672": [-10.5, 0.42], "6675": [-8, 0.65], "6676": [-5.5, 0.32], "6694": [-6.9, 2.75], "6695": [-11.9, 0.26], "6696": [-3.9, 0.25], "6697": [-8.4, 0.88], "6699": [-3.4, 1.01], "8010": [-0.8, 0.08], "8020": [-8.1, 1.61] }, "18": { "2501": [-2.3, 0.9], "2502": [-3.7, 1.74], "2503": [-12.8, 0.97], "2504": [2.8, 0.2], "2510": [-5.6, 0.74], "2512": [-2.7, 0.33], "2517": [3, 0.24], "2523": [3.7, 0.14], "2525": [-0.4, 2.06], "3003": [-10.5, 1.07], "3004": [-6.7, 0.5], "3031": [1.7, 0.03], "3032": [0.5, 0.03], "3033": [1.8, 0.06], "3036": [2.5, 0.03], "3039": [-2.2, 1.42], "3046": [1.1, 0.09], "3053": [0.1, 1.26], "3065": [2.9, 0.36], "3071": [-3.4, 0.84], "3072": [3.6, 0.05], "3073": [-2.4, 1.14], "3074": [1.4, 0.71], "3075": [-3.6, 0.82], "3078": [1.6, 1.03], "3083": [-4.7, 0.67], "3084": [-2.7, 0.41], "3085": [2.2, 0.06], "3087": [1.5, 0.14], "3089": [-10.5, 0.39], "3091": [1.2, 0.17], "3094": [-1.3, 0.08], "3095": [1.8, 0.37], "3100": [-9.2, 0.88], "3102": [0.8, 1.24], "3110": [-6.1, 1.03], "3115": [-6.2, 0.36], "3118": [-15, 0.44], "3119": [-7.9, 2.11], "3124": [1.5, 0.17], "3135": [-10.1, 0.75], "3137": [-10.8, 1.1], "3139": [3.8, 0.21], "3142": [3.8, 1.28], "3143": [2, 0.16], "3146": [0.6, 0.65], "3153": [3.1, 0.03], "3156": [4, 0.26], "3157": [-3, 0.45], "3161": [-11.9, 0.82], "3165": [-1.6, 2.35], "3179": [-2.2, 2.3], "3181": [5.5, 1.4], "3302": [2.5, 0.18], "3430": [-6.4, 0.98], "3508": [-1.6, 0.5], "3742": [-0.1, 1.4], "3748": [-1.3, 0.63], "3814": [3.7, 0.26], "4005": [-10.6, 1.46], "4011": [-0.2, 0.98], "4401": [2, 0.65], "4628": [-12.1, 1.09], "4629": [-10.6, 1.35], "4633": [-4.8, 1.98], "4645": [-13.6, 0.36], "4646": [-13.8, 0.65], "6333": [8.2, 0.19], "6609": [-5, 0.47], "6610": [-0.2, 2.52], "6617": [-1.4, 2.16], "6653": [-8.1, 1.08], "6655": [-14.8, 0.66], "6657": [-8, 2.33], "6662": [-4.7, 2.09], "6665": [-0.7, 0.24], "6672": [1.4, 0.06], "6673": [1.2, 0.3], "6675": [0.2, 0.03], "6676": [0.3, 0.03], "6692": [-3.3, 1.91], "6694": [3.1, 0.5], "6695": [-3.8, 0.19], "6696": [-5.1, 0.42], "6697": [3.4, 0.21], "6698": [-4.2, 1.26], "6699": [2.3, 0.83] }, "19": { "2501": [1.7, 0.15], "2502": [0.6, 0.13], "2503": [-1.1, 1.13], "2504": [-0, 0.28], "2510": [0.2, 0.12], "2512": [-1.3, 0.85], "2517": [1.6, 0.13], "2522": [-2.7, 0.86], "2525": [1.4, 1.14], "2526": [1.8, 1.13], "3003": [-0.2, 0.35], "3004": [2.9, 0.23], "3031": [-1.1, 0.35], "3032": [-1.5, 0.63], "3033": [-4.1, 0.42], "3036": [-3.5, 0.36], "3039": [-1.5, 0.95], "3046": [-0.4, 0.66], "3050": [3.1, 0.99], "3053": [0.4, 0.37], "3065": [0.3, 0.06], "3068": [0.4, 0.58], "3071": [-2.4, 0.7], "3072": [-1.3, 0.45], "3073": [1.1, 0.32], "3074": [1.7, 0.13], "3075": [-1.4, 0.1], "3078": [1.6, 0.34], "3083": [0.3, 0.13], "3084": [-0.5, 0.06], "3087": [3.5, 0.24], "3089": [-1.1, 0.12], "3091": [0.4, 0.11], "3094": [-1.6, 2.58], "3095": [-0.6, 1.95], "3100": [-2, 0.12], "3102": [-0.9, 0.77], "3109": [5.8, 1.55], "3110": [-1.4, 0.43], "3115": [-1.3, 0.19], "3116": [-2.6, 2.63], "3118": [-2.8, 0.45], "3119": [0.4, 0.23], "3124": [1.6, 0.24], "3135": [0.2, 0.17], "3137": [0.1, 0.38], "3139": [-2, 0.68], "3142": [2.2, 1.71], "3143": [0.5, 0.15], "3146": [-2.8, 0.23], "3152": [-0.2, 1.06], "3153": [1.9, 0.05], "3156": [3.8, 0.54], "3157": [-1.5, 0.36], "3161": [0.5, 0.45], "3165": [-7.9, 0.81], "3181": [3.5, 0.9], "3302": [3.1, 0.16], "3430": [-1.2, 0.63], "3508": [1.2, 0.33], "3742": [0.4, 0.83], "3748": [1.9, 0.11], "3814": [-2.9, 1.49], "4005": [-3.1, 1.12], "4011": [3.2, 1.06], "4401": [2.1, 0.33], "4628": [-1.8, 2.43], "4629": [-1.5, 0.63], "4633": [-1.8, 0.19], "4645": [-1.6, 0.11], "4646": [0.7, 0.27], "6333": [2.2, 0.07], "6609": [-9.2, 0.54], "6610": [-0.1, 0.09], "6631": [1.2, 0.13], "6653": [-4.4, 1.19], "6655": [-1.4, 0.34], "6657": [-1.8, 0.24], "6662": [1.5, 0.64], "6664": [0.5, 0.45], "6665": [-0.6, 0.16], "6672": [1.7, 0.24], "6673": [-1.3, 1.41], "6675": [-1.4, 0.5], "6676": [-0.8, 0.35], "6692": [0.5, 0.85], "6694": [-1.9, 1.45], "6695": [-6.9, 0.5], "6696": [2.3, 0.55], "6697": [0.4, 0.29], "6698": [1.5, 0.97], "6699": [0.9, 1.01], "8010": [-1.6, 1.68], "8020": [2.5, 0.75] }, "2": { "2501": [1.1, 0.18], "2502": [-2.5, 0.3], "2504": [-1, 0.32], "2510": [-2, 1.5], "2512": [4.1, 0.21], "2517": [2.7, 0.1], "2523": [6, 1.59], "2524": [1.5, 2.8], "2525": [-1.4, 1.52], "3004": [-0.5, 0.73], "3031": [3.6, 0.22], "3032": [1.7, 0.43], "3033": [3.3, 0.21], "3036": [2.7, 0.2], "3039": [-0.2, 0.76], "3046": [4, 0.46], "3050": [3.4, 0.98], "3053": [2.1, 0.12], "3065": [0.3, 0.08], "3068": [-2.9, 0.78], "3071": [0.7, 0.28], "3072": [-0.1, 0.34], "3073": [0.8, 0.04], "3074": [1.4, 0.08], "3075": [-4.1, 0.18], "3078": [-0.4, 0.39], "3083": [-2.4, 0.19], "3084": [-2.6, 0.09], "3087": [0.9, 1.18], "3091": [-0.5, 0.39], "3094": [0.3, 2.17], "3095": [2.7, 1.41], "3109": [2.3, 2.78], "3110": [-3.5, 0.73], "3119": [-1.2, 1.05], "3124": [-1.5, 0.63], "3139": [0.1, 0.94], "3142": [5.4, 0.67], "3143": [-0.4, 0.16], "3153": [1.5, 0.07], "3156": [3.6, 0.19], "3161": [0.1, 0.5], "3181": [4.9, 0.8], "3302": [2.2, 0.49], "3508": [1.7, 1.17], "3742": [-1, 0.6], "3748": [-0.1, 0.26], "3814": [0.7, 1.7], "4401": [1.9, 0.34], "4645": [-4.4, 2.42], "6333": [2.3, 0.05], "6609": [-7.7, 0.44], "6610": [-0.1, 0.13], "6631": [0.5, 0.06], "6662": [-1, 0.93], "6664": [-1.9, 0.68], "6665": [-1.6, 0.23], "6672": [-1.3, 0.63], "6673": [2.8, 0.84], "6675": [2.4, 0.45], "6676": [1.6, 0.29], "6692": [-0.4, 0.98], "6694": [1.9, 0.8], "6695": [-4.8, 0.35], "6696": [5.6, 0.53], "6697": [0.3, 0.2], "6698": [0.5, 0.73], "6699": [0.4, 0.68], "8020": [-1.5, 1.7] }, "20": { "2065": [2.2, 1.17], "2501": [2.1, 0.36], "2502": [4.4, 0.11], "2503": [-0.5, 0.32], "2504": [0.9, 0.23], "2510": [-0.7, 0.59], "2517": [-2.7, 2.49], "2522": [0.6, 0.74], "2524": [4.1, 1.28], "2525": [4.5, 0.59], "2526": [1.3, 1.07], "3003": [2.3, 0.22], "3004": [1, 0.54], "3031": [1.1, 0.51], "3036": [-4.7, 1.81], "3039": [-2.5, 1.47], "3050": [1.7, 1.08], "3053": [0.3, 2.66], "3065": [0.9, 0.08], "3068": [2.9, 0.32], "3075": [0.5, 0.12], "3083": [3, 0.1], "3084": [2.4, 0.07], "3087": [-1.3, 1.55], "3089": [-0.1, 0.05], "3100": [1.9, 0.4], "3102": [0.2, 0.1], "3107": [-1.4, 1.99], "3109": [6.6, 0.66], "3110": [-0.2, 0.33], "3115": [-2.3, 0.59], "3116": [-2.5, 0.38], "3118": [-1.1, 0.09], "3119": [1.1, 0.19], "3135": [0.2, 0.07], "3137": [-0.2, 0.26], "3143": [2.6, 0.16], "3146": [0.3, 0.65], "3152": [-2.5, 0.16], "3153": [-4.3, 1.89], "3157": [0, 0.14], "3161": [-0.4, 1.5], "3165": [-4.8, 0.26], "3190": [-0.4, 1.36], "3222": [0.2, 2.71], "3430": [2.6, 0.38], "3742": [1.1, 0.48], "3748": [0.4, 1.41], "4004": [-3.4, 1.92], "4005": [-0.1, 0.59], "4011": [2.3, 2.57], "4401": [2.1, 0.33], "4628": [0.5, 0.78], "4629": [2.1, 0.35], "4633": [2.8, 0.17], "4645": [-1, 0.04], "4646": [-0.8, 0.05], "6333": [-0.8, 1.63], "6617": [0.5, 2.81], "6621": [0.1, 1.39], "6653": [-2, 0.25], "6655": [-0.9, 0.05], "6657": [0.1, 0.24], "6662": [-0.8, 0.94], "6664": [2.9, 0.25], "6665": [1.8, 0.16], "6676": [-2.1, 1.34], "6695": [-6.3, 1.43], "6696": [-2, 0.89], "6697": [0.9, 2.1], "8010": [-1.4, 0.9], "8020": [3.8, 0.41] }, "200": { "2501": [4.3, 0.16], "2502": [-0.8, 0.25], "2503": [-3.2, 2.3], "2504": [0.3, 0.18], "2510": [-3.4, 0.65], "2512": [-0.8, 0.7], "2517": [4.1, 0.08], "2523": [6.6, 0.64], "2524": [0.3, 2.39], "2525": [-0.7, 1.59], "3031": [5.2, 0.07], "3032": [2.3, 0.06], "3033": [4.6, 0.12], "3036": [5.7, 0.08], "3039": [2.8, 0.62], "3046": [2.3, 0.28], "3053": [0.4, 0.37], "3065": [1.4, 0.12], "3068": [-3.4, 0.91], "3071": [-1.4, 0.5], "3072": [2.8, 0.11], "3073": [-0.9, 0.56], "3074": [2, 0.2], "3075": [-4.3, 0.27], "3078": [-4, 0.12], "3083": [0.9, 0.17], "3084": [-0.8, 0.06], "3087": [2.7, 0.42], "3089": [-7.2, 0.22], "3091": [1, 0.05], "3094": [-1.3, 1.36], "3095": [2.5, 0.93], "3100": [-7.3, 0.7], "3102": [-7.9, 0.9], "3109": [-1.9, 0.52], "3110": [-5.1, 0.83], "3115": [-5.6, 0.3], "3118": [-6.6, 1.73], "3124": [3.9, 0.06], "3135": [-8.2, 0.33], "3137": [-7.8, 0.69], "3139": [-0.1, 0.34], "3143": [0.6, 0.11], "3146": [-3, 0.58], "3152": [-8.6, 0.93], "3153": [2.5, 0.03], "3156": [2.8, 0.23], "3157": [-10, 0.44], "3161": [-2.2, 0.68], "3165": [-8.5, 1.66], "3181": [3, 0.35], "3302": [3.7, 0.06], "3430": [-2.6, 0.62], "3508": [3.8, 1.37], "3742": [-5.1, 1.52], "3748": [0.9, 0.11], "3814": [-5.7, 1.25], "4005": [-6.9, 0.51], "4011": [2.7, 0.85], "4401": [1.8, 0.28], "4628": [-5.7, 1.91], "4629": [-5.6, 1.32], "4633": [-1.6, 0.55], "4645": [-7.2, 0.19], "4646": [-7.4, 0.3], "6333": [4, 0.04], "6609": [-8, 0.36], "6610": [-4, 0.62], "6617": [2, 2.72], "6631": [-1.5, 0.22], "6653": [-8.3, 1.41], "6655": [-6.6, 0.71], "6662": [-3.4, 0.97], "6664": [-4, 0.66], "6665": [0.6, 0.09], "6672": [-0.1, 0.03], "6673": [0.4, 0.09], "6675": [2.6, 0.15], "6676": [3.1, 0.09], "6692": [-3.8, 1.63], "6694": [0.1, 1.47], "6695": [-4.8, 0.29], "6697": [-0.5, 0.19], "6698": [-2.2, 0.93], "6699": [0.5, 1.41], "8020": [-3.3, 1.7] }, "201": { "2065": [4.3, 1.53], "2501": [1.7, 0.3], "2502": [0.6, 0.06], "2503": [-3.6, 1.1], "2504": [-1.1, 0.08], "2510": [0.4, 0.7], "2512": [-2.5, 2.62], "2517": [-2.7, 1.77], "2524": [6.3, 0.32], "2525": [2, 0.52], "2526": [0.2, 2.72], "3003": [-1.9, 1.61], "3004": [0.2, 2.75], "3031": [-5.8, 1.41], "3032": [-3.4, 1.87], "3036": [-12.3, 1.08], "3039": [0.3, 1.61], "3046": [-3.3, 1.28], "3050": [3.3, 0.52], "3053": [1.8, 2.03], "3065": [0.3, 0.11], "3068": [1.2, 0.25], "3073": [-2, 2.27], "3075": [0, 0.07], "3078": [-2, 2.03], "3083": [1.4, 0.05], "3084": [0.4, 0.05], "3087": [0.2, 0.76], "3089": [-6.3, 0.75], "3091": [-1.4, 0.98], "3100": [-3.3, 1.67], "3107": [1.4, 1.28], "3109": [5.8, 0.18], "3110": [0.4, 0.18], "3115": [-3, 1.1], "3116": [-1.3, 1.5], "3118": [-6.4, 0.81], "3119": [-1.5, 0.09], "3124": [-3.8, 0.94], "3135": [-7.4, 1.33], "3137": [-1.8, 1.75], "3143": [3.2, 0.11], "3152": [-8, 1.98], "3153": [-5.5, 0.61], "3157": [-3.4, 1.75], "3165": [-4.4, 1.71], "3181": [3.3, 2.42], "3190": [2.8, 0.25], "3222": [3.6, 1.14], "3302": [-2.6, 1.46], "3742": [0, 0.83], "3748": [-2.4, 0.59], "4005": [-1, 0.93], "4401": [1.6, 0.2], "4628": [-4.4, 1.87], "4629": [-1.6, 2.14], "4633": [0.5, 0.6], "4645": [-8.7, 0.62], "4646": [-3.4, 1.15], "6333": [-3.9, 1.65], "6653": [-4.3, 0.71], "6655": [-7.5, 0.84], "6657": [-1.1, 1.4], "6662": [0.6, 0.69], "6664": [0.7, 0.18], "6665": [0.6, 0.08], "6672": [-4.3, 1.31], "6675": [-1.1, 2.09], "6676": [-7.4, 1.46], "6695": [-7.6, 1.76], "8010": [-0.6, 2.67], "8020": [3.2, 0.42] }, "202": { "2501": [-2.1, 0.8], "2502": [-5.3, 2.5], "2503": [-2.2, 0.8], "2504": [-1.4, 0.26], "2510": [3.1, 1.26], "2512": [-1.3, 0.17], "2517": [2.9, 0.08], "2523": [0.2, 0.06], "2525": [-4.5, 2.27], "3003": [-0.9, 0.76], "3004": [2.3, 0.18], "3031": [-0.2, 0.02], "3032": [-1, 0.09], "3033": [-1.3, 0.05], "3036": [-0.2, 0.02], "3039": [-1.9, 1.12], "3046": [-0.7, 0.05], "3053": [-1.6, 1.04], "3065": [-5.9, 0.62], "3071": [-2.5, 0.98], "3072": [-1.2, 0.04], "3073": [0.1, 0.49], "3074": [-1, 0.68], "3075": [-7.1, 1.13], "3078": [0.6, 0.65], "3083": [-5.7, 0.63], "3084": [-5.1, 0.59], "3085": [-4.5, 0.12], "3087": [-2.9, 0.15], "3089": [-2.3, 0.42], "3091": [-2.6, 0.51], "3094": [-1.7, 0.03], "3095": [-0.2, 0.06], "3100": [-1.7, 1.08], "3102": [-1.7, 1.19], "3110": [-6.1, 1.42], "3115": [-1.5, 0.73], "3116": [-3.7, 1.67], "3118": [-1.9, 0.74], "3119": [0.1, 2.27], "3124": [-5.7, 0.9], "3135": [-5.4, 1.35], "3137": [-4.2, 1.36], "3139": [-1.7, 0.19], "3142": [0.9, 0.1], "3143": [-2.3, 0.21], "3146": [1.5, 0.45], "3153": [-5.1, 0.12], "3156": [-0, 0.25], "3157": [-5.3, 0.32], "3161": [0.6, 0.53], "3165": [-5, 1.98], "3179": [0.9, 0.78], "3181": [-1, 2.06], "3302": [-1.8, 0.85], "3430": [1.1, 1.08], "3508": [0.4, 0.23], "3742": [-3.6, 0.79], "3748": [-2.8, 0.79], "3814": [0.6, 0.08], "4004": [0.1, 1.92], "4005": [-3.8, 1.66], "4401": [-3.3, 0.71], "4628": [-3.6, 0.8], "4629": [-4.2, 1.79], "4633": [-1.1, 2.55], "4645": [-4.2, 0.59], "4646": [-3, 1.42], "6333": [3.8, 0.19], "6609": [-10, 0.31], "6610": [-1.5, 1.27], "6653": [-1, 0.65], "6655": [-4.5, 0.97], "6662": [-4, 2.05], "6665": [-6.4, 0.42], "6672": [-2.9, 0.31], "6673": [-2.4, 0.26], "6675": [-2.8, 0.46], "6676": [0.2, 0.02], "6692": [-3.9, 0.96], "6694": [1.4, 0.21], "6695": [-4.8, 0.08], "6696": [1.7, 0.04], "6697": [0.5, 0.03], "6698": [1.6, 0.73], "6699": [1.9, 0.17] }, "203": { "2501": [-0, 1.13], "2502": [-4, 2.13], "2503": [-5, 2.67], "2504": [4.1, 0.31], "2510": [-1.5, 0.97], "2512": [-2.5, 0.41], "2517": [6.8, 0.32], "2523": [5.5, 0.15], "3004": [0.7, 0.74], "3031": [2.4, 0.04], "3032": [0.1, 0.05], "3033": [2.5, 0.08], "3036": [3.5, 0.05], "3039": [-1.5, 2.16], "3046": [2, 0.22], "3053": [1, 1.98], "3065": [3.6, 0.57], "3071": [0.6, 0.93], "3072": [5, 0.08], "3073": [-2.7, 1.16], "3074": [-0.1, 1.1], "3075": [-3, 1.19], "3078": [1, 0.43], "3083": [-4.7, 0.99], "3084": [-2.7, 0.44], "3085": [2.5, 0.05], "3087": [0.5, 0.15], "3089": [-3.9, 1.87], "3091": [1.9, 0.16], "3094": [-0, 0.11], "3095": [1.9, 0.51], "3110": [-2, 1.69], "3115": [-2.5, 0.96], "3124": [0.9, 0.25], "3139": [4.3, 0.32], "3142": [4.3, 1.54], "3143": [4.1, 0.25], "3146": [2.6, 1.35], "3153": [2.3, 0.04], "3156": [5.3, 0.4], "3157": [-2.9, 0.97], "3161": [-0.1, 2], "3181": [3.6, 2.32], "3302": [3.4, 0.23], "3430": [0.4, 2.72], "3508": [1.5, 0.49], "3742": [-2.3, 2.15], "3748": [-0.3, 0.88], "3814": [4.3, 0.49], "4011": [-0.9, 1.47], "4401": [2.6, 0.87], "4645": [-4.8, 2.1], "6333": [5.2, 0.32], "6609": [-4, 0.61], "6610": [-1.4, 2.79], "6653": [-4.7, 1.93], "6662": [-2, 2.07], "6665": [1, 0.3], "6672": [1.1, 0.07], "6673": [1.8, 0.4], "6675": [0.7, 0.31], "6676": [0.3, 0.04], "6694": [3.7, 0.79], "6695": [-3, 0.24], "6696": [1.5, 0.79], "6697": [1.1, 0.29], "6698": [-5.3, 1.73], "6699": [1.7, 0.85] }, "21": { "2065": [2.3, 0.92], "2501": [-4.6, 1], "2502": [-8.3, 2.07], "2503": [1.2, 0.02], "2504": [-3.5, 0.26], "2510": [-2.7, 0.15], "2512": [-5.2, 0.16], "2517": [-0.4, 0.18], "2522": [-3.7, 0.6], "2523": [-1.4, 0.21], "2524": [2.4, 1.09], "2525": [-5.3, 2.16], "2526": [-2.6, 0.61], "3003": [-1.2, 0.04], "3004": [-3, 0.07], "3031": [-4.3, 0.03], "3032": [-4.9, 0.11], "3033": [-5.1, 0.08], "3036": [-3.7, 0.04], "3039": [-4.9, 1.33], "3046": [-4.8, 0.13], "3053": [-1.8, 1.76], "3065": [-7.3, 0.57], "3071": [-4.5, 0.58], "3072": [-3.7, 0.06], "3073": [-3.6, 0.54], "3074": [-3.7, 0.84], "3075": [-9.6, 1.05], "3078": [-3.1, 1.01], "3083": [-5, 0.42], "3084": [-9.5, 0.55], "3085": [-7.9, 0.18], "3087": [-3, 0.17], "3089": [-1.7, 0.02], "3091": [-5.7, 0.44], "3094": [-6.6, 0.08], "3095": [-2.9, 0.32], "3100": [-0.2, 0.08], "3102": [-0, 0.1], "3109": [1.4, 2.43], "3110": [-6, 0.88], "3115": [-1.2, 0.06], "3116": [-2.5, 0.04], "3118": [-2.9, 0.07], "3119": [-2.8, 0.38], "3124": [-7.8, 0.41], "3135": [-2.7, 0.05], "3137": [-2.2, 0.05], "3139": [-3.3, 0.37], "3142": [-1.5, 0.24], "3143": [-3.5, 0.23], "3146": [-2.8, 0.27], "3152": [-1.6, 0.88], "3153": [-5.7, 0.09], "3156": [-2.3, 0.36], "3157": [-3.9, 0.07], "3161": [-3, 0.35], "3165": [-3.8, 0.04], "3179": [-3, 0.98], "3181": [0.6, 1.82], "3302": [-5.5, 0.45], "3430": [0.5, 0.1], "3508": [-2.2, 0.15], "3742": [-1.7, 0.78], "3748": [-5.6, 1.03], "3814": [-2.1, 0.1], "4004": [-1.6, 2.57], "4005": [-2.6, 0.19], "4011": [0, 1.27], "4401": [-6.1, 0.79], "4628": [-1.2, 0.04], "4629": [-1.1, 0.09], "4633": [-2.1, 0.18], "4645": [-1.5, 0.02], "4646": [-0.1, 0.11], "6333": [2.5, 0.3], "6609": [-11.1, 0.35], "6610": [-3.7, 2.03], "6616": [-2.5, 2.61], "6617": [-2.4, 2.68], "6620": [-0.5, 2.35], "6621": [-3.9, 2.65], "6653": [0.8, 0.02], "6655": [-0.5, 0.08], "6657": [-1.3, 0.18], "6662": [-4.3, 1.73], "6664": [-8.9, 2.51], "6665": [-7.9, 0.45], "6672": [-5.9, 0.18], "6673": [-4.4, 0.19], "6675": [-5.7, 0.26], "6676": [-4.2, 0.03], "6692": [-5.5, 1.06], "6694": [-4.5, 0.08], "6695": [-7.7, 0.08], "6696": [-3.6, 0.04], "6697": [-1.4, 0.1], "6698": [-4.3, 0.92], "6699": [-0.6, 0.27], "8010": [-0.7, 0.06], "8020": [-4.6, 1.94] }, "22": { "2065": [1.8, 0.75], "2501": [0.7, 0.88], "2502": [-1.2, 1.7], "2503": [1, 0.05], "2504": [4.8, 0.22], "2510": [0.9, 0.16], "2512": [-1.3, 0.05], "2517": [0.2, 0.23], "2522": [1.3, 0.62], "2523": [4.5, 0.15], "2524": [1.3, 0.62], "2525": [1.4, 1.43], "2526": [23.2, 0.77], "3003": [4.8, 0.06], "3004": [-0.4, 0.11], "3031": [3, 0.04], "3032": [1.7, 0.04], "3033": [3, 0.08], "3036": [3.1, 0.05], "3039": [2.6, 1.37], "3046": [3.5, 0.08], "3050": [-0.4, 0.47], "3053": [0.6, 1.84], "3065": [4.7, 0.33], "3071": [0.8, 0.35], "3072": [4.1, 0.08], "3073": [-0.9, 0.07], "3074": [-0.9, 0.57], "3075": [-0.2, 0.75], "3078": [0.7, 0.69], "3083": [3, 0.49], "3084": [0.1, 0.37], "3085": [2.1, 0.03], "3087": [0.6, 0.11], "3089": [2.9, 0.04], "3091": [2, 0.09], "3094": [0.6, 0.29], "3095": [2.7, 0.48], "3100": [6.1, 0.09], "3102": [6.7, 0.2], "3107": [0.1, 0.86], "3109": [3.4, 1.23], "3110": [1.2, 0.71], "3115": [3.7, 0.06], "3116": [-3, 0.35], "3118": [-0.4, 0.02], "3119": [6.6, 0.99], "3124": [1.7, 0.11], "3135": [5.3, 0.12], "3137": [1.5, 0.03], "3139": [4.8, 0.26], "3142": [0.9, 0.51], "3143": [4.4, 0.16], "3146": [2.1, 0.66], "3152": [-2.2, 1.42], "3153": [2.7, 0.03], "3156": [4, 0.43], "3157": [-2.1, 0.2], "3161": [-0.8, 0.54], "3165": [-1.7, 0.11], "3179": [-0.2, 0.74], "3181": [5.3, 1.14], "3190": [-0.6, 2.65], "3222": [0.2, 2.39], "3302": [2.9, 0.07], "3430": [-0.4, 0.29], "3504": [2.7, 1.54], "3508": [-1.1, 0.43], "3742": [2.7, 0.95], "3748": [0.9, 0.44], "3814": [4, 0.28], "4005": [-0.7, 0.02], "4011": [0, 0.55], "4401": [4.2, 0.53], "4628": [-0.5, 0.02], "4629": [2.2, 0.06], "4633": [0.1, 0.48], "4645": [1.8, 0.05], "4646": [1.3, 0.07], "6333": [6.2, 0.32], "6609": [-4.2, 0.26], "6610": [-2.5, 2.67], "6616": [10.6, 0.94], "6617": [2.2, 0.75], "6620": [2.8, 0.7], "6621": [14.7, 1.62], "6653": [-0.4, 0.07], "6655": [1.7, 0.1], "6657": [16.3, 0.56], "6662": [-1, 1.48], "6665": [1.8, 0.16], "6672": [1.8, 0.05], "6673": [2.4, 0.39], "6675": [-1.5, 0.37], "6676": [1.3, 0.09], "6692": [-4.8, 1.45], "6694": [-0.9, 0.28], "6695": [-4.9, 0.14], "6696": [-1, 0.02], "6697": [0.7, 0.24], "6698": [-4, 0.73], "6699": [-0.3, 0.32], "8010": [-0.5, 0.28], "8020": [-0.3, 2.41] }, "221": { "2501": [-2.6, 1.84], "2503": [-5.2, 1.18], "2504": [2.1, 0.33], "2510": [-3.9, 0.72], "2512": [0.4, 0.08], "2517": [4.7, 0.44], "2522": [-3.9, 1.91], "2523": [3.5, 0.37], "3003": [-3.3, 1.31], "3004": [-2.5, 0.77], "3031": [1.3, 0.05], "3032": [0.8, 0.05], "3033": [1.5, 0.1], "3036": [1.5, 0.06], "3046": [1.2, 0.34], "3065": [2.8, 0.67], "3071": [0.5, 1.03], "3072": [1.3, 0.09], "3073": [2.3, 0.28], "3074": [0.4, 0.81], "3075": [-4.4, 1.65], "3078": [-0.5, 0.91], "3083": [-4.6, 1.47], "3084": [-3.9, 0.81], "3085": [1.2, 0.05], "3087": [-0.8, 0.07], "3089": [-5.6, 0.21], "3091": [-0.1, 0.47], "3094": [-5, 0.76], "3095": [2.2, 0.32], "3100": [-3.7, 0.42], "3102": [-1.6, 0.9], "3110": [-0.7, 2.06], "3115": [-3.5, 0.4], "3118": [-6.9, 0.21], "3124": [-2.2, 0.67], "3135": [-4.4, 0.3], "3137": [-3.5, 0.82], "3139": [3.3, 0.26], "3142": [2.3, 2.47], "3143": [1.6, 0.26], "3146": [-0.5, 0.62], "3152": [-3, 1.88], "3153": [0.8, 0.08], "3156": [2.9, 0.46], "3157": [-3.9, 0.44], "3165": [-4.2, 1.47], "3302": [1.9, 0.36], "3430": [-2.3, 0.9], "3508": [-2.3, 0.96], "3742": [-1.6, 2.3], "3748": [-0.7, 0.45], "3814": [1.2, 0.63], "4011": [1, 2.71], "4401": [1, 0.9], "4628": [-6.7, 1.46], "4629": [-2, 2.69], "4633": [-3, 1.9], "4645": [-6.8, 0.19], "4646": [-5.5, 0.28], "6333": [4.8, 0.45], "6609": [-5.6, 0.91], "6653": [-6.2, 0.99], "6655": [-7.3, 0.53], "6662": [-0.2, 2.53], "6665": [-1.2, 0.33], "6672": [-0.5, 0.2], "6673": [-1, 0.28], "6675": [-1.7, 0.51], "6676": [-1.1, 0.11], "6694": [2.1, 1.01], "6695": [-5.9, 0.31], "6696": [0.2, 0.81], "6697": [1.1, 0.67], "6698": [-2.6, 2.3], "6699": [-1.4, 1.78] }, "222": { "2501": [-3.4, 0.98], "2502": [-4, 2.12], "2503": [-5.1, 0.91], "2504": [1.2, 0.24], "2510": [-4.7, 1.19], "2512": [-5.7, 0.12], "2517": [-4.1, 0.13], "2523": [2.2, 0.06], "2525": [-3.2, 1.96], "3003": [-4.1, 0.68], "3004": [-2.8, 0.08], "3031": [0.9, 0.02], "3032": [0.6, 0.03], "3033": [0.2, 0.06], "3036": [0.6, 0.03], "3039": [-3, 1.5], "3046": [-0.1, 0.08], "3053": [0.4, 1.64], "3065": [0.6, 0.4], "3071": [-4, 0.78], "3072": [1.6, 0.05], "3073": [-5.5, 0.26], "3074": [-0.2, 0.65], "3075": [-4.9, 0.9], "3078": [-1.3, 1.15], "3083": [-5.6, 0.66], "3084": [-4.5, 0.47], "3085": [1.4, 0.02], "3087": [1.8, 0.17], "3089": [-4.9, 0.8], "3091": [-0.8, 0.19], "3094": [-1.9, 0.07], "3095": [0.1, 0.33], "3100": [-8.1, 1.23], "3102": [-2.3, 1.39], "3110": [-4.5, 1.18], "3115": [-5.3, 0.51], "3116": [-1.3, 2.76], "3118": [-6.2, 0.29], "3119": [0, 1.18], "3124": [-1.4, 0.15], "3135": [-5, 2.72], "3137": [-6.1, 1.4], "3139": [2.2, 0.21], "3142": [-2.2, 0.34], "3143": [0.3, 0.18], "3146": [2.4, 0.89], "3153": [1.1, 0.03], "3156": [1.6, 0.31], "3157": [-5, 0.39], "3161": [-5.1, 0.82], "3165": [-2.4, 2.58], "3179": [-2.8, 0.51], "3181": [0.1, 1.41], "3302": [-0.3, 0.16], "3430": [-1.5, 1.79], "3508": [-1.7, 0.16], "3742": [-2.9, 1.1], "3748": [-2.8, 0.67], "3814": [0.6, 0.17], "4005": [-6.9, 1.25], "4011": [-1.4, 1.15], "4401": [0.5, 0.69], "4628": [-5.6, 0.61], "4629": [-4.3, 1.76], "4645": [-6.4, 0.95], "4646": [-5.4, 2.05], "6333": [2.6, 0.29], "6609": [-7.3, 0.4], "6610": [-1.8, 2.45], "6617": [-1.3, 2.81], "6653": [-1.6, 0.95], "6655": [-4.2, 1.25], "6657": [-3.7, 2.75], "6662": [-5, 2.39], "6665": [-1.5, 0.27], "6672": [0.1, 0.06], "6673": [-1.8, 0.37], "6675": [-3.6, 0.54], "6676": [-0.1, 0.02], "6692": [-7.3, 1.31], "6694": [-3.2, 0.16], "6695": [-5.7, 0.13], "6696": [-4.1, 0.06], "6697": [-4.4, 0.09], "6698": [-2.1, 0.81], "6699": [-3.1, 0.19] }, "223": { "2065": [-2.4, 2.15], "2501": [-0.3, 0.06], "2502": [-4.6, 0.02], "2503": [-9.2, 0.36], "2504": [-7.6, 0.06], "2510": [1.9, 0.03], "2517": [-7.7, 0.66], "2522": [-6.4, 2.16], "2524": [1.4, 0.46], "2525": [-0.7, 0.3], "2526": [-3.9, 1.6], "3003": [-4.9, 0.26], "3004": [-3.9, 0.4], "3031": [-9.3, 0.5], "3033": [-11.3, 2.1], "3036": [-14.9, 1.43], "3039": [-6, 0.33], "3046": [-6, 1.26], "3050": [-7.1, 1.5], "3053": [-2.6, 1.01], "3065": [-5.6, 0.03], "3068": [-7.8, 0.13], "3073": [-10.5, 2.32], "3075": [-9.7, 0.04], "3078": [-2.4, 2.53], "3083": [-0.2, 0.02], "3084": [0.4, 0.02], "3087": [0.9, 0.19], "3089": [-1, 0.04], "3091": [-9.1, 0.64], "3100": [-6.6, 0.37], "3102": [-9.4, 0.6], "3109": [-1.3, 0.27], "3110": [-12.1, 0.14], "3115": [-5.2, 0.19], "3116": [-6.3, 0.45], "3118": [-13.7, 0.86], "3119": [-4.1, 0.09], "3124": [-10.8, 0.8], "3135": [-3.7, 0.11], "3137": [-4.1, 0.21], "3139": [-4.2, 2.83], "3143": [-7.2, 0.05], "3146": [-5.8, 0.75], "3152": [-8.9, 0.77], "3153": [-15.2, 0.47], "3157": [-8.6, 0.34], "3161": [-1.5, 0.89], "3165": [-11.7, 0.37], "3181": [0.1, 1.57], "3190": [-7.4, 1.13], "3222": [-4.3, 2.61], "3302": [-7, 1.28], "3430": [-7.7, 0.4], "3742": [-7.1, 0.54], "3748": [-4.1, 0.23], "4005": [-5.2, 0.68], "4401": [-6, 0.12], "4628": [-1.5, 0.16], "4629": [-5, 0.33], "4633": [1.9, 0.02], "4645": [-4.1, 0.07], "4646": [-4.6, 0.19], "6333": [-7.3, 0.92], "6609": [-12.5, 2], "6610": [-4.9, 2.02], "6653": [-6.2, 0.19], "6655": [-8.3, 0.16], "6657": [-4.8, 0.34], "6662": [-8, 0.47], "6664": [-7, 0.08], "6665": [-8.1, 0.04], "6672": [-7.7, 2.26], "6675": [-3.9, 2.14], "6676": [-11, 1.29], "6695": [-18, 0.84], "6697": [-7.1, 2.22], "8010": [-4.7, 0.64], "8020": [-5.2, 0.28] }, "23": { "2065": [0.1, 2.72], "2501": [-0.3, 0.1], "2502": [-2.3, 0.12], "2503": [-8.6, 0.44], "2504": [-2.3, 0.24], "2510": [-5.7, 0.16], "2512": [1.9, 0.04], "2517": [3.4, 0.08], "2523": [9.5, 0.39], "2524": [-1.3, 1.45], "2525": [-3.6, 0.84], "3003": [-9.2, 0.9], "3031": [2.1, 0.03], "3032": [2.9, 0.07], "3033": [0.9, 0.07], "3036": [3.2, 0.04], "3039": [-1.4, 0.29], "3046": [1.6, 0.04], "3050": [-1.7, 1.22], "3053": [0.6, 0.4], "3065": [-5.2, 0.1], "3068": [-1.7, 0.43], "3071": [-7.5, 0.23], "3072": [2.6, 0.07], "3073": [1.3, 0.08], "3074": [2.5, 0.08], "3075": [-5.2, 0.22], "3078": [0.5, 0.6], "3083": [-2.3, 0.1], "3084": [-2.1, 0.04], "3087": [-2.8, 0.14], "3089": [-5.4, 0.12], "3091": [-0.4, 0.14], "3094": [1.4, 0.47], "3095": [3.3, 0.31], "3100": [-5.5, 0.13], "3102": [-3, 0.81], "3107": [-2.8, 2.39], "3109": [-1.2, 1.47], "3110": [-6.4, 0.55], "3115": [-7, 0.08], "3116": [-6, 0.99], "3118": [-7.8, 0.41], "3124": [-2.1, 0.15], "3135": [-6.1, 0.31], "3137": [-8.9, 0.23], "3139": [0.1, 0.13], "3142": [8.1, 0.36], "3143": [-0.5, 0.15], "3146": [-3.5, 0.29], "3152": [-7.9, 0.7], "3153": [1.9, 0.03], "3156": [2.5, 0.4], "3157": [-4.1, 0.41], "3161": [-8.1, 0.25], "3165": [-10.6, 0.7], "3179": [-1.8, 1.63], "3181": [3.8, 0.67], "3302": [2.2, 0.22], "3430": [-5.8, 0.11], "3504": [-3.3, 2.55], "3508": [1, 0.34], "3742": [-2.6, 0.68], "3748": [-0.5, 0.14], "3814": [-0, 0.58], "4004": [1.6, 2.48], "4005": [-10.2, 1.42], "4011": [-1.2, 0.98], "4401": [-0.8, 0.29], "4628": [-11.2, 0.25], "4629": [-9.1, 0.12], "4633": [-5.1, 0.22], "4645": [-7.6, 0.15], "4646": [-6.7, 0.36], "6333": [4.2, 0.11], "6609": [-9.3, 0.46], "6610": [-1.3, 0.36], "6616": [-6.1, 2.21], "6617": [-7.7, 2.06], "6620": [-5.1, 2.46], "6621": [-1.6, 2.25], "6631": [1.1, 0.09], "6653": [-8.4, 0.69], "6655": [-7.7, 0.42], "6657": [-6.9, 1.21], "6662": [-1.3, 0.68], "6664": [-2.1, 0.33], "6665": [-2.9, 0.16], "6672": [1.8, 0.08], "6673": [0.1, 0.51], "6675": [-0, 0.04], "6676": [2, 0.04], "6692": [-4.2, 1.07], "6694": [3.2, 0.33], "6695": [-4, 0.15], "6696": [5.3, 0.1], "6697": [2.4, 0.1], "6698": [6.2, 0.13], "6699": [5.3, 0.31], "8010": [-6.9, 1.17], "8020": [-0.3, 0.75] }, "233": { "2501": [4.5, 0.19], "2502": [4, 0.29], "2504": [1, 0.38], "2510": [1.7, 1.06], "2512": [-0, 0.5], "2517": [3, 0.05], "2523": [3.9, 1.14], "2525": [4.7, 1.67], "3031": [2.5, 0.06], "3032": [0.7, 0.27], "3033": [3.6, 0.11], "3036": [3.4, 0.07], "3039": [0.5, 0.84], "3046": [0.1, 0.39], "3053": [2.1, 0.23], "3065": [1.6, 0.1], "3068": [0.3, 1.01], "3071": [2.3, 0.25], "3072": [2.6, 0.37], "3073": [0.1, 0.59], "3074": [0.4, 0.15], "3075": [-3.9, 0.4], "3078": [-1.3, 0.93], "3083": [3.1, 0.25], "3084": [-0.8, 0.11], "3087": [2.2, 1.18], "3089": [-11, 0.91], "3091": [0, 0.45], "3095": [3.1, 0.74], "3100": [-7.8, 1.83], "3109": [2, 2.84], "3110": [-2.9, 1.46], "3115": [-5.2, 1.82], "3118": [-6.8, 2.12], "3124": [0.2, 0.78], "3135": [-8.1, 1.28], "3139": [0.6, 0.37], "3142": [2.4, 0.98], "3143": [1.5, 0.2], "3146": [2.6, 1.11], "3152": [-8.2, 2.42], "3153": [1.6, 0.09], "3156": [5, 0.31], "3157": [-5.8, 1.37], "3161": [4.3, 0.33], "3179": [1.5, 2.61], "3181": [3, 1.41], "3302": [1.1, 0.62], "3430": [6.1, 1.55], "3508": [2.2, 0.59], "3742": [-2.2, 2.31], "3748": [0.7, 0.15], "3814": [1.7, 0.51], "4004": [2.1, 2.23], "4005": [-2.5, 2.38], "4401": [3.3, 0.54], "4633": [3.3, 1.03], "4645": [-11.9, 0.72], "4646": [-12.7, 1.13], "6333": [2.8, 0.04], "6609": [-7.5, 0.58], "6610": [-2.7, 0.1], "6631": [-0.8, 0.7], "6662": [-1, 1.74], "6664": [-0.7, 0.89], "6665": [1.3, 0.28], "6672": [-1.9, 0.56], "6673": [3.6, 0.35], "6675": [2.7, 0.21], "6676": [1, 0.04], "6692": [-2.5, 0.13], "6694": [3.7, 0.6], "6695": [-2.6, 0.21], "6696": [1, 0.36], "6697": [0.3, 0.05], "6698": [2.4, 0.22], "6699": [2, 0.28], "8020": [-0.3, 1.71] }, "234": { "2501": [-2.1, 0.51], "2502": [-5.7, 0.84], "2504": [-0.6, 0.22], "2510": [0.3, 1.03], "2512": [1.8, 0.25], "2517": [3.2, 0.07], "2523": [3.5, 0.89], "3031": [1.4, 0.03], "3032": [0.1, 0.19], "3033": [0.8, 0.09], "3036": [2.5, 0.03], "3039": [-2, 1.13], "3046": [0.7, 0.23], "3053": [-2.4, 0.2], "3065": [-2.4, 0.33], "3068": [-5.1, 2.58], "3071": [-6.8, 0.61], "3072": [1.4, 0.18], "3073": [0.3, 0.52], "3074": [-1.2, 0.52], "3075": [-10.2, 0.72], "3078": [-0.6, 0.18], "3083": [-4.9, 0.59], "3084": [-3.9, 0.29], "3087": [3, 1], "3089": [-3.1, 1.18], "3091": [-0.8, 0.15], "3094": [-2.4, 1.67], "3095": [3.2, 0.47], "3100": [-2.7, 2.23], "3110": [-8.7, 1.67], "3115": [-3.5, 1.86], "3124": [-3, 0.93], "3139": [-0.9, 0.28], "3142": [4.1, 0.53], "3143": [-2.3, 0.21], "3146": [3.3, 0.83], "3153": [1, 0.05], "3156": [1.3, 0.17], "3157": [-4.9, 0.81], "3161": [-3.7, 0.52], "3179": [-0.4, 1.25], "3181": [-0.1, 1.38], "3302": [-0.1, 0.61], "3430": [3.3, 1.09], "3508": [3, 0.33], "3742": [-4, 1.64], "3748": [-3.6, 0.59], "3814": [0.7, 0.24], "4004": [1.8, 2.47], "4401": [-1.7, 0.51], "4633": [-2.2, 1.99], "4645": [-2.2, 1.05], "6333": [1.9, 0.04], "6609": [-11.8, 0.45], "6610": [-5.4, 0.14], "6631": [-1, 1.38], "6662": [-3.7, 1.65], "6664": [-7.6, 1.94], "6665": [-3.6, 0.3], "6672": [-1, 0.07], "6673": [0.1, 0.06], "6675": [-1.5, 0.66], "6676": [0.5, 0.03], "6692": [-2.8, 0.6], "6694": [2.1, 0.44], "6695": [-3.9, 0.12], "6696": [0.9, 0.19], "6697": [-0.2, 0.05], "6698": [3, 0.37], "6699": [3, 0.2] }, "235": { "2065": [4.9, 0.78], "2501": [-0.5, 0.4], "2502": [-0.5, 0.62], "2503": [-1.1, 0.92], "2504": [4.1, 0.17], "2510": [3.3, 0.24], "2512": [-4.2, 0.26], "2517": [2.4, 0.21], "2523": [1.3, 0.06], "2524": [8.3, 0.58], "2525": [-0.7, 1.51], "2526": [8.5, 0.08], "3003": [1.9, 0.43], "3004": [-0.2, 0.05], "3031": [-1.5, 0.03], "3032": [-2.5, 0.09], "3033": [-1.3, 0.06], "3036": [-1, 0.04], "3039": [-2.7, 1.16], "3046": [-0.5, 0.13], "3050": [5.6, 1.74], "3053": [-2, 1.45], "3065": [4.1, 0.19], "3071": [2.9, 0.08], "3072": [1, 0.07], "3073": [-4, 0.58], "3074": [0.6, 0.56], "3075": [6, 0.31], "3078": [0.5, 0.52], "3083": [-1.6, 0.32], "3084": [-1.9, 0.13], "3085": [1.7, 0.04], "3087": [2.3, 0.03], "3089": [-0.3, 0.38], "3091": [-0.3, 0.17], "3094": [-3.1, 0.03], "3095": [1.7, 0.28], "3100": [-3.4, 0.76], "3102": [0.1, 1.09], "3107": [8, 0.24], "3109": [9.7, 0.69], "3110": [6.4, 0.36], "3115": [-1.3, 0.26], "3116": [-3.5, 1.74], "3118": [-4.7, 0.46], "3119": [-0.7, 0.52], "3124": [0.9, 0.09], "3135": [4.2, 0.85], "3137": [-1, 1.07], "3139": [2.1, 0.35], "3142": [1.5, 0.55], "3143": [3.6, 0.12], "3146": [1.1, 0.56], "3153": [0.4, 0.03], "3156": [1.2, 0.32], "3157": [-2.5, 0.34], "3161": [0, 0.72], "3165": [-0.8, 0.69], "3179": [-1.7, 1.08], "3181": [3.2, 1.28], "3190": [9.8, 0.5], "3222": [8.4, 0.3], "3302": [2.6, 0.12], "3430": [7.3, 0.44], "3504": [10, 0.1], "3508": [-0.1, 0.15], "3742": [1.4, 0.7], "3748": [1.3, 0.15], "3814": [1.7, 0.2], "4004": [-3.1, 2.73], "4005": [2.3, 0.53], "4011": [8.5, 0.05], "4401": [7.3, 0.35], "4628": [-4.5, 0.83], "4629": [-1, 1.91], "4633": [0.6, 1.21], "4645": [-2.6, 0.63], "4646": [-2.4, 1.68], "6333": [3, 0.3], "6609": [-3.3, 0.25], "6610": [0.2, 1.36], "6616": [11.4, 0.15], "6617": [9.1, 0.08], "6620": [10.4, 0.15], "6621": [9.8, 0.09], "6631": [-0.3, 2.63], "6653": [-2.6, 0.72], "6655": [-3, 1.09], "6657": [2, 1.48], "6662": [-0.8, 0.3], "6664": [-2.5, 1.76], "6665": [5.6, 0.12], "6672": [-0.4, 0.05], "6673": [-2.5, 0.46], "6675": [-0.7, 0.17], "6676": [-2.7, 0.03], "6692": [-0.7, 0.83], "6694": [-0.1, 0.28], "6695": [-4.1, 0.12], "6696": [-1.6, 0.18], "6697": [0.2, 0.14], "6698": [-1, 1.09], "6699": [1.3, 0.37], "8020": [1.6, 1.88] }, "236": { "2501": [-3.5, 0.8], "2502": [-10, 1.78], "2503": [-8.9, 0.18], "2504": [0.5, 0.17], "2510": [-8.9, 0.42], "2512": [5.1, 0.06], "2517": [7.1, 0.05], "2522": [-3, 2.69], "2523": [1.7, 0.15], "2525": [-3.9, 1.9], "3003": [-7.7, 0.33], "3004": [-1.3, 0.15], "3031": [0.9, 0.02], "3032": [1.8, 0.09], "3033": [-2, 0.05], "3036": [1.1, 0.02], "3039": [-2.6, 1.05], "3046": [5.2, 0.11], "3053": [-2.1, 0.95], "3065": [-3.2, 0.41], "3071": [-2.9, 0.41], "3072": [-0.4, 0.04], "3073": [7.1, 0.15], "3074": [-2.4, 0.74], "3075": [-7.7, 0.9], "3078": [-1.4, 0.44], "3083": [-4.5, 0.58], "3084": [-8.9, 0.44], "3085": [-6.9, 0.28], "3087": [-5.1, 0.25], "3089": [-9.7, 0.13], "3091": [-2.7, 0.34], "3094": [-5.1, 0.09], "3095": [0.6, 0.29], "3100": [-9, 0.3], "3102": [-5.4, 0.54], "3110": [-6, 1.02], "3115": [-9, 0.3], "3116": [-7.9, 0.51], "3118": [-3.4, 0.28], "3119": [-2.6, 1.62], "3124": [-8.2, 0.55], "3135": [-10.2, 0.23], "3137": [-10, 0.29], "3139": [0.2, 0.18], "3142": [10.8, 0.15], "3143": [-0.9, 0.14], "3146": [2.7, 0.34], "3152": [-2.5, 2.13], "3153": [-3.6, 0.04], "3156": [0.4, 0.12], "3157": [-5.8, 0.27], "3161": [3, 0.4], "3165": [-11.8, 0.45], "3179": [6, 0.57], "3181": [0.6, 1.73], "3302": [-4.6, 0.44], "3430": [-3.9, 0.44], "3508": [-2.6, 0.03], "3742": [-4.5, 1.23], "3748": [-4.6, 0.78], "3814": [7, 0.08], "4004": [7.8, 1.13], "4005": [-7.5, 1.8], "4401": [-2.4, 0.6], "4628": [-9.1, 0.19], "4629": [-7.6, 0.58], "4633": [-6.3, 1.25], "4645": [-9.7, 0.12], "4646": [-8.5, 0.27], "6333": [4.2, 0.13], "6609": [-10, 0.26], "6610": [-5.6, 1.5], "6653": [-8.8, 0.2], "6655": [-9.1, 0.12], "6657": [-8.9, 1.77], "6662": [-8, 1.06], "6665": [-4.4, 0.27], "6672": [-3.8, 0.09], "6673": [-1.7, 0.17], "6675": [-4, 0.03], "6676": [0.7, 0.02], "6692": [-4.2, 0.92], "6694": [6.8, 0.11], "6695": [-2.3, 0.07], "6696": [5, 0.02], "6697": [3.6, 0.06], "6698": [1.9, 0.65], "6699": [7.3, 0.13], "8010": [-8.5, 1.23] }, "238": { "2501": [-2.7, 0.35], "2502": [-2.2, 0.69], "2504": [2.1, 0.35], "2510": [0.9, 1.78], "2512": [-0.8, 0.54], "2517": [4.3, 0.04], "2523": [-0.7, 1.87], "2525": [1.2, 1.8], "3004": [-5.7, 2.51], "3031": [1.2, 0.05], "3032": [-2.8, 0.9], "3033": [0, 0.06], "3036": [1.6, 0.04], "3039": [-3.2, 0.92], "3046": [-3.4, 0.85], "3053": [-1.4, 0.49], "3065": [0.1, 0.67], "3068": [-2.8, 2.73], "3071": [-1.4, 0.16], "3072": [-2.8, 0.43], "3073": [-1.9, 0.56], "3074": [1, 0.18], "3075": [-4.9, 0.99], "3078": [0.9, 0.64], "3083": [-4.2, 0.4], "3084": [-5.7, 0.29], "3087": [1.2, 0.96], "3089": [-6.7, 2.71], "3091": [-3.3, 1.68], "3095": [1.2, 0.72], "3110": [-4, 2.32], "3139": [-0, 0.36], "3142": [3.8, 0.13], "3143": [-0.9, 0.32], "3146": [-2.4, 2.07], "3153": [-1, 0.18], "3156": [2.2, 0.11], "3157": [-3.5, 0.74], "3161": [1.2, 0.13], "3179": [2.3, 0.34], "3181": [2.1, 1.35], "3302": [0.8, 1.78], "3430": [4.3, 1.9], "3508": [1.1, 0.48], "3742": [-2, 1.91], "3748": [-2.8, 0.47], "3814": [0.5, 0.05], "4004": [1.8, 0.64], "4401": [0.5, 0.87], "4645": [-3.8, 0.9], "6333": [5.3, 0.05], "6609": [-8.5, 0.18], "6610": [-2.5, 0.35], "6631": [-0.5, 1.45], "6653": [-3.5, 1.75], "6662": [-0.3, 1.99], "6664": [-3.3, 1.74], "6665": [0.3, 0.36], "6672": [-2.3, 1.38], "6673": [0.9, 0.39], "6675": [-3.7, 1.36], "6676": [-1.5, 0.02], "6692": [-0.9, 0.05], "6694": [0.7, 0.04], "6695": [-2.4, 0.04], "6696": [0.7, 0.02], "6697": [-0.1, 0.02], "6698": [1.6, 0.08], "6699": [1.4, 0.03] }, "24": { "2501": [0.9, 0.13], "2502": [-0.7, 0.13], "2503": [-1.1, 1.14], "2504": [-0.4, 0.14], "2510": [1.1, 0.03], "2512": [0.4, 0.81], "2517": [3.2, 0.08], "2522": [0.2, 1.53], "2524": [3, 2.52], "2525": [1.8, 1.1], "3003": [1.2, 0.37], "3004": [3.1, 0.27], "3031": [-1.1, 0.24], "3032": [-1.4, 0.53], "3033": [-4.9, 0.27], "3036": [-4.1, 0.26], "3039": [-0.7, 0.75], "3046": [-0.6, 0.61], "3050": [3.7, 1.04], "3053": [0.7, 0.12], "3065": [-0.9, 0.08], "3068": [-0.5, 0.45], "3071": [-2.6, 0.35], "3072": [-3.5, 0.41], "3073": [0.8, 0.17], "3074": [0, 0.28], "3075": [-5.3, 0.14], "3078": [-0.5, 0.04], "3083": [0.2, 0.11], "3084": [-1.1, 0.05], "3087": [1.4, 0.14], "3089": [-0.2, 0.08], "3091": [-0.9, 0.05], "3094": [-3, 2.39], "3095": [0.5, 1.2], "3100": [-3.1, 0.24], "3102": [-0.9, 0.4], "3109": [8, 1.46], "3110": [-1.9, 0.28], "3115": [1.1, 0.08], "3116": [-1, 1.6], "3118": [-2, 0.59], "3119": [2.4, 0.38], "3124": [-0.3, 0.15], "3135": [-1.6, 0.17], "3137": [-0.3, 0.43], "3139": [-2.3, 0.4], "3142": [1.1, 1.91], "3143": [-0.9, 0.12], "3146": [0.6, 0.05], "3152": [0.9, 0.78], "3153": [1, 0.04], "3156": [2.4, 0.23], "3157": [-0.3, 0.07], "3161": [1.4, 0.06], "3165": [-8.4, 0.55], "3181": [1.6, 0.7], "3302": [1.3, 0.14], "3430": [4.5, 0.3], "3508": [1, 0.34], "3742": [-5.6, 0.72], "3748": [-0.1, 0.17], "3814": [-2.4, 0.97], "4005": [0.5, 0.44], "4401": [-0.3, 0.19], "4628": [-2.8, 2.12], "4629": [1.3, 0.53], "4633": [2.5, 0.07], "4645": [-0.5, 0.08], "4646": [-0.7, 0.27], "6333": [2, 0.03], "6609": [-10.8, 0.33], "6610": [0.1, 0.05], "6631": [0.6, 0.42], "6653": [-4.9, 0.84], "6655": [-2.3, 0.58], "6657": [5.2, 0.34], "6662": [-0.3, 0.48], "6664": [-1.5, 0.33], "6665": [-2, 0.1], "6672": [-1.4, 0.41], "6673": [-0.7, 1.09], "6675": [0.5, 0.22], "6676": [-1.9, 0.25], "6692": [-0.3, 0.59], "6694": [-0.9, 1.04], "6695": [-8.5, 0.27], "6696": [3, 0.88], "6697": [-0.8, 0.24], "6698": [-1.6, 0.97], "6699": [0.4, 0.83], "8010": [-2.2, 0.94], "8020": [1.1, 0.45] }, "240": { "2501": [2.3, 0.09], "2502": [1.6, 0.24], "2504": [-1.5, 0.3], "2510": [-2.2, 2.83], "2512": [0.1, 1.18], "2517": [-0.2, 0.2], "2523": [0.6, 2.76], "2525": [-0.5, 1.77], "3031": [-0, 0.29], "3032": [-0.7, 0.98], "3033": [-0.1, 0.37], "3036": [-0.6, 0.22], "3039": [1.6, 0.89], "3046": [-0.5, 1.12], "3053": [-1.7, 0.15], "3065": [-1.4, 0.32], "3068": [3.9, 0.72], "3071": [-1, 0.17], "3072": [-2.3, 0.93], "3073": [-0.3, 0.68], "3074": [-1.8, 0.45], "3075": [-3.5, 0.22], "3078": [-2.4, 0.87], "3083": [2.6, 0.13], "3084": [2, 0.08], "3087": [-0.4, 2.02], "3091": [-2.6, 0.71], "3095": [1.5, 1.88], "3109": [2.9, 2.07], "3110": [-4.6, 1.19], "3124": [0.2, 1.32], "3139": [-1.2, 1.83], "3142": [0.2, 1.28], "3143": [-1.2, 0.28], "3153": [-1.5, 0.18], "3156": [-0, 0.59], "3161": [-2.3, 0.75], "3181": [3.9, 0.99], "3302": [0.5, 1.21], "3508": [-0.7, 2.24], "3742": [-3.4, 1.42], "3748": [1.6, 0.07], "3814": [-0.8, 1.09], "4401": [-0.1, 0.45], "4645": [-5.6, 2.53], "6333": [-0.7, 0.11], "6609": [-8.5, 0.66], "6610": [-3.2, 0.14], "6631": [-6.3, 0.23], "6662": [-2.9, 1.48], "6664": [1.4, 0.57], "6665": [-1.3, 0.26], "6672": [-0.7, 1.1], "6673": [0.6, 1.22], "6675": [-0.7, 1.11], "6676": [-0.2, 0.23], "6692": [-2.3, 0.45], "6694": [1.6, 1.03], "6695": [-6, 0.41], "6696": [2.3, 0.36], "6697": [-1.3, 0.19], "6698": [-1.8, 0.2], "6699": [0.5, 0.34], "8020": [4.4, 1.45] }, "245": { "2065": [-0.8, 2.85], "2501": [-4.8, 0.4], "2502": [-6.5, 0.27], "2503": [1.8, 0.14], "2504": [-6.7, 0.33], "2510": [0.7, 0.02], "2512": [-8.1, 1.58], "2517": [-2.9, 0.75], "2522": [-3.2, 0.74], "2525": [-6.2, 1.85], "2526": [-1.3, 1.58], "3003": [0.2, 0.11], "3004": [0.1, 0.15], "3031": [-2.3, 0.19], "3033": [-6.4, 2], "3036": [-9.3, 0.68], "3039": [-6, 2], "3046": [-3.4, 2.14], "3053": [-2.5, 2.83], "3065": [-6.2, 0.3], "3068": [-10, 1.15], "3072": [-8.1, 1.49], "3073": [-6.9, 1.58], "3075": [-11.3, 0.45], "3078": [-8.1, 2.34], "3083": [-6, 0.21], "3084": [-6.7, 0.12], "3087": [2.6, 0.23], "3089": [-0.1, 0.02], "3091": [-5.7, 1.42], "3095": [-3, 2.79], "3100": [-2.4, 0.04], "3102": [-2.6, 0.11], "3110": [-7.9, 0.77], "3115": [2.1, 0.09], "3116": [-6.6, 0.47], "3118": [-3.9, 0.09], "3119": [-5.4, 0.37], "3124": [-4.8, 1.49], "3135": [-0.7, 0.03], "3137": [-1, 0.12], "3139": [-7.1, 1.24], "3143": [-8, 0.28], "3146": [-0.5, 0.15], "3152": [-4.2, 0.06], "3153": [-6.5, 0.4], "3156": [-3.3, 2.17], "3157": [-3.7, 0.04], "3161": [-0.7, 0.39], "3165": [-10.1, 0.12], "3181": [-0.8, 2.63], "3302": [-2.4, 1.31], "3430": [1.4, 0.17], "3508": [-5.2, 2.06], "3742": [-9, 1.44], "3748": [-5, 1.42], "4005": [-3.8, 1.61], "4401": [-6.8, 0.61], "4628": [-0.5, 0.46], "4629": [-0.5, 0.25], "4633": [-3.1, 0.12], "4645": [-0.1, 0.02], "4646": [-0.6, 0.03], "6333": [-1.4, 0.52], "6610": [-4.3, 2.27], "6653": [-3.8, 0.16], "6655": [-1.2, 0.04], "6657": [-0.7, 0.18], "6662": [-9.3, 0.73], "6664": [-8.6, 0.6], "6665": [-8.4, 0.32], "6672": [-4.7, 2.58], "6675": [-4.6, 2.81], "6676": [-6.2, 0.49], "6692": [-3, 2.08], "6695": [-13.1, 0.38], "6696": [-0.5, 0.41], "6697": [-2.2, 0.68], "6699": [-4.9, 2.12], "8010": [-4.2, 0.61], "8020": [-5, 0.66] }, "246": { "2501": [-2.7, 0.66], "2502": [-3.9, 1.43], "2504": [3, 0.52], "2510": [-3.8, 2.08], "2512": [-6.4, 1.1], "2517": [5.1, 0.06], "2526": [2.9, 2.58], "3003": [3.4, 0.62], "3004": [2.7, 0.06], "3031": [-2.7, 0.1], "3032": [-7, 1.39], "3033": [0.2, 0.11], "3036": [-0.3, 0.06], "3039": [-4.8, 1.7], "3046": [-5.3, 1.06], "3053": [0.1, 0.83], "3065": [2.3, 0.83], "3071": [-1.9, 0.46], "3072": [-5.4, 0.75], "3073": [-3, 1.19], "3074": [-2, 0.47], "3075": [-6.6, 1.54], "3078": [-2.3, 1.21], "3083": [-4.9, 0.75], "3084": [-7.6, 0.56], "3087": [-2, 1.99], "3089": [-2.9, 1.02], "3091": [-5.4, 2.04], "3095": [-2, 1.78], "3100": [-5.2, 1.86], "3110": [4.8, 1.09], "3115": [-5.9, 2.19], "3118": [-3.4, 1.76], "3119": [6.2, 0.5], "3139": [1.4, 0.68], "3142": [1.7, 0.21], "3143": [0.6, 0.49], "3146": [2.5, 0.64], "3153": [-5.3, 0.54], "3156": [2.4, 0.21], "3157": [-4.2, 1.02], "3161": [1, 0.24], "3179": [1.7, 0.44], "3181": [4, 2.16], "3430": [12.1, 0.61], "3508": [-0.3, 0.48], "3748": [-5.5, 0.87], "3814": [-1.5, 0.08], "4004": [0.3, 1.23], "4401": [1.6, 1.12], "4633": [-3.1, 2.34], "4645": [-4.7, 0.88], "6333": [7.1, 0.08], "6609": [-9, 0.32], "6610": [-5.4, 0.7], "6653": [-5.8, 1.93], "6657": [11.4, 0.28], "6665": [0.6, 0.68], "6672": [-4.1, 2.59], "6673": [-3.4, 0.76], "6675": [-4.4, 1.82], "6676": [-3.8, 0.04], "6692": [-1, 0.31], "6694": [-0.8, 0.05], "6695": [-2.3, 0.06], "6696": [-2, 0.04], "6697": [0.1, 0.03], "6698": [-0.3, 0.1], "6699": [0.6, 0.04] }, "25": { "2065": [-0, 0.7], "2501": [-6.6, 0.65], "2502": [-11.3, 0.66], "2503": [0.3, 0.02], "2504": [-4.4, 0.26], "2510": [-3.6, 0.25], "2517": [-4.4, 1.76], "2522": [-4.9, 0.75], "2524": [1.7, 0.97], "2525": [-7.5, 1.74], "2526": [-2.5, 0.31], "3003": [-1.9, 0.04], "3004": [-1.6, 0.15], "3031": [-6.4, 0.43], "3036": [-11.8, 1.58], "3039": [-3.7, 2.63], "3046": [-3.3, 1.32], "3050": [-5.2, 1.98], "3065": [-6.1, 0.35], "3068": [-10.2, 1.28], "3072": [-7.2, 2], "3074": [-3.6, 2.85], "3075": [-12.3, 0.67], "3083": [-4, 0.17], "3084": [-10.1, 0.24], "3085": [-13.3, 1.72], "3087": [-4.5, 0.35], "3089": [-2.9, 0.03], "3091": [-3.9, 1.49], "3100": [-1.6, 0.15], "3102": [-3.3, 0.17], "3107": [-2.6, 0.93], "3109": [1.4, 0.7], "3110": [-8.4, 0.54], "3115": [-2.2, 0.12], "3116": [-1.8, 0.02], "3118": [-5.4, 0.12], "3119": [-5.1, 0.21], "3124": [-7.8, 1.55], "3135": [-4.5, 0.05], "3137": [-3, 0.1], "3143": [-5.7, 0.27], "3146": [-3.9, 0.45], "3152": [-6.4, 0.77], "3153": [-7.3, 0.3], "3157": [-6.9, 0.03], "3161": [-2.8, 0.47], "3165": [-5.2, 0.03], "3181": [-0.2, 1.96], "3190": [-4.6, 0.99], "3222": [-0.9, 0.98], "3302": [-6.2, 1.29], "3430": [-1.8, 0.24], "3504": [0.9, 0.6], "3508": [-6.1, 2.29], "3742": [-3.6, 0.84], "3748": [-9.8, 1.18], "4005": [-0.6, 0.15], "4011": [-1.2, 0.53], "4401": [-5.4, 0.6], "4628": [-3, 0.17], "4629": [-1.3, 0.21], "4633": [-3.3, 0.16], "4645": [-3.7, 0.03], "4646": [-3.6, 0.12], "6333": [-3.6, 1.72], "6616": [0.6, 0.7], "6617": [-0.1, 0.59], "6620": [-1.7, 0.9], "6621": [-0.7, 0.75], "6653": [-0.6, 0.02], "6655": [-3, 0.05], "6657": [-2.5, 0.11], "6662": [-6.7, 1.92], "6664": [-9.6, 0.95], "6665": [-8.7, 0.4], "6672": [-8.4, 1.92], "6675": [-6.7, 1.83], "6676": [-4.8, 0.43], "6695": [-10.2, 0.24], "6696": [-4.5, 2.01], "6697": [-4.9, 1.26], "8010": [-2.3, 0.05], "8020": [-5.5, 0.66] }, "254": { "2501": [4.9, 0.13], "2502": [4.2, 0.16], "2504": [2.6, 0.23], "2510": [4.1, 0.45], "2512": [0.9, 0.26], "2517": [5.7, 0.07], "2523": [4, 1.51], "2524": [1.2, 2.82], "2525": [1.9, 1.25], "3003": [-0.8, 2.18], "3004": [3.2, 0.44], "3031": [1.8, 0.05], "3032": [0.3, 0.28], "3033": [3.5, 0.13], "3036": [3.5, 0.06], "3039": [1.6, 0.54], "3046": [0.5, 0.32], "3050": [2.8, 1.6], "3053": [1.6, 0.13], "3065": [1.8, 0.16], "3068": [2.5, 0.49], "3071": [1.3, 0.11], "3072": [2.3, 0.3], "3073": [1.2, 0.34], "3074": [2.3, 0.37], "3075": [0.4, 0.18], "3078": [2.7, 0.23], "3083": [3.4, 0.12], "3084": [1.7, 0.08], "3087": [4, 0.8], "3089": [-3.2, 1.39], "3091": [1.1, 0.55], "3094": [-1, 1.54], "3095": [2.4, 0.48], "3100": [-1.4, 2.22], "3109": [6.3, 1.39], "3110": [0, 0.61], "3115": [-0.8, 2.23], "3119": [3.3, 0.56], "3124": [1.2, 0.7], "3139": [1.5, 0.57], "3142": [4.3, 0.41], "3143": [2.6, 0.2], "3146": [4.3, 1.07], "3153": [2.4, 0.17], "3156": [3.5, 0.15], "3157": [-1.1, 1.12], "3161": [2.5, 0.28], "3179": [0.4, 0.98], "3181": [2.3, 1.21], "3190": [-1.6, 2.4], "3302": [1.9, 0.87], "3430": [3.2, 1.38], "3508": [2.5, 0.18], "3742": [-2.3, 0.79], "3748": [3.6, 0.21], "3814": [2.6, 0.2], "4004": [1.8, 1.28], "4401": [2.9, 0.39], "4633": [4.6, 1.1], "4645": [-0.3, 1.32], "6333": [3.9, 0.05], "6609": [-4, 0.38], "6610": [-0.4, 0.08], "6631": [2.8, 0.79], "6657": [1.2, 2.66], "6662": [0.6, 0.62], "6664": [2.8, 0.39], "6665": [2.2, 0.21], "6672": [1.4, 0.54], "6673": [2, 0.3], "6675": [2, 0.42], "6676": [-0, 0.04], "6692": [-0.4, 0.06], "6694": [3.6, 0.26], "6695": [-1.7, 0.13], "6696": [1.9, 0.1], "6697": [-0.3, 0.04], "6698": [4, 0.2], "6699": [3.2, 0.12], "8020": [2.5, 1.02] }, "26": { "2065": [-0.4, 0.34], "2501": [-2.6, 0.82], "2502": [-4.9, 0.97], "2503": [0.8, 0.05], "2504": [-2, 0.28], "2510": [-3.1, 0.36], "2512": [-2.9, 0.9], "2517": [-2, 2.37], "2522": [1.3, 0.38], "2524": [-0.8, 0.77], "2525": [-3.5, 1.6], "2526": [4.7, 0.2], "3003": [0.8, 0.03], "3004": [2.2, 0.16], "3031": [-5.6, 0.65], "3046": [-3.3, 0.72], "3050": [-3.7, 1.47], "3065": [-0.8, 0.35], "3073": [-3.8, 1.19], "3075": [-5.5, 0.84], "3083": [-0.9, 0.17], "3084": [-6.6, 0.52], "3085": [-7.5, 2.13], "3087": [-4.2, 0.73], "3089": [-2.5, 0.04], "3091": [-4.1, 1.01], "3100": [1.2, 0.11], "3102": [-1.2, 0.17], "3107": [-4.5, 0.74], "3109": [-1.1, 0.76], "3110": [3.4, 0.22], "3115": [0.5, 0.09], "3116": [-6.4, 0.19], "3118": [-1.1, 0.05], "3119": [4.1, 0.1], "3124": [-7.3, 1.79], "3135": [-4.3, 0.08], "3137": [-1.9, 0.06], "3139": [-2, 2.51], "3143": [-0.8, 0.29], "3146": [-1, 0.69], "3152": [-3.8, 0.81], "3153": [-6.3, 2.03], "3157": [-3.8, 0.11], "3161": [-2.2, 0.56], "3165": [-6.2, 0.09], "3190": [-6.4, 0.83], "3222": [-3, 0.87], "3430": [0.7, 0.34], "3504": [-3, 1.06], "3508": [-1.6, 2.13], "3742": [-1.9, 0.48], "4005": [1.9, 0.14], "4011": [1.4, 1.72], "4401": [-2.2, 0.53], "4628": [-2.6, 0.07], "4629": [-1.8, 0.05], "4633": [-0.3, 0.34], "4645": [-4, 0.04], "4646": [-4.6, 0.06], "6333": [-3.5, 2.39], "6616": [-0.2, 0.82], "6617": [-0, 1.19], "6620": [0, 1.2], "6621": [0.9, 0.88], "6653": [-3.4, 0.07], "6655": [-1.6, 0.03], "6657": [4.2, 0.05], "6662": [-4.3, 2.09], "6664": [-4.4, 1.77], "6665": [-2.6, 0.41], "6675": [-3.8, 1.94], "6676": [-4.3, 1.16], "6695": [-11.6, 0.95], "6696": [-1.9, 0.67], "6697": [-0.5, 1.83], "8010": [-3.8, 0.46], "8020": [-0.9, 0.76] }, "266": { "2501": [4, 0.07], "2502": [4.7, 0.13], "2504": [-1, 0.2], "2510": [-3.1, 1.97], "2512": [-2.2, 0.26], "2517": [0.9, 0.03], "2523": [-1, 1.33], "2524": [3.6, 2.34], "2525": [2.4, 0.98], "3031": [-1.4, 0.09], "3032": [-5, 0.33], "3033": [-0.3, 0.12], "3036": [1, 0.09], "3039": [-0.7, 0.5], "3046": [-4, 0.35], "3050": [0.3, 1.59], "3053": [-1.2, 0.08], "3065": [-1.2, 0.05], "3068": [1.4, 0.52], "3071": [-1.5, 0.12], "3072": [-4.6, 0.43], "3073": [-0.3, 0.29], "3074": [-3, 0.29], "3075": [-4.6, 0.19], "3078": [-1.9, 0.68], "3083": [3.7, 0.09], "3084": [2, 0.06], "3087": [-5.3, 1.54], "3091": [-3.8, 0.81], "3094": [-4.9, 0.99], "3095": [-2.3, 0.38], "3109": [3.7, 1.33], "3110": [-6, 0.7], "3124": [-6.5, 0.98], "3139": [-2, 0.51], "3142": [3.4, 0.34], "3143": [-1.2, 0.13], "3153": [-6.3, 0.31], "3156": [0.8, 0.11], "3157": [-12.4, 1.66], "3161": [-0.3, 0.05], "3179": [2.4, 1.31], "3181": [1.9, 1.2], "3302": [-3.3, 1.27], "3430": [0.3, 2.38], "3508": [-1.9, 0.48], "3742": [-5.2, 0.75], "3748": [0.2, 0.34], "3814": [0.8, 0.36], "4401": [1.3, 0.26], "4633": [-0.6, 2.34], "4645": [-6.6, 1.63], "6333": [0.4, 0.03], "6609": [-9.8, 0.25], "6610": [-1.9, 0.04], "6631": [2, 0.36], "6662": [-0.5, 0.82], "6664": [1.7, 0.42], "6665": [-0.2, 0.15], "6672": [-6, 0.83], "6673": [-1.8, 0.48], "6675": [-6.7, 0.98], "6676": [-2.2, 0.09], "6692": [-2.1, 0.06], "6694": [3.3, 0.1], "6695": [-3, 0.14], "6696": [5.4, 0.16], "6697": [-0.2, 0.03], "6698": [3.2, 0.29], "6699": [2.6, 0.09], "8020": [2.5, 0.98] }, "267": { "2065": [-0.2, 0.22], "2501": [-1.4, 2.07], "2502": [-6.5, 0.7], "2503": [-1.2, 0.21], "2504": [-2.2, 0.26], "2510": [-2.6, 0.71], "2512": [-3.6, 1.56], "2522": [-1.7, 1.19], "2524": [0.4, 0.46], "2525": [-3.4, 1.54], "2526": [0.5, 0.04], "3003": [-0.2, 0.11], "3004": [2.3, 0.5], "3031": [-6, 1.38], "3036": [-9.5, 2.43], "3039": [-3.7, 2.6], "3046": [-6.6, 1.9], "3050": [-2, 0.8], "3065": [-4, 0.27], "3068": [-6.7, 2.68], "3073": [-3.2, 1.67], "3075": [-3.6, 0.35], "3083": [-5.1, 0.29], "3084": [-7.7, 0.5], "3085": [-6.2, 0.86], "3087": [-3.5, 0.66], "3089": [0.7, 0.11], "3091": [-3.6, 2.19], "3100": [-0.1, 0.37], "3102": [-0.6, 0.39], "3107": [-1.6, 0.08], "3109": [2.6, 0.24], "3110": [-2.3, 0.32], "3115": [-1.2, 0.34], "3116": [-3.8, 0.26], "3118": [-1.9, 0.07], "3119": [-3.4, 0.4], "3124": [-5.1, 1.53], "3135": [-1.7, 0.28], "3137": [-0.9, 0.29], "3143": [-1.3, 0.25], "3146": [-0.7, 1.89], "3152": [-6.3, 1.58], "3153": [-10.2, 1.19], "3157": [-2.2, 0.25], "3161": [-0.8, 2], "3165": [-3, 0.12], "3190": [-0.6, 0.19], "3222": [-0.5, 0.17], "3302": [-4.7, 2.6], "3430": [3.3, 0.35], "3504": [0.4, 0.05], "3742": [-3.6, 0.93], "4005": [-1.5, 0.05], "4011": [2.4, 0.15], "4401": [-2.4, 0.49], "4628": [-1.9, 0.33], "4629": [-1, 0.45], "4633": [-1.8, 0.95], "4645": [-2.4, 0.12], "4646": [-1.9, 0.34], "6616": [2.4, 0.07], "6617": [0.3, 0.04], "6620": [2.8, 0.18], "6621": [1.8, 0.06], "6653": [-3.8, 0.14], "6655": [-2.1, 0.11], "6657": [0.6, 0.33], "6662": [-5.4, 1.91], "6664": [-2.9, 1.65], "6665": [-1.8, 0.19], "6672": [-7.5, 2.49], "6676": [-5.7, 1.67], "6695": [-7.3, 1.17], "6696": [-1.4, 0.86], "8010": [-2, 0.86], "8020": [-3.2, 0.83] }, "268": { "2501": [-2.7, 1.04], "2502": [-3.9, 1.42], "2503": [-0.2, 0.08], "2504": [2, 0.39], "2510": [0.4, 0.09], "2512": [-4.8, 1.74], "2517": [-1, 1.27], "2522": [1.4, 1.86], "2523": [-2.2, 2.63], "2526": [-1.9, 1.77], "3003": [0.8, 0.15], "3004": [1.8, 0.28], "3031": [2, 0.42], "3032": [-5.3, 0.84], "3033": [-6.1, 1.56], "3036": [-6.8, 1.03], "3046": [-2.6, 0.77], "3065": [1.1, 0.61], "3072": [-5.4, 0.93], "3073": [-1.7, 2.02], "3075": [-2.5, 1.28], "3083": [-3.1, 0.6], "3084": [-5.1, 0.28], "3085": [-3.4, 0.44], "3087": [-1, 0.19], "3089": [2.9, 0.04], "3091": [-2.5, 0.42], "3094": [-6.9, 1.06], "3100": [1.3, 0.27], "3102": [3.9, 0.24], "3110": [-1.1, 1.02], "3115": [0.2, 0.03], "3116": [-0.9, 0.06], "3118": [-3.1, 0.31], "3119": [-1.9, 0.69], "3124": [-3, 0.2], "3135": [2.9, 0.06], "3137": [2.5, 0.28], "3139": [-0.2, 2.25], "3143": [0.6, 0.4], "3146": [1, 0.22], "3152": [-0.8, 1.05], "3153": [-4.8, 0.25], "3157": [0.9, 0.08], "3161": [2.1, 0.9], "3165": [-3.1, 0.14], "3302": [0.6, 0.27], "3430": [6.4, 0.32], "3508": [-6.7, 1.12], "3748": [-5.7, 1.23], "4005": [-4.2, 1.12], "4011": [1, 1.34], "4401": [-1.3, 0.97], "4628": [-0.1, 1.24], "4629": [0.4, 1.1], "4633": [0.1, 0.13], "4645": [1.6, 0.04], "4646": [3.9, 0.37], "6333": [-3.1, 1.52], "6653": [0, 0.05], "6655": [-2.1, 0.08], "6657": [0.2, 0.25], "6662": [-3.1, 2.49], "6664": [-3.5, 2.68], "6665": [-0.5, 0.45], "6672": [-4.2, 0.58], "6675": [-3.6, 0.67], "6676": [-4.9, 0.85], "6695": [-8.9, 0.73], "6696": [-2.5, 1.8], "6697": [-3.2, 1.68], "8010": [1.6, 0.39], "8020": [1.8, 1.06] }, "27": { "2065": [6.3, 0.54], "2501": [-2.7, 0.26], "2502": [-3.4, 0.1], "2503": [2, 0.08], "2504": [-1.3, 0.12], "2510": [-2.7, 0.37], "2517": [-2.5, 1.29], "2522": [2.7, 1.12], "2524": [6, 0.57], "2525": [2.1, 0.47], "2526": [0.4, 0.62], "3003": [1.3, 0.1], "3004": [-0.8, 0.32], "3031": [-1.8, 0.8], "3036": [-8.5, 1.31], "3039": [-2.4, 0.93], "3046": [1.4, 1.9], "3050": [2.3, 0.56], "3053": [-2, 1.61], "3065": [-1.6, 0.1], "3068": [-4.3, 0.27], "3073": [-0.2, 1.58], "3075": [-7, 0.09], "3083": [-1.1, 0.04], "3084": [-4.2, 0.04], "3087": [-2.7, 0.74], "3089": [0.1, 0.08], "3091": [-1.8, 2], "3100": [-0.4, 0.75], "3102": [-1.3, 0.57], "3109": [5, 0.64], "3110": [-3.2, 0.22], "3115": [-2.2, 0.55], "3116": [0.4, 0.02], "3118": [1, 0.41], "3119": [-0.3, 0.05], "3135": [-1.4, 0.15], "3137": [-0.5, 0.44], "3139": [-1, 1.36], "3142": [-0.5, 2.14], "3143": [-2, 0.07], "3146": [0.7, 0.59], "3152": [0.4, 0.29], "3153": [-5.2, 0.31], "3157": [-1.2, 0.17], "3161": [-2.2, 1.24], "3165": [-5, 0.1], "3181": [2.8, 1.27], "3190": [-2.5, 1.65], "3302": [-3.4, 1.42], "3430": [0.6, 0.39], "3742": [-1.6, 0.05], "3748": [-2.2, 0.83], "4005": [3, 0.58], "4011": [0.1, 1.13], "4401": [-1.5, 0.05], "4628": [-2.5, 1.26], "4629": [2.3, 0.2], "4633": [1, 0.04], "4645": [0.9, 0.08], "4646": [1.4, 0.33], "6333": [-1.4, 0.96], "6620": [-2.7, 2.08], "6653": [1, 0.02], "6655": [-1.2, 0.52], "6657": [0.1, 0.03], "6662": [-2.5, 1], "6664": [-4, 0.21], "6665": [-3.2, 0.05], "6676": [-1.8, 0.83], "6695": [-10.3, 0.49], "6696": [3.6, 2.61], "6697": [-1.7, 2.5], "8010": [2.5, 0.1], "8020": [-0.6, 0.22] }, "28": { "2501": [-1.8, 1.88], "2502": [-2.1, 1.59], "2503": [-0, 0.47], "2504": [0.6, 1.5], "2510": [-1, 0.89], "2517": [1, 2.78], "2522": [1, 1.92], "3003": [2.8, 0.4], "3004": [2.2, 0.54], "3031": [4.4, 0.58], "3036": [-3.3, 2], "3065": [-0.8, 1.5], "3075": [-2.4, 2.04], "3083": [-2.9, 1.02], "3084": [-4.5, 0.69], "3087": [1.3, 2.6], "3089": [2.3, 0.07], "3100": [1.6, 0.07], "3102": [4.9, 0.25], "3115": [-0.1, 0.71], "3116": [-2.6, 0.8], "3118": [-1.2, 0.13], "3119": [-1.5, 1.86], "3135": [2.8, 0.09], "3137": [2.9, 0.45], "3143": [1.5, 1.29], "3146": [2.8, 0.48], "3152": [0.1, 0.19], "3157": [1.8, 0.21], "3161": [0.6, 1.38], "3165": [-2.9, 0.34], "3430": [6.9, 0.45], "4401": [0.9, 2.53], "4628": [0.2, 2.27], "4629": [3.7, 0.92], "4633": [-1, 0.47], "4645": [0.6, 0.06], "4646": [-0.1, 0.08], "6333": [-0, 1.82], "6653": [-0.8, 0.29], "6655": [-2.1, 0.12], "6657": [-0.4, 0.67], "6665": [-2.3, 1.52], "6676": [-4.3, 1.28], "6695": [-6.3, 1.24], "6696": [0.9, 0.75], "6697": [-0.2, 1.72], "8010": [-1.3, 1.52], "8020": [1.7, 2.24] }, "29": { "2065": [-0.7, 2.36], "2501": [-1.9, 1.19], "2502": [-2.1, 2.6], "2503": [-3.4, 0.09], "2504": [4.3, 0.29], "2510": [-1.1, 0.21], "2512": [1.8, 0.03], "2517": [8.6, 0.29], "2522": [-1.9, 1.59], "2523": [5.8, 0.15], "2525": [-1.6, 2.52], "3003": [-0.5, 0.2], "3004": [-0.5, 0.36], "3031": [2.5, 0.03], "3032": [0.7, 0.04], "3033": [1.3, 0.06], "3036": [3.6, 0.03], "3039": [-1.2, 2.02], "3046": [2.6, 0.17], "3053": [2.3, 2.09], "3065": [1.7, 0.58], "3071": [0.6, 1.17], "3072": [5.9, 0.07], "3073": [5.6, 0.17], "3074": [3.7, 0.72], "3075": [-2.5, 1.21], "3078": [1.6, 1.59], "3083": [-4, 0.81], "3084": [-3.8, 0.56], "3085": [1.5, 0.03], "3087": [0.8, 0.1], "3089": [-2.5, 0.06], "3091": [2.5, 0.15], "3094": [-1.6, 0.27], "3095": [2.8, 0.51], "3100": [-0.3, 0.38], "3102": [2.3, 0.26], "3110": [-2.9, 1.65], "3115": [-2.9, 0.06], "3116": [-4.3, 0.24], "3118": [-3.7, 0.4], "3119": [-1.6, 2.23], "3124": [0.4, 0.14], "3135": [-2.1, 0.12], "3137": [-2.1, 0.21], "3139": [5.3, 0.22], "3142": [8.9, 0.7], "3143": [2.7, 0.22], "3146": [0.2, 0.3], "3152": [-0.1, 1.81], "3153": [3.2, 0.03], "3156": [6.3, 0.39], "3157": [-1.3, 0.17], "3161": [0.3, 1.16], "3165": [-4.4, 0.22], "3179": [5.6, 1.49], "3181": [2.7, 1.75], "3302": [3.5, 0.15], "3430": [-0.6, 0.28], "3508": [0.5, 0.82], "3742": [-1.6, 1.51], "3748": [0.8, 0.46], "3814": [8.5, 0.23], "4005": [-6.3, 0.46], "4011": [1.4, 1.32], "4401": [1.6, 0.98], "4628": [-2.8, 0.21], "4629": [-1.1, 0.36], "4633": [-2.6, 0.16], "4645": [-3.3, 0.06], "4646": [-1.6, 0.18], "6333": [8.8, 0.3], "6609": [-4.9, 0.48], "6653": [-3.4, 0.09], "6655": [-2.1, 0.23], "6657": [-1.2, 0.62], "6665": [-0, 0.33], "6672": [2.5, 0.08], "6673": [1.6, 0.44], "6675": [-1.1, 0.53], "6676": [1.1, 0.03], "6694": [6.5, 0.44], "6695": [-2.8, 0.15], "6696": [10.6, 0.17], "6697": [4.7, 0.25], "6698": [-1.8, 1.14], "6699": [7.5, 0.64], "8010": [-3, 0.34] }, "3": { "2065": [3.5, 1.33], "2501": [1.4, 0.16], "2502": [0.4, 0.04], "2503": [1.2, 0.13], "2504": [0.4, 0.07], "2510": [-0.9, 0.32], "2517": [1.4, 1.16], "2522": [0.6, 1.25], "2524": [7, 0.62], "2525": [2, 0.47], "2526": [2.9, 1.27], "3003": [2.2, 0.19], "3004": [1.5, 0.4], "3031": [1.5, 0.6], "3036": [-6.5, 1.47], "3039": [-1.5, 1.12], "3050": [2.1, 0.77], "3053": [1, 1.49], "3065": [1.5, 0.09], "3068": [-0.4, 0.17], "3075": [-2.1, 0.05], "3083": [1, 0.04], "3084": [0.1, 0.03], "3087": [-2.1, 1.03], "3089": [0.8, 0.07], "3091": [-0.7, 2.33], "3100": [0, 0.18], "3102": [0.4, 0.31], "3107": [1.4, 2.59], "3109": [6.7, 0.26], "3110": [-2.1, 0.14], "3115": [0.5, 0.4], "3116": [-1, 0.24], "3118": [-2.2, 0.32], "3119": [-0.5, 0.07], "3135": [0.9, 0.11], "3137": [0.2, 0.22], "3143": [0.9, 0.06], "3146": [2.5, 0.56], "3152": [-1.8, 0.18], "3153": [-7.9, 1.32], "3157": [-0.5, 0.13], "3161": [2.1, 0.86], "3165": [-3.5, 0.22], "3181": [1.7, 2.16], "3190": [5.6, 0.74], "3222": [1.2, 2.46], "3430": [2.9, 0.41], "3742": [-2.6, 0.72], "3748": [-1.5, 0.82], "4005": [2.3, 0.12], "4401": [3.3, 0.15], "4628": [-1.2, 0.56], "4629": [0.9, 0.36], "4633": [2.5, 0.06], "4645": [-0.2, 0.06], "4646": [-0.3, 0.1], "6333": [-0.5, 1.11], "6653": [0.5, 0.08], "6655": [-0.8, 0.11], "6657": [0, 0.1], "6662": [-1.2, 0.53], "6664": [-0.6, 0.05], "6665": [-0, 0.06], "6676": [-4.5, 1.4], "6695": [-8.1, 0.89], "6696": [-0.7, 2.04], "6697": [-1.6, 2.24], "8010": [2.2, 0.3], "8020": [4.5, 0.21] }, "30": { "2501": [-3.6, 0.86], "2502": [-6.3, 1.41], "2503": [1.1, 0.02], "2504": [-4, 1.77], "2510": [-5.3, 0.26], "2512": [-5.7, 0.31], "2517": [-8.7, 0.72], "2522": [1.3, 0.27], "2526": [0, 0.98], "3003": [-1.3, 0.05], "3004": [-0.7, 0.13], "3031": [2.4, 0.17], "3036": [-6, 0.9], "3046": [-4.4, 0.58], "3050": [-4.5, 2.09], "3065": [-2.3, 0.83], "3072": [-1.2, 1.95], "3073": [-5.9, 0.38], "3075": [-5.5, 1.95], "3083": [-6.9, 0.96], "3084": [-7.3, 0.58], "3085": [-8.1, 1.96], "3087": [-5.6, 0.47], "3089": [-1, 0.02], "3091": [-6.7, 0.99], "3100": [-3.6, 0.06], "3102": [0.3, 0.22], "3109": [1.1, 1.97], "3110": [-1.4, 1.63], "3115": [-3.4, 0.05], "3116": [1.3, 0.07], "3118": [-0.9, 0.02], "3119": [-2.2, 0.51], "3124": [-5.9, 1.6], "3135": [0.5, 0.03], "3137": [-2.6, 0.04], "3143": [0.1, 1.17], "3146": [-0.1, 0.43], "3152": [-1.6, 1.33], "3153": [-6.1, 0.69], "3157": [-2.4, 0.09], "3161": [-1.1, 0.62], "3165": [-3.1, 0.06], "3179": [-2.6, 2.4], "3302": [-3.9, 2.58], "3430": [2.1, 0.18], "4005": [-6.3, 0.39], "4401": [-3.2, 2.61], "4628": [-2, 0.04], "4629": [-4.8, 0.15], "4633": [-2.9, 0.29], "4645": [-0.2, 0.02], "4646": [0.9, 0.04], "6333": [-5.7, 1.97], "6653": [1.5, 0.02], "6655": [-0.8, 0.07], "6657": [0.1, 0.2], "6664": [-4.4, 2.62], "6665": [-3.7, 0.98], "6675": [-2.8, 2.67], "6676": [-2.2, 0.42], "6694": [-3.6, 2.31], "6695": [-8.9, 0.29], "6696": [-2.2, 0.05], "6697": [-4.2, 0.58], "6699": [-3, 2.4], "8010": [-0.1, 0.2], "8020": [1.7, 1.43] }, "31": { "2065": [0.6, 1.36], "2501": [0.9, 0.09], "2502": [0.8, 0.03], "2503": [-2, 0.16], "2504": [-2, 0.05], "2510": [-1.9, 0.26], "2512": [-2.7, 1.73], "2517": [1.1, 0.53], "2522": [-1.1, 1.38], "2524": [5.2, 0.66], "2525": [2.2, 0.34], "2526": [0.2, 1.68], "3003": [-1.6, 0.16], "3004": [-2, 0.44], "3031": [-1.5, 0.66], "3033": [-3.2, 2.43], "3036": [-6.4, 1.67], "3039": [-0.7, 0.54], "3046": [-2.3, 1.62], "3050": [0.4, 0.55], "3053": [0.4, 0.79], "3065": [-0.5, 0.05], "3068": [2, 0.16], "3073": [-0.7, 0.63], "3075": [-1.2, 0.04], "3078": [-3.3, 1.4], "3083": [0.8, 0.02], "3084": [0.8, 0.02], "3087": [-3.8, 0.82], "3089": [-3, 0.06], "3091": [-2.2, 0.86], "3100": [-2.8, 0.28], "3102": [-3.1, 0.26], "3109": [5.3, 0.39], "3110": [-2.9, 0.11], "3115": [-3.6, 0.26], "3116": [-3.3, 0.24], "3118": [-3.5, 0.11], "3119": [-0.2, 0.07], "3124": [-3.4, 1.72], "3135": [-3.8, 0.12], "3137": [-3.7, 0.18], "3143": [0.1, 0.05], "3146": [-2.5, 0.71], "3152": [-4.7, 0.15], "3153": [-8.3, 0.74], "3157": [-4.5, 0.18], "3161": [-2.8, 1.2], "3165": [-6.4, 0.26], "3181": [3.9, 1.71], "3190": [-2.8, 1.07], "3302": [-2.5, 2.24], "3430": [0, 0.46], "3742": [0.8, 0.29], "3748": [0.4, 0.17], "4005": [-2.1, 0.21], "4401": [-0.5, 0.1], "4628": [-3.8, 0.21], "4629": [-3.1, 0.22], "4633": [1.2, 0.06], "4645": [-3.7, 0.06], "4646": [-2.9, 0.09], "6333": [-3.9, 1.1], "6609": [-5.1, 2.06], "6610": [-1.4, 2.06], "6653": [-2.3, 0.16], "6655": [-2.6, 0.06], "6657": [-2.8, 0.12], "6662": [-0, 0.36], "6664": [1.2, 0.09], "6665": [-1.1, 0.04], "6675": [-3.7, 2.7], "6676": [-3.4, 1.45], "6695": [-10.6, 0.99], "6696": [0.6, 0.55], "6697": [-3.9, 2.18], "8010": [-3, 0.59], "8020": [0.4, 0.27] }, "32": { "2065": [2.1, 2.81], "2501": [1.1, 0.25], "2502": [2.2, 0.05], "2503": [-0.8, 0.19], "2504": [0.8, 0.08], "2510": [-0.3, 0.54], "2512": [-2.3, 2.56], "2517": [-2.6, 1.7], "2522": [0.4, 0.86], "2524": [5.4, 0.93], "2525": [2.6, 0.52], "2526": [1.7, 1.22], "3003": [1, 0.2], "3004": [-0.6, 0.53], "3031": [-1.7, 0.76], "3036": [-5.8, 1.44], "3039": [0.4, 1.29], "3050": [6.6, 0.3], "3053": [0.8, 2.18], "3065": [1.3, 0.11], "3068": [0.8, 0.06], "3073": [-0.8, 1.43], "3075": [0.7, 0.06], "3083": [2, 0.04], "3084": [1.1, 0.03], "3087": [-2.3, 1.74], "3089": [-1.8, 0.07], "3091": [-1.2, 2.67], "3100": [-2.2, 0.46], "3102": [0.3, 0.32], "3109": [8.2, 0.4], "3110": [1, 0.2], "3115": [-3.6, 0.42], "3116": [0.2, 0.15], "3118": [-2.2, 0.06], "3119": [1.4, 0.07], "3135": [-1.4, 0.13], "3137": [-1.1, 0.2], "3143": [2.7, 0.1], "3146": [-0.9, 0.77], "3152": [-1.4, 0.38], "3153": [-1.4, 0.9], "3157": [-1.2, 0.16], "3161": [-0.7, 1.86], "3165": [-3.5, 0.24], "3181": [3.2, 2.85], "3190": [3.3, 0.89], "3430": [1.1, 0.51], "3742": [-2.3, 0.7], "3748": [2.5, 1.03], "4005": [-0.4, 0.16], "4401": [1.7, 0.17], "4628": [-2.7, 0.59], "4629": [-0.4, 0.49], "4633": [2.9, 0.1], "4645": [-2.5, 0.07], "4646": [-2.7, 0.09], "6333": [-1.5, 1.46], "6653": [0.8, 0.07], "6655": [-2.7, 0.2], "6657": [0, 0.18], "6662": [1.3, 0.71], "6664": [1.9, 0.08], "6665": [1.1, 0.07], "6676": [-3.3, 1.28], "6695": [-6.4, 1], "6696": [-1.8, 0.44], "6697": [-1.9, 1.89], "8010": [1.3, 0.29], "8020": [2, 0.08] }, "33": { "2065": [-0.7, 1.79], "2501": [0.3, 0.34], "2502": [2.1, 0.07], "2503": [-5.1, 1.49], "2504": [1.8, 0.1], "2510": [-1.2, 1.48], "2517": [0.6, 2.12], "2524": [4.5, 1.5], "2525": [4.7, 0.37], "3003": [-4.3, 2.12], "3031": [-3.1, 2.09], "3036": [-6.3, 1.38], "3039": [-1.3, 1.84], "3046": [0.6, 2.51], "3050": [4.4, 0.91], "3053": [-1.4, 2.7], "3065": [1.3, 0.14], "3068": [1.3, 0.14], "3075": [2.7, 0.05], "3083": [1.6, 0.06], "3084": [-0.1, 0.05], "3087": [-2.2, 2.27], "3089": [-7.5, 0.48], "3091": [-1.4, 1.22], "3100": [-4, 1.45], "3102": [-1.5, 1.91], "3109": [6.7, 0.6], "3110": [2, 0.22], "3115": [-1.9, 1.57], "3116": [-2.8, 1.84], "3118": [-10.3, 0.49], "3119": [0.5, 0.46], "3124": [-2, 2.12], "3135": [-5.3, 0.78], "3137": [-2.9, 1.74], "3142": [-3.5, 2.38], "3143": [4.9, 0.11], "3146": [-0.9, 1.49], "3152": [-7.8, 1.69], "3153": [-4.6, 0.85], "3157": [-4.8, 1.21], "3165": [-3.1, 2.06], "3181": [4.3, 2.62], "3190": [0.1, 1.51], "3302": [-1, 1.81], "3430": [-3.1, 2.27], "3742": [2.8, 0.53], "3748": [-0.1, 0.89], "4005": [-7.3, 1.37], "4401": [3.7, 0.17], "4628": [-1.7, 2.37], "4629": [-2.7, 1.89], "4633": [0, 0.45], "4645": [-9.5, 0.4], "4646": [-9.3, 0.58], "6333": [0.1, 1.87], "6653": [-5.2, 0.65], "6655": [-10.6, 0.66], "6657": [-3.5, 1.61], "6662": [2.3, 0.72], "6664": [1.8, 0.13], "6665": [2.1, 0.07], "6672": [-2, 2.73], "6676": [-5.3, 2.04], "6695": [-5, 1.87], "8010": [-0.6, 2.55], "8020": [4.1, 0.41] }, "34": { "2065": [-0.5, 1.66], "2501": [-0.9, 0.89], "2502": [-2.6, 1.05], "2503": [-0.8, 0.07], "2504": [1.2, 0.34], "2510": [-2.6, 0.63], "2522": [-0.4, 0.88], "2524": [2.1, 1.44], "2525": [-3.3, 2.7], "2526": [-1.8, 0.73], "3003": [-0.5, 0.04], "3004": [0.1, 0.24], "3031": [-4, 0.82], "3046": [-4.9, 1.74], "3065": [0.8, 0.53], "3075": [-0.8, 0.92], "3083": [1.5, 0.23], "3084": [-1.3, 0.35], "3085": [-5.4, 2.69], "3087": [-3.1, 1.05], "3089": [-1.9, 0.06], "3091": [-3.1, 2.63], "3100": [-5.5, 0.39], "3102": [-0.6, 0.32], "3109": [4.1, 2.02], "3110": [-0.3, 0.49], "3115": [-6.3, 0.32], "3116": [-2.6, 0.06], "3118": [-0.5, 0.06], "3119": [0.2, 0.23], "3124": [-3, 2.74], "3135": [-2.8, 0.11], "3137": [-2.5, 0.23], "3143": [1.8, 0.36], "3146": [-1.7, 0.97], "3152": [0.5, 1.13], "3153": [-3.4, 0.92], "3157": [-2.5, 0.1], "3161": [-1.5, 1.01], "3165": [-3.4, 0.09], "3430": [0.2, 0.51], "3742": [-1.2, 1.13], "4005": [-2.8, 0.19], "4011": [-0.8, 2.2], "4401": [0.9, 0.73], "4628": [-7.2, 0.39], "4629": [-3.2, 0.38], "4633": [-0.6, 0.27], "4645": [-2.2, 0.07], "4646": [-1.3, 0.37], "6333": [-2.7, 2.8], "6653": [-0.4, 0.04], "6655": [-2.5, 0.19], "6657": [0.4, 0.04], "6662": [-2, 2.54], "6664": [-2.5, 1.45], "6665": [-0.8, 0.46], "6676": [-5.2, 1.25], "6695": [-8.1, 0.81], "6697": [-0.2, 2.84], "8010": [-0.1, 0.15], "8020": [1.7, 0.89] }, "35": { "2065": [5.8, 2.21], "2501": [-6.2, 0.48], "2502": [-5.7, 0.54], "2503": [6.7, 0.03], "2504": [-0.7, 0.55], "2510": [0.2, 0.34], "2512": [-3.2, 0.24], "2517": [0.5, 0.11], "2522": [1.1, 1.63], "2523": [0.6, 0.63], "2524": [5.4, 2.58], "2525": [-1.3, 2.6], "2526": [2.3, 1.89], "3003": [3.8, 0.13], "3004": [-0.6, 0.17], "3031": [-4.7, 0.03], "3032": [-4.6, 0.17], "3033": [-5.5, 0.11], "3036": [-3.2, 0.03], "3039": [-4.5, 1.02], "3046": [-2.2, 0.13], "3053": [-5.4, 1.28], "3065": [-5.7, 0.78], "3068": [-5.1, 1.15], "3071": [-8.9, 1.14], "3072": [-2.2, 0.17], "3073": [-3.1, 0.76], "3074": [-4.8, 0.39], "3075": [-6.6, 1.06], "3078": [-1.7, 0.38], "3083": [-3.3, 0.34], "3084": [-7.4, 0.27], "3087": [-2, 0.3], "3089": [2.8, 0.03], "3091": [-4.2, 0.77], "3094": [-2.2, 0.34], "3095": [-1.5, 0.14], "3100": [5.3, 0.12], "3102": [3.8, 0.26], "3109": [7.6, 1.9], "3110": [-5.3, 1.72], "3115": [5.7, 0.12], "3116": [1.6, 0.15], "3118": [3.7, 0.05], "3119": [-0.4, 0.75], "3124": [-5.4, 1.39], "3135": [2.1, 0.06], "3137": [2.1, 0.08], "3139": [-2.5, 0.57], "3142": [-1.4, 0.07], "3143": [-4.3, 0.62], "3146": [-0.4, 0.32], "3152": [0.3, 1.23], "3153": [-5, 0.19], "3156": [-1.6, 0.38], "3157": [0.7, 0.17], "3161": [-0.7, 0.4], "3165": [-0.7, 0.07], "3179": [-1.8, 0.15], "3181": [2.1, 1.49], "3302": [-4.2, 1.2], "3430": [2.5, 0.25], "3508": [-2.1, 0.07], "3742": [0.2, 1.48], "3748": [-6.9, 0.55], "3814": [-1.7, 0.11], "4004": [-1.2, 0.37], "4005": [6.9, 0.08], "4401": [-2.8, 1.28], "4628": [2.2, 0.18], "4629": [2.2, 0.21], "4633": [1.2, 0.32], "4645": [2.3, 0.03], "4646": [1.2, 0.09], "6333": [-1, 0.22], "6609": [-11.5, 0.41], "6610": [-8.2, 0.62], "6631": [-3.6, 1.63], "6653": [5.3, 0.03], "6655": [2.4, 0.06], "6657": [3.7, 0.43], "6662": [-2, 2.14], "6664": [-4.8, 1.04], "6665": [-8.3, 0.79], "6672": [-5.4, 0.54], "6673": [-2.2, 0.24], "6675": [-4.8, 0.29], "6676": [-5.7, 0.02], "6692": [-5.9, 0.54], "6694": [-4.4, 0.16], "6695": [-7.1, 0.08], "6696": [-3.7, 0.15], "6697": [-5.6, 0.03], "6698": [-3.7, 0.13], "6699": [-4.7, 0.03], "8010": [2.9, 0.15], "8020": [-1.7, 2.14] }, "350": { "2065": [-1, 0.1], "2501": [-6.9, 1.46], "2502": [-8, 0.29], "2503": [-6.2, 0.28], "2504": [-4.5, 0.27], "2510": [-8.5, 0.73], "2512": [-4.4, 2.76], "2522": [-4.1, 1.14], "2524": [-1.7, 0.32], "2525": [-10, 0.62], "2526": [0.8, 0.03], "3003": [-3.8, 0.14], "3004": [-3.2, 0.43], "3031": [-10.7, 1.13], "3036": [-11.3, 2.3], "3039": [-8.8, 0.76], "3046": [-9, 1.76], "3050": [-2.9, 0.45], "3065": [-7.4, 0.13], "3068": [-9, 1.02], "3075": [-3.7, 0.33], "3083": [-7.2, 0.11], "3084": [-12.7, 0.27], "3085": [-17.2, 1.58], "3087": [-9.8, 0.64], "3089": [-3.8, 0.09], "3091": [-10, 2.36], "3100": [-2.8, 0.37], "3102": [-4.7, 1.1], "3107": [-1.7, 0.05], "3109": [1.7, 0.08], "3110": [-2.5, 0.22], "3115": [-3, 0.33], "3116": [-8.4, 0.36], "3118": [-4.6, 0.23], "3119": [-7.9, 0.29], "3124": [-14.3, 1.93], "3135": [-5.8, 0.21], "3137": [-6.7, 0.23], "3143": [-3.1, 0.3], "3146": [-4.4, 1.67], "3153": [-15, 1.06], "3157": [-12.4, 0.91], "3161": [-3.8, 2.54], "3165": [-5.9, 0.11], "3190": [-2.4, 0.14], "3222": [-0.9, 0.05], "3302": [-10.2, 2.44], "3430": [-2.3, 0.24], "3504": [0.8, 0.03], "3742": [-8.1, 2.22], "4005": [-6, 0.22], "4011": [2.9, 0.16], "4401": [-6.6, 0.65], "4628": [-7.3, 0.14], "4629": [-4.3, 1.19], "4633": [-6.1, 0.79], "4645": [-7.7, 0.1], "4646": [-6.7, 0.39], "6616": [3.6, 0.05], "6617": [0.8, 0.03], "6620": [1.7, 0.14], "6621": [2, 0.04], "6653": [-7.9, 0.23], "6655": [-5.5, 0.08], "6657": [-7, 0.42], "6664": [-9.4, 0.78], "6665": [-3.4, 0.15], "6672": [-14.6, 1.98], "6676": [-12.3, 1.2], "6695": [-10.3, 0.75], "6696": [-2.5, 1.5], "6697": [-7.5, 2.14], "8010": [-6.9, 0.81], "8020": [-5.6, 0.34] }, "36": { "2501": [0.9, 0.04], "2502": [1, 0.03], "2503": [-9.1, 0.93], "2504": [-0.8, 0.08], "2510": [-5.5, 0.7], "2512": [-2.6, 1.57], "2517": [2.2, 0.14], "2524": [3.4, 0.85], "2525": [9.4, 0.2], "3031": [-9.7, 0.44], "3032": [-7.9, 1.95], "3033": [-3, 0.51], "3036": [-9.5, 0.29], "3039": [1, 0.39], "3046": [-4, 1.12], "3050": [3.7, 0.62], "3053": [0.2, 0.49], "3065": [1.4, 0.03], "3068": [-2.2, 0.16], "3071": [-5.8, 1.78], "3072": [-8.2, 1.74], "3073": [0.4, 0.53], "3074": [-7.1, 0.87], "3075": [-2.6, 0.04], "3078": [-7.5, 1.5], "3083": [1, 0.02], "3084": [0.5, 0.02], "3087": [-6.4, 1.22], "3089": [-12.8, 0.42], "3091": [-4.2, 1.51], "3100": [-8.5, 1.32], "3102": [-3.9, 2.36], "3107": [2.2, 2.25], "3109": [4.2, 0.38], "3110": [-6.4, 0.28], "3115": [-7.4, 2.09], "3116": [-5.7, 1.12], "3118": [-5.8, 1.79], "3119": [-2.5, 1.23], "3124": [-3.6, 2.27], "3135": [-6.4, 0.21], "3137": [-6, 0.68], "3142": [-7.5, 2.17], "3143": [-0.5, 0.05], "3146": [-5.1, 2.29], "3152": [-8.1, 1.55], "3153": [-12.5, 0.59], "3157": [-12.2, 1.26], "3161": [-10.7, 0.37], "3165": [-7.2, 1.08], "3181": [0.7, 1.24], "3190": [-5.6, 1.49], "3222": [4.8, 2.04], "3302": [-3.4, 2.6], "3430": [-6.2, 1.29], "3508": [-4.9, 2.23], "3742": [-1.4, 0.45], "3748": [-0.5, 0.08], "4011": [6.7, 1.76], "4401": [1.4, 0.14], "4628": [-9.4, 0.68], "4629": [-7.6, 1.21], "4633": [-3.4, 0.37], "4645": [-12, 0.19], "4646": [-12.2, 0.37], "6333": [-5.6, 0.57], "6609": [-12.6, 1.03], "6610": [-4.2, 0.72], "6621": [6.1, 1.88], "6631": [-2.1, 2.14], "6653": [-9.5, 0.25], "6655": [-11.3, 0.67], "6657": [-5, 2.52], "6662": [-2.3, 0.55], "6664": [-0.2, 0.1], "6665": [-1.3, 0.06], "6672": [-5.9, 2.61], "6676": [-12.7, 0.61], "6694": [-6.6, 1.86], "6695": [-12.9, 0.78], "6696": [1.3, 0.81], "6697": [-12.5, 1.06], "6698": [-11, 1.27], "6699": [-10, 0.99], "8010": [-2.6, 1.52], "8020": [5, 0.29] }, "360": { "2501": [-2.5, 0.86], "2502": [-6.3, 1.54], "2504": [1.9, 0.21], "2512": [1.3, 0.37], "2517": [4.1, 0.11], "2523": [1.9, 0.76], "2525": [-2, 2.77], "3004": [0.6, 1.18], "3031": [1.1, 0.03], "3032": [0.5, 0.23], "3033": [0.7, 0.08], "3036": [1.9, 0.04], "3039": [-2.1, 1.14], "3046": [2.4, 0.23], "3053": [1.3, 0.77], "3065": [1.9, 0.18], "3071": [-1.8, 1.02], "3072": [2.5, 0.05], "3073": [2.1, 1], "3074": [2.4, 0.6], "3075": [-3.3, 0.87], "3078": [0.8, 1.64], "3083": [-7.2, 0.89], "3084": [-5.8, 0.52], "3085": [-5.5, 0.9], "3087": [-4.3, 1.25], "3091": [0.4, 0.72], "3094": [-3.6, 0.87], "3095": [3.6, 0.64], "3110": [-4.9, 1.47], "3124": [-7.3, 1.9], "3139": [2.6, 0.14], "3142": [8.1, 0.76], "3143": [1, 0.16], "3153": [-3.3, 0.19], "3156": [3.9, 0.17], "3157": [-7.7, 0.98], "3161": [2.3, 0.88], "3179": [1.1, 2.49], "3302": [-1.6, 1.72], "3430": [3, 2.71], "3508": [3.4, 0.59], "3742": [-3.1, 1.96], "3748": [-4.9, 1.08], "3814": [2.4, 0.29], "4401": [2.1, 0.65], "4645": [-4.5, 2.09], "6333": [3.5, 0.06], "6609": [-7.1, 0.43], "6610": [-5, 2.12], "6665": [-1.3, 0.26], "6672": [-2.6, 0.66], "6673": [0.2, 0.05], "6675": [-2.8, 0.68], "6676": [0.3, 0.03], "6692": [-2.6, 1.4], "6694": [3.9, 0.57], "6695": [-3.1, 0.15], "6696": [-2, 2.13], "6697": [0.4, 0.06], "6698": [-1.1, 1.14], "6699": [3, 0.56] }, "37": { "2065": [-1, 0.18], "2501": [-7.2, 1.01], "2502": [-6.6, 0.33], "2503": [-5.6, 0.18], "2504": [-1.4, 0.14], "2510": [-4.9, 0.33], "2512": [-5.8, 2.48], "2522": [-3.9, 0.71], "2524": [-2.5, 0.49], "2525": [-5.4, 1.04], "2526": [1.1, 0.03], "3003": [-1.3, 0.05], "3004": [-1.2, 0.24], "3031": [-8.4, 0.75], "3032": [-9.2, 2.62], "3036": [-11.3, 1.95], "3039": [-2.6, 1.4], "3046": [-5.8, 1.7], "3050": [-2.7, 0.6], "3065": [-3.7, 0.13], "3068": [-8.2, 1.76], "3075": [-1.9, 0.17], "3083": [-8.9, 0.19], "3084": [-11, 0.24], "3085": [-7.1, 0.51], "3087": [-5.7, 0.38], "3089": [-3.1, 0.07], "3091": [-3.5, 1.84], "3094": [-6, 1.2], "3100": [-4.2, 0.06], "3102": [-4.3, 0.35], "3107": [-0.4, 0.05], "3109": [1.1, 0.22], "3110": [-1.1, 0.14], "3115": [-1.6, 0.22], "3116": [-8.4, 0.23], "3118": [-5.6, 0.2], "3119": [-3.8, 0.21], "3124": [-10.1, 1.13], "3135": [-4.2, 0.15], "3137": [-3.2, 0.22], "3143": [-0.7, 0.13], "3146": [-4.7, 1.06], "3152": [-5.1, 1.37], "3153": [-13.7, 0.81], "3157": [-5.5, 0.2], "3161": [-3.9, 1.15], "3165": [-6.7, 0.11], "3190": [0.1, 0.15], "3222": [1, 0.1], "3302": [-8, 1.71], "3430": [1.4, 0.17], "3504": [1.5, 0.03], "3508": [-5.8, 1.84], "3742": [-5, 0.63], "4005": [-5.1, 0.2], "4011": [4.5, 0.07], "4401": [-1.6, 0.21], "4628": [-6.5, 0.53], "4629": [-3.5, 0.37], "4633": [-6.9, 0.52], "4645": [-6.2, 0.07], "4646": [-6.8, 0.14], "6616": [3.9, 0.04], "6617": [1, 0.03], "6620": [0.7, 0.07], "6621": [2.5, 0.03], "6653": [-8.3, 0.17], "6655": [-5.3, 0.06], "6657": [-1.1, 0.15], "6662": [-4.7, 0.61], "6664": [-5.7, 1.02], "6665": [-1.1, 0.09], "6672": [-9.5, 2.1], "6675": [-9, 1.09], "6676": [-10.7, 1.16], "6695": [-13.7, 0.71], "6696": [-4.6, 1.59], "6697": [-3.7, 2.8], "8010": [-6.2, 0.78], "8020": [-2.7, 0.48] }, "38": { "2501": [1.2, 0.34], "2502": [-6.8, 0.43], "2503": [1, 0.35], "2504": [1.8, 0.39], "2510": [-1.6, 0.28], "2517": [0.1, 1.13], "2522": [1.3, 0.29], "2526": [5.2, 0.51], "3003": [0.8, 0.03], "3004": [2.7, 0.07], "3031": [0.7, 0.41], "3036": [-8.8, 1.69], "3039": [-1.1, 2.8], "3065": [1.7, 0.41], "3068": [-7.5, 1.05], "3072": [-1.3, 2.71], "3075": [-8.2, 0.58], "3083": [-4.8, 0.24], "3084": [-8.1, 0.16], "3087": [-4.6, 1.44], "3089": [0.7, 0.04], "3100": [-1.2, 0.06], "3102": [-1, 0.42], "3110": [1.4, 0.12], "3115": [-4.3, 0.47], "3116": [-6.9, 0.87], "3118": [1, 0.04], "3119": [2.6, 0.09], "3135": [-0.7, 0.07], "3137": [0.1, 0.23], "3139": [-0.4, 2.09], "3143": [-1.8, 0.27], "3146": [0.3, 0.39], "3152": [-4.6, 1.75], "3153": [-9.8, 1.18], "3157": [-2.6, 0.08], "3161": [1.4, 0.81], "3165": [-9.7, 0.21], "3302": [-3.8, 2.51], "3430": [5.2, 0.28], "3508": [-1.6, 1.89], "4005": [-1.2, 2.46], "4401": [1.9, 0.69], "4628": [-4.9, 1.74], "4629": [-1.7, 0.65], "4633": [0.3, 0.13], "4645": [-0.4, 0.05], "4646": [-1.1, 0.3], "6333": [3.4, 0.76], "6653": [-9.8, 0.34], "6655": [0.3, 0.27], "6657": [0.5, 0.03], "6662": [-3.7, 1.05], "6664": [-7.7, 0.79], "6665": [-2.1, 0.35], "6676": [-4.8, 1.2], "6695": [-9.4, 0.7], "6696": [0.2, 2.66], "6697": [-3.7, 1.64], "8010": [-3.2, 0.77], "8020": [2, 0.26] }, "39": { "2501": [0, 0.14], "2502": [-1.7, 0.21], "2503": [-7.5, 0.93], "2504": [-0.9, 0.22], "2510": [-1, 0.33], "2512": [-2.8, 1.21], "2517": [3.3, 0.06], "2522": [-1.9, 2.18], "2523": [-3, 2.81], "2525": [-0.4, 1.46], "3003": [-4.1, 1.4], "3004": [1.5, 0.31], "3031": [-2.5, 0.23], "3032": [-4.2, 0.59], "3033": [-3.2, 0.2], "3036": [-1.7, 0.2], "3039": [-2.6, 0.93], "3046": [-0.9, 0.94], "3050": [-0.6, 2.63], "3053": [-0.6, 0.09], "3065": [-0, 0.11], "3068": [-4.1, 0.62], "3071": [-1.3, 0.3], "3072": [-0.2, 0.4], "3073": [-1.4, 0.43], "3074": [3.8, 0.08], "3075": [-7, 0.24], "3078": [-0.3, 0.06], "3083": [-0.8, 0.16], "3084": [-2.3, 0.07], "3087": [-0.5, 0.74], "3089": [-9, 0.19], "3091": [-0.6, 0.06], "3095": [-1.4, 1.65], "3100": [-8.8, 0.35], "3102": [-3.7, 1], "3109": [2.7, 2], "3110": [-4.5, 0.54], "3115": [-8.6, 0.51], "3118": [-9.8, 0.19], "3119": [-0.2, 0.75], "3124": [-2.9, 0.45], "3135": [-7.3, 0.29], "3137": [-9, 0.52], "3139": [-0.1, 0.39], "3142": [0.8, 1.91], "3143": [-1.7, 0.13], "3146": [-3.9, 0.58], "3152": [-5.5, 1.64], "3153": [1.5, 0.03], "3156": [3.3, 0.25], "3157": [-7.7, 0.47], "3161": [2, 0.14], "3165": [-8.7, 1.12], "3181": [1.7, 0.64], "3302": [2.3, 0.12], "3430": [1.6, 0.58], "3508": [0.2, 0.26], "3742": [-4.2, 1.18], "3748": [1.1, 0.09], "3814": [-0.7, 1.07], "4005": [-5.7, 1.37], "4401": [0.6, 0.31], "4628": [-8, 0.76], "4629": [-6.7, 1.5], "4633": [-2.5, 0.62], "4645": [-10, 0.18], "4646": [-7.9, 0.28], "6333": [2.2, 0.03], "6609": [-12.1, 0.32], "6610": [-0.8, 0.06], "6631": [0.2, 0.53], "6653": [-7.9, 0.81], "6655": [-9.3, 0.41], "6657": [-1.5, 1.26], "6662": [-2, 0.46], "6664": [-3, 0.54], "6665": [-2.3, 0.07], "6672": [1.9, 0.2], "6673": [-1, 0.69], "6675": [-1.8, 0.46], "6676": [-1.7, 0.23], "6692": [-1.2, 0.58], "6694": [-0.2, 0.75], "6695": [-6.2, 0.25], "6696": [-3.6, 0.63], "6697": [1.8, 0.13], "6698": [4, 0.54], "6699": [1.4, 0.63], "8020": [-3.8, 1.09] }, "4": { "2065": [-1.6, 0.72], "2501": [-8, 0.71], "2502": [-11.3, 1.68], "2503": [1.4, 0.04], "2504": [-7, 0.36], "2510": [-5.5, 0.18], "2512": [-8.8, 1.09], "2517": [-7.8, 0.87], "2522": [-3.8, 0.6], "2523": [-12, 0.63], "2524": [-3.4, 2.62], "2525": [-8.1, 2.72], "2526": [-6, 0.68], "3003": [-1.8, 0.05], "3004": [-2.4, 0.1], "3031": [-7.6, 0.11], "3032": [-13.9, 0.27], "3033": [-15.7, 0.35], "3036": [-15.2, 0.24], "3039": [-5.7, 2.63], "3046": [-9.9, 0.36], "3065": [-12.4, 0.69], "3071": [-6.4, 2.82], "3072": [-12.4, 0.35], "3073": [-3.7, 2.66], "3074": [-11.9, 1.32], "3075": [-12.4, 1.28], "3078": [-11.2, 0.92], "3083": [-9.9, 0.44], "3084": [-11.8, 0.42], "3085": [-13.3, 0.15], "3087": [-9.6, 0.07], "3089": [-2.1, 0.02], "3091": [-12.1, 0.27], "3094": [-7.5, 0.04], "3095": [-9.2, 0.78], "3100": [-2.1, 0.02], "3102": [-2.3, 0.1], "3109": [0.6, 2.34], "3110": [-9.6, 0.99], "3115": [-5.1, 0.08], "3116": [-5.1, 0.14], "3118": [-5.4, 0.39], "3119": [-5.9, 0.4], "3124": [-12.5, 0.12], "3135": [-3.5, 0.03], "3137": [-2.9, 0.08], "3139": [-9.3, 0.89], "3142": [-3.8, 2.03], "3143": [-7.2, 0.37], "3146": [-4.9, 0.19], "3152": [-3.6, 0.44], "3153": [-13.1, 0.08], "3156": [-8.8, 1.53], "3157": [-6.2, 0.06], "3161": [-3, 0.33], "3165": [-10.1, 0.08], "3181": [-5.3, 1.05], "3302": [-11.6, 0.15], "3430": [0.3, 0.15], "3508": [-11.8, 0.54], "3742": [-5.4, 1.01], "3748": [-11.6, 1.06], "3814": [-7.5, 1.16], "4005": [-3.8, 0.49], "4011": [-4.5, 1.52], "4401": [-9.8, 0.84], "4628": [-1, 0.08], "4629": [-2.9, 0.18], "4633": [-6.2, 0.33], "4645": [-0.9, 0.02], "4646": [-1.4, 0.03], "6333": [-9.9, 0.83], "6609": [-15.9, 1.37], "6621": [-4.5, 2.55], "6653": [-0.7, 0.04], "6655": [0.7, 0.02], "6657": [-2.5, 0.06], "6662": [-9, 1.52], "6664": [-10, 2.71], "6665": [-11.6, 0.4], "6672": [-13.9, 0.11], "6673": [-9.9, 1.25], "6675": [-12, 0.63], "6676": [-11.7, 0.22], "6694": [-8.7, 1.88], "6695": [-14.7, 0.28], "6696": [-5.5, 2.2], "6697": [-9.6, 0.63], "6698": [-9.4, 1.68], "6699": [-9.3, 1.6], "8010": [-5, 0.33], "8020": [-7.5, 1.89] }, "40": { "2065": [-1.2, 0.2], "2501": [-8.1, 1.74], "2502": [-7.3, 0.61], "2503": [-4.1, 0.14], "2504": [-2.1, 0.24], "2510": [-5.6, 0.61], "2512": [-6.6, 2.74], "2522": [-3.4, 1.07], "2524": [-0.9, 0.38], "2525": [-6.3, 1.31], "2526": [1.2, 0.04], "3003": [-3.3, 0.1], "3004": [-2.3, 0.53], "3031": [-11.8, 1.11], "3032": [-11.3, 1.99], "3033": [-5.2, 2.76], "3036": [-14.2, 1.62], "3039": [-1.6, 2.28], "3046": [-6.8, 1.44], "3050": [-2.9, 0.78], "3065": [-5.3, 0.26], "3068": [-5.6, 2.55], "3075": [-2.7, 0.32], "3083": [-8.2, 0.24], "3084": [-11.3, 0.4], "3085": [-6.9, 0.62], "3087": [-6.2, 0.49], "3089": [-2.9, 0.09], "3091": [-8.7, 1.63], "3094": [-7.7, 2.14], "3100": [-3.1, 0.31], "3102": [-3.2, 0.33], "3107": [-1.2, 0.07], "3109": [2.2, 0.25], "3110": [-1.8, 0.28], "3115": [-4.1, 0.27], "3116": [-8.1, 0.22], "3118": [-4.5, 0.28], "3119": [-6.5, 0.36], "3124": [-11.6, 0.93], "3135": [-6.7, 0.25], "3137": [-5.3, 0.25], "3143": [-2, 0.23], "3146": [-2.4, 1.73], "3152": [-7.3, 1.5], "3153": [-13.4, 0.76], "3157": [-5, 0.25], "3161": [-3.7, 2.01], "3165": [-6.8, 0.12], "3190": [-0.3, 0.18], "3222": [-0.1, 0.16], "3302": [-10.2, 1.6], "3430": [1.9, 0.33], "3504": [1, 0.05], "3742": [-5.2, 0.66], "4005": [-2.3, 0.05], "4011": [3.1, 0.13], "4401": [-2.9, 0.44], "4628": [-5.5, 0.09], "4629": [-4.4, 0.35], "4633": [-6, 0.68], "4645": [-6.2, 0.09], "4646": [-4.5, 0.28], "6616": [4.6, 0.08], "6617": [1.4, 0.04], "6620": [1.1, 0.21], "6621": [2.5, 0.06], "6653": [-5.8, 0.1], "6655": [-4, 0.06], "6657": [-3.7, 0.3], "6662": [-5.6, 1.7], "6664": [-8.5, 1.54], "6665": [-0.6, 0.17], "6672": [-14.2, 1.34], "6675": [-7.1, 2.21], "6676": [-10, 1.31], "6695": [-12.5, 1.12], "6696": [-1.5, 2.04], "8010": [-7.1, 0.81], "8020": [-4, 0.83] }, "41": { "2501": [-4.8, 0.65], "2502": [-7.3, 1.45], "2503": [-5.7, 0.07], "2504": [-0.2, 0.39], "2510": [-4.9, 0.26], "2512": [-1.8, 0.09], "2517": [3.9, 0.06], "2522": [-4.5, 0.96], "2523": [1.5, 0.51], "3003": [-6.2, 0.17], "3004": [-0.4, 0.18], "3031": [1.5, 0.02], "3032": [1.7, 0.16], "3033": [-0.1, 0.07], "3036": [2, 0.03], "3039": [-2.8, 1.05], "3046": [3.1, 0.13], "3050": [-3.6, 2.08], "3053": [-1.5, 0.56], "3065": [-2.9, 0.62], "3071": [-6.3, 0.97], "3072": [-1.2, 0.15], "3073": [-3.8, 0.16], "3074": [-1.2, 0.48], "3075": [-7.7, 1.14], "3078": [1.4, 0.08], "3083": [-6.1, 0.66], "3084": [-8.4, 0.47], "3087": [-1.1, 0.44], "3089": [-5.3, 0.05], "3091": [-0.4, 0.61], "3094": [-3.5, 0.6], "3095": [2.3, 0.32], "3100": [-3, 0.08], "3102": [-4.6, 0.61], "3109": [1.6, 2.19], "3110": [-6.2, 1.62], "3115": [-3.2, 0.08], "3116": [-6.2, 0.22], "3118": [-4.8, 0.03], "3119": [-3.7, 1.64], "3124": [-4.2, 2.06], "3135": [-3.5, 0.11], "3137": [-6.2, 0.07], "3139": [-0.9, 0.72], "3142": [5.7, 0.23], "3143": [-2.2, 0.29], "3146": [-0.4, 0.53], "3153": [-4.6, 0.3], "3156": [1.7, 0.3], "3157": [-7.5, 0.35], "3161": [2.5, 0.25], "3165": [-8.3, 0.22], "3179": [2.2, 0.86], "3181": [-0.7, 1.87], "3302": [-1.3, 1.51], "3430": [-4.2, 0.16], "3508": [3.3, 0.03], "3742": [-3.4, 1.45], "3748": [-3.3, 0.94], "3814": [0.6, 0.18], "4004": [5.5, 2.3], "4005": [-8.7, 0.34], "4401": [-2.3, 1.03], "4628": [-5.9, 0.05], "4629": [-7.4, 0.21], "4633": [-7.1, 0.71], "4645": [-5.4, 0.05], "4646": [-4.2, 0.13], "6333": [3.4, 0.1], "6609": [-9.4, 0.26], "6610": [-4.4, 0.75], "6631": [-0.2, 2.03], "6653": [-4.1, 0.06], "6655": [-5.9, 0.2], "6657": [-6.9, 0.99], "6662": [-3.4, 1.34], "6665": [-5.6, 0.64], "6672": [-0.6, 0.64], "6673": [-1.7, 0.11], "6675": [0.9, 0.29], "6676": [1.9, 0.02], "6692": [-4.8, 0.85], "6694": [2.8, 0.23], "6695": [-2.1, 0.06], "6696": [-1.7, 0.03], "6697": [2.2, 0.05], "6698": [-0.8, 0.56], "6699": [4.9, 0.13], "8010": [-6.5, 0.4] }, "412": { "2065": [3, 0.7], "2501": [-0.4, 0.1], "2502": [-0.5, 0.03], "2503": [-4.7, 0.66], "2504": [-1.7, 0.04], "2510": [-2.2, 0.24], "2512": [-7.4, 0.9], "2517": [-3.7, 0.61], "2523": [-7.5, 0.79], "2524": [5.4, 0.26], "2525": [2.4, 0.32], "2526": [1.3, 0.81], "3003": [-2.1, 0.36], "3004": [-3.7, 0.49], "3031": [-8.9, 0.17], "3032": [-8.9, 0.29], "3033": [-10.6, 0.47], "3036": [-9.8, 0.24], "3039": [-1.8, 0.71], "3046": [-6.1, 0.3], "3050": [1.5, 0.34], "3053": [-0.9, 1.13], "3065": [-0.7, 0.06], "3068": [-2.5, 0.18], "3071": [-5.5, 2.23], "3072": [-6.7, 0.46], "3073": [-3.2, 1.86], "3074": [-7.9, 1.57], "3075": [-2.4, 0.04], "3078": [-5.5, 1.16], "3083": [0.5, 0.03], "3084": [0.1, 0.02], "3085": [-6.4, 0.26], "3087": [-4.6, 0.14], "3089": [-3.9, 0.15], "3091": [-4.2, 0.28], "3094": [-8.6, 0.25], "3095": [-9.1, 0.36], "3100": [-5.6, 0.32], "3102": [-3.6, 0.72], "3107": [1, 0.58], "3109": [4.7, 0.15], "3110": [-0.9, 0.11], "3115": [-5.1, 0.21], "3116": [-4.4, 1.17], "3118": [-7.6, 0.56], "3119": [0.4, 0.04], "3124": [-7.7, 0.26], "3135": [-4.5, 0.26], "3137": [-3.9, 0.55], "3139": [-4, 1.87], "3142": [-5.3, 1.66], "3143": [0.3, 0.06], "3146": [-4.9, 0.72], "3152": [-3.2, 0.72], "3153": [-8.4, 0.18], "3156": [-3.2, 1.55], "3157": [-5.7, 0.45], "3161": [-4.5, 1.7], "3165": [-7.2, 0.71], "3181": [0.7, 1.49], "3190": [3, 0.15], "3222": [3.6, 0.63], "3302": [-5.4, 0.37], "3430": [-2.2, 0.95], "3504": [-0.6, 1.69], "3508": [-9.8, 0.59], "3742": [-0.3, 0.5], "3748": [-3.3, 0.29], "3814": [-3.7, 1.91], "4005": [1.4, 0.28], "4011": [0.2, 1.09], "4401": [-0.3, 0.08], "4628": [-4.9, 0.72], "4629": [-1.3, 0.79], "4633": [-0.1, 0.13], "4645": [-5.6, 0.16], "4646": [-4.4, 0.28], "6333": [-4.8, 0.8], "6609": [-9.8, 1.4], "6610": [-2.2, 1.14], "6616": [4.3, 2.41], "6617": [2, 1.41], "6620": [0.4, 2.79], "6621": [2.4, 2.18], "6631": [-4.9, 2.77], "6653": [-6.3, 0.54], "6655": [-5.6, 0.25], "6657": [-1.6, 0.42], "6662": [-0.7, 0.38], "6664": [-1.9, 0.1], "6665": [-1.4, 0.04], "6672": [-8.2, 0.36], "6673": [-8.3, 1.22], "6675": [-7.1, 0.74], "6676": [-9.7, 0.19], "6694": [-4.7, 2.19], "6695": [-12.5, 0.61], "6696": [-3.5, 2.84], "6697": [-9.1, 0.51], "6698": [-6.4, 2.04], "6699": [-8.5, 0.59], "8010": [-2.8, 1.57], "8020": [1.6, 0.21] }, "42": { "2501": [-1, 0.73], "2502": [-5.6, 1.66], "2503": [-10.1, 0.56], "2504": [-0.1, 0.17], "2510": [-4.8, 0.41], "2512": [0.4, 0.15], "2517": [4.3, 0.07], "2523": [1.6, 0.15], "2525": [-3.8, 2.22], "3003": [-2.7, 0.34], "3004": [-0.4, 0.04], "3031": [0.4, 0.02], "3032": [0.8, 0.11], "3033": [-0, 0.06], "3036": [0.5, 0.03], "3039": [-4, 1.28], "3046": [0.1, 0.13], "3053": [-0.8, 0.87], "3065": [-0.4, 0.37], "3071": [-1.5, 0.5], "3072": [-0.1, 0.04], "3073": [1.4, 0.39], "3074": [-0.4, 0.47], "3075": [-5.8, 0.84], "3078": [-2.2, 0.05], "3083": [-7.1, 0.69], "3084": [-6.7, 0.46], "3085": [-3.6, 0.21], "3087": [-2.1, 0.21], "3089": [-5.4, 0.42], "3091": [-2.4, 0.36], "3094": [-3.8, 0.06], "3095": [0.3, 0.32], "3100": [-7.1, 0.64], "3102": [-4.2, 1.05], "3110": [-5.9, 0.93], "3115": [-7.7, 0.58], "3116": [-7.6, 1.23], "3118": [-5.3, 0.4], "3119": [-4.3, 0.84], "3124": [-5.7, 0.54], "3135": [-7.2, 0.76], "3137": [-10.6, 1.08], "3139": [-0.1, 0.21], "3142": [3.7, 0.5], "3143": [-0.6, 0.14], "3146": [1.8, 0.3], "3153": [-2.5, 0.07], "3156": [0.7, 0.12], "3157": [-4.9, 0.28], "3161": [-0.6, 0.3], "3165": [-9.5, 1.22], "3179": [-1.8, 1.33], "3181": [-1.2, 1.88], "3302": [-2.5, 0.51], "3430": [0.6, 0.7], "3508": [-0.6, 0.04], "3742": [-5.9, 1.44], "3748": [-4.3, 0.81], "3814": [1.4, 0.17], "4401": [-1.3, 0.6], "4628": [-6.6, 0.96], "4629": [-8.7, 1.57], "4633": [-4.6, 1.2], "4645": [-5.3, 0.34], "4646": [-9, 1.05], "6333": [7, 0.09], "6609": [-8.8, 0.31], "6610": [-3.6, 0.69], "6653": [-5.3, 0.41], "6655": [-9.3, 0.62], "6657": [-8.7, 1.23], "6662": [-4.5, 0.96], "6665": [-3.7, 0.23], "6672": [-1.9, 0.27], "6673": [-0.9, 0.18], "6675": [-2.3, 0.31], "6676": [0.3, 0.02], "6692": [-4.7, 1.08], "6694": [1.7, 0.24], "6695": [-4.2, 0.1], "6696": [4.5, 0.24], "6697": [5.1, 0.09], "6698": [0.7, 0.83], "6699": [3.9, 0.2], "8010": [-4.9, 2.52] }, "420": { "2501": [2.9, 0.06], "2502": [1.3, 0.08], "2504": [-1.4, 0.11], "2510": [-1.5, 0.86], "2512": [-0, 2.17], "2517": [2.3, 0.11], "2525": [-0.1, 0.76], "3003": [1.3, 2.44], "3004": [2.3, 0.48], "3031": [-3, 0.36], "3032": [-3.4, 2.74], "3033": [0.1, 0.36], "3036": [-0.5, 0.3], "3039": [-0.4, 0.61], "3046": [-2.2, 2.21], "3050": [0.4, 0.89], "3053": [1.6, 0.11], "3065": [-0.6, 0.05], "3068": [0.4, 0.32], "3071": [1.2, 0.12], "3072": [-4.4, 1.18], "3073": [-1.9, 0.49], "3074": [-2.5, 0.57], "3075": [-2.2, 0.07], "3078": [0.6, 0.46], "3083": [1.2, 0.05], "3084": [0.4, 0.04], "3087": [0, 1.92], "3089": [-3.7, 1.78], "3091": [-1.2, 1.58], "3095": [-2, 2.15], "3109": [3.3, 0.9], "3110": [-4.4, 0.35], "3116": [-0.5, 2.67], "3119": [0.6, 0.2], "3139": [-3.7, 1.53], "3142": [-1.2, 1.02], "3143": [-1, 0.1], "3146": [2.6, 1.73], "3153": [-5.3, 0.67], "3156": [1.7, 0.45], "3157": [-7.7, 1.66], "3161": [1, 0.23], "3179": [-0.8, 2.52], "3181": [4.6, 1.12], "3190": [-3.6, 2.37], "3508": [-3.4, 0.67], "3742": [-2.7, 0.73], "3748": [0.9, 0.29], "3814": [-0.5, 0.82], "4401": [0.3, 0.22], "4633": [6.1, 0.49], "4645": [-6.7, 1.69], "6333": [0.5, 0.07], "6609": [-6.8, 0.44], "6610": [-0.9, 0.06], "6631": [-1.9, 0.86], "6653": [-6.7, 1.79], "6657": [-0.7, 2.19], "6662": [-0.9, 0.08], "6664": [-0.2, 0.21], "6665": [-1, 0.11], "6673": [-2.4, 1.57], "6675": [-1.9, 2.2], "6676": [-3.4, 0.28], "6692": [-1.8, 0.71], "6694": [1.7, 0.43], "6695": [-5.5, 0.41], "6696": [1, 0.33], "6697": [-0.7, 0.16], "6698": [-3.1, 0.77], "6699": [-1.7, 0.45], "8020": [0.7, 0.64] }, "421": { "2501": [2.9, 0.17], "2502": [2.3, 0.1], "2503": [-4.4, 0.69], "2504": [1.6, 0.33], "2510": [-1.9, 0.99], "2512": [-3.3, 1.14], "2517": [-0.7, 0.22], "2523": [-0.8, 2.49], "2525": [3.3, 1.32], "3031": [-1.6, 0.28], "3032": [-0.4, 1.01], "3033": [3.2, 0.36], "3036": [-1.7, 0.25], "3039": [1.4, 1.28], "3046": [-2.3, 1.63], "3053": [-0.9, 0.36], "3065": [0.8, 0.12], "3068": [3.5, 0.59], "3071": [-2.5, 0.48], "3072": [-2.8, 1.4], "3073": [-3.5, 1.01], "3074": [-4.1, 0.55], "3075": [-1.3, 0.17], "3078": [-0.6, 0.92], "3083": [3.6, 0.14], "3084": [1.7, 0.08], "3087": [-0.1, 1.24], "3089": [-5.9, 0.42], "3091": [-4.3, 1.5], "3095": [-0.7, 1.78], "3100": [-4, 0.88], "3102": [-3.9, 2.32], "3109": [10.4, 1.01], "3110": [-2.4, 1], "3115": [-4, 1], "3116": [-5.2, 1.45], "3135": [-5, 0.7], "3137": [-5.1, 0.83], "3139": [-3.7, 2.23], "3142": [-3.7, 1.11], "3143": [2.7, 0.21], "3146": [-4.4, 1.67], "3153": [-6.6, 0.42], "3156": [-0, 0.69], "3157": [-3.6, 1.64], "3161": [-1.9, 0.28], "3165": [-4.4, 1.29], "3179": [-0.2, 2.21], "3181": [1.2, 1.64], "3302": [-1.6, 2], "3430": [-2.9, 1.91], "3508": [-3, 1.31], "3742": [-5.3, 1.65], "3748": [0.7, 0.11], "3814": [-2.9, 0.73], "4004": [-3.3, 2.27], "4401": [2.3, 0.51], "4628": [-6.2, 0.48], "4629": [-4.9, 1.52], "4633": [-0.1, 0.98], "4645": [-6.6, 0.38], "4646": [-4.6, 0.74], "6333": [0, 0.14], "6609": [-8.8, 0.89], "6610": [-3.4, 0.18], "6631": [-3.4, 0.35], "6653": [-4, 0.43], "6655": [-5.9, 0.5], "6662": [-1.8, 1.34], "6664": [2.6, 0.43], "6665": [1.9, 0.25], "6672": [-3.8, 1.92], "6673": [1.3, 1.1], "6675": [-4.2, 2.3], "6676": [-3.8, 0.21], "6692": [-3.7, 0.3], "6694": [-2.9, 0.77], "6695": [-4.6, 0.37], "6696": [-3.8, 0.33], "6697": [-4, 0.18], "6698": [-3.4, 0.4], "6699": [-3.4, 0.35], "8010": [-4.1, 2.34], "8020": [3.8, 1.11] }, "427": { "2065": [-1, 0.24], "2501": [-7.3, 1.71], "2502": [-10.2, 0.64], "2503": [-8.3, 0.43], "2504": [-3, 0.35], "2510": [-8.4, 0.79], "2512": [-8, 2.02], "2522": [-2.7, 2.63], "2524": [-1.1, 0.52], "2525": [-4.9, 1.58], "2526": [2.2, 0.07], "3003": [-3.2, 0.32], "3004": [-4.4, 1.06], "3031": [-13, 1.27], "3032": [-10.7, 1.63], "3033": [-4.5, 2.74], "3036": [-17.9, 1.29], "3039": [-2.9, 2.37], "3046": [-10, 1.65], "3050": [-4.5, 0.97], "3065": [-5.2, 0.42], "3068": [-7.3, 1.99], "3072": [-10.1, 2.31], "3073": [-5, 2.08], "3075": [-7, 0.44], "3083": [-8.9, 0.31], "3084": [-13.5, 0.31], "3085": [-9.8, 0.48], "3087": [-8.5, 0.5], "3089": [-6.6, 0.23], "3091": [-10.5, 1.45], "3094": [-7.4, 2.15], "3100": [-4, 0.54], "3102": [-3.3, 0.89], "3107": [-0.3, 0.12], "3109": [3.1, 0.3], "3110": [-3.6, 0.47], "3115": [-7.9, 0.33], "3116": [-8, 0.14], "3118": [-6.1, 0.11], "3119": [-6.9, 0.49], "3124": [-14.3, 0.7], "3135": [-9.2, 0.59], "3137": [-7.3, 0.6], "3143": [-3.4, 0.33], "3146": [-6.1, 2.33], "3152": [-11.2, 1.87], "3153": [-14.7, 0.61], "3157": [-7, 0.48], "3165": [-8.8, 0.3], "3190": [-1.8, 0.19], "3222": [1.5, 0.26], "3302": [-12.5, 1.12], "3430": [3.2, 0.45], "3504": [2.3, 0.08], "3742": [-4.3, 1.33], "3748": [-4.8, 2.75], "4005": [-4.7, 0.13], "4011": [1.8, 0.17], "4401": [-3.4, 0.67], "4628": [-7.4, 0.88], "4629": [-5.7, 0.83], "4633": [-9.4, 0.9], "4645": [-10.8, 0.32], "4646": [-8.2, 0.9], "6616": [4.8, 0.11], "6617": [2.5, 0.07], "6620": [2, 0.34], "6621": [3.7, 0.1], "6653": [-9.3, 0.18], "6655": [-8.6, 0.46], "6657": [-4, 0.6], "6662": [-6.1, 1.79], "6664": [-9.5, 1.42], "6665": [-2, 0.25], "6672": [-16.6, 0.97], "6675": [-7.6, 2.4], "6676": [-14.6, 1.41], "6695": [-12.9, 1.54], "6696": [-4.9, 1.79], "8010": [-8, 0.91], "8020": [-5, 1.13] }, "429": { "2501": [-1.2, 0.8], "2502": [-0.7, 1.41], "2504": [1.9, 0.23], "2510": [-1.3, 0.97], "2512": [-3.9, 0.96], "2517": [-0.1, 0.43], "2523": [1.8, 0.6], "2525": [1.7, 1.69], "3004": [-6.3, 0.44], "3031": [0.2, 0.09], "3032": [-0.3, 0.18], "3033": [-1.1, 0.17], "3036": [-0.4, 0.11], "3039": [-2.2, 1.48], "3046": [1.8, 0.23], "3053": [1.2, 1.66], "3065": [2.4, 0.41], "3071": [-4.6, 1.24], "3072": [1.9, 0.1], "3073": [-5.7, 1.61], "3074": [0.1, 0.97], "3075": [-1.7, 0.71], "3078": [-0.9, 1.45], "3083": [-2.3, 0.64], "3084": [-1.3, 0.3], "3085": [1, 0.04], "3087": [1.5, 0.05], "3089": [-5.6, 0.73], "3091": [1.5, 0.07], "3094": [-2.5, 0.49], "3095": [1.3, 0.85], "3102": [-2.6, 2.36], "3110": [-2.3, 1.01], "3115": [-2.2, 0.43], "3118": [-9.7, 2.52], "3124": [1.7, 0.04], "3139": [2.2, 0.28], "3142": [-5.6, 0.35], "3143": [2.1, 0.14], "3146": [-0.3, 0.75], "3153": [2.1, 0.04], "3156": [1.6, 0.6], "3157": [-7, 0.71], "3161": [-3.2, 1.55], "3179": [-5.7, 0.94], "3181": [3.2, 1.75], "3302": [3.2, 0.05], "3508": [-2.7, 1.4], "3742": [-2.1, 1.25], "3748": [-0.9, 0.48], "3814": [-2.8, 0.29], "4004": [-3.4, 2.68], "4011": [2.6, 1.46], "4401": [3, 0.47], "4633": [-2, 1.73], "4645": [-7, 1.1], "6333": [1, 0.38], "6609": [-8.4, 0.6], "6662": [-1.5, 2.15], "6665": [1.3, 0.06], "6672": [0.5, 0.11], "6673": [-0.8, 0.52], "6675": [-0.9, 0.74], "6676": [-2.1, 0.07], "6692": [-6.1, 1.22], "6694": [-5, 0.37], "6695": [-7.1, 0.24], "6696": [-4.3, 1], "6697": [-6.4, 0.19], "6698": [-3.6, 1.1], "6699": [-5.8, 0.2] }, "43": { "2065": [2.4, 0.21], "2501": [-6.9, 0.83], "2502": [-6.5, 0.32], "2503": [-2.4, 0.12], "2504": [0.3, 0.22], "2510": [-3.1, 0.52], "2512": [-1.1, 2.68], "2522": [-2.7, 0.74], "2524": [1.4, 0.53], "2525": [-4.4, 1.22], "2526": [4.3, 0.05], "3003": [-1.2, 0.09], "3004": [-1.6, 0.27], "3031": [-4.5, 0.5], "3036": [-8.1, 2.43], "3039": [-2.6, 1.55], "3046": [-0.7, 2.27], "3050": [0.3, 0.66], "3065": [-3.1, 0.18], "3068": [-8.6, 1.31], "3073": [-1.5, 2.72], "3075": [-1.6, 0.28], "3083": [-5.2, 0.19], "3084": [-8.5, 0.18], "3085": [-4.5, 1.07], "3087": [-2.4, 0.68], "3089": [-2.7, 0.04], "3091": [-2, 2.54], "3100": [-0.4, 0.26], "3102": [-1.8, 0.26], "3107": [2.6, 0.09], "3109": [5, 0.24], "3110": [0.7, 0.26], "3115": [-0.8, 0.23], "3116": [-5.9, 0.23], "3118": [-1.4, 0.03], "3119": [-5.1, 0.28], "3124": [-7.6, 2.05], "3135": [-4.4, 0.08], "3137": [-3.4, 0.09], "3143": [-0.1, 0.2], "3146": [-2.6, 0.79], "3152": [-2.9, 1.24], "3153": [-12.1, 1.2], "3157": [-4.3, 0.16], "3161": [-2.2, 0.86], "3165": [-5.2, 0.08], "3190": [2.9, 0.19], "3222": [3.1, 0.16], "3430": [2.3, 0.21], "3504": [4.3, 0.06], "3742": [-1.7, 0.75], "4005": [-3.2, 0.27], "4011": [5.4, 0.15], "4401": [0.7, 0.38], "4628": [-3.1, 0.21], "4629": [-2.3, 0.28], "4633": [-5.7, 0.34], "4645": [-3.7, 0.04], "4646": [-3.3, 0.06], "6333": [-0.7, 2.78], "6616": [6.8, 0.08], "6617": [4.1, 0.05], "6620": [3.3, 0.19], "6621": [4.8, 0.06], "6653": [-3.9, 0.07], "6655": [-2.5, 0.04], "6657": [-1.6, 0.22], "6662": [-5, 0.74], "6664": [-8.2, 0.88], "6665": [0.9, 0.15], "6676": [-5.6, 1.11], "6695": [-10.8, 0.72], "6696": [-1.8, 1.4], "6697": [-4, 2.29], "8010": [-4.7, 0.52], "8020": [-2, 0.61] }, "432": { "2065": [-2.3, 0.62], "2501": [0.1, 0.75], "2502": [-2.6, 0.59], "2503": [0.2, 0.38], "2504": [-0.9, 0.45], "2510": [0.8, 0.25], "2512": [-7.3, 1.11], "2517": [-1.4, 1.78], "2522": [-0.5, 2.52], "2523": [-4, 1.27], "2524": [-0.2, 0.72], "2525": [-2.5, 1.93], "2526": [3.2, 0.23], "3003": [1.3, 0.35], "3004": [1.1, 0.52], "3031": [-5.2, 0.27], "3032": [-4.7, 0.45], "3033": [-7.1, 0.4], "3036": [-6.7, 0.37], "3039": [-2.2, 2.6], "3046": [-2.3, 0.56], "3050": [-6.3, 1.64], "3065": [-1.7, 0.46], "3068": [-5.8, 1.8], "3071": [-2.1, 2.41], "3072": [-4.3, 0.52], "3073": [-8.5, 1.47], "3074": [-2.5, 1.6], "3075": [-2.9, 0.54], "3078": [-4.5, 1.99], "3083": [-3.8, 0.29], "3084": [-3.7, 0.18], "3085": [-1.7, 0.19], "3087": [-0.9, 0.07], "3089": [2.6, 0.1], "3091": [-2, 0.32], "3094": [-3.2, 0.1], "3095": [-2, 0.87], "3100": [1.1, 0.08], "3102": [2.4, 0.58], "3107": [-0.7, 0.38], "3109": [0.9, 0.73], "3110": [-2.6, 0.73], "3115": [0.3, 0.07], "3116": [-2.2, 0.63], "3118": [-8.4, 0.52], "3119": [-4.7, 0.78], "3124": [-1.8, 0.11], "3135": [2.4, 0.22], "3137": [0.1, 0.51], "3139": [-3.6, 1.65], "3143": [-0.1, 0.39], "3146": [1.2, 0.52], "3152": [-1.7, 1.33], "3153": [-2.6, 0.1], "3156": [-3.2, 1.89], "3157": [-1, 0.36], "3161": [-1.2, 2.29], "3165": [-4.7, 0.34], "3190": [-2.1, 0.6], "3222": [0.1, 0.52], "3302": [-0.8, 0.23], "3430": [3.3, 0.73], "3504": [4.5, 0.27], "3508": [-4.2, 1.48], "3742": [-3.8, 1.04], "3748": [-3.1, 0.57], "3814": [-2.9, 2.17], "4005": [-4.1, 0.4], "4011": [5.6, 0.16], "4401": [0.8, 0.77], "4628": [-6, 0.77], "4629": [-2.8, 0.74], "4633": [0.6, 0.54], "4645": [1.7, 0.11], "4646": [-0.2, 0.2], "6333": [-1.9, 1.85], "6609": [-7, 1.57], "6616": [5.1, 0.33], "6617": [2.7, 0.23], "6620": [3.2, 0.53], "6621": [4.9, 0.24], "6653": [-0.7, 0.42], "6655": [0.6, 0.08], "6657": [0.6, 0.72], "6662": [-4.6, 0.89], "6664": [-4.8, 1.3], "6665": [0.5, 0.34], "6672": [-4, 0.15], "6673": [-3.6, 1.87], "6675": [-2.1, 0.9], "6676": [-5.4, 0.32], "6694": [-4, 2.69], "6695": [-9, 0.68], "6696": [-7, 1.78], "6697": [-3.2, 1.7], "6699": [-3.1, 2.14], "8010": [-0.5, 1.57], "8020": [-1.5, 1.51] }, "44": { "2065": [2.6, 1.03], "2501": [-2.4, 0.46], "2502": [0.2, 0.08], "2504": [-2.5, 0.16], "2510": [-2.8, 0.8], "2517": [-3.7, 2.44], "2524": [5.7, 0.68], "2525": [-0.9, 0.96], "2526": [2.9, 0.18], "3003": [0, 0.81], "3004": [-1.8, 1.39], "3031": [-8.1, 2.31], "3036": [-19.6, 1.24], "3039": [0.6, 1.31], "3046": [-3.2, 1.85], "3050": [7.4, 0.61], "3065": [-0.9, 0.08], "3068": [-0.5, 0.4], "3073": [-1.1, 2.07], "3075": [-1.5, 0.09], "3078": [-5, 2.15], "3083": [-0.6, 0.08], "3084": [-0.4, 0.06], "3087": [-7.1, 1.41], "3089": [-4.3, 1.33], "3091": [-4.3, 1.11], "3100": [-3.2, 2.03], "3107": [0.4, 0.52], "3109": [6.2, 0.28], "3110": [0.2, 0.19], "3115": [-7, 1.25], "3118": [-2.7, 1.89], "3119": [0.4, 0.08], "3124": [-5.4, 1.25], "3135": [-3.9, 2.18], "3143": [1.3, 0.16], "3153": [-13.3, 0.73], "3157": [-3.8, 2.57], "3165": [-4.4, 1.71], "3190": [1.6, 0.31], "3222": [2.1, 0.69], "3302": [-5.1, 2.56], "3430": [2.9, 0.93], "3504": [4.7, 0.36], "3508": [-2.1, 2.12], "3742": [-3.7, 1.33], "3748": [-9.4, 0.77], "4005": [-0.7, 0.84], "4011": [5, 0.24], "4401": [-0.9, 0.33], "4633": [-0.9, 0.62], "4645": [-9.2, 1.63], "6333": [-7.6, 1.91], "6616": [5.2, 0.53], "6617": [3.9, 0.25], "6620": [3.5, 0.78], "6621": [3.2, 0.34], "6653": [-10.2, 1.66], "6655": [-5.7, 2.46], "6657": [0.6, 0.52], "6662": [0.2, 0.35], "6664": [-2, 0.28], "6665": [-0.2, 0.12], "6672": [-8.9, 2.23], "6675": [-3.9, 1.04], "6676": [-7.6, 2.42], "6695": [-7.8, 2.4], "8020": [0.7, 0.66] }, "45": { "2065": [0.3, 0.91], "2501": [-1.1, 0.33], "2502": [-2.7, 0.34], "2503": [0.4, 0.09], "2504": [-0, 0.12], "2510": [-1.3, 0.4], "2512": [-2.6, 2.85], "2517": [-0.6, 1.45], "2522": [-0.7, 0.49], "2524": [2.4, 1.63], "2525": [-0.8, 0.76], "2526": [-0.1, 0.54], "3003": [0.6, 0.03], "3004": [1.1, 0.14], "3031": [0.4, 0.31], "3036": [-6.2, 1.71], "3039": [-0.6, 1.11], "3046": [-2.4, 1.51], "3050": [-2.7, 2.51], "3065": [-1.3, 0.16], "3068": [-5.5, 1.62], "3072": [-3.3, 1.68], "3075": [-4, 0.26], "3083": [-1.3, 0.06], "3084": [-3.5, 0.13], "3085": [-7.9, 1.6], "3087": [-4.1, 0.71], "3089": [0.1, 0.02], "3091": [-3, 1.73], "3100": [0.4, 0.19], "3102": [0.4, 0.09], "3107": [-1.8, 2.73], "3109": [3.9, 1.39], "3110": [-1.7, 0.23], "3115": [-1, 0.16], "3116": [-2.7, 0.2], "3118": [-1.9, 0.08], "3119": [0.2, 0.12], "3124": [-6.6, 1.63], "3135": [-0.6, 0.03], "3137": [-0.1, 0.1], "3143": [-0, 0.12], "3146": [0.4, 0.27], "3152": [-0.3, 0.41], "3153": [-8.3, 1.25], "3157": [-1.9, 0.06], "3161": [-0.6, 0.45], "3165": [-4.8, 0.1], "3190": [-0.4, 1.8], "3302": [-3.4, 1.54], "3430": [5, 0.25], "3508": [-5.6, 2.58], "3742": [-0.4, 0.18], "3814": [-1.6, 2.74], "4005": [0.5, 0.32], "4401": [-0.4, 0.22], "4628": [-1, 0.27], "4629": [0.6, 0.18], "4633": [-0.1, 0.16], "4645": [-1, 0.03], "4646": [-1.2, 0.05], "6333": [-2.4, 1.19], "6616": [-1.1, 2.77], "6621": [-3.8, 1.79], "6653": [-2.6, 0.09], "6655": [-0.8, 0.03], "6657": [0.6, 0.03], "6662": [-3.5, 1.3], "6664": [-2.6, 0.69], "6665": [-2.4, 0.15], "6676": [-4.8, 0.74], "6695": [-10.7, 0.73], "6696": [-0.7, 0.71], "6697": [-1.7, 1.19], "8010": [-1.9, 0.44], "8020": [-0.1, 0.38] }, "48": { "2065": [1.6, 0.37], "2501": [1.2, 0.08], "2502": [-0.1, 0.07], "2503": [1.8, 0.04], "2504": [-0.6, 0.11], "2510": [-1.5, 0.13], "2512": [0.6, 0.29], "2517": [4.1, 0.08], "2522": [-4.5, 0.89], "2523": [10.3, 0.74], "2524": [-0.2, 0.07], "2525": [1.2, 0.37], "2526": [0.8, 0.63], "3003": [-1, 0.09], "3004": [-0.4, 0.24], "3031": [3.1, 0.14], "3032": [3.1, 0.24], "3033": [1.8, 0.17], "3036": [3, 0.15], "3039": [0.6, 0.57], "3046": [2.8, 0.24], "3050": [-0.1, 0.32], "3053": [1.9, 0.22], "3065": [-0.4, 0.04], "3068": [-0.4, 0.26], "3071": [0.3, 0.26], "3072": [-0.6, 0.26], "3073": [0.7, 0.11], "3074": [3.2, 0.07], "3075": [-2.6, 0.05], "3078": [2.7, 0.04], "3083": [-0.7, 0.05], "3084": [-0.5, 0.03], "3087": [-0.9, 0.24], "3089": [-3.2, 0.05], "3091": [1.3, 0.11], "3094": [2.1, 0.81], "3095": [3, 0.63], "3100": [0.8, 0.12], "3102": [-3, 0.33], "3107": [-0.4, 0.45], "3109": [2.9, 0.21], "3110": [-1.3, 0.17], "3115": [-0.1, 0.09], "3116": [-0.1, 0.1], "3118": [-4.5, 0.05], "3119": [-1.5, 0.08], "3124": [0.4, 0.2], "3135": [-3.8, 0.13], "3137": [-1.8, 0.06], "3139": [-1.5, 0.44], "3142": [3.9, 0.84], "3143": [0.4, 0.07], "3146": [-4.6, 0.36], "3152": [-4.8, 0.63], "3153": [1.7, 0.03], "3156": [3.8, 0.3], "3157": [-5.5, 0.24], "3161": [0.9, 0.21], "3165": [-2.3, 0.09], "3179": [-0.2, 1.97], "3181": [7.3, 0.23], "3190": [0.7, 0.4], "3222": [1, 0.74], "3302": [2.3, 0.17], "3430": [-0.4, 0.39], "3504": [-2.1, 1.2], "3508": [4.9, 0.18], "3742": [0.4, 0.36], "3748": [1.4, 0.05], "3814": [-1.4, 0.97], "4005": [-0.6, 0.02], "4011": [1.4, 0.49], "4401": [1.3, 0.15], "4628": [-1.5, 0.06], "4629": [-1.5, 0.08], "4633": [-1.3, 0.13], "4645": [-3.3, 0.05], "4646": [-4.6, 0.2], "6333": [4.5, 0.06], "6609": [-7.9, 0.3], "6610": [-0.4, 0.05], "6616": [-2.6, 1.24], "6617": [-2.2, 0.95], "6620": [-2.4, 1.1], "6621": [-0.2, 1.17], "6631": [2.1, 0.19], "6653": [1.9, 0.03], "6655": [-3.5, 0.17], "6657": [-2.4, 0.3], "6662": [0.6, 0.1], "6664": [-1.3, 0.19], "6665": [-1.4, 0.09], "6672": [0.1, 0.22], "6673": [1.3, 0.74], "6675": [2.7, 0.18], "6676": [2.3, 0.15], "6692": [-0.9, 0.63], "6694": [1, 0.83], "6695": [-5.2, 0.21], "6696": [-3.4, 0.29], "6697": [3.8, 0.17], "6698": [1, 0.5], "6699": [3, 0.44], "8010": [1.5, 0.1], "8020": [0.8, 0.3] }, "497": { "2065": [4.9, 0.22], "2501": [0.3, 0.46], "2502": [-0.2, 0.08], "2503": [1.2, 0.8], "2504": [-0.2, 0.12], "2510": [-0.7, 1.09], "2524": [7.3, 0.36], "2525": [3.9, 0.57], "2526": [3.7, 0.31], "3003": [3.4, 0.6], "3004": [1.7, 2.03], "3031": [-2.7, 2.77], "3036": [-5.7, 2.55], "3039": [0.7, 1.9], "3050": [2.3, 0.1], "3065": [1, 0.16], "3068": [-0, 0.36], "3073": [2.3, 2.12], "3075": [-1.4, 0.09], "3083": [0.6, 0.07], "3084": [-0.8, 0.06], "3087": [-5.1, 2.1], "3089": [1.3, 0.32], "3100": [2.1, 0.89], "3102": [2.3, 1.11], "3107": [3.4, 0.27], "3109": [6.1, 0.17], "3110": [2, 0.28], "3115": [0.3, 1.11], "3116": [-2, 0.91], "3118": [3.1, 0.3], "3119": [-1.1, 0.08], "3135": [-1.1, 0.55], "3137": [2.5, 0.79], "3143": [3.2, 0.15], "3146": [-2.3, 2.71], "3152": [0.7, 0.56], "3153": [-6.7, 1.95], "3157": [0, 0.65], "3165": [-0.4, 0.58], "3190": [-0.8, 0.13], "3222": [4.9, 0.49], "3430": [5.2, 1.07], "3504": [6, 0.37], "3742": [1.9, 0.82], "3748": [0.7, 1.43], "4005": [4.5, 0.24], "4011": [4.9, 0.54], "4401": [1.6, 0.28], "4628": [0.3, 2.04], "4629": [3.2, 0.84], "4633": [2.3, 0.32], "4645": [-0.1, 0.3], "4646": [0.2, 0.5], "6616": [7.9, 0.49], "6617": [3.3, 0.35], "6620": [4.8, 0.91], "6621": [6.1, 0.4], "6653": [-3.4, 0.49], "6655": [0.4, 0.46], "6657": [2.5, 0.61], "6662": [0, 1.11], "6664": [-0.3, 0.23], "6665": [0.4, 0.11], "6695": [-4.6, 1.61], "8010": [0, 1.55], "8020": [4.7, 0.38] }, "498": { "2501": [-1.8, 1.42], "2502": [-4.2, 2.61], "2504": [0.9, 0.22], "2510": [-1.5, 1.95], "2512": [-1.6, 0.29], "2517": [5.5, 0.23], "2523": [3.5, 0.23], "2525": [-1.8, 2.64], "3004": [-0.7, 0.46], "3031": [1.4, 0.03], "3032": [0.3, 0.04], "3033": [1, 0.07], "3036": [2, 0.04], "3039": [-2.2, 2.09], "3046": [0.8, 0.13], "3053": [-3.7, 1.76], "3065": [0.9, 0.45], "3071": [-1.6, 1.11], "3072": [1.9, 0.06], "3073": [0.6, 0.91], "3074": [-0.3, 1.04], "3075": [-7, 1.11], "3078": [3.7, 1.25], "3083": [-5.2, 0.97], "3084": [-4.5, 0.64], "3085": [-0.6, 0.08], "3087": [-1.8, 0.21], "3091": [-1.3, 0.24], "3094": [-2.4, 0.25], "3095": [0.2, 0.47], "3102": [-3.2, 2.57], "3110": [-4.1, 1.46], "3115": [-5, 1.27], "3124": [-3.2, 0.32], "3139": [1.8, 0.19], "3142": [2.1, 0.82], "3143": [0.4, 0.19], "3146": [-2, 2.63], "3153": [1.2, 0.04], "3156": [2.1, 0.26], "3157": [-5.3, 0.68], "3161": [-0.2, 1.49], "3179": [1.8, 2.3], "3181": [1.5, 2.32], "3302": [-0.7, 0.27], "3508": [-0.8, 0.15], "3742": [-2.8, 1.66], "3748": [-4.8, 1.09], "3814": [2.2, 0.31], "4011": [-0.8, 2.13], "4401": [1.4, 0.7], "6333": [5.1, 0.27], "6609": [-5.9, 0.56], "6653": [-3.8, 2.73], "6662": [-0.2, 2.36], "6665": [-2.6, 0.27], "6672": [-0.5, 0.08], "6673": [-0.2, 0.32], "6675": [0.3, 0.03], "6676": [0.2, 0.03], "6692": [-3.3, 1.16], "6694": [1.9, 0.43], "6695": [-4.5, 0.2], "6696": [4, 0.35], "6697": [2.7, 0.27], "6698": [-5, 1.56], "6699": [0, 0.62] }, "5": { "2501": [-3, 0.12], "2502": [-3.6, 0.13], "2503": [-3.8, 1.28], "2504": [-1.7, 0.17], "2510": [1, 0.02], "2512": [-4.4, 0.44], "2517": [-1.9, 0.08], "2522": [-2, 1.15], "2523": [0.6, 1.73], "2524": [2.5, 1.65], "2525": [0.4, 0.7], "2526": [-1.7, 0.77], "3003": [0.1, 0.23], "3004": [-1.5, 0.18], "3031": [-3.3, 0.12], "3032": [-3.7, 0.27], "3033": [-7.1, 0.16], "3036": [-3.8, 0.14], "3039": [-5.6, 0.68], "3046": [-3.1, 0.33], "3050": [-1.8, 1.58], "3053": [-5.2, 0.15], "3065": [0.6, 0.03], "3068": [-6.4, 0.41], "3071": [-6.7, 0.18], "3072": [-6.9, 0.32], "3073": [-3.8, 0.29], "3074": [-4, 0.27], "3075": [-9.9, 0.14], "3078": [-5.5, 0.31], "3083": [-3.9, 0.11], "3084": [-1.8, 0.04], "3087": [1.2, 0.02], "3089": [0.1, 0.06], "3091": [-1.2, 0.11], "3094": [-6.7, 2.04], "3095": [-3.3, 0.62], "3100": [-2.8, 0.61], "3102": [-2.2, 0.71], "3109": [-0.9, 1.37], "3110": [-5.5, 0.35], "3115": [2, 0.05], "3116": [-4.1, 1.55], "3118": [-3.5, 1.02], "3119": [-2.5, 0.24], "3124": [0.2, 0.08], "3135": [-6, 0.47], "3137": [-3.7, 0.94], "3139": [-6.4, 0.32], "3142": [-0.9, 0.77], "3143": [-2.1, 0.08], "3146": [-0.7, 0.14], "3152": [-0.1, 1.56], "3153": [-3.2, 0.04], "3156": [-2.1, 0.19], "3157": [-4, 0.27], "3161": [-1.7, 0.35], "3165": [-12.1, 0.46], "3179": [-5.4, 1.88], "3181": [-1.1, 0.81], "3302": [0.4, 0.12], "3430": [1.6, 0.25], "3508": [-4.2, 0.27], "3742": [-10.6, 0.72], "3748": [-1, 0.09], "3814": [-5, 0.64], "4005": [-1.4, 1.86], "4011": [3.9, 0.63], "4401": [2, 0.21], "4628": [-3.5, 2.17], "4629": [-1.3, 0.74], "4633": [1.3, 0.05], "4645": [-3.2, 0.17], "4646": [-3.5, 0.58], "6333": [1, 0.03], "6609": [-16, 0.31], "6610": [-5.8, 0.06], "6621": [-0.7, 2.46], "6631": [-2.8, 0.55], "6653": [-8, 0.95], "6655": [-3.8, 0.9], "6657": [0.7, 0.21], "6662": [-6.7, 0.93], "6664": [-5.3, 0.35], "6665": [-2, 0.08], "6672": [-4.7, 0.32], "6673": [-3.5, 0.59], "6675": [-1.2, 0.16], "6676": [-4.3, 0.1], "6692": [-6.7, 0.08], "6694": [-4.1, 0.75], "6695": [-10.6, 0.21], "6696": [-3.2, 0.44], "6697": [-3.7, 0.13], "6698": [-2.4, 0.41], "6699": [-3.1, 0.33], "8010": [-4.7, 1.22], "8020": [-2.8, 0.67] }, "50": { "2065": [2.1, 2.78], "2501": [-2.6, 0.11], "2502": [-1, 0.03], "2503": [2, 0.13], "2504": [-3.7, 0.09], "2510": [-3, 0.3], "2517": [-7.1, 0.7], "2522": [-3.2, 1.06], "2524": [3.5, 1.28], "2525": [0.1, 0.38], "2526": [-1.6, 0.38], "3003": [-1.7, 0.1], "3004": [-3.6, 0.28], "3031": [-5.9, 0.99], "3036": [-9.6, 2.27], "3039": [-4.7, 0.89], "3046": [-3.7, 2.68], "3050": [-0.3, 0.59], "3053": [-3.8, 1.38], "3065": [-2.1, 0.02], "3068": [-1.4, 0.2], "3072": [-5, 2.6], "3073": [-1.4, 2.32], "3075": [-7, 0.05], "3083": [-1.4, 0.03], "3084": [-0.1, 0.02], "3085": [-7.5, 1.42], "3087": [-4.2, 0.89], "3089": [-2.3, 0.08], "3091": [-3.6, 2.22], "3100": [-1.5, 0.58], "3102": [-3.1, 0.65], "3107": [-0.1, 2.7], "3109": [0.6, 0.55], "3110": [-5.4, 0.15], "3115": [-2.1, 0.48], "3116": [-1.7, 0.03], "3118": [-0.5, 0.05], "3119": [-2.1, 0.05], "3124": [-5.2, 2.45], "3135": [-4.4, 0.21], "3137": [-3.7, 0.39], "3143": [-4.1, 0.06], "3146": [-4.2, 0.51], "3152": [0.9, 0.88], "3153": [-8.1, 0.63], "3157": [-5.8, 0.08], "3161": [-3.7, 0.87], "3165": [-10.1, 0.12], "3181": [-1.1, 2.59], "3190": [-6.8, 1.65], "3302": [-4.4, 2.38], "3430": [0.9, 0.45], "3508": [-4.2, 2.63], "3742": [-6.8, 0.59], "3748": [-4, 0.88], "4005": [1.7, 0.48], "4011": [0.5, 1.58], "4401": [-1, 0.13], "4628": [-1.9, 0.79], "4629": [-0.1, 0.43], "4633": [-1.4, 0.02], "4645": [-1.8, 0.13], "4646": [-1.5, 0.39], "6333": [-5.7, 0.68], "6621": [1.3, 1.7], "6653": [-1.9, 0.04], "6655": [-0.2, 0.32], "6657": [-1.6, 0.03], "6662": [-4.9, 0.85], "6664": [-2.2, 0.13], "6665": [-4.2, 0.04], "6676": [-4.1, 1.39], "6695": [-14.5, 0.76], "6696": [-2.5, 1.57], "6697": [-3.3, 2.67], "8010": [-2.1, 0.16], "8020": [0.3, 0.2] }, "51": { "2501": [-1.4, 0.76], "2502": [-5.2, 2.01], "2503": [-5.1, 2.2], "2504": [0.1, 0.2], "2510": [-3.9, 1.38], "2512": [-1, 0.08], "2517": [1.3, 0.08], "2523": [0.1, 0.04], "2525": [-2.8, 1.89], "3003": [-3.8, 0.89], "3004": [-3.4, 0.12], "3031": [0.2, 0.02], "3032": [-0.1, 0.03], "3033": [-1.3, 0.05], "3036": [0, 0.02], "3039": [-3.8, 1.07], "3046": [0.2, 0.08], "3053": [0.6, 1.02], "3065": [-0.3, 0.39], "3071": [-4.8, 0.82], "3072": [0.6, 0.04], "3073": [0.1, 0.2], "3074": [0.6, 0.71], "3075": [-6.2, 0.86], "3078": [0.3, 0.91], "3083": [-4.4, 0.56], "3084": [-3.6, 0.45], "3085": [-1.5, 0.05], "3087": [0.1, 0.19], "3089": [-2, 0.61], "3091": [-2.1, 0.22], "3094": [-2.6, 0.03], "3095": [0.5, 0.19], "3100": [-4.8, 1.62], "3102": [-3.1, 1.26], "3110": [-5.8, 1.18], "3115": [-4.1, 0.65], "3118": [-1.9, 0.5], "3119": [-2.8, 2.48], "3124": [-2.3, 0.22], "3139": [-0.2, 0.2], "3142": [1.5, 0.2], "3143": [-0.9, 0.16], "3146": [2.5, 0.56], "3153": [-1, 0.03], "3156": [0.5, 0.25], "3157": [-5.7, 0.34], "3161": [-3.6, 0.7], "3179": [2.1, 0.32], "3181": [0.1, 1.66], "3302": [-1.3, 0.24], "3430": [-3.5, 1.55], "3508": [-1.4, 0.27], "3742": [-2.6, 1.12], "3748": [-2.8, 0.65], "3814": [1, 0.11], "4004": [1.4, 2.29], "4011": [-2.8, 1.6], "4401": [-1.1, 0.65], "4628": [-2.6, 0.8], "4645": [-4.2, 0.83], "4646": [-3.7, 2.38], "6333": [10.4, 0.13], "6609": [-9.4, 0.35], "6610": [-2.9, 1.34], "6631": [3.3, 2.83], "6653": [-4.8, 1.69], "6655": [-4.8, 2.11], "6662": [-2.3, 2.11], "6665": [-3, 0.27], "6672": [-1.4, 0.07], "6673": [-0.7, 0.26], "6675": [-2.6, 0.39], "6676": [0, 0.02], "6692": [-6.1, 1.14], "6694": [-1.1, 0.15], "6695": [-4.2, 0.09], "6696": [0.7, 0.03], "6697": [1.1, 0.05], "6698": [0.6, 0.65], "6699": [1.2, 0.1] }, "516": { "2065": [4.2, 2.44], "2501": [8.5, 0.14], "2502": [3.7, 0.04], "2503": [-1.6, 0.2], "2504": [3.3, 0.07], "2510": [-2.1, 0.76], "2512": [0.1, 0.89], "2517": [7.1, 0.74], "2522": [-0.3, 1.93], "2524": [7.7, 0.69], "2525": [7.8, 0.45], "3003": [-1.1, 0.53], "3031": [-4.1, 2.29], "3036": [-5.6, 1.33], "3039": [5.3, 1.33], "3046": [0.8, 1.95], "3050": [2.9, 0.44], "3053": [5.6, 1.32], "3065": [4.9, 0.09], "3068": [5.5, 0.15], "3073": [-0.4, 0.51], "3075": [3.5, 0.05], "3083": [2.3, 0.04], "3084": [0.7, 0.03], "3089": [-2.6, 0.16], "3091": [0.7, 2.56], "3100": [-2.9, 0.42], "3102": [-0.1, 1.08], "3107": [-0.8, 2.43], "3109": [10, 0.26], "3110": [3, 0.18], "3115": [-2.8, 0.34], "3116": [1, 0.31], "3118": [-4.6, 0.09], "3119": [2.4, 0.14], "3135": [-1.3, 0.24], "3137": [-1.6, 0.21], "3143": [5.8, 0.08], "3152": [-10.6, 1.21], "3153": [-2.7, 2.39], "3157": [-1.5, 0.78], "3161": [-1.9, 2.39], "3165": [-0.8, 0.51], "3181": [11.3, 1.69], "3190": [6.4, 0.81], "3430": [-1.9, 2.23], "3742": [5.3, 0.69], "3748": [6.3, 0.5], "4005": [-3.9, 0.11], "4401": [4.9, 0.14], "4628": [-3.2, 0.15], "4629": [-1.3, 0.46], "4633": [3.2, 0.25], "4645": [-4, 0.12], "4646": [-2.4, 0.26], "6333": [1.2, 1.73], "6610": [3.5, 2.86], "6653": [-0.7, 0.18], "6655": [-4.8, 0.41], "6657": [-0.4, 0.96], "6662": [4, 0.53], "6664": [5.4, 0.09], "6665": [4.7, 0.06], "6676": [-7.2, 1.51], "6695": [-5.1, 1.48], "6696": [-0.4, 0.37], "6697": [-6.6, 1.95], "8010": [1.3, 0.64], "8020": [6, 0.33] }, "517": { "2501": [0.9, 0.13], "2502": [0.4, 0.07], "2503": [-1, 0.22], "2504": [0.2, 0.17], "2510": [-1.2, 0.09], "2512": [-2, 1.89], "2517": [3, 0.13], "2522": [-0.1, 0.51], "2523": [-1.6, 2.46], "2525": [2.1, 0.77], "2526": [0.2, 0.77], "3003": [1.4, 0.1], "3004": [-0, 0.09], "3031": [0.9, 0.08], "3032": [-6, 1.07], "3033": [-6.6, 0.46], "3036": [-5.8, 0.23], "3039": [-1.4, 0.78], "3046": [-3.6, 1.69], "3050": [-1.1, 2], "3053": [-0.5, 0.91], "3065": [-0.7, 0.04], "3068": [0.7, 0.38], "3071": [-5.1, 1.74], "3072": [-3.7, 0.73], "3073": [-2.6, 2.11], "3074": [-3.6, 1.36], "3075": [-5.4, 0.14], "3078": [-3.4, 1.45], "3083": [1.4, 0.07], "3084": [-0.6, 0.04], "3087": [-4, 0.57], "3089": [0.7, 0.03], "3091": [-2.1, 1.23], "3095": [-2.2, 1.04], "3100": [0.7, 0.03], "3102": [0.9, 0.2], "3109": [4.4, 1.31], "3110": [-2.9, 0.29], "3115": [-1.9, 0.22], "3116": [-3.8, 0.64], "3118": [-1.5, 0.27], "3119": [0.9, 0.14], "3124": [-4.8, 2.15], "3135": [0.6, 0.05], "3137": [-0.1, 0.13], "3139": [-3.4, 0.93], "3143": [-1.5, 0.11], "3146": [0.4, 0.08], "3152": [-2.2, 0.05], "3153": [-9.7, 0.38], "3156": [-0, 0.85], "3157": [-1.1, 0.04], "3161": [-0.8, 0.21], "3165": [-8.9, 0.14], "3181": [-0.2, 2.06], "3302": [-2.5, 0.59], "3430": [3.6, 0.06], "3508": [3.5, 0.08], "3742": [-5.8, 1.11], "3748": [-0.1, 0.52], "3814": [-4.1, 2.54], "4005": [0.9, 1.08], "4011": [1.8, 2.43], "4401": [1.5, 0.26], "4628": [-2.1, 0.97], "4629": [-1.9, 0.07], "4633": [-0.4, 0.02], "4645": [-0.1, 0.02], "4646": [-0.2, 0.05], "6333": [5.4, 0.08], "6609": [-9.4, 1.26], "6610": [-2.7, 0.23], "6621": [0.4, 2.75], "6653": [-2, 0.15], "6655": [-0.9, 0.11], "6657": [-0.9, 0.03], "6662": [-0.8, 0.51], "6664": [-0.3, 0.23], "6665": [-1.6, 0.11], "6672": [-3, 2.31], "6673": [-3.3, 0.56], "6675": [-1.2, 0.19], "6676": [-6.4, 0.33], "6692": [-1.5, 1.11], "6694": [-4, 2.12], "6695": [-9.9, 0.32], "6696": [-0.6, 1.54], "6697": [-5.1, 0.5], "6699": [-5.1, 1.64], "8010": [-0.5, 0.21], "8020": [2.5, 0.29] }, "518": { "2065": [2.6, 1.92], "2501": [-1.4, 1.39], "2502": [-1, 1.01], "2503": [1.5, 0.13], "2504": [-0.8, 0.6], "2510": [1.2, 0.47], "2512": [-2, 2.34], "2522": [-1.1, 1.24], "2523": [-7.2, 1.51], "2524": [2.3, 2.68], "2525": [-0.7, 2.4], "2526": [-2.6, 1.95], "3003": [0.9, 0.19], "3004": [0.2, 0.41], "3031": [-7.3, 0.4], "3032": [-8.6, 0.76], "3033": [-6.5, 1.19], "3036": [-10.1, 0.58], "3046": [-6.9, 1.05], "3050": [0.3, 1.52], "3065": [-3.1, 0.86], "3072": [-6.5, 1.08], "3073": [-0.6, 2.78], "3075": [-4.6, 1.1], "3083": [-1, 0.5], "3084": [-1.7, 0.46], "3085": [-4.9, 0.48], "3087": [-1.2, 0.43], "3089": [-0.6, 0.05], "3091": [-3.2, 0.85], "3094": [-6.5, 1.47], "3095": [-5.9, 1.91], "3100": [-0.9, 0.36], "3102": [0.2, 0.2], "3109": [3.8, 2.18], "3110": [-0.7, 1.13], "3115": [-2.3, 0.25], "3116": [-1.9, 0.34], "3118": [-0.3, 0.05], "3119": [0.6, 0.72], "3124": [-4.2, 0.37], "3135": [-1.2, 0.07], "3137": [-0, 0.14], "3143": [-0.3, 0.69], "3146": [-0.5, 0.73], "3152": [-1, 0.08], "3153": [-4.8, 0.33], "3157": [-1.8, 0.06], "3161": [-0.6, 1.14], "3165": [-3.3, 0.12], "3302": [-3.8, 0.53], "3430": [1.5, 0.46], "3742": [-1.2, 2.3], "3748": [-2.5, 2.71], "4005": [2.1, 0.26], "4011": [0.3, 2.38], "4401": [-2.6, 1.27], "4628": [-0.4, 0.48], "4629": [0.7, 0.54], "4633": [0.8, 0.53], "4645": [-0.7, 0.04], "4646": [-0.5, 0.06], "6333": [-0.7, 2.41], "6653": [0.2, 0.1], "6655": [0.1, 0.05], "6657": [1.3, 0.39], "6664": [-3.1, 1.72], "6665": [-2.5, 0.77], "6672": [-4.9, 0.54], "6675": [-2.3, 2.19], "6676": [-10.1, 0.47], "6695": [-8.2, 0.8], "6696": [0.2, 0.74], "6697": [-7, 1.37], "6699": [-3.7, 2.66], "8010": [-1, 0.59], "8020": [1, 1.08] }, "523": { "2501": [-1.6, 1.45], "2504": [1.1, 0.25], "2510": [-3.7, 2.58], "2512": [-1.2, 0.33], "2517": [4.1, 0.28], "2523": [1.6, 0.1], "2525": [-1.5, 2.59], "3004": [-0.5, 1.07], "3031": [1.3, 0.03], "3032": [-0.9, 0.07], "3033": [1.4, 0.09], "3036": [1.9, 0.04], "3039": [-1.6, 2.16], "3046": [1.1, 0.15], "3053": [-1.9, 1.87], "3065": [1, 0.49], "3071": [-1.6, 1.46], "3072": [2.1, 0.06], "3073": [-0.9, 1.09], "3074": [-0.8, 1.03], "3075": [-5, 1.14], "3078": [-0.8, 1.81], "3083": [-7.6, 1.08], "3084": [-3.9, 0.75], "3085": [-0.4, 0.05], "3087": [-1, 0.41], "3089": [-3.2, 1.51], "3091": [-1, 0.38], "3094": [-1.8, 0.28], "3095": [2.4, 0.25], "3102": [-1, 2.41], "3110": [-2.4, 1.52], "3115": [-6.4, 1.4], "3118": [-8.5, 2.12], "3124": [-4.6, 0.47], "3139": [1.6, 0.18], "3142": [3, 0.54], "3143": [0.7, 0.19], "3146": [4, 1.09], "3153": [0.7, 0.07], "3156": [2.9, 0.3], "3157": [-4.1, 0.52], "3179": [-1.1, 2.42], "3181": [2.7, 2.6], "3302": [-1.2, 0.45], "3508": [-0.7, 1], "3742": [-1.2, 1.8], "3748": [-4.1, 1.2], "3814": [1.8, 0.3], "4011": [-0.9, 2.72], "4401": [1.8, 0.81], "4645": [-5.4, 1.98], "6333": [8.9, 0.2], "6609": [-7.6, 0.67], "6665": [-2.3, 0.31], "6672": [-0.8, 0.15], "6673": [0.2, 0.14], "6675": [-2.6, 1.01], "6676": [0.4, 0.03], "6694": [-0, 0.65], "6695": [-3.9, 0.21], "6696": [-1.3, 0.19], "6697": [4.8, 0.2], "6698": [-4.3, 1.34], "6699": [0.9, 0.63] }, "526": { "2065": [4.3, 1.15], "2501": [-0.7, 0.17], "2502": [0.8, 0.04], "2503": [-7.2, 1.44], "2504": [-2.2, 0.07], "2510": [-1.7, 0.95], "2517": [-1.7, 1.01], "2524": [4.2, 0.32], "2525": [2.3, 0.48], "3003": [-1.9, 1.57], "3031": [-7.3, 2.03], "3036": [-10.4, 1.61], "3039": [-3.7, 1.41], "3050": [1.2, 0.11], "3053": [0.5, 1.43], "3065": [0.3, 0.09], "3068": [1, 0.19], "3073": [-0.9, 1.95], "3075": [-1.5, 0.06], "3083": [0.5, 0.04], "3084": [0.2, 0.03], "3087": [-2.8, 2.74], "3089": [-8.2, 0.31], "3091": [-0.2, 2.38], "3100": [-7.9, 1.01], "3102": [-6.9, 1.43], "3107": [-1.8, 2], "3109": [4.4, 0.24], "3110": [-1.8, 0.18], "3115": [-4.2, 1.45], "3116": [-3.2, 1.55], "3118": [-5.5, 0.27], "3119": [-0.5, 0.1], "3135": [-8.8, 0.45], "3137": [-6.5, 0.87], "3143": [0.3, 0.08], "3152": [-9, 0.81], "3153": [-7.4, 1.34], "3157": [-8, 0.74], "3165": [-6.6, 1.02], "3181": [2.2, 2.38], "3190": [3.1, 0.52], "3222": [2.4, 1.73], "3430": [-5.8, 1.66], "3742": [0.2, 0.77], "3748": [-2.2, 0.53], "4005": [-0.1, 0.28], "4401": [-0.3, 0.17], "4628": [-4.2, 2.81], "4629": [-3, 1.73], "4633": [1.1, 0.17], "4645": [-9.1, 0.27], "4646": [-8.8, 0.48], "6333": [-3.1, 1.69], "6610": [-1.8, 2.03], "6653": [-9.7, 0.52], "6655": [-11.7, 1], "6657": [-2.5, 1.17], "6662": [1.6, 0.76], "6664": [0.2, 0.1], "6665": [-1, 0.06], "6676": [-9.2, 2.11], "6695": [-8.7, 1.63], "8010": [-1.9, 1.13], "8020": [2.6, 0.25] }, "53": { "2065": [6.3, 0.4], "2501": [-1.5, 0.18], "2502": [-0.6, 0.07], "2503": [-1.1, 0.18], "2504": [-0.6, 0.05], "2510": [-0.4, 0.15], "2512": [-2.5, 0.56], "2517": [-2.9, 0.67], "2522": [-0.4, 0.53], "2524": [8.1, 0.23], "2525": [3.7, 0.27], "2526": [0.9, 0.64], "3003": [0.1, 0.07], "3004": [-1.1, 0.21], "3031": [-3.9, 0.25], "3032": [-5.9, 0.75], "3033": [-4.5, 0.88], "3036": [-4.7, 0.38], "3039": [-3.5, 0.91], "3046": [-1.4, 0.6], "3050": [4.6, 0.21], "3053": [-0.9, 1.3], "3065": [-0.2, 0.09], "3068": [-1.9, 0.19], "3071": [-3.9, 1.76], "3072": [-3.2, 0.98], "3073": [-2.6, 0.57], "3074": [-3.7, 1.9], "3075": [-1.2, 0.05], "3078": [-3.9, 0.6], "3083": [0.4, 0.03], "3084": [-0.5, 0.03], "3087": [-1.4, 0.36], "3089": [-1.6, 0.04], "3091": [-1.6, 0.73], "3094": [-4.1, 2.02], "3095": [-2.9, 0.97], "3100": [-0.1, 0.09], "3102": [0.3, 0.19], "3107": [4.6, 0.61], "3109": [6.8, 0.16], "3110": [1.2, 0.07], "3115": [-0.8, 0.14], "3116": [-2.1, 0.36], "3118": [-0.6, 0.03], "3119": [0.8, 0.03], "3124": [-5.8, 0.85], "3135": [-2.2, 0.08], "3137": [-1.3, 0.1], "3139": [2.8, 2.13], "3142": [0.5, 1.48], "3143": [1.8, 0.08], "3146": [-1.8, 0.49], "3152": [-0.2, 0.16], "3153": [-7, 0.46], "3156": [-2.1, 2.17], "3157": [-1.2, 0.11], "3161": [-2.8, 0.52], "3165": [-5.3, 0.17], "3181": [0.9, 1.3], "3190": [5.4, 0.23], "3222": [4.6, 0.71], "3302": [-5.1, 1.32], "3430": [0.2, 0.33], "3508": [-4.6, 0.35], "3742": [2, 0.29], "3748": [-2.8, 0.53], "3814": [-1.6, 1.84], "4005": [2, 0.13], "4011": [2.2, 2.44], "4401": [1, 0.14], "4628": [-1.9, 0.18], "4629": [-0.4, 0.13], "4633": [-0.9, 0.14], "4645": [-1.9, 0.04], "4646": [-1.4, 0.04], "6333": [-2.7, 0.86], "6609": [-5.7, 1.74], "6610": [-2.9, 1.03], "6617": [-0.6, 2.2], "6620": [-0.8, 1.99], "6621": [-0.3, 2.77], "6631": [-2.1, 2.49], "6653": [-4.6, 0.23], "6655": [-0.6, 0.06], "6657": [0.7, 0.14], "6662": [1.6, 0.21], "6664": [-1.3, 0.13], "6665": [-1, 0.08], "6672": [-5.8, 0.8], "6673": [-3.5, 1.74], "6675": [-4.3, 0.42], "6676": [-5.2, 0.31], "6692": [-3.4, 1.85], "6694": [-0.8, 2.2], "6695": [-8.2, 0.67], "6696": [-1.1, 0.49], "6697": [-5.6, 0.45], "6698": [-3.2, 2.06], "6699": [-3.3, 0.74], "8010": [-2.9, 0.58], "8020": [2.7, 0.19] }, "54": { "2065": [5.2, 1.57], "2501": [0.6, 0.13], "2502": [2.2, 0.04], "2503": [0.1, 0.14], "2504": [-0.8, 0.07], "2510": [0.5, 0.2], "2512": [-1.7, 0.52], "2517": [-0.3, 0.78], "2522": [0.3, 0.34], "2524": [6, 0.9], "2525": [3.5, 0.45], "2526": [-0.9, 1.61], "3003": [1.4, 0.11], "3004": [-0, 0.24], "3031": [-0.5, 0.25], "3032": [-4.9, 1.65], "3033": [-3.6, 1.42], "3036": [-3.2, 0.71], "3039": [-1.5, 0.79], "3046": [-1.5, 1.15], "3050": [3.9, 0.3], "3053": [-0.3, 1.25], "3065": [-0.3, 0.1], "3068": [2.7, 0.14], "3071": [-2.8, 2.22], "3072": [-3.4, 1.48], "3073": [-0.5, 0.31], "3074": [-3.3, 1.95], "3075": [1.9, 0.05], "3078": [-2, 1.18], "3083": [1.7, 0.04], "3084": [1.3, 0.03], "3087": [1.4, 0.56], "3089": [-0.4, 0.03], "3091": [-1.9, 0.72], "3100": [0.7, 0.1], "3102": [1.2, 0.14], "3107": [-0.4, 2.78], "3109": [5.6, 0.43], "3110": [2.7, 0.11], "3115": [-1.2, 0.13], "3116": [-2.4, 0.4], "3118": [-0.4, 0.02], "3119": [2.2, 0.15], "3124": [-3.2, 0.82], "3135": [-0.6, 0.04], "3137": [-0.2, 0.08], "3139": [2.7, 2.59], "3142": [0.8, 2.7], "3143": [4.1, 0.09], "3146": [0.1, 0.37], "3152": [-0.8, 0.16], "3153": [-6.2, 0.42], "3156": [-0.8, 2.27], "3157": [0.3, 0.06], "3161": [-1.9, 0.94], "3165": [-4.9, 0.14], "3181": [3, 1.69], "3190": [-3.5, 0.88], "3302": [-2.2, 0.93], "3430": [2.3, 0.21], "3508": [-2.2, 1.69], "3742": [0.3, 0.44], "3748": [0.2, 0.27], "3814": [-1.2, 2.76], "4005": [-0.1, 0.13], "4401": [-0.3, 0.15], "4628": [-1, 0.18], "4629": [-0.1, 0.16], "4633": [1.1, 0.12], "4645": [-0.8, 0.02], "4646": [-0.3, 0.03], "6333": [-0.7, 0.82], "6609": [-4.3, 1.87], "6610": [-0.9, 1.68], "6631": [-0.7, 2.67], "6653": [-2.7, 0.18], "6655": [-0.6, 0.04], "6657": [0.9, 0.22], "6662": [2.8, 0.18], "6664": [0.9, 0.1], "6665": [1.1, 0.07], "6672": [-2.3, 1.45], "6675": [-1.8, 1.7], "6676": [-3.1, 0.49], "6692": [0.7, 2.64], "6695": [-7.8, 0.49], "6696": [0.5, 0.13], "6697": [-2.5, 0.77], "6699": [-2.9, 2.24], "8010": [-1.9, 0.53], "8020": [2.3, 0.22] }, "55": { "2501": [-2.1, 0.15], "2502": [-4.1, 0.33], "2503": [-5.7, 0.69], "2504": [2, 0.23], "2510": [-0.6, 0.21], "2512": [1, 0.19], "2517": [5.2, 0.07], "2523": [-1.4, 2.44], "2525": [-0.1, 1.54], "3003": [-8.2, 1.15], "3004": [-5.4, 1.74], "3031": [-2.6, 0.13], "3032": [0.7, 0.15], "3033": [-8.8, 0.32], "3036": [-4.8, 0.17], "3039": [-5.5, 1.03], "3046": [0.7, 0.41], "3050": [6.2, 1.03], "3053": [1.3, 0.49], "3065": [-1.1, 0.29], "3068": [-6.4, 1.64], "3071": [-6.7, 0.94], "3072": [-3.1, 0.42], "3073": [3.3, 0.05], "3074": [2.8, 0.11], "3075": [-7.3, 0.46], "3078": [1.9, 0.64], "3083": [-2.2, 0.2], "3084": [-3.4, 0.05], "3087": [3.7, 0.09], "3089": [-5.4, 0.07], "3091": [1.8, 0.07], "3095": [0.5, 0.75], "3100": [-4, 0.1], "3102": [-3, 0.29], "3110": [-5.7, 1.17], "3115": [-2.8, 0.08], "3116": [-3.1, 0.39], "3118": [-6.7, 0.42], "3124": [2.2, 0.1], "3135": [-4.7, 0.12], "3137": [-5.8, 0.72], "3139": [0.9, 0.4], "3142": [5.7, 1.47], "3143": [-0.8, 0.17], "3146": [-3.8, 0.05], "3152": [-5, 0.75], "3153": [2.3, 0.02], "3156": [3.7, 0.34], "3157": [-5.2, 0.13], "3161": [0.3, 0.41], "3165": [-12.8, 0.32], "3179": [-1.6, 2.78], "3181": [3.3, 0.37], "3302": [2.3, 0.02], "3430": [-2.3, 0.32], "3508": [-2.5, 1.23], "3742": [-1.8, 1.92], "3748": [0.6, 0.03], "3814": [0.6, 0.28], "4011": [1.1, 1.4], "4401": [1.6, 0.47], "4628": [-7.1, 2.07], "4629": [-3.8, 1.55], "4633": [-4.5, 0.16], "4645": [-5.8, 0.05], "4646": [-6.7, 0.09], "6333": [5.1, 0.04], "6609": [-11.6, 0.27], "6610": [-1.8, 1.09], "6631": [4.4, 0.12], "6653": [-8.3, 0.37], "6655": [-8.2, 0.43], "6657": [-6.4, 0.85], "6662": [-1.2, 1.02], "6664": [-6.4, 0.82], "6665": [-1, 0.13], "6672": [1.1, 0.02], "6673": [-2.2, 0.54], "6675": [-3, 1.08], "6676": [-1.7, 0.14], "6692": [-4.5, 1.14], "6694": [-1.5, 0.6], "6695": [-4.3, 0.12], "6696": [3.7, 0.33], "6697": [0.1, 0.15], "6698": [2.5, 0.31], "6699": [1.4, 0.57], "8010": [-5.7, 1.08], "8020": [-3.4, 0.89] }, "555": { "2065": [8.7, 1.66], "2501": [-6.3, 0.37], "2502": [-7.8, 0.9], "2504": [0.4, 0.33], "2510": [-3.5, 2.12], "2512": [-3.1, 0.85], "2517": [2, 0.08], "2524": [5.8, 1.24], "2525": [-1.5, 1.21], "3004": [-0.2, 0.19], "3031": [-2.4, 0.13], "3032": [-4.2, 1.1], "3033": [-2.1, 0.13], "3036": [-1.4, 0.09], "3039": [-5.3, 1.36], "3046": [3.1, 0.64], "3050": [-1.4, 2.17], "3053": [-5.7, 0.58], "3065": [-0.6, 0.38], "3068": [-4.8, 2.55], "3071": [-4.6, 0.66], "3072": [-3.6, 0.81], "3073": [-5.6, 0.49], "3074": [-3.2, 0.4], "3075": [-5, 0.69], "3078": [-1.5, 0.91], "3083": [-7.3, 0.23], "3084": [-8.9, 0.3], "3087": [-3, 1.06], "3089": [-5.6, 2.07], "3091": [-0.9, 1.45], "3095": [-1.1, 0.83], "3100": [-2.9, 2.45], "3109": [6.7, 0.93], "3110": [0.2, 0.39], "3115": [-4.6, 2.03], "3119": [-0.7, 0.48], "3135": [0.7, 2.21], "3139": [1.6, 0.53], "3142": [0.7, 0.04], "3143": [-0.4, 0.31], "3146": [-1.1, 2.42], "3153": [-6.9, 0.53], "3156": [0.2, 0.12], "3157": [-0.8, 0.66], "3161": [-5.7, 0.28], "3179": [2.7, 0.18], "3181": [1.1, 0.86], "3190": [1.9, 2.03], "3508": [-1.3, 0.59], "3742": [2, 0.51], "3748": [-6.7, 0.51], "3814": [-1.1, 0.04], "4004": [1.8, 0.29], "4005": [1, 0.72], "4401": [-0.8, 0.57], "4645": [-3.1, 0.67], "4646": [-0.5, 2.5], "6333": [2.2, 0.05], "6609": [-8.7, 0.26], "6610": [-6.1, 0.46], "6631": [-1.1, 0.93], "6653": [-4.6, 2.05], "6657": [3.2, 1.74], "6662": [-2.6, 1.38], "6664": [-8.2, 1.67], "6665": [-2.2, 0.49], "6672": [-2.6, 1.58], "6673": [-1.8, 0.78], "6675": [-1.5, 1.53], "6676": [-2.7, 0.04], "6692": [-1.7, 0.49], "6694": [-1.2, 0.05], "6695": [-2.3, 0.07], "6696": [0.1, 0.03], "6697": [-0.1, 0.03], "6698": [0.9, 0.07], "6699": [1.3, 0.04], "8020": [1.1, 1.73] }, "56": { "2501": [2.4, 0.28], "2502": [3.8, 0.35], "2503": [-0.8, 2.6], "2504": [1.1, 0.42], "2510": [-1.5, 1.17], "2512": [2, 0.15], "2517": [4.5, 0.09], "2523": [3.9, 1.37], "2525": [-0.9, 2.2], "3003": [-0.3, 0.98], "3004": [0.4, 0.07], "3031": [2.4, 0.06], "3032": [0.1, 0.28], "3033": [1.7, 0.1], "3036": [3.6, 0.06], "3039": [-1.6, 0.99], "3046": [-0.3, 0.39], "3050": [0.1, 1.67], "3053": [0, 0.55], "3065": [0.6, 0.42], "3068": [2, 0.86], "3071": [-0.8, 0.39], "3072": [0.8, 0.27], "3073": [0.1, 0.05], "3074": [2.5, 0.16], "3075": [-3.3, 0.49], "3078": [1, 0.76], "3083": [2.3, 0.27], "3084": [0.5, 0.17], "3087": [0.2, 0.73], "3089": [-3.2, 1.26], "3091": [-0.6, 0.44], "3094": [-0, 1.83], "3095": [3.3, 0.52], "3100": [-2, 2.27], "3110": [-3.1, 0.97], "3115": [-2.4, 1.54], "3118": [-2.5, 1.14], "3119": [0.8, 0.62], "3124": [0.5, 0.56], "3139": [2.7, 0.63], "3142": [3.7, 0.34], "3143": [0.3, 0.29], "3146": [1.6, 0.97], "3153": [0.3, 0.1], "3156": [3.3, 0.28], "3157": [-1.8, 0.93], "3161": [-0.9, 0.56], "3179": [4.2, 0.43], "3181": [1.6, 1.34], "3302": [1.4, 0.49], "3430": [1.4, 2.22], "3508": [1.8, 0.3], "3742": [-0.6, 1.83], "3748": [0.7, 0.3], "3814": [0.5, 0.08], "4004": [3.2, 0.52], "4401": [1.9, 0.79], "4633": [2.2, 1.6], "4645": [0.4, 0.8], "6333": [5.2, 0.09], "6609": [-7.6, 0.34], "6610": [-1.8, 0.23], "6631": [1.4, 0.13], "6653": [-2, 1.71], "6655": [-4, 2.76], "6662": [-0.3, 1.43], "6664": [1, 0.77], "6665": [-0.2, 0.38], "6672": [-0.3, 0.42], "6673": [2.3, 0.45], "6675": [-0.7, 0.53], "6676": [-0, 0.03], "6692": [-0.4, 0.49], "6694": [2.1, 0.08], "6695": [-1.9, 0.1], "6696": [0.8, 0.03], "6697": [-0.2, 0.03], "6698": [3.6, 0.07], "6699": [3.8, 0.09], "8020": [2.4, 1.57] }, "57": { "2065": [3.4, 1.37], "2501": [-2.8, 0.16], "2502": [-0.4, 0.04], "2503": [0.5, 0.03], "2504": [-1.7, 0.09], "2510": [-2.1, 0.22], "2512": [-1.6, 0.64], "2517": [-2.3, 1.02], "2522": [-1.7, 0.98], "2524": [4.8, 0.54], "2525": [0.2, 0.46], "2526": [-0.1, 0.76], "3003": [-0.5, 0.09], "3004": [-0.9, 0.22], "3031": [-3.5, 0.61], "3036": [-10.5, 1.38], "3039": [-2.6, 1.05], "3046": [-0.4, 1.14], "3050": [3.6, 0.52], "3053": [-0.9, 1.67], "3065": [-1.3, 0.04], "3068": [-0.4, 0.15], "3073": [-2.8, 0.65], "3075": [-2.9, 0.05], "3083": [-0.1, 0.04], "3084": [-0.5, 0.03], "3087": [-2.1, 0.37], "3089": [-0.8, 0.04], "3091": [-2.1, 1.25], "3100": [1.2, 0.12], "3102": [0.5, 0.3], "3107": [-0.1, 1.89], "3109": [5.2, 0.32], "3110": [-2.4, 0.18], "3115": [0.7, 0.1], "3116": [-2.4, 0.13], "3118": [-0.1, 0.03], "3119": [-0.9, 0.06], "3124": [-1.7, 2.24], "3135": [-1, 0.1], "3137": [-1.2, 0.07], "3143": [-0.1, 0.08], "3146": [-1.9, 0.83], "3152": [-3.2, 0.83], "3153": [-4.8, 0.62], "3157": [-3.4, 0.2], "3161": [-2.8, 0.51], "3165": [-3, 0.07], "3181": [1.4, 1.81], "3190": [0.6, 0.8], "3222": [1.4, 2.43], "3302": [-2.3, 2.45], "3430": [-0.2, 0.35], "3742": [-5.8, 0.61], "3748": [-2, 0.68], "4005": [0, 0.06], "4011": [0.4, 1.98], "4401": [-0, 0.17], "4628": [-1.6, 0.07], "4629": [-1.5, 0.15], "4633": [-0.6, 0.09], "4645": [-1.3, 0.05], "4646": [-0.4, 0.18], "6333": [-1.5, 1.39], "6609": [-5, 2.56], "6610": [-2.7, 2.32], "6653": [0.2, 0.03], "6655": [-1.1, 0.13], "6657": [-1.5, 0.19], "6662": [-1.9, 0.48], "6664": [-0.4, 0.1], "6665": [-1.9, 0.06], "6675": [-4.8, 1.96], "6676": [-4.8, 0.89], "6695": [-8.2, 0.38], "6696": [-0.9, 0.31], "6697": [-3.2, 1.54], "8010": [-0.3, 0.09], "8020": [1.8, 0.23] }, "58": { "2501": [1.4, 0.1], "2502": [0.9, 0.13], "2504": [1.4, 0.18], "2510": [0.2, 0.95], "2512": [0.5, 0.72], "2517": [3.4, 0.05], "2523": [-0.1, 2.8], "2524": [0.1, 1.76], "2525": [2.6, 0.87], "3031": [-0.6, 0.21], "3032": [-4.2, 1.11], "3033": [1.7, 0.18], "3036": [0.9, 0.16], "3039": [-3, 0.69], "3046": [-1.5, 0.98], "3050": [3.3, 0.47], "3053": [2.3, 0.07], "3065": [0.9, 0.06], "3068": [-0.3, 0.37], "3071": [1.7, 0.06], "3072": [-2, 0.77], "3073": [2.1, 0.18], "3074": [1.4, 0.11], "3075": [-2, 0.11], "3078": [0.8, 0.46], "3083": [-0.5, 0.1], "3084": [-2.4, 0.06], "3087": [-0.3, 1.39], "3089": [-3.8, 1.51], "3091": [1.3, 0.66], "3094": [-2, 2.39], "3095": [-1.6, 1.32], "3100": [-3.2, 2.14], "3109": [2.2, 1.08], "3110": [-2.1, 0.59], "3115": [-2.9, 1.95], "3116": [0.6, 0.5], "3118": [-4.2, 1.27], "3119": [-3.8, 2.24], "3124": [-4.2, 1.7], "3139": [1.7, 0.59], "3142": [4.3, 0.5], "3143": [1.3, 0.13], "3146": [2.3, 1.13], "3153": [-0.2, 0.13], "3156": [4.1, 0.14], "3157": [-4.3, 1.11], "3161": [1.7, 0.05], "3179": [-0.4, 1.57], "3181": [3.9, 0.9], "3190": [-2.7, 1.91], "3302": [3.6, 0.44], "3430": [2.7, 1.55], "3508": [-1.2, 0.71], "3742": [-3, 0.62], "3748": [0.6, 0.19], "3814": [0.8, 0.48], "4004": [0.2, 2.09], "4401": [3.4, 0.24], "4633": [3.1, 0.7], "4645": [-3.6, 1.08], "6333": [2.6, 0.03], "6609": [-6.2, 0.26], "6610": [-0.7, 0.05], "6631": [1.2, 0.19], "6653": [-4.5, 0.9], "6662": [0.2, 0.76], "6664": [0.3, 0.32], "6665": [0.7, 0.14], "6672": [-2, 1.15], "6673": [-1.5, 0.87], "6675": [-0.5, 0.68], "6676": [-1.3, 0.15], "6692": [0.6, 0.05], "6694": [5.4, 0.29], "6695": [-2.6, 0.19], "6696": [5.3, 0.18], "6697": [0.8, 0.06], "6698": [3.4, 0.23], "6699": [1.8, 0.23], "8020": [1, 0.74] }, "59": { "2501": [2.9, 0.06], "2502": [3, 0.06], "2503": [-8, 0.14], "2504": [1.5, 0.11], "2510": [-4.4, 0.47], "2512": [1.8, 0.22], "2517": [4.4, 0.05], "2522": [-1.9, 2.08], "2523": [0.5, 1.29], "2524": [3.5, 1.33], "2525": [3.4, 0.55], "2526": [-2.5, 1.56], "3003": [-7.5, 0.23], "3004": [1.8, 0.22], "3031": [1.7, 0.04], "3032": [-0.7, 0.43], "3033": [1, 0.08], "3036": [2.6, 0.04], "3039": [0.1, 0.32], "3046": [0.7, 0.48], "3050": [1.8, 0.59], "3053": [0.1, 0.1], "3065": [1.9, 0.1], "3068": [2.1, 0.21], "3071": [-0.9, 0.18], "3072": [2.2, 0.3], "3073": [0.5, 0.21], "3074": [1.5, 0.17], "3075": [-0.4, 0.08], "3078": [0.4, 0.41], "3083": [2.7, 0.05], "3084": [1.5, 0.04], "3087": [-2, 0.61], "3089": [-7.3, 0.12], "3091": [-1, 0.65], "3094": [-0.2, 1.84], "3095": [1.8, 0.35], "3100": [-6.5, 0.36], "3102": [-2.8, 0.83], "3109": [5.7, 0.63], "3110": [-0.1, 0.28], "3115": [-6.8, 0.3], "3116": [-5.4, 0.77], "3118": [-7.2, 0.08], "3119": [2.4, 0.19], "3124": [-2.5, 1.13], "3135": [-6.5, 0.22], "3137": [-8.4, 0.21], "3139": [1.8, 0.52], "3142": [4.9, 0.17], "3143": [1.8, 0.1], "3146": [3, 0.58], "3152": [-2.6, 1.59], "3153": [-2.8, 0.19], "3156": [3.1, 0.12], "3157": [-3.2, 0.21], "3161": [-0, 0.11], "3165": [-7.8, 0.42], "3179": [2.2, 0.39], "3181": [3.7, 0.8], "3190": [-0, 1.32], "3302": [-0.5, 1.08], "3430": [-1.7, 0.44], "3508": [2.8, 0.19], "3742": [-1.5, 0.5], "3748": [1.5, 0.1], "3814": [2.5, 0.1], "4004": [3.3, 0.4], "4005": [-8.2, 0.16], "4401": [2.1, 0.2], "4628": [-9.6, 0.24], "4629": [-9.1, 0.33], "4633": [0.2, 0.33], "4645": [-7.5, 0.09], "4646": [-6.6, 0.25], "6333": [2.9, 0.04], "6609": [-6.5, 0.25], "6610": [-0.8, 0.06], "6631": [0.4, 0.54], "6653": [-7.1, 0.14], "6655": [-7.7, 0.28], "6657": [-5.4, 0.43], "6662": [-0, 0.54], "6664": [2.1, 0.15], "6665": [1.1, 0.09], "6672": [-1.7, 0.89], "6673": [1.8, 0.27], "6675": [1.2, 0.7], "6676": [0.1, 0.03], "6692": [0.3, 0.06], "6694": [3.2, 0.11], "6695": [-1.8, 0.07], "6696": [0.8, 0.03], "6697": [-0.1, 0.02], "6698": [3.1, 0.07], "6699": [2.9, 0.06], "8010": [-6.3, 0.33], "8020": [2.6, 0.38] }, "6": { "2501": [3, 0.06], "2502": [1, 0.07], "2504": [0.2, 0.09], "2510": [-4.6, 1.43], "2512": [-6.4, 1.39], "2517": [-0.2, 0.15], "2523": [-4.3, 1.74], "2524": [1.7, 2.61], "2525": [1.9, 0.71], "2526": [-3.1, 1.76], "3004": [-0.6, 0.52], "3031": [-4.6, 0.31], "3032": [-7.1, 1.05], "3033": [-2.7, 0.39], "3036": [-4.5, 0.29], "3039": [-2, 0.63], "3046": [-2.7, 1.05], "3050": [-2.6, 2.23], "3053": [1.6, 0.13], "3065": [0.9, 0.12], "3068": [-1, 0.33], "3071": [0.2, 0.07], "3072": [-2, 0.36], "3073": [-4.5, 0.68], "3074": [-0.8, 0.27], "3075": [-0.9, 0.07], "3078": [-2.1, 0.69], "3083": [2.6, 0.05], "3084": [0.8, 0.04], "3085": [-0.3, 0.24], "3087": [-0.7, 0.42], "3091": [-2.5, 0.74], "3094": [-4.8, 1.68], "3095": [-0.6, 1.69], "3109": [2.1, 0.88], "3110": [-3.7, 0.4], "3118": [-7.2, 1.91], "3119": [-0.2, 0.41], "3124": [-3.3, 0.92], "3139": [-2.1, 1.13], "3142": [-0.4, 0.59], "3143": [0.3, 0.12], "3146": [-0.4, 2.49], "3153": [-4.3, 0.19], "3156": [1.6, 0.53], "3157": [-7, 2.46], "3161": [-0.7, 0.47], "3179": [-3.3, 1.47], "3181": [2.6, 0.49], "3190": [-1.2, 2.25], "3302": [-1.9, 0.73], "3504": [-1.8, 1.75], "3508": [-3.6, 1.31], "3742": [-0.9, 0.66], "3748": [0.3, 0.04], "3814": [-0.3, 0.65], "4004": [1.5, 1.79], "4011": [-0.7, 0.4], "4401": [1.8, 0.19], "4633": [-1.7, 2.06], "4645": [-7.4, 1.42], "6333": [-0, 0.1], "6609": [-6, 0.37], "6610": [-2.8, 0.45], "6617": [-2.7, 0.69], "6620": [-1.6, 1.03], "6621": [-2.7, 1.79], "6631": [-2.9, 0.19], "6653": [-6, 2.24], "6662": [-1, 0.71], "6664": [-0.5, 0.23], "6665": [-0.6, 0.07], "6672": [-4.1, 0.65], "6673": [-3.1, 1.12], "6675": [-2.2, 1.69], "6676": [-4.2, 0.23], "6692": [-3.4, 0.9], "6694": [1.2, 0.6], "6695": [-5.5, 0.33], "6696": [-4.3, 0.38], "6697": [-3.2, 0.24], "6698": [-0.5, 0.37], "6699": [-2.1, 0.38], "8020": [-0.6, 0.65] }, "60": { "2501": [-2.1, 1.18], "2502": [-3, 0.75], "2503": [-1, 0.12], "2504": [-1.4, 0.93], "2510": [0.2, 0.25], "2517": [-0.7, 2.18], "2522": [-1.2, 1.9], "2526": [0.2, 2.74], "3003": [0.3, 0.22], "3004": [0.3, 0.41], "3031": [0.5, 0.56], "3036": [-7.4, 1.76], "3065": [-4.9, 0.75], "3068": [-2.3, 2.76], "3075": [-4.8, 1.15], "3083": [-3.6, 0.58], "3084": [-4.5, 0.36], "3087": [-2, 0.94], "3089": [0.7, 0.07], "3091": [-0.4, 2.31], "3100": [1.6, 0.09], "3102": [-0, 0.47], "3110": [-1.4, 1.92], "3115": [-0.5, 0.22], "3116": [-2.9, 0.41], "3118": [-2.7, 1.41], "3119": [-2.6, 0.85], "3124": [-3.9, 1.83], "3135": [0.5, 0.09], "3137": [-0.4, 0.31], "3143": [-2.5, 0.84], "3146": [0.3, 0.51], "3152": [-0.1, 0.72], "3153": [-6.1, 0.96], "3157": [-0.8, 0.18], "3161": [-1, 1.03], "3165": [-4.4, 0.24], "3302": [0.4, 2.09], "3430": [3.3, 0.49], "3748": [-2.1, 2.65], "4005": [-1, 1.09], "4401": [-5.2, 1.66], "4628": [-2.6, 0.55], "4629": [-1.9, 0.75], "4633": [-2.5, 0.35], "4645": [0.1, 0.06], "4646": [0.2, 0.08], "6333": [-2, 1.64], "6653": [-1.7, 0.12], "6655": [0.1, 0.07], "6657": [-0.3, 0.45], "6664": [-5, 1.62], "6665": [-5, 0.81], "6676": [-2.4, 1.28], "6695": [-6.8, 1.13], "6697": [-2.2, 2.2], "8010": [-1.3, 0.92], "8020": [-2.8, 1.48] }, "61": { "2065": [1.9, 1.32], "2501": [-3.5, 1.14], "2502": [-6.2, 1.75], "2503": [0.7, 0.06], "2504": [-0.1, 0.61], "2510": [1.2, 0.52], "2517": [-0.7, 2.49], "2522": [-1, 0.73], "2526": [2.5, 0.47], "3003": [1.3, 0.07], "3004": [2.3, 0.18], "3031": [-0.3, 0.34], "3032": [-5.6, 2.72], "3036": [-5.7, 1.86], "3046": [-2.4, 2.24], "3065": [-0.3, 1.12], "3072": [-2.9, 2.03], "3075": [-3.5, 1.67], "3083": [-1.9, 0.71], "3084": [-6.5, 0.64], "3085": [-5.4, 1.11], "3087": [-1.8, 0.71], "3089": [-0, 0.03], "3091": [-2.8, 2.06], "3100": [1.8, 0.24], "3102": [0.6, 0.15], "3107": [2.5, 1.18], "3109": [6.3, 1.75], "3110": [-0.8, 1.23], "3115": [-0.4, 0.22], "3116": [-3.5, 0.38], "3118": [-1.2, 0.05], "3119": [-0.7, 0.51], "3124": [-6.4, 1.08], "3135": [-0.8, 0.05], "3137": [-0.6, 0.11], "3143": [0.4, 0.67], "3146": [1.2, 0.5], "3152": [-0.7, 0.36], "3153": [-6.8, 0.8], "3157": [-2.2, 0.07], "3161": [0.5, 0.57], "3165": [-4.5, 0.11], "3190": [2.5, 1.88], "3222": [1, 1.48], "3302": [-3.6, 1.51], "3430": [4.3, 0.25], "3504": [5, 0.68], "3742": [-2.6, 2.61], "4005": [-0.1, 0.54], "4011": [4.8, 0.87], "4401": [-1.2, 1.53], "4628": [-0.5, 0.42], "4629": [0.8, 0.35], "4633": [-1, 0.47], "4645": [-0.6, 0.03], "4646": [-0.8, 0.05], "6333": [-1.1, 1.9], "6616": [5.6, 0.73], "6617": [4.6, 0.61], "6620": [3.9, 1.48], "6621": [3.2, 0.67], "6653": [-1.7, 0.08], "6655": [-0.1, 0.04], "6657": [1.6, 0.15], "6664": [-2.8, 2.5], "6665": [-1.3, 0.9], "6672": [-7.2, 2.01], "6676": [-3.7, 0.96], "6695": [-8.7, 0.76], "6696": [0.1, 0.66], "6697": [-1.2, 1.71], "8010": [-1.4, 0.52], "8020": [-0.8, 1.91] }, "62": { "2501": [0.3, 0.06], "2502": [0.1, 0.09], "2503": [-7.3, 0.68], "2504": [-1.7, 0.14], "2510": [-2.3, 0.33], "2512": [-1.6, 0.59], "2517": [2.8, 0.05], "2522": [-0.8, 2.34], "2523": [1.7, 1.04], "2525": [1.4, 0.82], "3003": [-4.2, 0.73], "3004": [1.8, 0.25], "3031": [0.2, 0.06], "3032": [-0.6, 0.48], "3033": [0.9, 0.1], "3036": [1.6, 0.06], "3039": [-0.6, 0.41], "3046": [0.3, 0.55], "3050": [3.9, 1.07], "3053": [0.4, 0.1], "3065": [-1.6, 0.1], "3068": [-0.2, 0.29], "3071": [0.2, 0.06], "3072": [0, 0.27], "3073": [-0.3, 0.27], "3074": [0.7, 0.09], "3075": [-4.4, 0.13], "3078": [1, 0.05], "3083": [0, 0.06], "3084": [-0.6, 0.04], "3087": [-0.7, 0.68], "3089": [-6.2, 0.18], "3091": [-0.9, 0.55], "3094": [1.7, 1.3], "3095": [1.4, 0.38], "3100": [-5.7, 0.19], "3102": [-4.1, 0.83], "3109": [-0.6, 1.17], "3110": [-4.4, 0.43], "3115": [-5.4, 0.44], "3116": [-0.4, 2.19], "3118": [-5.4, 1], "3119": [0.7, 0.4], "3124": [-0.7, 1.19], "3135": [-5.7, 0.25], "3137": [-6.4, 0.48], "3139": [-1.1, 0.49], "3142": [2.3, 0.26], "3143": [-1.7, 0.14], "3146": [-4.1, 0.44], "3152": [-4.2, 1.37], "3153": [-2.2, 0.16], "3156": [1, 0.09], "3157": [-5.6, 0.44], "3161": [1.7, 0.13], "3165": [-8.9, 1.03], "3179": [0.1, 0.61], "3181": [2, 0.8], "3190": [-2.8, 2.31], "3302": [1.9, 0.91], "3430": [1.7, 0.48], "3508": [0.7, 0.09], "3742": [-5.4, 0.56], "3748": [0.2, 0.13], "3814": [0.7, 0.21], "4004": [-2.6, 1.35], "4005": [-2.8, 2.35], "4401": [-1.1, 0.22], "4628": [-7.2, 1.41], "4629": [-6.8, 0.68], "4633": [-1.3, 0.44], "4645": [-6.4, 0.16], "4646": [-5.4, 0.25], "6333": [2, 0.03], "6609": [-7.9, 0.2], "6610": [0, 0.04], "6631": [-0.1, 0.38], "6653": [-5.9, 0.85], "6655": [-6, 0.38], "6657": [0.3, 1.1], "6662": [0, 0.34], "6664": [-0.8, 0.22], "6665": [-2.2, 0.12], "6672": [-2.4, 0.95], "6673": [0.6, 0.32], "6675": [0.2, 0.38], "6676": [-0.4, 0.04], "6692": [0.6, 0.06], "6694": [2.3, 0.2], "6695": [-3.9, 0.11], "6696": [2.1, 0.08], "6697": [-0.2, 0.04], "6698": [2.1, 0.15], "6699": [1, 0.09], "8010": [-2.7, 2.42], "8020": [-0, 0.57] }, "63": { "2065": [1.2, 1.65], "2501": [-3.5, 0.55], "2502": [-3.7, 0.68], "2503": [0.4, 0.02], "2504": [0.4, 0.2], "2510": [-3.2, 0.24], "2512": [-2.2, 2.03], "2517": [-3, 1], "2522": [-2.2, 0.68], "2524": [4.6, 2.69], "2525": [-0.1, 1.61], "2526": [-2.5, 0.61], "3003": [-0.4, 0.05], "3004": [-2.7, 0.13], "3031": [-4.1, 0.27], "3033": [-5.3, 2.35], "3036": [-7.2, 1.04], "3039": [1.4, 2.03], "3046": [-3.3, 1.6], "3065": [-0, 0.14], "3072": [-6.6, 1.79], "3074": [-1.2, 2.16], "3075": [-4, 0.63], "3083": [0.9, 0.19], "3084": [-4.9, 0.29], "3085": [-8.5, 1.89], "3087": [-4.6, 0.36], "3089": [-2.1, 0.03], "3091": [-3.7, 1.62], "3100": [-3, 0.17], "3102": [-1, 0.15], "3109": [4.4, 2.35], "3110": [-1.3, 0.36], "3115": [-3.2, 0.11], "3116": [-0.2, 0.02], "3118": [-2.2, 0.03], "3119": [0.3, 0.19], "3124": [-3.1, 1.63], "3135": [-2, 0.04], "3137": [-1.8, 0.1], "3143": [-0.3, 0.19], "3146": [-2.2, 0.3], "3152": [-1.1, 0.71], "3153": [-3.7, 0.16], "3157": [-3.9, 0.05], "3161": [-3.1, 0.32], "3165": [-2.5, 0.04], "3302": [-3, 0.86], "3430": [0.2, 0.19], "3508": [-4.8, 1.76], "3742": [-0.2, 0.72], "3748": [-3.8, 1.06], "3814": [-3.6, 2.4], "4005": [-2.6, 0.62], "4011": [1, 0.98], "4401": [-0.2, 0.43], "4628": [-3.3, 0.36], "4629": [0.1, 0.27], "4633": [0.8, 0.09], "4645": [-1.9, 0.02], "4646": [-1.5, 0.11], "6333": [-6.9, 1.2], "6609": [-5.3, 2.52], "6617": [-1, 2.59], "6620": [-3.9, 2.29], "6621": [-0.8, 2.58], "6653": [0.2, 0.02], "6655": [-3.4, 0.1], "6657": [-0.2, 0.12], "6662": [-1, 2.41], "6664": [-3, 1.06], "6665": [-1.5, 0.14], "6672": [-2.7, 1.64], "6675": [-4.1, 1.98], "6676": [-2.4, 0.18], "6695": [-9.7, 0.25], "6696": [-3.3, 0.4], "6697": [-4.3, 1.02], "8010": [0.8, 0.04], "8020": [-1.2, 0.47] }, "64": { "2065": [-2, 0.92], "2501": [-1.1, 0.13], "2502": [-0.6, 0.15], "2503": [-3.2, 1.65], "2504": [-1.4, 0.18], "2510": [-2.9, 0.71], "2512": [-2.6, 0.89], "2517": [2.3, 0.04], "2523": [1, 2.63], "2524": [-0.9, 1.16], "2525": [-0.2, 0.97], "2526": [-4.3, 1.29], "3031": [1.3, 0.07], "3032": [-1.9, 1.04], "3033": [0.2, 0.09], "3036": [1.3, 0.06], "3039": [-3, 0.59], "3046": [-2.1, 0.94], "3050": [-2.9, 1.34], "3053": [-1.6, 0.1], "3065": [-0.9, 0.11], "3068": [-0.3, 0.39], "3071": [-2.3, 0.06], "3072": [0, 0.35], "3073": [-2.8, 0.46], "3074": [-0.7, 0.06], "3075": [-5.3, 0.19], "3078": [0, 0.4], "3083": [-1.3, 0.11], "3084": [-2.4, 0.08], "3087": [-1.5, 0.89], "3089": [-4.9, 0.33], "3091": [-1.4, 1.02], "3095": [-0.1, 0.79], "3100": [-4.3, 0.98], "3102": [-5.1, 1], "3107": [-1.7, 0.36], "3109": [1.4, 0.47], "3110": [-6.4, 0.61], "3115": [-6.1, 1.11], "3116": [-3, 2.22], "3118": [-6.6, 1.09], "3119": [-2.2, 2.54], "3135": [-6.3, 1.51], "3137": [-5.6, 1.53], "3139": [-0.3, 0.41], "3142": [1.6, 0.21], "3143": [-2.1, 0.15], "3146": [2.1, 0.53], "3152": [-1.6, 0.9], "3153": [-6, 0.27], "3156": [0.8, 0.08], "3157": [-1.7, 0.4], "3161": [-0.1, 0.15], "3165": [-5, 1.36], "3179": [-0.9, 0.52], "3181": [2, 0.91], "3190": [-0.5, 0.62], "3222": [-2.5, 0.47], "3302": [-1.2, 1.84], "3430": [2.1, 0.48], "3504": [-1.3, 0.26], "3508": [-0.2, 0.47], "3742": [-5.5, 0.56], "3748": [-3.1, 0.23], "3814": [-0, 0.12], "4004": [0.6, 0.66], "4005": [-5.2, 1], "4011": [-0.9, 0.41], "4401": [-0.9, 0.32], "4628": [-5.9, 1.37], "4629": [-6.1, 1.02], "4633": [-0.7, 0.57], "4645": [-4.7, 0.44], "4646": [-5, 1.21], "6333": [1.5, 0.03], "6609": [-9.2, 0.18], "6610": [-2.2, 0.05], "6616": [-1, 0.32], "6617": [-1, 0.24], "6620": [-2.5, 0.52], "6621": [-3.7, 0.37], "6631": [-1.5, 0.62], "6653": [-5, 0.93], "6655": [-6.8, 1.3], "6657": [-4.5, 2.15], "6662": [-3.3, 0.81], "6664": [-1.6, 0.33], "6665": [-2.3, 0.17], "6672": [-1.6, 1.73], "6673": [0.7, 0.38], "6675": [-1.5, 1.49], "6676": [-0.9, 0.03], "6692": [-0.4, 0.04], "6694": [1.5, 0.11], "6695": [-2.9, 0.07], "6696": [-0, 0.06], "6697": [-0, 0.02], "6698": [1.4, 0.1], "6699": [2.1, 0.07], "8020": [-0.5, 0.68] }, "67": { "2501": [0, 0.29], "2502": [-0.3, 0.69], "2504": [3, 0.1], "2510": [1.8, 0.19], "2512": [1, 0.04], "2517": [6.1, 0.2], "2523": [4.6, 0.15], "2525": [2.7, 0.78], "3004": [0.3, 0.72], "3031": [1.5, 0.03], "3032": [0, 0.05], "3033": [1.5, 0.1], "3036": [3.9, 0.05], "3039": [0.9, 0.49], "3046": [1.3, 0.05], "3050": [2.4, 2.64], "3053": [0.4, 0.57], "3065": [2.7, 0.2], "3071": [-0.5, 0.91], "3072": [3.1, 0.07], "3073": [1.3, 0.05], "3074": [-0.7, 0.7], "3075": [-1.4, 0.31], "3078": [3, 0.15], "3083": [1, 0.23], "3084": [-0.5, 0.11], "3085": [1.4, 0.1], "3087": [-0, 0.08], "3089": [-1.6, 1.44], "3091": [0.8, 0.04], "3094": [1.1, 0.11], "3095": [2.8, 0.1], "3100": [-1.7, 2.05], "3102": [-0.1, 1.54], "3110": [-2.6, 0.53], "3115": [1.6, 0.5], "3119": [0.6, 2.56], "3124": [1.5, 0.03], "3139": [2.9, 0.14], "3142": [5.1, 0.54], "3143": [2.1, 0.06], "3146": [3.4, 0.71], "3153": [2, 0.02], "3156": [3.4, 0.27], "3157": [-3.1, 0.55], "3161": [2.5, 0.99], "3179": [5.9, 0.83], "3181": [2, 0.8], "3302": [2.7, 0.03], "3430": [5.8, 1.48], "3508": [2.5, 0.06], "3742": [-0.1, 0.41], "3748": [-0, 0.33], "3814": [4.1, 0.21], "4011": [5.8, 1.53], "4401": [3.2, 0.2], "4633": [1.9, 2.44], "4645": [-3.2, 0.58], "6333": [3.5, 0.18], "6609": [-5.6, 0.45], "6610": [1.3, 1.1], "6631": [0.4, 2.05], "6653": [-1.4, 2.78], "6662": [0.4, 0.51], "6664": [-1.1, 2.2], "6665": [0.7, 0.04], "6672": [1, 0.03], "6673": [1.6, 0.2], "6675": [0.1, 0.23], "6676": [0.7, 0.04], "6692": [0.1, 1.86], "6694": [3.7, 0.66], "6695": [-4.4, 0.21], "6696": [6.9, 0.5], "6697": [2, 0.19], "6698": [-2.5, 1.07], "6699": [5.1, 0.15], "8020": [-3.1, 2.72] }, "68": { "2501": [-3.3, 0.49], "2502": [-3.4, 0.36], "2503": [0.9, 0.07], "2504": [-2.4, 0.36], "2510": [0.2, 0.29], "2512": [-3, 1.12], "2517": [-0.8, 0.8], "2522": [1, 1.49], "2525": [-3.3, 1.87], "3003": [0.1, 0.44], "3004": [-4.8, 1.22], "3031": [1.3, 0.25], "3036": [-5.6, 1.16], "3039": [-3.7, 1.98], "3046": [-1.2, 2.13], "3050": [-3.7, 2.39], "3065": [-0.5, 0.28], "3068": [-5.2, 0.73], "3072": [-2.7, 1.98], "3073": [-2.7, 1.01], "3075": [-5.7, 0.48], "3083": [-3, 0.25], "3084": [-4.4, 0.16], "3087": [-1.1, 0.59], "3089": [0.4, 0.03], "3091": [-1.6, 2.4], "3100": [-0.4, 0.2], "3102": [1.4, 0.27], "3110": [-4.9, 1.1], "3115": [-1, 0.16], "3116": [-1.9, 0.05], "3118": [-0.9, 0.04], "3119": [-4.3, 1.96], "3135": [1.1, 0.05], "3137": [0.5, 0.12], "3143": [-4.1, 0.3], "3146": [1, 0.27], "3152": [-1.3, 0.23], "3153": [-2.5, 0.43], "3156": [-0.9, 2.53], "3157": [-1.7, 0.05], "3161": [0.3, 0.36], "3165": [-2.6, 0.07], "3302": [0.3, 2.14], "3430": [3.6, 0.18], "3742": [-3.8, 1.68], "3748": [-1.9, 2.15], "4005": [-2.2, 1.69], "4401": [-1, 0.6], "4628": [1.2, 0.21], "4629": [0.9, 0.26], "4633": [1.3, 0.04], "4645": [0, 0.02], "4646": [1.7, 0.07], "6333": [0.7, 0.62], "6653": [0.5, 0.02], "6655": [2.3, 0.31], "6657": [0, 0.37], "6662": [-3.5, 2.75], "6664": [-3.9, 0.6], "6665": [-3.8, 0.28], "6676": [-2.2, 0.57], "6695": [-8.7, 0.4], "6696": [-0.4, 0.25], "6697": [-3.6, 0.89], "8010": [1.1, 0.05], "8020": [1.5, 0.39] }, "69": { "2065": [1.6, 2.84], "2501": [0.2, 0.85], "2502": [-2.8, 1.17], "2503": [1.4, 0.07], "2504": [1.6, 0.39], "2510": [-1.5, 0.41], "2517": [0.2, 1.85], "2522": [2.4, 0.68], "2526": [0.4, 0.77], "3003": [0.4, 0.04], "3004": [1, 0.23], "3031": [-1, 0.78], "3036": [-5.5, 2.59], "3065": [0.6, 0.29], "3075": [-4, 0.95], "3083": [1.4, 0.38], "3084": [-4.9, 0.39], "3085": [-3.4, 2.58], "3087": [-2.1, 1], "3089": [0.4, 0.06], "3100": [-0.9, 0.45], "3102": [0.7, 0.37], "3110": [-0.4, 0.6], "3115": [-1.1, 0.37], "3116": [-0.3, 0.04], "3118": [-0.3, 0.35], "3119": [0.5, 0.28], "3124": [-3.9, 2.31], "3135": [-0.6, 0.1], "3137": [0.1, 0.33], "3143": [0.1, 0.34], "3146": [-1.2, 0.53], "3152": [0.8, 0.84], "3153": [-2.9, 0.61], "3157": [-1.6, 0.14], "3161": [1.3, 0.72], "3165": [-1.6, 0.08], "3302": [-1.3, 2.26], "3430": [2.8, 0.26], "3742": [1.4, 1.54], "4005": [0.2, 1.09], "4011": [2.2, 2.5], "4401": [2.1, 0.61], "4628": [0.6, 1.47], "4629": [2.5, 0.36], "4633": [0.6, 0.08], "4645": [-0, 0.08], "4646": [-0.2, 0.46], "6333": [-0.8, 1.94], "6653": [0.4, 0.04], "6655": [0, 0.42], "6657": [-0, 0.04], "6664": [-2.6, 1.91], "6665": [-1.1, 0.37], "6676": [-2.1, 1.2], "6695": [-8.1, 0.95], "8010": [1.5, 0.12], "8020": [2.6, 0.8] }, "7": { "2501": [-1.9, 0.73], "2502": [-1.3, 0.73], "2503": [0.5, 0.16], "2504": [1, 0.49], "2510": [-0.6, 0.59], "2512": [-4, 2.67], "2517": [-0.9, 1.57], "2522": [-0.6, 0.82], "2523": [-1.6, 2.52], "2525": [-1.4, 2.35], "2526": [-0.2, 1.9], "3003": [2, 0.15], "3004": [0.3, 0.24], "3031": [0.7, 0.28], "3032": [-3.4, 1.51], "3033": [-4.4, 1.35], "3036": [-4, 0.81], "3046": [-2.7, 2.01], "3065": [-0.5, 0.69], "3068": [0.1, 2.59], "3072": [-0.1, 1.48], "3075": [-1.4, 1.15], "3078": [-4.2, 1.88], "3083": [-1.6, 0.24], "3084": [-3.3, 0.29], "3085": [-3.9, 1.04], "3087": [-3.2, 0.38], "3089": [0.6, 0.04], "3091": [-4.2, 2.19], "3094": [-3.1, 0.78], "3095": [-3.8, 0.69], "3100": [1.1, 0.25], "3102": [2.2, 0.1], "3110": [-2, 1.23], "3115": [-1, 0.3], "3116": [-1.4, 0.77], "3118": [-0.6, 0.09], "3119": [-1.8, 0.53], "3124": [-4.7, 1.2], "3135": [0.6, 0.05], "3137": [1.2, 0.15], "3143": [-0.3, 0.53], "3146": [1.7, 0.26], "3152": [-1.6, 0.84], "3153": [-5.2, 0.68], "3157": [0.5, 0.08], "3161": [0.3, 0.65], "3165": [-3.2, 0.14], "3302": [-2.6, 1.49], "3430": [4.4, 0.26], "3508": [-3.1, 0.63], "3742": [-2.9, 2.21], "3748": [-3, 2.39], "4005": [-2.6, 1.79], "4401": [-0.5, 1.26], "4628": [0.9, 0.53], "4629": [2.6, 0.43], "4633": [-1.6, 0.33], "4645": [-0.1, 0.03], "4646": [0.4, 0.04], "6333": [-3.8, 1.55], "6653": [-0.8, 0.15], "6655": [0.3, 0.03], "6657": [-1.4, 0.14], "6662": [-1.2, 2.01], "6664": [-1.3, 1.35], "6665": [-1.7, 0.75], "6672": [-4.7, 1.33], "6676": [-3.3, 0.6], "6695": [-6.2, 0.7], "6696": [1, 1.55], "6697": [-3.4, 1.16], "6699": [-2.4, 0.91], "8010": [-0.5, 0.86], "8020": [-0.3, 1.15] }, "711": { "2501": [-3.7, 1.65], "2502": [-3.9, 2.08], "2503": [1.1, 0.07], "2504": [-2.5, 0.79], "2510": [-0.8, 0.56], "2517": [-2.1, 2.49], "2522": [-0.6, 1.1], "2526": [-0.7, 1.22], "3003": [0.2, 0.12], "3004": [0.6, 0.31], "3031": [-0.9, 0.52], "3036": [-7.3, 2.28], "3065": [-3, 1.2], "3072": [-1.5, 2.85], "3075": [-4.1, 2.01], "3083": [-4.5, 0.82], "3084": [-4.4, 0.81], "3087": [-1.5, 1.06], "3089": [-0.6, 0.04], "3100": [-1, 0.34], "3102": [-0.6, 0.2], "3110": [-1.7, 1.84], "3115": [-1.5, 0.33], "3116": [-3.6, 0.3], "3118": [-3, 0.1], "3119": [-1.8, 0.7], "3135": [-1.4, 0.06], "3137": [-0.3, 0.16], "3143": [-2.9, 0.98], "3146": [-0.4, 0.6], "3152": [-2, 1.14], "3153": [-7.1, 1.36], "3157": [-2.5, 0.07], "3161": [-0.5, 0.81], "3165": [-4.8, 0.12], "3430": [1.9, 0.34], "4005": [-3.1, 1.17], "4401": [-2.2, 2.09], "4628": [-0.7, 0.36], "4629": [0.3, 0.55], "4633": [-1, 0.46], "4645": [-0.6, 0.04], "4646": [-1.1, 0.06], "6333": [-1, 2.01], "6653": [0.1, 0.08], "6655": [-0.1, 0.04], "6657": [0, 0.28], "6665": [-5.2, 1.37], "6676": [-3.8, 0.97], "6695": [-8.3, 0.94], "6696": [-1.5, 1.51], "6697": [-3.7, 1.98], "8010": [-1.7, 0.59], "8020": [-1.7, 1.93] }, "72": { "2065": [0.8, 2.44], "2501": [-0.1, 0.16], "2502": [-0.2, 0.06], "2503": [-0.7, 0.22], "2504": [-1.5, 0.09], "2510": [1.6, 0.39], "2517": [-4.5, 0.26], "2524": [4.9, 0.42], "2525": [1.2, 0.52], "2526": [3, 1.26], "3003": [-0.9, 0.51], "3004": [-2, 0.18], "3031": [-8.4, 0.43], "3032": [-7.2, 2.37], "3033": [-2.6, 0.45], "3036": [-7.6, 0.27], "3039": [-4.2, 0.77], "3046": [-5.9, 1.84], "3050": [0.9, 0.67], "3053": [-2.3, 0.81], "3065": [0.1, 0.09], "3068": [-0.9, 0.24], "3071": [-4.1, 0.79], "3072": [-7, 2.38], "3073": [-6.5, 1.4], "3074": [-4.1, 1.07], "3075": [-2.4, 0.08], "3078": [-2.4, 1.01], "3083": [0.1, 0.06], "3084": [-0.4, 0.05], "3087": [-1, 0.88], "3089": [-5.6, 0.3], "3091": [-4.9, 1.66], "3100": [-1.1, 0.79], "3102": [-4.1, 1.57], "3109": [6.3, 0.35], "3110": [-0.6, 0.2], "3115": [-1.7, 0.81], "3116": [-0.5, 0.5], "3118": [-6.2, 1.24], "3119": [1.1, 0.07], "3135": [-6.1, 0.37], "3137": [-3.2, 0.6], "3142": [-6.6, 0.85], "3143": [1.2, 0.09], "3146": [-3.3, 1.67], "3152": [-5.2, 0.86], "3153": [-6.3, 0.63], "3156": [-2.4, 1.67], "3157": [-3.2, 0.68], "3161": [-1.1, 0.25], "3165": [-2.1, 0.37], "3179": [-4.1, 1.75], "3181": [3.3, 1.3], "3190": [2.3, 1.01], "3302": [0.7, 1.63], "3430": [-0.3, 0.76], "3508": [-4.3, 1.37], "3742": [-0.7, 0.82], "3748": [-0.3, 0.27], "3814": [-6.4, 0.8], "4004": [-9, 1.05], "4005": [-4.1, 1.06], "4401": [-0.1, 0.17], "4628": [-2, 0.91], "4629": [-0.4, 0.78], "4633": [1.7, 0.21], "4645": [-3.4, 0.22], "4646": [-5.3, 0.82], "6333": [-2.2, 0.36], "6609": [-7.2, 0.85], "6610": [-4.1, 0.82], "6631": [-4.2, 2.01], "6653": [2.5, 0.06], "6655": [-5.3, 0.83], "6657": [1.4, 0.48], "6662": [0.1, 0.51], "6664": [-0.5, 0.15], "6665": [-1.2, 0.08], "6672": [-2.4, 2.69], "6675": [-2.6, 2.79], "6676": [-10.6, 0.26], "6692": [-4.6, 1.08], "6694": [-5.8, 0.42], "6695": [-6.6, 0.26], "6696": [-9, 0.93], "6697": [-9.3, 0.2], "6698": [-6.7, 0.83], "6699": [-6.3, 0.24], "8010": [1.3, 0.33], "8020": [3, 0.28] }, "74": { "2065": [-0, 2.52], "2501": [-5.8, 1.11], "2502": [-9, 1.68], "2503": [0.3, 0.03], "2504": [-3.8, 0.45], "2510": [-3.6, 0.42], "2517": [-0.2, 2.54], "2522": [-0.6, 1.28], "2526": [-3.3, 1.05], "3003": [-0.3, 0.08], "3004": [-0.1, 0.27], "3031": [-0.8, 0.62], "3036": [-4.3, 2.28], "3046": [-2.6, 2.75], "3065": [-7.6, 0.78], "3072": [-3.2, 2.62], "3075": [-11.3, 1.38], "3083": [-3.9, 0.34], "3084": [-8.8, 0.44], "3085": [-8.1, 2.45], "3087": [-5.6, 0.5], "3089": [-0.7, 0.04], "3091": [-4.5, 2.33], "3100": [-1.8, 0.29], "3102": [-1.1, 0.22], "3110": [-5.5, 1.23], "3115": [-2.9, 0.21], "3116": [-0.8, 0.03], "3118": [-1.7, 0.07], "3119": [-2.9, 0.47], "3124": [-6.3, 1.77], "3135": [-1.7, 0.08], "3137": [-1.6, 0.2], "3143": [-4.9, 0.56], "3146": [-1.2, 0.62], "3152": [-4.1, 0.69], "3153": [-7.2, 0.44], "3157": [-3.7, 0.06], "3161": [-2, 0.8], "3165": [-3.3, 0.07], "3302": [-5.5, 1.62], "3430": [0.4, 0.4], "3742": [-4.5, 1.97], "3748": [-6.9, 1.87], "4005": [-2.6, 0.75], "4011": [-1.3, 1.52], "4401": [-5.9, 1.13], "4628": [-3, 0.57], "4629": [0.4, 0.6], "4633": [-2, 0.3], "4645": [-1.2, 0.05], "4646": [-0.1, 0.27], "6333": [-2.9, 2.44], "6653": [-0, 0.03], "6655": [-0.7, 0.12], "6657": [-0.9, 0.22], "6664": [-5.2, 2.51], "6665": [-9, 0.76], "6672": [-8.3, 1.81], "6676": [-1.7, 0.71], "6695": [-11.2, 0.6], "6696": [-0.3, 1.31], "6697": [-2.9, 1.79], "8010": [-1.2, 0.14], "8020": [-3.1, 1.31] }, "75": { "2065": [3.2, 1.74], "2501": [-1.1, 0.11], "2502": [-1.8, 0.11], "2503": [0.1, 0.05], "2504": [0.1, 0.13], "2510": [-1.8, 0.21], "2512": [3.5, 0.42], "2517": [4.4, 0.08], "2522": [-4.3, 1.38], "2523": [4.9, 0.62], "2524": [5.6, 0.78], "2525": [1.2, 0.58], "2526": [-1.4, 2.03], "3003": [-1.1, 0.17], "3004": [1.4, 0.24], "3031": [1.2, 0.08], "3032": [-0.5, 0.9], "3033": [1.7, 0.16], "3036": [3, 0.09], "3039": [0.2, 0.44], "3046": [0.8, 0.65], "3050": [2.7, 0.57], "3053": [2.6, 0.21], "3065": [0.2, 0.04], "3068": [-4, 0.36], "3071": [-0.2, 0.35], "3072": [1.6, 0.24], "3073": [2.5, 0.22], "3074": [0.7, 0.45], "3075": [-1.9, 0.06], "3078": [1.5, 0.04], "3083": [-2.3, 0.08], "3084": [-2.6, 0.05], "3087": [-2.1, 0.61], "3089": [-3.2, 0.07], "3091": [-0.7, 0.76], "3094": [3.1, 0.76], "3095": [2.6, 0.4], "3100": [-1.3, 0.22], "3102": [-3.7, 0.49], "3109": [2.3, 0.94], "3110": [1.3, 0.06], "3115": [-1.6, 0.28], "3116": [-0.8, 0.06], "3118": [-2, 0.31], "3119": [-0.1, 0.23], "3124": [-3.6, 2.01], "3135": [-3.7, 0.15], "3137": [-2.2, 0.19], "3139": [1.9, 0.43], "3142": [4.2, 0.51], "3143": [1.6, 0.09], "3146": [-1.4, 0.56], "3152": [-2.3, 0.94], "3153": [-2.6, 0.33], "3156": [3.3, 0.42], "3157": [-5.6, 0.28], "3161": [3.3, 0.14], "3165": [-3.6, 0.13], "3179": [-2.1, 2.51], "3181": [3.6, 0.68], "3190": [-2.1, 1.87], "3302": [-2, 1.47], "3430": [0.9, 0.43], "3508": [1.1, 0.07], "3742": [3.7, 0.27], "3748": [-0.6, 0.28], "3814": [-1.6, 0.75], "4005": [-2.3, 0.83], "4011": [0.3, 2.84], "4401": [0.8, 0.08], "4628": [-2.5, 0.33], "4629": [-1.2, 0.27], "4633": [-1.8, 0.19], "4645": [-2.4, 0.07], "4646": [-1.6, 0.26], "6333": [4.3, 0.08], "6609": [-7.5, 0.46], "6610": [1.1, 0.08], "6631": [-0.6, 0.92], "6653": [0, 0.05], "6655": [-1.8, 0.15], "6657": [-1.9, 0.38], "6662": [-0.6, 0.06], "6664": [-3, 0.27], "6665": [-0.2, 0.09], "6672": [-2.3, 1.86], "6673": [0.5, 0.46], "6675": [0.3, 0.67], "6676": [0.5, 0.1], "6692": [-1.1, 0.72], "6694": [5.4, 0.31], "6695": [-5.4, 0.25], "6696": [6.5, 0.42], "6697": [0.2, 0.16], "6698": [-0.4, 1.04], "6699": [2.4, 0.33], "8010": [-0.3, 0.17], "8020": [-1.8, 0.49] }, "76": { "2065": [-1, 1.18], "2501": [-7.2, 0.64], "2502": [-8.4, 0.6], "2503": [-0.1, 0.05], "2504": [-3.4, 0.53], "2510": [-3.7, 0.27], "2512": [-5.2, 2.51], "2517": [-5.9, 1.13], "2522": [-2.9, 0.77], "2523": [-4.3, 1.77], "2525": [-5, 2.57], "2526": [-1.7, 0.2], "3003": [-1.1, 0.06], "3004": [-0.9, 0.14], "3031": [-3, 0.23], "3032": [-8, 0.92], "3033": [-9.1, 1.06], "3036": [-11.1, 0.63], "3046": [-8.1, 1.03], "3053": [-3.6, 2.76], "3065": [-6.5, 0.47], "3068": [-6.2, 2.66], "3072": [-5.2, 0.99], "3074": [-8.7, 2.35], "3075": [-2.8, 0.69], "3078": [-7.9, 0.79], "3083": [-9.8, 0.45], "3084": [-9.9, 0.32], "3085": [-9.6, 0.44], "3087": [-4.4, 0.32], "3089": [-1.5, 0.02], "3091": [-7.1, 1], "3094": [-10.4, 1.47], "3095": [-4.9, 2.34], "3100": [-2.1, 0.06], "3102": [-1.4, 0.15], "3107": [-2.7, 0.35], "3109": [0.3, 1.22], "3110": [-4.5, 0.87], "3115": [-2.9, 0.16], "3116": [-2.2, 0.35], "3118": [-3.1, 0.51], "3119": [-4.6, 0.54], "3124": [-9.7, 0.51], "3135": [-2.9, 0.03], "3137": [-2.2, 0.12], "3139": [-3.3, 2.62], "3143": [-2.3, 0.49], "3146": [-2.7, 0.38], "3152": [-4, 0.59], "3153": [-9.6, 0.33], "3156": [-3.1, 2.61], "3157": [-4.3, 0.09], "3161": [-3.2, 0.47], "3165": [-6.6, 0.1], "3181": [1.4, 2.83], "3190": [0.7, 1.24], "3222": [-3, 0.44], "3302": [-7.4, 0.69], "3430": [0.4, 0.22], "3504": [-2.2, 0.26], "3508": [-4.4, 1.56], "3742": [-6.6, 2.22], "3748": [-6.7, 1.34], "3814": [-2.4, 2.84], "4005": [-4.2, 1.08], "4011": [-1.4, 0.23], "4401": [-5, 1.05], "4628": [-2.5, 0.04], "4629": [-1.9, 0.49], "4633": [-5.7, 0.38], "4645": [-1.8, 0.02], "4646": [-1.3, 0.03], "6333": [-6.2, 0.93], "6609": [-5.8, 2.66], "6610": [-9.2, 1.41], "6616": [-1.2, 0.26], "6617": [-1.4, 0.24], "6620": [-0.8, 0.58], "6621": [-1.4, 0.22], "6653": [-0.9, 0.05], "6655": [0, 0.02], "6657": [-1.9, 0.23], "6662": [-7.1, 1.05], "6664": [-3.9, 1.61], "6665": [-4.1, 0.42], "6672": [-10, 0.69], "6675": [-7.3, 2.11], "6676": [-5.9, 0.38], "6692": [-4.4, 2.42], "6694": [-5.3, 2.6], "6695": [-9.8, 0.52], "6697": [-4.9, 0.76], "6698": [-5.3, 2.75], "6699": [-3.8, 1.88], "8010": [-1.6, 0.43], "8020": [-4.1, 1.59] }, "77": { "2501": [1.6, 0.29], "2502": [-2.9, 0.2], "2503": [0.8, 0.06], "2504": [-1.5, 0.45], "2510": [-0.8, 0.09], "2512": [-0.5, 0.4], "2517": [3.2, 0.18], "2522": [1.3, 0.43], "2523": [1.7, 0.41], "2525": [-0.6, 1.56], "2526": [-3, 2.65], "3003": [2.1, 0.2], "3004": [-0.1, 0.27], "3031": [-0.4, 0.07], "3032": [-2, 0.35], "3033": [-1.4, 0.24], "3036": [0.3, 0.08], "3039": [-0.3, 1.18], "3046": [-1.1, 0.47], "3050": [-1.6, 1.98], "3053": [1.3, 0.77], "3065": [-3.9, 0.2], "3068": [-3.2, 0.72], "3071": [-2.1, 1.04], "3072": [1.2, 0.26], "3073": [1.7, 0.85], "3074": [-1.3, 0.65], "3075": [-5.1, 0.3], "3078": [-0.2, 0.66], "3083": [-1.1, 0.21], "3084": [-3.5, 0.12], "3087": [-2.5, 0.34], "3089": [1, 0.04], "3091": [-1.2, 0.86], "3094": [-1.3, 0.48], "3095": [0.3, 0.5], "3100": [4.3, 0.32], "3102": [2.7, 0.28], "3109": [0.7, 2.07], "3110": [-3.7, 0.97], "3115": [1.4, 0.33], "3116": [-1.4, 0.07], "3118": [0.6, 0.04], "3119": [-4.1, 0.33], "3124": [-1.8, 0.96], "3135": [2, 0.05], "3137": [0.3, 0.25], "3139": [-0.6, 0.68], "3142": [1.7, 0.36], "3143": [-2.2, 0.33], "3146": [0.7, 0.32], "3152": [0.9, 0.42], "3153": [0.8, 0.14], "3156": [2.6, 0.69], "3157": [-0.5, 0.12], "3161": [1, 0.48], "3165": [-3.4, 0.12], "3179": [2.2, 1.26], "3181": [2.4, 2.01], "3302": [-0.3, 0.83], "3430": [3.7, 0.18], "3508": [0.4, 0.32], "3742": [-3.1, 1.09], "3748": [0.3, 0.57], "3814": [0, 0.38], "4004": [-1.1, 1.39], "4005": [0.2, 1.59], "4401": [0.2, 0.62], "4628": [-1.4, 0.93], "4629": [3, 0.84], "4633": [0.5, 0.17], "4645": [0.9, 0.03], "4646": [1.8, 0.05], "6333": [4.3, 0.17], "6609": [-6.3, 1.03], "6610": [-2.7, 0.73], "6631": [-1, 0.94], "6653": [1.1, 0.03], "6655": [1.2, 0.32], "6657": [1.6, 0.48], "6662": [-1.6, 1.16], "6664": [-3.2, 0.59], "6665": [-2.5, 0.26], "6672": [-2.4, 0.67], "6673": [0, 0.39], "6675": [-2.7, 0.7], "6676": [-2.4, 0.07], "6692": [-1.6, 0.57], "6694": [0.2, 0.54], "6695": [-4.7, 0.19], "6696": [-0.8, 1.25], "6697": [-2.4, 0.07], "6698": [-0.5, 0.43], "6699": [0.5, 0.16], "8010": [0.7, 0.15], "8020": [0.7, 0.71] }, "777": { "2501": [-6.7, 0.43], "2502": [-10.1, 0.58], "2504": [-3.6, 0.15], "2510": [-5.1, 0.9], "2512": [-5.4, 0.25], "2517": [0.2, 0.09], "2523": [-3.1, 1.52], "2525": [-3.1, 1.77], "3031": [-1.1, 0.03], "3032": [1.5, 0.02], "3033": [-3.2, 0.06], "3036": [-1.5, 0.06], "3039": [-8.1, 0.84], "3046": [0.7, 0.1], "3050": [-2.6, 1.9], "3053": [-5.5, 0.37], "3065": [2.5, 0.08], "3068": [-9.5, 1.83], "3071": [-9, 0.72], "3072": [-1.9, 0.05], "3073": [-6, 0.45], "3074": [-3.9, 0.4], "3075": [-11.6, 0.36], "3078": [-2.2, 0.58], "3083": [-10.4, 0.43], "3084": [-8.9, 0.15], "3087": [-5.2, 0.42], "3089": [-10.6, 2.32], "3091": [-4.2, 0.05], "3094": [-7.8, 1.74], "3095": [-3.9, 0.62], "3110": [-10.4, 0.82], "3115": [-6.6, 1.29], "3118": [-7.9, 2.69], "3124": [-8, 0.56], "3139": [-3.4, 0.17], "3142": [-2.9, 1.66], "3143": [-4.8, 0.09], "3146": [-0.9, 1.3], "3153": [-0.9, 0.02], "3156": [-1.1, 0.23], "3157": [-15.4, 1.14], "3161": [-5.1, 0.98], "3181": [-0.1, 1.23], "3302": [-1.5, 0.16], "3430": [5.4, 0.03], "3508": [-3, 1.02], "3742": [-7, 1.4], "3748": [-8.2, 0.6], "3814": [-7.7, 0.58], "4401": [-1.8, 0.27], "4645": [-10.8, 1.39], "6333": [2, 0.02], "6609": [-14.5, 0.49], "6610": [-8.7, 0.67], "6631": [-5.3, 0.68], "6662": [-8.6, 0.22], "6664": [-10.9, 1.37], "6665": [-4.2, 0.06], "6672": [-4.1, 0.08], "6673": [-5.3, 0.05], "6675": [-2.8, 0.17], "6676": [-4.4, 0.12], "6692": [-6.4, 1.19], "6694": [-3, 0.61], "6695": [-8.9, 0.18], "6696": [-3.5, 0.28], "6697": [-4.4, 0.27], "6698": [-7, 1.08], "6699": [-4.3, 0.77], "8020": [-5.8, 2.31] }, "78": { "2501": [0.1, 0.11], "2502": [1.2, 0.04], "2504": [-1.5, 0.07], "2510": [-3.1, 1.28], "2512": [-7.5, 2.24], "2517": [-3.8, 0.26], "2524": [3.6, 0.97], "2525": [1.8, 0.44], "3003": [-2.8, 2.85], "3004": [-2.8, 0.6], "3031": [-7.6, 0.4], "3032": [-6.3, 2.23], "3033": [-4.3, 0.59], "3036": [-7.4, 0.31], "3039": [-3, 0.93], "3046": [-2.6, 1.56], "3050": [-1, 1.19], "3053": [-1.7, 0.58], "3065": [0.1, 0.08], "3068": [0.9, 0.16], "3071": [-3.5, 0.4], "3072": [-7.9, 1.82], "3073": [-6.3, 1.4], "3074": [-6.2, 1.04], "3075": [-0.4, 0.06], "3078": [-4, 0.38], "3083": [1.1, 0.04], "3084": [0.6, 0.04], "3087": [-5, 1.93], "3089": [-7.3, 1.9], "3091": [-3.3, 1.47], "3094": [-4.5, 2.45], "3095": [-4.8, 1.86], "3109": [3.4, 0.4], "3110": [-1.5, 0.16], "3118": [-10.1, 2.06], "3119": [-0.6, 0.08], "3124": [-3.9, 2.63], "3135": [-4.1, 2.63], "3139": [-3.5, 2.85], "3142": [-5, 0.72], "3143": [1.5, 0.08], "3153": [-11.4, 0.65], "3156": [-2.7, 0.89], "3157": [-6, 2.58], "3161": [-5.3, 0.46], "3179": [-3.2, 2.01], "3181": [4.6, 1.33], "3190": [1.4, 1.05], "3302": [-3.6, 2.8], "3508": [-6.2, 0.86], "3742": [1.2, 0.58], "3748": [-3.1, 0.31], "3814": [-4.8, 0.72], "4004": [-2.3, 2.53], "4005": [-8.6, 1.78], "4401": [1.2, 0.16], "4633": [-1, 0.8], "4645": [-8.7, 0.99], "4646": [-4, 2.49], "6333": [-3.8, 0.25], "6609": [-8.5, 0.96], "6610": [-4.2, 0.18], "6631": [-4, 1.23], "6653": [-6.3, 1.76], "6657": [-4.3, 1.59], "6662": [0.6, 0.26], "6664": [0.7, 0.11], "6665": [1, 0.06], "6673": [-5.8, 1.97], "6675": [-3.8, 2.35], "6676": [-7.8, 0.3], "6692": [-6.5, 0.49], "6694": [-3.6, 0.7], "6695": [-9.6, 0.44], "6696": [-6, 0.81], "6697": [-7.3, 0.24], "6698": [-6.8, 0.45], "6699": [-6.9, 0.32], "8020": [2.9, 0.42] }, "79": { "2065": [1.3, 2.41], "2501": [-2.1, 0.26], "2502": [-1, 0.07], "2503": [1, 0.13], "2504": [-2.8, 0.17], "2510": [-1.6, 0.22], "2512": [-3.2, 1.43], "2517": [-2.5, 1.4], "2522": [-0.4, 0.64], "2524": [5.5, 0.93], "2525": [0.3, 0.57], "2526": [0, 1.07], "3003": [0.8, 0.12], "3004": [1, 0.23], "3031": [0.8, 0.29], "3036": [-5.6, 1.34], "3039": [-3.4, 1.42], "3046": [-4.8, 1.56], "3050": [1.5, 1.14], "3053": [0.3, 2.26], "3065": [-2.2, 0.07], "3068": [-2.3, 0.29], "3071": [-5.1, 2.29], "3073": [-0.9, 1.46], "3075": [-4.3, 0.1], "3083": [-1.1, 0.07], "3084": [-1.6, 0.05], "3087": [-1.9, 0.77], "3089": [-0.4, 0.04], "3091": [-2.9, 1.75], "3100": [1, 0.05], "3102": [-1.3, 0.23], "3109": [5.4, 0.5], "3110": [-2, 0.23], "3115": [-0.7, 0.17], "3116": [-5.9, 0.48], "3118": [-0.2, 0.06], "3119": [-1, 0.09], "3135": [-0.6, 0.06], "3137": [-1.3, 0.11], "3143": [-0.9, 0.13], "3146": [1.4, 0.46], "3152": [-1.6, 0.3], "3153": [-6.7, 1.41], "3157": [-2.5, 0.11], "3161": [-2, 0.59], "3165": [-7.3, 0.18], "3190": [-0.4, 1.21], "3430": [3.4, 0.25], "3508": [-3.1, 2.37], "3742": [-5, 0.83], "3748": [-4.5, 1.25], "4005": [1, 0.12], "4401": [-1.4, 0.26], "4628": [-1.2, 0.17], "4629": [-2.8, 0.13], "4633": [-0.8, 0.12], "4645": [-0.4, 0.03], "4646": [-0.6, 0.04], "6333": [-1.7, 1.14], "6653": [-1.7, 0.17], "6655": [0.1, 0.04], "6657": [-1.5, 0.07], "6662": [-2, 0.34], "6664": [-2, 0.18], "6665": [-2.7, 0.12], "6675": [-5.1, 1.15], "6676": [-5.5, 0.94], "6695": [-8.4, 0.71], "6696": [-0.5, 0.31], "6697": [-0.9, 1.37], "8010": [-3, 0.63], "8020": [0.5, 0.34] }, "799": { "2501": [-3.3, 0.25], "2502": [-9.3, 0.42], "2504": [-2.3, 0.25], "2510": [-4.6, 2.73], "2512": [-1.1, 1.71], "2517": [1.7, 0.03], "2525": [-3.5, 2.31], "3031": [1.2, 0.11], "3032": [-6.7, 2.24], "3033": [1.8, 0.1], "3036": [3.4, 0.08], "3039": [-7.1, 0.95], "3046": [-3.3, 2.13], "3053": [-2.3, 0.13], "3065": [-0.2, 0.13], "3068": [-10.2, 0.98], "3071": [-2.8, 0.09], "3072": [-1.3, 0.59], "3073": [-5, 0.79], "3074": [-0.2, 0.27], "3075": [-11.2, 0.4], "3078": [-4.3, 0.7], "3083": [-8.1, 0.3], "3084": [-9.8, 0.17], "3091": [-5.6, 1.46], "3095": [-1, 2.05], "3109": [0.2, 2.74], "3110": [-9.5, 1.17], "3139": [-1.4, 0.44], "3142": [2.8, 0.75], "3143": [-3.3, 0.17], "3153": [-8.6, 0.61], "3156": [1.5, 0.11], "3157": [-8.9, 1.75], "3161": [-0.6, 0.05], "3179": [-1.2, 1.64], "3181": [-1, 1.38], "3430": [-0.8, 1.52], "3508": [-1.3, 1.02], "3742": [-8.1, 1.6], "3748": [-7.2, 0.51], "3814": [-0.2, 0.38], "4004": [-0.8, 2.26], "4401": [-1, 0.44], "4645": [-5.6, 1.94], "6333": [2.2, 0.03], "6609": [-11.6, 0.28], "6610": [-5.8, 0.11], "6631": [-3.2, 1.06], "6662": [-6.2, 1.09], "6664": [-10.2, 0.91], "6665": [-3.9, 0.24], "6673": [1.2, 0.52], "6675": [-2.3, 1.18], "6676": [-1.1, 0.09], "6692": [-2.4, 0.05], "6694": [3.5, 0.18], "6695": [-2.1, 0.1], "6696": [1.5, 0.08], "6697": [0.8, 0.03], "6698": [3.8, 0.21], "6699": [3.4, 0.07], "8020": [-3.6, 2.03] }, "8": { "2065": [6.2, 1.71], "2501": [4.6, 0.08], "2502": [-0.2, 0.1], "2503": [1.1, 0.18], "2504": [-0.1, 0.28], "2510": [-1.2, 0.24], "2512": [-5, 0.98], "2517": [-2.7, 0.54], "2522": [0, 1.29], "2524": [1.9, 2.19], "2525": [2.1, 0.54], "3003": [-1.7, 0.38], "3004": [-5.1, 1.08], "3031": [3.7, 0.45], "3036": [-8.8, 2.16], "3039": [1.9, 0.83], "3046": [-3.1, 0.48], "3050": [-1.7, 2.11], "3053": [6.4, 1.32], "3065": [-0.8, 0.04], "3068": [-3.3, 0.41], "3072": [-3.1, 2.06], "3073": [-1.9, 2.68], "3075": [-6.1, 0.22], "3083": [1.9, 0.05], "3084": [-0.7, 0.03], "3085": [-10, 0.67], "3087": [-7.6, 0.56], "3089": [1.6, 0.03], "3091": [-4.8, 0.67], "3100": [0.7, 0.11], "3102": [4.3, 0.3], "3107": [-0.9, 2.58], "3109": [0.6, 0.41], "3110": [-4.5, 0.52], "3115": [-0.2, 0.09], "3116": [-2.1, 0.2], "3118": [0.2, 0.29], "3119": [-1.7, 0.92], "3124": [-6.4, 1.7], "3135": [2.7, 0.05], "3137": [0.1, 0.08], "3139": [-0.6, 2.07], "3143": [-1.2, 0.15], "3146": [2.6, 0.32], "3152": [-1.5, 0.06], "3153": [-8.6, 1.06], "3157": [0.9, 0.08], "3161": [3.1, 0.24], "3165": [-4.6, 0.1], "3430": [3.7, 0.27], "3742": [-2, 0.9], "3748": [2.6, 1.67], "4005": [-3.6, 1.78], "4011": [-2.3, 1.21], "4401": [3.5, 0.33], "4628": [-3.3, 0.19], "4629": [-0.2, 0.03], "4633": [0.1, 0.02], "4645": [1.1, 0.03], "4646": [2.5, 0.07], "6333": [-0.4, 0.75], "6620": [-3, 2.07], "6621": [-1.4, 2.35], "6653": [-1.2, 0.06], "6655": [4.4, 0.31], "6657": [1.2, 0.25], "6662": [-2.7, 2.05], "6664": [-2.2, 0.3], "6665": [-1.5, 0.15], "6675": [-3.9, 1.02], "6676": [-4.9, 1.27], "6695": [-11, 0.68], "6696": [1, 1.18], "6697": [-1.2, 1.27], "8010": [-0, 0.21], "8020": [1.6, 0.35] }, "80": { "2501": [2.8, 0.07], "2502": [2, 0.09], "2503": [-4.3, 2.24], "2504": [0.3, 0.14], "2510": [-0.8, 0.54], "2512": [0.6, 1.25], "2517": [3.5, 0.05], "2523": [-0.2, 1.88], "2524": [4.4, 1.56], "2525": [3.1, 0.48], "3003": [-2.1, 0.72], "3004": [0.5, 0.16], "3031": [1.6, 0.07], "3032": [-1.9, 0.77], "3033": [1.8, 0.09], "3036": [2.1, 0.05], "3039": [1.4, 0.34], "3046": [0.7, 0.71], "3050": [-3.2, 2.61], "3053": [-0.2, 0.14], "3065": [0.7, 0.14], "3068": [0.2, 0.33], "3071": [-0.7, 0.07], "3072": [-0.4, 0.48], "3073": [-1.1, 0.86], "3074": [0.1, 0.3], "3075": [-3.1, 0.15], "3078": [0, 0.48], "3083": [2, 0.06], "3084": [0.6, 0.05], "3087": [-0.3, 0.84], "3089": [-5.2, 0.26], "3091": [-2, 0.78], "3095": [2.7, 0.72], "3100": [-5.5, 1.17], "3102": [-3.4, 2.01], "3109": [2.7, 0.88], "3110": [-3.8, 0.49], "3115": [-5.2, 1.21], "3116": [-1.5, 2.71], "3118": [-10.9, 1.39], "3119": [1.9, 0.24], "3124": [-0.4, 1.52], "3135": [-4.8, 1.47], "3137": [-6.9, 2.73], "3139": [-0.7, 0.56], "3142": [3.8, 0.18], "3143": [0.4, 0.14], "3146": [3.8, 0.56], "3152": [-2.7, 2.49], "3153": [0.4, 0.09], "3156": [1.1, 0.1], "3157": [-3.9, 0.83], "3161": [0.8, 0.07], "3165": [-3.5, 2.64], "3179": [2.1, 0.47], "3181": [6.1, 0.72], "3190": [-6, 2.11], "3302": [0.9, 1.03], "3430": [1.8, 1.07], "3508": [1.2, 0.29], "3742": [-2.5, 0.64], "3748": [2.7, 0.15], "3814": [2, 0.14], "4004": [0.7, 0.92], "4005": [-1.6, 1.26], "4401": [0.7, 0.24], "4628": [-4.4, 2.28], "4629": [-5.2, 1.87], "4633": [-0.5, 0.13], "4645": [-5.2, 0.54], "4646": [-6.1, 1.52], "6333": [2.3, 0.03], "6609": [-7.3, 0.25], "6610": [-1.7, 0.06], "6631": [-1.2, 0.8], "6653": [-4.9, 1.31], "6655": [-6.2, 1.7], "6657": [-3.9, 0.96], "6662": [-1.1, 0.66], "6664": [0.7, 0.23], "6665": [-0.8, 0.13], "6672": [-0.1, 0.68], "6673": [1.2, 0.38], "6675": [-2.2, 0.55], "6676": [-0.8, 0.03], "6692": [-1.2, 0.05], "6694": [2.8, 0.13], "6695": [-1.7, 0.08], "6696": [1.2, 0.24], "6697": [-0.2, 0.03], "6698": [3, 0.13], "6699": [2.6, 0.05], "8020": [1.1, 0.63] }, "800": { "2065": [-0.2, 1.89], "2501": [-1.8, 0.87], "2502": [-4.6, 2.03], "2503": [0.4, 0.03], "2504": [-2.7, 0.42], "2510": [-1.3, 0.29], "2517": [0.5, 1.41], "2522": [-0.9, 0.72], "2526": [-1.8, 0.76], "3003": [-0.1, 0.05], "3004": [0.3, 0.16], "3031": [-2.1, 0.31], "3036": [-6.8, 1.61], "3046": [-2.3, 1.98], "3065": [-4.7, 0.74], "3072": [-4.4, 1.63], "3075": [-7.9, 1.47], "3083": [-3.1, 0.48], "3084": [-5.7, 0.65], "3085": [-6.2, 1.8], "3087": [-1.9, 0.58], "3089": [-0.9, 0.02], "3091": [-3.5, 2.39], "3100": [-0.4, 0.17], "3102": [-0.6, 0.11], "3110": [-6.6, 1.17], "3115": [-1.3, 0.15], "3116": [-4.6, 0.13], "3118": [-1.2, 0.16], "3119": [-1.2, 0.39], "3124": [-6.1, 1.74], "3135": [-1.4, 0.03], "3137": [-1, 0.1], "3143": [-2.9, 0.53], "3146": [-0.4, 0.32], "3152": [-1.9, 0.67], "3153": [-8.2, 0.72], "3157": [-3.4, 0.06], "3161": [-1, 0.41], "3165": [-5.3, 0.06], "3302": [-3.4, 2.4], "3430": [1.8, 0.21], "3508": [-3.1, 2.62], "3742": [-4.1, 1.91], "4005": [-0.2, 0.45], "4401": [-5.2, 1.07], "4628": [-1.5, 0.11], "4629": [-2.6, 0.1], "4633": [-1.9, 0.24], "4645": [-0.9, 0.02], "4646": [0.4, 0.05], "6333": [-3.5, 1.29], "6653": [-0.7, 0.03], "6655": [-0.3, 0.03], "6657": [0.4, 0.18], "6665": [-6.9, 0.8], "6672": [-5, 2.76], "6676": [-3.8, 0.6], "6695": [-11.3, 0.56], "6696": [-1.2, 0.89], "6697": [-3.8, 1.08], "8010": [-1.5, 0.26], "8020": [-4, 1.69] }, "804": { "2501": [-3.4, 1.18], "2502": [-4.3, 2.3], "2503": [-5.6, 0.36], "2504": [1.6, 0.19], "2510": [-1.7, 0.42], "2512": [-1.9, 0.05], "2517": [3.5, 0.3], "2523": [2.9, 0.12], "2525": [-1.1, 2.05], "3003": [-3.7, 0.75], "3004": [-1, 0.39], "3031": [1.2, 0.03], "3032": [0, 0.03], "3033": [-0.4, 0.06], "3036": [0.7, 0.04], "3039": [-2.2, 1.53], "3046": [0.3, 0.18], "3053": [-1.9, 1.85], "3065": [2.6, 0.34], "3071": [-4.4, 1.19], "3072": [1.8, 0.06], "3073": [0.8, 0.33], "3074": [-0.3, 0.73], "3075": [-4.5, 0.9], "3078": [-2.7, 1.5], "3083": [-4.3, 0.87], "3084": [-2.9, 0.53], "3085": [1.2, 0.03], "3087": [2, 0.1], "3089": [-2, 0.21], "3091": [-0.7, 0.17], "3094": [-3.2, 0.33], "3095": [-0.2, 0.56], "3100": [-2.5, 0.77], "3102": [-0, 0.77], "3110": [-4.4, 1.24], "3115": [-1.8, 0.16], "3116": [-7.9, 1.13], "3118": [-7.1, 0.94], "3124": [-0.2, 0.14], "3135": [-3.5, 0.46], "3137": [-5, 0.85], "3139": [1.3, 0.17], "3142": [-0.8, 1.82], "3143": [0.7, 0.15], "3146": [1.6, 0.21], "3153": [1.5, 0.04], "3156": [2.1, 0.28], "3157": [-3, 0.27], "3161": [-3.7, 2.2], "3165": [-5.8, 0.93], "3181": [3.7, 2.16], "3302": [2.9, 0.08], "3430": [-1.6, 0.59], "3504": [-1.5, 2.62], "3508": [-1.3, 0.77], "3742": [-2.8, 1.45], "3748": [-3.1, 0.72], "3814": [0.6, 0.36], "4011": [3.7, 0.8], "4401": [1.4, 0.56], "4628": [-5.2, 0.64], "4629": [-1.5, 1.7], "4633": [-3.2, 0.91], "4645": [-2.6, 0.2], "4646": [-3.6, 0.65], "6333": [3.4, 0.28], "6609": [-8.4, 0.58], "6617": [0.2, 1.52], "6620": [2, 1.97], "6653": [-5, 0.36], "6655": [-4.9, 0.38], "6657": [-2.6, 2.21], "6662": [-4.6, 2.25], "6665": [-0.5, 0.15], "6672": [0.1, 0.04], "6673": [-1.1, 0.19], "6675": [-2.7, 0.35], "6676": [-0.4, 0.04], "6694": [0.5, 0.66], "6695": [-7, 0.22], "6696": [4.3, 0.83], "6697": [1.1, 0.41], "6698": [-5.4, 1.44], "6699": [-2.1, 1.55], "8010": [-2.4, 1.72] }, "805": { "2501": [-0.4, 1.02], "2502": [-4.3, 1.01], "2503": [-1.2, 0.32], "2504": [1.3, 0.59], "2510": [-2.2, 0.11], "2517": [-1.5, 1.04], "2522": [-0.2, 1.07], "3003": [1.2, 0.23], "3004": [0.2, 0.27], "3031": [0.2, 0.28], "3036": [-6.9, 1.12], "3065": [-0.6, 0.66], "3072": [-2.2, 2.14], "3073": [-1.7, 2.79], "3075": [-5, 1.34], "3083": [-3, 0.69], "3084": [-4.7, 0.39], "3087": [-0.5, 0.93], "3089": [1.2, 0.03], "3100": [0.4, 0.03], "3102": [3.1, 0.14], "3110": [-4, 1.92], "3115": [2, 0.27], "3116": [-5.2, 1.06], "3118": [-2.5, 0.12], "3119": [-2.3, 0.97], "3124": [-1.6, 2.7], "3135": [1.7, 0.05], "3137": [1.7, 0.21], "3139": [-1, 1.62], "3143": [-0.3, 0.5], "3146": [2.1, 0.21], "3152": [-3.1, 0.13], "3153": [-6.3, 1], "3156": [2.5, 2.82], "3157": [0.4, 0.06], "3161": [-0.9, 0.58], "3165": [-5.8, 0.17], "3302": [-0.9, 2.23], "3430": [3.5, 0.22], "4401": [0.7, 1.29], "4628": [-2.1, 1.62], "4629": [3, 0.53], "4633": [-1.2, 0.23], "4645": [0.2, 0.03], "4646": [0.6, 0.04], "6333": [2.6, 0.57], "6653": [-4.6, 0.29], "6655": [-2.6, 0.08], "6657": [-0.4, 0.38], "6664": [-3.3, 2.37], "6665": [-4.1, 0.72], "6676": [-4.3, 0.72], "6695": [-8.3, 0.58], "6696": [-0.6, 0.62], "6697": [-3, 0.85], "8010": [-2.2, 0.93], "8020": [2.2, 1.17] }, "81": { "2501": [0.8, 0.47], "2502": [-2.8, 2.07], "2503": [-2.3, 0.1], "2504": [-0.3, 0.31], "2510": [-1.4, 0.08], "2512": [-4.8, 0.12], "2517": [1.9, 0.04], "2522": [0.2, 0.5], "2523": [-0.7, 0.16], "2526": [1.2, 1.2], "3003": [0.3, 0.03], "3004": [1.3, 0.02], "3031": [-1.6, 0.03], "3032": [-4.5, 0.23], "3033": [-1.8, 0.05], "3036": [-1.1, 0.04], "3039": [-1.2, 1.5], "3046": [-3.2, 0.25], "3053": [-1, 1.24], "3065": [-2.3, 0.63], "3071": [-1.6, 0.48], "3072": [-1.4, 0.1], "3073": [-4, 0.31], "3074": [-1.1, 0.2], "3075": [-5.6, 1.25], "3078": [1.5, 0.03], "3083": [-5.5, 0.65], "3084": [-5.2, 0.42], "3085": [-6.3, 0.32], "3087": [-0.9, 0.13], "3089": [-2.1, 0.03], "3091": [-3.6, 0.53], "3094": [-6.5, 0.56], "3095": [-1.5, 0.4], "3100": [-0.5, 0.04], "3102": [-0.6, 0.22], "3109": [3.4, 2.74], "3110": [-0.8, 0.39], "3115": [-0.7, 0.08], "3116": [-4, 0.41], "3118": [-1.8, 0.03], "3119": [0.9, 0.32], "3124": [-5, 0.48], "3135": [-1.6, 0.06], "3137": [-2.7, 0.07], "3139": [-1.8, 0.45], "3142": [-0.2, 0.65], "3143": [-1.9, 0.28], "3146": [-1.1, 0.11], "3152": [-3.1, 2.1], "3153": [-2.3, 0.04], "3156": [-1.1, 0.15], "3157": [-4.1, 0.15], "3161": [-0.6, 0.03], "3165": [-7.5, 0.2], "3179": [-0.8, 1.08], "3181": [1.3, 1.67], "3302": [-0.1, 0.31], "3430": [-0.4, 0.13], "3508": [0.8, 0.03], "3742": [-1, 1.77], "3748": [-2.3, 0.52], "3814": [-0.4, 0.23], "4005": [-5.5, 0.37], "4011": [2.3, 1.88], "4401": [-1.8, 0.95], "4628": [-2.1, 0.05], "4629": [-3, 0.21], "4633": [-2.1, 0.32], "4645": [-2.7, 0.03], "4646": [-1.3, 0.06], "6333": [7.2, 0.18], "6609": [-8.2, 0.23], "6610": [-2.3, 1.01], "6631": [-3.6, 2.64], "6653": [-3, 0.14], "6655": [-1.4, 0.07], "6657": [-0.6, 0.35], "6662": [-2, 0.09], "6665": [-3.8, 0.47], "6672": [-3.7, 0.33], "6673": [-3.4, 0.45], "6675": [-4.2, 0.33], "6676": [-1.9, 0.03], "6692": [-1.9, 0.71], "6694": [-1.1, 0.04], "6695": [-6, 0.1], "6696": [-1.6, 0.06], "6697": [3, 0.1], "6698": [-0.6, 0.47], "6699": [2.3, 0.2], "8010": [-5.3, 0.63] }, "82": { "2501": [1.2, 0.14], "2502": [1.1, 0.04], "2503": [0.4, 0.29], "2504": [0.8, 0.12], "2510": [2.8, 0.06], "2512": [-6.4, 0.45], "2517": [-0.9, 0.44], "2522": [-0.8, 2.17], "2524": [1.7, 1.75], "2525": [0.8, 0.69], "3003": [-1.7, 0.69], "3004": [-4, 1.38], "3031": [-3, 0.45], "3032": [-8, 1.36], "3033": [-6.6, 1.6], "3036": [-8.2, 1.05], "3039": [-1.1, 0.81], "3046": [-3.5, 1.27], "3050": [-1.6, 0.43], "3053": [-0.5, 0.59], "3065": [1.3, 0.03], "3068": [0.2, 0.25], "3071": [-3.9, 2.21], "3072": [-3.8, 1.25], "3073": [-2.2, 0.05], "3074": [-3.6, 2.24], "3075": [-1.7, 0.05], "3078": [-4.5, 1.81], "3083": [1.2, 0.05], "3084": [0.5, 0.03], "3087": [-0.9, 0.37], "3089": [0.3, 0.08], "3091": [-1.1, 0.42], "3100": [-0.5, 0.33], "3102": [-0.3, 0.51], "3107": [-1.8, 1.77], "3109": [3.6, 0.87], "3110": [-5.1, 0.29], "3115": [-0.6, 0.06], "3116": [0.3, 0.03], "3118": [-2.7, 0.42], "3119": [-3, 0.79], "3124": [-3.9, 0.34], "3135": [-1.2, 0.18], "3137": [-1.3, 0.41], "3139": [-1.8, 1.65], "3143": [-0.5, 0.06], "3146": [-0.4, 0.2], "3152": [-1.4, 0.18], "3153": [-3, 0.29], "3156": [-2.1, 1.47], "3157": [-3.2, 0.14], "3161": [-1, 0.46], "3165": [-4.6, 0.15], "3181": [1.6, 1.33], "3190": [-5.3, 2.19], "3222": [-0.8, 2.16], "3302": [-2.2, 0.39], "3430": [1.7, 0.31], "3504": [-1.6, 2.36], "3742": [-2.1, 0.68], "3748": [-0.7, 0.68], "4005": [-4, 1.37], "4011": [1.5, 1.03], "4401": [2.7, 0.16], "4628": [-2.8, 1.36], "4629": [-0, 0.3], "4633": [0.9, 0.02], "4645": [-0.9, 0.09], "4646": [-0.5, 0.3], "6333": [-0.9, 0.31], "6609": [-9.1, 1.41], "6610": [-2.2, 1.67], "6616": [-1.8, 2.52], "6617": [-1.3, 2.11], "6621": [1.2, 1.7], "6631": [-5, 1.58], "6653": [1.1, 0.03], "6655": [-1.1, 0.52], "6657": [-2.4, 0.3], "6662": [-1.8, 0.71], "6664": [0.9, 0.17], "6665": [-0.2, 0.05], "6672": [-5, 1.03], "6675": [-1.7, 1.26], "6676": [-5.1, 0.89], "6692": [-1.6, 2.7], "6695": [-9.7, 0.54], "6696": [-2.1, 0.88], "6697": [-3.4, 1.12], "8010": [1, 0.14], "8020": [3.2, 0.23] }, "83": { "2501": [1.4, 0.21], "2502": [1.3, 0.19], "2503": [0.1, 0.28], "2504": [-1.2, 0.31], "2510": [1.4, 0.54], "2512": [-3, 2.64], "2517": [-0.9, 0.31], "2524": [2.1, 2.69], "2525": [-0.6, 1.53], "3003": [-0.9, 0.91], "3004": [-2.1, 0.26], "3031": [-5.7, 0.51], "3032": [-0.5, 2.77], "3033": [-3.3, 0.54], "3036": [-5.5, 0.47], "3039": [-1, 1.43], "3046": [-2.6, 2.24], "3053": [-0.3, 0.67], "3065": [-0.7, 0.11], "3068": [-0.1, 0.66], "3071": [0.9, 0.51], "3072": [-4.7, 1.59], "3073": [-2.6, 0.87], "3074": [-0.2, 0.75], "3075": [-2, 0.13], "3078": [-0.8, 0.16], "3083": [1.9, 0.12], "3084": [1.3, 0.08], "3087": [0.5, 1.02], "3089": [-3, 0.37], "3091": [-0.4, 1.49], "3095": [-1.2, 2.64], "3100": [-2, 0.86], "3102": [-3.2, 1.93], "3109": [1, 1.57], "3110": [-3, 0.63], "3115": [-0.1, 0.88], "3116": [0.4, 0.42], "3118": [-0.7, 0.56], "3119": [0.8, 0.37], "3135": [-3.4, 0.63], "3137": [-0.8, 0.86], "3142": [-2.3, 1.22], "3143": [-1, 0.26], "3146": [-3, 1.65], "3153": [-0.1, 0.4], "3156": [-0, 0.96], "3157": [-4.9, 1.22], "3161": [-1.4, 0.18], "3165": [-1.7, 0.66], "3181": [3.1, 0.94], "3302": [-0.9, 1.86], "3430": [0.3, 1.59], "3508": [-4.4, 0.62], "3742": [-0.8, 1.18], "3748": [0.3, 0.34], "3814": [-2, 1.15], "4005": [-1, 1.54], "4401": [0.3, 0.46], "4628": [-1.2, 0.89], "4629": [-0.1, 1.45], "4633": [0.6, 0.55], "4645": [-2.7, 0.34], "4646": [-2, 0.94], "6333": [-1.8, 0.29], "6609": [-7.4, 0.67], "6610": [-1.1, 0.11], "6631": [-1.4, 1.72], "6653": [0.2, 0.19], "6655": [-0.4, 0.71], "6657": [-1.1, 1.53], "6662": [-0, 0.12], "6664": [-0.7, 0.44], "6665": [-2.1, 0.26], "6672": [1.6, 1.93], "6675": [-0.5, 2.25], "6676": [-4.5, 0.33], "6692": [-2.5, 0.29], "6694": [-2.4, 0.24], "6695": [-6.4, 0.48], "6696": [-1.7, 0.57], "6697": [-4.6, 0.27], "6698": [-4.4, 0.82], "6699": [-3.7, 0.47], "8010": [0.2, 0.81], "8020": [-0.4, 1.19] }, "84": { "2501": [0.7, 0.27], "2502": [0.3, 0.19], "2503": [0.9, 0.46], "2504": [2, 0.37], "2510": [-1.7, 0.28], "2517": [1.2, 0.58], "2522": [-0.6, 2.08], "2525": [0.3, 1.92], "3003": [-0.6, 0.67], "3004": [-4, 1.2], "3031": [2.5, 0.23], "3033": [-3.9, 1.92], "3036": [-5.5, 0.79], "3039": [-0.6, 1.56], "3053": [1.8, 1.65], "3065": [1.2, 0.37], "3068": [0.5, 1.27], "3072": [-0.7, 1.53], "3073": [1.4, 2.08], "3074": [-3.7, 1.33], "3075": [-2.3, 0.5], "3078": [-2.7, 1.94], "3083": [1.6, 0.19], "3084": [-1.2, 0.1], "3087": [-0.2, 0.96], "3089": [1.3, 0.04], "3100": [1.5, 0.06], "3102": [2, 0.17], "3110": [-4.2, 1.21], "3115": [-2.3, 0.64], "3116": [0.5, 1.02], "3118": [2.2, 0.32], "3135": [1.5, 0.06], "3137": [1.7, 0.26], "3139": [-0.9, 1.36], "3143": [0.5, 0.33], "3146": [-0.1, 0.04], "3152": [-1.4, 0.07], "3153": [-6.6, 0.7], "3156": [3.2, 1.54], "3157": [0.3, 0.06], "3161": [0.6, 0.48], "3165": [-4.8, 0.23], "3302": [-1.8, 2.31], "3430": [6.3, 0.26], "3508": [-1.8, 1.99], "3742": [-0.8, 2.57], "3748": [0.3, 0.73], "3814": [-1.7, 2.59], "4401": [2.6, 0.66], "4628": [-1.5, 2.14], "4629": [1.8, 0.71], "4633": [0.1, 0.08], "4645": [0.2, 0.03], "4646": [0.5, 0.05], "6333": [2.1, 0.39], "6609": [-5.2, 2.37], "6610": [-1.3, 1], "6653": [0.1, 0.15], "6655": [1.7, 0.31], "6657": [1.1, 0.44], "6662": [2.1, 1.02], "6664": [-0.9, 0.49], "6665": [0.1, 0.31], "6673": [2.2, 2.48], "6676": [-2.3, 0.57], "6692": [-2.5, 1.44], "6695": [-6.7, 0.41], "6696": [1.5, 0.53], "6697": [-1.6, 0.5], "6698": [-1.8, 2.51], "6699": [-2.1, 1.83], "8010": [-0.4, 0.51], "8020": [2.3, 0.52] }, "85": { "2065": [5.3, 2.85], "2501": [0.7, 1.49], "2502": [-0.5, 1.3], "2503": [2.8, 0.35], "2504": [1.5, 0.83], "2510": [0.2, 0.47], "2512": [-3.3, 1.23], "2517": [-0.2, 2.01], "2522": [2.7, 1.92], "2523": [0.6, 2], "3003": [1.6, 0.67], "3004": [-2.8, 1.73], "3031": [0.7, 0.37], "3032": [-3, 0.62], "3033": [-3.4, 1.05], "3036": [-4.3, 0.67], "3046": [-3.1, 0.87], "3050": [1, 1.7], "3065": [-2.9, 1.13], "3072": [-1.6, 0.95], "3073": [0.3, 1.24], "3075": [-4.3, 1.4], "3083": [-1.4, 0.7], "3084": [-3.3, 0.48], "3085": [-2.8, 0.37], "3087": [-1.5, 0.36], "3089": [1.6, 0.05], "3091": [-2.4, 0.6], "3094": [-4.5, 1.16], "3095": [-3.2, 2.21], "3100": [1.3, 0.37], "3102": [3.9, 0.17], "3110": [-2.1, 2.28], "3115": [-0.6, 0.24], "3116": [0.4, 0.24], "3118": [1.1, 0.06], "3124": [-3, 0.32], "3135": [1.9, 0.06], "3137": [2.1, 0.19], "3139": [0.5, 2.56], "3143": [-0.8, 0.85], "3146": [0.6, 0.37], "3152": [-0.6, 0.05], "3153": [-2.4, 0.26], "3157": [-0.7, 0.05], "3161": [0.2, 1.19], "3165": [-1.1, 0.16], "3302": [-1.2, 0.43], "3430": [6.3, 0.36], "3742": [0.5, 2.62], "3748": [-2.8, 2.35], "4005": [2.1, 0.86], "4401": [-1.1, 1.6], "4628": [0.4, 0.65], "4629": [2.8, 0.39], "4633": [1, 0.48], "4645": [0.5, 0.04], "4646": [0.7, 0.05], "6333": [-1.3, 1.79], "6653": [0.3, 0.13], "6655": [0.2, 0.17], "6657": [3, 0.69], "6664": [-1.9, 2.15], "6665": [-3.3, 0.87], "6672": [-3.1, 0.42], "6673": [0.7, 2.81], "6675": [-4.5, 1.32], "6676": [-3.4, 0.59], "6695": [-4.7, 0.83], "6696": [2.2, 0.36], "6697": [-1.9, 1.56], "8010": [1.9, 0.63], "8020": [1.4, 1.23] }, "86": { "2501": [2.1, 0.08], "2502": [0.7, 0.07], "2504": [-0.1, 0.14], "2510": [-1, 1.28], "2512": [-0.2, 0.29], "2517": [4.3, 0.09], "2523": [2.4, 1.63], "2524": [2.6, 2.86], "2525": [2.1, 0.54], "3031": [1.5, 0.03], "3032": [0.6, 0.16], "3033": [3, 0.06], "3036": [3, 0.06], "3039": [0.3, 0.29], "3046": [1.1, 0.03], "3050": [-3.2, 1.38], "3053": [2.8, 0.19], "3065": [-1.2, 0.07], "3068": [-0.3, 0.17], "3071": [0.4, 0.06], "3072": [-0.5, 0.28], "3073": [-0.2, 0.31], "3074": [-2, 0.4], "3075": [-1.4, 0.06], "3078": [2.7, 0.22], "3083": [-0.5, 0.05], "3084": [-1.1, 0.04], "3087": [2.1, 0.66], "3089": [-3.4, 2.75], "3091": [1.2, 0.33], "3094": [2.2, 0.55], "3095": [3.7, 0.24], "3109": [5.4, 0.81], "3110": [-3.7, 0.37], "3115": [-1, 1.97], "3116": [0.6, 2.86], "3119": [-5.9, 1.49], "3124": [-2.7, 0.96], "3139": [1.1, 0.42], "3142": [5.1, 0.19], "3143": [0.1, 0.1], "3146": [-2.9, 2.43], "3153": [-1, 0.19], "3156": [3.5, 0.29], "3157": [-5.3, 1.55], "3161": [2.9, 0.22], "3179": [1.3, 1.15], "3181": [4.9, 0.6], "3190": [-3.6, 1.46], "3302": [-0.9, 0.63], "3430": [2.2, 1.55], "3508": [2.3, 0.29], "3742": [-0.8, 0.07], "3748": [-0.4, 0.23], "3814": [2.8, 0.31], "4004": [3.5, 1.17], "4401": [0.1, 0.1], "4633": [3, 2.16], "4645": [-2.9, 1.17], "6333": [3.3, 0.08], "6609": [-4, 0.27], "6610": [0.3, 0.27], "6631": [0.5, 0.03], "6653": [-3.8, 1.87], "6662": [0.9, 0.52], "6664": [1.5, 0.18], "6665": [-0.1, 0.1], "6672": [0.2, 0.43], "6673": [1.9, 0.28], "6675": [0.3, 0.33], "6676": [1.4, 0.06], "6692": [1, 0.54], "6694": [4.8, 0.29], "6695": [-1.6, 0.13], "6696": [1, 0.22], "6697": [1.2, 0.09], "6698": [1.1, 0.49], "6699": [4.3, 0.21], "8020": [3.1, 0.54] }, "875": { "2501": [2.2, 0.02], "2502": [2.4, 0.07], "2504": [-1.3, 0.11], "2510": [-2.1, 1.95], "2512": [-3.1, 0.25], "2517": [1.5, 0.05], "2523": [-1, 0.46], "2524": [4.2, 1.74], "2525": [3.1, 0.36], "3031": [-2.9, 0.05], "3032": [-2.9, 0.3], "3033": [-3.3, 0.14], "3036": [-1.8, 0.05], "3039": [0.5, 0.14], "3046": [-1.8, 0.34], "3050": [-0.3, 0.99], "3053": [2.2, 0.04], "3065": [0.7, 0.06], "3068": [1.7, 0.27], "3071": [-1.3, 0.18], "3072": [-2.2, 0.31], "3073": [-2.5, 0.19], "3074": [-3.2, 0.38], "3075": [-2.1, 0.06], "3078": [-0.8, 0.43], "3083": [2.5, 0.02], "3084": [2, 0.02], "3087": [-2.3, 1.74], "3089": [-12, 2.18], "3091": [-2.8, 0.74], "3094": [-1.7, 0.71], "3095": [-2, 0.33], "3109": [8.8, 0.55], "3110": [-6.7, 0.44], "3118": [-3.5, 2.81], "3119": [0.3, 1.33], "3124": [-4.9, 1.64], "3139": [-3.9, 0.57], "3142": [-0.9, 0.19], "3143": [-1.1, 0.09], "3152": [-1.5, 2.86], "3153": [-3.3, 0.14], "3156": [-1.3, 0.31], "3157": [-12, 1.61], "3161": [0.3, 0.06], "3179": [-1.7, 0.75], "3181": [2.9, 0.5], "3190": [-2.4, 2.53], "3302": [-2, 1.58], "3430": [-2.2, 2.41], "3508": [-2.4, 0.29], "3742": [0.1, 0.36], "3748": [2, 0.05], "3814": [-3.3, 0.17], "4004": [-2.8, 0.88], "4401": [-0, 0.1], "4633": [0.7, 1.93], "4645": [-6.3, 1.05], "6333": [-1, 0.06], "6609": [-7.9, 0.33], "6610": [-1.4, 0.1], "6631": [-1.5, 0.06], "6662": [-1, 0.63], "6664": [1.4, 0.19], "6665": [-0.8, 0.09], "6672": [-2.7, 0.89], "6673": [-4.1, 0.26], "6675": [-2.7, 0.47], "6676": [-4.4, 0.04], "6692": [-5.1, 0.5], "6694": [-2.1, 0.19], "6695": [-7, 0.13], "6696": [-3.8, 0.04], "6697": [-4.9, 0.04], "6698": [-3.2, 0.21], "6699": [-2.5, 0.11], "8020": [1.5, 0.57] }, "876": { "2065": [0.8, 1.66], "2501": [-2.3, 0.52], "2502": [-6.5, 0.38], "2503": [0.4, 0.02], "2504": [-3.4, 0.24], "2510": [-3.8, 0.17], "2517": [-1.6, 0.8], "2522": [-1, 0.54], "2524": [-1.1, 2.02], "2525": [-3.5, 1.68], "2526": [-1.5, 0.51], "3003": [1, 0.08], "3004": [0.9, 0.18], "3031": [-2.2, 0.43], "3036": [-8.3, 1.69], "3039": [-2.5, 2.51], "3046": [-2.1, 1.66], "3065": [-2.2, 0.13], "3068": [-4.4, 2.17], "3072": [-2.4, 2.76], "3075": [-10.4, 0.44], "3083": [-3.9, 0.24], "3084": [-7.3, 0.17], "3087": [-4.4, 0.32], "3089": [0.7, 0.03], "3091": [-3.3, 1.96], "3100": [-1.4, 0.15], "3102": [-1.5, 0.25], "3109": [4.4, 1.94], "3110": [-6.6, 0.43], "3115": [-1.8, 0.13], "3116": [-2.1, 0.03], "3118": [-3.6, 0.12], "3119": [-1.3, 0.2], "3124": [-1.4, 2.78], "3135": [-0.2, 0.08], "3137": [-2, 0.12], "3139": [-2.1, 2.44], "3143": [-5.3, 0.14], "3146": [0.8, 0.33], "3152": [-2.7, 1.07], "3153": [-4.9, 0.31], "3157": [-5.2, 0.06], "3161": [-1.5, 0.33], "3165": [-4.8, 0.06], "3302": [-3.5, 1.48], "3430": [0.4, 0.22], "3742": [-6.2, 0.26], "3748": [-2, 1.78], "4005": [-4.2, 0.71], "4011": [-2, 1.61], "4401": [-3.2, 0.2], "4628": [-2, 0.15], "4629": [-1.9, 0.04], "4633": [-0.5, 0.03], "4645": [-0.2, 0.04], "4646": [-0, 0.17], "6333": [-1.3, 0.67], "6653": [0.2, 0.02], "6655": [-1, 0.17], "6657": [-2.1, 0.06], "6662": [-4.5, 2.5], "6664": [-7.1, 1.08], "6665": [-5.8, 0.12], "6675": [-4.2, 2.1], "6676": [-2.5, 0.58], "6695": [-11.9, 0.46], "6696": [-3.4, 1.28], "6697": [-0.1, 1.3], "8010": [0.3, 0.05], "8020": [-2.3, 0.44] }, "887": { "2501": [0.4, 0.4], "2502": [-4.9, 0.29], "2503": [0.1, 0.65], "2504": [-2.6, 0.26], "2510": [1.1, 0.03], "2517": [-2.8, 0.5], "2522": [0.4, 2.08], "2525": [-3.2, 2.11], "2526": [-2.2, 2.51], "3003": [0.5, 0.33], "3004": [-1, 0.36], "3031": [-5.4, 0.43], "3032": [-6, 1.77], "3033": [-7, 2.22], "3036": [-8.4, 1.46], "3039": [-2.2, 2.16], "3046": [-3.1, 1.97], "3053": [-3.5, 1.33], "3065": [-2.4, 0.06], "3068": [-5.4, 1.08], "3072": [-7.5, 1.1], "3073": [-1.4, 1.37], "3075": [-9.6, 0.18], "3078": [-5.3, 2.76], "3083": [-2.4, 0.23], "3084": [-2.1, 0.1], "3087": [3.6, 0.29], "3089": [2.3, 0.04], "3091": [-3.7, 0.49], "3100": [-2.7, 0.21], "3102": [-0.5, 0.4], "3110": [-8.4, 0.62], "3115": [0.2, 0.03], "3116": [-4.4, 0.52], "3118": [-0.1, 0.54], "3119": [-4.6, 0.67], "3124": [-1, 0.5], "3135": [2, 0.08], "3137": [0.5, 0.31], "3139": [-7.4, 1.25], "3143": [-4.5, 0.13], "3146": [-0.5, 0.18], "3152": [-0.1, 0.8], "3153": [-3.9, 0.36], "3156": [-0.6, 1.78], "3157": [-3.8, 0.08], "3161": [-0.3, 0.51], "3165": [-10, 0.2], "3302": [0.6, 0.45], "3430": [1.1, 0.26], "3742": [-4.1, 1.69], "3748": [-0.4, 1.84], "4401": [-0.7, 0.35], "4628": [-3.8, 2.39], "4629": [-0.7, 0.14], "4633": [0.2, 0.03], "4645": [1, 0.03], "4646": [1.6, 0.37], "6333": [-2.3, 0.32], "6653": [-3.8, 0.16], "6655": [-2.8, 0.79], "6657": [-1.6, 0.33], "6662": [-6.8, 1.97], "6664": [-6.1, 0.76], "6665": [-5.9, 0.16], "6672": [-4.5, 1.35], "6675": [-4.5, 1.18], "6676": [-7.6, 0.97], "6695": [-13.3, 0.64], "6696": [1.8, 2.23], "6697": [-4.4, 1.28], "8010": [1.2, 0.29], "8020": [-1.5, 0.55] }, "888": { "2065": [-0.6, 0.07], "2501": [-5.2, 1.06], "2502": [-3.1, 0.48], "2503": [-1.5, 0.2], "2504": [0.7, 0.23], "2510": [-0.3, 0.42], "2512": [-2.8, 0.37], "2522": [1.6, 1.51], "2524": [3.2, 0.3], "2525": [-8.1, 0.5], "2526": [1.3, 0.06], "3003": [0.9, 0.11], "3004": [1.2, 0.56], "3031": [-8.5, 1.19], "3032": [-6.8, 1.57], "3033": [-5.4, 2.46], "3036": [-8, 1.71], "3039": [-19.3, 0.66], "3046": [-2, 0.85], "3050": [0.6, 0.27], "3065": [-0.7, 0.29], "3068": [-4, 1.84], "3072": [-3.6, 2.4], "3073": [-2.6, 0.3], "3075": [-1.5, 0.34], "3083": [-2.2, 0.16], "3084": [-6, 0.22], "3085": [-3.7, 0.46], "3087": [-1.8, 0.36], "3089": [0.4, 0.11], "3091": [-2.1, 0.98], "3094": [-2.9, 1.76], "3100": [0.9, 0.26], "3102": [0.7, 0.31], "3107": [-0.7, 0.08], "3109": [5.6, 0.22], "3110": [0.2, 0.3], "3115": [-0, 0.17], "3116": [-2.4, 0.27], "3118": [-0.5, 0.04], "3119": [-0.5, 0.18], "3124": [-5.1, 0.71], "3135": [-1.2, 0.31], "3137": [-0.3, 0.2], "3143": [1.3, 0.22], "3146": [0.5, 1.34], "3152": [-0.5, 1], "3153": [-7.3, 0.65], "3157": [-0.7, 0.2], "3161": [1.6, 1.7], "3165": [-0.6, 0.09], "3181": [2.5, 2.4], "3190": [-1.1, 0.09], "3222": [2.2, 0.19], "3302": [-5.1, 1.16], "3430": [2.2, 0.53], "3504": [3.7, 0.08], "3742": [0.1, 0.71], "3748": [-14.7, 1.03], "4005": [-0.3, 0.04], "4011": [4.5, 0.16], "4401": [0.5, 0.45], "4628": [-2.1, 0.22], "4629": [0.1, 0.22], "4633": [-0.7, 0.58], "4645": [-1.8, 0.15], "4646": [-2.1, 0.44], "6616": [4.8, 0.14], "6617": [1.5, 0.07], "6620": [2.1, 0.29], "6621": [4.5, 0.12], "6653": [-1.9, 0.1], "6655": [-1.5, 0.26], "6657": [1.4, 0.37], "6662": [-1, 1.23], "6664": [-2.6, 1.1], "6665": [1, 0.21], "6672": [-8, 1.24], "6675": [-4, 1.33], "6676": [-6.9, 1.17], "6695": [-7.6, 0.74], "6696": [-1.6, 0.22], "6697": [-2.8, 2.56], "8010": [-1.2, 0.5], "8020": [0, 0.61] }, "89": { "2065": [3.5, 2.35], "2501": [-0.3, 0.14], "2502": [0.8, 0.04], "2503": [-6.4, 1.56], "2504": [-0.9, 0.07], "2510": [-1.7, 0.6], "2512": [-3.5, 2.53], "2517": [-2.7, 0.74], "2524": [5.6, 0.62], "2525": [1.5, 0.46], "2526": [0.1, 2.05], "3003": [-3.2, 1.1], "3004": [-1.4, 1.59], "3031": [-8.9, 0.79], "3032": [-6.7, 1.78], "3033": [-5.9, 1.58], "3036": [-11.9, 0.72], "3039": [-1.1, 1.14], "3046": [-4.9, 1.46], "3050": [3.6, 0.58], "3053": [0.1, 1.17], "3065": [0.3, 0.07], "3068": [0.3, 0.11], "3071": [-3.4, 2.44], "3072": [-3.1, 2.47], "3073": [-3.8, 1.96], "3074": [-5.8, 1.32], "3075": [-0.8, 0.05], "3078": [-5.4, 0.88], "3083": [0.7, 0.04], "3084": [0.3, 0.03], "3087": [-3.8, 1.6], "3089": [-9.3, 0.63], "3091": [-2.2, 1.13], "3095": [-4, 2.76], "3100": [-7.5, 0.88], "3102": [-4.2, 2.48], "3107": [-1.3, 2.67], "3109": [4.7, 0.28], "3110": [-1.3, 0.15], "3115": [-4.2, 1.14], "3116": [-5.2, 2.02], "3118": [-10.3, 0.69], "3119": [-0.1, 0.08], "3124": [-3.3, 1.54], "3135": [-8, 1.02], "3137": [-7.5, 1.58], "3143": [1.2, 0.07], "3152": [-6.9, 1.84], "3153": [-8.7, 0.56], "3157": [-8.8, 1.51], "3161": [-7.2, 1.61], "3165": [-7.3, 1.4], "3181": [2.1, 1.87], "3190": [0.4, 0.57], "3222": [2.6, 2.46], "3302": [-4.4, 1.84], "3430": [-2.5, 1.98], "3508": [-2.6, 1.1], "3742": [-2.1, 0.62], "3748": [-2.7, 0.29], "4005": [-1.2, 0.61], "4401": [0.4, 0.13], "4628": [-8.1, 1.54], "4629": [-3.3, 2.15], "4633": [0.2, 0.26], "4645": [-9.5, 0.52], "4646": [-8.9, 0.95], "6333": [-4.9, 0.87], "6609": [-8.9, 1.92], "6610": [-4.1, 0.95], "6631": [-3.2, 2.75], "6653": [-7.2, 0.72], "6655": [-10, 1.05], "6657": [-0.5, 0.61], "6662": [0.7, 0.39], "6664": [0.7, 0.08], "6665": [-0.8, 0.05], "6672": [-6.6, 1.15], "6675": [-4.1, 1.08], "6676": [-10, 0.74], "6692": [-6.6, 2.21], "6695": [-9.8, 1.09], "6696": [-4, 2.37], "6697": [-8.3, 1.22], "6698": [-7.6, 1.8], "6699": [-7.9, 1.66], "8010": [0.7, 2.47], "8020": [3.1, 0.29] }, "893": { "2501": [-3.5, 1.33], "2503": [0.6, 0.05], "2504": [-2.2, 0.62], "2510": [0.2, 0.11], "2517": [-2.1, 1.41], "2522": [1.1, 0.67], "2526": [-0.2, 1.53], "3003": [1.8, 0.11], "3004": [0.8, 0.17], "3031": [0.1, 0.25], "3036": [-6.2, 1.43], "3065": [-2.9, 1.05], "3072": [-4.5, 2.19], "3083": [-5.6, 1.11], "3084": [-5.1, 0.92], "3085": [-4.9, 1.21], "3087": [-3, 0.53], "3089": [0, 0.03], "3100": [3, 0.24], "3102": [2.1, 0.11], "3110": [-2.1, 2.31], "3115": [-1.1, 0.37], "3116": [-4.8, 0.56], "3118": [-1.7, 0.06], "3119": [-1, 0.79], "3124": [-8.1, 1], "3135": [0.7, 0.04], "3137": [-0.1, 0.09], "3143": [-2.2, 0.68], "3146": [1.3, 0.25], "3152": [-1.8, 0.32], "3153": [-5.5, 0.82], "3157": [-1.7, 0.06], "3161": [-0.1, 0.39], "3165": [-5.2, 0.11], "3302": [-4.7, 1.67], "3430": [2, 0.2], "4005": [-4.4, 2.49], "4401": [-5, 1.77], "4628": [-0, 0.43], "4629": [1.4, 0.26], "4633": [-1, 0.29], "4645": [-0.3, 0.02], "4646": [0, 0.03], "6333": [-2.7, 1.43], "6653": [-1.5, 0.08], "6655": [-0, 0.03], "6657": [0.8, 0.24], "6665": [-6.6, 1.3], "6672": [-7.9, 2.15], "6676": [-3.7, 0.78], "6695": [-10.2, 0.6], "6696": [2.1, 0.76], "6697": [-2.1, 1.3], "8010": [-2.6, 0.6], "8020": [-1.8, 1.99] }, "895": { "2501": [-6.1, 1.21], "2502": [-8.5, 1.64], "2504": [-2, 0.57], "2512": [0.7, 0.36], "2517": [5.7, 0.24], "2523": [1.4, 0.98], "3004": [0.9, 1.74], "3031": [1.8, 0.06], "3032": [0.3, 0.11], "3033": [2.2, 0.16], "3036": [2.5, 0.07], "3039": [-4.8, 1.7], "3046": [0.5, 0.32], "3053": [-1.1, 1.87], "3065": [0.3, 0.58], "3071": [-1.9, 1.93], "3072": [1, 0.1], "3073": [0.2, 0.88], "3074": [1.4, 0.31], "3075": [-5.9, 1.55], "3078": [-0.2, 1.86], "3083": [-7.2, 1.2], "3084": [-8.6, 0.53], "3087": [-5.9, 1.11], "3091": [-2.5, 0.32], "3094": [-4.1, 0.98], "3095": [2.3, 1.13], "3110": [-3.8, 2.84], "3124": [-4.2, 0.97], "3139": [0.6, 0.43], "3142": [3.3, 1.88], "3143": [-1.4, 0.47], "3153": [-0, 0.13], "3156": [3.6, 0.56], "3157": [-6.4, 2.34], "3161": [2.4, 2.49], "3302": [-3.1, 0.95], "3430": [0.9, 2.44], "3508": [1, 0.91], "3748": [-3.6, 1.25], "3814": [0.6, 0.93], "4011": [-4.8, 1.61], "4401": [-2.2, 1.32], "6333": [6.1, 0.16], "6609": [-7.4, 1.15], "6610": [-3.1, 2.13], "6665": [-2.7, 0.57], "6672": [-2.7, 0.56], "6673": [-1.7, 0.13], "6675": [-1.2, 0.1], "6676": [0.5, 0.06], "6694": [3.4, 1.07], "6695": [-2.1, 0.38], "6696": [5.6, 0.46], "6697": [4.2, 0.23], "6698": [1.1, 1.31], "6699": [3.5, 1.19] }, "897": { "2501": [0.1, 0.21], "2502": [1.7, 0.06], "2504": [0.6, 0.08], "2510": [0.3, 2.17], "2517": [-2.3, 0.71], "2524": [4.6, 0.96], "2525": [4.1, 0.5], "2526": [1.4, 1.75], "3031": [-5.2, 1.06], "3033": [0, 0.65], "3036": [-1, 0.41], "3039": [-1.8, 0.85], "3050": [4.7, 0.26], "3053": [-1.5, 1.01], "3065": [2.5, 0.1], "3068": [1.5, 0.34], "3071": [-1, 1.42], "3073": [-2.2, 1.24], "3074": [-5.1, 1.57], "3075": [0.7, 0.07], "3078": [0.4, 1.49], "3083": [1.2, 0.07], "3084": [-0.2, 0.04], "3091": [0.8, 2.28], "3107": [0.4, 2.79], "3109": [6.5, 0.5], "3110": [1.7, 0.21], "3119": [2.4, 0.22], "3143": [2.9, 0.08], "3153": [-6.2, 1.15], "3156": [-1.5, 2.68], "3157": [-2.3, 2.71], "3161": [-0.8, 1.54], "3181": [3.7, 2.32], "3190": [3.2, 1.22], "3222": [3.9, 2.85], "3504": [3.4, 2.07], "3508": [-6.2, 2.45], "3742": [1.4, 0.92], "3748": [-1.2, 0.58], "4401": [2.7, 0.13], "4645": [-5.7, 1.85], "6333": [-1.2, 0.67], "6609": [-5.3, 1.88], "6610": [-1.6, 0.95], "6617": [4.5, 1.09], "6621": [0, 2.56], "6631": [1.8, 2.77], "6662": [-0.1, 0.05], "6664": [1.2, 0.15], "6665": [0.9, 0.05], "6676": [-8, 1.18], "6692": [-3.2, 2.62], "6694": [2, 1.79], "6695": [-6.9, 1.01], "6696": [-2.8, 2.02], "6697": [-8.1, 1.27], "6698": [-3.1, 2.53], "6699": [-6.3, 2.19], "8020": [4.4, 0.61] }, "9": { "2501": [-3.2, 0.81], "2502": [-3.4, 0.3], "2503": [0.1, 0.07], "2504": [-0.4, 0.42], "2510": [-2.5, 0.73], "2517": [-1.7, 1.67], "2522": [1.5, 0.68], "2525": [-0.9, 1.3], "2526": [-0.9, 1.23], "3003": [1.3, 0.2], "3004": [-0.4, 0.43], "3031": [1.5, 0.51], "3036": [-1.7, 2.42], "3050": [2.8, 1.01], "3065": [-1.9, 0.11], "3068": [-3.4, 0.92], "3073": [-1, 2.13], "3075": [-3.5, 0.42], "3083": [-2.1, 0.28], "3084": [-5.3, 0.21], "3087": [-0.3, 1.55], "3089": [0.1, 0.04], "3100": [-1.4, 0.48], "3102": [1.6, 0.21], "3109": [0.8, 1.85], "3110": [-0.9, 0.37], "3115": [-1.9, 0.35], "3116": [-0.3, 0.07], "3118": [0.3, 0.03], "3119": [-2.1, 0.47], "3135": [0.2, 0.07], "3137": [0.5, 0.18], "3143": [-0.9, 0.28], "3146": [-1.8, 0.51], "3152": [0.1, 0.21], "3153": [-4.3, 1.1], "3157": [-1.2, 0.04], "3161": [-0.3, 1.31], "3165": [-3.8, 0.1], "3430": [2.5, 0.37], "3742": [-1, 2.31], "4005": [1.7, 0.63], "4401": [0.1, 0.69], "4628": [-1.1, 0.81], "4629": [2, 0.63], "4633": [-1, 0.1], "4645": [-0.1, 0.03], "4646": [1.4, 0.09], "6333": [-2, 1.58], "6621": [-1.3, 2.73], "6653": [0.3, 0.04], "6655": [-0.4, 0.3], "6657": [-0.8, 0.26], "6664": [-4.4, 0.67], "6665": [-3.4, 0.28], "6676": [-2.8, 0.89], "6695": [-7.9, 0.83], "6696": [0.7, 0.37], "6697": [-1.8, 1.97], "8010": [-0.3, 0.26], "8020": [0.6, 0.4] }, "90": { "2065": [-0.6, 1.32], "2501": [-6.5, 0.86], "2502": [-6.2, 1.63], "2503": [0.3, 0.02], "2504": [-3, 0.34], "2510": [-3, 0.26], "2512": [-2.1, 2.17], "2517": [-4.6, 1.9], "2522": [-4.5, 0.98], "2525": [-2.9, 2.63], "2526": [-3.5, 0.61], "3003": [-1.3, 0.05], "3004": [-2, 0.16], "3031": [-3.2, 0.38], "3036": [-10, 1.55], "3046": [-4.8, 2.37], "3050": [-1.4, 2.47], "3065": [-4.9, 0.56], "3072": [-6, 2.48], "3073": [-1.3, 2], "3074": [-6, 0.93], "3075": [-6.6, 1.22], "3083": [-1.9, 0.3], "3084": [-8.3, 0.38], "3085": [-8.7, 1.44], "3087": [-3.1, 0.3], "3089": [-2.3, 0.04], "3091": [-4.7, 1.69], "3100": [-1.7, 0.22], "3102": [-3.5, 0.26], "3109": [0.8, 1.92], "3110": [-3.5, 0.83], "3115": [-2.6, 0.15], "3116": [-0.3, 0.03], "3118": [-1.7, 0.05], "3119": [-3.7, 0.32], "3124": [-9.2, 1.37], "3135": [-3.6, 0.06], "3137": [-2.6, 0.15], "3143": [-2.6, 0.4], "3146": [-2.7, 0.46], "3152": [-2.5, 0.92], "3153": [-5.1, 0.17], "3157": [-3.4, 0.09], "3161": [-2.5, 0.55], "3165": [-3.4, 0.05], "3181": [0.2, 2.45], "3302": [-6.2, 0.8], "3430": [0.3, 0.24], "3508": [-3.9, 1.72], "3742": [-3.4, 1.28], "3748": [-6.5, 0.29], "4005": [-2.3, 0.36], "4011": [-0.7, 0.66], "4401": [-3.6, 0.81], "4628": [-1.5, 0.52], "4629": [-0.6, 0.4], "4633": [-2.5, 0.18], "4645": [-1.7, 0.03], "4646": [-0.4, 0.26], "6333": [-2.6, 2.14], "6617": [-1.6, 1.46], "6620": [-3.1, 1.75], "6621": [-1.3, 1.97], "6653": [0.1, 0.02], "6655": [-1.7, 0.14], "6657": [-2, 0.14], "6664": [-5.6, 1.65], "6665": [-5.8, 0.53], "6672": [-7.1, 1.42], "6676": [-2.9, 0.38], "6695": [-8.3, 0.33], "6696": [-2.8, 0.59], "6697": [-3.4, 1.42], "8010": [-0.4, 0.05], "8020": [-3.5, 0.96] }, "901": { "2501": [-1.3, 0.32], "2502": [-5.3, 0.66], "2503": [-2.4, 0.18], "2504": [0.8, 0.11], "2510": [-4.1, 0.29], "2512": [-1.3, 0.23], "2517": [4.7, 0.06], "2523": [2.7, 0.13], "2525": [-2.1, 1.08], "2526": [-0.4, 2.78], "3003": [-0.1, 0.24], "3004": [0.1, 0.04], "3031": [0.3, 0.02], "3032": [-0.7, 0.14], "3033": [-1.2, 0.04], "3036": [1.1, 0.02], "3039": [-3.1, 0.7], "3046": [1.6, 0.15], "3053": [0.2, 0.68], "3065": [0.7, 0.24], "3071": [0.5, 0.2], "3072": [1.3, 0.04], "3073": [-2.3, 0.54], "3074": [0.5, 0.44], "3075": [-5.4, 0.45], "3078": [-2.5, 0.06], "3083": [-3.2, 0.24], "3084": [-4.7, 0.15], "3085": [-6.4, 0.26], "3087": [-2.1, 0.21], "3089": [-3.4, 0.24], "3091": [-2.8, 0.42], "3094": [-1.7, 0.03], "3095": [2.4, 0.27], "3100": [-4.3, 0.45], "3102": [-1.6, 0.55], "3110": [-4.5, 0.42], "3115": [-4.2, 0.35], "3116": [-5.6, 0.35], "3118": [-3.8, 0.28], "3119": [-2, 0.39], "3124": [-6.5, 0.66], "3135": [-6.3, 0.57], "3137": [-5, 0.6], "3139": [1.8, 0.22], "3142": [4.9, 0.58], "3143": [-0.5, 0.09], "3146": [2.7, 0.29], "3153": [-1.7, 0.1], "3156": [2.4, 0.18], "3157": [-3.3, 0.16], "3161": [-0.1, 0.03], "3165": [-5.5, 0.4], "3179": [-1.4, 1.4], "3181": [2.3, 1.7], "3302": [-3.1, 0.58], "3430": [3, 0.47], "3508": [0.5, 0.02], "3742": [-1.3, 0.54], "3748": [-3.3, 0.42], "3814": [3, 0.13], "4005": [-4.6, 1.86], "4011": [-0.9, 2.82], "4401": [0.2, 0.32], "4628": [-4.1, 0.41], "4629": [-0.6, 0.7], "4633": [-1, 0.45], "4645": [-3.6, 0.21], "4646": [-4.6, 0.69], "6333": [2.4, 0.17], "6609": [-5.1, 0.22], "6610": [-1.6, 0.84], "6653": [0, 0.07], "6655": [-4.8, 0.43], "6657": [-3.6, 1.14], "6662": [-4.9, 0.33], "6664": [-3.9, 1.31], "6665": [-2.1, 0.13], "6672": [-4, 0.36], "6673": [-0.4, 0.18], "6675": [-1.9, 0.23], "6676": [-1.2, 0.03], "6692": [-1.2, 0.87], "6694": [0.7, 0.18], "6695": [-4.8, 0.1], "6696": [0.8, 0.14], "6697": [1.3, 0.1], "6698": [-0.4, 0.88], "6699": [2.6, 0.3], "8010": [-4, 0.81], "8020": [-4.7, 2.03] }, "902": { "2065": [0.7, 0.23], "2501": [-4, 1.95], "2502": [-5.7, 0.6], "2503": [-4, 0.13], "2504": [-1.3, 0.25], "2510": [-5.4, 0.55], "2522": [-4.4, 1.02], "2524": [0.2, 0.44], "2525": [-5.6, 1.43], "2526": [1.8, 0.05], "3003": [-2.1, 0.12], "3004": [-2.6, 0.41], "3031": [-7.7, 0.8], "3036": [-9.1, 2.5], "3039": [0.1, 2.44], "3046": [-2.3, 1.91], "3050": [-0.5, 0.86], "3065": [-3.4, 0.27], "3068": [-4.2, 2.8], "3075": [-2.3, 0.31], "3083": [-6.4, 0.29], "3084": [-9.4, 0.49], "3085": [-6.7, 0.83], "3087": [-4.7, 0.57], "3089": [-3.3, 0.07], "3091": [-2.8, 2.22], "3100": [-2.6, 0.26], "3102": [-2.7, 0.3], "3107": [0.6, 0.08], "3109": [3.9, 0.23], "3110": [-1.2, 0.31], "3115": [-3.2, 0.23], "3116": [-6.9, 0.29], "3118": [-2.8, 0.41], "3119": [-4.3, 0.42], "3124": [-6.6, 1.58], "3135": [-4.7, 0.14], "3137": [-4.7, 0.16], "3143": [-0.4, 0.24], "3146": [-1.4, 1.23], "3152": [-6.5, 1.41], "3153": [-10.5, 1.11], "3157": [-5, 0.23], "3161": [-2.8, 1.31], "3165": [-4.5, 0.12], "3190": [0.6, 0.19], "3222": [1, 0.17], "3302": [-5.8, 2.42], "3430": [0.6, 0.31], "3504": [2.7, 0.06], "3742": [-3.8, 0.97], "4005": [-2.7, 0.15], "4011": [3.1, 0.14], "4401": [-1.6, 0.44], "4628": [-5, 0.19], "4629": [-3.8, 0.35], "4633": [-5.3, 0.82], "4645": [-4.7, 0.06], "4646": [-4.3, 0.08], "6616": [4.8, 0.07], "6617": [1.8, 0.05], "6620": [0.9, 0.1], "6621": [3.1, 0.06], "6653": [-5.3, 0.11], "6655": [-2.8, 0.05], "6657": [-2.4, 0.35], "6662": [-4.6, 1.94], "6664": [-8, 1.57], "6665": [-0.5, 0.17], "6672": [-8.1, 2.55], "6675": [-3.2, 2.37], "6676": [-7.5, 1.44], "6695": [-9.9, 1.04], "8010": [-6.1, 0.72], "8020": [-2.2, 0.88] }, "904": { "2501": [1.1, 0.11], "2502": [-0.4, 0.19], "2504": [-2, 0.23], "2510": [-1.3, 0.98], "2512": [-2.9, 0.61], "2517": [1.7, 0.04], "2523": [4.7, 1.09], "2525": [-2.4, 1.51], "3004": [0.5, 0.59], "3031": [-2.7, 0.12], "3032": [-1.2, 0.53], "3033": [0.9, 0.14], "3036": [-0.1, 0.12], "3039": [-2.5, 0.55], "3046": [-0.4, 0.8], "3050": [0.2, 1.99], "3053": [-1.3, 0.13], "3065": [-1.7, 0.07], "3068": [-2.1, 0.63], "3071": [-1.6, 0.24], "3072": [-3.3, 0.55], "3073": [-2.6, 0.36], "3074": [-0.2, 0.13], "3075": [-7.7, 0.23], "3078": [-0.6, 0.08], "3083": [-0.8, 0.13], "3084": [-1.3, 0.07], "3087": [-3, 1.39], "3091": [-1.8, 0.6], "3094": [-0.8, 2.45], "3095": [-0.7, 1.07], "3109": [-0.3, 2], "3110": [-5.9, 0.76], "3119": [-1.8, 0.84], "3124": [-3.9, 1.52], "3139": [-3.2, 0.7], "3142": [-0.6, 0.9], "3143": [-2.9, 0.16], "3153": [-2.6, 0.21], "3156": [1.7, 0.19], "3157": [-12.4, 2.3], "3161": [-0.4, 0.06], "3179": [-2.6, 2.6], "3181": [1.3, 1.14], "3302": [0.8, 1.04], "3430": [0.1, 2.69], "3508": [-1.1, 0.48], "3742": [-6.5, 1.14], "3748": [-0, 0.22], "3814": [-5.4, 0.66], "4401": [-0.5, 0.31], "4645": [-7.8, 1.94], "6333": [2, 0.04], "6609": [-11.7, 0.38], "6610": [-0.8, 0.05], "6631": [0.4, 0.11], "6662": [0.2, 0.77], "6664": [-2.3, 0.5], "6665": [-3, 0.18], "6672": [-3.5, 1.17], "6673": [-3.4, 0.59], "6675": [-2, 0.69], "6676": [-3.3, 0.12], "6692": [-1.9, 0.19], "6694": [-1.2, 0.45], "6695": [-5, 0.23], "6696": [-1.2, 0.13], "6697": [0.9, 0.05], "6698": [0.1, 0.4], "6699": [-1.3, 0.32], "8020": [-0.2, 1.27] }, "91": { "2501": [-4.2, 0.49], "2502": [-6, 1.27], "2504": [1.1, 0.48], "2512": [-1.8, 0.58], "2517": [3.6, 0.06], "3004": [-0.8, 0.13], "3031": [1.5, 0.05], "3032": [-6.6, 1.14], "3033": [0.4, 0.08], "3036": [1.7, 0.05], "3039": [-2.8, 1.12], "3046": [-1.5, 1.06], "3053": [-0.6, 0.62], "3065": [-2.1, 0.92], "3071": [-1.5, 0.28], "3072": [-2.7, 0.49], "3073": [-1.2, 0.59], "3074": [-1.8, 0.29], "3075": [-7.2, 1.36], "3078": [-1.6, 0.87], "3083": [-5.8, 0.59], "3084": [-7.7, 0.41], "3087": [-1.6, 1.83], "3091": [-3.2, 2.72], "3095": [1.7, 0.8], "3110": [-4.4, 2.75], "3119": [-4.4, 1.41], "3139": [-0.2, 0.58], "3142": [3.4, 0.09], "3143": [-2.4, 0.49], "3146": [-3.5, 2.58], "3153": [-9.9, 0.43], "3156": [2.2, 0.21], "3157": [-5.1, 1.35], "3161": [-0.6, 0.26], "3179": [2.5, 0.33], "3181": [2, 1.59], "3430": [-0.2, 2.86], "3508": [-0.2, 0.36], "3742": [0.5, 1.88], "3748": [-5.1, 0.52], "3814": [0.5, 0.06], "4004": [2.4, 0.65], "4401": [-1.3, 1.09], "4645": [-3.3, 0.83], "6333": [4.6, 0.07], "6609": [-9.6, 0.24], "6610": [-4.7, 0.34], "6631": [0.2, 1.51], "6653": [-6.8, 2.38], "6662": [-2.2, 2.67], "6665": [-6.2, 0.83], "6672": [-5.8, 2.46], "6673": [1, 0.45], "6675": [-2.4, 1.69], "6676": [-0.7, 0.03], "6692": [-2.5, 0.08], "6694": [0.6, 0.05], "6695": [-2.4, 0.06], "6696": [1.1, 0.03], "6697": [0.1, 0.03], "6698": [1.3, 0.09], "6699": [1.7, 0.04] }, "910": { "2065": [0, 1.55], "2501": [-4.5, 1.08], "2503": [0.7, 0.03], "2504": [-3.9, 0.47], "2510": [-4, 0.66], "2517": [-2.2, 2.02], "2522": [-4, 0.88], "2526": [-4.3, 0.59], "3003": [-1.9, 0.05], "3004": [-0.5, 0.15], "3031": [-3.7, 0.38], "3036": [-9.9, 1.93], "3046": [-4.4, 2.68], "3065": [-6.4, 0.98], "3072": [-5, 2.67], "3075": [-6.6, 1.99], "3083": [-3.5, 0.51], "3084": [-9, 1.16], "3087": [-3.2, 0.99], "3089": [-3.1, 0.03], "3100": [-2.9, 0.26], "3102": [-3, 0.19], "3110": [-2.2, 1.25], "3115": [-4, 0.22], "3116": [-4.2, 0.07], "3118": [-4.6, 0.1], "3119": [-3.4, 0.41], "3135": [-3.5, 0.05], "3137": [-3, 0.08], "3143": [-1.8, 0.56], "3146": [-2.3, 0.47], "3152": [-2, 0.75], "3153": [-5.6, 1.71], "3157": [-5.8, 0.09], "3161": [-2.5, 0.46], "3165": [-5.7, 0.07], "3430": [-0.7, 0.26], "3504": [0.6, 2.52], "3742": [-3.9, 2.29], "4005": [-0.9, 0.52], "4401": [-7.3, 1.31], "4628": [-1.8, 0.22], "4629": [-1.6, 0.41], "4633": [-2, 0.3], "4645": [-2.7, 0.03], "4646": [-4.9, 0.09], "6333": [-3.2, 1.82], "6616": [0.2, 1.84], "6617": [0.9, 2.28], "6620": [-0, 2.42], "6621": [-3.9, 2.09], "6653": [-0.2, 0.03], "6655": [-4.5, 0.06], "6657": [-0.9, 0.17], "6665": [-7.1, 0.96], "6676": [-3.8, 0.69], "6695": [-9.3, 0.46], "6696": [-4.9, 1.19], "6697": [-5.1, 1.45], "8010": [0.1, 0.13], "8020": [-3.9, 2.04] }, "92": { "2501": [-0.8, 0.16], "2502": [-2.6, 0.22], "2504": [-0.7, 0.27], "2510": [-4.3, 1.68], "2512": [-1.2, 0.41], "2517": [3.3, 0.04], "2523": [-2.3, 1.86], "2524": [2.5, 2.81], "2525": [-1.6, 1.37], "3031": [-0.2, 0.11], "3032": [-4.2, 0.79], "3033": [3.1, 0.14], "3036": [2, 0.1], "3039": [-3.7, 0.84], "3046": [-1.9, 0.79], "3050": [0.7, 2.46], "3053": [0, 0.22], "3065": [1.3, 0.18], "3068": [-3.9, 0.62], "3071": [-0.8, 0.08], "3072": [-0.3, 0.44], "3073": [-1, 0.47], "3074": [0.2, 0.11], "3075": [-6, 0.3], "3078": [-2.9, 0.54], "3083": [-3.1, 0.17], "3084": [-5.1, 0.1], "3087": [-1.2, 2.26], "3091": [-2.7, 0.95], "3095": [0.3, 0.82], "3100": [-0.7, 2.44], "3109": [2, 1.71], "3110": [-5.1, 0.87], "3115": [-1.6, 2.06], "3139": [0.8, 0.48], "3142": [3.5, 0.54], "3143": [-0.7, 0.2], "3153": [-6.8, 0.39], "3156": [2.6, 0.13], "3157": [-10.3, 2.23], "3161": [0.8, 0.06], "3179": [-0.9, 1.65], "3181": [4, 1.39], "3302": [-2.2, 2.15], "3430": [3.3, 0.85], "3508": [-0.3, 0.46], "3742": [-8.6, 0.86], "3748": [-4.2, 0.37], "3814": [0.2, 0.45], "4005": [-3.1, 2.54], "4401": [0.2, 0.39], "4645": [-6.1, 1.8], "6333": [2.9, 0.04], "6609": [-7.9, 0.29], "6610": [-2, 0.06], "6631": [-1.2, 0.82], "6662": [-4.6, 0.93], "6664": [-2.7, 0.55], "6665": [-0.8, 0.21], "6672": [-5.7, 1.99], "6673": [0.2, 0.56], "6675": [-5.2, 1.06], "6676": [-1.7, 0.1], "6692": [-0.8, 0.06], "6694": [5.7, 0.25], "6695": [-2.3, 0.16], "6696": [3.6, 0.11], "6697": [1, 0.04], "6698": [2.1, 0.29], "6699": [2.9, 0.22], "8020": [-2.6, 1.21] }, "950": { "2501": [-1.6, 0.48], "2502": [-3.3, 0.76], "2504": [1.9, 0.42], "2510": [-2, 2.31], "2512": [0.2, 0.93], "2517": [3.6, 0.06], "3004": [2.2, 0.21], "3031": [1.5, 0.09], "3032": [-5.3, 1.54], "3033": [1.2, 0.09], "3036": [1.9, 0.07], "3039": [-0.9, 1.6], "3046": [-1.9, 1.72], "3053": [-1, 0.59], "3065": [0.4, 0.55], "3068": [-3.4, 1.46], "3071": [1, 0.17], "3072": [-3.6, 0.62], "3073": [0.3, 0.86], "3074": [1.4, 0.36], "3075": [-5.8, 0.86], "3078": [-0.3, 1.13], "3083": [-4, 0.49], "3084": [-6.3, 0.33], "3087": [-1, 1.4], "3091": [-2, 1.96], "3095": [-0.6, 1.71], "3110": [-3.5, 2.02], "3119": [-1, 1.8], "3139": [-0.1, 0.76], "3142": [3.8, 0.4], "3143": [-0.3, 0.39], "3146": [-3.4, 2.48], "3153": [2.1, 0.21], "3156": [2.7, 0.16], "3157": [-4.9, 1.78], "3161": [1.5, 0.14], "3179": [1.7, 0.88], "3181": [-0.3, 2.07], "3302": [4, 1.8], "3430": [1.8, 2.8], "3508": [-0.3, 0.76], "3742": [-2.5, 2.49], "3748": [-2.1, 0.7], "3814": [1.7, 0.13], "4004": [2, 1.37], "4005": [-4.8, 2.26], "4401": [2.1, 0.93], "4645": [-2.3, 1.43], "6333": [2.7, 0.04], "6609": [-7.3, 0.27], "6610": [-4.2, 0.59], "6631": [-0.4, 2.01], "6653": [-1.8, 1.36], "6662": [-1, 2.78], "6664": [-2.4, 1.47], "6665": [-1.6, 0.61], "6672": [2.1, 1.37], "6673": [1.1, 0.61], "6675": [-2.6, 1.81], "6676": [-1.2, 0.04], "6692": [-0.9, 0.07], "6694": [2.5, 0.06], "6695": [-1.7, 0.09], "6696": [2.1, 0.04], "6697": [-0.1, 0.03], "6698": [3.6, 0.18], "6699": [1.5, 0.04] }, "96": { "2065": [1.1, 1.83], "2501": [-4.4, 0.81], "2502": [-4.1, 1.81], "2503": [1.5, 0.07], "2504": [-1.2, 0.26], "2510": [1.6, 0.08], "2512": [-2.6, 0.53], "2517": [-1.9, 0.59], "2522": [-1.8, 0.7], "2523": [0.9, 0.29], "2525": [-4.8, 1.81], "2526": [-0.9, 0.64], "3003": [1, 0.05], "3004": [0.7, 0.12], "3031": [-2, 0.11], "3032": [-1.1, 0.16], "3033": [-4.4, 0.19], "3036": [-2.3, 0.16], "3039": [-1.4, 1.73], "3046": [0.7, 0.21], "3053": [-1.7, 1.93], "3065": [-1.8, 0.46], "3071": [-0.9, 1.78], "3072": [-2.3, 0.16], "3073": [-2.2, 1.37], "3074": [-0.6, 0.74], "3075": [-6.1, 0.79], "3078": [-2.6, 1.15], "3083": [-4.9, 0.57], "3084": [-3.1, 0.39], "3085": [-0.4, 0.04], "3087": [1.2, 0.1], "3089": [-0, 0.05], "3091": [-1.1, 0.06], "3094": [-2.7, 0.29], "3095": [-1, 0.78], "3100": [-0.3, 0.27], "3102": [1.2, 0.24], "3110": [-3.3, 0.95], "3115": [-0.4, 0.07], "3116": [-1.4, 0.15], "3118": [0.6, 0.05], "3119": [-0.5, 0.5], "3124": [-0.5, 0.03], "3135": [0.5, 0.08], "3137": [-0.4, 0.21], "3139": [-1.6, 0.42], "3142": [-3.6, 2.26], "3143": [-2, 0.18], "3146": [-0.6, 0.21], "3152": [-0.8, 1.48], "3153": [0.5, 0.03], "3156": [-0.9, 0.66], "3157": [-2.7, 0.14], "3161": [-1.8, 0.94], "3165": [-3.5, 0.16], "3181": [0.3, 1.73], "3302": [-0, 0.04], "3430": [2.3, 0.33], "3508": [-1.9, 0.59], "3742": [-2.3, 1.3], "3748": [-3.4, 0.33], "3814": [-0.2, 0.55], "4005": [-2.1, 0.85], "4011": [1.4, 1.05], "4401": [-1, 0.63], "4628": [0, 0.15], "4629": [0.1, 0.64], "4633": [-1.7, 0.38], "4645": [0.2, 0.04], "4646": [1.4, 0.19], "6333": [-3.4, 0.53], "6609": [-9, 0.53], "6617": [-0.6, 2.37], "6620": [0.7, 2.82], "6621": [-0.3, 2.27], "6653": [0.9, 0.05], "6655": [1, 0.07], "6657": [1, 0.2], "6662": [-4.9, 1.99], "6665": [-3.6, 0.11], "6672": [-1, 0.06], "6673": [-2.8, 0.57], "6675": [0.4, 0.1], "6676": [-1.5, 0.14], "6694": [-3, 1.45], "6695": [-9.9, 0.31], "6697": [-4.8, 0.65], "6698": [-1.9, 2.02], "6699": [-2.9, 1.96], "8010": [-0.9, 0.39], "8020": [-3.2, 2.31] }, "98": { "2501": [1.2, 0.09], "2502": [0.6, 0.04], "2504": [-2.2, 0.08], "2510": [-2.6, 0.17], "2517": [-2, 0.55], "2524": [1.3, 1.05], "2525": [1.7, 0.66], "3031": [-10, 0.87], "3032": [-7.7, 1.88], "3033": [-5.9, 1.19], "3036": [-13.6, 0.69], "3039": [0.5, 0.8], "3046": [-4.2, 1.32], "3050": [-0.5, 1.23], "3053": [-2, 0.78], "3065": [0.1, 0.07], "3068": [0.3, 0.15], "3071": [-4.1, 1.57], "3072": [-4.6, 2.18], "3073": [0.1, 1.35], "3074": [-6.6, 0.96], "3075": [-1.4, 0.05], "3078": [-3.2, 0.88], "3083": [1.9, 0.04], "3084": [0.7, 0.03], "3087": [-3.3, 0.93], "3089": [-5.8, 0.6], "3091": [-2.3, 0.49], "3095": [-2.5, 2.78], "3100": [-9.9, 1.53], "3107": [-1.9, 2.44], "3109": [3.9, 0.39], "3110": [-4.5, 0.28], "3115": [-6.9, 0.77], "3118": [-7.2, 2.08], "3119": [-2, 1.15], "3124": [-5.8, 1.01], "3135": [-5.5, 1.15], "3143": [-0, 0.08], "3146": [-3.5, 1.99], "3152": [-4.5, 2.78], "3153": [-7.2, 0.3], "3156": [-2.3, 1.93], "3157": [-5.6, 1.57], "3161": [-7.1, 1.62], "3165": [-3.1, 2.58], "3181": [3, 1.39], "3190": [1.4, 0.97], "3222": [1.6, 2.71], "3302": [-5, 1.2], "3430": [-4.8, 1.91], "3508": [-4.2, 2.75], "3742": [-1.5, 0.72], "3748": [-0.4, 0.06], "4005": [-3.3, 2.34], "4011": [1.3, 0.91], "4401": [-0.3, 0.16], "4629": [-3.3, 2.84], "4633": [0.7, 0.23], "4645": [-10.4, 0.72], "4646": [-6.8, 1.57], "6333": [-5.7, 0.65], "6609": [-9, 1.08], "6610": [-2.7, 0.77], "6617": [-5.1, 2.35], "6631": [-2, 1.41], "6653": [-7, 1.49], "6655": [-7.3, 2.56], "6657": [-5, 2.38], "6662": [0.6, 0.37], "6664": [-1, 0.08], "6665": [-1.2, 0.07], "6672": [-6.6, 1.62], "6675": [-3.2, 1.1], "6676": [-11.5, 0.81], "6692": [-6, 2.39], "6695": [-10.9, 0.92], "6697": [-11.6, 1.19], "6698": [-8.6, 1.45], "6699": [-10.3, 1.43], "8020": [1.4, 0.37] }, "99": { "2065": [1.1, 0.83], "2501": [-3.3, 1.03], "2502": [-5.2, 1.42], "2503": [-0.7, 0.05], "2504": [-3.2, 0.5], "2510": [-2.1, 0.42], "2512": [-3.3, 1.36], "2517": [-2.4, 2.56], "2522": [-1.9, 0.64], "2524": [-0.1, 1.36], "2525": [-3, 2.73], "2526": [1.3, 0.22], "3003": [-0.6, 0.05], "3004": [0.2, 0.17], "3031": [-2.6, 0.31], "3032": [-6.6, 2.34], "3033": [-7.7, 2.42], "3036": [-9.5, 1.49], "3046": [-3.5, 1.43], "3065": [-5.5, 0.72], "3072": [-5.9, 1.66], "3073": [-1.4, 1.62], "3075": [-3.1, 0.96], "3083": [-4.3, 0.46], "3084": [-5.8, 0.57], "3085": [-10.3, 1.32], "3087": [-2.7, 0.66], "3089": [-1.3, 0.03], "3091": [-4.9, 1.96], "3100": [-1.2, 0.17], "3102": [-1.3, 0.13], "3107": [0.6, 0.44], "3109": [1.9, 1.29], "3110": [-2.6, 0.8], "3115": [-2.1, 0.15], "3116": [-4.6, 0.25], "3118": [-1, 0.03], "3119": [-3, 0.41], "3124": [-8.9, 1.42], "3135": [-3, 0.04], "3137": [-2.1, 0.11], "3143": [-1.5, 0.54], "3146": [-1.9, 0.55], "3152": [-2.4, 0.96], "3153": [-11.6, 1], "3157": [-3.6, 0.07], "3161": [-2.3, 0.58], "3165": [-5.3, 0.07], "3190": [-1.7, 0.95], "3222": [0.3, 0.62], "3302": [-7.5, 2.3], "3430": [-0.4, 0.24], "3504": [3, 0.3], "3508": [-5.5, 2.52], "3742": [-1.6, 1.54], "4005": [-0.5, 0.22], "4011": [2.7, 0.46], "4401": [-7, 1.08], "4628": [-2.4, 0.05], "4629": [-1.1, 0.28], "4633": [-1.7, 0.48], "4645": [-1.7, 0.02], "4646": [-1.6, 0.03], "6333": [-1.2, 1.67], "6616": [3.1, 0.29], "6617": [2.6, 0.28], "6620": [1.6, 0.67], "6621": [2.6, 0.26], "6653": [-2, 0.06], "6655": [-0.1, 0.02], "6657": [-0.7, 0.17], "6662": [-1.8, 2.82], "6664": [-7.6, 2.44], "6665": [-3.2, 0.59], "6672": [-9.5, 1.98], "6676": [-4.5, 0.63], "6695": [-9.1, 0.59], "6696": [-1.1, 0.36], "6697": [-3, 1.09], "8010": [-4.1, 0.48], "8020": [-4.2, 1.85] } }, keys: { aatrox: "266", ahri: "103", akali: "84", akshan: "166", alistar: "12", ambessa: "799", amumu: "32", anivia: "34", annie: "1", aphelios: "523", ashe: "22", aurelionsol: "136", aurora: "893", azir: "268", bard: "432", belveth: "200", blitzcrank: "53", brand: "63", braum: "201", briar: "233", caitlyn: "51", camille: "164", cassiopeia: "69", chogath: "31", corki: "42", darius: "122", diana: "131", draven: "119", drmundo: "36", ekko: "245", elise: "60", evelynn: "28", ezreal: "81", fiddlesticks: "9", fiora: "114", fizz: "105", galio: "3", gangplank: "41", garen: "86", gnar: "150", gragas: "79", graves: "104", gwen: "887", hecarim: "120", heimerdinger: "74", hwei: "910", illaoi: "420", irelia: "39", ivern: "427", janna: "40", jarvaniv: "59", jax: "24", jayce: "126", jhin: "202", jinx: "222", kaisa: "145", kalista: "429", karma: "43", karthus: "30", kassadin: "38", katarina: "55", kayle: "10", kayn: "141", kennen: "85", khazix: "121", kindred: "203", kled: "240", kogmaw: "96", ksante: "897", leblanc: "7", leesin: "64", leona: "89", lillia: "876", lissandra: "127", locke: "805", lucian: "236", lulu: "117", lux: "99", malphite: "54", malzahar: "90", maokai: "57", masteryi: "11", mel: "800", milio: "902", missfortune: "21", monkeyking: "62", mordekaiser: "82", morgana: "25", naafiri: "950", nami: "267", nasus: "75", nautilus: "111", neeko: "518", nidalee: "76", nilah: "895", nocturne: "56", nunu: "20", olaf: "2", orianna: "61", ornn: "516", pantheon: "80", poppy: "78", pyke: "555", qiyana: "246", quinn: "133", rakan: "497", rammus: "33", reksai: "421", rell: "526", renata: "888", renekton: "58", rengar: "107", riven: "92", rumble: "68", ryze: "13", samira: "360", sejuani: "113", senna: "235", seraphine: "147", sett: "875", shaco: "35", shen: "98", shyvana: "102", singed: "27", sion: "14", sivir: "15", skarner: "72", smolder: "901", sona: "37", soraka: "16", swain: "50", sylas: "517", syndra: "134", tahmkench: "223", taliyah: "163", talon: "91", taric: "44", teemo: "17", thresh: "412", tristana: "18", trundle: "48", tryndamere: "23", twistedfate: "4", twitch: "29", udyr: "77", urgot: "6", varus: "110", vayne: "67", veigar: "45", velkoz: "161", vex: "711", vi: "254", viego: "234", viktor: "112", vladimir: "8", volibear: "106", warwick: "19", xayah: "498", xerath: "101", xinzhao: "5", yasuo: "157", yone: "777", yorick: "83", yunara: "804", yuumi: "350", zaahen: "904", zac: "154", zed: "238", zeri: "221", ziggs: "115", zilean: "26", zoe: "142", zyra: "143" }, patch: "16.22+16.23", prior: 400 };
+
+  // src/data/role-pairs.json
+  var role_pairs_default = { about: "Same-role item pairs: bought in about the same slot, same stat kind, and built together by a champion's players under 35% as often as chance (archive, all 10 players, pooled within champion; research/role-subs/flag.py). exempt: champions whose own players combine a pair (2+ holders, 80%+ of chance).", pairs: [[2501, 6692], [2501, 6696], [2501, 6698], [2503, 6617], [2510, 3100], [2524, 3083], [3003, 3124], [3003, 4011], [3003, 6621], [3033, 3036], [3071, 6696], [3089, 3107], [3089, 6616], [3089, 6620], [3089, 6621], [3100, 3124], [3107, 4645], [3118, 4011], [3118, 6620], [3124, 4628], [3124, 4645], [3124, 4646], [3124, 6653], [3135, 3137], [3135, 8010], [3161, 6699], [3504, 4645], [3504, 4646], [3504, 6653], [3748, 6696], [4011, 4645], [4011, 6655], [4633, 4646], [4645, 6616], [4645, 6620], [4645, 6621], [4646, 6621], [6610, 6699], [6617, 6653], [6617, 6655], [6620, 6655]], exempt: { kayn: [[3161, 6699]], kled: [[2501, 6692]], seraphine: [[3089, 3107], [3089, 6616]], thresh: [[2524, 3083]], yuumi: [[3089, 6616]] } };
+
+  // src/data/enemy-answers.json
+  var enemy_answers_default = {
+    about: `enemyAnswers (Nico 2026-12-11: items that pay off vs one kind of enemy team go in game, not on the card; "should we do this for all items?"). Per champion: [item, situation, card item it takes the place of]. Every legendary the champion's own players hold in 0.5%+ of games (1,000+ games), not on its card, whose same-role buyers face that enemy more than their champion usually does (research/rare-items/circumstances.py: magic share z 3+ and +3 pts, marksmen or tanks z 3+), not augment-driven; it takes the place of the weakest card item within one buy slot when real games (augment-free) don't clearly put that card item ahead, and the calibrated simulator puts it +0.5 pts or more ahead vs five mages / marksmen / tanks real games don't put it behind the card item (data first, Nico 2026-12-11), and either 0.5 more than vs usual enemies or real games clearly ahead overall (research/rare-items/all_answers.py).`,
+    champions: {
+      aatrox: [
+        [
+          3036,
+          "Vs high health",
+          3065
+        ],
+        [
+          3156,
+          "Vs magic damage",
+          3065
+        ]
+      ],
+      ahri: [
+        [
+          6653,
+          "Vs high health",
+          4646
+        ]
+      ],
+      akshan: [
+        [
+          3143,
+          "Vs auto attacks",
+          3036
+        ]
+      ],
+      alistar: [
+        [
+          3143,
+          "Vs auto attacks",
+          6665
+        ]
+      ],
+      ambessa: [
+        [
+          3036,
+          "Vs high health",
+          3071
+        ],
+        [
+          3156,
+          "Vs magic damage",
+          6333
+        ]
+      ],
+      aphelios: [
+        [
+          2504,
+          "Vs magic damage",
+          3085
+        ],
+        [
+          3143,
+          "Vs auto attacks",
+          3036
+        ]
+      ],
+      ashe: [
+        [
+          3091,
+          "Vs magic damage",
+          4628
+        ],
+        [
+          3143,
+          "Vs auto attacks",
+          4628
+        ]
+      ],
+      azir: [
+        [
+          2504,
+          "Vs magic damage",
+          3116
+        ]
+      ],
+      braum: [
+        [
+          3143,
+          "Vs auto attacks",
+          2504
+        ]
+      ],
+      briar: [
+        [
+          3036,
+          "Vs high health",
+          2517
+        ]
+      ],
+      caitlyn: [
+        [
+          3143,
+          "Vs auto attacks",
+          3094
+        ],
+        [
+          3153,
+          "Vs high health",
+          3094
+        ]
+      ],
+      chogath: [
+        [
+          3143,
+          "Vs auto attacks",
+          2504
+        ],
+        [
+          4401,
+          "Vs magic damage",
+          2504
+        ]
+      ],
+      corki: [
+        [
+          2504,
+          "Vs magic damage",
+          3031
+        ],
+        [
+          3143,
+          "Vs auto attacks",
+          3031
+        ]
+      ],
+      drmundo: [
+        [
+          4401,
+          "Vs magic damage",
+          6665
+        ]
+      ],
+      evelynn: [
+        [
+          3102,
+          "Vs magic damage",
+          4645
+        ]
+      ],
+      fiddlesticks: [
+        [
+          3135,
+          "Vs high health",
+          3089
+        ]
+      ],
+      fiora: [
+        [
+          3153,
+          "Vs high health",
+          3065
+        ]
+      ],
+      fizz: [
+        [
+          3102,
+          "Vs magic damage",
+          3089
+        ]
+      ],
+      galio: [
+        [
+          4401,
+          "Vs magic damage",
+          6665
+        ]
+      ],
+      gnar: [
+        [
+          4401,
+          "Vs magic damage",
+          3091
+        ]
+      ],
+      hecarim: [
+        [
+          3156,
+          "Vs magic damage",
+          3065
+        ]
+      ],
+      hwei: [
+        [
+          3102,
+          "Vs magic damage",
+          3135
+        ]
+      ],
+      illaoi: [
+        [
+          3036,
+          "Vs high health",
+          6665
+        ],
+        [
+          3071,
+          "Vs high health",
+          6665
+        ],
+        [
+          4401,
+          "Vs magic damage",
+          6665
+        ]
+      ],
+      jinx: [
+        [
+          3143,
+          "Vs auto attacks",
+          3036
+        ],
+        [
+          3153,
+          "Vs high health",
+          3036
+        ]
+      ],
+      kaisa: [
+        [
+          3102,
+          "Vs magic damage",
+          4628
+        ]
+      ],
+      kalista: [
+        [
+          2504,
+          "Vs magic damage",
+          3085
+        ],
+        [
+          3143,
+          "Vs auto attacks",
+          3085
+        ]
+      ],
+      kayle: [
+        [
+          2504,
+          "Vs magic damage",
+          3124
+        ],
+        [
+          3102,
+          "Vs magic damage",
+          4645
+        ]
+      ],
+      khazix: [
+        [
+          3156,
+          "Vs magic damage",
+          6694
+        ]
+      ],
+      kindred: [
+        [
+          2504,
+          "Vs magic damage",
+          3085
+        ],
+        [
+          3143,
+          "Vs auto attacks",
+          3036
+        ]
+      ],
+      kogmaw: [
+        [
+          3102,
+          "Vs magic damage",
+          3302
+        ]
+      ],
+      leblanc: [
+        [
+          3102,
+          "Vs magic damage",
+          3135
+        ]
+      ],
+      leona: [
+        [
+          3143,
+          "Vs auto attacks",
+          6665
+        ],
+        [
+          4401,
+          "Vs magic damage",
+          6665
+        ]
+      ],
+      lissandra: [
+        [
+          6653,
+          "Vs high health",
+          3135
+        ]
+      ],
+      lux: [
+        [
+          6653,
+          "Vs high health",
+          3157
+        ]
+      ],
+      malphite: [
+        [
+          3143,
+          "Vs auto attacks",
+          3135
+        ]
+      ],
+      maokai: [
+        [
+          4401,
+          "Vs magic damage",
+          6665
+        ]
+      ],
+      missfortune: [
+        [
+          3102,
+          "Vs magic damage",
+          3135
+        ]
+      ],
+      nasus: [
+        [
+          3036,
+          "Vs high health",
+          6665
+        ]
+      ],
+      nautilus: [
+        [
+          4401,
+          "Vs magic damage",
+          6665
+        ]
+      ],
+      nocturne: [
+        [
+          3153,
+          "Vs high health",
+          6676
+        ]
+      ],
+      nunu: [
+        [
+          3143,
+          "Vs auto attacks",
+          3089
+        ],
+        [
+          4401,
+          "Vs magic damage",
+          3089
+        ]
+      ],
+      olaf: [
+        [
+          3036,
+          "Vs high health",
+          3065
+        ],
+        [
+          3153,
+          "Vs high health",
+          3065
+        ],
+        [
+          4401,
+          "Vs magic damage",
+          3065
+        ]
+      ],
+      orianna: [
+        [
+          6653,
+          "Vs high health",
+          3157
+        ]
+      ],
+      ornn: [
+        [
+          4401,
+          "Vs magic damage",
+          2502
+        ]
+      ],
+      pantheon: [
+        [
+          3036,
+          "Vs high health",
+          3071
+        ]
+      ],
+      qiyana: [
+        [
+          3156,
+          "Vs magic damage",
+          6694
+        ]
+      ],
+      quinn: [
+        [
+          2504,
+          "Vs magic damage",
+          3094
+        ],
+        [
+          3091,
+          "Vs magic damage",
+          3094
+        ],
+        [
+          3143,
+          "Vs auto attacks",
+          3094
+        ]
+      ],
+      rammus: [
+        [
+          3143,
+          "Vs auto attacks",
+          6665
+        ],
+        [
+          4401,
+          "Vs magic damage",
+          6665
+        ]
+      ],
+      reksai: [
+        [
+          3036,
+          "Vs high health",
+          3075
+        ]
+      ],
+      rell: [
+        [
+          3143,
+          "Vs auto attacks",
+          6665
+        ]
+      ],
+      renekton: [
+        [
+          3153,
+          "Vs high health",
+          6610
+        ]
+      ],
+      riven: [
+        [
+          3036,
+          "Vs high health",
+          3071
+        ]
+      ],
+      samira: [
+        [
+          3065,
+          "Vs magic damage",
+          3036
+        ]
+      ],
+      sejuani: [
+        [
+          4401,
+          "Vs magic damage",
+          3075
+        ]
+      ],
+      shen: [
+        [
+          4401,
+          "Vs magic damage",
+          3075
+        ]
+      ],
+      sivir: [
+        [
+          2504,
+          "Vs magic damage",
+          6676
+        ]
+      ],
+      skarner: [
+        [
+          4401,
+          "Vs magic damage",
+          6665
+        ]
+      ],
+      smolder: [
+        [
+          2504,
+          "Vs magic damage",
+          3094
+        ],
+        [
+          3143,
+          "Vs auto attacks",
+          3094
+        ],
+        [
+          3153,
+          "Vs high health",
+          3094
+        ],
+        [
+          3156,
+          "Vs magic damage",
+          3036
+        ]
+      ],
+      swain: [
+        [
+          4401,
+          "Vs magic damage",
+          3065
+        ]
+      ],
+      teemo: [
+        [
+          3102,
+          "Vs magic damage",
+          3135
+        ]
+      ],
+      thresh: [
+        [
+          4401,
+          "Vs magic damage",
+          6665
+        ]
+      ],
+      tristana: [
+        [
+          2504,
+          "Vs magic damage",
+          6675
+        ],
+        [
+          3143,
+          "Vs auto attacks",
+          3036
+        ]
+      ],
+      trundle: [
+        [
+          3036,
+          "Vs high health",
+          3065
+        ],
+        [
+          3091,
+          "Vs magic damage",
+          3065
+        ],
+        [
+          4401,
+          "Vs magic damage",
+          3065
+        ]
+      ],
+      twitch: [
+        [
+          3091,
+          "Vs magic damage",
+          3031
+        ],
+        [
+          3153,
+          "Vs high health",
+          3031
+        ]
+      ],
+      vayne: [
+        [
+          2504,
+          "Vs magic damage",
+          3091
+        ],
+        [
+          3065,
+          "Vs magic damage",
+          3091
+        ],
+        [
+          3143,
+          "Vs auto attacks",
+          6665
+        ],
+        [
+          4401,
+          "Vs magic damage",
+          6665
+        ]
+      ],
+      vi: [
+        [
+          3153,
+          "Vs high health",
+          3031
+        ]
+      ],
+      vladimir: [
+        [
+          6653,
+          "Vs high health",
+          3084
+        ]
+      ],
+      xayah: [
+        [
+          2504,
+          "Vs magic damage",
+          6675
+        ],
+        [
+          3156,
+          "Vs magic damage",
+          3036
+        ]
+      ],
+      yunara: [
+        [
+          2504,
+          "Vs magic damage",
+          3036
+        ],
+        [
+          3143,
+          "Vs auto attacks",
+          3036
+        ],
+        [
+          3153,
+          "Vs high health",
+          3036
+        ]
+      ],
+      zeri: [
+        [
+          2504,
+          "Vs magic damage",
+          3036
+        ],
+        [
+          3143,
+          "Vs auto attacks",
+          3036
+        ],
+        [
+          3153,
+          "Vs high health",
+          3036
+        ]
+      ]
+    }
+  };
+
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.100";
+  var BUY_SLOT_OWN = item_buy_slot_default.champions ?? {};
+  var ENGINE_VERSION = "1.4.107";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -35383,11 +37719,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var RULES = {
     // Backed by data or the game's own rules: on.
     itemLimits: { source: "game data", on: true, why: "The game's own-only-one groups; never broken in 1,730 public full builds or 1,245 archived games. Immolate and Hydras only with the augment that lifts them (Icathia's Fall, Ultra Hydra: their own text; archive 84/88 and 77/86 holders own them all, 3 + 3 of 12,440 other players ever held two)." },
+    enemyAnswers: { source: "data", on: true, why: "A rare item whose real-game buyers face one kind of enemy team is a real swap for its card item when this game's enemies are that team (Nico 2026-12-11: rare high-win-rate items that pay off vs one kind of enemy go in game, not on the card). Per champion: web/src/data/enemy-answers.json, from research/rare-items/circumstances.py (same-role owner-archive buyers vs each champion's own players: enemy magic damage share z 3+ and +3 pts -> Vs magic damage, enemy marksmen z 3+ -> Vs auto attacks, enemy tanks z 3+ -> Vs high health), real games clearly ahead of the card item overall (1 pt + 2 SE) and the simulator not against it vs that team (+0.5 calibrated pts or more vs five mages, marksmen or tanks; research/rare-items/cond_sim.py). 33 answers on 27 champions, e.g. Kai'Sa Banshee's Veil for Horizon Focus vs magic (simulator +2.2), Quinn Randuin's Omen for Rapid Firecannon vs marksmen (+5.8), Trundle Lord Dominik's for Spirit Visage vs tanks (+4.1). No per-champion picks (Nico: his notes are observations to test). dataVeto still stops a swap the champion's own real games clearly disfavour. The swap takes the card item's place." },
+    rolePairs: { source: "data", on: true, why: "Two items one champion's players treat as either-or don't share a path (Nico 2026-12-10: 'items that are typically bought at certain slot or is mutually exclusive with another ... like stormrazor or yuntal on Zeri first, or Ahri starting blackfire or luden'; card 2026-12-10, 'Block unless clearly better'). Pairs: web/src/data/role-pairs.json (research/role-subs/flag.py: same stat kind, median buy slots within one, and built together by a champion's players under 35% as often as chance, pooled within champion over the archive's 12,490 players: 41 pairs, e.g. Mortal Reminder / Lord Dominik's 9 vs 124 expected, Moonstone / Luden's 16 vs 54) plus the role substitutes (item-substitutes.json, Blackfire / Luden's). A champion whose own players combine a pair (2+ holders, 80%+ of chance) is exempt, and so is an item a held augment quests for or upgrades (Wooglet's Witchcap's Rabadon's). With one item of a pair owned or earlier in the path, the later unbought one gives way to that slot's next option that fits (its slot row's alternatives, then the champion's later items), unless the champion's real games clearly favour it over that option (scoreBeats with dataVeto's margin: more than DATA_VETO_MARGIN points plus twice the combined standard error; the leads are over all the champion's games, not games that already hold the pair's other item, and with AramHex's sample sizes a 0.1-point gap already clears two standard errors, so the margin keeps small leads from undoing the pair rule). Replay of 56,730 archived moments on engine 1.4.99: 4.0% of paths held a pair; site cards Kayle (Guinsoo's + Shadowflame), Nunu and Rumble (Riftmaker + Stormsurge)." },
     substitutes: { source: "data", on: true, why: "Pairs rarely built together in 101's full builds, confirmed in the archive (data/item-substitutes.json)." },
     seenAugments: { source: "game data", on: true, why: "Wiki: an augment shown once is never offered again that game." },
     rerollOnce: { source: "game data", on: true, why: "Wiki: each card can be rerolled once." },
     hpCounters: { source: "data", on: true, why: `Lord Dominik's Regards and Liandry's Torment are real swaps against a high-health enemy team ("Vs high health": the team's health from champions, levels and held items at least the breakpoints cut over a typical team's, 1.097); Blade of the Ruined King lights as an option only. Mechanism test on the archive (research/counter-items/hp_counter_test.py, 1,240 games, all ten players): the buyer's share of the team's takedowns in the 5 minutes after the purchase, minus matched buyers of something else, against teams over the cut vs under a typical team: Lord Dominik's +5.4 pts [+1.7, +9.1], Liandry's +2.7 [+0.5, +5.1], placebos (the 5 minutes before) +1.5 and +0.4, Infinity Edge as a control +0.4 [-1.9, +2.9]. Blade of the Ruined King +2.1 [-1.0, +5.1] is not clear, though players buy it when the enemy has more health (within each slot z +1.3 to +2.7, pooled +4.3). Nico 2026-12-04: Zeri 'BT usually, BotRK when enemy max health justifies it'. A champion with no %-health item filed as situational gets its own players' most bought proven one (Liandry's or Lord Dominik's, 1,000+ games), as armorVsMarksmen does: Nico's Lux game 2026-12-06 (4 tanky enemies, health 23-37% over a typical team all game) never offered Liandry's, which is in 185k Lux games; simulator against that team: Liandry's in Blackfire's slot +28% damage per fight (+7.5% against usual enemies).` },
-    provenCounters: { source: "data", on: true, why: "Mechanism tests: MR items, Kaenic, Spirit Visage, Mercury's vs magic-heavy teams (the effect is clearly larger from 60-65% magic up, so 65% holds); armor vs 2+ marksmen." },
+    provenCounters: { source: "data", on: true, why: "Mechanism tests: MR items, Kaenic, Spirit Visage, Mercury's vs magic-heavy teams (the effect is clearly larger from 60-65% magic up, so 65% holds); armor vs 2+ enemies who fight with auto attacks, counted by what they built (attackerCount: mostly attack-speed or crit legendaries, the Marksman class only before their first; Nico 2026-12-11, no class generalizations; armor works as well on those teams: research/generalizations/armor_vs_attackers.py)." },
     bootsTradeoff: { source: "assumption", on: true, why: "Mercury's Treads and Plated Steelcaps are proven counters (they cut the damage taken of their type), but that says nothing about the boots they replace. Where the simulator has the champion losing 1%+ damage per fight when they replace its own boots even against a whole team of the damage type they answer (five mages, five marksmen; research/counter-items/boots_tradeoff.py, level 11, its first two legendaries), they stay an option under the path, not a swap (Nico 2026-12-04: 'merc treads or steel caps ... on champs that poke or deal damage. Not sure if damage/omnivamp tradeoff is worth it'). 114 champions measured: every Sorcerer's Shoes champion but one loses (median -5.4% with Mercury's, -3.3% with Steelcaps: Xerath, Ziggs, Viktor...), while Gluttonous Greaves, Swiftness and Ionian champions mostly gain (fighters +4.9% with Mercury's). 1% is the gap at which the simulator orders a champion's items as real games do (upgrade_timing FLOOR). Nico approved simulator breakpoints for item choices 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine'). Estimated." },
     mercuryVsMagic: { source: "data", on: true, why: "Mercury's Treads is a Vs magic damage option for every champion whose build has boots (it passed the mechanism test, -5 +- 2 pts magic share, but no champion listed it, so the proven swap never fired; real replay 2026-11-28). Takes the boots' place; never when other boots are owned." },
     armorVsMarksmen: { source: "data", on: true, why: "Vs 2+ marksmen, a champion with no armor item filed as situational gets its own players' first armor legendary from its build lists (armor passed the mechanism test vs 2+ marksmen, any armor item; real replay 2026-11-28: 610 lit moments had one in those lists, unoffered)." },
@@ -35469,8 +37807,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     converterLater: { source: "data", on: true, why: "A converter's item that its holders build far more (build pull past the pairFdr build bar) but not earlier (early pull under the early bar) joins the path right after the core instead of in it: only on AP champions (Nico's question was for them; Blade of the Ruined King on AD champions keeps the early test and converterTiming) and only for on-hit converters (Ethereal Weapon, Double Tap; Juiced's Manamune, No Mana, No Problem's Archangel's and Big Shot's Infinity Edge keep the early test, since Nico's call was about Lich Bane), only an item of the champion's own damage type (not one a conversion makes fit, so ADAPt's Manamune stays off mages), with kitFit and tankConverter, and only where the simulator has no converterTiming row (its slot decides there). Lean-in augments (Lich Brain -> Riftmaker) keep the early test (Nico 2026-11-28: no item enters the path unless it improves the build at that point). Ethereal Weapon -> Lich Bane: build z 15.9, early z 2.6 (bar 2.9), so AP champions such as Lux, Hwei and Zilean take it after the core. Nico 2026-11-29: 'For AP, lich bane', then chose 'After the core'." },
     kitFit: { source: "data", on: true, why: "An item an augment adds (augmentRush, converterItems, leanIn, augment swaps) must fit the champion: one its own builds list (any style, later slots), or of a damage type its players build (typeShare at least TYPE_MIN; with ADAPt or EscAPADe, which convert one type into the other, either type). An item with no damage type (tank, support) only from its own builds or a confirmed pair most holders follow and the augment moves by 20+ pts (augment-items, rate 50%+: Steel Your Heart -> Heartsteel); a typed item from such a pair still needs its type (Dual Wield -> Blade of the Ruined King stays off Orianna, 0.6% AD), and never a Tear item (built from Tear of the Goddess, stacks with mana spent) on a champion without mana (even one its builds list), a crit item only for a champion whose players build crit (critShare at least TYPE_MIN) or with a crit augment (or, for a crit item that applies on-hit, Runaan's bolts, one whose players build on-hit: Nico 2026-11-29), and another mana item only when its own builds list it (Malignance: 40% of Kennen's and 34% of Rumble's builds). Nico 2026-11-28: items must fit the kit. Replay of every archived moment (2026-11-28): Rejuvenation put Unending Despair on Jinx (AD holders build it no more than other AD players: 1 of 35 vs 93 of 5,233), Ravenous Bind put Spirit Visage on Zilean and Brand (206), No Mana, No Problem and ADAPt put Tear items on Katarina, Zac and Rumble. Never a ranged-only item (shop text 'Ranged attacks...': Runaan's Hurricane) on a melee champion (Data Dragon base attack range 325 or less) unless its own builds list it (replay 2026-11-28: Double Tap -> Runaan's on Gangplank, Briar, Master Yi)." },
     leanIn: { source: "kit rule", on: true, why: "Augments whose own number grows with a stat (Lich Brain: AP from bonus health; Armored Impact, Porcupine, Courage of the Colossus, Ravenous Bind, Rejuvenation, Sap Magic) put the item their holders build most that gives that stat into the core, preferring one that also gives the champion's damage type (Lich Brain on a mage: Riftmaker). Pairs where archive players following an augment's pull did clearly worse (damage share or win below zero by 3 SE: tested only on champions that normally build the item, so it isn't forcing it on champions that can't use it: Dual Wield -> Blade of the Ruined King, Magic Missile -> Shadowflame; a loss on win rate alone needs 20+ matched holders, which cleared Critical Healing -> Moonstone) lose the augment's push, only vs 0-1 enemy frontliners where the loss isn't seen vs 2+ (BotRK is best vs high health, Nico 2026-11-24); the item stays wherever the champion's own build has it. Nico 2026-11-24 (kit rules on unless data contradicts); data/estimates/augment_lean_in.py, 645 pair tests: only All For You -> Moonstone Renewer passes 3 SE as a measured gain." },
-    ccCounters: { source: "kit rule", on: true, why: "3+ enemies built to lock you down (Catcher/Vanguard) light up tenacity and cleanse items (Mercury's Treads, Quicksilver Sash, Mercurial Scimitar, Silvermere Dawn) as a swap. Nico 2026-11-20: Mayhem has more CC than SR; 2026-11-24 approved enemy-aware swaps when damage mix or CC clearly calls for it. Untestable so far (match data has no CC-received stat; 3+ engage -> QSS had 5 buyers), so estimated." },
-    vowPartner: { source: "kit rule", on: true, why: "Knight's Vow heals its owner for 12% of the damage the pledged (Worthy) ally deals to champions (item text, Data Dragon 16.23), so on a frontliner or enchanter, with 2+ enemy frontliners (Warden/Vanguard/Juggernaut) and an ally who deals more than a fifth of a team's damage on average (101.qq.com Mayhem stats), it lights up as a swap: pledge to the ally who deals the most (Nico 2026-11-30: no champion lists; this replaced a hand list of max-health kits with a marksman fallback). Archive, within champion: each enemy frontliner adds +1.1 +- 0.3 pts of team damage share for max-health kits and +0.7 +- 0.2 for marksmen (assassins -0.8, artillery -0.7), so the heal grows with exactly that matchup. The heal itself isn't measured (estimated). Nico 2026-11-24 asked for unconventional mechanism ideas; his example (Knight's Vow on the max-health champion itself) doesn't work: the item heals its owner from the ally's damage, not the damage dealer." },
+    ccCounters: { source: "kit rule", on: true, why: "3+ enemies whose champion crowd-controls a lot light up tenacity and cleanse items (Mercury's Treads, Quicksilver Sash, Mercurial Scimitar, Silvermere Dawn) as a swap. Nico 2026-11-20: Mayhem has more CC than SR; 2026-11-24 approved enemy-aware swaps when damage mix or CC clearly calls for it. Untestable so far (match data has no CC-received stat; 3+ engage -> QSS had 5 buyers), so estimated. Who counts is measured, not Riot's class (Nico 2026-12-11: 'make sure generalizations aren't being made like champ classes'): the champion's median seconds of CC on enemy champions per minute in the owner archive (timeCCingOthers) in the top fifth of champions (2.68+, web/src/data/cc-profile.json); a champion with too few archive games counts by class (Catcher/Vanguard) until it has them. Archive team-games (research/generalizations/class_triggers.py): 3+ such enemies fire in 4.4% of games and those teams deal +5.3 s/min more CC than the rest, against 1.8% and +3.5 for the class count." },
+    vowPartner: { source: "kit rule", on: true, why: "Knight's Vow heals its owner for 12% of the damage the pledged (Worthy) ally deals to champions (item text, Data Dragon 16.23), so on a frontliner or enchanter, with 2+ enemy frontliners and an ally who deals more than a fifth of a team's damage on average (101.qq.com Mayhem stats), it lights up as a swap: pledge to the ally who deals the most (Nico 2026-11-30: no champion lists; this replaced a hand list of max-health kits with a marksman fallback). Archive, within champion: each enemy frontliner adds +1.1 +- 0.3 pts of team damage share for max-health kits and +0.7 +- 0.2 for marksmen (assassins -0.8, artillery -0.7), so the heal grows with exactly that matchup. The heal itself isn't measured (estimated). Nico 2026-11-24 asked for unconventional mechanism ideas; his example (Knight's Vow on the max-health champion itself) doesn't work: the item heals its owner from the ally's damage, not the damage dealer. Frontliners and the owner are judged by what they built (Nico 2026-12-11: no class generalizations): at least half of their finished legendaries carry no damage stat (defensiveBuild); the owner also counts with 2+ heal-and-shield items on the path; before a first legendary, the class (Warden/Vanguard/Juggernaut; owner also Enchanter/Catcher) stands in. The same item split re-measured on the archive leaves the frontline-dependent augment blocks unchanged (data/estimates/augment_lean_in.py)." },
     headlinerItems: { source: "kit rule", on: true, why: "La Ilusion (a dying ally drops a candle that shields whoever picks it up) lights the champion's own 'Vs shields' item; Cafe Cuties (health relics heal 20% more missing health) lights its 'Vs healing' item. Pointers only (hover), never a swap: anti-heal and anti-shield items showed no clear effect in normal games, and these headliners leave no trace in match data to test (research/headliners). Nico's ideas 2026-11-24; estimated, used once the app knows the headliner." },
     mustCore: { source: "data", on: true, why: "A core item most of the champion's players still hold at game end (50%+, AramHex 16.22-16.23, the same bar as 'built by most players') is a must-have: augment rushes, converters and lean-in items take a flexible core place instead, or go right after the core when every core item is a must-have (Aphelios: Collector, Infinity Edge, LDR; Irelia: Blade of the Ruined King and Death's Dance). Nico 2026-11-25: some champions need one item, others a demanding core. Hold rates are behavior, not proof of value." },
     breakpoints: { source: "kit rule", on: true, why: "Penetration and %-health items (Lord Dominik's, Mortal Reminder, Serylda's, Black Cleaver, Void Staff, Cryptbloom; Blade of the Ruined King, Liandry's) light up when this game's enemies are unusually tanky: their armor, magic resist or health (champion base stats at their level plus their items, Data Dragon) is above a typical team's with the same item counts by more than the archive's mean + 1 SD at game end (about the top 16% of games: armor x1.17, MR x1.20, health x1.10). Only items the champion's data lists and the damage type fits. Augments (Thread the Needle, Firebrand) are NOT lit: Nico 2026-11-25, only once data and simulations show a clear edge over the other augments on offer (Firebrand's archive lift vs high-health teams was +1.4 +/- 0.8 pts, not significant). Plain resist/health math (simulator rule: simple calculations only), never changes rankings. Nico 2026-11-25 asked for it; estimated (enemy stat augments aren't seen)." },
@@ -35486,7 +37824,9 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     weakBestNow: { source: "assumption", on: true, why: "rerollOrder holds the best card's reroll until the other cards have used theirs, so on a weak screen the best card shows Take first and Reroll only at the end. When the best card sits below this champion's average draw at its tier by the minimum gain (rerollMinGain) after its burn (rerollBurn), it says Reroll at once: judged by the score gap to the pool, not by rank. Not on the last screen. Replay of Nico's 38 games (Dec 7-10, 132 screens): the app called the weak best card's reroll at the end on 14 of 18 screens under 50 DeepScore; Nico took a weak best card before rerolling the others once. Nico approved 2026-12-10 ('gamble the best card sooner', 'value each augment's score rather than ranking'). Estimated." },
     rerollAll: { source: "game data", on: true, why: "Every card you won't take gets Reroll: each card can be rerolled once (wiki) and you keep the best card either way, so a reroll of any other card can only help this screen (expected best of the screen never drops; rerollBurn charges what the drawn card burns from later screens). The best card gets Reroll only when the average reroll at its rarity beats it by the minimum gain, else Take. Nico 2026-11-27: use all rerolls possible unless rerolling a good augment is estimated to be worse." },
     pairCritFit: { source: "data", on: true, why: "A crit item from a measured augment -> item pattern (augmentItems: Jeweled Gauntlet -> Infinity Edge) needs the crit style among the champion's own buys (critShare at least 3%, kitFit's crit bar), unless ADAPt turns its AD into AP. The patterns are pooled over all champions of a damage kind: 50% of 'mixed' Jeweled Gauntlet holders build Infinity Edge, which put it in the path of 20 champions whose players almost never buy crit (Braum, Leona, Thresh, Taric, Lulu, Shen, Poppy...); in the archive 2 of 19 Gauntlet holders on those champions built it (59% on champions with 10%+ crit buys). 2026-12-07, Nico's Jeweled Gauntlet question." },
-    swapsInPath: { source: "data", on: true, why: "A swap goes into the path itself, so Next and the parts to buy follow it: the item it clashes or substitutes with (or the last open one) drops out, and the swap takes the legendary slot its buyers usually buy it in (median slot, all champions, 30+ buyers in the archive's purchase timelines, all ten players), the items between it and the dropped one shifting a place. Already past that slot, it is the next buy. Nico asked for it 2026-11-28 (replace in the path, or push the rest back, whichever the reason supports)." },
+    augmentRealGate: { source: "data", on: true, why: "Real games decide an augment's item adds, not how holders build (Nico 2026-12-10: 'For augment adds make sure data/sim back up instead of most popular'; card 2026-12-10, 'Real-games gate'). With the champion's own real lead per item (item-real-lead.json, as dataVeto; the archive's augment x item win shifts don't replicate between halves of the games, research/rule-audit/aug_win_shift.py, so the champion's lead is the real evidence until the simulator's augment shift joins it): (1) an item an augment's holders buy earlier (augmentShift) or rush (augmentRush, not the simulator's rush) gives way at Next when the item it moved behind leads it by more than twice their combined standard error; (2) an item a lean-in augment adds takes its core place without the holders' early bar (augmentItemsEarly) when it leads the planned next item that way; (3) kitFit's own-builds and damage-type lists give way to the real lead where the item has one (300+ games on the champion): not clearly below the champion's average item passes, clearly below fails; mana, Tear and ranged-only facts stay. Exempt: a build an augment switched to another style (Wooglet's Shen as an enchanter: the champion's real leads are mostly its usual style's games), converter style switches (converterItems, converterTiming: converterRealFlip has its own real check), an augment's confirmed pair item (Steel Your Heart -> Heartsteel), Upgrade augments, quests, Weapon of Destiny and items with no real row (Mayhem-only, augment-unlocked). Replay of 37,596 archived moments (research/rule-audit/aug_real_gate.py): players who bought the gate's pick won +11.7 +- 4.8 pts more than those who bought augmentItemsEarly's, +11.0 +- 8.8 vs augmentShift's, +10.6 +- 12 vs kitFit's." },
+    dataVeto: { source: "data", on: true, why: "Real data first (Nico 2026-12-10: 'prioritize data until the simulator's gap closes more'). A counter or kit swap (not an augment's: those hang on the augment held, which the champion's overall win rates can't see) gives way when the champion's own real games clearly favour the planned item it would replace: its real win lead (AramHex, shrunk by games, plus the item's measured selection offset, because counters are bought into harder games; web/src/data/item-real-lead.json from research/calibration/real_lead.py) beats the swap's by more than DATA_VETO_MARGIN points plus twice their combined standard error. Items under 300 games on the champion have no say (the swap stands). Nico's Katarina game 2026-12-08: 'Vs high health' put Lord Dominik's (-5.0 on Katarina) in Terminus's place (+2.3)." },
+    swapsInPath: { source: "data", on: true, why: "A swap goes into the path itself, so Next and the parts to buy follow it: the item it clashes or substitutes with (or the last open one) drops out, and the swap takes the legendary slot its buyers usually buy it in (median slot in the archive's purchase timelines, all ten players: the champion's own players where they bought it 30+ times, else all champions with 30+ buyers; Nico 2026-12-11, no all-champion generalization where the champion's own data is enough), the items between it and the dropped one shifting a place. Already past that slot, it is the next buy. Nico asked for it 2026-11-28 (replace in the path, or push the rest back, whichever the reason supports)." },
     swapOwnAugment: { source: "data", on: true, why: `swapKeepsPulled keeps an open item another augment you took calls for; the swap's own augment calling for it counts only when that item is a confirmed pair of the augment (data/augment-items.json) that more holders follow than the swap, or an augment's weaker item blocks its strongest one. Practice game self-play 2026-11-30: Leona, Shen and Rell with Armored Impact kept Jak'Sho (one of Armored Impact's lean-in items) and Thornmail (its confirmed pair, 64% of holders vs 30%) stayed an option in 129 of 319 moments; Nico 2026-11-29: "Armored impact makes sense with thornmail".` },
     swapKeepsPulled: { source: "data", on: true, why: "An augment's swap that clashes or substitutes with nothing takes the last open slot whose item no other augment you took calls for (augment pairs, quests, converters, archive pulls); with none, it stays an option. Real replay 2026-11-28: Shen with Armored Impact lost Thornmail to an estimated Jak'Sho swap." },
     clashSwapPull: { source: "data", on: true, why: "An augment's swap that would replace a planned item of its own limit group (both Spellblade, say) is left out when your augments pull the planned item up too (EB-shrunk build pull >= 0.05) and pull the swap less than SHIFT_SWAP_MIN more: Ethereal Weapon raises both Lich Bane (+12.1 pts, z 15.9) and Dusk and Dawn (+8.7, z 10.7), so Gwen, Ekko and Teemo keep their own Dusk and Dawn. Only an item the champion's own builds list: an item a simulator opening put there (Xerath's projected Dusk and Dawn) still gives way (team frame: Lich Bane +3.0 on Xerath, +2.0 on Vladimir). Five-enemy fights agree (2026-12-07, team frame, 4 seeds x 1,000): with Ethereal, Dusk and Dawn over Lich Bane Kayle +2.7, Gwen +2.5, Teemo +1.4, Ekko +0.6 pts. Nico 2026-12-07 asked whether Dusk and Dawn beats Lich Bane with Ethereal Weapon, then chose 'Keep Dusk and Dawn on those 6' (card 'With Ethereal Weapon, keep Dusk and Dawn on on-hit champions instead of Lich Bane?', 2026-12-07 18:57Z), refining his 2026-11-29 verdict 'AP champions go Lich Bane' for champions whose own builds hold Dusk and Dawn." },
@@ -35499,11 +37839,12 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     augmentItemsOwn: { source: "data", on: true, why: "An item an augment brings in (augmentItems, augmentShift) must be one this champion's own players build (bought: 1,000+ games and 0.5%+ of its games, the ownStyleBuild bar). The augment -> item patterns are measured over all champions, so First-Aid Kit put Ardent Censer and Moonstone into Annie (130 and 210 games, 0.1%), Diana and Shyvana (none) and Windspeaker's Blessing put Moonstone and Dawncore into Mordekaiser (31 and 63). Nico 2026-11-30: 'The tag-only flips don't look right either.' Upgrade augments and the owner's picks are unaffected." },
     augmentShift: { source: "data", on: true, why: "Every augment pulls items earlier/later and in/out of the build by how players who took it really build, vs the same champion's players without it (10-player archive lobbies, EB-shrunk so thin pairs barely move; data/augment-item-shift.json). Nico 2026-11-24: all augments change build and order." },
     augmentReplan: { source: "assumption", on: false, why: "Other augments switch the build style (style tags, the other 3-vote build changers, the class-wide fallback build). Off until measured like Draw Your Sword -> Death's Dance." },
-    shieldReaver: { source: "assumption", on: true, why: "Against shields, the champion's own 'Vs shields' item (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 35% ranged) is a real swap, not a hover pointer, even when the game is going well: when an enemy has Big Brain or Don't Change the Channel, the headliner is La Ilusion (candles shield whoever picks them up), or 2+ enemies shield (enchanters or shield items). Nico 2026-12-05: 'even if winning it should be taken against shields. Particularly great against big brain by nearly negating augment entirely when applied, or la ilusion'. His call: the counter tests found no clear effect from anti-shield items in normal games (no measure of shield damage absorbed), so this is estimated. Only champions whose own players build a 'Vs shields' item get one. Nico decides (he asked for it)." },
+    shieldReaver: { source: "assumption", on: true, why: "Against shields, the champion's own 'Vs shields' item (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 35% ranged) is a real swap, not a hover pointer, even when the game is going well: when an enemy has Big Brain or Don't Change the Channel, the headliner is La Ilusion (candles shield whoever picks them up), or 2+ enemies shield: champions that shield a lot (simulator shield per fight on their usual build, top fifth; match data has no shield stat; Riot's Enchanter class only for a champion not measured yet or whose kit shield the simulator doesn't produce yet; archive: Serpent's Fang buyers lose nothing where this fires (49.3 vs 49.3) and 4.9 pts where it doesn't, the class count split them the other way; Nico 2026-12-11, no class generalizations) or owners of shield items. Nico 2026-12-05: 'even if winning it should be taken against shields. Particularly great against big brain by nearly negating augment entirely when applied, or la ilusion'. His call: the counter tests found no clear effect from anti-shield items in normal games (no measure of shield damage absorbed), so this is estimated. Only champions whose own players build a 'Vs shields' item get one. Nico decides (he asked for it)." },
     shieldAugments: { source: "assumption", on: true, why: "An enemy with Big Brain, Don't Change the Channel or Escape Plan (Nico 2026-12-07: 'Escape plan on enemy (or multiple) should also consider serpents fang'; 5v5 simulator: an enemy's Escape Plan is worth +6 to +11 pts to their team, Serpent's Fang wins back about +1, a second holder adds nothing; the archive is neutral, -2.1 vs -2.4 pts, n 50; the reason line counts the holders) lights the champion's own 'Vs shields' items (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 35% ranged and the current shield on the first hit; wiki Module:ItemData 2026-11-28). Nico approved 2026-11-25 (he asked for it); estimated: the archive can't confirm it (Serpent's builders vs an enemy Big Brain: win -22 +/- 15 pts, n 26). Needs the app to pass enemy augments." },
     counterInCore: { source: "assumption", on: true, why: "An item an augment you took calls for, that its holders don't build earlier (augmentItemsEarly would hold it until the core is done), keeps its core place when it also answers this game: an armor item vs 2+ marksmen (the proven armor counter, research/counter-items: -7 +- 3 pts physical share taken), or an anti-heal item vs 2+ enemies who heal a lot (healerCount: a sustain item, or with kitHealers a champion whose kit heals a lot) when no ally already applies anti-heal often (allies' items from the app; unknown counts as none; an ally's Thornmail or Bramble Vest doesn't count, since it wounds only enemies who attack its holder: Nico 2026-12-04, 'if ally has anti-heal, it may still be worth getting if they can't apply it frequently/consistently'). Nico approved 2026-11-30 (flag 34, Armored Impact's Thornmail): 'Wherever makes sense. Consider its armor gain compared to other items and projected healing reduced considering enemy team and whether allies have anti-heal items already.' The anti-heal half is his call: the '2+ healers' count showed no effect in the counter tests (countTriggers), which measured damage taken, not healing. Estimated." },
     dctcStrength: { source: "data", on: true, why: "An enemy's Don't Change the Channel lights 'Vs shields' (shieldAugments) only on champions whose channel shield is strong: 1,000+ shield per fight in the simulator (usual build, five enemies) and AramHex holders not doing worse than the champion's average (Aurelion Sol 1,705 per fight, +4.3 pts on 720k games; Nunu; Rammus). Xerath, Katarina, Vladimir and Sion shield a lot in the simulator but their holders win less, so they no longer light it. Nico 2026-12-06: 'serpents fang also considers don't change the channel along with effectiveness on champ using it (asol extremely powerful with q not ending)'. In 5v5 the simulator has an enemy Aurelion Sol's channel shield worth +4 pts to his team; Serpent's Fang wins back only about +0.6 of them (Zed, Draven; within noise), so it stays a pointer, not a swap. research/augment-interactions/dctc_strength.py -> web/src/data/dctc-strength.json. Estimated." },
     kitHealers: { source: "assumption", on: true, why: "An enemy counts as a healer when they own a sustain item or their champion heals a lot by itself: median healing per minute in the owner archive (Match-v5 totalHeal, allies included) in the top fifth of champions (708+ per minute, 36 of 172: Sylas, Illaoi, Vladimir, Aatrox, Soraka...; research/antiheal/heal_profile.py -> web/src/data/heal-profile.json). With 2+ healers and no ally applying anti-heal often (an ally's Thornmail or Bramble Vest doesn't count, as counterInCore), the champion's own 'Vs healing' item becomes a real swap, and anti-heal parts go first on death (partPick). Nico decides (2026-12-06): 'Morgana build wasn't recommending anti-heal. Even though enemies technically didn't have specific healing augments, Sylas was frequently casting w with high ap to heal and illaoi was too'. The '2+ healers' count showed no effect in the counter tests (countTriggers), which measured damage taken, not healing. Estimated." },
+    duoCover: { source: "data", on: true, why: "A teammate the owner plays with often counts as bringing anti-heal when their own games say they usually do on that champion (allies[].antiHealSoon, 50%+): Grievous Wounds doesn't stack, so a second source adds little, and the 'Vs healing' swap (kitHealers), the anti-heal core place (counterInCore) and the anti-heal part first on death (partPick) give way to it, as they do to an ally's anti-heal already bought. The app reads the chance from the owner's own archive on his PC (apps/desktop/tools/partner_habits.py, never published): champion base rate among everyone else, the teammate's champion-matched offset, then their own games on that champion. Held out (later half of 1,267 games, research/enemy-spikes): the two most frequent partners bring non-reactive anti-heal about 17 pts more often than others on the same champions; log loss 0.67 -> 0.49 and 0.57 -> 0.45; at 50%+ predicted, 67% actually built it (54 games). Nico 2026-12-10 approved duo-aware advice ('pick augments and items that work with your regular duo's champion and build')." },
     countTriggers: { source: "assumption", on: false, why: "'2+ enemies' counts (tanks, burst, crit, healers, enchanters), 3+ Catcher/Vanguard, physical or mixed damage lean. Tested: no effect in the counter tests; stays off." },
     firstBuys: { source: "game data", on: true, why: "Items that grow while you hold them (item text: Heartsteel, Yun Tal, Rod of Ages, Hubris) go first while you have no legendary: each minute held earlier is more value. The archive agrees (82-93% of their buyers make each one their first legendary, item_slots.json). Nico 2026-11-27: Briar's Hubris shown 4th; find the reason, not a per-item list." },
     lateBuys: { source: "game data", on: true, why: `Items with % armor or magic penetration (item text: Void Staff, Cryptbloom, Lord Dominik's, Mortal Reminder, Serylda's, Terminus), and resist shred where the archive agrees it comes late (Bloodletter's; Nico 2026-11-28), wait until two legendaries are finished, unless an augment rule timed them (only "players who take the augment buy it earlier" doesn't count: penSecond still times it by the enemy's resists now, Nico 2026-12-04: "void staff and ldr were recommended early or against teams with little resistances"): penetration multiplies damage you already deal against resist the enemy has already built. Archive: 1-10% of buyers take them 1st or 2nd, and within a slot players take them earlier when enemies have more resist (z +1.7 to +5.9) and when they have more damage (Void Staff z +3.0, Lord Dominik's +3.4). AramHex cores put them 3rd. Against an unusually tanky team, breakpoints lights them as an option. Nico 2026-11-27: Shaco's Void Staff 2nd; find the reason, not a per-item list.` },
@@ -36072,12 +38413,47 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var REACTIVE_ANTI_HEAL = /* @__PURE__ */ new Set([3076, 3075]);
   var SUSTAIN_ITEMS = /* @__PURE__ */ new Set([3072, 3153, 3074, 4633, 3146, 6610, 6673, 3065, 3083]);
   var HEAL_PROFILE = heal_profile_default;
+  var CC_PROFILE = cc_profile_default;
+  function ccCount(enemies, arch) {
+    return enemies.filter((e) => {
+      const v = CC_PROFILE.champions[keyIn(CC_PROFILE.champions, e.champ) ?? ""];
+      return v === void 0 ? arch(e.champ).some((a) => CATCH.has(a)) : v >= CC_PROFILE.cut;
+    }).length;
+  }
+  var SHIELD_PROFILE = shield_profile_default;
+  function shieldCount(enemies, arch, owns) {
+    return enemies.filter((e) => {
+      if (owns(e)) return true;
+      const v = SHIELD_PROFILE.champions[keyIn(SHIELD_PROFILE.champions, e.champ) ?? ""];
+      return v === void 0 ? arch(e.champ).includes("Enchanter") : v >= SHIELD_PROFILE.cut;
+    }).length;
+  }
+  var DAMAGE_KINDS = /* @__PURE__ */ new Set(["ad", "ap", "as", "crit"]);
+  function defensiveBuild(items, k) {
+    const legs = items.map((i) => ownedId(i)).filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !k.boots.includes(base2(i)));
+    if (!legs.length) return null;
+    return legs.filter((i) => !(k.items[String(base2(i))] ?? []).some((t) => DAMAGE_KINDS.has(t))).length * 2 >= legs.length;
+  }
+  function attackerCount(enemies, k, arch) {
+    return enemies.filter((e) => {
+      const legs = k ? (e.items ?? []).map((i) => ownedId(i)).filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !k.boots.includes(base2(i))) : [];
+      if (!legs.length) return arch(e.champ).includes("Marksman");
+      return legs.filter((i) => (k.items[String(base2(i))] ?? []).some((t) => t === "as" || t === "crit")).length * 2 > legs.length;
+    }).length;
+  }
+  function frontCount(enemies, k, arch) {
+    return enemies.filter((e) => {
+      const d = k ? defensiveBuild(e.items ?? [], k) : null;
+      return d === null ? arch(e.champ).some((a) => TANKY.has(a)) : d;
+    }).length;
+  }
   function healerCount(enemies) {
     const kit = (c) => RULES.kitHealers.on && (HEAL_PROFILE.champions[keyIn(HEAL_PROFILE.champions, c) ?? ""] ?? 0) >= HEAL_PROFILE.cut;
     return enemies.filter((e) => e.champ && (e.items.some((i) => SUSTAIN_ITEMS.has(base2(i))) || kit(e.champ))).length;
   }
+  var DUO_COVER_LIKELY = 0.5;
   function allyAntiHeal(allies = []) {
-    return allies.some((a) => (a.items ?? []).some((i) => ANTI_HEAL.has(base2(i)) && !REACTIVE_ANTI_HEAL.has(base2(i))));
+    return allies.some((a) => (a.items ?? []).some((i) => ANTI_HEAL.has(base2(i)) && !REACTIVE_ANTI_HEAL.has(base2(i))) || RULES.duoCover.on && (a.antiHealSoon ?? 0) >= DUO_COVER_LIKELY);
   }
   var SHIELD_AUGMENTS = { 1180: "Big Brain", 180: "Big Brain", 2131: "Don't Change the Channel", 1333: "Escape Plan" };
   var DCTC = 2131;
@@ -36093,6 +38469,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     { when: "Vs high health", items: [3036, 6653], trigger: "health" }
   ];
   var HP_ITEMS = /* @__PURE__ */ new Set([3153, 3036, 6653]);
+  var ENEMY_ANSWERS = enemy_answers_default;
+  function enemyAnswers(champ) {
+    return RULES.enemyAnswers.on && champ ? ENEMY_ANSWERS.champions[champKey(champ)] ?? [] : [];
+  }
   function triggers(k, fit, enemies, allies) {
     const list = enemies.filter((e) => e.champ);
     const arch = (e) => fit?.champions?.[keyIn(fit.champions, e.champ) ?? ""]?.[1] ?? [];
@@ -36102,8 +38482,9 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const tanky = list.filter((e) => arch(e).some((a) => TANKY.has(a)) || tags(e).filter((t) => t === "armor" || t === "mr").length >= 2).length;
     const crit = list.filter((e) => tags(e).filter((t) => t === "crit").length >= 2).length;
     const healers = list.filter((e) => owns(e, SUSTAIN_ITEMS)).length;
-    const shielders = list.filter((e) => arch(e).includes("Enchanter") || owns(e, SHIELD_ITEMS)).length;
-    const marksmen = list.filter((e) => arch(e).includes("Marksman")).length;
+    const shielders = shieldCount(list, (c) => arch({ champ: c, items: [] }), (e) => owns(e, SHIELD_ITEMS));
+    const marksmen = attackerCount(list, k, (c) => arch({ champ: c, items: [] }));
+    const cc = ccCount(list, (c) => arch({ champ: c, items: [] }));
     const magic = enemyMagic(k, list);
     const pct = (p) => `${Math.round(p * 100)}%`;
     const n = (x, what) => `${x} ${x === 1 ? "enemy" : "enemies"} ${what}.`;
@@ -36118,9 +38499,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const hpWhy = hpSt && hpVal >= hpCut ? `Enemy health about ${hpVal} (tanky from ${hpCut}).` : "";
     const proven = {
       "Vs magic damage": magic !== null && magic >= 0.65 ? `Enemy damage is about ${pct(magic)} magic.` : "",
-      // Armor cut the share of physical damage taken vs 2+ marksmen (-7 ± 3 pts, placebo -2 ± 1).
-      "Vs auto attacks": marksmen >= 2 ? n(marksmen, "are marksmen") : "",
-      "Vs heavy crowd control": RULES.ccCounters.on && count(CATCH) >= 3 ? n(count(CATCH), "lock you down") : "",
+      // Armor cut the share of physical damage taken vs 2+ marksmen (-7 ± 3 pts, placebo -2 ± 1), and as much vs 2+ enemies
+      // counted by their attack-speed/crit builds (attackerCount, 2026-12-11).
+      "Vs auto attacks": marksmen >= 2 ? n(marksmen, "fight with auto attacks") : "",
+      "Vs heavy crowd control": RULES.ccCounters.on && cc >= 3 ? n(cc, "lock you down") : "",
       ...shieldAug ? { "Vs shields": shieldAug } : {},
       // shieldReaver: 2+ enemies who shield light it too (the count alone stays dormant under countTriggers)
       ...!shieldAug && RULES.shieldReaver.on && shielders >= 2 ? { "Vs shields": n(shielders, "shield themselves or allies") } : {},
@@ -36138,7 +38520,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       "Vs mixed damage": magic !== null && magic > 0.4 && magic < 0.6 ? "Enemy damage is mixed." : "",
       "Vs crit carries": crit >= 1 ? n(crit, "build crit") : "",
       "Vs shields": shieldAug || (shielders >= 2 ? n(shielders, "shield themselves or allies") : ""),
-      "Vs heavy crowd control": count(CATCH) >= 3 ? n(count(CATCH), "lock you down") : ""
+      "Vs heavy crowd control": cc >= 3 ? n(cc, "lock you down") : ""
     };
   }
   var KNIGHTS_VOW = 3109;
@@ -36213,6 +38595,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const id = (champ?.bought ?? []).map(([i]) => i).find((i) => hpProven.includes(i) && k.recipes[i] && pure(i) === type && !inCore.has(i) && !skip.has(i));
       if (id) extra.push({ name: k.recipes[id][0], icon: `${prefix}${22e4 + id}.png`, when: "Vs high health" });
     }
+    const answers = enemyAnswers(champ?.id);
+    for (const [id, when] of answers)
+      if (t[when] && k.recipes[id] && !skip.has(id) && ![...own, ...extra].some((it) => plain(it) && itemId(it.icon) === id))
+        extra.push({ name: k.recipes[id][0], icon: `${prefix}${22e4 + id}.png`, when });
     const list = [...own, ...extra].filter((it) => !skip.has(itemId(it.icon)));
     if (!list.length) return [];
     const has = new Set(taken.map(Number));
@@ -36228,7 +38614,9 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       if (cc) why = t["Vs heavy crowd control"];
       const reaver = !cc && RULES.shieldReaver.on && it.when === "Vs shields" && !!t["Vs shields"];
       const wounds = !cc && !reaver && RULES.kitHealers.on && it.when === "Vs healing" && !!t["Vs healing"];
-      const kit = cc || reaver || wounds;
+      const answer = !cc && !reaver && !wounds ? answers.find(([i, w]) => i === id && !!t[w]) : void 0;
+      if (answer) why = t[answer[1]];
+      const kit = cc || reaver || wounds || !!answer;
       if (RULES.provenCounters.on) {
         for (const p of PROVEN) {
           const fitsItem = p.items === "armor" ? armor(id) : p.items.includes(id);
@@ -36239,7 +38627,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           }
         }
       }
-      return { ...it, why, proven, kit };
+      return { ...it, why, proven, kit, ...answer ? { answer: true } : {} };
     });
     const best = (list2) => [...list2].sort((x, y) => (y.deepScore ?? -Infinity) - (x.deepScore ?? -Infinity));
     return [...best(out.filter((it) => it.aug && it.why)), ...best(out.filter((it) => !(it.aug && it.why)))];
@@ -36795,6 +39183,33 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   }
   var PEN_DATA = pen_breakpoints_default;
   var PEN_BP = PEN_DATA.champions;
+  var REAL_LEAD = item_real_lead_default;
+  var DATA_VETO_MARGIN = 1;
+  function itemScore(champ, id) {
+    const row = REAL_LEAD.champions[REAL_LEAD.keys[champKey(champ)] ?? ""];
+    const r = row?.[String(ownedId(id))];
+    return r ? { score: r[0], se: r[1] } : null;
+  }
+  function scoreBeats(champ, a, b, margin = DATA_VETO_MARGIN) {
+    const x = itemScore(champ, a), y = itemScore(champ, b);
+    if (!x || !y) return false;
+    return x.score - y.score > margin + 2 * Math.sqrt(x.se * x.se + y.se * y.se);
+  }
+  var ROLE_PAIRS = role_pairs_default;
+  var pairKey = (a, b) => `${Math.min(base2(a), base2(b))}-${Math.max(base2(a), base2(b))}`;
+  var ROLE_SET = new Set(ROLE_PAIRS.pairs.map(([a, b]) => pairKey(a, b)));
+  function rolePair(champ, a, b, subs = []) {
+    if (!RULES.rolePairs.on || base2(a) === base2(b)) return false;
+    const key = pairKey(a, b);
+    if (!ROLE_SET.has(key) && !subs.some(([x, y]) => pairKey(x, y) === key)) return false;
+    return !(ROLE_PAIRS.exempt[champKey(champ)] ?? []).some(([x, y]) => pairKey(x, y) === key);
+  }
+  function dataVeto(champ, id, planned) {
+    return RULES.dataVeto.on && scoreBeats(champ, planned, id);
+  }
+  function realClearlyBetter(champ, a, b) {
+    return RULES.augmentRealGate.on && scoreBeats(champ, a, b, 0);
+  }
   var PEN_STAT = { 3135: 2, 3137: 2, 8010: 2, 3036: 1, 3033: 1, 6694: 1, 3302: 1, 3071: 1 };
   var BREAKPOINT_ITEM_IDS = [.../* @__PURE__ */ new Set([...BP_ITEMS.map(([id]) => id), ...Object.keys(PEN_STAT).map(Number)])];
   var ORD = ["1st", "2nd", "3rd", "4th", "5th", "6th"];
@@ -36981,7 +39396,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const used = /* @__PURE__ */ new Set();
     const applied = (r) => used.add(r);
     const champ0 = destinyFor(champIn, game, taken, k, applied);
-    shiftTableFor((game.enemies ?? []).filter((e) => (fit?.champions?.[keyIn(fit.champions, e.champ) ?? ""]?.[1] ?? []).some((a) => TANKY.has(a))).length);
+    shiftTableFor(frontCount(game.enemies ?? [], k, (c) => fit?.champions?.[keyIn(fit.champions, c) ?? ""]?.[1] ?? []));
     const alt = lucky && !game.items.some((i) => (k?.recipes[ownedId(i)]?.[1] ?? 0) >= 2e3) ? luckyBuild(champ0) : null;
     if (alt) applied("luckyTilt");
     const champ1 = alt && champ0 ? { ...champ0, ...alt, id: champ0.id, builds: champ0.builds, destiny: champ0.destiny } : champ0;
@@ -37249,13 +39664,18 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const noMana = !!k?.manaless?.some((a) => champKey(a) === champKey(game.champ));
     const melee = !!k?.melee?.some((a) => champKey(a) === champKey(game.champ));
     const needsMana = (i) => (k?.recipes[ownedId(i)]?.[2] ?? []).includes(TEAR_OF_THE_GODDESS);
-    const kitFit = (i) => {
+    const kitFit = (i, realOk = true) => {
       if (!RULES.kitFit.on || !k) return true;
       const t = k.items[String(i)] ?? [];
       if (noMana && needsMana(i)) return false;
       if (ownIds.has(ownedId(i))) return true;
       if (noMana && t.includes("mana")) return false;
       if (melee && t.includes("ranged")) return false;
+      const pairBacked = AUGMENT_ITEMS.some((x) => x.rate >= KIT_PAIR_RATE && x.rate - x.base >= KIT_PAIR_LIFT && taken.includes(x.augment) && ownedId(x.item) === ownedId(i));
+      if (RULES.augmentRealGate.on && realOk && !pairBacked && !picked.style && !taken.some((a) => TO_AP.has(a) || TO_AD.has(a) || CONVERTERS[String(a)])) {
+        const r = itemScore(game.champ, i);
+        if (r) return r.score + 2 * r.se >= 0;
+      }
       const cs = champ0?.critShare ?? champ0?.styleShare?.crit;
       const onhitFit = t.includes("onhit") && (champ0?.styleShare?.onhit ?? 0) >= TYPE_MIN;
       if (t.includes("crit") && cs !== void 0 && cs < TYPE_MIN && !onhitFit && !taken.some((a) => CRIT_AUGMENTS.has(a))) return false;
@@ -37339,6 +39759,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const mainStyle = [...champ0?.builds ?? []].sort((x, y) => y.share - x.share)[0]?.style;
       const tankBuild = RULES.tankConverter.on && (mainStyle === "tank" || !build.slice(0, coreLen).some((it) => pure(itemId(it.icon))));
       const tankSkip = (i) => tankBuild && !!pure(i) && !ownIds.has(ownedId(i));
+      const baseNext2 = build.map((it) => itemId(it.icon)).find((i) => !owned.has(i) && !owned.has(ownedId(i)) && !bootIds.has(i) && (k.recipes[String(i)]?.[1] ?? 0) >= 2e3);
       for (const a of taken) {
         const cv = (RULES.converterItems.on ? CONVERTERS[String(a)] : void 0) ?? lean(a);
         if (!cv?.on || cv.champs === "ap" && !magic || cv.champs === "ad" && magic) continue;
@@ -37350,6 +39771,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           if (!!v && rushPass(a, i, v)) return true;
           if (RULES.simConverterSlot.on && SIM_SLOT_AUGMENTS.has(a) && typeof convPays(a, i) === "number") {
             applied("simConverterSlot");
+            return true;
+          }
+          if (!CONVERTERS[String(a)] && baseNext2 !== void 0 && !picked.style && realClearlyBetter(game.champ, i, baseNext2)) {
+            applied("augmentRealGate");
             return true;
           }
           return false;
@@ -37519,7 +39944,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     if (RULES.ownedReplan.on) {
       const buildIds = build.map((it) => itemId(it.icon));
       const fin = [...owned].filter((i) => (k?.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i));
-      const n = fin.filter((i) => !(RULES.firstBuys.on && FIRST_BUYS.has(i))).length;
+      const destinyId = RULES.destinyFirst.on && taken.includes(WEAPON_OF_DESTINY) && champ?.destiny ? itemId(champ.destiny.icon) : null;
+      const n = fin.filter((i) => !(RULES.firstBuys.on && FIRST_BUYS.has(i)) && i !== destinyId).length;
       const nonBoot = build.filter((it) => !bootIds.has(itemId(it.icon)));
       const bootsAt = build.findIndex((it) => bootIds.has(itemId(it.icon)));
       const beforeBoots = bootsAt < 0 ? 0 : build.slice(0, bootsAt).filter((it) => !bootIds.has(itemId(it.icon))).length;
@@ -37547,6 +39973,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       timing.push({ item: next[idx], because });
       next = [next[idx], ...next.filter((_, i) => i !== idx)];
     };
+    const nextBase0 = next[0];
     if (RULES.destinyFirst.on && taken.includes(WEAPON_OF_DESTINY) && !finished && champ?.destiny) {
       const idx = next.findIndex((it) => itemId(it.icon) === itemId(champ.destiny.icon));
       if (idx >= 0) {
@@ -37598,6 +40025,17 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       });
       if (sorted.some((it, i) => it !== rest0[i])) applied("augmentShift");
       next = [...fixed, ...sorted];
+    }
+    if (RULES.augmentRealGate.on && next.length > 1 && nextBase0 && next[0] !== nextBase0) {
+      const moved = next[0];
+      const byPull = softTimed.has(moved) || rushed.some((r) => !r.sim && !UPGRADES[r.by] && itemId(r.item.icon) === itemId(moved.icon));
+      const idx = next.indexOf(nextBase0);
+      if (byPull && idx > 0 && !picked.style && realClearlyBetter(game.champ, itemId(nextBase0.icon), itemId(moved.icon))) {
+        next = [nextBase0, ...next.filter((_, i) => i !== idx)];
+        const t = timing.findIndex((x) => x.item === moved);
+        if (t >= 0) timing.splice(t, 1);
+        applied("augmentRealGate");
+      }
     }
     for (const [it, at] of convSlot) {
       const moved = placeAfter(next, it, at - 1 - finished, (x) => !bootIds.has(itemId(x.icon)));
@@ -37727,6 +40165,32 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         next = path.filter((it) => !isOwned(it)).sort((x, y) => at(x) - at(y) || path.indexOf(x) - path.indexOf(y)).slice(0, 2);
       }
     }
+    if (RULES.rolePairs.on && k) {
+      const subs = RULES.substitutes.on ? k.substitutes ?? [] : [];
+      const pairs = (a, b) => rolePair(game.champ, ownedId(itemId(a.icon)), ownedId(itemId(b.icon)), subs);
+      const legendOk = (x) => !!x?.icon && (k.recipes[itemId(x.icon)]?.[1] ?? 0) >= 2e3 && !bootIds.has(itemId(x.icon));
+      let changed = false;
+      for (let j = 0; j < path.length; j++) {
+        const it = path[j];
+        if (isOwned(it) || !legendOk(it)) continue;
+        const id0 = ownedId(itemId(it.icon));
+        if (taken.some((a) => !!QUEST_ITEMS[a]?.includes(id0) || QUEST_REWARDS[a] === id0 || !!UPGRADES[a]?.includes(id0))) continue;
+        if (!path.some((x, n) => n !== j && (n < j || isOwned(x)) && pairs(x, it))) continue;
+        const row = (slotRows ?? []).find((r) => itemId(r.it.icon) === itemId(it.icon));
+        const cands = [...row?.alts ?? [], ...(slotRows ?? []).flatMap((r) => [r.it, ...r.alts]), ...champ?.rest ?? [], ...champ?.full ?? [], ...champ?.later ?? []];
+        const fill = cands.find((x) => legendOk(x) && !isOwned(x) && !path.some((p) => ownedId(itemId(p.icon)) === ownedId(itemId(x.icon))) && !path.some((p, n) => n !== j && (rules.clash(itemId(p.icon), itemId(x.icon)) || pairs(p, x))));
+        if (!fill || scoreBeats(game.champ, ownedId(itemId(it.icon)), ownedId(itemId(fill.icon)))) continue;
+        path[j] = fill;
+        changed = true;
+        applied("rolePairs");
+      }
+      if (changed) {
+        coreItems = path.slice(0, coreItems.length);
+        rest = path.slice(coreItems.length);
+        const at = (it) => order.get(itemId(it.icon)) ?? Infinity;
+        next = path.filter((it) => !isOwned(it)).sort((x, y) => at(x) - at(y) || path.indexOf(x) - path.indexOf(y)).slice(0, 2);
+      }
+    }
     if (RULES.firstBuys.on && !finished && !timing.length && next[0] && !FIRST_BUYS.has(ownedId(itemId(next[0].icon)))) {
       const fb = path.find((it) => !isOwned(it) && FIRST_BUYS.has(ownedId(itemId(it.icon))) && !convSlot.has(it));
       if (fb) {
@@ -37778,8 +40242,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     }
     if (RULES.vowPartner.on && k?.recipes[KNIGHTS_VOW] && !inPath.has(KNIGHTS_VOW) && !owned.has(KNIGHTS_VOW)) {
       const arch2 = (c) => fit?.champions?.[keyIn(fit.champions, c) ?? ""]?.[1] ?? [];
-      const front2 = (game.enemies ?? []).filter((e) => arch2(e.champ).some((a) => TANKY.has(a))).length;
-      const allies = arch2(game.champ).some((a) => VOW_OWNERS.has(a)) && front2 >= 2 ? game.allies ?? [] : [];
+      const front2 = frontCount(game.enemies ?? [], k, arch2);
+      const pathIds = path.map((it) => itemId(it.icon)).filter((i) => i !== null);
+      const mine = defensiveBuild(pathIds, k);
+      const owner = mine === null ? arch2(game.champ).some((a) => VOW_OWNERS.has(a)) : mine || pathIds.filter((i) => SHIELD_ITEMS.has(base2(i))).length >= 2;
+      const allies = owner && front2 >= 2 ? game.allies ?? [] : [];
       const dealt = (c) => k.dealt?.[keyIn(k.dealt, c) ?? ""] ?? 0;
       const ally = allies.filter((a) => dealt(a.champ) > 0.2).reduce((best, a) => !best || dealt(a.champ) > dealt(best.champ) ? a : best, void 0);
       const prefix = (path.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
@@ -37796,6 +40263,12 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const unbought = path.filter((p) => !isOwned(p) && !taken0.has(p));
       const clash = unbought.find((p) => rules.clash(itemId(p.icon), id)) ?? path.find((p) => rules.clash(itemId(p.icon), id));
       if (clash) return clash;
+      const ans = aug ? void 0 : enemyAnswers(game.champ).find(([i]) => i === id);
+      const card = ans ? unbought.find((p) => itemId(p.icon) === ans[2]) : void 0;
+      if (card) {
+        applied("enemyAnswers");
+        return card;
+      }
       if (bootIds.has(id)) {
         const t1 = path.find((p) => TIER1_BOOTS.has(itemId(p.icon)) && !taken0.has(p));
         if (t1) return t1;
@@ -37866,10 +40339,14 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       }
       if (!bootsLoss && (it.aug || it.proven || it.kit) && swaps.length + bootsHeld < 2) {
         const r = target(id, claimed, !!it.aug && !it.proven && !it.kit, it.augments ?? []);
+        if (!it.aug && r && dataVeto(game.champ, id, itemId(r.icon))) {
+          applied("dataVeto");
+          continue;
+        }
         if (r) claimed.add(r);
         swaps.push({ item: it, replaces: r, at: r ? rest.indexOf(r) : -1, why: it.why, kind: it.aug ? "augment" : it.proven ? "proven" : "kit", label: situationLabel(it.when) });
         if (it.proven) applied("provenCounters");
-        if (it.kit && !it.proven) applied(id === KNIGHTS_VOW ? "vowPartner" : it.when === "Vs shields" ? "shieldReaver" : it.when === "Vs healing" && !CC_ITEMS.has(id) ? "kitHealers" : "ccCounters");
+        if (it.kit && !it.proven) applied(id === KNIGHTS_VOW ? "vowPartner" : it.answer ? "enemyAnswers" : it.when === "Vs shields" ? "shieldReaver" : it.when === "Vs healing" && !CC_ITEMS.has(id) ? "kitHealers" : "ccCounters");
       } else if (pointers.length < 1 && !swaps.some((x) => x.label === situationLabel(it.when))) {
         pointers.push({ item: it, why: it.why, replaces: target(id, claimed), label: situationLabel(it.when) });
       }
@@ -37883,8 +40360,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       if (!RULES.counterInCore.on || !k) return "";
       const foes = (game.enemies ?? []).filter((e) => e.champ);
       const arch2 = (c) => fit?.champions?.[keyIn(fit.champions, c) ?? ""]?.[1] ?? [];
-      const marksmen = foes.filter((e) => arch2(e.champ).includes("Marksman")).length;
-      if ((k.items[String(id)] ?? []).includes("armor") && marksmen >= 2) return `${marksmen} enemies are marksmen, so its armor counts now.`;
+      const marksmen = attackerCount(foes, k, arch2);
+      if ((k.items[String(id)] ?? []).includes("armor") && marksmen >= 2) return `${marksmen} enemies fight with auto attacks, so its armor counts now.`;
       const healers = healerCount(foes);
       const allyCut = allyAntiHeal(game.allies);
       if (ANTI_HEAL.has(id) && healers >= 2 && !allyCut) return `${healers} enemies heal a lot and no ally applies anti-heal often yet.`;
@@ -37899,7 +40376,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         if (r < 0) continue;
         const item = { name: s.item.name, icon: s.item.icon };
         path.splice(r, 1);
-        const slot = BUY_SLOT[String(ownedId(id))];
+        if (penWhy && ownedId(itemId(s.replaces.icon)) === penNow?.id) {
+          used.delete("penSecond");
+          penWhy = "";
+        }
+        const slot = BUY_SLOT_OWN[champKey(game.champ)]?.[String(ownedId(id))] ?? BUY_SLOT[String(ownedId(id))];
         let at = r;
         if (slot) {
           const legs = [...path.keys()].filter((j) => !bootIds.has(itemId(path[j].icon)));
@@ -38084,14 +40565,16 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           applied("sellMismatch");
         }
         const j = path.findIndex((it) => ownedId(itemId(it.icon)) === off[0]);
+        let skip = j;
         if (j >= 0) {
           const row = (slotRows ?? []).find((r) => ownedId(itemId(r.it.icon)) === off[0]);
           const was = displaced.get(off[0]);
-          const free = (x) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && !path.some((it, n) => n !== j && rules.clash(itemId(it.icon), itemId(x.icon)));
+          const free = (x) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && !path.some((it, n) => n !== skip && rules.clash(itemId(it.icon), itemId(x.icon)));
           const back = (was && free(was) ? was : void 0) ?? row?.alts.find((x) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && ownedId(itemId(x.icon)) !== off[0] && !path.some((it, n) => n !== j && rules.clash(itemId(it.icon), itemId(x.icon))));
           if (back) path[j] = back;
           else {
             path.splice(j, 1);
+            skip = -1;
             const later = [...(slotRows ?? []).flatMap((r) => [r.it, ...r.alts]), ...champ?.rest ?? [], ...champ?.full ?? []];
             const fill = later.find((x) => free(x) && !isOwned(x) && !bootIds.has(itemId(x.icon)) && ownedId(itemId(x.icon)) !== off[0] && pure(itemId(x.icon)) !== pure(off[0]));
             if (fill && path.length < 6) path.push(fill);
@@ -38208,7 +40691,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 })();
 
 // The C++ engine's WebAssembly loader (public/engine/cpp/deeparam_engine.js).
-var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.currentScript?.src:undefined;return async function(moduleArg={}){var moduleRtn;var Module=moduleArg;var ENVIRONMENT_IS_WEB=typeof window=="object";var ENVIRONMENT_IS_WORKER=typeof WorkerGlobalScope!="undefined";var ENVIRONMENT_IS_NODE=typeof process=="object"&&process.versions?.node&&process.type!="renderer";var arguments_=[];var thisProgram="./this.program";var quit_=(status,toThrow)=>{throw toThrow};if(typeof __filename!="undefined"){_scriptName=__filename}else if(ENVIRONMENT_IS_WORKER){_scriptName=self.location.href}var scriptDirectory="";function locateFile(path){if(Module["locateFile"]){return Module["locateFile"](path,scriptDirectory)}return scriptDirectory+path}var readAsync,readBinary;if(ENVIRONMENT_IS_NODE){var fs=require("fs");scriptDirectory=__dirname+"/";readBinary=filename=>{filename=isFileURI(filename)?new URL(filename):filename;var ret=fs.readFileSync(filename);return ret};readAsync=async(filename,binary=true)=>{filename=isFileURI(filename)?new URL(filename):filename;var ret=fs.readFileSync(filename,binary?undefined:"utf8");return ret};if(process.argv.length>1){thisProgram=process.argv[1].replace(/\\/g,"/")}arguments_=process.argv.slice(2);quit_=(status,toThrow)=>{process.exitCode=status;throw toThrow}}else if(ENVIRONMENT_IS_WEB||ENVIRONMENT_IS_WORKER){try{scriptDirectory=new URL(".",_scriptName).href}catch{}{if(ENVIRONMENT_IS_WORKER){readBinary=url=>{var xhr=new XMLHttpRequest;xhr.open("GET",url,false);xhr.responseType="arraybuffer";xhr.send(null);return new Uint8Array(xhr.response)}}readAsync=async url=>{var response=await fetch(url,{credentials:"same-origin"});if(response.ok){return response.arrayBuffer()}throw new Error(response.status+" : "+response.url)}}}else{}var out=console.log.bind(console);var err=console.error.bind(console);var wasmBinary;var ABORT=false;var isFileURI=filename=>filename.startsWith("file://");var readyPromiseResolve,readyPromiseReject;var wasmMemory;var HEAP8,HEAPU8,HEAP16,HEAPU16,HEAP32,HEAPU32,HEAPF32,HEAPF64;var HEAP64,HEAPU64;var runtimeInitialized=false;function updateMemoryViews(){var b=wasmMemory.buffer;HEAP8=new Int8Array(b);HEAP16=new Int16Array(b);Module["HEAPU8"]=HEAPU8=new Uint8Array(b);HEAPU16=new Uint16Array(b);HEAP32=new Int32Array(b);HEAPU32=new Uint32Array(b);HEAPF32=new Float32Array(b);HEAPF64=new Float64Array(b);HEAP64=new BigInt64Array(b);HEAPU64=new BigUint64Array(b)}function preRun(){if(Module["preRun"]){if(typeof Module["preRun"]=="function")Module["preRun"]=[Module["preRun"]];while(Module["preRun"].length){addOnPreRun(Module["preRun"].shift())}}callRuntimeCallbacks(onPreRuns)}function initRuntime(){runtimeInitialized=true;wasmExports["__wasm_call_ctors"]()}function postRun(){if(Module["postRun"]){if(typeof Module["postRun"]=="function")Module["postRun"]=[Module["postRun"]];while(Module["postRun"].length){addOnPostRun(Module["postRun"].shift())}}callRuntimeCallbacks(onPostRuns)}var runDependencies=0;var dependenciesFulfilled=null;function addRunDependency(id){runDependencies++;Module["monitorRunDependencies"]?.(runDependencies)}function removeRunDependency(id){runDependencies--;Module["monitorRunDependencies"]?.(runDependencies);if(runDependencies==0){if(dependenciesFulfilled){var callback=dependenciesFulfilled;dependenciesFulfilled=null;callback()}}}function abort(what){Module["onAbort"]?.(what);what="Aborted("+what+")";err(what);ABORT=true;what+=". Build with -sASSERTIONS for more info.";var e=new WebAssembly.RuntimeError(what);readyPromiseReject?.(e);throw e}var wasmBinaryFile;function findWasmBinary(){return locateFile("deeparam_engine.wasm")}function getBinarySync(file){if(file==wasmBinaryFile&&wasmBinary){return new Uint8Array(wasmBinary)}if(readBinary){return readBinary(file)}throw"both async and sync fetching of the wasm failed"}async function getWasmBinary(binaryFile){if(!wasmBinary){try{var response=await readAsync(binaryFile);return new Uint8Array(response)}catch{}}return getBinarySync(binaryFile)}async function instantiateArrayBuffer(binaryFile,imports){try{var binary=await getWasmBinary(binaryFile);var instance=await WebAssembly.instantiate(binary,imports);return instance}catch(reason){err(`failed to asynchronously prepare wasm: ${reason}`);abort(reason)}}async function instantiateAsync(binary,binaryFile,imports){if(!binary&&!ENVIRONMENT_IS_NODE){try{var response=fetch(binaryFile,{credentials:"same-origin"});var instantiationResult=await WebAssembly.instantiateStreaming(response,imports);return instantiationResult}catch(reason){err(`wasm streaming compile failed: ${reason}`);err("falling back to ArrayBuffer instantiation")}}return instantiateArrayBuffer(binaryFile,imports)}function getWasmImports(){return{env:wasmImports,wasi_snapshot_preview1:wasmImports}}async function createWasm(){function receiveInstance(instance,module){wasmExports=instance.exports;wasmMemory=wasmExports["memory"];updateMemoryViews();wasmTable=wasmExports["__indirect_function_table"];assignWasmExports(wasmExports);removeRunDependency("wasm-instantiate");return wasmExports}addRunDependency("wasm-instantiate");function receiveInstantiationResult(result){return receiveInstance(result["instance"])}var info=getWasmImports();if(Module["instantiateWasm"]){return new Promise((resolve,reject)=>{Module["instantiateWasm"](info,(mod,inst)=>{resolve(receiveInstance(mod,inst))})})}wasmBinaryFile??=findWasmBinary();var result=await instantiateAsync(wasmBinary,wasmBinaryFile,info);var exports=receiveInstantiationResult(result);return exports}class ExitStatus{name="ExitStatus";constructor(status){this.message=`Program terminated with exit(${status})`;this.status=status}}var callRuntimeCallbacks=callbacks=>{while(callbacks.length>0){callbacks.shift()(Module)}};var onPostRuns=[];var addOnPostRun=cb=>onPostRuns.push(cb);var onPreRuns=[];var addOnPreRun=cb=>onPreRuns.push(cb);var noExitRuntime=true;var stackRestore=val=>__emscripten_stack_restore(val);var stackSave=()=>_emscripten_stack_get_current();var exceptionCaught=[];var uncaughtExceptionCount=0;var ___cxa_begin_catch=ptr=>{var info=new ExceptionInfo(ptr);if(!info.get_caught()){info.set_caught(true);uncaughtExceptionCount--}info.set_rethrown(false);exceptionCaught.push(info);___cxa_increment_exception_refcount(ptr);return ___cxa_get_exception_ptr(ptr)};var exceptionLast=0;var ___cxa_end_catch=()=>{_setThrew(0,0);var info=exceptionCaught.pop();___cxa_decrement_exception_refcount(info.excPtr);exceptionLast=0};class ExceptionInfo{constructor(excPtr){this.excPtr=excPtr;this.ptr=excPtr-24}set_type(type){HEAPU32[this.ptr+4>>2]=type}get_type(){return HEAPU32[this.ptr+4>>2]}set_destructor(destructor){HEAPU32[this.ptr+8>>2]=destructor}get_destructor(){return HEAPU32[this.ptr+8>>2]}set_caught(caught){caught=caught?1:0;HEAP8[this.ptr+12]=caught}get_caught(){return HEAP8[this.ptr+12]!=0}set_rethrown(rethrown){rethrown=rethrown?1:0;HEAP8[this.ptr+13]=rethrown}get_rethrown(){return HEAP8[this.ptr+13]!=0}init(type,destructor){this.set_adjusted_ptr(0);this.set_type(type);this.set_destructor(destructor)}set_adjusted_ptr(adjustedPtr){HEAPU32[this.ptr+16>>2]=adjustedPtr}get_adjusted_ptr(){return HEAPU32[this.ptr+16>>2]}}var setTempRet0=val=>__emscripten_tempret_set(val);var findMatchingCatch=args=>{var thrown=exceptionLast;if(!thrown){setTempRet0(0);return 0}var info=new ExceptionInfo(thrown);info.set_adjusted_ptr(thrown);var thrownType=info.get_type();if(!thrownType){setTempRet0(0);return thrown}for(var caughtType of args){if(caughtType===0||caughtType===thrownType){break}var adjusted_ptr_addr=info.ptr+16;if(___cxa_can_catch(caughtType,thrownType,adjusted_ptr_addr)){setTempRet0(caughtType);return thrown}}setTempRet0(thrownType);return thrown};var ___cxa_find_matching_catch_2=()=>findMatchingCatch([]);var ___cxa_find_matching_catch_3=arg0=>findMatchingCatch([arg0]);var ___cxa_throw=(ptr,type,destructor)=>{var info=new ExceptionInfo(ptr);info.init(type,destructor);exceptionLast=ptr;uncaughtExceptionCount++;throw exceptionLast};var ___resumeException=ptr=>{if(!exceptionLast){exceptionLast=ptr}throw exceptionLast};var __abort_js=()=>abort("");var getHeapMax=()=>2147483648;var alignMemory=(size,alignment)=>Math.ceil(size/alignment)*alignment;var growMemory=size=>{var oldHeapSize=wasmMemory.buffer.byteLength;var pages=(size-oldHeapSize+65535)/65536|0;try{wasmMemory.grow(pages);updateMemoryViews();return 1}catch(e){}};var _emscripten_resize_heap=requestedSize=>{var oldSize=HEAPU8.length;requestedSize>>>=0;var maxHeapSize=getHeapMax();if(requestedSize>maxHeapSize){return false}for(var cutDown=1;cutDown<=4;cutDown*=2){var overGrownHeapSize=oldSize*(1+.2/cutDown);overGrownHeapSize=Math.min(overGrownHeapSize,requestedSize+100663296);var newSize=Math.min(maxHeapSize,alignMemory(Math.max(requestedSize,overGrownHeapSize),65536));var replacement=growMemory(newSize);if(replacement){return true}}return false};var _llvm_eh_typeid_for=type=>type;var wasmTableMirror=[];var wasmTable;var getWasmTableEntry=funcPtr=>{var func=wasmTableMirror[funcPtr];if(!func){wasmTableMirror[funcPtr]=func=wasmTable.get(funcPtr)}return func};var UTF8Decoder=typeof TextDecoder!="undefined"?new TextDecoder:undefined;var findStringEnd=(heapOrArray,idx,maxBytesToRead,ignoreNul)=>{var maxIdx=idx+maxBytesToRead;if(ignoreNul)return maxIdx;while(heapOrArray[idx]&&!(idx>=maxIdx))++idx;return idx};var UTF8ArrayToString=(heapOrArray,idx=0,maxBytesToRead,ignoreNul)=>{var endPtr=findStringEnd(heapOrArray,idx,maxBytesToRead,ignoreNul);if(endPtr-idx>16&&heapOrArray.buffer&&UTF8Decoder){return UTF8Decoder.decode(heapOrArray.subarray(idx,endPtr))}var str="";while(idx<endPtr){var u0=heapOrArray[idx++];if(!(u0&128)){str+=String.fromCharCode(u0);continue}var u1=heapOrArray[idx++]&63;if((u0&224)==192){str+=String.fromCharCode((u0&31)<<6|u1);continue}var u2=heapOrArray[idx++]&63;if((u0&240)==224){u0=(u0&15)<<12|u1<<6|u2}else{u0=(u0&7)<<18|u1<<12|u2<<6|heapOrArray[idx++]&63}if(u0<65536){str+=String.fromCharCode(u0)}else{var ch=u0-65536;str+=String.fromCharCode(55296|ch>>10,56320|ch&1023)}}return str};var UTF8ToString=(ptr,maxBytesToRead,ignoreNul)=>ptr?UTF8ArrayToString(HEAPU8,ptr,maxBytesToRead,ignoreNul):"";var stringToUTF8Array=(str,heap,outIdx,maxBytesToWrite)=>{if(!(maxBytesToWrite>0))return 0;var startIdx=outIdx;var endIdx=outIdx+maxBytesToWrite-1;for(var i=0;i<str.length;++i){var u=str.codePointAt(i);if(u<=127){if(outIdx>=endIdx)break;heap[outIdx++]=u}else if(u<=2047){if(outIdx+1>=endIdx)break;heap[outIdx++]=192|u>>6;heap[outIdx++]=128|u&63}else if(u<=65535){if(outIdx+2>=endIdx)break;heap[outIdx++]=224|u>>12;heap[outIdx++]=128|u>>6&63;heap[outIdx++]=128|u&63}else{if(outIdx+3>=endIdx)break;heap[outIdx++]=240|u>>18;heap[outIdx++]=128|u>>12&63;heap[outIdx++]=128|u>>6&63;heap[outIdx++]=128|u&63;i++}}heap[outIdx]=0;return outIdx-startIdx};var stringToUTF8=(str,outPtr,maxBytesToWrite)=>stringToUTF8Array(str,HEAPU8,outPtr,maxBytesToWrite);var lengthBytesUTF8=str=>{var len=0;for(var i=0;i<str.length;++i){var c=str.charCodeAt(i);if(c<=127){len++}else if(c<=2047){len+=2}else if(c>=55296&&c<=57343){len+=4;++i}else{len+=3}}return len};var getCFunc=ident=>{var func=Module["_"+ident];return func};var writeArrayToMemory=(array,buffer)=>{HEAP8.set(array,buffer)};var stackAlloc=sz=>__emscripten_stack_alloc(sz);var stringToUTF8OnStack=str=>{var size=lengthBytesUTF8(str)+1;var ret=stackAlloc(size);stringToUTF8(str,ret,size);return ret};var ccall=(ident,returnType,argTypes,args,opts)=>{var toC={string:str=>{var ret=0;if(str!==null&&str!==undefined&&str!==0){ret=stringToUTF8OnStack(str)}return ret},array:arr=>{var ret=stackAlloc(arr.length);writeArrayToMemory(arr,ret);return ret}};function convertReturnValue(ret){if(returnType==="string"){return UTF8ToString(ret)}if(returnType==="boolean")return Boolean(ret);return ret}var func=getCFunc(ident);var cArgs=[];var stack=0;if(args){for(var i=0;i<args.length;i++){var converter=toC[argTypes[i]];if(converter){if(stack===0)stack=stackSave();cArgs[i]=converter(args[i])}else{cArgs[i]=args[i]}}}var ret=func(...cArgs);function onDone(ret){if(stack!==0)stackRestore(stack);return convertReturnValue(ret)}ret=onDone(ret);return ret};var cwrap=(ident,returnType,argTypes,opts)=>{var numericArgs=!argTypes||argTypes.every(type=>type==="number"||type==="boolean");var numericRet=returnType!=="string";if(numericRet&&numericArgs&&!opts){return getCFunc(ident)}return(...args)=>ccall(ident,returnType,argTypes,args,opts)};{if(Module["noExitRuntime"])noExitRuntime=Module["noExitRuntime"];if(Module["print"])out=Module["print"];if(Module["printErr"])err=Module["printErr"];if(Module["wasmBinary"])wasmBinary=Module["wasmBinary"];if(Module["arguments"])arguments_=Module["arguments"];if(Module["thisProgram"])thisProgram=Module["thisProgram"]}Module["ccall"]=ccall;Module["cwrap"]=cwrap;Module["UTF8ToString"]=UTF8ToString;Module["stringToUTF8"]=stringToUTF8;Module["lengthBytesUTF8"]=lengthBytesUTF8;var _deeparam_engine_new,_deeparam_engine_free,_deeparam_engine_load,_deeparam_engine_call,_deeparam_engine_error,_deeparam_engine_free_string,_deeparam_engine_version,_malloc,_free,_setThrew,__emscripten_tempret_set,__emscripten_stack_restore,__emscripten_stack_alloc,_emscripten_stack_get_current,___cxa_free_exception,___cxa_increment_exception_refcount,___cxa_decrement_exception_refcount,___cxa_can_catch,___cxa_get_exception_ptr;function assignWasmExports(wasmExports){Module["_deeparam_engine_new"]=_deeparam_engine_new=wasmExports["deeparam_engine_new"];Module["_deeparam_engine_free"]=_deeparam_engine_free=wasmExports["deeparam_engine_free"];Module["_deeparam_engine_load"]=_deeparam_engine_load=wasmExports["deeparam_engine_load"];Module["_deeparam_engine_call"]=_deeparam_engine_call=wasmExports["deeparam_engine_call"];Module["_deeparam_engine_error"]=_deeparam_engine_error=wasmExports["deeparam_engine_error"];Module["_deeparam_engine_free_string"]=_deeparam_engine_free_string=wasmExports["deeparam_engine_free_string"];Module["_deeparam_engine_version"]=_deeparam_engine_version=wasmExports["deeparam_engine_version"];Module["_malloc"]=_malloc=wasmExports["malloc"];Module["_free"]=_free=wasmExports["free"];_setThrew=wasmExports["setThrew"];__emscripten_tempret_set=wasmExports["_emscripten_tempret_set"];__emscripten_stack_restore=wasmExports["_emscripten_stack_restore"];__emscripten_stack_alloc=wasmExports["_emscripten_stack_alloc"];_emscripten_stack_get_current=wasmExports["emscripten_stack_get_current"];___cxa_free_exception=wasmExports["__cxa_free_exception"];___cxa_increment_exception_refcount=wasmExports["__cxa_increment_exception_refcount"];___cxa_decrement_exception_refcount=wasmExports["__cxa_decrement_exception_refcount"];___cxa_can_catch=wasmExports["__cxa_can_catch"];___cxa_get_exception_ptr=wasmExports["__cxa_get_exception_ptr"]}var wasmImports={__cxa_begin_catch:___cxa_begin_catch,__cxa_end_catch:___cxa_end_catch,__cxa_find_matching_catch_2:___cxa_find_matching_catch_2,__cxa_find_matching_catch_3:___cxa_find_matching_catch_3,__cxa_throw:___cxa_throw,__resumeException:___resumeException,_abort_js:__abort_js,emscripten_resize_heap:_emscripten_resize_heap,invoke_d,invoke_dd,invoke_ddi,invoke_ddidi,invoke_ddii,invoke_di,invoke_did,invoke_dii,invoke_diid,invoke_diii,invoke_diiii,invoke_i,invoke_id,invoke_iddi,invoke_idii,invoke_ii,invoke_iid,invoke_iidi,invoke_iii,invoke_iiid,invoke_iiii,invoke_iiiii,invoke_iiiiii,invoke_iiij,invoke_iij,invoke_v,invoke_vd,invoke_vi,invoke_vid,invoke_vidd,invoke_vidi,invoke_vidiiiiii,invoke_vii,invoke_viid,invoke_viidd,invoke_viiddi,invoke_viiddidd,invoke_viidi,invoke_viididii,invoke_viidiii,invoke_viii,invoke_viiid,invoke_viiidd,invoke_viiidi,invoke_viiidiid,invoke_viiidiidii,invoke_viiii,invoke_viiiidi,invoke_viiiii,invoke_viiiiidi,invoke_viiiiii,invoke_viiiiiii,invoke_viiiiiiiiii,invoke_viiiiiiiiiii,invoke_viij,llvm_eh_typeid_for:_llvm_eh_typeid_for};var wasmExports=await createWasm();function invoke_viiii(index,a1,a2,a3,a4){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vii(index,a1,a2){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_v(index){var sp=stackSave();try{getWasmTableEntry(index)()}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_ii(index,a1){var sp=stackSave();try{return getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vi(index,a1){var sp=stackSave();try{getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iii(index,a1,a2){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viii(index,a1,a2,a3){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iiiiii(index,a1,a2,a3,a4,a5){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3,a4,a5)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiiiii(index,a1,a2,a3,a4,a5,a6,a7){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iiii(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iiiii(index,a1,a2,a3,a4){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_diii(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viid(index,a1,a2,a3){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiidi(index,a1,a2,a3,a4,a5){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiii(index,a1,a2,a3,a4,a5){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_di(index,a1){var sp=stackSave();try{return getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vid(index,a1,a2){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_i(index){var sp=stackSave();try{return getWasmTableEntry(index)()}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiiii(index,a1,a2,a3,a4,a5,a6){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_dd(index,a1){var sp=stackSave();try{return getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_did(index,a1,a2){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iid(index,a1,a2){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiidd(index,a1,a2,a3,a4,a5){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iiij(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vidi(index,a1,a2,a3){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_diiii(index,a1,a2,a3,a4){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_d(index){var sp=stackSave();try{return getWasmTableEntry(index)()}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viidiii(index,a1,a2,a3,a4,a5,a6){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_idii(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_id(index,a1){var sp=stackSave();try{return getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vidd(index,a1,a2,a3){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiid(index,a1,a2,a3,a4){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_dii(index,a1,a2){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iiid(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiiiiiiiii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viij(index,a1,a2,a3){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiddi(index,a1,a2,a3,a4,a5){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iij(index,a1,a2){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iidi(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viidi(index,a1,a2,a3,a4){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vd(index,a1){var sp=stackSave();try{getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_ddii(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_ddidi(index,a1,a2,a3,a4){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viidd(index,a1,a2,a3,a4){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_diid(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_ddi(index,a1,a2){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iddi(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiidi(index,a1,a2,a3,a4,a5,a6){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiidiid(index,a1,a2,a3,a4,a5,a6,a7){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiiiiiiii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7,a8,a9,a10)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiidiidii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7,a8,a9)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viididii(index,a1,a2,a3,a4,a5,a6,a7){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiddidd(index,a1,a2,a3,a4,a5,a6,a7){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vidiiiiii(index,a1,a2,a3,a4,a5,a6,a7,a8){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7,a8)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiiidi(index,a1,a2,a3,a4,a5,a6,a7){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function run(){if(runDependencies>0){dependenciesFulfilled=run;return}preRun();if(runDependencies>0){dependenciesFulfilled=run;return}function doRun(){Module["calledRun"]=true;if(ABORT)return;initRuntime();readyPromiseResolve?.(Module);Module["onRuntimeInitialized"]?.();postRun()}if(Module["setStatus"]){Module["setStatus"]("Running...");setTimeout(()=>{setTimeout(()=>Module["setStatus"](""),1);doRun()},1)}else{doRun()}}function preInit(){if(Module["preInit"]){if(typeof Module["preInit"]=="function")Module["preInit"]=[Module["preInit"]];while(Module["preInit"].length>0){Module["preInit"].shift()()}}}preInit();run();if(runtimeInitialized){moduleRtn=Module}else{moduleRtn=new Promise((resolve,reject)=>{readyPromiseResolve=resolve;readyPromiseReject=reject})}
+var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.currentScript?.src:undefined;return async function(moduleArg={}){var moduleRtn;var Module=moduleArg;var ENVIRONMENT_IS_WEB=typeof window=="object";var ENVIRONMENT_IS_WORKER=typeof WorkerGlobalScope!="undefined";var ENVIRONMENT_IS_NODE=typeof process=="object"&&process.versions?.node&&process.type!="renderer";var arguments_=[];var thisProgram="./this.program";var quit_=(status,toThrow)=>{throw toThrow};if(typeof __filename!="undefined"){_scriptName=__filename}else if(ENVIRONMENT_IS_WORKER){_scriptName=self.location.href}var scriptDirectory="";function locateFile(path){if(Module["locateFile"]){return Module["locateFile"](path,scriptDirectory)}return scriptDirectory+path}var readAsync,readBinary;if(ENVIRONMENT_IS_NODE){var fs=require("fs");scriptDirectory=__dirname+"/";readBinary=filename=>{filename=isFileURI(filename)?new URL(filename):filename;var ret=fs.readFileSync(filename);return ret};readAsync=async(filename,binary=true)=>{filename=isFileURI(filename)?new URL(filename):filename;var ret=fs.readFileSync(filename,binary?undefined:"utf8");return ret};if(process.argv.length>1){thisProgram=process.argv[1].replace(/\\/g,"/")}arguments_=process.argv.slice(2);quit_=(status,toThrow)=>{process.exitCode=status;throw toThrow}}else if(ENVIRONMENT_IS_WEB||ENVIRONMENT_IS_WORKER){try{scriptDirectory=new URL(".",_scriptName).href}catch{}{if(ENVIRONMENT_IS_WORKER){readBinary=url=>{var xhr=new XMLHttpRequest;xhr.open("GET",url,false);xhr.responseType="arraybuffer";xhr.send(null);return new Uint8Array(xhr.response)}}readAsync=async url=>{var response=await fetch(url,{credentials:"same-origin"});if(response.ok){return response.arrayBuffer()}throw new Error(response.status+" : "+response.url)}}}else{}var out=console.log.bind(console);var err=console.error.bind(console);var wasmBinary;var ABORT=false;var isFileURI=filename=>filename.startsWith("file://");var readyPromiseResolve,readyPromiseReject;var wasmMemory;var HEAP8,HEAPU8,HEAP16,HEAPU16,HEAP32,HEAPU32,HEAPF32,HEAPF64;var HEAP64,HEAPU64;var runtimeInitialized=false;function updateMemoryViews(){var b=wasmMemory.buffer;HEAP8=new Int8Array(b);HEAP16=new Int16Array(b);Module["HEAPU8"]=HEAPU8=new Uint8Array(b);HEAPU16=new Uint16Array(b);HEAP32=new Int32Array(b);HEAPU32=new Uint32Array(b);HEAPF32=new Float32Array(b);HEAPF64=new Float64Array(b);HEAP64=new BigInt64Array(b);HEAPU64=new BigUint64Array(b)}function preRun(){if(Module["preRun"]){if(typeof Module["preRun"]=="function")Module["preRun"]=[Module["preRun"]];while(Module["preRun"].length){addOnPreRun(Module["preRun"].shift())}}callRuntimeCallbacks(onPreRuns)}function initRuntime(){runtimeInitialized=true;wasmExports["__wasm_call_ctors"]()}function postRun(){if(Module["postRun"]){if(typeof Module["postRun"]=="function")Module["postRun"]=[Module["postRun"]];while(Module["postRun"].length){addOnPostRun(Module["postRun"].shift())}}callRuntimeCallbacks(onPostRuns)}var runDependencies=0;var dependenciesFulfilled=null;function addRunDependency(id){runDependencies++;Module["monitorRunDependencies"]?.(runDependencies)}function removeRunDependency(id){runDependencies--;Module["monitorRunDependencies"]?.(runDependencies);if(runDependencies==0){if(dependenciesFulfilled){var callback=dependenciesFulfilled;dependenciesFulfilled=null;callback()}}}function abort(what){Module["onAbort"]?.(what);what="Aborted("+what+")";err(what);ABORT=true;what+=". Build with -sASSERTIONS for more info.";var e=new WebAssembly.RuntimeError(what);readyPromiseReject?.(e);throw e}var wasmBinaryFile;function findWasmBinary(){return locateFile("deeparam_engine.wasm")}function getBinarySync(file){if(file==wasmBinaryFile&&wasmBinary){return new Uint8Array(wasmBinary)}if(readBinary){return readBinary(file)}throw"both async and sync fetching of the wasm failed"}async function getWasmBinary(binaryFile){if(!wasmBinary){try{var response=await readAsync(binaryFile);return new Uint8Array(response)}catch{}}return getBinarySync(binaryFile)}async function instantiateArrayBuffer(binaryFile,imports){try{var binary=await getWasmBinary(binaryFile);var instance=await WebAssembly.instantiate(binary,imports);return instance}catch(reason){err(`failed to asynchronously prepare wasm: ${reason}`);abort(reason)}}async function instantiateAsync(binary,binaryFile,imports){if(!binary&&!ENVIRONMENT_IS_NODE){try{var response=fetch(binaryFile,{credentials:"same-origin"});var instantiationResult=await WebAssembly.instantiateStreaming(response,imports);return instantiationResult}catch(reason){err(`wasm streaming compile failed: ${reason}`);err("falling back to ArrayBuffer instantiation")}}return instantiateArrayBuffer(binaryFile,imports)}function getWasmImports(){return{env:wasmImports,wasi_snapshot_preview1:wasmImports}}async function createWasm(){function receiveInstance(instance,module){wasmExports=instance.exports;wasmMemory=wasmExports["memory"];updateMemoryViews();wasmTable=wasmExports["__indirect_function_table"];assignWasmExports(wasmExports);removeRunDependency("wasm-instantiate");return wasmExports}addRunDependency("wasm-instantiate");function receiveInstantiationResult(result){return receiveInstance(result["instance"])}var info=getWasmImports();if(Module["instantiateWasm"]){return new Promise((resolve,reject)=>{Module["instantiateWasm"](info,(mod,inst)=>{resolve(receiveInstance(mod,inst))})})}wasmBinaryFile??=findWasmBinary();var result=await instantiateAsync(wasmBinary,wasmBinaryFile,info);var exports=receiveInstantiationResult(result);return exports}class ExitStatus{name="ExitStatus";constructor(status){this.message=`Program terminated with exit(${status})`;this.status=status}}var callRuntimeCallbacks=callbacks=>{while(callbacks.length>0){callbacks.shift()(Module)}};var onPostRuns=[];var addOnPostRun=cb=>onPostRuns.push(cb);var onPreRuns=[];var addOnPreRun=cb=>onPreRuns.push(cb);var noExitRuntime=true;var stackRestore=val=>__emscripten_stack_restore(val);var stackSave=()=>_emscripten_stack_get_current();var exceptionCaught=[];var uncaughtExceptionCount=0;var ___cxa_begin_catch=ptr=>{var info=new ExceptionInfo(ptr);if(!info.get_caught()){info.set_caught(true);uncaughtExceptionCount--}info.set_rethrown(false);exceptionCaught.push(info);___cxa_increment_exception_refcount(ptr);return ___cxa_get_exception_ptr(ptr)};var exceptionLast=0;var ___cxa_end_catch=()=>{_setThrew(0,0);var info=exceptionCaught.pop();___cxa_decrement_exception_refcount(info.excPtr);exceptionLast=0};class ExceptionInfo{constructor(excPtr){this.excPtr=excPtr;this.ptr=excPtr-24}set_type(type){HEAPU32[this.ptr+4>>2]=type}get_type(){return HEAPU32[this.ptr+4>>2]}set_destructor(destructor){HEAPU32[this.ptr+8>>2]=destructor}get_destructor(){return HEAPU32[this.ptr+8>>2]}set_caught(caught){caught=caught?1:0;HEAP8[this.ptr+12]=caught}get_caught(){return HEAP8[this.ptr+12]!=0}set_rethrown(rethrown){rethrown=rethrown?1:0;HEAP8[this.ptr+13]=rethrown}get_rethrown(){return HEAP8[this.ptr+13]!=0}init(type,destructor){this.set_adjusted_ptr(0);this.set_type(type);this.set_destructor(destructor)}set_adjusted_ptr(adjustedPtr){HEAPU32[this.ptr+16>>2]=adjustedPtr}get_adjusted_ptr(){return HEAPU32[this.ptr+16>>2]}}var setTempRet0=val=>__emscripten_tempret_set(val);var findMatchingCatch=args=>{var thrown=exceptionLast;if(!thrown){setTempRet0(0);return 0}var info=new ExceptionInfo(thrown);info.set_adjusted_ptr(thrown);var thrownType=info.get_type();if(!thrownType){setTempRet0(0);return thrown}for(var caughtType of args){if(caughtType===0||caughtType===thrownType){break}var adjusted_ptr_addr=info.ptr+16;if(___cxa_can_catch(caughtType,thrownType,adjusted_ptr_addr)){setTempRet0(caughtType);return thrown}}setTempRet0(thrownType);return thrown};var ___cxa_find_matching_catch_2=()=>findMatchingCatch([]);var ___cxa_find_matching_catch_3=arg0=>findMatchingCatch([arg0]);var ___cxa_throw=(ptr,type,destructor)=>{var info=new ExceptionInfo(ptr);info.init(type,destructor);exceptionLast=ptr;uncaughtExceptionCount++;throw exceptionLast};var ___resumeException=ptr=>{if(!exceptionLast){exceptionLast=ptr}throw exceptionLast};var __abort_js=()=>abort("");var getHeapMax=()=>2147483648;var alignMemory=(size,alignment)=>Math.ceil(size/alignment)*alignment;var growMemory=size=>{var oldHeapSize=wasmMemory.buffer.byteLength;var pages=(size-oldHeapSize+65535)/65536|0;try{wasmMemory.grow(pages);updateMemoryViews();return 1}catch(e){}};var _emscripten_resize_heap=requestedSize=>{var oldSize=HEAPU8.length;requestedSize>>>=0;var maxHeapSize=getHeapMax();if(requestedSize>maxHeapSize){return false}for(var cutDown=1;cutDown<=4;cutDown*=2){var overGrownHeapSize=oldSize*(1+.2/cutDown);overGrownHeapSize=Math.min(overGrownHeapSize,requestedSize+100663296);var newSize=Math.min(maxHeapSize,alignMemory(Math.max(requestedSize,overGrownHeapSize),65536));var replacement=growMemory(newSize);if(replacement){return true}}return false};var _llvm_eh_typeid_for=type=>type;var wasmTableMirror=[];var wasmTable;var getWasmTableEntry=funcPtr=>{var func=wasmTableMirror[funcPtr];if(!func){wasmTableMirror[funcPtr]=func=wasmTable.get(funcPtr)}return func};var UTF8Decoder=typeof TextDecoder!="undefined"?new TextDecoder:undefined;var findStringEnd=(heapOrArray,idx,maxBytesToRead,ignoreNul)=>{var maxIdx=idx+maxBytesToRead;if(ignoreNul)return maxIdx;while(heapOrArray[idx]&&!(idx>=maxIdx))++idx;return idx};var UTF8ArrayToString=(heapOrArray,idx=0,maxBytesToRead,ignoreNul)=>{var endPtr=findStringEnd(heapOrArray,idx,maxBytesToRead,ignoreNul);if(endPtr-idx>16&&heapOrArray.buffer&&UTF8Decoder){return UTF8Decoder.decode(heapOrArray.subarray(idx,endPtr))}var str="";while(idx<endPtr){var u0=heapOrArray[idx++];if(!(u0&128)){str+=String.fromCharCode(u0);continue}var u1=heapOrArray[idx++]&63;if((u0&224)==192){str+=String.fromCharCode((u0&31)<<6|u1);continue}var u2=heapOrArray[idx++]&63;if((u0&240)==224){u0=(u0&15)<<12|u1<<6|u2}else{u0=(u0&7)<<18|u1<<12|u2<<6|heapOrArray[idx++]&63}if(u0<65536){str+=String.fromCharCode(u0)}else{var ch=u0-65536;str+=String.fromCharCode(55296|ch>>10,56320|ch&1023)}}return str};var UTF8ToString=(ptr,maxBytesToRead,ignoreNul)=>ptr?UTF8ArrayToString(HEAPU8,ptr,maxBytesToRead,ignoreNul):"";var stringToUTF8Array=(str,heap,outIdx,maxBytesToWrite)=>{if(!(maxBytesToWrite>0))return 0;var startIdx=outIdx;var endIdx=outIdx+maxBytesToWrite-1;for(var i=0;i<str.length;++i){var u=str.codePointAt(i);if(u<=127){if(outIdx>=endIdx)break;heap[outIdx++]=u}else if(u<=2047){if(outIdx+1>=endIdx)break;heap[outIdx++]=192|u>>6;heap[outIdx++]=128|u&63}else if(u<=65535){if(outIdx+2>=endIdx)break;heap[outIdx++]=224|u>>12;heap[outIdx++]=128|u>>6&63;heap[outIdx++]=128|u&63}else{if(outIdx+3>=endIdx)break;heap[outIdx++]=240|u>>18;heap[outIdx++]=128|u>>12&63;heap[outIdx++]=128|u>>6&63;heap[outIdx++]=128|u&63;i++}}heap[outIdx]=0;return outIdx-startIdx};var stringToUTF8=(str,outPtr,maxBytesToWrite)=>stringToUTF8Array(str,HEAPU8,outPtr,maxBytesToWrite);var lengthBytesUTF8=str=>{var len=0;for(var i=0;i<str.length;++i){var c=str.charCodeAt(i);if(c<=127){len++}else if(c<=2047){len+=2}else if(c>=55296&&c<=57343){len+=4;++i}else{len+=3}}return len};var getCFunc=ident=>{var func=Module["_"+ident];return func};var writeArrayToMemory=(array,buffer)=>{HEAP8.set(array,buffer)};var stackAlloc=sz=>__emscripten_stack_alloc(sz);var stringToUTF8OnStack=str=>{var size=lengthBytesUTF8(str)+1;var ret=stackAlloc(size);stringToUTF8(str,ret,size);return ret};var ccall=(ident,returnType,argTypes,args,opts)=>{var toC={string:str=>{var ret=0;if(str!==null&&str!==undefined&&str!==0){ret=stringToUTF8OnStack(str)}return ret},array:arr=>{var ret=stackAlloc(arr.length);writeArrayToMemory(arr,ret);return ret}};function convertReturnValue(ret){if(returnType==="string"){return UTF8ToString(ret)}if(returnType==="boolean")return Boolean(ret);return ret}var func=getCFunc(ident);var cArgs=[];var stack=0;if(args){for(var i=0;i<args.length;i++){var converter=toC[argTypes[i]];if(converter){if(stack===0)stack=stackSave();cArgs[i]=converter(args[i])}else{cArgs[i]=args[i]}}}var ret=func(...cArgs);function onDone(ret){if(stack!==0)stackRestore(stack);return convertReturnValue(ret)}ret=onDone(ret);return ret};var cwrap=(ident,returnType,argTypes,opts)=>{var numericArgs=!argTypes||argTypes.every(type=>type==="number"||type==="boolean");var numericRet=returnType!=="string";if(numericRet&&numericArgs&&!opts){return getCFunc(ident)}return(...args)=>ccall(ident,returnType,argTypes,args,opts)};{if(Module["noExitRuntime"])noExitRuntime=Module["noExitRuntime"];if(Module["print"])out=Module["print"];if(Module["printErr"])err=Module["printErr"];if(Module["wasmBinary"])wasmBinary=Module["wasmBinary"];if(Module["arguments"])arguments_=Module["arguments"];if(Module["thisProgram"])thisProgram=Module["thisProgram"]}Module["ccall"]=ccall;Module["cwrap"]=cwrap;Module["UTF8ToString"]=UTF8ToString;Module["stringToUTF8"]=stringToUTF8;Module["lengthBytesUTF8"]=lengthBytesUTF8;var _deeparam_engine_new,_deeparam_engine_free,_deeparam_engine_load,_deeparam_engine_call,_deeparam_engine_error,_deeparam_engine_free_string,_deeparam_engine_version,_malloc,_free,_setThrew,__emscripten_tempret_set,__emscripten_stack_restore,__emscripten_stack_alloc,_emscripten_stack_get_current,___cxa_free_exception,___cxa_increment_exception_refcount,___cxa_decrement_exception_refcount,___cxa_can_catch,___cxa_get_exception_ptr;function assignWasmExports(wasmExports){Module["_deeparam_engine_new"]=_deeparam_engine_new=wasmExports["deeparam_engine_new"];Module["_deeparam_engine_free"]=_deeparam_engine_free=wasmExports["deeparam_engine_free"];Module["_deeparam_engine_load"]=_deeparam_engine_load=wasmExports["deeparam_engine_load"];Module["_deeparam_engine_call"]=_deeparam_engine_call=wasmExports["deeparam_engine_call"];Module["_deeparam_engine_error"]=_deeparam_engine_error=wasmExports["deeparam_engine_error"];Module["_deeparam_engine_free_string"]=_deeparam_engine_free_string=wasmExports["deeparam_engine_free_string"];Module["_deeparam_engine_version"]=_deeparam_engine_version=wasmExports["deeparam_engine_version"];Module["_malloc"]=_malloc=wasmExports["malloc"];Module["_free"]=_free=wasmExports["free"];_setThrew=wasmExports["setThrew"];__emscripten_tempret_set=wasmExports["_emscripten_tempret_set"];__emscripten_stack_restore=wasmExports["_emscripten_stack_restore"];__emscripten_stack_alloc=wasmExports["_emscripten_stack_alloc"];_emscripten_stack_get_current=wasmExports["emscripten_stack_get_current"];___cxa_free_exception=wasmExports["__cxa_free_exception"];___cxa_increment_exception_refcount=wasmExports["__cxa_increment_exception_refcount"];___cxa_decrement_exception_refcount=wasmExports["__cxa_decrement_exception_refcount"];___cxa_can_catch=wasmExports["__cxa_can_catch"];___cxa_get_exception_ptr=wasmExports["__cxa_get_exception_ptr"]}var wasmImports={__cxa_begin_catch:___cxa_begin_catch,__cxa_end_catch:___cxa_end_catch,__cxa_find_matching_catch_2:___cxa_find_matching_catch_2,__cxa_find_matching_catch_3:___cxa_find_matching_catch_3,__cxa_throw:___cxa_throw,__resumeException:___resumeException,_abort_js:__abort_js,emscripten_resize_heap:_emscripten_resize_heap,invoke_d,invoke_dd,invoke_ddi,invoke_ddidi,invoke_ddii,invoke_di,invoke_did,invoke_dii,invoke_diid,invoke_diii,invoke_diiii,invoke_i,invoke_id,invoke_iddi,invoke_idii,invoke_ii,invoke_iid,invoke_iidd,invoke_iidi,invoke_iii,invoke_iiid,invoke_iiii,invoke_iiiii,invoke_iiiiii,invoke_iiij,invoke_iij,invoke_v,invoke_vd,invoke_vi,invoke_vid,invoke_vidd,invoke_vidi,invoke_vidiiiiii,invoke_vii,invoke_viid,invoke_viidd,invoke_viiddi,invoke_viiddidd,invoke_viidi,invoke_viididii,invoke_viidiii,invoke_viii,invoke_viiid,invoke_viiidd,invoke_viiidi,invoke_viiidiid,invoke_viiidiidii,invoke_viiii,invoke_viiiidi,invoke_viiiii,invoke_viiiiidi,invoke_viiiiii,invoke_viiiiiii,invoke_viiiiiiiiii,invoke_viiiiiiiiiii,invoke_viij,llvm_eh_typeid_for:_llvm_eh_typeid_for};var wasmExports=await createWasm();function invoke_viiii(index,a1,a2,a3,a4){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vii(index,a1,a2){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_v(index){var sp=stackSave();try{getWasmTableEntry(index)()}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_ii(index,a1){var sp=stackSave();try{return getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vi(index,a1){var sp=stackSave();try{getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iii(index,a1,a2){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viii(index,a1,a2,a3){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iiiiii(index,a1,a2,a3,a4,a5){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3,a4,a5)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiiiii(index,a1,a2,a3,a4,a5,a6,a7){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iiii(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iiiii(index,a1,a2,a3,a4){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_diii(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viid(index,a1,a2,a3){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiidi(index,a1,a2,a3,a4,a5){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiii(index,a1,a2,a3,a4,a5){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_di(index,a1){var sp=stackSave();try{return getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vid(index,a1,a2){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_i(index){var sp=stackSave();try{return getWasmTableEntry(index)()}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiiii(index,a1,a2,a3,a4,a5,a6){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_dd(index,a1){var sp=stackSave();try{return getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_did(index,a1,a2){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iid(index,a1,a2){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiidd(index,a1,a2,a3,a4,a5){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vidi(index,a1,a2,a3){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_d(index){var sp=stackSave();try{return getWasmTableEntry(index)()}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viidiii(index,a1,a2,a3,a4,a5,a6){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_idii(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_id(index,a1){var sp=stackSave();try{return getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vidd(index,a1,a2,a3){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiid(index,a1,a2,a3,a4){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_dii(index,a1,a2){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iiid(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiiiiiiiii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viij(index,a1,a2,a3){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiddi(index,a1,a2,a3,a4,a5){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iij(index,a1,a2){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iidi(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viidi(index,a1,a2,a3,a4){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vd(index,a1){var sp=stackSave();try{getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_diiii(index,a1,a2,a3,a4){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_ddii(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_ddidi(index,a1,a2,a3,a4){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viidd(index,a1,a2,a3,a4){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_diid(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_ddi(index,a1,a2){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iddi(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iidd(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iiij(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiidi(index,a1,a2,a3,a4,a5,a6){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiidiid(index,a1,a2,a3,a4,a5,a6,a7){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiiiiiiii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7,a8,a9,a10)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiidiidii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7,a8,a9)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viididii(index,a1,a2,a3,a4,a5,a6,a7){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiddidd(index,a1,a2,a3,a4,a5,a6,a7){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vidiiiiii(index,a1,a2,a3,a4,a5,a6,a7,a8){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7,a8)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiiidi(index,a1,a2,a3,a4,a5,a6,a7){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function run(){if(runDependencies>0){dependenciesFulfilled=run;return}preRun();if(runDependencies>0){dependenciesFulfilled=run;return}function doRun(){Module["calledRun"]=true;if(ABORT)return;initRuntime();readyPromiseResolve?.(Module);Module["onRuntimeInitialized"]?.();postRun()}if(Module["setStatus"]){Module["setStatus"]("Running...");setTimeout(()=>{setTimeout(()=>Module["setStatus"](""),1);doRun()},1)}else{doRun()}}function preInit(){if(Module["preInit"]){if(typeof Module["preInit"]=="function")Module["preInit"]=[Module["preInit"]];while(Module["preInit"].length>0){Module["preInit"].shift()()}}}preInit();run();if(runtimeInitialized){moduleRtn=Module}else{moduleRtn=new Promise((resolve,reject)=>{readyPromiseResolve=resolve;readyPromiseReject=reject})}
 ;return moduleRtn}})();if(typeof exports==="object"&&typeof module==="object"){module.exports=DeepEngineWasm;module.exports.default=DeepEngineWasm}else if(typeof define==="function"&&define["amd"])define([],()=>DeepEngineWasm);
 // Appended to the served engine (public/engine/build-engine.js) after the TS bundle and the C++ engine's WebAssembly
 // loader (public/engine/cpp/deeparam_engine.js, built from apps/native/engine): the C++ engine (Nico 2026-11-29 "C++ for
@@ -38230,7 +40713,7 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
   // next to this script, or deeparam.com's when it was loaded some other way; cache-busted by engine version and the
   // wasm's own hash (scripts/build-engine.mjs writes it here), so a new loader never pairs with a cached old wasm
   var base = typeof here === "string" && /^https?:\/\//.test(here) ? here.replace(/[?#].*$/, "").replace(/[^/]*$/, "") : "https://deeparam.com/engine/";
-  var hash = "be207ee5bb27";
+  var hash = "d048eb035071";
   var url = base + "cpp/deeparam_engine.wasm?v=" + encodeURIComponent(TS.ENGINE_VERSION + (hash.charAt(0) === "_" ? "" : "-" + hash));
 
   var M = null, e = 0, native = null;

@@ -294,7 +294,7 @@ function LaterList({ rows, info }: { rows: LaterRow[]; info: Record<number, { na
 }
 
 /** One option chip for a slot: the item named, its DeepScore, then win and pick rate on a quieter line. */
-function SlotChip({ r, info, inBuild }: { r: LaterRow; info: Record<number, { name: string; icon?: string }>; inBuild?: boolean }) {
+export function SlotChip({ r, info, inBuild }: { r: LaterRow; info: Record<number, { name: string; icon?: string }>; inBuild?: boolean }) {
   return (
     <li className={inBuild ? "cp-slot-pick" : undefined}>
       <ItemIcon id={r.items[0]} info={info} named />

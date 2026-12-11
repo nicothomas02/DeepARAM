@@ -679,3 +679,72 @@ def test_team_resist_cuts_are_reported_for_allies(run_json):
     assert amp("Gwen", "sorcerers,nashors,abyssal_mask") > 0.01
     assert amp("Gwen", "sorcerers,nashors,malignance") > 0
     assert amp("Darius", "plated,stridebreaker,black_cleaver") > 0.015  # 0.0199 after main's one-Carve-stack-per-frame (#1007)
+
+
+# Item Haste (Apex Inventor, 100) shortens every item cooldown, passives as well as actives (wiki Haste#Item haste and
+# its item cooldown table); before, only actives used it. Unending Despair heals for 250% of what it drains (item bin
+# HealMultiplier), which wasn't modeled. Thread "Prepare Augment items tier list", 2026-12-01.
+MUNDO = ["--champ", "DrMundo", "--trials", "200", "--seed", "7", "--threads", "1", "--json"]
+
+
+def test_item_haste_shortens_unending_despairs_drain(run_json):
+    base = summary(run_json("mayhem_sim", MUNDO + ["--items", "plated,warmogs,unending_despair"]))
+    haste = summary(run_json("mayhem_sim", MUNDO + ["--items", "plated,warmogs,unending_despair", "--augs", "apex_inventor"]))
+    assert haste["healing"] > base["healing"], (base["healing"], haste["healing"])
+    # the drain's own damage (items' share of it); the fight's total can move either way as enemies die sooner
+    drain = lambda s: s["damage_per_fight"] * s["share_by_source"]["Items and augments"]  # noqa: E731
+    assert drain(haste) > 1.3 * drain(base), (drain(base), drain(haste))
+
+
+def test_unending_despair_heals_from_its_drain(run_json):
+    # On a tank with no healing of its own (Malphite), Unending Despair's drain heal shows plainly: about twice the
+    # healing of Randuin's in the same slot (without the heal they're even). It was compared with Spirit Visage on
+    # Dr. Mundo, whose own regeneration (amplified by Spirit Visage) grew with main's 12-10 healing changes.
+    args = ["--champ", "Malphite", "--trials", "200", "--seed", "7", "--threads", "1", "--json"]
+    with_ud = summary(run_json("mayhem_sim", args + ["--items", "plated,jaksho,unending_despair"]))
+    randuins = summary(run_json("mayhem_sim", args + ["--items", "plated,jaksho,randuins"]))
+    assert with_ud["healing"] > 1.5 * randuins["healing"], (with_ud["healing"], randuins["healing"])
+
+
+def test_item_haste_leaves_items_without_cooldowns_alone(run_json):
+    # Warmog's and Spirit Visage have no cooldown: Apex Inventor changes nothing for a build of only those.
+    base = summary(run_json("mayhem_sim", MUNDO + ["--items", "plated,warmogs,spirit_visage"]))
+    haste = summary(run_json("mayhem_sim", MUNDO + ["--items", "plated,warmogs,spirit_visage", "--augs", "apex_inventor"]))
+    assert haste["damage_per_fight"] == base["damage_per_fight"] and haste["healing"] == base["healing"]
+
+
+def test_item_haste_shortens_spellblade(run_json):
+    args = ["--champ", "Ezreal", "--items", "lich_bane", "--trials", "200", "--seed", "7", "--threads", "1", "--json",
+            "--set", DUMMIES]
+    base = summary(run_json("mayhem_sim", args))
+    haste = summary(run_json("mayhem_sim", args + ["--augs", "apex_inventor"]))
+    assert haste["damage_per_fight"] > base["damage_per_fight"]
+
+
+# Between fights (Nico 2026-12-06: "see if the ones between fights can be ranked"): item haste brings cooldowns back
+# for more fights (real fight gaps, model fight_ready_by_cooldown). Lifelines and Zhonya's do so only with
+# lifeline_ready_from_cooldown (off by default; augment_items.py turns it on for Item Haste augments).
+BETWEEN = "lifeline_ready_from_cooldown=1"
+
+
+def test_lifeline_is_up_less_often_between_fights_and_item_haste_brings_it_back(run_json):
+    args = ["--champ", "Sett", "--items", "steraks", "--trials", "600", "--seed", "1", "--threads", "1", "--json"]
+    always = summary(run_json("mayhem_sim", args))
+    gaps = summary(run_json("mayhem_sim", args + ["--set", BETWEEN]))
+    haste = summary(run_json("mayhem_sim", args + ["--set", BETWEEN, "--augs", "apex_inventor"]))
+    assert gaps["shielding"] < always["shielding"], (always["shielding"], gaps["shielding"])
+    assert gaps["shielding"] < haste["shielding"] <= always["shielding"], (gaps["shielding"], haste["shielding"])
+    # off by default: one fight with the lifeline always up, haste or not
+    assert summary(run_json("mayhem_sim", args + ["--augs", "apex_inventor"]))["shielding"] == always["shielding"]
+
+
+def test_item_haste_adds_heartsteel_stacks_and_speeds_mana_charge(run_json):
+    def hp(champ, items, augs=(), level=14):
+        out = run_json("mayhem_sim", ["--champ", champ, "--items", items, "--sheet", "--set", f"level={level}"]
+                       + (["--augs", ",".join(augs)] if augs else []))
+        return out["sheet"]
+    base, haste = hp("Chogath", "heartsteel")["maxHealth"], hp("Chogath", "heartsteel", ["apex_inventor"])["maxHealth"]
+    assert 0 < haste - base < 400, (base, haste)  # more stacks, at most the 400 standing in for a game's
+    assert hp("Chogath", "warmogs", ["apex_inventor"])["maxHealth"] == hp("Chogath", "warmogs")["maxHealth"]
+    # A Tear's Mana Charge is an item cooldown (8 s): with haste it is full sooner (Mayhem fills it by about level 8)
+    assert hp("Ryze", "archangels", ["apex_inventor"], 5)["resourceMax"] > hp("Ryze", "archangels", level=5)["resourceMax"]

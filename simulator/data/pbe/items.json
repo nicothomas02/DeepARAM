@@ -1,6 +1,6 @@
 {
  "meta": {
-  "game_version": "16.24",
+  "game_version": "17.1",
   "notes": [
    "stats: the game's item bin on this patch (verified). effects: data/item_effects.json (passives; approx unless confidence says otherwise), with values the item bin holds (Mayhem's own override over base; regular ARAM's overrides don't apply) read from it."
   ]
@@ -514,14 +514,14 @@
    "id": 3153,
    "name": "Blade of The Ruined King",
    "slot": "legendary",
-   "cost": 3200,
+   "cost": 3100,
    "roles": [
     "onhit"
    ],
    "stats": {
     "ad": 40,
     "as": 0.25,
-    "lifesteal": 0.1
+    "lifesteal": 0.12
    },
    "effects": {
     "onhit_cur_hp": 0.09,
@@ -620,17 +620,17 @@
    "id": 3091,
    "name": "Wit's End",
    "slot": "legendary",
-   "cost": 2800,
+   "cost": 3000,
    "roles": [
     "onhit",
     "ap_onhit"
    ],
    "stats": {
-    "as": 0.5,
-    "mr": 45
+    "as": 0.35,
+    "hp": 200,
+    "mr": 50
    },
    "effects": {
-    "tenacity": 0.2,
     "onhit_magic": 45
    },
    "confidence": "likely",
@@ -643,12 +643,12 @@
    "id": 3302,
    "name": "Terminus",
    "slot": "legendary",
-   "cost": 3000,
+   "cost": 3200,
    "roles": [
     "onhit"
    ],
    "stats": {
-    "ad": 30,
+    "ad": 35,
     "as": 0.35
    },
    "effects": {
@@ -741,7 +741,8 @@
     "timed_every": 8,
     "timed_max": 40,
     "timed_mana": 9,
-    "timed_from_minute": 0
+    "timed_from_minute": 0,
+    "timed_hasted": 1
    },
    "confidence": "approx",
    "destiny": {
@@ -1024,7 +1025,8 @@
     "lifeline_bonus_hp": 0.7,
     "lifeline_duration": 4.5,
     "lifeline_threshold": 0.3,
-    "shield_ranged": 0.6
+    "shield_ranged": 0.6,
+    "lifeline_cd": 60
    },
    "confidence": "approx",
    "destiny": {
@@ -1187,8 +1189,8 @@
    },
    "effects": {
     "ad_per_bonus_hp": 0.025,
-    "ad_missing_pct": 0.1,
-    "ad_missing_at": 0.7
+    "ad_missing_at": 0.7,
+    "ad_missing_pct": 0.1
    },
    "confidence": "approx",
    "destiny": {
@@ -1217,6 +1219,7 @@
     "lifeline_duration": 3,
     "lifeline_threshold": 0.3,
     "shield_ranged": 0.75,
+    "lifeline_cd": 60,
     "lifeline_omnivamp": 0.1
    },
    "confidence": "approx",
@@ -1260,7 +1263,7 @@
     "lethality"
    ],
    "stats": {
-    "ad": 55,
+    "ad": 60,
     "lethality": 15
    },
    "effects": {
@@ -1344,8 +1347,8 @@
     "lethality": 18
    },
    "effects": {
-    "nightstalker_leth": 3,
-    "nightstalker_leth~ranged": 2
+    "nightstalker_leth~ranged": 2,
+    "nightstalker_leth": 3
    },
    "confidence": "verified",
    "destiny": {
@@ -1671,18 +1674,18 @@
    "id": 4633,
    "name": "Riftmaker",
    "slot": "legendary",
-   "cost": 3100,
+   "cost": 3200,
    "roles": [
     "ap",
     "ap_tank"
    ],
    "stats": {
     "ap": 70,
-    "hp": 350,
-    "ah": 15
+    "hp": 300,
+    "omnivamp": 0.1
    },
    "effects": {
-    "ap_per_bonus_hp": 0.02,
+    "ap_per_bonus_hp": 0.025,
     "ramp_amp_per_s": 0.02,
     "ramp_amp_max": 0.08,
     "ramp_omnivamp": 0.1,
@@ -1704,7 +1707,7 @@
     "ap"
    ],
    "stats": {
-    "ap": 75,
+    "ap": 95,
     "ah": 25
    },
    "effects": {
@@ -1769,7 +1772,8 @@
     "timed_every": 8,
     "timed_max": 24,
     "timed_mana": 15,
-    "timed_from_minute": 0
+    "timed_from_minute": 0,
+    "timed_hasted": 1
    },
    "confidence": "approx",
    "destiny": {
@@ -2027,7 +2031,7 @@
     "timed_max": 10,
     "timed_hp": 10,
     "timed_mana": 30,
-    "timed_ap": 3,
+    "timed_ap": 4,
     "timed_from_minute": 4.0,
     "eternity_mana_taken": 0.1,
     "eternity_heal_spent": 0.25,
@@ -2085,8 +2089,8 @@
    "effects": {
     "aura_flat": 15,
     "aura_bonus_hp": 0.01,
-    "desolate_mult": 4,
-    "desolate_radius": 500
+    "desolate_radius": 500,
+    "desolate_mult": 4
    },
    "confidence": "approx",
    "destiny": {
@@ -2113,13 +2117,14 @@
    "effects": {
     "heartsteel_flat": 70,
     "heartsteel_own_hp": 0.06,
-    "heartsteel_cd": 30
+    "heartsteel_cd": 30,
+    "heartsteel_stack_hp": 400
    },
    "confidence": "approx",
    "destiny": {
     "hp": 75.0
    },
-   "note": "extra HP stands in for stacks gained by the late game"
+   "note": "extra HP stands in for stacks gained by the late game (heartsteel_stack_hp names that share, so item haste can add to it)"
   },
   "warmogs": {
    "id": 3083,
@@ -2211,8 +2216,8 @@
    },
    "effects": {
     "ms_pct": 0.04,
-    "shipwreck_flat": 40,
-    "shipwreck_base_ad": 1
+    "shipwreck_base_ad": 1,
+    "shipwreck_flat": 40
    },
    "confidence": "verified",
    "destiny": {
@@ -2308,9 +2313,9 @@
    },
    "effects": {
     "ms_pct": 0.04,
+    "steadfast_every": 1,
     "steadfast_mr": 70,
-    "steadfast_stacks": 8,
-    "steadfast_every": 1
+    "steadfast_stacks": 8
    },
    "confidence": "verified",
    "destiny": {
@@ -2335,7 +2340,8 @@
    "effects": {
     "drain_bonus_hp": 0.03,
     "drain_cd": 4,
-    "drain_range": 650
+    "drain_range": 650,
+    "drain_heal": 2.5
    },
    "confidence": "approx",
    "destiny": {
@@ -2630,7 +2636,8 @@
     "lifeline_flat_b18": 700,
     "lifeline_duration": 3,
     "lifeline_threshold": 0.3,
-    "shield_ranged": 0.8
+    "shield_ranged": 0.8,
+    "lifeline_cd": 60
    },
    "confidence": "approx",
    "destiny": {
@@ -2658,7 +2665,8 @@
    "effects": {
     "lifeline_flat": 300,
     "lifeline_duration": 5,
-    "lifeline_threshold": 0.3
+    "lifeline_threshold": 0.3,
+    "lifeline_cd": 60
    },
    "confidence": "approx",
    "destiny": {
@@ -2688,7 +2696,8 @@
     "timed_every": 8,
     "timed_max": 40,
     "timed_mana": 9,
-    "timed_from_minute": 0
+    "timed_from_minute": 0,
+    "timed_hasted": 1
    },
    "confidence": "approx",
    "destiny": {
@@ -2756,14 +2765,14 @@
    "id": 3222,
    "name": "Mikael's Blessing",
    "slot": "legendary",
-   "cost": 2300,
+   "cost": 2500,
    "roles": [
     "support"
    ],
    "stats": {
     "hp": 250,
     "ah": 15,
-    "mana_regen": 1
+    "mana_regen": 1.5
    },
    "effects": {
     "heal_shield_power": 0.12,
@@ -3066,7 +3075,8 @@
     "timed_every": 8,
     "timed_max": 45,
     "timed_mana": 8,
-    "timed_from_minute": 0
+    "timed_from_minute": 0,
+    "timed_hasted": 1
    },
    "confidence": "approx",
    "destiny": {
@@ -3224,7 +3234,8 @@
     "lifeline_magic": 1,
     "lifeline_duration": 2.5,
     "lifeline_threshold": 0.3,
-    "shield_ranged": 0.75
+    "shield_ranged": 0.75,
+    "lifeline_cd": 75
    },
    "confidence": "approx",
    "groups": [
@@ -4179,7 +4190,8 @@
     "awe_ap_bonus_mana": 0.02,
     "lifeline_max_mana": 0.18,
     "lifeline_duration": 3,
-    "lifeline_threshold": 0.3
+    "lifeline_threshold": 0.3,
+    "lifeline_cd": 75
    },
    "confidence": "approx",
    "destiny": {

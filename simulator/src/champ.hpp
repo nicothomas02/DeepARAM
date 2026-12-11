@@ -21,6 +21,7 @@
 #endif
 
 #include "json.hpp"
+#include "minions.hpp"
 #include "sim.hpp"
 
 namespace mayhem {
@@ -66,6 +67,7 @@ struct Geometry {
     bool onSelf = false;   // centred on the caster
     bool selfBuff = false; // no area of its own: its damage lands through the champion's attacks
     bool stops = false;    // a line that stops at the first champion it hits
+    bool missileStops = false;  // game data: its missile ends on the first unit it hits (used with minion waves)
     Move move = Move::None;
 };
 
@@ -126,6 +128,8 @@ struct Ability {
     double shieldDuration = 0;
     double cost = 0;           // mana or energy per cast
     Bag heal;                  // Health restored to yourself when cast (its scaling)
+    Bag minionHit;             // its damage to a minion when the game sets one apart (spell calc MinionDamage: Irelia Q)
+    double killStacksUnit = 0, killStacksLarge = 0;  // stacks per minion / large minion it kills (Nasus Q BasicStacks/BigStacks)
     // Heals read from the tooltip's <healing> text: a share of the damage this cast deals (Fiddlesticks W,
     // Warwick Q), a share of your missing Health (Darius Q, Gangplank W), once per cast or per champion hit up to
     // healMissingMax hits (healOnHit: the flat heal too needs a hit), and a heal over time (Dr. Mundo R).
@@ -168,6 +172,10 @@ struct Ability {
                         // lost after this many seconds without a hit (Bel'Veth R)
     bool noHaste = false;
     bool refundOnly = false;
+    // Its cooldown comes back when the target it hits dies, minions included (Irelia Q; model key kill_reset), and
+    // its dash moves at dashSpeedBonus + your move speed (spell value DashSpeedBonus). README "Minion waves".
+    bool killReset = false;
+    double dashSpeedBonus = 0;
     bool crits = false;       // can already critically strike (League wiki): Jeweled Gauntlet/Bracelet add nothing (wiki notes)
     bool spinning = false;    // a spinning ability (Spin To Win: more damage and haste)  // no effect of its own; cast only to feed Archmage refunds (Ashe E)
     bool appliesOnHit = false;
@@ -352,6 +360,10 @@ struct ChampionKit {
     bool hasCn = false;
     double cnDamageShare = 0.2, cnTakenShare = 0.2, cnWeight = 0, cnWinRate = 0.5;
     double attackRange = 125, moveSpeed = 335;
+    // A stat that grows by kills (kill_stats: Sion's Health, HPPerKill / HPPerLargeKill / HPPerChampKill), per minion,
+    // large minion and champion takedown; used with Rules::stacksFromCs.
+    std::string killStat;
+    double killStatUnit = 0, killStatLarge = 0, killStatChampion = 0;
     // Share of an attack's time spent winding up before it fires, and how much of an
     // attack speed gain also speeds up the wind-up (1: all of it).
     double windup = 0.3, windupMod = 1.0;
@@ -409,6 +421,8 @@ struct Rules {
     // 1: % Ability Power boosts (Rabadon's) apply before escAPADe turns AP into AD (rule ap_amp_before_conversion,
     // 1 in mayhem_rules.json from real games' stats; 0 converts first).
     double ampBeforeConvert = 0;
+    double convertStacks = 0;  // stack AD/AP go through converters and amplifiers (rule convert_stacks)
+    double energizeAbilityOnhit = 0;  // abilities that apply on-hit add 6 Energize stacks (Statikk Shiv)
     double grievous = 0.4;  // healing cut by Grievous Wounds
     double petHitShare = 0;  // share of the damage you take that lands on each of your summons with health (pet_hit_share)
     double abyssManaRegen = 0.001;  // Howling Abyss aura: share of maximum mana restored per second
@@ -593,6 +607,16 @@ struct Rules {
     // seconds), or once any champion is seen under team5PokeHp of its Health (a pick to go on), or at the first death.
     // team5PokeMean 0: no poke phase.
     double team5PokeMean = 0, team5PokeRange = 750, team5PokeHp = 0.6;
+    // The same poke phase outside the 5v5 (Nico 2026-12-11: poke and siege between fights). Each time a new enemy
+    // steps in with no other enemy left standing (the first at the engage, each replacement after a kill), you and it
+    // hold at team5PokeRange, you cast only what reaches that far (no ultimates, dashes or blinks), it casts what
+    // reaches you (no ultimate) and its attacks wait. It turns into the all-in at a time drawn per enemy (exponential,
+    // mean soloPokeMean seconds), or once you or it is under team5PokeHp of its Health. Realistic mode only, never
+    // against a fight dummy. Model key poke_mean; 0: off.
+    double soloPokeMean = 0;
+    // 1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie),
+    // as players line up two or three; 0: always at the focused enemy. Model key aim_most.
+    double aimMost = 0;
     double minuteAt(int level) const {
         if (levelMinutes.empty()) return 1e9;
         return levelMinutes[static_cast<size_t>(std::clamp(level, 1, static_cast<int>(levelMinutes.size())) - 1)];
@@ -610,6 +634,17 @@ struct Rules {
     // Missing champion = 1.
     std::map<int, double> takedownPerKill;
     std::vector<std::string> teamPeelIds;
+    // Minion waves in the true 5v5 (README.md "Minion waves"; data/minions.json from tools/build_minions.py).
+    // team5Minions (model key team5_minions): 1 puts Mayhem's lane minions in the fight, 0 leaves them out.
+    // minionFillLo (minion_fill_lo): the share of each side's wave still standing when a fight starts is drawn from
+    // [minionFillLo, 1] (no data yet on wave state at fight start; 0 = uniform). minionAttackGap (minion_attack_gap):
+    // a champion hits a minion in reach only while its champion target is more than this far past its attack reach.
+    // minionHopInReach (minion_hop_in_reach): 1 lets a kill-reset dash (Irelia Q) take a minion it kills while its
+    // target is already in reach, for the heal and the refund, as long as the target stays in reach.
+    MinionData minions;
+    // stacksFromCs (stacks_from_cs): 1 sets kill stacks (Nasus Q, Sion's Health) from MinionData::cs at the fight's game
+    // minute instead of the level-based estimate (data/kit_passives.json, champion_overrides.json stack_adds).
+    double team5Minions = 0, minionFillLo = 0, minionAttackGap = 300, minionHopInReach = 0, stacksFromCs = 0;
 };
 
 struct OptimizerSettings {
@@ -713,6 +748,10 @@ struct Result {
     // The true 5v5 only (README.md "True 5v5"): heals and shields you gave teammates (after Mayhem's and the Howling
     // Abyss's modifiers), and the Health you had left when the fight ended.
     double healAllies = 0, shieldAllies = 0, hpLeft = 0;
+    // Minion waves (team5_minions): damage you dealt to minions, Health it gave back (life steal, omnivamp, heals on
+    // hit), minions you finished, and your skillshots a minion stopped.
+    double minionDamage = 0, minionHealed = 0;
+    int minionKills = 0, minionBlocks = 0;
     bool died = false;
     std::array<double, SrcCount> bySource{};
     std::array<double, 3> byType{};  // physical, magic, true (DamageType order)
@@ -785,6 +824,7 @@ struct Summary {
     double allyAmp = 0;        // Result::allyAmp, averaged over fights
     double allyGain = 0;       // Result::allyGain, per fight
     double bonusMs = 0;        // Result::bonusMs, averaged over fights
+    double minionDamage = 0, minionKills = 0, minionHealed = 0, minionBlocks = 0;  // per fight (Result::minion*)
     // Short against long fights: damage per second over the first kShortFight and the first
     // kLongFight seconds from your first hit (going down early counts against both).
     double shortDps = 0, longDps = 0;

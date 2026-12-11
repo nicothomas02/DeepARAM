@@ -34,6 +34,16 @@ pub fn slot_square(w: i32, h: i32, k: usize) -> (i32, i32, i32) {
     ((cx - side / 2.0).round() as i32, (cy - side / 2.0).round() as i32, (side.round() as i32).max(N as i32))
 }
 
+/// Which of your HUD augment slots is under a point (window pixels), if any: a tooltip read with the pointer there names
+/// that slot's augment (Pandora's Box and Transmute turn slots into random augments the card screen never showed).
+pub fn slot_at(w: i32, h: i32, x: i32, y: i32) -> Option<usize> {
+    let pad = (SLOT * w as f64 * (1.0 - FRAC) / 2.0).round() as i32;
+    (0..SLOTS.len()).find(|&k| {
+        let (l, t, side) = slot_square(w, h, k);
+        (l - pad..l + side + pad).contains(&x) && (t - pad..t + side + pad).contains(&y)
+    })
+}
+
 fn unit(mut v: Vec<f32>) -> Vec<f32> {
     let m = v.iter().sum::<f32>() / v.len() as f32;
     v.iter_mut().for_each(|x| *x -= m);
@@ -178,6 +188,21 @@ pub fn last_pick(slots: &[Vec<f32>], round: &[i64]) -> Option<(usize, i64)> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_point_on_a_slot_names_that_slot() {
+        let (w, h) = (1920, 1200);
+        for k in 0..SLOTS.len() {
+            let (l, t, side) = slot_square(w, h, k);
+            assert_eq!(slot_at(w, h, l + side / 2, t + side / 2), Some(k), "slot {k}");
+        }
+        // between the rows and far from the HUD
+        assert_eq!(slot_at(w, h, 960, 600), None);
+        assert_eq!(slot_at(w, h, 10, 1190), None);
+        // a 1600x900 window scales with it
+        let (l, t, side) = slot_square(1600, 900, 4);
+        assert_eq!(slot_at(1600, 900, l + side / 2, t + side / 2), Some(4));
+    }
 
     fn fixture() -> Vec<(Vec<i64>, Vec<Vec<f32>>)> {
         let raw: serde_json::Value = serde_json::from_str(include_str!("hud_fixture.json")).unwrap();

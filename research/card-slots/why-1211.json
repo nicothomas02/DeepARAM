@@ -1,0 +1,855 @@
+[
+ {
+  "champ": "kayle",
+  "item": "Riftmaker",
+  "card": "Guinsoo's Rageblade",
+  "pick": 6.62,
+  "card_pick": 58.9,
+  "gap": 2.3,
+  "free_gap": 2.5,
+  "edge": {},
+  "holders": [
+   5,
+   334
+  ],
+  "diffs": [
+   "buy slot +1.67",
+   "gold lead k +0.87",
+   "ally magic -0.08"
+  ]
+ },
+ {
+  "champ": "rengar",
+  "item": "Youmuu's Ghostblade",
+  "card": "Infinity Edge",
+  "pick": 1.65,
+  "card_pick": 59.7,
+  "gap": 3.1,
+  "free_gap": 3.0,
+  "edge": {},
+  "holders": [
+   47,
+   136
+  ],
+  "diffs": [
+   "buy slot +0.97"
+  ]
+ },
+ {
+  "champ": "fiora",
+  "item": "Bloodthirster",
+  "card": "Spirit Visage",
+  "pick": 1.17,
+  "card_pick": 11.8,
+  "gap": 2.8,
+  "free_gap": 2.8,
+  "edge": {},
+  "holders": [
+   78,
+   390
+  ],
+  "diffs": [
+   "buy slot +0.47"
+  ]
+ },
+ {
+  "champ": "hecarim",
+  "item": "Sterak's Gage",
+  "card": "Spirit Visage",
+  "pick": 0.94,
+  "card_pick": 20.5,
+  "gap": 3.1,
+  "free_gap": 3.1,
+  "edge": {},
+  "holders": [
+   283,
+   390
+  ],
+  "diffs": [
+   "enemy magic -0.05",
+   "enemy marksmen +0.27"
+  ]
+ },
+ {
+  "champ": "quinn",
+  "item": "Phantom Dancer",
+  "card": "Rapid Firecannon",
+  "pick": 3.44,
+  "card_pick": 9.6,
+  "gap": 2.7,
+  "free_gap": 2.9,
+  "edge": {},
+  "holders": [
+   115,
+   225
+  ],
+  "diffs": []
+ },
+ {
+  "champ": "gnar",
+  "item": "Sterak's Gage",
+  "card": "Wit's End",
+  "pick": 12.97,
+  "card_pick": 23.8,
+  "gap": 1.7,
+  "free_gap": 1.6,
+  "edge": {},
+  "holders": [
+   283,
+   142
+  ],
+  "diffs": [
+   "buy slot +0.34",
+   "enemy magic -0.05"
+  ]
+ },
+ {
+  "champ": "taliyah",
+  "item": "Cosmic Drive",
+  "card": "Zhonya's Hourglass",
+  "pick": 0.8,
+  "card_pick": 13.7,
+  "gap": 1.8,
+  "free_gap": 2.2,
+  "edge": {},
+  "holders": [
+   101,
+   415
+  ],
+  "diffs": []
+ },
+ {
+  "champ": "akshan",
+  "item": "Endless Hunger",
+  "card": "Lord Dominik's Regards",
+  "pick": 3.28,
+  "card_pick": 59.0,
+  "gap": 3.1,
+  "free_gap": 2.5,
+  "edge": {},
+  "holders": [
+   51,
+   725
+  ],
+  "diffs": [
+   "buy slot +0.74"
+  ]
+ },
+ {
+  "champ": "warwick",
+  "item": "Overlord's Bloodmail",
+  "card": "Thornmail",
+  "pick": 6.41,
+  "card_pick": 13.6,
+  "gap": 3.1,
+  "free_gap": 3.5,
+  "edge": {},
+  "holders": [
+   258,
+   215
+  ],
+  "diffs": [
+   "buy slot -0.97",
+   "game min -1.51",
+   "enemy magic +0.04",
+   "enemy marksmen -0.18"
+  ]
+ },
+ {
+  "champ": "warwick",
+  "item": "Statikk Shiv",
+  "card": "Heartsteel",
+  "pick": 2.69,
+  "card_pick": 42.3,
+  "gap": 4.0,
+  "free_gap": 4.1,
+  "edge": {},
+  "holders": [
+   67,
+   579
+  ],
+  "diffs": [
+   "buy slot +0.64"
+  ]
+ },
+ {
+  "champ": "nunu",
+  "item": "Lich Bane",
+  "card": "Luden's Echo",
+  "pick": 0.82,
+  "card_pick": 46.4,
+  "gap": 2.8,
+  "free_gap": 2.9,
+  "edge": {},
+  "holders": [
+   11,
+   86
+  ],
+  "diffs": []
+ },
+ {
+  "champ": "nunu",
+  "item": "Cosmic Drive",
+  "card": "Rabadon's Deathcap",
+  "pick": 1.05,
+  "card_pick": 53.8,
+  "gap": 2.2,
+  "free_gap": 2.5,
+  "edge": {},
+  "holders": [
+   16,
+   160
+  ],
+  "diffs": [
+   "enemy tanks -0.58"
+  ]
+ },
+ {
+  "champ": "jhin",
+  "item": "Endless Hunger",
+  "card": "Lord Dominik's Regards",
+  "pick": 4.94,
+  "card_pick": 63.2,
+  "gap": 3.1,
+  "free_gap": 1.9,
+  "edge": {},
+  "holders": [
+   51,
+   725
+  ],
+  "diffs": [
+   "buy slot +0.74"
+  ]
+ },
+ {
+  "champ": "missfortune",
+  "item": "Cosmic Drive",
+  "card": "Void Staff",
+  "pick": 2.64,
+  "card_pick": 8.9,
+  "gap": 1.6,
+  "free_gap": 1.7,
+  "edge": {},
+  "holders": [
+   5,
+   54
+  ],
+  "diffs": [
+   "buy slot -2.03",
+   "ally magic -0.17"
+  ]
+ },
+ {
+  "champ": "ashe",
+  "item": "Jak'Sho, The Protean",
+  "card": "Horizon Focus",
+  "pick": 0.7,
+  "card_pick": 47.8,
+  "gap": 2.3,
+  "free_gap": 2.5,
+  "edge": {},
+  "holders": [
+   48,
+   33
+  ],
+  "diffs": []
+ },
+ {
+  "champ": "ashe",
+  "item": "Dusk and Dawn",
+  "card": "Imperial Mandate",
+  "pick": 0.66,
+  "card_pick": 66.7,
+  "gap": 1.6,
+  "free_gap": 1.5,
+  "edge": {},
+  "holders": [
+   137,
+   24
+  ],
+  "diffs": [
+   "enemy marksmen -0.51"
+  ]
+ },
+ {
+  "champ": "tryndamere",
+  "item": "Axiom Arc",
+  "card": "The Collector",
+  "pick": 4.35,
+  "card_pick": 21.2,
+  "gap": 3.3,
+  "free_gap": 3.6,
+  "edge": {},
+  "holders": [
+   152,
+   390
+  ],
+  "diffs": [
+   "buy slot +0.83"
+  ]
+ },
+ {
+  "champ": "lucian",
+  "item": "Phantom Dancer",
+  "card": "Infinity Edge",
+  "pick": 1.72,
+  "card_pick": 87.3,
+  "gap": 4.3,
+  "free_gap": 4.3,
+  "edge": {},
+  "holders": [
+   115,
+   1795
+  ],
+  "diffs": [
+   "buy slot +1.00"
+  ]
+ },
+ {
+  "champ": "zed",
+  "item": "Youmuu's Ghostblade",
+  "card": "Voltaic Cyclosword",
+  "pick": 2.03,
+  "card_pick": 50.0,
+  "gap": 2.4,
+  "free_gap": 3.1,
+  "edge": {},
+  "holders": [
+   47,
+   187
+  ],
+  "diffs": [
+   "buy slot +1.11"
+  ]
+ },
+ {
+  "champ": "kled",
+  "item": "Axiom Arc",
+  "card": "Black Cleaver",
+  "pick": 2.98,
+  "card_pick": 12.9,
+  "gap": 3.3,
+  "free_gap": 3.4,
+  "edge": {},
+  "holders": [
+   152,
+   192
+  ],
+  "diffs": [
+   "enemy marksmen +0.30",
+   "enemy tanks -0.33"
+  ]
+ },
+ {
+  "champ": "nami",
+  "item": "Echoes of Helia",
+  "card": "Moonstone Renewer",
+  "pick": 3.98,
+  "card_pick": 66.0,
+  "gap": 2.5,
+  "free_gap": 2.7,
+  "edge": {},
+  "holders": [
+   159,
+   560
+  ],
+  "diffs": [
+   "buy slot +1.52",
+   "game min +1.04"
+  ]
+ },
+ {
+  "champ": "azir",
+  "item": "Stormsurge",
+  "card": "Rylai's Crystal Scepter",
+  "pick": 0.79,
+  "card_pick": 25.3,
+  "gap": 4.8,
+  "free_gap": 4.3,
+  "edge": {},
+  "holders": [
+   493,
+   494
+  ],
+  "diffs": [
+   "buy slot +0.25"
+  ]
+ },
+ {
+  "champ": "singed",
+  "item": "Blackfire Torch",
+  "card": "Rod of Ages",
+  "pick": 5.9,
+  "card_pick": 57.0,
+  "gap": 1.9,
+  "free_gap": 1.8,
+  "edge": {},
+  "holders": [
+   22,
+   92
+  ],
+  "diffs": [
+   "buy slot +1.24"
+  ]
+ },
+ {
+  "champ": "twitch",
+  "item": "Experimental Hexplate",
+  "card": "Runaan's Hurricane",
+  "pick": 1.35,
+  "card_pick": 63.1,
+  "gap": 4.1,
+  "free_gap": 4.5,
+  "edge": {},
+  "holders": [
+   26,
+   621
+  ],
+  "diffs": [
+   "buy slot +1.30"
+  ]
+ },
+ {
+  "champ": "shaco",
+  "item": "Phantom Dancer",
+  "card": "The Collector",
+  "pick": 1.79,
+  "card_pick": 49.1,
+  "gap": 3.5,
+  "free_gap": 3.0,
+  "edge": {},
+  "holders": [
+   4,
+   255
+  ],
+  "diffs": [
+   "buy slot +3.00"
+  ]
+ },
+ {
+  "champ": "yuumi",
+  "item": "Echoes of Helia",
+  "card": "Mikael's Blessing",
+  "pick": 3.95,
+  "card_pick": 33.8,
+  "gap": 2.6,
+  "free_gap": 2.9,
+  "edge": {},
+  "holders": [
+   159,
+   77
+  ],
+  "diffs": []
+ },
+ {
+  "champ": "drmundo",
+  "item": "Protoplasm Harness",
+  "card": "Jak'Sho, The Protean",
+  "pick": 1.16,
+  "card_pick": 15.4,
+  "gap": 10.7,
+  "free_gap": 10.9,
+  "edge": {},
+  "holders": [
+   26,
+   279
+  ],
+  "diffs": [
+   "gold lead k +1.53"
+  ]
+ },
+ {
+  "champ": "gangplank",
+  "item": "Death's Dance",
+  "card": "Infinity Edge",
+  "pick": 3.37,
+  "card_pick": 66.1,
+  "gap": 1.9,
+  "free_gap": 1.8,
+  "edge": {},
+  "holders": [
+   785,
+   464
+  ],
+  "diffs": [
+   "buy slot +0.70",
+   "game min +1.22",
+   "enemy magic -0.02"
+  ]
+ },
+ {
+  "champ": "illaoi",
+  "item": "Sterak's Gage",
+  "card": "Jak'Sho, The Protean",
+  "pick": 9.44,
+  "card_pick": 10.8,
+  "gap": 2.6,
+  "free_gap": 3.0,
+  "edge": {},
+  "holders": [
+   283,
+   118
+  ],
+  "diffs": [
+   "buy slot -0.61"
+  ]
+ },
+ {
+  "champ": "trundle",
+  "item": "Mortal Reminder",
+  "card": "Spirit Visage",
+  "pick": 1.04,
+  "card_pick": 20.6,
+  "gap": 2.2,
+  "free_gap": 2.0,
+  "edge": {},
+  "holders": [
+   101,
+   390
+  ],
+  "diffs": [
+   "buy slot +0.45",
+   "enemy magic -0.05"
+  ]
+ },
+ {
+  "champ": "xayah",
+  "item": "Endless Hunger",
+  "card": "Bloodthirster",
+  "pick": 1.49,
+  "card_pick": 23.2,
+  "gap": 3.6,
+  "free_gap": 2.4,
+  "edge": {},
+  "holders": [
+   51,
+   705
+  ],
+  "diffs": []
+ },
+ {
+  "champ": "caitlyn",
+  "item": "Endless Hunger",
+  "card": "Rapid Firecannon",
+  "pick": 4.33,
+  "card_pick": 21.1,
+  "gap": 3.9,
+  "free_gap": 2.4,
+  "edge": {},
+  "holders": [
+   51,
+   225
+  ],
+  "diffs": [
+   "buy slot +0.99"
+  ]
+ },
+ {
+  "champ": "aphelios",
+  "item": "Phantom Dancer",
+  "card": "Runaan's Hurricane",
+  "pick": 4.37,
+  "card_pick": 44.6,
+  "gap": 1.5,
+  "free_gap": 1.5,
+  "edge": {},
+  "holders": [
+   115,
+   621
+  ],
+  "diffs": [
+   "buy slot +0.88",
+   "game min +1.06",
+   "enemy tanks -0.22"
+  ]
+ },
+ {
+  "champ": "blitzcrank",
+  "item": "Lich Bane",
+  "card": "Shadowflame",
+  "pick": 5.05,
+  "card_pick": 32.9,
+  "gap": 1.8,
+  "free_gap": 1.8,
+  "edge": {},
+  "holders": [
+   11,
+   151
+  ],
+  "diffs": []
+ },
+ {
+  "champ": "blitzcrank",
+  "item": "Cosmic Drive",
+  "card": "Void Staff",
+  "pick": 2.51,
+  "card_pick": 7.8,
+  "gap": 1.8,
+  "free_gap": 1.7,
+  "edge": {},
+  "holders": [
+   16,
+   64
+  ],
+  "diffs": [
+   "enemy tanks -0.77"
+  ]
+ },
+ {
+  "champ": "malphite",
+  "item": "Winter's Approach",
+  "card": "Void Staff",
+  "pick": 1.39,
+  "card_pick": 22.0,
+  "gap": 2.8,
+  "free_gap": 2.7,
+  "edge": {},
+  "holders": [
+   15,
+   64
+  ],
+  "diffs": [
+   "buy slot -0.97",
+   "game min -4.25"
+  ]
+ },
+ {
+  "champ": "pyke",
+  "item": "Profane Hydra",
+  "card": "Edge of Night",
+  "pick": 10.47,
+  "card_pick": 35.7,
+  "gap": 2.0,
+  "free_gap": 1.8,
+  "edge": {},
+  "holders": [
+   10,
+   42
+  ],
+  "diffs": []
+ },
+ {
+  "champ": "nocturne",
+  "item": "Fiendhunter Bolts",
+  "card": "The Collector",
+  "pick": 3.96,
+  "card_pick": 70.2,
+  "gap": 2.0,
+  "free_gap": 2.1,
+  "edge": {},
+  "holders": [
+   27,
+   390
+  ],
+  "diffs": [
+   "buy slot +1.15"
+  ]
+ },
+ {
+  "champ": "renekton",
+  "item": "Axiom Arc",
+  "card": "Sundered Sky",
+  "pick": 2.57,
+  "card_pick": 33.7,
+  "gap": 6.0,
+  "free_gap": 6.0,
+  "edge": {},
+  "holders": [
+   152,
+   615
+  ],
+  "diffs": [
+   "buy slot +0.88"
+  ]
+ },
+ {
+  "champ": "jarvaniv",
+  "item": "Youmuu's Ghostblade",
+  "card": "Infinity Edge",
+  "pick": 1.3,
+  "card_pick": 24.2,
+  "gap": 3.2,
+  "free_gap": 3.3,
+  "edge": {},
+  "holders": [
+   28,
+   464
+  ],
+  "diffs": []
+ },
+ {
+  "champ": "orianna",
+  "item": "Cryptbloom",
+  "card": "Zhonya's Hourglass",
+  "pick": 6.45,
+  "card_pick": 18.5,
+  "gap": 1.6,
+  "free_gap": 2.5,
+  "edge": {},
+  "holders": [
+   80,
+   415
+  ],
+  "diffs": [
+   "buy slot +0.82",
+   "ally magic +0.05"
+  ]
+ },
+ {
+  "champ": "orianna",
+  "item": "Rod of Ages",
+  "card": "Luden's Echo",
+  "pick": 2.93,
+  "card_pick": 54.5,
+  "gap": 1.7,
+  "free_gap": 1.6,
+  "edge": {},
+  "holders": [
+   405,
+   924
+  ],
+  "diffs": []
+ },
+ {
+  "champ": "nasus",
+  "item": "Death's Dance",
+  "card": "Jak'Sho, The Protean",
+  "pick": 10.41,
+  "card_pick": 8.9,
+  "gap": 4.5,
+  "free_gap": 5.6,
+  "edge": {},
+  "holders": [
+   785,
+   118
+  ],
+  "diffs": [
+   "buy slot -0.95",
+   "game min -1.31"
+  ]
+ },
+ {
+  "champ": "vladimir",
+  "item": "Stormsurge",
+  "card": "Spirit Visage",
+  "pick": 10.35,
+  "card_pick": 32.7,
+  "gap": 3.3,
+  "free_gap": 3.0,
+  "edge": {},
+  "holders": [
+   493,
+   106
+  ],
+  "diffs": [
+   "buy slot -0.46",
+   "game min -1.35"
+  ]
+ },
+ {
+  "champ": "ksante",
+  "item": "Spirit Visage",
+  "card": "Kaenic Rookern",
+  "pick": 16.63,
+  "card_pick": 25.0,
+  "gap": 1.9,
+  "free_gap": 2.2,
+  "edge": {},
+  "holders": [
+   331,
+   273
+  ],
+  "diffs": [
+   "game min -1.00",
+   "enemy magic -0.05"
+  ]
+ },
+ {
+  "champ": "fiddlesticks",
+  "item": "Stormsurge",
+  "card": "Zhonya's Hourglass",
+  "pick": 9.96,
+  "card_pick": 48.2,
+  "gap": 2.6,
+  "free_gap": 3.1,
+  "edge": {},
+  "holders": [
+   493,
+   415
+  ],
+  "diffs": [
+   "buy slot -0.49",
+   "game min -1.23"
+  ]
+ },
+ {
+  "champ": "malzahar",
+  "item": "Stormsurge",
+  "card": "Rabadon's Deathcap",
+  "pick": 0.75,
+  "card_pick": 33.3,
+  "gap": 1.9,
+  "free_gap": 1.8,
+  "edge": {},
+  "holders": [
+   493,
+   1554
+  ],
+  "diffs": [
+   "buy slot -0.43",
+   "game min -0.66"
+  ]
+ },
+ {
+  "champ": "smolder",
+  "item": "Edge of Night",
+  "card": "Rapid Firecannon",
+  "pick": 1.9,
+  "card_pick": 31.7,
+  "gap": 4.7,
+  "free_gap": 4.6,
+  "edge": {},
+  "holders": [
+   38,
+   225
+  ],
+  "diffs": [
+   "buy slot +1.34"
+  ]
+ },
+ {
+  "champ": "riven",
+  "item": "Voltaic Cyclosword",
+  "card": "Black Cleaver",
+  "pick": 2.2,
+  "card_pick": 16.1,
+  "gap": 3.7,
+  "free_gap": 3.1,
+  "edge": {},
+  "holders": [
+   89,
+   192
+  ],
+  "diffs": [
+   "enemy marksmen +0.33",
+   "enemy tanks -0.30"
+  ]
+ },
+ {
+  "champ": "kogmaw",
+  "item": "Phantom Dancer",
+  "card": "Kraken Slayer",
+  "pick": 1.24,
+  "card_pick": 15.3,
+  "gap": 1.7,
+  "free_gap": 1.8,
+  "edge": {},
+  "holders": [
+   115,
+   338
+  ],
+  "diffs": [
+   "buy slot +0.71"
+  ]
+ }
+]

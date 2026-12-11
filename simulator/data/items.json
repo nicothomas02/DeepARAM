@@ -1,6 +1,6 @@
 {
  "meta": {
-  "game_version": "16.23",
+  "game_version": "16.24",
   "notes": [
    "stats: the game's item bin on this patch (verified). effects: data/item_effects.json (passives; approx unless confidence says otherwise), with values the item bin holds (Mayhem's own override over base; regular ARAM's overrides don't apply) read from it."
   ]
@@ -741,7 +741,8 @@
     "timed_every": 8,
     "timed_max": 40,
     "timed_mana": 9,
-    "timed_from_minute": 0
+    "timed_from_minute": 0,
+    "timed_hasted": 1
    },
    "confidence": "approx",
    "destiny": {
@@ -1024,7 +1025,8 @@
     "lifeline_bonus_hp": 0.7,
     "lifeline_duration": 4.5,
     "lifeline_threshold": 0.3,
-    "shield_ranged": 0.6
+    "shield_ranged": 0.6,
+    "lifeline_cd": 60
    },
    "confidence": "approx",
    "destiny": {
@@ -1217,7 +1219,8 @@
     "lifeline_duration": 3,
     "lifeline_threshold": 0.3,
     "shield_ranged": 0.75,
-    "lifeline_omnivamp": 0.1
+    "lifeline_omnivamp": 0.1,
+    "lifeline_cd": 60
    },
    "confidence": "approx",
    "destiny": {
@@ -1769,7 +1772,8 @@
     "timed_every": 8,
     "timed_max": 24,
     "timed_mana": 15,
-    "timed_from_minute": 0
+    "timed_from_minute": 0,
+    "timed_hasted": 1
    },
    "confidence": "approx",
    "destiny": {
@@ -2113,13 +2117,14 @@
    "effects": {
     "heartsteel_flat": 70,
     "heartsteel_own_hp": 0.06,
-    "heartsteel_cd": 30
+    "heartsteel_cd": 30,
+    "heartsteel_stack_hp": 400
    },
    "confidence": "approx",
    "destiny": {
     "hp": 75.0
    },
-   "note": "extra HP stands in for stacks gained by the late game"
+   "note": "extra HP stands in for stacks gained by the late game (heartsteel_stack_hp names that share, so item haste can add to it)"
   },
   "warmogs": {
    "id": 3083,
@@ -2335,7 +2340,8 @@
    "effects": {
     "drain_bonus_hp": 0.03,
     "drain_cd": 4,
-    "drain_range": 650
+    "drain_range": 650,
+    "drain_heal": 2.5
    },
    "confidence": "approx",
    "destiny": {
@@ -2355,7 +2361,7 @@
    "stats": {
     "hp": 300,
     "armor": 50,
-    "ah": 15
+    "ah": 20
    },
    "effects": {
     "spellblade_base_ad": 1.5,
@@ -2630,7 +2636,8 @@
     "lifeline_flat_b18": 700,
     "lifeline_duration": 3,
     "lifeline_threshold": 0.3,
-    "shield_ranged": 0.8
+    "shield_ranged": 0.8,
+    "lifeline_cd": 60
    },
    "confidence": "approx",
    "destiny": {
@@ -2658,7 +2665,8 @@
    "effects": {
     "lifeline_flat": 300,
     "lifeline_duration": 5,
-    "lifeline_threshold": 0.3
+    "lifeline_threshold": 0.3,
+    "lifeline_cd": 60
    },
    "confidence": "approx",
    "destiny": {
@@ -2688,7 +2696,8 @@
     "timed_every": 8,
     "timed_max": 40,
     "timed_mana": 9,
-    "timed_from_minute": 0
+    "timed_from_minute": 0,
+    "timed_hasted": 1
    },
    "confidence": "approx",
    "destiny": {
@@ -3066,7 +3075,8 @@
     "timed_every": 8,
     "timed_max": 45,
     "timed_mana": 8,
-    "timed_from_minute": 0
+    "timed_from_minute": 0,
+    "timed_hasted": 1
    },
    "confidence": "approx",
    "destiny": {
@@ -3224,7 +3234,8 @@
     "lifeline_magic": 1,
     "lifeline_duration": 2.5,
     "lifeline_threshold": 0.3,
-    "shield_ranged": 0.75
+    "shield_ranged": 0.75,
+    "lifeline_cd": 75
    },
    "confidence": "approx",
    "groups": [
@@ -4072,9 +4083,9 @@
     "trig_on": 1,
     "trig_cd": 10,
     "trig_ad": 1.6,
-    "trig_own_hp": 0.06,
+    "trig_own_hp": 0.04,
     "trig_splash_ad": 1.6,
-    "trig_splash_own_hp": 0.1,
+    "trig_splash_own_hp": 0.07,
     "trig_radius": 450,
     "trig_type": 0,
     "trig_ranged": 0.5
@@ -4179,7 +4190,8 @@
     "awe_ap_bonus_mana": 0.02,
     "lifeline_max_mana": 0.18,
     "lifeline_duration": 3,
-    "lifeline_threshold": 0.3
+    "lifeline_threshold": 0.3,
+    "lifeline_cd": 75
    },
    "confidence": "approx",
    "destiny": {

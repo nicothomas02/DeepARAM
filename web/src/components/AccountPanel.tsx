@@ -178,7 +178,6 @@ export default function AccountPanel({ children }: { children?: React.ReactNode 
 function Perks() {
   const t = useT("account");
   const perks: [string, string, string][] = [
-    ["lab", t("Builds in The Kitchen"), t("Send builds from the Simulator. Approved ones show in The Kitchen with your display name.")],
     ["info", t("Settings on every device"), t("Your settings, like motion, sound and page detail, follow you to every browser you sign in on.")],
     ["gold", t("Your name and icon"), t("Pick a display name and a champion icon for your account.")],
   ];
@@ -483,7 +482,7 @@ function ProfileCard({ account, refresh }: { account: Account; refresh: () => Pr
           {t("Display name")}
           <input type="text" name="nickname" autoComplete="nickname" maxLength={24} value={name} onChange={(e) => setName(e.target.value)} />
         </label>
-        <p className="acct-hint">{t("Your name and icon show on your account page. Your name also appears on builds you share in The Kitchen.")}</p>
+        <p className="acct-hint">{t("Your name and icon show on your account page.")}</p>
         <details className="acct-icons">
           <summary>
             {icon ? (

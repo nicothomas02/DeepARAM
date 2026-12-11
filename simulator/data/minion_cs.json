@@ -1,0 +1,701 @@
+{
+ "_note": "Minions killed a minute (median over players, n >= 15) per champion in 1236 archived Mayhem games, built by tools/build_minion_cs.py from aggregates. Do not edit by hand.",
+ "games": 1236,
+ "all": {
+  "cs_pm": 1.908
+ },
+ "champions": {
+  "Aatrox": {
+   "n": 83,
+   "cs_pm": 1.308
+  },
+  "Ahri": {
+   "n": 121,
+   "cs_pm": 2.426
+  },
+  "Akali": {
+   "n": 66,
+   "cs_pm": 1.021
+  },
+  "Akshan": {
+   "n": 76,
+   "cs_pm": 2.915
+  },
+  "Alistar": {
+   "n": 65,
+   "cs_pm": 0.596
+  },
+  "Ambessa": {
+   "n": 26,
+   "cs_pm": 2.057
+  },
+  "Amumu": {
+   "n": 59,
+   "cs_pm": 1.155
+  },
+  "Anivia": {
+   "n": 38,
+   "cs_pm": 2.29
+  },
+  "Annie": {
+   "n": 53,
+   "cs_pm": 1.376
+  },
+  "Aphelios": {
+   "n": 53,
+   "cs_pm": 3.858
+  },
+  "Ashe": {
+   "n": 148,
+   "cs_pm": 2.724
+  },
+  "AurelionSol": {
+   "n": 115,
+   "cs_pm": 3.1
+  },
+  "Aurora": {
+   "n": 124,
+   "cs_pm": 1.665
+  },
+  "Azir": {
+   "n": 44,
+   "cs_pm": 2.817
+  },
+  "Bard": {
+   "n": 46,
+   "cs_pm": 1.349
+  },
+  "Belveth": {
+   "n": 51,
+   "cs_pm": 2.189
+  },
+  "Blitzcrank": {
+   "n": 106,
+   "cs_pm": 0.65
+  },
+  "Brand": {
+   "n": 115,
+   "cs_pm": 2.197
+  },
+  "Braum": {
+   "n": 39,
+   "cs_pm": 0.479
+  },
+  "Briar": {
+   "n": 70,
+   "cs_pm": 1.809
+  },
+  "Caitlyn": {
+   "n": 122,
+   "cs_pm": 3.381
+  },
+  "Camille": {
+   "n": 34,
+   "cs_pm": 1.464
+  },
+  "Cassiopeia": {
+   "n": 41,
+   "cs_pm": 2.173
+  },
+  "Chogath": {
+   "n": 88,
+   "cs_pm": 1.238
+  },
+  "Corki": {
+   "n": 61,
+   "cs_pm": 3.362
+  },
+  "Darius": {
+   "n": 70,
+   "cs_pm": 1.85
+  },
+  "Diana": {
+   "n": 45,
+   "cs_pm": 1.474
+  },
+  "DrMundo": {
+   "n": 90,
+   "cs_pm": 1.818
+  },
+  "Draven": {
+   "n": 69,
+   "cs_pm": 2.885
+  },
+  "Ekko": {
+   "n": 80,
+   "cs_pm": 1.584
+  },
+  "Elise": {
+   "n": 54,
+   "cs_pm": 1.32
+  },
+  "Evelynn": {
+   "n": 40,
+   "cs_pm": 0.851
+  },
+  "Ezreal": {
+   "n": 127,
+   "cs_pm": 3.044
+  },
+  "Fiddlesticks": {
+   "n": 50,
+   "cs_pm": 1.723
+  },
+  "Fiora": {
+   "n": 41,
+   "cs_pm": 1.902
+  },
+  "Fizz": {
+   "n": 73,
+   "cs_pm": 1.393
+  },
+  "Galio": {
+   "n": 92,
+   "cs_pm": 1.415
+  },
+  "Gangplank": {
+   "n": 87,
+   "cs_pm": 2.657
+  },
+  "Garen": {
+   "n": 70,
+   "cs_pm": 1.663
+  },
+  "Gnar": {
+   "n": 52,
+   "cs_pm": 1.685
+  },
+  "Gragas": {
+   "n": 60,
+   "cs_pm": 1.164
+  },
+  "Graves": {
+   "n": 77,
+   "cs_pm": 3.13
+  },
+  "Gwen": {
+   "n": 89,
+   "cs_pm": 2.075
+  },
+  "Hecarim": {
+   "n": 68,
+   "cs_pm": 2.29
+  },
+  "Heimerdinger": {
+   "n": 62,
+   "cs_pm": 2.383
+  },
+  "Hwei": {
+   "n": 56,
+   "cs_pm": 2.227
+  },
+  "Illaoi": {
+   "n": 39,
+   "cs_pm": 2.282
+  },
+  "Irelia": {
+   "n": 72,
+   "cs_pm": 3.729
+  },
+  "Ivern": {
+   "n": 27,
+   "cs_pm": 0.611
+  },
+  "Janna": {
+   "n": 71,
+   "cs_pm": 0.69
+  },
+  "JarvanIV": {
+   "n": 75,
+   "cs_pm": 1.186
+  },
+  "Jax": {
+   "n": 50,
+   "cs_pm": 1.403
+  },
+  "Jayce": {
+   "n": 114,
+   "cs_pm": 1.944
+  },
+  "Jhin": {
+   "n": 140,
+   "cs_pm": 3.09
+  },
+  "Jinx": {
+   "n": 117,
+   "cs_pm": 3.988
+  },
+  "KSante": {
+   "n": 28,
+   "cs_pm": 1.657
+  },
+  "Kaisa": {
+   "n": 137,
+   "cs_pm": 2.713
+  },
+  "Kalista": {
+   "n": 55,
+   "cs_pm": 3.997
+  },
+  "Karma": {
+   "n": 82,
+   "cs_pm": 0.85
+  },
+  "Karthus": {
+   "n": 98,
+   "cs_pm": 2.74
+  },
+  "Kassadin": {
+   "n": 45,
+   "cs_pm": 1.747
+  },
+  "Katarina": {
+   "n": 120,
+   "cs_pm": 1.541
+  },
+  "Kayle": {
+   "n": 80,
+   "cs_pm": 3.354
+  },
+  "Kayn": {
+   "n": 53,
+   "cs_pm": 1.563
+  },
+  "Kennen": {
+   "n": 34,
+   "cs_pm": 1.426
+  },
+  "Khazix": {
+   "n": 60,
+   "cs_pm": 1.37
+  },
+  "Kindred": {
+   "n": 53,
+   "cs_pm": 3.097
+  },
+  "Kled": {
+   "n": 19,
+   "cs_pm": 1.772
+  },
+  "KogMaw": {
+   "n": 64,
+   "cs_pm": 2.613
+  },
+  "Leblanc": {
+   "n": 53,
+   "cs_pm": 1.182
+  },
+  "LeeSin": {
+   "n": 79,
+   "cs_pm": 1.245
+  },
+  "Leona": {
+   "n": 71,
+   "cs_pm": 0.751
+  },
+  "Lillia": {
+   "n": 107,
+   "cs_pm": 1.925
+  },
+  "Lissandra": {
+   "n": 51,
+   "cs_pm": 2.966
+  },
+  "Locke": {
+   "n": 66,
+   "cs_pm": 1.349
+  },
+  "Lucian": {
+   "n": 114,
+   "cs_pm": 3.355
+  },
+  "Lulu": {
+   "n": 54,
+   "cs_pm": 0.53
+  },
+  "Lux": {
+   "n": 104,
+   "cs_pm": 1.534
+  },
+  "Malphite": {
+   "n": 127,
+   "cs_pm": 1.287
+  },
+  "Malzahar": {
+   "n": 78,
+   "cs_pm": 4.593
+  },
+  "Maokai": {
+   "n": 74,
+   "cs_pm": 0.998
+  },
+  "MasterYi": {
+   "n": 49,
+   "cs_pm": 1.592
+  },
+  "Mel": {
+   "n": 104,
+   "cs_pm": 2.842
+  },
+  "Milio": {
+   "n": 59,
+   "cs_pm": 0.646
+  },
+  "MissFortune": {
+   "n": 125,
+   "cs_pm": 2.846
+  },
+  "MonkeyKing": {
+   "n": 54,
+   "cs_pm": 1.866
+  },
+  "Mordekaiser": {
+   "n": 61,
+   "cs_pm": 1.499
+  },
+  "Morgana": {
+   "n": 122,
+   "cs_pm": 1.681
+  },
+  "Naafiri": {
+   "n": 35,
+   "cs_pm": 2.521
+  },
+  "Nami": {
+   "n": 112,
+   "cs_pm": 0.458
+  },
+  "Nasus": {
+   "n": 60,
+   "cs_pm": 2.999
+  },
+  "Nautilus": {
+   "n": 91,
+   "cs_pm": 0.971
+  },
+  "Neeko": {
+   "n": 54,
+   "cs_pm": 1.65
+  },
+  "Nidalee": {
+   "n": 81,
+   "cs_pm": 1.174
+  },
+  "Nilah": {
+   "n": 27,
+   "cs_pm": 3.321
+  },
+  "Nocturne": {
+   "n": 35,
+   "cs_pm": 1.685
+  },
+  "Nunu": {
+   "n": 50,
+   "cs_pm": 1.81
+  },
+  "Olaf": {
+   "n": 24,
+   "cs_pm": 2.209
+  },
+  "Orianna": {
+   "n": 87,
+   "cs_pm": 1.97
+  },
+  "Ornn": {
+   "n": 36,
+   "cs_pm": 0.977
+  },
+  "Pantheon": {
+   "n": 62,
+   "cs_pm": 1.059
+  },
+  "Poppy": {
+   "n": 52,
+   "cs_pm": 0.986
+  },
+  "Pyke": {
+   "n": 93,
+   "cs_pm": 0.581
+  },
+  "Qiyana": {
+   "n": 96,
+   "cs_pm": 1.454
+  },
+  "Quinn": {
+   "n": 33,
+   "cs_pm": 2.073
+  },
+  "Rakan": {
+   "n": 32,
+   "cs_pm": 0.675
+  },
+  "Rammus": {
+   "n": 32,
+   "cs_pm": 0.94
+  },
+  "RekSai": {
+   "n": 22,
+   "cs_pm": 0.754
+  },
+  "Rell": {
+   "n": 58,
+   "cs_pm": 0.576
+  },
+  "Renata": {
+   "n": 53,
+   "cs_pm": 0.786
+  },
+  "Renekton": {
+   "n": 46,
+   "cs_pm": 2.063
+  },
+  "Rengar": {
+   "n": 79,
+   "cs_pm": 1.406
+  },
+  "Riven": {
+   "n": 59,
+   "cs_pm": 1.642
+  },
+  "Rumble": {
+   "n": 50,
+   "cs_pm": 1.84
+  },
+  "Ryze": {
+   "n": 75,
+   "cs_pm": 3.24
+  },
+  "Samira": {
+   "n": 66,
+   "cs_pm": 3.174
+  },
+  "Sejuani": {
+   "n": 26,
+   "cs_pm": 1.698
+  },
+  "Senna": {
+   "n": 143,
+   "cs_pm": 1.871
+  },
+  "Seraphine": {
+   "n": 91,
+   "cs_pm": 1.634
+  },
+  "Sett": {
+   "n": 105,
+   "cs_pm": 1.599
+  },
+  "Shaco": {
+   "n": 134,
+   "cs_pm": 1.073
+  },
+  "Shen": {
+   "n": 83,
+   "cs_pm": 0.985
+  },
+  "Shyvana": {
+   "n": 65,
+   "cs_pm": 2.118
+  },
+  "Singed": {
+   "n": 104,
+   "cs_pm": 2.479
+  },
+  "Sion": {
+   "n": 82,
+   "cs_pm": 1.848
+  },
+  "Sivir": {
+   "n": 101,
+   "cs_pm": 4.221
+  },
+  "Skarner": {
+   "n": 27,
+   "cs_pm": 1.598
+  },
+  "Smolder": {
+   "n": 110,
+   "cs_pm": 4.115
+  },
+  "Sona": {
+   "n": 84,
+   "cs_pm": 0.516
+  },
+  "Soraka": {
+   "n": 89,
+   "cs_pm": 0.325
+  },
+  "Swain": {
+   "n": 92,
+   "cs_pm": 1.734
+  },
+  "Sylas": {
+   "n": 85,
+   "cs_pm": 1.39
+  },
+  "Syndra": {
+   "n": 106,
+   "cs_pm": 2.339
+  },
+  "TahmKench": {
+   "n": 97,
+   "cs_pm": 1.017
+  },
+  "Taliyah": {
+   "n": 49,
+   "cs_pm": 2.385
+  },
+  "Talon": {
+   "n": 40,
+   "cs_pm": 2.149
+  },
+  "Taric": {
+   "n": 26,
+   "cs_pm": 1.018
+  },
+  "Teemo": {
+   "n": 82,
+   "cs_pm": 2.081
+  },
+  "Thresh": {
+   "n": 110,
+   "cs_pm": 0.948
+  },
+  "Tristana": {
+   "n": 89,
+   "cs_pm": 3.369
+  },
+  "Trundle": {
+   "n": 69,
+   "cs_pm": 1.218
+  },
+  "Tryndamere": {
+   "n": 38,
+   "cs_pm": 2.486
+  },
+  "TwistedFate": {
+   "n": 98,
+   "cs_pm": 2.8
+  },
+  "Twitch": {
+   "n": 95,
+   "cs_pm": 2.398
+  },
+  "Udyr": {
+   "n": 49,
+   "cs_pm": 1.716
+  },
+  "Urgot": {
+   "n": 31,
+   "cs_pm": 2.447
+  },
+  "Varus": {
+   "n": 106,
+   "cs_pm": 3.035
+  },
+  "Vayne": {
+   "n": 108,
+   "cs_pm": 2.89
+  },
+  "Veigar": {
+   "n": 74,
+   "cs_pm": 2.564
+  },
+  "Velkoz": {
+   "n": 68,
+   "cs_pm": 2.225
+  },
+  "Vex": {
+   "n": 40,
+   "cs_pm": 1.81
+  },
+  "Vi": {
+   "n": 34,
+   "cs_pm": 1.044
+  },
+  "Viego": {
+   "n": 56,
+   "cs_pm": 1.439
+  },
+  "Viktor": {
+   "n": 54,
+   "cs_pm": 2.657
+  },
+  "Vladimir": {
+   "n": 65,
+   "cs_pm": 2.127
+  },
+  "Volibear": {
+   "n": 62,
+   "cs_pm": 2.442
+  },
+  "Warwick": {
+   "n": 33,
+   "cs_pm": 1.497
+  },
+  "Xayah": {
+   "n": 97,
+   "cs_pm": 3.914
+  },
+  "Xerath": {
+   "n": 79,
+   "cs_pm": 1.567
+  },
+  "XinZhao": {
+   "n": 57,
+   "cs_pm": 1.925
+  },
+  "Yasuo": {
+   "n": 83,
+   "cs_pm": 3.113
+  },
+  "Yone": {
+   "n": 64,
+   "cs_pm": 2.714
+  },
+  "Yorick": {
+   "n": 24,
+   "cs_pm": 2.851
+  },
+  "Yunara": {
+   "n": 142,
+   "cs_pm": 4.329
+  },
+  "Yuumi": {
+   "n": 78,
+   "cs_pm": 0.149
+  },
+  "Zaahen": {
+   "n": 52,
+   "cs_pm": 1.973
+  },
+  "Zac": {
+   "n": 52,
+   "cs_pm": 0.846
+  },
+  "Zed": {
+   "n": 80,
+   "cs_pm": 1.702
+  },
+  "Zeri": {
+   "n": 97,
+   "cs_pm": 4.286
+  },
+  "Ziggs": {
+   "n": 73,
+   "cs_pm": 2.175
+  },
+  "Zilean": {
+   "n": 57,
+   "cs_pm": 1.929
+  },
+  "Zoe": {
+   "n": 70,
+   "cs_pm": 1.619
+  },
+  "Zyra": {
+   "n": 74,
+   "cs_pm": 2.352
+  }
+ }
+}

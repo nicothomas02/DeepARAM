@@ -66,8 +66,13 @@ import {
   Row,
   signed,
   SkillCells,
+  SlotChip,
   tone,
 } from "@/components/champion/Ranked";
+import SlotPicker from "@/components/champion/SlotPicker";
+import { slotOptions } from "@/lib/slot-options";
+import type { SlotCounts } from "@/lib/card-score";
+import { readRepoJson } from "@/lib/repo-data";
 import ShowMore from "@/components/champion/ShowMore";
 import { LazyItems, LazyMates } from "@/components/champion/LazyLists";
 import { MATES_FIRST } from "@/lib/champion-lists";
@@ -87,7 +92,7 @@ import {
   fillSpells,
   type SpellRow,
 } from "@/lib/fill";
-import { itemRecipe, itemTier, rewardItems } from "@/lib/items";
+import { itemClasses, itemRecipe, itemTier, rewardItems } from "@/lib/items";
 import { championAugmentStages, championEstimates } from "@/lib/estimates";
 import { augmentTiers } from "@/lib/augment-tiers";
 import { augmentScores, byScore, offeredAlone, rankedAugments } from "@/lib/champion-augments";
@@ -375,6 +380,9 @@ export default async function ChampionPage({
   if (!c || !p) notFound();
   const all = champList();
   const info = p.itemInfo;
+  // Purchase order per legendary slot (data/estimates/item_slots.json), for the Full build's slot picker.
+  const slotCounts = readRepoJson<{ champions: Record<string, SlotCounts> }>("data/estimates/item_slots.json")?.champions[String((championIds as Record<string, number>)[alias] ?? -1)];
+  const slotRows = new Map(p.items.map((r) => [r.items[0], r] as const));
   // An item's icon alone, for the icon-only tiles (the situational grid); the tile's tip names it.
   const itemImg = (id: number) => (info[id]?.icon ? <img className="cp-icon" src={info[id].icon} alt="" width={36} height={36} loading="lazy" /> : null);
   // Why players buy a situational item (lib/item-drivers.ts, Nico 2026-12-06): the held augments (from this
@@ -504,6 +512,31 @@ export default async function ChampionPage({
           pathList
         )}
         </div>
+        {/* Items by buying slot (Nico 2026-12-11): All is the path above; a slot lists what players buy there, by
+            DeepScore or by how many buy it there (lib/slot-options.ts). */}
+        <SlotPicker
+          slots={slotOptions(
+            [...new Set([...(lead !== undefined ? [lead] : []), ...cardBuyOrder(buildOrder(core), (i) => i === core.boots), ...(core.full ?? []).map((r) => r.items[0])])].filter((i) => i !== core.boots && itemTier(i) !== "boots"),
+            p.items,
+            slotCounts,
+            itemClasses,
+          ).map((v) => {
+            const list = (l: typeof v.deep) => (
+              <ol className="cp-slot-opts">
+                {l.map((o) => {
+                  const r = slotRows.get(o.id) ?? { items: [o.id], winRate: NaN, pickRate: NaN, lift: 0 };
+                  return <SlotChip key={o.id} r={r} info={info} inBuild={o.inPath} />;
+                })}
+              </ol>
+            );
+            return {
+              slot: v.slot,
+              deep: list(v.deep),
+              popular: list(v.popular),
+              mark: v.thin ? <Mark kind="estimated" parts={[{ t: "Estimated", ns: "common" }, { t: "Few games: the buying order comes from {n} buys of this slot.", v: { n: v.buys } }]} /> : undefined,
+            };
+          })}
+        />
         <BuildWhy
           why={buildWhy(c.alias, cardBuyOrder([...buildOrder(core), ...(core.full ?? []).map((r) => r.items[0])], (i) => i === core.boots).filter((i) => i !== core.boots))}
           champion={c.name}
@@ -906,6 +939,8 @@ export default async function ChampionPage({
   const mainScore = champScore(rec?.style ?? p.builds.find((b) => b.main)?.style ?? p.popularStyle);
   const popularOf = (x: ItemRow) => (rec && p.popular && x === p.core[0] ? p.popular : x);
   const multi = p.builds.length > 1;
+  // Two cores that buy the same items in the same order (the DeepBuild | Popular toggle shows only where they differ).
+  const samePath = (a: ItemRow, b: ItemRow) => pathOf(a).map((x) => x.id).join() === pathOf(b).map((x) => x.id).join();
   // A path of item ids laid onto its core row: lib/style-path.ts swapPath.
   type PathPlan = { core: ItemRow; situ: typeof p.situational; rush: number[]; swaps: typeof p.augmentSwaps; start: ItemRow | null; tab: number | null; sim?: number; projected?: boolean };
   // `main`: the tab the card opens on (Recommended's, else the first); `rec`: it holds the Recommended path.
@@ -978,8 +1013,10 @@ export default async function ChampionPage({
           main: home,
           rec: isMain,
           deep,
-          // one build per tab (Nico 2026-12-06): its DeepBuild only, no Popular or Projected alternative
-          popular: null,
+          // DeepBuild | Popular (Nico 2026-12-11: "toggle between recommended and popular for each build tab"): where the
+          // tab's DeepBuild isn't what players build (the Recommended path, or the simulator's where real games agree),
+          // Popular shows the players' own path. Where both are the same path there's nothing to switch.
+          popular: (isMain || ship) && !samePath(deep.core, plain.core) ? plain : null,
           build: b,
           unlocks: b.niche ? unlocksFor(c.alias, b.style, b.triggers ?? []) : undefined,
           // "!" on a tab whose style relies on certain augments (Nico 2026-12-07; lib/tab-augments.ts)
@@ -999,7 +1036,7 @@ export default async function ChampionPage({
             deep: rec
               ? { core: rec.core, situ: rec.situational, rush: rec.rush, swaps: rec.augmentSwaps, start: rec.start ?? bestStart, tab: null }
               : { core: popularOf(bestCore), situ: p.situational, rush: p.rush, swaps: p.augmentSwaps, start: bestStart, tab: null },
-            popular: null,
+            popular: rec && !samePath(rec.core, popularOf(bestCore)) ? { core: popularOf(bestCore), situ: p.situational, rush: p.rush, swaps: p.augmentSwaps, start: bestStart, tab: null } : null,
             build: null,
           },
         ]
@@ -1157,6 +1194,8 @@ export default async function ChampionPage({
     marks: s.marks,
     needs: s.needs ?? undefined,
     panel: cardTiles(s.skill, planOf(s, s.deep), { ownSkill: s.ownSkill }),
+    // ?build=popular (the old Most popular tab) opens the card's own tab on Popular
+    popular: s.popular ? { key: s.main ? "popular" : undefined, panel: cardTiles(s.skill, planOf(s, s.popular), { ownSkill: s.ownSkill }) } : undefined,
   }));
   for (const f of funTabs)
     buildTabs.push({

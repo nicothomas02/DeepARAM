@@ -368,7 +368,8 @@ def test_zeri_attack_speed_cap_turns_into_ad(run_sim, tmp_path):
     import statistics
     assert KIT["Zeri"]["effects"]["own_as_cap"] == 1.5 and KIT["Zeri"]["effects"]["excess_as_ad"] == 0.6
     trace = tmp_path / "zeri.json"
-    run_sim("mayhem_sim", ["--champ", "Zeri", "--items", "berserkers,runaans,botrk,yuntal", "--set", "team_size=1,level=18",
+    run_sim("mayhem_sim", ["--champ", "Zeri", "--items", "berserkers,runaans,botrk,yuntal", "--set",
+                           "team_size=1,level=18,enemy_damage_scale=0",  # she keeps attacking whichever enemy the seed draws
                            "--trials", "1", "--seed", "2", "--trace", trace], check=True)
     attacks = [e["t"] for e in json.loads(trace.read_text())["events"] if e["k"] == "attack"]
     gaps = [y - x for x, y in zip(attacks, attacks[1:])]

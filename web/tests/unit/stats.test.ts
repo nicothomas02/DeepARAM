@@ -89,15 +89,23 @@ describe("estimated games behind the stats", () => {
     // On a new patch's first days the AramHex rows carry over from its latest patch (data/aramhex/merge.py
     // carry_patch; Nico 2026-12-10), so their games are bounded by the champion's games on that patch.
     const cid = (championIds as Record<string, number>)[live[0].name];
-    const raw = readRepoJson<{ aramhex_patch?: string }>(`data/cn/builds/${cid}.json`);
+    const raw = readRepoJson<{ aramhex_patch?: string; core_patch?: string; items_patch?: string }>(`data/cn/builds/${cid}.json`);
+    const heroGames = (patch: string) => readRepoJson<Record<string, [number, number]>>(`data/aramhex/patches/${patch}/heroes.json`)![String(cid)][0];
     const carried = raw?.aramhex_patch && raw.aramhex_patch !== livePatch() ? raw.aramhex_patch : null;
-    const sample = carried ? readRepoJson<Record<string, [number, number]>>(`data/aramhex/patches/${carried}/heroes.json`)![String(cid)][0] : live[0].sample!;
+    const sample = carried ? heroGames(carried) : live[0].sample!;
+    // A table AramHex itself carried over from an earlier patch (16.24 seq 26: 16.23's items, boots and cores) keeps
+    // that patch's own counts and pick rates (merge.py core_patch, items_patch), so its rows are bounded by the
+    // champion's games on that patch, not one day of the live one.
+    const coreSample = raw?.core_patch ? heroGames(raw.core_patch) : sample;
+    const itemSample = raw?.items_patch ? heroGames(raw.items_patch) : sample;
     // Real games where the data has them (AramHex: item shares use the games without item augments, so at most the
     // champion's games x pick rate), else the champion's games x pick rate.
-    for (const r of rows) {
-      expect(r.games!).toBeGreaterThan(0);
-      // pick rates are stored to four decimals, so a row with ~100 games can read 0
-      expect(r.games!).toBeLessThanOrEqual(sample * (r.pickRate + 0.00005) * 1.05);
+    for (const [list, n] of [[p.core, coreSample], [p.items, itemSample]] as const) {
+      for (const r of list) {
+        expect(r.games!).toBeGreaterThan(0);
+        // pick rates are stored to four decimals, so a row with ~100 games can read 0
+        expect(r.games!).toBeLessThanOrEqual(n * (r.pickRate + 0.00005) * 1.05);
+      }
     }
     const pairs = duoRows();
     expect(pairs.every((d) => typeof d.games === "number" && d.games > 0)).toBe(true);

@@ -65,8 +65,8 @@ MOUNTAIN_SOUL = {"start_shield_flat": 180, "start_shield_bonus_ad": 0.16, "start
 PER_SPELL = "(SpellIDCD read as per ability: the wiki says per cast instance, past games fit per ability better)"
 
 SPEC = {
-    1001: {"note": "Juggernauting stacks from dealing and from receiving champion damage (client text), Stacks_Max (7) "
-                   "per level up to MaxLevel (2): Adaptive Force builds up during the fight, one level's share per "
+    1001: {"note": "Juggernauting stacks from dealing and from receiving champion damage (client text), Stacks_Max "
+                   "per level (7 until 26.23, 8 from 26.24) up to MaxLevel (2): Adaptive Force builds up during the fight, one level's share per "
                    "stack; its Armor and Magic Resist at the full 2 levels",
            "effects": {"stack_on": HIT, "stack_also_taken": 1, "stack_max": dv("Stacks_Max", times="MaxLevel"),
                        "stack_duration": dv("Stack_Duration"), "stack_af": lvl("Calc_AF", per="Stacks_Max")},

@@ -393,7 +393,14 @@ std::string summaryJson(const Summary& s) {
     std::snprintf(buf, sizeof buf, "}, \"share_by_type\": {\"physical\": %.4f, \"magic\": %.4f, \"true\": %.4f",
                   s.shareByType[0], s.shareByType[1], s.shareByType[2]);
     out += buf;
-    return out + "}}";
+    out += "}";
+    // Minion waves (team5_minions): only when there were minions, so outputs without them stay the same.
+    if (s.minionDamage > 0 || s.minionKills > 0 || s.minionBlocks > 0) {
+        std::snprintf(buf, sizeof buf, ", \"minions\": {\"damage\": %.0f, \"kills\": %.3f, \"healed\": %.0f, \"blocked\": %.3f}",
+                      s.minionDamage, s.minionKills, s.minionHealed, s.minionBlocks);
+        out += buf;
+    }
+    return out + "}";
 }
 
 void printKit(const ChampionKit& c) {
@@ -618,11 +625,13 @@ int mayhem::cliMain(int argc, char** argv) {
             {"random_respawn", sc.randomRespawn ? 1.0 : 0.0}, {"fight_cap", sc.fightCap}, {"tick_hz", sc.tickHz},
             {"team_size", sc.teamSizeRule > 0 ? sc.teamSizeRule : 5},
             {"enemy_damage_scale", 1}, {"cc_scale", 1}, {"cc_min", sc.ccMin}, {"cc_max", sc.ccMax},
-            {"start_distance", sc.startDistance}, {"enemy_spread", sc.enemySpread}, {"r_ready_chance", sc.rReadyChance}, {"ready_from_cooldown", sc.readyFromCooldown}, {"r_ready_from_cooldown", sc.rReadyFromCooldown}, {"ally_damage", sc.allyDamage}, {"mark", sc.mark},
+            {"start_distance", sc.startDistance}, {"enemy_spread", sc.enemySpread}, {"r_ready_chance", sc.rReadyChance}, {"ready_from_cooldown", sc.readyFromCooldown}, {"r_ready_from_cooldown", sc.rReadyFromCooldown}, {"lifeline_ready_from_cooldown", sc.lifelineReadyFromCooldown}, {"ally_damage", sc.allyDamage}, {"mark", sc.mark},
             {"retarget_delay", sc.retargetDelay}, {"bonus_ad", 0}, {"bonus_ap", 0}, {"bonus_as", 0}, {"bonus_ah", 0}, {"bonus_onhit", 0}, {"enemy_items", -1}, {"start_mana", 1}, {"fixed_target", 0}, {"target_hp", dummy[0]},
             {"target_armor", dummy[1]}, {"target_mr", dummy[2]}, {"dummy_hp", 1.0}, {"dodge_chance", r.dodgeChance},
             {"reaction_time", r.reactionTime}, {"aim_lead", r.aimLead}, {"combo_order", r.comboOrder},
             {"stasis_hp", r.stasisHp}, {"stasis_react", r.stasisReact},
+            {"team5_minions", r.team5Minions}, {"minion_fill_lo", r.minionFillLo}, {"minion_attack_gap", r.minionAttackGap},
+            {"minion_hop_in_reach", r.minionHopInReach}, {"stacks_from_cs", r.stacksFromCs}, {"poke_mean", r.soloPokeMean}, {"aim_most", r.aimMost},
             {"realistic", r.realistic}};
         simio::printf("],\n \"settings\": [");
         bool first = true;
@@ -789,6 +798,10 @@ int mayhem::cliMain(int argc, char** argv) {
                             simio::printf("  %-14s %6.0f DPS %5.1f%% of the team's damage, standing %4.1f s, survives %3.0f%%  %s\n",
                                         m.kit->id.c_str(), m.summary.meanDps, m.share * 100, m.teamTimeAlive,
                                         m.teamSurvival * 100, buildNames(lib, m.build).c_str());
+                        for (const auto& m : s ? tr.foes : tr.members)  // minion waves (team5_minions), per fight
+                            if (m.summary.minionDamage > 0 || m.summary.minionBlocks > 0)
+                                simio::printf("  %-14s minions: %5.0f damage, %4.2f kills, %4.0f healed, %4.2f skillshots blocked\n", m.kit->id.c_str(),
+                                            m.summary.minionDamage, m.summary.minionKills, m.summary.minionHealed, m.summary.minionBlocks);
                     }
                     simio::printf("\nA typical fight:");
                     for (const auto& e : tr.timeline)

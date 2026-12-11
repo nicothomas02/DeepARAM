@@ -162,7 +162,9 @@ def mana_charge():
     """Mana Charge as timed stacks (Tear items): one champion charge (the wiki: twice ManaPerCharge on champions) every
     ManaChargeAmmoCD seconds, up to MaxMana bonus mana."""
     def per(vals): return None if "ManaPerCharge" not in vals else vals["ManaPerCharge"] * 2
-    return {"timed_every": dv("ManaChargeAmmoCD"), "timed_mana": lambda v, c: per(v),
+    # timed_hasted: ManaChargeAmmoCD is an item cooldown, so item haste shortens it (the wiki's item haste table).
+    return {"timed_every": dv("ManaChargeAmmoCD"), "timed_hasted": lambda v, c: 1 if "ManaChargeAmmoCD" in v else None,
+            "timed_mana": lambda v, c: per(v),
             "timed_max": lambda v, c: None if per(v) is None or "MaxMana" not in v else -(-v["MaxMana"] // per(v))}
 
 
@@ -261,7 +263,7 @@ BIN_EFFECTS = {
                "stack_duration": dv("BuffDurationMelee"), "stack_duration~ranged": dv("BuffDurationRange")},
     "archangels": {"awe_ap_bonus_mana": dv("APFromMana"), **mana_charge()},
     "seraphs": {"awe_ap_bonus_mana": dv("APFromMana"), "lifeline_max_mana": calc_stat_coef("ShieldValue"),
-                "lifeline_duration": dv("ShieldDuration"), "lifeline_threshold": dv("HealthThreshold")},
+                "lifeline_duration": dv("ShieldDuration"), "lifeline_threshold": dv("HealthThreshold"), "lifeline_cd": dv("LifelineCooldown")},
     "manamune": {"awe_ad_max_mana": calc_stat_coef("BonusADFromMana"), **mana_charge()},
     "muramana": {"awe_ad_max_mana": calc_stat_coef("BonusADFromMana"), "onhit_phys_max_mana": calc_stat_coef("OnHitDamage"),
                  "trig_max_mana": calc_stat_coef("MeleeItemCalcValue"), "trig_max_mana~ranged": calc_stat_coef("RangedItemCalcValue")},
@@ -272,7 +274,7 @@ BIN_EFFECTS = {
     "diadem_of_songs": {"hsp_pct_per_bonus_mana": calc_stat_coef("BonusHSPCalc")},
     "dusk_and_dawn": {"spellblade_cd": dv("SpellbladeCooldown")},
     "shieldbow": {"lifeline_flat_b1": calc_level_breakpoint("ShieldAmount", 1), "lifeline_flat_b18": calc_level_breakpoint("ShieldAmount", 18),
-                  "lifeline_duration": dv("ShieldDuration"), "lifeline_threshold": dv("HealthThreshold")},
+                  "lifeline_duration": dv("ShieldDuration"), "lifeline_threshold": dv("HealthThreshold"), "lifeline_cd": dv("Cooldown")},
     "void_immolation": {"aura_bonus_hp": dv("DamageToHealthPercentage")},
     "nashors": {"onhit_magic": dv("NashorsBaseValue"), "onhit_magic_ap": dv("NashorsAPValue")},
     "wits_end": {"onhit_magic": calc_number("OnHitDamage")},
@@ -293,13 +295,15 @@ BIN_EFFECTS = {
     "overlords_bloodmail": {"ad_per_bonus_hp": dv("HPToADPercentage"), "ad_missing_pct": dv("MissingHealthAD"),
                             "ad_missing_at": dv("MissingHealthThreshold")},
     "thornmail": {"thorns_flat": dv("BaseDamage"), "thorns_bonus_armor": dv("BonusArmorDamageRatio")},
-    "unending_despair": {"drain_bonus_hp": dv("BonusHealthDrainPercentage"), "drain_cd": dv("Cooldown"), "drain_range": dv("DrainRange")},
+    "unending_despair": {"drain_bonus_hp": dv("BonusHealthDrainPercentage"), "drain_cd": dv("Cooldown"), "drain_range": dv("DrainRange"),
+                         "drain_heal": dv("HealMultiplier")},
     "steraks": {"base_ad_pct": dv("ADtoAD"), "lifeline_bonus_hp": dv("BaseShieldRatio"),
                 "lifeline_duration": dv("ShieldDuration"), "lifeline_threshold": dv("LowHealthThreshold"),
-                "shield_ranged": dv("RangedEffectiveness")},
+                "shield_ranged": dv("RangedEffectiveness"), "lifeline_cd": dv("Cooldown")},
     "maw": {"lifeline_flat": dv("ShieldSize"), "lifeline_bonus_ad": dv("ShieldADScaling"),
             "lifeline_duration": dv("ShieldDuration"), "lifeline_threshold": dv("LowHealthThreshold"),
-            "shield_ranged": dv("RangedShieldMod"), "lifeline_omnivamp": dv("BuffVamp")},
+            "shield_ranged": dv("RangedShieldMod"), "lifeline_omnivamp": dv("BuffVamp"), "lifeline_cd": dv("Cooldown")},
+    "protoplasm": {"lifeline_cd": dv("Cooldown")},
     # Steadfast: Magic Resist after magic damage from champions hits you MaxStacks times (a stack a StackRefreshTimer).
     "force_of_nature": {"steadfast_mr": dv("BonusMagicResist"), "steadfast_stacks": dv("MaxStacks"),
                         "steadfast_every": dv("StackRefreshTimer")},
@@ -327,7 +331,7 @@ BIN_EFFECTS = {
     # Dawncore's First Light: per 100% bonus base mana regen (1.0 of the mana_regen stat), from any source.
     "dawncore": {"ap_per_mana_regen": dv("APPerManaRegen"), "hsp_per_mana_regen": dv("HSPowerPerManaRegen")},
     "endless_hunger": {"takedown_omnivamp": dv("OmnivampOnTakedown"), "takedown_omnivamp_duration": dv("OmnivampDuration")},
-    "hexdrinker": {"lifeline_threshold": dv("LowHealthThreshold"), "lifeline_duration": dv("ShieldLifetime")},
+    "hexdrinker": {"lifeline_threshold": dv("LowHealthThreshold"), "lifeline_duration": dv("ShieldLifetime"), "lifeline_cd": dv("Cooldown")},
     "iceborn": {"spellblade_base_ad": dv("SpellbladeMultiplier"), "spellblade_cd": dv("SpellbladeCooldown")},
     "rod_of_ages": {"timed_every": dv("SecondsPerStack"), "timed_max": dv("MaxStacks"), "timed_hp": dv("HealthPerStack"),
                     "timed_mana": dv("ManaPerStack"), "timed_ap": dv("APPerStack"), "eternity_mana_taken": dv("EternityManaRestore"),

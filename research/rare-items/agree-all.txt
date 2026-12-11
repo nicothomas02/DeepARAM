@@ -1,0 +1,139 @@
+138 swaps on 73 champions
+  drmundo      Protoplasm Harness         for Jak'Sho, The Protean       real +10.7  sim +0.8  augment-led 30%
+  rakan        Staff of Flowing Water     for Unending Despair           real +8.1  sim +0.7  augment-led 8%
+  fiora        Manamune                   for Spirit Visage              real +6.7  sim +1.4  augment-led 9%
+  karma        Redemption                 for Shadowflame                real +6.3  sim +0.5  augment-led 0%
+  rakan        Ardent Censer              for Unending Despair           real +6.2  sim +1.0  augment-led 0%
+  renekton     Axiom Arc                  for Sundered Sky               real +6.0  sim +0.5  augment-led 0%
+  rakan        Sword of Blossoming Dawn   for Heartsteel                 real +5.7  sim +0.9  augment-led 31%
+  rakan        Dawncore                   for Jak'Sho, The Protean       real +5.7  sim +1.2  augment-led 0%
+  taric        Staff of Flowing Water     for Jak'Sho, The Protean       real +5.4  sim +0.7  augment-led 8%
+  bard         Sword of Blossoming Dawn   for Nashor's Tooth             real +5.3  sim +0.6  augment-led 31%
+  rakan        Imperial Mandate           for Heartsteel                 real +5.3  sim +1.1  augment-led 0%
+  taric        Ardent Censer              for Sunfire Aegis              real +5.2  sim +1.7  augment-led 0%
+  rakan        Shurelya's Battlesong      for Unending Despair           real +5.1  sim +1.1  augment-led 11%
+  rakan        Mikael's Blessing          for Unending Despair           real +5.1  sim +0.7  augment-led 0%
+  azir         Stormsurge                 for Rylai's Crystal Scepter    real +4.8  sim +1.1  augment-led 12%
+  smolder      Edge of Night              for Rapid Firecannon           real +4.7  sim +1.5  augment-led 29%
+  quinn        Endless Hunger             for Rapid Firecannon           real +4.5  sim +1.1  augment-led 35%
+  rakan        Whispering Circlet         for Heartsteel                 real +4.5  sim +0.7  augment-led 0%
+  nasus        Death's Dance              for Jak'Sho, The Protean       real +4.5  sim +1.7  augment-led 9%
+  ashe         Nashor's Tooth             for Imperial Mandate           real +4.4  sim +1.7  augment-led 0%
+  thresh       Locket of the Iron Solari  for Jak'Sho, The Protean       real +4.4  sim +1.7  augment-led 32%
+  smolder      Hexoptics C44              for Rapid Firecannon           real +4.4  sim +1.0  augment-led 0%
+  lucian       Phantom Dancer             for Infinity Edge              real +4.3  sim +0.8  augment-led 0%
+  evelynn      Banshee's Veil             for Shadowflame                real +4.3  sim +0.5  augment-led 0%
+  twitch       Experimental Hexplate      for Runaan's Hurricane         real +4.1  sim +1.1  augment-led 0%
+  rakan        Moonstone Renewer          for Heartsteel                 real +4.1  sim +0.9  augment-led 0%
+  warwick      Statikk Shiv               for Heartsteel                 real +4.0  sim +0.7  augment-led 7%
+  hecarim      Maw of Malmortius          for Spirit Visage              real +3.9  sim +1.0  augment-led 0%
+  nasus        Dead Man's Plate           for Jak'Sho, The Protean       real +3.9  sim +1.2  augment-led 12%
+  riven        Voltaic Cyclosword         for Black Cleaver              real +3.7  sim +1.1  augment-led 20%
+  reksai       Force of Nature            for Thornmail                  real +3.6  sim +0.6  augment-led 24%
+  rakan        Redemption                 for Unending Despair           real +3.6  sim +0.8  augment-led 16%
+  shaco        Phantom Dancer             for The Collector              real +3.5  sim +1.1  augment-led 0%
+  sona         Sword of Blossoming Dawn   for Moonstone Renewer          real +3.5  sim +1.1  augment-led 31%
+  nasus        Spear of Shojin            for Jak'Sho, The Protean       real +3.5  sim +1.3  augment-led 0%
+  warwick      Manamune                   for Heartsteel                 real +3.4  sim +1.7  augment-led 9%
+  taric        Dawncore                   for Jak'Sho, The Protean       real +3.4  sim +0.8  augment-led 0%
+  naafiri      Manamune                   for The Collector              real +3.4  sim +1.1  augment-led 25%
+  tryndamere   Axiom Arc                  for The Collector              real +3.3  sim +2.1  augment-led 0%
+  galio        Force of Nature            for Jak'Sho, The Protean       real +3.3  sim +0.7  augment-led 4%
+  vladimir     Stormsurge                 for Spirit Visage              real +3.3  sim +2.0  augment-led 12%
+  smolder      Phantom Dancer             for Rapid Firecannon           real +3.3  sim +0.8  augment-led 0%
+  seraphine    Sword of Blossoming Dawn   for Shadowflame                real +3.2  sim +1.2  augment-led 31%
+  chogath      Riftmaker                  for Kaenic Rookern             real +3.2  sim +0.8  augment-led 6%
+  jarvaniv     Youmuu's Ghostblade        for Infinity Edge              real +3.2  sim +1.5  augment-led 29%
+  rengar       Youmuu's Ghostblade        for Infinity Edge              real +3.1  sim +1.4  augment-led 11%
+  hecarim      Sterak's Gage              for Spirit Visage              real +3.1  sim +1.1  augment-led 0%
+  seraphine    Lich Bane                  for Shadowflame                real +3.1  sim +0.6  augment-led 38%
+  warwick      Overlord's Bloodmail       for Thornmail                  real +3.1  sim +1.4  augment-led 2%
+  jhin         Endless Hunger             for Lord Dominik's Regards     real +3.1  sim +1.5  augment-led 35%
+  pyke         Endless Hunger             for Edge of Night              real +3.1  sim +0.6  augment-led 0%
+  annie        Archangel's Staff          for Shadowflame                real +3.0  sim +1.0  augment-led 28%
+  graves       Endless Hunger             for Bloodthirster              real +3.0  sim +0.8  augment-led 35%
+  azir         Kaenic Rookern             for Rylai's Crystal Scepter    real +2.9  sim +0.6  augment-led 0%
+  skarner      Riftmaker                  for Jak'Sho, The Protean       real +2.9  sim +1.1  augment-led 6%
+  fiora        Bloodthirster              for Spirit Visage              real +2.8  sim +0.8  augment-led 10%
+  nunu         Lich Bane                  for Luden's Echo               real +2.8  sim +0.6  augment-led 0%
+  caitlyn      Phantom Dancer             for Rapid Firecannon           real +2.8  sim +1.5  augment-led 0%
+  nasus        Sterak's Gage              for Jak'Sho, The Protean       real +2.8  sim +1.0  augment-led 0%
+  quinn        Phantom Dancer             for Rapid Firecannon           real +2.7  sim +1.2  augment-led 0%
+  missfortune  Banshee's Veil             for Void Staff                 real +2.7  sim +0.6  augment-led 0%
+  ashe         Cosmic Drive               for Horizon Focus              real +2.7  sim +2.0  augment-led 0%
+  drmundo      Force of Nature            for Jak'Sho, The Protean       real +2.7  sim +2.1  augment-led 4%
+  trundle      Terminus                   for Spirit Visage              real +2.7  sim +0.6  augment-led 22%
+  nasus        Experimental Hexplate      for Jak'Sho, The Protean       real +2.7  sim +1.3  augment-led 13%
+  yuumi        Echoes of Helia            for Mikael's Blessing          real +2.6  sim +0.7  augment-led 15%
+  illaoi       Sterak's Gage              for Jak'Sho, The Protean       real +2.6  sim +0.6  augment-led 0%
+  fiddlesticks Stormsurge                 for Zhonya's Hourglass         real +2.6  sim +1.3  augment-led 12%
+  kogmaw       Dusk and Dawn              for Kraken Slayer              real +2.6  sim +1.2  augment-led 34%
+  ashe         Wit's End                  for Horizon Focus              real +2.5  sim +1.9  augment-led 0%
+  nami         Echoes of Helia            for Moonstone Renewer          real +2.5  sim +0.5  augment-led 15%
+  azir         Bloodletter's Curse        for Rylai's Crystal Scepter    real +2.5  sim +0.6  augment-led 0%
+  karma        Archangel's Staff          for Shadowflame                real +2.5  sim +0.7  augment-led 28%
+  olaf         Lord Dominik's Regards     for Spirit Visage              real +2.4  sim +1.0  augment-led 5%
+  ashe         Guinsoo's Rageblade        for Imperial Mandate           real +2.4  sim +0.8  augment-led 0%
+  ashe         Luden's Echo               for Imperial Mandate           real +2.4  sim +0.7  augment-led 22%
+  zed          Youmuu's Ghostblade        for Voltaic Cyclosword         real +2.4  sim +0.8  augment-led 11%
+  kayle        Riftmaker                  for Guinsoo's Rageblade        real +2.3  sim +2.3  augment-led 0%
+  rengar       Immortal Shieldbow         for Infinity Edge              real +2.2  sim +1.3  augment-led 0%
+  warwick      Kraken Slayer              for Heartsteel                 real +2.2  sim +0.6  augment-led 17%
+  nunu         Cosmic Drive               for Rabadon's Deathcap         real +2.2  sim +0.6  augment-led 0%
+  missfortune  Rite Of Ruin               for Rabadon's Deathcap         real +2.2  sim +1.7  augment-led 0%
+  vayne        Kaenic Rookern             for Wit's End                  real +2.2  sim +2.8  augment-led 0%
+  seraphine    Echoes of Helia            for Shadowflame                real +2.1  sim +0.7  augment-led 15%
+  warwick      Trinity Force              for Heartsteel                 real +2.1  sim +0.6  augment-led 25%
+  nami         Sword of Blossoming Dawn   for Moonstone Renewer          real +2.1  sim +0.6  augment-led 31%
+  amumu        Riftmaker                  for Sunfire Aegis              real +2.1  sim +0.9  augment-led 6%
+  rammus       Force of Nature            for Warmog's Armor             real +2.1  sim +1.6  augment-led 4%
+  rell         Riftmaker                  for Jak'Sho, The Protean       real +2.1  sim +0.7  augment-led 6%
+  ksante       Force of Nature            for Kaenic Rookern             real +2.1  sim +1.0  augment-led 4%
+  shen         Riftmaker                  for Thornmail                  real +2.1  sim +1.0  augment-led 6%
+  missfortune  Bloodletter's Curse        for Void Staff                 real +2.0  sim +1.6  augment-led 31%
+  pyke         Profane Hydra              for Edge of Night              real +2.0  sim +1.0  augment-led 0%
+  nocturne     Fiendhunter Bolts          for The Collector              real +2.0  sim +1.6  augment-led 0%
+  kogmaw       Rod of Ages                for Kraken Slayer              real +2.0  sim +1.4  augment-led 0%
+  varus        Endless Hunger             for Runaan's Hurricane         real +1.9  sim +1.9  augment-led 35%
+  alistar      Riftmaker                  for Jak'Sho, The Protean       real +1.9  sim +0.9  augment-led 6%
+  hecarim      Experimental Hexplate      for Spirit Visage              real +1.9  sim +1.0  augment-led 13%
+  singed       Blackfire Torch            for Rod of Ages                real +1.9  sim +0.7  augment-led 27%
+  maokai       Force of Nature            for Jak'Sho, The Protean       real +1.9  sim +0.7  augment-led 4%
+  vayne        Spirit Visage              for Wit's End                  real +1.9  sim +1.8  augment-led 0%
+  ksante       Spirit Visage              for Kaenic Rookern             real +1.9  sim +0.7  augment-led 0%
+  malzahar     Stormsurge                 for Rabadon's Deathcap         real +1.9  sim +0.5  augment-led 12%
+  kaisa        Banshee's Veil             for Horizon Focus              real +1.8  sim +1.1  augment-led 0%
+  taliyah      Cosmic Drive               for Zhonya's Hourglass         real +1.8  sim +0.7  augment-led 3%
+  warwick      Sterak's Gage              for Thornmail                  real +1.8  sim +1.0  augment-led 0%
+  braum        Hollow Radiance            for Kaenic Rookern             real +1.8  sim +0.5  augment-led 34%
+  neeko        Blackfire Torch            for Malignance                 real +1.8  sim +0.8  augment-led 0%
+  blitzcrank   Lich Bane                  for Shadowflame                real +1.8  sim +1.0  augment-led 0%
+  blitzcrank   Cosmic Drive               for Void Staff                 real +1.8  sim +0.6  augment-led 0%
+  nasus        Bloodthirster              for Jak'Sho, The Protean       real +1.8  sim +1.2  augment-led 10%
+  warwick      Stridebreaker              for Heartsteel                 real +1.7  sim +0.6  augment-led 7%
+  ashe         Blackfire Torch            for Imperial Mandate           real +1.7  sim +0.5  augment-led 29%
+  azir         Archangel's Staff          for Rylai's Crystal Scepter    real +1.7  sim +1.3  augment-led 28%
+  thresh       Randuin's Omen             for Jak'Sho, The Protean       real +1.7  sim +0.6  augment-led 0%
+  orianna      Rod of Ages                for Luden's Echo               real +1.7  sim +0.6  augment-led 2%
+  ezreal       Rite Of Ruin               for Rabadon's Deathcap         real +1.7  sim +4.6  augment-led 0%
+  kogmaw       Phantom Dancer             for Kraken Slayer              real +1.7  sim +0.5  augment-led 0%
+  missfortune  Cosmic Drive               for Void Staff                 real +1.6  sim +1.7  augment-led 0%
+  ashe         Dusk and Dawn              for Imperial Mandate           real +1.6  sim +2.9  augment-led 34%
+  trundle      Overlord's Bloodmail       for Spirit Visage              real +1.6  sim +0.7  augment-led 2%
+  orianna      Cryptbloom                 for Zhonya's Hourglass         real +1.6  sim +0.7  augment-led 6%
+  vex          Archangel's Staff          for Void Staff                 real +1.6  sim +1.0  augment-led 28%
+  mordekaiser  Force of Nature            for Unending Despair           real +1.6  sim +0.5  augment-led 24%
+  rengar       Bloodthirster              for Infinity Edge              real +1.5  sim +0.8  augment-led 0%
+  nautilus     Riftmaker                  for Jak'Sho, The Protean       real +1.5  sim +1.0  augment-led 6%
+  kayn         Manamune                   for The Collector              real +1.5  sim +0.7  augment-led 9%
+  chogath      Force of Nature            for Kaenic Rookern             real +1.5  sim +0.6  augment-led 4%
+  taric        Randuin's Omen             for Jak'Sho, The Protean       real +1.5  sim +0.5  augment-led 0%
+  aphelios     Phantom Dancer             for Runaan's Hurricane         real +1.5  sim +1.0  augment-led 0%
+  blitzcrank   Dusk and Dawn              for Shadowflame                real +1.5  sim +0.6  augment-led 35%
+  malphite     Riftmaker                  for Rabadon's Deathcap         real +1.5  sim +1.1  augment-led 6%
+  nautilus     Force of Nature            for Jak'Sho, The Protean       real +1.4  sim +0.7  augment-led 4%
+  locke        Banshee's Veil             for Void Staff                 real +1.4  sim +0.5  augment-led 0%
+  varus        Kraken Slayer              for The Collector              real +1.3  sim +0.5  augment-led 11%
+  tryndamere   Endless Hunger             for Infinity Edge              real +1.3  sim +1.9  augment-led 13%
+  thresh       Riftmaker                  for Jak'Sho, The Protean       real +1.3  sim +0.8  augment-led 0%
+  maokai       Riftmaker                  for Jak'Sho, The Protean       real +1.3  sim +0.8  augment-led 6%

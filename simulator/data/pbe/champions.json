@@ -1,10 +1,10 @@
 {
  "meta": {
-  "built_at": "2026-12-06T17:59:19+00:00",
-  "game_version": "16.24",
+  "built_at": "2026-12-11T11:23:10+00:00",
+  "game_version": "17.1",
   "cdragon": "pbe",
-  "mayhem_balance_patch": "wiki read 2026-11-18",
-  "mark_share_patch": "16.23",
+  "mayhem_balance_patch": "wiki read 2026-12-11",
+  "mark_share_patch": "16.24",
   "level": 18,
   "ranks": {
    "Q": 5,
@@ -31,7 +31,7 @@
    "ranged": false,
    "stats": {
     "hp": 650.0,
-    "hp_per_level": 114.0,
+    "hp_per_level": 119.0,
     "hp_regen": 0.6,
     "hp_regen_per_level": 0.1,
     "armor": 38.0,
@@ -39,7 +39,7 @@
     "mr": 32.0,
     "mr_per_level": 2.05,
     "ad": 60.0,
-    "ad_per_level": 5.0,
+    "ad_per_level": 5.1,
     "attack_speed": 0.651,
     "attack_speed_per_level": 0.025,
     "attack_speed_ratio": 0.651,
@@ -59,7 +59,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9431
+    "mark": 0.9462
    },
    "takedowns_pm": 1.766,
    "resource": {
@@ -101,7 +101,7 @@
        "type": "physical",
        "calc": "QDamage",
        "scaling": {
-        "const": 1033.8181,
+        "const": 1041.7071,
         "bonus_ad": 4.6406
        },
        "target": "flat",
@@ -112,7 +112,7 @@
        "type": "physical",
        "calc": "QEdgeDamage",
        "scaling": {
-        "const": 1315.7812,
+        "const": 1325.8219,
         "bonus_ad": 5.9062
        },
        "target": "flat",
@@ -146,14 +146,15 @@
       "width": 80.0,
       "angle": 0.0,
       "speed": 1800,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
        "type": "physical",
        "calc": "WDamage",
        "scaling": {
-        "const": 128.0,
+        "const": 128.68,
         "bonus_ad": 0.4
        },
        "target": "flat",
@@ -298,7 +299,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.4844
+    "mark": 0.4857
    },
    "takedowns_pm": 1.912,
    "resource": {
@@ -438,7 +439,8 @@
       "width": 60.0,
       "angle": 0.0,
       "speed": 1200,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -538,7 +540,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.9433
+    "mark": 0.9475
    },
    "takedowns_pm": 1.748,
    "resource": {
@@ -595,6 +597,13 @@
        "alt": false
       }
      ],
+     "minion_hit": {
+      "scaling": {
+       "const": 221.765,
+       "bonus_ad": 0.65,
+       "ap": 0.7
+      }
+     },
      "mode_overrides": [
       "Kiwi:APRatio"
      ],
@@ -807,7 +816,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3597
+    "mark": 0.3776
    },
    "takedowns_pm": 1.805,
    "resource": {
@@ -1081,7 +1090,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9549
+    "mark": 0.9553
    },
    "takedowns_pm": 2.131,
    "resource": {
@@ -1308,7 +1317,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9688
+    "mark": 0.9698
    },
    "takedowns_pm": 1.932,
    "resource": {
@@ -1615,7 +1624,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9335
+    "mark": 0.9442
    },
    "takedowns_pm": 1.928,
    "resource": {
@@ -1658,7 +1667,8 @@
       "angle": 0.0,
       "speed": 2000,
       "on_self": false,
-      "move": "dash"
+      "move": "dash",
+      "missile_stops": true
      },
      "hits": [
       {
@@ -1853,7 +1863,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.319
+    "mark": 0.3282
    },
    "takedowns_pm": 1.849,
    "resource": {
@@ -2106,7 +2116,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.7876
+    "mark": 0.7918
    },
    "takedowns_pm": 2.095,
    "resource": {
@@ -2342,7 +2352,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2386
+    "mark": 0.2458
    },
    "takedowns_pm": 1.846,
    "resource": {
@@ -2748,7 +2758,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2611
+    "mark": 0.2681
    },
    "takedowns_pm": 1.85,
    "resource": {
@@ -2971,7 +2981,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2955
+    "mark": 0.2985
    },
    "takedowns_pm": 2.032,
    "resource": {
@@ -3008,7 +3018,8 @@
       "width": 87.5,
       "angle": 0.0,
       "speed": 1500,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -3217,7 +3228,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.6399
+    "mark": 0.6257
    },
    "takedowns_pm": 1.942,
    "resource": {
@@ -3469,7 +3480,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.6029
+    "mark": 0.6071
    },
    "takedowns_pm": 1.921,
    "resource": {
@@ -3721,7 +3732,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3515
+    "mark": 0.3606
    },
    "takedowns_pm": 1.952,
    "resource": {
@@ -3948,7 +3959,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.948
+    "mark": 0.9487
    },
    "takedowns_pm": 1.808,
    "resource": {
@@ -4204,7 +4215,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8906
+    "mark": 0.8918
    },
    "takedowns_pm": 1.794,
    "resource": {
@@ -4244,7 +4255,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 1800,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -4468,7 +4480,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.4127
+    "mark": 0.4187
    },
    "takedowns_pm": 1.957,
    "resource": {
@@ -4746,7 +4758,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8983
+    "mark": 0.9095
    },
    "takedowns_pm": 2.265,
    "resource": {
@@ -4787,7 +4799,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 1100,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -4977,7 +4990,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9537
+    "mark": 0.9539
    },
    "takedowns_pm": 1.922,
    "resource": {
@@ -5132,6 +5145,7 @@
        "bonus_hp": 0.16
       }
      },
+     "heal_duration": 1.0,
      "targeting": "Direction",
      "area": "line",
      "duration": 0.5,
@@ -5310,7 +5324,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2783
+    "mark": 0.2847
    },
    "takedowns_pm": 1.859,
    "resource": {
@@ -5574,7 +5588,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.951
+    "mark": 0.9513
    },
    "takedowns_pm": 1.881,
    "resource": {
@@ -5824,7 +5838,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3135
+    "mark": 0.3258
    },
    "takedowns_pm": 1.879,
    "resource": {
@@ -6032,7 +6046,7 @@
    "ranged": false,
    "stats": {
     "hp": 644.0,
-    "hp_per_level": 94.0,
+    "hp_per_level": 99.0,
     "hp_regen": 1.8,
     "hp_regen_per_level": 0.17,
     "armor": 38.0,
@@ -6040,7 +6054,7 @@
     "mr": 32.0,
     "mr_per_level": 2.05,
     "ad": 69.0,
-    "ad_per_level": 4.2,
+    "ad_per_level": 4.3,
     "attack_speed": 0.658,
     "attack_speed_per_level": 0.0144,
     "attack_speed_ratio": 0.625,
@@ -6060,7 +6074,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9308
+    "mark": 0.928
    },
    "takedowns_pm": 1.78,
    "resource": {
@@ -6305,7 +6319,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.4876
+    "mark": 0.4847
    },
    "takedowns_pm": 2.026,
    "resource": {
@@ -6462,7 +6476,8 @@
       "width": 40.0,
       "angle": 0.0,
       "speed": 828,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -6565,7 +6580,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8562
+    "mark": 0.8596
    },
    "takedowns_pm": 1.808,
    "resource": {
@@ -6833,7 +6848,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9439
+    "mark": 0.9546
    },
    "takedowns_pm": 1.924,
    "resource": {
@@ -7090,7 +7105,7 @@
    "ranged": false,
    "stats": {
     "hp": 640.0,
-    "hp_per_level": 103.0,
+    "hp_per_level": 108.0,
     "hp_regen": 1.4,
     "hp_regen_per_level": 0.1,
     "armor": 32.0,
@@ -7098,7 +7113,7 @@
     "mr": 29.0,
     "mr_per_level": 2.3,
     "ad": 61.0,
-    "ad_per_level": 2.5,
+    "ad_per_level": 2.6,
     "attack_speed": 0.67,
     "attack_speed_per_level": 0.033,
     "attack_speed_ratio": 0.625,
@@ -7118,7 +7133,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9315
+    "mark": 0.9358
    },
    "takedowns_pm": 1.805,
    "resource": {
@@ -7159,7 +7174,8 @@
       "width": 60.0,
       "angle": 0.0,
       "speed": 2000,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -7353,7 +7369,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3414
+    "mark": 0.3537
    },
    "takedowns_pm": 1.802,
    "resource": {
@@ -7570,7 +7586,7 @@
     "tenacity": 0.1
    },
    "summoners": {
-    "mark": 0.947
+    "mark": 0.9506
    },
    "takedowns_pm": 2.017,
    "resource": {
@@ -7839,7 +7855,7 @@
     "tenacity": 0.1
    },
    "summoners": {
-    "mark": 0.8534
+    "mark": 0.8559
    },
    "takedowns_pm": 1.781,
    "resource": {
@@ -8037,7 +8053,8 @@
       "width": 55.0,
       "angle": 0.0,
       "speed": 1600,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [],
      "mode_overrides": [],
@@ -8173,7 +8190,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.8898
+    "mark": 0.8994
    },
    "takedowns_pm": 1.771,
    "resource": {
@@ -8448,7 +8465,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.333
+    "mark": 0.3449
    },
    "takedowns_pm": 1.863,
    "resource": {
@@ -8484,7 +8501,8 @@
       "width": 80.0,
       "angle": 0.0,
       "speed": 2000,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -8667,7 +8685,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.897
+    "mark": 0.8971
    },
    "takedowns_pm": 1.784,
    "resource": {
@@ -8888,9 +8906,9 @@
     "hp_regen": 1.7,
     "hp_regen_per_level": 0.11,
     "armor": 33.0,
-    "armor_per_level": 4.7,
+    "armor_per_level": 5.0,
     "mr": 32.0,
-    "mr_per_level": 2.05,
+    "mr_per_level": 2.15,
     "ad": 66.0,
     "ad_per_level": 3.3,
     "attack_speed": 0.69,
@@ -8912,7 +8930,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9387
+    "mark": 0.944
    },
    "takedowns_pm": 1.746,
    "resource": {
@@ -9146,7 +9164,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9511
+    "mark": 0.952
    },
    "takedowns_pm": 1.845,
    "resource": {
@@ -9425,7 +9443,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9446
+    "mark": 0.9467
    },
    "takedowns_pm": 2.083,
    "resource": {
@@ -9704,9 +9722,9 @@
     "hp_regen": 1.2,
     "hp_regen_per_level": 0.12,
     "armor": 31.0,
-    "armor_per_level": 4.7,
+    "armor_per_level": 5.0,
     "mr": 32.0,
-    "mr_per_level": 2.05,
+    "mr_per_level": 2.15,
     "ad": 64.0,
     "ad_per_level": 4.2,
     "attack_speed": 0.658,
@@ -9728,7 +9746,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8538
+    "mark": 0.8577
    },
    "takedowns_pm": 1.91,
    "resource": {
@@ -9995,7 +10013,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9291
+    "mark": 0.932
    },
    "takedowns_pm": 1.695,
    "resource": {
@@ -10118,8 +10136,9 @@
        "type": "physical",
        "calc": "TotalDamage",
        "scaling": {
-        "const": 802.025,
-        "bonus_ad": 4.55
+        "const": 725.6375,
+        "bonus_ad": 4.025,
+        "bonus_hp": 0.2188
        },
        "target": "flat",
        "per_second": false,
@@ -10233,7 +10252,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9099
+    "mark": 0.9112
    },
    "takedowns_pm": 1.823,
    "resource": {
@@ -10491,7 +10510,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9344
+    "mark": 0.9457
    },
    "takedowns_pm": 1.808,
    "resource": {
@@ -10739,7 +10758,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9115
+    "mark": 0.9143
    },
    "takedowns_pm": 1.952,
    "resource": {
@@ -10943,9 +10962,9 @@
     "hp_regen": 1.8,
     "hp_regen_per_level": 0.18,
     "armor": 39.0,
-    "armor_per_level": 4.9,
+    "armor_per_level": 5.2,
     "mr": 32.0,
-    "mr_per_level": 2.05,
+    "mr_per_level": 2.15,
     "ad": 63.0,
     "ad_per_level": 3.0,
     "attack_speed": 0.69,
@@ -10967,7 +10986,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8777
+    "mark": 0.8833
    },
    "takedowns_pm": 1.868,
    "resource": {
@@ -11237,7 +11256,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.806
+    "mark": 0.8074
    },
    "takedowns_pm": 2.1,
    "resource": {
@@ -11288,6 +11307,12 @@
        "alt": false
       }
      ],
+     "minion_hit": {
+      "scaling": {
+       "const": 108.0,
+       "bonus_ad": 0.54
+      }
+     },
      "mode_overrides": [],
      "notes": [
       "hand override: Rampage at its usual 3 stacks (8s, refreshed by every hit): base cooldown 4 - 3 x 0.75 = 1.75s and +9% (+9% per 100 bonus AD) damage, linearised at ~105 bonus AD"
@@ -11485,7 +11510,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3445
+    "mark": 0.3525
    },
    "takedowns_pm": 1.884,
    "resource": {
@@ -11562,7 +11587,8 @@
       "width": 60.0,
       "angle": 0.0,
       "speed": 902,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -11775,7 +11801,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.259
+    "mark": 0.2656
    },
    "takedowns_pm": 2.433,
    "resource": {
@@ -11814,7 +11840,8 @@
       "speed": 2000,
       "on_self": false,
       "self_buff": false,
-      "stops": true
+      "stops": true,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -12452,7 +12479,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.93
+    "mark": 0.9367
    },
    "takedowns_pm": 1.761,
    "resource": {
@@ -12495,9 +12522,10 @@
        "type": "physical",
        "calc": "TentacleDamageTotal",
        "scaling": {
-        "const": 448.5,
+        "const": 422.5,
         "bonus_ad": 1.43,
-        "ap": 0.52
+        "ap": 0.52,
+        "bonus_hp": 0.039
        },
        "target": "flat",
        "per_second": false,
@@ -12656,9 +12684,9 @@
     "hp_regen": 0.7,
     "hp_regen_per_level": 0.17,
     "armor": 36.0,
-    "armor_per_level": 4.7,
+    "armor_per_level": 5.0,
     "mr": 30.0,
-    "mr_per_level": 2.05,
+    "mr_per_level": 2.15,
     "ad": 65.0,
     "ad_per_level": 3.5,
     "attack_speed": 0.656,
@@ -12680,7 +12708,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9536
+    "mark": 0.9533
    },
    "takedowns_pm": 1.793,
    "resource": {
@@ -12738,8 +12766,18 @@
        "alt": false
       }
      ],
+     "minion_hit": {
+      "scaling": {
+       "const": 421.6,
+       "bonus_ad": 0.8
+      }
+     },
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Bladesurge: its cooldown is refunded when the target dies, minions included (tooltip; League wiki), and it dashes at 1400 + Irelia's move speed (spell value DashSpeedBonus). Used by the 5v5 minion waves (README.md \"Minion waves\"): Irelia hops along minions she kills to reach her target and heal"
+     ],
+     "kill_reset": true,
+     "dash_speed_bonus": 1400
     },
     {
      "slot": "W",
@@ -12967,7 +13005,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.4161
+    "mark": 0.4323
    },
    "takedowns_pm": 2.08,
    "resource": {
@@ -13007,7 +13045,8 @@
       "width": 75.0,
       "angle": 0.0,
       "speed": 1300,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -13207,7 +13246,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3061
+    "mark": 0.3123
    },
    "takedowns_pm": 2.306,
    "resource": {
@@ -13367,6 +13406,7 @@
        "ap": 1.5
       }
      },
+     "heal_duration": 3.0,
      "ally": true,
      "cost": 100.0,
      "targeting": "SelfAoe",
@@ -13436,7 +13476,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9572
+    "mark": 0.9576
    },
    "takedowns_pm": 2.402,
    "resource": {
@@ -13663,9 +13703,9 @@
     "hp_regen": 1.7,
     "hp_regen_per_level": 0.11,
     "armor": 36.0,
-    "armor_per_level": 4.2,
+    "armor_per_level": 4.5,
     "mr": 32.0,
-    "mr_per_level": 2.05,
+    "mr_per_level": 2.15,
     "ad": 68.0,
     "ad_per_level": 4.25,
     "attack_speed": 0.638,
@@ -13687,7 +13727,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9492
+    "mark": 0.9493
    },
    "takedowns_pm": 1.79,
    "resource": {
@@ -13967,7 +14007,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8584
+    "mark": 0.8651
    },
    "takedowns_pm": 2.073,
    "resource": {
@@ -14291,7 +14331,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2326
+    "mark": 0.2389
    },
    "takedowns_pm": 2.02,
    "resource": {
@@ -14568,7 +14608,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.24
+    "mark": 0.2513
    },
    "takedowns_pm": 1.972,
    "resource": {
@@ -14609,7 +14649,8 @@
       "width": 60.0,
       "angle": 0.0,
       "speed": 1200,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -14765,7 +14806,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9433
+    "mark": 0.9447
    },
    "takedowns_pm": 1.909,
    "resource": {
@@ -15057,7 +15098,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3042
+    "mark": 0.3131
    },
    "takedowns_pm": 1.806,
    "resource": {
@@ -15108,6 +15149,16 @@
        "target": "flat",
        "per_second": false,
        "alt": false
+      },
+      {
+       "type": "physical",
+       "calc": "ADThreshold",
+       "scaling": {
+        "const": 100.0
+       },
+       "target": "flat",
+       "per_second": false,
+       "alt": false
       }
      ],
      "mode_overrides": [
@@ -15134,7 +15185,8 @@
       "width": 80.0,
       "angle": 0.0,
       "speed": 1750,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -15162,7 +15214,7 @@
      "cost": 30.0,
      "targeting": "Self",
      "area": "aoe",
-     "duration": 0.0,
+     "duration": 4.0,
      "geometry": {
       "shape": "circle",
       "range": 0.0,
@@ -15310,7 +15362,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2587
+    "mark": 0.2733
    },
    "takedowns_pm": 1.886,
    "resource": {
@@ -15346,7 +15398,8 @@
       "width": 40.0,
       "angle": 0.0,
       "speed": 1200,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -15405,9 +15458,9 @@
        "type": "physical",
        "calc": "AdditionalDamage",
        "scaling": {
-        "const": 623.25,
-        "bonus_ad": 3.0,
-        "ap": 3.0
+        "const": 103.875,
+        "bonus_ad": 0.5,
+        "ap": 0.5
        },
        "target": "flat",
        "per_second": false,
@@ -15418,9 +15471,11 @@
      "notes": [
       "cooldown unknown; assumed 8s",
       "cast time from the League wiki (the game record has none)",
-      "hand override: Rend adds AdditionalDamage per extra spear (several per cycle at her attack speed); 6 at the 0.5 secondary weight is about 3 extra spears, conservative; Rend needs spears in the target (1 per attack): the counted 1 + ~3 extra spears means 4 attacks on the target since the last Rend; Rend only hurts enemies holding spears, which her attacks put in her target, so it hits that one target (Rend range 1100)."
+      "hand override: Rend: the first spear's damage plus AdditionalDamage for each spear beyond it; a spear is each attack on the target since the last Rend (wiki: attacks on-hit and Pierce lodge one, lasting 4 s and refreshed by each hit), so it grows with attack speed. Cast once it would kill the target, else off cooldown with a spear in it (per_stack_cashout 1; ASSUMPTION: how many spears players wait for has no data, and with the fitted attack rate few spears build anyway; revisit after the attack-rate refit). Rend only hurts enemies holding spears, which her attacks put in her target, so it hits that one target (Rend range 1100). Not modeled: the 4 s spear expiry (she keeps attacking in a fight), spears from Runaan's bolts on other targets and from Guinsoo's phantom hit (wiki: on-hit applies a spear, unverified for the phantom hit), the kill reset."
      ],
-     "after_attacks": 4
+     "per_stack_calc": "AdditionalDamage",
+     "after_attacks": 1,
+     "per_stack_cashout": 1
     },
     {
      "slot": "R",
@@ -15454,7 +15509,7 @@
    "notes": [],
    "kit": {
     "effects": {
-     "attack_rate": 0.45
+     "attack_rate": 0.57
     }
    }
   },
@@ -15498,7 +15553,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3098
+    "mark": 0.3161
    },
    "takedowns_pm": 2.066,
    "resource": {
@@ -15539,7 +15594,8 @@
       "width": 90.0,
       "angle": 0.0,
       "speed": 902,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -15632,7 +15688,7 @@
      "hits": [],
      "mode_overrides": [],
      "notes": [
-      "hand override: Inspire shields an ally or Karma for 280 (+60% AP) for 2.5 s at rank 5 (spell values BaseShield 280, ShieldRatio 0.6, ShieldDuration 2.5; League wiki); the parser found no shield. The R-empowered version (Defiance) belongs to another mantra cast"
+      "hand override: Inspire shields an ally or Karma for 280 (+60% AP) for 2.5 s at rank 5 (spell values BaseShield 280, ShieldRatio 0.6, ShieldDuration 2.5; League wiki); the parser found no shield. The R-empowered version (Defiance) belongs to another mantra cast. Inspire can target an ally (wiki), so it carries ally like the parser's ally-text abilities"
      ],
      "shield": {
       "scaling": {
@@ -15640,7 +15696,8 @@
        "ap": 0.6
       },
       "duration": 2.5
-     }
+     },
+     "ally": true
     },
     {
      "slot": "R",
@@ -15748,7 +15805,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9293
+    "mark": 0.92
    },
    "takedowns_pm": 2.193,
    "resource": {
@@ -15978,7 +16035,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8994
+    "mark": 0.8964
    },
    "takedowns_pm": 1.887,
    "resource": {
@@ -16225,7 +16282,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.9546
+    "mark": 0.9561
    },
    "takedowns_pm": 1.899,
    "resource": {
@@ -16498,7 +16555,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2921
+    "mark": 0.2981
    },
    "takedowns_pm": 2.11,
    "resource": {
@@ -16540,7 +16597,8 @@
       "width": 60.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -16793,7 +16851,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.9615
+    "mark": 0.9677
    },
    "takedowns_pm": 1.749,
    "resource": {
@@ -17044,7 +17102,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9399
+    "mark": 0.9379
    },
    "takedowns_pm": 1.674,
    "resource": {
@@ -17080,7 +17138,8 @@
       "width": 50.0,
       "angle": 0.0,
       "speed": 1700,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -17298,7 +17357,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.9232
+    "mark": 0.9271
    },
    "takedowns_pm": 1.834,
    "resource": {
@@ -17386,7 +17445,8 @@
       "width": 60.0,
       "angle": 0.0,
       "speed": 828,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -17541,7 +17601,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3328
+    "mark": 0.3405
    },
    "takedowns_pm": 1.738,
    "resource": {
@@ -17788,7 +17848,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9396
+    "mark": 0.9266
    },
    "takedowns_pm": 1.873,
    "resource": {
@@ -18029,7 +18089,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.273
+    "mark": 0.2807
    },
    "takedowns_pm": 2.072,
    "resource": {
@@ -18066,7 +18126,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 1650,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -18289,7 +18350,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.6585
+    "mark": 0.6537
    },
    "takedowns_pm": 1.889,
    "resource": {
@@ -18413,7 +18474,8 @@
       "width": 55.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -18568,7 +18630,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9528
+    "mark": 0.9542
    },
    "takedowns_pm": 2.068,
    "resource": {
@@ -18605,7 +18667,8 @@
       "angle": 0.0,
       "speed": 1800,
       "on_self": false,
-      "move": "dash"
+      "move": "dash",
+      "missile_stops": true
      },
      "hits": [
       {
@@ -18823,7 +18886,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9428
+    "mark": 0.9376
    },
    "takedowns_pm": 1.958,
    "resource": {
@@ -19052,7 +19115,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.7406
+    "mark": 0.7468
    },
    "takedowns_pm": 1.818,
    "resource": {
@@ -19322,7 +19385,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9224
+    "mark": 0.9059
    },
    "takedowns_pm": 2.127,
    "resource": {
@@ -19363,7 +19426,8 @@
       "width": 75.0,
       "angle": 0.0,
       "speed": 1200,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -19542,7 +19606,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.8925
+    "mark": 0.8998
    },
    "takedowns_pm": 1.857,
    "resource": {
@@ -19812,7 +19876,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.3226
+    "mark": 0.3325
    },
    "takedowns_pm": 1.988,
    "resource": {
@@ -19883,7 +19947,8 @@
       "width": 80.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -19944,7 +20009,8 @@
       "width": 110.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -20050,7 +20116,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2747
+    "mark": 0.2843
    },
    "takedowns_pm": 2.244,
    "resource": {
@@ -20294,7 +20360,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3303
+    "mark": 0.3373
    },
    "takedowns_pm": 2.161,
    "resource": {
@@ -20533,7 +20599,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9256
+    "mark": 0.9282
    },
    "takedowns_pm": 1.876,
    "resource": {
@@ -20777,7 +20843,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2995
+    "mark": 0.3069
    },
    "takedowns_pm": 1.831,
    "resource": {
@@ -21019,7 +21085,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.888
+    "mark": 0.8869
    },
    "takedowns_pm": 2.105,
    "resource": {
@@ -21273,7 +21339,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9294
+    "mark": 0.931
    },
    "takedowns_pm": 1.8,
    "resource": {
@@ -21365,6 +21431,7 @@
        "ap": 1.0
       }
      },
+     "heal_duration": 4.0,
      "cost": 40.0,
      "targeting": "Self",
      "area": "aoe",
@@ -21544,7 +21611,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.327
+    "mark": 0.3291
    },
    "takedowns_pm": 1.995,
    "resource": {
@@ -21787,7 +21854,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.311
+    "mark": 0.3243
    },
    "takedowns_pm": 2.376,
    "resource": {
@@ -21827,7 +21894,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 1200,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -21859,6 +21927,7 @@
        "ap": 0.15
       }
      },
+     "heal_duration": 6.0,
      "ally": true,
      "cost": 130.0,
      "targeting": "TargetOrLocation",
@@ -22014,7 +22083,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2586
+    "mark": 0.2658
    },
    "takedowns_pm": 1.971,
    "resource": {
@@ -22303,7 +22372,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.927
+    "mark": 0.9379
    },
    "takedowns_pm": 1.896,
    "resource": {
@@ -22571,7 +22640,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.4695
+    "mark": 0.4692
    },
    "takedowns_pm": 2.198,
    "resource": {
@@ -22611,7 +22680,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 1200,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -22814,7 +22884,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9432
+    "mark": 0.9422
    },
    "takedowns_pm": 1.8,
    "resource": {
@@ -23137,7 +23207,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2873
+    "mark": 0.3074
    },
    "takedowns_pm": 2.42,
    "resource": {
@@ -23337,7 +23407,7 @@
    "ranged": false,
    "stats": {
     "hp": 650.0,
-    "hp_per_level": 104.0,
+    "hp_per_level": 109.0,
     "hp_regen": 1.8,
     "hp_regen_per_level": 0.18,
     "armor": 34.0,
@@ -23345,7 +23415,7 @@
     "mr": 32.0,
     "mr_per_level": 2.05,
     "ad": 67.0,
-    "ad_per_level": 4.0,
+    "ad_per_level": 4.1,
     "attack_speed": 0.638,
     "attack_speed_per_level": 0.0348,
     "attack_speed_ratio": 0.638,
@@ -23365,7 +23435,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8206
+    "mark": 0.8286
    },
    "takedowns_pm": 1.92,
    "resource": {
@@ -23408,7 +23478,7 @@
        "type": "physical",
        "calc": "TotalDamage",
        "scaling": {
-        "const": 595.0,
+        "const": 596.7,
         "bonus_ad": 1.0
        },
        "target": "flat",
@@ -23427,7 +23497,11 @@
       "stack-based scaling ignored",
       "hand override: resets the basic attack timer; Siphoning Strike stacks assumed at 350 by level 18"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "kill_stacks": {
+      "unit": 6.0,
+      "large": 24.0
+     }
     },
     {
      "slot": "W",
@@ -23599,7 +23673,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9384
+    "mark": 0.9399
    },
    "takedowns_pm": 2.0,
    "resource": {
@@ -23640,6 +23714,7 @@
       "angle": 0.0,
       "speed": 1200,
       "on_self": false,
+      "missile_stops": true,
       "move": "dash"
      },
      "hits": [
@@ -23656,7 +23731,9 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Dredge Line: the anchor stops on the first enemy or terrain hit (wiki); its missile ends by script, so the game data has no DestroyOnHit and the tooltip says only 'if it hits an enemy'. A minion in front takes it."
+     ]
     },
     {
      "slot": "W",
@@ -23868,7 +23945,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8786
+    "mark": 0.8856
    },
    "takedowns_pm": 1.769,
    "resource": {
@@ -24099,7 +24176,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.6633
+    "mark": 0.6664
    },
    "takedowns_pm": 1.955,
    "resource": {
@@ -24346,7 +24423,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.7998
+    "mark": 0.835
    },
    "takedowns_pm": 2.022,
    "resource": {
@@ -24589,7 +24666,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9307
+    "mark": 0.9185
    },
    "takedowns_pm": 1.67,
    "resource": {
@@ -24837,7 +24914,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.8166
+    "mark": 0.8157
    },
    "takedowns_pm": 2.218,
    "resource": {
@@ -25102,7 +25179,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8494
+    "mark": 0.8573
    },
    "takedowns_pm": 1.856,
    "resource": {
@@ -25329,7 +25406,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3003
+    "mark": 0.3099
    },
    "takedowns_pm": 2.266,
    "resource": {
@@ -25600,7 +25677,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9405
+    "mark": 0.9338
    },
    "takedowns_pm": 1.78,
    "resource": {
@@ -25845,7 +25922,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9577
+    "mark": 0.9593
    },
    "takedowns_pm": 1.864,
    "resource": {
@@ -26134,7 +26211,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9473
+    "mark": 0.9512
    },
    "takedowns_pm": 1.853,
    "resource": {
@@ -26462,7 +26539,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.9091
+    "mark": 0.91
    },
    "takedowns_pm": 1.744,
    "resource": {
@@ -26503,7 +26580,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -26689,7 +26767,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.9557
+    "mark": 0.9574
    },
    "takedowns_pm": 1.851,
    "resource": {
@@ -26729,7 +26807,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -26969,7 +27048,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.417
+    "mark": 0.4239
    },
    "takedowns_pm": 1.872,
    "resource": {
@@ -27005,7 +27084,8 @@
       "width": 60.0,
       "angle": 0.0,
       "speed": 1550,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -27196,7 +27276,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9167
+    "mark": 0.9198
    },
    "takedowns_pm": 2.127,
    "resource": {
@@ -27390,7 +27470,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9126
+    "mark": 0.9167
    },
    "takedowns_pm": 1.874,
    "resource": {
@@ -27608,7 +27688,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9244
+    "mark": 0.9261
    },
    "takedowns_pm": 1.875,
    "resource": {
@@ -27823,7 +27903,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9573
+    "mark": 0.9581
    },
    "takedowns_pm": 2.235,
    "resource": {
@@ -28051,7 +28131,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.408
+    "mark": 0.4175
    },
    "takedowns_pm": 2.105,
    "resource": {
@@ -28091,7 +28171,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 1450,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -28316,7 +28397,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9444
+    "mark": 0.945
    },
    "takedowns_pm": 1.869,
    "resource": {
@@ -28573,7 +28654,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.9203
+    "mark": 0.9213
    },
    "takedowns_pm": 1.697,
    "resource": {
@@ -28715,7 +28796,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 1500,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -28812,9 +28894,9 @@
     "hp_regen": 1.7,
     "hp_regen_per_level": 0.1,
     "armor": 33.0,
-    "armor_per_level": 4.4,
+    "armor_per_level": 4.7,
     "mr": 32.0,
-    "mr_per_level": 2.05,
+    "mr_per_level": 2.15,
     "ad": 64.0,
     "ad_per_level": 3.0,
     "attack_speed": 0.625,
@@ -28836,7 +28918,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9541
+    "mark": 0.9519
    },
    "takedowns_pm": 1.846,
    "resource": {
@@ -29117,7 +29199,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8951
+    "mark": 0.8973
    },
    "takedowns_pm": 1.979,
    "resource": {
@@ -29196,6 +29278,12 @@
        "alt": true
       }
      ],
+     "minion_hit": {
+      "scaling": {
+       "const": 105.0,
+       "ap": 0.735
+      }
+     },
      "mode_overrides": [],
      "notes": []
     },
@@ -29374,7 +29462,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3917
+    "mark": 0.4042
    },
    "takedowns_pm": 1.91,
    "resource": {
@@ -29575,7 +29663,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8924
+    "mark": 0.892
    },
    "takedowns_pm": 1.922,
    "resource": {
@@ -29839,7 +29927,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9347
+    "mark": 0.937
    },
    "takedowns_pm": 1.895,
    "resource": {
@@ -30048,15 +30136,16 @@
    ],
    "passives": [
     {
-     "trigger": "attack",
+     "trigger": "hit",
      "every": 1,
-     "cooldown": 12.0,
-     "per_target": true,
+     "cooldown": 0.0,
+     "per_target": false,
      "charges": 1,
      "max_charges": 1,
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "needs_stunned": true,
      "hits": [
       {
        "type": "magic",
@@ -30116,7 +30205,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2469
+    "mark": 0.2525
    },
    "takedowns_pm": 2.318,
    "resource": {
@@ -30210,7 +30299,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 1200,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -30407,7 +30497,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2918
+    "mark": 0.3017
    },
    "takedowns_pm": 2.535,
    "resource": {
@@ -30613,7 +30703,7 @@
    "ranged": false,
    "stats": {
     "hp": 670.0,
-    "hp_per_level": 114.0,
+    "hp_per_level": 119.0,
     "hp_regen": 1.4,
     "hp_regen_per_level": 0.1,
     "armor": 33.0,
@@ -30621,7 +30711,7 @@
     "mr": 28.0,
     "mr_per_level": 2.05,
     "ad": 60.0,
-    "ad_per_level": 4.0,
+    "ad_per_level": 4.1,
     "attack_speed": 0.625,
     "attack_speed_per_level": 0.0175,
     "attack_speed_ratio": 0.625,
@@ -30641,7 +30731,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9654
+    "mark": 0.9658
    },
    "takedowns_pm": 1.831,
    "resource": {
@@ -30690,7 +30780,7 @@
        "type": "physical",
        "calc": "MaxHealthDamageCalc",
        "scaling": {
-        "const": 0.0968,
+        "const": 0.0978,
         "bonus_ad": 0.0006
        },
        "target": "target_max_hp",
@@ -30784,7 +30874,7 @@
        "type": "physical",
        "calc": "DamageCalc",
        "scaling": {
-        "const": 206.8,
+        "const": 207.82,
         "bonus_ad": 0.6
        },
        "target": "flat",
@@ -30919,7 +31009,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8274
+    "mark": 0.8301
    },
    "takedowns_pm": 1.864,
    "resource": {
@@ -31208,7 +31298,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.949
+    "mark": 0.9539
    },
    "takedowns_pm": 2.246,
    "resource": {
@@ -31412,7 +31502,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9044
+    "mark": 0.9187
    },
    "takedowns_pm": 1.85,
    "resource": {
@@ -31731,7 +31821,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8497
+    "mark": 0.8521
    },
    "takedowns_pm": 2.055,
    "resource": {
@@ -31949,7 +32039,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9445
+    "mark": 0.947
    },
    "takedowns_pm": 1.959,
    "resource": {
@@ -32165,6 +32255,12 @@
      "hp_l18": 500
     }
    },
+   "kill_stats": {
+    "stat": "hp",
+    "unit": 3.0,
+    "large": 8.0,
+    "champion": 8.0
+   },
    "death": {
     "act": 9,
     "as": 1.75,
@@ -32211,7 +32307,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.259
+    "mark": 0.2747
    },
    "takedowns_pm": 2.169,
    "resource": {
@@ -32409,7 +32505,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9308
+    "mark": 0.9362
    },
    "takedowns_pm": 2.007,
    "resource": {
@@ -32708,7 +32804,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2642
+    "mark": 0.2664
    },
    "takedowns_pm": 2.024,
    "resource": {
@@ -32992,7 +33088,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2843
+    "mark": 0.2866
    },
    "takedowns_pm": 2.544,
    "resource": {
@@ -33266,7 +33362,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2487
+    "mark": 0.2557
    },
    "takedowns_pm": 2.388,
    "resource": {
@@ -33302,6 +33398,7 @@
        "ap": 0.4
       }
      },
+     "heal_duration": 2.5,
      "cost": 65.0,
      "targeting": "Area",
      "area": "aoe",
@@ -33495,7 +33592,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8674
+    "mark": 0.8755
    },
    "takedowns_pm": 1.979,
    "resource": {
@@ -33611,6 +33708,12 @@
        "alt": false
       }
      ],
+     "minion_hit": {
+      "scaling": {
+       "const": 125.0,
+       "ap": 0.3
+      }
+     },
      "mode_overrides": [],
      "notes": []
     },
@@ -33635,7 +33738,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 935,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -33777,7 +33881,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.95
+    "mark": 0.953
    },
    "takedowns_pm": 1.925,
    "resource": {
@@ -33918,7 +34022,8 @@
       "angle": 0.0,
       "speed": 1600,
       "on_self": false,
-      "move": "dash"
+      "move": "dash",
+      "missile_stops": true
      },
      "hits": [
       {
@@ -34057,7 +34162,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2486
+    "mark": 0.2481
    },
    "takedowns_pm": 1.859,
    "resource": {
@@ -34304,7 +34409,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9501
+    "mark": 0.9524
    },
    "takedowns_pm": 1.887,
    "resource": {
@@ -34354,7 +34459,8 @@
       "width": 80.0,
       "angle": 0.0,
       "speed": 2800,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -34570,7 +34676,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3033
+    "mark": 0.3098
    },
    "takedowns_pm": 1.988,
    "resource": {
@@ -34785,7 +34891,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.9648
+    "mark": 0.9656
    },
    "takedowns_pm": 1.922,
    "resource": {
@@ -35002,8 +35108,8 @@
     {
      "trigger": "ability",
      "every": 3,
-     "cooldown": 6.0,
-     "per_target": true,
+     "cooldown": 0.0,
+     "per_target": false,
      "charges": 1,
      "max_charges": 1,
      "aoe": false,
@@ -35068,7 +35174,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8971
+    "mark": 0.9074
    },
    "takedowns_pm": 2.431,
    "resource": {
@@ -35294,7 +35400,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3514
+    "mark": 0.3582
    },
    "takedowns_pm": 1.853,
    "resource": {
@@ -35526,7 +35632,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9213
+    "mark": 0.9314
    },
    "takedowns_pm": 2.168,
    "resource": {
@@ -35567,7 +35673,8 @@
       "angle": 0.0,
       "speed": 1200,
       "on_self": false,
-      "move": "dash"
+      "move": "dash",
+      "missile_stops": true
      },
      "hits": [
       {
@@ -35796,7 +35903,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3169
+    "mark": 0.326
    },
    "takedowns_pm": 1.754,
    "resource": {
@@ -36007,7 +36114,7 @@
    "ranged": false,
    "stats": {
     "hp": 650.0,
-    "hp_per_level": 110.0,
+    "hp_per_level": 115.0,
     "hp_regen": 1.2,
     "hp_regen_per_level": 0.15,
     "armor": 37.0,
@@ -36015,7 +36122,7 @@
     "mr": 32.0,
     "mr_per_level": 2.05,
     "ad": 68.0,
-    "ad_per_level": 4.5,
+    "ad_per_level": 4.6,
     "attack_speed": 0.67,
     "attack_speed_per_level": 0.028999999999999998,
     "attack_speed_ratio": 0.67,
@@ -36035,7 +36142,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.789
+    "mark": 0.7929
    },
    "takedowns_pm": 2.083,
    "resource": {
@@ -36083,7 +36190,7 @@
        "type": "physical",
        "calc": "TotalDamage",
        "scaling": {
-        "const": 313.975,
+        "const": 316.61,
         "bonus_ad": 1.55
        },
        "target": "flat",
@@ -36244,9 +36351,9 @@
     "hp_regen": 1.7,
     "hp_regen_per_level": 0.18,
     "armor": 33.0,
-    "armor_per_level": 4.8,
+    "armor_per_level": 5.1,
     "mr": 32.0,
-    "mr_per_level": 2.05,
+    "mr_per_level": 2.15,
     "ad": 66.0,
     "ad_per_level": 4.5,
     "attack_speed": 0.67,
@@ -36268,7 +36375,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8879
+    "mark": 0.8937
    },
    "takedowns_pm": 1.803,
    "resource": {
@@ -36460,7 +36567,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2677
+    "mark": 0.2701
    },
    "takedowns_pm": 1.877,
    "resource": {
@@ -36701,7 +36808,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2447
+    "mark": 0.2542
    },
    "takedowns_pm": 2.002,
    "resource": {
@@ -36962,7 +37069,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9727
+    "mark": 0.9732
    },
    "takedowns_pm": 1.894,
    "resource": {
@@ -37237,7 +37344,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8975
+    "mark": 0.9034
    },
    "takedowns_pm": 1.715,
    "resource": {
@@ -37437,13 +37544,14 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "legs": 6,
      "hits": [
       {
        "type": "physical",
        "calc": "ADDamage",
        "scaling": {
-        "const": 196.5,
-        "bonus_ad": 1.5
+        "const": 146.72,
+        "bonus_ad": 1.12
        },
        "target": "flat",
        "per_second": false,
@@ -37453,7 +37561,7 @@
        "type": "physical",
        "calc": "PercentHPRatio",
        "scaling": {
-        "const": 0.09
+        "const": 0.075
        },
        "target": "target_max_hp",
        "per_second": false,
@@ -37505,7 +37613,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2678
+    "mark": 0.2833
    },
    "takedowns_pm": 1.905,
    "resource": {
@@ -37773,7 +37881,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2272
+    "mark": 0.2344
    },
    "takedowns_pm": 1.722,
    "resource": {
@@ -38019,7 +38127,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3503
+    "mark": 0.3574
    },
    "takedowns_pm": 1.826,
    "resource": {
@@ -38229,7 +38337,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.314
+    "mark": 0.3196
    },
    "takedowns_pm": 1.929,
    "resource": {
@@ -38491,7 +38599,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.7097
+    "mark": 0.7208
    },
    "takedowns_pm": 2.04,
    "resource": {
@@ -38732,7 +38840,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9388
+    "mark": 0.9457
    },
    "takedowns_pm": 1.771,
    "resource": {
@@ -38958,7 +39066,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9581
+    "mark": 0.9596
    },
    "takedowns_pm": 1.693,
    "resource": {
@@ -39049,7 +39157,8 @@
       "angle": 0.0,
       "speed": 0,
       "on_self": false,
-      "move": "dash"
+      "move": "dash",
+      "missile_stops": true
      },
      "hits": [
       {
@@ -39243,7 +39352,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2248
+    "mark": 0.2299
    },
    "takedowns_pm": 2.116,
    "resource": {
@@ -39483,7 +39592,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.7425
+    "mark": 0.7573
    },
    "takedowns_pm": 1.829,
    "resource": {
@@ -39751,7 +39860,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9468
+    "mark": 0.9497
    },
    "takedowns_pm": 1.825,
    "resource": {
@@ -39934,11 +40043,6 @@
       "duration": 1.0,
       "amount": 0.25
      },
-     "heal": {
-      "scaling": {
-       "const": 525.0
-      }
-     },
      "cost": 100.0,
      "targeting": "LocationClamped",
      "area": "aoe",
@@ -40045,7 +40149,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.93
+    "mark": 0.9371
    },
    "takedowns_pm": 1.788,
    "resource": {
@@ -40293,7 +40397,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9502
+    "mark": 0.9505
    },
    "takedowns_pm": 1.911,
    "resource": {
@@ -40527,7 +40631,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2414
+    "mark": 0.2494
    },
    "takedowns_pm": 1.94,
    "resource": {
@@ -40663,6 +40767,12 @@
        "alt": false
       }
      ],
+     "minion_hit": {
+      "scaling": {
+       "const": 55.0,
+       "bonus_ad": 0.2
+      }
+     },
      "mode_overrides": [],
      "notes": [
       "unsupported stat 9",
@@ -40765,7 +40875,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2769
+    "mark": 0.284
    },
    "takedowns_pm": 1.99,
    "resource": {
@@ -40896,7 +41006,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 1600,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -41013,7 +41124,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9477
+    "mark": 0.9499
    },
    "takedowns_pm": 1.846,
    "resource": {
@@ -41277,9 +41388,9 @@
     "hp_regen": 1.3,
     "hp_regen_per_level": 0.18,
     "armor": 32.0,
-    "armor_per_level": 4.6,
+    "armor_per_level": 4.9,
     "mr": 32.0,
-    "mr_per_level": 2.05,
+    "mr_per_level": 2.15,
     "ad": 60.0,
     "ad_per_level": 2.5,
     "attack_speed": 0.697,
@@ -41301,7 +41412,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9312
+    "mark": 0.9329
    },
    "takedowns_pm": 1.74,
    "resource": {
@@ -41512,9 +41623,9 @@
     "hp_regen": 1.5,
     "hp_regen_per_level": 0.15,
     "armor": 33.0,
-    "armor_per_level": 4.6,
+    "armor_per_level": 4.9,
     "mr": 32.0,
-    "mr_per_level": 2.05,
+    "mr_per_level": 2.15,
     "ad": 62.0,
     "ad_per_level": 2.0,
     "attack_speed": 0.625,
@@ -41536,7 +41647,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.954
+    "mark": 0.9556
    },
    "takedowns_pm": 1.763,
    "resource": {
@@ -41790,7 +41901,7 @@
    "ranged": false,
    "stats": {
     "hp": 650.0,
-    "hp_per_level": 114.0,
+    "hp_per_level": 119.0,
     "hp_regen": 1.6,
     "hp_regen_per_level": 0.16,
     "armor": 36.0,
@@ -41798,7 +41909,7 @@
     "mr": 32.0,
     "mr_per_level": 2.05,
     "ad": 62.0,
-    "ad_per_level": 5.0,
+    "ad_per_level": 5.1,
     "attack_speed": 0.625,
     "attack_speed_per_level": 0.02,
     "attack_speed_ratio": 0.625,
@@ -41818,7 +41929,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.8773
+    "mark": 0.8652
    },
    "takedowns_pm": 1.788,
    "resource": {
@@ -41870,7 +41981,7 @@
        "type": "physical",
        "calc": "BonusDamage",
        "scaling": {
-        "const": 154.1,
+        "const": 154.61,
         "bonus_ad": 0.3
        },
        "target": "flat",
@@ -42096,7 +42207,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2253
+    "mark": 0.233
    },
    "takedowns_pm": 2.008,
    "resource": {
@@ -42387,7 +42498,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2153
+    "mark": 0.2235
    },
    "takedowns_pm": 2.398,
    "resource": {
@@ -42428,7 +42539,8 @@
       "width": 65.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -42584,7 +42696,7 @@
    "ranged": false,
    "stats": {
     "hp": 640.0,
-    "hp_per_level": 114.0,
+    "hp_per_level": 119.0,
     "hp_regen": 1.5,
     "hp_regen_per_level": 0.16,
     "armor": 36.0,
@@ -42592,7 +42704,7 @@
     "mr": 32.0,
     "mr_per_level": 2.05,
     "ad": 63.0,
-    "ad_per_level": 4.0,
+    "ad_per_level": 4.1,
     "attack_speed": 0.625,
     "attack_speed_per_level": 0.025,
     "attack_speed_ratio": 0.625,
@@ -42612,7 +42724,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9528
+    "mark": 0.9582
    },
    "takedowns_pm": 1.812,
    "resource": {
@@ -42910,7 +43022,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9349
+    "mark": 0.934
    },
    "takedowns_pm": 1.833,
    "resource": {
@@ -42945,7 +43057,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -43170,7 +43283,7 @@
     "tenacity": 0.2
    },
    "summoners": {
-    "mark": 0.9483
+    "mark": 0.9498
    },
    "takedowns_pm": 1.816,
    "resource": {
@@ -43418,7 +43531,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2787
+    "mark": 0.2878
    },
    "takedowns_pm": 1.98,
    "resource": {
@@ -43454,7 +43567,8 @@
       "width": 40.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -43500,7 +43614,8 @@
       "width": 40.0,
       "angle": 0.0,
       "speed": 2500,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -43684,7 +43799,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2913
+    "mark": 0.3124
    },
    "takedowns_pm": 1.96,
    "resource": {
@@ -43943,7 +44058,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.2887
+    "mark": 0.2933
    },
    "takedowns_pm": 1.997,
    "resource": {
@@ -44133,7 +44248,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.603
+    "mark": 0.6171
    },
    "takedowns_pm": 1.898,
    "resource": {
@@ -44169,7 +44284,8 @@
       "width": 50.0,
       "angle": 0.0,
       "speed": 1200,
-      "on_self": false
+      "on_self": false,
+      "missile_stops": true
      },
      "hits": [
       {
@@ -44217,7 +44333,7 @@
        "type": "magic",
        "calc": "MissileDamageTooltip",
        "scaling": {
-        "const": 55.0,
+        "const": 80.0,
         "ap": 0.1
        },
        "target": "flat",
@@ -44225,7 +44341,9 @@
        "alt": false
       }
      ],
-     "mode_overrides": [],
+     "mode_overrides": [
+      "Kiwi:TotalBaseDamage"
+     ],
      "notes": [
       "cooldown unknown; assumed 8s"
      ]
@@ -44324,7 +44442,7 @@
        "calc": "PassiveDamage",
        "scaling": {
         "const": 130.0,
-        "ap": 0.2
+        "ap": 0.4
        },
        "target": "flat",
        "per_second": false,
@@ -44376,7 +44494,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.3245
+    "mark": 0.3297
    },
    "takedowns_pm": 1.864,
    "resource": {

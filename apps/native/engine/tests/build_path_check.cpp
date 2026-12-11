@@ -88,7 +88,7 @@ eng::NumSet num_set(const Val& v) {
 using Fn = std::function<Val(const Val&)>;
 const std::map<std::string, Fn>& table() {
   static const std::map<std::string, Fn> t = {
-      {"triggers", [](const Val& a) { return eng::triggers(a[0], a[1], a[2]); }},
+      {"triggers", [](const Val& a) { return eng::triggers(a[0], a[1], a[2], a[3]); }},
       {"situational", [](const Val& a) {
          eng::shift_table_for(a[0].num());
          return eng::situational(a[1], a[2], a[3], a[4], eng::ids(a[5]), owned(a[6]), a[7].truthy() ? eng::AugName(aug_name) : nullptr);

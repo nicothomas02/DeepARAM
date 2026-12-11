@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { buildOrder, championPage, RECOMMENDED_MIN_PICK, scoreRows } from "@/lib/champion-page";
+import { buildOrder, championPage, OWN_ITEM_SHARE, RECOMMENDED_MIN_PICK, scoreRows } from "@/lib/champion-page";
+import cardSlotSwaps from "@/data/card-slot-swaps.json";
+import championIds from "@/data/champion-ids.json";
 import { champList } from "@/lib/champions";
 import { itemSituation, itemTier } from "@/lib/items";
 import { championAugmentStages } from "@/lib/estimates";
 import { canLead, MIN_FOLLOWING } from "@/lib/card-score";
 import coreStrictness from "@/data/core-strictness.json";
+import { readRepoJson } from "@/lib/repo-data";
 
 // Champion page builds: the core shows its boots where they're bought, then the 4th, 5th and 6th item options.
 describe("champion page core build", () => {
@@ -71,6 +74,25 @@ describe("champion augment pick order estimate", () => {
 
 // Starters, core builds, later items and rated spell pairs all rank by DeepScore, so a rare high win rate
 // doesn't outrank a common, slightly lower one.
+/** A champion's cores are AramHex's real buying orders (games on every row), and the page says they are from earlier
+ *  games exactly when AramHex carried an earlier patch's cores over to the live one (merge.py core_patch), naming a
+ *  patch whose cores are its own. */
+function expectRealCores(alias: string, p: NonNullable<ReturnType<typeof championPage>>) {
+  const cid = (championIds as Record<string, number>)[alias];
+  const raw = readRepoJson<{ aramhex_patch?: string; core_patch?: string; sources?: Record<string, string> }>(`data/cn/builds/${cid}.json`)!;
+  expect(raw.sources?.["items.core"], alias).toBe("aramhex");
+  expect(p.coreFromEarlier, alias).toBe(!!raw.core_patch);
+  if (raw.core_patch) {
+    const meta = readRepoJson<{ carried_from_earlier_patch?: string[] }>(`data/aramhex/patches/${raw.core_patch}/meta.json`);
+    expect(meta?.carried_from_earlier_patch ?? [], alias).not.toContain("cores");
+    const v = (x: string) => x.split(".").map(Number);
+    const [a, b] = [v(raw.core_patch), v(raw.aramhex_patch!)];
+    expect(a[0] < b[0] || (a[0] === b[0] && a[1] < b[1]), `${alias}: core_patch before the live AramHex patch`).toBe(true);
+  }
+  expect(p.core.length, alias).toBeGreaterThan(0);
+  expect(p.core.every((r) => (r.games ?? 0) > 0), alias).toBe(true);
+}
+
 describe("DeepScore ranking of build lists", () => {
   it("puts a common solid pick above a rare lucky one", () => {
     const ranked = scoreRows([
@@ -128,20 +150,19 @@ describe("DeepScore ranking of build lists", () => {
       const c = championPage(alias)?.core[0];
       expect(c?.items.map((i) => i % 10000).filter((i) => i === 3040 || i === 3042) ?? []).toEqual([]);
     }
-    // Since 2026-12-02 the live patch carries AramHex's own buying orders, so the cores are today's real ones, not ones
-    // from earlier games (that fallback is only for cores rebuilt from six-item builds).
+    // Since 2026-12-02 the cores are AramHex's real buying orders: the live patch's own, or, when AramHex carries an
+    // earlier patch's cores over (16.24 seq 26 reuses 16.23's), that patch's own, marked as from earlier games.
     const p = championPage("Kassadin")!;
-    expect(p.coreFromEarlier).toBe(false);
-    expect(p.core.every((r) => (r.games ?? 0) > 0)).toBe(true);
+    expectRealCores("Kassadin", p);
     // Kassadin's best real build holding his must-haves (Rod of Ages, Malignance) has no Tear item
     expect(p.core[0].items.map((i) => i % 10000)).toEqual(expect.arrayContaining([6657]));
-    expect(championPage("Annie")!.coreFromEarlier).toBe(false);
+    expectRealCores("Annie", championPage("Annie")!);
   });
 
   it("keeps the item bought first that six-item builds rank low (Yunara: Yun Tal first, Nico 2026-11-21)", () => {
     const p = championPage("Yunara")!;
-    // today's real orders (the live patch's own since 2026-12-02), not cores from earlier games
-    expect(p.coreFromEarlier).toBe(false);
+    // real orders (AramHex's newest own cores since 2026-12-02), flagged from earlier games only when carried over
+    expectRealCores("Yunara", p);
     // Since 2026-11-28 the cores are AramHex's real buying orders (newest patch with its own), so a Yun Tal-first core
     // keeps Yun Tal first; DeepScore picks between real orders (Kraken Slayer first is one too).
     expect(p.core.some((r) => r.items[0] % 10000 === 3032)).toBe(true);
@@ -290,19 +311,26 @@ describe("boot starts (Nico 2026-11-24: allow boots as starting items)", () => {
 });
 
 // Card slot swaps (Nico 2026-12-04): a later option takes a 5th/6th card slot only where real data and the simulator
-// agree (data/card-slot-swaps.json). Irelia's Ravenous Hydra (+4 pts over Wit's End, +15-27% damage in the simulator).
+// agree (data/card-slot-swaps.json). Since 2026-12-11 (Nico's card "Swap when real + sim agree") rarer items count too,
+// and a replacement whose buyers are augment-led doesn't: Irelia's Ravenous Hydra (+4 pts over Wit's End) is half Ultra
+// Hydra and Upgrade Ravenous Hydra holders, so it left her card; Xayah's Endless Hunger (+3.6 pts over Bloodthirster,
+// +1.5 in the calibrated simulator) took Bloodthirster's place.
 describe("card slot swaps", () => {
-  it("puts Ravenous Hydra on Irelia's card in place of Wit's End", async () => {
-    // the listed swap itself (card-slot-swaps.json: Irelia 3091 -> 3074), independent of the daily data
+  it("puts Voltaic Cyclosword on Riven's card in place of Black Cleaver; keeps old swaps whose card item answers an enemy", async () => {
+    // the listed swaps themselves (card-slot-swaps.json), independent of the daily data
     const { slotSwaps } = await import("@/lib/champion-page");
     const row = (i: number) => ({ items: [i], winRate: 0.5, pickRate: 0.1, lift: 0 });
+    expect(slotSwaps([row(3071), row(3053)], [row(6699)], 92).map((r) => r.items[0])).toEqual([6699, 3053]);
+    // Irelia: Wit's End answers magic damage, so the old Ravenous Hydra swap stays (Nico 2026-12-11)
     expect(slotSwaps([row(3091), row(3053)], [row(3074)], 39).map((r) => r.items[0])).toEqual([3074, 3053]);
-    // on the live card: Wit's End never stays a pick while Ravenous Hydra is one of the card's options (the 12-04
-    // stats update moved Irelia's card to a Jak'Sho core whose options no longer list Ravenous Hydra)
-    const c = championPage("Irelia")!.core[0] as { full?: { items: number[] }[]; later?: { items: number[] }[] };
+    // Xayah keeps Bloodthirster: Endless Hunger (1.5% of her games) is under the 2% swap floor (Nico's card 2026-12-11,
+    // "Raise the card swap minimum pick rate from 0.5% to 2%?"), though real games and the simulator put it ahead
+    expect(slotSwaps([row(3072), row(3053)], [row(2517)], 498).map((r) => r.items[0])).toEqual([3072, 3053]);
+    // on the live card: Black Cleaver never stays a pick while Voltaic Cyclosword is one of the card's options
+    const c = championPage("Riven")!.core[0] as { full?: { items: number[] }[]; later?: { items: number[] }[] };
     const full = c.full?.map((r) => r.items[0] % 10000) ?? [];
     const options = [...(c.later ?? []), ...(c.full ?? [])].map((r) => r.items[0] % 10000);
-    if (options.includes(3074)) expect(full).not.toContain(3091);
+    if (options.includes(6699)) expect(full).not.toContain(3071);
   });
   it("leaves a card alone without a listed swap and never doubles an item", async () => {
     const { slotSwaps } = await import("@/lib/champion-page");
@@ -332,9 +360,14 @@ describe("recommended card path (Nico 2026-12-04: popular but not good gives way
     expect(p.recommended!.core.deepScore ?? 0).toBeGreaterThanOrEqual(p.popular?.deepScore ?? 0);
   });
   it("fills its later slots only with items at least 2% of players build (Nico: Mercurial Scimitar is situational)", () => {
+    // ...unless a card slot swap put it there: those were vetted offline (real games clearly ahead in that slot and the
+    // calibrated simulator agreeing) and need only the own-players bar (Nico's card 2026-12-11, "Swap when real + sim
+    // agree": Caitlyn's Randuin's Omen, 0.9%, over Rapid Firecannon)
+    const swaps = (cardSlotSwaps as { champions: Record<string, Record<string, number>> }).champions;
     for (const a of ["Jinx", "Caitlyn", "Ahri", "Tristana"]) {
       const rec = championPage(a)?.recommended;
-      for (const r of rec?.core.full ?? []) expect(r.pickRate, `${a} ${r.items[0]}`).toBeGreaterThanOrEqual(RECOMMENDED_MIN_PICK);
+      const swapped = new Set(Object.values(swaps[String((championIds as Record<string, number>)[a])] ?? {}));
+      for (const r of rec?.core.full ?? []) expect(r.pickRate, `${a} ${r.items[0]}`).toBeGreaterThanOrEqual(swapped.has(r.items[0] % 10000) ? OWN_ITEM_SHARE : RECOMMENDED_MIN_PICK);
     }
   });
 });

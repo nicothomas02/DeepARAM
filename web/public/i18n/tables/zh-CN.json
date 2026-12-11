@@ -213,5 +213,9 @@
  "The gap as a share of the most common build's number.": "差距占最常见出装数值的比例。",
  "Builds": "出装",
  "DeepScore rates a pick from 0 to 100 against the rest of its own list: 50 is that list's average, and the letter is its tier (S 70+, A 59+, B 44+, C 32+, D below). Team shapes are compared with each other by how often teams built that way won, and shapes with few games are trusted less.": "DeepScore 将一个选择与其所在列表的其余项比较，打 0 到 100 分：50 是该列表的平均水平，字母是它的梯队（S 70+、A 59+、B 44+、C 32+、D 以下）。 阵容类型之间按照这样组建的队伍的获胜频率相互比较，对局数少的阵容类型可信度更低。",
- "DeepScore rates a pick from 0 to 100 against the rest of its own list: 50 is that list's average, and the letter is its tier (S 70+, A 59+, B 44+, C 32+, D below). Here the list is your own picks: it starts from your win rate with each and trusts the ones you've played less.": "DeepScore 将一个选择与其所在列表的其余项比较，打 0 到 100 分：50 是该列表的平均水平，字母是它的梯队（S 70+、A 59+、B 44+、C 32+、D 以下）。这里的列表是你自己的选择：从你用每个选择的胜率出发，对玩得较少的给予较低信任。"
+ "DeepScore rates a pick from 0 to 100 against the rest of its own list: 50 is that list's average, and the letter is its tier (S 70+, A 59+, B 44+, C 32+, D below). Here the list is your own picks: it starts from your win rate with each and trusts the ones you've played less.": "DeepScore 将一个选择与其所在列表的其余项比较，打 0 到 100 分：50 是该列表的平均水平，字母是它的梯队（S 70+、A 59+、B 44+、C 32+、D 以下）。这里的列表是你自己的选择：从你用每个选择的胜率出发，对玩得较少的给予较低信任。",
+ "Best case": "最佳情况",
+ "The best of every build tried for this stat: the searched builds, their items and augments mixed, and best-in-slot builds.": "该项数据试过的所有出装中最好的：搜索找到的出装、它们的装备与强化符文混搭，以及最优出装。",
+ "How much the best case adds over the most common build.": "最佳情况比最常见出装多出多少。",
+ "Seconds alive in a fight, averaged over the fights.": "每场战斗存活的秒数，取所有战斗的平均。"
 }

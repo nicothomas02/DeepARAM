@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { execSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -8,6 +9,17 @@ const PATCHES = join(process.cwd(), "..", "data", "cn", "history", "patches.csv"
 const LIVE_PATCH = existsSync(PATCHES)
   ? (readFileSync(PATCHES, "utf8").trim().split(/\r?\n/).at(-1)?.split(",")[0] ?? "")
   : "";
+
+// Which version of the site this is: the deployed commit (Cloudflare's build sets WORKERS_CI_COMMIT_SHA), else the
+// local git commit. The error page compares it with /api/version to spot a tab still running an older version.
+const gitHead = () => {
+  try {
+    return execSync("git rev-parse HEAD", { stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
+  } catch {
+    return "";
+  }
+};
+const BUILD = (process.env.WORKERS_CI_COMMIT_SHA || process.env.GITHUB_SHA || gitHead()).slice(0, 12);
 
 // Sent with every page. The site frames its own /embed pages, so framing is limited to itself.
 // The content policy only reports for now (inline theme scripts, embeds); enforce it once it's quiet.
@@ -46,7 +58,7 @@ const ISOLATED = [
 ];
 
 const nextConfig: NextConfig = {
-  env: { DEEPARAM_LIVE_PATCH: /^\d+\.\d+$/.test(LIVE_PATCH) ? LIVE_PATCH : "" },
+  env: { DEEPARAM_LIVE_PATCH: /^\d+\.\d+$/.test(LIVE_PATCH) ? LIVE_PATCH : "", DEEPARAM_BUILD: BUILD },
   async headers() {
     return [
       { source: "/:path*", headers: SECURITY_HEADERS },

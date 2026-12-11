@@ -1,0 +1,19 @@
+usual spread (sd within champion): enemy CC 3.37 s/min, magic share 0.144, poke mages 0.99, game 4.7 min
+Mercurial          69 buyers: cc +0.296 (z +0.8), mag +0.050 (z +2.8), poke +0.466 (z +3.4), mins +3.299 (z +8.0)
+QSS                18 buyers: cc +0.102 (z +0.1), mag +0.010 (z +0.2), poke +0.438 (z +1.6), mins +0.235 (z +0.5)
+Kaenic Rookern    388 buyers: cc +0.576 (z +3.0), mag +0.078 (z +11.1), poke +0.361 (z +6.8), mins +2.052 (z +10.4)
+Maw               173 buyers: cc +0.479 (z +1.9), mag +0.093 (z +9.4), poke +0.366 (z +4.7), mins +2.333 (z +9.6)
+Force of Nature   200 buyers: cc +0.732 (z +2.6), mag +0.099 (z +10.4), poke +0.387 (z +4.8), mins +2.520 (z +9.1)
+Spirit Visage     880 buyers: cc +0.549 (z +4.5), mag +0.034 (z +7.2), poke +0.111 (z +3.3), mins +1.571 (z +12.2)
+Kaenic minus Maw buyers (difference of within-champion deviations):
+  cc: +0.097 +- 0.310 (z +0.3)
+  mag: -0.015 +- 0.012 (z -1.2)
+  poke: -0.005 +- 0.095 (z -0.1)
+  mins: -0.281 +- 0.312 (z -0.9)
+win % of buyers by enemy poke mages (0-1 vs 2+) and magic share (below/above champion usual):
+  Kaenic Rookern poke: high 53% of 268, low 45% of 120
+  Kaenic Rookern mag: high 52% of 273, low 45% of 115
+  Maw poke: high 52% of 121, low 35% of 52
+  Maw mag: high 49% of 130, low 40% of 43
+  Mercurial poke: high 47% of 47, low 50% of 22
+  Mercurial mag: high 48% of 44, low 48% of 25

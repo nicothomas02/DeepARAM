@@ -490,5 +490,7 @@
  "New augment: no games with it on this champion yet, so its DeepScore is projected.": "Augment baru: belum ada game dengannya pada champion ini, jadi DeepScore-nya diproyeksikan.",
  "New augment: no games with it on this champion yet, and no projection.": "Augment baru: belum ada game dengannya pada champion ini, dan belum ada proyeksi.",
  "Relies on both augments": "Bergantung pada kedua augment",
- "Relies on one of these augments": "Bergantung pada salah satu augment ini"
+ "Relies on one of these augments": "Bergantung pada salah satu augment ini",
+ "Item options by slot": "Pilihan item per urutan",
+ "Few games: the buying order comes from {n} buys of this slot.": "Sedikit game: urutan beli berasal dari {n} pembelian di urutan ini."
 }

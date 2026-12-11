@@ -1,0 +1,9 @@
+{
+ "_note": "Best-in-slot builds from the augment research (research/augment-interactions/bis.py, best_case: four augments from the champion's live Mayhem pool and the items searched for them; boots and the first five items, the six slots). tools/build_sim_leaderboards.py tries each in the champion's Best case leaderboards. Projected (Simulator).",
+ "builds": {
+  "Yunara": [
+   {"items": ["berserkers", "botrk", "runaans", "yuntal", "endless_hunger", "infinity_edge"],
+    "augments": ["double_tap", "dual_wield", "master_of_duality", "tickle_monster"]}
+  ]
+ }
+}

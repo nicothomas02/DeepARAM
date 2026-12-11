@@ -14,7 +14,8 @@ And on the live patch:
   data/cn/augments.json                   each augment's win rate and pick rate over all champions
   data/cn/builds/<id>.json                augments (real games + wins), boots, single items, 3-item cores (when the
                                           cores are this patch's own); 101 keeps skill orders, starting items,
-                                          six-item builds and teammates
+                                          six-item builds and teammates. Tables AramHex carried over from an earlier
+                                          patch come from that patch with its own counts (core_patch, items_patch)
   data/fill/spells_games.json             real summoner spell pairs (estimated: false)
 Each replaced file gets "aramhex" in its source notes. Standard library only.
 
@@ -249,13 +250,20 @@ def row(ids, g, w, denom, pooled=None):
 
 
 def pooled_table(live, name, cid, key=None, drift=None):
-    """common.pool for one champion's rows in one table, with the earlier patches that have the table."""
+    """common.pool for one champion's rows in one table, with the earlier patches that have the table. A patch whose
+    table AramHex carried over from an earlier one is that patch's games again, not more games: it is skipped, and the
+    pool starts from the table's own patch (pooling 16.24's copy of 16.23's boots with 16.23 counted 16.23 twice)."""
+    src = ah.own_patch(live, name)
     hist = []
-    for p in [live] + ah.earlier(live):
+    for p in ([src] + ah.earlier(src, n=len(ah.patches()))) if src else []:
+        if name in ah.carried(p):
+            continue
         t = (ah.load(p, name) or {}).get(cid)
         if t is None:
             break
         hist.append(t["items"] if key == "items" else t)
+        if len(hist) > ah.POOL_DEPTH:
+            break
     return ah.pool(hist, drift=drift) if hist else {}
 
 
@@ -398,12 +406,17 @@ def pool_starts(rows, g_all, cid, hist):
             r["pooled"] = {"win_rate": p[0], "games": p[1], "patches": p[2]}
 
 
-def merge_builds(check, live):
+def merge_builds(check, live, carry=False):
     heroes = ah.load(live, "heroes") or {}
     A = ah.load(live, "augments") or {}
     info = ah.load(live, "augment_info") or {}
-    items = ah.load(live, "items") or {}
-    boots = ah.load(live, "boots") or {}
+    # Items and boots held at game end: the newest patch with its own (16.24 seq 26 carries 16.23's), with that patch's
+    # own counts and pick rates, marked items_patch like core_patch. Read as the live patch's, they listed whole-patch
+    # 16.23 games against one day of 16.24 champion games (Yasuo's Yun Tal 3.6M vs 557k).
+    items_patch = ah.own_patch(live, "items")
+    items = (ah.load(items_patch, "items") or {}) if items_patch else {}
+    boots_patch = ah.own_patch(live, "boots")
+    boots = (ah.load(boots_patch, "boots") or {}) if boots_patch else {}
     cores = ah.load(live, "cores") or {}
     own_cores = "cores" not in ah.carried(live)
     # A patch whose cores AramHex carried over from an earlier one (16.23 reuses 16.22's) takes that patch's own
@@ -450,8 +463,18 @@ def merge_builds(check, live):
             if pn > 1:
                 r["pooled"] = {"win_rate": pw, "games": pg, "patches": pn}
             rows.append((info.get(a), r))
+        if rows and carry:
+            # Carry-over days: augments new on the live patch (AramHex has never seen them, 16.24: King Me, Surge Field)
+            # keep 101's game-less rows after the carried ones, in 101's rarity. The site gives them a Projected
+            # DeepScore (card-score.ts projectedLead) and ranks the real rows on games alone (#1197).
+            old = b.get("augments") or {}
+            tier = {r["id"]: k for k in RARITY for r in old.get(k, [])}
+            known = {int(a) for a in info} | {int(a) for v in A.values() for a in v}
+            have = {r["id"] for _, r in rows}
+            new = [r for r in old.get("all", []) if "games" not in r and r["id"] not in have and r["id"] not in known]
+            rows += [(tier.get(r["id"]), r) for r in new]
         if rows:
-            rows.sort(key=lambda x: -x[1]["games"])
+            rows.sort(key=lambda x: -x[1].get("games", -1))
             augs = {"all": [r for _, r in rows]}
             for k in RARITY:
                 augs[k] = [r for t, r in rows if t == k]
@@ -505,6 +528,10 @@ def merge_builds(check, live):
         for k in ("items.core", "items.other"):
             if src.get(k) == "aramhex" and k in (b.get("derived") or []):
                 b["derived"] = [x for x in b["derived"] if x != k]
+        if ti and ti["items"] and items_patch != live:
+            b["items_patch"] = items_patch
+        else:
+            b.pop("items_patch", None)
         b["sources"] = src
         b["aramhex_patch"] = live
         write_json(path, b, check, compact=True)
@@ -628,12 +655,12 @@ def main():
         # like a stale one (champion win and pick rates stay on 101's current numbers) and the augment, item, boots,
         # core and spell tables carry over from AramHex's latest patch, marked by aramhex_patch. Keeping 101's
         # first-day tables instead cut the lists to 101's top rows (16.24 day one: Malphite's items 97 -> 9) and moved
-        # 33 build tests (2026-12-10). Augments new on the live patch (16.24: King Me, Surge Field) join the lists when
-        # AramHex publishes it: a row without real games would turn real-games DeepScore off for the whole champion.
+        # 33 build tests (2026-12-10). Augments new on the live patch (16.24: King Me, Surge Field) keep 101's game-less
+        # rows (merge_builds carry), which the site scores as Projected.
         print(f"live patch {live}: AramHex doesn't have it yet, its tables carry over from {prev} "
               f"(champion win/pick rates stay on 101)")
         merge_live_augments(a.check, prev)
-        nb = merge_builds(a.check, prev)
+        nb = merge_builds(a.check, prev, carry=True)
         merge_spells(a.check, prev)
         print(f"live patch {live}: AramHex {prev} builds for {nb} champions")
     else:
