@@ -6203,8 +6203,6 @@ html[dir="rtl"] .rank-v {
   }
 }
 
-
-
 /* My Stats on the account page */
 .my-stats {
   margin-top: 40px;
@@ -7046,14 +7044,9 @@ html[data-view="detailed"] .wr-ci {
 }
 
 /* Champion page cells are narrow fixed columns: the tag goes on its own line under the number. */
-.cp-cell .wr-few,
-.cp-late-what .wr-few {
+.cp-cell .wr-few {
   display: table;
   margin: 0.2em 0 0 auto;
-}
-
-.cp-late-what .wr-few {
-  margin-left: 0;
 }
 
 .cp-strip .cp-cell .wr-few,
