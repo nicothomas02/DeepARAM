@@ -5552,11 +5552,6 @@ private:
             for (auto& tr : trigs_)
                 if (static_cast<int>(get(*tr.fx, "trig_on")) == OnChannel) fireTrig(tr, nullptr, a.lock, a.lock + 0.5);
         if (a.slot == 'R') { onUltimate(shot.hits); itemUltimate(); }
-        // trig_arm_bound: only the augment's own ability, when it hits a champion, arms it (CRIMSON COBALT: "Enemy
-        // champions damaged by [the ability] are marked for 4 seconds. Attacking a marked enemy consumes the mark").
-        if (!targets.empty() && !a.hits.empty())
-            for (auto& tr : trigs_)
-                if (get(*tr.fx, "trig_arm_bound") > 0 && castingBound(*tr.fx)) tr.armedAt = t_;
         curSlot_ = 0;
         curIdx_ = static_cast<size_t>(-1);
         passivesCast(chain ? 1 : a.casts, !targets.empty() && !a.hits.empty());
@@ -5565,7 +5560,7 @@ private:
             spellbladeArmedAt_ = t_;
         }
         for (auto& tr : trigs_)
-            if (get(*tr.fx, "trig_cast_window") > 0 && get(*tr.fx, "trig_arm_bound") <= 0) tr.armedAt = t_;
+            if (get(*tr.fx, "trig_cast_window") > 0) tr.armedAt = t_;
     }
     // An on-hit empowered attack (The Boom and the Bass, Sap Magic) puts its on-hit effect on that attack's bolts
     // too (Runaan's Hurricane's bolts: Nico, in game 2026-12-04, Zeri with The Boom and the Bass).
@@ -5983,7 +5978,7 @@ private:
         for (const auto& ab : ch_.abilities)
             if (ab.castEveryAttacks > 0 && attackCastN_++ % ab.castEveryAttacks == 0)
                 for (auto& tr : trigs_)
-                    if (get(*tr.fx, "trig_cast_window") > 0 && get(*tr.fx, "trig_arm_bound") <= 0) tr.armedAt = t_;
+                    if (get(*tr.fx, "trig_cast_window") > 0) tr.armedAt = t_;
         if (cleanCuts_ > 0 && t_ < cleanCutsUntil_) {  // Clean Cuts: this attack shoots a Feather that stays planted
             --cleanCuts_;
             feathers_.push_back(t_ + FX("feather_duration"));
