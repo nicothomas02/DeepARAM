@@ -485,5 +485,11 @@
  "Few games: the buying order comes from {n} buys of this slot.": "Ít trận: thứ tự mua lấy từ {n} lượt mua ở vị trí này.",
  "Other": "Khác",
  "See more builds: {n}": "Xem thêm lối lên đồ: {n}",
- "Few games": "Ít trận"
+ "Few games": "Ít trận",
+ "No augments": "Không lõi nâng cấp",
+ "Any augments": "Mọi lõi nâng cấp",
+ "Augments in the numbers": "Lõi nâng cấp trong số liệu",
+ "Leaves out players an augment led to the item, as the DeepScores do.": "Bỏ qua người chơi mua món này vì lõi nâng cấp, như DeepScore.",
+ "Every player, augments or not. Icons mark the augments that lead players to an item.": "Mọi người chơi, có hay không lõi nâng cấp. Biểu tượng đánh dấu lõi khiến người chơi mua món đó.",
+ "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "Khiến người chơi mua món này: {pct} người mua đã chọn lõi như vậy. Chế độ Không lõi nâng cấp bỏ qua họ."
 }

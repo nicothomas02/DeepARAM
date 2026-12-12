@@ -485,5 +485,11 @@
  "Few games: the buying order comes from {n} buys of this slot.": "เกมน้อย: ลำดับการซื้อมาจากการซื้อ {n} ครั้งในลำดับนี้",
  "Other": "อื่น ๆ",
  "See more builds: {n}": "ดูบิลด์เพิ่มเติม: {n}",
- "Few games": "เกมน้อย"
+ "Few games": "เกมน้อย",
+ "No augments": "ไม่รวมออคเมนต์",
+ "Any augments": "รวมทุกออคเมนต์",
+ "Augments in the numbers": "ออคเมนต์ในตัวเลข",
+ "Leaves out players an augment led to the item, as the DeepScores do.": "ไม่นับผู้เล่นที่ซื้อไอเทมนี้เพราะออคเมนต์ เหมือนกับ DeepScore",
+ "Every player, augments or not. Icons mark the augments that lead players to an item.": "ผู้เล่นทุกคน ไม่ว่าจะมีออคเมนต์หรือไม่ ไอคอนแสดงออคเมนต์ที่ทำให้ผู้เล่นซื้อไอเทม",
+ "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "ทำให้ผู้เล่นซื้อไอเทมนี้: {pct} ของผู้ซื้อเลือกออคเมนต์แบบนี้ มุมมองไม่รวมออคเมนต์จะไม่นับพวกเขา"
 }

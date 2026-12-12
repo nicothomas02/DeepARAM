@@ -485,5 +485,11 @@
  "Few games: the buying order comes from {n} buys of this slot.": "Sedikit game: urutan beli berasal dari {n} pembelian di urutan ini.",
  "Other": "Lainnya",
  "See more builds: {n}": "Lihat build lainnya: {n}",
- "Few games": "Sedikit game"
+ "Few games": "Sedikit game",
+ "No augments": "Tanpa augment",
+ "Any augments": "Augment apa pun",
+ "Augments in the numbers": "Augment dalam angka",
+ "Leaves out players an augment led to the item, as the DeepScores do.": "Mengecualikan pemain yang dibawa augment ke item ini, seperti DeepScore.",
+ "Every player, augments or not. Icons mark the augments that lead players to an item.": "Semua pemain, dengan augment atau tidak. Ikon menandai augment yang membawa pemain ke item.",
+ "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "Membawa pemain ke item ini: {pct} pembelinya mengambil augment seperti itu. Tanpa augment mengecualikan mereka."
 }

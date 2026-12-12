@@ -1467,6 +1467,10 @@ const scoreSinglesWith = (list: ItemRow[]): ItemRow[] => {
   return scored.length ? scoreRows(scored, FIT.items, { bound: true, extra }) : extra;
 };
 
+/** All items scored with every player, augment-driven ones in (the All items "Any augments" view, Nico 2026-12-11). */
+export const tieredAnyAugments = (list: ItemRow[]): ItemRow[] =>
+  tiered(list.map((r) => ({ ...r, augmentFree: undefined, deepScore: undefined, deepEdge: undefined })));
+
 /** Every single item the champion builds, grouped by shop tier (Legendary, Boots, Epic...) and best DeepScore first within each tier. */
 function tiered(list: ItemRow[]): ItemRow[] {
   const seen = new Set<number>();
