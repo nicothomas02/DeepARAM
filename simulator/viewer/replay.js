@@ -2024,6 +2024,10 @@
   track.addEventListener("pointerup", () => { dragging = false; });
 
   // ---------- 3D models ----------
+  // Enemy models already asked for in this fight (prefetchModels), and how many seconds of the fight ahead to fetch.
+  /** @type {Set<string>} */
+  const modelsAhead = new Set();
+  const MODELS_AHEAD = 6;
   // Starts loading every champion's model (and drops the last fight's).
   function teamModels() {
     const M = window.Models3D;
@@ -2049,7 +2053,10 @@
     const M = window.Models3D;
     if (!M || !M.ok || !champ) return;
     const id = champ.id;
-    M.setFight(id, trace.fight.team).then((ok) => {
+    // Only your champion here: a replay's enemies (up to 32, one after another) load just before they come in
+    // (prefetchModels). Loading them all at once downloaded 10 to 40 MB of models on every visit.
+    modelsAhead.clear();
+    M.setFight(id, []).then((ok) => {
       if (!champ || champ.id !== id) return;
       modelMode = ok;
       video.pause();
@@ -2058,6 +2065,19 @@
         ? T("Click an ability (or press Q, W, E, R) and your champion casts it in the arena.")
         : T("No model for this champion yet, so casts play the ability's preview instead.");
     });
+  }
+  // The models of the enemies who come in within the next few seconds of the fight (more at a faster speed),
+  // so each one is there when it arrives without fetching the ones who come in later, or never once the
+  // visitor moves on. Each champion is asked for once per fight (models3d.js keeps what it loaded).
+  /** @param {number} time */
+  function prefetchModels(time) {
+    const M = window.Models3D;
+    if (!FULL || !M || !M.ok || !fight) return;
+    const until = time + MODELS_AHEAD * Math.max(1, speed);
+    for (const sp of fight.spawns.values()) {
+      const key = String(sp.x).toLowerCase();
+      if (sp.t <= until && !modelsAhead.has(key)) { modelsAhead.add(key); M.prefetch(sp.x); }
+    }
   }
   // Ability button or key: the model's animation, or the clip without a model.
   /** @param {string} slot */
@@ -3391,6 +3411,7 @@
         }
         mapEvents(before, t);
       }
+      prefetchModels(t);
       syncAmbience();
       const s = drawArena(t, reduceMotion ? 0 : dt);
       drawPlayhead();

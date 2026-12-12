@@ -173,7 +173,8 @@
  ],
  "Gwen": [
   {
-   "trigger": "attack"
+   "trigger": "hit",
+   "why": "A Thousand Cuts: her basic attacks on-hit, the centre of each Snip Snip! snip and Needlework deal it (League wiki); Snip Snip! applies it once per snip (passive_per_hit), Needlework once per cast (ASSUMPTION: the wiki doesn't say whether each needle does)"
   }
  ],
  "Hwei": [

@@ -379,3 +379,32 @@ def test_zeri_attack_speed_cap_turns_into_ad(run_sim, tmp_path):
     attacks = [e["t"] for e in json.loads(trace.read_text())["events"] if e["k"] == "attack"]
     gaps = [y - x for x, y in zip(attacks, attacks[1:])]
     assert len(gaps) >= 3 and statistics.median(gaps) >= 1 / 1.5, gaps
+
+
+def test_zeri_excess_counts_bonus_attack_speed_percent_and_overcharge_lifts_the_cap(run_sim, tmp_path):
+    """The wiki (Burst Fire notes): the bonus AD counts excess BONUS attack speed percent, not raw attack speed, so 50%
+    more bonus attack speed over the cap is 0.6 x 50 = 30 AD. Lightning Crash's Overcharge raises the cap to
+    1.5 + 0.625 x 0.3 and only its own attack speed goes past 1.5 (Template:Data Zeri/Lightning Crash), so while it
+    lasts she attacks faster than at the cap (coordinator relay from the website thread, 2026-12-11)."""
+    import json
+    import statistics
+
+    def ad(bonus_as):
+        out = run_sim("mayhem_sim", ["--champ", "Zeri", "--set", f"level=18,bonus_as={bonus_as}", "--sheet"], check=True)
+        return json.loads(out.stdout)["sheet"]["attackDamage"]
+
+    assert ad(3.0) - ad(2.5) == pytest.approx(30.0, abs=0.05)
+    trace = tmp_path / "zeri_r.json"
+    run_sim("mayhem_sim", ["--champ", "Zeri", "--items", "berserkers,runaans,botrk,yuntal", "--set",
+                           "team_size=1,level=18,enemy_damage_scale=0,bonus_as=1",
+                           "--trials", "1", "--seed", "2", "--trace", trace], check=True)
+    events = json.loads(trace.read_text())["events"]
+    r_at = [e["t"] for e in events if e["k"] == "cast" and e.get("s") == "R"]
+    assert r_at, "she casts Lightning Crash"
+    attacks = [e["t"] for e in events if e["k"] == "attack"]
+    gaps = [(x, y - x) for x, y in zip(attacks, attacks[1:]) if y - x < 1.5]  # steady attacking, no walks or casts
+    inside = [g for x, g in gaps if r_at[0] + 0.5 <= x <= r_at[0] + 4.5]
+    outside = [g for x, g in gaps if not r_at[0] - 1 <= x <= r_at[0] + 6]
+    # Over the cap either way, so Overcharge's own 30% (x 0.625) is what speeds her up: 1.6875 / 1.5.
+    assert len(inside) >= 3 and len(outside) >= 3
+    assert statistics.median(inside) < statistics.median(outside) / 1.08, (inside, outside)

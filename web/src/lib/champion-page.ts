@@ -590,6 +590,10 @@ export function tabDeepCore(alias: string, b: Pick<BuildOption, "style" | "core"
 /** Share of the champion's players an item needs to fill a later slot of the Recommended card path (Nico 2026-12-04:
  *  2% for now, may change). */
 export const RECOMMENDED_MIN_PICK = 0.02;
+/** A card swap's replacement (card-slot-swaps.json) may be a 1-2% item: the swap file lets one in only when its real lead
+ *  is 3+ standard errors and 2+ pts on augment-free games (Nico 2026-12-11: "If win rate is significantly higher for some
+ *  low pr items around 1-2%, can they be used?"; owner archive +3.6 +- 8.7 pts vs the card item, research/card-slots). */
+export const SWAP_MIN_PICK = 0.01;
 /**
  * A niche or played style real players build in at least this share of the champion's games may take the default when
  * its items clearly win more than the default's (styleContender). Nico chose 2026-12-11 (card "Let well-played styles
@@ -929,9 +933,10 @@ export function championPage(alias: string): ChampionPage | null {
     const lateFits = (i: number) => fits(i) && !grows({ items: [i], winRate: 0, pickRate: 0, lift: 0 });
     // A swap's replacement was vetted offline (card-slot-swaps.json: real games clearly ahead in that slot and the
     // simulator agreeing) and needs the Recommended floor too (Nico's card 2026-12-11, "Raise the card swap minimum pick
-    // rate from 0.5% to 2%?": in archive games the swaps never saw, replacements under 2% lost to the card item).
+    // rate from 0.5% to 2%?": in archive games the swaps never saw, replacements under 2% lost to the card item), or
+    // SWAP_MIN_PICK where the swap file holds a 1-2% item that clears its stricter bar (research/card-slots/slot_swaps_rare.py).
     const swapPool = afterCore(row, single, full).filter((r) => !away.has(r.items[0] % 10000) && critOk(r.items[0]) && !grows(r)
-      && (single.find((s) => s.items[0] === r.items[0])?.pickRate ?? 0) >= RECOMMENDED_MIN_PICK);
+      && (single.find((s) => s.items[0] === r.items[0])?.pickRate ?? 0) >= SWAP_MIN_PICK);
     const picks = rolePairPicks(alias, slotSwaps(realFullPicks(row, full, single, slotsLate ?? undefined, isBoots, 6, lateFits, need) ?? fullPicks(row, slotsLate ?? undefined, later.filter((r) => !grows(r))), swapPool, id, buildOrder(row)), pool.filter((r) => !grows(r)), buildOrder(row), slotsLate ?? undefined);
     // Never two items of one game limit group (lib/item-limits.ts), against the core or an earlier pick.
     const kept = withoutClashes(picks.map((r) => r.items[0]), buildOrder(row));
