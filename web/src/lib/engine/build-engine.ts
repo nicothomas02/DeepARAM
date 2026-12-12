@@ -57,7 +57,7 @@ import rolePairsData from "../../data/role-pairs.json";
 import enemyAnswersData from "../../data/enemy-answers.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.115";
+export const ENGINE_VERSION = "1.4.116";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -466,7 +466,7 @@ export const ULTIMATE_AUGMENTS = new Set(["arcaneaxiom", "canttouchthis", "doom"
 /** Augments that need the Mark summoner spell, the Flash summoner spell, or replace a summoner spell with their own. */
 export const MARK_AUGMENTS = new Set(["biggestsnowballever", "holysnowball", "pinball", "snowblast", "snowday"]);
 export const FLASH_AUGMENTS = new Set(["flashy", "flash2", "flashbang"]);
-export const SPELL_AUGMENTS = new Set(["bladewaltz", "brassblast", "clowncollege", "empyreanpromise", "getjinxed", "growthspurt", "poltergeist", "spinmerightround", "totentanz"]);
+export const SPELL_AUGMENTS = new Set(["bladewaltz", "brassblast", "clowncollege", "empyreanpromise", "getjinxed", "growthspurt", "poltergeist", "spinmerightround", "surgefield", "totentanz"]);
 /** Augments the game only offers once you hold another (wiki: Flashbang "cannot be rolled unless you have the Flashy
  *  augment"): without it they are never drawn, so they count in no reroll pool and as no combo partner. */
 export const REQUIRES: Record<number, number[]> = { 1187: [1116], 187: [116] };
