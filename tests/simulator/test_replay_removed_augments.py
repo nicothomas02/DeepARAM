@@ -21,13 +21,14 @@ def test_removed_augments_join_the_live_ones():
     live = load_json(DATA_DIR / "augments.json")["augments"]
     old = load_json(DATA_DIR / "removed" / "augments.json")["augments"]
     assert extra[:2] == ["--trials", "5"] and extra[2] == "--game-data"
-    merged = json.load(open(os.path.join(extra[3], "augments.json")))["augments"]
+    folder = os.path.join(SIM_DIR, extra[3])  # relative to the simulator folder, where replay() runs the sim
+    merged = json.load(open(os.path.join(folder, "augments.json")))["augments"]
     # Live augments keep the live file's entries (the removed file's copies of them go stale).
     assert all(merged[k] == v for k, v in live.items())
     assert "critical_missile" in merged and "critical_missile" not in live
     assert removed[old["critical_missile"]["id"]] == "critical_missile"
     assert not set(removed.values()) & set(live)
-    shutil.rmtree(extra[3])  # replay() removes it; called alone, the test does
+    shutil.rmtree(folder)  # replay() removes it; called alone, the test does
 
 
 def test_a_given_game_data_folder_is_left_alone():
@@ -64,5 +65,6 @@ def test_a_game_with_a_removed_augment_replays(tmp_path):
         archive_check.with_removed_augments = real
     assert errors == 0, errs
     assert replayed == 1 and len(rows) == 10
-    assert os.path.dirname(seen[0]) == os.path.abspath(DATA_DIR)
-    assert not os.path.exists(seen[0])
+    # relative to the simulator folder: the XPS runs the WASM build, which sees only simulator/data
+    assert seen[0].startswith("data/.replay-augs-")
+    assert not os.path.exists(os.path.join(SIM_DIR, seen[0]))

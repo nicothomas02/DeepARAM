@@ -59,13 +59,16 @@ def with_removed_augments(extra):
     ids = {v["id"] for v in live["augments"].values()}
     old = {k: v for k, v in json.load(open(removed, encoding="utf-8"))["augments"].items() if k not in live["augments"] and v["id"] not in ids}
     live["augments"].update(old)
-    # The scratch folder sits inside the data folder, not the system temp folder: a simulator that can't see the
-    # system temp folder (the XPS runner, 2026-12-12: every game failed until the file was copied into data/) still
-    # finds it. replay() removes it when done.
+    # The scratch folder sits inside the data folder, not the system temp folder, and is passed relative to the
+    # simulator folder (replay() runs the sim there) when it is under it. The XPS runner has no C++ compiler and runs
+    # the committed WASM build through Node (sim_wasm.mjs), which sees only the copy of simulator/data mounted into its
+    # virtual file system: a system temp path doesn't exist there ("cannot open ...Temp/replay-augs-X/champions.json",
+    # 2026-12-12, every game failed). replay() removes the folder when done.
     d = tempfile.mkdtemp(prefix=".replay-augs-", dir=data)
     with open(os.path.join(d, "augments.json"), "w", encoding="utf-8") as f:
         json.dump(live, f)
-    return extra + ["--game-data", d], {v["id"]: k for k, v in old.items()}
+    rel = os.path.relpath(d, SIM) if os.path.abspath(d).startswith(os.path.abspath(SIM) + os.sep) else d
+    return extra + ["--game-data", rel.replace(os.sep, "/")], {v["id"]: k for k, v in old.items()}
 
 
 def replay(players_path, damage_path, trials="60", extra=(), patches=(), sim=None, upto=None, augs_upto=None, seed=7):
@@ -83,7 +86,7 @@ def replay(players_path, damage_path, trials="60", extra=(), patches=(), sim=Non
         return _replay(players_path, damage_path, trials, extra, removed_ids, patches, sim, upto, augs_upto, seed)
     finally:
         if len(extra) > len(given):  # the scratch --game-data folder with_removed_augments made
-            shutil.rmtree(extra[-1], ignore_errors=True)
+            shutil.rmtree(os.path.join(SIM, extra[-1]), ignore_errors=True)
 
 
 def _replay(players_path, damage_path, trials, extra, removed_ids, patches, sim, upto, augs_upto, seed):
