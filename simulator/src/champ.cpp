@@ -269,6 +269,10 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ps.abilityDamage = p["ability_damage"].asBool(false);
         ps.onHitEffect = p["onhit_effect"].asBool(false);
         ps.unseen = p["unseen"].asBool(false);
+        ps.within = std::max(0.0, p["within"].asNumber(0));
+        ps.slots = p["slots"].asString("");
+        ps.missingAmp = std::max(0.0, p["missing_amp"].asNumber(0));
+        ps.missingMax = std::max(0.0, p["missing_max"].asNumber(0));
         ps.lifestealEff = std::max(0.0, p["lifesteal_eff"].asNumber(0));
         for (const auto& h : p["hits"].arr) ps.hits.push_back(hitOf(h));
         for (const auto& h : p["aoe_hits"].arr) ps.aoeHits.push_back(hitOf(h));
@@ -6321,6 +6325,10 @@ private:
             if (again && (!p.onHitEffect || p.trigger == T::AfterAbility || (!primary && p.every > 1) || skipped('I'))) continue;
             if (p.needsStunned && (t_ >= e->ccUntil || e->frozenUsed == e->ccUntil)) continue;
             if (p.readySlot && !slotReady(p.readySlot)) continue;  // Static Field: only while R is off cooldown
+            // Samira's blade: attacks only on targets within reach (edge to edge, ASSUMPTION: the wiki doesn't say which),
+            // ability hits only from the listed abilities.
+            if (attack && p.within > 0 && distTo(*e) - rules_.hitbox > p.within) continue;
+            if (!attack && !p.slots.empty() && p.slots.find(curSlot_) == std::string::npos) continue;
             if (p.stackTick > 0) {
                 // A stack on the target; one strikes it every stackTick seconds (zapPassives). On-hit effects applied
                 // again (Blade Waltz, Statikk Shiv's bounces) add a whole stack. ASSUMPTION: their reduced
@@ -6388,9 +6396,11 @@ private:
             const double ownCrit = p.critMult > 0 ? 1.0 + crit_ * (p.critMult + critDamage_ - 1.0) : 1.0;
             carveSeparate_ = attack && p.ownInstance;
             for (Enemy* t : targets) {
+                const double missing = t->maxHp > 0 ? 1.0 - t->hp / t->maxHp : 0.0;
+                const double byMissing = 1.0 + p.missingAmp * (p.missingMax > 0 ? std::min(missing, p.missingMax) : missing);
                 double dealt = 0;
                 for (const auto& h : (t != e && !p.aoeHits.empty()) ? p.aoeHits : p.hits)
-                    if (t->alive) dealt += dealHit(t, hitRaw(h, *t) * eff * critF * (t == e ? ownCrit : 1.0), h, SrcPassive);
+                    if (t->alive) dealt += dealHit(t, hitRaw(h, *t) * eff * critF * byMissing * (t == e ? ownCrit : 1.0), h, SrcPassive);
                 // A passive whose damage applies life steal (League wiki kit text) heals from it like an attack.
                 if (p.lifestealEff > 0 && lifesteal_ > 0) heal(dealt * p.lifestealEff * lifesteal_ * vampStat(), true);
                 if (p.onHitEff > 0 && !again && t->alive) {

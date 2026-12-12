@@ -1188,6 +1188,12 @@ def parse_passives(bin_data, record, rules, strings, base, attack_range, notes, 
             **({"onhit_effect": True} if rule.get("onhit_effect") else {}),
             # Re-armed whenever the champion becomes unseen (Kha'Zix Unseen Threat): stealth resets its cooldown.
             **({"unseen": True} if rule.get("unseen") else {}),
+            # Samira's blade (League wiki): attacks only within reach, hits from the listed abilities, more damage the
+            # more Health the target is missing.
+            **({"within": float(rule["within"])} if rule.get("within") else {}),
+            **({"slots": rule["slots"]} if rule.get("slots") else {}),
+            **({"missing_amp": float(rule["missing_amp"])} if rule.get("missing_amp") else {}),
+            **({"missing_max": float(rule["missing_max"])} if rule.get("missing_max") else {}),
             # The innate's damage applies life steal (League wiki kit text, data/wiki/kit_facts.json); "lifesteal": false
             # in passives.json when the wiki's sentence is about another part of the innate.
             **({"lifesteal_eff": wiki_lifesteal} if wiki_lifesteal and rule.get("lifesteal", True) else {}),
