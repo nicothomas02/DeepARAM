@@ -461,13 +461,28 @@ describe("a well-played style whose items clearly win more takes the default (st
   }, 240_000);
 });
 
-// Nico 2026-12-11: "Why does Irelia build say to go bork last?"
+// Nico 2026-12-11: "Why does Irelia build say to go bork last?" The Recommended core must lead the card core by 2 SE
+// both with and without augment-driven players (champion-page.ts recommendedOf). Since augment_free.py counts a
+// champion's games from heroes.json (items.json counts fewer games, ~60% on Irelia, which had inflated every share
+// 1.4-1.7x), her Ravenous Hydra is ~45% augment-driven (was 58%) and its core's lead holds both ways, so which core
+// leads is data-dependent; what must hold is that the driven share is still applied.
 describe("augment-driven cores", () => {
-  it("keeps the card core when the other core's lead comes from augment-driven players (Irelia's Ravenous Hydra core)", () => {
+  const free = readRepoJson<{ champions: Record<string, Record<string, Record<string, [number, number]>>> }>("data/estimates/augment_free.json")!.champions;
+  it("still counts Irelia's Ravenous Hydra buyers as largely augment-driven (Ultra Hydra, Upgrade Ravenous Hydra)", () => {
+    const [share, points] = free[String(championIds.Irelia)].hold["3074"];
+    expect(share).toBeGreaterThan(0.3);
+    expect(points).toBeGreaterThan(0.5);
     const p = championPage("Irelia")!;
-    const rec = p.recommended?.core ?? p.core[0];
-    const legendaries = buildOrder(rec).filter((i) => itemTier(i) === "legendary");
-    // Blade of the Ruined King: ~78% of her players, bought first by 37 of 49 archived buyers
-    expect(legendaries[0] % 10000).toBe(3153);
+    const legendaries = buildOrder(p.recommended?.core ?? p.core[0]).filter((i) => itemTier(i) === "legendary");
+    expect([3153, 3074]).toContain(legendaries[0] % 10000);
+  });
+
+  // Nico 2026-12-11: "Could rod of ages be an augment not considered like mind to matter, overflow, double time?"
+  // Pooled over champions, Overloaded barely drives Rod of Ages (1.5x); on Qiyana 4 of her 5 archived buyers held it
+  // (12 of 96 players). augment_drivers.py's champion-level test (every augment, Benjamini-Hochberg) catches it.
+  it("counts Qiyana's Rod of Ages as mostly augment-driven (champion-level driver: Overloaded)", () => {
+    const [share, points] = free[String(championIds.Qiyana)].hold["6657"];
+    expect(share).toBeGreaterThan(0.5);
+    expect(points).toBeGreaterThan(3);
   });
 });

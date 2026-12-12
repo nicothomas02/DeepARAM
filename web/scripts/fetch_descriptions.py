@@ -4,7 +4,7 @@
   Other langs  web/public/i18n/descriptions/<code>.json, only where the text differs from English
 
 Augments: the Guide's augment text (guide/augment_details.json and guide/i18n/augments/<code>.json), which already
-has the game's values filled in. Items: the passives and actives of the client's items.json description (the stats
+has the game's values filled in (guide/augment_text.py). Items: the passives and actives of the client's items.json description (the stats
 are on the page already); an item with neither gets Data Dragon's one-line summary. A passive or active's name is
 wrapped in § so the page can set it in bold. Paragraphs are separated by a newline.
 
@@ -58,8 +58,10 @@ def augments(code):
         d = json.load(open(os.path.join(ROOT, "guide", "augment_details.json"), encoding="utf-8"))["augments"]
     else:
         d = json.load(open(os.path.join(ROOT, "guide", "i18n", "augments", f"{code}.json"), encoding="utf-8"))["augments"]
-    # The short description, else the tooltip where the description had only numbers the client doesn't hold.
-    out = {k: tidy(v.get("text")) or tidy(v.get("tooltip")) for k, v in d.items()}
+    # The full tooltip (every number filled in), else the short description; then the numbers the tooltip leaves out
+    # (cooldown, duration, radius) on a line of their own.
+    out = {k: "\n".join(x for x in (tidy(v.get("tooltip")) or tidy(v.get("text")), tidy(v.get("extra"))) if x)
+           for k, v in d.items()}
     return {k: v for k, v in out.items() if v}
 
 

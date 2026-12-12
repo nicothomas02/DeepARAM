@@ -16,7 +16,7 @@ replacement item, largest augment-free real gap first.
 
 Since Nico's verdicts on the first list (2026-12-11): an item that only pays off in some games goes in game, not on the
 card. research/rare-items/circumstances.py measures, from the owner archive (same-role players, against each
-champion's own), who buys each item: an augment that drives it (held by 15%+ of buyers at 4x+ the usual rate, z 5+,
+champion's own), who buys each item: an augment that drives it (held by 14%+ of buyers at 4x+ the usual rate, z 5+ (15% until Nico's 2026-12-12 call),
 or the 40% augment-led share above) or an enemy team it answers (buyers face more enemy magic damage, z 3+ and +3
 pts or more; more enemy marksmen or tanks, z 3+). Such an item is not added to a card (Nami's Sword of Blossoming
 Dawn: Upgrade Sword of Blossoming Dawn and Ethereal Weapon; Banshee's Veil: enemy magic), and an old swap isn't dropped
@@ -90,7 +90,9 @@ def circ(cid, i):
     return CIRC.get(f"{TAG.get(int(cid), '')}:{i % 10000}") or CIRC.get(f"All:{i % 10000}")
 def aug_driven(cid, i):
     p = circ(cid, i)
-    return bool(p) and any(obs >= 0.15 * p["n"] and lift >= 4 and z >= 5 for _, _, obs, _, lift, z in p["augs"])
+    # Nico 2026-12-12 "Lower to 14%" (was 15%): Sona's Sword of Blossoming Dawn, Upgrade Sword of Blossoming Dawn held by
+    # 30 of 204 archive buyers (14.7%), did -44 +- 20 pts in the #1293 archive before/after
+    return bool(p) and any(obs >= 0.14 * p["n"] and lift >= 4 and z >= 5 for _, _, obs, _, lift, z in p["augs"])
 def enemy_cond(cid, i):
     p = circ(cid, i)
     if not p: return None

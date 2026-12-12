@@ -38,7 +38,15 @@
    "Voltaic Cyclosword",
    3.4,
    -0.8,
-   3.3
+   3.1
+  ],
+  [
+   "graves",
+   "Bloodthirster",
+   "Endless Hunger",
+   3.0,
+   0.8,
+   2.0
   ],
   [
    "fizz",
@@ -46,15 +54,7 @@
    "Statikk Shiv",
    3.0,
    -1.1,
-   2.5
-  ],
-  [
-   "rengar",
-   "Infinity Edge",
-   "Axiom Arc",
-   1.2,
-   -0.8,
-   1.3
+   2.6
   ],
   [
    "varus",
@@ -62,7 +62,7 @@
    "Voltaic Cyclosword",
    2.2,
    -0.4,
-   2.0
+   2.2
   ],
   [
    "lulu",
@@ -70,7 +70,7 @@
    "Knight's Vow",
    3.1,
    -1.8,
-   3.5
+   3.6
   ],
   [
    "draven",
@@ -78,7 +78,7 @@
    "Voltaic Cyclosword",
    5.6,
    -0.5,
-   5.1
+   5.2
   ],
   [
    "khazix",
@@ -102,7 +102,7 @@
    "Winter's Approach",
    4.5,
    -0.0,
-   4.5
+   4.0
   ],
   [
    "diana",
@@ -110,7 +110,7 @@
    "Jak'Sho, The Protean",
    4.0,
    -1.2,
-   3.9
+   3.8
   ],
   [
    "kayn",
@@ -118,7 +118,7 @@
    "Spear of Shojin",
    3.5,
    -0.1,
-   3.0
+   3.1
   ],
   [
    "zoe",
@@ -137,20 +137,12 @@
    3.4
   ],
   [
-   "soraka",
-   "Whispering Circlet",
-   "Sword of Blossoming Dawn",
-   1.3,
-   -0.0,
-   2.3
-  ],
-  [
    "akshan",
    "Infinity Edge",
    "Voltaic Cyclosword",
    4.9,
    -0.3,
-   5.0
+   4.9
   ],
   [
    "tristana",
@@ -158,7 +150,7 @@
    "Hexoptics C44",
    3.5,
    -0.7,
-   3.4
+   3.5
   ],
   [
    "olaf",
@@ -174,15 +166,7 @@
    "Unending Despair",
    5.2,
    -0.6,
-   5.4
-  ],
-  [
-   "nunu",
-   "Rabadon's Deathcap",
-   "Jak'Sho, The Protean",
-   1.9,
-   -0.3,
-   2.1
+   5.0
   ],
   [
    "nunu",
@@ -193,12 +177,20 @@
    1.9
   ],
   [
+   "nunu",
+   "Rabadon's Deathcap",
+   "Jak'Sho, The Protean",
+   1.9,
+   -0.3,
+   1.9
+  ],
+  [
    "kindred",
    "Yun Tal Wildarrows",
    "Hexoptics C44",
    5.4,
    -0.0,
-   5.7
+   5.6
   ],
   [
    "ashe",
@@ -206,7 +198,7 @@
    "Nashor's Tooth",
    4.4,
    1.7,
-   3.6
+   3.7
   ],
   [
    "ashe",
@@ -217,20 +209,20 @@
    2.9
   ],
   [
-   "zeri",
-   "Bloodthirster",
-   "Mercurial Scimitar",
-   2.0,
-   -0.2,
-   2.0
-  ],
-  [
    "jinx",
    "Yun Tal Wildarrows",
    "Hexoptics C44",
    1.6,
    -0.6,
    1.6
+  ],
+  [
+   "senna",
+   "Moonstone Renewer",
+   "Staff of Flowing Water",
+   2.3,
+   -1.6,
+   2.7
   ],
   [
    "senna",
@@ -246,7 +238,7 @@
    "Serylda's Grudge",
    5.7,
    -1.0,
-   6.5
+   6.2
   ],
   [
    "lucian",
@@ -262,7 +254,7 @@
    "Youmuu's Ghostblade",
    2.5,
    -1.6,
-   2.1
+   2.2
   ],
   [
    "vi",
@@ -270,7 +262,7 @@
    "Overlord's Bloodmail",
    3.1,
    -0.2,
-   2.6
+   2.8
   ],
   [
    "zilean",
@@ -278,7 +270,7 @@
    "Winter's Approach",
    8.7,
    -0.1,
-   7.8
+   8.1
   ],
   [
    "aatrox",
@@ -286,7 +278,7 @@
    "Axiom Arc",
    6.6,
    0.4,
-   6.9
+   6.8
   ],
   [
    "aatrox",
@@ -294,7 +286,7 @@
    "Voltaic Cyclosword",
    4.5,
    -0.1,
-   3.5
+   3.9
   ],
   [
    "singed",
@@ -310,7 +302,7 @@
    "Hexoptics C44",
    4.3,
    -0.4,
-   4.6
+   4.4
   ],
   [
    "galio",
@@ -318,7 +310,7 @@
    "Spirit Visage",
    2.1,
    -0.1,
-   3.6
+   3.0
   ],
   [
    "karthus",
@@ -326,7 +318,7 @@
    "Rylai's Crystal Scepter",
    2.3,
    -0.5,
-   2.4
+   2.3
   ],
   [
    "chogath",
@@ -342,15 +334,15 @@
    "Phantom Dancer",
    3.5,
    1.1,
-   3.0
+   2.8
   ],
   [
    "shaco",
    "Infinity Edge",
-   "Edge of Night",
-   3.0,
-   0.3,
-   2.0
+   "Essence Reaver",
+   2.6,
+   0.2,
+   2.4
   ],
   [
    "shaco",
@@ -358,15 +350,15 @@
    "Youmuu's Ghostblade",
    1.8,
    -0.1,
-   1.2
+   1.5
   ],
   [
-   "sona",
-   "Moonstone Renewer",
-   "Sword of Blossoming Dawn",
-   3.5,
-   1.1,
-   4.2
+   "samira",
+   "Lord Dominik's Regards",
+   "Endless Hunger",
+   2.2,
+   -0.7,
+   1.8
   ],
   [
    "irelia",
@@ -375,14 +367,6 @@
    2.9,
    -0.5,
    2.9
-  ],
-  [
-   "janna",
-   "Ardent Censer",
-   "Sword of Blossoming Dawn",
-   2.1,
-   0.1,
-   3.0
   ],
   [
    "corki",
@@ -406,7 +390,7 @@
    "Jak'Sho, The Protean",
    4.6,
    -0.8,
-   4.4
+   4.5
   ],
   [
    "veigar",
@@ -422,7 +406,7 @@
    "Endless Hunger",
    4.5,
    0.9,
-   4.0
+   4.1
   ],
   [
    "swain",
@@ -430,7 +414,7 @@
    "Blackfire Torch",
    3.7,
    0.2,
-   3.6
+   3.7
   ],
   [
    "ornn",
@@ -438,7 +422,7 @@
    "Winter's Approach",
    1.7,
    -0.5,
-   3.1
+   2.4
   ],
   [
    "sylas",
@@ -470,7 +454,7 @@
    "Riftmaker",
    2.7,
    0.0,
-   2.5
+   2.7
   ],
   [
    "vayne",
@@ -486,7 +470,7 @@
    "Abyssal Mask",
    4.2,
    0.3,
-   4.8
+   4.4
   ],
   [
    "yone",
@@ -494,7 +478,7 @@
    "Phantom Dancer",
    2.2,
    -0.6,
-   2.4
+   2.5
   ],
   [
    "ambessa",
@@ -526,15 +510,7 @@
    "Terminus",
    2.2,
    -1.0,
-   2.7
-  ],
-  [
-   "ezreal",
-   "Rabadon's Deathcap",
-   "Nashor's Tooth",
-   1.4,
-   0.2,
-   1.5
+   2.5
   ],
   [
    "garen",
@@ -542,7 +518,7 @@
    "Endless Hunger",
    2.8,
    0.2,
-   1.8
+   2.1
   ],
   [
    "renata",
@@ -550,7 +526,7 @@
    "Knight's Vow",
    6.3,
    -1.6,
-   6.3
+   6.2
   ],
   [
    "renata",
@@ -574,15 +550,15 @@
    "Winter's Approach",
    2.6,
    -0.6,
-   3.6
+   2.8
   ],
   [
-   "milio",
-   "Moonstone Renewer",
-   "Sword of Blossoming Dawn",
-   1.3,
+   "zaahen",
+   "Spear of Shojin",
+   "Overlord's Bloodmail",
+   1.5,
    0.1,
-   2.1
+   1.3
   ],
   [
    "hwei",
@@ -607,28 +583,21 @@
    "Shadowflame",
    "Void Staff",
    1.2,
-   1.0
+   1.1
   ],
   [
-   "graves",
-   "Bloodthirster",
-   "Endless Hunger",
-   3.0,
-   0.5
-  ],
-  [
-   "volibear",
-   "Rabadon's Deathcap",
-   "Death's Dance",
-   1.4,
-   1.2
+   "rengar",
+   "Infinity Edge",
+   "Axiom Arc",
+   1.2,
+   0.9
   ],
   [
    "varus",
    "Runaan's Hurricane",
    "Endless Hunger",
    1.9,
-   0.7
+   1.1
   ],
   [
    "varus",
@@ -642,56 +611,56 @@
    "Jak'Sho, The Protean",
    "Hollow Radiance",
    1.5,
-   0.1
+   0.4
   ],
   [
    "khazix",
    "Serylda's Grudge",
    "Profane Hydra",
    1.4,
-   -0.4
+   0.6
   ],
   [
    "jayce",
    "Manamune",
    "Death's Dance",
    1.4,
-   0.9
+   1.0
   ],
   [
    "aurelionsol",
    "Rabadon's Deathcap",
    "Spirit Visage",
    1.3,
-   1.1
+   1.2
   ],
   [
    "kayn",
    "The Collector",
    "Black Cleaver",
    1.3,
-   0.8
+   0.9
   ],
   [
    "tristana",
    "Navori Flickerblade",
    "Kraken Slayer",
    1.2,
-   0.4
+   0.8
   ],
   [
    "braum",
    "Kaenic Rookern",
    "Hollow Radiance",
    1.8,
-   0.2
+   0.8
   ],
   [
    "braum",
    "Kaenic Rookern",
    "Frozen Heart",
    1.5,
-   0.3
+   0.9
   ],
   [
    "ashe",
@@ -701,109 +670,88 @@
    1.2
   ],
   [
-   "ashe",
-   "Rabadon's Deathcap",
-   "Bloodthirster",
-   1.2,
-   0.9
-  ],
-  [
    "tryndamere",
    "Infinity Edge",
    "Endless Hunger",
    1.3,
-   0.6
-  ],
-  [
-   "qiyana",
-   "Serylda's Grudge",
-   "Spear of Shojin",
-   1.8,
-   1.5
+   0.8
   ],
   [
    "vi",
    "Infinity Edge",
    "Voltaic Cyclosword",
    1.4,
-   1.0
+   1.1
   ],
   [
-   "samira",
-   "Lord Dominik's Regards",
-   "Endless Hunger",
-   2.2,
-   1.2
-  ],
-  [
-   "gangplank",
-   "Infinity Edge",
-   "Phantom Dancer",
-   1.6,
-   1.2
-  ],
-  [
-   "thresh",
+   "taric",
    "Jak'Sho, The Protean",
    "Randuin's Omen",
-   1.7,
-   1.1
+   1.5,
+   1.4
   ],
   [
    "trundle",
    "Spirit Visage",
    "Bloodletter's Curse",
    1.9,
-   0.8
+   1.1
   ],
   [
    "caitlyn",
    "Rapid Firecannon",
-   "Kraken Slayer",
-   1.2,
-   1.1
+   "Hubris",
+   3.7,
+   -1.8
   ],
   [
    "ornn",
    "Unending Despair",
    "Hollow Radiance",
    1.7,
-   -0.1
+   0.7
   ],
   [
-   "malphite",
-   "Rabadon's Deathcap",
-   "Frozen Heart",
-   3.1,
-   0.8
-  ],
-  [
-   "malphite",
-   "Void Staff",
-   "Thornmail",
-   2.5,
-   0.4
-  ],
-  [
-   "malphite",
-   "Void Staff",
-   "Jak'Sho, The Protean",
-   1.7,
-   -0.4
-  ],
-  [
-   "malphite",
-   "Rabadon's Deathcap",
-   "Riftmaker",
+   "blitzcrank",
+   "Shadowflame",
+   "Dusk and Dawn",
    1.5,
    1.2
   ],
   [
    "malphite",
    "Rabadon's Deathcap",
+   "Frozen Heart",
+   3.1,
+   -1.9
+  ],
+  [
+   "malphite",
+   "Void Staff",
+   "Thornmail",
+   2.5,
+   -0.8
+  ],
+  [
+   "malphite",
+   "Void Staff",
+   "Jak'Sho, The Protean",
+   1.7,
+   0.5
+  ],
+  [
+   "malphite",
+   "Rabadon's Deathcap",
+   "Riftmaker",
+   1.5,
+   1.1
+  ],
+  [
+   "malphite",
+   "Rabadon's Deathcap",
    "Hollow Radiance",
    1.3,
-   -0.1
+   -0.3
   ],
   [
    "maokai",
@@ -813,32 +761,39 @@
    1.0
   ],
   [
+   "jarvaniv",
+   "The Collector",
+   "Kaenic Rookern",
+   1.4,
+   1.2
+  ],
+  [
    "yone",
    "Lord Dominik's Regards",
    "Endless Hunger",
    1.7,
-   0.8
+   1.0
   ],
   [
    "locke",
    "Void Staff",
    "Banshee's Veil",
    1.4,
-   1.2
+   1.3
+  ],
+  [
+   "ezreal",
+   "Rabadon's Deathcap",
+   "Nashor's Tooth",
+   1.4,
+   1.0
   ],
   [
    "yorick",
    "Sundered Sky",
    "Winter's Approach",
    1.9,
-   1.7
-  ],
-  [
-   "zaahen",
-   "Spear of Shojin",
-   "Overlord's Bloodmail",
-   1.5,
-   1.2
+   1.8
   ]
  ],
  "dropped": [],
@@ -952,6 +907,12 @@
    "Shadowflame",
    "Banshee's Veil",
    "vs magic damage"
+  ],
+  [
+   "bard",
+   "Nashor's Tooth",
+   "Sword of Blossoming Dawn",
+   "augment"
   ],
   [
    "belveth",
@@ -1092,6 +1053,12 @@
    "vs marksmen"
   ],
   [
+   "janna",
+   "Ardent Censer",
+   "Sword of Blossoming Dawn",
+   "augment"
+  ],
+  [
    "jarvaniv",
    "The Collector",
    "Spirit Visage",
@@ -1200,6 +1167,12 @@
    "vs marksmen"
   ],
   [
+   "milio",
+   "Moonstone Renewer",
+   "Sword of Blossoming Dawn",
+   "augment"
+  ],
+  [
    "missfortune",
    "Rabadon's Deathcap",
    "Rite Of Ruin",
@@ -1221,6 +1194,12 @@
    "naafiri",
    "The Collector",
    "Manamune",
+   "augment"
+  ],
+  [
+   "nami",
+   "Moonstone Renewer",
+   "Sword of Blossoming Dawn",
    "augment"
   ],
   [
@@ -1263,12 +1242,6 @@
    "nunu",
    "Stormsurge",
    "Hollow Radiance",
-   "vs magic damage"
-  ],
-  [
-   "nunu",
-   "Stormsurge",
-   "Kaenic Rookern",
    "vs magic damage"
   ],
   [
@@ -1362,6 +1335,12 @@
    "vs marksmen"
   ],
   [
+   "renata",
+   "Redemption",
+   "Sword of Blossoming Dawn",
+   "augment"
+  ],
+  [
    "renekton",
    "Sundered Sky",
    "Kaenic Rookern",
@@ -1383,6 +1362,12 @@
    "seraphine",
    "Shadowflame",
    "Manamune",
+   "augment"
+  ],
+  [
+   "seraphine",
+   "Shadowflame",
+   "Sword of Blossoming Dawn",
    "augment"
   ],
   [
@@ -1410,6 +1395,18 @@
    "vs marksmen"
   ],
   [
+   "sona",
+   "Moonstone Renewer",
+   "Sword of Blossoming Dawn",
+   "augment"
+  ],
+  [
+   "soraka",
+   "Whispering Circlet",
+   "Sword of Blossoming Dawn",
+   "augment"
+  ],
+  [
    "sylas",
    "Stormsurge",
    "Archangel's Staff",
@@ -1435,21 +1432,21 @@
   ],
   [
    "taric",
-   "Jak'Sho, The Protean",
-   "Locket of the Iron Solari",
+   "Sunfire Aegis",
+   "Sword of Blossoming Dawn",
    "augment"
-  ],
-  [
-   "taric",
-   "Jak'Sho, The Protean",
-   "Randuin's Omen",
-   "vs marksmen"
   ],
   [
    "thresh",
    "Jak'Sho, The Protean",
    "Locket of the Iron Solari",
    "augment"
+  ],
+  [
+   "thresh",
+   "Jak'Sho, The Protean",
+   "Randuin's Omen",
+   "vs marksmen"
   ],
   [
    "twistedfate",
@@ -1510,6 +1507,12 @@
    "Lord Dominik's Regards",
    "Spirit Visage",
    "vs magic damage"
+  ],
+  [
+   "yuumi",
+   "Mikael's Blessing",
+   "Sword of Blossoming Dawn",
+   "augment"
   ],
   [
    "zilean",

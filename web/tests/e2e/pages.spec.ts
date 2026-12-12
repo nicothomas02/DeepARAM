@@ -503,6 +503,26 @@ test("Performance mode never loads the 3D page or its files first", async ({ pag
   expect(heavy).toEqual([]);
 });
 
+// 2026-12-12: the 3D replay fetched every enemy's model as it opened (a replay is your champion against up to 32
+// enemies, one after another): 10 to 40 MB on every visit. Now an enemy's model loads a few seconds before it comes in.
+test("the 3D replay loads only the models of the champions who are in the fight soon", async ({ page }) => {
+  test.skip(test.info().project.name !== "desktop");
+  const trace = JSON.parse(readFileSync("public/embed/simulator/replay-data/traces/Kennen.json", "utf8")) as {
+    events: { k: string; t: number; x?: string }[];
+  };
+  const spawns = trace.events.filter((e) => e.k === "spawn");
+  // Kennen, and the enemies who come in during the first 12 s of the fight (a few seconds of play, 6 s ahead, slack).
+  const soon = new Set(spawns.filter((e) => e.t <= 12).map((e) => String(e.x).toLowerCase())).size + 1;
+  const models: string[] = [];
+  page.on("request", (r) => {
+    if (/\/assets\/models\/.*\.glb/.test(r.url())) models.push(r.url());
+  });
+  await page.goto("/simulator#Kennen");
+  await expect(page.locator("iframe").first()).toHaveAttribute("src", /^\/embed\/simulator\/full\.html/);
+  await page.waitForTimeout(4000);
+  expect(models.length).toBeLessThanOrEqual(soon);
+});
+
 test("patch history groups by set, recaps list added and removed augments only where a patch has them, and the champion list offers the set", async ({ page }) => {
   // The live patch's set, from the same patch list the pages read
   const patches = readFileSync("../data/cn/history/patches.csv", "utf8").trim().split("\n").slice(1).map((l) => l.split(",")[0]);
