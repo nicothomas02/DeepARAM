@@ -499,19 +499,10 @@ SPEC = {
                    "also lands with that attack's Runaan's bolts (as The Boom and the Bass)"},
     3131: {"effects": {"as_missing": dv("ASPerMissingPercentHP", 70), "lifesteal_missing": dv("OmnivampPerMissingPercentHP", 70)},
            "note": "attack speed and life steal per missing Health, full at 30% Health; its haste isn't counted"},
-    # Take'em Down Down Down: the 5th stack (Stacks_Max_Minus_One: a hit on an enemy holding 4) consumes them for a
-    # burst of 75-275 + 10% of the target's missing Health magic damage, healing 67% of the damage dealt (client
-    # Calc_Damage_Consume, Calc_Healing; ranged halves both, wiki 2026-12). The second trigger counts every 5th hit;
-    # stacks are per enemy and fall off after 5 s, which the simulator doesn't track (hits on any enemy count, so in
-    # a team fight the burst comes about as often but may land on another enemy).
     3116: {"effects": {"trig_on": HIT, "trig_onhit_aug": 1, "trig_type": MAGIC,
-                       "trig_ranged": rmult("{c75ec8fe}"), "trig_": calc("{c75ec8fe}", 1.4),
-                       "trig2_on": HIT, "trig2_every": dv("Stacks_Max"), "trig2_type": MAGIC,
-                       "trig2_ranged": rmult("{0c0f49f5}"), "trig2_": calc("{0c0f49f5}"),
-                       "trig2_heal_dealt": 0.67, "trig2_heal_dealt__ranged": 0.335},
+                       "trig_ranged": rmult("{c75ec8fe}"), "trig_": calc("{c75ec8fe}", 1.4)},
            "note": "every attack and ability hit, no cooldown (wiki, game text); an average of 2 earlier stacks (+40%) on "
-                   "each hit; every 5th hit consumes the stacks for 75-275 + 10% missing Health magic damage, healing 67% "
-                   "of it (ranged half of both); stacks counted across enemies, their 5 s timeout not modeled"},
+                   "each hit; the burst at 5 stacks isn't modeled"},
     3078: {"effects": {"trig_on": ATTACK, "trig_charges_max": dv("Max_Counters"), "trig_charge_duration": dv("Charge_Duration"),
                        "trig_charge_as": lvl("Calc_Attack_Speed"), "trig_charge_ms": lvl("Calc_Move_Speed"),
                        "trig_charge_ms_duration": dv("Move_Speed_Duration"), "trig_type": MAGIC, "trig_ranged": rmult("Calc_Damage"), "trig_": calc("Calc_Damage"),

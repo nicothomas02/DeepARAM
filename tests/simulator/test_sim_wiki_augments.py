@@ -411,18 +411,6 @@ def test_big_shot_and_upgrade_sundered_sky_numbers_match_wiki():
     assert item + SIM["upgrade_sundered_sky"]["effects"]["sky_heal_missing"] == pytest.approx(0.15)
 
 
-def test_takeem_down_consumes_five_stacks_for_a_missing_health_burst(run_sim, tmp_path):
-    """Take'em Down Down Down: at max stacks, consume them for 75-275 + 10% of the target's missing Health magic
-    damage and heal 67% of the damage dealt (ranged half of both; client Calc_Damage_Consume, Calc_Healing, wiki).
-    The burst used to be left out."""
-    fx = SIM["takeem_down_down_down"]["effects"]
-    assert (fx["trig2_every"], fx["trig2_flat_l1"], fx["trig2_flat_l18"], fx["trig2_missing_hp"]) == (5, 75, 275, 0.1)
-    assert (fx["trig2_heal_dealt"], fx["trig2_heal_dealt__ranged"], fx["trig2_ranged"]) == (0.67, 0.335, 0.5)
-    items = "trinity,sundered_sky,steraks"
-    assert _dps_with(run_sim, tmp_path, "Jax", items, "takeem_down_down_down", {}) > \
-        1.1 * _dps_with(run_sim, tmp_path, "Jax", items, "takeem_down_down_down", {"trig2_on": 0})
-
-
 def test_one_hit_wonder_counts_basic_ability_haste(run_sim, tmp_path):
     """One Hit Wonder (wiki 2026-12): the ability is 'no longer affected by ability haste and basic ability haste' and
     deals more damage 'per 10 ability haste or basic ability haste'. With no general haste, Surge Field's 150 Basic
