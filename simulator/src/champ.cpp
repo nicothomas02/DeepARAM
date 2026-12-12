@@ -5202,12 +5202,14 @@ private:
         // damage in all however many enemies stand near: each target gets its part, not the whole.
         const double share = a.split > 0 && shot.hits.size() > 1 ? a.split / static_cast<double>(shot.hits.size()) : 1.0;
         for (Enemy* e : shot.hits) targets.push_back({e, share});
+        extraHitAt_.clear();
         if (extraTargets > 0 && shot.primaryHit) {
             int left = static_cast<int>(extraTargets + 0.5);
             for (Enemy* o : near(shot.hits.front()->pos, 500, shot.hits.front())) {
                 if (left <= 0) break;
                 if (std::find(shot.hits.begin(), shot.hits.end(), o) != shot.hits.end()) continue;
                 targets.push_back({o, extraAmp});
+                extraHitAt_.push_back(o->pos);
                 --left;
             }
         }
@@ -7451,6 +7453,7 @@ private:
     // current cooldown by dagger_e_cut of its total. Shunpo is held for a dagger about to land.
     struct Dagger { Vec pos; double readyAt, gone; };
     std::vector<Dagger> daggers_;
+    std::vector<Vec> extraHitAt_;  // where the last cast's extra copies (Tripleshot, Spell Split) hit their enemies
     int blinkDagger_ = -1;  // the dagger the Shunpo being cast goes to
     double anchorBackAt_ = -1;  // Soul Anchor (Spectral Cutlass): when its return blink comes
     bool daggerKit() const { return get(ch_.kitEffects, "dagger_life") > 0; }
@@ -7484,7 +7487,16 @@ private:
             Vec p = at;
             clampLane(p);
             daggers_.push_back({p, ready, ready + life});
+            // Each extra copy of the Q (Tripleshot, Spell Split) is a Bouncing Blade of its own and drops its dagger
+            // behind the enemy it hit (Nico in game 2026-12-11: Tripleshot Q lands 3 daggers).
+            for (const Vec& o : extraHitAt_) {
+                Vec q = o + unit(o - me_, Vec{1, 0}) * get(ch_.kitEffects, "dagger_q_behind", 350);
+                clampLane(q);
+                const double r = t_ + (a.geo.speed > 0 ? len(o - me_) / a.geo.speed : 0.0) + get(ch_.kitEffects, "dagger_q_delay");
+                daggers_.push_back({q, r, r + life});
+            }
         }
+        extraHitAt_.clear();
         if (a.slot == 'W' && get(ch_.kitEffects, "dagger_w") > 0) {
             const double ready = t_ + get(ch_.kitEffects, "dagger_w_delay");
             daggers_.push_back({me_, ready, ready + life});
