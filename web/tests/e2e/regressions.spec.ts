@@ -471,6 +471,20 @@ test("champion build tabs: play shares add up to 100% at most", async ({ page })
   expect(pct.reduce((a, b) => a + b, 0)).toBeLessThanOrEqual(101);
 });
 
+// 2026-12-11 (Nico: "something for each augment to display as context ... e.g. Blunt Force average gain on that champ
+// next to name"): chips beside augment names, numbers on hover, focus or tap; estimates marked with ≈. No win rates.
+test("champion augments: context chips beside the names", async ({ page }) => {
+  await page.goto("/champions/Zeri");
+  const chips = page.locator(".cp-aug-compact .cp-aug-chip");
+  await expect(chips.first()).toBeAttached();
+  const tips = await chips.evaluateAll((els) => els.map((e) => e.getAttribute("aria-label") ?? ""));
+  expect(tips.length).toBeGreaterThan(3);
+  expect(tips.some((t) => /at level 18/.test(t))).toBe(true);
+  for (const t of tips) expect(t).not.toMatch(/win rate/i);
+  for (const t of tips.filter((x) => x.startsWith("≈"))) expect(t).toMatch(/Estimated/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 // Nico 2026-12-11 ("remove situational items, maybe incorporate augment icon hover on all items section for ones to
 // note"): an All items tile whose item an augment calls for carries that augment's icon in its corner, and one an enemy
 // lineup calls for a glyph; each names its reason on hover, focus or tap. And the summoner spell pair sits in the header card's
