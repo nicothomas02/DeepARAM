@@ -20,6 +20,7 @@
     "../../simulator/viewer/models3d.js",
     "../../simulator/viewer/team.js",
     "../../simulator/viewer/replay.js",
-    "../../simulator/viewer/sim-panel.js"
+    "../../simulator/viewer/sim-panel.js",
+    "../../simulator/viewer/touch-tips.js"
   ]
 }

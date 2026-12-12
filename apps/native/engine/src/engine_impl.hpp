@@ -238,6 +238,7 @@ bool converter_flip_ok(double a, const std::string& champ, const std::string& st
 const Val& AUGMENT_OPENS();      // augment-opens.json .augments
 const Val& GRIT_STACKS();        // grit-stacks.json .champions
 const Val& CONVERTERS();         // augment-converters.json .pairs
+const Val& CONVERTER_BEATS();    // converter-beats.json .pairs (converterBeats)
 const Val& CRIT_OVERCAP();       // crit-overcap.json .champions
 const Val& CORE_STRICTNESS();    // core-strictness.json .champions
 const Val& BUY_SLOT();           // item-buy-slot.json .items

@@ -84,8 +84,9 @@ describe("per-champion engine inputs", () => {
       await breathe();
       const p = championPage(alias), d = championBuildData(alias);
       if (!p || !d) continue;
-      // the apps' tabs: played styles are page tabs only, listed last (Nico 2026-12-05)
-      const tabsOf = p.builds.filter((b) => !b.played);
+      // the apps' tabs: played styles are page tabs only, listed last (Nico 2026-12-05), unless one took the default
+      // (styleContender, Nico 2026-12-11)
+      const tabsOf = p.builds.filter((b) => !b.played || b.contends);
       const cores = tabsOf.length > 1 ? tabsOf.map((b, i) => [b.core, i] as const) : [[p.core[0], null] as const];
       for (const [core, tab] of cores) {
         if (!core) continue;

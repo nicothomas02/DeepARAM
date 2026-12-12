@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { T } from "@/components/I18n";
 import NotFoundSuggestions, { NotFoundHint } from "@/components/NotFoundSuggestions";
 import type { Metadata } from "next";

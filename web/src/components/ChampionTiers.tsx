@@ -5,7 +5,7 @@ import { loadSettings } from "@/lib/settings";
 import { BRACKET_LABEL, useBracket, type BracketKey } from "@/lib/bracket-pref";
 import { getParam, setParams } from "@/lib/url-state";
 import DataTable, { type Column } from "./DataTable";
-import { champStats, TIER_HELP, type PatchRow, type TierSplits } from "@/lib/tiers";
+import { champStats, livePlusStats, TIER_HELP, type PatchRow, type TierSplits } from "@/lib/tiers";
 import Skeleton from "@/components/Skeleton";
 import { FILTER_TAG_KINDS, ROW_TAG_KINDS, tagsByKind, tagStyle, type TagInfo } from "@/lib/tag-info";
 import { useT } from "./I18n";
@@ -97,6 +97,9 @@ type Props = {
   /** Champions whose builds get their own rows when the live patch is in view (data/estimates/tier_splits.json, by
    *  name; lib/tiers.ts SPLIT_GAP). Nico 2026-11-28: "own row per build". */
   splits?: TierSplits;
+  /** Champions whose augment pool or Mayhem notes changed since the patch before (lib/pool-change.ts): "{live}+"
+   *  keeps their live patch alone. */
+  poolChanged?: string[];
   /** Build badges by champion ("Sylas") or build row ("Sylas:ap"), comma-separated (lib/build-badges.ts). */
   badges?: Record<string, string>;
   /** Each champion's main build style, for rows that aren't split by build (lib/tier-styles.ts). */
@@ -119,6 +122,7 @@ export default function ChampionTiers({
   brackets = {},
   patchDay,
   splits,
+  poolChanged,
   badges,
   styles,
   magic,
@@ -201,9 +205,10 @@ export default function ChampionTiers({
         : v < -0.5
           ? t("Early game")
           : t("Even");
-  // "{live}+" / "{live} only" was removed (Nico 2026-11-28, research/options-audit): with 200,000+ live games per
-  // champion the earlier patch moved win rates by at most 0.01 pts, and the launch backtest found the live patch alone as
-  // accurate from day 1. The Tier List shows the live patch's own numbers; ?pool= links are ignored.
+  // "{live}+" is the default again (Nico 2026-12-11: "Can the single patch things move to multipatch?"): the live patch
+  // with the patch before pooled in where a champion didn't change (lib/tiers.ts livePlusStats), for the live patch and
+  // all players. It ties the live patch alone in the launch backtest. Other ranges and brackets stay in the picker. The
+  // change column stays the live patch's own move since the patch before.
   const stats = useMemo(() => {
     if (missing) return [];
     const bRows = activeBracket !== "all" ? inBracket(rows, one ?? undefined) : null;
@@ -214,7 +219,12 @@ export default function ChampionTiers({
         : null;
     const bMatches = bRows && one ? { ...matches, [one]: bracketsHere![activeBracket]!.matches } : matches;
     // Build rows only with the live patch in view: the builds' leads are the live patch's.
-    return champStats(bRows ?? rows, picked, bMatches, false, undefined, picked.has(live) ? splits : undefined).map((c) => {
+    const plus = one === live && activeBracket === "all";
+    const liveOnly = plus ? new Map(champStats(rows, new Set([live]), matches).map((c) => [c.name, c.win_rate])) : null;
+    const list = plus
+      ? livePlusStats(rows, live, before, matches, poolChanged, splits)
+      : champStats(bRows ?? rows, picked, bMatches, false, undefined, picked.has(live) ? splits : undefined);
+    return list.map((c) => {
       const was = prev?.get(c.name);
       const g = games?.[c.name];
       // tier_was lets the table slide a changed tier in from the previous patch's (DataTable); a build row had none.
@@ -226,7 +236,7 @@ export default function ChampionTiers({
         // Every row names its build style, and AP or AD when the style doesn't say it (tank Mordekaiser is AP).
         style: c.build ?? styles?.[c.name] ?? null,
         dmg: rowDamage(c.build ?? styles?.[c.name] ?? null, magic?.[c.name]),
-        change: was === undefined ? null : (c.champ_win_rate ?? c.win_rate) - was.win_rate,
+        change: was === undefined ? null : (liveOnly?.get(c.name) ?? c.champ_win_rate ?? c.win_rate) - was.win_rate,
         tier_was: c.build ? null : (was?.tier ?? null),
         patch_mark: marks?.[c.name] ?? null,
         // Build badges follow the live patch's builds, so only with it in view.
@@ -264,6 +274,7 @@ export default function ChampionTiers({
     bracketsHere,
     borrowed,
     splits,
+    poolChanged,
     styles,
     magic,
   ]);

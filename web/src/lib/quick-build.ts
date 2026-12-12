@@ -8,7 +8,7 @@ import championIds from "@/data/champion-ids.json";
 import { AUGMENT_SKILLS, CHAMPION_SKILLS, CHAMPION_SPLITS, type AugmentSkill, type SkillSplit } from "./augment-skills";
 import { augmentScores, byScore as augmentOrder, offeredAlone } from "@/lib/champion-augments";
 import type { AugmentSwap } from "@/lib/augment-swaps";
-import { buildOrder, championPage, scoreRows, type ItemRow, type SituationRow } from "@/lib/champion-page";
+import { buildOrder, championPage, RECOMMENDED_MIN_PICK, scoreRows, type ItemRow, type SituationRow } from "@/lib/champion-page";
 import { fewPlayersSpell, LATER_ITEMS, leading, SPELL_FOLLOWING, SPELL_MIN_GAMES, starterLast } from "@/lib/card-score";
 import { FIT } from "@/lib/deepscore";
 import { champList } from "@/lib/champions";
@@ -125,6 +125,11 @@ export type QuickBuild = {
   /** Every single item's DeepScore on this champion (the champion page's item list), by item id: the apps' ranked
    *  next-item list shows it next to each item (Nico 2026-12-07). */
   itemScores?: Record<number, number>;
+  /** Items under RECOMMENDED_MIN_PICK (2%) of the champion's games: the apps' ranked next-item list lets their own
+   *  score lift them past the champion's usual items only with a reason from the game (planned, a lit situation, a
+   *  passed breakpoint, an augment taken; Nico 2026-12-11: "Ok with rare items topping next list as long as reasoning
+   *  makes sense"). */
+  rareItems?: number[];
   /** The champion's 3-item cores (champion-page core) with their DeepScore: [item ids, DeepScore]. The apps' ranked
    *  next-item list scores a 2nd or 3rd item by the best core holding it and what you own (Nico 2026-12-10: "Would
    *  prefer score order"). */
@@ -235,8 +240,9 @@ function oneBuild(id: string, name: string, t: ReturnType<typeof liveTiers>[numb
   const se = (b: { winRate: number; games: number }) => (b.winRate * (1 - b.winRate)) / Math.max(1, b.games);
   const near = (b: { winRate: number; games: number }) =>
     !!lead && b !== lead && lead.games > 0 && b.games > 0 && Math.abs(lead.winRate - b.winRate) <= 1.96 * Math.sqrt(se(lead) + se(b));
-  // Played styles (a page tab for every real playstyle, Nico 2026-12-05) stay on the page: the apps get the usual and niche ones.
-  const builds = p.builds.filter((b) => !b.played).map((b) => ({
+  // Played styles (a page tab for every real playstyle, Nico 2026-12-05) stay on the page: the apps get the usual and niche
+  // ones, and a played style that took the default (styleContender, Nico 2026-12-11).
+  const builds = p.builds.filter((b) => !b.played || b.contends).map((b) => ({
     style: b.style,
     share: Math.round(b.share * 1000) / 1000,
     deepScore: b.deepScore,
@@ -293,6 +299,7 @@ function oneBuild(id: string, name: string, t: ReturnType<typeof liveTiers>[numb
       critShare: p.critShare,
       bought: p.bought,
       itemScores: Object.fromEntries(p.items.flatMap((r) => (r.items.length === 1 && typeof r.deepScore === "number" ? [[r.items[0], Math.round(r.deepScore)]] : []))),
+      rareItems: p.items.flatMap((r) => (r.items.length === 1 && r.pickRate < RECOMMENDED_MIN_PICK ? [r.items[0]] : [])),
       coreScores: p.core.flatMap((r): [number[], number][] => (r.items.length === 3 && typeof r.deepScore === "number" ? [[r.items.map((i) => i % 10000), Math.round(r.deepScore)]] : [])),
       ...(arch ? { archmage: arch } : {}),
       ...(AUGMENT_SKILLS[id] ? { augmentSkills: AUGMENT_SKILLS[id] } : {}),

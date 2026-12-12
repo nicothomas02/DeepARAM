@@ -4,8 +4,16 @@ name: Augment synergy (full pool)
 # augments in the Simulator (data/estimates/augment_synergy.py --full), split over SHARDS runners, merged into
 # data/estimates/augment_synergy_full.json and committed to the branch it ran on. About 15 minutes; the same run on
 # one 4-core machine takes about 10 hours. Start it from the Actions tab on a work branch. Never on main.
+# mode measured: rule bonuses sized by the Simulator where both augments are verified (Nico 2026-12-11), written to
+# data/estimates/augment_synergy.json (the site's file); about 3.5 hours on one 4-core machine.
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "full (every pair, exploration) or measured (rule bonuses, site file)"
+        type: choice
+        options: [full, measured, style]
+        default: full
 
 permissions:
   contents: write
@@ -19,7 +27,7 @@ env:
 
 jobs:
   shard:
-    if: github.ref_name != 'main'
+    if: github.ref_name != 'main' && inputs.mode != 'style'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:
@@ -34,7 +42,7 @@ jobs:
       - name: Build the Simulator
         run: make -C simulator mayhem_sim
       - name: Simulate this shard's champions
-        run: python3 data/estimates/augment_synergy.py --full --shard ${{ matrix.shard }} --shards $SHARDS --jobs $(nproc)
+        run: python3 data/estimates/augment_synergy.py ${{ inputs.mode == 'full' && '--full' || '' }} --shard ${{ matrix.shard }} --shards $SHARDS --jobs $(nproc)
       - uses: actions/upload-artifact@v7
         with:
           name: synergy-shard-${{ matrix.shard }}
@@ -43,6 +51,7 @@ jobs:
 
   merge:
     needs: shard
+    if: inputs.mode != 'style'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -64,8 +73,59 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/estimates/augment_synergy_full.json
+          git add data/estimates/augment_synergy*.json
           git diff --cached --quiet && exit 0
-          git commit -m "Augment synergy: full pool, every pair of each champion's modeled augments"
+          git commit -m "Augment synergy: ${{ inputs.mode }} run"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+
+  # mode style: augment value per build style (research/augment-interactions/style_aug.py) -> web/src/data/style-aug-shift.json
+  style-shard:
+    if: github.ref_name != 'main' && inputs.mode == 'style'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Build the Simulator
+        run: make -C simulator mayhem_sim
+      - name: Simulate this shard's champions
+        run: python3 research/augment-interactions/style_aug.py --shard ${{ matrix.shard }} --shards $SHARDS
+      - uses: actions/upload-artifact@v7
+        with:
+          name: style-shard-${{ matrix.shard }}
+          path: research/augment-interactions/style-aug/shard-${{ matrix.shard }}.jsonl
+          retention-days: 7
+
+  style-merge:
+    needs: style-shard
+    if: inputs.mode == 'style'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: style-shard-*
+          path: research/augment-interactions/style-aug
+          merge-multiple: true
+      - name: Merge
+        run: python3 research/augment-interactions/style_aug.py --merge research/augment-interactions/style-aug/shard-*.jsonl
+      - name: Commit to the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/src/data/style-aug-shift.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Augment value by build style: style run"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"

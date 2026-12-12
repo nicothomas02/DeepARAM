@@ -1,0 +1,61 @@
+{
+ "about": "Converter dominance (converterBeats): items a held stat-converting augment makes strictly better than another item of the same kind (boots vs boots, legendary vs legendary). Nico 2026-12-11: a general rule from simple stat comparisons, not item- or champion-specific cases. Built by research/augment-interactions/converter_beats.py; rows with `champions` by boots_swaps.py (simulator tier, Projected).",
+ "pairs": [
+  {
+   "augment": 2018,
+   "augmentName": "Purist - Caster",
+   "replaces": 3158,
+   "by": 3006,
+   "was": "10 ability haste",
+   "now": "19.5 ability haste",
+   "givesUp": [
+    "10 summoner spell haste"
+   ],
+   "gold": 200
+  },
+  {
+   "augment": 3049,
+   "augmentName": "Armored Impact",
+   "replaces": 3111,
+   "by": 3047,
+   "was": "Mercury's Treads",
+   "now": "Plated Steelcaps in 5v5 fights (Leona +1.5 / Braum +1.0 win pts)",
+   "givesUp": [],
+   "gold": -50,
+   "champions": [
+    "braum",
+    "leona"
+   ],
+   "why": "Armored Impact: Plated Steelcaps over Mercury's Treads in simulated 5v5 fights (Leona +1.5 / Braum +1.0 win pts). Projected."
+  },
+  {
+   "augment": 3018,
+   "augmentName": "Big Shot",
+   "replaces": 3009,
+   "by": 3006,
+   "was": "Boots of Swiftness",
+   "now": "Berserker's Greaves in 5v5 fights (Jhin +2.0 win pts)",
+   "givesUp": [],
+   "gold": 100,
+   "champions": [
+    "jhin"
+   ],
+   "why": "Big Shot: Berserker's Greaves over Boots of Swiftness in simulated 5v5 fights (Jhin +2.0 win pts). Projected."
+  },
+  {
+   "augment": 2018,
+   "augmentName": "Purist - Caster",
+   "replaces": 3111,
+   "by": 3006,
+   "was": "Mercury's Treads",
+   "now": "Berserker's Greaves in 5v5 fights (Shyvana +1.3 / Sett +1.0 win pts)",
+   "givesUp": [],
+   "gold": -150,
+   "champions": [
+    "sett",
+    "shyvana"
+   ],
+   "why": "Purist - Caster: Berserker's Greaves over Mercury's Treads in simulated 5v5 fights (Shyvana +1.3 / Sett +1.0 win pts). Projected."
+  }
+ ]
+}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
 import { OwnerRecapWinRate } from "@/components/OwnerWinRate";
 import { Breadcrumbs } from "@/components/JsonLd";
-import Link from "next/link";
+import Link from "@/components/Link";
 import RowLink from "@/components/RowLink";
 import { notFound } from "next/navigation";
 import { pageMeta } from "@/lib/meta";

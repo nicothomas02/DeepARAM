@@ -8,13 +8,17 @@
 #   sh simulator/tools/check_hand_edits.sh        (from anywhere in the repo; needs Python 3 and network access)
 set -e
 cd "$(dirname "$0")/.."
-FILES="data/champions.json data/items.json data/augments.json data/pbe/champions.json data/pbe/items.json data/pbe/augments.json"
+FILES="data/champions.json data/items.json data/augments.json data/pbe/champions.json data/pbe/items.json data/pbe/augments.json
+  data/rift/champions.json data/rift/items.json data/rift/augments.json"
 for f in $FILES; do git diff --quiet -- "$f" || { echo "check_hand_edits: $f has uncommitted changes; commit or stash first"; exit 2; }; done
 for side in "" "--pbe"; do
   python3 tools/build_champion_pool.py $side > /dev/null
   python3 tools/build_items.py $side > /dev/null
   python3 tools/build_augments.py $side > /dev/null
 done
+# Summoner's Rift numbers for the Practice Tool drills (no augments there)
+python3 tools/build_champion_pool.py --rift > /dev/null
+python3 tools/build_items.py --rift > /dev/null
 status=0
 for f in $FILES; do
   if ! git diff --quiet -I '"built_at"' -- "$f"; then

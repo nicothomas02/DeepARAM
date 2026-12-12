@@ -75,6 +75,9 @@ jobs:
           pip install xxhash pytest numpy
           python3 tools/build_champion_pool.py
           python3 tools/build_items.py
+          # Summoner's Rift numbers (no Mayhem values) for the Practice Tool drills' expected stat sheets
+          python3 tools/build_champion_pool.py --rift
+          python3 tools/build_items.py --rift
           python3 tools/build_augments.py
           python3 tools/build_augment_pools.py
           python3 tools/strip_notes.py viewer/replay-data/pbe data/pbe/augment_pools.json

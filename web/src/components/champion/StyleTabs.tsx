@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { getParam, setParams } from "@/lib/url-state";
-import { T, useNames, useT } from "@/components/I18n";
+import { T, useLang, useNames, useT } from "@/components/I18n";
 import DeepScore from "@/components/DeepScore";
 import TipButton, { Mark, MarkIcon, type TipPart } from "@/components/TipButton";
 import { STYLE_ICON } from "@/lib/build-labels";
+import { shownTabs } from "@/lib/tab-shares";
 
 // Build style tabs on the champion card (lib/champion-page.ts builds). The server renders every panel; this only picks
 // which one shows. Every tab shows in the bar, highest DeepScore first, projected (simulator-only) ones too (Nico
@@ -15,7 +16,7 @@ import { STYLE_ICON } from "@/lib/build-labels";
 // simulator's path is only projected (real games too few to test it), the toggle reads DeepBuild | Projected instead.
 // `param`: a link's ?<param>=<tab key> opens that tab (the Tier List's build rows link ?build=ap); a tab's `keys` open it
 // too, and its popular key opens it on Popular (the old Recommended / Most popular tabs' ?build=recommended|popular).
-// Elements inside a panel with data-goto-build="<key>" switch to that tab (the "From other styles" situational items).
+// Elements inside a panel with data-goto-build="<key>" switch to that tab (TipButton goto).
 export type BuildTab = {
   key: string;
   keys?: string[];
@@ -23,6 +24,10 @@ export type BuildTab = {
   style?: string | null;
   score?: number;
   share?: number;
+  /** Games behind the share (the share of the champion's games), shown beside it where the row has room. */
+  games?: number;
+  /** Few games behind it (under LOW_GAMES): the share reads amber, as the Tier List's pick rate does. */
+  few?: boolean;
   marks?: { kind: string; parts: TipPart[] }[];
   /** A played variant's signature item (Yunara's on-hit build around Sword of the Blossoming Dawn): drawn after the name
    *  as "+ [item]". */
@@ -40,9 +45,15 @@ export type BuildTab = {
 
 export const BUILD_TAB_EVENT = "cp-build-tab";
 
-export default function StyleTabs({ tabs, param, open }: { tabs: BuildTab[]; param?: string; open?: string }) {
+export default function StyleTabs({ tabs, param, open, other }: { tabs: BuildTab[]; param?: string; open?: string; other?: { share: number; games?: number } }) {
   const first = Math.max(0, tabs.findIndex((t) => t.key === open));
   const [on, setOn] = useState(first);
+  // Projected tabs and real ones under 1% of play wait behind "See more" (Nico 2026-12-11); display only.
+  const { shown } = shownTabs(tabs, tabs[first]?.key);
+  const [more, setMore] = useState(false);
+  const tr = useT("champions");
+  const lang = useLang();
+  const compact = (n: number) => new Intl.NumberFormat(lang, { notation: "compact", maximumFractionDigits: 1 }).format(n);
   const [popular, setPopular] = useState<Record<string, boolean>>({});
   // A picked tab goes into the address (replaceState, no extra Back step), so Back from an item or augment page
   // reopens the build that was showing, and a copied link opens it too. The tab the card opens on needs no param.
@@ -68,6 +79,7 @@ export default function StyleTabs({ tabs, param, open }: { tabs: BuildTab[]; par
     const i = tabs.findIndex((t) => t.key === v || t.keys?.includes(v) || t.popular?.key === v);
     if (i < 0) return;
     setOn(i);
+    setMore(true);
     if (tabs[i].popular?.key === v) setPopular((p) => ({ ...p, [tabs[i].key]: true }));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- read once from the link
   }, [param]);
@@ -79,6 +91,7 @@ export default function StyleTabs({ tabs, param, open }: { tabs: BuildTab[]; par
     const k = (e.target as Element).closest?.("[data-goto-build]")?.getAttribute("data-goto-build");
     const i = k ? tabs.findIndex((t) => t.key === k) : -1;
     if (i < 0) return;
+    setMore(true);
     pick(i);
     root.current?.scrollIntoView({ block: "start", behavior: "smooth" });
   };
@@ -86,7 +99,7 @@ export default function StyleTabs({ tabs, param, open }: { tabs: BuildTab[]; par
     <div className="cp-style-tabs" ref={root} data-on={tabs[on]?.key} onClick={goto}>
       <div className="cp-style-tablist" role="tablist">
         {tabs.map((t, i) => (
-          <div key={t.key} className={`cp-tab${i === on ? " on" : ""}${t.projected ? " projected" : ""}`} data-style={t.style ?? undefined}>
+          <div key={t.key} className={`cp-tab${i === on ? " on" : ""}${t.projected ? " projected" : ""}`} data-style={t.style ?? undefined} hidden={!more && !shown.has(t.key) && i !== on}>
             {t.needs && t.needs.augments.length > 0 && <NeedsMark needs={t.needs} tab={t.key} />}
             <button type="button" role="tab" id={`build-tab-${t.key}`} aria-selected={i === on} aria-controls={`build-panel-${t.key}`} onClick={() => pick(i)}>
               {t.style && STYLE_ICON[t.style] && (
@@ -103,13 +116,32 @@ export default function StyleTabs({ tabs, param, open }: { tabs: BuildTab[]; par
                 </span>
               )}
               {t.score !== undefined && <DeepScore value={t.score} static floor />}
-              {t.share !== undefined && <small className="cp-tab-share">{fmtShare(t.share)}</small>}
+              {t.share !== undefined && (
+                <small
+                  className={t.few ? "cp-tab-share few-games" : "cp-tab-share"}
+                  title={t.games !== undefined ? `${tr("{n} games", { n: t.games.toLocaleString(lang) })}${t.few ? ` · ${tr("Few games")}` : ""}` : undefined}
+                >
+                  {fmtShare(t.share)}
+                  {t.games !== undefined && <span className="cp-tab-games"> · {compact(t.games)}</span>}
+                </small>
+              )}
             </button>
             {(t.marks ?? []).map((m) => (
               <Mark key={m.kind} kind={m.kind} parts={m.parts} />
             ))}
           </div>
         ))}
+        {!more && tabs.length > shown.size && (
+          <button type="button" className="cp-tab-more-btn" onClick={() => setMore(true)} aria-label={tr("See more builds: {n}", { n: tabs.length - shown.size })}>
+            +{tabs.length - shown.size}
+          </button>
+        )}
+        {other && (more || tabs.length <= shown.size) && (
+          <small className="cp-tab-other" title={other.games !== undefined ? tr("{n} games", { n: other.games.toLocaleString(lang) }) : undefined}>
+            <T ns="champions">Other</T> {fmtShare(other.share)}
+            {other.games !== undefined && <span className="cp-tab-games"> · {compact(other.games)}</span>}
+          </small>
+        )}
       </div>
       {tabs.map((t, i) => {
         const pop = !!t.popular && !!popular[t.key];

@@ -1,10 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import DataTable, { type Column, type Row } from "@/components/DataTable";
+import { LoadError } from "@/components/EmptyState";
 import { T, useNames, useT } from "@/components/I18n";
+import Skeleton from "@/components/Skeleton";
 import SubTabs from "@/components/SubTabs";
 import { buzz } from "@/lib/haptics";
+import { LEADER_STATS, loadBoards, type Boards } from "@/lib/sim-leaderboards-pack";
+import { patchName } from "@/lib/patch-name";
 import { setParams } from "@/lib/url-state";
 
 export type Piece = {
@@ -49,7 +53,7 @@ const ROLE_NAMES: Record<string, string> = {
   tank: "Tanks",
 };
 
-/** How the leaderboards are made and how far each stat agrees with real games (/simulator/leaderboards). */
+/** How the leaderboards are made and how far each stat agrees with real games. */
 export function SimLeaderNotes({ checks, patch }: { checks: LeaderChecks; patch: string | null }) {
   const pct = (n: number) => `${Math.round(Math.abs(n) * 100)}`;
   const leaning = Object.entries(checks.dps.role_bias)
@@ -192,6 +196,7 @@ export function SimPeakTable({ rows, stat, urlTab, view = "peak" }: { rows: Lead
       searchKey="name"
       searchLabel="Find a champion"
       urlTab={urlTab}
+      urlParam="stat"
     />
   );
 }
@@ -199,7 +204,7 @@ export function SimPeakTable({ rows, stat, urlTab, view = "peak" }: { rows: Lead
 type View = "peak" | "best" | "common";
 
 /** The leaderboards: Peak (default), Best case or Most common, then a tab per stat. The view sits in ?builds=best or
- *  ?builds=common so a link opens it; the stat tab in ?tab=. */
+ *  ?builds=common so a link opens it; the stat tab in ?stat= (?tab= is the Simulator's own tab). */
 export function SimBoards({ rows, stats }: { rows: LeaderRow[]; stats: LeaderStat[] }) {
   const t = useT("tables");
   const [view, setView] = useState<View>("peak");
@@ -212,9 +217,9 @@ export function SimBoards({ rows, stats }: { rows: LeaderRow[]; stats: LeaderSta
     buzz("step");
     setView(v);
     // Sort and search belong to the view they were set on; a stat without a peak opens Damage.
-    const tab = new URLSearchParams(location.search).get("tab");
+    const tab = new URLSearchParams(location.search).get("stat");
     const keep = v === "common" || stats.some((s) => s.peak && s.tab === tab);
-    setParams({ builds: v === "peak" ? null : v, sort: null, q: null, ...(keep ? {} : { tab: null }) });
+    setParams({ builds: v === "peak" ? null : v, sort: null, q: null, ...(keep ? {} : { stat: null }) });
     if (!keep) dispatchEvent(new Event("deeparam-tab-url"));
   };
   const shown = view === "common" ? stats : stats.filter((s) => s.peak);
@@ -238,9 +243,12 @@ export function SimBoards({ rows, stats }: { rows: LeaderRow[]; stats: LeaderSta
         <SubTabs
           key={view}
           ns="tables"
+          param="stat"
           tabs={shown.map((s, i) => ({
             id: s.tab,
             label: s.label,
+            // Only the open stat's table is built: eight tables of every champion at once held a phone up for seconds.
+            lazy: true,
             content:
               view !== "common" ? (
                 <SimPeakTable rows={rows} stat={s} urlTab={i === 0 ? "" : s.tab} view={view} />
@@ -359,6 +367,28 @@ export function SimLeaderTable({ rows, sort, urlTab }: { rows: LeaderRow[]; sort
       searchKey="name"
       searchLabel="Find a champion"
       urlTab={urlTab}
+      urlParam="stat"
     />
+  );
+}
+
+/** The Simulator's Leaderboards tab (Nico 2026-12-11: the full boards in the tab, not on a page of their own). Its data
+ *  loads when the tab first opens (/data/sim-leaderboards.json), so the Simulator's other tabs never carry it; its code
+ *  too (SimLeaderboardsLazy.tsx). */
+export function SimLeaderboardsTab() {
+  const t = useT("tables");
+  const [data, setData] = useState<Boards | "error" | null>(null);
+  const load = useCallback(() => {
+    setData(null);
+    loadBoards().then(setData, () => setData("error"));
+  }, []);
+  useEffect(load, [load]);
+  if (data === "error") return <LoadError what={t("Simulator leaderboards")} retry={load} />;
+  if (!data) return <Skeleton rows={10} label={t("Simulator leaderboards")} />;
+  return (
+    <>
+      <SimLeaderNotes checks={data.checks} patch={data.patch && patchName(data.patch)} />
+      <SimBoards rows={data.rows} stats={LEADER_STATS.map((s) => ({ ...s }))} />
+    </>
   );
 }

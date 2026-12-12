@@ -58,6 +58,20 @@ def test_augment_list_carries_pooled_win_rates():
         assert 0 < r["pooled"]["win_rate"] < 1
 
 
+def test_builds_carry_pooled_items_and_cores():
+    """Single items and cores pool earlier patches with drift weights (2026-12-11), so the live patch leads as its
+    games grow; a core row pools only with the same items in the same order."""
+    with open(os.path.join(ROOT, "data", "cn", "builds", "157.json")) as f:
+        it = json.load(f)["items"]
+    for name in ("other", "core"):
+        pooled = [r for r in it[name] if "pooled" in r]
+        assert pooled, name
+        for r in pooled:
+            assert 2 <= r["pooled"]["patches"] <= ah.POOL_DEPTH + 1
+            assert r["pooled"]["games"] >= r["games"]
+            assert 0 < r["pooled"]["win_rate"] < 1
+
+
 def test_partner_history_saves_pair_games():
     """Each saved patch of teammate pairs carries the pairs' games, so the Duos list can pool earlier patches weighted
     by their samples (web/src/lib/duos.ts poolSynergy)."""
@@ -105,3 +119,25 @@ def test_patch_notes_reader_parses_the_mayhem_section():
     assert e["augments"][0] == {"name": "Fortified", "changes": ["NEW Effect: Gain 20 Armor."]}
     assert e["augments"][1]["name"] == "Bouncing Bees"
     assert pn.schedule_date("16.23") == "2026-11-18"
+
+
+def test_touched_rows_fade_faster_with_decay_weights():
+    """A row the patch touched (changed=...) pools its earlier patch at a lower weight, but still pools (2026-12-11)."""
+    now = {"a": [400, 240], "x": [100000, 50000]}
+    before = {"a": [20000, 12000], "x": [100000, 50000]}
+    plain = ah.pool([now, before])
+    faded = ah.pool([now, before], changed=[set(), {"a"}])
+    assert faded["a"][2] == 2  # still pooled
+    assert faded["a"][1] < plain["a"][1]  # worth fewer games
+
+
+def test_patch_touches_name_interaction_pairs():
+    """data/official/touches.py: 16.24's touches carry the Mayhem bug fix naming Yuumi and Fey Magic, the augments its
+    notes changed as system lines (One Hit Wonder), and Akshan's on-hit kit change paired with on-hit items."""
+    t = ah.touches("16.24")
+    assert ["350", "1194"] in t["pairs"]["augments"]  # Yuumi + Fey Magic
+    assert any(a == "166" for a, _ in t["pairs"]["items"])  # Akshan + his on-hit items
+    assert ah.notes_changed_augments("16.24") & {"194", "3060"}  # One Hit Wonder
+    per_age = ah.changed_for("16.24", "350", "augments")
+    assert per_age[0] == set() and "1194" in per_age[1]
+    assert "1194" not in ah.changed_for("16.24", "103", "augments")[1] or "1194" in ah.notes_changed_augments("16.24")
