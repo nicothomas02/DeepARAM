@@ -1049,15 +1049,17 @@ describe("build engine", () => {
     expect(path("Aurora", [1029])).toContain(3100);
   }, 30_000);
 
-  it("an augment opening that names a turned form opens the item you buy (Juiced: Muramana -> Manamune on Akshan)", async () => {
+  it("an augment opening that names a turned form opens the item you buy (Juiced: Muramana -> Manamune on Corki)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
     const go = (id: string, taken: number[]) => plan({ champ: champs.find((x) => x.id === id)!, kinds: k, picks: p0, fit: null, game: { champ: id, items: [] }, taken });
     const path = (id: string, taken: number[]) => go(id, taken).path.map((x) => itemId(x.icon));
-    expect(AUGMENT_OPENS["2016"]?.akshan?.item).toBe(3004);
-    expect(path("Akshan", [])).not.toContain(3004);
-    expect(path("Akshan", [2016])).toContain(3004);
-    expect(go("Akshan", [2016]).rules).toContain("augmentOpens");
+    // Corki, not Akshan: the opening is against the card's Infinity Edge (augment-opens.json "vs"), and since 2026-12-12
+    // Akshan's card swaps Infinity Edge for Voltaic Cyclosword (card-slot-swaps.json, real data only)
+    expect(AUGMENT_OPENS["2016"]?.corki?.item).toBe(3004);
+    expect(path("Corki", [])).not.toContain(3004);
+    expect(path("Corki", [2016])).toContain(3004);
+    expect(go("Corki", [2016]).rules).toContain("augmentOpens");
   }, 30_000);
 
   it("Jeweled Gauntlet's Infinity Edge only goes to champions who buy crit (pairCritFit: Braum, Leona, Lulu)", async () => {

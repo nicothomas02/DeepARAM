@@ -1,14 +1,34 @@
 {
  "role_pair_or_limit": [
   [
+   "belveth",
+   "Kraken Slayer",
+   "Mortal Reminder"
+  ],
+  [
+   "draven",
+   "Lord Dominik's Regards",
+   "Edge of Night"
+  ],
+  [
    "gragas",
    "Shadowflame",
    "Blackfire Torch"
   ],
   [
+   "kassadin",
+   "Rod of Ages",
+   "Winter's Approach"
+  ],
+  [
    "smolder",
    "Rapid Firecannon",
    "Edge of Night"
+  ],
+  [
+   "taliyah",
+   "Zhonya's Hourglass",
+   "Bloodletter's Curse"
   ]
  ],
  "added": [
@@ -19,6 +39,14 @@
    3.4,
    -0.8,
    3.3
+  ],
+  [
+   "fizz",
+   "Lich Bane",
+   "Statikk Shiv",
+   3.0,
+   -1.1,
+   2.5
   ],
   [
    "rengar",
@@ -37,12 +65,28 @@
    2.0
   ],
   [
+   "lulu",
+   "Dawncore",
+   "Knight's Vow",
+   3.1,
+   -1.8,
+   3.5
+  ],
+  [
    "draven",
    "Infinity Edge",
-   "Hexoptics C44",
-   2.1,
-   -0.4,
-   2.3
+   "Voltaic Cyclosword",
+   5.6,
+   -0.5,
+   5.1
+  ],
+  [
+   "khazix",
+   "Serylda's Grudge",
+   "Axiom Arc",
+   2.2,
+   -1.3,
+   2.1
   ],
   [
    "jayce",
@@ -61,12 +105,20 @@
    4.5
   ],
   [
+   "diana",
+   "Shadowflame",
+   "Jak'Sho, The Protean",
+   4.0,
+   -1.2,
+   3.9
+  ],
+  [
    "kayn",
    "The Collector",
-   "Infinity Edge",
-   3.1,
-   0.1,
-   2.4
+   "Spear of Shojin",
+   3.5,
+   -0.1,
+   3.0
   ],
   [
    "zoe",
@@ -93,12 +145,20 @@
    2.3
   ],
   [
+   "akshan",
+   "Infinity Edge",
+   "Voltaic Cyclosword",
+   4.9,
+   -0.3,
+   5.0
+  ],
+  [
    "tristana",
    "Navori Flickerblade",
-   "Runaan's Hurricane",
-   2.0,
-   -0.3,
-   1.5
+   "Hexoptics C44",
+   3.5,
+   -0.7,
+   3.4
   ],
   [
    "olaf",
@@ -110,11 +170,11 @@
   ],
   [
    "nunu",
-   "Luden's Echo",
-   "Winter's Approach",
-   2.0,
-   -0.1,
-   1.9
+   "Stormsurge",
+   "Unending Despair",
+   5.2,
+   -0.6,
+   5.4
   ],
   [
    "nunu",
@@ -126,19 +186,11 @@
   ],
   [
    "nunu",
-   "Stormsurge",
-   "Unending Despair",
-   5.2,
-   -0.6,
-   5.4
-  ],
-  [
-   "belveth",
-   "Kraken Slayer",
-   "Bloodthirster",
-   2.9,
+   "Luden's Echo",
+   "Winter's Approach",
+   2.0,
    -0.1,
-   3.8
+   1.9
   ],
   [
    "kindred",
@@ -150,19 +202,19 @@
   ],
   [
    "ashe",
-   "Horizon Focus",
-   "Cosmic Drive",
-   2.7,
-   2.0,
-   2.9
-  ],
-  [
-   "ashe",
    "Imperial Mandate",
    "Nashor's Tooth",
    4.4,
    1.7,
    3.6
+  ],
+  [
+   "ashe",
+   "Horizon Focus",
+   "Cosmic Drive",
+   2.7,
+   2.0,
+   2.9
   ],
   [
    "zeri",
@@ -181,12 +233,36 @@
    1.6
   ],
   [
+   "senna",
+   "Sword of Blossoming Dawn",
+   "Echoes of Helia",
+   1.9,
+   -2.4,
+   2.4
+  ],
+  [
+   "lucian",
+   "Lord Dominik's Regards",
+   "Serylda's Grudge",
+   5.7,
+   -1.0,
+   6.5
+  ],
+  [
    "lucian",
    "Infinity Edge",
    "Phantom Dancer",
    4.3,
    0.8,
    4.3
+  ],
+  [
+   "qiyana",
+   "Serylda's Grudge",
+   "Youmuu's Ghostblade",
+   2.5,
+   -1.6,
+   2.1
   ],
   [
    "vi",
@@ -365,6 +441,14 @@
    3.1
   ],
   [
+   "sylas",
+   "Stormsurge",
+   "Warmog's Armor",
+   1.6,
+   -1.6,
+   1.6
+  ],
+  [
    "katarina",
    "Kraken Slayer",
    "Stridebreaker",
@@ -389,6 +473,14 @@
    2.5
   ],
   [
+   "vayne",
+   "Jak'Sho, The Protean",
+   "Bloodthirster",
+   2.4,
+   -2.1,
+   2.6
+  ],
+  [
    "skarner",
    "Jak'Sho, The Protean",
    "Abyssal Mask",
@@ -407,18 +499,18 @@
   [
    "ambessa",
    "Black Cleaver",
-   "Axiom Arc",
-   4.3,
-   0.2,
-   4.5
+   "Serylda's Grudge",
+   6.3,
+   -0.9,
+   6.4
   ],
   [
    "pantheon",
    "Black Cleaver",
-   "Spear of Shojin",
-   1.5,
-   0.1,
-   1.5
+   "Serylda's Grudge",
+   3.5,
+   -1.0,
+   3.6
   ],
   [
    "yunara",
@@ -431,10 +523,10 @@
   [
    "yunara",
    "Lord Dominik's Regards",
-   "Statikk Shiv",
-   1.3,
-   -0.7,
-   1.9
+   "Terminus",
+   2.2,
+   -1.0,
+   2.7
   ],
   [
    "ezreal",
@@ -455,10 +547,10 @@
   [
    "renata",
    "Redemption",
-   "Sword of Blossoming Dawn",
-   5.2,
-   0.2,
-   5.5
+   "Knight's Vow",
+   6.3,
+   -1.6,
+   6.3
   ],
   [
    "renata",
@@ -491,6 +583,14 @@
    1.3,
    0.1,
    2.1
+  ],
+  [
+   "hwei",
+   "Void Staff",
+   "Bloodletter's Curse",
+   3.6,
+   -2.4,
+   3.3
   ],
   [
    "kogmaw",
@@ -538,6 +638,20 @@
    1.1
   ],
   [
+   "alistar",
+   "Jak'Sho, The Protean",
+   "Hollow Radiance",
+   1.5,
+   0.1
+  ],
+  [
+   "khazix",
+   "Serylda's Grudge",
+   "Profane Hydra",
+   1.4,
+   -0.4
+  ],
+  [
    "jayce",
    "Manamune",
    "Death's Dance",
@@ -550,6 +664,13 @@
    "Spirit Visage",
    1.3,
    1.1
+  ],
+  [
+   "kayn",
+   "The Collector",
+   "Black Cleaver",
+   1.3,
+   0.8
   ],
   [
    "tristana",
@@ -833,6 +954,18 @@
    "vs magic damage"
   ],
   [
+   "belveth",
+   "Kraken Slayer",
+   "Lord Dominik's Regards",
+   "vs tanks"
+  ],
+  [
+   "belveth",
+   "Kraken Slayer",
+   "Spirit Visage",
+   "vs magic damage"
+  ],
+  [
    "blitzcrank",
    "Shadowflame",
    "Archangel's Staff",
@@ -894,8 +1027,20 @@
   ],
   [
    "diana",
+   "Shadowflame",
+   "Randuin's Omen",
+   "vs marksmen"
+  ],
+  [
+   "diana",
    "Stormsurge",
    "Kaenic Rookern",
+   "vs magic damage"
+  ],
+  [
+   "diana",
+   "Stormsurge",
+   "Spirit Visage",
    "vs magic damage"
   ],
   [
@@ -938,6 +1083,18 @@
    "gnar",
    "Wit's End",
    "Kaenic Rookern",
+   "vs magic damage"
+  ],
+  [
+   "gnar",
+   "Wit's End",
+   "Randuin's Omen",
+   "vs marksmen"
+  ],
+  [
+   "jarvaniv",
+   "The Collector",
+   "Spirit Visage",
    "vs magic damage"
   ],
   [
@@ -1099,7 +1256,19 @@
   [
    "nunu",
    "Stormsurge",
+   "Archangel's Staff",
+   "augment"
+  ],
+  [
+   "nunu",
+   "Stormsurge",
    "Hollow Radiance",
+   "vs magic damage"
+  ],
+  [
+   "nunu",
+   "Stormsurge",
+   "Kaenic Rookern",
    "vs magic damage"
   ],
   [
@@ -1107,6 +1276,12 @@
    "Spirit Visage",
    "Lord Dominik's Regards",
    "vs tanks"
+  ],
+  [
+   "olaf",
+   "Sterak's Gage",
+   "Maw of Malmortius",
+   "vs magic damage"
   ],
   [
    "orianna",
@@ -1169,10 +1344,22 @@
    "vs magic damage"
   ],
   [
+   "reksai",
+   "Thornmail",
+   "Randuin's Omen",
+   "vs marksmen"
+  ],
+  [
    "renata",
    "Redemption",
    "Mikael's Blessing",
    "augment"
+  ],
+  [
+   "renata",
+   "Redemption",
+   "Randuin's Omen",
+   "vs marksmen"
   ],
   [
    "renekton",
@@ -1299,6 +1486,12 @@
    "Heartsteel",
    "Manamune",
    "augment"
+  ],
+  [
+   "warwick",
+   "Thornmail",
+   "Randuin's Omen",
+   "vs marksmen"
   ],
   [
    "warwick",
