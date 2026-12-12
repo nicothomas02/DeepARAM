@@ -484,6 +484,12 @@
  "Other": "Other",
  "See more builds: {n}": "See more builds: {n}",
  "Few games": "Few games",
+ "No augments": "No augments",
+ "Any augments": "Any augments",
+ "Augments in the numbers": "Augments in the numbers",
+ "Leaves out players an augment led to the item, as the DeepScores do.": "Leaves out players an augment led to the item, as the DeepScores do.",
+ "Every player, augments or not. Icons mark the augments that lead players to an item.": "Every player, augments or not. Icons mark the augments that lead players to an item.",
+ "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.",
  "Slot {n}": "Slot {n}",
  "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it."
 }

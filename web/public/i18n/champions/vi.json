@@ -486,6 +486,12 @@
  "Other": "Khác",
  "See more builds: {n}": "Xem thêm lối lên đồ: {n}",
  "Few games": "Ít trận",
+ "No augments": "Không lõi nâng cấp",
+ "Any augments": "Mọi lõi nâng cấp",
+ "Augments in the numbers": "Lõi nâng cấp trong số liệu",
+ "Leaves out players an augment led to the item, as the DeepScores do.": "Bỏ qua người chơi mua món này vì lõi nâng cấp, như DeepScore.",
+ "Every player, augments or not. Icons mark the augments that lead players to an item.": "Mọi người chơi, có hay không lõi nâng cấp. Biểu tượng đánh dấu lõi khiến người chơi mua món đó.",
+ "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "Khiến người chơi mua món này: {pct} người mua đã chọn lõi như vậy. Chế độ Không lõi nâng cấp bỏ qua họ.",
  "Slot {n}": "Ô {n}",
  "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "DeepScore khi là món huyền thoại thứ {n}: kết quả của người mua nó lúc đó, gần điểm chung khi có ít trận."
 }

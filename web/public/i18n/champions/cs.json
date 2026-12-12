@@ -486,6 +486,12 @@
  "Other": "Ostatní",
  "See more builds: {n}": "Zobrazit další buildy: {n}",
  "Few games": "Málo her",
+ "No augments": "Bez augmentů",
+ "Any augments": "Jakékoli augmenty",
+ "Augments in the numbers": "Augmenty v číslech",
+ "Leaves out players an augment led to the item, as the DeepScores do.": "Vynechává hráče, které k předmětu dovedl augment, stejně jako DeepScore.",
+ "Every player, augments or not. Icons mark the augments that lead players to an item.": "Všichni hráči, s augmenty i bez. Ikony značí augmenty, které hráče k předmětu vedou.",
+ "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "Vede hráče k tomuto předmětu: {pct} kupujících vzalo augment, který to dělá. Bez augmentů je vynechává.",
  "Slot {n}": "Pozice {n}",
  "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "DeepScore, když je to legendární předmět číslo {n}: jak si vedli hráči, kteří ho tehdy koupili; blízko celkovému skóre, kde je her málo."
 }

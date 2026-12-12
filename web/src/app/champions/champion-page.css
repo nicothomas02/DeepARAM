@@ -3498,3 +3498,26 @@ button.cp-avoid-tag {
   line-height: 1.5;
   vertical-align: middle;
 }
+/* All items: the slot filter and the No augments | Any augments switch on one row (SlotPicker allBar), wrapping on a
+   phone. */
+.cp-slot-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+}
+.cp-seg.cp-items-view .tip-btn {
+  padding: 0.3rem 0.75rem;
+  font-size: 0.875rem;
+}
+/* its tips open under the switch's left edge, so a narrow window doesn't clip them at the panel's left edge */
+.cp-seg.cp-items-view {
+  position: relative;
+}
+.cp-seg.cp-items-view .tip-btn {
+  position: static;
+}
+.cp-seg.cp-items-view .tip-btn:focus::after {
+  left: 0;
+  right: auto;
+}

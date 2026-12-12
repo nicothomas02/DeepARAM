@@ -486,6 +486,12 @@
  "Other": "Diğer",
  "See more builds: {n}": "Daha fazla dizilim gör: {n}",
  "Few games": "Az oyun",
+ "No augments": "Güçlendirmesiz",
+ "Any augments": "Tüm güçlendirmeler",
+ "Augments in the numbers": "Sayılardaki güçlendirmeler",
+ "Leaves out players an augment led to the item, as the DeepScores do.": "DeepScore'ların yaptığı gibi, bir güçlendirmenin bu eşyaya yönelttiği oyuncuları dışarıda bırakır.",
+ "Every player, augments or not. Icons mark the augments that lead players to an item.": "Güçlendirmeli ya da değil, tüm oyuncular. Simgeler oyuncuları bir eşyaya yönelten güçlendirmeleri gösterir.",
+ "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "Oyuncuları bu eşyaya yöneltir: alıcıların {pct} kadarı böyle bir güçlendirme aldı. Güçlendirmesiz görünüm onları dışarıda bırakır.",
  "Slot {n}": "{n}. sıra",
  "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "{n}. efsanevi eşya olduğunda DeepScore: o sırada alanların sonucu; maç azsa genel puana yakın."
 }

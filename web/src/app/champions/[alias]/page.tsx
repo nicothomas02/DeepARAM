@@ -75,7 +75,7 @@ import { slotAll } from "@/lib/slot-options";
 import type { SlotCounts } from "@/lib/card-score";
 import { readRepoJson } from "@/lib/repo-data";
 import ShowMore from "@/components/champion/ShowMore";
-import { LazyItems, LazyMates } from "@/components/champion/LazyLists";
+import { ItemsView, ItemsViewToggle, LazyItems, LazyMates } from "@/components/champion/LazyLists";
 import { MATES_FIRST } from "@/lib/champion-lists";
 import SimTag from "@/components/champion/SimTag";
 import { CUE_LABEL, signedPct, VERDICT_LABEL, type FunStyle } from "@/lib/fun-builds";
@@ -1420,8 +1420,15 @@ export default async function ChampionPage({
                     Full build had its own picker; this is the one. */}
                 <SlotPicker
                   all={<LazyItems alias={alias} help={ITEM_DEEPSCORE_HELP} earlierHelp={EARLIER_HELP} />}
-                  slots={slotAll(p.items, slotCounts, glancePath.map((x) => x.id).filter((i) => itemTier(i) !== "boots"), undefined, slotDeepScores(alias, p.items)).map((v) => {
-                    const list = (l: typeof v.deep) => (
+                  allBar={<ItemsViewToggle />}
+                  slots={(() => {
+                    // Each slot in both views of the No augments | Any augments switch (Nico chose 2026-12-12 "All three"):
+                    // the same buyers, scored without or with the players an augment led to the item.
+                    const path = glancePath.map((x) => x.id).filter((i) => itemTier(i) !== "boots");
+                    const anyOf = new Map(slotAll(p.items, slotCounts, path, undefined, slotDeepScores(alias, p.items, true)).map((v) => [v.slot, v]));
+                    return slotAll(p.items, slotCounts, path, undefined, slotDeepScores(alias, p.items)).map((v) => ({ v, a: anyOf.get(v.slot) ?? v }));
+                  })().map(({ v, a }) => {
+                    const one = (l: typeof v.deep) => (
                       <ol className="cp-slot-opts">
                         {l.map((o) => {
                           const r = slotRows.get(o.id) ?? { items: [o.id], winRate: NaN, pickRate: NaN, lift: 0 };
@@ -1430,10 +1437,11 @@ export default async function ChampionPage({
                         })}
                       </ol>
                     );
+                    const list = (no: typeof v.deep, any: typeof v.deep) => <ItemsView no={one(no)} any={one(any)} />;
                     return {
                       slot: v.slot,
-                      deep: list(v.deep),
-                      popular: list(v.popular),
+                      deep: list(v.deep, a.deep),
+                      popular: list(v.popular, a.popular),
                       mark: v.thin ? <Mark kind="estimated" parts={[{ t: "Estimated", ns: "common" }, { t: "Few games: the buying order comes from {n} buys of this slot.", v: { n: v.buys } }]} /> : undefined,
                     };
                   })}

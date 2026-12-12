@@ -486,6 +486,12 @@
  "Other": "Egyéb",
  "See more builds: {n}": "További buildek: {n}",
  "Few games": "Kevés meccs",
+ "No augments": "Augmentek nélkül",
+ "Any augments": "Bármilyen augment",
+ "Augments in the numbers": "Augmentek a számokban",
+ "Leaves out players an augment led to the item, as the DeepScores do.": "Kihagyja azokat a játékosokat, akiket egy augment vitt a tárgyhoz, ahogy a DeepScore-ok is.",
+ "Every player, augments or not. Icons mark the augments that lead players to an item.": "Minden játékos, augmenttel vagy anélkül. Az ikonok jelölik a tárgyhoz vezető augmenteket.",
+ "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "A tárgyhoz vezeti a játékosokat: vásárlóinak {pct}-a vett fel ilyen augmentet. Az Augmentek nélkül kihagyja őket.",
  "Slot {n}": "{n}. hely",
  "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "A DeepScore, amikor ez a(z) {n}. legendás tárgy: hogyan teljesítettek, akik ekkor vették meg; kevés meccsnél közel az összesített pontszámhoz."
 }

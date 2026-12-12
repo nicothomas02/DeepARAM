@@ -486,6 +486,12 @@
  "Other": "Άλλα",
  "See more builds: {n}": "Περισσότερα builds: {n}",
  "Few games": "Λίγα παιχνίδια",
+ "No augments": "Χωρίς augments",
+ "Any augments": "Όλα τα augments",
+ "Augments in the numbers": "Augments στους αριθμούς",
+ "Leaves out players an augment led to the item, as the DeepScores do.": "Αφήνει έξω παίκτες που οδηγήθηκαν στο αντικείμενο από ένα augment, όπως κάνουν τα DeepScore.",
+ "Every player, augments or not. Icons mark the augments that lead players to an item.": "Όλοι οι παίκτες, με ή χωρίς augments. Τα εικονίδια δείχνουν τα augments που οδηγούν σε ένα αντικείμενο.",
+ "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "Οδηγεί παίκτες σε αυτό το αντικείμενο: {pct} των αγοραστών του πήραν τέτοιο augment. Το «Χωρίς augments» τους αφήνει έξω.",
  "Slot {n}": "Θέση {n}",
  "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "Το DeepScore όταν είναι το θρυλικό αντικείμενο αριθμός {n}: πώς τα πήγαν όσοι το αγόρασαν τότε, κοντά στη συνολική βαθμολογία όπου τα παιχνίδια είναι λίγα."
 }

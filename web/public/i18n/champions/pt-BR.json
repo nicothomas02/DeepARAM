@@ -486,6 +486,12 @@
  "Other": "Outras",
  "See more builds: {n}": "Ver mais builds: {n}",
  "Few games": "Poucas partidas",
+ "No augments": "Sem aprimoramentos",
+ "Any augments": "Qualquer aprimoramento",
+ "Augments in the numbers": "Aprimoramentos nos números",
+ "Leaves out players an augment led to the item, as the DeepScores do.": "Deixa de fora jogadores que um aprimoramento levou ao item, como fazem os DeepScores.",
+ "Every player, augments or not. Icons mark the augments that lead players to an item.": "Todos os jogadores, com ou sem aprimoramentos. Ícones marcam os aprimoramentos que levam a um item.",
+ "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "Leva jogadores a este item: {pct} dos compradores pegaram um aprimoramento assim. Sem aprimoramentos os deixa de fora.",
  "Slot {n}": "Posição {n}",
  "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "O DeepScore quando é o item lendário número {n}: como foram os jogadores que o compraram nesse momento, perto da pontuação geral onde há poucas partidas."
 }

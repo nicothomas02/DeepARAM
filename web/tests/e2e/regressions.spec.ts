@@ -374,6 +374,39 @@ test("champion All items: item options by buying slot", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
+// 2026-12-11 (Nico: "toggle for assuming no augments impacting build and toggle that assumes any, indicating affected
+// items with icon and hover of augment(s)"): No augments is the default; Any augments brings the augment-driven players
+// back and marks the items augments lead to with those augments' icons.
+test("champion All items: No augments | Any augments", async ({ page }) => {
+  await page.goto("/champions/Zeri#all-items");
+  const panel = page.locator("#all-items");
+  await panel.scrollIntoViewIfNeeded();
+  const view = panel.locator(".cp-items-view");
+  const none = view.getByRole("button", { name: "No augments" });
+  const any = view.getByRole("button", { name: "Any augments" });
+  await expect(none).toHaveAttribute("aria-pressed", "true");
+  await expect(panel.locator(".cp-tile").first()).toBeVisible();
+  const drivers = () => panel.locator(".cp-tile-note[aria-label*='Leads players to this item']").count();
+  expect(await drivers()).toBe(0);
+  await any.click();
+  await expect(any).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(drivers).toBeGreaterThan(0);
+  // the view holds while a slot is open and back; the switch stays beside the slots and moves the slot's DeepScores too
+  // (Nico chose "All three", 2026-12-12)
+  await panel.locator(".cp-slot-seg").getByRole("button", { name: "1st item" }).click();
+  const slotList = () => panel.locator(".cp-slot-open .cp-path:not([hidden]) li").allInnerTexts();
+  await expect(panel.locator(".cp-slot-open .cp-path:not([hidden]) li").first()).toBeVisible();
+  const anyList = await slotList();
+  await none.click();
+  await expect.poll(slotList).not.toEqual(anyList);
+  await any.click();
+  await expect.poll(slotList).toEqual(anyList);
+  await panel.locator(".cp-slot-seg").getByRole("button", { name: "All" }).click();
+  await expect(panel.locator(".cp-items-view").getByRole("button", { name: "Any augments" })).toHaveAttribute("aria-pressed", "true");
+  expect(await drivers()).toBeGreaterThan(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 // Nico 2026-12-05: AP Zeri's Full build broke "Shadowfla|me" in the middle of the word: names wrap only between words.
 // Every tab, the projected ones too (all in the bar, Nico 2026-12-06), shows one path.
 test("champion build tabs: one path per tab, names wrap between words", async ({ page }) => {
