@@ -79,5 +79,9 @@
  "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.": "بناءات كل بطل كما تعرضها صفحته، أُعيد تشغيلها في المحاكي بأرقام خادم الاختبار. الرقم هو تغيّر البناء الافتراضي في المعارك الجماعية؛ وتوضح الأسطر أي البناءات تتحرك مقابل بعضها.",
  "No champion's builds move by more than 1% on the test server's numbers.": "لا تتحرك بناءات أي بطل بأكثر من 1% بأرقام خادم الاختبار.",
  "1 more champion is reached by a change, but its builds move by less than 1%.": "يصل تغيير إلى بطل واحد آخر، لكن بناءاته تتحرك بأقل من 1%.",
- "{n} more champions are reached by a change, but their builds move by less than 1%.": "يصل تغيير إلى {n} أبطال آخرين، لكن بناءاتهم تتحرك بأقل من 1%."
+ "{n} more champions are reached by a change, but their builds move by less than 1%.": "يصل تغيير إلى {n} أبطال آخرين، لكن بناءاتهم تتحرك بأقل من 1%.",
+ "direction": "الاتجاه",
+ "same direction": "الاتجاه نفسه",
+ "opposite direction": "اتجاه معاكس",
+ "too small to call": "أصغر من أن يُحكم عليه"
 }

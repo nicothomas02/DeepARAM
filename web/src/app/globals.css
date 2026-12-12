@@ -6786,9 +6786,9 @@ html[data-view="simple"] [data-detailed] {
   display: grid;
   gap: 0.75rem;
   align-items: center;
-  grid-template-columns: 24px minmax(0, 1fr) 4.5rem 4.5rem 1.5rem;
+  grid-template-columns: 24px minmax(0, 1fr) 4.5rem 4.5rem 1.5rem 3.75rem;
 }
-/* In range: a check or a cross (PbeHit.tsx), the words on hover. */
+/* Direction: same-way or opposite arrows; in range: a check or a cross (PbeHit.tsx), the words on hover. */
 .pbe-scorecard .pbe-hit {
   display: inline-grid;
   place-items: center end;
@@ -6796,6 +6796,11 @@ html[data-view="simple"] [data-detailed] {
 }
 .pbe-hit-yes { color: var(--good); }
 .pbe-hit-no { color: var(--bad); }
+.pbe-dir-none { color: var(--muted); }
+.pbe-scorecard .rank-head .pbe-dir { color: var(--muted); }
+.pbe-scorecard .pbe-range-head {
+  white-space: nowrap;
+}
 .pbe-scorecard .rank-head {
   padding: 0 0.5rem;
   margin-inline: -0.5rem;
@@ -6818,8 +6823,27 @@ html[data-view="simple"] [data-detailed] {
   }
   .pbe-scorecard .rank.plain.recap-movers a,
   .pbe-scorecard .rank-head {
-    grid-template-columns: 24px minmax(0, 1fr) 4.6rem 4.6rem 1.25rem;
+    grid-template-columns: 24px minmax(0, 1fr) 4.6rem 4.6rem 1.25rem 3.75rem;
     gap: 0.5rem;
+  }
+}
+
+/* Phones: the "in range" label goes on two lines and the number columns narrow, so the name keeps its room beside the
+   direction and range marks (site review 2026-12-12). */
+@media (pointer: coarse) and (max-width: 640px) {
+  .pbe-scorecard .rank.plain.recap-movers a,
+  .pbe-scorecard .rank-head {
+    grid-template-columns: 24px minmax(0, 1fr) 3rem 3.4rem 1.1rem 2.4rem;
+    gap: 0.4rem;
+  }
+  .pbe-scorecard .rank-head > * {
+    font-size: 0.68rem;
+  }
+  .pbe-scorecard .pbe-range-head {
+    white-space: normal;
+    font-size: 0.7rem;
+    line-height: 1.1;
+    text-align: end;
   }
 }
 
