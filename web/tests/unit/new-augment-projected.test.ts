@@ -96,7 +96,10 @@ describe("a champion's list with a new augment", () => {
   }, 60_000);
   it("flags it in the apps' augment picks", async () => {
     inject = true;
-    const d = (await import("@/lib/augment-picks")).augmentPicks();
+    const mod = await import("@/lib/augment-picks");
+    // Yield once so the event loop drains before the heavy synchronous pass.
+    await new Promise((r) => setImmediate(r));
+    const d = mod.augmentPicks();
     const row = d.champions.Yunara.find((r) => r[0] === NEW);
     expect(row?.[3]).toBe(2);
     expect(row?.[2]).toBeGreaterThanOrEqual(0);
