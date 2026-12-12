@@ -583,16 +583,22 @@ const api = {
     ground.shown = false;
   },
 
-  // Starts loading a fight's models. Resolves to whether your champion has a model.
+  // Starts loading a fight's models: your champion's first, then the enemies given (a teamfight's lineup, all on
+  // the field at once). A replay's enemies who come in later are fetched shortly before they do (prefetch).
+  // Resolves to whether your champion has a model.
   /** @param {string} champId @param {string[]} enemyIds */
   setFight(champId, enemyIds) {
     for (const [, a] of this.actors) this.arena.scene.remove(a.actor.group);
     this.actors.clear();
     this.pendingKeys.clear();
     this.preview = null;
+    const mine = loadChampion(champId).then((g) => !!g);
     for (const id of new Set(enemyIds)) loadChampion(id);
-    return loadChampion(champId).then((g) => !!g);
+    return mine;
   },
+  // Starts loading a champion's model ahead of its entrance (one file each, however often it is asked for).
+  /** @param {string} champId */
+  prefetch(champId) { loadChampion(champId); },
   /** @param {string} champId */
   hasModel(champId) { return !!(manifest && manifest[String(champId).toLowerCase()]); },
 
