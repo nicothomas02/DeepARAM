@@ -988,7 +988,6 @@
       "unsupported stat 9",
       "hand override: about five bullets after a full charge; since 26.24 each bullet applies on-hit and on-attack effects at 30% (game files: AkshanR gained OnHitRatio 0.3), so the five bullets apply them five times (onhit_repeat 4 after the first)"
      ],
-     "crits": true,
      "onhit_eff": 0.3,
      "onhit_repeat": 4
     }
@@ -5514,10 +5513,8 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "unsupported stat 9",
-      "hand override: can already critically strike (League wiki), so Jeweled Gauntlet and Bracelet add nothing"
-     ],
-     "crits": true
+      "unsupported stat 9"
+     ]
     }
    ],
    "passives": [
@@ -17791,10 +17788,8 @@
      "mode_overrides": [],
      "notes": [
       "stack-based scaling ignored",
-      "unsupported stat 9",
-      "hand override: can already critically strike (League wiki), so Jeweled Gauntlet and Bracelet add nothing"
-     ],
-     "crits": true
+      "unsupported stat 9"
+     ]
     },
     {
      "slot": "R",
@@ -20069,10 +20064,9 @@
      "mode_overrides": [],
      "notes": [
       "unsupported stat 9",
-      "hand override: The Culling fires for 3 seconds, no attacks; 22 bullets per cast; TotalDamage is the bullet count, not damage"
+      "hand override: The Culling fires for 3 seconds, no attacks; 22 bullets per cast; TotalDamage is the bullet count, not damage. The shots can't crit (League wiki: up to 22.222 more shots by crit chance instead; that crit_count is left out until Lucian's missing magic damage is found, since it fails the damage-type check, 2026-12-12), so Jeweled Bracelet lets each one crit (its wiki note skips only ultimates whose damage can already crit; Nico 2026-12-12: strong on Lucian with Jeweled Gauntlet, Vulnerability and Big Shot)"
      ],
-     "lock": 3,
-     "crits": true
+     "lock": 3
     }
    ],
    "passives": [
@@ -32393,8 +32387,7 @@
       "Kiwi cooldown",
       "unsupported stat 9",
       "hand override: Boomerang Blade hits on the way out and back"
-     ],
-     "crits": true
+     ]
     },
     {
      "slot": "W",
@@ -40807,8 +40800,7 @@
       "unsupported stat 9",
       "hand override: Bladecaller recalls every planted Feather: 50-110 (+40% bonus AD) each, 5% less per earlier feather (10% floor), up to +50% by crit chance; needs a planted Feather (wiki). The Feathers are planted past the attacked target and fly back through it, so only that target is counted (others in line aren't)"
      ],
-     "feather_recall": true,
-     "crits": true
+     "feather_recall": true
     },
     {
      "slot": "R",
@@ -43722,8 +43714,7 @@
      ],
      "attack_reset": true,
      "attack_buff_duration": true,
-     "attack_cdr": 0.5,
-     "crits": true
+     "attack_cdr": 0.5
     },
     {
      "slot": "R",

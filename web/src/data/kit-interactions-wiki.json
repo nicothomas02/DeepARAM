@@ -5,18 +5,7 @@
    "champion": "Akshan",
    "augment": 1048,
    "keys": [
-    "E",
-    "R"
-   ],
-   "text": "Already crits, so this augment adds only its crit chance here.",
-   "confirmed": true,
-   "source": "wiki"
-  },
-  {
-   "champion": "Akshan",
-   "augment": 3123,
-   "keys": [
-    "R"
+    "E"
    ],
    "text": "Already crits, so this augment adds only its crit chance here.",
    "confirmed": true,
@@ -37,26 +26,6 @@
    "augment": 1048,
    "keys": [
     "E"
-   ],
-   "text": "Already crits, so this augment adds only its crit chance here.",
-   "confirmed": true,
-   "source": "wiki"
-  },
-  {
-   "champion": "Caitlyn",
-   "augment": 1048,
-   "keys": [
-    "R"
-   ],
-   "text": "Already crits, so this augment adds only its crit chance here.",
-   "confirmed": true,
-   "source": "wiki"
-  },
-  {
-   "champion": "Caitlyn",
-   "augment": 3123,
-   "keys": [
-    "R"
    ],
    "text": "Already crits, so this augment adds only its crit chance here.",
    "confirmed": true,
@@ -107,36 +76,6 @@
    "augment": 1048,
    "keys": [
     "Q"
-   ],
-   "text": "Already crits, so this augment adds only its crit chance here.",
-   "confirmed": true,
-   "source": "wiki"
-  },
-  {
-   "champion": "Kindred",
-   "augment": 1048,
-   "keys": [
-    "E"
-   ],
-   "text": "Already crits, so this augment adds only its crit chance here.",
-   "confirmed": true,
-   "source": "wiki"
-  },
-  {
-   "champion": "Lucian",
-   "augment": 1048,
-   "keys": [
-    "R"
-   ],
-   "text": "Already crits, so this augment adds only its crit chance here.",
-   "confirmed": true,
-   "source": "wiki"
-  },
-  {
-   "champion": "Lucian",
-   "augment": 3123,
-   "keys": [
-    "R"
    ],
    "text": "Already crits, so this augment adds only its crit chance here.",
    "confirmed": true,
@@ -194,26 +133,6 @@
    "source": "wiki"
   },
   {
-   "champion": "Sivir",
-   "augment": 1048,
-   "keys": [
-    "Q"
-   ],
-   "text": "Already crits, so this augment adds only its crit chance here.",
-   "confirmed": true,
-   "source": "wiki"
-  },
-  {
-   "champion": "Xayah",
-   "augment": 1048,
-   "keys": [
-    "E"
-   ],
-   "text": "Already crits, so this augment adds only its crit chance here.",
-   "confirmed": true,
-   "source": "wiki"
-  },
-  {
    "champion": "XinZhao",
    "augment": 1048,
    "keys": [
@@ -227,8 +146,7 @@
    "champion": "Zeri",
    "augment": 1048,
    "keys": [
-    "Q",
-    "E"
+    "Q"
    ],
    "text": "Already crits, so this augment adds only its crit chance here.",
    "confirmed": true,
