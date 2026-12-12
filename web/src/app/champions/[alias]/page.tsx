@@ -1583,10 +1583,11 @@ export default async function ChampionPage({
                 {p.skills.map((s, i) => (
                   <Row key={i} rank={i + 1} cells={<SkillCells r={s} />} className="cp-skill" pick={!pinnedSkill && !!glanceSkill && sameOrder(s.max, glanceSkill.max)}>
                     <Keys keys={s.max} labels={rankUpLabels(c.alias)} />
+                    {/* "≈ #1" (site review 2026-12-12: a bare "Tied" didn't say with what), the words on hover or tap. */}
                     {i > 0 && tiedWith(p.skills[0], s) && (
-                      <small className="cp-tied" title="Within noise of the top pick: either is fine.">
-                        <T ns={NS}>Tied</T>
-                      </small>
+                      <TipButton className="cp-tied" parts={[{ t: "Tied with #1" }, { t: "Within noise of the top pick: either is fine." }]}>
+                        <span aria-hidden="true">≈ #1</span>
+                      </TipButton>
                     )}
                     {s.levels.length > 0 && (
                       <span

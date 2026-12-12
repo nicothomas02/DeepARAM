@@ -513,6 +513,8 @@
  "Estimated: {v} healing and shielding per fight with it, {where}.": "Εκτίμηση: {v} θεραπεία και ασπίδες ανά μάχη με αυτό, {where}.",
  "Estimated: {v} seconds of crowd control per fight with it, {where}.": "Εκτίμηση: {v} δευτερόλεπτα ελέγχου πλήθους ανά μάχη με αυτό, {where}.",
  "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Εκτίμηση: μερίδιο της ζημιάς αυτού του champion που είναι {type}, {from}% χωρίς, {to}% με αυτό, στο πιο συνηθισμένο build του στον Προσομοιωτή.",
+ "Tied with #1": "Ισοπαλία με το #1",
+ "Within noise of the top pick: either is fine.": "Μέσα στο περιθώριο θορύβου της κορυφαίας επιλογής: κάνει οποιαδήποτε.",
  "The build at the top": "Το build στην κορυφή",
  "Scores above the build at the top, which passes it over": "Έχει μεγαλύτερο σκορ από το build στην κορυφή, που δεν το επιλέγει",
  "Different core items": "Διαφορετικά βασικά αντικείμενα",
