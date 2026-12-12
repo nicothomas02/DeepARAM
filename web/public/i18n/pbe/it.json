@@ -79,5 +79,9 @@
  "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.": "Le build di ogni campione, come le mostra la sua pagina, rilanciate nel simulatore con i numeri del server di prova. Il numero è la variazione della build predefinita negli scontri di squadra; le righe dicono quali build si spostano l'una rispetto all'altra.",
  "No champion's builds move by more than 1% on the test server's numbers.": "Nessuna build di campione si sposta di oltre l'1% con i numeri del server di prova.",
  "1 more champion is reached by a change, but its builds move by less than 1%.": "Una modifica tocca ancora 1 campione, ma le sue build si spostano meno dell'1%.",
- "{n} more champions are reached by a change, but their builds move by less than 1%.": "Una modifica tocca altri {n} campioni, ma le loro build si spostano meno dell'1%."
+ "{n} more champions are reached by a change, but their builds move by less than 1%.": "Una modifica tocca altri {n} campioni, ma le loro build si spostano meno dell'1%.",
+ "direction": "direzione",
+ "same direction": "stessa direzione",
+ "opposite direction": "direzione opposta",
+ "too small to call": "troppo piccolo per dirlo"
 }

@@ -1,4 +1,5 @@
 import RowLink from "@/components/RowLink";
+import { signedTenths } from "@/lib/signed-tenths";
 import { Name, T } from "@/components/I18n";
 import type { pbeForecast } from "@/lib/analysis";
 
@@ -6,7 +7,7 @@ import type { pbeForecast } from "@/lib/analysis";
 // data/analysis/patch_forecast.py (fitted on how past patch-note changes moved win rates). Shown only when the
 // model beat the "no change" baseline out of sample, so a weak fit never reaches the page.
 
-const signed = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}`;
+const signed = (v: number) => signedTenths(v);
 
 export default function PbeForecast({ forecast }: { forecast: ReturnType<typeof pbeForecast> }) {
   const m = forecast?.model;
