@@ -284,7 +284,8 @@
   [hidden] { display: none !important; }
   #bestBox { margin-top: 14px; } #augFind { width: 100%; box-sizing: border-box; margin: 6px 0 8px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line, #333); background: transparent; color: inherit; font: inherit; }
   #bestRows .row.offered { outline: 2px solid var(--accent); border-radius: 10px; }
-  .drill img:not(.ii) { width: 20px; height: 20px; border-radius: 50%; vertical-align: middle; } .drill .chips { margin-top: 6px; } .drill .ii { vertical-align: middle; }
+  .drill img:not(.ii) { width: 20px; height: 20px; border-radius: 50%; vertical-align: middle; } .drill .chips { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; } .drill .ii { vertical-align: middle; }
+  .drill .n { font-size: 11px; color: var(--muted); } .drill .chip.off { border: 1px solid var(--bad); } .drill .games { font-size: 12px; color: var(--muted); font-weight: 400; }
 </style>
 </head>
 <body class="idle">
@@ -894,10 +895,12 @@
   let bestRarity = "auto", bestRound = 0;
   /** Cards read on screen per augment round (index 0 = the level 1 round). @type {Set<number>[]} */
   let roundCards = [];
+  /** styleAugShift: the build style the latest plan follows when it isn't the champion's default (set by the plan below). */
+  let planStyle = /** @type {string | null} */ (null);
   // tier: the screen on offer (the picks left are counted per partner tier). headliner: only once the game reports one.
   // The game says null for no headliner yet, which the engine reads as none (headlinerKey), the same as undefined.
   /** @param {CompPicks} d @param {string} ck @param {number[]} taken @param {string | undefined} tier */
-  const rankAugments = (d, ck, taken, tier) => E.rankAugments(d, ck, taken, { seen: [...seen], tier, headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], stickers: stickerPts, ...kdaPicks() });
+  const rankAugments = (d, ck, taken, tier) => E.rankAugments(d, ck, taken, { seen: [...seen], tier, headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], stickers: stickerPts, ...kdaPicks(), ...(planStyle ? { style: planStyle } : {}) });
   // HEARTSTEEL stickers on the cards on offer, read off the screen ({augment id: band member}, Nico 2026-12-11: the app
   // had never read them), and their estimated value in points for the ranking (engine heartsteelStickers, stickerValue).
   /** @type {Record<string, string>} */
@@ -1202,11 +1205,14 @@
       const draw = typeof /** @type {any} */ (a).draw === "number" ? /** @type {any} */ (a).draw : 0;
       const parts = [];
       // the champion's own part: the whole score less the pairs, combo odds and draw (thin(): no real games = projected)
-      const base = (typeof a.score === "number" ? a.score : 0) - (a.potential ?? 0) - held - draw;
+      // styleAugShift: what your planned build style adds or takes from this augment (simulator, Projected)
+      const styled = typeof /** @type {any} */ (a).styled === "number" ? /** @type {any} */ (a).styled : 0;
+      const base = (typeof a.score === "number" ? a.score : 0) - (a.potential ?? 0) - held - draw - styled;
       const projected = thin(a.id)?.[0] === "Projected";
       if (typeof a.score === "number" && Math.abs(base) >= 0.1) parts.push({ v: Math.abs(base), t: `${base > 0 ? "+" : ""}${base.toFixed(1)} pts on ${champName} (${projected ? "projected" : "real games"})` });
       if (held >= 0.3 && a.mate !== null) parts.push({ v: held, t: `+${held.toFixed(1)} pts with ${name(a.mate)}` });
       if (a.potential >= 0.3 && a.combo !== null) parts.push({ v: a.potential, t: `+${a.potential.toFixed(1)} if ${name(a.combo)} comes later` });
+      if (Math.abs(styled) >= 0.3 && planStyle) parts.push({ v: Math.abs(styled), t: `${styled > 0 ? "+" : ""}${styled.toFixed(1)} on your ${planStyle} build (projected)` });
       if (Math.abs(draw) >= 0.3) parts.push({ v: Math.abs(draw), t: `${draw > 0 ? "+" : ""}${draw.toFixed(1)} for what's left to draw` });
       return parts.sort((x, y) => y.v - x.v).slice(0, 2).map((x) => x.t).join(" · ");
     };
@@ -1387,6 +1393,8 @@
     { const ic = /** @type {{ icons?: Record<string, string> } | null} */ (k)?.icons; if (ic) itemIcons = ic; }
     renderFoes(k);
     let p = E.plan({ champ, kinds: k, picks, fit: fitData, game: /** @type {CompEngineGame} */ (game), taken: held(getTaken(game)), why: whyData, profiles: mechData }); // a null headliner reads as none
+    // styleAugShift: augment cards follow the style this plan builds (a switched build or Feeling lucky's)
+    planStyle = p.switched?.style ?? p.luckyStyle ?? null;
     // Engine 1.4.3 (site #733): the plan carries the skill order and split of the build it actually follows (a
     // switched build has its own); the Quick bar follows it (as PC 1.26.27). Older engines leave them out.
     const sk = JSON.stringify([p.skills, p.skillSplit]);
@@ -2496,33 +2504,46 @@
     lastFollow = null;
     return log;
   }
-  // Practice Tool drills (owner's PC, src-tauri/src/practice.rs; Nico 2026-12-10): the items the simulator gets most
-  // wrong that the Practice Tool can test. Between games only (the idle screen and under the review): each open drill
-  // is three readings at level 18 (alone, the usual items, then with the drill's item), ticked as the app reads them;
-  // a finished one shows whether the game's stat sheet matched the simulator's for the item.
+  // Practice Tool sessions (owner's PC, src-tauri/src/practice.rs; Nico 2026-12-10 idea 5, sessions 2026-12-11): one
+  // Practice Tool game per champion, most played first, checks every item the simulator may have wrong (then the
+  // champion's other usual items). Between games only (the idle screen and under the review): each session's steps in
+  // order (alone, the usual items, then each item on top of them), ticked as the app reads them; the items the game
+  // showed differently from the simulator are listed, the matches counted.
   /** @type {Record<string, string>} */
   const STAT_LBL = { attackDamage: "AD", abilityPower: "AP", attackSpeed: "AS", critChance: "Crit", critDamage: "Crit dmg", maxHealth: "HP", armor: "Armor", magicResist: "MR", abilityHaste: "Haste", physicalLethality: "Lethality", lifeSteal: "Life steal", omnivamp: "Omnivamp", moveSpeed: "MS", resourceMax: "Mana" };
   /** @param {string} s @param {number} v */
   const statNum = (s, v) => (["critChance", "lifeSteal", "omnivamp"].includes(s) ? `${v >= 0 ? "+" : "−"}${Math.abs(v * 100).toFixed(1)}%` : `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(Math.abs(v) < 10 ? 2 : 0)}`);
+  /** @param {Record<string, [number, number]> | undefined} step */
+  const stepTip = (step) => Object.entries(step ?? {}).map(([s, [g, m]]) => `${STAT_LBL[s] ?? s}: game ${statNum(s, g)}, simulator ${statNum(s, m)}`).join("\n");
+  const WHY = { worst: "The simulator's worst-predicted item on this champion", miss: "An item the simulator misses on many champions", usual: "One of this champion's usual items" };
   async function renderDrills() {
     const box = document.getElementById("drills");
     if (!box || !TAURI) return;
     const d = /** @type {CompDrills | null} */ (await TAURI.invoke("practice_drills").catch(() => null));
-    if (!d || (!d.open.length && !d.done.length)) { box.innerHTML = ""; return; }
+    if (!d || (!d.open?.length && !d.done?.length)) { box.innerHTML = ""; return; }
     // the item icons come with the damage types file (loaded in a game; between games, here)
     if (!Object.keys(itemIcons).length) { const ic = /** @type {{ icons?: Record<string, string> } | null} */ (await loadKinds())?.icons; if (ic) itemIcons = ic; }
-    const how = `Practice Tool: play the champion, level up to ${d.level}, then hold each set of items for a few seconds (sell the rest; trinket and potions don't matter). The app reads the game's own stats.`;
-    /** @param {CompDrillStep} st @param {boolean} read @param {number | null} item */
-    const stepChip = (st, read, item) => `<span class="chip${read ? " on" : ""}" title="${esc(st.names?.length ? st.names.join(" + ") : "No items")}">${read ? ico("check") : ""}${st.items.length ? st.items.map((i) => itemImg(i, i === item ? "ii" : "ii fade")).join("") : esc(`Lv ${st.level}`)}</span>`;
-    const open = d.open.map((x) => `<div class="box drill" title="${esc(how)}"><span class="lbl">${icon(x.champ)} ${esc(x.champName)} ${ico("plus")} ${itemImg(x.item.id)} ${esc(x.item.name)}</span>
-        <div class="chips">${x.steps.map((st, n) => stepChip(st, !!x.verdict.read?.[n], x.item.id)).join("")}</div></div>`).join("");
-    const done = d.done.map((x) => {
-      const steps = Object.entries(x.verdict.itemStep ?? {});
-      const tip = steps.map(([s, [g, m]]) => `${STAT_LBL[s] ?? s}: game ${statNum(s, g)}, simulator ${statNum(s, m)}`).join("\n");
-      const ok = x.verdict.status === "match";
-      return `<div class="box drill ${ok ? "" : "yes"}" title="${esc(tip)}">${icon(x.champ)} ${itemImg(x.item.id)} ${ok ? `${ico("check")} Stats match` : `${ico("warn")} Simulator off: ${esc((x.verdict.off ?? []).map((s) => STAT_LBL[s] ?? s).join(", "))}`}</div>`;
+    const how = `Practice Tool, one game per champion: level up to ${d.level}, then follow the steps in order: no items, the usual items, then add each item in turn on top of them (sell the last one first). Stand still 2 seconds after each buy; the app reads the game's own stats. Trinket and potions don't matter.`;
+    const open = d.open.map((x) => {
+      const ctx = x.steps[1];
+      const chips = x.steps.map((st, n) => {
+        const read = !!x.verdict.read?.[n];
+        const v = st.step === "item" ? x.verdict.items?.[n - 2] : null;
+        const tip = st.step === "alone" ? `${n + 1}. Level ${x.level}, no items`
+          : st.step === "context" ? `${n + 1}. The usual items: ${(st.names ?? []).join(" + ")}`
+          : `${n + 1}. Add ${st.item?.name ?? ""} (${WHY[/** @type {"worst" | "miss" | "usual"} */ (st.why ?? "usual")] ?? ""})${v ? (v.status === "match" ? "\nStats match" : `\nSimulator off: ${(v.off ?? []).map((s) => STAT_LBL[s] ?? s).join(", ")}`) + "\n" + stepTip(v.itemStep) : ""}`;
+        const body = st.step === "alone" ? esc(`Lv ${x.level}`) : st.step === "context" ? (ctx.items ?? []).map((i) => itemImg(i)).join("") : itemImg(st.item?.id ?? 0) + (st.why !== "usual" ? ico("approx") : "");
+        return `<span class="chip${read ? " on" : ""}${v && v.status === "off" ? " off" : ""}" title="${esc(tip)}"><span class="n">${n + 1}</span>${read ? ico("check") : ""}${body}</span>`;
+      }).join("");
+      const games = x.games ? `<span class="games">${x.games} games</span>` : "";
+      return `<div class="box drill" title="${esc(how)}"><span class="lbl">${icon(x.champ)} ${esc(x.champName)} ${games}</span><div class="chips">${chips}</div></div>`;
     }).join("");
-    box.innerHTML = `<h2 title="${esc(how)}">Practice Tool drills</h2>${done}${open}`;
+    const offs = d.done.filter((x) => x.status === "off");
+    const ok = d.done.filter((x) => x.status === "match");
+    const offRows = offs.map((x) => `<div class="box drill yes" title="${esc(stepTip(x.itemStep))}">${icon(x.champ)} ${itemImg(x.item.id)} ${ico("warn")} Simulator off: ${esc((x.off ?? []).map((s) => STAT_LBL[s] ?? s).join(", "))}</div>`).join("");
+    const okRow = ok.length ? `<div class="box drill" title="${esc(ok.map((x) => `${x.champName} + ${x.item.name}`).join("\n"))}">${ico("check")} ${ok.length === 1 ? "1 item matches" : `${ok.length} items match`} the simulator</div>` : "";
+    const more = d.left > d.open.length ? `<p class="note">${d.left - d.open.length} more champions after these.</p>` : "";
+    box.innerHTML = `<h2 title="${esc(how)}">Practice Tool</h2>${open}${more}${offRows}${okRow}`;
   }
   window.drillsChanged = () => { if (viewNow === "idle" || viewNow === "over") renderDrills(); };
   renderDrills();

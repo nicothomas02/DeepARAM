@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import AugmentCounts from "@/components/AugmentCounts";
 import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
 import { OwnerChefWinRate } from "@/components/OwnerWinRate";
@@ -306,7 +306,7 @@ export default function Home() {
               <h2>
                 <T>Most simulated damage</T>
               </h2>
-              <Link href="/simulator/leaderboards">
+              <Link href="/simulator?tab=leaderboards">
                 <T ns="tables">Full leaderboard →</T>
               </Link>
             </div>

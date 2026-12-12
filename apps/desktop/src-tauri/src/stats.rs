@@ -238,6 +238,35 @@ fn pick(game: &Value, puuid: &str) -> Option<Value> {
     Some(json!({ "champion": p["championId"], "win": p["stats"]["win"].as_bool().unwrap_or(false) }))
 }
 
+/// Games per champion id in this player's own archive (the owner's Practice Tool sessions go most played first,
+/// Nico 2026-12-11). Read again only when the archive changed.
+#[cfg_attr(not(feature = "owner"), allow(dead_code))]
+pub(crate) fn champion_games(app: &AppHandle) -> BTreeMap<u64, usize> {
+    static SEEN: Mutex<Option<(std::time::SystemTime, BTreeMap<u64, usize>)>> = Mutex::new(None);
+    let Some(st) = app.try_state::<Arc<Stats>>() else { return BTreeMap::new() };
+    let _one = st.file.lock().unwrap_or_else(|e| e.into_inner());
+    let Ok(at) = fs::metadata(&st.path).and_then(|m| m.modified()) else { return BTreeMap::new() };
+    let mut seen = SEEN.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some((_, counts)) = seen.as_ref().filter(|(t, _)| *t == at) {
+        return counts.clone();
+    }
+    let counts = read(&st.path).map(|a| games_per_champion(&a)).unwrap_or_default();
+    *seen = Some((at, counts.clone()));
+    counts
+}
+
+#[cfg_attr(not(feature = "owner"), allow(dead_code))]
+fn games_per_champion(archive: &Value) -> BTreeMap<u64, usize> {
+    let mut out = BTreeMap::new();
+    let Some(me) = owner(archive) else { return out };
+    for g in games_of(archive).into_iter().flatten() {
+        if let Some(c) = pick(g, &me).and_then(|p| p["champion"].as_u64()) {
+            *out.entry(c).or_default() += 1;
+        }
+    }
+    out
+}
+
 fn now_ms() -> u64 {
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis() as u64).unwrap_or(0)
 }
@@ -899,6 +928,12 @@ mod tests {
             owner(&json!([game(1, "a", false), game(2, "b", false), game(3, "b", false)])).as_deref(),
             Some("b")
         );
+    }
+
+    #[test]
+    fn games_per_champion_counts_the_owners_picks() {
+        let a = json!([game(1, "me", false), game(2, "me", false), game(3, "other", false)]);
+        assert_eq!(games_per_champion(&json!({ "puuid": "me", "games": a })), BTreeMap::from([(103, 2)]));
     }
 
     #[test]

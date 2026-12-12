@@ -33,8 +33,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PBE = "--pbe" in sys.argv
 if PBE:
     sys.argv.remove("--pbe")
+# --rift builds the live patch as Summoner's Rift plays it, into data/rift/: no per-mode overrides at all (MODE_LAYERS
+# empty). The Practice Tool is Summoner's Rift, so its drills' expected stat sheets use it
+# (tools/practice_drills.py; Nico 2026-12-11: "Mayhem balances won't apply").
+RIFT = "--rift" in sys.argv
+if RIFT:
+    sys.argv.remove("--rift")
+    if PBE:
+        sys.exit("--rift builds the live patch only")
 DATA = os.path.join(HERE, "..", "data")
-OUT_DIR = os.path.join(DATA, "pbe") if PBE else DATA
+OUT_DIR = os.path.join(DATA, "pbe") if PBE else os.path.join(DATA, "rift") if RIFT else DATA
 DEFAULT_CACHE = os.path.join(os.path.expanduser("~"), ".cache", "deeparam-sim", "pbe" if PBE else "")
 
 CDRAGON = "https://raw.communitydragon.org/" + ("pbe" if PBE else "latest")
@@ -47,7 +55,7 @@ ITEM_BIN = CDRAGON + "/game/items.cdtb.bin.json"
 # Kiwi wherever Mayhem should have it too (36 of the 43 item values both modes override, 16.23), and where only
 # ARAM is overridden Mayhem plays the base value: Heartsteel's permanent health is 10% in Mayhem (the wiki's
 # ARAM: Mayhem page) though ARAM's override is 5%. Checked by tests/simulator/test_mode_values.py.
-MODE_LAYERS = ("Kiwi",)
+MODE_LAYERS = () if RIFT else ("Kiwi",)
 
 # items.json stat key <- item bin field. Percent fields are already fractions.
 BIN_STATS = {
@@ -480,7 +488,7 @@ def main():
                 **({"transforms_into": h["transforms_into"]} if h.get("transforms_into") else {}),
                 **({"note": h["note"]} if h.get("note") else {}),
             }
-    doc = {"meta": {"game_version": version,
+    doc = {"meta": {"game_version": version, **({"mode": "rift"} if RIFT else {}),
                     "notes": ["stats: the game's item bin on this patch (verified). effects: data/item_effects.json "
                               "(passives; approx unless confidence says otherwise), with values the item bin holds "
                               "(Mayhem's own override over base; regular ARAM's overrides don't apply) read from it."]},
@@ -489,6 +497,11 @@ def main():
     with open(path, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, indent=1)
         f.write("\n")
+    if RIFT:
+        # Summoner's Rift has no augments; the simulator takes a game-data dir by its augments.json (data/rift).
+        with open(os.path.join(OUT_DIR, "augments.json"), "w", encoding="utf-8") as f:
+            json.dump({"_note": "Summoner's Rift has no augments (tools/build_items.py --rift)", "augments": {}}, f)
+            f.write("\n")
     for c in changed:
         log("  changed " + c)
     print(f"wrote {len(out)} items to {os.path.relpath(path)} (patch {version}; "

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Mona_Sans } from "next/font/google";
-import Link from "next/link";
+import Link from "@/components/Link";
 import FeedbackBox from "@/components/FeedbackBox";
 import PageTransitions from "@/components/PageTransitions";
 import NavProgress from "@/components/NavProgress";

@@ -331,6 +331,9 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ab.afterAttacks = static_cast<int>(a["after_attacks"].asNumber(0));
         ab.perStackCalc = a["per_stack_calc"].asString("");
         ab.perStackCashout = static_cast<int>(a["per_stack_cashout"].asNumber(0));
+        ab.perStackOffset = static_cast<int>(a["per_stack_offset"].asNumber(-1));
+        ab.perStackMax = static_cast<int>(a["per_stack_max"].asNumber(0));
+        ab.passivePerHit = a["passive_per_hit"].asBool(false);
         ab.toggle = a["toggle"].asBool(false);
         ab.once = a["once"].asBool(false);
         ab.marks = std::max(1, static_cast<int>(a["marks"].asNumber(1)));
@@ -1894,6 +1897,9 @@ private:
     void teamBuffTo(int slot, const char* key, double dur, double ad, double ap, double as, double ah, double onhit, double amp, int charges);
     bool teamCare(double amount, bool shield, double duration, double range, bool allyOnly, double over = 0);
     void teamCareAll(double amount, bool shield, double duration, double radius);
+    // The same around another spot (Cryptbloom's nova where an enemy fell); you aren't included. Returns how many.
+    int teamCareAllAt(double amount, bool shield, double duration, double radius, Vec center);
+    Vec takedownAt_{};  // where the enemy of the takedown being handled fell (takedownTriggers)
     void teamBuff(const char* key, double allies, double dur, double ad, double ap, double as, double ah, double onhit, double amp, int charges);
     void teamDied(double at);
     bool teamBackingOff() const;  // 5v5: your team has backed off (Rules::team5BackOff)
@@ -4453,6 +4459,7 @@ private:
             takedowns = static_cast<int>(r);
             if (rng_.uniform() < r - takedowns) ++takedowns;
         }
+        takedownAt_ = target->pos;
         if (takedowns > 0) takedownTriggers();
         for (auto& b : buffs_)  // a buff that lasts until its hunt ends (Briar R): the takedown ends it
             if (get(b.second->buffStats, "until_kill") > 0) b.first = std::min(b.first, t_);
@@ -5207,12 +5214,14 @@ private:
         // damage in all however many enemies stand near: each target gets its part, not the whole.
         const double share = a.split > 0 && shot.hits.size() > 1 ? a.split / static_cast<double>(shot.hits.size()) : 1.0;
         for (Enemy* e : shot.hits) targets.push_back({e, share});
+        extraHitAt_.clear();
         if (extraTargets > 0 && shot.primaryHit) {
             int left = static_cast<int>(extraTargets + 0.5);
             for (Enemy* o : near(shot.hits.front()->pos, 500, shot.hits.front())) {
                 if (left <= 0) break;
                 if (std::find(shot.hits.begin(), shot.hits.end(), o) != shot.hits.end()) continue;
                 targets.push_back({o, extraAmp});
+                extraHitAt_.push_back(o->pos);
                 --left;
             }
         }
@@ -5286,7 +5295,7 @@ private:
             for (const auto& h : a.hits) {
                 if (!h.whileSlots.empty() && !slotLasting(h.whileSlots)) continue;
                 double raw = hitRaw(h, *e) * amp * w * byRange * byMissing * solo;
-                if (!a.perStackCalc.empty() && h.calc == a.perStackCalc) raw *= std::max(0, spears - 1);
+                if (!a.perStackCalc.empty() && h.calc == a.perStackCalc) raw *= stackUnits(a, spears);
                 if (h.target == HitTarget::Flat && !h.perSecond) raw *= keepCrit;
                 if (!h.perSecond && a.slot != 'R') raw *= rules_.longRange(from);  // ARAM long-range cut
                 if (h.perSecond) {
@@ -5397,7 +5406,16 @@ private:
                     for (int r = 0; r <= a.onHitRepeat; ++r)
                         reduceCooldowns(FX("attack_cdr_flat"), 0.0, false, FX("attack_cdr_min"));
             }
-            if (first && !a.hits.empty() && e->alive) passivesOn(e, false);
+            if (first && !a.hits.empty() && e->alive) {
+                int times = 1;
+                if (a.passivePerHit) {  // once per snip: every hit, a per-stack hit as many times as it counts
+                    times = 0;
+                    for (const auto& h : a.hits)
+                        if (!h.perSecond)
+                            times += !a.perStackCalc.empty() && h.calc == a.perStackCalc ? static_cast<int>(stackUnits(a, spears)) : 1;
+                }
+                for (int k = 0; k < times && e->alive; ++k) passivesOn(e, false);
+            }
             first = false;
         }
         missileVolley_ = false;
@@ -5620,10 +5638,15 @@ private:
         deal(e, scale * itemPhys, DamageType::Physical, SrcItems, true, FxOnHitPhys);
         deal(e, scale * (phys - itemPhys), DamageType::Physical, SrcItems, true);
         if (deathOnhit_ > 0) deal(e, scale * deathOnhit_ * e->maxHp, DamageType::Physical, SrcPassive, true);
-        // Sword of Blossoming Dawn's Peppermint: on-hit, heal the lowest-Health ally near you (allies aren't simulated:
-        // it counts as heal_shield_out after the Howling Abyss cut, and as an ally heal for what ally heals set off).
-        const double pep = amountOf(fx_, "pepper_heal_", nullptr) * hsp_ * rules_.allyHealMult;
-        if (pep > 0) produced(pep, false), allyCare(pep, false, true);
+        // Sword of Blossoming Dawn's Peppermint: on-hit, heal the most wounded allied champion near you (wiki: "the most
+        // wounded and nearest allied champion"). In a 5v5 it heals that teammate, within pepper_range (the item bin's
+        // missile castRange, 25000: any distance); outside one there are no teammates, so it counts as heal_shield_out
+        // after the Howling Abyss cut. Either way it is an ally heal for what ally heals set off.
+        const double pepRaw = amountOf(fx_, "pepper_heal_", nullptr) * hsp_;
+        if (pepRaw > 0) {
+            if (!tf_) produced(pepRaw * rules_.allyHealMult, false), allyCare(pepRaw * rules_.allyHealMult, false, true);
+            else if (teamCare(pepRaw, false, 0, FXOR("pepper_range", 25000.0), true)) allyCare(pepRaw * rules_.allyHealMult, false, true);
+        }
     }
 
     // Pin Cushion: the Nails on one enemy go off (physical damage per Nail) and you gain move speed per Nail for a while.
@@ -5682,6 +5705,7 @@ private:
         t_ = std::max(t_, at);
         fallen.alive = false;
         fallen.respawnAt = 1e18;
+        takedownAt_ = fallen.pos;
         takedownTriggers();
         takedownCooldowns();
         essenceReset();
@@ -6509,10 +6533,15 @@ private:
         for (const auto& h : a.hits) {
             if (h.perSecond) continue;
             double r = hitRaw(h, e);
-            if (h.calc == a.perStackCalc) r *= std::max(0, stacks - 1);
+            if (h.calc == a.perStackCalc) r *= stackUnits(a, stacks);
             (h.type == DamageType::Physical ? phys : h.type == DamageType::Magic ? magic : tru) += r;
         }
         return phys * physMultOf(e) + magic * magicMultOf(e) + tru;
+    }
+    // How many times a per-stack hit counts with this many stacks (Ability::perStackOffset, perStackMax).
+    static int stackUnits(const Ability& a, int stacks) {
+        const int s = a.perStackMax > 0 ? std::min(stacks, a.perStackMax) : stacks;
+        return std::max(0, s + a.perStackOffset);
     }
     int stacksFor(size_t i) const {  // attacks on the target since ability i was last cast on it
         if (!hasPrimary() || P().uid != stackUid_) return 0;
@@ -6711,6 +6740,11 @@ private:
         if (heal_ > 0 && !healAgain) {
             produced(heal_, false), careHeal(heal_);
             tr.healCast = castId_;
+            // trig_heal_allies_radius: the heal also lands on teammates that close to where the enemy fell (Cryptbloom's
+            // nova, 5v5 only: outside one there are no teammates and only your own heal counts).
+            if (tf_ && get(f, "trig_heal_allies_radius") > 0 && static_cast<int>(get(f, "trig_on")) == OnKill &&
+                teamCareAllAt(heal_, false, 0, get(f, "trig_heal_allies_radius"), takedownAt_) > 0)
+                allyCare(heal_ * rules_.allyHealMult, false, true);
         }
         // Growth Spurt: max Health for a while (trig_grow_hp_ for trig_grow_duration).
         const double grow = amountOf(f, "trig_grow_hp_", nullptr);
@@ -7446,6 +7480,7 @@ private:
     // current cooldown by dagger_e_cut of its total. Shunpo is held for a dagger about to land.
     struct Dagger { Vec pos; double readyAt, gone; };
     std::vector<Dagger> daggers_;
+    std::vector<Vec> extraHitAt_;  // where the last cast's extra copies (Tripleshot, Spell Split) hit their enemies
     int blinkDagger_ = -1;  // the dagger the Shunpo being cast goes to
     double anchorBackAt_ = -1;  // Soul Anchor (Spectral Cutlass): when its return blink comes
     bool daggerKit() const { return get(ch_.kitEffects, "dagger_life") > 0; }
@@ -7479,7 +7514,16 @@ private:
             Vec p = at;
             clampLane(p);
             daggers_.push_back({p, ready, ready + life});
+            // Each extra copy of the Q (Tripleshot, Spell Split) is a Bouncing Blade of its own and drops its dagger
+            // behind the enemy it hit (Nico in game 2026-12-11: Tripleshot Q lands 3 daggers).
+            for (const Vec& o : extraHitAt_) {
+                Vec q = o + unit(o - me_, Vec{1, 0}) * get(ch_.kitEffects, "dagger_q_behind", 350);
+                clampLane(q);
+                const double r = t_ + (a.geo.speed > 0 ? len(o - me_) / a.geo.speed : 0.0) + get(ch_.kitEffects, "dagger_q_delay");
+                daggers_.push_back({q, r, r + life});
+            }
         }
+        extraHitAt_.clear();
         if (a.slot == 'W' && get(ch_.kitEffects, "dagger_w") > 0) {
             const double ready = t_ + get(ch_.kitEffects, "dagger_w_delay");
             daggers_.push_back({me_, ready, ready + life});
@@ -8590,6 +8634,22 @@ bool Fight::teamCare(double amount, bool shield, double duration, double range, 
     teamGive(to, amount, shield, duration, over);
     careTo_ = to;
     return true;
+}
+
+int Fight::teamCareAllAt(double amount, bool shield, double duration, double radius, Vec center) {
+    int n = 0;
+    double low = 2;
+    const auto& team = tf_->units_[side_];
+    for (size_t i = 0; i < team.size(); ++i) {
+        const Fight& u = *team[i];
+        const int k = static_cast<int>(i);
+        if (u.dead_ || k == slot_ || len(u.me_ - center) > radius + rules_.hitbox) continue;
+        const double share = u.maxHp_ > 0 ? u.myHp_ / u.maxHp_ : 1.0;
+        teamGive(k, amount, shield, duration);
+        ++n;
+        if (share < low) { low = share; careTo_ = k; }
+    }
+    return n;
 }
 
 void Fight::teamCareAll(double amount, bool shield, double duration, double radius) {

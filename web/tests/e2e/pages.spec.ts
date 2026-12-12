@@ -11,7 +11,7 @@ const PAGES = [
   "/tier-list",
   "/tier-list?tab=augments",
   "/simulator",
-  "/simulator/leaderboards",
+  "/simulator?tab=leaderboards",
   "/pbe",
   "/info",
   "/kitchen",
@@ -446,10 +446,12 @@ test("each Synergies list opens on its own default sort, and no Simulator-made p
 });
 
 test("Simulator leaderboards open on each champion's peak build, sort by the gap, and keep Most common as a view", async ({ page }) => {
-  await page.goto("/simulator/leaderboards");
+  await page.goto("/simulator?tab=leaderboards");
   const view = page.getByRole("group", { name: "Builds" });
   await expect(view.getByRole("button", { name: "Peak" })).toHaveAttribute("aria-pressed", "true");
-  const table = page.locator('[role="tabpanel"]:visible table');
+  // Opened straight on Leaderboards, the Fight tab's replay never loads behind it.
+  await expect(page.locator("iframe")).toHaveCount(0);
+  const table = page.locator("table:visible");
   // Every peak row is marked Projected or Simulated (an icon with its reason on hover).
   await expect(table.locator("td .est-mark").first()).toHaveAttribute("title", /^(Projected|Simulated) · /);
   await table.locator("th button", { hasText: /^Gap(?! %)/ }).first().click();
@@ -459,12 +461,22 @@ test("Simulator leaderboards open on each champion's peak build, sort by the gap
   // Best case (Nico 2026-12-10): the searched builds' items and augments mixed, beside Peak.
   await view.getByRole("button", { name: "Best case" }).click();
   await expect(page).toHaveURL(/builds=best/);
-  await expect(page.locator('[role="tabpanel"]:visible th', { hasText: "Best case" })).toHaveCount(1);
+  await expect(page.locator("th:visible", { hasText: "Best case" })).toHaveCount(1);
   await view.getByRole("button", { name: "Most common" }).click();
   await expect(page).toHaveURL(/builds=common/);
   await expect(page.getByRole("tab", { name: "Heals and shields for allies" })).toHaveCount(1);
   await expect(page.getByRole("tab", { name: "Time alive" })).toHaveCount(1);
-  await expect(page.locator('[role="tabpanel"]:visible td .est-mark')).toHaveCount(0);
+  await expect(page.locator("td:visible .est-mark")).toHaveCount(0);
+  // Switching to another Simulator tab drops the leaderboards' own keys from the address.
+  await page.getByRole("tab", { name: "Fight" }).click();
+  await expect(page).not.toHaveURL(/builds=|stat=/);
+});
+
+test("the old leaderboards page redirects to the Simulator's Leaderboards tab with its view", async ({ page }) => {
+  await page.goto("/simulator/leaderboards?tab=taken&builds=common");
+  await expect(page).toHaveURL(/\/simulator\?(?=.*tab=leaderboards)(?=.*stat=taken)(?=.*builds=common)/);
+  await expect(page.getByRole("tab", { name: "Damage taken" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("group", { name: "Builds" }).getByRole("button", { name: "Most common" })).toHaveAttribute("aria-pressed", "true");
 });
 
 test("the Simulator opens in 3D even with the old owner switch's saved 2D pick", async ({ page }) => {
@@ -489,6 +501,26 @@ test("Performance mode never loads the 3D page or its files first", async ({ pag
   await expect(page.locator("iframe").first()).toHaveAttribute("src", /^\/embed\/simulator\/index\.html/);
   await page.waitForTimeout(1500);
   expect(heavy).toEqual([]);
+});
+
+// 2026-12-12: the 3D replay fetched every enemy's model as it opened (a replay is your champion against up to 32
+// enemies, one after another): 10 to 40 MB on every visit. Now an enemy's model loads a few seconds before it comes in.
+test("the 3D replay loads only the models of the champions who are in the fight soon", async ({ page }) => {
+  test.skip(test.info().project.name !== "desktop");
+  const trace = JSON.parse(readFileSync("public/embed/simulator/replay-data/traces/Kennen.json", "utf8")) as {
+    events: { k: string; t: number; x?: string }[];
+  };
+  const spawns = trace.events.filter((e) => e.k === "spawn");
+  // Kennen, and the enemies who come in during the first 12 s of the fight (a few seconds of play, 6 s ahead, slack).
+  const soon = new Set(spawns.filter((e) => e.t <= 12).map((e) => String(e.x).toLowerCase())).size + 1;
+  const models: string[] = [];
+  page.on("request", (r) => {
+    if (/\/assets\/models\/.*\.glb/.test(r.url())) models.push(r.url());
+  });
+  await page.goto("/simulator#Kennen");
+  await expect(page.locator("iframe").first()).toHaveAttribute("src", /^\/embed\/simulator\/full\.html/);
+  await page.waitForTimeout(4000);
+  expect(models.length).toBeLessThanOrEqual(soon);
 });
 
 test("patch history groups by set, recaps list added and removed augments only where a patch has them, and the champion list offers the set", async ({ page }) => {

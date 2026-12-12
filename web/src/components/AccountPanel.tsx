@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { browserSupportsWebAuthn, startAuthentication, startRegistration } from "@simplewebauthn/browser";
 import { ACCOUNT_EVENT, forgetAccount, syncAccount } from "@/lib/account-sync";

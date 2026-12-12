@@ -27,8 +27,12 @@ export type LazyTile = {
   games?: number;
   pickRate: number;
   /** Few players build it though it scores above the card's best full-build pick; the augment that explains it. */
-  few?: { augment?: string; build?: string; situation?: Situation };
+  few?: { augment?: string; build?: string };
+  /** Why it is worth noting (Nico 2026-12-11, in place of the card's Situational items): the augments that make it
+   *  matter, with the reason, and the enemy lineups it answers. Shown as small icons on the tile. */
+  notes?: ItemNote[];
 };
+export type ItemNote = { augment: number; name: string; why: string } | { situation: Situation };
 export type LazyOlder = { id: number; winRate: number; games?: number; pickRate: number };
 export type LazyTier = { tier: ItemTier; rows: LazyTile[]; older: LazyOlder[] };
 export type ChampionLists = {
@@ -59,8 +63,20 @@ export function championLists(alias: string): ChampionLists | null {
   const buildOf = new Map<number, string>();
   for (const b of p.builds)
     if (!b.main) for (const i of [...b.core.items, ...(b.core.full ?? []).map((r) => r.items[0])]) if (!buildOf.has(i)) buildOf.set(i, buildLabel(b.style, b.niche));
-  const situationOf = new Map<number, Situation>();
-  for (const s of p.situational) for (const o of s.options) if (!situationOf.has(o.items[0])) situationOf.set(o.items[0], s.situation);
+  // The notes on each tile: every build tab's augment swaps (an augment that makes the item matter) and each tab's top
+  // pick per situation (vs healing, vs tanks...), each once. They were the card's Situational items (Nico 2026-12-11:
+  // "remove situational items, maybe incorporate augment icon hover on All items for ones to note").
+  const plans = [p, ...(p.recommended ? [p.recommended] : []), ...p.builds];
+  const notes = new Map<number, ItemNote[]>();
+  const note = (item: number, n: ItemNote, same: (x: ItemNote) => boolean) => {
+    const id = item % 10000;
+    const list = notes.get(id) ?? [];
+    if (!list.some(same)) notes.set(id, [...list, n]);
+  };
+  for (const b of plans)
+    for (const sw of b.augmentSwaps) note(sw.item, { augment: sw.augments[0], name: AUG_NAMES[sw.augments[0]] ?? "", why: sw.why }, (x) => "augment" in x && x.augment === sw.augments[0]);
+  for (const b of plans)
+    for (const st of b.situational) if (st.options[0]) note(st.options[0].items[0], { situation: st.situation }, (x) => "situation" in x && x.situation === st.situation);
   const items: LazyTier[] = [];
   const used = new Set<number>();
   for (const tier of ITEM_TIERS) {
@@ -88,10 +104,9 @@ export function championLists(alias: string): ChampionLists | null {
               ? { augment: AUG_NAMES[aug] }
               : buildOf.has(id)
                 ? { build: buildOf.get(id) }
-                : situationOf.has(id)
-                  ? { situation: situationOf.get(id) }
-                  : {}
+                : {}
             : undefined,
+          ...(notes.has(id % 10000) ? { notes: notes.get(id % 10000) } : {}),
         };
       }),
       older: older.map((r) => {

@@ -427,6 +427,7 @@ export default function DataTable({
   searchKey,
   searchLabel = "Search",
   urlTab,
+  urlParam = "tab",
   pageSize = PAGE,
 }: {
   /** Rows shown before "Show more"; a large number shows every row (the Tier List, Nico 2026-12-05: "default tier list to
@@ -442,6 +443,8 @@ export default function DataTable({
   // Fill the search and sort from ?q= and ?sort= when the page's ?tab= names this table's tab
   // ("" = the default tab), and keep them there as they change so the address can be shared.
   urlTab?: string;
+  /** The address's key that names the open tab, when the table sits in tabs that keep their own (?stat=). */
+  urlParam?: string;
 }) {
   // Every stat in one table: the advanced columns, when given, are the table's columns (Nico 2026-10-20).
   // On phones the extra ones drop out so the main numbers fit, unless Settings > Page detail is "Detailed".
@@ -489,13 +492,13 @@ export default function DataTable({
     if (urlTab === undefined) return;
     const p = new URLSearchParams(location.search);
     // Duos sit inside the Champions tab (?cview=duos), which is also the page's first tab.
-    const tab = p.get("cview") === "duos" ? "duos" : p.get("tab") === "champions" ? "" : (p.get("tab") ?? "");
+    const tab = urlParam !== "tab" ? (p.get(urlParam) ?? "") : p.get("cview") === "duos" ? "duos" : p.get("tab") === "champions" ? "" : (p.get("tab") ?? "");
     if (tab !== urlTab) return;
     const q = p.get("q");
     if (q) setQuery(q);
     const s = p.get("sort")?.match(/^(\w+)\.(asc|desc)$/);
     if (s && allColumns.current.some((c) => c.sortable !== false && (c.sortKey ?? c.key) === s[1])) setSort({ key: s[1], desc: s[2] === "desc" });
-  }, [urlTab]);
+  }, [urlTab, urlParam]);
   const share = (values: Record<string, string | null>) => urlTab !== undefined && setParams(values);
 
   // Names and other text open A to Z; numbers open biggest first.

@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { loadSettings, saveSettings, SETTINGS_EVENT, type Settings } from "@/lib/settings";
 import ThemeToggle from "./ThemeToggle";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { TOUR_EVENT } from "./FirstVisitTour";
 import { hapticsAvailable } from "@/lib/haptics";
 import { chime } from "@/lib/ui-sound";
