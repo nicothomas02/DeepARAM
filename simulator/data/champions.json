@@ -29874,13 +29874,16 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "within": 200.0,
+     "slots": "QWE",
+     "missing_amp": 1.0,
      "hits": [
       {
        "type": "magic",
        "calc": "BonusMeleeDamage",
        "scaling": {
-        "const": 15.17,
-        "bonus_ad": 0.0525
+        "const": 30.34,
+        "bonus_ad": 0.105
        },
        "target": "flat",
        "per_second": false,
