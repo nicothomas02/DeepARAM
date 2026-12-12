@@ -431,7 +431,7 @@ SPEC = {
     3173: {"effects": {"ah_r": 20, "amp_r": 0.1},
            "note": "DOOM: the augment carries no numbers; its tooltip's 20 haste, 10% damage and 10% healing "
                    "and shielding on R"},
-    3018: {"stats": {"crit_damage": lvl("{d130a2db}")},
+    3018: {"stats": {"crit_damage": lvl("{d130a2db}"), "ad": dv("FlatAD")},
            "effects": {"bonus_ad_pct": lvl("{cdab7380}"), "as_to_crit": lvl("{5615d931}"),
                        "as_crit_rate": dv("ConversionCritNum", 100)}},
     3048: {"stats": {"ad": 60},
@@ -536,7 +536,8 @@ SPEC = {
     3118: {"effects": {"kill_refund_r": lvl("UltimateRefund")},
            "note": "takedowns within 3 s of damaging the champion; the 5v5 counts kills and assists (assists by its 10 s window), the single-target mode only your kills"},
     3060: {"spell_bind": "any", "effects": {"spell_no_haste": 1, "spell_amp_per_ah": 0.0075},
-           "note": "7.5% more damage per 10 ability haste (wiki; client 75 per 100); the game picks the ability per champion, "
+           "note": "7.5% more damage per 10 ability haste or basic ability haste, and neither shortens its cooldown (wiki "
+                   "2026-12; client 75 per 100); the game picks the ability per champion, "
                    "the simulator its best basic ability by damage per cooldown"},
     2133: {"spell_bind": "ally", "effects": {"cast_empower_max_hp": dv("HealthPercentBase"), "cast_empower_max_hp_per_hsp": dv("HSPercent")},
            "note": "the attack after the bound cast deals 2.5% (client; the wiki says 3%) + 2% per 10% heal and shield power of "
@@ -563,10 +564,11 @@ SPEC = {
     2157: {"requires_item": "deaths_dance",
            "effects": {"delay_taken": 0.1, "delay_taken__ranged": 0.05, "trig_on": KILL, "trig_heal_bonus_ad": dv("BonusHealPercentTT")},
            "note": "the extra over Death's Dance: delay 30% -> 40% (ranged 10% -> 15%), takedown heal 100% -> 125% bonus AD"},
-    # Upgrade Sundered Sky: Lightshield Strike's per-target cooldown 10 s -> 5 s and its missing-Health heal 4% -> 9%
-    # (client PerTargetCooldown, MissingHealthRatio; read as the new totals, the tooltip shows them that way).
-    2143: {"requires_item": "sundered_sky", "effects": {"sky_cd_cut": 5, "sky_heal_missing": 0.05},
-           "note": "per-target cooldown 10 -> 5 s and missing-Health heal 4% -> 9% (client values read as totals; "
+    # Upgrade Sundered Sky: Lightshield Strike's per-target cooldown 10 s -> 5 s and its missing-Health heal 4% -> 15%
+    # (client PerTargetCooldown 5, MissingHealthRatio 0.15 in 16.24; read as the new totals, the tooltip and wiki show
+    # them that way).
+    2143: {"requires_item": "sundered_sky", "effects": {"sky_cd_cut": 5, "sky_heal_missing": 0.11},
+           "note": "per-target cooldown 10 -> 5 s and missing-Health heal 4% -> 15% (client values read as totals; "
                    "written as the change to the item's own)"},
 
     # --- removed from Mayhem (data/removed, tools/build_removed_augments.py): values from the last patch each was in
