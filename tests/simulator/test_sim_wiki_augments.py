@@ -401,3 +401,30 @@ def test_kalista_martial_poise_hops_set_off_dash_augments(run_sim):
     assert _summary(run_sim, "Kalista", items, "swift_and_safe", "--set", "team_size=3")["shielding"] > 0
     assert SIM["dashing"]["effects"]["attack_dash_as"] == 1.25
     assert _dps(run_sim, "Kalista", items, "dashing") > 1.1 * _dps(run_sim, "Kalista", items, "")
+
+
+def test_big_shot_and_upgrade_sundered_sky_numbers_match_wiki():
+    """Wiki 2026-12 and the 16.24 client: Big Shot adds 40 flat attack damage (FlatAD) beside its 10% bonus AD, and
+    Upgrade Sundered Sky heals 15% missing Health (MissingHealthRatio, a total over the item's own 4%)."""
+    assert SIM["big_shot"]["stats"]["ad"] == 40
+    item = load_json(DATA_DIR / "items.json")["items"]["sundered_sky"]["effects"]["sky_heal_missing"]
+    assert item + SIM["upgrade_sundered_sky"]["effects"]["sky_heal_missing"] == pytest.approx(0.15)
+
+
+def test_one_hit_wonder_counts_basic_ability_haste(run_sim, tmp_path):
+    """One Hit Wonder (wiki 2026-12): the ability is 'no longer affected by ability haste and basic ability haste' and
+    deals more damage 'per 10 ability haste or basic ability haste'. With no general haste, Surge Field's 150 Basic
+    Ability Haste alone now raises the bound ability's damage (a large per-haste value makes it plain)."""
+    data = load_json(DATA_DIR / "augments.json")
+
+    def dps(amp):
+        data["augments"]["one_hit_wonder"]["effects"]["spell_amp_per_ah"] = amp
+        d = tmp_path / f"amp{amp}"
+        d.mkdir()
+        (d / "augments.json").write_text(json.dumps(data))
+        out = run_sim("mayhem_sim", ["--game-data", d, "--champ", "Brand", "--items", "rabadons,void_staff,shadowflame",
+                                     "--augs", "one_hit_wonder,surge_field", "--trials", 300, "--seed", 7, "--json"],
+                      check=True).stdout
+        return json.loads(out)["builds"][0]["summary"]["mean_dps"]
+
+    assert dps(0.1) > 1.1 * dps(0)
