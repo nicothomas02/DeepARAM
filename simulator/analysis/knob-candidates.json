@@ -84,6 +84,23 @@
    ],
    "since": "2026-12-11",
    "why": "Nico 2026-12-11: Gwen and Hecarim stack on minions before a trade. Abilities marked stacks_from_minions start each fight with 50% of their stacks (Gwen's Snippy, Hecarim's Rampage)."
+  },
+  {
+   "id": "r-ready-from-cooldown",
+   "set": [
+    "r_ready_from_cooldown=1"
+   ],
+   "since": "2026-12-12",
+   "why": "Nico 2026-12-12 (Back to Basics real +4.0 vs sim +1.1 on Kai'Sa, Sylas, Ambessa): fights come often in Mayhem, so long-cooldown ultimates are up less than the flat 85% the sim assumes, and giving the ultimate up costs less. Ultimates are up at a fight's start by their cooldown after haste (fight_ready_by_cooldown). Failed the 12-04 archive check (attack items over-credited); retried on held-out calibration."
+  },
+  {
+   "id": "r-ready-from-cooldown-three-enemies",
+   "set": [
+    "r_ready_from_cooldown=1",
+    "team_size=3"
+   ],
+   "since": "2026-12-12",
+   "why": "The same with the 3-enemy fight (PR #1234), the likely new default."
   }
  ]
 }
