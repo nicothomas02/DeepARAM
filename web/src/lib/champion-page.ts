@@ -6,11 +6,12 @@ import cardSlotSwaps from "@/data/card-slot-swaps.json";
 import styleTabSimData from "@/data/style-tab-sim.json";
 import bootsVeto from "@/data/boots-veto.json";
 import itemBuySlot from "@/data/item-buy-slot.json";
+import itemSlotLead from "@/data/item-slot-lead.json";
 import { liveWithChange } from "./champions";
 import { swapPath } from "./style-path";
 import { FIT } from "./deepscore";
 import { clashWith, withoutClashes } from "./item-limits";
-import { alongCore, bestRow, clearRow, buildOrder, canLead, gamesOf, ITEM_FOLLOWING, laterItems, clearlyBetter, offClassSituational, leading, MIN_FOLLOWING, MIN_GAMES, scoreRows, sameStyle, situational, skipsBoots, slotItems, fullPicks, realFullPicks, boughtForm, hasFollowing, type ItemRow, type Rated, type SlotCounts } from "./card-score";
+import { alongCore, bestRow, clearRow, buildOrder, canLead, gamesOf, ITEM_FOLLOWING, laterItems, clearlyBetter, offClassSituational, leading, MIN_FOLLOWING, MIN_GAMES, scoreRows, sameStyle, situational, skipsBoots, slotItems, fullPicks, realFullPicks, boughtForm, hasFollowing, type ItemRow, type Pooled, type Rated, type SlotCounts } from "./card-score";
 
 export { bestRow, buildOrder, scoreRows, type ItemRow, type Rated };
 import { SIMULATOR_IN_STATS } from "./sim-policy";
@@ -1461,6 +1462,36 @@ const scoreSinglesWith = (list: ItemRow[]): ItemRow[] => {
   const scored = list.filter((r) => ranked(r.items[0])), extra = list.filter(boughtWhole);
   return scored.length ? scoreRows(scored, FIT.items, { bound: true, extra }) : extra;
 };
+
+/** data/estimates/item_slot_lead.py: the win-rate change when an item is bought in legendary slot 1 to 6 rather than at
+ *  all, shrunk (the champion's own where it has its own, else all champions'). */
+const SLOT_LEAD = itemSlotLead as unknown as { all: Record<string, number[]>; champions: Record<string, Record<string, number[]>> };
+
+/**
+ * The legendaries' DeepScores when bought in each legendary slot (Nico 2026-12-12: "see if deepscore can be adjusted
+ * for item when taken at certain slot like first"): each item's win rate plus its slot change (SLOT_LEAD), every
+ * legendary scored together the way the page scores items (scoreSinglesWith), so an item with no slot data keeps about
+ * its overall score. Index 0 is the 1st item; each map is item id -> DeepScore.
+ */
+export function slotDeepScores(alias: string, list: ItemRow[]): Map<number, number | undefined>[] {
+  const id = IDS[alias];
+  const own = SLOT_LEAD.champions[String(id)] ?? {};
+  const seen = new Set<number>();
+  const legend = list.filter((r) => r.items.length === 1 && itemTier(r.items[0]) === "legendary" && !seen.has(r.items[0]) && seen.add(r.items[0]));
+  return Array.from({ length: 6 }, (_, k) => {
+    const at = (i: number) => {
+      const b = String(i >= 100000 ? i % 10000 : i);
+      return (own[b] ?? SLOT_LEAD.all[b])?.[k] ?? 0;
+    };
+    const moved = legend.map((r) => {
+      const d = at(r.items[0]);
+      if (!d) return { ...r, deepScore: undefined, deepEdge: undefined };
+      const pooled = (r as { pooled?: Pooled }).pooled;
+      return { ...r, winRate: r.winRate + d, deepScore: undefined, deepEdge: undefined, ...(pooled ? { pooled: { ...pooled, winRate: pooled.winRate + d } } : {}) };
+    });
+    return new Map(scoreSinglesWith(moved).map((r) => [r.items[0], r.deepScore]));
+  });
+}
 
 /** Every single item the champion builds, grouped by shop tier (Legendary, Boots, Epic...) and best DeepScore first within each tier. */
 function tiered(list: ItemRow[]): ItemRow[] {

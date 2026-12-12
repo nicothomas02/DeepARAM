@@ -485,5 +485,7 @@
  "Few games: the buying order comes from {n} buys of this slot.": "ألعاب قليلة: ترتيب الشراء مأخوذ من {n} عملية شراء في هذا الترتيب.",
  "Other": "أخرى",
  "See more builds: {n}": "عرض المزيد من البنيات: {n}",
- "Few games": "مباريات قليلة"
+ "Few games": "مباريات قليلة",
+ "Slot {n}": "الخانة {n}",
+ "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "قيمة DeepScore عندما يكون العنصر الأسطوري رقم {n}: أداء مشتريه عندما اشتروه حينها، وقريبة من قيمته العامة حيث تقل المباريات."
 }

@@ -485,5 +485,7 @@
  "Few games: the buying order comes from {n} buys of this slot.": "เกมน้อย: ลำดับการซื้อมาจากการซื้อ {n} ครั้งในลำดับนี้",
  "Other": "อื่น ๆ",
  "See more builds: {n}": "ดูบิลด์เพิ่มเติม: {n}",
- "Few games": "เกมน้อย"
+ "Few games": "เกมน้อย",
+ "Slot {n}": "ช่อง {n}",
+ "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "DeepScore เมื่อเป็นไอเทมระดับตำนานชิ้นที่ {n}: ผลของผู้ที่ซื้อตอนนั้น ใกล้คะแนนรวมเมื่อมีเกมน้อย"
 }

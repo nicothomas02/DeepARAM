@@ -540,5 +540,7 @@
  "Few games: the buying order comes from {n} buys of this slot.": "场次较少：购买顺序来自该位置的 {n} 次购买。",
  "Other": "其他",
  "See more builds: {n}": "查看更多出装：{n}",
- "Few games": "场次少"
+ "Few games": "场次少",
+ "Slot {n}": "第 {n} 件",
+ "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "作为第 {n} 件传说装备时的 DeepScore：当时购买它的玩家的表现；对局少时接近其总体分数。"
 }

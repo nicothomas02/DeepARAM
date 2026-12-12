@@ -485,5 +485,7 @@
  "Few games: the buying order comes from {n} buys of this slot.": "Málo her: pořadí nákupu vychází z {n} nákupů v tomto pořadí.",
  "Other": "Ostatní",
  "See more builds: {n}": "Zobrazit další buildy: {n}",
- "Few games": "Málo her"
+ "Few games": "Málo her",
+ "Slot {n}": "Pozice {n}",
+ "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "DeepScore, když je to legendární předmět číslo {n}: jak si vedli hráči, kteří ho tehdy koupili; blízko celkovému skóre, kde je her málo."
 }

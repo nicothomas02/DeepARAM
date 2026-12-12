@@ -540,5 +540,7 @@
  "Few games: the buying order comes from {n} buys of this slot.": "Peu de parties : l'ordre d'achat vient de {n} achats à cet emplacement.",
  "Other": "Autres",
  "See more builds: {n}": "Voir plus de builds : {n}",
- "Few games": "Peu de parties"
+ "Few games": "Peu de parties",
+ "Slot {n}": "Place {n}",
+ "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "Le DeepScore quand c'est l'objet légendaire n° {n} : comment s'en sont sortis ceux qui l'ont acheté à ce moment-là, proche de son score global quand peu de parties le montrent."
 }

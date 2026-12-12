@@ -485,5 +485,7 @@
  "Few games: the buying order comes from {n} buys of this slot.": "Мало игр: порядок покупки основан на {n} покупках в этой позиции.",
  "Other": "Другие",
  "See more builds: {n}": "Показать другие сборки: {n}",
- "Few games": "Мало игр"
+ "Few games": "Мало игр",
+ "Slot {n}": "Слот {n}",
+ "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "DeepScore, когда это легендарный предмет № {n}: как играли купившие его в этот момент; близко к общему, где игр мало."
 }

@@ -37,6 +37,7 @@ import {
   buildOrder,
   buildTabStyles,
   championPage,
+  slotDeepScores,
   scoreRows,
   MIN_PAIR_PICK,
   type ItemRow,
@@ -1419,12 +1420,13 @@ export default async function ChampionPage({
                     Full build had its own picker; this is the one. */}
                 <SlotPicker
                   all={<LazyItems alias={alias} help={ITEM_DEEPSCORE_HELP} earlierHelp={EARLIER_HELP} />}
-                  slots={slotAll(p.items, slotCounts, glancePath.map((x) => x.id).filter((i) => itemTier(i) !== "boots")).map((v) => {
+                  slots={slotAll(p.items, slotCounts, glancePath.map((x) => x.id).filter((i) => itemTier(i) !== "boots"), undefined, slotDeepScores(alias, p.items)).map((v) => {
                     const list = (l: typeof v.deep) => (
                       <ol className="cp-slot-opts">
                         {l.map((o) => {
                           const r = slotRows.get(o.id) ?? { items: [o.id], winRate: NaN, pickRate: NaN, lift: 0 };
-                          return <SlotChip key={o.id} r={{ ...r, pickRate: o.share }} info={info} inBuild={o.inPath} />;
+                          // The DeepScore when bought in this slot (Nico 2026-12-12), marked with the slot.
+                          return <SlotChip key={o.id} r={{ ...r, pickRate: o.share, deepScore: o.deepScore }} info={info} inBuild={o.inPath} slot={v.slot} />;
                         })}
                       </ol>
                     );

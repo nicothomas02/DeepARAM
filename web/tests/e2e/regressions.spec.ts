@@ -364,6 +364,8 @@ test("champion All items: item options by buying slot", async ({ page }) => {
   const open = panel.locator(".cp-slot-open");
   await expect(open.locator(".cp-path:not([hidden]) li").first()).toBeVisible();
   await expect(open.locator(".cp-path:not([hidden]) li.cp-slot-pick")).toHaveCount(1);
+  // 2026-12-12 (Nico: "deepscore adjusted for item when taken at certain slot like first"): the slot's own DeepScore
+  await expect(open.locator(".cp-path:not([hidden]) li .cp-slot-at").first()).toHaveText("Slot 1");
   const deep = await open.locator(".cp-path:not([hidden]) li").allInnerTexts();
   await open.getByRole("button", { name: "Most popular" }).click();
   await expect.poll(() => open.locator(".cp-path:not([hidden]) li").allInnerTexts()).not.toEqual(deep);

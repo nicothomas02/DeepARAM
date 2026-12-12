@@ -485,5 +485,7 @@
  "Few games: the buying order comes from {n} buys of this slot.": "Ít trận: thứ tự mua lấy từ {n} lượt mua ở vị trí này.",
  "Other": "Khác",
  "See more builds: {n}": "Xem thêm lối lên đồ: {n}",
- "Few games": "Ít trận"
+ "Few games": "Ít trận",
+ "Slot {n}": "Ô {n}",
+ "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "DeepScore khi là món huyền thoại thứ {n}: kết quả của người mua nó lúc đó, gần điểm chung khi có ít trận."
 }

@@ -485,5 +485,7 @@
  "Few games: the buying order comes from {n} buys of this slot.": "Kevés meccs: a vásárlási sorrend {n} vásárlásból származik ezen a helyen.",
  "Other": "Egyéb",
  "See more builds: {n}": "További buildek: {n}",
- "Few games": "Kevés meccs"
+ "Few games": "Kevés meccs",
+ "Slot {n}": "{n}. hely",
+ "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "A DeepScore, amikor ez a(z) {n}. legendás tárgy: hogyan teljesítettek, akik ekkor vették meg; kevés meccsnél közel az összesített pontszámhoz."
 }

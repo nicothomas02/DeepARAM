@@ -540,5 +540,7 @@
  "Few games: the buying order comes from {n} buys of this slot.": "試合数が少ない: この購入順の {n} 件の購入から推定しています。",
  "Other": "その他",
  "See more builds: {n}": "他のビルドを表示: {n}",
- "Few games": "試合数少"
+ "Few games": "試合数少",
+ "Slot {n}": "{n}番目",
+ "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "{n}番目のレジェンダリーとして買ったときのDeepScore。その時点で買ったプレイヤーの成績で、試合が少ない場合は全体のスコアに近くなります。"
 }
