@@ -196,8 +196,13 @@ describe("every build style's path", () => {
 describe("champion card builds by style", () => {
   it("labels the card's own core with a style it shares items with (Gnar's Heartsteel core is tank, not AP)", () => {
     const gnar = championPage("Gnar")!;
-    const main = gnar.builds.find((b) => b.main);
-    if (main && main.core.items.some((i) => i % 10000 === 3084)) expect(main.style).toBe("tank");
+    // a Heartsteel core is never labeled AP. Since the 2026-12-12 common-item card swaps his fighter core swaps Trinity
+    // Force for Heartsteel (Heartsteel, Black Cleaver, Death's Dance: fighter), so the tank label is checked on the core
+    // of his tank build, which holds Heartsteel with his tank items
+    const hs = gnar.builds.filter((b) => b.core.items.some((i) => i % 10000 === 3084));
+    expect(hs.length).toBeGreaterThan(0);
+    for (const b of hs) expect(b.style).not.toBe("ap");
+    expect(hs.some((b) => b.style === "tank")).toBe(true);
     for (const { id } of champList()) {
       const p = championPage(id);
       const m = p?.builds.find((b) => b.main);

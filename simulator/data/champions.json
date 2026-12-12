@@ -7133,7 +7133,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9331
+    "mark": 0.9358
    },
    "takedowns_pm": 1.805,
    "resource": {
@@ -7326,7 +7326,13 @@
     "effects": {
      "ad_per_bonus_hp": 0.032,
      "regen_max_hp_l1": 0.0008,
-     "regen_max_hp_l18": 0.0046
+     "regen_max_hp_l18": 0.0046,
+     "w_gray_window": 3,
+     "w_gray_early": 0.75,
+     "w_gray_store_early_l1": 0.8,
+     "w_gray_store_early_l18": 0.95,
+     "w_gray_store": 0.25,
+     "w_gray_heal": 1
     }
    }
   },
@@ -10757,7 +10763,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9115
+    "mark": 0.9143
    },
    "takedowns_pm": 1.952,
    "resource": {
@@ -10944,7 +10950,12 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "sword_attack_mult": 1.5
+    }
+   }
   },
   {
    "id": "Gwen",
@@ -43026,7 +43037,7 @@
     "tenacity": 0.0
    },
    "summoners": {
-    "mark": 0.9346
+    "mark": 0.934
    },
    "takedowns_pm": 1.833,
    "resource": {
@@ -43239,7 +43250,9 @@
    "notes": [],
    "kit": {
     "effects": {
-     "w_cdr_on_cast_hit": 1
+     "w_cdr_on_cast_hit": 1,
+     "goo_heal_max_hp_l1": 0.04,
+     "goo_heal_max_hp_l18": 0.08
     }
    },
    "death": {

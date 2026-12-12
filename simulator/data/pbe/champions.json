@@ -7105,7 +7105,7 @@
    "ranged": false,
    "stats": {
     "hp": 640.0,
-    "hp_per_level": 108.0,
+    "hp_per_level": 103.0,
     "hp_regen": 1.4,
     "hp_regen_per_level": 0.1,
     "armor": 32.0,
@@ -7113,7 +7113,7 @@
     "mr": 29.0,
     "mr_per_level": 2.3,
     "ad": 61.0,
-    "ad_per_level": 2.6,
+    "ad_per_level": 2.5,
     "attack_speed": 0.67,
     "attack_speed_per_level": 0.033,
     "attack_speed_ratio": 0.625,
@@ -7326,7 +7326,13 @@
     "effects": {
      "ad_per_bonus_hp": 0.032,
      "regen_max_hp_l1": 0.0008,
-     "regen_max_hp_l18": 0.0046
+     "regen_max_hp_l18": 0.0046,
+     "w_gray_window": 3,
+     "w_gray_early": 0.75,
+     "w_gray_store_early_l1": 0.8,
+     "w_gray_store_early_l18": 0.95,
+     "w_gray_store": 0.25,
+     "w_gray_heal": 1
     }
    }
   },
@@ -10945,7 +10951,12 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "sword_attack_mult": 1.5
+    }
+   }
   },
   {
    "id": "Gwen",
@@ -43246,7 +43257,9 @@
    "notes": [],
    "kit": {
     "effects": {
-     "w_cdr_on_cast_hit": 1
+     "w_cdr_on_cast_hit": 1,
+     "goo_heal_max_hp_l1": 0.04,
+     "goo_heal_max_hp_l18": 0.08
     }
    },
    "death": {

@@ -1697,6 +1697,7 @@ private:
     bool ranged_ = false, noUlt_ = false, ultOnlyHaste_ = false, hasDash_ = false, hasImmobilize_ = false;
     bool inMark_ = false, rWindowTrue_ = false, windowPending_ = false;
     double buffVamp_ = 0, buffHealAmp_ = 0, attackMult_ = 1;
+    bool swordMelee_ = false;  // Draw Your Sword made a ranged kit melee
     double hotPerSec_ = 0, hotUntil_ = -1;  // a heal over time running (Dr. Mundo R)
     double lowHealPerSec_ = 0, lowHealUntil_ = -1;  // Dawnbringer's Resolve's heal over low_heal_over seconds
     // 5v5: heals over time on you (Soraka Q, Janna R, Milio W): Health a second, until when, and the teammate slot
@@ -1707,6 +1708,12 @@ private:
     // move speed its last detonation gave (until nailMsUntil_).
     int nailSlot_ = -1; double nailUntil_ = -1, nailNext_ = 0, nailMs_ = 0, nailMsUntil_ = -1;
     double hpRegen_ = 0, regenNext_ = 0.5;  // health regeneration per second, and the next 0.5 s regen tick
+    // Gray health (Dr. Mundo's Heart Zapper): damage taken while it charges is stored and restored at its end.
+    double grayFrom_ = -1, grayUntil_ = -1, gray_ = 0;
+    void storeGray(double now, double lost) {
+        if (lost <= 0 || grayUntil_ < 0 || now > grayUntil_ + 1e-9) return;
+        gray_ += lost * (now - grayFrom_ < FX("w_gray_early") ? FX("w_gray_store_early") : FX("w_gray_store"));
+    }
     double lastHurt_ = -1e9;  // when champion damage last reached you (Warmog's Heart waits for a quiet spell)
     bool careing_ = false;  // heal() is your own ability or item heal (careHeal): 5v5 heal_shield_out counts what it fills
     int shieldGiver_ = -2;  // addShield(): 5v5 slot credited with what the shield stops (careShield, teamGive)
@@ -2316,6 +2323,7 @@ private:
         if (FX("sword_ad") > 0) {
             const double floor = FXOR("sword_floor", 500), ceil = FXOR("sword_ceiling", 650);
             sword = 1.0 + std::clamp((attackRange_ - floor) / std::max(1.0, ceil - floor), 0.0, 1.0);
+            swordMelee_ = attackRange_ > FX("sword_range");
             if (attackRange_ > FX("sword_range")) { attackRange_ = FX("sword_range"); ranged_ = false; }
         }
         if (FX("attack_range_set") > attackRange_ && sc_.level >= FX("attack_range_level")) {  // Kayle: ranged from level 6
@@ -3518,6 +3526,11 @@ private:
             if (now <= hotUntil_ + 1e-9) careHeal(hotPerSec_ * dt);
             if (now <= lowHealUntil_ + 1e-9) heal(lowHealPerSec_ * dt);
             if (!hots_.empty()) tickHots(now, dt);
+            if (grayUntil_ >= 0 && now + 1e-9 >= grayUntil_) {
+                grayUntil_ = -1;
+                if (gray_ > 0) heal(gray_ * FX("w_gray_heal"));
+                gray_ = 0;
+            }
             tickNails(now);
             // Health regeneration, every 0.5 s. Warmog's Heart adds 1.5% max Health a tick (3%/s) with 2,000 bonus Health
             // from any source, once no champion damage has reached you for 8 s (item bin, Kiwi layer). Regen at full Health
@@ -3643,6 +3656,7 @@ private:
                 }
                 myHp_ -= lost;
                 res_.damageTaken += lost;
+                storeGray(now, lost);
                 // Rod of Ages' Eternity: mana back from the champion damage taken, before mitigation.
                 if (ch_.resource == 1 && FX("eternity_mana_taken") > 0) restore(FX("eternity_mana_taken") * rawTick);
                 // Realistic Zhonya's: Health seen under the line starts the press, which lands after the player reacts.
@@ -3732,6 +3746,7 @@ private:
             } else if (lost > 0) {
                 myHp_ -= lost;
                 res_.damageTaken += lost;
+                storeGray(now, lost);
                 if (ch_.resource == 1 && FX("eternity_mana_taken") > 0) restore(FX("eternity_mana_taken") * raw);
                 if (byLine && stasisAt_ < 0 && myHp_ < rules_.stasisHp * maxHp_)
                     stasisAt_ = now + rules_.stasisReact * (0.5 + playerRng_.uniform());
@@ -5092,6 +5107,10 @@ private:
         const int spears = a.perStackCalc.empty() ? 0 : stacksFor(idx);  // stacks on the target this cast consumes
         curSlot_ = a.slot;
         curIdx_ = idx;
+        // Heart Zapper (Dr. Mundo W, bin DrMundoW): for w_gray_window seconds it stores w_gray_store_early of the damage
+        // taken in the first w_gray_early seconds and w_gray_store after it as gray health; the recast restores
+        // w_gray_heal of it (100% when it hits a champion). The recast is taken at the window's end.
+        if (a.slot == 'W' && FX("w_gray_window") > 0) { grayFrom_ = t_; grayUntil_ = t_ + FX("w_gray_window"); gray_ = 0; }
         // Spellblade arms as the cast starts when its own on-hit can set it off: an ability that applies on-hit
         // (Irelia's Q sets off Sheen, Nico in game 2026-12-04; Ezreal's Q), or Ethereal Weapon (ethereal_spellblade).
         if (spellblade_ && t_ >= spellbladeReady_ && (a.appliesOnHit || (rules_.etherealSpellblade > 0 && hasDotOnHit()))) {
@@ -5430,7 +5449,9 @@ private:
                     for (const Bag* b : energized_)
                         if (get(*b, "energize_on_ability") > 0) { fireEnergized(e); break; }
             }
-            // Zac's Goo: each cast that hits drops a chunk; picking it up takes seconds off W.
+            // Zac's Goo: each cast that hits drops a chunk; picking it up takes seconds off W and restores goo_heal_max_hp
+            // of max Health (bin ZacPassiveChunkDrop HealPercent, 4-8% by level).
+            if (first && !a.hits.empty() && FX("goo_heal_max_hp") > 0) heal(FX("goo_heal_max_hp") * maxHp_);
             if (first && !a.hits.empty() && FX("w_cdr_on_cast_hit") > 0)
                 for (size_t j = 0; j < readyAt_.size(); ++j)
                     if (ch_.abilities[j].slot == 'W' && readyAt_[j] > t_ && readyAt_[j] < 1e17)
@@ -5905,7 +5926,9 @@ private:
         }
         // attack_ad_mult / attack_onhit_mult: attacks that are really something else (Azir's soldier stabs:
         // no physical hit of their own, on-hit effects at 50%; the stab is an onhit_every ability).
-        const double attackRaw = ad_ * attackMult_ * FXOR("attack_ad_mult", 1.0) * hitMult;
+        // sword_attack_mult: a spread attack whose every bullet lands at melee range (Graves' New Destiny with Draw Your
+        // Sword; kit_passives.json).
+        const double attackRaw = ad_ * attackMult_ * FXOR("attack_ad_mult", 1.0) * hitMult * (swordMelee_ ? FXOR("sword_attack_mult", 1.0) : 1.0);
         const double hit = deal(e, attackRaw, DamageType::Physical, SrcAttack, true);
         if (crit && FX("crit_bonus_magic") > 0)  // Yunara's Vow of the First Lands: part of the crit as magic
             deal(e, attackRaw * (FX("crit_bonus_magic") + FX("crit_bonus_magic_per_ap") * ap_), DamageType::Magic,
@@ -8883,6 +8906,7 @@ bool Fight::takeMinionHit(double dmg, double at) {
         } else if (lost > 0) {
             myHp_ -= lost;
             res_.damageTaken += lost;
+            storeGray(now, lost);
             lifeline(now);
             afterDamageTaken(now, lost);
             recordSelf(now);
