@@ -355,3 +355,14 @@ def test_en_passant_hits_a_fitted_share_of_vitals():
     above real (101 archived holders, both halves of the games); trig_chance is that fitted share, not a game value."""
     fx = SIM["en_passant"]["effects"]
     assert 0.25 <= fx["trig_chance"] <= 0.5 and fx["trig_cd"] == 4
+
+
+def test_kalista_martial_poise_hops_set_off_dash_augments(run_sim):
+    """Martial Poise: Kalista dashes with every attack (League wiki), so augments that go off on a dash (Swift and Safe's
+    shield) go off for her; and Dashing gives her 125% bonus attack speed instead of haste (wiki notes on Dashing).
+    The sweep found both doing nothing on her (2026-12-11)."""
+    assert "dash" in wiki(SIM["swift_and_safe"]).lower()
+    items = "berserkers,runaans,rageblade,botrk"
+    assert _summary(run_sim, "Kalista", items, "swift_and_safe", "--set", "team_size=3")["shielding"] > 0
+    assert SIM["dashing"]["effects"]["attack_dash_as"] == 1.25
+    assert _dps(run_sim, "Kalista", items, "dashing") > 1.1 * _dps(run_sim, "Kalista", items, "")

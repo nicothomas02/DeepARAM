@@ -15512,7 +15512,8 @@
    "notes": [],
    "kit": {
     "effects": {
-     "attack_rate": 0.57
+     "attack_rate": 0.57,
+     "attack_dash": 1
     }
    }
   },

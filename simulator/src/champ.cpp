@@ -2143,6 +2143,7 @@ private:
             hasDash_ |= a.geo.move != Move::None;
             hasImmobilize_ |= immobilizes(a);
         }
+        hasDash_ |= get(ch_.kitEffects, "attack_dash") > 0;  // Kalista's Martial Poise: a dash with every attack
         // Kit crowd control that rides on casts (Pyromania, Doom, Mark of the Storm) counts too.
         for (const char* k : {"cast_cc_every", "cast_cc_cd", "mark_stun"}) hasImmobilize_ |= get(ch_.kitEffects, k) > 0;
         double bestBlade = -1;
@@ -2319,7 +2320,8 @@ private:
         bonusAd_ += (FX("ad_pct") + sword * FX("sword_ad")) * ad_;  // "% Attack Damage" (Blunt Force)
         ad_ = baseAd_ + bonusAd_;
         bonusAs_ = ch_.asG * g + get(stats, "as") + FX("as_per_ap") * ap_ + sword * FX("sword_as") +
-                   (sc_.onFire ? rules_.fireAs : 0.0);
+                   (sc_.onFire ? rules_.fireAs : 0.0) +
+                   (FX("attack_dash") > 0 ? FX("attack_dash_as") : 0.0);  // Dashing on a kit that dashes with attacks
         // Tickle Monster: bonus AD becomes attack speed (ad_to_as per point of AD).
         if (FX("ad_to_as") > 0) {
             bonusAs_ += FX("ad_to_as") * bonusAd_;
@@ -5856,6 +5858,9 @@ private:
                 break;
             }
         trigger(OnAttack, e);
+        // A kit that dashes with every attack (Kalista's Martial Poise, League wiki) sets off what goes off on dashes
+        // (Swift and Safe, Earthwake), each on its own cooldown.
+        if (FX("attack_dash") > 0) trigger(OnDash, e);
         if (crit) trigger(OnCrit, e);
         // An attack that is also an ability cast (Zeri's Q every other attack, her passive attacks between): it arms
         // cast-armed augments for the next attack.
