@@ -196,8 +196,13 @@ describe("every build style's path", () => {
 describe("champion card builds by style", () => {
   it("labels the card's own core with a style it shares items with (Gnar's Heartsteel core is tank, not AP)", () => {
     const gnar = championPage("Gnar")!;
-    const main = gnar.builds.find((b) => b.main);
-    if (main && main.core.items.some((i) => i % 10000 === 3084)) expect(main.style).toBe("tank");
+    // a Heartsteel core is never labeled AP. Since the 2026-12-12 common-item card swaps his fighter core swaps Trinity
+    // Force for Heartsteel (Heartsteel, Black Cleaver, Death's Dance: fighter), so the tank label is checked on the core
+    // of his tank build, which holds Heartsteel with his tank items
+    const hs = gnar.builds.filter((b) => b.core.items.some((i) => i % 10000 === 3084));
+    expect(hs.length).toBeGreaterThan(0);
+    for (const b of hs) expect(b.style).not.toBe("ap");
+    expect(hs.some((b) => b.style === "tank")).toBe(true);
     for (const { id } of champList()) {
       const p = championPage(id);
       const m = p?.builds.find((b) => b.main);
@@ -331,6 +336,18 @@ describe("card slot swaps", () => {
     const full = c.full?.map((r) => r.items[0] % 10000) ?? [];
     const options = [...(c.later ?? []), ...(c.full ?? [])].map((r) => r.items[0] % 10000);
     if (options.includes(6699)) expect(full).not.toContain(3071);
+  });
+  it("keeps swaps listed in swap-exclusions.json off the card (Viktor keeps Luden's Echo over Blackfire Torch)", () => {
+    // research/card-slots/swap-exclusions.json: swaps that pass every real-data gate but failed the owner-archive
+    // before/after with no general rule to explain it (PR #1301: Viktor's Blackfire Torch buyers -43 +- 13 pts)
+    const ex = readRepoJson<{ exclusions: { champion: string; card_item: number; replacement: number }[] }>("research/card-slots/swap-exclusions.json")!;
+    expect(ex.exclusions.length).toBeGreaterThan(0);
+    const swaps = (cardSlotSwaps as { champions: Record<string, Record<string, number>> }).champions;
+    const ids = championIds as Record<string, number>;
+    for (const e of ex.exclusions) {
+      const cid = String(ids[Object.keys(ids).find((k) => k.toLowerCase() === e.champion)!]);
+      expect(swaps[cid]?.[String(e.card_item)], `${e.champion} ${e.card_item}`).not.toBe(e.replacement);
+    }
   });
   it("leaves a card alone without a listed swap and never doubles an item", async () => {
     const { slotSwaps } = await import("@/lib/champion-page");

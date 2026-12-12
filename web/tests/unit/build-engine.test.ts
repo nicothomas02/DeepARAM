@@ -1703,8 +1703,10 @@ describe("build engine", () => {
     expect(startFor(ahri, [], 1400, k)).toMatchObject({ filled: false, start: ahri?.start });
     // Debonair +1,000: a part of the first core item (Lost Chapter for Luden's Echo, Fated Ashes for Blackfire Torch).
     // On 16.23 Guardian's Orb was kept; since 16.24's first day her players' own rich start (Aether Wisp + Hextech
-    // Alternator, both toward Luden's Echo) takes its place, so the check is the first item's part.
-    const firstParts = new Set<number>(k.recipes[String(itemId(ahri!.items![0].icon))]?.[2] ?? []);
+    // Alternator, both toward Luden's Echo) takes its place, so the check is the first item's part. Since the
+    // 2026-12-12 common-item card swaps her first item is Blackfire Torch in Luden's Echo's place (card-slot-swaps.json):
+    // her players' rich start still goes toward Luden's Echo, so the parts of the item it replaced count too.
+    const firstParts = new Set<number>([...(k.recipes[String(itemId(ahri!.items![0].icon))]?.[2] ?? []), ...(k.recipes["6655"]?.[2] ?? [])]);
     const richStart = startFor(ahri, [], 2400, k);
     const rich = richStart.start.map((s) => itemId(s.icon));
     expect(richStart.filled).toBe(true);
