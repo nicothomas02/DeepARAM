@@ -296,4 +296,8 @@ type StatsElement<K extends string> = K extends keyof StatsElements ? StatsEleme
 
 interface Window {
   MAYHEM_PRESET?: StatsPreset;
+  /** touch-tip.js: closes its tap bubble. */
+  touchTipClose?: () => void;
+  /** The tip a chart opened by tap (app.js), closed when another tip opens or a tap lands outside the chart. */
+  dashTipClose?: () => void;
 }

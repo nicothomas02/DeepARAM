@@ -4,7 +4,7 @@ carry (augment_free.json, estimated). Nico chose 2026-11-29 ("Yes, everywhere (e
 items, starts and six-item builds without them (web/src/lib/champion-page.ts augmentFree), and must-haves count
 holders without them (core_strictness.py). Shown numbers stay the real ones.
 
-share(c, i) = sum over driver augments a (augment_drivers.json) of x_a / (1 + sum x), x_a = games(c, a) / games(c) x
+share(c, i) = sum over driver augments a (augment_drivers.json) of x_a / (1 + sum x), x_a = games(c, a) / games(c) (heroes.json, the augments' patch) x
 (share of a's holders who took it before the decision) x (rise - 1), rise = (observed + 5) / (expected + 5): the augment
 multiplies the champion's own rate, so a champion that rarely buys an item isn't credited with the pooled absolute rise.
 points(c, i) = sum over a of share_a x (win rate of c with a - c's win rate), on the live AramHex patch.
@@ -29,10 +29,11 @@ def patch_dir():
 def tables():
     drivers = json.load(open(os.path.join(HERE, "augment_drivers.json")))["augments"]
     P, patch = patch_dir()
-    A = json.load(open(os.path.join(P, "augments.json"))); I = json.load(open(os.path.join(P, "items.json")))
+    # Champion games and wins from the augments' own table (heroes.json): items.json can be carried from an earlier patch
+    # (16.24 day one) and counts fewer games than the champion played (60-70%), which shrank or inflated x.
+    A = json.load(open(os.path.join(P, "augments.json"))); H = json.load(open(os.path.join(P, "heroes.json")))
     out = {}
-    for cid, row in I.items():
-        G, W = row["all"]
+    for cid, (G, W) in H.items():
         if not G or cid not in A: continue
         wr_c, ca = W / G, A[cid]
         champ = {}

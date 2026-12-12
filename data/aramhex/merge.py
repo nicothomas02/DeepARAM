@@ -266,9 +266,23 @@ def merge_live_augments(check, live):
     write_json(path, d, check)
 
 
+# Drift (sample-size) weights for single items and cores (Nico 2026-12-11: "Can the single patch things move to
+# multipatch?"): the live patch's weight grows with its games, an earlier patch counts as at most a prior worth
+# 1/drift^2. Backtest (research/pooling/items-drift-bt-2026-12-11.py, saved 16.20-16.23 snapshots, next patch's lead
+# per 3-row offer, live patch thinned to 100/25/10/3%): single items with drift 0.01 +0.002/+0.012/+0.007/+0.039 pts vs
+# the live patch alone (the fixed decay weights tested 2026-11-24 lost 0.011 at 10%); cores with drift 0.02
+# +0.000/+0.000/+0.000/+0.037 (0.01 lost 0.003 at 10%, decay 0.060).
+ITEM_DRIFT = 0.01
+CORE_DRIFT = 0.02
+
+
+def core_key(ids):
+    return ",".join(map(str, ids))
+
+
 def row(ids, g, w, denom, pooled=None):
     r = {"items": ids, "pick_rate": round(g / denom, 4), "win_rate": rate(g, w), "games": g}
-    p = (pooled or {}).get(str(ids[0]) if len(ids) == 1 else None)
+    p = (pooled or {}).get(str(ids[0]) if len(ids) == 1 else core_key(ids))
     if p and p[2] > 1:
         r["pooled"] = {"win_rate": p[0], "games": p[1], "patches": p[2]}
     return r
@@ -286,22 +300,46 @@ def pooled_table(live, name, cid, key=None, drift=None):
         t = (ah.load(p, name) or {}).get(cid)
         if t is None:
             break
-        hist.append(t["items"] if key == "items" else t)
+        hist.append(t["items"] if key == "items" else {core_key(ids): [g, w] for ids, g, w in t} if key == "cores" else t)
         if len(hist) > ah.POOL_DEPTH:
             break
-    return ah.pool(hist, drift=drift) if hist else {}
+    if not hist:
+        return {}
+    # Rows the patch touched fade faster (common.changed_for: changed items, the champion's interaction pairs); a core
+    # is touched when any of its items is. Spells have no touches.
+    changed = None
+    if key in ("items", "cores"):
+        changed = [touched_keys(hist[0], ch, key == "cores") for ch in ah.changed_for(src, cid, "items")]
+    return ah.pool(hist, drift=drift, changed=changed)
+
+
+def touched_keys(rows, changed, multi, sep=","):
+    """The row keys a changed set touches: the key itself, or for multi-item keys ("3032,123430,6333") any item in it."""
+    if not changed:
+        return set()
+    if not multi:
+        return {k for k in rows if k in changed}
+    return {k for k in rows if any(i in changed for i in k.replace("+", sep).split(sep))}
+
+
+class StartHistory(list):
+    """start_history's tables, plus each table's patch and its rows' item lists and pick rates (`rows`: per table,
+    {cid: {key: (ids, pick rate)}}), for the starts that left 101's top list (pool_starts)."""
+    def __init__(self):
+        super().__init__()
+        self.patches, self.rows = [], []
 
 
 def start_history(live):
     """Each earlier patch's starting items per champion from the saved 101 snapshots (data/cn/history/builds), as
     {cid: {key: [games, wins]}} with games = the champion's AramHex games that patch x the start's pick rate."""
-    out = []
+    out = StartHistory()
     for p in ah.earlier(live):
         path = os.path.join(HIST, "builds", p + ".json")
         heroes = ah.load(p, "heroes") or {}
         if not os.path.exists(path) or not heroes:
             break
-        t = {}
+        t, meta = {}, {}
         for cid, c in read_json(path).get("champions", {}).items():
             g_all = (heroes.get(cid) or [0])[0]
             rows = {}
@@ -309,8 +347,11 @@ def start_history(live):
                 g = int(round(g_all * pick))
                 if g > 0 and wr is not None:
                     rows[start_key(ids)] = [g, int(round(g * wr))]
+                    meta.setdefault(cid, {})[start_key(ids)] = (ids, pick)
             t[cid] = rows
         out.append(t)
+        out.patches.append(p)
+        out.rows.append(meta)
     return out
 
 
@@ -411,24 +452,41 @@ def mark_augment_starts(rows, augs, est):
     return out
 
 
-def pool_starts(rows, g_all, cid, hist):
+def pool_starts(rows, g_all, cid, hist, patch=None):
     """Starting items with real games (g_all x pick rate) and, where earlier patches agree, pooled like the other
     lists (common.pool), so a rarely bought start with a steady lead keeps it under the bound rule (Nico 2026-11-24:
     unify the rule while keeping rare starters; analysis/scoring/starters_pool.py)."""
-    live = {}
+    rows[:] = [r for r in rows if not r.get("earlier")]
+    live_rows = {}
     for r in rows:
         g = int(round(g_all * r["pick_rate"]))
         if g > 0 and r.get("win_rate") is not None:
             r["games"] = g
-            live[start_key(r["items"])] = [g, int(round(g * r["win_rate"]))]
+            live_rows[start_key(r["items"])] = [g, int(round(g * r["win_rate"]))]
         r.pop("pooled", None)
-    if not live:
+    if not live_rows:
         return
-    pooled = ah.pool([live] + [h.get(cid) or {} for h in hist])
+    # Starts touching a changed item or the champion's interaction pairs fade faster (common.changed_for).
+    changed = [touched_keys(live_rows, ch, True) for ch in ah.changed_for(patch, cid, "items")] if patch else None
+    pooled = ah.pool([live_rows] + [h.get(cid) or {} for h in hist], changed=changed)
     for r in rows:
         p = pooled.get(start_key(r["items"]))
         if p and p[2] > 1:
             r["pooled"] = {"win_rate": p[0], "games": p[1], "patches": p[2]}
+    # Starts that left 101's top list (it lists about five per champion and patch; Nico 2026-12-11, Zeri: "bf sword is
+    # only basic item with data for her. Can we add more?"): the newest earlier patch's row, its lead over that
+    # patch's listed starts moved onto this patch's, marked `earlier` (the page lists them, never as the default).
+    mean = lambda t: sum(w for _, w in t.values()) / max(1, sum(g for g, _ in t.values()))
+    now = mean(live_rows)
+    for age, t in enumerate(hist):
+        old = t.get(cid) or {}
+        meta = (getattr(hist, "rows", None) or [{}] * len(hist))[age].get(cid, {})
+        for k, (g, w) in old.items():
+            if k in live_rows or k not in meta or any(start_key(r["items"]) == k for r in rows):
+                continue
+            ids, pick = meta[k]
+            rows.append({"items": ids, "pick_rate": pick, "win_rate": round(now + w / g - mean(old), 4), "games": g,
+                         "earlier": hist.patches[age]})
 
 
 def merge_builds(check, live, carry=False):
@@ -459,7 +517,6 @@ def merge_builds(check, live, carry=False):
     core_items = (ah.load(core_patch, "items") or {}) if core_patch else {}
     # Augments pooled with earlier patches where nothing changed (common.pool); the site ranks on these by default.
     aug_hist = [ah.load(p, "augments") or {} for p in ah.earlier(live)]
-    aug_changed = ah.changed_by_age(live)  # augments the Mayhem notes changed fade faster (common.POOL_DRIFT_CHANGED)
     starts_hist = start_history(live)
     a_starts = augment_starts()
     boot_ids = {int(i) for v in boots.values() for i in v["items"]}
@@ -478,7 +535,9 @@ def merge_builds(check, live, carry=False):
         # gave one (the site ranks by DeepScore once rows carry games).
         grades = {r["id"]: r.get("grade") for r in (b.get("augments") or {}).get("all", [])}
         rows = []
-        pooled = ah.pool([A.get(cid) or {}] + [h.get(cid) or {} for h in aug_hist], drift=ah.POOL_DRIFT, changed=aug_changed)
+        # Augments the patch changed fade faster, and so do this champion's touched pairs (Yuumi + Fey Magic's fix).
+        pooled = ah.pool([A.get(cid) or {}] + [h.get(cid) or {} for h in aug_hist], drift=ah.POOL_DRIFT,
+                         changed=ah.changed_for(live, cid, "augments"))
         for a, (g, w) in (A.get(cid) or {}).items():
             if g < MIN_AUG_GAMES or a in PENTAKILL_PICKS:
                 continue
@@ -507,8 +566,8 @@ def merge_builds(check, live, carry=False):
             src["augments"] = "aramhex"
         it = b.setdefault("items", {})
         if it.get("starting"):
-            pool_starts(it["starting"], g_all, cid, starts_hist)
-            by_aug = mark_augment_starts(it["starting"], {r["id"]: r for r in (b.get("augments") or {}).get("all", []) if "games" in r}, a_starts)
+            pool_starts(it["starting"], g_all, cid, starts_hist, live)
+            by_aug = mark_augment_starts([r for r in it["starting"] if not r.get("earlier")], {r["id"]: r for r in (b.get("augments") or {}).get("all", []) if "games" in r}, a_starts)
             it.pop("augment_starts", None)
             if by_aug:
                 b["augment_starts"] = by_aug
@@ -529,7 +588,8 @@ def merge_builds(check, live, carry=False):
         ti = items.get(cid)
         if ti and ti["items"]:
             den = ti["all"][0]
-            it["other"] = sorted((row([int(i)], g, w, den) for i, (g, w) in ti["items"].items()
+            ip = pooled_table(live, "items", cid, key="items", drift=ITEM_DRIFT)
+            it["other"] = sorted((row([int(i)], g, w, den, ip) for i, (g, w) in ti["items"].items()
                                   if g >= MIN_ITEM_GAMES and int(i) not in boot_ids), key=lambda r: -r["games"])
             src["items.other"] = "aramhex"
         tc = cores.get(cid)
@@ -546,7 +606,8 @@ def merge_builds(check, live, carry=False):
                 b["core_patch"] = core_patch
             else:
                 b.pop("core_patch", None)
-            it["core"] = [dict(row(ids, g, w, den), ordered=True) for ids, g, w in sorted(tc, key=lambda c: -c[1])]
+            cp = pooled_table(core_patch, "cores", cid, key="cores", drift=CORE_DRIFT)
+            it["core"] = [dict(row(ids, g, w, den, cp), ordered=True) for ids, g, w in sorted(tc, key=lambda c: -c[1])]
             src["items.core"] = "aramhex"
         else:
             b.pop("core_patch", None)
@@ -594,9 +655,9 @@ def merge_first_days(check, live):
         it = b.get("items") or {}
         if not it.get("starting"):
             continue
-        pool_starts(it["starting"], g_all, cid, starts_hist)
+        pool_starts(it["starting"], g_all, cid, starts_hist, live)
         augs = {r["id"]: {"games": int(round(g_all * (r.get("pick_rate") or 0)))} for r in (b.get("augments") or {}).get("all", [])}
-        by_aug = mark_augment_starts(it["starting"], augs, a_starts)
+        by_aug = mark_augment_starts([r for r in it["starting"] if not r.get("earlier")], augs, a_starts)
         it.pop("augment_starts", None)
         if by_aug:
             b["augment_starts"] = by_aug

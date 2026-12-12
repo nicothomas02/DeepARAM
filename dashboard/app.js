@@ -875,20 +875,29 @@ function renderChart(games) {
   });
   el.innerHTML = svg + "</svg>";
   const tip = $("tooltip");
+  // Mouse: follows the pointer. Touch (touch-tip.js): a tap on a bar shows it until a tap elsewhere.
+  el.setAttribute("data-chart-tip", "");
+  const close = () => {
+    tip.hidden = true;
+    el.querySelectorAll(".bar.hot").forEach((b) => b.classList.remove("hot"));
+  };
   el.querySelectorAll("[data-i]").forEach((n) => {
     const node = /** @type {SVGElement} */ (n);
-    node.addEventListener("mousemove", (e) => {
+    const show = (/** @type {PointerEvent} */ e) => {
+      if (e.pointerType !== "mouse") {
+        window.touchTipClose?.();
+        window.dashTipClose = close;
+      }
       const m = rows[Number(node.dataset.i)];
       tip.innerHTML = `<strong>${m.key}</strong><br>${esc(t("{wr} win rate", { wr: pct(m.w / m.n) }))}<br>${esc(t("{w} W · {l} L", { w: m.w, l: m.n - m.w }))}`;
       tip.hidden = false;
       tip.style.left = Math.min(e.clientX + 12, innerWidth - 160) + "px";
       tip.style.top = e.clientY + 12 + "px";
       el.querySelectorAll(".bar").forEach((b) => b.classList.toggle("hot", /** @type {SVGElement} */ (b).dataset.i === node.dataset.i));
-    });
-    node.addEventListener("mouseleave", () => {
-      tip.hidden = true;
-      el.querySelectorAll(".bar.hot").forEach((b) => b.classList.remove("hot"));
-    });
+    };
+    node.addEventListener("pointermove", (e) => e.pointerType === "mouse" && show(e));
+    node.addEventListener("pointerdown", show);
+    node.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && close());
   });
 }
 

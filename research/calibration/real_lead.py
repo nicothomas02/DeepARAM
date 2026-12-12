@@ -7,19 +7,26 @@ web/src/lib/engine/build-engine.ts and apps/native/engine/src/plan.cpp), the aug
 side of every item decision is computed once.
 
 Lead, in win-rate points, AramHex latest two patches pooled (a patch-day sample alone is thin and would flip items
-back and forth: 2026-12-10, one stats push changed 351 of 687 replayed moments), all brackets: (holders' win rate - the champion's) shrunk toward 0 by
-games (g / (g + PRIOR), PRIOR 400, as simulator/tools/calibration.py), plus the item's measured selection offset
+back and forth: 2026-12-10, one stats push changed 351 of 687 replayed moments), all brackets: (holders' win rate - the champion's),
+each patch's lead weighted 1 / (its noise + age x drift^2) with the site tables' drift (data/aramhex/common.py
+POOL_DRIFT, 0.5 points a patch) instead of summing the patches' games as one sample (roadmap M1 backtest 2026-12-11,
+research/blended-score/m1-result.md: on real 16.23 snapshots the plain sum was 3.7x the error mid-patch, 0.137 vs
+0.037 pts^2, and slightly better on day 1-2, 0.242 vs 0.305); a patch whose table is identical to the newer one
+(AramHex not yet split, e.g. 16.24 items on 12-11) is skipped, not counted twice. Then shrunk toward 0 by the
+games that precision is worth (n / (n + PRIOR), PRIOR 400, as simulator/tools/calibration.py), plus the item's measured selection offset
 (research/selection-bias: the clear offsets measured without this champion's own archive games where they exist,
 else the shrunk scan), because counter items are bought into harder games and look worse than they are. se is the
 unshrunk binomial standard error, in points. Correlated, not causal: holders differ in more than the item.
 
 Writes web/src/data/item-real-lead.json: {"about", "patch", "prior", "champions": {champion id: {item id: [lead, se]}}, "keys": {engine champion key: champion id}}, base item ids, legendaries with MIN_GAMES or more holder games.
 """
-import json, math, os, re
+import json, math, os, re, sys
 
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PRIOR, MIN_GAMES, POOL = 400, 300, 2
 OUT = os.path.join(R, "web", "src", "data", "item-real-lead.json")
+sys.path.insert(0, os.path.join(R, "data", "aramhex"))
+from common import POOL_DRIFT  # noqa: E402
 
 
 def offsets():
@@ -39,35 +46,54 @@ def offsets():
 def build():
     idx = json.load(open(os.path.join(R, "data", "aramhex", "patches", "index.json")))
     ps = idx.get("patches") or [idx["latest"]]
-    pool = ps[: ps.index(idx["latest"]) + 1][-POOL:] if idx["latest"] in ps else [idx["latest"]]
-    patch = "+".join(pool)
-    real = {}  # champion id -> {"all": [games, wins], "items": {id: [games, wins]}}, summed over the pooled patches
-    for pt in pool:
-        for cid, ri in json.load(open(os.path.join(R, "data", "aramhex", "patches", pt, "items.json"))).items():
-            r = real.setdefault(cid, {"all": [0, 0], "items": {}})
-            r["all"] = [r["all"][0] + ri["all"][0], r["all"][1] + ri["all"][1]]
+    older = ps[: ps.index(idx["latest"]) + 1][::-1] if idx["latest"] in ps else [idx["latest"]]
+    tables, pool = [], []
+    for pt in older:
+        t = json.load(open(os.path.join(R, "data", "aramhex", "patches", pt, "items.json")))
+        if tables and t == tables[-1]:
+            pool[-1] = pt  # same table as the newer patch (AramHex has not split them yet): one sample, named by
+            continue       # the patch it really is
+        tables.append(t)
+        pool.append(pt)
+        if len(tables) == POOL:
+            break
+    patch = "+".join(pool[::-1])
+    # champion id -> {"all": [games, wins] newest patch, "items": {id: [(age, games, wins, champion games, champion wins)]}}
+    real = {}
+    for age, t in enumerate(tables):
+        for cid, ri in t.items():
+            r = real.setdefault(cid, {"all": None, "items": {}})
+            r["all"] = r["all"] or ri["all"]
             for xid, (g, w) in ri["items"].items():
-                a = r["items"].get(xid, [0, 0])
-                r["items"][xid] = [a[0] + g, a[1] + w]
+                if g > 0:
+                    r["items"].setdefault(xid, []).append((age, g, w, ri["all"][0], ri["all"][1]))
     items = json.load(open(os.path.join(R, "simulator", "data", "items.json")))["items"]
     legendary = {v["id"] for v in items.values() if v.get("slot") == "legendary"}
     off = offsets()
     champions = {}
     for cid, ri in real.items():
-        games, wins = ri["all"]
-        if not games:
+        if not ri["all"] or not ri["all"][0]:
             continue
-        wr = wins / games
         row = {}
-        for xid, (g, w) in ri["items"].items():
+        for xid, per in ri["items"].items():
             i = int(xid)
             base = i - 120000 if i > 120000 else i
+            g = sum(x[1] for x in per)
             if g < MIN_GAMES or (i not in legendary and base not in legendary):
                 continue
-            p = w / g
+            # each patch's lead vs the champion that patch, weighted by its noise plus drift per patch of age
+            ws = xs = 0.0
+            for age, gp, wp, G, W in per:
+                p = wp / gp
+                v = max(p * (1 - p), 1e-6) / gp + age * POOL_DRIFT ** 2
+                ws += 1 / v
+                xs += (p - W / G) / v
+            lead_raw, var = xs / ws, 1 / ws
+            p0 = per[0][2] / per[0][1]
+            n = max(p0 * (1 - p0), 1e-6) / var  # games the pooled lead's precision is worth
             o, by = off.get(str(base), (0.0, {}))
-            lead = (p - wr) * 100 * g / (g + PRIOR) + by.get(cid, o)
-            se = 100 * math.sqrt(max(p * (1 - p), 1e-6) / g)
+            lead = lead_raw * 100 * n / (n + PRIOR) + by.get(cid, o)
+            se = 100 * math.sqrt(var)
             if str(base) not in row or row[str(base)][2] < g:  # Mayhem copies (120000 +) under the base id
                 row[str(base)] = [round(lead, 1), round(se, 2), g]
         if row:

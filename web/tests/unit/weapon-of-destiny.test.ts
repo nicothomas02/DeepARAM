@@ -97,6 +97,15 @@ describe("Weapon of Destiny by champion", () => {
     expect(rows.filter((r) => r.real).length).toBeGreaterThan(140);
   });
 
+  it("lists Weapons only an earlier patch's table has, marked, never as the pick (Nico 2026-12-11: all situational picks)", () => {
+    // AramHex lists each champion's top few Weapons per patch (16.22 three, since then mostly one): Jhin's Lord
+    // Dominik's Regards is in 16.22's table only
+    const jhin = rows.find((r) => r.champion === "Jhin")!;
+    const ldr = jhin.options.find((o) => o.item.id % 10000 === 3036);
+    expect(ldr?.patch).toBe("16.22");
+    expect(rows.filter((r) => r.options.some((o) => o.patch)).length).toBeGreaterThan(50);
+  });
+
   it("picks the best by DeepScore, not the most made, among items with enough games (Nico 2026-12-06)", () => {
     let notMostMade = 0;
     for (const r of rows) {
@@ -108,9 +117,11 @@ describe("Weapon of Destiny by champion", () => {
       expect(first.item.id, r.champion).toBe(r.real.item.id);
       expect(first.score, r.champion).toBe(r.real.score);
       expect(first.lead, r.champion).toBe(true);
-      // leaders first, each group by DeepScore; a low-sample item never ranks above one that may lead
-      const lead = r.options.filter((o) => o.lead);
-      expect(r.options.slice(0, lead.length), r.champion).toEqual(lead);
+      expect(first.patch, r.champion).toBeUndefined();
+      // then leaders first, each group by DeepScore; a low-sample item never ranks above one that may lead (the pick
+      // is the newest patch's best: an earlier patch's Weapon can score higher and still comes after it)
+      const rest = r.options.slice(1), lead = rest.filter((o) => o.lead);
+      expect(rest.slice(0, lead.length), r.champion).toEqual(lead);
       for (let k = 1; k < lead.length; k++) expect(lead[k].score, r.champion).toBeLessThanOrEqual(lead[k - 1].score);
       if (r.options.some((o) => o.games > first.games)) notMostMade++;
       expect(r.options.reduce((t, o) => t + o.share, 0), r.champion).toBeCloseTo(1, 5);

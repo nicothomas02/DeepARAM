@@ -174,6 +174,9 @@ pub struct Tracker {
     last_click: Option<Click>,
     /// A pick-zone click on a card place with no card read there: the screen's cards then, and when
     unread_click: Option<(Vec<i64>, f64)>,
+    /// The card a pick click on an unread place landed on, from a title read alone at that place in the last 8 s
+    /// (Katarina 2026-12-11, round 2: the rerolled left card, Take'em Down Down Down, read once on its own).
+    unread_card: Option<(Vec<i64>, i64)>,
     card_clicks: Vec<(Vec<i64>, usize, bool)>,
     early_clicks: Vec<(f64, f64, f64)>,
     low_at: f64,
@@ -365,6 +368,31 @@ impl Tracker {
             let slot = self.width / 2.0 + k * card;
             (x - slot).abs() <= card / 2.0 && xs.iter().all(|&c| (c - slot).abs() > card / 2.0)
         })
+    }
+
+    /// A title read alone at a click's place in the last 8 s, not on any of this screen's offers nor taken: the card an
+    /// unread place holds (Katarina 2026-12-11, round 2). The latest such title.
+    fn title_at(&self, now: f64, x: f64, cards: &[i64]) -> Option<i64> {
+        let card = if self.spacing > 0.0 {
+            self.spacing
+        } else {
+            self.width * 409.0 / 1920.0
+        };
+        self.col_seen
+            .iter()
+            .rev()
+            .find(|c| {
+                (c.1 - x).abs() <= card / 2.0
+                    && now - c.2 < 8.0
+                    && c.2 <= now
+                    && !cards.contains(&c.0)
+                    // nor a card rerolled away from this screen (Sylas 2026-12-09, round 3: the left card's old title
+                    // was still in view as the reroll flipped, and the new one never read)
+                    && !self.screens.iter().any(|(t, ids)| now - t < 60.0 && ids.contains(&c.0))
+                    && !self.picked.contains(&c.0)
+                    && !is_band(c.0)
+            })
+            .map(|c| c.0)
     }
 
     /// One read of the card area (`None`: no read was possible). `cursor`: where the pointer rests (x, y_rel).
@@ -572,6 +600,12 @@ impl Tracker {
             // a reroll or a new screen: only clicks on these cards count (a pick on a card the reroll didn't change
             // carries over: Alistar 2026-11-27)
             self.card_clicks.clear();
+            // the carried pick is this screen's last card click, so a play click after the screen goes doesn't replace
+            // it (Ahri 2026-12-08, round 3: the pick on No Mana, No Problem came 0.01 s before the reroll's new card
+            // was read; a click over the middle card 3 s after the screen went marked Upgrade Zhonya's)
+            if let Some(c) = &self.last_click {
+                self.card_clicks.push((ids.clone(), c.i, false));
+            }
             if old.is_empty() {
                 // clicks made before the cards were first read (Alistar 2026-11-27: picked 2 s after the screen opened)
                 let early = std::mem::take(&mut self.early_clicks);
@@ -621,13 +655,28 @@ impl Tracker {
         if self.misses >= 2 && now - self.seen_at >= 1.5 && now - self.low_at >= LOW_WAIT {
             let offer = self.offer.clone();
             let click = self.mark_clicked(&offer);
-            let pick = click.map(|i| offer[i]);
+            let mut pick = click.map(|i| offer[i]);
+            let mut cards = offer.clone();
+            let unread = self
+                .unread_card
+                .take()
+                .filter(|(c, _)| *c == offer)
+                .map(|(_, a)| a);
+            if let (None, Some(aid)) = (pick, unread) {
+                // the pick was the card at an unread place, its title read alone there before the click
+                if !self.picked.contains(&aid) {
+                    self.picked.push(aid);
+                }
+                self.auto_pick = Some(aid);
+                cards.push(aid);
+                pick = Some(aid);
+            }
             self.close_marked = pick;
             self.events.push(Event::Closed {
-                cards: offer.clone(),
+                cards,
                 pick,
                 replaced: false,
-                cols: false,
+                cols: unread.is_some() && click.is_none(),
             });
             let extra = self.count_close(&offer);
             self.closed = Some(Closed {
@@ -635,7 +684,7 @@ impl Tracker {
                 at: now,
                 level: self.level,
                 low: now - self.low_at < LOW_WAIT + 4.0,
-                unmarked: click.is_none(),
+                unmarked: pick.is_none(),
                 extra,
             });
             self.offer.clear();
@@ -861,10 +910,15 @@ impl Tracker {
                 self.last_click = None;
                 if zone(y_rel) == Some(Zone::Pick) {
                     self.unread_click = Some((cards.clone(), now));
+                    self.unread_card = self.title_at(now, x, &cards).map(|a| (cards.clone(), a));
                 }
             }
             return;
         };
+        if zone(y_rel) == Some(Zone::Pick) {
+            // a pick click on a read card replaces one on an unread place
+            self.unread_card = None;
+        }
         if i >= cards.len() {
             return;
         }

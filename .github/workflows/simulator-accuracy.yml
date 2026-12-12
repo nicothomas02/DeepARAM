@@ -64,9 +64,14 @@ jobs:
       - name: Pick Practice Tool drills
         # Nico 2026-12-10 (idea 5): the items the refit calibration gets most wrong that the Practice Tool can test,
         # with the stat sheets the simulator expects; the owner's desktop app shows them between games and checks his
-        # readings (simulator/tools/practice_drills.py). Report only: a failure leaves last week's drills.
+        # readings (simulator/tools/practice_drills.py). Nico 12-11: one session per champion, every unsure item it
+        # builds, and Summoner's Rift numbers (data/rift, refreshed here so item passives edited this week count).
+        # Report only: a failure leaves last week's drills.
         continue-on-error: true
-        run: python3 simulator/tools/practice_drills.py build
+        run: |
+          (cd simulator && python3 tools/build_champion_pool.py --rift > /dev/null && python3 tools/build_items.py --rift > /dev/null) \
+            || echo "::warning::Summoner's Rift data not refreshed; using the saved one"
+          python3 simulator/tools/practice_drills.py build
       - name: Score the simulator against real games
         run: |
           python3 simulator/tools/validation.py weekly simulator/mayhem_sim simulator/analysis/validation.json \
@@ -74,13 +79,18 @@ jobs:
           python3 - >> "$GITHUB_STEP_SUMMARY" <<'EOF'
           import json
           pts = json.load(open("simulator/analysis/accuracy-weekly.json"))["points"]
-          print("| Date | Commit | Patch | Rank agreement | Role-adjusted | Share error (pts) | Damage taken | Win-gap direction (held out) | Site score | Reachable (real vs itself) |")
-          print("|---|---|---|---|---|---|---|---|---|---|")
+          print("| Date | Commit | Patch | Rank agreement | Role-adjusted | Share error (pts) | Damage taken | Win-gap direction (held out) | Site score | Reachable (real vs itself) | Worth (games: items / augments / cores) |")
+          print("|---|---|---|---|---|---|---|---|---|---|---|")
+          def worth(g, k):
+              v = (g or {}).get(k)
+              return f"{v['games']} ({v['ci95'][0]}-{v['ci95'][1]})" if v and v.get("ci95") else (str(v["games"]) if v else "–")
           for p in pts[-8:][::-1]:
               w = p.get("win_gap") or {}
+              gw = w.get("games_worth")
               print(f"| {p['date']} | {p['commit']} | {p['patch']} | {p['spearman']} | {p['role_adjusted']} | {p['mae_points']} | {p['taken']} "
                     f"| {w.get('direction_agreement', '–')} | {w.get('site_score_direction_agreement', '–')} "
-                    f"| {(w.get('reachable') or {}).get('direction_agreement', '–')} |")
+                    f"| {(w.get('reachable') or {}).get('direction_agreement', '–')} "
+                    f"| {worth(gw, 'item')} / {worth(gw, 'augment')} / {worth(gw, 'core')} |")
           EOF
       - name: Known League bugs still live (wiki), and new bug notes to review
         # Report only: a reproduced bug whose wiki note is gone may be fixed; drop its reproduction by hand.
@@ -89,7 +99,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add simulator/analysis/validation.json simulator/analysis/accuracy-weekly.json simulator/analysis/calibration.json simulator/analysis/practice-drills.json
+          git add simulator/analysis/validation.json simulator/analysis/accuracy-weekly.json simulator/analysis/calibration.json simulator/analysis/practice-drills.json simulator/data/rift
           if git diff --cached --quiet; then
             echo "No change."
             exit 0

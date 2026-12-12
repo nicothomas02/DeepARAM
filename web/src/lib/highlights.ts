@@ -11,7 +11,9 @@ import { items as allItems } from "./items";
 import { itemWords } from "./item-keywords";
 import { readRepoCsv, readRepoJson } from "./repo-data";
 import { navPages } from "./tabs";
-import { champStats, type PatchRow } from "./tiers";
+import { champStats, livePlusStats, type PatchRow } from "./tiers";
+import { matchesByPatch } from "./sample";
+import { poolChanged } from "./pool-change";
 
 // Small summaries of each section's data, read from the repo at build time.
 // Used by the home page highlights and the header search.
@@ -126,7 +128,7 @@ export function counts() {
 
 export const searchPages = (): SearchItem[] => [
   { group: "Pages", name: "Home", hint: "Page", href: "/" },
-  ...[...navPages(), { href: "/download", label: "Desktop app" }, { href: "/simulator/leaderboards", label: "Simulator leaderboards" }].map((t) => ({ group: "Pages", name: t.label, hint: "Page", href: t.href })),
+  ...[...navPages(), { href: "/download", label: "Desktop app" }, { href: "/simulator?tab=leaderboards", label: "Simulator leaderboards" }].map((t) => ({ group: "Pages", name: t.label, hint: "Page", href: t.href })),
 ];
 
 // Every champion's name in each site language, folded, so search finds a champion typed in any language
@@ -187,8 +189,11 @@ export type HomeChamp = { id: string; name: string; tier: string; winRate: numbe
 /** Live-patch tiers for every champion (same DeepScore tiers as the Tier List's default view); pass a patch for an earlier one. */
 export function liveTiers(patch: string | null = livePatch(), bracket?: { matches: number; champs: Record<string, [number, number]> }): HomeChamp[] {
   const num = (v?: string) => (v === undefined || v === "" ? null : Number(v));
-  const rows: PatchRow[] = (readRepoCsv("data/cn/history/by_patch.csv") ?? [])
-    .filter((r) => r.patch === patch)
+  const patches = (readRepoCsv("data/cn/history/patches.csv") ?? []).map((p) => p.patch);
+  // The live patch, all players: "{live}+" with the patch before (lib/tiers.ts livePlusStats), as the Tier List.
+  const prev = !bracket && patch === livePatch() && patch && patches.indexOf(patch) > 0 ? patches[patches.indexOf(patch) - 1] : undefined;
+  const all: PatchRow[] = (readRepoCsv("data/cn/history/by_patch.csv") ?? [])
+    .filter((r) => r.patch === patch || r.patch === prev)
     .map((r) => ({
       patch: r.patch,
       days: Number(r.days),
@@ -201,6 +206,7 @@ export function liveTiers(patch: string | null = livePatch(), bracket?: { matche
       dead: num(r.avg_death_time),
       augs: r.augment_ids ?? "",
     }));
+  const rows = all.filter((r) => r.patch === patch);
   if (!patch || !rows.length) return [];
   // A skill bracket (lib/brackets.ts): the same swap as the Tier List's bracket picker, that bracket's win and pick
   // rates and its games for the ranges. Champions the bracket has no games for drop out.
@@ -208,7 +214,8 @@ export function liveTiers(patch: string | null = livePatch(), bracket?: { matche
     const inB = rows.flatMap((r) => (bracket.champs[r.name] ? [{ ...r, win_rate: bracket.champs[r.name][0], pick_rate: bracket.champs[r.name][1] }] : []));
     return champStats(inB, new Set([patch]), { [patch]: bracket.matches }).map((c) => ({ id: c.name, name: champName(c.name), tier: c.tier, winRate: c.win_rate, pickRate: c.pick_rate, deepScore: c.deepScore, next: c.next ?? c.win_rate }));
   }
-  return champStats(rows, new Set([patch])).map((c) => ({ id: c.name, name: champName(c.name), tier: c.tier, winRate: c.win_rate, pickRate: c.pick_rate, deepScore: c.deepScore, next: c.next ?? c.win_rate }));
+  const stats = prev ? livePlusStats(all, patch, prev, matchesByPatch(), poolChanged(prev, patch)) : champStats(rows, new Set([patch]));
+  return stats.map((c) => ({ id: c.name, name: champName(c.name), tier: c.tier, winRate: c.win_rate, pickRate: c.pick_rate, deepScore: c.deepScore, next: c.next ?? c.win_rate }));
 }
 
 export const kitchenBuilds = () => readRepoJson<Builds>("data/cook-builds/builds.json")?.builds ?? [];

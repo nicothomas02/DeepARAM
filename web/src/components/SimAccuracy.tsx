@@ -23,8 +23,12 @@ export type AccuracyPoint = {
     // How often real win rates order the same pairs the same way in an independent sample (earlier patches): the most
     // any predictor could score (simulator/tools/reproducibility.py, Nico 2026-12-05).
     reachable?: { direction_agreement: number | null; clear_pairs: number } | null;
+    // How many real games one held-out simulator call is worth, per kind and for all kinds (roadmap M0, Nico 2026-12-11).
+    games_worth?: Partial<Record<"item" | "augment" | "core" | "all", GamesWorth>> | null;
   } | null;
 };
+
+export type GamesWorth = { games: number; ci95: [number, number] | null; pairs: number };
 
 export type Disagreement = {
   champion: string;
@@ -83,6 +87,34 @@ function Ready({ r }: { r: Readiness }) {
       <T ns="account">at the low end of the range, on</T>{` ${r.rule.clear_pairs}+ `}
       <T ns="account">pairs, gap sizes about right, for</T>{` ${r.rule.weeks} `}<T ns="account">weeks in a row</T>
       {r.status === "proposed" ? <> (<T ns="account">proposed</T>)</> : null}.
+    </p>
+  );
+}
+
+// Marks from the roadmap (2026-12-11): the simulator's call starts to help where an option has under ~300 real games,
+// and is trusted on thin data at ~1,000.
+const WORTH_USEFUL = 300;
+const WORTH_TRUSTED = 1000;
+const worthText = (w?: GamesWorth) => (w ? `${w.games.toLocaleString("en-US")}${w.ci95 ? ` (${w.ci95[0]}–${w.ci95[1]})` : ""}` : "–");
+
+// The latest week's games-worth per kind of option, against the two marks.
+function Worth({ w }: { w: NonNullable<NonNullable<AccuracyPoint["win_gap"]>["games_worth"]> }) {
+  const kinds: [keyof typeof w, string][] = [["item", "Items"], ["augment", "Augments"], ["core", "Whole cores"]];
+  return (
+    <p className="acct-hint">
+      <strong><T ns="account">Real games one simulator call is worth</T></strong>
+      {": "}
+      {kinds.filter(([k]) => w[k]).map(([k, label], i) => (
+        <span key={k}>
+          {i ? " · " : ""}<T ns="account">{label}</T>{` ${worthText(w[k])}`}
+        </span>
+      ))}
+      {". "}
+      <T ns="account">{"How many real games of an option would tell as much about its win-rate lead as the simulator's call does, on champions it was not fitted on (95% range in brackets). Useful on thin data from about"}</T>
+      {` ${WORTH_USEFUL.toLocaleString("en-US")}, `}
+      <T ns="account">trusted from about</T>
+      {` ${WORTH_TRUSTED.toLocaleString("en-US")}. `}
+      <T ns="account">Augment combos are not graded yet.</T>
     </p>
   );
 }
@@ -181,7 +213,7 @@ export default function SimAccuracy({ points, disagreements, ready }: { points: 
         <h2><T ns="account">Simulator accuracy</T></h2>
         <p className="acct-hint">
           <T ns="account">
-            {"Each week the simulator plays every champion's most-played real build and is compared with real games. Rank agreement: how close the simulated damage order is to the real damage share order (1 = the same). Share error: the role-adjusted fit's average miss, in points of team damage share. Win-gap calls: on pairs of a champion's own items or augments whose real win-rate gap is clear, how often the simulator (through the shared calibration, on champions it was not fitted on) picks the better one; the current site score is in brackets, and after 'of' the most any predictor could reach (how often real win rates agree with themselves in earlier patches). A move can come from a simulator change or from new real data."}
+            {"Each week the simulator plays every champion's most-played real build and is compared with real games. Rank agreement: how close the simulated damage order is to the real damage share order (1 = the same). Share error: the role-adjusted fit's average miss, in points of team damage share. Win-gap calls: on pairs of a champion's own items or augments whose real win-rate gap is clear, how often the simulator (through the shared calibration, on champions it was not fitted on) picks the better one; the current site score is in brackets, and after 'of' the most any predictor could reach (how often real win rates agree with themselves in earlier patches). Worth: how many real games one simulator call is worth, all kinds together (hover for items, augments and cores). A move can come from a simulator change or from new real data."}
           </T>
         </p>
         <div className="research-table-wrap">
@@ -195,6 +227,7 @@ export default function SimAccuracy({ points, disagreements, ready }: { points: 
                 <th><T ns="account">Share error</T></th>
                 <th><T ns="account">Damage taken</T></th>
                 <th><T ns="account">Win-gap calls</T></th>
+                <th><T ns="account">Worth (games)</T></th>
               </tr>
             </thead>
             <tbody>
@@ -214,6 +247,10 @@ export default function SimAccuracy({ points, disagreements, ready }: { points: 
                       {p.win_gap?.site_score_direction_agreement != null && <small> ({Math.round(100 * p.win_gap.site_score_direction_agreement)}%)</small>}
                       {p.win_gap?.reachable?.direction_agreement != null && <small> <T ns="account">of</T> {Math.round(100 * p.win_gap.reachable.direction_agreement)}%</small>}
                     </td>
+                    <td title={p.win_gap?.games_worth ? `items ${worthText(p.win_gap.games_worth.item)}, augments ${worthText(p.win_gap.games_worth.augment)}, cores ${worthText(p.win_gap.games_worth.core)}` : undefined}>
+                      {worthText(p.win_gap?.games_worth?.all)}
+                      <Delta now={p.win_gap?.games_worth?.all?.games ?? null} before={prev?.win_gap?.games_worth?.all?.games} digits={0} />
+                    </td>
                   </tr>
                 );
               })}
@@ -221,6 +258,7 @@ export default function SimAccuracy({ points, disagreements, ready }: { points: 
           </table>
         </div>
         {ready && <Ready r={ready} />}
+        {points[points.length - 1].win_gap?.games_worth && <Worth w={points[points.length - 1].win_gap!.games_worth!} />}
         {disagreements && <Disagreements rows={disagreements.rows} />}
         {disagreements?.options && <OptionMisses rows={disagreements.options} />}
       </section>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import AdminEditor from "@/components/AdminEditor";
 import ContactMessages from "@/components/ContactMessages";
 import SimAccuracy, { type AccuracyFile } from "@/components/SimAccuracy";

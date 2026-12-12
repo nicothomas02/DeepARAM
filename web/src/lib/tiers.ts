@@ -236,6 +236,28 @@ export function tierEdges(values: number[], ref: number[] = values): (string | n
   });
 }
 
+/** "{live}+" champion numbers, the default since 2026-12-11 (Nico: "Can the single patch things move to multipatch?";
+ *  overrides the 2026-11-28 options audit): plusRows scored by champStats with the earlier patch capped at PRIOR_GAMES,
+ *  then the live patch's own pick rate (popularity stays live). Backtest on 101's daily snapshots, every patch since
+ *  15.22, days 1-7 held out against the rest of the patch (research/pooling/tiers-pool-bt-2026-12-11.py): ties live
+ *  only on every day (0.638 vs 0.638 RMS pts on day 1, 0.580 vs 0.580 day 4); sample-size (drift) weights tie too,
+ *  fixed half weight uncapped is worse (0.658). Without `before` (or its rows) it is the live patch alone. */
+export function livePlusStats(
+  rows: PatchRow[],
+  live: string,
+  before: string | undefined,
+  matches?: Record<string, number>,
+  reset?: Iterable<string>,
+  splits?: TierSplits,
+): ChampStats[] {
+  if (!before || !matches?.[before] || !matches?.[live] || !rows.some((r) => r.patch === before))
+    return champStats(rows, new Set([live]), matches, false, undefined, splits);
+  const livePick = new Map(rows.filter((r) => r.patch === live).map((r) => [r.name, r.pick_rate]));
+  return champStats(plusRows(rows, live, before, matches, reset), new Set([live, before]), matches, true, PRIOR_GAMES, splits)
+    .filter((c) => livePick.has(c.name))
+    .map((c) => ({ ...c, pick_rate: livePick.get(c.name)! * (c.build_share ?? 1) }));
+}
+
 /** The "{live}+" rows (Nico 2026-11-24, like the augment list's switch from #643): the live patch's rows plus the patch
  *  before's, except a champion whose win rate moved by more than 4 standard errors between the two (a big buff or nerf),
  *  who keeps the live patch alone, and a champion whose augment pool changed (`reset`). Pass to champStats with both

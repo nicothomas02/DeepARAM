@@ -48,8 +48,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PBE = "--pbe" in sys.argv
 if PBE:
     sys.argv.remove("--pbe")
+# --rift builds the live patch as Summoner's Rift plays it, into data/rift/: no per-mode overrides at all (MODE_LAYERS
+# empty). The Practice Tool is Summoner's Rift, so its drills' expected stat sheets use it
+# (tools/practice_drills.py; Nico 2026-12-11: "Mayhem balances won't apply").
+RIFT = "--rift" in sys.argv
+if RIFT:
+    sys.argv.remove("--rift")
+    if PBE:
+        sys.exit("--rift builds the live patch only")
 DATA = os.path.join(HERE, "..", "data")
-DEFAULT_OUT = os.path.join(DATA, "pbe" if PBE else "", "champions.json")
+DEFAULT_OUT = os.path.join(DATA, "pbe" if PBE else "rift" if RIFT else "", "champions.json")
 DEFAULT_POOL = os.path.join(DATA, "cn_enemy_pool.json")
 DEFAULT_CACHE = os.path.join(os.path.expanduser("~"), ".cache", "deeparam-sim", "pbe" if PBE else "")
 
@@ -118,7 +126,7 @@ SKIP_CALC = re.compile(r"minion|monster|structure|turret|tower|heal(?!th)|shield
 # ARAM is overridden, Mayhem plays the base value: the wiki's ARAM: Mayhem page lists Sona Q 8 s (ARAM 10),
 # Sona W 30% AP heal (ARAM 20%), Volibear E 14% shield (ARAM 11%) and Karma Q 40-220 (ARAM 40-190), exactly the
 # base values. Checked by tests/simulator/test_mode_values.py.
-MODE_LAYERS = ("Kiwi",)
+MODE_LAYERS = () if RIFT else ("Kiwi",)
 # Per-mode cooldowns sit under this hashed key in each spell, with the same mode layers.
 COOLDOWN_OVERRIDE = "{f9c2333e}"
 
@@ -1406,6 +1414,8 @@ def main():
     log(f"game version {version}: {len(champs)} champions")
     strings = {k.lower(): v for k, v in json.loads(fetch(STRINGTABLE, cache, "stringtable.json"))["entries"].items()}
     balance, balance_patch = load_mayhem_balance(MAYHEM_MODIFIERS)
+    if RIFT:  # Summoner's Rift has no Mayhem balance table: every champion gets the neutral values
+        balance = {}
     log(f"Mayhem balance table ({balance_patch}): {len(balance)} champions")
     mark_shares, mark_patch = load_mark_shares(version)
     takedowns_pm, takedowns_role = load_takedown_rates()
@@ -1667,7 +1677,8 @@ def main():
             "built_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
             "game_version": version,
             "cdragon": "pbe" if PBE else "latest",
-            "mayhem_balance_patch": balance_patch,
+            **({"mode": "rift"} if RIFT else {}),
+            "mayhem_balance_patch": None if RIFT else balance_patch,
             "mark_share_patch": mark_patch,
             "level": LEVEL,
             "ranks": RANKS,
