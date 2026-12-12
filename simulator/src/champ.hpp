@@ -167,6 +167,12 @@ struct Ability {
     double recastGap = 0, recastWindow = 0;
     int afterAttacks = 0; // > 0: cast only once this many attacks have hit the target since its last cast (stacks to build: Twitch E)
     std::string perStackCalc;
+    // Per-stack hit count: the hit counts (stacks, capped at perStackMax when > 0) + perStackOffset times (Kalista's Rend
+    // -1: spears beyond the first; Gwen's Snip Snip! +1: one snip plus one per Snippy stack, at most 4).
+    int perStackOffset = -1, perStackMax = 0;
+    // passivePerHit: the champion's ability-triggered passive goes off once per damage instance of the cast on the main
+    // target (each per-stack hit counting as many times as it lands: Gwen's Snip Snip! snips), not once a cast.
+    bool passivePerHit = false;
     int perStackCashout = 0;  // per-stack ability: also cast at this many stacks without a kill (0: only when it kills)  // this hit counts once per stack beyond the first: the attacks on the target since the last cast (Kalista's Rend spears)
     double ramp = 0;    // on-hit passives: each proc on the same target adds a stack that multiplies the damage,
                         // lost after this many seconds without a hit (Bel'Veth R)
@@ -247,6 +253,7 @@ struct Ability {
     // A buff on yourself when cast, for buffDuration seconds: bonus attack speed, attack damage
     // (flat, and a share of your bonus AD), damage of your attacks (multiplier), omnivamp, healing received, and
     // bonus move speed (a share, plus buffMsAp per AP: Viego's Harrowed Path).
+    bool buffLiftsAsCap = false;  // its attack speed may go past the kit's own cap (Zeri R), see updateAs
     double buffDuration = 0, buffAs = 0, buffAd = 0, buffBonusAdPct = 0, buffAttackMult = 1, buffVamp = 0, buffHealAmp = 0;
     Bag buffStats;  // every number of the buff, for the generic stats (ms, ms_pct, armor, mr, ap) and their ratios
     bool toTerrain = false;

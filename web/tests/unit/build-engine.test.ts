@@ -1030,13 +1030,16 @@ describe("build engine", () => {
     expect(sCap.path.map((x) => itemId(x.icon))).toContain(6672);
     expect(sCap.rules).toContain("critOvercapWorth");
     // Every crit item competes, not only the last (Nico 2026-11-28): Yunara's Runaan's (3rd) gives way to Kraken Slayer
-    // (+11.5%) while Infinity Edge and Lord Dominik's after it stay
+    // (+11.5%) while Infinity Edge and the card's other crit items after it stay (since the 2026-12-11 "Data first" card
+    // swaps her card has Statikk Shiv for Lord Dominik's)
     const yunara = champs.find((x) => x.id === "Yunara")!;
     const yp = (taken: number[], stats?: number[]) => plan({ champ: yunara, kinds: k, picks: p0, fit: null, game: { champ: "Yunara", items: [], ...(stats ? { stats } : {}) }, taken }).path.map((x) => itemId(x.icon));
     const yBase = yp([]), yCap = yp([1047], [0.5]);
     expect(yBase).toContain(3085);
     expect(yCap).not.toContain(3085);
-    expect(yCap).toEqual(expect.arrayContaining([6672, 3031, 3036]));
+    const yCrit = yBase.filter((i) => i !== 3085 && (k.items[String(i)] ?? []).includes("crit"));
+    expect(yCrit).toContain(3031);
+    expect(yCap).toEqual(expect.arrayContaining([6672, ...yCrit]));
   }, 30_000);
 
   it("Aurora with Ethereal Weapon follows the generic rules, no owner pick: Lich Bane, not Nashor's Tooth (Nico 2026-11-30)", async () => {
@@ -1068,15 +1071,17 @@ describe("build engine", () => {
     expect(path("Aurora", [1029])).toContain(3100);
   }, 30_000);
 
-  it("an augment opening that names a turned form opens the item you buy (Juiced: Muramana -> Manamune on Akshan)", async () => {
+  it("an augment opening that names a turned form opens the item you buy (Juiced: Muramana -> Manamune on Corki)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
     const go = (id: string, taken: number[]) => plan({ champ: champs.find((x) => x.id === id)!, kinds: k, picks: p0, fit: null, game: { champ: id, items: [] }, taken });
     const path = (id: string, taken: number[]) => go(id, taken).path.map((x) => itemId(x.icon));
-    expect(AUGMENT_OPENS["2016"]?.akshan?.item).toBe(3004);
-    expect(path("Akshan", [])).not.toContain(3004);
-    expect(path("Akshan", [2016])).toContain(3004);
-    expect(go("Akshan", [2016]).rules).toContain("augmentOpens");
+    // Corki, not Akshan: the opening is against the card's Infinity Edge (augment-opens.json "vs"), and since 2026-12-12
+    // Akshan's card swaps Infinity Edge for Voltaic Cyclosword (card-slot-swaps.json, real data only)
+    expect(AUGMENT_OPENS["2016"]?.corki?.item).toBe(3004);
+    expect(path("Corki", [])).not.toContain(3004);
+    expect(path("Corki", [2016])).toContain(3004);
+    expect(go("Corki", [2016]).rules).toContain("augmentOpens");
   }, 30_000);
 
   it("Jeweled Gauntlet's Infinity Edge only goes to champions who buy crit (pairCritFit: Braum, Leona, Lulu)", async () => {

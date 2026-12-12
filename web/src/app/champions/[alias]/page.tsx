@@ -74,7 +74,7 @@ import { slotAll } from "@/lib/slot-options";
 import type { SlotCounts } from "@/lib/card-score";
 import { readRepoJson } from "@/lib/repo-data";
 import ShowMore from "@/components/champion/ShowMore";
-import { LazyItems, LazyMates } from "@/components/champion/LazyLists";
+import { ItemsViewToggle, LazyItems, LazyMates } from "@/components/champion/LazyLists";
 import { MATES_FIRST } from "@/lib/champion-lists";
 import SimTag from "@/components/champion/SimTag";
 import { CUE_LABEL, signedPct, VERDICT_LABEL, type FunStyle } from "@/lib/fun-builds";
@@ -1423,6 +1423,7 @@ export default async function ChampionPage({
                     Full build had its own picker; this is the one. */}
                 <SlotPicker
                   all={<LazyItems alias={alias} help={ITEM_DEEPSCORE_HELP} earlierHelp={EARLIER_HELP} />}
+                  allBar={<ItemsViewToggle />}
                   slots={slotAll(p.items, slotCounts, glancePath.map((x) => x.id).filter((i) => itemTier(i) !== "boots")).map((v) => {
                     const list = (l: typeof v.deep) => (
                       <ol className="cp-slot-opts">

@@ -675,5 +675,14 @@
  "Winter's Approach becomes Fimbulwinter and shields her again on every immobilize, and Spirit Visage makes every shield bigger. Heartsteel, Jak'Sho and Unending Despair add the Health and resistances.": "冬の訪れはフィンブルウィンターになり、行動妨害のたびにまたシールドを張る。スピリット ビサージュはすべてのシールドを大きくする。心の鋼、変幻自在のジャック＝ショー、終わりなき絶望で体力と耐性を足す。",
  "Immobilizing an enemy champion grants 30 max Health. If taken as your second Augment, starts with Health.": "敵チャンピオンに行動妨害を与えると最大体力が30増加する。2つ目のオーグメントとして選んだ場合、体力を持った状態で始まる。",
  "Find an item": "アイテムを検索",
- "Find an augment": "オーグメントを検索"
+ "Find an augment": "オーグメントを検索",
+ "Equinox: Cooldown Removed": "星の静寂: クールダウン削除",
+ "Soraka quits healing and becomes the lobby's mute button: every heal she casts reloads Equinox, so the enemy team stands in a silence that never ends.": "ソラカは回復をやめて、ロビーのミュートボタンになる。回復するたびに星の静寂がリロードされ、敵チームは終わらない静寂の中に立ち尽くす。",
+ "Max W, then E, and take Overloaded only when it lands on Equinox. Land Starcall, heal anyone nearby, drop a starfield, heal again, and keep going until the mana runs out.": "W、E の順でマックスにして、オーバーロードは星の静寂に当たったときだけ取る。星のささやきを当てて、近くの誰かを回復、星域を展開、また回復。マナが尽きるまで続けよう。",
+ "The healer muted the whole enemy team, and the heal is just her reload button": "ヒーラーが敵チーム全員をミュートした。しかも回復はただのリロードボタン",
+ "Equinox": "星の静寂",
+ "A starfield that silences everyone inside for 1.5 seconds, then roots whoever stayed for up to 2. Its 16-second cooldown was the only thing keeping it fair.": "範囲内の全員を1.5秒間サイレンスし、その後とどまった相手を最大2秒間足止めする星域。クールダウン16秒だけがバランスを保っていた。",
+ "Overloaded resets Equinox whenever she casts another ability, and at max rank Astral Infusion is back every 2 seconds. From Downtown drops a meteor per enemy per cast, Magic Missile adds max Health true damage from range, and Erosion strips resistances with every hit.": "オーバーロードにより、他のスキルを使うたびに星の静寂がリセットされ、最大レベルでは星霊の癒しが2秒ごとに戻ってくる。ロングシュートは使用ごとに敵1体につき隕石を1個落とし、マジックミサイルは遠距離から最大体力に応じた確定ダメージを追加、浸食は命中のたびに耐性を削る。",
+ "At 60 Ability Haste the heal is back before a starfield fades and Starcall before its Rejuvenation ends, so the silence has no gap and the heal costs no Health. Seraph's Embrace, Blackfire Torch and Malignance are the mana tank; Horizon Focus and Imperial Mandate make far-away, rooted targets take more.": "スキルヘイスト60なら、星域が消える前に回復が戻り、星のささやきも持続回復が切れる前に戻るので、サイレンスに隙間はなく、回復に体力コストもかからない。セラフ エンブレイス、黒炎のトーチ、マリグナンスがマナのタンク役。ホライゾン フォーカスと帝国の指令で、遠くにいる足止め中の相手はさらに大ダメージ。",
+ "Quest: Hit enemy champions with abilities while located at least 600 units away from them (at the time of the hit) 15 times (counts up to 1 hit per champion per cast instance).": "クエスト: 敵チャンピオンから(命中時点で)600ユニット以上離れた位置からスキルを命中させる。15回(1回の発動につきチャンピオン1体あたり最大1ヒットまでカウント)。"
 }

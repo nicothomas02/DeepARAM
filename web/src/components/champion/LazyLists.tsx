@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { NameWords, T } from "@/components/I18n";
+import { NameWords, T, useT } from "@/components/I18n";
 import RowLink from "@/components/RowLink";
 import WinRate, { Sampled } from "@/components/WinRate";
 import DeepScore from "@/components/DeepScore";
 import FewPlayers from "@/components/champion/FewPlayers";
 import ItemNotes from "@/components/champion/ItemNotes";
 import { Cell, ItemIcon, ItemName, pct, Row, signed, tone } from "@/components/champion/Ranked";
-import type { ChampionLists } from "@/lib/champion-lists";
+import type { ChampionLists, LazyTile } from "@/lib/champion-lists";
+import TipButton from "@/components/TipButton";
 import type { ItemTier } from "@/lib/items";
 
 // The champion page's longest lists, fetched from /data/champion-lists/<Alias> only when a visitor opens them
@@ -127,6 +128,13 @@ export function LazyItems({ alias, help, earlierHelp }: { alias: string; help: s
     return () => io.disconnect();
   }, [near]);
   const { data, failed, retry } = useLists(alias, near);
+  // No augments (default) | Any augments, switched next to the slot filter (ItemsViewToggle).
+  const any = useAnyAugments();
+  const view = (r: LazyTile) => (any && r.any ? { ...r, ...r.any } : r);
+  const order = (rows: LazyTile[]) =>
+    any ? rows.map(view).sort((x, y) => (x.deepScore === undefined ? 1 : 0) - (y.deepScore === undefined ? 1 : 0) || (y.deepScore ?? 0) - (x.deepScore ?? 0)) : rows;
+  // The augments that lead players to an item show in the Any augments view, where those players count.
+  const shown = (r: LazyTile) => r.notes?.filter((n) => any || !("augment" in n && n.driver));
   return (
     <div ref={box}>
       {!data ? (
@@ -138,11 +146,11 @@ export function LazyItems({ alias, help, earlierHelp }: { alias: string; help: s
               <T ns={NS}>{TIER_LABEL[tier]}</T> <span>{rows.length + older.length}</span>
             </h4>
             <div className="cp-strip-x" role="list">
-              {rows.map((r) => (
+              {order(rows).map((r) => (
                 <div key={r.id} className="cp-tile" role="listitem">
                   <ItemIcon id={r.id} info={data.info} />
                   <ItemName id={r.id} info={data.info} />
-                  {r.notes && <ItemNotes notes={r.notes} item={{ id: r.id, name: data.info[r.id]?.name ?? "" }} />}
+                  {!!shown(r)?.length && <ItemNotes notes={shown(r)!} item={{ id: r.id, name: data.info[r.id]?.name ?? "" }} />}
                   {r.few && <FewPlayers augment={r.few.augment} build={r.few.build} />}
                   {r.deepScore !== undefined && <DeepScore value={r.deepScore} edge={r.deepEdge} help={help} />}
                   <Cell value={signed(r.lift)} label="Win rate boost" tone={tone(r.lift)} />
@@ -169,5 +177,41 @@ export function LazyItems({ alias, help, earlierHelp }: { alias: string; help: s
         ))
       )}
     </div>
+  );
+}
+
+// The All items view, shared by the switch and the tiles (the tiles unmount while a slot is open, so it lives here).
+const ITEMS_VIEW_EVENT = "cp-items-view";
+let anyView = false;
+function useAnyAugments() {
+  const [any, setAny] = useState(anyView);
+  useEffect(() => {
+    const on = () => setAny(anyView);
+    window.addEventListener(ITEMS_VIEW_EVENT, on);
+    on();
+    return () => window.removeEventListener(ITEMS_VIEW_EVENT, on);
+  }, []);
+  return any;
+}
+
+/** All items' No augments | Any augments switch (Nico 2026-12-11), beside the slot filter: No augments (the default)
+ *  leaves out the players an augment led to an item, as the DeepScores do; Any augments counts everyone and marks the
+ *  items augments lead to with those augments' icons. */
+export function ItemsViewToggle() {
+  const any = useAnyAugments();
+  const tc = useT(NS);
+  const pick = (v: boolean) => {
+    anyView = v;
+    window.dispatchEvent(new Event(ITEMS_VIEW_EVENT));
+  };
+  return (
+    <span className="cp-seg cp-items-view" role="group" aria-label={tc("Augments in the numbers")}>
+      <TipButton named pressed={!any} parts={[{ t: "Leaves out players an augment led to the item, as the DeepScores do." }]} onClick={() => pick(false)}>
+        <T ns={NS}>No augments</T>
+      </TipButton>
+      <TipButton named pressed={any} parts={[{ t: "Every player, augments or not. Icons mark the augments that lead players to an item." }]} onClick={() => pick(true)}>
+        <T ns={NS}>Any augments</T>
+      </TipButton>
+    </span>
   );
 }

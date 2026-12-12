@@ -1221,6 +1221,44 @@
       ],
       "play": "Sit on a frontliner until level 11, then hop back and forth between the two allies deepest in the enemy team so every trail runs through whoever stands between them. No boots, she never walks.",
       "chef": "2026-12-04"
+    },
+    {
+      "id": "soraka-equinox-cooldown-removed",
+      "champion": "Soraka",
+      "title": "Equinox: Cooldown Removed",
+      "tagline": "The healer muted the whole enemy team, and the heal is just her reload button",
+      "augments": [
+        "Overloaded",
+        "From Downtown",
+        "Magic Missile",
+        "Erosion"
+      ],
+      "core": 4,
+      "items": [
+        "Seraph's Embrace",
+        "Blackfire Torch",
+        "Horizon Focus",
+        "Malignance",
+        "Imperial Mandate",
+        "Ionian Boots of Lucidity"
+      ],
+      "why": "Soraka quits healing and becomes the lobby's mute button: every heal she casts reloads Equinox, so the enemy team stands in a silence that never ends.",
+      "how": [
+        [
+          "Equinox",
+          "A starfield that silences everyone inside for 1.5 seconds, then roots whoever stayed for up to 2. Its 16-second cooldown was the only thing keeping it fair."
+        ],
+        [
+          "Augments",
+          "Overloaded resets Equinox whenever she casts another ability, and at max rank Astral Infusion is back every 2 seconds. From Downtown drops a meteor per enemy per cast, Magic Missile adds max Health true damage from range, and Erosion strips resistances with every hit."
+        ],
+        [
+          "Items",
+          "At 60 Ability Haste the heal is back before a starfield fades and Starcall before its Rejuvenation ends, so the silence has no gap and the heal costs no Health. Seraph's Embrace, Blackfire Torch and Malignance are the mana tank; Horizon Focus and Imperial Mandate make far-away, rooted targets take more."
+        ]
+      ],
+      "play": "Max W, then E, and take Overloaded only when it lands on Equinox. Land Starcall, heal anyone nearby, drop a starfield, heal again, and keep going until the mana runs out.",
+      "chef": "2026-12-11"
     }
   ]
 }
