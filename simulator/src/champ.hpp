@@ -223,6 +223,8 @@ struct Ability {
     // (Brand E and R, Vayne E, Tristana R, Lee Sin R, Vi R...); others in the area still can.
     bool unitTargeted = false;
     bool canCrit = false;  // the ability crits like an attack (Gangplank Q): expected crit factor on its hits
+    double lifestealEff = 0;  // its damage applies your life steal at this effectiveness (League wiki kit text: Samira Q and R,
+                              // Warwick Q, Smolder Q at 50%; data/wiki/kit_facts.json "lifesteal")
     double critPartial = 0;  // its hits deal this much more when the attack crits (Garen Q: ~6.5%, a known League bug)
     double invuln = 0;
     double refund = 0;
@@ -366,6 +368,7 @@ struct Passive {
     double within = 0;
     std::string slots;
     double missingAmp = 0, missingMax = 0;
+    double lifestealEff = 0;  // its damage applies your life steal at this effectiveness (League wiki: Riven's Runic Blade)
     std::vector<Hit> hits;
     std::vector<Hit> aoeHits;   // > 0 hits: what the other enemies near the target take instead (Sylas' Petricite Burst)
 };

@@ -1,6 +1,6 @@
 {
  "source": "wiki.leagueoflegends.com Template:Data pages on each champion's page",
- "fetched": "2026-11-30",
+ "fetched": "2026-12-12",
  "spin_to_win": {
   "eligible": {
    "Ahri": [
@@ -103,7 +103,13 @@
      "damagetype": "magic",
      "spelleffects": "proc",
      "crit": null,
-     "crit_notes": []
+     "crit_notes": [],
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "Deathbringer Stance's damage applies life steal.<br><br>Aatrox heals for the post-mitigation bonus damage dealt, reduced to **100% against minions."
+      ]
+     }
     },
     {
      "slot": "W",
@@ -292,7 +298,19 @@
      "damagetype": "Physical",
      "spelleffects": "spell",
      "crit": "scales",
-     "crit_notes": []
+     "crit_notes": [],
+     "onhit": {
+      "effectiveness": [
+       30.0
+      ]
+     },
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "Each bullet's damage applies life steal and executes minions.",
+       "Comeuppance applies life steal and can hit turrets."
+      ]
+     }
     },
     {
      "slot": "P",
@@ -336,7 +354,13 @@
      "crit_notes": [],
      "onhit": {
       "effectiveness": [
-       25.0
+       30.0
+      ]
+     },
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "The shots can critically strike for(150% by critical strike chance) damageand apply life steal."
       ]
      },
      "bugs": [
@@ -417,6 +441,12 @@
      "spelleffects": "proc",
      "crit": null,
      "crit_notes": [],
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "Medarda Maxim: Ambessa's next basic attack on-attack is empowered to have an uncancellable windup, gain 75 bonus range and 50% bonus attack speed, deal (+ 20% bonus AD) bonus physical damage, which applies life steal, and restore 40 to 70 energy."
+      ]
+     },
      "items": [
       {
        "item": "Guinsoo's Rageblade",
@@ -917,6 +947,12 @@
        100.0
       ]
      },
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "The flurries apply life steal and Frost Shot per arrow, but apply on-hit effects only once."
+      ]
+     },
      "items": [
       {
        "item": "Eclipse",
@@ -1090,13 +1126,17 @@
       },
       {
        "item": "Navori Flickerblade",
-       "note": "While Navori Flickerblade is equipped, if Azir has 1 Arise! charge ready, the recharge timer will appear to restart when triggering Transcendence [bug]; the recharge timer is incurred normally. thumb|left|250px|An exclamation mark (!) will appear above the Sand Soldier's head when within the range of an enemy turret."
+       "note": "While Navori Flickerblade is equipped, if Azir has 1 Arise! charge ready, the recharge timer will appear to restart when triggering Transcendence [bug]; the recharge timer is incurred normally."
+      },
+      {
+       "item": "Bloodletter's Curse",
+       "note": "Enemies struck by two Sand Soldiers at the same time will be affected by Bloodletter's Curse Vile Decay twice."
       }
      ],
      "bugs": [
       "The first soldier attack while Azir is affected by Hail of Blades may fail to trigger its true damage. [bug]",
       "Damage to enemy champions from Sand Soldier stabs will draw minion aggro even if the enemy champion was not the primary target. [bug]",
-      "While Navori Flickerblade is equipped, if Azir has 1 Arise! charge ready, the recharge timer will appear to restart when triggering Transcendence [bug]; the recharge timer is incurred normally. thumb|left|250px|An exclamation mark (!) will appear above the Sand Soldier's head when within the range o"
+      "While Navori Flickerblade is equipped, if Azir has 1 Arise! charge ready, the recharge timer will appear to restart when triggering Transcendence [bug]; the recharge timer is incurred normally."
      ]
     },
     {
@@ -1210,7 +1250,17 @@
      "damagetype": "True",
      "spelleffects": "special",
      "crit": null,
-     "crit_notes": []
+     "crit_notes": [],
+     "items": [
+      {
+       "item": "Riftmaker",
+       "note": "The hp gained in True Form doesn't scale with ability power from Riftmaker Void Infusion, or with ability power and attack damage from adaptive force, Infernal Might and mid lane quest's multiplier."
+      },
+      {
+       "item": "Overlord's Bloodmail",
+       "note": "The hp gained in True Form creates a recursive stat loop with Overlord's Bloodmail two passives:"
+      }
+     ]
     },
     {
      "slot": "E",
@@ -1222,6 +1272,13 @@
      "onhit": {
       "effectiveness": [
        100.0
+      ]
+     },
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "Royal Maelstrom deals 200% damage to monsters, applies life steal, and is affected by critical strike modifiers.",
+       "Each slash deals physical damage, and applies life steal, on-hit and spell effects based on the target's missing health."
       ]
      },
      "items": [
@@ -1262,6 +1319,13 @@
      "onhit": {
       "effectiveness": [
        100.0
+      ]
+     },
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "Against the first target, Void Surge can critically strike for damage and applies on-hit effects and life steal.",
+       "Void Surge's damage against the first enemy hit can critically strike and applies on-hit effects and life steal."
       ]
      }
     }
@@ -1501,6 +1565,12 @@
       "effectiveness": [
        100.0
       ]
+     },
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "Head Rush's damage benefits from life steal."
+      ]
      }
     },
     {
@@ -1553,6 +1623,12 @@
      "crit_notes": [
       "Only the ordinary 100% attack damage portion of the attack can critically strike. The bonus from Headshot is added after the critical strike is rolled."
      ],
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "The full damage of Headshot applies life steal."
+      ]
+     },
      "items": [
       {
        "item": "Rapid Firecannon",
@@ -1825,8 +1901,21 @@
      "spelleffects": "basic",
      "crit": "can",
      "crit_notes": [],
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "Both instances deal basic damage and thus natively apply life steal."
+      ]
+     },
+     "items": [
+      {
+       "item": "Shadowflame",
+       "note": "The true damage does not benefit from the effects of Shadowflame Cinderbloom. [bug]"
+      }
+     ],
      "bugs": [
-      "If the target dies from on-hit damage, the true damage portion will be skipped and only the physical damage applied. [bug]"
+      "If the target dies from on-hit damage, the true damage portion will be skipped and only the physical damage applied. [bug]",
+      "The true damage does not benefit from the effects of Shadowflame Cinderbloom. [bug]"
      ]
     },
     {
@@ -1901,7 +1990,13 @@
      "damagetype": "Physical",
      "spelleffects": "proc",
      "crit": null,
-     "crit_notes": []
+     "crit_notes": [],
+     "items": [
+      {
+       "item": "Guinsoo's Rageblade",
+       "note": "Guinsoo's Rageblade Seething Strike applies Hemorrhage, but other effects that trigger on-hit effects do not."
+      }
+     ]
     },
     {
      "slot": "R",
@@ -2348,6 +2443,12 @@
       "effectiveness": [
        100.0
       ]
+     },
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "Mystic Shot benefits from life steal, omnivamp, and physical vamp, but not spell vamp."
+      ]
      }
     },
     {
@@ -2760,6 +2861,12 @@
      "crit_notes": [
       "The enhanced attack will apply other on-hit effects and can critically strike as normal (the bonus damage does not)."
      ],
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "The bonus damage will also apply life steal."
+      ]
+     },
      "bugs": [
       "When critically striking, the bonus physical damage of Decisive Strike will be increased by ~6.5%. [bug]"
      ]
@@ -2981,6 +3088,12 @@
        100.0
       ]
      },
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "Pellets apply life steal."
+      ]
+     },
      "items": [
       {
        "item": "Spellblade",
@@ -3101,11 +3214,20 @@
      "spelleffects": "spell",
      "crit": "can",
      "crit_notes": [],
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "Devastating Charge's damage will apply life steal and will affect structures."
+      ]
+     },
      "items": [
       {
        "item": "Rapid Firecannon",
        "note": "The bonus attack range stacks additively with Rapid Firecannon."
       }
+     ],
+     "bugs": [
+      "If Hecarim casts Devastating Charge while he is rooted, he may perform the attack as normal, he will also gain the bonus attack range, which can increase based on distance traveled even while rooted, such as by being pulled. [bug]"
      ]
     },
     {
@@ -3902,6 +4024,12 @@
      "spelleffects": "Proc",
      "crit": "can",
      "crit_notes": [],
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "The missing health damage benefits from life steal."
+      ]
+     },
      "bugs": [
       "However, Realm of Death will reduce Jhin's bonus attack damage. [bug]"
      ]
@@ -3952,6 +4080,13 @@
      "spelleffects": "special",
      "crit": "can",
      "crit_notes": [],
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "Both weapons deal basic damage to their primary target (this includes the increased damage of Fishbones), which applies life steal based on the damage dealt (post-mitigation) as usual.",
+       "It deals proc damage and thus doesn't apply life steal or on-hit effects."
+      ]
+     },
      "items": [
       {
        "item": "Spellblade",
@@ -4512,6 +4647,12 @@
        100.0
       ]
      },
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "The explosion will apply life steal and on-hit effects, and can critically strike."
+      ]
+     },
      "items": [
       {
        "item": "Spellblade",
@@ -4624,15 +4765,19 @@
      "items": [
       {
        "item": "Runaan's Hurricane",
-       "note": "Uniquely to Electrical Surge, on-hit effects triggered by the enhanced attack's cast instance (e.g. Runaan's Hurricane Wind's Fury, Dusk and Dawn Spellblade) will apply the bonus damage and Mark of the Storm to targets hit."
+       "note": "Uniquely to Electrical Surge, on-hit effects triggered by the enhanced attack's cast instance (e.g. Runaan's Hurricane Wind's Fury, Dusk and Dawn Spellblade, Statikk Shiv) will apply the bonus damage and Mark of the Storm to targets hit."
       },
       {
        "item": "Dusk and Dawn",
-       "note": "Uniquely to Electrical Surge, on-hit effects triggered by the enhanced attack's cast instance (e.g. Runaan's Hurricane Wind's Fury, Dusk and Dawn Spellblade) will apply the bonus damage and Mark of the Storm to targets hit."
+       "note": "Uniquely to Electrical Surge, on-hit effects triggered by the enhanced attack's cast instance (e.g. Runaan's Hurricane Wind's Fury, Dusk and Dawn Spellblade, Statikk Shiv) will apply the bonus damage and Mark of the Storm to targets hit."
+      },
+      {
+       "item": "Statikk Shiv",
+       "note": "Uniquely to Electrical Surge, on-hit effects triggered by the enhanced attack's cast instance (e.g. Runaan's Hurricane Wind's Fury, Dusk and Dawn Spellblade, Statikk Shiv) will apply the bonus damage and Mark of the Storm to targets hit."
       },
       {
        "item": "Spellblade",
-       "note": "Uniquely to Electrical Surge, on-hit effects triggered by the enhanced attack's cast instance (e.g. Runaan's Hurricane Wind's Fury, Dusk and Dawn Spellblade) will apply the bonus damage and Mark of the Storm to targets hit."
+       "note": "Uniquely to Electrical Surge, on-hit effects triggered by the enhanced attack's cast instance (e.g. Runaan's Hurricane Wind's Fury, Dusk and Dawn Spellblade, Statikk Shiv) will apply the bonus damage and Mark of the Storm to targets hit."
       }
      ]
     },
@@ -5376,6 +5521,12 @@
      "spelleffects": "attack",
      "crit": "can",
      "crit_notes": [],
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "The second shot applies life steal and on-hit effects, triggers on-attack effects, and is affected by critical strike modifiers."
+      ]
+     },
      "items": [
       {
        "item": "Muramana",
@@ -5981,6 +6132,12 @@
      "spelleffects": "Proc",
      "crit": null,
      "crit_notes": [],
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "The bonus damage applies life steal."
+      ]
+     },
      "items": [
       {
        "item": "Runaan's Hurricane",
@@ -6074,8 +6231,55 @@
      "spelleffects": "",
      "crit": null,
      "crit_notes": [],
+     "items": [
+      {
+       "item": "Cryptbloom",
+       "note": "Cryptbloom nova will spawn at the user's realm and will only affect targets in said realm."
+      },
+      {
+       "item": "Iceborn Gauntlet",
+       "note": "Iceborn Gauntlet frost field will follow between realms, but it will be invisible. [bug]"
+      },
+      {
+       "item": "Redemption",
+       "note": "Redemption beam will only affect targets in the realm it was cast, but its SFX will be heard in all realms. [bug]"
+      }
+     ],
      "bugs": [
-      "During the cast time of Realm of Death, it is possible to pathfind outside the boundaries of the arena by issuing a movement command toward an area that becomes inaccessible due to terrain inside the Death Realm. [bug][https://youtu.be/LXQSroimFSw]|affectedEffects=Mordekaiser R|estimatedPatchOrigin="
+      "The Overgrowth's visuals of the Outer Turrets (Tier 1) will be invisible inside the Death Realm. [bug]",
+      "The faelights indicator will still be visible if the player's cursor is placed in their location. [bug]",
+      "The landing indicator will still be visible while in the Death Realm and within its range. [bug]",
+      "During the cast time of Realm of Death, it is possible to pathfind outside the boundaries of the arena by issuing a movement command toward an area that becomes inaccessible due to terrain once inside the Death Realm. [bug]",
+      "If either Mordekaiser or the target dies at the same time as the transition into the Death Realm, Realm of Death will not be dispelled and will instead continue until its full duration has ended. [bug]",
+      "After switching realms, targets previously revealed by effects such as Hawkshot or Ignite will no longer be revealed, but will still appear as though they are. [bug]",
+      "Camouflaged units will become visible if an enemy champion is within their detection range, even if the champion is in a different realm. [bug]",
+      "The Eye of the Herald can still be used in the Death Realm if its automatically consumed while inside. Heralds spawned this way will die at the end of Realm of Death. [bug]",
+      "Using Unsealed Spellbook to swap Teleport for another summoner spell while in the Death Realm will disable the new summoner spell until the user leaves the realm. [bug]",
+      "Using Unsealed Spellbook to obtain Teleport while in the Death Realm will enable the user to use it. [bug]",
+      "Monsters, with the exception of , will be visible for a brief moment after entering the Death Realm. [bug]",
+      "If a second Realm of Death is cast while one is already active, upon leaving, the spirits from the second Realm of Death will be invisible from the perspective of the players affected by the first Realm of Death. [bug]",
+      "The cleanse will occur even if the source of the crowd control enters the realm. [bug]",
+      "Clones and Prophet of an Elder God will not be killed at the end of Realm of Death. [bug] ;Stat Steal Notes",
+      "The champion's portrait will rarely stay even after Mordekaiser has lost hold of the enemy's stats. [bug] ;Champion Interactions",
+      "If Mordekaiser dies inside the Death Realm while his Darkness Rise is hitting any of these pets, Darkness Rise will continue affecting them until they die or it deactivates normally. [bug]",
+      "Nevermove, but nothing will happen. [bug]",
+      "Flawless Duet will be recast automatically when switching realms, and it will only affect enemies in the realm it was cast. <!-- ** Brushmaker brushes might be visible for a few seconds after switching realms. [bug][https://youtu.be/UIeh-LISo18]",
+      "However, if Pix is on one of her allies and they switch realms, it will follow them between realms but will visually stay in Lulu's realm. [bug]",
+      "If totem is in the ground, it will follow Locke between realms. [bug]",
+      "If the totem closes in a different realm than Locke, the totem will be visible in Locke's realm but it will only be pickable in the realm it closed. [bug]-->",
+      "However, the spell will keep affecting enemies in another realm if they were already affected by it before switching realms and they have not left the spell's area. [bug]",
+      "Apotheosis will only deal damage to enemies in the realm it was cast, but will still heal or shield allies in her realm at the end of the cast. [bug]",
+      "However, if her Clockwork Windup is on the ground, Command: Shockwave will still follow her between realms but its shockwave will be invisible. [bug]",
+      "Additionally, if Command: Shockwave is buffered while Command: Attack is still flying and she switches realms, will appear on top of Orianna, but the actual shockwave will occur at the location Command: Attack was supposed to land. [bug]",
+      "Decimating Smash will visually follow him, but the spell will only affect enemies in the realm it was cast. [bug]",
+      "pillars will be visible in all realms, but they will only affect enemies in the realm it was cast. [bug] <!-- ** Wingborne Storm will stay in the realm it was cast.",
+      "The storm's tracking VFX will stay in its target until the end of the spell. [bug]--> <!-- PFT: ** Fear Beyond Death 2 cannot be recast if the target is not in the same realm as him.",
+      "Eulogy of the Isles will not die with him if he dies inside of the Death Realm. Eulogy of the Isles will still go on cooldown and Yorick will be able to summon a second Maiden once the spell is available. [bug]",
+      "Elixir of Iron trail will follow between realms, but it will be invisible. [bug]",
+      "Iceborn Gauntlet frost field will follow between realms, but it will be invisible. [bug]",
+      "Redemption beam will only affect targets in the realm it was cast, but its SFX will be heard in all realms. [bug]",
+      "souls VFX will not follow between realms, but they will still be reaped succesfully. [bug]",
+      "glacial rays will follow between realms, but they will be invisible. [bug]"
      ]
     }
    ]
@@ -6576,6 +6780,12 @@
      "crit_notes": [
       "Takedown's damage is not affected by critical strike modifiers, but the basic attack can still critically strike and the bonus damage from the critical strike is converted to magic damage."
      ],
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "Takedown's damage will apply life steal."
+      ]
+     },
      "items": [
       {
        "item": "Spellblade",
@@ -6603,6 +6813,13 @@
      "spelleffects": "Special",
      "crit": "scales",
      "crit_notes": [],
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "Formless Blade can hit structures and applies life steal at 100% effectiveness to one target.",
+       "The target to which Nilah applies life steal to is unpredictable."
+      ]
+     },
      "items": [
       {
        "item": "Infinity Edge",
@@ -7334,7 +7551,8 @@
      "crit": null,
      "crit_notes": [],
      "bugs": [
-      "Sleep does not count for knocking the dash down. [bug]"
+      "Sleep does not count for knocking the dash down. [bug]",
+      "If the dash is knocked down by being immobilized, the visual effects will still play at the target location as if Rakan had reached it, despite the effects being cancelled. [bug]"
      ]
     },
     {
@@ -7785,7 +8003,13 @@
      "damagetype": "physical",
      "spelleffects": "Proc",
      "crit": "can",
-     "crit_notes": []
+     "crit_notes": [],
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "The bonus damage is affected by critical strike modifiers and applies life steal at 100% effectiveness."
+      ]
+     }
     },
     {
      "slot": "E",
@@ -7973,6 +8197,12 @@
        100.0
       ]
      },
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "Samira's basic attack against an immobilized target is empowered to have an uncancellable windup and fire 6 bolts over 0.5 seconds, each dealing 17% AD physical damage and applying life steal."
+      ]
+     },
      "items": [
       {
        "item": "Rapid Firecannon",
@@ -7992,6 +8222,12 @@
      "spelleffects": "special",
      "crit": "can",
      "crit_notes": [],
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "Flair can critically strike for (150% by critical strike chance) damage and will apply life steal at 100% effectiveness."
+      ]
+     },
      "bugs": [
       "Samira's next attack after using Flair will occasionally come out faster. [bug]"
      ]
@@ -8002,7 +8238,14 @@
      "damagetype": "Physical",
      "spelleffects": "aoedot",
      "crit": "can",
-     "crit_notes": []
+     "crit_notes": [],
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "This damage is affected by critical strike modifiers and applies life steal at 100% effectiveness.",
+       "Each shot can critically strike and apply life steal."
+      ]
+     }
     },
     {
      "slot": "CTRL+2",
@@ -8099,6 +8342,13 @@
      "spelleffects": "proc",
      "crit": null,
      "crit_notes": [],
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "This damage applies life steal at 100% effectiveness.",
+       "The damage applies life steal at 100% effectiveness."
+      ]
+     },
      "items": [
       {
        "item": "Runaan's Hurricane",
@@ -8163,6 +8413,13 @@
      "onhit": {
       "effectiveness": [
        100.0
+      ]
+     },
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "The damage dealt to enemy champions applies life steal at 100% effectiveness.",
+       "Enemies hit are dealt physical damage, which applies life steal and on-hit effects, and slowed for a short time."
       ]
      },
      "items": [
@@ -8267,7 +8524,13 @@
      "damagetype": "physical",
      "spelleffects": "Proc",
      "crit": null,
-     "crit_notes": []
+     "crit_notes": [],
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "The bonus physical damage from the Right Punch benefits from life steal."
+      ]
+     }
     },
     {
      "slot": "R",
@@ -8808,6 +9071,14 @@
        50.0
       ]
      },
+     "lifesteal": {
+      "effectiveness": 50.0,
+      "text": [
+       "Active: Smolder spits a fireball at the target enemy that deals physical damage, increased by (0 to 75% by critical strike chance); applies on-hit effects; applies life steal at 50% effectiveness; and triggers on-attack effects.",
+       "The explosion benefits from life steal at 50% effectiveness and applies on-hit effects.",
+       "The bolts benefit from life steal at 50% effectiveness and apply on-hit effects."
+      ]
+     },
      "bugs": [
       "The number of additional bolts launched based on Dragon Practice stacks is rounded up. [bug]"
      ]
@@ -9047,6 +9318,12 @@
       "Petricite Burst's damage cannot critically strike against secondary targets.",
       "Petricite Burst's damage incorrectly critically strikes for (175% by critical strike chance) damage rather than (200% by critical strike chance). [bug]"
      ],
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "Petricite Burst attacks benefit from life steal."
+      ]
+     },
      "items": [
       {
        "item": "Spellblade",
@@ -9980,6 +10257,12 @@
        50.0
       ]
      },
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "The bolts apply life steal."
+      ]
+     },
      "items": [
       {
        "item": "Spellblade",
@@ -10102,7 +10385,13 @@
      "damagetype": "physical",
      "spelleffects": "special",
      "crit": null,
-     "crit_notes": []
+     "crit_notes": [],
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "The bonus damage applies life steal."
+      ]
+     }
     }
    ]
   },
@@ -10555,6 +10844,12 @@
       "effectiveness": [
        100.0
       ]
+     },
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "Frenzied Maul applies life steal."
+      ]
      }
     },
     {
@@ -10599,6 +10894,12 @@
      "crit_notes": [
       "Thundering Smash's bonus damage cannot critically strike; the base damage of the attack can, however."
      ],
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "This damage applies life steal."
+      ]
+     },
      "items": [
       {
        "item": "Randuin's Omen",
@@ -10643,6 +10944,13 @@
        100.0
       ]
      },
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "This damage applies life steal.",
+       "Infinite Duress applies on-hit effects and life steal, as well as triggers on-attack effects, 3 times."
+      ]
+     },
      "items": [
       {
        "item": "Zhonya's Hourglass",
@@ -10680,6 +10988,13 @@
      "onhit": {
       "effectiveness": [
        100.0
+      ]
+     },
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "Active: Warwick lunges at the target enemy over and bites them, dealing magic damage, healing himself for a percentage of the post-mitigation damage dealt, applying on-hit effects and life steal, and triggering on-attack effects.",
+       "Jaws of the Beast applies on-hit effects and life steal."
       ]
      },
      "bugs": [
@@ -10899,6 +11214,13 @@
      "crit_notes": [
       "The bonus damage cannot critically strike."
      ],
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "The bonus damage benefits from life steal.",
+       "It applies life steal specifically."
+      ]
+     },
      "items": [
       {
        "item": "Guinsoo's Rageblade",
@@ -11083,6 +11405,12 @@
      "spelleffects": "basic",
      "crit": null,
      "crit_notes": [],
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "Both instances deal basic damage and thus natively apply life steal."
+      ]
+     },
      "items": [
       {
        "item": "Spellblade",
@@ -11208,6 +11536,13 @@
      "crit_notes": [
       "The on-hit will critically strike for 0% bonus damage when the triggering attack does, causing it to be reduced by Randuin's Omen but not be amped by I. [bug]"
      ],
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "Her basic attacks are also empowered to spread to each enemy near the target, dealing 30% AD physical damage.<br>Each spread attack applies life steal and on-hit effects, with on-hit damage reduced to 30% effectiveness, and will critically strike if the triggering attack does.",
+       "The spread attack will apply life steal and on-hit effects, and can critically strike."
+      ]
+     },
      "items": [
       {
        "item": "Randuin's Omen",
@@ -11268,6 +11603,12 @@
      "crit_notes": [
       "When dealt as a new instance, it can critically strike again (e.g Shadowflame), successivelly causing Vow of the First Lands to apply again on itself as an amp. [bug]"
      ],
+     "lifesteal": {
+      "effectiveness": 100.0,
+      "text": [
+       "The bonus damage applies life steal."
+      ]
+     },
      "items": [
       {
        "item": "Shadowflame",
@@ -11859,11 +12200,11 @@
        "note": "Applicable item actives: Hextech Rocketbelt, Locket of the Iron Solari, Profane Hydra, Randuin's Omen, Ravenous Hydra, Shurelya's Battlesong, Stridebreaker, Titanic Hydra, and Youmuu's Ghostblade."
       },
       {
-       "item": "Stridebreaker",
+       "item": "Profane Hydra",
        "note": "Applicable item actives: Hextech Rocketbelt, Locket of the Iron Solari, Profane Hydra, Randuin's Omen, Ravenous Hydra, Shurelya's Battlesong, Stridebreaker, Titanic Hydra, and Youmuu's Ghostblade."
       },
       {
-       "item": "Profane Hydra",
+       "item": "Stridebreaker",
        "note": "Applicable item actives: Hextech Rocketbelt, Locket of the Iron Solari, Profane Hydra, Randuin's Omen, Ravenous Hydra, Shurelya's Battlesong, Stridebreaker, Titanic Hydra, and Youmuu's Ghostblade."
       },
       {

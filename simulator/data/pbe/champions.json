@@ -245,7 +245,8 @@
        "per_second": false,
        "alt": false
       }
-     ]
+     ],
+     "lifesteal_eff": 1.0
     }
    ],
    "parse_quality": "good",
@@ -934,10 +935,12 @@
      ],
      "mode_overrides": [],
      "notes": [
+      "applies life steal at 100% (League wiki)",
       "hand override: can already critically strike (League wiki), so Jeweled Gauntlet and Bracelet add nothing; its shots apply on-hit effects at 30% (game files 16.24, spell value OnHitRatio; was 25%, OnHitDamageReduction, and data/onhit_effects.json still has the wiki's 25%)"
      ],
      "crits": true,
-     "onhit_eff": 0.3
+     "onhit_eff": 0.3,
+     "lifesteal_eff": 1.0
     },
     {
      "slot": "R",
@@ -986,10 +989,13 @@
      "mode_overrides": [],
      "notes": [
       "unsupported stat 9",
-      "hand override: about five bullets after a full charge; since 26.24 each bullet applies on-hit and on-attack effects at 30% (game files: AkshanR gained OnHitRatio 0.3), so the five bullets apply them five times (onhit_repeat 4 after the first)"
+      "applies life steal at 100% (League wiki)",
+      "hand override: about five bullets after a full charge; since 26.24 each bullet applies on-hit and on-attack effects at 30% (game files: AkshanR gained OnHitRatio 0.3), so the five bullets apply them five times (onhit_repeat 4 after the first); each bullet deals +2% per 1% of the target's missing Health (game files MaxIncrease 3: triple at 100% missing; League wiki)"
      ],
      "onhit_eff": 0.3,
-     "onhit_repeat": 4
+     "onhit_repeat": 4,
+     "lifesteal_eff": 1.0,
+     "missing_amp": 2
     }
    ],
    "passives": [
@@ -1574,7 +1580,8 @@
        "per_second": false,
        "alt": false
       }
-     ]
+     ],
+     "lifesteal_eff": 1.0
     }
    ],
    "parse_quality": "partial",
@@ -2815,6 +2822,7 @@
      "mode_overrides": [],
      "notes": [
       "cooldown unknown; assumed 8s",
+      "applies life steal at 100% (League wiki)",
       "hand override: Ranger's Focus: costs 4 Focus (4 attacks, ~4s) and lasts 6s: +60% attack speed and flurries of 5 arrows for 130% AD (rank 5), a buff rather than a hit; resets the attack timer"
      ],
      "attack_reset": true,
@@ -2824,7 +2832,8 @@
       "duration": 6,
       "as": 0.6,
       "attack_mult": 1.3
-     }
+     },
+     "lifesteal_eff": 1.0
     },
     {
      "slot": "W",
@@ -4010,11 +4019,13 @@
      ],
      "mode_overrides": [],
      "notes": [
+      "applies life steal at 100% (League wiki)",
       "hand override: Void Surge: four directions with their own 12s cooldowns (reduced only by 0.2 haste per 1% bonus attack speed, ~25 at ~125%), so about one dash per 2.4s; resets the attack timer and applies on-hit to the first target. Void Surge: Bel'Veth dashes, hitting enemies she passes through (tooltip; ability sweep 2026-11-30)"
      ],
      "attack_reset": true,
      "no_haste": true,
-     "applies_onhit": true
+     "applies_onhit": true,
+     "lifesteal_eff": 1.0
     },
     {
      "slot": "W",
@@ -4102,6 +4113,8 @@
      ],
      "mode_overrides": [],
      "notes": [
+      "applies life steal at 100% (League wiki)",
+      "hand override: Royal Maelstrom is a 1.5s channel of about 8 strikes; the max-per-strike number is the low-health variant; each strike deals 1% more per 1% of the target's missing Health; Royal Maelstrom: 60% damage reduction (ARAM value of DRPercent) during the 1.5 s channel (TotalDuration); its 40% life steal is left as it was; every strike goes to one enemy (the lowest-health one in its 500 radius), so the strikes land on one target, not on every enemy around her",
       "hand override: Royal Maelstrom is a 1.5s channel of about 8 strikes; the max-per-strike number is the low-health variant; each strike deals 1% more per 1% of the target's missing Health; Royal Maelstrom: 60% damage reduction (ARAM value of DRPercent) during the 1.5 s channel (TotalDuration); its 40% life steal is left as it was; every strike goes to one enemy (the lowest-health one in its 500 radius), so the strikes land on one target, not on every enemy around her"
      ],
      "lock": 1.5,
@@ -4110,7 +4123,8 @@
      "buff": {
       "duration": 1.5,
       "damage_reduction": 0.6
-     }
+     },
+     "lifesteal_eff": 1.0
     },
     {
      "slot": "R",
@@ -5046,6 +5060,7 @@
      ],
      "mode_overrides": [],
      "notes": [
+      "applies life steal at 100% (League wiki)",
       "hand override: Head Rush: reduces the target's armor and magic resistance by 10 to 20% for 5 seconds; its own damage is still mitigated by the unreduced resistances (League wiki; spell values ShredPercent, ShredDuration)"
      ],
      "attack_reset": true,
@@ -5053,7 +5068,8 @@
       "duration": 5.0,
       "armor_shred": 0.2,
       "mr_shred": 0.2
-     }
+     },
+     "lifesteal_eff": 1.0
     },
     {
      "slot": "W",
@@ -5540,7 +5556,8 @@
        "per_second": false,
        "alt": false
       }
-     ]
+     ],
+     "lifesteal_eff": 1.0
     }
    ],
    "parse_quality": "partial",
@@ -6534,7 +6551,8 @@
        "per_second": false,
        "alt": false
       }
-     ]
+     ],
+     "lifesteal_eff": 1.0
     }
    ],
    "parse_quality": "good",
@@ -8525,7 +8543,10 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "applies life steal at 100% (League wiki)"
+     ],
+     "lifesteal_eff": 1.0
     },
     {
      "slot": "W",
@@ -10071,10 +10092,12 @@
      ],
      "mode_overrides": [],
      "notes": [
+      "applies life steal at 100% (League wiki)",
       "hand override: resets the basic attack timer; when the empowered attack crits, Decisive Strike's bonus damage (which can't crit) is ~6.5% higher (known League bug, wiki, live 26.23)"
      ],
      "attack_reset": true,
-     "crit_partial": 0.065
+     "crit_partial": 0.065,
+     "lifesteal_eff": 1.0
     },
     {
      "slot": "W",
@@ -11441,9 +11464,11 @@
      "mode_overrides": [],
      "notes": [
       "Kiwi cooldown",
+      "applies life steal at 100% (League wiki)",
       "hand override: Devastating Charge deals min to max damage by distance, not both; Devastating Charge grows from min to 2x over 1200 units travelled; Hecarim charges in from about half that, so 1.5x the minimum"
      ],
-     "crits": true
+     "crits": true,
+     "lifesteal_eff": 1.0
     },
     {
      "slot": "R",
@@ -14573,7 +14598,8 @@
        "per_second": false,
        "alt": false
       }
-     ]
+     ],
+     "lifesteal_eff": 1.0
     }
    ],
    "parse_quality": "good",
@@ -16726,9 +16752,11 @@
      ],
      "mode_overrides": [],
      "notes": [
+      "applies life steal at 100% (League wiki)",
       "hand override: Starfire Spellblade's 35 + 20% AP + 10% bonus AD is a passive on every attack (passives.json), not part of the 6 s active; the active keeps the missing-Health hit"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "lifesteal_eff": 1.0
     },
     {
      "slot": "R",
@@ -20093,7 +20121,8 @@
        "per_second": false,
        "alt": false
       }
-     ]
+     ],
+     "lifesteal_eff": 1.0
     }
    ],
    "parse_quality": "partial",
@@ -22349,7 +22378,8 @@
        "per_second": false,
        "alt": false
       }
-     ]
+     ],
+     "lifesteal_eff": 1.0
     }
    ],
    "parse_quality": "partial",
@@ -24500,13 +24530,15 @@
      "mode_overrides": [],
      "notes": [
       "unsupported stat 9",
+      "applies life steal at 100% (League wiki)",
       "hand override: Formless Blade: on a hit, 60% attack speed for 4 s (game files BonusAttackSpeedCalc, BuffDuration)"
      ],
      "attack_buff_duration": true,
      "buff": {
       "duration": 4,
       "as": 0.6
-     }
+     },
+     "lifesteal_eff": 1.0
     },
     {
      "slot": "W",
@@ -29171,7 +29203,8 @@
        "per_second": false,
        "alt": false
       }
-     ]
+     ],
+     "lifesteal_eff": 1.0
     }
    ],
    "parse_quality": "good",
@@ -29750,9 +29783,11 @@
      ],
      "mode_overrides": [],
      "notes": [
+      "applies life steal at 100% (League wiki)",
       "hand override: Flair is one shot or one slash; the calc is listed twice"
      ],
-     "crits": true
+     "crits": true,
+     "lifesteal_eff": 1.0
     },
     {
      "slot": "W",
@@ -29868,11 +29903,13 @@
      ],
      "mode_overrides": [],
      "notes": [
+      "applies life steal at 100% (League wiki)",
       "hand override: Inferno Trigger: 2 seconds of shooting, no attacks; ten waves of shots; needs an S style rank, about once per 15 seconds of fighting"
      ],
      "lock": 2,
      "spinning": true,
-     "crits": true
+     "crits": true,
+     "lifesteal_eff": 1.0
     }
    ],
    "passives": [
@@ -30293,6 +30330,7 @@
      ],
      "mode_overrides": [],
      "notes": [
+      "applies life steal at 100% (League wiki)",
       "hand override: Piercing Darkness fires off the attack wind-up; no channel; no self-heal: Q heals allies, not Senna; each attack takes 1 s off its cooldown (CDReductionOnHit); the heal still counts for allies (ally_only)"
      ],
      "ally_heal": {
@@ -30302,7 +30340,8 @@
        "bonus_ad": 0.4
       }
      },
-     "attack_cdr": 1.0
+     "attack_cdr": 1.0,
+     "lifesteal_eff": 1.0
     },
     {
      "slot": "W",
@@ -30441,7 +30480,8 @@
        "per_second": false,
        "alt": false
       }
-     ]
+     ],
+     "lifesteal_eff": 1.0
     },
     {
      "trigger": "hit",
@@ -30464,7 +30504,8 @@
        "per_second": false,
        "alt": false
       }
-     ]
+     ],
+     "lifesteal_eff": 1.0
     }
    ],
    "parse_quality": "partial",
@@ -30990,7 +31031,8 @@
        "per_second": false,
        "alt": false
       }
-     ]
+     ],
+     "lifesteal_eff": 1.0
     }
    ],
    "parse_quality": "good",
@@ -32906,8 +32948,10 @@
      "notes": [
       "stack-based scaling ignored",
       "unsupported stat 9",
+      "applies life steal at 50% (League wiki)",
       "hand override: the execute threshold is a %HP threshold, not damage"
-     ]
+     ],
+     "lifesteal_eff": 0.5
     },
     {
      "slot": "W",
@@ -34136,7 +34180,8 @@
        "per_second": false,
        "alt": false
       }
-     ]
+     ],
+     "lifesteal_eff": 1.0
     }
    ],
    "parse_quality": "good",
@@ -37467,8 +37512,10 @@
      "mode_overrides": [],
      "notes": [
       "cooldown from the champion's ability list",
-      "cooldown unknown; assumed 8s"
-     ]
+      "cooldown unknown; assumed 8s",
+      "applies life steal at 100% (League wiki)"
+     ],
+     "lifesteal_eff": 1.0
     },
     {
      "slot": "E",
@@ -37961,9 +38008,11 @@
      ],
      "mode_overrides": [],
      "notes": [
+      "applies life steal at 100% (League wiki)",
       "hand override: resets the basic attack timer"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "lifesteal_eff": 1.0
     },
     {
      "slot": "W",
@@ -39945,8 +39994,11 @@
       }
      ],
      "mode_overrides": [],
-     "notes": [],
-     "attack_reset": true
+     "notes": [
+      "applies life steal at 100% (League wiki)"
+     ],
+     "attack_reset": true,
+     "lifesteal_eff": 1.0
     },
     {
      "slot": "W",
@@ -39999,7 +40051,10 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "applies life steal at 100% (League wiki)"
+     ],
+     "lifesteal_eff": 1.0
     },
     {
      "slot": "E",
@@ -40244,8 +40299,10 @@
      "mode_overrides": [],
      "notes": [
       "Kiwi cooldown",
+      "applies life steal at 100% (League wiki)",
       "hand override: Jaws of the Beast held down makes Warwick leap with his target; Jaws of the Beast heals for 75% of its post-mitigation damage at rank 5 (spell value LifestealPercent; League wiki)"
-     ]
+     ],
+     "lifesteal_eff": 1.0
     },
     {
      "slot": "W",
@@ -40349,7 +40406,10 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "applies life steal at 100% (League wiki)"
+     ],
+     "lifesteal_eff": 1.0
     }
    ],
    "passives": [
@@ -41390,7 +41450,8 @@
        "per_second": false,
        "alt": false
       }
-     ]
+     ],
+     "lifesteal_eff": 1.0
     }
    ],
    "parse_quality": "good",
@@ -42308,11 +42369,13 @@
      "mode_overrides": [],
      "notes": [
       "cooldown unknown; assumed 8s",
+      "applies life steal at 100% (League wiki)",
       "hand override: Q's passive is on-hit (the Yunara simulator models her fully)"
      ],
      "attack_reset": true,
      "attack_buff_duration": true,
-     "onhit_every": 1
+     "onhit_every": 1,
+     "lifesteal_eff": 1.0
     },
     {
      "slot": "W",

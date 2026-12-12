@@ -156,7 +156,8 @@
    "champion": "Akshan",
    "augment": 1058,
    "keys": [
-    "E"
+    "E",
+    "R"
    ],
    "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
    "confirmed": true,

@@ -1543,9 +1543,10 @@
     "DamagePerBulletWithCrit": 5
    },
    "lock": 1.5,
-   "why": "about five bullets after a full charge; since 26.24 each bullet applies on-hit and on-attack effects at 30% (game files: AkshanR gained OnHitRatio 0.3), so the five bullets apply them five times (onhit_repeat 4 after the first)",
+   "why": "about five bullets after a full charge; since 26.24 each bullet applies on-hit and on-attack effects at 30% (game files: AkshanR gained OnHitRatio 0.3), so the five bullets apply them five times (onhit_repeat 4 after the first); each bullet deals +2% per 1% of the target's missing Health (game files MaxIncrease 3: triple at 100% missing; League wiki)",
    "onhit_eff": 0.3,
-   "onhit_repeat": 4
+   "onhit_repeat": 4,
+   "missing_amp": 2
   },
   "Q": {
    "hit_mults": {

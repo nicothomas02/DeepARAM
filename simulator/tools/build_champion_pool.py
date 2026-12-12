@@ -70,6 +70,7 @@ CHAMP_BIN = CDRAGON + "/game/data/characters/{c}/{c}.bin.json"
 MAYHEM_MODIFIERS = os.path.join(HERE, "..", "..", "data", "wiki", "mayhem_modifiers.json")
 # The League wiki's ability data (data/wiki/ability_tags.py): its cast time per ability.
 WIKI_ABILITIES = os.path.join(HERE, "..", "..", "data", "wiki", "ability_tags.json")
+KIT_FACTS = os.path.join(HERE, "..", "..", "data", "wiki", "kit_facts.json")
 
 LEVEL = 18
 RANKS = {"Q": 5, "W": 5, "E": 5, "R": 3}
@@ -878,6 +879,19 @@ def wiki_cast_time(field):
     return float(m.group(1)) if m else None
 
 
+def wiki_lifesteal(a, kit, game_name):
+    """lifesteal_eff from the League wiki's kit text (data/wiki/kit_facts.json "lifesteal"): the ability's damage
+    applies life steal (Samira's Q and R, Warwick's Q, Smolder's Q at 50%). Matched by the ability's name, so the
+    other form of a two-form slot doesn't take it (Nidalee's Takedown applies it; her Javelin Toss, modeled, doesn't).
+    Hand overrides still win."""
+    name = game_name.split(" / ")[0].strip().lower()
+    for w in kit:
+        if w.get("slot") == a["slot"] and w.get("name", "").lower() == name and w.get("lifesteal"):
+            eff = w["lifesteal"]["effectiveness"] / 100
+            a["lifesteal_eff"] = round(eff, 3)
+            a["notes"].append(f"applies life steal at {eff:.0%} (League wiki)")
+
+
 def wiki_cast_fix(a, wiki_ability):
     """A cast time the game record leaves out: none in the record (and none read from it) but one on the wiki
     (Aatrox Q, Cassiopeia R, Pyke R, self-cast ultimates). Hand overrides still win. Archive check 2026-11-30 (1,244
@@ -1089,7 +1103,7 @@ def parse_geometry(spell, slot, area, attack_range):
     return g
 
 
-def parse_passives(bin_data, record, rules, strings, base, attack_range, notes, spell_objs=None):
+def parse_passives(bin_data, record, rules, strings, base, attack_range, notes, spell_objs=None, wiki_lifesteal=0.0):
     """The champion's passive damage (its tooltip's damage numbers, as for abilities) with
     when it lands, from data/passives.json."""
     path = record.get("mCharacterPassiveSpell")
@@ -1180,6 +1194,9 @@ def parse_passives(bin_data, record, rules, strings, base, attack_range, notes, 
             **({"slots": rule["slots"]} if rule.get("slots") else {}),
             **({"missing_amp": float(rule["missing_amp"])} if rule.get("missing_amp") else {}),
             **({"missing_max": float(rule["missing_max"])} if rule.get("missing_max") else {}),
+            # The innate's damage applies life steal (League wiki kit text, data/wiki/kit_facts.json); "lifesteal": false
+            # in passives.json when the wiki's sentence is about another part of the innate.
+            **({"lifesteal_eff": wiki_lifesteal} if wiki_lifesteal and rule.get("lifesteal", True) else {}),
             "hits": hits,
         })
     return out
@@ -1433,6 +1450,8 @@ def main():
         overrides = {k: v for k, v in json.load(f).items() if not k.startswith("_")}
     with open(WIKI_ABILITIES, encoding="utf-8") as f:
         wiki_abilities = json.load(f)
+    with open(KIT_FACTS, encoding="utf-8") as f:  # League wiki kit text, data/wiki/kit_facts.py
+        kit_facts = json.load(f)["champions"]
     with open(os.path.join(DATA, "kit_passives.json"), encoding="utf-8") as f:
         kit_passives = {k: v for k, v in json.load(f).items() if not k.startswith("_")}
     with open(args.passives, encoding="utf-8") as f:
@@ -1571,6 +1590,9 @@ def main():
                     a["notes"].append("refreshes " + a["resets"] + "'s cooldown (ability text)")
         for a in abilities:
             wiki_cast_fix(a, (wiki_abilities.get(c["id"]) or wiki_abilities.get(c["name"]) or {}).get(a["slot"]))
+        kit = (kit_facts.get(c["id"]) or kit_facts.get(c["name"]) or {}).get("abilities", [])
+        for a in abilities:
+            wiki_lifesteal(a, kit, (by_key.get(a["slot"]) or {}).get("name") or "")
         for slot, fix in overrides.get(c["id"], {}).items():
             if slot == "death":
                 continue
@@ -1594,7 +1616,9 @@ def main():
             if a["geometry"]["shape"] == "line" and not dash_only and missile_stops(text, dho):
                 a["geometry"]["missile_stops"] = True
 
-        passives = parse_passives(bin_data, record, passive_rules.get(c["id"]), strings, base, s["attackrange"], notes, spell_objs)
+        innate_ls = max([w["lifesteal"]["effectiveness"] / 100 for w in kit if w.get("slot") == "P" and w.get("lifesteal")] or [0.0])
+        passives = parse_passives(bin_data, record, passive_rules.get(c["id"]), strings, base, s["attackrange"], notes, spell_objs,
+                                  round(innate_ls, 3))
 
         bal = balance.get(norm(c["name"])) or balance.get(norm(c["id"]))
         if not bal:
