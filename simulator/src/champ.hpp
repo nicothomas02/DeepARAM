@@ -360,6 +360,12 @@ struct Passive {
     bool unseen = false;  // re-armed by becoming unseen (Kha'Zix Unseen Threat): stealth resets its cooldown
     double stackTick = 0;
     bool abilityDamage = false;
+    // within > 0: an attack procs it only on a target this close (Samira's blade: attacks within 200 units, League
+    // wiki); slots: the abilities whose hits proc it (empty: all); missingAmp: its damage grows by this much per 1% of
+    // the target's missing Health, up to missingMax missing (Samira's blade: +1% per 1%).
+    double within = 0;
+    std::string slots;
+    double missingAmp = 0, missingMax = 0;
     std::vector<Hit> hits;
     std::vector<Hit> aoeHits;   // > 0 hits: what the other enemies near the target take instead (Sylas' Petricite Burst)
 };
