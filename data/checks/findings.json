@@ -1,12 +1,12 @@
 {
- "patch": "16.23",
- "built": "2026-12-10",
+ "patch": "16.24",
+ "built": "2026-12-12",
  "checks": {
   "loops": 3,
   "gap": 48,
-  "sim": 24,
+  "sim": 21,
   "wasted": 0,
-  "kitchen": 27
+  "kitchen": 32
  },
  "traps": [
   {
@@ -25,23 +25,6 @@
    "practice": "It doesn't run away. The two bonuses don't keep feeding each other, so Jhin ends up with a modest bump to Attack Damage instead of infinite damage. Jhin also hasn't been seen getting Tickle Monster this patch."
   },
   {
-   "id": "sim-Akshan-berserkers",
-   "kind": "sim",
-   "title": "Berserker's Greaves on Akshan",
-   "champions": [
-    "Akshan"
-   ],
-   "augments": [],
-   "items": [
-    3006
-   ],
-   "theory": "The Simulator puts Berserker's Greaves in Akshan's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Akshan's builds with Berserker's Greaves win 4.9 points less often than their builds without it.",
-   "gap": -0.0487,
-   "share": 0.0792,
-   "status": "trap"
-  },
-  {
    "id": "sim-Corki-berserkers",
    "kind": "sim",
    "title": "Berserker's Greaves on Corki",
@@ -53,9 +36,9 @@
     3006
    ],
    "theory": "The Simulator puts Berserker's Greaves in Corki's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Corki's builds with Berserker's Greaves win 8.4 points less often than their builds without it.",
-   "gap": -0.0844,
-   "share": 0.0389,
+   "practice": "In real games, Corki's builds with Berserker's Greaves win 8.0 points less often than their builds without it.",
+   "gap": -0.0799,
+   "share": 0.0366,
    "status": "trap"
   },
   {
@@ -70,9 +53,9 @@
     3006
    ],
    "theory": "The Simulator puts Berserker's Greaves in Draven's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Draven's builds with Berserker's Greaves win 5.1 points less often than their builds without it.",
-   "gap": -0.0512,
-   "share": 0.0392,
+   "practice": "In real games, Draven's builds with Berserker's Greaves win 5.2 points less often than their builds without it.",
+   "gap": -0.0515,
+   "share": 0.0418,
    "status": "trap"
   },
   {
@@ -87,9 +70,9 @@
     3006
    ],
    "theory": "The Simulator puts Berserker's Greaves in Master Yi's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Master Yi's builds with Berserker's Greaves win 4.6 points less often than their builds without it.",
-   "gap": -0.0464,
-   "share": 0.0371,
+   "practice": "In real games, Master Yi's builds with Berserker's Greaves win 5.0 points less often than their builds without it.",
+   "gap": -0.0499,
+   "share": 0.0317,
    "status": "trap"
   },
   {
@@ -104,43 +87,9 @@
     3006
    ],
    "theory": "The Simulator puts Berserker's Greaves in Yunara's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Yunara's builds with Berserker's Greaves win 3.5 points less often than their builds without it.",
-   "gap": -0.0353,
-   "share": 0.1031,
-   "status": "trap"
-  },
-  {
-   "id": "sim-Seraphine-blackfire",
-   "kind": "sim",
-   "title": "Blackfire Torch on Seraphine",
-   "champions": [
-    "Seraphine"
-   ],
-   "augments": [],
-   "items": [
-    2503
-   ],
-   "theory": "The Simulator puts Blackfire Torch in Seraphine's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Seraphine's builds with Blackfire Torch win 3.8 points less often than their builds without it.",
-   "gap": -0.0382,
-   "share": 0.0512,
-   "status": "trap"
-  },
-  {
-   "id": "sim-Aphelios-botrk",
-   "kind": "sim",
-   "title": "Blade of The Ruined King on Aphelios",
-   "champions": [
-    "Aphelios"
-   ],
-   "augments": [],
-   "items": [
-    3153
-   ],
-   "theory": "The Simulator puts Blade of The Ruined King in Aphelios's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Aphelios's builds with Blade of The Ruined King win 3.5 points less often than their builds without it.",
-   "gap": -0.0354,
-   "share": 0.0859,
+   "practice": "In real games, Yunara's builds with Berserker's Greaves win 3.6 points less often than their builds without it.",
+   "gap": -0.0355,
+   "share": 0.0958,
    "status": "trap"
   },
   {
@@ -155,9 +104,9 @@
     3153
    ],
    "theory": "The Simulator puts Blade of The Ruined King in Caitlyn's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Caitlyn's builds with Blade of The Ruined King win 4.0 points less often than their builds without it.",
-   "gap": -0.0402,
-   "share": 0.06,
+   "practice": "In real games, Caitlyn's builds with Blade of The Ruined King win 3.9 points less often than their builds without it.",
+   "gap": -0.0387,
+   "share": 0.0519,
    "status": "trap"
   },
   {
@@ -172,9 +121,9 @@
     3153
    ],
    "theory": "The Simulator puts Blade of The Ruined King in Kayle's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Kayle's builds with Blade of The Ruined King win 5.9 points less often than their builds without it.",
-   "gap": -0.0588,
-   "share": 0.0616,
+   "practice": "In real games, Kayle's builds with Blade of The Ruined King win 4.7 points less often than their builds without it.",
+   "gap": -0.0473,
+   "share": 0.061,
    "status": "trap"
   },
   {
@@ -189,43 +138,111 @@
     3153
    ],
    "theory": "The Simulator puts Blade of The Ruined King in Sivir's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Sivir's builds with Blade of The Ruined King win 6.1 points less often than their builds without it.",
-   "gap": -0.0615,
-   "share": 0.1084,
+   "practice": "In real games, Sivir's builds with Blade of The Ruined King win 3.3 points less often than their builds without it.",
+   "gap": -0.0326,
+   "share": 0.1074,
    "status": "trap"
   },
   {
-   "id": "sim-XinZhao-botrk",
+   "id": "sim-Jayce-ionian",
    "kind": "sim",
-   "title": "Blade of The Ruined King on Xin Zhao",
+   "title": "Ionian Boots of Lucidity on Jayce",
    "champions": [
-    "XinZhao"
+    "Jayce"
    ],
    "augments": [],
    "items": [
-    3153
+    3158
    ],
-   "theory": "The Simulator puts Blade of The Ruined King in Xin Zhao's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Xin Zhao's builds with Blade of The Ruined King win 4.2 points less often than their builds without it.",
-   "gap": -0.0422,
-   "share": 0.0343,
+   "theory": "The Simulator puts Ionian Boots of Lucidity in Jayce's best build: in a fight it adds more than the items it beats.",
+   "practice": "In real games, Jayce's builds with Ionian Boots of Lucidity win 8.8 points less often than their builds without it.",
+   "gap": -0.0878,
+   "share": 0.0368,
    "status": "trap"
   },
   {
-   "id": "sim-Mel-liandrys",
+   "id": "sim-Amumu-rabadons",
    "kind": "sim",
-   "title": "Liandry's Torment on Mel",
+   "title": "Rabadon's Deathcap on Amumu",
    "champions": [
-    "Mel"
+    "Amumu"
    ],
    "augments": [],
    "items": [
-    6653
+    3089
    ],
-   "theory": "The Simulator puts Liandry's Torment in Mel's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Mel's builds with Liandry's Torment win 3.7 points less often than their builds without it.",
-   "gap": -0.0374,
-   "share": 0.1274,
+   "theory": "The Simulator puts Rabadon's Deathcap in Amumu's best build: in a fight it adds more than the items it beats.",
+   "practice": "In real games, Amumu's builds with Rabadon's Deathcap win 3.3 points less often than their builds without it.",
+   "gap": -0.0328,
+   "share": 0.0305,
+   "status": "trap"
+  },
+  {
+   "id": "sim-Milio-rabadons",
+   "kind": "sim",
+   "title": "Rabadon's Deathcap on Milio",
+   "champions": [
+    "Milio"
+   ],
+   "augments": [],
+   "items": [
+    3089
+   ],
+   "theory": "The Simulator puts Rabadon's Deathcap in Milio's best build: in a fight it adds more than the items it beats.",
+   "practice": "In real games, Milio's builds with Rabadon's Deathcap win 7.7 points less often than their builds without it.",
+   "gap": -0.0767,
+   "share": 0.0445,
+   "status": "trap"
+  },
+  {
+   "id": "sim-Amumu-shadowflame",
+   "kind": "sim",
+   "title": "Shadowflame on Amumu",
+   "champions": [
+    "Amumu"
+   ],
+   "augments": [],
+   "items": [
+    4645
+   ],
+   "theory": "The Simulator puts Shadowflame in Amumu's best build: in a fight it adds more than the items it beats.",
+   "practice": "In real games, Amumu's builds with Shadowflame win 3.3 points less often than their builds without it.",
+   "gap": -0.0328,
+   "share": 0.0305,
+   "status": "trap"
+  },
+  {
+   "id": "sim-Karma-shadowflame",
+   "kind": "sim",
+   "title": "Shadowflame on Karma",
+   "champions": [
+    "Karma"
+   ],
+   "augments": [],
+   "items": [
+    4645
+   ],
+   "theory": "The Simulator puts Shadowflame in Karma's best build: in a fight it adds more than the items it beats.",
+   "practice": "In real games, Karma's builds with Shadowflame win 8.2 points less often than their builds without it.",
+   "gap": -0.0817,
+   "share": 0.0941,
+   "status": "trap"
+  },
+  {
+   "id": "sim-Diana-sorcerers",
+   "kind": "sim",
+   "title": "Sorcerer's Shoes on Diana",
+   "champions": [
+    "Diana"
+   ],
+   "augments": [],
+   "items": [
+    3020
+   ],
+   "theory": "The Simulator puts Sorcerer's Shoes in Diana's best build: in a fight it adds more than the items it beats.",
+   "practice": "In real games, Diana's builds with Sorcerer's Shoes win 3.2 points less often than their builds without it.",
+   "gap": -0.0316,
+   "share": 0.0839,
    "status": "trap"
   },
   {
@@ -240,9 +257,26 @@
     3020
    ],
    "theory": "The Simulator puts Sorcerer's Shoes in Karma's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Karma's builds with Sorcerer's Shoes win 4.0 points less often than their builds without it.",
-   "gap": -0.04,
+   "practice": "In real games, Karma's builds with Sorcerer's Shoes win 5.6 points less often than their builds without it.",
+   "gap": -0.0561,
    "share": 0.0731,
+   "status": "trap"
+  },
+  {
+   "id": "sim-Kassadin-sorcerers",
+   "kind": "sim",
+   "title": "Sorcerer's Shoes on Kassadin",
+   "champions": [
+    "Kassadin"
+   ],
+   "augments": [],
+   "items": [
+    3020
+   ],
+   "theory": "The Simulator puts Sorcerer's Shoes in Kassadin's best build: in a fight it adds more than the items it beats.",
+   "practice": "In real games, Kassadin's builds with Sorcerer's Shoes win 6.9 points less often than their builds without it.",
+   "gap": -0.0692,
+   "share": 0.0681,
    "status": "trap"
   },
   {
@@ -257,9 +291,9 @@
     3020
    ],
    "theory": "The Simulator puts Sorcerer's Shoes in Lillia's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Lillia's builds with Sorcerer's Shoes win 3.8 points less often than their builds without it.",
-   "gap": -0.0384,
-   "share": 0.0409,
+   "practice": "In real games, Lillia's builds with Sorcerer's Shoes win 5.5 points less often than their builds without it.",
+   "gap": -0.0551,
+   "share": 0.032,
    "status": "trap"
   },
   {
@@ -274,9 +308,9 @@
     3020
    ],
    "theory": "The Simulator puts Sorcerer's Shoes in Milio's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Milio's builds with Sorcerer's Shoes win 9.0 points less often than their builds without it.",
-   "gap": -0.0899,
-   "share": 0.0478,
+   "practice": "In real games, Milio's builds with Sorcerer's Shoes win 7.7 points less often than their builds without it.",
+   "gap": -0.0767,
+   "share": 0.0445,
    "status": "trap"
   },
   {
@@ -291,43 +325,43 @@
     3020
    ],
    "theory": "The Simulator puts Sorcerer's Shoes in Taliyah's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Taliyah's builds with Sorcerer's Shoes win 7.2 points less often than their builds without it.",
-   "gap": -0.0716,
-   "share": 0.1299,
+   "practice": "In real games, Taliyah's builds with Sorcerer's Shoes win 5.5 points less often than their builds without it.",
+   "gap": -0.055,
+   "share": 0.1412,
    "status": "trap"
   },
   {
-   "id": "sim-Xerath-sorcerers",
+   "id": "sim-Velkoz-sorcerers",
    "kind": "sim",
-   "title": "Sorcerer's Shoes on Xerath",
+   "title": "Sorcerer's Shoes on Vel'Koz",
    "champions": [
-    "Xerath"
+    "Velkoz"
    ],
    "augments": [],
    "items": [
     3020
    ],
-   "theory": "The Simulator puts Sorcerer's Shoes in Xerath's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Xerath's builds with Sorcerer's Shoes win 3.3 points less often than their builds without it.",
-   "gap": -0.033,
-   "share": 0.1842,
+   "theory": "The Simulator puts Sorcerer's Shoes in Vel'Koz's best build: in a fight it adds more than the items it beats.",
+   "practice": "In real games, Vel'Koz's builds with Sorcerer's Shoes win 3.4 points less often than their builds without it.",
+   "gap": -0.0336,
+   "share": 0.118,
    "status": "trap"
   },
   {
-   "id": "sim-Fiddlesticks-void_staff",
+   "id": "sim-Amumu-void_staff",
    "kind": "sim",
-   "title": "Void Staff on Fiddlesticks",
+   "title": "Void Staff on Amumu",
    "champions": [
-    "Fiddlesticks"
+    "Amumu"
    ],
    "augments": [],
    "items": [
     3135
    ],
-   "theory": "The Simulator puts Void Staff in Fiddlesticks's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Fiddlesticks's builds with Void Staff win 4.0 points less often than their builds without it.",
-   "gap": -0.0399,
-   "share": 0.129,
+   "theory": "The Simulator puts Void Staff in Amumu's best build: in a fight it adds more than the items it beats.",
+   "practice": "In real games, Amumu's builds with Void Staff win 3.3 points less often than their builds without it.",
+   "gap": -0.0328,
+   "share": 0.0305,
    "status": "trap"
   },
   {
@@ -342,94 +376,9 @@
     3135
    ],
    "theory": "The Simulator puts Void Staff in Karma's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Karma's builds with Void Staff win 7.3 points less often than their builds without it.",
-   "gap": -0.0732,
-   "share": 0.064,
-   "status": "trap"
-  },
-  {
-   "id": "sim-Milio-void_staff",
-   "kind": "sim",
-   "title": "Void Staff on Milio",
-   "champions": [
-    "Milio"
-   ],
-   "augments": [],
-   "items": [
-    3135
-   ],
-   "theory": "The Simulator puts Void Staff in Milio's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Milio's builds with Void Staff win 9.0 points less often than their builds without it.",
-   "gap": -0.0899,
-   "share": 0.0478,
-   "status": "trap"
-  },
-  {
-   "id": "sim-Orianna-void_staff",
-   "kind": "sim",
-   "title": "Void Staff on Orianna",
-   "champions": [
-    "Orianna"
-   ],
-   "augments": [],
-   "items": [
-    3135
-   ],
-   "theory": "The Simulator puts Void Staff in Orianna's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Orianna's builds with Void Staff win 4.8 points less often than their builds without it.",
-   "gap": -0.0483,
-   "share": 0.2138,
-   "status": "trap"
-  },
-  {
-   "id": "sim-Xerath-void_staff",
-   "kind": "sim",
-   "title": "Void Staff on Xerath",
-   "champions": [
-    "Xerath"
-   ],
-   "augments": [],
-   "items": [
-    3135
-   ],
-   "theory": "The Simulator puts Void Staff in Xerath's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Xerath's builds with Void Staff win 3.3 points less often than their builds without it.",
-   "gap": -0.0334,
-   "share": 0.224,
-   "status": "trap"
-  },
-  {
-   "id": "sim-Ziggs-void_staff",
-   "kind": "sim",
-   "title": "Void Staff on Ziggs",
-   "champions": [
-    "Ziggs"
-   ],
-   "augments": [],
-   "items": [
-    3135
-   ],
-   "theory": "The Simulator puts Void Staff in Ziggs's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Ziggs's builds with Void Staff win 3.1 points less often than their builds without it.",
-   "gap": -0.0305,
-   "share": 0.1158,
-   "status": "trap"
-  },
-  {
-   "id": "sim-Xayah-yuntal",
-   "kind": "sim",
-   "title": "Yun Tal Wildarrows on Xayah",
-   "champions": [
-    "Xayah"
-   ],
-   "augments": [],
-   "items": [
-    3032
-   ],
-   "theory": "The Simulator puts Yun Tal Wildarrows in Xayah's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Xayah's builds with Yun Tal Wildarrows win 3.4 points less often than their builds without it.",
-   "gap": -0.0344,
-   "share": 0.0712,
+   "practice": "In real games, Karma's builds with Void Staff win 5.2 points less often than their builds without it.",
+   "gap": -0.0524,
+   "share": 0.0618,
    "status": "trap"
   }
  ],
@@ -444,7 +393,6 @@
     "Gangplank",
     "Jax",
     "Kaisa",
-    "Kalista",
     "Katarina",
     "KogMaw",
     "MissFortune",
@@ -511,16 +459,13 @@
     "Garen",
     "Graves",
     "Gwen",
-    "Ivern",
     "JarvanIV",
     "Jax",
     "Jayce",
     "Jhin",
     "Jinx",
     "Kaisa",
-    "Kalista",
     "Kennen",
-    "Kled",
     "KogMaw",
     "Lucian",
     "Lulu",
@@ -531,7 +476,6 @@
     "Neeko",
     "Nidalee",
     "Nocturne",
-    "Olaf",
     "Orianna",
     "RekSai",
     "Renata",
@@ -552,7 +496,6 @@
     "Urgot",
     "Varus",
     "Vi",
-    "XinZhao",
     "Yorick",
     "Zaahen"
    ],
@@ -606,11 +549,11 @@
    "augments": [
     3078,
     1103,
-    3079,
-    1098
+    1098,
+    3079
    ],
    "items": [],
-   "theory": "At least 93% of champions get The Boom and the Bass, Bread And Butter, Totentanz and With Haste, but Aurelion Sol has never been seen taking them, even though Aurelion Sol is picked often.",
+   "theory": "At least 90% of champions get The Boom and the Bass, Bread And Butter, With Haste and Totentanz, but Aurelion Sol has never been seen taking them, even though Aurelion Sol is picked often.",
    "test": "Play Aurelion Sol and watch your augment choices. If they never show up, Riot has left them out for Aurelion Sol. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
@@ -641,7 +584,7 @@
     2099
    ],
    "items": [],
-   "theory": "At least 91% of champions get Rite of Ascension, but Caitlyn has never been seen taking it, even though Caitlyn is picked often.",
+   "theory": "At least 90% of champions get Rite of Ascension, but Caitlyn has never been seen taking it, even though Caitlyn is picked often.",
    "test": "Play Caitlyn and watch your augment choices. If it never shows up, Riot has left it out for Caitlyn. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
@@ -656,7 +599,7 @@
     1211
    ],
    "items": [],
-   "theory": "At least 93% of champions get It's Killing Time, but Cho'Gath has never been seen taking it, even though Cho'Gath is picked often.",
+   "theory": "At least 92% of champions get It's Killing Time, but Cho'Gath has never been seen taking it, even though Cho'Gath is picked often.",
    "test": "Play Cho'Gath and watch your augment choices. If it never shows up, Riot has left it out for Cho'Gath. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
@@ -678,17 +621,16 @@
   {
    "id": "gap-DrMundo",
    "kind": "gap",
-   "title": "Dr. Mundo never gets It's Killing Time and 1 more",
+   "title": "Dr. Mundo never gets It's Killing Time",
    "champions": [
     "DrMundo"
    ],
    "augments": [
-    1211,
-    3118
+    1211
    ],
    "items": [],
-   "theory": "At least 90% of champions get It's Killing Time and Arcane Axiom, but Dr. Mundo has never been seen taking them, even though Dr. Mundo is picked often.",
-   "test": "Play Dr. Mundo and watch your augment choices. If they never show up, Riot has left them out for Dr. Mundo. If that doesn't look like it's on purpose, it's worth reporting.",
+   "theory": "At least 92% of champions get It's Killing Time, but Dr. Mundo has never been seen taking it, even though Dr. Mundo is picked often.",
+   "test": "Play Dr. Mundo and watch your augment choices. If it never shows up, Riot has left it out for Dr. Mundo. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
   {
@@ -702,12 +644,12 @@
     1388,
     1068,
     1415,
-    3004,
     2087,
+    3004,
     1996
    ],
    "items": [],
-   "theory": "At least 91% of champions get Infinite Recursion, Recursion, Twin Fire, Get Jinxed, Archmage and Upgrade Sheen, but Draven has never been seen taking them, even though Draven is picked often.",
+   "theory": "At least 91% of champions get Infinite Recursion, Recursion, Twin Fire, Archmage, Get Jinxed and Upgrade Sheen, but Draven has never been seen taking them, even though Draven is picked often.",
    "test": "Play Draven and watch your augment choices. If they never show up, Riot has left them out for Draven. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
@@ -722,7 +664,7 @@
     2005
    ],
    "items": [],
-   "theory": "At least 93% of champions get Triggered Inferno, but Fiora has never been seen taking it, even though Fiora is picked often.",
+   "theory": "At least 92% of champions get Triggered Inferno, but Fiora has never been seen taking it, even though Fiora is picked often.",
    "test": "Play Fiora and watch your augment choices. If it never shows up, Riot has left it out for Fiora. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
@@ -770,28 +712,27 @@
     1150
    ],
    "items": [],
-   "theory": "At least 93% of champions get Bread And Jam, but Gwen has never been seen taking it, even though Gwen is picked often.",
+   "theory": "At least 92% of champions get Bread And Jam, but Gwen has never been seen taking it, even though Gwen is picked often.",
    "test": "Play Gwen and watch your augment choices. If it never shows up, Riot has left it out for Gwen. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
   {
    "id": "gap-Jayce",
    "kind": "gap",
-   "title": "Jayce never gets Ultimate Awakening and 6 more",
+   "title": "Jayce never gets Ultimate Awakening and 5 more",
    "champions": [
     "Jayce"
    ],
    "augments": [
     1349,
-    1004,
     1028,
+    1004,
     1211,
     1058,
-    3116,
-    3118
+    3116
    ],
    "items": [],
-   "theory": "At least 90% of champions get Ultimate Awakening, Back To Basics, Erosion, It's Killing Time, Mystic Punch, Take'em Down Down Down and Arcane Axiom, but Jayce has never been seen taking them, even though Jayce is picked often.",
+   "theory": "At least 91% of champions get Ultimate Awakening, Erosion, Back To Basics, It's Killing Time, Mystic Punch and Take'em Down Down Down, but Jayce has never been seen taking them, even though Jayce is picked often.",
    "test": "Play Jayce and watch your augment choices. If they never show up, Riot has left them out for Jayce. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
@@ -847,16 +788,17 @@
   {
    "id": "gap-Katarina",
    "kind": "gap",
-   "title": "Katarina never gets With Haste",
+   "title": "Katarina never gets Surge Field and 1 more",
    "champions": [
     "Katarina"
    ],
    "augments": [
+    2134,
     1098
    ],
    "items": [],
-   "theory": "At least 93% of champions get With Haste, but Katarina has never been seen taking it, even though Katarina is picked often.",
-   "test": "Play Katarina and watch your augment choices. If it never shows up, Riot has left it out for Katarina. If that doesn't look like it's on purpose, it's worth reporting.",
+   "theory": "At least 93% of champions get Surge Field and With Haste, but Katarina has never been seen taking them, even though Katarina is picked often.",
+   "test": "Play Katarina and watch your augment choices. If they never show up, Riot has left them out for Katarina. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
   {
@@ -887,14 +829,14 @@
    ],
    "augments": [
     1028,
-    3079,
     1058,
+    3116,
     2107,
     2099,
-    3116
+    3079
    ],
    "items": [],
-   "theory": "At least 91% of champions get Erosion, Totentanz, Mystic Punch, Hellbent, Rite of Ascension and Take'em Down Down Down, but Lux has never been seen taking them, even though Lux is picked often.",
+   "theory": "At least 90% of champions get Erosion, Mystic Punch, Take'em Down Down Down, Hellbent, Rite of Ascension and Totentanz, but Lux has never been seen taking them, even though Lux is picked often.",
    "test": "Play Lux and watch your augment choices. If they never show up, Riot has left them out for Lux. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
@@ -909,7 +851,7 @@
     2005
    ],
    "items": [],
-   "theory": "At least 93% of champions get Triggered Inferno, but Malzahar has never been seen taking it, even though Malzahar is picked often.",
+   "theory": "At least 92% of champions get Triggered Inferno, but Malzahar has never been seen taking it, even though Malzahar is picked often.",
    "test": "Play Malzahar and watch your augment choices. If it never shows up, Riot has left it out for Malzahar. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
@@ -925,7 +867,7 @@
     2005
    ],
    "items": [],
-   "theory": "At least 93% of champions get Jeweled Gauntlet and Triggered Inferno, but Master Yi has never been seen taking them, even though Master Yi is picked often.",
+   "theory": "At least 92% of champions get Jeweled Gauntlet and Triggered Inferno, but Master Yi has never been seen taking them, even though Master Yi is picked often.",
    "test": "Play Master Yi and watch your augment choices. If they never show up, Riot has left them out for Master Yi. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
@@ -941,7 +883,7 @@
     2099
    ],
    "items": [],
-   "theory": "At least 91% of champions get Hellbent and Rite of Ascension, but Morgana has never been seen taking them, even though Morgana is picked often.",
+   "theory": "At least 90% of champions get Hellbent and Rite of Ascension, but Morgana has never been seen taking them, even though Morgana is picked often.",
    "test": "Play Morgana and watch your augment choices. If they never show up, Riot has left them out for Morgana. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
@@ -954,18 +896,18 @@
    ],
    "augments": [
     1058,
-    1996,
-    3116
+    3116,
+    1996
    ],
    "items": [],
-   "theory": "At least 91% of champions get Mystic Punch, Upgrade Sheen and Take'em Down Down Down, but Nautilus has never been seen taking them, even though Nautilus is picked often.",
+   "theory": "At least 91% of champions get Mystic Punch, Take'em Down Down Down and Upgrade Sheen, but Nautilus has never been seen taking them, even though Nautilus is picked often.",
    "test": "Play Nautilus and watch your augment choices. If they never show up, Riot has left them out for Nautilus. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
   {
    "id": "gap-Nidalee",
    "kind": "gap",
-   "title": "Nidalee never gets Ultimate Awakening and 4 more",
+   "title": "Nidalee never gets Ultimate Awakening and 3 more",
    "champions": [
     "Nidalee"
    ],
@@ -973,27 +915,11 @@
     1349,
     1004,
     3004,
-    1211,
-    3118
+    1211
    ],
    "items": [],
-   "theory": "At least 90% of champions get Ultimate Awakening, Back To Basics, Get Jinxed, It's Killing Time and Arcane Axiom, but Nidalee has never been seen taking them, even though Nidalee is picked often.",
+   "theory": "At least 92% of champions get Ultimate Awakening, Back To Basics, Get Jinxed and It's Killing Time, but Nidalee has never been seen taking them, even though Nidalee is picked often.",
    "test": "Play Nidalee and watch your augment choices. If they never show up, Riot has left them out for Nidalee. If that doesn't look like it's on purpose, it's worth reporting.",
-   "status": "to_test"
-  },
-  {
-   "id": "gap-Pantheon",
-   "kind": "gap",
-   "title": "Pantheon never gets Arcane Axiom",
-   "champions": [
-    "Pantheon"
-   ],
-   "augments": [
-    3118
-   ],
-   "items": [],
-   "theory": "At least 90% of champions get Arcane Axiom, but Pantheon has never been seen taking it, even though Pantheon is picked often.",
-   "test": "Play Pantheon and watch your augment choices. If it never shows up, Riot has left it out for Pantheon. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
   {
@@ -1014,18 +940,17 @@
   {
    "id": "gap-Ryze",
    "kind": "gap",
-   "title": "Ryze never gets Heavy Is The Crown and 3 more",
+   "title": "Ryze never gets Heavy Is The Crown and 2 more",
    "champions": [
     "Ryze"
    ],
    "augments": [
     3132,
     1011,
-    3078,
-    3118
+    3078
    ],
    "items": [],
-   "theory": "At least 90% of champions get Heavy Is The Crown, Can't Touch This, The Boom and the Bass and Arcane Axiom, but Ryze has never been seen taking them, even though Ryze is picked often.",
+   "theory": "At least 94% of champions get Heavy Is The Crown, Can't Touch This and The Boom and the Bass, but Ryze has never been seen taking them, even though Ryze is picked often.",
    "test": "Play Ryze and watch your augment choices. If they never show up, Riot has left them out for Ryze. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
@@ -1041,7 +966,7 @@
     2099
    ],
    "items": [],
-   "theory": "At least 91% of champions get Hellbent and Rite of Ascension, but Seraphine has never been seen taking them, even though Seraphine is picked often.",
+   "theory": "At least 90% of champions get Hellbent and Rite of Ascension, but Seraphine has never been seen taking them, even though Seraphine is picked often.",
    "test": "Play Seraphine and watch your augment choices. If they never show up, Riot has left them out for Seraphine. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
@@ -1063,17 +988,17 @@
   {
    "id": "gap-Sona",
    "kind": "gap",
-   "title": "Sona never gets Totentanz and 2 more",
+   "title": "Sona never gets Hellbent and 2 more",
    "champions": [
     "Sona"
    ],
    "augments": [
-    3079,
     2107,
-    2099
+    2099,
+    3079
    ],
    "items": [],
-   "theory": "At least 91% of champions get Totentanz, Hellbent and Rite of Ascension, but Sona has never been seen taking them, even though Sona is picked often.",
+   "theory": "At least 90% of champions get Hellbent, Rite of Ascension and Totentanz, but Sona has never been seen taking them, even though Sona is picked often.",
    "test": "Play Sona and watch your augment choices. If they never show up, Riot has left them out for Sona. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
@@ -1137,7 +1062,7 @@
     3079
    ],
    "items": [],
-   "theory": "At least 93% of champions get Bread and Cheese and Totentanz, but Teemo has never been seen taking them, even though Teemo is picked often.",
+   "theory": "At least 90% of champions get Bread and Cheese and Totentanz, but Teemo has never been seen taking them, even though Teemo is picked often.",
    "test": "Play Teemo and watch your augment choices. If they never show up, Riot has left them out for Teemo. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
@@ -1160,17 +1085,16 @@
   {
    "id": "gap-Tristana",
    "kind": "gap",
-   "title": "Tristana never gets Final Form and 2 more",
+   "title": "Tristana never gets Final Form and 1 more",
    "champions": [
     "Tristana"
    ],
    "augments": [
     1344,
-    1011,
-    3118
+    1011
    ],
    "items": [],
-   "theory": "At least 90% of champions get Final Form, Can't Touch This and Arcane Axiom, but Tristana has never been seen taking them, even though Tristana is picked often.",
+   "theory": "At least 96% of champions get Final Form and Can't Touch This, but Tristana has never been seen taking them, even though Tristana is picked often.",
    "test": "Play Tristana and watch your augment choices. If they never show up, Riot has left them out for Tristana. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
@@ -1185,25 +1109,24 @@
     1011
    ],
    "items": [],
-   "theory": "At least 97% of champions get Can't Touch This, but Tryndamere has never been seen taking it, even though Tryndamere is picked often.",
+   "theory": "At least 96% of champions get Can't Touch This, but Tryndamere has never been seen taking it, even though Tryndamere is picked often.",
    "test": "Play Tryndamere and watch your augment choices. If it never shows up, Riot has left it out for Tryndamere. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
   {
    "id": "gap-TwistedFate",
    "kind": "gap",
-   "title": "Twisted Fate never gets Final Form and 3 more",
+   "title": "Twisted Fate never gets Final Form and 2 more",
    "champions": [
     "TwistedFate"
    ],
    "augments": [
     1344,
     1011,
-    1151,
-    3118
+    1151
    ],
    "items": [],
-   "theory": "At least 90% of champions get Final Form, Can't Touch This, Bread and Cheese and Arcane Axiom, but Twisted Fate has never been seen taking them, even though Twisted Fate is picked often.",
+   "theory": "At least 95% of champions get Final Form, Can't Touch This and Bread and Cheese, but Twisted Fate has never been seen taking them, even though Twisted Fate is picked often.",
    "test": "Play Twisted Fate and watch your augment choices. If they never show up, Riot has left them out for Twisted Fate. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
@@ -1218,26 +1141,26 @@
     2005
    ],
    "items": [],
-   "theory": "At least 93% of champions get Triggered Inferno, but Twitch has never been seen taking it, even though Twitch is picked often.",
+   "theory": "At least 92% of champions get Triggered Inferno, but Twitch has never been seen taking it, even though Twitch is picked often.",
    "test": "Play Twitch and watch your augment choices. If it never shows up, Riot has left it out for Twitch. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
   {
    "id": "gap-Vayne",
    "kind": "gap",
-   "title": "Vayne never gets Back To Basics and 4 more",
+   "title": "Vayne never gets Twin Fire and 4 more",
    "champions": [
     "Vayne"
    ],
    "augments": [
-    1004,
     1415,
     1028,
+    1004,
     1098,
     1150
    ],
    "items": [],
-   "theory": "At least 93% of champions get Back To Basics, Twin Fire, Erosion, With Haste and Bread And Jam, but Vayne has never been seen taking them, even though Vayne is picked often.",
+   "theory": "At least 92% of champions get Twin Fire, Erosion, Back To Basics, With Haste and Bread And Jam, but Vayne has never been seen taking them, even though Vayne is picked often.",
    "test": "Play Vayne and watch your augment choices. If they never show up, Riot has left them out for Vayne. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
@@ -1252,7 +1175,7 @@
     3071
    ],
    "items": [],
-   "theory": "At least 98% of champions get Brass Blast, but Vel'Koz has never been seen taking it, even though Vel'Koz is picked often.",
+   "theory": "At least 97% of champions get Brass Blast, but Vel'Koz has never been seen taking it, even though Vel'Koz is picked often.",
    "test": "Play Vel'Koz and watch your augment choices. If it never shows up, Riot has left it out for Vel'Koz. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
@@ -1265,12 +1188,27 @@
    ],
    "augments": [
     3081,
-    1386,
-    1098
+    1098,
+    1386
    ],
    "items": [],
-   "theory": "At least 93% of champions get Weapon of Destiny, Spin Me Right Round and With Haste, but Viego has never been seen taking them, even though Viego is picked often.",
+   "theory": "At least 90% of champions get Weapon of Destiny, With Haste and Spin Me Right Round, but Viego has never been seen taking them, even though Viego is picked often.",
    "test": "Play Viego and watch your augment choices. If they never show up, Riot has left them out for Viego. If that doesn't look like it's on purpose, it's worth reporting.",
+   "status": "to_test"
+  },
+  {
+   "id": "gap-Viktor",
+   "kind": "gap",
+   "title": "Viktor never gets Spin Me Right Round",
+   "champions": [
+    "Viktor"
+   ],
+   "augments": [
+    1386
+   ],
+   "items": [],
+   "theory": "At least 90% of champions get Spin Me Right Round, but Viktor has never been seen taking it, even though Viktor is picked often.",
+   "test": "Play Viktor and watch your augment choices. If it never shows up, Riot has left it out for Viktor. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
   {
@@ -1301,19 +1239,20 @@
     2099
    ],
    "items": [],
-   "theory": "At least 91% of champions get The Boom and the Bass, Triggered Inferno and Rite of Ascension, but Xerath has never been seen taking them, even though Xerath is picked often.",
+   "theory": "At least 90% of champions get The Boom and the Bass, Triggered Inferno and Rite of Ascension, but Xerath has never been seen taking them, even though Xerath is picked often.",
    "test": "Play Xerath and watch your augment choices. If they never show up, Riot has left them out for Xerath. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
   {
    "id": "gap-Yasuo",
    "kind": "gap",
-   "title": "Yasuo never gets Recursion and 7 more",
+   "title": "Yasuo never gets Recursion and 8 more",
    "champions": [
     "Yasuo"
    ],
    "augments": [
     1068,
+    2134,
     1151,
     1415,
     1103,
@@ -1323,25 +1262,26 @@
     1996
    ],
    "items": [],
-   "theory": "At least 91% of champions get Recursion, Bread and Cheese, Twin Fire, Bread And Butter, With Haste, Archmage, Triggered Inferno and Upgrade Sheen, but Yasuo has never been seen taking them, even though Yasuo is picked often.",
+   "theory": "At least 91% of champions get Recursion, Surge Field, Bread and Cheese, Twin Fire, Bread And Butter, With Haste, Archmage, Triggered Inferno and Upgrade Sheen, but Yasuo has never been seen taking them, even though Yasuo is picked often.",
    "test": "Play Yasuo and watch your augment choices. If they never show up, Riot has left them out for Yasuo. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
   {
    "id": "gap-Yone",
    "kind": "gap",
-   "title": "Yone never gets Twin Fire and 3 more",
+   "title": "Yone never gets Surge Field and 4 more",
    "champions": [
     "Yone"
    ],
    "augments": [
+    2134,
     1415,
     1103,
     1098,
     1150
    ],
    "items": [],
-   "theory": "At least 93% of champions get Twin Fire, Bread And Butter, With Haste and Bread And Jam, but Yone has never been seen taking them, even though Yone is picked often.",
+   "theory": "At least 92% of champions get Surge Field, Twin Fire, Bread And Butter, With Haste and Bread And Jam, but Yone has never been seen taking them, even though Yone is picked often.",
    "test": "Play Yone and watch your augment choices. If they never show up, Riot has left them out for Yone. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
@@ -1355,8 +1295,8 @@
    "augments": [
     1068,
     1349,
-    1004,
     1415,
+    1004,
     1103,
     1098,
     2087,
@@ -1364,7 +1304,7 @@
     1996
    ],
    "items": [],
-   "theory": "At least 91% of champions get Recursion, Ultimate Awakening, Back To Basics, Twin Fire, Bread And Butter, With Haste, Archmage, Triggered Inferno and Upgrade Sheen, but Yunara has never been seen taking them, even though Yunara is picked often.",
+   "theory": "At least 91% of champions get Recursion, Ultimate Awakening, Twin Fire, Back To Basics, Bread And Butter, With Haste, Archmage, Triggered Inferno and Upgrade Sheen, but Yunara has never been seen taking them, even though Yunara is picked often.",
    "test": "Play Yunara and watch your augment choices. If they never show up, Riot has left them out for Yunara. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   }
@@ -1541,6 +1481,57 @@
    "why": "range"
   },
   {
+   "id": "pool-nilah-whip-blade-nurse-enchanting_butterflies",
+   "kind": "pool",
+   "title": "Joy Unending (Unhinged): Enchanting Butterflies on Nilah",
+   "champions": [
+    "Nilah"
+   ],
+   "augments": [
+    3163
+   ],
+   "items": [],
+   "theory": "The build leans on Enchanting Butterflies.",
+   "test": "Nilah has never been seen taking Enchanting Butterflies, so it may not be in their augment pool. Check whether it's ever offered on Nilah.",
+   "build": "nilah-whip-blade-nurse",
+   "augment": "Enchanting Butterflies",
+   "why": "unseen"
+  },
+  {
+   "id": "pool-nilah-whip-blade-nurse-spirit_bomb",
+   "kind": "pool",
+   "title": "Joy Unending (Unhinged): Spirit Bomb on Nilah",
+   "champions": [
+    "Nilah"
+   ],
+   "augments": [
+    2104
+   ],
+   "items": [],
+   "theory": "The build leans on Spirit Bomb.",
+   "test": "Nilah has never been seen taking Spirit Bomb, so it may not be in their augment pool. Check whether it's ever offered on Nilah.",
+   "build": "nilah-whip-blade-nurse",
+   "augment": "Spirit Bomb",
+   "why": "unseen"
+  },
+  {
+   "id": "pool-nilah-whip-blade-nurse-empowered_by_the_faithful",
+   "kind": "pool",
+   "title": "Joy Unending (Unhinged): Empowered By The Faithful on Nilah",
+   "champions": [
+    "Nilah"
+   ],
+   "augments": [
+    2004
+   ],
+   "items": [],
+   "theory": "The build leans on Empowered By The Faithful.",
+   "test": "Nilah has never been seen taking Empowered By The Faithful, so it may not be in their augment pool. Check whether it's ever offered on Nilah.",
+   "build": "nilah-whip-blade-nurse",
+   "augment": "Empowered By The Faithful",
+   "why": "unseen"
+  },
+  {
    "id": "pool-reksai-mole-artillery-skilled_sniper",
    "kind": "pool",
    "title": "Prey Seeker From Orbit: Skilled Sniper on Rek'Sai",
@@ -1674,6 +1665,40 @@
    "test": "Zeri has never been seen taking Twin Fire, so it may not be in their augment pool. Check whether it's ever offered on Zeri.",
    "build": "zeri-right-click-veigar",
    "augment": "Twin Fire",
+   "why": "unseen"
+  },
+  {
+   "id": "pool-elise-cocoon-of-steel-courage_of_the_colossus",
+   "kind": "pool",
+   "title": "Cocoon of Steel: Courage of the Colossus on Elise",
+   "champions": [
+    "Elise"
+   ],
+   "augments": [
+    1018
+   ],
+   "items": [],
+   "theory": "The build leans on Courage of the Colossus.",
+   "test": "Elise has never been seen taking Courage of the Colossus, so it may not be in their augment pool. Check whether it's ever offered on Elise.",
+   "build": "elise-cocoon-of-steel",
+   "augment": "Courage of the Colossus",
+   "why": "unseen"
+  },
+  {
+   "id": "pool-elise-cocoon-of-steel-impassable",
+   "kind": "pool",
+   "title": "Cocoon of Steel: Impassable on Elise",
+   "champions": [
+    "Elise"
+   ],
+   "augments": [
+    1149
+   ],
+   "items": [],
+   "theory": "The build leans on Impassable.",
+   "test": "Elise has never been seen taking Impassable, so it may not be in their augment pool. Check whether it's ever offered on Elise.",
+   "build": "elise-cocoon-of-steel",
+   "augment": "Impassable",
    "why": "unseen"
   },
   {
