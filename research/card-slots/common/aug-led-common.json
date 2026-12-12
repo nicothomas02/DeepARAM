@@ -1,0 +1,2346 @@
+{
+ "assassin:2503": {
+  "buyers": 61,
+  "led_share": 0.16,
+  "augs": [
+   [
+    "Infernal Conduit",
+    10,
+    3.0
+   ]
+  ]
+ },
+ "assassin:2517": {
+  "buyers": 47,
+  "led_share": 0.43,
+  "augs": [
+   [
+    "Swift and Safe",
+    8,
+    2.8
+   ],
+   [
+    "Escape Plan",
+    7,
+    3.0
+   ],
+   [
+    "Weapon of Destiny",
+    6,
+    5.7
+   ],
+   [
+    "Take'em Down Down Down",
+    5,
+    4.3
+   ]
+  ]
+ },
+ "assassin:3003": {
+  "buyers": 57,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "assassin:3004": {
+  "buyers": 77,
+  "led_share": 0.25,
+  "augs": [
+   [
+    "Overloaded",
+    13,
+    2.0
+   ],
+   [
+    "ADAPt",
+    6,
+    6.6
+   ]
+  ]
+ },
+ "assassin:3031": {
+  "buyers": 128,
+  "led_share": 0.59,
+  "augs": [
+   [
+    "Jeweled Gauntlet",
+    36,
+    3.2
+   ],
+   [
+    "Upgrade Infinity Edge",
+    35,
+    2.5
+   ],
+   [
+    "It's Critical",
+    10,
+    2.7
+   ],
+   [
+    "Tank It Or Leave It",
+    7,
+    2.7
+   ]
+  ]
+ },
+ "assassin:3036": {
+  "buyers": 63,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "assassin:3073": {
+  "buyers": 10,
+  "led": null
+ },
+ "assassin:3074": {
+  "buyers": 18,
+  "led_share": 0.44,
+  "augs": [
+   [
+    "Ultra Hydra",
+    8,
+    29.2
+   ]
+  ]
+ },
+ "assassin:3087": {
+  "buyers": 14,
+  "led": null
+ },
+ "assassin:3089": {
+  "buyers": 455,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "assassin:3102": {
+  "buyers": 34,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "assassin:3115": {
+  "buyers": 37,
+  "led_share": 0.65,
+  "augs": [
+   [
+    "Ethereal Weapon",
+    21,
+    3.5
+   ],
+   [
+    "Purist - Caster",
+    6,
+    6.3
+   ]
+  ]
+ },
+ "assassin:3118": {
+  "buyers": 64,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "assassin:3119": {
+  "buyers": 5,
+  "led": null
+ },
+ "assassin:3135": {
+  "buyers": 142,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "assassin:3137": {
+  "buyers": 14,
+  "led": null
+ },
+ "assassin:3142": {
+  "buyers": 45,
+  "led_share": 0.11,
+  "augs": [
+   [
+    "Wind Beneath Blade",
+    5,
+    3.4
+   ]
+  ]
+ },
+ "assassin:3156": {
+  "buyers": 15,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "assassin:3157": {
+  "buyers": 159,
+  "led_share": 0.35,
+  "augs": [
+   [
+    "Upgrade Zhonya's",
+    31,
+    3.2
+   ],
+   [
+    "Wooglet's Witchcap",
+    29,
+    3.6
+   ]
+  ]
+ },
+ "assassin:3161": {
+  "buyers": 13,
+  "led": null
+ },
+ "assassin:3165": {
+  "buyers": 33,
+  "led_share": 0.42,
+  "augs": [
+   [
+    "Magic Missile",
+    9,
+    2.6
+   ],
+   [
+    "Pursuit of Haste",
+    4,
+    5.5
+   ],
+   [
+    "Swift and Safe",
+    3,
+    5.3
+   ]
+  ]
+ },
+ "assassin:3508": {
+  "buyers": 21,
+  "led_share": 0.29,
+  "augs": [
+   [
+    "Upgrade Sheen",
+    6,
+    8.8
+   ]
+  ]
+ },
+ "assassin:4005": {
+  "buyers": 5,
+  "led": null
+ },
+ "assassin:4645": {
+  "buyers": 385,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "assassin:4646": {
+  "buyers": 225,
+  "led_share": 0.12,
+  "augs": [
+   [
+    "Upgrade Stormsurge",
+    26,
+    2.3
+   ]
+  ]
+ },
+ "assassin:6333": {
+  "buyers": 72,
+  "led_share": 0.08,
+  "augs": [
+   [
+    "Weapon of Destiny",
+    6,
+    3.5
+   ]
+  ]
+ },
+ "assassin:6653": {
+  "buyers": 84,
+  "led_share": 0.3,
+  "augs": [
+   [
+    "Infernal Conduit",
+    12,
+    3.0
+   ],
+   [
+    "Slap Around",
+    7,
+    2.6
+   ],
+   [
+    "Goredrink",
+    7,
+    3.8
+   ]
+  ]
+ },
+ "assassin:6655": {
+  "buyers": 223,
+  "led_share": 0.03,
+  "augs": [
+   [
+    "Zealot",
+    6,
+    2.9
+   ]
+  ]
+ },
+ "assassin:6694": {
+  "buyers": 134,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "assassin:6696": {
+  "buyers": 147,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "assassin:6698": {
+  "buyers": 85,
+  "led_share": 0.11,
+  "augs": [
+   [
+    "Ultra Hydra",
+    9,
+    9.8
+   ]
+  ]
+ },
+ "fighter:2501": {
+  "buyers": 243,
+  "led_share": 0.02,
+  "augs": [
+   [
+    "ADAPt",
+    6,
+    3.7
+   ]
+  ]
+ },
+ "fighter:2502": {
+  "buyers": 98,
+  "led_share": 0.53,
+  "augs": [
+   [
+    "Goliath",
+    15,
+    2.7
+   ],
+   [
+    "Steel Your Heart",
+    14,
+    2.1
+   ],
+   [
+    "Apex Inventor",
+    11,
+    5.2
+   ],
+   [
+    "Celestial Body",
+    9,
+    2.6
+   ]
+  ]
+ },
+ "fighter:2503": {
+  "buyers": 126,
+  "led_share": 0.05,
+  "augs": [
+   [
+    "Terrain'd",
+    6,
+    3.1
+   ]
+  ]
+ },
+ "fighter:2504": {
+  "buyers": 42,
+  "led_share": 0.1,
+  "augs": [
+   [
+    "Apex Inventor",
+    4,
+    4.0
+   ]
+  ]
+ },
+ "fighter:2510": {
+  "buyers": 224,
+  "led_share": 0.04,
+  "augs": [
+   [
+    "escAPADe",
+    8,
+    2.7
+   ]
+  ]
+ },
+ "fighter:2512": {
+  "buyers": 28,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "fighter:2517": {
+  "buyers": 256,
+  "led_share": 0.13,
+  "augs": [
+   [
+    "Weapon of Destiny",
+    14,
+    2.7
+   ],
+   [
+    "Escape Plan",
+    14,
+    2.1
+   ],
+   [
+    "BEES!!!",
+    10,
+    2.8
+   ]
+  ]
+ },
+ "fighter:3003": {
+  "buyers": 15,
+  "led_share": 0.53,
+  "augs": [
+   [
+    "Overflow",
+    8,
+    6.3
+   ],
+   [
+    "Juiced",
+    3,
+    6.9
+   ]
+  ]
+ },
+ "fighter:3004": {
+  "buyers": 171,
+  "led_share": 0.09,
+  "augs": [
+   [
+    "Overflow",
+    16,
+    2.0
+   ]
+  ]
+ },
+ "fighter:3031": {
+  "buyers": 419,
+  "led_share": 0.15,
+  "augs": [
+   [
+    "Jeweled Gauntlet",
+    54,
+    2.1
+   ],
+   [
+    "Critical Healing",
+    11,
+    2.2
+   ]
+  ]
+ },
+ "fighter:3032": {
+  "buyers": 49,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "fighter:3033": {
+  "buyers": 92,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "fighter:3036": {
+  "buyers": 130,
+  "led_share": 0.05,
+  "augs": [
+   [
+    "High Roller",
+    6,
+    3.6
+   ]
+  ]
+ },
+ "fighter:3046": {
+  "buyers": 70,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "fighter:3053": {
+  "buyers": 260,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "fighter:3065": {
+  "buyers": 361,
+  "led_share": 0.04,
+  "augs": [
+   [
+    "Rejuvenation",
+    15,
+    2.1
+   ]
+  ]
+ },
+ "fighter:3071": {
+  "buyers": 174,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "fighter:3072": {
+  "buyers": 72,
+  "led_share": 0.1,
+  "augs": [
+   [
+    "Firebrand",
+    7,
+    2.8
+   ]
+  ]
+ },
+ "fighter:3074": {
+  "buyers": 183,
+  "led_share": 0.5,
+  "augs": [
+   [
+    "Ultra Hydra",
+    48,
+    8.0
+   ],
+   [
+    "Upgrade Ravenous Hydra",
+    44,
+    7.2
+   ]
+  ]
+ },
+ "fighter:3075": {
+  "buyers": 195,
+  "led_share": 0.1,
+  "augs": [
+   [
+    "Armored Impact",
+    10,
+    5.7
+   ],
+   [
+    "Porcupine",
+    5,
+    3.5
+   ],
+   [
+    "Gash",
+    5,
+    3.8
+   ]
+  ]
+ },
+ "fighter:3078": {
+  "buyers": 300,
+  "led_share": 0.25,
+  "augs": [
+   [
+    "Upgrade Sheen",
+    54,
+    2.3
+   ],
+   [
+    "Dual Wield",
+    20,
+    2.2
+   ],
+   [
+    "Slow And Steady",
+    6,
+    3.2
+   ]
+  ]
+ },
+ "fighter:3083": {
+  "buyers": 122,
+  "led_share": 0.45,
+  "augs": [
+   [
+    "Tank Engine",
+    43,
+    2.1
+   ],
+   [
+    "Celestial Body",
+    15,
+    2.0
+   ]
+  ]
+ },
+ "fighter:3084": {
+  "buyers": 545,
+  "led_share": 0.28,
+  "augs": [
+   [
+    "Steel Your Heart",
+    127,
+    2.3
+   ],
+   [
+    "Icathia's Fall",
+    18,
+    2.1
+   ],
+   [
+    "Porcupine",
+    9,
+    2.6
+   ]
+  ]
+ },
+ "fighter:3100": {
+  "buyers": 41,
+  "led_share": 0.32,
+  "augs": [
+   [
+    "Ethereal Weapon",
+    11,
+    3.0
+   ],
+   [
+    "Donation",
+    3,
+    5.1
+   ]
+  ]
+ },
+ "fighter:3115": {
+  "buyers": 124,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "fighter:3124": {
+  "buyers": 51,
+  "led_share": 0.08,
+  "augs": [
+   [
+    "ADAPt",
+    4,
+    4.3
+   ]
+  ]
+ },
+ "fighter:3135": {
+  "buyers": 47,
+  "led_share": 0.17,
+  "augs": [
+   [
+    "Weapon of Destiny",
+    3,
+    4.8
+   ],
+   [
+    "Biggest Snowball Ever",
+    3,
+    5.1
+   ],
+   [
+    "Ultimate Recursion",
+    3,
+    5.2
+   ]
+  ]
+ },
+ "fighter:3142": {
+  "buyers": 28,
+  "led_share": 0.29,
+  "augs": [
+   [
+    "Nightstalking",
+    5,
+    3.6
+   ],
+   [
+    "Wind Beneath Blade",
+    3,
+    4.9
+   ]
+  ]
+ },
+ "fighter:3143": {
+  "buyers": 83,
+  "led_share": 0.29,
+  "augs": [
+   [
+    "Celestial Body",
+    12,
+    3.8
+   ],
+   [
+    "Symphony of War",
+    8,
+    3.2
+   ],
+   [
+    "Armored Impact",
+    5,
+    6.1
+   ]
+  ]
+ },
+ "fighter:3153": {
+  "buyers": 440,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "fighter:3156": {
+  "buyers": 61,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "fighter:3161": {
+  "buyers": 243,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "fighter:3302": {
+  "buyers": 23,
+  "led_share": 0.22,
+  "augs": [
+   [
+    "Dual Wield",
+    5,
+    3.9
+   ]
+  ]
+ },
+ "fighter:3508": {
+  "buyers": 70,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "fighter:3748": {
+  "buyers": 198,
+  "led_share": 0.47,
+  "augs": [
+   [
+    "Heavy Hitter",
+    50,
+    2.1
+   ],
+   [
+    "Ultra Hydra",
+    47,
+    9.8
+   ]
+  ]
+ },
+ "fighter:4005": {
+  "buyers": 38,
+  "led_share": 0.32,
+  "augs": [
+   [
+    "Terrain'd",
+    12,
+    2.0
+   ]
+  ]
+ },
+ "fighter:4633": {
+  "buyers": 195,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "fighter:6333": {
+  "buyers": 713,
+  "led_share": 0.09,
+  "augs": [
+   [
+    "Upgrade Death's Dance",
+    65,
+    2.4
+   ]
+  ]
+ },
+ "fighter:6631": {
+  "buyers": 115,
+  "led_share": 0.07,
+  "augs": [
+   [
+    "Slow And Steady",
+    8,
+    3.2
+   ]
+  ]
+ },
+ "fighter:6653": {
+  "buyers": 278,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "fighter:6664": {
+  "buyers": 51,
+  "led_share": 0.8,
+  "augs": [
+   [
+    "Icathia's Fall",
+    25,
+    16.9
+   ],
+   [
+    "Heavy Hitter",
+    14,
+    2.7
+   ],
+   [
+    "Upgrade Immolate",
+    12,
+    9.2
+   ],
+   [
+    "Pressure Cooker",
+    10,
+    8.0
+   ]
+  ]
+ },
+ "fighter:6665": {
+  "buyers": 109,
+  "led_share": 0.14,
+  "augs": [
+   [
+    "Upgrade Immolate",
+    5,
+    4.3
+   ],
+   [
+    "Lonely Warrior",
+    4,
+    5.2
+   ],
+   [
+    "Armored Impact",
+    4,
+    4.0
+   ],
+   [
+    "Snowblast",
+    3,
+    5.4
+   ]
+  ]
+ },
+ "fighter:6676": {
+  "buyers": 364,
+  "led_share": 0.17,
+  "augs": [
+   [
+    "Upgrade Collector",
+    63,
+    2.6
+   ]
+  ]
+ },
+ "fighter:6694": {
+  "buyers": 103,
+  "led_share": 0.23,
+  "augs": [
+   [
+    "Thread the Needle",
+    16,
+    2.3
+   ],
+   [
+    "Upgrade Hubris",
+    9,
+    3.1
+   ],
+   [
+    "Impassable",
+    3,
+    7.8
+   ]
+  ]
+ },
+ "fighter:6696": {
+  "buyers": 142,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "fighter:6697": {
+  "buyers": 437,
+  "led_share": 0.11,
+  "augs": [
+   [
+    "Upgrade Hubris",
+    49,
+    3.0
+   ]
+  ]
+ },
+ "fighter:6698": {
+  "buyers": 76,
+  "led_share": 0.64,
+  "augs": [
+   [
+    "Ultra Hydra",
+    46,
+    18.9
+   ],
+   [
+    "Holy Snowball",
+    4,
+    4.3
+   ]
+  ]
+ },
+ "fighter:6699": {
+  "buyers": 84,
+  "led_share": 0.2,
+  "augs": [
+   [
+    "Tooth Fairy",
+    11,
+    3.6
+   ],
+   [
+    "Nature is Healing",
+    5,
+    3.5
+   ],
+   [
+    "Double Tap",
+    3,
+    5.0
+   ]
+  ]
+ },
+ "fighter:8010": {
+  "buyers": 45,
+  "led_share": 0.09,
+  "augs": [
+   [
+    "Terrain'd",
+    4,
+    4.2
+   ]
+  ]
+ },
+ "mage:2502": {
+  "buyers": 18,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "mage:2503": {
+  "buyers": 699,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "mage:2510": {
+  "buyers": 35,
+  "led_share": 0.69,
+  "augs": [
+   [
+    "Ethereal Weapon",
+    22,
+    6.2
+   ],
+   [
+    "Purist - Caster",
+    5,
+    5.2
+   ],
+   [
+    "Fey Magic",
+    3,
+    4.8
+   ]
+  ]
+ },
+ "mage:2526": {
+  "buyers": 0,
+  "led": null
+ },
+ "mage:3003": {
+  "buyers": 461,
+  "led_share": 0.28,
+  "augs": [
+   [
+    "Overflow",
+    98,
+    2.1
+   ],
+   [
+    "Double Time",
+    19,
+    3.3
+   ],
+   [
+    "No Mana, No Problem",
+    16,
+    4.3
+   ]
+  ]
+ },
+ "mage:3031": {
+  "buyers": 28,
+  "led_share": 0.75,
+  "augs": [
+   [
+    "Jeweled Gauntlet",
+    16,
+    5.0
+   ],
+   [
+    "ADAPt",
+    12,
+    5.2
+   ],
+   [
+    "Vulnerability",
+    5,
+    9.8
+   ]
+  ]
+ },
+ "mage:3083": {
+  "buyers": 11,
+  "led": null
+ },
+ "mage:3089": {
+  "buyers": 1584,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "mage:3100": {
+  "buyers": 158,
+  "led_share": 0.51,
+  "augs": [
+   [
+    "Ethereal Weapon",
+    58,
+    5.4
+   ],
+   [
+    "Upgrade Sheen",
+    13,
+    3.3
+   ],
+   [
+    "Purist - Caster",
+    13,
+    2.4
+   ],
+   [
+    "The Boom and the Bass",
+    8,
+    2.9
+   ]
+  ]
+ },
+ "mage:3102": {
+  "buyers": 96,
+  "led_share": 0.15,
+  "augs": [
+   [
+    "Wooglet's Witchcap",
+    14,
+    2.3
+   ]
+  ]
+ },
+ "mage:3107": {
+  "buyers": 10,
+  "led": null
+ },
+ "mage:3116": {
+  "buyers": 468,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "mage:3118": {
+  "buyers": 520,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "mage:3119": {
+  "buyers": 29,
+  "led_share": 0.59,
+  "augs": [
+   [
+    "Overflow",
+    17,
+    2.0
+   ]
+  ]
+ },
+ "mage:3135": {
+  "buyers": 526,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "mage:3137": {
+  "buyers": 69,
+  "led_share": 0.06,
+  "augs": [
+   [
+    "The Boom and the Bass",
+    4,
+    7.2
+   ]
+  ]
+ },
+ "mage:3157": {
+  "buyers": 546,
+  "led_share": 0.52,
+  "augs": [
+   [
+    "Wooglet's Witchcap",
+    159,
+    4.1
+   ],
+   [
+    "Upgrade Zhonya's",
+    149,
+    3.5
+   ]
+  ]
+ },
+ "mage:3222": {
+  "buyers": 2,
+  "led": null
+ },
+ "mage:3430": {
+  "buyers": 71,
+  "led_share": 0.66,
+  "augs": [
+   [
+    "Jeweled Gauntlet",
+    28,
+    6.3
+   ],
+   [
+    "Twin Fire",
+    14,
+    4.7
+   ],
+   [
+    "Critical Healing",
+    7,
+    7.8
+   ],
+   [
+    "It's Critical",
+    3,
+    7.0
+   ]
+  ]
+ },
+ "mage:3504": {
+  "buyers": 26,
+  "led_share": 0.42,
+  "augs": [
+   [
+    "Mercy's Strike",
+    7,
+    2.6
+   ],
+   [
+    "Enchanting Butterflies",
+    5,
+    3.6
+   ]
+  ]
+ },
+ "mage:3508": {
+  "buyers": 3,
+  "led": null
+ },
+ "mage:4011": {
+  "buyers": 17,
+  "led_share": 0.65,
+  "augs": [
+   [
+    "Mercy's Strike",
+    8,
+    6.3
+   ],
+   [
+    "Ethereal Weapon",
+    5,
+    5.9
+   ]
+  ]
+ },
+ "mage:4628": {
+  "buyers": 115,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "mage:4633": {
+  "buyers": 191,
+  "led_share": 0.07,
+  "augs": [
+   [
+    "Soul Eater",
+    13,
+    2.1
+   ]
+  ]
+ },
+ "mage:4645": {
+  "buyers": 1159,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "mage:4646": {
+  "buyers": 450,
+  "led_share": 0.12,
+  "augs": [
+   [
+    "Upgrade Stormsurge",
+    48,
+    4.2
+   ],
+   [
+    "Weapon of Destiny",
+    13,
+    2.3
+   ]
+  ]
+ },
+ "mage:6333": {
+  "buyers": 0,
+  "led": null
+ },
+ "mage:6616": {
+  "buyers": 17,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "mage:6617": {
+  "buyers": 46,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "mage:6621": {
+  "buyers": 28,
+  "led_share": 0.43,
+  "augs": [
+   [
+    "All For You",
+    12,
+    2.4
+   ]
+  ]
+ },
+ "mage:6653": {
+  "buyers": 984,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "mage:6655": {
+  "buyers": 881,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "mage:6657": {
+  "buyers": 374,
+  "led_share": 0.02,
+  "augs": [
+   [
+    "No Mana, No Problem",
+    7,
+    3.8
+   ]
+  ]
+ },
+ "mage:6665": {
+  "buyers": 27,
+  "led_share": 0.19,
+  "augs": [
+   [
+    "Slap Around",
+    5,
+    3.8
+   ]
+  ]
+ },
+ "mage:8010": {
+  "buyers": 103,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "marksman:2503": {
+  "buyers": 101,
+  "led_share": 0.29,
+  "augs": [
+   [
+    "Skilled Sniper",
+    19,
+    2.3
+   ],
+   [
+    "Infernal Conduit",
+    11,
+    2.4
+   ]
+  ]
+ },
+ "marksman:2504": {
+  "buyers": 13,
+  "led": null
+ },
+ "marksman:2510": {
+  "buyers": 133,
+  "led_share": 0.34,
+  "augs": [
+   [
+    "Ethereal Weapon",
+    31,
+    2.1
+   ],
+   [
+    "Upgrade Sheen",
+    21,
+    2.1
+   ]
+  ]
+ },
+ "marksman:2512": {
+  "buyers": 102,
+  "led_share": 0.11,
+  "augs": [
+   [
+    "It's Killing Time",
+    7,
+    2.8
+   ],
+   [
+    "Big Shot",
+    4,
+    4.1
+   ]
+  ]
+ },
+ "marksman:2517": {
+  "buyers": 46,
+  "led_share": 0.35,
+  "augs": [
+   [
+    "Blunt Force",
+    10,
+    3.5
+   ],
+   [
+    "Weapon of Destiny",
+    4,
+    4.2
+   ],
+   [
+    "Big Shot",
+    4,
+    6.9
+   ]
+  ]
+ },
+ "marksman:2523": {
+  "buyers": 173,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "marksman:3003": {
+  "buyers": 44,
+  "led_share": 0.66,
+  "augs": [
+   [
+    "Marksmage",
+    9,
+    3.6
+   ],
+   [
+    "Witchful Thinking",
+    8,
+    3.9
+   ],
+   [
+    "Eureka",
+    6,
+    3.5
+   ],
+   [
+    "From Downtown",
+    6,
+    3.6
+   ]
+  ]
+ },
+ "marksman:3004": {
+  "buyers": 280,
+  "led_share": 0.06,
+  "augs": [
+   [
+    "Juiced",
+    17,
+    2.3
+   ]
+  ]
+ },
+ "marksman:3031": {
+  "buyers": 1699,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "marksman:3032": {
+  "buyers": 426,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "marksman:3033": {
+  "buyers": 331,
+  "led_share": 0.02,
+  "augs": [
+   [
+    "Flow of Spirit",
+    5,
+    4.0
+   ]
+  ]
+ },
+ "marksman:3036": {
+  "buyers": 679,
+  "led_share": 0.02,
+  "augs": [
+   [
+    "Hands off the Talent",
+    11,
+    2.3
+   ]
+  ]
+ },
+ "marksman:3046": {
+  "buyers": 117,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "marksman:3072": {
+  "buyers": 670,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "marksman:3078": {
+  "buyers": 131,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "marksman:3085": {
+  "buyers": 593,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "marksman:3087": {
+  "buyers": 171,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "marksman:3115": {
+  "buyers": 184,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "marksman:3118": {
+  "buyers": 119,
+  "led_share": 0.26,
+  "augs": [
+   [
+    "Eureka",
+    16,
+    2.1
+   ],
+   [
+    "Witchful Thinking",
+    14,
+    2.1
+   ],
+   [
+    "Glass Cannon",
+    3,
+    5.2
+   ]
+  ]
+ },
+ "marksman:3143": {
+  "buyers": 16,
+  "led_share": 0.25,
+  "augs": [
+   [
+    "Twice Thrice",
+    4,
+    4.7
+   ]
+  ]
+ },
+ "marksman:3146": {
+  "buyers": 30,
+  "led_share": 0.57,
+  "augs": [
+   [
+    "escAPADe",
+    10,
+    7.8
+   ],
+   [
+    "Marksmage",
+    7,
+    4.0
+   ]
+  ]
+ },
+ "marksman:3153": {
+  "buyers": 796,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "marksman:3161": {
+  "buyers": 110,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "marksman:3302": {
+  "buyers": 217,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "marksman:3508": {
+  "buyers": 256,
+  "led_share": 0.02,
+  "augs": [
+   [
+    "BONK!",
+    4,
+    4.3
+   ]
+  ]
+ },
+ "marksman:3814": {
+  "buyers": 41,
+  "led_share": 0.29,
+  "augs": [
+   [
+    "Upgrade Collector",
+    9,
+    2.7
+   ],
+   [
+    "With Haste",
+    3,
+    5.8
+   ]
+  ]
+ },
+ "marksman:4629": {
+  "buyers": 3,
+  "led": null
+ },
+ "marksman:4633": {
+  "buyers": 5,
+  "led": null
+ },
+ "marksman:4646": {
+  "buyers": 25,
+  "led_share": 0.6,
+  "augs": [
+   [
+    "Eureka",
+    5,
+    4.5
+   ],
+   [
+    "From Beginning To End",
+    5,
+    5.5
+   ],
+   [
+    "Infinite Recursion",
+    5,
+    6.4
+   ],
+   [
+    "Bread And Jam",
+    3,
+    6.3
+   ]
+  ]
+ },
+ "marksman:6333": {
+  "buyers": 52,
+  "led_share": 0.69,
+  "augs": [
+   [
+    "Draw Your Sword",
+    34,
+    4.4
+   ],
+   [
+    "escAPADe",
+    7,
+    3.1
+   ]
+  ]
+ },
+ "marksman:6653": {
+  "buyers": 161,
+  "led_share": 0.13,
+  "augs": [
+   [
+    "Skilled Sniper",
+    21,
+    2.2
+   ]
+  ]
+ },
+ "marksman:6655": {
+  "buyers": 77,
+  "led_share": 0.22,
+  "augs": [
+   [
+    "Phenomenal Evil",
+    9,
+    2.8
+   ],
+   [
+    "Apex Inventor",
+    5,
+    4.9
+   ],
+   [
+    "Big Brain",
+    4,
+    5.3
+   ]
+  ]
+ },
+ "marksman:6672": {
+  "buyers": 326,
+  "led_share": 0.11,
+  "augs": [
+   [
+    "Twice Thrice",
+    35,
+    2.0
+   ]
+  ]
+ },
+ "marksman:6675": {
+  "buyers": 236,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "marksman:6696": {
+  "buyers": 117,
+  "led_share": 0.48,
+  "augs": [
+   [
+    "Jeweled Gauntlet",
+    25,
+    2.5
+   ],
+   [
+    "Ultimate Revolution",
+    9,
+    4.0
+   ],
+   [
+    "It's Killing Time",
+    9,
+    3.1
+   ],
+   [
+    "Jeweled Bracelet",
+    8,
+    5.7
+   ]
+  ]
+ },
+ "marksman:6697": {
+  "buyers": 201,
+  "led_share": 0.21,
+  "augs": [
+   [
+    "Upgrade Hubris",
+    26,
+    4.9
+   ],
+   [
+    "Ultimate Revolution",
+    10,
+    2.5
+   ],
+   [
+    "Jeweled Bracelet",
+    8,
+    3.2
+   ]
+  ]
+ },
+ "marksman:6699": {
+  "buyers": 33,
+  "led_share": 0.18,
+  "augs": [
+   [
+    "ReEnergize",
+    3,
+    12.1
+   ],
+   [
+    "Pursuit of Haste",
+    3,
+    6.6
+   ]
+  ]
+ },
+ "marksman:8010": {
+  "buyers": 16,
+  "led_share": 0.31,
+  "augs": [
+   [
+    "Phenomenal Evil",
+    5,
+    4.9
+   ]
+  ]
+ },
+ "support:2065": {
+  "buyers": 28,
+  "led_share": 0.11,
+  "augs": [
+   [
+    "Nature is Healing",
+    3,
+    4.9
+   ]
+  ]
+ },
+ "support:2501": {
+  "buyers": 7,
+  "led": null
+ },
+ "support:2503": {
+  "buyers": 128,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "support:2517": {
+  "buyers": 2,
+  "led": null
+ },
+ "support:2526": {
+  "buyers": 0,
+  "led": null
+ },
+ "support:3003": {
+  "buyers": 121,
+  "led_share": 0.33,
+  "augs": [
+   [
+    "Overflow",
+    17,
+    3.6
+   ],
+   [
+    "Mind to Matter",
+    13,
+    2.2
+   ],
+   [
+    "With Haste",
+    12,
+    2.2
+   ],
+   [
+    "Tank Engine",
+    4,
+    5.0
+   ]
+  ]
+ },
+ "support:3050": {
+  "buyers": 9,
+  "led": null
+ },
+ "support:3065": {
+  "buyers": 40,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "support:3089": {
+  "buyers": 187,
+  "led_share": 0.12,
+  "augs": [
+   [
+    "Wooglet's Witchcap",
+    22,
+    3.2
+   ]
+  ]
+ },
+ "support:3100": {
+  "buyers": 29,
+  "led_share": 0.38,
+  "augs": [
+   [
+    "Ethereal Weapon",
+    11,
+    4.7
+   ]
+  ]
+ },
+ "support:3107": {
+  "buyers": 153,
+  "led_share": 0.16,
+  "augs": [
+   [
+    "Empyrean Promise",
+    14,
+    2.1
+   ],
+   [
+    "Upgrade Mikael's Blessing",
+    11,
+    2.3
+   ]
+  ]
+ },
+ "support:3109": {
+  "buyers": 49,
+  "led_share": 0.06,
+  "augs": [
+   [
+    "Ravenous Bind",
+    3,
+    4.7
+   ]
+  ]
+ },
+ "support:3110": {
+  "buyers": 14,
+  "led": null
+ },
+ "support:3115": {
+  "buyers": 31,
+  "led_share": 0.58,
+  "augs": [
+   [
+    "Ethereal Weapon",
+    10,
+    3.6
+   ],
+   [
+    "Marksmage",
+    7,
+    2.8
+   ],
+   [
+    "Purist - Caster",
+    4,
+    8.3
+   ]
+  ]
+ },
+ "support:3119": {
+  "buyers": 94,
+  "led_share": 0.06,
+  "augs": [
+   [
+    "Mind to Matter",
+    6,
+    3.0
+   ]
+  ]
+ },
+ "support:3137": {
+  "buyers": 22,
+  "led_share": 0.41,
+  "augs": [
+   [
+    "Cruelty",
+    6,
+    3.5
+   ],
+   [
+    "Executioner",
+    4,
+    6.2
+   ]
+  ]
+ },
+ "support:3143": {
+  "buyers": 15,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "support:3156": {
+  "buyers": 6,
+  "led": null
+ },
+ "support:3222": {
+  "buyers": 40,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "support:3504": {
+  "buyers": 259,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "support:4005": {
+  "buyers": 137,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "support:4011": {
+  "buyers": 136,
+  "led_share": 0.31,
+  "augs": [
+   [
+    "Upgrade Sword of Blossoming Dawn",
+    25,
+    4.9
+   ],
+   [
+    "Ethereal Weapon",
+    19,
+    2.9
+   ]
+  ]
+ },
+ "support:4401": {
+  "buyers": 14,
+  "led": null
+ },
+ "support:4628": {
+  "buyers": 17,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "support:4629": {
+  "buyers": 26,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "support:6333": {
+  "buyers": 12,
+  "led": null
+ },
+ "support:6616": {
+  "buyers": 155,
+  "led_share": 0.08,
+  "augs": [
+   [
+    "Enchanting Butterflies",
+    12,
+    2.3
+   ]
+  ]
+ },
+ "support:6617": {
+  "buyers": 518,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "support:6620": {
+  "buyers": 156,
+  "led_share": 0.15,
+  "augs": [
+   [
+    "Spiritual Purification",
+    13,
+    2.7
+   ],
+   [
+    "Holy Fire",
+    11,
+    2.3
+   ]
+  ]
+ },
+ "support:6621": {
+  "buyers": 224,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "support:6653": {
+  "buyers": 163,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "support:6657": {
+  "buyers": 22,
+  "led_share": 0.36,
+  "augs": [
+   [
+    "Overflow",
+    5,
+    5.0
+   ],
+   [
+    "Mind to Matter",
+    4,
+    5.9
+   ]
+  ]
+ },
+ "support:6665": {
+  "buyers": 49,
+  "led_share": 0.18,
+  "augs": [
+   [
+    "Protein Shake",
+    9,
+    2.7
+   ]
+  ]
+ },
+ "support:6698": {
+  "buyers": 14,
+  "led": null
+ },
+ "support:8010": {
+  "buyers": 13,
+  "led": null
+ },
+ "tank:2501": {
+  "buyers": 82,
+  "led_share": 0.05,
+  "augs": [
+   [
+    "ADAPt",
+    4,
+    11.5
+   ]
+  ]
+ },
+ "tank:2502": {
+  "buyers": 559,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "tank:2503": {
+  "buyers": 22,
+  "led_share": 0.27,
+  "augs": [
+   [
+    "Infernal Conduit",
+    5,
+    3.6
+   ],
+   [
+    "Upgrade Zhonya's",
+    3,
+    7.2
+   ]
+  ]
+ },
+ "tank:2504": {
+  "buyers": 254,
+  "led_share": 0.03,
+  "augs": [
+   [
+    "Quickstep",
+    7,
+    2.8
+   ]
+  ]
+ },
+ "tank:3003": {
+  "buyers": 12,
+  "led": null
+ },
+ "tank:3065": {
+  "buyers": 296,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "tank:3068": {
+  "buyers": 185,
+  "led_share": 0.55,
+  "augs": [
+   [
+    "Upgrade Immolate",
+    57,
+    3.8
+   ],
+   [
+    "Icathia's Fall",
+    57,
+    5.6
+   ]
+  ]
+ },
+ "tank:3075": {
+  "buyers": 561,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "tank:3083": {
+  "buyers": 512,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "tank:3084": {
+  "buyers": 1136,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "tank:3089": {
+  "buyers": 173,
+  "led_share": 0.39,
+  "augs": [
+   [
+    "Wooglet's Witchcap",
+    20,
+    3.1
+   ],
+   [
+    "Jeweled Gauntlet",
+    17,
+    2.3
+   ],
+   [
+    "Tooth Fairy",
+    15,
+    2.3
+   ],
+   [
+    "Upgrade Stormsurge",
+    10,
+    2.3
+   ]
+  ]
+ },
+ "tank:3100": {
+  "buyers": 8,
+  "led": null
+ },
+ "tank:3109": {
+  "buyers": 27,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "tank:3110": {
+  "buyers": 103,
+  "led_share": 0.27,
+  "augs": [
+   [
+    "Armored Impact",
+    14,
+    3.4
+   ],
+   [
+    "Mind to Matter",
+    12,
+    3.7
+   ],
+   [
+    "Sap Magic",
+    5,
+    4.0
+   ]
+  ]
+ },
+ "tank:3115": {
+  "buyers": 14,
+  "led": null
+ },
+ "tank:3119": {
+  "buyers": 299,
+  "led_share": 0.14,
+  "augs": [
+   [
+    "Mind to Matter",
+    27,
+    2.5
+   ],
+   [
+    "Overflow",
+    16,
+    2.1
+   ]
+  ]
+ },
+ "tank:3143": {
+  "buyers": 213,
+  "led_share": 0.15,
+  "augs": [
+   [
+    "Armored Impact",
+    20,
+    2.3
+   ],
+   [
+    "Shrink Ray",
+    7,
+    3.0
+   ],
+   [
+    "Get Jinxed",
+    6,
+    3.2
+   ]
+  ]
+ },
+ "tank:3157": {
+  "buyers": 59,
+  "led_share": 0.68,
+  "augs": [
+   [
+    "Wooglet's Witchcap",
+    18,
+    8.6
+   ],
+   [
+    "Upgrade Zhonya's",
+    18,
+    10.1
+   ],
+   [
+    "Big Brain",
+    6,
+    3.3
+   ],
+   [
+    "Transmute: Chaos",
+    4,
+    4.6
+   ]
+  ]
+ },
+ "tank:3748": {
+  "buyers": 76,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "tank:4005": {
+  "buyers": 17,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "tank:4401": {
+  "buyers": 98,
+  "led_share": 0.04,
+  "augs": [
+   [
+    "Vulnerability",
+    4,
+    4.6
+   ]
+  ]
+ },
+ "tank:4633": {
+  "buyers": 114,
+  "led_share": 0.06,
+  "augs": [
+   [
+    "HEAVY",
+    7,
+    3.2
+   ]
+  ]
+ },
+ "tank:4645": {
+  "buyers": 145,
+  "led_share": 0.23,
+  "augs": [
+   [
+    "Tooth Fairy",
+    13,
+    2.2
+   ],
+   [
+    "Upgrade Stormsurge",
+    12,
+    3.0
+   ],
+   [
+    "Thread the Needle",
+    9,
+    2.4
+   ]
+  ]
+ },
+ "tank:6653": {
+  "buyers": 133,
+  "led_share": 0.0,
+  "augs": []
+ },
+ "tank:6655": {
+  "buyers": 84,
+  "led_share": 0.25,
+  "augs": [
+   [
+    "Jeweled Gauntlet",
+    13,
+    2.9
+   ],
+   [
+    "Purist - Caster",
+    5,
+    3.6
+   ],
+   [
+    "Self Destruct",
+    4,
+    3.8
+   ]
+  ]
+ },
+ "tank:6664": {
+  "buyers": 303,
+  "led_share": 0.34,
+  "augs": [
+   [
+    "Upgrade Immolate",
+    59,
+    2.2
+   ],
+   [
+    "Icathia's Fall",
+    56,
+    3.9
+   ]
+  ]
+ },
+ "tank:6665": {
+  "buyers": 248,
+  "led_share": 0.1,
+  "augs": [
+   [
+    "Ultimate Revolution",
+    16,
+    2.5
+   ],
+   [
+    "Infernal Soul",
+    6,
+    3.5
+   ],
+   [
+    "Spin Me Right Round",
+    4,
+    3.9
+   ]
+  ]
+ },
+ "tank:8010": {
+  "buyers": 14,
+  "led": null
+ },
+ "tank:8020": {
+  "buyers": 44,
+  "led_share": 0.09,
+  "augs": [
+   [
+    "Ultimate Awakening",
+    4,
+    4.3
+   ]
+  ]
+ }
+}
