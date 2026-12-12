@@ -159,6 +159,3 @@ export function augmentItemList(id: number): AugmentItemList | null {
   return augmentItemLists().find((l) => l.id === id) ?? null;
 }
 
-export function augmentItemsPatch(): string | null {
-  return readRepoJson<Raw>("data/estimates/augment_items.json")?.patch ?? null;
-}

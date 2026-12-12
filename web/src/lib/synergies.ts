@@ -108,53 +108,6 @@ function itemRow(r: ItemRaw, slot?: SynRow["slot"]): SynRow | null {
 
 export const fewGames = () => data()?.few_games ?? 1000;
 
-/** A champion's Synergies tabs: augments, items (starter and boots), full builds and augment combos. */
-export function championSynergies(id: number): SynTab[] {
-  const c = data()?.champions?.[String(id)];
-  if (!c) return [];
-  const augs: SynRow[] = (c.augments ?? []).filter(keep).map((a) => ({
-    names: [augName(a.id)],
-    href: augmentHref(a.id) ?? undefined,
-    score: a.score,
-    pick: a.pick_rate,
-    games: a.games,
-    expected: a.kind === "expected" || undefined,
-    sim: sim(a.sim),
-    caution: a.caution?.length ? true : undefined,
-  }));
-  const items = [
-    ...(c.starting ?? []).filter(keep).map((r) => itemRow(r, "Starter")),
-    ...(c.boots ?? []).filter(keep).map((r) => itemRow(r, "Boots")),
-  ].filter((r): r is SynRow => !!r);
-  const builds = (c.full_builds ?? [])
-    .filter(keep)
-    .map((r) => itemRow(r))
-    .filter((r): r is SynRow => !!r);
-  const combos: SynRow[] = (c.combos ?? []).filter(keep).map((p) => ({
-    names: p.ids.map(augName),
-    score: p.score,
-    pick: p.pick_rate,
-    games: p.games,
-    expected: true,
-    caution: p.caution?.length ? true : undefined,
-  }));
-  const tabs: SynTab[] = [
-    { id: "augments", label: "Augments", what: "Augment", rows: augs, note: "Points of win rate each augment adds on this champion, estimated." },
-    { id: "items", label: "Items", what: "Item", rows: items, note: "Points of win rate over this champion's usual starter items or boots." },
-    { id: "builds", label: "Full builds", what: "Six items", rows: builds, note: "Points of win rate over this champion's usual full builds." },
-    {
-      id: "combos",
-      label: "Augment combos",
-      what: "Augment pair",
-      rows: combos,
-      note: "Estimated from each augment's own score: no games record the pair together.",
-    },
-  ];
-  // "Augment combos" added two augments' own scores, which lists pairs that are just two strong augments; pairs that
-  // feed each other are on the champion page's Augment synergies panel instead (Nico, 2026-11-20).
-  // The Augments tab repeated the Augments panel just above it on the champion page (Nico, 2026-11-20: condense).
-  return tabs.filter((t) => t.rows.length && t.id !== "combos" && t.id !== "augments").map((t) => ({ ...t, rows: t.rows.map(clean) }));
-}
 
 /** An augment's Synergies tabs: the champions it fits, the augments it pairs with, and the items built with it. */
 export function augmentSynergies(id: number): SynTab[] {
