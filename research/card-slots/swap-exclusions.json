@@ -1,0 +1,11 @@
+{
+ "about": "Card slot swaps left out by name (research/card-slots/slot_swaps_rare.py reads this on every run, so a regeneration keeps them out). Only for a swap that passes every real-data gate yet fails the owner-archive before/after, when no general rule explains it. Each entry: champion alias, card item id, replacement id, why.",
+ "exclusions": [
+  {
+   "champion": "viktor",
+   "card_item": 6655,
+   "replacement": 2503,
+   "why": "Luden's Echo -> Blackfire Torch. Passes every gate: 32% pick, +2.5 pts in the same buy slot (1st item), z 35, +2.4 on augment-free games, no augment driver (no augment held by 14%+ of buyers; mage role 0% augment-led), not an enemy answer. But the PR #1301 owner-archive before/after (2026-12-12) put Viktor's Blackfire Torch buyers at -43 +- 13 pts vs Luden's Echo buyers (24 vs 38). The same swap on Ahri was noise there, so no general rule; left out by name until a data refresh says otherwise."
+  }
+ ]
+}

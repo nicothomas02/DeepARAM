@@ -1,4 +1,11 @@
 {
+ "excluded": [
+  [
+   "viktor",
+   "Luden's Echo",
+   "Blackfire Torch"
+  ]
+ ],
  "role_pair_or_limit": [
   [
    "draven",
@@ -84,14 +91,6 @@
    2.2,
    -0.4,
    2.2
-  ],
-  [
-   "viktor",
-   "Luden's Echo",
-   "Blackfire Torch",
-   2.5,
-   null,
-   2.4
   ],
   [
    "fiora",

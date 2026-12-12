@@ -81,6 +81,10 @@ def role_pair(alias, a, b):
 LIMITS = [{i % 10000 for i in g["items"]} for g in json.load(open("web/src/data/item-limits.json")) if g.get("max", 1) == 1]
 limit_clash = lambda a, b: a % 10000 != b % 10000 and any(a % 10000 in g and b % 10000 in g for g in LIMITS)
 paired = []
+# swaps left out by name after an owner-archive before/after, when no general rule explains the miss
+# (research/card-slots/swap-exclusions.json: Viktor Luden's Echo -> Blackfire Torch, PR #1301)
+EXCLUDE = {(e["champion"], e["card_item"] % 10000, e["replacement"] % 10000) for e in json.load(open("research/card-slots/swap-exclusions.json"))["exclusions"]}
+excluded = []
 path = "web/src/data/card-slot-swaps.json"
 cur = json.load(open(path))
 aug_led = lambda role, i: ((led.get(f"{role}:{i}") or {}).get("led_share") or 0) >= 0.4
@@ -132,6 +136,7 @@ for alias, v in judged.items():
         # pts vs the card item, 2%+ swaps +1.7 +- 3.6; the whole 1-2% band without it -4.3 +- 7.8)
         if r["pick"] < 2 and not (r["z"] >= RARE_Z and r["free_gap"] >= RARE_GAP): continue
         f = r["rep_id"]
+        if (alias, f % 10000, r["id"] % 10000) in EXCLUDE: excluded.append((alias, r["replaces"], r["item"])); continue
         why = ("augment" if aug_driven(cid, r["id"]) else None) or enemy_cond(cid, r["id"])
         if why: conditional.append((alias, r["replaces"], r["item"], why)); continue
         if str(f) in have or f in UNSTACKED or (not support_card and roles(r["id"]) == {"support"}): continue
@@ -157,7 +162,7 @@ for alias, v in judged.items():
 cur["about"] = cur["about"].split(" Since 2026-12-11")[0] + (" Since 2026-12-11 (Nico's card 'Swap when real + sim agree', research/card-slots/slot_swaps_rare.py): also rarer items whose real lead over the card item in their buy slot clears 1 pt + 2 SE; replacements whose buyers are augment-led (40%+ of the role's buyers hold an augment that drives the item) are left out, old ones included. Items that pay off only in some games (an augment drives them, or their buyers face a particular enemy team: research/rare-items/circumstances.py) stay in-game options, and every gap must also clear on augment-free games (augment_free.json: Nico, 'keep default build as assuming no augments impacting build'). Since 2026-12-11 (Nico's card 'Raise the card swap minimum pick rate from 0.5% to 2%?'): every replacement needs 2%+ of the champion's games; in owner-archive games the swaps never saw (Nico's own left out), replacements under 2% went 7-23, -25.2 +- 10.8 pts vs the card item, 2%+ swaps +2.9 +- 2.5 (research/card-slots/min_pick_sweep.py). Rarer items stay page options and in-game answers; since Nico's 2026-12-11 question on 1-2% items, a 1-2% replacement may swap when its real lead is 3+ standard errors and 2+ pts on augment-free games (owner archive +3.6 +- 8.7 pts vs the card item; the 1-2% band without that bar -4.3 +- 7.8). Since 2026-12-12 (Nico: 'Don't need simulator's ok since it can't match every variable yet'): real games alone decide a rarer swap, with no simulator gate (it was +0.5 or more, then above -1 pt); swaps the simulator alone had blocked did +1.7 +- 3.4 pts vs the card item in owner-archive games, shipped swaps +2.7 +- 2.5 (research/rare-items/high-score-left-out-2026-12-11.md)." + (" Common items (2%+ of games) go through the same real-data gates too (research/card-slots/common/)." if len(sys.argv[1].split(",")) > 1 else ""))
 json.dump(cur, open(path, "w"), indent=0)
 print(f"added {len(added)}, dropped {len(dropped)} augment-led; now {sum(len(m) for m in cur['champions'].values())} slots on {len(cur['champions'])} champions")
-json.dump(dict(role_pair_or_limit=sorted(set(paired)), added=[(a, r["replaces"], r["item"], r["gap"], r["sim"], r.get("free_gap")) for a, r in added], not_augment_free=not_free, dropped=dropped, kept_old=kept_old,
+json.dump(dict(excluded=sorted(set(excluded)), role_pair_or_limit=sorted(set(paired)), added=[(a, r["replaces"], r["item"], r["gap"], r["sim"], r.get("free_gap")) for a, r in added], not_augment_free=not_free, dropped=dropped, kept_old=kept_old,
                conditional=sorted(set(conditional))), open("/tmp/slot-swaps-rare-log.json", "w"), indent=1)
 print(f"{len(not_free)} no longer clear on augment-free games: {not_free}")
 print(f"kept {len(kept_old)} old swaps (card item answers an enemy); {len(set(conditional))} candidates left for in game")

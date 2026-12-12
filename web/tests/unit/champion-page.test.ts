@@ -337,6 +337,18 @@ describe("card slot swaps", () => {
     const options = [...(c.later ?? []), ...(c.full ?? [])].map((r) => r.items[0] % 10000);
     if (options.includes(6699)) expect(full).not.toContain(3071);
   });
+  it("keeps swaps listed in swap-exclusions.json off the card (Viktor keeps Luden's Echo over Blackfire Torch)", () => {
+    // research/card-slots/swap-exclusions.json: swaps that pass every real-data gate but failed the owner-archive
+    // before/after with no general rule to explain it (PR #1301: Viktor's Blackfire Torch buyers -43 +- 13 pts)
+    const ex = readRepoJson<{ exclusions: { champion: string; card_item: number; replacement: number }[] }>("research/card-slots/swap-exclusions.json")!;
+    expect(ex.exclusions.length).toBeGreaterThan(0);
+    const swaps = (cardSlotSwaps as { champions: Record<string, Record<string, number>> }).champions;
+    const ids = championIds as Record<string, number>;
+    for (const e of ex.exclusions) {
+      const cid = String(ids[Object.keys(ids).find((k) => k.toLowerCase() === e.champion)!]);
+      expect(swaps[cid]?.[String(e.card_item)], `${e.champion} ${e.card_item}`).not.toBe(e.replacement);
+    }
+  });
   it("leaves a card alone without a listed swap and never doubles an item", async () => {
     const { slotSwaps } = await import("@/lib/champion-page");
     const row = (i: number) => ({ items: [i], winRate: 0.5, pickRate: 0.1, lift: 0 });
