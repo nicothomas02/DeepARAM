@@ -510,5 +510,7 @@
  "Estimated: damage per fight {v}% with it, {where}.": "Estimated: damage per fight {v}% with it, {where}.",
  "Estimated: {v} healing and shielding per fight with it, {where}.": "Estimated: {v} healing and shielding per fight with it, {where}.",
  "Estimated: {v} seconds of crowd control per fight with it, {where}.": "Estimated: {v} seconds of crowd control per fight with it, {where}.",
- "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator."
+ "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.",
+ "Tied with #1": "Tied with #1",
+ "Within noise of the top pick: either is fine.": "Within noise of the top pick: either is fine."
 }

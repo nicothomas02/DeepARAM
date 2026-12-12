@@ -512,5 +512,7 @@
  "Estimated: damage per fight {v}% with it, {where}.": "Estimado: daño por pelea {v}% con él, {where}.",
  "Estimated: {v} healing and shielding per fight with it, {where}.": "Estimado: {v} de curación y escudos por pelea con él, {where}.",
  "Estimated: {v} seconds of crowd control per fight with it, {where}.": "Estimado: {v} segundos de control de masas por pelea con él, {where}.",
- "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Estimado: parte del daño de este campeón que es {type}, {from}% sin él, {to}% con él, con su build más común en el Simulador."
+ "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Estimado: parte del daño de este campeón que es {type}, {from}% sin él, {to}% con él, con su build más común en el Simulador.",
+ "Tied with #1": "Empatado con el #1",
+ "Within noise of the top pick: either is fine.": "Dentro del margen de error de la mejor opción: cualquiera sirve."
 }

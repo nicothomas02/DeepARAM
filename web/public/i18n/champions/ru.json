@@ -512,5 +512,7 @@
  "Estimated: damage per fight {v}% with it, {where}.": "Оценка: урон за бой {v}% с ним, {where}.",
  "Estimated: {v} healing and shielding per fight with it, {where}.": "Оценка: {v} лечения и щитов за бой с ним, {where}.",
  "Estimated: {v} seconds of crowd control per fight with it, {where}.": "Оценка: {v} с контроля за бой с ним, {where}.",
- "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Оценка: доля урона этого чемпиона — {type}, {from}% без него, {to}% с ним, на его самой частой сборке в Симуляторе."
+ "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Оценка: доля урона этого чемпиона — {type}, {from}% без него, {to}% с ним, на его самой частой сборке в Симуляторе.",
+ "Tied with #1": "Наравне с №1",
+ "Within noise of the top pick: either is fine.": "В пределах погрешности от лучшего варианта: подойдёт любой."
 }
