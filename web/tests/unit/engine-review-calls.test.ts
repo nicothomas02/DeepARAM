@@ -313,7 +313,8 @@ describe("Runaan's Hurricane is an on-hit item as well as a crit one (Nico 2026-
 });
 
 describe("the path after a sell tip (practice game self-play 2026-11-29)", () => {
-  // Azir at 13 with a stray Wit's End and Ice Cold; Akali at 14 with a stray Serpent's Fang: the tip sells it
+  // Azir at 13 with a stray Kraken Slayer and Ice Cold; Akali at 14 with a stray Serpent's Fang: the tip sells it.
+  // (Azir's case was Wit's End until the 2026-12-12 archive refresh gave Azir an on-hit played style that builds it.)
   const sold = async (champ: string, items: string[], augs: string[], level: number) => {
     const { champs, picks, k, fit } = await get();
     const c = champs.find((x) => x.id === champ)!;
@@ -321,7 +322,7 @@ describe("the path after a sell tip (practice game self-play 2026-11-29)", () =>
     return { out, k, owned: new Set(items) };
   };
   for (const [champ, items, augs, level, sell] of [
-    ["Azir", ["Rite of Ruin", "Gluttonous Greaves", "Shadowflame", "Wit's End"], ["Spin Me Right Round", "Stats on Stats!", "Ice Cold"], 13, "Wit's End"],
+    ["Azir", ["Rite of Ruin", "Gluttonous Greaves", "Shadowflame", "Kraken Slayer"], ["Spin Me Right Round", "Stats on Stats!", "Ice Cold"], 13, "Kraken Slayer"],
     ["Akali", ["Cryptbloom", "Sorcerer's Shoes", "Unending Despair", "Serpent's Fang"], ["Prom Queen", "Lonely Warrior", "Ethereal Weapon"], 14, "Serpent's Fang"],
   ] as [string, string[], string[], number, string][]) {
     it(`${champ}: six items, "You have it." only on what you own, each line on its item`, async () => {
@@ -609,8 +610,9 @@ describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items fal
   });
   it("Armored Impact's own lean-in item (Jak'Sho) doesn't keep its confirmed pair out (swapOwnAugment)", { timeout: 60000 }, async () => {
     const { champs, picks, k, fit } = await get();
-    const c = champs.find((x) => x.id === "Leona")!;
-    const game = { champ: "Leona", items: [3084, 3047, 3083, 2502], level: 12, t: 600 };
+    // Braum since the 2026-12-12 archive refresh (Leona's own card now builds Thornmail with these four either way)
+    const c = champs.find((x) => x.id === "Braum")!;
+    const game = { champ: "Braum", items: [3084, 3083, 2502, 3047], level: 12, t: 600 };
     const run = () => E.plan({ champ: c, kinds: k, picks, fit, game, taken: [ARMORED, 1404, 1375] }).path.map((x) => E.itemId(x.icon));
     expect(run()).toContain(THORNMAIL);
     E.RULES.swapOwnAugment.on = false;
@@ -628,14 +630,15 @@ describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items fal
   });
   it("Thornmail joins the core when it answers this game (counterInCore, Nico 2026-11-30 flag 34)", { timeout: 120000 }, async () => {
     const { champs, picks, k, fit } = await get();
-    const c = champs.find((x) => x.id === "Leona")!;
+    // Braum since the 2026-12-12 archive refresh (Leona's card now plans Thornmail as its last core item already)
+    const c = champs.find((x) => x.id === "Braum")!;
     const foe = (champ: string, items: number[] = []) => ({ champ, items, level: 11 });
     const quiet = [foe("Lux"), foe("Annie"), foe("Malphite"), foe("Zed"), foe("Ahri")];
     const mk = Object.keys(fit!.champions).filter((x) => fit!.champions[x][1].includes("Marksman")).slice(0, 2);
     const marks = [...mk.map((x) => foe(x)), foe("Lux"), foe("Malphite"), foe("Ahri")];
     const heals = [foe("Soraka", [6673]), foe("Vladimir", [3153]), foe("Lux"), foe("Malphite"), foe("Zed")];  // two own a sustain item
     const run = (enemies: ReturnType<typeof foe>[], allies?: { champ: string; level: number; items?: number[] }[]) => {
-      const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ: "Leona", items: [], level: 11, t: 600, enemies, allies }, taken: [ARMORED] });
+      const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ: "Braum", items: [], level: 11, t: 600, enemies, allies }, taken: [ARMORED] });
       const legs = out.path.map((x) => E.itemId(x.icon)).filter((i) => !k.boots.includes(i));
       return { at: legs.indexOf(THORNMAIL), out };
     };
