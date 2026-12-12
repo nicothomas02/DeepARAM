@@ -57,6 +57,9 @@ OUTLIER_UP, OUTLIER_DOWN, Z_ODD, MIN_PEERS = 2.5, 0.4, 5.0, 20
 # Effect keys that make an augment an on-hit or next-attack effect, which an ability's on-hit (Ethereal Weapon) should
 # also set off (--pairs).
 ONHIT_KEYS = ("trig_onhit_aug", "attack_cdr_flat", "crimson_refund", "onhit_", "spellblade")
+# Effects that act on your ultimate (Final Form, Ultimate Recursion...): an augment that seals it (Back to Basics,
+# no_ult) makes them do nothing, as in the game, so they're measured on the build without the sealing augment.
+ULT_KEYS = ("r_", "ah_r", "terrain_ult")
 SUMMARY_KEYS = ("mean_dps", "damage_per_fight", "damage_taken", "damage_mitigated", "healing", "shielding",
                 "heal_shield_out", "heal_shield_allies", "cc_seconds", "time_alive", "bonus_move_speed",
                 "kills_per_minute", "ally_amp", "ally_gain")
@@ -181,10 +184,11 @@ def main():
 
     jobs, meta = [], []
 
-    def add(kind, c, its, ags, what=None, size=None):
+    def add(kind, c, its, ags, what=None, size=None, ref=None):
         ex = extra if size is None else [x for x in extra] + ["--set", f"team_size={size}"]
         jobs.append((c["id"], its, ags, a.trials, ex))
-        meta.append({"kind": kind, "champion": c["id"], "items": its, "augments": ags, "what": what, "size": size})
+        meta.append({"kind": kind, "champion": c["id"], "items": its, "augments": ags, "what": what, "size": size,
+                     **({"ref": ref} if ref else {})})
 
     sizes = [int(x) for x in a.sizes.split(",")] if a.sizes else [None]
     onhit = {k for k in modeled if any(any(h in e for h in ONHIT_KEYS) for e in (augs[k].get("effects") or {}))}
@@ -204,9 +208,16 @@ def main():
             its5 = its[:-1] if len(its) >= 6 else its
             add("ref_item", c, its5, ags)
             pool = [x for x in pools.get(str(c["champion_id"]), []) if x in modeled and x not in ags3]
+            sealed = lambda g: (augs.get(g, {}).get("effects") or {}).get("no_ult", 0) > 0
+            open3 = [g for g in ags if not sealed(g)][:3]
             for size in sizes:
                 add("ref_augment", c, its, ags3, size=size)
+                if any(sealed(g) for g in ags3):
+                    add("ref_open", c, its, open3, size=size)
                 for x in pool:
+                    if any(sealed(g) for g in ags3) and any(k.startswith(ULT_KEYS) for k in (augs[x].get("effects") or {})):
+                        add("augment", c, its, open3 + [x], x, size=size, ref="open")
+                        continue
                     need = augs[x].get("requires_item")
                     # An augment that only upgrades Spellblade (Upgrade Sheen) needs a Spellblade item: Sheen itself.
                     fx = augs[x].get("effects") or {}
@@ -277,6 +288,8 @@ def main():
             base[(m["kind"][4:], m["champion"], m["size"])] = s
         if m["kind"] == "ref_needs":
             base[("needs", m["champion"], m["size"], m["what"])] = s
+        if m["kind"] == "ref_open":
+            base[("open", m["champion"], m["size"])] = s
     # Changes against each champion's base build.
     change = defaultdict(dict)  # (kind, what, size) -> champion -> ratio
     dead = defaultdict(list)    # (what, size) -> champions it changes nothing for
@@ -288,6 +301,8 @@ def main():
                      and k[3] in m["items"]), None) if m["kind"] == "augment" else None
         refs = base.get(("needs", m["champion"], m["size"], need)) if need and need in m["items"] and \
             ("needs", m["champion"], m["size"], need) in base else base.get((m["kind"], m["champion"], m["size"]))
+        if m.get("ref"):
+            refs = base.get((m["ref"], m["champion"], m["size"]))
         if not refs or not refs.get("mean_dps"):
             continue
         if m["kind"] == "augment" and same(r["summary"], refs):
