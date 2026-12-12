@@ -546,5 +546,7 @@
  "Augments in the numbers": "数据是否计入强化符文",
  "Leaves out players an augment led to the item, as the DeepScores do.": "与 DeepScore 一致，不计因强化符文而购买该装备的玩家。",
  "Every player, augments or not. Icons mark the augments that lead players to an item.": "所有玩家，无论是否有强化符文。图标标出会让玩家购买该装备的强化符文。",
- "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "会让玩家购买此装备：{pct} 的购买者拿了这类强化符文。“不含强化符文”不计这些玩家。"
+ "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "会让玩家购买此装备：{pct} 的购买者拿了这类强化符文。“不含强化符文”不计这些玩家。",
+ "Slot {n}": "第 {n} 件",
+ "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "作为第 {n} 件传说装备时的 DeepScore：当时购买它的玩家的表现；对局少时接近其总体分数。"
 }

@@ -491,5 +491,7 @@
  "Augments in the numbers": "ออคเมนต์ในตัวเลข",
  "Leaves out players an augment led to the item, as the DeepScores do.": "ไม่นับผู้เล่นที่ซื้อไอเทมนี้เพราะออคเมนต์ เหมือนกับ DeepScore",
  "Every player, augments or not. Icons mark the augments that lead players to an item.": "ผู้เล่นทุกคน ไม่ว่าจะมีออคเมนต์หรือไม่ ไอคอนแสดงออคเมนต์ที่ทำให้ผู้เล่นซื้อไอเทม",
- "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "ทำให้ผู้เล่นซื้อไอเทมนี้: {pct} ของผู้ซื้อเลือกออคเมนต์แบบนี้ มุมมองไม่รวมออคเมนต์จะไม่นับพวกเขา"
+ "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "ทำให้ผู้เล่นซื้อไอเทมนี้: {pct} ของผู้ซื้อเลือกออคเมนต์แบบนี้ มุมมองไม่รวมออคเมนต์จะไม่นับพวกเขา",
+ "Slot {n}": "ช่อง {n}",
+ "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "DeepScore เมื่อเป็นไอเทมระดับตำนานชิ้นที่ {n}: ผลของผู้ที่ซื้อตอนนั้น ใกล้คะแนนรวมเมื่อมีเกมน้อย"
 }

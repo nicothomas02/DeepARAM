@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { NameWords, T, useT } from "@/components/I18n";
 import RowLink from "@/components/RowLink";
 import WinRate, { Sampled } from "@/components/WinRate";
@@ -192,6 +192,12 @@ function useAnyAugments() {
     return () => window.removeEventListener(ITEMS_VIEW_EVENT, on);
   }, []);
   return any;
+}
+
+/** A slot's list in both views (the server renders each with its own slot DeepScores, lib/champion-page.ts
+ *  slotDeepScores); shows the one the No augments | Any augments switch picks. */
+export function ItemsView({ no, any }: { no: ReactNode; any: ReactNode }) {
+  return <>{useAnyAugments() ? any : no}</>;
 }
 
 /** All items' No augments | Any augments switch (Nico 2026-12-11), beside the slot filter: No augments (the default)

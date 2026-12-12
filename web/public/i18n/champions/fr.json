@@ -546,5 +546,7 @@
  "Augments in the numbers": "Augments dans les chiffres",
  "Leaves out players an augment led to the item, as the DeepScores do.": "Écarte les joueurs qu'un augment a menés à l'objet, comme le font les DeepScores.",
  "Every player, augments or not. Icons mark the augments that lead players to an item.": "Tous les joueurs, augments ou non. Les icônes marquent les augments qui mènent à un objet.",
- "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "Mène les joueurs à cet objet : {pct} de ses acheteurs ont pris un tel augment. Sans augments les écarte."
+ "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "Mène les joueurs à cet objet : {pct} de ses acheteurs ont pris un tel augment. Sans augments les écarte.",
+ "Slot {n}": "Place {n}",
+ "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "Le DeepScore quand c'est l'objet légendaire n° {n} : comment s'en sont sortis ceux qui l'ont acheté à ce moment-là, proche de son score global quand peu de parties le montrent."
 }

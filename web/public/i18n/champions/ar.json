@@ -491,5 +491,7 @@
  "Augments in the numbers": "المعززات في الأرقام",
  "Leaves out players an augment led to the item, as the DeepScores do.": "يستبعد اللاعبين الذين قادهم معزز إلى هذا العنصر، كما تفعل DeepScore.",
  "Every player, augments or not. Icons mark the augments that lead players to an item.": "كل اللاعبين، بمعززات أو بدونها. تشير الأيقونات إلى المعززات التي تقود اللاعبين إلى عنصر.",
- "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "يقود اللاعبين إلى هذا العنصر: {pct} من مشتريه أخذوا معززًا يفعل ذلك. خيار «بدون معززات» يستبعدهم."
+ "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "يقود اللاعبين إلى هذا العنصر: {pct} من مشتريه أخذوا معززًا يفعل ذلك. خيار «بدون معززات» يستبعدهم.",
+ "Slot {n}": "الخانة {n}",
+ "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "قيمة DeepScore عندما يكون العنصر الأسطوري رقم {n}: أداء مشتريه عندما اشتروه حينها، وقريبة من قيمته العامة حيث تقل المباريات."
 }
