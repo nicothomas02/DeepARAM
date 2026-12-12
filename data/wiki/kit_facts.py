@@ -9,9 +9,11 @@ Akali's Twin Disciplines, Zed's Reaper of Shadows).
 Per ability:
   crit       "scales": the damage grows with critical strike chance ({{critical damage|...|critScaling=true}},
              Caitlyn's R, Akshan's R, Ashe's attacks); "can": the text says it can or always critically strikes, or is
-             affected by critical strike modifiers (Yasuo's Q, Aphelios' Q). Either way the ability can already crit,
-             and the wiki's augment notes say Jeweled Gauntlet, Jeweled Bracelet and Vulnerability then do nothing
-             for it (Module:MayhemAugmentData/data notes).
+             affected by critical strike modifiers (Yasuo's Q, Aphelios' Q). A "can" ability already crits, and the
+             wiki's augment notes say Jeweled Gauntlet, Jeweled Bracelet and Vulnerability then do nothing for it
+             (Module:MayhemAugmentData/data notes). A "scales" one doesn't crit (more damage or more shots by crit
+             chance), so the Jeweled augments still make it crit (Nico 2026-12-12: Jeweled Bracelet is very strong on
+             Lucian's R with Jeweled Gauntlet, Vulnerability and Big Shot).
   onhit      the ability applies on-hit effects, with the effectiveness the text gives (Akshan's E at 25%).
   items      wiki notes that name a shop item: how the item behaves with this ability (Runaan's bolts don't carry
              Vayne's Silver Bolts or Sivir's Ricochet; Navori doesn't shorten Zeri's Q).
@@ -235,7 +237,7 @@ def jeweled_notes(out, pages_by_champ):
                 continue
             text = pages_by_champ[rec["name"]][a["name"]]
             desc = plain(" ".join(v for k, v in fields(text).items() if re.match(r"description\d*$", k)))
-            whole = (bool(a["crit"]) and not PARTIAL.search(crit_evidence(text)) and not SECOND_PART.search(desc)
+            whole = (a["crit"] == "can" and not PARTIAL.search(crit_evidence(text)) and not SECOND_PART.search(desc)
                      and len(DAMAGE_CLAUSE.findall(desc)) <= 1)
             full.setdefault(a["slot"], []).append(whole and a["damagetype"] != "")
         keys = [k for k in "QWER" if full.get(k) and all(full[k])]

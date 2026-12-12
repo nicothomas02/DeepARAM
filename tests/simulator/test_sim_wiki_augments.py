@@ -154,7 +154,9 @@ CHAMP_TEXT = REPO / "web/public/assets/cd/latest/plugins/rcp-be-lol-game-data/gl
 
 def test_jeweled_skips_abilities_that_already_crit():
     """Wiki notes: Jeweled Gauntlet (and Jeweled Bracelet, for the ultimate) has no effect on an ability that can
-    already critically strike. Those abilities carry crits (champion_overrides.json); the simulator skips them."""
+    already critically strike. Those abilities carry crits (champion_overrides.json); the simulator skips them.
+    Abilities whose damage only grows with crit chance (wiki critScaling: Lucian R's extra shots, Caitlyn R) don't crit,
+    so the Jeweled augments still apply to them (Nico 2026-12-12 on Lucian R)."""
     assert "Jeweled Gauntlet has no effect on abilities that can already critically strike." in NOTES_BY["jeweled gauntlet"]
     assert any("can already critically strike" in n for n in NOTES_BY["jeweled bracelet"])
     if not KIT_ROWS.exists():
@@ -165,7 +167,7 @@ def test_jeweled_skips_abilities_that_already_crit():
     rows = rows["interactions"] if isinstance(rows, dict) else rows
     wiki = {(r["champion"], k) for r in rows if r["augment"] == 1048 for k in r["keys"] if k in slots.get(r["champion"], ())}
     flagged = {(cid, a["slot"]) for cid, c in champs.items() for a in c["abilities"] if a.get("crits")}
-    assert len(wiki) >= 15, wiki
+    assert len(wiki) >= 12, wiki  # 13 since crit-scaling abilities (Lucian R, Caitlyn R) left the rows (2026-12-12)
     assert flagged == wiki | set(SIM_ONLY_CRITS)
     text = {c["alias"]: c for c in map(load_json, CHAMP_TEXT.glob("[0-9]*.json"))}
     for (cid, slot), words in SIM_ONLY_CRITS.items():
