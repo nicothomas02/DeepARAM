@@ -1,6 +1,8 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- small local icons */
 
+import AugmentChips from "@/components/champion/AugmentChips";
+import type { AugmentContext } from "@/lib/augment-context";
 import RowLink from "@/components/RowLink";
 import { PICK_EVENT } from "@/components/champion/AugmentBuildPicker";
 import { useEffect, useRef, useState, type DragEvent, type ReactNode } from "react";
@@ -67,7 +69,10 @@ export default function AugmentTable({
   fit,
   kit,
   destiny,
+  ctx,
 }: {
+  /** Per augment id, what it does on this champion (lib/augment-context.ts): chips beside the name. */
+  ctx?: Record<string, AugmentContext>;
   /** The champion's best Weapon of Destiny item (Nico 2026-12-11: "icon for champ's best weapon of destiny item next to
    *  weapon of destiny augment"): drawn small beside the augment's name, named on hover, focus or tap. */
   destiny?: { augment: number; item: { id: number; name: string; icon: string } };
@@ -679,6 +684,7 @@ export default function AugmentTable({
                     {a.name}
                   </NameWords>
                 </span>
+                {ctx?.[a.id] && <AugmentChips c={ctx[a.id]} />}
                 {destiny && a.id === destiny.augment && (() => {
                   const tip = `${td("Best item")}: ${names("items", destiny.item.id, destiny.item.name)}`;
                   // Not a <button>: the row is a link (the "+" and "Details" handle their own clicks the same way).

@@ -321,6 +321,41 @@ def test_shaco_box_fires_over_five_seconds():
     assert w["duration"] == 5 and all(h["per_second"] for h in w["hits"])
 
 
+def test_dusk_and_dawn_repeat_onhit_adds_a_snippy_stack(run_sim, tmp_path):
+    """Dusk and Dawn's spellblade applies on-hit effects again, and that counts as a basic attack on-hit for kits that
+    stack from them: Gwen gets a second Snippy stack (Nico in game 2026-12-11). Taking the repeat away only removes
+    on-hit damage, so Snip Snip!'s own damage per fight only drops if the repeat also fed her stacks."""
+    import json, shutil
+    from sim_paths import SIM_DIR
+    plain = tmp_path / "data"
+    shutil.copytree(SIM_DIR / "data", plain)
+    items = json.loads((plain / "items.json").read_text())
+    items["items"]["dusk_and_dawn"]["effects"].pop("spellblade_onhit")
+    (plain / "items.json").write_text(json.dumps(items))
+    share = {}
+    for label, extra in (("with", []), ("without", ["--game-data", str(plain)])):
+        out = run_sim("mayhem_sim", extra + ["--champ", "Gwen", "--items", "nashors,dusk_and_dawn", "--set",
+                                             "level=14,team_size=1", "--trials", "200", "--seed", "7", "--json"],
+                      check=True)
+        summary = json.loads(out.stdout)["builds"][0]["summary"]
+        share[label] = summary["share_by_source"]["Q"] * summary["damage_per_fight"]
+    assert share["with"] > 1.05 * share["without"], share
+
+
+def test_dusk_and_dawn_repeat_onhit_takes_the_spellblade_damage_type(run_sim, tmp_path):
+    """The wiki (Dusk and Dawn notes): the repeat on-hit turns every on-hit effect it applies into the spellblade's
+    damage type, magic. So Blade of the Ruined King's physical on-hit lands at most once per attack."""
+    import json
+    trace = tmp_path / "gwen.json"
+    run_sim("mayhem_sim", ["--champ", "Gwen", "--items", "nashors,dusk_and_dawn,botrk", "--set",
+                           "level=14,team_size=1,enemy_damage_scale=0", "--trials", "1", "--seed", "2", "--trace", trace],
+            check=True)
+    events = json.loads(trace.read_text())["events"]
+    attacks = sum(1 for e in events if e["k"] == "attack")
+    item_physical = sum(1 for e in events if e["k"] == "damage" and e["src"] == 5 and e["x"] == "physical")
+    assert attacks >= 10 and item_physical <= attacks, (attacks, item_physical)
+
+
 def _summary(run_sim, champ, items, augs, *extra):
     args = ["--champ", champ, "--items", items, "--trials", 300, "--seed", 7, "--json", *extra]
     if augs:
@@ -355,3 +390,41 @@ def test_en_passant_hits_a_fitted_share_of_vitals():
     above real (101 archived holders, both halves of the games); trig_chance is that fitted share, not a game value."""
     fx = SIM["en_passant"]["effects"]
     assert 0.25 <= fx["trig_chance"] <= 0.5 and fx["trig_cd"] == 4
+
+
+def test_kalista_martial_poise_hops_set_off_dash_augments(run_sim):
+    """Martial Poise: Kalista dashes with every attack (League wiki), so augments that go off on a dash (Swift and Safe's
+    shield) go off for her; and Dashing gives her 125% bonus attack speed instead of haste (wiki notes on Dashing).
+    The sweep found both doing nothing on her (2026-12-11)."""
+    assert "dash" in wiki(SIM["swift_and_safe"]).lower()
+    items = "berserkers,runaans,rageblade,botrk"
+    assert _summary(run_sim, "Kalista", items, "swift_and_safe", "--set", "team_size=3")["shielding"] > 0
+    assert SIM["dashing"]["effects"]["attack_dash_as"] == 1.25
+    assert _dps(run_sim, "Kalista", items, "dashing") > 1.1 * _dps(run_sim, "Kalista", items, "")
+
+
+def test_big_shot_and_upgrade_sundered_sky_numbers_match_wiki():
+    """Wiki 2026-12 and the 16.24 client: Big Shot adds 40 flat attack damage (FlatAD) beside its 10% bonus AD, and
+    Upgrade Sundered Sky heals 15% missing Health (MissingHealthRatio, a total over the item's own 4%)."""
+    assert SIM["big_shot"]["stats"]["ad"] == 40
+    item = load_json(DATA_DIR / "items.json")["items"]["sundered_sky"]["effects"]["sky_heal_missing"]
+    assert item + SIM["upgrade_sundered_sky"]["effects"]["sky_heal_missing"] == pytest.approx(0.15)
+
+
+def test_one_hit_wonder_counts_basic_ability_haste(run_sim, tmp_path):
+    """One Hit Wonder (wiki 2026-12): the ability is 'no longer affected by ability haste and basic ability haste' and
+    deals more damage 'per 10 ability haste or basic ability haste'. With no general haste, Surge Field's 150 Basic
+    Ability Haste alone now raises the bound ability's damage (a large per-haste value makes it plain)."""
+    data = load_json(DATA_DIR / "augments.json")
+
+    def dps(amp):
+        data["augments"]["one_hit_wonder"]["effects"]["spell_amp_per_ah"] = amp
+        d = tmp_path / f"amp{amp}"
+        d.mkdir()
+        (d / "augments.json").write_text(json.dumps(data))
+        out = run_sim("mayhem_sim", ["--game-data", d, "--champ", "Brand", "--items", "rabadons,void_staff,shadowflame",
+                                     "--augs", "one_hit_wonder,surge_field", "--trials", 300, "--seed", 7, "--json"],
+                      check=True).stdout
+        return json.loads(out)["builds"][0]["summary"]["mean_dps"]
+
+    assert dps(0.1) > 1.1 * dps(0)

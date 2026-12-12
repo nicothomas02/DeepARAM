@@ -1,0 +1,4 @@
+{
+ "_note": "Wiki notes (tools/known_bugs.py --notes, key = note_key of the note text) and how the Simulator covers each: test (a test asserts it, by = test name), modeled (done, no test yet), gap (known, not modeled, by = why), n/a (no effect on a fight).",
+ "notes": {}
+}

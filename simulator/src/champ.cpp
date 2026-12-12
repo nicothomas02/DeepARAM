@@ -197,6 +197,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
     k.reviveDelay = d["revive_delay"].asNumber(0.0);
     k.deathChance = d["chance"].asNumber(1.0);
     k.deathNeedsR = d["needs_r"].asBool(false);
+    k.deathNeedsStacks = static_cast<int>(d["needs_stacks"].asNumber(0));
     k.deathAs = d["as"].asNumber(0.0);
     k.deathOnhitMaxHp = d["onhit_max_hp"].asNumber(0.0);
     k.deathAbilities = d["abilities"].asBool(true);
@@ -333,9 +334,18 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ab.perStackCashout = static_cast<int>(a["per_stack_cashout"].asNumber(0));
         ab.perStackOffset = static_cast<int>(a["per_stack_offset"].asNumber(-1));
         ab.perStackMax = static_cast<int>(a["per_stack_max"].asNumber(0));
+        ab.perStackShare = a["per_stack_share"].asNumber(0);
+        ab.perStackFromHits = a["per_stack_from_hits"].asNumber(0);
+        const json::Value& ss = a["self_stacks"];
+        ab.selfStackMax = static_cast<int>(ss["max"].asNumber(0));
+        ab.selfStackDuration = ss["duration"].asNumber(0);
+        ab.selfStackCd = ss["cooldown_cut"].asNumber(0);
+        ab.selfStackDmg = ss["damage"].asNumber(0);
+        ab.selfStackDmgBonusAd = ss["damage_bonus_ad"].asNumber(0);
         ab.passivePerHit = a["passive_per_hit"].asBool(false);
         ab.toggle = a["toggle"].asBool(false);
         ab.once = a["once"].asBool(false);
+        ab.minionStacks = a["stacks_from_minions"].asBool(false);
         ab.marks = std::max(1, static_cast<int>(a["marks"].asNumber(1)));
         ab.uptime = std::max(0.0, a["uptime"].asNumber(0));
         ab.lockCasts = a["lock_casts"].asBool(false);
@@ -742,6 +752,7 @@ const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
         {"stacks_from_cs", "1: kill stacks (Nasus Q, Sion's Health) at the fight's game minute from the minions each champion kills a minute in real games; 0: the level-based estimate"},
         {"minion_hop_in_reach", "5v5 minion waves: 1 lets a dash refunded on a kill (Irelia's Q) take a minion it kills while its target is already in reach"},
         {"poke_mean", "outside the 5v5: each enemy that steps in alone opens with a poke phase of this many seconds on average (both hold at poke range, no ultimates); 0: off"},
+        {"prefight_stacks", "share of their maximum held at the fight's start by ability stacks that can be built on minions before a trade (stacks_from_minions: Gwen's Snippy, Hecarim's Rampage); 0: start at 0"},
         {"aim_most", "1: line and area skillshots aim at whichever enemy's spot hits the most enemies (the focused one on a tie), as players line up two; 0: always at the focused enemy"},
         {"realistic", "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands"},
     };
@@ -752,7 +763,7 @@ static bool isModelKey(const std::string& k) {
     return k == "dodge_chance" || k == "reaction_time" || k == "aim_lead" || k == "combo_order" || k == "realistic" ||
            k == "stasis_hp" || k == "stasis_react" || k == "team5_minions" || k == "minion_fill_lo" || k == "minion_attack_gap" ||
            k == "minion_hop_in_reach" || k == "stacks_from_cs" || k == "poke_mean" ||
-           k == "aim_most";
+           k == "aim_most" || k == "prefight_stacks";
 }
 
 Library Library::load(const std::string& rulesPath, const Settings& settings, const std::string& gameDir) {
@@ -845,6 +856,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.team5PokeHp = std::clamp(m["team5_poke_hp"].asNumber(lib.rules.team5PokeHp), 0.0, 1.0);
     lib.rules.soloPokeMean = std::clamp(m["poke_mean"].asNumber(lib.rules.soloPokeMean), 0.0, 60.0);
     lib.rules.aimMost = m["aim_most"].asNumber(lib.rules.aimMost) > 0 ? 1.0 : 0.0;
+    lib.rules.prefightStacks = std::clamp(m["prefight_stacks"].asNumber(lib.rules.prefightStacks), 0.0, 1.0);
     lib.rules.team5Pace = std::clamp(m["team5_pace"].asNumber(lib.rules.team5Pace), 0.1, 1.0);
     lib.rules.team5ToAce = static_cast<int>(std::clamp(m["team5_to_ace"].asNumber(0.0), 0.0, 3.0));
     if (const auto& r5 = m["team5_attack_rates"]; r5.isObject())
@@ -916,6 +928,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     if (auto it = settings.find("minion_attack_gap"); it != settings.end()) lib.rules.minionAttackGap = std::clamp(it->second, 0.0, 5000.0);
     if (auto it = settings.find("poke_mean"); it != settings.end()) lib.rules.soloPokeMean = std::clamp(it->second, 0.0, 60.0);
     if (auto it = settings.find("aim_most"); it != settings.end()) lib.rules.aimMost = it->second > 0 ? 1.0 : 0.0;
+    if (auto it = settings.find("prefight_stacks"); it != settings.end()) lib.rules.prefightStacks = std::clamp(it->second, 0.0, 1.0);
     if (lib.rules.realistic < 0.5) {  // simple calculation: nothing dodged, nothing missed, every attack window used
         lib.rules.dodgeChance = 0;
         lib.rules.enemyHitChance = 1;
@@ -1814,6 +1827,22 @@ private:
     static bool isChain(const Ability& a) { return a.casts > 1 && a.recastGap > 0; }
     // Attacks on one target in a row (afterAttacks), and the count each ability last cast at.
     int stackUid_ = -1, stackCount_ = 0;
+    // Stacks your attacks and ability hits leave on the main target (Ability::perStackFromHits), and how long they last.
+    int hitStackUid_ = -1, hitStackN_ = 0;
+    double hitStackUntil_ = -1, hitStackFor_ = 0;
+    std::vector<int> preStacks_;  // stacks built on minions before the fight, counted toward each ability's first cast
+    std::vector<int> selfN_;          // each ability's own self stacks (Ability::selfStackMax)
+    std::vector<double> selfUntil_;   // and when they run out
+    void hitStack(const Enemy* e) {
+        if (hitStackFor_ <= 0 || !e) return;
+        if (e->uid != hitStackUid_ || t_ >= hitStackUntil_) { hitStackUid_ = e->uid; hitStackN_ = 0; }
+        ++hitStackN_;
+        hitStackUntil_ = t_ + hitStackFor_;
+    }
+    int selfStacks(size_t i) const {
+        return i < selfN_.size() && t_ < selfUntil_[i] ? selfN_[i] : 0;
+    }
+    std::optional<DamageType> repeatType_;  // set while a spellblade's repeat on-hit applies (deal uses this type)
     std::vector<std::pair<int, int>> castStack_;
     std::vector<size_t> order_;
     std::vector<std::pair<double, double>> cc_;
@@ -2155,6 +2184,7 @@ private:
             hasDash_ |= a.geo.move != Move::None;
             hasImmobilize_ |= immobilizes(a);
         }
+        hasDash_ |= get(ch_.kitEffects, "attack_dash") > 0;  // Kalista's Martial Poise: a dash with every attack
         // Kit crowd control that rides on casts (Pyromania, Doom, Mark of the Storm) counts too.
         for (const char* k : {"cast_cc_every", "cast_cc_cd", "mark_stun"}) hasImmobilize_ |= get(ch_.kitEffects, k) > 0;
         double bestBlade = -1;
@@ -2331,7 +2361,8 @@ private:
         bonusAd_ += (FX("ad_pct") + sword * FX("sword_ad")) * ad_;  // "% Attack Damage" (Blunt Force)
         ad_ = baseAd_ + bonusAd_;
         bonusAs_ = ch_.asG * g + get(stats, "as") + FX("as_per_ap") * ap_ + sword * FX("sword_as") +
-                   (sc_.onFire ? rules_.fireAs : 0.0);
+                   (sc_.onFire ? rules_.fireAs : 0.0) +
+                   (FX("attack_dash") > 0 ? FX("attack_dash_as") : 0.0);  // Dashing on a kit that dashes with attacks
         // Tickle Monster: bonus AD becomes attack speed (ad_to_as per point of AD).
         if (FX("ad_to_as") > 0) {
             bonusAs_ += FX("ad_to_as") * bonusAd_;
@@ -2531,6 +2562,24 @@ private:
         rechargeAt_.assign(ch_.abilities.size(), 1e18);
         chainUntil_.assign(ch_.abilities.size(), 0.0);
         castStack_.assign(ch_.abilities.size(), {-1, 0});
+        selfN_.assign(ch_.abilities.size(), 0);
+        selfUntil_.assign(ch_.abilities.size(), -1.0);
+        preStacks_.assign(ch_.abilities.size(), 0);
+        // Stacks built on minions before the trade (model key prefight_stacks): self stacks (Hecarim's Rampage) start
+        // that share full, lasting their usual time; attack-count stacks (Gwen's Snippy) count toward the first cast.
+        if (rules_.prefightStacks > 0)
+            for (size_t i = 0; i < ch_.abilities.size(); ++i) {
+                const Ability& ab = ch_.abilities[i];
+                if (!ab.minionStacks) continue;
+                if (ab.selfStackMax > 0) {
+                    selfN_[i] = static_cast<int>(std::lround(rules_.prefightStacks * ab.selfStackMax));
+                    selfUntil_[i] = ab.selfStackDuration;
+                } else if (!ab.perStackCalc.empty() && ab.perStackMax > 0) {
+                    preStacks_[i] = static_cast<int>(std::lround(rules_.prefightStacks * (ab.perStackMax - std::max(0, ab.perStackOffset))));
+                }
+            }
+        hitStackUid_ = -1, hitStackN_ = 0, hitStackUntil_ = -1, hitStackFor_ = 0;
+        for (const auto& ab : ch_.abilities) hitStackFor_ = std::max(hitStackFor_, ab.perStackFromHits);
         passiveState_.assign(ch_.passives.size(), PassiveState{});
         std::vector<std::pair<double, size_t>> byDamage;
         for (size_t i = 0; i < ch_.abilities.size(); ++i) {
@@ -4577,6 +4626,7 @@ private:
     double deal(Enemy* target, double raw, DamageType type, Source src, bool physicalAttack = false, int itemFx = FxNone) {
         if (!target || !target->alive || raw <= 0) return 0.0;
         if (t_ < target->invulnUntil) return 0.0;  // invulnerable or in stasis: no damage of any kind (League wiki)
+        if (repeatType_) type = *repeatType_;  // Dusk and Dawn's repeat on-hit, below
         // Enchanting Butterflies: with all of them gathered, damaging an enemy fires them all at it (the first at
         // full damage, the rest at butterfly_repeat).
         if (butterflies_ > 0 && butterflies_ >= static_cast<int>(FX("butterfly_max"))) {
@@ -5068,7 +5118,9 @@ private:
         for (const auto& bd : bound_) {
             if (bd.idx != idx) continue;
             const Bag& f = *bd.fx;
-            spellAmp += get(f, "spell_amp") + get(f, "spell_amp_per_ah") * ah_;  // One Hit Wonder: per general haste
+            // One Hit Wonder: per point of general and basic ability haste it has when cast ("ability haste or basic
+            // ability haste", wiki 2026-12)
+            spellAmp += get(f, "spell_amp") + get(f, "spell_amp_per_ah") * (ah_ + basicAhNow(a));
             spellCrit = std::max(spellCrit, get(f, "spell_crit"));
             extraTargets += get(f, "spell_extra_targets");
             extraAmp = std::max(extraAmp, get(f, "spell_extra_amp"));
@@ -5296,6 +5348,7 @@ private:
                 if (!h.whileSlots.empty() && !slotLasting(h.whileSlots)) continue;
                 double raw = hitRaw(h, *e) * amp * w * byRange * byMissing * solo;
                 if (!a.perStackCalc.empty() && h.calc == a.perStackCalc) raw *= stackUnits(a, spears);
+                if (a.selfStackMax > 0) raw *= 1.0 + selfStacks(idx) * (a.selfStackDmg + a.selfStackDmgBonusAd * bonusAd_);
                 if (h.target == HitTarget::Flat && !h.perSecond) raw *= keepCrit;
                 if (!h.perSecond && a.slot != 'R') raw *= rules_.longRange(from);  // ARAM long-range cut
                 if (h.perSecond) {
@@ -5421,7 +5474,17 @@ private:
         missileVolley_ = false;
         abilityOnHitOn_ = nullptr;
         if (!targets.empty() && !a.hits.empty()) {
+            if (hasPrimary())
+                for (const auto& tg : targets)
+                    if (tg.first == &P()) { hitStack(tg.first); break; }
+            if (a.selfStackMax > 0 && idx < selfN_.size()) {  // Rampage: a stack when it hits, refreshing the rest
+                if (t_ >= selfUntil_[idx]) selfN_[idx] = 0;
+                selfN_[idx] = std::min(a.selfStackMax, selfN_[idx] + 1);
+                selfUntil_[idx] = t_ + a.selfStackDuration;
+            }
             stackEvent(OnAbility);
+            // stack_per_target: a stack for every champion the ability hit, not one a cast (Zaahen's Determination).
+            for (size_t more = 1; more < targets.size(); ++more) stackEvent(OnAbility, nullptr, false, true);
             if (FX("focus_amp") > 0) {
                 focusN_ = std::min(focusN_ + 1, static_cast<int>(FXOR("focus_max", 4)));
                 focusUntil_ = t_ + FXOR("focus_duration", 6);
@@ -5761,6 +5824,13 @@ private:
     }
     bool kitCheatDeath(double at) {
         if (deathUsed_ || (ch_.deathAct <= 0 && ch_.reviveFrac <= 0)) return false;
+        if (ch_.deathNeedsStacks > 0) {  // not ready: the passive isn't used up, it can still save a later death
+            int n = 0;
+            for (Stack& s : stacks_)  // the kit's own stacks (same trigger and cap as the kit's "stack_" keys)
+                if (s.p == "stack_" && get(*s.fx, "stack_max") == get(ch_.kitEffects, "stack_max") &&
+                    get(*s.fx, "stack_on") == get(ch_.kitEffects, "stack_on")) { expireStack(s); n = std::max(n, s.n); }
+            if (n < ch_.deathNeedsStacks) return false;
+        }
         deathUsed_ = true;
         if (ch_.deathNeedsR) {
             size_t r = ch_.abilities.size();
@@ -5805,6 +5875,7 @@ private:
         kitOnAttack();
         if (e->uid != stackUid_) { stackUid_ = e->uid; stackCount_ = 0; }
         ++stackCount_;
+        hitStack(e);
         const int every = static_cast<int>(FX("crit_every"));  // Jhin's fourth shot always crits
         bool crit = (every > 0 && attacks_ % every == 0) || rng_.chance(crit_);
         const double critMult = rules_.critMult + critDamage_;
@@ -5877,6 +5948,9 @@ private:
                 break;
             }
         trigger(OnAttack, e);
+        // A kit that dashes with every attack (Kalista's Martial Poise, League wiki) sets off what goes off on dashes
+        // (Swift and Safe, Earthwake), each on its own cooldown.
+        if (FX("attack_dash") > 0) trigger(OnDash, e);
         if (crit) trigger(OnCrit, e);
         // An attack that is also an ability cast (Zeri's Q every other attack, her passive attacks between): it arms
         // cast-armed augments for the next attack.
@@ -6159,7 +6233,16 @@ private:
         if (bladeHeal > 0) heal(bladeHeal * hsp_);
         spellbladeArmed_ = false;
         spellbladeReady_ = t_ + itemCd(get(f, "spellblade_cd"));
-        if (get(f, "spellblade_onhit") > 0) onHitAgain(e, get(f, "spellblade_onhit"));
+        if (get(f, "spellblade_onhit") > 0) {
+            // Its repeat on-hit is the attack's on-hit again, so a kit that stacks from basic attacks on-hit on that
+            // target counts it too (Nico in game 2026-12-11: Gwen gets a second Snippy stack from it).
+            if (e->uid == stackUid_) ++stackCount_;
+            // The wiki (Dusk and Dawn notes): the repeat turns every on-hit effect it applies into the spellblade's own
+            // damage type.
+            repeatType_ = get(f, "spellblade_magic") > 0 ? DamageType::Magic : DamageType::Physical;
+            onHitAgain(e, get(f, "spellblade_onhit"));
+            repeatType_.reset();
+        }
     }
     void onHitAgain(Enemy* e, double eff, const Trig* from = nullptr) {
         if (!e || !e->alive || eff <= 0) return;
@@ -6510,8 +6593,18 @@ private:
     // Surge Field: a summoner-spell zone cast as the fight opens (zone_duration seconds from the first hit; before it
     // counts too, the cast being the engage). Its cooldown starts when the zone ends, so it's up once per fight.
     bool inZone() const { return firstHitAt_ < 0 || t_ < firstHitAt_ + zoneFor_; }
+    // Basic Ability Haste that comes and goes: Ultimate Awakening's after an ultimate, Surge Field's in its zone.
+    double basicAhNow(const Ability& a) const {
+        if (a.slot == 'R') return 0.0;
+        double h = 0.0;
+        if (t_ < rBasicAhUntil_) h += FX("r_basic_ah");
+        if (zoneFor_ > 0 && inZone()) h += FX("zone_basic_ah");  // Surge Field's Basic Ability Haste
+        return h;
+    }
     double hasteFor(const Ability& a) const {
-        // One Hit Wonder: the chosen ability ignores general ability haste (its own slot's haste still counts)
+        // One Hit Wonder: the chosen ability ignores general ability haste and basic ability haste ("no longer
+        // affected by ability haste and basic ability haste", wiki 2026-12); haste augments on that ability or its
+        // slot still count (wiki notes: Bread and Butter, Dashing, Pentakill, Spin To Win...).
         bool noGeneral = false;
         for (const auto& bd : bound_)
             if (bd.idx < ch_.abilities.size() && &ch_.abilities[bd.idx] == &a && get(*bd.fx, "spell_no_haste") > 0) noGeneral = true;
@@ -6522,8 +6615,7 @@ private:
         if (a.spinning) h += FX("spin_ah");  // Spin To Win
         for (const auto& bd : bound_)
             if (bd.idx < ch_.abilities.size() && &ch_.abilities[bd.idx] == &a) h += get(*bd.fx, "spell_ah");
-        if (a.slot != 'R' && t_ < rBasicAhUntil_) h += FX("r_basic_ah");
-        if (a.slot != 'R' && zoneFor_ > 0 && inZone()) h += FX("zone_basic_ah");  // Surge Field's Basic Ability Haste
+        if (!noGeneral) h += basicAhNow(a);
         if (ultOnlyHaste_) h = a.slot == 'R' ? 1.5 * h : 0.0;
         return h;
     }
@@ -6539,13 +6631,17 @@ private:
         return phys * physMultOf(e) + magic * magicMultOf(e) + tru;
     }
     // How many times a per-stack hit counts with this many stacks (Ability::perStackOffset, perStackMax).
-    static int stackUnits(const Ability& a, int stacks) {
+    static double stackUnits(const Ability& a, int stacks) {
         const int s = a.perStackMax > 0 ? std::min(stacks, a.perStackMax) : stacks;
+        if (a.perStackShare > 0) return 1.0 + a.perStackShare * s;
         return std::max(0, s + a.perStackOffset);
     }
     int stacksFor(size_t i) const {  // attacks on the target since ability i was last cast on it
-        if (!hasPrimary() || P().uid != stackUid_) return 0;
-        return castStack_[i].first == stackUid_ ? stackCount_ - castStack_[i].second : stackCount_;
+        if (ch_.abilities[i].perStackFromHits > 0)  // or the target's own stacks from your hits (Hemorrhage)
+            return hasPrimary() && P().uid == hitStackUid_ && t_ < hitStackUntil_ ? hitStackN_ : 0;
+        const int pre = i < preStacks_.size() ? preStacks_[i] : 0;  // built on minions before the fight
+        if (!hasPrimary() || P().uid != stackUid_) return pre;
+        return pre + (castStack_[i].first == stackUid_ ? stackCount_ - castStack_[i].second : stackCount_);
     }
     int liveFeathers() {
         feathers_.erase(std::remove_if(feathers_.begin(), feathers_.end(), [this](double until) { return until <= t_; }),
@@ -6562,8 +6658,13 @@ private:
     double cooldownOf(const Ability& a) const {
         // Bonus attack speed shortens some cooldowns instead of haste (Yasuo and Yone Q: 1% per 1.67%).
         const double asCut = a.asCdPer > 0 ? std::min(a.asCdMax, a.asCdPer * (bonusAs_ + tempAs_)) : 0.0;
-        if (a.noHaste) return a.cooldown * (1.0 - asCut);
-        return a.cooldown * (1.0 - asCut) * (1.0 - cdr_) * 100.0 / (100.0 + hasteFor(a));
+        double base = a.cooldown;
+        if (a.selfStackCd > 0) {  // Rampage's stacks cut its base cooldown
+            const size_t i = static_cast<size_t>(&a - ch_.abilities.data());
+            if (i < ch_.abilities.size()) base = std::max(0.0, base - a.selfStackCd * selfStacks(i));
+        }
+        if (a.noHaste) return base * (1.0 - asCut);
+        return base * (1.0 - asCut) * (1.0 - cdr_) * 100.0 / (100.0 + hasteFor(a));
     }
 
     // ---- Augment mechanics -------------------------------------------------------------
@@ -6825,10 +6926,11 @@ private:
 
     // only: just the stacks of that augment (an ability's bound augment, on casting it).
     // onHitAgain: on-hit effects applied again: only stacks gained on basic attacks on-hit (stack_onhit_aug).
-    void stackEvent(int kind, const Bag* only = nullptr, bool onHitAgain = false) {
+    void stackEvent(int kind, const Bag* only = nullptr, bool onHitAgain = false, bool perTargetOnly = false) {
         for (auto& s : stacks_) {
             if (only && s.fx != only) continue;
             const Bag& f = *s.fx;
+            if (perTargetOnly && get(f, s.p + "per_target") <= 0) continue;
             const int on = static_cast<int>(get(f, s.p + "on"));
             if (onHitAgain ? get(f, s.p + "onhit_aug") <= 0
                            : on != kind && !(on == OnHit && (kind == OnAttack || kind == OnAbility)) &&
@@ -8084,6 +8186,7 @@ bool Fight::step() {
             if (primary_ >= 0) castAbility(i, ct);
             castingR_ = false;
             castStack_[i] = {stackUid_, stackCount_};  // the stacks it used up
+            if (i < preStacks_.size()) preStacks_[i] = 0;
             readyAt_[i] = t_ + cooldownOf(a) / (a.slot == 'R' ? rules_.ultUse : 1.0);
             if (a.ammo > 1 && !isChain(a)) {  // stored charges: the next one is up after the gap; each recharges on its own
                 const double every = readyAt_[i] - t_;

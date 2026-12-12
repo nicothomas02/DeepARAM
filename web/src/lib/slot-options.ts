@@ -72,17 +72,29 @@ export const SLOT_ALL_PER = 8;
  * against each other by DeepScore (Most popular: by buys there), with its share of that slot's buys. Any style: the
  * filter compares what players actually buy at that point, the card's path or not. `inPath` marks the card's own pick.
  */
-export function slotAll(rows: ItemRow[], counts: SlotCounts | undefined, path: number[] = [], per = SLOT_ALL_PER): (Omit<SlotView, "deep" | "popular"> & { deep: (SlotOption & { share: number })[]; popular: (SlotOption & { share: number })[] })[] {
+export function slotAll(
+  rows: ItemRow[],
+  counts: SlotCounts | undefined,
+  path: number[] = [],
+  per = SLOT_ALL_PER,
+  /** Each slot's DeepScores (champion-page.ts slotDeepScores; index 0 = 1st item): the slot ranks by these, and each
+   *  option carries its own (Nico 2026-12-12: the score when the item is bought in that slot). */
+  atSlot?: Map<number, number | undefined>[],
+): (Omit<SlotView, "deep" | "popular"> & { deep: (SlotOption & { share: number; deepScore?: number })[]; popular: (SlotOption & { share: number; deepScore?: number })[] })[] {
   if (!counts) return [];
   const byBase = new Map<number, ItemRow>();
   for (const r of rows) if (r.items.length === 1 && (r.tier === undefined || r.tier === "legendary") && !byBase.has(base(r.items[0]))) byBase.set(base(r.items[0]), r);
-  const ds = (id: number) => byBase.get(id)?.deepScore ?? -Infinity;
   const slots = Math.max(0, ...Object.values(counts).map((c) => c.length));
   return Array.from({ length: Math.min(6, slots) }, (_, k) => {
+    const score = (id: number) => {
+      const r = byBase.get(id);
+      return atSlot?.[k] && r ? atSlot[k].get(r.items[0]) : r?.deepScore;
+    };
+    const ds = (id: number) => score(id) ?? -Infinity;
     const at = (id: number) => counts[String(id)]?.[k] ?? 0;
     const total = Object.values(counts).reduce((t, c) => t + (c[k] ?? 0), 0);
     const cands = [...byBase.keys()].filter((id) => at(id) >= SLOT_MIN_BUYS);
-    const opt = (id: number) => ({ id: byBase.get(id)?.items[0] ?? id, buys: at(id), inPath: base(path[k] ?? -1) === id, share: total ? at(id) / total : 0 });
+    const opt = (id: number) => ({ id: byBase.get(id)?.items[0] ?? id, buys: at(id), inPath: base(path[k] ?? -1) === id, share: total ? at(id) / total : 0, deepScore: score(id) });
     return {
       slot: k + 1,
       buys: total,

@@ -80,10 +80,3 @@ function buildWho(): NonNullable<TeamFitData["buildWho"]> {
   }
   return { antiheal: d.antiheal, item: best, fang: d.fang, items };
 }
-/** Changes whenever the data does, so browsers never pair a new page with an old cached copy. */
-export function teamFitVersion() {
-  let h = 0;
-  for (const ch of JSON.stringify(teamFitData()))
-    h = (Math.imul(h, 31) + ch.charCodeAt(0)) | 0;
-  return (h >>> 0).toString(36);
-}

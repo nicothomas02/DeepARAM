@@ -216,7 +216,9 @@
     showPlay(true);
     // Titles ("the Loose Cannon") are English only, so other languages show the name alone.
     $("title").textContent = champ.name;
-    $("total").textContent = fight.duration.toFixed(1);
+    // The clock reads the fight's own length, as "This fight" does (site review 2026-12-12: 12.4 s there, 16.4 s here):
+    // a fight that ends with your death plays on a few seconds after it (prepare), with the clock stopped at the end.
+    $("total").textContent = fight.length.toFixed(1);
     try { history.replaceState(null, "", "#" + champ.id); } catch (e) { /* sandboxed */ }
     renderBuild();
     renderAbilities();
@@ -2463,6 +2465,13 @@
   }
 
   // ---------- side panels ----------
+  /** Whether the enemies came in one after another (each at its own moment, as with one enemy per fight) rather than
+   *  several together. They can overlap: the next one arrives on a schedule, not when the last falls.
+   *  @param {SimFight} f */
+  function oneByOne(f) {
+    const at = f.events.filter((e) => e.k === "spawn").map((e) => e.t.toFixed(2));
+    return new Set(at).size === at.length;
+  }
   function renderBuild() {
     const b = $("build"); b.textContent = "";
     for (const it of trace.build.items) {
@@ -2484,7 +2493,9 @@
       [T("Time alive"), T("{n} s", { n: (sm.time_alive || 0).toFixed(1) })],
       [T("Kills / min"), sm.kills_per_minute.toFixed(1)],
       [T("This fight"), T("{n} s", { n: f.duration.toFixed(1) })],
-      [f.team.length === 1 ? T("Enemy") : T("Enemies"), f.team.length === 1 ? enemyName(f.team[0]) : T("vs {n} champions", { n: f.team.length })],
+      // One after another (a 1v1 replay brings its opponents in one by one, site review 2026-12-12: "vs 5 champions"
+      // read as five at once) or several together.
+      [f.team.length === 1 ? T("Enemy") : T("Enemies"), f.team.length === 1 ? enemyName(f.team[0]) : oneByOne(fight) ? T("{n} opponents, one after another", { n: f.team.length }) : T("vs {n} champions", { n: f.team.length })],
     ];
     const box = $("stats"); box.textContent = "";
     for (const [k, v] of st) {
@@ -3417,7 +3428,7 @@
       drawPlayhead();
       drawCooldowns(t);
       renderBars(s);
-      $("now").textContent = t.toFixed(1);
+      $("now").textContent = Math.min(t, fight.length).toFixed(1);
     }
     lastWork = performance.now() - now;
     requestAnimationFrame(frame);

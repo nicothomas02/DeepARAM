@@ -364,11 +364,46 @@ test("champion All items: item options by buying slot", async ({ page }) => {
   const open = panel.locator(".cp-slot-open");
   await expect(open.locator(".cp-path:not([hidden]) li").first()).toBeVisible();
   await expect(open.locator(".cp-path:not([hidden]) li.cp-slot-pick")).toHaveCount(1);
+  // 2026-12-12 (Nico: "deepscore adjusted for item when taken at certain slot like first"): the slot's own DeepScore
+  await expect(open.locator(".cp-path:not([hidden]) li .cp-slot-at").first()).toHaveText("Slot 1");
   const deep = await open.locator(".cp-path:not([hidden]) li").allInnerTexts();
   await open.getByRole("button", { name: "Most popular" }).click();
   await expect.poll(() => open.locator(".cp-path:not([hidden]) li").allInnerTexts()).not.toEqual(deep);
   await seg.getByRole("button", { name: "All" }).click();
   await expect(panel.locator(".cp-slot-open")).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+// 2026-12-11 (Nico: "toggle for assuming no augments impacting build and toggle that assumes any, indicating affected
+// items with icon and hover of augment(s)"): No augments is the default; Any augments brings the augment-driven players
+// back and marks the items augments lead to with those augments' icons.
+test("champion All items: No augments | Any augments", async ({ page }) => {
+  await page.goto("/champions/Zeri#all-items");
+  const panel = page.locator("#all-items");
+  await panel.scrollIntoViewIfNeeded();
+  const view = panel.locator(".cp-items-view");
+  const none = view.getByRole("button", { name: "No augments" });
+  const any = view.getByRole("button", { name: "Any augments" });
+  await expect(none).toHaveAttribute("aria-pressed", "true");
+  await expect(panel.locator(".cp-tile").first()).toBeVisible();
+  const drivers = () => panel.locator(".cp-tile-note[aria-label*='Leads players to this item']").count();
+  expect(await drivers()).toBe(0);
+  await any.click();
+  await expect(any).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(drivers).toBeGreaterThan(0);
+  // the view holds while a slot is open and back; the switch stays beside the slots and moves the slot's DeepScores too
+  // (Nico chose "All three", 2026-12-12)
+  await panel.locator(".cp-slot-seg").getByRole("button", { name: "1st item" }).click();
+  const slotList = () => panel.locator(".cp-slot-open .cp-path:not([hidden]) li").allInnerTexts();
+  await expect(panel.locator(".cp-slot-open .cp-path:not([hidden]) li").first()).toBeVisible();
+  const anyList = await slotList();
+  await none.click();
+  await expect.poll(slotList).not.toEqual(anyList);
+  await any.click();
+  await expect.poll(slotList).toEqual(anyList);
+  await panel.locator(".cp-slot-seg").getByRole("button", { name: "All" }).click();
+  await expect(panel.locator(".cp-items-view").getByRole("button", { name: "Any augments" })).toHaveAttribute("aria-pressed", "true");
+  expect(await drivers()).toBeGreaterThan(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
@@ -434,6 +469,20 @@ test("champion build tabs: play shares add up to 100% at most", async ({ page })
   );
   expect(pct.length).toBeGreaterThan(1);
   expect(pct.reduce((a, b) => a + b, 0)).toBeLessThanOrEqual(101);
+});
+
+// 2026-12-11 (Nico: "something for each augment to display as context ... e.g. Blunt Force average gain on that champ
+// next to name"): chips beside augment names, numbers on hover, focus or tap; estimates marked with ≈. No win rates.
+test("champion augments: context chips beside the names", async ({ page }) => {
+  await page.goto("/champions/Zeri");
+  const chips = page.locator(".cp-aug-compact .cp-aug-chip");
+  await expect(chips.first()).toBeAttached();
+  const tips = await chips.evaluateAll((els) => els.map((e) => e.getAttribute("aria-label") ?? ""));
+  expect(tips.length).toBeGreaterThan(3);
+  expect(tips.some((t) => /at level 18/.test(t))).toBe(true);
+  for (const t of tips) expect(t).not.toMatch(/win rate/i);
+  for (const t of tips.filter((x) => x.startsWith("≈"))) expect(t).toMatch(/Estimated/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
 // Nico 2026-12-11 ("remove situational items, maybe incorporate augment icon hover on all items section for ones to

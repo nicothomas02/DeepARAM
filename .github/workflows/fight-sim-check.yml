@@ -116,14 +116,17 @@ jobs:
     # in place of the last one, flagging crashes, impossible numbers, outliers and champion-specific odd results.
     # Public data only (simulator/tools/build_sweep.py). About 10 minutes on 4 cores.
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - name: Build the simulator
         run: make -C simulator mayhem_sim
       - name: Sweep builds
         run: |
-          python3 simulator/tools/build_sweep.py --sweep --trials 100 --out "$RUNNER_TEMP/build-sweep.json" --md "$RUNNER_TEMP/build-sweep.md"
+          # Augment checks at 1, 3 and 5 enemies (an effect can be live in one fight size and dead in another) and
+          # each on-hit augment paired with Ethereal Weapon (Nico 2026-12-11: check every mechanic fires, including
+          # through ability on-hits).
+          python3 simulator/tools/build_sweep.py --sweep --sizes 1,3,5 --pairs --trials 100 --out "$RUNNER_TEMP/build-sweep.json" --md "$RUNNER_TEMP/build-sweep.md"
           cat "$RUNNER_TEMP/build-sweep.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Sweep items and augments against the game files and the wiki
         # simulator/tools/object_sweep.py: every modeled item and augment's stats, passive values, Mayhem overrides,

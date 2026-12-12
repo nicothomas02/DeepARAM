@@ -31,7 +31,7 @@ export default function ItemNotes({ notes, item }: { notes: ItemNote[]; item: { 
     <span className="cp-tile-notes">
       {notes.map((n) =>
         "augment" in n ? (
-          <TipButton key={`a${n.augment}`} className="cp-tile-note" parts={[{ augment: n.augment, en: n.name }, { t: n.why }]}>
+          <TipButton key={`a${n.augment}`} className="cp-tile-note" parts={[{ augment: n.augment, en: n.name }, { t: n.why, v: n.v }]}>
             {/* eslint-disable-next-line @next/next/no-img-element -- self-hosted 18px augment icon */}
             <img className="round" src={`/icons/augments/${n.augment}.webp`} alt="" width={18} height={18} loading="lazy" />
           </TipButton>

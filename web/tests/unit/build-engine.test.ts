@@ -826,10 +826,12 @@ describe("build engine", () => {
     // Mikael's Blessing beat the app's 6th item, Shurelya's Battlesong
     const ids = (c: string, taken: number[]) => plan({ champ: champs.find((x) => x.id === c)!, kinds: k, picks: p0, fit: null,
       game: { champ: c, items: [], level: 9, gold: 0, t: 500, dead: false }, taken }).path.map((x) => itemId(x.icon) % 10000);
-    // since the 12-08 stats Yuumi's own path already ends in a heal and shield power item with no Shurelya's (Mikael's
-    // Blessing, then since 2026-12-11 Echoes of Helia: a card slot swap, Nico's card "Swap when real + sim agree")
+    // since the 12-08 stats Yuumi's own path already holds a heal and shield power item with no Shurelya's (Mikael's
+    // Blessing, then since 2026-12-11 Echoes of Helia: a card slot swap, Nico's card "Swap when real + sim agree"; since
+    // the 12-12 stats Dawncore, Ardent Censer and Staff of Flowing Water, the items the volleys' openings name)
+    const hsp = new Set([3222, 6620, ...Object.values((AUGMENT_OPENS["3163"] ?? {}) as Record<string, { item: number; alts: number[] }>).flatMap((o) => [o.item, ...o.alts]).map((x) => x % 10000)]);
     expect(ids("Yuumi", [3163])).not.toContain(2065);
-    expect(ids("Yuumi", [3163]).some((i) => i === 3222 || i === 6620)).toBe(true);
+    expect(ids("Yuumi", [3163]).some((i) => hsp.has(i))).toBe(true);
     // Each opening is tied to the utility item it beat on the path it was tested on (vs). Where that item is on the
     // champion's path today it gives way to the heal and shield power item, in its slot, and the path keeps six items;
     // where today's path no longer plans it the opening changes nothing. (16.24's first day: Renata's 5th item became

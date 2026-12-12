@@ -79,5 +79,9 @@
  "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.": "各チャンピオンのページに表示されるビルドを、テストサーバーの数値でシミュレーターにかけ直したものです。数値は集団戦でのデフォルトビルドの変化、各行はビルド同士の差がどう動くかを示します。",
  "No champion's builds move by more than 1% on the test server's numbers.": "テストサーバーの数値では、1%を超えて動くチャンピオンのビルドはありません。",
  "1 more champion is reached by a change, but its builds move by less than 1%.": "変更の影響を受けるチャンピオンがあと1体いますが、ビルドの変化は1%未満です。",
- "{n} more champions are reached by a change, but their builds move by less than 1%.": "変更の影響を受けるチャンピオンがあと{n}体いますが、ビルドの変化は1%未満です。"
+ "{n} more champions are reached by a change, but their builds move by less than 1%.": "変更の影響を受けるチャンピオンがあと{n}体いますが、ビルドの変化は1%未満です。",
+ "direction": "方向",
+ "same direction": "同じ方向",
+ "opposite direction": "逆方向",
+ "too small to call": "小さすぎて判定できない"
 }
