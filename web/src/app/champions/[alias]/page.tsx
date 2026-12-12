@@ -80,6 +80,7 @@ import SimTag from "@/components/champion/SimTag";
 import { CUE_LABEL, signedPct, VERDICT_LABEL, type FunStyle } from "@/lib/fun-builds";
 import Quests from "@/components/champion/Quests";
 import AugmentTable from "@/components/champion/AugmentTable";
+import { augmentContext } from "@/lib/augment-context";
 import SectionRail from "@/components/champion/SectionRail";
 import Fold from "@/components/champion/Fold";
 import HowRankings from "@/components/HowRankings";
@@ -724,6 +725,9 @@ export default async function ChampionPage({
       </Row>
     ));
   };
+  // Chips beside each augment's name (Nico 2026-12-11): only the listed augments' context reaches the page.
+  const augCtxAll = augmentContext(c.alias);
+  const augCtx = augCtxAll ? Object.fromEntries(augRows.flatMap((a) => (augCtxAll[a.id] ? [[a.id, augCtxAll[a.id]]] : []))) : undefined;
 
   // The card's tiles for one build (Nico, 2026-11-21: everything on the card follows the build tab). Skill order and
   // spells come champion-wide from the stats, so with several builds they say they're the same for each.
@@ -1122,7 +1126,7 @@ export default async function ChampionPage({
       <h4>
         <T ns={NS}>Augments</T> <span className="cp-count">{p.augments.length}</span>
       </h4>
-      <AugmentTable rows={augRows} champion={c.alias} synergy={synergyPairs.map(publicPair)} everywhere={everywhere} patch={patchName(c.patch)} compact fit={styleFit} kit={kitByAug} destiny={headliners?.destiny ? { augment: WEAPON_OF_DESTINY_ID, item: { id: headliners.destiny.item.id, name: headliners.destiny.item.name, icon: headliners.destiny.item.icon } } : undefined} />
+      <AugmentTable rows={augRows} ctx={augCtx} champion={c.alias} synergy={synergyPairs.map(publicPair)} everywhere={everywhere} patch={patchName(c.patch)} compact fit={styleFit} kit={kitByAug} destiny={headliners?.destiny ? { augment: WEAPON_OF_DESTINY_ID, item: { id: headliners.destiny.item.id, name: headliners.destiny.item.name, icon: headliners.destiny.item.icon } } : undefined} />
     </div>
   );
   const matches = matchesByPatch();

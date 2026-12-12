@@ -3469,3 +3469,120 @@ button.cp-avoid-tag {
   height: 0.8rem;
   padding: 0;
 }
+
+/* Augment context chips beside the name (AugmentChips.tsx): stat gains at level 18, a rolled augment's forms, the
+   damage-type shift. Coloured by stat or damage type; the numbers are on hover, focus or tap. */
+.cp-aug-chips {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 0.35rem;
+  vertical-align: middle;
+}
+.tip-btn.cp-aug-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  height: 20px;
+  padding: 0 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--raised);
+  color: var(--fg);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  cursor: help;
+}
+.tip-btn.cp-aug-chip:focus::after {
+  left: 0;
+  right: auto;
+}
+.cp-aug-chip small {
+  margin-left: 0.1rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.cp-aug-chip-stat + .cp-aug-chip-stat {
+  margin-left: 0.15rem;
+}
+.cp-aug-chip small[data-s="ad"],
+.cp-aug-chip small[data-s="physical"] {
+  color: #e07a3a;
+}
+.cp-aug-chip small[data-s="ap"],
+.cp-aug-chip small[data-s="magic"] {
+  color: #3d97ec;
+}
+.cp-aug-chip small[data-s="hp"] {
+  color: #2fa36f;
+}
+.cp-aug-chip small[data-s="true"] {
+  color: var(--muted);
+}
+.cp-aug-chip-forms b {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--line);
+  color: var(--fg);
+  font-size: 0.64rem;
+}
+.cp-aug-chip-forms b:not(:first-child) {
+  margin-left: 0.15rem;
+}
+.cp-aug-chip-bar {
+  display: flex;
+  width: 18px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 2px;
+}
+.cp-aug-chip-bar [data-k="physical"] {
+  background: #e07a3a;
+}
+.cp-aug-chip-bar [data-k="magic"] {
+  background: #3d97ec;
+}
+.cp-aug-chip-bar [data-k="true"] {
+  background: #9aa0ab;
+}
+/* Narrow rows: the most telling chip only (forms, damage type, stats); the rest stay on the augment's page. */
+@media (max-width: 560px) {
+  /* the name keeps its own line; under it the chip on the left, the link and (i) marks on the right */
+  .cp-aug-compact .cp-text .cp-name:has(+ .cp-aug-chips) {
+    flex: 1 0 100%;
+  }
+  .cp-aug-chips {
+    margin: 0 auto 0 0;
+    min-width: 0;
+  }
+  .cp-aug-chip:not(:first-child),
+  .cp-aug-chip-stat + .cp-aug-chip-stat,
+  .cp-aug-chip-forms b ~ b,
+  .cp-aug-chip-forms b ~ b ~ span,
+  .cp-aug-chip-bar {
+    display: none;
+  }
+  .tip-btn.cp-aug-chip {
+    padding: 0 0.3rem;
+    font-size: 0.68rem;
+  }
+}
+.cp-aug-chip i {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--muted);
+}
+.cp-aug-chip.up {
+  color: var(--good);
+}
+.cp-aug-chip.down {
+  color: var(--bad);
+}
+.cp-aug-chip-ico {
+  flex: none;
+}
