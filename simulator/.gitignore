@@ -13,3 +13,5 @@ viewer/replay-data/sounds/
 viewer/replay-data/art/
 viewer/replay-data/pick/
 .sweep_sim
+# archive replay scratch folders (tools/archive_check.py with_removed_augments), removed after each replay
+data/.replay-augs-*/
