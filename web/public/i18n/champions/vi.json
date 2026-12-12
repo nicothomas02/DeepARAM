@@ -512,5 +512,7 @@
  "Estimated: damage per fight {v}% with it, {where}.": "Ước tính: sát thương mỗi giao tranh {v}% khi có nó, {where}.",
  "Estimated: {v} healing and shielding per fight with it, {where}.": "Ước tính: {v} hồi máu và lá chắn mỗi giao tranh khi có nó, {where}.",
  "Estimated: {v} seconds of crowd control per fight with it, {where}.": "Ước tính: {v} giây khống chế mỗi giao tranh khi có nó, {where}.",
- "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Ước tính: tỉ lệ {type} trong sát thương của tướng này, {from}% khi không có, {to}% khi có, với bản build phổ biến nhất trong Trình mô phỏng."
+ "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Ước tính: tỉ lệ {type} trong sát thương của tướng này, {from}% khi không có, {to}% khi có, với bản build phổ biến nhất trong Trình mô phỏng.",
+ "Tied with #1": "Ngang với #1",
+ "Within noise of the top pick: either is fine.": "Chênh lệch với lựa chọn đầu nằm trong sai số: chọn cái nào cũng được."
 }

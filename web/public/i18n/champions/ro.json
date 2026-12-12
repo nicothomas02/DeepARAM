@@ -512,5 +512,7 @@
  "Estimated: damage per fight {v}% with it, {where}.": "Estimat: daune pe luptă {v}% cu el, {where}.",
  "Estimated: {v} healing and shielding per fight with it, {where}.": "Estimat: {v} vindecare și scuturi pe luptă cu el, {where}.",
  "Estimated: {v} seconds of crowd control per fight with it, {where}.": "Estimat: {v} secunde de control pe luptă cu el, {where}.",
- "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Estimat: partea din daunele acestui campion care sunt {type}, {from}% fără, {to}% cu el, pe build-ul său cel mai obișnuit în Simulator."
+ "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Estimat: partea din daunele acestui campion care sunt {type}, {from}% fără, {to}% cu el, pe build-ul său cel mai obișnuit în Simulator.",
+ "Tied with #1": "La egalitate cu nr. 1",
+ "Within noise of the top pick: either is fine.": "În marja de zgomot a primei alegeri: oricare e bună."
 }
