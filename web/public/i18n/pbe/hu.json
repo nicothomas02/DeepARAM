@@ -79,5 +79,9 @@
  "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.": "Minden hős buildjei, ahogy az oldala mutatja őket, újrafuttatva a szimulátorban a tesztszerver számaival. A szám az alap build változása csapatharcokban; a sorok megmondják, mely buildek mozdulnak el egymáshoz képest.",
  "No champion's builds move by more than 1% on the test server's numbers.": "Egyik hős buildje sem változik 1%-nál többet a tesztszerver számaival.",
  "1 more champion is reached by a change, but its builds move by less than 1%.": "Egy változás még 1 hőst érint, de buildjei 1%-nál kevesebbet változnak.",
- "{n} more champions are reached by a change, but their builds move by less than 1%.": "Egy változás még {n} hőst érint, de buildjeik 1%-nál kevesebbet változnak."
+ "{n} more champions are reached by a change, but their builds move by less than 1%.": "Egy változás még {n} hőst érint, de buildjeik 1%-nál kevesebbet változnak.",
+ "direction": "irány",
+ "same direction": "azonos irány",
+ "opposite direction": "ellentétes irány",
+ "too small to call": "túl kicsi a döntéshez"
 }

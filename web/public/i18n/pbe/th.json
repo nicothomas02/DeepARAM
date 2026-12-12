@@ -79,5 +79,9 @@
  "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.": "บิลด์ของแชมเปี้ยนแต่ละตัวตามที่หน้าของมันแสดง นำมารันใหม่ในซิมูเลเตอร์ด้วยตัวเลขของเซิร์ฟเวอร์ทดสอบ ตัวเลขคือการเปลี่ยนแปลงของบิลด์เริ่มต้นในการไฟต์ทีม ส่วนแต่ละบรรทัดบอกว่าบิลด์ใดขยับเทียบกัน",
  "No champion's builds move by more than 1% on the test server's numbers.": "ด้วยตัวเลขของเซิร์ฟเวอร์ทดสอบ ไม่มีบิลด์ของแชมเปี้ยนใดขยับเกิน 1%",
  "1 more champion is reached by a change, but its builds move by less than 1%.": "มีการเปลี่ยนแปลงที่ถึงแชมเปี้ยนอีก 1 ตัว แต่บิลด์ขยับน้อยกว่า 1%",
- "{n} more champions are reached by a change, but their builds move by less than 1%.": "มีการเปลี่ยนแปลงที่ถึงแชมเปี้ยนอีก {n} ตัว แต่บิลด์ขยับน้อยกว่า 1%"
+ "{n} more champions are reached by a change, but their builds move by less than 1%.": "มีการเปลี่ยนแปลงที่ถึงแชมเปี้ยนอีก {n} ตัว แต่บิลด์ขยับน้อยกว่า 1%",
+ "direction": "ทิศทาง",
+ "same direction": "ทิศทางเดียวกัน",
+ "opposite direction": "ทิศทางตรงข้าม",
+ "too small to call": "น้อยเกินกว่าจะตัดสิน"
 }

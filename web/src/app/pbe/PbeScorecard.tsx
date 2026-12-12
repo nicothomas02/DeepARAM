@@ -1,6 +1,7 @@
 import RowLink from "@/components/RowLink";
+import { signedTenths } from "@/lib/signed-tenths";
 import { NameWords, T } from "@/components/I18n";
-import PbeHit from "./PbeHit";
+import PbeHit, { PbeDirection, PbeDirectionHead } from "./PbeHit";
 import type { forecastScorecard } from "@/lib/analysis";
 import { patchName } from "@/lib/patch-name";
 
@@ -8,7 +9,7 @@ import { patchName } from "@/lib/patch-name";
 // the measured win-rate shift of each champion (data/analysis/forecast_scorecard.py). Before the first week of
 // games it only says the forecast is saved and when the score comes.
 
-const signed = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}`;
+const signed = (v: number) => signedTenths(v);
 const pct = (v: number) => Math.round(100 * v);
 const P = ({ children, v }: { children: string; v?: Record<string, string | number> }) => (
   <T ns="pbe" v={v}>
@@ -62,7 +63,9 @@ export default function PbeScorecard({ card }: { card: ReturnType<typeof forecas
             )}
           </p>
           <div className="rank plain recap-movers">
-            <div className="rank-head muted" aria-hidden="true">
+            {/* Two marks per row (site review 2026-12-12): whether the forecast called the direction, then whether the
+                measured move landed inside its range. A move can land in range the wrong way (Vi: +0.6 called, -0.2). */}
+            <div className="rank-head muted">
               <span />
               <span />
               <span className="rank-v">
@@ -71,7 +74,10 @@ export default function PbeScorecard({ card }: { card: ReturnType<typeof forecas
               <span className="rank-v">
                 <P>measured</P>
               </span>
-              <span />
+              <PbeDirectionHead />
+              <span className="rank-v pbe-range-head">
+                <P>in range</P>
+              </span>
             </div>
             {latest.champions.map((r) => (
               <RowLink key={r.alias} href={`/champions/${r.alias}`}>
@@ -84,6 +90,7 @@ export default function PbeScorecard({ card }: { card: ReturnType<typeof forecas
                 </span>
                 <span className="rank-v muted">{signed(r.predicted_pts)}</span>
                 <span className={`rank-v ${r.measured_pts > 0.5 ? "delta-up" : r.measured_pts < -0.5 ? "delta-down" : ""}`}>{signed(r.measured_pts)}</span>
+                <PbeDirection right={r.direction} />
                 <PbeHit hit={r.in95} />
               </RowLink>
             ))}

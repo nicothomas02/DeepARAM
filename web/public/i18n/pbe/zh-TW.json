@@ -79,5 +79,9 @@
  "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.": "每位英雄頁面上顯示的出裝，以測試伺服器的數值在模擬器中重新執行。數字是預設出裝在團戰中的變化；每一行說明哪些出裝彼此之間有所變動。",
  "No champion's builds move by more than 1% on the test server's numbers.": "依測試伺服器的數值，沒有英雄的出裝變化超過 1%。",
  "1 more champion is reached by a change, but its builds move by less than 1%.": "還有 1 位英雄受到改動影響，但其出裝變化不到 1%。",
- "{n} more champions are reached by a change, but their builds move by less than 1%.": "還有 {n} 位英雄受到改動影響，但其出裝變化不到 1%。"
+ "{n} more champions are reached by a change, but their builds move by less than 1%.": "還有 {n} 位英雄受到改動影響，但其出裝變化不到 1%。",
+ "direction": "方向",
+ "same direction": "方向相同",
+ "opposite direction": "方向相反",
+ "too small to call": "幅度太小，無法判斷"
 }

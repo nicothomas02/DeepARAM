@@ -79,5 +79,9 @@
  "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.": "각 챔피언 페이지에 나오는 빌드를 테스트 서버 수치로 시뮬레이터에서 다시 돌린 결과입니다. 숫자는 한타에서 기본 빌드의 변화이고, 각 줄은 빌드끼리 어떻게 움직이는지 보여줍니다.",
  "No champion's builds move by more than 1% on the test server's numbers.": "테스트 서버 수치로는 1% 넘게 바뀌는 챔피언 빌드가 없습니다.",
  "1 more champion is reached by a change, but its builds move by less than 1%.": "변경이 닿는 챔피언이 1명 더 있지만 빌드 변화는 1% 미만입니다.",
- "{n} more champions are reached by a change, but their builds move by less than 1%.": "변경이 닿는 챔피언이 {n}명 더 있지만 빌드 변화는 1% 미만입니다."
+ "{n} more champions are reached by a change, but their builds move by less than 1%.": "변경이 닿는 챔피언이 {n}명 더 있지만 빌드 변화는 1% 미만입니다.",
+ "direction": "방향",
+ "same direction": "같은 방향",
+ "opposite direction": "반대 방향",
+ "too small to call": "판단하기엔 너무 작음"
 }
