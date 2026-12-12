@@ -229,9 +229,11 @@
  },
  "Zac": {
   "effects": {
-   "w_cdr_on_cast_hit": 1
+   "w_cdr_on_cast_hit": 1,
+   "goo_heal_max_hp_l1": 0.04,
+   "goo_heal_max_hp_l18": 0.08
   },
-  "why": "Goo: each ability that hits drops a chunk; picking it up takes 1s off Unstable Matter"
+  "why": "Goo: each ability that hits drops a chunk; picking it up takes 1s off Unstable Matter; reabsorbing a chunk restores 4-8% max Health by level (bin ZacPassiveChunkDrop HealPercent; tooltip 'Each time Zac hits an enemy with an Ability, he sheds a chunk of Goo that can be reabsorbed to restore ... Max Health'). ASSUMPTION, as for the W cut: one chunk per cast that hits, and Zac picks it up"
  },
  "Olaf": {
   "stats": {
@@ -303,9 +305,15 @@
   "effects": {
    "ad_per_bonus_hp": 0.032,
    "regen_max_hp_l1": 0.0008,
-   "regen_max_hp_l18": 0.0046
+   "regen_max_hp_l18": 0.0046,
+   "w_gray_window": 3,
+   "w_gray_early": 0.75,
+   "w_gray_store_early_l1": 0.8,
+   "w_gray_store_early_l18": 0.95,
+   "w_gray_store": 0.25,
+   "w_gray_heal": 1
   },
-  "why": "Blunt Force Trauma passive: attack damage equal to 3.2% of max Health (rank 5): 3.2% of base Health by level plus 3.2% of bonus Health. Goes Where He Pleases: regenerates MaxHealthRegen max Health every 5 seconds (bin: 0.4% at level 1 to 2.3% at 18), as a share per second; straight line between levels 1 and 18, while the game's curve is lower in mid levels (level 11: 1.15% real vs 1.5% here)"
+  "why": "Blunt Force Trauma passive: attack damage equal to 3.2% of max Health (rank 5): 3.2% of base Health by level plus 3.2% of bonus Health. Goes Where He Pleases: regenerates MaxHealthRegen max Health every 5 seconds (bin: 0.4% at level 1 to 2.3% at 18), as a share per second; straight line between levels 1 and 18, while the game's curve is lower in mid levels (level 11: 1.15% real vs 1.5% here); Heart Zapper (W, bin DrMundoW): stores 80-95% (by level) of the damage taken in its first 0.75 s and 25% for the rest of its 3 s as gray health; the recast restores 100% of it when it hits a champion (GrayHealthBigMod; 50% otherwise). ASSUMPTION: recast at the end of the 3 s, hitting a champion"
  },
  "Viego": {
   "effects": {
@@ -572,5 +580,11 @@
    "mark_window": 6
   },
   "why": "Mark of the Storm: each ability hit marks the enemy for 6 s (MarkDuration); the third mark stuns it for 1.25 s (StunDuration), or 0.5 s if it was stunned by the marks in the last 6 s (ReducedStunDuration, DiminishingReturnDuration; game file KennenPassive). Slicing Maelstrom's 6 bolts mark 6 times (marks in champion_overrides.json). ASSUMPTION: Electrical Surge's every-5th-attack mark is left out, and all of a cast's marks land at once"
+ },
+ "Graves": {
+  "effects": {
+   "sword_attack_mult": 1.5
+  },
+  "why": "New Destiny (bin GravesPassive): each attack fires 4 bullets; the first on a target deals SingleBulletDamage, each later one a third of it (MultiBulletDamage = 0.333 x single), and bullets stop on the first unit hit. The simulator's attack stands for about 2 bullets landing at range (as Quickdraw's note: about 2 pellets hit per attack). With Draw Your Sword he fights in melee range, where all 4 land, as one damage instance (Nico 2026-12-12: 'graves guarantees all pellets hit', 'Graves pellets become one instance'), so on-hit effects apply once: (1 + 3 x 0.333) / (1 + 0.333) = 1.5 times the attack. ASSUMPTION: 2 of 4 bullets at range"
  }
 }
