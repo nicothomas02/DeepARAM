@@ -492,6 +492,8 @@
  "Leaves out players an augment led to the item, as the DeepScores do.": "DeepScore처럼, 증강 때문에 이 아이템을 산 플레이어를 제외합니다.",
  "Every player, augments or not. Icons mark the augments that lead players to an item.": "증강과 관계없이 모든 플레이어. 아이콘은 아이템으로 이끄는 증강을 표시합니다.",
  "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "이 아이템으로 이끄는 증강: 구매자의 {pct}가 이런 증강을 골랐습니다. 증강 제외 보기에서는 빠집니다.",
+ "Slot {n}": "{n}번째",
+ "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "{n}번째 전설 아이템으로 샀을 때의 DeepScore: 그때 산 플레이어의 성적이며, 게임이 적으면 전체 점수에 가깝습니다.",
  "the average over {n} real builds of players who took it": "이 증강을 고른 플레이어의 실제 빌드 {n}개 평균",
  "the average over {n} real builds of this champion": "이 챔피언의 실제 빌드 {n}개 평균",
  "Rolls a form each fight. Big: {big} at level 18, {builds}. Small: +{ah} ability haste and +{ms}% move speed.": "전투마다 형태를 정합니다. 큰 형태: 18레벨에서 {big}, {builds}. 작은 형태: 스킬 가속 +{ah}, 이동 속도 +{ms}%.",

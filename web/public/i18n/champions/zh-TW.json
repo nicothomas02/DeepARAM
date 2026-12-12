@@ -492,6 +492,8 @@
  "Leaves out players an augment led to the item, as the DeepScores do.": "與 DeepScore 一致，不計因強化符文而購買該裝備的玩家。",
  "Every player, augments or not. Icons mark the augments that lead players to an item.": "所有玩家，無論是否有強化符文。圖示標出會讓玩家購買該裝備的強化符文。",
  "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "會讓玩家購買此裝備：{pct} 的購買者拿了這類強化符文。「不含強化符文」不計這些玩家。",
+ "Slot {n}": "第 {n} 件",
+ "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "作為第 {n} 件傳說裝備時的 DeepScore：當時購買它的玩家的表現；對局少時接近其總體分數。",
  "the average over {n} real builds of players who took it": "選了它的玩家 {n} 套真實出裝的平均值",
  "the average over {n} real builds of this champion": "該英雄 {n} 套真實出裝的平均值",
  "Rolls a form each fight. Big: {big} at level 18, {builds}. Small: +{ah} ability haste and +{ms}% move speed.": "每場團戰隨機一種形態。大：18 等時 {big}，{builds}。小：+{ah} 技能急速和 +{ms}% 移動速度。",

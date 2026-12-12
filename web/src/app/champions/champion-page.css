@@ -176,14 +176,16 @@
 .cp-best-augs .cp-named.rarity-silver .cp-icon {
   box-shadow: 0 0 0 2px var(--silver, #9aa3ad);
 }
-.cp-game .cp-slot-opts .cp-named {
+.cp-game .cp-slot-opts .cp-named,
+#all-items .cp-slot-opts .cp-named {
   display: flex;
   align-items: center;
   gap: 0.45rem;
   width: auto;
   text-align: left;
 }
-.cp-game .cp-slot-opts .cp-named > small {
+.cp-game .cp-slot-opts .cp-named > small,
+#all-items .cp-slot-opts .cp-named > small {
   display: inline;
   color: var(--fg);
   font-size: 14px;
@@ -2173,11 +2175,13 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
 }
 /* Items 4 to 6, one row per slot (Nico, 2026-11-24): the build's own pick first, marked, then the options to swap
    in, best DeepScore first, each with its DeepScore and a quieter win and pick rate line. Rows wrap on narrow cards. */
-.cp-game .cp-slot-rows {
+.cp-game .cp-slot-rows,
+#all-items .cp-slot-rows {
   display: grid;
   gap: 0;
 }
-.cp-game .cp-slot-row {
+.cp-game .cp-slot-row,
+#all-items .cp-slot-row {
   display: grid;
   grid-template-columns: 4.5rem minmax(0, 1fr);
   align-items: start;
@@ -2185,16 +2189,19 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   padding: 0.5rem 0;
   border-top: 1px solid var(--line, rgba(127, 127, 127, 0.18));
 }
-.cp-game .cp-slot-row:first-child {
+.cp-game .cp-slot-row:first-child,
+#all-items .cp-slot-row:first-child {
   border-top: 0;
   padding-top: 0;
 }
-.cp-game .cp-slot-row h5 {
+.cp-game .cp-slot-row h5,
+#all-items .cp-slot-row h5 {
   margin: 0.45rem 0 0;
   font-size: 14px;
   color: var(--muted, inherit);
 }
-.cp-game .cp-slot-opts {
+.cp-game .cp-slot-opts,
+#all-items .cp-slot-opts {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -2227,41 +2234,51 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
 }
 /* Two options a row on a folded phone. */
 @media (max-width: 560px) {
-  .cp-game .cp-slot-open .cp-slot-opts {
+  .cp-game .cp-slot-open .cp-slot-opts,
+  #all-items .cp-slot-open .cp-slot-opts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.4rem;
   }
-  .cp-game .cp-slot-open .cp-slot-opts li {
+  .cp-game .cp-slot-open .cp-slot-opts li,
+  #all-items .cp-slot-open .cp-slot-opts li {
     padding: 0.3rem 0.35rem;
   }
 }
-.cp-game .cp-slot-opts li {
+.cp-game .cp-slot-opts li,
+#all-items .cp-slot-opts li {
   display: grid;
   gap: 0.15rem;
   padding: 0.35rem 0.5rem;
   border-radius: 8px;
   min-width: 0;
 }
-.cp-game .cp-slot-opts li.cp-slot-pick {
+.cp-game .cp-slot-opts li.cp-slot-pick,
+#all-items .cp-slot-opts li.cp-slot-pick {
+  background: rgba(106, 169, 255, 0.12);
   background: color-mix(in srgb, var(--accent, #6aa9ff) 12%, transparent);
+  box-shadow: inset 0 0 0 1px rgba(106, 169, 255, 0.45);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent, #6aa9ff) 45%, transparent);
 }
-.cp-game .cp-slot-opts .cp-icon {
+.cp-game .cp-slot-opts .cp-icon,
+#all-items .cp-slot-opts .cp-icon {
   width: 30px;
   height: 30px;
 }
-.cp-game .cp-slot-nums {
+.cp-game .cp-slot-nums,
+#all-items .cp-slot-nums {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.1rem 0.5rem;
   font-size: 14px;
 }
-.cp-game .cp-slot-nums small {
+.cp-game .cp-slot-nums small,
+#all-items .cp-slot-nums small {
   font-size: 13px;
   color: var(--muted, inherit);
 }
-.cp-game .cp-slot-nums .cp-slot-tag {
+.cp-game .cp-slot-nums .cp-slot-tag,
+#all-items .cp-slot-nums .cp-slot-tag {
   flex-basis: 100%;
   color: var(--accent, #6aa9ff);
   font-weight: 600;
@@ -3586,6 +3603,18 @@ button.cp-avoid-tag {
 .cp-aug-chip-ico {
   flex: none;
 }
+/* All items by slot: the DeepScore is the slot's own, marked "Slot N" (Ranked.tsx SlotChip). */
+.tip-btn.cp-slot-at {
+  margin-left: 0.3rem;
+  padding: 0 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.5;
+  vertical-align: middle;
+}
 /* All items: the slot filter and the No augments | Any augments switch on one row (SlotPicker allBar), wrapping on a
    phone. */
 .cp-slot-bar {
@@ -3597,4 +3626,15 @@ button.cp-avoid-tag {
 .cp-seg.cp-items-view .tip-btn {
   padding: 0.3rem 0.75rem;
   font-size: 0.875rem;
+}
+/* its tips open under the switch's left edge, so a narrow window doesn't clip them at the panel's left edge */
+.cp-seg.cp-items-view {
+  position: relative;
+}
+.cp-seg.cp-items-view .tip-btn {
+  position: static;
+}
+.cp-seg.cp-items-view .tip-btn:focus::after {
+  left: 0;
+  right: auto;
 }

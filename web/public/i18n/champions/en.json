@@ -490,6 +490,8 @@
  "Leaves out players an augment led to the item, as the DeepScores do.": "Leaves out players an augment led to the item, as the DeepScores do.",
  "Every player, augments or not. Icons mark the augments that lead players to an item.": "Every player, augments or not. Icons mark the augments that lead players to an item.",
  "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.",
+ "Slot {n}": "Slot {n}",
+ "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.",
  "the average over {n} real builds of players who took it": "the average over {n} real builds of players who took it",
  "the average over {n} real builds of this champion": "the average over {n} real builds of this champion",
  "Rolls a form each fight. Big: {big} at level 18, {builds}. Small: +{ah} ability haste and +{ms}% move speed.": "Rolls a form each fight. Big: {big} at level 18, {builds}. Small: +{ah} ability haste and +{ms}% move speed.",

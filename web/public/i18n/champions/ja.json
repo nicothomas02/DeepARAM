@@ -547,6 +547,8 @@
  "Leaves out players an augment led to the item, as the DeepScores do.": "DeepScoreと同様に、オーグメントがきっかけでこのアイテムを買ったプレイヤーを除きます。",
  "Every player, augments or not. Icons mark the augments that lead players to an item.": "オーグメントの有無を問わず全プレイヤー。アイコンはそのアイテムにつながるオーグメントです。",
  "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "このアイテムにつながる: 購入者の{pct}がそうしたオーグメントを取得。「オーグメントなし」では除外します。",
+ "Slot {n}": "{n}番目",
+ "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "{n}番目のレジェンダリーとして買ったときのDeepScore。その時点で買ったプレイヤーの成績で、試合が少ない場合は全体のスコアに近くなります。",
  "the average over {n} real builds of players who took it": "取得したプレイヤーの実際のビルド{n}件の平均",
  "the average over {n} real builds of this champion": "このチャンピオンの実際のビルド{n}件の平均",
  "Rolls a form each fight. Big: {big} at level 18, {builds}. Small: +{ah} ability haste and +{ms}% move speed.": "戦闘ごとに形態を抽選。ビッグ: レベル18で{big}（{builds}）。スモール: スキルヘイスト+{ah}、移動速度+{ms}%。",

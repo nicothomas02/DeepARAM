@@ -492,6 +492,8 @@
  "Leaves out players an augment led to the item, as the DeepScores do.": "Mengecualikan pemain yang dibawa augment ke item ini, seperti DeepScore.",
  "Every player, augments or not. Icons mark the augments that lead players to an item.": "Semua pemain, dengan augment atau tidak. Ikon menandai augment yang membawa pemain ke item.",
  "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "Membawa pemain ke item ini: {pct} pembelinya mengambil augment seperti itu. Tanpa augment mengecualikan mereka.",
+ "Slot {n}": "Slot {n}",
+ "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "DeepScore saat menjadi item legendaris ke-{n}: hasil pembeli yang membelinya saat itu, mendekati skor keseluruhan bila game sedikit.",
  "the average over {n} real builds of players who took it": "rata-rata dari {n} build nyata pemain yang mengambilnya",
  "the average over {n} real builds of this champion": "rata-rata dari {n} build nyata champion ini",
  "Rolls a form each fight. Big: {big} at level 18, {builds}. Small: +{ah} ability haste and +{ms}% move speed.": "Mengundi wujud tiap pertarungan. Besar: {big} di level 18, {builds}. Kecil: +{ah} ability haste dan +{ms}% move speed.",

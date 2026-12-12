@@ -492,6 +492,8 @@
  "Leaves out players an augment led to the item, as the DeepScores do.": "Lasă deoparte jucătorii pe care un augment i-a dus la obiect, ca DeepScore-urile.",
  "Every player, augments or not. Icons mark the augments that lead players to an item.": "Toți jucătorii, cu sau fără augmente. Pictogramele marchează augmentele care duc la un obiect.",
  "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "Duce jucătorii la acest obiect: {pct} dintre cumpărători au luat un astfel de augment. Fără augmente îi lasă deoparte.",
+ "Slot {n}": "Locul {n}",
+ "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "DeepScore-ul când este obiectul legendar numărul {n}: cum s-au descurcat cei care l-au cumpărat atunci, aproape de scorul general unde sunt puține meciuri.",
  "the average over {n} real builds of players who took it": "media a {n} build-uri reale ale jucătorilor care l-au luat",
  "the average over {n} real builds of this champion": "media a {n} build-uri reale ale acestui campion",
  "Rolls a form each fight. Big: {big} at level 18, {builds}. Small: +{ah} ability haste and +{ms}% move speed.": "Alege o formă la fiecare luptă. Mare: {big} la nivelul 18, {builds}. Mică: +{ah} grăbire abilități și +{ms}% viteză de mișcare.",

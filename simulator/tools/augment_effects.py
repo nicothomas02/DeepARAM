@@ -85,7 +85,9 @@ SPEC = {
                        "trig_shield_duration": 3},
            "note": "shield duration 3 s from the League wiki (the client spell carries none); its 5 s cooldown is each "
                    "ability's own " + PER_SPELL},
-    1019: {"effects": {"ah_dash": dv("Haste")}},
+    1019: {"effects": {"ah_dash": dv("Haste"), "attack_dash_as": 1.25},
+           "note": "attack_dash_as: on a kit that dashes with its attacks (Kalista) it grants 125% bonus attack speed "
+                   "instead (League wiki notes, not in the augment's game data)"},
     1020: {"effects": {"low_heal_max_hp": dv("HealAmount"), "low_heal_threshold": dv("HealthThreshold"),
                        "low_heal_cd": dv("Cooldown"), "low_heal_over": dv("Duration")},
            "note": "healed over Duration seconds (lost if you die first); back at the fight's start as often as real "

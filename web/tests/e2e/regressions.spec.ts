@@ -364,6 +364,8 @@ test("champion All items: item options by buying slot", async ({ page }) => {
   const open = panel.locator(".cp-slot-open");
   await expect(open.locator(".cp-path:not([hidden]) li").first()).toBeVisible();
   await expect(open.locator(".cp-path:not([hidden]) li.cp-slot-pick")).toHaveCount(1);
+  // 2026-12-12 (Nico: "deepscore adjusted for item when taken at certain slot like first"): the slot's own DeepScore
+  await expect(open.locator(".cp-path:not([hidden]) li .cp-slot-at").first()).toHaveText("Slot 1");
   const deep = await open.locator(".cp-path:not([hidden]) li").allInnerTexts();
   await open.getByRole("button", { name: "Most popular" }).click();
   await expect.poll(() => open.locator(".cp-path:not([hidden]) li").allInnerTexts()).not.toEqual(deep);
@@ -389,8 +391,16 @@ test("champion All items: No augments | Any augments", async ({ page }) => {
   await any.click();
   await expect(any).toHaveAttribute("aria-pressed", "true");
   await expect.poll(drivers).toBeGreaterThan(0);
-  // the view holds while a slot is open and back
+  // the view holds while a slot is open and back; the switch stays beside the slots and moves the slot's DeepScores too
+  // (Nico chose "All three", 2026-12-12)
   await panel.locator(".cp-slot-seg").getByRole("button", { name: "1st item" }).click();
+  const slotList = () => panel.locator(".cp-slot-open .cp-path:not([hidden]) li").allInnerTexts();
+  await expect(panel.locator(".cp-slot-open .cp-path:not([hidden]) li").first()).toBeVisible();
+  const anyList = await slotList();
+  await none.click();
+  await expect.poll(slotList).not.toEqual(anyList);
+  await any.click();
+  await expect.poll(slotList).toEqual(anyList);
   await panel.locator(".cp-slot-seg").getByRole("button", { name: "All" }).click();
   await expect(panel.locator(".cp-items-view").getByRole("button", { name: "Any augments" })).toHaveAttribute("aria-pressed", "true");
   expect(await drivers()).toBeGreaterThan(0);

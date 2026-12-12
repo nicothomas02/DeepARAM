@@ -492,6 +492,8 @@
  "Leaves out players an augment led to the item, as the DeepScores do.": "ไม่นับผู้เล่นที่ซื้อไอเทมนี้เพราะออคเมนต์ เหมือนกับ DeepScore",
  "Every player, augments or not. Icons mark the augments that lead players to an item.": "ผู้เล่นทุกคน ไม่ว่าจะมีออคเมนต์หรือไม่ ไอคอนแสดงออคเมนต์ที่ทำให้ผู้เล่นซื้อไอเทม",
  "Leads players to this item: {pct} of its buyers took an augment that does. No augments leaves them out.": "ทำให้ผู้เล่นซื้อไอเทมนี้: {pct} ของผู้ซื้อเลือกออคเมนต์แบบนี้ มุมมองไม่รวมออคเมนต์จะไม่นับพวกเขา",
+ "Slot {n}": "ช่อง {n}",
+ "The DeepScore when it is legendary item number {n}: how its buyers did when they bought it then, close to its overall score where few games show it.": "DeepScore เมื่อเป็นไอเทมระดับตำนานชิ้นที่ {n}: ผลของผู้ที่ซื้อตอนนั้น ใกล้คะแนนรวมเมื่อมีเกมน้อย",
  "the average over {n} real builds of players who took it": "ค่าเฉลี่ยจากบิลด์จริง {n} บิลด์ของผู้เล่นที่เลือก",
  "the average over {n} real builds of this champion": "ค่าเฉลี่ยจากบิลด์จริง {n} บิลด์ของแชมเปี้ยนนี้",
  "Rolls a form each fight. Big: {big} at level 18, {builds}. Small: +{ah} ability haste and +{ms}% move speed.": "สุ่มร่างทุกการต่อสู้ ใหญ่: {big} ที่เลเวล 18 ({builds}) เล็ก: +{ah} ความเร่งสกิล และ +{ms}% ความเร็วเคลื่อนที่",
