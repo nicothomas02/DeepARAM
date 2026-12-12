@@ -201,7 +201,7 @@ function DestinyLine({ d, pop }: { d: DestinyChampionRow; pop: boolean }) {
               <DestinyItem item={x.item} />
             </Choice>
           ))}
-        <Others list={others.map((o) => ({ key: String(o.item.id), icon: o.item.icon, name: { item: o.item.id, en: o.item.name }, score: o.score, games: o.games, share: o.share, lead: o.lead }))} />
+        <Others list={others.map((o) => ({ key: String(o.item.id), icon: o.item.icon, name: { item: o.item.id, en: o.item.name }, label: <Name kind="items" id={o.item.id}>{o.item.name}</Name>, score: o.score, games: o.games, share: o.share, lead: o.lead }))} />
       </div>
     </Line>
   );
@@ -214,7 +214,7 @@ function PentakillLine({ p, pop }: { p: PentakillRow; pop: boolean }) {
   const laterList = (pop ? byGames(p.level18Options) : p.level18Options).filter((o) => o.slot !== startSlot);
   const later = pop ? laterList[0] : p.level18Options.find((o) => o.slot === p.level18);
   const laterSlot = later?.slot ?? p.level18;
-  const other = (o: EmpowerOption) => ({ key: o.slot, icon: o.icon, name: { ability: `${p.champion}.${o.slot}`, en: o.name ? `${o.slot} · ${o.name}` : o.slot }, score: o.score, games: o.games, share: o.share, lead: o.lead });
+  const other = (o: EmpowerOption) => ({ key: o.slot, icon: o.icon, name: { ability: `${p.champion}.${o.slot}`, en: o.name ? `${o.slot} · ${o.name}` : o.slot }, label: o.slot, score: o.score, games: o.games, share: o.share, lead: o.lead });
   return (
     <Line label="Pentakill" cells={null}>
       <div className="cp-choices">
@@ -239,9 +239,12 @@ function PentakillLine({ p, pop }: { p: PentakillRow; pop: boolean }) {
   );
 }
 
-type Other = { key: string; icon: string; name: TipPart; score: number; games: number; share: number; lead: boolean };
+// label: the option's short name (an ability's key, an item's name), shown on phones only (site review 2026-12-12: a
+// row of bare rings read as numbers with no names).
+type Other = { key: string; icon: string; name: TipPart; label: React.ReactNode; score: number; games: number; share: number; lead: boolean };
 
-/** The other options under a pick, in the view's order: icon and DeepScore ring, the rest on hover, focus or tap. */
+/** The other options under a pick, in the view's order: icon and DeepScore ring, the rest on hover, focus or tap. A score
+ *  under 10 shows its tier letter, dimmed, its number on hover (a "2" or a "0" read as broken data). */
 function Others({ list }: { list: Other[] }) {
   if (!list.length) return null;
   return (
@@ -252,7 +255,7 @@ function Others({ list }: { list: Other[] }) {
       {list.map((o) => (
         <TipButton
           key={o.key}
-          className={o.lead ? "cp-other" : "cp-other cp-other-few"}
+          className={["cp-other", !o.lead && "cp-other-few", Math.round(o.score) < 10 && "cp-other-low"].filter(Boolean).join(" ")}
           parts={[
             o.name,
             { t: "DeepScore {n}", ns: "champions", v: { n: o.score } },
@@ -263,7 +266,10 @@ function Others({ list }: { list: Other[] }) {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {o.icon && <img className="cp-icon" src={o.icon} alt="" width={24} height={24} loading="lazy" />}
-          <DeepScore value={o.score} static />
+          <span className="cp-other-label" aria-hidden="true">
+            {o.label}
+          </span>
+          <DeepScore value={o.score} static floor={10} />
         </TipButton>
       ))}
     </div>
