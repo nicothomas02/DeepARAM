@@ -251,12 +251,13 @@
   },
   "effects": {
    "stack_on": 3,
+   "stack_per_target": 1,
    "stack_max": 12,
    "stack_duration": 5,
    "stack_ad_l1": 1.8,
    "stack_ad_l18": 15.0
   },
-  "why": "Determination: a stack per hit on a champion (5s, up to 12), each 1.5-2.8% AD, doubled at 12 stacks (about 15 AD a stack at 18 counting the doubling evenly); Grim Deliverance passive: 30% armor penetration"
+  "why": "Determination: a stack per champion hit by each attack and ability (5s, up to 12; League wiki Cultivation of War), each 1.5-2.8% AD, doubled at 12 stacks (about 15 AD a stack at 18 counting the doubling evenly); Grim Deliverance passive: 30% armor penetration"
  },
  "Hecarim": {
   "stats": {

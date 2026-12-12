@@ -197,6 +197,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
     k.reviveDelay = d["revive_delay"].asNumber(0.0);
     k.deathChance = d["chance"].asNumber(1.0);
     k.deathNeedsR = d["needs_r"].asBool(false);
+    k.deathNeedsStacks = static_cast<int>(d["needs_stacks"].asNumber(0));
     k.deathAs = d["as"].asNumber(0.0);
     k.deathOnhitMaxHp = d["onhit_max_hp"].asNumber(0.0);
     k.deathAbilities = d["abilities"].asBool(true);
@@ -333,6 +334,14 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ab.perStackCashout = static_cast<int>(a["per_stack_cashout"].asNumber(0));
         ab.perStackOffset = static_cast<int>(a["per_stack_offset"].asNumber(-1));
         ab.perStackMax = static_cast<int>(a["per_stack_max"].asNumber(0));
+        ab.perStackShare = a["per_stack_share"].asNumber(0);
+        ab.perStackFromHits = a["per_stack_from_hits"].asNumber(0);
+        const json::Value& ss = a["self_stacks"];
+        ab.selfStackMax = static_cast<int>(ss["max"].asNumber(0));
+        ab.selfStackDuration = ss["duration"].asNumber(0);
+        ab.selfStackCd = ss["cooldown_cut"].asNumber(0);
+        ab.selfStackDmg = ss["damage"].asNumber(0);
+        ab.selfStackDmgBonusAd = ss["damage_bonus_ad"].asNumber(0);
         ab.passivePerHit = a["passive_per_hit"].asBool(false);
         ab.toggle = a["toggle"].asBool(false);
         ab.once = a["once"].asBool(false);
@@ -1814,6 +1823,20 @@ private:
     static bool isChain(const Ability& a) { return a.casts > 1 && a.recastGap > 0; }
     // Attacks on one target in a row (afterAttacks), and the count each ability last cast at.
     int stackUid_ = -1, stackCount_ = 0;
+    // Stacks your attacks and ability hits leave on the main target (Ability::perStackFromHits), and how long they last.
+    int hitStackUid_ = -1, hitStackN_ = 0;
+    double hitStackUntil_ = -1, hitStackFor_ = 0;
+    std::vector<int> selfN_;          // each ability's own self stacks (Ability::selfStackMax)
+    std::vector<double> selfUntil_;   // and when they run out
+    void hitStack(const Enemy* e) {
+        if (hitStackFor_ <= 0 || !e) return;
+        if (e->uid != hitStackUid_ || t_ >= hitStackUntil_) { hitStackUid_ = e->uid; hitStackN_ = 0; }
+        ++hitStackN_;
+        hitStackUntil_ = t_ + hitStackFor_;
+    }
+    int selfStacks(size_t i) const {
+        return i < selfN_.size() && t_ < selfUntil_[i] ? selfN_[i] : 0;
+    }
     std::optional<DamageType> repeatType_;  // set while a spellblade's repeat on-hit applies (deal uses this type)
     std::vector<std::pair<int, int>> castStack_;
     std::vector<size_t> order_;
@@ -2534,6 +2557,10 @@ private:
         rechargeAt_.assign(ch_.abilities.size(), 1e18);
         chainUntil_.assign(ch_.abilities.size(), 0.0);
         castStack_.assign(ch_.abilities.size(), {-1, 0});
+        selfN_.assign(ch_.abilities.size(), 0);
+        selfUntil_.assign(ch_.abilities.size(), -1.0);
+        hitStackUid_ = -1, hitStackN_ = 0, hitStackUntil_ = -1, hitStackFor_ = 0;
+        for (const auto& ab : ch_.abilities) hitStackFor_ = std::max(hitStackFor_, ab.perStackFromHits);
         passiveState_.assign(ch_.passives.size(), PassiveState{});
         std::vector<std::pair<double, size_t>> byDamage;
         for (size_t i = 0; i < ch_.abilities.size(); ++i) {
@@ -5300,6 +5327,7 @@ private:
                 if (!h.whileSlots.empty() && !slotLasting(h.whileSlots)) continue;
                 double raw = hitRaw(h, *e) * amp * w * byRange * byMissing * solo;
                 if (!a.perStackCalc.empty() && h.calc == a.perStackCalc) raw *= stackUnits(a, spears);
+                if (a.selfStackMax > 0) raw *= 1.0 + selfStacks(idx) * (a.selfStackDmg + a.selfStackDmgBonusAd * bonusAd_);
                 if (h.target == HitTarget::Flat && !h.perSecond) raw *= keepCrit;
                 if (!h.perSecond && a.slot != 'R') raw *= rules_.longRange(from);  // ARAM long-range cut
                 if (h.perSecond) {
@@ -5425,7 +5453,17 @@ private:
         missileVolley_ = false;
         abilityOnHitOn_ = nullptr;
         if (!targets.empty() && !a.hits.empty()) {
+            if (hasPrimary())
+                for (const auto& tg : targets)
+                    if (tg.first == &P()) { hitStack(tg.first); break; }
+            if (a.selfStackMax > 0 && idx < selfN_.size()) {  // Rampage: a stack when it hits, refreshing the rest
+                if (t_ >= selfUntil_[idx]) selfN_[idx] = 0;
+                selfN_[idx] = std::min(a.selfStackMax, selfN_[idx] + 1);
+                selfUntil_[idx] = t_ + a.selfStackDuration;
+            }
             stackEvent(OnAbility);
+            // stack_per_target: a stack for every champion the ability hit, not one a cast (Zaahen's Determination).
+            for (size_t more = 1; more < targets.size(); ++more) stackEvent(OnAbility, nullptr, false, true);
             if (FX("focus_amp") > 0) {
                 focusN_ = std::min(focusN_ + 1, static_cast<int>(FXOR("focus_max", 4)));
                 focusUntil_ = t_ + FXOR("focus_duration", 6);
@@ -5765,6 +5803,13 @@ private:
     }
     bool kitCheatDeath(double at) {
         if (deathUsed_ || (ch_.deathAct <= 0 && ch_.reviveFrac <= 0)) return false;
+        if (ch_.deathNeedsStacks > 0) {  // not ready: the passive isn't used up, it can still save a later death
+            int n = 0;
+            for (Stack& s : stacks_)  // the kit's own stacks (same trigger and cap as the kit's "stack_" keys)
+                if (s.p == "stack_" && get(*s.fx, "stack_max") == get(ch_.kitEffects, "stack_max") &&
+                    get(*s.fx, "stack_on") == get(ch_.kitEffects, "stack_on")) { expireStack(s); n = std::max(n, s.n); }
+            if (n < ch_.deathNeedsStacks) return false;
+        }
         deathUsed_ = true;
         if (ch_.deathNeedsR) {
             size_t r = ch_.abilities.size();
@@ -5809,6 +5854,7 @@ private:
         kitOnAttack();
         if (e->uid != stackUid_) { stackUid_ = e->uid; stackCount_ = 0; }
         ++stackCount_;
+        hitStack(e);
         const int every = static_cast<int>(FX("crit_every"));  // Jhin's fourth shot always crits
         bool crit = (every > 0 && attacks_ % every == 0) || rng_.chance(crit_);
         const double critMult = rules_.critMult + critDamage_;
@@ -6555,11 +6601,14 @@ private:
         return phys * physMultOf(e) + magic * magicMultOf(e) + tru;
     }
     // How many times a per-stack hit counts with this many stacks (Ability::perStackOffset, perStackMax).
-    static int stackUnits(const Ability& a, int stacks) {
+    static double stackUnits(const Ability& a, int stacks) {
         const int s = a.perStackMax > 0 ? std::min(stacks, a.perStackMax) : stacks;
+        if (a.perStackShare > 0) return 1.0 + a.perStackShare * s;
         return std::max(0, s + a.perStackOffset);
     }
     int stacksFor(size_t i) const {  // attacks on the target since ability i was last cast on it
+        if (ch_.abilities[i].perStackFromHits > 0)  // or the target's own stacks from your hits (Hemorrhage)
+            return hasPrimary() && P().uid == hitStackUid_ && t_ < hitStackUntil_ ? hitStackN_ : 0;
         if (!hasPrimary() || P().uid != stackUid_) return 0;
         return castStack_[i].first == stackUid_ ? stackCount_ - castStack_[i].second : stackCount_;
     }
@@ -6578,8 +6627,13 @@ private:
     double cooldownOf(const Ability& a) const {
         // Bonus attack speed shortens some cooldowns instead of haste (Yasuo and Yone Q: 1% per 1.67%).
         const double asCut = a.asCdPer > 0 ? std::min(a.asCdMax, a.asCdPer * (bonusAs_ + tempAs_)) : 0.0;
-        if (a.noHaste) return a.cooldown * (1.0 - asCut);
-        return a.cooldown * (1.0 - asCut) * (1.0 - cdr_) * 100.0 / (100.0 + hasteFor(a));
+        double base = a.cooldown;
+        if (a.selfStackCd > 0) {  // Rampage's stacks cut its base cooldown
+            const size_t i = static_cast<size_t>(&a - ch_.abilities.data());
+            if (i < ch_.abilities.size()) base = std::max(0.0, base - a.selfStackCd * selfStacks(i));
+        }
+        if (a.noHaste) return base * (1.0 - asCut);
+        return base * (1.0 - asCut) * (1.0 - cdr_) * 100.0 / (100.0 + hasteFor(a));
     }
 
     // ---- Augment mechanics -------------------------------------------------------------
@@ -6841,10 +6895,11 @@ private:
 
     // only: just the stacks of that augment (an ability's bound augment, on casting it).
     // onHitAgain: on-hit effects applied again: only stacks gained on basic attacks on-hit (stack_onhit_aug).
-    void stackEvent(int kind, const Bag* only = nullptr, bool onHitAgain = false) {
+    void stackEvent(int kind, const Bag* only = nullptr, bool onHitAgain = false, bool perTargetOnly = false) {
         for (auto& s : stacks_) {
             if (only && s.fx != only) continue;
             const Bag& f = *s.fx;
+            if (perTargetOnly && get(f, s.p + "per_target") <= 0) continue;
             const int on = static_cast<int>(get(f, s.p + "on"));
             if (onHitAgain ? get(f, s.p + "onhit_aug") <= 0
                            : on != kind && !(on == OnHit && (kind == OnAttack || kind == OnAbility)) &&

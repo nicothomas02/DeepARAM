@@ -170,6 +170,15 @@ struct Ability {
     // Per-stack hit count: the hit counts (stacks, capped at perStackMax when > 0) + perStackOffset times (Kalista's Rend
     // -1: spears beyond the first; Gwen's Snip Snip! +1: one snip plus one per Snippy stack, at most 4).
     int perStackOffset = -1, perStackMax = 0;
+    // perStackShare > 0: the hit is worth 1 + perStackShare x stacks (capped at perStackMax) instead of a count (Darius R:
+    // +20% per Hemorrhage stack). perStackFromHits > 0: the stacks are the target's own, from your attacks and ability
+    // hits on it, each lasting this many seconds and refreshed by the next (Hemorrhage), not used up by the cast.
+    double perStackShare = 0, perStackFromHits = 0;
+    // Self stacks an ability builds when it hits (Hecarim's Rampage): up to selfStackMax, lasting selfStackDuration
+    // (refreshed on hit); each cuts the base cooldown by selfStackCd seconds and adds selfStackDmg (+ selfStackDmgBonusAd
+    // per bonus AD) to its damage. Fights start at 0.
+    int selfStackMax = 0;
+    double selfStackDuration = 0, selfStackCd = 0, selfStackDmg = 0, selfStackDmgBonusAd = 0;
     // passivePerHit: the champion's ability-triggered passive goes off once per damage instance of the cast on the main
     // target (each per-stack hit counting as many times as it lands: Gwen's Snip Snip! snips), not once a cast.
     bool passivePerHit = false;
@@ -380,8 +389,10 @@ struct ChampionKit {
     std::string combo;  // recommended cast order, e.g. "EQRW" (data/combos.json); empty = by damage
     // Cheating death once a fight (Karthus, Sion, Zilean R, Anivia's egg...): keep acting for
     // deathAct seconds before dying, or go down for reviveDelay seconds and come back with
-    // reviveFrac of max Health. deathNeedsR: only while the ultimate is ready (it's used up).
+    // reviveFrac of max Health. deathNeedsR: only while the ultimate is ready (it's used up). deathNeedsStacks: only while
+    // the kit's own stacks (kit "stack_" keys) are at least that many, as built during this fight (Zaahen at 12).
     double deathAct = 0, reviveFrac = 0, reviveDelay = 0, deathChance = 1;
+    int deathNeedsStacks = 0;
     bool deathNeedsR = false;
     bool reviveUntargetable = false;  // while down to revive it's also untargetable (targetability.json "revives")
     // While acting on after death (Sion's Glory in Death): fixed attack speed, on-hit damage from the
