@@ -401,3 +401,47 @@ def test_kalista_martial_poise_hops_set_off_dash_augments(run_sim):
     assert _summary(run_sim, "Kalista", items, "swift_and_safe", "--set", "team_size=3")["shielding"] > 0
     assert SIM["dashing"]["effects"]["attack_dash_as"] == 1.25
     assert _dps(run_sim, "Kalista", items, "dashing") > 1.1 * _dps(run_sim, "Kalista", items, "")
+
+
+def test_big_shot_and_upgrade_sundered_sky_numbers_match_wiki():
+    """Wiki 2026-12 and the 16.24 client: Big Shot adds 40 flat attack damage (FlatAD) beside its 10% bonus AD, and
+    Upgrade Sundered Sky heals 15% missing Health (MissingHealthRatio, a total over the item's own 4%)."""
+    assert "40 bonus attack damage" in wiki(SIM["big_shot"])
+    assert SIM["big_shot"]["stats"]["ad"] == 40
+    assert "15% of your missing health" in wiki(SIM["upgrade_sundered_sky"])
+    item = load_json(DATA_DIR / "items.json")["items"]["sundered_sky"]["effects"]["sky_heal_missing"]
+    assert item + SIM["upgrade_sundered_sky"]["effects"]["sky_heal_missing"] == pytest.approx(0.15)
+
+
+def test_takeem_down_consumes_five_stacks_for_a_missing_health_burst(run_sim, tmp_path):
+    """Take'em Down Down Down: at max stacks, consume them for 75-275 + 10% of the target's missing Health magic
+    damage and heal 67% of the damage dealt (ranged half of both; client Calc_Damage_Consume, Calc_Healing, wiki).
+    The burst used to be left out."""
+    text = wiki(SIM["takeem_down_down_down"]).lower()
+    assert "missing health" in text and "consume" in text
+    fx = SIM["takeem_down_down_down"]["effects"]
+    assert (fx["trig2_every"], fx["trig2_flat_l1"], fx["trig2_flat_l18"], fx["trig2_missing_hp"]) == (5, 75, 275, 0.1)
+    assert (fx["trig2_heal_dealt"], fx["trig2_heal_dealt__ranged"], fx["trig2_ranged"]) == (0.67, 0.335, 0.5)
+    items = "trinity,sundered_sky,steraks"
+    assert _dps_with(run_sim, tmp_path, "Jax", items, "takeem_down_down_down", {}) > \
+        1.1 * _dps_with(run_sim, tmp_path, "Jax", items, "takeem_down_down_down", {"trig2_on": 0})
+
+
+def test_one_hit_wonder_counts_basic_ability_haste(run_sim, tmp_path):
+    """One Hit Wonder (wiki 2026-12): the ability is 'no longer affected by ability haste and basic ability haste' and
+    deals more damage 'per 10 ability haste or basic ability haste'. With no general haste, Surge Field's 150 Basic
+    Ability Haste alone now raises the bound ability's damage (a large per-haste value makes it plain)."""
+    assert "basic ability haste" in wiki(SIM["one_hit_wonder"]).lower()
+    data = load_json(DATA_DIR / "augments.json")
+
+    def dps(amp):
+        data["augments"]["one_hit_wonder"]["effects"]["spell_amp_per_ah"] = amp
+        d = tmp_path / f"amp{amp}"
+        d.mkdir()
+        (d / "augments.json").write_text(json.dumps(data))
+        out = run_sim("mayhem_sim", ["--game-data", d, "--champ", "Brand", "--items", "rabadons,void_staff,shadowflame",
+                                     "--augs", "one_hit_wonder,surge_field", "--trials", 300, "--seed", 7, "--json"],
+                      check=True).stdout
+        return json.loads(out)["builds"][0]["summary"]["mean_dps"]
+
+    assert dps(0.1) > 1.1 * dps(0)

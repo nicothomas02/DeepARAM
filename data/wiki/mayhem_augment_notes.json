@@ -65,8 +65,8 @@
   "Maximum bonus health granted by this effect is capped at 99,999 bonus health."
  ],
  "One Hit Wonder": [
-  "The cooldown of the ability can still be reduced by basic ability haste as well as augments that grant haste on them — either on a exclusive or specific basis — which includes the following augments: Bread and Butter/Cheese/Jam, Dashing, Pursuit of Haste, Pentakill: DOOM/HEAVY/POWER/THRASH, and Spin To Win.",
-  "These same sources of haste will also not count for the damage increase ratio."
+  "Augments that grant ability haste on the ability count.",
+  "This counts augments that grant haste to the ability either on a exclusive or specific basis — which includes the following augments: Bread and Butter/Cheese/Jam, Dashing, Pursuit of Haste, Pentakill: DOOM/HEAVY/POWER/THRASH, and Spin To Win."
  ],
  "Phenomenal Evil": [
   "The 40 bonus stacks for selecting this augment as not your first augment are given once the first stack is earned."
@@ -151,6 +151,10 @@
  ],
  "Upgrade Immolate": [
   "Clones do not count as valid targets for the effect."
+ ],
+ "Upgrade Infinity Edge": [
+  "Excoriate takes into account the raw amount of critical strike chance the user is gaining from all sources, rather than the actual amount they are allowed to have.",
+  "This means that Excoriate's critical strike damage can continue to scale from critical strike chance in excess of 100%."
  ],
  "Upgrade Stormsurge": [
   "The item upgrade is permanent and is not lost if this augment is removed or replaced."

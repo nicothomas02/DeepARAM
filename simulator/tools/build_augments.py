@@ -265,6 +265,10 @@ STAT_PARTS = {(0, 0): "ap", (0, 2): "ap", (2, 0): "ad", (2, 2): "bonus_ad", (12,
               (29, 0): "lethality", (22, 0): "magic_pen",
               # 34 Heal and Shield Power (Sword of Blossoming Dawn's TotalAS: ASPerHS per point of it)
               (34, 0): "hsp"}
+# Parts flagged {a8cb9c14} read the target's stat. 15 is the target's missing Health: its one use (Take'em Down Down
+# Down's Calc_Damage_Consume, 10%) is the tooltip's "missing Health magic damage" and the wiki's "10% of target's
+# missing health" (inferred from those two; no other part in the game files uses it).
+TARGET_STAT_PARTS = {(15, 0): "missing_hp"}
 
 
 def breakpoints_at(p, level):
@@ -297,7 +301,8 @@ def calc_amounts(spell, name):
             elif t == "NumberCalculationPart":
                 out["flat"] = out.get("flat", 0) + p.get("mNumber", 0.0)
             elif t in ("StatByCoefficientCalculationPart", "StatByNamedDataValueCalculationPart"):
-                key = STAT_PARTS.get((p.get("mStat", 0), p.get("mStatFormula", 0)))
+                parts = TARGET_STAT_PARTS if p.get("{a8cb9c14}") else STAT_PARTS
+                key = parts.get((p.get("mStat", 0), p.get("mStatFormula", 0)))
                 if key is None:
                     raise ValueError(f"{name}: stat {p.get('mStat', 0)}/{p.get('mStatFormula', 0)} has no amount key")
                 coef = p["mCoefficient"] if "mCoefficient" in p else spell.values.get(p["mDataValue"], spell.values.get(p["mDataValue"].lower()))
