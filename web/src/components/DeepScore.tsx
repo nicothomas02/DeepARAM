@@ -21,8 +21,9 @@ export default function DeepScore({
   value: number;
   /** A small ring (the build tabs): a score at the bottom of the scale (under 5: DeepScore is clamped at 0, more than
    *  three list deviations under its average) shows its tier letter in a part-filled ring, the number on hover, so it
-   *  doesn't read as an empty "0". */
-  floor?: boolean;
+   *  doesn't read as an empty "0". A number moves that bottom up (the Headliners' other options: under 10, site review
+   *  2026-12-12, where a "2" or a "0" read as broken data). */
+  floor?: boolean | number;
   help?: string;
   /** Lead over the list's average in win-rate points (lib/deepscore.ts grade), added to the hover. */
   edge?: number;
@@ -32,7 +33,7 @@ export default function DeepScore({
 }) {
   const t = useT("tables");
   const tier = tierOfScore(value);
-  const low = !!floor && Math.round(value) < 5;
+  const low = !!floor && Math.round(value) < (typeof floor === "number" ? floor : 5);
   const style = { "--ds": low ? Math.max(value, 12) : value } as React.CSSProperties;
   const label = t("DeepScore {n}, tier {t}", { n: value, t: tier });
   const what = effects?.length ? whatItDoesText(t, effects) : "";

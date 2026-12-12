@@ -2851,6 +2851,25 @@ button.cp-avoid-tag {
 .cp-choice-others .cp-other-few {
   opacity: 0.6;
 }
+/* A score under 10 (BestUpgrades Others): its tier letter in a part-filled ring, dimmed, the number on hover. */
+.cp-choice-others .cp-other-low .deepscore {
+  opacity: 0.55;
+}
+/* The option's short name (an ability's key, an item's name): phones only, where there is no hover to name it. */
+.cp-choice-others .cp-other-label {
+  display: none;
+}
+@media (pointer: coarse) {
+  .cp-choice-others .cp-other-label {
+    display: inline-block;
+    max-width: 6.5rem;
+    overflow: hidden;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
 .cp-choice-others .tip-btn:focus::after {
   left: 0;
   right: 0;
