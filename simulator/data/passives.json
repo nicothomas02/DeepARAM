@@ -435,7 +435,9 @@
    "mult": 0.5,
    "calcs": [
     "BonusMeleeDamage"
-   ]
+   ],
+   "lifesteal": false,
+   "why": "the wiki's life steal sentence is about the immobilized-target bolts, not the blade's magic damage"
   }
  ],
  "Sejuani": [

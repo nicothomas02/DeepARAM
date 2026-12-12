@@ -269,6 +269,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ps.abilityDamage = p["ability_damage"].asBool(false);
         ps.onHitEffect = p["onhit_effect"].asBool(false);
         ps.unseen = p["unseen"].asBool(false);
+        ps.lifestealEff = std::max(0.0, p["lifesteal_eff"].asNumber(0));
         for (const auto& h : p["hits"].arr) ps.hits.push_back(hitOf(h));
         for (const auto& h : p["aoe_hits"].arr) ps.aoeHits.push_back(hitOf(h));
         if (!ps.hits.empty()) k.passives.push_back(ps);
@@ -381,6 +382,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ab.canCrit = a["can_crit"].asBool(false);
         ab.unitTargeted = a["targeting"].isString() && (a["targeting"].asString().empty() || a["targeting"].asString() == "Target");
         ab.critPartial = std::max(0.0, a["crit_partial"].asNumber(0));
+        ab.lifestealEff = std::max(0.0, a["lifesteal_eff"].asNumber(0));
         ab.asCdPer = std::max(0.0, a["as_cd_per"].asNumber(0));
         ab.asCdMax = std::clamp(a["as_cd_max"].asNumber(0), 0.0, 1.0);
         ab.feathers = std::max(0, static_cast<int>(a["feathers"].asNumber(0)));
@@ -5531,6 +5533,8 @@ private:
         if (ownVamp > 0) heal((a.healOfListed ? listed : dealt) * ownVamp * slotHsp);
         spellVamp += FX("ability_vamp") + FX("ability_vamp_per_lifesteal") * lifesteal_ * vampStat();  // Ambessa R passive (Spirit Visage twice, bug)
         if (spellVamp > 0) heal(dealt * spellVamp * hsp_);  // Siphon
+        // An ability whose damage applies life steal (League wiki kit text) heals from it like an attack.
+        if (a.lifestealEff > 0 && lifesteal_ > 0) heal(dealt * a.lifestealEff * lifesteal_ * vampStat(), true);
         if (a.healOnHit || a.healMissing > 0) {
             // Missing-Health heals: once per cast, or per champion hit up to healMissingMax (Darius Q 17% each, at
             // most 3); healOnHit casts (Tahm Kench Q) restore their flat part only on a hit too.
@@ -6384,8 +6388,11 @@ private:
             const double ownCrit = p.critMult > 0 ? 1.0 + crit_ * (p.critMult + critDamage_ - 1.0) : 1.0;
             carveSeparate_ = attack && p.ownInstance;
             for (Enemy* t : targets) {
+                double dealt = 0;
                 for (const auto& h : (t != e && !p.aoeHits.empty()) ? p.aoeHits : p.hits)
-                    if (t->alive) dealHit(t, hitRaw(h, *t) * eff * critF * (t == e ? ownCrit : 1.0), h, SrcPassive);
+                    if (t->alive) dealt += dealHit(t, hitRaw(h, *t) * eff * critF * (t == e ? ownCrit : 1.0), h, SrcPassive);
+                // A passive whose damage applies life steal (League wiki kit text) heals from it like an attack.
+                if (p.lifestealEff > 0 && lifesteal_ > 0) heal(dealt * p.lifestealEff * lifesteal_ * vampStat(), true);
                 if (p.onHitEff > 0 && !again && t->alive) {
                     passiveStrike_ = static_cast<int>(i);
                     onHitAgain(t, p.onHitEff * eff);
