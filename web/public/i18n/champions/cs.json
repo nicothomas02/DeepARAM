@@ -512,5 +512,11 @@
  "Estimated: damage per fight {v}% with it, {where}.": "Odhad: poškození za souboj {v} % s ním, {where}.",
  "Estimated: {v} healing and shielding per fight with it, {where}.": "Odhad: {v} léčení a štítů za souboj s ním, {where}.",
  "Estimated: {v} seconds of crowd control per fight with it, {where}.": "Odhad: {v} s omezení pohybu za souboj s ním, {where}.",
- "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Odhad: podíl poškození tohoto šampiona, který je {type}: {from} % bez něj, {to} % s ním, na jeho nejčastějším buildu v Simulátoru."
+ "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Odhad: podíl poškození tohoto šampiona, který je {type}: {from} % bez něj, {to} % s ním, na jeho nejčastějším buildu v Simulátoru.",
+ "The build at the top": "Build nahoře",
+ "Scores above the build at the top, which passes it over": "Má vyšší skóre než build nahoře, který ho přeskočí",
+ "Different core items": "Jiné základní předměty",
+ "Misses an item most players finish": "Chybí předmět, který většina hráčů dokončí",
+ "Lost on the slot-by-slot item picks": "Prohrál při výběru předmětů slot po slotu",
+ "The build at the top, with other boots": "Build nahoře, s jinými botami"
 }

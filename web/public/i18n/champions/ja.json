@@ -567,5 +567,11 @@
  "Estimated: damage per fight {v}% with it, {where}.": "推定: 取得時の戦闘あたりダメージ {v}%（{where}）。",
  "Estimated: {v} healing and shielding per fight with it, {where}.": "推定: 取得時の戦闘あたり回復・シールド {v}（{where}）。",
  "Estimated: {v} seconds of crowd control per fight with it, {where}.": "推定: 取得時の戦闘あたり行動妨害 {v}秒（{where}）。",
- "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "推定: このチャンピオンのダメージに占める{type}の割合。なし{from}%、あり{to}%（シミュレーターで最も一般的なビルド）。"
+ "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "推定: このチャンピオンのダメージに占める{type}の割合。なし{from}%、あり{to}%（シミュレーターで最も一般的なビルド）。",
+ "The build at the top": "上のビルド",
+ "Scores above the build at the top, which passes it over": "上のビルドよりスコアが高いが、選ばれていない",
+ "Different core items": "コアアイテムが違う",
+ "Misses an item most players finish": "ほとんどのプレイヤーが完成させるアイテムがない",
+ "Lost on the slot-by-slot item picks": "スロットごとのアイテム選びで外れた",
+ "The build at the top, with other boots": "上のビルド（ブーツ違い）"
 }

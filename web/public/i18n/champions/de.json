@@ -567,5 +567,11 @@
  "Estimated: damage per fight {v}% with it, {where}.": "Geschätzt: Schaden pro Kampf {v} % damit, {where}.",
  "Estimated: {v} healing and shielding per fight with it, {where}.": "Geschätzt: {v} Heilung und Schilde pro Kampf damit, {where}.",
  "Estimated: {v} seconds of crowd control per fight with it, {where}.": "Geschätzt: {v} Sekunden Massenkontrolle pro Kampf damit, {where}.",
- "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Geschätzt: Anteil {type} am Schaden dieses Champions, {from} % ohne, {to} % mit, mit seinem häufigsten Build im Simulator."
+ "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Geschätzt: Anteil {type} am Schaden dieses Champions, {from} % ohne, {to} % mit, mit seinem häufigsten Build im Simulator.",
+ "The build at the top": "Der Build oben",
+ "Scores above the build at the top, which passes it over": "Bewertet höher als der Build oben, der ihn nicht wählt",
+ "Different core items": "Andere Kern-Items",
+ "Misses an item most players finish": "Ohne ein Item, das die meisten Spieler fertig bauen",
+ "Lost on the slot-by-slot item picks": "Bei der Item-Wahl pro Slot unterlegen",
+ "The build at the top, with other boots": "Der Build oben, mit anderen Stiefeln"
 }

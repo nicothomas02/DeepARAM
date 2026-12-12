@@ -512,5 +512,11 @@
  "Estimated: damage per fight {v}% with it, {where}.": "Tahmini: onunla çatışma başına hasar %{v}, {where}.",
  "Estimated: {v} healing and shielding per fight with it, {where}.": "Tahmini: onunla çatışma başına {v} iyileştirme ve kalkan, {where}.",
  "Estimated: {v} seconds of crowd control per fight with it, {where}.": "Tahmini: onunla çatışma başına {v} saniye kitle kontrolü, {where}.",
- "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Tahmini: bu şampiyonun hasarında {type} payı, onsuz %{from}, onunla %{to}, Simülatörde en yaygın dizilimiyle."
+ "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Tahmini: bu şampiyonun hasarında {type} payı, onsuz %{from}, onunla %{to}, Simülatörde en yaygın dizilimiyle.",
+ "The build at the top": "Üstteki dizilim",
+ "Scores above the build at the top, which passes it over": "Üstteki dizilimden yüksek puanlı, ama o bunu seçmiyor",
+ "Different core items": "Farklı temel eşyalar",
+ "Misses an item most players finish": "Çoğu oyuncunun tamamladığı bir eşya eksik",
+ "Lost on the slot-by-slot item picks": "Yuva yuva eşya seçiminde elendi",
+ "The build at the top, with other boots": "Üstteki dizilim, farklı botlarla"
 }

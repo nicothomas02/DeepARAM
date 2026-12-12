@@ -512,5 +512,11 @@
  "Estimated: damage per fight {v}% with it, {where}.": "Оценка: урон за бой {v}% с ним, {where}.",
  "Estimated: {v} healing and shielding per fight with it, {where}.": "Оценка: {v} лечения и щитов за бой с ним, {where}.",
  "Estimated: {v} seconds of crowd control per fight with it, {where}.": "Оценка: {v} с контроля за бой с ним, {where}.",
- "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Оценка: доля урона этого чемпиона — {type}, {from}% без него, {to}% с ним, на его самой частой сборке в Симуляторе."
+ "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Оценка: доля урона этого чемпиона — {type}, {from}% без него, {to}% с ним, на его самой частой сборке в Симуляторе.",
+ "The build at the top": "Сборка вверху",
+ "Scores above the build at the top, which passes it over": "Оценка выше, чем у сборки вверху, но та её не выбирает",
+ "Different core items": "Другие основные предметы",
+ "Misses an item most players finish": "Нет предмета, который собирает большинство игроков",
+ "Lost on the slot-by-slot item picks": "Проиграла при выборе предметов по слотам",
+ "The build at the top, with other boots": "Сборка вверху, с другими сапогами"
 }

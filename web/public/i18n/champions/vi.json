@@ -512,5 +512,11 @@
  "Estimated: damage per fight {v}% with it, {where}.": "Ước tính: sát thương mỗi giao tranh {v}% khi có nó, {where}.",
  "Estimated: {v} healing and shielding per fight with it, {where}.": "Ước tính: {v} hồi máu và lá chắn mỗi giao tranh khi có nó, {where}.",
  "Estimated: {v} seconds of crowd control per fight with it, {where}.": "Ước tính: {v} giây khống chế mỗi giao tranh khi có nó, {where}.",
- "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Ước tính: tỉ lệ {type} trong sát thương của tướng này, {from}% khi không có, {to}% khi có, với bản build phổ biến nhất trong Trình mô phỏng."
+ "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Ước tính: tỉ lệ {type} trong sát thương của tướng này, {from}% khi không có, {to}% khi có, với bản build phổ biến nhất trong Trình mô phỏng.",
+ "The build at the top": "Lối lên đồ ở trên cùng",
+ "Scores above the build at the top, which passes it over": "Điểm cao hơn lối lên đồ ở trên cùng, nhưng không được chọn",
+ "Different core items": "Trang bị cốt lõi khác",
+ "Misses an item most players finish": "Thiếu một trang bị mà đa số người chơi hoàn thành",
+ "Lost on the slot-by-slot item picks": "Thua khi chọn trang bị theo từng ô",
+ "The build at the top, with other boots": "Lối lên đồ ở trên cùng, với giày khác"
 }

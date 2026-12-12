@@ -77,6 +77,7 @@ export function Row({
   cells,
   className,
   pick,
+  pickLabel,
 }: {
   rank: number;
   cols?: number;
@@ -85,13 +86,15 @@ export function Row({
   className?: string;
   /** The row the build at the top uses (its spell pair, its skill order): highlighted, with a star by its rank. */
   pick?: boolean;
+  /** The star's hover and label, where "In the build" doesn't fit (the Full builds table: the card's own build). */
+  pickLabel?: string;
 }) {
   const cls = ["cp-row", className, pick && "cp-row-pick"].filter(Boolean).join(" ");
   return (
     <div className={cls} data-cols={cols}>
       <span className="cp-rk">
         #{rank}
-        {pick && <PickMark />}
+        {pick && <PickMark label={pickLabel} />}
       </span>
       <div className="cp-what">{children}</div>
       {cells}
@@ -164,8 +167,8 @@ export function SkillCells({ r }: { r: Rated & { games?: number } }) {
 }
 
 /** The star on a table's row that the build at the top already uses (the table's row is highlighted, .cp-row-pick). */
-export function PickMark() {
-  return <Mark kind="recommended" parts={[{ t: "In the build" }]} />;
+export function PickMark({ label = "In the build" }: { label?: string }) {
+  return <Mark kind="recommended" parts={[{ t: label }]} />;
 }
 
 export function ItemIcon({
