@@ -37821,7 +37821,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
   var BUY_SLOT_OWN = item_buy_slot_default.champions ?? {};
-  var ENGINE_VERSION = "1.4.113";
+  var ENGINE_VERSION = "1.4.114";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -39925,7 +39925,12 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         const it = { name: k.recipes[id][0], icon: `${prefix}${22e4 + id}.png` };
         const claimed2 = new Set([...rushed, ...converted].map((r) => r.item));
         const j = [...build.keys()].slice(0, coreLen).reverse().find((x) => !owned.has(itemId(build[x].icon)) && !bootIds.has(itemId(build[x].icon)) && !claimed2.has(build[x]) && !must.has(itemId(build[x].icon)));
-        if (j === void 0 && build.slice(0, coreLen).some((x) => must.has(itemId(x.icon)))) {
+        const simAt = convPays(a, id);
+        const coreLegs = build.slice(0, coreLen).filter((x) => !bootIds.has(itemId(x.icon))).length;
+        if (typeof simAt === "number" && simAt > coreLegs) {
+          build.splice(Math.min(coreLen, build.length), 0, it);
+          applied("converterTiming");
+        } else if (j === void 0 && build.slice(0, coreLen).some((x) => must.has(itemId(x.icon)))) {
           build.splice(Math.min(coreLen, build.length), 0, it);
           applied("mustCore");
         } else if (j === void 0) build.push(it);

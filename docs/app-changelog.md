@@ -6,6 +6,7 @@ with the result. You can also ask Claude in the project to revert it.
 
 | Date | PR | Commit | What changed | Revert notes |
 |---|---|---|---|---|
+| 2026-12-12 | (see PR) | (see PR) | Engine 1.4.114: converterTiming, a converter augment's item the simulator times past every core legendary joins right after the core instead of taking a core place (ADAPt's Manamune on Fizz went 3rd after the 12-12 stats gave him a three-legendary core; simulator slot 4). Same change in TS and C++. | Revert the commit. |
 | 2026-12-11 | (see PR) | (see PR) | Engine 1.4.113: styleAugShift, augment cards add a Projected simulator shift when the planned build follows a non-default style (Nico's card "Yes, by planned style"); unstyled calls unchanged. Same change in TS and C++ (style-aug-shift.json embedded). | Revert the commit. |
 | 2026-12-11 | (see PR) | (see PR) | Engine 1.4.112: converterBeats simulator tier, 5 Projected boots swaps under a held augment (Armored Impact Leona/Braum Mercury's to Steelcaps, Big Shot Jhin Swiftness to Berserker's, Purist Shyvana/Sett Mercury's to Berserker's; Nico's card "Ship the 5"). Same change in TS and C++. | Revert the commit. |
 | 2026-12-11 | (see PR) | (see PR) | Engine 1.4.111: nicheIntent's second signal also counts an owned item from the niche style's later list, not only its core (Nico's Lux game switches to enchanter at 5 min instead of 11; 0 of 15,984 golden calls change). Same change in TS and C++. | Revert the commit. |
