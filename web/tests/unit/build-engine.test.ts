@@ -1323,15 +1323,22 @@ describe("build engine", () => {
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
     const brand = champs.find((x) => x.id === "Brand")!;
     const sells = (items: number[], gold: number) => plan({ champ: brand, kinds: k, picks: p0, fit: null, game: { champ: "Brand", items, gold, t: 600 }, taken: [] }).tips.filter((t) => t.kind === "sell");
-    // archive replay: Brand full with Oblivion Orb and Kindlegem and 11,249 gold got no tip (only 2,000+ items counted)
-    const full = sells([2503, 6653, 3158, 3116, 3916, 3067], 11000);
+    // archive replay: Brand full with Oblivion Orb and Kindlegem and 11,249 gold got no tip (only 2,000+ items counted).
+    // Since the 12-12 evening stats Brand's path holds Morellonomicon, which is built from both, so those two are parts
+    // of his next item and the case uses parts nothing on his path is built from (Hextech Alternator, Caulfield's).
+    const path = plan({ champ: brand, kinds: k, picks: p0, fit: null, game: { champ: "Brand", items: [], t: 600 }, taken: [] }).path.map((x) => itemId(x.icon));
+    const partOfPath = (i: number) => path.some((p) => (k.recipes[String(p)]?.[2] ?? []).includes(i));
+    expect([3145, 3133].some(partOfPath)).toBe(false);
+    const full = sells([2503, 6653, 3158, 3116, 3145, 3133], 11000);
     expect(full).toHaveLength(1);
-    expect([3916, 3067]).toContain(full[0].item);
+    expect([3145, 3133]).toContain(full[0].item);
     expect(full[0].text).toMatch(/^Inventory full: sell /);
     // a stray part goes before a finished item off the path
-    expect(sells([2503, 6653, 3158, 3116, 3031, 3067], 11000)).toEqual([expect.objectContaining({ item: 3067 })]);
+    expect(sells([2503, 6653, 3158, 3116, 3031, 3133], 11000)).toEqual([expect.objectContaining({ item: 3133 })]);
     // the Stat Bonus anvil takes no slot
-    expect(sells([2503, 6653, 3158, 3116, 3067, 6032], 11000)).toEqual([]);
+    expect(sells([2503, 6653, 3158, 3116, 3133, 6032], 11000)).toEqual([]);
+    // parts of an item still on the path are never sold for room: buying that item uses them
+    if (path.includes(3165)) expect(sells([2503, 6653, 3158, 3116, 3916, 3067], 11000)).toEqual([]);
   }, 30_000);
 
   // Nico 2026-12-06 (Morgana): "only sell tear if it doesn't build into anything".
