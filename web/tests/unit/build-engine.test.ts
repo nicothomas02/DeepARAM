@@ -1008,13 +1008,16 @@ describe("build engine", () => {
     expect(sCap.path.map((x) => itemId(x.icon))).toContain(6672);
     expect(sCap.rules).toContain("critOvercapWorth");
     // Every crit item competes, not only the last (Nico 2026-11-28): Yunara's Runaan's (3rd) gives way to Kraken Slayer
-    // (+11.5%) while Infinity Edge and Lord Dominik's after it stay
+    // (+11.5%) while Infinity Edge and the card's other crit items after it stay (since the 2026-12-11 "Data first" card
+    // swaps her card has Statikk Shiv for Lord Dominik's)
     const yunara = champs.find((x) => x.id === "Yunara")!;
     const yp = (taken: number[], stats?: number[]) => plan({ champ: yunara, kinds: k, picks: p0, fit: null, game: { champ: "Yunara", items: [], ...(stats ? { stats } : {}) }, taken }).path.map((x) => itemId(x.icon));
     const yBase = yp([]), yCap = yp([1047], [0.5]);
     expect(yBase).toContain(3085);
     expect(yCap).not.toContain(3085);
-    expect(yCap).toEqual(expect.arrayContaining([6672, 3031, 3036]));
+    const yCrit = yBase.filter((i) => i !== 3085 && (k.items[String(i)] ?? []).includes("crit"));
+    expect(yCrit).toContain(3031);
+    expect(yCap).toEqual(expect.arrayContaining([6672, ...yCrit]));
   }, 30_000);
 
   it("Aurora with Ethereal Weapon follows the generic rules, no owner pick: Lich Bane, not Nashor's Tooth (Nico 2026-11-30)", async () => {

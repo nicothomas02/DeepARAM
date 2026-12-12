@@ -1,4 +1,16 @@
 {
+ "role_pair_or_limit": [
+  [
+   "gragas",
+   "Shadowflame",
+   "Blackfire Torch"
+  ],
+  [
+   "smolder",
+   "Rapid Firecannon",
+   "Edge of Night"
+  ]
+ ],
  "added": [
   [
    "graves",
@@ -393,14 +405,6 @@
    2.4
   ],
   [
-   "gragas",
-   "Shadowflame",
-   "Blackfire Torch",
-   1.4,
-   -0.4,
-   1.7
-  ],
-  [
    "ambessa",
    "Black Cleaver",
    "Axiom Arc",
@@ -479,14 +483,6 @@
    2.6,
    -0.6,
    3.6
-  ],
-  [
-   "smolder",
-   "Rapid Firecannon",
-   "Edge of Night",
-   4.7,
-   1.5,
-   4.6
   ],
   [
    "milio",
