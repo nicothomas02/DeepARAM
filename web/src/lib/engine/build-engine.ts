@@ -57,7 +57,7 @@ import rolePairsData from "../../data/role-pairs.json";
 import enemyAnswersData from "../../data/enemy-answers.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.113";
+export const ENGINE_VERSION = "1.4.114";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -3085,7 +3085,12 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       // it takes the last core place you haven't bought and no other augment claimed; that item moves just past the core
       const claimed = new Set([...rushed, ...converted].map((r) => r.item));
       const j = [...build.keys()].slice(0, coreLen).reverse().find((x) => !owned.has(itemId(build[x].icon)) && !bootIds.has(itemId(build[x].icon)) && !claimed.has(build[x]) && !must.has(itemId(build[x].icon)));
-      if (j === undefined && build.slice(0, coreLen).some((x) => must.has(itemId(x.icon)))) { build.splice(Math.min(coreLen, build.length), 0, it); applied("mustCore"); }
+      // converterTiming: an item the simulator times past every core legendary joins right after the core instead of
+      // taking a core place (a core of three legendaries put ADAPt's Manamune 3rd on Fizz, slot 4 by the simulator)
+      const simAt = convPays(a, id);
+      const coreLegs = build.slice(0, coreLen).filter((x) => !bootIds.has(itemId(x.icon))).length;
+      if (typeof simAt === "number" && simAt > coreLegs) { build.splice(Math.min(coreLen, build.length), 0, it); applied("converterTiming"); }
+      else if (j === undefined && build.slice(0, coreLen).some((x) => must.has(itemId(x.icon)))) { build.splice(Math.min(coreLen, build.length), 0, it); applied("mustCore"); }
       else if (j === undefined) build.push(it);
       else { const [moved] = build.splice(j, 1, it); build.splice(Math.min(coreLen, build.length), 0, moved); }
       converted.push({ item: it, by: a, does: cv.does });
