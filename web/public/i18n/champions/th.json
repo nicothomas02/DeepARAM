@@ -514,5 +514,11 @@
  "Estimated: {v} seconds of crowd control per fight with it, {where}.": "ประมาณ: ควบคุม {v} วินาทีต่อการต่อสู้เมื่อมี ({where})",
  "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "ประมาณ: สัดส่วน{type}ของแชมเปี้ยนนี้ ไม่มี {from}% มี {to}% บนบิลด์ที่พบบ่อยที่สุดในตัวจำลอง",
  "Tied with #1": "เสมอกับอันดับ 1",
- "Within noise of the top pick: either is fine.": "ต่างจากตัวเลือกอันดับแรกแค่ระดับความคลาดเคลื่อน: เลือกอันไหนก็ได้"
+ "Within noise of the top pick: either is fine.": "ต่างจากตัวเลือกอันดับแรกแค่ระดับความคลาดเคลื่อน: เลือกอันไหนก็ได้",
+ "The build at the top": "บิลด์ด้านบน",
+ "Scores above the build at the top, which passes it over": "คะแนนสูงกว่าบิลด์ด้านบน แต่ไม่ถูกเลือก",
+ "Different core items": "ไอเทมหลักต่างกัน",
+ "Misses an item most players finish": "ขาดไอเทมที่ผู้เล่นส่วนใหญ่ทำเสร็จ",
+ "Lost on the slot-by-slot item picks": "แพ้ในการเลือกไอเทมทีละช่อง",
+ "The build at the top, with other boots": "บิลด์ด้านบน แต่รองเท้าต่างกัน"
 }

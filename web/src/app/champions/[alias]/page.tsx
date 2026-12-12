@@ -103,6 +103,9 @@ import StyleTabs, { type BuildTab } from "@/components/champion/StyleTabs";
 import TipButton, { Mark, type TipPart } from "@/components/TipButton";
 import { unlocksFor } from "@/lib/unlocks";
 import { tiedWith } from "@/lib/build-plan";
+import { CARD_GAP_TEXT, cardGaps, cardRowIndex, type CardGap } from "@/lib/card-vs-table";
+import { mustHave } from "@/lib/engine/build-engine";
+import { DeepScoreInline } from "@/components/DeepScore";
 import championIds from "@/data/champion-ids.json";
 import augmentNames from "@/data/augment-names.json";
 import descriptions from "@/data/descriptions.json";
@@ -388,6 +391,13 @@ export default async function ChampionPage({
   const augBuilds = SIMULATOR_IN_STATS ? augmentBuilds(c.alias) : null;
   const changers = SIMULATOR_IN_STATS ? buildChangers(c.alias) : new Set<number>();
   const bestCore = p.core[0]; // the lists rank by DeepScore, which already trusts rare builds less
+  const isBootsId = (i: number) => itemTier(i) === "boots";
+  // A card path's numbers (lib/card-vs-table.ts): its Full builds row's where the table holds its six items, so the card
+  // and its starred row read the same; else its core's, the numbers it was picked on.
+  const cardNumbers = (core: ItemRow): ItemRow => {
+    const own = p.full[cardRowIndex(core, p.full, isBootsId)];
+    return own ? { ...core, winRate: own.winRate, pickRate: own.pickRate, lift: own.lift, games: own.games, pooled: own.pooled, deepScore: own.deepScore } : core;
+  };
   // The card's build plan for one core: the core in buying order, the rest of the usual build, the parts to rush,
   // then the crit sell order. One per style tab when the champion has two real styles. Situational items left the card
   // (Nico 2026-12-11): the items an augment or an enemy lineup calls for carry a marker in All items instead.
@@ -554,7 +564,10 @@ export default async function ChampionPage({
         {/* A simulator path has no real games of its own: its numbers would be the popular path's. */}
         {opts.sim === undefined && (
           <div className="cp-mini">
-            <RatedCells r={core} />
+            {/* The card's DeepScore (site review 2026-12-12), so it reads against the Full builds table below: its own
+                row's numbers where the table holds its six items (that row carries the star), else its core's. */}
+            {cardNumbers(core).deepScore !== undefined && <Cell value={<DeepScoreInline value={cardNumbers(core).deepScore!} />} label="DeepScore" />}
+            <RatedCells r={cardNumbers(core)} />
           </div>
         )}
         {p.buildsEstimated && (
@@ -681,9 +694,13 @@ export default async function ChampionPage({
     return [...items].sort((x, y) => at(x) - at(y));
   };
   // `core`: the build's first three items, its core, in one bracket (Full builds, Nico 2026-12-11).
-  const itemRows = (rows: typeof p.core, sep = false, core = false) =>
-    rows.map((r, i) => (
-      <Row key={i} rank={i + 1} cols={4} className={augItem(r) ? "cp-items aug-item" : "cp-items"} cells={<ScoredCells r={r} />}>
+  // `vsCard`: the row holding the card's build gets the star; a row scoring above the card says why the card passes it
+  // over (site review 2026-12-12, lib/card-vs-table.ts).
+  const itemRows = (rows: typeof p.core, sep = false, core = false, vsCard?: (i: number) => { pick: boolean; boots?: boolean; gaps?: CardGap[] }) =>
+    rows.map((r, i) => {
+      const vs = vsCard?.(i);
+      return (
+      <Row key={i} rank={i + 1} cols={4} className={augItem(r) ? "cp-items aug-item" : "cp-items"} cells={<ScoredCells r={r} />} pick={vs?.pick} pickLabel={vs?.boots ? "The build at the top, with other boots" : "The build at the top"}>
         {core && r.items.length > 3 ? (
           <>
             <span className="cp-core-group">
@@ -713,8 +730,10 @@ export default async function ChampionPage({
         ) : r.estimated && (
           <EstMark tip="From fewer games than the rest of the list" />
         )}
+        {vs?.gaps && <Mark kind="why" parts={[{ t: "Scores above the build at the top, which passes it over" }, ...vs.gaps.map((g) => ({ t: CARD_GAP_TEXT[g] }))]} />}
       </Row>
-    ));
+      );
+    });
   const singleRows = (rows: typeof p.core, close = false) => {
     const c0 = close && closeCall(rows);
     return rows.map((r, i) => (
@@ -917,6 +936,22 @@ export default async function ChampionPage({
           },
         ]
       : [];
+  // The card the page opens on, against the Full builds table (lib/card-vs-table.ts): its own row, and why it passes over
+  // a row scoring above it. Six-item rows only; the core table (no six-item builds) marks the card's core.
+  const homeCard = (specs.find((s) => s.main) ?? specs[0])?.deep.core;
+  const fullVsCard = (rows: ItemRow[], six: boolean) => {
+    if (!homeCard) return undefined;
+    const at = six ? cardRowIndex(homeCard, rows, isBootsId) : rows.findIndex((r) => [...r.items].sort().join() === [...homeCard.items].sort().join());
+    const must = [...mustHave(c.alias)];
+    const score = six ? cardNumbers(homeCard).deepScore : homeCard.deepScore;
+    // a row that holds the card's items but other boots (the card picks its boots on their own)
+    const boots = six && at >= 0 && cardRowIndex(homeCard, rows) !== at;
+    return (i: number) => ({
+      pick: i === at,
+      boots: i === at && boots,
+      gaps: six && i !== at && score !== undefined && (rows[i].deepScore ?? -Infinity) > score ? cardGaps(rows[i], homeCard, rows, must, isBootsId) : undefined,
+    });
+  };
   const planOf = (s: TabSpec, x: PathPlan) => (
     <>
       {buildPlan(x.core, x.rush, x.tab, { start: x.start, sim: x.sim, projected: x.projected, unlocks: s.unlocks && { list: s.unlocks, score: s.score, main: mainScore } })}
@@ -1377,7 +1412,9 @@ export default async function ChampionPage({
                     read differently from the card, though the six items were the same); the rest keep their order.
                     Core item builds folded in here (Nico 2026-12-11: "remove/combine things like core and full builds"):
                     each build's first three items, its core, sit in one bracket. */}
-                {p.full.length ? itemRows(p.full.map((r) => ({ ...r, items: inCardOrder(r.items) })), false, true) : itemRows(p.core, true)}
+                {p.full.length
+                  ? itemRows(p.full.map((r) => ({ ...r, items: inCardOrder(r.items) })), false, true, fullVsCard(p.full, true))
+                  : itemRows(p.core, true, false, fullVsCard(p.core, false))}
               </ShowMore>
               {SHOW_ITEM_TIMING && est && est.timing.length > 0 && (
                 <div className="cp-timing">

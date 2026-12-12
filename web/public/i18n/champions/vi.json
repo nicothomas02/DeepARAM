@@ -514,5 +514,11 @@
  "Estimated: {v} seconds of crowd control per fight with it, {where}.": "Ước tính: {v} giây khống chế mỗi giao tranh khi có nó, {where}.",
  "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Ước tính: tỉ lệ {type} trong sát thương của tướng này, {from}% khi không có, {to}% khi có, với bản build phổ biến nhất trong Trình mô phỏng.",
  "Tied with #1": "Ngang với #1",
- "Within noise of the top pick: either is fine.": "Chênh lệch với lựa chọn đầu nằm trong sai số: chọn cái nào cũng được."
+ "Within noise of the top pick: either is fine.": "Chênh lệch với lựa chọn đầu nằm trong sai số: chọn cái nào cũng được.",
+ "The build at the top": "Lối lên đồ ở trên cùng",
+ "Scores above the build at the top, which passes it over": "Điểm cao hơn lối lên đồ ở trên cùng, nhưng không được chọn",
+ "Different core items": "Trang bị cốt lõi khác",
+ "Misses an item most players finish": "Thiếu một trang bị mà đa số người chơi hoàn thành",
+ "Lost on the slot-by-slot item picks": "Thua khi chọn trang bị theo từng ô",
+ "The build at the top, with other boots": "Lối lên đồ ở trên cùng, với giày khác"
 }

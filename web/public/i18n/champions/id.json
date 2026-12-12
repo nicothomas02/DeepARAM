@@ -514,5 +514,11 @@
  "Estimated: {v} seconds of crowd control per fight with it, {where}.": "Perkiraan: {v} detik crowd control per pertarungan dengannya, {where}.",
  "Estimated: share of this champion's damage that is {type}, {from}% without it, {to}% with it, on its most common build in the Simulator.": "Perkiraan: porsi damage champion ini yang berupa {type}, {from}% tanpanya, {to}% dengannya, pada build paling umumnya di Simulator.",
  "Tied with #1": "Seri dengan #1",
- "Within noise of the top pick: either is fine.": "Masih dalam batas acak pilihan teratas: keduanya oke."
+ "Within noise of the top pick: either is fine.": "Masih dalam batas acak pilihan teratas: keduanya oke.",
+ "The build at the top": "Build di atas",
+ "Scores above the build at the top, which passes it over": "Skornya lebih tinggi dari build di atas, yang tidak memilihnya",
+ "Different core items": "Item inti berbeda",
+ "Misses an item most players finish": "Tidak ada item yang diselesaikan sebagian besar pemain",
+ "Lost on the slot-by-slot item picks": "Kalah saat item dipilih per slot",
+ "The build at the top, with other boots": "Build di atas, dengan sepatu lain"
 }
