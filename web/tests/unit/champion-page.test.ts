@@ -471,4 +471,13 @@ describe("augment-driven cores", () => {
     const legendaries = buildOrder(p.recommended?.core ?? p.core[0]).filter((i) => itemTier(i) === "legendary");
     expect([3153, 3074]).toContain(legendaries[0] % 10000);
   });
+
+  // Nico 2026-12-11: "Could rod of ages be an augment not considered like mind to matter, overflow, double time?"
+  // Pooled over champions, Overloaded barely drives Rod of Ages (1.5x); on Qiyana 4 of her 5 archived buyers held it
+  // (12 of 96 players). augment_drivers.py's champion-level test (every augment, Benjamini-Hochberg) catches it.
+  it("counts Qiyana's Rod of Ages as mostly augment-driven (champion-level driver: Overloaded)", () => {
+    const [share, points] = free[String(championIds.Qiyana)].hold["6657"];
+    expect(share).toBeGreaterThan(0.5);
+    expect(points).toBeGreaterThan(3);
+  });
 });
